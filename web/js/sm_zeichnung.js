@@ -4,9 +4,9 @@
  * Links das Gelände vorn, rechts der Boden hinter der Mauer, der mit β
  * steigt; die Schichten liegen waagrecht, je in der Farbe ihres Bodens wie
  * beim Erddruck. Darin die Mauer, das Grundwasser, die Auflast und was am
- * Kopf wirkt, und die Bewehrung. Die Gewichte als Pfeile, wo sie angreifen; am Ende der
- * Fussplatte gestrichelt die gedachte Ebene mit der Druckfigur des
- * Erddrucks; unter der Sohle die Pressung des gewählten Falls mit ihrer
+ * Kopf wirkt, und die Bewehrung. Die Gewichte als Pfeile, wo sie angreifen;
+ * am Ende der Fussplatte gestrichelt die gedachte Ebene mit der Druckfigur
+ * des Erddrucks, bei der Schwergewichtsmauer steht sie an ihrer Rückseite; unter der Sohle die Pressung des gewählten Falls mit ihrer
  * Resultierenden.
  *
  * Mauer, Gelände, Schichten, Wasserspiegel und Lasten kommen aus dem
@@ -45,14 +45,49 @@ const OBEN = 52;
 /** So lang ist der Pfeil eines Gewichts, in px. */
 const PFEIL = 30;
 
-/** Wo die Kanten der Mauer liegen, in m -- und der Massstab, der sie ins Bild legt. */
+/**
+ * Die Mauer in m, je Bauart: `xV` und `xR`, wo die Masszahlen unten teilen --
+ * `xR` ist auch die Rückseite an der Oberkante --, die Breite `B`, wo ihre
+ * Vorderseite im Boden steht (`vorn`) und wo der Erddruck wirkt (`flaeche`), je in der Tiefe z,
+ * der `umriss`, wie hoch je Gewicht sein Pfeil steht -- im Körper, damit man
+ * sieht, welcher es ist -- und die `masse` unten.
+ */
+const BAUARTEN = {
+  winkel(e, H) {
+    const [xV, xR, zF] = [e.l_V, e.l_V + e.d_u, H - e.h_F];
+    const B = xR + e.l_H;
+    return {
+      B, xV, xR,
+      vorn: () => xV,
+      flaeche: () => B,
+      umriss: [[xR - e.d_o, 0], [xR, 0], [xR, zF], [B, zF], [B, H], [0, H], [0, zF], [xV, zF]],
+      hoehen: { G_W: 0.35 * zF, G_F: (zF + H) / 2, G_B: 0.6 * zF, G_V: (H - e.t + zF) / 2 },
+      masse: [[0, xV, 'l_V'], [xR, B, 'l_H']],
+    };
+  },
+  gewicht(e, H) {
+    const [xV, xR] = [e.a_V, e.a_V + e.d_o];
+    const B = xR + e.a_H;
+    return {
+      B, xV, xR,
+      vorn: (z) => e.a_V * (1 - z / H),
+      flaeche: (z) => xR + (e.a_H * z) / H,
+      umriss: [[xV, 0], [xR, 0], [B, H], [0, H]],
+      hoehen: { G_M: 0.6 * H, G_V: H - e.t / 2 },
+      masse: [[0, xV, 'a_V'], [Math.min(xR, B), Math.max(xR, B), 'a_H']],
+    };
+  },
+};
+
+/** Die Mauer mit ihrem Gelände -- und der Massstab, der sie ins Bild legt. */
 function massstab(e) {
   const H = Math.max(e.H, 0.1);
-  const [xV, xR] = [e.l_V, e.l_V + e.d_u];
-  const B = xR + e.l_H;
+  const mauer = BAUARTEN[e.bauart](e, H);
+  const { B, xR } = mauer;
+  const hinten = Math.max(xR, B);
   const tanB = Math.tan((e.beta * Math.PI) / 180);
   const vorn = Math.max(0.3 * B, 0.5);
-  const k = Math.min((BREITE - LINKS - RECHTS - RAND) / (vorn + B), HOEHE / (H + e.l_H * tanB));
+  const k = Math.min((BREITE - LINKS - RECHTS - RAND) / (vorn + hinten), HOEHE / (H + (hinten - xR) * tanB));
   const x0 = LINKS + vorn * k;
   const xEnde = (BREITE - RAND - x0) / k;
   const gelaende = (x) => -(x - xR) * tanB;
@@ -60,26 +95,18 @@ function massstab(e) {
   const zOben = Math.max(gelaende(xEnde), gelaende(B) - 0.35 * H);
   const y0 = RAND + OBEN - zOben * k;
   return {
-    H, B, xV, xR, k, x0, xEnde, xLinks: (LINKS - x0) / k, zOben, gelaende, tanB,
+    ...mauer, H, k, x0, xEnde, xLinks: (LINKS - x0) / k, zOben, gelaende, tanB,
+    // Bis hierher reicht der Boden vor und unter der Mauer; lehnt sie sich an
+    // den Boden, beginnt der hinter ihr schon unter ihrer Rückseite.
+    xS: Math.min(xR, B),
     zVorn: H - e.t,
     px: (x) => x0 + x * k,
     py: (z) => y0 + z * k,
   };
 }
 
-/** Die Mauer als ein Vieleck: die Rückseite lotrecht, die Vorderseite geneigt, wo sie es ist. */
-function umriss(e, m) {
-  const zF = m.H - e.h_F;
-  return [[m.xR - e.d_o, 0], [m.xR, 0], [m.xR, zF], [m.B, zF], [m.B, m.H], [0, m.H], [0, zF], [m.xV, zF]];
-}
-
-/** Wo in der Höhe der Pfeil eines Gewichts steht: im Körper, damit man sieht, welcher es ist. */
-function hoeheVon(zeichen, e, m) {
-  const zF = m.H - e.h_F;
-  return {
-    G_W: 0.35 * zF, G_F: (zF + m.H) / 2, G_B: 0.6 * zF, G_K: 0.5 * m.gelaende(m.B), G_V: (m.zVorn + zF) / 2,
-  }[zeichen] ?? 0.5 * zF;
-}
+/** Wo in der Höhe der Pfeil eines Gewichts steht; der Keil über der Oberkante hängt am Gelände. */
+const hoeheVon = (zeichen, m) => m.hoehen[zeichen] ?? 0.5 * (zeichen === 'G_K' ? m.gelaende(m.B) : m.H);
 
 /**
  * Der Schnitt. `d` ist, was der Kern dazu sagt, oder nichts, solange nicht
@@ -104,13 +131,14 @@ function schnittbild(e, d, fall) {
       ([x, z]) => z - m.gelaende(x),
     ].reduce(abschneiden, [[m.xR, o], [xr, o], [xr, u], [m.xR, u]]);
     const ov = Math.max(zo, m.zVorn);
-    const vorn = u > ov ? [[xl, ov], [m.xR, ov], [m.xR, u], [xl, u]] : [];
-    for (const teil of [hinten, vorn]) {
+    const vorn = u > ov ? [[xl, ov], [m.xS, ov], [m.xS, u], [xl, u]] : [];
+    const unter = m.xS < m.xR ? [[m.xS, zo], [m.xR, zo], [m.xR, u], [m.xS, u]] : [];
+    for (const teil of [hinten, vorn, unter]) {
       if (teil.length >= 3) zeichne(vieleck(teil.map(punkt), bodenfarbe(schicht)));
     }
     if (zu < tief) {
-      zeichne(linie([punkt([m.xR, zu]), punkt([xr, zu])], 'ed-grenze'),
-        zu > m.zVorn ? linie([punkt([xl, zu]), punkt([m.xR, zu])], 'ed-grenze') : null);
+      zeichne(linie([punkt([m.xS, zu]), punkt([xr, zu])], 'ed-grenze'),
+        zu > m.zVorn ? linie([punkt([xl, zu]), punkt([m.xS, zu])], 'ed-grenze') : null);
     }
   });
 
@@ -118,20 +146,20 @@ function schnittbild(e, d, fall) {
   const ende = m.gelaende(xr) < m.zOben ? [m.xR - m.zOben / m.tanB, m.zOben] : [xr, m.gelaende(xr)];
   zeichne(
     linie([punkt([m.xR, 0]), punkt(ende)], 'gb-gelaende'),
-    linie([punkt([xl, m.zVorn]), punkt([m.xV, m.zVorn])], 'gb-gelaende'),
+    linie([punkt([xl, m.zVorn]), punkt([m.vorn(m.zVorn), m.zVorn])], 'gb-gelaende'),
   );
   if (e.grundwasser === 'mit') {
     const zv = m.zVorn + e.t1;
     if (e.t_w < tief) {
-      zeichne(linie([punkt([m.xR, e.t_w]), punkt([xr, e.t_w])], 'gb-wasser'),
-        wasserzeichen([px(m.xR) + 0.3 * (px(m.B) - px(m.xR)) + 12, py(e.t_w)], t('GW')));
+      zeichne(linie([punkt([m.xS, e.t_w]), punkt([xr, e.t_w])], 'gb-wasser'),
+        wasserzeichen([px(m.xR) + 0.3 * Math.max(px(m.B) - px(m.xR), 0) + 12, py(e.t_w)], t('GW')));
     }
     if (zv < tief) {
-      zeichne(linie([punkt([xl, zv]), punkt([zv < m.H ? m.xV : m.xR, zv])], 'gb-wasser'),
+      zeichne(linie([punkt([xl, zv]), punkt([zv < m.H ? m.vorn(zv) : m.xS, zv])], 'gb-wasser'),
         wasserzeichen([px(xl) + 14, py(zv)], t('GW')));
     }
   }
-  zeichne(vieleck(umriss(e, m).map(punkt), 'gb-fundament'), ...staebe(d?.bewehrung || [], punkt, m.k));
+  zeichne(vieleck(m.umriss.map(punkt), 'gb-fundament'), ...staebe(d?.bewehrung || [], punkt, m.k));
 
   // -- Die Auflast auf dem Gelände, darüber ihre Zahl -----------------------
   const lasten = [['G', e.q_G], ['Q', e.q_Q]].filter(([, q]) => q > 0);
@@ -168,26 +196,28 @@ function schnittbild(e, d, fall) {
 
   // -- Die Gewichte, wo sie angreifen ---------------------------------------
   for (const koerper of d?.gerechnet ? d.koerper : []) {
-    const [x, y] = punkt([koerper.x, hoeheVon(koerper.zeichen, e, m)]);
+    const [x, y] = punkt([koerper.x, hoeheVon(koerper.zeichen, m)]);
     zeichne(
       pfeil([x, y - PFEIL / 2], [x, y + PFEIL / 2], 'gb-kraft'),
       text(x + 7, y + 4, [...zeichenteile(koerper.zeichen), ` = ${zahl(koerper.G, 1)}`], { klasse: 'gb-krafttext' }),
     );
   }
 
-  // -- Die gedachte Ebene und an ihr die Druckfigur des Falls ---------------
-  const basis = px(m.B);
-  zeichne(linie([punkt([m.B, m.gelaende(m.B)]), punkt([m.B, m.H])], 'gb-hilfslinie'));
+  // -- Die gedachte Ebene oder die Rückseite, daran die Druckfigur des Falls --
+  if (e.bauart === 'winkel') {
+    zeichne(linie([punkt([m.B, m.gelaende(m.B)]), punkt([m.B, m.H])], 'gb-hilfslinie'));
+  }
   const aussen = (s, i) => s.e[i] + s.e_q[i] + s.w[i];
   const groessterDruck = Math.max(1e-9, ...(d?.faelle || [])
     .flatMap((f) => f.strecken.flatMap((s) => [aussen(s, 0), aussen(s, 1)])));
-  const fx = (wert) => basis + (wert * FIGUR) / groessterDruck;
+  const fx = (wert, z) => px(m.flaeche(z)) + (wert * FIGUR) / groessterDruck;
   const strecken = fall?.strecken || [];
   for (const s of strecken) {
     const [y1, y2] = [py(s.oben), py(s.unten)];
     const mitAuflast = [0, 1].map((i) => s.e[i] + s.e_q[i]);
     const schicht = (innen, ausser, klasse) => (ausser.some((w, i) => Math.abs(w - innen[i]) > 1e-9)
-      ? vieleck([[fx(innen[0]), y1], [fx(ausser[0]), y1], [fx(ausser[1]), y2], [fx(innen[1]), y2]],
+      ? vieleck([[fx(innen[0], s.oben), y1], [fx(ausser[0], s.oben), y1],
+        [fx(ausser[1], s.unten), y2], [fx(innen[1], s.unten), y2]],
         `ed-figur ${klasse}`) : null);
     zeichne(schicht([0, 0], s.e, 'ed-figur-erddruck'), schicht(s.e, mitAuflast, 'ed-figur-auflast'),
       schicht(mitAuflast, [aussen(s, 0), aussen(s, 1)], 'ed-figur-wasser'));
@@ -195,10 +225,10 @@ function schnittbild(e, d, fall) {
   if (strecken.length) {
     const letzte = strecken.at(-1);
     zeichne(
-      linie([[basis, py(strecken[0].oben)],
-        ...strecken.flatMap((s) => [[fx(aussen(s, 0)), py(s.oben)], [fx(aussen(s, 1)), py(s.unten)]]),
-        [basis, py(letzte.unten)]], 'ed-umriss'),
-      text(fx(aussen(letzte, 1)) + 5, py(letzte.unten) - 3, [zahl(aussen(letzte, 1), 1), ' kN/m²'],
+      linie([[fx(0, strecken[0].oben), py(strecken[0].oben)],
+        ...strecken.flatMap((s) => [[fx(aussen(s, 0), s.oben), py(s.oben)], [fx(aussen(s, 1), s.unten), py(s.unten)]]),
+        [fx(0, letzte.unten), py(letzte.unten)]], 'ed-umriss'),
+      text(fx(aussen(letzte, 1), letzte.unten) + 5, py(letzte.unten) - 3, [zahl(aussen(letzte, 1), 1), ' kN/m²'],
         { klasse: 'gb-masstext' }),
     );
   }
@@ -241,8 +271,7 @@ function schnittbild(e, d, fall) {
   zeichne(
     ...[0, m.B].map((x) => linie([[px(x), yS], [px(x), y2 + 5]], 'gb-masshilfe')),
     ...[m.xV, m.xR].map((x) => linie([[px(x), yS], [px(x), y1 + 5]], 'gb-masshilfe')),
-    teil(0, m.xV, 'l_V', e.l_V, y1),
-    teil(m.xR, m.B, 'l_H', e.l_H, y1),
+    ...m.masse.map(([von, bis, zeichen]) => teil(von, bis, zeichen, e[zeichen], y1)),
     teil(0, m.B, 'B', m.B, y2),
     linie([[RAND + 6, py(0)], punkt([m.xR - e.d_o, 0])], 'gb-masshilfe'),
     linie([[RAND + 6, yS], [px(0), yS]], 'gb-masshilfe'),

@@ -1,5 +1,5 @@
 ---
-erzeugt: 4caf1ef7c9e2
+erzeugt: c9064b2c3fa6
 art: modul
 tags: [modul]
 ---
@@ -164,6 +164,7 @@ Das Moment der Stütze an der Sohle: `M + V·h`.
 - [[opencivil.fundament.querkraft]]
 - [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.herleitung]]
+- [[opencivil.stuetzmauer.unbewehrt]]
 
 ## Formeln aus diesem Modul
 

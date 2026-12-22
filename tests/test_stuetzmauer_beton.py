@@ -12,7 +12,7 @@ from opencivil.erddruck.wand import Schicht
 from opencivil.projekt import Projekt
 from opencivil.projekt.datenfassung import bewehrte_stuetzmauern
 from opencivil.stuetzmauer import schnitte
-from opencivil.stuetzmauer.geometrie import Form
+from opencivil.stuetzmauer.geometrie import Winkelform
 from opencivil.stuetzmauer.kraefte import (
     Gruppe, Kopflast, Mauer, Mauerdruck, Sohlfall, Wasserstand, rechne,
 )
@@ -31,7 +31,7 @@ BEWEHRUNG = Bewehrung(phi=dict.fromkeys(Lage, 0.016), s=dict.fromkeys(Lage, 0.15
 def am_hang(**dazu):
     """Zwei Schichten, Wasser hinten und vorn, 10° Hang, eine geneigte Vorderseite, Lasten am Kopf."""
     return Mauer(**{
-        "form": Form(H=5.0, d_o=0.3, d_u=0.5, h_F=0.6, l_V=1.2, l_H=3.0), "t": 1.6,
+        "form": Winkelform(H=5.0, d_o=0.3, d_u=0.5, h_F=0.6, l_V=1.2, l_H=3.0), "t": 1.6,
         "schichten": (Schicht("Kies", 2.5, 20.0, 21.0, phi_k=34.0),
                       Schicht("Schutt", 9.0, 21.0, 22.0, phi_k=35.0, c_k=4.0)),
         "gamma_beton": 25.0, "beta": 10.0, "q_G": 2.0, "q_Q": 5.0,
@@ -177,7 +177,7 @@ class TestFussplatte(unittest.TestCase):
             self.assertEqual(q.M, 3000.0)
 
     def test_ohne_platte_kein_schnitt(self):
-        ohne = Form(H=4.0, d_o=0.3, d_u=0.3, h_F=0.4, l_V=0.0, l_H=2.4)
+        ohne = Winkelform(H=4.0, d_o=0.3, d_u=0.3, h_F=0.4, l_V=0.0, l_H=2.4)
         self.assertEqual(stellen(Kragarm.VORN, ohne), [])
         self.assertEqual(len(stellen(Kragarm.HINTEN, ohne)), 1 + schnitte.WEITERE)
         self.assertEqual(stellen(Kragarm.VORN, FORM, 0.8), [])

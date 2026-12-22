@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-1954 Berechnungen ausgeführt, 2787 Werte bestimmt.
+2030 Berechnungen ausgeführt, 2862 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -99,6 +99,10 @@ E_{cd} = \frac{E_{cm}}{\gamma_{cE}} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{1
 \noindent\textbf{Mittelwert des Schubmoduls}
 \begin{equation*}
 G_{cm} = \frac{E_{cm}}{2 \cdot \left(1 + \nu_c\right)} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{2 \cdot \left(1 + 0.2\right)} = 14008\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Dichte des Betons, unbewehrt}
+\begin{equation*}
+\rho_c = 2400\,\mathrm{kg}/\mathrm{m}^{3}
 \end{equation*}
 \subsection{Betonstahl: B500B}
 \noindent\textbf{Elastizitätsmodul des Betonstahls} \hfill \normref{SIA 262:2025, 3.2.2.4}
@@ -44153,7 +44157,7 @@ s_l = 150\,\mathrm{mm}
 \begin{equation*}
 \gamma_{G,inf,1} = 0.9
 \end{equation*}
-\noindent\textbf{Lastbeiwert der veränderlichen Lasten auf der Fussplatte und am Kopf} \hfill \normref{SIA 260:2013, Tabelle 1}
+\noindent\textbf{Lastbeiwert der veränderlichen Lasten ausser dem Erddruck} \hfill \normref{SIA 260:2013, Tabelle 1}
 \begin{equation*}
 \gamma_Q = 1.5
 \end{equation*}
@@ -44367,7 +44371,7 @@ Zusammen & $115.3$ & $14.8$ & $3.73$ & $3.37$ \\
 \hline
 \end{longtable}
 \subsection{Erddruck für Beton und Gebrauch}
-Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt in der Regel mindestens der erhöhte aktive Erddruck (SIA 267:2013, 12.4.3.2, 12.4.3.3). Mit ihm rechnen auch Wand und Fussplatte.
+Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt in der Regel mindestens der erhöhte aktive Erddruck (SIA 267:2013, 12.4.3.2, 12.4.3.3). Mit ihm rechnet auch der Beton.
 
 \subsubsection{Wand und Boden}
 \noindent\textbf{Wand}
@@ -44594,7 +44598,7 @@ N drückt nach unten, T schiebt nach vorn, M dreht um die Mitte der Sohle und is
 N = \sum \gamma \cdot N_k, \quad T = \sum \gamma \cdot T_k, \quad M = \sum \gamma \cdot M_k
 \end{equation*}
 \subsubsection{Gewicht ungünstig, γ\_G,sup}
-Für Grundbruch und Gleiten: das Gewicht ungünstig, mit der veränderlichen Auflast auf der Fussplatte.
+Für Grundbruch und Gleiten: das Gewicht ungünstig, mit den veränderlichen lotrechten Lasten.
 
 \noindent\textbf{Einwirkungen, charakteristisch, und ihre Beiwerte}
 \begin{longtable}{rrrrr}
@@ -44640,7 +44644,7 @@ M_S = -9\,\mathrm{kNm}/\mathrm{m}
 \sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{552.3\,\mathrm{kN}/\mathrm{m}}{4.7\,\mathrm{m}} - \frac{6 \cdot \left|-9\,\mathrm{kNm}/\mathrm{m}\right|}{\left(4.7\,\mathrm{m}\right)^{2}} = 115.1\,\mathrm{kN}/\mathrm{m}^{2}
 \end{equation*}
 \subsubsection{Gewicht günstig, γ\_G,inf}
-Für Grundbruch und Gleiten: das Gewicht günstig, ohne die veränderliche Auflast auf der Fussplatte.
+Für Grundbruch und Gleiten: das Gewicht günstig, ohne die veränderlichen lotrechten Lasten.
 
 \noindent\textbf{Einwirkungen, charakteristisch, und ihre Beiwerte}
 \begin{longtable}{rrrrr}
@@ -45768,7 +45772,7 @@ Massgebend: Wand hinten (kleinster Erfüllungsgrad).
 
 \subsection{Grundbruch: Mauer am Hang mit Wasser}
 \subsection{Aus der Stützmauer «Mauer am Hang mit Wasser»}
-Gehört zur Stützmauer «Mauer am Hang mit Wasser»: entsteht bei jeder Rechnung neu aus ihr und lässt sich nur dort ändern. Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ\_G,sup = 1.35 und mit der veränderlichen Auflast auf der Fussplatte, einmal mit γ\_G,inf = 1.00 und ohne sie (SIA 267:2013, 12.5.2.4, (82)); massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ\_G,Q. Die Tiefe t zählt ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der Mauer.
+Gehört zur Stützmauer «Mauer am Hang mit Wasser»: entsteht bei jeder Rechnung neu aus ihr und lässt sich nur dort ändern. Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ\_G,sup = 1.35 und mit den veränderlichen lotrechten Lasten, einmal mit γ\_G,inf = 1.00 und ohne sie (SIA 267:2013, 12.5.2.4, (82)); massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ\_G,Q. Die Tiefe t zählt ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der Mauer.
 
 \hinweis{Hinweis}{Das Kippen prüft die Mauer selbst, nach Typ 1 mit γ\_G,inf = 0.90 (SIA 260:2013, 4.4.3.2, Tabelle 1); die Tabelle zeigt es mit.}
 \noindent\textbf{Reibungswinkel, charakteristisch, «Hangschutt, dicht»}
@@ -46112,7 +46116,7 @@ Massgebend: Gewicht günstig, γ\_G,inf (kleinster Erfüllungsgrad).
 
 \subsection{Setzung: Mauer am Hang mit Wasser}
 \subsection{Aus der Stützmauer «Mauer am Hang mit Wasser»}
-Gehört zur Stützmauer «Mauer am Hang mit Wasser»: entsteht bei jeder Rechnung neu aus ihr und lässt sich nur dort ändern. Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = 82.6 kN/m². Bis zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände vorn, σ'\_v = 18.0 kN/m², belastet sie ihn wieder, q\_W = 18.0 kN/m²; der Rest zum ersten Mal, q\_E = 64.6 kN/m². Die Hinterfüllung neben der Fussplatte belastet den Baugrund auch; ihre Setzung rechnet die App nicht.
+Gehört zur Stützmauer «Mauer am Hang mit Wasser»: entsteht bei jeder Rechnung neu aus ihr und lässt sich nur dort ändern. Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = 82.6 kN/m². Bis zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände vorn, σ'\_v = 18.0 kN/m², belastet sie ihn wieder, q\_W = 18.0 kN/m²; der Rest zum ersten Mal, q\_E = 64.6 kN/m². Die Hinterfüllung belastet den Baugrund auch; ihre Setzung rechnet die App nicht.
 
 \hinweis{Hinweis}{Die Fussplatte ist nicht starr, K < 0.1 (Kap. 11.3): die Setzung rechnet schlaff, unter der Mitte.}
 \hinweis{Annahme}{Die Ausmitte der Last verkantet das Fundament; die Setzung rechnet mit der mittleren Pressung (nach Vorgabe, nicht nachgeschlagen).}
@@ -46351,7 +46355,7 @@ s_l = 150\,\mathrm{mm}
 \begin{equation*}
 \gamma_{G,inf,1} = 0.9
 \end{equation*}
-\noindent\textbf{Lastbeiwert der veränderlichen Lasten auf der Fussplatte und am Kopf} \hfill \normref{SIA 260:2013, Tabelle 1}
+\noindent\textbf{Lastbeiwert der veränderlichen Lasten ausser dem Erddruck} \hfill \normref{SIA 260:2013, Tabelle 1}
 \begin{equation*}
 \gamma_Q = 1.5
 \end{equation*}
@@ -46549,7 +46553,7 @@ N drückt nach unten, T schiebt nach vorn, M dreht um die Mitte der Sohle und is
 N = \sum \gamma \cdot N_k, \quad T = \sum \gamma \cdot T_k, \quad M = \sum \gamma \cdot M_k
 \end{equation*}
 \subsubsection{Gewicht ungünstig, γ\_G,sup}
-Für Grundbruch und Gleiten: das Gewicht ungünstig, mit der veränderlichen Auflast auf der Fussplatte.
+Für Grundbruch und Gleiten: das Gewicht ungünstig, mit den veränderlichen lotrechten Lasten.
 
 \noindent\textbf{Einwirkungen, charakteristisch, und ihre Beiwerte}
 \begin{longtable}{rrrrr}
@@ -46587,7 +46591,7 @@ M_S = 18.2\,\mathrm{kNm}/\mathrm{m}
 \sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{155.4\,\mathrm{kN}/\mathrm{m}}{2.35\,\mathrm{m}} - \frac{6 \cdot \left|18.2\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2.35\,\mathrm{m}\right)^{2}} = 46.4\,\mathrm{kN}/\mathrm{m}^{2}
 \end{equation*}
 \subsubsection{Gewicht günstig, γ\_G,inf}
-Für Grundbruch und Gleiten: das Gewicht günstig, ohne die veränderliche Auflast auf der Fussplatte.
+Für Grundbruch und Gleiten: das Gewicht günstig, ohne die veränderlichen lotrechten Lasten.
 
 \noindent\textbf{Einwirkungen, charakteristisch, und ihre Beiwerte}
 \begin{longtable}{rrrrr}
@@ -47635,7 +47639,7 @@ Massgebend: Wand vorn (kleinster Erfüllungsgrad).
 
 \subsection{Grundbruch: Mauer auf Ton}
 \subsection{Aus der Stützmauer «Mauer auf Ton»}
-Gehört zur Stützmauer «Mauer auf Ton»: entsteht bei jeder Rechnung neu aus ihr und lässt sich nur dort ändern. Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ\_G,sup = 1.35 und mit der veränderlichen Auflast auf der Fussplatte, einmal mit γ\_G,inf = 1.00 und ohne sie (SIA 267:2013, 12.5.2.4, (82)); massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ\_G,Q. Die Tiefe t zählt ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der Mauer. Die seitliche Auflast rechnet der Grundbruch mit dem Boden unter der Sohle, «Ton unter der Mauer», auch wo darüber «Kies hinter der Mauer» liegt (nach Vorgabe, nicht nachgeschlagen).
+Gehört zur Stützmauer «Mauer auf Ton»: entsteht bei jeder Rechnung neu aus ihr und lässt sich nur dort ändern. Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ\_G,sup = 1.35 und mit den veränderlichen lotrechten Lasten, einmal mit γ\_G,inf = 1.00 und ohne sie (SIA 267:2013, 12.5.2.4, (82)); massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ\_G,Q. Die Tiefe t zählt ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der Mauer. Die seitliche Auflast rechnet der Grundbruch mit dem Boden unter der Sohle, «Ton unter der Mauer», auch wo darüber «Kies hinter der Mauer» liegt (nach Vorgabe, nicht nachgeschlagen).
 
 \hinweis{Hinweis}{Das Kippen prüft die Mauer selbst, nach Typ 1 mit γ\_G,inf = 0.90 (SIA 260:2013, 4.4.3.2, Tabelle 1); die Tabelle zeigt es mit.}
 \noindent\textbf{Undrainierte Scherfestigkeit, charakteristisch, «Ton unter der Mauer»}
@@ -47849,7 +47853,7 @@ Massgebend: Gewicht günstig, γ\_G,inf (kleinster Erfüllungsgrad).
 
 \subsection{Setzung: Mauer auf Ton}
 \subsection{Aus der Stützmauer «Mauer auf Ton»}
-Gehört zur Stützmauer «Mauer auf Ton»: entsteht bei jeder Rechnung neu aus ihr und lässt sich nur dort ändern. Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = 48.6 kN/m². Bis zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände vorn, σ'\_v = 16.0 kN/m², belastet sie ihn wieder, q\_W = 16.0 kN/m²; der Rest zum ersten Mal, q\_E = 32.6 kN/m². Die Hinterfüllung neben der Fussplatte belastet den Baugrund auch; ihre Setzung rechnet die App nicht.
+Gehört zur Stützmauer «Mauer auf Ton»: entsteht bei jeder Rechnung neu aus ihr und lässt sich nur dort ändern. Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = 48.6 kN/m². Bis zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände vorn, σ'\_v = 16.0 kN/m², belastet sie ihn wieder, q\_W = 16.0 kN/m²; der Rest zum ersten Mal, q\_E = 32.6 kN/m². Die Hinterfüllung belastet den Baugrund auch; ihre Setzung rechnet die App nicht.
 
 \hinweis{Hinweis}{Die Fussplatte ist nicht starr, K < 0.1 (Kap. 11.3): die Setzung rechnet schlaff, unter der Mitte.}
 \hinweis{Annahme}{Die Ausmitte der Last verkantet das Fundament; die Setzung rechnet mit der mittleren Pressung (nach Vorgabe, nicht nachgeschlagen).}
@@ -47954,6 +47958,1323 @@ s = 1.5\,\mathrm{mm} \quad \le \quad s_{zul} = 20\,\mathrm{mm}
 \noindent\textbf{Erfüllungsgrad}
 \begin{equation*}
 \alpha_{eff,s} = \frac{s_{zul}}{s} = \frac{20\,\mathrm{mm}}{1.5\,\mathrm{mm}} = 13.44 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Stützmauer: Mauer, an den Boden gelehnt}
+\noindent\textbf{Höhe der Mauer von der Sohle bis zur Oberkante}
+\begin{equation*}
+H = 3.5\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Breite der Mauer oben}
+\begin{equation*}
+d_o = 1.3\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Ausladung der Vorderseite nach unten}
+\begin{equation*}
+a_V = 0.9\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Ausladung der Rückseite nach unten}
+\begin{equation*}
+a_H = -0.3\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Neigung des Geländes hinter der Mauer} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+\beta = 0{}^{\circ}
+\end{equation*}
+\noindent\textbf{Ständige Auflast auf dem Gelände} \hfill \normref{Kap. 9.3.10}
+\begin{equation*}
+q_G = 0\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Veränderliche Auflast auf dem Gelände} \hfill \normref{Kap. 9.3.10}
+\begin{equation*}
+q_Q = 5\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Tiefe der Sohle unter dem Gelände vorn}
+\begin{equation*}
+t = 0.8\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Tiefe des Grundwasserspiegels hinter der Mauer}
+\begin{equation*}
+t_w = 2\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Tiefe des Grundwasserspiegels vor der Mauer}
+\begin{equation*}
+t_1 = 0.4\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Ständige Normalkraft am Kopf der Mauer}
+\begin{equation*}
+N_G = 0\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Ständige waagrechte Kraft am Kopf der Mauer}
+\begin{equation*}
+H_G = 0\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Ständiges Moment am Kopf der Mauer}
+\begin{equation*}
+M_G = 0\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Veränderliche Normalkraft am Kopf der Mauer}
+\begin{equation*}
+N_Q = 5\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Veränderliche waagrechte Kraft am Kopf der Mauer}
+\begin{equation*}
+H_Q = 1\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Veränderliches Moment am Kopf der Mauer}
+\begin{equation*}
+M_Q = 0\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Anteil des Ruhedrucks am erhöhten aktiven Erddruck}
+\begin{equation*}
+\mu = 0.5
+\end{equation*}
+\noindent\textbf{Lastbeiwert des Gewichts, ungünstig} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+\gamma_{G,sup} = 1.35
+\end{equation*}
+\noindent\textbf{Lastbeiwert des Gewichts, günstig, für Grundbruch und Gleiten} \hfill \normref{SIA 267:2013, 12.5.2.4, (82)}
+\begin{equation*}
+\gamma_{G,inf} = 1
+\end{equation*}
+\noindent\textbf{Lastbeiwert des Gewichts, günstig, für das Kippen} \hfill \normref{SIA 260:2013, 4.4.3.2, Tabelle 1}
+\begin{equation*}
+\gamma_{G,inf,1} = 0.9
+\end{equation*}
+\noindent\textbf{Lastbeiwert der veränderlichen Lasten ausser dem Erddruck} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+\gamma_Q = 1.5
+\end{equation*}
+\noindent\textbf{Lastbeiwert des Erddrucks aus Boden und Auflast} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+\gamma_{G,Q} = 1.35
+\end{equation*}
+\noindent\textbf{Lastbeiwert des Wasserdrucks} \hfill \normref{SIA 267:2013, 12.5.2.1, (80), (81)}
+\begin{equation*}
+\gamma_W = 1.2
+\end{equation*}
+\noindent\textbf{Lastbeiwert des Auftriebs, günstig} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+\gamma_{W,inf} = 0.9
+\end{equation*}
+\noindent\textbf{Lastbeiwert des Wassers für das Kippen} \hfill \normref{SIA 260:2013, Tabelle 1}
+\begin{equation*}
+\gamma_{W,1} = 1.05
+\end{equation*}
+\noindent\textbf{Anteil der veränderlichen Lasten im Gebrauch}
+\begin{equation*}
+\psi = 1
+\end{equation*}
+\noindent\textbf{Dicke der Schicht 1}
+\begin{equation*}
+d_{1} = 2.8\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 1 über dem Grundwasser, «Kies hinter der Mauer»}
+\begin{equation*}
+\gamma_{1} = 20\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 1 unter dem Grundwasser, «Kies hinter der Mauer»}
+\begin{equation*}
+\gamma_{g,1} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Reibungswinkel der Schicht 1, charakteristisch, «Kies hinter der Mauer»}
+\begin{equation*}
+\varphi'_{k,1} = 34{}^{\circ}
+\end{equation*}
+\noindent\textbf{Kohäsion der Schicht 1, charakteristisch, «Kies hinter der Mauer»}
+\begin{equation*}
+c'_{k,1} = 0\,\mathrm{kPa}
+\end{equation*}
+\noindent\textbf{Dicke der Schicht 2}
+\begin{equation*}
+d_{2} = 6\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 2 über dem Grundwasser, «Hangschutt, dicht»}
+\begin{equation*}
+\gamma_{2} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Raumlast der Schicht 2 unter dem Grundwasser, «Hangschutt, dicht»}
+\begin{equation*}
+\gamma_{g,2} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Reibungswinkel der Schicht 2, charakteristisch, «Hangschutt, dicht»}
+\begin{equation*}
+\varphi'_{k,2} = 35{}^{\circ}
+\end{equation*}
+\noindent\textbf{Kohäsion der Schicht 2, charakteristisch, «Hangschutt, dicht»}
+\begin{equation*}
+c'_{k,2} = 4\,\mathrm{kPa}
+\end{equation*}
+\noindent\textbf{Raumlast des Grundwassers, «Wasser»}
+\begin{equation*}
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)}
+\begin{equation*}
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+\end{equation*}
+\subsubsection{Form}
+\hinweis{Annahme}{Die Mauer im Schnitt, je Meter Länge. x zählt ab der Vorderkante der Sohle nach hinten, die Tiefe ab der Oberkante der Mauer nach unten; die Schichten liegen waagrecht, vorn wie hinten.}
+\noindent\textbf{Breite der Sohle}
+\begin{equation*}
+B = a_V + d_o + a_H = 0.9\,\mathrm{m} + 1.3\,\mathrm{m} + \left(-0.3\,\mathrm{m}\right) = 1.9\,\mathrm{m}
+\end{equation*}
+\subsubsection{Gewichte}
+\noindent\textbf{Raumlast des unbewehrten Betons}
+\begin{equation*}
+\gamma_c = \rho_c \cdot g = 2400\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} = 24\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Gewicht der Mauer}
+\begin{equation*}
+G_M = \gamma_c \cdot \frac{d_o + B}{2} \cdot H = 24\,\mathrm{kN}/\mathrm{m}^{3} \cdot \frac{1.3\,\mathrm{m} + 1.9\,\mathrm{m}}{2} \cdot 3.5\,\mathrm{m} = 134.4\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+Der Boden auf einer geneigten Vorderseite zählt als Gewicht, über dem Grundwasser mit γ, darunter mit γ\_g. Ein Gewicht im Abstand x von der Vorderkante dreht mit G · (B/2 − x) um die Mitte der Sohle.
+
+\noindent\textbf{Gewichte und ihre Lage}
+\begin{longtable}{rrrr}
+\hline
+Körper & $G$ & $G\ [\mathrm{kN/m}]$ & $x\ [\mathrm{m}]$ \\
+\hline
+\endhead
+Mauer & $G_M$ & $134.4$ & $1.231$ \\
+Boden auf der Vorderseite & $G_V$ & $1.7$ & $0.068$ \\
+\hline
+\end{longtable}
+\subsection{Erddruck für die Standsicherheit}
+\hinweis{Annahme}{Der Erddruck wirkt direkt auf die Rückseite der Mauer, geneigt, wo sie es ist, mit der Reibung einer rauen Wand (SIA 267:2013, 12.4.2.2).}
+\hinweis{Annahme}{Die Wand im Schnitt, je Meter Länge. Die Tiefe z zählt ab dem Kopf der Wand lotrecht nach unten; die Schichten liegen vom Kopf an waagrecht untereinander, das Gelände beginnt am Kopf und ist um β geneigt. Die Auflast liegt unbegrenzt und gleichmässig auf dem Gelände, je Fläche im Grundriss; unter dem Grundwasserspiegel steht das Wasser hydrostatisch.}
+\hinweis{Annahme}{α ist positiv, wo der Kopf der Wand über den Boden hängt, β, wo das Gelände von der Wand weg steigt, δ, wo der Boden an der Wand absinkt (Kap. 9.3.13, Bild 9.3.12 und 9.3.13). e\_h drückt gegen die Wand, e\_v ist positiv, wo der Boden die Wand nach unten zieht.}
+\hinweis{Annahme}{Der Erddruck ist eine Einwirkung aus dem Baugrund: gerechnet mit den charakteristischen Werten des Bodens (SIA 261:2020, 4.3.2.1, Gl. (2)), bemessen mit dem Lastbeiwert der SIA 260 (SIA 267:2013, 5.3.3.1). Die Partialfaktoren γ\_φ und γ\_c (SIA 267:2013, Tabelle 1) gehen darum nicht ein.}
+\subsubsection{Wand und Boden}
+\noindent\textbf{Wand}
+\begin{longtable}{rrrrrrr}
+\hline
+$H\ [\mathrm{m}]$ & $\alpha\ [^\circ]$ & $\beta\ [^\circ]$ & $q_G\ [\mathrm{kN/m^2}]$ & $q_Q\ [\mathrm{kN/m^2}]$ & $t_w\ [\mathrm{m}]$ & $\gamma_w\ [\mathrm{kN/m^3}]$ \\
+\hline
+\endhead
+$3.50$ & $4.9$ & $0.0$ & $0.0$ & $5.0$ & $2.00$ & $10.0$ \\
+\hline
+\end{longtable}
+Gerechnet wird der aktive Erddruck. Die Wand ist rau: δ = 2/3 · φ'\_k beim aktiven Erddruck, δ = β beim Ruhedruck, δ = −φ'\_k / 2 beim Erdwiderstand (SIA 267:2013, 12.4.2.2, Gl. (74) bis (76)).
+
+\noindent\textbf{Schichten}
+\begin{longtable}{rrrrrrrrr}
+\hline
+Schicht & Verhalten & $z_o\ [\mathrm{m}]$ & $z_u\ [\mathrm{m}]$ & $\gamma\ [\mathrm{kN/m^3}]$ & $\gamma_g\ [\mathrm{kN/m^3}]$ & $\varphi'_k\ [^\circ]$ & $c'_k\ [\mathrm{kN/m^2}]$ & $s_{u,k}\ [\mathrm{kN/m^2}]$ \\
+\hline
+\endhead
+Kies & drainiert & $0.00$ & $2.80$ & $20.0$ & $21.0$ & $34.0$ & $0.0$ & – \\
+Hangschutt & drainiert & $2.80$ & $3.50$ & $21.0$ & $22.0$ & $35.0$ & $4.0$ & – \\
+\hline
+\end{longtable}
+\subsubsection{Beiwerte}
+\noindent\textbf{Aktiver Erddruck nach Coulomb} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_a = \frac{\cos^2(\varphi' + \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 + \sqrt{\dfrac{\sin(\varphi' + \delta) \cdot \sin(\varphi' - \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+\end{equation*}
+\noindent\textbf{Waagrecht und lotrecht} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck}
+\begin{longtable}{rrrrrr}
+\hline
+Schicht & $\varphi\ [^\circ]$ & $\delta\ [^\circ]$ & $K$ & $K_h$ & $K_v$ \\
+\hline
+\endhead
+Kies & $34.0$ & $22.7$ & $0.221$ & $0.211$ & $0.068$ \\
+Hangschutt & $35.0$ & $23.3$ & $0.212$ & $0.201$ & $0.067$ \\
+\hline
+\end{longtable}
+\subsubsection{Verlauf über die Tiefe}
+\noindent\textbf{Spannungen im Boden} \hfill \normref{Kap. 9.3.12, 9.3.16}
+\begin{equation*}
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck} \hfill \normref{SIA 261:2020, 4.3.2.3, Gl. (3), (4)}
+\begin{equation*}
+e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot \sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)
+\end{equation*}
+Wo der aktive Erddruck mit Kohäsion unter 5 kN/m² läge, gilt 5 kN/m² (SIA 261:2020, 4.3.2.2). Bis wohin, ist nach Vorgabe, nicht nachgeschlagen: bis der Rechenwert 5 kN/m² erreicht – so springt der Verlauf nicht.
+
+Was die veränderliche Auflast beiträgt, ist der Erddruck mit ihr weniger der ohne sie; wo sie die Zugzone verschiebt, kann das stellenweise negativ sein.
+
+\noindent\textbf{Verlauf, charakteristisch}
+\begin{longtable}{rrrrrrr}
+\hline
+$z\ [\mathrm{m}]$ & Schicht & $\sigma_v\ [\mathrm{kN/m^2}]$ & $u\ [\mathrm{kN/m^2}]$ & $e_h\ [\mathrm{kN/m^2}]$ & $e_v\ [\mathrm{kN/m^2}]$ & $w\ [\mathrm{kN/m^2}]$ \\
+\hline
+\endhead
+$0.00$ & Kies & $0.00$ & $0.00$ & $1.05$ & $0.34$ & $0.00$ \\
+$2.00$ & Kies & $40.00$ & $0.00$ & $9.48$ & $3.04$ & $0.00$ \\
+$2.80$ & Kies & $56.80$ & $8.00$ & $11.34$ & $3.63$ & $8.00$ \\
+$2.80$ & Hangschutt & $56.80$ & $8.00$ & $7.21$ & $2.40$ & $8.00$ \\
+$3.50$ & Hangschutt & $72.20$ & $15.00$ & $8.90$ & $2.97$ & $15.00$ \\
+\hline
+\end{longtable}
+\subsubsection{Resultierende}
+\noindent\textbf{Kraft und Angriffspunkt je Meter Wand}
+\begin{equation*}
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+\end{equation*}
+Das Wasser drückt normal zur Wand: lotrecht −tan α mal so viel wie waagrecht.
+
+\noindent\textbf{Charakteristisch}
+\begin{longtable}{rrrrr}
+\hline
+Ursache & $E_h\ [\mathrm{kN/m}]$ & $E_v\ [\mathrm{kN/m}]$ & $z_h\ [\mathrm{m}]$ & $z_v\ [\mathrm{m}]$ \\
+\hline
+\endhead
+Boden mit ständiger Auflast & $20.8$ & $6.7$ & $2.15$ & $2.16$ \\
+Veränderliche Auflast & $3.7$ & $1.2$ & $1.74$ & $1.75$ \\
+Wasser & $11.2$ & $-1.0$ & $3.00$ & $3.00$ \\
+Zusammen & $35.8$ & $7.0$ & $2.38$ & $1.98$ \\
+\hline
+\end{longtable}
+\subsection{Erddruck für Beton und Gebrauch}
+Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt in der Regel mindestens der erhöhte aktive Erddruck (SIA 267:2013, 12.4.3.2, 12.4.3.3). Mit ihm rechnet auch der Beton.
+
+\subsubsection{Wand und Boden}
+\noindent\textbf{Wand}
+\begin{longtable}{rrrrrrr}
+\hline
+$H\ [\mathrm{m}]$ & $\alpha\ [^\circ]$ & $\beta\ [^\circ]$ & $q_G\ [\mathrm{kN/m^2}]$ & $q_Q\ [\mathrm{kN/m^2}]$ & $t_w\ [\mathrm{m}]$ & $\gamma_w\ [\mathrm{kN/m^3}]$ \\
+\hline
+\endhead
+$3.50$ & $4.9$ & $0.0$ & $0.0$ & $5.0$ & $2.00$ & $10.0$ \\
+\hline
+\end{longtable}
+Gerechnet wird der erhöhte aktive Erddruck, mit μ = 0.5 zwischen aktivem Erddruck und Ruhedruck. Die Wand ist rau: δ = 2/3 · φ'\_k beim aktiven Erddruck, δ = β beim Ruhedruck, δ = −φ'\_k / 2 beim Erdwiderstand (SIA 267:2013, 12.4.2.2, Gl. (74) bis (76)).
+
+\noindent\textbf{Schichten}
+\begin{longtable}{rrrrrrrrr}
+\hline
+Schicht & Verhalten & $z_o\ [\mathrm{m}]$ & $z_u\ [\mathrm{m}]$ & $\gamma\ [\mathrm{kN/m^3}]$ & $\gamma_g\ [\mathrm{kN/m^3}]$ & $\varphi'_k\ [^\circ]$ & $c'_k\ [\mathrm{kN/m^2}]$ & $s_{u,k}\ [\mathrm{kN/m^2}]$ \\
+\hline
+\endhead
+Kies & drainiert & $0.00$ & $2.80$ & $20.0$ & $21.0$ & $34.0$ & $0.0$ & – \\
+Hangschutt & drainiert & $2.80$ & $3.50$ & $21.0$ & $22.0$ & $35.0$ & $4.0$ & – \\
+\hline
+\end{longtable}
+\subsubsection{Beiwerte}
+\noindent\textbf{Aktiver Erddruck nach Coulomb} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_a = \frac{\cos^2(\varphi' + \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 + \sqrt{\dfrac{\sin(\varphi' + \delta) \cdot \sin(\varphi' - \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+\end{equation*}
+\noindent\textbf{Ruhedruckbeiwert für normal konsolidierten Boden} \hfill \normref{SIA 261:2020, 4.3.2.4, Gl. (5)}
+\begin{equation*}
+K_0 = \frac{(1 - \sin\varphi'_k) \cdot (1 + \sin\beta)}{\cos\beta}
+\end{equation*}
+\noindent\textbf{Waagrecht und lotrecht} \hfill \normref{Kap. 9.3.13}
+\begin{equation*}
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck}
+\begin{longtable}{rrrrrr}
+\hline
+Schicht & $\varphi\ [^\circ]$ & $\delta\ [^\circ]$ & $K$ & $K_h$ & $K_v$ \\
+\hline
+\endhead
+Kies & $34.0$ & $22.7$ & $0.221$ & $0.211$ & $0.068$ \\
+Hangschutt & $35.0$ & $23.3$ & $0.212$ & $0.201$ & $0.067$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Ruhedruck}
+\begin{longtable}{rrrrrr}
+\hline
+Schicht & $\varphi\ [^\circ]$ & $\delta\ [^\circ]$ & $K$ & $K_h$ & $K_v$ \\
+\hline
+\endhead
+Kies & $34.0$ & $0.0$ & $0.441$ & $0.439$ & $-0.038$ \\
+Hangschutt & $35.0$ & $0.0$ & $0.426$ & $0.425$ & $-0.036$ \\
+\hline
+\end{longtable}
+\subsubsection{Verlauf über die Tiefe}
+\noindent\textbf{Spannungen im Boden} \hfill \normref{Kap. 9.3.12, 9.3.16}
+\begin{equation*}
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+\end{equation*}
+\noindent\textbf{Aktiver Erddruck} \hfill \normref{SIA 261:2020, 4.3.2.3, Gl. (3), (4)}
+\begin{equation*}
+e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot \sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)
+\end{equation*}
+\noindent\textbf{Ruhedruck} \hfill \normref{SIA 261:2020, 4.3.2.4, Gl. (5)}
+\begin{equation*}
+e_{0h} = K_{0h} \cdot (\sigma'_v + q), \quad e_{0v} = e_{0h} \cdot \tan(\delta - \alpha)
+\end{equation*}
+\noindent\textbf{Erhöht aktiv, je Komponente} \hfill \normref{nach Vorgabe, nicht nachgeschlagen}
+\begin{equation*}
+e = e_a + \mu \cdot (e_0 - e_a)
+\end{equation*}
+\hinweis{Annahme}{Der Anteil μ ist nach Vorgabe, nicht nachgeschlagen; vorgegeben ist μ = 0.5, das Mittel aus aktivem Erddruck und Ruhedruck.}
+Der Ruhedruck rechnet ohne Kohäsion.
+
+An der geneigten Wand gilt K\_0 wie an einer lotrechten, unter δ zur Normalen der Wand – nach Vorgabe, nicht nachgeschlagen.
+
+Wo der aktive Erddruck mit Kohäsion unter 5 kN/m² läge, gilt 5 kN/m² (SIA 261:2020, 4.3.2.2). Bis wohin, ist nach Vorgabe, nicht nachgeschlagen: bis der Rechenwert 5 kN/m² erreicht – so springt der Verlauf nicht.
+
+Was die veränderliche Auflast beiträgt, ist der Erddruck mit ihr weniger der ohne sie; wo sie die Zugzone verschiebt, kann das stellenweise negativ sein.
+
+\noindent\textbf{Verlauf, charakteristisch}
+\begin{longtable}{rrrrrrr}
+\hline
+$z\ [\mathrm{m}]$ & Schicht & $\sigma_v\ [\mathrm{kN/m^2}]$ & $u\ [\mathrm{kN/m^2}]$ & $e_h\ [\mathrm{kN/m^2}]$ & $e_v\ [\mathrm{kN/m^2}]$ & $w\ [\mathrm{kN/m^2}]$ \\
+\hline
+\endhead
+$0.00$ & Kies & $0.00$ & $0.00$ & $1.62$ & $0.07$ & $0.00$ \\
+$2.00$ & Kies & $40.00$ & $0.00$ & $14.62$ & $0.67$ & $0.00$ \\
+$2.80$ & Kies & $56.80$ & $8.00$ & $17.48$ & $0.80$ & $8.00$ \\
+$2.80$ & Hangschutt & $56.80$ & $8.00$ & $15.04$ & $0.22$ & $8.00$ \\
+$3.50$ & Hangschutt & $72.20$ & $15.00$ & $17.66$ & $0.35$ & $15.00$ \\
+\hline
+\end{longtable}
+\subsubsection{Resultierende}
+\noindent\textbf{Kraft und Angriffspunkt je Meter Wand}
+\begin{equation*}
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+\end{equation*}
+Das Wasser drückt normal zur Wand: lotrecht −tan α mal so viel wie waagrecht.
+
+\noindent\textbf{Charakteristisch}
+\begin{longtable}{rrrrr}
+\hline
+Ursache & $E_h\ [\mathrm{kN/m}]$ & $E_v\ [\mathrm{kN/m}]$ & $z_h\ [\mathrm{m}]$ & $z_v\ [\mathrm{m}]$ \\
+\hline
+\endhead
+Boden mit ständiger Auflast & $34.9$ & $1.3$ & $2.23$ & $2.00$ \\
+Veränderliche Auflast & $5.6$ & $0.3$ & $1.74$ & $1.76$ \\
+Wasser & $11.2$ & $-1.0$ & $3.00$ & $3.00$ \\
+Zusammen & $51.8$ & $0.6$ & $2.35$ & $0.20$ \\
+\hline
+\end{longtable}
+\subsubsection{Wasser}
+\hinweis{Annahme}{Hinten und vorn drückt das Wasser waagrecht, mit demselben Lastbeiwert (SIA 267:2013, 12.5.2.1, (80), (81)). Unter der Sohle hebt es, zwischen beiden Spiegeln geradlinig verteilt – nach Vorgabe, nicht nachgeschlagen.}
+\subsection{Kräfte an der Sohle}
+N drückt nach unten, T schiebt nach vorn, M dreht um die Mitte der Sohle und ist positiv, wo es die Pressung an der Vorderkante hebt. Alle Kräfte je Meter Mauer.
+
+\noindent\textbf{Summe an der Sohle}
+\begin{equation*}
+N = \sum \gamma \cdot N_k, \quad T = \sum \gamma \cdot T_k, \quad M = \sum \gamma \cdot M_k
+\end{equation*}
+\subsubsection{Gewicht ungünstig, γ\_G,sup}
+Für Grundbruch und Gleiten: das Gewicht ungünstig, mit den veränderlichen lotrechten Lasten.
+
+\noindent\textbf{Einwirkungen, charakteristisch, und ihre Beiwerte}
+\begin{longtable}{rrrrr}
+\hline
+Einwirkung & $N_k\ [\mathrm{kN/m}]$ & $T_k\ [\mathrm{kN/m}]$ & $M_k\ [\mathrm{kNm/m}]$ & $\gamma$ \\
+\hline
+\endhead
+Mauer & $134.4$ & $0.0$ & $-37.8$ & $1.35$ \\
+Boden auf der Vorderseite & $1.7$ & $0.0$ & $1.5$ & $1.35$ \\
+Veränderliche Normalkraft am Kopf & $5.0$ & $0.0$ & $-3.0$ & $1.50$ \\
+Veränderliche Kraft und Moment am Kopf & $0.0$ & $1.0$ & $3.5$ & $1.50$ \\
+Erddruck aus Boden und ständiger Auflast & $6.7$ & $20.8$ & $20.9$ & $1.35$ \\
+Erddruck aus veränderlicher Auflast & $1.2$ & $3.7$ & $5.1$ & $1.35$ \\
+Wasserdruck hinten & $-1.0$ & $11.2$ & $6.6$ & $1.20$ \\
+Wasserdruck vorn & $0.0$ & $-0.8$ & $-0.1$ & $1.20$ \\
+Auftrieb unter der Sohle & $-18.1$ & $0.0$ & $3.3$ & $0.90$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Normalkraft an der Sohle}
+\begin{equation*}
+N_S = 184.6\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Schub in der Sohle}
+\begin{equation*}
+T_S = 47.1\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Moment um die Mitte der Sohle, positiv nach vorn}
+\begin{equation*}
+M_S = -2.4\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Grösste Pressung} \hfill \normref{SIA 267:2013, 8.4.4.5; Kap. 11.4}
+\begin{equation*}
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{184.6\,\mathrm{kN}/\mathrm{m}}{1.9\,\mathrm{m}} + \frac{6 \cdot \left|-2.4\,\mathrm{kNm}/\mathrm{m}\right|}{\left(1.9\,\mathrm{m}\right)^{2}} = 101\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Kleinste Pressung} \hfill \normref{SIA 267:2013, 8.4.4.5; Kap. 11.4}
+\begin{equation*}
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{184.6\,\mathrm{kN}/\mathrm{m}}{1.9\,\mathrm{m}} - \frac{6 \cdot \left|-2.4\,\mathrm{kNm}/\mathrm{m}\right|}{\left(1.9\,\mathrm{m}\right)^{2}} = 93.2\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\subsubsection{Gewicht günstig, γ\_G,inf}
+Für Grundbruch und Gleiten: das Gewicht günstig, ohne die veränderlichen lotrechten Lasten.
+
+\noindent\textbf{Einwirkungen, charakteristisch, und ihre Beiwerte}
+\begin{longtable}{rrrrr}
+\hline
+Einwirkung & $N_k\ [\mathrm{kN/m}]$ & $T_k\ [\mathrm{kN/m}]$ & $M_k\ [\mathrm{kNm/m}]$ & $\gamma$ \\
+\hline
+\endhead
+Mauer & $134.4$ & $0.0$ & $-37.8$ & $1.00$ \\
+Boden auf der Vorderseite & $1.7$ & $0.0$ & $1.5$ & $1.00$ \\
+Veränderliche Normalkraft am Kopf & $5.0$ & $0.0$ & $-3.0$ & $0.00$ \\
+Veränderliche Kraft und Moment am Kopf & $0.0$ & $1.0$ & $3.5$ & $1.50$ \\
+Erddruck aus Boden und ständiger Auflast & $6.7$ & $20.8$ & $20.9$ & $1.35$ \\
+Erddruck aus veränderlicher Auflast & $1.2$ & $3.7$ & $5.1$ & $1.35$ \\
+Wasserdruck hinten & $-1.0$ & $11.2$ & $6.6$ & $1.20$ \\
+Wasserdruck vorn & $0.0$ & $-0.8$ & $-0.1$ & $1.20$ \\
+Auftrieb unter der Sohle & $-18.1$ & $0.0$ & $3.3$ & $1.20$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Normalkraft an der Sohle}
+\begin{equation*}
+N_S = 124\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Schub in der Sohle}
+\begin{equation*}
+T_S = 47.1\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Moment um die Mitte der Sohle, positiv nach vorn}
+\begin{equation*}
+M_S = 15.8\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Grösste Pressung} \hfill \normref{SIA 267:2013, 8.4.4.5; Kap. 11.4}
+\begin{equation*}
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{124\,\mathrm{kN}/\mathrm{m}}{1.9\,\mathrm{m}} + \frac{6 \cdot \left|15.8\,\mathrm{kNm}/\mathrm{m}\right|}{\left(1.9\,\mathrm{m}\right)^{2}} = 91.6\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Kleinste Pressung} \hfill \normref{SIA 267:2013, 8.4.4.5; Kap. 11.4}
+\begin{equation*}
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{124\,\mathrm{kN}/\mathrm{m}}{1.9\,\mathrm{m}} - \frac{6 \cdot \left|15.8\,\mathrm{kNm}/\mathrm{m}\right|}{\left(1.9\,\mathrm{m}\right)^{2}} = 38.9\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\subsubsection{Kippen, Typ 1}
+Für das Kippen, Grenzzustand Typ 1: das Gewicht günstig; eine veränderliche lotrechte Last zählt nur, wo sie die Ausmitte vergrössert.
+
+\noindent\textbf{Einwirkungen, charakteristisch, und ihre Beiwerte}
+\begin{longtable}{rrrrr}
+\hline
+Einwirkung & $N_k\ [\mathrm{kN/m}]$ & $T_k\ [\mathrm{kN/m}]$ & $M_k\ [\mathrm{kNm/m}]$ & $\gamma$ \\
+\hline
+\endhead
+Mauer & $134.4$ & $0.0$ & $-37.8$ & $0.90$ \\
+Boden auf der Vorderseite & $1.7$ & $0.0$ & $1.5$ & $0.90$ \\
+Veränderliche Normalkraft am Kopf & $5.0$ & $0.0$ & $-3.0$ & $0.00$ \\
+Veränderliche Kraft und Moment am Kopf & $0.0$ & $1.0$ & $3.5$ & $1.50$ \\
+Erddruck aus Boden und ständiger Auflast & $6.7$ & $20.8$ & $20.9$ & $1.35$ \\
+Erddruck aus veränderlicher Auflast & $1.2$ & $3.7$ & $5.1$ & $1.35$ \\
+Wasserdruck hinten & $-1.0$ & $11.2$ & $6.6$ & $1.05$ \\
+Wasserdruck vorn & $0.0$ & $-0.8$ & $-0.1$ & $1.05$ \\
+Auftrieb unter der Sohle & $-18.1$ & $0.0$ & $3.3$ & $1.05$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Normalkraft an der Sohle}
+\begin{equation*}
+N_S = 113.2\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Moment um die Mitte der Sohle, positiv nach vorn}
+\begin{equation*}
+M_S = 18\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Grösste Pressung} \hfill \normref{SIA 267:2013, 8.4.4.5; Kap. 11.4}
+\begin{equation*}
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{113.2\,\mathrm{kN}/\mathrm{m}}{1.9\,\mathrm{m}} + \frac{6 \cdot \left|18\,\mathrm{kNm}/\mathrm{m}\right|}{\left(1.9\,\mathrm{m}\right)^{2}} = 89.5\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Kleinste Pressung} \hfill \normref{SIA 267:2013, 8.4.4.5; Kap. 11.4}
+\begin{equation*}
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{113.2\,\mathrm{kN}/\mathrm{m}}{1.9\,\mathrm{m}} - \frac{6 \cdot \left|18\,\mathrm{kNm}/\mathrm{m}\right|}{\left(1.9\,\mathrm{m}\right)^{2}} = 29.7\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\subsubsection{Gebrauch, für den Kern}
+Im Gebrauch, für den Kern: alles einfach, die veränderlichen Lasten mal ψ; eine veränderliche lotrechte Last zählt nur, wo sie die Ausmitte vergrössert.
+
+\noindent\textbf{Einwirkungen, charakteristisch, und ihre Beiwerte}
+\begin{longtable}{rrrrr}
+\hline
+Einwirkung & $N_k\ [\mathrm{kN/m}]$ & $T_k\ [\mathrm{kN/m}]$ & $M_k\ [\mathrm{kNm/m}]$ & $\gamma$ \\
+\hline
+\endhead
+Mauer & $134.4$ & $0.0$ & $-37.8$ & $1.00$ \\
+Boden auf der Vorderseite & $1.7$ & $0.0$ & $1.5$ & $1.00$ \\
+Veränderliche Normalkraft am Kopf & $5.0$ & $0.0$ & $-3.0$ & $0.00$ \\
+Veränderliche Kraft und Moment am Kopf & $0.0$ & $1.0$ & $3.5$ & $1.00$ \\
+Erddruck aus Boden und ständiger Auflast & $1.3$ & $34.9$ & $42.8$ & $1.00$ \\
+Erddruck aus veränderlicher Auflast & $0.3$ & $5.6$ & $9.6$ & $1.00$ \\
+Wasserdruck hinten & $-1.0$ & $11.2$ & $6.6$ & $1.00$ \\
+Wasserdruck vorn & $0.0$ & $-0.8$ & $-0.1$ & $1.00$ \\
+Auftrieb unter der Sohle & $-18.1$ & $0.0$ & $3.3$ & $1.00$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Normalkraft an der Sohle}
+\begin{equation*}
+N_S = 118.7\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Moment um die Mitte der Sohle, positiv nach vorn}
+\begin{equation*}
+M_S = 29.5\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Grösste Pressung} \hfill \normref{SIA 267:2013, 8.4.4.5; Kap. 11.4}
+\begin{equation*}
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{118.7\,\mathrm{kN}/\mathrm{m}}{1.9\,\mathrm{m}} + \frac{6 \cdot \left|29.5\,\mathrm{kNm}/\mathrm{m}\right|}{\left(1.9\,\mathrm{m}\right)^{2}} = 111.5\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Kleinste Pressung} \hfill \normref{SIA 267:2013, 8.4.4.5; Kap. 11.4}
+\begin{equation*}
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{118.7\,\mathrm{kN}/\mathrm{m}}{1.9\,\mathrm{m}} - \frac{6 \cdot \left|29.5\,\mathrm{kNm}/\mathrm{m}\right|}{\left(1.9\,\mathrm{m}\right)^{2}} = 13.4\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\subsubsection{Gebrauch, für die Setzung}
+Im Gebrauch, für die Setzung: alles einfach, die veränderlichen Lasten mal ψ.
+
+\noindent\textbf{Einwirkungen, charakteristisch, und ihre Beiwerte}
+\begin{longtable}{rrrrr}
+\hline
+Einwirkung & $N_k\ [\mathrm{kN/m}]$ & $T_k\ [\mathrm{kN/m}]$ & $M_k\ [\mathrm{kNm/m}]$ & $\gamma$ \\
+\hline
+\endhead
+Mauer & $134.4$ & $0.0$ & $-37.8$ & $1.00$ \\
+Boden auf der Vorderseite & $1.7$ & $0.0$ & $1.5$ & $1.00$ \\
+Veränderliche Normalkraft am Kopf & $5.0$ & $0.0$ & $-3.0$ & $1.00$ \\
+Veränderliche Kraft und Moment am Kopf & $0.0$ & $1.0$ & $3.5$ & $1.00$ \\
+Erddruck aus Boden und ständiger Auflast & $1.3$ & $34.9$ & $42.8$ & $1.00$ \\
+Erddruck aus veränderlicher Auflast & $0.3$ & $5.6$ & $9.6$ & $1.00$ \\
+Wasserdruck hinten & $-1.0$ & $11.2$ & $6.6$ & $1.00$ \\
+Wasserdruck vorn & $0.0$ & $-0.8$ & $-0.1$ & $1.00$ \\
+Auftrieb unter der Sohle & $-18.1$ & $0.0$ & $3.3$ & $1.00$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Normalkraft an der Sohle}
+\begin{equation*}
+N_S = 123.7\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Moment um die Mitte der Sohle, positiv nach vorn}
+\begin{equation*}
+M_S = 26.5\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Grösste Pressung} \hfill \normref{SIA 267:2013, 8.4.4.5; Kap. 11.4}
+\begin{equation*}
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{123.7\,\mathrm{kN}/\mathrm{m}}{1.9\,\mathrm{m}} + \frac{6 \cdot \left|26.5\,\mathrm{kNm}/\mathrm{m}\right|}{\left(1.9\,\mathrm{m}\right)^{2}} = 109.1\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Kleinste Pressung} \hfill \normref{SIA 267:2013, 8.4.4.5; Kap. 11.4}
+\begin{equation*}
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{123.7\,\mathrm{kN}/\mathrm{m}}{1.9\,\mathrm{m}} - \frac{6 \cdot \left|26.5\,\mathrm{kNm}/\mathrm{m}\right|}{\left(1.9\,\mathrm{m}\right)^{2}} = 21\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\subsection{Kräfte in der Mauer}
+\hinweis{Annahme}{Unbewehrter Beton passt für massive Teile, die vor allem Druck tragen, ohne wesentliches Erdbeben und ohne Zwang (SIA 262:2025, 5.5.1.1). Seine Zugfestigkeit zählt nicht.}
+\hinweis{Annahme}{Geschnitten wird in 10 waagrechten Fugen gleichen Abstands. Über jeder wirkt, was an der Sohle auf die ganze Mauer wirkt, mit dem Erddruck für Beton und Gebrauch; auch in die Fuge drückt das Wasser. Gerechnet wird mit γ\_G,sup = 1.35 und γ\_G,inf = 1.00, je mit und ohne die veränderliche Normalkraft am Kopf mit γ\_Q = 1.50 – nach Vorgabe, nicht nachgeschlagen.}
+\noindent\textbf{Die Fugen, z ab der Oberkante: Dicke, Kräfte im Fall mit der grössten Ausmitte und die Ausmitte im Gebrauch}
+\begin{longtable}{rrrrrr}
+\hline
+$z\ [\mathrm{m}]$ & $d\ [\mathrm{m}]$ & $N_{Ed}\ [\mathrm{kN/m}]$ & $V_{Ed}\ [\mathrm{kN/m}]$ & $e_{Ed}\ [\mathrm{m}]$ & $e_{ser}\ [\mathrm{m}]$ \\
+\hline
+\endhead
+$0.35$ & $1.36$ & $11.2$ & $2.8$ & $0.031$ & $0.012$ \\
+$0.70$ & $1.42$ & $23.0$ & $5.2$ & $0.027$ & $-0.020$ \\
+$1.05$ & $1.48$ & $35.4$ & $8.6$ & $0.032$ & $-0.024$ \\
+$1.40$ & $1.54$ & $48.2$ & $13.2$ & $0.047$ & $-0.021$ \\
+$1.75$ & $1.60$ & $61.7$ & $18.8$ & $0.070$ & $-0.012$ \\
+$2.10$ & $1.66$ & $74.7$ & $25.5$ & $0.106$ & $0.031$ \\
+$2.45$ & $1.72$ & $85.5$ & $34.0$ & $0.166$ & $0.067$ \\
+$2.80$ & $1.78$ & $96.4$ & $44.6$ & $0.240$ & $0.114$ \\
+$3.15$ & $1.84$ & $107.2$ & $56.1$ & $0.334$ & $0.176$ \\
+$3.50$ & $1.90$ & $115.4$ & $68.8$ & $0.447$ & $0.249$ \\
+\hline
+\end{longtable}
+\subsubsection{Nicht gerechnet}
+\hinweis{Hinweis}{Ohne Bewehrung verteilt nichts die Risse aus Schwinden und Temperatur: Dilatationsfugen quer zur Mauer helfen (SIA 262:2025, 5.4.1).}
+\hinweis{Hinweis}{Nicht gerechnet ist der Druck, den das Verdichten hinter der Mauer gibt (SIA 267:2013, 12.4.3.6).}
+\hinweis{Hinweis}{Ob der ganze Hang mit der Mauer abrutscht, prüft diese App nicht: das rechnet die App «Böschung».}
+\subsection{Kippen}
+An der Sohle, aus der Rechnung der Mauer – Kippen, Typ 1.
+
+\noindent\textbf{Normalkraft an der Sohle}
+\begin{equation*}
+N_S = 113.2\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Moment um die Mitte der Sohle, positiv nach vorn}
+\begin{equation*}
+M_S = 18\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Ausmitte}
+\begin{equation*}
+e = \frac{M_S}{N_S} = \frac{18\,\mathrm{kNm}/\mathrm{m}}{113.2\,\mathrm{kN}/\mathrm{m}} = 0.159\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Breite der Sohle}
+\begin{equation*}
+B = a_V + d_o + a_H = 0.9\,\mathrm{m} + 1.3\,\mathrm{m} + \left(-0.3\,\mathrm{m}\right) = 1.9\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Grenzausmitte: die doppelte Kernweite} \hfill \normref{SIA 267:2013, 8.5.3.6, (38)}
+\begin{equation*}
+e_{gr} = \frac{B}{3} = \frac{1.9\,\mathrm{m}}{3} = 0.633\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Die Fuge klafft höchstens bis zur Achse}
+\begin{equation*}
+\left|e\right| = 0.159\,\mathrm{m} \quad \le \quad e_{gr} = 0.633\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,KF} = \frac{e_{gr}}{\left|e\right|} = \frac{0.633\,\mathrm{m}}{0.159\,\mathrm{m}} = 3.99 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Resultierende im Kern}
+An der Sohle, aus der Rechnung der Mauer – Gebrauch, für den Kern.
+
+\noindent\textbf{Normalkraft an der Sohle}
+\begin{equation*}
+N_S = 118.7\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Moment um die Mitte der Sohle, positiv nach vorn}
+\begin{equation*}
+M_S = 29.5\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Ausmitte}
+\begin{equation*}
+e = \frac{M_S}{N_S} = \frac{29.5\,\mathrm{kNm}/\mathrm{m}}{118.7\,\mathrm{kN}/\mathrm{m}} = 0.249\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Breite der Sohle}
+\begin{equation*}
+B = a_V + d_o + a_H = 0.9\,\mathrm{m} + 1.3\,\mathrm{m} + \left(-0.3\,\mathrm{m}\right) = 1.9\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Kernweite} \hfill \normref{Kap. 11.4}
+\begin{equation*}
+e_K = \frac{B}{6} = \frac{1.9\,\mathrm{m}}{6} = 0.317\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Die Resultierende liegt im Kern}
+\begin{equation*}
+\left|e\right| = 0.249\,\mathrm{m} \quad \le \quad e_K = 0.317\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,KW} = \frac{e_K}{\left|e\right|} = \frac{0.317\,\mathrm{m}}{0.249\,\mathrm{m}} = 1.27 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Exzentrischer Druck in der Mauer}
+Geschnitten in 10 waagrechten Fugen gleichen Abstands, die unterste an der Sohle; hier die massgebende.
+
+Massgebend: Gewicht günstig, γ\_G,inf, ohne veränderliche lotrechte Last.
+
+\noindent\textbf{Tiefe der Fuge unter der Oberkante der Mauer}
+\begin{equation*}
+z = 3.5\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Was über der Fuge wirkt, charakteristisch, und die Beiwerte}
+\begin{longtable}{rrrrr}
+\hline
+Einwirkung & $N_k\ [\mathrm{kN/m}]$ & $T_k\ [\mathrm{kN/m}]$ & $M_k\ [\mathrm{kNm/m}]$ & $\gamma$ \\
+\hline
+\endhead
+Mauer & $134.4$ & $0.0$ & $-37.8$ & $1.00$ \\
+Boden auf der Vorderseite & $1.7$ & $0.0$ & $1.5$ & $1.00$ \\
+Veränderliche Normalkraft am Kopf & $5.0$ & $0.0$ & $-3.0$ & $0.00$ \\
+Veränderliche Kraft und Moment am Kopf & $0.0$ & $1.0$ & $3.5$ & $1.50$ \\
+Erddruck aus Boden und ständiger Auflast & $1.3$ & $34.9$ & $42.8$ & $1.35$ \\
+Erddruck aus veränderlicher Auflast & $0.3$ & $5.6$ & $9.6$ & $1.35$ \\
+Wasserdruck hinten & $-1.0$ & $11.2$ & $6.6$ & $1.20$ \\
+Wasserdruck vorn & $0.0$ & $-0.8$ & $-0.1$ & $1.20$ \\
+Auftrieb unter der Sohle & $-18.1$ & $0.0$ & $3.3$ & $1.20$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Dicke der Mauer in der Fuge}
+\begin{equation*}
+d = d_o + \left(a_V + a_H\right) \cdot \frac{z}{H} = 1.3\,\mathrm{m} + \left(0.9\,\mathrm{m} + \left(-0.3\,\mathrm{m}\right)\right) \cdot \frac{3.5\,\mathrm{m}}{3.5\,\mathrm{m}} = 1.9\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Normalkraft in der Fuge}
+\begin{equation*}
+N_{Ed} = 115.4\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Moment um die Mitte der Fuge, positiv nach vorn}
+\begin{equation*}
+M_{Ed} = 51.6\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Ausmitte in der Fuge}
+\begin{equation*}
+e = \frac{M_{Ed}}{N_{Ed}} = \frac{51.6\,\mathrm{kNm}/\mathrm{m}}{115.4\,\mathrm{kN}/\mathrm{m}} = 0.447\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Druckfestigkeit des unbewehrten Betons} \hfill \normref{SIA 262:2025, 5.5.1.2}
+\begin{equation*}
+f_{cd,red} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+Der Beton zieht nicht: die Druckzone liegt mitten um die Resultierende und ist d − 2·|e| breit. Mit ihrer vollen Festigkeit folgt daraus die grösste Ausmitte.
+
+\noindent\textbf{Grösste Ausmitte, die der Beton trägt} \hfill \normref{SIA 262:2025, 5.5.1.3}
+\begin{equation*}
+e_{Rd} = \frac{d}{2} \cdot \left(1 - \frac{N_{Ed}}{d \cdot f_{cd,red}}\right) = \frac{1.9\,\mathrm{m}}{2} \cdot \left(1 - \frac{115.4\,\mathrm{kN}/\mathrm{m}}{1.9\,\mathrm{m} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 0.946\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Die Ausmitte höchstens so gross, wie der Beton trägt}
+\begin{equation*}
+\left|e\right| = 0.447\,\mathrm{m} \quad \le \quad e_{Rd} = 0.946\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,M-N} = \frac{e_{Rd}}{\left|e\right|} = \frac{0.946\,\mathrm{m}}{0.447\,\mathrm{m}} = 2.12 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Klaffende Fuge in der Mauer}
+Geschnitten in 10 waagrechten Fugen gleichen Abstands, die unterste an der Sohle; hier die massgebende.
+
+\noindent\textbf{Tiefe der Fuge unter der Oberkante der Mauer}
+\begin{equation*}
+z = 3.5\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Was über der Fuge wirkt, charakteristisch, und die Beiwerte}
+\begin{longtable}{rrrrr}
+\hline
+Einwirkung & $N_k\ [\mathrm{kN/m}]$ & $T_k\ [\mathrm{kN/m}]$ & $M_k\ [\mathrm{kNm/m}]$ & $\gamma$ \\
+\hline
+\endhead
+Mauer & $134.4$ & $0.0$ & $-37.8$ & $1.00$ \\
+Boden auf der Vorderseite & $1.7$ & $0.0$ & $1.5$ & $1.00$ \\
+Veränderliche Normalkraft am Kopf & $5.0$ & $0.0$ & $-3.0$ & $0.00$ \\
+Veränderliche Kraft und Moment am Kopf & $0.0$ & $1.0$ & $3.5$ & $1.00$ \\
+Erddruck aus Boden und ständiger Auflast & $1.3$ & $34.9$ & $42.8$ & $1.00$ \\
+Erddruck aus veränderlicher Auflast & $0.3$ & $5.6$ & $9.6$ & $1.00$ \\
+Wasserdruck hinten & $-1.0$ & $11.2$ & $6.6$ & $1.00$ \\
+Wasserdruck vorn & $0.0$ & $-0.8$ & $-0.1$ & $1.00$ \\
+Auftrieb unter der Sohle & $-18.1$ & $0.0$ & $3.3$ & $1.00$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Dicke der Mauer in der Fuge}
+\begin{equation*}
+d = d_o + \left(a_V + a_H\right) \cdot \frac{z}{H} = 1.3\,\mathrm{m} + \left(0.9\,\mathrm{m} + \left(-0.3\,\mathrm{m}\right)\right) \cdot \frac{3.5\,\mathrm{m}}{3.5\,\mathrm{m}} = 1.9\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Normalkraft in der Fuge}
+\begin{equation*}
+N_{ser} = 118.7\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Moment um die Mitte der Fuge, positiv nach vorn}
+\begin{equation*}
+M_{ser} = 29.5\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Ausmitte in der Fuge}
+\begin{equation*}
+e = \frac{M_{ser}}{N_{ser}} = \frac{29.5\,\mathrm{kNm}/\mathrm{m}}{118.7\,\mathrm{kN}/\mathrm{m}} = 0.249\,\mathrm{m}
+\end{equation*}
+\hinweis{Annahme}{Im Gebrauch darf eine Fuge in der Mauer höchstens bis zur Mitte klaffen – nach Vorgabe, nicht nachgeschlagen: beim unbewehrten Beton (SIA 262:2025, 5.5.1) steht keine Grenze.}
+\noindent\textbf{Grenze der Ausmitte im Gebrauch}
+\begin{equation*}
+e_{max} = \frac{d}{3} = \frac{1.9\,\mathrm{m}}{3} = 0.633\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Die Fuge klafft höchstens bis zur Mitte}
+\begin{equation*}
+\left|e\right| = 0.249\,\mathrm{m} \quad \le \quad e_{max} = 0.633\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,KL} = \frac{e_{max}}{\left|e\right|} = \frac{0.633\,\mathrm{m}}{0.249\,\mathrm{m}} = 2.55 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Abscheren in der Mauer}
+Geschnitten in 10 waagrechten Fugen gleichen Abstands, die unterste an der Sohle; hier die massgebende.
+
+Massgebend: Gewicht günstig, γ\_G,inf, ohne veränderliche lotrechte Last.
+
+\noindent\textbf{Tiefe der Fuge unter der Oberkante der Mauer}
+\begin{equation*}
+z = 3.5\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Was über der Fuge wirkt, charakteristisch, und die Beiwerte}
+\begin{longtable}{rrrrr}
+\hline
+Einwirkung & $N_k\ [\mathrm{kN/m}]$ & $T_k\ [\mathrm{kN/m}]$ & $M_k\ [\mathrm{kNm/m}]$ & $\gamma$ \\
+\hline
+\endhead
+Mauer & $134.4$ & $0.0$ & $-37.8$ & $1.00$ \\
+Boden auf der Vorderseite & $1.7$ & $0.0$ & $1.5$ & $1.00$ \\
+Veränderliche Normalkraft am Kopf & $5.0$ & $0.0$ & $-3.0$ & $0.00$ \\
+Veränderliche Kraft und Moment am Kopf & $0.0$ & $1.0$ & $3.5$ & $1.50$ \\
+Erddruck aus Boden und ständiger Auflast & $1.3$ & $34.9$ & $42.8$ & $1.35$ \\
+Erddruck aus veränderlicher Auflast & $0.3$ & $5.6$ & $9.6$ & $1.35$ \\
+Wasserdruck hinten & $-1.0$ & $11.2$ & $6.6$ & $1.20$ \\
+Wasserdruck vorn & $0.0$ & $-0.8$ & $-0.1$ & $1.20$ \\
+Auftrieb unter der Sohle & $-18.1$ & $0.0$ & $3.3$ & $1.20$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Dicke der Mauer in der Fuge}
+\begin{equation*}
+d = d_o + \left(a_V + a_H\right) \cdot \frac{z}{H} = 1.3\,\mathrm{m} + \left(0.9\,\mathrm{m} + \left(-0.3\,\mathrm{m}\right)\right) \cdot \frac{3.5\,\mathrm{m}}{3.5\,\mathrm{m}} = 1.9\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Schub in der Fuge}
+\begin{equation*}
+V_{Ed} = 68.8\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Normalkraft in der Fuge}
+\begin{equation*}
+N_{Ed} = 115.4\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Moment um die Mitte der Fuge, positiv nach vorn}
+\begin{equation*}
+M_{Ed} = 51.6\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Ausmitte in der Fuge}
+\begin{equation*}
+e = \frac{M_{Ed}}{N_{Ed}} = \frac{51.6\,\mathrm{kNm}/\mathrm{m}}{115.4\,\mathrm{kN}/\mathrm{m}} = 0.447\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Gedrückte Breite der Fuge} \hfill \normref{SIA 262:2025, 5.5.1.3}
+\begin{equation*}
+d_c = d - 2 \cdot \left|e\right| = 1.9\,\mathrm{m} - 2 \cdot 0.447\,\mathrm{m} = 1.006\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Druck in der Fuge, hier positiv}
+\begin{equation*}
+\sigma_d = \frac{N_{Ed}}{d_c} = \frac{115.4\,\mathrm{kN}/\mathrm{m}}{1.006\,\mathrm{m}} = 0.11\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Beiwert der Haftung, Betonierfuge rau} \hfill \normref{SIA 262:2025, 4.3.4.3.2, (54), Tabelle 11}
+\begin{equation*}
+k_{c\tau} = 0.5
+\end{equation*}
+\noindent\textbf{Beiwert der Reibung, Betonierfuge rau} \hfill \normref{SIA 262:2025, 4.3.4.3.2, (54), Tabelle 11}
+\begin{equation*}
+k_{c\sigma} = 0.7
+\end{equation*}
+\noindent\textbf{Schubfestigkeit der Fuge} \hfill \normref{SIA 262:2025, 4.3.4.3.2, (54), Tabelle 11}
+\begin{equation*}
+\begin{aligned}
+  \tau_{cd,red} &= \min\left(k_{c\tau} \cdot \tau_{cd} + k_{c\sigma} \cdot \sigma_d;\; 0.30 \cdot 0.5 \cdot f_{cd}\right) \\
+  &= \min\left(0.5 \cdot 1.1\,\mathrm{N}/\mathrm{mm}^{2} + 0.7 \cdot 0.11\,\mathrm{N}/\mathrm{mm}^{2};\; 0.30 \cdot 0.5 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right) \\
+  &= 0.63\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Widerstand gegen Abscheren}
+\begin{equation*}
+V_{Rd} = \tau_{cd,red} \cdot d_c = 0.63\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1.006\,\mathrm{m} = 631.7\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Schub gegen Widerstand der Fuge}
+\begin{equation*}
+V_{Ed} = 68.8\,\mathrm{kN}/\mathrm{m} \quad \le \quad V_{Rd} = 631.7\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,V} = \frac{V_{Rd}}{V_{Ed}} = \frac{631.7\,\mathrm{kN}/\mathrm{m}}{68.8\,\mathrm{kN}/\mathrm{m}} = 9.19 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Grundbruch: Mauer, an den Boden gelehnt}
+\subsection{Aus der Stützmauer «Mauer, an den Boden gelehnt»}
+Gehört zur Stützmauer «Mauer, an den Boden gelehnt»: entsteht bei jeder Rechnung neu aus ihr und lässt sich nur dort ändern. Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ\_G,sup = 1.35 und mit den veränderlichen lotrechten Lasten, einmal mit γ\_G,inf = 1.00 und ohne sie (SIA 267:2013, 12.5.2.4, (82)); massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ\_G,Q. Die Tiefe t zählt ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der Mauer. Die seitliche Auflast rechnet der Grundbruch mit dem Boden unter der Sohle, «Hangschutt, dicht», auch wo darüber «Kies hinter der Mauer» liegt (nach Vorgabe, nicht nachgeschlagen).
+
+\hinweis{Hinweis}{Das Kippen prüft die Mauer selbst, nach Typ 1 mit γ\_G,inf = 0.90 (SIA 260:2013, 4.4.3.2, Tabelle 1); die Tabelle zeigt es mit.}
+\noindent\textbf{Reibungswinkel, charakteristisch, «Hangschutt, dicht»}
+\begin{equation*}
+\varphi'_k = 35{}^{\circ}
+\end{equation*}
+\noindent\textbf{Partialfaktor des Reibungswinkels} \hfill \normref{SIA 267:2013, 5.3.2.2, Tabelle 1}
+\begin{equation*}
+\gamma_{\varphi} = 1.2
+\end{equation*}
+\noindent\textbf{Reibungswinkel, Bemessungswert} \hfill \normref{SIA 267:2013, 5.3.2.1, (5)}
+\begin{equation*}
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 35{}^{\circ}}{1.2}\right) = 30.26{}^{\circ}
+\end{equation*}
+\noindent\textbf{Kohäsion, charakteristisch, «Hangschutt, dicht»}
+\begin{equation*}
+c'_k = 4\,\mathrm{kPa}
+\end{equation*}
+\noindent\textbf{Partialfaktor der Kohäsion} \hfill \normref{SIA 267:2013, 5.3.2.2, Tabelle 1}
+\begin{equation*}
+\gamma_c = 1.5
+\end{equation*}
+\noindent\textbf{Kohäsion, Bemessungswert} \hfill \normref{SIA 267:2013, 5.3.2.1, (5)}
+\begin{equation*}
+c_{eff} = \frac{c'_k}{\gamma_c} = \frac{4\,\mathrm{kPa}}{1.5} = 2.7\,\mathrm{kPa}
+\end{equation*}
+\noindent\textbf{Raumlast des Bodens, ohne Partialfaktor, «Hangschutt, dicht»} \hfill \normref{SIA 267:2013, 5.3.2.2, Tabelle 1}
+\begin{equation*}
+\gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Raumlast des Bodens unter dem Grundwasser, gesättigt, «Hangschutt, dicht»} \hfill \normref{SIA 267:2013, 5.3.2.2, Tabelle 1}
+\begin{equation*}
+\gamma_g = 22\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Raumlast des Grundwassers, «Wasser»}
+\begin{equation*}
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Raumlast des Bodens unter Auftrieb}
+\begin{equation*}
+\gamma' = \gamma_g - \gamma_w = 22\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 12\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Dauernde Auflast neben dem Fundament} \hfill \normref{Kap. 9.2.5}
+\begin{equation*}
+q_{Ed} = 0\,\mathrm{kPa}
+\end{equation*}
+\noindent\textbf{Breite des Fundaments}
+\begin{equation*}
+b = 1.9\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Tiefe des höchsten Grundwasserspiegels unter Terrain} \hfill \normref{SIA 267:2013, 4.2.2.3}
+\begin{equation*}
+t_1 = 0.4\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Tiefe der Sohle unter Terrain}
+\begin{equation*}
+t = 0.8\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Neigung der Sohle}
+\begin{equation*}
+\alpha = 0{}^{\circ}
+\end{equation*}
+\noindent\textbf{Neigung des Geländes}
+\begin{equation*}
+\beta = 0{}^{\circ}
+\end{equation*}
+\noindent\textbf{Widerstandsbeiwert des Grundbruchs und des Gleitens} \hfill \normref{SIA 267:2013, 8.5.2.1, (29), (30)}
+\begin{equation*}
+\gamma_R = 1.2
+\end{equation*}
+\subsection{Grundbruch}
+\noindent\textbf{Erweiterte Tragfähigkeitsformel} \hfill \normref{Kap. 9.2.10}
+\begin{equation*}
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b' \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b'}{\gamma_R}
+\end{equation*}
+\hinweis{Hinweis}{Allgemeines Abscheren. Unter Einzel- und Streifenfundamenten, schlaffen Platten und Bauwerken ohne genügende Steifigkeit rät das Buch, örtliches Abscheren anzunehmen oder mit einer Breite von etwa b/2 zu rechnen: der Boden kann dort auf beiden Seiten zugleich brechen (Kap. 9.2.7).}
+\hinweis{Annahme}{Steht die Last ausmittig, gilt im Tiefenfaktor und für den Gleitkörper weiter das ganze b: das Buch sagt nicht, welches. Mit b ist der Tiefenfaktor kleiner und der Gleitkörper grösser, so dass das Grundwasser eher in ihn reicht – beides auf der sicheren Seite (nach Vorgabe, nicht nachgeschlagen).}
+\subsubsection{Tragfähigkeitsfaktoren}
+\noindent\textbf{Tragfähigkeitsfaktor der seitlichen Auflast} \hfill \normref{Kap. 9.2.6}
+\begin{equation*}
+N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) = e^{\pi \tan 30.26{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{30.26{}^{\circ}}{2}\right) = 18.96
+\end{equation*}
+\noindent\textbf{Tragfähigkeitsfaktor der Kohäsion} \hfill \normref{Kap. 9.2.6}
+\begin{equation*}
+N_c = \frac{N_q - 1}{\tan \varphi_{eff}} = \frac{18.96 - 1}{\tan 30.26{}^{\circ}} = 30.78
+\end{equation*}
+\noindent\textbf{Tragfähigkeitsfaktor des Gleitkörpergewichts} \hfill \normref{Kap. 9.2.6}
+\begin{equation*}
+N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff} = 1.8 \cdot \left(18.96 - 1\right) \cdot \tan 30.26{}^{\circ} = 18.86
+\end{equation*}
+\subsubsection{Gleitkörper und Grundwasser}
+\noindent\textbf{Reichweite des Gleitkörpers} \hfill \normref{Kap. 9.2.10}
+\begin{equation*}
+\begin{aligned}
+  L_{Gl} &= b \cdot \tan\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \cdot e^{\frac{\pi}{2} \tan \varphi_{eff}} \\
+  &= 1.9\,\mathrm{m} \cdot \tan\left(45^\circ + \frac{30.26{}^{\circ}}{2}\right) \cdot e^{\frac{\pi}{2} \tan 30.26{}^{\circ}} \\
+  &= 8.27\,\mathrm{m}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Tiefe des Gleitkörpers} \hfill \normref{Kap. 9.2.10}
+\begin{equation*}
+\begin{aligned}
+  H_{Gl} &= b \cdot \frac{\cos \varphi_{eff}}{2 \cos\left(45^\circ + \frac{\varphi_{eff}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \tan \varphi_{eff}} \\
+  &= 1.9\,\mathrm{m} \cdot \frac{\cos 30.26{}^{\circ}}{2 \cos\left(45^\circ + \frac{30.26{}^{\circ}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{30.26{}^{\circ}}{2}\right) \tan 30.26{}^{\circ}} \\
+  &= 3.04\,\mathrm{m}
+\end{aligned}
+\end{equation*}
+\hinweis{Annahme}{Der Boden ist bis H\_Gl unter der Sohle einheitlich, wie das Buch es voraussetzt (Kap. 9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, vorsichtig gemittelte Werte über die Schichten, die der Bruch erfasst.}
+\noindent\textbf{Überlagerung auf Höhe der Sohle, Lage 1: Grundwasser über der Sohle} \hfill \normref{Kap. 9.2.8}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{v,0} &= \gamma \cdot t_1 + \gamma' \cdot \left(t - t_1\right) + q_{Ed} \\
+  &= 21\,\mathrm{kN}/\mathrm{m}^{3} \cdot 0.4\,\mathrm{m} + 12\,\mathrm{kN}/\mathrm{m}^{3} \cdot \left(0.8\,\mathrm{m} - 0.4\,\mathrm{m}\right) + 0\,\mathrm{kPa} \\
+  &= 13.2\,\mathrm{kPa}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Raumlast im Gleitkörper, unter Wasser} \hfill \normref{Kap. 9.2.8}
+\begin{equation*}
+\gamma_G = \gamma' = 12\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\subsubsection{Form, Tiefe, Gelände und Sohle}
+Streifen: L geht gegen unendlich und b/L gegen null – die Formfaktoren sind 1.
+
+\noindent\textbf{Formfaktor der Kohäsion} \hfill \normref{Kap. 9.2.12, Tabelle 9.2.13}
+\begin{equation*}
+s_c = 1
+\end{equation*}
+\noindent\textbf{Formfaktor der seitlichen Auflast} \hfill \normref{Kap. 9.2.12, Tabelle 9.2.13}
+\begin{equation*}
+s_q = 1
+\end{equation*}
+\noindent\textbf{Formfaktor des Gleitkörpergewichts} \hfill \normref{Kap. 9.2.12, Tabelle 9.2.13}
+\begin{equation*}
+s_{\gamma} = 1
+\end{equation*}
+\noindent\textbf{Winkel der Einbindetiefe, in Grad} \hfill \normref{Kap. 9.2.13}
+\begin{equation*}
+\vartheta_t = \arctan\frac{t}{b} = \arctan\frac{0.8\,\mathrm{m}}{1.9\,\mathrm{m}} = 22.8{}^{\circ}
+\end{equation*}
+\noindent\textbf{Tiefenfaktor der Kohäsion} \hfill \normref{Kap. 9.2.13}
+\begin{equation*}
+d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 22.8 = 1.16 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
+\end{equation*}
+\noindent\textbf{Tiefenfaktor der seitlichen Auflast} \hfill \normref{Kap. 9.2.13}
+\begin{equation*}
+\begin{aligned}
+  d_q &= 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \\
+  &= 1 + 0.035 \cdot \tan 30.26{}^{\circ} \cdot \left(1 - \sin 30.26{}^{\circ}\right)^{2} \cdot 22.8 \\
+  &= 1.11 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Tiefenfaktor des Gleitkörpergewichts} \hfill \normref{Kap. 9.2.13}
+\begin{equation*}
+d_{\gamma} = 1
+\end{equation*}
+\noindent\textbf{Geländeneigungsfaktor der Kohäsion} \hfill \normref{Kap. 9.2.15}
+\begin{equation*}
+g_c = 1 - \frac{\beta}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+\end{equation*}
+\noindent\textbf{Geländeneigungsfaktor der Auflast und des Gleitkörpers} \hfill \normref{Kap. 9.2.15}
+\begin{equation*}
+g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5} = \left(1 - 0.5 \cdot \tan 0{}^{\circ}\right)^{5} = 1
+\end{equation*}
+Für das Gleitkörpergewicht gilt derselbe Faktor: g\_γ = g\_q.
+
+\noindent\textbf{Sohlneigungsfaktor der Kohäsion} \hfill \normref{Kap. 9.2.16}
+\begin{equation*}
+b_c = 1 - \frac{\alpha}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+\end{equation*}
+\noindent\textbf{Sohlneigungsfaktor der seitlichen Auflast} \hfill \normref{Kap. 9.2.16}
+\begin{equation*}
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 30.26{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
+\end{equation*}
+\noindent\textbf{Sohlneigungsfaktor des Gleitkörpergewichts} \hfill \normref{Kap. 9.2.16}
+\begin{equation*}
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 30.26{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
+\end{equation*}
+\hinweis{Annahme}{b\_γ mit tan φ wie in Tabelle 9.2.18 – im Text des Kapitels steht tan α; die Tabelle und die Formel für b\_q rechnen mit tan φ.}
+\subsubsection{Grundbruch – Gewicht ungünstig, γ\_G,sup}
+Die Last steht ausmittig: gerechnet wird auf der wirksamen Fläche, auf der sie mittig steht (SIA 267:2013, Figur 4; Kap. 9.2.11).
+
+\noindent\textbf{Moment um die Längsachse, es schiebt die Last quer}
+\begin{equation*}
+M_b = -2.4\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Ausmitte}
+\begin{equation*}
+e_b = \frac{M_b}{N_{Ed}} = \frac{-2.4\,\mathrm{kNm}/\mathrm{m}}{184.6\,\mathrm{kN}/\mathrm{m}} = -0.013\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Wirksame Breite} \hfill \normref{SIA 267:2013, Figur 4}
+\begin{equation*}
+b' = b - 2 \cdot \left|e_b\right| = 1.9\,\mathrm{m} - 2 \cdot \left|-0.013\,\mathrm{m}\right| = 1.87\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Neigung der Last} \hfill \normref{Kap. 9.2.14}
+\begin{equation*}
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{47.1\,\mathrm{kN}/\mathrm{m}}{184.6\,\mathrm{kN}/\mathrm{m}} = 14.3{}^{\circ}
+\end{equation*}
+\noindent\textbf{Lastneigungsfaktor der seitlichen Auflast} \hfill \normref{Kap. 9.2.14}
+\begin{equation*}
+\begin{aligned}
+  i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{0.5 \cdot 47.1\,\mathrm{kN}/\mathrm{m}}{184.6\,\mathrm{kN}/\mathrm{m} + 1.87\,\mathrm{m} \cdot 2.7\,\mathrm{kPa} \cdot \cot 30.26{}^{\circ}}\right]^{5} \\
+  &= 0.52
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lastneigungsfaktor der Kohäsion} \hfill \normref{Kap. 9.2.14}
+\begin{equation*}
+i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.52 - \frac{1 - 0.52}{18.96 - 1} = 0.5
+\end{equation*}
+\noindent\textbf{Lastneigungsfaktor des Gleitkörpergewichts} \hfill \normref{Kap. 9.2.14}
+\begin{equation*}
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 47.1\,\mathrm{kN}/\mathrm{m}}{184.6\,\mathrm{kN}/\mathrm{m} + 1.87\,\mathrm{m} \cdot 2.7\,\mathrm{kPa} \cdot \cot 30.26{}^{\circ}}\right]^{5} \\
+  &= 0.39
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Bruchspannung in der Sohle} \hfill \normref{Kap. 9.2.10}
+\begin{equation*}
+\begin{aligned}
+  \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b' \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
+  &= 2.7\,\mathrm{kPa} \cdot 30.78 \cdot 1 \cdot 1.16 \cdot 0.5 \cdot 1 \cdot 1 + 13.2\,\mathrm{kPa} \cdot 18.96 \cdot 1 \cdot 1.11 \cdot 0.52 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 12\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.87\,\mathrm{m} \cdot 18.86 \cdot 1 \cdot 1 \cdot 0.39 \cdot 1 \cdot 1 \\
+  &= 275.9\,\mathrm{kPa}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Grundbruchwiderstand} \hfill \normref{Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5}
+\begin{equation*}
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R} = \frac{\max\left[0;\ 275.9\,\mathrm{kPa}\right] \cdot 1.87\,\mathrm{m}}{1.2} = 431\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Einwirkung gegen Widerstand}
+\begin{equation*}
+N_{Ed} = 184.6\,\mathrm{kN}/\mathrm{m} \quad \le \quad N_{Rd} = 431\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,GB,\text{Gewicht ungünstig, γ\_G,sup}} = \frac{N_{Rd}}{N_{Ed}} = \frac{431\,\mathrm{kN}/\mathrm{m}}{184.6\,\mathrm{kN}/\mathrm{m}} = 2.34 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Grundbruch – Gewicht günstig, γ\_G,inf}
+Die Last steht ausmittig: gerechnet wird auf der wirksamen Fläche, auf der sie mittig steht (SIA 267:2013, Figur 4; Kap. 9.2.11).
+
+\noindent\textbf{Moment um die Längsachse, es schiebt die Last quer}
+\begin{equation*}
+M_b = 15.8\,\mathrm{kNm}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Ausmitte}
+\begin{equation*}
+e_b = \frac{M_b}{N_{Ed}} = \frac{15.8\,\mathrm{kNm}/\mathrm{m}}{124\,\mathrm{kN}/\mathrm{m}} = 0.128\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Wirksame Breite} \hfill \normref{SIA 267:2013, Figur 4}
+\begin{equation*}
+b' = b - 2 \cdot \left|e_b\right| = 1.9\,\mathrm{m} - 2 \cdot \left|0.128\,\mathrm{m}\right| = 1.64\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Neigung der Last} \hfill \normref{Kap. 9.2.14}
+\begin{equation*}
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{47.1\,\mathrm{kN}/\mathrm{m}}{124\,\mathrm{kN}/\mathrm{m}} = 20.8{}^{\circ}
+\end{equation*}
+\noindent\textbf{Lastneigungsfaktor der seitlichen Auflast} \hfill \normref{Kap. 9.2.14}
+\begin{equation*}
+\begin{aligned}
+  i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{0.5 \cdot 47.1\,\mathrm{kN}/\mathrm{m}}{124\,\mathrm{kN}/\mathrm{m} + 1.64\,\mathrm{m} \cdot 2.7\,\mathrm{kPa} \cdot \cot 30.26{}^{\circ}}\right]^{5} \\
+  &= 0.37
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lastneigungsfaktor der Kohäsion} \hfill \normref{Kap. 9.2.14}
+\begin{equation*}
+i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.37 - \frac{1 - 0.37}{18.96 - 1} = 0.34
+\end{equation*}
+\noindent\textbf{Lastneigungsfaktor des Gleitkörpergewichts} \hfill \normref{Kap. 9.2.14}
+\begin{equation*}
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 47.1\,\mathrm{kN}/\mathrm{m}}{124\,\mathrm{kN}/\mathrm{m} + 1.64\,\mathrm{m} \cdot 2.7\,\mathrm{kPa} \cdot \cot 30.26{}^{\circ}}\right]^{5} \\
+  &= 0.24
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Bruchspannung in der Sohle} \hfill \normref{Kap. 9.2.10}
+\begin{equation*}
+\begin{aligned}
+  \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b' \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
+  &= 2.7\,\mathrm{kPa} \cdot 30.78 \cdot 1 \cdot 1.16 \cdot 0.34 \cdot 1 \cdot 1 + 13.2\,\mathrm{kPa} \cdot 18.96 \cdot 1 \cdot 1.11 \cdot 0.37 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 12\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.64\,\mathrm{m} \cdot 18.86 \cdot 1 \cdot 1 \cdot 0.24 \cdot 1 \cdot 1 \\
+  &= 180.1\,\mathrm{kPa}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Grundbruchwiderstand} \hfill \normref{Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5}
+\begin{equation*}
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R} = \frac{\max\left[0;\ 180.1\,\mathrm{kPa}\right] \cdot 1.64\,\mathrm{m}}{1.2} = 246.8\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Einwirkung gegen Widerstand}
+\begin{equation*}
+N_{Ed} = 124\,\mathrm{kN}/\mathrm{m} \quad \le \quad N_{Rd} = 246.8\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,GB,\text{Gewicht günstig, γ\_G,inf}} = \frac{N_{Rd}}{N_{Ed}} = \frac{246.8\,\mathrm{kN}/\mathrm{m}}{124\,\mathrm{kN}/\mathrm{m}} = 1.99 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: Gewicht günstig, γ\_G,inf (kleinster Erfüllungsgrad).
+
+\noindent\textbf{Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k} \hfill \normref{SIA 267:2013, 8.4.1.1}
+\begin{equation*}
+k_{\delta} = 1
+\end{equation*}
+\subsection{Gleiten}
+\noindent\textbf{Sohlreibungswinkel, charakteristisch} \hfill \normref{SIA 267:2013, 8.4.1.1, (27), (28)}
+\begin{equation*}
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 35{}^{\circ};\ 35^\circ\right] = 35{}^{\circ}
+\end{equation*}
+\noindent\textbf{Sohlreibungswinkel, Bemessungswert} \hfill \normref{SIA 267:2013, 8.5.2.2}
+\begin{equation*}
+\delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 35{}^{\circ}}{1.2}\right) = 30.26{}^{\circ}
+\end{equation*}
+Die Kohäsion zählt in der Sohlfuge nicht: SIA 267:2013, 8.4.1.2, lässt sie nur zu, wo sicher ist, dass sie dauerhaft bleibt.
+
+\subsubsection{Gleiten – Gewicht ungünstig, γ\_G,sup}
+\noindent\textbf{Gleitwiderstand} \hfill \normref{SIA 267:2013, 8.5.2.2, (31)}
+\begin{equation*}
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{184.6\,\mathrm{kN}/\mathrm{m} \cdot \tan 30.26{}^{\circ}}{1.2} = 89.7\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Einwirkung gegen Widerstand}
+\begin{equation*}
+T_{Ed} = 47.1\,\mathrm{kN}/\mathrm{m} \quad \le \quad T_{Rd} = 89.7\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,GL,\text{Gewicht ungünstig, γ\_G,sup}} = \frac{T_{Rd}}{T_{Ed}} = \frac{89.7\,\mathrm{kN}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m}} = 1.90 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Gleiten – Gewicht günstig, γ\_G,inf}
+\noindent\textbf{Gleitwiderstand} \hfill \normref{SIA 267:2013, 8.5.2.2, (31)}
+\begin{equation*}
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{124\,\mathrm{kN}/\mathrm{m} \cdot \tan 30.26{}^{\circ}}{1.2} = 60.3\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Einwirkung gegen Widerstand}
+\begin{equation*}
+T_{Ed} = 47.1\,\mathrm{kN}/\mathrm{m} \quad \le \quad T_{Rd} = 60.3\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,GL,\text{Gewicht günstig, γ\_G,inf}} = \frac{T_{Rd}}{T_{Ed}} = \frac{60.3\,\mathrm{kN}/\mathrm{m}}{47.1\,\mathrm{kN}/\mathrm{m}} = 1.28 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: Gewicht günstig, γ\_G,inf (kleinster Erfüllungsgrad).
+
+\subsection{Setzung: Mauer, an den Boden gelehnt}
+\subsection{Aus der Stützmauer «Mauer, an den Boden gelehnt»}
+Gehört zur Stützmauer «Mauer, an den Boden gelehnt»: entsteht bei jeder Rechnung neu aus ihr und lässt sich nur dort ändern. Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = 65.1 kN/m². Bis zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände vorn, σ'\_v = 13.1 kN/m², belastet sie ihn wieder, q\_W = 13.1 kN/m²; der Rest zum ersten Mal, q\_E = 52.0 kN/m². Die Hinterfüllung belastet den Baugrund auch; ihre Setzung rechnet die App nicht.
+
+\hinweis{Annahme}{Die Ausmitte der Last verkantet das Fundament; die Setzung rechnet mit der mittleren Pressung (nach Vorgabe, nicht nachgeschlagen).}
+\noindent\textbf{Breite des Fundaments}
+\begin{equation*}
+B = 1.9\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Pressung aus Wiederbelastung} \hfill \normref{Kap. 8.5}
+\begin{equation*}
+q_W = 13.1\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Pressung aus Erstbelastung} \hfill \normref{Kap. 8.5}
+\begin{equation*}
+q_E = 52\,\mathrm{kN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Zulässige Setzung, je Bauwerk festzulegen} \hfill \normref{SIA 267:2013, 8.5.4.1; Kap. 8.12}
+\begin{equation*}
+s_{zul} = 20\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Grösste Dicke einer Teilschicht} \hfill \normref{Kap. 8.3}
+\begin{equation*}
+\Delta z_{max} = 0.5\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Dicke der Schicht 1}
+\begin{equation*}
+d_{1} = 5.3\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{M\_E-Wert der Schicht 1, Erstbelastung, «Hangschutt, dicht»} \hfill \normref{Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8}
+\begin{equation*}
+M_{E,1} = 60\,\mathrm{MN}/\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{M\_E-Wert der Schicht 1, Wiederbelastung, «Hangschutt, dicht»} \hfill \normref{Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8}
+\begin{equation*}
+M'_{E,1} = 180\,\mathrm{MN}/\mathrm{m}^{2}
+\end{equation*}
+\subsection{Setzung}
+\noindent\textbf{Setzung einer Teilschicht} \hfill \normref{Kap. 8.5}
+\begin{equation*}
+\Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E} + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s
+\end{equation*}
+\subsubsection{Einflussfaktor unter dem Punkt K}
+Starrer Streifen: gerechnet wird im kennzeichnenden Punkt K, 0.13 B vom Rand, wie am Rechteck, dessen Länge gegen unendlich geht.
+
+\noindent\textbf{Abstand des Punktes K vom Rand} \hfill \normref{Kap. 8.10, Bild 8.15}
+\begin{equation*}
+y_K = 0.13 \cdot B = 0.13 \cdot 1.9\,\mathrm{m} = 0.25\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Einflussfaktor des Streifens: die Eckformel, wenn die Länge a gegen unendlich geht – je Seite des Punktes zwei Rechtecke, nach beiden Richtungen längs} \hfill \normref{Kap. 3.5; Anhang, Tabelle A1}
+\begin{equation*}
+\begin{aligned} \lim_{a \to \infty} \frac{a \, b}{z \, R} &= \frac{b}{z} \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(a^2 + z^2\right)} = 0 \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(b^2 + z^2\right)} = \frac{b \, z}{b^2 + z^2} \\ J_{E,\infty}(b) &= \lim_{a \to \infty} J_E(a, b) = \frac{1}{2\pi} \left[\arctan\frac{b}{z} + \frac{b \, z}{b^2 + z^2}\right] \\ J &= 2 \left[J_{E,\infty}(y) + J_{E,\infty}(B - y)\right] \end{aligned}
+\end{equation*}
+\subsubsection{Teilschichten}
+Jede Schicht in gleich dicke Teilschichten von höchstens Δz\_max = 0.5 m; J an Ober- und Unterkante, gemittelt (Kap. 8.3, Tabelle 8.4). z ab der Sohle.
+
+\noindent\textbf{Setzung je Teilschicht}
+\begin{longtable}{lrrrrrrr}
+\hline
+Schicht & $z_o\ [\mathrm{m}]$ & $z_u\ [\mathrm{m}]$ & $J_o$ & $J_u$ & $\bar{J}$ & $\Delta s_W\ [\mathrm{mm}]$ & $\Delta s_E\ [\mathrm{mm}]$ \\
+\hline
+\endhead
+Hangschutt & $0.00$ & $0.48$ & $1.000$ & $0.775$ & $0.888$ & $0.03$ & $0.37$ \\
+Hangschutt & $0.48$ & $0.96$ & $0.775$ & $0.627$ & $0.701$ & $0.02$ & $0.29$ \\
+Hangschutt & $0.96$ & $1.45$ & $0.627$ & $0.536$ & $0.581$ & $0.02$ & $0.24$ \\
+Hangschutt & $1.45$ & $1.93$ & $0.536$ & $0.464$ & $0.500$ & $0.02$ & $0.21$ \\
+Hangschutt & $1.93$ & $2.41$ & $0.464$ & $0.405$ & $0.434$ & $0.02$ & $0.18$ \\
+Hangschutt & $2.41$ & $2.89$ & $0.405$ & $0.357$ & $0.381$ & $0.01$ & $0.16$ \\
+Hangschutt & $2.89$ & $3.37$ & $0.357$ & $0.317$ & $0.337$ & $0.01$ & $0.14$ \\
+Hangschutt & $3.37$ & $3.85$ & $0.317$ & $0.285$ & $0.301$ & $0.01$ & $0.13$ \\
+Hangschutt & $3.85$ & $4.34$ & $0.285$ & $0.258$ & $0.271$ & $0.01$ & $0.11$ \\
+Hangschutt & $4.34$ & $4.82$ & $0.258$ & $0.235$ & $0.247$ & $0.01$ & $0.10$ \\
+Hangschutt & $4.82$ & $5.30$ & $0.235$ & $0.216$ & $0.226$ & $0.01$ & $0.09$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Setzung je Schicht}
+\begin{longtable}{lrrrrrrr}
+\hline
+Schicht & $z_o\ [\mathrm{m}]$ & $z_u\ [\mathrm{m}]$ & $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ & $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ & $s_W\ [\mathrm{mm}]$ & $s_E\ [\mathrm{mm}]$ & $s\ [\mathrm{mm}]$ \\
+\hline
+\endhead
+Hangschutt & $0.00$ & $5.30$ & $180.0$ & $60.0$ & $0.17$ & $2.03$ & $2.20$ \\
+\hline
+\end{longtable}
+Am Fuss der untersten Schicht, z = 5.30 m unter der Sohle, kommt noch J = 0.216 der Pressung an; darunter gilt der Baugrund als unzusammendrückbar (Kap. 8.4).
+
+\subsubsection{Setzung gegen zulässige Setzung}
+\noindent\textbf{Setzung aus Wiederbelastung} \hfill \normref{Kap. 8.5}
+\begin{equation*}
+s_W = \sum \Delta s_W = 0.2\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Setzung aus Erstbelastung} \hfill \normref{Kap. 8.5}
+\begin{equation*}
+s_E = \sum \Delta s_E = 2\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Setzung} \hfill \normref{Kap. 8.2, 8.5}
+\begin{equation*}
+s = s_W + s_E = 0.2\,\mathrm{mm} + 2\,\mathrm{mm} = 2.2\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Setzung gegen zulässige Setzung}
+\begin{equation*}
+s = 2.2\,\mathrm{mm} \quad \le \quad s_{zul} = 20\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,s} = \frac{s_{zul}}{s} = \frac{20\,\mathrm{mm}}{2.2\,\mathrm{mm}} = 9.08 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
 \subsection{Erdbeben: Lager, von Hand}
 \noindent\textbf{Verhaltensbeiwert in x} \hfill \normref{SIA 262:2025, 4.3.9; SIA 263:2013, 4.9.1}
@@ -51968,6 +53289,57 @@ G_F = \gamma_c \cdot B \cdot h_F
 \begin{equation*}
 N = \sum \gamma \cdot N_k, \quad T = \sum \gamma \cdot T_k, \quad M = \sum \gamma \cdot M_k
 \end{equation*}
+\noindent\textbf{Breite der Sohle}
+\begin{equation*}
+B = a_V + d_o + a_H
+\end{equation*}
+\noindent\textbf{Raumlast des unbewehrten Betons}
+\begin{equation*}
+\gamma_c = \rho_c \cdot g
+\end{equation*}
+\noindent\textbf{Gewicht der Mauer}
+\begin{equation*}
+G_M = \gamma_c \cdot \frac{d_o + B}{2} \cdot H
+\end{equation*}
+\subsection{Exzentrischer Druck in der Mauer}
+\noindent\textbf{Dicke der Mauer in der Fuge}
+\begin{equation*}
+d = d_o + \left(a_V + a_H\right) \cdot \frac{z}{H}
+\end{equation*}
+\noindent\textbf{Ausmitte in der Fuge}
+\begin{equation*}
+e = \frac{M_{Ed}}{N_{Ed}}
+\end{equation*}
+\noindent\textbf{Druckfestigkeit des unbewehrten Betons} \hfill \normref{SIA 262:2025, 5.5.1.2}
+\begin{equation*}
+f_{cd,red} = 0.8 \cdot f_{cd}
+\end{equation*}
+\noindent\textbf{Grösste Ausmitte, die der Beton trägt} \hfill \normref{SIA 262:2025, 5.5.1.3}
+\begin{equation*}
+e_{Rd} = \frac{d}{2} \cdot \left(1 - \frac{N_{Ed}}{d \cdot f_{cd,red}}\right)
+\end{equation*}
+\subsection{Klaffende Fuge in der Mauer}
+\noindent\textbf{Grenze der Ausmitte im Gebrauch}
+\begin{equation*}
+e_{max} = \frac{d}{3}
+\end{equation*}
+\subsection{Abscheren in der Mauer}
+\noindent\textbf{Gedrückte Breite der Fuge} \hfill \normref{SIA 262:2025, 5.5.1.3}
+\begin{equation*}
+d_c = d - 2 \cdot \left|e\right|
+\end{equation*}
+\noindent\textbf{Druck in der Fuge, hier positiv}
+\begin{equation*}
+\sigma_d = \frac{N_{Ed}}{d_c}
+\end{equation*}
+\noindent\textbf{Schubfestigkeit der Fuge} \hfill \normref{SIA 262:2025, 4.3.4.3.2, (54), Tabelle 11}
+\begin{equation*}
+\tau_{cd,red} = \min\left(k_{c\tau} \cdot \tau_{cd} + k_{c\sigma} \cdot \sigma_d;\; 0.30 \cdot 0.5 \cdot f_{cd}\right)
+\end{equation*}
+\noindent\textbf{Widerstand gegen Abscheren}
+\begin{equation*}
+V_{Rd} = \tau_{cd,red} \cdot d_c
+\end{equation*}
 \subsection{Erdbeben}
 Das Beben wird durch waagrechte Kräfte ersetzt: je Hauptrichtung eine Ersatzkraft aus dem Bemessungsspektrum bei der Grundschwingzeit, verteilt auf die Geschosse nach Höhe und Gewicht. Der Kern trägt sie als Kragarm, eingespannt am Fuss, in jedem Geschoss mit dessen Biegesteifigkeit; getrennte Teile am Fuss je nach ihrem Anteil daran.
 
@@ -55078,6 +56450,94 @@ Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
 Setzung & schlaff, Mitte & $s_{zul} = 20.0\,\mathrm{mm}$ & $s = 1.5\,\mathrm{mm}$ & $13.44$ \\
 \hline
 \end{xltabular}
+\subsection{Mauer, an den Boden gelehnt}
+\noindent\textbf{Angaben zur Stützmauer}
+\begin{equation*}
+H = 3.5\,\mathrm{m} \qquad d_o = 1.3\,\mathrm{m} \qquad a_V = 0.9\,\mathrm{m} \qquad a_H = -0.3\,\mathrm{m} \qquad t = 0.8\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Kräfte und Pressung an der Sohle}
+\begin{longtable}{lrrrrrr}
+\hline
+Beiwerte & $N\ [\mathrm{kN/m}]$ & $T\ [\mathrm{kN/m}]$ & $M\ [\mathrm{kNm/m}]$ & $e\ [\mathrm{m}]$ & $\sigma_{vorn}\ [\mathrm{kN/m^2}]$ & $\sigma_{hinten}\ [\mathrm{kN/m^2}]$ \\
+\hline
+\endhead
+Gewicht ungünstig, γ\_G,sup & $185$ & $47$ & $-2$ & $-0.01$ & $93$ & $101$ \\
+Gewicht günstig, γ\_G,inf & $124$ & $47$ & $16$ & $0.13$ & $92$ & $39$ \\
+Kippen, Typ 1 & $113$ & $46$ & $18$ & $0.16$ & $90$ & $30$ \\
+Gebrauch, für den Kern & $119$ & $52$ & $30$ & $0.25$ & $111$ & $13$ \\
+Gebrauch, für die Setzung & $124$ & $52$ & $27$ & $0.21$ & $109$ & $21$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Kippen der Mauer & – & $e_{gr} = 0.633\,\mathrm{m}$ & $\left|e\right| = 0.159\,\mathrm{m}$ & $3.99$ \\
+Resultierende im Kern & – & $e_K = 0.317\,\mathrm{m}$ & $\left|e\right| = 0.249\,\mathrm{m}$ & $1.27$ \\
+Exzentrischer Druck in der Mauer & – & $e_{Rd} = 0.946\,\mathrm{m}$ & $\left|e\right| = 0.447\,\mathrm{m}$ & $2.12$ \\
+Klaffende Fuge in der Mauer & – & $e_{max} = 0.633\,\mathrm{m}$ & $\left|e\right| = 0.249\,\mathrm{m}$ & $2.55$ \\
+Abscheren in der Mauer & – & $V_{Rd} = 631.7\,\mathrm{kN}/\mathrm{m}$ & $V_{Ed} = 68.8\,\mathrm{kN}/\mathrm{m}$ & $9.19$ \\
+Grundbruch & Gewicht günstig, γ\_G,inf & $N_{Rd} = 246.8\,\mathrm{kN}/\mathrm{m}$ & $N_{Ed} = 124.0\,\mathrm{kN}/\mathrm{m}$ & $1.99$ \\
+Gleiten & Gewicht günstig, γ\_G,inf & $T_{Rd} = 60.3\,\mathrm{kN}/\mathrm{m}$ & $T_{Ed} = 47.1\,\mathrm{kN}/\mathrm{m}$ & $1.28$ \\
+Setzung & starr, Punkt K & $s_{zul} = 20.0\,\mathrm{mm}$ & $s = 2.2\,\mathrm{mm}$ & $9.08$ \\
+\hline
+\end{xltabular}
+\hinweis{Hinweis}{Ohne Bewehrung verteilt nichts die Risse aus Schwinden und Temperatur: Dilatationsfugen quer zur Mauer helfen (SIA 262:2025, 5.4.1).}
+\hinweis{Hinweis}{Nicht gerechnet ist der Druck, den das Verdichten hinter der Mauer gibt (SIA 267:2013, 12.4.3.6).}
+\hinweis{Hinweis}{Ob der ganze Hang mit der Mauer abrutscht, prüft diese App nicht: das rechnet die App «Böschung».}
+\subsection{Mauer, an den Boden gelehnt}
+\noindent\textbf{Angaben zum Fundament}
+\begin{equation*}
+\begin{aligned} & \varphi_{eff} = 30.26{}^{\circ} \qquad c_{eff} = 2.7\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 12\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 1.9\,\mathrm{m} \qquad t = 0.8\,\mathrm{m} \qquad t_1 = 0.4\,\mathrm{m} \qquad \text{Streifen, je Meter} \end{aligned}
+\end{equation*}
+\noindent\textbf{Tragfähigkeitsfaktoren}
+\begin{longtable}{lrlrlr}
+\hline
+Kohäsion &  & Seitliche Auflast &  & Gewicht Gleitkörper &  \\
+\hline
+\endhead
+$N_{c}$ & $30.78$ & $N_{q}$ & $18.96$ & $N_{\gamma}$ & $18.86$ \\
+$s_{c}$ & $1.00$ & $s_{q}$ & $1.00$ & $s_{\gamma}$ & $1.00$ \\
+$d_{c}$ & $1.16$ & $d_{q}$ & $1.11$ & $d_{\gamma}$ & $1.00$ \\
+$i_{c,\ \text{Gewicht ungünstig, γ\_G,sup}}$ & $0.50$ & $i_{q,\ \text{Gewicht ungünstig, γ\_G,sup}}$ & $0.52$ & $i_{\gamma,\ \text{Gewicht ungünstig, γ\_G,sup}}$ & $0.39$ \\
+$i_{c,\ \text{Gewicht günstig, γ\_G,inf}}$ & $0.34$ & $i_{q,\ \text{Gewicht günstig, γ\_G,inf}}$ & $0.37$ & $i_{\gamma,\ \text{Gewicht günstig, γ\_G,inf}}$ & $0.24$ \\
+$g_{c}$ & $1.00$ & $g_{q}$ & $1.00$ & $g_{\gamma}$ & $1.00$ \\
+$b_{c}$ & $1.00$ & $b_{q}$ & $1.00$ & $b_{\gamma}$ & $1.00$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Grundbruch & Gewicht günstig, γ\_G,inf & $N_{Rd} = 246.8\,\mathrm{kN}/\mathrm{m}$ & $N_{Ed} = 124.0\,\mathrm{kN}/\mathrm{m}$ & $1.99$ \\
+Gleiten & Gewicht günstig, γ\_G,inf & $T_{Rd} = 60.3\,\mathrm{kN}/\mathrm{m}$ & $T_{Ed} = 47.1\,\mathrm{kN}/\mathrm{m}$ & $1.28$ \\
+Kippen der Mauer & – & $e_{gr} = 0.633\,\mathrm{m}$ & $\left|e\right| = 0.159\,\mathrm{m}$ & $3.99$ \\
+\hline
+\end{xltabular}
+\subsection{Mauer, an den Boden gelehnt}
+\noindent\textbf{Angaben zum Fundament}
+\begin{equation*}
+B = 1.9\,\mathrm{m} \qquad \text{Streifen} \qquad q_W = 13.1\,\mathrm{kN}/\mathrm{m}^{2} \qquad q_E = 52\,\mathrm{kN}/\mathrm{m}^{2} \qquad \text{starr, Punkt K}
+\end{equation*}
+\noindent\textbf{Schichten}
+\begin{longtable}{lrrrrrr}
+\hline
+Schicht & $z\ [\mathrm{m}]$ & $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ & $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ & $s_W\ [\mathrm{mm}]$ & $s_E\ [\mathrm{mm}]$ & $s\ [\mathrm{mm}]$ \\
+\hline
+\endhead
+Hangschutt & $0.00 – 5.30$ & $60.0$ & $180.0$ & $0.2$ & $2.0$ & $2.2$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Setzung & starr, Punkt K & $s_{zul} = 20.0\,\mathrm{mm}$ & $s = 2.2\,\mathrm{mm}$ & $9.08$ \\
+\hline
+\end{xltabular}
 \subsection{Lager, von Hand}
 \noindent\textbf{Angaben zum Gebäude}
 \begin{equation*}
@@ -55410,6 +56870,7 @@ Teilsicherheitsbeiwert für Beton & $\gamma_c$ & $1.5$ &  & Vorgabe \\
 Teilsicherheitsbeiwert für den Elastizitätsmodul, Druckglieder mit Einflüssen 2. Ordnung & $\gamma_{cE}$ & $1.2$ &  & Vorgabe \\
 Beiwert des Elastizitätsmoduls je nach Gestein & $k_E$ & $10000$ &  & Vorgabe \\
 Querdehnungszahl des Betons & $\nu_c$ & $0.2$ &  & Vorgabe \\
+Dichte des Betons, unbewehrt & $\rho_c$ & $2400$ & kg/m³ & Vorgabe \\
 Dichte des Stahlbetons & $\rho_{sb}$ & $2500$ & kg/m³ & Vorgabe \\
 Bemessungswert der Schubspannungsgrenze & $\tau_{cd}$ & $1.1$ & N/mm² & berechnet \\
 Elastizitätsmodul des Betonstahls & $E_s$ & $200000$ & N/mm² & Vorgabe \\
@@ -56117,6 +57578,28 @@ Undrainierte Scherfestigkeit, charakteristisch & $s_{u,k}$ & $90$ & kPa & berech
 Undrainierte Scherfestigkeit, Bemessungswert & $s_{u,d}$ & $60$ & kPa & berechnet \\
 Tiefe der Sohle unter Terrain & $t$ & $0.8$ & m & Vorgabe \\
 Tiefe des höchsten Grundwasserspiegels unter Terrain & $t_1$ & $0.8$ & m & Vorgabe \\
+Neigung der Sohle & $\alpha$ & $0$ & ° & Vorgabe \\
+Breite des Fundaments & $b$ & $1.9$ & m & Vorgabe \\
+Neigung des Geländes & $\beta$ & $0$ & ° & Vorgabe \\
+Kohäsion, Bemessungswert & $c_{eff}$ & $2.7$ & kPa & berechnet \\
+Kohäsion, charakteristisch & $c'_k$ & $4$ & kPa & berechnet \\
+Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k & $k_{\delta}$ & $1$ &  & Vorgabe \\
+Raumlast des Bodens, ohne Partialfaktor & $\gamma$ & $21$ & kN/m³ & berechnet \\
+Widerstandsbeiwert des Grundbruchs und des Gleitens & $\gamma_R$ & $1.2$ &  & Vorgabe \\
+Raumlast des Bodens unter Auftrieb & $\gamma'$ & $12$ & kN/m³ & berechnet \\
+Partialfaktor der Kohäsion & $\gamma_c$ & $1.5$ &  & Vorgabe \\
+Raumlast des Bodens unter dem Grundwasser, gesättigt & $\gamma_g$ & $22$ & kN/m³ & berechnet \\
+Partialfaktor des Reibungswinkels & $\gamma_{\varphi}$ & $1.2$ &  & Vorgabe \\
+Raumlast des Grundwassers & $\gamma_w$ & $10$ & kN/m³ & berechnet \\
+Erfüllungsgrad Gleiten – Gewicht günstig, γ\_G,inf & $\alpha_{eff,GL,\text{Gewicht günstig, γ\_G,inf}}$ & $1.28$ &  & berechnet \\
+Erfüllungsgrad Gleiten – Gewicht ungünstig, γ\_G,sup & $\alpha_{eff,GL,\text{Gewicht ungünstig, γ\_G,sup}}$ & $1.90$ &  & berechnet \\
+Erfüllungsgrad Grundbruch – Gewicht günstig, γ\_G,inf & $\alpha_{eff,GB,\text{Gewicht günstig, γ\_G,inf}}$ & $1.99$ &  & berechnet \\
+Erfüllungsgrad Grundbruch – Gewicht ungünstig, γ\_G,sup & $\alpha_{eff,GB,\text{Gewicht ungünstig, γ\_G,sup}}$ & $2.34$ &  & berechnet \\
+Reibungswinkel, Bemessungswert & $\varphi_{eff}$ & $30.26$ & ° & berechnet \\
+Reibungswinkel, charakteristisch & $\varphi'_k$ & $35$ & ° & berechnet \\
+Dauernde Auflast neben dem Fundament & $q_{Ed}$ & $0$ & kPa & Vorgabe \\
+Tiefe der Sohle unter Terrain & $t$ & $0.8$ & m & Vorgabe \\
+Tiefe des höchsten Grundwasserspiegels unter Terrain & $t_1$ & $0.4$ & m & Vorgabe \\
 Länge des Fundaments & $L$ & $1.5$ & m & Vorgabe \\
 Neigung der Sohle & $\alpha$ & $0$ & ° & Vorgabe \\
 Breite des Fundaments & $b$ & $1.5$ & m & Vorgabe \\
@@ -57569,6 +59052,15 @@ Erfüllungsgrad Setzung & $\alpha_{eff,s}$ & $1.17$ &  & berechnet \\
 Pressung aus Erstbelastung & $q_E$ & $80$ & kN/m² & Vorgabe \\
 Pressung aus Wiederbelastung & $q_W$ & $20$ & kN/m² & Vorgabe \\
 Zulässige Setzung, je Bauwerk festzulegen & $s_{zul}$ & $120$ & mm & Vorgabe \\
+Breite des Fundaments & $B$ & $1.9$ & m & Vorgabe \\
+M\_E-Wert der Schicht 1, Erstbelastung & $M_{E,1}$ & $60$ & MN/m² & berechnet \\
+M\_E-Wert der Schicht 1, Wiederbelastung & $M'_{E,1}$ & $180$ & MN/m² & berechnet \\
+Dicke der Schicht 1 & $d_{1}$ & $5.3$ & m & Vorgabe \\
+Grösste Dicke einer Teilschicht & $\Delta z_{max}$ & $0.5$ & m & Vorgabe \\
+Erfüllungsgrad Setzung & $\alpha_{eff,s}$ & $9.08$ &  & berechnet \\
+Pressung aus Erstbelastung & $q_E$ & $52$ & kN/m² & Vorgabe \\
+Pressung aus Wiederbelastung & $q_W$ & $13.1$ & kN/m² & Vorgabe \\
+Zulässige Setzung, je Bauwerk festzulegen & $s_{zul}$ & $20$ & mm & Vorgabe \\
 Breite des Fundaments & $B$ & $1.2$ & m & Vorgabe \\
 M\_E-Wert der Schicht 1, Erstbelastung & $M_{E,1}$ & $8$ & MN/m² & berechnet \\
 M\_E-Wert der Schicht 2, Erstbelastung & $M_{E,2}$ & $7$ & MN/m² & berechnet \\
@@ -57723,7 +59215,7 @@ Lastbeiwert des Gewichts, günstig, für Grundbruch und Gleiten & $\gamma_{G,inf
 Lastbeiwert des Gewichts, günstig, für das Kippen & $\gamma_{G,inf,1}$ & $0.9$ &  & Vorgabe \\
 Lastbeiwert des Gewichts, ungünstig & $\gamma_{G,sup}$ & $1.35$ &  & Vorgabe \\
 Widerstandsbeiwert des Erdwiderstands & $\gamma_M$ & $1.4$ &  & Vorgabe \\
-Lastbeiwert der veränderlichen Lasten auf der Fussplatte und am Kopf & $\gamma_Q$ & $1.5$ &  & Vorgabe \\
+Lastbeiwert der veränderlichen Lasten ausser dem Erddruck & $\gamma_Q$ & $1.5$ &  & Vorgabe \\
 Lastbeiwert des Wasserdrucks & $\gamma_W$ & $1.2$ &  & Vorgabe \\
 Lastbeiwert des Auftriebs, günstig & $\gamma_{W,inf}$ & $0.9$ &  & Vorgabe \\
 Lastbeiwert des Wassers für das Kippen & $\gamma_{W,1}$ & $1.05$ &  & Vorgabe \\
@@ -57798,7 +59290,7 @@ Lastbeiwert des Erddrucks aus Boden und Auflast & $\gamma_{G,Q}$ & $1.35$ &  & V
 Lastbeiwert des Gewichts, günstig, für Grundbruch und Gleiten & $\gamma_{G,inf}$ & $1$ &  & Vorgabe \\
 Lastbeiwert des Gewichts, günstig, für das Kippen & $\gamma_{G,inf,1}$ & $0.9$ &  & Vorgabe \\
 Lastbeiwert des Gewichts, ungünstig & $\gamma_{G,sup}$ & $1.35$ &  & Vorgabe \\
-Lastbeiwert der veränderlichen Lasten auf der Fussplatte und am Kopf & $\gamma_Q$ & $1.5$ &  & Vorgabe \\
+Lastbeiwert der veränderlichen Lasten ausser dem Erddruck & $\gamma_Q$ & $1.5$ &  & Vorgabe \\
 Raumlast der Schicht 1 unter dem Grundwasser & $\gamma_{g,1}$ & $21$ & kN/m³ & berechnet \\
 Raumlast der Schicht 2 unter dem Grundwasser & $\gamma_{g,2}$ & $21$ & kN/m³ & berechnet \\
 Dicke der Fussplatte & $h_F$ & $0.25$ & m & Vorgabe \\
@@ -57840,6 +59332,49 @@ Teilung der Bewehrung in der Fussplatte unten & $s_{F,u}$ & $150$ & mm & Vorgabe
 Teilung der Bewehrung in der Wand hinten & $s_{W,h}$ & $150$ & mm & Vorgabe \\
 Teilung der Bewehrung in der Wand vorn & $s_{W,v}$ & $150$ & mm & Vorgabe \\
 Tiefe der Sohle unter dem Gelände vorn & $t$ & $0.8$ & m & Vorgabe \\
+Höhe der Mauer von der Sohle bis zur Oberkante & $H$ & $3.5$ & m & Vorgabe \\
+Ständige waagrechte Kraft am Kopf der Mauer & $H_G$ & $0$ & kN/m & Vorgabe \\
+Veränderliche waagrechte Kraft am Kopf der Mauer & $H_Q$ & $1$ & kN/m & Vorgabe \\
+Ständiges Moment am Kopf der Mauer & $M_G$ & $0$ & kNm/m & Vorgabe \\
+Veränderliches Moment am Kopf der Mauer & $M_Q$ & $0$ & kNm/m & Vorgabe \\
+Ständige Normalkraft am Kopf der Mauer & $N_G$ & $0$ & kN/m & Vorgabe \\
+Veränderliche Normalkraft am Kopf der Mauer & $N_Q$ & $5$ & kN/m & Vorgabe \\
+Ausladung der Rückseite nach unten & $a_H$ & $-0.3$ & m & Vorgabe \\
+Ausladung der Vorderseite nach unten & $a_V$ & $0.9$ & m & Vorgabe \\
+Neigung des Geländes hinter der Mauer & $\beta$ & $0$ & ° & Vorgabe \\
+Kohäsion der Schicht 1, charakteristisch & $c'_{k,1}$ & $0$ & kPa & berechnet \\
+Kohäsion der Schicht 2, charakteristisch & $c'_{k,2}$ & $4$ & kPa & berechnet \\
+Dicke der Schicht 1 & $d_{1}$ & $2.8$ & m & Vorgabe \\
+Dicke der Schicht 2 & $d_{2}$ & $6$ & m & Vorgabe \\
+Breite der Mauer oben & $d_o$ & $1.3$ & m & Vorgabe \\
+Erdbeschleunigung & $g$ & $10$ & m/s² & Vorgabe \\
+Raumlast der Schicht 1 über dem Grundwasser & $\gamma_{1}$ & $20$ & kN/m³ & berechnet \\
+Raumlast der Schicht 2 über dem Grundwasser & $\gamma_{2}$ & $21$ & kN/m³ & berechnet \\
+Lastbeiwert des Erddrucks aus Boden und Auflast & $\gamma_{G,Q}$ & $1.35$ &  & Vorgabe \\
+Lastbeiwert des Gewichts, günstig, für Grundbruch und Gleiten & $\gamma_{G,inf}$ & $1$ &  & Vorgabe \\
+Lastbeiwert des Gewichts, günstig, für das Kippen & $\gamma_{G,inf,1}$ & $0.9$ &  & Vorgabe \\
+Lastbeiwert des Gewichts, ungünstig & $\gamma_{G,sup}$ & $1.35$ &  & Vorgabe \\
+Lastbeiwert der veränderlichen Lasten ausser dem Erddruck & $\gamma_Q$ & $1.5$ &  & Vorgabe \\
+Lastbeiwert des Wasserdrucks & $\gamma_W$ & $1.2$ &  & Vorgabe \\
+Lastbeiwert des Auftriebs, günstig & $\gamma_{W,inf}$ & $0.9$ &  & Vorgabe \\
+Lastbeiwert des Wassers für das Kippen & $\gamma_{W,1}$ & $1.05$ &  & Vorgabe \\
+Raumlast der Schicht 1 unter dem Grundwasser & $\gamma_{g,1}$ & $21$ & kN/m³ & berechnet \\
+Raumlast der Schicht 2 unter dem Grundwasser & $\gamma_{g,2}$ & $22$ & kN/m³ & berechnet \\
+Raumlast des Grundwassers & $\gamma_w$ & $10$ & kN/m³ & berechnet \\
+Anteil des Ruhedrucks am erhöhten aktiven Erddruck & $\mu$ & $0.5$ &  & Vorgabe \\
+Erfüllungsgrad Abscheren in der Mauer & $\alpha_{eff,V}$ & $9.19$ &  & berechnet \\
+Erfüllungsgrad Exzentrischer Druck in der Mauer & $\alpha_{eff,M-N}$ & $2.12$ &  & berechnet \\
+Erfüllungsgrad Resultierende im Kern & $\alpha_{eff,KW}$ & $1.27$ &  & berechnet \\
+Erfüllungsgrad Kippen & $\alpha_{eff,KF}$ & $3.99$ &  & berechnet \\
+Erfüllungsgrad Klaffende Fuge in der Mauer & $\alpha_{eff,KL}$ & $2.55$ &  & berechnet \\
+Reibungswinkel der Schicht 1, charakteristisch & $\varphi'_{k,1}$ & $34$ & ° & berechnet \\
+Reibungswinkel der Schicht 2, charakteristisch & $\varphi'_{k,2}$ & $35$ & ° & berechnet \\
+Anteil der veränderlichen Lasten im Gebrauch & $\psi$ & $1$ &  & Vorgabe \\
+Ständige Auflast auf dem Gelände & $q_G$ & $0$ & kN/m² & Vorgabe \\
+Veränderliche Auflast auf dem Gelände & $q_Q$ & $5$ & kN/m² & Vorgabe \\
+Tiefe der Sohle unter dem Gelände vorn & $t$ & $0.8$ & m & Vorgabe \\
+Tiefe des Grundwasserspiegels vor der Mauer & $t_1$ & $0.4$ & m & Vorgabe \\
+Tiefe des Grundwasserspiegels hinter der Mauer & $t_w$ & $2$ & m & Vorgabe \\
 \hline
 \end{xltabular}
 \end{document}

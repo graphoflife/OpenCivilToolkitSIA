@@ -7,6 +7,40 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Stützmauer, dritter Teil: die Schwergewichtsmauer
+
+Die App hat jetzt einen Schalter «Bauart»: Winkelstützmauer oder
+Schwergewichtsmauer, eine dicke Mauer aus unbewehrtem Beton. Man gibt ihre
+Breite oben ein und wie weit sie unten vorn und hinten auslädt. Kippen, Kern,
+Grundbruch, Gleiten und Setzung rechnet sie wie bisher; statt der Bewehrung
+prüft die App drei Dinge in der Mauer: exzentrischer Druck, Klaffen und
+Abscheren. Das Beispiel im Startprojekt ist 3 m hoch, oben 0.5 m und unten
+2.0 m breit: Kern 1.11, Gleiten 1.34, exzentrischer Druck 2.38.
+
+Warum so gebaut:
+
+- **Der Teil über einer Fuge ist selbst eine Schwergewichtsmauer,** die Fuge
+  ihre Sohle. Darum gibt es keine zweite Rechnung für die Fugen: dieselbe,
+  nur mit der kürzeren Mauer. Ein Test prüft, dass die unterste Fuge genau
+  die Sohle ergibt, ein anderer summiert den Druck in schmalen Streifen auf.
+- **Der Erddruck wirkt direkt auf die Rückseite,** mit der Reibung einer
+  rauen Wand. Eine gedachte Ebene braucht es nur, wo Boden auf einer
+  Fussplatte liegt.
+- **Vorn auszuladen hilft mehr als hinten.** Es rückt die Vorderkante vom
+  Gewicht weg. Darum lädt eine neue Mauer vorn 1.8 m und hinten 0.6 m aus.
+- **Was unbewehrter Beton trägt,** steht in SIA 262:2025, 5.5.1: 20 %
+  weniger Druckfestigkeit und keine Zugfestigkeit. Das Abscheren ist das
+  einer Betonierfuge (Gl. (54), Tabelle 11). Nur für das Klaffen fand sich
+  dort keine Grenze; sie gilt nach Vorgabe ([[Annahmen]]).
+- **Der Speicher der Rechnungen hält jetzt 64 Bauteile** statt 32. Mit der
+  neuen Mauer hatten zwei Projekte von der Grösse des Beispiels nicht mehr
+  nebeneinander Platz, und jeder Wechsel rechnete alles neu.
+
+Die Datenfassung steigt auf 14. Eine Mauer aus einer älteren Datei ist eine
+Winkelstützmauer und rechnet wie vorher.
+
+---
+
 ## 2026-12-22 · Stützmauer, zweiter Teil: die Bewehrung
 
 Die App weist jetzt auch den Beton nach: Biegung, Querkraft,

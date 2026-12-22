@@ -184,32 +184,39 @@ class TestKatalog(unittest.TestCase):
         k = json.loads(json.dumps(katalogdaten.katalog()["stuetzmauer"], default=str))
         self.assertEqual([d["zeichen"] for d in k["druecke"]],
                          ["erddruckart-aktiv", "erddruckart-erhoeht", "erddruckart-ruhe"])
-        self.assertEqual(list(k["hilfe"]), ["form", "gelaende", "schichten", "grundwasser", "kopf",
-                                            "erddruck", "bewehrung", "beiwerte", "geotechnik"])
+        self.assertEqual(list(k["hilfe"]), ["form", "form_gewicht", "gelaende", "schichten", "grundwasser",
+                                            "kopf", "erddruck", "erddruck_gewicht", "bewehrung",
+                                            "beiwerte", "geotechnik"])
+        self.assertEqual([b["zeichen"] for b in k["bauarten"]],
+                         ["mauerart-winkel", "mauerart-gewicht"])
 
 
 class TestBeispiele(unittest.TestCase):
 
     def test_das_beispiel_ist_erfuellt(self):
-        """Die Mauer des Startprojekts mit ihrem Grundbruch und ihrer Setzung: alles grün."""
+        """Die beiden Mauern des Startprojekts mit Grundbruch und Setzung: alles grün."""
         p = Projekt.beispiel()
-        [z] = p.stuetzmauern
         daten = gerechnet(p)
-        eigene = urteile(daten, f"stuetzmauer.{z.kennung}.")
-        eigene.update(urteile(daten, f"grundbruch.{z.grundbruch}."))
-        eigene.update(urteile(daten, f"setzung.{z.setzung}."))
-        self.assertEqual(list(eigene), ["Kippen der Mauer", "Resultierende im Kern", "Biegung",
-                                        "Querkraft", "Druckzonenhöhe", "Sprödes Versagen",
-                                        "Mindestbewehrung gegen Risse", "Grundbruch", "Gleiten",
-                                        "Setzung"])
-        self.assertGreaterEqual(min(eigene.values()), 1.0)
+        for z, im_beton in zip(p.stuetzmauern, (
+                ["Biegung", "Querkraft", "Druckzonenhöhe", "Sprödes Versagen",
+                 "Mindestbewehrung gegen Risse"],
+                ["Exzentrischer Druck in der Mauer", "Klaffende Fuge in der Mauer",
+                 "Abscheren in der Mauer"]), strict=True):
+            with self.subTest(z.name):
+                eigene = urteile(daten, f"stuetzmauer.{z.kennung}.")
+                eigene.update(urteile(daten, f"grundbruch.{z.grundbruch}."))
+                eigene.update(urteile(daten, f"setzung.{z.setzung}."))
+                self.assertEqual(list(eigene), ["Kippen der Mauer", "Resultierende im Kern",
+                                                *im_beton, "Grundbruch", "Gleiten", "Setzung"])
+                self.assertGreaterEqual(min(eigene.values()), 1.0)
 
     def test_das_pruefprojekt(self):
-        """Mit Hang, Wasser und Erdwiderstand, undrainiert im Ruhedruck -- und eine ohne Schicht."""
+        """Mit Hang, Wasser und Erdwiderstand, undrainiert im Ruhedruck, an den Boden gelehnt -- und eine ohne Schicht."""
         p = Projekt.jeder_nachweis()
-        hang, ton, leer = p.stuetzmauern
+        hang, ton, lehnt, leer = p.stuetzmauern
         self.assertTrue(hang.erdwiderstand and hang.grundwasser.value == "mit" and hang.beta)
         self.assertEqual((ton.verhalten.value, ton.druck.value), ("undrainiert", "ruhe"))
+        self.assertEqual((lehnt.bauart.value, lehnt.a_H < 0.0), ("gewicht", True))
         self.assertEqual(leer.schichten, [])
 
 

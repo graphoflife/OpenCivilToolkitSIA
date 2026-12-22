@@ -1,5 +1,5 @@
 ---
-erzeugt: 6f8d6118efcd
+erzeugt: 3180e6dd6728
 art: modul
 tags: [modul]
 ---
@@ -79,10 +79,10 @@ def wirksame_breite(B: float, e: float) -> float
 
 `B' = B − 2·|e|` (Figur 4) – null, wo die Resultierende ausserhalb liegt.
 
-### _betrag
+### betrag_wert
 
 ```python
-def _betrag(w: Zwischenwerte, e: Wert, name: str) -> Wert
+def betrag_wert(w: Zwischenwerte, e: Wert, name: str) -> Wert
 ```
 
 `|e|` als Wert, mit Betragsstrichen um das Zeichen.
@@ -177,6 +177,7 @@ def ausmitten(N: float, M_x: float, M_y: float=0.0) -> Optional[Tuple[float, flo
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.kippen]]
 - [[opencivil.stuetzmauer.baugrund]]
+- [[opencivil.stuetzmauer.unbewehrt]]
 
 ## Formeln aus diesem Modul
 

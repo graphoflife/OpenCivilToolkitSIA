@@ -1,6 +1,6 @@
 # Beispiel
 
-362 calculations carried out, 504 values determined.
+432 calculations carried out, 573 values determined.
 
 ## Derivation
 
@@ -94,6 +94,12 @@ $$
 
 $$
 \rho_{sb} = 2500\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+**Density of concrete, unreinforced**
+
+$$
+\rho_c = 2400\,\mathrm{kg}/\mathrm{m}^{3}
 $$
 
 ### Reinforcing steel: B500B
@@ -5082,7 +5088,7 @@ $$
 \gamma_{G,inf,1} = 0.9
 $$
 
-**Load factor of the variable loads on the base slab and at the head** *(SIA 260:2013, table 1)*
+**Load factor of the variable loads other than the earth pressure** *(SIA 260:2013, table 1)*
 
 $$
 \gamma_Q = 1.5
@@ -5317,7 +5323,7 @@ $$
 
 ### Earth pressure for concrete and service
 
-In service, the retaining wall moves less, and the backfill is compacted: as a rule, at least the increased active earth pressure applies there (SIA 267:2013, 12.4.3.2, 12.4.3.3). The stem and the base slab are computed with it too.
+In service, the retaining wall moves less, and the backfill is compacted: as a rule, at least the increased active earth pressure applies there (SIA 267:2013, 12.4.3.2, 12.4.3.3). The concrete is computed with it too.
 
 #### Wall and soil
 
@@ -5444,7 +5450,7 @@ $$
 
 #### Weight unfavourable, γ\_G,sup
 
-For bearing capacity failure and sliding: the weight unfavourable, with the variable surcharge on the base slab.
+For bearing capacity failure and sliding: the weight unfavourable, with the variable vertical loads.
 
 **Actions, characteristic, and their factors**
 
@@ -5490,7 +5496,7 @@ $$
 
 #### Weight favourable, γ\_G,inf
 
-For bearing capacity failure and sliding: the weight favourable, without the variable surcharge on the base slab.
+For bearing capacity failure and sliding: the weight favourable, without the variable vertical loads.
 
 **Actions, characteristic, and their factors**
 
@@ -6949,7 +6955,7 @@ Governing: base slab, bottom (smallest degree of compliance).
 
 ### From the retaining wall “L-shaped retaining wall”
 
-This entry belongs to the retaining wall “L-shaped retaining wall”: every calculation recreates it from the wall, and it can only be changed there. Two combinations of the retaining wall: its weight once with γ\_G,sup = 1.35 and with the variable surcharge on the base slab, once with γ\_G,inf = 1.00 and without it (SIA 267:2013, 12.5.2.4, (82)); the less favourable one governs. The earth pressure carries γ\_G,Q in both. The depth t counts from the terrain in front. How large the forces are is shown in the derivation of the wall. For the lateral surcharge, the bearing capacity failure check uses the soil below the foundation base, “Moraine”, even where “Gravel, sandy” lies above it (by default, not looked up).
+This entry belongs to the retaining wall “L-shaped retaining wall”: every calculation recreates it from the wall, and it can only be changed there. Two combinations of the retaining wall: its weight once with γ\_G,sup = 1.35 and with the variable vertical loads, once with γ\_G,inf = 1.00 and without them (SIA 267:2013, 12.5.2.4, (82)); the less favourable one governs. The earth pressure carries γ\_G,Q in both. The depth t counts from the terrain in front. How large the forces are is shown in the derivation of the wall. For the lateral surcharge, the bearing capacity failure check uses the soil below the foundation base, “Moraine”, even where “Gravel, sandy” lies above it (by default, not looked up).
 
 > **Note:** The retaining wall checks overturning itself, according to type 1 with γ\_G,inf = 0.90 (SIA 260:2013, 4.4.3.2, table 1); the table shows it as well.
 
@@ -7445,7 +7451,7 @@ Governing: Weight favourable, γ\_G,inf (smallest degree of compliance).
 
 ### From the retaining wall “L-shaped retaining wall”
 
-This entry belongs to the retaining wall “L-shaped retaining wall”: every calculation recreates it from the wall, and it can only be changed there. From the wall in service: the mean contact pressure in the foundation base, σ = 79.7 kN/m². Up to the effective stress that the soil carried there before excavation, measured from the terrain in front, σ'\_v = 21.6 kN/m², it presses the soil again, q\_W = 21.6 kN/m²; the rest presses it for the first time, q\_E = 58.1 kN/m². The backfill beside the base slab also presses on the ground; the app does not compute its settlement.
+This entry belongs to the retaining wall “L-shaped retaining wall”: every calculation recreates it from the wall, and it can only be changed there. From the wall in service: the mean contact pressure in the foundation base, σ = 79.7 kN/m². Up to the effective stress that the soil carried there before excavation, measured from the terrain in front, σ'\_v = 21.6 kN/m², it presses the soil again, q\_W = 21.6 kN/m²; the rest presses it for the first time, q\_E = 58.1 kN/m². The backfill also presses on the ground; the app does not compute its settlement.
 
 > **Note:** The base slab is not rigid, K \< 0.1 (Kap. 11.3): the settlement is computed as flexible, below the middle.
 
@@ -7581,6 +7587,1645 @@ $$
 
 $$
 \alpha_{eff,s} = \frac{s_{zul}}{s} = \frac{20\,\mathrm{mm}}{2.3\,\mathrm{mm}} = 8.56 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Retaining wall: Gravity wall
+
+**Height of the retaining wall from the foundation base to the top**
+
+$$
+H = 3\,\mathrm{m}
+$$
+
+**Width of the retaining wall at the top**
+
+$$
+d_o = 0.5\,\mathrm{m}
+$$
+
+**Projection of the front face towards the bottom**
+
+$$
+a_V = 1.1\,\mathrm{m}
+$$
+
+**Projection of the rear face towards the bottom**
+
+$$
+a_H = 0.4\,\mathrm{m}
+$$
+
+**Inclination of the terrain behind the retaining wall** *(ch. 9.3.13)*
+
+$$
+\beta = 0{}^{\circ}
+$$
+
+**Permanent surcharge on the terrain** *(ch. 9.3.10)*
+
+$$
+q_G = 0\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Variable surcharge on the terrain** *(ch. 9.3.10)*
+
+$$
+q_Q = 10\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Depth of the foundation base below the terrain in front**
+
+$$
+t = 1\,\mathrm{m}
+$$
+
+**Permanent axial force at the head of the retaining wall**
+
+$$
+N_G = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Permanent horizontal force at the head of the retaining wall**
+
+$$
+H_G = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Permanent moment at the head of the retaining wall**
+
+$$
+M_G = 0\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Variable axial force at the head of the retaining wall**
+
+$$
+N_Q = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Variable horizontal force at the head of the retaining wall**
+
+$$
+H_Q = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Variable moment at the head of the retaining wall**
+
+$$
+M_Q = 0\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Share of the earth pressure at rest in the increased active earth pressure**
+
+$$
+\mu = 0.5
+$$
+
+**Load factor of the weight, unfavourable** *(SIA 260:2013, table 1)*
+
+$$
+\gamma_{G,sup} = 1.35
+$$
+
+**Load factor of the weight, favourable, for bearing capacity failure and sliding** *(SIA 267:2013, 12.5.2.4, (82))*
+
+$$
+\gamma_{G,inf} = 1
+$$
+
+**Load factor of the weight, favourable, for overturning** *(SIA 260:2013, 4.4.3.2, table 1)*
+
+$$
+\gamma_{G,inf,1} = 0.9
+$$
+
+**Load factor of the variable loads other than the earth pressure** *(SIA 260:2013, table 1)*
+
+$$
+\gamma_Q = 1.5
+$$
+
+**Load factor of the earth pressure from soil and surcharge** *(SIA 260:2013, table 1)*
+
+$$
+\gamma_{G,Q} = 1.35
+$$
+
+**Share of the variable loads in service**
+
+$$
+\psi = 1
+$$
+
+**Thickness of Layer 1**
+
+$$
+d_{1} = 2.4\,\mathrm{m}
+$$
+
+**Volume load of Layer 1 above the groundwater, “Gravel, sandy”**
+
+$$
+\gamma_{1} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Volume load of Layer 1 below the groundwater, “Gravel, sandy”**
+
+$$
+\gamma_{g,1} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle of internal friction of Layer 1, characteristic, “Gravel, sandy”**
+
+$$
+\varphi'_{k,1} = 32{}^{\circ}
+$$
+
+**Cohesion of Layer 1, characteristic, “Gravel, sandy”**
+
+$$
+c'_{k,1} = 0\,\mathrm{kPa}
+$$
+
+**Thickness of Layer 2**
+
+$$
+d_{2} = 6\,\mathrm{m}
+$$
+
+**Volume load of Layer 2 above the groundwater, “Moraine”**
+
+$$
+\gamma_{2} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Volume load of Layer 2 below the groundwater, “Moraine”**
+
+$$
+\gamma_{g,2} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle of internal friction of Layer 2, characteristic, “Moraine”**
+
+$$
+\varphi'_{k,2} = 36{}^{\circ}
+$$
+
+**Cohesion of Layer 2, characteristic, “Moraine”**
+
+$$
+c'_{k,2} = 5\,\mathrm{kPa}
+$$
+
+**Gravitational acceleration for the self-weight (as set by the user)**
+
+$$
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+$$
+
+#### Shape
+
+> **Assumption:** The retaining wall in section, per metre of length. x counts from the front edge of the foundation base backwards, the depth from the top of the retaining wall downwards; the layers are horizontal, in front as well as behind.
+
+**Width of the foundation base**
+
+$$
+B = a_V + d_o + a_H = 1.1\,\mathrm{m} + 0.5\,\mathrm{m} + 0.4\,\mathrm{m} = 2\,\mathrm{m}
+$$
+
+#### Weights
+
+**Weight density of the unreinforced concrete**
+
+$$
+\gamma_c = \rho_c \cdot g = 2400\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} = 24\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Weight of the retaining wall**
+
+$$
+G_M = \gamma_c \cdot \frac{d_o + B}{2} \cdot H = 24\,\mathrm{kN}/\mathrm{m}^{3} \cdot \frac{0.5\,\mathrm{m} + 2\,\mathrm{m}}{2} \cdot 3\,\mathrm{m} = 90\,\mathrm{kN}/\mathrm{m}
+$$
+
+The soil on an inclined front face counts as weight, above the groundwater with γ, below it with γ\_g. A weight at the distance x from the front edge turns with G · (B/2 − x) about the middle of the foundation base.
+
+**Weights and their position**
+
+| Body | $G$ | $G\ [\mathrm{kN/m}]$ | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: |
+| Retaining wall | $G_M$ | $90.0$ | $1.140$ |
+| Soil on the front face | $G_V$ | $3.9$ | $0.121$ |
+
+### Earth pressure for stability
+
+> **Assumption:** The earth pressure acts directly on the rear face of the retaining wall, inclined where the face is, with the friction of a rough wall (SIA 267:2013, 12.4.2.2).
+
+> **Assumption:** The wall in section, per metre of length. The depth z is measured vertically downwards from the top of the wall; the layers lie horizontally one below the other from the top, the terrain surface starts at the top and is inclined at β. The surcharge lies unlimited and uniform on the terrain surface, per square metre in plan view; below the groundwater table, the water is hydrostatic.
+
+> **Assumption:** α is positive where the top of the wall overhangs the soil, β where the terrain surface rises away from the wall, δ where the soil settles along the wall (ch. 9.3.13, figure 9.3.12 and 9.3.13). e\_h presses against the wall, e\_v is positive where the soil drags the wall downwards.
+
+> **Assumption:** The earth pressure is an action from the ground: calculated with the characteristic values of the soil (SIA 261:2020, 4.3.2.1, eq. (2)), factored with the load factor of SIA 260 (SIA 267:2013, 5.3.3.1). The partial factors γ\_φ and γ\_c (SIA 267:2013, table 1) therefore do not enter.
+
+#### Wall and soil
+
+**Wall**
+
+| $H\ [\mathrm{m}]$ | $\alpha\ [^\circ]$ | $\beta\ [^\circ]$ | $q_G\ [\mathrm{kN/m^2}]$ | $q_Q\ [\mathrm{kN/m^2}]$ | $t_w\ [\mathrm{m}]$ | $\gamma_w\ [\mathrm{kN/m^3}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $3.00$ | $-7.6$ | $0.0$ | $0.0$ | $10.0$ | no groundwater | – |
+
+The active earth pressure is calculated. The wall is rough: δ = 2/3 · φ'\_k for active earth pressure, δ = β for earth pressure at rest, δ = −φ'\_k / 2 for passive earth pressure (SIA 267:2013, 12.4.2.2, eq. (74) to (76)).
+
+**Layers**
+
+| Layer | Behaviour | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $\gamma\ [\mathrm{kN/m^3}]$ | $\gamma_g\ [\mathrm{kN/m^3}]$ | $\varphi'_k\ [^\circ]$ | $c'_k\ [\mathrm{kN/m^2}]$ | $s_{u,k}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gravel, sandy | drained | $0.00$ | $2.40$ | $21.0$ | $22.0$ | $32.0$ | $0.0$ | – |
+| Moraine | drained | $2.40$ | $3.00$ | $22.0$ | $23.0$ | $36.0$ | $5.0$ | – |
+
+#### Coefficients
+
+**Active earth pressure according to Coulomb** *(ch. 9.3.13)*
+
+$$
+K_a = \frac{\cos^2(\varphi' + \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 + \sqrt{\dfrac{\sin(\varphi' + \delta) \cdot \sin(\varphi' - \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+$$
+
+**Horizontal and vertical** *(ch. 9.3.13)*
+
+$$
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+$$
+
+**Active earth pressure**
+
+| Layer | $\varphi\ [^\circ]$ | $\delta\ [^\circ]$ | $K$ | $K_h$ | $K_v$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Gravel, sandy | $32.0$ | $21.3$ | $0.334$ | $0.292$ | $0.161$ |
+| Moraine | $36.0$ | $24.0$ | $0.293$ | $0.250$ | $0.153$ |
+
+#### Distribution over the depth
+
+**Stresses in the soil** *(ch. 9.3.12, 9.3.16)*
+
+$$
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+$$
+
+**Active earth pressure** *(SIA 261:2020, 4.3.2.3, eq. (3), (4))*
+
+$$
+e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot \sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)
+$$
+
+Where the active earth pressure with cohesion would be below 5 kN/m², 5 kN/m² applies (SIA 261:2020, 4.3.2.2). How far down is by default, not looked up: until the computed value reaches 5 kN/m² – so the distribution does not jump.
+
+What the variable surcharge contributes is the earth pressure with it minus that without it; where it shifts the tension zone, this can be negative in places.
+
+**Distribution, characteristic**
+
+| $z\ [\mathrm{m}]$ | Layer | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Gravel, sandy | $0.00$ | $0.00$ | $2.92$ | $1.61$ | $0.00$ |
+| $2.40$ | Gravel, sandy | $50.40$ | $0.00$ | $17.64$ | $9.75$ | $0.00$ |
+| $2.40$ | Moraine | $50.40$ | $0.00$ | $10.08$ | $6.20$ | $0.00$ |
+| $3.00$ | Moraine | $63.60$ | $0.00$ | $13.37$ | $8.22$ | $0.00$ |
+
+#### Resultants
+
+**Force and point of application per metre of wall**
+
+$$
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+$$
+
+**Characteristic values**
+
+| Cause | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Soil with permanent surcharge | $23.2$ | $13.2$ | $1.87$ | $1.89$ |
+| Variable surcharge | $8.5$ | $4.8$ | $1.46$ | $1.49$ |
+| Water | $0.0$ | $0.0$ | – | – |
+| Total | $31.7$ | $18.0$ | $1.76$ | $1.78$ |
+
+### Earth pressure for concrete and service
+
+In service, the retaining wall moves less, and the backfill is compacted: as a rule, at least the increased active earth pressure applies there (SIA 267:2013, 12.4.3.2, 12.4.3.3). The concrete is computed with it too.
+
+#### Wall and soil
+
+**Wall**
+
+| $H\ [\mathrm{m}]$ | $\alpha\ [^\circ]$ | $\beta\ [^\circ]$ | $q_G\ [\mathrm{kN/m^2}]$ | $q_Q\ [\mathrm{kN/m^2}]$ | $t_w\ [\mathrm{m}]$ | $\gamma_w\ [\mathrm{kN/m^3}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $3.00$ | $-7.6$ | $0.0$ | $0.0$ | $10.0$ | no groundwater | – |
+
+The increased active earth pressure is calculated, with μ = 0.5 between active earth pressure and earth pressure at rest. The wall is rough: δ = 2/3 · φ'\_k for active earth pressure, δ = β for earth pressure at rest, δ = −φ'\_k / 2 for passive earth pressure (SIA 267:2013, 12.4.2.2, eq. (74) to (76)).
+
+**Layers**
+
+| Layer | Behaviour | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $\gamma\ [\mathrm{kN/m^3}]$ | $\gamma_g\ [\mathrm{kN/m^3}]$ | $\varphi'_k\ [^\circ]$ | $c'_k\ [\mathrm{kN/m^2}]$ | $s_{u,k}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gravel, sandy | drained | $0.00$ | $2.40$ | $21.0$ | $22.0$ | $32.0$ | $0.0$ | – |
+| Moraine | drained | $2.40$ | $3.00$ | $22.0$ | $23.0$ | $36.0$ | $5.0$ | – |
+
+#### Coefficients
+
+**Active earth pressure according to Coulomb** *(ch. 9.3.13)*
+
+$$
+K_a = \frac{\cos^2(\varphi' + \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 + \sqrt{\dfrac{\sin(\varphi' + \delta) \cdot \sin(\varphi' - \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+$$
+
+**Coefficient of earth pressure at rest for normally consolidated soil** *(SIA 261:2020, 4.3.2.4, eq. (5))*
+
+$$
+K_0 = \frac{(1 - \sin\varphi'_k) \cdot (1 + \sin\beta)}{\cos\beta}
+$$
+
+**Horizontal and vertical** *(ch. 9.3.13)*
+
+$$
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+$$
+
+**Active earth pressure**
+
+| Layer | $\varphi\ [^\circ]$ | $\delta\ [^\circ]$ | $K$ | $K_h$ | $K_v$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Gravel, sandy | $32.0$ | $21.3$ | $0.334$ | $0.292$ | $0.161$ |
+| Moraine | $36.0$ | $24.0$ | $0.293$ | $0.250$ | $0.153$ |
+
+**Earth pressure at rest**
+
+| Layer | $\varphi\ [^\circ]$ | $\delta\ [^\circ]$ | $K$ | $K_h$ | $K_v$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Gravel, sandy | $32.0$ | $0.0$ | $0.470$ | $0.466$ | $0.062$ |
+| Moraine | $36.0$ | $0.0$ | $0.412$ | $0.409$ | $0.054$ |
+
+#### Distribution over the depth
+
+**Stresses in the soil** *(ch. 9.3.12, 9.3.16)*
+
+$$
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+$$
+
+**Active earth pressure** *(SIA 261:2020, 4.3.2.3, eq. (3), (4))*
+
+$$
+e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot \sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)
+$$
+
+**Earth pressure at rest** *(SIA 261:2020, 4.3.2.4, eq. (5))*
+
+$$
+e_{0h} = K_{0h} \cdot (\sigma'_v + q), \quad e_{0v} = e_{0h} \cdot \tan(\delta - \alpha)
+$$
+
+**Increased active, per component** *(by default, not looked up)*
+
+$$
+e = e_a + \mu \cdot (e_0 - e_a)
+$$
+
+> **Assumption:** The share μ is by default, not looked up; the default is μ = 0.5, the mean of active earth pressure and earth pressure at rest.
+
+The earth pressure at rest is calculated without cohesion.
+
+On the inclined wall, K\_0 applies as on a vertical one, at δ to the normal of the wall – by default, not looked up.
+
+Where the active earth pressure with cohesion would be below 5 kN/m², 5 kN/m² applies (SIA 261:2020, 4.3.2.2). How far down is by default, not looked up: until the computed value reaches 5 kN/m² – so the distribution does not jump.
+
+What the variable surcharge contributes is the earth pressure with it minus that without it; where it shifts the tension zone, this can be negative in places.
+
+**Distribution, characteristic**
+
+| $z\ [\mathrm{m}]$ | Layer | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Gravel, sandy | $0.00$ | $0.00$ | $3.79$ | $1.12$ | $0.00$ |
+| $2.40$ | Gravel, sandy | $50.40$ | $0.00$ | $22.89$ | $6.75$ | $0.00$ |
+| $2.40$ | Moraine | $50.40$ | $0.00$ | $17.38$ | $4.74$ | $0.00$ |
+| $3.00$ | Moraine | $63.60$ | $0.00$ | $21.72$ | $6.12$ | $0.00$ |
+
+#### Resultants
+
+**Force and point of application per metre of wall**
+
+$$
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+$$
+
+**Characteristic values**
+
+| Cause | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Soil with permanent surcharge | $32.7$ | $9.4$ | $1.93$ | $1.91$ |
+| Variable surcharge | $11.1$ | $3.3$ | $1.47$ | $1.48$ |
+| Water | $0.0$ | $0.0$ | – | – |
+| Total | $43.7$ | $12.7$ | $1.81$ | $1.80$ |
+
+> **Assumption:** Without groundwater: a drain keeps the water behind the retaining wall below the foundation base. The bearing capacity failure is computed with a water level at its height.
+
+### Forces at the foundation base
+
+N presses downwards, T pushes forwards, M turns about the middle of the foundation base and is positive where it raises the contact pressure at the front edge. All forces per metre of retaining wall.
+
+**Sum at the foundation base**
+
+$$
+N = \sum \gamma \cdot N_k, \quad T = \sum \gamma \cdot T_k, \quad M = \sum \gamma \cdot M_k
+$$
+
+#### Weight unfavourable, γ\_G,sup
+
+For bearing capacity failure and sliding: the weight unfavourable, with the variable vertical loads.
+
+**Actions, characteristic, and their factors**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Retaining wall | $90.0$ | $0.0$ | $-12.6$ | $1.35$ |
+| Soil on the front face | $3.9$ | $0.0$ | $3.4$ | $1.35$ |
+| Earth pressure from soil and permanent surcharge | $13.2$ | $23.2$ | $15.1$ | $1.35$ |
+| Earth pressure from variable surcharge | $4.8$ | $8.5$ | $9.2$ | $1.35$ |
+
+**Axial force at the foundation base**
+
+$$
+N_S = 151\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Shear in the foundation base**
+
+$$
+T_S = 42.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment about the middle of the foundation base, positive forwards**
+
+$$
+M_S = 20.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Maximum contact pressure** *(SIA 267:2013, 8.4.4.5; ch. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{151\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} + \frac{6 \cdot \left|20.5\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 106.2\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Minimum contact pressure** *(SIA 267:2013, 8.4.4.5; ch. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{151\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} - \frac{6 \cdot \left|20.5\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 44.8\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Weight favourable, γ\_G,inf
+
+For bearing capacity failure and sliding: the weight favourable, without the variable vertical loads.
+
+**Actions, characteristic, and their factors**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Retaining wall | $90.0$ | $0.0$ | $-12.6$ | $1.00$ |
+| Soil on the front face | $3.9$ | $0.0$ | $3.4$ | $1.00$ |
+| Earth pressure from soil and permanent surcharge | $13.2$ | $23.2$ | $15.1$ | $1.35$ |
+| Earth pressure from variable surcharge | $4.8$ | $8.5$ | $9.2$ | $1.35$ |
+
+**Axial force at the foundation base**
+
+$$
+N_S = 118.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Shear in the foundation base**
+
+$$
+T_S = 42.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment about the middle of the foundation base, positive forwards**
+
+$$
+M_S = 23.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Maximum contact pressure** *(SIA 267:2013, 8.4.4.5; ch. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{118.2\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} + \frac{6 \cdot \left|23.7\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 94.6\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Minimum contact pressure** *(SIA 267:2013, 8.4.4.5; ch. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{118.2\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} - \frac{6 \cdot \left|23.7\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 23.6\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Overturning, type 1
+
+For overturning, limit state type 1: the weight favourable; a variable vertical load counts only where it increases the eccentricity.
+
+**Actions, characteristic, and their factors**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Retaining wall | $90.0$ | $0.0$ | $-12.6$ | $0.90$ |
+| Soil on the front face | $3.9$ | $0.0$ | $3.4$ | $0.90$ |
+| Earth pressure from soil and permanent surcharge | $13.2$ | $23.2$ | $15.1$ | $1.35$ |
+| Earth pressure from variable surcharge | $4.8$ | $8.5$ | $9.2$ | $1.35$ |
+
+**Axial force at the foundation base**
+
+$$
+N_S = 108.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment about the middle of the foundation base, positive forwards**
+
+$$
+M_S = 24.6\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Maximum contact pressure** *(SIA 267:2013, 8.4.4.5; ch. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{108.8\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} + \frac{6 \cdot \left|24.6\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 91.3\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Minimum contact pressure** *(SIA 267:2013, 8.4.4.5; ch. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{108.8\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} - \frac{6 \cdot \left|24.6\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 17.5\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Service, for the kern
+
+In service, for the kern: everything with a factor of 1, the variable loads times ψ; a variable vertical load counts only where it increases the eccentricity.
+
+**Actions, characteristic, and their factors**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Retaining wall | $90.0$ | $0.0$ | $-12.6$ | $1.00$ |
+| Soil on the front face | $3.9$ | $0.0$ | $3.4$ | $1.00$ |
+| Earth pressure from soil and permanent surcharge | $9.4$ | $32.7$ | $26.9$ | $1.00$ |
+| Earth pressure from variable surcharge | $3.3$ | $11.1$ | $14.3$ | $1.00$ |
+
+**Axial force at the foundation base**
+
+$$
+N_S = 106.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment about the middle of the foundation base, positive forwards**
+
+$$
+M_S = 32\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Maximum contact pressure** *(SIA 267:2013, 8.4.4.5; ch. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{106.6\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} + \frac{6 \cdot \left|32\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 101.3\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Minimum contact pressure** *(SIA 267:2013, 8.4.4.5; ch. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{106.6\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} - \frac{6 \cdot \left|32\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 5.3\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Service, for the settlement
+
+In service, for the settlement: everything with a factor of 1, the variable loads times ψ.
+
+**Actions, characteristic, and their factors**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Retaining wall | $90.0$ | $0.0$ | $-12.6$ | $1.00$ |
+| Soil on the front face | $3.9$ | $0.0$ | $3.4$ | $1.00$ |
+| Earth pressure from soil and permanent surcharge | $9.4$ | $32.7$ | $26.9$ | $1.00$ |
+| Earth pressure from variable surcharge | $3.3$ | $11.1$ | $14.3$ | $1.00$ |
+
+**Axial force at the foundation base**
+
+$$
+N_S = 106.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment about the middle of the foundation base, positive forwards**
+
+$$
+M_S = 32\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Maximum contact pressure** *(SIA 267:2013, 8.4.4.5; ch. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{106.6\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} + \frac{6 \cdot \left|32\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 101.3\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Minimum contact pressure** *(SIA 267:2013, 8.4.4.5; ch. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{106.6\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} - \frac{6 \cdot \left|32\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 5.3\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+### Forces in the retaining wall
+
+> **Assumption:** Unreinforced concrete suits massive parts that mainly carry compression, without a significant earthquake and without restraint (SIA 262:2025, 5.5.1.1). Its tensile strength does not count.
+
+> **Assumption:** The retaining wall is checked at 10 evenly spaced horizontal joints. Above each one acts what acts on the whole wall at the foundation base, with the earth pressure for concrete and service; the water also presses into the joint. It is computed with γ\_G,sup = 1.35 and γ\_G,inf = 1.00, each with and without the variable axial force at the head with γ\_Q = 1.50 – as specified, not looked up.
+
+**The joints, z from the top: thickness, forces in the case with the largest eccentricity, and the eccentricity in service**
+
+| $z\ [\mathrm{m}]$ | $d\ [\mathrm{m}]$ | $N_{Ed}\ [\mathrm{kN/m}]$ | $V_{Ed}\ [\mathrm{kN/m}]$ | $e_{Ed}\ [\mathrm{m}]$ | $e_{ser}\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.30$ | $0.65$ | $4.7$ | $2.0$ | $0.006$ | $0.000$ |
+| $0.60$ | $0.80$ | $10.8$ | $5.0$ | $0.043$ | $0.026$ |
+| $0.90$ | $0.95$ | $18.3$ | $9.0$ | $0.083$ | $0.053$ |
+| $1.20$ | $1.10$ | $27.1$ | $13.9$ | $0.125$ | $0.082$ |
+| $1.50$ | $1.25$ | $37.3$ | $19.8$ | $0.168$ | $0.112$ |
+| $1.80$ | $1.40$ | $48.9$ | $26.6$ | $0.212$ | $0.143$ |
+| $2.10$ | $1.55$ | $61.9$ | $34.4$ | $0.257$ | $0.176$ |
+| $2.40$ | $1.70$ | $76.7$ | $43.2$ | $0.306$ | $0.213$ |
+| $2.70$ | $1.85$ | $92.9$ | $50.7$ | $0.365$ | $0.258$ |
+| $3.00$ | $2.00$ | $111.1$ | $59.1$ | $0.418$ | $0.300$ |
+
+#### Not calculated
+
+> **Note:** Without reinforcement, nothing distributes the cracks from shrinkage and temperature: movement joints across the retaining wall help (SIA 262:2025, 5.4.1).
+
+> **Note:** Not computed is the pressure caused by compacting behind the retaining wall (SIA 267:2013, 12.4.3.6).
+
+> **Note:** Whether the whole hillside slides together with the retaining wall is not checked by this app: the app “Slope” computes that.
+
+### Overturning
+
+At the foundation base, from the calculation of the retaining wall – Overturning, type 1.
+
+**Axial force at the foundation base**
+
+$$
+N_S = 108.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment about the middle of the foundation base, positive forwards**
+
+$$
+M_S = 24.6\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Eccentricity**
+
+$$
+e = \frac{M_S}{N_S} = \frac{24.6\,\mathrm{kNm}/\mathrm{m}}{108.8\,\mathrm{kN}/\mathrm{m}} = 0.226\,\mathrm{m}
+$$
+
+**Width of the foundation base**
+
+$$
+B = a_V + d_o + a_H = 1.1\,\mathrm{m} + 0.5\,\mathrm{m} + 0.4\,\mathrm{m} = 2\,\mathrm{m}
+$$
+
+**Limit eccentricity: twice the kern radius** *(SIA 267:2013, 8.5.3.6, (38))*
+
+$$
+e_{gr} = \frac{B}{3} = \frac{2\,\mathrm{m}}{3} = 0.667\,\mathrm{m}
+$$
+
+**The base joint opens at most up to the axis**
+
+$$
+\left|e\right| = 0.226\,\mathrm{m} \quad \le \quad e_{gr} = 0.667\,\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{eff,KF} = \frac{e_{gr}}{\left|e\right|} = \frac{0.667\,\mathrm{m}}{0.226\,\mathrm{m}} = 2.95 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Resultant within the kern
+
+At the foundation base, from the calculation of the retaining wall – Service, for the kern.
+
+**Axial force at the foundation base**
+
+$$
+N_S = 106.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment about the middle of the foundation base, positive forwards**
+
+$$
+M_S = 32\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Eccentricity**
+
+$$
+e = \frac{M_S}{N_S} = \frac{32\,\mathrm{kNm}/\mathrm{m}}{106.6\,\mathrm{kN}/\mathrm{m}} = 0.3\,\mathrm{m}
+$$
+
+**Width of the foundation base**
+
+$$
+B = a_V + d_o + a_H = 1.1\,\mathrm{m} + 0.5\,\mathrm{m} + 0.4\,\mathrm{m} = 2\,\mathrm{m}
+$$
+
+**Kern radius** *(ch. 11.4)*
+
+$$
+e_K = \frac{B}{6} = \frac{2\,\mathrm{m}}{6} = 0.333\,\mathrm{m}
+$$
+
+**The resultant lies within the kern**
+
+$$
+\left|e\right| = 0.3\,\mathrm{m} \quad \le \quad e_K = 0.333\,\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{eff,KW} = \frac{e_K}{\left|e\right|} = \frac{0.333\,\mathrm{m}}{0.3\,\mathrm{m}} = 1.11 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Eccentric compression in the retaining wall
+
+Checked at 10 evenly spaced horizontal joints, the lowest one at the foundation base; the governing one is shown here.
+
+Governing: Weight favourable, γ\_G,inf, without variable vertical load.
+
+**Depth of the joint below the top of the retaining wall**
+
+$$
+z = 3\,\mathrm{m}
+$$
+
+**What acts above the joint, characteristic, and the factors**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Retaining wall | $90.0$ | $0.0$ | $-12.6$ | $1.00$ |
+| Soil on the front face | $3.9$ | $0.0$ | $3.4$ | $1.00$ |
+| Earth pressure from soil and permanent surcharge | $9.4$ | $32.7$ | $26.9$ | $1.35$ |
+| Earth pressure from variable surcharge | $3.3$ | $11.1$ | $14.3$ | $1.35$ |
+
+**Thickness of the retaining wall at the joint**
+
+$$
+d = d_o + \left(a_V + a_H\right) \cdot \frac{z}{H} = 0.5\,\mathrm{m} + \left(1.1\,\mathrm{m} + 0.4\,\mathrm{m}\right) \cdot \frac{3\,\mathrm{m}}{3\,\mathrm{m}} = 2\,\mathrm{m}
+$$
+
+**Axial force in the joint**
+
+$$
+N_{Ed} = 111.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment about the middle of the joint, positive forwards**
+
+$$
+M_{Ed} = 46.4\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Eccentricity in the joint**
+
+$$
+e = \frac{M_{Ed}}{N_{Ed}} = \frac{46.4\,\mathrm{kNm}/\mathrm{m}}{111.1\,\mathrm{kN}/\mathrm{m}} = 0.418\,\mathrm{m}
+$$
+
+**Compressive strength of the unreinforced concrete** *(SIA 262:2025, 5.5.1.2)*
+
+$$
+f_{cd,red} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+The concrete carries no tension: the compression zone lies centrally about the resultant and is d − 2·\|e\| wide. At its full strength, this gives the largest eccentricity.
+
+**Largest eccentricity the concrete can carry** *(SIA 262:2025, 5.5.1.3)*
+
+$$
+e_{Rd} = \frac{d}{2} \cdot \left(1 - \frac{N_{Ed}}{d \cdot f_{cd,red}}\right) = \frac{2\,\mathrm{m}}{2} \cdot \left(1 - \frac{111.1\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 0.997\,\mathrm{m}
+$$
+
+**Eccentricity at most as large as the concrete can carry**
+
+$$
+\left|e\right| = 0.418\,\mathrm{m} \quad \le \quad e_{Rd} = 0.997\,\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{eff,M-N} = \frac{e_{Rd}}{\left|e\right|} = \frac{0.997\,\mathrm{m}}{0.418\,\mathrm{m}} = 2.38 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Open joint in the retaining wall
+
+Checked at 10 evenly spaced horizontal joints, the lowest one at the foundation base; the governing one is shown here.
+
+**Depth of the joint below the top of the retaining wall**
+
+$$
+z = 3\,\mathrm{m}
+$$
+
+**What acts above the joint, characteristic, and the factors**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Retaining wall | $90.0$ | $0.0$ | $-12.6$ | $1.00$ |
+| Soil on the front face | $3.9$ | $0.0$ | $3.4$ | $1.00$ |
+| Earth pressure from soil and permanent surcharge | $9.4$ | $32.7$ | $26.9$ | $1.00$ |
+| Earth pressure from variable surcharge | $3.3$ | $11.1$ | $14.3$ | $1.00$ |
+
+**Thickness of the retaining wall at the joint**
+
+$$
+d = d_o + \left(a_V + a_H\right) \cdot \frac{z}{H} = 0.5\,\mathrm{m} + \left(1.1\,\mathrm{m} + 0.4\,\mathrm{m}\right) \cdot \frac{3\,\mathrm{m}}{3\,\mathrm{m}} = 2\,\mathrm{m}
+$$
+
+**Axial force in the joint**
+
+$$
+N_{ser} = 106.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment about the middle of the joint, positive forwards**
+
+$$
+M_{ser} = 32\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Eccentricity in the joint**
+
+$$
+e = \frac{M_{ser}}{N_{ser}} = \frac{32\,\mathrm{kNm}/\mathrm{m}}{106.6\,\mathrm{kN}/\mathrm{m}} = 0.3\,\mathrm{m}
+$$
+
+> **Assumption:** In service, a joint in the retaining wall may open at most up to its middle – as specified, not looked up: for unreinforced concrete (SIA 262:2025, 5.5.1), no limit is given.
+
+**Limit of the eccentricity in service**
+
+$$
+e_{max} = \frac{d}{3} = \frac{2\,\mathrm{m}}{3} = 0.667\,\mathrm{m}
+$$
+
+**The joint opens at most up to its middle**
+
+$$
+\left|e\right| = 0.3\,\mathrm{m} \quad \le \quad e_{max} = 0.667\,\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{eff,KL} = \frac{e_{max}}{\left|e\right|} = \frac{0.667\,\mathrm{m}}{0.3\,\mathrm{m}} = 2.22 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Shear in the retaining wall
+
+Checked at 10 evenly spaced horizontal joints, the lowest one at the foundation base; the governing one is shown here.
+
+Governing: Weight favourable, γ\_G,inf, without variable vertical load.
+
+**Depth of the joint below the top of the retaining wall**
+
+$$
+z = 3\,\mathrm{m}
+$$
+
+**What acts above the joint, characteristic, and the factors**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Retaining wall | $90.0$ | $0.0$ | $-12.6$ | $1.00$ |
+| Soil on the front face | $3.9$ | $0.0$ | $3.4$ | $1.00$ |
+| Earth pressure from soil and permanent surcharge | $9.4$ | $32.7$ | $26.9$ | $1.35$ |
+| Earth pressure from variable surcharge | $3.3$ | $11.1$ | $14.3$ | $1.35$ |
+
+**Thickness of the retaining wall at the joint**
+
+$$
+d = d_o + \left(a_V + a_H\right) \cdot \frac{z}{H} = 0.5\,\mathrm{m} + \left(1.1\,\mathrm{m} + 0.4\,\mathrm{m}\right) \cdot \frac{3\,\mathrm{m}}{3\,\mathrm{m}} = 2\,\mathrm{m}
+$$
+
+**Shear in the joint**
+
+$$
+V_{Ed} = 59.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Axial force in the joint**
+
+$$
+N_{Ed} = 111.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment about the middle of the joint, positive forwards**
+
+$$
+M_{Ed} = 46.4\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Eccentricity in the joint**
+
+$$
+e = \frac{M_{Ed}}{N_{Ed}} = \frac{46.4\,\mathrm{kNm}/\mathrm{m}}{111.1\,\mathrm{kN}/\mathrm{m}} = 0.418\,\mathrm{m}
+$$
+
+**Compressed width of the joint** *(SIA 262:2025, 5.5.1.3)*
+
+$$
+d_c = d - 2 \cdot \left|e\right| = 2\,\mathrm{m} - 2 \cdot 0.418\,\mathrm{m} = 1.164\,\mathrm{m}
+$$
+
+**Compression in the joint, positive here**
+
+$$
+\sigma_d = \frac{N_{Ed}}{d_c} = \frac{111.1\,\mathrm{kN}/\mathrm{m}}{1.164\,\mathrm{m}} = 0.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Adhesion factor, construction joint: smooth** *(SIA 262:2025, 4.3.4.3.2, (54), table 11)*
+
+$$
+k_{c\tau} = 0.27
+$$
+
+**Friction factor, construction joint: smooth** *(SIA 262:2025, 4.3.4.3.2, (54), table 11)*
+
+$$
+k_{c\sigma} = 0.6
+$$
+
+**Shear strength of the joint** *(SIA 262:2025, 4.3.4.3.2, (54), table 11)*
+
+$$
+\begin{aligned}
+  \tau_{cd,red} &= \min\left(k_{c\tau} \cdot \tau_{cd} + k_{c\sigma} \cdot \sigma_d;\; 0.30 \cdot 0.5 \cdot f_{cd}\right) \\
+  &= \min\left(0.27 \cdot 1.1\,\mathrm{N}/\mathrm{mm}^{2} + 0.6 \cdot 0.1\,\mathrm{N}/\mathrm{mm}^{2};\; 0.30 \cdot 0.5 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right) \\
+  &= 0.35\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Shear resistance of the joint**
+
+$$
+V_{Rd} = \tau_{cd,red} \cdot d_c = 0.35\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1.164\,\mathrm{m} = 410.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Shear against the resistance of the joint**
+
+$$
+V_{Ed} = 59.1\,\mathrm{kN}/\mathrm{m} \quad \le \quad V_{Rd} = 410.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{eff,V} = \frac{V_{Rd}}{V_{Ed}} = \frac{410.8\,\mathrm{kN}/\mathrm{m}}{59.1\,\mathrm{kN}/\mathrm{m}} = 6.96 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Bearing capacity failure: Gravity wall
+
+### From the retaining wall “Gravity wall”
+
+This entry belongs to the retaining wall “Gravity wall”: every calculation recreates it from the wall, and it can only be changed there. Two combinations of the retaining wall: its weight once with γ\_G,sup = 1.35 and with the variable vertical loads, once with γ\_G,inf = 1.00 and without them (SIA 267:2013, 12.5.2.4, (82)); the less favourable one governs. The earth pressure carries γ\_G,Q in both. The depth t counts from the terrain in front. How large the forces are is shown in the derivation of the wall. For the lateral surcharge, the bearing capacity failure check uses the soil below the foundation base, “Moraine”, even where “Gravel, sandy” lies above it (by default, not looked up).
+
+> **Note:** The retaining wall checks overturning itself, according to type 1 with γ\_G,inf = 0.90 (SIA 260:2013, 4.4.3.2, table 1); the table shows it as well.
+
+**Angle of internal friction, characteristic, “Moraine”**
+
+$$
+\varphi'_k = 36{}^{\circ}
+$$
+
+**Partial factor for the angle of internal friction** *(SIA 267:2013, 5.3.2.2, table 1)*
+
+$$
+\gamma_{\varphi} = 1.2
+$$
+
+**Angle of internal friction, design value** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 36{}^{\circ}}{1.2}\right) = 31.19{}^{\circ}
+$$
+
+**Cohesion, characteristic, “Moraine”**
+
+$$
+c'_k = 5\,\mathrm{kPa}
+$$
+
+**Partial factor for cohesion** *(SIA 267:2013, 5.3.2.2, table 1)*
+
+$$
+\gamma_c = 1.5
+$$
+
+**Cohesion, design value** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+c_{eff} = \frac{c'_k}{\gamma_c} = \frac{5\,\mathrm{kPa}}{1.5} = 3.3\,\mathrm{kPa}
+$$
+
+**Volume load of the soil, without partial factor, “Moraine”** *(SIA 267:2013, 5.3.2.2, table 1)*
+
+$$
+\gamma = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Volume load of the soil below the groundwater, saturated, “Moraine”** *(SIA 267:2013, 5.3.2.2, table 1)*
+
+$$
+\gamma_g = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Volume load of the groundwater, “Water”**
+
+$$
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Volume load of the soil under buoyancy**
+
+$$
+\gamma' = \gamma_g - \gamma_w = 23\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 13\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Permanent surcharge beside the foundation** *(ch. 9.2.5)*
+
+$$
+q_{Ed} = 0\,\mathrm{kPa}
+$$
+
+**Width of the foundation**
+
+$$
+b = 2\,\mathrm{m}
+$$
+
+**Depth of the highest groundwater table below terrain** *(SIA 267:2013, 4.2.2.3)*
+
+$$
+t_1 = 1\,\mathrm{m}
+$$
+
+**Depth of the foundation base below terrain**
+
+$$
+t = 1\,\mathrm{m}
+$$
+
+**Inclination of the foundation base**
+
+$$
+\alpha = 0{}^{\circ}
+$$
+
+**Inclination of the terrain**
+
+$$
+\beta = 0{}^{\circ}
+$$
+
+**Resistance factor for bearing capacity failure and sliding** *(SIA 267:2013, 8.5.2.1, (29), (30))*
+
+$$
+\gamma_R = 1.2
+$$
+
+### Bearing capacity failure
+
+**Extended bearing capacity failure formula** *(ch. 9.2.10)*
+
+$$
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b' \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b'}{\gamma_R}
+$$
+
+> **Note:** General shear. Under pad and strip footings, flexible slabs and construction works without sufficient stiffness, the book advises assuming local shear or calculating with a width of about b/2: there the soil can fail on both sides at once (ch. 9.2.7).
+
+> **Assumption:** If the load is eccentric, the full b still applies in the depth factor and for the sliding mass: the book does not say which one. With b the depth factor is smaller and the sliding mass larger, so that the groundwater reaches into it sooner – both on the safe side (by default, not looked up).
+
+#### Bearing capacity factors
+
+**Bearing capacity factor for the lateral surcharge** *(ch. 9.2.6)*
+
+$$
+N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) = e^{\pi \tan 31.19{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right) = 21.1
+$$
+
+**Bearing capacity factor for cohesion** *(ch. 9.2.6)*
+
+$$
+N_c = \frac{N_q - 1}{\tan \varphi_{eff}} = \frac{21.1 - 1}{\tan 31.19{}^{\circ}} = 33.19
+$$
+
+**Bearing capacity factor for the weight of the sliding mass** *(ch. 9.2.6)*
+
+$$
+N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff} = 1.8 \cdot \left(21.1 - 1\right) \cdot \tan 31.19{}^{\circ} = 21.9
+$$
+
+#### Sliding mass and groundwater
+
+**Extent of the sliding mass** *(ch. 9.2.10)*
+
+$$
+\begin{aligned}
+  L_{Gl} &= b \cdot \tan\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \cdot e^{\frac{\pi}{2} \tan \varphi_{eff}} \\
+  &= 2\,\mathrm{m} \cdot \tan\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right) \cdot e^{\frac{\pi}{2} \tan 31.19{}^{\circ}} \\
+  &= 9.19\,\mathrm{m}
+\end{aligned}
+$$
+
+**Depth of the sliding mass** *(ch. 9.2.10)*
+
+$$
+\begin{aligned}
+  H_{Gl} &= b \cdot \frac{\cos \varphi_{eff}}{2 \cos\left(45^\circ + \frac{\varphi_{eff}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \tan \varphi_{eff}} \\
+  &= 2\,\mathrm{m} \cdot \frac{\cos 31.19{}^{\circ}}{2 \cos\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right) \tan 31.19{}^{\circ}} \\
+  &= 3.31\,\mathrm{m}
+\end{aligned}
+$$
+
+> **Assumption:** The soil is uniform down to H\_Gl below the foundation base, as the book assumes (ch. 9.2.10). For layered soil, SIA 267:2013, 8.4.4.1, allows cautiously averaged values over the layers affected by the failure.
+
+**Overburden at the level of the foundation base, Case 2: groundwater at the level of the foundation base** *(ch. 9.2.8)*
+
+$$
+\begin{aligned}
+  \sigma_{v,0} &= \gamma \cdot t_1 + \gamma' \cdot \left(t - t_1\right) + q_{Ed} \\
+  &= 22\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1\,\mathrm{m} + 13\,\mathrm{kN}/\mathrm{m}^{3} \cdot \left(1\,\mathrm{m} - 1\,\mathrm{m}\right) + 0\,\mathrm{kPa} \\
+  &= 22\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Volume load in the sliding mass, below water** *(ch. 9.2.8)*
+
+$$
+\gamma_G = \gamma' = 13\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+#### Shape, depth, terrain and base
+
+Strip: L tends to infinity and b/L to zero – the shape factors are 1.
+
+**Shape factor for cohesion** *(ch. 9.2.12, table 9.2.13)*
+
+$$
+s_c = 1
+$$
+
+**Shape factor for the lateral surcharge** *(ch. 9.2.12, table 9.2.13)*
+
+$$
+s_q = 1
+$$
+
+**Shape factor for the weight of the sliding mass** *(ch. 9.2.12, table 9.2.13)*
+
+$$
+s_{\gamma} = 1
+$$
+
+**Angle of the embedment depth, in degrees** *(ch. 9.2.13)*
+
+$$
+\vartheta_t = \arctan\frac{t}{b} = \arctan\frac{1\,\mathrm{m}}{2\,\mathrm{m}} = 26.6{}^{\circ}
+$$
+
+**Depth factor for cohesion** *(ch. 9.2.13)*
+
+$$
+d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 26.6 = 1.19 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
+$$
+
+**Depth factor for the lateral surcharge** *(ch. 9.2.13)*
+
+$$
+\begin{aligned}
+  d_q &= 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \\
+  &= 1 + 0.035 \cdot \tan 31.19{}^{\circ} \cdot \left(1 - \sin 31.19{}^{\circ}\right)^{2} \cdot 26.6 \\
+  &= 1.13 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
+\end{aligned}
+$$
+
+**Depth factor for the weight of the sliding mass** *(ch. 9.2.13)*
+
+$$
+d_{\gamma} = 1
+$$
+
+**Terrain inclination factor for cohesion** *(ch. 9.2.15)*
+
+$$
+g_c = 1 - \frac{\beta}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+$$
+
+**Terrain inclination factor for the surcharge and the sliding mass** *(ch. 9.2.15)*
+
+$$
+g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5} = \left(1 - 0.5 \cdot \tan 0{}^{\circ}\right)^{5} = 1
+$$
+
+The same factor applies to the weight of the sliding mass: g\_γ = g\_q.
+
+**Base inclination factor for cohesion** *(ch. 9.2.16)*
+
+$$
+b_c = 1 - \frac{\alpha}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+$$
+
+**Base inclination factor for the lateral surcharge** *(ch. 9.2.16)*
+
+$$
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 31.19{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
+$$
+
+**Base inclination factor for the weight of the sliding mass** *(ch. 9.2.16)*
+
+$$
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 31.19{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
+$$
+
+> **Assumption:** b\_γ with tan φ as in Table 9.2.18 – the text of the chapter says tan α; the table and the formula for b\_q use tan φ.
+
+#### Bearing capacity failure – Weight unfavourable, γ\_G,sup
+
+The load acts eccentrically: the calculation uses the effective area on which it is centred (SIA 267:2013, figure 4; ch. 9.2.11).
+
+**Moment about the longitudinal axis; it shifts the load transversely**
+
+$$
+M_b = 20.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Eccentricity**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{20.5\,\mathrm{kNm}/\mathrm{m}}{151\,\mathrm{kN}/\mathrm{m}} = 0.135\,\mathrm{m}
+$$
+
+**Effective width** *(SIA 267:2013, figure 4)*
+
+$$
+b' = b - 2 \cdot \left|e_b\right| = 2\,\mathrm{m} - 2 \cdot \left|0.135\,\mathrm{m}\right| = 1.73\,\mathrm{m}
+$$
+
+**Inclination of the load** *(ch. 9.2.14)*
+
+$$
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{42.8\,\mathrm{kN}/\mathrm{m}}{151\,\mathrm{kN}/\mathrm{m}} = 15.8{}^{\circ}
+$$
+
+**Load inclination factor for the lateral surcharge** *(ch. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{0.5 \cdot 42.8\,\mathrm{kN}/\mathrm{m}}{151\,\mathrm{kN}/\mathrm{m} + 1.73\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.49
+\end{aligned}
+$$
+
+**Load inclination factor for cohesion** *(ch. 9.2.14)*
+
+$$
+i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.49 - \frac{1 - 0.49}{21.1 - 1} = 0.46
+$$
+
+**Load inclination factor for the weight of the sliding mass** *(ch. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 42.8\,\mathrm{kN}/\mathrm{m}}{151\,\mathrm{kN}/\mathrm{m} + 1.73\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.36
+\end{aligned}
+$$
+
+**Failure stress at the foundation base** *(ch. 9.2.10)*
+
+$$
+\begin{aligned}
+  \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b' \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
+  &= 3.3\,\mathrm{kPa} \cdot 33.19 \cdot 1 \cdot 1.19 \cdot 0.46 \cdot 1 \cdot 1 + 22\,\mathrm{kPa} \cdot 21.1 \cdot 1 \cdot 1.13 \cdot 0.49 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 13\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.73\,\mathrm{m} \cdot 21.9 \cdot 1 \cdot 1 \cdot 0.36 \cdot 1 \cdot 1 \\
+  &= 405.1\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Bearing capacity failure resistance** *(ch. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R} = \frac{\max\left[0;\ 405.1\,\mathrm{kPa}\right] \cdot 1.73\,\mathrm{m}}{1.2} = 583.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Action against resistance**
+
+$$
+N_{Ed} = 151\,\mathrm{kN}/\mathrm{m} \quad \le \quad N_{Rd} = 583.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{eff,GB,\text{Gewicht ungünstig, γ\_G,sup}} = \frac{N_{Rd}}{N_{Ed}} = \frac{583.8\,\mathrm{kN}/\mathrm{m}}{151\,\mathrm{kN}/\mathrm{m}} = 3.87 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Bearing capacity failure – Weight favourable, γ\_G,inf
+
+The load acts eccentrically: the calculation uses the effective area on which it is centred (SIA 267:2013, figure 4; ch. 9.2.11).
+
+**Moment about the longitudinal axis; it shifts the load transversely**
+
+$$
+M_b = 23.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Eccentricity**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{23.7\,\mathrm{kNm}/\mathrm{m}}{118.2\,\mathrm{kN}/\mathrm{m}} = 0.2\,\mathrm{m}
+$$
+
+**Effective width** *(SIA 267:2013, figure 4)*
+
+$$
+b' = b - 2 \cdot \left|e_b\right| = 2\,\mathrm{m} - 2 \cdot \left|0.2\,\mathrm{m}\right| = 1.6\,\mathrm{m}
+$$
+
+**Inclination of the load** *(ch. 9.2.14)*
+
+$$
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{42.8\,\mathrm{kN}/\mathrm{m}}{118.2\,\mathrm{kN}/\mathrm{m}} = 19.9{}^{\circ}
+$$
+
+**Load inclination factor for the lateral surcharge** *(ch. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{0.5 \cdot 42.8\,\mathrm{kN}/\mathrm{m}}{118.2\,\mathrm{kN}/\mathrm{m} + 1.6\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.4
+\end{aligned}
+$$
+
+**Load inclination factor for cohesion** *(ch. 9.2.14)*
+
+$$
+i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.4 - \frac{1 - 0.4}{21.1 - 1} = 0.37
+$$
+
+**Load inclination factor for the weight of the sliding mass** *(ch. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 42.8\,\mathrm{kN}/\mathrm{m}}{118.2\,\mathrm{kN}/\mathrm{m} + 1.6\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.26
+\end{aligned}
+$$
+
+**Failure stress at the foundation base** *(ch. 9.2.10)*
+
+$$
+\begin{aligned}
+  \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b' \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
+  &= 3.3\,\mathrm{kPa} \cdot 33.19 \cdot 1 \cdot 1.19 \cdot 0.37 \cdot 1 \cdot 1 + 22\,\mathrm{kPa} \cdot 21.1 \cdot 1 \cdot 1.13 \cdot 0.4 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 13\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.6\,\mathrm{m} \cdot 21.9 \cdot 1 \cdot 1 \cdot 0.26 \cdot 1 \cdot 1 \\
+  &= 316\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Bearing capacity failure resistance** *(ch. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R} = \frac{\max\left[0;\ 316\,\mathrm{kPa}\right] \cdot 1.6\,\mathrm{m}}{1.2} = 421.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Action against resistance**
+
+$$
+N_{Ed} = 118.2\,\mathrm{kN}/\mathrm{m} \quad \le \quad N_{Rd} = 421.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{eff,GB,\text{Gewicht günstig, γ\_G,inf}} = \frac{N_{Rd}}{N_{Ed}} = \frac{421.2\,\mathrm{kN}/\mathrm{m}}{118.2\,\mathrm{kN}/\mathrm{m}} = 3.56 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: Weight favourable, γ\_G,inf (smallest degree of compliance).
+
+**Base friction angle relative to the angle of internal friction, δ\_k/φ'\_k** *(SIA 267:2013, 8.4.1.1)*
+
+$$
+k_{\delta} = 1
+$$
+
+### Sliding
+
+**Base friction angle, characteristic** *(SIA 267:2013, 8.4.1.1, (27), (28))*
+
+$$
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 36{}^{\circ};\ 35^\circ\right] = 35{}^{\circ}
+$$
+
+**Base friction angle, design value** *(SIA 267:2013, 8.5.2.2)*
+
+$$
+\delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 35{}^{\circ}}{1.2}\right) = 30.26{}^{\circ}
+$$
+
+The cohesion does not count in the base joint: SIA 267:2013, 8.4.1.2, permits it only where it is certain to remain permanently.
+
+#### Sliding – Weight unfavourable, γ\_G,sup
+
+**Sliding resistance** *(SIA 267:2013, 8.5.2.2, (31))*
+
+$$
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{151\,\mathrm{kN}/\mathrm{m} \cdot \tan 30.26{}^{\circ}}{1.2} = 73.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Action against resistance**
+
+$$
+T_{Ed} = 42.8\,\mathrm{kN}/\mathrm{m} \quad \le \quad T_{Rd} = 73.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{eff,GL,\text{Gewicht ungünstig, γ\_G,sup}} = \frac{T_{Rd}}{T_{Ed}} = \frac{73.4\,\mathrm{kN}/\mathrm{m}}{42.8\,\mathrm{kN}/\mathrm{m}} = 1.72 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Sliding – Weight favourable, γ\_G,inf
+
+**Sliding resistance** *(SIA 267:2013, 8.5.2.2, (31))*
+
+$$
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{118.2\,\mathrm{kN}/\mathrm{m} \cdot \tan 30.26{}^{\circ}}{1.2} = 57.5\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Action against resistance**
+
+$$
+T_{Ed} = 42.8\,\mathrm{kN}/\mathrm{m} \quad \le \quad T_{Rd} = 57.5\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{eff,GL,\text{Gewicht günstig, γ\_G,inf}} = \frac{T_{Rd}}{T_{Ed}} = \frac{57.5\,\mathrm{kN}/\mathrm{m}}{42.8\,\mathrm{kN}/\mathrm{m}} = 1.34 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: Weight favourable, γ\_G,inf (smallest degree of compliance).
+
+### Settlement: Gravity wall
+
+### From the retaining wall “Gravity wall”
+
+This entry belongs to the retaining wall “Gravity wall”: every calculation recreates it from the wall, and it can only be changed there. From the wall in service: the mean contact pressure in the foundation base, σ = 53.3 kN/m². Up to the effective stress that the soil carried there before excavation, measured from the terrain in front, σ'\_v = 21.6 kN/m², it presses the soil again, q\_W = 21.6 kN/m²; the rest presses it for the first time, q\_E = 31.7 kN/m². The backfill also presses on the ground; the app does not compute its settlement.
+
+> **Assumption:** The eccentricity of the load tilts the foundation; the settlement is calculated with the mean contact pressure (by default, not looked up).
+
+**Width of the foundation**
+
+$$
+B = 2\,\mathrm{m}
+$$
+
+**Contact pressure from reloading** *(ch. 8.5)*
+
+$$
+q_W = 21.6\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Contact pressure from first loading** *(ch. 8.5)*
+
+$$
+q_E = 31.7\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Permissible settlement, to be specified for each construction works** *(SIA 267:2013, 8.5.4.1; ch. 8.12)*
+
+$$
+s_{zul} = 20\,\mathrm{mm}
+$$
+
+**Maximum thickness of a sublayer** *(ch. 8.3)*
+
+$$
+\Delta z_{max} = 0.5\,\mathrm{m}
+$$
+
+**Thickness of Layer 1**
+
+$$
+d_{1} = 5.4\,\mathrm{m}
+$$
+
+**M\_E value of Layer 1, first loading, “Moraine”** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,1} = 100\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**M\_E value of Layer 1, reloading, “Moraine”** *(ch. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,1} = 250\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Settlement
+
+**Settlement of a sublayer** *(ch. 8.5)*
+
+$$
+\Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E} + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s
+$$
+
+#### Influence factor below point K
+
+Rigid strip: calculated at the characteristic point K, 0.13 B from the edge, as for a rectangle whose length tends to infinity.
+
+**Distance of point K from the edge** *(ch. 8.10, figure 8.15)*
+
+$$
+y_K = 0.13 \cdot B = 0.13 \cdot 2\,\mathrm{m} = 0.26\,\mathrm{m}
+$$
+
+**Influence factor of the strip: the corner formula as the length a tends to infinity – on each side of the point two rectangles, extending lengthwise in both directions** *(ch. 3.5; Annex, table A1)*
+
+$$
+\begin{aligned} \lim_{a \to \infty} \frac{a \, b}{z \, R} &= \frac{b}{z} \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(a^2 + z^2\right)} = 0 \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(b^2 + z^2\right)} = \frac{b \, z}{b^2 + z^2} \\ J_{E,\infty}(b) &= \lim_{a \to \infty} J_E(a, b) = \frac{1}{2\pi} \left[\arctan\frac{b}{z} + \frac{b \, z}{b^2 + z^2}\right] \\ J &= 2 \left[J_{E,\infty}(y) + J_{E,\infty}(B - y)\right] \end{aligned}
+$$
+
+#### Sublayers
+
+Each layer in sublayers of equal thickness of at most Δz\_max = 0.5 m; J at the top and bottom, averaged (ch. 8.3, table 8.4). z from the foundation base.
+
+**Settlement per sublayer**
+
+| Layer | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $J_o$ | $J_u$ | $\bar{J}$ | $\Delta s_W\ [\mathrm{mm}]$ | $\Delta s_E\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Moraine | $0.00$ | $0.49$ | $1.000$ | $0.782$ | $0.891$ | $0.04$ | $0.14$ |
+| Moraine | $0.49$ | $0.98$ | $0.782$ | $0.634$ | $0.708$ | $0.03$ | $0.11$ |
+| Moraine | $0.98$ | $1.47$ | $0.634$ | $0.544$ | $0.589$ | $0.02$ | $0.09$ |
+| Moraine | $1.47$ | $1.96$ | $0.544$ | $0.472$ | $0.508$ | $0.02$ | $0.08$ |
+| Moraine | $1.96$ | $2.45$ | $0.472$ | $0.413$ | $0.443$ | $0.02$ | $0.07$ |
+| Moraine | $2.45$ | $2.95$ | $0.413$ | $0.365$ | $0.389$ | $0.02$ | $0.06$ |
+| Moraine | $2.95$ | $3.44$ | $0.365$ | $0.325$ | $0.345$ | $0.01$ | $0.05$ |
+| Moraine | $3.44$ | $3.93$ | $0.325$ | $0.293$ | $0.309$ | $0.01$ | $0.05$ |
+| Moraine | $3.93$ | $4.42$ | $0.293$ | $0.265$ | $0.279$ | $0.01$ | $0.04$ |
+| Moraine | $4.42$ | $4.91$ | $0.265$ | $0.242$ | $0.254$ | $0.01$ | $0.04$ |
+| Moraine | $4.91$ | $5.40$ | $0.242$ | $0.223$ | $0.233$ | $0.01$ | $0.04$ |
+
+**Settlement per layer**
+
+| Layer | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Moraine | $0.00$ | $5.40$ | $250.0$ | $100.0$ | $0.21$ | $0.77$ | $0.98$ |
+
+At the bottom of the lowest layer, z = 5.40 m below the foundation base, J = 0.223 of the contact pressure still arrives; below that, the ground is taken as incompressible (ch. 8.4).
+
+#### Settlement against admissible settlement
+
+**Settlement from reloading** *(ch. 8.5)*
+
+$$
+s_W = \sum \Delta s_W = 0.2\,\mathrm{mm}
+$$
+
+**Settlement from first loading** *(ch. 8.5)*
+
+$$
+s_E = \sum \Delta s_E = 0.8\,\mathrm{mm}
+$$
+
+**Settlement** *(ch. 8.2, 8.5)*
+
+$$
+s = s_W + s_E = 0.2\,\mathrm{mm} + 0.8\,\mathrm{mm} = 1\,\mathrm{mm}
+$$
+
+**Settlement against admissible settlement**
+
+$$
+s = 1\,\mathrm{mm} \quad \le \quad s_{zul} = 20\,\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{eff,s} = \frac{s_{zul}}{s} = \frac{20\,\mathrm{mm}}{1\,\mathrm{mm}} = 20.41 \quad \Rightarrow \quad \text{satisfied}
 $$
 
 ### Earthquake: Wohnhaus
@@ -9465,6 +11110,24 @@ $$
 K = \frac{1}{12} \cdot \frac{E_{cm}}{M_E} \cdot \left(\frac{h_F}{B}\right)^{3}
 $$
 
+**Width of the foundation base**
+
+$$
+B = a_V + d_o + a_H
+$$
+
+**Weight density of the unreinforced concrete**
+
+$$
+\gamma_c = \rho_c \cdot g
+$$
+
+**Weight of the retaining wall**
+
+$$
+G_M = \gamma_c \cdot \frac{d_o + B}{2} \cdot H
+$$
+
 ### Resultant within the kern
 
 **Kern radius** *(ch. 11.4)*
@@ -9589,6 +11252,66 @@ $$
 
 $$
 n_s = a_{s,W,h} \cdot \sigma_{s,adm}
+$$
+
+### Eccentric compression in the retaining wall
+
+**Thickness of the retaining wall at the joint**
+
+$$
+d = d_o + \left(a_V + a_H\right) \cdot \frac{z}{H}
+$$
+
+**Eccentricity in the joint**
+
+$$
+e = \frac{M_{Ed}}{N_{Ed}}
+$$
+
+**Compressive strength of the unreinforced concrete** *(SIA 262:2025, 5.5.1.2)*
+
+$$
+f_{cd,red} = 0.8 \cdot f_{cd}
+$$
+
+**Largest eccentricity the concrete can carry** *(SIA 262:2025, 5.5.1.3)*
+
+$$
+e_{Rd} = \frac{d}{2} \cdot \left(1 - \frac{N_{Ed}}{d \cdot f_{cd,red}}\right)
+$$
+
+### Open joint in the retaining wall
+
+**Limit of the eccentricity in service**
+
+$$
+e_{max} = \frac{d}{3}
+$$
+
+### Shear in the retaining wall
+
+**Compressed width of the joint** *(SIA 262:2025, 5.5.1.3)*
+
+$$
+d_c = d - 2 \cdot \left|e\right|
+$$
+
+**Compression in the joint, positive here**
+
+$$
+\sigma_d = \frac{N_{Ed}}{d_c}
+$$
+
+**Shear strength of the joint** *(SIA 262:2025, 4.3.4.3.2, (54), table 11)*
+
+$$
+\tau_{cd,red} = \min\left(k_{c\tau} \cdot \tau_{cd} + k_{c\sigma} \cdot \sigma_d;\; 0.30 \cdot 0.5 \cdot f_{cd}\right)
+$$
+
+**Shear resistance of the joint**
+
+$$
+V_{Rd} = \tau_{cd,red} \cdot d_c
 $$
 
 ### Earthquake
@@ -9985,6 +11708,85 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Settlement | flexible, centre | $s_{zul} = 20.0\,\mathrm{mm}$ | $s = 2.3\,\mathrm{mm}$ | $8.56$ |
 
+### Gravity wall
+
+**Data of the retaining wall**
+
+$$
+H = 3\,\mathrm{m} \qquad d_o = 0.5\,\mathrm{m} \qquad a_V = 1.1\,\mathrm{m} \qquad a_H = 0.4\,\mathrm{m} \qquad t = 1\,\mathrm{m}
+$$
+
+**Forces and contact pressure at the foundation base**
+
+| Coefficients | $N\ [\mathrm{kN/m}]$ | $T\ [\mathrm{kN/m}]$ | $M\ [\mathrm{kNm/m}]$ | $e\ [\mathrm{m}]$ | $\sigma_{vorn}\ [\mathrm{kN/m^2}]$ | $\sigma_{hinten}\ [\mathrm{kN/m^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Weight unfavourable, γ\_G,sup | $151$ | $43$ | $20$ | $0.14$ | $106$ | $45$ |
+| Weight favourable, γ\_G,inf | $118$ | $43$ | $24$ | $0.20$ | $95$ | $24$ |
+| Overturning, type 1 | $109$ | $43$ | $25$ | $0.23$ | $91$ | $18$ |
+| Service, for the kern | $107$ | $44$ | $32$ | $0.30$ | $101$ | $5$ |
+| Service, for the settlement | $107$ | $44$ | $32$ | $0.30$ | $101$ | $5$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Overturning of the retaining wall | – | $e_{gr} = 0.667\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.226\,\mathrm{m}$ | $2.95$ |
+| Resultant within the kern | – | $e_K = 0.333\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.300\,\mathrm{m}$ | $1.11$ |
+| Eccentric compression in the retaining wall | – | $e_{Rd} = 0.997\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.418\,\mathrm{m}$ | $2.38$ |
+| Open joint in the retaining wall | – | $e_{max} = 0.667\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.300\,\mathrm{m}$ | $2.22$ |
+| Shear in the retaining wall | – | $V_{Rd} = 410.8\,\mathrm{kN}/\mathrm{m}$ | $V_{Ed} = 59.1\,\mathrm{kN}/\mathrm{m}$ | $6.96$ |
+| Bearing capacity failure | Weight favourable, γ\_G,inf | $N_{Rd} = 421.2\,\mathrm{kN}/\mathrm{m}$ | $N_{Ed} = 118.2\,\mathrm{kN}/\mathrm{m}$ | $3.56$ |
+| Sliding | Weight favourable, γ\_G,inf | $T_{Rd} = 57.5\,\mathrm{kN}/\mathrm{m}$ | $T_{Ed} = 42.8\,\mathrm{kN}/\mathrm{m}$ | $1.34$ |
+| Settlement | rigid, point K | $s_{zul} = 20.0\,\mathrm{mm}$ | $s = 1.0\,\mathrm{mm}$ | $20.41$ |
+
+> **Note:** Without reinforcement, nothing distributes the cracks from shrinkage and temperature: movement joints across the retaining wall help (SIA 262:2025, 5.4.1).
+
+> **Note:** Not computed is the pressure caused by compacting behind the retaining wall (SIA 267:2013, 12.4.3.6).
+
+> **Note:** Whether the whole hillside slides together with the retaining wall is not checked by this app: the app “Slope” computes that.
+
+### Gravity wall
+
+**Foundation data**
+
+$$
+\begin{aligned} & \varphi_{eff} = 31.19{}^{\circ} \qquad c_{eff} = 3.3\,\mathrm{kPa} \qquad \gamma = 22\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 13\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad t = 1\,\mathrm{m} \qquad t_1 = 1\,\mathrm{m} \qquad \text{Strip, per metre} \end{aligned}
+$$
+
+**Bearing capacity factors**
+
+| Cohesion |  | Lateral surcharge |  | Weight of the sliding mass |  |
+| :--- | ---: | :--- | ---: | :--- | ---: |
+| $N_{c}$ | $33.19$ | $N_{q}$ | $21.10$ | $N_{\gamma}$ | $21.90$ |
+| $s_{c}$ | $1.00$ | $s_{q}$ | $1.00$ | $s_{\gamma}$ | $1.00$ |
+| $d_{c}$ | $1.19$ | $d_{q}$ | $1.13$ | $d_{\gamma}$ | $1.00$ |
+| $i_{c,\ \text{Gewicht ungünstig, γ\_G,sup}}$ | $0.46$ | $i_{q,\ \text{Gewicht ungünstig, γ\_G,sup}}$ | $0.49$ | $i_{\gamma,\ \text{Gewicht ungünstig, γ\_G,sup}}$ | $0.36$ |
+| $i_{c,\ \text{Gewicht günstig, γ\_G,inf}}$ | $0.37$ | $i_{q,\ \text{Gewicht günstig, γ\_G,inf}}$ | $0.40$ | $i_{\gamma,\ \text{Gewicht günstig, γ\_G,inf}}$ | $0.26$ |
+| $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
+| $b_{c}$ | $1.00$ | $b_{q}$ | $1.00$ | $b_{\gamma}$ | $1.00$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Bearing capacity failure | Weight favourable, γ\_G,inf | $N_{Rd} = 421.2\,\mathrm{kN}/\mathrm{m}$ | $N_{Ed} = 118.2\,\mathrm{kN}/\mathrm{m}$ | $3.56$ |
+| Sliding | Weight favourable, γ\_G,inf | $T_{Rd} = 57.5\,\mathrm{kN}/\mathrm{m}$ | $T_{Ed} = 42.8\,\mathrm{kN}/\mathrm{m}$ | $1.34$ |
+| Overturning of the retaining wall | – | $e_{gr} = 0.667\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.226\,\mathrm{m}$ | $2.95$ |
+
+### Gravity wall
+
+**Foundation data**
+
+$$
+B = 2\,\mathrm{m} \qquad \text{Strip} \qquad q_W = 21.6\,\mathrm{kN}/\mathrm{m}^{2} \qquad q_E = 31.7\,\mathrm{kN}/\mathrm{m}^{2} \qquad \text{rigid, point K}
+$$
+
+**Layers**
+
+| Layer | $z\ [\mathrm{m}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Moraine | $0.00 – 5.40$ | $100.0$ | $250.0$ | $0.2$ | $0.8$ | $1.0$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Settlement | rigid, point K | $s_{zul} = 20.0\,\mathrm{mm}$ | $s = 1.0\,\mathrm{mm}$ | $20.41$ |
+
 ### Wohnhaus
 
 **Building data**
@@ -10050,6 +11852,7 @@ All verifications performed are satisfied.
 | Partial factor for concrete | $\gamma_c$ | $1.5$ |  | Default |
 | Partial factor for the modulus of elasticity, compression members with second-order effects | $\gamma_{cE}$ | $1.2$ |  | Default |
 | Coefficient for the modulus of elasticity depending on the aggregate | $k_E$ | $10000$ |  | Default |
+| Density of concrete, unreinforced | $\rho_c$ | $2400$ | kg/m³ | Default |
 | Density of reinforced concrete | $\rho_{sb}$ | $2500$ | kg/m³ | Default |
 | Design value of the limiting shear stress | $\tau_{cd}$ | $1.1$ | N/mm² | calculated |
 | Modulus of elasticity of reinforcing steel | $E_s$ | $200000$ | N/mm² | Default |
@@ -10191,6 +11994,28 @@ All verifications performed are satisfied.
 | Degree of compliance Sliding – Weight unfavourable, γ\_G,sup | $\alpha_{eff,GL,\text{Gewicht ungünstig, γ\_G,sup}}$ | $2.08$ |  | calculated |
 | Degree of compliance Bearing capacity failure – Weight favourable, γ\_G,inf | $\alpha_{eff,GB,\text{Gewicht günstig, γ\_G,inf}}$ | $3.12$ |  | calculated |
 | Degree of compliance Bearing capacity failure – Weight unfavourable, γ\_G,sup | $\alpha_{eff,GB,\text{Gewicht ungünstig, γ\_G,sup}}$ | $3.67$ |  | calculated |
+| Angle of internal friction, design value | $\varphi_{eff}$ | $31.19$ | ° | calculated |
+| Angle of internal friction, characteristic | $\varphi'_k$ | $36$ | ° | calculated |
+| Permanent surcharge beside the foundation | $q_{Ed}$ | $0$ | kPa | Default |
+| Depth of the foundation base below terrain | $t$ | $1$ | m | Default |
+| Depth of the highest groundwater table below terrain | $t_1$ | $1$ | m | Default |
+| Inclination of the foundation base | $\alpha$ | $0$ | ° | Default |
+| Width of the foundation | $b$ | $2$ | m | Default |
+| Inclination of the terrain | $\beta$ | $0$ | ° | Default |
+| Cohesion, design value | $c_{eff}$ | $3.3$ | kPa | calculated |
+| Cohesion, characteristic | $c'_k$ | $5$ | kPa | calculated |
+| Base friction angle relative to the angle of internal friction, δ\_k/φ'\_k | $k_{\delta}$ | $1$ |  | Default |
+| Volume load of the soil, without partial factor | $\gamma$ | $22$ | kN/m³ | calculated |
+| Resistance factor for bearing capacity failure and sliding | $\gamma_R$ | $1.2$ |  | Default |
+| Volume load of the soil under buoyancy | $\gamma'$ | $13$ | kN/m³ | calculated |
+| Partial factor for cohesion | $\gamma_c$ | $1.5$ |  | Default |
+| Volume load of the soil below the groundwater, saturated | $\gamma_g$ | $23$ | kN/m³ | calculated |
+| Partial factor for the angle of internal friction | $\gamma_{\varphi}$ | $1.2$ |  | Default |
+| Volume load of the groundwater | $\gamma_w$ | $10$ | kN/m³ | calculated |
+| Degree of compliance Sliding – Weight favourable, γ\_G,inf | $\alpha_{eff,GL,\text{Gewicht günstig, γ\_G,inf}}$ | $1.34$ |  | calculated |
+| Degree of compliance Sliding – Weight unfavourable, γ\_G,sup | $\alpha_{eff,GL,\text{Gewicht ungünstig, γ\_G,sup}}$ | $1.72$ |  | calculated |
+| Degree of compliance Bearing capacity failure – Weight favourable, γ\_G,inf | $\alpha_{eff,GB,\text{Gewicht günstig, γ\_G,inf}}$ | $3.56$ |  | calculated |
+| Degree of compliance Bearing capacity failure – Weight unfavourable, γ\_G,sup | $\alpha_{eff,GB,\text{Gewicht ungünstig, γ\_G,sup}}$ | $3.87$ |  | calculated |
 | Angle of internal friction, design value | $\varphi_{eff}$ | $31.19$ | ° | calculated |
 | Angle of internal friction, characteristic | $\varphi'_k$ | $36$ | ° | calculated |
 | Permanent surcharge beside the foundation | $q_{Ed}$ | $0$ | kPa | Default |
@@ -10444,6 +12269,15 @@ All verifications performed are satisfied.
 | Contact pressure from first loading | $q_E$ | $58.1$ | kN/m² | Default |
 | Contact pressure from reloading | $q_W$ | $21.6$ | kN/m² | Default |
 | Permissible settlement, to be specified for each construction works | $s_{zul}$ | $20$ | mm | Default |
+| Width of the foundation | $B$ | $2$ | m | Default |
+| M\_E value of Layer 1, first loading | $M_{E,1}$ | $100$ | MN/m² | calculated |
+| M\_E value of Layer 1, reloading | $M'_{E,1}$ | $250$ | MN/m² | calculated |
+| Thickness of Layer 1 | $d_{1}$ | $5.4$ | m | Default |
+| Maximum thickness of a sublayer | $\Delta z_{max}$ | $0.5$ | m | Default |
+| Degree of compliance for settlement | $\alpha_{eff,s}$ | $20.41$ |  | calculated |
+| Contact pressure from first loading | $q_E$ | $31.7$ | kN/m² | Default |
+| Contact pressure from reloading | $q_W$ | $21.6$ | kN/m² | Default |
+| Permissible settlement, to be specified for each construction works | $s_{zul}$ | $20$ | mm | Default |
 | Maximum aggregate size | $D_{max}$ | $32$ | mm | Default |
 | Height of the retaining wall from the foundation base to the top | $H$ | $4$ | m | Default |
 | Permanent horizontal force at the head of the retaining wall | $H_G$ | $0$ | kN/m | Default |
@@ -10470,7 +12304,7 @@ All verifications performed are satisfied.
 | Load factor of the weight, favourable, for bearing capacity failure and sliding | $\gamma_{G,inf}$ | $1$ |  | Default |
 | Load factor of the weight, favourable, for overturning | $\gamma_{G,inf,1}$ | $0.9$ |  | Default |
 | Load factor of the weight, unfavourable | $\gamma_{G,sup}$ | $1.35$ |  | Default |
-| Load factor of the variable loads on the base slab and at the head | $\gamma_Q$ | $1.5$ |  | Default |
+| Load factor of the variable loads other than the earth pressure | $\gamma_Q$ | $1.5$ |  | Default |
 | Volume load of Layer 1 below the groundwater | $\gamma_{g,1}$ | $22$ | kN/m³ | calculated |
 | Volume load of Layer 2 below the groundwater | $\gamma_{g,2}$ | $23$ | kN/m³ | calculated |
 | Thickness of the base slab | $h_F$ | $0.4$ | m | Default |
@@ -10512,4 +12346,41 @@ All verifications performed are satisfied.
 | Bar spacing of the reinforcement at the bottom of the base slab | $s_{F,u}$ | $150$ | mm | Default |
 | Bar spacing of the reinforcement at the rear face of the stem | $s_{W,h}$ | $150$ | mm | Default |
 | Bar spacing of the reinforcement at the front face of the stem | $s_{W,v}$ | $150$ | mm | Default |
+| Depth of the foundation base below the terrain in front | $t$ | $1$ | m | Default |
+| Height of the retaining wall from the foundation base to the top | $H$ | $3$ | m | Default |
+| Permanent horizontal force at the head of the retaining wall | $H_G$ | $0$ | kN/m | Default |
+| Variable horizontal force at the head of the retaining wall | $H_Q$ | $0$ | kN/m | Default |
+| Permanent moment at the head of the retaining wall | $M_G$ | $0$ | kNm/m | Default |
+| Variable moment at the head of the retaining wall | $M_Q$ | $0$ | kNm/m | Default |
+| Permanent axial force at the head of the retaining wall | $N_G$ | $0$ | kN/m | Default |
+| Variable axial force at the head of the retaining wall | $N_Q$ | $0$ | kN/m | Default |
+| Projection of the rear face towards the bottom | $a_H$ | $0.4$ | m | Default |
+| Projection of the front face towards the bottom | $a_V$ | $1.1$ | m | Default |
+| Inclination of the terrain behind the retaining wall | $\beta$ | $0$ | ° | Default |
+| Cohesion of Layer 1, characteristic | $c'_{k,1}$ | $0$ | kPa | calculated |
+| Cohesion of Layer 2, characteristic | $c'_{k,2}$ | $5$ | kPa | calculated |
+| Thickness of Layer 1 | $d_{1}$ | $2.4$ | m | Default |
+| Thickness of Layer 2 | $d_{2}$ | $6$ | m | Default |
+| Width of the retaining wall at the top | $d_o$ | $0.5$ | m | Default |
+| Acceleration due to gravity | $g$ | $10$ | m/s² | Default |
+| Volume load of Layer 1 above the groundwater | $\gamma_{1}$ | $21$ | kN/m³ | calculated |
+| Volume load of Layer 2 above the groundwater | $\gamma_{2}$ | $22$ | kN/m³ | calculated |
+| Load factor of the earth pressure from soil and surcharge | $\gamma_{G,Q}$ | $1.35$ |  | Default |
+| Load factor of the weight, favourable, for bearing capacity failure and sliding | $\gamma_{G,inf}$ | $1$ |  | Default |
+| Load factor of the weight, favourable, for overturning | $\gamma_{G,inf,1}$ | $0.9$ |  | Default |
+| Load factor of the weight, unfavourable | $\gamma_{G,sup}$ | $1.35$ |  | Default |
+| Load factor of the variable loads other than the earth pressure | $\gamma_Q$ | $1.5$ |  | Default |
+| Volume load of Layer 1 below the groundwater | $\gamma_{g,1}$ | $22$ | kN/m³ | calculated |
+| Volume load of Layer 2 below the groundwater | $\gamma_{g,2}$ | $23$ | kN/m³ | calculated |
+| Share of the earth pressure at rest in the increased active earth pressure | $\mu$ | $0.5$ |  | Default |
+| Degree of compliance Shear in the retaining wall | $\alpha_{eff,V}$ | $6.96$ |  | calculated |
+| Degree of compliance Eccentric compression in the retaining wall | $\alpha_{eff,M-N}$ | $2.38$ |  | calculated |
+| Degree of compliance Resultant within the kern | $\alpha_{eff,KW}$ | $1.11$ |  | calculated |
+| Degree of compliance Overturning | $\alpha_{eff,KF}$ | $2.95$ |  | calculated |
+| Degree of compliance Open joint in the retaining wall | $\alpha_{eff,KL}$ | $2.22$ |  | calculated |
+| Angle of internal friction of Layer 1, characteristic | $\varphi'_{k,1}$ | $32$ | ° | calculated |
+| Angle of internal friction of Layer 2, characteristic | $\varphi'_{k,2}$ | $36$ | ° | calculated |
+| Share of the variable loads in service | $\psi$ | $1$ |  | Default |
+| Permanent surcharge on the terrain | $q_G$ | $0$ | kN/m² | Default |
+| Variable surcharge on the terrain | $q_Q$ | $10$ | kN/m² | Default |
 | Depth of the foundation base below the terrain in front | $t$ | $1$ | m | Default |

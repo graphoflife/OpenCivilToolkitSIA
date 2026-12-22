@@ -1,5 +1,5 @@
 ---
-erzeugt: c01f4ce909ec
+erzeugt: 75f1cb511da6
 art: modul
 tags: [modul]
 ---
@@ -770,5 +770,6 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.uebersicht]]
+- [[opencivil.stuetzmauer.unbewehrt]]
 - [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.zeichengeometrie]]

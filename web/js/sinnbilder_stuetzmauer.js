@@ -22,6 +22,14 @@ export const ZEICHEN = {
     pfade: ['M8.5 2.5h2.5v11h8.5v3.5h-15v-3.5h4z',
       'M4.5 20.5h15 M6 19.2l-1.5 1.3L6 21.8 M18 19.2l1.5 1.3-1.5 1.3'],
   },
+  // Die Bauarten: die Wand auf ihrer Fussplatte, der dicke Klotz, je mit dem
+  // Gelände dahinter und davor.
+  'mauerart-winkel': {
+    pfade: ['M8 4h2.5v13H18v3.5H4.5V17H8z', 'M10.5 4h11', 'M1.5 14.5H8'],
+  },
+  'mauerart-gewicht': {
+    pfade: ['M10 4h4l3 16.5H4.5z', 'M14 4h7.5', 'M1.5 14.5h5'],
+  },
   // Das Gelände hinter der Mauer, ansteigend, darauf zwei Pfeile der Auflast.
   'sm-gelaende': {
     pfade: ['M6 9h2.5v8.5h8V21H3v-3.5h3z', 'M8.5 9l13-3.5', 'M1.5 15.5H6',

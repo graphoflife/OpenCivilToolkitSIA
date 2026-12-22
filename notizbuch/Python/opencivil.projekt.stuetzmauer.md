@@ -1,5 +1,5 @@
 ---
-erzeugt: bbfaf3276b51
+erzeugt: 421b8fd0070c
 art: modul
 tags: [modul]
 ---
@@ -9,11 +9,11 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Der [[opencivil.projekt.stuetzmauer#StuetzmauerEintrag|StuetzmauerEintrag]] als speicherbare Datenklasse: die Masse der
-Mauer, Gelände und Auflast, die Schichten ab der Oberkante der Mauer – je
+Der [[opencivil.projekt.stuetzmauer#StuetzmauerEintrag|StuetzmauerEintrag]] als speicherbare Datenklasse: die Bauart
+([[opencivil.stuetzmauer.geometrie#Bauart|Bauart]]) und die Masse der Mauer, Gelände und Auflast, die Schichten ab der Oberkante der Mauer – je
 mit Dicke, Boden und Verhalten, wie beim Erddruck –, das Grundwasser hinten
 und vorn, die Lasten am Kopf, welcher Erddruck gilt, die Bewehrung je Lage
-und längs, und die Beiwerte, dazu die des Grundbruchs und s_zul der Setzung, wie beim Fundament. Kombinationen
+und längs oder, unbewehrt, wie rau die Betonierfugen sind, und die Beiwerte, dazu die des Grundbruchs und s_zul der Setzung, wie beim Fundament. Kombinationen
 gibt es keine: der Kern bildet sie ([[opencivil.stuetzmauer.kraefte]]).
 
 
@@ -40,6 +40,8 @@ Boden des Projekts, ohne Grundwasser: die Mauer, deren Handrechnung die
 Tests nachrechnen. Der Erddruck aktiv für die Standsicherheit, erhöht aktiv
 für den Beton und im Gebrauch; die Beiwerte aus dem Kern. Die Bewehrung so,
 dass diese Mauer hält, die Längseisen innen, die Rissanforderung normal.
+Eine Schwergewichtsmauer lädt unten vorn 1.80 m und hinten 0.60 m aus, ihre
+Betonierfugen sind glatt.
 
 ## Inhalt
 
@@ -50,7 +52,7 @@ dass diese Mauer hält, die Längseisen innen, die Rissanforderung normal.
 class StuetzmauerEintrag(MitSchichten, BauteilEintrag)
 ```
 
-Eine Winkelstützmauer mit ihrem Boden, je Meter – siehe Dateikopf.
+Eine Stützmauer mit ihrem Boden, je Meter – siehe Dateikopf.
 
 - `BEZEICHNUNG = T('Stützmauer')`
 - `STAMM = T('Stützmauer')`
@@ -59,13 +61,17 @@ Eine Winkelstützmauer mit ihrem Boden, je Meter – siehe Dateikopf.
 - `kennung: str`
 - `name: str`
 - `beton: str = materialfeld('beton')`
-- `stahl: str = materialfeld('betonstahl')`
+- `stahl: str = materialfeld('betonstahl')` – Nur für die Winkelstützmauer gebraucht.
+- `bauart: Bauart = Bauart.WINKEL`
 - `H: float = bereich(4.0, heisst=T('Höhe H'), einheit=M, ueber=0.0)`
 - `d_o: float = bereich(0.3, heisst=T('Dicke der Wand oben d_o'), einheit=M, ueber=0.…`
 - `d_u: float = bereich(0.3, heisst=T('Dicke der Wand unten d_u'), einheit=M, ueber=0…`
 - `h_F: float = bereich(0.4, heisst=T('Dicke der Fussplatte h_F'), einheit=M, ueber=0…`
 - `l_V: float = bereich(0.7, heisst=T('Fussplatte vorn l_V'), einheit=M, ab=0.0)`
 - `l_H: float = bereich(2.4, heisst=T('Fussplatte hinten l_H'), einheit=M, ab=0.0)`
+- `a_V: float = bereich(1.8, heisst=T('Ausladung vorn a_V'), einheit=M, ab=0.0)`
+- `a_H: float = bereich(0.6, heisst=T('Ausladung hinten a_H'), einheit=M)` – Negativ, wo sich die Rückseite an den Boden lehnt.
+- `fuge: Fugenflaeche = Fugenflaeche.GLATT` – Wie rau die Betonierfugen einer Schwergewichtsmauer sind.
 - `beta: float = bereich(0.0, heisst=T('Neigung des Geländes β'), einheit=GRAD, ab=0.0…`
 - `q_G: float = bereich(0.0, heisst=T('Ständige Auflast q_G'), einheit=KN_PRO_M2, ab=…`
 - `q_Q: float = bereich(10.0, heisst=T('Veränderliche Auflast q_Q'), einheit=KN_PRO_M…`
@@ -219,6 +225,7 @@ Der Titel über der Herkunft eines gebundenen Eintrags.
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.meldung]]
 - [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.fugen]]
 - [[opencivil.stuetzmauer.geometrie]]
 - [[opencivil.stuetzmauer.kraefte]]
 - [[opencivil.stuetzmauer.schnitte]]

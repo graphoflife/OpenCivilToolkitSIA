@@ -375,6 +375,26 @@ def bewehrte_stuetzmauern(roh: Any) -> Tuple[Any, List[str]]:
         "Datei; hier steht eine übliche, bitte anpassen.", namen=aufgezaehlt(namen))]
 
 
+#: Was eine Mauer von vor der Schwergewichtsmauer bekommt: ihre Bauart und deren Vorgaben.
+_BAUART_DER_MAUER = {"bauart": "winkel", "a_V": 1.8, "a_H": 0.6, "fuge": "glatt"}
+
+
+def bauart_der_stuetzmauern(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zur Schwergewichtsmauer (2026-12-22): eine Mauer hat neu
+    eine Bauart, die Ausladungen der Schwergewichtsmauer und die Rauheit
+    ihrer Fugen. Jede alte ist eine Winkelstuetzmauer und rechnet wie vorher;
+    zu sagen gibt es nichts.
+    """
+    if not isinstance(roh, Mapping):
+        return roh, []
+    return {**roh, "projekte": [
+        {**p, "stuetzmauern": [{**_BAUART_DER_MAUER, **e} if isinstance(e, Mapping) else e
+                               for e in p["stuetzmauern"]]}
+        if isinstance(p, Mapping) and isinstance(p.get("stuetzmauern"), list) else p
+        for p in roh.get("projekte", [])]}, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -390,6 +410,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(lasten_mit_herkunft),
     Uebergang(stuetzmauern),
     Uebergang(bewehrte_stuetzmauern),
+    Uebergang(bauart_der_stuetzmauern),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

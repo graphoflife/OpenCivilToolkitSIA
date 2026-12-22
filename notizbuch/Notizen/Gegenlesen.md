@@ -108,6 +108,10 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       base in alto». «Auskragen» ist umschrieben, weil das Lexikon
       [Kragarm] für das Bauteil braucht: “extends freely”, «dépasse
       librement», «sporge liberamente».
+      Die Schwergewichtsmauer ist “gravity wall”, «mur-poids», «muro a
+      gravità»; die Betonierfuge “construction joint”, «joint de
+      bétonnage», «giunto di ripresa»; die Haftung in der Fuge “adhesion”, «adhérence», «adesione»; das Klaffen “opening”, «ouverture»,
+      «apertura»; die Ausladung “projection”, «saillie», «sporgenza».
 
 - [ ] **Zum Gegenlesen der Übersetzungen (Balkensystem analytisch).**
       «Stelle offen» heisst “Position open”, « Position ouverte »,

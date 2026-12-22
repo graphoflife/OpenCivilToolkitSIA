@@ -1,5 +1,5 @@
 ---
-erzeugt: dbd05f811d57
+erzeugt: 7463f60edff7
 art: formel
 tags: [formel]
 ---
@@ -100,6 +100,9 @@ $$
 - [[Druckzonenhöhe]]
 - [[Sprödes Versagen]]
 - [[Mindestbewehrung gegen Risse]]
+- [[Exzentrischer Druck in der Mauer]]
+- [[Klaffende Fuge in der Mauer]]
+- [[Abscheren in der Mauer]]
 - [[Erdbeben]]
 - [[Duktilität]]
 - [[Zwängung auf Normalkraft]]

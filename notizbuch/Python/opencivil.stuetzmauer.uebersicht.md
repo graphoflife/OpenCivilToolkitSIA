@@ -1,5 +1,5 @@
 ---
-erzeugt: 862623712c86
+erzeugt: 9ce3db78a3c6
 art: modul
 tags: [modul]
 ---
@@ -22,7 +22,7 @@ Befund.
 def angaben(mauer: Stuetzmauer, werte: Dict[str, Wert]) -> GleichungBlock
 ```
 
-Höhe, Fussplatte und Tiefe der Sohle, wie sie gerechnet wurden – was fehlt, fehlt.
+Die Masse der Mauer und die Tiefe der Sohle, wie sie gerechnet wurden – was fehlt, fehlt.
 
 ### sohltabelle
 
@@ -35,6 +35,10 @@ nach vorn und die Pressung an der Vorder- und Hinterkante – «–», wo die
 Resultierende die Sohle verlässt.
 
 
+## Konstanten
+
+- `MASSE = {Bauart.WINKEL: ('H', 'l_V', 'd_u', 'l_H', 'h_F', 't'), Bauart.GEWICH…` – Welche Masse über der Nachweistabelle stehen, je Bauart.
+
 ## Braucht
 
 - [[opencivil.core.einheiten]]
@@ -43,6 +47,7 @@ Resultierende die Sohle verlässt.
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.geometrie]]
 - [[opencivil.stuetzmauer.kraefte]]
 
 ## Gebraucht von

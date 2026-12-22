@@ -117,18 +117,6 @@ SAETZE: Dict[str, str] = {
     "Erdwiderstand vor dem Fuss, R_d": "[Erdwiderstand:Sg] in front of the foot, R_d",
     "Fussplatte": "Base [Platte:sg]",
     (
-        "Für Grundbruch und Gleiten: das Gewicht günstig, ohne die veränderliche Auflast auf der "
-        "Fussplatte."):
-        (
-            "For [Grundbruch:sg] and [Gleiten:sg]: the weight favourable, without the variable "
-            "[Auflast:sg] on the base [Platte:sg]."),
-    (
-        "Für Grundbruch und Gleiten: das Gewicht ungünstig, mit der veränderlichen Auflast auf der"
-        " Fussplatte."):
-        (
-            "For [Grundbruch:sg] and [Gleiten:sg]: the weight unfavourable, with the variable "
-            "[Auflast:sg] on the base [Platte:sg]."),
-    (
         "Für das Kippen, Grenzzustand Typ 1: das Gewicht günstig; eine veränderliche lotrechte "
         "Last zählt nur, wo sie die Ausmitte vergrössert."):
         (
@@ -173,8 +161,6 @@ SAETZE: Dict[str, str] = {
     "Kräfte an der Sohle": "Forces at the [Fundamentsohle:sg]",
     "Körper": "Body",
     "Last am Kopf": "[Last:Sg] at the head",
-    "Lastbeiwert der veränderlichen Lasten auf der Fussplatte und am Kopf":
-        "[Last:Sg] factor of the variable [Last:pl] on the base [Platte:sg] and at the head",
     "Lastbeiwert des Auftriebs, günstig": "[Last:Sg] factor of the uplift, favourable",
     "Lastbeiwert des Wassers für das Kippen": "[Last:Sg] factor of the water for overturning",
     "Länge der Fussplatte hinter der Wand": "Length of the base [Platte:sg] behind the stem",
@@ -261,10 +247,6 @@ SAETZE: Dict[str, str] = {
     "Wasserdruck hinten": "Water pressure behind",
     "Wasserdruck vorn": "Water pressure in front",
     "Wo das Gewicht ungünstig wirkt": "Where the weight acts unfavourably",
-    "auf dem Gelände hinter der Mauer; über der Fussplatte zählt q_Q nur, wo sie schadet":
-        (
-            "on the terrain behind the retaining [Wand:sg]; above the base [Platte:sg], q_Q counts"
-            " only where it is unfavourable"),
     "der Boden unter der Sohle trägt den Grundbruch, die ab der Sohle gehen in die Setzung ein":
         (
             "the [Boden:sg] below the [Fundamentsohle:sg] carries the [Grundbruch:sg], those from "
@@ -449,14 +431,6 @@ SAETZE: Dict[str, str] = {
         (
             "Checked at d_v/2 from the face and at {n} places further out; the governing one is "
             "shown here."),
-    (
-        "Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt "
-        "in der Regel mindestens der erhöhte aktive Erddruck ({stelle}). Mit ihm rechnen auch Wand"
-        " und Fussplatte."):
-        (
-            "In service, the retaining [Wand:sg] moves less, and the backfill is compacted: as a "
-            "rule, at least the increased active [Erddruck:sg] applies there ({stelle}). The stem "
-            "and the base [Platte:sg] are computed with it too."),
     "In Wand und Fussplatte, auf jeder Seite": "In the stem and the base [Platte:sg], on each face",
     "Kräfte in Wand und Fussplatte": "Forces in the stem and the base [Platte:sg]",
     "Massgebend: {fall}. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».":
@@ -571,4 +545,193 @@ SAETZE: Dict[str, str] = {
             "at the top. [Boden:Sg] and water in front of the stem and its [Normalkraft:sg] help "
             "and do not count – by default, not looked up."),
     "Hier kragt nichts aus.": "Nothing extends here.",
+    "Ausladung der Rückseite nach unten": "Projection of the rear face towards the bottom",
+    "Ausladung der Vorderseite nach unten": "Projection of the front face towards the bottom",
+    "Ausladung hinten": "Projection behind",
+    "Ausladung vorn": "Projection in front",
+    "Ausmitte in der Fuge": "[Ausmitte:Sg] in the joint",
+    "Beiwert der Haftung, Betonierfuge {flaeche}": "Adhesion factor, construction joint: {flaeche}",
+    "Beiwert der Reibung, Betonierfuge {flaeche}": "Friction factor, construction joint: {flaeche}",
+    "Betonierfugen": "Construction joints",
+    "Boden auf der Vorderseite": "[Boden:Sg] on the front face",
+    "Breite der Mauer oben": "Width of the retaining [Wand:sg] at the top",
+    "Der Beton ist nicht nachbehandelt": "The surface of the [Beton:sg] is left untreated",
+    (
+        "Der Beton zieht nicht: die Druckzone liegt mitten um die Resultierende und ist d − 2·|e| "
+        "breit. Mit ihrer vollen Festigkeit folgt daraus die grösste Ausmitte."):
+        (
+            "The [Beton:sg] carries no tension: the [Druckzone:sg] lies centrally about the "
+            "resultant and is d − 2·|e| wide. At its full strength, this gives the largest "
+            "[Ausmitte:sg]."),
+    (
+        "Der Boden auf einer geneigten Vorderseite zählt als Gewicht, über dem Grundwasser mit γ, "
+        "darunter mit γ_g. Ein Gewicht im Abstand x von der Vorderkante dreht mit G · (B/2 − x) um"
+        " die Mitte der Sohle."):
+        (
+            "The [Boden:sg] on an inclined front face counts as weight, above the [Grundwasser:sg]"
+            " with γ, below it with γ_g. A weight at the distance x from the front [Kante:sg] "
+            "turns with G · (B/2 − x) about the middle of the [Fundamentsohle:sg]."),
+    (
+        "Der Erddruck wirkt direkt auf die Rückseite der Mauer, geneigt, wo sie es ist, mit der "
+        "Reibung einer rauen Wand ({stelle})."):
+        (
+            "The [Erddruck:sg] acts directly on the rear face of the retaining [Wand:sg], inclined"
+            " where the face is, with the friction of a rough [Wand:sg] ({stelle})."),
+    "Dicke der Mauer in der Fuge": "Thickness of the retaining [Wand:sg] at the joint",
+    "Die Ausmitte höchstens so gross, wie der Beton trägt":
+        "[Ausmitte:Sg] at most as large as the [Beton:sg] can carry",
+    "Die Fuge klafft höchstens bis zur Mitte": "The joint opens at most up to its middle",
+    (
+        "Die Fugen, z ab der Oberkante: Dicke, Kräfte im Fall mit der grössten Ausmitte und die "
+        "Ausmitte im Gebrauch"):
+        (
+            "The joints, z from the top: thickness, forces in the case with the largest "
+            "[Ausmitte:sg], and the [Ausmitte:sg] in service"),
+    "Die Oberfläche ist stark aufgeraut": "The surface is strongly roughened",
+    "Die Resultierende verlässt die Fuge: nichts drückt sie zusammen.":
+        "The resultant leaves the joint: nothing presses it together.",
+    "Die Rückseite läuft mit a_H = {a_H:g} m so weit nach vorn, dass unten keine Breite bleibt.":
+        (
+            "With a_H = {a_H:g} m, the rear face runs so far forwards that no width is left at the"
+            " bottom."),
+    "Druck in der Fuge, hier positiv": "Compression in the joint, positive here",
+    "Druckfestigkeit des unbewehrten Betons": "[Druckfestigkeit:Sg] of the unreinforced [Beton:sg]",
+    "Eine bewehrte Wand auf einer Fussplatte: der Boden auf der Platte hält sie.":
+        "A reinforced stem on a base [Platte:sg]: the [Boden:sg] on the [Platte:sg] holds it.",
+    "Eine dicke Mauer aus unbewehrtem Beton: ihr eigenes Gewicht hält sie.":
+        "A thick [Wand:sg] of unreinforced [Beton:sg]: its own weight holds it.",
+    "Exzentrischer Druck in der Mauer": "Eccentric compression in the retaining [Wand:sg]",
+    "Für Grundbruch und Gleiten: das Gewicht günstig, ohne die veränderlichen lotrechten Lasten.":
+        (
+            "For [Grundbruch:sg] and [Gleiten:sg]: the weight favourable, without the variable "
+            "vertical [Last:pl]."),
+    (
+        "Für Grundbruch und Gleiten: das Gewicht ungünstig, mit den veränderlichen lotrechten "
+        "Lasten."):
+        (
+            "For [Grundbruch:sg] and [Gleiten:sg]: the weight unfavourable, with the variable "
+            "vertical [Last:pl]."),
+    "Gedrückte Breite der Fuge": "Compressed width of the joint",
+    (
+        "Geschnitten in {n} waagrechten Fugen gleichen Abstands, die unterste an der Sohle; hier "
+        "die massgebende."):
+        (
+            "Checked at {n} evenly spaced horizontal joints, the lowest one at the "
+            "[Fundamentsohle:sg]; the governing one is shown here."),
+    (
+        "Geschnitten wird in {n} waagrechten Fugen gleichen Abstands. Über jeder wirkt, was an der"
+        " Sohle auf die ganze Mauer wirkt, mit dem Erddruck für Beton und Gebrauch; auch in die "
+        "Fuge drückt das Wasser. Gerechnet wird mit γ_G,sup = {sup:.2f} und γ_G,inf = {inf:.2f}, "
+        "je mit und ohne die veränderliche Normalkraft am Kopf mit γ_Q = {Q:.2f} – nach Vorgabe, "
+        "nicht nachgeschlagen."):
+        (
+            "The retaining [Wand:sg] is checked at {n} evenly spaced horizontal joints. Above each"
+            " one acts what acts on the whole [Wand:sg] at the [Fundamentsohle:sg], with the "
+            "[Erddruck:sg] for [Beton:sg] and service; the water also presses into the joint. It "
+            "is computed with γ_G,sup = {sup:.2f} and γ_G,inf = {inf:.2f}, each with and without "
+            "the variable [Normalkraft:sg] at the head with γ_Q = {Q:.2f} – as specified, not "
+            "looked up."),
+    "Gewicht der Mauer": "Weight of the retaining [Wand:sg]",
+    "Grenze der Ausmitte im Gebrauch": "Limit of the [Ausmitte:sg] in service",
+    "Grösste Ausmitte, die der Beton trägt": "Largest [Ausmitte:sg] the [Beton:sg] can carry",
+    (
+        "Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt "
+        "in der Regel mindestens der erhöhte aktive Erddruck ({stelle}). Mit ihm rechnet auch der "
+        "Beton."):
+        (
+            "In service, the retaining [Wand:sg] moves less, and the backfill is compacted: as a "
+            "rule, at least the increased active [Erddruck:sg] applies there ({stelle}). The "
+            "[Beton:sg] is computed with it too."),
+    "Klaffende Fuge in der Mauer": "Open joint in the retaining [Wand:sg]",
+    "Kräfte in der Mauer": "Forces in the retaining [Wand:sg]",
+    "Lastbeiwert der veränderlichen Lasten ausser dem Erddruck":
+        "[Last:Sg] factor of the variable [Last:pl] other than the [Erddruck:sg]",
+    "Massgebend: {fall}.": "Governing: {fall}.",
+    "Mauer|koerper": "Retaining [Wand:sg]",
+    "Moment um die Mitte der Fuge, positiv nach vorn":
+        "[Moment:Sg] about the middle of the joint, positive forwards",
+    "Nicht gerechnet ist der Druck, den das Verdichten hinter der Mauer gibt ({stelle}).":
+        (
+            "Not computed is the pressure caused by compacting behind the retaining [Wand:sg] "
+            "({stelle})."),
+    "Normalkraft in der Fuge": "[Normalkraft:Sg] in the joint",
+    (
+        "Ohne Bewehrung verteilt nichts die Risse aus Schwinden und Temperatur: Dilatationsfugen "
+        "quer zur Mauer helfen ({stelle})."):
+        (
+            "Without [Bewehrung:sg], nothing distributes the [Riss:pl] from [Schwinden:sg] and "
+            "temperature: movement joints across the retaining [Wand:sg] help ({stelle})."),
+    "Ohne Druck in der Fuge hebt die Mauer dort ab.":
+        "Without compression in the joint, the retaining [Wand:sg] lifts off there.",
+    "Raumlast des unbewehrten Betons": "Weight density of the unreinforced [Beton:sg]",
+    "Rückseite": "Rear face",
+    "Schon mittig trägt der Beton die Normalkraft nicht.":
+        "Even when centred, the [Normalkraft:sg] is too large for the [Beton:sg].",
+    (
+        "So viel weiter hinten als oben steht die Rückseite an der Sohle; negativ, wo sich die "
+        "Mauer an den Boden lehnt"):
+        (
+            "How much further back the rear face stands at the [Fundamentsohle:sg] than at the "
+            "top; negative where the retaining [Wand:sg] leans on the [Boden:sg]"),
+    "So viel weiter vorn als oben steht die Vorderseite an der Sohle":
+        (
+            "How much further forwards the front face stands at the [Fundamentsohle:sg] than at "
+            "the top"),
+    "Tiefe der Fuge unter der Oberkante der Mauer":
+        "Depth of the joint below the top of the retaining [Wand:sg]",
+    "Was über der Fuge wirkt, charakteristisch, und die Beiwerte":
+        "What acts above the joint, characteristic, and the factors",
+    "auf dem Gelände hinter der Mauer; über einer Fussplatte zählt q_Q nur, wo sie schadet":
+        (
+            "on the terrain behind the retaining [Wand:sg]; above a base [Platte:sg], q_Q counts "
+            "only where it is unfavourable"),
+    "der Erddruck wirkt direkt auf sie, mit der Reibung einer rauen Wand ({stelle})":
+        (
+            "the [Erddruck:sg] acts directly on it, with the friction of a rough [Wand:sg] "
+            "({stelle})"),
+    "glatt|fuge": "smooth",
+    "rau|fuge": "rough",
+    "sehr glatt": "very smooth",
+    "verzahnt": "keyed",
+    (
+        "wie weit die Rückseite unten weiter hinten steht als oben; negativ lehnt sich die Mauer "
+        "an den Boden, und der Erddruck wird kleiner"):
+        (
+            "how much further back the rear face stands at the bottom than at the top; if "
+            "negative, the retaining [Wand:sg] leans on the [Boden:sg], and the [Erddruck:sg] "
+            "becomes smaller"),
+    (
+        "wie weit die Vorderseite unten weiter vorn steht als oben: das hilft am meisten, weil es "
+        "die Kante, um die die Mauer kippt, nach vorn rückt"):
+        (
+            "how much further forwards the front face stands at the bottom than at the top: this "
+            "helps most, because it moves the [Kante:sg] about which the retaining [Wand:sg] "
+            "overturns forwards"),
+    "{z:.2f} m unter der Oberkante der Mauer.":
+        "{z:.2f} m below the top of the retaining [Wand:sg].",
+    "Abscheren in der Mauer": "[Schub:Sg] in the retaining [Wand:sg]",
+    "Gegen eine Schalung aus Stahl, Kunststoff oder behandeltem Holz betoniert":
+        "Cast against formwork of steel, plastic or treated [Holz:sg]",
+    (
+        "Im Gebrauch darf eine Fuge in der Mauer höchstens bis zur Mitte klaffen – nach Vorgabe, "
+        "nicht nachgeschlagen: beim unbewehrten Beton ({stelle}) steht keine Grenze."):
+        (
+            "In service, a joint in the retaining [Wand:sg] may open at most up to its middle – as"
+            " specified, not looked up: for unreinforced [Beton:sg] ({stelle}), no limit is given."),
+    "Schub gegen Widerstand der Fuge": "[Schub:Sg] against the [Widerstand:sg] of the joint",
+    "Schub in der Fuge": "[Schub:Sg] in the joint",
+    "Schubfestigkeit der Fuge": "[Scherfestigkeit:Sg] of the joint",
+    "Schubnocken, mindestens 10 mm tief": "[Schub:Sg] keys, at least 10 mm deep",
+    (
+        "Unbewehrter Beton passt für massive Teile, die vor allem Druck tragen, ohne wesentliches "
+        "Erdbeben und ohne Zwang ({stelle}). Seine Zugfestigkeit zählt nicht."):
+        (
+            "Unreinforced [Beton:sg] suits massive parts that mainly carry compression, without a "
+            "significant [Erdbeben:sg] and without [Zwängung:sg] ({stelle}). Its "
+            "[Zugfestigkeit:sg] does not count."),
+    "Widerstand gegen Abscheren": "[Schub:Sg] [Widerstand:sg] of the joint",
+    "wo eine Etappe auf der andern steht: je rauer, desto mehr Schub trägt die Fuge ({stelle})":
+        (
+            "where one casting stage stands on another: the rougher the joint, the more [Schub:sg]"
+            " it carries ({stelle})"),
 }

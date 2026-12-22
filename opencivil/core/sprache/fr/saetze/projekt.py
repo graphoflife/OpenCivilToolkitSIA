@@ -2061,34 +2061,9 @@ SAETZE: Dict[str, str] = {
     "Waagrechte Kraft H_Q": "Force horizontale H_Q",
     "Winkelstützmauer": "Mur en L",
     "Winkelstützmauer im Kies": "Mur en L dans le gravier",
-    (
-        "Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ_G,sup = {sup:.2f} und mit der "
-        "veränderlichen Auflast auf der Fussplatte, einmal mit γ_G,inf = {inf:.2f} und ohne sie "
-        "({stelle}); massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ_G,Q. Die "
-        "Tiefe t zählt ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der"
-        " Mauer."):
-        (
-            "Deux combinaisons du mur : son poids une fois avec γ_G,sup = {sup:.2f} et avec "
-            "[Auflast:le] variable sur la semelle, une fois avec γ_G,inf = {inf:.2f} et sans elle "
-            "({stelle}) ; la plus défavorable est déterminante. [Erddruck:Le] porte γ_G,Q dans les"
-            " deux. La profondeur t compte depuis le terrain à l’avant. La grandeur des forces "
-            "figure dans [Herleitung:le] du mur."),
     "aus Stützmauer «{name}»": "du mur de soutènement « {name} »",
     "gehört zur Stützmauer «{name}» – dort ändern":
         "appartient au mur de soutènement « {name} » – à modifier là-bas",
-    (
-        "Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = {sigma:.1f} kN/m². Bis"
-        " zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände"
-        " vorn, σ'_v = {sigma_v:.1f} kN/m², belastet sie ihn wieder, q_W = {q_W:.1f} kN/m²; der "
-        "Rest zum ersten Mal, q_E = {q_E:.1f} kN/m². Die Hinterfüllung neben der Fussplatte "
-        "belastet den Baugrund auch; ihre Setzung rechnet die App nicht."):
-        (
-            "Du mur en service : la pression moyenne dans [Fundamentsohle:le], σ = {sigma:.1f} "
-            "kN/m². Jusqu’à [Spannung:le] effective que [Boden:le] y portait avant l’excavation, "
-            "comptée depuis le terrain à l’avant, σ'_v = {sigma_v:.1f} kN/m², elle le comprime de "
-            "nouveau, q_W = {q_W:.1f} kN/m² ; le reste le comprime pour la première fois, q_E = "
-            "{q_E:.1f} kN/m². Le remblai à côté de la semelle appuie aussi sur [Baugrund:le] ; "
-            "l’app ne calcule pas son [Setzung:sg]."),
     (
         "Eine Mauer von 2.5 m im Ruhedruck, unter ihr Ton, der gleich nach dem Bau undrainiert "
         "trägt. Ihre Fussplatte ist dünn: gegenüber dem Boden ist sie nicht starr. Erfüllt."):
@@ -2113,4 +2088,46 @@ SAETZE: Dict[str, str] = {
         (
             "{namen} : l’application vérifie désormais aussi [Beton:le]. [Bewehrung:Le] ne figurait pas "
             "dans [Datei:le] ; on en a mis une usuelle, à adapter."),
+    "Ausladung hinten a_H": "Saillie arrière a_H",
+    "Ausladung vorn a_V": "Saillie avant a_V",
+    (
+        "Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = {sigma:.1f} kN/m². Bis"
+        " zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände"
+        " vorn, σ'_v = {sigma_v:.1f} kN/m², belastet sie ihn wieder, q_W = {q_W:.1f} kN/m²; der "
+        "Rest zum ersten Mal, q_E = {q_E:.1f} kN/m². Die Hinterfüllung belastet den Baugrund auch;"
+        " ihre Setzung rechnet die App nicht."):
+        (
+            "Du mur en service : la pression moyenne dans [Fundamentsohle:le], σ = {sigma:.1f} "
+            "kN/m². Jusqu’à [Spannung:le] effective que [Boden:le] y portait avant l’excavation, "
+            "comptée depuis le terrain à l’avant, σ'_v = {sigma_v:.1f} kN/m², elle le comprime de "
+            "nouveau, q_W = {q_W:.1f} kN/m² ; le reste le comprime pour la première fois, q_E = "
+            "{q_E:.1f} kN/m². Le remblai appuie aussi sur [Baugrund:le] ; l’app ne calcule pas son"
+            " [Setzung:sg]."),
+    (
+        "Eine Mauer von 3 m aus unbewehrtem Beton, oben 0.5 m und unten 2 m breit: ihr Gewicht "
+        "hält den Boden. Statt einer Bewehrung prüft die App die Fugen in der Mauer. Erfüllt."):
+        (
+            "Un mur de 3 m en [Beton:sg] non armé, large de 0.5 m en haut et de 2 m en bas : son "
+            "poids retient [Boden:le]. Au lieu d’une [Bewehrung:sg], l’app vérifie les joints dans"
+            " le mur. Satisfait."),
+    (
+        "Eine Schwergewichtsmauer von 3.5 m, deren Rückseite sich an den Boden lehnt: das "
+        "verkleinert den Erddruck. Das Grundwasser drückt auch in ihre Fugen. Erfüllt."):
+        (
+            "Un mur-poids de 3.5 m dont la face arrière s’adosse [Boden:au] : cela réduit "
+            "[Erddruck:le]. [Grundwasser:Le] pousse aussi dans ses joints. Satisfait."),
+    "Mauer, an den Boden gelehnt": "Mur adossé [Boden:au]",
+    "Schwergewichtsmauer": "Mur-poids",
+    "Schwergewichtsmauer im Kies": "Mur-poids dans le gravier",
+    (
+        "Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ_G,sup = {sup:.2f} und mit den "
+        "veränderlichen lotrechten Lasten, einmal mit γ_G,inf = {inf:.2f} und ohne sie ({stelle});"
+        " massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ_G,Q. Die Tiefe t zählt "
+        "ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der Mauer."):
+        (
+            "Deux combinaisons du mur : son poids une fois avec γ_G,sup = {sup:.2f} et avec "
+            "[Last:les] verticales variables, une fois avec γ_G,inf = {inf:.2f} et sans elles "
+            "({stelle}) ; la plus défavorable est déterminante. [Erddruck:Le] porte γ_G,Q dans les"
+            " deux. La profondeur t compte depuis le terrain à l’avant. La grandeur des forces "
+            "figure dans [Herleitung:le] du mur."),
 }

@@ -1,16 +1,17 @@
 /**
- * stuetzmauer.js -- Mittlere Tafel: Eingaben einer Winkelstützmauer.
+ * stuetzmauer.js -- Mittlere Tafel: Eingaben einer Stützmauer.
  *
  * Von oben nach unten:
  *
  *     Stützmauer Bezeichnung und Beschreibung
  *     Eingaben   je eine Kachel mit Sinnbild und dem Wichtigsten, ein Klick
- *                öffnet ihr Fenster: die Form mit dem Beton, Gelände und
- *                Auflast, die Schichten von der Oberkante der Mauer an, das
+ *                öffnet ihr Fenster: die Form mit der Bauart und dem Beton,
+ *                bei der Schwergewichtsmauer mit ihren Betonierfugen,
+ *                Gelände und Auflast, die Schichten von der Oberkante der Mauer an, das
  *                Grundwasser, die Last am Kopf, der Erddruck -- für
  *                Standsicherheit und für Beton und Gebrauch je eine Art,
  *                dazu der Erdwiderstand vor dem Fuss --, die Bewehrung mit
- *                dem Betonstahl, die Beiwerte und Grundbruch und Setzung
+ *                dem Betonstahl, nur bei der Winkelstützmauer, die Beiwerte und Grundbruch und Setzung
  *
  * Kombinationen gibt es keine: der Kern bildet sie. Kacheln, Felder, Zeichen
  * und Hinweise kommen aus dem Kern (`katalog.vorgaben`,
@@ -64,10 +65,20 @@ function kapitel(e) {
   const beton = material('beton', t('Beton'), t('Der Beton der Mauer'));
   const stahl = material('stahl', t('Betonstahl'), t('Der Stahl der Bewehrung'));
   const wasser = material('wasser', t('Wasser'), t('Das Grundwasser: seine Raumlast ist γ_w'));
+  const schwer = e.bauart === 'gewicht';
   const gruppen = {
     Form: {
-      zeichen: 'sm-form', werte: ['H', 'l_V', 'l_H'], hilfe: hilfeVon('form'),
-      vor: [beton.zeile], fehlt: beton.fehlt,
+      zeichen: 'sm-form', hilfe: hilfeVon(schwer ? 'form_gewicht' : 'form'),
+      wort: stellungWort(katalog('stuetzmauer', 'bauarten'), e.bauart),
+      werte: schwer ? ['H', 'a_V', 'a_H'] : ['H', 'l_V', 'l_H'],
+      vor: [
+        wahlBlock(t('Bauart'), schalter('bauarten', e.bauart, setzen('bauart'),
+          t('Womit die Mauer den Boden hält'))),
+        beton.zeile,
+      ],
+      nach: [schwer ? wahlBlock(t('Betonierfugen'), schalter('fugen', e.fuge, setzen('fuge'),
+        t('Wie rau die Oberfläche ist, auf die weiter betoniert wird'))) : null],
+      fehlt: beton.fehlt,
     },
     'Gelände und Auflast': {
       zeichen: 'sm-gelaende', werte: ['beta', 'q_Q', 't'], hilfe: hilfeVon('gelaende'),
@@ -85,14 +96,14 @@ function kapitel(e) {
       wort: ['N_G', 'H_G', 'M_G', 'N_Q', 'H_Q', 'M_Q'].some((n) => e[n]) ? '' : t('keine Last'),
     },
     Erddruck: {
-      zeichen: 'ed-art', hilfe: hilfeVon('erddruck'), werte: ['mu'],
+      zeichen: 'ed-art', hilfe: hilfeVon(schwer ? 'erddruck_gewicht' : 'erddruck'), werte: ['mu'],
       wort: [stellungWort(katalog('stuetzmauer', 'druecke'), e.druck),
         e.erdwiderstand ? t('mit Erdwiderstand') : ''],
       vor: [
         wahlBlock(t('Für die Standsicherheit'), schalter('druecke', e.druck, setzen('druck'),
           t('Der Erddruck für Kippen, Gleiten und Grundbruch'))),
         wahlBlock(t('Für Beton und Gebrauch'), schalter('druecke', e.druck_gebrauch, setzen('druck_gebrauch'),
-          t('Der Erddruck für Wand und Fussplatte, die Resultierende im Kern und die Setzung'))),
+          t('Der Erddruck für den Beton, die Resultierende im Kern und die Setzung'))),
         feld(t('Erdwiderstand'), zweiSchalter({
           stellungen: [[false, t('ohne')], [true, t('mit')]], gewaehlt: Boolean(e.erdwiderstand),
           setzen: setzen('erdwiderstand'),
@@ -100,7 +111,8 @@ function kapitel(e) {
         }), ''),
       ],
     },
-    Bewehrung: {
+    // Unbewehrt hat der Kern hier keine Felder: ohne Zeilen gibt es keine Kachel.
+    Bewehrung: schwer ? {} : {
       zeichen: 'fu-bewehrung', hilfe: hilfeVon('bewehrung'),
       wort: [t('Wand {stab}', { stab: `⌀${e.phi_wh}@${e.s_wh}` }), t('Platte {stab}', { stab: `⌀${e.phi_po}@${e.s_po}` })],
       vor: [

@@ -13,14 +13,14 @@ import unittest
 
 from opencivil.erddruck.wand import Schicht
 from opencivil.geotechnik import erddruck as regeln
-from opencivil.stuetzmauer.geometrie import Form, ohne_boden
+from opencivil.stuetzmauer.geometrie import Winkelform, ohne_boden
 from opencivil.stuetzmauer.kraefte import (
     TRAGSICHERHEIT, Beiwerte, Gruppe, Kopflast, Mauer, Mauerdruck, Sohlfall, Wasserstand, rechne,
     zuschlag,
 )
 
 #: Die Form der Vorgaben: 4.0 m hoch, die Sohle 0.7 + 0.3 + 2.4 = 3.4 m breit.
-FORM = Form(H=4.0, d_o=0.3, d_u=0.3, h_F=0.4, l_V=0.7, l_H=2.4)
+FORM = Winkelform(H=4.0, d_o=0.3, d_u=0.3, h_F=0.4, l_V=0.7, l_H=2.4)
 SAND = Schicht("Sand", 10.0, 20.0, 21.0, phi_k=30.0)
 
 
@@ -183,7 +183,7 @@ class TestGleichgewicht(unittest.TestCase):
 
     def test_die_geneigte_vorderseite(self):
         """Die Wand unten dicker: ihr Schwerpunkt aus Rechteck und Dreieck."""
-        form = Form(H=4.0, d_o=0.3, d_u=0.6, h_F=0.4, l_V=0.7, l_H=2.1)
+        form = Winkelform(H=4.0, d_o=0.3, d_u=0.6, h_F=0.4, l_V=0.7, l_H=2.1)
         wand = rechne(mauer(form=form)).koerper[0]
         rechteck, dreieck = 25.0 * 0.3 * 3.6, 25.0 * 0.5 * 0.3 * 3.6
         self.assertAlmostEqual(wand.G, rechteck + dreieck, places=9)
@@ -241,8 +241,8 @@ class TestBeiwerte(unittest.TestCase):
 class TestWasSieAnhaelt(unittest.TestCase):
 
     def test_die_form(self):
-        for dazu, wort in (({"form": Form(4.0, 0.3, 0.3, 4.0, 0.7, 2.4)}, "bleibt nichts"),
-                           ({"form": Form(4.0, 0.5, 0.3, 0.4, 0.7, 2.4)}, "dicker als unten"),
+        for dazu, wort in (({"form": Winkelform(4.0, 0.3, 0.3, 4.0, 0.7, 2.4)}, "bleibt nichts"),
+                           ({"form": Winkelform(4.0, 0.5, 0.3, 0.4, 0.7, 2.4)}, "dicker als unten"),
                            ({"t": 4.0}, "stützte nichts")):
             with self.subTest(wort):
                 b = rechne(mauer(**dazu))

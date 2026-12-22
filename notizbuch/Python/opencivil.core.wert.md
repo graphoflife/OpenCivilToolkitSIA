@@ -1,5 +1,5 @@
 ---
-erzeugt: e2122c593860
+erzeugt: 1b7ef075a745
 art: modul
 tags: [modul]
 ---
@@ -411,6 +411,7 @@ def beschreibung(self) -> str
 - [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.uebersicht]]
+- [[opencivil.stuetzmauer.unbewehrt]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.loesungsdaten]]

@@ -2040,34 +2040,9 @@ SAETZE: Dict[str, str] = {
     "Waagrechte Kraft H_Q": "Horizontal force H_Q",
     "Winkelstützmauer": "L-shaped retaining [Wand:sg]",
     "Winkelstützmauer im Kies": "L-shaped retaining [Wand:sg] in gravel",
-    (
-        "Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ_G,sup = {sup:.2f} und mit der "
-        "veränderlichen Auflast auf der Fussplatte, einmal mit γ_G,inf = {inf:.2f} und ohne sie "
-        "({stelle}); massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ_G,Q. Die "
-        "Tiefe t zählt ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der"
-        " Mauer."):
-        (
-            "Two combinations of the retaining [Wand:sg]: its weight once with γ_G,sup = {sup:.2f}"
-            " and with the variable [Auflast:sg] on the base [Platte:sg], once with γ_G,inf = {inf:.2f}"
-            " and without it ({stelle}); the less favourable one governs. The [Erddruck:sg] "
-            "carries γ_G,Q in both. The depth t counts from the terrain in front. How large the "
-            "forces are is shown in the [Herleitung:sg] of the [Wand:sg]."),
     "aus Stützmauer «{name}»": "from the retaining [Wand:sg] “{name}”",
     "gehört zur Stützmauer «{name}» – dort ändern":
         "belongs to the retaining [Wand:sg] “{name}” – change it there",
-    (
-        "Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = {sigma:.1f} kN/m². Bis"
-        " zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände"
-        " vorn, σ'_v = {sigma_v:.1f} kN/m², belastet sie ihn wieder, q_W = {q_W:.1f} kN/m²; der "
-        "Rest zum ersten Mal, q_E = {q_E:.1f} kN/m². Die Hinterfüllung neben der Fussplatte "
-        "belastet den Baugrund auch; ihre Setzung rechnet die App nicht."):
-        (
-            "From the [Wand:sg] in service: the mean contact pressure in the [Fundamentsohle:sg], "
-            "σ = {sigma:.1f} kN/m². Up to the effective [Spannung:sg] that the [Boden:sg] carried "
-            "there before excavation, measured from the terrain in front, σ'_v = {sigma_v:.1f} "
-            "kN/m², it presses the [Boden:sg] again, q_W = {q_W:.1f} kN/m²; the rest presses it "
-            "for the first time, q_E = {q_E:.1f} kN/m². The backfill beside the base [Platte:sg] "
-            "also presses on the [Baugrund:sg]; the app does not compute its [Setzung:sg]."),
     "Überdeckung der Wand c_W": "[Betonüberdeckung:Sg] of the stem c_W",
     "Durchmesser längs ⌀_l": "Longitudinal diameter ⌀_l",
     "Teilung längs s_l": "Longitudinal [Teilung:sg] s_l",
@@ -2085,4 +2060,46 @@ SAETZE: Dict[str, str] = {
         (
             "{namen}: the app now also checks the [Beton:sg]. The [Bewehrung:sg] was not in the "
             "[Datei:sg]; a usual one is entered here, please adjust it."),
+    "Ausladung hinten a_H": "Projection behind a_H",
+    "Ausladung vorn a_V": "Projection in front a_V",
+    (
+        "Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = {sigma:.1f} kN/m². Bis"
+        " zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände"
+        " vorn, σ'_v = {sigma_v:.1f} kN/m², belastet sie ihn wieder, q_W = {q_W:.1f} kN/m²; der "
+        "Rest zum ersten Mal, q_E = {q_E:.1f} kN/m². Die Hinterfüllung belastet den Baugrund auch;"
+        " ihre Setzung rechnet die App nicht."):
+        (
+            "From the [Wand:sg] in service: the mean contact pressure in the [Fundamentsohle:sg], "
+            "σ = {sigma:.1f} kN/m². Up to the effective [Spannung:sg] that the [Boden:sg] carried "
+            "there before excavation, measured from the terrain in front, σ'_v = {sigma_v:.1f} "
+            "kN/m², it presses the [Boden:sg] again, q_W = {q_W:.1f} kN/m²; the rest presses it "
+            "for the first time, q_E = {q_E:.1f} kN/m². The backfill also presses on the "
+            "[Baugrund:sg]; the app does not compute its [Setzung:sg]."),
+    (
+        "Eine Mauer von 3 m aus unbewehrtem Beton, oben 0.5 m und unten 2 m breit: ihr Gewicht "
+        "hält den Boden. Statt einer Bewehrung prüft die App die Fugen in der Mauer. Erfüllt."):
+        (
+            "A retaining [Wand:sg] of 3 m in unreinforced [Beton:sg], 0.5 m wide at the top and 2 "
+            "m at the bottom: its weight holds the [Boden:sg]. Instead of [Bewehrung:sg], the app "
+            "checks the joints in the [Wand:sg]. Satisfied."),
+    (
+        "Eine Schwergewichtsmauer von 3.5 m, deren Rückseite sich an den Boden lehnt: das "
+        "verkleinert den Erddruck. Das Grundwasser drückt auch in ihre Fugen. Erfüllt."):
+        (
+            "A gravity [Wand:sg] of 3.5 m whose rear face leans on the [Boden:sg]: this reduces "
+            "the [Erddruck:sg]. The [Grundwasser:sg] also presses into its joints. Satisfied."),
+    "Mauer, an den Boden gelehnt": "Retaining [Wand:sg] leaning on the [Boden:sg]",
+    "Schwergewichtsmauer": "Gravity [Wand:sg]",
+    "Schwergewichtsmauer im Kies": "Gravity [Wand:sg] in gravel",
+    (
+        "Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ_G,sup = {sup:.2f} und mit den "
+        "veränderlichen lotrechten Lasten, einmal mit γ_G,inf = {inf:.2f} und ohne sie ({stelle});"
+        " massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ_G,Q. Die Tiefe t zählt "
+        "ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der Mauer."):
+        (
+            "Two combinations of the retaining [Wand:sg]: its weight once with γ_G,sup = {sup:.2f}"
+            " and with the variable vertical [Last:pl], once with γ_G,inf = {inf:.2f} and without "
+            "them ({stelle}); the less favourable one governs. The [Erddruck:sg] carries γ_G,Q in "
+            "both. The depth t counts from the terrain in front. How large the forces are is shown"
+            " in the [Herleitung:sg] of the [Wand:sg]."),
 }

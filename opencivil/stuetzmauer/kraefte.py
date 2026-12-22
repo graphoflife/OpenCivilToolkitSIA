@@ -11,7 +11,9 @@ unter der Sohle, dazu nach Wahl der Erdwiderstand vor dem Fuss. Je Sohlfall
 den :class:`Befund`; die Herleitung schreibt :mod:`.herleitung`.
 
 DER ERDDRUCK (nach Vorgabe, dem Benutzer am 2026-12-22 vorgeschlagen):
-Er wirkt auf eine gedachte lotrechte Ebene am hinteren Ende der Fussplatte,
+Bei der Schwergewichtsmauer wirkt er auf ihre Rückseite, geneigt, wo sie es
+ist, mit der Reibung einer rauen Wand wie in der App «Erddruck». Bei der
+Winkelstützmauer wirkt er auf eine gedachte lotrechte Ebene am hinteren Ende der Fussplatte,
 von der Sohle bis zum Gelände darüber, parallel zum Gelände; der Boden
 zwischen Wand und Ebene zählt als Gewicht. Das Buch (Kap. 9.3.17) nimmt eine
 schräge Ersatzwand unter ϑ' vom Ende der Fussplatte: reicht sie bis ins
@@ -21,8 +23,9 @@ geht die Rechnung auch durch mehrere Schichten und unter Wasser.
 
 Zwei Arten des Erddrucks: eine für die Standsicherheit, eine für den Beton
 und den Gebrauch, wo die Norm in der Regel mindestens den erhöhten verlangt
-(SIA 267:2013, 12.4.3.2). Mit ihm rechnet :mod:`.schnitte` Wand und
-Fussplatte.
+(SIA 267:2013, 12.4.3.2). Mit ihm rechnen :mod:`.schnitte` Wand und
+Fussplatte und :mod:`.fugen` die Schwergewichtsmauer, je mit den Fällen
+:func:`betonfaelle`.
 
 DIE SOHLFÄLLE UND IHRE BEIWERTE (SIA 260:2013, Tabelle 1; SIA 267:2013, 12.5.2.4):
 - Tragsicherheit, Typ 2, für Grundbruch und Gleiten: das Gewicht einmal
@@ -71,7 +74,7 @@ from dataclasses import dataclass, field, replace
 from itertools import combinations
 from typing import TYPE_CHECKING, Dict, Iterator, List, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.erddruck import wand as erddruck
 from opencivil.erddruck.wand import (
@@ -81,9 +84,10 @@ from opencivil.fundament.pressung import Pressung, sohlpressung
 from opencivil.geotechnik import erddruck as regeln
 from opencivil.stabwerk.system import Meldung
 from opencivil.stuetzmauer import geometrie
-from opencivil.stuetzmauer.geometrie import TOLERANZ, Form, Koerper
+from opencivil.stuetzmauer.geometrie import TOLERANZ, Form, Koerper, Winkelform
 
 if TYPE_CHECKING:
+    from opencivil.stuetzmauer.fugen import Fuge
     from opencivil.stuetzmauer.schnitte import Betonbefund
 
 
@@ -219,32 +223,35 @@ def ausschnitt(schichten: Sequence[Schicht], oben: float, unten: float) -> Tuple
     return tuple(heraus)
 
 
-def ebene(m: Mauer, druck: Mauerdruck) -> erddruck.Wand:
+def druckwand(m: Mauer, druck: Mauerdruck) -> erddruck.Wand:
     """
-    Die gedachte Ebene am Ende der Fussplatte als Wand des Erddrucks: von
-    der Sohle bis zum Gelände darüber. Die oberste Schicht reicht dort um
+    Worauf der Erddruck wirkt, von der Sohle bis zum Gelände: die Rückseite
+    einer Schwergewichtsmauer, bei der Winkelstützmauer die gedachte Ebene am
+    Ende der Fussplatte. Die oberste Schicht reicht dort um
     :attr:`Mauer.ueber_kopf` höher.
     """
-    return _lotrecht(m, druck, m.form.H, m.ueber_kopf)
+    return _wand(m, druck, m.form.H, m.ueber_kopf, alpha=m.form.alpha,
+                 im_boden=isinstance(m.form, Winkelform))
 
 
 def rueckseite(m: Mauer) -> erddruck.Wand:
     """
-    Die Rückseite der Wand, von der Oberkante der Mauer bis zur Fussplatte,
-    mit dem Erddruck für den Beton: dort beginnt das Gelände.
+    Die Rückseite der Wand einer Winkelstützmauer, von der Oberkante der Mauer
+    bis zur Fussplatte, mit dem Erddruck für den Beton: dort beginnt das Gelände.
     """
-    return _lotrecht(m, m.druck_gebrauch, m.form.h_W, 0.0)
+    return _wand(m, m.druck_gebrauch, m.form.h_W, 0.0, alpha=0.0, im_boden=True)
 
 
-def _lotrecht(m: Mauer, druck: Mauerdruck, tiefe: float, dazu: float) -> erddruck.Wand:
-    """Eine lotrechte Wand im Boden, von ``dazu`` über der Oberkante der Mauer bis in ``tiefe``."""
+def _wand(m: Mauer, druck: Mauerdruck, tiefe: float, dazu: float, *, alpha: float,
+          im_boden: bool) -> erddruck.Wand:
+    """Eine Wand des Erddrucks, von ``dazu`` über der Oberkante der Mauer bis in ``tiefe``."""
     schichten = ausschnitt(m.schichten, 0.0, tiefe)
     if schichten:
         schichten = (replace(schichten[0], dicke=schichten[0].dicke + dazu), *schichten[1:])
     b, w = m.beiwerte, m.wasser
     return erddruck.Wand(
-        hoehe=tiefe + dazu, schichten=schichten, art=druck.art, beta=m.beta, im_boden=True,
-        mu=m.mu, q_staendig=m.q_G, q_veraenderlich=m.q_Q,
+        hoehe=tiefe + dazu, schichten=schichten, art=druck.art, alpha=alpha, beta=m.beta,
+        im_boden=im_boden, mu=m.mu, q_staendig=m.q_G, q_veraenderlich=m.q_Q,
         grundwasser=None if w is None else w.t_w + dazu,
         gamma_w=GAMMA_W if w is None else w.gamma_w,
         gamma_erddruck=b.gamma_GQ, gamma_wasser=b.gamma_W)
@@ -341,11 +348,21 @@ class Befund:
     """Die relative Steifigkeit der Fussplatte gegenüber dem Boden (Kap. 11.3)."""
 
     beton: Optional["Betonbefund"] = None
-    """Was in Wand und Fussplatte wirkt und widersteht (:mod:`.schnitte`)."""
+    """Was in Wand und Fussplatte einer Winkelstützmauer wirkt und widersteht (:mod:`.schnitte`)."""
+
+    fugen: List["Fuge"] = field(default_factory=list)
+    """Die Fugen, in denen eine Schwergewichtsmauer geschnitten ist (:mod:`.fugen`)."""
 
     @property
     def bereit(self) -> bool:
         return bool(self.sohlen)
+
+
+def koerper(m: Mauer) -> List[Koerper]:
+    """Was auf die Sohle drückt: der Beton und der Boden hinter und vor der Wand."""
+    return [*m.form.beton(m.gamma_beton),
+            *geometrie.boden_hinten(m.form, m.schichten, m.beta, m.spiegel_hinten),
+            *geometrie.boden_vorn(m.form, m.schichten, m.t, m.spiegel_vorn)]
 
 
 def einwirkungen(m: Mauer, b: Befund, druck: erddruck.Befund) -> List[Einwirkung]:
@@ -376,9 +393,9 @@ def einwirkungen(m: Mauer, b: Befund, druck: erddruck.Befund) -> List[Einwirkung
                             (Gruppe.ERDDRUCK_Q, T("Erddruck aus veränderlicher Auflast"),
                              k.auflast),
                             (Gruppe.WASSER, T("Wasserdruck hinten"), k.wasser)):
-        # Der Erddruck greift am Ende der Fussplatte an: lotrecht am Hebel −B/2.
         hebel = fuss - r.z_h if r.z_h is not None else 0.0
-        alle.append(Einwirkung(gruppe, name, N=r.v, H=r.h, M=r.h * hebel - r.v * mitte))
+        x = form.druckflaeche(r.z_v - m.ueber_kopf) if r.z_v is not None else mitte
+        alle.append(Einwirkung(gruppe, name, N=r.v, H=r.h, M=r.h * hebel + r.v * (mitte - x)))
     if m.wasser is not None:
         alle += _wasser_vorn_und_unten(m)
     if b.widerstand is not None:
@@ -469,6 +486,50 @@ def summe_an_der_sohle(m: Mauer, fall: Sohlfall, posten: Posten) -> Sohle:
 
 
 # ===========================================================================
+# Die Fälle im Beton
+# ===========================================================================
+
+
+@dataclass(frozen=True)
+class Betonfall:
+    """Mit welchen Beiwerten der Beton gerechnet wird, und die Summe an der Sohle oder in der Fuge."""
+
+    sohle: Sohle
+    dazu: Tuple[str, ...]
+    """Welche veränderlichen lotrechten Lasten zählen."""
+
+    @property
+    def name(self) -> str:
+        fall = self.sohle.fall.beschriftung
+        if not self.dazu:
+            return T("{fall}, ohne veränderliche lotrechte Last", fall=fall)
+        return T("{fall}, mit: {lasten}", fall=fall, lasten=verbunden(self.dazu, ", "))
+
+    def gamma(self, gruppe: Gruppe, name: str = "") -> float:
+        """Der Beiwert einer Gruppe -- bei den veränderlichen lotrechten Lasten der Last ``name``."""
+        for e, gamma in self.sohle.posten:
+            if e.gruppe is gruppe and (not name or e.name == name):
+                return gamma
+        return 0.0
+
+
+def betonfaelle(m: Mauer, einwirkungen: Sequence[Einwirkung]) -> Tuple[Betonfall, ...]:
+    """
+    Das Gewicht ungünstig und günstig, je mit jeder Auswahl der
+    veränderlichen lotrechten Lasten. Der Erdwiderstand zählt in keinem.
+    """
+    alle = [e for e in einwirkungen if e.gruppe is not Gruppe.WIDERSTAND]
+    faelle: List[Betonfall] = []
+    for fall in TRAGSICHERHEIT:
+        posten = [(e, m.beiwerte.gamma_Q if e.gruppe is Gruppe.AUFLAST
+                   else beiwert(m, fall, e.gruppe)) for e in alle]
+        faelle += [Betonfall(summe_an_der_sohle(m, fall, nur(posten, auswahl)),
+                             tuple(alle[i].name for i in auswahl))
+                   for auswahl in auswahlen(posten)]
+    return tuple(faelle)
+
+
+# ===========================================================================
 # Die Rechnung
 # ===========================================================================
 
@@ -494,9 +555,9 @@ def rechne(m: Mauer, falsch: Sequence[str] = ()) -> Befund:
     b = Befund(m, meldungen=[*pruefen(m), *map(Meldung, falsch)])
     if any(meldung.haelt_an for meldung in b.meldungen):
         return b
-    b.erddruck = erddruck.rechne(ebene(m, m.druck))
+    b.erddruck = erddruck.rechne(druckwand(m, m.druck))
     b.erddruck_gebrauch = (b.erddruck if m.druck_gebrauch is m.druck
-                           else erddruck.rechne(ebene(m, m.druck_gebrauch)))
+                           else erddruck.rechne(druckwand(m, m.druck_gebrauch)))
     vorn = vor_dem_fuss(m)
     b.widerstand = None if vorn is None else erddruck.rechne(vorn)
     for druck in (b.erddruck, b.erddruck_gebrauch, b.widerstand):
@@ -505,10 +566,9 @@ def rechne(m: Mauer, falsch: Sequence[str] = ()) -> Befund:
                 b.meldungen.append(meldung)
     if any(meldung.haelt_an for meldung in b.meldungen):
         return b
-    b.koerper = [*geometrie.beton(m.form, m.gamma_beton),
-                 *geometrie.boden_hinten(m.form, m.schichten, m.beta, m.spiegel_hinten),
-                 *geometrie.boden_vorn(m.form, m.schichten, m.t, m.spiegel_vorn)]
+    b.koerper = koerper(m)
     stand = einwirkungen(m, b, b.erddruck)
     b.einwirkungen_gebrauch = einwirkungen(m, b, b.erddruck_gebrauch)
-    b.sohlen = {fall: sohle(m, fall, b.einwirkungen_gebrauch if fall.gebrauch else stand) for fall in Sohlfall}
+    b.sohlen = {fall: sohle(m, fall, b.einwirkungen_gebrauch if fall.gebrauch else stand)
+                for fall in Sohlfall}
     return b

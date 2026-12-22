@@ -1,5 +1,5 @@
 ---
-erzeugt: 65a8d21dc458
+erzeugt: 2640e1fb642c
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 2.4.2.3, (2)"
@@ -31,11 +31,13 @@ $$
 ## Gebraucht von
 
 - [[Beiwert der Parabel]]
+- [[Druckfestigkeit des unbewehrten Betons]]
 - [[Druckzonenhöhe aus dem Kräftegleichgewicht]]
 - [[Druckzonenhöhe im Stützstreifen]]
 - [[Erhöhte Druckfestigkeit]]
 - [[Gedrückte Fläche]]
 - [[Krümmungsbeiwert der Spannungs-Dehnungs-Beziehung]]
+- [[Schubfestigkeit einer Betonierfuge]]
 - [[Tiefe des Spannungsblocks]]
 - [[Widerstand der Druckdiagonalen]]
 - [[Widerstand der Druckdiagonalen im Pfahl]]

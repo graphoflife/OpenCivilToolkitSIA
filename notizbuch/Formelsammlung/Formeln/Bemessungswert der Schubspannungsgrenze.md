@@ -1,5 +1,5 @@
 ---
-erzeugt: 32fdc46b0a84
+erzeugt: 270ca19e4856
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 2.4.2.4, (3)"
@@ -29,6 +29,7 @@ $$
 ## Gebraucht von
 
 - [[Querkraftwiderstand einer Blechverbunddecke]]
+- [[Schubfestigkeit einer Betonierfuge]]
 
 ## Im Code
 

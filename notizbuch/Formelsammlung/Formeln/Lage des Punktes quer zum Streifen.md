@@ -1,5 +1,5 @@
 ---
-erzeugt: f7488ba21e47
+erzeugt: 6511c4fc1f76
 art: formel
 tags: [formel]
 normstelle: ["Kap. 8.10", "Kap. 8.10, Bild 8.15"]
@@ -33,10 +33,10 @@ $$
 y_M = \frac{B}{2} = \frac{3.1\,\mathrm{m}}{2} = 1.55\,\mathrm{m}
 $$
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-y_K = 0.13 \cdot B = 0.13 \cdot 1.2\,\mathrm{m} = 0.16\,\mathrm{m}
+y_K = 0.13 \cdot B = 0.13 \cdot 2\,\mathrm{m} = 0.26\,\mathrm{m}
 $$
 
 ## Im Code

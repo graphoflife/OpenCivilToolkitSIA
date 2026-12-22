@@ -482,9 +482,9 @@ const ERDDRUCK = bauteil('erddruck', {
 });
 
 /**
- * Eine Winkelstützmauer mit den Vorgaben des Kerns und einer Schicht im
- * ersten Boden des Projekts. Die Liste nennt Höhe. Den Grundbruch
- * und die Setzung zeigen deren Apps, gebunden.
+ * Eine Stützmauer mit den Vorgaben des Kerns -- eine Winkelstützmauer -- und
+ * einer Schicht im ersten Boden des Projekts. Die Liste nennt ihre Höhe. Den
+ * Grundbruch und die Setzung zeigen deren Apps, gebunden.
  */
 const STUETZMAUER = bauteil('stuetzmauer', {
   kurztext: (e) => `H = ${e.H} m`,

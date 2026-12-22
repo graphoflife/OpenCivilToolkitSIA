@@ -1,6 +1,6 @@
 # Beispiel
 
-362 calculs effectués, 504 valeurs déterminées.
+432 calculs effectués, 573 valeurs déterminées.
 
 ## Développement
 
@@ -94,6 +94,12 @@ $$
 
 $$
 \rho_{sb} = 2500\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+**Masse volumique du béton, non armé**
+
+$$
+\rho_c = 2400\,\mathrm{kg}/\mathrm{m}^{3}
 $$
 
 ### Acier d’armature : B500B
@@ -5082,7 +5088,7 @@ $$
 \gamma_{G,inf,1} = 0.9
 $$
 
-**Coefficient de charge des charges variables sur la semelle et en tête** *(SIA 260:2013, tableau 1)*
+**Coefficient de charge des charges variables autres que la pression des terres** *(SIA 260:2013, tableau 1)*
 
 $$
 \gamma_Q = 1.5
@@ -5317,7 +5323,7 @@ $$
 
 ### Pression des terres pour le béton et le service
 
-En service, le mur se déplace moins, et on compacte derrière lui : en règle générale, au moins la pression des terres active majorée y est valable (SIA 267:2013, 12.4.3.2, 12.4.3.3). La paroi et la semelle se calculent aussi avec elle.
+En service, le mur se déplace moins, et on compacte derrière lui : en règle générale, au moins la pression des terres active majorée y est valable (SIA 267:2013, 12.4.3.2, 12.4.3.3). Le béton se calcule aussi avec elle.
 
 #### Paroi et sol
 
@@ -5444,7 +5450,7 @@ $$
 
 #### Poids défavorable, γ\_G,sup
 
-Pour la rupture du sol de fondation et le glissement : le poids défavorable, avec la surcharge variable sur la semelle.
+Pour la rupture du sol de fondation et le glissement : le poids défavorable, avec les charges verticales variables.
 
 **Actions, caractéristiques, et leurs coefficients**
 
@@ -5490,7 +5496,7 @@ $$
 
 #### Poids favorable, γ\_G,inf
 
-Pour la rupture du sol de fondation et le glissement : le poids favorable, sans la surcharge variable sur la semelle.
+Pour la rupture du sol de fondation et le glissement : le poids favorable, sans les charges verticales variables.
 
 **Actions, caractéristiques, et leurs coefficients**
 
@@ -6949,7 +6955,7 @@ Déterminant : semelle en bas (le degré de conformité le plus faible).
 
 ### Du mur de soutènement « Mur en L »
 
-Cette entrée appartient au mur de soutènement « Mur en L » : chaque calcul la recrée à partir du mur, et on ne peut la modifier que là. Deux combinaisons du mur : son poids une fois avec γ\_G,sup = 1.35 et avec la surcharge variable sur la semelle, une fois avec γ\_G,inf = 1.00 et sans elle (SIA 267:2013, 12.5.2.4, (82)) ; la plus défavorable est déterminante. La pression des terres porte γ\_G,Q dans les deux. La profondeur t compte depuis le terrain à l’avant. La grandeur des forces figure dans le développement du mur. Pour la surcharge latérale, la rupture du sol de fondation est calculée avec le sol sous la base de la fondation, « Moraine », même là où « Gravier sableux » se trouve au-dessus (par défaut, non vérifié dans la norme).
+Cette entrée appartient au mur de soutènement « Mur en L » : chaque calcul la recrée à partir du mur, et on ne peut la modifier que là. Deux combinaisons du mur : son poids une fois avec γ\_G,sup = 1.35 et avec les charges verticales variables, une fois avec γ\_G,inf = 1.00 et sans elles (SIA 267:2013, 12.5.2.4, (82)) ; la plus défavorable est déterminante. La pression des terres porte γ\_G,Q dans les deux. La profondeur t compte depuis le terrain à l’avant. La grandeur des forces figure dans le développement du mur. Pour la surcharge latérale, la rupture du sol de fondation est calculée avec le sol sous la base de la fondation, « Moraine », même là où « Gravier sableux » se trouve au-dessus (par défaut, non vérifié dans la norme).
 
 > **Remarque:** Le mur vérifie lui-même le basculement, selon le type 1 avec γ\_G,inf = 0.90 (SIA 260:2013, 4.4.3.2, tableau 1) ; le tableau le montre aussi.
 
@@ -7445,7 +7451,7 @@ Déterminant : Poids favorable, γ\_G,inf (le degré de conformité le plus fa
 
 ### Du mur de soutènement « Mur en L »
 
-Cette entrée appartient au mur de soutènement « Mur en L » : chaque calcul la recrée à partir du mur, et on ne peut la modifier que là. Du mur en service : la pression moyenne dans la base de la fondation, σ = 79.7 kN/m². Jusqu’à la contrainte effective que le sol y portait avant l’excavation, comptée depuis le terrain à l’avant, σ'\_v = 21.6 kN/m², elle le comprime de nouveau, q\_W = 21.6 kN/m² ; le reste le comprime pour la première fois, q\_E = 58.1 kN/m². Le remblai à côté de la semelle appuie aussi sur le terrain de fondation ; l’app ne calcule pas son tassement.
+Cette entrée appartient au mur de soutènement « Mur en L » : chaque calcul la recrée à partir du mur, et on ne peut la modifier que là. Du mur en service : la pression moyenne dans la base de la fondation, σ = 79.7 kN/m². Jusqu’à la contrainte effective que le sol y portait avant l’excavation, comptée depuis le terrain à l’avant, σ'\_v = 21.6 kN/m², elle le comprime de nouveau, q\_W = 21.6 kN/m² ; le reste le comprime pour la première fois, q\_E = 58.1 kN/m². Le remblai appuie aussi sur le terrain de fondation ; l’app ne calcule pas son tassement.
 
 > **Remarque:** La semelle n’est pas rigide, K \< 0.1 (Kap. 11.3) : le tassement se calcule comme souple, sous le milieu.
 
@@ -7581,6 +7587,1645 @@ $$
 
 $$
 \alpha_{eff,s} = \frac{s_{zul}}{s} = \frac{20\,\mathrm{mm}}{2.3\,\mathrm{mm}} = 8.56 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Mur de soutènement : Mur-poids
+
+**Hauteur du mur de la base de la fondation jusqu’en haut**
+
+$$
+H = 3\,\mathrm{m}
+$$
+
+**Largeur du mur en haut**
+
+$$
+d_o = 0.5\,\mathrm{m}
+$$
+
+**Saillie de la face avant vers le bas**
+
+$$
+a_V = 1.1\,\mathrm{m}
+$$
+
+**Saillie de la face arrière vers le bas**
+
+$$
+a_H = 0.4\,\mathrm{m}
+$$
+
+**Inclinaison du terrain derrière le mur** *(chap. 9.3.13)*
+
+$$
+\beta = 0{}^{\circ}
+$$
+
+**Surcharge permanente sur le terrain** *(chap. 9.3.10)*
+
+$$
+q_G = 0\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Surcharge variable sur le terrain** *(chap. 9.3.10)*
+
+$$
+q_Q = 10\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Profondeur de la base de la fondation sous le terrain à l’avant**
+
+$$
+t = 1\,\mathrm{m}
+$$
+
+**Effort normal permanent en tête du mur**
+
+$$
+N_G = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Force horizontale permanente en tête du mur**
+
+$$
+H_G = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment permanent en tête du mur**
+
+$$
+M_G = 0\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Effort normal variable en tête du mur**
+
+$$
+N_Q = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Force horizontale variable en tête du mur**
+
+$$
+H_Q = 0\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment variable en tête du mur**
+
+$$
+M_Q = 0\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Part de la pression des terres au repos dans la pression des terres active majorée**
+
+$$
+\mu = 0.5
+$$
+
+**Coefficient de charge du poids, défavorable** *(SIA 260:2013, tableau 1)*
+
+$$
+\gamma_{G,sup} = 1.35
+$$
+
+**Coefficient de charge du poids, favorable, pour la rupture du sol de fondation et le glissement** *(SIA 267:2013, 12.5.2.4, (82))*
+
+$$
+\gamma_{G,inf} = 1
+$$
+
+**Coefficient de charge du poids, favorable, pour le basculement** *(SIA 260:2013, 4.4.3.2, tableau 1)*
+
+$$
+\gamma_{G,inf,1} = 0.9
+$$
+
+**Coefficient de charge des charges variables autres que la pression des terres** *(SIA 260:2013, tableau 1)*
+
+$$
+\gamma_Q = 1.5
+$$
+
+**Coefficient de charge de la pression des terres due au sol et à la surcharge** *(SIA 260:2013, tableau 1)*
+
+$$
+\gamma_{G,Q} = 1.35
+$$
+
+**Part des charges variables en service**
+
+$$
+\psi = 1
+$$
+
+**Épaisseur de Couche 1**
+
+$$
+d_{1} = 2.4\,\mathrm{m}
+$$
+
+**Charge volumique de Couche 1 au-dessus de l’eau souterraine, « Gravier sableux »**
+
+$$
+\gamma_{1} = 21\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Charge volumique de Couche 1 sous l’eau souterraine, « Gravier sableux »**
+
+$$
+\gamma_{g,1} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle de frottement interne de Couche 1, caractéristique, « Gravier sableux »**
+
+$$
+\varphi'_{k,1} = 32{}^{\circ}
+$$
+
+**Cohésion de Couche 1, caractéristique, « Gravier sableux »**
+
+$$
+c'_{k,1} = 0\,\mathrm{kPa}
+$$
+
+**Épaisseur de Couche 2**
+
+$$
+d_{2} = 6\,\mathrm{m}
+$$
+
+**Charge volumique de Couche 2 au-dessus de l’eau souterraine, « Moraine »**
+
+$$
+\gamma_{2} = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Charge volumique de Couche 2 sous l’eau souterraine, « Moraine »**
+
+$$
+\gamma_{g,2} = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Angle de frottement interne de Couche 2, caractéristique, « Moraine »**
+
+$$
+\varphi'_{k,2} = 36{}^{\circ}
+$$
+
+**Cohésion de Couche 2, caractéristique, « Moraine »**
+
+$$
+c'_{k,2} = 5\,\mathrm{kPa}
+$$
+
+**Accélération de la pesanteur pour le poids propre (selon l’utilisateur)**
+
+$$
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+$$
+
+#### Forme
+
+> **Hypothèse:** Le mur en coupe, par mètre de longueur. x compte depuis l’arête avant de la base de la fondation vers l’arrière, la profondeur depuis le haut du mur vers le bas ; les couches sont horizontales, devant comme derrière.
+
+**Largeur de la base de la fondation**
+
+$$
+B = a_V + d_o + a_H = 1.1\,\mathrm{m} + 0.5\,\mathrm{m} + 0.4\,\mathrm{m} = 2\,\mathrm{m}
+$$
+
+#### Poids
+
+**Poids par volume du béton non armé**
+
+$$
+\gamma_c = \rho_c \cdot g = 2400\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} = 24\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Poids du mur**
+
+$$
+G_M = \gamma_c \cdot \frac{d_o + B}{2} \cdot H = 24\,\mathrm{kN}/\mathrm{m}^{3} \cdot \frac{0.5\,\mathrm{m} + 2\,\mathrm{m}}{2} \cdot 3\,\mathrm{m} = 90\,\mathrm{kN}/\mathrm{m}
+$$
+
+Le sol sur une face avant inclinée compte comme poids, au-dessus de l’eau souterraine avec γ, au-dessous avec γ\_g. Un poids à la distance x de l’arête avant tourne avec G · (B/2 − x) autour du milieu de la base de la fondation.
+
+**Les poids et leur position**
+
+| Corps | $G$ | $G\ [\mathrm{kN/m}]$ | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: |
+| Mur | $G_M$ | $90.0$ | $1.140$ |
+| Sol sur la face avant | $G_V$ | $3.9$ | $0.121$ |
+
+### Pression des terres pour la stabilité
+
+> **Hypothèse:** La pression des terres agit directement sur la face arrière du mur, inclinée là où la face l’est, avec le frottement d’un mur rugueux (SIA 267:2013, 12.4.2.2).
+
+> **Hypothèse:** La paroi en coupe, par mètre de longueur. La profondeur z se mesure verticalement vers le bas depuis la tête de la paroi ; les couches se superposent horizontalement depuis la tête, le terrain commence à la tête et est incliné de β. La surcharge est illimitée et uniforme sur le terrain, par mètre carré en vue en plan ; sous le niveau de la nappe phréatique, l’eau est hydrostatique.
+
+> **Hypothèse:** α est positif là où la tête de la paroi surplombe le sol, β là où le terrain monte en s’éloignant de la paroi, δ là où le sol descend le long de la paroi (chap. 9.3.13, figure 9.3.12 et 9.3.13). e\_h pousse contre la paroi, e\_v est positif là où le sol entraîne la paroi vers le bas.
+
+> **Hypothèse:** La pression des terres est une action du terrain de fondation : calculée avec les valeurs caractéristiques du sol (SIA 261:2020, 4.3.2.1, éq. (2)), dimensionnée avec le coefficient de charge de la SIA 260 (SIA 267:2013, 5.3.3.1). Les facteurs partiels γ\_φ et γ\_c (SIA 267:2013, tableau 1) n’interviennent donc pas.
+
+#### Paroi et sol
+
+**Paroi**
+
+| $H\ [\mathrm{m}]$ | $\alpha\ [^\circ]$ | $\beta\ [^\circ]$ | $q_G\ [\mathrm{kN/m^2}]$ | $q_Q\ [\mathrm{kN/m^2}]$ | $t_w\ [\mathrm{m}]$ | $\gamma_w\ [\mathrm{kN/m^3}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $3.00$ | $-7.6$ | $0.0$ | $0.0$ | $10.0$ | aucune eau souterraine | – |
+
+On calcule la pression des terres active. La paroi est rugueuse : δ = 2/3 · φ'\_k pour la pression des terres active, δ = β pour la pression des terres au repos, δ = −φ'\_k / 2 pour la butée (SIA 267:2013, 12.4.2.2, éq. (74) à (76)).
+
+**Couches**
+
+| Couche | Comportement | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $\gamma\ [\mathrm{kN/m^3}]$ | $\gamma_g\ [\mathrm{kN/m^3}]$ | $\varphi'_k\ [^\circ]$ | $c'_k\ [\mathrm{kN/m^2}]$ | $s_{u,k}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gravier sableux | drainé | $0.00$ | $2.40$ | $21.0$ | $22.0$ | $32.0$ | $0.0$ | – |
+| Moraine | drainé | $2.40$ | $3.00$ | $22.0$ | $23.0$ | $36.0$ | $5.0$ | – |
+
+#### Coefficients
+
+**Pression des terres active selon Coulomb** *(chap. 9.3.13)*
+
+$$
+K_a = \frac{\cos^2(\varphi' + \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 + \sqrt{\dfrac{\sin(\varphi' + \delta) \cdot \sin(\varphi' - \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+$$
+
+**Horizontal et vertical** *(chap. 9.3.13)*
+
+$$
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+$$
+
+**Pression des terres active**
+
+| Couche | $\varphi\ [^\circ]$ | $\delta\ [^\circ]$ | $K$ | $K_h$ | $K_v$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Gravier sableux | $32.0$ | $21.3$ | $0.334$ | $0.292$ | $0.161$ |
+| Moraine | $36.0$ | $24.0$ | $0.293$ | $0.250$ | $0.153$ |
+
+#### Répartition sur la profondeur
+
+**Contraintes dans le sol** *(chap. 9.3.12, 9.3.16)*
+
+$$
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+$$
+
+**Pression des terres active** *(SIA 261:2020, 4.3.2.3, éq. (3), (4))*
+
+$$
+e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot \sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)
+$$
+
+Là où la pression des terres active avec cohésion serait inférieure à 5 kN/m², 5 kN/m² s’applique (SIA 261:2020, 4.3.2.2). Jusqu’où est fixé par défaut, non vérifié dans la norme : jusqu’à ce que la valeur calculée atteigne 5 kN/m² – ainsi la répartition ne saute pas.
+
+La contribution de la surcharge variable est la pression des terres avec elle moins celle sans elle ; là où elle déplace la zone de traction, elle peut être localement négative.
+
+**Répartition, caractéristique**
+
+| $z\ [\mathrm{m}]$ | Couche | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Gravier sableux | $0.00$ | $0.00$ | $2.92$ | $1.61$ | $0.00$ |
+| $2.40$ | Gravier sableux | $50.40$ | $0.00$ | $17.64$ | $9.75$ | $0.00$ |
+| $2.40$ | Moraine | $50.40$ | $0.00$ | $10.08$ | $6.20$ | $0.00$ |
+| $3.00$ | Moraine | $63.60$ | $0.00$ | $13.37$ | $8.22$ | $0.00$ |
+
+#### Résultantes
+
+**Force et point d’application par mètre de paroi**
+
+$$
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+$$
+
+**Valeurs caractéristiques**
+
+| Cause | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Sol avec surcharge permanente | $23.2$ | $13.2$ | $1.87$ | $1.89$ |
+| Surcharge variable | $8.5$ | $4.8$ | $1.46$ | $1.49$ |
+| Eau | $0.0$ | $0.0$ | – | – |
+| Total | $31.7$ | $18.0$ | $1.76$ | $1.78$ |
+
+### Pression des terres pour le béton et le service
+
+En service, le mur se déplace moins, et on compacte derrière lui : en règle générale, au moins la pression des terres active majorée y est valable (SIA 267:2013, 12.4.3.2, 12.4.3.3). Le béton se calcule aussi avec elle.
+
+#### Paroi et sol
+
+**Paroi**
+
+| $H\ [\mathrm{m}]$ | $\alpha\ [^\circ]$ | $\beta\ [^\circ]$ | $q_G\ [\mathrm{kN/m^2}]$ | $q_Q\ [\mathrm{kN/m^2}]$ | $t_w\ [\mathrm{m}]$ | $\gamma_w\ [\mathrm{kN/m^3}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $3.00$ | $-7.6$ | $0.0$ | $0.0$ | $10.0$ | aucune eau souterraine | – |
+
+On calcule la pression des terres active majorée, avec μ = 0.5 entre la pression des terres active et la pression des terres au repos. La paroi est rugueuse : δ = 2/3 · φ'\_k pour la pression des terres active, δ = β pour la pression des terres au repos, δ = −φ'\_k / 2 pour la butée (SIA 267:2013, 12.4.2.2, éq. (74) à (76)).
+
+**Couches**
+
+| Couche | Comportement | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $\gamma\ [\mathrm{kN/m^3}]$ | $\gamma_g\ [\mathrm{kN/m^3}]$ | $\varphi'_k\ [^\circ]$ | $c'_k\ [\mathrm{kN/m^2}]$ | $s_{u,k}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gravier sableux | drainé | $0.00$ | $2.40$ | $21.0$ | $22.0$ | $32.0$ | $0.0$ | – |
+| Moraine | drainé | $2.40$ | $3.00$ | $22.0$ | $23.0$ | $36.0$ | $5.0$ | – |
+
+#### Coefficients
+
+**Pression des terres active selon Coulomb** *(chap. 9.3.13)*
+
+$$
+K_a = \frac{\cos^2(\varphi' + \alpha)}{\cos^2\alpha \cdot \cos(\delta - \alpha) \cdot \left[1 + \sqrt{\dfrac{\sin(\varphi' + \delta) \cdot \sin(\varphi' - \beta)}{\cos(\delta - \alpha) \cdot \cos(\alpha + \beta)}}\right]^2}
+$$
+
+**Coefficient de pression des terres au repos pour un sol normalement consolidé** *(SIA 261:2020, 4.3.2.4, éq. (5))*
+
+$$
+K_0 = \frac{(1 - \sin\varphi'_k) \cdot (1 + \sin\beta)}{\cos\beta}
+$$
+
+**Horizontal et vertical** *(chap. 9.3.13)*
+
+$$
+K_h = K \cdot \cos(\delta - \alpha), \quad K_v = K \cdot \sin(\delta - \alpha)
+$$
+
+**Pression des terres active**
+
+| Couche | $\varphi\ [^\circ]$ | $\delta\ [^\circ]$ | $K$ | $K_h$ | $K_v$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Gravier sableux | $32.0$ | $21.3$ | $0.334$ | $0.292$ | $0.161$ |
+| Moraine | $36.0$ | $24.0$ | $0.293$ | $0.250$ | $0.153$ |
+
+**Pression des terres au repos**
+
+| Couche | $\varphi\ [^\circ]$ | $\delta\ [^\circ]$ | $K$ | $K_h$ | $K_v$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Gravier sableux | $32.0$ | $0.0$ | $0.470$ | $0.466$ | $0.062$ |
+| Moraine | $36.0$ | $0.0$ | $0.412$ | $0.409$ | $0.054$ |
+
+#### Répartition sur la profondeur
+
+**Contraintes dans le sol** *(chap. 9.3.12, 9.3.16)*
+
+$$
+\sigma_v = \sum \gamma_i \cdot \Delta z_i, \quad u = \gamma_w \cdot (z - t_w), \quad \sigma'_v = \sigma_v - u
+$$
+
+**Pression des terres active** *(SIA 261:2020, 4.3.2.3, éq. (3), (4))*
+
+$$
+e_{ah} = K_{ah} \cdot (\sigma'_v + f_q \cdot q) - 2 \cdot c'_k \cdot \sqrt{K_{ah}}, \quad e_{av} = e_{ah} \cdot \tan(\delta - \alpha)
+$$
+
+**Pression des terres au repos** *(SIA 261:2020, 4.3.2.4, éq. (5))*
+
+$$
+e_{0h} = K_{0h} \cdot (\sigma'_v + q), \quad e_{0v} = e_{0h} \cdot \tan(\delta - \alpha)
+$$
+
+**Active majorée, par composante** *(par défaut, non vérifié dans la norme)*
+
+$$
+e = e_a + \mu \cdot (e_0 - e_a)
+$$
+
+> **Hypothèse:** La part μ est fixée par défaut, non vérifiée dans la norme ; par défaut, μ = 0.5, la moyenne de la pression des terres active et de la pression des terres au repos.
+
+La pression des terres au repos se calcule sans cohésion.
+
+Sur la paroi inclinée, K\_0 vaut comme sur une paroi verticale, à δ de la normale à la paroi – par défaut, non vérifié dans la norme.
+
+Là où la pression des terres active avec cohésion serait inférieure à 5 kN/m², 5 kN/m² s’applique (SIA 261:2020, 4.3.2.2). Jusqu’où est fixé par défaut, non vérifié dans la norme : jusqu’à ce que la valeur calculée atteigne 5 kN/m² – ainsi la répartition ne saute pas.
+
+La contribution de la surcharge variable est la pression des terres avec elle moins celle sans elle ; là où elle déplace la zone de traction, elle peut être localement négative.
+
+**Répartition, caractéristique**
+
+| $z\ [\mathrm{m}]$ | Couche | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Gravier sableux | $0.00$ | $0.00$ | $3.79$ | $1.12$ | $0.00$ |
+| $2.40$ | Gravier sableux | $50.40$ | $0.00$ | $22.89$ | $6.75$ | $0.00$ |
+| $2.40$ | Moraine | $50.40$ | $0.00$ | $17.38$ | $4.74$ | $0.00$ |
+| $3.00$ | Moraine | $63.60$ | $0.00$ | $21.72$ | $6.12$ | $0.00$ |
+
+#### Résultantes
+
+**Force et point d’application par mètre de paroi**
+
+$$
+E_h = \int_0^H e_h \,\mathrm{d}z, \quad z_h = \frac{1}{E_h} \int_0^H e_h \cdot z \,\mathrm{d}z
+$$
+
+**Valeurs caractéristiques**
+
+| Cause | $E_h\ [\mathrm{kN/m}]$ | $E_v\ [\mathrm{kN/m}]$ | $z_h\ [\mathrm{m}]$ | $z_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Sol avec surcharge permanente | $32.7$ | $9.4$ | $1.93$ | $1.91$ |
+| Surcharge variable | $11.1$ | $3.3$ | $1.47$ | $1.48$ |
+| Eau | $0.0$ | $0.0$ | – | – |
+| Total | $43.7$ | $12.7$ | $1.81$ | $1.80$ |
+
+> **Hypothèse:** Sans eau souterraine : un drainage maintient l’eau derrière le mur sous la base de la fondation. La rupture du sol de fondation se calcule avec un niveau d’eau à sa hauteur.
+
+### Forces à la base
+
+N appuie vers le bas, T pousse vers l’avant, M tourne autour du milieu de la base de la fondation et est positif là où il augmente la pression à l’arête avant. Toutes les forces par mètre de mur.
+
+**Somme à la base**
+
+$$
+N = \sum \gamma \cdot N_k, \quad T = \sum \gamma \cdot T_k, \quad M = \sum \gamma \cdot M_k
+$$
+
+#### Poids défavorable, γ\_G,sup
+
+Pour la rupture du sol de fondation et le glissement : le poids défavorable, avec les charges verticales variables.
+
+**Actions, caractéristiques, et leurs coefficients**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Mur | $90.0$ | $0.0$ | $-12.6$ | $1.35$ |
+| Sol sur la face avant | $3.9$ | $0.0$ | $3.4$ | $1.35$ |
+| Pression des terres due au sol et à la surcharge permanente | $13.2$ | $23.2$ | $15.1$ | $1.35$ |
+| Pression des terres due à la surcharge variable | $4.8$ | $8.5$ | $9.2$ | $1.35$ |
+
+**Effort normal à la base de la fondation**
+
+$$
+N_S = 151\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Cisaillement à la base**
+
+$$
+T_S = 42.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment autour du milieu de la base de la fondation, positif vers l’avant**
+
+$$
+M_S = 20.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Pression maximale** *(SIA 267:2013, 8.4.4.5; chap. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{151\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} + \frac{6 \cdot \left|20.5\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 106.2\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pression minimale** *(SIA 267:2013, 8.4.4.5; chap. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{151\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} - \frac{6 \cdot \left|20.5\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 44.8\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Poids favorable, γ\_G,inf
+
+Pour la rupture du sol de fondation et le glissement : le poids favorable, sans les charges verticales variables.
+
+**Actions, caractéristiques, et leurs coefficients**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Mur | $90.0$ | $0.0$ | $-12.6$ | $1.00$ |
+| Sol sur la face avant | $3.9$ | $0.0$ | $3.4$ | $1.00$ |
+| Pression des terres due au sol et à la surcharge permanente | $13.2$ | $23.2$ | $15.1$ | $1.35$ |
+| Pression des terres due à la surcharge variable | $4.8$ | $8.5$ | $9.2$ | $1.35$ |
+
+**Effort normal à la base de la fondation**
+
+$$
+N_S = 118.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Cisaillement à la base**
+
+$$
+T_S = 42.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment autour du milieu de la base de la fondation, positif vers l’avant**
+
+$$
+M_S = 23.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Pression maximale** *(SIA 267:2013, 8.4.4.5; chap. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{118.2\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} + \frac{6 \cdot \left|23.7\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 94.6\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pression minimale** *(SIA 267:2013, 8.4.4.5; chap. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{118.2\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} - \frac{6 \cdot \left|23.7\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 23.6\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Basculement, type 1
+
+Pour le basculement, état limite de type 1 : le poids favorable ; une charge verticale variable ne compte que là où elle augmente l’excentricité.
+
+**Actions, caractéristiques, et leurs coefficients**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Mur | $90.0$ | $0.0$ | $-12.6$ | $0.90$ |
+| Sol sur la face avant | $3.9$ | $0.0$ | $3.4$ | $0.90$ |
+| Pression des terres due au sol et à la surcharge permanente | $13.2$ | $23.2$ | $15.1$ | $1.35$ |
+| Pression des terres due à la surcharge variable | $4.8$ | $8.5$ | $9.2$ | $1.35$ |
+
+**Effort normal à la base de la fondation**
+
+$$
+N_S = 108.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment autour du milieu de la base de la fondation, positif vers l’avant**
+
+$$
+M_S = 24.6\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Pression maximale** *(SIA 267:2013, 8.4.4.5; chap. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{108.8\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} + \frac{6 \cdot \left|24.6\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 91.3\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pression minimale** *(SIA 267:2013, 8.4.4.5; chap. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{108.8\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} - \frac{6 \cdot \left|24.6\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 17.5\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Service, pour le noyau central
+
+En service, pour le noyau central : tout avec un coefficient de 1, les charges variables multipliées par ψ ; une charge verticale variable ne compte que là où elle augmente l’excentricité.
+
+**Actions, caractéristiques, et leurs coefficients**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Mur | $90.0$ | $0.0$ | $-12.6$ | $1.00$ |
+| Sol sur la face avant | $3.9$ | $0.0$ | $3.4$ | $1.00$ |
+| Pression des terres due au sol et à la surcharge permanente | $9.4$ | $32.7$ | $26.9$ | $1.00$ |
+| Pression des terres due à la surcharge variable | $3.3$ | $11.1$ | $14.3$ | $1.00$ |
+
+**Effort normal à la base de la fondation**
+
+$$
+N_S = 106.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment autour du milieu de la base de la fondation, positif vers l’avant**
+
+$$
+M_S = 32\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Pression maximale** *(SIA 267:2013, 8.4.4.5; chap. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{106.6\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} + \frac{6 \cdot \left|32\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 101.3\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pression minimale** *(SIA 267:2013, 8.4.4.5; chap. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{106.6\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} - \frac{6 \cdot \left|32\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 5.3\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+#### Service, pour le tassement
+
+En service, pour le tassement : tout avec un coefficient de 1, les charges variables multipliées par ψ.
+
+**Actions, caractéristiques, et leurs coefficients**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Mur | $90.0$ | $0.0$ | $-12.6$ | $1.00$ |
+| Sol sur la face avant | $3.9$ | $0.0$ | $3.4$ | $1.00$ |
+| Pression des terres due au sol et à la surcharge permanente | $9.4$ | $32.7$ | $26.9$ | $1.00$ |
+| Pression des terres due à la surcharge variable | $3.3$ | $11.1$ | $14.3$ | $1.00$ |
+
+**Effort normal à la base de la fondation**
+
+$$
+N_S = 106.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment autour du milieu de la base de la fondation, positif vers l’avant**
+
+$$
+M_S = 32\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Pression maximale** *(SIA 267:2013, 8.4.4.5; chap. 11.4)*
+
+$$
+\sigma_{max} = \frac{N_S}{B} + \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{106.6\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} + \frac{6 \cdot \left|32\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 101.3\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pression minimale** *(SIA 267:2013, 8.4.4.5; chap. 11.4)*
+
+$$
+\sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{106.6\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m}} - \frac{6 \cdot \left|32\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2\,\mathrm{m}\right)^{2}} = 5.3\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+### Forces dans le mur
+
+> **Hypothèse:** Le béton non armé convient à des éléments massifs surtout comprimés, sans séisme important et sans déformation imposée (SIA 262:2025, 5.5.1.1). La résistance à la traction n’est pas prise en compte.
+
+> **Hypothèse:** Le mur est vérifié dans 10 joints horizontaux équidistants. Au-dessus de chacun agit ce qui agit à la base sur tout le mur, avec la pression des terres pour le béton et le service ; l’eau pousse aussi dans le joint. On calcule avec γ\_G,sup = 1.35 et γ\_G,inf = 1.00, chaque fois avec et sans l’effort normal variable en tête avec γ\_Q = 1.50 – selon consigne, non vérifié dans la source.
+
+**Les joints, z depuis le haut : épaisseur, forces dans le cas de la plus grande excentricité et excentricité en service**
+
+| $z\ [\mathrm{m}]$ | $d\ [\mathrm{m}]$ | $N_{Ed}\ [\mathrm{kN/m}]$ | $V_{Ed}\ [\mathrm{kN/m}]$ | $e_{Ed}\ [\mathrm{m}]$ | $e_{ser}\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.30$ | $0.65$ | $4.7$ | $2.0$ | $0.006$ | $0.000$ |
+| $0.60$ | $0.80$ | $10.8$ | $5.0$ | $0.043$ | $0.026$ |
+| $0.90$ | $0.95$ | $18.3$ | $9.0$ | $0.083$ | $0.053$ |
+| $1.20$ | $1.10$ | $27.1$ | $13.9$ | $0.125$ | $0.082$ |
+| $1.50$ | $1.25$ | $37.3$ | $19.8$ | $0.168$ | $0.112$ |
+| $1.80$ | $1.40$ | $48.9$ | $26.6$ | $0.212$ | $0.143$ |
+| $2.10$ | $1.55$ | $61.9$ | $34.4$ | $0.257$ | $0.176$ |
+| $2.40$ | $1.70$ | $76.7$ | $43.2$ | $0.306$ | $0.213$ |
+| $2.70$ | $1.85$ | $92.9$ | $50.7$ | $0.365$ | $0.258$ |
+| $3.00$ | $2.00$ | $111.1$ | $59.1$ | $0.418$ | $0.300$ |
+
+#### Non calculé
+
+> **Remarque:** Sans armature, rien ne répartit les fissures dues au retrait et à la température : des joints de dilatation en travers du mur aident (SIA 262:2025, 5.4.1).
+
+> **Remarque:** N’est pas calculée la pression due au compactage derrière le mur (SIA 267:2013, 12.4.3.6).
+
+> **Remarque:** Cette app ne contrôle pas si toute la pente glisse avec le mur : c’est l’app « Talus » qui le calcule.
+
+### Basculement
+
+À la base, d’après le calcul du mur – Basculement, type 1.
+
+**Effort normal à la base de la fondation**
+
+$$
+N_S = 108.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment autour du milieu de la base de la fondation, positif vers l’avant**
+
+$$
+M_S = 24.6\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Excentricité**
+
+$$
+e = \frac{M_S}{N_S} = \frac{24.6\,\mathrm{kNm}/\mathrm{m}}{108.8\,\mathrm{kN}/\mathrm{m}} = 0.226\,\mathrm{m}
+$$
+
+**Largeur de la base de la fondation**
+
+$$
+B = a_V + d_o + a_H = 1.1\,\mathrm{m} + 0.5\,\mathrm{m} + 0.4\,\mathrm{m} = 2\,\mathrm{m}
+$$
+
+**Excentricité limite : le double du rayon du noyau central** *(SIA 267:2013, 8.5.3.6, (38))*
+
+$$
+e_{gr} = \frac{B}{3} = \frac{2\,\mathrm{m}}{3} = 0.667\,\mathrm{m}
+$$
+
+**Le joint de la base s’ouvre au plus jusqu’à l’axe**
+
+$$
+\left|e\right| = 0.226\,\mathrm{m} \quad \le \quad e_{gr} = 0.667\,\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,KF} = \frac{e_{gr}}{\left|e\right|} = \frac{0.667\,\mathrm{m}}{0.226\,\mathrm{m}} = 2.95 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Résultante dans le noyau central
+
+À la base, d’après le calcul du mur – Service, pour le noyau central.
+
+**Effort normal à la base de la fondation**
+
+$$
+N_S = 106.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment autour du milieu de la base de la fondation, positif vers l’avant**
+
+$$
+M_S = 32\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Excentricité**
+
+$$
+e = \frac{M_S}{N_S} = \frac{32\,\mathrm{kNm}/\mathrm{m}}{106.6\,\mathrm{kN}/\mathrm{m}} = 0.3\,\mathrm{m}
+$$
+
+**Largeur de la base de la fondation**
+
+$$
+B = a_V + d_o + a_H = 1.1\,\mathrm{m} + 0.5\,\mathrm{m} + 0.4\,\mathrm{m} = 2\,\mathrm{m}
+$$
+
+**Rayon du noyau central** *(chap. 11.4)*
+
+$$
+e_K = \frac{B}{6} = \frac{2\,\mathrm{m}}{6} = 0.333\,\mathrm{m}
+$$
+
+**La résultante se trouve dans le noyau central**
+
+$$
+\left|e\right| = 0.3\,\mathrm{m} \quad \le \quad e_K = 0.333\,\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,KW} = \frac{e_K}{\left|e\right|} = \frac{0.333\,\mathrm{m}}{0.3\,\mathrm{m}} = 1.11 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Compression excentrée dans le mur
+
+Vérifié dans 10 joints horizontaux équidistants, le plus bas à la base ; ici le déterminant.
+
+Déterminant : Poids favorable, γ\_G,inf, sans charge verticale variable.
+
+**Profondeur du joint sous le haut du mur**
+
+$$
+z = 3\,\mathrm{m}
+$$
+
+**Ce qui agit au-dessus du joint, caractéristique, et les coefficients**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Mur | $90.0$ | $0.0$ | $-12.6$ | $1.00$ |
+| Sol sur la face avant | $3.9$ | $0.0$ | $3.4$ | $1.00$ |
+| Pression des terres due au sol et à la surcharge permanente | $9.4$ | $32.7$ | $26.9$ | $1.35$ |
+| Pression des terres due à la surcharge variable | $3.3$ | $11.1$ | $14.3$ | $1.35$ |
+
+**Épaisseur du mur au joint**
+
+$$
+d = d_o + \left(a_V + a_H\right) \cdot \frac{z}{H} = 0.5\,\mathrm{m} + \left(1.1\,\mathrm{m} + 0.4\,\mathrm{m}\right) \cdot \frac{3\,\mathrm{m}}{3\,\mathrm{m}} = 2\,\mathrm{m}
+$$
+
+**Effort normal dans le joint**
+
+$$
+N_{Ed} = 111.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment autour du milieu du joint, positif vers l’avant**
+
+$$
+M_{Ed} = 46.4\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Excentricité dans le joint**
+
+$$
+e = \frac{M_{Ed}}{N_{Ed}} = \frac{46.4\,\mathrm{kNm}/\mathrm{m}}{111.1\,\mathrm{kN}/\mathrm{m}} = 0.418\,\mathrm{m}
+$$
+
+**Résistance à la compression du béton non armé** *(SIA 262:2025, 5.5.1.2)*
+
+$$
+f_{cd,red} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+Le béton ne reprend pas de traction : la zone comprimée est centrée sur la résultante et mesure d − 2·\|e\| de large. Avec sa pleine résistance à la compression, on en tire la plus grande excentricité.
+
+**Plus grande excentricité que le béton peut reprendre** *(SIA 262:2025, 5.5.1.3)*
+
+$$
+e_{Rd} = \frac{d}{2} \cdot \left(1 - \frac{N_{Ed}}{d \cdot f_{cd,red}}\right) = \frac{2\,\mathrm{m}}{2} \cdot \left(1 - \frac{111.1\,\mathrm{kN}/\mathrm{m}}{2\,\mathrm{m} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 0.997\,\mathrm{m}
+$$
+
+**Excentricité au plus aussi grande que le béton peut la reprendre**
+
+$$
+\left|e\right| = 0.418\,\mathrm{m} \quad \le \quad e_{Rd} = 0.997\,\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,M-N} = \frac{e_{Rd}}{\left|e\right|} = \frac{0.997\,\mathrm{m}}{0.418\,\mathrm{m}} = 2.38 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Joint ouvert dans le mur
+
+Vérifié dans 10 joints horizontaux équidistants, le plus bas à la base ; ici le déterminant.
+
+**Profondeur du joint sous le haut du mur**
+
+$$
+z = 3\,\mathrm{m}
+$$
+
+**Ce qui agit au-dessus du joint, caractéristique, et les coefficients**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Mur | $90.0$ | $0.0$ | $-12.6$ | $1.00$ |
+| Sol sur la face avant | $3.9$ | $0.0$ | $3.4$ | $1.00$ |
+| Pression des terres due au sol et à la surcharge permanente | $9.4$ | $32.7$ | $26.9$ | $1.00$ |
+| Pression des terres due à la surcharge variable | $3.3$ | $11.1$ | $14.3$ | $1.00$ |
+
+**Épaisseur du mur au joint**
+
+$$
+d = d_o + \left(a_V + a_H\right) \cdot \frac{z}{H} = 0.5\,\mathrm{m} + \left(1.1\,\mathrm{m} + 0.4\,\mathrm{m}\right) \cdot \frac{3\,\mathrm{m}}{3\,\mathrm{m}} = 2\,\mathrm{m}
+$$
+
+**Effort normal dans le joint**
+
+$$
+N_{ser} = 106.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment autour du milieu du joint, positif vers l’avant**
+
+$$
+M_{ser} = 32\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Excentricité dans le joint**
+
+$$
+e = \frac{M_{ser}}{N_{ser}} = \frac{32\,\mathrm{kNm}/\mathrm{m}}{106.6\,\mathrm{kN}/\mathrm{m}} = 0.3\,\mathrm{m}
+$$
+
+> **Hypothèse:** En service, un joint dans le mur peut s’ouvrir au plus jusqu’au milieu – selon consigne, non vérifié dans la source : pour le béton non armé (SIA 262:2025, 5.5.1), aucune limite n’est donnée.
+
+**Limite d’excentricité en service**
+
+$$
+e_{max} = \frac{d}{3} = \frac{2\,\mathrm{m}}{3} = 0.667\,\mathrm{m}
+$$
+
+**Le joint s’ouvre au plus jusqu’au milieu**
+
+$$
+\left|e\right| = 0.3\,\mathrm{m} \quad \le \quad e_{max} = 0.667\,\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,KL} = \frac{e_{max}}{\left|e\right|} = \frac{0.667\,\mathrm{m}}{0.3\,\mathrm{m}} = 2.22 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Cisaillement dans le mur
+
+Vérifié dans 10 joints horizontaux équidistants, le plus bas à la base ; ici le déterminant.
+
+Déterminant : Poids favorable, γ\_G,inf, sans charge verticale variable.
+
+**Profondeur du joint sous le haut du mur**
+
+$$
+z = 3\,\mathrm{m}
+$$
+
+**Ce qui agit au-dessus du joint, caractéristique, et les coefficients**
+
+| Action | $N_k\ [\mathrm{kN/m}]$ | $T_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Mur | $90.0$ | $0.0$ | $-12.6$ | $1.00$ |
+| Sol sur la face avant | $3.9$ | $0.0$ | $3.4$ | $1.00$ |
+| Pression des terres due au sol et à la surcharge permanente | $9.4$ | $32.7$ | $26.9$ | $1.35$ |
+| Pression des terres due à la surcharge variable | $3.3$ | $11.1$ | $14.3$ | $1.35$ |
+
+**Épaisseur du mur au joint**
+
+$$
+d = d_o + \left(a_V + a_H\right) \cdot \frac{z}{H} = 0.5\,\mathrm{m} + \left(1.1\,\mathrm{m} + 0.4\,\mathrm{m}\right) \cdot \frac{3\,\mathrm{m}}{3\,\mathrm{m}} = 2\,\mathrm{m}
+$$
+
+**Cisaillement dans le joint**
+
+$$
+V_{Ed} = 59.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Effort normal dans le joint**
+
+$$
+N_{Ed} = 111.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Moment autour du milieu du joint, positif vers l’avant**
+
+$$
+M_{Ed} = 46.4\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Excentricité dans le joint**
+
+$$
+e = \frac{M_{Ed}}{N_{Ed}} = \frac{46.4\,\mathrm{kNm}/\mathrm{m}}{111.1\,\mathrm{kN}/\mathrm{m}} = 0.418\,\mathrm{m}
+$$
+
+**Largeur comprimée du joint** *(SIA 262:2025, 5.5.1.3)*
+
+$$
+d_c = d - 2 \cdot \left|e\right| = 2\,\mathrm{m} - 2 \cdot 0.418\,\mathrm{m} = 1.164\,\mathrm{m}
+$$
+
+**Compression dans le joint, ici positive**
+
+$$
+\sigma_d = \frac{N_{Ed}}{d_c} = \frac{111.1\,\mathrm{kN}/\mathrm{m}}{1.164\,\mathrm{m}} = 0.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Coefficient d’adhérence, joint de bétonnage lisse** *(SIA 262:2025, 4.3.4.3.2, (54), tableau 11)*
+
+$$
+k_{c\tau} = 0.27
+$$
+
+**Coefficient de frottement, joint de bétonnage lisse** *(SIA 262:2025, 4.3.4.3.2, (54), tableau 11)*
+
+$$
+k_{c\sigma} = 0.6
+$$
+
+**Résistance au cisaillement du joint** *(SIA 262:2025, 4.3.4.3.2, (54), tableau 11)*
+
+$$
+\begin{aligned}
+  \tau_{cd,red} &= \min\left(k_{c\tau} \cdot \tau_{cd} + k_{c\sigma} \cdot \sigma_d;\; 0.30 \cdot 0.5 \cdot f_{cd}\right) \\
+  &= \min\left(0.27 \cdot 1.1\,\mathrm{N}/\mathrm{mm}^{2} + 0.6 \cdot 0.1\,\mathrm{N}/\mathrm{mm}^{2};\; 0.30 \cdot 0.5 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right) \\
+  &= 0.35\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Résistance du joint au cisaillement**
+
+$$
+V_{Rd} = \tau_{cd,red} \cdot d_c = 0.35\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1.164\,\mathrm{m} = 410.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Cisaillement contre la résistance du joint**
+
+$$
+V_{Ed} = 59.1\,\mathrm{kN}/\mathrm{m} \quad \le \quad V_{Rd} = 410.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,V} = \frac{V_{Rd}}{V_{Ed}} = \frac{410.8\,\mathrm{kN}/\mathrm{m}}{59.1\,\mathrm{kN}/\mathrm{m}} = 6.96 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Rupture du sol de fondation : Mur-poids
+
+### Du mur de soutènement « Mur-poids »
+
+Cette entrée appartient au mur de soutènement « Mur-poids » : chaque calcul la recrée à partir du mur, et on ne peut la modifier que là. Deux combinaisons du mur : son poids une fois avec γ\_G,sup = 1.35 et avec les charges verticales variables, une fois avec γ\_G,inf = 1.00 et sans elles (SIA 267:2013, 12.5.2.4, (82)) ; la plus défavorable est déterminante. La pression des terres porte γ\_G,Q dans les deux. La profondeur t compte depuis le terrain à l’avant. La grandeur des forces figure dans le développement du mur. Pour la surcharge latérale, la rupture du sol de fondation est calculée avec le sol sous la base de la fondation, « Moraine », même là où « Gravier sableux » se trouve au-dessus (par défaut, non vérifié dans la norme).
+
+> **Remarque:** Le mur vérifie lui-même le basculement, selon le type 1 avec γ\_G,inf = 0.90 (SIA 260:2013, 4.4.3.2, tableau 1) ; le tableau le montre aussi.
+
+**Angle de frottement interne, caractéristique, « Moraine »**
+
+$$
+\varphi'_k = 36{}^{\circ}
+$$
+
+**Facteur partiel de l’angle de frottement interne** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma_{\varphi} = 1.2
+$$
+
+**Angle de frottement interne, valeur de dimensionnement** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 36{}^{\circ}}{1.2}\right) = 31.19{}^{\circ}
+$$
+
+**Cohésion, caractéristique, « Moraine »**
+
+$$
+c'_k = 5\,\mathrm{kPa}
+$$
+
+**Facteur partiel de la cohésion** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma_c = 1.5
+$$
+
+**Cohésion, valeur de dimensionnement** *(SIA 267:2013, 5.3.2.1, (5))*
+
+$$
+c_{eff} = \frac{c'_k}{\gamma_c} = \frac{5\,\mathrm{kPa}}{1.5} = 3.3\,\mathrm{kPa}
+$$
+
+**Charge volumique du sol, sans facteur partiel, « Moraine »** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma = 22\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Charge volumique du sol sous l’eau souterraine, saturé, « Moraine »** *(SIA 267:2013, 5.3.2.2, tableau 1)*
+
+$$
+\gamma_g = 23\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Charge volumique de l’eau souterraine, « Eau »**
+
+$$
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Charge volumique du sol déjaugé**
+
+$$
+\gamma' = \gamma_g - \gamma_w = 23\,\mathrm{kN}/\mathrm{m}^{3} - 10\,\mathrm{kN}/\mathrm{m}^{3} = 13\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+**Surcharge permanente à côté de la fondation** *(chap. 9.2.5)*
+
+$$
+q_{Ed} = 0\,\mathrm{kPa}
+$$
+
+**Largeur de la fondation**
+
+$$
+b = 2\,\mathrm{m}
+$$
+
+**Profondeur du niveau de la nappe phréatique le plus haut sous le terrain** *(SIA 267:2013, 4.2.2.3)*
+
+$$
+t_1 = 1\,\mathrm{m}
+$$
+
+**Profondeur de la base de la fondation sous le terrain**
+
+$$
+t = 1\,\mathrm{m}
+$$
+
+**Inclinaison de la base de la fondation**
+
+$$
+\alpha = 0{}^{\circ}
+$$
+
+**Inclinaison du terrain**
+
+$$
+\beta = 0{}^{\circ}
+$$
+
+**Coefficient de résistance pour la rupture du sol de fondation et le glissement** *(SIA 267:2013, 8.5.2.1, (29), (30))*
+
+$$
+\gamma_R = 1.2
+$$
+
+### Rupture du sol de fondation
+
+**Formule de capacité portante étendue** *(chap. 9.2.10)*
+
+$$
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b' \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b'}{\gamma_R}
+$$
+
+> **Remarque:** Cisaillement généralisé. Sous les semelles isolées et filantes, les dalles souples et les ouvrages sans rigidité suffisante, le livre conseille d’admettre un cisaillement local ou de calculer avec une largeur d’environ b/2 : le sol peut y rompre des deux côtés à la fois (chap. 9.2.7).
+
+> **Hypothèse:** Si la charge est excentrée, le b entier continue de valoir dans le facteur de profondeur et pour la masse glissante : le livre ne dit pas lequel. Avec b, le facteur de profondeur est plus petit et la masse glissante plus grande, de sorte que l’eau souterraine y pénètre plus tôt – les deux du côté de la sécurité (par défaut, non vérifié dans la norme).
+
+#### Facteurs de capacité portante
+
+**Facteur de capacité portante de la surcharge latérale** *(chap. 9.2.6)*
+
+$$
+N_q = e^{\pi \tan \varphi_{eff}} \cdot \tan^{2}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) = e^{\pi \tan 31.19{}^{\circ}} \cdot \tan^{2}\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right) = 21.1
+$$
+
+**Facteur de capacité portante de la cohésion** *(chap. 9.2.6)*
+
+$$
+N_c = \frac{N_q - 1}{\tan \varphi_{eff}} = \frac{21.1 - 1}{\tan 31.19{}^{\circ}} = 33.19
+$$
+
+**Facteur de capacité portante du poids de la masse glissante** *(chap. 9.2.6)*
+
+$$
+N_{\gamma} = 1.8 \cdot \left(N_q - 1\right) \cdot \tan \varphi_{eff} = 1.8 \cdot \left(21.1 - 1\right) \cdot \tan 31.19{}^{\circ} = 21.9
+$$
+
+#### Masse glissante et eau souterraine
+
+**Étendue de la masse glissante** *(chap. 9.2.10)*
+
+$$
+\begin{aligned}
+  L_{Gl} &= b \cdot \tan\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \cdot e^{\frac{\pi}{2} \tan \varphi_{eff}} \\
+  &= 2\,\mathrm{m} \cdot \tan\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right) \cdot e^{\frac{\pi}{2} \tan 31.19{}^{\circ}} \\
+  &= 9.19\,\mathrm{m}
+\end{aligned}
+$$
+
+**Profondeur de la masse glissante** *(chap. 9.2.10)*
+
+$$
+\begin{aligned}
+  H_{Gl} &= b \cdot \frac{\cos \varphi_{eff}}{2 \cos\left(45^\circ + \frac{\varphi_{eff}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{\varphi_{eff}}{2}\right) \tan \varphi_{eff}} \\
+  &= 2\,\mathrm{m} \cdot \frac{\cos 31.19{}^{\circ}}{2 \cos\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right)} \cdot e^{\frac{\pi}{180^\circ}\left(45^\circ + \frac{31.19{}^{\circ}}{2}\right) \tan 31.19{}^{\circ}} \\
+  &= 3.31\,\mathrm{m}
+\end{aligned}
+$$
+
+> **Hypothèse:** Le sol est homogène jusqu’à H\_Gl sous la base de la fondation, comme le suppose le livre (chap. 9.2.10). En présence de couches, SIA 267:2013, 8.4.4.1, admet des valeurs moyennées avec prudence sur les couches que touche la rupture.
+
+**Poids des terres sus-jacentes au niveau de la base de la fondation, Cas 2 : eau souterraine au niveau de la base de la fondation** *(chap. 9.2.8)*
+
+$$
+\begin{aligned}
+  \sigma_{v,0} &= \gamma \cdot t_1 + \gamma' \cdot \left(t - t_1\right) + q_{Ed} \\
+  &= 22\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1\,\mathrm{m} + 13\,\mathrm{kN}/\mathrm{m}^{3} \cdot \left(1\,\mathrm{m} - 1\,\mathrm{m}\right) + 0\,\mathrm{kPa} \\
+  &= 22\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Charge volumique dans la masse glissante, sous l’eau** *(chap. 9.2.8)*
+
+$$
+\gamma_G = \gamma' = 13\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+#### Forme, profondeur, terrain et base
+
+Semelle filante : L tend vers l’infini et b/L vers zéro – les facteurs de forme valent 1.
+
+**Facteur de forme de la cohésion** *(chap. 9.2.12, tableau 9.2.13)*
+
+$$
+s_c = 1
+$$
+
+**Facteur de forme de la surcharge latérale** *(chap. 9.2.12, tableau 9.2.13)*
+
+$$
+s_q = 1
+$$
+
+**Facteur de forme du poids de la masse glissante** *(chap. 9.2.12, tableau 9.2.13)*
+
+$$
+s_{\gamma} = 1
+$$
+
+**Mesure angulaire de la profondeur d’encastrement, en degrés** *(chap. 9.2.13)*
+
+$$
+\vartheta_t = \arctan\frac{t}{b} = \arctan\frac{1\,\mathrm{m}}{2\,\mathrm{m}} = 26.6{}^{\circ}
+$$
+
+**Facteur de profondeur de la cohésion** *(chap. 9.2.13)*
+
+$$
+d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 26.6 = 1.19 \quad \left(\vartheta_t\ \text{en}\ {}^{\circ}\right)
+$$
+
+**Facteur de profondeur de la surcharge latérale** *(chap. 9.2.13)*
+
+$$
+\begin{aligned}
+  d_q &= 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \\
+  &= 1 + 0.035 \cdot \tan 31.19{}^{\circ} \cdot \left(1 - \sin 31.19{}^{\circ}\right)^{2} \cdot 26.6 \\
+  &= 1.13 \quad \left(\vartheta_t\ \text{en}\ {}^{\circ}\right)
+\end{aligned}
+$$
+
+**Facteur de profondeur du poids de la masse glissante** *(chap. 9.2.13)*
+
+$$
+d_{\gamma} = 1
+$$
+
+**Facteur d’inclinaison du terrain de la cohésion** *(chap. 9.2.15)*
+
+$$
+g_c = 1 - \frac{\beta}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+$$
+
+**Facteur d’inclinaison du terrain de la surcharge et de la masse glissante** *(chap. 9.2.15)*
+
+$$
+g_q = \left(1 - 0.5 \cdot \tan \beta\right)^{5} = \left(1 - 0.5 \cdot \tan 0{}^{\circ}\right)^{5} = 1
+$$
+
+Le même facteur s’applique au poids de la masse glissante : g\_γ = g\_q.
+
+**Facteur d’inclinaison de la base de la cohésion** *(chap. 9.2.16)*
+
+$$
+b_c = 1 - \frac{\alpha}{147^\circ} = 1 - \frac{0{}^{\circ}}{147^\circ} = 1
+$$
+
+**Facteur d’inclinaison de la base de la surcharge latérale** *(chap. 9.2.16)*
+
+$$
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 31.19{}^{\circ}} = 1 \quad \left(\alpha\ \text{en}\ {}^{\circ}\right)
+$$
+
+**Facteur d’inclinaison de la base du poids de la masse glissante** *(chap. 9.2.16)*
+
+$$
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 31.19{}^{\circ}} = 1 \quad \left(\alpha\ \text{en}\ {}^{\circ}\right)
+$$
+
+> **Hypothèse:** b\_γ avec tan φ comme dans le tableau 9.2.18 – le texte du chapitre indique tan α ; le tableau et la formule de b\_q utilisent tan φ.
+
+#### Rupture du sol de fondation – Poids défavorable, γ\_G,sup
+
+La charge est excentrée : le calcul se fait sur la surface efficace sur laquelle elle est centrée (SIA 267:2013, figure 4; chap. 9.2.11).
+
+**Moment autour de l’axe longitudinal ; il déplace la charge transversalement**
+
+$$
+M_b = 20.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Excentricité**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{20.5\,\mathrm{kNm}/\mathrm{m}}{151\,\mathrm{kN}/\mathrm{m}} = 0.135\,\mathrm{m}
+$$
+
+**Largeur efficace** *(SIA 267:2013, figure 4)*
+
+$$
+b' = b - 2 \cdot \left|e_b\right| = 2\,\mathrm{m} - 2 \cdot \left|0.135\,\mathrm{m}\right| = 1.73\,\mathrm{m}
+$$
+
+**Inclinaison de la charge** *(chap. 9.2.14)*
+
+$$
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{42.8\,\mathrm{kN}/\mathrm{m}}{151\,\mathrm{kN}/\mathrm{m}} = 15.8{}^{\circ}
+$$
+
+**Facteur d’inclinaison de charge de la surcharge latérale** *(chap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{0.5 \cdot 42.8\,\mathrm{kN}/\mathrm{m}}{151\,\mathrm{kN}/\mathrm{m} + 1.73\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.49
+\end{aligned}
+$$
+
+**Facteur d’inclinaison de charge de la cohésion** *(chap. 9.2.14)*
+
+$$
+i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.49 - \frac{1 - 0.49}{21.1 - 1} = 0.46
+$$
+
+**Facteur d’inclinaison de charge du poids de la masse glissante** *(chap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 42.8\,\mathrm{kN}/\mathrm{m}}{151\,\mathrm{kN}/\mathrm{m} + 1.73\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.36
+\end{aligned}
+$$
+
+**Contrainte de rupture sur la base de la fondation** *(chap. 9.2.10)*
+
+$$
+\begin{aligned}
+  \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b' \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
+  &= 3.3\,\mathrm{kPa} \cdot 33.19 \cdot 1 \cdot 1.19 \cdot 0.46 \cdot 1 \cdot 1 + 22\,\mathrm{kPa} \cdot 21.1 \cdot 1 \cdot 1.13 \cdot 0.49 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 13\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.73\,\mathrm{m} \cdot 21.9 \cdot 1 \cdot 1 \cdot 0.36 \cdot 1 \cdot 1 \\
+  &= 405.1\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Résistance à la rupture du sol de fondation** *(chap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R} = \frac{\max\left[0;\ 405.1\,\mathrm{kPa}\right] \cdot 1.73\,\mathrm{m}}{1.2} = 583.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Action face à la résistance**
+
+$$
+N_{Ed} = 151\,\mathrm{kN}/\mathrm{m} \quad \le \quad N_{Rd} = 583.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,GB,\text{Gewicht ungünstig, γ\_G,sup}} = \frac{N_{Rd}}{N_{Ed}} = \frac{583.8\,\mathrm{kN}/\mathrm{m}}{151\,\mathrm{kN}/\mathrm{m}} = 3.87 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Rupture du sol de fondation – Poids favorable, γ\_G,inf
+
+La charge est excentrée : le calcul se fait sur la surface efficace sur laquelle elle est centrée (SIA 267:2013, figure 4; chap. 9.2.11).
+
+**Moment autour de l’axe longitudinal ; il déplace la charge transversalement**
+
+$$
+M_b = 23.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Excentricité**
+
+$$
+e_b = \frac{M_b}{N_{Ed}} = \frac{23.7\,\mathrm{kNm}/\mathrm{m}}{118.2\,\mathrm{kN}/\mathrm{m}} = 0.2\,\mathrm{m}
+$$
+
+**Largeur efficace** *(SIA 267:2013, figure 4)*
+
+$$
+b' = b - 2 \cdot \left|e_b\right| = 2\,\mathrm{m} - 2 \cdot \left|0.2\,\mathrm{m}\right| = 1.6\,\mathrm{m}
+$$
+
+**Inclinaison de la charge** *(chap. 9.2.14)*
+
+$$
+\delta_R = \arctan\frac{T_{Ed}}{N_{Ed}} = \arctan\frac{42.8\,\mathrm{kN}/\mathrm{m}}{118.2\,\mathrm{kN}/\mathrm{m}} = 19.9{}^{\circ}
+$$
+
+**Facteur d’inclinaison de charge de la surcharge latérale** *(chap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_q &= \left[1 - \frac{0.5 \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{0.5 \cdot 42.8\,\mathrm{kN}/\mathrm{m}}{118.2\,\mathrm{kN}/\mathrm{m} + 1.6\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.4
+\end{aligned}
+$$
+
+**Facteur d’inclinaison de charge de la cohésion** *(chap. 9.2.14)*
+
+$$
+i_c = i_q - \frac{1 - i_q}{N_q - 1} = 0.4 - \frac{1 - 0.4}{21.1 - 1} = 0.37
+$$
+
+**Facteur d’inclinaison de charge du poids de la masse glissante** *(chap. 9.2.14)*
+
+$$
+\begin{aligned}
+  i_{\gamma} &= \left[1 - \frac{\left(0.7 - \frac{\alpha}{450^\circ}\right) \cdot T_{Ed}}{N_{Ed} + b' \cdot c_{eff} \cdot \cot \varphi_{eff}}\right]^{5} \\
+  &= \left[1 - \frac{\left(0.7 - \frac{0{}^{\circ}}{450^\circ}\right) \cdot 42.8\,\mathrm{kN}/\mathrm{m}}{118.2\,\mathrm{kN}/\mathrm{m} + 1.6\,\mathrm{m} \cdot 3.3\,\mathrm{kPa} \cdot \cot 31.19{}^{\circ}}\right]^{5} \\
+  &= 0.26
+\end{aligned}
+$$
+
+**Contrainte de rupture sur la base de la fondation** *(chap. 9.2.10)*
+
+$$
+\begin{aligned}
+  \sigma_f &= c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b' \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma} \\
+  &= 3.3\,\mathrm{kPa} \cdot 33.19 \cdot 1 \cdot 1.19 \cdot 0.37 \cdot 1 \cdot 1 + 22\,\mathrm{kPa} \cdot 21.1 \cdot 1 \cdot 1.13 \cdot 0.4 \cdot 1 \cdot 1 + \tfrac{1}{2} \cdot 13\,\mathrm{kN}/\mathrm{m}^{3} \cdot 1.6\,\mathrm{m} \cdot 21.9 \cdot 1 \cdot 1 \cdot 0.26 \cdot 1 \cdot 1 \\
+  &= 316\,\mathrm{kPa}
+\end{aligned}
+$$
+
+**Résistance à la rupture du sol de fondation** *(chap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
+
+$$
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b'}{\gamma_R} = \frac{\max\left[0;\ 316\,\mathrm{kPa}\right] \cdot 1.6\,\mathrm{m}}{1.2} = 421.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Action face à la résistance**
+
+$$
+N_{Ed} = 118.2\,\mathrm{kN}/\mathrm{m} \quad \le \quad N_{Rd} = 421.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,GB,\text{Gewicht günstig, γ\_G,inf}} = \frac{N_{Rd}}{N_{Ed}} = \frac{421.2\,\mathrm{kN}/\mathrm{m}}{118.2\,\mathrm{kN}/\mathrm{m}} = 3.56 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : Poids favorable, γ\_G,inf (le degré de conformité le plus faible).
+
+**Frottement à la base rapporté à l’angle de frottement interne, δ\_k/φ'\_k** *(SIA 267:2013, 8.4.1.1)*
+
+$$
+k_{\delta} = 1
+$$
+
+### Glissement
+
+**Frottement à la base, valeur caractéristique** *(SIA 267:2013, 8.4.1.1, (27), (28))*
+
+$$
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 36{}^{\circ};\ 35^\circ\right] = 35{}^{\circ}
+$$
+
+**Frottement à la base, valeur de dimensionnement** *(SIA 267:2013, 8.5.2.2)*
+
+$$
+\delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 35{}^{\circ}}{1.2}\right) = 30.26{}^{\circ}
+$$
+
+La cohésion ne compte pas dans le joint de la base : SIA 267:2013, 8.4.1.2, ne l’admet que là où il est certain qu’elle subsiste durablement.
+
+#### Glissement – Poids défavorable, γ\_G,sup
+
+**Résistance au glissement** *(SIA 267:2013, 8.5.2.2, (31))*
+
+$$
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{151\,\mathrm{kN}/\mathrm{m} \cdot \tan 30.26{}^{\circ}}{1.2} = 73.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Action face à la résistance**
+
+$$
+T_{Ed} = 42.8\,\mathrm{kN}/\mathrm{m} \quad \le \quad T_{Rd} = 73.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,GL,\text{Gewicht ungünstig, γ\_G,sup}} = \frac{T_{Rd}}{T_{Ed}} = \frac{73.4\,\mathrm{kN}/\mathrm{m}}{42.8\,\mathrm{kN}/\mathrm{m}} = 1.72 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Glissement – Poids favorable, γ\_G,inf
+
+**Résistance au glissement** *(SIA 267:2013, 8.5.2.2, (31))*
+
+$$
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{118.2\,\mathrm{kN}/\mathrm{m} \cdot \tan 30.26{}^{\circ}}{1.2} = 57.5\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Action face à la résistance**
+
+$$
+T_{Ed} = 42.8\,\mathrm{kN}/\mathrm{m} \quad \le \quad T_{Rd} = 57.5\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,GL,\text{Gewicht günstig, γ\_G,inf}} = \frac{T_{Rd}}{T_{Ed}} = \frac{57.5\,\mathrm{kN}/\mathrm{m}}{42.8\,\mathrm{kN}/\mathrm{m}} = 1.34 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : Poids favorable, γ\_G,inf (le degré de conformité le plus faible).
+
+### Tassement : Mur-poids
+
+### Du mur de soutènement « Mur-poids »
+
+Cette entrée appartient au mur de soutènement « Mur-poids » : chaque calcul la recrée à partir du mur, et on ne peut la modifier que là. Du mur en service : la pression moyenne dans la base de la fondation, σ = 53.3 kN/m². Jusqu’à la contrainte effective que le sol y portait avant l’excavation, comptée depuis le terrain à l’avant, σ'\_v = 21.6 kN/m², elle le comprime de nouveau, q\_W = 21.6 kN/m² ; le reste le comprime pour la première fois, q\_E = 31.7 kN/m². Le remblai appuie aussi sur le terrain de fondation ; l’app ne calcule pas son tassement.
+
+> **Hypothèse:** L’excentricité de la charge incline la fondation ; le tassement est calculé avec la pression moyenne (par défaut, non vérifié dans la norme).
+
+**Largeur de la fondation**
+
+$$
+B = 2\,\mathrm{m}
+$$
+
+**Pression due au rechargement** *(chap. 8.5)*
+
+$$
+q_W = 21.6\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Pression due au premier chargement** *(chap. 8.5)*
+
+$$
+q_E = 31.7\,\mathrm{kN}/\mathrm{m}^{2}
+$$
+
+**Tassement admissible, à fixer pour chaque ouvrage** *(SIA 267:2013, 8.5.4.1; chap. 8.12)*
+
+$$
+s_{zul} = 20\,\mathrm{mm}
+$$
+
+**Épaisseur maximale d’une sous-couche** *(chap. 8.3)*
+
+$$
+\Delta z_{max} = 0.5\,\mathrm{m}
+$$
+
+**Épaisseur de Couche 1**
+
+$$
+d_{1} = 5.4\,\mathrm{m}
+$$
+
+**Valeur M\_E de Couche 1, premier chargement, « Moraine »** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M_{E,1} = 100\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+**Valeur M\_E de Couche 1, rechargement, « Moraine »** *(chap. 5.3, 8.5; SIA 267:2013, 5.3.2.8)*
+
+$$
+M'_{E,1} = 250\,\mathrm{MN}/\mathrm{m}^{2}
+$$
+
+### Tassement
+
+**Tassement d’une sous-couche** *(chap. 8.5)*
+
+$$
+\Delta s = \frac{\bar{J} \, q_W \, \Delta z}{M'_E} + \frac{\bar{J} \, q_E \, \Delta z}{M_E} \qquad \bar{J} = \frac{J_o + J_u}{2} \qquad s = \sum \Delta s
+$$
+
+#### Facteur d’influence sous le point K
+
+Semelle filante rigide : calcul au point caractéristique K, à 0.13 B du bord, comme pour un rectangle dont la longueur tend vers l’infini.
+
+**Distance du point K au bord** *(chap. 8.10, figure 8.15)*
+
+$$
+y_K = 0.13 \cdot B = 0.13 \cdot 2\,\mathrm{m} = 0.26\,\mathrm{m}
+$$
+
+**Facteur d’influence de la semelle filante : la formule de l’angle lorsque la longueur a tend vers l’infini – de chaque côté du point deux rectangles, en long dans les deux directions** *(chap. 3.5; annexe, tableau A1)*
+
+$$
+\begin{aligned} \lim_{a \to \infty} \frac{a \, b}{z \, R} &= \frac{b}{z} \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(a^2 + z^2\right)} = 0 \qquad \lim_{a \to \infty} \frac{a \, b \, z}{R \left(b^2 + z^2\right)} = \frac{b \, z}{b^2 + z^2} \\ J_{E,\infty}(b) &= \lim_{a \to \infty} J_E(a, b) = \frac{1}{2\pi} \left[\arctan\frac{b}{z} + \frac{b \, z}{b^2 + z^2}\right] \\ J &= 2 \left[J_{E,\infty}(y) + J_{E,\infty}(B - y)\right] \end{aligned}
+$$
+
+#### Sous-couches
+
+Chaque couche en sous-couches d’égale épaisseur d’au plus Δz\_max = 0.5 m ; J aux limites supérieure et inférieure, moyenné (chap. 8.3, tableau 8.4). z à partir de la base de la fondation.
+
+**Tassement par sous-couche**
+
+| Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $J_o$ | $J_u$ | $\bar{J}$ | $\Delta s_W\ [\mathrm{mm}]$ | $\Delta s_E\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Moraine | $0.00$ | $0.49$ | $1.000$ | $0.782$ | $0.891$ | $0.04$ | $0.14$ |
+| Moraine | $0.49$ | $0.98$ | $0.782$ | $0.634$ | $0.708$ | $0.03$ | $0.11$ |
+| Moraine | $0.98$ | $1.47$ | $0.634$ | $0.544$ | $0.589$ | $0.02$ | $0.09$ |
+| Moraine | $1.47$ | $1.96$ | $0.544$ | $0.472$ | $0.508$ | $0.02$ | $0.08$ |
+| Moraine | $1.96$ | $2.45$ | $0.472$ | $0.413$ | $0.443$ | $0.02$ | $0.07$ |
+| Moraine | $2.45$ | $2.95$ | $0.413$ | $0.365$ | $0.389$ | $0.02$ | $0.06$ |
+| Moraine | $2.95$ | $3.44$ | $0.365$ | $0.325$ | $0.345$ | $0.01$ | $0.05$ |
+| Moraine | $3.44$ | $3.93$ | $0.325$ | $0.293$ | $0.309$ | $0.01$ | $0.05$ |
+| Moraine | $3.93$ | $4.42$ | $0.293$ | $0.265$ | $0.279$ | $0.01$ | $0.04$ |
+| Moraine | $4.42$ | $4.91$ | $0.265$ | $0.242$ | $0.254$ | $0.01$ | $0.04$ |
+| Moraine | $4.91$ | $5.40$ | $0.242$ | $0.223$ | $0.233$ | $0.01$ | $0.04$ |
+
+**Tassement par couche**
+
+| Couche | $z_o\ [\mathrm{m}]$ | $z_u\ [\mathrm{m}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Moraine | $0.00$ | $5.40$ | $250.0$ | $100.0$ | $0.21$ | $0.77$ | $0.98$ |
+
+Au pied de la couche la plus basse, z = 5.40 m sous la base de la fondation, il parvient encore J = 0.223 de la pression ; en dessous, le terrain de fondation est considéré comme incompressible (chap. 8.4).
+
+#### Tassement face au tassement admissible
+
+**Tassement dû au rechargement** *(chap. 8.5)*
+
+$$
+s_W = \sum \Delta s_W = 0.2\,\mathrm{mm}
+$$
+
+**Tassement dû au premier chargement** *(chap. 8.5)*
+
+$$
+s_E = \sum \Delta s_E = 0.8\,\mathrm{mm}
+$$
+
+**Tassement** *(chap. 8.2, 8.5)*
+
+$$
+s = s_W + s_E = 0.2\,\mathrm{mm} + 0.8\,\mathrm{mm} = 1\,\mathrm{mm}
+$$
+
+**Tassement face au tassement admissible**
+
+$$
+s = 1\,\mathrm{mm} \quad \le \quad s_{zul} = 20\,\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{eff,s} = \frac{s_{zul}}{s} = \frac{20\,\mathrm{mm}}{1\,\mathrm{mm}} = 20.41 \quad \Rightarrow \quad \text{satisfait}
 $$
 
 ### Séisme : Wohnhaus
@@ -9465,6 +11110,24 @@ $$
 K = \frac{1}{12} \cdot \frac{E_{cm}}{M_E} \cdot \left(\frac{h_F}{B}\right)^{3}
 $$
 
+**Largeur de la base de la fondation**
+
+$$
+B = a_V + d_o + a_H
+$$
+
+**Poids par volume du béton non armé**
+
+$$
+\gamma_c = \rho_c \cdot g
+$$
+
+**Poids du mur**
+
+$$
+G_M = \gamma_c \cdot \frac{d_o + B}{2} \cdot H
+$$
+
 ### Résultante dans le noyau central
 
 **Rayon du noyau central** *(chap. 11.4)*
@@ -9589,6 +11252,66 @@ $$
 
 $$
 n_s = a_{s,W,h} \cdot \sigma_{s,adm}
+$$
+
+### Compression excentrée dans le mur
+
+**Épaisseur du mur au joint**
+
+$$
+d = d_o + \left(a_V + a_H\right) \cdot \frac{z}{H}
+$$
+
+**Excentricité dans le joint**
+
+$$
+e = \frac{M_{Ed}}{N_{Ed}}
+$$
+
+**Résistance à la compression du béton non armé** *(SIA 262:2025, 5.5.1.2)*
+
+$$
+f_{cd,red} = 0.8 \cdot f_{cd}
+$$
+
+**Plus grande excentricité que le béton peut reprendre** *(SIA 262:2025, 5.5.1.3)*
+
+$$
+e_{Rd} = \frac{d}{2} \cdot \left(1 - \frac{N_{Ed}}{d \cdot f_{cd,red}}\right)
+$$
+
+### Joint ouvert dans le mur
+
+**Limite d’excentricité en service**
+
+$$
+e_{max} = \frac{d}{3}
+$$
+
+### Cisaillement dans le mur
+
+**Largeur comprimée du joint** *(SIA 262:2025, 5.5.1.3)*
+
+$$
+d_c = d - 2 \cdot \left|e\right|
+$$
+
+**Compression dans le joint, ici positive**
+
+$$
+\sigma_d = \frac{N_{Ed}}{d_c}
+$$
+
+**Résistance au cisaillement du joint** *(SIA 262:2025, 4.3.4.3.2, (54), tableau 11)*
+
+$$
+\tau_{cd,red} = \min\left(k_{c\tau} \cdot \tau_{cd} + k_{c\sigma} \cdot \sigma_d;\; 0.30 \cdot 0.5 \cdot f_{cd}\right)
+$$
+
+**Résistance du joint au cisaillement**
+
+$$
+V_{Rd} = \tau_{cd,red} \cdot d_c
 $$
 
 ### Séisme
@@ -9985,6 +11708,85 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Tassement | souple, centre | $s_{zul} = 20.0\,\mathrm{mm}$ | $s = 2.3\,\mathrm{mm}$ | $8.56$ |
 
+### Mur-poids
+
+**Données du mur de soutènement**
+
+$$
+H = 3\,\mathrm{m} \qquad d_o = 0.5\,\mathrm{m} \qquad a_V = 1.1\,\mathrm{m} \qquad a_H = 0.4\,\mathrm{m} \qquad t = 1\,\mathrm{m}
+$$
+
+**Forces et pression à la base de la fondation**
+
+| Coefficients | $N\ [\mathrm{kN/m}]$ | $T\ [\mathrm{kN/m}]$ | $M\ [\mathrm{kNm/m}]$ | $e\ [\mathrm{m}]$ | $\sigma_{vorn}\ [\mathrm{kN/m^2}]$ | $\sigma_{hinten}\ [\mathrm{kN/m^2}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Poids défavorable, γ\_G,sup | $151$ | $43$ | $20$ | $0.14$ | $106$ | $45$ |
+| Poids favorable, γ\_G,inf | $118$ | $43$ | $24$ | $0.20$ | $95$ | $24$ |
+| Basculement, type 1 | $109$ | $43$ | $25$ | $0.23$ | $91$ | $18$ |
+| Service, pour le noyau central | $107$ | $44$ | $32$ | $0.30$ | $101$ | $5$ |
+| Service, pour le tassement | $107$ | $44$ | $32$ | $0.30$ | $101$ | $5$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Basculement du mur | – | $e_{gr} = 0.667\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.226\,\mathrm{m}$ | $2.95$ |
+| Résultante dans le noyau central | – | $e_K = 0.333\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.300\,\mathrm{m}$ | $1.11$ |
+| Compression excentrée dans le mur | – | $e_{Rd} = 0.997\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.418\,\mathrm{m}$ | $2.38$ |
+| Joint ouvert dans le mur | – | $e_{max} = 0.667\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.300\,\mathrm{m}$ | $2.22$ |
+| Cisaillement dans le mur | – | $V_{Rd} = 410.8\,\mathrm{kN}/\mathrm{m}$ | $V_{Ed} = 59.1\,\mathrm{kN}/\mathrm{m}$ | $6.96$ |
+| Rupture du sol de fondation | Poids favorable, γ\_G,inf | $N_{Rd} = 421.2\,\mathrm{kN}/\mathrm{m}$ | $N_{Ed} = 118.2\,\mathrm{kN}/\mathrm{m}$ | $3.56$ |
+| Glissement | Poids favorable, γ\_G,inf | $T_{Rd} = 57.5\,\mathrm{kN}/\mathrm{m}$ | $T_{Ed} = 42.8\,\mathrm{kN}/\mathrm{m}$ | $1.34$ |
+| Tassement | rigide, point K | $s_{zul} = 20.0\,\mathrm{mm}$ | $s = 1.0\,\mathrm{mm}$ | $20.41$ |
+
+> **Remarque:** Sans armature, rien ne répartit les fissures dues au retrait et à la température : des joints de dilatation en travers du mur aident (SIA 262:2025, 5.4.1).
+
+> **Remarque:** N’est pas calculée la pression due au compactage derrière le mur (SIA 267:2013, 12.4.3.6).
+
+> **Remarque:** Cette app ne contrôle pas si toute la pente glisse avec le mur : c’est l’app « Talus » qui le calcule.
+
+### Mur-poids
+
+**Données de la fondation**
+
+$$
+\begin{aligned} & \varphi_{eff} = 31.19{}^{\circ} \qquad c_{eff} = 3.3\,\mathrm{kPa} \qquad \gamma = 22\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 13\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad t = 1\,\mathrm{m} \qquad t_1 = 1\,\mathrm{m} \qquad \text{Semelle filante, par mètre} \end{aligned}
+$$
+
+**Facteurs de capacité portante**
+
+| Cohésion |  | Surcharge latérale |  | Poids de la masse glissante |  |
+| :--- | ---: | :--- | ---: | :--- | ---: |
+| $N_{c}$ | $33.19$ | $N_{q}$ | $21.10$ | $N_{\gamma}$ | $21.90$ |
+| $s_{c}$ | $1.00$ | $s_{q}$ | $1.00$ | $s_{\gamma}$ | $1.00$ |
+| $d_{c}$ | $1.19$ | $d_{q}$ | $1.13$ | $d_{\gamma}$ | $1.00$ |
+| $i_{c,\ \text{Gewicht ungünstig, γ\_G,sup}}$ | $0.46$ | $i_{q,\ \text{Gewicht ungünstig, γ\_G,sup}}$ | $0.49$ | $i_{\gamma,\ \text{Gewicht ungünstig, γ\_G,sup}}$ | $0.36$ |
+| $i_{c,\ \text{Gewicht günstig, γ\_G,inf}}$ | $0.37$ | $i_{q,\ \text{Gewicht günstig, γ\_G,inf}}$ | $0.40$ | $i_{\gamma,\ \text{Gewicht günstig, γ\_G,inf}}$ | $0.26$ |
+| $g_{c}$ | $1.00$ | $g_{q}$ | $1.00$ | $g_{\gamma}$ | $1.00$ |
+| $b_{c}$ | $1.00$ | $b_{q}$ | $1.00$ | $b_{\gamma}$ | $1.00$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Rupture du sol de fondation | Poids favorable, γ\_G,inf | $N_{Rd} = 421.2\,\mathrm{kN}/\mathrm{m}$ | $N_{Ed} = 118.2\,\mathrm{kN}/\mathrm{m}$ | $3.56$ |
+| Glissement | Poids favorable, γ\_G,inf | $T_{Rd} = 57.5\,\mathrm{kN}/\mathrm{m}$ | $T_{Ed} = 42.8\,\mathrm{kN}/\mathrm{m}$ | $1.34$ |
+| Basculement du mur | – | $e_{gr} = 0.667\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.226\,\mathrm{m}$ | $2.95$ |
+
+### Mur-poids
+
+**Données de la fondation**
+
+$$
+B = 2\,\mathrm{m} \qquad \text{Semelle filante} \qquad q_W = 21.6\,\mathrm{kN}/\mathrm{m}^{2} \qquad q_E = 31.7\,\mathrm{kN}/\mathrm{m}^{2} \qquad \text{rigide, point K}
+$$
+
+**Couches**
+
+| Couche | $z\ [\mathrm{m}]$ | $M_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $M'_E\ [\mathrm{MN}/\mathrm{m}^{2}]$ | $s_W\ [\mathrm{mm}]$ | $s_E\ [\mathrm{mm}]$ | $s\ [\mathrm{mm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Moraine | $0.00 – 5.40$ | $100.0$ | $250.0$ | $0.2$ | $0.8$ | $1.0$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Tassement | rigide, point K | $s_{zul} = 20.0\,\mathrm{mm}$ | $s = 1.0\,\mathrm{mm}$ | $20.41$ |
+
 ### Wohnhaus
 
 **Données du bâtiment**
@@ -10050,6 +11852,7 @@ Toutes les vérifications effectuées sont satisfaites.
 | Facteur partiel pour le béton | $\gamma_c$ | $1.5$ |  | Valeur par défaut |
 | Facteur partiel pour le module d’élasticité, éléments comprimés avec effets du second ordre | $\gamma_{cE}$ | $1.2$ |  | Valeur par défaut |
 | Coefficient du module d’élasticité selon le granulat | $k_E$ | $10000$ |  | Valeur par défaut |
+| Masse volumique du béton, non armé | $\rho_c$ | $2400$ | kg/m³ | Valeur par défaut |
 | Masse volumique du béton armé | $\rho_{sb}$ | $2500$ | kg/m³ | Valeur par défaut |
 | Valeur de dimensionnement de la contrainte limite de cisaillement | $\tau_{cd}$ | $1.1$ | N/mm² | calculé |
 | Module d’élasticité de l’acier d’armature | $E_s$ | $200000$ | N/mm² | Valeur par défaut |
@@ -10191,6 +11994,28 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité Glissement – Poids défavorable, γ\_G,sup | $\alpha_{eff,GL,\text{Gewicht ungünstig, γ\_G,sup}}$ | $2.08$ |  | calculé |
 | Degré de conformité Rupture du sol de fondation – Poids favorable, γ\_G,inf | $\alpha_{eff,GB,\text{Gewicht günstig, γ\_G,inf}}$ | $3.12$ |  | calculé |
 | Degré de conformité Rupture du sol de fondation – Poids défavorable, γ\_G,sup | $\alpha_{eff,GB,\text{Gewicht ungünstig, γ\_G,sup}}$ | $3.67$ |  | calculé |
+| Angle de frottement interne, valeur de dimensionnement | $\varphi_{eff}$ | $31.19$ | ° | calculé |
+| Angle de frottement interne, caractéristique | $\varphi'_k$ | $36$ | ° | calculé |
+| Surcharge permanente à côté de la fondation | $q_{Ed}$ | $0$ | kPa | Valeur par défaut |
+| Profondeur de la base de la fondation sous le terrain | $t$ | $1$ | m | Valeur par défaut |
+| Profondeur du niveau de la nappe phréatique le plus haut sous le terrain | $t_1$ | $1$ | m | Valeur par défaut |
+| Inclinaison de la base de la fondation | $\alpha$ | $0$ | ° | Valeur par défaut |
+| Largeur de la fondation | $b$ | $2$ | m | Valeur par défaut |
+| Inclinaison du terrain | $\beta$ | $0$ | ° | Valeur par défaut |
+| Cohésion, valeur de dimensionnement | $c_{eff}$ | $3.3$ | kPa | calculé |
+| Cohésion, caractéristique | $c'_k$ | $5$ | kPa | calculé |
+| Frottement à la base rapporté à l’angle de frottement interne, δ\_k/φ'\_k | $k_{\delta}$ | $1$ |  | Valeur par défaut |
+| Charge volumique du sol, sans facteur partiel | $\gamma$ | $22$ | kN/m³ | calculé |
+| Coefficient de résistance pour la rupture du sol de fondation et le glissement | $\gamma_R$ | $1.2$ |  | Valeur par défaut |
+| Charge volumique du sol déjaugé | $\gamma'$ | $13$ | kN/m³ | calculé |
+| Facteur partiel de la cohésion | $\gamma_c$ | $1.5$ |  | Valeur par défaut |
+| Charge volumique du sol sous l’eau souterraine, saturé | $\gamma_g$ | $23$ | kN/m³ | calculé |
+| Facteur partiel de l’angle de frottement interne | $\gamma_{\varphi}$ | $1.2$ |  | Valeur par défaut |
+| Charge volumique de l’eau souterraine | $\gamma_w$ | $10$ | kN/m³ | calculé |
+| Degré de conformité Glissement – Poids favorable, γ\_G,inf | $\alpha_{eff,GL,\text{Gewicht günstig, γ\_G,inf}}$ | $1.34$ |  | calculé |
+| Degré de conformité Glissement – Poids défavorable, γ\_G,sup | $\alpha_{eff,GL,\text{Gewicht ungünstig, γ\_G,sup}}$ | $1.72$ |  | calculé |
+| Degré de conformité Rupture du sol de fondation – Poids favorable, γ\_G,inf | $\alpha_{eff,GB,\text{Gewicht günstig, γ\_G,inf}}$ | $3.56$ |  | calculé |
+| Degré de conformité Rupture du sol de fondation – Poids défavorable, γ\_G,sup | $\alpha_{eff,GB,\text{Gewicht ungünstig, γ\_G,sup}}$ | $3.87$ |  | calculé |
 | Angle de frottement interne, valeur de dimensionnement | $\varphi_{eff}$ | $31.19$ | ° | calculé |
 | Angle de frottement interne, caractéristique | $\varphi'_k$ | $36$ | ° | calculé |
 | Surcharge permanente à côté de la fondation | $q_{Ed}$ | $0$ | kPa | Valeur par défaut |
@@ -10444,6 +12269,15 @@ Toutes les vérifications effectuées sont satisfaites.
 | Pression due au premier chargement | $q_E$ | $58.1$ | kN/m² | Valeur par défaut |
 | Pression due au rechargement | $q_W$ | $21.6$ | kN/m² | Valeur par défaut |
 | Tassement admissible, à fixer pour chaque ouvrage | $s_{zul}$ | $20$ | mm | Valeur par défaut |
+| Largeur de la fondation | $B$ | $2$ | m | Valeur par défaut |
+| Valeur M\_E de Couche 1, premier chargement | $M_{E,1}$ | $100$ | MN/m² | calculé |
+| Valeur M\_E de Couche 1, rechargement | $M'_{E,1}$ | $250$ | MN/m² | calculé |
+| Épaisseur de Couche 1 | $d_{1}$ | $5.4$ | m | Valeur par défaut |
+| Épaisseur maximale d’une sous-couche | $\Delta z_{max}$ | $0.5$ | m | Valeur par défaut |
+| Degré de conformité du tassement | $\alpha_{eff,s}$ | $20.41$ |  | calculé |
+| Pression due au premier chargement | $q_E$ | $31.7$ | kN/m² | Valeur par défaut |
+| Pression due au rechargement | $q_W$ | $21.6$ | kN/m² | Valeur par défaut |
+| Tassement admissible, à fixer pour chaque ouvrage | $s_{zul}$ | $20$ | mm | Valeur par défaut |
 | Diamètre maximal du granulat | $D_{max}$ | $32$ | mm | Valeur par défaut |
 | Hauteur du mur de la base de la fondation jusqu’en haut | $H$ | $4$ | m | Valeur par défaut |
 | Force horizontale permanente en tête du mur | $H_G$ | $0$ | kN/m | Valeur par défaut |
@@ -10470,7 +12304,7 @@ Toutes les vérifications effectuées sont satisfaites.
 | Coefficient de charge du poids, favorable, pour la rupture du sol de fondation et le glissement | $\gamma_{G,inf}$ | $1$ |  | Valeur par défaut |
 | Coefficient de charge du poids, favorable, pour le basculement | $\gamma_{G,inf,1}$ | $0.9$ |  | Valeur par défaut |
 | Coefficient de charge du poids, défavorable | $\gamma_{G,sup}$ | $1.35$ |  | Valeur par défaut |
-| Coefficient de charge des charges variables sur la semelle et en tête | $\gamma_Q$ | $1.5$ |  | Valeur par défaut |
+| Coefficient de charge des charges variables autres que la pression des terres | $\gamma_Q$ | $1.5$ |  | Valeur par défaut |
 | Charge volumique de Couche 1 sous l’eau souterraine | $\gamma_{g,1}$ | $22$ | kN/m³ | calculé |
 | Charge volumique de Couche 2 sous l’eau souterraine | $\gamma_{g,2}$ | $23$ | kN/m³ | calculé |
 | Épaisseur de la semelle | $h_F$ | $0.4$ | m | Valeur par défaut |
@@ -10512,4 +12346,41 @@ Toutes les vérifications effectuées sont satisfaites.
 | Espacement de l’armature de la semelle en bas | $s_{F,u}$ | $150$ | mm | Valeur par défaut |
 | Espacement de l’armature à l’arrière de la paroi | $s_{W,h}$ | $150$ | mm | Valeur par défaut |
 | Espacement de l’armature à l’avant de la paroi | $s_{W,v}$ | $150$ | mm | Valeur par défaut |
+| Profondeur de la base de la fondation sous le terrain à l’avant | $t$ | $1$ | m | Valeur par défaut |
+| Hauteur du mur de la base de la fondation jusqu’en haut | $H$ | $3$ | m | Valeur par défaut |
+| Force horizontale permanente en tête du mur | $H_G$ | $0$ | kN/m | Valeur par défaut |
+| Force horizontale variable en tête du mur | $H_Q$ | $0$ | kN/m | Valeur par défaut |
+| Moment permanent en tête du mur | $M_G$ | $0$ | kNm/m | Valeur par défaut |
+| Moment variable en tête du mur | $M_Q$ | $0$ | kNm/m | Valeur par défaut |
+| Effort normal permanent en tête du mur | $N_G$ | $0$ | kN/m | Valeur par défaut |
+| Effort normal variable en tête du mur | $N_Q$ | $0$ | kN/m | Valeur par défaut |
+| Saillie de la face arrière vers le bas | $a_H$ | $0.4$ | m | Valeur par défaut |
+| Saillie de la face avant vers le bas | $a_V$ | $1.1$ | m | Valeur par défaut |
+| Inclinaison du terrain derrière le mur | $\beta$ | $0$ | ° | Valeur par défaut |
+| Cohésion de Couche 1, caractéristique | $c'_{k,1}$ | $0$ | kPa | calculé |
+| Cohésion de Couche 2, caractéristique | $c'_{k,2}$ | $5$ | kPa | calculé |
+| Épaisseur de Couche 1 | $d_{1}$ | $2.4$ | m | Valeur par défaut |
+| Épaisseur de Couche 2 | $d_{2}$ | $6$ | m | Valeur par défaut |
+| Largeur du mur en haut | $d_o$ | $0.5$ | m | Valeur par défaut |
+| Accélération de la pesanteur | $g$ | $10$ | m/s² | Valeur par défaut |
+| Charge volumique de Couche 1 au-dessus de l’eau souterraine | $\gamma_{1}$ | $21$ | kN/m³ | calculé |
+| Charge volumique de Couche 2 au-dessus de l’eau souterraine | $\gamma_{2}$ | $22$ | kN/m³ | calculé |
+| Coefficient de charge de la pression des terres due au sol et à la surcharge | $\gamma_{G,Q}$ | $1.35$ |  | Valeur par défaut |
+| Coefficient de charge du poids, favorable, pour la rupture du sol de fondation et le glissement | $\gamma_{G,inf}$ | $1$ |  | Valeur par défaut |
+| Coefficient de charge du poids, favorable, pour le basculement | $\gamma_{G,inf,1}$ | $0.9$ |  | Valeur par défaut |
+| Coefficient de charge du poids, défavorable | $\gamma_{G,sup}$ | $1.35$ |  | Valeur par défaut |
+| Coefficient de charge des charges variables autres que la pression des terres | $\gamma_Q$ | $1.5$ |  | Valeur par défaut |
+| Charge volumique de Couche 1 sous l’eau souterraine | $\gamma_{g,1}$ | $22$ | kN/m³ | calculé |
+| Charge volumique de Couche 2 sous l’eau souterraine | $\gamma_{g,2}$ | $23$ | kN/m³ | calculé |
+| Part de la pression des terres au repos dans la pression des terres active majorée | $\mu$ | $0.5$ |  | Valeur par défaut |
+| Degré de conformité Cisaillement dans le mur | $\alpha_{eff,V}$ | $6.96$ |  | calculé |
+| Degré de conformité Compression excentrée dans le mur | $\alpha_{eff,M-N}$ | $2.38$ |  | calculé |
+| Degré de conformité Résultante dans le noyau central | $\alpha_{eff,KW}$ | $1.11$ |  | calculé |
+| Degré de conformité Basculement | $\alpha_{eff,KF}$ | $2.95$ |  | calculé |
+| Degré de conformité Joint ouvert dans le mur | $\alpha_{eff,KL}$ | $2.22$ |  | calculé |
+| Angle de frottement interne de Couche 1, caractéristique | $\varphi'_{k,1}$ | $32$ | ° | calculé |
+| Angle de frottement interne de Couche 2, caractéristique | $\varphi'_{k,2}$ | $36$ | ° | calculé |
+| Part des charges variables en service | $\psi$ | $1$ |  | Valeur par défaut |
+| Surcharge permanente sur le terrain | $q_G$ | $0$ | kN/m² | Valeur par défaut |
+| Surcharge variable sur le terrain | $q_Q$ | $10$ | kN/m² | Valeur par défaut |
 | Profondeur de la base de la fondation sous le terrain à l’avant | $t$ | $1$ | m | Valeur par défaut |

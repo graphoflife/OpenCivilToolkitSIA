@@ -1,5 +1,5 @@
 ---
-erzeugt: ba6a84e3e0f3
+erzeugt: 9fe1fa8c10e2
 art: modul
 tags: [modul]
 ---
@@ -9,7 +9,7 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Die Winkelstützmauern, die «Jeder Nachweis»
+Die Stützmauern, die «Jeder Nachweis»
 ([[opencivil.projekt.beispiele#jeder_nachweis|opencivil.projekt.beispiele.jeder_nachweis]]) einmal laut führt, und
 aus denen die Sandbox ihre Beispiele lädt – in einer eigenen Datei wie die
 Fundamente ([[opencivil.projekt.beispiele_fundament]]). Ihre Böden legen
@@ -34,8 +34,9 @@ Längseisen liegen aussen, und die Anforderung an die Risse ist erhöht.
 
 Eine niedrige Mauer mit kurzer, dünner Platte auf steifem Lehm, der
 undrainiert trägt: sie ist gegenüber dem Boden nicht starr genug, die
-Setzung rechnet schlaff, und im Ruhedruck. Und eine Mauer ohne Schicht,
-die sagt, was fehlt.
+Setzung rechnet schlaff, und im Ruhedruck. Eine Schwergewichtsmauer, die
+sich an den Boden lehnt, mit Wasser, das auch in ihre Fugen drückt, und
+einer Last am Kopf. Und eine Mauer ohne Schicht, die sagt, was fehlt.
 
 
 ## Braucht

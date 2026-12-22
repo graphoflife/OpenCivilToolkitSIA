@@ -1,5 +1,5 @@
 ---
-erzeugt: 7b869336f78a
+erzeugt: 5ea99a2d33f8
 art: modul
 tags: [modul]
 ---
@@ -37,7 +37,7 @@ Dreht ein Moment das Vorzeichen, zieht die andere Lage, und sie zählt.
   hilft der Biegung und der Querkraft.
 - Auf die Fussplatte wirken von oben ihr Gewicht, der Boden darauf und die
   Auflast, am hinteren Ende die lotrechte Komponente des Erddrucks, von unten
-  die Pressung und der Auftrieb. Ihre Fälle ([[opencivil.stuetzmauer.schnitte#Plattenfall|Plattenfall]]): das
+  die Pressung und der Auftrieb. Ihre Fälle ([[opencivil.stuetzmauer.kraefte#betonfaelle|betonfaelle]]): das
   Gewicht ungünstig und günstig, je mit jeder Auswahl der veränderlichen
   lotrechten Lasten; Pressung und Lasten tragen im selben Fall dieselben
   Beiwerte. Die waagrechten Kräfte in der Platte zählen nicht: vorn drückt
@@ -158,7 +158,7 @@ Die statische Höhe der Lage bei der Dicke `h`.
 #### Bewehrung.pruefen
 
 ```python
-def pruefen(self, form: Form) -> List[str]
+def pruefen(self, form: Winkelform) -> List[str]
 ```
 
 Ob beide Lagen mit ihren Längseisen in Wand und Platte passen, sonst je ein Satz.
@@ -196,43 +196,16 @@ Die Lage gegenüber: sie zieht, wo das Moment sein Vorzeichen dreht.
 #### Kragarm.laenge
 
 ```python
-def laenge(self, form: Form) -> float
+def laenge(self, form: Winkelform) -> float
 ```
 
 #### Kragarm.dicke
 
 ```python
-def dicke(self, form: Form, s: float) -> float
+def dicke(self, form: Winkelform, s: float) -> float
 ```
 
 Die Dicke im Abstand `s` vom Anschnitt.
-
-### Plattenfall
-
-```python
-@dataclass(frozen=True)
-class Plattenfall
-```
-
-Mit welchen Beiwerten die Fussplatte gerechnet wird, und die Summe an der Sohle.
-
-- `sohle: Sohle`
-- `dazu: Tuple[str, ...]` – Welche veränderlichen lotrechten Lasten zählen.
-
-#### Plattenfall.name
-
-```python
-@property
-def name(self) -> str
-```
-
-#### Plattenfall.gamma
-
-```python
-def gamma(self, gruppe: Gruppe, name: str='') -> float
-```
-
-Der Beiwert einer Gruppe – bei den veränderlichen lotrechten Lasten der Last `name`.
 
 ### Posten
 
@@ -263,7 +236,7 @@ Ein Schnitt durch einen Kragarm, `s` vom Anschnitt; V und M in SI, als Beträge.
 - `s: float`
 - `h: float`
 - `posten: Tuple[Posten, ...]`
-- `fall: Optional[Plattenfall]` – Der Fall der Fussplatte – `None` an der Wand, dort gibt es nur einen.
+- `fall: Optional[Betonfall]` – Der Fall der Fussplatte – `None` an der Wand, dort gibt es nur einen.
 
 #### Schnitt.V
 
@@ -309,13 +282,13 @@ Was in Wand und Fussplatte zu rechnen ist: die Bewehrung und was auf beide wirkt
 - `koerper: Tuple[Koerper, ...]`
 - `E_v: float` – Der Erddruck lotrecht am Ende der Fussplatte, charakteristisch, in kN/m.
 - `wanddruck: erddruck.Befund` – Der Erddruck auf die Rückseite der Wand.
-- `faelle: Tuple[Plattenfall, ...]` – Die Fälle der Fussplatte – siehe Dateikopf.
+- `faelle: Tuple[Betonfall, ...]` – Die Fälle der Fussplatte – siehe Dateikopf.
 
 #### Betonbefund.ohne_pressung
 
 ```python
 @property
-def ohne_pressung(self) -> Optional[Plattenfall]
+def ohne_pressung(self) -> Optional[Betonfall]
 ```
 
 Ein Fall, dessen Resultierende die Sohle verlässt – `None`, wo es keinen gibt.
@@ -327,14 +300,6 @@ def beton(b: Befund, bewehrung: Bewehrung) -> Betonbefund
 ```
 
 Wand und Fussplatte einer gerechneten Mauer.
-
-### _faelle
-
-```python
-def _faelle(m: Mauer, einwirkungen: Sequence[Einwirkung]) -> List[Plattenfall]
-```
-
-Die Fälle der Fussplatte – siehe Dateikopf. Der Erdwiderstand zählt in keinem.
 
 ### _in_der_wand
 
@@ -355,7 +320,7 @@ Der Verlauf von oben bis in die Tiefe `z`: die letzte Strecke dort abgeschnitten
 ### _in_der_platte
 
 ```python
-def _in_der_platte(b: Betonbefund, fall: Plattenfall, arm: Kragarm, s: float) -> List[Posten]
+def _in_der_platte(b: Betonbefund, fall: Betonfall, arm: Kragarm, s: float) -> List[Posten]
 ```
 
 Was auf dem Teil der Fussplatte jenseits des Schnitts wirkt, `s` vom
@@ -364,7 +329,7 @@ Anschnitt: die Gewichte mit γ_G, was die Sohle drückt, schon bemessen.
 ### stellen
 
 ```python
-def stellen(arm: Kragarm, form: Form, erster: float=0.0) -> List[float]
+def stellen(arm: Kragarm, form: Winkelform, erster: float=0.0) -> List[float]
 ```
 
 Wo geschnitten wird, als Abstand vom Anschnitt – leer, wo der erste jenseits des Endes liegt.

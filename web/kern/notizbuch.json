@@ -233,6 +233,24 @@
       "bereich": "Einzelfundamente"
     },
     {
+      "name": "Exzentrischer Druck in der Mauer",
+      "pfad": "Formelsammlung/Themen/Exzentrischer Druck in der Mauer.md",
+      "art": "thema",
+      "bereich": "Stützmauern"
+    },
+    {
+      "name": "Klaffende Fuge in der Mauer",
+      "pfad": "Formelsammlung/Themen/Klaffende Fuge in der Mauer.md",
+      "art": "thema",
+      "bereich": "Stützmauern"
+    },
+    {
+      "name": "Abscheren in der Mauer",
+      "pfad": "Formelsammlung/Themen/Abscheren in der Mauer.md",
+      "art": "thema",
+      "bereich": "Stützmauern"
+    },
+    {
       "name": "Erdbeben",
       "pfad": "Formelsammlung/Themen/Erdbeben.md",
       "art": "thema",
@@ -735,6 +753,19 @@
       "zeichen": [],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Ausmitte in der Fuge einer Schwergewichtsmauer",
+      "pfad": "Formelsammlung/Formeln/Ausmitte in der Fuge einer Schwergewichtsmauer.md",
+      "art": "formel",
+      "zeichen": [
+        "e"
+      ],
+      "themen": [
+        "Exzentrischer Druck in der Mauer",
+        "Klaffende Fuge in der Mauer",
+        "Abscheren in der Mauer"
       ]
     },
     {
@@ -1826,6 +1857,19 @@
       ]
     },
     {
+      "name": "Breite der Sohle einer Schwergewichtsmauer",
+      "pfad": "Formelsammlung/Formeln/Breite der Sohle einer Schwergewichtsmauer.md",
+      "art": "formel",
+      "zeichen": [
+        "B"
+      ],
+      "themen": [
+        "Stützmauer",
+        "Kippen",
+        "Resultierende im Kern"
+      ]
+    },
+    {
       "name": "Breite der Sohle einer Winkelstützmauer",
       "pfad": "Formelsammlung/Formeln/Breite der Sohle einer Winkelstützmauer.md",
       "art": "formel",
@@ -2060,6 +2104,19 @@
       ]
     },
     {
+      "name": "Dicke einer Schwergewichtsmauer in der Fuge",
+      "pfad": "Formelsammlung/Formeln/Dicke einer Schwergewichtsmauer in der Fuge.md",
+      "art": "formel",
+      "zeichen": [
+        "d"
+      ],
+      "themen": [
+        "Exzentrischer Druck in der Mauer",
+        "Klaffende Fuge in der Mauer",
+        "Abscheren in der Mauer"
+      ]
+    },
+    {
       "name": "Dickster Stab der Lage",
       "pfad": "Formelsammlung/Formeln/Dickster Stab der Lage.md",
       "art": "formel",
@@ -2102,6 +2159,17 @@
       ]
     },
     {
+      "name": "Druck in der Fuge",
+      "pfad": "Formelsammlung/Formeln/Druck in der Fuge.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_d"
+      ],
+      "themen": [
+        "Abscheren in der Mauer"
+      ]
+    },
+    {
       "name": "Druck und Biegung am wirksamen Querschnitt im Stab",
       "pfad": "Formelsammlung/Formeln/Druck und Biegung am wirksamen Querschnitt im Stab.md",
       "art": "formel",
@@ -2126,6 +2194,17 @@
       "zeichen": [],
       "themen": [
         "Knicken und Kippen"
+      ]
+    },
+    {
+      "name": "Druckfestigkeit des unbewehrten Betons",
+      "pfad": "Formelsammlung/Formeln/Druckfestigkeit des unbewehrten Betons.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{cd,red}"
+      ],
+      "themen": [
+        "Exzentrischer Druck in der Mauer"
       ]
     },
     {
@@ -2434,6 +2513,9 @@
         "Druckzonenhöhe",
         "Sprödes Versagen",
         "Mindestbewehrung gegen Risse",
+        "Exzentrischer Druck in der Mauer",
+        "Klaffende Fuge in der Mauer",
+        "Abscheren in der Mauer",
         "Erdbeben",
         "Duktilität",
         "Zwängung auf Normalkraft",
@@ -3113,6 +3195,17 @@
       ]
     },
     {
+      "name": "Gedrückte Breite der Fuge",
+      "pfad": "Formelsammlung/Formeln/Gedrückte Breite der Fuge.md",
+      "art": "formel",
+      "zeichen": [
+        "d_c"
+      ],
+      "themen": [
+        "Abscheren in der Mauer"
+      ]
+    },
+    {
       "name": "Gedrückte Fläche",
       "pfad": "Formelsammlung/Formeln/Gedrückte Fläche.md",
       "art": "formel",
@@ -3255,6 +3348,17 @@
       ]
     },
     {
+      "name": "Gewicht einer Schwergewichtsmauer",
+      "pfad": "Formelsammlung/Formeln/Gewicht einer Schwergewichtsmauer.md",
+      "art": "formel",
+      "zeichen": [
+        "G_M"
+      ],
+      "themen": [
+        "Stützmauer"
+      ]
+    },
+    {
       "name": "Gewicht eines Geschosses",
       "pfad": "Formelsammlung/Formeln/Gewicht eines Geschosses.md",
       "art": "formel",
@@ -3388,6 +3492,17 @@
       ]
     },
     {
+      "name": "Grenze der Ausmitte in der Fuge im Gebrauch",
+      "pfad": "Formelsammlung/Formeln/Grenze der Ausmitte in der Fuge im Gebrauch.md",
+      "art": "formel",
+      "zeichen": [
+        "e_{max}"
+      ],
+      "themen": [
+        "Klaffende Fuge in der Mauer"
+      ]
+    },
+    {
       "name": "Grenze der bezogenen Druckzonenhöhe",
       "pfad": "Formelsammlung/Formeln/Grenze der bezogenen Druckzonenhöhe.md",
       "art": "formel",
@@ -3454,6 +3569,17 @@
       ],
       "themen": [
         "Verformung"
+      ]
+    },
+    {
+      "name": "Grösste Ausmitte in unbewehrtem Beton",
+      "pfad": "Formelsammlung/Formeln/Grösste Ausmitte in unbewehrtem Beton.md",
+      "art": "formel",
+      "zeichen": [
+        "e_{Rd}"
+      ],
+      "themen": [
+        "Exzentrischer Druck in der Mauer"
       ]
     },
     {
@@ -5318,6 +5444,17 @@
       ]
     },
     {
+      "name": "Raumlast des unbewehrten Betons einer Stützmauer",
+      "pfad": "Formelsammlung/Formeln/Raumlast des unbewehrten Betons einer Stützmauer.md",
+      "art": "formel",
+      "zeichen": [
+        "\\gamma_c"
+      ],
+      "themen": [
+        "Stützmauer"
+      ]
+    },
+    {
       "name": "Raumlast im Gleitkörper",
       "pfad": "Formelsammlung/Formeln/Raumlast im Gleitkörper.md",
       "art": "formel",
@@ -5875,6 +6012,17 @@
       ],
       "themen": [
         "Holzquerschnitt"
+      ]
+    },
+    {
+      "name": "Schubfestigkeit einer Betonierfuge",
+      "pfad": "Formelsammlung/Formeln/Schubfestigkeit einer Betonierfuge.md",
+      "art": "formel",
+      "zeichen": [
+        "\\tau_{cd,red}"
+      ],
+      "themen": [
+        "Abscheren in der Mauer"
       ]
     },
     {
@@ -7115,6 +7263,17 @@
       ],
       "themen": [
         "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Widerstand der Fuge gegen Abscheren",
+      "pfad": "Formelsammlung/Formeln/Widerstand der Fuge gegen Abscheren.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd}"
+      ],
+      "themen": [
+        "Abscheren in der Mauer"
       ]
     },
     {
@@ -11367,7 +11526,7 @@
         "bezogene_ausmitte",
         "kernausmitte",
         "wirksame_breite",
-        "_betrag",
+        "betrag_wert",
         "_grenze",
         "ausmitte_schreiben",
         "kippen_schreiben",
@@ -15002,6 +15161,7 @@
         "lasten_mit_herkunft",
         "stuetzmauern",
         "bewehrte_stuetzmauern",
+        "bauart_der_stuetzmauern",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17528,8 +17688,11 @@
       "art": "modul",
       "kurz": "die Nachweise einer Stützmauer an der Sohle: Kippen und Kern.",
       "stichworte": [
+        "Einzelnachweis",
+        "Einzelnachweis.pruefe",
+        "Einzelnachweis.ergebnis",
         "Sohlnachweis",
-        "Sohlnachweis.pruefe",
+        "Sohlnachweis.ergebnis",
         "Kippen",
         "Kern",
         "nachweise"
@@ -17539,7 +17702,7 @@
       "name": "opencivil.stuetzmauer.bauteil",
       "pfad": "Python/opencivil.stuetzmauer.bauteil.md",
       "art": "modul",
-      "kurz": "eine Winkelstützmauer im Rechenwerk.",
+      "kurz": "eine Stützmauer im Rechenwerk.",
       "stichworte": [
         "Stuetzmauer",
         "Stuetzmauer.baustoffe",
@@ -17581,22 +17744,62 @@
       ]
     },
     {
+      "name": "opencivil.stuetzmauer.fugen",
+      "pfad": "Python/opencivil.stuetzmauer.fugen.md",
+      "art": "modul",
+      "kurz": "die Fugen in einer Schwergewichtsmauer.",
+      "stichworte": [
+        "Fugenflaeche",
+        "Fugenflaeche.beiwerte",
+        "Fuge",
+        "Fuge.z",
+        "Fuge.d",
+        "fugen",
+        "Stelle",
+        "druck",
+        "klaffen",
+        "schubfestigkeit",
+        "abscheren"
+      ]
+    },
+    {
       "name": "opencivil.stuetzmauer.geometrie",
       "pfad": "Python/opencivil.stuetzmauer.geometrie.md",
       "art": "modul",
-      "kurz": "die Form einer Winkelstützmauer und ihre Körper.",
+      "kurz": "die Form einer Stützmauer und ihre Körper.",
       "stichworte": [
-        "Form",
-        "Form.B",
-        "Form.h_W",
-        "Form.x_R",
-        "Form.x_kopf",
-        "Form.dicke",
-        "Form.vorderseite",
+        "Bauart",
         "Koerper",
+        "Form",
+        "Form.vorderseite",
+        "Form.druckflaeche",
+        "Form.beton",
+        "Form.pruefen",
+        "Winkelform",
+        "Winkelform.B",
+        "Winkelform.h_W",
+        "Winkelform.x_R",
+        "Winkelform.x_kopf",
+        "Winkelform.dicke",
+        "Winkelform.alpha",
+        "Winkelform.vorderseite",
+        "Winkelform.druckflaeche",
+        "Winkelform.beton",
+        "Winkelform.pruefen",
+        "Gewichtsform",
+        "Gewichtsform.B",
+        "Gewichtsform.l_H",
+        "Gewichtsform.x_R",
+        "Gewichtsform.x_kopf",
+        "Gewichtsform.h_W",
+        "Gewichtsform.alpha",
+        "Gewichtsform.vorderseite",
+        "Gewichtsform.druckflaeche",
+        "Gewichtsform.bis",
+        "Gewichtsform.beton",
+        "Gewichtsform.pruefen",
         "pruefen",
         "ohne_boden",
-        "beton",
         "_lagen",
         "boden_hinten",
         "boden_vorn",
@@ -17614,11 +17817,13 @@
         "schreiben",
         "hinweise",
         "_gewichte",
+        "_gewicht_winkel",
         "_erddruck",
         "_sohlen",
-        "_posten",
+        "postentabelle",
         "_beton",
         "_plattenfaelle",
+        "_fugen",
         "_steifigkeit"
       ]
     },
@@ -17647,9 +17852,9 @@
         "Mauer.spiegel_vorn",
         "Mauer.spiegel_hinten",
         "ausschnitt",
-        "ebene",
+        "druckwand",
         "rueckseite",
-        "_lotrecht",
+        "_wand",
         "zuschlag",
         "vor_dem_fuss",
         "Gruppe",
@@ -17658,6 +17863,7 @@
         "Sohle.e",
         "Befund",
         "Befund.bereit",
+        "koerper",
         "einwirkungen",
         "_wasser_vorn_und_unten",
         "beiwert",
@@ -17665,6 +17871,10 @@
         "nur",
         "sohle",
         "summe_an_der_sohle",
+        "Betonfall",
+        "Betonfall.name",
+        "Betonfall.gamma",
+        "betonfaelle",
         "pruefen",
         "rechne"
       ]
@@ -17690,9 +17900,6 @@
         "Kragarm.andere",
         "Kragarm.laenge",
         "Kragarm.dicke",
-        "Plattenfall",
-        "Plattenfall.name",
-        "Plattenfall.gamma",
         "Posten",
         "Schnitt",
         "Schnitt.V",
@@ -17702,7 +17909,6 @@
         "Betonbefund",
         "Betonbefund.ohne_pressung",
         "beton",
-        "_faelle",
         "_in_der_wand",
         "_bis",
         "_in_der_platte",
@@ -17728,6 +17934,30 @@
       "stichworte": [
         "angaben",
         "sohltabelle"
+      ]
+    },
+    {
+      "name": "opencivil.stuetzmauer.unbewehrt",
+      "pfad": "Python/opencivil.stuetzmauer.unbewehrt.md",
+      "art": "modul",
+      "kurz": "die Nachweise im Beton einer Schwergewichtsmauer.",
+      "stichworte": [
+        "Fugennachweis",
+        "Fugennachweis.ergebnis",
+        "Fugennachweis.stelle",
+        "Fugennachweis.in_der_fuge",
+        "_dicke_schreiben",
+        "_ausmitte_schreiben",
+        "Druck",
+        "Druck.stelle",
+        "Druck.in_der_fuge",
+        "Klaffen",
+        "Klaffen.stelle",
+        "Klaffen.in_der_fuge",
+        "Abscheren",
+        "Abscheren.stelle",
+        "Abscheren.in_der_fuge",
+        "nachweise"
       ]
     },
     {

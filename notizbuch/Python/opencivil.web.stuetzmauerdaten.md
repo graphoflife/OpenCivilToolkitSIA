@@ -1,5 +1,5 @@
 ---
-erzeugt: 791396ceab4b
+erzeugt: 1a426365f1de
 art: modul
 tags: [modul]
 ---
@@ -14,9 +14,10 @@ Je Mauer die Zahlen ihres Schnitts, wie der Kern sie gerechnet hat
 Körper sein Gewicht und wo es angreift, und je Sohlfall die Pressung unter
 der Sohle – x ab der Vorderkante nach hinten –, die Resultierende und der
 Erddruck, der dort gilt: je Strecke der Druck aus Boden, veränderlicher
-Auflast und Wasser an der gedachten Ebene, die Tiefe ab der Oberkante der
-Mauer –, dazu die Bewehrung als Linien und Punkte. Dazu die Legende unter dem Bild ([[opencivil.web.anzeige]]) und
-die Hinweise des Kerns. Mauer, Gelände, Schichten und Wasserspiegel liest
+Auflast und Wasser an der gedachten Ebene oder an der Rückseite, die Tiefe
+ab der Oberkante der Mauer –, dazu die Bewehrung als Linien und Punkte,
+keine in einer Schwergewichtsmauer. Dazu die Legende unter dem Bild
+([[opencivil.web.anzeige]]) und die Hinweise des Kerns. Mauer, Gelände, Schichten und Wasserspiegel liest
 die Oberfläche aus dem Eintrag: so steht die Mauer auch da, solange sie
 nicht rechnet.
 
@@ -82,7 +83,7 @@ Die Zeile des gezeigten Sohlfalls: N, T und M an der Sohle, Ausmitte und grösst
 ### _legende
 
 ```python
-def _legende(befund: Befund) -> List[list]
+def _legende(befund: Befund, fuge: Fugenflaeche) -> List[list]
 ```
 
 Die Zeilen, die für jeden Sohlfall gelten.
@@ -110,6 +111,8 @@ Die Wahlen einer Stützmauer – je ein Schalter – und die Hilfe je Kapitel.
 - [[opencivil.erddruck.wand]]
 - [[opencivil.erddruck.werk]]
 - [[opencivil.projekt]]
+- [[opencivil.stuetzmauer.fugen]]
+- [[opencivil.stuetzmauer.geometrie]]
 - [[opencivil.stuetzmauer.hilfe]]
 - [[opencivil.stuetzmauer.kraefte]]
 - [[opencivil.stuetzmauer.schnitte]]

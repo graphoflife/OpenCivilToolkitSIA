@@ -92,7 +92,7 @@ def wirksame_breite(B: float, e: float) -> float:
     return max(0.0, B - 2.0 * abs(e))
 
 
-def _betrag(w: Zwischenwerte, e: Wert, name: str) -> Wert:
+def betrag_wert(w: Zwischenwerte, e: Wert, name: str) -> Wert:
     """``|e|`` als Wert, mit Betragsstrichen um das Zeichen."""
     return w.wert(name, rf"\left|{e.symbol}\right|", Groesse.aus_si(abs(e.groesse.si),
                                                                    e.groesse.anzeige),
@@ -126,7 +126,7 @@ def kippen_schreiben(p: Protokoll, w: Zwischenwerte, *, e_x: Wert, B_x: Wert,
     Einheit der Ausmitte.
     """
     if B_y is None or e_y is None:
-        betrag = _betrag(w, e_x, "e_betrag")
+        betrag = betrag_wert(w, e_x, "e_betrag")
         e_gr = _grenze(w, "e_gr", "e_{gr}", KIPPGRENZE * B_x.groesse.si, e_x)
         p.formel(e_gr, r"\frac{@B}{3}", {"B": B_x},
                  titel=T("Grenzausmitte: die doppelte Kernweite"), referenz=REFERENZ_KIPPEN,
@@ -156,7 +156,7 @@ def kern_schreiben(p: Protokoll, w: Zwischenwerte, *, e_x: Wert, B_x: Wert,
     ``|e_x|/B_x + |e_y|/B_y ≤ 1/6``. Zurück kommt der Vergleich.
     """
     if B_y is None or e_y is None:
-        betrag = _betrag(w, e_x, "e_betrag")
+        betrag = betrag_wert(w, e_x, "e_betrag")
         kern = _grenze(w, "e_K", "e_K", KERN * B_x.groesse.si, e_x)
         p.formel(kern, r"\frac{@B}{6}", {"B": B_x}, titel=T("Kernweite"),
                  referenz=REFERENZ_KERNFORM, name="Kernweite am Streifen")

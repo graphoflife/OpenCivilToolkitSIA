@@ -160,6 +160,12 @@ def beispiel() -> Projekt:
     winkel = projekt.stuetzmauer(T("Winkelstützmauer"), l_H=2.1)
     winkel.schicht(T("Kies, sandig"), d=3.4, boden=kies.kennung)
     winkel.schicht(T("Moräne"), d=6.0, boden=moraene.kennung)
+    # Daneben eine Schwergewichtsmauer von 3 m im selben Boden, unbewehrt,
+    # vorn stärker geneigt als hinten -- am knappsten im Kern der Sohle.
+    schwer = projekt.stuetzmauer(T("Schwergewichtsmauer"), bauart="gewicht", H=3.0, d_o=0.5,
+                                 a_V=1.1, a_H=0.4)
+    schwer.schicht(T("Kies, sandig"), d=2.4, boden=kies.kennung)
+    schwer.schicht(T("Moräne"), d=6.0, boden=moraene.kennung)
     # Ihr Grundbruch und ihre Setzung bekommen ihre Kennungen gleich, wie
     # nach jeder Tat in der Seite.
     projekt.gebundene_vergeben()

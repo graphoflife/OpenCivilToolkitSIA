@@ -1,5 +1,5 @@
 ---
-erzeugt: e512b716b5d3
+erzeugt: 8ac52130c3a9
 art: modul
 tags: [modul]
 ---
@@ -33,11 +33,13 @@ und Setzung rechnen ihre Apps, an die die Mauer sie gibt
 ## Module
 
 - [[opencivil.stuetzmauer.baugrund]] – die Nachweise einer Stützmauer an der Sohle: Kippen und Kern.
-- [[opencivil.stuetzmauer.bauteil]] – eine Winkelstützmauer im Rechenwerk.
+- [[opencivil.stuetzmauer.bauteil]] – eine Stützmauer im Rechenwerk.
 - [[opencivil.stuetzmauer.beton]] – die Nachweise in Wand und Fussplatte einer Winkelstützmauer.
-- [[opencivil.stuetzmauer.geometrie]] – die Form einer Winkelstützmauer und ihre Körper.
+- [[opencivil.stuetzmauer.fugen]] – die Fugen in einer Schwergewichtsmauer.
+- [[opencivil.stuetzmauer.geometrie]] – die Form einer Stützmauer und ihre Körper.
 - [[opencivil.stuetzmauer.herleitung]] – wie eine Stützmauer ihre Rechnung aufschreibt.
 - [[opencivil.stuetzmauer.hilfe]] – was hinter dem Fragezeichen einer Stützmauer steht.
 - [[opencivil.stuetzmauer.kraefte]] – was auf eine Stützmauer wirkt und was davon an der Sohle ankommt.
 - [[opencivil.stuetzmauer.schnitte]] – die Schnitte in Wand und Fussplatte einer Winkelstützmauer.
 - [[opencivil.stuetzmauer.uebersicht]] – was über der Nachweistabelle einer Stützmauer steht.
+- [[opencivil.stuetzmauer.unbewehrt]] – die Nachweise im Beton einer Schwergewichtsmauer.

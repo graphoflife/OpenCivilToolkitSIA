@@ -1,10 +1,10 @@
 ---
-erzeugt: 9c4cca668f1b
+erzeugt: 3dc209090033
 art: thema
 tags: [thema]
 ---
 > [!abstract] Stützmauern
-> 21 Formeln, in der Folge, in der gerechnet wird.
+> 24 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -24,11 +24,14 @@ tags: [thema]
 14. [[Grösste Pressung im Kern]]
 15. [[Kleinste Pressung im Kern]]
 16. [[Relative Steifigkeit]]
-17. [[Raumlast des Grundwassers]]
-18. [[Beiwert des Erdwiderstands nach Coulomb]]
-19. [[Erdwiderstand über die Tiefe]]
-20. [[Bemessungswert des Erdwiderstands]]
-21. [[Bemessungswert des Grundwasserdrucks]]
+17. [[Breite der Sohle einer Schwergewichtsmauer]]
+18. [[Raumlast des unbewehrten Betons einer Stützmauer]]
+19. [[Gewicht einer Schwergewichtsmauer]]
+20. [[Raumlast des Grundwassers]]
+21. [[Beiwert des Erdwiderstands nach Coulomb]]
+22. [[Erdwiderstand über die Tiefe]]
+23. [[Bemessungswert des Erdwiderstands]]
+24. [[Bemessungswert des Grundwasserdrucks]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -58,3 +61,10 @@ Beiwerten ([[Kräfte an der Sohle einer Stützmauer]]). Damit prüft die Mauer
 das [[Kippen]] und die [[Resultierende im Kern]]. Grundbruch, [[Gleiten]]
 und [[Setzung]] rechnen in ihren eigenen Apps, an die Mauer gebunden. Ob der
 ganze Hang mit der Mauer abrutscht, rechnet die App «Böschung».
+
+**Eine Schwergewichtsmauer** hat keine Fussplatte: ihr eigenes Gewicht hält
+sie ([[Gewicht einer Schwergewichtsmauer]]). Der Erddruck wirkt direkt auf
+ihre Rückseite, mit der Reibung einer rauen Wand. An der Sohle rechnet sie
+wie die Winkelstützmauer; statt einer Bewehrung prüft sie ihre Fugen:
+[[Exzentrischer Druck in der Mauer]], [[Klaffende Fuge in der Mauer]] und
+[[Abscheren in der Mauer]].

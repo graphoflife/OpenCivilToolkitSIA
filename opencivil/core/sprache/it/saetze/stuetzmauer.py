@@ -75,18 +75,6 @@ SAETZE: Dict[str, str] = {
     "Erdwiderstand vor dem Fuss, R_d": "[Erdwiderstand:Sg] davanti al piede, R_d",
     "Fussplatte": "Soletta di base",
     (
-        "Für Grundbruch und Gleiten: das Gewicht günstig, ohne die veränderliche Auflast auf der "
-        "Fussplatte."):
-        (
-            "Per [Grundbruch:il] e [Gleiten:il]: il peso favorevole, senza [Auflast:il] variabile "
-            "sulla soletta di base."),
-    (
-        "Für Grundbruch und Gleiten: das Gewicht ungünstig, mit der veränderlichen Auflast auf der"
-        " Fussplatte."):
-        (
-            "Per [Grundbruch:il] e [Gleiten:il]: il peso sfavorevole, con [Auflast:il] variabile "
-            "sulla soletta di base."),
-    (
         "Für das Kippen, Grenzzustand Typ 1: das Gewicht günstig; eine veränderliche lotrechte "
         "Last zählt nur, wo sie die Ausmitte vergrössert."):
         (
@@ -131,8 +119,6 @@ SAETZE: Dict[str, str] = {
     "Kräfte an der Sohle": "Forze alla base",
     "Körper": "Corpo",
     "Last am Kopf": "[Last:Sg] in testa",
-    "Lastbeiwert der veränderlichen Lasten auf der Fussplatte und am Kopf":
-        "Coefficiente di [Last:sg] [Last:dei] variabili sulla soletta di base e in testa",
     "Lastbeiwert des Auftriebs, günstig": "Coefficiente di [Last:sg] della sottospinta, favorevole",
     "Lastbeiwert des Wassers für das Kippen":
         "Coefficiente di [Last:sg] dell’acqua per il ribaltamento",
@@ -213,8 +199,6 @@ SAETZE: Dict[str, str] = {
     "Wasserdruck hinten": "Pressione dell’acqua dietro",
     "Wasserdruck vorn": "Pressione dell’acqua davanti",
     "Wo das Gewicht ungünstig wirkt": "Dove il peso agisce sfavorevolmente",
-    "auf dem Gelände hinter der Mauer; über der Fussplatte zählt q_Q nur, wo sie schadet":
-        "sul terreno dietro il muro; sopra la soletta di base q_Q conta solo dove è sfavorevole",
     "der Wasserdruck wirkt hinten und vorn, der Auftrieb unter der Sohle":
         (
             "la pressione dell’acqua agisce dietro e davanti, la sottospinta sotto "
@@ -433,14 +417,6 @@ SAETZE: Dict[str, str] = {
         "Esaminato al filo e in {n} punti fino all’estremità libera; qui quello determinante.",
     "Geschnitten d_v/2 vom Anschnitt und an {n} Stellen weiter aussen; hier die massgebende.":
         "Esaminato a d_v/2 dal filo e in {n} punti più all’esterno; qui quello determinante.",
-    (
-        "Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt "
-        "in der Regel mindestens der erhöhte aktive Erddruck ({stelle}). Mit ihm rechnen auch Wand"
-        " und Fussplatte."):
-        (
-            "In esercizio il muro si sposta meno, e dietro di esso si compatta: lì vale di regola "
-            "almeno [Erddruck:il] attiva maggiorata ({stelle}). Con essa si calcolano anche "
-            "[Wand:il] e la soletta di base."),
     "In Wand und Fussplatte, auf jeder Seite": "[Wand:Nel] e nella soletta di base, su ogni faccia",
     "Kräfte in Wand und Fussplatte": "Forze [Wand:nel] e nella soletta di base",
     "Massgebend: {fall}. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».":
@@ -548,4 +524,185 @@ SAETZE: Dict[str, str] = {
             "contano – per impostazione, non verificato [Norm:nel]."),
     "Hier kragt nichts aus.": "Qui non sporge nulla.",
     "Pressung unter der Sohle, bemessen": "Pressione sotto [Fundamentsohle:il], con i coefficienti",
+    "Ausladung der Rückseite nach unten": "Sporgenza della faccia posteriore verso il basso",
+    "Ausladung der Vorderseite nach unten": "Sporgenza della faccia anteriore verso il basso",
+    "Ausladung hinten": "Sporgenza posteriore",
+    "Ausladung vorn": "Sporgenza anteriore",
+    "Ausmitte in der Fuge": "[Ausmitte:Sg] nel giunto",
+    "Beiwert der Reibung, Betonierfuge {flaeche}":
+        "Coefficiente di attrito, giunto di ripresa {flaeche}",
+    "Betonierfugen": "Giunti di ripresa",
+    "Boden auf der Vorderseite": "[Boden:Sg] sulla faccia anteriore",
+    "Breite der Mauer oben": "Larghezza del muro in alto",
+    "Der Beton ist nicht nachbehandelt": "La superficie [Beton:del] resta senza trattamento",
+    (
+        "Der Boden auf einer geneigten Vorderseite zählt als Gewicht, über dem Grundwasser mit γ, "
+        "darunter mit γ_g. Ein Gewicht im Abstand x von der Vorderkante dreht mit G · (B/2 − x) um"
+        " die Mitte der Sohle."):
+        (
+            "[Boden:Il] su una faccia anteriore inclinata conta come peso, sopra [Grundwasser:il] "
+            "con γ, sotto con γ_g. Un peso alla distanza x [Kante:dal] anteriore ruota con G · "
+            "(B/2 − x) attorno al centro [Fundamentsohle:del]."),
+    (
+        "Der Erddruck wirkt direkt auf die Rückseite der Mauer, geneigt, wo sie es ist, mit der "
+        "Reibung einer rauen Wand ({stelle})."):
+        (
+            "[Erddruck:Il] agisce direttamente sulla faccia posteriore del muro, inclinata dove lo"
+            " è la faccia, con l’attrito di un muro ruvido ({stelle})."),
+    "Dicke der Mauer in der Fuge": "Spessore del muro al giunto",
+    "Die Ausmitte höchstens so gross, wie der Beton trägt":
+        "[Ausmitte:Sg] al massimo quanto [Beton:il] può portare",
+    "Die Fuge klafft höchstens bis zur Mitte": "Il giunto si apre al massimo fino a metà",
+    (
+        "Die Fugen, z ab der Oberkante: Dicke, Kräfte im Fall mit der grössten Ausmitte und die "
+        "Ausmitte im Gebrauch"):
+        (
+            "I giunti, z dall’alto: spessore, forze nel caso con la massima [Ausmitte:sg] e "
+            "[Ausmitte:sg] in esercizio"),
+    "Die Oberfläche ist stark aufgeraut": "La superficie è fortemente irruvidita",
+    "Die Resultierende verlässt die Fuge: nichts drückt sie zusammen.":
+        "La risultante esce dal giunto: nulla lo comprime.",
+    "Die Rückseite läuft mit a_H = {a_H:g} m so weit nach vorn, dass unten keine Breite bleibt.":
+        (
+            "Con a_H = {a_H:g} m la faccia posteriore avanza tanto che in basso non resta alcuna "
+            "larghezza."),
+    "Druck in der Fuge, hier positiv": "Compressione nel giunto, qui positiva",
+    "Druckfestigkeit des unbewehrten Betons": "[Druckfestigkeit:Sg] [Beton:del] non armato",
+    "Eine bewehrte Wand auf einer Fussplatte: der Boden auf der Platte hält sie.":
+        "Un muro armato su una soletta di base: [Boden:il] sulla soletta lo trattiene.",
+    "Eine dicke Mauer aus unbewehrtem Beton: ihr eigenes Gewicht hält sie.":
+        "Un muro spesso in [Beton:sg] non armato: il suo stesso peso lo trattiene.",
+    "Exzentrischer Druck in der Mauer": "Compressione eccentrica nel muro",
+    "Für Grundbruch und Gleiten: das Gewicht günstig, ohne die veränderlichen lotrechten Lasten.":
+        (
+            "Per [Grundbruch:il] e [Gleiten:il]: il peso favorevole, senza [Last:i] verticali "
+            "variabili."),
+    (
+        "Für Grundbruch und Gleiten: das Gewicht ungünstig, mit den veränderlichen lotrechten "
+        "Lasten."):
+        (
+            "Per [Grundbruch:il] e [Gleiten:il]: il peso sfavorevole, con [Last:i] verticali "
+            "variabili."),
+    "Gedrückte Breite der Fuge": "Larghezza compressa del giunto",
+    "Gewicht der Mauer": "Peso del muro",
+    "Grenze der Ausmitte im Gebrauch": "Limite [Ausmitte:del] in esercizio",
+    "Grösste Ausmitte, die der Beton trägt": "Massima [Ausmitte:sg] che [Beton:il] può portare",
+    (
+        "Im Gebrauch darf eine Fuge in der Mauer höchstens bis zur Mitte klaffen – nach Vorgabe, "
+        "nicht nachgeschlagen: beim unbewehrten Beton ({stelle}) steht keine Grenze."):
+        (
+            "In esercizio un giunto nel muro può aprirsi al massimo fino a metà – secondo "
+            "indicazione, non cercato nella fonte: per [Beton:il] non armato ({stelle}) non è dato"
+            " alcun limite."),
+    (
+        "Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt "
+        "in der Regel mindestens der erhöhte aktive Erddruck ({stelle}). Mit ihm rechnet auch der "
+        "Beton."):
+        (
+            "In esercizio il muro si sposta meno, e dietro di esso si compatta: lì vale di regola "
+            "almeno [Erddruck:il] attiva maggiorata ({stelle}). Con essa si calcola anche "
+            "[Beton:il]."),
+    "Klaffende Fuge in der Mauer": "Giunto aperto nel muro",
+    "Kräfte in der Mauer": "Forze nel muro",
+    "Lastbeiwert der veränderlichen Lasten ausser dem Erddruck":
+        "Coefficiente di [Last:sg] [Last:dei] variabili diversi [Erddruck:dal]",
+    "Massgebend: {fall}.": "Determinante: {fall}.",
+    "Mauer|koerper": "Muro",
+    "Moment um die Mitte der Fuge, positiv nach vorn":
+        "[Moment:Sg] attorno al centro del giunto, positivo in avanti",
+    "Nicht gerechnet ist der Druck, den das Verdichten hinter der Mauer gibt ({stelle}).":
+        "Non è calcolata la pressione dovuta alla compattazione dietro il muro ({stelle}).",
+    "Normalkraft in der Fuge": "[Normalkraft:Sg] nel giunto",
+    (
+        "Ohne Bewehrung verteilt nichts die Risse aus Schwinden und Temperatur: Dilatationsfugen "
+        "quer zur Mauer helfen ({stelle})."):
+        (
+            "Senza [Bewehrung:sg] nulla distribuisce [Riss:i] dovute [Schwinden:al] e alla "
+            "temperatura: aiutano giunti di dilatazione trasversali al muro ({stelle})."),
+    "Ohne Druck in der Fuge hebt die Mauer dort ab.":
+        "Senza compressione nel giunto il muro lì si solleva.",
+    "Raumlast des unbewehrten Betons": "Peso per volume [Beton:del] non armato",
+    "Rückseite": "Faccia posteriore",
+    "Schon mittig trägt der Beton die Normalkraft nicht.":
+        "Anche se centrato, [Normalkraft:il] è troppo grande per [Beton:il].",
+    (
+        "So viel weiter hinten als oben steht die Rückseite an der Sohle; negativ, wo sich die "
+        "Mauer an den Boden lehnt"):
+        (
+            "Di quanto la faccia posteriore sta più indietro alla base che in alto; negativo dove "
+            "il muro si addossa [Boden:al]"),
+    "So viel weiter vorn als oben steht die Vorderseite an der Sohle":
+        "Di quanto la faccia anteriore sta più avanti alla base che in alto",
+    "Tiefe der Fuge unter der Oberkante der Mauer":
+        "Profondità del giunto sotto la sommità del muro",
+    "Was über der Fuge wirkt, charakteristisch, und die Beiwerte":
+        "Ciò che agisce sopra il giunto, caratteristico, e i coefficienti",
+    "auf dem Gelände hinter der Mauer; über einer Fussplatte zählt q_Q nur, wo sie schadet":
+        "sul terreno dietro il muro; sopra una soletta di base q_Q conta solo dove è sfavorevole",
+    "der Erddruck wirkt direkt auf sie, mit der Reibung einer rauen Wand ({stelle})":
+        (
+            "[Erddruck:il] agisce direttamente su di essa, con l’attrito di un muro ruvido "
+            "({stelle})"),
+    "glatt|fuge": "liscio",
+    "rau|fuge": "ruvido",
+    "sehr glatt": "molto liscio",
+    "verzahnt": "dentato",
+    (
+        "wie weit die Rückseite unten weiter hinten steht als oben; negativ lehnt sich die Mauer "
+        "an den Boden, und der Erddruck wird kleiner"):
+        (
+            "di quanto la faccia posteriore sta più indietro in basso che in alto; se negativo, il"
+            " muro si addossa [Boden:al] e [Erddruck:il] diminuisce"),
+    (
+        "wie weit die Vorderseite unten weiter vorn steht als oben: das hilft am meisten, weil es "
+        "die Kante, um die die Mauer kippt, nach vorn rückt"):
+        (
+            "di quanto la faccia anteriore sta più avanti in basso che in alto: è ciò che aiuta di"
+            " più, perché sposta in avanti [Kante:il] attorno a cui il muro si ribalta"),
+    "{z:.2f} m unter der Oberkante der Mauer.": "{z:.2f} m sotto la sommità del muro.",
+    "Abscheren in der Mauer": "[Schub:Sg] nel muro",
+    "Gegen eine Schalung aus Stahl, Kunststoff oder behandeltem Holz betoniert":
+        "Gettato contro una cassaforma in acciaio, plastica o [Holz:sg] trattato",
+    "Schub gegen Widerstand der Fuge": "[Schub:Sg] contro [Widerstand:il] del giunto",
+    "Schub in der Fuge": "[Schub:Sg] nel giunto",
+    "Schubfestigkeit der Fuge": "[Scherfestigkeit:Sg] del giunto",
+    "Schubnocken, mindestens 10 mm tief": "Denti profondi almeno 10 mm",
+    (
+        "Unbewehrter Beton passt für massive Teile, die vor allem Druck tragen, ohne wesentliches "
+        "Erdbeben und ohne Zwang ({stelle}). Seine Zugfestigkeit zählt nicht."):
+        (
+            "[Beton:Il] non armato è adatto a elementi massicci soprattutto compressi, senza "
+            "[Erdbeben:sg] rilevante e senza [Zwängung:sg] ({stelle}). [Zugfestigkeit:Il] non "
+            "conta."),
+    "Widerstand gegen Abscheren": "[Widerstand:Sg] del giunto [Schub:al]",
+    "wo eine Etappe auf der andern steht: je rauer, desto mehr Schub trägt die Fuge ({stelle})":
+        (
+            "dove una tappa di getto poggia su un’altra: più il giunto è ruvido, meglio porta "
+            "[Schub:il] ({stelle})"),
+    (
+        "Der Beton zieht nicht: die Druckzone liegt mitten um die Resultierende und ist d − 2·|e| "
+        "breit. Mit ihrer vollen Festigkeit folgt daraus die grösste Ausmitte."):
+        (
+            "[Beton:Il] non porta trazione: [Druckzone:il] è centrata sulla risultante ed è larga "
+            "d − 2·|e|. Con la sua piena [Druckfestigkeit:sg] ne segue la massima [Ausmitte:sg]."),
+    "Beiwert der Haftung, Betonierfuge {flaeche}":
+        "Coefficiente di adesione, giunto di ripresa {flaeche}",
+    (
+        "Geschnitten in {n} waagrechten Fugen gleichen Abstands, die unterste an der Sohle; hier "
+        "die massgebende."):
+        (
+            "Esaminato in {n} giunti equidistanti e orizzontali, il più basso alla base; qui "
+            "quello determinante."),
+    (
+        "Geschnitten wird in {n} waagrechten Fugen gleichen Abstands. Über jeder wirkt, was an der"
+        " Sohle auf die ganze Mauer wirkt, mit dem Erddruck für Beton und Gebrauch; auch in die "
+        "Fuge drückt das Wasser. Gerechnet wird mit γ_G,sup = {sup:.2f} und γ_G,inf = {inf:.2f}, "
+        "je mit und ohne die veränderliche Normalkraft am Kopf mit γ_Q = {Q:.2f} – nach Vorgabe, "
+        "nicht nachgeschlagen."):
+        (
+            "Il muro si esamina in {n} giunti equidistanti e orizzontali. Sopra ciascuno agisce "
+            "ciò che agisce alla base su tutto il muro, con [Erddruck:il] per [Beton:il] e "
+            "l’esercizio; l’acqua preme anche nel giunto. Si calcola con γ_G,sup = {sup:.2f} e "
+            "γ_G,inf = {inf:.2f}, sia con sia senza [Normalkraft:il] variabile in testa con γ_Q = "
+            "{Q:.2f} – secondo indicazione, non cercato nella fonte."),
 }

@@ -25,7 +25,7 @@ WAS WIRKT (nach Vorgabe, dem Benutzer am 2026-12-22 vorgeschlagen):
   hilft der Biegung und der Querkraft.
 - Auf die Fussplatte wirken von oben ihr Gewicht, der Boden darauf und die
   Auflast, am hinteren Ende die lotrechte Komponente des Erddrucks, von unten
-  die Pressung und der Auftrieb. Ihre Fälle (:class:`Plattenfall`): das
+  die Pressung und der Auftrieb. Ihre Fälle (:func:`~.kraefte.betonfaelle`): das
   Gewicht ungünstig und günstig, je mit jeder Auswahl der veränderlichen
   lotrechten Lasten; Pressung und Lasten tragen im selben Fall dieselben
   Beiwerte. Die waagrechten Kräfte in der Platte zählen nicht: vorn drückt
@@ -53,7 +53,7 @@ import math
 from dataclasses import dataclass, replace
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import T, beschriftung, normstelle, verbunden
+from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.wahl import Wahl
 from opencivil.erddruck import wand as erddruck
 from opencivil.fundament.geometrie import Querschnittsform
@@ -62,10 +62,9 @@ from opencivil.nachweis import konstruktive_regeln
 from opencivil.nachweis.querkraft_ohne_buegel import Widerstandspunkt, widerstand
 from opencivil.querschnitt.platte import Richtung
 from opencivil.stuetzmauer import geometrie
-from opencivil.stuetzmauer.geometrie import TOLERANZ, Form, Koerper
+from opencivil.stuetzmauer.geometrie import TOLERANZ, Koerper, Winkelform
 from opencivil.stuetzmauer.kraefte import (
-    TRAGSICHERHEIT, Befund, Einwirkung, Gruppe, Mauer, Sohle, auswahlen, beiwert, nur, rueckseite,
-    summe_an_der_sohle,
+    Befund, Betonfall, Gruppe, Mauer, betonfaelle, rueckseite,
 )
 
 #: So viele Schnitte legt die Rechnung ausser dem ersten auf einen Kragarm.
@@ -134,7 +133,7 @@ class Bewehrung:
         davor = self.phi_l if self.laengs is Laengslage.AUSSEN else 0.0
         return h - self.c[lage] - davor - self.phi[lage] / 2.0
 
-    def pruefen(self, form: Form) -> List[str]:
+    def pruefen(self, form: Winkelform) -> List[str]:
         """Ob beide Lagen mit ihren Längseisen in Wand und Platte passen, sonst je ein Satz."""
         def braucht(wand: bool) -> float:
             return sum(self.c[lage] + self.phi[lage] + self.phi_l
@@ -176,35 +175,12 @@ class Kragarm(Wahl):
         return {Kragarm.WAND: Lage.WAND_VORN, Kragarm.VORN: Lage.PLATTE_OBEN,
                 Kragarm.HINTEN: Lage.PLATTE_UNTEN}[self]
 
-    def laenge(self, form: Form) -> float:
+    def laenge(self, form: Winkelform) -> float:
         return {Kragarm.WAND: form.h_W, Kragarm.VORN: form.l_V, Kragarm.HINTEN: form.l_H}[self]
 
-    def dicke(self, form: Form, s: float) -> float:
+    def dicke(self, form: Winkelform, s: float) -> float:
         """Die Dicke im Abstand ``s`` vom Anschnitt."""
         return form.dicke(form.h_W - s) if self is Kragarm.WAND else form.h_F
-
-
-@dataclass(frozen=True)
-class Plattenfall:
-    """Mit welchen Beiwerten die Fussplatte gerechnet wird, und die Summe an der Sohle."""
-
-    sohle: Sohle
-    dazu: Tuple[str, ...]
-    """Welche veränderlichen lotrechten Lasten zählen."""
-
-    @property
-    def name(self) -> str:
-        fall = self.sohle.fall.beschriftung
-        if not self.dazu:
-            return T("{fall}, ohne veränderliche lotrechte Last", fall=fall)
-        return T("{fall}, mit: {lasten}", fall=fall, lasten=verbunden(self.dazu, ", "))
-
-    def gamma(self, gruppe: Gruppe, name: str = "") -> float:
-        """Der Beiwert einer Gruppe -- bei den veränderlichen lotrechten Lasten der Last ``name``."""
-        for e, gamma in self.sohle.posten:
-            if e.gruppe is gruppe and (not name or e.name == name):
-                return gamma
-        return 0.0
 
 
 @dataclass(frozen=True)
@@ -229,7 +205,7 @@ class Schnitt:
     s: float
     h: float
     posten: Tuple[Posten, ...]
-    fall: Optional[Plattenfall]
+    fall: Optional[Betonfall]
     """Der Fall der Fussplatte -- ``None`` an der Wand, dort gibt es nur einen."""
 
     @property
@@ -263,11 +239,11 @@ class Betonbefund:
     wanddruck: erddruck.Befund
     """Der Erddruck auf die Rückseite der Wand."""
 
-    faelle: Tuple[Plattenfall, ...]
+    faelle: Tuple[Betonfall, ...]
     """Die Fälle der Fussplatte -- siehe Dateikopf."""
 
     @property
-    def ohne_pressung(self) -> Optional[Plattenfall]:
+    def ohne_pressung(self) -> Optional[Betonfall]:
         """Ein Fall, dessen Resultierende die Sohle verlässt -- ``None``, wo es keinen gibt."""
         return next((f for f in self.faelle if f.sohle.pressung is None), None)
 
@@ -278,20 +254,7 @@ def beton(b: Befund, bewehrung: Bewehrung) -> Betonbefund:
         b.mauer, bewehrung, tuple(b.koerper),
         sum(e.N for e in b.einwirkungen_gebrauch
             if e.gruppe in (Gruppe.ERDDRUCK, Gruppe.ERDDRUCK_Q)),
-        erddruck.rechne(rueckseite(b.mauer)), tuple(_faelle(b.mauer, b.einwirkungen_gebrauch)))
-
-
-def _faelle(m: Mauer, einwirkungen: Sequence[Einwirkung]) -> List[Plattenfall]:
-    """Die Fälle der Fussplatte -- siehe Dateikopf. Der Erdwiderstand zählt in keinem."""
-    alle = [e for e in einwirkungen if e.gruppe is not Gruppe.WIDERSTAND]
-    faelle = []
-    for fall in TRAGSICHERHEIT:
-        posten = [(e, m.beiwerte.gamma_Q if e.gruppe is Gruppe.AUFLAST
-                   else beiwert(m, fall, e.gruppe)) for e in alle]
-        faelle += [Plattenfall(summe_an_der_sohle(m, fall, nur(posten, auswahl)),
-                               tuple(alle[i].name for i in auswahl))
-                   for auswahl in auswahlen(posten)]
-    return faelle
+        erddruck.rechne(rueckseite(b.mauer)), betonfaelle(b.mauer, b.einwirkungen_gebrauch))
 
 
 def _in_der_wand(b: Betonbefund, s: float) -> List[Posten]:
@@ -324,7 +287,7 @@ def _bis(strecken: Sequence[erddruck.Strecke], z: float) -> List[erddruck.Streck
     return heraus
 
 
-def _in_der_platte(b: Betonbefund, fall: Plattenfall, arm: Kragarm, s: float) -> List[Posten]:
+def _in_der_platte(b: Betonbefund, fall: Betonfall, arm: Kragarm, s: float) -> List[Posten]:
     """
     Was auf dem Teil der Fussplatte jenseits des Schnitts wirkt, ``s`` vom
     Anschnitt: die Gewichte mit γ_G, was die Sohle drückt, schon bemessen.
@@ -374,7 +337,7 @@ def _in_der_platte(b: Betonbefund, fall: Plattenfall, arm: Kragarm, s: float) ->
     return posten
 
 
-def stellen(arm: Kragarm, form: Form, erster: float = 0.0) -> List[float]:
+def stellen(arm: Kragarm, form: Winkelform, erster: float = 0.0) -> List[float]:
     """Wo geschnitten wird, als Abstand vom Anschnitt -- leer, wo der erste jenseits des Endes liegt."""
     L = arm.laenge(form)
     if L - erster <= TOLERANZ:

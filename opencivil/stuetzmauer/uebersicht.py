@@ -18,12 +18,18 @@ from opencivil.core.protokoll import GleichungBlock, TabellenBlock
 from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.stuetzmauer.bauteil import Stuetzmauer
+from opencivil.stuetzmauer.geometrie import Bauart
 from opencivil.stuetzmauer.kraefte import Befund
 
 
+#: Welche Masse über der Nachweistabelle stehen, je Bauart.
+MASSE = {Bauart.WINKEL: ("H", "l_V", "d_u", "l_H", "h_F", "t"),
+         Bauart.GEWICHT: ("H", "d_o", "a_V", "a_H", "t")}
+
+
 def angaben(mauer: Stuetzmauer, werte: Dict[str, Wert]) -> GleichungBlock:
-    """Höhe, Fussplatte und Tiefe der Sohle, wie sie gerechnet wurden -- was fehlt, fehlt."""
-    ids = [mauer.definitionen[kurz].id for kurz in ("H", "l_V", "d_u", "l_H", "h_F", "t")]
+    """Die Masse der Mauer und die Tiefe der Sohle, wie sie gerechnet wurden -- was fehlt, fehlt."""
+    ids = [mauer.definitionen[kurz].id for kurz in MASSE[mauer.bauart]]
     return GleichungBlock(latex=r" \qquad ".join(angabe(werte[i]) for i in ids if i in werte),
                           titel=T("Angaben zur Stützmauer"))
 

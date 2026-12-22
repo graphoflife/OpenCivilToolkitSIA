@@ -2,11 +2,11 @@
 opencivil/projekt/stuetzmauer.py -- eine Stützmauer, wie die Oberfläche sie beschreibt.
 
 VERANTWORTUNG:
-Der :class:`StuetzmauerEintrag` als speicherbare Datenklasse: die Masse der
-Mauer, Gelände und Auflast, die Schichten ab der Oberkante der Mauer -- je
+Der :class:`StuetzmauerEintrag` als speicherbare Datenklasse: die Bauart
+(:class:`~opencivil.stuetzmauer.geometrie.Bauart`) und die Masse der Mauer, Gelände und Auflast, die Schichten ab der Oberkante der Mauer -- je
 mit Dicke, Boden und Verhalten, wie beim Erddruck --, das Grundwasser hinten
 und vorn, die Lasten am Kopf, welcher Erddruck gilt, die Bewehrung je Lage
-und längs, und die Beiwerte, dazu die des Grundbruchs und s_zul der Setzung, wie beim Fundament. Kombinationen
+und längs oder, unbewehrt, wie rau die Betonierfugen sind, und die Beiwerte, dazu die des Grundbruchs und s_zul der Setzung, wie beim Fundament. Kombinationen
 gibt es keine: der Kern bildet sie (:mod:`opencivil.stuetzmauer.kraefte`).
 
 DIE GEBUNDENEN EINTRÄGE:
@@ -27,6 +27,8 @@ Boden des Projekts, ohne Grundwasser: die Mauer, deren Handrechnung die
 Tests nachrechnen. Der Erddruck aktiv für die Standsicherheit, erhöht aktiv
 für den Beton und im Gebrauch; die Beiwerte aus dem Kern. Die Bewehrung so,
 dass diese Mauer hält, die Längseisen innen, die Rissanforderung normal.
+Eine Schwergewichtsmauer lädt unten vorn 1.80 m und hinten 0.60 m aus, ihre
+Betonierfugen sind glatt.
 """
 
 from __future__ import annotations
@@ -50,8 +52,9 @@ from opencivil.projekt.felder import bereich
 from opencivil.projekt.fundament import GRUNDBRUCH_UND_SETZUNG, Bindung
 from opencivil.projekt.materialfelder import materialfeld
 from opencivil.projekt.meldung import ProjektFehler
-from opencivil.stuetzmauer.bauteil import VORGABEN
-from opencivil.stuetzmauer.geometrie import Form, pruefen
+from opencivil.stuetzmauer.bauteil import FORM, VORGABEN
+from opencivil.stuetzmauer.fugen import Fugenflaeche
+from opencivil.stuetzmauer.geometrie import Bauart, Form, pruefen
 from opencivil.stuetzmauer.kraefte import Beiwerte, Mauerdruck
 from opencivil.stuetzmauer.schnitte import Laengslage
 
@@ -61,7 +64,7 @@ _BEIWERTE = Beiwerte()
 
 @dataclass
 class StuetzmauerEintrag(MitSchichten, BauteilEintrag):
-    """Eine Winkelstützmauer mit ihrem Boden, je Meter -- siehe Dateikopf."""
+    """Eine Stützmauer mit ihrem Boden, je Meter -- siehe Dateikopf."""
 
     BEZEICHNUNG = T("Stützmauer")
     STAMM = T("Stützmauer")
@@ -73,6 +76,9 @@ class StuetzmauerEintrag(MitSchichten, BauteilEintrag):
 
     beton: str = materialfeld("beton")
     stahl: str = materialfeld("betonstahl")
+    """Nur für die Winkelstützmauer gebraucht."""
+
+    bauart: Bauart = Bauart.WINKEL
 
     H: float = bereich(4.0, heisst=T("Höhe H"), einheit=M, ueber=0.0)
     d_o: float = bereich(0.3, heisst=T("Dicke der Wand oben d_o"), einheit=M, ueber=0.0)
@@ -80,6 +86,12 @@ class StuetzmauerEintrag(MitSchichten, BauteilEintrag):
     h_F: float = bereich(0.4, heisst=T("Dicke der Fussplatte h_F"), einheit=M, ueber=0.0)
     l_V: float = bereich(0.7, heisst=T("Fussplatte vorn l_V"), einheit=M, ab=0.0)
     l_H: float = bereich(2.4, heisst=T("Fussplatte hinten l_H"), einheit=M, ab=0.0)
+    a_V: float = bereich(1.8, heisst=T("Ausladung vorn a_V"), einheit=M, ab=0.0)
+    a_H: float = bereich(0.6, heisst=T("Ausladung hinten a_H"), einheit=M)
+    """Negativ, wo sich die Rückseite an den Boden lehnt."""
+
+    fuge: Fugenflaeche = Fugenflaeche.GLATT
+    """Wie rau die Betonierfugen einer Schwergewichtsmauer sind."""
 
     beta: float = bereich(0.0, heisst=T("Neigung des Geländes β"), einheit=GRAD, ab=0.0,
                           unter=90.0)
@@ -184,12 +196,14 @@ class StuetzmauerEintrag(MitSchichten, BauteilEintrag):
 
     def form(self) -> Form:
         """Die Masse der Mauer, wie der Kern sie nimmt."""
-        return Form(self.H, self.d_o, self.d_u, self.h_F, self.l_V, self.l_H)
+        return FORM[self.bauart](**{f.kurz: getattr(self, f.kurz)
+                                    for f in VORGABEN[0].fuer(self)})
 
     def regeln(self, wo: str) -> Iterator[ProjektFehler]:
         """Was die Masse zusammen und Wand und Gelände unmöglich machen -- die Regeln stehen im Kern."""
-        saetze = pruefen(self.form(), self.t)
-        gelaende = regeln.grenze_wand(0.0, math.radians(self.beta))
+        form = self.form()
+        saetze = pruefen(form, self.t)
+        gelaende = regeln.grenze_wand(math.radians(form.alpha), math.radians(self.beta))
         for satz in (*saetze, *([] if gelaende is None else [gelaende])):
             yield ProjektFehler(ohne_punkt(satz), wo=wo, falsch=True)
 

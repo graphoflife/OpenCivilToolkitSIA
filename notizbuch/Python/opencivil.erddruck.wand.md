@@ -1,5 +1,5 @@
 ---
-erzeugt: a1808ec819ba
+erzeugt: d56893a94886
 art: modul
 tags: [modul]
 ---
@@ -641,6 +641,7 @@ Die Wand gerechnet – siehe Dateikopf. Was sie anhält, steht in den Meldungen 
 - [[opencivil.projekt.erddruck]]
 - [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.fugen]]
 - [[opencivil.stuetzmauer.geometrie]]
 - [[opencivil.stuetzmauer.kraefte]]
 - [[opencivil.stuetzmauer.schnitte]]

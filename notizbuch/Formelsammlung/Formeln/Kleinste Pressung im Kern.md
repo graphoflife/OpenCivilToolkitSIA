@@ -1,5 +1,5 @@
 ---
-erzeugt: e6d229cd4bec
+erzeugt: 2ac367613d29
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 8.4.4.5; Kap. 11.4"
@@ -24,7 +24,7 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $N_S$ | – | kN/m | Zwischenwert, [[Normalkraft an der Sohle]] |
-| $B$ | Breite der Sohle | m | [[Breite der Sohle einer Winkelstützmauer]], Vorgabe |
+| $B$ | Breite der Sohle | m | [[Breite der Sohle einer Winkelstützmauer]], [[Breite der Sohle einer Schwergewichtsmauer]], Vorgabe |
 | $M_S$ | – | kNm/m | Zwischenwert, [[Moment an der Sohle]] |
 | $N_d$ | – | kN | Zwischenwert |
 | $B_x$ | Länge der Sohle in x | m | Vorgabe |

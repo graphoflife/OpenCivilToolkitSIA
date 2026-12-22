@@ -1,20 +1,25 @@
 """
-opencivil/stuetzmauer/geometrie.py -- die Form einer Winkelstützmauer und ihre Körper.
+opencivil/stuetzmauer/geometrie.py -- die Form einer Stützmauer und ihre Körper.
 
 VERANTWORTUNG:
-Die Masse der Mauer (:class:`Form`), was an ihnen nicht stimmt
-(:func:`pruefen`), und die Körper, die auf die Sohle drücken: Wand und
-Fussplatte (:func:`beton`), der Boden auf der Platte hinten und vorn
+Die Masse der Mauer je Bauart (:class:`Winkelform`, :class:`Gewichtsform`),
+was an ihnen nicht stimmt (:func:`pruefen`), und die Körper, die auf die
+Sohle drücken: der Beton (:meth:`Form.beton`), der Boden dahinter und davor
 (:func:`boden_hinten`, :func:`boden_vorn`), je mit Gewicht und Lage
 (:class:`Koerper`).
 
 DIE MAUER IM SCHNITT:
 Je Meter. x zählt ab der Vorderkante der Sohle nach hinten, zum Boden, den
 die Mauer stützt; z ab der Oberkante der Mauer nach unten, bis zur Sohle in
-der Tiefe H. Die Rückseite der Wand ist lotrecht, die Vorderseite geneigt,
-wo die Wand unten dicker ist als oben. Das Gelände hinter der Mauer beginnt
-an ihrer Oberkante und steigt unter β; vorn liegt es waagrecht, die Sohle t
-darunter.
+der Tiefe H. Das Gelände hinter der Mauer beginnt an ihrer Oberkante und
+steigt unter β; vorn liegt es waagrecht, die Sohle t darunter.
+
+- Winkelstützmauer: eine Wand auf einer Fussplatte. Die Rückseite der Wand
+  ist lotrecht, die Vorderseite geneigt, wo die Wand unten dicker ist als
+  oben.
+- Schwergewichtsmauer: ein Trapez, oben d_o breit. Unten reicht die
+  Vorderseite um a_V weiter nach vorn, die Rückseite um a_H weiter nach
+  hinten -- negativ, wo sich die Mauer an den Boden lehnt.
 
 DER BODEN:
 Die Schichten liegen ab der Oberkante der Mauer waagrecht untereinander,
@@ -30,19 +35,92 @@ Zahlen, wie beim Erddruck (:mod:`opencivil.erddruck.wand`).
 from __future__ import annotations
 
 import math
+from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import List, Optional, Sequence, Tuple
 
 from opencivil.core.sprache import T
+from opencivil.core.wahl import Wahl
 from opencivil.erddruck.wand import Schicht
 
 #: Wie nah zwei Längen beieinander liegen dürfen, um als dieselbe zu gelten, in m.
 TOLERANZ = 1e-9
 
 
+class Bauart(Wahl):
+    """Womit die Mauer den Boden hält."""
+
+    WINKEL = ("winkel", T("Winkelstützmauer"),
+              T("Eine bewehrte Wand auf einer Fussplatte: der Boden auf der Platte hält sie."))
+    GEWICHT = ("gewicht", T("Schwergewichtsmauer"),
+               T("Eine dicke Mauer aus unbewehrtem Beton: ihr eigenes Gewicht hält sie."))
+
+
 @dataclass(frozen=True)
-class Form:
-    """Die Masse einer Winkelstützmauer -- siehe Dateikopf."""
+class Koerper:
+    """Ein Körper, der auf die Sohle drückt: sein Gewicht je Meter und wo es angreift."""
+
+    kurz: str
+    name: str
+    zeichen: str
+    """Sein Zeichen in der Herleitung, etwa ``G_W``."""
+
+    G: float
+    """In kN/m."""
+
+    x: float
+    """Ab der Vorderkante der Sohle, in m."""
+
+
+class Form(ABC):
+    """Was die Rechnung an der Sohle von jeder Bauart braucht -- siehe Dateikopf."""
+
+    VORN: str
+    """Wie der Boden heisst, der vorn auf ihr liegt."""
+
+    H: float
+    """Von der Sohle bis zur Oberkante, in m."""
+
+    B: float
+    """Die Breite der Sohle."""
+
+    l_H: float
+    """Wie weit hinter der Mauer Boden auf ihrer Fussplatte liegt -- null ohne Platte."""
+
+    x_R: float
+    """Die Rückseite an der Oberkante, ab der Vorderkante der Sohle."""
+
+    x_kopf: float
+    """Die Mitte der Mauer an ihrer Oberkante: dort greift eine Last am Kopf an."""
+
+    h_W: float
+    """Wie hoch die Wand ist: von der Oberkante bis zur Fussplatte, ohne Platte bis zur Sohle."""
+
+    alpha: float
+    """Die Neigung der Fläche, auf die der Erddruck wirkt, in Grad, wie beim Erddruck gezählt."""
+
+    @abstractmethod
+    def vorderseite(self, z: float) -> float:
+        """Wo die Vorderseite in der Tiefe z liegt."""
+
+    @abstractmethod
+    def druckflaeche(self, z: float) -> float:
+        """Wo die Fläche, auf die der Erddruck wirkt, in der Tiefe z liegt."""
+
+    @abstractmethod
+    def beton(self, gamma: float) -> List[Koerper]:
+        """Der Beton, mit seiner Raumlast ``gamma``."""
+
+    @abstractmethod
+    def pruefen(self) -> List[str]:
+        """Was an den Massen nicht stimmt, je ein Satz."""
+
+
+@dataclass(frozen=True)
+class Winkelform(Form):
+    """Die Masse einer Winkelstützmauer. Der Erddruck wirkt am Ende ihrer Fussplatte."""
+
+    VORN = T("Boden auf der Fussplatte vorn")
 
     H: float
     """Von der Sohle bis zur Oberkante, in m."""
@@ -86,36 +164,106 @@ class Form:
         """Die Dicke der Wand in der Tiefe z."""
         return self.d_o + (self.d_u - self.d_o) * z / self.h_W
 
+    @property
+    def alpha(self) -> float:
+        return 0.0
+
     def vorderseite(self, z: float) -> float:
-        """Wo die Vorderseite der Wand in der Tiefe z liegt."""
         return self.x_R - self.dicke(z)
+
+    def druckflaeche(self, z: float) -> float:
+        return self.B
+
+    def beton(self, gamma: float) -> List[Koerper]:
+        """Wand und Fussplatte."""
+        d_o, d_u = self.d_o, self.d_u
+        # Der Schwerpunkt des Trapezes ab der lotrechten Rückseite.
+        s = (d_o ** 2 + d_o * d_u + d_u ** 2) / (3.0 * (d_o + d_u))
+        return [Koerper("wand", T("Wand"), "G_W", gamma * 0.5 * (d_o + d_u) * self.h_W,
+                        self.x_R - s),
+                Koerper("platte", T("Fussplatte"), "G_F", gamma * self.B * self.h_F,
+                        self.B / 2.0)]
+
+    def pruefen(self) -> List[str]:
+        saetze = []
+        if self.h_F >= self.H - TOLERANZ:
+            saetze.append(T("Die Fussplatte ist mit h_F = {h_F:g} m so dick wie die ganze Mauer "
+                            "mit H = {H:g} m: für die Wand bleibt nichts.", h_F=self.h_F,
+                            H=self.H))
+        if self.d_o > self.d_u + TOLERANZ:
+            saetze.append(T("Die Wand ist oben mit d_o = {d_o:g} m dicker als unten mit d_u = "
+                            "{d_u:g} m.", d_o=self.d_o, d_u=self.d_u))
+        return saetze
 
 
 @dataclass(frozen=True)
-class Koerper:
-    """Ein Körper, der auf die Sohle drückt: sein Gewicht je Meter und wo es angreift."""
+class Gewichtsform(Form):
+    """Die Masse einer Schwergewichtsmauer. Der Erddruck wirkt auf ihre Rückseite."""
 
-    kurz: str
-    name: str
-    zeichen: str
-    """Sein Zeichen in der Herleitung, etwa ``G_W``."""
+    VORN = T("Boden auf der Vorderseite")
 
-    G: float
-    """In kN/m."""
+    H: float
+    d_o: float
+    """Die Breite oben."""
 
-    x: float
-    """Ab der Vorderkante der Sohle, in m."""
+    a_V: float
+    """Wie weit die Vorderseite unten weiter nach vorn reicht als oben."""
+
+    a_H: float
+    """Wie weit die Rückseite unten weiter nach hinten reicht als oben -- negativ: weniger weit."""
+
+    @property
+    def B(self) -> float:
+        return self.a_V + self.d_o + self.a_H
+
+    @property
+    def l_H(self) -> float:
+        return 0.0
+
+    @property
+    def x_R(self) -> float:
+        return self.a_V + self.d_o
+
+    @property
+    def x_kopf(self) -> float:
+        return self.a_V + self.d_o / 2.0
+
+    @property
+    def h_W(self) -> float:
+        return self.H
+
+    @property
+    def alpha(self) -> float:
+        return -math.degrees(math.atan2(self.a_H, self.H))
+
+    def vorderseite(self, z: float) -> float:
+        return self.a_V * (1.0 - z / self.H)
+
+    def druckflaeche(self, z: float) -> float:
+        return self.x_R + self.a_H * z / self.H
+
+    def bis(self, z: float) -> "Gewichtsform":
+        """Die Mauer über der Tiefe ``z``: wieder eine Schwergewichtsmauer, ihre Sohle ist die Fuge."""
+        return Gewichtsform(z, self.d_o, self.a_V * z / self.H, self.a_H * z / self.H)
+
+    def beton(self, gamma: float) -> List[Koerper]:
+        # Drei Teile: das Dreieck vorn, das Rechteck, das Dreieck hinten -- fehlt es, zieht es ab.
+        teile = [(self.a_V / 2.0, self.a_V * 2.0 / 3.0), (self.d_o, self.x_kopf),
+                 (self.a_H / 2.0, self.x_R + self.a_H / 3.0)]
+        breite = sum(b for b, _ in teile)
+        return [Koerper("mauer", T("Mauer", zusammenhang="koerper"), "G_M",
+                        gamma * breite * self.H, sum(b * x for b, x in teile) / breite)]
+
+    def pruefen(self) -> List[str]:
+        if self.B > TOLERANZ:
+            return []
+        return [T("Die Rückseite läuft mit a_H = {a_H:g} m so weit nach vorn, dass unten keine "
+                  "Breite bleibt.", a_H=self.a_H)]
 
 
 def pruefen(form: Form, t: float) -> List[str]:
     """Was an der Form nicht stimmt, je ein Satz -- leer, wo sie sich rechnen lässt."""
-    saetze = []
-    if form.h_F >= form.H - TOLERANZ:
-        saetze.append(T("Die Fussplatte ist mit h_F = {h_F:g} m so dick wie die ganze Mauer mit "
-                        "H = {H:g} m: für die Wand bleibt nichts.", h_F=form.h_F, H=form.H))
-    if form.d_o > form.d_u + TOLERANZ:
-        saetze.append(T("Die Wand ist oben mit d_o = {d_o:g} m dicker als unten mit d_u = "
-                        "{d_u:g} m.", d_o=form.d_o, d_u=form.d_u))
+    saetze = form.pruefen()
     if t >= form.H - TOLERANZ:
         saetze.append(T("Die Sohle liegt t = {t:g} m unter dem Gelände vorn, die Mauer ist nur "
                         "H = {H:g} m hoch: sie stützte nichts.", t=t, H=form.H))
@@ -134,16 +282,6 @@ def ohne_boden(dicken: Sequence[float], H: float) -> Optional[str]:
                  "liegt {H:.2f} m tief – unter «Schichten» eine Schicht anlegen oder dicker "
                  "machen", tiefe=sum(dicken), H=H)
     return None
-
-
-def beton(form: Form, gamma: float) -> List[Koerper]:
-    """Wand und Fussplatte, mit der Raumlast ``gamma`` des Stahlbetons."""
-    d_o, d_u = form.d_o, form.d_u
-    # Der Schwerpunkt des Trapezes ab der lotrechten Rückseite.
-    s = (d_o ** 2 + d_o * d_u + d_u ** 2) / (3.0 * (d_o + d_u))
-    return [Koerper("wand", T("Wand"), "G_W", gamma * 0.5 * (d_o + d_u) * form.h_W,
-                    form.x_R - s),
-            Koerper("platte", T("Fussplatte"), "G_F", gamma * form.B * form.h_F, form.B / 2.0)]
 
 
 def _lagen(schichten: Sequence[Schicht], t_w: float, oben: float,
@@ -186,9 +324,10 @@ def boden_hinten(form: Form, schichten: Sequence[Schicht], beta: float,
 
 def boden_vorn(form: Form, schichten: Sequence[Schicht], t: float, t_w: float) -> List[Koerper]:
     """
-    Der Boden auf der Fussplatte vor der Wand, vom Gelände vorn an -- keiner,
-    wo die Platte bis ans Gelände reicht. ``t_w`` ist der Spiegel vorn, ab der
-    Oberkante der Mauer.
+    Der Boden über der Sohle vor der Wand, vom Gelände vorn an: auf der
+    Fussplatte und auf einer geneigten Vorderseite -- keiner, wo beides nur
+    bis ans Gelände reicht. ``t_w`` ist der Spiegel vorn, ab der Oberkante der
+    Mauer.
     """
     G = M = 0.0
     for von, bis, gamma in _lagen(schichten, t_w, form.H - t, form.h_W):
@@ -197,10 +336,10 @@ def boden_vorn(form: Form, schichten: Sequence[Schicht], t: float, t_w: float) -
         M += gamma * (bis - von) * (a * a + a * b + b * b) / 6.0
     if G <= TOLERANZ:
         return []
-    return [Koerper("vorn", T("Boden auf der Fussplatte vorn"), "G_V", G, M / G)]
+    return [Koerper("vorn", form.VORN, "G_V", G, M / G)]
 
 
-def last_vorn(form: Form, schichten: Sequence[Schicht], t: float, t_w: float) -> float:
+def last_vorn(form: Winkelform, schichten: Sequence[Schicht], t: float, t_w: float) -> float:
     """
     Was der Boden vorn je m² auf die Fussplatte drückt. Über einer geneigten
     Vorderseite liegt dazu ein Keil auf der Wand: er gehört nicht hierher.

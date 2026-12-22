@@ -19,10 +19,6 @@ SAETZE: Dict[str, str] = {
     "Ob hinter der Mauer Grundwasser steht": "S’il y a de l’eau souterraine derrière le mur",
     "keine Last": "[Last:aucun]",
     "mit Erdwiderstand": "avec [Erdwiderstand:sg]",
-    "Der Erddruck für Wand und Fussplatte, die Resultierende im Kern und die Setzung":
-        (
-            "[Erddruck:Le] pour [Wand:le] et la semelle, la résultante dans [Querschnittskern:le] "
-            "et [Setzung:le]"),
     "Der Stahl der Bewehrung": "L’acier de [Bewehrung:le]",
     "Für Beton und Gebrauch": "Pour [Beton:le] et le service",
     "Ob die Längseisen innerhalb oder ausserhalb der Eisen quer zur Mauer liegen":
@@ -31,4 +27,10 @@ SAETZE: Dict[str, str] = {
             "perpendiculaires au mur"),
     "Platte {stab}": "Semelle {stab}",
     "Wand {stab}": "[Wand:Sg] {stab}",
+    "Bauart": "Type de construction",
+    "Der Erddruck für den Beton, die Resultierende im Kern und die Setzung":
+        "[Erddruck:Le] pour [Beton:le], la résultante dans [Querschnittskern:le] et [Setzung:le]",
+    "Wie rau die Oberfläche ist, auf die weiter betoniert wird":
+        "Rugosité de la surface sur laquelle on continue de bétonner",
+    "Womit die Mauer den Boden hält": "Par quoi le mur retient [Boden:le]",
 }

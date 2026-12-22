@@ -1,5 +1,5 @@
 ---
-erzeugt: 54fb75e0d1c1
+erzeugt: 6b75fa1dba19
 art: formel
 tags: [formel]
 ---
@@ -36,7 +36,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.stuetzmauer.herleitung#_gewichte|_gewichte]]
+- [[opencivil.stuetzmauer.herleitung#_gewicht_winkel|_gewicht_winkel]]
 
 ## Themen
 

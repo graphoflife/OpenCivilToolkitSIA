@@ -1,5 +1,5 @@
 ---
-erzeugt: 4ea7159ce175
+erzeugt: 9b75de22d246
 art: modul
 tags: [modul]
 ---
@@ -14,9 +14,9 @@ ist, Form und Breite der Sohle; die Gewichte mit ihrer Lage; der Erddruck
 auf die gedachte Ebene, für die Standsicherheit und für Beton und Gebrauch,
 geschrieben von [[opencivil.erddruck.herleitung]]; das Wasser; je
 Sohlfall, was mit welchem Beiwert an der Sohle wirkt, und die Pressung; was
-in Wand und Fussplatte wirkt – die Schnitte schreiben die Nachweise
-([[opencivil.stuetzmauer.beton|.beton]]) –; zuletzt die Steifigkeit der Fussplatte und was die
-Rechnung nicht enthält.
+in Wand und Fussplatte wirkt, bei der Schwergewichtsmauer in ihren Fugen –
+die Schnitte schreiben die Nachweise ([[opencivil.stuetzmauer.beton|.beton]], [[opencivil.stuetzmauer.unbewehrt|.unbewehrt]]) –;
+zuletzt die Steifigkeit der Fussplatte und was die Rechnung nicht enthält.
 
 
 ## EINHEITEN
@@ -31,7 +31,7 @@ Der Befund in m und kN, die Werte der Herleitung in SI, je Meter Mauer.
 def breite_schreiben(p: Protokoll, w: Zwischenwerte, e: 'Eingaben', b: Befund) -> Wert
 ```
 
-Die Breite der Sohle, `B = l_V + d_u + l_H`.
+Die Breite der Sohle: `l_V + d_u + l_H`, ohne Fussplatte `a_V + d_o + a_H`.
 
 ### summe_schreiben
 
@@ -63,7 +63,15 @@ Was zu bedenken bleibt: unter den Nachweisen und am Ende der Herleitung.
 def _gewichte(p: Protokoll, w: Zwischenwerte, e: 'Eingaben', b: Befund, B: Wert) -> None
 ```
 
-Wand und Fussplatte als Formeln, dazu die Tabelle aller Körper mit ihrer Lage.
+Der Beton als Formeln, dazu die Tabelle aller Körper mit ihrer Lage.
+
+### _gewicht_winkel
+
+```python
+def _gewicht_winkel(p: Protokoll, w: Zwischenwerte, e: 'Eingaben', gamma: Wert, G: Dict[str, Koerper], B: Wert) -> None
+```
+
+Wand und Fussplatte aus Stahlbeton.
 
 ### _erddruck
 
@@ -71,7 +79,7 @@ Wand und Fussplatte als Formeln, dazu die Tabelle aller Körper mit ihrer Lage.
 def _erddruck(f: 'Stuetzmauer', p: Protokoll, b: Befund) -> None
 ```
 
-Der Erddruck auf die gedachte Ebene, je Art, und der Erdwiderstand vor dem Fuss.
+Der Erddruck auf die Mauer oder die gedachte Ebene, je Art, und der Erdwiderstand davor.
 
 ### _sohlen
 
@@ -81,10 +89,10 @@ def _sohlen(f: 'Stuetzmauer', p: Protokoll, b: Befund, B: Wert) -> None
 
 Die Einwirkungen einmal je Erddruck, dann je Sohlfall Beiwerte, Summe und Pressung.
 
-### _posten
+### postentabelle
 
 ```python
-def _posten(s: Sohle) -> Tuple[List[Zelle], List[Sequence[Zelle]]]
+def postentabelle(s: Sohle) -> Tuple[List[Zelle], List[Sequence[Zelle]]]
 ```
 
 Je Einwirkung N, T und M, charakteristisch, und der Beiwert, mit dem sie zählt.
@@ -105,6 +113,14 @@ def _plattenfaelle(b: Befund) -> Tuple[List[Zelle], List[Sequence[Zelle]]]
 
 Je Fall der Fussplatte N und M an der Sohle und die Pressung vorn und hinten.
 
+### _fugen
+
+```python
+def _fugen(p: Protokoll, b: Befund) -> None
+```
+
+Was in den Fugen der Schwergewichtsmauer wirkt; die massgebende schreiben die Nachweise.
+
 ### _steifigkeit
 
 ```python
@@ -119,6 +135,9 @@ Die Fussplatte gegenüber dem Boden (Kap. 11.3): danach rechnet die Setzung.
 - `REFERENZ_ERHOEHT = 'SIA 267:2013, 12.4.3.2, 12.4.3.3'`
 - `REFERENZ_ZUSCHLAG = 'SIA 267:2013, 12.4.2.1'`
 - `REFERENZ_VERDICHTEN = 'SIA 267:2013, 12.4.3.6'`
+- `REFERENZ_REIBUNG = 'SIA 267:2013, 12.4.2.2'`
+- `REFERENZ_MASSIV = 'SIA 262:2025, 5.5.1.1'`
+- `REFERENZ_DILATATION = 'SIA 262:2025, 5.4.1'`
 - `_SOHLFALL = {Sohlfall.SUP: T('Für Grundbruch und Gleiten: das Gewicht ungünstig, …` – Was ein Sohlfall ist, je ein Satz.
 
 ## Braucht
@@ -134,6 +153,8 @@ Die Fussplatte gegenüber dem Boden (Kap. 11.3): danach rechnet die Setzung.
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.pressung]]
 - [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.fugen]]
+- [[opencivil.stuetzmauer.geometrie]]
 - [[opencivil.stuetzmauer.kraefte]]
 - [[opencivil.stuetzmauer.schnitte]]
 
@@ -143,11 +164,15 @@ Die Fussplatte gegenüber dem Boden (Kap. 11.3): danach rechnet die Setzung.
 - [[opencivil.stuetzmauer.baugrund]]
 - [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.stuetzmauer.hilfe]]
+- [[opencivil.stuetzmauer.unbewehrt]]
 
 ## Formeln aus diesem Modul
 
+- [[Breite der Sohle einer Schwergewichtsmauer]] · `breite_schreiben`
 - [[Breite der Sohle einer Winkelstützmauer]] · `breite_schreiben`
-- [[Gewicht der Fussplatte einer Stützmauer]] · `_gewichte`
-- [[Gewicht der Wand einer Stützmauer]] · `_gewichte`
+- [[Gewicht der Fussplatte einer Stützmauer]] · `_gewicht_winkel`
+- [[Gewicht der Wand einer Stützmauer]] · `_gewicht_winkel`
+- [[Gewicht einer Schwergewichtsmauer]] · `_gewichte`
 - [[Kräfte an der Sohle einer Stützmauer]] · `_sohlen`
-- [[Raumlast des Stahlbetons einer Stützmauer]] · `_gewichte`
+- [[Raumlast des Stahlbetons einer Stützmauer]] · `_gewicht_winkel`
+- [[Raumlast des unbewehrten Betons einer Stützmauer]] · `_gewichte`

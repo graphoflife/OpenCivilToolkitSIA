@@ -47,7 +47,8 @@ class TestProjektBeschreibung(unittest.TestCase):
         # Grenze der Grundschwingzeit (39), bei der Stützmauer Kippen und Kern,
         # im Beton Biegung, Querkraft, Druckzonenhöhe und sprödes Versagen der drei Kragarme und
         # die Mindestbewehrung der sechs Lagen, und, was sie bindet: je zweimal Grundbruch und
-        # Gleiten, einmal die Setzung. Die uebrigen rechnen still mit:
+        # Gleiten, einmal die Setzung; bei der Schwergewichtsmauer statt des Stahlbetons
+        # exzentrischer Druck, Klaffen und Abscheren. Die uebrigen rechnen still mit:
         # eingeschaltet hat sie niemand, und ungefragt in der Tabelle staenden
         # sie sonst bei jedem Bauteil.
         laut = [u for u in loesung.urteile if not u.still]
@@ -68,8 +69,12 @@ class TestProjektBeschreibung(unittest.TestCase):
                                                        "setzung.w2."))]
         self.assertEqual(sorted(u.art for u in mauer), ["GB", "GB", "GL", "GL", "KF", "KW"] + ["M"] * 3 + ["MB"] * 6
                          + ["SV"] * 3 + ["V"] * 3 + ["s"] + ["x/d"] * 3)
+        schwer = [u for u in laut if u.raum.startswith(("stuetzmauer.z2.", "grundbruch.g3.",
+                                                        "setzung.w3."))]
+        self.assertEqual(sorted(u.art for u in schwer),
+                         ["GB", "GB", "GL", "GL", "KF", "KL", "KW", "M-N", "V", "s"])
         self.assertEqual(len(laut), len(platte) + len(unterzug) + len(fundament) + len(setzung)
-                         + len(pfahl) + len(haus) + len(mauer))
+                         + len(pfahl) + len(haus) + len(mauer) + len(schwer))
         self.assertTrue(all(u.erfuellt for u in laut))
         self.assertTrue([u for u in loesung.urteile if u.still])
 

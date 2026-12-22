@@ -533,4 +533,12 @@ SAETZE: Dict[str, str] = {
         (
             "[Bewehrung:Sg]: [Wand:sg] dietro {wh}, davanti {wv}; soletta di base in alto {po}, in"
             " basso {pu}; longitudinale {l} su ogni faccia."),
+    (
+        "An der Rückseite der Erddruck waagrecht, charakteristisch, in kN/m²; heller der Teil aus "
+        "der veränderlichen Auflast."):
+        (
+            "Alla faccia posteriore [Erddruck:il] orizzontale, caratteristica, in kN/m²; più "
+            "chiara, la parte dovuta [Auflast:al] variabile."),
+    "Unbewehrter Beton, die Betonierfugen: {flaeche}.":
+        "[Beton:Sg] non armato, giunto di ripresa {flaeche}.",
 }

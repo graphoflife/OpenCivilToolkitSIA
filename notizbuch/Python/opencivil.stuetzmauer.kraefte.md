@@ -1,5 +1,5 @@
 ---
-erzeugt: cd94b4cd516e
+erzeugt: b2353242108f
 art: modul
 tags: [modul]
 ---
@@ -20,7 +20,9 @@ den [[opencivil.stuetzmauer.kraefte#Befund|Befund]]; die Herleitung schreibt [[o
 
 ## DER ERDDRUCK (nach Vorgabe, dem Benutzer am 2026-12-22 vorgeschlagen)
 
-Er wirkt auf eine gedachte lotrechte Ebene am hinteren Ende der Fussplatte,
+Bei der Schwergewichtsmauer wirkt er auf ihre Rückseite, geneigt, wo sie es
+ist, mit der Reibung einer rauen Wand wie in der App «Erddruck». Bei der
+Winkelstützmauer wirkt er auf eine gedachte lotrechte Ebene am hinteren Ende der Fussplatte,
 von der Sohle bis zum Gelände darüber, parallel zum Gelände; der Boden
 zwischen Wand und Ebene zählt als Gewicht. Das Buch (Kap. 9.3.17) nimmt eine
 schräge Ersatzwand unter ϑ' vom Ende der Fussplatte: reicht sie bis ins
@@ -30,8 +32,9 @@ geht die Rechnung auch durch mehrere Schichten und unter Wasser.
 
 Zwei Arten des Erddrucks: eine für die Standsicherheit, eine für den Beton
 und den Gebrauch, wo die Norm in der Regel mindestens den erhöhten verlangt
-(SIA 267:2013, 12.4.3.2). Mit ihm rechnet [[opencivil.stuetzmauer.schnitte|.schnitte]] Wand und
-Fussplatte.
+(SIA 267:2013, 12.4.3.2). Mit ihm rechnen [[opencivil.stuetzmauer.schnitte|.schnitte]] Wand und
+Fussplatte und [[opencivil.stuetzmauer.fugen|.fugen]] die Schwergewichtsmauer, je mit den Fällen
+[[opencivil.stuetzmauer.kraefte#betonfaelle|betonfaelle]].
 
 
 ## DIE SOHLFÄLLE UND IHRE BEIWERTE (SIA 260:2013, Tabelle 1; SIA 267:2013, 12.5.2.4)
@@ -231,14 +234,15 @@ def ausschnitt(schichten: Sequence[Schicht], oben: float, unten: float) -> Tuple
 
 Die Schichten zwischen zwei Tiefen ab der Oberkante der Mauer, auf ihr Stück gekürzt.
 
-### ebene
+### druckwand
 
 ```python
-def ebene(m: Mauer, druck: Mauerdruck) -> erddruck.Wand
+def druckwand(m: Mauer, druck: Mauerdruck) -> erddruck.Wand
 ```
 
-Die gedachte Ebene am Ende der Fussplatte als Wand des Erddrucks: von
-der Sohle bis zum Gelände darüber. Die oberste Schicht reicht dort um
+Worauf der Erddruck wirkt, von der Sohle bis zum Gelände: die Rückseite
+einer Schwergewichtsmauer, bei der Winkelstützmauer die gedachte Ebene am
+Ende der Fussplatte. Die oberste Schicht reicht dort um
 [[opencivil.stuetzmauer.kraefte#Mauer.ueber_kopf|Mauer.ueber_kopf]] höher.
 
 ### rueckseite
@@ -247,16 +251,16 @@ der Sohle bis zum Gelände darüber. Die oberste Schicht reicht dort um
 def rueckseite(m: Mauer) -> erddruck.Wand
 ```
 
-Die Rückseite der Wand, von der Oberkante der Mauer bis zur Fussplatte,
-mit dem Erddruck für den Beton: dort beginnt das Gelände.
+Die Rückseite der Wand einer Winkelstützmauer, von der Oberkante der Mauer
+bis zur Fussplatte, mit dem Erddruck für den Beton: dort beginnt das Gelände.
 
-### _lotrecht
+### _wand
 
 ```python
-def _lotrecht(m: Mauer, druck: Mauerdruck, tiefe: float, dazu: float) -> erddruck.Wand
+def _wand(m: Mauer, druck: Mauerdruck, tiefe: float, dazu: float, *, alpha: float, im_boden: bool) -> erddruck.Wand
 ```
 
-Eine lotrechte Wand im Boden, von `dazu` über der Oberkante der Mauer bis in `tiefe`.
+Eine Wand des Erddrucks, von `dazu` über der Oberkante der Mauer bis in `tiefe`.
 
 ### zuschlag
 
@@ -351,7 +355,8 @@ Was die Rechnung fand – ohne Sohle, wo eine Meldung sie anhält.
 - `widerstand: Optional[erddruck.Befund] = None`
 - `sohlen: Dict[Sohlfall, Sohle] = field(default_factory=dict)`
 - `K: Optional[float] = None` – Die relative Steifigkeit der Fussplatte gegenüber dem Boden (Kap. 11.3).
-- `beton: Optional['Betonbefund'] = None` – Was in Wand und Fussplatte wirkt und widersteht ([[opencivil.stuetzmauer.schnitte|.schnitte]]).
+- `beton: Optional['Betonbefund'] = None` – Was in Wand und Fussplatte einer Winkelstützmauer wirkt und widersteht ([[opencivil.stuetzmauer.schnitte|.schnitte]]).
+- `fugen: List['Fuge'] = field(default_factory=list)` – Die Fugen, in denen eine Schwergewichtsmauer geschnitten ist ([[opencivil.stuetzmauer.fugen|.fugen]]).
 
 #### Befund.bereit
 
@@ -359,6 +364,14 @@ Was die Rechnung fand – ohne Sohle, wo eine Meldung sie anhält.
 @property
 def bereit(self) -> bool
 ```
+
+### koerper
+
+```python
+def koerper(m: Mauer) -> List[Koerper]
+```
+
+Was auf die Sohle drückt: der Beton und der Boden hinter und vor der Wand.
 
 ### einwirkungen
 
@@ -416,6 +429,42 @@ def summe_an_der_sohle(m: Mauer, fall: Sohlfall, posten: Posten) -> Sohle
 
 N, H und M der Posten mit ihren Beiwerten, und die Pressung daraus.
 
+### Betonfall
+
+```python
+@dataclass(frozen=True)
+class Betonfall
+```
+
+Mit welchen Beiwerten der Beton gerechnet wird, und die Summe an der Sohle oder in der Fuge.
+
+- `sohle: Sohle`
+- `dazu: Tuple[str, ...]` – Welche veränderlichen lotrechten Lasten zählen.
+
+#### Betonfall.name
+
+```python
+@property
+def name(self) -> str
+```
+
+#### Betonfall.gamma
+
+```python
+def gamma(self, gruppe: Gruppe, name: str='') -> float
+```
+
+Der Beiwert einer Gruppe – bei den veränderlichen lotrechten Lasten der Last `name`.
+
+### betonfaelle
+
+```python
+def betonfaelle(m: Mauer, einwirkungen: Sequence[Einwirkung]) -> Tuple[Betonfall, ...]
+```
+
+Das Gewicht ungünstig und günstig, je mit jeder Auswahl der
+veränderlichen lotrechten Lasten. Der Erdwiderstand zählt in keinem.
+
 ### pruefen
 
 ```python
@@ -448,6 +497,7 @@ auch was sonst `falsch` ist, etwa an ihrer Bewehrung.
 - [[opencivil.fundament.pressung]]
 - [[opencivil.geotechnik.erddruck]]
 - [[opencivil.stabwerk.system]]
+- [[opencivil.stuetzmauer.fugen]]
 - [[opencivil.stuetzmauer.geometrie]]
 - [[opencivil.stuetzmauer.schnitte]]
 
@@ -458,8 +508,10 @@ auch was sonst `falsch` ist, etwa an ihrer Bewehrung.
 - [[opencivil.stuetzmauer.baugrund]]
 - [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.stuetzmauer.beton]]
+- [[opencivil.stuetzmauer.fugen]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.hilfe]]
 - [[opencivil.stuetzmauer.schnitte]]
 - [[opencivil.stuetzmauer.uebersicht]]
+- [[opencivil.stuetzmauer.unbewehrt]]
 - [[opencivil.web.stuetzmauerdaten]]

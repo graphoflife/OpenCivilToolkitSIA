@@ -93,8 +93,11 @@ Gemerkt = TypeVar("Gemerkt")
 #: Rechnung eines das naechste und traf nie: «Jeder Nachweis einmal», 63
 #: Bauteile mit Nachweisen, rechnete warm 12.6 s statt 0.4 s (Benutzer:
 #: «So viele wie Bauteile»). Eine Grenze bleibt, gegen ein Gedaechtnis, das
-#: nie kleiner wird: was ein verlassenes Projekt zuruecklaesst.
-PLAETZE = 32
+#: nie kleiner wird: was ein verlassenes Projekt zuruecklaesst. Zwei Projekte
+#: in der Groesse des Beispiels haben nebeneinander Platz, sonst rechnete
+#: jeder Wechsel alles neu: mit der Schwergewichtsmauer waren es 38, und
+#: die 32 Plaetze von vorher reichten nicht mehr (2026-12-22).
+PLAETZE = 64
 
 
 def abdruck(projekt_dict: Mapping[str, Any], kennung: str,

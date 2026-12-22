@@ -7,9 +7,10 @@ Je Mauer die Zahlen ihres Schnitts, wie der Kern sie gerechnet hat
 Körper sein Gewicht und wo es angreift, und je Sohlfall die Pressung unter
 der Sohle -- x ab der Vorderkante nach hinten --, die Resultierende und der
 Erddruck, der dort gilt: je Strecke der Druck aus Boden, veränderlicher
-Auflast und Wasser an der gedachten Ebene, die Tiefe ab der Oberkante der
-Mauer --, dazu die Bewehrung als Linien und Punkte. Dazu die Legende unter dem Bild (:mod:`opencivil.web.anzeige`) und
-die Hinweise des Kerns. Mauer, Gelände, Schichten und Wasserspiegel liest
+Auflast und Wasser an der gedachten Ebene oder an der Rückseite, die Tiefe
+ab der Oberkante der Mauer --, dazu die Bewehrung als Linien und Punkte,
+keine in einer Schwergewichtsmauer. Dazu die Legende unter dem Bild
+(:mod:`opencivil.web.anzeige`) und die Hinweise des Kerns. Mauer, Gelände, Schichten und Wasserspiegel liest
 die Oberfläche aus dem Eintrag: so steht die Mauer auch da, solange sie
 nicht rechnet.
 
@@ -27,6 +28,8 @@ from opencivil.core.wahl import stellungen
 from opencivil.erddruck import wand as erddruck
 from opencivil.erddruck.werk import Grundwasser
 from opencivil.projekt import Aufbau
+from opencivil.stuetzmauer.fugen import Fugenflaeche
+from opencivil.stuetzmauer.geometrie import Bauart
 from opencivil.stuetzmauer.hilfe import HILFE
 from opencivil.stuetzmauer.kraefte import Befund, Mauerdruck, Sohle, Sohlfall
 from opencivil.stuetzmauer.schnitte import Betonbefund, Laengslage, Lage
@@ -56,9 +59,9 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     return {
         "gerechnet": True,
         "koerper": [{"zeichen": k.zeichen, "G": k.G, "x": k.x} for k in befund.koerper],
-        "bewehrung": _bewehrung(befund.beton),
+        "bewehrung": [] if befund.beton is None else _bewehrung(befund.beton),
         "faelle": [_fall(befund, s) for s in befund.sohlen.values()],
-        "legende": _legende(befund),
+        "legende": _legende(befund, aufbau.bauteil(kennung).eintrag.fuge),
         "meldungen": [m.als_dict() for m in befund.meldungen],
     }
 
@@ -142,16 +145,24 @@ def _fallzeile(s: Sohle) -> List[dict]:
                    sigma=zahlformel(r"\sigma_{max}", s.pressung.maximum, KN_PRO_M2, 0)))
 
 
-def _legende(befund: Befund) -> List[list]:
+def _legende(befund: Befund, fuge: Fugenflaeche) -> List[list]:
     """Die Zeilen, die für jeden Sohlfall gelten."""
-    zeilen = [zeile(T("Gestrichelt die gedachte Ebene am Ende der Fussplatte, rechts daran der "
-                      "Erddruck waagrecht, charakteristisch, in kN/m²; heller der Teil aus der "
-                      "veränderlichen Auflast."))]
+    if befund.beton is not None:
+        zeilen = [zeile(T("Gestrichelt die gedachte Ebene am Ende der Fussplatte, rechts daran "
+                          "der Erddruck waagrecht, charakteristisch, in kN/m²; heller der Teil "
+                          "aus der veränderlichen Auflast."))]
+    else:
+        zeilen = [zeile(T("An der Rückseite der Erddruck waagrecht, charakteristisch, in kN/m²; "
+                          "heller der Teil aus der veränderlichen Auflast."))]
     if befund.mauer.wasser is not None:
         zeilen.append(zeile(T("Aussen daran der Wasserdruck.")))
     zeilen.append(zeile(T("Die Pfeile sind die Gewichte, charakteristisch; unter der Sohle die "
                           "Pressung mit den Beiwerten des gewählten Falls und wo ihre "
                           "Resultierende steht. Alles je Meter Mauer.")))
+    if befund.beton is None:
+        zeilen.append(zeile(T("Unbewehrter Beton, die Betonierfugen: {flaeche}.",
+                              flaeche=fuge.beschriftung)))
+        return zeilen
     bew = befund.beton.bewehrung
     stab = {lage: f"⌀{bew.phi[lage] * 1e3:g}@{bew.s[lage] * 1e3:g}" for lage in Lage}
     zeilen.append(zeile(T("Bewehrung: Wand hinten {wh}, vorn {wv}; Fussplatte oben {po}, unten "
@@ -165,6 +176,8 @@ def _legende(befund: Befund) -> List[list]:
 def katalog() -> Dict[str, Any]:
     """Die Wahlen einer Stützmauer -- je ein Schalter -- und die Hilfe je Kapitel."""
     return {
+        "bauarten": stellungen(Bauart, bild="mauerart"),
+        "fugen": stellungen(Fugenflaeche),
         "druecke": stellungen(Mauerdruck, bild="erddruckart"),
         "grundwasser": stellungen(Grundwasser),
         "laengs": stellungen(Laengslage),

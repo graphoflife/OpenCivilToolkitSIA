@@ -1,10 +1,10 @@
 ---
-erzeugt: b71047ebcfe6
+erzeugt: e3576e10cc97
 art: thema
 tags: [thema]
 ---
 > [!abstract] Einzelfundamente
-> 6 Formeln, in der Folge, in der gerechnet wird.
+> 7 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -12,8 +12,9 @@ tags: [thema]
 2. [[Breite der Sohle einer Winkelstützmauer]]
 3. [[Kernweite am Streifen]]
 4. [[Erfüllungsgrad]]
-5. [[Ausmitte, bezogen auf den Kern des Rechtecks]]
-6. [[Rand des Kerns]]
+5. [[Breite der Sohle einer Schwergewichtsmauer]]
+6. [[Ausmitte, bezogen auf den Kern des Rechtecks]]
+7. [[Rand des Kerns]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

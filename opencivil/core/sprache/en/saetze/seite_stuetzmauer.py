@@ -20,10 +20,6 @@ SAETZE: Dict[str, str] = {
         "Whether there is [Grundwasser:sg] behind the retaining [Wand:sg]",
     "keine Last": "no [Last:sg]",
     "mit Erdwiderstand": "with [Erdwiderstand:sg]",
-    "Der Erddruck für Wand und Fussplatte, die Resultierende im Kern und die Setzung":
-        (
-            "The [Erddruck:sg] for the stem and the base [Platte:sg], the resultant in the "
-            "[Querschnittskern:sg] and the [Setzung:sg]"),
     "Der Stahl der Bewehrung": "The steel of the [Bewehrung:sg]",
     "Für Beton und Gebrauch": "For [Beton:sg] and service",
     "Ob die Längseisen innerhalb oder ausserhalb der Eisen quer zur Mauer liegen":
@@ -32,4 +28,12 @@ SAETZE: Dict[str, str] = {
             "[Wand:sg]"),
     "Platte {stab}": "Base {stab}",
     "Wand {stab}": "Stem {stab}",
+    "Bauart": "Type of construction",
+    "Der Erddruck für den Beton, die Resultierende im Kern und die Setzung":
+        (
+            "The [Erddruck:sg] for the [Beton:sg], the resultant in the [Querschnittskern:sg] and "
+            "the [Setzung:sg]"),
+    "Wie rau die Oberfläche ist, auf die weiter betoniert wird":
+        "How rough the surface is on which casting continues",
+    "Womit die Mauer den Boden hält": "How the retaining [Wand:sg] holds the [Boden:sg]",
 }

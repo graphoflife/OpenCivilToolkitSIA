@@ -2,7 +2,7 @@
 opencivil/projekt/beispiele_stuetzmauer.py -- die Stützmauern des Prüfprojekts.
 
 VERANTWORTUNG:
-Die Winkelstützmauern, die «Jeder Nachweis»
+Die Stützmauern, die «Jeder Nachweis»
 (:func:`opencivil.projekt.beispiele.jeder_nachweis`) einmal laut führt, und
 aus denen die Sandbox ihre Beispiele lädt -- in einer eigenen Datei wie die
 Fundamente (:mod:`opencivil.projekt.beispiele_fundament`). Ihre Böden legen
@@ -28,8 +28,9 @@ def stuetzmauern(p: Projekt) -> None:
 
     Eine niedrige Mauer mit kurzer, dünner Platte auf steifem Lehm, der
     undrainiert trägt: sie ist gegenüber dem Boden nicht starr genug, die
-    Setzung rechnet schlaff, und im Ruhedruck. Und eine Mauer ohne Schicht,
-    die sagt, was fehlt.
+    Setzung rechnet schlaff, und im Ruhedruck. Eine Schwergewichtsmauer, die
+    sich an den Boden lehnt, mit Wasser, das auch in ihre Fugen drückt, und
+    einer Last am Kopf. Und eine Mauer ohne Schicht, die sagt, was fehlt.
     """
     kies = p.eigener_boden(name=T("Kies hinter der Mauer"), gamma=20.0, gamma_g=21.0, phi_k=34.0,
                            M_E=50.0, M_E_strich=150.0).kennung
@@ -51,6 +52,12 @@ def stuetzmauern(p: Projekt) -> None:
                          verhalten="undrainiert")
     lehm.schicht(T("Kies"), d=1.9, boden=kies)
     lehm.schicht(T("Ton"), d=6.0, boden=ton)
+
+    lehnt = p.stuetzmauer(T("Mauer, an den Boden gelehnt"), bauart="gewicht", H=3.5, d_o=1.3,
+                          a_V=0.9, a_H=-0.3, q_Q=5.0, t=0.8, grundwasser="mit", t_w=2.0, t1=0.4,
+                          N_Q=5.0, H_Q=1.0, fuge="rau")
+    lehnt.schicht(T("Kies"), d=2.8, boden=kies)
+    lehnt.schicht(T("Hangschutt"), d=6.0, boden=schutt)
 
     p.stuetzmauer(T("Mauer ohne Schicht"))
     p.gebundene_vergeben()

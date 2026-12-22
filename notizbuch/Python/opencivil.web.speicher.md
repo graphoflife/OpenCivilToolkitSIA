@@ -1,5 +1,5 @@
 ---
-erzeugt: 3c2fa9b77b2c
+erzeugt: b066c82a049d
 art: modul
 tags: [modul]
 ---
@@ -307,7 +307,7 @@ das eine eigene Klasse, mit einer eigenen Beschreibung des Projekts.
 ## Konstanten
 
 - `Gemerkt = TypeVar('Gemerkt')` – Was ein Speicher je Bauteil aufbewahrt – eine Loesung oder Zeichendaten.
-- `PLAETZE = 32` – Wie viele Bauteile ein Speicher wenigstens aufbewahrt – und hoechstens, bis [[opencivil.web.speicher#Ergebnisspeicher.aufraeumen|Ergebnisspeicher.aufraeumen]] ihn auf die Bauteile eines Projekts einstellt: dann haben alle Platz. Bis 2026-12-03 blieb es bei dieser Zahl, und ein Projekt mit mehr Bauteilen verdraengte bei jeder Rechnung eines das naechste und traf nie: «Jeder Nachweis einmal», 63 Bauteile mit Nachweisen, rechnete warm 12.6 s statt 0.4 s (Benutzer: «So viele wie Bauteile»). Eine Grenze bleibt, gegen ein Gedaechtnis, das nie kleiner wird: was ein verlassenes Projekt zuruecklaesst.
+- `PLAETZE = 64` – Wie viele Bauteile ein Speicher wenigstens aufbewahrt – und hoechstens, bis [[opencivil.web.speicher#Ergebnisspeicher.aufraeumen|Ergebnisspeicher.aufraeumen]] ihn auf die Bauteile eines Projekts einstellt: dann haben alle Platz. Bis 2026-12-03 blieb es bei dieser Zahl, und ein Projekt mit mehr Bauteilen verdraengte bei jeder Rechnung eines das naechste und traf nie: «Jeder Nachweis einmal», 63 Bauteile mit Nachweisen, rechnete warm 12.6 s statt 0.4 s (Benutzer: «So viele wie Bauteile»). Eine Grenze bleibt, gegen ein Gedaechtnis, das nie kleiner wird: was ein verlassenes Projekt zuruecklaesst. Zwei Projekte in der Groesse des Beispiels haben nebeneinander Platz, sonst rechnete jeder Wechsel alles neu: mit der Schwergewichtsmauer waren es 38, und die 32 Plaetze von vorher reichten nicht mehr (2026-12-22).
 - `LOESUNGEN = Ergebnisspeicher()` – Die Loesung je Bauteil, mit Herleitung: daraus setzt die Rechnung des ganzen Projekts ihr Protokoll zusammen ([[opencivil.web.speicher#Lauf.alles|Lauf.alles]]).
 - `ANALYSEN = Ergebnisspeicher()` – Die Zeichendaten der Spannung-Dehnung-Analysen eines Bauteils, unter seinem Abdruck ohne die Lastfaelle ([[opencivil.web.speicher#Lauf.analysen|Lauf.analysen]]).
 - `OHNE_HERLEITUNG = Ergebnisspeicher(plaetze=4)` – Die Loesung eines Bauteils ohne Herleitung ([[opencivil.web.speicher#Lauf.loesung_von|Lauf.loesung_von]]): Zeichnung und Bilder fragen nach einer Aenderung nacheinander nach demselben Bauteil, oft bevor das ganze Projekt gerechnet ist. Wenige Plaetze – gefragt wird nach dem, das gerade offen ist.

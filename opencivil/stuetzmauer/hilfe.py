@@ -15,10 +15,24 @@ from typing import Dict
 from opencivil.core.sprache import T, normstelle
 from opencivil.geotechnik import erddruck as regeln
 from opencivil.stuetzmauer.bauteil import REFERENZ_GAMMA_INF
-from opencivil.stuetzmauer.herleitung import REFERENZ_ERHOEHT, REFERENZ_ZUSCHLAG
+from opencivil.stuetzmauer.herleitung import (
+    REFERENZ_ERHOEHT, REFERENZ_REIBUNG, REFERENZ_ZUSCHLAG,
+)
+from opencivil.stuetzmauer.fugen import REFERENZ_FUGE
 from opencivil.stuetzmauer.kraefte import Beiwerte
 
 _BEIWERTE = Beiwerte()
+
+#: Was unter «Erddruck» für beide Bauarten gilt.
+_ERDDRUCK = [
+    [T("Standsicherheit"), T("in der Regel aktiv: die Mauer darf sich etwas bewegen")],
+    [T("Beton und Gebrauch"), T("in der Regel mindestens erhöht aktiv, weil hinter der "
+                                "Mauer verdichtet wird ({stelle}); im Beton mit γ_G,Q",
+                                stelle=normstelle(REFERENZ_ERHOEHT))],
+    [T("Erdwiderstand"), T("vor dem Fuss, nur gegen das Gleiten und im Grundbruch, das "
+                           "Gelände vorn um 10 % der Höhe tiefer ({stelle})",
+                           stelle=normstelle(REFERENZ_ZUSCHLAG))],
+]
 
 #: Was ein Kapitel zeigt: ``zeilen`` je Zeichen und Satz.
 HILFE: Dict[str, dict] = {
@@ -31,12 +45,24 @@ HILFE: Dict[str, dict] = {
                       "gegen Gleiten und Kippen")],
         ],
     },
+    "form_gewicht": {
+        "zeilen": [
+            ["H", T("von der Sohle bis zur Oberkante der Wand; gerechnet wird je Meter Mauer")],
+            ["a_V", T("wie weit die Vorderseite unten weiter vorn steht als oben: das hilft am "
+                      "meisten, weil es die Kante, um die die Mauer kippt, nach vorn rückt")],
+            ["a_H", T("wie weit die Rückseite unten weiter hinten steht als oben; negativ lehnt "
+                      "sich die Mauer an den Boden, und der Erddruck wird kleiner")],
+            [T("Betonierfugen"), T("wo eine Etappe auf der andern steht: je rauer, desto mehr "
+                                   "Schub trägt die Fuge ({stelle})",
+                                   stelle=normstelle(REFERENZ_FUGE))],
+        ],
+    },
     "gelaende": {
         "zeilen": [
             ["β", T("steigt von der Oberkante der Mauer an nach hinten; vorn liegt das Gelände "
                     "waagrecht")],
-            ["q_G, q_Q", T("auf dem Gelände hinter der Mauer; über der Fussplatte zählt q_Q nur, "
-                           "wo sie schadet")],
+            ["q_G, q_Q", T("auf dem Gelände hinter der Mauer; über einer Fussplatte zählt q_Q "
+                           "nur, wo sie schadet")],
             ["t", T("vom Gelände vorn bis zur Sohle; der Boden darüber hilft im Grundbruch")],
         ],
     },
@@ -68,13 +94,14 @@ HILFE: Dict[str, dict] = {
         "zeilen": [
             [T("Ebene"), T("lotrecht am hinteren Ende der Fussplatte, der Erddruck parallel zum "
                            "Gelände; der Boden davor zählt als Gewicht")],
-            [T("Standsicherheit"), T("in der Regel aktiv: die Mauer darf sich etwas bewegen")],
-            [T("Beton und Gebrauch"), T("in der Regel mindestens erhöht aktiv, weil hinter der "
-                                        "Mauer verdichtet wird ({stelle}); im Beton mit γ_G,Q",
-                                        stelle=normstelle(REFERENZ_ERHOEHT))],
-            [T("Erdwiderstand"), T("vor dem Fuss, nur gegen das Gleiten und im Grundbruch, das "
-                                   "Gelände vorn um 10 % der Höhe tiefer ({stelle})",
-                                   stelle=normstelle(REFERENZ_ZUSCHLAG))],
+            *_ERDDRUCK,
+        ],
+    },
+    "erddruck_gewicht": {
+        "zeilen": [
+            [T("Rückseite"), T("der Erddruck wirkt direkt auf sie, mit der Reibung einer rauen "
+                               "Wand ({stelle})", stelle=normstelle(REFERENZ_REIBUNG))],
+            *_ERDDRUCK,
         ],
     },
     "bewehrung": {

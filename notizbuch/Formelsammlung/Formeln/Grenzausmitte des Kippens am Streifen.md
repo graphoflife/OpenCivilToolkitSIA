@@ -1,5 +1,5 @@
 ---
-erzeugt: 13422cabc169
+erzeugt: c7b8daabd3d5
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 8.5.3.6, (38)"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $B$ | Breite der Sohle | m | [[Breite der Sohle einer Winkelstützmauer]], Vorgabe |
+| $B$ | Breite der Sohle | m | [[Breite der Sohle einer Winkelstützmauer]], [[Breite der Sohle einer Schwergewichtsmauer]], Vorgabe |
 
 ## Beispiel
 

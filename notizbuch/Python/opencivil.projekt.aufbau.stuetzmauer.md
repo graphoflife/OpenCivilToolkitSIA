@@ -1,5 +1,5 @@
 ---
-erzeugt: 359ff45ba0e1
+erzeugt: 28206e68cc5e
 art: modul
 tags: [modul]
 ---
@@ -10,10 +10,11 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Aus einem [[opencivil.projekt.stuetzmauer#StuetzmauerEintrag|StuetzmauerEintrag]] die
-Mauer des Kerns ([[opencivil.stuetzmauer]]) mit Kippen, Kern und den
-Nachweisen im Beton ([[opencivil.projekt.aufbau.stuetzmauer#bauen|bauen]]) und die Einträge, die sie bindet: ein Grundbruch mit
-Gleiten und eine Setzung, gebaut mit dem Code ihrer Apps, wie beim
-Fundament ([[opencivil.projekt.aufbau.bindung|bindung]]).
+Mauer des Kerns ([[opencivil.stuetzmauer]]) mit Kippen, Kern und je
+nach Bauart den Nachweisen im Stahlbeton oder im unbewehrten Beton
+([[opencivil.projekt.aufbau.stuetzmauer#bauen|bauen]]) und die Einträge, die sie bindet: ein Grundbruch mit Gleiten
+und eine Setzung, gebaut mit dem Code ihrer Apps, wie beim Fundament
+([[opencivil.projekt.aufbau.bindung|bindung]]).
 
 
 ## DER BAUGRUND
@@ -79,7 +80,8 @@ Der Grundbruch eines Streifens so breit wie die Sohle – siehe Dateikopf.
 
 ## Konstanten
 
-- `FELDER = tuple((f'stuetzmauer_{k.FELD}' for k in (*sohle.KLASSEN, *mauerbeton.…` – Die Felder ihrer Nachweise, in der Folge der Herleitung.
+- `IM_BETON = {Bauart.WINKEL: stahlbeton, Bauart.GEWICHT: unbewehrt}` – Wo die Nachweise in der Mauer selbst stehen, je Bauart.
+- `FELDER = tuple((f'stuetzmauer_{k.FELD}' for modul in (sohle, *IM_BETON.values(…` – Die Felder ihrer Nachweise, in der Folge der Herleitung.
 
 ## Braucht
 
@@ -105,6 +107,7 @@ Der Grundbruch eines Streifens so breit wie die Sohle – siehe Dateikopf.
 - [[opencivil.stuetzmauer.geometrie]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.kraefte]]
+- [[opencivil.stuetzmauer.unbewehrt]]
 
 ## Gebraucht von
 

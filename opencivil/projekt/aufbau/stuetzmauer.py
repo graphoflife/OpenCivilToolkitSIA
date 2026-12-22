@@ -3,10 +3,11 @@ opencivil/projekt/aufbau/stuetzmauer.py -- eine Stützmauer wird Rechnung.
 
 VERANTWORTUNG:
 Aus einem :class:`~opencivil.projekt.stuetzmauer.StuetzmauerEintrag` die
-Mauer des Kerns (:mod:`opencivil.stuetzmauer`) mit Kippen, Kern und den
-Nachweisen im Beton (:func:`bauen`) und die Einträge, die sie bindet: ein Grundbruch mit
-Gleiten und eine Setzung, gebaut mit dem Code ihrer Apps, wie beim
-Fundament (:mod:`~opencivil.projekt.aufbau.bindung`).
+Mauer des Kerns (:mod:`opencivil.stuetzmauer`) mit Kippen, Kern und je
+nach Bauart den Nachweisen im Stahlbeton oder im unbewehrten Beton
+(:func:`bauen`) und die Einträge, die sie bindet: ein Grundbruch mit Gleiten
+und eine Setzung, gebaut mit dem Code ihrer Apps, wie beim Fundament
+(:mod:`~opencivil.projekt.aufbau.bindung`).
 
 DER BAUGRUND:
 Die Schichten zählen ab der Oberkante der Mauer. Grundbruch und Setzung
@@ -39,9 +40,9 @@ from opencivil.projekt.grundbruch import GrundbruchEintrag, Grundbruchkombinatio
 from opencivil.projekt.meldung import ProjektFehler, ort_unter, ort_von
 from opencivil.projekt.setzung import SetzungEintrag
 from opencivil.projekt.stuetzmauer import ErddruckschichtEintrag, StuetzmauerEintrag
-from opencivil.stuetzmauer import baugrund as sohle, beton as mauerbeton
+from opencivil.stuetzmauer import baugrund as sohle, beton as stahlbeton, unbewehrt
 from opencivil.stuetzmauer.bauteil import REFERENZ_GAMMA_INF, VORGABEN, Stuetzmauer
-from opencivil.stuetzmauer.geometrie import TOLERANZ, ohne_boden
+from opencivil.stuetzmauer.geometrie import TOLERANZ, Bauart, ohne_boden
 from opencivil.stuetzmauer.herleitung import hinweise
 from opencivil.stuetzmauer.kraefte import TRAGSICHERHEIT, Befund, Sohlfall
 
@@ -53,8 +54,12 @@ from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material_von
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
+#: Wo die Nachweise in der Mauer selbst stehen, je Bauart.
+IM_BETON = {Bauart.WINKEL: stahlbeton, Bauart.GEWICHT: unbewehrt}
+
 #: Die Felder ihrer Nachweise, in der Folge der Herleitung.
-FELDER = tuple(f"stuetzmauer_{k.FELD}" for k in (*sohle.KLASSEN, *mauerbeton.KLASSEN))
+FELDER = tuple(f"stuetzmauer_{k.FELD}" for modul in (sohle, *IM_BETON.values())
+               for k in modul.KLASSEN)
 
 
 def bauen(art: "Bauteilart", eintrag: StuetzmauerEintrag, aufbau: Aufbau) -> Bauteil:
@@ -68,7 +73,8 @@ def bauen(art: "Bauteilart", eintrag: StuetzmauerEintrag, aufbau: Aufbau) -> Bau
     if fehlt is not None:
         raise ProjektFehler(fehlt, wo=wo)
     beton = material_von(aufbau.baustoffe, eintrag, "beton", wo, T("Beton"))
-    stahl = material_von(aufbau.baustoffe, eintrag, "stahl", wo, T("Betonstahl"))
+    stahl = (material_von(aufbau.baustoffe, eintrag, "stahl", wo, T("Betonstahl"))
+             if eintrag.bauart is Bauart.WINKEL else None)
     wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, T("Wasser"))
     schichten = [(s, material_von(aufbau.baustoffe, s, "boden",
                                   ort_unter(wo, T("Schicht {nummer}", nummer=i)), T("Boden")))
@@ -77,7 +83,7 @@ def bauen(art: "Bauteilart", eintrag: StuetzmauerEintrag, aufbau: Aufbau) -> Bau
                      t1=_spiegel(eintrag), aufbau=aufbau)
     mauer = Stuetzmauer(
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",
-        beton=beton, stahl=stahl, laengs=eintrag.laengs,
+        bauart=eintrag.bauart, beton=beton, stahl=stahl, fuge=eintrag.fuge, laengs=eintrag.laengs,
         rissanforderung=eintrag.rissanforderung, wasser=wasser, grundwasser=eintrag.grundwasser,
         schichten=[Bodenschicht(name=s.name, d=als_groesse(s, "d"), verhalten=s.verhalten,
                                 boden=boden) for s, boden in schichten],
@@ -92,7 +98,7 @@ def bauen(art: "Bauteilart", eintrag: StuetzmauerEintrag, aufbau: Aufbau) -> Bau
         raise ProjektFehler(ohne_punkt(verbunden([m.text for m in halt])), wo=wo,
                             falsch=any(m.fehler for m in halt))
     teil.hinweise = hinweise(befund)
-    for n in (*sohle.nachweise(mauer), *mauerbeton.nachweise(mauer)):
+    for n in (*sohle.nachweise(mauer), *IM_BETON[eintrag.bauart].nachweise(mauer)):
         aufbau.eintragen(teil, f"{art.name}_{n.FELD}", eintrag.kennung, n)
     aufbau.teile[eintrag.kennung] = teil
     _gebundene_bauen(art, eintrag, teil, befund, grund, aufbau)
@@ -128,7 +134,7 @@ def _gebundene_bauen(art: "Bauteilart", eintrag: StuetzmauerEintrag, teil: Baute
             GRUNDBRUCH, gb, eintrag, grund, aufbau, kippen=teil.im_feld(f"{art.name}_kippen"),
             fragen={k.name: eintrag.name for k in gb.kombinationen},
             saetze=[T("Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ_G,sup = {sup:.2f} "
-                      "und mit der veränderlichen Auflast auf der Fussplatte, einmal mit "
+                      "und mit den veränderlichen lotrechten Lasten, einmal mit "
                       "γ_G,inf = {inf:.2f} und ohne sie ({stelle}); massgebend ist die "
                       "ungünstigere. Der Erddruck trägt in beiden γ_G,Q. Die Tiefe t zählt ab "
                       "dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der "
@@ -139,11 +145,13 @@ def _gebundene_bauen(art: "Bauteilart", eintrag: StuetzmauerEintrag, teil: Baute
                        stelle=normstelle(REFERENZ_GAMMA_KIPPEN)), ohne=""), aufbau)
     if eintrag.setzung:
         sigma = 1e3 * befund.sohlen[Sohlfall.SETZUNG].N / befund.mauer.form.B
+        # Ohne Fussplatte ist die Mauer ein Klotz: starr, und K gibt es keines.
+        starr = befund.K is None or befund.K >= STARR
         q_W, q_E = wiederbelastung(sigma, grund)
         s = SetzungEintrag(
             kennung=eintrag.setzung, name=eintrag.name, form=Fundamentform.STREIFEN,
             B=befund.mauer.form.B, L=befund.mauer.form.B,
-            steifigkeit=Steifigkeit.STARR if befund.K >= STARR else Steifigkeit.SCHLAFF,
+            steifigkeit=Steifigkeit.STARR if starr else Steifigkeit.SCHLAFF,
             q_W=q_W / 1e3, q_E=q_E / 1e3, s_zul=eintrag.s_zul, schichten=grund.ab_der_sohle())
         binden(art, eintrag, teil, SETZUNG, s, lambda: setzung_bauen(
             SETZUNG, s, eintrag, aufbau,
@@ -151,9 +159,8 @@ def _gebundene_bauen(art: "Bauteilart", eintrag: StuetzmauerEintrag, teil: Baute
                "kN/m². Bis zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, "
                "gerechnet ab dem Gelände vorn, σ'_v = {sigma_v:.1f} kN/m², belastet sie ihn "
                "wieder, q_W = {q_W:.1f} kN/m²; der Rest zum ersten Mal, q_E = {q_E:.1f} kN/m². "
-               "Die Hinterfüllung neben der Fussplatte belastet den Baugrund auch; ihre Setzung "
-               "rechnet die App nicht.", sigma=sigma / 1e3, sigma_v=grund.sigma_v / 1e3,
-               q_W=q_W / 1e3, q_E=q_E / 1e3)],
+               "Die Hinterfüllung belastet den Baugrund auch; ihre Setzung rechnet die App nicht.",
+               sigma=sigma / 1e3, sigma_v=grund.sigma_v / 1e3, q_W=q_W / 1e3, q_E=q_E / 1e3)],
             T("Die Fussplatte ist nicht starr, K < 0.1 (Kap. 11.3): die Setzung rechnet "
               "schlaff, unter der Mitte.")), aufbau)
 

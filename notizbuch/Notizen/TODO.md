@@ -283,10 +283,6 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       Kap. 8). Heute legt man Lastfälle und Kombinationen von Hand an; die
       ψ des Schnees stehen schon in der App «Schnee und Wind».
 
-- [ ] **Stützmauer, dritter Teil.** Die Winkelstützmauer mit ihrer
-      Bewehrung ist gebaut (2026-12-22). Es fehlt die Schwergewichtsmauer;
-      der Plan ist freigegeben, siehe [[Entscheide]].
-
 - [ ] **Verbindungen.** Im Holzbau nach SIA 265 Stabdübel, Schrauben und
       Nägel; im Stahlbau nach SIA 263 Schrauben, Schweissnähte,
       Stirnplatten und Fussplatten. Heute prüft das Werkzeug Träger und
@@ -321,7 +317,8 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       (heute ein Hinweis auf die App «Böschung»), Anker, ein Zahn unter der
       Sohle, das Erdbeben, eine abgestufte Bewehrung, die Ausbildung der
       Ecke, der Druck aus dem Verdichten (SIA 267:2013, 12.4.3.6), Gelände, das hinter der Mauer fällt, und die Setzung aus der
-      Hinterfüllung neben der Fussplatte.
+      Hinterfüllung neben der Mauer. Bei der Schwergewichtsmauer dazu
+      Stufen und eine geneigte Sohle.
 
 - [ ] **Wind auf offene Hallen, Vordächer, Sheddächer und Hochhäuser**
       (SIA 261:2020, Anhang C, übrige Tabellen) und die Reibung längs

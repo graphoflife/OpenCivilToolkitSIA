@@ -1669,6 +1669,21 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     Ende. Alle Stäbe laufen durch und sind voll verankert.
   - **Die Mindestbewehrung** gegen Zwang gilt für jede der vier Lagen und
     für die Längseisen je Seite, mit der halben Dicke, höchstens 0.25 m.
+- Die Schwergewichtsmauer, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Eine Fuge klafft im Gebrauch höchstens bis zur Mitte,** |e| ≤ d/3.
+    SIA 262:2025, 5.5.1, nennt für unbewehrten Beton keine Grenze.
+  - **Geschnitten** wird in zehn waagrechten Fugen gleichen Abstands, die
+    unterste an der Sohle. Es gilt der Erddruck für Beton und Gebrauch, das
+    Wasser drückt auch in die Fuge, und der Erdwiderstand zählt nicht.
+  - **Abscheren** nach Gl. (54) mit Tabelle 11 in jeder Fuge, auch wo
+    keine Betonierfuge liegt, auf der gedrückten Breite d − 2·|e|. Eine neue
+    Mauer hat glatte Fugen.
+  - **Die obere Grenze der Schubfestigkeit** 0.30·f_cd ist mit k_c = 0.5
+    gerechnet, wie es 4.3.4.3.1 für f_cd in Fugen sagt. So lese ich die
+    beiden Ziffern zusammen; es ist die sichere Seite und bei Mauern dieser
+    Grösse nie massgebend.
+  - **Für die Setzung ist sie starr.** Sie hat keine Fussplatte, die sich
+    biegt.
 - **Der Druck aus dem Verdichten** hinter der Wand (SIA 267:2013, 12.4.3.6)
   und die Ecke zwischen Wand und Platte sind nicht gerechnet; ein Hinweis
   sagt es.
@@ -1684,7 +1699,8 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
   Sohle 1.0 m tief, 10 kN/m² veränderlich auf dem Gelände; ⌀18 alle 150 mm
   in der Wand hinten und der Platte oben, sonst ⌀14 alle 150 mm,
   Überdeckung 40 mm, unten 50 mm. Mit dem ersten
-  Boden eines neuen Projekts ist sie knapp erfüllt.
+  Boden eines neuen Projekts ist sie knapp erfüllt. Als Schwergewichtsmauer
+  lädt sie unten 1.8 m nach vorn und 0.6 m nach hinten aus.
 
 ---
 

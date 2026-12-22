@@ -1,5 +1,5 @@
 ---
-erzeugt: eb5559abf0a6
+erzeugt: 1206cb4a923a
 art: modul
 tags: [modul]
 ---
@@ -17,6 +17,7 @@ die Konstante, mit der der Kern rechnet.
 ## Konstanten
 
 - `_BEIWERTE = Beiwerte()`
+- `_ERDDRUCK = [[T('Standsicherheit'), T('in der Regel aktiv: die Mauer darf sich et…` – Was unter «Erddruck» für beide Bauarten gilt.
 - `HILFE = {'form': {'zeilen': [['H', T('von der Sohle bis zur Oberkante der Wan…` – Was ein Kapitel zeigt: `zeilen` je Zeichen und Satz.
 
 ## Braucht
@@ -25,6 +26,7 @@ die Konstante, mit der der Kern rechnet.
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.geotechnik.erddruck]]
 - [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.fugen]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.kraefte]]
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 726826b64ccf
+erzeugt: 003840b0f97c
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -469,14 +469,16 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.stahlprofile.zeilen]] – die Masse der Stahlprofile, Zeile fuer Zeile.
 - [[opencivil.stuetzmauer]] – eine Stützmauer im Schnitt, je Meter.
     - [[opencivil.stuetzmauer.baugrund]] – die Nachweise einer Stützmauer an der Sohle: Kippen und Kern.
-    - [[opencivil.stuetzmauer.bauteil]] – eine Winkelstützmauer im Rechenwerk.
+    - [[opencivil.stuetzmauer.bauteil]] – eine Stützmauer im Rechenwerk.
     - [[opencivil.stuetzmauer.beton]] – die Nachweise in Wand und Fussplatte einer Winkelstützmauer.
-    - [[opencivil.stuetzmauer.geometrie]] – die Form einer Winkelstützmauer und ihre Körper.
+    - [[opencivil.stuetzmauer.fugen]] – die Fugen in einer Schwergewichtsmauer.
+    - [[opencivil.stuetzmauer.geometrie]] – die Form einer Stützmauer und ihre Körper.
     - [[opencivil.stuetzmauer.herleitung]] – wie eine Stützmauer ihre Rechnung aufschreibt.
     - [[opencivil.stuetzmauer.hilfe]] – was hinter dem Fragezeichen einer Stützmauer steht.
     - [[opencivil.stuetzmauer.kraefte]] – was auf eine Stützmauer wirkt und was davon an der Sohle ankommt.
     - [[opencivil.stuetzmauer.schnitte]] – die Schnitte in Wand und Fussplatte einer Winkelstützmauer.
     - [[opencivil.stuetzmauer.uebersicht]] – was über der Nachweistabelle einer Stützmauer steht.
+    - [[opencivil.stuetzmauer.unbewehrt]] – die Nachweise im Beton einer Schwergewichtsmauer.
 - [[opencivil.verbund]] – Verbundbau nach SIA 264:2014.
     - [[opencivil.verbund.blechdecke]] – Blechverbunddecken nach SIA 264:2014, 5.4.
     - [[opencivil.verbund.duebel]] – Kopfbolzenduebel nach SIA 264:2014, 6.1.

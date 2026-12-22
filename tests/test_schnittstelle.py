@@ -378,8 +378,8 @@ class TestAngabengruppen(unittest.TestCase):
         # Zwei Kästen der Platte, einer des Unterzugs, vier des Fundaments,
         # sechs seiner Setzung, acht des Pfahls, fünf des Wohnhauses,
         # dazu einer seines Kerns, drei der Halle im Schnee, je fünf der
-        # beiden Wände im Erddruck, acht der Stützmauer und die ihres
-        # Grundbruchs und ihrer Setzung
+        # beiden Wände im Erddruck, acht der Winkelstützmauer, sieben
+        # der Schwergewichtsmauer und je die ihres Grundbruchs und ihrer Setzung
         # -- das «Fundament» der Setzung heisst wie das des Grundbruchs, die
         # dritte Schicht des Pfahls wie die der Setzung, die Schichten der
         # Kellerwand wie die des Pfahls, ihr Grundwasser wie das des Pfahls,
@@ -401,8 +401,9 @@ class TestAngabengruppen(unittest.TestCase):
                          ["Breite des Fundaments", "Länge des Fundaments",
                           "Tiefe der Sohle unter Terrain", "Neigung der Sohle",
                           "Breite des Fundaments", "Länge des Fundaments",
-                          "Breite des Fundaments", "Tiefe der Sohle unter Terrain",
-                          "Neigung der Sohle", "Breite des Fundaments"])
+                          # Je Stützmauer ihr Grundbruch und ihre Setzung.
+                          *["Breite des Fundaments", "Tiefe der Sohle unter Terrain",
+                            "Neigung der Sohle", "Breite des Fundaments"] * 2])
         self.assertEqual(gruppen["Schicht 2: Silt, tonig"],
                          ["Dicke der Schicht 2",
                           "M_E-Wert der Schicht 2, Erstbelastung, «Silt, tonig»",
@@ -637,12 +638,16 @@ class TestAngabengruppen(unittest.TestCase):
                 "M_G", "N_Q", "H_Q", "M_Q", "mu", "gamma_G_sup", "gamma_G_inf", "gamma_G_kipp",
                 "gamma_Q", "gamma_GQ", "psi", "M_E", "c_W", "c_o", "c_u", "phi_wh", "s_wh", "phi_wv",
                 "s_wv", "phi_po", "s_po", "phi_pu", "s_pu", "phi_l", "s_l", "D_max")),
-            *(f"stuetzmauer.z1.{n}_{i}" for i in (1, 2)
+            *(f"stuetzmauer.z2.{n}" for n in (
+                "H", "d_o", "a_V", "a_H", "beta", "q_G", "q_Q", "t", "N_G", "H_G", "M_G", "N_Q",
+                "H_Q", "M_Q", "mu", "gamma_G_sup", "gamma_G_inf", "gamma_G_kipp", "gamma_Q",
+                "gamma_GQ", "psi")),
+            *(f"stuetzmauer.{z}.{n}_{i}" for z in ("z1", "z2") for i in (1, 2)
               for n in ("d", "gamma", "gamma_g", "phi_k", "c_k")),
-            *(f"grundbruch.g2.{n}" for n in (
+            *(f"grundbruch.{g}.{n}" for g in ("g2", "g3") for n in (
                 "phi_k", "gamma_phi", "c_k", "gamma_c", "gamma", "gamma_g", "b", "t",
                 "alpha", "t1", "beta", "q_Ed", "delta_faktor", "gamma_R")),
-            *(f"setzung.w2.{n}" for n in ("B", "q_W", "q_E", "s_zul", "dz", "d_1", "M_E_1",
+            *(f"setzung.{w}.{n}" for w in ("w2", "w3") for n in ("B", "q_W", "q_E", "s_zul", "dz", "d_1", "M_E_1",
                                           "M_E_strich_1")),
         })
 

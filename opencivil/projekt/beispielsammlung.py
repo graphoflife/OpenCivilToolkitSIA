@@ -493,6 +493,11 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
               "Drainage, unter ihr Moräne, auf dem Gelände Verkehr. Grundbruch, Gleiten und "
               "Setzung rechnen mit, an die Mauer gebunden. Erfüllt.")),
                  name=T("Winkelstützmauer")),
+        Beispiel(T("Schwergewichtsmauer im Kies"), START, (
+            T("Eine Mauer von 3 m aus unbewehrtem Beton, oben 0.5 m und unten 2 m breit: ihr "
+              "Gewicht hält den Boden. Statt einer Bewehrung prüft die App die Fugen in der "
+              "Mauer. Erfüllt.")),
+                 name=T("Schwergewichtsmauer")),
         Beispiel(T("Mauer am Hang mit Wasser"), PRUEF, (
             T("Eine Mauer von 5 m unter einem Hang, der um 10° steigt, das Grundwasser hinten "
               "höher als vorn. Die Wand wird nach oben dünner, am Kopf wirkt ein Geländer, und "
@@ -501,6 +506,9 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             T("Eine Mauer von 2.5 m im Ruhedruck, unter ihr Ton, der gleich nach dem Bau "
               "undrainiert trägt. Ihre Fussplatte ist dünn: gegenüber dem Boden ist sie nicht "
               "starr. Erfüllt."))),
+        Beispiel(T("Mauer, an den Boden gelehnt"), PRUEF, (
+            T("Eine Schwergewichtsmauer von 3.5 m, deren Rückseite sich an den Boden lehnt: das "
+              "verkleinert den Erddruck. Das Grundwasser drückt auch in ihre Fugen. Erfüllt."))),
     ),
     "erdbeben": (
         Beispiel(T("Wohnhaus"), START, (

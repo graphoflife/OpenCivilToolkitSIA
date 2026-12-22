@@ -236,8 +236,8 @@ class TestRechnen(unittest.TestCase):
         text = konsole.zusammenfassung(zusammenfassen(aufbau, loesung))
 
         self.assertEqual(sorted(web),
-                         ["a1", "a2", "g1", "g2", "h1", "k1", "k2", "q1", "q2", "t1", "v1", "w1", "w2",
-                          "z1"])
+                         ["a1", "a2", "g1", "g2", "g3", "h1", "k1", "k2", "q1", "q2", "t1", "v1", "w1",
+                          "w2", "w3", "z1", "z2"])
         namen = {b.kennung: b.name for b in aufbau.bauteile()}
         for kennung, karten in web.items():
             with self.subTest(bauteil=kennung):

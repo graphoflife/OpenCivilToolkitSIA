@@ -1,5 +1,5 @@
 ---
-erzeugt: c8569124ebe0
+erzeugt: 48317a68af9b
 art: modul
 tags: [modul]
 ---
@@ -241,6 +241,17 @@ neu einen Betonstahl, ihre Bewehrung und das Groesstkorn, und der Beton
 wird nachgewiesen. Einer alten fehlen sie: sie bekommt den ersten
 Betonstahl ihres Projekts und die Vorgaben, und ein Satz sagt es. Am Baugrund rechnet sie wie vorher.
 
+### bauart_der_stuetzmauern
+
+```python
+def bauart_der_stuetzmauern(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zur Schwergewichtsmauer (2026-12-22): eine Mauer hat neu
+eine Bauart, die Ausladungen der Schwergewichtsmauer und die Rauheit
+ihrer Fugen. Jede alte ist eine Winkelstuetzmauer und rechnet wie vorher;
+zu sagen gibt es nichts.
+
 ### angegebene_datenfassung
 
 ```python
@@ -280,6 +291,7 @@ einer Datei, die so nie geschrieben wurde, sagt es ein
 - `_FUNDAMENTE = {'einzelfundamente': T('Einzelfundament'), 'streifenfundamente': T('S…` – Die Woerter der Fundamente im Satz: «Einzelfundament 'F1'».
 - `FUNDAMENT_VERBLEIB = (('\\.(einzel|streifen)fundamente\\[\\d+\\]\\.(' + '|'.join(_FUNDAMEN…` – Wohin die Felder gehen, die ein Fundament seit Datenfassung 8 nicht mehr hat: nirgends.
 - `_BEWEHRUNG_DER_MAUER = {'c_W': 40.0, 'c_o': 40.0, 'c_u': 50.0, 'phi_wh': 18.0, 's_wh': 150.0…` – Womit eine Stuetzmauer von vor ihrer Bewehrung bewehrt ist: die Vorgaben vom 2026-12-22.
+- `_BAUART_DER_MAUER = {'bauart': 'winkel', 'a_V': 1.8, 'a_H': 0.6, 'fuge': 'glatt'}` – Was eine Mauer von vor der Schwergewichtsmauer bekommt: ihre Bauart und deren Vorgaben.
 - `UEBERGAENGE = (Uebergang(ohne_nummer), Uebergang(lager_die_sich_bewegen), Uebergang…` – Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 - `DATENFASSUNG = len(UEBERGAENGE)` – Die Datenfassung von heute – so viele Uebergaenge gibt es.
 - `_UNERWARTET = (ArithmeticError, AttributeError, LookupError, TypeError, ValueError)` – Was ein Uebergang an einer Datei wirft, die so nie geschrieben wurde – von Hand veraendert etwa, mit einer Liste, wo ein Text steht.

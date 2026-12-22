@@ -1,5 +1,5 @@
 ---
-erzeugt: d99a7e795d5d
+erzeugt: 60e927b3d6e2
 art: formel
 tags: [formel]
 normstelle: "Kap. 11.4"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $B$ | Breite der Sohle | m | [[Breite der Sohle einer Winkelstützmauer]], Vorgabe |
+| $B$ | Breite der Sohle | m | [[Breite der Sohle einer Winkelstützmauer]], [[Breite der Sohle einer Schwergewichtsmauer]], Vorgabe |
 
 ## Beispiel
 

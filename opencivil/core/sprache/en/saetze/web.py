@@ -538,4 +538,12 @@ SAETZE: Dict[str, str] = {
         (
             "[Bewehrung:Sg]: stem rear {wh}, front {wv}; base [Platte:sg] top {po}, bottom {pu}; "
             "longitudinal {l} on each face."),
+    (
+        "An der Rückseite der Erddruck waagrecht, charakteristisch, in kN/m²; heller der Teil aus "
+        "der veränderlichen Auflast."):
+        (
+            "At the rear face the horizontal [Erddruck:sg], characteristic, in kN/m²; lighter, the"
+            " part from the variable [Auflast:sg]."),
+    "Unbewehrter Beton, die Betonierfugen: {flaeche}.":
+        "Unreinforced [Beton:sg], construction joints: {flaeche}.",
 }

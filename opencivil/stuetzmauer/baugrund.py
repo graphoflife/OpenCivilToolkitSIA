@@ -33,14 +33,14 @@ REFERENZ_KIPPEN = "SIA 267:2013, 12.5.1.2"
 REFERENZ_KERN = "SIA 267:2013, 12.5.4.3"
 
 
-class Sohlnachweis(Nachweis):
-    """Die Ausmitte eines Sohlfalls gegen ihre Grenze -- Kippen oder Kern."""
+class Einzelnachweis(Nachweis):
+    """Ein Nachweis mit einem Grad, der den Befund der Mauer liest -- auch :mod:`.unbewehrt`."""
 
     FELD: str
-    FALL: Sohlfall
-    GRENZE: Callable
+    REFERENZ = ""
 
     def __init__(self, mauer: Stuetzmauer) -> None:
+        self.mauer = mauer
         basis = f"{mauer.id}.nachweis.{self.FELD}"
         self.d_ausnutzung = grad_def(f"{basis}.erfuellungsgrad", rf"\alpha_{{eff,{self.ART}}}",
                                      T("Erfüllungsgrad {thema}", thema=self.THEMA),
@@ -51,22 +51,32 @@ class Sohlnachweis(Nachweis):
                          abschnitt=mauer.abschnitt)
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        b: Befund = e.befund("mauer")
-        w = Zwischenwerte(self.id)
         p.titel(self.THEMA)
-        s = b.sohlen[self.FALL]
-        N, M = summe_schreiben(p, w, s)
-        if s.N <= 0.0:
-            erg = Fallausgang(ausgang=VERFEHLT,
-                              begruendung=T("Ohne Druck an der Sohle hebt die Mauer ab."))
-        else:
-            e_x = ausmitte.ausmitte_schreiben(p, w, M=M, N=N, name="e_x", symbol="e")
-            erg = Fallausgang(
-                ausgang=type(self).GRENZE(p, w, e_x=e_x, B_x=breite_schreiben(p, w, e, b)),
-                begruendung=T("Ausmitte der Resultierenden an der Sohle."))
+        erg = self.ergebnis(e, p, Zwischenwerte(self.id), e.befund("mauer"))
         erg.schluss(p, self.d_ausnutzung)
         return Ausfuehrung({}, [self.urteil(self.d_ausnutzung, "", erg.ausgang,
                                             erg.begruendung)])
+
+    def ergebnis(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Befund) -> Fallausgang:
+        raise NotImplementedError
+
+
+class Sohlnachweis(Einzelnachweis):
+    """Die Ausmitte eines Sohlfalls gegen ihre Grenze -- Kippen oder Kern."""
+
+    FALL: Sohlfall
+    GRENZE: Callable
+
+    def ergebnis(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Befund) -> Fallausgang:
+        s = b.sohlen[self.FALL]
+        N, M = summe_schreiben(p, w, s)
+        if s.N <= 0.0:
+            return Fallausgang(ausgang=VERFEHLT,
+                               begruendung=T("Ohne Druck an der Sohle hebt die Mauer ab."))
+        e_x = ausmitte.ausmitte_schreiben(p, w, M=M, N=N, name="e_x", symbol="e")
+        return Fallausgang(
+            ausgang=type(self).GRENZE(p, w, e_x=e_x, B_x=breite_schreiben(p, w, e, b)),
+            begruendung=T("Ausmitte der Resultierenden an der Sohle."))
 
 
 class Kippen(Sohlnachweis):

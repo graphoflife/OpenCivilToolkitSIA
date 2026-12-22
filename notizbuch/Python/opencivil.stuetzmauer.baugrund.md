@@ -1,5 +1,5 @@
 ---
-erzeugt: 446c2f1e1aab
+erzeugt: acc514e3376a
 art: modul
 tags: [modul]
 ---
@@ -26,22 +26,44 @@ Der Befund in m und kN, die Werte der Herleitung in SI.
 
 ## Inhalt
 
+### Einzelnachweis
+
+```python
+class Einzelnachweis(Nachweis)
+```
+
+Ein Nachweis mit einem Grad, der den Befund der Mauer liest – auch [[opencivil.stuetzmauer.unbewehrt|.unbewehrt]].
+
+- `FELD: str`
+- `REFERENZ = ''`
+
+#### Einzelnachweis.pruefe
+
+```python
+def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
+```
+
+#### Einzelnachweis.ergebnis
+
+```python
+def ergebnis(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Befund) -> Fallausgang
+```
+
 ### Sohlnachweis
 
 ```python
-class Sohlnachweis(Nachweis)
+class Sohlnachweis(Einzelnachweis)
 ```
 
 Die Ausmitte eines Sohlfalls gegen ihre Grenze – Kippen oder Kern.
 
-- `FELD: str`
 - `FALL: Sohlfall`
 - `GRENZE: Callable`
 
-#### Sohlnachweis.pruefe
+#### Sohlnachweis.ergebnis
 
 ```python
-def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
+def ergebnis(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Befund) -> Fallausgang
 ```
 
 ### Kippen
@@ -102,3 +124,4 @@ def nachweise(mauer: Stuetzmauer) -> List[Sohlnachweis]
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.stuetzmauer]]
+- [[opencivil.stuetzmauer.unbewehrt]]

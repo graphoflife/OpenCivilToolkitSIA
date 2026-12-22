@@ -125,18 +125,6 @@ SAETZE: Dict[str, str] = {
     "Erdwiderstand vor dem Fuss, R_d": "[Erdwiderstand:Sg] devant le pied, R_d",
     "Fussplatte": "Semelle",
     (
-        "Für Grundbruch und Gleiten: das Gewicht günstig, ohne die veränderliche Auflast auf der "
-        "Fussplatte."):
-        (
-            "Pour [Grundbruch:le] et [Gleiten:le] : le poids favorable, sans [Auflast:le] variable"
-            " sur la semelle."),
-    (
-        "Für Grundbruch und Gleiten: das Gewicht ungünstig, mit der veränderlichen Auflast auf der"
-        " Fussplatte."):
-        (
-            "Pour [Grundbruch:le] et [Gleiten:le] : le poids défavorable, avec [Auflast:le] "
-            "variable sur la semelle."),
-    (
         "Für das Kippen, Grenzzustand Typ 1: das Gewicht günstig; eine veränderliche lotrechte "
         "Last zählt nur, wo sie die Ausmitte vergrössert."):
         (
@@ -181,8 +169,6 @@ SAETZE: Dict[str, str] = {
     "Kräfte an der Sohle": "Forces à la base",
     "Körper": "Corps",
     "Last am Kopf": "[Last:Sg] en tête",
-    "Lastbeiwert der veränderlichen Lasten auf der Fussplatte und am Kopf":
-        "Coefficient de [Last:sg] [Last:des] variables sur la semelle et en tête",
     "Lastbeiwert des Auftriebs, günstig": "Coefficient de [Last:sg] de la sous-pression, favorable",
     "Lastbeiwert des Wassers für das Kippen":
         "Coefficient de [Last:sg] de l’eau pour le basculement",
@@ -260,10 +246,6 @@ SAETZE: Dict[str, str] = {
     "Wasserdruck hinten": "Pression de l’eau derrière",
     "Wasserdruck vorn": "Pression de l’eau devant",
     "Wo das Gewicht ungünstig wirkt": "Là où le poids agit défavorablement",
-    "auf dem Gelände hinter der Mauer; über der Fussplatte zählt q_Q nur, wo sie schadet":
-        (
-            "sur le terrain derrière le mur ; au-dessus de la semelle, q_Q ne compte que là où "
-            "elle est défavorable"),
     "der Boden unter der Sohle trägt den Grundbruch, die ab der Sohle gehen in die Setzung ein":
         (
             "[Boden:le] sous [Fundamentsohle:le] vaut pour [Grundbruch:le], les couches à partir "
@@ -423,14 +405,6 @@ SAETZE: Dict[str, str] = {
         "Vérifié au nu et en {n} endroits jusqu’à l’extrémité libre ; ici le déterminant.",
     "Geschnitten d_v/2 vom Anschnitt und an {n} Stellen weiter aussen; hier die massgebende.":
         "Vérifié à d_v/2 du nu et en {n} endroits plus à l’extérieur ; ici le déterminant.",
-    (
-        "Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt "
-        "in der Regel mindestens der erhöhte aktive Erddruck ({stelle}). Mit ihm rechnen auch Wand"
-        " und Fussplatte."):
-        (
-            "En service, le mur se déplace moins, et on compacte derrière lui : en règle générale,"
-            " au moins [Erddruck:le] active majorée y est valable ({stelle}). [Wand:Le] et la "
-            "semelle se calculent aussi avec elle."),
     "In Wand und Fussplatte, auf jeder Seite": "Dans [Wand:le] et la semelle, sur chaque face",
     "Kräfte in Wand und Fussplatte": "Forces dans [Wand:le] et la semelle",
     "Massgebend: {fall}. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».":
@@ -551,4 +525,184 @@ SAETZE: Dict[str, str] = {
     "Hier kragt nichts aus.": "Rien ne dépasse ici.",
     "Pressung unter der Sohle, bemessen":
         "Pression sous [Fundamentsohle:le], avec les coefficients",
+    "Ausladung der Rückseite nach unten": "Saillie de la face arrière vers le bas",
+    "Ausladung der Vorderseite nach unten": "Saillie de la face avant vers le bas",
+    "Ausladung hinten": "Saillie arrière",
+    "Ausladung vorn": "Saillie avant",
+    "Ausmitte in der Fuge": "[Ausmitte:Sg] dans le joint",
+    "Beiwert der Haftung, Betonierfuge {flaeche}":
+        "Coefficient d’adhérence, joint de bétonnage {flaeche}",
+    "Beiwert der Reibung, Betonierfuge {flaeche}":
+        "Coefficient de frottement, joint de bétonnage {flaeche}",
+    "Betonierfugen": "Joints de bétonnage",
+    "Boden auf der Vorderseite": "[Boden:Sg] sur la face avant",
+    "Breite der Mauer oben": "Largeur du mur en haut",
+    "Der Beton ist nicht nachbehandelt": "La surface [Beton:du] reste sans traitement",
+    (
+        "Der Boden auf einer geneigten Vorderseite zählt als Gewicht, über dem Grundwasser mit γ, "
+        "darunter mit γ_g. Ein Gewicht im Abstand x von der Vorderkante dreht mit G · (B/2 − x) um"
+        " die Mitte der Sohle."):
+        (
+            "[Boden:Le] sur une face avant inclinée compte comme poids, au-dessus de "
+            "[Grundwasser:le] avec γ, au-dessous avec γ_g. Un poids à la distance x de [Kante:le] "
+            "avant tourne avec G · (B/2 − x) autour du milieu de [Fundamentsohle:le]."),
+    (
+        "Der Erddruck wirkt direkt auf die Rückseite der Mauer, geneigt, wo sie es ist, mit der "
+        "Reibung einer rauen Wand ({stelle})."):
+        (
+            "[Erddruck:Le] agit directement sur la face arrière du mur, inclinée là où la face "
+            "l’est, avec le frottement d’un mur rugueux ({stelle})."),
+    "Dicke der Mauer in der Fuge": "Épaisseur du mur au joint",
+    "Die Ausmitte höchstens so gross, wie der Beton trägt":
+        "[Ausmitte:Sg] au plus aussi grande que [Beton:le] peut la reprendre",
+    "Die Fuge klafft höchstens bis zur Mitte": "Le joint s’ouvre au plus jusqu’au milieu",
+    (
+        "Die Fugen, z ab der Oberkante: Dicke, Kräfte im Fall mit der grössten Ausmitte und die "
+        "Ausmitte im Gebrauch"):
+        (
+            "Les joints, z depuis le haut : épaisseur, forces dans le cas de la plus grande "
+            "[Ausmitte:sg] et [Ausmitte:sg] en service"),
+    "Die Oberfläche ist stark aufgeraut": "La surface est rendue très rugueuse",
+    "Die Resultierende verlässt die Fuge: nichts drückt sie zusammen.":
+        "La résultante sort du joint : rien ne le comprime.",
+    "Die Rückseite läuft mit a_H = {a_H:g} m so weit nach vorn, dass unten keine Breite bleibt.":
+        "Avec a_H = {a_H:g} m, la face arrière avance tant qu’il ne reste aucune largeur en bas.",
+    "Druck in der Fuge, hier positiv": "Compression dans le joint, ici positive",
+    "Druckfestigkeit des unbewehrten Betons": "[Druckfestigkeit:Sg] [Beton:du] non armé",
+    "Eine bewehrte Wand auf einer Fussplatte: der Boden auf der Platte hält sie.":
+        "Un mur armé sur une semelle : [Boden:le] sur la semelle le retient.",
+    "Eine dicke Mauer aus unbewehrtem Beton: ihr eigenes Gewicht hält sie.":
+        "Un mur épais en [Beton:sg] non armé : son propre poids le retient.",
+    "Exzentrischer Druck in der Mauer": "Compression excentrée dans le mur",
+    "Für Grundbruch und Gleiten: das Gewicht günstig, ohne die veränderlichen lotrechten Lasten.":
+        (
+            "Pour [Grundbruch:le] et [Gleiten:le] : le poids favorable, sans [Last:les] verticales"
+            " variables."),
+    (
+        "Für Grundbruch und Gleiten: das Gewicht ungünstig, mit den veränderlichen lotrechten "
+        "Lasten."):
+        (
+            "Pour [Grundbruch:le] et [Gleiten:le] : le poids défavorable, avec [Last:les] "
+            "verticales variables."),
+    "Gedrückte Breite der Fuge": "Largeur comprimée du joint",
+    (
+        "Geschnitten in {n} waagrechten Fugen gleichen Abstands, die unterste an der Sohle; hier "
+        "die massgebende."):
+        (
+            "Vérifié dans {n} joints horizontaux équidistants, le plus bas à la base ; ici le "
+            "déterminant."),
+    (
+        "Geschnitten wird in {n} waagrechten Fugen gleichen Abstands. Über jeder wirkt, was an der"
+        " Sohle auf die ganze Mauer wirkt, mit dem Erddruck für Beton und Gebrauch; auch in die "
+        "Fuge drückt das Wasser. Gerechnet wird mit γ_G,sup = {sup:.2f} und γ_G,inf = {inf:.2f}, "
+        "je mit und ohne die veränderliche Normalkraft am Kopf mit γ_Q = {Q:.2f} – nach Vorgabe, "
+        "nicht nachgeschlagen."):
+        (
+            "Le mur est vérifié dans {n} joints horizontaux équidistants. Au-dessus de chacun agit"
+            " ce qui agit à la base sur tout le mur, avec [Erddruck:le] pour [Beton:le] et le "
+            "service ; l’eau pousse aussi dans le joint. On calcule avec γ_G,sup = {sup:.2f} et "
+            "γ_G,inf = {inf:.2f}, chaque fois avec et sans [Normalkraft:le] variable en tête avec "
+            "γ_Q = {Q:.2f} – selon consigne, non vérifié dans la source."),
+    "Gewicht der Mauer": "Poids du mur",
+    "Grenze der Ausmitte im Gebrauch": "Limite [Ausmitte:de] en service",
+    "Grösste Ausmitte, die der Beton trägt":
+        "Plus grande [Ausmitte:sg] que [Beton:le] peut reprendre",
+    (
+        "Im Gebrauch darf eine Fuge in der Mauer höchstens bis zur Mitte klaffen – nach Vorgabe, "
+        "nicht nachgeschlagen: beim unbewehrten Beton ({stelle}) steht keine Grenze."):
+        (
+            "En service, un joint dans le mur peut s’ouvrir au plus jusqu’au milieu – selon "
+            "consigne, non vérifié dans la source : pour [Beton:le] non armé ({stelle}), aucune "
+            "limite n’est donnée."),
+    (
+        "Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt "
+        "in der Regel mindestens der erhöhte aktive Erddruck ({stelle}). Mit ihm rechnet auch der "
+        "Beton."):
+        (
+            "En service, le mur se déplace moins, et on compacte derrière lui : en règle générale,"
+            " au moins [Erddruck:le] active majorée y est valable ({stelle}). [Beton:Le] se "
+            "calcule aussi avec elle."),
+    "Klaffende Fuge in der Mauer": "Joint ouvert dans le mur",
+    "Kräfte in der Mauer": "Forces dans le mur",
+    "Lastbeiwert der veränderlichen Lasten ausser dem Erddruck":
+        "Coefficient de [Last:sg] [Last:des] variables autres que [Erddruck:le]",
+    "Massgebend: {fall}.": "Déterminant : {fall}.",
+    "Mauer|koerper": "Mur",
+    "Moment um die Mitte der Fuge, positiv nach vorn":
+        "[Moment:Sg] autour du milieu du joint, positif vers l’avant",
+    "Nicht gerechnet ist der Druck, den das Verdichten hinter der Mauer gibt ({stelle}).":
+        "N’est pas calculée la pression due au compactage derrière le mur ({stelle}).",
+    "Normalkraft in der Fuge": "[Normalkraft:Sg] dans le joint",
+    (
+        "Ohne Bewehrung verteilt nichts die Risse aus Schwinden und Temperatur: Dilatationsfugen "
+        "quer zur Mauer helfen ({stelle})."):
+        (
+            "Sans [Bewehrung:sg], rien ne répartit [Riss:les] dues [Schwinden:au] et à la "
+            "température : des joints de dilatation en travers du mur aident ({stelle})."),
+    "Ohne Druck in der Fuge hebt die Mauer dort ab.":
+        "Sans compression dans le joint, le mur s’y soulève.",
+    "Raumlast des unbewehrten Betons": "Poids par volume [Beton:du] non armé",
+    "Rückseite": "Face arrière",
+    "Schon mittig trägt der Beton die Normalkraft nicht.":
+        "Même centré, [Normalkraft:le] est trop grand pour [Beton:le].",
+    (
+        "So viel weiter hinten als oben steht die Rückseite an der Sohle; negativ, wo sich die "
+        "Mauer an den Boden lehnt"):
+        (
+            "De combien la face arrière est plus en arrière à la base qu’en haut ; négatif là où "
+            "le mur s’adosse [Boden:au]"),
+    "So viel weiter vorn als oben steht die Vorderseite an der Sohle":
+        "De combien la face avant est plus en avant à la base qu’en haut",
+    "Tiefe der Fuge unter der Oberkante der Mauer": "Profondeur du joint sous le haut du mur",
+    "Was über der Fuge wirkt, charakteristisch, und die Beiwerte":
+        "Ce qui agit au-dessus du joint, caractéristique, et les coefficients",
+    "auf dem Gelände hinter der Mauer; über einer Fussplatte zählt q_Q nur, wo sie schadet":
+        (
+            "sur le terrain derrière le mur ; au-dessus d’une semelle, q_Q ne compte que là où "
+            "elle est défavorable"),
+    "der Erddruck wirkt direkt auf sie, mit der Reibung einer rauen Wand ({stelle})":
+        "[Erddruck:le] agit directement sur elle, avec le frottement d’un mur rugueux ({stelle})",
+    "glatt|fuge": "lisse",
+    "rau|fuge": "rugueux",
+    "sehr glatt": "très lisse",
+    "verzahnt": "à clés",
+    (
+        "wie weit die Rückseite unten weiter hinten steht als oben; negativ lehnt sich die Mauer "
+        "an den Boden, und der Erddruck wird kleiner"):
+        (
+            "de combien la face arrière est plus en arrière en bas qu’en haut ; si la valeur est "
+            "négative, le mur s’adosse [Boden:au] et [Erddruck:le] diminue"),
+    (
+        "wie weit die Vorderseite unten weiter vorn steht als oben: das hilft am meisten, weil es "
+        "die Kante, um die die Mauer kippt, nach vorn rückt"):
+        (
+            "de combien la face avant est plus en avant en bas qu’en haut : c’est ce qui aide le "
+            "plus, car [Kante:le] autour de laquelle le mur bascule avance"),
+    "{z:.2f} m unter der Oberkante der Mauer.": "{z:.2f} m sous le haut du mur.",
+    "Abscheren in der Mauer": "[Schub:Sg] dans le mur",
+    "Gegen eine Schalung aus Stahl, Kunststoff oder behandeltem Holz betoniert":
+        "Bétonné contre un coffrage en acier, en plastique ou en [Holz:sg] traité",
+    "Schub gegen Widerstand der Fuge": "[Schub:Sg] contre [Widerstand:le] du joint",
+    "Schub in der Fuge": "[Schub:Sg] dans le joint",
+    "Schubfestigkeit der Fuge": "[Scherfestigkeit:Sg] du joint",
+    "Schubnocken, mindestens 10 mm tief": "Clés d’au moins 10 mm de profondeur",
+    (
+        "Unbewehrter Beton passt für massive Teile, die vor allem Druck tragen, ohne wesentliches "
+        "Erdbeben und ohne Zwang ({stelle}). Seine Zugfestigkeit zählt nicht."):
+        (
+            "[Beton:Le] non armé convient à des éléments massifs surtout comprimés, sans "
+            "[Erdbeben:sg] important et sans [Zwängung:sg] ({stelle}). [Zugfestigkeit:Le] n’est "
+            "pas prise en compte."),
+    "Widerstand gegen Abscheren": "[Widerstand:Sg] du joint [Schub:au]",
+    "wo eine Etappe auf der andern steht: je rauer, desto mehr Schub trägt die Fuge ({stelle})":
+        (
+            "là où une étape de bétonnage repose sur une autre : plus le joint est rugueux, mieux "
+            "il reprend [Schub:le] ({stelle})"),
+    (
+        "Der Beton zieht nicht: die Druckzone liegt mitten um die Resultierende und ist d − 2·|e| "
+        "breit. Mit ihrer vollen Festigkeit folgt daraus die grösste Ausmitte."):
+        (
+            "[Beton:Le] ne reprend pas de traction : [Druckzone:le] est centrée sur la résultante "
+            "et mesure d − 2·|e| de large. Avec sa pleine [Druckfestigkeit:sg], on en tire la plus"
+            " grande [Ausmitte:sg]."),
 }

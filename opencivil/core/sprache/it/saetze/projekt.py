@@ -2028,31 +2028,6 @@ SAETZE: Dict[str, str] = {
             "Il muro controlla da sé il ribaltamento, secondo il tipo 1 con γ_G,inf = {kipp:.2f} "
             "({stelle}); la tabella lo mostra pure."),
     (
-        "Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ_G,sup = {sup:.2f} und mit der "
-        "veränderlichen Auflast auf der Fussplatte, einmal mit γ_G,inf = {inf:.2f} und ohne sie "
-        "({stelle}); massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ_G,Q. Die "
-        "Tiefe t zählt ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der"
-        " Mauer."):
-        (
-            "Due combinazioni del muro: il suo peso prima con γ_G,sup = {sup:.2f} e con "
-            "[Auflast:il] variabile sulla soletta di base, poi con γ_G,inf = {inf:.2f} e senza di "
-            "esso ({stelle}); è determinante la più sfavorevole. [Erddruck:Il] porta γ_G,Q in "
-            "entrambe. La profondità t conta dal terreno davanti. Quanto sono grandi le forze lo "
-            "dice [Herleitung:il] del muro."),
-    (
-        "Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = {sigma:.1f} kN/m². Bis"
-        " zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände"
-        " vorn, σ'_v = {sigma_v:.1f} kN/m², belastet sie ihn wieder, q_W = {q_W:.1f} kN/m²; der "
-        "Rest zum ersten Mal, q_E = {q_E:.1f} kN/m². Die Hinterfüllung neben der Fussplatte "
-        "belastet den Baugrund auch; ihre Setzung rechnet die App nicht."):
-        (
-            "Dal muro in esercizio: la pressione media [Fundamentsohle:nel], σ = {sigma:.1f} "
-            "kN/m². Fino [Spannung:al] efficace che [Boden:il] vi portava prima dello scavo, "
-            "contata dal terreno davanti, σ'_v = {sigma_v:.1f} kN/m², essa lo comprime di nuovo, "
-            "q_W = {q_W:.1f} kN/m²; il resto lo comprime come primo caricamento, q_E = {q_E:.1f} "
-            "kN/m². Anche il rinterro accanto alla soletta di base preme [Baugrund:sul]; l’app non"
-            " calcola il suo [Setzung:sg]."),
-    (
         "Eine Mauer von 2.5 m im Ruhedruck, unter ihr Ton, der gleich nach dem Bau undrainiert "
         "trägt. Ihre Fussplatte ist dünn: gegenüber dem Boden ist sie nicht starr. Erfüllt."):
         (
@@ -2084,4 +2059,45 @@ SAETZE: Dict[str, str] = {
         (
             "{namen}: l’app esamina ora anche [Beton:il]. [Bewehrung:Il] non era [Datei:nel]; qui "
             "ce n’è una usuale, da adattare."),
+    "Ausladung hinten a_H": "Sporgenza posteriore a_H",
+    "Ausladung vorn a_V": "Sporgenza anteriore a_V",
+    (
+        "Aus der Mauer im Gebrauch: die mittlere Pressung in der Sohle, σ = {sigma:.1f} kN/m². Bis"
+        " zur wirksamen Spannung, die der Boden dort vor dem Aushub trug, gerechnet ab dem Gelände"
+        " vorn, σ'_v = {sigma_v:.1f} kN/m², belastet sie ihn wieder, q_W = {q_W:.1f} kN/m²; der "
+        "Rest zum ersten Mal, q_E = {q_E:.1f} kN/m². Die Hinterfüllung belastet den Baugrund auch;"
+        " ihre Setzung rechnet die App nicht."):
+        (
+            "Dal muro in esercizio: la pressione media [Fundamentsohle:nel], σ = {sigma:.1f} "
+            "kN/m². Fino [Spannung:al] efficace che [Boden:il] vi portava prima dello scavo, "
+            "contata dal terreno davanti, σ'_v = {sigma_v:.1f} kN/m², essa lo comprime di nuovo, "
+            "q_W = {q_W:.1f} kN/m²; il resto lo comprime come primo caricamento, q_E = {q_E:.1f} "
+            "kN/m². Anche il rinterro preme [Baugrund:sul]; l’app non calcola il suo [Setzung:sg]."),
+    (
+        "Eine Mauer von 3 m aus unbewehrtem Beton, oben 0.5 m und unten 2 m breit: ihr Gewicht "
+        "hält den Boden. Statt einer Bewehrung prüft die App die Fugen in der Mauer. Erfüllt."):
+        (
+            "Un muro di 3 m in [Beton:sg] non armato, largo 0.5 m in alto e 2 m in basso: il suo "
+            "peso trattiene [Boden:il]. Invece di una [Bewehrung:sg] l’app esamina i giunti nel "
+            "muro. Soddisfatto."),
+    (
+        "Eine Schwergewichtsmauer von 3.5 m, deren Rückseite sich an den Boden lehnt: das "
+        "verkleinert den Erddruck. Das Grundwasser drückt auch in ihre Fugen. Erfüllt."):
+        (
+            "Un muro a gravità di 3.5 m la cui faccia posteriore si addossa [Boden:al]: ciò riduce"
+            " [Erddruck:il]. [Grundwasser:Il] preme anche nei suoi giunti. Soddisfatto."),
+    "Mauer, an den Boden gelehnt": "Muro addossato [Boden:al]",
+    "Schwergewichtsmauer": "Muro a gravità",
+    "Schwergewichtsmauer im Kies": "Muro a gravità nella ghiaia",
+    (
+        "Zwei Kombinationen der Mauer: ihr Gewicht einmal mit γ_G,sup = {sup:.2f} und mit den "
+        "veränderlichen lotrechten Lasten, einmal mit γ_G,inf = {inf:.2f} und ohne sie ({stelle});"
+        " massgebend ist die ungünstigere. Der Erddruck trägt in beiden γ_G,Q. Die Tiefe t zählt "
+        "ab dem Gelände vorn. Wie gross die Kräfte sind, steht in der Herleitung der Mauer."):
+        (
+            "Due combinazioni del muro: il suo peso prima con γ_G,sup = {sup:.2f} e con [Last:i] "
+            "verticali variabili, poi con γ_G,inf = {inf:.2f} e senza di essi ({stelle}); è "
+            "determinante la più sfavorevole. [Erddruck:Il] porta γ_G,Q in entrambe. La profondità"
+            " t conta dal terreno davanti. Quanto sono grandi le forze lo dice [Herleitung:il] del"
+            " muro."),
 }
