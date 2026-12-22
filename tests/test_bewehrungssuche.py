@@ -675,7 +675,7 @@ class TestUeberDenDienst(unittest.TestCase):
     def test_eine_unmoegliche_platte_meldet_sich_vorab(self):
         """Bis 2026-10-17 hiess sie «nicht gefunden» -- als reichte keine Bewehrung."""
         for felder, text in (({"h": 0.0}, "Dicke h muss grösser als null sein"),
-                             ({"k_c": -1.0}, "k_c muss grösser als null sein")):
+                             ({"k_c": -1.0}, "k_c muss grösser als null und höchstens 1 sein")):
             for dicke in (False, True):
                 with self.subTest(felder=felder, dicke=dicke):
                     antwort = dienst.bearbeite("bewehrung_suchen", {

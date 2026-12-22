@@ -58,10 +58,10 @@ class TestEintragPruefen(unittest.TestCase):
         heraus. Bringt sie einen, sagt der Satz den neuen, nicht den alten.
         """
         falsch = copy.deepcopy(self.platte)
-        falsch["querkraftbewehrung"].update(alpha_min=50, alpha_max=45)
+        falsch["querkraftbewehrung"].update(alpha_min=42, alpha_max=35)
         self.assertEqual(grund("querschnitte", falsch, lambda q: q.update(h=320.0)), "")
         self.assertEqual(grund("querschnitte", falsch,
-                               lambda q: q["querkraftbewehrung"].update(alpha_min=60)), "")
+                               lambda q: q["querkraftbewehrung"].update(alpha_min=44)), "")
         self.assertEqual(grund("querschnitte", falsch, lambda q: q.update(h=-5.0)),
                          "Dicke h muss grösser als null sein, angegeben ist -5 mm")
 

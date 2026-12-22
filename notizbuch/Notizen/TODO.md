@@ -1211,10 +1211,9 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 
 - [x] 5.1 Zahlfelder fragen den Kern (2026-12-11)
   - [ ] Beim Prüfen gesehen: die Querdehnungszahl ν_c eines eigenen Betons
-        nimmt 0.7, k_c der Druckdiagonale 1.5 – beide haben nur «grösser
-        als null». Nachschlagen, ob die Norm für k_c eine obere Grenze
-        setzt; ν unter 0.5 verlangt die Mechanik, keine Norm. Nicht
-        geändert: eine neue Grenze ist eine neue Regel.
+        nimmt 0.7; unter 0.5 verlangt sie die Mechanik, keine Norm. Nicht
+        geändert: eine neue Grenze ist eine neue Regel. (`k_c` geht seit
+        2026-12-22 bis 1.)
 - [x] 5.2 «+», Kopieren und Löschen über den Kern (2026-12-11)
   - [x] Die Einträge der Apps und die Materialien
   - [x] Lastfälle und Kombinationen
@@ -4371,12 +4370,10 @@ Je eine Annahme eingebaut, im Code mit «nach Vorgabe, nicht nachgeschlagen».
       dick. Vorschlag: Hinweis am Feld «Dicke» mit beiden Regeln, im
       Beispiel 25 mm oder Torsion und Querkraft getrennt. Entscheid des
       Benutzers.
-- [ ] **Querkraft: Eingabegrenzen.** Die Neigung der Druckdiagonalen darf
-      1° bis 89° sein, `k_c` beliebig gross. Die Norm erlaubt höchstens 45°
-      (SIA 262:2025, 4.3.3.3.2, (42)), mit festem `k_c` mindestens 30°, bei
-      bedeutendem Normaldruck 25° (4.3.3.3.3), und `k_c` höchstens 1
-      (4.2.1.7). Vorschlag: Feldgrenzen 25° bis 45° und `k_c ≤ 1`, mit Hinweis
-      auf 30°. Entscheid des Benutzers.
+- [x] **Querkraft: Eingabegrenzen.** Seit 2026-12-22 geht die Neigung der
+      Druckdiagonalen von 25° bis 45° und `k_c` bis 1 (SIA 262:2025,
+      4.3.3.3.2, (42); 4.3.3.3.3; 4.2.1.7); unter 30° sagt die Herleitung,
+      dass es deutlichen Längsdruck braucht.
 - [ ] **Querkraft: Regeln, die das Werkzeug nicht prüft.** Der grösste
       Bügelabstand (SIA 262:2025, 5.5.3.4) – die Mindestbügel nach (116)
       prüfen seit 2026-12-03 die konstruktiven Regeln der Platte; die

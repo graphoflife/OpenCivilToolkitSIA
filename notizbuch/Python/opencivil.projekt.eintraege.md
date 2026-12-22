@@ -1,5 +1,5 @@
 ---
-erzeugt: 77c8390970e4
+erzeugt: 7c147653a056
 art: modul
 tags: [modul]
 ---
@@ -338,7 +338,7 @@ def groesste_neigung() -> Any
 def _neigung(vorgabe: int, heisst: str, bis_feld: Optional[str]=None) -> Any
 ```
 
-Eine Grenze der Druckfeldneigung – in ganzen Grad, 1° bis 89°.
+Eine Grenze der Druckfeldneigung – in ganzen Grad, 25° bis 45°.
 
 ### druckfeld
 
@@ -346,7 +346,7 @@ Eine Grenze der Druckfeldneigung – in ganzen Grad, 1° bis 89°.
 def druckfeld() -> Any
 ```
 
-Die Abminderung k_c der Druckdiagonalen – eine Festigkeit mal k_c, also groesser als null.
+Die Abminderung k_c der Druckdiagonalen – groesser als null, hoechstens eins.
 
 ### x_d_grenze
 

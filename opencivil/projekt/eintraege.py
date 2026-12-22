@@ -30,7 +30,9 @@ from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.nachweis.biegung_normalkraft import Erfuellungsart
 from opencivil.nachweis.duktilitaet import BEIWERT as X_D_BEIWERT, HOECHSTENS as X_D_HOECHSTENS
-from opencivil.querschnitt.fachwerk import ALPHA_MAX, ALPHA_MIN, K_C
+from opencivil.querschnitt.fachwerk import (
+    ALPHA_FLACHSTENS, ALPHA_MAX, ALPHA_MIN, K_C, K_C_HOECHSTENS,
+)
 from opencivil.querschnitt.platte import Richtung
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.felder import (
@@ -412,13 +414,14 @@ def groesste_neigung() -> Any:
 
 
 def _neigung(vorgabe: int, heisst: str, bis_feld: Optional[str] = None) -> Any:
-    """Eine Grenze der Druckfeldneigung -- in ganzen Grad, 1° bis 89°."""
-    return bereich(vorgabe, heisst=heisst, einheit=GRAD, ab=1, bis=89, bis_feld=bis_feld)
+    """Eine Grenze der Druckfeldneigung -- in ganzen Grad, 25° bis 45°."""
+    return bereich(vorgabe, heisst=heisst, einheit=GRAD, ab=ALPHA_FLACHSTENS, bis=ALPHA_MAX,
+                   bis_feld=bis_feld)
 
 
 def druckfeld() -> Any:
-    """Die Abminderung k_c der Druckdiagonalen -- eine Festigkeit mal k_c, also groesser als null."""
-    return bereich(K_C, heisst="k_c", ueber=0.0)
+    """Die Abminderung k_c der Druckdiagonalen -- groesser als null, hoechstens eins."""
+    return bereich(K_C, heisst="k_c", ueber=0.0, bis=K_C_HOECHSTENS)
 
 
 def x_d_grenze() -> Any:

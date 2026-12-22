@@ -600,4 +600,10 @@ SAETZE: Dict[str, str] = {
     "ohne|verbund": "non adhérent",
     "Auf der Linie lägen {n} Stäbe, höchstens {grenze} sind vorgesehen.":
         "Il y aurait {n} [Stab:pl] sur la ligne, {grenze} au plus sont prévues.",
+    (
+        "Die Druckdiagonale ist mit α = {alpha}° flacher als {ALPHA_MIN}°. Das gilt nur bei "
+        "deutlichem Längsdruck ({REFERENZ_ALPHA_MIN})."):
+        (
+            "Avec α = {alpha}°, [Druckdiagonale:le] est plus plate que {ALPHA_MIN}°. Cela ne vaut "
+            "que sous une nette compression longitudinale ({REFERENZ_ALPHA_MIN})."),
 }

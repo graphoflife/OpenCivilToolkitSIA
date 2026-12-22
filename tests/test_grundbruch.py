@@ -582,15 +582,15 @@ class TestEinheitenAmFeld(unittest.TestCase):
             for feld in ("alpha_min", "alpha_max"):
                 with self.subTest(art=art, feld=feld):
                     self.assertEqual(felder[art][feld], {
-                        "einheit": "°", "klebt": True, "ab": 1, "bis": 89, "ganz": True,
+                        "einheit": "°", "klebt": True, "ab": 25, "bis": 45, "ganz": True,
                         "heisst": feld.replace("alpha_", "α_")})
         p = Projekt.beispiel()
         alt = p.querschnitte[0].als_dict()
-        for feld, zahl, zahlen in (("alpha_min", 50, "50° und 45°"),
+        for feld, zahl, zahlen in (("alpha_min", 44, "44° und 42°"),
                                    ("alpha_max", 25, "30° und 25°")):
             with self.subTest(feld=feld):
                 neu = copy.deepcopy(alt)
-                neu["querkraftbewehrung"].update({"alpha_min": 30, "alpha_max": 45, feld: zahl})
+                neu["querkraftbewehrung"].update({"alpha_min": 30, "alpha_max": 42, feld: zahl})
                 grund = dienst.bearbeite("eintrag_pruefen", {
                     "liste": "querschnitte", "alt": alt, "neu": neu}).daten["grund"]
                 self.assertEqual(grund, "Bügel: α_min darf nicht grösser sein als α_max, "

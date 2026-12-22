@@ -1,5 +1,5 @@
 ---
-erzeugt: ead5f7d45568
+erzeugt: c6334a55388b
 art: modul
 tags: [modul]
 ---
@@ -373,6 +373,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.bauweise]]
 - [[opencivil.querschnitt.bewehrungselemente]]
+- [[opencivil.querschnitt.fachwerk]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.interaktion]]

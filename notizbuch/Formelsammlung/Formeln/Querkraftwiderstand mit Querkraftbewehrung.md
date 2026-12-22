@@ -65,5 +65,6 @@ nicht vorgegeben:
 
 Das Werkzeug sucht ganzgradig zwischen $\alpha_{min}$ und $\alpha_{max}$ die
 Neigung, bei der das Kleinere der beiden am grössten ist. Bei Normalzug
-steilt sich die Diagonale auf: die Neigung ist dann mindestens 40°. Ein
-Betonanteil wie ohne Bügel kommt nicht hinzu.
+steilt sich die Diagonale auf: die Neigung ist dann mindestens 40°. Wählen
+lassen sich 25° bis 45°; flacher als 30° gilt nur bei deutlichem Längsdruck
+(SIA 262:2025, 4.3.3.3.3). Ein Betonanteil wie ohne Bügel kommt nicht hinzu.

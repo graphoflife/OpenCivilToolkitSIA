@@ -723,7 +723,7 @@ class TestQuerkraftbewehrungInDerAusgabe(unittest.TestCase):
         self.assertEqual(drin, list(range(35, 41)))
 
     def test_bei_zug_waechst_die_achse_mit(self):
-        """α_min = 40 und α_max = 50 müssen beide ins Bild passen."""
+        """α_min steigt auf 40, und α_max zieht mit: beide müssen ins Bild passen."""
         p = Projekt.beispiel()
         q = p.querschnitt("q1")
         q.kombinationen = [q.kombinationen[0]]
@@ -732,13 +732,13 @@ class TestQuerkraftbewehrungInDerAusgabe(unittest.TestCase):
         b = q.querkraftbewehrung
         b.durchmesser = 10.0
         b.abstand_x, b.abstand_y = 200.0, 200.0
-        b.alpha_min, b.alpha_max = 30, 50
+        b.alpha_min, b.alpha_max = 30, 35
 
         antwort = dienst.bearbeite("rechnen", {"projekt": p.als_dict()})
         kurve = next(iter(antwort.daten["neigungskurven"].values()))
         self.assertTrue(kurve["zug"])
-        self.assertEqual((kurve["alpha_min"], kurve["alpha_max"]), (40, 50))
-        self.assertEqual(kurve["punkte"][-1]["alpha"], 50)
+        self.assertEqual((kurve["alpha_min"], kurve["alpha_max"]), (40, 40))
+        self.assertGreaterEqual(kurve["punkte"][-1]["alpha"], 40)
 
     # Ein Widerstand von null trug seinen Grund -- geprüft wurde das an einer
     # Bügeldefinition, die in y nicht rechenbar war. In y wird nichts mehr

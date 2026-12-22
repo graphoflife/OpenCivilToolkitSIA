@@ -587,4 +587,10 @@ SAETZE: Dict[str, str] = {
     "ohne|verbund": "unbonded",
     "Auf der Linie lägen {n} Stäbe, höchstens {grenze} sind vorgesehen.":
         "There would be {n} [Stab:pl] on the line, at most {grenze} are provided for.",
+    (
+        "Die Druckdiagonale ist mit α = {alpha}° flacher als {ALPHA_MIN}°. Das gilt nur bei "
+        "deutlichem Längsdruck ({REFERENZ_ALPHA_MIN})."):
+        (
+            "With α = {alpha}°, the [Druckdiagonale:sg] is flatter than {ALPHA_MIN}°. This is "
+            "valid only under marked longitudinal compression ({REFERENZ_ALPHA_MIN})."),
 }

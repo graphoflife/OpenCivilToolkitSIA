@@ -397,9 +397,10 @@ class TestNichtsStill(unittest.TestCase):
         """Bis 2026-10-17 prüfte die Platte k_c und α nur, wenn Bügel lagen."""
         for setzen, text in (
                 (lambda q: setattr(q, "k_c", 0.0),
-                 "Platte 'Decke über EG': k_c muss grösser als null sein, angegeben ist 0."),
+                 "Platte 'Decke über EG': k_c muss grösser als null und höchstens 1 sein, "
+                 "angegeben ist 0."),
                 (lambda q: setattr(q.querkraftbewehrung, "alpha_max", 90),
-                 "Bügel: α_max muss mindestens 1° und höchstens 89° sein, "
+                 "Bügel: α_max muss mindestens 25° und höchstens 45° sein, "
                  "angegeben ist 90°."),
                 (lambda q: setattr(q.querkraftbewehrung, "durchmesser", -10.0),
                  "Bügel: Bügeldurchmesser kann nicht negativ sein")):
@@ -414,17 +415,20 @@ class TestNichtsStill(unittest.TestCase):
         """Am Feld abgewiesen und vor dem Rechnen geprüft, mit denselben Worten."""
         p = Projekt.beispiel()
         buegel = p.querschnitt("q1").querkraftbewehrung
-        buegel.alpha_min, buegel.alpha_max = 50, 40
+        buegel.alpha_min, buegel.alpha_max = 42, 40
         self.assertIn("Bügel: α_min darf nicht grösser sein als α_max, "
-                      "angegeben sind 50° und 40°.", self.fehler(p))
+                      "angegeben sind 42° und 40°.", self.fehler(p))
         buegel.alpha_min = 40
         with self.assertRaisesRegex(AssertionError, "Alles rechnet"):
             self.fehler(p)
 
     def test_die_grenzen_des_gezeichneten_querschnitts(self):
-        for feld, wert, text in (("alpha_min", 60, "α_min darf nicht grösser sein als α_max, "
-                                                    "angegeben sind 60° und 45°."),
-                                 ("k_c", -1.0, "k_c muss grösser als null sein"),
+        for feld, wert, text in (("alpha_max", 28, "α_min darf nicht grösser sein als α_max, "
+                                                    "angegeben sind 30° und 28°."),
+                                 ("alpha_min", 20, "α_min muss mindestens 25° und höchstens 45° "
+                                                   "sein, angegeben ist 20°."),
+                                 ("k_c", -1.0, "k_c muss grösser als null und höchstens 1 sein"),
+                                 ("k_c", 1.5, "k_c muss grösser als null und höchstens 1 sein"),
                                  ("x_d_max", 0.9, "k der Grenze x/d muss grösser als null")):
             with self.subTest(feld=feld):
                 p = Projekt.beispiel()
@@ -540,7 +544,7 @@ class TestRotOderGrau(unittest.TestCase):
     def test_was_falsch_ist(self):
         def alpha(p):
             a = p.querschnittsanalyse("a1")
-            a.alpha_min, a.alpha_max = 50, 40
+            a.alpha_min, a.alpha_max = 42, 40
 
         def teilung(p):
             p.querschnitt("q1").lagen[1].grund.abstand = 0.0

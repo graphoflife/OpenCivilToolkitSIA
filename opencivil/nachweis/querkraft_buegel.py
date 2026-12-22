@@ -37,7 +37,7 @@ from opencivil.nachweis.querkraft import (
     statische_hoehen, zugposten,
 )
 from opencivil.querschnitt.fachwerk import (
-    ALPHA_ZUG, Buegelpunkt, Neigungssuche, fachwerk, guenstigste,
+    ALPHA_ZUG, Buegelpunkt, Neigungssuche, fachwerk, guenstigste, zu_flach,
 )
 from opencivil.querschnitt.platte import Richtung
 from opencivil.querschnitt.zugseite import Zugseite
@@ -390,4 +390,7 @@ class QuerkraftMitBuegeln(Querkraft):
         protokoll_mit_buegeln(p, werte, self._widerstand(erg), erg.massgebend, e=e, s_y=s_y,
                               d=d, alpha_min=erg.alpha_min, alpha_max=erg.alpha_max)
 
+        flach = zu_flach(erg.massgebend.alpha)
+        if flach:
+            p.hinweis(flach)
         self._protokoll_grad(p, erg)

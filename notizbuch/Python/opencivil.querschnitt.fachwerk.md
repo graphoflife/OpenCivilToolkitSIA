@@ -1,5 +1,5 @@
 ---
-erzeugt: 9ddc43c50af0
+erzeugt: 6f2dd02e6baf
 art: modul
 tags: [modul]
 ---
@@ -83,6 +83,15 @@ das Kleinere von beiden hat sein Groesstes dort, wo sich die beiden
 Aeste treffen. Gesucht wird ganzgradig; bei Gleichstand gilt die
 steilere Neigung, weil sie die Druckdiagonale weniger beansprucht.
 
+### zu_flach
+
+```python
+def zu_flach(alpha: int) -> Optional[str]
+```
+
+Was die Herleitung sagt, wenn die guenstigste Neigung unter 30° liegt –
+ob der Laengsdruck dafuer reicht, entscheidet, wer rechnet. Sonst `None`.
+
 ### druckfeldgrenzen
 
 ```python
@@ -129,11 +138,17 @@ hergibt.
 
 - `ALPHA_MIN = 30` – Vorgabe fuer die Neigung der Druckdiagonalen, in Grad: 30° ist im Normalfall die untere Grenze (SIA 262:2025, 4.3.3.3.3), 45° die obere der Norm (4.3.3.3.2, Gl. (42)).
 - `ALPHA_MAX = 45`
+- `ALPHA_FLACHSTENS = 25` – So flach darf man die Druckdiagonale hoechstens waehlen: 25° gelten bei deutlichem Laengsdruck, mit einem festen `k_c` (SIA 262:2025, 4.3.3.3.3, Stufe 1). Noch flacher erlaubt die Norm nur mit einem `k_c` aus der Dehnung, das hier nicht gerechnet wird. Steiler als 45° nie. Bis 2026-12-22 ging jede Neigung von 1° bis 89°.
 - `ALPHA_ZUG = 40` – Bei einer Normalzugkraft steilt sich die Druckdiagonale auf. Beide Grenzen werden dann auf mindestens diesen Wert gehoben (SIA 262:2025, 4.3.3.3.3).
 - `K_C = 0.55` – Vorgabe fuer den Abminderungsbeiwert der Betondruckfestigkeit in der Druckdiagonalen: der Wert fuer Stege, deren Druckfeld die Bewehrung schief kreuzt (SIA 262:2025, 4.2.1.7).
+- `K_C_HOECHSTENS = 1.0` – Mehr als die ganze Druckfestigkeit traegt keine Druckdiagonale (SIA 262:2025, 4.2.1.7 und 4.2.1.8, (28)). Bis 2026-12-22 ging jedes `k_c`.
 - `REFERENZ_ALPHA_MIN = 'SIA 262:2025, 4.3.3.3.3'` – Wo die Grenzen der Neigung und k_c stehen – fuer die Platte, die Querschnittsanalyse und den Pfahl.
 - `REFERENZ_ALPHA_MAX = 'SIA 262:2025, 4.3.3.3.2, (42)'`
 - `REFERENZ_K_C = 'SIA 262:2025, 4.2.1.7'`
+
+## Braucht
+
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

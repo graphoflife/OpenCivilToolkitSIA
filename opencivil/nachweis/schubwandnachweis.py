@@ -53,7 +53,7 @@ from opencivil.core.wert import Wert, WertDef, grad_als_text
 from opencivil.querschnitt import schubwaende as sw
 from opencivil.querschnitt.analyse import Lastfall, Querschnittsanalyse
 from opencivil.querschnitt.biegung import Biegung
-from opencivil.querschnitt.fachwerk import ALPHA_ZUG, Buegelpunkt
+from opencivil.querschnitt.fachwerk import ALPHA_ZUG, Buegelpunkt, zu_flach
 from opencivil.querschnitt.spannglieder import (
     NACH_VORGABE, REFERENZ_GUENSTIG, REFERENZ_UNGUENSTIG, Spannglied, Verbund, geneigt,
     guenstig, lotrecht,
@@ -278,6 +278,10 @@ class Schubwandnachweis(Nachweis):
         if zugkraft:
             p.text(T("Normalzug: die Druckdiagonalen steilen sich auf, α mindestens {ALPHA_ZUG}° "
                      "(SIA 262:2025, 4.3.3.3.3).", ALPHA_ZUG=ALPHA_ZUG))
+
+        flach = zu_flach(min(neigungen))
+        if flach:
+            p.hinweis(flach)
 
         i = sw.schwaechste([vergleich.grad for vergleich in vergleiche])
         w, r, massgebend = befund.waende[i], widerstaende[i], vergleiche[i]

@@ -7,6 +7,25 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Druckdiagonalen: 25° bis 45°, k_c höchstens 1
+
+Die zweite der fünf Korrekturen. Das Feld nahm jede Neigung von 1° bis 89°
+und jedes `k_c` über null: mit α_min = 10° trugen dieselben Bügel gut
+dreimal so viel wie mit 30°, und nichts sagte, dass das nicht geht.
+
+- **Die Grenzen der Norm** (SIA 262:2025): höchstens 45° (4.3.3.3.2, (42)),
+  im Normalfall mindestens 30°, bei deutlichem Längsdruck 25° (4.3.3.3.3);
+  `k_c` höchstens 1 (4.2.1.7). Bis 18° ginge es nur mit einem `k_c` aus der
+  Dehnung, das das Werkzeug nicht rechnet.
+- **Unter 30°** steht in der Herleitung, dass es deutlichen Längsdruck
+  braucht – ob er reicht, entscheidet der Benutzer.
+- **Eine alte Datei** mit einem Wert ausserhalb geht auf und behält ihre
+  Zahl; der Eintrag steht rot und nennt die Grenzen. Kein Übergang: die
+  Zahl wird nicht umgedeutet. Im Archiv und in den Beispielen liegt keine
+  ausserhalb.
+
+---
+
 ## 2026-12-22 · Risse: der Steg zählt, nicht das umschreibende Rechteck
 
 Die erste von fünf Korrekturen, die der Benutzer am 2026-12-22 bestellt hat:

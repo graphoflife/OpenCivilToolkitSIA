@@ -568,6 +568,15 @@ class TestBuegelformeln(unittest.TestCase):
 
 
 class TestNachweisMitBuegeln(unittest.TestCase):
+    def test_flacher_als_30_grad_braucht_laengsdruck(self):
+        """25° gehen, aber die Herleitung sagt, wofür (SIA 262:2025, 4.3.3.3.3)."""
+        for alpha_min, gesagt in ((25, True), (30, False)):
+            with self.subTest(alpha_min=alpha_min):
+                aufbau = projekt_mit_buegeln(alpha_min=alpha_min).aufbauen()
+                loesung = aufbau.werk.loese(*aufbau.berichtsziele())
+                texte = [getattr(b, "text", "") for b in loesung.protokoll.bloecke]
+                self.assertIs(any("flacher als 30°" in t for t in texte), gesagt)
+
     def test_der_widerstand_kommt_aus_dem_fachwerkmodell(self):
         erg = querkraftbefund(projekt_mit_buegeln()).ergebnisse[0]
         self.assertIsNotNone(erg.massgebend)
