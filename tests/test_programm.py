@@ -533,8 +533,9 @@ class TestStarter(unittest.TestCase):
         with mock.patch.object(starter, "CODE", Path("/anderswo")):
             self.assertIsNone(starter.anklopfen(self.hinweis.parent))
         self.assertEqual(erster.wait(10), 0)
-        # Davor steht im Protokoll des Servers die Anfrage, die es abwies.
-        self.assertTrue(erster.stdout.read().endswith("\nKein Fenster mehr offen – beendet.\n"))
+        # Daneben steht die Anfrage, die es abwies -- davor oder danach: der
+        # Server schreibt sie in einem eigenen Faden.
+        self.assertIn("Kein Fenster mehr offen – beendet.\n", erster.stdout.read())
 
     def test_mit_protokoll(self):
         """

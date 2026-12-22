@@ -7,6 +7,16 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Ein Test, der manchmal rot war
+
+`test_eine_neue_fassung_loest_es_ab` verlangte, dass «Kein Fenster mehr
+offen – beendet.» zuletzt im Protokoll steht. Die Zeile der abgewiesenen
+Anfrage schreibt der Server aber in einem eigenen Faden, unter Last auch
+danach. Jetzt zählt nur noch, dass der Satz dasteht; am Programm hat sich
+nichts geändert.
+
+---
+
 ## 2026-12-21 · Aufgeräumt nach dem Härtetest
 
 - **Der Härtetest ging weiter**, vier weitere Stellen sind behoben: ein
