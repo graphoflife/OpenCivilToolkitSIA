@@ -1,5 +1,5 @@
 ---
-erzeugt: 4a3920880cb8
+erzeugt: c450f6a275a4
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.3.2.1, (35)"
@@ -10,7 +10,7 @@ normstelle: "SIA 262:2025, 4.3.3.2.1, (35)"
 *In der Herleitung: «Querkraftwiderstand»*
 
 $$
-v_{Rd} = k_d \cdot \tau_{cd} \cdot d_x
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d
 $$
 
 ## Grössen
@@ -19,14 +19,14 @@ $$
 | --- | --- | --- | --- |
 | $k_d$ | – | – | [[Beiwert für den Querkraftwiderstand]] |
 | $\tau_{cd}$ | – | N/mm² | Zwischenwert |
-| $d_x$ | – | mm | [[Statische Höhe]] |
+| $d$ | – | mm | [[Statische Höhe]] |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-v_{Rd} = k_d \cdot \tau_{cd} \cdot d_x = 0.6856 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 542\,\mathrm{mm} = 407\,\mathrm{kN}/\mathrm{m}
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.7068 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 251\,\mathrm{mm} = 194.3\,\mathrm{kN}/\mathrm{m}
 $$
 
 ## Gebraucht von

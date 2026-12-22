@@ -1,5 +1,5 @@
 ---
-erzeugt: 3e1a5921aa4b
+erzeugt: 56578bee53c7
 art: modul
 tags: [modul]
 ---
@@ -10,9 +10,11 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Die Teile eines Nachweises (je Kombination, je Richtung, je Lage), seine
-Grundlage [[opencivil.fundament.gemeinsam#Fundamentnachweis|Fundamentnachweis]] und die Stücke der Herleitung, die
-mehrere Nachweise schreiben: Bewehrung, statische Höhe, Breite,
-Biegewiderstand, die Stelle eines Schnitts und die Bodenplatte.
+Grundlage [[opencivil.fundament.gemeinsam#Fundamentnachweis|Fundamentnachweis]] – auf [[opencivil.fundament.gemeinsam#Betonnachweis|Betonnachweis]], den auch
+die Stützmauer nimmt ([[opencivil.stuetzmauer.beton]]) – und die Stücke
+der Herleitung, die mehrere Nachweise schreiben: Bewehrung, statische Höhe,
+Breite, Biegewiderstand, Dehnung der Bewehrung, die Stelle eines Schnitts und
+die Bodenplatte.
 
 
 ## EINHEITEN
@@ -70,32 +72,58 @@ def je_lage(f: Betonfundament) -> List[Teil]
 
 Die unteren Lagen je Richtung, dazu die obere, wo es eine gibt.
 
-### Fundamentnachweis
+### Betonnachweis
 
 ```python
-class Fundamentnachweis(Teilnachweis)
+class Betonnachweis(Teilnachweis)
 ```
 
-Was die Nachweise des Fundaments gemeinsam haben: Teile, Erfüllungsgrade,
-Eingänge – alle Vorgaben, die Kennwerte und der Befund der Prozedur –,
-Titel und Abschnitt.
+Ein Nachweis an einem Bauteil, das seine Rechnung in einer Prozedur führt
+(`bauteil.rechnung`): Teile, Erfüllungsgrade, Eingänge – alle Vorgaben,
+die Kennwerte und der Befund der Prozedur –, Titel und Abschnitt.
 
 - `FELD: str = ''`
 - `MIT_K_G = False` – Ob vor den Teilen k_g steht, der Beiwert des Grösstkorns: für Querkraft und Durchstanzen.
 
-#### Fundamentnachweis.pruefe
+#### Betonnachweis.pruefe
 
 ```python
 def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ```
 
-#### Fundamentnachweis.vorweg
+#### Betonnachweis.vorweg
 
 ```python
-def vorweg(self, e: Eingaben, p: Protokoll, b: Fundamentbefund) -> Any
+def vorweg(self, e: Eingaben, p: Protokoll, b: Any) -> Any
 ```
 
 Was vor den Teilen für alle gilt – etwa k_g.
+
+#### Betonnachweis.frage_des_teils
+
+```python
+def frage_des_teils(self, teil: Any) -> str
+```
+
+Eine Frage: die Zusammenfassung zeigt nur den Teil, der entscheidet. Gerechnet wird jeder.
+
+#### Betonnachweis.ein_teil
+
+```python
+def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, teil: Any, vorweg: Any) -> Optional[Fallausgang]
+```
+
+Ein Teil, mit seiner Herleitung. `None`: in diesem Befund stellt sich
+seine Frage nicht – die obere Bewehrung, wo die Fuge nicht klafft –,
+und die Zusammenfassung zeigt keine Zeile; die Herleitung sagt warum.
+
+### Fundamentnachweis
+
+```python
+class Fundamentnachweis(Betonnachweis)
+```
+
+Ein Nachweis eines Fundaments, je [[opencivil.fundament.gemeinsam#Teil|Teil]].
 
 #### Fundamentnachweis.frage_des_teils
 
@@ -106,16 +134,6 @@ def frage_des_teils(self, teil: Teil) -> str
 Je Kombination eine Frage: die Zusammenfassung zeigt je Kombination
 die Richtung oder Lage, die entscheidet – «Biegung, LK 1 – y» –,
 ohne Kombination nur eine Zeile. Gerechnet wird jede.
-
-#### Fundamentnachweis.ein_teil
-
-```python
-def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Fundamentbefund, teil: Teil, vorweg: Any) -> Optional[Fallausgang]
-```
-
-Ein Teil, mit seiner Herleitung. `None`: in diesem Befund stellt sich
-seine Frage nicht – die obere Bewehrung, wo die Fuge nicht klafft –,
-und die Zusammenfassung zeigt keine Zeile; die Herleitung sagt warum.
 
 ### fall_des_teils
 
@@ -175,12 +193,22 @@ Die Breite der Sohle quer zum Schnitt – beim Streifen keine: er rechnet je Met
 ### biegewiderstand_schreiben
 
 ```python
-def biegewiderstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund, form: Querschnittsform, wid: Optional[schnitte.Biegewiderstand], a_s: Wert, d: Wert, breite: Optional[Wert], *, oben: bool=False) -> Optional[Wert]
+def biegewiderstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, form: Querschnittsform, wid: Optional[schnitte.Biegewiderstand], a_s: Wert, d: Wert, breite: Optional[Wert], *, oben: bool=False) -> Optional[Wert]
 ```
 
 Der Biegewiderstand `wid` im Spannungsblock (Figur 12) des
 Querschnitts `form` mit seinen Zeilen: F_s, die Tiefe des Blocks, x, z
-und M_Rd. `None`, wo der Block den Querschnitt sprengt.
+und M_Rd. `breite` ist die der Sohle – `None` beim Streifen und an
+der Mauer, je Meter. `None`, wo der Block den Querschnitt sprengt.
+
+### dehnung_schreiben
+
+```python
+def dehnung_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, punkt: Widerstandspunkt, *, M: float, m_Rd: float, streifen: bool) -> Wert
+```
+
+ε_v der Querkraft ohne Bügel aus dem Moment `M` am Schnitt (39),
+plastisch (41) – `M` und `m_Rd` je Meter.
 
 ### stelle_schreiben
 
@@ -249,6 +277,7 @@ d der Platte bis zur Mitte ihrer beiden unteren Lagen.
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.nachweise]]
 - [[opencivil.fundament.querkraft]]
+- [[opencivil.stuetzmauer.beton]]
 - [[opencivil.web.fundamentdaten]]
 
 ## Formeln aus diesem Modul
@@ -256,6 +285,7 @@ d der Platte bis zur Mitte ihrer beiden unteren Lagen.
 - [[Bewehrung je Meter]] · `bewehrung_je_meter`
 - [[Bewehrung über die Breite]] · `biegewiderstand_schreiben`
 - [[Biegewiderstand]] · `biegewiderstand_schreiben`
+- [[Dehnung der Bewehrung]] · `dehnung_schreiben`
 - [[Druckzonenhöhe aus dem Spannungsblock]] · `biegewiderstand_schreiben`
 - [[Gedrückte Fläche]] · `biegewiderstand_schreiben`
 - [[Innerer Hebelarm]] · `biegewiderstand_schreiben`

@@ -1,5 +1,5 @@
 ---
-erzeugt: 366bf4fc97c5
+erzeugt: 60c3c4550921
 art: formel
 tags: [formel]
 ---
@@ -9,27 +9,27 @@ tags: [formel]
 *In der Herleitung: «Was die Bewehrung unter der zulässigen Spannung trägt»*
 
 $$
-n_s = a_{sx} \cdot \sigma_{s,adm}
+n_s = a_{s,W,h} \cdot \sigma_{s,adm}
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $a_{sx}$ | – | mm²/m | [[Bewehrung je Meter]] |
-| $\sigma_{s,adm}$ | – | N/mm² | [[Zulässige Stahlspannung (normale Anforderung)]] |
+| $a_{s,W,h}$ | – | mm²/m | [[Bewehrung je Meter]] |
+| $\sigma_{s,adm}$ | – | N/mm² | [[Zulässige Stahlspannung (normale Anforderung)]], [[Zulässige Stahlspannung (Rissbreite w_nom)]] |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-n_s = a_{sx} \cdot \sigma_{s,adm} = 1340\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 670.2\,\mathrm{kN}/\mathrm{m}
+n_s = a_{s,W,h} \cdot \sigma_{s,adm} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 848.2\,\mathrm{kN}/\mathrm{m}
 $$
 
 ## Im Code
 
-- [[opencivil.fundament.konstruktiv#Mindestbewehrung.ein_teil|Mindestbewehrung.ein_teil]]
+- [[opencivil.fundament.konstruktiv#gegen_risskraft|gegen_risskraft]]
 
 ## Themen
 

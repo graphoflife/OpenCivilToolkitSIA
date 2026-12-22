@@ -4,10 +4,12 @@ opencivil/stuetzmauer/herleitung.py -- wie eine Stützmauer ihre Rechnung aufsch
 VERANTWORTUNG:
 Die Herleitung zu :func:`~.kraefte.rechne`, in dieser Folge: was angenommen
 ist, Form und Breite der Sohle; die Gewichte mit ihrer Lage; der Erddruck
-auf die gedachte Ebene, für die Standsicherheit und den Gebrauch, geschrieben
-von :mod:`opencivil.erddruck.herleitung`; das Wasser; je Sohlfall, was mit
-welchem Beiwert an der Sohle wirkt, und die Pressung; zuletzt die Steifigkeit
-der Fussplatte und was die Rechnung nicht enthält.
+auf die gedachte Ebene, für die Standsicherheit und für Beton und Gebrauch,
+geschrieben von :mod:`opencivil.erddruck.herleitung`; das Wasser; je
+Sohlfall, was mit welchem Beiwert an der Sohle wirkt, und die Pressung; was
+in Wand und Fussplatte wirkt -- die Schnitte schreiben die Nachweise
+(:mod:`.beton`) --; zuletzt die Steifigkeit der Fussplatte und was die
+Rechnung nicht enthält.
 
 EINHEITEN:
 Der Befund in m und kN, die Werte der Herleitung in SI, je Meter Mauer.
@@ -30,6 +32,7 @@ from opencivil.fundament.pressung import REFERENZ_STEIFIGKEIT, STARR
 from opencivil.stuetzmauer.kraefte import (
     TRAGSICHERHEIT, Befund, Einwirkung, Mauerdruck, Sohle, Sohlfall, zuschlag,
 )
+from opencivil.stuetzmauer.schnitte import regeln
 
 if TYPE_CHECKING:
     from opencivil.core.berechnung import Eingaben
@@ -37,6 +40,7 @@ if TYPE_CHECKING:
 
 REFERENZ_ERHOEHT = "SIA 267:2013, 12.4.3.2, 12.4.3.3"
 REFERENZ_ZUSCHLAG = "SIA 267:2013, 12.4.2.1"
+REFERENZ_VERDICHTEN = "SIA 267:2013, 12.4.3.6"
 
 
 def _zahl(wert: float, stellen: int = 1) -> Mathe:
@@ -101,6 +105,7 @@ def schreiben(f: "Stuetzmauer", b: Befund, e: "Eingaben", p: Protokoll) -> None:
         p.annahme(T("Ohne Grundwasser: eine Drainage hält das Wasser hinter der Mauer unter der "
                     "Sohle. Der Grundbruch rechnet mit einem Spiegel auf ihrer Höhe."))
     _sohlen(f, p, b, B)
+    _beton(p, b)
     _steifigkeit(p, w, e, b, B)
     p.titel(T("Nicht gerechnet"), ebene=3)
     for satz in hinweise(b):
@@ -112,8 +117,8 @@ def hinweise(b: Befund) -> List[str]:
     m = b.mauer
     saetze = [meldung.text for meldung in b.meldungen if not meldung.haelt_an]
     if m.druck_gebrauch is Mauerdruck.AKTIV:
-        saetze.append(T("Im Gebrauch rechnet die Mauer mit dem aktiven Erddruck; die Norm "
-                        "verlangt dort in der Regel mindestens den erhöhten ({stelle}).",
+        saetze.append(T("Beton und Gebrauch rechnen mit dem aktiven Erddruck; die Norm verlangt im "
+                        "Gebrauch in der Regel mindestens den erhöhten ({stelle}).",
                         stelle=normstelle(REFERENZ_ERHOEHT)))
     if m.erdwiderstand:
         saetze.append(T("Der Erdwiderstand vor dem Fuss trägt nur, wenn dieser Boden immer liegen "
@@ -127,6 +132,10 @@ def hinweise(b: Befund) -> List[str]:
                         "({stelle}): die Pressung ist nicht eben, und die Setzung rechnet "
                         "schlaff, unter der Mitte.", grenze=STARR,
                         stelle=normstelle(REFERENZ_STEIFIGKEIT)))
+    saetze += regeln(b.beton)
+    saetze.append(T("Nicht gerechnet sind der Druck, den das Verdichten hinter der Wand gibt "
+                    "({stelle}), und die Ecke: wie die Stäbe der Wand in der Fussplatte verankert "
+                    "sind.", stelle=normstelle(REFERENZ_VERDICHTEN)))
     saetze.append(T("Ob der ganze Hang mit der Mauer abrutscht, prüft diese App nicht: das "
                     "rechnet die App «Böschung»."))
     return saetze
@@ -183,10 +192,10 @@ def _erddruck(f: "Stuetzmauer", p: Protokoll, b: Befund) -> None:
         p.annahme(satz)
     erddruckherleitung.schreiben(p, b.erddruck, f"{f.rechnung.id}.erddruck", im_bauteil=True)
     if not gleich:
-        p.titel(T("Erddruck im Gebrauch"))
+        p.titel(T("Erddruck für Beton und Gebrauch"))
         p.text(T("Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: "
-                 "dort gilt in der Regel mindestens der erhöhte aktive Erddruck ({stelle}).",
-                 stelle=normstelle(REFERENZ_ERHOEHT)))
+                 "dort gilt in der Regel mindestens der erhöhte aktive Erddruck ({stelle}). Mit "
+                 "ihm rechnen auch Wand und Fussplatte.", stelle=normstelle(REFERENZ_ERHOEHT)))
         erddruckherleitung.schreiben(p, b.erddruck_gebrauch,
                                      f"{f.rechnung.id}.erddruck_gebrauch", im_bauteil=True)
     if b.widerstand is not None:
@@ -250,6 +259,45 @@ def _posten(s: Sohle) -> Tuple[List[Zelle], List[Sequence[Zelle]]]:
                          Mathe(r"T_k\ [\mathrm{kN/m}]"), Mathe(r"M_k\ [\mathrm{kNm/m}]"),
                          Mathe(r"\gamma")]
     return kopf, [zeile(e, gamma) for e, gamma in s.posten]
+
+
+# ===========================================================================
+# Wand und Fussplatte
+# ===========================================================================
+
+
+def _beton(p: Protokoll, b: Befund) -> None:
+    """Was in Wand und Fussplatte wirkt; die Schnitte schreiben die Nachweise."""
+    g = b.mauer.beiwerte
+    p.titel(T("Kräfte in Wand und Fussplatte"))
+    p.annahme(T("Die Wand kragt aus der Fussplatte aus. Auf ihre Rückseite wirkt der Erddruck für "
+                "Beton und Gebrauch, von der Oberkante der Mauer an und parallel zum Gelände, dazu "
+                "das Wasser hinten und was am Kopf wirkt. Boden und Wasser vor der Wand und ihre "
+                "Normalkraft helfen und zählen nicht – nach Vorgabe, nicht nachgeschlagen."))
+    p.annahme(T("Die Fussplatte kragt vor und hinter der Wand aus. Von oben drücken ihr Gewicht, "
+                "der Boden, die Auflast und am hinteren Ende der Erddruck lotrecht, von unten die "
+                "Pressung und der Auftrieb. Gerechnet wird mit γ_G,sup = {sup:.2f} und γ_G,inf = "
+                "{inf:.2f}, je mit und ohne jede veränderliche lotrechte Last mit γ_Q = {Q:.2f}. "
+                "Waagrechte Kräfte in der Platte zählen nicht – nach Vorgabe, nicht "
+                "nachgeschlagen.", sup=g.gamma_G_sup, inf=g.gamma_G_inf, Q=g.gamma_Q))
+    p.tabelle(*erddruckherleitung.verlaufstabelle(b.beton.wanddruck),
+              titel=T("Erddruck auf die Rückseite der Wand, charakteristisch, z ab der Oberkante"))
+    p.tabelle(*_plattenfaelle(b),
+              titel=T("Die Fälle der Fussplatte: Kräfte an der Sohle und ihre Pressung"))
+
+
+def _plattenfaelle(b: Befund) -> Tuple[List[Zelle], List[Sequence[Zelle]]]:
+    """Je Fall der Fussplatte N und M an der Sohle und die Pressung vorn und hinten."""
+    rand = b.mauer.form.B / 2.0
+
+    def sigma(s: Sohle, x: float) -> Zelle:
+        return "–" if s.pressung is None else _zahl(s.pressung.sigma(x, 0.0) / 1e3)
+
+    kopf: List[Zelle] = [T("Fall"), Mathe(r"N\ [\mathrm{kN/m}]"), Mathe(r"M\ [\mathrm{kNm/m}]"),
+                         Mathe(r"\sigma_{vorn}\ [\mathrm{kN/m^2}]"),
+                         Mathe(r"\sigma_{hinten}\ [\mathrm{kN/m^2}]")]
+    return kopf, [[f.name, _zahl(f.sohle.N), _zahl(f.sohle.M), sigma(f.sohle, rand),
+                   sigma(f.sohle, -rand)] for f in b.beton.faelle]
 
 
 def _steifigkeit(p: Protokoll, w: Zwischenwerte, e: "Eingaben", b: Befund, B: Wert) -> None:

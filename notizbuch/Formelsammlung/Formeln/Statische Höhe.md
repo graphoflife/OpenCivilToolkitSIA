@@ -1,5 +1,5 @@
 ---
-erzeugt: 253e46971104
+erzeugt: 05a9aa2064c4
 art: formel
 tags: [formel]
 ---
@@ -18,6 +18,12 @@ $$
 d_{3,x} = h - z_{3,x}
 $$
 
+*In der Herleitung: «Statische Höhe»*
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2}
+$$
+
 *In der Herleitung: «Statische Höhe, die Lage zuunterst»*
 
 $$
@@ -30,6 +36,12 @@ $$
 d_y = h - c_u - \varnothing_x - \frac{\varnothing_y}{2}
 $$
 
+*In der Herleitung: «Statische Höhe, die Längseisen liegen aussen»*
+
+$$
+d = h_s - c_W - \varnothing_l - \frac{\varnothing_{W,h}}{2}
+$$
+
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
@@ -37,9 +49,14 @@ $$
 | $z_{2,x}$ | – | mm | Zwischenwert, [[Schwerpunkt der zusammengefassten Lage]] |
 | $h$ | Plattendicke | mm | Zwischenwert, Vorgabe |
 | $z_{3,x}$ | – | mm | Zwischenwert |
+| $d_u$ | Dicke der Wand unten, an der Fussplatte | m | Vorgabe |
+| $c_W$ | Überdeckung der Wand, vorn und hinten | mm | Vorgabe |
+| $\varnothing_{W,h}$ | Durchmesser der Bewehrung in der Wand hinten | mm | Vorgabe |
 | $c_u$ | Überdeckung unten | mm | Vorgabe |
 | $\varnothing_x$ | Durchmesser der Bewehrung unten in x | mm | Vorgabe |
 | $\varnothing_y$ | Durchmesser der Bewehrung unten in y | mm | Vorgabe |
+| $h_s$ | – | m | [[Dicke der Wand einer Stützmauer am Schnitt]] |
+| $\varnothing_l$ | Durchmesser der Längseisen | mm | Vorgabe |
 
 ## Beispiel
 
@@ -55,6 +72,12 @@ $$
 d_{3,x} = h - z_{3,x} = 300\,\mathrm{mm} - 53\,\mathrm{mm} = 247\,\mathrm{mm}
 $$
 
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.3\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 251\,\mathrm{mm}
+$$
+
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
@@ -65,6 +88,12 @@ Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
 d_y = h - c_u - \varnothing_x - \frac{\varnothing_y}{2} = 0.6\,\mathrm{m} - 50\,\mathrm{mm} - 16\,\mathrm{mm} - \frac{16\,\mathrm{mm}}{2} = 526\,\mathrm{mm}
+$$
+
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+d = h_s - c_W - \varnothing_l - \frac{\varnothing_{W,h}}{2} = 0.5\,\mathrm{m} - 40\,\mathrm{mm} - 20\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 430\,\mathrm{mm}
 $$
 
 ## Gebraucht von
@@ -89,18 +118,19 @@ $$
 
 - [[opencivil.fundament.gemeinsam#d_schreiben|d_schreiben]]
 - [[opencivil.querschnitt.lagenaufbau#protokoll_statische_hoehe|protokoll_statische_hoehe]]
+- [[opencivil.stuetzmauer.beton#d_schreiben|d_schreiben]]
 
 ## Themen
 
 - [[Biegung und Normalkraft]]
 - [[Verformung]]
 - [[Kennzahlen]]
-- [[Querkraft]]
-- [[Duktilität]]
-- [[Zwängung auf Biegung]]
 - [[Biegung]]
+- [[Querkraft]]
 - [[Druckzonenhöhe]]
 - [[Sprödes Versagen]]
+- [[Duktilität]]
+- [[Zwängung auf Biegung]]
 - [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

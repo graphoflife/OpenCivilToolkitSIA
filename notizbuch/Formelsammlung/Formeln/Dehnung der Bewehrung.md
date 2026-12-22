@@ -1,5 +1,5 @@
 ---
-erzeugt: 3324d1140f17
+erzeugt: 296a1125a9f8
 art: formel
 tags: [formel]
 normstelle: ["SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6", "SIA 262:2025, 4.3.3.2.2, (38)"]
@@ -30,10 +30,10 @@ $$
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{99.7\,\mathrm{kNm}/\mathrm{m}}{307.4\,\mathrm{kNm}/\mathrm{m}} = 0.71\,\text{‰}
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{108.7\,\mathrm{kNm}/\mathrm{m}}{171.5\,\mathrm{kNm}/\mathrm{m}} = 1.38\,\text{‰}
 $$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
@@ -44,7 +44,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.fundament.querkraft#Querkraft._dehnung|Querkraft._dehnung]]
+- [[opencivil.fundament.gemeinsam#dehnung_schreiben|dehnung_schreiben]]
 - [[opencivil.fundament.querkraft#QuerkraftPlatte.ein_teil|QuerkraftPlatte.ein_teil]]
 
 ## Themen

@@ -1,11 +1,17 @@
 ---
-erzeugt: 1918159e635c
+erzeugt: e773f7a084bc
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.1.2"
 ---
 > [!info] Normstelle
 > SIA 262:2025, 4.3.1.2
+
+*In der Herleitung: «Rissmoment, je Meter»*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{d_u^{2}}{6}
+$$
 
 *In der Herleitung: «Rissmoment»*
 
@@ -19,23 +25,24 @@ $$
 M_{r} = f_{ct,eff} \cdot \frac{I}{z_u}
 $$
 
-*In der Herleitung: «Rissmoment, je Meter»*
-
-$$
-M_{r} = f_{ct,eff} \cdot \frac{h^{2}}{6}
-$$
-
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $f_{ct,eff}$ | – | N/mm² | [[Wirksame Zugfestigkeit]] |
+| $d_u$ | Dicke der Wand unten, an der Fussplatte | m | Vorgabe |
 | $B_y$ | Länge der Sohle in y | m | Vorgabe |
 | $h$ | Höhe des Fundaments an der Stütze oder Wand | m | Vorgabe |
 | $I$ | – | m²·m² | Zwischenwert |
 | $z_u$ | – | m | Zwischenwert |
 
 ## Beispiel
+
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{d_u^{2}}{6} = 2.76\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.3\,\mathrm{m}\right)^{2}}{6} = 41.4\,\mathrm{kNm}/\mathrm{m}
+$$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
@@ -49,15 +56,9 @@ $$
 M_{r} = f_{ct,eff} \cdot \frac{I}{z_u} = 2.6\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{0.0707\,\mathrm{m}^{2}\,\mathrm{m}^{2}}{0.361\,\mathrm{m}} = 508.2\,\mathrm{kNm}
 $$
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
-
-$$
-M_{r} = f_{ct,eff} \cdot \frac{h^{2}}{6} = 2.68\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.5\,\mathrm{m}\right)^{2}}{6} = 111.5\,\mathrm{kNm}/\mathrm{m}
-$$
-
 ## Im Code
 
-- [[opencivil.fundament.konstruktiv#SproedesVersagen.ein_teil|SproedesVersagen.ein_teil]]
+- [[opencivil.fundament.konstruktiv#rissmoment_schreiben|rissmoment_schreiben]]
 
 ## Themen
 

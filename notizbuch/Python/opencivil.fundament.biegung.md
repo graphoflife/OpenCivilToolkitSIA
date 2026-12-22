@@ -1,5 +1,5 @@
 ---
-erzeugt: 31b72980ff27
+erzeugt: 9d787e45fdd9
 art: modul
 tags: [modul]
 ---
@@ -41,6 +41,14 @@ Schnitts gegen den Biegewiderstand der unteren Bewehrung.
 ```python
 def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang
 ```
+
+### druckzone_schreiben
+
+```python
+def druckzone_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, x_si: float, d: Wert) -> Fallausgang
+```
+
+Die Druckzonenhöhe `x_si` am Anschnitt gegen ihre Grenze (SIA 262:2025, 4.1.4.2.5).
 
 ### Druckzonenhoehe
 
@@ -88,9 +96,12 @@ def ein_teil(self, e, p, w, b, teil, vorweg) -> Optional[Fallausgang]
 
 ## Braucht
 
+- [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
+- [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.wert]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.geometrie]]
@@ -101,10 +112,11 @@ def ein_teil(self, e, p, w, b, teil, vorweg) -> Optional[Fallausgang]
 ## Gebraucht von
 
 - [[opencivil.fundament.nachweise]]
+- [[opencivil.stuetzmauer.beton]]
 
 ## Formeln aus diesem Modul
 
-- [[Bezogene Druckzonenhöhe]] · `Druckzonenhoehe.ein_teil`
+- [[Bezogene Druckzonenhöhe]] · `druckzone_schreiben`
 - [[Gewicht je Fläche]] · `ObereBewehrung.ein_teil`
 - [[Moment oben am Anschnitt]] · `ObereBewehrung.ein_teil`
 - [[Statische Höhe oben]] · `ObereBewehrung.ein_teil`

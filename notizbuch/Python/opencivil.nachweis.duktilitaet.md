@@ -1,5 +1,5 @@
 ---
-erzeugt: 7d113b569d43
+erzeugt: 95efa8ee24b5
 art: modul
 tags: [modul]
 ---
@@ -230,6 +230,7 @@ Symbolen da, die Fassung mit Zahlen und Einheiten entsteht daraus.
 - [[opencivil.nachweis.richtungsnachweise]]
 - [[opencivil.projekt.aufbau.platte]]
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.stuetzmauer.beton]]
 
 ## Formeln aus diesem Modul
 

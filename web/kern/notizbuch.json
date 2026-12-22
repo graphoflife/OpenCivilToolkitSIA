@@ -200,7 +200,37 @@
       "name": "Resultierende im Kern",
       "pfad": "Formelsammlung/Themen/Resultierende im Kern.md",
       "art": "thema",
+      "bereich": "Einzelfundamente"
+    },
+    {
+      "name": "Biegung",
+      "pfad": "Formelsammlung/Themen/Biegung.md",
+      "art": "thema",
+      "bereich": "Einzelfundamente"
+    },
+    {
+      "name": "Querkraft",
+      "pfad": "Formelsammlung/Themen/Querkraft.md",
+      "art": "thema",
+      "bereich": "Platte"
+    },
+    {
+      "name": "Druckzonenhöhe",
+      "pfad": "Formelsammlung/Themen/Druckzonenhöhe.md",
+      "art": "thema",
       "bereich": "Stützmauern"
+    },
+    {
+      "name": "Sprödes Versagen",
+      "pfad": "Formelsammlung/Themen/Sprödes Versagen.md",
+      "art": "thema",
+      "bereich": "Platte"
+    },
+    {
+      "name": "Mindestbewehrung gegen Risse",
+      "pfad": "Formelsammlung/Themen/Mindestbewehrung gegen Risse.md",
+      "art": "thema",
+      "bereich": "Einzelfundamente"
     },
     {
       "name": "Erdbeben",
@@ -233,12 +263,6 @@
       "bereich": "Mauerwerk"
     },
     {
-      "name": "Querkraft",
-      "pfad": "Formelsammlung/Themen/Querkraft.md",
-      "art": "thema",
-      "bereich": "Platte"
-    },
-    {
       "name": "Duktilität",
       "pfad": "Formelsammlung/Themen/Duktilität.md",
       "art": "thema",
@@ -247,12 +271,6 @@
     {
       "name": "Zwängung auf Normalkraft",
       "pfad": "Formelsammlung/Themen/Zwängung auf Normalkraft.md",
-      "art": "thema",
-      "bereich": "Platte"
-    },
-    {
-      "name": "Sprödes Versagen",
-      "pfad": "Formelsammlung/Themen/Sprödes Versagen.md",
       "art": "thema",
       "bereich": "Platte"
     },
@@ -377,12 +395,6 @@
       "bereich": "Fachwerkmodelle"
     },
     {
-      "name": "Biegung",
-      "pfad": "Formelsammlung/Themen/Biegung.md",
-      "art": "thema",
-      "bereich": "Einzelfundamente"
-    },
-    {
       "name": "Obere Bewehrung",
       "pfad": "Formelsammlung/Themen/Obere Bewehrung.md",
       "art": "thema",
@@ -391,18 +403,6 @@
     {
       "name": "Örtliche Pressung",
       "pfad": "Formelsammlung/Themen/Örtliche Pressung.md",
-      "art": "thema",
-      "bereich": "Einzelfundamente"
-    },
-    {
-      "name": "Druckzonenhöhe",
-      "pfad": "Formelsammlung/Themen/Druckzonenhöhe.md",
-      "art": "thema",
-      "bereich": ""
-    },
-    {
-      "name": "Mindestbewehrung gegen Risse",
-      "pfad": "Formelsammlung/Themen/Mindestbewehrung gegen Risse.md",
       "art": "thema",
       "bereich": "Einzelfundamente"
     },
@@ -964,12 +964,12 @@
         "k_t"
       ],
       "themen": [
-        "Zwängung auf Normalkraft",
         "Sprödes Versagen",
+        "Mindestbewehrung gegen Risse",
+        "Zwängung auf Normalkraft",
         "Sprödes Versagen unter Zug",
         "Zwängung auf Biegung",
         "Sprödes Versagen je Richtung",
-        "Mindestbewehrung gegen Risse",
         "Spannung-Dehnung-Analyse"
       ]
     },
@@ -1442,14 +1442,14 @@
       "pfad": "Formelsammlung/Formeln/Bewehrung je Meter.md",
       "art": "formel",
       "zeichen": [
-        "a_{sx}"
+        "a_{s,W,h}"
       ],
       "themen": [
-        "Fundament",
         "Biegung",
-        "Obere Bewehrung",
         "Sprödes Versagen",
-        "Mindestbewehrung gegen Risse"
+        "Mindestbewehrung gegen Risse",
+        "Fundament",
+        "Obere Bewehrung"
       ]
     },
     {
@@ -1549,8 +1549,8 @@
       ],
       "themen": [
         "Kennzahlen",
-        "Duktilität",
-        "Druckzonenhöhe"
+        "Druckzonenhöhe",
+        "Duktilität"
       ]
     },
     {
@@ -1734,8 +1734,8 @@
       ],
       "themen": [
         "Biegung",
-        "Obere Bewehrung",
-        "Sprödes Versagen"
+        "Sprödes Versagen",
+        "Obere Bewehrung"
       ]
     },
     {
@@ -2015,6 +2015,18 @@
       ]
     },
     {
+      "name": "Dicke der Wand einer Stützmauer am Schnitt",
+      "pfad": "Formelsammlung/Formeln/Dicke der Wand einer Stützmauer am Schnitt.md",
+      "art": "formel",
+      "zeichen": [
+        "h_s"
+      ],
+      "themen": [
+        "Biegung",
+        "Querkraft"
+      ]
+    },
+    {
       "name": "Dicke des geneigten Flanschs am Steg",
       "pfad": "Formelsammlung/Formeln/Dicke des geneigten Flanschs am Steg.md",
       "art": "formel",
@@ -2150,8 +2162,8 @@
       ],
       "themen": [
         "Biegung",
-        "Obere Bewehrung",
-        "Sprödes Versagen"
+        "Sprödes Versagen",
+        "Obere Bewehrung"
       ]
     },
     {
@@ -2417,11 +2429,14 @@
         "Innerer Pfahlwiderstand quer",
         "Kippen",
         "Resultierende im Kern",
-        "Erdbeben",
+        "Biegung",
         "Querkraft",
+        "Druckzonenhöhe",
+        "Sprödes Versagen",
+        "Mindestbewehrung gegen Risse",
+        "Erdbeben",
         "Duktilität",
         "Zwängung auf Normalkraft",
-        "Sprödes Versagen",
         "Sprödes Versagen unter Zug",
         "Zwängung auf Biegung",
         "Stahlspannung aus Rissbreite",
@@ -2438,11 +2453,8 @@
         "Blechverbunddecke",
         "Durchstanzen",
         "Mauerwerk",
-        "Biegung",
         "Obere Bewehrung",
         "Örtliche Pressung",
-        "Druckzonenhöhe",
-        "Mindestbewehrung gegen Risse",
         "Durchstanzen der Bodenplatte",
         "Querkraft der Bodenplatte",
         "Böschung"
@@ -3383,9 +3395,9 @@
         "\\left(x/d\\right)_{max}"
       ],
       "themen": [
+        "Druckzonenhöhe",
         "Duktilität",
-        "Duktilität je Richtung",
-        "Druckzonenhöhe"
+        "Duktilität je Richtung"
       ]
     },
     {
@@ -3674,10 +3686,10 @@
         "z"
       ],
       "themen": [
-        "Zwängung auf Biegung",
         "Biegung",
-        "Obere Bewehrung",
-        "Sprödes Versagen"
+        "Sprödes Versagen",
+        "Zwängung auf Biegung",
+        "Obere Bewehrung"
       ]
     },
     {
@@ -6330,6 +6342,7 @@
       "zeichen": [
         "d_{2,x}",
         "d_{3,x}",
+        "d",
         "d_x",
         "d_y"
       ],
@@ -6337,12 +6350,12 @@
         "Biegung und Normalkraft",
         "Verformung",
         "Kennzahlen",
-        "Querkraft",
-        "Duktilität",
-        "Zwängung auf Biegung",
         "Biegung",
+        "Querkraft",
         "Druckzonenhöhe",
         "Sprödes Versagen",
+        "Duktilität",
+        "Zwängung auf Biegung",
         "Fundament"
       ]
     },
@@ -6534,8 +6547,8 @@
       ],
       "themen": [
         "Biegung",
-        "Obere Bewehrung",
-        "Sprödes Versagen"
+        "Sprödes Versagen",
+        "Obere Bewehrung"
       ]
     },
     {
@@ -7394,12 +7407,12 @@
         "f_{ct,eff}"
       ],
       "themen": [
-        "Zwängung auf Normalkraft",
         "Sprödes Versagen",
+        "Mindestbewehrung gegen Risse",
+        "Zwängung auf Normalkraft",
         "Sprödes Versagen unter Zug",
         "Zwängung auf Biegung",
         "Sprödes Versagen je Richtung",
-        "Mindestbewehrung gegen Risse",
         "Spannung-Dehnung-Analyse"
       ]
     },
@@ -7479,8 +7492,8 @@
       ],
       "themen": [
         "Biegung",
-        "Obere Bewehrung",
-        "Sprödes Versagen"
+        "Sprödes Versagen",
+        "Obere Bewehrung"
       ]
     },
     {
@@ -7547,10 +7560,10 @@
         "\\sigma_{s,adm}"
       ],
       "themen": [
+        "Mindestbewehrung gegen Risse",
         "Stahlspannung aus Rissbreite",
         "Zwängung auf Normalkraft",
-        "Zwängung auf Biegung",
-        "Mindestbewehrung gegen Risse"
+        "Zwängung auf Biegung"
       ]
     },
     {
@@ -7563,7 +7576,8 @@
       "themen": [
         "Zwängung auf Normalkraft",
         "Zwängung auf Biegung",
-        "Stahlspannung aus Rissbreite"
+        "Stahlspannung aus Rissbreite",
+        "Mindestbewehrung gegen Risse"
       ]
     },
     {
@@ -10638,7 +10652,7 @@
         "_punkte",
         "_verlauf",
         "_zugzone_satz",
-        "_verlaufstabelle",
+        "verlaufstabelle",
         "_krafttabelle",
         "_resultierende",
         "_bemessung",
@@ -11085,6 +11099,7 @@
       "stichworte": [
         "Biegung",
         "Biegung.ein_teil",
+        "druckzone_schreiben",
         "Druckzonenhoehe",
         "Druckzonenhoehe.ein_teil",
         "ObereBewehrung",
@@ -11122,11 +11137,13 @@
         "je_kombination_und_richtung",
         "je_richtung",
         "je_lage",
+        "Betonnachweis",
+        "Betonnachweis.pruefe",
+        "Betonnachweis.vorweg",
+        "Betonnachweis.frage_des_teils",
+        "Betonnachweis.ein_teil",
         "Fundamentnachweis",
-        "Fundamentnachweis.pruefe",
-        "Fundamentnachweis.vorweg",
         "Fundamentnachweis.frage_des_teils",
-        "Fundamentnachweis.ein_teil",
         "fall_des_teils",
         "ohne_druck",
         "bewehrung_je_meter",
@@ -11135,6 +11152,7 @@
         "d_schreiben",
         "sohlbreite",
         "biegewiderstand_schreiben",
+        "dehnung_schreiben",
         "stelle_schreiben",
         "d_mittel_schreiben",
         "d_der_platte",
@@ -11225,6 +11243,9 @@
         "OertlichePressung",
         "OertlichePressung.vorweg",
         "OertlichePressung.ein_teil",
+        "rissmoment_schreiben",
+        "risskraft_schreiben",
+        "gegen_risskraft",
         "SproedesVersagen",
         "SproedesVersagen.ein_teil",
         "Mindestbewehrung",
@@ -11280,7 +11301,6 @@
       "stichworte": [
         "Querkraft",
         "Querkraft.ein_teil",
-        "Querkraft._dehnung",
         "QuerkraftPlatte",
         "QuerkraftPlatte.ein_teil"
       ]
@@ -14981,6 +15001,7 @@
         "gebaeude_im_wind",
         "lasten_mit_herkunft",
         "stuetzmauern",
+        "bewehrte_stuetzmauern",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17525,7 +17546,38 @@
         "Stuetzmauer.abschnitt",
         "Stuetzmauer.bezuege",
         "Stuetzmauer.mauer",
+        "Stuetzmauer.bewehrung",
         "Stuetzmauer.rechnen_und_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.stuetzmauer.beton",
+      "pfad": "Python/opencivil.stuetzmauer.beton.md",
+      "art": "modul",
+      "kurz": "die Nachweise in Wand und Fussplatte einer Winkelstützmauer.",
+      "stichworte": [
+        "Teil",
+        "Laengs",
+        "a_s_schreiben",
+        "hoehe_schreiben",
+        "d_schreiben",
+        "schnitt_schreiben",
+        "Mauernachweis",
+        "Mauernachweis.ein_teil",
+        "Mauernachweis.im_beton",
+        "Biegung",
+        "Biegung.im_beton",
+        "Querkraft",
+        "Querkraft.im_beton",
+        "_wo",
+        "Druckzonenhoehe",
+        "Druckzonenhoehe.im_beton",
+        "_am_anschnitt",
+        "SproedesVersagen",
+        "SproedesVersagen.im_beton",
+        "Mindestbewehrung",
+        "Mindestbewehrung.im_beton",
+        "nachweise"
       ]
     },
     {
@@ -17539,6 +17591,7 @@
         "Form.h_W",
         "Form.x_R",
         "Form.x_kopf",
+        "Form.dicke",
         "Form.vorderseite",
         "Koerper",
         "pruefen",
@@ -17546,7 +17599,8 @@
         "beton",
         "_lagen",
         "boden_hinten",
-        "boden_vorn"
+        "boden_vorn",
+        "last_vorn"
       ]
     },
     {
@@ -17563,6 +17617,8 @@
         "_erddruck",
         "_sohlen",
         "_posten",
+        "_beton",
+        "_plattenfaelle",
         "_steifigkeit"
       ]
     },
@@ -17592,6 +17648,8 @@
         "Mauer.spiegel_hinten",
         "ausschnitt",
         "ebene",
+        "rueckseite",
+        "_lotrecht",
         "zuschlag",
         "vor_dem_fuss",
         "Gruppe",
@@ -17603,10 +17661,63 @@
         "einwirkungen",
         "_wasser_vorn_und_unten",
         "beiwert",
-        "_auswahlen",
+        "auswahlen",
+        "nur",
         "sohle",
+        "summe_an_der_sohle",
         "pruefen",
         "rechne"
+      ]
+    },
+    {
+      "name": "opencivil.stuetzmauer.schnitte",
+      "pfad": "Python/opencivil.stuetzmauer.schnitte.md",
+      "art": "modul",
+      "kurz": "die Schnitte in Wand und Fussplatte einer Winkelstützmauer.",
+      "stichworte": [
+        "Lage",
+        "Lage.wand",
+        "Lage.ueberdeckung",
+        "Lage.index",
+        "Laengslage",
+        "Bewehrung",
+        "Bewehrung.a_s",
+        "Bewehrung.a_s_laengs",
+        "Bewehrung.d",
+        "Bewehrung.pruefen",
+        "Kragarm",
+        "Kragarm.lage",
+        "Kragarm.andere",
+        "Kragarm.laenge",
+        "Kragarm.dicke",
+        "Plattenfall",
+        "Plattenfall.name",
+        "Plattenfall.gamma",
+        "Posten",
+        "Schnitt",
+        "Schnitt.V",
+        "Schnitt.M_mit_vorzeichen",
+        "Schnitt.M",
+        "Schnitt.lage",
+        "Betonbefund",
+        "Betonbefund.ohne_pressung",
+        "beton",
+        "_faelle",
+        "_in_der_wand",
+        "_bis",
+        "_in_der_platte",
+        "stellen",
+        "schnitte",
+        "streifen",
+        "Biegestelle",
+        "Biegestelle.grad",
+        "Querkraftstelle",
+        "Querkraftstelle.grad",
+        "biegung",
+        "widerstand_der_lage",
+        "erster_querkraftschnitt",
+        "querkraft",
+        "regeln"
       ]
     },
     {
@@ -18315,6 +18426,7 @@
       "stichworte": [
         "leer",
         "situation",
+        "_bewehrung",
         "_fall",
         "_strecken",
         "_fallzeile",

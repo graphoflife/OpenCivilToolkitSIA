@@ -1,5 +1,5 @@
 ---
-erzeugt: 7baaacbe416d
+erzeugt: dbd05f811d57
 art: formel
 tags: [formel]
 ---
@@ -40,7 +40,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $M_{Rd}$ | Biegewiderstand dort | kNm | [[Widerstand bei festgehaltenem N_Ed]], [[Widerstand in der Richtung der Einwirkung]], Zwischenwert, [[Plastischer Biegewiderstand mit β]], [[Biegewiderstand]] |
+| $M_{Rd}$ | Biegewiderstand dort | kNm | [[Widerstand bei festgehaltenem N_Ed]], [[Widerstand in der Richtung der Einwirkung]], Zwischenwert, [[Biegewiderstand]], [[Plastischer Biegewiderstand mit β]] |
 | $M_{Ed}$ | – | kNm | Zwischenwert, [[Moment oben am Anschnitt]] |
 
 ## Beispiel
@@ -95,11 +95,14 @@ $$
 - [[Innerer Pfahlwiderstand quer]]
 - [[Kippen]]
 - [[Resultierende im Kern]]
-- [[Erdbeben]]
+- [[Biegung]]
 - [[Querkraft]]
+- [[Druckzonenhöhe]]
+- [[Sprödes Versagen]]
+- [[Mindestbewehrung gegen Risse]]
+- [[Erdbeben]]
 - [[Duktilität]]
 - [[Zwängung auf Normalkraft]]
-- [[Sprödes Versagen]]
 - [[Sprödes Versagen unter Zug]]
 - [[Zwängung auf Biegung]]
 - [[Stahlspannung aus Rissbreite]]
@@ -116,11 +119,8 @@ $$
 - [[Blechverbunddecke]]
 - [[Durchstanzen]]
 - [[Mauerwerk]]
-- [[Biegung]]
 - [[Obere Bewehrung]]
 - [[Örtliche Pressung]]
-- [[Druckzonenhöhe]]
-- [[Mindestbewehrung gegen Risse]]
 - [[Durchstanzen der Bodenplatte]]
 - [[Querkraft der Bodenplatte]]
 - [[Böschung]]

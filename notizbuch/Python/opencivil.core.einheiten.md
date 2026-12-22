@@ -1,5 +1,5 @@
 ---
-erzeugt: d75aad20b7bb
+erzeugt: f2054309a9dd
 art: modul
 tags: [modul]
 ---
@@ -633,6 +633,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.stabwerk.stellen]]
 - [[opencivil.stahlprofile.formen]]
 - [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.web.anzeige]]

@@ -113,7 +113,6 @@ SAETZE: Dict[str, str] = {
         "[Erddruck:Sg] from [Boden:sg] and permanent [Auflast:sg]",
     "Erddruck aus veränderlicher Auflast": "[Erddruck:Sg] from variable [Auflast:sg]",
     "Erddruck für die Standsicherheit": "[Erddruck:Sg] for stability",
-    "Erddruck im Gebrauch": "[Erddruck:Sg] in service",
     "Erdwiderstand vor dem Fuss": "[Erdwiderstand:Sg] in front of the foot",
     "Erdwiderstand vor dem Fuss, R_d": "[Erdwiderstand:Sg] in front of the foot, R_d",
     "Fussplatte": "Base [Platte:sg]",
@@ -155,18 +154,6 @@ SAETZE: Dict[str, str] = {
             "two water levels – by default, not looked up."),
     "Höhe der Mauer von der Sohle bis zur Oberkante":
         "Height of the retaining [Wand:sg] from the [Fundamentsohle:sg] to the top",
-    (
-        "Im Gebrauch rechnet die Mauer mit dem aktiven Erddruck; die Norm verlangt dort in der "
-        "Regel mindestens den erhöhten ({stelle})."):
-        (
-            "In service, the retaining [Wand:sg] is computed with the active [Erddruck:sg]; there,"
-            " the [Norm:sg] as a rule requires at least the increased one ({stelle})."),
-    (
-        "Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt "
-        "in der Regel mindestens der erhöhte aktive Erddruck ({stelle})."):
-        (
-            "In service, the retaining [Wand:sg] moves less, and the backfill is compacted: as a "
-            "rule, at least the increased active [Erddruck:sg] applies there ({stelle})."),
     (
         "Im Gebrauch, für den Kern: alles einfach, die veränderlichen Lasten mal ψ; eine "
         "veränderliche lotrechte Last zählt nur, wo sie die Ausmitte vergrössert."):
@@ -305,8 +292,6 @@ SAETZE: Dict[str, str] = {
         "behind from the top of the retaining [Wand:sg], in front from the terrain in front",
     "in der Regel aktiv: die Mauer darf sich etwas bewegen":
         "as a rule active: the retaining [Wand:sg] may move slightly",
-    "in der Regel mindestens erhöht aktiv, weil hinter der Mauer verdichtet wird ({stelle})":
-        "as a rule at least increased active, because the backfill is compacted ({stelle})",
     (
         "je Meter Mauer: N drückt nach unten, H schiebt nach vorn, M kippt nach vorn – alle "
         "ungünstig und nicht negativ"):
@@ -387,4 +372,203 @@ SAETZE: Dict[str, str] = {
         (
             "The [Fundamentsohle:sg] lies t = {t:g} m below the terrain in front, the retaining "
             "[Wand:sg] is only H = {H:g} m high: it would hold nothing back."),
+    "Am Anschnitt, Zug: {lage}.": "At the face, tension: {lage}.",
+    "{s:.2f} m vom Anschnitt, Zug: {lage}.": "{s:.2f} m from the face, tension: {lage}.",
+    "Beton und Gebrauch": "[Beton:Sg] and service",
+    (
+        "Beton und Gebrauch rechnen mit dem aktiven Erddruck; die Norm verlangt im Gebrauch in der"
+        " Regel mindestens den erhöhten ({stelle})."):
+        (
+            "The [Beton:sg] and service checks use the active [Erddruck:sg]; in service, the "
+            "[Norm:sg] as a rule requires at least the increased one ({stelle})."),
+    "Dicke der Wand am Schnitt": "Thickness of the stem at the [Schnitt:sg]",
+    "Die Eisen quer zur Mauer liegen aussen: ihre statische Höhe ist grösser.":
+        (
+            "The bars across the retaining [Wand:sg] are outside: their [statische Höhe:sg] is "
+            "larger."),
+    "Die Längseisen liegen aussen: das hält Risse aus Zwang feiner.":
+        "The longitudinal bars are outside: this keeps [Riss:pl] under [Zwängung:sg] finer.",
+    (
+        "Die Fussplatte hinten hängt an der Wand, statt auf ihr zu lagern: geschnitten wird darum "
+        "schon am Anschnitt und nicht erst d_v/2 davor (nach Vorgabe, nicht nachgeschlagen), dazu "
+        "an {n} Stellen weiter aussen; hier die massgebende."):
+        (
+            "The rear base [Platte:sg] hangs from the stem instead of resting on it: it is "
+            "therefore checked right at the face and not only d_v/2 from it (by default, not "
+            "looked up), and at {n} places further out; the governing one is shown here."),
+    (
+        "Die Fussplatte ist mit h_F = {h_F:g} m zu dünn: Überdeckung und Stäbe beider Seiten "
+        "brauchen {tiefe:.3f} m."):
+        (
+            "The base [Platte:sg] with h_F = {h_F:g} m is too thin: [Betonüberdeckung:sg] and bars"
+            " of both faces need {tiefe:.3f} m."),
+    (
+        "Die Wand ist mit d_o = {d_o:g} m zu dünn: Überdeckung und Stäbe beider Seiten brauchen "
+        "{tiefe:.3f} m."):
+        (
+            "The stem with d_o = {d_o:g} m is too thin: [Betonüberdeckung:sg] and bars of both "
+            "faces need {tiefe:.3f} m."),
+    "Die Fälle der Fussplatte: Kräfte an der Sohle und ihre Pressung":
+        (
+            "The cases of the base [Platte:sg]: forces at the [Fundamentsohle:sg] and their "
+            "contact pressure"),
+    (
+        "Die Längseisen sind weniger als {anteil:.0f} % der Bewehrung quer dazu: {a:.0f} gegen "
+        "{b:.0f} mm²/m ({stelle})."):
+        (
+            "The longitudinal bars are less than {anteil:.0f} % of the [Bewehrung:sg] across them:"
+            " {a:.0f} against {b:.0f} mm²/m ({stelle})."),
+    (
+        "Die Resultierende verlässt die Sohle ({fall}): so steht die Mauer nicht. Eine breitere "
+        "Fussplatte hilft."):
+        (
+            "The resultant leaves the [Fundamentsohle:sg] ({fall}): the retaining [Wand:sg] does "
+            "not stand like this. A wider base [Platte:sg] helps."),
+    "Erddruck auf die Rückseite der Wand, charakteristisch, z ab der Oberkante":
+        "[Erddruck:Sg] on the rear face of the stem, characteristic, z from the top",
+    "Erddruck für Beton und Gebrauch": "[Erddruck:Sg] for [Beton:sg] and service",
+    "Erddruck lotrecht am Ende der Fussplatte":
+        "Vertical [Erddruck:sg] at the end of the base [Platte:sg]",
+    "Fussplatte hinten": "Base [Platte:sg] behind",
+    "Fussplatte vorn": "Base [Platte:sg] in front",
+    "Fussplatte oben": "Base [Platte:sg], top",
+    "Fussplatte unten": "Base [Platte:sg], bottom",
+    "Fussplatte längs": "Base [Platte:sg], longitudinal",
+    "Wand längs": "Stem, longitudinal",
+    "Wand hinten": "Rear face of the stem",
+    "Wand vorn": "Front face of the stem",
+    "Platte oben": "Base, top",
+    "Platte unten": "Base, bottom",
+    "Längs": "Longitudinal",
+    "Längseisen": "Longitudinal bars",
+    "Geschnitten am Anschnitt und an {n} Stellen bis zum freien Ende; hier die massgebende.":
+        (
+            "Checked at the face and at {n} places up to the free end; the governing one is shown "
+            "here."),
+    "Geschnitten d_v/2 vom Anschnitt und an {n} Stellen weiter aussen; hier die massgebende.":
+        (
+            "Checked at d_v/2 from the face and at {n} places further out; the governing one is "
+            "shown here."),
+    (
+        "Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt "
+        "in der Regel mindestens der erhöhte aktive Erddruck ({stelle}). Mit ihm rechnen auch Wand"
+        " und Fussplatte."):
+        (
+            "In service, the retaining [Wand:sg] moves less, and the backfill is compacted: as a "
+            "rule, at least the increased active [Erddruck:sg] applies there ({stelle}). The stem "
+            "and the base [Platte:sg] are computed with it too."),
+    "In Wand und Fussplatte, auf jeder Seite": "In the stem and the base [Platte:sg], on each face",
+    "Kräfte in Wand und Fussplatte": "Forces in the stem and the base [Platte:sg]",
+    "Massgebend: {fall}. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».":
+        (
+            "Governing: {fall}. The contact pressure for it is given under “Forces in the stem and"
+            " the base [Platte:sg]”."),
+    "Moment am Schnitt, mit den Beiwerten": "[Moment:Sg] at the [Schnitt:sg], with the factors",
+    "Querkraft am Schnitt, mit den Beiwerten":
+        "[Querkraft:Sg] at the [Schnitt:sg], with the factors",
+    (
+        "Nicht gerechnet sind der Druck, den das Verdichten hinter der Wand gibt ({stelle}), und "
+        "die Ecke: wie die Stäbe der Wand in der Fussplatte verankert sind."):
+        (
+            "Not computed are the pressure caused by compacting behind the stem ({stelle}), and "
+            "the [Ecke:sg]: how the bars of the stem are anchored in the base [Platte:sg]."),
+    "Schnitt durch die Fussplatte, hinter der Rückseite der Wand":
+        "[Schnitt:Sg] through the base [Platte:sg], behind the rear face of the stem",
+    "Schnitt durch die Fussplatte, vor der Vorderseite der Wand":
+        "[Schnitt:Sg] through the base [Platte:sg], in front of the front face of the stem",
+    "Schnitt durch die Wand, über der Oberseite der Fussplatte":
+        "[Schnitt:Sg] through the stem, above the top of the base [Platte:sg]",
+    "Statische Höhe, die Längseisen liegen aussen":
+        "[statische Höhe:Sg], the longitudinal bars are outside",
+    "Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «{lage}» zieht":
+        "What acts beyond the [Schnitt:sg]; positive where it causes tension at “{lage}”",
+    "Zusammen dreht das Moment sein Vorzeichen: es zieht an der Lage «{lage}».":
+        "In total the [Moment:sg] changes its sign: it causes tension at “{lage}”.",
+    "aussen|laengseisen": "outside",
+    "innen|laengseisen": "inside",
+    "begrenzt Risse aus Zwang": "limits [Riss:pl] under [Zwängung:sg]",
+    (
+        "in Wand und Fussplatte auf jeder Seite dieselben; sie begrenzen Risse, die quer durch die"
+        " Mauer laufen"):
+        (
+            "the same on each face of the stem and the base [Platte:sg]; they limit [Riss:pl] "
+            "running across the retaining [Wand:sg]"),
+    (
+        "in der Regel mindestens erhöht aktiv, weil hinter der Mauer verdichtet wird ({stelle}); "
+        "im Beton mit γ_G,Q"):
+        (
+            "as a rule at least increased active, because the backfill is compacted ({stelle}); in"
+            " the [Beton:sg] with γ_G,Q"),
+    "trägt den Boden auf der Platte hinter der Wand":
+        "carries the [Boden:sg] on the base behind the stem",
+    "trägt die Pressung unter der Platte vor der Wand":
+        "carries the contact pressure below the base in front of the stem",
+    "zieht am Fuss der Wand am meisten, dort drückt der Boden":
+        "is in tension most at the foot of the stem, on the side where the [Boden:sg] presses",
+    "{fall}, mit: {lasten}": "{fall}, with: {lasten}",
+    "{fall}, ohne veränderliche lotrechte Last": "{fall}, without variable vertical [Last:sg]",
+    (
+        "{was}: die Stäbe liegen {s:.0f} mm auseinander, die Norm sieht höchstens {s_max:.0f} mm "
+        "vor ({stelle})."):
+        (
+            "{was}: the bars are {s:.0f} mm apart, the [Norm:sg] provides for at most {s_max:.0f} "
+            "mm ({stelle})."),
+    "Überdeckung der Wand": "[Betonüberdeckung:Sg] of the stem",
+    "Überdeckung der Wand, vorn und hinten": "[Betonüberdeckung:Sg] of the stem, front and rear",
+    "Überdeckung der Fussplatte oben": "[Betonüberdeckung:Sg] at the top of the base [Platte:sg]",
+    "Überdeckung der Fussplatte unten":
+        "[Betonüberdeckung:Sg] at the bottom of the base [Platte:sg]",
+    "Durchmesser der Längseisen": "Diameter of the longitudinal bars",
+    "Teilung der Längseisen": "[Teilung:Sg] of the longitudinal bars",
+    "Ø Wand hinten": "Ø stem rear",
+    "Teilung Wand hinten": "[Teilung:Sg] stem rear",
+    "Durchmesser der Bewehrung in der Wand hinten":
+        "Diameter of the [Bewehrung:sg] at the rear face of the stem",
+    "Teilung der Bewehrung in der Wand hinten":
+        "[Teilung:Sg] of the [Bewehrung:sg] at the rear face of the stem",
+    "Ø Wand vorn": "Ø stem front",
+    "Teilung Wand vorn": "[Teilung:Sg] stem front",
+    "Durchmesser der Bewehrung in der Wand vorn":
+        "Diameter of the [Bewehrung:sg] at the front face of the stem",
+    "Teilung der Bewehrung in der Wand vorn":
+        "[Teilung:Sg] of the [Bewehrung:sg] at the front face of the stem",
+    "Ø Platte oben": "Ø base top",
+    "Teilung Platte oben": "[Teilung:Sg] base top",
+    "Durchmesser der Bewehrung in der Fussplatte oben":
+        "Diameter of the [Bewehrung:sg] at the top of the base [Platte:sg]",
+    "Teilung der Bewehrung in der Fussplatte oben":
+        "[Teilung:Sg] of the [Bewehrung:sg] at the top of the base [Platte:sg]",
+    "Ø Platte unten": "Ø base bottom",
+    "Teilung Platte unten": "[Teilung:Sg] base bottom",
+    "Durchmesser der Bewehrung in der Fussplatte unten":
+        "Diameter of the [Bewehrung:sg] at the bottom of the base [Platte:sg]",
+    "Teilung der Bewehrung in der Fussplatte unten":
+        "[Teilung:Sg] of the [Bewehrung:sg] at the bottom of the base [Platte:sg]",
+    "Pressung unter der Sohle, bemessen":
+        "Contact pressure below the [Fundamentsohle:sg], with the factors",
+    (
+        "Die Fussplatte kragt vor und hinter der Wand aus. Von oben drücken ihr Gewicht, der "
+        "Boden, die Auflast und am hinteren Ende der Erddruck lotrecht, von unten die Pressung und"
+        " der Auftrieb. Gerechnet wird mit γ_G,sup = {sup:.2f} und γ_G,inf = {inf:.2f}, je mit und"
+        " ohne jede veränderliche lotrechte Last mit γ_Q = {Q:.2f}. Waagrechte Kräfte in der "
+        "Platte zählen nicht – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "The base [Platte:sg] extends freely in front of and behind the stem. Its weight, the "
+            "[Boden:sg], the [Auflast:sg] and, at the rear end, the vertical part of the "
+            "[Erddruck:sg] press from above; the contact pressure and the uplift act from below. "
+            "The [Berechnung:sg] uses γ_G,sup = {sup:.2f} and γ_G,inf = {inf:.2f}, each with and "
+            "without every variable vertical [Last:sg] with γ_Q = {Q:.2f}. Horizontal forces in "
+            "the base do not count – by default, not looked up."),
+    (
+        "Die Wand kragt aus der Fussplatte aus. Auf ihre Rückseite wirkt der Erddruck für Beton "
+        "und Gebrauch, von der Oberkante der Mauer an und parallel zum Gelände, dazu das Wasser "
+        "hinten und was am Kopf wirkt. Boden und Wasser vor der Wand und ihre Normalkraft helfen "
+        "und zählen nicht – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "The stem rises freely from the base [Platte:sg]. On its rear face acts the "
+            "[Erddruck:sg] for [Beton:sg] and service, from the top of the retaining [Wand:sg] "
+            "downwards and parallel to the terrain, together with the water behind and what acts "
+            "at the top. [Boden:Sg] and water in front of the stem and its [Normalkraft:sg] help "
+            "and do not count – by default, not looked up."),
+    "Hier kragt nichts aus.": "Nothing extends here.",
 }

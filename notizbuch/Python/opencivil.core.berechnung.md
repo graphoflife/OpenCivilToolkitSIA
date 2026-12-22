@@ -1,5 +1,5 @@
 ---
-erzeugt: 782ff8dff176
+erzeugt: 83f976e29744
 art: modul
 tags: [modul]
 ---
@@ -448,10 +448,11 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.fundament.ausbildung]]
 - [[opencivil.fundament.baugrund]]
 - [[opencivil.fundament.bauteil]]
+- [[opencivil.fundament.biegung]]
 - [[opencivil.fundament.durchstanzen]]
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.herleitung]]
-- [[opencivil.fundament.querkraft]]
+- [[opencivil.fundament.konstruktiv]]
 - [[opencivil.geotechnik.boden]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.gleiten]]
@@ -525,6 +526,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.stabwerk.stellen]]
 - [[opencivil.stuetzmauer.baugrund]]
 - [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.speicher]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 2e903a1b2a95
+erzeugt: 5380385759bd
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.2.1.5, Figur 12"
@@ -7,38 +7,38 @@ normstelle: "SIA 262:2025, 4.2.1.5, Figur 12"
 > [!info] Normstelle
 > SIA 262:2025, 4.2.1.5, Figur 12
 
-*In der Herleitung: «Tiefe des Spannungsblocks»*
-
-$$
-a = \frac{F_s}{B_y \cdot f_{cd}}
-$$
-
 *In der Herleitung: «Tiefe des Spannungsblocks, je Meter»*
 
 $$
 a = \frac{F_s}{f_{cd}}
 $$
 
+*In der Herleitung: «Tiefe des Spannungsblocks»*
+
+$$
+a = \frac{F_s}{B_y \cdot f_{cd}}
+$$
+
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $F_s$ | – | kN | [[Zugkraft der Bewehrung]] |
-| $B_y$ | Länge der Sohle in y | m | Vorgabe |
+| $F_s$ | – | kN/m | [[Zugkraft der Bewehrung]] |
 | $f_{cd}$ | Bemessungswert der Betondruckfestigkeit | N/mm² | [[Bemessungswert der Betondruckfestigkeit]] |
+| $B_y$ | Länge der Sohle in y | m | Vorgabe |
 
 ## Beispiel
+
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
 a = \frac{F_s}{B_y \cdot f_{cd}} = \frac{1282.1\,\mathrm{kN}}{2.2\,\mathrm{m} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 29.1\,\mathrm{mm}
-$$
-
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
-
-$$
-a = \frac{F_s}{f_{cd}} = \frac{535.4\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 26.8\,\mathrm{mm}
 $$
 
 ## Gebraucht von
@@ -53,8 +53,8 @@ $$
 ## Themen
 
 - [[Biegung]]
-- [[Obere Bewehrung]]
 - [[Sprödes Versagen]]
+- [[Obere Bewehrung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

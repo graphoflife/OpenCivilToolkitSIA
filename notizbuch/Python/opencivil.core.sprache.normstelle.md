@@ -1,5 +1,5 @@
 ---
-erzeugt: 016c4e8a5df9
+erzeugt: 39a960825c67
 art: modul
 tags: [modul]
 ---
@@ -124,6 +124,7 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.querschnitt.spannglieder]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.hilfe]]
+- [[opencivil.stuetzmauer.schnitte]]
 - [[opencivil.verbund.stuetze]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.qakatalog]]

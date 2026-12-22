@@ -7,6 +7,37 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Stützmauer, zweiter Teil: die Bewehrung
+
+Die App weist jetzt auch den Beton nach: Biegung, Querkraft,
+Druckzonenhöhe, sprödes Versagen und Mindestbewehrung, je in der Wand und in
+der Fussplatte vorn und hinten. Man gibt Durchmesser und Teilung für vier
+Lagen ein, dazu die Längseisen; das Bild zeichnet die Stäbe. Das Beispiel im
+Startprojekt, mit ⌀18 alle 150 mm in der Wand hinten: Biegung 1.44, Querkraft
+2.31, Mindestbewehrung 1.06.
+
+Warum so gebaut:
+
+- **Die Mauer rechnet zwei Erddrücke:** den auf die gedachte Ebene am Ende
+  der Fussplatte für die Standsicherheit und einen auf die Rückseite der
+  Wand für ihre Biegung. Zwischen beiden liegt der Boden auf der Platte.
+- **Der Beton nimmt den erhöhten aktiven Erddruck,** denselben wie der
+  Gebrauch. Darum heisst der Schalter jetzt «Für Beton und Gebrauch».
+- **Die Fussplatte prüft jede Auswahl der veränderlichen Lasten.** Vorn
+  schadet die Auflast, hinten hilft sie oft; von Hand übersieht man das. Die
+  Tabelle «Die Fälle der Fussplatte» zeigt alle, der Nachweis nennt seinen.
+- **Die Widerstände schreiben Fundament und Mauer gleich,** mit denselben
+  Bausteinen (`fundament/biegung`, `querkraft`, `konstruktiv`). Dafür haben
+  sie eine gemeinsame Grundlage bekommen, `Betonnachweis`; die Fundamente
+  rechnen wie vorher.
+- **Ein Test summiert die Lasten in schmalen Streifen auf** und vergleicht
+  mit den Schnitten: mit Schichten, Wasser, Hang und Lasten am Kopf.
+
+Die Datenfassung steigt auf 13. Eine Mauer aus einer Datei der Fassung 12
+bekommt die übliche Bewehrung, und das Öffnen sagt es.
+
+---
+
 ## 2026-12-22 · Neue App: Stützmauer, erster Teil – am Baugrund
 
 Eine Winkelstützmauer brauchte bisher drei Apps: Erddruck rechnen, die Kräfte

@@ -1,5 +1,5 @@
 ---
-erzeugt: 2a3b7cd832b3
+erzeugt: 2561e7e6b818
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, Tabelle 17"
@@ -19,7 +19,7 @@ $$
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
@@ -37,10 +37,10 @@ $$
 
 ## Themen
 
+- [[Mindestbewehrung gegen Risse]]
 - [[Stahlspannung aus Rissbreite]]
 - [[Zwängung auf Normalkraft]]
 - [[Zwängung auf Biegung]]
-- [[Mindestbewehrung gegen Risse]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

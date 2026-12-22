@@ -1,5 +1,5 @@
 ---
-erzeugt: 3690f491c8f9
+erzeugt: 34e78b22abe3
 art: modul
 tags: [modul]
 ---
@@ -266,6 +266,7 @@ Die Bewehrung einer Richtung auf einer Seite, je Meter Breite.
 - [[opencivil.bewehrungssuche.laengs]]
 - [[opencivil.fundament.ausbildung]]
 - [[opencivil.projekt.aufbau.platte]]
+- [[opencivil.stuetzmauer.schnitte]]
 
 ## Formeln aus diesem Modul
 

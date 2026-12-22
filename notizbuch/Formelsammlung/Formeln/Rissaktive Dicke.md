@@ -1,5 +1,5 @@
 ---
-erzeugt: 73076231c670
+erzeugt: 16a2de3176ab
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.4.2.3.7"
@@ -10,21 +10,21 @@ normstelle: "SIA 262:2025, 4.4.2.3.7"
 *In der Herleitung: «Rissaktive Dicke, höchstens 0.5 m»*
 
 $$
-h_{eff} = \min\left[h;\ 0.5\,\mathrm{m}\right]
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right]
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $h$ | Höhe des Fundaments an der Stütze oder Wand | m | Vorgabe |
+| $d_u$ | Dicke der Wand unten, an der Fussplatte | m | Vorgabe |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-h_{eff} = \min\left[h;\ 0.5\,\mathrm{m}\right] = \min\left[0.6\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.5\,\mathrm{m}
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.3\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.3\,\mathrm{m}
 $$
 
 ## Gebraucht von
@@ -34,7 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.fundament.konstruktiv#Mindestbewehrung.ein_teil|Mindestbewehrung.ein_teil]]
+- [[opencivil.fundament.konstruktiv#risskraft_schreiben|risskraft_schreiben]]
 
 ## Themen
 

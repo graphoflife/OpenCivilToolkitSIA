@@ -1,5 +1,5 @@
 ---
-erzeugt: 10bde47360f3
+erzeugt: 1763f5327747
 art: modul
 tags: [modul]
 ---
@@ -52,3 +52,4 @@ Tabelle 18 in einer Zeile: gleiche Zahlen zusammen, «XC2, XC3: 35 mm».
 ## Gebraucht von
 
 - [[opencivil.fundament.bauteil]]
+- [[opencivil.stuetzmauer.bauteil]]

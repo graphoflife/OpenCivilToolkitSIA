@@ -2096,4 +2096,21 @@ SAETZE: Dict[str, str] = {
             "Un mur de 2.5 m avec [Erddruck:sg] au repos, sous lui de l’argile qui porte à l’état "
             "non drainé juste après la construction. Sa semelle est mince : vis-à-vis [Boden:du], "
             "elle n’est pas rigide. Satisfait."),
+    "Überdeckung der Wand c_W": "[Betonüberdeckung:Sg] [Wand:du] c_W",
+    "Durchmesser längs ⌀_l": "Diamètre longitudinal ⌀_l",
+    "Teilung längs s_l": "[Teilung:Sg] longitudinal s_l",
+    "Durchmesser Wand hinten ⌀_W,h": "Diamètre [Wand:sg] à l’arrière ⌀_W,h",
+    "Teilung Wand hinten s_W,h": "[Teilung:Sg] [Wand:sg] à l’arrière s_W,h",
+    "Durchmesser Wand vorn ⌀_W,v": "Diamètre [Wand:sg] à l’avant ⌀_W,v",
+    "Teilung Wand vorn s_W,v": "[Teilung:Sg] [Wand:sg] à l’avant s_W,v",
+    "Durchmesser Platte oben ⌀_F,o": "Diamètre semelle en haut ⌀_F,o",
+    "Teilung Platte oben s_F,o": "[Teilung:Sg] semelle en haut s_F,o",
+    "Durchmesser Platte unten ⌀_F,u": "Diamètre semelle en bas ⌀_F,u",
+    "Teilung Platte unten s_F,u": "[Teilung:Sg] semelle en bas s_F,u",
+    (
+        "{namen}: Die App weist jetzt auch den Beton nach. Die Bewehrung stand nicht in der Datei;"
+        " hier steht eine übliche, bitte anpassen."):
+        (
+            "{namen} : l’application vérifie désormais aussi [Beton:le]. [Bewehrung:Le] ne figurait pas "
+            "dans [Datei:le] ; on en a mis une usuelle, à adapter."),
 }

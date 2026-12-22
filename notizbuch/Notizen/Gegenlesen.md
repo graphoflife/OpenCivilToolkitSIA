@@ -102,6 +102,12 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       wall», «mur en L», «muro a L» (in der Schweiz auch «mur de
       soutènement en T renversé»?). Auftrieb ist «uplift», «sous-pression»,
       «sottospinta». Keines dieser Wörter steht im [[Lexikon]].
+      Die Lagen der Bewehrung: «Wand hinten» ist “rear face of the stem”,
+      «face arrière de la paroi», «faccia posteriore della parete»;
+      «Fussplatte oben» “base slab, top”, «semelle en haut», «soletta di
+      base in alto». «Auskragen» ist umschrieben, weil das Lexikon
+      [Kragarm] für das Bauteil braucht: “extends freely”, «dépasse
+      librement», «sporge liberamente».
 
 - [ ] **Zum Gegenlesen der Übersetzungen (Balkensystem analytisch).**
       «Stelle offen» heisst “Position open”, « Position ouverte »,

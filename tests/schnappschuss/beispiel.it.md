@@ -1,6 +1,6 @@
 # Beispiel
 
-343 calcoli eseguiti, 472 valori determinati.
+362 calcoli eseguiti, 504 valori determinati.
 
 ## Sviluppo
 
@@ -4986,6 +4986,84 @@ $$
 \mu = 0.5
 $$
 
+**Copriferro della parete, davanti e dietro**
+
+$$
+c_W = 40\,\mathrm{mm}
+$$
+
+**Copriferro della soletta di base in alto**
+
+$$
+c_o = 40\,\mathrm{mm}
+$$
+
+**Copriferro della soletta di base in basso**
+
+$$
+c_u = 50\,\mathrm{mm}
+$$
+
+**Diametro dell’armatura della parete, dietro**
+
+$$
+\varnothing_{W,h} = 18\,\mathrm{mm}
+$$
+
+**Interasse dell’armatura della parete, dietro**
+
+$$
+s_{W,h} = 150\,\mathrm{mm}
+$$
+
+**Diametro dell’armatura della parete, davanti**
+
+$$
+\varnothing_{W,v} = 14\,\mathrm{mm}
+$$
+
+**Interasse dell’armatura della parete, davanti**
+
+$$
+s_{W,v} = 150\,\mathrm{mm}
+$$
+
+**Diametro dell’armatura nella soletta di base in alto**
+
+$$
+\varnothing_{F,o} = 18\,\mathrm{mm}
+$$
+
+**Interasse dell’armatura nella soletta di base in alto**
+
+$$
+s_{F,o} = 150\,\mathrm{mm}
+$$
+
+**Diametro dell’armatura nella soletta di base in basso**
+
+$$
+\varnothing_{F,u} = 14\,\mathrm{mm}
+$$
+
+**Interasse dell’armatura nella soletta di base in basso**
+
+$$
+s_{F,u} = 150\,\mathrm{mm}
+$$
+
+**Diametro delle barre longitudinali**
+
+$$
+\varnothing_l = 14\,\mathrm{mm}
+$$
+
+**Interasse delle barre longitudinali**
+
+$$
+s_l = 150\,\mathrm{mm}
+$$
+
 **Coefficiente di carico del peso, sfavorevole** *(SIA 260:2013, tabella 1)*
 
 $$
@@ -5020,6 +5098,12 @@ $$
 
 $$
 \psi = 1
+$$
+
+**Diametro massimo dell’aggregato**
+
+$$
+D_{max} = 32\,\mathrm{mm}
 $$
 
 **Spessore di Strato 1**
@@ -5231,9 +5315,9 @@ $$
 | Acqua | $0.0$ | $0.0$ | – | – |
 | Totale | $58.4$ | $0.0$ | $2.43$ | – |
 
-### Spinta delle terre in esercizio
+### Spinta delle terre per il calcestruzzo e l’esercizio
 
-In esercizio il muro si sposta meno, e dietro di esso si compatta: lì vale di regola almeno la spinta delle terre attiva maggiorata (SIA 267:2013, 12.4.3.2, 12.4.3.3).
+In esercizio il muro si sposta meno, e dietro di esso si compatta: lì vale di regola almeno la spinta delle terre attiva maggiorata (SIA 267:2013, 12.4.3.2, 12.4.3.3). Con essa si calcolano anche la parete e la soletta di base.
 
 #### Parete e terreno sciolto
 
@@ -5570,6 +5654,30 @@ $$
 \sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{247.1\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} - \frac{6 \cdot \left|56.5\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 44.5\,\mathrm{kN}/\mathrm{m}^{2}
 $$
 
+### Forze nella parete e nella soletta di base
+
+> **Ipotesi:** La parete si alza liberamente dalla soletta di base, in cui è incastrata. Sulla sua faccia posteriore agisce la spinta delle terre per il calcestruzzo e l’esercizio, dalla sommità del muro e parallelamente al terreno, più l’acqua dietro e ciò che agisce in testa. Il terreno sciolto e l’acqua davanti alla parete e il suo sforzo normale aiutano e non contano – per impostazione, non verificato nella norma.
+
+> **Ipotesi:** La soletta di base sporge liberamente davanti e dietro la parete. Dall’alto agiscono il suo peso, il terreno sciolto, il sovraccarico e, all’estremità posteriore, la parte verticale della spinta delle terre; dal basso la pressione e la sottospinta. Si calcola con γ\_G,sup = 1.35 e γ\_G,inf = 1.00, sempre con e senza ciascun carico verticale variabile con γ\_Q = 1.50. Le forze orizzontali nella soletta non contano – per impostazione, non verificato nella norma.
+
+**Spinta delle terre sulla faccia posteriore della parete, caratteristica, z dalla sommità**
+
+| $z\ [\mathrm{m}]$ | Strato | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Ghiaia sabbiosa | $0.00$ | $0.00$ | $3.89$ | $0.00$ | $0.00$ |
+| $3.40$ | Ghiaia sabbiosa | $71.40$ | $0.00$ | $31.64$ | $0.00$ | $0.00$ |
+| $3.40$ | Morena | $71.40$ | $0.00$ | $24.80$ | $0.00$ | $0.00$ |
+| $3.60$ | Morena | $75.80$ | $0.00$ | $26.27$ | $0.00$ | $0.00$ |
+
+**I casi della soletta di base: forze alla base e la loro pressione**
+
+| Caso | $N\ [\mathrm{kN/m}]$ | $M\ [\mathrm{kNm/m}]$ | $\sigma_{vorn}\ [\mathrm{kN/m^2}]$ | $\sigma_{hinten}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Peso sfavorevole, γ\_G,sup, senza carico verticale variabile | $305.3$ | $90.4$ | $154.9$ | $42.0$ |
+| Peso sfavorevole, γ\_G,sup, con: Sovraccarico variabile sulla soletta di base | $336.8$ | $74.6$ | $155.2$ | $62.0$ |
+| Peso favorevole, γ\_G,inf, senza carico verticale variabile | $226.1$ | $107.9$ | $140.3$ | $5.6$ |
+| Peso favorevole, γ\_G,inf, con: Sovraccarico variabile sulla soletta di base | $257.6$ | $92.1$ | $140.6$ | $25.6$ |
+
 #### Rigidezza rispetto al terreno sciolto
 
 **Rigidezza relativa** *(cap. 11.3)*
@@ -5581,6 +5689,8 @@ $$
 #### Non calcolato
 
 > **Nota:** La soletta di base non è rigida rispetto al terreno sciolto, K \< 0.1 (cap. 11.3): la pressione non è lineare, e il cedimento si calcola come flessibile, sotto il centro.
+
+> **Nota:** Non sono calcolati la pressione dovuta alla compattazione dietro la parete (SIA 267:2013, 12.4.3.6) né l’angolo: come le barre della parete sono ancorate nella soletta di base.
 
 > **Nota:** Questa app non controlla se l’intero pendio scivola con il muro: lo calcola l’app «Scarpata».
 
@@ -5675,6 +5785,1165 @@ $$
 $$
 \alpha_{eff,KW} = \frac{e_K}{\left|e\right|} = \frac{0.517\,\mathrm{m}}{0.296\,\mathrm{m}} = 1.74 \quad \Rightarrow \quad \text{soddisfatto}
 $$
+
+### Flessione
+
+#### Flessione – parete
+
+Esaminato al filo e in 8 punti fino all’estremità libera; qui quello determinante.
+
+**Sezione nella parete, sopra la faccia superiore della soletta di base**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Ciò che agisce oltre la sezione; positivo dove tende «faccia posteriore della parete»**
+
+| Azione | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Spinta delle terre dovuta al terreno sciolto e al sovraccarico permanente | $51.6$ | $63.3$ | $1.35$ |
+| Spinta delle terre dovuta al sovraccarico variabile | $13.9$ | $25.2$ | $1.35$ |
+
+**Momento alla sezione, con i coefficienti**
+
+$$
+M_{Ed} = 119.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Altezza statica**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.3\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 251\,\mathrm{mm}
+$$
+
+**Armatura per metro**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Forza di trazione dell’armatura snervata**
+
+$$
+F_s = a_{s,W,h} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Altezza del diagramma rettangolare delle tensioni, per metro** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Altezza della zona compressa** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Braccio di leva interno**
+
+$$
+z = d - \frac{a}{2} = 251\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 232.6\,\mathrm{mm}
+$$
+
+**Resistenza alla flessione** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 232.6\,\mathrm{mm} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Momento rispetto alla resistenza alla flessione**
+
+$$
+M_{Ed} = 119.5\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{M,\text{Wand}} = \frac{M_{Rd}}{M_{Ed}} = \frac{171.5\,\mathrm{kNm}/\mathrm{m}}{119.5\,\mathrm{kNm}/\mathrm{m}} = 1.44 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Flessione – soletta di base davanti
+
+Esaminato al filo e in 8 punti fino all’estremità libera; qui quello determinante.
+
+Determinante: Peso sfavorevole, γ\_G,sup, con: Sovraccarico variabile sulla soletta di base. La pressione corrispondente è indicata sotto «Forze nella parete e nella soletta di base».
+
+**Sezione nella soletta di base, davanti alla faccia anteriore della parete**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Ciò che agisce oltre la sezione; positivo dove tende «soletta di base in basso»**
+
+| Azione | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Peso della soletta di base | $-7.0$ | $-2.4$ | $1.35$ |
+| Terreno sciolto sulla soletta di base davanti | $-9.0$ | $-3.1$ | $1.35$ |
+| Pressione sotto il piano di posa della fondazione, con i coefficienti | $101.3$ | $36.3$ | $1.00$ |
+
+**Momento alla sezione, con i coefficienti**
+
+$$
+M_{Ed} = 28.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Altezza statica**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.4\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 343\,\mathrm{mm}
+$$
+
+**Armatura per metro**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Forza di trazione dell’armatura snervata**
+
+$$
+F_s = a_{s,F,u} \cdot f_{yd} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 446.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Altezza del diagramma rettangolare delle tensioni, per metro** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{446.2\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 22.3\,\mathrm{mm}
+$$
+
+**Altezza della zona compressa** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{22.3\,\mathrm{mm}}{0.85} = 26.2\,\mathrm{mm}
+$$
+
+**Braccio di leva interno**
+
+$$
+z = d - \frac{a}{2} = 343\,\mathrm{mm} - \frac{22.3\,\mathrm{mm}}{2} = 331.8\,\mathrm{mm}
+$$
+
+**Resistenza alla flessione** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 446.2\,\mathrm{kN}/\mathrm{m} \cdot 331.8\,\mathrm{mm} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Momento rispetto alla resistenza alla flessione**
+
+$$
+M_{Ed} = 28.8\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{M,\text{Fussplatte vorn}} = \frac{M_{Rd}}{M_{Ed}} = \frac{148.1\,\mathrm{kNm}/\mathrm{m}}{28.8\,\mathrm{kNm}/\mathrm{m}} = 5.15 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Flessione – soletta di base dietro
+
+Esaminato al filo e in 8 punti fino all’estremità libera; qui quello determinante.
+
+Determinante: Peso favorevole, γ\_G,inf, senza carico verticale variabile. La pressione corrispondente è indicata sotto «Forze nella parete e nella soletta di base».
+
+**Sezione nella soletta di base, dietro la faccia posteriore della parete**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Ciò che agisce oltre la sezione; positivo dove tende «soletta di base in alto»**
+
+| Azione | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Peso della soletta di base | $21.0$ | $22.1$ | $1.00$ |
+| Terreno sciolto sulla soletta di base dietro | $159.2$ | $167.1$ | $1.00$ |
+| Pressione sotto il piano di posa della fondazione, con i coefficienti | $-107.6$ | $-79.4$ | $1.00$ |
+
+**Momento alla sezione, con i coefficienti**
+
+$$
+M_{Ed} = 109.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Altezza statica**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.4\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 351\,\mathrm{mm}
+$$
+
+**Armatura per metro**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Forza di trazione dell’armatura snervata**
+
+$$
+F_s = a_{s,F,o} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Altezza del diagramma rettangolare delle tensioni, per metro** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Altezza della zona compressa** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Braccio di leva interno**
+
+$$
+z = d - \frac{a}{2} = 351\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 332.6\,\mathrm{mm}
+$$
+
+**Resistenza alla flessione** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 332.6\,\mathrm{mm} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Momento rispetto alla resistenza alla flessione**
+
+$$
+M_{Ed} = 109.8\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{M,\text{Fussplatte hinten}} = \frac{M_{Rd}}{M_{Ed}} = \frac{245.3\,\mathrm{kNm}/\mathrm{m}}{109.8\,\mathrm{kNm}/\mathrm{m}} = 2.23 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: parete (il grado di conformità minimo).
+
+### Forza di taglio
+
+**Coefficiente dell’aggregato** *(SIA 262:2025, 4.3.3.2.1, (37))*
+
+$$
+\begin{aligned}
+  k_g &= \max\left[1.20;\ \frac{48}{16 + D_{max} \cdot \min\left[1.0;\ \left(\frac{60}{f_{ck}}\right)^{2}\right]}\right] \\
+  &= \max\left[1.20;\ \frac{48}{16 + 32 \cdot \min\left[1.0;\ \left(\frac{60}{30}\right)^{2}\right]}\right] \\
+  &= 1.2 \quad \left(D_{max}\ \text{in}\ \mathrm{mm},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+\end{aligned}
+$$
+
+#### Forza di taglio – parete
+
+Esaminato a d\_v/2 dal filo e in 8 punti più all’esterno; qui quello determinante.
+
+**Sezione nella parete, sopra la faccia superiore della soletta di base** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0.126\,\mathrm{m}
+$$
+
+**Ciò che agisce oltre la sezione; positivo dove tende «faccia posteriore della parete»**
+
+| Azione | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Spinta delle terre dovuta al terreno sciolto e al sovraccarico permanente | $48.8$ | $57.0$ | $1.35$ |
+| Spinta delle terre dovuta al sovraccarico variabile | $13.5$ | $23.5$ | $1.35$ |
+
+**Forza di taglio alla sezione, con i coefficienti**
+
+$$
+V_{Ed} = 84.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Altezza statica**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.3\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 251\,\mathrm{mm}
+$$
+
+**Momento nella sezione**
+
+$$
+m_{Ed} = 108.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Resistenza alla flessione nella sezione, per metro di larghezza** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+m_{Rd} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Deformazione specifica dell’armatura** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{108.7\,\mathrm{kNm}/\mathrm{m}}{171.5\,\mathrm{kNm}/\mathrm{m}} = 1.38\,\text{‰}
+$$
+
+**Coefficiente per la resistenza al taglio** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 1.38\,\text{‰} \cdot 251 \cdot 1.2} = 0.7068 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Resistenza al taglio** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.7068 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 251\,\mathrm{mm} = 194.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Forza di taglio rispetto alla resistenza**
+
+$$
+V_{Ed} = 84.1\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 194.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{V,\text{Wand}} = \frac{v_{Rd}}{V_{Ed}} = \frac{194.3\,\mathrm{kN}/\mathrm{m}}{84.1\,\mathrm{kN}/\mathrm{m}} = 2.31 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Forza di taglio – soletta di base davanti
+
+Esaminato a d\_v/2 dal filo e in 8 punti più all’esterno; qui quello determinante.
+
+Determinante: Peso sfavorevole, γ\_G,sup, con: Sovraccarico variabile sulla soletta di base. La pressione corrispondente è indicata sotto «Forze nella parete e nella soletta di base».
+
+**Sezione nella soletta di base, davanti alla faccia anteriore della parete** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0.172\,\mathrm{m}
+$$
+
+**Ciò che agisce oltre la sezione; positivo dove tende «soletta di base in basso»**
+
+| Azione | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Peso della soletta di base | $-5.3$ | $-1.4$ | $1.35$ |
+| Terreno sciolto sulla soletta di base davanti | $-6.8$ | $-1.8$ | $1.35$ |
+| Pressione sotto il piano di posa della fondazione, con i coefficienti | $77.8$ | $20.9$ | $1.00$ |
+
+**Forza di taglio alla sezione, con i coefficienti**
+
+$$
+V_{Ed} = 61.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Altezza statica**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.4\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 343\,\mathrm{mm}
+$$
+
+**Momento nella sezione**
+
+$$
+m_{Ed} = 16.6\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Resistenza alla flessione nella sezione, per metro di larghezza** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+m_{Rd} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Deformazione specifica dell’armatura** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{16.6\,\mathrm{kNm}/\mathrm{m}}{148.1\,\mathrm{kNm}/\mathrm{m}} = 0.24\,\text{‰}
+$$
+
+**Coefficiente per la resistenza al taglio** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 0.24\,\text{‰} \cdot 343 \cdot 1.2} = 0.9086 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Resistenza al taglio** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.9086 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 343\,\mathrm{mm} = 341.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Forza di taglio rispetto alla resistenza**
+
+$$
+V_{Ed} = 61.6\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 341.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{V,\text{Fussplatte vorn}} = \frac{v_{Rd}}{V_{Ed}} = \frac{341.4\,\mathrm{kN}/\mathrm{m}}{61.6\,\mathrm{kN}/\mathrm{m}} = 5.54 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Forza di taglio – soletta di base dietro
+
+> **Ipotesi:** La soletta di base dietro è appesa alla parete invece di appoggiarvi: si esamina perciò già al filo e non solo a d\_v/2 da esso (per impostazione, non verificato nella norma), e in 8 punti più all’esterno; qui quello determinante.
+
+Determinante: Peso sfavorevole, γ\_G,sup, con: Sovraccarico variabile sulla soletta di base. La pressione corrispondente è indicata sotto «Forze nella parete e nella soletta di base».
+
+**Sezione nella soletta di base, dietro la faccia posteriore della parete** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Ciò che agisce oltre la sezione; positivo dove tende «soletta di base in alto»**
+
+| Azione | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Peso della soletta di base | $21.0$ | $22.1$ | $1.35$ |
+| Terreno sciolto sulla soletta di base dietro | $159.2$ | $167.1$ | $1.35$ |
+| Sovraccarico variabile sulla soletta di base | $21.0$ | $22.1$ | $1.50$ |
+| Pressione sotto il piano di posa della fondazione, con i coefficienti | $-196.6$ | $-183.2$ | $1.00$ |
+
+**Forza di taglio alla sezione, con i coefficienti**
+
+$$
+V_{Ed} = 78.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Altezza statica**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.4\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 351\,\mathrm{mm}
+$$
+
+**Momento nella sezione**
+
+$$
+m_{Ed} = 105.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Resistenza alla flessione nella sezione, per metro di larghezza** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+m_{Rd} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Deformazione specifica dell’armatura** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{105.3\,\mathrm{kNm}/\mathrm{m}}{245.3\,\mathrm{kNm}/\mathrm{m}} = 0.93\,\text{‰}
+$$
+
+**Coefficiente per la resistenza al taglio** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 0.93\,\text{‰} \cdot 351 \cdot 1.2} = 0.7179 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Resistenza al taglio** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.7179 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 351\,\mathrm{mm} = 276\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Forza di taglio rispetto alla resistenza**
+
+$$
+V_{Ed} = 78.2\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 276\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{V,\text{Fussplatte hinten}} = \frac{v_{Rd}}{V_{Ed}} = \frac{276\,\mathrm{kN}/\mathrm{m}}{78.2\,\mathrm{kN}/\mathrm{m}} = 3.53 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: parete (il grado di conformità minimo).
+
+### Altezza della zona compressa
+
+#### Altezza della zona compressa – parete
+
+**Altezza statica**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.3\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 251\,\mathrm{mm}
+$$
+
+**Altezza della zona compressa al filo, dal diagramma rettangolare delle tensioni a flessione** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+x = 43.4\,\mathrm{mm}
+$$
+
+**Altezza della zona compressa relativa**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{43.4\,\mathrm{mm}}{251\,\mathrm{mm}} = 0.173
+$$
+
+**Limite dell’altezza della zona compressa relativa** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Altezza della zona compressa rispetto al suo limite**
+
+$$
+\left(x/d\right) = 0.173 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{x/d,\text{Wand}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.173} = 2.03 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Altezza della zona compressa – soletta di base davanti
+
+**Altezza statica**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.4\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 343\,\mathrm{mm}
+$$
+
+**Altezza della zona compressa al filo, dal diagramma rettangolare delle tensioni a flessione** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+x = 26.2\,\mathrm{mm}
+$$
+
+**Altezza della zona compressa relativa**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{26.2\,\mathrm{mm}}{343\,\mathrm{mm}} = 0.077
+$$
+
+**Limite dell’altezza della zona compressa relativa** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Altezza della zona compressa rispetto al suo limite**
+
+$$
+\left(x/d\right) = 0.077 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{x/d,\text{Fussplatte vorn}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.077} = 4.58 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Altezza della zona compressa – soletta di base dietro
+
+**Altezza statica**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.4\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 351\,\mathrm{mm}
+$$
+
+**Altezza della zona compressa al filo, dal diagramma rettangolare delle tensioni a flessione** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+x = 43.4\,\mathrm{mm}
+$$
+
+**Altezza della zona compressa relativa**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{43.4\,\mathrm{mm}}{351\,\mathrm{mm}} = 0.124
+$$
+
+**Limite dell’altezza della zona compressa relativa** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Altezza della zona compressa rispetto al suo limite**
+
+$$
+\left(x/d\right) = 0.124 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{x/d,\text{Fussplatte hinten}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.124} = 2.83 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: parete (il grado di conformità minimo).
+
+### Rottura fragile
+
+#### Rottura fragile – parete
+
+**Coefficiente per lo spessore della piastra** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot d_u/3} = \frac{1}{1 + 0.5 \cdot 0.3/3} = 0.952 \quad \left(d_u\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Resistenza alla trazione efficace** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.952 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.76\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Momento di fessurazione, per metro** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{d_u^{2}}{6} = 2.76\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.3\,\mathrm{m}\right)^{2}}{6} = 41.4\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Altezza statica**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.3\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 251\,\mathrm{mm}
+$$
+
+**Armatura per metro**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Forza di trazione dell’armatura snervata**
+
+$$
+F_s = a_{s,W,h} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Altezza del diagramma rettangolare delle tensioni, per metro** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Altezza della zona compressa** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Braccio di leva interno**
+
+$$
+z = d - \frac{a}{2} = 251\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 232.6\,\mathrm{mm}
+$$
+
+**Resistenza alla flessione** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 232.6\,\mathrm{mm} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Resistenza alla flessione almeno pari al momento di fessurazione**
+
+$$
+M_{r} = 41.4\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{SV,\text{Wand}} = \frac{M_{Rd}}{M_{r}} = \frac{171.5\,\mathrm{kNm}/\mathrm{m}}{41.4\,\mathrm{kNm}/\mathrm{m}} = 4.14 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Rottura fragile – soletta di base davanti
+
+**Coefficiente per lo spessore della piastra** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_F/3} = \frac{1}{1 + 0.5 \cdot 0.4/3} = 0.938 \quad \left(h_F\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Resistenza alla trazione efficace** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.938 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.72\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Momento di fessurazione, per metro** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{h_F^{2}}{6} = 2.72\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.4\,\mathrm{m}\right)^{2}}{6} = 72.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Altezza statica**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.4\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 343\,\mathrm{mm}
+$$
+
+**Armatura per metro**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Forza di trazione dell’armatura snervata**
+
+$$
+F_s = a_{s,F,u} \cdot f_{yd} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 446.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Altezza del diagramma rettangolare delle tensioni, per metro** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{446.2\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 22.3\,\mathrm{mm}
+$$
+
+**Altezza della zona compressa** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{22.3\,\mathrm{mm}}{0.85} = 26.2\,\mathrm{mm}
+$$
+
+**Braccio di leva interno**
+
+$$
+z = d - \frac{a}{2} = 343\,\mathrm{mm} - \frac{22.3\,\mathrm{mm}}{2} = 331.8\,\mathrm{mm}
+$$
+
+**Resistenza alla flessione** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 446.2\,\mathrm{kN}/\mathrm{m} \cdot 331.8\,\mathrm{mm} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Resistenza alla flessione almeno pari al momento di fessurazione**
+
+$$
+M_{r} = 72.5\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{SV,\text{Fussplatte vorn}} = \frac{M_{Rd}}{M_{r}} = \frac{148.1\,\mathrm{kNm}/\mathrm{m}}{72.5\,\mathrm{kNm}/\mathrm{m}} = 2.04 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Rottura fragile – soletta di base dietro
+
+**Coefficiente per lo spessore della piastra** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_F/3} = \frac{1}{1 + 0.5 \cdot 0.4/3} = 0.938 \quad \left(h_F\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Resistenza alla trazione efficace** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.938 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.72\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Momento di fessurazione, per metro** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{h_F^{2}}{6} = 2.72\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.4\,\mathrm{m}\right)^{2}}{6} = 72.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Altezza statica**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.4\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 351\,\mathrm{mm}
+$$
+
+**Armatura per metro**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Forza di trazione dell’armatura snervata**
+
+$$
+F_s = a_{s,F,o} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Altezza del diagramma rettangolare delle tensioni, per metro** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Altezza della zona compressa** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Braccio di leva interno**
+
+$$
+z = d - \frac{a}{2} = 351\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 332.6\,\mathrm{mm}
+$$
+
+**Resistenza alla flessione** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 332.6\,\mathrm{mm} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Resistenza alla flessione almeno pari al momento di fessurazione**
+
+$$
+M_{r} = 72.5\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{SV,\text{Fussplatte hinten}} = \frac{M_{Rd}}{M_{r}} = \frac{245.3\,\mathrm{kNm}/\mathrm{m}}{72.5\,\mathrm{kNm}/\mathrm{m}} = 3.38 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: soletta di base davanti (il grado di conformità minimo).
+
+### Armatura minima contro la fessurazione
+
+#### Armatura minima contro la fessurazione – faccia posteriore della parete
+
+**Spessore attivo ai fini della fessurazione, al massimo 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.3\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.3\,\mathrm{m}
+$$
+
+**Coefficiente per lo spessore della piastra** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.3} = 0.87 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Resistenza alla trazione efficace** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.87 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.52\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Forza di fessurazione della metà tesa, per metro** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.3\,\mathrm{m}}{2} \cdot 2.52\,\mathrm{N}/\mathrm{mm}^{2} = 378.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armatura per metro**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Tensione ammissibile nell’acciaio (requisito normale)** *(SIA 262:2025, tabella 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ciò che l’armatura porta con la tensione ammissibile**
+
+$$
+n_s = a_{s,W,h} \cdot \sigma_{s,adm} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armatura rispetto alla forza di fessurazione**
+
+$$
+n_r = 378.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{MB,\text{Wand hinten}} = \frac{n_s}{n_r} = \frac{848.2\,\mathrm{kN}/\mathrm{m}}{378.3\,\mathrm{kN}/\mathrm{m}} = 2.24 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Armatura minima contro la fessurazione – faccia anteriore della parete
+
+**Spessore attivo ai fini della fessurazione, al massimo 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.3\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.3\,\mathrm{m}
+$$
+
+**Coefficiente per lo spessore della piastra** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.3} = 0.87 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Resistenza alla trazione efficace** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.87 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.52\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Forza di fessurazione della metà tesa, per metro** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.3\,\mathrm{m}}{2} \cdot 2.52\,\mathrm{N}/\mathrm{mm}^{2} = 378.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armatura per metro**
+
+$$
+a_{s,W,v} = \frac{\pi \cdot \varnothing_{W,v}^{2}}{4 \cdot s_{W,v}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Tensione ammissibile nell’acciaio (requisito normale)** *(SIA 262:2025, tabella 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ciò che l’armatura porta con la tensione ammissibile**
+
+$$
+n_s = a_{s,W,v} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armatura rispetto alla forza di fessurazione**
+
+$$
+n_r = 378.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{MB,\text{Wand vorn}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{378.3\,\mathrm{kN}/\mathrm{m}} = 1.36 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Armatura minima contro la fessurazione – soletta di base in alto
+
+**Spessore attivo ai fini della fessurazione, al massimo 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.4\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.4\,\mathrm{m}
+$$
+
+**Coefficiente per lo spessore della piastra** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.4} = 0.833 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Resistenza alla trazione efficace** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.833 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.42\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Forza di fessurazione della metà tesa, per metro** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.4\,\mathrm{m}}{2} \cdot 2.42\,\mathrm{N}/\mathrm{mm}^{2} = 483.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armatura per metro**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Tensione ammissibile nell’acciaio (requisito normale)** *(SIA 262:2025, tabella 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ciò che l’armatura porta con la tensione ammissibile**
+
+$$
+n_s = a_{s,F,o} \cdot \sigma_{s,adm} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armatura rispetto alla forza di fessurazione**
+
+$$
+n_r = 483.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{MB,\text{Fussplatte oben}} = \frac{n_s}{n_r} = \frac{848.2\,\mathrm{kN}/\mathrm{m}}{483.3\,\mathrm{kN}/\mathrm{m}} = 1.75 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Armatura minima contro la fessurazione – soletta di base in basso
+
+**Spessore attivo ai fini della fessurazione, al massimo 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.4\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.4\,\mathrm{m}
+$$
+
+**Coefficiente per lo spessore della piastra** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.4} = 0.833 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Resistenza alla trazione efficace** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.833 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.42\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Forza di fessurazione della metà tesa, per metro** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.4\,\mathrm{m}}{2} \cdot 2.42\,\mathrm{N}/\mathrm{mm}^{2} = 483.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armatura per metro**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Tensione ammissibile nell’acciaio (requisito normale)** *(SIA 262:2025, tabella 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ciò che l’armatura porta con la tensione ammissibile**
+
+$$
+n_s = a_{s,F,u} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armatura rispetto alla forza di fessurazione**
+
+$$
+n_r = 483.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{MB,\text{Fussplatte unten}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{483.3\,\mathrm{kN}/\mathrm{m}} = 1.06 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Armatura minima contro la fessurazione – parete, longitudinale
+
+**Spessore attivo ai fini della fessurazione, al massimo 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.3\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.3\,\mathrm{m}
+$$
+
+**Coefficiente per lo spessore della piastra** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.3} = 0.87 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Resistenza alla trazione efficace** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.87 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.52\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Forza di fessurazione della metà tesa, per metro** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.3\,\mathrm{m}}{2} \cdot 2.52\,\mathrm{N}/\mathrm{mm}^{2} = 378.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armatura per metro**
+
+$$
+a_{s,l} = \frac{\pi \cdot \varnothing_l^{2}}{4 \cdot s_l} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Tensione ammissibile nell’acciaio (requisito normale)** *(SIA 262:2025, tabella 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ciò che l’armatura porta con la tensione ammissibile**
+
+$$
+n_s = a_{s,l} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armatura rispetto alla forza di fessurazione**
+
+$$
+n_r = 378.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{MB,\text{Wand längs}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{378.3\,\mathrm{kN}/\mathrm{m}} = 1.36 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Armatura minima contro la fessurazione – soletta di base, longitudinale
+
+**Spessore attivo ai fini della fessurazione, al massimo 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.4\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.4\,\mathrm{m}
+$$
+
+**Coefficiente per lo spessore della piastra** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.4} = 0.833 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Resistenza alla trazione efficace** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.833 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.42\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Forza di fessurazione della metà tesa, per metro** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.4\,\mathrm{m}}{2} \cdot 2.42\,\mathrm{N}/\mathrm{mm}^{2} = 483.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armatura per metro**
+
+$$
+a_{s,l} = \frac{\pi \cdot \varnothing_l^{2}}{4 \cdot s_l} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Tensione ammissibile nell’acciaio (requisito normale)** *(SIA 262:2025, tabella 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ciò che l’armatura porta con la tensione ammissibile**
+
+$$
+n_s = a_{s,l} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armatura rispetto alla forza di fessurazione**
+
+$$
+n_r = 483.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{MB,\text{Fussplatte längs}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{483.3\,\mathrm{kN}/\mathrm{m}} = 1.06 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: soletta di base in basso (il grado di conformità minimo).
 
 ### Rottura del terreno di fondazione: Muro a L
 
@@ -8204,6 +9473,124 @@ $$
 e_K = \frac{B}{6}
 $$
 
+### Flessione
+
+**Altezza statica**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2}
+$$
+
+**Armatura per metro**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}}
+$$
+
+**Forza di trazione dell’armatura snervata**
+
+$$
+F_s = a_{s,W,h} \cdot f_{yd}
+$$
+
+**Altezza del diagramma rettangolare delle tensioni, per metro** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+a = \frac{F_s}{f_{cd}}
+$$
+
+**Altezza della zona compressa** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+x = \frac{a}{0.85}
+$$
+
+**Braccio di leva interno**
+
+$$
+z = d - \frac{a}{2}
+$$
+
+**Resistenza alla flessione** *(SIA 262:2025, 4.2.1.5, figura 12)*
+
+$$
+M_{Rd} = F_s \cdot z
+$$
+
+### Forza di taglio
+
+**Deformazione specifica dell’armatura** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}}
+$$
+
+**Resistenza al taglio** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d
+$$
+
+### Altezza della zona compressa
+
+**Limite dell’altezza della zona compressa relativa** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}}
+$$
+
+### Rottura fragile
+
+**Coefficiente per lo spessore della piastra** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot d_u/3} \quad \left(d_u\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Resistenza alla trazione efficace** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm}
+$$
+
+**Momento di fessurazione, per metro** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{d_u^{2}}{6}
+$$
+
+### Armatura minima contro la fessurazione
+
+**Spessore attivo ai fini della fessurazione, al massimo 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right]
+$$
+
+**Coefficiente per lo spessore della piastra** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Forza di fessurazione della metà tesa, per metro** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff}
+$$
+
+**Tensione ammissibile nell’acciaio (requisito normale)** *(SIA 262:2025, tabella 17)*
+
+$$
+\sigma_{s,adm} = f_{yk}
+$$
+
+**Ciò che l’armatura porta con la tensione ammissibile**
+
+$$
+n_s = a_{s,W,h} \cdot \sigma_{s,adm}
+$$
+
 ### Terremoto
 
 Parti separate del nucleo sono collegate solo dai solai: ciascuna si inflette attorno al proprio baricentro e i loro momenti d’inerzia si sommano, senza termine di Steiner tra di esse. All’interno di una parte esso rimane – le sue pareti sono collegate rigidamente e si inflettono insieme.
@@ -8539,11 +9926,18 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Ribaltamento del muro | – | $e_{gr} = 1.033\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.388\,\mathrm{m}$ | $2.66$ |
 | Risultante nel nocciolo centrale d’inerzia | – | $e_K = 0.517\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.296\,\mathrm{m}$ | $1.74$ |
+| Flessione | Parete | $M_{Rd} = 171.5\,\mathrm{kNm}/\mathrm{m}$ | $M_{Ed} = 119.5\,\mathrm{kNm}/\mathrm{m}$ | $1.44$ |
+| Forza di taglio | Parete | $v_{Rd} = 194.3\,\mathrm{kN}/\mathrm{m}$ | $V_{Ed} = 84.1\,\mathrm{kN}/\mathrm{m}$ | $2.31$ |
+| Altezza della zona compressa | Parete | $\left(x/d\right)_{max} = 0.350$ | $\left(x/d\right) = 0.173$ | $2.03$ |
+| Rottura fragile | Soletta di base davanti | $M_{Rd} = 148.1\,\mathrm{kNm}/\mathrm{m}$ | $M_{r} = 72.5\,\mathrm{kNm}/\mathrm{m}$ | $2.04$ |
+| Armatura minima contro la fessurazione | Soletta di base in basso | $n_s = 513.1\,\mathrm{kN}/\mathrm{m}$ | $n_r = 483.3\,\mathrm{kN}/\mathrm{m}$ | $1.06$ |
 | Rottura del terreno di fondazione | Peso favorevole, γ\_G,inf | $N_{Rd} = 706.6\,\mathrm{kN}/\mathrm{m}$ | $N_{Ed} = 226.1\,\mathrm{kN}/\mathrm{m}$ | $3.12$ |
 | Scorrimento | Peso favorevole, γ\_G,inf | $T_{Rd} = 110.0\,\mathrm{kN}/\mathrm{m}$ | $T_{Ed} = 78.8\,\mathrm{kN}/\mathrm{m}$ | $1.39$ |
 | Cedimento | flessibile, centro | $s_{zul} = 20.0\,\mathrm{mm}$ | $s = 2.3\,\mathrm{mm}$ | $8.56$ |
 
 > **Nota:** La soletta di base non è rigida rispetto al terreno sciolto, K \< 0.1 (cap. 11.3): la pressione non è lineare, e il cedimento si calcola come flessibile, sotto il centro.
+
+> **Nota:** Non sono calcolati la pressione dovuta alla compattazione dietro la parete (SIA 267:2013, 12.4.3.6) né l’angolo: come le barre della parete sono ancorate nella soletta di base.
 
 > **Nota:** Questa app non controlla se l’intero pendio scivola con il muro: lo calcola l’app «Scarpata».
 
@@ -9050,6 +10444,7 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Pressione da primo carico | $q_E$ | $58.1$ | kN/m² | Valore predefinito |
 | Pressione da ricarico | $q_W$ | $21.6$ | kN/m² | Valore predefinito |
 | Cedimento ammissibile, da stabilire per ogni opera | $s_{zul}$ | $20$ | mm | Valore predefinito |
+| Diametro massimo dell’aggregato | $D_{max}$ | $32$ | mm | Valore predefinito |
 | Altezza del muro dal piano di posa della fondazione alla sommità | $H$ | $4$ | m | Valore predefinito |
 | Forza orizzontale permanente in testa al muro | $H_G$ | $0$ | kN/m | Valore predefinito |
 | Forza orizzontale variabile in testa al muro | $H_Q$ | $0$ | kN/m | Valore predefinito |
@@ -9059,8 +10454,11 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Sforzo normale permanente in testa al muro | $N_G$ | $0$ | kN/m | Valore predefinito |
 | Sforzo normale variabile in testa al muro | $N_Q$ | $0$ | kN/m | Valore predefinito |
 | Inclinazione del terreno dietro il muro | $\beta$ | $0$ | ° | Valore predefinito |
+| Copriferro della parete, davanti e dietro | $c_W$ | $40$ | mm | Valore predefinito |
 | Coesione di Strato 1, caratteristica | $c'_{k,1}$ | $0$ | kPa | calcolato |
 | Coesione di Strato 2, caratteristica | $c'_{k,2}$ | $5$ | kPa | calcolato |
+| Copriferro della soletta di base in alto | $c_o$ | $40$ | mm | Valore predefinito |
+| Copriferro della soletta di base in basso | $c_u$ | $50$ | mm | Valore predefinito |
 | Spessore di Strato 1 | $d_{1}$ | $3.4$ | m | Valore predefinito |
 | Spessore di Strato 2 | $d_{2}$ | $6$ | m | Valore predefinito |
 | Spessore della parete in alto | $d_o$ | $0.3$ | m | Valore predefinito |
@@ -9079,11 +10477,39 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Lunghezza della soletta di base dietro la parete | $l_H$ | $2.1$ | m | Valore predefinito |
 | Lunghezza della soletta di base davanti alla parete | $l_V$ | $0.7$ | m | Valore predefinito |
 | Quota della spinta delle terre a riposo nella spinta delle terre attiva maggiorata | $\mu$ | $0.5$ |  | Valore predefinito |
+| Grado di conformità Flessione – soletta di base dietro | $\alpha_{M,\text{Fussplatte hinten}}$ | $2.23$ |  | calcolato |
+| Grado di conformità Flessione – soletta di base davanti | $\alpha_{M,\text{Fussplatte vorn}}$ | $5.15$ |  | calcolato |
+| Grado di conformità Flessione – parete | $\alpha_{M,\text{Wand}}$ | $1.44$ |  | calcolato |
+| Grado di conformità Altezza della zona compressa – soletta di base dietro | $\alpha_{x/d,\text{Fussplatte hinten}}$ | $2.83$ |  | calcolato |
+| Grado di conformità Altezza della zona compressa – soletta di base davanti | $\alpha_{x/d,\text{Fussplatte vorn}}$ | $4.58$ |  | calcolato |
+| Grado di conformità Altezza della zona compressa – parete | $\alpha_{x/d,\text{Wand}}$ | $2.03$ |  | calcolato |
 | Grado di conformità Risultante nel nocciolo centrale d’inerzia | $\alpha_{eff,KW}$ | $1.74$ |  | calcolato |
 | Grado di conformità Ribaltamento | $\alpha_{eff,KF}$ | $2.66$ |  | calcolato |
+| Grado di conformità Armatura minima contro la fessurazione – soletta di base, longitudinale | $\alpha_{MB,\text{Fussplatte längs}}$ | $1.06$ |  | calcolato |
+| Grado di conformità Armatura minima contro la fessurazione – soletta di base in alto | $\alpha_{MB,\text{Fussplatte oben}}$ | $1.75$ |  | calcolato |
+| Grado di conformità Armatura minima contro la fessurazione – soletta di base in basso | $\alpha_{MB,\text{Fussplatte unten}}$ | $1.06$ |  | calcolato |
+| Grado di conformità Armatura minima contro la fessurazione – faccia posteriore della parete | $\alpha_{MB,\text{Wand hinten}}$ | $2.24$ |  | calcolato |
+| Grado di conformità Armatura minima contro la fessurazione – parete, longitudinale | $\alpha_{MB,\text{Wand längs}}$ | $1.36$ |  | calcolato |
+| Grado di conformità Armatura minima contro la fessurazione – faccia anteriore della parete | $\alpha_{MB,\text{Wand vorn}}$ | $1.36$ |  | calcolato |
+| Grado di conformità Forza di taglio – soletta di base dietro | $\alpha_{V,\text{Fussplatte hinten}}$ | $3.53$ |  | calcolato |
+| Grado di conformità Forza di taglio – soletta di base davanti | $\alpha_{V,\text{Fussplatte vorn}}$ | $5.54$ |  | calcolato |
+| Grado di conformità Forza di taglio – parete | $\alpha_{V,\text{Wand}}$ | $2.31$ |  | calcolato |
+| Grado di conformità Rottura fragile – soletta di base dietro | $\alpha_{SV,\text{Fussplatte hinten}}$ | $3.38$ |  | calcolato |
+| Grado di conformità Rottura fragile – soletta di base davanti | $\alpha_{SV,\text{Fussplatte vorn}}$ | $2.04$ |  | calcolato |
+| Grado di conformità Rottura fragile – parete | $\alpha_{SV,\text{Wand}}$ | $4.14$ |  | calcolato |
 | Angolo di attrito interno di Strato 1, caratteristico | $\varphi'_{k,1}$ | $32$ | ° | calcolato |
 | Angolo di attrito interno di Strato 2, caratteristico | $\varphi'_{k,2}$ | $36$ | ° | calcolato |
+| Diametro delle barre longitudinali | $\varnothing_l$ | $14$ | mm | Valore predefinito |
+| Diametro dell’armatura nella soletta di base in alto | $\varnothing_{F,o}$ | $18$ | mm | Valore predefinito |
+| Diametro dell’armatura nella soletta di base in basso | $\varnothing_{F,u}$ | $14$ | mm | Valore predefinito |
+| Diametro dell’armatura della parete, dietro | $\varnothing_{W,h}$ | $18$ | mm | Valore predefinito |
+| Diametro dell’armatura della parete, davanti | $\varnothing_{W,v}$ | $14$ | mm | Valore predefinito |
 | Quota dei carichi variabili in esercizio | $\psi$ | $1$ |  | Valore predefinito |
 | Sovraccarico permanente sul terreno | $q_G$ | $0$ | kN/m² | Valore predefinito |
 | Sovraccarico variabile sul terreno | $q_Q$ | $10$ | kN/m² | Valore predefinito |
+| Interasse delle barre longitudinali | $s_l$ | $150$ | mm | Valore predefinito |
+| Interasse dell’armatura nella soletta di base in alto | $s_{F,o}$ | $150$ | mm | Valore predefinito |
+| Interasse dell’armatura nella soletta di base in basso | $s_{F,u}$ | $150$ | mm | Valore predefinito |
+| Interasse dell’armatura della parete, dietro | $s_{W,h}$ | $150$ | mm | Valore predefinito |
+| Interasse dell’armatura della parete, davanti | $s_{W,v}$ | $150$ | mm | Valore predefinito |
 | Profondità del piano di posa della fondazione sotto il terreno davanti | $t$ | $1$ | m | Valore predefinito |

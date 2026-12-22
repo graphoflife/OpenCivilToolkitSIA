@@ -3,9 +3,11 @@ opencivil/fundament/gemeinsam.py -- was die Nachweise eines Fundaments teilen.
 
 VERANTWORTUNG:
 Die Teile eines Nachweises (je Kombination, je Richtung, je Lage), seine
-Grundlage :class:`Fundamentnachweis` und die Stücke der Herleitung, die
-mehrere Nachweise schreiben: Bewehrung, statische Höhe, Breite,
-Biegewiderstand, die Stelle eines Schnitts und die Bodenplatte.
+Grundlage :class:`Fundamentnachweis` -- auf :class:`Betonnachweis`, den auch
+die Stützmauer nimmt (:mod:`opencivil.stuetzmauer.beton`) -- und die Stücke
+der Herleitung, die mehrere Nachweise schreiben: Bewehrung, statische Höhe,
+Breite, Biegewiderstand, Dehnung der Bewehrung, die Stelle eines Schnitts und
+die Bodenplatte.
 
 EINHEITEN:
 SI-Basis; der Streifen je Meter.
@@ -18,7 +20,7 @@ from dataclasses import dataclass
 from typing import Any, List, Optional, Sequence
 
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingaben
-from opencivil.core.einheiten import M2, MM2, MM2_PRO_M, Groesse
+from opencivil.core.einheiten import KNM_PRO_M, M2, MM2, MM2_PRO_M, Groesse
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Fallbefund, Teilnachweis,
     grade_je_fall,
@@ -30,7 +32,9 @@ from opencivil.fundament import schnitte
 from opencivil.fundament.bauteil import Betonfundament, Fundamentbefund, Kombinationsart, Lastfall
 from opencivil.fundament.geometrie import Querschnittsform, quer, richtungen
 from opencivil.fundament.herleitung import kraft, meter, moment
-from opencivil.nachweis.querkraft_ohne_buegel import beiwert_k_g
+from opencivil.nachweis.querkraft_ohne_buegel import (
+    PLASTISCH, REFERENZ_DEHNUNG, REFERENZ_PLASTISCH, Widerstandspunkt, beiwert_k_g,
+)
 from opencivil.querschnitt.platte import Richtung
 from opencivil.querschnitt.werkstoffgesetz import BLOCKANTEIL
 
@@ -86,38 +90,38 @@ def je_lage(f: Betonfundament) -> List[Teil]:
     return teile
 
 
-class Fundamentnachweis(Teilnachweis):
+class Betonnachweis(Teilnachweis):
     """
-    Was die Nachweise des Fundaments gemeinsam haben: Teile, Erfüllungsgrade,
-    Eingänge -- alle Vorgaben, die Kennwerte und der Befund der Prozedur --,
-    Titel und Abschnitt.
+    Ein Nachweis an einem Bauteil, das seine Rechnung in einer Prozedur führt
+    (``bauteil.rechnung``): Teile, Erfüllungsgrade, Eingänge -- alle Vorgaben,
+    die Kennwerte und der Befund der Prozedur --, Titel und Abschnitt.
     """
 
     FELD: str = ""
     MIT_K_G = False
     """Ob vor den Teilen k_g steht, der Beiwert des Grösstkorns: für Querkraft und Durchstanzen."""
 
-    def __init__(self, fundament: Betonfundament, teile: Sequence[Teil]) -> None:
-        self.fundament = fundament
+    def __init__(self, bauteil: Any, teile: Sequence[Any]) -> None:
+        self.bauteil = bauteil
         self.teile = list(teile)
-        basis = f"{fundament.id}.nachweis.{self.FELD}"
+        basis = f"{bauteil.id}.nachweis.{self.FELD}"
         self.d_ausnutzung = grade_je_fall(basis, self.teile, self.ART,
                                           T("Erfüllungsgrad {thema}", thema=self.THEMA))
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
-                         bezuege=fundament.bezuege(),
-                         befunde=[Befundbezug("fundament", fundament.rechnung.id)],
-                         titel=verbunden((self.THEMA, fundament.name), " – "),
-                         abschnitt=fundament.abschnitt)
+                         bezuege=bauteil.bezuege(),
+                         befunde=[Befundbezug("bauteil", bauteil.rechnung.id)],
+                         titel=verbunden((self.THEMA, bauteil.name), " – "),
+                         abschnitt=bauteil.abschnitt)
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        b: Fundamentbefund = e.befund("fundament")
+        b = e.befund("bauteil")
         p.titel(self.THEMA)
         if not b.bereit:
             return self.je_teil(p, self.teile, lambda teil: Fallausgang(
                 ausgang=NICHT_FUEHRBAR, begruendung=FORM_FEHLT))
         vorweg = self.vorweg(e, p, b)
 
-        def ein_teil(teil: Teil) -> Optional[Fallausgang]:
+        def ein_teil(teil: Any) -> Optional[Fallausgang]:
             p.titel(verbunden((self.THEMA, teil.name), " – "), ebene=3)
             w = Zwischenwerte(f"{self.id}.{teil.kennung}")
             erg = self.ein_teil(e, p, w, b, teil, vorweg)
@@ -127,9 +131,26 @@ class Fundamentnachweis(Teilnachweis):
 
         return self.je_teil(p, self.teile, ein_teil, befund=Fallbefund())
 
-    def vorweg(self, e: Eingaben, p: Protokoll, b: Fundamentbefund) -> Any:
+    def vorweg(self, e: Eingaben, p: Protokoll, b: Any) -> Any:
         """Was vor den Teilen für alle gilt -- etwa k_g."""
         return beiwert_k_g(p, self.id, e["D_max"], e["f_ck"]) if self.MIT_K_G else None
+
+    def frage_des_teils(self, teil: Any) -> str:
+        """Eine Frage: die Zusammenfassung zeigt nur den Teil, der entscheidet. Gerechnet wird jeder."""
+        return ""
+
+    def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, teil: Any,
+                 vorweg: Any) -> Optional[Fallausgang]:
+        """
+        Ein Teil, mit seiner Herleitung. ``None``: in diesem Befund stellt sich
+        seine Frage nicht -- die obere Bewehrung, wo die Fuge nicht klafft --,
+        und die Zusammenfassung zeigt keine Zeile; die Herleitung sagt warum.
+        """
+        raise NotImplementedError
+
+
+class Fundamentnachweis(Betonnachweis):
+    """Ein Nachweis eines Fundaments, je :class:`Teil`."""
 
     def frage_des_teils(self, teil: Teil) -> str:
         """
@@ -138,15 +159,6 @@ class Fundamentnachweis(Teilnachweis):
         ohne Kombination nur eine Zeile. Gerechnet wird jede.
         """
         return teil.fall or ""
-
-    def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Fundamentbefund,
-                 teil: Teil, vorweg: Any) -> Optional[Fallausgang]:
-        """
-        Ein Teil, mit seiner Herleitung. ``None``: in diesem Befund stellt sich
-        seine Frage nicht -- die obere Bewehrung, wo die Fuge nicht klafft --,
-        und die Zusammenfassung zeigt keine Zeile; die Herleitung sagt warum.
-        """
-        raise NotImplementedError
 
 
 def fall_des_teils(b: Fundamentbefund, teil: Teil) -> Lastfall:
@@ -233,17 +245,18 @@ def sohlbreite(e: Eingaben, b: Fundamentbefund, r: Richtung) -> Optional[Wert]:
     return e["B_y"] if r is Richtung.X else e["B_x"]
 
 
-def biegewiderstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fundamentbefund,
+def biegewiderstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben,
                                form: Querschnittsform, wid: Optional[schnitte.Biegewiderstand],
                                a_s: Wert, d: Wert, breite: Optional[Wert], *,
                                oben: bool = False) -> Optional[Wert]:
     """
     Der Biegewiderstand ``wid`` im Spannungsblock (Figur 12) des
     Querschnitts ``form`` mit seinen Zeilen: F_s, die Tiefe des Blocks, x, z
-    und M_Rd. ``None``, wo der Block den Querschnitt sprengt.
+    und M_Rd. ``breite`` ist die der Sohle -- ``None`` beim Streifen und an
+    der Mauer, je Meter. ``None``, wo der Block den Querschnitt sprengt.
     """
-    streifen = b.geometrie.streifen
-    if breite is None:
+    streifen = breite is None
+    if streifen:
         A_s = a_s
     else:
         A_s = w.wert("A_s", "A_s", Groesse.aus_si(a_s.groesse.si * breite.groesse.si, MM2), 0)
@@ -289,6 +302,34 @@ def biegewiderstand_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, b: Fu
     p.formel(M_Rd, r"@F_s \cdot @z", {"F_s": F_s, "z": z}, titel=T("Biegewiderstand"),
              referenz=REFERENZ_BIEGUNG, name="Biegewiderstand")
     return M_Rd
+
+
+def dehnung_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, punkt: Widerstandspunkt, *,
+                      M: float, m_Rd: float, streifen: bool) -> Wert:
+    """
+    ε_v der Querkraft ohne Bügel aus dem Moment ``M`` am Schnitt (39),
+    plastisch (41) -- ``M`` und ``m_Rd`` je Meter.
+    """
+    eps = w.dehnung("eps_v", r"\varepsilon_v", punkt.eps_v)
+    if punkt.plastisch:
+        p.formel(eps, rf"{PLASTISCH} \cdot \frac{{@f_yd}}{{@E_s}}",
+                 {"f_yd": e["f_yd"], "E_s": e["E_s"]},
+                 titel=T("Dehnung der Bewehrung: das Moment übersteigt den Biegewiderstand"),
+                 referenz=REFERENZ_PLASTISCH, name="Dehnung der Bewehrung, plastisch")
+        return eps
+    m = w.wert("m_Ed", "m_{Ed}", Groesse.aus_si(M, KNM_PRO_M), 1)
+    widerstand = w.wert("m_Rd", "m_{Rd}", Groesse.aus_si(m_Rd, KNM_PRO_M), 1)
+    if streifen:
+        p.wert(m, titel=T("Moment am Schnitt"))
+    else:
+        p.wert(m, titel=T("Moment am Schnitt, je Meter Breite"))
+    p.wert(widerstand, titel=T("Biegewiderstand am Schnitt, je Meter Breite"),
+           referenz=REFERENZ_BIEGUNG)
+    p.formel(eps, r"\frac{@f_yd}{@E_s} \cdot \frac{@m}{@m_Rd}",
+             {"f_yd": e["f_yd"], "E_s": e["E_s"], "m": m, "m_Rd": widerstand},
+             titel=T("Dehnung der Bewehrung"), referenz=REFERENZ_DEHNUNG,
+             name="Dehnung der Bewehrung")
+    return eps
 
 
 def stelle_schreiben(p: Protokoll, w: Zwischenwerte, r: Richtung, s: float, seite: int,

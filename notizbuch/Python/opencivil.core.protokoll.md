@@ -1,5 +1,5 @@
 ---
-erzeugt: 96030d9c10b1
+erzeugt: c01f4ce909ec
 art: modul
 tags: [modul]
 ---
@@ -665,10 +665,11 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.fundament.ausbildung]]
 - [[opencivil.fundament.baugrund]]
 - [[opencivil.fundament.bauteil]]
+- [[opencivil.fundament.biegung]]
 - [[opencivil.fundament.durchstanzen]]
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.herleitung]]
-- [[opencivil.fundament.querkraft]]
+- [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.uebersicht]]
 - [[opencivil.geotechnik.ausmitte]]
 - [[opencivil.geotechnik.boden]]
@@ -766,6 +767,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.stabwerk.stellen]]
 - [[opencivil.stuetzmauer.baugrund]]
 - [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.web.loesungsdaten]]

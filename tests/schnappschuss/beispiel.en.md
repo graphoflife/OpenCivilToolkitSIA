@@ -1,6 +1,6 @@
 # Beispiel
 
-343 calculations carried out, 472 values determined.
+362 calculations carried out, 504 values determined.
 
 ## Derivation
 
@@ -4986,6 +4986,84 @@ $$
 \mu = 0.5
 $$
 
+**Concrete cover of the stem, front and rear**
+
+$$
+c_W = 40\,\mathrm{mm}
+$$
+
+**Concrete cover at the top of the base slab**
+
+$$
+c_o = 40\,\mathrm{mm}
+$$
+
+**Concrete cover at the bottom of the base slab**
+
+$$
+c_u = 50\,\mathrm{mm}
+$$
+
+**Diameter of the reinforcement at the rear face of the stem**
+
+$$
+\varnothing_{W,h} = 18\,\mathrm{mm}
+$$
+
+**Bar spacing of the reinforcement at the rear face of the stem**
+
+$$
+s_{W,h} = 150\,\mathrm{mm}
+$$
+
+**Diameter of the reinforcement at the front face of the stem**
+
+$$
+\varnothing_{W,v} = 14\,\mathrm{mm}
+$$
+
+**Bar spacing of the reinforcement at the front face of the stem**
+
+$$
+s_{W,v} = 150\,\mathrm{mm}
+$$
+
+**Diameter of the reinforcement at the top of the base slab**
+
+$$
+\varnothing_{F,o} = 18\,\mathrm{mm}
+$$
+
+**Bar spacing of the reinforcement at the top of the base slab**
+
+$$
+s_{F,o} = 150\,\mathrm{mm}
+$$
+
+**Diameter of the reinforcement at the bottom of the base slab**
+
+$$
+\varnothing_{F,u} = 14\,\mathrm{mm}
+$$
+
+**Bar spacing of the reinforcement at the bottom of the base slab**
+
+$$
+s_{F,u} = 150\,\mathrm{mm}
+$$
+
+**Diameter of the longitudinal bars**
+
+$$
+\varnothing_l = 14\,\mathrm{mm}
+$$
+
+**Bar spacing of the longitudinal bars**
+
+$$
+s_l = 150\,\mathrm{mm}
+$$
+
 **Load factor of the weight, unfavourable** *(SIA 260:2013, table 1)*
 
 $$
@@ -5020,6 +5098,12 @@ $$
 
 $$
 \psi = 1
+$$
+
+**Maximum aggregate size**
+
+$$
+D_{max} = 32\,\mathrm{mm}
 $$
 
 **Thickness of Layer 1**
@@ -5231,9 +5315,9 @@ $$
 | Water | $0.0$ | $0.0$ | – | – |
 | Total | $58.4$ | $0.0$ | $2.43$ | – |
 
-### Earth pressure in service
+### Earth pressure for concrete and service
 
-In service, the retaining wall moves less, and the backfill is compacted: as a rule, at least the increased active earth pressure applies there (SIA 267:2013, 12.4.3.2, 12.4.3.3).
+In service, the retaining wall moves less, and the backfill is compacted: as a rule, at least the increased active earth pressure applies there (SIA 267:2013, 12.4.3.2, 12.4.3.3). The stem and the base slab are computed with it too.
 
 #### Wall and soil
 
@@ -5570,6 +5654,30 @@ $$
 \sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{247.1\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} - \frac{6 \cdot \left|56.5\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 44.5\,\mathrm{kN}/\mathrm{m}^{2}
 $$
 
+### Forces in the stem and the base slab
+
+> **Assumption:** The stem rises freely from the base slab. On its rear face acts the earth pressure for concrete and service, from the top of the retaining wall downwards and parallel to the terrain, together with the water behind and what acts at the top. Soil and water in front of the stem and its axial force help and do not count – by default, not looked up.
+
+> **Assumption:** The base slab extends freely in front of and behind the stem. Its weight, the soil, the surcharge and, at the rear end, the vertical part of the earth pressure press from above; the contact pressure and the uplift act from below. The calculation uses γ\_G,sup = 1.35 and γ\_G,inf = 1.00, each with and without every variable vertical load with γ\_Q = 1.50. Horizontal forces in the base do not count – by default, not looked up.
+
+**Earth pressure on the rear face of the stem, characteristic, z from the top**
+
+| $z\ [\mathrm{m}]$ | Layer | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Gravel, sandy | $0.00$ | $0.00$ | $3.89$ | $0.00$ | $0.00$ |
+| $3.40$ | Gravel, sandy | $71.40$ | $0.00$ | $31.64$ | $0.00$ | $0.00$ |
+| $3.40$ | Moraine | $71.40$ | $0.00$ | $24.80$ | $0.00$ | $0.00$ |
+| $3.60$ | Moraine | $75.80$ | $0.00$ | $26.27$ | $0.00$ | $0.00$ |
+
+**The cases of the base slab: forces at the foundation base and their contact pressure**
+
+| Case | $N\ [\mathrm{kN/m}]$ | $M\ [\mathrm{kNm/m}]$ | $\sigma_{vorn}\ [\mathrm{kN/m^2}]$ | $\sigma_{hinten}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Weight unfavourable, γ\_G,sup, without variable vertical load | $305.3$ | $90.4$ | $154.9$ | $42.0$ |
+| Weight unfavourable, γ\_G,sup, with: Variable surcharge on the base slab | $336.8$ | $74.6$ | $155.2$ | $62.0$ |
+| Weight favourable, γ\_G,inf, without variable vertical load | $226.1$ | $107.9$ | $140.3$ | $5.6$ |
+| Weight favourable, γ\_G,inf, with: Variable surcharge on the base slab | $257.6$ | $92.1$ | $140.6$ | $25.6$ |
+
 #### Stiffness relative to the soil
 
 **Relative stiffness** *(ch. 11.3)*
@@ -5581,6 +5689,8 @@ $$
 #### Not calculated
 
 > **Note:** The base slab is not rigid relative to the soil, K \< 0.1 (ch. 11.3): the contact pressure is not linear, and the settlement is computed as flexible, below the middle.
+
+> **Note:** Not computed are the pressure caused by compacting behind the stem (SIA 267:2013, 12.4.3.6), and the corner: how the bars of the stem are anchored in the base slab.
 
 > **Note:** Whether the whole hillside slides together with the retaining wall is not checked by this app: the app “Slope” computes that.
 
@@ -5675,6 +5785,1165 @@ $$
 $$
 \alpha_{eff,KW} = \frac{e_K}{\left|e\right|} = \frac{0.517\,\mathrm{m}}{0.296\,\mathrm{m}} = 1.74 \quad \Rightarrow \quad \text{satisfied}
 $$
+
+### Bending
+
+#### Bending – wall
+
+Checked at the face and at 8 places up to the free end; the governing one is shown here.
+
+**Section through the stem, above the top of the base slab**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**What acts beyond the section; positive where it causes tension at “rear face of the stem”**
+
+| Action | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Earth pressure from soil and permanent surcharge | $51.6$ | $63.3$ | $1.35$ |
+| Earth pressure from variable surcharge | $13.9$ | $25.2$ | $1.35$ |
+
+**Moment at the section, with the factors**
+
+$$
+M_{Ed} = 119.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Effective depth**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.3\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 251\,\mathrm{mm}
+$$
+
+**Reinforcement per metre**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Tensile force of the yielding reinforcement**
+
+$$
+F_s = a_{s,W,h} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Depth of the rectangular stress block, per metre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Depth of the compression zone** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Internal lever arm**
+
+$$
+z = d - \frac{a}{2} = 251\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 232.6\,\mathrm{mm}
+$$
+
+**Bending resistance** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 232.6\,\mathrm{mm} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Moment against bending resistance**
+
+$$
+M_{Ed} = 119.5\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{M,\text{Wand}} = \frac{M_{Rd}}{M_{Ed}} = \frac{171.5\,\mathrm{kNm}/\mathrm{m}}{119.5\,\mathrm{kNm}/\mathrm{m}} = 1.44 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Bending – base slab in front
+
+Checked at the face and at 8 places up to the free end; the governing one is shown here.
+
+Governing: Weight unfavourable, γ\_G,sup, with: Variable surcharge on the base slab. The contact pressure for it is given under “Forces in the stem and the base slab”.
+
+**Section through the base slab, in front of the front face of the stem**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**What acts beyond the section; positive where it causes tension at “base slab, bottom”**
+
+| Action | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Weight of the base slab | $-7.0$ | $-2.4$ | $1.35$ |
+| Soil on the base slab in front | $-9.0$ | $-3.1$ | $1.35$ |
+| Contact pressure below the foundation base, with the factors | $101.3$ | $36.3$ | $1.00$ |
+
+**Moment at the section, with the factors**
+
+$$
+M_{Ed} = 28.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Effective depth**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.4\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 343\,\mathrm{mm}
+$$
+
+**Reinforcement per metre**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Tensile force of the yielding reinforcement**
+
+$$
+F_s = a_{s,F,u} \cdot f_{yd} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 446.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Depth of the rectangular stress block, per metre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{446.2\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 22.3\,\mathrm{mm}
+$$
+
+**Depth of the compression zone** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{22.3\,\mathrm{mm}}{0.85} = 26.2\,\mathrm{mm}
+$$
+
+**Internal lever arm**
+
+$$
+z = d - \frac{a}{2} = 343\,\mathrm{mm} - \frac{22.3\,\mathrm{mm}}{2} = 331.8\,\mathrm{mm}
+$$
+
+**Bending resistance** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 446.2\,\mathrm{kN}/\mathrm{m} \cdot 331.8\,\mathrm{mm} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Moment against bending resistance**
+
+$$
+M_{Ed} = 28.8\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{M,\text{Fussplatte vorn}} = \frac{M_{Rd}}{M_{Ed}} = \frac{148.1\,\mathrm{kNm}/\mathrm{m}}{28.8\,\mathrm{kNm}/\mathrm{m}} = 5.15 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Bending – base slab behind
+
+Checked at the face and at 8 places up to the free end; the governing one is shown here.
+
+Governing: Weight favourable, γ\_G,inf, without variable vertical load. The contact pressure for it is given under “Forces in the stem and the base slab”.
+
+**Section through the base slab, behind the rear face of the stem**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**What acts beyond the section; positive where it causes tension at “base slab, top”**
+
+| Action | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Weight of the base slab | $21.0$ | $22.1$ | $1.00$ |
+| Soil on the base slab behind | $159.2$ | $167.1$ | $1.00$ |
+| Contact pressure below the foundation base, with the factors | $-107.6$ | $-79.4$ | $1.00$ |
+
+**Moment at the section, with the factors**
+
+$$
+M_{Ed} = 109.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Effective depth**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.4\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 351\,\mathrm{mm}
+$$
+
+**Reinforcement per metre**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Tensile force of the yielding reinforcement**
+
+$$
+F_s = a_{s,F,o} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Depth of the rectangular stress block, per metre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Depth of the compression zone** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Internal lever arm**
+
+$$
+z = d - \frac{a}{2} = 351\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 332.6\,\mathrm{mm}
+$$
+
+**Bending resistance** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 332.6\,\mathrm{mm} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Moment against bending resistance**
+
+$$
+M_{Ed} = 109.8\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{M,\text{Fussplatte hinten}} = \frac{M_{Rd}}{M_{Ed}} = \frac{245.3\,\mathrm{kNm}/\mathrm{m}}{109.8\,\mathrm{kNm}/\mathrm{m}} = 2.23 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: wall (smallest degree of compliance).
+
+### Shear force
+
+**Aggregate factor** *(SIA 262:2025, 4.3.3.2.1, (37))*
+
+$$
+\begin{aligned}
+  k_g &= \max\left[1.20;\ \frac{48}{16 + D_{max} \cdot \min\left[1.0;\ \left(\frac{60}{f_{ck}}\right)^{2}\right]}\right] \\
+  &= \max\left[1.20;\ \frac{48}{16 + 32 \cdot \min\left[1.0;\ \left(\frac{60}{30}\right)^{2}\right]}\right] \\
+  &= 1.2 \quad \left(D_{max}\ \text{in}\ \mathrm{mm},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+\end{aligned}
+$$
+
+#### Shear force – wall
+
+Checked at d\_v/2 from the face and at 8 places further out; the governing one is shown here.
+
+**Section through the stem, above the top of the base slab** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0.126\,\mathrm{m}
+$$
+
+**What acts beyond the section; positive where it causes tension at “rear face of the stem”**
+
+| Action | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Earth pressure from soil and permanent surcharge | $48.8$ | $57.0$ | $1.35$ |
+| Earth pressure from variable surcharge | $13.5$ | $23.5$ | $1.35$ |
+
+**Shear force at the section, with the factors**
+
+$$
+V_{Ed} = 84.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Effective depth**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.3\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 251\,\mathrm{mm}
+$$
+
+**Moment at the section**
+
+$$
+m_{Ed} = 108.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Bending resistance at the section, per metre of width** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+m_{Rd} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Strain of the reinforcement** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{108.7\,\mathrm{kNm}/\mathrm{m}}{171.5\,\mathrm{kNm}/\mathrm{m}} = 1.38\,\text{‰}
+$$
+
+**Factor for the shear resistance** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 1.38\,\text{‰} \cdot 251 \cdot 1.2} = 0.7068 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Shear resistance** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.7068 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 251\,\mathrm{mm} = 194.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Shear force against resistance**
+
+$$
+V_{Ed} = 84.1\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 194.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{V,\text{Wand}} = \frac{v_{Rd}}{V_{Ed}} = \frac{194.3\,\mathrm{kN}/\mathrm{m}}{84.1\,\mathrm{kN}/\mathrm{m}} = 2.31 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Shear force – base slab in front
+
+Checked at d\_v/2 from the face and at 8 places further out; the governing one is shown here.
+
+Governing: Weight unfavourable, γ\_G,sup, with: Variable surcharge on the base slab. The contact pressure for it is given under “Forces in the stem and the base slab”.
+
+**Section through the base slab, in front of the front face of the stem** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0.172\,\mathrm{m}
+$$
+
+**What acts beyond the section; positive where it causes tension at “base slab, bottom”**
+
+| Action | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Weight of the base slab | $-5.3$ | $-1.4$ | $1.35$ |
+| Soil on the base slab in front | $-6.8$ | $-1.8$ | $1.35$ |
+| Contact pressure below the foundation base, with the factors | $77.8$ | $20.9$ | $1.00$ |
+
+**Shear force at the section, with the factors**
+
+$$
+V_{Ed} = 61.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Effective depth**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.4\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 343\,\mathrm{mm}
+$$
+
+**Moment at the section**
+
+$$
+m_{Ed} = 16.6\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Bending resistance at the section, per metre of width** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+m_{Rd} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Strain of the reinforcement** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{16.6\,\mathrm{kNm}/\mathrm{m}}{148.1\,\mathrm{kNm}/\mathrm{m}} = 0.24\,\text{‰}
+$$
+
+**Factor for the shear resistance** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 0.24\,\text{‰} \cdot 343 \cdot 1.2} = 0.9086 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Shear resistance** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.9086 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 343\,\mathrm{mm} = 341.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Shear force against resistance**
+
+$$
+V_{Ed} = 61.6\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 341.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{V,\text{Fussplatte vorn}} = \frac{v_{Rd}}{V_{Ed}} = \frac{341.4\,\mathrm{kN}/\mathrm{m}}{61.6\,\mathrm{kN}/\mathrm{m}} = 5.54 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Shear force – base slab behind
+
+> **Assumption:** The rear base slab hangs from the stem instead of resting on it: it is therefore checked right at the face and not only d\_v/2 from it (by default, not looked up), and at 8 places further out; the governing one is shown here.
+
+Governing: Weight unfavourable, γ\_G,sup, with: Variable surcharge on the base slab. The contact pressure for it is given under “Forces in the stem and the base slab”.
+
+**Section through the base slab, behind the rear face of the stem** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**What acts beyond the section; positive where it causes tension at “base slab, top”**
+
+| Action | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Weight of the base slab | $21.0$ | $22.1$ | $1.35$ |
+| Soil on the base slab behind | $159.2$ | $167.1$ | $1.35$ |
+| Variable surcharge on the base slab | $21.0$ | $22.1$ | $1.50$ |
+| Contact pressure below the foundation base, with the factors | $-196.6$ | $-183.2$ | $1.00$ |
+
+**Shear force at the section, with the factors**
+
+$$
+V_{Ed} = 78.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Effective depth**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.4\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 351\,\mathrm{mm}
+$$
+
+**Moment at the section**
+
+$$
+m_{Ed} = 105.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Bending resistance at the section, per metre of width** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+m_{Rd} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Strain of the reinforcement** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{105.3\,\mathrm{kNm}/\mathrm{m}}{245.3\,\mathrm{kNm}/\mathrm{m}} = 0.93\,\text{‰}
+$$
+
+**Factor for the shear resistance** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 0.93\,\text{‰} \cdot 351 \cdot 1.2} = 0.7179 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Shear resistance** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.7179 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 351\,\mathrm{mm} = 276\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Shear force against resistance**
+
+$$
+V_{Ed} = 78.2\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 276\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{V,\text{Fussplatte hinten}} = \frac{v_{Rd}}{V_{Ed}} = \frac{276\,\mathrm{kN}/\mathrm{m}}{78.2\,\mathrm{kN}/\mathrm{m}} = 3.53 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: wall (smallest degree of compliance).
+
+### Depth of the compression zone
+
+#### Depth of the compression zone – wall
+
+**Effective depth**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.3\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 251\,\mathrm{mm}
+$$
+
+**Depth of the compression zone at the face, from the rectangular stress block in bending** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = 43.4\,\mathrm{mm}
+$$
+
+**Relative depth of the compression zone**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{43.4\,\mathrm{mm}}{251\,\mathrm{mm}} = 0.173
+$$
+
+**Limit of the relative depth of the compression zone** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Depth of the compression zone against its limit**
+
+$$
+\left(x/d\right) = 0.173 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{x/d,\text{Wand}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.173} = 2.03 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Depth of the compression zone – base slab in front
+
+**Effective depth**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.4\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 343\,\mathrm{mm}
+$$
+
+**Depth of the compression zone at the face, from the rectangular stress block in bending** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = 26.2\,\mathrm{mm}
+$$
+
+**Relative depth of the compression zone**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{26.2\,\mathrm{mm}}{343\,\mathrm{mm}} = 0.077
+$$
+
+**Limit of the relative depth of the compression zone** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Depth of the compression zone against its limit**
+
+$$
+\left(x/d\right) = 0.077 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{x/d,\text{Fussplatte vorn}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.077} = 4.58 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Depth of the compression zone – base slab behind
+
+**Effective depth**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.4\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 351\,\mathrm{mm}
+$$
+
+**Depth of the compression zone at the face, from the rectangular stress block in bending** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = 43.4\,\mathrm{mm}
+$$
+
+**Relative depth of the compression zone**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{43.4\,\mathrm{mm}}{351\,\mathrm{mm}} = 0.124
+$$
+
+**Limit of the relative depth of the compression zone** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Depth of the compression zone against its limit**
+
+$$
+\left(x/d\right) = 0.124 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{x/d,\text{Fussplatte hinten}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.124} = 2.83 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: wall (smallest degree of compliance).
+
+### Brittle failure
+
+#### Brittle failure – wall
+
+**Coefficient for the slab thickness** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot d_u/3} = \frac{1}{1 + 0.5 \cdot 0.3/3} = 0.952 \quad \left(d_u\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Effective tensile strength** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.952 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.76\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Cracking moment, per metre** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{d_u^{2}}{6} = 2.76\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.3\,\mathrm{m}\right)^{2}}{6} = 41.4\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Effective depth**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.3\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 251\,\mathrm{mm}
+$$
+
+**Reinforcement per metre**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Tensile force of the yielding reinforcement**
+
+$$
+F_s = a_{s,W,h} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Depth of the rectangular stress block, per metre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Depth of the compression zone** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Internal lever arm**
+
+$$
+z = d - \frac{a}{2} = 251\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 232.6\,\mathrm{mm}
+$$
+
+**Bending resistance** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 232.6\,\mathrm{mm} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Bending resistance at least the cracking moment**
+
+$$
+M_{r} = 41.4\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{SV,\text{Wand}} = \frac{M_{Rd}}{M_{r}} = \frac{171.5\,\mathrm{kNm}/\mathrm{m}}{41.4\,\mathrm{kNm}/\mathrm{m}} = 4.14 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Brittle failure – base slab in front
+
+**Coefficient for the slab thickness** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_F/3} = \frac{1}{1 + 0.5 \cdot 0.4/3} = 0.938 \quad \left(h_F\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Effective tensile strength** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.938 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.72\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Cracking moment, per metre** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{h_F^{2}}{6} = 2.72\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.4\,\mathrm{m}\right)^{2}}{6} = 72.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Effective depth**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.4\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 343\,\mathrm{mm}
+$$
+
+**Reinforcement per metre**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Tensile force of the yielding reinforcement**
+
+$$
+F_s = a_{s,F,u} \cdot f_{yd} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 446.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Depth of the rectangular stress block, per metre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{446.2\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 22.3\,\mathrm{mm}
+$$
+
+**Depth of the compression zone** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{22.3\,\mathrm{mm}}{0.85} = 26.2\,\mathrm{mm}
+$$
+
+**Internal lever arm**
+
+$$
+z = d - \frac{a}{2} = 343\,\mathrm{mm} - \frac{22.3\,\mathrm{mm}}{2} = 331.8\,\mathrm{mm}
+$$
+
+**Bending resistance** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 446.2\,\mathrm{kN}/\mathrm{m} \cdot 331.8\,\mathrm{mm} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Bending resistance at least the cracking moment**
+
+$$
+M_{r} = 72.5\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{SV,\text{Fussplatte vorn}} = \frac{M_{Rd}}{M_{r}} = \frac{148.1\,\mathrm{kNm}/\mathrm{m}}{72.5\,\mathrm{kNm}/\mathrm{m}} = 2.04 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Brittle failure – base slab behind
+
+**Coefficient for the slab thickness** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_F/3} = \frac{1}{1 + 0.5 \cdot 0.4/3} = 0.938 \quad \left(h_F\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Effective tensile strength** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.938 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.72\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Cracking moment, per metre** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{h_F^{2}}{6} = 2.72\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.4\,\mathrm{m}\right)^{2}}{6} = 72.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Effective depth**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.4\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 351\,\mathrm{mm}
+$$
+
+**Reinforcement per metre**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Tensile force of the yielding reinforcement**
+
+$$
+F_s = a_{s,F,o} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Depth of the rectangular stress block, per metre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Depth of the compression zone** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Internal lever arm**
+
+$$
+z = d - \frac{a}{2} = 351\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 332.6\,\mathrm{mm}
+$$
+
+**Bending resistance** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 332.6\,\mathrm{mm} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Bending resistance at least the cracking moment**
+
+$$
+M_{r} = 72.5\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{SV,\text{Fussplatte hinten}} = \frac{M_{Rd}}{M_{r}} = \frac{245.3\,\mathrm{kNm}/\mathrm{m}}{72.5\,\mathrm{kNm}/\mathrm{m}} = 3.38 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: base slab in front (smallest degree of compliance).
+
+### Minimum reinforcement against cracking
+
+#### Minimum reinforcement against cracking – rear face of the stem
+
+**Thickness active in cracking, at most 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.3\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.3\,\mathrm{m}
+$$
+
+**Coefficient for the slab thickness** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.3} = 0.87 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Effective tensile strength** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.87 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.52\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Cracking force of the half in tension, per metre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.3\,\mathrm{m}}{2} \cdot 2.52\,\mathrm{N}/\mathrm{mm}^{2} = 378.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Reinforcement per metre**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Permissible steel stress (normal requirement)** *(SIA 262:2025, table 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the reinforcement carries at the admissible stress**
+
+$$
+n_s = a_{s,W,h} \cdot \sigma_{s,adm} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Reinforcement against cracking force**
+
+$$
+n_r = 378.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{MB,\text{Wand hinten}} = \frac{n_s}{n_r} = \frac{848.2\,\mathrm{kN}/\mathrm{m}}{378.3\,\mathrm{kN}/\mathrm{m}} = 2.24 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Minimum reinforcement against cracking – front face of the stem
+
+**Thickness active in cracking, at most 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.3\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.3\,\mathrm{m}
+$$
+
+**Coefficient for the slab thickness** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.3} = 0.87 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Effective tensile strength** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.87 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.52\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Cracking force of the half in tension, per metre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.3\,\mathrm{m}}{2} \cdot 2.52\,\mathrm{N}/\mathrm{mm}^{2} = 378.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Reinforcement per metre**
+
+$$
+a_{s,W,v} = \frac{\pi \cdot \varnothing_{W,v}^{2}}{4 \cdot s_{W,v}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Permissible steel stress (normal requirement)** *(SIA 262:2025, table 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the reinforcement carries at the admissible stress**
+
+$$
+n_s = a_{s,W,v} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Reinforcement against cracking force**
+
+$$
+n_r = 378.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{MB,\text{Wand vorn}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{378.3\,\mathrm{kN}/\mathrm{m}} = 1.36 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Minimum reinforcement against cracking – base slab, top
+
+**Thickness active in cracking, at most 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.4\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.4\,\mathrm{m}
+$$
+
+**Coefficient for the slab thickness** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.4} = 0.833 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Effective tensile strength** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.833 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.42\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Cracking force of the half in tension, per metre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.4\,\mathrm{m}}{2} \cdot 2.42\,\mathrm{N}/\mathrm{mm}^{2} = 483.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Reinforcement per metre**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Permissible steel stress (normal requirement)** *(SIA 262:2025, table 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the reinforcement carries at the admissible stress**
+
+$$
+n_s = a_{s,F,o} \cdot \sigma_{s,adm} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Reinforcement against cracking force**
+
+$$
+n_r = 483.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{MB,\text{Fussplatte oben}} = \frac{n_s}{n_r} = \frac{848.2\,\mathrm{kN}/\mathrm{m}}{483.3\,\mathrm{kN}/\mathrm{m}} = 1.75 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Minimum reinforcement against cracking – base slab, bottom
+
+**Thickness active in cracking, at most 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.4\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.4\,\mathrm{m}
+$$
+
+**Coefficient for the slab thickness** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.4} = 0.833 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Effective tensile strength** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.833 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.42\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Cracking force of the half in tension, per metre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.4\,\mathrm{m}}{2} \cdot 2.42\,\mathrm{N}/\mathrm{mm}^{2} = 483.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Reinforcement per metre**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Permissible steel stress (normal requirement)** *(SIA 262:2025, table 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the reinforcement carries at the admissible stress**
+
+$$
+n_s = a_{s,F,u} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Reinforcement against cracking force**
+
+$$
+n_r = 483.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{MB,\text{Fussplatte unten}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{483.3\,\mathrm{kN}/\mathrm{m}} = 1.06 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Minimum reinforcement against cracking – stem, longitudinal
+
+**Thickness active in cracking, at most 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.3\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.3\,\mathrm{m}
+$$
+
+**Coefficient for the slab thickness** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.3} = 0.87 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Effective tensile strength** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.87 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.52\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Cracking force of the half in tension, per metre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.3\,\mathrm{m}}{2} \cdot 2.52\,\mathrm{N}/\mathrm{mm}^{2} = 378.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Reinforcement per metre**
+
+$$
+a_{s,l} = \frac{\pi \cdot \varnothing_l^{2}}{4 \cdot s_l} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Permissible steel stress (normal requirement)** *(SIA 262:2025, table 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the reinforcement carries at the admissible stress**
+
+$$
+n_s = a_{s,l} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Reinforcement against cracking force**
+
+$$
+n_r = 378.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{MB,\text{Wand längs}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{378.3\,\mathrm{kN}/\mathrm{m}} = 1.36 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Minimum reinforcement against cracking – base slab, longitudinal
+
+**Thickness active in cracking, at most 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.4\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.4\,\mathrm{m}
+$$
+
+**Coefficient for the slab thickness** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.4} = 0.833 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Effective tensile strength** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.833 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.42\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Cracking force of the half in tension, per metre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.4\,\mathrm{m}}{2} \cdot 2.42\,\mathrm{N}/\mathrm{mm}^{2} = 483.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Reinforcement per metre**
+
+$$
+a_{s,l} = \frac{\pi \cdot \varnothing_l^{2}}{4 \cdot s_l} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Permissible steel stress (normal requirement)** *(SIA 262:2025, table 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the reinforcement carries at the admissible stress**
+
+$$
+n_s = a_{s,l} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Reinforcement against cracking force**
+
+$$
+n_r = 483.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{MB,\text{Fussplatte längs}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{483.3\,\mathrm{kN}/\mathrm{m}} = 1.06 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: base slab, bottom (smallest degree of compliance).
 
 ### Bearing capacity failure: L-shaped retaining wall
 
@@ -8204,6 +9473,124 @@ $$
 e_K = \frac{B}{6}
 $$
 
+### Bending
+
+**Effective depth**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2}
+$$
+
+**Reinforcement per metre**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}}
+$$
+
+**Tensile force of the yielding reinforcement**
+
+$$
+F_s = a_{s,W,h} \cdot f_{yd}
+$$
+
+**Depth of the rectangular stress block, per metre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}}
+$$
+
+**Depth of the compression zone** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85}
+$$
+
+**Internal lever arm**
+
+$$
+z = d - \frac{a}{2}
+$$
+
+**Bending resistance** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z
+$$
+
+### Shear force
+
+**Strain of the reinforcement** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}}
+$$
+
+**Shear resistance** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d
+$$
+
+### Depth of the compression zone
+
+**Limit of the relative depth of the compression zone** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}}
+$$
+
+### Brittle failure
+
+**Coefficient for the slab thickness** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot d_u/3} \quad \left(d_u\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Effective tensile strength** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm}
+$$
+
+**Cracking moment, per metre** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{d_u^{2}}{6}
+$$
+
+### Minimum reinforcement against cracking
+
+**Thickness active in cracking, at most 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right]
+$$
+
+**Coefficient for the slab thickness** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Cracking force of the half in tension, per metre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff}
+$$
+
+**Permissible steel stress (normal requirement)** *(SIA 262:2025, table 17)*
+
+$$
+\sigma_{s,adm} = f_{yk}
+$$
+
+**What the reinforcement carries at the admissible stress**
+
+$$
+n_s = a_{s,W,h} \cdot \sigma_{s,adm}
+$$
+
 ### Earthquake
 
 Separate parts of the core are connected only by the floor slabs: each bends about its own centroid, and their second moments of area are added without a Steiner term between them. Within one part it remains – its walls are rigidly connected and bend together.
@@ -8539,11 +9926,18 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Overturning of the retaining wall | – | $e_{gr} = 1.033\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.388\,\mathrm{m}$ | $2.66$ |
 | Resultant within the kern | – | $e_K = 0.517\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.296\,\mathrm{m}$ | $1.74$ |
+| Bending | Wall | $M_{Rd} = 171.5\,\mathrm{kNm}/\mathrm{m}$ | $M_{Ed} = 119.5\,\mathrm{kNm}/\mathrm{m}$ | $1.44$ |
+| Shear force | Wall | $v_{Rd} = 194.3\,\mathrm{kN}/\mathrm{m}$ | $V_{Ed} = 84.1\,\mathrm{kN}/\mathrm{m}$ | $2.31$ |
+| Depth of the compression zone | Wall | $\left(x/d\right)_{max} = 0.350$ | $\left(x/d\right) = 0.173$ | $2.03$ |
+| Brittle failure | Base slab in front | $M_{Rd} = 148.1\,\mathrm{kNm}/\mathrm{m}$ | $M_{r} = 72.5\,\mathrm{kNm}/\mathrm{m}$ | $2.04$ |
+| Minimum reinforcement against cracking | Base slab, bottom | $n_s = 513.1\,\mathrm{kN}/\mathrm{m}$ | $n_r = 483.3\,\mathrm{kN}/\mathrm{m}$ | $1.06$ |
 | Bearing capacity failure | Weight favourable, γ\_G,inf | $N_{Rd} = 706.6\,\mathrm{kN}/\mathrm{m}$ | $N_{Ed} = 226.1\,\mathrm{kN}/\mathrm{m}$ | $3.12$ |
 | Sliding | Weight favourable, γ\_G,inf | $T_{Rd} = 110.0\,\mathrm{kN}/\mathrm{m}$ | $T_{Ed} = 78.8\,\mathrm{kN}/\mathrm{m}$ | $1.39$ |
 | Settlement | flexible, centre | $s_{zul} = 20.0\,\mathrm{mm}$ | $s = 2.3\,\mathrm{mm}$ | $8.56$ |
 
 > **Note:** The base slab is not rigid relative to the soil, K \< 0.1 (ch. 11.3): the contact pressure is not linear, and the settlement is computed as flexible, below the middle.
+
+> **Note:** Not computed are the pressure caused by compacting behind the stem (SIA 267:2013, 12.4.3.6), and the corner: how the bars of the stem are anchored in the base slab.
 
 > **Note:** Whether the whole hillside slides together with the retaining wall is not checked by this app: the app “Slope” computes that.
 
@@ -9050,6 +10444,7 @@ All verifications performed are satisfied.
 | Contact pressure from first loading | $q_E$ | $58.1$ | kN/m² | Default |
 | Contact pressure from reloading | $q_W$ | $21.6$ | kN/m² | Default |
 | Permissible settlement, to be specified for each construction works | $s_{zul}$ | $20$ | mm | Default |
+| Maximum aggregate size | $D_{max}$ | $32$ | mm | Default |
 | Height of the retaining wall from the foundation base to the top | $H$ | $4$ | m | Default |
 | Permanent horizontal force at the head of the retaining wall | $H_G$ | $0$ | kN/m | Default |
 | Variable horizontal force at the head of the retaining wall | $H_Q$ | $0$ | kN/m | Default |
@@ -9059,8 +10454,11 @@ All verifications performed are satisfied.
 | Permanent axial force at the head of the retaining wall | $N_G$ | $0$ | kN/m | Default |
 | Variable axial force at the head of the retaining wall | $N_Q$ | $0$ | kN/m | Default |
 | Inclination of the terrain behind the retaining wall | $\beta$ | $0$ | ° | Default |
+| Concrete cover of the stem, front and rear | $c_W$ | $40$ | mm | Default |
 | Cohesion of Layer 1, characteristic | $c'_{k,1}$ | $0$ | kPa | calculated |
 | Cohesion of Layer 2, characteristic | $c'_{k,2}$ | $5$ | kPa | calculated |
+| Concrete cover at the top of the base slab | $c_o$ | $40$ | mm | Default |
+| Concrete cover at the bottom of the base slab | $c_u$ | $50$ | mm | Default |
 | Thickness of Layer 1 | $d_{1}$ | $3.4$ | m | Default |
 | Thickness of Layer 2 | $d_{2}$ | $6$ | m | Default |
 | Thickness of the stem at the top | $d_o$ | $0.3$ | m | Default |
@@ -9079,11 +10477,39 @@ All verifications performed are satisfied.
 | Length of the base slab behind the stem | $l_H$ | $2.1$ | m | Default |
 | Length of the base slab in front of the stem | $l_V$ | $0.7$ | m | Default |
 | Share of the earth pressure at rest in the increased active earth pressure | $\mu$ | $0.5$ |  | Default |
+| Degree of compliance Bending – base slab behind | $\alpha_{M,\text{Fussplatte hinten}}$ | $2.23$ |  | calculated |
+| Degree of compliance Bending – base slab in front | $\alpha_{M,\text{Fussplatte vorn}}$ | $5.15$ |  | calculated |
+| Degree of compliance Bending – wall | $\alpha_{M,\text{Wand}}$ | $1.44$ |  | calculated |
+| Degree of compliance Depth of the compression zone – base slab behind | $\alpha_{x/d,\text{Fussplatte hinten}}$ | $2.83$ |  | calculated |
+| Degree of compliance Depth of the compression zone – base slab in front | $\alpha_{x/d,\text{Fussplatte vorn}}$ | $4.58$ |  | calculated |
+| Degree of compliance Depth of the compression zone – wall | $\alpha_{x/d,\text{Wand}}$ | $2.03$ |  | calculated |
 | Degree of compliance Resultant within the kern | $\alpha_{eff,KW}$ | $1.74$ |  | calculated |
 | Degree of compliance Overturning | $\alpha_{eff,KF}$ | $2.66$ |  | calculated |
+| Degree of compliance Minimum reinforcement against cracking – base slab, longitudinal | $\alpha_{MB,\text{Fussplatte längs}}$ | $1.06$ |  | calculated |
+| Degree of compliance Minimum reinforcement against cracking – base slab, top | $\alpha_{MB,\text{Fussplatte oben}}$ | $1.75$ |  | calculated |
+| Degree of compliance Minimum reinforcement against cracking – base slab, bottom | $\alpha_{MB,\text{Fussplatte unten}}$ | $1.06$ |  | calculated |
+| Degree of compliance Minimum reinforcement against cracking – rear face of the stem | $\alpha_{MB,\text{Wand hinten}}$ | $2.24$ |  | calculated |
+| Degree of compliance Minimum reinforcement against cracking – stem, longitudinal | $\alpha_{MB,\text{Wand längs}}$ | $1.36$ |  | calculated |
+| Degree of compliance Minimum reinforcement against cracking – front face of the stem | $\alpha_{MB,\text{Wand vorn}}$ | $1.36$ |  | calculated |
+| Degree of compliance Shear force – base slab behind | $\alpha_{V,\text{Fussplatte hinten}}$ | $3.53$ |  | calculated |
+| Degree of compliance Shear force – base slab in front | $\alpha_{V,\text{Fussplatte vorn}}$ | $5.54$ |  | calculated |
+| Degree of compliance Shear force – wall | $\alpha_{V,\text{Wand}}$ | $2.31$ |  | calculated |
+| Degree of compliance Brittle failure – base slab behind | $\alpha_{SV,\text{Fussplatte hinten}}$ | $3.38$ |  | calculated |
+| Degree of compliance Brittle failure – base slab in front | $\alpha_{SV,\text{Fussplatte vorn}}$ | $2.04$ |  | calculated |
+| Degree of compliance Brittle failure – wall | $\alpha_{SV,\text{Wand}}$ | $4.14$ |  | calculated |
 | Angle of internal friction of Layer 1, characteristic | $\varphi'_{k,1}$ | $32$ | ° | calculated |
 | Angle of internal friction of Layer 2, characteristic | $\varphi'_{k,2}$ | $36$ | ° | calculated |
+| Diameter of the longitudinal bars | $\varnothing_l$ | $14$ | mm | Default |
+| Diameter of the reinforcement at the top of the base slab | $\varnothing_{F,o}$ | $18$ | mm | Default |
+| Diameter of the reinforcement at the bottom of the base slab | $\varnothing_{F,u}$ | $14$ | mm | Default |
+| Diameter of the reinforcement at the rear face of the stem | $\varnothing_{W,h}$ | $18$ | mm | Default |
+| Diameter of the reinforcement at the front face of the stem | $\varnothing_{W,v}$ | $14$ | mm | Default |
 | Share of the variable loads in service | $\psi$ | $1$ |  | Default |
 | Permanent surcharge on the terrain | $q_G$ | $0$ | kN/m² | Default |
 | Variable surcharge on the terrain | $q_Q$ | $10$ | kN/m² | Default |
+| Bar spacing of the longitudinal bars | $s_l$ | $150$ | mm | Default |
+| Bar spacing of the reinforcement at the top of the base slab | $s_{F,o}$ | $150$ | mm | Default |
+| Bar spacing of the reinforcement at the bottom of the base slab | $s_{F,u}$ | $150$ | mm | Default |
+| Bar spacing of the reinforcement at the rear face of the stem | $s_{W,h}$ | $150$ | mm | Default |
+| Bar spacing of the reinforcement at the front face of the stem | $s_{W,v}$ | $150$ | mm | Default |
 | Depth of the foundation base below the terrain in front | $t$ | $1$ | m | Default |

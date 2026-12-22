@@ -1,5 +1,5 @@
 ---
-erzeugt: 7526a192638c
+erzeugt: f7c8021ab053
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.1.4.2.5"
@@ -30,7 +30,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.fundament.biegung#Druckzonenhoehe.ein_teil|Druckzonenhoehe.ein_teil]]
+- [[opencivil.fundament.biegung#druckzone_schreiben|druckzone_schreiben]]
 - [[opencivil.nachweis.duktilitaet#Duktilitaet.protokoll_lage|Duktilitaet.protokoll_lage]]
 - [[opencivil.nachweis.kennzahlen#Plattenkennzahlen._handrechnung|Plattenkennzahlen._handrechnung]]
 - [[opencivil.nachweis.qa_kennzahlen#KennzahlenQA|KennzahlenQA._biegung]]
@@ -38,8 +38,8 @@ $$
 ## Themen
 
 - [[Kennzahlen]]
-- [[Duktilität]]
 - [[Druckzonenhöhe]]
+- [[Duktilität]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

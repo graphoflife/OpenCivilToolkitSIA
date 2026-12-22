@@ -4,14 +4,14 @@
  * Links das Gelände vorn, rechts der Boden hinter der Mauer, der mit β
  * steigt; die Schichten liegen waagrecht, je in der Farbe ihres Bodens wie
  * beim Erddruck. Darin die Mauer, das Grundwasser, die Auflast und was am
- * Kopf wirkt. Die Gewichte als Pfeile, wo sie angreifen; am Ende der
+ * Kopf wirkt, und die Bewehrung. Die Gewichte als Pfeile, wo sie angreifen; am Ende der
  * Fussplatte gestrichelt die gedachte Ebene mit der Druckfigur des
  * Erddrucks; unter der Sohle die Pressung des gewählten Falls mit ihrer
  * Resultierenden.
  *
  * Mauer, Gelände, Schichten, Wasserspiegel und Lasten kommen aus dem
  * Eintrag, wie sie eingegeben sind -- so steht die Mauer auch da, bevor sie
- * gerechnet ist --, Gewichte, Druckfigur, Pressung und Legende aus der
+ * gerechnet ist --, Bewehrung, Gewichte, Druckfigur, Pressung und Legende aus der
  * Lösung (opencivil/web/stuetzmauerdaten.py). Gerechnet wird hier nichts.
  * Gezeichnet wird in m, Längen und Höhen im selben Massstab: x ab der
  * Vorderkante der Sohle nach hinten, z ab der Oberkante der Mauer nach
@@ -23,7 +23,7 @@ import { karte, meldungshinweise, wahlSchalter } from './bausteine.js';
 import { el } from './dom.js';
 import { abschneiden, bodenfarbe } from './ed_zeichnung.js';
 import {
-  BREITE, bildflaeche, lagen, legende, linie, mass, pfeil, text, textzeile, vieleck, wasserzeichen,
+  BREITE, bildflaeche, lagen, legende, linie, mass, pfeil, staebe, text, textzeile, vieleck, wasserzeichen,
   zahl, zeichenteile,
 } from './gb_skizze.js';
 import { t } from './sprache.js';
@@ -131,7 +131,7 @@ function schnittbild(e, d, fall) {
         wasserzeichen([px(xl) + 14, py(zv)], t('GW')));
     }
   }
-  zeichne(vieleck(umriss(e, m).map(punkt), 'gb-fundament'));
+  zeichne(vieleck(umriss(e, m).map(punkt), 'gb-fundament'), ...staebe(d?.bewehrung || [], punkt, m.k));
 
   // -- Die Auflast auf dem Gelände, darüber ihre Zahl -----------------------
   const lasten = [['G', e.q_G], ['Q', e.q_Q]].filter(([, q]) => q > 0);

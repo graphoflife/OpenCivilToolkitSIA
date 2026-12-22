@@ -1,5 +1,5 @@
 ---
-erzeugt: 9d939fa6b316
+erzeugt: 78d896c7288b
 art: modul
 tags: [modul]
 ---
@@ -434,10 +434,12 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.stuetzmauer.baugrund]]
 - [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.geometrie]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.hilfe]]
 - [[opencivil.stuetzmauer.kraefte]]
+- [[opencivil.stuetzmauer.schnitte]]
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.verbund.duebel]]

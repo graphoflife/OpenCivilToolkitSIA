@@ -82,9 +82,13 @@ class Form:
         """Die Mitte der Wand an ihrer Oberkante: dort greift eine Last am Kopf an."""
         return self.x_R - self.d_o / 2.0
 
+    def dicke(self, z: float) -> float:
+        """Die Dicke der Wand in der Tiefe z."""
+        return self.d_o + (self.d_u - self.d_o) * z / self.h_W
+
     def vorderseite(self, z: float) -> float:
         """Wo die Vorderseite der Wand in der Tiefe z liegt."""
-        return self.x_R - self.d_o - (self.d_u - self.d_o) * z / self.h_W
+        return self.x_R - self.dicke(z)
 
 
 @dataclass(frozen=True)
@@ -196,3 +200,10 @@ def boden_vorn(form: Form, schichten: Sequence[Schicht], t: float, t_w: float) -
     return [Koerper("vorn", T("Boden auf der Fussplatte vorn"), "G_V", G, M / G)]
 
 
+def last_vorn(form: Form, schichten: Sequence[Schicht], t: float, t_w: float) -> float:
+    """
+    Was der Boden vorn je m² auf die Fussplatte drückt. Über einer geneigten
+    Vorderseite liegt dazu ein Keil auf der Wand: er gehört nicht hierher.
+    """
+    return sum(gamma * (bis - von)
+               for von, bis, gamma in _lagen(schichten, t_w, form.H - t, form.h_W))

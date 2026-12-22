@@ -7,8 +7,9 @@ je Gruppe eine Kachel der Maske und ein Kasten der Herleitung), je Schicht
 ihre Dicke und was sie von ihrem Boden liest -- wie beim Erddruck
 (:mod:`opencivil.erddruck.werk`) --, die Raumlast des Wassers, M_E des
 Bodens unter der Sohle und g; dazu die Prozedur, die daraus die Mauer des
-Kerns baut (:class:`~.kraefte.Mauer`), sie rechnet und die Herleitung
-schreibt (:mod:`.herleitung`). Ihr Befund (:class:`~.kraefte.Befund`) kommt
+Kerns baut (:class:`~.kraefte.Mauer`) und ihre Bewehrung
+(:class:`~.schnitte.Bewehrung`), sie rechnet und die Herleitung schreibt
+(:mod:`.herleitung`). Ihr Befund (:class:`~.kraefte.Befund`) kommt
 in die Lösung: die Nachweise, die Einträge, die sie bindet, und die
 Zeichnung lesen ihn dort.
 
@@ -22,7 +23,8 @@ from typing import List, Mapping, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
 from opencivil.core.einheiten import (
-    EINHEITSLOS, GRAD, KN_PRO_M, KN_PRO_M2, KN_PRO_M3, KNM_PRO_M, M, MN_PRO_M2, Einheit, Groesse,
+    EINHEITSLOS, GRAD, KN_PRO_M, KN_PRO_M2, KN_PRO_M3, KNM_PRO_M, M, MM, MN_PRO_M2, Einheit,
+    Groesse,
 )
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
@@ -37,10 +39,14 @@ from opencivil.geotechnik.boden import Bodenwert, festigkeit
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.geotechnik.wasser import raumlast
 from opencivil.material.basis import Baustoff, erdbeschleunigung
+from opencivil.nachweis import ueberdeckung
+from opencivil.nachweis.rissanforderung import Rissanforderung
+from opencivil.stuetzmauer import schnitte
 from opencivil.stuetzmauer.geometrie import Form
 from opencivil.stuetzmauer.kraefte import (
     Befund, Beiwerte, Kopflast, Mauer, Mauerdruck, Wasserstand, rechne,
 )
+from opencivil.stuetzmauer.schnitte import Bewehrung, Laengslage, Lage
 
 #: Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
 THEMA = T("Stützmauer")
@@ -48,8 +54,9 @@ THEMA = T("Stützmauer")
 REFERENZ_GAMMA_INF = "SIA 267:2013, 12.5.2.4, (82)"
 REFERENZ_WASSER = "SIA 267:2013, 12.5.2.1, (80), (81)"
 
-#: Was die Rechnung vom Beton liest.
-BETON = ("E_cm", "rho_sb")
+#: Was die Rechnung und die Nachweise vom Beton und vom Betonstahl lesen.
+BETON = ("f_ck", "f_ctm", "f_cd", "tau_cd", "E_cm", "rho_sb")
+STAHL = ("f_yd", "f_yk", "E_s")
 
 
 # ===========================================================================
@@ -135,6 +142,38 @@ def _erddruck(druck: Mauerdruck, druck_gebrauch: Mauerdruck) -> List[Feld]:
                            "– die Norm nennt keine Zahl"))]
 
 
+def _bewehrung() -> List[Feld]:
+    felder = [Feld("c_W", "c_W", MM, T("Überdeckung der Wand, vorn und hinten"), 0,
+                   beschriftung=T("Überdeckung der Wand"), schritt=5, hilfe=ueberdeckung.HILFE),
+              Feld("c_o", "c_o", MM, T("Überdeckung der Fussplatte oben"), 0,
+                   beschriftung=T("Überdeckung oben"), schritt=5, hilfe=ueberdeckung.HILFE),
+              Feld("c_u", "c_u", MM, T("Überdeckung der Fussplatte unten"), 0,
+                   beschriftung=T("Überdeckung unten"), schritt=5, hilfe=ueberdeckung.HILFE)]
+    for lage, durchmesser, teilung, phi, s in (
+            (Lage.WAND_HINTEN, T("Durchmesser der Bewehrung in der Wand hinten"),
+             T("Teilung der Bewehrung in der Wand hinten"), T("Ø Wand hinten"),
+             T("Teilung Wand hinten")),
+            (Lage.WAND_VORN, T("Durchmesser der Bewehrung in der Wand vorn"),
+             T("Teilung der Bewehrung in der Wand vorn"), T("Ø Wand vorn"),
+             T("Teilung Wand vorn")),
+            (Lage.PLATTE_OBEN, T("Durchmesser der Bewehrung in der Fussplatte oben"),
+             T("Teilung der Bewehrung in der Fussplatte oben"), T("Ø Platte oben"),
+             T("Teilung Platte oben")),
+            (Lage.PLATTE_UNTEN, T("Durchmesser der Bewehrung in der Fussplatte unten"),
+             T("Teilung der Bewehrung in der Fussplatte unten"), T("Ø Platte unten"),
+             T("Teilung Platte unten"))):
+        felder += [Feld(f"phi_{lage.value}", rf"\varnothing_{{{lage.index}}}", MM, durchmesser, 0,
+                        beschriftung=phi, schritt=2),
+                   Feld(f"s_{lage.value}", f"s_{{{lage.index}}}", MM, teilung, 0,
+                        beschriftung=s, schritt=10)]
+    return [*felder,
+            Feld("phi_l", r"\varnothing_l", MM, T("Durchmesser der Längseisen"), 0,
+                 beschriftung=T("Ø längs"), schritt=2,
+                 hinweis=T("In Wand und Fussplatte, auf jeder Seite")),
+            Feld("s_l", "s_l", MM, T("Teilung der Längseisen"), 0, beschriftung=T("Teilung längs"),
+                 schritt=10)]
+
+
 def _baugrund() -> List[Feld]:
     return [Feld("M_E", "M_E", MN_PRO_M2, T("Zusammendrückungsmodul des Baugrunds"), 0,
                  "Kap. 11.3", beschriftung=T("Zusammendrückungsmodul"), schritt=5,
@@ -182,6 +221,8 @@ def _beiwerte(grundwasser: Grundwasser, erdwiderstand: bool) -> List[Feld]:
                        T("Anteil der veränderlichen Lasten im Gebrauch"), 2,
                        beschriftung=T("ψ im Gebrauch"), schritt=0.1,
                        hinweis=T("1.0 ist der volle Wert, auf der sicheren Seite")))
+    felder.append(Feld("D_max", "D_{max}", MM, T("Grösstkorn"), 0, beschriftung=T("Grösstkorn"),
+                       schritt=1))
     return felder
 
 
@@ -196,6 +237,7 @@ VORGABEN = (
     Gruppe(T("Grundwasser"), _grundwasser, nach=("grundwasser",)),
     Gruppe(T("Last am Kopf"), _kopf),
     Gruppe(T("Erddruck"), _erddruck, nach=("druck", "druck_gebrauch")),
+    Gruppe(T("Bewehrung"), _bewehrung),
     Gruppe(T("Beiwerte"), _beiwerte, nach=("grundwasser", "erdwiderstand"),
            stellungen=(("erdwiderstand", (False, True)),)),
 )
@@ -216,13 +258,15 @@ class Stuetzmauer(Rechenobjekt):
 
     WAS = T("Stützmauer")
 
-    def __init__(self, *, name: str, kennung: str, praefix: str, beton: Baustoff,
+    def __init__(self, *, name: str, kennung: str, praefix: str, beton: Baustoff, stahl: Baustoff,
                  schichten: Sequence[Bodenschicht], unter_der_sohle: Baustoff,
                  verhalten: Verhalten, wasser: Baustoff, grundwasser: Grundwasser,
                  druck: Mauerdruck, druck_gebrauch: Mauerdruck, erdwiderstand: bool,
+                 laengs: Laengslage, rissanforderung: Rissanforderung,
                  vorgaben: Mapping[str, Groesse]) -> None:
         super().__init__(name, kennung, praefix)
-        self.beton, self.schichten = beton, list(schichten)
+        self.beton, self.stahl, self.schichten = beton, stahl, list(schichten)
+        self.laengs, self.rissanforderung = laengs, rissanforderung
         self.unter_der_sohle, self.verhalten = unter_der_sohle, verhalten
         self.wasser, self.grundwasser = wasser, grundwasser
         self.druck, self.druck_gebrauch = druck, druck_gebrauch
@@ -257,7 +301,7 @@ class Stuetzmauer(Rechenobjekt):
 
     @property
     def baustoffe(self) -> Sequence[Baustoff]:
-        stoffe = {id(s): s for s in (self.beton, *(s.boden for s in self.schichten),
+        stoffe = {id(s): s for s in (self.beton, self.stahl, *(s.boden for s in self.schichten),
                                      self.unter_der_sohle, self.wasser)}
         return tuple(stoffe.values())
 
@@ -266,9 +310,10 @@ class Stuetzmauer(Rechenobjekt):
         return Abschnitt(T("{was}: {name}", was=self.WAS, name=self.name), self.id, thema=THEMA)
 
     def bezuege(self) -> List[Eingabebezug]:
-        """Was die Rechnung und die Nachweise lesen: alle Vorgaben und die Kennwerte des Betons."""
+        """Was die Rechnung und die Nachweise lesen: alle Vorgaben und die Kennwerte von Beton und Stahl."""
         return [*(Eingabebezug(k, d.id) for k, d in self.definitionen.items()),
-                *(Eingabebezug(k, self.beton.id_von(k)) for k in BETON)]
+                *(Eingabebezug(k, self.beton.id_von(k)) for k in BETON),
+                *(Eingabebezug(k, self.stahl.id_von(k)) for k in STAHL)]
 
     def mauer(self, e: Eingaben) -> Mauer:
         """Die Mauer des Kerns, aus den Zahlen des Rechenwerks -- mit Überschreibungen."""
@@ -300,12 +345,25 @@ class Stuetzmauer(Rechenobjekt):
             beiwerte=Beiwerte(**alle([(n, EINHEITSLOS) for n in Beiwerte.__dataclass_fields__])),
             **alle([("mu", EINHEITSLOS)]))
 
+    def bewehrung(self, e: Eingaben) -> Bewehrung:
+        def je_lage(feld: str) -> dict:
+            return {lage: e.g(f"{feld}_{lage.value}").si for lage in Lage}
+
+        return Bewehrung(phi=je_lage("phi"), s=je_lage("s"),
+                         c={lage: e.g(lage.ueberdeckung).si for lage in Lage},
+                         phi_l=e.g("phi_l").si, s_l=e.g("s_l").si, laengs=self.laengs)
+
     def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Befund:
-        """Die Mauer gerechnet, dazu ihre Steifigkeit gegenüber dem Boden, und aufgeschrieben."""
+        """
+        Die Mauer gerechnet, dazu, was in Wand und Fussplatte wirkt, und ihre
+        Steifigkeit gegenüber dem Boden, und aufgeschrieben.
+        """
         from opencivil.stuetzmauer import herleitung
 
-        befund = rechne(self.mauer(e))
+        mauer, bewehrung = self.mauer(e), self.bewehrung(e)
+        befund = rechne(mauer, bewehrung.pruefen(mauer.form))
         if befund.bereit:
+            befund.beton = schnitte.beton(befund, bewehrung)
             befund.K = steifigkeit(E=e.g("E_cm").si, M_E=e.g("M_E").si, d=e.g("h_F").si,
                                    l=befund.mauer.form.B)
         herleitung.schreiben(self, befund, e, p)

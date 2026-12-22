@@ -1,5 +1,5 @@
 ---
-erzeugt: 88d4730ba46a
+erzeugt: e45142bb8379
 art: modul
 tags: [modul]
 ---
@@ -704,6 +704,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.pfahl.quer]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.stuetzmauer.baugrund]]
+- [[opencivil.stuetzmauer.beton]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.durchstanzdaten]]

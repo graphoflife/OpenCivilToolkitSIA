@@ -1,5 +1,5 @@
 ---
-erzeugt: 6d53423f3cda
+erzeugt: d99f2260ca45
 art: modul
 tags: [modul]
 ---
@@ -14,8 +14,9 @@ je Gruppe eine Kachel der Maske und ein Kasten der Herleitung), je Schicht
 ihre Dicke und was sie von ihrem Boden liest – wie beim Erddruck
 ([[opencivil.erddruck.werk]]) –, die Raumlast des Wassers, M_E des
 Bodens unter der Sohle und g; dazu die Prozedur, die daraus die Mauer des
-Kerns baut ([[opencivil.stuetzmauer.kraefte#Mauer|Mauer]]), sie rechnet und die Herleitung
-schreibt ([[opencivil.stuetzmauer.herleitung|.herleitung]]). Ihr Befund ([[opencivil.stuetzmauer.kraefte#Befund|Befund]]) kommt
+Kerns baut ([[opencivil.stuetzmauer.kraefte#Mauer|Mauer]]) und ihre Bewehrung
+([[opencivil.stuetzmauer.schnitte#Bewehrung|Bewehrung]]), sie rechnet und die Herleitung schreibt
+([[opencivil.stuetzmauer.herleitung|.herleitung]]). Ihr Befund ([[opencivil.stuetzmauer.kraefte#Befund|Befund]]) kommt
 in die Lösung: die Nachweise, die Einträge, die sie bindet, und die
 Zeichnung lesen ihn dort.
 
@@ -59,7 +60,7 @@ def abschnitt(self) -> Abschnitt
 def bezuege(self) -> List[Eingabebezug]
 ```
 
-Was die Rechnung und die Nachweise lesen: alle Vorgaben und die Kennwerte des Betons.
+Was die Rechnung und die Nachweise lesen: alle Vorgaben und die Kennwerte von Beton und Stahl.
 
 #### Stuetzmauer.mauer
 
@@ -69,13 +70,20 @@ def mauer(self, e: Eingaben) -> Mauer
 
 Die Mauer des Kerns, aus den Zahlen des Rechenwerks – mit Überschreibungen.
 
+#### Stuetzmauer.bewehrung
+
+```python
+def bewehrung(self, e: Eingaben) -> Bewehrung
+```
+
 #### Stuetzmauer.rechnen_und_schreiben
 
 ```python
 def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Befund
 ```
 
-Die Mauer gerechnet, dazu ihre Steifigkeit gegenüber dem Boden, und aufgeschrieben.
+Die Mauer gerechnet, dazu, was in Wand und Fussplatte wirkt, und ihre
+Steifigkeit gegenüber dem Boden, und aufgeschrieben.
 
 
 ## Konstanten
@@ -83,7 +91,8 @@ Die Mauer gerechnet, dazu ihre Steifigkeit gegenüber dem Boden, und aufgeschrie
 - `THEMA = T('Stützmauer')` – Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
 - `REFERENZ_GAMMA_INF = 'SIA 267:2013, 12.5.2.4, (82)'`
 - `REFERENZ_WASSER = 'SIA 267:2013, 12.5.2.1, (80), (81)'`
-- `BETON = ('E_cm', 'rho_sb')` – Was die Rechnung vom Beton liest.
+- `BETON = ('f_ck', 'f_ctm', 'f_cd', 'tau_cd', 'E_cm', 'rho_sb')` – Was die Rechnung und die Nachweise vom Beton und vom Betonstahl lesen.
+- `STAHL = ('f_yd', 'f_yk', 'E_s')`
 - `BAUGRUND = Gruppe(T('Baugrund'), _baugrund)` – M_E des Bodens unter der Sohle, für die Steifigkeit – er kommt aus dem Boden, nicht aus einem Feld, und steht darum für sich.
 - `VORGABEN = (Gruppe(T('Form'), _form), Gruppe(T('Gelände und Auflast'), _gelaende…` – Die Zahlen einer Stützmauer, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung.
 
@@ -104,15 +113,19 @@ Die Mauer gerechnet, dazu ihre Steifigkeit gegenüber dem Boden, und aufgeschrie
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.geotechnik.wasser]]
 - [[opencivil.material.basis]]
+- [[opencivil.nachweis.rissanforderung]]
+- [[opencivil.nachweis.ueberdeckung]]
 - [[opencivil.stuetzmauer.geometrie]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.kraefte]]
+- [[opencivil.stuetzmauer.schnitte]]
 
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.stuetzmauer]]
 - [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.stuetzmauer.baugrund]]
+- [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.hilfe]]
 - [[opencivil.stuetzmauer.uebersicht]]

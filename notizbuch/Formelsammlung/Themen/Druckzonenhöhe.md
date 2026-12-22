@@ -1,9 +1,9 @@
 ---
-erzeugt: d0837331f3ff
+erzeugt: 9ad352f55fb2
 art: thema
 tags: [thema]
 ---
-> [!abstract] Thema
+> [!abstract] Stützmauern
 > 4 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln

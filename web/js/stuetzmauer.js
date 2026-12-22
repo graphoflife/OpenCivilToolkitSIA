@@ -8,9 +8,9 @@
  *                öffnet ihr Fenster: die Form mit dem Beton, Gelände und
  *                Auflast, die Schichten von der Oberkante der Mauer an, das
  *                Grundwasser, die Last am Kopf, der Erddruck -- für
- *                Standsicherheit und Gebrauch je eine Art, dazu der
- *                Erdwiderstand vor dem Fuss --, die Beiwerte und Grundbruch
- *                und Setzung
+ *                Standsicherheit und für Beton und Gebrauch je eine Art,
+ *                dazu der Erdwiderstand vor dem Fuss --, die Bewehrung mit
+ *                dem Betonstahl, die Beiwerte und Grundbruch und Setzung
  *
  * Kombinationen gibt es keine: der Kern bildet sie. Kacheln, Felder, Zeichen
  * und Hinweise kommen aus dem Kern (`katalog.vorgaben`,
@@ -62,6 +62,7 @@ function kapitel(e) {
     text, titel, setzen: setzen(schluessel),
   });
   const beton = material('beton', t('Beton'), t('Der Beton der Mauer'));
+  const stahl = material('stahl', t('Betonstahl'), t('Der Stahl der Bewehrung'));
   const wasser = material('wasser', t('Wasser'), t('Das Grundwasser: seine Raumlast ist γ_w'));
   const gruppen = {
     Form: {
@@ -90,14 +91,28 @@ function kapitel(e) {
       vor: [
         wahlBlock(t('Für die Standsicherheit'), schalter('druecke', e.druck, setzen('druck'),
           t('Der Erddruck für Kippen, Gleiten und Grundbruch'))),
-        wahlBlock(t('Im Gebrauch'), schalter('druecke', e.druck_gebrauch, setzen('druck_gebrauch'),
-          t('Der Erddruck für die Resultierende im Kern und die Setzung'))),
+        wahlBlock(t('Für Beton und Gebrauch'), schalter('druecke', e.druck_gebrauch, setzen('druck_gebrauch'),
+          t('Der Erddruck für Wand und Fussplatte, die Resultierende im Kern und die Setzung'))),
         feld(t('Erdwiderstand'), zweiSchalter({
           stellungen: [[false, t('ohne')], [true, t('mit')]], gewaehlt: Boolean(e.erdwiderstand),
           setzen: setzen('erdwiderstand'),
           titel: t('Ob der Boden vor dem Fuss gegen das Gleiten hilft'),
         }), ''),
       ],
+    },
+    Bewehrung: {
+      zeichen: 'fu-bewehrung', hilfe: hilfeVon('bewehrung'),
+      wort: [t('Wand {stab}', { stab: `⌀${e.phi_wh}@${e.s_wh}` }), t('Platte {stab}', { stab: `⌀${e.phi_po}@${e.s_po}` })],
+      vor: [
+        stahl.zeile,
+        feld(t('Längseisen'), schalter('laengs', e.laengs, setzen('laengs'),
+          t('Ob die Längseisen innerhalb oder ausserhalb der Eisen quer zur Mauer liegen')), ''),
+        wahlBlock(t('Anforderung an die Rissbreite'), wahlSchalter({
+          werte: katalog('rissanforderungen'), gewaehlt: e.rissanforderung,
+          setzen: setzen('rissanforderung'), titel: t('Normal, erhöht oder hoch'),
+        })),
+      ],
+      fehlt: stahl.fehlt,
     },
     Beiwerte: {
       zeichen: 'fu-beiwerte', werte: ['gamma_G_sup', 'gamma_G_inf', 'gamma_GQ'],

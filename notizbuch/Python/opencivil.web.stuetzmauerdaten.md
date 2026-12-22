@@ -1,5 +1,5 @@
 ---
-erzeugt: 7abda4a0147d
+erzeugt: 791396ceab4b
 art: modul
 tags: [modul]
 ---
@@ -15,7 +15,7 @@ Körper sein Gewicht und wo es angreift, und je Sohlfall die Pressung unter
 der Sohle – x ab der Vorderkante nach hinten –, die Resultierende und der
 Erddruck, der dort gilt: je Strecke der Druck aus Boden, veränderlicher
 Auflast und Wasser an der gedachten Ebene, die Tiefe ab der Oberkante der
-Mauer. Dazu die Legende unter dem Bild ([[opencivil.web.anzeige]]) und
+Mauer –, dazu die Bewehrung als Linien und Punkte. Dazu die Legende unter dem Bild ([[opencivil.web.anzeige]]) und
 die Hinweise des Kerns. Mauer, Gelände, Schichten und Wasserspiegel liest
 die Oberfläche aus dem Eintrag: so steht die Mauer auch da, solange sie
 nicht rechnet.
@@ -39,6 +39,18 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]
 ```
 
 Was die Zeichnung einer Mauer braucht – leer, solange der Lauf sie nicht gerechnet hat.
+
+### _bewehrung
+
+```python
+def _bewehrung(b: Betonbefund) -> List[Dict[str, Any]]
+```
+
+Die Stäbe im Schnitt, in m wie die Mauer, je mit ihrem Durchmesser: je
+Lage eine Linie, die der Wand gerade in die Fussplatte hinein, und die
+Längseisen daran als Punkte im Abstand s_l. Wie die Stäbe enden und um
+die Ecke gehen, rechnet der Kern nicht – darum zeichnet sie das Bild
+gerade.
 
 ### _fall
 
@@ -86,6 +98,7 @@ Die Wahlen einer Stützmauer – je ein Schalter – und die Hilfe je Kapitel.
 
 ## Konstanten
 
+- `HOECHSTENS_GEZEICHNET = 400` – So viele Längseisen zeichnet eine Lage höchstens.
 - `KNOPF = {Sohlfall.SUP: T('Gewicht ungünstig'), Sohlfall.INF: T('Gewicht günst…` – Der Sohlfall auf dem Schalter über dem Bild; was er heisst, steht darüber.
 
 ## Braucht
@@ -99,6 +112,7 @@ Die Wahlen einer Stützmauer – je ein Schalter – und die Hilfe je Kapitel.
 - [[opencivil.projekt]]
 - [[opencivil.stuetzmauer.hilfe]]
 - [[opencivil.stuetzmauer.kraefte]]
+- [[opencivil.stuetzmauer.schnitte]]
 - [[opencivil.web.anzeige]]
 
 ## Gebraucht von

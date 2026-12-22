@@ -7,10 +7,7 @@ SAETZE: Dict[str, str] = {
     "Der Beton der Mauer": "[Beton:Il] del muro",
     "Der Erddruck für Kippen, Gleiten und Grundbruch":
         "[Erddruck:Il] per il ribaltamento, [Gleiten:il] e [Grundbruch:il]",
-    "Der Erddruck für die Resultierende im Kern und die Setzung":
-        "[Erddruck:Il] per la risultante [Querschnittskern:nel] e per [Setzung:il]",
     "Für die Standsicherheit": "Per la stabilità",
-    "Im Gebrauch": "In esercizio",
     (
         "Noch keine Schicht – die Schichten von der Oberkante der Mauer nach unten eingeben, bis "
         "unter die Sohle."):
@@ -22,4 +19,16 @@ SAETZE: Dict[str, str] = {
     "mit Erdwiderstand": "con [Erdwiderstand:sg]",
     "Ob der Boden vor dem Fuss gegen das Gleiten hilft":
         "Se [Boden:il] davanti al piede aiuta contro [Gleiten:il]",
+    "Der Erddruck für Wand und Fussplatte, die Resultierende im Kern und die Setzung":
+        (
+            "[Erddruck:Il] per [Wand:il] e la soletta di base, la risultante "
+            "[Querschnittskern:nel] e [Setzung:il]"),
+    "Der Stahl der Bewehrung": "L’acciaio [Bewehrung:del]",
+    "Für Beton und Gebrauch": "Per [Beton:il] e l’esercizio",
+    "Ob die Längseisen innerhalb oder ausserhalb der Eisen quer zur Mauer liegen":
+        (
+            "Se le barre longitudinali stanno all’interno o all’esterno di quelle trasversali al "
+            "muro"),
+    "Platte {stab}": "Soletta {stab}",
+    "Wand {stab}": "[Wand:Sg] {stab}",
 }

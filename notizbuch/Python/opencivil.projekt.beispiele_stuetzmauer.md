@@ -1,5 +1,5 @@
 ---
-erzeugt: 63e7ea840bfe
+erzeugt: ba6a84e3e0f3
 art: modul
 tags: [modul]
 ---
@@ -29,7 +29,8 @@ Eine Mauer von 5 m am Hang, der um 10° steigt, mit Wasser: 2.5 m unter
 ihrer Oberkante, vorn auf der Höhe von 0.4 m unter dem Gelände, zwei
 Schichten hinter ihr, eine Wand mit geneigter Vorderseite, ein Geländer
 am Kopf und eine ständige Auflast. Der Erdwiderstand vor dem Fuss zählt,
-mit Δa = 0.50 m. Die Resultierende liegt im Gebrauch im Kern.
+mit Δa = 0.50 m. Die Resultierende liegt im Gebrauch im Kern. Ihre
+Längseisen liegen aussen, und die Anforderung an die Risse ist erhöht.
 
 Eine niedrige Mauer mit kurzer, dünner Platte auf steifem Lehm, der
 undrainiert trägt: sie ist gegenüber dem Boden nicht starr genug, die

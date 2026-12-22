@@ -1,5 +1,5 @@
 ---
-erzeugt: c8a16cf5c331
+erzeugt: b266ef30d548
 art: modul
 tags: [modul]
 ---
@@ -40,15 +40,6 @@ Dehnung aus dem Moment am Schnitt (39).
 def ein_teil(self, e, p, w, b, teil, k_g) -> Fallausgang
 ```
 
-#### Querkraft._dehnung
-
-```python
-@staticmethod
-def _dehnung(p: Protokoll, w: Zwischenwerte, e: Eingaben, stelle: schnitte.Querkraftstelle, streifen: bool) -> Wert
-```
-
-ε_v aus dem Moment am Schnitt (39), plastisch (41) – mit den Momenten je Meter.
-
 ### QuerkraftPlatte
 
 ```python
@@ -82,12 +73,9 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Optional[Fallausgang]
 
 ## Braucht
 
-- [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
-- [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
-- [[opencivil.core.wert]]
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.schnitte]]
@@ -97,9 +85,9 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Optional[Fallausgang]
 ## Gebraucht von
 
 - [[opencivil.fundament.nachweise]]
+- [[opencivil.stuetzmauer.beton]]
 
 ## Formeln aus diesem Modul
 
-- [[Dehnung der Bewehrung]] · `Querkraft._dehnung`
 - [[Dehnung der Bewehrung]] · `QuerkraftPlatte.ein_teil`
 - [[Querkraftwiderstand über die Breite]] · `Querkraft.ein_teil`

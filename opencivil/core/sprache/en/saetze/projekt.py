@@ -2068,4 +2068,21 @@ SAETZE: Dict[str, str] = {
             "kN/m², it presses the [Boden:sg] again, q_W = {q_W:.1f} kN/m²; the rest presses it "
             "for the first time, q_E = {q_E:.1f} kN/m². The backfill beside the base [Platte:sg] "
             "also presses on the [Baugrund:sg]; the app does not compute its [Setzung:sg]."),
+    "Überdeckung der Wand c_W": "[Betonüberdeckung:Sg] of the stem c_W",
+    "Durchmesser längs ⌀_l": "Longitudinal diameter ⌀_l",
+    "Teilung längs s_l": "Longitudinal [Teilung:sg] s_l",
+    "Durchmesser Wand hinten ⌀_W,h": "Diameter stem rear ⌀_W,h",
+    "Teilung Wand hinten s_W,h": "[Teilung:Sg] stem rear s_W,h",
+    "Durchmesser Wand vorn ⌀_W,v": "Diameter stem front ⌀_W,v",
+    "Teilung Wand vorn s_W,v": "[Teilung:Sg] stem front s_W,v",
+    "Durchmesser Platte oben ⌀_F,o": "Diameter base top ⌀_F,o",
+    "Teilung Platte oben s_F,o": "[Teilung:Sg] base top s_F,o",
+    "Durchmesser Platte unten ⌀_F,u": "Diameter base bottom ⌀_F,u",
+    "Teilung Platte unten s_F,u": "[Teilung:Sg] base bottom s_F,u",
+    (
+        "{namen}: Die App weist jetzt auch den Beton nach. Die Bewehrung stand nicht in der Datei;"
+        " hier steht eine übliche, bitte anpassen."):
+        (
+            "{namen}: the app now also checks the [Beton:sg]. The [Bewehrung:sg] was not in the "
+            "[Datei:sg]; a usual one is entered here, please adjust it."),
 }

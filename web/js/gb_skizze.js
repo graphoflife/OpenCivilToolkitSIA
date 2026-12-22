@@ -59,6 +59,22 @@ export function linie(punkte, klasse) {
 }
 
 /** Eine geschlossene Fläche durch `punkte` in px. */
+/**
+ * Die Bewehrung im Schnitt: je Lage eine Linie, so dick wie ihr Durchmesser
+ * und doch sichtbar, oder Punkte für die Stäbe quer zum Bild. `punkt` legt
+ * einen Ort ins Bild, `k` ist der Massstab in px je m.
+ */
+export function staebe(lagen, punkt, k) {
+  return lagen.flatMap((lage) => {
+    const dicke = Math.max(1.6, lage.phi * k);
+    const stab = lage.linie ? linie(lage.linie.map(punkt), 'fu-stab') : null;
+    stab?.setAttribute('stroke-width', dicke.toFixed(1));
+    return [stab, ...(lage.punkte || []).map(punkt).map(([cx, cy]) => svgEl('circle', {
+      cx: cx.toFixed(1), cy: cy.toFixed(1), r: (dicke / 2 + 0.4).toFixed(1), class: 'fu-stabpunkt',
+    }))].filter(Boolean);
+  });
+}
+
 export const vieleck = (punkte, klasse) => svgEl('path', { d: `${wegDurch(punkte)} Z`, class: klasse });
 
 /** Ein Rechteck in px: die Ecke links oben, Breite und Höhe. */

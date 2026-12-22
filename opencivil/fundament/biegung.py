@@ -16,11 +16,14 @@ from __future__ import annotations
 
 from typing import Optional
 
+from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import M2, Groesse
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Vergleich,
 )
+from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
+from opencivil.core.wert import Wert
 from opencivil.fundament import schnitte
 from opencivil.fundament.bauteil import Lastfaktor
 from opencivil.fundament.gemeinsam import (
@@ -64,7 +67,7 @@ class Biegung(Fundamentnachweis):
             return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)
         h = hoehe_schreiben(p, w, e, stelle.h_s)
         d = d_schreiben(p, w, e, b, r, h)
-        M_Rd = biegewiderstand_schreiben(p, w, e, b, stelle.form, stelle.widerstand,
+        M_Rd = biegewiderstand_schreiben(p, w, e, stelle.form, stelle.widerstand,
                                           a_s_schreiben(p, w, e, r), d, sohlbreite(e, b, r))
         if M_Rd is None:
             return Fallausgang(ausgang=VERFEHLT, begruendung=UEBERBEWEHRT)
@@ -72,6 +75,23 @@ class Biegung(Fundamentnachweis):
         v.bedingung(p, T("Moment gegen Biegewiderstand"))
         return Fallausgang(ausgang=v, begruendung=(T("Am Anschnitt.") if stelle.anschnitt else
                                                    T("Auf der Schräge des Anzugs.")))
+
+
+def druckzone_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, x_si: float,
+                        d: Wert) -> Fallausgang:
+    """Die Druckzonenhöhe ``x_si`` am Anschnitt gegen ihre Grenze (SIA 262:2025, 4.1.4.2.5)."""
+    x = w.laenge("x", "x", x_si)
+    p.wert(x, titel=T("Druckzonenhöhe am Anschnitt, aus dem Spannungsblock der Biegung"),
+           referenz=REFERENZ_BIEGUNG)
+    verhaeltnis = w.zahl("x_d", r"\left(x/d\right)", x_si / d.groesse.si, stellen=3)
+    p.formel(verhaeltnis, r"\frac{@x}{@d}", {"x": x, "d": d},
+             titel=T("Bezogene Druckzonenhöhe"), name="Bezogene Druckzonenhöhe")
+    grenze = w.zahl("x_d_grenze", r"\left(x/d\right)_{max}",
+                    duktilitaet.grenze(duktilitaet.BEIWERT, e.g("f_yd").si), stellen=3)
+    duktilitaet.protokoll_grenze(p, w, grenze, beiwert=duktilitaet.BEIWERT, f_yd=e["f_yd"])
+    v = Vergleich(verhaeltnis, grenze)
+    v.bedingung(p, T("Druckzonenhöhe gegen ihre Grenze"))
+    return Fallausgang(ausgang=v, begruendung=T("Am Anschnitt."))
 
 
 class Druckzonenhoehe(Fundamentnachweis):
@@ -82,7 +102,7 @@ class Druckzonenhoehe(Fundamentnachweis):
     FELD = "druckzone"
 
     def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang:
-        hindernis = duktilitaet.hindernis([self.fundament.stahl], e.g("f_ck").si)
+        hindernis = duktilitaet.hindernis([self.bauteil.stahl], e.g("f_ck").si)
         if hindernis:
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=hindernis)
         g, bew, r = b.geometrie, b.bewehrung, teil.richtung
@@ -92,18 +112,7 @@ class Druckzonenhoehe(Fundamentnachweis):
         d = d_schreiben(p, w, e, b, r, e["h"])
         if wid is None:
             return Fallausgang(ausgang=VERFEHLT, begruendung=UEBERBEWEHRT)
-        x = w.laenge("x", "x", wid.x)
-        p.wert(x, titel=T("Druckzonenhöhe am Anschnitt, aus dem Spannungsblock der Biegung"),
-               referenz=REFERENZ_BIEGUNG)
-        verhaeltnis = w.zahl("x_d", r"\left(x/d\right)", wid.x / d_si, stellen=3)
-        p.formel(verhaeltnis, r"\frac{@x}{@d}", {"x": x, "d": d},
-                 titel=T("Bezogene Druckzonenhöhe"), name="Bezogene Druckzonenhöhe")
-        grenze = w.zahl("x_d_grenze", r"\left(x/d\right)_{max}",
-                        duktilitaet.grenze(duktilitaet.BEIWERT, e.g("f_yd").si), stellen=3)
-        duktilitaet.protokoll_grenze(p, w, grenze, beiwert=duktilitaet.BEIWERT, f_yd=e["f_yd"])
-        v = Vergleich(verhaeltnis, grenze)
-        v.bedingung(p, T("Druckzonenhöhe gegen ihre Grenze"))
-        return Fallausgang(ausgang=v, begruendung=T("Am Anschnitt."))
+        return druckzone_schreiben(p, w, e, wid.x, d)
 
 
 class ObereBewehrung(Fundamentnachweis):
@@ -178,8 +187,8 @@ class ObereBewehrung(Fundamentnachweis):
                  titel=T("Statische Höhe oben, bis zur Mitte beider Lagen"),
                  name="Statische Höhe oben")
         a_s = bewehrung_je_meter(p, w, e, "phi_o", "s_o", "a_so", "a_{s,o}")
-        M_Rd = biegewiderstand_schreiben(p, w, e, b, form, wid, a_s, d, sohlbreite(e, b, r),
-                                          oben=True)
+        M_Rd = biegewiderstand_schreiben(p, w, e, form, wid, a_s, d, sohlbreite(e, b, r),
+                                         oben=True)
         if M_Rd is None:
             return Fallausgang(ausgang=VERFEHLT, begruendung=UEBERBEWEHRT)
         v = Vergleich(M_Ed, M_Rd)

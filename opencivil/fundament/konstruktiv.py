@@ -4,9 +4,11 @@ opencivil/fundament/konstruktiv.py -- örtliche Pressung, sprödes Versagen und 
 VERANTWORTUNG:
 Die örtliche Pressung unter der Stütze oder Wand, je Kombination der
 Tragsicherheit. Je Richtung oder Lage, ohne Last: sprödes Versagen und
-Mindestbewehrung gegen Risse. Was gewählt ist statt nachgewiesen --
-Stabenden, Abstand der Stäbe, Querbewehrung --, steht in
-:mod:`.ausbildung`, die Überdeckung ist eine Eingabe.
+Mindestbewehrung gegen Risse; was sie schreiben (:func:`rissmoment_schreiben`,
+:func:`risskraft_schreiben`, :func:`gegen_risskraft`), nimmt auch die
+Stützmauer. Was gewählt ist statt nachgewiesen -- Stabenden, Abstand der
+Stäbe, Querbewehrung --, steht in :mod:`.ausbildung`, die Überdeckung ist eine
+Eingabe.
 
 EINHEITEN:
 SI-Basis; der Streifen je Meter.
@@ -14,24 +16,28 @@ SI-Basis; der Streifen je Meter.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Optional
 
+from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import M2, Groesse
 from opencivil.core.nachweis import (
     OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Vergleich,
 )
+from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
+from opencivil.core.wert import Wert
 from opencivil.fundament import schnitte
 from opencivil.fundament.gemeinsam import (
     UEBERBEWEHRT, Fundamentnachweis, a_s_schreiben, bewehrung_je_meter, biegewiderstand_schreiben,
     d_schreiben, fall_des_teils, sohlbreite,
 )
-from opencivil.fundament.geometrie import quer
+from opencivil.fundament.geometrie import Querschnittsform, quer
 from opencivil.fundament.herleitung import kraft, meter, moment
 from opencivil.nachweis import oertliche_pressung, rissgroessen
 from opencivil.nachweis.mindestbewehrung import (
     protokoll_zulaessige_stahlspannung, zulaessige_stahlspannung,
 )
+from opencivil.nachweis.rissanforderung import Rissanforderung
 
 
 REFERENZ_SPROEDE = "SIA 262:2025, 4.3.1.2"
@@ -93,6 +99,77 @@ class OertlichePressung(Fundamentnachweis):
         return Fallausgang(ausgang=v, begruendung=T("Unter der Stütze oder Wand."))
 
 
+def rissmoment_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, form: Querschnittsform,
+                         h: Wert, breite: Optional[Wert]) -> Wert:
+    """
+    Das Rissmoment des Querschnitts ``form`` der Höhe ``h``, mit f_ct,eff nach
+    (99), (100) und t = h/3 -- je Meter, wo ``breite`` fehlt.
+    """
+    streifen, h_si = breite is None, h.groesse.si
+    k_t = rissgroessen.beiwert_dicke(rissgroessen.rissaktive_dicke(h=h_si, zug=False))
+    f_ct = rissgroessen.protokoll_zugfestigkeit(
+        p, w, k_t=k_t, f_ct_eff=k_t * e.g("f_ctm").si, h=h, f_ctm=e["f_ctm"],
+        teiler=rissgroessen.MOMENTENTEILER)
+    if form.rechteck is not None:
+        M_r = moment(w, "M_Riss", "M_{r}", f_ct.groesse.si * form.rechteck * h_si ** 2 / 6.0,
+                     streifen)
+        if streifen:
+            p.formel(M_r, r"@f_ct \cdot \frac{@h^{2}}{6}", {"f_ct": f_ct, "h": h},
+                     titel=T("Rissmoment, je Meter"), referenz=REFERENZ_SPROEDE,
+                     name="Rissmoment")
+        else:
+            p.formel(M_r, r"@f_ct \cdot \frac{@B \cdot @h^{2}}{6}",
+                     {"f_ct": f_ct, "B": breite, "h": h},
+                     titel=T("Rissmoment"), referenz=REFERENZ_SPROEDE, name="Rissmoment")
+        return M_r
+    I = w.wert("I", "I", Groesse.aus_si(form.traegheit, M2 * M2), 5)
+    z_u = meter(w, "z_u", "z_u", form.schwerpunkt)
+    p.wert(I, titel=T("Trägheitsmoment des Querschnitts am Anschnitt"))
+    p.wert(z_u, titel=T("Abstand des Schwerpunkts von der Unterkante"))
+    M_r = moment(w, "M_Riss", "M_{r}", f_ct.groesse.si * form.traegheit / form.schwerpunkt,
+                 streifen)
+    p.formel(M_r, r"@f_ct \cdot \frac{@I}{@z_u}", {"f_ct": f_ct, "I": I, "z_u": z_u},
+             titel=T("Rissmoment"), referenz=REFERENZ_SPROEDE, name="Rissmoment")
+    return M_r
+
+
+def risskraft_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, h: Wert) -> Wert:
+    """Die Kraft, die die gezogene Hälfte eines Bauteils der Dicke ``h`` beim Reissen abgibt, je Meter."""
+    h_si = h.groesse.si
+    h_eff = rissgroessen.rissaktive_dicke(h=h_si, zug=True, begrenzt=True)
+    risskraft = rissgroessen.risskraft_platte(h=h_si, b=1.0, f_ctm=e.g("f_ctm").si, begrenzt=True)
+    h_w = meter(w, "h_eff", "h_{eff}", h_eff)
+    p.formel(h_w, rf"\min\left[@h;\ {rissgroessen.DICKENGRENZE}\,\mathrm{{m}}\right]",
+             {"h": h}, titel=T("Rissaktive Dicke, höchstens 0.5 m"),
+             referenz=rissgroessen.REFERENZ_RANDZONE, name="Rissaktive Dicke")
+    f_ct = rissgroessen.protokoll_zugfestigkeit(
+        p, w, k_t=risskraft.k_t, f_ct_eff=risskraft.f_ct_eff, h=h_w, f_ctm=e["f_ctm"], teiler=1)
+    N_r = kraft(w, "N_Riss", "n_r", risskraft.N_Riss, True)
+    p.formel(N_r, r"\frac{@h}{2} \cdot @f_ct", {"h": h_w, "f_ct": f_ct},
+             titel=T("Risskraft der gezogenen Hälfte, je Meter"),
+             referenz=rissgroessen.REFERENZ_RANDZONE, name="Risskraft")
+    return N_r
+
+
+def gegen_risskraft(p: Protokoll, w: Zwischenwerte, e: Eingaben, N_r: Wert, a_s: Wert,
+                    durchmesser: Wert, anforderung: Rissanforderung) -> Fallausgang:
+    """Die Risskraft gegen die Bewehrung ``a_s`` unter der zulässigen Spannung (Tabelle 17)."""
+    sigma_si = zulaessige_stahlspannung(anforderung=anforderung, f_yk=e.g("f_yk").si,
+                                        E_s=e.g("E_s").si, f_ctm=e.g("f_ctm").si,
+                                        durchmesser=durchmesser.groesse.si)
+    sigma = w.spannung("sigma_s_adm", r"\sigma_{s,adm}", sigma_si)
+    protokoll_zulaessige_stahlspannung(p, sigma, anforderung=anforderung, f_yk=e["f_yk"],
+                                       E_s=e["E_s"], f_ctm=e["f_ctm"],
+                                       durchmesser=durchmesser, basis=w.basis)
+    R = kraft(w, "N_s", "n_s", a_s.groesse.si * sigma_si, True)
+    p.formel(R, r"@a_s \cdot @sigma", {"a_s": a_s, "sigma": sigma},
+             titel=T("Was die Bewehrung unter der zulässigen Spannung trägt"),
+             name="Kraft der Bewehrung")
+    v = Vergleich(N_r, R)
+    v.bedingung(p, T("Bewehrung gegen Risskraft"))
+    return Fallausgang(ausgang=v, begruendung=T("Gegen Risse aus Zwang."))
+
+
 class SproedesVersagen(Fundamentnachweis):
     """
     Sprödes Versagen (SIA 262:2025, 4.3.1.2) je Richtung: der Biegewiderstand
@@ -109,34 +186,10 @@ class SproedesVersagen(Fundamentnachweis):
         form = g.querschnitt(r, g.anschnitt(r))
         wid = schnitte.biegewiderstand(form, bew.a_s(r) * g.B(quer(r)), e.g("f_yd").si,
                                        e.g("f_cd").si, bew.d(r, g.h))
-        k_t = rissgroessen.beiwert_dicke(rissgroessen.rissaktive_dicke(h=g.h, zug=False))
-        f_ct = rissgroessen.protokoll_zugfestigkeit(
-            p, w, k_t=k_t, f_ct_eff=k_t * e.g("f_ctm").si, h=e["h"], f_ctm=e["f_ctm"],
-            teiler=rissgroessen.MOMENTENTEILER)
-        streifen = g.streifen
-        if form.rechteck is not None:
-            M_r = moment(w, "M_Riss", "M_{r}", f_ct.groesse.si * form.rechteck * g.h ** 2 / 6.0,
-                         streifen)
-            if streifen:
-                p.formel(M_r, r"@f_ct \cdot \frac{@h^{2}}{6}", {"f_ct": f_ct, "h": e["h"]},
-                         titel=T("Rissmoment, je Meter"), referenz=REFERENZ_SPROEDE,
-                         name="Rissmoment")
-            else:
-                p.formel(M_r, r"@f_ct \cdot \frac{@B \cdot @h^{2}}{6}",
-                         {"f_ct": f_ct, "B": sohlbreite(e, b, r), "h": e["h"]},
-                         titel=T("Rissmoment"), referenz=REFERENZ_SPROEDE, name="Rissmoment")
-        else:
-            I = w.wert("I", "I", Groesse.aus_si(form.traegheit, M2 * M2), 5)
-            z_u = meter(w, "z_u", "z_u", form.schwerpunkt)
-            p.wert(I, titel=T("Trägheitsmoment des Querschnitts am Anschnitt"))
-            p.wert(z_u, titel=T("Abstand des Schwerpunkts von der Unterkante"))
-            M_r = moment(w, "M_Riss", "M_{r}", f_ct.groesse.si * form.traegheit / form.schwerpunkt,
-                         streifen)
-            p.formel(M_r, r"@f_ct \cdot \frac{@I}{@z_u}", {"f_ct": f_ct, "I": I, "z_u": z_u},
-                     titel=T("Rissmoment"), referenz=REFERENZ_SPROEDE, name="Rissmoment")
+        M_r = rissmoment_schreiben(p, w, e, form, e["h"], sohlbreite(e, b, r))
         d = d_schreiben(p, w, e, b, r, e["h"])
-        M_Rd = biegewiderstand_schreiben(p, w, e, b, form, wid, a_s_schreiben(p, w, e, r), d,
-                                          sohlbreite(e, b, r))
+        M_Rd = biegewiderstand_schreiben(p, w, e, form, wid, a_s_schreiben(p, w, e, r), d,
+                                         sohlbreite(e, b, r))
         if M_Rd is None:
             return Fallausgang(ausgang=VERFEHLT, begruendung=UEBERBEWEHRT)
         v = Vergleich(M_r, M_Rd)
@@ -157,45 +210,17 @@ class Mindestbewehrung(Fundamentnachweis):
     FELD = "mindestbewehrung"
 
     def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang:
-        g = b.geometrie
-        h_eff = rissgroessen.rissaktive_dicke(h=g.h, zug=True, begrenzt=True)
-        risskraft = rissgroessen.risskraft_platte(h=g.h, b=1.0, f_ctm=e.g("f_ctm").si,
-                                                  begrenzt=True)
-        h_w = meter(w, "h_eff", "h_{eff}", h_eff)
-        p.formel(h_w, rf"\min\left[@h;\ {rissgroessen.DICKENGRENZE}\,\mathrm{{m}}\right]",
-                 {"h": e["h"]}, titel=T("Rissaktive Dicke, höchstens 0.5 m"),
-                 referenz=rissgroessen.REFERENZ_RANDZONE, name="Rissaktive Dicke")
-        f_ct = rissgroessen.protokoll_zugfestigkeit(
-            p, w, k_t=risskraft.k_t, f_ct_eff=risskraft.f_ct_eff, h=h_w, f_ctm=e["f_ctm"],
-            teiler=1)
-        N_r = kraft(w, "N_Riss", "n_r", risskraft.N_Riss, True)
-        p.formel(N_r, r"\frac{@h}{2} \cdot @f_ct", {"h": h_w, "f_ct": f_ct},
-                 titel=T("Risskraft der gezogenen Hälfte, je Meter"),
-                 referenz=rissgroessen.REFERENZ_RANDZONE, name="Risskraft")
+        N_r = risskraft_schreiben(p, w, e, e["h"])
         if teil.oben:
             a_s = bewehrung_je_meter(p, w, e, "phi_o", "s_o", "a_so", "a_{s,o}")
             durchmesser = e["phi_o"]
         else:
             a_s = a_s_schreiben(p, w, e, teil.richtung)
             durchmesser = e[f"phi_{teil.richtung.value}"]
-        anforderung = self.fundament.rissanforderung
-        sigma_si = zulaessige_stahlspannung(anforderung=anforderung, f_yk=e.g("f_yk").si,
-                                            E_s=e.g("E_s").si, f_ctm=e.g("f_ctm").si,
-                                            durchmesser=durchmesser.groesse.si)
-        sigma = w.spannung("sigma_s_adm", r"\sigma_{s,adm}", sigma_si)
-        protokoll_zulaessige_stahlspannung(p, sigma, anforderung=anforderung, f_yk=e["f_yk"],
-                                           E_s=e["E_s"], f_ctm=e["f_ctm"],
-                                           durchmesser=durchmesser, basis=w.basis)
-        R = kraft(w, "N_s", "n_s", a_s.groesse.si * sigma_si, True)
-        p.formel(R, r"@a_s \cdot @sigma", {"a_s": a_s, "sigma": sigma},
-                 titel=T("Was die Bewehrung unter der zulässigen Spannung trägt"),
-                 name="Kraft der Bewehrung")
-        v = Vergleich(N_r, R)
-        v.bedingung(p, T("Bewehrung gegen Risskraft"))
-        return Fallausgang(ausgang=v, begruendung=T("Gegen Risse aus Zwang."))
+        return gegen_risskraft(p, w, e, N_r, a_s, durchmesser, self.bauteil.rissanforderung)
 
     def vorweg(self, e, p, b) -> Any:
-        if not self.fundament.oben:
+        if not self.bauteil.oben:
             p.hinweis(T("Ohne obere Bewehrung bleibt die Oberseite unbewehrt: Risse dort begrenzt "
                         "nichts."))
         return None

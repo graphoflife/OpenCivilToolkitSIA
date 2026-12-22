@@ -1,5 +1,5 @@
 ---
-erzeugt: deb167c2b95e
+erzeugt: 4d33c1b034de
 art: formel
 tags: [formel]
 ---
@@ -26,10 +26,6 @@ Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 $$
 A_s = a_{sx} \cdot B_y = 1340\,\mathrm{mm}^{2}/\mathrm{m} \cdot 2.2\,\mathrm{m} = 2949\,\mathrm{mm}^{2}
 $$
-
-## Gebraucht von
-
-- [[Zugkraft der Bewehrung]]
 
 ## Im Code
 

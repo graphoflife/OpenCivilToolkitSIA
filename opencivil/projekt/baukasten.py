@@ -444,17 +444,18 @@ class Baukasten:
         return self._anlegen("erddruecke", name, felder)
 
     def stuetzmauer(self, name: str, beton: Materialangabe = None,
-                    **felder: Any) -> StuetzmauerEintrag:
+                    stahl: Materialangabe = None, **felder: Any) -> StuetzmauerEintrag:
         """
         Eine Winkelstützmauer, je Meter, mit den Vorgaben der Oberfläche, aber
         ohne ihre Startschicht: wer rechnet, gibt die Schichten mit
         ``schicht`` selbst an, von der Oberkante der Mauer an nach unten, bis
-        unter die Sohle. Beton und Wasser sind wie in der Oberfläche die
-        ersten des Projekts. Alles Weitere -- ``H``, ``l_H``, ``q_Q``,
-        ``grundwasser`` ... -- geht als Stichwort an den Eintrag; Masse in m,
-        Winkel in Grad, Auflasten in kN/m², Lasten am Kopf in kN/m und kNm/m.
+        unter die Sohle. Beton, Betonstahl und Wasser sind wie in der
+        Oberfläche die ersten des Projekts. Alles Weitere -- ``H``, ``l_H``,
+        ``q_Q``, ``grundwasser``, ``phi_wh`` ... -- geht als Stichwort an den
+        Eintrag; Masse in m, die der Bewehrung in mm, Winkel in Grad, Auflasten in kN/m², Lasten am Kopf in kN/m und kNm/m.
         """
-        return self._anlegen("stuetzmauern", name, {**self._gewaehlte(beton=beton), **felder})
+        return self._anlegen("stuetzmauern", name,
+                             {**self._gewaehlte(beton=beton, stahl=stahl), **felder})
 
     def lastgebaeude(self, name: str, **felder: Any) -> SchneeWindEintrag:
         """

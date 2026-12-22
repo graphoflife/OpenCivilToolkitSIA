@@ -1657,6 +1657,21 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     0.50 m.
   - **Im Gebrauch** zählt die veränderliche Last mit ψ = 1.0, bis man es
     ändert; der Anteil des Ruhedrucks ist μ = 0.5 wie in der App «Erddruck».
+  - **Die Wand kragt aus der Fussplatte aus.** Auf ihre Rückseite wirkt der
+    Erddruck für Beton und Gebrauch parallel zum Gelände. Boden und Wasser
+    davor und die Normalkraft der Wand helfen; sie zählen nicht.
+  - **Die Fussplatte** nimmt je Gewicht (γ_G,sup, γ_G,inf) jede Auswahl der
+    veränderlichen lotrechten Lasten, mit der Pressung dazu. Waagrechte
+    Kräfte in der Platte zählen nicht, auch der Erdwiderstand nicht.
+  - **Die Querkraft in der Platte hinten** ist schon am Anschnitt
+    nachgewiesen, nicht erst d_v/2 davor: die Platte hängt an der Wand.
+  - **Geschnitten** wird am Anschnitt und an acht Stellen bis zum freien
+    Ende. Alle Stäbe laufen durch und sind voll verankert.
+  - **Die Mindestbewehrung** gegen Zwang gilt für jede der vier Lagen und
+    für die Längseisen je Seite, mit der halben Dicke, höchstens 0.25 m.
+- **Der Druck aus dem Verdichten** hinter der Wand (SIA 267:2013, 12.4.3.6)
+  und die Ecke zwischen Wand und Platte sind nicht gerechnet; ein Hinweis
+  sagt es.
 - **Die Setzung** rechnet nur mit der Pressung unter der Sohle. Die
   Hinterfüllung neben der Fussplatte belastet den Baugrund auch; das sagt
   ihre Herleitung, gerechnet wird es nicht.
@@ -1666,7 +1681,9 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
   null oder positiv.
 - **Was eine neue Mauer mitbringt,** aus keiner Quelle: H = 4 m, Wand
   0.3 m, Fussplatte 0.4 m dick, 0.7 m nach vorn und 2.4 m nach hinten, die
-  Sohle 1.0 m tief, 10 kN/m² veränderlich auf dem Gelände. Mit dem ersten
+  Sohle 1.0 m tief, 10 kN/m² veränderlich auf dem Gelände; ⌀18 alle 150 mm
+  in der Wand hinten und der Platte oben, sonst ⌀14 alle 150 mm,
+  Überdeckung 40 mm, unten 50 mm. Mit dem ersten
   Boden eines neuen Projekts ist sie knapp erfüllt.
 
 ---

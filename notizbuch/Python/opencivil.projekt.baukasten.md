@@ -1,5 +1,5 @@
 ---
-erzeugt: 95e6f47af614
+erzeugt: 063d14d6eb48
 art: modul
 tags: [modul]
 ---
@@ -422,16 +422,16 @@ Masse in m, Winkel in Grad, Auflasten in kN/m².
 #### Baukasten.stuetzmauer
 
 ```python
-def stuetzmauer(self, name: str, beton: Materialangabe=None, **felder: Any) -> StuetzmauerEintrag
+def stuetzmauer(self, name: str, beton: Materialangabe=None, stahl: Materialangabe=None, **felder: Any) -> StuetzmauerEintrag
 ```
 
 Eine Winkelstützmauer, je Meter, mit den Vorgaben der Oberfläche, aber
 ohne ihre Startschicht: wer rechnet, gibt die Schichten mit
 `schicht` selbst an, von der Oberkante der Mauer an nach unten, bis
-unter die Sohle. Beton und Wasser sind wie in der Oberfläche die
-ersten des Projekts. Alles Weitere – `H`, `l_H`, `q_Q`,
-`grundwasser` ... – geht als Stichwort an den Eintrag; Masse in m,
-Winkel in Grad, Auflasten in kN/m², Lasten am Kopf in kN/m und kNm/m.
+unter die Sohle. Beton, Betonstahl und Wasser sind wie in der
+Oberfläche die ersten des Projekts. Alles Weitere – `H`, `l_H`,
+`q_Q`, `grundwasser`, `phi_wh` ... – geht als Stichwort an den
+Eintrag; Masse in m, die der Bewehrung in mm, Winkel in Grad, Auflasten in kN/m², Lasten am Kopf in kN/m und kNm/m.
 
 #### Baukasten.lastgebaeude
 

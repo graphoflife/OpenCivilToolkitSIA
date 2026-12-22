@@ -1,9 +1,9 @@
 ---
-erzeugt: 1133e4fec407
+erzeugt: b71047ebcfe6
 art: thema
 tags: [thema]
 ---
-> [!abstract] Stützmauern
+> [!abstract] Einzelfundamente
 > 6 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln

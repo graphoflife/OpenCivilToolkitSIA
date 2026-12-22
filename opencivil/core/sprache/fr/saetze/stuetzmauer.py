@@ -121,7 +121,6 @@ SAETZE: Dict[str, str] = {
         "[Erddruck:Sg] due [Boden:au] et à [Auflast:le] permanente",
     "Erddruck aus veränderlicher Auflast": "[Erddruck:Sg] due à [Auflast:le] variable",
     "Erddruck für die Standsicherheit": "[Erddruck:Sg] pour la stabilité",
-    "Erddruck im Gebrauch": "[Erddruck:Sg] en service",
     "Erdwiderstand vor dem Fuss": "[Erdwiderstand:Sg] devant le pied",
     "Erdwiderstand vor dem Fuss, R_d": "[Erdwiderstand:Sg] devant le pied, R_d",
     "Fussplatte": "Semelle",
@@ -163,18 +162,6 @@ SAETZE: Dict[str, str] = {
             "entre les deux niveaux d’eau – par défaut, non vérifié dans [Norm:le]."),
     "Höhe der Mauer von der Sohle bis zur Oberkante":
         "Hauteur du mur de [Fundamentsohle:le] jusqu’en haut",
-    (
-        "Im Gebrauch rechnet die Mauer mit dem aktiven Erddruck; die Norm verlangt dort in der "
-        "Regel mindestens den erhöhten ({stelle})."):
-        (
-            "En service, le mur se calcule avec [Erddruck:le] active ; [Norm:le] y exige en règle "
-            "générale au moins la majorée ({stelle})."),
-    (
-        "Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt "
-        "in der Regel mindestens der erhöhte aktive Erddruck ({stelle})."):
-        (
-            "En service, le mur se déplace moins, et on compacte derrière lui : en règle générale,"
-            " au moins [Erddruck:le] active majorée y est valable ({stelle})."),
     (
         "Im Gebrauch, für den Kern: alles einfach, die veränderlichen Lasten mal ψ; eine "
         "veränderliche lotrechte Last zählt nur, wo sie die Ausmitte vergrössert."):
@@ -305,10 +292,6 @@ SAETZE: Dict[str, str] = {
         "derrière depuis le haut du mur, devant depuis le terrain à l’avant",
     "in der Regel aktiv: die Mauer darf sich etwas bewegen":
         "en règle générale active : le mur peut se déplacer un peu",
-    "in der Regel mindestens erhöht aktiv, weil hinter der Mauer verdichtet wird ({stelle})":
-        (
-            "en règle générale au moins active majorée, parce qu’on compacte derrière le mur "
-            "({stelle})"),
     (
         "je Meter Mauer: N drückt nach unten, H schiebt nach vorn, M kippt nach vorn – alle "
         "ungünstig und nicht negativ"):
@@ -375,4 +358,197 @@ SAETZE: Dict[str, str] = {
             "[Fundamentsohle:le] résiste figure sous « [Grundbruch:Sg] et [Setzung:sg] »"),
     "γ_Q": "γ_Q",
     "ψ im Gebrauch": "ψ en service",
+    "Am Anschnitt, Zug: {lage}.": "Au nu, traction : {lage}.",
+    "{s:.2f} m vom Anschnitt, Zug: {lage}.": "À {s:.2f} m du nu, traction : {lage}.",
+    "Beton und Gebrauch": "[Beton:Sg] et service",
+    (
+        "Beton und Gebrauch rechnen mit dem aktiven Erddruck; die Norm verlangt im Gebrauch in der"
+        " Regel mindestens den erhöhten ({stelle})."):
+        (
+            "[Beton:Le] et l’état de service se calculent avec [Erddruck:le] active ; en service, "
+            "[Norm:le] exige en règle générale au moins la majorée ({stelle})."),
+    "Dicke der Wand am Schnitt": "Épaisseur [Wand:du] à [Schnitt:le]",
+    "Die Eisen quer zur Mauer liegen aussen: ihre statische Höhe ist grösser.":
+        (
+            "[Stab:Les] perpendiculaires au mur sont à l’extérieur : leur [statische Höhe:sg] est "
+            "plus grande."),
+    "Die Längseisen liegen aussen: das hält Risse aus Zwang feiner.":
+        (
+            "[Stab:Les] longitudinales sont à l’extérieur : [Riss:les] sous [Zwängung:sg] restent "
+            "plus fines."),
+    (
+        "Die Fussplatte ist mit h_F = {h_F:g} m zu dünn: Überdeckung und Stäbe beider Seiten "
+        "brauchen {tiefe:.3f} m."):
+        (
+            "La semelle avec h_F = {h_F:g} m est trop mince : [Betonüberdeckung:sg] et [Stab:pl] "
+            "des deux faces demandent {tiefe:.3f} m."),
+    (
+        "Die Wand ist mit d_o = {d_o:g} m zu dünn: Überdeckung und Stäbe beider Seiten brauchen "
+        "{tiefe:.3f} m."):
+        (
+            "[Wand:Le] avec d_o = {d_o:g} m est trop mince : [Betonüberdeckung:sg] et [Stab:pl] "
+            "des deux faces demandent {tiefe:.3f} m."),
+    "Die Fälle der Fussplatte: Kräfte an der Sohle und ihre Pressung":
+        "Les cas de la semelle : forces à la base et leur pression",
+    (
+        "Die Längseisen sind weniger als {anteil:.0f} % der Bewehrung quer dazu: {a:.0f} gegen "
+        "{b:.0f} mm²/m ({stelle})."):
+        (
+            "[Stab:Les] longitudinales font moins de {anteil:.0f} % de [Bewehrung:le] "
+            "perpendiculaire : {a:.0f} contre {b:.0f} mm²/m ({stelle})."),
+    (
+        "Die Resultierende verlässt die Sohle ({fall}): so steht die Mauer nicht. Eine breitere "
+        "Fussplatte hilft."):
+        (
+            "La résultante sort de la base ({fall}) : le mur ne tient pas ainsi. Une semelle plus "
+            "large aide."),
+    "Erddruck auf die Rückseite der Wand, charakteristisch, z ab der Oberkante":
+        "[Erddruck:Sg] sur la face arrière [Wand:du], caractéristique, z depuis le haut",
+    "Erddruck für Beton und Gebrauch": "[Erddruck:Sg] pour [Beton:le] et le service",
+    "Erddruck lotrecht am Ende der Fussplatte":
+        "[Erddruck:Sg] verticale à l’extrémité de la semelle",
+    "Fussplatte hinten": "Semelle à l’arrière",
+    "Fussplatte vorn": "Semelle à l’avant",
+    "Fussplatte oben": "Semelle en haut",
+    "Fussplatte unten": "Semelle en bas",
+    "Fussplatte längs": "Semelle, sens longitudinal",
+    "Wand längs": "[Wand:Sg], sens longitudinal",
+    "Wand hinten": "Face arrière [Wand:du]",
+    "Wand vorn": "Face avant [Wand:du]",
+    "Platte oben": "Semelle en haut",
+    "Platte unten": "Semelle en bas",
+    "Längs": "Longitudinal",
+    "Längseisen": "[Stab:Pl] longitudinales",
+    "Geschnitten am Anschnitt und an {n} Stellen bis zum freien Ende; hier die massgebende.":
+        "Vérifié au nu et en {n} endroits jusqu’à l’extrémité libre ; ici le déterminant.",
+    "Geschnitten d_v/2 vom Anschnitt und an {n} Stellen weiter aussen; hier die massgebende.":
+        "Vérifié à d_v/2 du nu et en {n} endroits plus à l’extérieur ; ici le déterminant.",
+    (
+        "Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt "
+        "in der Regel mindestens der erhöhte aktive Erddruck ({stelle}). Mit ihm rechnen auch Wand"
+        " und Fussplatte."):
+        (
+            "En service, le mur se déplace moins, et on compacte derrière lui : en règle générale,"
+            " au moins [Erddruck:le] active majorée y est valable ({stelle}). [Wand:Le] et la "
+            "semelle se calculent aussi avec elle."),
+    "In Wand und Fussplatte, auf jeder Seite": "Dans [Wand:le] et la semelle, sur chaque face",
+    "Kräfte in Wand und Fussplatte": "Forces dans [Wand:le] et la semelle",
+    "Massgebend: {fall}. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».":
+        (
+            "Déterminant : {fall}. La pression correspondante figure sous « Forces dans [Wand:le] "
+            "et la semelle »."),
+    "Moment am Schnitt, mit den Beiwerten": "[Moment:Sg] à [Schnitt:le], avec les coefficients",
+    "Querkraft am Schnitt, mit den Beiwerten":
+        "[Querkraft:Sg] à [Schnitt:le], avec les coefficients",
+    (
+        "Nicht gerechnet sind der Druck, den das Verdichten hinter der Wand gibt ({stelle}), und "
+        "die Ecke: wie die Stäbe der Wand in der Fussplatte verankert sind."):
+        (
+            "Ne sont pas calculés la pression due au compactage derrière [Wand:le] ({stelle}), ni "
+            "[Ecke:le] : comment [Stab:les] [Wand:du] sont ancrées dans la semelle."),
+    "Schnitt durch die Fussplatte, hinter der Rückseite der Wand":
+        "[Schnitt:Sg] dans la semelle, derrière la face arrière [Wand:du]",
+    "Schnitt durch die Fussplatte, vor der Vorderseite der Wand":
+        "[Schnitt:Sg] dans la semelle, devant la face avant [Wand:du]",
+    "Schnitt durch die Wand, über der Oberseite der Fussplatte":
+        "[Schnitt:Sg] dans [Wand:le], au-dessus de la face supérieure de la semelle",
+    "Statische Höhe, die Längseisen liegen aussen":
+        "[statische Höhe:Sg], [Stab:les] longitudinales à l’extérieur",
+    "Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «{lage}» zieht":
+        "Ce qui agit au-delà de [Schnitt:le] ; positif là où cela tend « {lage} »",
+    "Zusammen dreht das Moment sein Vorzeichen: es zieht an der Lage «{lage}».":
+        "Au total, [Moment:le] change de signe : il tend « {lage} ».",
+    "aussen|laengseisen": "à l’extérieur",
+    "innen|laengseisen": "à l’intérieur",
+    "begrenzt Risse aus Zwang": "limite [Riss:les] sous [Zwängung:sg]",
+    (
+        "in Wand und Fussplatte auf jeder Seite dieselben; sie begrenzen Risse, die quer durch die"
+        " Mauer laufen"):
+        (
+            "les mêmes sur chaque face [Wand:du] et de la semelle ; elles limitent [Riss:les] qui "
+            "traversent le mur"),
+    (
+        "in der Regel mindestens erhöht aktiv, weil hinter der Mauer verdichtet wird ({stelle}); "
+        "im Beton mit γ_G,Q"):
+        (
+            "en règle générale au moins active majorée, parce qu’on compacte derrière le mur "
+            "({stelle}) ; dans [Beton:le] avec γ_G,Q"),
+    "trägt den Boden auf der Platte hinter der Wand":
+        "porte [Boden:le] sur la semelle derrière [Wand:le]",
+    "trägt die Pressung unter der Platte vor der Wand":
+        "reprend la pression sous la semelle devant [Wand:le]",
+    "zieht am Fuss der Wand am meisten, dort drückt der Boden":
+        "est le plus tendue au pied [Wand:du], du côté où pousse [Boden:le]",
+    "{fall}, mit: {lasten}": "{fall}, avec : {lasten}",
+    "{fall}, ohne veränderliche lotrechte Last": "{fall}, sans [Last:sg] verticale variable",
+    (
+        "{was}: die Stäbe liegen {s:.0f} mm auseinander, die Norm sieht höchstens {s_max:.0f} mm "
+        "vor ({stelle})."):
+        (
+            "{was} : [Stab:les] sont espacées de {s:.0f} mm, [Norm:le] prévoit au plus {s_max:.0f}"
+            " mm ({stelle})."),
+    "Überdeckung der Wand": "[Betonüberdeckung:Sg] [Wand:du]",
+    "Überdeckung der Wand, vorn und hinten":
+        "[Betonüberdeckung:Sg] [Wand:du], à l’avant et à l’arrière",
+    "Überdeckung der Fussplatte oben": "[Betonüberdeckung:Sg] de la semelle en haut",
+    "Überdeckung der Fussplatte unten": "[Betonüberdeckung:Sg] de la semelle en bas",
+    "Durchmesser der Längseisen": "Diamètre [Stab:des] longitudinales",
+    "Teilung der Längseisen": "[Teilung:Sg] [Stab:des] longitudinales",
+    "Ø Wand hinten": "Ø [Wand:sg] à l’arrière",
+    "Teilung Wand hinten": "[Teilung:Sg] [Wand:sg] à l’arrière",
+    "Durchmesser der Bewehrung in der Wand hinten":
+        "Diamètre de [Bewehrung:le] à l’arrière [Wand:du]",
+    "Teilung der Bewehrung in der Wand hinten":
+        "[Teilung:Sg] de [Bewehrung:le] à l’arrière [Wand:du]",
+    "Ø Wand vorn": "Ø [Wand:sg] à l’avant",
+    "Teilung Wand vorn": "[Teilung:Sg] [Wand:sg] à l’avant",
+    "Durchmesser der Bewehrung in der Wand vorn": "Diamètre de [Bewehrung:le] à l’avant [Wand:du]",
+    "Teilung der Bewehrung in der Wand vorn": "[Teilung:Sg] de [Bewehrung:le] à l’avant [Wand:du]",
+    "Ø Platte oben": "Ø semelle en haut",
+    "Teilung Platte oben": "[Teilung:Sg] semelle en haut",
+    "Durchmesser der Bewehrung in der Fussplatte oben":
+        "Diamètre de [Bewehrung:le] de la semelle en haut",
+    "Teilung der Bewehrung in der Fussplatte oben":
+        "[Teilung:Sg] de [Bewehrung:le] de la semelle en haut",
+    "Ø Platte unten": "Ø semelle en bas",
+    "Teilung Platte unten": "[Teilung:Sg] semelle en bas",
+    "Durchmesser der Bewehrung in der Fussplatte unten":
+        "Diamètre de [Bewehrung:le] de la semelle en bas",
+    "Teilung der Bewehrung in der Fussplatte unten":
+        "[Teilung:Sg] de [Bewehrung:le] de la semelle en bas",
+    (
+        "Die Fussplatte hinten hängt an der Wand, statt auf ihr zu lagern: geschnitten wird darum "
+        "schon am Anschnitt und nicht erst d_v/2 davor (nach Vorgabe, nicht nachgeschlagen), dazu "
+        "an {n} Stellen weiter aussen; hier die massgebende."):
+        (
+            "La semelle à l’arrière est suspendue [Wand:au] au lieu de reposer sur elle : on la "
+            "vérifie donc dès le nu et non seulement à d_v/2 de celui-ci (par défaut, non vérifié "
+            "dans [Norm:le]), et en {n} endroits plus à l’extérieur ; ici le déterminant."),
+    (
+        "Die Fussplatte kragt vor und hinter der Wand aus. Von oben drücken ihr Gewicht, der "
+        "Boden, die Auflast und am hinteren Ende der Erddruck lotrecht, von unten die Pressung und"
+        " der Auftrieb. Gerechnet wird mit γ_G,sup = {sup:.2f} und γ_G,inf = {inf:.2f}, je mit und"
+        " ohne jede veränderliche lotrechte Last mit γ_Q = {Q:.2f}. Waagrechte Kräfte in der "
+        "Platte zählen nicht – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "La semelle dépasse librement devant et derrière [Wand:le]. D’en haut agissent son "
+            "poids, [Boden:le], [Auflast:le] et, à l’extrémité arrière, la part verticale de "
+            "[Erddruck:le] ; d’en bas, la pression et la sous-pression. On calcule avec γ_G,sup = "
+            "{sup:.2f} et γ_G,inf = {inf:.2f}, chaque fois avec et sans chaque [Last:sg] verticale"
+            " variable avec γ_Q = {Q:.2f}. Les forces horizontales dans la semelle ne comptent pas"
+            " – par défaut, non vérifié dans [Norm:le]."),
+    (
+        "Die Wand kragt aus der Fussplatte aus. Auf ihre Rückseite wirkt der Erddruck für Beton "
+        "und Gebrauch, von der Oberkante der Mauer an und parallel zum Gelände, dazu das Wasser "
+        "hinten und was am Kopf wirkt. Boden und Wasser vor der Wand und ihre Normalkraft helfen "
+        "und zählen nicht – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "[Wand:Le] s’élève librement depuis la semelle, où elle est encastrée. Sur sa face "
+            "arrière agit [Erddruck:le] pour [Beton:le] et le service, depuis le haut du mur et "
+            "parallèlement au terrain, ainsi que l’eau à l’arrière et ce qui agit en tête. "
+            "[Boden:Le] et l’eau devant [Wand:le] et son [Normalkraft:sg] aident et ne comptent "
+            "pas – par défaut, non vérifié dans [Norm:le]."),
+    "Hier kragt nichts aus.": "Rien ne dépasse ici.",
+    "Pressung unter der Sohle, bemessen":
+        "Pression sous [Fundamentsohle:le], avec les coefficients",
 }

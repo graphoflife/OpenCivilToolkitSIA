@@ -1,5 +1,5 @@
 ---
-erzeugt: 134bc2fb039f
+erzeugt: a60fb24cc70b
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.2.1.5, Figur 12"
@@ -21,10 +21,10 @@ $$
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-x = \frac{a}{0.85} = \frac{29.1\,\mathrm{mm}}{0.85} = 34.3\,\mathrm{mm}
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
 $$
 
 ## Im Code
@@ -34,8 +34,8 @@ $$
 ## Themen
 
 - [[Biegung]]
-- [[Obere Bewehrung]]
 - [[Sprödes Versagen]]
+- [[Obere Bewehrung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -5,8 +5,8 @@ VERANTWORTUNG:
 Der :class:`StuetzmauerEintrag` als speicherbare Datenklasse: die Masse der
 Mauer, Gelände und Auflast, die Schichten ab der Oberkante der Mauer -- je
 mit Dicke, Boden und Verhalten, wie beim Erddruck --, das Grundwasser hinten
-und vorn, die Lasten am Kopf, welcher Erddruck gilt, und die Beiwerte, dazu
-die des Grundbruchs und s_zul der Setzung, wie beim Fundament. Kombinationen
+und vorn, die Lasten am Kopf, welcher Erddruck gilt, die Bewehrung je Lage
+und längs, und die Beiwerte, dazu die des Grundbruchs und s_zul der Setzung, wie beim Fundament. Kombinationen
 gibt es keine: der Kern bildet sie (:mod:`opencivil.stuetzmauer.kraefte`).
 
 DIE GEBUNDENEN EINTRÄGE:
@@ -25,7 +25,8 @@ und 2.40 m nach hinten, die Sohle 0.80 m unter dem Gelände vorn, dahinter
 waagrechtes Gelände mit q_Q = 10 kN/m² und eine Schicht von 10 m im ersten
 Boden des Projekts, ohne Grundwasser: die Mauer, deren Handrechnung die
 Tests nachrechnen. Der Erddruck aktiv für die Standsicherheit, erhöht aktiv
-im Gebrauch; die Beiwerte aus dem Kern.
+für den Beton und im Gebrauch; die Beiwerte aus dem Kern. Die Bewehrung so,
+dass diese Mauer hält, die Längseisen innen, die Rissanforderung normal.
 """
 
 from __future__ import annotations
@@ -41,6 +42,7 @@ from opencivil.erddruck.werk import Grundwasser
 from opencivil.geotechnik import erddruck as regeln
 from opencivil.geotechnik.tragfaehigkeit import Abscheren
 from opencivil.geotechnik.verhalten import Verhalten
+from opencivil.nachweis.rissanforderung import Rissanforderung
 from opencivil.projekt.boden import MitSchichten
 from opencivil.projekt.eintraege import BauteilEintrag
 from opencivil.projekt.erddruck import ErddruckschichtEintrag
@@ -51,6 +53,7 @@ from opencivil.projekt.meldung import ProjektFehler
 from opencivil.stuetzmauer.bauteil import VORGABEN
 from opencivil.stuetzmauer.geometrie import Form, pruefen
 from opencivil.stuetzmauer.kraefte import Beiwerte, Mauerdruck
+from opencivil.stuetzmauer.schnitte import Laengslage
 
 #: Die Lastbeiwerte des Kerns: eine neue Mauer beginnt mit ihnen.
 _BEIWERTE = Beiwerte()
@@ -69,6 +72,7 @@ class StuetzmauerEintrag(MitSchichten, BauteilEintrag):
     name: str
 
     beton: str = materialfeld("beton")
+    stahl: str = materialfeld("betonstahl")
 
     H: float = bereich(4.0, heisst=T("Höhe H"), einheit=M, ueber=0.0)
     d_o: float = bereich(0.3, heisst=T("Dicke der Wand oben d_o"), einheit=M, ueber=0.0)
@@ -104,11 +108,34 @@ class StuetzmauerEintrag(MitSchichten, BauteilEintrag):
     """Der Erddruck für Kippen, Gleiten und Grundbruch."""
 
     druck_gebrauch: Mauerdruck = Mauerdruck.ERHOEHT
-    """Der Erddruck im Gebrauch, für den Kern und die Setzung."""
+    """Der Erddruck für den Beton und im Gebrauch, für den Kern und die Setzung."""
 
     mu: float = bereich(MU, heisst=T("Anteil des Ruhedrucks μ"), ab=0.0, bis=1.0)
     erdwiderstand: bool = False
     """Ob der Boden vor dem Fuss gegen das Gleiten zählt."""
+
+    c_W: float = bereich(40.0, heisst=T("Überdeckung der Wand c_W"), einheit=MM, ab=0.0)
+    c_o: float = bereich(40.0, heisst=T("Überdeckung oben c_o"), einheit=MM, ab=0.0)
+    c_u: float = bereich(50.0, heisst=T("Überdeckung unten c_u"), einheit=MM, ab=0.0)
+    phi_wh: float = bereich(18.0, heisst=T("Durchmesser Wand hinten ⌀_W,h"), einheit=MM,
+                            ueber=0.0, unter_feld="s_wh")
+    s_wh: float = bereich(150.0, heisst=T("Teilung Wand hinten s_W,h"), einheit=MM, ueber=0.0)
+    phi_wv: float = bereich(14.0, heisst=T("Durchmesser Wand vorn ⌀_W,v"), einheit=MM,
+                            ueber=0.0, unter_feld="s_wv")
+    s_wv: float = bereich(150.0, heisst=T("Teilung Wand vorn s_W,v"), einheit=MM, ueber=0.0)
+    phi_po: float = bereich(18.0, heisst=T("Durchmesser Platte oben ⌀_F,o"), einheit=MM,
+                            ueber=0.0, unter_feld="s_po")
+    s_po: float = bereich(150.0, heisst=T("Teilung Platte oben s_F,o"), einheit=MM, ueber=0.0)
+    phi_pu: float = bereich(14.0, heisst=T("Durchmesser Platte unten ⌀_F,u"), einheit=MM,
+                            ueber=0.0, unter_feld="s_pu")
+    s_pu: float = bereich(150.0, heisst=T("Teilung Platte unten s_F,u"), einheit=MM, ueber=0.0)
+    phi_l: float = bereich(14.0, heisst=T("Durchmesser längs ⌀_l"), einheit=MM, ueber=0.0,
+                           unter_feld="s_l")
+    s_l: float = bereich(150.0, heisst=T("Teilung längs s_l"), einheit=MM, ueber=0.0)
+    laengs: Laengslage = Laengslage.INNEN
+    """Ob die Längseisen innerhalb oder ausserhalb der Eisen quer zur Mauer liegen."""
+
+    rissanforderung: Rissanforderung = Rissanforderung.NORMAL
 
     gamma_G_sup: float = bereich(_BEIWERTE.gamma_G_sup, heisst=T("Lastbeiwert γ_G,sup"), ueber=0.0)
     gamma_G_inf: float = bereich(_BEIWERTE.gamma_G_inf, heisst=T("Lastbeiwert γ_G,inf"), ueber=0.0)
@@ -122,6 +149,7 @@ class StuetzmauerEintrag(MitSchichten, BauteilEintrag):
                                   heisst=T("Lastbeiwert γ_W für das Kippen"), ueber=0.0)
     gamma_M: float = bereich(_BEIWERTE.gamma_M, heisst=T("Widerstandsbeiwert γ_M"), ueber=0.0)
     psi: float = bereich(_BEIWERTE.psi, heisst=T("Anteil ψ im Gebrauch"), ab=0.0, bis=1.0)
+    D_max: float = bereich(32.0, heisst=T("Grösstkorn D_max"), einheit=MM, ueber=0.0)
 
     verhalten: Verhalten = Verhalten.DRAINIERT
     """Womit der Boden unter der Sohle trägt, für Grundbruch und Gleiten."""

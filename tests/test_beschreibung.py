@@ -44,8 +44,10 @@ class TestProjektBeschreibung(unittest.TestCase):
         # beim Fundament Grundbruch, Gleiten und Kippen -- ohne Moment «kein
         # Nachweis» -- und seine Setzung, beim Pfahl
         # äusserer und innerer Widerstand, beim Wohnhaus je Richtung die
-        # Grenze der Grundschwingzeit (39), bei der Stützmauer Kippen und Kern
-        # und, was sie bindet: je zweimal Grundbruch und Gleiten, einmal die Setzung. Die uebrigen rechnen still mit:
+        # Grenze der Grundschwingzeit (39), bei der Stützmauer Kippen und Kern,
+        # im Beton Biegung, Querkraft, Druckzonenhöhe und sprödes Versagen der drei Kragarme und
+        # die Mindestbewehrung der sechs Lagen, und, was sie bindet: je zweimal Grundbruch und
+        # Gleiten, einmal die Setzung. Die uebrigen rechnen still mit:
         # eingeschaltet hat sie niemand, und ungefragt in der Tabelle staenden
         # sie sonst bei jedem Bauteil.
         laut = [u for u in loesung.urteile if not u.still]
@@ -64,7 +66,8 @@ class TestProjektBeschreibung(unittest.TestCase):
         self.assertEqual(sorted(u.fall for u in haus), ["Richtung x", "Richtung y"])
         mauer = [u for u in laut if u.raum.startswith(("stuetzmauer.z1.", "grundbruch.g2.",
                                                        "setzung.w2."))]
-        self.assertEqual(sorted(u.art for u in mauer), ["GB", "GB", "GL", "GL", "KF", "KW", "s"])
+        self.assertEqual(sorted(u.art for u in mauer), ["GB", "GB", "GL", "GL", "KF", "KW"] + ["M"] * 3 + ["MB"] * 6
+                         + ["SV"] * 3 + ["V"] * 3 + ["s"] + ["x/d"] * 3)
         self.assertEqual(len(laut), len(platte) + len(unterzug) + len(fundament) + len(setzung)
                          + len(pfahl) + len(haus) + len(mauer))
         self.assertTrue(all(u.erfuellt for u in laut))
@@ -885,7 +888,8 @@ class TestEinUrteilJeLagennachweis(unittest.TestCase):
                 nachweis, = aufbau.feld(feld).values()
                 lagen = loesung.befund(nachweis).ergebnisse
                 self.assertEqual(len(lagen), 2)                     # beide x-Lagen
-                laut = [u for u in loesung.gefuehrte_urteile if u.art == art]
+                laut = [u for u in loesung.gefuehrte_urteile
+                        if u.art == art and u.raum.startswith("querschnitt.q1.")]
                 self.assertEqual(len(laut), 1)
                 self.assertAlmostEqual(
                     laut[0].erfuellungsgrad.si,

@@ -1,5 +1,5 @@
 ---
-erzeugt: c6759887df18
+erzeugt: 4ea7159ce175
 art: modul
 tags: [modul]
 ---
@@ -11,10 +11,12 @@ tags: [modul]
 
 Die Herleitung zu [[opencivil.stuetzmauer.kraefte#rechne|rechne]], in dieser Folge: was angenommen
 ist, Form und Breite der Sohle; die Gewichte mit ihrer Lage; der Erddruck
-auf die gedachte Ebene, für die Standsicherheit und den Gebrauch, geschrieben
-von [[opencivil.erddruck.herleitung]]; das Wasser; je Sohlfall, was mit
-welchem Beiwert an der Sohle wirkt, und die Pressung; zuletzt die Steifigkeit
-der Fussplatte und was die Rechnung nicht enthält.
+auf die gedachte Ebene, für die Standsicherheit und für Beton und Gebrauch,
+geschrieben von [[opencivil.erddruck.herleitung]]; das Wasser; je
+Sohlfall, was mit welchem Beiwert an der Sohle wirkt, und die Pressung; was
+in Wand und Fussplatte wirkt – die Schnitte schreiben die Nachweise
+([[opencivil.stuetzmauer.beton|.beton]]) –; zuletzt die Steifigkeit der Fussplatte und was die
+Rechnung nicht enthält.
 
 
 ## EINHEITEN
@@ -87,6 +89,22 @@ def _posten(s: Sohle) -> Tuple[List[Zelle], List[Sequence[Zelle]]]
 
 Je Einwirkung N, T und M, charakteristisch, und der Beiwert, mit dem sie zählt.
 
+### _beton
+
+```python
+def _beton(p: Protokoll, b: Befund) -> None
+```
+
+Was in Wand und Fussplatte wirkt; die Schnitte schreiben die Nachweise.
+
+### _plattenfaelle
+
+```python
+def _plattenfaelle(b: Befund) -> Tuple[List[Zelle], List[Sequence[Zelle]]]
+```
+
+Je Fall der Fussplatte N und M an der Sohle und die Pressung vorn und hinten.
+
 ### _steifigkeit
 
 ```python
@@ -100,6 +118,7 @@ Die Fussplatte gegenüber dem Boden (Kap. 11.3): danach rechnet die Setzung.
 
 - `REFERENZ_ERHOEHT = 'SIA 267:2013, 12.4.3.2, 12.4.3.3'`
 - `REFERENZ_ZUSCHLAG = 'SIA 267:2013, 12.4.2.1'`
+- `REFERENZ_VERDICHTEN = 'SIA 267:2013, 12.4.3.6'`
 - `_SOHLFALL = {Sohlfall.SUP: T('Für Grundbruch und Gleiten: das Gewicht ungünstig, …` – Was ein Sohlfall ist, je ein Satz.
 
 ## Braucht
@@ -116,6 +135,7 @@ Die Fussplatte gegenüber dem Boden (Kap. 11.3): danach rechnet die Setzung.
 - [[opencivil.fundament.pressung]]
 - [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.stuetzmauer.kraefte]]
+- [[opencivil.stuetzmauer.schnitte]]
 
 ## Gebraucht von
 

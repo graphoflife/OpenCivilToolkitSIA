@@ -1,5 +1,5 @@
 ---
-erzeugt: df50ae7e6d10
+erzeugt: 6a5b951ddb5f
 art: modul
 tags: [modul]
 ---
@@ -339,4 +339,5 @@ einspringt – `None`, wo neben der Stütze kein 0.5·d_v Platz bleibt.
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.querkraft]]
+- [[opencivil.stuetzmauer.schnitte]]
 - [[opencivil.web.fundamentdaten]]

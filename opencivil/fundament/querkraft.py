@@ -13,22 +13,19 @@ from __future__ import annotations
 
 from typing import Optional
 
-from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import KNM_PRO_M, KN_PRO_M, Groesse
+from opencivil.core.einheiten import KN_PRO_M, Groesse
 from opencivil.core.nachweis import (
     OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Vergleich,
 )
-from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
-from opencivil.core.wert import Wert
 from opencivil.fundament import schnitte
 from opencivil.fundament.gemeinsam import (
-    REFERENZ_BIEGUNG, REFERENZ_PLATTE, Fundamentnachweis, d_platte_schreiben, d_schreiben,
+    REFERENZ_PLATTE, Fundamentnachweis, d_platte_schreiben, d_schreiben, dehnung_schreiben,
     fall_des_teils, hoehe_schreiben, ohne_druck, sohlbreite,
 )
 from opencivil.fundament.herleitung import kraft, meter
 from opencivil.nachweis.querkraft_ohne_buegel import (
-    PLASTISCH, REFERENZ_DEHNUNG, REFERENZ_PLASTISCH, protokoll_ohne_buegel, tau_cd_wert,
+    protokoll_ohne_buegel, tau_cd_wert,
 )
 from opencivil.querschnitt.platte import Richtung
 
@@ -88,7 +85,8 @@ class Querkraft(Fundamentnachweis):
         if punkt.grund:
             p.hinweis(punkt.grund)
             return Fallausgang(ausgang=VERFEHLT, begruendung=punkt.grund)
-        eps = self._dehnung(p, w, e, stelle, streifen)
+        eps = dehnung_schreiben(p, w, e, punkt, M=stelle.M / stelle.breite, m_Rd=stelle.m_Rd,
+                                streifen=streifen)
         v_Rd = w.wert("v_Rd", "v_{Rd}", Groesse.aus_si(punkt.v_Rd, KN_PRO_M), 1)
         protokoll_ohne_buegel(p, w, v_Rd, k_d=punkt.k_d, eps_v=eps, d=d, d_v=d_v, k_g=k_g,
                               tau_cd=tau_cd_wert(w, e), je_meter=True)
@@ -103,33 +101,6 @@ class Querkraft(Fundamentnachweis):
         v.bedingung(p, T("Querkraft gegen Widerstand"))
         return Fallausgang(ausgang=v, begruendung=(T("d_v/2 vom Anschnitt.") if stelle.erster else
                                                    T("Auf der Schräge des Anzugs.")))
-
-    @staticmethod
-    def _dehnung(p: Protokoll, w: Zwischenwerte, e: Eingaben, stelle: schnitte.Querkraftstelle,
-                 streifen: bool) -> Wert:
-        """ε_v aus dem Moment am Schnitt (39), plastisch (41) -- mit den Momenten je Meter."""
-        punkt = stelle.punkt
-        eps = w.dehnung("eps_v", r"\varepsilon_v", punkt.eps_v)
-        if punkt.plastisch:
-            p.formel(eps, rf"{PLASTISCH} \cdot \frac{{@f_yd}}{{@E_s}}",
-                     {"f_yd": e["f_yd"], "E_s": e["E_s"]},
-                     titel=T("Dehnung der Bewehrung: das Moment übersteigt den Biegewiderstand"),
-                     referenz=REFERENZ_PLASTISCH, name="Dehnung der Bewehrung, plastisch")
-            return eps
-        breite = stelle.breite
-        m = w.wert("m_Ed", "m_{Ed}", Groesse.aus_si(stelle.M / breite, KNM_PRO_M), 1)
-        m_Rd = w.wert("m_Rd", "m_{Rd}", Groesse.aus_si(stelle.m_Rd, KNM_PRO_M), 1)
-        if streifen:
-            p.wert(m, titel=T("Moment am Schnitt"))
-        else:
-            p.wert(m, titel=T("Moment am Schnitt, je Meter Breite"))
-        p.wert(m_Rd, titel=T("Biegewiderstand am Schnitt, je Meter Breite"),
-               referenz=REFERENZ_BIEGUNG)
-        p.formel(eps, r"\frac{@f_yd}{@E_s} \cdot \frac{@m}{@m_Rd}",
-                 {"f_yd": e["f_yd"], "E_s": e["E_s"], "m": m, "m_Rd": m_Rd},
-                 titel=T("Dehnung der Bewehrung"), referenz=REFERENZ_DEHNUNG,
-                 name="Dehnung der Bewehrung")
-        return eps
 
 
 class QuerkraftPlatte(Fundamentnachweis):

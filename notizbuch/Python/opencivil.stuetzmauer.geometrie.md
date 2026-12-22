@@ -1,5 +1,5 @@
 ---
-erzeugt: 2a2f3a7f9a3e
+erzeugt: 657b2018d1fe
 art: modul
 tags: [modul]
 ---
@@ -93,6 +93,14 @@ def x_kopf(self) -> float
 
 Die Mitte der Wand an ihrer Oberkante: dort greift eine Last am Kopf an.
 
+#### Form.dicke
+
+```python
+def dicke(self, z: float) -> float
+```
+
+Die Dicke der Wand in der Tiefe z.
+
 #### Form.vorderseite
 
 ```python
@@ -169,6 +177,15 @@ Der Boden auf der Fussplatte vor der Wand, vom Gelände vorn an – keiner,
 wo die Platte bis ans Gelände reicht. `t_w` ist der Spiegel vorn, ab der
 Oberkante der Mauer.
 
+### last_vorn
+
+```python
+def last_vorn(form: Form, schichten: Sequence[Schicht], t: float, t_w: float) -> float
+```
+
+Was der Boden vorn je m² auf die Fussplatte drückt. Über einer geneigten
+Vorderseite liegt dazu ein Keil auf der Wand: er gehört nicht hierher.
+
 
 ## Konstanten
 
@@ -185,3 +202,4 @@ Oberkante der Mauer.
 - [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.stuetzmauer.kraefte]]
+- [[opencivil.stuetzmauer.schnitte]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: b5a8d91d905d
+erzeugt: 3e1ed6534dfe
 art: modul
 tags: [modul]
 ---
@@ -345,6 +345,8 @@ nicht nachrechnen konnte.
 - [[opencivil.fundament.schnitte]]
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.projekt.aufbau.platte]]
+- [[opencivil.stuetzmauer.beton]]
+- [[opencivil.stuetzmauer.schnitte]]
 
 ## Formeln aus diesem Modul
 

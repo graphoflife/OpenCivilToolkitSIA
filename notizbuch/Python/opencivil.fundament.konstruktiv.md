@@ -1,5 +1,5 @@
 ---
-erzeugt: 50d0cb0f41c8
+erzeugt: bc2c06e187cd
 art: modul
 tags: [modul]
 ---
@@ -11,9 +11,11 @@ tags: [modul]
 
 Die örtliche Pressung unter der Stütze oder Wand, je Kombination der
 Tragsicherheit. Je Richtung oder Lage, ohne Last: sprödes Versagen und
-Mindestbewehrung gegen Risse. Was gewählt ist statt nachgewiesen –
-Stabenden, Abstand der Stäbe, Querbewehrung –, steht in
-[[opencivil.fundament.ausbildung|.ausbildung]], die Überdeckung ist eine Eingabe.
+Mindestbewehrung gegen Risse; was sie schreiben ([[opencivil.fundament.konstruktiv#rissmoment_schreiben|rissmoment_schreiben]],
+[[opencivil.fundament.konstruktiv#risskraft_schreiben|risskraft_schreiben]], [[opencivil.fundament.konstruktiv#gegen_risskraft|gegen_risskraft]]), nimmt auch die
+Stützmauer. Was gewählt ist statt nachgewiesen – Stabenden, Abstand der
+Stäbe, Querbewehrung –, steht in [[opencivil.fundament.ausbildung|.ausbildung]], die Überdeckung ist eine
+Eingabe.
 
 
 ## EINHEITEN
@@ -47,6 +49,31 @@ def vorweg(self, e, p, b) -> Any
 ```python
 def ein_teil(self, e, p, w, b, teil, vorweg) -> Fallausgang
 ```
+
+### rissmoment_schreiben
+
+```python
+def rissmoment_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, form: Querschnittsform, h: Wert, breite: Optional[Wert]) -> Wert
+```
+
+Das Rissmoment des Querschnitts `form` der Höhe `h`, mit f_ct,eff nach
+(99), (100) und t = h/3 – je Meter, wo `breite` fehlt.
+
+### risskraft_schreiben
+
+```python
+def risskraft_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, h: Wert) -> Wert
+```
+
+Die Kraft, die die gezogene Hälfte eines Bauteils der Dicke `h` beim Reissen abgibt, je Meter.
+
+### gegen_risskraft
+
+```python
+def gegen_risskraft(p: Protokoll, w: Zwischenwerte, e: Eingaben, N_r: Wert, a_s: Wert, durchmesser: Wert, anforderung: Rissanforderung) -> Fallausgang
+```
+
+Die Risskraft gegen die Bewehrung `a_s` unter der zulässigen Spannung (Tabelle 17).
 
 ### SproedesVersagen
 
@@ -102,28 +129,33 @@ def vorweg(self, e, p, b) -> Any
 
 ## Braucht
 
+- [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
+- [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.wert]]
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.geometrie]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.schnitte]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.oertliche_pressung]]
+- [[opencivil.nachweis.rissanforderung]]
 - [[opencivil.nachweis.rissgroessen]]
 
 ## Gebraucht von
 
 - [[opencivil.fundament.nachweise]]
+- [[opencivil.stuetzmauer.beton]]
 
 ## Formeln aus diesem Modul
 
 - [[Beiwert der örtlichen Pressung]] · `OertlichePressung.ein_teil`
 - [[Erhöhte Druckfestigkeit]] · `OertlichePressung.ein_teil`
-- [[Kraft der Bewehrung]] · `Mindestbewehrung.ein_teil`
+- [[Kraft der Bewehrung]] · `gegen_risskraft`
 - [[Pressung unter der Stütze]] · `OertlichePressung.ein_teil`
-- [[Rissaktive Dicke]] · `Mindestbewehrung.ein_teil`
-- [[Risskraft]] · `Mindestbewehrung.ein_teil`
-- [[Rissmoment]] · `SproedesVersagen.ein_teil`
+- [[Rissaktive Dicke]] · `risskraft_schreiben`
+- [[Risskraft]] · `risskraft_schreiben`
+- [[Rissmoment]] · `rissmoment_schreiben`
 - [[Seite der Verteilfläche]] · `OertlichePressung.ein_teil`

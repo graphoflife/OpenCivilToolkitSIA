@@ -1,5 +1,5 @@
 ---
-erzeugt: 178651a8b2b8
+erzeugt: e2122c593860
 art: modul
 tags: [modul]
 ---
@@ -320,10 +320,11 @@ def beschreibung(self) -> str
 - [[opencivil.erddruck.herleitung]]
 - [[opencivil.ergebnis]]
 - [[opencivil.fundament.bauteil]]
+- [[opencivil.fundament.biegung]]
 - [[opencivil.fundament.durchstanzen]]
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.herleitung]]
-- [[opencivil.fundament.querkraft]]
+- [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.uebersicht]]
 - [[opencivil.geotechnik.ausmitte]]
 - [[opencivil.geotechnik.boden]]
@@ -407,6 +408,7 @@ def beschreibung(self) -> str
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stahlbau.stabilitaet]]
+- [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.web.diagrammdaten]]

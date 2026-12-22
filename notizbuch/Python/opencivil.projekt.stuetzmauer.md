@@ -1,5 +1,5 @@
 ---
-erzeugt: e8ff8c3a7875
+erzeugt: bbfaf3276b51
 art: modul
 tags: [modul]
 ---
@@ -12,8 +12,8 @@ tags: [modul]
 Der [[opencivil.projekt.stuetzmauer#StuetzmauerEintrag|StuetzmauerEintrag]] als speicherbare Datenklasse: die Masse der
 Mauer, Gelände und Auflast, die Schichten ab der Oberkante der Mauer – je
 mit Dicke, Boden und Verhalten, wie beim Erddruck –, das Grundwasser hinten
-und vorn, die Lasten am Kopf, welcher Erddruck gilt, und die Beiwerte, dazu
-die des Grundbruchs und s_zul der Setzung, wie beim Fundament. Kombinationen
+und vorn, die Lasten am Kopf, welcher Erddruck gilt, die Bewehrung je Lage
+und längs, und die Beiwerte, dazu die des Grundbruchs und s_zul der Setzung, wie beim Fundament. Kombinationen
 gibt es keine: der Kern bildet sie ([[opencivil.stuetzmauer.kraefte]]).
 
 
@@ -38,7 +38,8 @@ und 2.40 m nach hinten, die Sohle 0.80 m unter dem Gelände vorn, dahinter
 waagrechtes Gelände mit q_Q = 10 kN/m² und eine Schicht von 10 m im ersten
 Boden des Projekts, ohne Grundwasser: die Mauer, deren Handrechnung die
 Tests nachrechnen. Der Erddruck aktiv für die Standsicherheit, erhöht aktiv
-im Gebrauch; die Beiwerte aus dem Kern.
+für den Beton und im Gebrauch; die Beiwerte aus dem Kern. Die Bewehrung so,
+dass diese Mauer hält, die Längseisen innen, die Rissanforderung normal.
 
 ## Inhalt
 
@@ -58,6 +59,7 @@ Eine Winkelstützmauer mit ihrem Boden, je Meter – siehe Dateikopf.
 - `kennung: str`
 - `name: str`
 - `beton: str = materialfeld('beton')`
+- `stahl: str = materialfeld('betonstahl')`
 - `H: float = bereich(4.0, heisst=T('Höhe H'), einheit=M, ueber=0.0)`
 - `d_o: float = bereich(0.3, heisst=T('Dicke der Wand oben d_o'), einheit=M, ueber=0.…`
 - `d_u: float = bereich(0.3, heisst=T('Dicke der Wand unten d_u'), einheit=M, ueber=0…`
@@ -79,9 +81,24 @@ Eine Winkelstützmauer mit ihrem Boden, je Meter – siehe Dateikopf.
 - `H_Q: float = bereich(0.0, heisst=T('Waagrechte Kraft H_Q'), einheit=KN_PRO_M, ab=0…`
 - `M_Q: float = bereich(0.0, heisst=T('Moment M_Q'), einheit=KNM_PRO_M, ab=0.0)`
 - `druck: Mauerdruck = Mauerdruck.AKTIV` – Der Erddruck für Kippen, Gleiten und Grundbruch.
-- `druck_gebrauch: Mauerdruck = Mauerdruck.ERHOEHT` – Der Erddruck im Gebrauch, für den Kern und die Setzung.
+- `druck_gebrauch: Mauerdruck = Mauerdruck.ERHOEHT` – Der Erddruck für den Beton und im Gebrauch, für den Kern und die Setzung.
 - `mu: float = bereich(MU, heisst=T('Anteil des Ruhedrucks μ'), ab=0.0, bis=1.0)`
 - `erdwiderstand: bool = False` – Ob der Boden vor dem Fuss gegen das Gleiten zählt.
+- `c_W: float = bereich(40.0, heisst=T('Überdeckung der Wand c_W'), einheit=MM, ab=0.…`
+- `c_o: float = bereich(40.0, heisst=T('Überdeckung oben c_o'), einheit=MM, ab=0.0)`
+- `c_u: float = bereich(50.0, heisst=T('Überdeckung unten c_u'), einheit=MM, ab=0.0)`
+- `phi_wh: float = bereich(18.0, heisst=T('Durchmesser Wand hinten ⌀_W,h'), einheit=MM, …`
+- `s_wh: float = bereich(150.0, heisst=T('Teilung Wand hinten s_W,h'), einheit=MM, ueb…`
+- `phi_wv: float = bereich(14.0, heisst=T('Durchmesser Wand vorn ⌀_W,v'), einheit=MM, ue…`
+- `s_wv: float = bereich(150.0, heisst=T('Teilung Wand vorn s_W,v'), einheit=MM, ueber…`
+- `phi_po: float = bereich(18.0, heisst=T('Durchmesser Platte oben ⌀_F,o'), einheit=MM, …`
+- `s_po: float = bereich(150.0, heisst=T('Teilung Platte oben s_F,o'), einheit=MM, ueb…`
+- `phi_pu: float = bereich(14.0, heisst=T('Durchmesser Platte unten ⌀_F,u'), einheit=MM,…`
+- `s_pu: float = bereich(150.0, heisst=T('Teilung Platte unten s_F,u'), einheit=MM, ue…`
+- `phi_l: float = bereich(14.0, heisst=T('Durchmesser längs ⌀_l'), einheit=MM, ueber=0.…`
+- `s_l: float = bereich(150.0, heisst=T('Teilung längs s_l'), einheit=MM, ueber=0.0)`
+- `laengs: Laengslage = Laengslage.INNEN` – Ob die Längseisen innerhalb oder ausserhalb der Eisen quer zur Mauer liegen.
+- `rissanforderung: Rissanforderung = Rissanforderung.NORMAL`
 - `gamma_G_sup: float = bereich(_BEIWERTE.gamma_G_sup, heisst=T('Lastbeiwert γ_G,sup'), ueber…`
 - `gamma_G_inf: float = bereich(_BEIWERTE.gamma_G_inf, heisst=T('Lastbeiwert γ_G,inf'), ueber…`
 - `gamma_G_kipp: float = bereich(_BEIWERTE.gamma_G_kipp, heisst=T('Lastbeiwert γ_G,inf für das…`
@@ -92,6 +109,7 @@ Eine Winkelstützmauer mit ihrem Boden, je Meter – siehe Dateikopf.
 - `gamma_W_kipp: float = bereich(_BEIWERTE.gamma_W_kipp, heisst=T('Lastbeiwert γ_W für das Kip…`
 - `gamma_M: float = bereich(_BEIWERTE.gamma_M, heisst=T('Widerstandsbeiwert γ_M'), ueber=…`
 - `psi: float = bereich(_BEIWERTE.psi, heisst=T('Anteil ψ im Gebrauch'), ab=0.0, bis=…`
+- `D_max: float = bereich(32.0, heisst=T('Grösstkorn D_max'), einheit=MM, ueber=0.0)`
 - `verhalten: Verhalten = Verhalten.DRAINIERT` – Womit der Boden unter der Sohle trägt, für Grundbruch und Gleiten.
 - `abscheren: Abscheren = Abscheren.ALLGEMEIN`
 - `gamma_phi: float = bereich(1.2, heisst=T('Partialfaktor γ_φ'), ueber=0.0)`
@@ -192,6 +210,7 @@ Der Titel über der Herkunft eines gebundenen Eintrags.
 - [[opencivil.geotechnik.erddruck]]
 - [[opencivil.geotechnik.tragfaehigkeit]]
 - [[opencivil.geotechnik.verhalten]]
+- [[opencivil.nachweis.rissanforderung]]
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.erddruck]]
@@ -202,6 +221,7 @@ Der Titel über der Herkunft eines gebundenen Eintrags.
 - [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.stuetzmauer.geometrie]]
 - [[opencivil.stuetzmauer.kraefte]]
+- [[opencivil.stuetzmauer.schnitte]]
 
 ## Gebraucht von
 

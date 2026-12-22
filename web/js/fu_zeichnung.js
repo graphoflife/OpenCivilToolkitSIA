@@ -22,7 +22,8 @@
 import { karte } from './bausteine.js';
 import { auswahl, el, svgEl } from './dom.js';
 import {
-  BREITE, bildflaeche, kasten, legende, linie, mass, schraffur, text, textzeile, vieleck, wasserzeichen, zahl,
+  BREITE, bildflaeche, kasten, legende, linie, mass, schraffur, staebe, text, textzeile, vieleck, wasserzeichen,
+  zahl,
 } from './gb_skizze.js';
 import { t } from './sprache.js';
 import { aendern, ansichtVon, eintragVon, zustand } from './zustand.js';
@@ -144,18 +145,7 @@ function schnittbild(name, s, fall, groesste) {
     );
   }
   zeichne(vieleck(schnitt.umriss.map(px), 'gb-fundament'));
-  // Die Bewehrung, so dick wie ihr Durchmesser, doch sichtbar.
-  for (const lage of s.bewehrung || []) {
-    const dicke = Math.max(1.6, lage.phi * k);
-    if (lage.linie) {
-      const stab = linie(lage.linie.map(px), 'fu-stab');
-      stab.setAttribute('stroke-width', dicke.toFixed(1));
-      zeichne(stab);
-    }
-    for (const [cx, cy] of (lage.punkte || []).map(px)) {
-      zeichne(svgEl('circle', { cx: cx.toFixed(1), cy: cy.toFixed(1), r: (dicke / 2 + 0.4).toFixed(1), class: 'fu-stabpunkt' }));
-    }
-  }
+  zeichne(...staebe(s.bewehrung || [], px, k));
   const c = stuetze.c_x;
   zeichne(vieleck([[-c / 2, schnitt.h], [c / 2, schnitt.h], [c / 2, kopf], [-c / 2, kopf]].map(px),
     'fu-stuetze'));

@@ -1,5 +1,5 @@
 ---
-erzeugt: b23b3a23a510
+erzeugt: a1eefd784ada
 art: modul
 tags: [modul]
 ---
@@ -499,4 +499,5 @@ Kern nie mit einer unmöglichen Form rechnet.
 - [[opencivil.fundament.nachweise]]
 - [[opencivil.fundament.schnitte]]
 - [[opencivil.projekt.fundament]]
+- [[opencivil.stuetzmauer.schnitte]]
 - [[opencivil.web.fundamentdaten]]

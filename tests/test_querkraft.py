@@ -652,7 +652,8 @@ class TestNachweisMitBuegeln(unittest.TestCase):
 
         projekt = projekt_mit_buegeln()
         aufbau = projekt.aufbauen()
-        loesung = aufbau.werk.loese(*aufbau.alle_nachweisziele())
+        loesung = aufbau.werk.loese(*(z for z in aufbau.alle_nachweisziele()
+                                      if z.startswith("querschnitt.")))
         titel = [b.titel for b in loesung.protokoll.alle_bloecke()
                  if isinstance(b, GleichungBlock)]
         for erwartet in ("Querschnitt eines Bügelschenkels", "Widerstand der Bügel",

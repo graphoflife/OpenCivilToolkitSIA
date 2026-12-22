@@ -1,5 +1,5 @@
 ---
-erzeugt: 3842761ec91f
+erzeugt: 9a9799580c71
 art: modul
 tags: [modul]
 ---
@@ -190,6 +190,10 @@ def vollstaendig() -> List[Thema]
 
 Jede Formel des Werkzeugs, zum Nachschlagen – gleich, welches Projekt
 offen ist und welche Nachweise darin laufen. Aus [[opencivil.bericht.formelsammlung#laeufe|laeufe]].
+
+Ein Thema, das mehrere Bauteile brauchen, steht beim ersten im Baum: das
+Prüfprojekt führt jeden Nachweis, in dieser Folge. Im Beispielprojekt
+allein stünde die Querkraft der Platte bei der Stützmauer.
 
 ### anfuegen
 

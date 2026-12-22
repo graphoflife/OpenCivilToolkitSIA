@@ -539,4 +539,10 @@ SAETZE: Dict[str, str] = {
     "Kern|sohle": "[Querschnittskern:Sg]",
     "Gewicht ungünstig": "Poids défavorable",
     "Gewicht günstig": "Poids favorable",
+    (
+        "Bewehrung: Wand hinten {wh}, vorn {wv}; Fussplatte oben {po}, unten {pu}; längs {l} auf "
+        "jeder Seite."):
+        (
+            "[Bewehrung:Sg] : [Wand:sg] à l’arrière {wh}, à l’avant {wv} ; semelle en haut {po}, "
+            "en bas {pu} ; longitudinale {l} sur chaque face."),
 }

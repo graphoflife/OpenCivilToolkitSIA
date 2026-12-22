@@ -8,7 +8,7 @@ Körper sein Gewicht und wo es angreift, und je Sohlfall die Pressung unter
 der Sohle -- x ab der Vorderkante nach hinten --, die Resultierende und der
 Erddruck, der dort gilt: je Strecke der Druck aus Boden, veränderlicher
 Auflast und Wasser an der gedachten Ebene, die Tiefe ab der Oberkante der
-Mauer. Dazu die Legende unter dem Bild (:mod:`opencivil.web.anzeige`) und
+Mauer --, dazu die Bewehrung als Linien und Punkte. Dazu die Legende unter dem Bild (:mod:`opencivil.web.anzeige`) und
 die Hinweise des Kerns. Mauer, Gelände, Schichten und Wasserspiegel liest
 die Oberfläche aus dem Eintrag: so steht die Mauer auch da, solange sie
 nicht rechnet.
@@ -29,8 +29,12 @@ from opencivil.erddruck.werk import Grundwasser
 from opencivil.projekt import Aufbau
 from opencivil.stuetzmauer.hilfe import HILFE
 from opencivil.stuetzmauer.kraefte import Befund, Mauerdruck, Sohle, Sohlfall
+from opencivil.stuetzmauer.schnitte import Betonbefund, Laengslage, Lage
 from opencivil.web.anzeige import si, zahlformel, zeile
 
+
+#: So viele Längseisen zeichnet eine Lage höchstens.
+HOECHSTENS_GEZEICHNET = 400
 
 #: Der Sohlfall auf dem Schalter über dem Bild; was er heisst, steht darüber.
 KNOPF = {Sohlfall.SUP: T("Gewicht ungünstig"), Sohlfall.INF: T("Gewicht günstig"),
@@ -40,7 +44,7 @@ KNOPF = {Sohlfall.SUP: T("Gewicht ungünstig"), Sohlfall.INF: T("Gewicht günsti
 
 def leer(meldungen: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Eine Mauer, die nicht rechnet: nichts vom Kern, nur die Meldungen, warum."""
-    return {"gerechnet": False, "koerper": [], "faelle": [], "legende": [],
+    return {"gerechnet": False, "koerper": [], "bewehrung": [], "faelle": [], "legende": [],
             "meldungen": meldungen}
 
 
@@ -52,10 +56,49 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     return {
         "gerechnet": True,
         "koerper": [{"zeichen": k.zeichen, "G": k.G, "x": k.x} for k in befund.koerper],
+        "bewehrung": _bewehrung(befund.beton),
         "faelle": [_fall(befund, s) for s in befund.sohlen.values()],
         "legende": _legende(befund),
         "meldungen": [m.als_dict() for m in befund.meldungen],
     }
+
+
+def _bewehrung(b: Betonbefund) -> List[Dict[str, Any]]:
+    """
+    Die Stäbe im Schnitt, in m wie die Mauer, je mit ihrem Durchmesser: je
+    Lage eine Linie, die der Wand gerade in die Fussplatte hinein, und die
+    Längseisen daran als Punkte im Abstand s_l. Wie die Stäbe enden und um
+    die Ecke gehen, rechnet der Kern nicht -- darum zeichnet sie das Bild
+    gerade.
+    """
+    bew, form = b.bewehrung, b.mauer.form
+    aussen = bew.laengs is Laengslage.AUSSEN
+    tief = form.H - bew.c[Lage.PLATTE_UNTEN]
+    heraus: List[Dict[str, Any]] = []
+    for lage in Lage:
+        phi, c = bew.phi[lage], bew.c[lage]
+
+        def stelle(anteil: float, achse: float) -> List[float]:
+            """Ein Punkt der Lage: wie weit auf ihr, und seine Achse unter der Oberfläche des Betons."""
+            if lage.wand:
+                z = c + anteil * (tief - c)
+                return ([form.x_R - achse, z] if lage is Lage.WAND_HINTEN
+                        else [form.vorderseite(min(z, form.h_W)) + achse, z])
+            oben = lage is Lage.PLATTE_OBEN
+            return [c + anteil * (form.B - 2.0 * c), form.h_W + achse if oben else form.H - achse]
+
+        laenge = tief - c if lage.wand else form.B - 2.0 * c
+        if laenge <= 0.0:
+            continue
+        achse = c + phi / 2.0 + (bew.phi_l if aussen else 0.0)
+        laengs = achse + (phi + bew.phi_l) / (-2.0 if aussen else 2.0)
+        knick = [form.h_W] if lage is Lage.WAND_VORN else []
+        anteile = [0.0, *((z - c) / laenge for z in knick), 1.0]
+        n = min(int(laenge / bew.s_l) + 1, HOECHSTENS_GEZEICHNET)
+        heraus += [{"linie": [stelle(a, achse) for a in anteile], "phi": phi},
+                   {"punkte": [stelle(i * bew.s_l / laenge, laengs) for i in range(n)],
+                    "phi": bew.phi_l}]
+    return heraus
 
 
 def _fall(befund: Befund, s: Sohle) -> Dict[str, Any]:
@@ -109,6 +152,13 @@ def _legende(befund: Befund) -> List[list]:
     zeilen.append(zeile(T("Die Pfeile sind die Gewichte, charakteristisch; unter der Sohle die "
                           "Pressung mit den Beiwerten des gewählten Falls und wo ihre "
                           "Resultierende steht. Alles je Meter Mauer.")))
+    bew = befund.beton.bewehrung
+    stab = {lage: f"⌀{bew.phi[lage] * 1e3:g}@{bew.s[lage] * 1e3:g}" for lage in Lage}
+    zeilen.append(zeile(T("Bewehrung: Wand hinten {wh}, vorn {wv}; Fussplatte oben {po}, unten "
+                          "{pu}; längs {l} auf jeder Seite.", wh=stab[Lage.WAND_HINTEN],
+                          wv=stab[Lage.WAND_VORN], po=stab[Lage.PLATTE_OBEN],
+                          pu=stab[Lage.PLATTE_UNTEN],
+                          l=f"⌀{bew.phi_l * 1e3:g}@{bew.s_l * 1e3:g}")))
     return zeilen
 
 
@@ -117,5 +167,6 @@ def katalog() -> Dict[str, Any]:
     return {
         "druecke": stellungen(Mauerdruck, bild="erddruckart"),
         "grundwasser": stellungen(Grundwasser),
+        "laengs": stellungen(Laengslage),
         "hilfe": HILFE,
     }

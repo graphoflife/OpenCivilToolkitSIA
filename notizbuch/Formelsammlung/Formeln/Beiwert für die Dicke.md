@@ -1,5 +1,5 @@
 ---
-erzeugt: f94352968e3c
+erzeugt: 7326e8e94b56
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.4.1.3, (100)"
@@ -10,34 +10,34 @@ normstelle: "SIA 262:2025, 4.4.1.3, (100)"
 *In der Herleitung: «Beiwert für die Plattendicke»*
 
 $$
-k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+k_t = \frac{1}{1 + 0.5 \cdot d_u/3} \quad \left(d_u\ \text{in}\ \mathrm{m}\right)
 $$
 
 *In der Herleitung: «Beiwert für die Plattendicke»*
 
 $$
-k_t = \frac{1}{1 + 0.5 \cdot h/3} \quad \left(h\ \text{in}\ \mathrm{m}\right)
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $h_{eff}$ | – | mm | [[Rissaktive Plattendicke]], [[Rissaktive Dicke]] |
-| $h$ | Plattendicke | mm | Vorgabe, Zwischenwert |
+| $d_u$ | Dicke der Wand unten, an der Fussplatte | m | Vorgabe |
+| $h_{eff}$ | – | m | [[Rissaktive Dicke]], [[Rissaktive Plattendicke]] |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot d_u/3} = \frac{1}{1 + 0.5 \cdot 0.3/3} = 0.952 \quad \left(d_u\ \text{in}\ \mathrm{m}\right)
+$$
+
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.3} = 0.87 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
-$$
-
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
-
-$$
-k_t = \frac{1}{1 + 0.5 \cdot h/3} = \frac{1}{1 + 0.5 \cdot 0.3/3} = 0.952 \quad \left(h\ \text{in}\ \mathrm{m}\right)
 $$
 
 ## Gebraucht von
@@ -50,12 +50,12 @@ $$
 
 ## Themen
 
-- [[Zwängung auf Normalkraft]]
 - [[Sprödes Versagen]]
+- [[Mindestbewehrung gegen Risse]]
+- [[Zwängung auf Normalkraft]]
 - [[Sprödes Versagen unter Zug]]
 - [[Zwängung auf Biegung]]
 - [[Sprödes Versagen je Richtung]]
-- [[Mindestbewehrung gegen Risse]]
 - [[Spannung-Dehnung-Analyse]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

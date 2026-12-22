@@ -1,5 +1,5 @@
 ---
-erzeugt: 15484de982f2
+erzeugt: 80410169ca0b
 art: thema
 tags: [thema]
 ---
@@ -16,17 +16,17 @@ Ein zu schwach bewehrter Querschnitt reisst und versagt im selben Augenblick. Na
 
 1. [[Beiwert für die Dicke]]
 2. [[Wirksame Zugfestigkeit]]
-3. [[Rissmoment des ungerissenen Querschnitts]]
-4. [[Erfüllungsgrad]]
-5. [[Rissmoment]]
-6. [[Statische Höhe]]
-7. [[Bewehrung je Meter]]
-8. [[Bewehrung über die Breite]]
-9. [[Zugkraft der Bewehrung]]
-10. [[Tiefe des Spannungsblocks]]
-11. [[Druckzonenhöhe aus dem Spannungsblock]]
-12. [[Innerer Hebelarm]]
-13. [[Biegewiderstand]]
+3. [[Rissmoment]]
+4. [[Statische Höhe]]
+5. [[Bewehrung je Meter]]
+6. [[Zugkraft der Bewehrung]]
+7. [[Tiefe des Spannungsblocks]]
+8. [[Druckzonenhöhe aus dem Spannungsblock]]
+9. [[Innerer Hebelarm]]
+10. [[Biegewiderstand]]
+11. [[Erfüllungsgrad]]
+12. [[Rissmoment des ungerissenen Querschnitts]]
+13. [[Bewehrung über die Breite]]
 14. [[Gedrückte Fläche]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

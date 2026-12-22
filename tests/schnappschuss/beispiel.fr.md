@@ -1,6 +1,6 @@
 # Beispiel
 
-343 calculs effectués, 472 valeurs déterminées.
+362 calculs effectués, 504 valeurs déterminées.
 
 ## Développement
 
@@ -4986,6 +4986,84 @@ $$
 \mu = 0.5
 $$
 
+**Enrobage de la paroi, à l’avant et à l’arrière**
+
+$$
+c_W = 40\,\mathrm{mm}
+$$
+
+**Enrobage de la semelle en haut**
+
+$$
+c_o = 40\,\mathrm{mm}
+$$
+
+**Enrobage de la semelle en bas**
+
+$$
+c_u = 50\,\mathrm{mm}
+$$
+
+**Diamètre de l’armature à l’arrière de la paroi**
+
+$$
+\varnothing_{W,h} = 18\,\mathrm{mm}
+$$
+
+**Espacement de l’armature à l’arrière de la paroi**
+
+$$
+s_{W,h} = 150\,\mathrm{mm}
+$$
+
+**Diamètre de l’armature à l’avant de la paroi**
+
+$$
+\varnothing_{W,v} = 14\,\mathrm{mm}
+$$
+
+**Espacement de l’armature à l’avant de la paroi**
+
+$$
+s_{W,v} = 150\,\mathrm{mm}
+$$
+
+**Diamètre de l’armature de la semelle en haut**
+
+$$
+\varnothing_{F,o} = 18\,\mathrm{mm}
+$$
+
+**Espacement de l’armature de la semelle en haut**
+
+$$
+s_{F,o} = 150\,\mathrm{mm}
+$$
+
+**Diamètre de l’armature de la semelle en bas**
+
+$$
+\varnothing_{F,u} = 14\,\mathrm{mm}
+$$
+
+**Espacement de l’armature de la semelle en bas**
+
+$$
+s_{F,u} = 150\,\mathrm{mm}
+$$
+
+**Diamètre des barres longitudinales**
+
+$$
+\varnothing_l = 14\,\mathrm{mm}
+$$
+
+**Espacement des barres longitudinales**
+
+$$
+s_l = 150\,\mathrm{mm}
+$$
+
 **Coefficient de charge du poids, défavorable** *(SIA 260:2013, tableau 1)*
 
 $$
@@ -5020,6 +5098,12 @@ $$
 
 $$
 \psi = 1
+$$
+
+**Diamètre maximal du granulat**
+
+$$
+D_{max} = 32\,\mathrm{mm}
 $$
 
 **Épaisseur de Couche 1**
@@ -5231,9 +5315,9 @@ $$
 | Eau | $0.0$ | $0.0$ | – | – |
 | Total | $58.4$ | $0.0$ | $2.43$ | – |
 
-### Pression des terres en service
+### Pression des terres pour le béton et le service
 
-En service, le mur se déplace moins, et on compacte derrière lui : en règle générale, au moins la pression des terres active majorée y est valable (SIA 267:2013, 12.4.3.2, 12.4.3.3).
+En service, le mur se déplace moins, et on compacte derrière lui : en règle générale, au moins la pression des terres active majorée y est valable (SIA 267:2013, 12.4.3.2, 12.4.3.3). La paroi et la semelle se calculent aussi avec elle.
 
 #### Paroi et sol
 
@@ -5570,6 +5654,30 @@ $$
 \sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{247.1\,\mathrm{kN}/\mathrm{m}}{3.1\,\mathrm{m}} - \frac{6 \cdot \left|56.5\,\mathrm{kNm}/\mathrm{m}\right|}{\left(3.1\,\mathrm{m}\right)^{2}} = 44.5\,\mathrm{kN}/\mathrm{m}^{2}
 $$
 
+### Forces dans la paroi et la semelle
+
+> **Hypothèse:** La paroi s’élève librement depuis la semelle, où elle est encastrée. Sur sa face arrière agit la pression des terres pour le béton et le service, depuis le haut du mur et parallèlement au terrain, ainsi que l’eau à l’arrière et ce qui agit en tête. Le sol et l’eau devant la paroi et son effort normal aident et ne comptent pas – par défaut, non vérifié dans la norme.
+
+> **Hypothèse:** La semelle dépasse librement devant et derrière la paroi. D’en haut agissent son poids, le sol, la surcharge et, à l’extrémité arrière, la part verticale de la pression des terres ; d’en bas, la pression et la sous-pression. On calcule avec γ\_G,sup = 1.35 et γ\_G,inf = 1.00, chaque fois avec et sans chaque charge verticale variable avec γ\_Q = 1.50. Les forces horizontales dans la semelle ne comptent pas – par défaut, non vérifié dans la norme.
+
+**Pression des terres sur la face arrière de la paroi, caractéristique, z depuis le haut**
+
+| $z\ [\mathrm{m}]$ | Couche | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Gravier sableux | $0.00$ | $0.00$ | $3.89$ | $0.00$ | $0.00$ |
+| $3.40$ | Gravier sableux | $71.40$ | $0.00$ | $31.64$ | $0.00$ | $0.00$ |
+| $3.40$ | Moraine | $71.40$ | $0.00$ | $24.80$ | $0.00$ | $0.00$ |
+| $3.60$ | Moraine | $75.80$ | $0.00$ | $26.27$ | $0.00$ | $0.00$ |
+
+**Les cas de la semelle : forces à la base et leur pression**
+
+| Cas | $N\ [\mathrm{kN/m}]$ | $M\ [\mathrm{kNm/m}]$ | $\sigma_{vorn}\ [\mathrm{kN/m^2}]$ | $\sigma_{hinten}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Poids défavorable, γ\_G,sup, sans charge verticale variable | $305.3$ | $90.4$ | $154.9$ | $42.0$ |
+| Poids défavorable, γ\_G,sup, avec : Surcharge variable sur la semelle | $336.8$ | $74.6$ | $155.2$ | $62.0$ |
+| Poids favorable, γ\_G,inf, sans charge verticale variable | $226.1$ | $107.9$ | $140.3$ | $5.6$ |
+| Poids favorable, γ\_G,inf, avec : Surcharge variable sur la semelle | $257.6$ | $92.1$ | $140.6$ | $25.6$ |
+
 #### Rigidité vis-à-vis du sol
 
 **Rigidité relative** *(chap. 11.3)*
@@ -5581,6 +5689,8 @@ $$
 #### Non calculé
 
 > **Remarque:** La semelle n’est pas rigide vis-à-vis du sol, K \< 0.1 (chap. 11.3) : la pression n’est pas linéaire, et le tassement se calcule comme souple, sous le milieu.
+
+> **Remarque:** Ne sont pas calculés la pression due au compactage derrière la paroi (SIA 267:2013, 12.4.3.6), ni l’angle : comment les barres de la paroi sont ancrées dans la semelle.
 
 > **Remarque:** Cette app ne contrôle pas si toute la pente glisse avec le mur : c’est l’app « Talus » qui le calcule.
 
@@ -5675,6 +5785,1165 @@ $$
 $$
 \alpha_{eff,KW} = \frac{e_K}{\left|e\right|} = \frac{0.517\,\mathrm{m}}{0.296\,\mathrm{m}} = 1.74 \quad \Rightarrow \quad \text{satisfait}
 $$
+
+### Flexion
+
+#### Flexion – paroi
+
+Vérifié au nu et en 8 endroits jusqu’à l’extrémité libre ; ici le déterminant.
+
+**Coupe dans la paroi, au-dessus de la face supérieure de la semelle**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Ce qui agit au-delà de la coupe ; positif là où cela tend « face arrière de la paroi »**
+
+| Action | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Pression des terres due au sol et à la surcharge permanente | $51.6$ | $63.3$ | $1.35$ |
+| Pression des terres due à la surcharge variable | $13.9$ | $25.2$ | $1.35$ |
+
+**Moment à la coupe, avec les coefficients**
+
+$$
+M_{Ed} = 119.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Hauteur statique**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.3\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 251\,\mathrm{mm}
+$$
+
+**Armature par mètre**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Force de traction de l’armature plastifiée**
+
+$$
+F_s = a_{s,W,h} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Hauteur du diagramme rectangulaire des contraintes, par mètre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Bras de levier interne**
+
+$$
+z = d - \frac{a}{2} = 251\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 232.6\,\mathrm{mm}
+$$
+
+**Résistance à la flexion** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 232.6\,\mathrm{mm} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Moment face à la résistance à la flexion**
+
+$$
+M_{Ed} = 119.5\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{M,\text{Wand}} = \frac{M_{Rd}}{M_{Ed}} = \frac{171.5\,\mathrm{kNm}/\mathrm{m}}{119.5\,\mathrm{kNm}/\mathrm{m}} = 1.44 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Flexion – semelle à l’avant
+
+Vérifié au nu et en 8 endroits jusqu’à l’extrémité libre ; ici le déterminant.
+
+Déterminant : Poids défavorable, γ\_G,sup, avec : Surcharge variable sur la semelle. La pression correspondante figure sous « Forces dans la paroi et la semelle ».
+
+**Coupe dans la semelle, devant la face avant de la paroi**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Ce qui agit au-delà de la coupe ; positif là où cela tend « semelle en bas »**
+
+| Action | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Poids de la semelle | $-7.0$ | $-2.4$ | $1.35$ |
+| Sol sur la semelle devant | $-9.0$ | $-3.1$ | $1.35$ |
+| Pression sous la base de la fondation, avec les coefficients | $101.3$ | $36.3$ | $1.00$ |
+
+**Moment à la coupe, avec les coefficients**
+
+$$
+M_{Ed} = 28.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Hauteur statique**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.4\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 343\,\mathrm{mm}
+$$
+
+**Armature par mètre**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Force de traction de l’armature plastifiée**
+
+$$
+F_s = a_{s,F,u} \cdot f_{yd} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 446.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Hauteur du diagramme rectangulaire des contraintes, par mètre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{446.2\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 22.3\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{22.3\,\mathrm{mm}}{0.85} = 26.2\,\mathrm{mm}
+$$
+
+**Bras de levier interne**
+
+$$
+z = d - \frac{a}{2} = 343\,\mathrm{mm} - \frac{22.3\,\mathrm{mm}}{2} = 331.8\,\mathrm{mm}
+$$
+
+**Résistance à la flexion** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 446.2\,\mathrm{kN}/\mathrm{m} \cdot 331.8\,\mathrm{mm} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Moment face à la résistance à la flexion**
+
+$$
+M_{Ed} = 28.8\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{M,\text{Fussplatte vorn}} = \frac{M_{Rd}}{M_{Ed}} = \frac{148.1\,\mathrm{kNm}/\mathrm{m}}{28.8\,\mathrm{kNm}/\mathrm{m}} = 5.15 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Flexion – semelle à l’arrière
+
+Vérifié au nu et en 8 endroits jusqu’à l’extrémité libre ; ici le déterminant.
+
+Déterminant : Poids favorable, γ\_G,inf, sans charge verticale variable. La pression correspondante figure sous « Forces dans la paroi et la semelle ».
+
+**Coupe dans la semelle, derrière la face arrière de la paroi**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Ce qui agit au-delà de la coupe ; positif là où cela tend « semelle en haut »**
+
+| Action | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Poids de la semelle | $21.0$ | $22.1$ | $1.00$ |
+| Sol sur la semelle derrière | $159.2$ | $167.1$ | $1.00$ |
+| Pression sous la base de la fondation, avec les coefficients | $-107.6$ | $-79.4$ | $1.00$ |
+
+**Moment à la coupe, avec les coefficients**
+
+$$
+M_{Ed} = 109.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Hauteur statique**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.4\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 351\,\mathrm{mm}
+$$
+
+**Armature par mètre**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Force de traction de l’armature plastifiée**
+
+$$
+F_s = a_{s,F,o} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Hauteur du diagramme rectangulaire des contraintes, par mètre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Bras de levier interne**
+
+$$
+z = d - \frac{a}{2} = 351\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 332.6\,\mathrm{mm}
+$$
+
+**Résistance à la flexion** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 332.6\,\mathrm{mm} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Moment face à la résistance à la flexion**
+
+$$
+M_{Ed} = 109.8\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{M,\text{Fussplatte hinten}} = \frac{M_{Rd}}{M_{Ed}} = \frac{245.3\,\mathrm{kNm}/\mathrm{m}}{109.8\,\mathrm{kNm}/\mathrm{m}} = 2.23 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : paroi (le degré de conformité le plus faible).
+
+### Effort tranchant
+
+**Coefficient du granulat** *(SIA 262:2025, 4.3.3.2.1, (37))*
+
+$$
+\begin{aligned}
+  k_g &= \max\left[1.20;\ \frac{48}{16 + D_{max} \cdot \min\left[1.0;\ \left(\frac{60}{f_{ck}}\right)^{2}\right]}\right] \\
+  &= \max\left[1.20;\ \frac{48}{16 + 32 \cdot \min\left[1.0;\ \left(\frac{60}{30}\right)^{2}\right]}\right] \\
+  &= 1.2 \quad \left(D_{max}\ \text{en}\ \mathrm{mm},\ f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+\end{aligned}
+$$
+
+#### Effort tranchant – paroi
+
+Vérifié à d\_v/2 du nu et en 8 endroits plus à l’extérieur ; ici le déterminant.
+
+**Coupe dans la paroi, au-dessus de la face supérieure de la semelle** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0.126\,\mathrm{m}
+$$
+
+**Ce qui agit au-delà de la coupe ; positif là où cela tend « face arrière de la paroi »**
+
+| Action | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Pression des terres due au sol et à la surcharge permanente | $48.8$ | $57.0$ | $1.35$ |
+| Pression des terres due à la surcharge variable | $13.5$ | $23.5$ | $1.35$ |
+
+**Effort tranchant à la coupe, avec les coefficients**
+
+$$
+V_{Ed} = 84.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Hauteur statique**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.3\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 251\,\mathrm{mm}
+$$
+
+**Moment dans la coupe**
+
+$$
+m_{Ed} = 108.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Résistance à la flexion dans la coupe, par mètre de largeur** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+m_{Rd} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Déformation spécifique de l’armature** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{108.7\,\mathrm{kNm}/\mathrm{m}}{171.5\,\mathrm{kNm}/\mathrm{m}} = 1.38\,\text{‰}
+$$
+
+**Coefficient pour la résistance à l’effort tranchant** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 1.38\,\text{‰} \cdot 251 \cdot 1.2} = 0.7068 \quad \left(d\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**Résistance à l’effort tranchant** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.7068 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 251\,\mathrm{mm} = 194.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Effort tranchant face à la résistance**
+
+$$
+V_{Ed} = 84.1\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 194.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{V,\text{Wand}} = \frac{v_{Rd}}{V_{Ed}} = \frac{194.3\,\mathrm{kN}/\mathrm{m}}{84.1\,\mathrm{kN}/\mathrm{m}} = 2.31 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Effort tranchant – semelle à l’avant
+
+Vérifié à d\_v/2 du nu et en 8 endroits plus à l’extérieur ; ici le déterminant.
+
+Déterminant : Poids défavorable, γ\_G,sup, avec : Surcharge variable sur la semelle. La pression correspondante figure sous « Forces dans la paroi et la semelle ».
+
+**Coupe dans la semelle, devant la face avant de la paroi** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0.172\,\mathrm{m}
+$$
+
+**Ce qui agit au-delà de la coupe ; positif là où cela tend « semelle en bas »**
+
+| Action | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Poids de la semelle | $-5.3$ | $-1.4$ | $1.35$ |
+| Sol sur la semelle devant | $-6.8$ | $-1.8$ | $1.35$ |
+| Pression sous la base de la fondation, avec les coefficients | $77.8$ | $20.9$ | $1.00$ |
+
+**Effort tranchant à la coupe, avec les coefficients**
+
+$$
+V_{Ed} = 61.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Hauteur statique**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.4\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 343\,\mathrm{mm}
+$$
+
+**Moment dans la coupe**
+
+$$
+m_{Ed} = 16.6\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Résistance à la flexion dans la coupe, par mètre de largeur** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+m_{Rd} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Déformation spécifique de l’armature** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{16.6\,\mathrm{kNm}/\mathrm{m}}{148.1\,\mathrm{kNm}/\mathrm{m}} = 0.24\,\text{‰}
+$$
+
+**Coefficient pour la résistance à l’effort tranchant** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 0.24\,\text{‰} \cdot 343 \cdot 1.2} = 0.9086 \quad \left(d\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**Résistance à l’effort tranchant** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.9086 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 343\,\mathrm{mm} = 341.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Effort tranchant face à la résistance**
+
+$$
+V_{Ed} = 61.6\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 341.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{V,\text{Fussplatte vorn}} = \frac{v_{Rd}}{V_{Ed}} = \frac{341.4\,\mathrm{kN}/\mathrm{m}}{61.6\,\mathrm{kN}/\mathrm{m}} = 5.54 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Effort tranchant – semelle à l’arrière
+
+> **Hypothèse:** La semelle à l’arrière est suspendue à la paroi au lieu de reposer sur elle : on la vérifie donc dès le nu et non seulement à d\_v/2 de celui-ci (par défaut, non vérifié dans la norme), et en 8 endroits plus à l’extérieur ; ici le déterminant.
+
+Déterminant : Poids défavorable, γ\_G,sup, avec : Surcharge variable sur la semelle. La pression correspondante figure sous « Forces dans la paroi et la semelle ».
+
+**Coupe dans la semelle, derrière la face arrière de la paroi** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Ce qui agit au-delà de la coupe ; positif là où cela tend « semelle en haut »**
+
+| Action | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Poids de la semelle | $21.0$ | $22.1$ | $1.35$ |
+| Sol sur la semelle derrière | $159.2$ | $167.1$ | $1.35$ |
+| Surcharge variable sur la semelle | $21.0$ | $22.1$ | $1.50$ |
+| Pression sous la base de la fondation, avec les coefficients | $-196.6$ | $-183.2$ | $1.00$ |
+
+**Effort tranchant à la coupe, avec les coefficients**
+
+$$
+V_{Ed} = 78.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Hauteur statique**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.4\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 351\,\mathrm{mm}
+$$
+
+**Moment dans la coupe**
+
+$$
+m_{Ed} = 105.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Résistance à la flexion dans la coupe, par mètre de largeur** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+m_{Rd} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Déformation spécifique de l’armature** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{105.3\,\mathrm{kNm}/\mathrm{m}}{245.3\,\mathrm{kNm}/\mathrm{m}} = 0.93\,\text{‰}
+$$
+
+**Coefficient pour la résistance à l’effort tranchant** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 0.93\,\text{‰} \cdot 351 \cdot 1.2} = 0.7179 \quad \left(d\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**Résistance à l’effort tranchant** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.7179 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 351\,\mathrm{mm} = 276\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Effort tranchant face à la résistance**
+
+$$
+V_{Ed} = 78.2\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 276\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{V,\text{Fussplatte hinten}} = \frac{v_{Rd}}{V_{Ed}} = \frac{276\,\mathrm{kN}/\mathrm{m}}{78.2\,\mathrm{kN}/\mathrm{m}} = 3.53 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : paroi (le degré de conformité le plus faible).
+
+### Hauteur de la zone comprimée
+
+#### Hauteur de la zone comprimée – paroi
+
+**Hauteur statique**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.3\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 251\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée au nu, d’après le diagramme rectangulaire des contraintes en flexion** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = 43.4\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée relative**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{43.4\,\mathrm{mm}}{251\,\mathrm{mm}} = 0.173
+$$
+
+**Limite de la hauteur de la zone comprimée relative** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Hauteur de la zone comprimée face à sa limite**
+
+$$
+\left(x/d\right) = 0.173 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{x/d,\text{Wand}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.173} = 2.03 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Hauteur de la zone comprimée – semelle à l’avant
+
+**Hauteur statique**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.4\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 343\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée au nu, d’après le diagramme rectangulaire des contraintes en flexion** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = 26.2\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée relative**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{26.2\,\mathrm{mm}}{343\,\mathrm{mm}} = 0.077
+$$
+
+**Limite de la hauteur de la zone comprimée relative** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Hauteur de la zone comprimée face à sa limite**
+
+$$
+\left(x/d\right) = 0.077 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{x/d,\text{Fussplatte vorn}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.077} = 4.58 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Hauteur de la zone comprimée – semelle à l’arrière
+
+**Hauteur statique**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.4\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 351\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée au nu, d’après le diagramme rectangulaire des contraintes en flexion** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = 43.4\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée relative**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{43.4\,\mathrm{mm}}{351\,\mathrm{mm}} = 0.124
+$$
+
+**Limite de la hauteur de la zone comprimée relative** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Hauteur de la zone comprimée face à sa limite**
+
+$$
+\left(x/d\right) = 0.124 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{x/d,\text{Fussplatte hinten}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.124} = 2.83 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : paroi (le degré de conformité le plus faible).
+
+### Rupture fragile
+
+#### Rupture fragile – paroi
+
+**Coefficient pour l’épaisseur de la dalle** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot d_u/3} = \frac{1}{1 + 0.5 \cdot 0.3/3} = 0.952 \quad \left(d_u\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Résistance à la traction effective** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.952 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.76\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Moment de fissuration, par mètre** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{d_u^{2}}{6} = 2.76\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.3\,\mathrm{m}\right)^{2}}{6} = 41.4\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Hauteur statique**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.3\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 251\,\mathrm{mm}
+$$
+
+**Armature par mètre**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Force de traction de l’armature plastifiée**
+
+$$
+F_s = a_{s,W,h} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Hauteur du diagramme rectangulaire des contraintes, par mètre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Bras de levier interne**
+
+$$
+z = d - \frac{a}{2} = 251\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 232.6\,\mathrm{mm}
+$$
+
+**Résistance à la flexion** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 232.6\,\mathrm{mm} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Résistance à la flexion au moins égale au moment de fissuration**
+
+$$
+M_{r} = 41.4\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 171.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{SV,\text{Wand}} = \frac{M_{Rd}}{M_{r}} = \frac{171.5\,\mathrm{kNm}/\mathrm{m}}{41.4\,\mathrm{kNm}/\mathrm{m}} = 4.14 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Rupture fragile – semelle à l’avant
+
+**Coefficient pour l’épaisseur de la dalle** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_F/3} = \frac{1}{1 + 0.5 \cdot 0.4/3} = 0.938 \quad \left(h_F\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Résistance à la traction effective** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.938 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.72\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Moment de fissuration, par mètre** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{h_F^{2}}{6} = 2.72\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.4\,\mathrm{m}\right)^{2}}{6} = 72.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Hauteur statique**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.4\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 343\,\mathrm{mm}
+$$
+
+**Armature par mètre**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Force de traction de l’armature plastifiée**
+
+$$
+F_s = a_{s,F,u} \cdot f_{yd} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 446.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Hauteur du diagramme rectangulaire des contraintes, par mètre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{446.2\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 22.3\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{22.3\,\mathrm{mm}}{0.85} = 26.2\,\mathrm{mm}
+$$
+
+**Bras de levier interne**
+
+$$
+z = d - \frac{a}{2} = 343\,\mathrm{mm} - \frac{22.3\,\mathrm{mm}}{2} = 331.8\,\mathrm{mm}
+$$
+
+**Résistance à la flexion** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 446.2\,\mathrm{kN}/\mathrm{m} \cdot 331.8\,\mathrm{mm} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Résistance à la flexion au moins égale au moment de fissuration**
+
+$$
+M_{r} = 72.5\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 148.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{SV,\text{Fussplatte vorn}} = \frac{M_{Rd}}{M_{r}} = \frac{148.1\,\mathrm{kNm}/\mathrm{m}}{72.5\,\mathrm{kNm}/\mathrm{m}} = 2.04 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Rupture fragile – semelle à l’arrière
+
+**Coefficient pour l’épaisseur de la dalle** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_F/3} = \frac{1}{1 + 0.5 \cdot 0.4/3} = 0.938 \quad \left(h_F\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Résistance à la traction effective** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.938 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.72\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Moment de fissuration, par mètre** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{h_F^{2}}{6} = 2.72\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.4\,\mathrm{m}\right)^{2}}{6} = 72.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Hauteur statique**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.4\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 351\,\mathrm{mm}
+$$
+
+**Armature par mètre**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Force de traction de l’armature plastifiée**
+
+$$
+F_s = a_{s,F,o} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Hauteur du diagramme rectangulaire des contraintes, par mètre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Hauteur de la zone comprimée** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Bras de levier interne**
+
+$$
+z = d - \frac{a}{2} = 351\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 332.6\,\mathrm{mm}
+$$
+
+**Résistance à la flexion** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 332.6\,\mathrm{mm} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Résistance à la flexion au moins égale au moment de fissuration**
+
+$$
+M_{r} = 72.5\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{SV,\text{Fussplatte hinten}} = \frac{M_{Rd}}{M_{r}} = \frac{245.3\,\mathrm{kNm}/\mathrm{m}}{72.5\,\mathrm{kNm}/\mathrm{m}} = 3.38 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : semelle à l’avant (le degré de conformité le plus faible).
+
+### Armature minimale contre la fissuration
+
+#### Armature minimale contre la fissuration – face arrière de la paroi
+
+**Épaisseur active vis-à-vis de la fissuration, au plus 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.3\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.3\,\mathrm{m}
+$$
+
+**Coefficient pour l’épaisseur de la dalle** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.3} = 0.87 \quad \left(h_{eff}\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Résistance à la traction effective** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.87 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.52\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Force de fissuration de la moitié tendue, par mètre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.3\,\mathrm{m}}{2} \cdot 2.52\,\mathrm{N}/\mathrm{mm}^{2} = 378.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armature par mètre**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Contrainte admissible dans l’acier (exigence normale)** *(SIA 262:2025, tableau 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que l’armature reprend sous la contrainte admissible**
+
+$$
+n_s = a_{s,W,h} \cdot \sigma_{s,adm} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armature face à la force de fissuration**
+
+$$
+n_r = 378.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{MB,\text{Wand hinten}} = \frac{n_s}{n_r} = \frac{848.2\,\mathrm{kN}/\mathrm{m}}{378.3\,\mathrm{kN}/\mathrm{m}} = 2.24 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Armature minimale contre la fissuration – face avant de la paroi
+
+**Épaisseur active vis-à-vis de la fissuration, au plus 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.3\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.3\,\mathrm{m}
+$$
+
+**Coefficient pour l’épaisseur de la dalle** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.3} = 0.87 \quad \left(h_{eff}\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Résistance à la traction effective** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.87 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.52\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Force de fissuration de la moitié tendue, par mètre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.3\,\mathrm{m}}{2} \cdot 2.52\,\mathrm{N}/\mathrm{mm}^{2} = 378.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armature par mètre**
+
+$$
+a_{s,W,v} = \frac{\pi \cdot \varnothing_{W,v}^{2}}{4 \cdot s_{W,v}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Contrainte admissible dans l’acier (exigence normale)** *(SIA 262:2025, tableau 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que l’armature reprend sous la contrainte admissible**
+
+$$
+n_s = a_{s,W,v} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armature face à la force de fissuration**
+
+$$
+n_r = 378.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{MB,\text{Wand vorn}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{378.3\,\mathrm{kN}/\mathrm{m}} = 1.36 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Armature minimale contre la fissuration – semelle en haut
+
+**Épaisseur active vis-à-vis de la fissuration, au plus 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.4\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.4\,\mathrm{m}
+$$
+
+**Coefficient pour l’épaisseur de la dalle** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.4} = 0.833 \quad \left(h_{eff}\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Résistance à la traction effective** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.833 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.42\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Force de fissuration de la moitié tendue, par mètre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.4\,\mathrm{m}}{2} \cdot 2.42\,\mathrm{N}/\mathrm{mm}^{2} = 483.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armature par mètre**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Contrainte admissible dans l’acier (exigence normale)** *(SIA 262:2025, tableau 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que l’armature reprend sous la contrainte admissible**
+
+$$
+n_s = a_{s,F,o} \cdot \sigma_{s,adm} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armature face à la force de fissuration**
+
+$$
+n_r = 483.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{MB,\text{Fussplatte oben}} = \frac{n_s}{n_r} = \frac{848.2\,\mathrm{kN}/\mathrm{m}}{483.3\,\mathrm{kN}/\mathrm{m}} = 1.75 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Armature minimale contre la fissuration – semelle en bas
+
+**Épaisseur active vis-à-vis de la fissuration, au plus 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.4\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.4\,\mathrm{m}
+$$
+
+**Coefficient pour l’épaisseur de la dalle** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.4} = 0.833 \quad \left(h_{eff}\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Résistance à la traction effective** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.833 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.42\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Force de fissuration de la moitié tendue, par mètre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.4\,\mathrm{m}}{2} \cdot 2.42\,\mathrm{N}/\mathrm{mm}^{2} = 483.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armature par mètre**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Contrainte admissible dans l’acier (exigence normale)** *(SIA 262:2025, tableau 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que l’armature reprend sous la contrainte admissible**
+
+$$
+n_s = a_{s,F,u} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armature face à la force de fissuration**
+
+$$
+n_r = 483.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{MB,\text{Fussplatte unten}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{483.3\,\mathrm{kN}/\mathrm{m}} = 1.06 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Armature minimale contre la fissuration – paroi, sens longitudinal
+
+**Épaisseur active vis-à-vis de la fissuration, au plus 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.3\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.3\,\mathrm{m}
+$$
+
+**Coefficient pour l’épaisseur de la dalle** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.3} = 0.87 \quad \left(h_{eff}\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Résistance à la traction effective** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.87 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.52\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Force de fissuration de la moitié tendue, par mètre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.3\,\mathrm{m}}{2} \cdot 2.52\,\mathrm{N}/\mathrm{mm}^{2} = 378.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armature par mètre**
+
+$$
+a_{s,l} = \frac{\pi \cdot \varnothing_l^{2}}{4 \cdot s_l} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Contrainte admissible dans l’acier (exigence normale)** *(SIA 262:2025, tableau 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que l’armature reprend sous la contrainte admissible**
+
+$$
+n_s = a_{s,l} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armature face à la force de fissuration**
+
+$$
+n_r = 378.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{MB,\text{Wand längs}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{378.3\,\mathrm{kN}/\mathrm{m}} = 1.36 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Armature minimale contre la fissuration – semelle, sens longitudinal
+
+**Épaisseur active vis-à-vis de la fissuration, au plus 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.4\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.4\,\mathrm{m}
+$$
+
+**Coefficient pour l’épaisseur de la dalle** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.4} = 0.833 \quad \left(h_{eff}\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Résistance à la traction effective** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.833 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.42\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Force de fissuration de la moitié tendue, par mètre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.4\,\mathrm{m}}{2} \cdot 2.42\,\mathrm{N}/\mathrm{mm}^{2} = 483.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armature par mètre**
+
+$$
+a_{s,l} = \frac{\pi \cdot \varnothing_l^{2}}{4 \cdot s_l} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Contrainte admissible dans l’acier (exigence normale)** *(SIA 262:2025, tableau 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que l’armature reprend sous la contrainte admissible**
+
+$$
+n_s = a_{s,l} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Armature face à la force de fissuration**
+
+$$
+n_r = 483.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{MB,\text{Fussplatte längs}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{483.3\,\mathrm{kN}/\mathrm{m}} = 1.06 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : semelle en bas (le degré de conformité le plus faible).
 
 ### Rupture du sol de fondation : Mur en L
 
@@ -8204,6 +9473,124 @@ $$
 e_K = \frac{B}{6}
 $$
 
+### Flexion
+
+**Hauteur statique**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2}
+$$
+
+**Armature par mètre**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}}
+$$
+
+**Force de traction de l’armature plastifiée**
+
+$$
+F_s = a_{s,W,h} \cdot f_{yd}
+$$
+
+**Hauteur du diagramme rectangulaire des contraintes, par mètre** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+a = \frac{F_s}{f_{cd}}
+$$
+
+**Hauteur de la zone comprimée** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+x = \frac{a}{0.85}
+$$
+
+**Bras de levier interne**
+
+$$
+z = d - \frac{a}{2}
+$$
+
+**Résistance à la flexion** *(SIA 262:2025, 4.2.1.5, figure 12)*
+
+$$
+M_{Rd} = F_s \cdot z
+$$
+
+### Effort tranchant
+
+**Déformation spécifique de l’armature** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}}
+$$
+
+**Résistance à l’effort tranchant** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d
+$$
+
+### Hauteur de la zone comprimée
+
+**Limite de la hauteur de la zone comprimée relative** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}}
+$$
+
+### Rupture fragile
+
+**Coefficient pour l’épaisseur de la dalle** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot d_u/3} \quad \left(d_u\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Résistance à la traction effective** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm}
+$$
+
+**Moment de fissuration, par mètre** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{d_u^{2}}{6}
+$$
+
+### Armature minimale contre la fissuration
+
+**Épaisseur active vis-à-vis de la fissuration, au plus 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right]
+$$
+
+**Coefficient pour l’épaisseur de la dalle** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} \quad \left(h_{eff}\ \text{en}\ \mathrm{m}\right)
+$$
+
+**Force de fissuration de la moitié tendue, par mètre** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff}
+$$
+
+**Contrainte admissible dans l’acier (exigence normale)** *(SIA 262:2025, tableau 17)*
+
+$$
+\sigma_{s,adm} = f_{yk}
+$$
+
+**Ce que l’armature reprend sous la contrainte admissible**
+
+$$
+n_s = a_{s,W,h} \cdot \sigma_{s,adm}
+$$
+
 ### Séisme
 
 Des parties séparées du noyau ne sont reliées que par les planchers : chacune fléchit autour de son propre centre de gravité, et leurs moments d’inertie s’additionnent, sans terme de Steiner entre elles. À l’intérieur d’une partie, ce terme subsiste – ses parois sont liées rigidement et fléchissent ensemble.
@@ -8539,11 +9926,18 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Basculement du mur | – | $e_{gr} = 1.033\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.388\,\mathrm{m}$ | $2.66$ |
 | Résultante dans le noyau central | – | $e_K = 0.517\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.296\,\mathrm{m}$ | $1.74$ |
+| Flexion | Paroi | $M_{Rd} = 171.5\,\mathrm{kNm}/\mathrm{m}$ | $M_{Ed} = 119.5\,\mathrm{kNm}/\mathrm{m}$ | $1.44$ |
+| Effort tranchant | Paroi | $v_{Rd} = 194.3\,\mathrm{kN}/\mathrm{m}$ | $V_{Ed} = 84.1\,\mathrm{kN}/\mathrm{m}$ | $2.31$ |
+| Hauteur de la zone comprimée | Paroi | $\left(x/d\right)_{max} = 0.350$ | $\left(x/d\right) = 0.173$ | $2.03$ |
+| Rupture fragile | Semelle à l’avant | $M_{Rd} = 148.1\,\mathrm{kNm}/\mathrm{m}$ | $M_{r} = 72.5\,\mathrm{kNm}/\mathrm{m}$ | $2.04$ |
+| Armature minimale contre la fissuration | Semelle en bas | $n_s = 513.1\,\mathrm{kN}/\mathrm{m}$ | $n_r = 483.3\,\mathrm{kN}/\mathrm{m}$ | $1.06$ |
 | Rupture du sol de fondation | Poids favorable, γ\_G,inf | $N_{Rd} = 706.6\,\mathrm{kN}/\mathrm{m}$ | $N_{Ed} = 226.1\,\mathrm{kN}/\mathrm{m}$ | $3.12$ |
 | Glissement | Poids favorable, γ\_G,inf | $T_{Rd} = 110.0\,\mathrm{kN}/\mathrm{m}$ | $T_{Ed} = 78.8\,\mathrm{kN}/\mathrm{m}$ | $1.39$ |
 | Tassement | souple, centre | $s_{zul} = 20.0\,\mathrm{mm}$ | $s = 2.3\,\mathrm{mm}$ | $8.56$ |
 
 > **Remarque:** La semelle n’est pas rigide vis-à-vis du sol, K \< 0.1 (chap. 11.3) : la pression n’est pas linéaire, et le tassement se calcule comme souple, sous le milieu.
+
+> **Remarque:** Ne sont pas calculés la pression due au compactage derrière la paroi (SIA 267:2013, 12.4.3.6), ni l’angle : comment les barres de la paroi sont ancrées dans la semelle.
 
 > **Remarque:** Cette app ne contrôle pas si toute la pente glisse avec le mur : c’est l’app « Talus » qui le calcule.
 
@@ -9050,6 +10444,7 @@ Toutes les vérifications effectuées sont satisfaites.
 | Pression due au premier chargement | $q_E$ | $58.1$ | kN/m² | Valeur par défaut |
 | Pression due au rechargement | $q_W$ | $21.6$ | kN/m² | Valeur par défaut |
 | Tassement admissible, à fixer pour chaque ouvrage | $s_{zul}$ | $20$ | mm | Valeur par défaut |
+| Diamètre maximal du granulat | $D_{max}$ | $32$ | mm | Valeur par défaut |
 | Hauteur du mur de la base de la fondation jusqu’en haut | $H$ | $4$ | m | Valeur par défaut |
 | Force horizontale permanente en tête du mur | $H_G$ | $0$ | kN/m | Valeur par défaut |
 | Force horizontale variable en tête du mur | $H_Q$ | $0$ | kN/m | Valeur par défaut |
@@ -9059,8 +10454,11 @@ Toutes les vérifications effectuées sont satisfaites.
 | Effort normal permanent en tête du mur | $N_G$ | $0$ | kN/m | Valeur par défaut |
 | Effort normal variable en tête du mur | $N_Q$ | $0$ | kN/m | Valeur par défaut |
 | Inclinaison du terrain derrière le mur | $\beta$ | $0$ | ° | Valeur par défaut |
+| Enrobage de la paroi, à l’avant et à l’arrière | $c_W$ | $40$ | mm | Valeur par défaut |
 | Cohésion de Couche 1, caractéristique | $c'_{k,1}$ | $0$ | kPa | calculé |
 | Cohésion de Couche 2, caractéristique | $c'_{k,2}$ | $5$ | kPa | calculé |
+| Enrobage de la semelle en haut | $c_o$ | $40$ | mm | Valeur par défaut |
+| Enrobage de la semelle en bas | $c_u$ | $50$ | mm | Valeur par défaut |
 | Épaisseur de Couche 1 | $d_{1}$ | $3.4$ | m | Valeur par défaut |
 | Épaisseur de Couche 2 | $d_{2}$ | $6$ | m | Valeur par défaut |
 | Épaisseur de la paroi en haut | $d_o$ | $0.3$ | m | Valeur par défaut |
@@ -9079,11 +10477,39 @@ Toutes les vérifications effectuées sont satisfaites.
 | Longueur de la semelle derrière la paroi | $l_H$ | $2.1$ | m | Valeur par défaut |
 | Longueur de la semelle devant la paroi | $l_V$ | $0.7$ | m | Valeur par défaut |
 | Part de la pression des terres au repos dans la pression des terres active majorée | $\mu$ | $0.5$ |  | Valeur par défaut |
+| Degré de conformité Flexion – semelle à l’arrière | $\alpha_{M,\text{Fussplatte hinten}}$ | $2.23$ |  | calculé |
+| Degré de conformité Flexion – semelle à l’avant | $\alpha_{M,\text{Fussplatte vorn}}$ | $5.15$ |  | calculé |
+| Degré de conformité Flexion – paroi | $\alpha_{M,\text{Wand}}$ | $1.44$ |  | calculé |
+| Degré de conformité Hauteur de la zone comprimée – semelle à l’arrière | $\alpha_{x/d,\text{Fussplatte hinten}}$ | $2.83$ |  | calculé |
+| Degré de conformité Hauteur de la zone comprimée – semelle à l’avant | $\alpha_{x/d,\text{Fussplatte vorn}}$ | $4.58$ |  | calculé |
+| Degré de conformité Hauteur de la zone comprimée – paroi | $\alpha_{x/d,\text{Wand}}$ | $2.03$ |  | calculé |
 | Degré de conformité Résultante dans le noyau central | $\alpha_{eff,KW}$ | $1.74$ |  | calculé |
 | Degré de conformité Basculement | $\alpha_{eff,KF}$ | $2.66$ |  | calculé |
+| Degré de conformité Armature minimale contre la fissuration – semelle, sens longitudinal | $\alpha_{MB,\text{Fussplatte längs}}$ | $1.06$ |  | calculé |
+| Degré de conformité Armature minimale contre la fissuration – semelle en haut | $\alpha_{MB,\text{Fussplatte oben}}$ | $1.75$ |  | calculé |
+| Degré de conformité Armature minimale contre la fissuration – semelle en bas | $\alpha_{MB,\text{Fussplatte unten}}$ | $1.06$ |  | calculé |
+| Degré de conformité Armature minimale contre la fissuration – face arrière de la paroi | $\alpha_{MB,\text{Wand hinten}}$ | $2.24$ |  | calculé |
+| Degré de conformité Armature minimale contre la fissuration – paroi, sens longitudinal | $\alpha_{MB,\text{Wand längs}}$ | $1.36$ |  | calculé |
+| Degré de conformité Armature minimale contre la fissuration – face avant de la paroi | $\alpha_{MB,\text{Wand vorn}}$ | $1.36$ |  | calculé |
+| Degré de conformité Effort tranchant – semelle à l’arrière | $\alpha_{V,\text{Fussplatte hinten}}$ | $3.53$ |  | calculé |
+| Degré de conformité Effort tranchant – semelle à l’avant | $\alpha_{V,\text{Fussplatte vorn}}$ | $5.54$ |  | calculé |
+| Degré de conformité Effort tranchant – paroi | $\alpha_{V,\text{Wand}}$ | $2.31$ |  | calculé |
+| Degré de conformité Rupture fragile – semelle à l’arrière | $\alpha_{SV,\text{Fussplatte hinten}}$ | $3.38$ |  | calculé |
+| Degré de conformité Rupture fragile – semelle à l’avant | $\alpha_{SV,\text{Fussplatte vorn}}$ | $2.04$ |  | calculé |
+| Degré de conformité Rupture fragile – paroi | $\alpha_{SV,\text{Wand}}$ | $4.14$ |  | calculé |
 | Angle de frottement interne de Couche 1, caractéristique | $\varphi'_{k,1}$ | $32$ | ° | calculé |
 | Angle de frottement interne de Couche 2, caractéristique | $\varphi'_{k,2}$ | $36$ | ° | calculé |
+| Diamètre des barres longitudinales | $\varnothing_l$ | $14$ | mm | Valeur par défaut |
+| Diamètre de l’armature de la semelle en haut | $\varnothing_{F,o}$ | $18$ | mm | Valeur par défaut |
+| Diamètre de l’armature de la semelle en bas | $\varnothing_{F,u}$ | $14$ | mm | Valeur par défaut |
+| Diamètre de l’armature à l’arrière de la paroi | $\varnothing_{W,h}$ | $18$ | mm | Valeur par défaut |
+| Diamètre de l’armature à l’avant de la paroi | $\varnothing_{W,v}$ | $14$ | mm | Valeur par défaut |
 | Part des charges variables en service | $\psi$ | $1$ |  | Valeur par défaut |
 | Surcharge permanente sur le terrain | $q_G$ | $0$ | kN/m² | Valeur par défaut |
 | Surcharge variable sur le terrain | $q_Q$ | $10$ | kN/m² | Valeur par défaut |
+| Espacement des barres longitudinales | $s_l$ | $150$ | mm | Valeur par défaut |
+| Espacement de l’armature de la semelle en haut | $s_{F,o}$ | $150$ | mm | Valeur par défaut |
+| Espacement de l’armature de la semelle en bas | $s_{F,u}$ | $150$ | mm | Valeur par défaut |
+| Espacement de l’armature à l’arrière de la paroi | $s_{W,h}$ | $150$ | mm | Valeur par défaut |
+| Espacement de l’armature à l’avant de la paroi | $s_{W,v}$ | $150$ | mm | Valeur par défaut |
 | Profondeur de la base de la fondation sous le terrain à l’avant | $t$ | $1$ | m | Valeur par défaut |

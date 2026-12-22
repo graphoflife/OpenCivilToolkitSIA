@@ -69,11 +69,22 @@ HILFE: Dict[str, dict] = {
             [T("Ebene"), T("lotrecht am hinteren Ende der Fussplatte, der Erddruck parallel zum "
                            "Gelände; der Boden davor zählt als Gewicht")],
             [T("Standsicherheit"), T("in der Regel aktiv: die Mauer darf sich etwas bewegen")],
-            [T("Gebrauch"), T("in der Regel mindestens erhöht aktiv, weil hinter der Mauer "
-                              "verdichtet wird ({stelle})", stelle=normstelle(REFERENZ_ERHOEHT))],
+            [T("Beton und Gebrauch"), T("in der Regel mindestens erhöht aktiv, weil hinter der "
+                                        "Mauer verdichtet wird ({stelle}); im Beton mit γ_G,Q",
+                                        stelle=normstelle(REFERENZ_ERHOEHT))],
             [T("Erdwiderstand"), T("vor dem Fuss, nur gegen das Gleiten und im Grundbruch, das "
                                    "Gelände vorn um 10 % der Höhe tiefer ({stelle})",
                                    stelle=normstelle(REFERENZ_ZUSCHLAG))],
+        ],
+    },
+    "bewehrung": {
+        "zeilen": [
+            [T("Wand hinten"), T("zieht am Fuss der Wand am meisten, dort drückt der Boden")],
+            [T("Platte oben"), T("trägt den Boden auf der Platte hinter der Wand")],
+            [T("Platte unten"), T("trägt die Pressung unter der Platte vor der Wand")],
+            [T("Wand vorn"), T("begrenzt Risse aus Zwang")],
+            [T("Längs"), T("in Wand und Fussplatte auf jeder Seite dieselben; sie begrenzen Risse, "
+                           "die quer durch die Mauer laufen")],
         ],
     },
     "beiwerte": {

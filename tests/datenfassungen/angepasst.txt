@@ -106,4 +106,7 @@
 - (nichts angepasst)
 
 == 12/beispiele.json (Datenfassung 12)
+- Stützmauer 'Sandbox', Stützmauer 'Winkelstützmauer', Stützmauer 'Mauer am Hang mit Wasser', Stützmauer 'Mauer auf Ton' und Stützmauer 'Mauer ohne Schicht': Die App weist jetzt auch den Beton nach. Die Bewehrung stand nicht in der Datei; hier steht eine übliche, bitte anpassen.
+
+== 13/beispiele.json (Datenfassung 13)
 - (nichts angepasst)

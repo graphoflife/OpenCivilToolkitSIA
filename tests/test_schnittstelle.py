@@ -152,7 +152,8 @@ class TestStilleNachweise(unittest.TestCase):
         from opencivil.core.protokoll import TitelBlock
 
         aufbau = self.platte().aufbauen()
-        loesung = aufbau.werk.loese(*aufbau.alle_nachweisziele())
+        loesung = aufbau.werk.loese(*(z for z in aufbau.alle_nachweisziele()
+                                      if z.startswith("querschnitt.")))
         texte = [b.text for b in loesung.protokoll.alle_bloecke()
                  if isinstance(b, TitelBlock)]
         self.assertFalse([t for t in texte if "Sprödes Versagen" in t])
@@ -385,7 +386,7 @@ class TestAngabengruppen(unittest.TestCase):
         # der Querschnitt des Kerns wie der des Unterzugs; sie stehen hier je
         # in einer Liste.
         self.assertEqual(sorted(gruppen),
-                         ["Abmessungen – Beton C30/37", "Baugrund", "Beiwerte", "Bemessung", "Boden",
+                         ["Abmessungen – Beton C30/37", "Baugrund", "Beiwerte", "Bemessung", "Bewehrung", "Boden",
                           "Bruttoquerschnitt", "Dach", "Erddruck", "Form", "Fundament", "Gebäude", "Gelände und Auflast",
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
@@ -634,7 +635,8 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"stuetzmauer.z1.{n}" for n in (
                 "H", "d_o", "d_u", "h_F", "l_V", "l_H", "beta", "q_G", "q_Q", "t", "N_G", "H_G",
                 "M_G", "N_Q", "H_Q", "M_Q", "mu", "gamma_G_sup", "gamma_G_inf", "gamma_G_kipp",
-                "gamma_Q", "gamma_GQ", "psi", "M_E")),
+                "gamma_Q", "gamma_GQ", "psi", "M_E", "c_W", "c_o", "c_u", "phi_wh", "s_wh", "phi_wv",
+                "s_wv", "phi_po", "s_po", "phi_pu", "s_pu", "phi_l", "s_l", "D_max")),
             *(f"stuetzmauer.z1.{n}_{i}" for i in (1, 2)
               for n in ("d", "gamma", "gamma_g", "phi_k", "c_k")),
             *(f"grundbruch.g2.{n}" for n in (

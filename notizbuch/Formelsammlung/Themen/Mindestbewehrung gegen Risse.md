@@ -1,10 +1,10 @@
 ---
-erzeugt: 491fcafa15a6
+erzeugt: 4c9e6700baf9
 art: thema
 tags: [thema]
 ---
 > [!abstract] Einzelfundamente
-> 8 Formeln, in der Folge, in der gerechnet wird.
+> 9 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -16,6 +16,7 @@ tags: [thema]
 6. [[Zulässige Stahlspannung (normale Anforderung)]]
 7. [[Kraft der Bewehrung]]
 8. [[Erfüllungsgrad]]
+9. [[Zulässige Stahlspannung (Rissbreite w_nom)]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

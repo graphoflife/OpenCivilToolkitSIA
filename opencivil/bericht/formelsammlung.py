@@ -249,11 +249,19 @@ def vollstaendig() -> List[Thema]:
     """
     Jede Formel des Werkzeugs, zum Nachschlagen -- gleich, welches Projekt
     offen ist und welche Nachweise darin laufen. Aus :func:`laeufe`.
+
+    Ein Thema, das mehrere Bauteile brauchen, steht beim ersten im Baum: das
+    Prüfprojekt führt jeden Nachweis, in dieser Folge. Im Beispielprojekt
+    allein stünde die Querkraft der Platte bei der Stützmauer.
     """
     protokoll = Protokoll()
     for lauf in laeufe():
         protokoll.anfuegen(*lauf.bloecke)
-    return formelsammlung(protokoll)
+    themen = formelsammlung(protokoll)
+    zuhause = {t.name: t.art for t in formelsammlung(laeufe()[-1])}
+    for thema in themen:
+        thema.art = zuhause.get(thema.name, thema.art)
+    return themen
 
 
 def anfuegen(p: Protokoll, themen: List[Thema]) -> None:

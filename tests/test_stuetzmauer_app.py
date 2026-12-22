@@ -19,6 +19,7 @@ def mauer(**felder):
     """Ein Projekt mit einer Mauer der Vorgaben in Kies, φ'_k = 35°, auf demselben Boden."""
     p = Projekt(name="Probe")
     p.beton("C30/37")
+    p.stahl()
     p.fluessigkeit()
     kies = p.eigener_boden(name="Kies", gamma=20.0, gamma_g=21.0, phi_k=35.0, M_E=50.0,
                            M_E_strich=150.0)
@@ -184,7 +185,7 @@ class TestKatalog(unittest.TestCase):
         self.assertEqual([d["zeichen"] for d in k["druecke"]],
                          ["erddruckart-aktiv", "erddruckart-erhoeht", "erddruckart-ruhe"])
         self.assertEqual(list(k["hilfe"]), ["form", "gelaende", "schichten", "grundwasser", "kopf",
-                                            "erddruck", "beiwerte", "geotechnik"])
+                                            "erddruck", "bewehrung", "beiwerte", "geotechnik"])
 
 
 class TestBeispiele(unittest.TestCase):
@@ -197,8 +198,10 @@ class TestBeispiele(unittest.TestCase):
         eigene = urteile(daten, f"stuetzmauer.{z.kennung}.")
         eigene.update(urteile(daten, f"grundbruch.{z.grundbruch}."))
         eigene.update(urteile(daten, f"setzung.{z.setzung}."))
-        self.assertEqual(list(eigene), ["Kippen der Mauer", "Resultierende im Kern", "Grundbruch",
-                                        "Gleiten", "Setzung"])
+        self.assertEqual(list(eigene), ["Kippen der Mauer", "Resultierende im Kern", "Biegung",
+                                        "Querkraft", "Druckzonenhöhe", "Sprödes Versagen",
+                                        "Mindestbewehrung gegen Risse", "Grundbruch", "Gleiten",
+                                        "Setzung"])
         self.assertGreaterEqual(min(eigene.values()), 1.0)
 
     def test_das_pruefprojekt(self):

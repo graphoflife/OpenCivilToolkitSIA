@@ -1,5 +1,5 @@
 ---
-erzeugt: d9eb8ab4dda4
+erzeugt: 04e2c7aae6af
 art: formel
 tags: [formel]
 ---
@@ -9,22 +9,22 @@ tags: [formel]
 *In der Herleitung: «Zugkraft der fliessenden Bewehrung»*
 
 $$
-F_s = A_s \cdot f_{yd}
+F_s = a_{s,W,h} \cdot f_{yd}
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $A_s$ | – | mm² | [[Bewehrung über die Breite]] |
+| $a_{s,W,h}$ | – | mm²/m | [[Bewehrung je Meter]] |
 | $f_{yd}$ | Bemessungswert der Fliessgrenze | N/mm² | [[Bemessungswert der Fliessgrenze]] |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-F_s = A_s \cdot f_{yd} = 2949\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 1282.1\,\mathrm{kN}
+F_s = a_{s,W,h} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
 $$
 
 ## Gebraucht von
@@ -40,8 +40,8 @@ $$
 ## Themen
 
 - [[Biegung]]
-- [[Obere Bewehrung]]
 - [[Sprödes Versagen]]
+- [[Obere Bewehrung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

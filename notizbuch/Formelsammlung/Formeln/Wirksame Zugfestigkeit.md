@@ -1,5 +1,5 @@
 ---
-erzeugt: ad6b0fe54b37
+erzeugt: 4ad774d128f8
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.4.1.3, (99)"
@@ -20,10 +20,10 @@ $$
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-f_{ct,eff} = k_t \cdot f_{ctm} = 0.87 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.52\,\mathrm{N}/\mathrm{mm}^{2}
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.952 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.76\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 ## Gebraucht von
@@ -43,12 +43,12 @@ $$
 
 ## Themen
 
-- [[Zwängung auf Normalkraft]]
 - [[Sprödes Versagen]]
+- [[Mindestbewehrung gegen Risse]]
+- [[Zwängung auf Normalkraft]]
 - [[Sprödes Versagen unter Zug]]
 - [[Zwängung auf Biegung]]
 - [[Sprödes Versagen je Richtung]]
-- [[Mindestbewehrung gegen Risse]]
 - [[Spannung-Dehnung-Analyse]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

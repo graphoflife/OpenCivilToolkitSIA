@@ -2067,4 +2067,21 @@ SAETZE: Dict[str, str] = {
             "Un muro di 5 m sotto un pendio che sale di 10°, [Grundwasser:il] più alta dietro che "
             "davanti. [Wand:Il] si assottiglia verso l’alto, in testa agisce un parapetto, e "
             "[Boden:il] davanti al piede aiuta contro [Gleiten:il]. Soddisfatto."),
+    "Überdeckung der Wand c_W": "[Betonüberdeckung:Sg] [Wand:del] c_W",
+    "Durchmesser längs ⌀_l": "Diametro longitudinale ⌀_l",
+    "Teilung längs s_l": "[Teilung:Sg] longitudinale s_l",
+    "Durchmesser Wand hinten ⌀_W,h": "Diametro [Wand:sg] dietro ⌀_W,h",
+    "Teilung Wand hinten s_W,h": "[Teilung:Sg] [Wand:sg] dietro s_W,h",
+    "Durchmesser Wand vorn ⌀_W,v": "Diametro [Wand:sg] davanti ⌀_W,v",
+    "Teilung Wand vorn s_W,v": "[Teilung:Sg] [Wand:sg] davanti s_W,v",
+    "Durchmesser Platte oben ⌀_F,o": "Diametro soletta in alto ⌀_F,o",
+    "Teilung Platte oben s_F,o": "[Teilung:Sg] soletta in alto s_F,o",
+    "Durchmesser Platte unten ⌀_F,u": "Diametro soletta in basso ⌀_F,u",
+    "Teilung Platte unten s_F,u": "[Teilung:Sg] soletta in basso s_F,u",
+    (
+        "{namen}: Die App weist jetzt auch den Beton nach. Die Bewehrung stand nicht in der Datei;"
+        " hier steht eine übliche, bitte anpassen."):
+        (
+            "{namen}: l’app esamina ora anche [Beton:il]. [Bewehrung:Il] non era [Datei:nel]; qui "
+            "ce n’è una usuale, da adattare."),
 }

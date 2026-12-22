@@ -3,8 +3,8 @@ opencivil/projekt/aufbau/stuetzmauer.py -- eine Stützmauer wird Rechnung.
 
 VERANTWORTUNG:
 Aus einem :class:`~opencivil.projekt.stuetzmauer.StuetzmauerEintrag` die
-Mauer des Kerns (:mod:`opencivil.stuetzmauer`) mit Kippen und Kern
-(:func:`bauen`) und die Einträge, die sie bindet: ein Grundbruch mit
+Mauer des Kerns (:mod:`opencivil.stuetzmauer`) mit Kippen, Kern und den
+Nachweisen im Beton (:func:`bauen`) und die Einträge, die sie bindet: ein Grundbruch mit
 Gleiten und eine Setzung, gebaut mit dem Code ihrer Apps, wie beim
 Fundament (:mod:`~opencivil.projekt.aufbau.bindung`).
 
@@ -39,7 +39,7 @@ from opencivil.projekt.grundbruch import GrundbruchEintrag, Grundbruchkombinatio
 from opencivil.projekt.meldung import ProjektFehler, ort_unter, ort_von
 from opencivil.projekt.setzung import SetzungEintrag
 from opencivil.projekt.stuetzmauer import ErddruckschichtEintrag, StuetzmauerEintrag
-from opencivil.stuetzmauer.baugrund import KLASSEN, nachweise
+from opencivil.stuetzmauer import baugrund as sohle, beton as mauerbeton
 from opencivil.stuetzmauer.bauteil import REFERENZ_GAMMA_INF, VORGABEN, Stuetzmauer
 from opencivil.stuetzmauer.geometrie import TOLERANZ, ohne_boden
 from opencivil.stuetzmauer.herleitung import hinweise
@@ -54,7 +54,7 @@ if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
 #: Die Felder ihrer Nachweise, in der Folge der Herleitung.
-FELDER = tuple(f"stuetzmauer_{k.FELD}" for k in KLASSEN)
+FELDER = tuple(f"stuetzmauer_{k.FELD}" for k in (*sohle.KLASSEN, *mauerbeton.KLASSEN))
 
 
 def bauen(art: "Bauteilart", eintrag: StuetzmauerEintrag, aufbau: Aufbau) -> Bauteil:
@@ -68,6 +68,7 @@ def bauen(art: "Bauteilart", eintrag: StuetzmauerEintrag, aufbau: Aufbau) -> Bau
     if fehlt is not None:
         raise ProjektFehler(fehlt, wo=wo)
     beton = material_von(aufbau.baustoffe, eintrag, "beton", wo, T("Beton"))
+    stahl = material_von(aufbau.baustoffe, eintrag, "stahl", wo, T("Betonstahl"))
     wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, T("Wasser"))
     schichten = [(s, material_von(aufbau.baustoffe, s, "boden",
                                   ort_unter(wo, T("Schicht {nummer}", nummer=i)), T("Boden")))
@@ -76,7 +77,8 @@ def bauen(art: "Bauteilart", eintrag: StuetzmauerEintrag, aufbau: Aufbau) -> Bau
                      t1=_spiegel(eintrag), aufbau=aufbau)
     mauer = Stuetzmauer(
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",
-        beton=beton, wasser=wasser, grundwasser=eintrag.grundwasser,
+        beton=beton, stahl=stahl, laengs=eintrag.laengs,
+        rissanforderung=eintrag.rissanforderung, wasser=wasser, grundwasser=eintrag.grundwasser,
         schichten=[Bodenschicht(name=s.name, d=als_groesse(s, "d"), verhalten=s.verhalten,
                                 boden=boden) for s, boden in schichten],
         unter_der_sohle=grund.boden, verhalten=eintrag.verhalten, druck=eintrag.druck,
@@ -90,7 +92,7 @@ def bauen(art: "Bauteilart", eintrag: StuetzmauerEintrag, aufbau: Aufbau) -> Bau
         raise ProjektFehler(ohne_punkt(verbunden([m.text for m in halt])), wo=wo,
                             falsch=any(m.fehler for m in halt))
     teil.hinweise = hinweise(befund)
-    for n in nachweise(mauer):
+    for n in (*sohle.nachweise(mauer), *mauerbeton.nachweise(mauer)):
         aufbau.eintragen(teil, f"{art.name}_{n.FELD}", eintrag.kennung, n)
     aufbau.teile[eintrag.kennung] = teil
     _gebundene_bauen(art, eintrag, teil, befund, grund, aufbau)

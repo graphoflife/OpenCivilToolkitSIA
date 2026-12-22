@@ -408,7 +408,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `erdbeben/kern`, `kragarm` | der Kern eines Geschosses aus seiner Querschnittsanalyse: seine zusammenhängenden Teile, je um ihren eigenen Schwerpunkt (`kern`); der Kern als Kragarm, Querkraft und Moment unter jedem Geschoss und die Auslenkung des Dachs mit dem EI jedes Geschosses (`kragarm`) |
 | `pfahl/` | ein Einzelpfahl nach SIA 267:2013, Kapitel 9: Bohr- oder Mikropfahl in seinen Schichten, der äussere Widerstand aus Mantel und Fuss oder aus Versuchen, der innere aus dem Querschnitt, je auf Druck und Zug; die Steifigkeit als gebetteter Stab (`steifigkeit`, `bettung`): Federn am Kopf und Verläufe über die Tiefe; der äussere Widerstand quer (`quer`, `erdwiderstand`): Erdwiderstand, Bruchmechanismen und die Bettungskraft |
 | `erddruck/` | eine Wand und ihr Erddruck: die Schichten aus dem Profil ihrer Böden, je Ursache der Verlauf über die Tiefe und die Resultierende, die Bemessungswerte und der Gleitkeil (`wand`), im Rechenwerk mit den Bemessungswerten als Kennzahlen (`werk`), die Hilfe je Kapitel (`hilfe`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
-| `stuetzmauer/` | eine Winkelstützmauer am Baugrund nach SIA 267:2013, je Meter: ihre Form, was sie wiegt und was an Boden auf ihr liegt (`geometrie`), der Erddruck auf die gedachte Ebene, Wasser und Auftrieb und die Kräfte an der Sohle je Fall mit seinen Beiwerten (`kraefte`), Kippen und Kern (`baugrund`), im Rechenwerk (`bauteil`), was über ihrer Nachweistabelle steht (`uebersicht`), die Hilfe je Kapitel (`hilfe`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
+| `stuetzmauer/` | eine Winkelstützmauer nach SIA 267:2013 und SIA 262:2025, je Meter: ihre Form, was sie wiegt und was an Boden auf ihr liegt (`geometrie`), der Erddruck auf die gedachte Ebene, Wasser und Auftrieb und die Kräfte an der Sohle je Fall mit seinen Beiwerten (`kraefte`), Kippen und Kern (`baugrund`), die Bewehrung und was in Wand und Fussplatte wirkt (`schnitte`) mit den Nachweisen im Beton (`beton`), im Rechenwerk (`bauteil`), was über ihrer Nachweistabelle steht (`uebersicht`), die Hilfe je Kapitel (`hilfe`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
 | `einwirkungen/` | die Schneelast eines Gebäudes nach SIA 261:2020, Kap. 5: auf dem Gelände, je Dachseite in den Lastmodellen 1 und 2, das Dreieck am Höhensprung, der Überhang am Dachrand und die ψ nach SIA 260 (`schnee`), im Rechenwerk mit den Lasten als Kennzahlen (`werk`), die Hilfe je Kapitel (`hilfe`) und die Herleitung (`herleitung`); die Windlast nach Kap. 6 und Anhang C: Staudruck, Drücke je Windrichtung und Gesamtkräfte (`wind`, `windherleitung`) mit den Tabellen 31 bis 41 (`windbeiwerte`); welche Last ein Stab oder eine Decke davon nimmt (`lastwahl`) |
 | `nachweis/linie` | Geometrie einer M-N-Linie, `Achse` als Wert |
 | `nachweis/handrechnung` | die von Hand nachrechenbaren Eckpunkte |
@@ -448,7 +448,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/erdbebendaten.py` | was die Ansicht eines Gebäudes im Erdbeben braucht: Gewicht und Masse jedes Geschosses, je Richtung die Kräfte, Querkräfte und Momente und was jeder Teil des Kerns am Fuss trägt; je Geschoss, warum sein Kern nicht rechnet, und je Kern sein Umriss im Grundriss |
 | `web/pfahldaten.py` | was die Bilder eines Pfahls vom Kern brauchen: die Mantelreibung je Stück, den Spitzendruck, die Legende, je Kombination die Verläufe über die Tiefe, neben dem Bettungsdruck der Erdwiderstand |
 | `web/erddruckdaten.py` | was das Bild einer Wand vom Kern braucht: je Strecke der Erddruck, der Anteil der veränderlichen Auflast und der Wasserdruck, die Resultierenden mit ihrem Angriffspunkt, der Gleitkeil aus seinen Ecken oder der Satz, warum es keinen gibt, die Legende |
-| `web/stuetzmauerdaten.py` | was der Schnitt durch eine Stützmauer vom Kern braucht: die Gewichte mit ihrer Lage, je Fall an der Sohle die Druckfigur an der gedachten Ebene, die Pressung und ihre Resultierende, die Legende |
+| `web/stuetzmauerdaten.py` | was der Schnitt durch eine Stützmauer vom Kern braucht: die Gewichte mit ihrer Lage, die Stäbe, je Fall an der Sohle die Druckfigur an der gedachten Ebene, die Pressung und ihre Resultierende, die Legende |
 | `web/schneewinddaten.py` | was das Bild eines Gebäudes in Schnee und Wind vom Kern braucht: je Lastbild die Last jeder Dachseite, das Dreieck am Höhensprung, je Windrichtung der Druck auf jede Fläche, die Legende oder der Satz, warum nicht gerechnet wird |
 | `web/speicher.py` | Ergebnisse je Bauteil, damit nur Geändertes neu rechnet |
 | `web/dienst.py` | der Rechendienst, unabhängig vom Transportweg |
@@ -477,7 +477,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/js/fundament.js`, `fu_zeichnung.js`, `sinnbilder_fundament.js` | die Eingabe eines Einzel- oder Streifenfundaments mit den Bildern seiner Formen und der Ausbildung der Stäbe am Rand, sein Schnitt und Grundriss mit der Pressung der gewählten Kombination, und seine Zeichen |
 | `web/js/pfahl.js`, `pf_zeichnung.js`, `pf_verlauf.js`, `sinnbilder_pfahl.js` | die Eingabe eines Pfahls, das Bild seiner Situation, seine Verläufe über die Tiefe und seine Zeichen |
 | `web/js/erddruck.js`, `ed_zeichnung.js`, `sinnbilder_erddruck.js` | die Eingabe einer Wand mit den Bildern ihrer Neigungen und der Arten des Erddrucks, das Bild ihres Erddrucks mit Druckfigur, Kräften und Gleitkeil, und ihre Zeichen |
-| `web/js/stuetzmauer.js`, `sm_zeichnung.js`, `sinnbilder_stuetzmauer.js` | die Eingabe einer Stützmauer, der Schnitt durch sie mit Erddruck, Gewichten und der Pressung des gewählten Falls, und ihre Zeichen |
+| `web/js/stuetzmauer.js`, `sm_zeichnung.js`, `sinnbilder_stuetzmauer.js` | die Eingabe einer Stützmauer, der Schnitt durch sie mit Bewehrung, Erddruck, Gewichten und der Pressung des gewählten Falls, und ihre Zeichen |
 | `web/js/schnee_wind.js`, `sw_zeichnung.js`, `sw_last.js`, `sinnbilder_schnee_wind.js` | die Eingabe von Ort, Gebäude und Dach mit den Bildern der Dachformen, der Schnitt mit den Lastbildern darüber, die Felder einer Last, die von hier kommt, und ihre Zeichen |
 | `web/js/erdbeben.js`, `eb_zeichnung.js`, `eb_verlauf.js`, `sinnbilder_erdbeben.js` | die Eingabe eines Gebäudes im Erdbeben, seine Ansicht je Richtung mit den Massen und Kräften, daneben der Kern je Geschoss mit Querkraft und Moment über die Höhe, und seine Zeichen |
 | `web/js/python.js`, `konsole.js`, `variablen.js`, `zeichnen.js` | die App «Python»: Code und Konsole, der Faden der Sitzung, die Variablen rechts, die Diagramme |
@@ -1096,22 +1096,26 @@ Strecke, die Resultierenden an ihrem Angriffspunkt und den Gleitkeil, den
 man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
 
 **Stützmauern:** eine Winkelstützmauer im Schnitt, je Meter, nach
-SIA 267:2013, Kap. 8 und 12. Ein Eintrag macht, wozu es sonst drei Apps
+SIA 267:2013, Kap. 8 und 12, und SIA 262:2025. Ein Eintrag macht, wozu es sonst drei Apps
 braucht: er rechnet den Erddruck, bringt alle Kräfte an die Sohle und prüft
 dort. Die Kacheln: die Form mit H, der Dicke der Wand oben und unten, der
 Fussplatte und wie weit sie nach vorn und hinten reicht; das Gelände mit
 seiner Neigung, der Auflast und der Tiefe der Sohle; die Schichten von der
 Oberkante der Mauer nach unten; das Grundwasser hinten und vorn; die Last am
-Kopf; der Erddruck, getrennt für die Standsicherheit und den Gebrauch, und
-der Erdwiderstand vor dem Fuss, der ohne Zutun nicht zählt; die Beiwerte.
+Kopf; der Erddruck, getrennt für die Standsicherheit und für Beton und
+Gebrauch, und der Erdwiderstand vor dem Fuss, der ohne Zutun nicht zählt; die
+Bewehrung in Wand und Fussplatte mit den Längseisen; die Beiwerte.
 Kombinationen gibt man keine ein: die App bildet sie selbst, mit dem Gewicht
 einmal ungünstig und einmal günstig.
 Der Erddruck wirkt auf eine gedachte lotrechte Ebene am Ende der Fussplatte,
 der Boden davor zählt als Gewicht. Nachgewiesen sind Kippen und die
 Resultierende im Kern; Grundbruch, Gleiten und Setzung stehen als gebundene
-Einträge in ihren Apps, wie beim Fundament, und in derselben Tabelle. Noch
-nicht dabei sind die Bewehrung und die Schwergewichtsmauer; ob der ganze
-Hang rutscht, rechnet die App «Böschungsstabilität».
+Einträge in ihren Apps, wie beim Fundament, und in derselben Tabelle. Im
+Beton sind es Biegung, Querkraft, Druckzonenhöhe, sprödes Versagen und die
+Mindestbewehrung, je in der Wand und in der Fussplatte vorn und hinten, am
+Anschnitt und an weiteren Stellen bis zum freien Ende. Noch nicht dabei ist
+die Schwergewichtsmauer; ob der ganze Hang rutscht, rechnet die App
+«Böschungsstabilität».
 
 **Schnee und Wind:** die Lasten auf ein Gebäude, der Schnee nach
 SIA 261:2020, Kap. 5, der Wind nach Kap. 6 und Anhang C. Die Kacheln: der Ort mit Meereshöhe, dem Zuschlag aus

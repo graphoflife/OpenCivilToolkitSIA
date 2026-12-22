@@ -71,7 +71,6 @@ SAETZE: Dict[str, str] = {
     "Erddruck auf die Mauer": "[Erddruck:Sg] sul muro",
     "Erddruck aus veränderlicher Auflast": "[Erddruck:Sg] dovuta [Auflast:al] variabile",
     "Erddruck für die Standsicherheit": "[Erddruck:Sg] per la stabilità",
-    "Erddruck im Gebrauch": "[Erddruck:Sg] in esercizio",
     "Erdwiderstand vor dem Fuss": "[Erdwiderstand:Sg] davanti al piede",
     "Erdwiderstand vor dem Fuss, R_d": "[Erdwiderstand:Sg] davanti al piede, R_d",
     "Fussplatte": "Soletta di base",
@@ -113,18 +112,6 @@ SAETZE: Dict[str, str] = {
             "i due livelli dell’acqua – per impostazione, non verificato [Norm:nel]."),
     "Höhe der Mauer von der Sohle bis zur Oberkante":
         "Altezza del muro [Fundamentsohle:dal] alla sommità",
-    (
-        "Im Gebrauch rechnet die Mauer mit dem aktiven Erddruck; die Norm verlangt dort in der "
-        "Regel mindestens den erhöhten ({stelle})."):
-        (
-            "In esercizio il muro si calcola con [Erddruck:il] attiva; lì [Norm:il] richiede di "
-            "regola almeno quella maggiorata ({stelle})."),
-    (
-        "Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt "
-        "in der Regel mindestens der erhöhte aktive Erddruck ({stelle})."):
-        (
-            "In esercizio il muro si sposta meno, e dietro di esso si compatta: lì vale di regola "
-            "almeno [Erddruck:il] attiva maggiorata ({stelle})."),
     (
         "Im Gebrauch, für den Kern: alles einfach, die veränderlichen Lasten mal ψ; eine "
         "veränderliche lotrechte Last zählt nur, wo sie die Ausmitte vergrössert."):
@@ -252,8 +239,6 @@ SAETZE: Dict[str, str] = {
         "dietro dalla sommità del muro, davanti dal terreno davanti",
     "in der Regel aktiv: die Mauer darf sich etwas bewegen":
         "di regola attiva: il muro può spostarsi un poco",
-    "in der Regel mindestens erhöht aktiv, weil hinter der Mauer verdichtet wird ({stelle})":
-        "di regola almeno attiva maggiorata, perché dietro il muro si compatta ({stelle})",
     (
         "je Meter Mauer: N drückt nach unten, H schiebt nach vorn, M kippt nach vorn – alle "
         "ungünstig und nicht negativ"):
@@ -375,4 +360,192 @@ SAETZE: Dict[str, str] = {
     "Boden auf der Fussplatte hinten": "[Boden:Sg] sulla soletta di base dietro",
     "Boden auf der Fussplatte vorn": "[Boden:Sg] sulla soletta di base davanti",
     "Boden über der Oberkante der Mauer": "[Boden:Sg] sopra la sommità del muro",
+    "Am Anschnitt, Zug: {lage}.": "Al filo, trazione: {lage}.",
+    "{s:.2f} m vom Anschnitt, Zug: {lage}.": "A {s:.2f} m dal filo, trazione: {lage}.",
+    "Beton und Gebrauch": "[Beton:Sg] ed esercizio",
+    (
+        "Beton und Gebrauch rechnen mit dem aktiven Erddruck; die Norm verlangt im Gebrauch in der"
+        " Regel mindestens den erhöhten ({stelle})."):
+        (
+            "[Beton:Il] e l’esercizio si calcolano con [Erddruck:il] attiva; in esercizio "
+            "[Norm:il] richiede di regola almeno quella maggiorata ({stelle})."),
+    "Dicke der Wand am Schnitt": "Spessore [Wand:del] [Schnitt:al]",
+    "Die Eisen quer zur Mauer liegen aussen: ihre statische Höhe ist grösser.":
+        (
+            "Le barre trasversali al muro stanno all’esterno: la loro [statische Höhe:sg] è "
+            "maggiore."),
+    "Die Längseisen liegen aussen: das hält Risse aus Zwang feiner.":
+        (
+            "Le barre longitudinali stanno all’esterno: così [Riss:i] per [Zwängung:sg] restano "
+            "più sottili."),
+    (
+        "Die Fussplatte hinten hängt an der Wand, statt auf ihr zu lagern: geschnitten wird darum "
+        "schon am Anschnitt und nicht erst d_v/2 davor (nach Vorgabe, nicht nachgeschlagen), dazu "
+        "an {n} Stellen weiter aussen; hier die massgebende."):
+        (
+            "La soletta di base dietro è appesa [Wand:al] invece di appoggiarvi: si esamina perciò"
+            " già al filo e non solo a d_v/2 da esso (per impostazione, non verificato "
+            "[Norm:nel]), e in {n} punti più all’esterno; qui quello determinante."),
+    (
+        "Die Fussplatte ist mit h_F = {h_F:g} m zu dünn: Überdeckung und Stäbe beider Seiten "
+        "brauchen {tiefe:.3f} m."):
+        (
+            "La soletta di base con h_F = {h_F:g} m è troppo sottile: [Betonüberdeckung:sg] e "
+            "barre delle due facce richiedono {tiefe:.3f} m."),
+    (
+        "Die Wand ist mit d_o = {d_o:g} m zu dünn: Überdeckung und Stäbe beider Seiten brauchen "
+        "{tiefe:.3f} m."):
+        (
+            "[Wand:Il] con d_o = {d_o:g} m è troppo sottile: [Betonüberdeckung:sg] e barre delle "
+            "due facce richiedono {tiefe:.3f} m."),
+    "Die Fälle der Fussplatte: Kräfte an der Sohle und ihre Pressung":
+        "I casi della soletta di base: forze alla base e la loro pressione",
+    (
+        "Die Längseisen sind weniger als {anteil:.0f} % der Bewehrung quer dazu: {a:.0f} gegen "
+        "{b:.0f} mm²/m ({stelle})."):
+        (
+            "Le barre longitudinali sono meno del {anteil:.0f} % [Bewehrung:del] trasversale: "
+            "{a:.0f} contro {b:.0f} mm²/m ({stelle})."),
+    (
+        "Die Resultierende verlässt die Sohle ({fall}): so steht die Mauer nicht. Eine breitere "
+        "Fussplatte hilft."):
+        (
+            "La risultante esce dalla base ({fall}): così il muro non sta in piedi. Una soletta di"
+            " base più larga aiuta."),
+    "Erddruck auf die Rückseite der Wand, charakteristisch, z ab der Oberkante":
+        "[Erddruck:Sg] sulla faccia posteriore [Wand:del], caratteristica, z dalla sommità",
+    "Erddruck für Beton und Gebrauch": "[Erddruck:Sg] per [Beton:il] e l’esercizio",
+    "Erddruck lotrecht am Ende der Fussplatte":
+        "[Erddruck:Sg] verticale all’estremità della soletta di base",
+    "Fussplatte hinten": "Soletta di base dietro",
+    "Fussplatte vorn": "Soletta di base davanti",
+    "Fussplatte oben": "Soletta di base in alto",
+    "Fussplatte unten": "Soletta di base in basso",
+    "Fussplatte längs": "Soletta di base, longitudinale",
+    "Wand längs": "[Wand:Sg], longitudinale",
+    "Wand hinten": "Faccia posteriore [Wand:del]",
+    "Wand vorn": "Faccia anteriore [Wand:del]",
+    "Platte oben": "Soletta in alto",
+    "Platte unten": "Soletta in basso",
+    "Längs": "Longitudinale",
+    "Längseisen": "Barre longitudinali",
+    "Geschnitten am Anschnitt und an {n} Stellen bis zum freien Ende; hier die massgebende.":
+        "Esaminato al filo e in {n} punti fino all’estremità libera; qui quello determinante.",
+    "Geschnitten d_v/2 vom Anschnitt und an {n} Stellen weiter aussen; hier die massgebende.":
+        "Esaminato a d_v/2 dal filo e in {n} punti più all’esterno; qui quello determinante.",
+    (
+        "Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt "
+        "in der Regel mindestens der erhöhte aktive Erddruck ({stelle}). Mit ihm rechnen auch Wand"
+        " und Fussplatte."):
+        (
+            "In esercizio il muro si sposta meno, e dietro di esso si compatta: lì vale di regola "
+            "almeno [Erddruck:il] attiva maggiorata ({stelle}). Con essa si calcolano anche "
+            "[Wand:il] e la soletta di base."),
+    "In Wand und Fussplatte, auf jeder Seite": "[Wand:Nel] e nella soletta di base, su ogni faccia",
+    "Kräfte in Wand und Fussplatte": "Forze [Wand:nel] e nella soletta di base",
+    "Massgebend: {fall}. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».":
+        (
+            "Determinante: {fall}. La pressione corrispondente è indicata sotto «Forze [Wand:nel] "
+            "e nella soletta di base»."),
+    "Moment am Schnitt, mit den Beiwerten": "[Moment:Sg] [Schnitt:al], con i coefficienti",
+    "Querkraft am Schnitt, mit den Beiwerten": "[Querkraft:Sg] [Schnitt:al], con i coefficienti",
+    (
+        "Nicht gerechnet sind der Druck, den das Verdichten hinter der Wand gibt ({stelle}), und "
+        "die Ecke: wie die Stäbe der Wand in der Fussplatte verankert sind."):
+        (
+            "Non sono calcolati la pressione dovuta alla compattazione dietro [Wand:il] ({stelle})"
+            " né [Ecke:il]: come le barre [Wand:del] sono ancorate nella soletta di base."),
+    "Schnitt durch die Fussplatte, hinter der Rückseite der Wand":
+        "[Schnitt:Sg] nella soletta di base, dietro la faccia posteriore [Wand:del]",
+    "Schnitt durch die Fussplatte, vor der Vorderseite der Wand":
+        "[Schnitt:Sg] nella soletta di base, davanti alla faccia anteriore [Wand:del]",
+    "Schnitt durch die Wand, über der Oberseite der Fussplatte":
+        "[Schnitt:Sg] [Wand:nel], sopra la faccia superiore della soletta di base",
+    "Statische Höhe, die Längseisen liegen aussen":
+        "[statische Höhe:Sg], barre longitudinali all’esterno",
+    "Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «{lage}» zieht":
+        "Ciò che agisce oltre [Schnitt:il]; positivo dove tende «{lage}»",
+    "Zusammen dreht das Moment sein Vorzeichen: es zieht an der Lage «{lage}».":
+        "In totale [Moment:il] cambia segno: tende «{lage}».",
+    "aussen|laengseisen": "all’esterno",
+    "innen|laengseisen": "all’interno",
+    "begrenzt Risse aus Zwang": "limita [Riss:i] per [Zwängung:sg]",
+    (
+        "in Wand und Fussplatte auf jeder Seite dieselben; sie begrenzen Risse, die quer durch die"
+        " Mauer laufen"):
+        (
+            "le stesse su ogni faccia [Wand:del] e della soletta di base; limitano [Riss:i] che "
+            "attraversano il muro"),
+    (
+        "in der Regel mindestens erhöht aktiv, weil hinter der Mauer verdichtet wird ({stelle}); "
+        "im Beton mit γ_G,Q"):
+        (
+            "di regola almeno attiva maggiorata, perché dietro il muro si compatta ({stelle}); "
+            "[Beton:nel] con γ_G,Q"),
+    "trägt den Boden auf der Platte hinter der Wand":
+        "porta [Boden:il] sulla soletta dietro [Wand:il]",
+    "trägt die Pressung unter der Platte vor der Wand":
+        "porta la pressione sotto la soletta davanti [Wand:al]",
+    "zieht am Fuss der Wand am meisten, dort drückt der Boden":
+        "è più tesa al piede [Wand:del], dal lato dove spinge [Boden:il]",
+    "{fall}, mit: {lasten}": "{fall}, con: {lasten}",
+    "{fall}, ohne veränderliche lotrechte Last": "{fall}, senza [Last:sg] verticale variabile",
+    (
+        "{was}: die Stäbe liegen {s:.0f} mm auseinander, die Norm sieht höchstens {s_max:.0f} mm "
+        "vor ({stelle})."):
+        (
+            "{was}: le barre distano {s:.0f} mm, [Norm:il] prevede al massimo {s_max:.0f} mm "
+            "({stelle})."),
+    "Überdeckung der Wand": "[Betonüberdeckung:Sg] [Wand:del]",
+    "Überdeckung der Wand, vorn und hinten": "[Betonüberdeckung:Sg] [Wand:del], davanti e dietro",
+    "Überdeckung der Fussplatte oben": "[Betonüberdeckung:Sg] della soletta di base in alto",
+    "Überdeckung der Fussplatte unten": "[Betonüberdeckung:Sg] della soletta di base in basso",
+    "Durchmesser der Längseisen": "Diametro delle barre longitudinali",
+    "Teilung der Längseisen": "[Teilung:Sg] delle barre longitudinali",
+    "Ø Wand hinten": "Ø [Wand:sg] dietro",
+    "Teilung Wand hinten": "[Teilung:Sg] [Wand:sg] dietro",
+    "Durchmesser der Bewehrung in der Wand hinten": "Diametro [Bewehrung:del] [Wand:del], dietro",
+    "Teilung der Bewehrung in der Wand hinten": "[Teilung:Sg] [Bewehrung:del] [Wand:del], dietro",
+    "Ø Wand vorn": "Ø [Wand:sg] davanti",
+    "Teilung Wand vorn": "[Teilung:Sg] [Wand:sg] davanti",
+    "Durchmesser der Bewehrung in der Wand vorn": "Diametro [Bewehrung:del] [Wand:del], davanti",
+    "Teilung der Bewehrung in der Wand vorn": "[Teilung:Sg] [Bewehrung:del] [Wand:del], davanti",
+    "Ø Platte oben": "Ø soletta in alto",
+    "Teilung Platte oben": "[Teilung:Sg] soletta in alto",
+    "Durchmesser der Bewehrung in der Fussplatte oben":
+        "Diametro [Bewehrung:del] nella soletta di base in alto",
+    "Teilung der Bewehrung in der Fussplatte oben":
+        "[Teilung:Sg] [Bewehrung:del] nella soletta di base in alto",
+    "Ø Platte unten": "Ø soletta in basso",
+    "Teilung Platte unten": "[Teilung:Sg] soletta in basso",
+    "Durchmesser der Bewehrung in der Fussplatte unten":
+        "Diametro [Bewehrung:del] nella soletta di base in basso",
+    "Teilung der Bewehrung in der Fussplatte unten":
+        "[Teilung:Sg] [Bewehrung:del] nella soletta di base in basso",
+    (
+        "Die Fussplatte kragt vor und hinter der Wand aus. Von oben drücken ihr Gewicht, der "
+        "Boden, die Auflast und am hinteren Ende der Erddruck lotrecht, von unten die Pressung und"
+        " der Auftrieb. Gerechnet wird mit γ_G,sup = {sup:.2f} und γ_G,inf = {inf:.2f}, je mit und"
+        " ohne jede veränderliche lotrechte Last mit γ_Q = {Q:.2f}. Waagrechte Kräfte in der "
+        "Platte zählen nicht – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "La soletta di base sporge liberamente davanti e dietro [Wand:il]. Dall’alto agiscono "
+            "il suo peso, [Boden:il], [Auflast:il] e, all’estremità posteriore, la parte verticale"
+            " [Erddruck:del]; dal basso la pressione e la sottospinta. Si calcola con γ_G,sup = "
+            "{sup:.2f} e γ_G,inf = {inf:.2f}, sempre con e senza ciascun [Last:sg] verticale "
+            "variabile con γ_Q = {Q:.2f}. Le forze orizzontali nella soletta non contano – per "
+            "impostazione, non verificato [Norm:nel]."),
+    (
+        "Die Wand kragt aus der Fussplatte aus. Auf ihre Rückseite wirkt der Erddruck für Beton "
+        "und Gebrauch, von der Oberkante der Mauer an und parallel zum Gelände, dazu das Wasser "
+        "hinten und was am Kopf wirkt. Boden und Wasser vor der Wand und ihre Normalkraft helfen "
+        "und zählen nicht – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "[Wand:Il] si alza liberamente dalla soletta di base, in cui è incastrata. Sulla sua "
+            "faccia posteriore agisce [Erddruck:il] per [Beton:il] e l’esercizio, dalla sommità "
+            "del muro e parallelamente al terreno, più l’acqua dietro e ciò che agisce in testa. "
+            "[Boden:Il] e l’acqua davanti [Wand:al] e il suo [Normalkraft:sg] aiutano e non "
+            "contano – per impostazione, non verificato [Norm:nel]."),
+    "Hier kragt nichts aus.": "Qui non sporge nulla.",
+    "Pressung unter der Sohle, bemessen": "Pressione sotto [Fundamentsohle:il], con i coefficienti",
 }

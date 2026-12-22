@@ -1,23 +1,24 @@
 ---
-erzeugt: 27e3a4c8cb11
+erzeugt: c5ea231be026
 art: thema
 tags: [thema]
 ---
 > [!abstract] Einzelfundamente
-> 10 Formeln, in der Folge, in der gerechnet wird.
+> 11 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
 1. [[Statische Höhe]]
 2. [[Bewehrung je Meter]]
-3. [[Bewehrung über die Breite]]
-4. [[Zugkraft der Bewehrung]]
-5. [[Tiefe des Spannungsblocks]]
-6. [[Druckzonenhöhe aus dem Spannungsblock]]
-7. [[Innerer Hebelarm]]
-8. [[Biegewiderstand]]
-9. [[Erfüllungsgrad]]
+3. [[Zugkraft der Bewehrung]]
+4. [[Tiefe des Spannungsblocks]]
+5. [[Druckzonenhöhe aus dem Spannungsblock]]
+6. [[Innerer Hebelarm]]
+7. [[Biegewiderstand]]
+8. [[Erfüllungsgrad]]
+9. [[Bewehrung über die Breite]]
 10. [[Gedrückte Fläche]]
+11. [[Dicke der Wand einer Stützmauer am Schnitt]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

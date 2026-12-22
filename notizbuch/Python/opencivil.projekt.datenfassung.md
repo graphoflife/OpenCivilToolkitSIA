@@ -1,5 +1,5 @@
 ---
-erzeugt: 8971b85268c5
+erzeugt: c8569124ebe0
 art: modul
 tags: [modul]
 ---
@@ -230,6 +230,17 @@ Liste, die Stützmauern mit ihrem Boden
 ([[opencivil.projekt.stuetzmauer#StuetzmauerEintrag|StuetzmauerEintrag]]). Einer alten
 Datei fehlt sie, und sie ist dann leer; was es gab, bleibt, wie es ist.
 
+### bewehrte_stuetzmauern
+
+```python
+def bewehrte_stuetzmauern(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zur Bewehrung der Stuetzmauer (2026-12-22): eine Mauer hat
+neu einen Betonstahl, ihre Bewehrung und das Groesstkorn, und der Beton
+wird nachgewiesen. Einer alten fehlen sie: sie bekommt den ersten
+Betonstahl ihres Projekts und die Vorgaben, und ein Satz sagt es. Am Baugrund rechnet sie wie vorher.
+
 ### angegebene_datenfassung
 
 ```python
@@ -268,6 +279,7 @@ einer Datei, die so nie geschrieben wurde, sagt es ein
 - `_FUNDAMENT_WEG = ('endausbildung', 'untergrund', 'expositionsklasse', 'A_E', 'b_E')` – Was ein Fundament seit dem 2026-12-21 nicht mehr speichert.
 - `_FUNDAMENTE = {'einzelfundamente': T('Einzelfundament'), 'streifenfundamente': T('S…` – Die Woerter der Fundamente im Satz: «Einzelfundament 'F1'».
 - `FUNDAMENT_VERBLEIB = (('\\.(einzel|streifen)fundamente\\[\\d+\\]\\.(' + '|'.join(_FUNDAMEN…` – Wohin die Felder gehen, die ein Fundament seit Datenfassung 8 nicht mehr hat: nirgends.
+- `_BEWEHRUNG_DER_MAUER = {'c_W': 40.0, 'c_o': 40.0, 'c_u': 50.0, 'phi_wh': 18.0, 's_wh': 150.0…` – Womit eine Stuetzmauer von vor ihrer Bewehrung bewehrt ist: die Vorgaben vom 2026-12-22.
 - `UEBERGAENGE = (Uebergang(ohne_nummer), Uebergang(lager_die_sich_bewegen), Uebergang…` – Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 - `DATENFASSUNG = len(UEBERGAENGE)` – Die Datenfassung von heute – so viele Uebergaenge gibt es.
 - `_UNERWARTET = (ArithmeticError, AttributeError, LookupError, TypeError, ValueError)` – Was ein Uebergang an einer Datei wirft, die so nie geschrieben wurde – von Hand veraendert etwa, mit einer Liste, wo ein Text steht.

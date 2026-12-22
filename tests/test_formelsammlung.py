@@ -84,13 +84,10 @@ class TestFormelsammlung(unittest.TestCase):
         self.assertEqual(art["Böschung"], "boeschung")
         self.assertEqual(art["Erddruck"], "erddruck")
         self.assertEqual(art["Schnee und Wind"], "schnee_wind")
-        # Den Kern prüfen Stützmauer und Fundamente; er steht bei der, die im
-        # Beispiel vorkommt.
-        for name in ("Stützmauer", "Resultierende im Kern"):
-            with self.subTest(thema=name):
-                self.assertEqual(art[name], "stuetzmauer")
-        # Was beide Fundamente rechnen, steht beim ersten, dem Einzelfundament.
-        for name in ("Obere Bewehrung", "Durchstanzen der Bodenplatte"):
+        self.assertEqual(art["Stützmauer"], "stuetzmauer")
+        # Was Fundamente und Stützmauer rechnen, steht beim ersten, dem Einzelfundament.
+        for name in ("Obere Bewehrung", "Durchstanzen der Bodenplatte", "Resultierende im Kern",
+                     "Biegung", "Mindestbewehrung gegen Risse"):
             with self.subTest(thema=name):
                 self.assertEqual(art[name], "einzelfundament")
         self.assertEqual(art["Querkraft der Bodenplatte"], "streifenfundament")

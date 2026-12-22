@@ -1,5 +1,5 @@
 ---
-erzeugt: 4673051cd230
+erzeugt: 1aa0100ee849
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.4.2.3.7"
@@ -22,15 +22,15 @@ $$
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.5\,\mathrm{m}}{2} \cdot 2.32\,\mathrm{N}/\mathrm{mm}^{2} = 580\,\mathrm{kN}/\mathrm{m}
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.3\,\mathrm{m}}{2} \cdot 2.52\,\mathrm{N}/\mathrm{mm}^{2} = 378.3\,\mathrm{kN}/\mathrm{m}
 $$
 
 ## Im Code
 
-- [[opencivil.fundament.konstruktiv#Mindestbewehrung.ein_teil|Mindestbewehrung.ein_teil]]
+- [[opencivil.fundament.konstruktiv#risskraft_schreiben|risskraft_schreiben]]
 
 ## Themen
 

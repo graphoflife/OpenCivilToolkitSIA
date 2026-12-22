@@ -1,5 +1,5 @@
 ---
-erzeugt: f109c422fe0a
+erzeugt: ce2f1d82f009
 art: formel
 tags: [formel]
 ---
@@ -9,13 +9,13 @@ tags: [formel]
 *In der Herleitung: «Innerer Hebelarm»*
 
 $$
-z = d_{2,x} - \frac{x}{3}
+z = d - \frac{a}{2}
 $$
 
 *In der Herleitung: «Innerer Hebelarm»*
 
 $$
-z = d_x - \frac{a}{2}
+z = d_{2,x} - \frac{x}{3}
 $$
 
 *In der Herleitung: «Innerer Hebelarm»*
@@ -28,24 +28,25 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
+| $d$ | – | mm | [[Statische Höhe]] |
+| $a$ | – | mm | [[Tiefe des Spannungsblocks]] |
 | $d_{2,x}$ | – | mm | [[Statische Höhe]] |
 | $x$ | – | mm | [[Nulllinie des gerissenen Querschnitts]] |
 | $d_x$ | – | mm | [[Statische Höhe]] |
-| $a$ | – | mm | [[Tiefe des Spannungsblocks]] |
 | $t_c$ | – | mm | Zwischenwert |
 
 ## Beispiel
+
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+z = d - \frac{a}{2} = 251\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 232.6\,\mathrm{mm}
+$$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
 z = d_{2,x} - \frac{x}{3} = 243.1\,\mathrm{mm} - \frac{108.5\,\mathrm{mm}}{3} = 206.9\,\mathrm{mm}
-$$
-
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
-
-$$
-z = d_x - \frac{a}{2} = 542\,\mathrm{mm} - \frac{29.1\,\mathrm{mm}}{2} = 527.4\,\mathrm{mm}
 $$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
@@ -66,10 +67,10 @@ $$
 
 ## Themen
 
-- [[Zwängung auf Biegung]]
 - [[Biegung]]
-- [[Obere Bewehrung]]
 - [[Sprödes Versagen]]
+- [[Zwängung auf Biegung]]
+- [[Obere Bewehrung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

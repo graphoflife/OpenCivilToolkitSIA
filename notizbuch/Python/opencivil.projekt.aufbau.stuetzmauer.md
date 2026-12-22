@@ -1,5 +1,5 @@
 ---
-erzeugt: 707665588ac2
+erzeugt: 359ff45ba0e1
 art: modul
 tags: [modul]
 ---
@@ -10,8 +10,8 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Aus einem [[opencivil.projekt.stuetzmauer#StuetzmauerEintrag|StuetzmauerEintrag]] die
-Mauer des Kerns ([[opencivil.stuetzmauer]]) mit Kippen und Kern
-([[opencivil.projekt.aufbau.stuetzmauer#bauen|bauen]]) und die Einträge, die sie bindet: ein Grundbruch mit
+Mauer des Kerns ([[opencivil.stuetzmauer]]) mit Kippen, Kern und den
+Nachweisen im Beton ([[opencivil.projekt.aufbau.stuetzmauer#bauen|bauen]]) und die Einträge, die sie bindet: ein Grundbruch mit
 Gleiten und eine Setzung, gebaut mit dem Code ihrer Apps, wie beim
 Fundament ([[opencivil.projekt.aufbau.bindung|bindung]]).
 
@@ -79,7 +79,7 @@ Der Grundbruch eines Streifens so breit wie die Sohle – siehe Dateikopf.
 
 ## Konstanten
 
-- `FELDER = tuple((f'stuetzmauer_{k.FELD}' for k in KLASSEN))` – Die Felder ihrer Nachweise, in der Folge der Herleitung.
+- `FELDER = tuple((f'stuetzmauer_{k.FELD}' for k in (*sohle.KLASSEN, *mauerbeton.…` – Die Felder ihrer Nachweise, in der Folge der Herleitung.
 
 ## Braucht
 
@@ -101,6 +101,7 @@ Der Grundbruch eines Streifens so breit wie die Sohle – siehe Dateikopf.
 - [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.stuetzmauer.baugrund]]
 - [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.geometrie]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.kraefte]]

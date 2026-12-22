@@ -1,5 +1,5 @@
 ---
-erzeugt: 6be1e55d509b
+erzeugt: 462cc0701a60
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.2.1.5, Figur 12"
@@ -15,15 +15,15 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $F_s$ | – | kN | [[Zugkraft der Bewehrung]] |
+| $F_s$ | – | kN/m | [[Zugkraft der Bewehrung]] |
 | $z$ | – | mm | [[Innerer Hebelarm]] |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-M_{Rd} = F_s \cdot z = 1282.1\,\mathrm{kN} \cdot 527.4\,\mathrm{mm} = 676.2\,\mathrm{kNm}
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 232.6\,\mathrm{mm} = 171.5\,\mathrm{kNm}/\mathrm{m}
 $$
 
 ## Gebraucht von
@@ -37,8 +37,8 @@ $$
 ## Themen
 
 - [[Biegung]]
-- [[Obere Bewehrung]]
 - [[Sprödes Versagen]]
+- [[Obere Bewehrung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

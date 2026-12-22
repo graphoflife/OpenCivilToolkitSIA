@@ -1,10 +1,10 @@
 ---
-erzeugt: 0692564ddbfc
+erzeugt: f0bf7076fec6
 art: thema
 tags: [thema]
 ---
 > [!abstract] Platte
-> 20 Formeln, in der Folge, in der gerechnet wird.
+> 21 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -18,26 +18,27 @@ N\_Ed zählt mit Vorzeichen, Zug positiv: Druck hebt das Dekompressionsmoment un
 
 ## Formeln
 
-1. [[Querkraftwiderstand mit Querkraftbewehrung]]
-2. [[Teilung in y aus der Stabzahl]]
-3. [[Schwerpunkt der zusammengefassten Lage]]
-4. [[Statische Höhe]]
-5. [[Widerstand der Bügel]]
-6. [[Widerstand der Druckdiagonalen]]
-7. [[Erfüllungsgrad]]
-8. [[Längszugkraft aus der Querkraft]]
-9. [[Querkraftwiderstand ohne Querkraftbewehrung]]
-10. [[Dekompressionsmoment und Dehnung]]
-11. [[Beiwert der Gesteinskörnung]]
-12. [[Wirksame Höhe, um die Einlage vermindert]]
-13. [[Dekompressionsmoment]]
-14. [[Widerstand bei festgehaltenem N_Ed]]
-15. [[Nominelle Dehnung der Zugbewehrung]]
-16. [[Beiwert für den Querkraftwiderstand]]
-17. [[Wirksame Höhe ohne Abzug]]
-18. [[Dehnung der Bewehrung]]
-19. [[Querkraftwiderstand je Meter Breite]]
+1. [[Beiwert der Gesteinskörnung]]
+2. [[Statische Höhe]]
+3. [[Dehnung der Bewehrung]]
+4. [[Beiwert für den Querkraftwiderstand]]
+5. [[Querkraftwiderstand je Meter Breite]]
+6. [[Erfüllungsgrad]]
+7. [[Querkraftwiderstand mit Querkraftbewehrung]]
+8. [[Teilung in y aus der Stabzahl]]
+9. [[Schwerpunkt der zusammengefassten Lage]]
+10. [[Widerstand der Bügel]]
+11. [[Widerstand der Druckdiagonalen]]
+12. [[Längszugkraft aus der Querkraft]]
+13. [[Querkraftwiderstand ohne Querkraftbewehrung]]
+14. [[Dekompressionsmoment und Dehnung]]
+15. [[Wirksame Höhe, um die Einlage vermindert]]
+16. [[Dekompressionsmoment]]
+17. [[Widerstand bei festgehaltenem N_Ed]]
+18. [[Nominelle Dehnung der Zugbewehrung]]
+19. [[Wirksame Höhe ohne Abzug]]
 20. [[Querkraftwiderstand über die Breite]]
+21. [[Dicke der Wand einer Stützmauer am Schnitt]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

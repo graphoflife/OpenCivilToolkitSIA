@@ -1,5 +1,5 @@
 ---
-erzeugt: 29d7314eef12
+erzeugt: cc2ce288c5e7
 art: modul
 tags: [modul]
 ---
@@ -65,6 +65,7 @@ Ob der Nachweis gegen Fliessen unter haeufiger Einwirkung verlangt ist (Tabelle 
 ## Gebraucht von
 
 - [[opencivil.fundament.bauteil]]
+- [[opencivil.fundament.konstruktiv]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
@@ -72,4 +73,6 @@ Ob der Nachweis gegen Fliessen unter haeufiger Einwirkung verlangt ist (Tabelle 
 - [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fundament]]
+- [[opencivil.projekt.stuetzmauer]]
+- [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.web.katalogdaten]]

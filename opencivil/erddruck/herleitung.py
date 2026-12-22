@@ -373,7 +373,7 @@ def _verlauf(p: Protokoll, befund: Befund) -> None:
                  "ohne sie.") if not zugzone else
                T("Was die veränderliche Auflast beiträgt, ist der Erddruck mit ihr weniger der "
                  "ohne sie; wo sie die Zugzone verschiebt, kann das stellenweise negativ sein."))
-    p.tabelle(*_verlaufstabelle(befund), titel=T("Verlauf, charakteristisch"))
+    p.tabelle(*verlaufstabelle(befund), titel=T("Verlauf, charakteristisch"))
 
 
 def _zugzone_satz(wand: Wand) -> str:
@@ -392,7 +392,7 @@ def _zugzone_satz(wand: Wand) -> str:
     return satz
 
 
-def _verlaufstabelle(befund: Befund) -> Tuple[List[Zelle], List[List[Zelle]]]:
+def verlaufstabelle(befund: Befund) -> Tuple[List[Zelle], List[List[Zelle]]]:
     """
     Je Strecke eine Zeile an ihrer Ober- und eine an ihrer Unterkante -- die
     obere nur, wo sich an der Grenze etwas ändert. e_h und e_v mit der

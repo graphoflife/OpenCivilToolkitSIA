@@ -1,5 +1,5 @@
 ---
-erzeugt: 7d404caa6976
+erzeugt: 3d9a117ead40
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -24,10 +24,10 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Verformung]] · 9
 - [[Konstruktive Regeln]] · 7
 - [[Kennzahlen]] · 51
-- [[Querkraft]] · 20
+- [[Querkraft]] · 21
+- [[Sprödes Versagen]] · 14
 - [[Duktilität]] · 9
 - [[Zwängung auf Normalkraft]] · 13
-- [[Sprödes Versagen]] · 14
 - [[Sprödes Versagen unter Zug]] · 10
 - [[Zwängung auf Biegung]] · 30
 - [[Stahlspannung aus Rissbreite]] · 14
@@ -74,7 +74,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 **Weitere**
 
 - [[Pfahl]] · 1
-- [[Druckzonenhöhe]] · 4
 
 **Pfähle**
 
@@ -91,7 +90,16 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 **Stützmauern**
 
 - [[Stützmauer]] · 21
+- [[Druckzonenhöhe]] · 4
+
+**Einzelfundamente**
+
 - [[Resultierende im Kern]] · 6
+- [[Biegung]] · 11
+- [[Mindestbewehrung gegen Risse]] · 9
+- [[Obere Bewehrung]] · 11
+- [[Örtliche Pressung]] · 5
+- [[Durchstanzen der Bodenplatte]] · 12
 
 **Erdbeben**
 
@@ -117,14 +125,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 **Fachwerkmodelle**
 
 - [[Fachwerkmodell]] · 2
-
-**Einzelfundamente**
-
-- [[Biegung]] · 10
-- [[Obere Bewehrung]] · 11
-- [[Örtliche Pressung]] · 5
-- [[Mindestbewehrung gegen Risse]] · 8
-- [[Durchstanzen der Bodenplatte]] · 12
 
 **Streifenfundamente**
 
@@ -227,7 +227,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Bettung eines Stabs]]
 - [[Bettungsmodul quer zum Pfahl]]
 - [[Bewehrung der Lage]] · $A_{s,2,x}$
-- [[Bewehrung je Meter]] · $a_{sx}$
+- [[Bewehrung je Meter]] · $a_{s,W,h}$
 - [[Bewehrung über die Breite]] · $A_s$
 - [[Bewehrungsgehalt]] · $\rho_{u}$
 - [[Bewehrungsgehalt der Gegenseite]] · $\rho'_{u}$
@@ -279,6 +279,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Dehnungsebene und innere Kräfte]]
 - [[Dekompressionsmoment]] · $m_{Dd}$
 - [[Dekompressionsmoment und Dehnung]]
+- [[Dicke der Wand einer Stützmauer am Schnitt]] · $h_s$
 - [[Dicke des geneigten Flanschs am Steg]] · $t_{1}$
 - [[Dicke des geneigten Flanschs an der Spitze]] · $t_{2}$
 - [[Dicke einer Schubwand mit ausmittiger Normalkraft]] · $t_{nom}$
@@ -786,7 +787,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-196 von 647 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+197 von 648 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
@@ -822,6 +823,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Bügelquerschnitt je Länge einer Schubwand (n Schnitte)]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse|Querschnittsanalyse._waende_protokollieren]]
 - [[Dehnsteifigkeit]] · [[opencivil.stabwerk.rechnung#_modul_mal_kennwert|_modul_mal_kennwert]]
 - [[Dehnsteifigkeit des Pfahls]] · [[opencivil.pfahl.steifigkeit#Pfahlsteifigkeit._querschnitt|Pfahlsteifigkeit._querschnitt]]
+- [[Dicke der Wand einer Stützmauer am Schnitt]] · [[opencivil.stuetzmauer.beton#hoehe_schreiben|hoehe_schreiben]]
 - [[Dicke des geneigten Flanschs am Steg]] · [[opencivil.stahlprofile.formen]]
 - [[Dicke des geneigten Flanschs an der Spitze]] · [[opencivil.stahlprofile.formen]]
 - [[Dickster Stab der Lage]] · [[opencivil.nachweis.mindestbewehrung#_protokoll_stahlspannung|_protokoll_stahlspannung]]
@@ -884,7 +886,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Höhe der Distanzhalter]] · [[opencivil.querschnitt.lagenaufbau#Lagenaufbau._kennzahlen|Lagenaufbau._kennzahlen]]
 - [[Innerer Hebelarm]] · [[opencivil.fundament.gemeinsam#biegewiderstand_schreiben|biegewiderstand_schreiben]], [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Kennwerte eines Profilblechs]] · [[opencivil.nachweis.qa_blechverbund#KennzahlenBlechQA._form|KennzahlenBlechQA._form]]
-- [[Kraft der Bewehrung]] · [[opencivil.fundament.konstruktiv#Mindestbewehrung.ein_teil|Mindestbewehrung.ein_teil]]
+- [[Kraft der Bewehrung]] · [[opencivil.fundament.konstruktiv#gegen_risskraft|gegen_risskraft]]
 - [[Kraft im Beton bei voller Verdübelung]] · [[opencivil.nachweis.qa_verbund#VerbundBiegungQA._verduebelung|VerbundBiegungQA._verduebelung]]
 - [[Kräfte an der Sohle einer Stützmauer]] · [[opencivil.stuetzmauer.herleitung#_sohlen|_sohlen]]
 - [[Kräfte mal Hebelarm um die halbe Höhe]] · [[opencivil.nachweis.handrechnung#Handrechnung._groesste_zugkraft|Handrechnung._groesste_zugkraft]]
@@ -944,7 +946,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Spannung aus dem Moment an der Ecke, die zuerst reisst]] · [[opencivil.spannungsanalyse.riss#Bruttoriss._herleitung_rissnormalkraft|Bruttoriss._herleitung_rissnormalkraft]]
 - [[Spannung im ungerissenen Querschnitt]] · [[opencivil.nachweis.rissgroessen#protokoll_spannung_ungerissen|protokoll_spannung_ungerissen]]
 - [[Spannungsfunktion von Prandtl]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse.torsion_protokollieren|Querschnittsanalyse.torsion_protokollieren]]
-- [[Statische Höhe]] · [[opencivil.fundament.gemeinsam#d_schreiben|d_schreiben]], [[opencivil.querschnitt.lagenaufbau#protokoll_statische_hoehe|protokoll_statische_hoehe]]
+- [[Statische Höhe]] · [[opencivil.fundament.gemeinsam#d_schreiben|d_schreiben]], [[opencivil.querschnitt.lagenaufbau#protokoll_statische_hoehe|protokoll_statische_hoehe]], [[opencivil.stuetzmauer.beton#d_schreiben|d_schreiben]]
 - [[Statische Höhe der äusseren Lage]] · [[opencivil.durchstanzen.nachweis#Stuetzenrechnung._statische_hoehe|Stuetzenrechnung._statische_hoehe]]
 - [[Statische Höhe der Bodenplatte]] · [[opencivil.fundament.gemeinsam#d_platte_schreiben|d_platte_schreiben]]
 - [[Statische Höhe der inneren Lage]] · [[opencivil.durchstanzen.nachweis#Stuetzenrechnung._statische_hoehe|Stuetzenrechnung._statische_hoehe]]

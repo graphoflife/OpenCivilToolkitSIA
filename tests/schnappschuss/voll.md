@@ -1,6 +1,6 @@
 # Voll
 
-1916 Berechnungen ausgeführt, 2723 Werte bestimmt.
+1954 Berechnungen ausgeführt, 2787 Werte bestimmt.
 
 ## Herleitung
 
@@ -58705,6 +58705,84 @@ $$
 \mu = 0.5
 $$
 
+**Überdeckung der Wand, vorn und hinten**
+
+$$
+c_W = 40\,\mathrm{mm}
+$$
+
+**Überdeckung der Fussplatte oben**
+
+$$
+c_o = 40\,\mathrm{mm}
+$$
+
+**Überdeckung der Fussplatte unten**
+
+$$
+c_u = 50\,\mathrm{mm}
+$$
+
+**Durchmesser der Bewehrung in der Wand hinten**
+
+$$
+\varnothing_{W,h} = 20\,\mathrm{mm}
+$$
+
+**Teilung der Bewehrung in der Wand hinten**
+
+$$
+s_{W,h} = 150\,\mathrm{mm}
+$$
+
+**Durchmesser der Bewehrung in der Wand vorn**
+
+$$
+\varnothing_{W,v} = 20\,\mathrm{mm}
+$$
+
+**Teilung der Bewehrung in der Wand vorn**
+
+$$
+s_{W,v} = 150\,\mathrm{mm}
+$$
+
+**Durchmesser der Bewehrung in der Fussplatte oben**
+
+$$
+\varnothing_{F,o} = 20\,\mathrm{mm}
+$$
+
+**Teilung der Bewehrung in der Fussplatte oben**
+
+$$
+s_{F,o} = 150\,\mathrm{mm}
+$$
+
+**Durchmesser der Bewehrung in der Fussplatte unten**
+
+$$
+\varnothing_{F,u} = 20\,\mathrm{mm}
+$$
+
+**Teilung der Bewehrung in der Fussplatte unten**
+
+$$
+s_{F,u} = 150\,\mathrm{mm}
+$$
+
+**Durchmesser der Längseisen**
+
+$$
+\varnothing_l = 20\,\mathrm{mm}
+$$
+
+**Teilung der Längseisen**
+
+$$
+s_l = 150\,\mathrm{mm}
+$$
+
 **Lastbeiwert des Gewichts, ungünstig** *(SIA 260:2013, Tabelle 1)*
 
 $$
@@ -58763,6 +58841,12 @@ $$
 
 $$
 \psi = 1
+$$
+
+**Grösstkorn**
+
+$$
+D_{max} = 32\,\mathrm{mm}
 $$
 
 **Dicke der Schicht 1**
@@ -58986,9 +59070,9 @@ $$
 | Wasser | $31.3$ | $0.0$ | $4.70$ | – |
 | Zusammen | $115.3$ | $14.8$ | $3.73$ | $3.37$ |
 
-### Erddruck im Gebrauch
+### Erddruck für Beton und Gebrauch
 
-Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt in der Regel mindestens der erhöhte aktive Erddruck (SIA 267:2013, 12.4.3.2, 12.4.3.3).
+Im Gebrauch verschiebt sich die Mauer weniger, und hinter ihr wird verdichtet: dort gilt in der Regel mindestens der erhöhte aktive Erddruck (SIA 267:2013, 12.4.3.2, 12.4.3.3). Mit ihm rechnen auch Wand und Fussplatte.
 
 #### Wand und Boden
 
@@ -59480,6 +59564,31 @@ $$
 \sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{388.4\,\mathrm{kN}/\mathrm{m}}{4.7\,\mathrm{m}} - \frac{6 \cdot \left|66.9\,\mathrm{kNm}/\mathrm{m}\right|}{\left(4.7\,\mathrm{m}\right)^{2}} = 64.5\,\mathrm{kN}/\mathrm{m}^{2}
 $$
 
+### Kräfte in Wand und Fussplatte
+
+> **Annahme:** Die Wand kragt aus der Fussplatte aus. Auf ihre Rückseite wirkt der Erddruck für Beton und Gebrauch, von der Oberkante der Mauer an und parallel zum Gelände, dazu das Wasser hinten und was am Kopf wirkt. Boden und Wasser vor der Wand und ihre Normalkraft helfen und zählen nicht – nach Vorgabe, nicht nachgeschlagen.
+
+> **Annahme:** Die Fussplatte kragt vor und hinter der Wand aus. Von oben drücken ihr Gewicht, der Boden, die Auflast und am hinteren Ende der Erddruck lotrecht, von unten die Pressung und der Auftrieb. Gerechnet wird mit γ\_G,sup = 1.35 und γ\_G,inf = 1.00, je mit und ohne jede veränderliche lotrechte Last mit γ\_Q = 1.50. Waagrechte Kräfte in der Platte zählen nicht – nach Vorgabe, nicht nachgeschlagen.
+
+**Erddruck auf die Rückseite der Wand, charakteristisch, z ab der Oberkante**
+
+| $z\ [\mathrm{m}]$ | Schicht | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Kies | $0.00$ | $0.00$ | $2.83$ | $0.50$ | $0.00$ |
+| $2.50$ | Kies | $50.00$ | $0.00$ | $23.01$ | $4.06$ | $0.00$ |
+| $3.50$ | Kies | $71.00$ | $10.00$ | $27.45$ | $4.84$ | $10.00$ |
+| $3.50$ | Hangschutt | $71.00$ | $10.00$ | $24.34$ | $4.29$ | $10.00$ |
+| $4.40$ | Hangschutt | $90.80$ | $19.00$ | $28.54$ | $5.03$ | $19.00$ |
+
+**Die Fälle der Fussplatte: Kräfte an der Sohle und ihre Pressung**
+
+| Fall | $N\ [\mathrm{kN/m}]$ | $M\ [\mathrm{kNm/m}]$ | $\sigma_{vorn}\ [\mathrm{kN/m^2}]$ | $\sigma_{hinten}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Gewicht ungünstig, γ\_G,sup, ohne veränderliche lotrechte Last | $539.0$ | $90.6$ | $139.3$ | $90.1$ |
+| Gewicht ungünstig, γ\_G,sup, mit: Veränderliche Auflast auf der Fussplatte | $561.5$ | $71.5$ | $138.9$ | $100.1$ |
+| Gewicht günstig, γ\_G,inf, ohne veränderliche lotrechte Last | $365.5$ | $166.3$ | $122.9$ | $32.6$ |
+| Gewicht günstig, γ\_G,inf, mit: Veränderliche Auflast auf der Fussplatte | $388.0$ | $147.2$ | $122.5$ | $42.6$ |
+
 #### Steifigkeit gegenüber dem Boden
 
 **Relative Steifigkeit** *(Kap. 11.3)*
@@ -59493,6 +59602,8 @@ $$
 > **Hinweis:** Der Erdwiderstand vor dem Fuss trägt nur, wenn dieser Boden immer liegen bleibt und die Mauer sich etwas gegen ihn verschieben darf.
 
 > **Hinweis:** Die Fussplatte ist gegenüber dem Boden nicht starr, K \< 0.1 (Kap. 11.3): die Pressung ist nicht eben, und die Setzung rechnet schlaff, unter der Mitte.
+
+> **Hinweis:** Nicht gerechnet sind der Druck, den das Verdichten hinter der Wand gibt (SIA 267:2013, 12.4.3.6), und die Ecke: wie die Stäbe der Wand in der Fussplatte verankert sind.
 
 > **Hinweis:** Ob der ganze Hang mit der Mauer abrutscht, prüft diese App nicht: das rechnet die App «Böschung».
 
@@ -59587,6 +59698,1215 @@ $$
 $$
 \alpha_{eff,KW} = \frac{e_K}{\left|e\right|} = \frac{0.783\,\mathrm{m}}{0.213\,\mathrm{m}} = 3.67 \quad \Rightarrow \quad \text{erfüllt}
 $$
+
+### Biegung
+
+#### Biegung – Wand
+
+Geschnitten am Anschnitt und an 8 Stellen bis zum freien Ende; hier die massgebende.
+
+**Schnitt durch die Wand, über der Oberseite der Fussplatte**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Wand hinten» zieht**
+
+| Einwirkung | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Erddruck aus Boden und ständiger Auflast | $72.5$ | $117.1$ | $1.35$ |
+| Erddruck aus veränderlicher Auflast | $8.8$ | $19.5$ | $1.35$ |
+| Wasserdruck hinten | $18.1$ | $11.4$ | $1.20$ |
+| Veränderliche Kraft und Moment am Kopf | $1.0$ | $5.4$ | $1.50$ |
+
+**Moment am Schnitt, mit den Beiwerten**
+
+$$
+M_{Ed} = 206.2\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Dicke der Wand am Schnitt**
+
+$$
+h_s = d_u - \left(d_u - d_o\right) \cdot \frac{s}{H - h_F} = 0.5\,\mathrm{m} - \left(0.5\,\mathrm{m} - 0.3\,\mathrm{m}\right) \cdot \frac{0\,\mathrm{m}}{5\,\mathrm{m} - 0.6\,\mathrm{m}} = 0.5\,\mathrm{m}
+$$
+
+**Statische Höhe, die Längseisen liegen aussen**
+
+$$
+d = h_s - c_W - \varnothing_l - \frac{\varnothing_{W,h}}{2} = 0.5\,\mathrm{m} - 40\,\mathrm{mm} - 20\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 430\,\mathrm{mm}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 2094\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zugkraft der fliessenden Bewehrung**
+
+$$
+F_s = a_{s,W,h} \cdot f_{yd} = 2094\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 910.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Tiefe des Spannungsblocks, je Meter** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{910.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 45.5\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{45.5\,\mathrm{mm}}{0.85} = 53.6\,\mathrm{mm}
+$$
+
+**Innerer Hebelarm**
+
+$$
+z = d - \frac{a}{2} = 430\,\mathrm{mm} - \frac{45.5\,\mathrm{mm}}{2} = 407.2\,\mathrm{mm}
+$$
+
+**Biegewiderstand** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 910.6\,\mathrm{kN}/\mathrm{m} \cdot 407.2\,\mathrm{mm} = 370.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Moment gegen Biegewiderstand**
+
+$$
+M_{Ed} = 206.2\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 370.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{M,\text{Wand}} = \frac{M_{Rd}}{M_{Ed}} = \frac{370.8\,\mathrm{kNm}/\mathrm{m}}{206.2\,\mathrm{kNm}/\mathrm{m}} = 1.80 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Biegung – Fussplatte vorn
+
+Geschnitten am Anschnitt und an 8 Stellen bis zum freien Ende; hier die massgebende.
+
+Massgebend: Gewicht ungünstig, γ\_G,sup, mit: Veränderliche Auflast auf der Fussplatte. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».
+
+**Schnitt durch die Fussplatte, vor der Vorderseite der Wand**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Fussplatte unten» zieht**
+
+| Einwirkung | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Gewicht der Fussplatte | $-18.0$ | $-10.8$ | $1.35$ |
+| Boden auf der Fussplatte vorn | $-15.4$ | $-9.2$ | $1.35$ |
+| Auftrieb unter der Sohle | $12.2$ | $6.8$ | $0.90$ |
+| Pressung unter der Sohle, bemessen | $160.7$ | $97.6$ | $1.00$ |
+
+**Moment am Schnitt, mit den Beiwerten**
+
+$$
+M_{Ed} = 76.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Statische Höhe, die Längseisen liegen aussen**
+
+$$
+d = h_F - c_u - \varnothing_l - \frac{\varnothing_{F,u}}{2} = 0.6\,\mathrm{m} - 50\,\mathrm{mm} - 20\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 520\,\mathrm{mm}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 2094\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zugkraft der fliessenden Bewehrung**
+
+$$
+F_s = a_{s,F,u} \cdot f_{yd} = 2094\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 910.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Tiefe des Spannungsblocks, je Meter** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{910.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 45.5\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{45.5\,\mathrm{mm}}{0.85} = 53.6\,\mathrm{mm}
+$$
+
+**Innerer Hebelarm**
+
+$$
+z = d - \frac{a}{2} = 520\,\mathrm{mm} - \frac{45.5\,\mathrm{mm}}{2} = 497.2\,\mathrm{mm}
+$$
+
+**Biegewiderstand** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 910.6\,\mathrm{kN}/\mathrm{m} \cdot 497.2\,\mathrm{mm} = 452.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Moment gegen Biegewiderstand**
+
+$$
+M_{Ed} = 76.7\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 452.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{M,\text{Fussplatte vorn}} = \frac{M_{Rd}}{M_{Ed}} = \frac{452.8\,\mathrm{kNm}/\mathrm{m}}{76.7\,\mathrm{kNm}/\mathrm{m}} = 5.90 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Biegung – Fussplatte hinten
+
+Geschnitten am Anschnitt und an 8 Stellen bis zum freien Ende; hier die massgebende.
+
+Massgebend: Gewicht günstig, γ\_G,inf, ohne veränderliche lotrechte Last. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».
+
+**Schnitt durch die Fussplatte, hinter der Rückseite der Wand**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Fussplatte oben» zieht**
+
+| Einwirkung | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Gewicht der Fussplatte | $45.0$ | $67.5$ | $1.00$ |
+| Boden auf der Fussplatte hinten | $272.4$ | $408.6$ | $1.00$ |
+| Boden über der Oberkante der Mauer | $15.9$ | $31.7$ | $1.00$ |
+| Ständige Auflast auf der Fussplatte | $6.0$ | $9.0$ | $1.00$ |
+| Erddruck lotrecht am Ende der Fussplatte | $21.7$ | $65.1$ | $1.35$ |
+| Auftrieb unter der Sohle | $-58.7$ | $-96.2$ | $1.20$ |
+| Pressung unter der Sohle, bemessen | $-184.3$ | $-233.2$ | $1.00$ |
+
+**Moment am Schnitt, mit den Beiwerten**
+
+$$
+M_{Ed} = 256\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Statische Höhe, die Längseisen liegen aussen**
+
+$$
+d = h_F - c_o - \varnothing_l - \frac{\varnothing_{F,o}}{2} = 0.6\,\mathrm{m} - 40\,\mathrm{mm} - 20\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 530\,\mathrm{mm}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 2094\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zugkraft der fliessenden Bewehrung**
+
+$$
+F_s = a_{s,F,o} \cdot f_{yd} = 2094\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 910.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Tiefe des Spannungsblocks, je Meter** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{910.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 45.5\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{45.5\,\mathrm{mm}}{0.85} = 53.6\,\mathrm{mm}
+$$
+
+**Innerer Hebelarm**
+
+$$
+z = d - \frac{a}{2} = 530\,\mathrm{mm} - \frac{45.5\,\mathrm{mm}}{2} = 507.2\,\mathrm{mm}
+$$
+
+**Biegewiderstand** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 910.6\,\mathrm{kN}/\mathrm{m} \cdot 507.2\,\mathrm{mm} = 461.9\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Moment gegen Biegewiderstand**
+
+$$
+M_{Ed} = 256\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 461.9\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{M,\text{Fussplatte hinten}} = \frac{M_{Rd}}{M_{Ed}} = \frac{461.9\,\mathrm{kNm}/\mathrm{m}}{256\,\mathrm{kNm}/\mathrm{m}} = 1.80 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Wand (kleinster Erfüllungsgrad).
+
+### Querkraft
+
+**Beiwert der Gesteinskörnung** *(SIA 262:2025, 4.3.3.2.1, (37))*
+
+$$
+\begin{aligned}
+  k_g &= \max\left[1.20;\ \frac{48}{16 + D_{max} \cdot \min\left[1.0;\ \left(\frac{60}{f_{ck}}\right)^{2}\right]}\right] \\
+  &= \max\left[1.20;\ \frac{48}{16 + 32 \cdot \min\left[1.0;\ \left(\frac{60}{30}\right)^{2}\right]}\right] \\
+  &= 1.2 \quad \left(D_{max}\ \text{in}\ \mathrm{mm},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+\end{aligned}
+$$
+
+#### Querkraft – Wand
+
+Geschnitten d\_v/2 vom Anschnitt und an 8 Stellen weiter aussen; hier die massgebende.
+
+**Schnitt durch die Wand, über der Oberseite der Fussplatte** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0.21\,\mathrm{m}
+$$
+
+**Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Wand hinten» zieht**
+
+| Einwirkung | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Erddruck aus Boden und ständiger Auflast | $67.0$ | $102.4$ | $1.35$ |
+| Erddruck aus veränderlicher Auflast | $8.4$ | $17.7$ | $1.35$ |
+| Wasserdruck hinten | $14.3$ | $8.0$ | $1.20$ |
+| Veränderliche Kraft und Moment am Kopf | $1.0$ | $5.2$ | $1.50$ |
+
+**Querkraft am Schnitt, mit den Beiwerten**
+
+$$
+V_{Ed} = 120.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Dicke der Wand am Schnitt**
+
+$$
+h_s = d_u - \left(d_u - d_o\right) \cdot \frac{s}{H - h_F} = 0.5\,\mathrm{m} - \left(0.5\,\mathrm{m} - 0.3\,\mathrm{m}\right) \cdot \frac{0.21\,\mathrm{m}}{5\,\mathrm{m} - 0.6\,\mathrm{m}} = 0.49\,\mathrm{m}
+$$
+
+**Statische Höhe, die Längseisen liegen aussen**
+
+$$
+d = h_s - c_W - \varnothing_l - \frac{\varnothing_{W,h}}{2} = 0.49\,\mathrm{m} - 40\,\mathrm{mm} - 20\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 420\,\mathrm{mm}
+$$
+
+**Moment am Schnitt**
+
+$$
+m_{Ed} = 179.6\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Biegewiderstand am Schnitt, je Meter Breite** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+m_{Rd} = 362.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Dehnung der Bewehrung** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{179.6\,\mathrm{kNm}/\mathrm{m}}{362.1\,\mathrm{kNm}/\mathrm{m}} = 1.08\,\text{‰}
+$$
+
+**Beiwert für den Querkraftwiderstand** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 1.08\,\text{‰} \cdot 420 \cdot 1.2} = 0.6477 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Querkraftwiderstand** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.6477 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 420\,\mathrm{mm} = 298.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Querkraft gegen Widerstand**
+
+$$
+V_{Ed} = 120.4\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 298.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{Wand}} = \frac{v_{Rd}}{V_{Ed}} = \frac{298.3\,\mathrm{kN}/\mathrm{m}}{120.4\,\mathrm{kN}/\mathrm{m}} = 2.48 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Querkraft – Fussplatte vorn
+
+Geschnitten d\_v/2 vom Anschnitt und an 8 Stellen weiter aussen; hier die massgebende.
+
+Massgebend: Gewicht ungünstig, γ\_G,sup, mit: Veränderliche Auflast auf der Fussplatte. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».
+
+**Schnitt durch die Fussplatte, vor der Vorderseite der Wand** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0.26\,\mathrm{m}
+$$
+
+**Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Fussplatte unten» zieht**
+
+| Einwirkung | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Gewicht der Fussplatte | $-14.1$ | $-6.6$ | $1.35$ |
+| Boden auf der Fussplatte vorn | $-12.0$ | $-5.7$ | $1.35$ |
+| Auftrieb unter der Sohle | $9.1$ | $4.0$ | $0.90$ |
+| Pressung unter der Sohle, bemessen | $126.9$ | $60.2$ | $1.00$ |
+
+**Querkraft am Schnitt, mit den Beiwerten**
+
+$$
+V_{Ed} = 99.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Statische Höhe, die Längseisen liegen aussen**
+
+$$
+d = h_F - c_u - \varnothing_l - \frac{\varnothing_{F,u}}{2} = 0.6\,\mathrm{m} - 50\,\mathrm{mm} - 20\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 520\,\mathrm{mm}
+$$
+
+**Moment am Schnitt**
+
+$$
+m_{Ed} = 47.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Biegewiderstand am Schnitt, je Meter Breite** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+m_{Rd} = 452.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Dehnung der Bewehrung** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{47.3\,\mathrm{kNm}/\mathrm{m}}{452.8\,\mathrm{kNm}/\mathrm{m}} = 0.23\,\text{‰}
+$$
+
+**Beiwert für den Querkraftwiderstand** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 0.23\,\text{‰} \cdot 520 \cdot 1.2} = 0.8759 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Querkraftwiderstand** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.8759 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 520\,\mathrm{mm} = 499\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Querkraft gegen Widerstand**
+
+$$
+V_{Ed} = 99.8\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 499\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{Fussplatte vorn}} = \frac{v_{Rd}}{V_{Ed}} = \frac{499\,\mathrm{kN}/\mathrm{m}}{99.8\,\mathrm{kN}/\mathrm{m}} = 5.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Querkraft – Fussplatte hinten
+
+> **Annahme:** Die Fussplatte hinten hängt an der Wand, statt auf ihr zu lagern: geschnitten wird darum schon am Anschnitt und nicht erst d\_v/2 davor (nach Vorgabe, nicht nachgeschlagen), dazu an 8 Stellen weiter aussen; hier die massgebende.
+
+Massgebend: Gewicht ungünstig, γ\_G,sup, mit: Veränderliche Auflast auf der Fussplatte. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».
+
+**Schnitt durch die Fussplatte, hinter der Rückseite der Wand** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Fussplatte oben» zieht**
+
+| Einwirkung | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Gewicht der Fussplatte | $45.0$ | $67.5$ | $1.35$ |
+| Boden auf der Fussplatte hinten | $272.4$ | $408.6$ | $1.35$ |
+| Boden über der Oberkante der Mauer | $15.9$ | $31.7$ | $1.35$ |
+| Ständige Auflast auf der Fussplatte | $6.0$ | $9.0$ | $1.35$ |
+| Veränderliche Auflast auf der Fussplatte | $15.0$ | $22.5$ | $1.50$ |
+| Erddruck lotrecht am Ende der Fussplatte | $21.7$ | $65.1$ | $1.35$ |
+| Auftrieb unter der Sohle | $-58.7$ | $-96.2$ | $0.90$ |
+| Pressung unter der Sohle, bemessen | $-337.4$ | $-487.5$ | $1.00$ |
+
+**Querkraft am Schnitt, mit den Beiwerten**
+
+$$
+V_{Ed} = 119.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Statische Höhe, die Längseisen liegen aussen**
+
+$$
+d = h_F - c_o - \varnothing_l - \frac{\varnothing_{F,o}}{2} = 0.6\,\mathrm{m} - 40\,\mathrm{mm} - 20\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 530\,\mathrm{mm}
+$$
+
+**Moment am Schnitt**
+
+$$
+m_{Ed} = 245.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Biegewiderstand am Schnitt, je Meter Breite** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+m_{Rd} = 461.9\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Dehnung der Bewehrung** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{245.3\,\mathrm{kNm}/\mathrm{m}}{461.9\,\mathrm{kNm}/\mathrm{m}} = 1.15\,\text{‰}
+$$
+
+**Beiwert für den Querkraftwiderstand** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 1.15\,\text{‰} \cdot 530 \cdot 1.2} = 0.5766 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Querkraftwiderstand** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.5766 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 530\,\mathrm{mm} = 334.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Querkraft gegen Widerstand**
+
+$$
+V_{Ed} = 119.6\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 334.8\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{Fussplatte hinten}} = \frac{v_{Rd}}{V_{Ed}} = \frac{334.8\,\mathrm{kN}/\mathrm{m}}{119.6\,\mathrm{kN}/\mathrm{m}} = 2.80 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Wand (kleinster Erfüllungsgrad).
+
+### Druckzonenhöhe
+
+#### Druckzonenhöhe – Wand
+
+**Statische Höhe, die Längseisen liegen aussen**
+
+$$
+d = d_u - c_W - \varnothing_l - \frac{\varnothing_{W,h}}{2} = 0.5\,\mathrm{m} - 40\,\mathrm{mm} - 20\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 430\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe am Anschnitt, aus dem Spannungsblock der Biegung** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = 53.6\,\mathrm{mm}
+$$
+
+**Bezogene Druckzonenhöhe**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{53.6\,\mathrm{mm}}{430\,\mathrm{mm}} = 0.125
+$$
+
+**Grenze der bezogenen Druckzonenhöhe** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Druckzonenhöhe gegen ihre Grenze**
+
+$$
+\left(x/d\right) = 0.125 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{x/d,\text{Wand}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.125} = 2.81 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druckzonenhöhe – Fussplatte vorn
+
+**Statische Höhe, die Längseisen liegen aussen**
+
+$$
+d = h_F - c_u - \varnothing_l - \frac{\varnothing_{F,u}}{2} = 0.6\,\mathrm{m} - 50\,\mathrm{mm} - 20\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 520\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe am Anschnitt, aus dem Spannungsblock der Biegung** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = 53.6\,\mathrm{mm}
+$$
+
+**Bezogene Druckzonenhöhe**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{53.6\,\mathrm{mm}}{520\,\mathrm{mm}} = 0.103
+$$
+
+**Grenze der bezogenen Druckzonenhöhe** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Druckzonenhöhe gegen ihre Grenze**
+
+$$
+\left(x/d\right) = 0.103 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{x/d,\text{Fussplatte vorn}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.103} = 3.40 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druckzonenhöhe – Fussplatte hinten
+
+**Statische Höhe, die Längseisen liegen aussen**
+
+$$
+d = h_F - c_o - \varnothing_l - \frac{\varnothing_{F,o}}{2} = 0.6\,\mathrm{m} - 40\,\mathrm{mm} - 20\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 530\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe am Anschnitt, aus dem Spannungsblock der Biegung** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = 53.6\,\mathrm{mm}
+$$
+
+**Bezogene Druckzonenhöhe**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{53.6\,\mathrm{mm}}{530\,\mathrm{mm}} = 0.101
+$$
+
+**Grenze der bezogenen Druckzonenhöhe** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Druckzonenhöhe gegen ihre Grenze**
+
+$$
+\left(x/d\right) = 0.101 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{x/d,\text{Fussplatte hinten}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.101} = 3.46 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Wand (kleinster Erfüllungsgrad).
+
+### Sprödes Versagen
+
+#### Sprödes Versagen – Wand
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot d_u/3} = \frac{1}{1 + 0.5 \cdot 0.5/3} = 0.923 \quad \left(d_u\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.923 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.68\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Rissmoment, je Meter** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{d_u^{2}}{6} = 2.68\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.5\,\mathrm{m}\right)^{2}}{6} = 111.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Statische Höhe, die Längseisen liegen aussen**
+
+$$
+d = d_u - c_W - \varnothing_l - \frac{\varnothing_{W,h}}{2} = 0.5\,\mathrm{m} - 40\,\mathrm{mm} - 20\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 430\,\mathrm{mm}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 2094\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zugkraft der fliessenden Bewehrung**
+
+$$
+F_s = a_{s,W,h} \cdot f_{yd} = 2094\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 910.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Tiefe des Spannungsblocks, je Meter** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{910.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 45.5\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{45.5\,\mathrm{mm}}{0.85} = 53.6\,\mathrm{mm}
+$$
+
+**Innerer Hebelarm**
+
+$$
+z = d - \frac{a}{2} = 430\,\mathrm{mm} - \frac{45.5\,\mathrm{mm}}{2} = 407.2\,\mathrm{mm}
+$$
+
+**Biegewiderstand** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 910.6\,\mathrm{kN}/\mathrm{m} \cdot 407.2\,\mathrm{mm} = 370.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Biegewiderstand mindestens das Rissmoment**
+
+$$
+M_{r} = 111.5\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 370.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{SV,\text{Wand}} = \frac{M_{Rd}}{M_{r}} = \frac{370.8\,\mathrm{kNm}/\mathrm{m}}{111.5\,\mathrm{kNm}/\mathrm{m}} = 3.32 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Sprödes Versagen – Fussplatte vorn
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_F/3} = \frac{1}{1 + 0.5 \cdot 0.6/3} = 0.909 \quad \left(h_F\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.909 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.64\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Rissmoment, je Meter** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{h_F^{2}}{6} = 2.64\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.6\,\mathrm{m}\right)^{2}}{6} = 158.2\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Statische Höhe, die Längseisen liegen aussen**
+
+$$
+d = h_F - c_u - \varnothing_l - \frac{\varnothing_{F,u}}{2} = 0.6\,\mathrm{m} - 50\,\mathrm{mm} - 20\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 520\,\mathrm{mm}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 2094\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zugkraft der fliessenden Bewehrung**
+
+$$
+F_s = a_{s,F,u} \cdot f_{yd} = 2094\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 910.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Tiefe des Spannungsblocks, je Meter** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{910.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 45.5\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{45.5\,\mathrm{mm}}{0.85} = 53.6\,\mathrm{mm}
+$$
+
+**Innerer Hebelarm**
+
+$$
+z = d - \frac{a}{2} = 520\,\mathrm{mm} - \frac{45.5\,\mathrm{mm}}{2} = 497.2\,\mathrm{mm}
+$$
+
+**Biegewiderstand** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 910.6\,\mathrm{kN}/\mathrm{m} \cdot 497.2\,\mathrm{mm} = 452.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Biegewiderstand mindestens das Rissmoment**
+
+$$
+M_{r} = 158.2\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 452.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{SV,\text{Fussplatte vorn}} = \frac{M_{Rd}}{M_{r}} = \frac{452.8\,\mathrm{kNm}/\mathrm{m}}{158.2\,\mathrm{kNm}/\mathrm{m}} = 2.86 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Sprödes Versagen – Fussplatte hinten
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_F/3} = \frac{1}{1 + 0.5 \cdot 0.6/3} = 0.909 \quad \left(h_F\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.909 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.64\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Rissmoment, je Meter** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{h_F^{2}}{6} = 2.64\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.6\,\mathrm{m}\right)^{2}}{6} = 158.2\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Statische Höhe, die Längseisen liegen aussen**
+
+$$
+d = h_F - c_o - \varnothing_l - \frac{\varnothing_{F,o}}{2} = 0.6\,\mathrm{m} - 40\,\mathrm{mm} - 20\,\mathrm{mm} - \frac{20\,\mathrm{mm}}{2} = 530\,\mathrm{mm}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 2094\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zugkraft der fliessenden Bewehrung**
+
+$$
+F_s = a_{s,F,o} \cdot f_{yd} = 2094\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 910.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Tiefe des Spannungsblocks, je Meter** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{910.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 45.5\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{45.5\,\mathrm{mm}}{0.85} = 53.6\,\mathrm{mm}
+$$
+
+**Innerer Hebelarm**
+
+$$
+z = d - \frac{a}{2} = 530\,\mathrm{mm} - \frac{45.5\,\mathrm{mm}}{2} = 507.2\,\mathrm{mm}
+$$
+
+**Biegewiderstand** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 910.6\,\mathrm{kN}/\mathrm{m} \cdot 507.2\,\mathrm{mm} = 461.9\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Biegewiderstand mindestens das Rissmoment**
+
+$$
+M_{r} = 158.2\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 461.9\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{SV,\text{Fussplatte hinten}} = \frac{M_{Rd}}{M_{r}} = \frac{461.9\,\mathrm{kNm}/\mathrm{m}}{158.2\,\mathrm{kNm}/\mathrm{m}} = 2.92 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Fussplatte vorn (kleinster Erfüllungsgrad).
+
+### Mindestbewehrung gegen Risse
+
+#### Mindestbewehrung gegen Risse – Wand hinten
+
+**Rissaktive Dicke, höchstens 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.5\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.5\,\mathrm{m}
+$$
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.5} = 0.8 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.8 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.32\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft der gezogenen Hälfte, je Meter** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.5\,\mathrm{m}}{2} \cdot 2.32\,\mathrm{N}/\mathrm{mm}^{2} = 580\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 2094\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zulässige Stahlspannung (Rissbreite w\_nom = 0.5 mm)** *(SIA 262:2025, 4.4.2.3.4, (102); Tabelle 17)*
+
+$$
+\begin{aligned}
+  \sigma_{s,adm} &= \min\left[\sqrt{\frac{9 \cdot E_s \cdot f_{ctm} \cdot w_{nom}}{\varnothing_{W,h}}};\ f_{yk}\right] \\
+  &= \min\left[\sqrt{\frac{9 \cdot 200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot 0.5\,\mathrm{mm}}{20\,\mathrm{mm}}};\ 500\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 361\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was die Bewehrung unter der zulässigen Spannung trägt**
+
+$$
+n_s = a_{s,W,h} \cdot \sigma_{s,adm} = 2094\,\mathrm{mm}^{2}/\mathrm{m} \cdot 361\,\mathrm{N}/\mathrm{mm}^{2} = 756.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung gegen Risskraft**
+
+$$
+n_r = 580\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 756.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{MB,\text{Wand hinten}} = \frac{n_s}{n_r} = \frac{756.6\,\mathrm{kN}/\mathrm{m}}{580\,\mathrm{kN}/\mathrm{m}} = 1.30 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Mindestbewehrung gegen Risse – Wand vorn
+
+**Rissaktive Dicke, höchstens 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.5\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.5\,\mathrm{m}
+$$
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.5} = 0.8 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.8 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.32\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft der gezogenen Hälfte, je Meter** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.5\,\mathrm{m}}{2} \cdot 2.32\,\mathrm{N}/\mathrm{mm}^{2} = 580\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,W,v} = \frac{\pi \cdot \varnothing_{W,v}^{2}}{4 \cdot s_{W,v}} = \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 2094\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zulässige Stahlspannung (Rissbreite w\_nom = 0.5 mm)** *(SIA 262:2025, 4.4.2.3.4, (102); Tabelle 17)*
+
+$$
+\begin{aligned}
+  \sigma_{s,adm} &= \min\left[\sqrt{\frac{9 \cdot E_s \cdot f_{ctm} \cdot w_{nom}}{\varnothing_{W,v}}};\ f_{yk}\right] \\
+  &= \min\left[\sqrt{\frac{9 \cdot 200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot 0.5\,\mathrm{mm}}{20\,\mathrm{mm}}};\ 500\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 361\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was die Bewehrung unter der zulässigen Spannung trägt**
+
+$$
+n_s = a_{s,W,v} \cdot \sigma_{s,adm} = 2094\,\mathrm{mm}^{2}/\mathrm{m} \cdot 361\,\mathrm{N}/\mathrm{mm}^{2} = 756.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung gegen Risskraft**
+
+$$
+n_r = 580\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 756.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{MB,\text{Wand vorn}} = \frac{n_s}{n_r} = \frac{756.6\,\mathrm{kN}/\mathrm{m}}{580\,\mathrm{kN}/\mathrm{m}} = 1.30 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Mindestbewehrung gegen Risse – Fussplatte oben
+
+**Rissaktive Dicke, höchstens 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.6\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.5\,\mathrm{m}
+$$
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.5} = 0.8 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.8 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.32\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft der gezogenen Hälfte, je Meter** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.5\,\mathrm{m}}{2} \cdot 2.32\,\mathrm{N}/\mathrm{mm}^{2} = 580\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 2094\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zulässige Stahlspannung (Rissbreite w\_nom = 0.5 mm)** *(SIA 262:2025, 4.4.2.3.4, (102); Tabelle 17)*
+
+$$
+\begin{aligned}
+  \sigma_{s,adm} &= \min\left[\sqrt{\frac{9 \cdot E_s \cdot f_{ctm} \cdot w_{nom}}{\varnothing_{F,o}}};\ f_{yk}\right] \\
+  &= \min\left[\sqrt{\frac{9 \cdot 200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot 0.5\,\mathrm{mm}}{20\,\mathrm{mm}}};\ 500\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 361\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was die Bewehrung unter der zulässigen Spannung trägt**
+
+$$
+n_s = a_{s,F,o} \cdot \sigma_{s,adm} = 2094\,\mathrm{mm}^{2}/\mathrm{m} \cdot 361\,\mathrm{N}/\mathrm{mm}^{2} = 756.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung gegen Risskraft**
+
+$$
+n_r = 580\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 756.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{MB,\text{Fussplatte oben}} = \frac{n_s}{n_r} = \frac{756.6\,\mathrm{kN}/\mathrm{m}}{580\,\mathrm{kN}/\mathrm{m}} = 1.30 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Mindestbewehrung gegen Risse – Fussplatte unten
+
+**Rissaktive Dicke, höchstens 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.6\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.5\,\mathrm{m}
+$$
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.5} = 0.8 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.8 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.32\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft der gezogenen Hälfte, je Meter** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.5\,\mathrm{m}}{2} \cdot 2.32\,\mathrm{N}/\mathrm{mm}^{2} = 580\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 2094\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zulässige Stahlspannung (Rissbreite w\_nom = 0.5 mm)** *(SIA 262:2025, 4.4.2.3.4, (102); Tabelle 17)*
+
+$$
+\begin{aligned}
+  \sigma_{s,adm} &= \min\left[\sqrt{\frac{9 \cdot E_s \cdot f_{ctm} \cdot w_{nom}}{\varnothing_{F,u}}};\ f_{yk}\right] \\
+  &= \min\left[\sqrt{\frac{9 \cdot 200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot 0.5\,\mathrm{mm}}{20\,\mathrm{mm}}};\ 500\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 361\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was die Bewehrung unter der zulässigen Spannung trägt**
+
+$$
+n_s = a_{s,F,u} \cdot \sigma_{s,adm} = 2094\,\mathrm{mm}^{2}/\mathrm{m} \cdot 361\,\mathrm{N}/\mathrm{mm}^{2} = 756.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung gegen Risskraft**
+
+$$
+n_r = 580\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 756.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{MB,\text{Fussplatte unten}} = \frac{n_s}{n_r} = \frac{756.6\,\mathrm{kN}/\mathrm{m}}{580\,\mathrm{kN}/\mathrm{m}} = 1.30 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Mindestbewehrung gegen Risse – Wand längs
+
+**Rissaktive Dicke, höchstens 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.5\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.5\,\mathrm{m}
+$$
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.5} = 0.8 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.8 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.32\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft der gezogenen Hälfte, je Meter** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.5\,\mathrm{m}}{2} \cdot 2.32\,\mathrm{N}/\mathrm{mm}^{2} = 580\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,l} = \frac{\pi \cdot \varnothing_l^{2}}{4 \cdot s_l} = \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 2094\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zulässige Stahlspannung (Rissbreite w\_nom = 0.5 mm)** *(SIA 262:2025, 4.4.2.3.4, (102); Tabelle 17)*
+
+$$
+\begin{aligned}
+  \sigma_{s,adm} &= \min\left[\sqrt{\frac{9 \cdot E_s \cdot f_{ctm} \cdot w_{nom}}{\varnothing_l}};\ f_{yk}\right] \\
+  &= \min\left[\sqrt{\frac{9 \cdot 200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot 0.5\,\mathrm{mm}}{20\,\mathrm{mm}}};\ 500\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 361\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was die Bewehrung unter der zulässigen Spannung trägt**
+
+$$
+n_s = a_{s,l} \cdot \sigma_{s,adm} = 2094\,\mathrm{mm}^{2}/\mathrm{m} \cdot 361\,\mathrm{N}/\mathrm{mm}^{2} = 756.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung gegen Risskraft**
+
+$$
+n_r = 580\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 756.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{MB,\text{Wand längs}} = \frac{n_s}{n_r} = \frac{756.6\,\mathrm{kN}/\mathrm{m}}{580\,\mathrm{kN}/\mathrm{m}} = 1.30 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Mindestbewehrung gegen Risse – Fussplatte längs
+
+**Rissaktive Dicke, höchstens 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.6\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.5\,\mathrm{m}
+$$
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.5} = 0.8 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.8 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.32\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft der gezogenen Hälfte, je Meter** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.5\,\mathrm{m}}{2} \cdot 2.32\,\mathrm{N}/\mathrm{mm}^{2} = 580\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,l} = \frac{\pi \cdot \varnothing_l^{2}}{4 \cdot s_l} = \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 2094\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zulässige Stahlspannung (Rissbreite w\_nom = 0.5 mm)** *(SIA 262:2025, 4.4.2.3.4, (102); Tabelle 17)*
+
+$$
+\begin{aligned}
+  \sigma_{s,adm} &= \min\left[\sqrt{\frac{9 \cdot E_s \cdot f_{ctm} \cdot w_{nom}}{\varnothing_l}};\ f_{yk}\right] \\
+  &= \min\left[\sqrt{\frac{9 \cdot 200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot 0.5\,\mathrm{mm}}{20\,\mathrm{mm}}};\ 500\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 361\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was die Bewehrung unter der zulässigen Spannung trägt**
+
+$$
+n_s = a_{s,l} \cdot \sigma_{s,adm} = 2094\,\mathrm{mm}^{2}/\mathrm{m} \cdot 361\,\mathrm{N}/\mathrm{mm}^{2} = 756.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung gegen Risskraft**
+
+$$
+n_r = 580\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 756.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{MB,\text{Fussplatte längs}} = \frac{n_s}{n_r} = \frac{756.6\,\mathrm{kN}/\mathrm{m}}{580\,\mathrm{kN}/\mathrm{m}} = 1.30 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Wand hinten (kleinster Erfüllungsgrad).
 
 ### Grundbruch: Mauer am Hang mit Wasser
 
@@ -60328,6 +61648,84 @@ $$
 M_Q = 0\,\mathrm{kNm}/\mathrm{m}
 $$
 
+**Überdeckung der Wand, vorn und hinten**
+
+$$
+c_W = 40\,\mathrm{mm}
+$$
+
+**Überdeckung der Fussplatte oben**
+
+$$
+c_o = 40\,\mathrm{mm}
+$$
+
+**Überdeckung der Fussplatte unten**
+
+$$
+c_u = 50\,\mathrm{mm}
+$$
+
+**Durchmesser der Bewehrung in der Wand hinten**
+
+$$
+\varnothing_{W,h} = 18\,\mathrm{mm}
+$$
+
+**Teilung der Bewehrung in der Wand hinten**
+
+$$
+s_{W,h} = 150\,\mathrm{mm}
+$$
+
+**Durchmesser der Bewehrung in der Wand vorn**
+
+$$
+\varnothing_{W,v} = 14\,\mathrm{mm}
+$$
+
+**Teilung der Bewehrung in der Wand vorn**
+
+$$
+s_{W,v} = 150\,\mathrm{mm}
+$$
+
+**Durchmesser der Bewehrung in der Fussplatte oben**
+
+$$
+\varnothing_{F,o} = 18\,\mathrm{mm}
+$$
+
+**Teilung der Bewehrung in der Fussplatte oben**
+
+$$
+s_{F,o} = 150\,\mathrm{mm}
+$$
+
+**Durchmesser der Bewehrung in der Fussplatte unten**
+
+$$
+\varnothing_{F,u} = 14\,\mathrm{mm}
+$$
+
+**Teilung der Bewehrung in der Fussplatte unten**
+
+$$
+s_{F,u} = 150\,\mathrm{mm}
+$$
+
+**Durchmesser der Längseisen**
+
+$$
+\varnothing_l = 14\,\mathrm{mm}
+$$
+
+**Teilung der Längseisen**
+
+$$
+s_l = 150\,\mathrm{mm}
+$$
+
 **Lastbeiwert des Gewichts, ungünstig** *(SIA 260:2013, Tabelle 1)*
 
 $$
@@ -60362,6 +61760,12 @@ $$
 
 $$
 \psi = 1
+$$
+
+**Grösstkorn**
+
+$$
+D_{max} = 32\,\mathrm{mm}
 $$
 
 **Dicke der Schicht 1**
@@ -60797,6 +62201,30 @@ $$
 \sigma_{min} = \frac{N_S}{B} - \frac{6 \cdot \left|M_S\right|}{B^{2}} = \frac{114.2\,\mathrm{kN}/\mathrm{m}}{2.35\,\mathrm{m}} - \frac{6 \cdot \left|13.8\,\mathrm{kNm}/\mathrm{m}\right|}{\left(2.35\,\mathrm{m}\right)^{2}} = 33.6\,\mathrm{kN}/\mathrm{m}^{2}
 $$
 
+### Kräfte in Wand und Fussplatte
+
+> **Annahme:** Die Wand kragt aus der Fussplatte aus. Auf ihre Rückseite wirkt der Erddruck für Beton und Gebrauch, von der Oberkante der Mauer an und parallel zum Gelände, dazu das Wasser hinten und was am Kopf wirkt. Boden und Wasser vor der Wand und ihre Normalkraft helfen und zählen nicht – nach Vorgabe, nicht nachgeschlagen.
+
+> **Annahme:** Die Fussplatte kragt vor und hinter der Wand aus. Von oben drücken ihr Gewicht, der Boden, die Auflast und am hinteren Ende der Erddruck lotrecht, von unten die Pressung und der Auftrieb. Gerechnet wird mit γ\_G,sup = 1.35 und γ\_G,inf = 1.00, je mit und ohne jede veränderliche lotrechte Last mit γ\_Q = 1.50. Waagrechte Kräfte in der Platte zählen nicht – nach Vorgabe, nicht nachgeschlagen.
+
+**Erddruck auf die Rückseite der Wand, charakteristisch, z ab der Oberkante**
+
+| $z\ [\mathrm{m}]$ | Schicht | $\sigma_v\ [\mathrm{kN/m^2}]$ | $u\ [\mathrm{kN/m^2}]$ | $e_h\ [\mathrm{kN/m^2}]$ | $e_v\ [\mathrm{kN/m^2}]$ | $w\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.00$ | Kies | $0.00$ | $0.00$ | $2.20$ | $0.00$ | $0.00$ |
+| $1.90$ | Kies | $38.00$ | $0.00$ | $18.95$ | $0.00$ | $0.00$ |
+| $1.90$ | Ton | $38.00$ | $0.00$ | $24.83$ | $0.00$ | $0.00$ |
+| $2.25$ | Ton | $45.00$ | $0.00$ | $28.87$ | $0.00$ | $0.00$ |
+
+**Die Fälle der Fussplatte: Kräfte an der Sohle und ihre Pressung**
+
+| Fall | $N\ [\mathrm{kN/m}]$ | $M\ [\mathrm{kNm/m}]$ | $\sigma_{vorn}\ [\mathrm{kN/m^2}]$ | $\sigma_{hinten}\ [\mathrm{kN/m^2}]$ |
+| ---: | ---: | ---: | ---: | ---: |
+| Gewicht ungünstig, γ\_G,sup, ohne veränderliche lotrechte Last | $143.4$ | $22.7$ | $85.7$ | $36.4$ |
+| Gewicht ungünstig, γ\_G,sup, mit: Veränderliche Auflast auf der Fussplatte | $155.4$ | $18.2$ | $85.9$ | $46.4$ |
+| Gewicht günstig, γ\_G,inf, ohne veränderliche lotrechte Last | $106.2$ | $27.7$ | $75.3$ | $15.1$ |
+| Gewicht günstig, γ\_G,inf, mit: Veränderliche Auflast auf der Fussplatte | $118.2$ | $23.2$ | $75.5$ | $25.1$ |
+
 #### Steifigkeit gegenüber dem Boden
 
 **Relative Steifigkeit** *(Kap. 11.3)*
@@ -60808,6 +62236,8 @@ $$
 #### Nicht gerechnet
 
 > **Hinweis:** Die Fussplatte ist gegenüber dem Boden nicht starr, K \< 0.1 (Kap. 11.3): die Pressung ist nicht eben, und die Setzung rechnet schlaff, unter der Mitte.
+
+> **Hinweis:** Nicht gerechnet sind der Druck, den das Verdichten hinter der Wand gibt (SIA 267:2013, 12.4.3.6), und die Ecke: wie die Stäbe der Wand in der Fussplatte verankert sind.
 
 > **Hinweis:** Ob der ganze Hang mit der Mauer abrutscht, prüft diese App nicht: das rechnet die App «Böschung».
 
@@ -60902,6 +62332,1165 @@ $$
 $$
 \alpha_{eff,KW} = \frac{e_K}{\left|e\right|} = \frac{0.392\,\mathrm{m}}{0.158\,\mathrm{m}} = 2.47 \quad \Rightarrow \quad \text{erfüllt}
 $$
+
+### Biegung
+
+#### Biegung – Wand
+
+Geschnitten am Anschnitt und an 8 Stellen bis zum freien Ende; hier die massgebende.
+
+**Schnitt durch die Wand, über der Oberseite der Fussplatte**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Wand hinten» zieht**
+
+| Einwirkung | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Erddruck aus Boden und ständiger Auflast | $24.3$ | $17.1$ | $1.35$ |
+| Erddruck aus veränderlicher Auflast | $5.2$ | $5.6$ | $1.35$ |
+
+**Moment am Schnitt, mit den Beiwerten**
+
+$$
+M_{Ed} = 30.6\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Statische Höhe**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.25\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 201\,\mathrm{mm}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zugkraft der fliessenden Bewehrung**
+
+$$
+F_s = a_{s,W,h} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Tiefe des Spannungsblocks, je Meter** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Innerer Hebelarm**
+
+$$
+z = d - \frac{a}{2} = 201\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 182.6\,\mathrm{mm}
+$$
+
+**Biegewiderstand** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 182.6\,\mathrm{mm} = 134.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Moment gegen Biegewiderstand**
+
+$$
+M_{Ed} = 30.6\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 134.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{M,\text{Wand}} = \frac{M_{Rd}}{M_{Ed}} = \frac{134.7\,\mathrm{kNm}/\mathrm{m}}{30.6\,\mathrm{kNm}/\mathrm{m}} = 4.39 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Biegung – Fussplatte vorn
+
+Geschnitten am Anschnitt und an 8 Stellen bis zum freien Ende; hier die massgebende.
+
+Massgebend: Gewicht ungünstig, γ\_G,sup, mit: Veränderliche Auflast auf der Fussplatte. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».
+
+**Schnitt durch die Fussplatte, vor der Vorderseite der Wand**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Fussplatte unten» zieht**
+
+| Einwirkung | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Gewicht der Fussplatte | $-3.1$ | $-0.8$ | $1.35$ |
+| Boden auf der Fussplatte vorn | $-5.5$ | $-1.4$ | $1.35$ |
+| Pressung unter der Sohle, bemessen | $40.9$ | $10.4$ | $1.00$ |
+
+**Moment am Schnitt, mit den Beiwerten**
+
+$$
+M_{Ed} = 7.5\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Statische Höhe**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.25\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 193\,\mathrm{mm}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zugkraft der fliessenden Bewehrung**
+
+$$
+F_s = a_{s,F,u} \cdot f_{yd} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 446.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Tiefe des Spannungsblocks, je Meter** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{446.2\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 22.3\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{22.3\,\mathrm{mm}}{0.85} = 26.2\,\mathrm{mm}
+$$
+
+**Innerer Hebelarm**
+
+$$
+z = d - \frac{a}{2} = 193\,\mathrm{mm} - \frac{22.3\,\mathrm{mm}}{2} = 181.8\,\mathrm{mm}
+$$
+
+**Biegewiderstand** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 446.2\,\mathrm{kN}/\mathrm{m} \cdot 181.8\,\mathrm{mm} = 81.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Moment gegen Biegewiderstand**
+
+$$
+M_{Ed} = 7.5\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 81.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{M,\text{Fussplatte vorn}} = \frac{M_{Rd}}{M_{Ed}} = \frac{81.1\,\mathrm{kNm}/\mathrm{m}}{7.5\,\mathrm{kNm}/\mathrm{m}} = 10.85 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Biegung – Fussplatte hinten
+
+Geschnitten am Anschnitt und an 8 Stellen bis zum freien Ende; hier die massgebende.
+
+Massgebend: Gewicht günstig, γ\_G,inf, ohne veränderliche lotrechte Last. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».
+
+**Schnitt durch die Fussplatte, hinter der Rückseite der Wand**
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Fussplatte oben» zieht**
+
+| Einwirkung | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Gewicht der Fussplatte | $10.0$ | $8.0$ | $1.00$ |
+| Boden auf der Fussplatte hinten | $72.0$ | $57.6$ | $1.00$ |
+| Pressung unter der Sohle, bemessen | $-57.0$ | $-36.9$ | $1.00$ |
+
+**Moment am Schnitt, mit den Beiwerten**
+
+$$
+M_{Ed} = 28.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Statische Höhe**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.25\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 201\,\mathrm{mm}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zugkraft der fliessenden Bewehrung**
+
+$$
+F_s = a_{s,F,o} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Tiefe des Spannungsblocks, je Meter** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Innerer Hebelarm**
+
+$$
+z = d - \frac{a}{2} = 201\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 182.6\,\mathrm{mm}
+$$
+
+**Biegewiderstand** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 182.6\,\mathrm{mm} = 134.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Moment gegen Biegewiderstand**
+
+$$
+M_{Ed} = 28.7\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 134.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{M,\text{Fussplatte hinten}} = \frac{M_{Rd}}{M_{Ed}} = \frac{134.7\,\mathrm{kNm}/\mathrm{m}}{28.7\,\mathrm{kNm}/\mathrm{m}} = 4.68 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Wand (kleinster Erfüllungsgrad).
+
+### Querkraft
+
+**Beiwert der Gesteinskörnung** *(SIA 262:2025, 4.3.3.2.1, (37))*
+
+$$
+\begin{aligned}
+  k_g &= \max\left[1.20;\ \frac{48}{16 + D_{max} \cdot \min\left[1.0;\ \left(\frac{60}{f_{ck}}\right)^{2}\right]}\right] \\
+  &= \max\left[1.20;\ \frac{48}{16 + 32 \cdot \min\left[1.0;\ \left(\frac{60}{30}\right)^{2}\right]}\right] \\
+  &= 1.2 \quad \left(D_{max}\ \text{in}\ \mathrm{mm},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+\end{aligned}
+$$
+
+#### Querkraft – Wand
+
+Geschnitten d\_v/2 vom Anschnitt und an 8 Stellen weiter aussen; hier die massgebende.
+
+**Schnitt durch die Wand, über der Oberseite der Fussplatte** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0.1\,\mathrm{m}
+$$
+
+**Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Wand hinten» zieht**
+
+| Einwirkung | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Erddruck aus Boden und ständiger Auflast | $21.7$ | $14.8$ | $1.35$ |
+| Erddruck aus veränderlicher Auflast | $4.9$ | $5.1$ | $1.35$ |
+
+**Querkraft am Schnitt, mit den Beiwerten**
+
+$$
+V_{Ed} = 36\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Statische Höhe**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.25\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 201\,\mathrm{mm}
+$$
+
+**Moment am Schnitt**
+
+$$
+m_{Ed} = 26.8\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Biegewiderstand am Schnitt, je Meter Breite** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+m_{Rd} = 134.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Dehnung der Bewehrung** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{26.8\,\mathrm{kNm}/\mathrm{m}}{134.7\,\mathrm{kNm}/\mathrm{m}} = 0.43\,\text{‰}
+$$
+
+**Beiwert für den Querkraftwiderstand** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 0.43\,\text{‰} \cdot 201 \cdot 1.2} = 0.9054 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Querkraftwiderstand** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.9054 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 201\,\mathrm{mm} = 199.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Querkraft gegen Widerstand**
+
+$$
+V_{Ed} = 36\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 199.4\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{Wand}} = \frac{v_{Rd}}{V_{Ed}} = \frac{199.4\,\mathrm{kN}/\mathrm{m}}{36\,\mathrm{kN}/\mathrm{m}} = 5.54 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Querkraft – Fussplatte vorn
+
+Geschnitten d\_v/2 vom Anschnitt und an 8 Stellen weiter aussen; hier die massgebende.
+
+Massgebend: Gewicht ungünstig, γ\_G,sup, mit: Veränderliche Auflast auf der Fussplatte. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».
+
+**Schnitt durch die Fussplatte, vor der Vorderseite der Wand** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0.097\,\mathrm{m}
+$$
+
+**Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Fussplatte unten» zieht**
+
+| Einwirkung | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Gewicht der Fussplatte | $-2.5$ | $-0.5$ | $1.35$ |
+| Boden auf der Fussplatte vorn | $-4.4$ | $-0.9$ | $1.35$ |
+| Pressung unter der Sohle, bemessen | $33.3$ | $6.8$ | $1.00$ |
+
+**Querkraft am Schnitt, mit den Beiwerten**
+
+$$
+V_{Ed} = 23.9\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Statische Höhe**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.25\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 193\,\mathrm{mm}
+$$
+
+**Moment am Schnitt**
+
+$$
+m_{Ed} = 4.9\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Biegewiderstand am Schnitt, je Meter Breite** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+m_{Rd} = 81.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Dehnung der Bewehrung** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{4.9\,\mathrm{kNm}/\mathrm{m}}{81.1\,\mathrm{kNm}/\mathrm{m}} = 0.13\,\text{‰}
+$$
+
+**Beiwert für den Querkraftwiderstand** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 0.13\,\text{‰} \cdot 193 \cdot 1.2} = 0.9704 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Querkraftwiderstand** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.9704 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 193\,\mathrm{mm} = 205.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Querkraft gegen Widerstand**
+
+$$
+V_{Ed} = 23.9\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 205.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{Fussplatte vorn}} = \frac{v_{Rd}}{V_{Ed}} = \frac{205.2\,\mathrm{kN}/\mathrm{m}}{23.9\,\mathrm{kN}/\mathrm{m}} = 8.58 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Querkraft – Fussplatte hinten
+
+> **Annahme:** Die Fussplatte hinten hängt an der Wand, statt auf ihr zu lagern: geschnitten wird darum schon am Anschnitt und nicht erst d\_v/2 davor (nach Vorgabe, nicht nachgeschlagen), dazu an 8 Stellen weiter aussen; hier die massgebende.
+
+Massgebend: Gewicht ungünstig, γ\_G,sup, mit: Veränderliche Auflast auf der Fussplatte. Die Pressung dazu steht bei «Kräfte in Wand und Fussplatte».
+
+**Schnitt durch die Fussplatte, hinter der Rückseite der Wand** *(SIA 262:2025, 4.3.3.2.1)*
+
+$$
+s = 0\,\mathrm{m}
+$$
+
+**Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Fussplatte oben» zieht**
+
+| Einwirkung | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
+| ---: | ---: | ---: | ---: |
+| Gewicht der Fussplatte | $10.0$ | $8.0$ | $1.35$ |
+| Boden auf der Fussplatte hinten | $72.0$ | $57.6$ | $1.35$ |
+| Veränderliche Auflast auf der Fussplatte | $8.0$ | $6.4$ | $1.50$ |
+| Pressung unter der Sohle, bemessen | $-95.7$ | $-70.8$ | $1.00$ |
+
+**Querkraft am Schnitt, mit den Beiwerten**
+
+$$
+V_{Ed} = 27\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Statische Höhe**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.25\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 201\,\mathrm{mm}
+$$
+
+**Moment am Schnitt**
+
+$$
+m_{Ed} = 27.3\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Biegewiderstand am Schnitt, je Meter Breite** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+m_{Rd} = 134.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Dehnung der Bewehrung** *(SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6)*
+
+$$
+\varepsilon_v = \frac{f_{yd}}{E_s} \cdot \frac{m_{Ed}}{m_{Rd}} = \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{27.3\,\mathrm{kNm}/\mathrm{m}}{134.7\,\mathrm{kNm}/\mathrm{m}} = 0.44\,\text{‰}
+$$
+
+**Beiwert für den Querkraftwiderstand** *(SIA 262:2025, 4.3.3.2.1, (36))*
+
+$$
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 0.44\,\text{‰} \cdot 201 \cdot 1.2} = 0.9038 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Querkraftwiderstand** *(SIA 262:2025, 4.3.3.2.1, (35))*
+
+$$
+v_{Rd} = k_d \cdot \tau_{cd} \cdot d = 0.9038 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 201\,\mathrm{mm} = 199\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Querkraft gegen Widerstand**
+
+$$
+V_{Ed} = 27\,\mathrm{kN}/\mathrm{m} \quad \le \quad v_{Rd} = 199\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{Fussplatte hinten}} = \frac{v_{Rd}}{V_{Ed}} = \frac{199\,\mathrm{kN}/\mathrm{m}}{27\,\mathrm{kN}/\mathrm{m}} = 7.38 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Wand (kleinster Erfüllungsgrad).
+
+### Druckzonenhöhe
+
+#### Druckzonenhöhe – Wand
+
+**Statische Höhe**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.25\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 201\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe am Anschnitt, aus dem Spannungsblock der Biegung** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = 43.4\,\mathrm{mm}
+$$
+
+**Bezogene Druckzonenhöhe**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{43.4\,\mathrm{mm}}{201\,\mathrm{mm}} = 0.216
+$$
+
+**Grenze der bezogenen Druckzonenhöhe** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Druckzonenhöhe gegen ihre Grenze**
+
+$$
+\left(x/d\right) = 0.216 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{x/d,\text{Wand}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.216} = 1.62 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druckzonenhöhe – Fussplatte vorn
+
+**Statische Höhe**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.25\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 193\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe am Anschnitt, aus dem Spannungsblock der Biegung** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = 26.2\,\mathrm{mm}
+$$
+
+**Bezogene Druckzonenhöhe**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{26.2\,\mathrm{mm}}{193\,\mathrm{mm}} = 0.136
+$$
+
+**Grenze der bezogenen Druckzonenhöhe** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Druckzonenhöhe gegen ihre Grenze**
+
+$$
+\left(x/d\right) = 0.136 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{x/d,\text{Fussplatte vorn}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.136} = 2.57 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druckzonenhöhe – Fussplatte hinten
+
+**Statische Höhe**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.25\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 201\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe am Anschnitt, aus dem Spannungsblock der Biegung** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = 43.4\,\mathrm{mm}
+$$
+
+**Bezogene Druckzonenhöhe**
+
+$$
+\left(x/d\right) = \frac{x}{d} = \frac{43.4\,\mathrm{mm}}{201\,\mathrm{mm}} = 0.216
+$$
+
+**Grenze der bezogenen Druckzonenhöhe** *(SIA 262:2025, 4.1.4.2.5)*
+
+$$
+\left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
+$$
+
+**Druckzonenhöhe gegen ihre Grenze**
+
+$$
+\left(x/d\right) = 0.216 \quad \le \quad \left(x/d\right)_{max} = 0.35
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{x/d,\text{Fussplatte hinten}} = \frac{\left(x/d\right)_{max}}{\left(x/d\right)} = \frac{0.35}{0.216} = 1.62 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Wand (kleinster Erfüllungsgrad).
+
+### Sprödes Versagen
+
+#### Sprödes Versagen – Wand
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot d_u/3} = \frac{1}{1 + 0.5 \cdot 0.25/3} = 0.96 \quad \left(d_u\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.96 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.78\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Rissmoment, je Meter** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{d_u^{2}}{6} = 2.78\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.25\,\mathrm{m}\right)^{2}}{6} = 29\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Statische Höhe**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2} = 0.25\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 201\,\mathrm{mm}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zugkraft der fliessenden Bewehrung**
+
+$$
+F_s = a_{s,W,h} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Tiefe des Spannungsblocks, je Meter** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Innerer Hebelarm**
+
+$$
+z = d - \frac{a}{2} = 201\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 182.6\,\mathrm{mm}
+$$
+
+**Biegewiderstand** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 182.6\,\mathrm{mm} = 134.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Biegewiderstand mindestens das Rissmoment**
+
+$$
+M_{r} = 29\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 134.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{SV,\text{Wand}} = \frac{M_{Rd}}{M_{r}} = \frac{134.7\,\mathrm{kNm}/\mathrm{m}}{29\,\mathrm{kNm}/\mathrm{m}} = 4.64 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Sprödes Versagen – Fussplatte vorn
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_F/3} = \frac{1}{1 + 0.5 \cdot 0.25/3} = 0.96 \quad \left(h_F\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.96 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.78\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Rissmoment, je Meter** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{h_F^{2}}{6} = 2.78\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.25\,\mathrm{m}\right)^{2}}{6} = 29\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Statische Höhe**
+
+$$
+d = h_F - c_u - \frac{\varnothing_{F,u}}{2} = 0.25\,\mathrm{m} - 50\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 193\,\mathrm{mm}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zugkraft der fliessenden Bewehrung**
+
+$$
+F_s = a_{s,F,u} \cdot f_{yd} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 446.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Tiefe des Spannungsblocks, je Meter** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{446.2\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 22.3\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{22.3\,\mathrm{mm}}{0.85} = 26.2\,\mathrm{mm}
+$$
+
+**Innerer Hebelarm**
+
+$$
+z = d - \frac{a}{2} = 193\,\mathrm{mm} - \frac{22.3\,\mathrm{mm}}{2} = 181.8\,\mathrm{mm}
+$$
+
+**Biegewiderstand** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 446.2\,\mathrm{kN}/\mathrm{m} \cdot 181.8\,\mathrm{mm} = 81.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Biegewiderstand mindestens das Rissmoment**
+
+$$
+M_{r} = 29\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 81.1\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{SV,\text{Fussplatte vorn}} = \frac{M_{Rd}}{M_{r}} = \frac{81.1\,\mathrm{kNm}/\mathrm{m}}{29\,\mathrm{kNm}/\mathrm{m}} = 2.80 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Sprödes Versagen – Fussplatte hinten
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_F/3} = \frac{1}{1 + 0.5 \cdot 0.25/3} = 0.96 \quad \left(h_F\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.96 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.78\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Rissmoment, je Meter** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+M_{r} = f_{ct,eff} \cdot \frac{h_F^{2}}{6} = 2.78\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{\left(0.25\,\mathrm{m}\right)^{2}}{6} = 29\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Statische Höhe**
+
+$$
+d = h_F - c_o - \frac{\varnothing_{F,o}}{2} = 0.25\,\mathrm{m} - 40\,\mathrm{mm} - \frac{18\,\mathrm{mm}}{2} = 201\,\mathrm{mm}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zugkraft der fliessenden Bewehrung**
+
+$$
+F_s = a_{s,F,o} \cdot f_{yd} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 737.6\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Tiefe des Spannungsblocks, je Meter** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+a = \frac{F_s}{f_{cd}} = \frac{737.6\,\mathrm{kN}/\mathrm{m}}{20\,\mathrm{N}/\mathrm{mm}^{2}} = 36.9\,\mathrm{mm}
+$$
+
+**Druckzonenhöhe** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+x = \frac{a}{0.85} = \frac{36.9\,\mathrm{mm}}{0.85} = 43.4\,\mathrm{mm}
+$$
+
+**Innerer Hebelarm**
+
+$$
+z = d - \frac{a}{2} = 201\,\mathrm{mm} - \frac{36.9\,\mathrm{mm}}{2} = 182.6\,\mathrm{mm}
+$$
+
+**Biegewiderstand** *(SIA 262:2025, 4.2.1.5, Figur 12)*
+
+$$
+M_{Rd} = F_s \cdot z = 737.6\,\mathrm{kN}/\mathrm{m} \cdot 182.6\,\mathrm{mm} = 134.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Biegewiderstand mindestens das Rissmoment**
+
+$$
+M_{r} = 29\,\mathrm{kNm}/\mathrm{m} \quad \le \quad M_{Rd} = 134.7\,\mathrm{kNm}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{SV,\text{Fussplatte hinten}} = \frac{M_{Rd}}{M_{r}} = \frac{134.7\,\mathrm{kNm}/\mathrm{m}}{29\,\mathrm{kNm}/\mathrm{m}} = 4.64 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Fussplatte vorn (kleinster Erfüllungsgrad).
+
+### Mindestbewehrung gegen Risse
+
+#### Mindestbewehrung gegen Risse – Wand hinten
+
+**Rissaktive Dicke, höchstens 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.25\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.25\,\mathrm{m}
+$$
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.25} = 0.889 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.889 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.58\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft der gezogenen Hälfte, je Meter** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.25\,\mathrm{m}}{2} \cdot 2.58\,\mathrm{N}/\mathrm{mm}^{2} = 322.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zulässige Stahlspannung (normale Anforderung)** *(SIA 262:2025, Tabelle 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was die Bewehrung unter der zulässigen Spannung trägt**
+
+$$
+n_s = a_{s,W,h} \cdot \sigma_{s,adm} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung gegen Risskraft**
+
+$$
+n_r = 322.2\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{MB,\text{Wand hinten}} = \frac{n_s}{n_r} = \frac{848.2\,\mathrm{kN}/\mathrm{m}}{322.2\,\mathrm{kN}/\mathrm{m}} = 2.63 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Mindestbewehrung gegen Risse – Wand vorn
+
+**Rissaktive Dicke, höchstens 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.25\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.25\,\mathrm{m}
+$$
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.25} = 0.889 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.889 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.58\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft der gezogenen Hälfte, je Meter** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.25\,\mathrm{m}}{2} \cdot 2.58\,\mathrm{N}/\mathrm{mm}^{2} = 322.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,W,v} = \frac{\pi \cdot \varnothing_{W,v}^{2}}{4 \cdot s_{W,v}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zulässige Stahlspannung (normale Anforderung)** *(SIA 262:2025, Tabelle 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was die Bewehrung unter der zulässigen Spannung trägt**
+
+$$
+n_s = a_{s,W,v} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung gegen Risskraft**
+
+$$
+n_r = 322.2\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{MB,\text{Wand vorn}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{322.2\,\mathrm{kN}/\mathrm{m}} = 1.59 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Mindestbewehrung gegen Risse – Fussplatte oben
+
+**Rissaktive Dicke, höchstens 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.25\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.25\,\mathrm{m}
+$$
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.25} = 0.889 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.889 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.58\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft der gezogenen Hälfte, je Meter** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.25\,\mathrm{m}}{2} \cdot 2.58\,\mathrm{N}/\mathrm{mm}^{2} = 322.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,F,o} = \frac{\pi \cdot \varnothing_{F,o}^{2}}{4 \cdot s_{F,o}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zulässige Stahlspannung (normale Anforderung)** *(SIA 262:2025, Tabelle 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was die Bewehrung unter der zulässigen Spannung trägt**
+
+$$
+n_s = a_{s,F,o} \cdot \sigma_{s,adm} = 1696\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung gegen Risskraft**
+
+$$
+n_r = 322.2\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 848.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{MB,\text{Fussplatte oben}} = \frac{n_s}{n_r} = \frac{848.2\,\mathrm{kN}/\mathrm{m}}{322.2\,\mathrm{kN}/\mathrm{m}} = 2.63 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Mindestbewehrung gegen Risse – Fussplatte unten
+
+**Rissaktive Dicke, höchstens 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.25\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.25\,\mathrm{m}
+$$
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.25} = 0.889 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.889 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.58\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft der gezogenen Hälfte, je Meter** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.25\,\mathrm{m}}{2} \cdot 2.58\,\mathrm{N}/\mathrm{mm}^{2} = 322.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,F,u} = \frac{\pi \cdot \varnothing_{F,u}^{2}}{4 \cdot s_{F,u}} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zulässige Stahlspannung (normale Anforderung)** *(SIA 262:2025, Tabelle 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was die Bewehrung unter der zulässigen Spannung trägt**
+
+$$
+n_s = a_{s,F,u} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung gegen Risskraft**
+
+$$
+n_r = 322.2\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{MB,\text{Fussplatte unten}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{322.2\,\mathrm{kN}/\mathrm{m}} = 1.59 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Mindestbewehrung gegen Risse – Wand längs
+
+**Rissaktive Dicke, höchstens 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[d_u;\ 0.5\,\mathrm{m}\right] = \min\left[0.25\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.25\,\mathrm{m}
+$$
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.25} = 0.889 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.889 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.58\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft der gezogenen Hälfte, je Meter** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.25\,\mathrm{m}}{2} \cdot 2.58\,\mathrm{N}/\mathrm{mm}^{2} = 322.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,l} = \frac{\pi \cdot \varnothing_l^{2}}{4 \cdot s_l} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zulässige Stahlspannung (normale Anforderung)** *(SIA 262:2025, Tabelle 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was die Bewehrung unter der zulässigen Spannung trägt**
+
+$$
+n_s = a_{s,l} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung gegen Risskraft**
+
+$$
+n_r = 322.2\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{MB,\text{Wand längs}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{322.2\,\mathrm{kN}/\mathrm{m}} = 1.59 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Mindestbewehrung gegen Risse – Fussplatte längs
+
+**Rissaktive Dicke, höchstens 0.5 m** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+h_{eff} = \min\left[h_F;\ 0.5\,\mathrm{m}\right] = \min\left[0.25\,\mathrm{m};\ 0.5\,\mathrm{m}\right] = 0.25\,\mathrm{m}
+$$
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.25} = 0.889 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.889 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.58\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft der gezogenen Hälfte, je Meter** *(SIA 262:2025, 4.4.2.3.7)*
+
+$$
+n_r = \frac{h_{eff}}{2} \cdot f_{ct,eff} = \frac{0.25\,\mathrm{m}}{2} \cdot 2.58\,\mathrm{N}/\mathrm{mm}^{2} = 322.2\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung je Meter**
+
+$$
+a_{s,l} = \frac{\pi \cdot \varnothing_l^{2}}{4 \cdot s_l} = \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1026\,\mathrm{mm}^{2}/\mathrm{m}
+$$
+
+**Zulässige Stahlspannung (normale Anforderung)** *(SIA 262:2025, Tabelle 17)*
+
+$$
+\sigma_{s,adm} = f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was die Bewehrung unter der zulässigen Spannung trägt**
+
+$$
+n_s = a_{s,l} \cdot \sigma_{s,adm} = 1026\,\mathrm{mm}^{2}/\mathrm{m} \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Bewehrung gegen Risskraft**
+
+$$
+n_r = 322.2\,\mathrm{kN}/\mathrm{m} \quad \le \quad n_s = 513.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{MB,\text{Fussplatte längs}} = \frac{n_s}{n_r} = \frac{513.1\,\mathrm{kN}/\mathrm{m}}{322.2\,\mathrm{kN}/\mathrm{m}} = 1.59 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Wand vorn (kleinster Erfüllungsgrad).
 
 ### Grundbruch: Mauer auf Ton
 
@@ -66391,6 +68980,24 @@ $$
 a = \frac{F_s}{f_{cd}}
 $$
 
+**Dicke der Wand am Schnitt**
+
+$$
+h_s = d_u - \left(d_u - d_o\right) \cdot \frac{s}{H - h_F}
+$$
+
+**Statische Höhe, die Längseisen liegen aussen**
+
+$$
+d = h_s - c_W - \varnothing_l - \frac{\varnothing_{W,h}}{2}
+$$
+
+**Statische Höhe**
+
+$$
+d = d_u - c_W - \frac{\varnothing_{W,h}}{2}
+$$
+
 ### Obere Bewehrung
 
 **Gewicht von Fundament und Auflast, gleichmässig über die Sohle**
@@ -69782,6 +72389,11 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Kippen der Mauer | – | $e_{gr} = 1.567\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.296\,\mathrm{m}$ | $5.29$ |
 | Resultierende im Kern | – | $e_K = 0.783\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.213\,\mathrm{m}$ | $3.67$ |
+| Biegung | Wand | $M_{Rd} = 370.8\,\mathrm{kNm}/\mathrm{m}$ | $M_{Ed} = 206.2\,\mathrm{kNm}/\mathrm{m}$ | $1.80$ |
+| Querkraft | Wand | $v_{Rd} = 298.3\,\mathrm{kN}/\mathrm{m}$ | $V_{Ed} = 120.4\,\mathrm{kN}/\mathrm{m}$ | $2.48$ |
+| Druckzonenhöhe | Wand | $\left(x/d\right)_{max} = 0.350$ | $\left(x/d\right) = 0.125$ | $2.81$ |
+| Sprödes Versagen | Fussplatte vorn | $M_{Rd} = 452.8\,\mathrm{kNm}/\mathrm{m}$ | $M_{r} = 158.2\,\mathrm{kNm}/\mathrm{m}$ | $2.86$ |
+| Mindestbewehrung gegen Risse | Wand hinten | $n_s = 756.6\,\mathrm{kN}/\mathrm{m}$ | $n_r = 580.0\,\mathrm{kN}/\mathrm{m}$ | $1.30$ |
 | Grundbruch | Gewicht günstig, γ\_G,inf | $N_{Rd} = 996.0\,\mathrm{kN}/\mathrm{m}$ | $N_{Ed} = 356.3\,\mathrm{kN}/\mathrm{m}$ | $2.80$ |
 | Gleiten | Gewicht günstig, γ\_G,inf | $T_{Rd} = 173.2\,\mathrm{kN}/\mathrm{m}$ | $T_{Ed} = 133.2\,\mathrm{kN}/\mathrm{m}$ | $1.30$ |
 | Setzung | schlaff, Mitte | $s_{zul} = 20.0\,\mathrm{mm}$ | $s = 6.0\,\mathrm{mm}$ | $3.36$ |
@@ -69789,6 +72401,8 @@ $$
 > **Hinweis:** Der Erdwiderstand vor dem Fuss trägt nur, wenn dieser Boden immer liegen bleibt und die Mauer sich etwas gegen ihn verschieben darf.
 
 > **Hinweis:** Die Fussplatte ist gegenüber dem Boden nicht starr, K \< 0.1 (Kap. 11.3): die Pressung ist nicht eben, und die Setzung rechnet schlaff, unter der Mitte.
+
+> **Hinweis:** Nicht gerechnet sind der Druck, den das Verdichten hinter der Wand gibt (SIA 267:2013, 12.4.3.6), und die Ecke: wie die Stäbe der Wand in der Fussplatte verankert sind.
 
 > **Hinweis:** Ob der ganze Hang mit der Mauer abrutscht, prüft diese App nicht: das rechnet die App «Böschung».
 
@@ -69858,11 +72472,18 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Kippen der Mauer | – | $e_{gr} = 0.783\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.304\,\mathrm{m}$ | $2.57$ |
 | Resultierende im Kern | – | $e_K = 0.392\,\mathrm{m}$ | $\left\vert e\right\vert  = 0.158\,\mathrm{m}$ | $2.47$ |
+| Biegung | Wand | $M_{Rd} = 134.7\,\mathrm{kNm}/\mathrm{m}$ | $M_{Ed} = 30.6\,\mathrm{kNm}/\mathrm{m}$ | $4.39$ |
+| Querkraft | Wand | $v_{Rd} = 199.4\,\mathrm{kN}/\mathrm{m}$ | $V_{Ed} = 36.0\,\mathrm{kN}/\mathrm{m}$ | $5.54$ |
+| Druckzonenhöhe | Wand | $\left(x/d\right)_{max} = 0.350$ | $\left(x/d\right) = 0.216$ | $1.62$ |
+| Sprödes Versagen | Fussplatte vorn | $M_{Rd} = 81.1\,\mathrm{kNm}/\mathrm{m}$ | $M_{r} = 29.0\,\mathrm{kNm}/\mathrm{m}$ | $2.80$ |
+| Mindestbewehrung gegen Risse | Wand vorn | $n_s = 513.1\,\mathrm{kN}/\mathrm{m}$ | $n_r = 322.2\,\mathrm{kN}/\mathrm{m}$ | $1.59$ |
 | Grundbruch | Gewicht ungünstig, γ\_G,sup | $N_{Rd} = 581.4\,\mathrm{kN}/\mathrm{m}$ | $N_{Ed} = 155.4\,\mathrm{kN}/\mathrm{m}$ | $3.74$ |
 | Gleiten | Gewicht günstig, γ\_G,inf | $T_{Rd} = 91.5\,\mathrm{kN}/\mathrm{m}$ | $T_{Ed} = 50.1\,\mathrm{kN}/\mathrm{m}$ | $1.83$ |
 | Setzung | schlaff, Mitte | $s_{zul} = 20.0\,\mathrm{mm}$ | $s = 1.5\,\mathrm{mm}$ | $13.44$ |
 
 > **Hinweis:** Die Fussplatte ist gegenüber dem Boden nicht starr, K \< 0.1 (Kap. 11.3): die Pressung ist nicht eben, und die Setzung rechnet schlaff, unter der Mitte.
+
+> **Hinweis:** Nicht gerechnet sind der Druck, den das Verdichten hinter der Wand gibt (SIA 267:2013, 12.4.3.6), und die Ecke: wie die Stäbe der Wand in der Fussplatte verankert sind.
 
 > **Hinweis:** Ob der ganze Hang mit der Mauer abrutscht, prüft diese App nicht: das rechnet die App «Böschung».
 
@@ -72531,6 +75152,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Teilung der Bewehrung oben | $s_o$ | $125$ | mm | Vorgabe |
 | Teilung der Querbewehrung unten | $s_x$ | $125$ | mm | Vorgabe |
 | Teilung der Längsbewehrung unten | $s_y$ | $125$ | mm | Vorgabe |
+| Grösstkorn | $D_{max}$ | $32$ | mm | Vorgabe |
 | Höhe der Mauer von der Sohle bis zur Oberkante | $H$ | $5$ | m | Vorgabe |
 | Ständige waagrechte Kraft am Kopf der Mauer | $H_G$ | $0$ | kN/m | Vorgabe |
 | Veränderliche waagrechte Kraft am Kopf der Mauer | $H_Q$ | $1$ | kN/m | Vorgabe |
@@ -72540,8 +75162,11 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Ständige Normalkraft am Kopf der Mauer | $N_G$ | $5$ | kN/m | Vorgabe |
 | Veränderliche Normalkraft am Kopf der Mauer | $N_Q$ | $0$ | kN/m | Vorgabe |
 | Neigung des Geländes hinter der Mauer | $\beta$ | $10$ | ° | Vorgabe |
+| Überdeckung der Wand, vorn und hinten | $c_W$ | $40$ | mm | Vorgabe |
 | Kohäsion der Schicht 1, charakteristisch | $c'_{k,1}$ | $0$ | kPa | berechnet |
 | Kohäsion der Schicht 2, charakteristisch | $c'_{k,2}$ | $4$ | kPa | berechnet |
+| Überdeckung der Fussplatte oben | $c_o$ | $40$ | mm | Vorgabe |
+| Überdeckung der Fussplatte unten | $c_u$ | $50$ | mm | Vorgabe |
 | Dicke der Schicht 1 | $d_{1}$ | $3.5$ | m | Vorgabe |
 | Dicke der Schicht 2 | $d_{2}$ | $9$ | m | Vorgabe |
 | Dicke der Wand oben | $d_o$ | $0.3$ | m | Vorgabe |
@@ -72565,16 +75190,45 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Länge der Fussplatte hinter der Wand | $l_H$ | $3$ | m | Vorgabe |
 | Länge der Fussplatte vor der Wand | $l_V$ | $1.2$ | m | Vorgabe |
 | Anteil des Ruhedrucks am erhöhten aktiven Erddruck | $\mu$ | $0.5$ |  | Vorgabe |
+| Erfüllungsgrad Biegung – Fussplatte hinten | $\alpha_{M,\text{Fussplatte hinten}}$ | $1.80$ |  | berechnet |
+| Erfüllungsgrad Biegung – Fussplatte vorn | $\alpha_{M,\text{Fussplatte vorn}}$ | $5.90$ |  | berechnet |
+| Erfüllungsgrad Biegung – Wand | $\alpha_{M,\text{Wand}}$ | $1.80$ |  | berechnet |
+| Erfüllungsgrad Druckzonenhöhe – Fussplatte hinten | $\alpha_{x/d,\text{Fussplatte hinten}}$ | $3.46$ |  | berechnet |
+| Erfüllungsgrad Druckzonenhöhe – Fussplatte vorn | $\alpha_{x/d,\text{Fussplatte vorn}}$ | $3.40$ |  | berechnet |
+| Erfüllungsgrad Druckzonenhöhe – Wand | $\alpha_{x/d,\text{Wand}}$ | $2.81$ |  | berechnet |
 | Erfüllungsgrad Resultierende im Kern | $\alpha_{eff,KW}$ | $3.67$ |  | berechnet |
 | Erfüllungsgrad Kippen | $\alpha_{eff,KF}$ | $5.29$ |  | berechnet |
+| Erfüllungsgrad Mindestbewehrung gegen Risse – Fussplatte längs | $\alpha_{MB,\text{Fussplatte längs}}$ | $1.30$ |  | berechnet |
+| Erfüllungsgrad Mindestbewehrung gegen Risse – Fussplatte oben | $\alpha_{MB,\text{Fussplatte oben}}$ | $1.30$ |  | berechnet |
+| Erfüllungsgrad Mindestbewehrung gegen Risse – Fussplatte unten | $\alpha_{MB,\text{Fussplatte unten}}$ | $1.30$ |  | berechnet |
+| Erfüllungsgrad Mindestbewehrung gegen Risse – Wand hinten | $\alpha_{MB,\text{Wand hinten}}$ | $1.30$ |  | berechnet |
+| Erfüllungsgrad Mindestbewehrung gegen Risse – Wand längs | $\alpha_{MB,\text{Wand längs}}$ | $1.30$ |  | berechnet |
+| Erfüllungsgrad Mindestbewehrung gegen Risse – Wand vorn | $\alpha_{MB,\text{Wand vorn}}$ | $1.30$ |  | berechnet |
+| Erfüllungsgrad Querkraft – Fussplatte hinten | $\alpha_{V,\text{Fussplatte hinten}}$ | $2.80$ |  | berechnet |
+| Erfüllungsgrad Querkraft – Fussplatte vorn | $\alpha_{V,\text{Fussplatte vorn}}$ | $5.00$ |  | berechnet |
+| Erfüllungsgrad Querkraft – Wand | $\alpha_{V,\text{Wand}}$ | $2.48$ |  | berechnet |
+| Erfüllungsgrad Sprödes Versagen – Fussplatte hinten | $\alpha_{SV,\text{Fussplatte hinten}}$ | $2.92$ |  | berechnet |
+| Erfüllungsgrad Sprödes Versagen – Fussplatte vorn | $\alpha_{SV,\text{Fussplatte vorn}}$ | $2.86$ |  | berechnet |
+| Erfüllungsgrad Sprödes Versagen – Wand | $\alpha_{SV,\text{Wand}}$ | $3.32$ |  | berechnet |
 | Reibungswinkel der Schicht 1, charakteristisch | $\varphi'_{k,1}$ | $34$ | ° | berechnet |
 | Reibungswinkel der Schicht 2, charakteristisch | $\varphi'_{k,2}$ | $35$ | ° | berechnet |
+| Durchmesser der Längseisen | $\varnothing_l$ | $20$ | mm | Vorgabe |
+| Durchmesser der Bewehrung in der Fussplatte oben | $\varnothing_{F,o}$ | $20$ | mm | Vorgabe |
+| Durchmesser der Bewehrung in der Fussplatte unten | $\varnothing_{F,u}$ | $20$ | mm | Vorgabe |
+| Durchmesser der Bewehrung in der Wand hinten | $\varnothing_{W,h}$ | $20$ | mm | Vorgabe |
+| Durchmesser der Bewehrung in der Wand vorn | $\varnothing_{W,v}$ | $20$ | mm | Vorgabe |
 | Anteil der veränderlichen Lasten im Gebrauch | $\psi$ | $1$ |  | Vorgabe |
 | Ständige Auflast auf dem Gelände | $q_G$ | $2$ | kN/m² | Vorgabe |
 | Veränderliche Auflast auf dem Gelände | $q_Q$ | $5$ | kN/m² | Vorgabe |
+| Teilung der Längseisen | $s_l$ | $150$ | mm | Vorgabe |
+| Teilung der Bewehrung in der Fussplatte oben | $s_{F,o}$ | $150$ | mm | Vorgabe |
+| Teilung der Bewehrung in der Fussplatte unten | $s_{F,u}$ | $150$ | mm | Vorgabe |
+| Teilung der Bewehrung in der Wand hinten | $s_{W,h}$ | $150$ | mm | Vorgabe |
+| Teilung der Bewehrung in der Wand vorn | $s_{W,v}$ | $150$ | mm | Vorgabe |
 | Tiefe der Sohle unter dem Gelände vorn | $t$ | $1.2$ | m | Vorgabe |
 | Tiefe des Grundwasserspiegels vor der Mauer | $t_1$ | $0.4$ | m | Vorgabe |
 | Tiefe des Grundwasserspiegels hinter der Mauer | $t_w$ | $2.5$ | m | Vorgabe |
+| Grösstkorn | $D_{max}$ | $32$ | mm | Vorgabe |
 | Höhe der Mauer von der Sohle bis zur Oberkante | $H$ | $2.5$ | m | Vorgabe |
 | Ständige waagrechte Kraft am Kopf der Mauer | $H_G$ | $0$ | kN/m | Vorgabe |
 | Veränderliche waagrechte Kraft am Kopf der Mauer | $H_Q$ | $0$ | kN/m | Vorgabe |
@@ -72584,8 +75238,11 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Ständige Normalkraft am Kopf der Mauer | $N_G$ | $0$ | kN/m | Vorgabe |
 | Veränderliche Normalkraft am Kopf der Mauer | $N_Q$ | $0$ | kN/m | Vorgabe |
 | Neigung des Geländes hinter der Mauer | $\beta$ | $0$ | ° | Vorgabe |
+| Überdeckung der Wand, vorn und hinten | $c_W$ | $40$ | mm | Vorgabe |
 | Kohäsion der Schicht 1, charakteristisch | $c'_{k,1}$ | $0$ | kPa | berechnet |
 | Kohäsion der Schicht 2, charakteristisch | $c'_{k,2}$ | $5$ | kPa | berechnet |
+| Überdeckung der Fussplatte oben | $c_o$ | $40$ | mm | Vorgabe |
+| Überdeckung der Fussplatte unten | $c_u$ | $50$ | mm | Vorgabe |
 | Dicke der Schicht 1 | $d_{1}$ | $1.9$ | m | Vorgabe |
 | Dicke der Schicht 2 | $d_{2}$ | $6$ | m | Vorgabe |
 | Dicke der Wand oben | $d_o$ | $0.25$ | m | Vorgabe |
@@ -72603,11 +75260,39 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Dicke der Fussplatte | $h_F$ | $0.25$ | m | Vorgabe |
 | Länge der Fussplatte hinter der Wand | $l_H$ | $1.6$ | m | Vorgabe |
 | Länge der Fussplatte vor der Wand | $l_V$ | $0.5$ | m | Vorgabe |
+| Erfüllungsgrad Biegung – Fussplatte hinten | $\alpha_{M,\text{Fussplatte hinten}}$ | $4.68$ |  | berechnet |
+| Erfüllungsgrad Biegung – Fussplatte vorn | $\alpha_{M,\text{Fussplatte vorn}}$ | $10.85$ |  | berechnet |
+| Erfüllungsgrad Biegung – Wand | $\alpha_{M,\text{Wand}}$ | $4.39$ |  | berechnet |
+| Erfüllungsgrad Druckzonenhöhe – Fussplatte hinten | $\alpha_{x/d,\text{Fussplatte hinten}}$ | $1.62$ |  | berechnet |
+| Erfüllungsgrad Druckzonenhöhe – Fussplatte vorn | $\alpha_{x/d,\text{Fussplatte vorn}}$ | $2.57$ |  | berechnet |
+| Erfüllungsgrad Druckzonenhöhe – Wand | $\alpha_{x/d,\text{Wand}}$ | $1.62$ |  | berechnet |
 | Erfüllungsgrad Resultierende im Kern | $\alpha_{eff,KW}$ | $2.47$ |  | berechnet |
 | Erfüllungsgrad Kippen | $\alpha_{eff,KF}$ | $2.57$ |  | berechnet |
+| Erfüllungsgrad Mindestbewehrung gegen Risse – Fussplatte längs | $\alpha_{MB,\text{Fussplatte längs}}$ | $1.59$ |  | berechnet |
+| Erfüllungsgrad Mindestbewehrung gegen Risse – Fussplatte oben | $\alpha_{MB,\text{Fussplatte oben}}$ | $2.63$ |  | berechnet |
+| Erfüllungsgrad Mindestbewehrung gegen Risse – Fussplatte unten | $\alpha_{MB,\text{Fussplatte unten}}$ | $1.59$ |  | berechnet |
+| Erfüllungsgrad Mindestbewehrung gegen Risse – Wand hinten | $\alpha_{MB,\text{Wand hinten}}$ | $2.63$ |  | berechnet |
+| Erfüllungsgrad Mindestbewehrung gegen Risse – Wand längs | $\alpha_{MB,\text{Wand längs}}$ | $1.59$ |  | berechnet |
+| Erfüllungsgrad Mindestbewehrung gegen Risse – Wand vorn | $\alpha_{MB,\text{Wand vorn}}$ | $1.59$ |  | berechnet |
+| Erfüllungsgrad Querkraft – Fussplatte hinten | $\alpha_{V,\text{Fussplatte hinten}}$ | $7.38$ |  | berechnet |
+| Erfüllungsgrad Querkraft – Fussplatte vorn | $\alpha_{V,\text{Fussplatte vorn}}$ | $8.58$ |  | berechnet |
+| Erfüllungsgrad Querkraft – Wand | $\alpha_{V,\text{Wand}}$ | $5.54$ |  | berechnet |
+| Erfüllungsgrad Sprödes Versagen – Fussplatte hinten | $\alpha_{SV,\text{Fussplatte hinten}}$ | $4.64$ |  | berechnet |
+| Erfüllungsgrad Sprödes Versagen – Fussplatte vorn | $\alpha_{SV,\text{Fussplatte vorn}}$ | $2.80$ |  | berechnet |
+| Erfüllungsgrad Sprödes Versagen – Wand | $\alpha_{SV,\text{Wand}}$ | $4.64$ |  | berechnet |
 | Reibungswinkel der Schicht 1, charakteristisch | $\varphi'_{k,1}$ | $34$ | ° | berechnet |
 | Reibungswinkel der Schicht 2, charakteristisch | $\varphi'_{k,2}$ | $25$ | ° | berechnet |
+| Durchmesser der Längseisen | $\varnothing_l$ | $14$ | mm | Vorgabe |
+| Durchmesser der Bewehrung in der Fussplatte oben | $\varnothing_{F,o}$ | $18$ | mm | Vorgabe |
+| Durchmesser der Bewehrung in der Fussplatte unten | $\varnothing_{F,u}$ | $14$ | mm | Vorgabe |
+| Durchmesser der Bewehrung in der Wand hinten | $\varnothing_{W,h}$ | $18$ | mm | Vorgabe |
+| Durchmesser der Bewehrung in der Wand vorn | $\varnothing_{W,v}$ | $14$ | mm | Vorgabe |
 | Anteil der veränderlichen Lasten im Gebrauch | $\psi$ | $1$ |  | Vorgabe |
 | Ständige Auflast auf dem Gelände | $q_G$ | $0$ | kN/m² | Vorgabe |
 | Veränderliche Auflast auf dem Gelände | $q_Q$ | $5$ | kN/m² | Vorgabe |
+| Teilung der Längseisen | $s_l$ | $150$ | mm | Vorgabe |
+| Teilung der Bewehrung in der Fussplatte oben | $s_{F,o}$ | $150$ | mm | Vorgabe |
+| Teilung der Bewehrung in der Fussplatte unten | $s_{F,u}$ | $150$ | mm | Vorgabe |
+| Teilung der Bewehrung in der Wand hinten | $s_{W,h}$ | $150$ | mm | Vorgabe |
+| Teilung der Bewehrung in der Wand vorn | $s_{W,v}$ | $150$ | mm | Vorgabe |
 | Tiefe der Sohle unter dem Gelände vorn | $t$ | $0.8$ | m | Vorgabe |

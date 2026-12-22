@@ -1,5 +1,5 @@
 ---
-erzeugt: aba88f02bc9a
+erzeugt: 582a1b2fe377
 art: formel
 tags: [formel]
 ---
@@ -7,28 +7,29 @@ tags: [formel]
 > Sie kommt vom Benutzer und wird im Code eingetragen – von dort steht sie im Bericht und hier.
 
 $$
-a_{sx} = \frac{\pi \cdot \varnothing_x^{2}}{4 \cdot s_x}
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}}
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\varnothing_x$ | Durchmesser der Bewehrung unten in x | mm | Vorgabe |
-| $s_x$ | Teilung der Bewehrung unten in x | mm | Vorgabe |
+| $\varnothing_{W,h}$ | Durchmesser der Bewehrung in der Wand hinten | mm | Vorgabe |
+| $s_{W,h}$ | Teilung der Bewehrung in der Wand hinten | mm | Vorgabe |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-a_{sx} = \frac{\pi \cdot \varnothing_x^{2}}{4 \cdot s_x} = \frac{\pi \cdot \left(16\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1340\,\mathrm{mm}^{2}/\mathrm{m}
+a_{s,W,h} = \frac{\pi \cdot \varnothing_{W,h}^{2}}{4 \cdot s_{W,h}} = \frac{\pi \cdot \left(18\,\mathrm{mm}\right)^{2}}{4 \cdot 150\,\mathrm{mm}} = 1696\,\mathrm{mm}^{2}/\mathrm{m}
 $$
 
 ## Gebraucht von
 
 - [[Bewehrung über die Breite]]
 - [[Kraft der Bewehrung]]
+- [[Zugkraft der Bewehrung]]
 
 ## Im Code
 
@@ -36,11 +37,11 @@ $$
 
 ## Themen
 
-- [[Fundament]]
 - [[Biegung]]
-- [[Obere Bewehrung]]
 - [[Sprödes Versagen]]
 - [[Mindestbewehrung gegen Risse]]
+- [[Fundament]]
+- [[Obere Bewehrung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

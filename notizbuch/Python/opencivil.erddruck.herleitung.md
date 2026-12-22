@@ -1,5 +1,5 @@
 ---
-erzeugt: 3c063e2ed9b5
+erzeugt: 5be83771b5d9
 art: modul
 tags: [modul]
 ---
@@ -127,10 +127,10 @@ def _zugzone_satz(wand: Wand) -> str
 
 Was in der Zugzone gilt – je Stellung ein ganzer Satz.
 
-### _verlaufstabelle
+### verlaufstabelle
 
 ```python
-def _verlaufstabelle(befund: Befund) -> Tuple[List[Zelle], List[List[Zelle]]]
+def verlaufstabelle(befund: Befund) -> Tuple[List[Zelle], List[List[Zelle]]]
 ```
 
 Je Strecke eine Zeile an ihrer Ober- und eine an ihrer Unterkante – die

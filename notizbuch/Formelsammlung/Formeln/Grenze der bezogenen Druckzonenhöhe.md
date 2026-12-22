@@ -1,5 +1,5 @@
 ---
-erzeugt: c33a40073521
+erzeugt: 5f247d1db4c2
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.1.4.2.5"
@@ -20,7 +20,7 @@ $$
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \left(x/d\right)_{max} = k \cdot \frac{435\,\mathrm{N/mm^2}}{f_{yd}} = 0.35 \cdot \frac{435\,\mathrm{N/mm^2}}{435\,\mathrm{N}/\mathrm{mm}^{2}} = 0.35
@@ -32,9 +32,9 @@ $$
 
 ## Themen
 
+- [[Druckzonenhöhe]]
 - [[Duktilität]]
 - [[Duktilität je Richtung]]
-- [[Druckzonenhöhe]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

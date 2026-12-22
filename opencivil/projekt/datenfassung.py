@@ -340,6 +340,41 @@ def stuetzmauern(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+#: Womit eine Stuetzmauer von vor ihrer Bewehrung bewehrt ist: die Vorgaben vom 2026-12-22.
+_BEWEHRUNG_DER_MAUER = {
+    "c_W": 40.0, "c_o": 40.0, "c_u": 50.0, "phi_wh": 18.0, "s_wh": 150.0, "phi_wv": 14.0,
+    "s_wv": 150.0, "phi_po": 18.0, "s_po": 150.0, "phi_pu": 14.0, "s_pu": 150.0, "phi_l": 14.0,
+    "s_l": 150.0, "laengs": "innen", "rissanforderung": "normal", "D_max": 32.0}
+
+
+def bewehrte_stuetzmauern(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zur Bewehrung der Stuetzmauer (2026-12-22): eine Mauer hat
+    neu einen Betonstahl, ihre Bewehrung und das Groesstkorn, und der Beton
+    wird nachgewiesen. Einer alten fehlen sie: sie bekommt den ersten
+    Betonstahl ihres Projekts und die Vorgaben, und ein Satz sagt es. Am Baugrund rechnet sie wie vorher.
+    """
+    if not isinstance(roh, Mapping):
+        return roh, []
+    namen: List[str] = []
+    projekte = []
+    for projekt in roh.get("projekte", []):
+        if isinstance(projekt, Mapping) and isinstance(projekt.get("stuetzmauern"), list):
+            namen += [benannter_ort(T("Stützmauer"), e) for e in projekt["stuetzmauern"]
+                      if isinstance(e, Mapping)]
+            stahl = next((m["kennung"] for m in projekt.get("materialien", [])
+                          if m.get("art") == "betonstahl"), "")
+            projekt = {**projekt, "stuetzmauern": [
+                {**_BEWEHRUNG_DER_MAUER, "stahl": stahl, **e} if isinstance(e, Mapping) else e
+                for e in projekt["stuetzmauern"]]}
+        projekte.append(projekt)
+    if not namen:
+        return {**roh, "projekte": projekte}, []
+    return {**roh, "projekte": projekte}, [T(
+        "{namen}: Die App weist jetzt auch den Beton nach. Die Bewehrung stand nicht in der "
+        "Datei; hier steht eine übliche, bitte anpassen.", namen=aufgezaehlt(namen))]
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -354,6 +389,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(gebaeude_im_wind),
     Uebergang(lasten_mit_herkunft),
     Uebergang(stuetzmauern),
+    Uebergang(bewehrte_stuetzmauern),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

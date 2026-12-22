@@ -1,5 +1,5 @@
 ---
-erzeugt: 8a0f6a996c46
+erzeugt: b046acae0ae4
 art: modul
 tags: [modul]
 ---
@@ -477,6 +477,7 @@ Rechnung sehen statt nur die Zahl.
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.spannungsanalyse.modul]]
 - [[opencivil.spannungsanalyse.platte]]
+- [[opencivil.stuetzmauer.schnitte]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.fundamentdaten]]
