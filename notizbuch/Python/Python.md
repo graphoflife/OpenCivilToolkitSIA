@@ -1,5 +1,5 @@
 ---
-erzeugt: 7e9fd203bda8
+erzeugt: bc1b928eb2d2
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -235,10 +235,12 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.mcp.werkzeuge]] – was eine KI mit dem Werkzeug tun kann, und mit welchen Angaben.
     - [[opencivil.mcp.zeiger]] – einzelne Felder eines Eintrags aendern, ueber Pfade.
 - [[opencivil.nachweis]] – die Nachweise der Platte und des gezeichneten Querschnitts.
+    - [[opencivil.nachweis.bauteilnachweis]] – ein Nachweis an einem Bauteil, das seine Rechnung selbst führt.
     - [[opencivil.nachweis.biegung_normalkraft]] – Nachweis für Biegung mit Normalkraft.
     - [[opencivil.nachweis.duktilitaet]] – Duktilitaetsnachweis ueber die Druckzonenhoehe.
     - [[opencivil.nachweis.fehlende_bewehrung]] – Nachweise, die mangels Bewehrung entfallen.
     - [[opencivil.nachweis.gebrauchsebene]] – die Dehnungsebene des gezeichneten Querschnitts unter Gebrauchslast.
+    - [[opencivil.nachweis.groessen]] – Kraft, Moment und Länge als Zwischenwert einer Herleitung.
     - [[opencivil.nachweis.handrechnung]] – Eckpunkte der Resistenzlinie von Hand.
     - [[opencivil.nachweis.kennzahlen]] – was eine Platte aufnimmt, ohne Einwirkung.
     - [[opencivil.nachweis.knicken]] – Nachweis am verformten System.

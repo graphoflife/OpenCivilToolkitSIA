@@ -7,6 +7,20 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Vorarbeit für die Verbindungen
+
+Der Benutzer hat den Plan der App «Verbindungen» freigegeben ([[Entscheide]]);
+was vier Helfer aus Normen und Praxis zusammengetragen haben, steht in
+[[Verbindungen]]. Vor dem ersten Teil wandert, was Fundament und Stützmauer
+für ihre Nachweise schon hatten, an einen neutralen Ort: der Nachweis an
+einem Bauteil, das seine Rechnung selbst führt
+(`opencivil/nachweis/bauteilnachweis.py`), und Kraft, Moment und Länge als
+Zeile einer Herleitung (`opencivil/nachweis/groessen.py`). Sonst läse die
+Verbindung aus dem Fundament. Keine Zahl ändert sich, der Schnappschuss auch
+nicht.
+
+---
+
 ## 2026-12-22 · Querschnittsanalyse: jeder Nachweis mit seiner Kombination
 
 Der dritte und letzte Teil der Lastkombinationen ([[Entscheide]]). Bis jetzt

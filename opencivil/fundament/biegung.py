@@ -32,8 +32,9 @@ from opencivil.fundament.gemeinsam import (
     ohne_druck, sohlbreite, stelle_schreiben,
 )
 from opencivil.fundament.geometrie import quer
-from opencivil.fundament.herleitung import kraft, meter, moment, pressung
+from opencivil.fundament.herleitung import pressung
 from opencivil.nachweis import duktilitaet
+from opencivil.nachweis.groessen import kraft, meter, moment
 
 
 class Biegung(Fundamentnachweis):

@@ -1,5 +1,5 @@
 ---
-erzeugt: f87605a69363
+erzeugt: 19c58ee2c8ca
 art: modul
 tags: [modul]
 ---
@@ -701,6 +701,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.schub]]
 - [[opencivil.mcp.ausgabe]]
+- [[opencivil.nachweis.bauteilnachweis]]
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.duktilitaet]]
 - [[opencivil.nachweis.fehlende_bewehrung]]

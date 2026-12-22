@@ -1,5 +1,5 @@
 ---
-erzeugt: 540573375615
+erzeugt: 530a2628cb5d
 art: modul
 tags: [modul]
 ---
@@ -88,8 +88,8 @@ Die Ausmitte an der Sohle gegen ihre Grenze – Kippen oder Kern.
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.gemeinsam]]
-- [[opencivil.fundament.herleitung]]
 - [[opencivil.geotechnik.ausmitte]]
+- [[opencivil.nachweis.groessen]]
 
 ## Gebraucht von
 

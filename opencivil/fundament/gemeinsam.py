@@ -4,7 +4,8 @@ opencivil/fundament/gemeinsam.py -- was die Nachweise eines Fundaments teilen.
 VERANTWORTUNG:
 Die Teile eines Nachweises (je Kombination, je Richtung, je Lage), seine
 Grundlage :class:`Fundamentnachweis` -- auf :class:`Betonnachweis`, den auch
-die Stützmauer nimmt (:mod:`opencivil.stuetzmauer.beton`) -- und die Stücke
+die Stützmauer nimmt (:mod:`opencivil.stuetzmauer.beton`), und der auf
+:mod:`opencivil.nachweis.bauteilnachweis` -- und die Stücke
 der Herleitung, die mehrere Nachweise schreiben: Bewehrung, statische Höhe,
 Breite, Biegewiderstand, Dehnung der Bewehrung, die Stelle eines Schnitts und
 die Bodenplatte.
@@ -17,21 +18,19 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, List, Optional, Sequence
+from typing import Any, List, Optional
 
-from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingaben
+from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import KNM_PRO_M, M2, MM2, MM2_PRO_M, Groesse
-from opencivil.core.nachweis import (
-    NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Fallbefund, Teilnachweis,
-    grade_je_fall,
-)
+from opencivil.core.nachweis import NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
 from opencivil.fundament import schnitte
 from opencivil.fundament.bauteil import Betonfundament, Fundamentbefund, Kombinationsart, Lastfall
 from opencivil.fundament.geometrie import Querschnittsform, quer, richtungen
-from opencivil.fundament.herleitung import kraft, meter, moment
+from opencivil.nachweis.bauteilnachweis import Bauteilnachweis
+from opencivil.nachweis.groessen import kraft, meter, moment
 from opencivil.nachweis.querkraft_ohne_buegel import (
     PLASTISCH, REFERENZ_DEHNUNG, REFERENZ_PLASTISCH, Widerstandspunkt, beiwert_k_g,
 )
@@ -90,63 +89,15 @@ def je_lage(f: Betonfundament) -> List[Teil]:
     return teile
 
 
-class Betonnachweis(Teilnachweis):
-    """
-    Ein Nachweis an einem Bauteil, das seine Rechnung in einer Prozedur führt
-    (``bauteil.rechnung``): Teile, Erfüllungsgrade, Eingänge -- alle Vorgaben,
-    die Kennwerte und der Befund der Prozedur --, Titel und Abschnitt.
-    """
+class Betonnachweis(Bauteilnachweis):
+    """Ein Nachweis im Beton eines Bauteils, das seine Rechnung selbst führt."""
 
-    FELD: str = ""
+    UNBEREIT = FORM_FEHLT
     MIT_K_G = False
     """Ob vor den Teilen k_g steht, der Beiwert des Grösstkorns: für Querkraft und Durchstanzen."""
 
-    def __init__(self, bauteil: Any, teile: Sequence[Any]) -> None:
-        self.bauteil = bauteil
-        self.teile = list(teile)
-        basis = f"{bauteil.id}.nachweis.{self.FELD}"
-        self.d_ausnutzung = grade_je_fall(basis, self.teile, self.ART,
-                                          T("Erfüllungsgrad {thema}", thema=self.THEMA))
-        super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
-                         bezuege=bauteil.bezuege(),
-                         befunde=[Befundbezug("bauteil", bauteil.rechnung.id)],
-                         titel=verbunden((self.THEMA, bauteil.name), " – "),
-                         abschnitt=bauteil.abschnitt)
-
-    def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        b = e.befund("bauteil")
-        p.titel(self.THEMA)
-        if not b.bereit:
-            return self.je_teil(p, self.teile, lambda teil: Fallausgang(
-                ausgang=NICHT_FUEHRBAR, begruendung=FORM_FEHLT))
-        vorweg = self.vorweg(e, p, b)
-
-        def ein_teil(teil: Any) -> Optional[Fallausgang]:
-            p.titel(verbunden((self.THEMA, teil.name), " – "), ebene=3)
-            w = Zwischenwerte(f"{self.id}.{teil.kennung}")
-            erg = self.ein_teil(e, p, w, b, teil, vorweg)
-            if erg is not None:
-                erg.schluss(p, self.grad_des_teils(teil))
-            return erg
-
-        return self.je_teil(p, self.teile, ein_teil, befund=Fallbefund())
-
     def vorweg(self, e: Eingaben, p: Protokoll, b: Any) -> Any:
-        """Was vor den Teilen für alle gilt -- etwa k_g."""
         return beiwert_k_g(p, self.id, e["D_max"], e["f_ck"]) if self.MIT_K_G else None
-
-    def frage_des_teils(self, teil: Any) -> str:
-        """Eine Frage: die Zusammenfassung zeigt nur den Teil, der entscheidet. Gerechnet wird jeder."""
-        return ""
-
-    def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, teil: Any,
-                 vorweg: Any) -> Optional[Fallausgang]:
-        """
-        Ein Teil, mit seiner Herleitung. ``None``: in diesem Befund stellt sich
-        seine Frage nicht -- die obere Bewehrung, wo die Fuge nicht klafft --,
-        und die Zusammenfassung zeigt keine Zeile; die Herleitung sagt warum.
-        """
-        raise NotImplementedError
 
 
 class Fundamentnachweis(Betonnachweis):

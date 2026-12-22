@@ -1,5 +1,5 @@
 ---
-erzeugt: 56578bee53c7
+erzeugt: facca8db15fd
 art: modul
 tags: [modul]
 ---
@@ -11,7 +11,8 @@ tags: [modul]
 
 Die Teile eines Nachweises (je Kombination, je Richtung, je Lage), seine
 Grundlage [[opencivil.fundament.gemeinsam#Fundamentnachweis|Fundamentnachweis]] – auf [[opencivil.fundament.gemeinsam#Betonnachweis|Betonnachweis]], den auch
-die Stützmauer nimmt ([[opencivil.stuetzmauer.beton]]) – und die Stücke
+die Stützmauer nimmt ([[opencivil.stuetzmauer.beton]]), und der auf
+[[opencivil.nachweis.bauteilnachweis]] – und die Stücke
 der Herleitung, die mehrere Nachweise schreiben: Bewehrung, statische Höhe,
 Breite, Biegewiderstand, Dehnung der Bewehrung, die Stelle eines Schnitts und
 die Bodenplatte.
@@ -75,47 +76,19 @@ Die unteren Lagen je Richtung, dazu die obere, wo es eine gibt.
 ### Betonnachweis
 
 ```python
-class Betonnachweis(Teilnachweis)
+class Betonnachweis(Bauteilnachweis)
 ```
 
-Ein Nachweis an einem Bauteil, das seine Rechnung in einer Prozedur führt
-(`bauteil.rechnung`): Teile, Erfüllungsgrade, Eingänge – alle Vorgaben,
-die Kennwerte und der Befund der Prozedur –, Titel und Abschnitt.
+Ein Nachweis im Beton eines Bauteils, das seine Rechnung selbst führt.
 
-- `FELD: str = ''`
+- `UNBEREIT = FORM_FEHLT`
 - `MIT_K_G = False` – Ob vor den Teilen k_g steht, der Beiwert des Grösstkorns: für Querkraft und Durchstanzen.
-
-#### Betonnachweis.pruefe
-
-```python
-def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
-```
 
 #### Betonnachweis.vorweg
 
 ```python
 def vorweg(self, e: Eingaben, p: Protokoll, b: Any) -> Any
 ```
-
-Was vor den Teilen für alle gilt – etwa k_g.
-
-#### Betonnachweis.frage_des_teils
-
-```python
-def frage_des_teils(self, teil: Any) -> str
-```
-
-Eine Frage: die Zusammenfassung zeigt nur den Teil, der entscheidet. Gerechnet wird jeder.
-
-#### Betonnachweis.ein_teil
-
-```python
-def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, teil: Any, vorweg: Any) -> Optional[Fallausgang]
-```
-
-Ein Teil, mit seiner Herleitung. `None`: in diesem Befund stellt sich
-seine Frage nicht – die obere Bewehrung, wo die Fuge nicht klafft –,
-und die Zusammenfassung zeigt keine Zeile; die Herleitung sagt warum.
 
 ### Fundamentnachweis
 
@@ -262,8 +235,9 @@ d der Platte bis zur Mitte ihrer beiden unteren Lagen.
 - [[opencivil.core.wert]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.geometrie]]
-- [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.schnitte]]
+- [[opencivil.nachweis.bauteilnachweis]]
+- [[opencivil.nachweis.groessen]]
 - [[opencivil.nachweis.querkraft_ohne_buegel]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.werkstoffgesetz]]

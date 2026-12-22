@@ -1,5 +1,5 @@
 ---
-erzeugt: 11667f7636c0
+erzeugt: b5a7821d9611
 art: modul
 tags: [modul]
 ---
@@ -96,6 +96,7 @@ Der grösste Abstand der Stäbe je Lage (5.5.3.1) und die Bewehrung quer zur and
 - [[opencivil.fundament.geometrie]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.pressung]]
+- [[opencivil.nachweis.groessen]]
 - [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.verankerung]]
 - [[opencivil.querschnitt.platte]]

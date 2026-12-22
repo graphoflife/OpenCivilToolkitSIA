@@ -234,11 +234,19 @@ Die alte Liste mit allem Erledigten steht in git:
 
 Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
 
-- [ ] **Verbindungen.** Im Holzbau nach SIA 265 Stabdübel, Schrauben und
-      Nägel; im Stahlbau nach SIA 263 Schrauben, Schweissnähte,
-      Stirnplatten und Fussplatten. Heute prüft das Werkzeug Träger und
-      Stützen, nicht aber, wie sie verbunden sind – oft der massgebende
-      Punkt. Gross; mit einer Art anfangen.
+- [ ] **Verbindungen.** Freigegeben am 2026-12-22 ([[Entscheide]],
+      Grundlagen in [[Verbindungen]]), je Teil ein Commit: 1 Fahnenblech,
+      2 Schlitzblech mit Stabdübeln, 3 Stützenfuss mit N und V, danach
+      Schnittgrössen vom Stabende eines Balkensystems; 4 Knotenblech, kurze
+      Stirnplatte, Ausklinkung, Winkel (mit L-Profilen); 5 Holz mit Bolzen,
+      Laschen, Versatz, Querdruck; 6 Stützenfuss mit Moment, Betonierfuge,
+      Holz auf Beton; 7 Rahmenknoten, Stösse, biegesteife Stirnplatte;
+      8 Vollgewindeschrauben, Nägel, Balkenschuhe; 9 Ankerplatte, Konsole,
+      Köcher; 10 Rohrknoten und Seltenes.
+
+- [ ] **Normen, die nur der Benutzer beschaffen kann:** SIA 265:2021 (auch
+      für die heutigen Holzwerte), SN EN 1993-1-8 (biegesteife
+      Stirnplatte), SN EN 1992-4 und SIA 179 (Anker auf Zug im Beton).
 
 - [ ] **Untergeschoss im Grundwasser.** Die Auftriebssicherheit und die
       Bodenplatte unter Wasserdruck. Klein. SIA 260 und SIA 267.

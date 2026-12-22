@@ -1,5 +1,5 @@
 ---
-erzeugt: 9b75de22d246
+erzeugt: 9410acf1cd5f
 art: modul
 tags: [modul]
 ---
@@ -152,6 +152,7 @@ Die Fussplatte gegenüber dem Boden (Kap. 11.3): danach rechnet die Setzung.
 - [[opencivil.erddruck.herleitung]]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.pressung]]
+- [[opencivil.nachweis.groessen]]
 - [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.stuetzmauer.fugen]]
 - [[opencivil.stuetzmauer.geometrie]]

@@ -32,8 +32,8 @@ from opencivil.fundament.gemeinsam import (
     d_schreiben, fall_des_teils, sohlbreite,
 )
 from opencivil.fundament.geometrie import Querschnittsform, quer
-from opencivil.fundament.herleitung import kraft, meter, moment
 from opencivil.nachweis import oertliche_pressung, rissgroessen
+from opencivil.nachweis.groessen import kraft, meter, moment
 from opencivil.nachweis.mindestbewehrung import (
     protokoll_zulaessige_stahlspannung, zulaessige_stahlspannung,
 )

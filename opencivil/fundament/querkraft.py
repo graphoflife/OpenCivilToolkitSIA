@@ -23,7 +23,7 @@ from opencivil.fundament.gemeinsam import (
     REFERENZ_PLATTE, Fundamentnachweis, d_platte_schreiben, d_schreiben, dehnung_schreiben,
     fall_des_teils, hoehe_schreiben, ohne_druck, sohlbreite,
 )
-from opencivil.fundament.herleitung import kraft, meter
+from opencivil.nachweis.groessen import kraft, meter
 from opencivil.nachweis.querkraft_ohne_buegel import (
     protokoll_ohne_buegel, tau_cd_wert,
 )

@@ -1,5 +1,5 @@
 ---
-erzeugt: 97c836252882
+erzeugt: c70eb019f083
 art: modul
 tags: [modul]
 ---
@@ -162,8 +162,8 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Optional[Fallausgang]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.gemeinsam]]
-- [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.schnitte]]
+- [[opencivil.nachweis.groessen]]
 - [[opencivil.nachweis.querkraft_ohne_buegel]]
 - [[opencivil.querschnitt.platte]]
 

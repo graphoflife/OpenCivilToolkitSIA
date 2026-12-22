@@ -1,5 +1,5 @@
 ---
-erzeugt: b266ef30d548
+erzeugt: e9a904351826
 art: modul
 tags: [modul]
 ---
@@ -77,8 +77,8 @@ def ein_teil(self, e, p, w, b, teil, k_g) -> Optional[Fallausgang]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.sprache]]
 - [[opencivil.fundament.gemeinsam]]
-- [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.schnitte]]
+- [[opencivil.nachweis.groessen]]
 - [[opencivil.nachweis.querkraft_ohne_buegel]]
 - [[opencivil.querschnitt.platte]]
 

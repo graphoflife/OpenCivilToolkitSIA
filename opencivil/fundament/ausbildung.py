@@ -36,9 +36,10 @@ from opencivil.core.sprache import T, normstelle
 from opencivil.fundament.bauteil import Betonfundament, Fundamentbefund, Stabende
 from opencivil.fundament.gemeinsam import a_s_schreiben, d_mittel_schreiben, d_schreiben
 from opencivil.fundament.geometrie import Form, quer, richtungen
-from opencivil.fundament.herleitung import meter, steifigkeit_schreiben, stuetze
+from opencivil.fundament.herleitung import steifigkeit_schreiben, stuetze
 from opencivil.fundament.pressung import REFERENZ_STEIFIGKEIT, STARR, steifigkeit
 from opencivil.nachweis import konstruktive_regeln, verankerung
+from opencivil.nachweis.groessen import meter
 from opencivil.querschnitt.platte import Richtung
 
 REFERENZ_ANKER = "SIA 262:2025, 5.5.3.7"

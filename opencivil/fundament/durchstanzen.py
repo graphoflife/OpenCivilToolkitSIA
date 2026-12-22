@@ -35,7 +35,7 @@ from opencivil.fundament.gemeinsam import (
     REFERENZ_PLATTE, Fundamentnachweis, d_mittel_schreiben, d_platte_schreiben, fall_des_teils,
     ohne_druck,
 )
-from opencivil.fundament.herleitung import kraft, meter
+from opencivil.nachweis.groessen import kraft, meter
 from opencivil.nachweis.querkraft_ohne_buegel import tau_cd_wert
 from opencivil.querschnitt.platte import Richtung
 

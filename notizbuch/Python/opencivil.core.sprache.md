@@ -1,5 +1,5 @@
 ---
-erzeugt: a9474ed7196c
+erzeugt: 4ef9e3853089
 art: modul
 tags: [modul]
 ---
@@ -243,6 +243,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.mcp.werkzeuge]]
 - [[opencivil.mcp.zeiger]]
+- [[opencivil.nachweis.bauteilnachweis]]
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.duktilitaet]]
 - [[opencivil.nachweis.fehlende_bewehrung]]

@@ -11388,10 +11388,7 @@
         "je_richtung",
         "je_lage",
         "Betonnachweis",
-        "Betonnachweis.pruefe",
         "Betonnachweis.vorweg",
-        "Betonnachweis.frage_des_teils",
-        "Betonnachweis.ein_teil",
         "Fundamentnachweis",
         "Fundamentnachweis.frage_des_teils",
         "fall_des_teils",
@@ -11467,10 +11464,6 @@
       "art": "modul",
       "kurz": "was die Rechnung des Fundaments aufschreibt.",
       "stichworte": [
-        "einheiten",
-        "kraft",
-        "moment",
-        "meter",
         "pressung",
         "stuetze",
         "_anzug_teile",
@@ -12718,6 +12711,22 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.nachweis.bauteilnachweis",
+      "pfad": "Python/opencivil.nachweis.bauteilnachweis.md",
+      "art": "modul",
+      "kurz": "ein Nachweis an einem Bauteil, das seine Rechnung selbst führt.",
+      "stichworte": [
+        "Einzelnachweis",
+        "Einzelnachweis.pruefe",
+        "Einzelnachweis.ergebnis",
+        "Bauteilnachweis",
+        "Bauteilnachweis.pruefe",
+        "Bauteilnachweis.vorweg",
+        "Bauteilnachweis.frage_des_teils",
+        "Bauteilnachweis.ein_teil"
+      ]
+    },
+    {
       "name": "opencivil.nachweis.biegung_normalkraft",
       "pfad": "Python/opencivil.nachweis.biegung_normalkraft.md",
       "art": "modul",
@@ -12810,6 +12819,18 @@
         "suche_der_ebene",
         "verfahren_der_ebene",
         "protokoll_ebene"
+      ]
+    },
+    {
+      "name": "opencivil.nachweis.groessen",
+      "pfad": "Python/opencivil.nachweis.groessen.md",
+      "art": "modul",
+      "kurz": "Kraft, Moment und Länge als Zwischenwert einer Herleitung.",
+      "stichworte": [
+        "einheiten",
+        "kraft",
+        "moment",
+        "meter"
       ]
     },
     {
@@ -17884,9 +17905,6 @@
       "art": "modul",
       "kurz": "die Nachweise einer Stützmauer an der Sohle: Kippen und Kern.",
       "stichworte": [
-        "Einzelnachweis",
-        "Einzelnachweis.pruefe",
-        "Einzelnachweis.ergebnis",
         "Sohlnachweis",
         "Sohlnachweis.ergebnis",
         "Kippen",
@@ -19013,6 +19031,11 @@
     {
       "name": "Umbau",
       "pfad": "Notizen/Umbau.md",
+      "art": "notiz"
+    },
+    {
+      "name": "Verbindungen",
+      "pfad": "Notizen/Verbindungen.md",
       "art": "notiz"
     }
   ],

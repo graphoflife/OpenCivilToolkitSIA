@@ -1,5 +1,5 @@
 ---
-erzeugt: c789dfeb8fc7
+erzeugt: 7e60b4b6e2d1
 art: modul
 tags: [modul]
 ---
@@ -464,6 +464,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.werk]]
+- [[opencivil.nachweis.bauteilnachweis]]
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.duktilitaet]]
 - [[opencivil.nachweis.fehlende_bewehrung]]

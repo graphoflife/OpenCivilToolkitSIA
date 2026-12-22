@@ -26,10 +26,9 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.wert import Wert
 from opencivil.erddruck import herleitung as erddruckherleitung
-from opencivil.fundament.herleitung import (
-    kraft, meter, moment, pressung_schreiben, steifigkeit_schreiben,
-)
+from opencivil.fundament.herleitung import pressung_schreiben, steifigkeit_schreiben
 from opencivil.fundament.pressung import REFERENZ_STEIFIGKEIT, STARR
+from opencivil.nachweis.groessen import kraft, meter, moment
 from opencivil.stuetzmauer.fugen import STELLEN
 from opencivil.stuetzmauer.geometrie import Koerper, Winkelform
 from opencivil.stuetzmauer.kraefte import (

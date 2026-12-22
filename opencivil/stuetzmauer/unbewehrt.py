@@ -20,10 +20,10 @@ from opencivil.core.nachweis import VERFEHLT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.wert import Wert
-from opencivil.fundament.herleitung import kraft, meter, moment
 from opencivil.geotechnik.ausmitte import betrag_wert
+from opencivil.nachweis.bauteilnachweis import Einzelnachweis
+from opencivil.nachweis.groessen import kraft, meter, moment
 from opencivil.stuetzmauer import fugen
-from opencivil.stuetzmauer.baugrund import Einzelnachweis
 from opencivil.stuetzmauer.bauteil import Stuetzmauer
 from opencivil.stuetzmauer.fugen import REFERENZ_FUGE, Stelle
 from opencivil.stuetzmauer.herleitung import postentabelle
@@ -162,7 +162,7 @@ class Abscheren(Fugennachweis):
     REFERENZ = REFERENZ_FUGE
 
     def stelle(self, e, b) -> Stelle:
-        return fugen.abscheren(b.fugen, self.mauer.fuge, tau_cd=e.g("tau_cd").si,
+        return fugen.abscheren(b.fugen, self.bauteil.fuge, tau_cd=e.g("tau_cd").si,
                                f_cd=e.g("f_cd").si)
 
     def in_der_fuge(self, e, p, w, stelle) -> Fallausgang:
@@ -182,15 +182,15 @@ class Abscheren(Fugennachweis):
         sigma = _spannung(w, "sigma_d", r"\sigma_d", N.groesse.si / breite.groesse.si)
         p.formel(sigma, r"\frac{@N}{@d_c}", {"N": N, "d_c": breite},
                  titel=T("Druck in der Fuge, hier positiv"), name="Druck in der Fuge")
-        k_tau, k_sigma = self.mauer.fuge.beiwerte
+        k_tau, k_sigma = self.bauteil.fuge.beiwerte
         k_ct = w.zahl("k_ct", r"k_{c\tau}", k_tau, stellen=3)
         k_cs = w.zahl("k_cs", r"k_{c\sigma}", k_sigma, stellen=1)
         p.wert(k_ct, titel=T("Beiwert der Haftung, Betonierfuge {flaeche}",
-                             flaeche=self.mauer.fuge.beschriftung), referenz=REFERENZ_FUGE)
+                             flaeche=self.bauteil.fuge.beschriftung), referenz=REFERENZ_FUGE)
         p.wert(k_cs, titel=T("Beiwert der Reibung, Betonierfuge {flaeche}",
-                             flaeche=self.mauer.fuge.beschriftung), referenz=REFERENZ_FUGE)
+                             flaeche=self.bauteil.fuge.beschriftung), referenz=REFERENZ_FUGE)
         tau = _spannung(w, "tau_red", r"\tau_{cd,red}", fugen.schubfestigkeit(
-            self.mauer.fuge, sigma.groesse.si, tau_cd=e.g("tau_cd").si, f_cd=e.g("f_cd").si))
+            self.bauteil.fuge, sigma.groesse.si, tau_cd=e.g("tau_cd").si, f_cd=e.g("f_cd").si))
         p.formel(tau, r"\min\left(@k_ct \cdot @tau_cd + @k_cs \cdot @sigma;\; "
                       rf"{fugen.SCHUBGRENZE:.2f} \cdot {fugen.K_C} \cdot @f_cd\right)",
                  {"k_ct": k_ct, "tau_cd": e["tau_cd"], "k_cs": k_cs, "sigma": sigma,

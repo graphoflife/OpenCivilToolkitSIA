@@ -1,5 +1,5 @@
 ---
-erzeugt: c9064b2c3fa6
+erzeugt: ba8568071e53
 art: modul
 tags: [modul]
 ---
@@ -20,32 +20,6 @@ Jede Formel rechnet mit den Zahlen, die sie zeigt, dasselbe wie der Code
 (`tests/test_fundament.py`, wie im Schnappschuss).
 
 ## Inhalt
-
-### einheiten
-
-```python
-def einheiten(streifen: bool) -> Tuple
-```
-
-Kraft und Moment: beim Streifen je Meter.
-
-### kraft
-
-```python
-def kraft(w: Zwischenwerte, name: str, symbol: str, si: float, streifen: bool, stellen: int=1) -> Wert
-```
-
-### moment
-
-```python
-def moment(w: Zwischenwerte, name: str, symbol: str, si: float, streifen: bool, stellen: int=1) -> Wert
-```
-
-### meter
-
-```python
-def meter(w: Zwischenwerte, name: str, symbol: str, si: float, stellen: int=3) -> Wert
-```
 
 ### pressung
 
@@ -151,20 +125,14 @@ Das Moment der Stütze an der Sohle: `M + V·h`.
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.geometrie]]
 - [[opencivil.fundament.pressung]]
+- [[opencivil.nachweis.groessen]]
 
 ## Gebraucht von
 
 - [[opencivil.fundament.ausbildung]]
-- [[opencivil.fundament.baugrund]]
 - [[opencivil.fundament.bauteil]]
 - [[opencivil.fundament.biegung]]
-- [[opencivil.fundament.durchstanzen]]
-- [[opencivil.fundament.gemeinsam]]
-- [[opencivil.fundament.konstruktiv]]
-- [[opencivil.fundament.querkraft]]
-- [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.herleitung]]
-- [[opencivil.stuetzmauer.unbewehrt]]
 
 ## Formeln aus diesem Modul
 

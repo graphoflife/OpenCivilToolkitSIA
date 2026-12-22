@@ -1,5 +1,5 @@
 ---
-erzeugt: 9d787e45fdd9
+erzeugt: 5dd7ca45b7d8
 art: modul
 tags: [modul]
 ---
@@ -108,6 +108,7 @@ def ein_teil(self, e, p, w, b, teil, vorweg) -> Optional[Fallausgang]
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.schnitte]]
 - [[opencivil.nachweis.duktilitaet]]
+- [[opencivil.nachweis.groessen]]
 
 ## Gebraucht von
 

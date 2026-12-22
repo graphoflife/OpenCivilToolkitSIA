@@ -1,5 +1,5 @@
 ---
-erzeugt: acc514e3376a
+erzeugt: 417517248a80
 art: modul
 tags: [modul]
 ---
@@ -25,29 +25,6 @@ Befunds ([[opencivil.projekt.aufbau.stuetzmauer]]).
 Der Befund in m und kN, die Werte der Herleitung in SI.
 
 ## Inhalt
-
-### Einzelnachweis
-
-```python
-class Einzelnachweis(Nachweis)
-```
-
-Ein Nachweis mit einem Grad, der den Befund der Mauer liest – auch [[opencivil.stuetzmauer.unbewehrt|.unbewehrt]].
-
-- `FELD: str`
-- `REFERENZ = ''`
-
-#### Einzelnachweis.pruefe
-
-```python
-def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
-```
-
-#### Einzelnachweis.ergebnis
-
-```python
-def ergebnis(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Befund) -> Fallausgang
-```
 
 ### Sohlnachweis
 
@@ -117,6 +94,7 @@ def nachweise(mauer: Stuetzmauer) -> List[Sohlnachweis]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.ausmitte]]
+- [[opencivil.nachweis.bauteilnachweis]]
 - [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.kraefte]]
@@ -124,4 +102,3 @@ def nachweise(mauer: Stuetzmauer) -> List[Sohlnachweis]
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.stuetzmauer]]
-- [[opencivil.stuetzmauer.unbewehrt]]

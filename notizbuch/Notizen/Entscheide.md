@@ -6,6 +6,30 @@ Was der Benutzer zu den grossen Plänen festgelegt hat, aus der alten Liste
 
 ---
 
+## Verbindungen (2026-12-22)
+
+Vom Benutzer am 2026-12-22 als Plan freigegeben. Sein Wunsch: viele
+verschiedene Verbindungen Stahl–Stahl, Stahl–Holz, Holz–Holz und alles auch
+zu Beton, mit den Details, wie sie in der Praxis gängig sind. Die zehn Teile
+stehen in [[TODO]], die Grundlagen in [[Verbindungen]].
+
+- **Eine App, zwei Schritte:** zuerst, was verbunden wird, dann wie, mit
+  Bildern nur dieser Paarung.
+- **Ohne Quelle kein «erfüllt»:** fehlt eine Norm, steht der Nachweis als
+  «nicht geprüft» da, mit Grund, und das Gesamturteil sagt es. Jede
+  Verbindung sagt, was sie nicht prüft.
+- **Werte von Produkten** kommen aus dem Datenblatt, mit Name und Quelle.
+- **Schrauben** 4.6, 8.8 und 10.9, M12 bis M30; sie teilen sich die Kraft
+  elastisch.
+- **Fahnenblech:** das Gelenk an der Naht, in den Schrauben oder beides;
+  Vorgabe ist beides.
+- **Stützenfuss:** Mörtel mit 0.6·f_cd, Reibung 0.20 als Vorgabe.
+- **Schnittgrössen** zuerst von Hand, nach Teil 3 vom Stabende eines
+  Balkensystems.
+- **Winkelprofile (L)** kommen mit Teil 4 in die Profiltabelle.
+
+---
+
 ## Lastkombinationen, die sich selbst bilden (2026-12-22)
 
 Vom Benutzer am 2026-12-22 als Plan freigegeben, in drei Teilen mit je

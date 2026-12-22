@@ -1,5 +1,5 @@
 ---
-erzeugt: bc2c06e187cd
+erzeugt: da8543998e0b
 art: modul
 tags: [modul]
 ---
@@ -137,8 +137,8 @@ def vorweg(self, e, p, b) -> Any
 - [[opencivil.core.wert]]
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.fundament.geometrie]]
-- [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.schnitte]]
+- [[opencivil.nachweis.groessen]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.oertliche_pressung]]
 - [[opencivil.nachweis.rissanforderung]]

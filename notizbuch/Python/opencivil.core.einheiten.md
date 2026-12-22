@@ -1,5 +1,5 @@
 ---
-erzeugt: 867492188df0
+erzeugt: 4a89d605b230
 art: modul
 tags: [modul]
 ---
@@ -544,6 +544,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.nachweis.duktilitaet]]
 - [[opencivil.nachweis.fehlende_bewehrung]]
 - [[opencivil.nachweis.gebrauchsebene]]
+- [[opencivil.nachweis.groessen]]
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.nachweis.knicken]]
 - [[opencivil.nachweis.konstruktive_regeln]]

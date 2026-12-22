@@ -1,5 +1,5 @@
 ---
-erzeugt: 733e9edf4092
+erzeugt: 6a69f5c40be5
 art: modul
 tags: [modul]
 ---
@@ -15,10 +15,12 @@ Kapitel waehlt, womit es rechnet.
 
 ## Module
 
+- [[opencivil.nachweis.bauteilnachweis]] – ein Nachweis an einem Bauteil, das seine Rechnung selbst führt.
 - [[opencivil.nachweis.biegung_normalkraft]] – Nachweis für Biegung mit Normalkraft.
 - [[opencivil.nachweis.duktilitaet]] – Duktilitaetsnachweis ueber die Druckzonenhoehe.
 - [[opencivil.nachweis.fehlende_bewehrung]] – Nachweise, die mangels Bewehrung entfallen.
 - [[opencivil.nachweis.gebrauchsebene]] – die Dehnungsebene des gezeichneten Querschnitts unter Gebrauchslast.
+- [[opencivil.nachweis.groessen]] – Kraft, Moment und Länge als Zwischenwert einer Herleitung.
 - [[opencivil.nachweis.handrechnung]] – Eckpunkte der Resistenzlinie von Hand.
 - [[opencivil.nachweis.kennzahlen]] – was eine Platte aufnimmt, ohne Einwirkung.
 - [[opencivil.nachweis.knicken]] – Nachweis am verformten System.

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1b7ef075a745
+erzeugt: 5935a1241640
 art: modul
 tags: [modul]
 ---
@@ -343,6 +343,7 @@ def beschreibung(self) -> str
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.duktilitaet]]
 - [[opencivil.nachweis.fehlende_bewehrung]]
+- [[opencivil.nachweis.groessen]]
 - [[opencivil.nachweis.handrechnung]]
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.nachweis.knicken]]

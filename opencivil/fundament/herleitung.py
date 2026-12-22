@@ -17,12 +17,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Dict, Optional, Tuple
 
-from opencivil.core.einheiten import KN, KN_PRO_M, KN_PRO_M2, KNM, KNM_PRO_M, M, M2, M3, Groesse
+from opencivil.core.einheiten import KN_PRO_M2, M2, M3, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.fundament.geometrie import Form, Geometrie
 from opencivil.fundament.pressung import REFERENZ_EBEN, REFERENZ_STEIFIGKEIT, Pressung
+from opencivil.nachweis.groessen import kraft, meter, moment
 
 if TYPE_CHECKING:
     from opencivil.core.berechnung import Eingaben
@@ -30,25 +31,6 @@ if TYPE_CHECKING:
 
 #: Die Pressung, wo die Fuge einachsig klafft: das Dreieck des Buchs.
 REFERENZ_DREIECK = "Kap. 11.4"
-
-
-def einheiten(streifen: bool) -> Tuple:
-    """Kraft und Moment: beim Streifen je Meter."""
-    return (KN_PRO_M, KNM_PRO_M) if streifen else (KN, KNM)
-
-
-def kraft(w: Zwischenwerte, name: str, symbol: str, si: float, streifen: bool,
-          stellen: int = 1) -> Wert:
-    return w.wert(name, symbol, Groesse.aus_si(si, einheiten(streifen)[0]), stellen)
-
-
-def moment(w: Zwischenwerte, name: str, symbol: str, si: float, streifen: bool,
-           stellen: int = 1) -> Wert:
-    return w.wert(name, symbol, Groesse.aus_si(si, einheiten(streifen)[1]), stellen)
-
-
-def meter(w: Zwischenwerte, name: str, symbol: str, si: float, stellen: int = 3) -> Wert:
-    return w.wert(name, symbol, Groesse.aus_si(si, M), stellen)
 
 
 def pressung(w: Zwischenwerte, name: str, symbol: str, si: float) -> Wert:

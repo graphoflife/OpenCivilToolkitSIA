@@ -37,12 +37,12 @@ from opencivil.fundament.biegung import druckzone_schreiben
 from opencivil.fundament.gemeinsam import (
     UEBERBEWEHRT, Betonnachweis, bewehrung_je_meter, biegewiderstand_schreiben, dehnung_schreiben,
 )
-from opencivil.fundament.herleitung import kraft, meter, moment
 from opencivil.fundament.konstruktiv import (
     gegen_risskraft, risskraft_schreiben, rissmoment_schreiben,
 )
 from opencivil.fundament.querkraft import REFERENZ_SCHNITT_V
 from opencivil.nachweis import duktilitaet
+from opencivil.nachweis.groessen import kraft, meter, moment
 from opencivil.nachweis.querkraft_ohne_buegel import protokoll_ohne_buegel, tau_cd_wert
 from opencivil.stuetzmauer import schnitte
 from opencivil.stuetzmauer.bauteil import Stuetzmauer

@@ -1,5 +1,5 @@
 ---
-erzeugt: ae31b21c0cc2
+erzeugt: 489d871fde7d
 art: modul
 tags: [modul]
 ---
@@ -246,10 +246,10 @@ def nachweise(mauer: Stuetzmauer) -> List[Mauernachweis]
 - [[opencivil.core.wert]]
 - [[opencivil.fundament.biegung]]
 - [[opencivil.fundament.gemeinsam]]
-- [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.querkraft]]
 - [[opencivil.nachweis.duktilitaet]]
+- [[opencivil.nachweis.groessen]]
 - [[opencivil.nachweis.querkraft_ohne_buegel]]
 - [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.stuetzmauer.kraefte]]

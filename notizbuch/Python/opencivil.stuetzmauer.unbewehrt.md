@@ -1,5 +1,5 @@
 ---
-erzeugt: a8a55a8e5a34
+erzeugt: b9f458ae6824
 art: modul
 tags: [modul]
 ---
@@ -160,9 +160,9 @@ def nachweise(mauer: Stuetzmauer) -> List[Fugennachweis]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
-- [[opencivil.fundament.herleitung]]
 - [[opencivil.geotechnik.ausmitte]]
-- [[opencivil.stuetzmauer.baugrund]]
+- [[opencivil.nachweis.bauteilnachweis]]
+- [[opencivil.nachweis.groessen]]
 - [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.stuetzmauer.fugen]]
 - [[opencivil.stuetzmauer.herleitung]]

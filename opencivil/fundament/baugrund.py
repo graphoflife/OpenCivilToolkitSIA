@@ -22,9 +22,9 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.fundament.bauteil import Fundamentbefund, Lastfaktor
 from opencivil.fundament.gemeinsam import Fundamentnachweis, fall_des_teils
-from opencivil.fundament.herleitung import kraft, moment
 from opencivil.geotechnik import ausmitte
 from opencivil.geotechnik.ausmitte import REFERENZ_TYP_1
+from opencivil.nachweis.groessen import kraft, moment
 
 
 class Kippen(Fundamentnachweis):
