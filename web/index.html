@@ -176,7 +176,7 @@
       "./js/zeichnen.js": "./js/zeichnen.js?v=d91a92918ea8",
       "./js/zustand.js": "./js/zustand.js?v=576f897ee775",
       "./kern/notizbuch.json": "./kern/notizbuch.json?v=c82b3fd73c70",
-      "./kern/quellen.json": "./kern/quellen.json?v=4c84b81c0b7a",
+      "./kern/quellen.json": "./kern/quellen.json?v=296bcc50351a",
       "./sprachen/en.json": "./sprachen/en.json?v=dd77dc01ad96",
       "./sprachen/fr.json": "./sprachen/fr.json?v=66df437b45c4",
       "./sprachen/it.json": "./sprachen/it.json?v=3432b0c08b78"
@@ -264,51 +264,51 @@
      in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
      was neu ist. -->
 <!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-<template id="fassung" data-fassung="1.4.2" data-datenfassung="14">
+<template id="fassung" data-fassung="1.5" data-datenfassung="14">
   <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a>
   <ul lang="de">
-    <li>Links steht bei jedem Eintrag ein Punkt: grün und rund, wenn alle Nachweise erfüllt sind, rot und auf der Spitze, wenn einer nicht erfüllt oder eine Eingabe falsch ist, grau und hohl, wenn noch etwas fehlt. Ein roter Punkt auf dem Knopf einer App sagt, dass dort etwas rot ist.</li>
-    <li>Neue Übersicht des Projekts: je Eintrag eine Zeile mit dem massgebenden Nachweis und seinem Erfüllungsgrad, oder mit dem, was fehlt. Ein Klick öffnet den Eintrag. Sie steht beim Start da, unter «Gesamt» zuoberst, und ein Klick auf den Satz in der Kopfzeile führt hin.</li>
-    <li>Die Kopfzeile sagt jetzt, wie viele Nachweise nicht erfüllt und wie viele Einträge unvollständig oder falsch sind, etwa «1 von 12 Nachweisen nicht erfüllt · 2 Einträge sind unvollständig». Liess sich ein Tragwerk nicht rechnen, konnte dort bisher trotzdem «alle Nachweise erfüllt» stehen.</li>
-    <li>Die Apps stehen links in vier Bereichen: Allgemein, Querschnitte und Bauteile, Tragwerke, Baugrund und Fundamente. Ein Klick auf den Namen klappt einen Bereich zu.</li>
-    <li>Die Tabelle der Nachweise rückt auf kleineren Bildschirmen zusammen; der Erfüllungsgrad lag dort oft ausserhalb des Bildes.</li>
-    <li>Eine unmögliche Zahl hält nur noch ihren Eintrag an, nicht mehr das ganze Projekt. Ein Fundament mit Stäben ⌀ 16 im Abstand von 15 mm steht rot, mit seinem Grund, und alles andere rechnet weiter.</li>
-    <li>Mehr Eingaben haben Grenzen, bei Fundamenten etwa: Der Durchmesser ist kleiner als die Teilung, und die Überdeckung ist grösser als null. Eine ältere Datei mit anderen Werten öffnet wie bisher; der Eintrag steht dann rot.</li>
-    <li>Querschnittsanalyse: Nach einer geänderten Last ist das Ergebnis schneller da, bei einem Querschnitt mit vielen Diagrammen etwa fünfmal so schnell.</li>
-    <li>Stahlprofile: Ist die Knicklänge null, bricht die Herleitung der Stabilität nicht mehr ab.</li>
+    <li>Neue App «Schnee und Wind»: Aus Ort, Grundriss und Dach rechnet sie die Schneelast und die Windlast nach SIA 261 auf jede Fläche des Gebäudes, mit Bild für jede Windrichtung.</li>
+    <li>Balkensysteme in 2D und 3D und Decken nehmen ihre Last auf Wunsch direkt aus «Schnee und Wind»: 1.26 kN/m² Schnee mal 5 m Einflussbreite gibt 6.3 kN/m. Ändert sich das Gebäude, ändern sich die Schnittgrössen mit.</li>
+    <li>Neue App «Stützmauern»: Winkelstützmauer oder Schwergewichtsmauer in einem einzigen Eintrag, mit mehreren Schichten, Grundwasser, Auflast und geneigtem Gelände. Geprüft werden Kippen, die Resultierende im Kern, Grundbruch, Gleiten und Setzung.</li>
+    <li>Bei der Winkelstützmauer prüft die App auch die Bewehrung von Wand und Fussplatte, bei der Schwergewichtsmauer aus unbewehrtem Beton zehn Fugen in der Mauer.</li>
+    <li>Korrektur bei Rissen: Bei Plattenbalken, Hohlkasten und Gebäudekernen zählt jetzt die dünnste gezogene Wand. Bisher waren Rissmoment und Mindestbewehrung dort zu klein. Ein älteres Projekt kann darum einen Nachweis neu nicht erfüllen; bitte nachsehen.</li>
+    <li>Korrektur bei der Querkraft: Eine neue Querschnittsanalyse zählt den Zug, den die Querkraft in der Längsbewehrung erzeugt, von selbst mit. Gespeicherte behalten ihre Wahl. Die Platte mit Bügeln nennt diese Kraft, weist sie aber noch nicht nach.</li>
+    <li>Die Druckdiagonalen lassen sich nur noch zwischen 25° und 45° neigen, und der Beiwert k_c ist höchstens 1. Ein älterer Eintrag mit anderen Werten öffnet wie bisher und steht dann rot.</li>
+    <li>Holz C16 unter Zug gilt jetzt als nicht erfüllt, weil SIA 265 dafür kein C16 zulässt. Bisher stand dort nur ein Hinweis.</li>
+    <li>Was falsch ist, steht jetzt auch direkt bei der Eingabe rot, etwa ein zu kleiner Abstand der Stäbe. Grau bleibt, was nur fehlt.</li>
   </ul>
   <ul lang="en">
-    <li>On the left, each entry has a dot: green and round if all verifications are satisfied, red and standing on its corner if one is not satisfied or an input is wrong, grey and hollow if something is still missing. A red dot on the button of an app says that something in it is red.</li>
-    <li>New overview of the project: one row per entry with the governing verification and its degree of compliance, or with what is missing. A click opens the entry. The overview is there at the start and at the very top under “All”, and a click on the sentence in the header leads to it.</li>
-    <li>The header now says how many verifications are not satisfied and how many entries are incomplete or wrong, for example “1 of 12 verifications not satisfied · 2 entries are incomplete”. Before, if a structure could not be calculated, it could still say that all verifications were satisfied.</li>
-    <li>On the left, the apps are arranged in four groups: General, Cross-sections and structural members, Structures, Ground and foundations. A click on the name collapses a group.</li>
-    <li>The table of verifications closes up on smaller screens, where the degree of compliance was often outside the visible area.</li>
-    <li>An impossible number now stops only its own entry, no longer the whole project. A foundation with bars ⌀ 16 at a spacing of 15 mm is shown in red, with the reason, and everything else is still calculated.</li>
-    <li>More inputs have limits, for foundations for example: the diameter is less than the spacing, and the concrete cover is greater than zero. An older file with other values opens as before; the entry is then shown in red.</li>
-    <li>Cross-section analysis: after a change of load, the result is there sooner, about five times as fast for a cross-section with many diagrams.</li>
-    <li>Steel sections: if the buckling length is zero, the derivation of the stability no longer breaks off.</li>
+    <li>New app “Snow and wind”: from the location, the plan and the roof, it calculates the snow load and the wind load to SIA 261 on every surface of the building, with a drawing for each wind direction.</li>
+    <li>Beam systems in 2D and 3D and floor slabs can take their load directly from “Snow and wind”: 1.26 kN/m² of snow times a tributary width of 5 m gives 6.3 kN/m. If the building changes, the internal forces change with it.</li>
+    <li>New app “Retaining walls”: an L-shaped retaining wall or a gravity wall in a single entry, with several layers, groundwater, surcharge and sloping terrain. It checks overturning, the resultant within the kern, bearing capacity failure, sliding and settlement.</li>
+    <li>For the L-shaped retaining wall, the app also checks the reinforcement of the stem and the base slab; for the gravity wall in unreinforced concrete, it checks ten joints in the wall.</li>
+    <li>Correction for cracking: for T-beams, box sections and building cores, the thinnest wall in tension now counts. Until now, the cracking moment and the minimum reinforcement were too small there. An older project may therefore no longer satisfy a verification; please check.</li>
+    <li>Correction for shear: a new cross-section analysis now automatically includes the tension that the shear force causes in the longitudinal reinforcement. Saved ones keep their setting. The slab with stirrups states this force but does not verify it yet.</li>
+    <li>The compression diagonals can now only be inclined between 25° and 45°, and the factor k_c is at most 1. An older entry with other values opens as before and is then shown in red.</li>
+    <li>Timber C16 in tension now counts as not satisfied, because SIA 265 does not allow C16 for this. Until now there was only a note.</li>
+    <li>What is wrong is now also shown in red right next to the input, for example a bar spacing that is too small. What is only missing stays grey.</li>
   </ul>
   <ul lang="fr">
-    <li>À gauche, chaque entrée porte un point : vert et rond si toutes les vérifications sont satisfaites, rouge et posé sur la pointe si l’une ne l’est pas ou si une donnée est erronée, gris et creux s’il manque encore quelque chose. Un point rouge sur le bouton d’une application indique que quelque chose y est en rouge.</li>
-    <li>Nouvel aperçu du projet : une ligne par entrée avec la vérification déterminante et son degré de conformité, ou avec ce qui manque. Un clic ouvre l’entrée. L’aperçu s’affiche au démarrage et tout en haut sous « Tout », et un clic sur la phrase dans l’en-tête y mène.</li>
-    <li>L’en-tête indique désormais combien de vérifications ne sont pas satisfaites et combien d’entrées sont incomplètes ou erronées. Auparavant, si une structure porteuse ne pouvait pas être calculée, il pouvait malgré tout afficher que toutes les vérifications étaient satisfaites.</li>
-    <li>À gauche, les applications sont réparties en quatre groupes : Général, Sections et éléments de construction, Structures porteuses, Terrain de fondation et fondations. Un clic sur le nom replie un groupe.</li>
-    <li>Le tableau des vérifications se resserre sur les petits écrans ; le degré de conformité s’y trouvait souvent hors de l’image.</li>
-    <li>Un nombre impossible n’arrête plus que son entrée, et non tout le projet. Une fondation avec des barres ⌀ 16 espacées de 15 mm s’affiche en rouge, avec la raison, et tout le reste continue d’être calculé.</li>
-    <li>Davantage de données ont des limites, par exemple pour les fondations : le diamètre est inférieur à l’espacement, et l’enrobage est supérieur à zéro. Un fichier plus ancien avec d’autres valeurs s’ouvre comme avant ; l’entrée s’affiche alors en rouge.</li>
-    <li>Analyse de section : après la modification d’une charge, le résultat arrive plus tôt, environ cinq fois plus vite pour une section avec beaucoup de diagrammes.</li>
-    <li>Profilés en acier : si la longueur de flambage est nulle, le développement de la stabilité ne s’interrompt plus.</li>
+    <li>Nouvelle application « Neige et vent » : à partir du lieu, du plan et du toit, elle calcule la charge de neige et la charge de vent selon SIA 261 sur chaque surface du bâtiment, avec un dessin pour chaque direction du vent.</li>
+    <li>Les systèmes de poutres 2D et 3D et les planchers peuvent reprendre leur charge directement de « Neige et vent » : 1.26 kN/m² de neige fois 5 m de largeur d’influence donnent 6.3 kN/m. Si le bâtiment change, les efforts intérieurs changent aussi.</li>
+    <li>Nouvelle application « Murs de soutènement » : mur en L ou mur-poids en une seule entrée, avec plusieurs couches, l’eau souterraine, une surcharge et un terrain en pente. Elle vérifie le basculement, la résultante dans le noyau central, la rupture du sol de fondation, le glissement et le tassement.</li>
+    <li>Pour le mur en L, l’application vérifie aussi l’armature du voile et de la semelle ; pour le mur-poids en béton non armé, elle vérifie dix joints dans le mur.</li>
+    <li>Correction pour la fissuration : pour les poutres en T, les caissons et les noyaux de bâtiment, c’est désormais la paroi tendue la plus mince qui compte. Jusqu’ici, le moment de fissuration et l’armature minimale y étaient trop petits. Un projet plus ancien peut donc ne plus satisfaire une vérification ; à contrôler.</li>
+    <li>Correction pour l’effort tranchant : une nouvelle analyse de section tient compte d’elle-même de la traction que l’effort tranchant crée dans l’armature longitudinale. Les analyses enregistrées gardent leur réglage. La dalle avec étriers indique cette force, mais ne la vérifie pas encore.</li>
+    <li>Les bielles de compression ne peuvent plus être inclinées qu’entre 25° et 45°, et le coefficient k_c vaut au plus 1. Une entrée plus ancienne avec d’autres valeurs s’ouvre comme avant et apparaît alors en rouge.</li>
+    <li>Le bois C16 en traction est désormais considéré comme non satisfait, car SIA 265 n’y admet pas le C16. Jusqu’ici, il n’y avait qu’une remarque.</li>
+    <li>Ce qui est faux apparaît désormais en rouge aussi à côté de la saisie, par exemple un espacement des barres trop petit. Ce qui manque seulement reste gris.</li>
   </ul>
   <ul lang="it">
-    <li>A sinistra ogni voce ha un punto: verde e rotondo se tutte le verifiche sono soddisfatte, rosso e appoggiato sulla punta se una non lo è o se un dato è errato, grigio e vuoto se manca ancora qualcosa. Un punto rosso sul pulsante di un’app dice che lì qualcosa è in rosso.</li>
-    <li>Nuova panoramica del progetto: una riga per voce con la verifica determinante e il suo grado di conformità, oppure con ciò che manca. Un clic apre la voce. La panoramica compare all’avvio e in cima sotto «Tutto», e un clic sulla frase nell’intestazione vi conduce.</li>
-    <li>L’intestazione dice ora quante verifiche non sono soddisfatte e quante voci sono incomplete o errate. Prima, se una struttura portante non si poteva calcolare, poteva comunque dire che tutte le verifiche erano soddisfatte.</li>
-    <li>A sinistra le app sono divise in quattro gruppi: Generale, Sezioni ed elementi costruttivi, Strutture portanti, Terreno di fondazione e fondazioni. Un clic sul nome chiude un gruppo.</li>
-    <li>La tabella delle verifiche si restringe sugli schermi più piccoli; lì il grado di conformità era spesso fuori dall’immagine.</li>
-    <li>Un numero impossibile ferma ora solo la sua voce, non più tutto il progetto. Una fondazione con barre ⌀ 16 a un interasse di 15 mm compare in rosso, con il motivo, e tutto il resto continua a essere calcolato.</li>
-    <li>Più dati hanno dei limiti, per esempio nelle fondazioni: il diametro è minore dell’interasse, e il copriferro è maggiore di zero. Un file più vecchio con altri valori si apre come prima; la voce compare allora in rosso.</li>
-    <li>Analisi della sezione: dopo la modifica di un carico il risultato arriva prima, circa cinque volte più in fretta per una sezione con molti diagrammi.</li>
-    <li>Profili in acciaio: se la lunghezza di libera inflessione è nulla, lo sviluppo della stabilità non si interrompe più.</li>
+    <li>Nuova app «Neve e vento»: da luogo, pianta e tetto calcola il carico da neve e il carico del vento secondo SIA 261 su ogni superficie dell’edificio, con un disegno per ogni direzione del vento.</li>
+    <li>I sistemi di travi 2D e 3D e i solai possono prendere il loro carico direttamente da «Neve e vento»: 1.26 kN/m² di neve per 5 m di larghezza d’influenza danno 6.3 kN/m. Se l’edificio cambia, cambiano anche le sollecitazioni.</li>
+    <li>Nuova app «Muri di sostegno»: muro a L o muro a gravità in una sola voce, con più strati, acqua sotterranea, sovraccarico e terreno in pendenza. Verifica il ribaltamento, la risultante nel nocciolo centrale d’inerzia, la rottura del terreno di fondazione, lo scorrimento e il cedimento.</li>
+    <li>Per il muro a L l’app verifica anche l’armatura della parete e della soletta di base; per il muro a gravità in calcestruzzo non armato verifica dieci giunti nel muro.</li>
+    <li>Correzione per la fessurazione: per travi a T, cassoni e nuclei di edifici conta ora la parete tesa più sottile. Finora il momento di fessurazione e l’armatura minima erano lì troppo piccoli. Un progetto più vecchio può quindi non soddisfare più una verifica; da controllare.</li>
+    <li>Correzione per la forza di taglio: una nuova analisi della sezione considera da sé la trazione che la forza di taglio provoca nell’armatura longitudinale. Quelle salvate mantengono la loro scelta. La piastra con staffe indica questa forza, ma non la verifica ancora.</li>
+    <li>Le diagonali compresse si possono inclinare solo tra 25° e 45°, e il coefficiente k_c è al massimo 1. Una voce più vecchia con altri valori si apre come prima e appare poi in rosso.</li>
+    <li>Il legno C16 in trazione è ora considerato non soddisfatto, perché SIA 265 non vi ammette il C16. Finora c’era solo un’avvertenza.</li>
+    <li>Ciò che è sbagliato appare ora in rosso anche accanto all’immissione, per esempio una distanza tra le barre troppo piccola. Ciò che manca soltanto resta grigio.</li>
   </ul>
 </template>
 <!-- Ende der Fassung -->

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9637a597bc40
+erzeugt: 270f7c1a7f2d
 art: modul
 tags: [modul]
 ---
@@ -142,7 +142,7 @@ Was eine Freigabe neu bringt, aus ihrem Text auf GitHub
 
 ## Konstanten
 
-- `FASSUNG = '1.4.2'` – Die zuletzt freigegebene Fassung.
+- `FASSUNG = '1.5'` – Die zuletzt freigegebene Fassung.
 - `REPO = 'https://github.com/graphoflife/OpenCivilToolkitSIA'` – Wo das Werkzeug liegt, und seine Freigaben mit allem zum Herunterladen.
 - `FREIGABEN = f'{REPO}/releases'`
 - `ORDNER = Path(__file__).resolve().parents[1] / 'fassungen'` – Was jede Fassung neu bringt: `fassungen/1.1.md` und so fort.

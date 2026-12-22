@@ -471,7 +471,7 @@
     "opencivil/fachwerkmodell/suche.py": "06c6296ef5f9",
     "opencivil/fachwerkmodell/verfahren.py": "87626f2a4a2c",
     "opencivil/fachwerkmodell/werk.py": "790d0557cafb",
-    "opencivil/fassung.py": "d36b3937bd3d",
+    "opencivil/fassung.py": "2674fddc6374",
     "opencivil/fundament/__init__.py": "3aed76fde62d",
     "opencivil/fundament/ausbildung.py": "c086c28d57ca",
     "opencivil/fundament/baugrund.py": "f80f7ee1592c",
