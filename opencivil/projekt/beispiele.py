@@ -27,7 +27,7 @@ from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.fachwerkmodell.verfahren import Verfahren
 from opencivil.projekt import beispiele_analysen as analysen
 from opencivil.projekt import beispiele_boeschung as boeschung
-from opencivil.projekt import beispiele_fundament, beispiele_stuetzmauer
+from opencivil.projekt import beispiele_fundament, beispiele_stuetzmauer, beispiele_verbindung
 from opencivil.projekt import beispiele_mauerwerk as mauerwerk
 from opencivil.projekt import beispiele_verbund as verbund
 from opencivil.projekt.balkensystem import DIAGRAMMGROESSEN
@@ -180,6 +180,10 @@ def beispiel() -> Projekt:
     halle = projekt.lastgebaeude(T("Halle mit Satteldach"), H_M=600.0, b=30.0, d=15.0, h=10.0,
                                  alpha_1=20.0, alpha_2=45.0)
     _hallenbinder(projekt, halle)
+    # Ein Träger an einer Stütze, mit einem Fahnenblech und drei Schrauben M20
+    # -- grün; am knappsten sind die Schrauben.
+    knoten = projekt.verbindung(T("Träger an Stütze"), fahnenblech={"a": 7.0})
+    knoten.kombination("GZT", V=100.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden
@@ -435,6 +439,7 @@ def pruefprojekt() -> Projekt:
     # Material davor seine Kennung.
     beispiele_fundament.fundamente(p)
     beispiele_stuetzmauer.stuetzmauern(p)
+    beispiele_verbindung.verbindungen(p)
     return p
 
 

@@ -231,6 +231,30 @@ WOERTER: Dict[str, Wort] = {
         unsicher=(
                      "nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger "
                      "Fachbegriff")),
+    "Fahnenblech": Wort(
+        "plat d’attache", "plats d’attache", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; auch «éclisse d’âme» oder «gousset»"),
+    "Schraube": Wort(
+        "boulon", "boulons", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; «vis» meint die Schraube ohne Mutter"),
+    "Schraubenbild": Wort(
+        "groupe de boulons", "groupes de boulons", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Lochleibung": Wort(
+        "pression latérale", "pressions latérales", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; in Frankreich «pression diamétrale»"),
+    "Naht": Wort(
+        "soudure", "soudures", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «cordon de soudure»"),
+    "Kehlnaht": Wort(
+        "soudure d’angle", "soudures d’angle", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «cordon d’angle»"),
     "Rippe": Wort(
         "nervure", "nervures", "f",
         quelle="keine gelesene Quelle, gängiger Fachbegriff",

@@ -483,6 +483,16 @@ def stellen_nach_art(roh: Any) -> Tuple[Any, List[str]]:
         namen=aufgezaehlt(namen))]
 
 
+def verbindungen(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zur App Verbindungen (2026-12-22): ein Projekt hat eine
+    neue Liste (:class:`~opencivil.projekt.verbindung.VerbindungEintrag`).
+    Einer alten Datei fehlt sie, und sie ist dann leer; was es gab, bleibt,
+    wie es ist.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -502,6 +512,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(art_der_kombinationen),
     Uebergang(eigene_umhuellende),
     Uebergang(stellen_nach_art),
+    Uebergang(verbindungen),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

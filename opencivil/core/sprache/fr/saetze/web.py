@@ -560,4 +560,10 @@ SAETZE: Dict[str, str] = {
         "Ce système n’a pas de grandeur « {groesse} ». Sont possibles : {groessen}.",
     "Eine Umhüllende gibt es nur im Balkensystem und im 3D-Balkensystem.":
         "Une enveloppe n’existe que dans [Balkensystem:le] et [Balkensystem:le] 3D.",
+    "Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den Schrauben.":
+        (
+            "[Schraube:Le] le plus sollicité l’est dans « {name} » : {F}, avec {M} dans "
+            "[Schraube:les]."),
+    "Der Hebelarm von der Naht zu den Schrauben ist {z}.":
+        "[Hebelarm:Le] entre [Naht:le] et [Schraube:les] est de {z}.",
 }

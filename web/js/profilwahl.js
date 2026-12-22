@@ -65,10 +65,11 @@ function reihenbild(skizze) {
 /**
  * Die Reihen als Schalter, je mit ihrem Bild über dem Namen -- sie brechen
  * um, wo der Platz nicht reicht: gewählt die von `profil`. `klasse` wie bei
- * `wahlSchalter`.
+ * `wahlSchalter`. Mit `nur` stehen nur die Reihen mit diesen Kürzeln da,
+ * etwa die I-Profile einer Verbindung.
  */
-export function reihenSchalter(profil, setzen, klasse = '') {
-  const reihen = katalog('profilreihen');
+export function reihenSchalter(profil, setzen, klasse = '', nur = null) {
+  const reihen = katalog('profilreihen').filter((r) => !nur || nur.includes(r.kurz));
   return wahlSchalter({
     werte: reihen.map((r) => ({
       wert: r.kurz, beschriftung: r.kurz, titel: r.beschreibung, bild: reihenbild(r.skizze),

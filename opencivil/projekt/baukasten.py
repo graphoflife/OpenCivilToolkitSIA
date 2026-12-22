@@ -43,6 +43,7 @@ from opencivil.projekt.erdbeben import ErdbebenEintrag
 from opencivil.projekt.erddruck import ErddruckEintrag
 from opencivil.projekt.schnee_wind import SchneeWindEintrag
 from opencivil.projekt.stuetzmauer import StuetzmauerEintrag
+from opencivil.projekt.verbindung import VerbindungEintrag
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
 from opencivil.projekt.fundament import EinzelfundamentEintrag, StreifenfundamentEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag
@@ -456,6 +457,17 @@ class Baukasten:
         """
         return self._anlegen("stuetzmauern", name,
                              {**self._gewaehlte(beton=beton, stahl=stahl), **felder})
+
+    def verbindung(self, name: str, **felder: Any) -> VerbindungEintrag:
+        """
+        Ein Träger an einem Fahnenblech, mit den Vorgaben der Oberfläche, aber
+        ohne ihre Startkombination: wer rechnet, gibt sie mit
+        ``kombination`` selbst an. Alles Weitere -- ``traeger="IPE 300"``,
+        ``tragend="HEA 200"``, ``stahl_blech`` ... -- geht als Stichwort an
+        den Eintrag, die Masse des Blechs als ``fahnenblech={"t": 10.0,
+        "schrauben": {"reihen": 3}}``; Masse in mm.
+        """
+        return self._anlegen("verbindungen", name, felder)
 
     def lastgebaeude(self, name: str, **felder: Any) -> SchneeWindEintrag:
         """

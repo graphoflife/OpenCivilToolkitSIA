@@ -125,6 +125,42 @@
       "bereich": "Balkensysteme"
     },
     {
+      "name": "Verbindungen",
+      "pfad": "Formelsammlung/Themen/Verbindungen.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Abscheren der Schrauben",
+      "pfad": "Formelsammlung/Themen/Abscheren der Schrauben.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Lochleibung",
+      "pfad": "Formelsammlung/Themen/Lochleibung.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Riss durch die Löcher",
+      "pfad": "Formelsammlung/Themen/Riss durch die Löcher.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Spannung im Blech",
+      "pfad": "Formelsammlung/Themen/Spannung im Blech.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Kehlnaht",
+      "pfad": "Formelsammlung/Themen/Kehlnaht.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -411,6 +447,12 @@
       "pfad": "Formelsammlung/Themen/Fachwerkmodell.md",
       "art": "thema",
       "bereich": "Fachwerkmodelle"
+    },
+    {
+      "name": "Steg am Blech",
+      "pfad": "Formelsammlung/Themen/Steg am Blech.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
     },
     {
       "name": "Obere Bewehrung",
@@ -780,6 +822,17 @@
       ]
     },
     {
+      "name": "Ausnützung, linear zusammengezählt",
+      "pfad": "Formelsammlung/Formeln/Ausnützung, linear zusammengezählt.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta_{w,net}"
+      ],
+      "themen": [
+        "Riss durch die Löcher"
+      ]
+    },
+    {
       "name": "Ausnutzungsgrad einer Wand aus Mauerwerk im Brand",
       "pfad": "Formelsammlung/Formeln/Ausnutzungsgrad einer Wand aus Mauerwerk im Brand.md",
       "art": "formel",
@@ -788,6 +841,17 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Ausreissen eines Blocks",
+      "pfad": "Formelsammlung/Formeln/Ausreissen eines Blocks.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{Rd,w,b}"
+      ],
+      "themen": [
+        "Riss durch die Löcher"
       ]
     },
     {
@@ -1824,6 +1888,17 @@
       ]
     },
     {
+      "name": "Biegung im Nettoquerschnitt",
+      "pfad": "Formelsammlung/Formeln/Biegung im Nettoquerschnitt.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{Rd,net}"
+      ],
+      "themen": [
+        "Riss durch die Löcher"
+      ]
+    },
+    {
       "name": "Biegung und Druck im Holz",
       "pfad": "Formelsammlung/Formeln/Biegung und Druck im Holz.md",
       "art": "formel",
@@ -1935,6 +2010,17 @@
       ],
       "themen": [
         "Grundbruch"
+      ]
+    },
+    {
+      "name": "Bruttofläche einer Scherlinie",
+      "pfad": "Formelsammlung/Formeln/Bruttofläche einer Scherlinie.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{v,w,b}"
+      ],
+      "themen": [
+        "Riss durch die Löcher"
       ]
     },
     {
@@ -2500,6 +2586,11 @@
         "Querkraft und Torsion",
         "Schiefe Biegung",
         "Stahlspannung aus Rissbreite",
+        "Abscheren der Schrauben",
+        "Lochleibung",
+        "Riss durch die Löcher",
+        "Spannung im Blech",
+        "Kehlnaht",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -2534,6 +2625,7 @@
         "Verbundstütze",
         "Blechverbunddecke",
         "Durchstanzen",
+        "Steg am Blech",
         "Mauerwerk",
         "Obere Bewehrung",
         "Örtliche Pressung",
@@ -3728,6 +3820,17 @@
       ]
     },
     {
+      "name": "Hebelarm am Fahnenblech",
+      "pfad": "Formelsammlung/Formeln/Hebelarm am Fahnenblech.md",
+      "art": "formel",
+      "zeichen": [
+        "z"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Hebelarm der inneren Kräfte",
       "pfad": "Formelsammlung/Formeln/Hebelarm der inneren Kräfte.md",
       "art": "formel",
@@ -3769,6 +3872,17 @@
       ],
       "themen": [
         "Querschnitt"
+      ]
+    },
+    {
+      "name": "Höhe eines Fahnenblechs",
+      "pfad": "Formelsammlung/Formeln/Höhe eines Fahnenblechs.md",
+      "art": "formel",
+      "zeichen": [
+        "h_p"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -3836,6 +3950,28 @@
       "zeichen": [],
       "themen": [
         "Knicken"
+      ]
+    },
+    {
+      "name": "Kehlnaht im Schenkelschnitt",
+      "pfad": "Formelsammlung/Formeln/Kehlnaht im Schenkelschnitt.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{s,Rd}"
+      ],
+      "themen": [
+        "Kehlnaht"
+      ]
+    },
+    {
+      "name": "Kehlnaht im Wurzelschnitt",
+      "pfad": "Formelsammlung/Formeln/Kehlnaht im Wurzelschnitt.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{w,Rd}"
+      ],
+      "themen": [
+        "Kehlnaht"
       ]
     },
     {
@@ -4095,6 +4231,17 @@
       ],
       "themen": [
         "Mindestbewehrung gegen Risse"
+      ]
+    },
+    {
+      "name": "Kraft einer Schraube",
+      "pfad": "Formelsammlung/Formeln/Kraft einer Schraube.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{v,Ed}"
+      ],
+      "themen": [
+        "Abscheren der Schrauben"
       ]
     },
     {
@@ -4426,6 +4573,39 @@
       "themen": [
         "Streifenmethode",
         "FEM der Decke"
+      ]
+    },
+    {
+      "name": "Lochleibung unter schräger Kraft",
+      "pfad": "Formelsammlung/Formeln/Lochleibung unter schräger Kraft.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta_w"
+      ],
+      "themen": [
+        "Lochleibung"
+      ]
+    },
+    {
+      "name": "Lochleibungswiderstand",
+      "pfad": "Formelsammlung/Formeln/Lochleibungswiderstand.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{b,Rd,w,x}"
+      ],
+      "themen": [
+        "Lochleibung"
+      ]
+    },
+    {
+      "name": "Lochleibungswiderstand bei kleinem Lochabstand",
+      "pfad": "Formelsammlung/Formeln/Lochleibungswiderstand bei kleinem Lochabstand.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{b,Rd,w,z}"
+      ],
+      "themen": [
+        "Lochleibung"
       ]
     },
     {
@@ -4782,6 +4962,28 @@
       ]
     },
     {
+      "name": "Naht unter N und M, je Länge",
+      "pfad": "Formelsammlung/Formeln/Naht unter N und M, je Länge.md",
+      "art": "formel",
+      "zeichen": [
+        "q_{x,Ed}"
+      ],
+      "themen": [
+        "Kehlnaht"
+      ]
+    },
+    {
+      "name": "Naht unter V, je Länge",
+      "pfad": "Formelsammlung/Formeln/Naht unter V, je Länge.md",
+      "art": "formel",
+      "zeichen": [
+        "q_{z,Ed}"
+      ],
+      "themen": [
+        "Kehlnaht"
+      ]
+    },
+    {
       "name": "Neigung der Druckstrebe in einem Pfeiler",
       "pfad": "Formelsammlung/Formeln/Neigung der Druckstrebe in einem Pfeiler.md",
       "art": "formel",
@@ -4801,6 +5003,17 @@
       ],
       "themen": [
         "Grundbruch"
+      ]
+    },
+    {
+      "name": "Nettofläche einer Risslinie",
+      "pfad": "Formelsammlung/Formeln/Nettofläche einer Risslinie.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{v,w,v}"
+      ],
+      "themen": [
+        "Riss durch die Löcher"
       ]
     },
     {
@@ -4915,6 +5128,17 @@
       "themen": [
         "Holzquerschnitt",
         "Knicken und Kippen eines Holzstabs"
+      ]
+    },
+    {
+      "name": "Normalspannung im Rechteck",
+      "pfad": "Formelsammlung/Formeln/Normalspannung im Rechteck.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{Ed}"
+      ],
+      "themen": [
+        "Spannung im Blech"
       ]
     },
     {
@@ -5341,6 +5565,17 @@
       ]
     },
     {
+      "name": "Querschnitt des Schafts",
+      "pfad": "Formelsammlung/Formeln/Querschnitt des Schafts.md",
+      "art": "formel",
+      "zeichen": [
+        "A"
+      ],
+      "themen": [
+        "Abscheren der Schrauben"
+      ]
+    },
+    {
       "name": "Querschnitt eines Bügelschenkels",
       "pfad": "Formelsammlung/Formeln/Querschnitt eines Bügelschenkels.md",
       "art": "formel",
@@ -5635,6 +5870,17 @@
       ]
     },
     {
+      "name": "Resultierende in einer Kehlnaht",
+      "pfad": "Formelsammlung/Formeln/Resultierende in einer Kehlnaht.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{Ed}"
+      ],
+      "themen": [
+        "Kehlnaht"
+      ]
+    },
+    {
       "name": "Rippenbreite einer Blechverbunddecke",
       "pfad": "Formelsammlung/Formeln/Rippenbreite einer Blechverbunddecke.md",
       "art": "formel",
@@ -5831,6 +6077,17 @@
       ]
     },
     {
+      "name": "Scherwiderstand einer Schraube",
+      "pfad": "Formelsammlung/Formeln/Scherwiderstand einer Schraube.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{v,Rd}"
+      ],
+      "themen": [
+        "Abscheren der Schrauben"
+      ]
+    },
+    {
       "name": "Scherwiderstand längs der Gleitfläche",
       "pfad": "Formelsammlung/Formeln/Scherwiderstand längs der Gleitfläche.md",
       "art": "formel",
@@ -5990,6 +6247,18 @@
       ]
     },
     {
+      "name": "Schraubenkraft, elastisch verteilt",
+      "pfad": "Formelsammlung/Formeln/Schraubenkraft, elastisch verteilt.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{x,Ed}"
+      ],
+      "themen": [
+        "Abscheren der Schrauben",
+        "Lochleibung"
+      ]
+    },
+    {
       "name": "Schub aus Querkraft im Holz",
       "pfad": "Formelsammlung/Formeln/Schub aus Querkraft im Holz.md",
       "art": "formel",
@@ -6014,6 +6283,28 @@
       "zeichen": [],
       "themen": [
         "Holzquerschnitt"
+      ]
+    },
+    {
+      "name": "Schub im Nettoquerschnitt",
+      "pfad": "Formelsammlung/Formeln/Schub im Nettoquerschnitt.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd,w,v}"
+      ],
+      "themen": [
+        "Riss durch die Löcher"
+      ]
+    },
+    {
+      "name": "Schub im Steg am Blech",
+      "pfad": "Formelsammlung/Formeln/Schub im Steg am Blech.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd}"
+      ],
+      "themen": [
+        "Steg am Blech"
       ]
     },
     {
@@ -6131,6 +6422,17 @@
       ],
       "themen": [
         "Holzquerschnitt"
+      ]
+    },
+    {
+      "name": "Schubspannung im Rechteck",
+      "pfad": "Formelsammlung/Formeln/Schubspannung im Rechteck.md",
+      "art": "formel",
+      "zeichen": [
+        "\\tau_{Ed}"
+      ],
+      "themen": [
+        "Spannung im Blech"
       ]
     },
     {
@@ -7068,6 +7370,17 @@
       ]
     },
     {
+      "name": "Vergleichsspannung im Blech",
+      "pfad": "Formelsammlung/Formeln/Vergleichsspannung im Blech.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{v,Ed}"
+      ],
+      "themen": [
+        "Spannung im Blech"
+      ]
+    },
+    {
       "name": "Vergrösserungsfaktor der Durchbiegung",
       "pfad": "Formelsammlung/Formeln/Vergrösserungsfaktor der Durchbiegung.md",
       "art": "formel",
@@ -7684,6 +7997,17 @@
       "zeichen": [],
       "themen": [
         "Holzquerschnitt"
+      ]
+    },
+    {
+      "name": "Zug im Nettoquerschnitt",
+      "pfad": "Formelsammlung/Formeln/Zug im Nettoquerschnitt.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd,net}"
+      ],
+      "themen": [
+        "Riss durch die Löcher"
       ]
     },
     {
@@ -14911,6 +15235,15 @@
       ]
     },
     {
+      "name": "opencivil.projekt.aufbau.verbindung",
+      "pfad": "Python/opencivil.projekt.aufbau.verbindung.md",
+      "art": "modul",
+      "kurz": "eine Verbindung wird Rechnung.",
+      "stichworte": [
+        "bauen"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aufbau.zeichnung",
       "pfad": "Python/opencivil.projekt.aufbau.zeichnung.md",
       "art": "modul",
@@ -15066,6 +15399,7 @@
         "Baukasten.boeschung",
         "Baukasten.erddruck",
         "Baukasten.stuetzmauer",
+        "Baukasten.verbindung",
         "Baukasten.lastgebaeude",
         "Baukasten.gebaeude",
         "Baukasten.skript",
@@ -15168,6 +15502,15 @@
       "kurz": "die Stützmauern des Prüfprojekts.",
       "stichworte": [
         "stuetzmauern"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.beispiele_verbindung",
+      "pfad": "Python/opencivil.projekt.beispiele_verbindung.md",
+      "art": "modul",
+      "kurz": "die Verbindungen des Prüfprojekts.",
+      "stichworte": [
+        "verbindungen"
       ]
     },
     {
@@ -15295,6 +15638,7 @@
         "art_der_kombinationen",
         "eigene_umhuellende",
         "stellen_nach_art",
+        "verbindungen",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -16109,6 +16453,27 @@
         "_mit_boden",
         "_schichtname",
         "_schichtsatz"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.verbindung",
+      "pfad": "Python/opencivil.projekt.verbindung.md",
+      "art": "modul",
+      "kurz": "Verbindungen, wie die Oberflaeche sie beschreibt.",
+      "stichworte": [
+        "VerbindungskombinationEintrag",
+        "VerbindungskombinationEintrag.fuer_den_kern",
+        "SchraubenbildEintrag",
+        "FahnenblechEintrag",
+        "VerbindungEintrag",
+        "VerbindungEintrag.regeln",
+        "VerbindungEintrag.wahlen",
+        "VerbindungEintrag.kernvorgaben",
+        "VerbindungEintrag.form",
+        "VerbindungEintrag.neu",
+        "VerbindungEintrag.kombination_anlegen",
+        "VerbindungEintrag.fallnamen",
+        "VerbindungEintrag.kombination"
       ]
     },
     {
@@ -18175,6 +18540,241 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen",
+      "pfad": "Python/opencivil.verbindungen.md",
+      "art": "modul",
+      "kurz": "Verbindungen: wie Träger, Stützen und Bleche zusammenhängen.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.verbindungen.arten",
+      "pfad": "Python/opencivil.verbindungen.arten.md",
+      "art": "modul",
+      "kurz": "je Art einer Verbindung ein Modul.",
+      "stichworte": [
+        "Verbindungsart"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.fahnenblech",
+      "pfad": "Python/opencivil.verbindungen.arten.fahnenblech.md",
+      "art": "modul",
+      "kurz": "ein Träger an einem Fahnenblech.",
+      "stichworte": [
+        "Anschluss",
+        "Anschluss.am_steg",
+        "Gelenk",
+        "Blechlage",
+        "Abstandswahl",
+        "Spalten",
+        "Spalten.anzahl",
+        "Form",
+        "Form.aus",
+        "Form.h",
+        "Form.t_w",
+        "Form.t_f",
+        "Form.h_p",
+        "Form.b_p",
+        "Form.z",
+        "Form.oben",
+        "Form.versatz",
+        "Form.t_an",
+        "Form.zu_klein",
+        "Form.pruefen",
+        "Form.bausteine",
+        "Form.wirkung",
+        "Fahnenblech",
+        "Fahnenblech.form",
+        "Fahnenblech.rechnen_und_schreiben",
+        "Fahnenblech.nachweise",
+        "hinweise",
+        "nicht_geprueft",
+        "schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.fahnenblech_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.fahnenblech_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Schnitt eines Fahnenblechs.",
+      "stichworte": [
+        "bild",
+        "_umriss",
+        "_ende"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.bausteine",
+      "pfad": "Python/opencivil.verbindungen.bausteine.md",
+      "art": "modul",
+      "kurz": "woraus eine Verbindung für ihre Nachweise besteht.",
+      "stichworte": [
+        "Linie",
+        "Linie.netto",
+        "Riss",
+        "Lochblech",
+        "Schraubengruppe",
+        "Blechschnitt",
+        "Nahtpaar",
+        "Steg",
+        "Wirkung",
+        "Bausteine"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.bauteil",
+      "pfad": "Python/opencivil.verbindungen.bauteil.md",
+      "art": "modul",
+      "kurz": "eine Verbindung im Rechenwerk.",
+      "stichworte": [
+        "Verbindungskombination",
+        "Verbindungskombination.kennung",
+        "Verbindungsbefund",
+        "Verbindungsbefund.bereit",
+        "Verbindung",
+        "Verbindung.baustoffe",
+        "Verbindung.abschnitt",
+        "Verbindung.bezuege",
+        "Verbindung.rechnen_und_schreiben",
+        "Verbindung.nachweise"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.gruppe",
+      "pfad": "Python/opencivil.verbindungen.gruppe.md",
+      "art": "modul",
+      "kurz": "ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.",
+      "stichworte": [
+        "Schnittkraefte",
+        "Schraubenkraft",
+        "Schraubenkraft.F",
+        "Schraubenbild",
+        "Schraubenbild.anzahl",
+        "Schraubenbild.hoehe",
+        "Schraubenbild.breite",
+        "Schraubenbild.punkte",
+        "Schraubenbild.I_p",
+        "Schraubenbild.kraefte",
+        "Schraubenbild.groesste"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.hilfe",
+      "pfad": "Python/opencivil.verbindungen.hilfe.md",
+      "art": "modul",
+      "kurz": "die Hilfe je Kapitel der Maske einer Verbindung.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.verbindungen.mittel",
+      "pfad": "Python/opencivil.verbindungen.mittel.md",
+      "art": "modul",
+      "kurz": "die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.verbindungen.mittel.kehlnaht",
+      "pfad": "Python/opencivil.verbindungen.mittel.kehlnaht.md",
+      "art": "modul",
+      "kurz": "was eine Kehlnaht trägt.",
+      "stichworte": [
+        "wurzel",
+        "schenkel",
+        "voll_ab",
+        "empfohlen",
+        "widerstand_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.mittel.schraube",
+      "pfad": "Python/opencivil.verbindungen.mittel.schraube.md",
+      "art": "modul",
+      "kurz": "Schrauben im Stahlbau: Tabellen und Widerstände.",
+      "stichworte": [
+        "Abstaende",
+        "Schraubengroesse",
+        "Schraubengroesse.d",
+        "Schraubengroesse.d_0",
+        "Schraubengroesse.A_s",
+        "Schraubengroesse.regel",
+        "Schraubengroesse.mindest",
+        "Festigkeitsklasse",
+        "Festigkeitsklasse.f_yb",
+        "Festigkeitsklasse.f_ub",
+        "Scherfuge",
+        "Schraube",
+        "Schraube.name",
+        "Schraube.d",
+        "Schraube.d_0",
+        "Schraube.flaeche",
+        "Schraube.faktor",
+        "Schraube.referenz",
+        "beta_lang",
+        "abscheren_schreiben",
+        "massgebender_rand",
+        "lochleibung",
+        "lochleibung_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise",
+      "pfad": "Python/opencivil.verbindungen.nachweise.md",
+      "art": "modul",
+      "kurz": "die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).",
+      "stichworte": [
+        "Ausnuetzung",
+        "massgebend",
+        "summe",
+        "Verbindungsnachweis",
+        "Verbindungsnachweis.ein_teil",
+        "Verbindungsnachweis.fall",
+        "wirkt",
+        "Abscheren",
+        "Abscheren.fall",
+        "schraubenkraft_schreiben",
+        "Lochleibung",
+        "Lochleibung.fall",
+        "Lochriss",
+        "Lochriss.fall",
+        "Lochriss._schwaechster",
+        "Lochriss._riss",
+        "Lochriss._lochreihe",
+        "Blechspannung",
+        "Blechspannung.fall",
+        "Kehlnaht",
+        "Kehlnaht.fall",
+        "Stegschub",
+        "Stegschub.fall"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.uebersicht",
+      "pfad": "Python/opencivil.verbindungen.uebersicht.md",
+      "art": "modul",
+      "kurz": "was über der Nachweistabelle einer Verbindung steht.",
+      "stichworte": [
+        "angaben",
+        "krafttabelle"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.zeichnung",
+      "pfad": "Python/opencivil.verbindungen.zeichnung.md",
+      "art": "modul",
+      "kurz": "woraus das Bild einer Verbindung besteht.",
+      "stichworte": [
+        "Rolle",
+        "Mass",
+        "Mass.als_dict",
+        "Sicht",
+        "Sicht.flaeche",
+        "Sicht.rechteck",
+        "Sicht.linie",
+        "Sicht.kreis",
+        "Sicht.als_dict"
+      ]
+    },
+    {
       "name": "opencivil.verbund",
       "pfad": "Python/opencivil.verbund.md",
       "art": "modul",
@@ -18935,6 +19535,19 @@
       ]
     },
     {
+      "name": "opencivil.web.verbindungsdaten",
+      "pfad": "Python/opencivil.web.verbindungsdaten.md",
+      "art": "modul",
+      "kurz": "was die Oberfläche von einer Verbindung zeichnet.",
+      "stichworte": [
+        "leer",
+        "trotzdem",
+        "situation",
+        "_legende",
+        "katalog"
+      ]
+    },
+    {
       "name": "opencivil.web.werkstoffkurven",
       "pfad": "Python/opencivil.web.werkstoffkurven.md",
       "art": "modul",
@@ -19034,8 +19647,8 @@
       "art": "notiz"
     },
     {
-      "name": "Verbindungen",
-      "pfad": "Notizen/Verbindungen.md",
+      "name": "Unterlagen Verbindungen",
+      "pfad": "Notizen/Unterlagen Verbindungen.md",
       "art": "notiz"
     }
   ],

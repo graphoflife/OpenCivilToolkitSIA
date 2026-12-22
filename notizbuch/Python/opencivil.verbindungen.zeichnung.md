@@ -1,0 +1,114 @@
+---
+erzeugt: 37f451948455
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/verbindungen/zeichnung.py
+> woraus das Bild einer Verbindung besteht.
+> Paket [[opencivil.verbindungen]] · [Quelltext](../../opencivil/verbindungen/zeichnung.py)
+
+## VERANTWORTUNG
+
+Die Wörter, in denen eine Art ([[opencivil.verbindungen.arten]]) ihr Bild
+beschreibt: eine Ansicht ([[opencivil.verbindungen.zeichnung#Sicht|Sicht]]) aus Flächen, Kreisen und Linien,
+jede mit ihrer Rolle, und aus Massen. Die Oberfläche kennt nur diese Wörter
+und keine Art; eine neue Art braucht so kein neues Bild in JavaScript.
+
+
+## EINHEITEN UND ACHSEN
+
+mm; x nach rechts, die zweite Achse nach oben. Alle Sichten eines Bilds
+stehen im selben Massstab untereinander und teilen x.
+
+## Inhalt
+
+### Rolle
+
+```python
+class Rolle(Enum)
+```
+
+Was ein Teil des Bilds ist – danach färbt ihn die Oberfläche.
+
+- `TRAGEND = 'tragend'`
+- `TRAEGER = 'traeger'`
+- `BLECH = 'blech'`
+- `NAHT = 'naht'`
+- `SCHRAUBE = 'schraube'`
+- `KANTE = 'kante'`
+- `VERDECKT = 'verdeckt'`
+- `ACHSE = 'achse'`
+
+### Mass
+
+```python
+@dataclass(frozen=True)
+class Mass
+```
+
+Eine Masslinie von `von` nach `bis` in der Stufe `stufe` ausserhalb
+der Sicht, waagrecht darunter oder lotrecht rechts daneben. `mindestens`
+ist gesetzt, wo das Mass kleiner ist als erlaubt: dann steht es rot.
+
+- `zeichen: str`
+- `von: float`
+- `bis: float`
+- `lotrecht: bool`
+- `stufe: int = 0`
+- `mindestens: Optional[float] = None`
+
+#### Mass.als_dict
+
+```python
+def als_dict(self) -> Dict[str, Any]
+```
+
+### Sicht
+
+```python
+@dataclass
+class Sicht
+```
+
+Eine Ansicht oder ein Schnitt; was zuerst kommt, liegt zuunterst.
+
+- `titel: str`
+- `teile: List[Dict[str, Any]] = field(default_factory=list)`
+- `masse: List[Mass] = field(default_factory=list)`
+
+#### Sicht.flaeche
+
+```python
+def flaeche(self, rolle: Rolle, punkte: Sequence[Punkt]) -> None
+```
+
+#### Sicht.rechteck
+
+```python
+def rechteck(self, rolle: Rolle, x: Punkt, y: Punkt) -> None
+```
+
+#### Sicht.linie
+
+```python
+def linie(self, rolle: Rolle, *punkte: Punkt) -> None
+```
+
+#### Sicht.kreis
+
+```python
+def kreis(self, rolle: Rolle, mitte: Punkt, r: float) -> None
+```
+
+#### Sicht.als_dict
+
+```python
+def als_dict(self) -> Dict[str, Any]
+```
+
+Für die Oberfläche, mit dem Rahmen um alle Teile.
+
+
+## Gebraucht von
+
+- [[opencivil.verbindungen.arten.fahnenblech_bild]]

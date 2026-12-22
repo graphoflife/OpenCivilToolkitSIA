@@ -1,5 +1,5 @@
 ---
-erzeugt: f1e1bf9f9e01
+erzeugt: 00a93dc74e81
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -59,6 +59,16 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 - [[Stabquerschnitte]] · 46
 - [[Steifigkeitsmethode]] · 12
+
+**Verbindungen**
+
+- [[Verbindungen]] · 2
+- [[Abscheren der Schrauben]] · 5
+- [[Lochleibung]] · 5
+- [[Riss durch die Löcher]] · 8
+- [[Spannung im Blech]] · 4
+- [[Kehlnaht]] · 6
+- [[Steg am Blech]] · 2
 
 **Grundbruch**
 
@@ -170,7 +180,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ausmitte einer Wand unter Querlast]]
 - [[Ausmitte in der Fuge einer Schwergewichtsmauer]] · $e$
 - [[Ausmitte, bezogen auf den Kern des Rechtecks]] · $\eta_K$
+- [[Ausnützung, linear zusammengezählt]] · $\eta_{w,net}$
 - [[Ausnutzungsgrad einer Wand aus Mauerwerk im Brand]] · $\eta_{fi}$
+- [[Ausreissen eines Blocks]] · $R_{Rd,w,b}$
 - [[Äusserer Widerstand auf Druck]] · $R_{a,k}$
 - [[Äusserer Widerstand auf Zug]] · $R_{a,k,Z}$
 - [[Bedingung der Duktilität]]
@@ -263,6 +275,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Biegewiderstand eines Holzquerschnitts]] · $M_{z,Rd}$
 - [[Biegewiderstand im Stützstreifen]] · $m_{Rd,x}$
 - [[Biegung im Holz]]
+- [[Biegung im Nettoquerschnitt]] · $M_{Rd,net}$
 - [[Biegung und Druck im Holz]]
 - [[Biegung und Zug im Holz]]
 - [[Bilineare Beziehung des Betonstahls]]
@@ -273,6 +286,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Breite des Stützstreifens am Plattenrand]] · $b_{sr,y}$
 - [[Breite des Stützstreifens senkrecht zum Rand]] · $b_{s,y}$
 - [[Bruchspannung in der Sohle]] · $\sigma_f$
+- [[Bruttofläche einer Scherlinie]] · $A_{v,w,b}$
 - [[Bügelquerschnitt je Länge einer Schubwand (n Schnitte)]]
 - [[Dachformbeiwert grosser flacher Dächer]] · $\mu_1$
 - [[Dachformbeiwert nach der Neigung]] · $\mu_{1,1}$
@@ -433,16 +447,20 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Grundschwingzeit]] · $T_{1,x}$
 - [[Halbe Querkraft für das Verformungsvermögen]] · $V_d / 2$
 - [[Hebel des Moments am Pfahlkopf]] · $e$
+- [[Hebelarm am Fahnenblech]] · $z$
 - [[Hebelarm der inneren Kräfte]] · $z$
 - [[Hilfsgrösse der Nulllinie]] · $\rho$
 - [[Hilfswert beim Knicken von Holz]] · $k_y$
 - [[Höhe der Distanzhalter]] · $h_{Dist}$
+- [[Höhe eines Fahnenblechs]] · $h_p$
 - [[Höhenbeiwert des Brettschichtholzes]] · $k_h$
 - [[Ideelle Kippspannung]] · $\sigma_{cr,D}$
 - [[Ideelles Kippmoment]] · $M_{cr}$
 - [[Innerer Hebelarm]] · $z$
 - [[Innerer Widerstand des Pfahls]] · $R_{i,d}$
 - [[Iteration der Ausmitte 2. Ordnung]]
+- [[Kehlnaht im Schenkelschnitt]] · $F_{s,Rd}$
+- [[Kehlnaht im Wurzelschnitt]] · $F_{w,Rd}$
 - [[Keil mit ebener Gleitfläche]]
 - [[Kennwerte eines Profilblechs]]
 - [[Kernweite am Streifen]] · $e_K$
@@ -467,6 +485,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kohäsion für örtliches Abscheren]] · $c^{*}$
 - [[Kopplung am Pfahlkopf]] · $K_{HM}$
 - [[Kraft der Bewehrung]] · $n_s$
+- [[Kraft einer Schraube]] · $F_{v,Ed}$
 - [[Kraft einer Wand – ihr Schubfluss über ihre Länge]]
 - [[Kraft im Beton bei voller Verdübelung]] · $N_{c,f}$
 - [[Kräfte an der Sohle einer Stützmauer]]
@@ -498,6 +517,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Lichter Abstand einer Lage]] · $a_{1,y}$
 - [[Lineares Zusammenwirken im Stahlquerschnitt]]
 - [[Linearisierte Fliessbedingung]]
+- [[Lochleibung unter schräger Kraft]] · $\eta_w$
+- [[Lochleibungswiderstand]] · $F_{b,Rd,w,x}$
+- [[Lochleibungswiderstand bei kleinem Lochabstand]] · $F_{b,Rd,w,z}$
 - [[Lotrechte Kraft der geneigten Spannglieder]] · $V_p$
 - [[Mantelreibung drainiert]]
 - [[Mantelreibung undrainiert]]
@@ -530,8 +552,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Nachweisschnitt ohne das, was nicht zählt]] · $u_{red}$
 - [[Nachweisschnitt um das Wandende – 1.5·d_v entlang der Wand]] · $u_0$
 - [[Nachweisschnitt um die Wandecke – je 1.5·d_v entlang der Wände]] · $u_0$
+- [[Naht unter N und M, je Länge]] · $q_{x,Ed}$
+- [[Naht unter V, je Länge]] · $q_{z,Ed}$
 - [[Neigung der Druckstrebe in einem Pfeiler]] · $\alpha$
 - [[Neigung der Last]] · $\delta_R$
+- [[Nettofläche einer Risslinie]] · $A_{v,w,v}$
 - [[Nominelle Dehnung der Zugbewehrung]] · $\varepsilon_v$
 - [[Normalkraft an der Sohle]] · $N_S$
 - [[Normalkraft aus der Vorspannung]] · $N_p$
@@ -542,6 +567,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Normalkraftwiderstand eines Pfeilers aus Mauerwerk]] · $N_{xRd}$
 - [[Normalkraftwiderstand eines Stahlquerschnitts]] · $N_{Rd}^{+}$
 - [[Normalspannung im Holz]] · $\sigma_{t,0,d}$
+- [[Normalspannung im Rechteck]] · $\sigma_{Ed}$
 - [[Nulllinie auf halber Höhe]] · $x^{+}$
 - [[Nulllinie des gerissenen Querschnitts]] · $x$
 - [[Parabel-Rechteck-Beziehung des Betons]]
@@ -580,6 +606,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querkraftwiderstand über die Breite]] · $V_{Rd}$
 - [[Querlastwiderstand einer Wand aus Mauerwerk]] · $p_{Rd}$
 - [[Querschnitt der Wendel]] · $A_{sw}$
+- [[Querschnitt des Schafts]] · $A$
 - [[Querschnitt eines Bügelschenkels]] · $A_{\varnothing,V}$
 - [[Querschnitt eines Spannglieds]] · $A_{p,1}$
 - [[Querschnittsfläche der Auflast]] · $A_A$
@@ -606,6 +633,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Relative Schlankheit beim Knicken von Holz]] · $\lambda_{rel,y}$
 - [[Relative Steifigkeit]] · $K$
 - [[Resultierende des Erddrucks und ihr Angriffspunkt]]
+- [[Resultierende in einer Kehlnaht]] · $F_{Ed}$
 - [[Rippenbreite einer Blechverbunddecke]] · $b_0$
 - [[Rissaktive Dicke]] · $h_{eff}$
 - [[Rissaktive Dicke des gezeichneten Querschnitts]] · $t$
@@ -623,6 +651,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ruhedruck über die Tiefe]]
 - [[Ruhedruckbeiwert]]
 - [[Saint-Venant-Anteil der Kippspannung]] · $\sigma_{Dv}$
+- [[Scherwiderstand einer Schraube]] · $F_{v,Rd}$
 - [[Scherwiderstand längs der Gleitfläche]] · $R_d$
 - [[Schiefstellung]] · $\alpha_i$
 - [[Schlankheit beim Kippen]] · $\bar{\lambda}_{D}$
@@ -638,9 +667,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schnittgrössen eines Stabs im Raum]]
 - [[Schnittgrössen längs eines Stabs]]
 - [[Schnittkräfte eines Streifens in x und y]]
+- [[Schraubenkraft, elastisch verteilt]] · $F_{x,Ed}$
 - [[Schub aus Querkraft im Holz]]
 - [[Schub aus Querkraft und Torsion im Holz]]
 - [[Schub aus Torsion im Holz]]
+- [[Schub im Nettoquerschnitt]] · $V_{Rd,w,v}$
+- [[Schub im Steg am Blech]] · $V_{Rd}$
 - [[Schubbeulen des Blechs, ohne Quersteifen]]
 - [[Schubfestigkeit des Holzes im Lastfall]] · $\eta f_{v,d}$
 - [[Schubfestigkeit einer Betonierfuge]] · $\tau_{cd,red}$
@@ -652,6 +684,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schubspannung aus Querkraft nach Jourawski]]
 - [[Schubspannung aus Torsion im Holz]] · $\tau_{tor,d}$
 - [[Schubspannung aus zwei Querkräften]] · $\tau_d$
+- [[Schubspannung im Rechteck]] · $\tau_{Ed}$
 - [[Schubspannung im Schnitt]] · $\tau$
 - [[Schubwiderstand eines Kopfbolzendübels]] · $P_{Rd}$
 - [[Schubwiderstand eines Kopfbolzendübels – Betonstauchung]] · $P_{Rd,c}$
@@ -738,6 +771,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ungewollte Ausmitte – allgemein]]
 - [[Verankerungslänge nach Näherungsstufe 2]] · $l_{bd}$
 - [[Verdübelungsgrad]] · $\eta$
+- [[Vergleichsspannung im Blech]] · $\sigma_{v,Ed}$
 - [[Vergrösserungsfaktor der Durchbiegung]] · $\omega_w$
 - [[Vergrösserungsfaktor der gerissenen Platte]] · $\omega_{II}$
 - [[Vergrösserungsfaktor der Imperfektion einer Verbundstütze]] · $k_{0,y}$
@@ -793,6 +827,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Wölbanteil der Kippspannung]] · $\sigma_{Dw}$
 - [[Zerlegung eines Stabs im Raum]]
 - [[Zug im Holz]]
+- [[Zug im Nettoquerschnitt]] · $N_{Rd,net}$
 - [[Zugkraft der Bewehrung]] · $F_s$
 - [[Zugwiderstand der Bewehrung]] · $N_{Rd}$
 - [[Zugwiderstand der Lage]] · $N_{Rd,2,x}$
@@ -806,7 +841,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-205 von 664 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+216 von 689 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
@@ -820,6 +855,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen]] · [[opencivil.mauerwerk.nachweise#_kopf|_kopf]]
 - [[Ausmitte an der Sohle]] · [[opencivil.fundament.herleitung|_fall_schreiben]], [[opencivil.geotechnik.ausmitte#ausmitte_schreiben|ausmitte_schreiben]]
 - [[Ausmitte in der Fuge einer Schwergewichtsmauer]] · [[opencivil.stuetzmauer.unbewehrt#_ausmitte_schreiben|_ausmitte_schreiben]]
+- [[Ausnützung, linear zusammengezählt]] · [[opencivil.verbindungen.nachweise#summe|summe]]
 - [[Betonstahl nur auf Zug]] · [[opencivil.querschnitt.werkstoffgesetz#Gesetz.protokoll|Gesetz.protokoll]]
 - [[Bettung eines Stabs]] · [[opencivil.stabwerk.herleitung|_ansaetze]]
 - [[Bewehrung der Lage]] · [[opencivil.querschnitt.lagenaufbau#protokoll_lage|protokoll_lage]]
@@ -841,6 +877,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Biegesteifigkeit um z]] · [[opencivil.stabwerk.rechnung#_modul_mal_kennwert|_modul_mal_kennwert]]
 - [[Breite der Sohle einer Schwergewichtsmauer]] · [[opencivil.stuetzmauer.herleitung#breite_schreiben|breite_schreiben]]
 - [[Breite der Sohle einer Winkelstützmauer]] · [[opencivil.stuetzmauer.herleitung#breite_schreiben|breite_schreiben]]
+- [[Bruttofläche einer Scherlinie]] · [[opencivil.verbindungen.nachweise#Lochriss._riss|Lochriss._riss]]
 - [[Bügelquerschnitt je Länge einer Schubwand (n Schnitte)]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse|Querschnittsanalyse._waende_protokollieren]]
 - [[Dehnsteifigkeit]] · [[opencivil.stabwerk.rechnung#_modul_mal_kennwert|_modul_mal_kennwert]]
 - [[Dehnsteifigkeit des Pfahls]] · [[opencivil.pfahl.steifigkeit#Pfahlsteifigkeit._querschnitt|Pfahlsteifigkeit._querschnitt]]
@@ -909,9 +946,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Hebel des Moments am Pfahlkopf]] · [[opencivil.pfahl.quer#AeussererQuerwiderstand|AeussererQuerwiderstand._querkraft]]
 - [[Hilfsgrösse der Nulllinie]] · [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Höhe der Distanzhalter]] · [[opencivil.querschnitt.lagenaufbau#Lagenaufbau._kennzahlen|Lagenaufbau._kennzahlen]]
+- [[Höhe eines Fahnenblechs]] · [[opencivil.verbindungen.arten.fahnenblech#schreiben|schreiben]]
 - [[Innerer Hebelarm]] · [[opencivil.fundament.gemeinsam#biegewiderstand_schreiben|biegewiderstand_schreiben]], [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Kennwerte eines Profilblechs]] · [[opencivil.nachweis.qa_blechverbund#KennzahlenBlechQA._form|KennzahlenBlechQA._form]]
 - [[Kraft der Bewehrung]] · [[opencivil.fundament.konstruktiv#gegen_risskraft|gegen_risskraft]]
+- [[Kraft einer Schraube]] · [[opencivil.verbindungen.nachweise#Abscheren.fall|Abscheren.fall]]
 - [[Kraft im Beton bei voller Verdübelung]] · [[opencivil.nachweis.qa_verbund#VerbundBiegungQA._verduebelung|VerbundBiegungQA._verduebelung]]
 - [[Kräfte an der Sohle einer Stützmauer]] · [[opencivil.stuetzmauer.herleitung#_sohlen|_sohlen]]
 - [[Kräfte mal Hebelarm um die halbe Höhe]] · [[opencivil.nachweis.handrechnung#Handrechnung._groesste_zugkraft|Handrechnung._groesste_zugkraft]]
@@ -922,6 +961,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Längere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
 - [[Lichter Abstand]] · [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 - [[Lichter Abstand einer Lage]] · [[opencivil.nachweis.konstruktive_regeln#KonstruktiveRegeln._abstand|KonstruktiveRegeln._abstand]]
+- [[Lochleibung unter schräger Kraft]] · [[opencivil.verbindungen.nachweise#Lochleibung|Lochleibung._schraeg]]
 - [[Mittelwert des Schubmoduls]] · [[opencivil.material.beton]]
 - [[Mittlere Pressung]] · [[opencivil.fundament.herleitung|_fall_schreiben]]
 - [[Moment an der Sohle]] · [[opencivil.fundament.herleitung#_sohlmoment|_sohlmoment]]
@@ -929,10 +969,14 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Momente der Platte nach Kirchhoff]] · [[opencivil.decke.fem.herleitung#_ansaetze|_ansaetze]]
 - [[Momentengleichgewicht um die halbe Höhe]] · [[opencivil.nachweis.handrechnung#Handrechnung._halbe_hoehe|Handrechnung._halbe_hoehe]]
 - [[Momentenwiderstand bei reiner Biegung]] · [[opencivil.nachweis.handrechnung#Handrechnung._bei_n_null|Handrechnung._bei_n_null]]
+- [[Naht unter N und M, je Länge]] · [[opencivil.verbindungen.nachweise#Kehlnaht.fall|Kehlnaht.fall]]
+- [[Naht unter V, je Länge]] · [[opencivil.verbindungen.nachweise#Kehlnaht.fall|Kehlnaht.fall]]
+- [[Nettofläche einer Risslinie]] · [[opencivil.verbindungen.nachweise#Lochriss._riss|Lochriss._riss]]
 - [[Normalkraft an der Sohle]] · [[opencivil.fundament.herleitung|_fall_schreiben]]
 - [[Normalkraft eines Pfeilers in halber Höhe]] · [[opencivil.mauerwerk.nachweise#normalkraft_in_halber_hoehe|normalkraft_in_halber_hoehe]]
 - [[Normalkraft mit der Längszugkraft aus der Querkraft]] · [[opencivil.pfahl.innen_quer#InnererQuerwiderstand._biegung|InnererQuerwiderstand._biegung]]
 - [[Normalspannung im Holz]] · [[opencivil.nachweis.qa_holz#HolzBiegungQA._normalspannung|HolzBiegungQA._normalspannung]], [[opencivil.nachweis.qa_holz_stabilitaet#_Herleitung|_Herleitung.__init__]]
+- [[Normalspannung im Rechteck]] · [[opencivil.verbindungen.nachweise#Blechspannung.fall|Blechspannung.fall]]
 - [[Nulllinie auf halber Höhe]] · [[opencivil.nachweis.handrechnung#Handrechnung._halbe_hoehe|Handrechnung._halbe_hoehe]]
 - [[Nulllinie des gerissenen Querschnitts]] · [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Platz für die Durchstanzbewehrung]] · [[opencivil.durchstanzen.mit_bewehrung#_werte|_werte]]
@@ -947,6 +991,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querkraftwiderstand über die Breite]] · [[opencivil.fundament.querkraft#Querkraft.ein_teil|Querkraft.ein_teil]]
 - [[Querlastwiderstand einer Wand aus Mauerwerk]] · [[opencivil.mauerwerk.querlast#Querlastnachweis.stelle|Querlastnachweis.stelle]]
 - [[Querschnitt der Wendel]] · [[opencivil.pfahl.innen_quer#InnererQuerwiderstand._fachwerk|InnererQuerwiderstand._fachwerk]]
+- [[Querschnitt des Schafts]] · [[opencivil.verbindungen.mittel.schraube#abscheren_schreiben|abscheren_schreiben]]
 - [[Querschnittsfläche der Auflast]] · [[opencivil.fundament.herleitung#gewicht_schreiben|gewicht_schreiben]]
 - [[Querschnittsfläche des Fundaments]] · [[opencivil.fundament.herleitung#volumen_schreiben|volumen_schreiben]]
 - [[Radius des Bewehrungskreises]] · [[opencivil.pfahl.innen#InnererWiderstand|InnererWiderstand._bohrpfahl]]
@@ -964,6 +1009,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schubspannung aus Querkraft nach Jourawski]] · [[opencivil.nachweis.qa_holz_werte#HolzwerteQA|HolzwerteQA._schub]]
 - [[Schubspannung aus Torsion im Holz]] · [[opencivil.nachweis.qa_holz#HolzSchubQA|HolzSchubQA._torsion]]
 - [[Schubspannung aus zwei Querkräften]] · [[opencivil.nachweis.qa_holz#HolzSchubQA._querkraft|HolzSchubQA._querkraft]]
+- [[Schubspannung im Rechteck]] · [[opencivil.verbindungen.nachweise#Blechspannung.fall|Blechspannung.fall]]
 - [[Schubwiderstand neben Torsion im Holz]] · [[opencivil.nachweis.qa_holz#HolzSchubQA|HolzSchubQA._ein_fall]]
 - [[Schwerpunkt der zusammengefassten Lage]] · [[opencivil.nachweis.handrechnung#Handrechnung._schwerpunkt|Handrechnung._schwerpunkt]], [[opencivil.querschnitt.lagenaufbau#protokoll_schwerpunkt|protokoll_schwerpunkt]]
 - [[Schwerpunkt eines T-Querschnitts]] · [[opencivil.stabwerk.querschnitte]]

@@ -740,3 +740,25 @@
 .ds-element { fill: none; stroke: var(--schrift); }
 .ds-kopf { fill: var(--schrift); stroke: none; }
 .ds-buegel { fill: none; stroke: var(--schrift); stroke-linejoin: round; }
+
+/* Eine Verbindung (vb_zeichnung.js): je Rolle eines Teils seine Farbe -- der
+   Stahl in der Farbe des Baustahls, das Blech kräftiger, die Schrauben
+   dunkel. Ein Mass unter seinem Mindestwert steht rot. */
+.vb-tragend, .vb-traeger {
+  fill: var(--mat-baustahl); stroke: var(--mat-baustahl-linie); stroke-width: 1.4; stroke-linejoin: round;
+}
+.vb-tragend { fill: color-mix(in srgb, var(--mat-baustahl) 55%, var(--flaeche)); }
+.vb-blech {
+  fill: color-mix(in srgb, var(--mat-baustahl-linie) 45%, var(--mat-baustahl)); fill-opacity: .8;
+  stroke: var(--schrift); stroke-width: 1.4; stroke-linejoin: round;
+}
+.vb-naht { fill: var(--last); stroke: none; }
+.vb-schraube { fill: var(--flaeche); stroke: var(--schrift); stroke-width: 1.4; stroke-linejoin: round; }
+.vb-kante { fill: none; stroke: var(--mat-baustahl-linie); stroke-width: 1.1; }
+.vb-verdeckt { fill: none; stroke: var(--mat-baustahl-linie); stroke-width: 1.1; stroke-dasharray: 5 4; }
+.vb-achse { fill: none; stroke: var(--schrift-matt); stroke-width: 1; stroke-dasharray: 10 3 2 3; }
+.ist-zu-klein .gb-pfeil-schaft { stroke: var(--schlecht); stroke-width: 1.8; }
+.ist-zu-klein .gb-pfeil-spitze, .ist-zu-klein .gb-masstext { fill: var(--schlecht); }
+.ist-zu-klein .gb-masstext { font-weight: 700; }
+.vb-nicht { margin-top: 8px; font-size: 12px; color: var(--schrift-matt); }
+.vb-nicht ul { margin: 2px 0 0; padding-left: 18px; }

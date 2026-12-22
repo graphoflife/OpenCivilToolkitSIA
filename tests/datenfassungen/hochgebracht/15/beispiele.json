@@ -1,5 +1,5 @@
 {
-  "datenfassung": 17,
+  "datenfassung": 18,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2353,6 +2353,7 @@
           "beschreibung": ""
         }
       ],
+      "verbindungen": [],
       "mauerwerke": [
         {
           "vergeben": {
@@ -13599,6 +13600,7 @@
           "beschreibung": ""
         }
       ],
+      "verbindungen": [],
       "mauerwerke": [
         {
           "vergeben": {
@@ -18681,6 +18683,7 @@
         }
       ],
       "fachwerkmodelle": [],
+      "verbindungen": [],
       "mauerwerke": [],
       "grundbrueche": [],
       "setzungen": [],

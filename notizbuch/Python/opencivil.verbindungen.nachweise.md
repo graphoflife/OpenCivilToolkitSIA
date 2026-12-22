@@ -1,0 +1,295 @@
+---
+erzeugt: db6bafb0188f
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/verbindungen/nachweise.py
+> die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
+> Paket [[opencivil.verbindungen]] · [Quelltext](../../opencivil/verbindungen/nachweise.py)
+
+## VERANTWORTUNG
+
+Je Frage ein Nachweis mit einem Erfüllungsgrad je Kombination, aus den
+Bausteinen ([[opencivil.verbindungen.bausteine|.bausteine]]) und dem, was in ihnen wirkt:
+
+- Abscheren der Schrauben, (73) bis (75);
+- Lochleibung in den Blechen, (76);
+- Riss durch die Löcher: der Nettoquerschnitt, (39) und (82), und der Block,
+  der ausreisst, (83);
+- das volle Blech unter N, V und M: die Vergleichsspannung, (6);
+- die Kehlnaht, (87) und (88);
+- der Steg, an den das Blech geschweisst ist, auf Schub.
+
+Mehrere Bleche und Risse sind eine Frage: es zählt, was am meisten
+ausgenützt ist, und nur das steht im Urteil.
+
+
+## NACH VORGABE, NICHT NACHGESCHLAGEN
+
+Lochleibung unter schräger Kraft quadratisch, V und N an einem Riss linear
+zusammengezählt, das Moment in der Lochreihe elastisch mit dem Wert von
+(39), und die Schubspannung im vollen Blech gleichmässig verteilt, zusammen
+mit der grössten Normalspannung. Alles auf der sicheren Seite ausser der
+gleichmässigen Schubspannung: elastisch ist sie in der Mitte das 1.5-fache,
+dort aber ohne Biegespannung.
+
+
+## EINHEITEN
+
+SI-Basis.
+
+## Inhalt
+
+### Ausnuetzung
+
+```python
+class Ausnuetzung(NamedTuple)
+```
+
+Ein Ort und was dort gegeneinander steht.
+
+- `ort: str`
+- `vergleich: Vergleich`
+
+### massgebend
+
+```python
+def massgebend(orte: Sequence[Ausnuetzung]) -> Fallausgang
+```
+
+Der Ort mit dem kleinsten Erfüllungsgrad.
+
+### summe
+
+```python
+def summe(p: Protokoll, w: Zwischenwerte, name: str, paare: Sequence[Tuple[Wert, Wert]]) -> Optional[Vergleich]
+```
+
+Einwirkungen gegen ihre Widerstände: eine allein steht direkt dagegen,
+mehrere zählen linear zusammen und stehen gegen eins. `None`: keine.
+
+### Verbindungsnachweis
+
+```python
+class Verbindungsnachweis(Bauteilnachweis)
+```
+
+Ein Nachweis einer Verbindung: `bauteil` stellt die Bausteine, je Kombination ein Grad.
+
+- `UNBEREIT = T('Die Masse passen nicht zusammen.')`
+
+#### Verbindungsnachweis.ein_teil
+
+```python
+def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, teil: Any, vorweg: Any) -> Fallausgang
+```
+
+#### Verbindungsnachweis.fall
+
+```python
+def fall(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, wirkung: Wirkung) -> Fallausgang
+```
+
+### wirkt
+
+```python
+def wirkt(s: Schnittkraefte) -> bool
+```
+
+### Abscheren
+
+```python
+class Abscheren(Verbindungsnachweis)
+```
+
+Die am stärksten belastete Schraube auf Abscheren.
+
+- `THEMA = T('Abscheren der Schrauben')`
+- `ART = 'Fv'`
+- `FELD = 'abscheren'`
+
+#### Abscheren.fall
+
+```python
+def fall(self, e, p, w, b, wirkung) -> Fallausgang
+```
+
+### schraubenkraft_schreiben
+
+```python
+def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, b: Any, wirkung: Wirkung) -> Tuple[Wert, Wert]
+```
+
+Die Anteile längs N und längs V in der am stärksten belasteten Schraube, als Beträge.
+
+### Lochleibung
+
+```python
+class Lochleibung(Verbindungsnachweis)
+```
+
+Der Druck der Schrauben auf die Lochwand, je Blech.
+
+- `THEMA = T('Lochleibung')`
+- `ART = 'Fb'`
+- `FELD = 'lochleibung'`
+
+#### Lochleibung.fall
+
+```python
+def fall(self, e, p, w, b, wirkung) -> Fallausgang
+```
+
+### Lochriss
+
+```python
+class Lochriss(Verbindungsnachweis)
+```
+
+Das Blech reisst durch die Löcher: der Nettoquerschnitt oder ein Block.
+
+- `THEMA = T('Riss durch die Löcher')`
+- `ART = 'net'`
+- `FELD = 'lochriss'`
+
+#### Lochriss.fall
+
+```python
+def fall(self, e, p, w, b, wirkung) -> Fallausgang
+```
+
+#### Lochriss._schwaechster
+
+```python
+def _schwaechster(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, blech: Lochblech, quer: bool) -> Wert
+```
+
+Der kleinste Widerstand der Risse in einer Richtung.
+
+#### Lochriss._riss
+
+```python
+@staticmethod
+def _riss(e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, blech: Lochblech, r: Riss) -> Wert
+```
+
+Der Widerstand entlang eines Risses, mit seinen Flächen.
+
+#### Lochriss._lochreihe
+
+```python
+@staticmethod
+def _lochreihe(e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, blech: Lochblech, N: Wert, s: Schnittkraefte) -> List[Ausnuetzung]
+```
+
+Zug und das Moment der Schrauben in der äussersten Lochreihe, elastisch im Nettoquerschnitt.
+
+### Blechspannung
+
+```python
+class Blechspannung(Verbindungsnachweis)
+```
+
+Das volle Blech unter N, V und M: die Vergleichsspannung.
+
+- `THEMA = T('Spannung im Blech')`
+- `ART = 'sig'`
+- `FELD = 'blech'`
+
+#### Blechspannung.fall
+
+```python
+def fall(self, e, p, w, b, wirkung) -> Fallausgang
+```
+
+### Kehlnaht
+
+```python
+class Kehlnaht(Verbindungsnachweis)
+```
+
+Zwei Kehlnähte unter N, V und M: die Kraft je Länge am äussersten Punkt.
+
+- `THEMA = T('Kehlnaht')`
+- `ART = 'Fw'`
+- `FELD = 'kehlnaht'`
+
+#### Kehlnaht.fall
+
+```python
+def fall(self, e, p, w, b, wirkung) -> Fallausgang
+```
+
+### Stegschub
+
+```python
+class Stegschub(Verbindungsnachweis)
+```
+
+Der Steg, auf den das Blech geschweisst ist: V fliesst beidseits des
+Blechs in ihn. Zug oder ein Moment biegen ihn quer zu seiner Ebene; dafür
+gibt die SIA 263 keine Formel.
+
+- `THEMA = T('Steg am Blech')`
+- `ART = 'Vw'`
+- `FELD = 'steg'`
+
+#### Stegschub.fall
+
+```python
+def fall(self, e, p, w, b, wirkung) -> Fallausgang
+```
+
+
+## Konstanten
+
+- `REFERENZ_GLEICHGEWICHT = 'SIA 263:2013, 6.6.3.1'`
+- `REFERENZ_NETTOZUG = 'SIA 263:2013, 5.1.2.1, (39)'`
+- `REFERENZ_NETTOSCHUB = 'SIA 263:2013, 6.2.4.3, (82)'`
+- `REFERENZ_BLOCK = 'SIA 263:2013, 6.2.4.3, (83)'`
+- `REFERENZ_VERGLEICH = 'SIA 263:2013, 4.3.5.4, (6)'`
+- `REFERENZ_SCHUB = 'SIA 263:2013, 5.1.4.1'`
+- `NICHTS = 1e-06` – Unter dieser Kraft oder diesem Moment wirkt nichts, N und Nm.
+- `OHNE = Fallausgang(ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)`
+- `NACHWEISE = (Abscheren, Lochleibung, Lochriss, Blechspannung, Kehlnaht, Stegschub)` – Alle Nachweise, in der Folge ihrer Herleitung.
+
+## Braucht
+
+- [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
+- [[opencivil.core.nachweis]]
+- [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
+- [[opencivil.core.wert]]
+- [[opencivil.nachweis.bauteilnachweis]]
+- [[opencivil.verbindungen.bausteine]]
+- [[opencivil.verbindungen.gruppe]]
+- [[opencivil.verbindungen.mittel.kehlnaht]]
+- [[opencivil.verbindungen.mittel.schraube]]
+
+## Gebraucht von
+
+- [[opencivil.projekt.aufbau.verbindung]]
+- [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.bauteil]]
+
+## Formeln aus diesem Modul
+
+- [[Ausnützung, linear zusammengezählt]] · `summe`
+- [[Ausreissen eines Blocks]] · `Lochriss._riss`
+- [[Biegung im Nettoquerschnitt]] · `Lochriss._lochreihe`
+- [[Bruttofläche einer Scherlinie]] · `Lochriss._riss`
+- [[Kraft einer Schraube]] · `Abscheren.fall`
+- [[Lochleibung unter schräger Kraft]] · `Lochleibung._schraeg`
+- [[Naht unter N und M, je Länge]] · `Kehlnaht.fall`
+- [[Naht unter V, je Länge]] · `Kehlnaht.fall`
+- [[Nettofläche einer Risslinie]] · `Lochriss._riss`
+- [[Normalspannung im Rechteck]] · `Blechspannung.fall`
+- [[Resultierende in einer Kehlnaht]] · `Kehlnaht.fall`
+- [[Schraubenkraft, elastisch verteilt]] · `schraubenkraft_schreiben`
+- [[Schub im Nettoquerschnitt]] · `Lochriss._riss`
+- [[Schub im Steg am Blech]] · `Stegschub.fall`
+- [[Schubspannung im Rechteck]] · `Blechspannung.fall`
+- [[Vergleichsspannung im Blech]] · `Blechspannung.fall`
+- [[Zug im Nettoquerschnitt]] · `Lochriss._lochreihe`

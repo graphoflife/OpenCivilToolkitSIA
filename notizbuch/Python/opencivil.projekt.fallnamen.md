@@ -1,5 +1,5 @@
 ---
-erzeugt: 13689f005b76
+erzeugt: 28b71024244f
 art: modul
 tags: [modul]
 ---
@@ -107,3 +107,4 @@ def _grund(self, name: str, andere: Iterable[Benannt]) -> str
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.projekt.verbindung]]

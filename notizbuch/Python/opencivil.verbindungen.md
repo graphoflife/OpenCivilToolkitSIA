@@ -1,0 +1,30 @@
+---
+erzeugt: e2a72ecac30d
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/verbindungen/__init__.py
+> Verbindungen: wie Träger, Stützen und Bleche zusammenhängen.
+> Paket [[opencivil]] · [Quelltext](../../opencivil/verbindungen/__init__.py)
+
+## VERANTWORTUNG
+
+Die Verbindungsmittel mit ihren Tabellen ([[opencivil.verbindungen.mittel|.mittel]]), das Schraubenbild
+([[opencivil.verbindungen.gruppe|.gruppe]]), die Bausteine ([[opencivil.verbindungen.bausteine|.bausteine]]) und die Nachweise, die nur
+sie kennen ([[opencivil.verbindungen.nachweise|.nachweise]]), und je Art ein Modul, das sie zusammenstellt
+([[opencivil.verbindungen.arten|.arten]]). Was ein Anschluss im Rechenwerk ist, steht in [[opencivil.verbindungen.bauteil|.bauteil]].
+
+Eine neue Art ist ein Modul in [[opencivil.verbindungen.arten|.arten]]; ein neuer Nachweis fragt einen
+Baustein, nie die Art.
+
+## Module
+
+- [[opencivil.verbindungen.arten]] – je Art einer Verbindung ein Modul.
+- [[opencivil.verbindungen.bausteine]] – woraus eine Verbindung für ihre Nachweise besteht.
+- [[opencivil.verbindungen.bauteil]] – eine Verbindung im Rechenwerk.
+- [[opencivil.verbindungen.gruppe]] – ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.
+- [[opencivil.verbindungen.hilfe]] – die Hilfe je Kapitel der Maske einer Verbindung.
+- [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
+- [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
+- [[opencivil.verbindungen.uebersicht]] – was über der Nachweistabelle einer Verbindung steht.
+- [[opencivil.verbindungen.zeichnung]] – woraus das Bild einer Verbindung besteht.

@@ -1,6 +1,6 @@
 # Beispiel
 
-433 calcoli eseguiti, 584 valori determinati.
+454 calcoli eseguiti, 604 valori determinati.
 
 ## Sviluppo
 
@@ -158,6 +158,42 @@ $$
 
 $$
 \rho_a = 7850\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+**Limite di snervamento** *(SIA 263:2013, 3.2.2.3, tabella 1)*
+
+$$
+f_y = 355\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione tangenziale di snervamento** *(SIA 263:2013, 3.2.2.3, tabella 1)*
+
+$$
+\tau_y = 205\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Resistenza alla trazione** *(SIA 263:2013, 3.2.2.3, tabella 1)*
+
+$$
+f_u = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Coefficiente di resistenza per verifiche di resistenza e di stabilità** *(SIA 263:2013, 4.1.3)*
+
+$$
+\gamma_{M1} = 1.05
+$$
+
+**Valore di dimensionamento del limite di snervamento** *(SIA 263:2013, 4.1.1, (1); 4.1.3)*
+
+$$
+f_{yd} = \frac{f_y}{\gamma_{M1}} = \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Coefficiente di resistenza per mezzi d’unione e sezione netta** *(SIA 263:2013, 4.1.3)*
+
+$$
+\gamma_{M2} = 1.25
 $$
 
 ### Liquido: Acqua
@@ -3969,6 +4005,392 @@ $$
 | $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
 | $\sum F_z$ | $-25.936$ | $25.936$ | $0.000$ | kN |
 | $\sum M_0$ | $-201.327$ | $201.327$ | $0.000$ | kNm |
+
+### Piatto d’attacco: Trave su pilastro
+
+**Bulloni sovrapposti**
+
+$$
+n_1 = 3
+$$
+
+**Distanza verticale dei bulloni** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Distanza dal bordo nella lamiera in alto e in basso** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Distanza nella lamiera fino alla sua estremità** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+e_2 = 40\,\mathrm{mm}
+$$
+
+**Distanza nell’anima fino all’estremità della trave** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+e_T = 40\,\mathrm{mm}
+$$
+
+**Spessore del piatto d’attacco**
+
+$$
+t = 10\,\mathrm{mm}
+$$
+
+**Gioco tra la trave e l’elemento costruttivo portante**
+
+$$
+g = 10\,\mathrm{mm}
+$$
+
+**Spessore della saldatura d’angolo, su ogni lato della lamiera**
+
+$$
+a = 7\,\mathrm{mm}
+$$
+
+**Resistenza alla trazione del metallo d’apporto** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Forma
+
+IPE 300 su HEA 200, ala del pilastro: un piatto d’attacco con 3 bulloni M20 8.8, con una sola superficie di taglio.
+
+**Altezza della lamiera**
+
+$$
+h_p = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1 = \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 200\,\mathrm{mm}
+$$
+
+**Braccio di leva tra la saldatura e i bulloni** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+z = g + e_T = 10\,\mathrm{mm} + 40\,\mathrm{mm} = 50\,\mathrm{mm}
+$$
+
+> **Ipotesi:** La cerniera può trovarsi presso la saldatura o nei bulloni: entrambi portano V · z, ciascuno per sé.
+
+#### Non verificato
+
+Il pilastro stesso, compreso il suo momento dovuto al collegamento accanto al suo asse.
+
+Lo scostamento tra il centro dell’anima e il centro della lamiera.
+
+L’instabilità flessionale della lamiera in compressione.
+
+Lo svergolamento della trave: la lamiera la trattiene solo dove si trova.
+
+Fatica, terremoto e incendio.
+
+### Taglio dei bulloni
+
+#### Taglio dei bulloni – GZT
+
+**Componente lungo la trave, da N e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{5\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 41.7\,\mathrm{kN}
+$$
+
+**Componente lungo la forza di taglio, da V e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{100\,\mathrm{kN}}{3} + \frac{5\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 33.3\,\mathrm{kN}
+$$
+
+**Forza del bullone più sollecitato**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(41.7\,\mathrm{kN}\right)^{2} + \left(33.3\,\mathrm{kN}\right)^{2}} = 53.4\,\mathrm{kN}
+$$
+
+**Resistenza alla trazione del bullone, classe di resistenza 8.8** *(SIA 263:2013, 3.4.2, tabella 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Sezione resistente M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Resistenza a taglio di un bullone, per superficie di taglio** *(SIA 263:2013, tabella 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Forza del bullone contro resistenza a taglio**
+
+$$
+F_{v,Ed} = 53.4\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fv,\text{GZT}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{53.4\,\mathrm{kN}} = 1.76 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Rifollamento
+
+#### Rifollamento – GZT
+
+**Componente lungo la trave, da N e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{5\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 41.7\,\mathrm{kN}
+$$
+
+**Componente lungo la forza di taglio, da V e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{100\,\mathrm{kN}}{3} + \frac{5\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 33.3\,\mathrm{kN}
+$$
+
+**Anima della trave: rifollamento lungo la trave** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 89.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Anima della trave: rifollamento lungo la forza di taglio** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 109.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Anima della trave: le due direzioni insieme**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{41.7\,\mathrm{kN}}{89.5\,\mathrm{kN}}\right)^{2} + \left(\frac{33.3\,\mathrm{kN}}{109.7\,\mathrm{kN}}\right)^{2}} = 0.556
+$$
+
+**Piatto d’attacco: rifollamento lungo la trave** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Piatto d’attacco: rifollamento lungo la forza di taglio** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Piatto d’attacco: le due direzioni insieme**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{41.7\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2} + \left(\frac{33.3\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2}} = 0.423
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{1}{\eta_w} = \frac{1}{0.556} = 1.80 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Rottura attraverso i fori
+
+#### Rottura attraverso i fori – GZT
+
+**Anima della trave: Taglio attraverso la fila di fori**
+
+$$
+\begin{aligned}
+  A_{v,w,v} &= \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w \\
+  &= \left(278.6\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} \\
+  &= 1509\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Anima della trave: Taglio attraverso la fila di fori** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1509\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 320\,\mathrm{kN}
+$$
+
+**Anima della trave: un blocco si strappa, sotto V**
+
+$$
+A_{t,w,b} = \left(l_{t,w,b} - n_{t,w,b} \cdot d_0\right) \cdot t_w = \left(40\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} = 206\,\mathrm{mm}^{2}
+$$
+
+**Anima della trave: area di taglio, senza dedurre i fori**
+
+$$
+A_{v,w,b} = l_{v,w,b} \cdot t_w = 199.3\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} = 1415\,\mathrm{mm}^{2}
+$$
+
+**Anima della trave: un blocco si strappa, sotto V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,w,b} &= \frac{0.9 \cdot f_u \cdot A_{t,w,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,w,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 206\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1415\,\mathrm{mm}^{2}}{1.25} \\
+  &= 307.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Piatto d’attacco: Taglio attraverso la fila di fori**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(200\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 1340\,\mathrm{mm}^{2}
+$$
+
+**Piatto d’attacco: Taglio attraverso la fila di fori** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_u \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 284.1\,\mathrm{kN}
+$$
+
+**Piatto d’attacco: un blocco si strappa, sotto V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(40\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 290\,\mathrm{mm}^{2}
+$$
+
+**Piatto d’attacco: area di taglio, senza dedurre i fori**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 160\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+$$
+
+**Piatto d’attacco: un blocco si strappa, sotto V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_u \cdot A_{t,p,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 290\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 368.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Piatto d’attacco: modulo di resistenza senza i fori**
+
+$$
+W_{net} = 50.6\,\mathrm{cm}^{3}
+$$
+
+**Piatto d’attacco: flessione nella fila di fori** *(per impostazione)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 50.6\,\mathrm{cm}^{3}}{1.25} = 18.57\,\mathrm{kNm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{net,\text{GZT}} = \frac{V_{Rd,p,v}}{V_{Ed}} = \frac{284.1\,\mathrm{kN}}{100\,\mathrm{kN}} = 2.84 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Tensione nella lamiera
+
+#### Tensione nella lamiera – GZT
+
+**Tensione normale massima nella lamiera**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 5\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 75\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione tangenziale nella lamiera, distribuita uniformemente**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{100\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(75\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(50\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 114.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente contro limite di snervamento**
+
+$$
+\sigma_{v,Ed} = 114.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{114.6\,\mathrm{N}/\mathrm{mm}^{2}} = 2.95 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Saldatura d’angolo
+
+#### Saldatura d’angolo – GZT
+
+**Per saldatura nel punto estremo, da N e M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{0\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 5\,\mathrm{kNm}}{2 \cdot \left(200\,\mathrm{mm}\right)^{2}} = 375\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Per saldatura, da V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{100\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} = 250\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Risultante per lunghezza** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(375\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(250\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 451\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata nella gola** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 7\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1714\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata lungo il lato** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 7\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 2249\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza contro resistenza della saldatura**
+
+$$
+F_{Ed} = 451\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1714\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1714\,\mathrm{N}/\mathrm{mm}}{451\,\mathrm{N}/\mathrm{mm}} = 3.80 \quad \Rightarrow \quad \text{soddisfatto}
+$$
 
 ### Rottura del terreno di fondazione: Fundament Stütze
 
@@ -11512,6 +11934,152 @@ $$
 v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}
 $$
 
+### Acciaio da costruzione
+
+**Valore di dimensionamento del limite di snervamento** *(SIA 263:2013, 4.1.1, (1); 4.1.3)*
+
+$$
+f_{yd} = \frac{f_y}{\gamma_{M1}}
+$$
+
+### Collegamenti
+
+**Altezza della lamiera**
+
+$$
+h_p = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1
+$$
+
+**Braccio di leva tra la saldatura e i bulloni** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+z = g + e_T
+$$
+
+### Taglio dei bulloni
+
+**Componente lungo la trave, da N e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}}
+$$
+
+**Forza del bullone più sollecitato**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}}
+$$
+
+**Resistenza a taglio di un bullone, per superficie di taglio** *(SIA 263:2013, tabella 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
+$$
+
+### Rifollamento
+
+**Anima della trave: rifollamento lungo la trave** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+F_{b,Rd,w,x} = 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w
+$$
+
+**Anima della trave: rifollamento lungo la forza di taglio** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+F_{b,Rd,w,z} = 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w
+$$
+
+**Anima della trave: le due direzioni insieme**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}}
+$$
+
+### Rottura attraverso i fori
+
+**Anima della trave: Taglio attraverso la fila di fori**
+
+$$
+A_{v,w,v} = \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w
+$$
+
+**Anima della trave: Taglio attraverso la fila di fori** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}}
+$$
+
+**Anima della trave: area di taglio, senza dedurre i fori**
+
+$$
+A_{v,w,b} = l_{v,w,b} \cdot t_w
+$$
+
+**Anima della trave: un blocco si strappa, sotto V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+R_{Rd,w,b} = \frac{0.9 \cdot f_u \cdot A_{t,w,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,w,b}}{\gamma_{M2}}
+$$
+
+**Piatto d’attacco: flessione nella fila di fori** *(per impostazione)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}}
+$$
+
+### Tensione nella lamiera
+
+**Tensione normale massima nella lamiera**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}}
+$$
+
+**Tensione tangenziale nella lamiera, distribuita uniformemente**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p}
+$$
+
+**Tensione equivalente** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}}
+$$
+
+### Saldatura d’angolo
+
+**Per saldatura nel punto estremo, da N e M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}}
+$$
+
+**Per saldatura, da V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w}
+$$
+
+**Risultante per lunghezza** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata nella gola** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata lungo il lato** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}}
+$$
+
 ### Fondazione
 
 **Angolo di attrito interno, valore di dimensionamento** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -12697,6 +13265,28 @@ Nessuna verifica eseguita.
 | Vento, longitudinale | $Q_{k,2}$ | $83.7\,\mathrm{kN}$ |
 | Vento, verticale | $Q_{k,3}$ | $-174.6\,\mathrm{kN}$ |
 
+### Trave su pilastro
+
+**Dati del collegamento**
+
+$$
+t = 10\,\mathrm{mm} \qquad a = 7\,\mathrm{mm} \qquad g = 10\,\mathrm{mm} \qquad e_T = 40\,\mathrm{mm} \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M nei bulloni [kNm] | M presso la saldatura [kNm] |
+| :--- | ---: | ---: | ---: | ---: |
+| GZT | $100.0$ | $0.0$ | $5.00$ | $5.00$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Taglio dei bulloni | GZT | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 53.4\,\mathrm{kN}$ | $1.76$ |
+| Rifollamento | GZT | $1 = 1$ | $\eta_w = 0.556$ | $1.80$ |
+| Rottura attraverso i fori | GZT | $V_{Rd,p,v} = 284.1\,\mathrm{kN}$ | $V_{Ed} = 100.0\,\mathrm{kN}$ | $2.84$ |
+| Tensione nella lamiera | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 114.6\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.95$ |
+| Saldatura d’angolo | GZT | $F_{w,Rd} = 1714\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 451\,\mathrm{N}/\mathrm{mm}$ | $3.80$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -13013,7 +13603,13 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Spessore dell’anima, HEA 300 | $t_w$ | $8.5$ | mm | Valore predefinito |
 | Accelerazione di gravità | $g$ | $10$ | m/s² | Valore predefinito |
 | Modulo di elasticità dell’acciaio da costruzione | $E_a$ | $210000$ | N/mm² | Valore predefinito |
+| Resistenza alla trazione | $f_u$ | $510$ | N/mm² | Valore predefinito |
+| Limite di snervamento | $f_y$ | $355$ | N/mm² | Valore predefinito |
+| Valore di dimensionamento del limite di snervamento | $f_{yd}$ | $338$ | N/mm² | calcolato |
+| Coefficiente di resistenza per verifiche di resistenza e di stabilità | $\gamma_{M1}$ | $1.05$ |  | Valore predefinito |
+| Coefficiente di resistenza per mezzi d’unione e sezione netta | $\gamma_{M2}$ | $1.25$ |  | Valore predefinito |
 | Massa volumica dell’acciaio da costruzione | $\rho_a$ | $7850$ | kg/m³ | Valore predefinito |
+| Tensione tangenziale di snervamento | $\tau_y$ | $205$ | N/mm² | Valore predefinito |
 | Valore di dimensionamento del modulo di elasticità | $E_{cd}$ | $28016$ | N/mm² | calcolato |
 | Valore medio del modulo di elasticità | $E_{cm}$ | $33620$ | N/mm² | calcolato |
 | Deformazione specifica alla fine del ramo ascendente | $\varepsilon_{c1d}$ | $2$ | ‰ | Valore predefinito |
@@ -13570,3 +14166,17 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Sovraccarico permanente sul terreno | $q_G$ | $0$ | kN/m² | Valore predefinito |
 | Sovraccarico variabile sul terreno | $q_Q$ | $10$ | kN/m² | Valore predefinito |
 | Profondità del piano di posa della fondazione sotto il terreno davanti | $t$ | $1$ | m | Valore predefinito |
+| Spessore della saldatura d’angolo, su ogni lato della lamiera | $a$ | $7$ | mm | Valore predefinito |
+| Distanza dal bordo nella lamiera in alto e in basso | $e_1$ | $40$ | mm | Valore predefinito |
+| Distanza nella lamiera fino alla sua estremità | $e_2$ | $40$ | mm | Valore predefinito |
+| Distanza nell’anima fino all’estremità della trave | $e_T$ | $40$ | mm | Valore predefinito |
+| Resistenza alla trazione del metallo d’apporto | $f_{uE}$ | $510$ | N/mm² | Valore predefinito |
+| Gioco tra la trave e l’elemento costruttivo portante | $g$ | $10$ | mm | Valore predefinito |
+| Grado di conformità Taglio dei bulloni – GZT | $\alpha_{Fv,\text{GZT}}$ | $1.76$ |  | calcolato |
+| Grado di conformità Tensione nella lamiera – GZT | $\alpha_{sig,\text{GZT}}$ | $2.95$ |  | calcolato |
+| Grado di conformità Saldatura d’angolo – GZT | $\alpha_{Fw,\text{GZT}}$ | $3.80$ |  | calcolato |
+| Grado di conformità Rifollamento – GZT | $\alpha_{Fb,\text{GZT}}$ | $1.80$ |  | calcolato |
+| Grado di conformità Rottura attraverso i fori – GZT | $\alpha_{net,\text{GZT}}$ | $2.84$ |  | calcolato |
+| Distanza verticale dei bulloni | $p_1$ | $60$ | mm | Valore predefinito |
+| Bulloni sovrapposti | $n_1$ | $3$ |  | Valore predefinito |
+| Spessore del piatto d’attacco | $t$ | $10$ | mm | Valore predefinito |

@@ -1,5 +1,5 @@
 ---
-erzeugt: bc1b928eb2d2
+erzeugt: 7f40ef072992
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -351,6 +351,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.schnee_wind]] – ein Gebäude mit Schnee und Wind wird Rechnung.
       - [[opencivil.projekt.aufbau.setzung]] – eine Setzungsberechnung wird Rechnung.
       - [[opencivil.projekt.aufbau.stuetzmauer]] – eine Stützmauer wird Rechnung.
+      - [[opencivil.projekt.aufbau.verbindung]] – eine Verbindung wird Rechnung.
       - [[opencivil.projekt.aufbau.zeichnung]] – was die Zeichnungen in der Ebene gleich lesen.
     - [[opencivil.projekt.aus_schnee_wind]] – eine Last, die aus der App «Schnee und Wind» oder aus der Nutzung kommt.
     - [[opencivil.projekt.aus_system]] – was eine Querschnittsanalyse aus einem Balkensystem nimmt.
@@ -365,6 +366,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.beispiele_fundament]] – die Fundamente des Prüfprojekts.
     - [[opencivil.projekt.beispiele_mauerwerk]] – die Wände des Prüfprojekts.
     - [[opencivil.projekt.beispiele_stuetzmauer]] – die Stützmauern des Prüfprojekts.
+    - [[opencivil.projekt.beispiele_verbindung]] – die Verbindungen des Prüfprojekts.
     - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
     - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
     - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
@@ -408,6 +410,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.staebe]] – der Baukasten eines Stabwerks, eben und im Raum.
     - [[opencivil.projekt.stuetzmauer]] – eine Stützmauer, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
+    - [[opencivil.projekt.verbindung]] – Verbindungen, wie die Oberflaeche sie beschreibt.
 - [[opencivil.querschnitt]] – die Querschnitte: die Platte und der gezeichnete.
     - [[opencivil.querschnitt.abtrennen]] – was ein Schnitt vom Querschnitt abtrennt.
     - [[opencivil.querschnitt.analyse]] – der gezeichnete Querschnitt als Bauteil im Rechenwerk.
@@ -486,6 +489,20 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.stuetzmauer.schnitte]] – die Schnitte in Wand und Fussplatte einer Winkelstützmauer.
     - [[opencivil.stuetzmauer.uebersicht]] – was über der Nachweistabelle einer Stützmauer steht.
     - [[opencivil.stuetzmauer.unbewehrt]] – die Nachweise im Beton einer Schwergewichtsmauer.
+- [[opencivil.verbindungen]] – Verbindungen: wie Träger, Stützen und Bleche zusammenhängen.
+  - [[opencivil.verbindungen.arten]] – je Art einer Verbindung ein Modul.
+      - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
+      - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
+    - [[opencivil.verbindungen.bausteine]] – woraus eine Verbindung für ihre Nachweise besteht.
+    - [[opencivil.verbindungen.bauteil]] – eine Verbindung im Rechenwerk.
+    - [[opencivil.verbindungen.gruppe]] – ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.
+    - [[opencivil.verbindungen.hilfe]] – die Hilfe je Kapitel der Maske einer Verbindung.
+  - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
+      - [[opencivil.verbindungen.mittel.kehlnaht]] – was eine Kehlnaht trägt.
+      - [[opencivil.verbindungen.mittel.schraube]] – Schrauben im Stahlbau: Tabellen und Widerstände.
+    - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
+    - [[opencivil.verbindungen.uebersicht]] – was über der Nachweistabelle einer Verbindung steht.
+    - [[opencivil.verbindungen.zeichnung]] – woraus das Bild einer Verbindung besteht.
 - [[opencivil.verbund]] – Verbundbau nach SIA 264:2014.
     - [[opencivil.verbund.blechdecke]] – Blechverbunddecken nach SIA 264:2014, 5.4.
     - [[opencivil.verbund.duebel]] – Kopfbolzenduebel nach SIA 264:2014, 6.1.
@@ -523,6 +540,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.web.systemkatalog]] – was die Oberflaeche an einem Balkensystem waehlen laesst.
     - [[opencivil.web.uebersetzt]] – das Uebersetzte fuer den naechsten Start.
     - [[opencivil.web.umschlag]] – wie eine Antwort an die Oberfläche verpackt wird.
+    - [[opencivil.web.verbindungsdaten]] – was die Oberfläche von einer Verbindung zeichnet.
     - [[opencivil.web.werkstoffkurven]] – die Spannung-Dehnung-Linie je Material, als JSON.
     - [[opencivil.web.zeichendaten]] – was die Oberflaeche je Bauteil zeichnet, nach seiner Art.
     - [[opencivil.web.zeichengeometrie]] – die Zeichnung einer Querschnittsanalyse, wie der Kern sie sieht.

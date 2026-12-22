@@ -1,0 +1,180 @@
+"""
+Die App «Verbindungen»: der Eintrag mit seinen Vorgaben, wie er gebaut wird
+-- rot, wo etwas nicht zusammenpasst --, das Bild, der Katalog und die
+Beispiele. Die Rechnung selbst prüft tests/test_verbindungen.py.
+"""
+
+import json
+import unittest
+
+from opencivil.projekt import Projekt
+from opencivil.projekt.beispiele import pruefprojekt
+from opencivil.projekt.lesen import widersprueche
+from opencivil.projekt.verbindung import VerbindungEintrag
+from opencivil.web import dienst, katalogdaten
+
+
+def anschluss(V=100.0, N=0.0, stahl="S235", **felder):
+    """Ein Projekt mit einem Fahnenblech der Vorgaben, alles aus demselben Stahl."""
+    p = Projekt(name="Probe")
+    s = p.baustahl(stahl).kennung
+    v = p.verbindung("Knoten", stahl_traeger=s, stahl_tragend=s, stahl_blech=s, **felder)
+    v.kombination("GZT", V=V, N=N)
+    return p, v
+
+
+def gerechnet(p):
+    antwort = dienst.bearbeite("rechnen", {"projekt": p.als_dict()})
+    assert antwort.status == 200, antwort.daten
+    return antwort.daten
+
+
+def _je_nachweis(daten, v, was):
+    return {u["name"].split(" – ")[0]: u[was] for u in daten["urteile"]
+            if u["raum"].startswith(f"verbindung.{v.kennung}.")}
+
+
+def urteile(daten, v):
+    """Je Nachweis einer Verbindung mit einer Kombination sein Erfüllungsgrad; «–» wird zu nan."""
+    return {n: float(g.replace("∞", "inf").replace("–", "nan"))
+            for n, g in _je_nachweis(daten, v, "erfuellungsgrad").items()}
+
+
+def staende(daten, v):
+    return _je_nachweis(daten, v, "stand")
+
+
+def unfertig(p):
+    return {k: (u["grund"], u["falsch"]) for k, u in gerechnet(p)["unfertige"]["verbindungen"].items()}
+
+
+def zeichnung(p, v):
+    return dienst.ANFRAGEN["zeichnung"]({"projekt": p.als_dict(),
+                                         "kennung": v.kennung})["zeichnung"]
+
+
+def masse(z):
+    return {m["zeichen"]: m for s in z["sichten"] for m in s["masse"]}
+
+
+class TestEintrag(unittest.TestCase):
+
+    def test_neu_mit_dem_stahl_des_projekts(self):
+        """Wie «+» der Seite: der erste Baustahl, eine Kombination -- und sie rechnet."""
+        d = dienst.ANFRAGEN["eintrag_anlegen"]({"projekt": Projekt.neu().als_dict(),
+                                                "liste": "verbindungen"})
+        [v] = d["projekt"]["verbindungen"]
+        art = {m["kennung"]: m["art"] for m in d["projekt"]["materialien"]}
+        self.assertEqual({art[v[f"stahl_{r}"]] for r in ("traeger", "tragend", "blech")},
+                         {"baustahl"})
+        self.assertEqual([k["name"] for k in v["kombinationen"]], ["Kombination 1"])
+
+    def test_nur_i_profile(self):
+        for felder, wort in (({"tragend": "ROR 219.1 x 8"}, "ist kein I-Profil"),
+                             ({"traeger": "IPE 301"}, "IPE 301")):
+            with self.subTest(wort):
+                p, v = anschluss(**felder)
+                [fehler] = widersprueche(v, "Knoten")
+                self.assertTrue(fehler.falsch)
+                self.assertIn(wort, str(fehler))
+                [(_, falsch)] = unfertig(p).values()
+                self.assertTrue(falsch)
+
+    def test_die_regelabstaende_lassen_die_eigenen_stehen(self):
+        """Mit «Regelabständen» gelten die der Tabelle, die eingegebenen bleiben im Eintrag."""
+        v = VerbindungEintrag.neu("v1", "Knoten")
+        s = v.fahnenblech.schrauben
+        s.p_1, s.groesse = 75.0, type(s.groesse)("M24")
+        self.assertAlmostEqual(v.kernvorgaben()["p_1"].si, 0.070)
+        self.assertEqual(s.p_1, 75.0)
+        s.abstaende = type(s.abstaende)("eigene")
+        self.assertAlmostEqual(v.kernvorgaben()["p_1"].si, 0.075)
+
+
+class TestAufbau(unittest.TestCase):
+
+    def test_was_nicht_zusammenpasst_ist_falsch(self):
+        """Je ein Mass, das nicht geht, und was die Meldung dazu nennt."""
+        eigene = {"abstaende": "eigene"}
+        for felder, teile in (
+                ({"fahnenblech": {"schrauben": {**eigene, "e_2": 20.0}}}, ("e_2", "25 mm")),
+                ({"fahnenblech": {"schrauben": {**eigene, "p_1": 40.0}}}, ("p_1", "45 mm")),
+                ({"fahnenblech": {"schrauben": {"reihen": 5}}}, ("320 mm hoch", "IPE 300")),
+                ({"tragend": "IPE 500", "fahnenblech": {"anschluss": "traegersteg"},
+                  "traeger": "IPE 450"}, ("passt nicht zwischen die Flansche", "ab 95 mm"))):
+            with self.subTest(teile[0]):
+                p, _ = anschluss(**felder)
+                [(grund, falsch)] = unfertig(p).values()
+                self.assertTrue(falsch)
+                for t in teile:
+                    self.assertIn(t, grund)
+
+    def test_ohne_stahl_fehlt_er_nur(self):
+        p = Projekt(name="Probe")
+        v = p.verbindung("Leer")
+        [(_, falsch)] = unfertig(p).values()
+        self.assertFalse(falsch)
+        self.assertEqual(list(unfertig(p)), [v.kennung])
+
+    def test_ohne_kombination_kein_nachweis(self):
+        p, v = anschluss()
+        v.kombinationen = []
+        self.assertEqual(urteile(gerechnet(p), v), {})
+
+
+class TestZeichnung(unittest.TestCase):
+
+    def test_ansicht_und_schnitt_mit_ihren_massen(self):
+        z = zeichnung(*anschluss())
+        self.assertEqual([s["titel"] for s in z["sichten"]], ["Ansicht", "Schnitt durch das Blech"])
+        m = masse(z)
+        self.assertLessEqual({"p_1", "e_1", "e_2", "e_T", "g", "z", "h_p"}, set(m))
+        for zeichen, laenge in (("z", 50.0), ("h_p", 200.0), ("e_2", 40.0)):
+            self.assertAlmostEqual(abs(m[zeichen]["bis"] - m[zeichen]["von"]), laenge)
+
+    def test_ein_zu_kleines_mass_steht_rot_im_bild(self):
+        """Rechnet der Anschluss nicht, zeigt das Bild ihn trotzdem -- und welches Mass zu klein ist."""
+        z = zeichnung(*anschluss(fahnenblech={"schrauben": {"abstaende": "eigene", "e_2": 20.0}}))
+        self.assertTrue(z["meldungen"])
+        self.assertEqual({k: m["mindestens"] for k, m in masse(z).items() if m["mindestens"]},
+                         {"e_2": 25.0})
+
+
+class TestKatalog(unittest.TestCase):
+
+    def test_die_wahlen_und_die_hilfe(self):
+        k = json.loads(json.dumps(katalogdaten.katalog()["verbindung"], default=str))
+        self.assertEqual([g["wert"] for g in k["groessen"]],
+                         ["M12", "M16", "M20", "M24", "M27", "M30"])
+        self.assertEqual([g["wert"] for g in k["klassen"]], ["4.6", "8.8", "10.9"])
+        self.assertEqual(list(k["hilfe"]), ["bauteile", "schrauben", "abstaende", "blech",
+                                            "kombinationen"])
+
+
+class TestBeispiele(unittest.TestCase):
+
+    def test_das_beispiel_ist_erfuellt(self):
+        p = Projekt.beispiel()
+        [v] = p.verbindungen
+        ist = urteile(gerechnet(p), v)
+        self.assertEqual(list(ist), ["Abscheren der Schrauben", "Lochleibung",
+                                     "Riss durch die Löcher", "Spannung im Blech", "Kehlnaht"])
+        self.assertGreaterEqual(min(ist.values()), 1.0)
+        # «Am knappsten sind die Schrauben, dicht gefolgt vom Loch im Steg»
+        self.assertEqual(sorted(ist, key=ist.get)[:2], ["Abscheren der Schrauben", "Lochleibung"])
+
+    def test_das_pruefprojekt(self):
+        """Erfüllt, erfüllt mit Zug, offen unter Druck, zu schwach -- und eines, das nicht rechnet."""
+        p = pruefprojekt()
+        daten = gerechnet(p)
+        je = {v.name: set(staende(daten, v).values()) for v in p.verbindungen}
+        self.assertEqual(je["Nebenträger am Hauptträger"], {"erfuellt"})
+        self.assertEqual(je["Träger mit Zug"], {"erfuellt"})
+        self.assertEqual(je["Träger unter Druck"], {"erfuellt", "offen"})
+        self.assertIn("verfehlt", je["Zu schwacher Anschluss"])
+        self.assertEqual(je["Zu nah am Rand"], set())
+        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True])
+
+
+if __name__ == "__main__":
+    unittest.main()

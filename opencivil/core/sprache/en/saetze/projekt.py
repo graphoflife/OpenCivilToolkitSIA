@@ -2150,4 +2150,79 @@ SAETZE: Dict[str, str] = {
             "{namen}: a combination now says what it applies to. Those with factors up to 1.0 are "
             "under [Gebrauchstauglichkeit:sg], characteristic, the others under "
             "[Tragsicherheit:sg]. The factors stay the same."),
+    "Abstand a_o": "Distance a_o",
+    "Abstand p_1": "Distance p_1",
+    "Abstand p_2": "Distance p_2",
+    "Bauzustand": "Construction stage",
+    "Dicke t": "Thickness t",
+    (
+        "Die Schrauben stehen nur 20 mm vom Ende des Blechs. So nah lässt die Norm sie nicht zu: "
+        "der Anschluss rechnet nicht, und im Bild steht das Mass rot."):
+        (
+            "The [Schraube:pl] are only 20 mm from the end of the [Blech:sg]. The [Norm:sg] does "
+            "not allow them that close: the connection is not calculated, and in the picture the "
+            "dimension is red."),
+    (
+        "Ein IPE 240 am Steg einer Stütze, mit einer Druckkraft. Das Knicken des Blechs rechnet "
+        "die App nicht, ebenso wenig die Biegung im Steg der Stütze: beides bleibt grau und nennt "
+        "den Grund."):
+        (
+            "An IPE 240 on the [Steg:sg] of [Stütze:a], with [Druckkraft:a]. The app does not "
+            "calculate [Knicken:sg] of the [Blech:sg], nor the [Biegung:sg] in the [Steg:sg] of "
+            "the [Stütze:sg]: both stay grey and state the reason."),
+    (
+        "Ein IPE 300 an einer HEA 200: ein Fahnenblech 200 × 10 mm, drei Schrauben M20 8.8 und "
+        "beidseits eine Kehlnaht von 7 mm, 100 kN Querkraft. Am knappsten sind die Schrauben, "
+        "dicht gefolgt vom Loch im Steg des Trägers. Erfüllt."):
+        (
+            "An IPE 300 on an HEA 200: [Fahnenblech:a] 200 × 10 mm, three M20 8.8 [Schraube:pl] "
+            "and on both sides [Kehlnaht:a] of 7 mm, 100 kN [Querkraft:sg]. The [Schraube:pl] have"
+            " the least reserve, closely followed by the hole in the [Steg:sg] of the [Träger:sg]."
+            " Satisfied."),
+    "Fahnenblech": "[Fahnenblech:Sg]",
+    "Kehlnaht a": "[Kehlnaht:Sg] a",
+    "Mit Wind": "With [Wind:sg]",
+    "Nebenträger am Hauptträger": "Secondary [Träger:sg] on main [Träger:sg]",
+    (
+        "Querkraft und Zug zusammen. Das Blech sitzt höher als die Mitte des Trägers, darum bringt"
+        " auch der Zug ein Moment in Schrauben und Naht. Erfüllt."):
+        (
+            "[Querkraft:Sg] and tension together. The [Blech:sg] sits higher than the middle of "
+            "the [Träger:sg], so the tension also causes [Moment:a] in the [Schraube:pl] and the "
+            "[Naht:sg]. Satisfied."),
+    "Randabstand e_1": "[Rand:Sg] distance e_1",
+    "Randabstand e_2": "[Rand:Sg] distance e_2",
+    "Randabstand e_T": "[Rand:Sg] distance e_T",
+    "Schrauben": "[Schraube:Pl]",
+    "Schrauben übereinander": "[Schraube:Pl] one above the other",
+    "Spalt g": "Gap g",
+    "Stahl des Blechs": "Steel of the [Blech:sg]",
+    "Stahl des Trägers": "Steel of the [Träger:sg]",
+    "Stahl des tragenden Bauteils": "Steel of the supporting [Bauteil:sg]",
+    "Träger an Stütze": "[Träger:Sg] on [Stütze:sg]",
+    "Träger mit Zug": "[Träger:Sg] with tension",
+    "Träger unter Druck": "[Träger:Sg] in compression",
+    "Verbindungen|stahlbau": "Connections",
+    "Verbindung|stahlbau": "Connection",
+    "Zu nah am Rand": "Too close to the [Rand:sg]",
+    "Zu schwacher Anschluss": "Connection too weak",
+    (
+        "Zwei Schrauben M16 4.6 an einem Blech von 6 mm sollen 120 kN tragen. Man sieht, was alles"
+        " nachgibt."):
+        (
+            "Two M16 4.6 [Schraube:pl] in [Blech:a] of 6 mm are to carry 120 kN. You can see "
+            "everything that gives way."),
+    "{profil} ist kein I-Profil – dieser Anschluss braucht einen Steg zwischen zwei Flanschen":
+        (
+            "{profil} is not an I [Profil:sg] – this connection needs [Steg:a] between two "
+            "[Flansch:pl]"),
+    (
+        "Ein IPE 360 am Steg eines IPE 500. Der Nebenträger endet vor den Flanschen, darum ist das"
+        " Blech lang; zwei Lochreihen tragen das Moment, das daraus entsteht. Erfüllt."):
+        (
+            "An IPE 360 on the [Steg:sg] of an IPE 500. The secondary [Träger:sg] ends in front of"
+            " the [Flansch:pl], which is why the [Blech:sg] is long; two lines of holes carry the "
+            "resulting [Moment:sg]. Satisfied."),
+    "Schweissgut f_uE": "[Naht:Sg] metal f_uE",
+    "Volle Last": "Full [Last:sg]",
 }

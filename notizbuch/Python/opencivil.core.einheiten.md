@@ -1,5 +1,5 @@
 ---
-erzeugt: 4a89d605b230
+erzeugt: f043a41e7e8a
 art: modul
 tags: [modul]
 ---
@@ -443,6 +443,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - `MNM = Einheit('MNm', MOMENT, 1000000.0)`
 - `KN_PRO_M = Einheit('kN/m', KRAFT_PRO_LAENGE, 1000.0, latex='\\mathrm{kN}/\\mathr…`
 - `KNM_PRO_M = Einheit('kNm/m', MOMENT_PRO_LAENGE, 1000.0, latex='\\mathrm{kNm}/\\ma…`
+- `N_PRO_MM = Einheit('N/mm', KRAFT_PRO_LAENGE, 1000.0, latex='\\mathrm{N}/\\mathrm…` – Was eine Schweissnaht je Länge trägt – dieselbe Zahl wie in kN/m, so steht sie in der Praxis.
 - `MM2_PRO_M = Einheit('mm^2/m', FLAECHE_PRO_LAENGE, 1e-06, latex='\\mathrm{mm}^{2}/…`
 - `PRO_M = Einheit('1/m', KRUEMMUNG, 1.0, latex='\\mathrm{m}^{-1}', beschriftung…`
 - `KNM2 = Einheit('kNm^2', MOMENT * LAENGE, 1000.0, latex='\\mathrm{kNm}^{2}', …`
@@ -620,6 +621,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.projekt.stabilitaet]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.projekt.stuetzmauer]]
+- [[opencivil.projekt.verbindung]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.platte]]
@@ -640,6 +642,11 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.stuetzmauer.unbewehrt]]
+- [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.mittel.kehlnaht]]
+- [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.balkendaten]]
 - [[opencivil.web.boeschungsdaten]]
@@ -656,4 +663,5 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.web.schneewinddaten]]
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.stuetzmauerdaten]]
+- [[opencivil.web.verbindungsdaten]]
 - [[opencivil.web.werkstoffkurven]]

@@ -192,6 +192,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder fahnenblech": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder flaeche": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -472,6 +476,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder schraubenbild": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder schubflussfall": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -553,6 +561,14 @@
    "oberflaeche": 0
   },
   "claude felder traeger": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder verbindung": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder verbindungskombination": {
    "herleitung": 0,
    "oberflaeche": 0
   },
@@ -712,7 +728,7 @@
   "opencivil/projekt/beispiele_einfach.py": 22,
   "opencivil/projekt/beispiele_mauerwerk.py": 11,
   "opencivil/projekt/beispiele_verbund.py": 33,
-  "opencivil/projekt/beispielsammlung.py": 68,
+  "opencivil/projekt/beispielsammlung.py": 75,
   "opencivil/projekt/boeschung.py": 1,
   "opencivil/projekt/datei.py": 1,
   "opencivil/projekt/decke.py": 2,
@@ -764,6 +780,7 @@
   "web/js/nachweise.js": 1,
   "web/js/pfahl.js": 6,
   "web/js/setzung.js": 3,
-  "web/js/spannungsbild.js": 2
+  "web/js/spannungsbild.js": 2,
+  "web/js/verbindung.js": 3
  }
 }

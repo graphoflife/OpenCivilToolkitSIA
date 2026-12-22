@@ -1,5 +1,5 @@
 ---
-erzeugt: 451629f40650
+erzeugt: 2489033369fc
 art: modul
 tags: [modul]
 ---
@@ -55,10 +55,13 @@ Aufbau und Loesung, auch wenn es nicht rechnet. `leer`: solange ihm
 etwas fehlt, ohne das es gar nicht gebaut wird, etwa ein Material –
 dieselben Schluessel, leer, darin nur die Meldungen, die das sagen
 ([[opencivil.web.zeichendaten#unfertig|unfertig]]). `im_fall`: wo es sie gibt, die Bilder in einem Fall.
+`trotzdem`: was aus dem Eintrag allein auch dann dasteht, wenn er nicht
+rechnet – eine Verbindung, deren Abstände zu klein sind, zeigt welche.
 
 - `daten: Callable[[Aufbau, str, Loesung], Dict[str, Any]]`
 - `leer: Callable[[Meldungen], Dict[str, Any]] = _nur_meldungen`
 - `im_fall: Optional[Fallbilder] = None`
+- `trotzdem: Optional[Callable[[Any], Dict[str, Any]]] = None`
 
 ### _leer
 
@@ -155,7 +158,8 @@ Analyse, ungesehen, und schrieb die Regel der Platte selbst.
 def zeichendaten(aufbau: Aufbau, loesung: Loesung) -> Dict[str, Any]
 ```
 
-Je Bauteil, nach Kennung, seine Zeichendaten ([[opencivil.web.zeichendaten#zeichnung|zeichnung]]).
+Je Bauteil, nach Kennung, seine Zeichendaten ([[opencivil.web.zeichendaten#zeichnung|zeichnung]]) – auch
+eines, das nicht rechnet und trotzdem etwas zeigt ([[opencivil.web.zeichendaten#unfertig|unfertig]]).
 
 ### unfertig
 
@@ -165,7 +169,8 @@ def unfertig(fehlt: Unfertiges) -> Dict[str, Any]
 
 Die Zeichendaten eines Bauteils, dem etwas fehlt, ohne das es nicht
 gebaut wird: leer, darin nur, was fehlt – grau, rot, wo es sich
-widerspricht, etwa ein Beton als Wasser.
+widerspricht, etwa ein Beton als Wasser –, und was sein Eintrag
+allein schon zeigt (`trotzdem`).
 
 
 ## Konstanten
@@ -204,6 +209,7 @@ widerspricht, etwa ein Beton als Wasser.
 - [[opencivil.web.schneewinddaten]]
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.stuetzmauerdaten]]
+- [[opencivil.web.verbindungsdaten]]
 
 ## Gebraucht von
 

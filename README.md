@@ -409,6 +409,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `pfahl/` | ein Einzelpfahl nach SIA 267:2013, Kapitel 9: Bohr- oder Mikropfahl in seinen Schichten, der äussere Widerstand aus Mantel und Fuss oder aus Versuchen, der innere aus dem Querschnitt, je auf Druck und Zug; die Steifigkeit als gebetteter Stab (`steifigkeit`, `bettung`): Federn am Kopf und Verläufe über die Tiefe; der äussere Widerstand quer (`quer`, `erdwiderstand`): Erdwiderstand, Bruchmechanismen und die Bettungskraft |
 | `erddruck/` | eine Wand und ihr Erddruck: die Schichten aus dem Profil ihrer Böden, je Ursache der Verlauf über die Tiefe und die Resultierende, die Bemessungswerte und der Gleitkeil (`wand`), im Rechenwerk mit den Bemessungswerten als Kennzahlen (`werk`), die Hilfe je Kapitel (`hilfe`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
 | `stuetzmauer/` | eine Stützmauer nach SIA 267:2013 und SIA 262:2025, je Meter: die Form je Bauart – Winkelstützmauer oder Schwergewichtsmauer –, was sie wiegt und was an Boden auf ihr liegt (`geometrie`), der Erddruck auf die gedachte Ebene oder die Rückseite, Wasser und Auftrieb und die Kräfte an der Sohle je Fall mit seinen Beiwerten (`kraefte`), Kippen und Kern (`baugrund`), die Bewehrung und was in Wand und Fussplatte wirkt (`schnitte`) mit den Nachweisen im Stahlbeton (`beton`), die Fugen der Schwergewichtsmauer (`fugen`) mit den Nachweisen im unbewehrten Beton (`unbewehrt`), im Rechenwerk (`bauteil`), was über ihrer Nachweistabelle steht (`uebersicht`), die Hilfe je Kapitel (`hilfe`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
+| `verbindungen/` | Verbindungen im Stahlbau nach SIA 263:2013: was eine Schraube und eine Kehlnaht trägt (`mittel/`), die Kräfte im Schraubenbild (`gruppe`), die Bausteine, aus denen jede Art besteht (`bausteine`), und die Nachweise, die nur diese Bausteine kennen (`nachweise`); je Art ihre Form und ihre Vorgaben (`arten/`), bis jetzt das Fahnenblech; die Formen des Bilds in mm (`zeichnung`), im Rechenwerk (`bauteil`), was über der Nachweistabelle steht (`uebersicht`) und die Hilfe je Kapitel (`hilfe`) |
 | `einwirkungen/` | die Schneelast eines Gebäudes nach SIA 261:2020, Kap. 5: auf dem Gelände, je Dachseite in den Lastmodellen 1 und 2, das Dreieck am Höhensprung, der Überhang am Dachrand und die ψ nach SIA 260 (`schnee`), im Rechenwerk mit den Lasten als Kennzahlen (`werk`), die Hilfe je Kapitel (`hilfe`) und die Herleitung (`herleitung`); die Windlast nach Kap. 6 und Anhang C: Staudruck, Drücke je Windrichtung und Gesamtkräfte (`wind`, `windherleitung`) mit den Tabellen 31 bis 41 (`windbeiwerte`); welche Last ein Stab oder eine Decke davon nimmt (`lastwahl`) |
 | `nachweis/linie` | Geometrie einer M-N-Linie, `Achse` als Wert |
 | `nachweis/handrechnung` | die von Hand nachrechenbaren Eckpunkte |
@@ -449,6 +450,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/pfahldaten.py` | was die Bilder eines Pfahls vom Kern brauchen: die Mantelreibung je Stück, den Spitzendruck, die Legende, je Kombination die Verläufe über die Tiefe, neben dem Bettungsdruck der Erdwiderstand |
 | `web/erddruckdaten.py` | was das Bild einer Wand vom Kern braucht: je Strecke der Erddruck, der Anteil der veränderlichen Auflast und der Wasserdruck, die Resultierenden mit ihrem Angriffspunkt, der Gleitkeil aus seinen Ecken oder der Satz, warum es keinen gibt, die Legende |
 | `web/stuetzmauerdaten.py` | was der Schnitt durch eine Stützmauer vom Kern braucht: die Gewichte mit ihrer Lage, die Stäbe, je Fall an der Sohle die Druckfigur an der gedachten Ebene oder der Rückseite, die Pressung und ihre Resultierende, die Legende |
+| `web/verbindungsdaten.py` | was das Bild einer Verbindung vom Kern braucht: Ansicht und Schnitt mit ihren Massen, auch wo ein Abstand zu klein ist und nichts rechnet, die Legende und was nicht geprüft ist |
 | `web/schneewinddaten.py` | was das Bild eines Gebäudes in Schnee und Wind vom Kern braucht: je Lastbild die Last jeder Dachseite, das Dreieck am Höhensprung, je Windrichtung der Druck auf jede Fläche, die Legende oder der Satz, warum nicht gerechnet wird |
 | `web/speicher.py` | Ergebnisse je Bauteil, damit nur Geändertes neu rechnet |
 | `web/dienst.py` | der Rechendienst, unabhängig vom Transportweg |
@@ -478,6 +480,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/js/pfahl.js`, `pf_zeichnung.js`, `pf_verlauf.js`, `sinnbilder_pfahl.js` | die Eingabe eines Pfahls, das Bild seiner Situation, seine Verläufe über die Tiefe und seine Zeichen |
 | `web/js/erddruck.js`, `ed_zeichnung.js`, `sinnbilder_erddruck.js` | die Eingabe einer Wand mit den Bildern ihrer Neigungen und der Arten des Erddrucks, das Bild ihres Erddrucks mit Druckfigur, Kräften und Gleitkeil, und ihre Zeichen |
 | `web/js/stuetzmauer.js`, `sm_zeichnung.js`, `sinnbilder_stuetzmauer.js` | die Eingabe einer Stützmauer, der Schnitt durch sie mit Bewehrung, Erddruck, Gewichten und der Pressung des gewählten Falls, und ihre Zeichen |
+| `web/js/verbindung.js`, `vb_zeichnung.js`, `sinnbilder_verbindung.js` | die Eingabe einer Verbindung, ihre Ansicht und ihr Schnitt im gleichen Massstab, ein zu kleines Mass rot, und ihre Zeichen |
 | `web/js/schnee_wind.js`, `sw_zeichnung.js`, `sw_last.js`, `sinnbilder_schnee_wind.js` | die Eingabe von Ort, Gebäude und Dach mit den Bildern der Dachformen, der Schnitt mit den Lastbildern darüber, die Felder einer Last, die von hier kommt, und ihre Zeichen |
 | `web/js/erdbeben.js`, `eb_zeichnung.js`, `eb_verlauf.js`, `sinnbilder_erdbeben.js` | die Eingabe eines Gebäudes im Erdbeben, seine Ansicht je Richtung mit den Massen und Kräften, daneben der Kern je Geschoss mit Querkraft und Moment über die Höhe, und seine Zeichen |
 | `web/js/python.js`, `konsole.js`, `variablen.js`, `zeichnen.js` | die App «Python»: Code und Konsole, der Faden der Sitzung, die Variablen rechts, die Diagramme |
@@ -495,7 +498,7 @@ dieselbe Aufteilung, nur nacheinander.
 Links steht zuoberst der Name des Projekts, darunter je App ein Knopf mit
 Zeichen und Anzahl -- Materialien, Stahlbeton-Platten, Querschnittsanalyse,
 Schnee und Wind, 2D und 3D Balkensysteme, Balkensysteme analytisch, Decken, Durchstanzen,
-Fachwerkmodelle, Mauerwerk,
+Verbindungen, Fachwerkmodelle, Mauerwerk,
 Grundbruch, Setzung, Einzel- und Streifenfundamente, Pfähle, Böschungsstabilität, Erddruck,
 Stützmauern, Erdbeben, Python -- und
 unter den Knöpfen die Liste der gewählten App, mit «+» zum Anlegen.
@@ -1097,6 +1100,17 @@ Nachweis führt die App nicht – der Erddruck wirkt auf ein anderes Bauteil.
 Das Bild zeigt die Schichten in der Farbe ihres Bodens, die Druckfigur je
 Strecke, die Resultierenden an ihrem Angriffspunkt und den Gleitkeil, den
 man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
+
+**Verbindungen:** bis jetzt das Fahnenblech nach SIA 263:2013: ein Blech, an
+den Flansch oder den Steg einer Stütze oder an einen Hauptträger geschweisst,
+der Steg des Trägers einschnittig daran geschraubt. Die Kacheln: die Bauteile
+mit ihrem Stahl; die Schrauben M12 bis M30 in 4.6, 8.8 oder 10.9; ihre
+Abstände, als Regelabstände der Tabelle 17 oder eigene; Blech und Naht mit der
+Lage des Gelenks; die Kombinationen mit V und N. Nachgewiesen sind das
+Abscheren der Schrauben, die Lochleibung, der Riss durch die Löcher, die
+Spannung im Blech, die Kehlnaht und, wo das Blech auf einem Steg steht, dessen
+Schub. Was sie nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
+gibt, bleibt offen und zählt nicht als erfüllt.
 
 **Stützmauern:** eine Winkelstützmauer oder eine Schwergewichtsmauer im Schnitt, je Meter, nach
 SIA 267:2013, Kap. 8 und 12, und SIA 262:2025. Ein Eintrag macht, wozu es sonst drei Apps

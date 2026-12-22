@@ -1,5 +1,5 @@
 ---
-erzeugt: 19c58ee2c8ca
+erzeugt: 3c2343ee4630
 art: modul
 tags: [modul]
 ---
@@ -737,6 +737,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.stuetzmauer.baugrund]]
 - [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.unbewehrt]]
+- [[opencivil.verbindungen.nachweise]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.durchstanzdaten]]

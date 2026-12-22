@@ -1,5 +1,5 @@
 ---
-erzeugt: 4c758b445b22
+erzeugt: 2053434ead49
 art: modul
 tags: [modul]
 ---
@@ -181,4 +181,5 @@ Text, ein Strich, wo keiner gilt; `titel` in Worten, wer wie ausging,
 - [[opencivil.web.schneewinddaten]]
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.stuetzmauerdaten]]
+- [[opencivil.web.verbindungsdaten]]
 - [[opencivil.web.werkstoffkurven]]

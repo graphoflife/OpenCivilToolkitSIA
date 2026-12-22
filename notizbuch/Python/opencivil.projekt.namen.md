@@ -1,5 +1,5 @@
 ---
-erzeugt: 95719011b183
+erzeugt: be882be20738
 art: modul
 tags: [modul]
 ---
@@ -75,3 +75,4 @@ erste, den es unter `namen` noch nicht gibt, in `sprache`.
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.projekt]]
+- [[opencivil.projekt.verbindung]]

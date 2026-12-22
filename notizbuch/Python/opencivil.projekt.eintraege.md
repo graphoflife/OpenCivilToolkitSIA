@@ -1,5 +1,5 @@
 ---
-erzeugt: 0d0c3832cd56
+erzeugt: f6b330553783
 art: modul
 tags: [modul]
 ---
@@ -793,3 +793,4 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.projekt.stabilitaet]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.projekt.stuetzmauer]]
+- [[opencivil.projekt.verbindung]]

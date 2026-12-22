@@ -71,4 +71,8 @@ SAETZE: Dict[str, str] = {
     "Stützmauer hinzufügen": "Aggiungere un muro di sostegno",
     "Stütz­mauern": "Muri di sostegno",
     "keine Stützmauer": "nessun muro di sostegno",
+    "Verbindung hinzufügen": "Aggiungi collegamento",
+    "Verbindung im Stahlbau": "Collegamento nella costruzione in acciaio",
+    "Ver­bindungen|stahlbau": "Colle­gamenti",
+    "keine Verbindung": "nessun collegamento",
 }

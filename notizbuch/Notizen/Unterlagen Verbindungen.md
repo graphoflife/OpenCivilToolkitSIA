@@ -1,4 +1,4 @@
-# Verbindungen
+# Unterlagen zu den Verbindungen
 
 Die Grundlagen der App «Verbindungen» ([[TODO]]): was in der Praxis gängig ist,
 welche Nachweise SIA 262, 263, 264 und 265 dafür geben, was fehlt und

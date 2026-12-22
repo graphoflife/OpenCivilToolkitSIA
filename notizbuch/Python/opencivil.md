@@ -1,5 +1,5 @@
 ---
-erzeugt: e40fbd54f68e
+erzeugt: 014b8b26250c
 art: modul
 tags: [modul]
 ---
@@ -82,6 +82,7 @@ alldem die Formelsammlung und diese Seiten.
 - [[opencivil.stahlbau]] – Stahlquerschnitte nach SIA 263:2013.
 - [[opencivil.stahlprofile]] – die Stahlprofile: ihre Formen, welche es gibt, wie eines im Querschnitt liegt.
 - [[opencivil.stuetzmauer]] – eine Stützmauer im Schnitt, je Meter.
+- [[opencivil.verbindungen]] – Verbindungen: wie Träger, Stützen und Bleche zusammenhängen.
 - [[opencivil.verbund]] – Verbundbau nach SIA 264:2014.
 - [[opencivil.web]] – die Oberflaeche, von der Seite des Rechenkerns.
 

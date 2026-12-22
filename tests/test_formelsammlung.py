@@ -85,6 +85,7 @@ class TestFormelsammlung(unittest.TestCase):
         self.assertEqual(art["Erddruck"], "erddruck")
         self.assertEqual(art["Schnee und Wind"], "schnee_wind")
         self.assertEqual(art["Stützmauer"], "stuetzmauer")
+        self.assertEqual(art["Lochleibung"], "verbindung")
         # Was Fundamente und Stützmauer rechnen, steht beim ersten, dem Einzelfundament.
         for name in ("Obere Bewehrung", "Durchstanzen der Bodenplatte", "Resultierende im Kern",
                      "Biegung", "Mindestbewehrung gegen Risse"):
@@ -100,7 +101,7 @@ class TestFormelsammlung(unittest.TestCase):
                           "balkensystem", "balkensystem_analytisch", "decke", "durchstanzen",
                           "grundbruch", "setzung", "pfahl", "erdbeben", "fachwerkmodell", "mauerwerk",
                           "boeschung", "erddruck", "schnee_wind", "einzelfundament", "streifenfundament",
-                          "stuetzmauer"})
+                          "stuetzmauer", "verbindung"})
 
     def test_die_linien_der_analysen_stehen_darin(self):
         """

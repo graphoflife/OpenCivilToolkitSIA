@@ -1,5 +1,5 @@
 ---
-erzeugt: 86d37974d8c6
+erzeugt: 74be73d7f566
 art: modul
 tags: [modul]
 ---
@@ -327,6 +327,7 @@ Was fuer ein Feld es ist: `optional`, `liste`, `zuordnung`,
 - [[opencivil.projekt.stabilitaet]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.projekt.stuetzmauer]]
+- [[opencivil.projekt.verbindung]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.katalogdaten]]

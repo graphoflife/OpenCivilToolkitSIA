@@ -1,5 +1,5 @@
 ---
-erzeugt: c0eb00e350ab
+erzeugt: 6feea66fb885
 art: modul
 tags: [modul]
 ---
@@ -57,6 +57,8 @@ erddruck.py    eine Wand mit dem Boden dahinter: Höhe und Neigung,
                Grundwasser, Art des Erddrucks und Beiwerte
 stuetzmauer.py eine Winkelstützmauer: Form, Gelände mit Auflast, Schichten
                mit ihrem Boden, Grundwasser, Last am Kopf und Beiwerte
+verbindung.py  eine Verbindung im Stahlbau: Profile, Art, Schrauben, Blech
+               und Naht, Kombinationen
 erdbeben.py    ein Gebaeude im Erdbeben: Standort, Verhaltensbeiwerte,
                Geschosse, jedes mit seinem Kern aus einer
                Querschnittsanalyse
@@ -109,6 +111,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.beispiele_fundament]] – die Fundamente des Prüfprojekts.
 - [[opencivil.projekt.beispiele_mauerwerk]] – die Wände des Prüfprojekts.
 - [[opencivil.projekt.beispiele_stuetzmauer]] – die Stützmauern des Prüfprojekts.
+- [[opencivil.projekt.beispiele_verbindung]] – die Verbindungen des Prüfprojekts.
 - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
 - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
 - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
@@ -152,6 +155,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.staebe]] – der Baukasten eines Stabwerks, eben und im Raum.
 - [[opencivil.projekt.stuetzmauer]] – eine Stützmauer, wie die Oberfläche sie beschreibt.
 - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
+- [[opencivil.projekt.verbindung]] – Verbindungen, wie die Oberflaeche sie beschreibt.
 
 ## Braucht
 
@@ -181,6 +185,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.skript]]
 - [[opencivil.projekt.stuetzmauer]]
+- [[opencivil.projekt.verbindung]]
 
 ## Gebraucht von
 
@@ -215,5 +220,6 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.speicher]]
 - [[opencivil.web.stuetzmauerdaten]]
+- [[opencivil.web.verbindungsdaten]]
 - [[opencivil.web.werkstoffkurven]]
 - [[opencivil.web.zeichendaten]]

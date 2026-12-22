@@ -243,6 +243,30 @@ WOERTER: Dict[str, Wort] = {
         unsicher=(
                      "nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger "
                      "Fachbegriff")),
+    "Fahnenblech": Wort(
+        "piatto d’attacco", "piatti d’attacco", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; auch «piastra a taglio» oder «fazzoletto»"),
+    "Schraube": Wort(
+        "bullone", "bulloni", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «vite»"),
+    "Schraubenbild": Wort(
+        "gruppo di bulloni", "gruppi di bulloni", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «bullonatura»"),
+    "Lochleibung": Wort(
+        "rifollamento", "rifollamenti", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Naht": Wort(
+        "saldatura", "saldature", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Kehlnaht": Wort(
+        "saldatura d’angolo", "saldature d’angolo", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «cordone d’angolo»"),
     "Rippe": Wort(
         "nervatura", "nervature", "f",
         quelle="keine gelesene Quelle, gängiger Fachbegriff",

@@ -49,6 +49,8 @@ import { einzelfundamentApp, fundamentKurztext, streifenfundamentApp } from './f
 import { fundamentKarten } from './fu_zeichnung.js';
 import { stuetzmauerApp } from './stuetzmauer.js';
 import { stuetzmauerKarten } from './sm_zeichnung.js';
+import { verbindungApp, verbindungKurztext } from './verbindung.js';
+import { verbindungKarten } from './vb_zeichnung.js';
 import { skriptZeichnen } from './python.js';
 import { t } from './sprache.js';
 import { variablenZeichnen } from './variablen.js';
@@ -492,6 +494,13 @@ const STUETZMAUER = bauteil('stuetzmauer', {
   karten: stuetzmauerKarten,
 });
 
+/** Eine Verbindung im Stahlbau. Die Liste nennt ihre beiden Profile. */
+const VERBINDUNG = bauteil('verbindung', {
+  kurztext: verbindungKurztext,
+  ...verbindungApp,
+  karten: verbindungKarten,
+});
+
 /**
  * Ein Gebäude mit den Vorgaben des Kerns und einem Geschoss ohne Last und
  * ohne Kern -- ohne Material: das nimmt der Kern aus seiner Analyse. Die
@@ -541,7 +550,7 @@ const SKRIPT = {
 /** Die Apps, in der Folge ihrer Knöpfe: das Material, die Bauteilarten wie ARTEN, Python. */
 export const APPS = [
   MATERIAL, PLATTE, ANALYSE, SCHNEE_WIND, SYSTEM, SYSTEM3D, SYSTEM_ANALYTISCH, DECKE,
-  DURCHSTANZEN, FACHWERKMODELL, MAUERWERK, GRUNDBRUCH, SETZUNG, EINZELFUNDAMENT,
+  DURCHSTANZEN, FACHWERKMODELL, VERBINDUNG, MAUERWERK, GRUNDBRUCH, SETZUNG, EINZELFUNDAMENT,
   STREIFENFUNDAMENT, PFAHL, BOESCHUNG, ERDDRUCK, STUETZMAUER, ERDBEBEN, SKRIPT,
 ];
 

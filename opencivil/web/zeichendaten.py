@@ -32,7 +32,7 @@ from opencivil.projekt import Aufbau, Bauteil
 from opencivil.projekt.aufbau import (
     ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BALKENSYSTEM_ANALYTISCH, BAUTEILE, BOESCHUNG, DECKE,
     DURCHSTANZEN, EINZELFUNDAMENT, ERDBEBEN, ERDDRUCK, FACHWERKMODELL, GRUNDBRUCH, MAUERWERK, PFAHL,
-    PLATTE, SCHNEE_WIND, SETZUNG, STREIFENFUNDAMENT, STUETZMAUER,
+    PLATTE, SCHNEE_WIND, SETZUNG, STREIFENFUNDAMENT, STUETZMAUER, VERBINDUNG,
 )
 from opencivil.projekt.aufbau.aus_system import AusDemSystem
 from opencivil.projekt.aufbau.kern import SPANNUNGEN, Unfertiges
@@ -42,7 +42,7 @@ from opencivil.stabwerk.system import Meldung
 from opencivil.web import (
     analytischdaten, balkendaten, boeschungsdaten, deckendaten, durchstanzdaten, erdbebendaten,
     erddruckdaten, fachwerkdaten, falldaten, fundamentdaten, grundbruchdaten, mauerwerkdaten, pfahldaten,
-    schneewinddaten, setzungsdaten, stuetzmauerdaten,
+    schneewinddaten, setzungsdaten, stuetzmauerdaten, verbindungsdaten,
 )
 
 #: Die Meldungen einer Zeichnung, je ``{text, elemente, fehler, unfertig}``.
@@ -74,11 +74,14 @@ class Zeichnung:
     etwas fehlt, ohne das es gar nicht gebaut wird, etwa ein Material --
     dieselben Schluessel, leer, darin nur die Meldungen, die das sagen
     (:func:`unfertig`). ``im_fall``: wo es sie gibt, die Bilder in einem Fall.
+    ``trotzdem``: was aus dem Eintrag allein auch dann dasteht, wenn er nicht
+    rechnet -- eine Verbindung, deren Abstände zu klein sind, zeigt welche.
     """
 
     daten: Callable[[Aufbau, str, Loesung], Dict[str, Any]]
     leer: Callable[[Meldungen], Dict[str, Any]] = _nur_meldungen
     im_fall: Optional[Fallbilder] = None
+    trotzdem: Optional[Callable[[Any], Dict[str, Any]]] = None
 
 
 def _leer(uebersicht: Callable[[None], Dict[str, Any]]) -> Callable[[Meldungen], Dict[str, Any]]:
@@ -203,6 +206,8 @@ ZEICHNUNGEN: Dict[str, Zeichnung] = {
     DECKE.name: Zeichnung(deckendaten.zeichnung, _leer(deckendaten.uebersicht), _DECKENBILDER),
     DURCHSTANZEN.name: Zeichnung(durchstanzdaten.situation),
     FACHWERKMODELL.name: Zeichnung(fachwerkdaten.zeichnung, _leer(fachwerkdaten.uebersicht)),
+    VERBINDUNG.name: Zeichnung(verbindungsdaten.situation, verbindungsdaten.leer,
+                               trotzdem=verbindungsdaten.trotzdem),
     MAUERWERK.name: Zeichnung(mauerwerkdaten.zeichnung, _leer(mauerwerkdaten.uebersicht)),
     GRUNDBRUCH.name: Zeichnung(grundbruchdaten.situation),
     SETZUNG.name: Zeichnung(setzungsdaten.situation),
@@ -241,16 +246,26 @@ def zeichnung(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
 
 
 def zeichendaten(aufbau: Aufbau, loesung: Loesung) -> Dict[str, Any]:
-    """Je Bauteil, nach Kennung, seine Zeichendaten (:func:`zeichnung`)."""
-    return {kennung: zeichnung(aufbau, kennung, loesung) for kennung in aufbau.teile}
+    """
+    Je Bauteil, nach Kennung, seine Zeichendaten (:func:`zeichnung`) -- auch
+    eines, das nicht rechnet und trotzdem etwas zeigt (:func:`unfertig`).
+    """
+    zeigen_trotzdem = {a.liste for a in BAUTEILE if ZEICHNUNGEN[a.name].trotzdem}
+    return {**{kennung: zeichnung(aufbau, kennung, loesung) for kennung in aufbau.teile},
+            **{kennung: unfertig(u) for kennung, u in aufbau.unfertige.items()
+               if u.liste in zeigen_trotzdem}}
 
 
 def unfertig(fehlt: Unfertiges) -> Dict[str, Any]:
     """
     Die Zeichendaten eines Bauteils, dem etwas fehlt, ohne das es nicht
     gebaut wird: leer, darin nur, was fehlt -- grau, rot, wo es sich
-    widerspricht, etwa ein Beton als Wasser.
+    widerspricht, etwa ein Beton als Wasser --, und was sein Eintrag
+    allein schon zeigt (``trotzdem``).
     """
     art = next(a for a in BAUTEILE if a.liste == fehlt.liste)
     meldung = Meldung(T("{grund}.", grund=satzanfang(fehlt.grund)), fehler=fehlt.falsch, unfertig=not fehlt.falsch)
-    return ZEICHNUNGEN[art.name].leer([meldung.als_dict()])
+    zeichnung_der_art = ZEICHNUNGEN[art.name]
+    trotzdem = zeichnung_der_art.trotzdem
+    return {**zeichnung_der_art.leer([meldung.als_dict()]),
+            **(trotzdem(fehlt.eintrag) if trotzdem else {})}

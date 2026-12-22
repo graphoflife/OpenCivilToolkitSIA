@@ -553,4 +553,10 @@ SAETZE: Dict[str, str] = {
         "This system has no quantity “{groesse}”. Possible are: {groessen}.",
     "Eine Umhüllende gibt es nur im Balkensystem und im 3D-Balkensystem.":
         "An envelope exists only in the [Balkensystem:sg] and the 3D [Balkensystem:sg].",
+    "Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den Schrauben.":
+        (
+            "The most heavily loaded [Schraube:sg] is in “{name}”: {F}, with {M} in the "
+            "[Schraube:pl]."),
+    "Der Hebelarm von der Naht zu den Schrauben ist {z}.":
+        "The [Hebelarm:sg] from the [Naht:sg] to the [Schraube:pl] is {z}.",
 }

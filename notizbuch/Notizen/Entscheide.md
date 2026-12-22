@@ -11,7 +11,7 @@ Was der Benutzer zu den grossen Plänen festgelegt hat, aus der alten Liste
 Vom Benutzer am 2026-12-22 als Plan freigegeben. Sein Wunsch: viele
 verschiedene Verbindungen Stahl–Stahl, Stahl–Holz, Holz–Holz und alles auch
 zu Beton, mit den Details, wie sie in der Praxis gängig sind. Die zehn Teile
-stehen in [[TODO]], die Grundlagen in [[Verbindungen]].
+stehen in [[TODO]], die Grundlagen in [[Unterlagen Verbindungen]].
 
 - **Eine App, zwei Schritte:** zuerst, was verbunden wird, dann wie, mit
   Bildern nur dieser Paarung.

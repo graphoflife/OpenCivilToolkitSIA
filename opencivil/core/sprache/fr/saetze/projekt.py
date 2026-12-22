@@ -2180,4 +2180,79 @@ SAETZE: Dict[str, str] = {
             "{namen} : une combinaison dit maintenant à quoi elle s’applique. Celles dont les "
             "facteurs vont jusqu’à 1.0 sont sous [Gebrauchstauglichkeit:sg], rare, les autres sous"
             " [Tragsicherheit:sg]. Les facteurs restent les mêmes."),
+    "Abstand a_o": "Distance a_o",
+    "Abstand p_1": "Distance p_1",
+    "Abstand p_2": "Distance p_2",
+    "Bauzustand": "État de construction",
+    "Dicke t": "Épaisseur t",
+    (
+        "Die Schrauben stehen nur 20 mm vom Ende des Blechs. So nah lässt die Norm sie nicht zu: "
+        "der Anschluss rechnet nicht, und im Bild steht das Mass rot."):
+        (
+            "[Schraube:Les] ne sont qu’à 20 mm de l’extrémité [Blech:du]. [Norm:Le] ne les admet "
+            "pas si près : l’assemblage n’est pas calculé, et la cote apparaît en rouge dans "
+            "l’image."),
+    (
+        "Ein IPE 240 am Steg einer Stütze, mit einer Druckkraft. Das Knicken des Blechs rechnet "
+        "die App nicht, ebenso wenig die Biegung im Steg der Stütze: beides bleibt grau und nennt "
+        "den Grund."):
+        (
+            "Un IPE 240 sur [Steg:le] [Stütze:du], avec [Druckkraft:un]. L’app ne calcule pas "
+            "[Knicken:le] [Blech:du], ni [Biegung:le] dans [Steg:le] [Stütze:du] : les deux "
+            "restent en gris et indiquent la raison."),
+    (
+        "Ein IPE 300 an einer HEA 200: ein Fahnenblech 200 × 10 mm, drei Schrauben M20 8.8 und "
+        "beidseits eine Kehlnaht von 7 mm, 100 kN Querkraft. Am knappsten sind die Schrauben, "
+        "dicht gefolgt vom Loch im Steg des Trägers. Erfüllt."):
+        (
+            "Un IPE 300 sur un HEA 200 : [Fahnenblech:un] 200 × 10 mm, trois [Schraube:pl] M20 8.8"
+            " et des deux côtés [Kehlnaht:un] de 7 mm, 100 kN [Querkraft:de]. [Schraube:Les] ont "
+            "la plus petite réserve, suivis de près par le trou dans [Steg:le] [Träger:du]. "
+            "Satisfait."),
+    (
+        "Ein IPE 360 am Steg eines IPE 500. Der Nebenträger endet vor den Flanschen, darum ist das"
+        " Blech lang; zwei Lochreihen tragen das Moment, das daraus entsteht. Erfüllt."):
+        (
+            "Un IPE 360 sur [Steg:le] d’un IPE 500. [Träger:Le] secondaire s’arrête devant "
+            "[Flansch:les], c’est pourquoi [Blech:le] est longue ; deux files de trous reprennent "
+            "[Moment:le] qui en résulte. Satisfait."),
+    "Fahnenblech": "[Fahnenblech:Sg]",
+    "Kehlnaht a": "[Kehlnaht:Sg] a",
+    "Mit Wind": "Avec [Wind:sg]",
+    "Nebenträger am Hauptträger": "[Träger:Sg] secondaire sur [Träger:sg] principale",
+    (
+        "Querkraft und Zug zusammen. Das Blech sitzt höher als die Mitte des Trägers, darum bringt"
+        " auch der Zug ein Moment in Schrauben und Naht. Erfüllt."):
+        (
+            "[Querkraft:Sg] et traction ensemble. [Blech:Le] se trouve plus haut que le milieu "
+            "[Träger:du], c’est pourquoi la traction produit aussi [Moment:un] dans [Schraube:les]"
+            " et [Naht:le]. Satisfait."),
+    "Randabstand e_1": "Distance au [Rand:sg] e_1",
+    "Randabstand e_2": "Distance au [Rand:sg] e_2",
+    "Randabstand e_T": "Distance au [Rand:sg] e_T",
+    "Schrauben": "[Schraube:Pl]",
+    "Schrauben übereinander": "[Schraube:Pl] superposés",
+    "Schweissgut f_uE": "Métal d’apport f_uE",
+    "Spalt g": "Jeu g",
+    "Stahl des Blechs": "Acier [Blech:du]",
+    "Stahl des Trägers": "Acier [Träger:du]",
+    "Stahl des tragenden Bauteils": "Acier [Bauteil:du] porteur",
+    "Träger an Stütze": "[Träger:Sg] sur [Stütze:sg]",
+    "Träger mit Zug": "[Träger:Sg] avec traction",
+    "Träger unter Druck": "[Träger:Sg] en compression",
+    "Verbindungen|stahlbau": "Assemblages",
+    "Verbindung|stahlbau": "Assemblage",
+    "Zu nah am Rand": "Trop près du [Rand:sg]",
+    "Zu schwacher Anschluss": "Assemblage trop faible",
+    (
+        "Zwei Schrauben M16 4.6 an einem Blech von 6 mm sollen 120 kN tragen. Man sieht, was alles"
+        " nachgibt."):
+        (
+            "Deux [Schraube:pl] M16 4.6 dans [Blech:un] de 6 mm doivent reprendre 120 kN. On voit "
+            "tout ce qui cède."),
+    "{profil} ist kein I-Profil – dieser Anschluss braucht einen Steg zwischen zwei Flanschen":
+        (
+            "{profil} n’est pas un [Profil:sg] en I – cet assemblage exige [Steg:un] entre deux "
+            "[Flansch:pl]"),
+    "Volle Last": "Pleine [Last:sg]",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 35ebcc9973eb
+erzeugt: 43a959f19038
 art: modul
 tags: [modul]
 ---
@@ -191,4 +191,5 @@ Flaeche hiesse ein leeres Material eine Aussparung.
 - [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.projekt.stuetzmauer]]
+- [[opencivil.projekt.verbindung]]
 - [[opencivil.web.zeichengeometrie]]

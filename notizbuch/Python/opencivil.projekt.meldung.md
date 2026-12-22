@@ -1,5 +1,5 @@
 ---
-erzeugt: 71754ff6e1a3
+erzeugt: d1afcf26963a
 art: modul
 tags: [modul]
 ---
@@ -290,6 +290,7 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.projekt.aufbau.schnee_wind]]
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.aufbau.stuetzmauer]]
+- [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.projekt.balkensystem_analytisch]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispielsammlung]]
@@ -315,6 +316,7 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.projekt.uebergang_boden]]
+- [[opencivil.projekt.verbindung]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.fundamentdaten]]

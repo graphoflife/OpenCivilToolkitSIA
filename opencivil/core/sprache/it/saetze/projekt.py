@@ -2149,4 +2149,78 @@ SAETZE: Dict[str, str] = {
             "{namen}: una combinazione dice ora per che cosa vale. Quelle con fattori fino a 1.0 "
             "sono sotto [Gebrauchstauglichkeit:sg], raro, le altre sotto [Tragsicherheit:sg]. I "
             "fattori restano gli stessi."),
+    "Abstand a_o": "Distanza a_o",
+    "Abstand p_1": "Distanza p_1",
+    "Abstand p_2": "Distanza p_2",
+    "Bauzustand": "Fase di costruzione",
+    "Dicke t": "Spessore t",
+    (
+        "Die Schrauben stehen nur 20 mm vom Ende des Blechs. So nah lässt die Norm sie nicht zu: "
+        "der Anschluss rechnet nicht, und im Bild steht das Mass rot."):
+        (
+            "[Schraube:I] sono a soli 20 mm dall’estremità [Blech:del]. [Norm:Il] non li ammette "
+            "così vicini: il collegamento non viene calcolato, e nell’immagine la quota è rossa."),
+    (
+        "Ein IPE 240 am Steg einer Stütze, mit einer Druckkraft. Das Knicken des Blechs rechnet "
+        "die App nicht, ebenso wenig die Biegung im Steg der Stütze: beides bleibt grau und nennt "
+        "den Grund."):
+        (
+            "Un IPE 240 [Steg:sul] di [Stütze:un], con [Druckkraft:un]. L’app non calcola "
+            "[Knicken:il] [Blech:del], né [Biegung:il] [Steg:nel] [Stütze:del]: entrambi restano "
+            "in grigio e indicano il motivo."),
+    "Fahnenblech": "[Fahnenblech:Sg]",
+    "Kehlnaht a": "[Kehlnaht:Sg] a",
+    "Mit Wind": "Con [Wind:sg]",
+    "Nebenträger am Hauptträger": "[Träger:Sg] secondaria su [Träger:sg] principale",
+    (
+        "Querkraft und Zug zusammen. Das Blech sitzt höher als die Mitte des Trägers, darum bringt"
+        " auch der Zug ein Moment in Schrauben und Naht. Erfüllt."):
+        (
+            "[Querkraft:Sg] e trazione insieme. [Blech:Il] si trova più in alto della metà "
+            "[Träger:del], perciò anche la trazione produce [Moment:un] nei [Schraube:pl] e "
+            "[Naht:nel]. Soddisfatto."),
+    "Randabstand e_1": "Distanza [Rand:dal] e_1",
+    "Randabstand e_2": "Distanza [Rand:dal] e_2",
+    "Randabstand e_T": "Distanza [Rand:dal] e_T",
+    "Schrauben": "[Schraube:Pl]",
+    "Schrauben übereinander": "[Schraube:Pl] sovrapposti",
+    "Schweissgut f_uE": "Metallo d’apporto f_uE",
+    "Spalt g": "Gioco g",
+    "Stahl des Blechs": "Acciaio [Blech:del]",
+    "Stahl des Trägers": "Acciaio [Träger:del]",
+    "Stahl des tragenden Bauteils": "Acciaio [Bauteil:del] portante",
+    "Träger an Stütze": "[Träger:Sg] su [Stütze:sg]",
+    "Träger mit Zug": "[Träger:Sg] con trazione",
+    "Träger unter Druck": "[Träger:Sg] in compressione",
+    "Verbindungen|stahlbau": "Collegamenti",
+    "Verbindung|stahlbau": "Collegamento",
+    "Zu nah am Rand": "Troppo vicino [Rand:al]",
+    "Zu schwacher Anschluss": "Collegamento troppo debole",
+    (
+        "Zwei Schrauben M16 4.6 an einem Blech von 6 mm sollen 120 kN tragen. Man sieht, was alles"
+        " nachgibt."):
+        (
+            "Due [Schraube:pl] M16 4.6 in [Blech:un] di 6 mm devono portare 120 kN. Si vede tutto "
+            "ciò che cede."),
+    "{profil} ist kein I-Profil – dieser Anschluss braucht einen Steg zwischen zwei Flanschen":
+        (
+            "{profil} non è un [Profil:sg] a I – questo collegamento richiede [Steg:un] tra due "
+            "[Flansch:pl]"),
+    (
+        "Ein IPE 300 an einer HEA 200: ein Fahnenblech 200 × 10 mm, drei Schrauben M20 8.8 und "
+        "beidseits eine Kehlnaht von 7 mm, 100 kN Querkraft. Am knappsten sind die Schrauben, "
+        "dicht gefolgt vom Loch im Steg des Trägers. Erfüllt."):
+        (
+            "Un IPE 300 su un HEA 200: [Fahnenblech:un] 200 × 10 mm, tre [Schraube:pl] M20 8.8 e "
+            "su entrambi i lati [Kehlnaht:un] di 7 mm, 100 kN di [Querkraft:sg]. [Schraube:I] "
+            "hanno la riserva minore, seguiti da vicino da [Aussparung:un] [Steg:nel] "
+            "[Träger:del]. Soddisfatto."),
+    (
+        "Ein IPE 360 am Steg eines IPE 500. Der Nebenträger endet vor den Flanschen, darum ist das"
+        " Blech lang; zwei Lochreihen tragen das Moment, das daraus entsteht. Erfüllt."):
+        (
+            "Un IPE 360 [Steg:sul] di un IPE 500. [Träger:Il] secondaria termina davanti alle "
+            "[Flansch:pl], perciò [Blech:il] è lunga; due serie di [Aussparung:pl] portano "
+            "[Moment:il] che ne deriva. Soddisfatto."),
+    "Volle Last": "[Last:Sg] pieno",
 }

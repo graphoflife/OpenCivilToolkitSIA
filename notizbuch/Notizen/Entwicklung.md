@@ -7,11 +7,45 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-23 · Neue App: Verbindungen, erster Teil – das Fahnenblech
+
+Bis jetzt prüfte das Werkzeug Träger und Stützen, aber nicht, wie sie
+zusammenhängen. Neu gibt es die App «Verbindungen» ([[Entscheide]]), zuerst
+mit dem Fahnenblech: ein Blech an Stütze oder Hauptträger geschweisst, der
+Steg des Trägers daran geschraubt. Beispiel, alles S235: IPE 300 an HEA 200, Blech
+200 × 10, drei M20 8.8, V = 100 kN. Abscheren 0.57, Blech 0.51, Naht 0.35,
+massgebend das Loch im Steg des Trägers mit 0.79; mehr als 127 kN trägt der
+Anschluss nicht. So steht es auch als Handrechnung in den Tests.
+
+Warum so gebaut:
+
+- **Die Nachweise kennen nur Bausteine** – Schraubengruppe, Lochblech,
+  Nahtpaar –, nie die Art der Verbindung. Eine neue Art sagt, aus welchen
+  Bausteinen sie besteht und wo die Kräfte wirken; das meiste andere hat sie
+  dann schon.
+- **Der Kern zeichnet.** Er gibt Ansicht und Schnitt als Flächen, Linien und
+  Masse in mm, die Seite setzt sie nur aufs Blatt. So sagen Bild und
+  Rechnung nie Verschiedenes.
+- **Das Bild steht auch, wo nichts rechnet.** Ist ein Randabstand zu klein,
+  rechnet der Anschluss nicht; gerade dann will man sehen, welcher. Sein Mass
+  steht rot, mit dem kleinsten zulässigen daneben: «e_2 = 20 < 25».
+- **Ohne Formel kein «erfüllt».** Unter Druck kann das Blech ausknicken, und
+  ein Moment biegt den Steg einer Stütze quer. Beides rechnet die App nicht:
+  der Nachweis bleibt grau und nennt den Grund.
+- **Die eigenen Masse je Art stehen unter ihrem Schlüssel** in der Datei. Wer
+  die Art später wechselt, dem wird keine Zahl umgedeutet.
+- **Die Wahl der Paarung und der Art** fehlt noch in der Maske: mit einer
+  einzigen Art gäbe es nichts zu wählen. Sie kommt mit dem zweiten Teil.
+- **Datenfassung 18:** eine alte Datei bekommt eine leere Liste. Alle Archive
+  rechnen gleich.
+
+---
+
 ## 2026-12-22 · Vorarbeit für die Verbindungen
 
 Der Benutzer hat den Plan der App «Verbindungen» freigegeben ([[Entscheide]]);
 was vier Helfer aus Normen und Praxis zusammengetragen haben, steht in
-[[Verbindungen]]. Vor dem ersten Teil wandert, was Fundament und Stützmauer
+[[Unterlagen Verbindungen]]. Vor dem ersten Teil wandert, was Fundament und Stützmauer
 für ihre Nachweise schon hatten, an einen neutralen Ort: der Nachweis an
 einem Bauteil, das seine Rechnung selbst führt
 (`opencivil/nachweis/bauteilnachweis.py`), und Kraft, Moment und Länge als

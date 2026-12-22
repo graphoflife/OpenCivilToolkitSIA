@@ -1710,6 +1710,38 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
 
 ---
 
+## Verbindungen
+
+- Das Fahnenblech, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Wo das Gelenk liegt,** sagt die Norm nicht, nur dass der Abstand z zu
+    erfassen ist (SIA 263:2013, 6.6.3.1). «Beides» rechnet Schrauben und Naht
+    je mit V · z; so entschied der Benutzer am 2026-12-22.
+  - **Die Schrauben teilen sich die Kraft elastisch,** um den Schwerpunkt
+    ihres Bilds. Die Norm verlangt nur Gleichgewicht.
+  - **Lochleibung unter schräger Kraft:** in zwei Richtungen zerlegt, je mit
+    ihrem Rand, und quadratisch zusammengezählt.
+  - **Riss unter V und N zugleich:** die beiden Ausnützungen linear
+    zusammengezählt.
+  - **Biegung in der Lochreihe:** 0.9 · f_u · W_net / γ_M2 mit dem
+    elastischen W_net, dem Zug (39) nachgebildet.
+  - **Der Schub im Blech** ist gleichmässig über seine Höhe verteilt, für die
+    Vergleichsspannung zusammen mit der grössten Normalspannung am Rand.
+  - **Der Block im Steg des Trägers** geht von der untersten Schraube bis zum
+    oberen Flansch, weil der Träger nicht ausgeklinkt ist.
+  - **Der Spannungsquerschnitt A_s** ist der des Regelgewindes nach
+    ISO 898-1; die Norm beschreibt ihn nur.
+- **Unter Druck bleibt die Spannung im Blech offen,** weil das Knicken des
+  Blechs nicht gerechnet ist. **Auf einem Steg** bleibt offen, was ihn quer
+  biegt: Zug, Druck oder ein Moment an der Naht. Eine Formel dafür steht in
+  SN EN 1993-1-8.
+- **Nicht gerechnet** sind das tragende Bauteil, der Versatz zwischen
+  Stegmitte und Blechmitte, das Kippen des Trägers, Ermüdung, Erdbeben und
+  Brand. Die Seite und der Bericht sagen es.
+- **Was eine neue Verbindung mitbringt:** IPE 300 an HEA 200, drei M20 8.8 in
+  Regelabständen, Blech 10 mm, Spalt 10 mm, Naht a = 6 mm, V = 100 kN.
+
+---
+
 ## Lastkombinationen
 
 - **Nutzlasten derselben Kategorie sind eine Einwirkung.** Zwei Felder

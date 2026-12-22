@@ -37,7 +37,7 @@ Entfernen: [[Installation]].
   - [[Annahmen]] – was nach Vorgabe eingebaut ist, ohne Stelle in der Norm.
   - [[Umbau]] – Aufräumen im Code; [[Gegenlesen]] – Fragen zu Übersetzungen;
     [[Entscheide]] – was der Benutzer zu den grossen Plänen festgelegt hat;
-    [[Verbindungen]] – die Grundlagen der gleichnamigen App.
+    [[Unterlagen Verbindungen]] – die Grundlagen der gleichnamigen App.
 
 ## In Obsidian öffnen
 

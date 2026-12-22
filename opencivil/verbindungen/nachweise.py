@@ -1,0 +1,444 @@
+"""
+opencivil/verbindungen/nachweise.py -- die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
+
+VERANTWORTUNG:
+Je Frage ein Nachweis mit einem Erfüllungsgrad je Kombination, aus den
+Bausteinen (:mod:`.bausteine`) und dem, was in ihnen wirkt:
+
+- Abscheren der Schrauben, (73) bis (75);
+- Lochleibung in den Blechen, (76);
+- Riss durch die Löcher: der Nettoquerschnitt, (39) und (82), und der Block,
+  der ausreisst, (83);
+- das volle Blech unter N, V und M: die Vergleichsspannung, (6);
+- die Kehlnaht, (87) und (88);
+- der Steg, an den das Blech geschweisst ist, auf Schub.
+
+Mehrere Bleche und Risse sind eine Frage: es zählt, was am meisten
+ausgenützt ist, und nur das steht im Urteil.
+
+NACH VORGABE, NICHT NACHGESCHLAGEN:
+Lochleibung unter schräger Kraft quadratisch, V und N an einem Riss linear
+zusammengezählt, das Moment in der Lochreihe elastisch mit dem Wert von
+(39), und die Schubspannung im vollen Blech gleichmässig verteilt, zusammen
+mit der grössten Normalspannung. Alles auf der sicheren Seite ausser der
+gleichmässigen Schubspannung: elastisch ist sie in der Mitte das 1.5-fache,
+dort aber ohne Biegespannung.
+
+EINHEITEN:
+SI-Basis.
+"""
+
+from __future__ import annotations
+
+import math
+from typing import Any, List, NamedTuple, Optional, Sequence, Tuple
+
+from opencivil.core.berechnung import Eingaben
+from opencivil.core.einheiten import CM3, N_PRO_MM, Groesse
+from opencivil.core.nachweis import (
+    NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Vergleich,
+)
+from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T, normstelle
+from opencivil.core.wert import Wert
+from opencivil.nachweis.bauteilnachweis import Bauteilnachweis
+from opencivil.verbindungen.bausteine import Lochblech, Riss, Wirkung
+from opencivil.verbindungen.gruppe import Schnittkraefte
+from opencivil.verbindungen.mittel import kehlnaht, schraube
+
+REFERENZ_GLEICHGEWICHT = "SIA 263:2013, 6.6.3.1"
+REFERENZ_NETTOZUG = "SIA 263:2013, 5.1.2.1, (39)"
+REFERENZ_NETTOSCHUB = "SIA 263:2013, 6.2.4.3, (82)"
+REFERENZ_BLOCK = "SIA 263:2013, 6.2.4.3, (83)"
+REFERENZ_VERGLEICH = "SIA 263:2013, 4.3.5.4, (6)"
+REFERENZ_SCHUB = "SIA 263:2013, 5.1.4.1"
+
+#: Unter dieser Kraft oder diesem Moment wirkt nichts, N und Nm.
+NICHTS = 1e-6
+
+
+class Ausnuetzung(NamedTuple):
+    """Ein Ort und was dort gegeneinander steht."""
+
+    ort: str
+    vergleich: Vergleich
+
+
+def massgebend(orte: Sequence[Ausnuetzung]) -> Fallausgang:
+    """Der Ort mit dem kleinsten Erfüllungsgrad."""
+    ort = min(orte, key=lambda o: o.vergleich.grad)
+    return Fallausgang(ausgang=ort.vergleich, begruendung=T("Massgebend: {ort}.", ort=ort.ort))
+
+
+def summe(p: Protokoll, w: Zwischenwerte, name: str,
+          paare: Sequence[Tuple[Wert, Wert]]) -> Optional[Vergleich]:
+    """
+    Einwirkungen gegen ihre Widerstände: eine allein steht direkt dagegen,
+    mehrere zählen linear zusammen und stehen gegen eins. ``None``: keine.
+    """
+    wirksam = [(e, r) for e, r in paare if abs(e.groesse.si) > NICHTS]
+    if len(wirksam) < 2:
+        return Vergleich(*wirksam[0]) if wirksam else None
+    eta = w.zahl(f"eta_{name}", rf"\eta_{{{name}}}",
+                 sum(e.groesse.si / r.groesse.si for e, r in wirksam))
+    vorlage = " + ".join(rf"\frac{{@E{i}}}{{@R{i}}}" for i in range(len(wirksam)))
+    p.formel(eta, vorlage, {f"{z}{i}": wert for i, paar in enumerate(wirksam)
+                            for z, wert in zip("ER", paar)},
+             titel=T("Beide zusammen, linear"), name="Ausnützung, linear zusammengezählt")
+    return Vergleich(eta, w.zahl("eins", "1", 1.0, stellen=0))
+
+
+class Verbindungsnachweis(Bauteilnachweis):
+    """Ein Nachweis einer Verbindung: ``bauteil`` stellt die Bausteine, je Kombination ein Grad."""
+
+    UNBEREIT = T("Die Masse passen nicht zusammen.")
+
+    def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, teil: Any,
+                 vorweg: Any) -> Fallausgang:
+        return self.fall(e, p, w, b, b.wirkungen[teil.kennung])
+
+    def fall(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any,
+             wirkung: Wirkung) -> Fallausgang:
+        raise NotImplementedError
+
+
+OHNE = Fallausgang(ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)
+
+
+def wirkt(s: Schnittkraefte) -> bool:
+    return any(abs(x) > NICHTS for x in s)
+
+
+class Abscheren(Verbindungsnachweis):
+    """Die am stärksten belastete Schraube auf Abscheren."""
+
+    THEMA = T("Abscheren der Schrauben")
+    ART = "Fv"
+    FELD = "abscheren"
+
+    def fall(self, e, p, w, b, wirkung) -> Fallausgang:
+        if not wirkt(wirkung.schrauben):
+            return OHNE
+        gruppe = b.bausteine.gruppe
+        F_x, F_z = schraubenkraft_schreiben(p, w, b, wirkung)
+        F = w.kraft("F_v_Ed", "F_{v,Ed}", math.hypot(F_x.groesse.si, F_z.groesse.si))
+        p.formel(F, r"\sqrt{\left(@x\right)^{2} + \left(@z\right)^{2}}", {"x": F_x, "z": F_z},
+                 titel=T("Kraft der am stärksten belasteten Schraube"),
+                 name="Kraft einer Schraube")
+        F_Rd = schraube.abscheren_schreiben(p, w, gruppe.schraube, e["gamma_M2_blech"],
+                                            max(gruppe.bild.hoehe, gruppe.bild.breite))
+        v = Vergleich(F, F_Rd)
+        v.bedingung(p, T("Schraubenkraft gegen Scherwiderstand"))
+        return Fallausgang(ausgang=v, begruendung=T("In der am stärksten belasteten Schraube."))
+
+
+def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, b: Any,
+                             wirkung: Wirkung) -> Tuple[Wert, Wert]:
+    """Die Anteile längs N und längs V in der am stärksten belasteten Schraube, als Beträge."""
+    bild, s = b.bausteine.gruppe.bild, wirkung.schrauben
+    k = bild.groesste(s)
+    n = w.zahl("n", "n", bild.anzahl, stellen=0)
+    N = w.kraft("N_Ed", "N_{Ed}", abs(s.N))
+    V = w.kraft("V_Ed", "V_{Ed}", abs(s.V))
+    M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=2)
+    I_p = w.flaeche("I_p", r"\Sigma r^{2}", bild.I_p)
+    heraus = []
+    for achse, kraft, arm, titel, wert in (
+            ("x", N, abs(k.z), T("Anteil längs des Trägers, aus N und M"), k.F_x),
+            ("z", V, abs(k.x), T("Anteil längs der Querkraft, aus V und M"), k.F_z)):
+        F = w.kraft(f"F_{achse}", f"F_{{{achse},Ed}}", abs(wert))
+        r = w.laenge(f"r_{achse}", "r_z" if achse == "x" else "r_x", arm)
+        p.formel(F, r"\frac{@K}{@n} + \frac{@M \cdot @r}{@I}",
+                 {"K": kraft, "n": n, "M": M, "r": r, "I": I_p}, titel=titel,
+                 referenz=REFERENZ_GLEICHGEWICHT, name="Schraubenkraft, elastisch verteilt")
+        heraus.append(F)
+    return heraus[0], heraus[1]
+
+
+class Lochleibung(Verbindungsnachweis):
+    """Der Druck der Schrauben auf die Lochwand, je Blech."""
+
+    THEMA = T("Lochleibung")
+    ART = "Fb"
+    FELD = "lochleibung"
+
+    def fall(self, e, p, w, b, wirkung) -> Fallausgang:
+        if not wirkt(wirkung.schrauben):
+            return OHNE
+        gruppe = b.bausteine.gruppe
+        F_x, F_z = schraubenkraft_schreiben(p, w, b, wirkung)
+        bild = gruppe.bild
+        quer = bild.p_2 if bild.spalten > 1 else None
+        laengs = bild.p_1 if bild.reihen > 1 else None
+        orte = []
+        for blech in gruppe.bleche:
+            i = blech.index
+            t = w.laenge(f"t_{i}", f"t_{i}", blech.t)
+            gemeinsam = dict(s=gruppe.schraube, t=t, f_u=e[f"f_u_{blech.stahl}"],
+                             gamma_M2=e[f"gamma_M2_{blech.stahl}"])
+            R_x = schraube.lochleibung_schreiben(
+                p, w, index=f"{i},x", e=blech.rand_x, abstand=quer, **gemeinsam,
+                titel=T("{blech}: Lochleibung längs des Trägers", blech=blech.name))
+            R_z = schraube.lochleibung_schreiben(
+                p, w, index=f"{i},z", e=blech.rand_z, abstand=laengs, **gemeinsam,
+                titel=T("{blech}: Lochleibung längs der Querkraft", blech=blech.name))
+            orte.append(Ausnuetzung(blech.name, self._schraeg(p, w, i, blech, F_x, R_x, F_z, R_z)))
+        return massgebend(orte)
+
+    @staticmethod
+    def _schraeg(p: Protokoll, w: Zwischenwerte, i: str, blech: Lochblech, F_x: Wert, R_x: Wert,
+                 F_z: Wert, R_z: Wert) -> Vergleich:
+        if F_x.groesse.si <= NICHTS:
+            return Vergleich(F_z, R_z)
+        if F_z.groesse.si <= NICHTS:
+            return Vergleich(F_x, R_x)
+        eta = w.zahl(f"eta_{i}", rf"\eta_{i}", math.hypot(F_x.groesse.si / R_x.groesse.si,
+                                                         F_z.groesse.si / R_z.groesse.si))
+        p.formel(eta, r"\sqrt{\left(\frac{@Fx}{@Rx}\right)^{2} + \left(\frac{@Fz}{@Rz}\right)^{2}}",
+                 {"Fx": F_x, "Rx": R_x, "Fz": F_z, "Rz": R_z},
+                 titel=T("{blech}: beide Richtungen zusammen", blech=blech.name),
+                 name="Lochleibung unter schräger Kraft")
+        return Vergleich(eta, w.zahl("eins", "1", 1.0, stellen=0))
+
+
+class Lochriss(Verbindungsnachweis):
+    """Das Blech reisst durch die Löcher: der Nettoquerschnitt oder ein Block."""
+
+    THEMA = T("Riss durch die Löcher")
+    ART = "net"
+    FELD = "lochriss"
+
+    def fall(self, e, p, w, b, wirkung) -> Fallausgang:
+        s = wirkung.schrauben
+        if not wirkt(s):
+            return OHNE
+        gruppe = b.bausteine.gruppe
+        V = w.kraft("V_Ed", "V_{Ed}", abs(s.V))
+        N = w.kraft("N_Ed", "N_{Ed}", max(s.N, 0.0))
+        orte: List[Ausnuetzung] = []
+        for blech in gruppe.bleche:
+            v = summe(p, w, f"{blech.index},net", [
+                (E, self._schwaechster(e, p, w, b, blech, quer))
+                for E, quer in ((V, True), (N, False)) if E.groesse.si > NICHTS])
+            if v is not None:
+                orte.append(Ausnuetzung(blech.name, v))
+            if blech.hoehe is not None:
+                orte += self._lochreihe(e, p, w, b, blech, N, s)
+        return massgebend(orte) if orte else OHNE
+
+    def _schwaechster(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any,
+                      blech: Lochblech, quer: bool) -> Wert:
+        """Der kleinste Widerstand der Risse in einer Richtung."""
+        return min((self._riss(e, p, w, b, blech, r) for r in blech.risse if r.quer is quer),
+                   key=lambda r: r.groesse.si)
+
+    @staticmethod
+    def _riss(e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, blech: Lochblech,
+              r: Riss) -> Wert:
+        """Der Widerstand entlang eines Risses, mit seinen Flächen."""
+        i = f"{blech.index},{r.kurz}"
+        d_0 = w.laenge("d_0", "d_0", b.bausteine.gruppe.schraube.d_0, stellen=0)
+        t = w.laenge(f"t_{blech.index}", f"t_{blech.index}", blech.t)
+        f_u, f_y = e[f"f_u_{blech.stahl}"], e[f"f_y_{blech.stahl}"]
+        g = e[f"gamma_M2_{blech.stahl}"]
+        titel = T("{blech}: {riss}", blech=blech.name, riss=r.titel)
+
+        def netto(linie: Any, name: str) -> Wert:
+            l = w.laenge(f"l_{name}_{i}", rf"l_{{{name},{i}}}", linie.laenge)
+            n = w.zahl(f"n_{name}_{i}", rf"n_{{{name},{i}}}", linie.loecher, stellen=1)
+            A = w.flaeche(f"A_{name}_{i}", rf"A_{{{name},{i}}}", linie.netto(d_0.groesse.si)
+                          * blech.t)
+            p.formel(A, r"\left(@l - @n \cdot @d\right) \cdot @t",
+                     {"l": l, "n": n, "d": d_0, "t": t}, titel=titel,
+                     name="Nettofläche einer Risslinie")
+            return A
+
+        if r.zug is None:
+            A = netto(r.schub, "v")
+            R = w.kraft(f"R_{i}", rf"V_{{Rd,{i}}}", 0.9 * f_u.groesse.si * A.groesse.si
+                        / (math.sqrt(3.0) * g.groesse.si))
+            p.formel(R, r"\frac{0.9 \cdot @f \cdot @A}{\sqrt{3} \cdot @g}",
+                     {"f": f_u, "A": A, "g": g}, titel=titel, referenz=REFERENZ_NETTOSCHUB,
+                     name="Schub im Nettoquerschnitt")
+            return R
+        A_t = netto(r.zug, "t")
+        if r.schub is None:
+            R = w.kraft(f"R_{i}", rf"N_{{Rd,{i}}}",
+                        0.9 * f_u.groesse.si * A_t.groesse.si / g.groesse.si)
+            p.formel(R, r"\frac{0.9 \cdot @f \cdot @A}{@g}", {"f": f_u, "A": A_t, "g": g},
+                     titel=titel, referenz=REFERENZ_NETTOZUG, name="Zug im Nettoquerschnitt")
+            return R
+        l_v = w.laenge(f"l_v_{i}", rf"l_{{v,{i}}}", r.schub.laenge)
+        A_v = w.flaeche(f"A_v_{i}", rf"A_{{v,{i}}}", r.schub.laenge * blech.t)
+        p.formel(A_v, r"@l \cdot @t", {"l": l_v, "t": t},
+                 titel=T("{blech}: Scherfläche, ohne Abzug der Löcher", blech=blech.name),
+                 name="Bruttofläche einer Scherlinie")
+        R = w.kraft(f"R_{i}", rf"R_{{Rd,{i}}}",
+                    (0.9 * f_u.groesse.si * A_t.groesse.si
+                     + f_y.groesse.si / math.sqrt(3.0) * A_v.groesse.si) / g.groesse.si)
+        p.formel(R, r"\frac{0.9 \cdot @fu \cdot @At + \frac{@fy}{\sqrt{3}} \cdot @Av}{@g}",
+                 {"fu": f_u, "At": A_t, "fy": f_y, "Av": A_v, "g": g}, titel=titel,
+                 referenz=REFERENZ_BLOCK, name="Ausreissen eines Blocks")
+        return R
+
+    @staticmethod
+    def _lochreihe(e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, blech: Lochblech, N: Wert,
+                   s: Schnittkraefte) -> List[Ausnuetzung]:
+        """Zug und das Moment der Schrauben in der äussersten Lochreihe, elastisch im Nettoquerschnitt."""
+        gruppe = b.bausteine.gruppe
+        bild, d_0 = gruppe.bild, gruppe.schraube.d_0
+        z_i = [bild.hoehe / 2.0 - j * bild.p_1 for j in range(bild.reihen)]
+        I = blech.t * (blech.hoehe ** 3 / 12.0 - sum(d_0 ** 3 / 12.0 + d_0 * z * z for z in z_i))
+        A = blech.t * (blech.hoehe - bild.reihen * d_0)
+        f_u, g = e[f"f_u_{blech.stahl}"], e[f"gamma_M2_{blech.stahl}"]
+        M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=2)
+        paare = []
+        titel = T("{blech}: Zug in der Lochreihe", blech=blech.name)
+        if N.groesse.si > NICHTS:
+            A_net = w.flaeche("A_net", "A_{net}", A)
+            p.wert(A_net, titel=T("{blech}: Fläche ohne die Löcher", blech=blech.name))
+            N_Rd = w.kraft("N_Rd_net", "N_{Rd,net}", 0.9 * f_u.groesse.si * A / g.groesse.si)
+            p.formel(N_Rd, r"\frac{0.9 \cdot @f \cdot @A}{@g}", {"f": f_u, "A": A_net, "g": g},
+                     titel=titel, referenz=REFERENZ_NETTOZUG, name="Zug im Nettoquerschnitt")
+            paare.append((N, N_Rd))
+        if M.groesse.si > NICHTS:
+            W = w.wert("W_net", "W_{net}", Groesse.aus_si(I / (blech.hoehe / 2.0), CM3), 1)
+            p.wert(W, titel=T("{blech}: Widerstandsmoment ohne die Löcher", blech=blech.name))
+            M_Rd = w.moment("M_Rd_net", "M_{Rd,net}",
+                            0.9 * f_u.groesse.si * W.groesse.si / g.groesse.si, stellen=2)
+            p.formel(M_Rd, r"\frac{0.9 \cdot @f \cdot @W}{@g}", {"f": f_u, "W": W, "g": g},
+                     titel=T("{blech}: Biegung in der Lochreihe", blech=blech.name),
+                     referenz="nach Vorgabe", name="Biegung im Nettoquerschnitt")
+            paare.append((M, M_Rd))
+        v = summe(p, w, f"{blech.index},M", paare)
+        ort = T("{blech}, in der Lochreihe", blech=blech.name)
+        return [] if v is None else [Ausnuetzung(ort, v)]
+
+
+class Blechspannung(Verbindungsnachweis):
+    """Das volle Blech unter N, V und M: die Vergleichsspannung."""
+
+    THEMA = T("Spannung im Blech")
+    ART = "sig"
+    FELD = "blech"
+
+    def fall(self, e, p, w, b, wirkung) -> Fallausgang:
+        # Das Moment wirkt an der Naht oder in den Schrauben, je nach Gelenk: das grössere zählt.
+        s = max(wirkung, key=lambda k: abs(k.M))
+        if not wirkt(s):
+            return OHNE
+        schnitt = b.bausteine.schnitt
+        A_si, W_si = schnitt.t * schnitt.hoehe, schnitt.t * schnitt.hoehe ** 2 / 6.0
+        t = w.laenge("t", "t", schnitt.t)
+        h = w.laenge("h_p", "h_p", schnitt.hoehe, stellen=0)
+        N, V = w.kraft("N_Ed", "N_{Ed}", abs(s.N)), w.kraft("V_Ed", "V_{Ed}", abs(s.V))
+        M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=2)
+        sigma = w.spannung("sigma", r"\sigma_{Ed}", abs(s.N) / A_si + abs(s.M) / W_si, stellen=1)
+        p.formel(sigma, r"\frac{@N}{@t \cdot @h} + \frac{6 \cdot @M}{@t \cdot \left(@h\right)^{2}}",
+                 {"N": N, "M": M, "t": t, "h": h}, titel=T("Grösste Normalspannung im Blech"),
+                 name="Normalspannung im Rechteck")
+        tau = w.spannung("tau", r"\tau_{Ed}", abs(s.V) / A_si, stellen=1)
+        p.formel(tau, r"\frac{@V}{@t \cdot @h}", {"V": V, "t": t, "h": h},
+                 titel=T("Schubspannung im Blech, gleichmässig verteilt"),
+                 name="Schubspannung im Rechteck")
+        sigma_v = w.spannung("sigma_v", r"\sigma_{v,Ed}",
+                             math.sqrt(sigma.groesse.si ** 2 + 3.0 * tau.groesse.si ** 2), stellen=1)
+        p.formel(sigma_v, r"\sqrt{\left(@s\right)^{2} + 3 \cdot \left(@t\right)^{2}}",
+                 {"s": sigma, "t": tau}, titel=T("Vergleichsspannung"),
+                 referenz=REFERENZ_VERGLEICH, name="Vergleichsspannung im Blech")
+        v = Vergleich(sigma_v, e[f"f_yd_{schnitt.stahl}"])
+        v.bedingung(p, T("Vergleichsspannung gegen Streckgrenze"))
+        if s.N < -NICHTS and v.erfuellt:
+            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
+                "Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft."))
+        return Fallausgang(ausgang=v, begruendung=T("Im vollen Querschnitt des Blechs."))
+
+
+class Kehlnaht(Verbindungsnachweis):
+    """Zwei Kehlnähte unter N, V und M: die Kraft je Länge am äussersten Punkt."""
+
+    THEMA = T("Kehlnaht")
+    ART = "Fw"
+    FELD = "kehlnaht"
+
+    def fall(self, e, p, w, b, wirkung) -> Fallausgang:
+        s = wirkung.naht
+        if not wirkt(s):
+            return OHNE
+        naht = b.bausteine.naht
+        if naht.laenge < kehlnaht.LAENGE_AB:
+            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
+                "Eine Naht unter {ab:.0f} mm Länge zählt nicht ({stelle}).",
+                ab=kehlnaht.LAENGE_AB * 1e3, stelle=normstelle(kehlnaht.REFERENZ_LAENGE)))
+        f_uE = e["f_uE"]
+        zu_stark = [stahl for stahl in naht.staehle
+                    if e[f"f_u_{stahl}"].groesse.si > f_uE.groesse.si + 1.0]
+        if zu_stark:
+            f_u = max(e[f"f_u_{stahl}"].groesse.si for stahl in zu_stark)
+            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
+                "Der Stahl ist fester als das Schweissgut: f_uE muss mindestens {f_u:.0f} N/mm² "
+                "sein ({stelle}).", f_u=f_u / 1e6, stelle=normstelle(kehlnaht.REFERENZ_GUT)))
+
+        def je_laenge(name: str, symbol: str, si: float) -> Wert:
+            return w.wert(name, symbol, Groesse.aus_si(si, N_PRO_MM), 0)
+
+        l = w.laenge("l_w", "l_w", naht.laenge, stellen=0)
+        N, V = w.kraft("N_Ed", "N_{Ed}", abs(s.N)), w.kraft("V_Ed", "V_{Ed}", abs(s.V))
+        M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=2)
+        q_x = je_laenge("q_x", "q_{x,Ed}", abs(s.N) / (2.0 * naht.laenge)
+                        + 3.0 * abs(s.M) / naht.laenge ** 2)
+        p.formel(q_x, r"\frac{@N}{2 \cdot @l} + \frac{6 \cdot @M}{2 \cdot \left(@l\right)^{2}}",
+                 {"N": N, "M": M, "l": l},
+                 titel=T("Je Naht am äussersten Punkt, aus N und M"),
+                 name="Naht unter N und M, je Länge")
+        q_z = je_laenge("q_z", "q_{z,Ed}", abs(s.V) / (2.0 * naht.laenge))
+        p.formel(q_z, r"\frac{@V}{2 \cdot @l}", {"V": V, "l": l}, titel=T("Je Naht aus V"),
+                 name="Naht unter V, je Länge")
+        F = je_laenge("F_Ed", "F_{Ed}", math.hypot(q_x.groesse.si, q_z.groesse.si))
+        p.formel(F, r"\sqrt{\left(@x\right)^{2} + \left(@z\right)^{2}}", {"x": q_x, "z": q_z},
+                 titel=T("Resultierende je Länge"), referenz="SIA 263:2013, 6.3.2.1",
+                 name="Resultierende in einer Kehlnaht")
+        f_y = min((e[f"f_y_{stahl}"] for stahl in naht.staehle), key=lambda f: f.groesse.si)
+        R = kehlnaht.widerstand_schreiben(p, w, a=e["a"], f_uE=f_uE, f_y=f_y,
+                                          gamma_M2=e["gamma_M2_blech"])
+        v = Vergleich(F, R)
+        v.bedingung(p, T("Kraft je Länge gegen Widerstand der Naht"))
+        return Fallausgang(ausgang=v, begruendung=T("Am äussersten Punkt der Naht."))
+
+
+class Stegschub(Verbindungsnachweis):
+    """
+    Der Steg, auf den das Blech geschweisst ist: V fliesst beidseits des
+    Blechs in ihn. Zug oder ein Moment biegen ihn quer zu seiner Ebene; dafür
+    gibt die SIA 263 keine Formel.
+    """
+
+    THEMA = T("Steg am Blech")
+    ART = "Vw"
+    FELD = "steg"
+
+    def fall(self, e, p, w, b, wirkung) -> Fallausgang:
+        s, steg = wirkung.naht, b.bausteine.steg
+        if not wirkt(s):
+            return OHNE
+        tau_y, g = e[f"tau_y_{steg.stahl}"], e[f"gamma_M1_{steg.stahl}"]
+        h = w.laenge("h_p", "h_p", steg.hoehe, stellen=0)
+        t = w.laenge("t_s", "t_s", steg.t)
+        V = w.kraft("V_Ed", "V_{Ed}", abs(s.V))
+        V_Rd = w.kraft("V_Rd", "V_{Rd}", 2.0 * steg.hoehe * steg.t * tau_y.groesse.si
+                       / g.groesse.si)
+        p.formel(V_Rd, r"2 \cdot @h \cdot @t \cdot \frac{@f}{@g}",
+                 {"h": h, "t": t, "f": tau_y, "g": g},
+                 titel=T("Schub im Steg beidseits des Blechs"), referenz=REFERENZ_SCHUB,
+                 name="Schub im Steg am Blech")
+        v = Vergleich(V, V_Rd)
+        v.bedingung(p, T("Querkraft gegen Schubwiderstand"))
+        if v.erfuellt and (abs(s.N) > NICHTS or b.biegt_den_steg):
+            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
+                "Zug, Druck oder ein Moment an der Naht biegen den Steg quer – dafür gibt die "
+                "SIA 263 keine Formel, und das ist hier nicht geprüft."))
+        return Fallausgang(ausgang=v, begruendung=T("Im Steg beidseits des Blechs."))
+
+
+#: Alle Nachweise, in der Folge ihrer Herleitung.
+NACHWEISE = (Abscheren, Lochleibung, Lochriss, Blechspannung, Kehlnaht, Stegschub)

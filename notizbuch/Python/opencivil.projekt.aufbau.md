@@ -1,5 +1,5 @@
 ---
-erzeugt: e6bb8d763a1e
+erzeugt: a37a86eff7d8
 art: modul
 tags: [modul]
 ---
@@ -24,7 +24,7 @@ ohne Bewehrung.
 ## DIE BAUTEILARTEN
 
 Platte, Querschnittsanalyse, Schnee und Wind, 2D- und 3D-Balkensystem, Balkensystem analytisch,
-Decke, Durchstanzen, Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Einzel- und Streifenfundament, Pfahl, Böschung,
+Decke, Durchstanzen, Fachwerkmodell, Verbindung, Mauerwerk, Grundbruch, Setzung, Einzel- und Streifenfundament, Pfahl, Böschung,
 Erddruck, Stützmauer und Erdbeben haben je einen Steckbrief
 ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart]]) in [[opencivil.projekt.aufbau#Konstanten|BAUTEILE]] – Liste in der Datei, Klasse der
 Eintraege, Vorsilbe der Kennungen, Namensraum, Baufunktion, die Felder ihrer
@@ -54,6 +54,7 @@ durchgeht. Je Art ein Modul mit ihrer Baufunktion `bauen`
 [[opencivil.projekt.aufbau.decke|decke]],
 [[opencivil.projekt.aufbau.durchstanzen|durchstanzen]],
 [[opencivil.projekt.aufbau.fachwerkmodell|fachwerkmodell]],
+[[opencivil.projekt.aufbau.verbindung|verbindung]],
 [[opencivil.projekt.aufbau.mauerwerk|mauerwerk]],
 [[opencivil.projekt.aufbau.grundbruch|grundbruch]],
 [[opencivil.projekt.aufbau.setzung|setzung]],
@@ -92,6 +93,7 @@ in einer Datei von ueber tausend Zeilen.
 - [[opencivil.projekt.aufbau.schnee_wind]] – ein Gebäude mit Schnee und Wind wird Rechnung.
 - [[opencivil.projekt.aufbau.setzung]] – eine Setzungsberechnung wird Rechnung.
 - [[opencivil.projekt.aufbau.stuetzmauer]] – eine Stützmauer wird Rechnung.
+- [[opencivil.projekt.aufbau.verbindung]] – eine Verbindung wird Rechnung.
 - [[opencivil.projekt.aufbau.zeichnung]] – was die Zeichnungen in der Ebene gleich lesen.
 
 ## Inhalt
@@ -202,6 +204,7 @@ Oberflaeche, siehe Dateikopf.
 - `SETZUNG = Bauteilart('setzung', 'setzungen', SetzungEintrag, 'w', 'setzung', 'S…` – Die Kennungen w1, w2 ...: «s» tragen schon die Betonstaehle.
 - `DURCHSTANZEN = Bauteilart('durchstanzen', 'durchstanzstellen', DurchstanzEintrag, 'd…`
 - `FACHWERKMODELL = Bauteilart('fachwerkmodell', 'fachwerkmodelle', FachwerkmodellEintrag…` – Die Kennungen f1, f2 ...: die Fluessigkeiten tragen «fl», das verwechselt sich nicht.
+- `VERBINDUNG = Bauteilart('verbindung', 'verbindungen', VerbindungEintrag, 'j', 'ver…` – Die Kennungen j1, j2 ...: «v» trägt schon Schnee und Wind – j wie Joint.
 - `MAUERWERK = Bauteilart('mauerwerk', 'mauerwerke', MauerwerkEintrag, 'm', 'mauerwe…` – Die Kennungen m1, m2 ...: die Mauerwerke unter den Materialien tragen «mw», das verwechselt sich nicht ([[opencivil.projekt.netz#nummer|nummer]]).
 - `EINZELFUNDAMENT = Bauteilart('einzelfundament', 'einzelfundamente', EinzelfundamentEint…` – Die Kennungen i1, i2 ...: «e» tragen die Decken, «f» die Fachwerkmodelle – i aus «Einzel». Ihr Abschnitt heisst wie ihr Titel in der Seite, eine Vorlage.
 - `STREIFENFUNDAMENT = Bauteilart('streifenfundament', 'streifenfundamente', Streifenfundame…` – Die Kennungen l1, l2 ...: «s» tragen die Betonstaehle – l wie Linie, die Wand darauf.
@@ -210,7 +213,7 @@ Oberflaeche, siehe Dateikopf.
 - `ERDDRUCK = Bauteilart('erddruck', 'erddruecke', ErddruckEintrag, 'k', 'erddruck'…` – Die Kennungen k1, k2 ...: «e» tragen schon die Decken und «w» die Setzungen – k wie Keil. Ihr Abschnitt heisst wie ihr Titel in der Seite, eine Vorlage. Sie führt keine Nachweise: ihre Bemessungswerte stehen als Kennzahlen unter ihr.
 - `STUETZMAUER = Bauteilart('stuetzmauer', 'stuetzmauern', StuetzmauerEintrag, 'z', 's…` – Die Kennungen z1, z2 ...: «s» tragen schon die Betonstaehle – z wie Zurückhalten.
 - `ERDBEBEN = Bauteilart('erdbeben', 'erdbeben', ErdbebenEintrag, 'h', 'erdbeben', …` – Die Kennungen h1, h2 ...: «e» tragen schon die Decken – h wie Haus.
-- `BAUTEILE = (PLATTE, ANALYSE, SCHNEE_WIND, BALKENSYSTEM, BALKENSYSTEM3D, BALKENSY…` – Die Bauteilarten, in der Reihenfolge von Baum, Bericht und Rechnung – ein Balkensystem liest Werte der Platten und Analysen, also kommt es nach ihnen, das Erdbeben ebenso; die Nachweise einer Analyse koennen Stellen eines Balkensystems lesen, darum baut sie sie im zweiten Gang ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart.danach]]). Decke, Durchstanzen, Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erddruck lesen nichts von den anderen, Schnee und Wind auch nicht – sie stehen vor den Tragwerken, die ihre Lasten tragen. Ein Fundament und eine Stützmauer binden einen Grundbruch und Setzungen; sie stehen gleich hinter ihnen ([[opencivil.projekt.aufbau.bindung|bindung]]), nach den freien. Wer alle Bauteile durchgeht (Lesen, Kennungen, Aufbau, Zwischenspeicher, Erkennen einer Datei), geht diese Liste durch.
+- `BAUTEILE = (PLATTE, ANALYSE, SCHNEE_WIND, BALKENSYSTEM, BALKENSYSTEM3D, BALKENSY…` – Die Bauteilarten, in der Reihenfolge von Baum, Bericht und Rechnung – ein Balkensystem liest Werte der Platten und Analysen, also kommt es nach ihnen, das Erdbeben ebenso; die Nachweise einer Analyse koennen Stellen eines Balkensystems lesen, darum baut sie sie im zweiten Gang ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart.danach]]). Decke, Durchstanzen, Fachwerkmodell, Verbindung, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erddruck lesen nichts von den anderen, Schnee und Wind auch nicht – sie stehen vor den Tragwerken, die ihre Lasten tragen. Ein Fundament und eine Stützmauer binden einen Grundbruch und Setzungen; sie stehen gleich hinter ihnen ([[opencivil.projekt.aufbau.bindung|bindung]]), nach den freien. Wer alle Bauteile durchgeht (Lesen, Kennungen, Aufbau, Zwischenspeicher, Erkennen einer Datei), geht diese Liste durch.
 
 ## Braucht
 
@@ -235,6 +238,7 @@ Oberflaeche, siehe Dateikopf.
 - [[opencivil.projekt.aufbau.schnee_wind]]
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.aufbau.stuetzmauer]]
+- [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.balkensystem_analytisch]]
@@ -256,6 +260,7 @@ Oberflaeche, siehe Dateikopf.
 - [[opencivil.projekt.schnee_wind]]
 - [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.stuetzmauer]]
+- [[opencivil.projekt.verbindung]]
 
 ## Gebraucht von
 
@@ -283,6 +288,7 @@ Oberflaeche, siehe Dateikopf.
 - [[opencivil.projekt.aufbau.schnee_wind]]
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.aufbau.stuetzmauer]]
+- [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.projekt.mappe]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.systemkatalog]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1d8d39751d8b
+erzeugt: 2bc0c45453fd
 art: formel
 tags: [formel]
 ---
@@ -87,6 +87,11 @@ $$
 - [[Querkraft und Torsion]]
 - [[Schiefe Biegung]]
 - [[Stahlspannung aus Rissbreite]]
+- [[Abscheren der Schrauben]]
+- [[Lochleibung]]
+- [[Riss durch die Löcher]]
+- [[Spannung im Blech]]
+- [[Kehlnaht]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]
@@ -121,6 +126,7 @@ $$
 - [[Verbundstütze]]
 - [[Blechverbunddecke]]
 - [[Durchstanzen]]
+- [[Steg am Blech]]
 - [[Mauerwerk]]
 - [[Obere Bewehrung]]
 - [[Örtliche Pressung]]

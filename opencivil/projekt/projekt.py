@@ -37,6 +37,7 @@ from opencivil.projekt.erdbeben import ErdbebenEintrag
 from opencivil.projekt.erddruck import ErddruckEintrag
 from opencivil.projekt.schnee_wind import SchneeWindEintrag
 from opencivil.projekt.stuetzmauer import StuetzmauerEintrag
+from opencivil.projekt.verbindung import VerbindungEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag
 from opencivil.projekt.pfahl import PfahlEintrag
 from opencivil.projekt.lesen import felder_pruefen, inhalt_pruefen
@@ -116,6 +117,9 @@ class Projekt(Baukasten, Beschreibung):
 
     fachwerkmodelle: List[FachwerkmodellEintrag] = field(default_factory=list)
     """Scheiben mit Lagern und Lasten, für die ein Fachwerk gesucht wird -- eben, ohne Bemessung."""
+
+    verbindungen: List[VerbindungEintrag] = field(default_factory=list)
+    """Verbindungen im Stahlbau: ein Träger an einer Stütze oder einem Hauptträger."""
 
     mauerwerke: List[MauerwerkEintrag] = field(default_factory=list)
     """Wände aus unbewehrtem Mauerwerk, in der Ansicht mit Türen, Fenstern und Stürzen."""

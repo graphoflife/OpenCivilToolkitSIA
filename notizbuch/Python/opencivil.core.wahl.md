@@ -1,5 +1,5 @@
 ---
-erzeugt: d67bd5569c77
+erzeugt: 4c1808ee6d6b
 art: modul
 tags: [modul]
 ---
@@ -134,6 +134,9 @@ einmal.
 - [[opencivil.stuetzmauer.geometrie]]
 - [[opencivil.stuetzmauer.kraefte]]
 - [[opencivil.stuetzmauer.schnitte]]
+- [[opencivil.verbindungen.arten]]
+- [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.verbund.duebel]]
 - [[opencivil.web.analytischdaten]]
@@ -155,3 +158,4 @@ einmal.
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.stuetzmauerdaten]]
 - [[opencivil.web.systemkatalog]]
+- [[opencivil.web.verbindungsdaten]]

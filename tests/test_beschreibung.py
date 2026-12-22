@@ -75,8 +75,10 @@ class TestProjektBeschreibung(unittest.TestCase):
                                                         "setzung.w3."))]
         self.assertEqual(sorted(u.art for u in schwer),
                          ["GB", "GB", "GL", "GL", "KF", "KL", "KW", "M-N", "V", "s"])
+        knoten = [u for u in laut if u.raum.startswith("verbindung.j1.")]
+        self.assertEqual(sorted(u.art for u in knoten), ["Fb", "Fv", "Fw", "net", "sig"])
         self.assertEqual(len(laut), len(platte) + len(unterzug) + len(fundament) + len(setzung)
-                         + len(pfahl) + len(haus) + len(mauer) + len(schwer))
+                         + len(pfahl) + len(haus) + len(mauer) + len(schwer) + len(knoten))
         self.assertTrue(all(u.erfuellt for u in laut))
         self.assertTrue([u for u in loesung.urteile if u.still])
 

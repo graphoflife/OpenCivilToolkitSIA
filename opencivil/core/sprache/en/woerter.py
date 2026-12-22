@@ -188,6 +188,30 @@ WOERTER: Dict[str, Wort] = {
         "web", "webs", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Fahnenblech": Wort(
+        "fin plate", "fin plates", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «shear tab» (USA)"),
+    "Schraube": Wort(
+        "bolt", "bolts", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schraubenbild": Wort(
+        "bolt group", "bolt groups", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «bolt pattern»"),
+    "Lochleibung": Wort(
+        "bearing at the holes", "bearing at the holes", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; oft kurz «bearing»"),
+    "Naht": Wort(
+        "weld", "welds", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Kehlnaht": Wort(
+        "fillet weld", "fillet welds", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Rippe": Wort("rib", "ribs", "", quelle="Wikidata/Wikipedia-Sprachlinks (de→en/fr/it)"),
     "Gewölbe": Wort(
         "vault", "vaults", "",

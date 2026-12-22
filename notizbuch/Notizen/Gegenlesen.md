@@ -108,6 +108,17 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       base in alto». «Auskragen» ist umschrieben, weil das Lexikon
       [Kragarm] für das Bauteil braucht: “extends freely”, «dépasse
       librement», «sporge liberamente».
+
+- [ ] **Übersetzungen der Verbindungen gegenlesen** (2026-12-23): die App
+      heisst «Connections», «Assemblages», «Collegamenti». Das Fahnenblech
+      ist “fin plate”, «plat d’attache», «piatto d’attacco» – fr und it sind
+      nicht nachgeschlagen, möglich sind auch «éclisse d’âme» und «piastra a
+      taglio». Schraube ist «boulon», «bullone»; Lochleibung “bearing at the
+      holes”, «pression latérale», «rifollamento»; die Scherfuge it
+      «superficie di taglio», weil das Lexikon «piano» für das Geschoss
+      braucht. «Regelabstände» heissen “usual distances”, «distances
+      usuelles», «distanze usuali»; das Schweissgut “weld metal”, «métal
+      d’apport», «metallo d’apporto».
       Die Schwergewichtsmauer ist “gravity wall”, «mur-poids», «muro a
       gravità»; die Betonierfuge “construction joint”, «joint de
       bétonnage», «giunto di ripresa»; die Haftung in der Fuge “adhesion”, «adhérence», «adesione»; das Klaffen “opening”, «ouverture»,

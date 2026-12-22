@@ -1,5 +1,5 @@
 ---
-erzeugt: 75e39b70cde4
+erzeugt: 9d54b6c6c228
 art: modul
 tags: [modul]
 ---
@@ -98,3 +98,4 @@ und die Zusammenfassung zeigt keine Zeile; die Herleitung sagt warum.
 - [[opencivil.fundament.gemeinsam]]
 - [[opencivil.stuetzmauer.baugrund]]
 - [[opencivil.stuetzmauer.unbewehrt]]
+- [[opencivil.verbindungen.nachweise]]

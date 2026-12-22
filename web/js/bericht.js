@@ -621,8 +621,11 @@ function diagrammgruppen(loesung) {
   }
   for (const { art, kennung, eintrag, unfertig } of bauteileDer(loesung, raum)) {
     const { name } = eintrag || unfertig;
+    // Manche Bauteile zeigt der Kern, auch wenn sie nicht rechnen: eine
+    // Verbindung, deren Abstände zu klein sind (opencivil/web/zeichendaten.py).
+    const nurSatz = unfertig && !loesung.zeichendaten?.[kennung];
     gruppen.push({ schluessel: kennung, name, titel: t('Diagramme – {name}', { name }),
-      karten: unfertig ? unfertigKarten(unfertig) : appVon(art.art).karten(kennung, eintrag, loesung) });
+      karten: nurSatz ? unfertigKarten(unfertig) : appVon(art.art).karten(kennung, eintrag, loesung) });
   }
   return gruppen;
 }

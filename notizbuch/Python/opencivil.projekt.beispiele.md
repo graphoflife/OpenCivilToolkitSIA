@@ -1,5 +1,5 @@
 ---
-erzeugt: 96512ccedfa2
+erzeugt: ee07e09146b5
 art: modul
 tags: [modul]
 ---
@@ -363,6 +363,7 @@ massgebenden Stellen ihres Stabs als Lastfälle zurück, mit M_z, V_y und T.
 - [[opencivil.projekt.beispiele_fundament]]
 - [[opencivil.projekt.beispiele_mauerwerk]]
 - [[opencivil.projekt.beispiele_stuetzmauer]]
+- [[opencivil.projekt.beispiele_verbindung]]
 - [[opencivil.projekt.beispiele_verbund]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.eintraege]]

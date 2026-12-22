@@ -1,5 +1,5 @@
 ---
-erzeugt: 0fa11379dcc7
+erzeugt: fd29e4966a81
 art: modul
 tags: [modul]
 ---
@@ -44,6 +44,7 @@ Die vollstaendige, speicherbare Beschreibung eines Projekts.
 - `decken: List[DeckeEintrag] = field(default_factory=list)` – Stahlbetondecken nach der Streifenmethode: Platten, Lager, Stützen, Träger.
 - `durchstanzstellen: List[DurchstanzEintrag] = field(default_factory=list)` – Stützen und Wände, an denen das Durchstanzen nachgewiesen wird.
 - `fachwerkmodelle: List[FachwerkmodellEintrag] = field(default_factory=list)` – Scheiben mit Lagern und Lasten, für die ein Fachwerk gesucht wird – eben, ohne Bemessung.
+- `verbindungen: List[VerbindungEintrag] = field(default_factory=list)` – Verbindungen im Stahlbau: ein Träger an einer Stütze oder einem Hauptträger.
 - `mauerwerke: List[MauerwerkEintrag] = field(default_factory=list)` – Wände aus unbewehrtem Mauerwerk, in der Ansicht mit Türen, Fenstern und Stürzen.
 - `grundbrueche: List[GrundbruchEintrag] = field(default_factory=list)` – Flachfundamente mit Grundbruch und Gleiten.
 - `setzungen: List[SetzungEintrag] = field(default_factory=list)` – Flachfundamente auf geschichtetem Baugrund, mit ihrer Setzung.
@@ -478,6 +479,7 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.skript]]
 - [[opencivil.projekt.stuetzmauer]]
+- [[opencivil.projekt.verbindung]]
 
 ## Gebraucht von
 
@@ -492,6 +494,7 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.beispiele_fundament]]
 - [[opencivil.projekt.beispiele_mauerwerk]]
 - [[opencivil.projekt.beispiele_stuetzmauer]]
+- [[opencivil.projekt.beispiele_verbindung]]
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.mappe]]
 - [[opencivil.web.katalogdaten]]

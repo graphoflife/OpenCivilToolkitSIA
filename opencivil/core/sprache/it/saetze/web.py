@@ -548,4 +548,8 @@ SAETZE: Dict[str, str] = {
         "Questo sistema non ha una grandezza «{groesse}». Sono possibili: {groessen}.",
     "Eine Umhüllende gibt es nur im Balkensystem und im 3D-Balkensystem.":
         "Un inviluppo esiste solo [Balkensystem:nel] e [Balkensystem:nel] 3D.",
+    "Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den Schrauben.":
+        "[Schraube:Il] più sollecitato lo è in «{name}»: {F}, con {M} nei [Schraube:pl].",
+    "Der Hebelarm von der Naht zu den Schrauben ist {z}.":
+        "[Hebelarm:Il] tra [Naht:il] e [Schraube:i] è {z}.",
 }

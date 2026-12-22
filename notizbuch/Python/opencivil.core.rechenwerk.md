@@ -1,5 +1,5 @@
 ---
-erzeugt: 546d745e4c5b
+erzeugt: 94febb06c4ca
 art: modul
 tags: [modul]
 ---
@@ -485,6 +485,7 @@ def abschliessen(self) -> Loesung
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.speicher]]
 - [[opencivil.web.stuetzmauerdaten]]
+- [[opencivil.web.verbindungsdaten]]
 - [[opencivil.web.werkstoffkurven]]
 - [[opencivil.web.zeichendaten]]
 - [[opencivil.web.zeichengeometrie]]

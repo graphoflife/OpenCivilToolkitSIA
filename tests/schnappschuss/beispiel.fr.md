@@ -1,6 +1,6 @@
 # Beispiel
 
-433 calculs effectués, 584 valeurs déterminées.
+454 calculs effectués, 604 valeurs déterminées.
 
 ## Développement
 
@@ -158,6 +158,42 @@ $$
 
 $$
 \rho_a = 7850\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+**Limite d’élasticité** *(SIA 263:2013, 3.2.2.3, tableau 1)*
+
+$$
+f_y = 355\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de cisaillement à la limite d’élasticité** *(SIA 263:2013, 3.2.2.3, tableau 1)*
+
+$$
+\tau_y = 205\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Résistance à la traction** *(SIA 263:2013, 3.2.2.3, tableau 1)*
+
+$$
+f_u = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Coefficient de résistance pour les vérifications de résistance et de stabilité** *(SIA 263:2013, 4.1.3)*
+
+$$
+\gamma_{M1} = 1.05
+$$
+
+**Valeur de dimensionnement de la limite d’élasticité** *(SIA 263:2013, 4.1.1, (1); 4.1.3)*
+
+$$
+f_{yd} = \frac{f_y}{\gamma_{M1}} = \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Coefficient de résistance pour moyens d’assemblage et section nette** *(SIA 263:2013, 4.1.3)*
+
+$$
+\gamma_{M2} = 1.25
 $$
 
 ### Liquide : Eau
@@ -3969,6 +4005,392 @@ $$
 | $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
 | $\sum F_z$ | $-25.936$ | $25.936$ | $0.000$ | kN |
 | $\sum M_0$ | $-201.327$ | $201.327$ | $0.000$ | kNm |
+
+### Plat d’attache : Poutre sur colonne
+
+**Boulons superposés**
+
+$$
+n_1 = 3
+$$
+
+**Entraxe vertical des boulons** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Distance au bord dans la tôle, en haut et en bas** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Distance dans la tôle jusqu’à son extrémité** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+e_2 = 40\,\mathrm{mm}
+$$
+
+**Distance dans l’âme jusqu’à l’extrémité de la poutre** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+e_T = 40\,\mathrm{mm}
+$$
+
+**Épaisseur du plat d’attache**
+
+$$
+t = 10\,\mathrm{mm}
+$$
+
+**Jeu entre la poutre et l’élément de construction porteur**
+
+$$
+g = 10\,\mathrm{mm}
+$$
+
+**Épaisseur de la soudure d’angle, de chaque côté de la tôle**
+
+$$
+a = 7\,\mathrm{mm}
+$$
+
+**Résistance à la traction du métal d’apport** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Forme
+
+IPE 300 sur HEA 200, aile de la colonne : un plat d’attache avec 3 boulons M20 8.8, en simple cisaillement.
+
+**Hauteur de la tôle**
+
+$$
+h_p = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1 = \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 200\,\mathrm{mm}
+$$
+
+**Bras de levier entre la soudure et les boulons** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+z = g + e_T = 10\,\mathrm{mm} + 40\,\mathrm{mm} = 50\,\mathrm{mm}
+$$
+
+> **Hypothèse:** L’articulation peut se trouver à la soudure ou dans les boulons : les deux reprennent V · z, chacun pour soi.
+
+#### Non vérifié
+
+La colonne elle-même, y compris son moment dû à l’assemblage à côté de son axe.
+
+Le décalage entre le milieu de l’âme et le milieu de la tôle.
+
+Le flambage de la tôle en compression.
+
+Le déversement de la poutre : la tôle ne la tient que là où elle se trouve.
+
+Fatigue, séisme et incendie.
+
+### Cisaillement des boulons
+
+#### Cisaillement des boulons – GZT
+
+**Composante le long de la poutre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{5\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 41.7\,\mathrm{kN}
+$$
+
+**Composante le long de l’effort tranchant, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{100\,\mathrm{kN}}{3} + \frac{5\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 33.3\,\mathrm{kN}
+$$
+
+**Force du boulon le plus sollicité**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(41.7\,\mathrm{kN}\right)^{2} + \left(33.3\,\mathrm{kN}\right)^{2}} = 53.4\,\mathrm{kN}
+$$
+
+**Résistance à la traction du boulon, classe de résistance 8.8** *(SIA 263:2013, 3.4.2, tableau 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Section résistante M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Résistance au cisaillement par boulon et par plan de cisaillement** *(SIA 263:2013, tableau 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Force du boulon contre résistance au cisaillement**
+
+$$
+F_{v,Ed} = 53.4\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fv,\text{GZT}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{53.4\,\mathrm{kN}} = 1.76 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Pression latérale
+
+#### Pression latérale – GZT
+
+**Composante le long de la poutre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{5\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 41.7\,\mathrm{kN}
+$$
+
+**Composante le long de l’effort tranchant, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{100\,\mathrm{kN}}{3} + \frac{5\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 33.3\,\mathrm{kN}
+$$
+
+**Âme de la poutre : pression latérale le long de la poutre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 89.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Âme de la poutre : pression latérale le long de l’effort tranchant** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 109.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Âme de la poutre : les deux directions ensemble**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{41.7\,\mathrm{kN}}{89.5\,\mathrm{kN}}\right)^{2} + \left(\frac{33.3\,\mathrm{kN}}{109.7\,\mathrm{kN}}\right)^{2}} = 0.556
+$$
+
+**Plat d’attache : pression latérale le long de la poutre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Plat d’attache : pression latérale le long de l’effort tranchant** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Plat d’attache : les deux directions ensemble**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{41.7\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2} + \left(\frac{33.3\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2}} = 0.423
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{1}{\eta_w} = \frac{1}{0.556} = 1.80 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Rupture à travers les trous
+
+#### Rupture à travers les trous – GZT
+
+**Âme de la poutre : Cisaillement à travers la file de trous**
+
+$$
+\begin{aligned}
+  A_{v,w,v} &= \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w \\
+  &= \left(278.6\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} \\
+  &= 1509\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Âme de la poutre : Cisaillement à travers la file de trous** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1509\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 320\,\mathrm{kN}
+$$
+
+**Âme de la poutre : un bloc s’arrache, sous V**
+
+$$
+A_{t,w,b} = \left(l_{t,w,b} - n_{t,w,b} \cdot d_0\right) \cdot t_w = \left(40\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} = 206\,\mathrm{mm}^{2}
+$$
+
+**Âme de la poutre : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,w,b} = l_{v,w,b} \cdot t_w = 199.3\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} = 1415\,\mathrm{mm}^{2}
+$$
+
+**Âme de la poutre : un bloc s’arrache, sous V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,w,b} &= \frac{0.9 \cdot f_u \cdot A_{t,w,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,w,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 206\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1415\,\mathrm{mm}^{2}}{1.25} \\
+  &= 307.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Plat d’attache : Cisaillement à travers la file de trous**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(200\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 1340\,\mathrm{mm}^{2}
+$$
+
+**Plat d’attache : Cisaillement à travers la file de trous** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_u \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 284.1\,\mathrm{kN}
+$$
+
+**Plat d’attache : un bloc s’arrache, sous V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(40\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 290\,\mathrm{mm}^{2}
+$$
+
+**Plat d’attache : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 160\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+$$
+
+**Plat d’attache : un bloc s’arrache, sous V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_u \cdot A_{t,p,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 290\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 368.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Plat d’attache : module de résistance sans les trous**
+
+$$
+W_{net} = 50.6\,\mathrm{cm}^{3}
+$$
+
+**Plat d’attache : flexion dans la file de trous** *(par défaut)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 50.6\,\mathrm{cm}^{3}}{1.25} = 18.57\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{net,\text{GZT}} = \frac{V_{Rd,p,v}}{V_{Ed}} = \frac{284.1\,\mathrm{kN}}{100\,\mathrm{kN}} = 2.84 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Contrainte dans la tôle
+
+#### Contrainte dans la tôle – GZT
+
+**Contrainte normale maximale dans la tôle**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 5\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 75\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de cisaillement dans la tôle, uniformément répartie**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{100\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(75\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(50\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 114.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 114.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{114.6\,\mathrm{N}/\mathrm{mm}^{2}} = 2.95 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Soudure d’angle
+
+#### Soudure d’angle – GZT
+
+**Par soudure au point extrême, due à N et M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{0\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 5\,\mathrm{kNm}}{2 \cdot \left(200\,\mathrm{mm}\right)^{2}} = 375\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Par soudure, due à V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{100\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} = 250\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résultante par longueur** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(375\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(250\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 451\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée par la gorge** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 7\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1714\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée le long du côté** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 7\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 2249\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force par longueur contre résistance de la soudure**
+
+$$
+F_{Ed} = 451\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1714\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1714\,\mathrm{N}/\mathrm{mm}}{451\,\mathrm{N}/\mathrm{mm}} = 3.80 \quad \Rightarrow \quad \text{satisfait}
+$$
 
 ### Rupture du sol de fondation : Fundament Stütze
 
@@ -11512,6 +11934,152 @@ $$
 v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}
 $$
 
+### Acier de construction
+
+**Valeur de dimensionnement de la limite d’élasticité** *(SIA 263:2013, 4.1.1, (1); 4.1.3)*
+
+$$
+f_{yd} = \frac{f_y}{\gamma_{M1}}
+$$
+
+### Assemblages
+
+**Hauteur de la tôle**
+
+$$
+h_p = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1
+$$
+
+**Bras de levier entre la soudure et les boulons** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+z = g + e_T
+$$
+
+### Cisaillement des boulons
+
+**Composante le long de la poutre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}}
+$$
+
+**Force du boulon le plus sollicité**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}}
+$$
+
+**Résistance au cisaillement par boulon et par plan de cisaillement** *(SIA 263:2013, tableau 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
+$$
+
+### Pression latérale
+
+**Âme de la poutre : pression latérale le long de la poutre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+F_{b,Rd,w,x} = 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w
+$$
+
+**Âme de la poutre : pression latérale le long de l’effort tranchant** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+F_{b,Rd,w,z} = 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w
+$$
+
+**Âme de la poutre : les deux directions ensemble**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}}
+$$
+
+### Rupture à travers les trous
+
+**Âme de la poutre : Cisaillement à travers la file de trous**
+
+$$
+A_{v,w,v} = \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w
+$$
+
+**Âme de la poutre : Cisaillement à travers la file de trous** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}}
+$$
+
+**Âme de la poutre : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,w,b} = l_{v,w,b} \cdot t_w
+$$
+
+**Âme de la poutre : un bloc s’arrache, sous V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+R_{Rd,w,b} = \frac{0.9 \cdot f_u \cdot A_{t,w,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,w,b}}{\gamma_{M2}}
+$$
+
+**Plat d’attache : flexion dans la file de trous** *(par défaut)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}}
+$$
+
+### Contrainte dans la tôle
+
+**Contrainte normale maximale dans la tôle**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}}
+$$
+
+**Contrainte de cisaillement dans la tôle, uniformément répartie**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}}
+$$
+
+### Soudure d’angle
+
+**Par soudure au point extrême, due à N et M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}}
+$$
+
+**Par soudure, due à V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w}
+$$
+
+**Résultante par longueur** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée par la gorge** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée le long du côté** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}}
+$$
+
 ### Fondation
 
 **Angle de frottement interne, valeur de dimensionnement** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -12697,6 +13265,28 @@ Aucune vérification effectuée.
 | Vent, longitudinal | $Q_{k,2}$ | $83.7\,\mathrm{kN}$ |
 | Vent, vertical | $Q_{k,3}$ | $-174.6\,\mathrm{kN}$ |
 
+### Poutre sur colonne
+
+**Données de l’assemblage**
+
+$$
+t = 10\,\mathrm{mm} \qquad a = 7\,\mathrm{mm} \qquad g = 10\,\mathrm{mm} \qquad e_T = 40\,\mathrm{mm} \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M dans les boulons [kNm] | M à la soudure [kNm] |
+| :--- | ---: | ---: | ---: | ---: |
+| GZT | $100.0$ | $0.0$ | $5.00$ | $5.00$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Cisaillement des boulons | GZT | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 53.4\,\mathrm{kN}$ | $1.76$ |
+| Pression latérale | GZT | $1 = 1$ | $\eta_w = 0.556$ | $1.80$ |
+| Rupture à travers les trous | GZT | $V_{Rd,p,v} = 284.1\,\mathrm{kN}$ | $V_{Ed} = 100.0\,\mathrm{kN}$ | $2.84$ |
+| Contrainte dans la tôle | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 114.6\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.95$ |
+| Soudure d’angle | GZT | $F_{w,Rd} = 1714\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 451\,\mathrm{N}/\mathrm{mm}$ | $3.80$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -13013,7 +13603,13 @@ Toutes les vérifications effectuées sont satisfaites.
 | Épaisseur de l’âme, HEA 300 | $t_w$ | $8.5$ | mm | Valeur par défaut |
 | Accélération de la pesanteur | $g$ | $10$ | m/s² | Valeur par défaut |
 | Module d’élasticité de l’acier de construction | $E_a$ | $210000$ | N/mm² | Valeur par défaut |
+| Résistance à la traction | $f_u$ | $510$ | N/mm² | Valeur par défaut |
+| Limite d’élasticité | $f_y$ | $355$ | N/mm² | Valeur par défaut |
+| Valeur de dimensionnement de la limite d’élasticité | $f_{yd}$ | $338$ | N/mm² | calculé |
+| Coefficient de résistance pour les vérifications de résistance et de stabilité | $\gamma_{M1}$ | $1.05$ |  | Valeur par défaut |
+| Coefficient de résistance pour moyens d’assemblage et section nette | $\gamma_{M2}$ | $1.25$ |  | Valeur par défaut |
 | Masse volumique de l’acier de construction | $\rho_a$ | $7850$ | kg/m³ | Valeur par défaut |
+| Contrainte de cisaillement à la limite d’élasticité | $\tau_y$ | $205$ | N/mm² | Valeur par défaut |
 | Valeur de dimensionnement du module d’élasticité | $E_{cd}$ | $28016$ | N/mm² | calculé |
 | Valeur moyenne du module d’élasticité | $E_{cm}$ | $33620$ | N/mm² | calculé |
 | Déformation spécifique à la fin de la branche ascendante | $\varepsilon_{c1d}$ | $2$ | ‰ | Valeur par défaut |
@@ -13570,3 +14166,17 @@ Toutes les vérifications effectuées sont satisfaites.
 | Surcharge permanente sur le terrain | $q_G$ | $0$ | kN/m² | Valeur par défaut |
 | Surcharge variable sur le terrain | $q_Q$ | $10$ | kN/m² | Valeur par défaut |
 | Profondeur de la base de la fondation sous le terrain à l’avant | $t$ | $1$ | m | Valeur par défaut |
+| Épaisseur de la soudure d’angle, de chaque côté de la tôle | $a$ | $7$ | mm | Valeur par défaut |
+| Distance au bord dans la tôle, en haut et en bas | $e_1$ | $40$ | mm | Valeur par défaut |
+| Distance dans la tôle jusqu’à son extrémité | $e_2$ | $40$ | mm | Valeur par défaut |
+| Distance dans l’âme jusqu’à l’extrémité de la poutre | $e_T$ | $40$ | mm | Valeur par défaut |
+| Résistance à la traction du métal d’apport | $f_{uE}$ | $510$ | N/mm² | Valeur par défaut |
+| Jeu entre la poutre et l’élément de construction porteur | $g$ | $10$ | mm | Valeur par défaut |
+| Degré de conformité Cisaillement des boulons – GZT | $\alpha_{Fv,\text{GZT}}$ | $1.76$ |  | calculé |
+| Degré de conformité Contrainte dans la tôle – GZT | $\alpha_{sig,\text{GZT}}$ | $2.95$ |  | calculé |
+| Degré de conformité Soudure d’angle – GZT | $\alpha_{Fw,\text{GZT}}$ | $3.80$ |  | calculé |
+| Degré de conformité Pression latérale – GZT | $\alpha_{Fb,\text{GZT}}$ | $1.80$ |  | calculé |
+| Degré de conformité Rupture à travers les trous – GZT | $\alpha_{net,\text{GZT}}$ | $2.84$ |  | calculé |
+| Entraxe vertical des boulons | $p_1$ | $60$ | mm | Valeur par défaut |
+| Boulons superposés | $n_1$ | $3$ |  | Valeur par défaut |
+| Épaisseur du plat d’attache | $t$ | $10$ | mm | Valeur par défaut |

@@ -1,5 +1,5 @@
 ---
-erzeugt: da341076d3e4
+erzeugt: 39f7e7b871c0
 art: modul
 tags: [modul]
 ---
@@ -291,6 +291,17 @@ Querschnittsanalyse nimmt aus ihrem Balkensystem als Lastfaelle nur noch
 die Kombinationen der Tragsicherheit; bis dahin war jede einer. An der
 Form aendert sich nichts. Ein Satz nennt die Analysen, deren System
 Kombinationen des Gebrauchs hat.
+
+### verbindungen
+
+```python
+def verbindungen(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zur App Verbindungen (2026-12-22): ein Projekt hat eine
+neue Liste ([[opencivil.projekt.verbindung#VerbindungEintrag|VerbindungEintrag]]).
+Einer alten Datei fehlt sie, und sie ist dann leer; was es gab, bleibt,
+wie es ist.
 
 ### angegebene_datenfassung
 

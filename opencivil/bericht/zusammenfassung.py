@@ -55,6 +55,7 @@ from opencivil.geotechnik import fundament, grundbruch, setzung
 from opencivil.mauerwerk import uebersicht as mauerwerkuebersicht
 from opencivil.pfahl import uebersicht as pfahluebersicht
 from opencivil.stuetzmauer import uebersicht as stuetzmaueruebersicht
+from opencivil.verbindungen import uebersicht as verbindungsuebersicht
 from opencivil.querschnitt.platte import BREITE_Y_MM, Plattenquerschnitt
 from opencivil.stabwerk.system import Meldung
 
@@ -524,6 +525,13 @@ def _stuetzmauerangaben(teil, loesung: Loesung) -> Angaben:
             stuetzmaueruebersicht.sohltabelle(befund) if befund is not None else None)
 
 
+def _verbindungsangaben(teil, loesung: Loesung) -> Angaben:
+    befund = loesung.befunde.get(teil.objekt.rechnung.id)
+    return (verbindungsuebersicht.angaben(teil.objekt, loesung.werte),
+            verbindungsuebersicht.krafttabelle(teil.objekt, befund)
+            if befund is not None and befund.bereit else None)
+
+
 def _pfahlangaben(teil, loesung: Loesung) -> Angaben:
     aussen = _befund(teil, "pfahl_aussen", loesung)
     innen = _befund(teil, "pfahl_innen", loesung)
@@ -575,6 +583,7 @@ ANGABEN: Dict[str, Optional[Callable[[Any, Loesung], Angaben]]] = {
     "boeschung": _boeschungsangaben,
     "erddruck": None,
     "stuetzmauer": _stuetzmauerangaben,
+    "verbindung": _verbindungsangaben,
     "erdbeben": _erdbebenangaben,
 }
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 063d14d6eb48
+erzeugt: b8666638d714
 art: modul
 tags: [modul]
 ---
@@ -433,6 +433,19 @@ Oberfläche die ersten des Projekts. Alles Weitere – `H`, `l_H`,
 `q_Q`, `grundwasser`, `phi_wh` ... – geht als Stichwort an den
 Eintrag; Masse in m, die der Bewehrung in mm, Winkel in Grad, Auflasten in kN/m², Lasten am Kopf in kN/m und kNm/m.
 
+#### Baukasten.verbindung
+
+```python
+def verbindung(self, name: str, **felder: Any) -> VerbindungEintrag
+```
+
+Ein Träger an einem Fahnenblech, mit den Vorgaben der Oberfläche, aber
+ohne ihre Startkombination: wer rechnet, gibt sie mit
+`kombination` selbst an. Alles Weitere – `traeger="IPE 300"`,
+`tragend="HEA 200"`, `stahl_blech` ... – geht als Stichwort an
+den Eintrag, die Masse des Blechs als ``fahnenblech={"t": 10.0,
+"schrauben": {"reihen": 3}}``; Masse in mm.
+
 #### Baukasten.lastgebaeude
 
 ```python
@@ -535,6 +548,7 @@ passende – bei Platte, Durchstanzen und Pfahl gleich.
 - [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.skript]]
 - [[opencivil.projekt.stuetzmauer]]
+- [[opencivil.projekt.verbindung]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.vorlagen]]
 

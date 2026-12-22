@@ -1,5 +1,5 @@
 ---
-erzeugt: e18d7ce2339f
+erzeugt: 04740c73ccda
 art: modul
 tags: [modul]
 ---
@@ -44,6 +44,7 @@ Browser laedt, samt dem Notizbuch.
 - [[opencivil.web.systemkatalog]] – was die Oberflaeche an einem Balkensystem waehlen laesst.
 - [[opencivil.web.uebersetzt]] – das Uebersetzte fuer den naechsten Start.
 - [[opencivil.web.umschlag]] – wie eine Antwort an die Oberfläche verpackt wird.
+- [[opencivil.web.verbindungsdaten]] – was die Oberfläche von einer Verbindung zeichnet.
 - [[opencivil.web.werkstoffkurven]] – die Spannung-Dehnung-Linie je Material, als JSON.
 - [[opencivil.web.zeichendaten]] – was die Oberflaeche je Bauteil zeichnet, nach seiner Art.
 - [[opencivil.web.zeichengeometrie]] – die Zeichnung einer Querschnittsanalyse, wie der Kern sie sieht.

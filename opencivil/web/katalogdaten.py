@@ -49,7 +49,7 @@ from opencivil.web import (
     analytischdaten, balkendaten, boeschungsdaten, deckendaten, diagrammdaten, durchstanzdaten,
     erdbebendaten, erddruckdaten, fachwerkdaten, falldaten, fundamentdaten, grundbruchdaten,
     mauerwerkdaten, pfahldaten, qakatalog, schneewinddaten, setzungsdaten, stuetzmauerdaten,
-    systemkatalog,
+    systemkatalog, verbindungsdaten,
 )
 
 
@@ -204,6 +204,7 @@ def katalog(sprache: str = "de") -> dict:
         "fundament": fundamentdaten.katalog(),
         "erddruck": erddruckdaten.katalog(),
         "stuetzmauer": stuetzmauerdaten.katalog(),
+        "verbindung": verbindungsdaten.katalog(),
         "schnee_wind": schneewinddaten.katalog(),
         # Wie ein Boden trägt -- der Schalter, den Pfahl, Grundbruch und Böschung
         # teilen -- und je Stellung die Felder, mit denen er so trägt.

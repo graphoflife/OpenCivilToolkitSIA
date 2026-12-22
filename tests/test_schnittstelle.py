@@ -23,13 +23,14 @@ class TestUrteilsraum(unittest.TestCase):
         # Nur Platten: um sie geht es hier. Der Unterzug des Beispiels hat
         # seinen eigenen Namensraum und zählte sonst bei keiner mit -- und der
         # Rahmen, der seinen Querschnitt nimmt, geht mit ihm. Das Fundament
-        # ebenso, mit seiner Setzung, der Pfahl und die Stützmauer.
+        # ebenso, mit seiner Setzung, der Pfahl, die Stützmauer und die Verbindung.
         projekt.querschnittsanalysen = []
         projekt.balkensysteme = []
         projekt.grundbrueche = []
         projekt.setzungen = []
         projekt.pfaehle = []
         projekt.stuetzmauern = []
+        projekt.verbindungen = []
         zweite = Projekt.aus_dict(json.loads(json.dumps(projekt.als_dict()))).querschnitt("q1")
         zweite.kennung, zweite.name = "q2", "Decke über 1. OG"
         projekt.querschnitte.append(zweite)
@@ -379,14 +380,16 @@ class TestAngabengruppen(unittest.TestCase):
         # sechs seiner Setzung, acht des Pfahls, fünf des Wohnhauses,
         # dazu einer seines Kerns, drei der Halle im Schnee, je fünf der
         # beiden Wände im Erddruck, acht der Winkelstützmauer, sieben
-        # der Schwergewichtsmauer und je die ihres Grundbruchs und ihrer Setzung
+        # der Schwergewichtsmauer, drei der Verbindung
+        # und je die ihres Grundbruchs und ihrer Setzung
         # -- das «Fundament» der Setzung heisst wie das des Grundbruchs, die
         # dritte Schicht des Pfahls wie die der Setzung, die Schichten der
         # Kellerwand wie die des Pfahls, ihr Grundwasser wie das des Pfahls,
         # der Querschnitt des Kerns wie der des Unterzugs; sie stehen hier je
         # in einer Liste.
         self.assertEqual(sorted(gruppen),
-                         ["Abmessungen – Beton C30/37", "Baugrund", "Beiwerte", "Bemessung", "Bewehrung", "Boden",
+                         ["Abmessungen – Beton C30/37", "Abstände der Schrauben", "Baugrund", "Beiwerte",
+                          "Bemessung", "Bewehrung", "Blech und Naht", "Boden",
                           "Bruttoquerschnitt", "Dach", "Erddruck", "Form", "Fundament", "Gebäude", "Gelände und Auflast",
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
@@ -395,7 +398,7 @@ class TestAngabengruppen(unittest.TestCase):
                           "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
                           "Schicht 2: Kies, sandig", "Schicht 2: Moräne",
-                          "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Sohlreibung", "Verhaltensbeiwert", "Wand", "Wind",
+                          "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Schraubenbild", "Sohlreibung", "Verhaltensbeiwert", "Wand", "Wind",
                           "Äusserer Widerstand", "Überdeckungen"])
         self.assertEqual(gruppen["Fundament"],
                          ["Breite des Fundaments", "Länge des Fundaments",
@@ -644,6 +647,8 @@ class TestAngabengruppen(unittest.TestCase):
                 "gamma_GQ", "psi")),
             *(f"stuetzmauer.{z}.{n}_{i}" for z in ("z1", "z2") for i in (1, 2)
               for n in ("d", "gamma", "gamma_g", "phi_k", "c_k")),
+            *(f"verbindung.j1.{n}" for n in (
+                "reihen", "p_1", "e_1", "e_2", "e_T", "t", "g", "a", "f_uE")),
             *(f"grundbruch.{g}.{n}" for g in ("g2", "g3") for n in (
                 "phi_k", "gamma_phi", "c_k", "gamma_c", "gamma", "gamma_g", "b", "t",
                 "alpha", "t1", "beta", "q_Ed", "delta_faktor", "gamma_R")),

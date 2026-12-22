@@ -1,5 +1,5 @@
 ---
-erzeugt: 838c70ef7db8
+erzeugt: dd643313309d
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-268 Begriffe.
+274 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -108,6 +108,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Expositionsklasse · die Expositionsklassen | exposure class · exposure classes ? | la classe d’exposition · les classes d’exposition ? | la classe di esposizione · le classi di esposizione ? |
 | das Fachwerk · die Fachwerke | truss · trusses | le treillis · les treillis | la travatura reticolare · le travature reticolari |
 | das Fachwerkmodell · die Fachwerkmodelle | strut-and-tie model · strut-and-tie models ? | le modèle bielles-tirants · les modèles bielles-tirants ? | il modello tirante-puntone · i modelli tirante-puntone ? |
+| das Fahnenblech · die Fahnenbleche | fin plate · fin plates ? | le plat d’attache · les plats d’attache ? | il piatto d’attacco · i piatti d’attacco ? |
 | die Faserrichtung · die Faserrichtungen | grain direction · grain directions ? | la direction du fil · les directions du fil ? | la direzione della fibratura · le direzioni della fibratura ? |
 | das Feld · die Felder | span · spans ? | la travée · les travées ? | la campata · le campate ? |
 | die Festigkeitsklasse · die Festigkeitsklassen | strength class · strength classes ? | la classe de résistance · les classes de résistance ? | la classe di resistenza · le classi di resistenza ? |
@@ -146,6 +147,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Hinweis · die Hinweise | note · notes | la remarque · les remarques ? | la nota · le note |
 | das Holz · die Hölzer | timber · timbers ? | le bois · les bois ? | il legno · i legni ? |
 | die Kante · die Kanten | edge · edges ? | l’arête · les arêtes ? | lo spigolo · gli spigoli ? |
+| die Kehlnaht · die Kehlnähte | fillet weld · fillet welds ? | la soudure d’angle · les soudures d’angle ? | la saldatura d’angolo · le saldature d’angolo ? |
 | der Kennwert · die Kennwerte | property · properties ? | la propriété · les propriétés ? | la proprietà · le proprietà ? |
 | der Kern · die Kerne | core · cores ? | le noyau · les noyaux ? | il nucleo · i nuclei ? |
 | das Kippen · die Kippen | lateral-torsional buckling ? | le déversement · les déversement | lo svergolamento · gli svergolamento ? |
@@ -168,6 +170,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Lastkombination · die Lastkombinationen | load combination · load combinations ? | la combinaison de charges · les combinaisons de charges ? | la combinazione di carico · le combinazioni di carico ? |
 | die Linienlast · die Linienlasten | line load · line loads ? | la charge linéique · les charges linéiques ? | il carico lineare · i carichi lineari ? |
 | die Litze · die Litzen | strand · strands ? | le toron · les torons ? | il trefolo · i trefoli ? |
+| die Lochleibung · die Lochleibungen | bearing at the holes ? | la pression latérale · les pressions latérales ? | il rifollamento · i rifollamenti ? |
 | das Lockergestein · die Lockergesteine | unconsolidated rock · unconsolidated rocks ? | la roche meuble · les roches meubles ? | la roccia sciolta · le rocce sciolte ? |
 | die Mantelreibung · die Mantelreibungen | shaft friction ? | le frottement latéral · les frottements latéraux ? | l’attrito laterale · gli attriti laterali ? |
 | das Material · die Materialien | material · materials | le matériau · les matériaux | il materiale · i materiali |
@@ -182,6 +185,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Nachweis · die Nachweise | verification · verifications | la vérification · les vérifications | la verifica · le verifiche |
 | der Nachweisschnitt · die Nachweisschnitte | control perimeter · control perimeters ? | la section de contrôle · les sections de contrôle ? | la sezione di controllo · le sezioni di controllo ? |
 | die Näherung · die Näherungen | approximation · approximations | l’approximation · les approximations | l’approssimazione · le approssimazioni |
+| die Naht · die Nähte | weld · welds ? | la soudure · les soudures ? | la saldatura · le saldature ? |
 | die Norm · die Normen | standard · standards ? | la norme · les normes | la norma · le norme |
 | die Normalkraft · die Normalkräfte | axial force · axial forces ? | l’effort normal · les efforts normaux ? | lo sforzo normale · gli sforzi normali ? |
 | der Normalkraftwiderstand · die Normalkraftwiderstände | axial resistance · axial resistances ? | la résistance à l’effort normal · les résistances à l’effort normal | la resistenza allo sforzo normale · le resistenze allo sforzo normale ? |
@@ -223,6 +227,8 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Schneelast · die Schneelasten | snow load · snow loads ? | la charge de neige · les charges de neige ? | il carico da neve · i carichi da neve ? |
 | der Schnitt · die Schnitte | section · sections | la coupe · les coupes | la sezione · le sezioni |
 | die Schnittgrösse · die Schnittgrössen | internal force · internal forces ? | l’effort intérieur · les efforts intérieurs ? | la sollecitazione · le sollecitazioni ? |
+| die Schraube · die Schrauben | bolt · bolts ? | le boulon · les boulons ? | il bullone · i bulloni ? |
+| das Schraubenbild · die Schraubenbilder | bolt group · bolt groups ? | le groupe de boulons · les groupes de boulons ? | il gruppo di bulloni · i gruppi di bulloni ? |
 | der Schub · die Schübe | shear ? | le cisaillement · les cisaillement ? | il taglio · i taglio ? |
 | der Schubfluss · die Schubflüsse | shear flow · shear flows | le flux de cisaillement · les flux de cisaillement ? | il flusso di taglio · i flussi di taglio ? |
 | die Schubspannung · die Schubspannungen | shear stress · shear stresses ? | la contrainte de cisaillement · les contraintes de cisaillement ? | la tensione tangenziale · le tensioni tangenziali ? |
@@ -468,6 +474,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Fachwerkmodell**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Fachwerkmodell**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «modèle de treillis» (m), näher am deutschen Wort; keine gelesene Quelle
 - **Fachwerkmodell**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «modello a traliccio» (m); keine gelesene Quelle
+- **Fahnenblech**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «shear tab» (USA)
+- **Fahnenblech**, Français: nicht nachgeschlagen; auch «éclisse d’âme» oder «gousset»
+- **Fahnenblech**, Italiano: nicht nachgeschlagen; auch «piastra a taglio» oder «fazzoletto»
 - **Faserrichtung**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Faserrichtung**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «direction des fibres»
 - **Faserrichtung**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «direzione delle fibre»
@@ -559,6 +568,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Kante**, English: nicht nachgeschlagen, aus dem Fachgebrauch; gleich wie Rand
 - **Kante**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
 - **Kante**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
+- **Kehlnaht**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Kehlnaht**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «cordon d’angle»
+- **Kehlnaht**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «cordone d’angolo»
 - **Kennwert**, English: Alternative «parameter».
 - **Kennwert**, Français: Alternativen «caractéristique» (f), «paramètre» (m).
 - **Kennwert**, Italiano: Alternativen «caratteristica» (f), «parametro» (m).
@@ -616,6 +628,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Litze**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Litze**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Litze**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Lochleibung**, English: nicht nachgeschlagen, aus dem Fachgebrauch; oft kurz «bearing»
+- **Lochleibung**, Français: nicht nachgeschlagen; in Frankreich «pression diamétrale»
+- **Lochleibung**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Lockergestein**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «loose rock», «soil»
 - **Lockergestein**, Français: nicht nachgeschlagen, aus dem Fachgebrauch (BAFU/OFEV, swisstopo «roches meubles»)
 - **Lockergestein**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch (UFAM, swisstopo «rocce sciolte»)
@@ -646,6 +661,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Nachweisschnitt**, English: SIA trennt den Schnitt von seinem Umfang u; wörtlich wäre «control section». Eurocode: «control perimeter».
 - **Nachweisschnitt**, Français: nur aus Auszügen einer Suche belegt; Eurocode/Dlubal: «périmètre de contrôle» – das ist bei SIA der Umfang u des Schnitts.
 - **Nachweisschnitt**, Italiano: nur aus Auszügen einer Suche belegt; Muttoni/Guandalini schreiben auch «perimetro di controllo» (für u).
+- **Naht**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Naht**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «cordon de soudure»
+- **Naht**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Norm**, English: Im Ingenieurgebrauch auch «code» (design code).
 - **Normalkraft**, English: nicht nachgeschlagen, aus dem Fachgebrauch; Wikipedia nennt «normal force»; Eurocode-Englisch «axial force».
 - **Normalkraft**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -731,6 +749,12 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Schnittgrösse**, English: nicht nachgeschlagen, aus dem Fachgebrauch; Alternativen «stress resultant», «action effect» (Eurocode für die Wirkung allgemein).
 - **Schnittgrösse**, Français: nur aus Auszügen einer Suche belegt; Auch «sollicitation» (f) gebräuchlich, besonders für die Bemessungswerte.
 - **Schnittgrösse**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Auch «caratteristica di sollecitazione» oder «forza interna»; kein Schweizer Beleg gefunden.
+- **Schraube**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Schraube**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; «vis» meint die Schraube ohne Mutter
+- **Schraube**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «vite»
+- **Schraubenbild**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «bolt pattern»
+- **Schraubenbild**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Schraubenbild**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «bullonatura»
 - **Schub**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Schub**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Schub**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -958,7 +982,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
 - Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Giebel (en), Giebel (fr), Giebel (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)
-- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Feld (en), Gelenk (en), Kante (en), Kern (en), Knoten (en), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rand (en), Rohr (en), Schubwand (en), Stab (en), Steg (en), Stütze (en), Träger (en), Träger (fr), Träger (it)
+- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knoten (en), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubwand (en), Stab (en), Steg (en), Stütze (en), Träger (en), Träger (fr), Träger (it)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990 1.5.1.1): Bauwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990; SIA 260 en: Basis of structural design): Tragwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 5.6.4): Fachwerkmodell (en)

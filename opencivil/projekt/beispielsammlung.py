@@ -510,6 +510,33 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             T("Eine Schwergewichtsmauer von 3.5 m, deren Rückseite sich an den Boden lehnt: das "
               "verkleinert den Erddruck. Das Grundwasser drückt auch in ihre Fugen. Erfüllt."))),
     ),
+    "verbindungen": (
+        Beispiel(T("Träger an Stütze"), START, (
+            T("Ein IPE 300 an einer HEA 200: ein Fahnenblech 200 × 10 mm, drei Schrauben M20 8.8 "
+              "und beidseits eine Kehlnaht von 7 mm, 100 kN Querkraft. Am knappsten sind die "
+              "Schrauben, dicht gefolgt vom Loch im Steg des Trägers. Erfüllt."))),
+        Beispiel(T("Nebenträger am Hauptträger"), PRUEF, (
+            T("Ein IPE 360 am Steg eines IPE 500. Der Nebenträger endet vor den Flanschen, darum "
+              "ist das Blech lang; zwei Lochreihen tragen das Moment, das daraus entsteht. "
+              "Erfüllt."))),
+        Beispiel(T("Träger mit Zug"), PRUEF, (
+            T("Querkraft und Zug zusammen. Das Blech sitzt höher als die Mitte des Trägers, darum "
+              "bringt auch der Zug ein Moment in Schrauben und Naht. Erfüllt."))),
+        Beispiel(T("Träger unter Druck"), PRUEF, (
+            T("Ein IPE 240 am Steg einer Stütze, mit einer Druckkraft. Das Knicken des Blechs "
+              "rechnet die App nicht, ebenso wenig die Biegung im Steg der Stütze: beides bleibt "
+              "grau und nennt den Grund.")),
+                 grau=("Spannung im Blech – Mit Wind", "Steg am Blech – Mit Wind")),
+        Beispiel(T("Zu schwacher Anschluss"), PRUEF, (
+            T("Zwei Schrauben M16 4.6 an einem Blech von 6 mm sollen 120 kN tragen. Man sieht, "
+              "was alles nachgibt.")),
+                 verfehlt=("Abscheren der Schrauben – Volle Last", "Lochleibung – Volle Last",
+                           "Riss durch die Löcher – Volle Last",
+                           "Spannung im Blech – Volle Last", "Kehlnaht – Volle Last")),
+        Beispiel(T("Zu nah am Rand"), PRUEF, (
+            T("Die Schrauben stehen nur 20 mm vom Ende des Blechs. So nah lässt die Norm sie "
+              "nicht zu: der Anschluss rechnet nicht, und im Bild steht das Mass rot."))),
+    ),
     "erdbeben": (
         Beispiel(T("Wohnhaus"), START, (
             T("Vier Geschosse auf einem Kern aus vier getrennten Wänden, gezeichnet in der "

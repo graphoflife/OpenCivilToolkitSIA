@@ -340,6 +340,8 @@ MNM = Einheit("MNm", MOMENT, 1e6)
 # Auf die Breite bezogene Groessen (Platten pro Laufmeter)
 KN_PRO_M = Einheit("kN/m", KRAFT_PRO_LAENGE, 1e3, latex=r"\mathrm{kN}/\mathrm{m}")
 KNM_PRO_M = Einheit("kNm/m", MOMENT_PRO_LAENGE, 1e3, latex=r"\mathrm{kNm}/\mathrm{m}")
+#: Was eine Schweissnaht je Länge trägt -- dieselbe Zahl wie in kN/m, so steht sie in der Praxis.
+N_PRO_MM = Einheit("N/mm", KRAFT_PRO_LAENGE, 1e3, latex=r"\mathrm{N}/\mathrm{mm}")
 MM2_PRO_M = Einheit("mm^2/m", FLAECHE_PRO_LAENGE, 1e-6, latex=r"\mathrm{mm}^{2}/\mathrm{m}",
                    beschriftung="mm²/m")
 PRO_M = Einheit("1/m", KRUEMMUNG, 1.0, latex=r"\mathrm{m}^{-1}", beschriftung="1/m")
@@ -393,7 +395,7 @@ EINHEITEN: Dict[str, Einheit] = {
         N, KN, MN,
         PA, KPA, MPA, GPA, N_PRO_MM2, KN_PRO_M2, MN_PRO_M2,
         NM, KNM, MNM,
-        KN_PRO_M, KNM_PRO_M, MM2_PRO_M, PRO_M,
+        KN_PRO_M, N_PRO_MM, KNM_PRO_M, MM2_PRO_M, PRO_M,
         KNM2, KNM_PRO_RAD, MN_PRO_M, MNM_PRO_RAD, MNM2,
         KG, T, KG_PRO_M3, KN_PRO_M3, M_PRO_S2,
         S, MIN, H,

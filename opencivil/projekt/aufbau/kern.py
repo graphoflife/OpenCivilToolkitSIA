@@ -201,7 +201,8 @@ class Aufbau:
         """
         name = getattr(eintrag, "anzeigename", eintrag.name)
         grund = fehler.grund_bei(wo)
-        self.unfertige[eintrag.kennung] = Unfertiges(liste, name, wo, grund, fehler.falsch)
+        self.unfertige[eintrag.kennung] = Unfertiges(liste, name, wo, grund, fehler.falsch,
+                                                       eintrag)
         self.warnen(raum, T("{wo}: {grund} → nichts zu rechnen.", wo=wo, grund=grund))
 
     def ohne_nachweis(self, teil: "Bauteil", wo: str, grund: str) -> None:
@@ -471,6 +472,8 @@ class Unfertiges:
     wo: str
     grund: str
     falsch: bool = False
+    eintrag: Any = None
+    """Der Eintrag selbst -- was er zeigt, auch ohne zu rechnen, liest die Zeichnung aus ihm."""
 
     @property
     def meldung(self) -> str:
