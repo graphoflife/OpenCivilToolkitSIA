@@ -1,5 +1,5 @@
 ---
-erzeugt: 4c05d5e43a0d
+erzeugt: 9e57a4fcdf96
 art: modul
 tags: [modul]
 ---
@@ -140,6 +140,7 @@ Ob sich die Strecken p1-p2 und q1-q2 im Innern beider treffen.
 - [[opencivil.projekt.aufbau.balkensystem3d]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.stabwerk.art]]
+- [[opencivil.stabwerk.felder]]
 - [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.raumstab]]

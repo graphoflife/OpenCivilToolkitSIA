@@ -158,32 +158,6 @@ SAETZE: Dict[str, str] = {
             "vertical [Stab:sg], y before the [Verdrehung:sg] is the [Achse:sg] −Y of the system."),
     "Der Steg t_w ist breiter als der Flansch b.":
         "The [Steg:sg] t_w is wider than the [Flansch:sg] b.",
-    (
-        "Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. Die Norm "
-        "misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte "
-        "Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht – "
-        "ein Knoten im Feld oder ein Kragarm geben hier weniger. Und w gilt kurzzeitig am "
-        "ungerissenen Querschnitt, die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen"
-        " fehlen."):
-        (
-            "Each [Stab:sg] measures the [Durchbiegung:sg] w against the straight line between its"
-            " ends. The [Norm:sg] measures from the [Auflager:pl] (SIA 262:2025, 4.4.3.1.1), for "
-            "[Kragarm:a] over twice the length (SIA 260:2013, 1.2.2): the same only where a "
-            "[Stab:sg] reaches from [Auflager:sg] to [Auflager:sg] – a [Knoten:sg] within the "
-            "[Feld:sg] or [Kragarm:a] give less here. And w applies short-term to the uncracked "
-            "[Querschnitt:sg], the lower bound (SIA 262:2025, 4.4.3.2.2); [Riss:pl] and "
-            "[Kriechen:sg] are not included."),
-    (
-        "Die Durchbiegungen f_y und f_z misst jeder Stab gegen die Gerade zwischen seinen Enden, "
-        "in y und z seiner Achsen. Die Norm misst gegenüber den Auflagern (SIA 262:2025, "
-        "4.4.3.1.1): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht. Und sie gelten "
-        "kurzzeitig am ungerissenen Querschnitt; Risse und Kriechen fehlen."):
-        (
-            "Each [Stab:sg] measures the [Durchbiegung:pl] f_y and f_z against the straight line "
-            "between its ends, in y and z of its [Achse:pl]. The [Norm:sg] measures from the "
-            "[Auflager:pl] (SIA 262:2025, 4.4.3.1.1): the same only where a [Stab:sg] reaches from"
-            " [Auflager:sg] to [Auflager:sg]. And they apply short-term to the uncracked "
-            "[Querschnitt:sg]; [Riss:pl] and [Kriechen:sg] are not included."),
     "Die Flansche sind zusammen dicker als die Höhe h.":
         "Together the [Flansch:pl] are thicker than the height h.",
     "Die Wand t ist zu dick: 2·t muss kleiner als D sein.":
@@ -221,12 +195,6 @@ SAETZE: Dict[str, str] = {
         "Global [Steifigkeit:sg] matrix and system of equations",
     "Gleichgewichtsprobe (Moment um den Ursprung)":
         "[Gleichgewicht:Sg] check ([Moment:sg] about the origin)",
-    (
-        "Grösste Durchbiegung gegen die Sehne eines Stabs: {w.stab}, {zeichen} = {w_wert:.2f} mm "
-        "bei x = {w.x:.2f} m."):
-        (
-            "Largest [Durchbiegung:sg] relative to the chord of a [Stab:sg]: {w.stab}, {zeichen} ="
-            " {w_wert:.2f} mm at x = {w.x:.2f} m."),
     "Je Zeile eine erste Spalte.": "One starting position per row.",
     (
         "Kein Stab – es gibt nichts zu rechnen. Eine Linie wird zum Stab, sobald sie Querschnitt "
@@ -412,4 +380,36 @@ SAETZE: Dict[str, str] = {
             "[Auflager:Sg] [Verschiebung:sg] at [Knoten:sg] {last.knoten} (case “{fall.name}”): "
             "there is no [Stab:sg] there for it to move."),
     "Vorgegebene Verschiebungen der Lager": "Prescribed [Verschiebung:pl] of the [Auflager:pl]",
+    (
+        "Die Durchbiegung w zählt gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm "
+        "über die doppelte Länge (SIA 260:2013, 1.2.2). Knoten im Feld unterbrechen sie nicht. "
+        "Hängt an einem Knoten noch ein anderer Stab, gilt das strengere: das Feld bis zu ihm oder"
+        " das über ihn hinweg (nach Vorgabe, nicht nachgeschlagen). w gilt kurzzeitig, mit dem "
+        "eingesetzten E und dem ungerissenen Querschnitt, beim Beton die untere Grenze (SIA "
+        "262:2025, 4.4.3.2.2); Risse und Kriechen fehlen."):
+        (
+            "The [Durchbiegung:sg] w is measured from the [Auflager:pl] (SIA 262:2025, 4.4.3.1.1),"
+            " for [Kragarm:a] over twice the length (SIA 260:2013, 1.2.2). [Knoten:Pl] within the "
+            "[Feld:sg] do not interrupt it. Where another [Stab:sg] is attached to a [Knoten:sg], "
+            "the stricter reading applies: the [Feld:sg] up to it or the one passing over it (by "
+            "default, not looked up). w applies short-term, with the E entered and the uncracked"
+            " [Querschnitt:sg], for [Beton:sg] the lower bound (SIA 262:2025, 4.4.3.2.2); "
+            "[Riss:pl] and [Kriechen:sg] are not included."),
+    (
+        "Die Durchbiegungen f_y und f_z zählen gegenüber den Auflagern, in y und z des Stabs (SIA "
+        "262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2). Knoten "
+        "im Feld unterbrechen sie nicht. Hängt an einem Knoten noch ein anderer Stab, gilt das "
+        "strengere: das Feld bis zu ihm oder das über ihn hinweg (nach Vorgabe, nicht "
+        "nachgeschlagen). Sie gelten kurzzeitig, mit dem eingesetzten E und dem ungerissenen "
+        "Querschnitt; Risse und Kriechen fehlen."):
+        (
+            "The [Durchbiegung:pl] f_y and f_z are measured from the [Auflager:pl], in y and z of "
+            "the [Stab:sg] (SIA 262:2025, 4.4.3.1.1), for [Kragarm:a] over twice the length (SIA "
+            "260:2013, 1.2.2). [Knoten:Pl] within the [Feld:sg] do not interrupt them. Where "
+            "another [Stab:sg] is attached to a [Knoten:sg], the stricter reading applies: the "
+            "[Feld:sg] up to it or the one passing over it (by default, not looked up). They "
+            "apply short-term, with the E entered and the uncracked [Querschnitt:sg]; [Riss:pl] "
+            "and [Kriechen:sg] are not included."),
+    "Durchbiegung gegenüber den Auflagern": "[Durchbiegung:Sg] from the [Auflager:pl]",
+    "{feld} (Kragarm)": "{feld} ([Kragarm:sg])",
 }

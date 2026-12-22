@@ -44,7 +44,7 @@ from opencivil.stabwerk.art import Art, Saetze, drehzeichen
 from opencivil.stabwerk.matrix import dicht
 from opencivil.stabwerk.modell import Halt
 from opencivil.stabwerk.system import SUMMEN, UNBESTIMMT, Ergebnis, Fall
-from opencivil.stabwerk.verlauf import grenzwerte, massgebender
+from opencivil.stabwerk.felder import feldwerte
 from opencivil.stabwerk.modell import Lagerverschiebung, Stablast, System
 from opencivil.stabwerk.raum import betrag, minus, punkt, skalar
 
@@ -335,9 +335,8 @@ def _lagerkraefte(p: Protokoll, art: Art, befund: "Systembefund", fall) -> None:
 
 def _extremwerte(p: Protokoll, art: Art, verlaeufe) -> None:
     """
-    Kleinster und groesster Wert je Stab und Groesse -- dazu die
-    massgebende Durchbiegung ueber alle Staebe, wie der Bildschirm sie
-    zeigt (:func:`~opencivil.stabwerk.verlauf.grenzwerte`).
+    Kleinster und groesster Wert je Stab und Groesse -- dazu je Feld die
+    groesste Durchbiegung, wie der Bildschirm sie zeigt.
     """
     groessen: Sequence[Tuple[str, str, str, float, int]] = (
         *((art.feld(g), g, EINHEITEN[art.feld(g)], 1e-3, 1) for g in art.schnittgroessen),
@@ -355,13 +354,28 @@ def _extremwerte(p: Protokoll, art: Art, verlaeufe) -> None:
                            Mathe(fest(x1, 2))])
     p.tabelle([T("Stab"), T("Grösse"), T("kleinst"), Mathe(r"x\ [\mathrm{m}]"), T("grösst"),
                Mathe(r"x\ [\mathrm{m}]")], zeilen, titel=T("Extremwerte"))
-    massgebend = {g: grenzwerte(extreme[art.feld(g)]).massgebend for g in art.durchbiegungen}
-    zeichen, _ = massgebender([(g, w.wert) for g, w in massgebend.items()])
-    w = massgebend[zeichen]
-    if abs(w.wert) > 0.0:
-        p.text(T("Grösste Durchbiegung gegen die Sehne eines Stabs: {w.stab}, {zeichen} = "
-                 "{w_wert:.2f} mm bei x = {w.x:.2f} m.",
-                 w=w, zeichen=zeichen, w_wert=w.wert * 1000.0))
+    _felder(p, art, verlaeufe)
+
+
+def _felder(p: Protokoll, art: Art, verlaeufe) -> None:
+    """Je Feld seine groesste Durchbiegung mit L/w (:mod:`~opencivil.stabwerk.felder`)."""
+    zeichen = {art.feld(g): g for g in art.durchbiegungen}
+    werte = feldwerte(verlaeufe, list(zeichen))
+    if not werte:
+        return
+    f_ = art.durchbiegungen[0] if len(zeichen) == 1 else "f"
+    kopf = ([T("Feld", zusammenhang="balken")] + ([T("Grösse")] if len(zeichen) > 1 else [])
+            + [Mathe(r"L\ [\mathrm{m}]"), T("Stab"), Mathe(r"x\ [\mathrm{m}]"),
+               Mathe(rf"{f_}\ [\mathrm{{mm}}]"), Mathe(rf"L/|{f_}|")])
+    zeilen = []
+    for f in werte:
+        zeilen.append(
+            [T("{feld} (Kragarm)", feld=f.feld.name) if f.feld.kragarm else f.feld.name]
+            + ([Mathe(zeichen[f.groesse])] if len(zeichen) > 1 else [])
+            + [Mathe(fest(f.feld.laenge, 2)) if f.feld.laenge else "–", f.stab,
+               Mathe(fest(f.x, 2)), Mathe(fest(f.wert * 1e3, 2)),
+               Mathe(fest(f.verhaeltnis, 0)) if f.verhaeltnis else "–"])
+    p.tabelle(kopf, zeilen, titel=T("Durchbiegung gegenüber den Auflagern"))
 
 
 def _gleichgewicht(p: Protokoll, art: Art, fall) -> None:

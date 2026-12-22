@@ -139,7 +139,7 @@ const TEXTE = {
         zeilen: [
           GEMEINSAM.fall,
           ['M, V, N', t('je Stab der Verlauf, positiv auf der Seite der gestrichelten Faser')],
-          [t('Verschiebung'), t('das verschobene System, überhöht – je Stab die grösste Durchbiegung gegen die Sehne, kurzzeitig und ungerissen; die Norm misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1)')],
+          [t('Verschiebung'), t('das verschobene System, überhöht – je Stab die grösste Durchbiegung gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), kurzzeitig und ungerissen')],
           [t('Verdrehung'), t('je Stab die Verdrehung φ des Querschnitts in mrad, im Gegenuhrzeigersinn positiv')],
           [t('Lager', {}, 'mehrzahl'), t('die Lagerkräfte auf das Tragwerk')],
           GEMEINSAM.angeschrieben,
@@ -242,7 +242,7 @@ const TEXTE = {
         zeilen: [
           GEMEINSAM.fall,
           ['N, V, M, T', t('je Stab der Verlauf: M_y und V_z zur Seite von z des Stabs, M_z und V_y zur Seite von y; N und T dort, wo man sie besser sieht')],
-          [t('Verschiebung'), t('das verschobene System, überhöht – je Stab die grössten Durchbiegungen f_y und f_z gegen die Sehne, kurzzeitig und ungerissen')],
+          [t('Verschiebung'), t('das verschobene System, überhöht – je Stab die grössten Durchbiegungen f_y und f_z gegenüber den Auflagern, kurzzeitig und ungerissen')],
           [t('Lager', {}, 'mehrzahl'), t('die Lagerkräfte und -momente auf das Tragwerk')],
           [t('Ansicht'), t('über jedem Diagramm: 3D, x-y, x-z oder y-z – nur fürs Auge, sie wird nicht gespeichert')],
           GEMEINSAM.angeschrieben,

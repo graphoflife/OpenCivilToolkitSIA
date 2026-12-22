@@ -2075,7 +2075,7 @@ $$
 
 > **Hypothèse:** Rigidité : E\_cm du béton, E\_a de l’acier de construction ou le E d’un matériau propre ; pour une section issue d’une dalle ou d’une analyse de section, au choix son E\_eq sous N et M, une rigidité sécante (SIA 262:2025, 4.1.4.1.2). Calculé sur la section non fissurée, comme la norme le prévoit en général pour l’analyse (4.1.4.1.3), mais sans l’armature et sans déformation de cisaillement. Équilibre sur le système non déformé (théorie du 1er ordre) : cela vaut tant que les effets du 2e ordre restent faibles (4.1.3.2.2). Les éléments comprimés élancés sont à vérifier selon 4.3.7 ; une inclinaison selon 4.1.3.2.3, (17) peut être introduite comme une charge horizontale.
 
-> **Hypothèse:** Chaque barre mesure la flèche w depuis la droite entre ses extrémités. La norme la mesure depuis les appuis (SIA 262:2025, 4.4.3.1.1), pour un porte-à-faux sur le double de la longueur (SIA 260:2013, 1.2.2) : c’est pareil seulement là où une barre va d’appui en appui – un nœud dans la travée ou un porte-à-faux donnent ici moins. Et w vaut à court terme pour la section non fissurée, la borne inférieure (SIA 262:2025, 4.4.3.2.2) ; les fissures et le fluage ne sont pas pris en compte.
+> **Hypothèse:** La flèche w se mesure depuis les appuis (SIA 262:2025, 4.4.3.1.1), pour un porte-à-faux sur le double de la longueur (SIA 260:2013, 1.2.2). Les nœuds dans la travée ne l’interrompent pas. Si un autre barre est attaché à un nœud, la lecture la plus sévère vaut : la travée jusqu’à lui ou celle qui passe au-dessus de lui (par défaut, non vérifié dans la norme). w vaut à court terme, avec le E introduit et la section non fissurée, pour le béton la borne inférieure (SIA 262:2025, 4.4.3.2.2) ; les fissures et le fluage ne sont pas pris en compte.
 
 **Barres**
 
@@ -2205,7 +2205,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 0.40 mm à x = 3.02 m.
+**Flèche depuis les appuis**
+
+| Travée | $L\ [\mathrm{m}]$ | Barre | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.02$ | $0.40$ | $14869$ |
+| L1 | $4.00$ | L1 | $2.00$ | $-0.10$ | $38117$ |
 
 **Contrôle de l’équilibre (moment autour de l’origine)**
 
@@ -2264,7 +2269,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 1.79 mm à x = 3.02 m.
+**Flèche depuis les appuis**
+
+| Travée | $L\ [\mathrm{m}]$ | Barre | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.02$ | $1.79$ | $3345$ |
+| L1 | $4.00$ | L1 | $2.00$ | $-0.47$ | $8576$ |
 
 **Contrôle de l’équilibre (moment autour de l’origine)**
 
@@ -2323,7 +2333,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Plus grande flèche mesurée depuis la corde d’une barre : L1, w = 0.15 mm à x = 3.00 m.
+**Flèche depuis les appuis**
+
+| Travée | $L\ [\mathrm{m}]$ | Barre | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $4.00$ | L1 | $3.00$ | $0.15$ | $26583$ |
+| L2 | $6.00$ | L2 | $2.54$ | $0.10$ | $62669$ |
 
 **Contrôle de l’équilibre (moment autour de l’origine)**
 
@@ -2384,7 +2399,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 3.11 mm à x = 3.00 m.
+**Flèche depuis les appuis**
+
+| Travée | $L\ [\mathrm{m}]$ | Barre | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $3.11$ | $1932$ |
+| L1 | $4.00$ | L1 | $1.37$ | $-0.79$ | $5038$ |
 
 **Contrôle de l’équilibre (moment autour de l’origine)**
 
@@ -2445,7 +2465,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 2.29 mm à x = 3.00 m.
+**Flèche depuis les appuis**
+
+| Travée | $L\ [\mathrm{m}]$ | Barre | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $2.29$ | $2620$ |
+| L1 | $4.00$ | L1 | $1.42$ | $-0.58$ | $6882$ |
 
 **Contrôle de l’équilibre (moment autour de l’origine)**
 
@@ -2503,7 +2528,7 @@ $$
 
 > **Hypothèse:** Rigidité : E\_cm du béton, E\_a de l’acier de construction ou le E d’un matériau propre ; pour une section issue d’une dalle ou d’une analyse de section, au choix son E\_eq sous N et M, une rigidité sécante (SIA 262:2025, 4.1.4.1.2). Calculé sur la section non fissurée, comme la norme le prévoit en général pour l’analyse (4.1.4.1.3), mais sans l’armature et sans déformation de cisaillement. Équilibre sur le système non déformé (théorie du 1er ordre) : cela vaut tant que les effets du 2e ordre restent faibles (4.1.3.2.2). Les éléments comprimés élancés sont à vérifier selon 4.3.7 ; une inclinaison selon 4.1.3.2.3, (17) peut être introduite comme une charge horizontale.
 
-> **Hypothèse:** Chaque barre mesure la flèche w depuis la droite entre ses extrémités. La norme la mesure depuis les appuis (SIA 262:2025, 4.4.3.1.1), pour un porte-à-faux sur le double de la longueur (SIA 260:2013, 1.2.2) : c’est pareil seulement là où une barre va d’appui en appui – un nœud dans la travée ou un porte-à-faux donnent ici moins. Et w vaut à court terme pour la section non fissurée, la borne inférieure (SIA 262:2025, 4.4.3.2.2) ; les fissures et le fluage ne sont pas pris en compte.
+> **Hypothèse:** La flèche w se mesure depuis les appuis (SIA 262:2025, 4.4.3.1.1), pour un porte-à-faux sur le double de la longueur (SIA 260:2013, 1.2.2). Les nœuds dans la travée ne l’interrompent pas. Si un autre barre est attaché à un nœud, la lecture la plus sévère vaut : la travée jusqu’à lui ou celle qui passe au-dessus de lui (par défaut, non vérifié dans la norme). w vaut à court terme, avec le E introduit et la section non fissurée, pour le béton la borne inférieure (SIA 262:2025, 4.4.3.2.2) ; les fissures et le fluage ne sont pas pris en compte.
 
 **Barres**
 
@@ -2657,7 +2682,14 @@ $$
 | L4 | $M$ | $-9.9\ \mathrm{kNm}$ | $0.00$ | $9.9\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $-0.15\ \mathrm{mm}$ | $1.27$ | $0.15\ \mathrm{mm}$ | $4.74$ |
 
-Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 2.41 mm à x = 6.52 m.
+**Flèche depuis les appuis**
+
+| Travée | $L\ [\mathrm{m}]$ | Barre | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $6.52$ | $2.41$ | $4857$ |
+| L3 | $5.66$ | L3 | $3.41$ | $-0.38$ | $14974$ |
+| L1 | $6.00$ | L1 | $4.22$ | $-0.33$ | $18171$ |
+| L4 | $6.00$ | L4 | $1.27$ | $-0.15$ | $39853$ |
 
 **Contrôle de l’équilibre (moment autour de l’origine)**
 
@@ -2722,7 +2754,14 @@ $$
 | L4 | $M$ | $-53.5\ \mathrm{kNm}$ | $0.00$ | $59.5\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $-0.63\ \mathrm{mm}$ | $1.10$ | $1.10\ \mathrm{mm}$ | $4.58$ |
 
-Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 16.52 mm à x = 6.39 m.
+**Flèche depuis les appuis**
+
+| Travée | $L\ [\mathrm{m}]$ | Barre | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $6.39$ | $16.52$ | $708$ |
+| L3 | $5.66$ | L3 | $3.16$ | $-2.99$ | $1892$ |
+| L1 | $6.00$ | L1 | $4.09$ | $-2.29$ | $2615$ |
+| L4 | $6.00$ | L4 | $4.58$ | $1.10$ | $5469$ |
 
 **Contrôle de l’équilibre (moment autour de l’origine)**
 
@@ -2787,7 +2826,14 @@ $$
 | L4 | $M$ | $-25.6\ \mathrm{kNm}$ | $0.00$ | $63.3\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $2.05\ \mathrm{mm}$ | $4.03$ |
 
-Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 9.54 mm à x = 5.30 m.
+**Flèche depuis les appuis**
+
+| Travée | $L\ [\mathrm{m}]$ | Barre | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $5.30$ | $9.54$ | $1227$ |
+| L3 | $5.66$ | L3 | $2.87$ | $-3.09$ | $1833$ |
+| L1 | $6.00$ | L1 | $2.08$ | $-2.33$ | $2575$ |
+| L4 | $6.00$ | L4 | $4.03$ | $2.05$ | $2931$ |
 
 **Contrôle de l’équilibre (moment autour de l’origine)**
 
@@ -2854,7 +2900,14 @@ $$
 | L4 | $M$ | $-116.6\ \mathrm{kNm}$ | $0.00$ | $159.5\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $-0.85\ \mathrm{mm}$ | $0.84$ | $3.61\ \mathrm{mm}$ | $4.40$ |
 
-Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 36.31 mm à x = 6.17 m.
+**Flèche depuis les appuis**
+
+| Travée | $L\ [\mathrm{m}]$ | Barre | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $6.17$ | $36.31$ | $322$ |
+| L3 | $5.66$ | L3 | $3.07$ | $-7.74$ | $730$ |
+| L1 | $6.00$ | L1 | $3.66$ | $-5.22$ | $1149$ |
+| L4 | $6.00$ | L4 | $4.40$ | $3.61$ | $1664$ |
 
 **Contrôle de l’équilibre (moment autour de l’origine)**
 

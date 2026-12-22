@@ -243,12 +243,18 @@ class TestGrenzwerteAmBildschirm(unittest.TestCase):
         self.assertAlmostEqual(V["massgebend"]["wert"], 30.0, places=6)
 
         # Ohne Last längs verschiebt sich der Träger nur quer -- so weit, wie
-        # er sich gegen die Sehne durchbiegt. Der Bericht nennt dieselbe Stelle.
+        # er sich gegenüber den Auflagern durchbiegt.
         w = fall["grenzen"]["w"]["massgebend"]
         verlauf = dienst.bearbeite("zeichnung",
                                    {"projekt": d, "kennung": "r1", "fall": "G"}).daten["im_fall"]
         self.assertAlmostEqual(verlauf["groesste_verschiebung"], w["wert"], places=9)
-        self.assertIn(f"L1, w = {w['wert']:.2f} mm bei x = 3.00 m", str(traeger().rechnen().bericht()))
+        # Das Feld nennt dieselbe Stelle, mit L/w -- wie im Bericht.
+        (feld,) = fall["felder"]
+        self.assertEqual((feld["feld"], feld["L"], feld["stab"], feld["x"], feld["kragarm"]),
+                         ("L1", 6.0, "L1", 3.0, False))
+        self.assertEqual(feld["wert"], w["wert"])
+        self.assertAlmostEqual(feld["verhaeltnis"], 6000.0 / w["wert"], places=6)
+        self.assertIn("Durchbiegung gegenüber den Auflagern", str(traeger().rechnen().bericht()))
 
 
 class TestAchsenVomKern(unittest.TestCase):

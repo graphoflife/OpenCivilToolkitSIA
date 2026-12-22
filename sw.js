@@ -72,11 +72,11 @@ const VORRAT = {
     "web/js/bo_hang.js?v=ae10d7c9a4d7",
     "web/js/bo_zeichnung.js?v=16203cdf48ef",
     "web/js/boeschung.js?v=fb81927637ba",
-    "web/js/bs_diagramme.js?v=ed2b10bb44d9",
+    "web/js/bs_diagramme.js?v=32f2673da0fd",
     "web/js/bs_eigenschaften.js?v=7ac854e7ec1a",
     "web/js/bs_symbole.js?v=30194343b894",
     "web/js/bs_teile.js?v=c69802a77e0a",
-    "web/js/bs_texte.js?v=182c7e80b132",
+    "web/js/bs_texte.js?v=47a4799c29f0",
     "web/js/bs_zahlen.js?v=3b8a380990d2",
     "web/js/bs_zeichnung.js?v=2404483e1cf1",
     "web/js/cad_ansicht.js?v=3c9b6958f05d",
@@ -205,11 +205,11 @@ const VORRAT = {
     "web/js/variablen.js?v=7af545f1ee32",
     "web/js/zeichnen.js?v=d91a92918ea8",
     "web/js/zustand.js?v=576f897ee775",
-    "web/kern/notizbuch.json?v=86145177fd08",
-    "web/kern/quellen.json?v=4d9e9a535a3d",
-    "web/sprachen/en.json?v=2ca7e62ef9ed",
-    "web/sprachen/fr.json?v=eb42c2ab419b",
-    "web/sprachen/it.json?v=54ee9fb876bb"
+    "web/kern/notizbuch.json?v=92540f1d0719",
+    "web/kern/quellen.json?v=3b046ed68a0b",
+    "web/sprachen/en.json?v=7e53d6136e05",
+    "web/sprachen/fr.json?v=a2ebce1f0ce5",
+    "web/sprachen/it.json?v=c1ff53bbc3eb"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

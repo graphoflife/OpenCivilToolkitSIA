@@ -139,7 +139,7 @@ class Art:
     """Wie die Schnittgroessen eines Stabs heissen."""
 
     durchbiegungen: Tuple[str, ...]
-    """Wie seine Durchbiegungen gegen die Sehne heissen."""
+    """Wie seine Durchbiegungen heissen."""
 
     stabwinkel: Tuple[str, Callable[[Stab, Vektor], float]]
     """
@@ -231,10 +231,12 @@ RAUM = Art(
               "System (Theorie 1. Ordnung): das gilt, solange die Wirkungen 2. Ordnung klein "
               "bleiben (4.1.3.2.2); Kippen und Knicken sind nachzuweisen.", kopplung=100 * KOPPLUNG)),
         durchbiegung=(
-            T("Die Durchbiegungen f_y und f_z misst jeder Stab gegen die Gerade zwischen seinen "
-              "Enden, in y und z seiner Achsen. Die Norm misst gegenüber den Auflagern (SIA "
-              "262:2025, 4.4.3.1.1): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht. "
-              "Und sie gelten kurzzeitig am ungerissenen Querschnitt; Risse und Kriechen fehlen.")),
+            T("Die Durchbiegungen f_y und f_z zählen gegenüber den Auflagern, in y und z des "
+              "Stabs (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA "
+              "260:2013, 1.2.2). Knoten im Feld unterbrechen sie nicht. Hängt an einem Knoten "
+              "noch ein anderer Stab, gilt das strengere: das Feld bis zu ihm oder das über ihn "
+              "hinweg (nach Vorgabe, nicht nachgeschlagen). Sie gelten kurzzeitig, mit dem "
+              "eingesetzten E und dem ungerissenen Querschnitt; Risse und Kriechen fehlen.")),
         stab=(
             Ansatz(st3.ZERLEGUNG_LATEX, T("Ein Stab im Raum: drei ebene Stäbe"),
                    "Zerlegung eines Stabs im Raum"),
@@ -298,12 +300,12 @@ EBENE = Art(
               "4.3.7 nachzuweisen; eine Schiefstellung nach 4.1.3.2.3, (17) lässt sich als "
               "waagrechte Last ansetzen.")),
         durchbiegung=(
-            T("Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. Die "
-              "Norm misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über "
-              "die doppelte Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein Stab von Auflager "
-              "zu Auflager reicht – ein Knoten im Feld oder ein Kragarm geben hier weniger. Und w"
-              " gilt kurzzeitig am ungerissenen Querschnitt, die untere Grenze (SIA 262:2025, "
-              "4.4.3.2.2); Risse und Kriechen fehlen.")),
+            T("Die Durchbiegung w zählt gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim "
+              "Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2). Knoten im Feld unterbrechen"
+              " sie nicht. Hängt an einem Knoten noch ein anderer Stab, gilt das strengere: das "
+              "Feld bis zu ihm oder das über ihn hinweg (nach Vorgabe, nicht nachgeschlagen). "
+              "w gilt kurzzeitig, mit dem eingesetzten E und dem ungerissenen Querschnitt, beim "
+              "Beton die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen.")),
         stab=(
             Ansatz(st.STEIFIGKEIT_LATEX, T("Steifigkeitsmatrix eines Stabs, in seinen Achsen"),
                    "Steifigkeitsmatrix eines Stabs"),

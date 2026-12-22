@@ -2075,7 +2075,7 @@ $$
 
 > **Ipotesi:** Rigidezza: E\_cm del calcestruzzo, E\_a dell’acciaio da costruzione o l’E di un materiale proprio; per una sezione da una piastra o da un’analisi della sezione, a scelta il suo E\_eq con N e M, una rigidezza secante (SIA 262:2025, 4.1.4.1.2). Calcolato sulla sezione non fessurata, come la norma lo prevede di regola per l’analisi (4.1.4.1.3), ma senza l’armatura e senza deformazione a taglio. Equilibrio sul sistema indeformato (teoria del 1° ordine): ciò vale finché gli effetti del 2° ordine restano piccoli (4.1.3.2.2). Gli elementi compressi snelli vanno verificati secondo 4.3.7; un’inclinazione secondo 4.1.3.2.3, (17) si può applicare come un carico orizzontale.
 
-> **Ipotesi:** Ogni asta misura la freccia w rispetto alla retta tra le sue estremità. La norma la misura dagli appoggi (SIA 262:2025, 4.4.3.1.1), per uno sbalzo sul doppio della lunghezza (SIA 260:2013, 1.2.2): è lo stesso solo dove un’asta va da appoggio ad appoggio – un nodo nella campata o uno sbalzo danno qui meno. E w vale a breve termine per la sezione non fessurata, il limite inferiore (SIA 262:2025, 4.4.3.2.2); le fessure e la viscosità non sono considerate.
+> **Ipotesi:** La freccia w si misura dagli appoggi (SIA 262:2025, 4.4.3.1.1), per uno sbalzo sul doppio della lunghezza (SIA 260:2013, 1.2.2). I nodi nella campata non la interrompono. Se a un nodo è collegato un altro elemento, vale la lettura più severa: la campata fino a esso o quella che lo supera (per impostazione, non verificato nella norma). w vale a breve termine, con l’E inserito e la sezione non fessurata, per il calcestruzzo il limite inferiore (SIA 262:2025, 4.4.3.2.2); le fessure e la viscosità non sono considerate.
 
 **Barre**
 
@@ -2205,7 +2205,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Freccia massima rispetto alla corda di un’asta: L2, w = 0.40 mm a x = 3.02 m.
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.02$ | $0.40$ | $14869$ |
+| L1 | $4.00$ | L1 | $2.00$ | $-0.10$ | $38117$ |
 
 **Controllo dell’equilibrio (momento rispetto all’origine)**
 
@@ -2264,7 +2269,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Freccia massima rispetto alla corda di un’asta: L2, w = 1.79 mm a x = 3.02 m.
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.02$ | $1.79$ | $3345$ |
+| L1 | $4.00$ | L1 | $2.00$ | $-0.47$ | $8576$ |
 
 **Controllo dell’equilibrio (momento rispetto all’origine)**
 
@@ -2323,7 +2333,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Freccia massima rispetto alla corda di un’asta: L1, w = 0.15 mm a x = 3.00 m.
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $4.00$ | L1 | $3.00$ | $0.15$ | $26583$ |
+| L2 | $6.00$ | L2 | $2.54$ | $0.10$ | $62669$ |
 
 **Controllo dell’equilibrio (momento rispetto all’origine)**
 
@@ -2384,7 +2399,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Freccia massima rispetto alla corda di un’asta: L2, w = 3.11 mm a x = 3.00 m.
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $3.11$ | $1932$ |
+| L1 | $4.00$ | L1 | $1.37$ | $-0.79$ | $5038$ |
 
 **Controllo dell’equilibrio (momento rispetto all’origine)**
 
@@ -2445,7 +2465,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Freccia massima rispetto alla corda di un’asta: L2, w = 2.29 mm a x = 3.00 m.
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $2.29$ | $2620$ |
+| L1 | $4.00$ | L1 | $1.42$ | $-0.58$ | $6882$ |
 
 **Controllo dell’equilibrio (momento rispetto all’origine)**
 
@@ -2503,7 +2528,7 @@ $$
 
 > **Ipotesi:** Rigidezza: E\_cm del calcestruzzo, E\_a dell’acciaio da costruzione o l’E di un materiale proprio; per una sezione da una piastra o da un’analisi della sezione, a scelta il suo E\_eq con N e M, una rigidezza secante (SIA 262:2025, 4.1.4.1.2). Calcolato sulla sezione non fessurata, come la norma lo prevede di regola per l’analisi (4.1.4.1.3), ma senza l’armatura e senza deformazione a taglio. Equilibrio sul sistema indeformato (teoria del 1° ordine): ciò vale finché gli effetti del 2° ordine restano piccoli (4.1.3.2.2). Gli elementi compressi snelli vanno verificati secondo 4.3.7; un’inclinazione secondo 4.1.3.2.3, (17) si può applicare come un carico orizzontale.
 
-> **Ipotesi:** Ogni asta misura la freccia w rispetto alla retta tra le sue estremità. La norma la misura dagli appoggi (SIA 262:2025, 4.4.3.1.1), per uno sbalzo sul doppio della lunghezza (SIA 260:2013, 1.2.2): è lo stesso solo dove un’asta va da appoggio ad appoggio – un nodo nella campata o uno sbalzo danno qui meno. E w vale a breve termine per la sezione non fessurata, il limite inferiore (SIA 262:2025, 4.4.3.2.2); le fessure e la viscosità non sono considerate.
+> **Ipotesi:** La freccia w si misura dagli appoggi (SIA 262:2025, 4.4.3.1.1), per uno sbalzo sul doppio della lunghezza (SIA 260:2013, 1.2.2). I nodi nella campata non la interrompono. Se a un nodo è collegato un altro elemento, vale la lettura più severa: la campata fino a esso o quella che lo supera (per impostazione, non verificato nella norma). w vale a breve termine, con l’E inserito e la sezione non fessurata, per il calcestruzzo il limite inferiore (SIA 262:2025, 4.4.3.2.2); le fessure e la viscosità non sono considerate.
 
 **Barre**
 
@@ -2657,7 +2682,14 @@ $$
 | L4 | $M$ | $-9.9\ \mathrm{kNm}$ | $0.00$ | $9.9\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $-0.15\ \mathrm{mm}$ | $1.27$ | $0.15\ \mathrm{mm}$ | $4.74$ |
 
-Freccia massima rispetto alla corda di un’asta: L2, w = 2.41 mm a x = 6.52 m.
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $6.52$ | $2.41$ | $4857$ |
+| L3 | $5.66$ | L3 | $3.41$ | $-0.38$ | $14974$ |
+| L1 | $6.00$ | L1 | $4.22$ | $-0.33$ | $18171$ |
+| L4 | $6.00$ | L4 | $1.27$ | $-0.15$ | $39853$ |
 
 **Controllo dell’equilibrio (momento rispetto all’origine)**
 
@@ -2722,7 +2754,14 @@ $$
 | L4 | $M$ | $-53.5\ \mathrm{kNm}$ | $0.00$ | $59.5\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $-0.63\ \mathrm{mm}$ | $1.10$ | $1.10\ \mathrm{mm}$ | $4.58$ |
 
-Freccia massima rispetto alla corda di un’asta: L2, w = 16.52 mm a x = 6.39 m.
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $6.39$ | $16.52$ | $708$ |
+| L3 | $5.66$ | L3 | $3.16$ | $-2.99$ | $1892$ |
+| L1 | $6.00$ | L1 | $4.09$ | $-2.29$ | $2615$ |
+| L4 | $6.00$ | L4 | $4.58$ | $1.10$ | $5469$ |
 
 **Controllo dell’equilibrio (momento rispetto all’origine)**
 
@@ -2787,7 +2826,14 @@ $$
 | L4 | $M$ | $-25.6\ \mathrm{kNm}$ | $0.00$ | $63.3\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $2.05\ \mathrm{mm}$ | $4.03$ |
 
-Freccia massima rispetto alla corda di un’asta: L2, w = 9.54 mm a x = 5.30 m.
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $5.30$ | $9.54$ | $1227$ |
+| L3 | $5.66$ | L3 | $2.87$ | $-3.09$ | $1833$ |
+| L1 | $6.00$ | L1 | $2.08$ | $-2.33$ | $2575$ |
+| L4 | $6.00$ | L4 | $4.03$ | $2.05$ | $2931$ |
 
 **Controllo dell’equilibrio (momento rispetto all’origine)**
 
@@ -2854,7 +2900,14 @@ $$
 | L4 | $M$ | $-116.6\ \mathrm{kNm}$ | $0.00$ | $159.5\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $-0.85\ \mathrm{mm}$ | $0.84$ | $3.61\ \mathrm{mm}$ | $4.40$ |
 
-Freccia massima rispetto alla corda di un’asta: L2, w = 36.31 mm a x = 6.17 m.
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $6.17$ | $36.31$ | $322$ |
+| L3 | $5.66$ | L3 | $3.07$ | $-7.74$ | $730$ |
+| L1 | $6.00$ | L1 | $3.66$ | $-5.22$ | $1149$ |
+| L4 | $6.00$ | L4 | $4.40$ | $3.61$ | $1664$ |
 
 **Controllo dell’equilibrio (momento rispetto all’origine)**
 

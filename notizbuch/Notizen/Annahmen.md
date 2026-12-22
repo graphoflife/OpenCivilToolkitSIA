@@ -927,6 +927,14 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
 
 ## Balkensysteme
 
+- **Von wo bis wo sich ein Balken durchbiegt,** nach Vorgabe eingebaut
+  (`opencivil/stabwerk/felder.py`, seit 2026-12-22). Dass gegenüber den
+  Auflagern gemessen wird, sagt die Norm (SIA 262:2025, 4.4.3.1.1; Kragarm
+  mit doppelter Länge nach SIA 260:2013, 1.2.2). Was am Knoten ohne Lager
+  ein Auflager ist, sagt sie nicht: hängt dort noch ein anderer Stab, gilt
+  das Feld mit dem kleineren L/w. Eine Flucht darf um 0.1° knicken.
+  Vorschlag: so lassen.
+
 - **Ein Ω für alle starren Stäbe** – nach Vorgabe, nicht
   nachgeschlagen; die Herleitung nennt es als Annahme. Ist ein starrer
   Teil in sich statisch unbestimmt – zwei starre Stäbe nebeneinander –,

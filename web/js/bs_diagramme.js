@@ -17,7 +17,7 @@
  *
  * Angeschrieben sind die Werte an den Enden und je Stab die grössten, an
  * ihrer Stelle ein Punkt, im Feld dazu die Stelle x -- bei der Verschiebung
- * die grössten Durchbiegungen gegen die Sehne. Deckte eine Zahl eine
+ * die grössten Durchbiegungen. Deckte eine Zahl eine
  * frühere, rückt sie weiter (`freistellen`). Die Extremwerte rechnet der
  * Kern genau; sie stehen in seiner Übersicht, nicht in den Proben. Welche
  * Grössen es gibt, wie sie heissen und welche Einheit sie haben, sagt der
@@ -194,8 +194,8 @@ function verlaufsbild(r, daten, g, extreme) {
 
 /**
  * Die Verschiebung: das System verschoben, überhöht -- das unverformte blass
- * darunter. Je Stab angeschrieben die massgebenden Durchbiegungen gegen die
- * Sehne, mit Punkt und Stelle -- `extreme` vom Kern, wie beim Verlauf; in
+ * darunter. Je Stab angeschrieben die massgebenden Durchbiegungen gegenüber
+ * den Auflagern, mit Punkt und Stelle -- `extreme` vom Kern, wie beim Verlauf; in
  * der Ebene w, im Raum f_y und f_z, die nicht verschwinden. Die grösste
  * Verschiebung, auf die überhöht wird, kommt auch vom Kern.
  */
@@ -359,7 +359,7 @@ function diagrammKarte(kennung, system, zeile) {
   let svg;
   const durchbiegungBei = (s, x) => e.durchbiegungen
     .map(({ feld }) => wertText(e.groessen[feld], zwischen(s.proben, x, (p) => p[feld]))).join('   ');
-  let zeilen = (s, x) => [verschiebungText(e, verschiebungBei(s, x)), t('{durchbiegung} gegen die Sehne', { durchbiegung: durchbiegungBei(s, x) })];
+  let zeilen = (s, x) => [verschiebungText(e, verschiebungBei(s, x)), t('{durchbiegung} gegenüber den Auflagern', { durchbiegung: durchbiegungBei(s, x) })];
   const unten = [];
   if (zeile.groesse === 'verschiebung') {
     svg = verformungsbild(r, daten, extreme, e);
@@ -424,7 +424,7 @@ const grenzname = (zeichen, wo) => (zeichen.includes('_') ? `${zeichen},${wo}` :
 
 /**
  * Welche Einheiten die Tabelle hat, je Einheit ihre Grössen: «N, V in kN ·
- * M in kNm · w in mm gegen die Sehne · …».
+ * M in kNm · w in mm gegenüber den Auflagern · …».
  */
 function einheitenText(e) {
   const gruppen = new Map();
@@ -435,7 +435,7 @@ function einheitenText(e) {
   const biegung = e.durchbiegungen.map(({ feld }) => e.groessen[feld]);
   return [
     ...[...gruppen].map(([einheit, zeichen]) => t('{groessen} in {einheit}', { groessen: zeichen.join(', '), einheit })),
-    t('{groessen} in {einheit} gegen die Sehne', {
+    t('{groessen} in {einheit} gegenüber den Auflagern', {
       groessen: biegung.map((g) => g.zeichen).join(', '), einheit: biegung[0].einheit,
     }),
     t('der Stab mit dem Wert steht klein daneben'),
@@ -471,6 +471,16 @@ export function systemZusammenfassung(kennung) {
     el('td', { text: f.name }), el('td', { text: l.wo }),
     ...e.lagerkraefte.map((g) => el('td.bs-zahl', { text: fest(l[g.zeichen], g.stellen) })),
   ])));
+  // Je Fall und Feld die grösste Durchbiegung -- der Kern sagt, von wo bis wo.
+  const f = biegung.length > 1 ? 'f' : biegung[0].zeichen;
+  const feldzeilen = u.faelle.flatMap((fall) => fall.felder.map((w) => el('tr', {}, [
+    el('td', { text: fall.name }),
+    el('td', { text: w.kragarm ? t('{feld} (Kragarm)', { feld: w.feld }) : w.feld }),
+    ...(biegung.length > 1 ? [el('td', { text: e.groessen[w.groesse].zeichen })] : []),
+    el('td.bs-zahl', { text: w.L ? fest(w.L, 2) : '–' }), el('td', { text: w.stab }),
+    el('td.bs-zahl', { text: fest(w.x, 2) }), el('td.bs-zahl', { text: fest(w.wert, 2) }),
+    el('td.bs-zahl', { text: w.verhaeltnis ? fest(w.verhaeltnis, 0) : '–' }),
+  ])));
   const summen = u.faelle.some((f) => f.lagerkraefte.some((l) => l.summe));
   return [
     karte(t('Grenzwerte je Fall'), [
@@ -480,6 +490,14 @@ export function systemZusammenfassung(kennung) {
         el('table.bs-tabelle', {}, [el('thead', {}, [el('tr', {}, kopf)]), el('tbody', {}, zeilen)]),
       ]),
     ]),
+    feldzeilen.length ? karte(t('Durchbiegung gegenüber den Auflagern'), [
+      el('div.tabelle-huelle', {}, [el('table.bs-tabelle', {}, [
+        el('thead', {}, [el('tr', {}, [t('Fall'), t('Feld', {}, 'balken'), ...(biegung.length > 1 ? [t('Grösse')] : []),
+          'L [m]', t('Stab'), 'x [m]', `${f} [${biegung[0].einheit}]`, `L/|${f}|`].map((kopftext) => el('th', { text: kopftext })))]),
+        el('tbody', {}, feldzeilen),
+      ])]),
+      el('p.bs-einheiten', { text: t('kurzzeitig und ungerissen, mit dem eingesetzten E; beim Kragarm ist L die doppelte Länge') }),
+    ]) : null,
     lagerzeilen.length ? karte(t('Lagerkräfte auf das Tragwerk'), [
       el('div.tabelle-huelle', {}, [el('table.bs-tabelle', {}, [
         el('thead', {}, [el('tr', {}, [t('Fall'), t('Lager'), ...e.lagerkraefte.map((g) => `${g.zeichen} [${g.einheit}]`)]

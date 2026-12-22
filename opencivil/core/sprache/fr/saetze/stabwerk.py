@@ -155,32 +155,6 @@ SAETZE: Dict[str, str] = {
             " x. Pour [Stab:un] verticale, y est, avant [Verdrehung:le], [Achse:le] −Y du système."),
     "Der Steg t_w ist breiter als der Flansch b.":
         "[Steg:Le] t_w est plus large que [Flansch:le] b.",
-    (
-        "Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. Die Norm "
-        "misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte "
-        "Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht – "
-        "ein Knoten im Feld oder ein Kragarm geben hier weniger. Und w gilt kurzzeitig am "
-        "ungerissenen Querschnitt, die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen"
-        " fehlen."):
-        (
-            "Chaque [Stab:sg] mesure [Durchbiegung:le] w depuis la droite entre ses extrémités. "
-            "[Norm:Le] la mesure depuis [Auflager:les] (SIA 262:2025, 4.4.3.1.1), pour "
-            "[Kragarm:un] sur le double de la longueur (SIA 260:2013, 1.2.2) : c’est pareil "
-            "seulement là où [Stab:un] va d’[Auflager:sg] en [Auflager:sg] – [Knoten:un] dans "
-            "[Feld:le] ou [Kragarm:un] donnent ici moins. Et w vaut à court terme pour "
-            "[Querschnitt:le] non fissurée, la borne inférieure (SIA 262:2025, 4.4.3.2.2) ; "
-            "[Riss:les] et [Kriechen:le] ne sont pas pris en compte."),
-    (
-        "Die Durchbiegungen f_y und f_z misst jeder Stab gegen die Gerade zwischen seinen Enden, "
-        "in y und z seiner Achsen. Die Norm misst gegenüber den Auflagern (SIA 262:2025, "
-        "4.4.3.1.1): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht. Und sie gelten "
-        "kurzzeitig am ungerissenen Querschnitt; Risse und Kriechen fehlen."):
-        (
-            "Chaque [Stab:sg] mesure [Durchbiegung:les] f_y et f_z depuis la droite entre ses "
-            "extrémités, en y et z de ses [Achse:pl]. [Norm:Le] les mesure depuis [Auflager:les] "
-            "(SIA 262:2025, 4.4.3.1.1) : c’est pareil seulement là où [Stab:un] va d’[Auflager:sg]"
-            " en [Auflager:sg]. Et elles valent à court terme pour [Querschnitt:le] non fissurée ;"
-            " [Riss:les] et [Kriechen:le] ne sont pas pris en compte."),
     "Die Flansche sind zusammen dicker als die Höhe h.":
         "Ensemble, [Flansch:les] sont plus épaisses que la hauteur h.",
     "Die Wand t ist zu dick: 2·t muss kleiner als D sein.":
@@ -218,12 +192,6 @@ SAETZE: Dict[str, str] = {
         "Matrice de [Steifigkeit:sg] globale et système d’équations",
     "Gleichgewichtsprobe (Moment um den Ursprung)":
         "Contrôle [Gleichgewicht:du] ([Moment:sg] autour de l’origine)",
-    (
-        "Grösste Durchbiegung gegen die Sehne eines Stabs: {w.stab}, {zeichen} = {w_wert:.2f} mm "
-        "bei x = {w.x:.2f} m."):
-        (
-            "Plus grande [Durchbiegung:sg] mesurée depuis la corde d’[Stab:un] : {w.stab}, "
-            "{zeichen} = {w_wert:.2f} mm à x = {w.x:.2f} m."),
     "Je Zeile eine erste Spalte.": "Une position de départ par ligne.",
     (
         "Kein Stab – es gibt nichts zu rechnen. Eine Linie wird zum Stab, sobald sie Querschnitt "
@@ -409,4 +377,36 @@ SAETZE: Dict[str, str] = {
             "[Verschiebung:Sg] [Auflager:de] au [Knoten:sg] {last.knoten} (cas « {fall.name} ») : "
             "il n’y a là [Stab:aucun] à déplacer."),
     "Vorgegebene Verschiebungen der Lager": "[Verschiebung:Pl] imposés [Auflager:des]",
+    "Durchbiegung gegenüber den Auflagern": "[Durchbiegung:Sg] depuis [Auflager:les]",
+    "{feld} (Kragarm)": "{feld} ([Kragarm:sg])",
+    (
+        "Die Durchbiegung w zählt gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm "
+        "über die doppelte Länge (SIA 260:2013, 1.2.2). Knoten im Feld unterbrechen sie nicht. "
+        "Hängt an einem Knoten noch ein anderer Stab, gilt das strengere: das Feld bis zu ihm oder"
+        " das über ihn hinweg (nach Vorgabe, nicht nachgeschlagen). w gilt kurzzeitig, mit dem "
+        "eingesetzten E und dem ungerissenen Querschnitt, beim Beton die untere Grenze (SIA "
+        "262:2025, 4.4.3.2.2); Risse und Kriechen fehlen."):
+        (
+            "[Durchbiegung:Le] w se mesure depuis [Auflager:les] (SIA 262:2025, 4.4.3.1.1), pour "
+            "[Kragarm:un] sur le double de la longueur (SIA 260:2013, 1.2.2). [Knoten:Les] dans "
+            "[Feld:le] ne l’interrompent pas. Si un autre [Stab:sg] est attaché à [Knoten:un], la "
+            "lecture la plus sévère vaut : [Feld:le] jusqu’à lui ou celle qui passe au-dessus de "
+            "lui (par défaut, non vérifié dans [Norm:le]). w vaut à court terme, avec le E "
+            "introduit et [Querschnitt:le] non fissurée, pour [Beton:le] la borne inférieure (SIA "
+            "262:2025, 4.4.3.2.2) ; [Riss:les] et [Kriechen:le] ne sont pas pris en compte."),
+    (
+        "Die Durchbiegungen f_y und f_z zählen gegenüber den Auflagern, in y und z des Stabs (SIA "
+        "262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2). Knoten "
+        "im Feld unterbrechen sie nicht. Hängt an einem Knoten noch ein anderer Stab, gilt das "
+        "strengere: das Feld bis zu ihm oder das über ihn hinweg (nach Vorgabe, nicht "
+        "nachgeschlagen). Sie gelten kurzzeitig, mit dem eingesetzten E und dem ungerissenen "
+        "Querschnitt; Risse und Kriechen fehlen."):
+        (
+            "[Durchbiegung:Les] f_y et f_z se mesurent depuis [Auflager:les], en y et z [Stab:du] "
+            "(SIA 262:2025, 4.4.3.1.1), pour [Kragarm:un] sur le double de la longueur (SIA "
+            "260:2013, 1.2.2). [Knoten:Les] dans [Feld:le] ne les interrompent pas. Si un autre "
+            "[Stab:sg] est attaché à [Knoten:un], la lecture la plus sévère vaut : [Feld:le] "
+            "jusqu’à lui ou celle qui passe au-dessus de lui (par défaut, non vérifié dans "
+            "[Norm:le]). Elles valent à court terme, avec le E introduit et [Querschnitt:le] non "
+            "fissurée ; [Riss:les] et [Kriechen:le] ne sont pas pris en compte."),
 }

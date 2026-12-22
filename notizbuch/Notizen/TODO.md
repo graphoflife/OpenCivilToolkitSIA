@@ -49,20 +49,6 @@ Die alte Liste mit allem Erledigten steht in git:
       Vorschlag: ein eigenes Feld für die kleinste Spannweite, oder so lassen.
       Entscheid des Benutzers.
 
-- [ ] **Durchbiegung gegenüber den Auflagern.** Das Balkensystem misst w je
-      Stab gegen die Gerade zwischen seinen Enden; die Norm misst gegenüber
-      den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte
-      Länge (SIA 260:2013, 1.2.2). Beispiel mit EI = 22 693 kNm² und
-      q = 10 kN/m: einfacher Balken 6 m, w = 7.44 mm (L/w = 807) – liegt ein
-      Knoten in Feldmitte, zeigt die App 1.60 mm. Kragarm 2 m: die Spitze
-      senkt sich 0.88 mm, die App zeigt 0.14 mm. Seit 2026-11-14 sagt der
-      Bericht das, und L/w steht nicht mehr da. Vorschlag: w je Feld gegen
-      die Verbindung seiner Auflager messen, mit L/w; ein Feld reicht über
-      Knoten ohne Lager, an denen zwei Stäbe in einer Flucht stossen, und am
-      Kragarm gilt die doppelte Länge. Offen bliebe der Abfangträger: eine
-      Stütze, die auf ihm steht, sieht aus wie eine, die ihn trägt.
-      Entscheid des Benutzers.
-
 - [ ] **Spannglieder: die Vorgabe der Spannung bei Y1100 und Y1030 – zu
       entscheiden** (`opencivil/querschnitt/spannglieder.py`, `vorspannung`,
       seit 2026-11-26). Ein neues Glied beginnt mit den Faktoren 0.70 und

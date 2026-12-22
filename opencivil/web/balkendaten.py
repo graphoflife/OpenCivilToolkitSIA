@@ -49,6 +49,7 @@ from opencivil.core.einheiten import KN, KNM, KN_PRO_M, MM, MRAD
 from opencivil.stabwerk import art
 from opencivil.stabwerk.rechnung import Stabwerksrechnung, Systembefund
 from opencivil.stabwerk.system import SUMMEN, UNBESTIMMT, Fall
+from opencivil.stabwerk.felder import feldwerte
 from opencivil.stabwerk.verlauf import Grenzwert, grenzwerte
 from opencivil.stabwerk.raum import TOLERANZ, Vektor
 from opencivil.web.anzeige import Anzeigegroesse, groessen_als_dict, zahl
@@ -81,7 +82,7 @@ class Darstellung:
     """Welche der ``groessen`` Schnittgroessen sind -- die Zusammenfassung zeigt sie."""
 
     durchbiegungen: Tuple[Tuple[str, str], ...]
-    """Die Durchbiegungen gegen die Sehne, je mit der Achse des Stabs, in die sie positiv zeigt."""
+    """Die Durchbiegungen, je mit der Achse des Stabs, in die sie positiv zeigt."""
 
     felder: Mapping[str, str] = field(default_factory=dict)
     """
@@ -204,6 +205,7 @@ def _fall(befund: Systembefund, d: Darstellung, fall: Fall) -> Dict[str, Any]:
     """
     verlaeufe = befund.verlaeufe(fall.name)
     staebe: Dict[str, Dict[str, Any]] = {name: {} for name in verlaeufe}
+    felder = {d.feld(g): g for g, _ in d.durchbiegungen}
     grenzen = {}
     for groesse, anzeige in d.groessen.items():
         extreme = {name: v.extrem(d.feld(groesse)) for name, v in verlaeufe.items()}
@@ -218,6 +220,12 @@ def _fall(befund: Systembefund, d: Darstellung, fall: Fall) -> Dict[str, Any]:
         "kombination": fall.kombination,
         "staebe": staebe,
         "grenzen": grenzen,
+        # Je Feld die groesste Durchbiegung mit L/w, wie in der Herleitung.
+        "felder": [
+            {"feld": f.feld.name, "kragarm": f.feld.kragarm, "L": f.feld.laenge or None,
+             "groesse": felder[f.groesse], "stab": f.stab, "x": f.x,
+             "wert": zahl(f.wert, MM), "verhaeltnis": f.verhaeltnis}
+            for f in feldwerte(verlaeufe, list(felder))],
         # Dieselben Zeilen wie in der Herleitung -- mit den Summen von
         # Linienlager und Bettung, sonst gingen die Kraefte nicht auf.
         "lagerkraefte": [

@@ -1,5 +1,5 @@
 ---
-erzeugt: 37fa7138578b
+erzeugt: c9189ad68ad1
 art: modul
 tags: [modul]
 ---
@@ -94,7 +94,7 @@ Was ein ebenes System von einem im Raum unterscheidet – siehe Dateikopf.
 - `achsen: Callable[[Any, Any, float], Tuple[float, Tuple[Vektor, Vektor, Vektor]]]` – Laenge und Achsen eines Stabs von `a` nach `b` mit seinem Drehwinkel.
 - `im_raum: Callable[[Any], System]` – Ein System dieser Art als eines im Raum.
 - `schnittgroessen: Tuple[str, ...]` – Wie die Schnittgroessen eines Stabs heissen.
-- `durchbiegungen: Tuple[str, ...]` – Wie seine Durchbiegungen gegen die Sehne heissen.
+- `durchbiegungen: Tuple[str, ...]` – Wie seine Durchbiegungen heissen.
 - `stabwinkel: Tuple[str, Callable[[Stab, Vektor], float]]` – Welcher Winkel eines Stabs in der Tabelle der Stäbe steht: sein Zeichen und wie er aus dem Stab und seiner Richtung folgt, in rad.
 - `linienlager: Tuple[Tuple[str, str], ...]` – Je Richtung eines Linienlagers ihr Wort und das Feld des Stabs.
 - `saetze: Saetze` – Was die Herleitung anders sagt.

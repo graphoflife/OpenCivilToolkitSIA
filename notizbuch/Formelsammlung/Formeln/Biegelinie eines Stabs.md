@@ -30,12 +30,13 @@ Normalkraft durch die [[Dehnsteifigkeit]]. Integriert vom Anfang des Stabs
 aus, mit dessen Verschiebung und Drehung aus der Lösung, ergibt sich die
 Biegelinie; am Ende trifft sie die Verschiebung des Endes.
 
-Die Durchbiegung $w$ wird gegen die Sehne zwischen den beiden Stabenden
-gemessen, ohne das, was sich der ganze Stab verschiebt. Die Norm misst
-gegenüber den Auflagern, beim Kragarm über die doppelte Länge; die
-Richtwerte der SIA 260:2013, Anhang A, Tabelle 3 gelten je nach Lastfall
-und mit den Langzeitwirkungen. Gegen die Sehne ist das nur dasselbe, wo ein
-Stab von Auflager zu Auflager reicht: liegt ein Knoten im Feld, misst jeder
-Teil gegen seine eigene Sehne, und am Kragarm fällt die Spitze weg. Dazu ist
-$w$ ein Kurzzeitwert am ungerissenen Querschnitt, die untere Grenze –
-Risse und Kriechen machen den Balken weicher.
+Die Durchbiegung $w$ zählt gegenüber den Auflagern, beim Kragarm über die
+doppelte Länge; so misst die Norm, die Herleitung nennt die Stelle. Stäbe,
+die in einer Flucht stossen, gelten dafür als ein Balken: ein Knoten im Feld
+ändert nichts. Hängt an einem Knoten noch ein anderer Stab, sieht man nicht,
+ob er trägt oder getragen wird. Dann gilt das Feld mit dem kleineren $L/w$.
+
+Die Richtwerte der SIA 260:2013, Anhang A, Tabelle 3 gelten je nach Lastfall
+und mit den Langzeitwirkungen. $w$ ist ein Kurzzeitwert, mit dem
+eingesetzten E und dem ungerissenen Querschnitt. Beim Beton ist das die
+untere Grenze: Risse und Kriechen machen den Balken weicher.

@@ -2075,7 +2075,7 @@ $$
 
 > **Assumption:** Stiffness: E\_cm of the concrete, E\_a of the structural steel or the E of a user-defined material; for a cross-section from a slab or a cross-section analysis, optionally its E\_eq at N and M, a secant stiffness (SIA 262:2025, 4.1.4.1.2). Calculated on the uncracked cross-section, as the standard generally provides for the analysis (4.1.4.1.3), but without the reinforcement and without shear deformation. Equilibrium on the undeformed system (first-order theory): this holds as long as second-order effects remain small (4.1.3.2.2). Slender structural members in compression are to be verified according to 4.3.7; an inclination according to 4.1.3.2.3, (17) can be applied as a horizontal load.
 
-> **Assumption:** Each member measures the deflection w against the straight line between its ends. The standard measures from the supports (SIA 262:2025, 4.4.3.1.1), for a cantilever over twice the length (SIA 260:2013, 1.2.2): the same only where a member reaches from support to support – a node within the span or a cantilever give less here. And w applies short-term to the uncracked cross-section, the lower bound (SIA 262:2025, 4.4.3.2.2); cracks and creep are not included.
+> **Assumption:** The deflection w is measured from the supports (SIA 262:2025, 4.4.3.1.1), for a cantilever over twice the length (SIA 260:2013, 1.2.2). Nodes within the span do not interrupt it. Where another member is attached to a node, the stricter reading applies: the span up to it or the one passing over it (by default, not looked up). w applies short-term, with the E entered and the uncracked cross-section, for concrete the lower bound (SIA 262:2025, 4.4.3.2.2); cracks and creep are not included.
 
 **Bars**
 
@@ -2205,7 +2205,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Largest deflection relative to the chord of a member: L2, w = 0.40 mm at x = 3.02 m.
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.02$ | $0.40$ | $14869$ |
+| L1 | $4.00$ | L1 | $2.00$ | $-0.10$ | $38117$ |
 
 **Equilibrium check (moment about the origin)**
 
@@ -2264,7 +2269,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Largest deflection relative to the chord of a member: L2, w = 1.79 mm at x = 3.02 m.
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.02$ | $1.79$ | $3345$ |
+| L1 | $4.00$ | L1 | $2.00$ | $-0.47$ | $8576$ |
 
 **Equilibrium check (moment about the origin)**
 
@@ -2323,7 +2333,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Largest deflection relative to the chord of a member: L1, w = 0.15 mm at x = 3.00 m.
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $4.00$ | L1 | $3.00$ | $0.15$ | $26583$ |
+| L2 | $6.00$ | L2 | $2.54$ | $0.10$ | $62669$ |
 
 **Equilibrium check (moment about the origin)**
 
@@ -2384,7 +2399,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Largest deflection relative to the chord of a member: L2, w = 3.11 mm at x = 3.00 m.
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $3.11$ | $1932$ |
+| L1 | $4.00$ | L1 | $1.37$ | $-0.79$ | $5038$ |
 
 **Equilibrium check (moment about the origin)**
 
@@ -2445,7 +2465,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Largest deflection relative to the chord of a member: L2, w = 2.29 mm at x = 3.00 m.
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $2.29$ | $2620$ |
+| L1 | $4.00$ | L1 | $1.42$ | $-0.58$ | $6882$ |
 
 **Equilibrium check (moment about the origin)**
 
@@ -2503,7 +2528,7 @@ $$
 
 > **Assumption:** Stiffness: E\_cm of the concrete, E\_a of the structural steel or the E of a user-defined material; for a cross-section from a slab or a cross-section analysis, optionally its E\_eq at N and M, a secant stiffness (SIA 262:2025, 4.1.4.1.2). Calculated on the uncracked cross-section, as the standard generally provides for the analysis (4.1.4.1.3), but without the reinforcement and without shear deformation. Equilibrium on the undeformed system (first-order theory): this holds as long as second-order effects remain small (4.1.3.2.2). Slender structural members in compression are to be verified according to 4.3.7; an inclination according to 4.1.3.2.3, (17) can be applied as a horizontal load.
 
-> **Assumption:** Each member measures the deflection w against the straight line between its ends. The standard measures from the supports (SIA 262:2025, 4.4.3.1.1), for a cantilever over twice the length (SIA 260:2013, 1.2.2): the same only where a member reaches from support to support – a node within the span or a cantilever give less here. And w applies short-term to the uncracked cross-section, the lower bound (SIA 262:2025, 4.4.3.2.2); cracks and creep are not included.
+> **Assumption:** The deflection w is measured from the supports (SIA 262:2025, 4.4.3.1.1), for a cantilever over twice the length (SIA 260:2013, 1.2.2). Nodes within the span do not interrupt it. Where another member is attached to a node, the stricter reading applies: the span up to it or the one passing over it (by default, not looked up). w applies short-term, with the E entered and the uncracked cross-section, for concrete the lower bound (SIA 262:2025, 4.4.3.2.2); cracks and creep are not included.
 
 **Bars**
 
@@ -2657,7 +2682,14 @@ $$
 | L4 | $M$ | $-9.9\ \mathrm{kNm}$ | $0.00$ | $9.9\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $-0.15\ \mathrm{mm}$ | $1.27$ | $0.15\ \mathrm{mm}$ | $4.74$ |
 
-Largest deflection relative to the chord of a member: L2, w = 2.41 mm at x = 6.52 m.
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $6.52$ | $2.41$ | $4857$ |
+| L3 | $5.66$ | L3 | $3.41$ | $-0.38$ | $14974$ |
+| L1 | $6.00$ | L1 | $4.22$ | $-0.33$ | $18171$ |
+| L4 | $6.00$ | L4 | $1.27$ | $-0.15$ | $39853$ |
 
 **Equilibrium check (moment about the origin)**
 
@@ -2722,7 +2754,14 @@ $$
 | L4 | $M$ | $-53.5\ \mathrm{kNm}$ | $0.00$ | $59.5\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $-0.63\ \mathrm{mm}$ | $1.10$ | $1.10\ \mathrm{mm}$ | $4.58$ |
 
-Largest deflection relative to the chord of a member: L2, w = 16.52 mm at x = 6.39 m.
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $6.39$ | $16.52$ | $708$ |
+| L3 | $5.66$ | L3 | $3.16$ | $-2.99$ | $1892$ |
+| L1 | $6.00$ | L1 | $4.09$ | $-2.29$ | $2615$ |
+| L4 | $6.00$ | L4 | $4.58$ | $1.10$ | $5469$ |
 
 **Equilibrium check (moment about the origin)**
 
@@ -2787,7 +2826,14 @@ $$
 | L4 | $M$ | $-25.6\ \mathrm{kNm}$ | $0.00$ | $63.3\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $2.05\ \mathrm{mm}$ | $4.03$ |
 
-Largest deflection relative to the chord of a member: L2, w = 9.54 mm at x = 5.30 m.
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $5.30$ | $9.54$ | $1227$ |
+| L3 | $5.66$ | L3 | $2.87$ | $-3.09$ | $1833$ |
+| L1 | $6.00$ | L1 | $2.08$ | $-2.33$ | $2575$ |
+| L4 | $6.00$ | L4 | $4.03$ | $2.05$ | $2931$ |
 
 **Equilibrium check (moment about the origin)**
 
@@ -2854,7 +2900,14 @@ $$
 | L4 | $M$ | $-116.6\ \mathrm{kNm}$ | $0.00$ | $159.5\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $-0.85\ \mathrm{mm}$ | $0.84$ | $3.61\ \mathrm{mm}$ | $4.40$ |
 
-Largest deflection relative to the chord of a member: L2, w = 36.31 mm at x = 6.17 m.
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $6.17$ | $36.31$ | $322$ |
+| L3 | $5.66$ | L3 | $3.07$ | $-7.74$ | $730$ |
+| L1 | $6.00$ | L1 | $3.66$ | $-5.22$ | $1149$ |
+| L4 | $6.00$ | L4 | $4.40$ | $3.61$ | $1664$ |
 
 **Equilibrium check (moment about the origin)**
 

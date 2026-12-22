@@ -1,5 +1,5 @@
 ---
-erzeugt: 8df9a5902f26
+erzeugt: b2cf9f787c42
 art: modul
 tags: [modul]
 ---
@@ -62,7 +62,7 @@ Was eben und im Raum verschieden ist – die Form der Daten bleibt dieselbe.
 - `drehachsen: Tuple[Optional[str], ...]` – Um welche Achse sich ein Knoten dreht, in der Folge des Rechenkerns – in der Ebene um keine, die einen Namen hat: die Drehung liegt in ihr.
 - `groessen: Dict[str, Anzeigegroesse]` – Was die Proben eines Stabs je Stelle tragen, ausser `x` und der Verschiebung – und wovon die Uebersicht je Stab und Fall den kleinsten und den groessten Wert hat.
 - `schnittgroessen: Tuple[str, ...]` – Welche der `groessen` Schnittgroessen sind – die Zusammenfassung zeigt sie.
-- `durchbiegungen: Tuple[Tuple[str, str], ...]` – Die Durchbiegungen gegen die Sehne, je mit der Achse des Stabs, in die sie positiv zeigt.
+- `durchbiegungen: Tuple[Tuple[str, str], ...]` – Die Durchbiegungen, je mit der Achse des Stabs, in die sie positiv zeigt.
 - `felder: Mapping[str, str] = field(default_factory=dict)` – Je Groesse ihr Feld im Verlauf, wo es anders heisst ([[opencivil.stabwerk.art#Art|felder]]).
 
 #### Darstellung.feld
@@ -208,6 +208,7 @@ fuer eine Linie ohne Stab, in den Koordinaten der Zeichnung
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.stabwerk.art]]
+- [[opencivil.stabwerk.felder]]
 - [[opencivil.stabwerk.raum]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.system]]

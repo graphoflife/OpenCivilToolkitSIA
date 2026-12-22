@@ -83,6 +83,7 @@ from opencivil.stabwerk.stabquerschnitt import (
 )
 from opencivil.stabwerk.art import EBENE, RAUM, Art
 from opencivil.stabwerk.system import Ergebnis, Fall, Meldung, rechnen
+from opencivil.stabwerk.felder import Flucht, felder_messen, fluchten
 from opencivil.stabwerk.verlauf import Stabverlauf, verlaeufe
 
 
@@ -241,6 +242,7 @@ class Systembefund:
     """Je tragenden Stab sein Eigengewicht in N/m -- leer, wenn kein Lastfall es bekommt."""
 
     _verlaeufe: Dict[str, Dict[str, Stabverlauf]] = field(default_factory=dict, repr=False)
+    _fluchten: Optional[List[Flucht]] = field(default=None, repr=False)
 
     @property
     def meldungen(self) -> List[Meldung]:
@@ -250,7 +252,11 @@ class Systembefund:
     def verlaeufe(self, fall: str) -> Dict[str, Stabverlauf]:
         """Je Stab der Verlauf der Schnittgroessen und der Biegelinie in einem Fall -- einmal gerechnet."""
         if fall not in self._verlaeufe:
-            self._verlaeufe[fall] = verlaeufe(self.ergebnis.fall(fall))
+            gerechnet = verlaeufe(self.ergebnis.fall(fall))
+            if self._fluchten is None:
+                self._fluchten = fluchten(self.ergebnis.teilstaebe)
+            felder_messen(self._fluchten, gerechnet)
+            self._verlaeufe[fall] = gerechnet
         return self._verlaeufe[fall]
 
     def lagerkraefte(self, fall: Fall) -> List[Lagerkraft]:

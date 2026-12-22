@@ -1,5 +1,5 @@
 ---
-erzeugt: d0d6355c01e0
+erzeugt: 30e87524d0e1
 art: modul
 tags: [modul]
 ---
@@ -191,6 +191,7 @@ Falls rechnet [[opencivil.stabwerk.rechnung#Systembefund.verlaeufe|verlaeufe]] e
 - `ergebnis: Ergebnis`
 - `eigengewicht: Dict[str, float] = field(default_factory=dict)` – Je tragenden Stab sein Eigengewicht in N/m – leer, wenn kein Lastfall es bekommt.
 - `_verlaeufe: Dict[str, Dict[str, Stabverlauf]] = field(default_factory=dict, repr=False)`
+- `_fluchten: Optional[List[Flucht]] = field(default=None, repr=False)`
 
 #### Systembefund.meldungen
 
@@ -419,6 +420,7 @@ Modul mal Kennwert ([[opencivil.stabwerk.rechnung#Steifigkeitsformel|Steifigkeit
 - [[opencivil.material.basis]]
 - [[opencivil.stabwerk.art]]
 - [[opencivil.stabwerk.eben]]
+- [[opencivil.stabwerk.felder]]
 - [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.stabquerschnitt]]

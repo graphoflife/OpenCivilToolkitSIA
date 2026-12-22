@@ -1,5 +1,5 @@
 ---
-erzeugt: 138c0a5f6f0e
+erzeugt: 69023e892696
 art: modul
 tags: [modul]
 ---
@@ -153,9 +153,16 @@ Zeile, im Raum je Ende eine: sechs Groessen je Ende waeren zu breit.
 def _extremwerte(p: Protokoll, art: Art, verlaeufe) -> None
 ```
 
-Kleinster und groesster Wert je Stab und Groesse – dazu die
-massgebende Durchbiegung ueber alle Staebe, wie der Bildschirm sie
-zeigt ([[opencivil.stabwerk.verlauf#grenzwerte|grenzwerte]]).
+Kleinster und groesster Wert je Stab und Groesse – dazu je Feld die
+groesste Durchbiegung, wie der Bildschirm sie zeigt.
+
+### _felder
+
+```python
+def _felder(p: Protokoll, art: Art, verlaeufe) -> None
+```
+
+Je Feld seine groesste Durchbiegung mit L/w ([[opencivil.stabwerk.felder|felder]]).
 
 ### _gleichgewicht
 
@@ -195,13 +202,13 @@ def matrix_latex(zeilen: Sequence[Sequence[float]], faktor: float) -> str
 - [[opencivil.core.sprache]]
 - [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.stabwerk.art]]
+- [[opencivil.stabwerk.felder]]
 - [[opencivil.stabwerk.matrix]]
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.raum]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stab]]
 - [[opencivil.stabwerk.system]]
-- [[opencivil.stabwerk.verlauf]]
 
 ## Gebraucht von
 

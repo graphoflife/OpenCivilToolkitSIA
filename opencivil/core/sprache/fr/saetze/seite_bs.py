@@ -175,20 +175,6 @@ SAETZE: Dict[str, str] = {
             "du côté de z : en bas pour [Stab:un] horizontale – « Inverser » échange début et fin "
             "et tourne β de sorte que [Querschnitt:le] reste telle quelle"),
     (
-        "das verschobene System, überhöht – je Stab die grösste Durchbiegung gegen die Sehne, "
-        "kurzzeitig und ungerissen; die Norm misst gegenüber den Auflagern (SIA 262:2025, "
-        "4.4.3.1.1)"):
-        (
-            "le système déplacé, amplifié – par [Stab:sg], [Durchbiegung:le] la plus grande "
-            "mesurée depuis la corde, à court terme et non fissuré ; [Norm:le] la mesure depuis "
-            "[Auflager:les] (SIA 262:2025, 4.4.3.1.1)"),
-    (
-        "das verschobene System, überhöht – je Stab die grössten Durchbiegungen f_y und f_z gegen "
-        "die Sehne, kurzzeitig und ungerissen"):
-        (
-            "le système déplacé, amplifié – par [Stab:sg], [Durchbiegung:les] les plus grandes f_y"
-            " et f_z mesurées depuis la corde, à court terme et non fissuré"),
-    (
         "der Schubmodul für die Torsion: G_cm = E_cm / (2 · (1 + ν_c)) des Betons, G_a des "
         "Baustahls (SIA 263:2013, 3.2.2.1)"):
         (
@@ -340,12 +326,10 @@ SAETZE: Dict[str, str] = {
             " × x ; pour [Stab:un] verticale, y est [Achse:le] −y du système. [Verdrehung:Le] β "
             "tourne y et z selon la règle de la main droite autour de x"),
     "{art} in {einheit}": "{art} en {einheit}",
-    "{durchbiegung} gegen die Sehne": "{durchbiegung} mesurée depuis la corde",
     "{fall} (Kombination)": "{fall} (combinaison)",
     "{gelenk} am Anfang": "{gelenk} au début",
     "{gelenk} am Ende": "{gelenk} à la fin",
     "{groessen} in {einheit}": "{groessen} en {einheit}",
-    "{groessen} in {einheit} gegen die Sehne": "{groessen} en {einheit}, mesurés depuis la corde",
     "{n} Knoten": "{n} [Knoten:pl]",
     "{n} Lasten": "{n} [Last:pl]",
     "{stab} bei x = {x} m": "{stab} à x = {x} m",
@@ -451,4 +435,23 @@ SAETZE: Dict[str, str] = {
     "x nach rechts, z nach oben, in Vielfachen von L":
         "x vers la droite, z vers le haut, en multiples de L",
     "{art} als Vielfaches von {zeichen}": "{art} en multiple de {zeichen}",
+    (
+        "das verschobene System, überhöht – je Stab die grösste Durchbiegung gegenüber den "
+        "Auflagern (SIA 262:2025, 4.4.3.1.1), kurzzeitig und ungerissen"):
+        (
+            "le système déplacé, amplifié – par [Stab:sg], [Durchbiegung:le] la plus grande "
+            "mesurée depuis [Auflager:les] (SIA 262:2025, 4.4.3.1.1), à court terme et non fissuré"),
+    (
+        "das verschobene System, überhöht – je Stab die grössten Durchbiegungen f_y und f_z "
+        "gegenüber den Auflagern, kurzzeitig und ungerissen"):
+        (
+            "le système déplacé, amplifié – par [Stab:sg], [Durchbiegung:les] les plus grandes f_y"
+            " et f_z mesurées depuis [Auflager:les], à court terme et non fissuré"),
+    "kurzzeitig und ungerissen, mit dem eingesetzten E; beim Kragarm ist L die doppelte Länge":
+        (
+            "à court terme et non fissuré, avec le E introduit ; pour [Kragarm:un], L est le "
+            "double de la longueur"),
+    "{durchbiegung} gegenüber den Auflagern": "{durchbiegung} depuis [Auflager:les]",
+    "{groessen} in {einheit} gegenüber den Auflagern":
+        "{groessen} en {einheit}, mesurés depuis [Auflager:les]",
 }

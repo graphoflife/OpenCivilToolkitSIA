@@ -166,20 +166,6 @@ SAETZE: Dict[str, str] = {
             "on the z side: at the bottom of a horizontal [Stab:sg] – “Reverse” swaps start and "
             "end and turns β so that the [Querschnitt:sg] stays as it is"),
     (
-        "das verschobene System, überhöht – je Stab die grösste Durchbiegung gegen die Sehne, "
-        "kurzzeitig und ungerissen; die Norm misst gegenüber den Auflagern (SIA 262:2025, "
-        "4.4.3.1.1)"):
-        (
-            "the displaced system, exaggerated – per [Stab:sg] the largest [Durchbiegung:sg] "
-            "relative to the chord, short-term and uncracked; the [Norm:sg] measures relative to "
-            "the [Auflager:pl] (SIA 262:2025, 4.4.3.1.1)"),
-    (
-        "das verschobene System, überhöht – je Stab die grössten Durchbiegungen f_y und f_z gegen "
-        "die Sehne, kurzzeitig und ungerissen"):
-        (
-            "the displaced system, exaggerated – per [Stab:sg] the largest [Durchbiegung:pl] f_y "
-            "and f_z relative to the chord, short-term and uncracked"),
-    (
         "der Schubmodul für die Torsion: G_cm = E_cm / (2 · (1 + ν_c)) des Betons, G_a des "
         "Baustahls (SIA 263:2013, 3.2.2.1)"):
         (
@@ -330,12 +316,10 @@ SAETZE: Dict[str, str] = {
             " x; on a vertical [Stab:sg], y is the [Achse:sg] −y of the system. The "
             "[Verdrehung:sg] β turns y and z right-handed about x"),
     "{art} in {einheit}": "{art} in {einheit}",
-    "{durchbiegung} gegen die Sehne": "{durchbiegung} relative to the chord",
     "{fall} (Kombination)": "{fall} (combination)",
     "{gelenk} am Anfang": "{gelenk} at the start",
     "{gelenk} am Ende": "{gelenk} at the end",
     "{groessen} in {einheit}": "{groessen} in {einheit}",
-    "{groessen} in {einheit} gegen die Sehne": "{groessen} in {einheit} relative to the chord",
     "{n} Knoten": "{n} [Knoten:pl]",
     "{n} Lasten": "{n} [Last:pl]",
     "{stab} bei x = {x} m": "{stab} at x = {x} m",
@@ -430,4 +414,21 @@ SAETZE: Dict[str, str] = {
     "x nach rechts, z nach oben, in Vielfachen von L":
         "x to the right, z upwards, in multiples of L",
     "{art} als Vielfaches von {zeichen}": "{art} as a multiple of {zeichen}",
+    (
+        "das verschobene System, überhöht – je Stab die grösste Durchbiegung gegenüber den "
+        "Auflagern (SIA 262:2025, 4.4.3.1.1), kurzzeitig und ungerissen"):
+        (
+            "the displaced system, exaggerated – per [Stab:sg] the largest [Durchbiegung:sg] from "
+            "the [Auflager:pl] (SIA 262:2025, 4.4.3.1.1), short-term and uncracked"),
+    (
+        "das verschobene System, überhöht – je Stab die grössten Durchbiegungen f_y und f_z "
+        "gegenüber den Auflagern, kurzzeitig und ungerissen"):
+        (
+            "the displaced system, exaggerated – per [Stab:sg] the largest [Durchbiegung:pl] f_y "
+            "and f_z from the [Auflager:pl], short-term and uncracked"),
+    "kurzzeitig und ungerissen, mit dem eingesetzten E; beim Kragarm ist L die doppelte Länge":
+        "short-term and uncracked, with the E entered; for [Kragarm:a], L is twice the length",
+    "{durchbiegung} gegenüber den Auflagern": "{durchbiegung} from the [Auflager:pl]",
+    "{groessen} in {einheit} gegenüber den Auflagern":
+        "{groessen} in {einheit} from the [Auflager:pl]",
 }

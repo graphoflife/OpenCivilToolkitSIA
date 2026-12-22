@@ -80,7 +80,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, List, Mapping, Sequence, Tuple, TypeVar
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, TypeVar
 
 from opencivil.stabwerk import stab as st
 from opencivil.stabwerk import raumstab as st3
@@ -91,6 +91,10 @@ SCHNITTGROESSEN = ("N", "V_y", "V_z", "T", "M_y", "M_z")
 
 #: Was ein Intervall als Polynom traegt, ausser den Lasten.
 POLYNOME = SCHNITTGROESSEN + ("u", "v", "w", "theta_x", "theta_y", "theta_z")
+
+
+#: Je Durchbiegung die Verschiebung quer, aus der sie folgt.
+QUER = {"f_y": "v", "f_z": "w"}
 
 
 class Polynom:
@@ -212,6 +216,15 @@ class EbenesIntervall:
     """Die Querlast samt Bettung -- fuer das, was ins Linienlager geht."""
 
 
+@dataclass(frozen=True)
+class Bezug:
+    """Wogegen eine Durchbiegung zaehlt: die Gerade, in x des Stabs, und ihr Feld."""
+
+    gerade: Polynom
+    feld: Any
+    """Von wo bis wo (:class:`~opencivil.stabwerk.felder.Feld`)."""
+
+
 @dataclass
 class Intervall:
     """Ein Stueck eines Stabs ohne Laststelle -- alles darauf Polynome in x ab dem Stabanfang."""
@@ -233,6 +246,13 @@ class Intervall:
     p_y: Polynom = field(default_factory=lambda: NULL)
     p_z: Polynom = field(default_factory=lambda: NULL)
     """Die Querlast samt Bettung in y und z des Stabs."""
+
+    bezug: Dict[str, Bezug] = field(default_factory=dict)
+    """
+    Je Verschiebung quer, ``v`` und ``w``, wogegen ihre Durchbiegung zaehlt
+    (:func:`~opencivil.stabwerk.felder.felder_messen`) -- leer: gegen die
+    Gerade zwischen den Stabenden.
+    """
 
 
 #: Wo ein Wert liegt: ``x`` laengs eines Stabs, ein Stab ueber alle, ``s``
@@ -367,11 +387,17 @@ class Stabverlauf:
                              self.L, getattr(letztes, groesse)(self.L))
 
     def _polynom(self, teil: Intervall, groesse: str) -> Polynom:
-        if groesse == "f_y":
-            return teil.v - self.sehne("v")
-        if groesse == "f_z":
-            return teil.w - self.sehne("w")
-        return getattr(teil, groesse)
+        quer = QUER.get(groesse)
+        if quer is None:
+            return getattr(teil, groesse)
+        bezug = teil.bezug.get(quer)
+        return getattr(teil, quer) - (bezug.gerade if bezug else self.sehne(quer))
+
+    def feld(self, durchbiegung: str, x: float) -> Any:
+        """Das Feld, in dem ``f_y`` oder ``f_z`` an der Stelle ``x`` zaehlt -- ``None``, wo keines gesetzt ist."""
+        teil = next((i for i in self.intervalle if i.x0 <= x <= i.x1), self.intervalle[-1])
+        bezug = teil.bezug.get(QUER[durchbiegung])
+        return bezug.feld if bezug else None
 
     def _werte(self, teil: Intervall, x: float) -> Dict[str, float]:
         werte = {"x": x}
@@ -401,13 +427,13 @@ class Stabverlauf:
         return [x for teil in self.intervalle for groesse in SCHNITTGROESSEN
                 for x in getattr(teil, groesse).ableitung().nullstellen(teil.x0, teil.x1)]
 
-    def extrem(self, groesse: str) -> Extrem:
+    def extrem(self, groesse: str, teile: Optional[Sequence[Intervall]] = None) -> Extrem:
         """
         Kleinster und groesster Wert einer Groesse mit Stelle: einer
         Schnittgroesse, einer Verschiebung oder Verdrehung oder von ``f_y``
-        und ``f_z``, der Durchbiegung gegen die Sehne.
+        und ``f_z``, den Durchbiegungen. Mit ``teile`` nur auf diesen Stuecken.
         """
-        return extremwerte(self.intervalle, lambda teil: self._polynom(teil, groesse))
+        return extremwerte(self.intervalle if teile is None else teile, lambda teil: self._polynom(teil, groesse))
 
     def groesste_verschiebung(self) -> Tuple[float, float]:
         """

@@ -22475,7 +22475,7 @@ $$
 
 > **Annahme:** Steifigkeit: E\_cm des Betons, E\_a des Baustahls oder das E eines eigenen Materials; bei einem Querschnitt aus Platte oder Querschnittsanalyse wahlweise sein E\_eq bei N und M, eine Sekantensteifigkeit (SIA 262:2025, 4.1.4.1.2). Gerechnet am ungerissenen Querschnitt, wie die Norm es für die Analyse in der Regel vorsieht (4.1.4.1.3), aber ohne die Bewehrung und ohne Schubverformung. Gleichgewicht am unverformten System (Theorie 1. Ordnung): das gilt, solange die Wirkungen 2. Ordnung klein bleiben (4.1.3.2.2). Schlanke Druckglieder sind nach 4.3.7 nachzuweisen; eine Schiefstellung nach 4.1.3.2.3, (17) lässt sich als waagrechte Last ansetzen.
 
-> **Annahme:** Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. Die Norm misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht – ein Knoten im Feld oder ein Kragarm geben hier weniger. Und w gilt kurzzeitig am ungerissenen Querschnitt, die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen.
+> **Annahme:** Die Durchbiegung w zählt gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2). Knoten im Feld unterbrechen sie nicht. Hängt an einem Knoten noch ein anderer Stab, gilt das strengere: das Feld bis zu ihm oder das über ihn hinweg (nach Vorgabe, nicht nachgeschlagen). w gilt kurzzeitig, mit dem eingesetzten E und dem ungerissenen Querschnitt, beim Beton die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen.
 
 **Stäbe**
 
@@ -22627,13 +22627,22 @@ Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
 | L8 | $N$ | $-18.4\ \mathrm{kN}$ | $0.00$ | $-16.5\ \mathrm{kN}$ | $2.00$ |
 | L8 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
 | L8 | $M$ | $-16.5\ \mathrm{kNm}$ | $0.00$ | $-16.5\ \mathrm{kNm}$ | $0.00$ |
-| L8 | $w$ | $-0.27\ \mathrm{mm}$ | $1.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L8 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $1.07\ \mathrm{mm}$ | $2.00$ |
 | L9 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
 | L9 | $V$ | $0.0\ \mathrm{kN}$ | $2.00$ | $16.5\ \mathrm{kN}$ | $0.00$ |
 | L9 | $M$ | $-16.5\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $2.00$ |
-| L9 | $w$ | $-0.04\ \mathrm{mm}$ | $0.74$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L9 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $2.37\ \mathrm{mm}$ | $2.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L1, w = -0.59 mm bei x = 4.97 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L9 (Kragarm) | $4.00$ | L9 | $2.00$ | $2.37$ | $1687$ |
+| L8 (Kragarm) | $4.00$ | L8 | $2.00$ | $1.07$ | $3734$ |
+| L2 | $3.00$ | L2 | $1.50$ | $0.34$ | $8751$ |
+| L1 | $8.00$ | L1 | $4.97$ | $-0.59$ | $13485$ |
+| L3 | $4.47$ | L3 | $2.19$ | $0.22$ | $20492$ |
+| L5 | $3.00$ | L5 | $1.26$ | $0.01$ | $308811$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -22721,7 +22730,14 @@ Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
 | L9 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L9 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L1, w = -0.36 mm bei x = 5.53 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $3.00$ | L2 | $2.00$ | $0.19$ | $15575$ |
+| L1 | $8.00$ | L1 | $5.53$ | $-0.36$ | $22010$ |
+| L3 | $4.47$ | L3 | $2.00$ | $0.13$ | $34592$ |
+| L5 | $3.00$ | L5 | $1.00$ | $0.01$ | $317087$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -22816,7 +22832,14 @@ Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
 | L9 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L9 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L1, w = -4.05 mm bei x = 3.20 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $8.00$ | L1 | $3.20$ | $-4.05$ | $1975$ |
+| L5 | $3.00$ | L5 | $1.73$ | $-0.96$ | $3118$ |
+| L2 | $3.00$ | L2 | $1.50$ | $-0.27$ | $11051$ |
+| L3 | $4.47$ | L3 | $1.89$ | $-0.04$ | $110357$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -22901,13 +22924,22 @@ Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
 | L8 | $N$ | $-24.8\ \mathrm{kN}$ | $0.00$ | $-22.3\ \mathrm{kN}$ | $2.00$ |
 | L8 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
 | L8 | $M$ | $-22.3\ \mathrm{kNm}$ | $0.00$ | $-22.3\ \mathrm{kNm}$ | $0.00$ |
-| L8 | $w$ | $-0.36\ \mathrm{mm}$ | $1.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L8 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $1.45\ \mathrm{mm}$ | $2.00$ |
 | L9 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
 | L9 | $V$ | $0.0\ \mathrm{kN}$ | $2.00$ | $22.3\ \mathrm{kN}$ | $0.00$ |
 | L9 | $M$ | $-22.3\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $2.00$ |
-| L9 | $w$ | $-0.05\ \mathrm{mm}$ | $0.74$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L9 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $3.20\ \mathrm{mm}$ | $2.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L1, w = -1.34 mm bei x = 5.17 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L9 (Kragarm) | $4.00$ | L9 | $2.00$ | $3.20$ | $1250$ |
+| L8 (Kragarm) | $4.00$ | L8 | $2.00$ | $1.45$ | $2766$ |
+| L2 | $3.00$ | L2 | $1.75$ | $0.73$ | $4136$ |
+| L1 | $8.00$ | L1 | $5.17$ | $-1.34$ | $5990$ |
+| L3 | $4.47$ | L3 | $2.12$ | $0.49$ | $9173$ |
+| L5 | $3.00$ | L5 | $1.08$ | $0.03$ | $111747$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -22945,7 +22977,7 @@ $$
 
 > **Annahme:** Steifigkeit: E\_cm des Betons, E\_a des Baustahls oder das E eines eigenen Materials; bei einem Querschnitt aus Platte oder Querschnittsanalyse wahlweise sein E\_eq bei N und M, eine Sekantensteifigkeit (SIA 262:2025, 4.1.4.1.2). Gerechnet am ungerissenen Querschnitt, wie die Norm es für die Analyse in der Regel vorsieht (4.1.4.1.3), aber ohne die Bewehrung und ohne Schubverformung. Gleichgewicht am unverformten System (Theorie 1. Ordnung): das gilt, solange die Wirkungen 2. Ordnung klein bleiben (4.1.3.2.2). Schlanke Druckglieder sind nach 4.3.7 nachzuweisen; eine Schiefstellung nach 4.1.3.2.3, (17) lässt sich als waagrechte Last ansetzen.
 
-> **Annahme:** Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. Die Norm misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht – ein Knoten im Feld oder ein Kragarm geben hier weniger. Und w gilt kurzzeitig am ungerissenen Querschnitt, die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen.
+> **Annahme:** Die Durchbiegung w zählt gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2). Knoten im Feld unterbrechen sie nicht. Hängt an einem Knoten noch ein anderer Stab, gilt das strengere: das Feld bis zu ihm oder das über ihn hinweg (nach Vorgabe, nicht nachgeschlagen). w gilt kurzzeitig, mit dem eingesetzten E und dem ungerissenen Querschnitt, beim Beton die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen.
 
 **Stäbe**
 
@@ -23464,7 +23496,7 @@ $$
 
 > **Annahme:** Steifigkeit: E\_cm und G\_cm des Betons, E\_a und G\_a des Baustahls oder E und G eines eigenen Materials, am ungerissenen Querschnitt ohne Bewehrung und ohne Schubverformung. Bei einem Querschnitt aus einer Platte oder Querschnittsanalyse wahlweise sein E\_eq bei N und M, eine Sekantensteifigkeit (SIA 262:2025, 4.1.4.1.2): es gilt für EA, EI\_y und EI\_z, die Torsion behält G\_cm. y und z gelten als Hauptachsen des Querschnitts; das Deviationsmoment einer Querschnittsanalyse bleibt aussen vor, ab 5 % von min(I\_y; I\_z) mit einem Hinweis (beides nach Vorgabe, nicht nachgeschlagen). Die Torsion nach St. Venant, ohne Wölbkrafttorsion und ohne den Abstand von Schubmittelpunkt und Schwerpunkt (nach Vorgabe, nicht nachgeschlagen). Beim Beton ungerissen auch die Torsion: Abminderungen für Risse und Kriechen lässt die Norm zu, sie können aber günstig oder ungünstig wirken (SIA 262:2025, 4.1.4.1.3). Gleichgewicht am unverformten System (Theorie 1. Ordnung): das gilt, solange die Wirkungen 2. Ordnung klein bleiben (4.1.3.2.2); Kippen und Knicken sind nachzuweisen.
 
-> **Annahme:** Die Durchbiegungen f\_y und f\_z misst jeder Stab gegen die Gerade zwischen seinen Enden, in y und z seiner Achsen. Die Norm misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht. Und sie gelten kurzzeitig am ungerissenen Querschnitt; Risse und Kriechen fehlen.
+> **Annahme:** Die Durchbiegungen f\_y und f\_z zählen gegenüber den Auflagern, in y und z des Stabs (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2). Knoten im Feld unterbrechen sie nicht. Hängt an einem Knoten noch ein anderer Stab, gilt das strengere: das Feld bis zu ihm oder das über ihn hinweg (nach Vorgabe, nicht nachgeschlagen). Sie gelten kurzzeitig, mit dem eingesetzten E und dem ungerissenen Querschnitt; Risse und Kriechen fehlen.
 
 **Stäbe**
 
@@ -23643,8 +23675,8 @@ Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
 | L6 | $T$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L6 | $M_y$ | $-2.6\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $2.24$ |
 | L6 | $M_z$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
-| L6 | $f_y$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
-| L6 | $f_z$ | $-0.01\ \mathrm{mm}$ | $0.83$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L6 | $f_y$ | $-0.33\ \mathrm{mm}$ | $2.24$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L6 | $f_z$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.80\ \mathrm{mm}$ | $2.24$ |
 | L7 | $N$ | $0.2\ \mathrm{kN}$ | $0.00$ | $0.2\ \mathrm{kN}$ | $0.00$ |
 | L7 | $V_y$ | $0.2\ \mathrm{kN}$ | $0.00$ | $0.2\ \mathrm{kN}$ | $0.00$ |
 | L7 | $V_z$ | $-29.2\ \mathrm{kN}$ | $7.21$ | $30.2\ \mathrm{kN}$ | $0.00$ |
@@ -23659,8 +23691,8 @@ Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
 | L8 | $T$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L8 | $M_y$ | $-15.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $2.00$ |
 | L8 | $M_z$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
-| L8 | $f_y$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
-| L8 | $f_z$ | $-0.03\ \mathrm{mm}$ | $0.74$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L8 | $f_y$ | $-0.24\ \mathrm{mm}$ | $2.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L8 | $f_z$ | $-0.21\ \mathrm{mm}$ | $2.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 | L9 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
 | L9 | $V_y$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
 | L9 | $V_z$ | $-8.8\ \mathrm{kN}$ | $6.00$ | $8.6\ \mathrm{kN}$ | $0.00$ |
@@ -23670,7 +23702,26 @@ Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
 | L9 | $f_y$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $4.00$ |
 | L9 | $f_z$ | $0.00\ \mathrm{mm}$ | $5.96$ | $0.08\ \mathrm{mm}$ | $2.98$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L4, f\_z = 1.73 mm bei x = 3.26 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | Grösse | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $f\ [\mathrm{mm}]$ | $L/\vert f\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L4 | $f_z$ | $6.00$ | L4 | $3.26$ | $1.73$ | $3467$ |
+| L6 (Kragarm) | $f_z$ | $4.47$ | L6 | $2.24$ | $0.80$ | $5582$ |
+| L7 | $f_z$ | $7.21$ | L7 | $3.63$ | $0.53$ | $13724$ |
+| L6 (Kragarm) | $f_y$ | $4.47$ | L6 | $2.24$ | $-0.33$ | $13747$ |
+| L1 | $f_z$ | $3.00$ | L1 | $1.62$ | $-0.18$ | $16348$ |
+| L8 (Kragarm) | $f_y$ | $4.00$ | L8 | $2.00$ | $-0.24$ | $16724$ |
+| L8 (Kragarm) | $f_z$ | $4.00$ | L8 | $2.00$ | $-0.21$ | $19121$ |
+| L2 | $f_y$ | $3.00$ | L2 | $2.27$ | $0.10$ | $30942$ |
+| L3 | $f_z$ | $3.00$ | L3 | $1.73$ | $-0.09$ | $34098$ |
+| L5 | $f_z$ | $4.00$ | L5 | $2.05$ | $0.10$ | $40759$ |
+| L1 | $f_y$ | $3.00$ | L1 | $1.57$ | $0.06$ | $53722$ |
+| L5 | $f_y$ | $4.00$ | L5 | $2.17$ | $0.07$ | $60897$ |
+| L3 | $f_y$ | $3.00$ | L3 | $1.73$ | $-0.05$ | $61232$ |
+| L9 | $f_z$ | $6.00$ | L9 | $2.98$ | $0.08$ | $76038$ |
+| L2 | $f_z$ | $3.00$ | L2 | $1.41$ | $-0.03$ | $112113$ |
+| L4 | $f_y$ | $6.00$ | L4 | $2.54$ | $-0.03$ | $201476$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -23782,8 +23833,8 @@ Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
 | L6 | $T$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L6 | $M_y$ | $-21.4\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $2.24$ |
 | L6 | $M_z$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
-| L6 | $f_y$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
-| L6 | $f_z$ | $-0.11\ \mathrm{mm}$ | $0.91$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L6 | $f_y$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.06\ \mathrm{mm}$ | $2.24$ |
+| L6 | $f_z$ | $0.00\ \mathrm{mm}$ | $0.00$ | $1.51\ \mathrm{mm}$ | $2.24$ |
 | L7 | $N$ | $-12.1\ \mathrm{kN}$ | $0.00$ | $-12.1\ \mathrm{kN}$ | $0.00$ |
 | L7 | $V_y$ | $0.2\ \mathrm{kN}$ | $0.00$ | $0.2\ \mathrm{kN}$ | $0.00$ |
 | L7 | $V_z$ | $0.7\ \mathrm{kN}$ | $0.00$ | $0.7\ \mathrm{kN}$ | $0.00$ |
@@ -23798,8 +23849,8 @@ Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
 | L8 | $T$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L8 | $M_y$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L8 | $M_z$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
-| L8 | $f_y$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
-| L8 | $f_z$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L8 | $f_y$ | $-0.13\ \mathrm{mm}$ | $2.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L8 | $f_z$ | $-0.29\ \mathrm{mm}$ | $2.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 | L9 | $N$ | $-6.0\ \mathrm{kN}$ | $3.00$ | $6.0\ \mathrm{kN}$ | $3.00$ |
 | L9 | $V_y$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
 | L9 | $V_z$ | $-0.1\ \mathrm{kN}$ | $6.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
@@ -23809,7 +23860,26 @@ Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
 | L9 | $f_y$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $4.00$ |
 | L9 | $f_z$ | $0.00\ \mathrm{mm}$ | $4.38$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L4, f\_z = -1.15 mm bei x = 3.45 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | Grösse | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $f\ [\mathrm{mm}]$ | $L/\vert f\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L6 (Kragarm) | $f_z$ | $4.47$ | L6 | $2.24$ | $1.51$ | $2960$ |
+| L4 | $f_z$ | $6.00$ | L4 | $3.45$ | $-1.15$ | $5219$ |
+| L8 (Kragarm) | $f_z$ | $4.00$ | L8 | $2.00$ | $-0.29$ | $13851$ |
+| L8 (Kragarm) | $f_y$ | $4.00$ | L8 | $2.00$ | $-0.13$ | $31891$ |
+| L3 | $f_z$ | $3.00$ | L3 | $1.73$ | $-0.09$ | $34651$ |
+| L5 | $f_y$ | $4.00$ | L5 | $1.50$ | $0.11$ | $36881$ |
+| L4 | $f_y$ | $6.00$ | L4 | $2.54$ | $0.13$ | $44772$ |
+| L2 | $f_z$ | $3.00$ | L2 | $1.62$ | $-0.07$ | $45688$ |
+| L1 | $f_y$ | $3.00$ | L1 | $0.80$ | $0.06$ | $46540$ |
+| L2 | $f_y$ | $3.00$ | L2 | $1.67$ | $-0.06$ | $46975$ |
+| L1 | $f_z$ | $3.00$ | L1 | $2.16$ | $0.06$ | $47915$ |
+| L7 | $f_z$ | $7.21$ | L7 | $3.80$ | $0.12$ | $61072$ |
+| L5 | $f_z$ | $4.00$ | L5 | $2.76$ | $-0.06$ | $72003$ |
+| L6 (Kragarm) | $f_y$ | $4.47$ | L6 | $2.24$ | $0.06$ | $75309$ |
+| L3 | $f_y$ | $3.00$ | L3 | $1.73$ | $-0.03$ | $92873$ |
+| L7 | $f_y$ | $7.21$ | L7 | $3.05$ | $-0.01$ | $1128826$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -23923,8 +23993,8 @@ Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
 | L6 | $T$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L6 | $M_y$ | $-35.7\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $2.24$ |
 | L6 | $M_z$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
-| L6 | $f_y$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
-| L6 | $f_z$ | $-0.18\ \mathrm{mm}$ | $0.91$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L6 | $f_y$ | $-0.35\ \mathrm{mm}$ | $2.24$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L6 | $f_z$ | $0.00\ \mathrm{mm}$ | $0.00$ | $3.35\ \mathrm{mm}$ | $2.24$ |
 | L7 | $N$ | $-17.8\ \mathrm{kN}$ | $0.00$ | $-17.8\ \mathrm{kN}$ | $0.00$ |
 | L7 | $V_y$ | $0.5\ \mathrm{kN}$ | $0.00$ | $0.5\ \mathrm{kN}$ | $0.00$ |
 | L7 | $V_z$ | $-38.4\ \mathrm{kN}$ | $7.21$ | $41.9\ \mathrm{kN}$ | $0.00$ |
@@ -23939,8 +24009,8 @@ Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
 | L8 | $T$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L8 | $M_y$ | $-20.2\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $2.00$ |
 | L8 | $M_z$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
-| L8 | $f_y$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
-| L8 | $f_z$ | $-0.04\ \mathrm{mm}$ | $0.74$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L8 | $f_y$ | $-0.51\ \mathrm{mm}$ | $2.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L8 | $f_z$ | $-0.72\ \mathrm{mm}$ | $2.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 | L9 | $N$ | $-9.0\ \mathrm{kN}$ | $3.00$ | $9.0\ \mathrm{kN}$ | $3.00$ |
 | L9 | $V_y$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
 | L9 | $V_z$ | $-12.1\ \mathrm{kN}$ | $6.00$ | $11.7\ \mathrm{kN}$ | $0.00$ |
@@ -23950,7 +24020,27 @@ Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.
 | L9 | $f_y$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $4.00$ |
 | L9 | $f_z$ | $0.00\ \mathrm{mm}$ | $5.92$ | $0.10\ \mathrm{mm}$ | $2.96$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L7, f\_z = 0.89 mm bei x = 3.66 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | Grösse | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $f\ [\mathrm{mm}]$ | $L/\vert f\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L6 (Kragarm) | $f_z$ | $4.47$ | L6 | $2.24$ | $3.35$ | $1336$ |
+| L8 (Kragarm) | $f_z$ | $4.00$ | L8 | $2.00$ | $-0.72$ | $5590$ |
+| L8 (Kragarm) | $f_y$ | $4.00$ | L8 | $2.00$ | $-0.51$ | $7827$ |
+| L7 | $f_z$ | $7.21$ | L7 | $3.66$ | $0.89$ | $8138$ |
+| L4 | $f_z$ | $6.00$ | L4 | $2.60$ | $0.66$ | $9104$ |
+| L3 | $f_z$ | $3.00$ | L3 | $1.73$ | $-0.25$ | $12066$ |
+| L6 (Kragarm) | $f_y$ | $4.47$ | L6 | $2.24$ | $-0.35$ | $12773$ |
+| L1 | $f_z$ | $3.00$ | L1 | $1.20$ | $-0.19$ | $15386$ |
+| L5 | $f_y$ | $4.00$ | L5 | $1.71$ | $0.24$ | $16587$ |
+| L1 | $f_y$ | $3.00$ | L1 | $0.98$ | $0.16$ | $19102$ |
+| L2 | $f_z$ | $3.00$ | L2 | $1.57$ | $-0.13$ | $22376$ |
+| L2 | $f_y$ | $3.00$ | L2 | $0.73$ | $-0.12$ | $25483$ |
+| L3 | $f_y$ | $3.00$ | L3 | $1.73$ | $-0.11$ | $26179$ |
+| L4 | $f_y$ | $6.00$ | L4 | $2.54$ | $0.16$ | $37310$ |
+| L5 | $f_z$ | $4.00$ | L5 | $1.38$ | $0.08$ | $49361$ |
+| L9 | $f_z$ | $6.00$ | L9 | $2.96$ | $0.10$ | $57438$ |
+| L7 | $f_y$ | $7.21$ | L7 | $3.05$ | $-0.02$ | $442685$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 

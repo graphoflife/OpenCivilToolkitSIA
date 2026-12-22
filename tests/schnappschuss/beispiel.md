@@ -2075,7 +2075,7 @@ $$
 
 > **Annahme:** Steifigkeit: E\_cm des Betons, E\_a des Baustahls oder das E eines eigenen Materials; bei einem Querschnitt aus Platte oder Querschnittsanalyse wahlweise sein E\_eq bei N und M, eine Sekantensteifigkeit (SIA 262:2025, 4.1.4.1.2). Gerechnet am ungerissenen Querschnitt, wie die Norm es für die Analyse in der Regel vorsieht (4.1.4.1.3), aber ohne die Bewehrung und ohne Schubverformung. Gleichgewicht am unverformten System (Theorie 1. Ordnung): das gilt, solange die Wirkungen 2. Ordnung klein bleiben (4.1.3.2.2). Schlanke Druckglieder sind nach 4.3.7 nachzuweisen; eine Schiefstellung nach 4.1.3.2.3, (17) lässt sich als waagrechte Last ansetzen.
 
-> **Annahme:** Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. Die Norm misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht – ein Knoten im Feld oder ein Kragarm geben hier weniger. Und w gilt kurzzeitig am ungerissenen Querschnitt, die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen.
+> **Annahme:** Die Durchbiegung w zählt gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2). Knoten im Feld unterbrechen sie nicht. Hängt an einem Knoten noch ein anderer Stab, gilt das strengere: das Feld bis zu ihm oder das über ihn hinweg (nach Vorgabe, nicht nachgeschlagen). w gilt kurzzeitig, mit dem eingesetzten E und dem ungerissenen Querschnitt, beim Beton die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen.
 
 **Stäbe**
 
@@ -2205,7 +2205,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 0.40 mm bei x = 3.02 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.02$ | $0.40$ | $14869$ |
+| L1 | $4.00$ | L1 | $2.00$ | $-0.10$ | $38117$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -2264,7 +2269,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 1.79 mm bei x = 3.02 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.02$ | $1.79$ | $3345$ |
+| L1 | $4.00$ | L1 | $2.00$ | $-0.47$ | $8576$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -2323,7 +2333,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L1, w = 0.15 mm bei x = 3.00 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $4.00$ | L1 | $3.00$ | $0.15$ | $26583$ |
+| L2 | $6.00$ | L2 | $2.54$ | $0.10$ | $62669$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -2384,7 +2399,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 3.11 mm bei x = 3.00 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $3.11$ | $1932$ |
+| L1 | $4.00$ | L1 | $1.37$ | $-0.79$ | $5038$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -2445,7 +2465,12 @@ $$
 | L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
 | L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 2.29 mm bei x = 3.00 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $2.29$ | $2620$ |
+| L1 | $4.00$ | L1 | $1.42$ | $-0.58$ | $6882$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -2503,7 +2528,7 @@ $$
 
 > **Annahme:** Steifigkeit: E\_cm des Betons, E\_a des Baustahls oder das E eines eigenen Materials; bei einem Querschnitt aus Platte oder Querschnittsanalyse wahlweise sein E\_eq bei N und M, eine Sekantensteifigkeit (SIA 262:2025, 4.1.4.1.2). Gerechnet am ungerissenen Querschnitt, wie die Norm es für die Analyse in der Regel vorsieht (4.1.4.1.3), aber ohne die Bewehrung und ohne Schubverformung. Gleichgewicht am unverformten System (Theorie 1. Ordnung): das gilt, solange die Wirkungen 2. Ordnung klein bleiben (4.1.3.2.2). Schlanke Druckglieder sind nach 4.3.7 nachzuweisen; eine Schiefstellung nach 4.1.3.2.3, (17) lässt sich als waagrechte Last ansetzen.
 
-> **Annahme:** Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. Die Norm misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht – ein Knoten im Feld oder ein Kragarm geben hier weniger. Und w gilt kurzzeitig am ungerissenen Querschnitt, die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen.
+> **Annahme:** Die Durchbiegung w zählt gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2). Knoten im Feld unterbrechen sie nicht. Hängt an einem Knoten noch ein anderer Stab, gilt das strengere: das Feld bis zu ihm oder das über ihn hinweg (nach Vorgabe, nicht nachgeschlagen). w gilt kurzzeitig, mit dem eingesetzten E und dem ungerissenen Querschnitt, beim Beton die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen.
 
 **Stäbe**
 
@@ -2657,7 +2682,14 @@ $$
 | L4 | $M$ | $-9.9\ \mathrm{kNm}$ | $0.00$ | $9.9\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $-0.15\ \mathrm{mm}$ | $1.27$ | $0.15\ \mathrm{mm}$ | $4.74$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 2.41 mm bei x = 6.52 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $6.52$ | $2.41$ | $4857$ |
+| L3 | $5.66$ | L3 | $3.41$ | $-0.38$ | $14974$ |
+| L1 | $6.00$ | L1 | $4.22$ | $-0.33$ | $18171$ |
+| L4 | $6.00$ | L4 | $1.27$ | $-0.15$ | $39853$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -2722,7 +2754,14 @@ $$
 | L4 | $M$ | $-53.5\ \mathrm{kNm}$ | $0.00$ | $59.5\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $-0.63\ \mathrm{mm}$ | $1.10$ | $1.10\ \mathrm{mm}$ | $4.58$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 16.52 mm bei x = 6.39 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $6.39$ | $16.52$ | $708$ |
+| L3 | $5.66$ | L3 | $3.16$ | $-2.99$ | $1892$ |
+| L1 | $6.00$ | L1 | $4.09$ | $-2.29$ | $2615$ |
+| L4 | $6.00$ | L4 | $4.58$ | $1.10$ | $5469$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -2787,7 +2826,14 @@ $$
 | L4 | $M$ | $-25.6\ \mathrm{kNm}$ | $0.00$ | $63.3\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $2.05\ \mathrm{mm}$ | $4.03$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 9.54 mm bei x = 5.30 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $5.30$ | $9.54$ | $1227$ |
+| L3 | $5.66$ | L3 | $2.87$ | $-3.09$ | $1833$ |
+| L1 | $6.00$ | L1 | $2.08$ | $-2.33$ | $2575$ |
+| L4 | $6.00$ | L4 | $4.03$ | $2.05$ | $2931$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 
@@ -2854,7 +2900,14 @@ $$
 | L4 | $M$ | $-116.6\ \mathrm{kNm}$ | $0.00$ | $159.5\ \mathrm{kNm}$ | $6.00$ |
 | L4 | $w$ | $-0.85\ \mathrm{mm}$ | $0.84$ | $3.61\ \mathrm{mm}$ | $4.40$ |
 
-Grösste Durchbiegung gegen die Sehne eines Stabs: L2, w = 36.31 mm bei x = 6.17 m.
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $11.70$ | L2 | $6.17$ | $36.31$ | $322$ |
+| L3 | $5.66$ | L3 | $3.07$ | $-7.74$ | $730$ |
+| L1 | $6.00$ | L1 | $3.66$ | $-5.22$ | $1149$ |
+| L4 | $6.00$ | L4 | $4.40$ | $3.61$ | $1664$ |
 
 **Gleichgewichtsprobe (Moment um den Ursprung)**
 

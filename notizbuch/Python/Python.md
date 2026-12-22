@@ -1,5 +1,5 @@
 ---
-erzeugt: 003840b0f97c
+erzeugt: e532c8c16759
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -443,6 +443,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
 - [[opencivil.stabwerk]] – Stabwerke nach der Steifigkeitsmethode, eben und im Raum.
     - [[opencivil.stabwerk.art]] – eben oder im Raum: was die beiden Balkensysteme unterscheidet.
     - [[opencivil.stabwerk.eben]] – das ebene Stabwerk in SI, und wie es eines im Raum wird.
+    - [[opencivil.stabwerk.felder]] – die Felder, ueber die sich ein Balken durchbiegt.
     - [[opencivil.stabwerk.herleitung]] – wie ein Balkensystem seine Rechnung aufschreibt.
     - [[opencivil.stabwerk.matrix]] – das Gleichungssystem eines Stabwerks.
     - [[opencivil.stabwerk.modell]] – was gerechnet wird: das Stabwerk in SI, im Raum.

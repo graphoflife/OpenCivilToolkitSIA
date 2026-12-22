@@ -7,6 +7,41 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Balkensystem: die Durchbiegung zählt gegenüber den Auflagern
+
+Jeder Stab mass w gegen die Gerade zwischen seinen Enden. Wer in einen
+Balken einen Knoten setzte, sah darum weniger Durchbiegung, und am Kragarm
+fiel die Spitze weg. Die Norm misst gegenüber den Auflagern (SIA 262:2025,
+4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2). Mit
+Rissen oder dem E-Modul hat das nichts zu tun. Freigegeben vom Benutzer am
+2026-12-22.
+
+Stäbe 300/300 aus C30/37, 10 kN/m:
+
+| Balken | vorher | jetzt |
+|---|---|---|
+| 6 m, ein Stab | 7.44 mm | 7.44 mm, L/807 |
+| 6 m, Knoten in der Mitte | 1.60 mm | 7.44 mm, L/807 |
+| Kragarm 2 m | 0.14 mm | 0.88 mm, L = 4 m |
+
+Dazu je Fall eine Tabelle «Durchbiegung gegenüber den Auflagern», in der
+Zusammenfassung und im Bericht: je Feld L, w und L/w, das strengste zuerst.
+
+Warum so gebaut (`opencivil/stabwerk/felder.py`):
+
+- **Stäbe in einer Flucht sind ein Balken,** auch durch ein Gelenk und auch
+  gegeneinander gezeichnet. Ein Knick beendet ihn.
+- **Eine Stütze auf dem Balken sieht aus wie eine darunter.** Darum gilt das
+  strengere L/w: das Feld bis zur Stütze oder das über sie hinweg. Der
+  Abfangträger zeigt so seine ganze Durchbiegung, und über einer Stütze, die
+  trägt, bleibt es beim kurzen Feld. Ein Fachwerkgurt misst von Lager zu
+  Lager.
+- **Nie über ein festes Lager hinweg.** Über eine Feder schon: sie gibt nach.
+- **Auf einer Bettung ohne Lager** gilt weiter die Gerade zwischen den Enden,
+  ohne L/w.
+
+---
+
 ## 2026-12-22 · Durchbiegung der Platte: ungerissen oder gerissen, das Grössere
 
 Der Verformungsnachweis vergrösserte die Durchbiegung immer mit der Formel

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9421fdf37ce9
+erzeugt: d569ead7a7f3
 art: modul
 tags: [modul]
 ---
@@ -171,6 +171,18 @@ Ein Stueck eines ebenen Teils ohne Laststelle – alles darauf Polynome in x ab 
 - `theta: Polynom`
 - `p_y: Polynom = field(default_factory=lambda: NULL)` – Die Querlast samt Bettung – fuer das, was ins Linienlager geht.
 
+### Bezug
+
+```python
+@dataclass(frozen=True)
+class Bezug
+```
+
+Wogegen eine Durchbiegung zaehlt: die Gerade, in x des Stabs, und ihr Feld.
+
+- `gerade: Polynom`
+- `feld: Any` – Von wo bis wo ([[opencivil.stabwerk.felder#Feld|Feld]]).
+
 ### Intervall
 
 ```python
@@ -196,6 +208,7 @@ Ein Stueck eines Stabs ohne Laststelle – alles darauf Polynome in x ab dem Sta
 - `theta_z: Polynom`
 - `p_y: Polynom = field(default_factory=lambda: NULL)`
 - `p_z: Polynom = field(default_factory=lambda: NULL)` – Die Querlast samt Bettung in y und z des Stabs.
+- `bezug: Dict[str, Bezug] = field(default_factory=dict)` – Je Verschiebung quer, `v` und `w`, wogegen ihre Durchbiegung zaehlt ([[opencivil.stabwerk.felder#felder_messen|felder_messen]]) – leer: gegen die Gerade zwischen den Stabenden.
 
 ### _rauschen
 
@@ -338,6 +351,14 @@ def sehne(self, groesse: str) -> Polynom
 
 Die Gerade zwischen den Werten von `v` oder `w` an den Stabenden.
 
+#### Stabverlauf.feld
+
+```python
+def feld(self, durchbiegung: str, x: float) -> Any
+```
+
+Das Feld, in dem `f_y` oder `f_z` an der Stelle `x` zaehlt – `None`, wo keines gesetzt ist.
+
 #### Stabverlauf.proben
 
 ```python
@@ -358,12 +379,12 @@ Wo eine Schnittgroesse im Innern eines Stuecks extrem ist.
 #### Stabverlauf.extrem
 
 ```python
-def extrem(self, groesse: str) -> Extrem
+def extrem(self, groesse: str, teile: Optional[Sequence[Intervall]]=None) -> Extrem
 ```
 
 Kleinster und groesster Wert einer Groesse mit Stelle: einer
 Schnittgroesse, einer Verschiebung oder Verdrehung oder von `f_y`
-und `f_z`, der Durchbiegung gegen die Sehne.
+und `f_z`, den Durchbiegungen. Mit `teile` nur auf diesen Stuecken.
 
 #### Stabverlauf.groesste_verschiebung
 
@@ -433,6 +454,7 @@ Dasselbe Intervall in x ab dem Anfang des ganzen Stabs.
 
 - `SCHNITTGROESSEN = ('N', 'V_y', 'V_z', 'T', 'M_y', 'M_z')` – Die Schnittgroessen eines Stabs – ihre Extremstellen kommen in die Proben.
 - `POLYNOME = SCHNITTGROESSEN + ('u', 'v', 'w', 'theta_x', 'theta_y', 'theta_z')` – Was ein Intervall als Polynom traegt, ausser den Lasten.
+- `QUER = {'f_y': 'v', 'f_z': 'w'}` – Je Durchbiegung die Verschiebung quer, aus der sie folgt.
 - `NULL = Polynom((0.0,))`
 - `Ort = TypeVar('Ort')` – Wo ein Wert liegt: `x` laengs eines Stabs, ein Stab ueber alle, `s` laengs eines Durchlauftraegers der Decke, ein Punkt ihrer Platte.
 
@@ -453,7 +475,7 @@ Dasselbe Intervall in x ab dem Anfang des ganzen Stabs.
 - [[opencivil.decke.schnitt]]
 - [[opencivil.pfahl.bettung]]
 - [[opencivil.stabwerk.art]]
-- [[opencivil.stabwerk.herleitung]]
+- [[opencivil.stabwerk.felder]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stellen]]
 - [[opencivil.web.balkendaten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7b5cc33ff654
+erzeugt: 66531cde2f86
 art: modul
 tags: [modul]
 ---
@@ -41,6 +41,7 @@ Nur die Standardbibliothek: das Werkzeug rechnet auch im Browser.
 
 - [[opencivil.stabwerk.art]] – eben oder im Raum: was die beiden Balkensysteme unterscheidet.
 - [[opencivil.stabwerk.eben]] – das ebene Stabwerk in SI, und wie es eines im Raum wird.
+- [[opencivil.stabwerk.felder]] – die Felder, ueber die sich ein Balken durchbiegt.
 - [[opencivil.stabwerk.herleitung]] – wie ein Balkensystem seine Rechnung aufschreibt.
 - [[opencivil.stabwerk.matrix]] – das Gleichungssystem eines Stabwerks.
 - [[opencivil.stabwerk.modell]] – was gerechnet wird: das Stabwerk in SI, im Raum.

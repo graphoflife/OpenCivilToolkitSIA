@@ -153,31 +153,6 @@ SAETZE: Dict[str, str] = {
             "L’angolo β ruota y e z [Stab:del] in senso orario attorno al suo [Achse:sg] x. Per "
             "[Stab:un] verticale, y è, prima [Verdrehung:del], [Achse:il] −Y del sistema."),
     "Der Steg t_w ist breiter als der Flansch b.": "[Steg:Il] t_w è più larga [Flansch:del] b.",
-    (
-        "Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. Die Norm "
-        "misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte "
-        "Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht – "
-        "ein Knoten im Feld oder ein Kragarm geben hier weniger. Und w gilt kurzzeitig am "
-        "ungerissenen Querschnitt, die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen"
-        " fehlen."):
-        (
-            "Ogni [Stab:sg] misura [Durchbiegung:il] w rispetto alla retta tra le sue estremità. "
-            "[Norm:Il] la misura dagli [Auflager:pl] (SIA 262:2025, 4.4.3.1.1), per [Kragarm:un] "
-            "sul doppio della lunghezza (SIA 260:2013, 1.2.2): è lo stesso solo dove [Stab:un] va "
-            "da [Auflager:sg] ad [Auflager:sg] – [Knoten:un] [Feld:nel] o [Kragarm:un] danno qui "
-            "meno. E w vale a breve termine per [Querschnitt:il] non fessurata, il limite "
-            "inferiore (SIA 262:2025, 4.4.3.2.2); [Riss:i] e [Kriechen:il] non sono considerate."),
-    (
-        "Die Durchbiegungen f_y und f_z misst jeder Stab gegen die Gerade zwischen seinen Enden, "
-        "in y und z seiner Achsen. Die Norm misst gegenüber den Auflagern (SIA 262:2025, "
-        "4.4.3.1.1): dasselbe nur, wo ein Stab von Auflager zu Auflager reicht. Und sie gelten "
-        "kurzzeitig am ungerissenen Querschnitt; Risse und Kriechen fehlen."):
-        (
-            "Ogni [Stab:sg] misura [Durchbiegung:i] f_y e f_z rispetto alla retta tra le sue "
-            "estremità, in y e z dei suoi [Achse:pl]. [Norm:Il] le misura dagli [Auflager:pl] (SIA"
-            " 262:2025, 4.4.3.1.1): è lo stesso solo dove [Stab:un] va da [Auflager:sg] ad "
-            "[Auflager:sg]. E valgono a breve termine per [Querschnitt:il] non fessurata; [Riss:i]"
-            " e [Kriechen:il] non sono considerate."),
     "Die Flansche sind zusammen dicker als die Höhe h.":
         "Insieme, [Flansch:i] sono più spesse dell’altezza h.",
     "Die Wand t ist zu dick: 2·t muss kleiner als D sein.":
@@ -215,12 +190,6 @@ SAETZE: Dict[str, str] = {
         "Matrice di [Steifigkeit:sg] globale e sistema di equazioni",
     "Gleichgewichtsprobe (Moment um den Ursprung)":
         "Controllo dell’[Gleichgewicht:sg] ([Moment:sg] rispetto all’origine)",
-    (
-        "Grösste Durchbiegung gegen die Sehne eines Stabs: {w.stab}, {zeichen} = {w_wert:.2f} mm "
-        "bei x = {w.x:.2f} m."):
-        (
-            "[Durchbiegung:Sg] massima rispetto alla corda di [Stab:un]: {w.stab}, {zeichen} = "
-            "{w_wert:.2f} mm a x = {w.x:.2f} m."),
     "Je Zeile eine erste Spalte.": "Una prima colonna per riga.",
     (
         "Kein Stab – es gibt nichts zu rechnen. Eine Linie wird zum Stab, sobald sie Querschnitt "
@@ -407,4 +376,36 @@ SAETZE: Dict[str, str] = {
             "[Verschiebung:Sg] [Auflager:del] [Knoten:nel] {last.knoten} (caso «{fall.name}»): lì "
             "non c’è [Stab:nessun] da spostare."),
     "Vorgegebene Verschiebungen der Lager": "[Verschiebung:Pl] imposti [Auflager:dei]",
+    "Durchbiegung gegenüber den Auflagern": "[Durchbiegung:Sg] dagli [Auflager:pl]",
+    "{feld} (Kragarm)": "{feld} ([Kragarm:sg])",
+    (
+        "Die Durchbiegung w zählt gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm "
+        "über die doppelte Länge (SIA 260:2013, 1.2.2). Knoten im Feld unterbrechen sie nicht. "
+        "Hängt an einem Knoten noch ein anderer Stab, gilt das strengere: das Feld bis zu ihm oder"
+        " das über ihn hinweg (nach Vorgabe, nicht nachgeschlagen). w gilt kurzzeitig, mit dem "
+        "eingesetzten E und dem ungerissenen Querschnitt, beim Beton die untere Grenze (SIA "
+        "262:2025, 4.4.3.2.2); Risse und Kriechen fehlen."):
+        (
+            "[Durchbiegung:Il] w si misura dagli [Auflager:pl] (SIA 262:2025, 4.4.3.1.1), per "
+            "[Kragarm:un] sul doppio della lunghezza (SIA 260:2013, 1.2.2). [Knoten:I] [Feld:nel] "
+            "non la interrompono. Se a [Knoten:un] è collegato un altro elemento, vale la lettura "
+            "più severa: [Feld:il] fino a esso o quella che lo supera (per impostazione, non "
+            "verificato [Norm:nel]). w vale a breve termine, con l’E inserito e [Querschnitt:il] "
+            "non fessurata, per [Beton:il] il limite inferiore (SIA 262:2025, 4.4.3.2.2); [Riss:i]"
+            " e [Kriechen:il] non sono considerate."),
+    (
+        "Die Durchbiegungen f_y und f_z zählen gegenüber den Auflagern, in y und z des Stabs (SIA "
+        "262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2). Knoten "
+        "im Feld unterbrechen sie nicht. Hängt an einem Knoten noch ein anderer Stab, gilt das "
+        "strengere: das Feld bis zu ihm oder das über ihn hinweg (nach Vorgabe, nicht "
+        "nachgeschlagen). Sie gelten kurzzeitig, mit dem eingesetzten E und dem ungerissenen "
+        "Querschnitt; Risse und Kriechen fehlen."):
+        (
+            "[Durchbiegung:I] f_y e f_z si misurano dagli [Auflager:pl], in y e z [Stab:del] (SIA "
+            "262:2025, 4.4.3.1.1), per [Kragarm:un] sul doppio della lunghezza (SIA 260:2013, "
+            "1.2.2). [Knoten:I] [Feld:nel] non le interrompono. Se a [Knoten:un] è collegato un "
+            "altro elemento, vale la lettura più severa: [Feld:il] fino a esso o quella che lo "
+            "supera (per impostazione, non verificato [Norm:nel]). Valgono a breve termine, con "
+            "l’E inserito e [Querschnitt:il] non fessurata; [Riss:i] e [Kriechen:il] non sono "
+            "considerate."),
 }

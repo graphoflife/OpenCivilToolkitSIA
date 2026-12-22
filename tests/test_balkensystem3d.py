@@ -279,7 +279,8 @@ class TestRechnen(unittest.TestCase):
         titel = [b.titel for b in loesung.protokoll.bloecke if isinstance(b, TabellenBlock)]
         self.assertEqual(titel, ["Stäbe", "Lager", "Verschiebungen der Knoten",
                                  "Schnittgrössen an den Stabenden", "Lagerkräfte, auf das Tragwerk",
-                                 "Extremwerte", "Gleichgewichtsprobe (Moment um den Ursprung)"])
+                                 "Extremwerte", "Durchbiegung gegenüber den Auflagern",
+                                 "Gleichgewichtsprobe (Moment um den Ursprung)"])
 
 
 class TestAusEinerPlatte(unittest.TestCase):
