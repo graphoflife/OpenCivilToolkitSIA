@@ -1,5 +1,5 @@
 ---
-erzeugt: 75f96dc67cf4
+erzeugt: dc6259e88c87
 art: modul
 tags: [modul]
 ---
@@ -342,6 +342,7 @@ Wo die Tabelle nicht gut passt, und wo c_d nicht 1.0 sein darf.
 ## Gebraucht von
 
 - [[opencivil.einwirkungen.hilfe]]
+- [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.einwirkungen.werk]]
 - [[opencivil.einwirkungen.windherleitung]]
 - [[opencivil.projekt.schnee_wind]]

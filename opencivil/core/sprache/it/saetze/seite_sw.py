@@ -14,4 +14,42 @@ SAETZE: Dict[str, str] = {
     "Wind|last": "[Wind:Sg]",
     "Woher der Wind kommt": "Da dove viene [Wind:il]",
     "innen": "interno",
+    "Achse": "[Achse:Sg]",
+    "Auf welche Fläche des Gebäudes der Wind drückt":
+        "Su quale superficie [Gebäude:del] preme [Wind:il]",
+    "Dachseite": "Lato [Dach:del]",
+    "Das Gebäude aus der App «Schnee und Wind», von dem die Last kommt":
+        "[Gebäude:Il] dell’app «[Schnee:Sg] e [Wind:sg]» da cui viene [Last:il]",
+    "Den Wert selbst eingeben oder aus der App «Schnee und Wind» nehmen":
+        "Inserire il valore a mano o prenderlo dall’app «[Schnee:Sg] e [Wind:sg]»",
+    (
+        "Ein Druck zeigt ins Gebäude, wenn das System steht wie das Bild der App: links Wand links"
+        " – steht es andersherum, hier umkehren"):
+        (
+            "La pressione è diretta verso l’interno [Gebäude:del] se il sistema è posto come "
+            "nell’immagine dell’app: [Wand:sg] sinistra a sinistra – se è posto al contrario, "
+            "invertire qui"),
+    "Ein Gebäude legt man in der App «Schnee und Wind» an.":
+        "Si crea [Gebäude:un] nell’app «[Schnee:Sg] e [Wind:sg]».",
+    "Einflussbreite": "[Einflussbreite:Sg]",
+    "In welcher Achse des Stabs der Wind wirkt":
+        "Lungo quale [Achse:sg] [Stab:del] agisce [Wind:il]",
+    "Innen kann der Wind drücken oder ziehen; darum gibt es je Fläche zwei Werte":
+        (
+            "All’interno [Wind:il] può premere o aspirare; per questo ci sono due valori per "
+            "superficie"),
+    "Lastbild": "Disposizione [Last:del]",
+    "Links und rechts wie im Bild der App": "Sinistra e destra come nell’immagine dell’app",
+    "Verschiedene Quellen – ihre Werte einzeln bearbeiten.":
+        "Origini diverse – modificare i loro valori uno per uno.",
+    "Wie der Schnee auf dem Dach liegt": "Come è distribuita [Schnee:il] sul [Dach:sg]",
+    "Windrichtung": "Direzione [Wind:del]",
+    "Woher der Wind kommt, wie im Bild der App":
+        "Da dove viene [Wind:il], come nell’immagine dell’app",
+    "umgekehrt": "invertito",
+    "{q} kN/m² · {breite} m = {wert} kN/m": "{q} kN/m² · {breite} m = {wert} kN/m",
+    "Wie breit der Streifen ist, der seine Last auf den Stab abgibt – bei Bindern ihr Abstand":
+        (
+            "Larghezza della fascia che trasmette [Last:il] all’[Stab:sg] – per le capriate, la "
+            "distanza tra loro"),
 }

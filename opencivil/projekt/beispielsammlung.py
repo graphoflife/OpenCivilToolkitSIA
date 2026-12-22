@@ -209,6 +209,10 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
               "Unterzugs aus der Querschnittsanalyse. Links eingespannt, rechts eine "
               "Pendelstütze; Eigengewicht, Auflast und Wind, kombiniert in Tragsicherheit und "
               "Gebrauch."))),
+        Beispiel(T("Hallenbinder"), START, (
+            T("Ein Stahlrahmen unter dem Satteldach einer Halle, alle 5 m einer. Schnee und Wind "
+              "kommen aus der App «Schnee und Wind», mal die Einflussbreite: ändert sich dort die "
+              "Meereshöhe, ändern sich hier die Momente."))),
         Beispiel(T("Alles einmal"), PRUEF, (
             T("Jede Vorlage eines Querschnitts, Stahlprofile um beide Achsen, Kennwerte von Hand, "
               "eine Platte und eine Querschnittsanalyse als Querschnitt, ein eigenes Material; "

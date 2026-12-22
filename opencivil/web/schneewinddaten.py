@@ -14,7 +14,7 @@ es nicht rechnet. Gerechnet wird hier nichts.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Sequence
 
 from opencivil.core.einheiten import EINHEITSLOS, KN, KN_PRO_M, KN_PRO_M2, M
 from opencivil.core.rechenwerk import Loesung
@@ -24,6 +24,10 @@ from opencivil.einwirkungen.herleitung import lastbilder
 from opencivil.einwirkungen.hilfe import HILFE
 from opencivil.einwirkungen.schnee import (
     Dachform, Hoehensprung, Hoehenzuschlag, Schneebefund, Schneefang, Windlage,
+)
+from opencivil.einwirkungen.lastwahl import (
+    DACHFLAECHEN, Druckwahl, GenommeneLast, Lastbild, Lastquelle, Querachse, Seite, Windflaeche,
+    Windrichtung,
 )
 from opencivil.einwirkungen.werk import befunde_von
 from opencivil.einwirkungen.wind import (
@@ -108,6 +112,20 @@ def _legende(befund: Schneebefund) -> List[Any]:
     return zeilen
 
 
+def genommen(lasten: Sequence[GenommeneLast]) -> List[Dict[str, Any]]:
+    """
+    Die Lasten eines Balkensystems oder einer Decke, die aus einem Gebäude
+    kommen, wie die Zeichnung sie statt der Zahl an der Last zeigt: ``last``
+    in kN/m oder kN/m², Druck positiv, und dieselbe positiv in ihrer
+    Richtung, ``wert``; ``q`` die Flächenlast dahinter, ``name``, woher sie
+    ist -- und am Stab, wohin sie zeigt.
+    """
+    return [{"kennung": g.kennung, "lastfall": g.lastfall, "last": g.last,
+             "wert": g.wert, "q": g.flaechenlast.q,
+             "name": g.name, "projiziert": g.projiziert,
+             "richtung": None if g.richtung is None else g.richtung.value} for g in lasten]
+
+
 def katalog() -> Dict[str, Any]:
     """Die Wahlen eines Gebäudes, je ein Schalter, die Form des Dachs mit ihrem Bild, und die Hilfe."""
     return {
@@ -121,5 +139,16 @@ def katalog() -> Dict[str, Any]:
         "gelaende": stellungen(Gelaende),
         "undichtheiten": stellungen(Undichtheit),
         "beiwerte": stellungen(Beiwertwahl),
+        # Was eine Last eines Balkensystems oder einer Decke von einem Gebäude nimmt.
+        "last": {
+            "quellen": stellungen(Lastquelle),
+            "lastbilder": stellungen(Lastbild),
+            "seiten": stellungen(Seite),
+            "richtungen": stellungen(Windrichtung),
+            "flaechen": stellungen(Windflaeche),
+            "dachflaechen": [f.value for f in DACHFLAECHEN],
+            "druecke": stellungen(Druckwahl),
+            "querachsen": stellungen(Querachse),
+        },
         "hilfe": HILFE,
     }

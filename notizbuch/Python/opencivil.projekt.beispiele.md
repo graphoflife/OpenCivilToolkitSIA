@@ -1,5 +1,5 @@
 ---
-erzeugt: d3f5a2acdb81
+erzeugt: 3e8a17417dbe
 art: modul
 tags: [modul]
 ---
@@ -34,6 +34,16 @@ Gebaut über dieselben Methoden, die man ohne Oberfläche benutzt. So
 steht die Fassade an einer Stelle vorgeführt – und der
 Schnappschuss-Test prüft sie mit: baute sie etwas anderes als die
 Einträge von Hand, die hier vorher standen, änderte sich der Bericht.
+
+### _hallenbinder
+
+```python
+def _hallenbinder(p: Projekt, halle: SchneeWindEintrag) -> None
+```
+
+Ein Binder der Halle, alle 5 m einer: Schnee und Wind kommen von ihr,
+als Flächenlast mal Einflussbreite. Der First liegt, wo sich die beiden
+Dachneigungen treffen, 11 m von links.
 
 ### jeder_nachweis
 
@@ -358,6 +368,7 @@ massgebenden Stellen ihres Stabs als Lastfälle zurück, mit M_z, V_y und T.
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.projekt.schnee_wind]]
 - [[opencivil.projekt.skript]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.querschnitt.geometrie]]

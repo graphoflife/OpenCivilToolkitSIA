@@ -31,8 +31,8 @@ from tests.unfertig import meldung
 class TestProjektBeschreibung(unittest.TestCase):
     def test_beispiel_baut_durch(self):
         aufbau = Projekt.beispiel().aufbauen()
-        # C30/37, B500B, das Wasser und fünf Böden, das Lockergestein und vier eigene
-        self.assertEqual(len(aufbau.baustoffe), 8)
+        # C30/37, B500B, S355, das Wasser und fünf Böden, das Lockergestein und vier eigene
+        self.assertEqual(len(aufbau.baustoffe), 9)
         self.assertEqual(len(aufbau.querschnitte), 1)
         self.assertEqual(len(aufbau.querschnittsanalysen), 2)   # Unterzug und Wand des Hauses
         self.assertEqual(sorted(aufbau.feld("nachweise")), ["q1.x"])

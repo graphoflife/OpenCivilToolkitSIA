@@ -444,6 +444,16 @@ function eckenEigenschaften(a, z, schluessel) {
   };
 }
 
+/** Der Wert des Felds `pfad` eines Eintrags -- «aus.quelle» liegt in seinem Teil `aus`. */
+export const feldwert = (e, pfad) => pfad.split('.').reduce((x, name) => x?.[name], e);
+
+/** Schreibt ihn. */
+export function feldSetzen(e, pfad, w) {
+  const teile = pfad.split('.');
+  const letzter = teile.pop();
+  teile.reduce((x, name) => x[name], e)[letzter] = w;
+}
+
 /**
  * Die gewählten Einträge einer Liste, zum Ändern zugleich: `wert(feld)` ist,
  * was sie gemeinsam haben, sonst VAR; `setzen(feld)(w)` schreibt in alle --
@@ -454,13 +464,13 @@ export function zugleich(a, z, liste, kennungen, dazu = () => {}) {
   const aenderung = (feld, w) => (zz) => {
     for (const e of zz[liste]) {
       if (!kennungen.includes(e.kennung)) continue;
-      e[feld] = w;
+      feldSetzen(e, feld, w);
       dazu(e, feld, zz);
     }
   };
   return {
     gewaehlt,
-    wert: (feld) => gemeinsam(gewaehlt.map((e) => e[feld])),
+    wert: (feld) => gemeinsam(gewaehlt.map((e) => feldwert(e, feld))),
     setzen: (feld) => (w) => a.aendern(aenderung(feld, w)),
   };
 }
@@ -468,9 +478,9 @@ export function zugleich(a, z, liste, kennungen, dazu = () => {}) {
 /** Die Vorgabe `v` eines Werkzeugs zum Ändern, wie bei `zugleich`: sie gilt dem, was es als Nächstes anlegt. */
 export function vorgabe(a, v) {
   return {
-    wert: (feld) => v[feld],
+    wert: (feld) => feldwert(v, feld),
     setzen: (feld) => (w) => {
-      v[feld] = w;
+      feldSetzen(v, feld, w);
       a.neuZeichnen();
     },
   };

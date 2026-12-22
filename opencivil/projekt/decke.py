@@ -52,9 +52,10 @@ from opencivil.decke.fem.rechnung import BILDGROESSEN
 from opencivil.decke.geometrie import Punkt
 from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.decke.modell import BANDBREITE, NETZWEITE, VERTEILBREITE, Aufteilung, Verfahren
+from opencivil.projekt.aus_schnee_wind import AusSchneeWindEintrag, MitHerkunft, gebaeude_der
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen, kennung_von
-from opencivil.projekt.felder import bereich, einer_von
+from opencivil.projekt.felder import bereich, einer_von, teil
 from opencivil.projekt.lesen import lesen
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.materialfelder import materialfeld
@@ -77,13 +78,15 @@ class DeckenknotenEintrag(Beschreibung):
 
 
 @dataclass
-class PlattenlastEintrag(Beschreibung):
+class PlattenlastEintrag(MitHerkunft, Beschreibung):
     """Eine Flaechenlast auf der ganzen Platte, an der sie steht, in einem Lastfall."""
 
     IM_ORT = T("Last")
 
     lastfall: str = ""
     wert: float = bereich(2.0, heisst="q", einheit=KN_PRO_M2)
+    aus: AusSchneeWindEintrag = teil(AusSchneeWindEintrag, heisst=T("Schnee und Wind"))
+    """Woher ``wert`` kommt -- nicht von Hand: dann zählt er hier nicht."""
 
 
 @dataclass
@@ -181,13 +184,15 @@ class ZoneEintrag(Beschreibung):
 
 
 @dataclass
-class FlaechenlastEintrag(Beschreibung):
+class FlaechenlastEintrag(MitHerkunft, Beschreibung):
     """Eine gleichmaessige Flaechenlast auf einem gezeichneten Umriss, in einem Lastfall."""
 
     kennung: str = ""
     lastfall: str = ""
     knoten: List[str] = field(default_factory=list)
     wert: float = bereich(2.0, heisst="q", einheit=KN_PRO_M2)
+    aus: AusSchneeWindEintrag = teil(AusSchneeWindEintrag, heisst=T("Schnee und Wind"))
+    """Wie bei der Last auf einer ganzen Platte."""
 
 
 @dataclass
@@ -330,6 +335,10 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 
+    def bezuege(self) -> List[str]:
+        """Die Gebäude der App «Schnee und Wind», aus denen eine Flächenlast kommt."""
+        return gebaeude_der([*(q for p in self.platten for q in p.lasten), *self.flaechenlasten])
+
     def schnittlinien(self) -> List[Tuple[str, Punkt, Punkt]]:
         """Je Schnitt seine Kennung und seine Enden, in m -- einer, dem ein Knoten fehlt, nicht."""
         lagen = self.lagen()
@@ -379,18 +388,21 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
         """Ein Schnitt von ``von`` nach ``bis`` -- längs ihm zeigt ein Ergebnisbild eine Schnittkraft."""
         return self._zeichnen("schnitte", (von, bis), {})
 
-    def plattenlast(self, lastfall: Any, platte: Any, wert: float) -> PlattenlastEintrag:
+    def plattenlast(self, lastfall: Any, platte: Any, wert: Any = None,
+                    **felder: Any) -> PlattenlastEintrag:
         """
         Die Flächenlast auf der ganzen Platte ``platte`` (Eintrag oder
         Kennung) im Lastfall ``lastfall``, in kN/m² -- je Platte und Lastfall
-        eine, wie in der Oberfläche: eine zweite ersetzt die erste.
+        eine, wie in der Oberfläche: eine zweite ersetzt die erste. Statt
+        ``wert`` mit ``aus`` eine aus der App «Schnee und Wind».
         """
         p = next((x for x in self.platten if x.kennung == kennung_von(platte)), None)
         if p is None:
             raise ProjektFehler(T("eine Platte '{platte}' gibt es nicht.",
                                   platte=kennung_von(platte)),
                                 wo=T("Decke '{self.name}'", self=self))
-        eintrag = lesen(PlattenlastEintrag, {"lastfall": kennung_von(lastfall), "wert": wert},
+        eintrag = lesen(PlattenlastEintrag, {"lastfall": kennung_von(lastfall),
+                                             **({} if wert is None else {"wert": wert}), **felder},
                         f"Decke '{self.name}': Last auf {p.kennung}", PlattenlastEintrag())
         p.lasten = [q for q in p.lasten if q.lastfall != eintrag.lastfall] + [eintrag]
         return eintrag

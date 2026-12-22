@@ -1,5 +1,5 @@
 ---
-erzeugt: 4ed74b2d6831
+erzeugt: 0e9fac1e2a54
 art: modul
 tags: [modul]
 ---
@@ -52,6 +52,18 @@ def _legende(befund: Schneebefund) -> List[Any]
 
 Unter dem Bild: s_k, was die Lastbilder heissen, Dreieck und Überhang, die ψ.
 
+### genommen
+
+```python
+def genommen(lasten: Sequence[GenommeneLast]) -> List[Dict[str, Any]]
+```
+
+Die Lasten eines Balkensystems oder einer Decke, die aus einem Gebäude
+kommen, wie die Zeichnung sie statt der Zahl an der Last zeigt: `last`
+in kN/m oder kN/m², Druck positiv, und dieselbe positiv in ihrer
+Richtung, `wert`; `q` die Flächenlast dahinter, `name`, woher sie
+ist – und am Stab, wohin sie zeigt.
+
 ### katalog
 
 ```python
@@ -69,6 +81,7 @@ Die Wahlen eines Gebäudes, je ein Schalter, die Form des Dachs mit ihrem Bild, 
 - [[opencivil.core.wahl]]
 - [[opencivil.einwirkungen.herleitung]]
 - [[opencivil.einwirkungen.hilfe]]
+- [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.einwirkungen.schnee]]
 - [[opencivil.einwirkungen.werk]]
 - [[opencivil.einwirkungen.wind]]
@@ -79,5 +92,6 @@ Die Wahlen eines Gebäudes, je ein Schalter, die Form des Dachs mit ihrem Bild, 
 
 ## Gebraucht von
 
+- [[opencivil.web.deckendaten]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichendaten]]

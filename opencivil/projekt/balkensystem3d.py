@@ -45,13 +45,14 @@ from typing import List
 
 from opencivil.core.einheiten import GRAD, KN_PRO_M, KN_PRO_M2, KNM_PRO_RAD, M, N_PRO_MM2
 from opencivil.core.sprache import T
+from opencivil.projekt.aus_schnee_wind import RaumstabAusSchneeWindEintrag
 from opencivil.projekt.balkensystem import (
     EIGENES_MATERIAL, KnotenlastEintrag, Lagerhalt, StablastEintrag, StabmaterialEintrag,
     StatikdiagrammEintrag, federfeld,
 )
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen
-from opencivil.projekt.felder import bereich, einer_von
+from opencivil.projekt.felder import bereich, einer_von, teil
 from opencivil.projekt.staebe import MitStaeben, StabquerschnittBasis, stabteile
 from opencivil.stabwerk.stabquerschnitt import RAEUMLICH
 from opencivil.stabwerk.modell import Richtung
@@ -95,6 +96,7 @@ class RaumstablastEintrag(StablastEintrag):
     """Eine Last auf einem Stab -- wie in der Ebene, mit einer Richtung des Raums."""
 
     richtung: Richtung = Richtung.SENKRECHT
+    aus: RaumstabAusSchneeWindEintrag = teil(RaumstabAusSchneeWindEintrag, heisst=T("Schnee und Wind"))
 
 
 @dataclass

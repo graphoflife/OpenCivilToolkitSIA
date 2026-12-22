@@ -86,14 +86,16 @@ def _balkensystem(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, A
     """
     Eben wie im Raum: die knappe Uebersicht, je Querschnitt sein Umriss und
     die Achse, um die sich sein Profil biegt, und je Linie ihre Achsen, die
-    die Oberflaeche nicht selbst legt -- auch wenn das System nicht rechnet.
+    die Oberflaeche nicht selbst legt -- auch wenn das System nicht rechnet --,
+    und was die Lasten aus Schnee und Wind sind.
     """
     teil = aufbau.teile[kennung]
     system = teil.objekt
     return {"uebersicht": balkendaten.uebersicht(loesung.befunde.get(system.rechnung.id)),
             "umrisse": balkendaten.umrisse(system),
             "biegeachsen": balkendaten.biegeachsen(teil.eintrag),
-            "achsen": balkendaten.stabachsen(system)}
+            "achsen": balkendaten.stabachsen(system),
+            "aus_schnee_wind": schneewinddaten.genommen(system.aus_schnee_wind)}
 
 
 def _analytisch(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:

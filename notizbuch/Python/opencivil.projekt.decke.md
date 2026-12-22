@@ -1,5 +1,5 @@
 ---
-erzeugt: 072b21f7f58c
+erzeugt: 46b78756e382
 art: modul
 tags: [modul]
 ---
@@ -74,7 +74,7 @@ Ein Punkt des Grundrisses, in m.
 
 ```python
 @dataclass
-class PlattenlastEintrag(Beschreibung)
+class PlattenlastEintrag(MitHerkunft, Beschreibung)
 ```
 
 Eine Flaechenlast auf der ganzen Platte, an der sie steht, in einem Lastfall.
@@ -82,6 +82,7 @@ Eine Flaechenlast auf der ganzen Platte, an der sie steht, in einem Lastfall.
 - `IM_ORT = T('Last')`
 - `lastfall: str = ''`
 - `wert: float = bereich(2.0, heisst='q', einheit=KN_PRO_M2)`
+- `aus: AusSchneeWindEintrag = teil(AusSchneeWindEintrag, heisst=T('Schnee und Wind'))` – Woher `wert` kommt – nicht von Hand: dann zählt er hier nicht.
 
 ### DeckenplatteEintrag
 
@@ -183,7 +184,7 @@ Aufteilung der Decke.
 
 ```python
 @dataclass
-class FlaechenlastEintrag(Beschreibung)
+class FlaechenlastEintrag(MitHerkunft, Beschreibung)
 ```
 
 Eine gleichmaessige Flaechenlast auf einem gezeichneten Umriss, in einem Lastfall.
@@ -192,6 +193,7 @@ Eine gleichmaessige Flaechenlast auf einem gezeichneten Umriss, in einem Lastfal
 - `lastfall: str = ''`
 - `knoten: List[str] = field(default_factory=list)`
 - `wert: float = bereich(2.0, heisst='q', einheit=KN_PRO_M2)`
+- `aus: AusSchneeWindEintrag = teil(AusSchneeWindEintrag, heisst=T('Schnee und Wind'))` – Wie bei der Last auf einer ganzen Platte.
 
 ### LinienlastEintrag
 
@@ -306,6 +308,14 @@ stimmt, steht in ihren Meldungen, und die anderen Bauteile rechnen weiter.
 - `bandbreite: float = bereich(BANDBREITE, heisst=T('Breite der Bänder'), einheit=M, ueber=0…` – Nur bei automatischer Aufteilung ([[opencivil.decke.baender|baender]]).
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 
+#### DeckeEintrag.bezuege
+
+```python
+def bezuege(self) -> List[str]
+```
+
+Die Gebäude der App «Schnee und Wind», aus denen eine Flächenlast kommt.
+
 #### DeckeEintrag.schnittlinien
 
 ```python
@@ -383,12 +393,13 @@ Ein Schnitt von `von` nach `bis` – längs ihm zeigt ein Ergebnisbild eine Schn
 #### DeckeEintrag.plattenlast
 
 ```python
-def plattenlast(self, lastfall: Any, platte: Any, wert: float) -> PlattenlastEintrag
+def plattenlast(self, lastfall: Any, platte: Any, wert: Any=None, **felder: Any) -> PlattenlastEintrag
 ```
 
 Die Flächenlast auf der ganzen Platte `platte` (Eintrag oder
 Kennung) im Lastfall `lastfall`, in kN/m² – je Platte und Lastfall
-eine, wie in der Oberfläche: eine zweite ersetzt die erste.
+eine, wie in der Oberfläche: eine zweite ersetzt die erste. Statt
+`wert` mit `aus` eine aus der App «Schnee und Wind».
 
 #### DeckeEintrag.diagramm
 
@@ -429,6 +440,7 @@ m_x, m_y, v_0 und die Lagerkräfte der GZT.
 - [[opencivil.decke.geometrie]]
 - [[opencivil.decke.modell]]
 - [[opencivil.decke.schnitt]]
+- [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.felder]]

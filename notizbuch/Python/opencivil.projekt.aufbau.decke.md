@@ -1,5 +1,5 @@
 ---
-erzeugt: 637092d58663
+erzeugt: 6bbd6b9c8cc7
 art: modul
 tags: [modul]
 ---
@@ -22,7 +22,7 @@ teilt sie mit dem Balkensystem ([[opencivil.projekt.aufbau.faelle]]).
 ### modell_von
 
 ```python
-def modell_von(eintrag: DeckeEintrag) -> Tuple[Decke, List[Meldung]]
+def modell_von(eintrag: DeckeEintrag, gebaeude: Optional[Gebaeudelasten]=None) -> Tuple[Decke, List[Meldung]]
 ```
 
 Die Decke der Beschreibung in SI – E und Gewicht der Platten null, die
@@ -55,11 +55,13 @@ Eine Decke: ihr Modell, ihre Betone, angemeldet im Rechenwerk.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.decke.modell]]
 - [[opencivil.decke.werk]]
 - [[opencivil.material.basis]]
 - [[opencivil.projekt.aufbau]]
+- [[opencivil.projekt.aufbau.aus_schnee_wind]]
 - [[opencivil.projekt.aufbau.faelle]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.zeichnung]]

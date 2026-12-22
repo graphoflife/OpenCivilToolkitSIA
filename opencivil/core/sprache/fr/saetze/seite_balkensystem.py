@@ -83,4 +83,5 @@ SAETZE: Dict[str, str] = {
     "← alle Querschnitte": "← toutes [Querschnitt:les]",
     "{wo}: –": "{wo} : –",
     "bei {stelle}": "à {stelle}",
+    "noch ohne Wert": "encore sans valeur",
 }

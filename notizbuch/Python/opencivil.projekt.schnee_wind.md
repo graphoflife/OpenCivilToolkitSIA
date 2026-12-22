@@ -1,5 +1,5 @@
 ---
-erzeugt: fe15c942a72c
+erzeugt: 49f284668634
 art: modul
 tags: [modul]
 ---
@@ -79,4 +79,5 @@ Ein Gebäude an seinem Ort – siehe Dateikopf.
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.schnee_wind]]
 - [[opencivil.projekt.baukasten]]
+- [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.projekt]]

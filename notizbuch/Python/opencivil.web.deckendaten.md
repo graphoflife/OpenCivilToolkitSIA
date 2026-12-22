@@ -1,5 +1,5 @@
 ---
-erzeugt: 87f662b3ab4e
+erzeugt: 147071c0f3f5
 art: modul
 tags: [modul]
 ---
@@ -232,6 +232,7 @@ Teile mit Vorsilbe, Namen und Form (`TEILE`).
 - [[opencivil.projekt.decke]]
 - [[opencivil.stabwerk.system]]
 - [[opencivil.web.anzeige]]
+- [[opencivil.web.schneewinddaten]]
 
 ## Gebraucht von
 

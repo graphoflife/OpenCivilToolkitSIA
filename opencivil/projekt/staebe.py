@@ -50,6 +50,7 @@ from opencivil.core.einheiten import KN, KNM
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.nachweis.rechenwahl import FASERARTEN
+from opencivil.projekt.aus_schnee_wind import gebaeude_der
 from opencivil.projekt.eintraege import Beschreibung, JeMaterial, angehaengt
 from opencivil.projekt.faelle import kennung_von
 from opencivil.projekt.felder import bereich, einer_von, je_material, teil
@@ -599,7 +600,7 @@ class MitStabnetz:
                 mitte = self._gespeichert(wa + (self._zahl(last.wert_b) - wa) * anteil)
             neue = self._neue_kennung("knotenlasten")
             erste_lasten.append(replace(last, wert_b=mitte))
-            zweite_lasten.append(replace(last, kennung=neue,
+            zweite_lasten.append(replace(copy.deepcopy(last), kennung=neue,
                                          wert_a=last.wert_a if mitte is None else mitte))
         linie.lasten, zweite.lasten = erste_lasten, zweite_lasten
         self.linien.insert(self.linien.index(linie) + 1, zweite)
@@ -769,8 +770,12 @@ class MitStaeben(MitStabnetz):
         return eintrag
 
     def bezuege(self) -> List[str]:
-        """Die Platten und Querschnittsanalysen, deren Querschnitt ein Stab nimmt."""
-        return sorted({q.bezug for q in self.querschnitte if q.bezug})
+        """
+        Die Platten und Querschnittsanalysen, deren Querschnitt ein Stab
+        nimmt, und die Gebäude, aus denen eine Last kommt.
+        """
+        return [*sorted({q.bezug for q in self.querschnitte if q.bezug}),
+                *gebaeude_der([last for l in self.linien for last in l.lasten])]
 
     def teilen(self, kennung: str, stelle: float) -> Any:
         """

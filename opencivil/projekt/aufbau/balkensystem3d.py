@@ -17,8 +17,9 @@ einem Knoten als Vektor, ein Profil, das sich um beide Achsen biegt.
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING, Union
+from typing import TYPE_CHECKING, Optional, Union
 
+from opencivil.projekt.aufbau.aus_schnee_wind import Gebaeudelasten
 from opencivil.projekt.aufbau.balkensystem import (
     Modell, Uebersetzung, stabquerschnitt_von, stabwerk_bauen,
 )
@@ -35,9 +36,10 @@ if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
 
-def modell_von(eintrag: Balkensystem3dEintrag) -> Modell:
+def modell_von(eintrag: Balkensystem3dEintrag,
+               gebaeude: Optional[Gebaeudelasten] = None) -> Modell:
     """Das Stabwerk zum Rechnen, in SI (:mod:`opencivil.stabwerk.modell`)."""
-    u = Uebersetzung(eintrag, weitere_stoffe=(MATERIAL_DES_QUERSCHNITTS,))
+    u = Uebersetzung(eintrag, gebaeude, weitere_stoffe=(MATERIAL_DES_QUERSCHNITTS,))
     staebe = [Stab(**u.stab(l), drehung=math.radians(l.drehung)) for l in eintrag.linien]
     lager = u.lager(Lager)
     u.stablasten(Stablast)
@@ -59,6 +61,7 @@ def _knotenlast(p: RaumknotenlastEintrag, wert: float) -> Union[Knotenlast, Lage
 
 def bauen(art: "Bauteilart", eintrag: Balkensystem3dEintrag, aufbau: Aufbau) -> Bauteil:
     """Ein 3D-Balkensystem -- seine Querschnitte aufgeloest wie in der Ebene."""
-    return stabwerk_bauen(Balkensystem3d, art, eintrag, aufbau, modell_von(eintrag),
+    return stabwerk_bauen(Balkensystem3d, art, eintrag, aufbau,
+                          modell_von(eintrag, Gebaeudelasten.von(aufbau)),
                           [stabquerschnitt_von(q, aufbau, eintrag.wo)
                            for q in eintrag.querschnitte])

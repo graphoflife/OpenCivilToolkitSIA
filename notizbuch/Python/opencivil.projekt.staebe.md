@@ -1,5 +1,5 @@
 ---
-erzeugt: 2137b8af0e77
+erzeugt: 6d14c8cf08e6
 art: modul
 tags: [modul]
 ---
@@ -633,7 +633,8 @@ rechnet mit `E_eq` – Felder wie [[opencivil.projekt.staebe#ModulEintrag|ModulE
 def bezuege(self) -> List[str]
 ```
 
-Die Platten und Querschnittsanalysen, deren Querschnitt ein Stab nimmt.
+Die Platten und Querschnittsanalysen, deren Querschnitt ein Stab
+nimmt, und die Gebäude, aus denen eine Last kommt.
 
 #### MitStaeben.teilen
 
@@ -658,6 +659,7 @@ Teilt eine Linie bei `stelle` m ab ihrem Anfang – siehe
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.nachweis.rechenwahl]]
+- [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.felder]]

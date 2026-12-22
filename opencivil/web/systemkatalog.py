@@ -30,7 +30,7 @@ from opencivil.core.sprache import T
 from opencivil.core.wahl import stellungen
 from opencivil.projekt.aufbau import BAUTEILE
 from opencivil.projekt.balkensystem import EINHEIT_DER_LAST, Knotenlastart, Lagerhalt
-from opencivil.projekt.felder import wahl_von
+from opencivil.projekt.felder import typen_der_felder, wahl_von
 from opencivil.projekt.feldkatalog import katalogname
 from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS, Querschnittsart
 from opencivil.stabwerk.modell import Lastart
@@ -165,7 +165,10 @@ def netzkatalog(eintrag: type, namen: Lastnamen, um_mehrere: bool, ergebnisse: D
         # und die des Systems selbst, etwa wo seine Lasten stehen (``lastorte``).
         "klassen": {"system": katalogname(eintrag),
                     **{rolle: katalogname(getattr(eintrag, rolle.upper()))
-                       for rolle in ("knoten", "linie", "lager", "stablast", "knotenlast", "diagramm")}},
+                       for rolle in ("knoten", "linie", "lager", "stablast", "knotenlast", "diagramm")},
+                    # Die Wahl, woher eine Linienlast kommt -- analytisch gibt es sie nicht.
+                    **({"stabherkunft": katalogname(typen_der_felder(eintrag.STABLAST)["aus"])}
+                       if _hat_feld(eintrag.STABLAST, "aus") else {})},
         # Was ein Diagramm der Statik-Analyse zeigt -- kurz im Schalter,
         # lang ueber dem Diagramm, mit dem Feld der Proben und der Achse.
         "diagrammgroessen": [{"wert": wert, "beschriftung": diagramme[wert][0],

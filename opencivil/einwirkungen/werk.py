@@ -249,6 +249,10 @@ class Lastgebaeude(Rechenobjekt):
         self.rechnungen: List[Kennzahlprozedur] = []
         """Schnee und Wind -- erst nach :meth:`vorab`, und nur, was rechnet."""
 
+        self.schnee: Optional[Schneebefund] = None
+        self.windlast: Optional[Windbefund] = None
+        """Was :meth:`vorab` fand -- None, was nicht rechnet; daraus nehmen andere Bauteile ihre Lasten."""
+
     def abschnitt(self) -> Abschnitt:
         return Abschnitt(T("Schnee und Wind: {name}", name=self.name), self.id, thema=THEMA)
 
@@ -262,16 +266,17 @@ class Lastgebaeude(Rechenobjekt):
         ids = {kurz: d.id for kurz, d in self.definitionen.items()}
         werte = werk.loese(*ids.values(), ohne_herleitung=True).werte
 
-
         def g(kurz: str) -> Groesse:
             return werte[ids[kurz]].groesse
 
         schneelast = self.schnee_aus(g)
+        self.schnee = schneelast if schneelast.gerechnet else None
         self.rechnungen = [Schneerechnung(self, schneelast)] if schneelast.gerechnet else []
         if self.wind is not Windrechnen.MIT:
             return list(schneelast.meldungen)
         windlast = self.wind_aus(g)
         if windlast.gerechnet:
+            self.windlast = windlast
             self.rechnungen.append(Windrechnung(self))
         return [*schneelast.meldungen, *windlast.meldungen]
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0d7d273a8a70
+erzeugt: dd8d12ccdacf
 art: modul
 tags: [modul]
 ---
@@ -103,6 +103,7 @@ Wo ein Wert eines Trägers liegt – ausser er steht als null da.
 - [[opencivil.decke.herleitung]]
 - [[opencivil.decke.modell]]
 - [[opencivil.decke.werk]]
+- [[opencivil.einwirkungen.lastwahl]]
 
 ## Gebraucht von
 

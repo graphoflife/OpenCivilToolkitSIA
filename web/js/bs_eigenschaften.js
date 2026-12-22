@@ -28,7 +28,7 @@ import {
 import { texte } from './bs_texte.js';
 import { zahlen } from './bs_zahlen.js';
 import {
-  auswahlEigenschaften, auswahltitel, bruchfeldMitVar, frischeAntwort, jaNein, laengenzeile, lagefelder,
+  auswahlEigenschaften, auswahltitel, bruchfeldMitVar, feldSetzen, feldwert, frischeAntwort, jaNein, laengenzeile, lagefelder,
   meldungszeilen, vorgabe, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
 import { knotenname } from './cad_modell.js';
@@ -36,6 +36,7 @@ import { cadZeile, schalterzeile } from './cad_palette.js';
 import { auswahl, el } from './dom.js';
 import { aktiverLastfall, lastfallWaehlen, lastfallZeile } from './lastfaelle.js';
 import { t } from './sprache.js';
+import { gebaeudeFelder, genommen, quellenschalter } from './sw_last.js';
 import { ausVorlage, feldangabe, katalog, stellung } from './zustand.js';
 
 /**
@@ -156,9 +157,10 @@ function materialWahl(art, z, bringt, gewaehlt, setzen) {
  * Eine Stelle hat nur eine Last auf einer Linie: bis 2026-11-20 zeigte
  * auch eine an einem Knoten das Feld, und eine Zahl darin hielt das System
  * an. Eine Richtung hat in der Ebene nur eine Kraft, im Raum auch ein
- * Moment: es dreht um sie (`gerichtet` im Katalog).
+ * Moment: es dreht um sie (`gerichtet` im Katalog). `ergebnis`: was der
+ * Kern zu einer Last aus einem Gebäude fand (sw_last.js).
  */
-function lastFelder(a, wert, setzen, ort) {
+function lastFelder(a, wert, setzen, ort, ergebnis = null) {
   const amKnoten = ort === 'knoten';
   const aufLinie = ort === 'linie';
   // Zahlen mit Einheit, im System analytisch Vielfache ihres Zeichens (bs_zahlen.js).
@@ -169,7 +171,16 @@ function lastFelder(a, wert, setzen, ort) {
   const richtungen = amKnoten || art.zwang ? alle.filter((x) => knotenrichtungen.includes(x.wert)) : alle;
   const wertFeld = amKnoten ? 'wert' : 'wert_a';
   const text = texte(a.bs.art);
+  // Eine Linienlast kann aus der App «Schnee und Wind» kommen -- im System analytisch nicht.
+  const mitHerkunft = art.verteilt && art.kraft && !amKnoten && wert('aus.quelle') !== undefined;
+  const herkunft = mitHerkunft ? quellenschalter(wert, setzen) : null;
+  if (mitHerkunft && wert('aus.quelle') !== 'hand') {
+    return [herkunft, ...gebaeudeFelder(wert, setzen, {
+      kennung: a.bs.kennung, stab: a.bs.klassen.stabherkunft, imRaum: a.adapter.achsen.length === 3, ergebnis,
+    })];
+  }
   return [
+    herkunft,
     art.gerichtet ? wahlBlock(art.kraft ? t('Richtung') : t('Drehachse'), wahlSchalter({
       werte: mitVar(richtungen, wert('richtung')), gewaehlt: wert('richtung'), setzen: setzen('richtung'),
       titel: art.kraft ? text.kraftrichtung : text.momentrichtung, klasse: '.ist-umbruch',
@@ -528,11 +539,11 @@ function linienEigenschaften(a, z, linien) {
 function lastEigenschaften(a, z, kennungen) {
   const da = kennungen.map((k) => lastVon(z, k));
   // Die Lasten hängen an ihren Linien, nicht in einer Liste -- darum nicht `zugleich`.
-  const wert = (feld) => gemeinsam(da.map((d) => d.last[feld]));
+  const wert = (feld) => gemeinsam(da.map((d) => feldwert(d.last, feld)));
   const setzen = (feld) => (w) => a.aendern((zz) => {
     for (const k of kennungen) {
       const neu = lastVon(zz, k);
-      if (neu) neu.last[feld] = w;
+      if (neu) feldSetzen(neu.last, feld, w);
     }
   });
   const amKnoten = gemeinsam(da.map((d) => Boolean(d.knoten)));
@@ -541,7 +552,9 @@ function lastEigenschaften(a, z, kennungen) {
     lastfallWaehlen(a, a.bs, w);
   }, t('Zu welchem Lastfall die Lasten gehören'))];
   if (amKnoten !== VAR && wert('art') !== VAR) {
-    inhalt.push(...lastFelder(a, wert, setzen, amKnoten ? 'knoten' : 'linie'));
+    const [{ last }] = da;
+    inhalt.push(...lastFelder(a, wert, setzen, amKnoten ? 'knoten' : 'linie',
+      da.length === 1 ? genommen(frischeAntwort(a), last.kennung, last.lastfall) : null));
   } else {
     inhalt.push(el('p.cad-hinweis-klein', { text: t('Verschiedene Arten – ihre Werte einzeln bearbeiten.') }));
   }

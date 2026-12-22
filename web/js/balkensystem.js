@@ -34,8 +34,8 @@ import {
 import { texte } from './bs_texte.js';
 import { UNENDLICH, vielfaches, zahlen } from './bs_zahlen.js';
 import { zeichenbereich } from './bs_zeichnung.js';
-import { einpassung, pfad, umrissVon } from './cad_ansicht.js';
-import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
+import { einpassung, pfad, umrissVon, zahlText } from './cad_ansicht.js';
+import { frischeAntwort, listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
 import {
   auswahl, el, melden, svgEl, zahlfeld,
 } from './dom.js';
@@ -45,6 +45,7 @@ import { groessenZeilen, reihenSchalter } from './profilwahl.js';
 import { diagrammzeilen, lastenKapitel, lastfallWaehlen } from './lastfaelle.js';
 import { rechenwahlZeile } from './nachweise.js';
 import { aufzaehlen, t } from './sprache.js';
+import { ausGebaeude, genommen } from './sw_last.js';
 import {
   ausVorlage, eintragAendern, eintragVon, feldangabe, istSandbox, katalog, kennwertId, naechsterName, neueKennung,
   stellung, zustand,
@@ -120,6 +121,11 @@ export function uebersicht(a) {
   const lasten = [
     ...z.linien.flatMap((l) => l.lasten.map((last) => {
       const la = lastart(art, last.art);
+      if (la.verteilt && la.kraft && ausGebaeude(last)) {
+        const vomKern = genommen(frischeAntwort(a), last.kennung, last.lastfall);
+        return lastzeile(last, t('auf {stab}', { stab: l.kennung }), vomKern
+          ? `${zahlText(vomKern.last, 2)} ${la.einheit} · ${vomKern.name}` : t('noch ohne Wert'));
+      }
       const stelle = la.verteilt ? '' : ` ${stelleText(last)}`;
       return lastzeile(last, t('auf {stab}', { stab: l.kennung }),
         `${la.beschriftung} ${lastwert(la, last.wert_a, last.wert_b)}${stelle}${richtung(last, la)}`);

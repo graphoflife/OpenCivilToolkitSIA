@@ -1,5 +1,5 @@
 ---
-erzeugt: c21706cf0e3d
+erzeugt: ce4783039cff
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -127,6 +127,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
 - [[opencivil.einwirkungen]] – Lasten, die der Ort und die Form eines Gebäudes geben, nach SIA 261:2020.
     - [[opencivil.einwirkungen.herleitung]] – wie ein Gebäude seine Schneelast aufschreibt.
     - [[opencivil.einwirkungen.hilfe]] – was hinter dem Fragezeichen der Kacheln steht.
+    - [[opencivil.einwirkungen.lastwahl]] – eine Last aus Schnee und Wind, wie ein Bauteil sie wählt.
     - [[opencivil.einwirkungen.schnee]] – die Schneelast nach SIA 261:2020, Kap. 5.
     - [[opencivil.einwirkungen.werk]] – ein Gebäude mit seinen Lasten im Rechenwerk.
     - [[opencivil.einwirkungen.wind]] – die Windlast nach SIA 261:2020, Kap. 6.
@@ -323,6 +324,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.programm.windows]] – was das Programm nur unter Windows braucht.
 - [[opencivil.projekt]] – Serialisierbare Beschreibung eines ganzen Projekts.
   - [[opencivil.projekt.aufbau]] – aus der Beschreibung ein Rechenwerk.
+      - [[opencivil.projekt.aufbau.aus_schnee_wind]] – die Lasten eines Bauteils aus Schnee und Wind.
       - [[opencivil.projekt.aufbau.aus_system]] – die Lastfaelle einer Querschnittsanalyse aus einem Balkensystem.
       - [[opencivil.projekt.aufbau.balkensystem]] – ein Balkensystem wird Rechnung.
       - [[opencivil.projekt.aufbau.balkensystem3d]] – ein 3D-Balkensystem wird Rechnung.
@@ -344,6 +346,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.schnee_wind]] – ein Gebäude mit Schnee und Wind wird Rechnung.
       - [[opencivil.projekt.aufbau.setzung]] – eine Setzungsberechnung wird Rechnung.
       - [[opencivil.projekt.aufbau.zeichnung]] – was die Zeichnungen in der Ebene gleich lesen.
+    - [[opencivil.projekt.aus_schnee_wind]] – eine Last, die aus der App «Schnee und Wind» kommt.
     - [[opencivil.projekt.aus_system]] – was eine Querschnittsanalyse aus einem Balkensystem nimmt.
     - [[opencivil.projekt.balkensystem]] – ein 2D-Balkensystem, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.

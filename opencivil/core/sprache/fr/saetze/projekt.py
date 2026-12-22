@@ -1874,8 +1874,8 @@ SAETZE: Dict[str, str] = {
         "ausserhalb von ihm trägt; Einzugsfläche und Einzugsbreite gibt es nicht mehr."):
         (
             "{namen} : à travers [Schnitt:le] du radier passe désormais ce que porte la pression "
-            "sous [Fundamentsohle:le] à l’extérieur de celle-ci ; la surface et la largeur "
-            "d’influence n’existent plus."),
+            "sous [Fundamentsohle:le] à l’extérieur de celle-ci ; la surface et "
+            "[Einflussbreite:le] n’existent plus."),
     (
         "{namen}: In der Bodenplatte liegt über dem Fundament kein Boden: Die Auflast h_A zählt "
         "nicht mehr."):
@@ -1976,4 +1976,27 @@ SAETZE: Dict[str, str] = {
             "36 m de haut et seulement 6 m de profondeur : aucune forme [Norm:du] n’est aussi "
             "élancée, les coefficients sont [Näherung:un]. Et [Wind:le] peut la faire vibrer ; "
             "[Hinweis:un] signale les deux."),
+    "Das Gebäude «{name}» rechnet nicht – warum, steht bei ihm.":
+        "[Gebäude:Le] « {name} » ne se calcule pas – la raison y est indiquée.",
+    "Das gewählte Gebäude gibt es nicht mehr – ein anderes wählen.":
+        "[Gebäude:Le] choisi n’existe plus – en choisir un autre.",
+    "Noch kein Gebäude aus «Schnee und Wind» gewählt.":
+        "Encore [Gebäude:aucun] de « [Schnee:Sg] et [Wind:sg] » choisi.",
+    (
+        "eine Last kommt aus dem Gebäude «{sandbox.name}» der Sandbox. Es beginnt nach jedem Laden"
+        " der Seite neu, und hier rechnete es dann still mit anderem – eine Kopie davon nehmen (⧉)"
+        " und die wählen."):
+        (
+            "[Last:un] vient [Gebäude:du] « {sandbox.name} » de la sandbox. Il recommence à neuf "
+            "à chaque chargement de la page, et ici, on calculerait alors sans bruit avec autre "
+            "chose – en prendre une copie (⧉) et choisir celle-ci."),
+    "Hallenbinder": "[Rahmen:Sg] d’une halle",
+    (
+        "Ein Stahlrahmen unter dem Satteldach einer Halle, alle 5 m einer. Schnee und Wind kommen "
+        "aus der App «Schnee und Wind», mal die Einflussbreite: ändert sich dort die Meereshöhe, "
+        "ändern sich hier die Momente."):
+        (
+            "[Rahmen:Un] en acier sous [Satteldach:le] d’une halle, un tous les 5 m. [Schnee:Le] "
+            "et [Wind:le] viennent de l’app « [Schnee:Sg] et [Wind:sg] », multipliés par "
+            "[Einflussbreite:le] : si [Meereshöhe:le] y change, [Biegemoment:les] changent ici."),
 }

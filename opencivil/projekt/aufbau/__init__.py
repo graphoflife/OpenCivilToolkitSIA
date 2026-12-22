@@ -241,6 +241,12 @@ def _vorab_pruefen(eintrag: Any, wo: str, aufbau: Aufbau, sandboxen: Dict[str, A
         for bezug in eintrag.bezuege():
             sandbox = sandboxen.get(bezug)
             if sandbox is not None:
+                if isinstance(sandbox, SchneeWindEintrag):
+                    raise ProjektFehler(
+                        T("eine Last kommt aus dem Gebäude «{sandbox.name}» der Sandbox. Es "
+                          "beginnt nach jedem Laden der Seite neu, und hier rechnete es dann still "
+                          "mit anderem – eine Kopie davon nehmen (⧉) und die wählen.",
+                          sandbox=sandbox), wo=wo, falsch=True)
                 raise ProjektFehler(
                     T("ein Querschnitt nimmt die {art} «{sandbox.name}». Sie"
                       " beginnt nach jedem Laden der Seite neu, und hier rechnete es dann still "

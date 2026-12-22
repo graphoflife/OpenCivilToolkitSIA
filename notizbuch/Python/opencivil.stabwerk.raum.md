@@ -1,5 +1,5 @@
 ---
-erzeugt: a5052aaafb04
+erzeugt: 4c05d5e43a0d
 art: modul
 tags: [modul]
 ---
@@ -135,6 +135,8 @@ Ob sich die Strecken p1-p2 und q1-q2 im Innern beider treffen.
 
 ## Gebraucht von
 
+- [[opencivil.einwirkungen.lastwahl]]
+- [[opencivil.projekt.aufbau.aus_schnee_wind]]
 - [[opencivil.projekt.aufbau.balkensystem3d]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.stabwerk.art]]

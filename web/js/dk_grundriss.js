@@ -41,6 +41,7 @@ import { festesBild, nachBild, pfad, umrissVon, zahlText } from './cad_ansicht.j
 import { abstand, einheit, flaecheVon, innen, minus } from './cad_modell.js';
 import { el, mitTitel, svgEl, wegDurch } from './dom.js';
 import { t } from './sprache.js';
+import { flaechenlastText } from './sw_last.js';
 
 /** So klein wird eine Stütze im Bild höchstens, in px -- sonst verschwände sie beim Herauszoomen. */
 const STUETZE_MINDESTENS = 7;
@@ -207,16 +208,20 @@ function kreuzkreis(x, y, r) {
 
 /**
  * Die Lasten des Lastfalls `lastfall` (Kennung): ihre Zeichen und, in
- * `namen`, ihre Werte. `orte` und `klasse` wie im Grundriss.
+ * `namen`, ihre Werte. `orte` und `klasse` wie im Grundriss; `antwort` ist
+ * die des Kerns, solange sie zur Zeichnung passt: aus ihr der Wert einer
+ * Last aus Schnee und Wind.
  */
-function lasten(v, decke, lastfall, { orte, klasse, texte, namen }) {
+function lasten(v, decke, lastfall, {
+  orte, klasse, texte, namen, antwort,
+}) {
   const g = svgEl('g', { class: 'dk-lasten' });
   const im = (liste) => (decke[liste] || []).filter((x) => x.lastfall === lastfall);
   for (const p of decke.platten || []) {
     const q = (p.lasten || []).find((x) => x.lastfall === lastfall);
     const punkte = q && orte(p.knoten);
     if (!punkte || punkte.length < 3) continue;
-    const wert = `q = ${zahlText(q.wert, 2)} kN/m²`;
+    const wert = `q = ${flaechenlastText(antwort, q, p.kennung)}`;
     g.append(mitTitel(svgEl('path', { d: pfad(v, punkte), class: 'dk-flaechenlast ist-platte' }),
       [t('Auf der ganzen Platte {name}: {wert}', { name: p.kennung, wert })]));
     // Eine Zeile über dem Namen der Platte -- darunter steht der einer Zone.
@@ -226,12 +231,13 @@ function lasten(v, decke, lastfall, { orte, klasse, texte, namen }) {
   for (const f of im('flaechenlasten')) {
     const punkte = orte(f.knoten);
     if (!punkte || punkte.length < 3) continue;
+    const wert = flaechenlastText(antwort, f, f.kennung);
     g.append(mitTitel(svgEl('path', { d: pfad(v, punkte), class: klasse('dk-flaechenlast', f.kennung) }),
-      [t('Flächenlast {name}: q = {q} kN/m²', { name: f.kennung, q: zahlText(f.wert, 2) }), ...texte(f.kennung)]));
+      [t('Flächenlast {name}: q = {wert}', { name: f.kennung, wert }), ...texte(f.kennung)]));
     // Innen an ihrem oberen Rand: in ihrer Mitte stünde der Wert oft auf dem Namen der Platte.
     const oben = Math.min(...punkte.map((x) => nachBild(v, x)[1]));
     namen.append(text([nachBild(v, beschriftungsort(punkte))[0], oben + 11],
-      `${f.kennung} · ${zahlText(f.wert, 2)} kN/m²`, 'dk-name ist-last'));
+      `${f.kennung} · ${wert}`, 'dk-name ist-last'));
   }
   for (const l of im('linienlasten')) {
     const punkte = orte([l.von, l.bis]);
@@ -372,7 +378,9 @@ export function grundriss(v, decke, daten, {
   }
 
   g.append(flaechen, unter || unterlage(v, daten, was), zonen, umrisse, traeger, lager, stuetzen,
-    ...(lastfall ? [lasten(v, decke, lastfall, { orte, klasse, texte, namen })] : []), schnitte, namen);
+    ...(lastfall ? [lasten(v, decke, lastfall, {
+      orte, klasse, texte, namen, antwort: daten?.veraltet ? null : daten,
+    })] : []), schnitte, namen);
   return g;
 }
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3bb8359f3baa
+erzeugt: 2071f0181002
 art: modul
 tags: [modul]
 ---
@@ -381,6 +381,7 @@ def _ueberhang(ort: Schneeort, q: float) -> Optional[Ueberhang]
 
 - [[opencivil.einwirkungen.herleitung]]
 - [[opencivil.einwirkungen.hilfe]]
+- [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.einwirkungen.werk]]
 - [[opencivil.einwirkungen.wind]]
 - [[opencivil.einwirkungen.windherleitung]]

@@ -1845,7 +1845,7 @@ SAETZE: Dict[str, str] = {
         "ausserhalb von ihm trägt; Einzugsfläche und Einzugsbreite gibt es nicht mehr."):
         (
             "{namen}: attraverso [Schnitt:il] della platea passa ora ciò che porta la pressione "
-            "sotto [Fundamentsohle:il] all’esterno di essa; area e larghezza d’influenza non "
+            "sotto [Fundamentsohle:il] all’esterno di essa; area e [Einflussbreite:sg] non "
             "esistono più."),
     (
         "{namen}: In der Bodenplatte liegt über dem Fundament kein Boden: Die Auflast h_A zählt "
@@ -1947,4 +1947,27 @@ SAETZE: Dict[str, str] = {
             "Alta 36 m e profonda solo 6 m: nessuna forma [Norm:del] è così snella, i coefficienti"
             " sono [Näherung:un]. E [Wind:il] può farla vibrare; [Hinweis:un] segnala entrambe le "
             "cose."),
+    "Das Gebäude «{name}» rechnet nicht – warum, steht bei ihm.":
+        "[Gebäude:Il] «{name}» non si calcola – il motivo è indicato lì.",
+    "Das gewählte Gebäude gibt es nicht mehr – ein anderes wählen.":
+        "[Gebäude:Il] scelto non esiste più – sceglierne un altro.",
+    "Noch kein Gebäude aus «Schnee und Wind» gewählt.":
+        "Ancora [Gebäude:nessun] di «[Schnee:Sg] e [Wind:sg]» scelto.",
+    (
+        "eine Last kommt aus dem Gebäude «{sandbox.name}» der Sandbox. Es beginnt nach jedem Laden"
+        " der Seite neu, und hier rechnete es dann still mit anderem – eine Kopie davon nehmen (⧉)"
+        " und die wählen."):
+        (
+            "[Last:un] viene [Gebäude:dal] «{sandbox.name}» della sandbox. Ricomincia da capo a "
+            "ogni caricamento della pagina, e qui si calcolerebbe allora in silenzio con altro – "
+            "prenderne una copia (⧉) e scegliere quella."),
+    "Hallenbinder": "[Rahmen:Sg] di capannone",
+    (
+        "Ein Stahlrahmen unter dem Satteldach einer Halle, alle 5 m einer. Schnee und Wind kommen "
+        "aus der App «Schnee und Wind», mal die Einflussbreite: ändert sich dort die Meereshöhe, "
+        "ändern sich hier die Momente."):
+        (
+            "[Rahmen:Un] in acciaio sotto [Satteldach:il] di un capannone, uno ogni 5 m. "
+            "[Schnee:Il] e [Wind:il] vengono dall’app «[Schnee:Sg] e [Wind:sg]», moltiplicati per "
+            "[Einflussbreite:il]: se lì cambia [Meereshöhe:il], qui cambiano [Biegemoment:i]."),
 }

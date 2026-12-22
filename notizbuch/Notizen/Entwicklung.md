@@ -7,6 +7,38 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Schnee und Wind, dritter Teil: die Last im Tragwerk
+
+Eine Linienlast im 2D- und 3D-Balkensystem und eine Flächenlast in der Decke
+kann ihren Wert jetzt aus der App «Schnee und Wind» nehmen. Man stellt
+«Woher» auf Schnee oder Wind, wählt das Gebäude und die Fläche und am Stab
+die Einflussbreite: 1.26 kN/m² mal 5 m gibt 6.3 kN/m. Ändert sich im Gebäude
+die Meereshöhe, ändern sich die Momente mit; eine abgetippte Zahl bliebe
+unbemerkt stehen. Das Beispiel ist der «Hallenbinder».
+
+Warum so gebaut:
+
+- **Der Wert wird nie gespeichert.** In der Datei steht nur, woher er kommt.
+  Die Seite zeigt die Zahl des Kerns und, solange er rechnet, keine.
+- **Die Zahl von Hand bleibt daneben stehen.** Wer zurück auf «von Hand»
+  stellt, hat wieder, was er getippt hatte.
+- **Druck ist positiv, Sog negativ,** wie in der App – auch wenn die Achse
+  des Stabs andersherum läuft. Welche Seite des Stabs aussen liegt, weiss
+  das System nicht; darum nimmt der Kern an, dass es steht wie das Bild der
+  App, und «umgekehrt» dreht es um. Die Regel steht in [[Annahmen]].
+- **Fehlt etwas, steht es an der Last,** grau: kein Gebäude gewählt, das
+  Gebäude gelöscht, der Wind dort ausgeschaltet. Das System rechnet dann
+  nicht, statt eine Last still wegzulassen.
+- **Ein Gebäude, das eine Last braucht,** lässt sich nicht löschen, wie ein
+  Querschnitt, den ein System nimmt.
+- **Im System analytisch gibt es die Wahl nicht:** dort rechnet man mit
+  Vielfachen von q, nicht mit kN/m.
+
+Die Datenfassung steigt auf 11. Eine Last aus einer älteren Datei ist von
+Hand, mit ihrer Zahl.
+
+---
+
 ## 2026-12-22 · Schnee und Wind, zweiter Teil: der Wind
 
 Die App rechnet jetzt auch die Windlast nach SIA 261:2020, Kap. 6 und

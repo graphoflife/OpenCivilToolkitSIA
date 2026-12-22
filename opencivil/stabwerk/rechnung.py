@@ -73,6 +73,7 @@ from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Quelle, WertDef
 from opencivil.material.arten import rollen
+from opencivil.einwirkungen.lastwahl import GenommeneLast
 from opencivil.material.basis import Baustoff, Baustoffart, erdbeschleunigung, mit_index
 from opencivil.stabwerk import herleitung
 from opencivil.stabwerk import eben, modell
@@ -303,12 +304,14 @@ class Stabwerksrechnung(Rechenobjekt):
     def __init__(self, *, name: str, kennung: str, praefix: str, system: Any,
                  paare: Mapping[str, Tuple[str, Stabmaterial]], meldungen: Sequence[Meldung],
                  querschnitte: Sequence[Stabquerschnitt],
-                 eigengewicht: Optional[str] = None) -> None:
+                 eigengewicht: Optional[str] = None,
+                 aus_schnee_wind: Sequence[GenommeneLast] = ()) -> None:
         """
         ``system`` ohne Steifigkeiten, wie die Beschreibung es baut;
         ``paare`` je tragenden Stab die Kennung seines Querschnitts und sein
         Material; ``eigengewicht`` der Lastfall, der das Eigengewicht der
-        Staebe bekommt.
+        Staebe bekommt; ``aus_schnee_wind`` die Lasten des Systems, die aus
+        einem Gebaeude der App «Schnee und Wind» kommen.
         """
         super().__init__(name, kennung, praefix)
         self.system = system
@@ -316,6 +319,7 @@ class Stabwerksrechnung(Rechenobjekt):
         self.meldungen = list(meldungen)
         self.querschnitte = list(querschnitte)
         self.eigengewicht = eigengewicht
+        self.aus_schnee_wind = tuple(aus_schnee_wind)
         self.flaechen: Dict[str, Dict[str, str]] = {}
         """Je Querschnitt die Wert-IDs seiner :attr:`KENNWERTE` -- eine Analyse im Raum mit ``I_yz``."""
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 236cbac7d2d0
+erzeugt: e6077e67ba85
 art: modul
 tags: [modul]
 ---
@@ -68,6 +68,7 @@ in einer Datei von ueber tausend Zeilen.
 
 ## Module
 
+- [[opencivil.projekt.aufbau.aus_schnee_wind]] – die Lasten eines Bauteils aus Schnee und Wind.
 - [[opencivil.projekt.aufbau.aus_system]] – die Lastfaelle einer Querschnittsanalyse aus einem Balkensystem.
 - [[opencivil.projekt.aufbau.balkensystem]] – ein Balkensystem wird Rechnung.
 - [[opencivil.projekt.aufbau.balkensystem3d]] – ein 3D-Balkensystem wird Rechnung.

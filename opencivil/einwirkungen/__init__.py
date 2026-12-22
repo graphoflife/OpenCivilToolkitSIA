@@ -7,6 +7,7 @@ opencivil/einwirkungen -- Lasten, die der Ort und die Form eines Gebäudes geben
     werk.py         ein Gebäude mit seinen Lasten im Rechenwerk
     herleitung.py   wie es den Schnee aufschreibt
     windherleitung.py  und den Wind
+    lastwahl.py     welche Last ein Stab oder eine Decke davon nimmt
     hilfe.py        was hinter dem Fragezeichen der Kacheln steht
 
 Einen Nachweis führt hier nichts: Schnee und Wind sind Einwirkungen für andere

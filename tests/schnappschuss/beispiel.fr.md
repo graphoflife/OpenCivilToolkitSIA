@@ -1,6 +1,6 @@
 # Beispiel
 
-260 calculs effectués, 391 valeurs déterminées.
+274 calculs effectués, 404 valeurs déterminées.
 
 ## Développement
 
@@ -138,6 +138,20 @@ $$
 
 $$
 \varepsilon_{ud} = 4.5\,\%
+$$
+
+### Acier de construction : S355
+
+**Module d’élasticité de l’acier de construction** *(SIA 263:2013, 3.2.2.1)*
+
+$$
+E_a = 210000\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Masse volumique de l’acier de construction** *(SIA 263:2013, 3.2.2.1)*
+
+$$
+\rho_a = 7850\,\mathrm{kg}/\mathrm{m}^{3}
 $$
 
 ### Liquide : Eau
@@ -2416,6 +2430,415 @@ Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 2.29 mm �
 | $\sum F_x$ | $12.000$ | $-12.000$ | $0.000$ | kN |
 | $\sum F_z$ | $-165.000$ | $165.000$ | $0.000$ | kN |
 | $\sum M_0$ | $-519.000$ | $519.000$ | $0.000$ | kNm |
+
+### Système de poutres : Cadre d’une halle
+
+**Aire de la section, « HEA 300 » (HEA 300, autour de y, l’axe fort)**
+
+$$
+\begin{aligned}
+  A &= 2 \cdot b \cdot t_f + \left(h - 2 \cdot t_f\right) \cdot t_w + 4 \cdot 0.2146 \cdot \left(r\right)^{2} \\
+  &= 2 \cdot 300\,\mathrm{mm} \cdot 14\,\mathrm{mm} + \left(290\,\mathrm{mm} - 2 \cdot 14\,\mathrm{mm}\right) \cdot 8.5\,\mathrm{mm} + 4 \cdot 0.2146 \cdot \left(27\,\mathrm{mm}\right)^{2} \\
+  &= 112.53\,\mathrm{cm}^{2}
+\end{aligned}
+$$
+
+**Moment d’inertie autour de y, « HEA 300 » (HEA 300, autour de y, l’axe fort)**
+
+$$
+\begin{aligned}
+  I_y &= \frac{t_w \cdot \left(h - 2 \cdot t_f\right)^{3}}{12} + \frac{b \cdot \left(t_f\right)^{3}}{6} + \frac{b \cdot t_f \cdot \left(h - t_f\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(r\right)^{4} + 0.2146 \cdot \left(r\right)^{2} \cdot \left(\frac{h}{2} - t_f - 0.2234 \cdot r\right)^{2}\right) \\
+  &= \frac{8.5\,\mathrm{mm} \cdot \left(290\,\mathrm{mm} - 2 \cdot 14\,\mathrm{mm}\right)^{3}}{12} + \frac{300\,\mathrm{mm} \cdot \left(14\,\mathrm{mm}\right)^{3}}{6} + \frac{300\,\mathrm{mm} \cdot 14\,\mathrm{mm} \cdot \left(290\,\mathrm{mm} - 14\,\mathrm{mm}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(27\,\mathrm{mm}\right)^{4} + 0.2146 \cdot \left(27\,\mathrm{mm}\right)^{2} \cdot \left(\frac{290\,\mathrm{mm}}{2} - 14\,\mathrm{mm} - 0.2234 \cdot 27\,\mathrm{mm}\right)^{2}\right) \\
+  &= 18263.48\,\mathrm{cm}^{4}
+\end{aligned}
+$$
+
+**Rigidité axiale, « HEA 300 » en S355**
+
+$$
+EA = E_a \cdot A = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 112.53\,\mathrm{cm}^{2} = 2363\,\mathrm{MN}
+$$
+
+**Rigidité à la flexion, « HEA 300 » en S355**
+
+$$
+EI = E_a \cdot I_y = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 18263.48\,\mathrm{cm}^{4} = 38353\,\mathrm{kNm}^{2}
+$$
+
+**Accélération de la pesanteur pour le poids propre (selon l’utilisateur)**
+
+$$
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+$$
+
+**Poids propre, « HEA 300 » en S355**
+
+$$
+g_k = \rho_a \cdot g \cdot A = 7850\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} \cdot 112.53\,\mathrm{cm}^{2} = 0.88\,\mathrm{kN}/\mathrm{m}
+$$
+
+> **Hypothèse:** Rigidité : E\_cm du béton, E\_a de l’acier de construction ou le E d’un matériau propre ; pour une section issue d’une dalle ou d’une analyse de section, au choix son E\_eq sous N et M, une rigidité sécante (SIA 262:2025, 4.1.4.1.2). Calculé sur la section non fissurée, comme la norme le prévoit en général pour l’analyse (4.1.4.1.3), mais sans l’armature et sans déformation de cisaillement. Équilibre sur le système non déformé (théorie du 1er ordre) : cela vaut tant que les effets du 2e ordre restent faibles (4.1.3.2.2). Les éléments comprimés élancés sont à vérifier selon 4.3.7 ; une inclinaison selon 4.1.3.2.3, (17) peut être introduite comme une charge horizontale.
+
+> **Hypothèse:** Chaque barre mesure la flèche w depuis la droite entre ses extrémités. La norme la mesure depuis les appuis (SIA 262:2025, 4.4.3.1.1), pour un porte-à-faux sur le double de la longueur (SIA 260:2013, 1.2.2) : c’est pareil seulement là où une barre va d’appui en appui – un nœud dans la travée ou un porte-à-faux donnent ici moins. Et w vaut à court terme pour la section non fissurée, la borne inférieure (SIA 262:2025, 4.4.3.2.2) ; les fissures et le fluage ne sont pas pris en compte.
+
+**Barres**
+
+| Barre | Nœuds | $L\ [\mathrm{m}]$ | $\alpha\ [°]$ | Section | $EA\ [\mathrm{MN}]$ | $EI\ [\mathrm{kNm}^{2}]$ | Articulation | Appui linéaire |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | K1 – K2 | $6.000$ | $90.0$ | HEA 300 | $2363$ | $38353$ | – | – |
+| L2 | K2 – K3 | $11.705$ | $20.0$ | HEA 300 | $2363$ | $38353$ | – | – |
+| L3 | K3 – K4 | $5.657$ | $-45.0$ | HEA 300 | $2363$ | $38353$ | – | – |
+| L4 | K4 – K5 | $6.000$ | $-90.0$ | HEA 300 | $2363$ | $38353$ | – | – |
+
+**Appui**
+
+| Appui | Nœuds | $x$ | $z$ | $\varphi$ |
+| ---: | ---: | ---: | ---: | ---: |
+| A1 | K1 | fixe | fixe | fixe |
+| A2 | K5 | fixe | fixe | fixe |
+
+La charge linéique est la charge surfacique multipliée par la largeur d’influence. La neige agit verticalement par m en plan, le vent perpendiculairement à la barre : la pression est positive, la succion négative.
+
+**Charges dues à la neige et au vent**
+
+| Charge | Origine | Charge surfacique [kN/m²] | Largeur d’influence [m] | Charge linéique [kN/m] |
+| ---: | ---: | ---: | ---: | ---: |
+| P3 | Halle avec toiture à deux versants – Vent 0°, de gauche : Paroi gauche, pression maximale | $0.63$ | $5.00$ | $3.16$ |
+| P1 | Halle avec toiture à deux versants – Neige, uniforme : Toiture, côté gauche | $1.26$ | $5.00$ | $6.30$ |
+| P4 | Halle avec toiture à deux versants – Vent 0°, de gauche : Toiture, gauche, avant, pression maximale | $0.36$ | $5.00$ | $1.80$ |
+| P2 | Halle avec toiture à deux versants – Neige, uniforme : Toiture, côté droit | $0.63$ | $5.00$ | $3.15$ |
+| P5 | Halle avec toiture à deux versants – Vent 0°, de gauche : Toiture, droite, avant, pression maximale | $-0.41$ | $5.00$ | $-2.03$ |
+| P6 | Halle avec toiture à deux versants – Vent 0°, de gauche : Paroi droite, pression maximale | $-0.23$ | $5.00$ | $-1.13$ |
+
+**Matrice de rigidité d’une barre, dans ses axes**
+
+$$
+\mathbf{k} = \begin{bmatrix} \frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0 \\ 0 & \frac{12EI}{L^3} & \frac{6EI}{L^2} & 0 & -\frac{12EI}{L^3} & \frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{4EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{2EI}{L} \\ -\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0 \\ 0 & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 & \frac{12EI}{L^3} & -\frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix}
+$$
+
+**Des axes du système à ceux de la barre**
+
+$$
+\mathbf{d} = \mathbf{T} \cdot \mathbf{d}_{glob} \qquad \mathbf{T} = \begin{bmatrix} \mathbf{R} & \mathbf{0} \\ \mathbf{0} & \mathbf{R} \end{bmatrix} \qquad \mathbf{R} = \begin{bmatrix} \cos\alpha & \sin\alpha & 0 \\ -\sin\alpha & \cos\alpha & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+**Forces nodales équivalentes en travail des charges sur une barre**
+
+$$
+f_i = \int_0^L N_i(x) \cdot p(x)\,\mathrm{d}x + \int_0^L N_i'(x) \cdot m(x)\,\mathrm{d}x + \sum_j N_i(a_j) \cdot P_j + \sum_j N_i'(a_j) \cdot M_j
+$$
+
+**Matrice de rigidité globale et système d’équations**
+
+$$
+\mathbf{K} = \sum_{\text{Stäbe}} \mathbf{T}^{\mathsf{T}} \cdot \mathbf{k} \cdot \mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}
+$$
+
+**Matrice de rigidité L1, L = 6.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L1}} = \begin{bmatrix} 393847 & 0 & 0 & -393847 & 0 & 0 \\ 0 & 2131 & 6392 & 0 & -2131 & 6392 \\ 0 & 6392 & 25569 & 0 & -6392 & 12784 \\ -393847 & 0 & 0 & 393847 & 0 & 0 \\ 0 & -2131 & -6392 & 0 & 2131 & -6392 \\ 0 & 6392 & 12784 & 0 & -6392 & 25569 \end{bmatrix}
+$$
+
+**Matrice de rigidité L2, L = 11.705 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L2}} = \begin{bmatrix} 201892 & 0 & 0 & -201892 & 0 & 0 \\ 0 & 287.0 & 1680 & 0 & -287.0 & 1680 \\ 0 & 1680 & 13107 & 0 & -1680 & 6553 \\ -201892 & 0 & 0 & 201892 & 0 & 0 \\ 0 & -287.0 & -1680 & 0 & 287.0 & -1680 \\ 0 & 1680 & 6553 & 0 & -1680 & 13107 \end{bmatrix}
+$$
+
+**Matrice de rigidité L3, L = 5.657 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L3}} = \begin{bmatrix} 417738 & 0 & 0 & -417738 & 0 & 0 \\ 0 & 2542 & 7191 & 0 & -2542 & 7191 \\ 0 & 7191 & 27120 & 0 & -7191 & 13560 \\ -417738 & 0 & 0 & 417738 & 0 & 0 \\ 0 & -2542 & -7191 & 0 & 2542 & -7191 \\ 0 & 7191 & 13560 & 0 & -7191 & 27120 \end{bmatrix}
+$$
+
+**Matrice de rigidité L4, L = 6.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L4}} = \begin{bmatrix} 393847 & 0 & 0 & -393847 & 0 & 0 \\ 0 & 2131 & 6392 & 0 & -2131 & 6392 \\ 0 & 6392 & 25569 & 0 & -6392 & 12784 \\ -393847 & 0 & 0 & 393847 & 0 & 0 \\ 0 & -2131 & -6392 & 0 & 2131 & -6392 \\ 0 & 6392 & 12784 & 0 & -6392 & 25569 \end{bmatrix}
+$$
+
+**Efforts intérieurs à partir des forces aux extrémités de la barre**
+
+$$
+N(0) = -s_{u,a} \qquad V(0) = s_{v,a} \qquad M(0) = -s_{\theta,a} \qquad \frac{\mathrm{d}N}{\mathrm{d}x} = -p_x \qquad \frac{\mathrm{d}V}{\mathrm{d}x} = p_y \qquad \frac{\mathrm{d}M}{\mathrm{d}x} = V - m
+$$
+
+**Déformée et déplacement longitudinal**
+
+$$
+v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}
+$$
+
+9 inconnues : 1. u\_x(K2), 2. u\_z(K2), 3. φ(K2), 4. u\_x(K3), 5. u\_z(K3), 6. φ(K3), 7. u\_x(K4), 8. u\_z(K4), 9. φ(K4).
+
+**Matrice de rigidité globale (kN, m)**
+
+$$
+\mathbf{K} = \begin{bmatrix} 180477 & 64749 & 5818 & -178347 & -64749 & -574.0 & 0 & 0 & 0 \\ 64749 & 417679 & 1579 & -64749 & -23832 & 1579 & 0 & 0 & 0 \\ 5818 & 1579 & 38676 & 574.0 & -1579 & 6553 & 0 & 0 & 0 \\ -178347 & -64749 & 574.0 & 388487 & -142849 & 5659 & -210140 & 207598 & 5085 \\ -64749 & -23832 & -1579 & -142849 & 233972 & 3506 & 207598 & -210140 & 5085 \\ -574.0 & 1579 & 6553 & 5659 & 3506 & 40227 & -5085 & -5085 & 13560 \\ 0 & 0 & 0 & -210140 & 207598 & -5085 & 212271 & -207598 & 1307 \\ 0 & 0 & 0 & 207598 & -210140 & -5085 & -207598 & 603987 & -5085 \\ 0 & 0 & 0 & 5085 & 5085 & 13560 & 1307 & -5085 & 52689 \end{bmatrix}
+$$
+
+#### Cas de charge « Poids propre »
+
+**Vecteur des charges (kN, kNm) et solution (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -7.820 \\ -9.478 \\ 0 \\ -7.668 \\ 7.812 \\ 0 \\ -5.148 \\ 1.666 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -5.969 \cdot 10^{-4} \\ -2.539 \cdot 10^{-5} \\ -3.175 \cdot 10^{-4} \\ -3.574 \cdot 10^{-5} \\ -0.001624 \\ 5.754 \cdot 10^{-4} \\ 0.001541 \\ -2.701 \cdot 10^{-5} \\ 2.928 \cdot 10^{-6} \end{bmatrix}
+$$
+
+**Déplacements des nœuds**
+
+| Nœuds | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $-0.60$ | $-0.03$ | $-0.317$ |
+| K3 | $-0.04$ | $-1.62$ | $0.575$ |
+| K4 | $1.54$ | $-0.03$ | $0.003$ |
+| K5 | $0.00$ | $0.00$ | $0.000$ |
+
+**Efforts intérieurs aux extrémités des barres**
+
+| Barre | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-12.6$ | $-3.3$ | $7.9$ | $-7.3$ | $-3.3$ | $-11.9$ |
+| L2 | $-5.6$ | $5.8$ | $-11.9$ | $-2.1$ | $-3.9$ | $-1.2$ |
+| L3 | $-4.4$ | $0.2$ | $-1.2$ | $-8.0$ | $-3.3$ | $-9.9$ |
+| L4 | $-8.0$ | $3.3$ | $-9.9$ | $-13.3$ | $3.3$ | $9.9$ |
+
+**Réactions d’appui, agissant sur la structure porteuse**
+
+| Appui | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $3.3$ | $12.6$ | $-7.9$ |
+| A2 (K5) | $-3.3$ | $13.3$ | $9.9$ |
+
+**Valeurs extrêmes**
+
+| Barre | Grandeur | minimum | $x\ [\mathrm{m}]$ | plus grand | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-12.6\ \mathrm{kN}$ | $0.00$ | $-7.3\ \mathrm{kN}$ | $6.00$ |
+| L1 | $V$ | $-3.3\ \mathrm{kN}$ | $0.00$ | $-3.3\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $-11.9\ \mathrm{kNm}$ | $6.00$ | $7.9\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $-0.33\ \mathrm{mm}$ | $4.22$ | $0.03\ \mathrm{mm}$ | $0.55$ |
+| L2 | $N$ | $-5.6\ \mathrm{kN}$ | $0.00$ | $-2.1\ \mathrm{kN}$ | $11.70$ |
+| L2 | $V$ | $-3.9\ \mathrm{kN}$ | $11.70$ | $5.8\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $-11.9\ \mathrm{kNm}$ | $0.00$ | $8.2\ \mathrm{kNm}$ | $6.96$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $2.41\ \mathrm{mm}$ | $6.52$ |
+| L3 | $N$ | $-8.0\ \mathrm{kN}$ | $5.66$ | $-4.4\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $-3.3\ \mathrm{kN}$ | $5.66$ | $0.2\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $-9.9\ \mathrm{kNm}$ | $5.66$ | $-1.1\ \mathrm{kNm}$ | $0.35$ |
+| L3 | $w$ | $-0.38\ \mathrm{mm}$ | $3.41$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L4 | $N$ | $-13.3\ \mathrm{kN}$ | $6.00$ | $-8.0\ \mathrm{kN}$ | $0.00$ |
+| L4 | $V$ | $3.3\ \mathrm{kN}$ | $0.00$ | $3.3\ \mathrm{kN}$ | $0.00$ |
+| L4 | $M$ | $-9.9\ \mathrm{kNm}$ | $0.00$ | $9.9\ \mathrm{kNm}$ | $6.00$ |
+| L4 | $w$ | $-0.15\ \mathrm{mm}$ | $1.27$ | $0.15\ \mathrm{mm}$ | $4.74$ |
+
+Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 2.41 mm à x = 6.52 m.
+
+**Contrôle de l’équilibre (moment autour de l’origine)**
+
+|  | Charges | Appui | Somme |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-25.936$ | $25.936$ | $0.000$ | kN |
+| $\sum M_0$ | $-201.327$ | $201.327$ | $0.000$ | kNm |
+
+#### Cas de charge « Neige »
+
+**Vecteur des charges (kN, kNm) et solution (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -34.66 \\ -63.55 \\ 0 \\ -40.96 \\ 59.34 \\ 0 \\ -6.302 \\ 4.201 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} -0.001470 \\ -1.189 \cdot 10^{-4} \\ -0.002455 \\ 0.001594 \\ -0.008863 \\ 0.003852 \\ 0.01025 \\ -8.911 \cdot 10^{-5} \\ -4.730 \cdot 10^{-4} \end{bmatrix}
+$$
+
+**Déplacements des nœuds**
+
+| Nœuds | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $-1.47$ | $-0.12$ | $-2.455$ |
+| K3 | $1.59$ | $-8.86$ | $3.852$ |
+| K4 | $10.25$ | $-0.09$ | $-0.473$ |
+| K5 | $0.00$ | $0.00$ | $0.000$ |
+
+**Efforts intérieurs aux extrémités des barres**
+
+| Barre | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-46.8$ | $-18.8$ | $40.8$ | $-46.8$ | $-18.8$ | $-72.2$ |
+| L2 | $-33.7$ | $37.6$ | $-72.2$ | $-10.0$ | $-27.6$ | $-13.6$ |
+| L3 | $-29.2$ | $-2.6$ | $-13.6$ | $-38.1$ | $-11.5$ | $-53.5$ |
+| L4 | $-35.1$ | $18.8$ | $-53.5$ | $-35.1$ | $18.8$ | $59.5$ |
+
+**Réactions d’appui, agissant sur la structure porteuse**
+
+| Appui | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $18.8$ | $46.8$ | $-40.8$ |
+| A2 (K5) | $-18.8$ | $35.1$ | $59.5$ |
+
+**Valeurs extrêmes**
+
+| Barre | Grandeur | minimum | $x\ [\mathrm{m}]$ | plus grand | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-46.8\ \mathrm{kN}$ | $0.00$ | $-46.8\ \mathrm{kN}$ | $0.00$ |
+| L1 | $V$ | $-18.8\ \mathrm{kN}$ | $0.00$ | $-18.8\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $-72.2\ \mathrm{kNm}$ | $6.00$ | $40.8\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $-2.29\ \mathrm{mm}$ | $4.09$ | $0.03\ \mathrm{mm}$ | $0.24$ |
+| L2 | $N$ | $-33.7\ \mathrm{kN}$ | $0.00$ | $-10.0\ \mathrm{kN}$ | $11.70$ |
+| L2 | $V$ | $-27.6\ \mathrm{kN}$ | $11.70$ | $37.6\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $-72.2\ \mathrm{kNm}$ | $0.00$ | $54.7\ \mathrm{kNm}$ | $6.75$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $16.52\ \mathrm{mm}$ | $6.39$ |
+| L3 | $N$ | $-38.1\ \mathrm{kN}$ | $5.66$ | $-29.2\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $-11.5\ \mathrm{kN}$ | $5.66$ | $-2.6\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $-53.5\ \mathrm{kNm}$ | $5.66$ | $-13.6\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $-2.99\ \mathrm{mm}$ | $3.16$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L4 | $N$ | $-35.1\ \mathrm{kN}$ | $0.00$ | $-35.1\ \mathrm{kN}$ | $0.00$ |
+| L4 | $V$ | $18.8\ \mathrm{kN}$ | $0.00$ | $18.8\ \mathrm{kN}$ | $0.00$ |
+| L4 | $M$ | $-53.5\ \mathrm{kNm}$ | $0.00$ | $59.5\ \mathrm{kNm}$ | $6.00$ |
+| L4 | $w$ | $-0.63\ \mathrm{mm}$ | $1.10$ | $1.10\ \mathrm{mm}$ | $4.58$ |
+
+Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 16.52 mm à x = 6.39 m.
+
+**Contrôle de l’équilibre (moment autour de l’origine)**
+
+|  | Charges | Appui | Somme |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-81.927$ | $81.927$ | $0.000$ | kN |
+| $\sum M_0$ | $-545.127$ | $545.127$ | $0.000$ | kNm |
+
+#### Cas de charge « Vent »
+
+**Vecteur des charges (kN, kNm) et solution (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 13.09 \\ -9.927 \\ -11.13 \\ 7.671 \\ -5.866 \\ 26.02 \\ 7.445 \\ 4.061 \\ -2.030 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.01565 \\ -1.783 \cdot 10^{-5} \\ -0.003122 \\ 0.01528 \\ 0.001027 \\ 0.001748 \\ 0.01420 \\ -1.196 \cdot 10^{-5} \\ -0.002415 \end{bmatrix}
+$$
+
+**Déplacements des nœuds**
+
+| Nœuds | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $15.65$ | $-0.02$ | $-3.122$ |
+| K3 | $15.28$ | $1.03$ | $1.748$ |
+| K4 | $14.20$ | $-0.01$ | $-2.415$ |
+| K5 | $0.00$ | $0.00$ | $0.000$ |
+
+**Efforts intérieurs aux extrémités des barres**
+
+| Barre | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-7.0$ | $22.9$ | $-69.6$ | $-7.0$ | $3.9$ | $10.7$ |
+| L2 | $1.3$ | $7.9$ | $10.7$ | $1.3$ | $-13.2$ | $-20.0$ |
+| L3 | $-11.4$ | $-6.7$ | $-20.0$ | $-11.4$ | $4.8$ | $-25.6$ |
+| L4 | $-4.7$ | $11.4$ | $-25.6$ | $-4.7$ | $18.2$ | $63.3$ |
+
+**Réactions d’appui, agissant sur la structure porteuse**
+
+| Appui | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $-22.9$ | $7.0$ | $69.6$ |
+| A2 (K5) | $-18.2$ | $4.7$ | $63.3$ |
+
+**Valeurs extrêmes**
+
+| Barre | Grandeur | minimum | $x\ [\mathrm{m}]$ | plus grand | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-7.0\ \mathrm{kN}$ | $0.00$ | $-7.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $V$ | $3.9\ \mathrm{kN}$ | $6.00$ | $22.9\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $-69.6\ \mathrm{kNm}$ | $0.00$ | $10.7\ \mathrm{kNm}$ | $6.00$ |
+| L1 | $w$ | $-2.33\ \mathrm{mm}$ | $2.08$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $1.3\ \mathrm{kN}$ | $0.00$ | $1.3\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-13.2\ \mathrm{kN}$ | $11.70$ | $7.9\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $-20.0\ \mathrm{kNm}$ | $11.70$ | $28.2\ \mathrm{kNm}$ | $4.40$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $9.54\ \mathrm{mm}$ | $5.30$ |
+| L3 | $N$ | $-11.4\ \mathrm{kN}$ | $0.00$ | $-11.4\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $-6.7\ \mathrm{kN}$ | $0.00$ | $4.8\ \mathrm{kN}$ | $5.66$ |
+| L3 | $M$ | $-31.2\ \mathrm{kNm}$ | $3.32$ | $-20.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $-3.09\ \mathrm{mm}$ | $2.87$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L4 | $N$ | $-4.7\ \mathrm{kN}$ | $0.00$ | $-4.7\ \mathrm{kN}$ | $0.00$ |
+| L4 | $V$ | $11.4\ \mathrm{kN}$ | $0.00$ | $18.2\ \mathrm{kN}$ | $6.00$ |
+| L4 | $M$ | $-25.6\ \mathrm{kNm}$ | $0.00$ | $63.3\ \mathrm{kNm}$ | $6.00$ |
+| L4 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $2.05\ \mathrm{mm}$ | $4.03$ |
+
+Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 9.54 mm à x = 5.30 m.
+
+**Contrôle de l’équilibre (moment autour de l’origine)**
+
+|  | Charges | Appui | Somme |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $41.061$ | $-41.061$ | $0.000$ | kN |
+| $\sum F_z$ | $-11.732$ | $11.732$ | $0.000$ | kN |
+| $\sum M_0$ | $-203.500$ | $203.500$ | $0.000$ | kNm |
+
+#### Combinaison « ELU »
+
+1\.35 · Eigengewicht + 1.5 · Schnee + 0.9 · Wind
+
+**Vecteur des charges (kN, kNm) et solution (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 11.78 \\ -71.48 \\ -118.1 \\ 6.904 \\ -77.08 \\ 123.0 \\ 6.701 \\ -12.75 \\ 6.723 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.01107 \\ -2.287 \cdot 10^{-4} \\ -0.006921 \\ 0.01609 \\ -0.01456 \\ 0.008128 \\ 0.03024 \\ -1.809 \cdot 10^{-4} \\ -0.002879 \end{bmatrix}
+$$
+
+**Déplacements des nœuds**
+
+| Nœuds | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $11.07$ | $-0.23$ | $-6.921$ |
+| K3 | $16.09$ | $-14.56$ | $8.128$ |
+| K4 | $30.24$ | $-0.18$ | $-2.879$ |
+| K5 | $0.00$ | $0.00$ | $0.000$ |
+
+**Efforts intérieurs aux extrémités des barres**
+
+| Barre | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-93.6$ | $-12.1$ | $9.2$ | $-86.5$ | $-29.2$ | $-114.7$ |
+| L2 | $-57.0$ | $71.3$ | $-114.7$ | $-16.7$ | $-58.5$ | $-40.0$ |
+| L3 | $-60.1$ | $-9.7$ | $-40.0$ | $-78.2$ | $-17.5$ | $-116.6$ |
+| L4 | $-67.7$ | $43.0$ | $-116.6$ | $-74.8$ | $49.1$ | $159.5$ |
+
+**Réactions d’appui, agissant sur la structure porteuse**
+
+| Appui | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $12.1$ | $93.6$ | $-9.2$ |
+| A2 (K5) | $-49.1$ | $74.8$ | $159.5$ |
+
+**Valeurs extrêmes**
+
+| Barre | Grandeur | minimum | $x\ [\mathrm{m}]$ | plus grand | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-93.6\ \mathrm{kN}$ | $0.00$ | $-86.5\ \mathrm{kN}$ | $6.00$ |
+| L1 | $V$ | $-29.2\ \mathrm{kN}$ | $6.00$ | $-12.1\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $-114.7\ \mathrm{kNm}$ | $6.00$ | $9.2\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $-5.22\ \mathrm{mm}$ | $3.66$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $-57.0\ \mathrm{kN}$ | $0.00$ | $-16.7\ \mathrm{kN}$ | $11.70$ |
+| L2 | $V$ | $-58.5\ \mathrm{kN}$ | $11.70$ | $71.3\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $-114.7\ \mathrm{kNm}$ | $0.00$ | $114.5\ \mathrm{kNm}$ | $6.43$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $36.31\ \mathrm{mm}$ | $6.17$ |
+| L3 | $N$ | $-78.2\ \mathrm{kN}$ | $5.66$ | $-60.1\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $-17.5\ \mathrm{kN}$ | $5.66$ | $-9.7\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $-116.6\ \mathrm{kNm}$ | $5.66$ | $-40.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $-7.74\ \mathrm{mm}$ | $3.07$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L4 | $N$ | $-74.8\ \mathrm{kN}$ | $6.00$ | $-67.7\ \mathrm{kN}$ | $0.00$ |
+| L4 | $V$ | $43.0\ \mathrm{kN}$ | $0.00$ | $49.1\ \mathrm{kN}$ | $6.00$ |
+| L4 | $M$ | $-116.6\ \mathrm{kNm}$ | $0.00$ | $159.5\ \mathrm{kNm}$ | $6.00$ |
+| L4 | $w$ | $-0.85\ \mathrm{mm}$ | $0.84$ | $3.61\ \mathrm{mm}$ | $4.40$ |
+
+Plus grande flèche mesurée depuis la corde d’une barre : L2, w = 36.31 mm à x = 6.17 m.
+
+**Contrôle de l’équilibre (moment autour de l’origine)**
+
+|  | Charges | Appui | Somme |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $36.955$ | $-36.955$ | $0.000$ | kN |
+| $\sum F_z$ | $-168.462$ | $168.462$ | $0.000$ | kN |
+| $\sum M_0$ | $-1272.631$ | $1272.631$ | $0.000$ | kNm |
 
 ### Rupture du sol de fondation : Fundament Stütze
 
@@ -5515,6 +5938,18 @@ $$
 g_{k} = \rho_{sb} \cdot g \cdot A_{\text{Q1}}
 $$
 
+**Aire de la section, « HEA 300 » (HEA 300, autour de y, l’axe fort)**
+
+$$
+A = 2 \cdot b \cdot t_f + \left(h - 2 \cdot t_f\right) \cdot t_w + 4 \cdot 0.2146 \cdot \left(r\right)^{2}
+$$
+
+**Moment d’inertie autour de y, « HEA 300 » (HEA 300, autour de y, l’axe fort)**
+
+$$
+I_y = \frac{t_w \cdot \left(h - 2 \cdot t_f\right)^{3}}{12} + \frac{b \cdot \left(t_f\right)^{3}}{6} + \frac{b \cdot t_f \cdot \left(h - t_f\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(r\right)^{4} + 0.2146 \cdot \left(r\right)^{2} \cdot \left(\frac{h}{2} - t_f - 0.2234 \cdot r\right)^{2}\right)
+$$
+
 ### Méthode des déplacements
 
 **Matrice de rigidité d’une barre, dans ses axes**
@@ -6547,6 +6982,19 @@ Toutes les vérifications effectuées sont satisfaites.
 | Rigidité à la flexion, Unterzug, C30/37 | $EI_{\text{Q2}}$ | $181547$ | kNm² | calculé |
 | Poids propre par mètre, Unterzug, C30/37 | $g_{k,\text{Q2}}$ | $4.5$ | kN/m | calculé |
 | Accélération de la pesanteur | $g$ | $10$ | m/s² | Valeur par défaut |
+| Aire de la section, HEA 300 | $A$ | $112.53$ | cm² | calculé |
+| Moment d’inertie autour de y, HEA 300 | $I_y$ | $18263.48$ | cm⁴ | calculé |
+| Rigidité axiale, HEA 300, S355 | $EA$ | $2363$ | MN | calculé |
+| Rigidité à la flexion, HEA 300, S355 | $EI$ | $38353$ | kNm² | calculé |
+| Poids propre par mètre, HEA 300, S355 | $g_k$ | $0.88$ | kN/m | calculé |
+| Largeur, HEA 300 | $b$ | $300$ | mm | Valeur par défaut |
+| Hauteur, HEA 300 | $h$ | $290$ | mm | Valeur par défaut |
+| Rayon de congé, HEA 300 | $r$ | $27$ | mm | Valeur par défaut |
+| Épaisseur de l’aile, HEA 300 | $t_f$ | $14$ | mm | Valeur par défaut |
+| Épaisseur de l’âme, HEA 300 | $t_w$ | $8.5$ | mm | Valeur par défaut |
+| Accélération de la pesanteur | $g$ | $10$ | m/s² | Valeur par défaut |
+| Module d’élasticité de l’acier de construction | $E_a$ | $210000$ | N/mm² | Valeur par défaut |
+| Masse volumique de l’acier de construction | $\rho_a$ | $7850$ | kg/m³ | Valeur par défaut |
 | Valeur de dimensionnement du module d’élasticité | $E_{cd}$ | $28016$ | N/mm² | calculé |
 | Valeur moyenne du module d’élasticité | $E_{cm}$ | $33620$ | N/mm² | calculé |
 | Déformation spécifique à la fin de la branche ascendante | $\varepsilon_{c1d}$ | $2$ | ‰ | Valeur par défaut |

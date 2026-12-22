@@ -77,7 +77,11 @@ import { KOORDINATEN_GENAU, zahlen } from './bs_zahlen.js';
 import { el, melden, mitTitel, svgEl, wegDurch } from './dom.js';
 import { aktiverLastfall, lastfallFuerNeue, lastfallLeiste } from './lastfaelle.js';
 import { t } from './sprache.js';
+import { ausGebaeude, genommen } from './sw_last.js';
 import { ausVorlage, eintragVon, kernAntwort } from './zustand.js';
+
+/** So hoch ist das Band einer Last aus Schnee und Wind, solange sie keinen Wert hat, px. */
+const OHNE_WERT = 12;
 
 /** Meter statt Millimeter, zwei Werkzeuge, ein Rahmen hängt an seinen Knoten. */
 const EINSTELLUNG = {
@@ -203,7 +207,7 @@ function adapter(kennung) {
       if (zeichnung.achsen) bs.achsen = zeichnung.achsen;
       // Im System analytisch je Linie ihre Länge, genau: «√2·L».
       if (zeichnung.laengen) bs.laengen = zeichnung.laengen;
-      return zeichnung.uebersicht;
+      return { ...zeichnung.uebersicht, aus_schnee_wind: zeichnung.aus_schnee_wind };
     },
     eigenschaften,
     neuEigenschaften,
@@ -337,6 +341,7 @@ function lastAnlegen(a, z, erg) {
   beste.l.lasten.push({
     ...ausVorlage(a.bs.klassen.stablast), kennung, lastfall: lf, art: v.art, richtung: v.richtung,
     wert_a: v.wert_a, wert_b: art.verteilt ? v.wert_b : null,
+    ...(v.aus ? { aus: structuredClone(v.aus) } : {}),
     // Dort, wo geklickt wurde: in % der Linie auf ein Zehntel, im System
     // analytisch als Bruch der Stablänge (bs_zahlen.js).
     ...(art.verteilt ? {} : { stelle: zahlen(a.bs.art).stelle.aus(beste.anteil) }),
@@ -559,9 +564,11 @@ function lastenZeichnen(a, z, lf, lagen) {
     const art = lastart(a.bs.art, last.art);
     return art.verteilt && art.kraft;
   };
+  const ausApp = (last) => verteilteKraft(last) && ausGebaeude(last);
   const betraege = z.linien.flatMap((l) => l.lasten)
     .filter((last) => last.lastfall === lf && verteilteKraft(last))
-    .flatMap((last) => [last.wert_a, last.wert_b ?? last.wert_a].map((w) => Math.abs(za.wert(w))));
+    .flatMap((last) => (ausApp(last) ? [genommen(frischeAntwort(a), last.kennung, lf)?.wert ?? 0]
+      : [last.wert_a, last.wert_b ?? last.wert_a].map(za.wert)).map(Math.abs));
   const pfeil = GROESSE.pfeil / (Math.max(0, ...Object.values(eigen), ...betraege) || 1);
   const schwer = imBild(a.v, lastrichtung(a.bs.art, 'senkrecht').vektor);
   for (const l of z.linien) {
@@ -577,6 +584,17 @@ function lastenZeichnen(a, z, lf, lagen) {
     for (const last of l.lasten) {
       if (last.lastfall !== lf) continue;
       const art = lastart(a.bs.art, last.art);
+      if (ausApp(last)) {
+        // Ohne Wert -- noch nicht gerechnet, oder es fehlt etwas -- ein flaches Band: wählen lässt sie sich.
+        const vomKern = genommen(frischeAntwort(a), last.kennung, lf);
+        const wohin = lastvektor(a, vomKern?.richtung ?? 'senkrecht', achsen);
+        const hoehe = vomKern ? vomKern.wert * pfeil : OHNE_WERT;
+        if (wohin) {
+          ablegen(last.kennung, kraftband(ort(0), ort(1), imBild(a.v, wohin), hoehe, hoehe,
+            vomKern ? wertText(vomKern.last, art.einheit) : t('noch ohne Wert')));
+        }
+        continue;
+      }
       const vektor = lastvektor(a, last.richtung, achsen);
       if (!vektor) continue;
       // Die Achse eines Moments, wo es eine wählt -- in der Ebene dreht es auf den Betrachter zu.

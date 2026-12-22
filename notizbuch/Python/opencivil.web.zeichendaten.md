@@ -1,5 +1,5 @@
 ---
-erzeugt: c00e43ca5293
+erzeugt: ed7352cc6bb9
 art: modul
 tags: [modul]
 ---
@@ -76,7 +76,8 @@ def _balkensystem(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, A
 
 Eben wie im Raum: die knappe Uebersicht, je Querschnitt sein Umriss und
 die Achse, um die sich sein Profil biegt, und je Linie ihre Achsen, die
-die Oberflaeche nicht selbst legt – auch wenn das System nicht rechnet.
+die Oberflaeche nicht selbst legt – auch wenn das System nicht rechnet –,
+und was die Lasten aus Schnee und Wind sind.
 
 ### _analytisch
 

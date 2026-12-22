@@ -1,36 +1,36 @@
 ---
-erzeugt: f11a743e5892
+erzeugt: e748bad02b07
 art: formel
 tags: [formel]
 ---
 > [!warning] Normstelle fehlt noch
 > Sie kommt vom Benutzer und wird im Code eingetragen – von dort steht sie im Bericht und hier.
 
-*In der Herleitung: «Querschnittsfläche, «Träger» (HEB 300, um y, die starke Achse)»*
+*In der Herleitung: «Querschnittsfläche, «HEA 300» (HEA 300, um y, die starke Achse)»*
 
 $$
-A_{\text{Q11}} = 2 \cdot b_{\text{Q11}} \cdot t_{f} + \left(h_{\text{Q11}} - 2 \cdot t_{f}\right) \cdot t_{w} + 4 \cdot 0.2146 \cdot \left(r_{\text{Q11}}\right)^{2}
+A = 2 \cdot b \cdot t_f + \left(h - 2 \cdot t_f\right) \cdot t_w + 4 \cdot 0.2146 \cdot \left(r\right)^{2}
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $b_{\text{Q11}}$ | Breite, Träger | mm | Vorgabe |
-| $t_{f}$ | Flanschdicke, Träger | mm | Vorgabe |
-| $h_{\text{Q11}}$ | Höhe, Träger | mm | Vorgabe |
-| $t_{w}$ | Stegdicke, Träger | mm | Vorgabe |
-| $r_{\text{Q11}}$ | Ausrundung, Träger | mm | Vorgabe |
+| $b$ | Breite, HEA 300 | mm | Vorgabe |
+| $t_f$ | Flanschdicke, HEA 300 | mm | Vorgabe |
+| $h$ | Höhe, HEA 300 | mm | Vorgabe |
+| $t_w$ | Stegdicke, HEA 300 | mm | Vorgabe |
+| $r$ | Ausrundung, HEA 300 | mm | Vorgabe |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \begin{aligned}
-  A_{\text{Q11}} &= 2 \cdot b_{\text{Q11}} \cdot t_{f,\text{Q11}} + \left(h_{\text{Q11}} - 2 \cdot t_{f,\text{Q11}}\right) \cdot t_{w,\text{Q11}} + 4 \cdot 0.2146 \cdot \left(r_{\text{Q11}}\right)^{2} \\
-  &= 2 \cdot 300\,\mathrm{mm} \cdot 19\,\mathrm{mm} + \left(300\,\mathrm{mm} - 2 \cdot 19\,\mathrm{mm}\right) \cdot 11\,\mathrm{mm} + 4 \cdot 0.2146 \cdot \left(27\,\mathrm{mm}\right)^{2} \\
-  &= 149.08\,\mathrm{cm}^{2}
+  A &= 2 \cdot b \cdot t_f + \left(h - 2 \cdot t_f\right) \cdot t_w + 4 \cdot 0.2146 \cdot \left(r\right)^{2} \\
+  &= 2 \cdot 300\,\mathrm{mm} \cdot 14\,\mathrm{mm} + \left(290\,\mathrm{mm} - 2 \cdot 14\,\mathrm{mm}\right) \cdot 8.5\,\mathrm{mm} + 4 \cdot 0.2146 \cdot \left(27\,\mathrm{mm}\right)^{2} \\
+  &= 112.53\,\mathrm{cm}^{2}
 \end{aligned}
 $$
 

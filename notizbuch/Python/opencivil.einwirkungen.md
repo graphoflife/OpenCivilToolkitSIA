@@ -1,5 +1,5 @@
 ---
-erzeugt: ee192d28196b
+erzeugt: 31d9aea6626b
 art: modul
 tags: [modul]
 ---
@@ -14,6 +14,7 @@ windbeiwerte.py die Tabellen 31 bis 41 des Anhangs C
 werk.py         ein Gebäude mit seinen Lasten im Rechenwerk
 herleitung.py   wie es den Schnee aufschreibt
 windherleitung.py  und den Wind
+lastwahl.py     welche Last ein Stab oder eine Decke davon nimmt
 hilfe.py        was hinter dem Fragezeichen der Kacheln steht
 ```
 
@@ -24,6 +25,7 @@ Bauteile, wie der Erddruck.
 
 - [[opencivil.einwirkungen.herleitung]] – wie ein Gebäude seine Schneelast aufschreibt.
 - [[opencivil.einwirkungen.hilfe]] – was hinter dem Fragezeichen der Kacheln steht.
+- [[opencivil.einwirkungen.lastwahl]] – eine Last aus Schnee und Wind, wie ein Bauteil sie wählt.
 - [[opencivil.einwirkungen.schnee]] – die Schneelast nach SIA 261:2020, Kap. 5.
 - [[opencivil.einwirkungen.werk]] – ein Gebäude mit seinen Lasten im Rechenwerk.
 - [[opencivil.einwirkungen.wind]] – die Windlast nach SIA 261:2020, Kap. 6.

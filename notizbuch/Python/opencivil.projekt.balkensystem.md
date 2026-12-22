@@ -1,5 +1,5 @@
 ---
-erzeugt: c2de100dc100
+erzeugt: 7210552573dc
 art: modul
 tags: [modul]
 ---
@@ -212,7 +212,7 @@ Ein Punkt des Systems, in m.
 
 ```python
 @dataclass
-class StablastEintrag(Beschreibung)
+class StablastEintrag(MitHerkunft, Beschreibung)
 ```
 
 Eine Last auf einem Stab, in einem Lastfall – in der Einheit ihrer Art
@@ -229,6 +229,14 @@ ihrem Anfang (Benutzer, 2026-10-23).
 - `wert_b: Optional[float] = bereich(None, heisst='Wert am Ende')`
 - `stelle: float = bereich(50.0, heisst=T('Stelle'), einheit=PROZENT, ab=0.0, bis=100.0)`
 - `projiziert: bool = False` – Senkrecht und waagrecht je Meter Projektion statt je Meter Stab.
+- `aus: StabAusSchneeWindEintrag = teil(StabAusSchneeWindEintrag, heisst=T('Schnee und Wind'))` – Woher der Wert einer Linienlast kommt. Kommt er aus der App «Schnee und Wind», gelten Wert, Richtung und Projektion von dort, nicht die hier.
+
+#### StablastEintrag.aus_schnee_wind
+
+```python
+@property
+def aus_schnee_wind(self) -> bool
+```
 
 #### StablastEintrag.verteilt
 
@@ -445,6 +453,7 @@ Ein Stahlprofil aus der Tabelle, «HEB 300» – gebogen um `achse`, y die stark
 - [[opencivil.core.wahl]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.beton]]
+- [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.felder]]

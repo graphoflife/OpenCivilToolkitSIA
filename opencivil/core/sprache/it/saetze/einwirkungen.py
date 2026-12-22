@@ -429,4 +429,62 @@ SAETZE: Dict[str, str] = {
         (
             "1.0 fino a {bis:g} m di altezza, e con [Wand:pl] o [Rahmen:pl] fino a {hoch:g} m, "
             "finché l’altezza [Gebäude:del] non supera il quadruplo della sua lunghezza ({stelle})"),
+    "Auf dem Dach von «{gebaeude}» liegt der Schnee nur gleichmässig – dieses Lastbild wählen.":
+        (
+            "Sul [Dach:sg] di «{gebaeude}» [Schnee:il] è distribuita solo in modo uniforme – "
+            "scegliere questa disposizione."),
+    "Aussen weniger innen: der grössere der beiden Werte":
+        "Esterno meno interno: il maggiore dei due valori",
+    "Aussen weniger innen: der kleinere der beiden Werte, meist negativ":
+        "Esterno meno interno: il minore dei due valori, di solito negativo",
+    "Bei «{gebaeude}» ist die Windlast ausgeschaltet – dort in der Kachel «Wind» einschalten.":
+        "Per «{gebaeude}» [Windlast:il] è disattivato – attivarlo lì nel riquadro «[Wind:Sg]».",
+    "Den Wert selbst eingeben": "Inserire il valore a mano",
+    (
+        "Der Winddruck eines Gebäudes aus der App «Schnee und Wind»; ändert es sich, ändert sich "
+        "die Last mit"):
+        (
+            "La pressione [Wind:del] su [Gebäude:un] dell’app «[Schnee:Sg] e [Wind:sg]»; se "
+            "cambia, cambia anche [Last:il]"),
+    "Die Achse des Stabs, die am ehesten in Richtung des Winddrucks zeigt":
+        "[Achse:Il] [Stab:del] più vicino alla direzione della pressione [Wind:del]",
+    (
+        "Die Schneelast eines Gebäudes aus der App «Schnee und Wind»; ändert es sich, ändert sich "
+        "die Last mit"):
+        (
+            "[Schneelast:Il] su [Gebäude:un] dell’app «[Schnee:Sg] e [Wind:sg]»; se cambia, cambia"
+            " anche [Last:il]"),
+    "Einflussbreite [m]": "[Einflussbreite:Sg] [m]",
+    "Flächenlast [kN/m²]": "[Flächenlast:Sg] [kN/m²]",
+    (
+        "Für «{gebaeude}» gilt Tabelle {nummer}, und sie hat keinen Wind unter {phi} – eine andere"
+        " Richtung wählen: {richtungen}."):
+        (
+            "Per «{gebaeude}» vale la tabella {nummer}, che non ha [Wind:sg] a {phi} – scegliere "
+            "un’altra direzione: {richtungen}."),
+    "Lastmodell 1: Der Schnee liegt überall":
+        "Schema di [Last:sg] 1: [Schnee:il] è distribuita ovunque",
+    "Lastmodell 2: links liegt nur die Hälfte":
+        "Schema di [Last:sg] 2: a sinistra ne resta solo la metà",
+    "Lastmodell 2: rechts liegt nur die Hälfte":
+        "Schema di [Last:sg] 2: a destra ne resta solo la metà",
+    "Linienlast [kN/m]": "[Linienlast:Sg] [kN/m]",
+    (
+        "Linienlast ist Flächenlast mal Einflussbreite. Schnee wirkt lotrecht je m Grundriss, Wind"
+        " quer zum Stab: Druck ist positiv, Sog negativ."):
+        (
+            "[Linienlast:Il] è [Flächenlast:il] moltiplicato per [Einflussbreite:il]. "
+            "[Schnee:Il] agisce in verticale per m in [Grundriss:sg], [Wind:il] trasversalmente "
+            "all’[Stab:sg]: la pressione è positiva, l’aspirazione negativa."),
+    "Schnee": "[Schnee:Sg]",
+    "Schnee, {bild}: {seite}": "[Schnee:Sg], {bild}: {seite}",
+    "Wind {richtung}: {flaeche}, {druck}": "[Wind:Sg] {richtung}: {flaeche}, {druck}",
+    "Woher": "Origine",
+    "grösster Druck": "pressione massima",
+    "grösster Sog": "aspirazione massima",
+    "in y des Stabs": "in y [Stab:del]",
+    "in z des Stabs": "in z [Stab:del]",
+    "links verweht": "lato sinistro spazzato",
+    "rechts verweht": "lato destro spazzato",
+    "{gebaeude} – {last}": "{gebaeude} – {last}",
 }

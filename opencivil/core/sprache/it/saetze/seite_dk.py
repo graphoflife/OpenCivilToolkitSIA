@@ -47,7 +47,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Flächenlast:Sg] su tutta [Platte:il] [Lastfall:nel] «{name}», positivo verso il "
             "basso – vuoto: nessuno"),
-    "Flächenlast {name}: q = {q} kN/m²": "[Flächenlast:Sg] {name}: q = {q} kN/m²",
     (
         "Flächenlast – ein Umriss im gewählten Lastfall; auf einer ganzen Platte im Fenster der "
         "Platte"):
@@ -219,4 +218,5 @@ SAETZE: Dict[str, str] = {
         "Attraverso quest’area le strisce trasmettono il loro [Last:sg] [Stütze:al] (lucido 39)",
     "Über l_x × l_y verteilt trägt die Platte die Last":
         "[Platte:Il] porta [Last:il] distribuito su l_x × l_y",
+    "Flächenlast {name}: q = {wert}": "[Flächenlast:Sg] {name}: q = {wert}",
 }

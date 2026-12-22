@@ -1,5 +1,5 @@
 ---
-erzeugt: 0e7bf2906cfb
+erzeugt: b547886d5853
 art: modul
 tags: [modul]
 ---
@@ -50,6 +50,7 @@ uebersetzen laesst, steht in `meldungen`, wie die des Rechenkerns.
 - `paare: Dict[str, Tuple[str, str]] = field(default_factory=dict)` – Je tragenden Stab die Kennungen seines Querschnitts und seines Materials.
 - `meldungen: List[Meldung] = field(default_factory=list)`
 - `eigengewicht: Optional[str] = None` – Der Name des Lastfalls, der das Eigengewicht der Staebe bekommt – oder keiner.
+- `genommen: List[GenommeneLast] = field(default_factory=list)` – Die Lasten aus der App «Schnee und Wind».
 
 #### Modell.gueltig
 
@@ -117,7 +118,9 @@ Die Lager, je Richtung gehalten wie beschrieben.
 def stablasten(self, klasse: type) -> None
 ```
 
-Die Lasten auf den Linien, in SI – verteilt ueber die ganze Linie, einzeln an ihrer Stelle.
+Die Lasten auf den Linien, in SI – verteilt ueber die ganze Linie,
+einzeln an ihrer Stelle. Eine aus Schnee und Wind liegt gleichmaessig,
+mit dem Wert und der Richtung, die das Gebaeude ihr gibt.
 
 #### Uebersetzung.knotenlasten
 
@@ -138,7 +141,7 @@ Das Modell, mit den Kombinationen – `system` und `knoten` die Klassen des Rech
 ### modell_von
 
 ```python
-def modell_von(eintrag: BalkensystemEintrag) -> Modell
+def modell_von(eintrag: BalkensystemEintrag, gebaeude: Optional[Gebaeudelasten]=None) -> Modell
 ```
 
 Das Stabwerk zum Rechnen, in SI ([[opencivil.stabwerk.eben]]) –
@@ -266,9 +269,11 @@ Teil sagt, warum.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
+- [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]
 - [[opencivil.projekt.aufbau]]
+- [[opencivil.projekt.aufbau.aus_schnee_wind]]
 - [[opencivil.projekt.aufbau.faelle]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.balkensystem]]

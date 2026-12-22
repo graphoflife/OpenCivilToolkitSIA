@@ -41,6 +41,12 @@
       "bereich": "Baustoffe"
     },
     {
+      "name": "Baustahl",
+      "pfad": "Formelsammlung/Themen/Baustahl.md",
+      "art": "thema",
+      "bereich": "Baustoffe"
+    },
+    {
       "name": "Flüssigkeit",
       "pfad": "Formelsammlung/Themen/Flüssigkeit.md",
       "art": "thema",
@@ -183,12 +189,6 @@
       "pfad": "Formelsammlung/Themen/Erdbeben.md",
       "art": "thema",
       "bereich": "Erdbeben"
-    },
-    {
-      "name": "Baustahl",
-      "pfad": "Formelsammlung/Themen/Baustahl.md",
-      "art": "thema",
-      "bereich": "Baustoffe"
     },
     {
       "name": "Spannstahl",
@@ -2673,7 +2673,7 @@
       "pfad": "Formelsammlung/Formeln/Fläche eines I-Profils.md",
       "art": "formel",
       "zeichen": [
-        "A_{\\text{Q11}}"
+        "A"
       ],
       "themen": [
         "Stabquerschnitte"
@@ -2826,7 +2826,7 @@
       "pfad": "Formelsammlung/Formeln/Flächenträgheitsmoment eines I-Profils um y.md",
       "art": "formel",
       "zeichen": [
-        "I_{y}"
+        "I_y"
       ],
       "themen": [
         "Stabquerschnitte"
@@ -3004,16 +3004,15 @@
       "art": "formel",
       "zeichen": [
         "\\varepsilon_{yd}",
-        "\\varepsilon_{y}",
+        "\\varepsilon_y",
         "\\varepsilon_{pd}",
         "\\varepsilon_{pd}^{\\mathrm{Litze}}",
-        "\\varepsilon_{yp}",
-        "\\varepsilon_y"
+        "\\varepsilon_{yp}"
       ],
       "themen": [
         "Betonstahl",
-        "Kennzahlen",
         "Baustahl",
+        "Kennzahlen",
         "Spannstahl",
         "Profilblechstahl",
         "Stahlspannung aus Rissbreite",
@@ -10287,6 +10286,30 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.einwirkungen.lastwahl",
+      "pfad": "Python/opencivil.einwirkungen.lastwahl.md",
+      "art": "modul",
+      "kurz": "eine Last aus Schnee und Wind, wie ein Bauteil sie wählt.",
+      "stichworte": [
+        "Lastquelle",
+        "Lastbild",
+        "Seite",
+        "Windrichtung",
+        "Windflaeche",
+        "Querachse",
+        "Druckwahl",
+        "Flaechenlast",
+        "schneelast",
+        "windlast",
+        "gegen_die_flaeche",
+        "GenommeneLast",
+        "GenommeneLast.last",
+        "GenommeneLast.wert",
+        "GenommeneLast.name",
+        "schreiben"
+      ]
+    },
+    {
       "name": "opencivil.einwirkungen.schnee",
       "pfad": "Python/opencivil.einwirkungen.schnee.md",
       "art": "modul",
@@ -14123,6 +14146,19 @@
       ]
     },
     {
+      "name": "opencivil.projekt.aufbau.aus_schnee_wind",
+      "pfad": "Python/opencivil.projekt.aufbau.aus_schnee_wind.md",
+      "art": "modul",
+      "kurz": "die Lasten eines Bauteils aus Schnee und Wind.",
+      "stichworte": [
+        "Vektorpunkt",
+        "Gebaeudelasten",
+        "Gebaeudelasten.von",
+        "Gebaeudelasten.am_stab",
+        "Gebaeudelasten.nehmen"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aufbau.aus_system",
       "pfad": "Python/opencivil.projekt.aufbau.aus_system.md",
       "art": "modul",
@@ -14464,6 +14500,20 @@
       ]
     },
     {
+      "name": "opencivil.projekt.aus_schnee_wind",
+      "pfad": "Python/opencivil.projekt.aus_schnee_wind.md",
+      "art": "modul",
+      "kurz": "eine Last, die aus der App «Schnee und Wind» kommt.",
+      "stichworte": [
+        "MitHerkunft",
+        "MitHerkunft.aus_schnee_wind",
+        "AusSchneeWindEintrag",
+        "StabAusSchneeWindEintrag",
+        "RaumstabAusSchneeWindEintrag",
+        "gebaeude_der"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aus_system",
       "pfad": "Python/opencivil.projekt.aus_system.md",
       "art": "modul",
@@ -14494,6 +14544,7 @@
         "Profilachse.traegheit",
         "SystemknotenEintrag",
         "StablastEintrag",
+        "StablastEintrag.aus_schnee_wind",
         "StablastEintrag.verteilt",
         "SystemlinieEintrag",
         "SystemlinieEintrag.stab",
@@ -14609,6 +14660,7 @@
       "kurz": "die Prüfprojekte: das Beispiel und «Jeder Nachweis».",
       "stichworte": [
         "beispiel",
+        "_hallenbinder",
         "jeder_nachweis",
         "pruefprojekt",
         "_decken",
@@ -14806,6 +14858,7 @@
         "_fundament_gewaehlt",
         "schnee_und_wind",
         "gebaeude_im_wind",
+        "lasten_mit_herkunft",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -14830,6 +14883,7 @@
         "DeckenschnittEintrag",
         "DeckendiagrammEintrag",
         "DeckeEintrag",
+        "DeckeEintrag.bezuege",
         "DeckeEintrag.schnittlinien",
         "DeckeEintrag.platte",
         "DeckeEintrag.lager",
@@ -17899,6 +17953,7 @@
         "situation",
         "_wind",
         "_legende",
+        "genommen",
         "katalog"
       ]
     },

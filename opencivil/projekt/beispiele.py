@@ -42,6 +42,7 @@ from opencivil.projekt.materialfelder import erstes_material
 from opencivil.projekt.platte import QuerschnittEintrag
 from opencivil.projekt.projekt import Projekt
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
+from opencivil.projekt.schnee_wind import SchneeWindEintrag
 from opencivil.projekt.skript import VORLAGE
 from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS
 from opencivil.querschnitt.geometrie import Linienart
@@ -156,8 +157,9 @@ def beispiel() -> Projekt:
     # Und die Schneelast auf einer Halle mit Satteldach auf 600 m, links flach
     # genug, dass der Schnee ganz liegen bleibt, rechts so steil, dass die
     # Hälfte abgleitet.
-    projekt.lastgebaeude(T("Halle mit Satteldach"), H_M=600.0, b=30.0, d=15.0, h=10.0, alpha_1=20.0,
-                         alpha_2=45.0)
+    halle = projekt.lastgebaeude(T("Halle mit Satteldach"), H_M=600.0, b=30.0, d=15.0, h=10.0,
+                                 alpha_1=20.0, alpha_2=45.0)
+    _hallenbinder(projekt, halle)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden
@@ -179,6 +181,33 @@ def beispiel() -> Projekt:
     # Ein Skript für die App «Python», mit einem Diagramm -- ohne Download.
     projekt.skript("Skript 1", VORLAGE)
     return projekt
+
+
+def _hallenbinder(p: Projekt, halle: SchneeWindEintrag) -> None:
+    """
+    Ein Binder der Halle, alle 5 m einer: Schnee und Wind kommen von ihr,
+    als Flächenlast mal Einflussbreite. Der First liegt, wo sich die beiden
+    Dachneigungen treffen, 11 m von links.
+    """
+    s = p.balkensystem(T("Hallenbinder"))
+    stahl = s.baustahl(p.baustahl("S355").kennung)
+    profil = s.stahlprofil("HEA 300", "HEA 300", "y")
+    punkte = ((0, 0), (0, 6), (11, 10), (15, 6), (15, 0))
+    wand_links, dach_links, dach_rechts, wand_rechts = (
+        s.linie(von, bis, querschnitt=profil, material=stahl) for von, bis in zip(punkte, punkte[1:]))
+    for fuss in (punkte[0], punkte[-1]):
+        s.lager_an(fuss, "eingespannt")
+    eigengewicht = s.lastfall(T("Eigengewicht"), eigengewicht=True)
+    schnee = s.lastfall(T("Schnee"))
+    wind = s.lastfall(T("Wind"))
+    for stab, seite in ((dach_links, "links"), (dach_rechts, "rechts")):
+        s.stablast(schnee, stab, aus={"quelle": "schnee", "gebaeude": halle.kennung, "seite": seite})
+    for stab, flaeche in ((wand_links, "A"), (dach_links, "F"), (dach_rechts, "H"), (wand_rechts, "B")):
+        s.stablast(wind, stab, aus={"quelle": "wind", "gebaeude": halle.kennung, "phi": "0",
+                                    "flaeche": flaeche})
+    gzt = s.kombination(T("GZT"), (eigengewicht, 1.35), (schnee, 1.5), (wind, 0.9))
+    for groesse in ("M", "N", "lagerkraefte"):
+        s.diagramm(gzt, groesse)
 
 
 def jeder_nachweis() -> Projekt:

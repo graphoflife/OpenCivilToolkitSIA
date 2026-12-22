@@ -26,7 +26,7 @@ import {
 } from './bausteine.js';
 import { kopfPanel } from './maske.js';
 import { zahlText } from './cad_ansicht.js';
-import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
+import { frischeAntwort, listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
 import { ergebnisKarten } from './dk_ergebnis.js';
 import { anteilText, grundrissBild, legende } from './dk_grundriss.js';
 import { unterlageVon, zeichenbereich } from './dk_zeichnung.js';
@@ -36,6 +36,7 @@ import {
 import { kachelApp, zeilenstand } from './kapitel.js';
 import { diagrammzeilen, lastenKapitel, lastfallWaehlen } from './lastfaelle.js';
 import { t } from './sprache.js';
+import { flaechenlastText } from './sw_last.js';
 import {
   anzeigename, eintragAendern, eintragVon, feldangabe, katalog, stellungWort, zustand,
 } from './zustand.js';
@@ -143,7 +144,7 @@ function liste(a) {
     kennung, was, wert, vorher: lastfall === undefined ? undefined : () => lastfallWaehlen(a, a.dk, lastfall),
   });
   const fall = (lf) => z.lastfaelle.find((x) => x.kennung === lf)?.name || t('kein Lastfall');
-  const flaeche = (w) => `q = ${zahlText(w, 2)} kN/m²`;
+  const flaeche = (last, kennung) => `q = ${flaechenlastText(frischeAntwort(a), last, kennung)}`;
   const beton = (k) => {
     const m = eintragVon(k);
     return m ? anzeigename(m) : t('kein Beton');
@@ -178,9 +179,9 @@ function liste(a) {
     [t('Zonen'), z.zonen.map((x) => zeile(x.kennung, anteilText(x.anteil), t('{n} Ecken', { n: x.knoten.length })))],
     [t('Lasten'), [
       ...z.platten.flatMap((p) => p.lasten.map((q) => zeile(p.kennung, t('ganze Platte'),
-        `${flaeche(q.wert)} · ${fall(q.lastfall)}`, q.lastfall))),
+        `${flaeche(q, p.kennung)} · ${fall(q.lastfall)}`, q.lastfall))),
       ...z.flaechenlasten.map((f) => zeile(f.kennung, t('{n} Ecken', { n: f.knoten.length }),
-        `${flaeche(f.wert)} · ${fall(f.lastfall)}`, f.lastfall)),
+        `${flaeche(f, f.kennung)} · ${fall(f.lastfall)}`, f.lastfall)),
       ...z.linienlasten.map((l) => zeile(l.kennung, `${l.von} → ${l.bis}`,
         `q = ${zahlText(l.wert, 2)} kN/m · ${fall(l.lastfall)}`, l.lastfall)),
       ...z.punktlasten.map((e) => zeile(e.kennung, t('an {knoten}', { knoten: e.knoten }),

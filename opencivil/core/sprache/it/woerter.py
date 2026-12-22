@@ -363,6 +363,10 @@ WOERTER: Dict[str, Wort] = {
         "sovraccarico", "sovraccarichi", "m",
         quelle="Fachgebrauch Baustatik (nicht online gelesen)",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Einflussbreite": Wort(
+        "larghezza d’influenza", "larghezze d’influenza", "f",
+        quelle="Fachgebrauch Baustatik (nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Flächenlast": Wort(
         "carico superficiale", "carichi superficiali", "m",
         quelle="Fachgebrauch Baustatik (nicht online gelesen)",

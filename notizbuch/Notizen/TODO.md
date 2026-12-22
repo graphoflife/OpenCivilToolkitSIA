@@ -276,13 +276,8 @@ Die alte Liste mit allem Erledigten steht in git:
 
 ## Als Nächstes: neue Apps
 
-Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22): «Schnee und
-Wind» ist freigegeben, danach kommt «Stützmauer».
-
-- [ ] **Schnee und Wind (SIA 261:2020), Teil 3.** Schnee und Wind
-      rechnen seit 2026-12-22. Es fehlt die Verbindung: eine Last im Balkensystem oder in der Decke wählt
-      «aus Schnee und Wind» statt einer Zahl. Festgelegt ist es in
-      [[Entscheide]].
+Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22): als Nächstes
+kommt «Stützmauer».
 
 - [ ] **Kombinationen, die sich aus den ψ selbst bilden,** und dazu die
       Nutzlasten nach Kategorie (SIA 260:2013, Tabelle 2; SIA 261:2020,
@@ -328,6 +323,10 @@ Wind» ist freigegeben, danach kommt «Stützmauer».
 - [ ] **Wind auf offene Hallen, Vordächer, Sheddächer und Hochhäuser**
       (SIA 261:2020, Anhang C, übrige Tabellen) und die Reibung längs
       grosser Flächen. Die App «Schnee und Wind» sagt, dass sie fehlen.
+
+- [ ] **Das Dreieck am Höhensprung als Last wählen.** Ein Balkensystem nimmt
+      aus «Schnee und Wind» nur gleichmässige Lasten; das Dreieck gibt man
+      als Trapezlast von Hand ein, seine Werte stehen in der App.
 
 - [ ] **Schnee auf Shed- und Tonnendächern** (SIA 261:2020, Figur 3: μ_2
       und μ_3). Die App «Schnee und Wind» sagt, dass sie fehlen.

@@ -1,5 +1,5 @@
 ---
-erzeugt: 359c6ab13b1b
+erzeugt: 29fe8732d409
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -11,8 +11,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 - [[Beton]] · 8
 - [[Betonstahl]] · 3
-- [[Flüssigkeit]] · 1
 - [[Baustahl]] · 3
+- [[Flüssigkeit]] · 1
 - [[Spannstahl]] · 2
 - [[Holz]] · 3
 - [[Profilblechstahl]] · 3
@@ -334,7 +334,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Fläche des Tragrohrs nach Abrostung]] · $A_s$
 - [[Fläche des Tragstabs nach Abrostung]] · $A_s$
 - [[Fläche eines Doppel-T-Querschnitts]] · $A_{\text{Q6}}$
-- [[Fläche eines I-Profils]] · $A_{\text{Q11}}$
+- [[Fläche eines I-Profils]] · $A$
 - [[Fläche eines Kreises]] · $A_{\text{Q2}}$
 - [[Fläche eines Kreisrings]] · $A_{\text{Q3}}$
 - [[Fläche eines Pfeilers aus Mauerwerk]] · $A$
@@ -348,7 +348,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Fläche und Schwerpunkt eines Polygons (Satz von Gauss)]]
 - [[Flächenlast innerhalb des Nachweisschnitts]] · $\Delta V_d$
 - [[Flächenträgheitsmoment eines Doppel-T-Querschnitts]] · $I_{y}$
-- [[Flächenträgheitsmoment eines I-Profils um y]] · $I_{y}$
+- [[Flächenträgheitsmoment eines I-Profils um y]] · $I_y$
 - [[Flächenträgheitsmoment eines I-Profils um z]] · $I_{z}$
 - [[Flächenträgheitsmoment eines Kreises]] · $I_{y}$
 - [[Flächenträgheitsmoment eines Kreisrings]] · $I_{y}$

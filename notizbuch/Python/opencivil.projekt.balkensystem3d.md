@@ -1,5 +1,5 @@
 ---
-erzeugt: 2402f9d3a533
+erzeugt: 2381effdedb2
 art: modul
 tags: [modul]
 ---
@@ -76,6 +76,7 @@ class RaumstablastEintrag(StablastEintrag)
 Eine Last auf einem Stab – wie in der Ebene, mit einer Richtung des Raums.
 
 - `richtung: Richtung = Richtung.SENKRECHT`
+- `aus: RaumstabAusSchneeWindEintrag = teil(RaumstabAusSchneeWindEintrag, heisst=T('Schnee und Wind'))`
 
 ### RaumlinieEintrag
 
@@ -250,6 +251,7 @@ Wie in der Ebene – und der Drehwinkel so, dass der Querschnitt steht wie vorhe
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
+- [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.faelle]]

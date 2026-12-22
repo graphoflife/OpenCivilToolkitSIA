@@ -1845,7 +1845,7 @@ SAETZE: Dict[str, str] = {
         (
             "{namen}: what passes through the [Schnitt:sg] of the base [Platte:sg] is now what the"
             " contact pressure below the [Fundamentsohle:sg] carries outside it; tributary area "
-            "and tributary width no longer exist."),
+            "and [Einflussbreite:sg] no longer exist."),
     (
         "{namen}: In der Bodenplatte liegt über dem Fundament kein Boden: Die Auflast h_A zählt "
         "nicht mehr."):
@@ -1946,4 +1946,28 @@ SAETZE: Dict[str, str] = {
             "36 m high and only 6 m deep: no shape in the [Norm:sg] is this slender, so the "
             "coefficients are [Näherung:a]. And the [Wind:sg] can make it vibrate; [Hinweis:a] "
             "says both."),
+    "Das Gebäude «{name}» rechnet nicht – warum, steht bei ihm.":
+        "The [Gebäude:sg] “{name}” does not calculate – it says why there.",
+    "Das gewählte Gebäude gibt es nicht mehr – ein anderes wählen.":
+        "The chosen [Gebäude:sg] no longer exists – choose another one.",
+    "Noch kein Gebäude aus «Schnee und Wind» gewählt.":
+        "No [Gebäude:sg] from “[Schnee:Sg] and [Wind:sg]” chosen yet.",
+    (
+        "eine Last kommt aus dem Gebäude «{sandbox.name}» der Sandbox. Es beginnt nach jedem Laden"
+        " der Seite neu, und hier rechnete es dann still mit anderem – eine Kopie davon nehmen (⧉)"
+        " und die wählen."):
+        (
+            "[Last:a] comes from the [Gebäude:sg] “{sandbox.name}” of the sandbox. It starts "
+            "afresh each time the page is loaded, and here it would then silently calculate with "
+            "something else – take a copy of it (⧉) and select that."),
+    "Hallenbinder": "[Rahmen:Sg] of a hall",
+    (
+        "Ein Stahlrahmen unter dem Satteldach einer Halle, alle 5 m einer. Schnee und Wind kommen "
+        "aus der App «Schnee und Wind», mal die Einflussbreite: ändert sich dort die Meereshöhe, "
+        "ändern sich hier die Momente."):
+        (
+            "A steel [Rahmen:sg] under the [Satteldach:sg] of a hall, one every 5 m. [Schnee:Sg] "
+            "and [Wind:sg] come from the “[Schnee:Sg] and [Wind:sg]” app, times the "
+            "[Einflussbreite:sg]: if the [Meereshöhe:sg] changes there, the [Biegemoment:pl] "
+            "change here."),
 }

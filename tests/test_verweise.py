@@ -24,9 +24,9 @@ class TestVerweise(unittest.TestCase):
         self.assertEqual([e.kennung for e in p.verweise(zweiter.kennung)], ["q1"])
 
     def test_ein_system_zeigt_auf_seine_querschnitte(self):
+        """Der Rahmen nimmt den Unterzug, der Hallenbinder ein Stahlprofil."""
         p = Projekt.beispiel()
-        self.assertEqual([e.kennung for e in p.verweise("a1")],
-                         [s.kennung for s in p.balkensysteme])
+        self.assertEqual([e.name for e in p.verweise("a1")], ["Rahmen"])
 
     def test_was_niemand_braucht(self):
         p = Projekt.beispiel()

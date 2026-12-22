@@ -294,6 +294,10 @@ WOERTER: Dict[str, Wort] = {
         unsicher=(
                      "nicht nachgeschlagen, aus dem Fachgebrauch; Im Hochbau auch «superimposed "
                      "load»; «surcharge» ist der Begriff der Geotechnik.")),
+    "Einflussbreite": Wort(
+        "tributary width", "tributary widths", "",
+        quelle="Fachgebrauch Baustatik (nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Flächenlast": Wort(
         "area load", "area loads", "",
         quelle="Fachgebrauch Baustatik (nicht online gelesen)",

@@ -1,5 +1,5 @@
 ---
-erzeugt: 905a20f63b88
+erzeugt: 4124eca49326
 art: modul
 tags: [modul]
 ---
@@ -494,6 +494,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.durchstanzen.rotation]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.einwirkungen.herleitung]]
+- [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.einwirkungen.werk]]
 - [[opencivil.einwirkungen.windherleitung]]
 - [[opencivil.erdbeben.ersatzkraft]]
@@ -587,8 +588,10 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.pfahl.uebersicht]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.boeschung]]
+- [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.platte]]
+- [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.blechdecken]]

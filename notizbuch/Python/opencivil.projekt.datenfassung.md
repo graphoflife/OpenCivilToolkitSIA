@@ -1,5 +1,5 @@
 ---
-erzeugt: 163a76e604c9
+erzeugt: e12a97e30867
 art: modul
 tags: [modul]
 ---
@@ -207,6 +207,17 @@ Gebaeude hat neu eine Hoehe, einen Staudruck, ein Gelaende und die Wahl
 seiner Beiwerte. Eine alte Datei kennt seine Hoehe nicht – darum bleibt
 dort der Wind weg, bis ihn jemand einschaltet, und der Schnee steht da
 wie vorher.
+
+### lasten_mit_herkunft
+
+```python
+def lasten_mit_herkunft(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den Lasten aus Schnee und Wind (2026-12-22): eine
+Linienlast eines Balkensystems und eine Flaechenlast einer Decke sagen
+neu, woher ihr Wert kommt. Einer alten fehlt das Feld, und ohne es gilt
+ihre Zahl, von Hand, wie vorher.
 
 ### angegebene_datenfassung
 

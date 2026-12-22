@@ -64,3 +64,8 @@ Der Wind:
 Die Beiwerte des Anhangs C gelten für elf Gebäudeformen (Tabellen 31 bis
 41). Die App nimmt die, der das Gebäude am nächsten kommt, und zeigt beide
 Verhältnisse. Zwischen den Formen rechnet sie nicht um.
+
+Eine Linienlast im Balkensystem und eine Flächenlast in der Decke können
+diese Werte direkt nehmen. Am Stab wird aus der Flächenlast mit der
+Einflussbreite eine Linienlast: 1.26 kN/m² mal 5 m gibt 6.3 kN/m. Schnee
+wirkt lotrecht je Meter Grundriss, Wind quer zum Stab, Druck positiv.

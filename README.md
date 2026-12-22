@@ -256,6 +256,18 @@ p.lastgebaeude("Halle", H_M=600, zuschlag="0", windlage="normal",  # "ausgesetzt
                beiwerte="naechste", c_d=1)  # "31" bis "41": die Tabelle im Anhang C
 ```
 
+Eine Last eines Balkensystems oder einer Decke nimmt ihren Wert daraus: `aus`
+statt `wert`. Am Stab gilt Flächenlast mal Einflussbreite, in m; auf einer Decke
+stehen nur die Dachflächen E bis H zur Wahl:
+
+```python
+halle = p.lastgebaeude("Halle", H_M=600, b=30, d=15, h=10, alpha_1=20, alpha_2=45)
+r.stablast(a, balken, aus={"quelle": "schnee", "gebaeude": halle.kennung, "breite": 5,
+                           "seite": "links", "lastbild": "gleich"})  # verweht: "links", "rechts"
+r.stablast(w, links, aus={"quelle": "wind", "gebaeude": halle.kennung, "breite": 5,
+                          "phi": "0", "flaeche": "A", "druck": "groesst"})  # "kleinst"; "umgekehrt": True
+```
+
 Ein Gebäude im Erdbeben -- Höhen in m, Lasten in kN, die Geschosse von der
 Einspannung an nach oben. Jedes Geschoss nimmt seinen Kern aus einer
 Querschnittsanalyse: den ganzen Kern mit allen Wänden, in mm gezeichnet, wie
@@ -396,7 +408,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `erdbeben/kern`, `kragarm` | der Kern eines Geschosses aus seiner Querschnittsanalyse: seine zusammenhängenden Teile, je um ihren eigenen Schwerpunkt (`kern`); der Kern als Kragarm, Querkraft und Moment unter jedem Geschoss und die Auslenkung des Dachs mit dem EI jedes Geschosses (`kragarm`) |
 | `pfahl/` | ein Einzelpfahl nach SIA 267:2013, Kapitel 9: Bohr- oder Mikropfahl in seinen Schichten, der äussere Widerstand aus Mantel und Fuss oder aus Versuchen, der innere aus dem Querschnitt, je auf Druck und Zug; die Steifigkeit als gebetteter Stab (`steifigkeit`, `bettung`): Federn am Kopf und Verläufe über die Tiefe; der äussere Widerstand quer (`quer`, `erdwiderstand`): Erdwiderstand, Bruchmechanismen und die Bettungskraft |
 | `erddruck/` | eine Wand und ihr Erddruck: die Schichten aus dem Profil ihrer Böden, je Ursache der Verlauf über die Tiefe und die Resultierende, die Bemessungswerte und der Gleitkeil (`wand`), im Rechenwerk mit den Bemessungswerten als Kennzahlen (`werk`), die Hilfe je Kapitel (`hilfe`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
-| `einwirkungen/` | die Schneelast eines Gebäudes nach SIA 261:2020, Kap. 5: auf dem Gelände, je Dachseite in den Lastmodellen 1 und 2, das Dreieck am Höhensprung, der Überhang am Dachrand und die ψ nach SIA 260 (`schnee`), im Rechenwerk mit den Lasten als Kennzahlen (`werk`), die Hilfe je Kapitel (`hilfe`) und die Herleitung (`herleitung`); die Windlast nach Kap. 6 und Anhang C: Staudruck, Drücke je Windrichtung und Gesamtkräfte (`wind`, `windherleitung`) mit den Tabellen 31 bis 41 (`windbeiwerte`) |
+| `einwirkungen/` | die Schneelast eines Gebäudes nach SIA 261:2020, Kap. 5: auf dem Gelände, je Dachseite in den Lastmodellen 1 und 2, das Dreieck am Höhensprung, der Überhang am Dachrand und die ψ nach SIA 260 (`schnee`), im Rechenwerk mit den Lasten als Kennzahlen (`werk`), die Hilfe je Kapitel (`hilfe`) und die Herleitung (`herleitung`); die Windlast nach Kap. 6 und Anhang C: Staudruck, Drücke je Windrichtung und Gesamtkräfte (`wind`, `windherleitung`) mit den Tabellen 31 bis 41 (`windbeiwerte`); welche Last ein Stab oder eine Decke davon nimmt (`lastwahl`) |
 | `nachweis/linie` | Geometrie einer M-N-Linie, `Achse` als Wert |
 | `nachweis/handrechnung` | die von Hand nachrechenbaren Eckpunkte |
 | `nachweis/resistenzlinie` | Handlinie und Ebenenlinie hinter einer Schnittstelle: Urteil, Widerstand bei N_Ed, Eckwerte, Probe |
@@ -463,7 +475,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/js/fundament.js`, `fu_zeichnung.js`, `sinnbilder_fundament.js` | die Eingabe eines Einzel- oder Streifenfundaments mit den Bildern seiner Formen und der Ausbildung der Stäbe am Rand, sein Schnitt und Grundriss mit der Pressung der gewählten Kombination, und seine Zeichen |
 | `web/js/pfahl.js`, `pf_zeichnung.js`, `pf_verlauf.js`, `sinnbilder_pfahl.js` | die Eingabe eines Pfahls, das Bild seiner Situation, seine Verläufe über die Tiefe und seine Zeichen |
 | `web/js/erddruck.js`, `ed_zeichnung.js`, `sinnbilder_erddruck.js` | die Eingabe einer Wand mit den Bildern ihrer Neigungen und der Arten des Erddrucks, das Bild ihres Erddrucks mit Druckfigur, Kräften und Gleitkeil, und ihre Zeichen |
-| `web/js/schnee_wind.js`, `sw_zeichnung.js`, `sinnbilder_schnee_wind.js` | die Eingabe von Ort, Gebäude und Dach mit den Bildern der Dachformen, der Schnitt mit den Lastbildern darüber, und ihre Zeichen |
+| `web/js/schnee_wind.js`, `sw_zeichnung.js`, `sw_last.js`, `sinnbilder_schnee_wind.js` | die Eingabe von Ort, Gebäude und Dach mit den Bildern der Dachformen, der Schnitt mit den Lastbildern darüber, die Felder einer Last, die von hier kommt, und ihre Zeichen |
 | `web/js/erdbeben.js`, `eb_zeichnung.js`, `eb_verlauf.js`, `sinnbilder_erdbeben.js` | die Eingabe eines Gebäudes im Erdbeben, seine Ansicht je Richtung mit den Massen und Kräften, daneben der Kern je Geschoss mit Querkraft und Moment über die Höhe, und seine Zeichen |
 | `web/js/python.js`, `konsole.js`, `variablen.js`, `zeichnen.js` | die App «Python»: Code und Konsole, der Faden der Sitzung, die Variablen rechts, die Diagramme |
 
@@ -1103,6 +1115,11 @@ die Herleitung hat dazu die Randstreifen und den Innendruck. Die Beiwerte
 gibt die Norm nur für elf Gebäudeformen: die App nimmt die nächste, zeigt
 beide Verhältnisse, und man kann eine andere wählen. Offene Hallen,
 Vordächer, Sheddächer und Hochhäuser rechnet sie nicht.
+
+Eine Linienlast im 2D- und 3D-Balkensystem und eine Flächenlast in der Decke
+können ihren Wert von hier nehmen: «Woher» auf Schnee oder Wind stellen, das
+Gebäude und die Fläche wählen, am Stab die Einflussbreite. Die Zahl rechnet
+der Kern, und ändert sich das Gebäude, ändert sie sich mit.
 
 **Erdbeben:** ein Gebäude nach dem Ersatzkraftverfahren, SIA 261:2020,
 16.5.2. Oben der Standort -- Erdbebenzone, Baugrundklasse und

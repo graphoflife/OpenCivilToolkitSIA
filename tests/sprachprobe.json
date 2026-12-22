@@ -80,6 +80,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder ausschneewind": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder aussparung": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -420,6 +424,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder raumstabausschneewind": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder raumstablast": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -481,6 +489,10 @@
    "oberflaeche": 0
   },
   "claude felder stab": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder stabausschneewind": {
    "herleitung": 0,
    "oberflaeche": 0
   },

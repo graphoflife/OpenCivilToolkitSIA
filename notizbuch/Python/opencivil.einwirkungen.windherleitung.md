@@ -1,5 +1,5 @@
 ---
-erzeugt: 15b9627d9785
+erzeugt: 944d5fbb9d77
 art: modul
 tags: [modul]
 ---
@@ -108,6 +108,7 @@ Je Richtung der Kraft die grösste vorgerechnet, für alle Winde als Tabelle.
 
 ## Gebraucht von
 
+- [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.einwirkungen.werk]]
 - [[opencivil.web.schneewinddaten]]
 

@@ -36,6 +36,7 @@ from opencivil.projekt.balkensystem import (
     EINHEIT_DER_LAST, BalkensystemEintrag, StabmaterialEintrag,
 )
 from opencivil.core.sprache import T, aufgezaehlt, verbunden
+from opencivil.einwirkungen.lastwahl import GenommeneLast
 from opencivil.projekt.felder import als_groesse
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.staebe import (
@@ -54,6 +55,7 @@ from opencivil.stabwerk.modell import FEST, FREI, Halt, Kombination, Lastfall, f
 from opencivil.stabwerk.system import Meldung
 
 from opencivil.projekt.aufbau.faelle import beiwerte, doppelte_kennungen, faelle_pruefen, ohne_lastfall
+from opencivil.projekt.aufbau.aus_schnee_wind import Gebaeudelasten
 from opencivil.projekt.aufbau.kern import (
     Aufbau, Bauteil, Grund, Unfertiges, materialgrund, stoffe_von,
 )
@@ -80,6 +82,9 @@ class Modell:
     eigengewicht: Optional[str] = None
     """Der Name des Lastfalls, der das Eigengewicht der Staebe bekommt -- oder keiner."""
 
+    genommen: List[GenommeneLast] = field(default_factory=list)
+    """Die Lasten aus der App «Schnee und Wind»."""
+
     @property
     def gueltig(self) -> bool:
         return not any(m.haelt_an for m in self.meldungen)
@@ -103,9 +108,15 @@ class Uebersetzung:
     Beiwert dafuer bleiben mit einem Hinweis weg.
     """
 
-    def __init__(self, eintrag: Any, weitere_stoffe: Sequence[str] = ()) -> None:
-        """``weitere_stoffe``: was eine Linie als Material nehmen kann, ohne dass es im System steht."""
+    def __init__(self, eintrag: Any, gebaeude: Optional[Gebaeudelasten] = None,
+                 weitere_stoffe: Sequence[str] = ()) -> None:
+        """
+        ``gebaeude``: woher die Lasten aus Schnee und Wind kommen.
+        ``weitere_stoffe``: was eine Linie als Material nehmen kann, ohne dass
+        es im System steht.
+        """
         self.eintrag = eintrag
+        self.gebaeude = gebaeude or Gebaeudelasten({}, {})
         self.meldungen: List[Meldung] = list(faelle_pruefen(eintrag.lastfaelle,
                                                             eintrag.kombinationen))
         self.meldungen.extend(doppelte_kennungen(
@@ -176,13 +187,24 @@ class Uebersetzung:
                 for a in self.eintrag.lager]
 
     def stablasten(self, klasse: type) -> None:
-        """Die Lasten auf den Linien, in SI -- verteilt ueber die ganze Linie, einzeln an ihrer Stelle."""
+        """
+        Die Lasten auf den Linien, in SI -- verteilt ueber die ganze Linie,
+        einzeln an ihrer Stelle. Eine aus Schnee und Wind liegt gleichmaessig,
+        mit dem Wert und der Richtung, die das Gebaeude ihr gibt.
+        """
         for l in self.eintrag.linien:
             for last in l.lasten:
                 if last.lastfall not in self.lasten:
                     self.meldungen.append(ohne_lastfall(last.kennung or l.kennung))
                     continue
                 einheit = EINHEIT_DER_LAST[last.art]
+                if last.aus_schnee_wind:
+                    g = self.gebaeude.am_stab(self.eintrag, l, last)
+                    if g is not None:
+                        self.lasten[last.lastfall].append(klasse(
+                            stab=l.kennung, art=last.art, wert_a=Groesse(g.wert, einheit).si,
+                            richtung=g.richtung, projiziert=g.projiziert))
+                    continue
                 von = 0.0 if last.verteilt else last.stelle / 100.0 * self.eintrag.laenge(l)
                 self.lasten[last.lastfall].append(klasse(
                     stab=l.kennung, art=last.art,
@@ -211,16 +233,17 @@ class Uebersetzung:
                 staebe=staebe, lager=lager,
                 lastfaelle=[Lastfall(lf.name, self.lasten[lf.kennung]) for lf in e.lastfaelle],
                 kombinationen=[Kombination(name, je_fall) for name, je_fall in faktoren]),
-            paare=self.paare, meldungen=self.meldungen,
-            eigengewicht=eigen[0].name if eigen else None)
+            paare=self.paare, meldungen=self.meldungen + self.gebaeude.meldungen,
+            genommen=self.gebaeude.genommen, eigengewicht=eigen[0].name if eigen else None)
 
 
-def modell_von(eintrag: BalkensystemEintrag) -> Modell:
+def modell_von(eintrag: BalkensystemEintrag,
+               gebaeude: Optional[Gebaeudelasten] = None) -> Modell:
     """
     Das Stabwerk zum Rechnen, in SI (:mod:`opencivil.stabwerk.eben`) --
     siehe :class:`Uebersetzung`.
     """
-    u = Uebersetzung(eintrag, weitere_stoffe=(MATERIAL_DES_QUERSCHNITTS,))
+    u = Uebersetzung(eintrag, gebaeude, weitere_stoffe=(MATERIAL_DES_QUERSCHNITTS,))
     staebe = [Stab(**u.stab(l)) for l in eintrag.linien]
     lager = u.lager(Lager)
     u.stablasten(Stablast)
@@ -251,7 +274,7 @@ def bauen(art: "Bauteilart", eintrag: BalkensystemEintrag, aufbau: Aufbau) -> Ba
     System selbst fehlt, steht in seinen Meldungen, und der Rest des
     Projekts rechnet.
     """
-    modell = modell_von(eintrag)
+    modell = modell_von(eintrag, Gebaeudelasten.von(aufbau))
     querschnitte = [stabquerschnitt_von(q, aufbau, eintrag.wo) for q in eintrag.querschnitte]
     return stabwerk_bauen(Balkensystem, art, eintrag, aufbau, modell, querschnitte)
 
@@ -263,7 +286,7 @@ def stabwerk_bauen(klasse: type, art: "Bauteilart", eintrag: Any, aufbau: Aufbau
     system = klasse(
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",
         system=modell.system, paare=paare, meldungen=meldungen, querschnitte=querschnitte,
-        eigengewicht=modell.eigengewicht)
+        eigengewicht=modell.eigengewicht, aus_schnee_wind=modell.genommen)
     system.ins_rechenwerk(aufbau.werk)
     return Bauteil(eintrag, art, system, weitere_ziele=system.ziele())
 

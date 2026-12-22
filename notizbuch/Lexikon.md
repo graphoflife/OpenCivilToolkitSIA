@@ -1,5 +1,5 @@
 ---
-erzeugt: 4e65f6fe0071
+erzeugt: 838c70ef7db8
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-267 Begriffe.
+268 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -88,6 +88,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Ecke · die Ecken | corner · corners ? | l’angle · les angles ? | l’angolo · gli angoli ? |
 | das Eigengewicht · die Eigengewichte | self-weight · self-weights ? | le poids propre · les poids propres | il peso proprio · i pesi propri ? |
 | die Einbindetiefe · die Einbindetiefen | embedment depth · embedment depths ? | la profondeur d’encastrement · les profondeurs d’encastrement ? | la profondità di incastro · le profondità di incastro ? |
+| die Einflussbreite · die Einflussbreiten | tributary width · tributary widths ? | la largeur d’influence · les largeurs d’influence ? | la larghezza d’influenza · le larghezze d’influenza ? |
 | die Eingabe · die Eingaben | input · inputs | la donnée d’entrée · les données d’entrée ? | il dato di input · i dati di input ? |
 | die Einheit · die Einheiten | unit · units | l’unité · les unités | l’unità · le unità |
 | die Einspannung · die Einspannungen | fixed end · fixed ends ? | l’encastrement · les encastrements ? | l’incastro · gli incastri ? |
@@ -430,6 +431,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Einbindetiefe**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «depth of embedment»
 - **Einbindetiefe**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; bei Wänden/Pfählen auch «fiche»
 - **Einbindetiefe**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Fundament: «profondità del piano di posa»; Wand: «profondità di infissione»
+- **Einflussbreite**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Einflussbreite**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Einflussbreite**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Eingabe**, Français: Für den Vorgang in der Oberfläche «saisie» (f); «entrée» allein ist schon für «Eintrag» vergeben.
 - **Eingabe**, Italiano: Alternativen «immissione» (f, Vorgang), «input» (m, invariabel), «dati d’ingresso».
 - **Einspannung**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «fixed support», «restraint»
@@ -950,7 +954,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch (fr.); nicht online eingesehen: Bettung (fr), Bettungsmodul (fr), Einbindetiefe (fr), Fundamentsohle (fr), Gleitkörper (fr), Querschnittskern (fr), Verputz (fr)
 - Fachgebrauch (fr., méthode des tranches); nicht online eingesehen: Lamelle (fr)
 - Fachgebrauch (it.); nicht online eingesehen: Einbindetiefe (it), Fundamentsohle (it), Gleitkörper (it), Grösstkorn (it), Querschnittskern (it), Teilung (it), Verputz (it)
-- Fachgebrauch Baustatik (nicht online gelesen): Auflagerkraft (en), Auflagerkraft (fr), Auflagerkraft (it), Auflast (en), Auflast (fr), Auflast (it), Dehnung (fr), Dehnung (it), Durchbiegung (it), Einzellast (en), Einzellast (fr), Einzellast (it), Erddruck (fr), Erddruck (it), Ersatzkraft (en), Ersatzkraft (it), Ersatzkraftverfahren (en), Ersatzkraftverfahren (it), Flächenlast (en), Flächenlast (fr), Flächenlast (it), Gleichgewicht (en), Gleichgewicht (fr), Gleichgewicht (it), Lastfall (fr), Lastfall (it), Lastkombination (fr), Lastkombination (it), Linienlast (en), Linienlast (fr), Linienlast (it), Moment (en), Moment (fr), Moment (it), Querlast (en), Querlast (fr), Querlast (it), Raumlast (en), Raumlast (fr), Raumlast (it), Schnittgrösse (en), Schnittgrösse (it), Schubfluss (fr), Schubfluss (it), Setzung (en), Setzung (fr), Setzung (it), Torsion (en), Torsion (fr), Torsion (it), Verdrehung (en), Verdrehung (fr), Verdrehung (it), Verformung (en), Verformung (fr), Verformung (it), Verschiebung (en), Verschiebung (fr), Verschiebung (it), Zwängung (it)
+- Fachgebrauch Baustatik (nicht online gelesen): Auflagerkraft (en), Auflagerkraft (fr), Auflagerkraft (it), Auflast (en), Auflast (fr), Auflast (it), Dehnung (fr), Dehnung (it), Durchbiegung (it), Einflussbreite (en), Einflussbreite (fr), Einflussbreite (it), Einzellast (en), Einzellast (fr), Einzellast (it), Erddruck (fr), Erddruck (it), Ersatzkraft (en), Ersatzkraft (it), Ersatzkraftverfahren (en), Ersatzkraftverfahren (it), Flächenlast (en), Flächenlast (fr), Flächenlast (it), Gleichgewicht (en), Gleichgewicht (fr), Gleichgewicht (it), Lastfall (fr), Lastfall (it), Lastkombination (fr), Lastkombination (it), Linienlast (en), Linienlast (fr), Linienlast (it), Moment (en), Moment (fr), Moment (it), Querlast (en), Querlast (fr), Querlast (it), Raumlast (en), Raumlast (fr), Raumlast (it), Schnittgrösse (en), Schnittgrösse (it), Schubfluss (fr), Schubfluss (it), Setzung (en), Setzung (fr), Setzung (it), Torsion (en), Torsion (fr), Torsion (it), Verdrehung (en), Verdrehung (fr), Verdrehung (it), Verformung (en), Verformung (fr), Verformung (it), Verschiebung (en), Verschiebung (fr), Verschiebung (it), Zwängung (it)
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
 - Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Giebel (en), Giebel (fr), Giebel (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)

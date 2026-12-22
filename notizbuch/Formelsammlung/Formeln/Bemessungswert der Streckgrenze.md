@@ -1,5 +1,5 @@
 ---
-erzeugt: 5c086c0d63aa
+erzeugt: 0a9fb6e4d8b6
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 4.1.1, (1); 4.1.3", "SIA 264:2014, 4.1.3, (1); 4.1.5"]
@@ -10,7 +10,7 @@ normstelle: ["SIA 263:2013, 4.1.1, (1); 4.1.3", "SIA 264:2014, 4.1.3, (1); 4.1.5
 *In der Herleitung: «Bemessungswert der Streckgrenze»*
 
 $$
-f_{yd} = \frac{f_{y}}{\gamma_{M1}}
+f_{yd} = \frac{f_y}{\gamma_{M1}}
 $$
 
 *In der Herleitung: «Bemessungswert der Streckgrenze»*
@@ -23,17 +23,17 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $f_{y}$ | Streckgrenze | N/mm² | Vorgabe |
+| $f_y$ | Streckgrenze | N/mm² | Vorgabe |
 | $\gamma_{M1}$ | Widerstandsbeiwert für Festigkeits- und Stabilitätsnachweise | – | Vorgabe |
 | $f_{yp}$ | Streckgrenze des Profilblechstahls | N/mm² | Vorgabe |
 | $\gamma_{ap}$ | Widerstandsbeiwert des Profilblechstahls | – | Vorgabe |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-f_{yd,\text{S355}} = \frac{f_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+f_{yd} = \frac{f_y}{\gamma_{M1}} = \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 338\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:

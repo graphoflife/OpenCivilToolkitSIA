@@ -1,5 +1,5 @@
 ---
-erzeugt: 5c308ad2e48f
+erzeugt: c5d26a706037
 art: modul
 tags: [modul]
 ---
@@ -757,6 +757,7 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.platte]]
+- [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.projekt.aus_system]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]

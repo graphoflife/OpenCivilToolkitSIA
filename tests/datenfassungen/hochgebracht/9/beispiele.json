@@ -1,5 +1,5 @@
 {
-  "datenfassung": 10,
+  "datenfassung": 11,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -1417,7 +1417,18 @@
                   "wert_a": 3.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 }
               ]
             },
@@ -1442,7 +1453,18 @@
                   "wert_a": 20.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 }
               ]
             },
@@ -8218,7 +8240,18 @@
                   "wert_a": 5.0,
                   "wert_b": 15.0,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 },
                 {
                   "kennung": "P2",
@@ -8228,7 +8261,18 @@
                   "wert_a": 2.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 }
               ]
             },
@@ -8253,7 +8297,18 @@
                   "wert_a": 8.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 }
               ]
             },
@@ -8278,7 +8333,18 @@
                   "wert_a": 4.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 },
                 {
                   "kennung": "P6",
@@ -8288,7 +8354,18 @@
                   "wert_a": 3.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": true
+                  "projiziert": true,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 }
               ]
             },
@@ -8327,7 +8404,18 @@
                   "wert_a": 4.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 }
               ]
             },
@@ -8352,7 +8440,18 @@
                   "wert_a": 10.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 }
               ]
             },
@@ -9037,7 +9136,18 @@
                   "wert_a": 10.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 }
               ]
             }
@@ -9249,7 +9359,19 @@
                   "wert_a": 8.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false,
+                    "quer": "selbst"
+                  }
                 },
                 {
                   "kennung": "P2",
@@ -9259,7 +9381,19 @@
                   "wert_a": 5.0,
                   "wert_b": 10.0,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false,
+                    "quer": "selbst"
+                  }
                 },
                 {
                   "kennung": "P6",
@@ -9269,7 +9403,19 @@
                   "wert_a": 2.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false,
+                    "quer": "selbst"
+                  }
                 }
               ]
             },
@@ -9297,7 +9443,19 @@
                   "wert_a": 3.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false,
+                    "quer": "selbst"
+                  }
                 },
                 {
                   "kennung": "P7",
@@ -9307,7 +9465,19 @@
                   "wert_a": 1.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false,
+                    "quer": "selbst"
+                  }
                 }
               ]
             },
@@ -9335,7 +9505,19 @@
                   "wert_a": 4.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": true
+                  "projiziert": true,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false,
+                    "quer": "selbst"
+                  }
                 },
                 {
                   "kennung": "P5",
@@ -9345,7 +9527,19 @@
                   "wert_a": 6.0,
                   "wert_b": null,
                   "stelle": 100.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false,
+                    "quer": "selbst"
+                  }
                 }
               ]
             },
@@ -9407,7 +9601,19 @@
                   "wert_a": 12.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false,
+                    "quer": "selbst"
+                  }
                 }
               ]
             }
@@ -10104,7 +10310,16 @@
               "lasten": [
                 {
                   "lastfall": "LF1",
-                  "wert": 18.6
+                  "wert": 18.6,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "E",
+                    "druck": "groesst"
+                  }
                 }
               ]
             }
@@ -10379,7 +10594,16 @@
               "lasten": [
                 {
                   "lastfall": "LF2",
-                  "wert": 1.5
+                  "wert": 1.5,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "E",
+                    "druck": "groesst"
+                  }
                 }
               ]
             },
@@ -10498,7 +10722,16 @@
                 "K18",
                 "K19"
               ],
-              "wert": 5.0
+              "wert": 5.0,
+              "aus": {
+                "quelle": "hand",
+                "gebaeude": "",
+                "lastbild": "gleich",
+                "seite": "links",
+                "phi": "0",
+                "flaeche": "E",
+                "druck": "groesst"
+              }
             }
           ],
           "linienlasten": [
@@ -10738,7 +10971,16 @@
               "lasten": [
                 {
                   "lastfall": "LF1",
-                  "wert": 18.6
+                  "wert": 18.6,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "E",
+                    "druck": "groesst"
+                  }
                 }
               ]
             }
@@ -15755,7 +15997,18 @@
                   "wert_a": 10.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 }
               ]
             },
@@ -15780,7 +16033,18 @@
                   "wert_a": 10.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 },
                 {
                   "kennung": "P4",
@@ -15790,7 +16054,18 @@
                   "wert_a": 15.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 }
               ]
             },
@@ -15815,7 +16090,18 @@
                   "wert_a": 10.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false
+                  }
                 }
               ]
             }
@@ -16113,7 +16399,19 @@
                   "wert_a": 8.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false,
+                    "quer": "selbst"
+                  }
                 }
               ]
             },
@@ -16141,7 +16439,19 @@
                   "wert_a": 8.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false,
+                    "quer": "selbst"
+                  }
                 }
               ]
             },
@@ -16169,7 +16479,19 @@
                   "wert_a": 8.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false,
+                    "quer": "selbst"
+                  }
                 }
               ]
             },
@@ -16197,7 +16519,19 @@
                   "wert_a": 8.0,
                   "wert_b": null,
                   "stelle": 50.0,
-                  "projiziert": false
+                  "projiziert": false,
+                  "aus": {
+                    "quelle": "hand",
+                    "gebaeude": "",
+                    "lastbild": "gleich",
+                    "seite": "links",
+                    "phi": "0",
+                    "flaeche": "A",
+                    "druck": "groesst",
+                    "breite": 5.0,
+                    "umgekehrt": false,
+                    "quer": "selbst"
+                  }
                 }
               ]
             }

@@ -430,4 +430,65 @@ SAETZE: Dict[str, str] = {
         (
             "from the terrain to the highest point of the [Dach:sg], only for the [Wind:sg]: the "
             "[Staudruck:sg] is taken there, for the whole [Gebäude:sg] ({stelle})"),
+    "Auf dem Dach von «{gebaeude}» liegt der Schnee nur gleichmässig – dieses Lastbild wählen.":
+        (
+            "On the [Dach:sg] of “{gebaeude}” the [Schnee:sg] only lies evenly – choose that "
+            "pattern."),
+    "Aussen weniger innen: der grössere der beiden Werte":
+        "Outside minus inside: the larger of the two values",
+    "Aussen weniger innen: der kleinere der beiden Werte, meist negativ":
+        "Outside minus inside: the smaller of the two values, usually negative",
+    "Bei «{gebaeude}» ist die Windlast ausgeschaltet – dort in der Kachel «Wind» einschalten.":
+        (
+            "For “{gebaeude}” the [Windlast:sg] is switched off – switch it on there in the "
+            "“[Wind:Sg]” tile."),
+    "Den Wert selbst eingeben": "Enter the value yourself",
+    (
+        "Der Winddruck eines Gebäudes aus der App «Schnee und Wind»; ändert es sich, ändert sich "
+        "die Last mit"):
+        (
+            "The [Wind:sg] pressure on [Gebäude:a] from the “[Schnee:Sg] and [Wind:sg]” app; if it"
+            " changes, the [Last:sg] changes with it"),
+    "Die Achse des Stabs, die am ehesten in Richtung des Winddrucks zeigt":
+        (
+            "The [Achse:sg] of the [Stab:sg] that points most nearly in the direction of the "
+            "[Wind:sg] pressure"),
+    (
+        "Die Schneelast eines Gebäudes aus der App «Schnee und Wind»; ändert es sich, ändert sich "
+        "die Last mit"):
+        (
+            "The [Schneelast:sg] on [Gebäude:a] from the “[Schnee:Sg] and [Wind:sg]” app; if it "
+            "changes, the [Last:sg] changes with it"),
+    "Einflussbreite [m]": "[Einflussbreite:Sg] [m]",
+    "Flächenlast [kN/m²]": "[Flächenlast:Sg] [kN/m²]",
+    (
+        "Für «{gebaeude}» gilt Tabelle {nummer}, und sie hat keinen Wind unter {phi} – eine andere"
+        " Richtung wählen: {richtungen}."):
+        (
+            "Table {nummer} applies to “{gebaeude}”, and it has no [Wind:sg] at {phi} – choose "
+            "another direction: {richtungen}."),
+    "Lastmodell 1: Der Schnee liegt überall": "[Last:Sg] model 1: the [Schnee:sg] lies everywhere",
+    "Lastmodell 2: links liegt nur die Hälfte":
+        "[Last:Sg] model 2: only half of it lies on the left",
+    "Lastmodell 2: rechts liegt nur die Hälfte":
+        "[Last:Sg] model 2: only half of it lies on the right",
+    "Linienlast [kN/m]": "[Linienlast:Sg] [kN/m]",
+    (
+        "Linienlast ist Flächenlast mal Einflussbreite. Schnee wirkt lotrecht je m Grundriss, Wind"
+        " quer zum Stab: Druck ist positiv, Sog negativ."):
+        (
+            "The [Linienlast:sg] is the [Flächenlast:sg] times the [Einflussbreite:sg]. [Schnee:Sg] "
+            "acts vertically per m on plan, [Wind:sg] across the [Stab:sg]: pressure is positive, "
+            "suction negative."),
+    "Schnee": "[Schnee:Sg]",
+    "Schnee, {bild}: {seite}": "[Schnee:Sg], {bild}: {seite}",
+    "Wind {richtung}: {flaeche}, {druck}": "[Wind:Sg] {richtung}: {flaeche}, {druck}",
+    "Woher": "Source",
+    "grösster Druck": "greatest pressure",
+    "grösster Sog": "greatest suction",
+    "in y des Stabs": "in y of the [Stab:sg]",
+    "in z des Stabs": "in z of the [Stab:sg]",
+    "links verweht": "left side blown off",
+    "rechts verweht": "right side blown off",
+    "{gebaeude} – {last}": "{gebaeude} – {last}",
 }

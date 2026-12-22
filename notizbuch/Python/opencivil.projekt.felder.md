@@ -1,5 +1,5 @@
 ---
-erzeugt: 2c17299c37f6
+erzeugt: 730944483e70
 art: modul
 tags: [modul]
 ---
@@ -293,6 +293,7 @@ Was fuer ein Feld es ist: `optional`, `liste`, `zuordnung`,
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 - [[opencivil.projekt.aufbau.schnee_wind]]
 - [[opencivil.projekt.aufbau.setzung]]
+- [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.balkensystem_analytisch]]

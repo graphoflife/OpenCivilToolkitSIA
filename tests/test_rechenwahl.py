@@ -48,7 +48,8 @@ class TestRechenarten(unittest.TestCase):
         Vorgabe seines Kapitels.
         """
         from opencivil.projekt import Projekt, RechenwahlEintrag
-        stoffe = Projekt.beispiel().aufbauen().baustoffe
+        alle = Projekt.beispiel().aufbauen().baustoffe
+        stoffe = {kennung: alle[kennung] for kennung in ("b1", "s1")}  # die der Platte
         eintrag = RechenwahlEintrag(kriechzahl=1.5, werkstoffsaetze={"b1": "charakteristisch"},
                                     rechenarten={"b1": "parabel"})
         wahl = eintrag.wahl(stoffe)

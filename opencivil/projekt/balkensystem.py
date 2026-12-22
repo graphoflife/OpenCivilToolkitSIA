@@ -54,9 +54,10 @@ from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.material.basis import Baustoffart
 from opencivil.material.beton import ERSTER_BETON, sortenwerte
+from opencivil.projekt.aus_schnee_wind import MitHerkunft, StabAusSchneeWindEintrag
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen
-from opencivil.projekt.felder import bereich, einer_von
+from opencivil.projekt.felder import bereich, einer_von, teil
 from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.staebe import MitStaeben, Querschnittsart, StabquerschnittBasis, stabteile
 from opencivil.stabwerk.eben import Lastrichtung
@@ -233,7 +234,7 @@ class SystemknotenEintrag(Beschreibung):
 
 
 @dataclass
-class StablastEintrag(Beschreibung):
+class StablastEintrag(MitHerkunft, Beschreibung):
     """
     Eine Last auf einem Stab, in einem Lastfall -- in der Einheit ihrer Art
     (:data:`EINHEIT_DER_LAST`). Eine verteilte liegt auf der ganzen Linie:
@@ -251,6 +252,16 @@ class StablastEintrag(Beschreibung):
     stelle: float = bereich(50.0, heisst=T("Stelle"), einheit=PROZENT, ab=0.0, bis=100.0)
     projiziert: bool = False
     """Senkrecht und waagrecht je Meter Projektion statt je Meter Stab."""
+
+    aus: StabAusSchneeWindEintrag = teil(StabAusSchneeWindEintrag, heisst=T("Schnee und Wind"))
+    """
+    Woher der Wert einer Linienlast kommt. Kommt er aus der App «Schnee und
+    Wind», gelten Wert, Richtung und Projektion von dort, nicht die hier.
+    """
+
+    @property
+    def aus_schnee_wind(self) -> bool:
+        return self.art is Lastart.LINIENLAST and super().aus_schnee_wind
 
     @property
     def verteilt(self) -> bool:

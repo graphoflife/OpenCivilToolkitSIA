@@ -1678,6 +1678,22 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
   - **Was ein neues Gebäude mitbringt,** aus keiner Quelle: 8 m hoch,
     q_p0 = 0.9 kN/m², Kategorie III, gleichmässig undicht, c_d = 1.0.
 
+- Die Last eines Stabs oder einer Decke aus der App «Schnee und Wind», nach
+  Vorgabe eingebaut:
+  - **Flächenlast mal Einflussbreite,** über den ganzen Stab gleich. Ob die
+    Breite stimmt, prüft niemand; ein neuer Stab beginnt mit 5 m.
+  - **Schnee** wirkt lotrecht, je m Grundriss, auch auf einem schrägen Stab.
+  - **Wind** wirkt quer zum Stab, in der Achse, die am ehesten ins Gebäude
+    zeigt, wenn das System steht wie das Bild der App: links Wand links.
+    Liegt der Stab in dieser Richtung selbst, gilt der Reihe nach unten,
+    rechts, hinten. «Umgekehrt» dreht es um.
+  - **In der Decke** wirkt der Winddruck eines Dachs lotrecht, nach unten
+    positiv, auch bei einem geneigten Dach.
+  - **Alle Werte sind charakteristisch.** Die Beiwerte γ und ψ stehen in den
+    Kombinationen, von Hand.
+  - **Die Randstreifen** des Winds stehen in der Herleitung, zur Wahl stehen
+    sie nicht: sie gelten für Bauteile am Rand, nicht für den Binder.
+
 ---
 
 ## Pfahl

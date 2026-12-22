@@ -1,5 +1,5 @@
 ---
-erzeugt: 5f230283f4bf
+erzeugt: cd24299290ae
 art: modul
 tags: [modul]
 ---
@@ -25,7 +25,7 @@ einem Knoten als Vektor, ein Profil, das sich um beide Achsen biegt.
 ### modell_von
 
 ```python
-def modell_von(eintrag: Balkensystem3dEintrag) -> Modell
+def modell_von(eintrag: Balkensystem3dEintrag, gebaeude: Optional[Gebaeudelasten]=None) -> Modell
 ```
 
 Das Stabwerk zum Rechnen, in SI ([[opencivil.stabwerk.modell]]).
@@ -51,6 +51,7 @@ Ein 3D-Balkensystem – seine Querschnitte aufgeloest wie in der Ebene.
 ## Braucht
 
 - [[opencivil.projekt.aufbau]]
+- [[opencivil.projekt.aufbau.aus_schnee_wind]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.balkensystem3d]]

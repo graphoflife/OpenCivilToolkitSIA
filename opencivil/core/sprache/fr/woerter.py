@@ -344,6 +344,10 @@ WOERTER: Dict[str, Wort] = {
         "surcharge", "surcharges", "f",
         quelle="Fachgebrauch Baustatik (nicht online gelesen)",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Einflussbreite": Wort(
+        "largeur d’influence", "largeurs d’influence", "f",
+        quelle="Fachgebrauch Baustatik (nicht online gelesen)",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Flächenlast": Wort(
         "charge surfacique", "charges surfaciques", "f",
         quelle="Fachgebrauch Baustatik (nicht online gelesen)",

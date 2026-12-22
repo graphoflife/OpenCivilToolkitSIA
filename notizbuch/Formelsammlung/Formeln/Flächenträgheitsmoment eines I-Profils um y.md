@@ -1,36 +1,36 @@
 ---
-erzeugt: b12f33c2e7ba
+erzeugt: 599615609465
 art: formel
 tags: [formel]
 ---
 > [!warning] Normstelle fehlt noch
 > Sie kommt vom Benutzer und wird im Code eingetragen – von dort steht sie im Bericht und hier.
 
-*In der Herleitung: «Flächenträgheitsmoment um y, «Träger» (HEB 300, um y, die starke Achse)»*
+*In der Herleitung: «Flächenträgheitsmoment um y, «HEA 300» (HEA 300, um y, die starke Achse)»*
 
 $$
-I_{y} = \frac{t_{w} \cdot \left(h_{\text{Q11}} - 2 \cdot t_{f}\right)^{3}}{12} + \frac{b_{\text{Q11}} \cdot \left(t_{f}\right)^{3}}{6} + \frac{b_{\text{Q11}} \cdot t_{f} \cdot \left(h_{\text{Q11}} - t_{f}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(r_{\text{Q11}}\right)^{4} + 0.2146 \cdot \left(r_{\text{Q11}}\right)^{2} \cdot \left(\frac{h_{\text{Q11}}}{2} - t_{f} - 0.2234 \cdot r_{\text{Q11}}\right)^{2}\right)
+I_y = \frac{t_w \cdot \left(h - 2 \cdot t_f\right)^{3}}{12} + \frac{b \cdot \left(t_f\right)^{3}}{6} + \frac{b \cdot t_f \cdot \left(h - t_f\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(r\right)^{4} + 0.2146 \cdot \left(r\right)^{2} \cdot \left(\frac{h}{2} - t_f - 0.2234 \cdot r\right)^{2}\right)
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $t_{w}$ | Stegdicke, Träger | mm | Vorgabe |
-| $h_{\text{Q11}}$ | Höhe, Träger | mm | Vorgabe |
-| $t_{f}$ | Flanschdicke, Träger | mm | Vorgabe |
-| $b_{\text{Q11}}$ | Breite, Träger | mm | Vorgabe |
-| $r_{\text{Q11}}$ | Ausrundung, Träger | mm | Vorgabe |
+| $t_w$ | Stegdicke, HEA 300 | mm | Vorgabe |
+| $h$ | Höhe, HEA 300 | mm | Vorgabe |
+| $t_f$ | Flanschdicke, HEA 300 | mm | Vorgabe |
+| $b$ | Breite, HEA 300 | mm | Vorgabe |
+| $r$ | Ausrundung, HEA 300 | mm | Vorgabe |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \begin{aligned}
-  I_{y,\text{Q11}} &= \frac{t_{w,\text{Q11}} \cdot \left(h_{\text{Q11}} - 2 \cdot t_{f,\text{Q11}}\right)^{3}}{12} + \frac{b_{\text{Q11}} \cdot \left(t_{f,\text{Q11}}\right)^{3}}{6} + \frac{b_{\text{Q11}} \cdot t_{f,\text{Q11}} \cdot \left(h_{\text{Q11}} - t_{f,\text{Q11}}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(r_{\text{Q11}}\right)^{4} + 0.2146 \cdot \left(r_{\text{Q11}}\right)^{2} \cdot \left(\frac{h_{\text{Q11}}}{2} - t_{f,\text{Q11}} - 0.2234 \cdot r_{\text{Q11}}\right)^{2}\right) \\
-  &= \frac{11\,\mathrm{mm} \cdot \left(300\,\mathrm{mm} - 2 \cdot 19\,\mathrm{mm}\right)^{3}}{12} + \frac{300\,\mathrm{mm} \cdot \left(19\,\mathrm{mm}\right)^{3}}{6} + \frac{300\,\mathrm{mm} \cdot 19\,\mathrm{mm} \cdot \left(300\,\mathrm{mm} - 19\,\mathrm{mm}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(27\,\mathrm{mm}\right)^{4} + 0.2146 \cdot \left(27\,\mathrm{mm}\right)^{2} \cdot \left(\frac{300\,\mathrm{mm}}{2} - 19\,\mathrm{mm} - 0.2234 \cdot 27\,\mathrm{mm}\right)^{2}\right) \\
-  &= 25165.66\,\mathrm{cm}^{4}
+  I_y &= \frac{t_w \cdot \left(h - 2 \cdot t_f\right)^{3}}{12} + \frac{b \cdot \left(t_f\right)^{3}}{6} + \frac{b \cdot t_f \cdot \left(h - t_f\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(r\right)^{4} + 0.2146 \cdot \left(r\right)^{2} \cdot \left(\frac{h}{2} - t_f - 0.2234 \cdot r\right)^{2}\right) \\
+  &= \frac{8.5\,\mathrm{mm} \cdot \left(290\,\mathrm{mm} - 2 \cdot 14\,\mathrm{mm}\right)^{3}}{12} + \frac{300\,\mathrm{mm} \cdot \left(14\,\mathrm{mm}\right)^{3}}{6} + \frac{300\,\mathrm{mm} \cdot 14\,\mathrm{mm} \cdot \left(290\,\mathrm{mm} - 14\,\mathrm{mm}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(27\,\mathrm{mm}\right)^{4} + 0.2146 \cdot \left(27\,\mathrm{mm}\right)^{2} \cdot \left(\frac{290\,\mathrm{mm}}{2} - 14\,\mathrm{mm} - 0.2234 \cdot 27\,\mathrm{mm}\right)^{2}\right) \\
+  &= 18263.48\,\mathrm{cm}^{4}
 \end{aligned}
 $$
 

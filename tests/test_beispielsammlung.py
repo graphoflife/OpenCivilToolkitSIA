@@ -71,12 +71,16 @@ def nur(quelle, teile):
 def mit_namen(zeichnung, projekt):
     """
     Die Zeichnung, ihre Materialien beim Namen -- geladen haben sie andere
-    Kennungen. Ein Balkensystem analytisch hat keine.
+    Kennungen. Ein Balkensystem analytisch hat keine. Eine Last aus Schnee
+    und Wind ohne den Namen ihres Gebäudes: geladen heisst es «Sandbox».
     """
     if "materialien" not in zeichnung:
         return zeichnung
     namen = {m.kennung: m.anzeigename for m in projekt.materialien}
-    return {**zeichnung, "materialien": [namen[k] for k in zeichnung["materialien"]]}
+    lasten = [{**last, "name": last["name"].partition(" – ")[2]}
+              for last in zeichnung.get("aus_schnee_wind", ())]
+    return {**zeichnung, "materialien": [namen[k] for k in zeichnung["materialien"]],
+            "aus_schnee_wind": lasten}
 
 
 def wie_in_der_quelle(test, listen):

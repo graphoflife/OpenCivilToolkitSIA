@@ -320,6 +320,16 @@ def gebaeude_im_wind(roh: Any) -> Tuple[Any, List[str]]:
         "Höhe des Gebäudes stand nicht in der Datei.", namen=aufgezaehlt(namen))]
 
 
+def lasten_mit_herkunft(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zu den Lasten aus Schnee und Wind (2026-12-22): eine
+    Linienlast eines Balkensystems und eine Flaechenlast einer Decke sagen
+    neu, woher ihr Wert kommt. Einer alten fehlt das Feld, und ohne es gilt
+    ihre Zahl, von Hand, wie vorher.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -332,6 +342,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(fundamente_gewaehlt, FUNDAMENT_VERBLEIB),
     Uebergang(schnee_und_wind),
     Uebergang(gebaeude_im_wind),
+    Uebergang(lasten_mit_herkunft),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

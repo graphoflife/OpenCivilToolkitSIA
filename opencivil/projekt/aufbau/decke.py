@@ -13,8 +13,9 @@ teilt sie mit dem Balkensystem (:mod:`opencivil.projekt.aufbau.faelle`).
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Dict, List, Tuple
+from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
 
+from opencivil.core.einheiten import KN_PRO_M2, Groesse
 from opencivil.core.sprache import T
 from opencivil.decke.modell import (
     Decke, Flaechenlast, Kombination, Last, Lastfall, Linienlager, Linienlast, Platte, Punktlast,
@@ -25,6 +26,7 @@ from opencivil.material.basis import Baustoff
 from opencivil.projekt.decke import DeckeEintrag
 from opencivil.stabwerk.system import Meldung
 
+from opencivil.projekt.aufbau.aus_schnee_wind import Gebaeudelasten
 from opencivil.projekt.aufbau.faelle import beiwerte, faelle_pruefen, ohne_lastfall
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, materialgrund
 from opencivil.projekt.aufbau.zeichnung import verortet
@@ -34,7 +36,8 @@ if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
 
-def modell_von(eintrag: DeckeEintrag) -> Tuple[Decke, List[Meldung]]:
+def modell_von(eintrag: DeckeEintrag, gebaeude: Optional[Gebaeudelasten] = None,
+               ) -> Tuple[Decke, List[Meldung]]:
     """
     Die Decke der Beschreibung in SI -- E und Gewicht der Platten null, die
     kommen beim Rechnen von ihrem Beton. Ein Teil, das auf einen Knoten
@@ -57,11 +60,21 @@ def modell_von(eintrag: DeckeEintrag) -> Tuple[Decke, List[Meldung]]:
                for u, ab in teile["traeger"]]
     zonen = [Zone(z.kennung, ecken, z.si("anteil")) for z, ecken in teile["zonen"]]
     # Je Last ``(Kennung, Lastfall, Last)`` -- die auf einer ganzen Platte heisst nach dieser.
-    lasten: List[Tuple[str, str, Last]] = [
-        (p.kennung, q.lastfall, Flaechenlast(p.kennung, q.si("wert"), platte=p.kennung))
-        for p in eintrag.platten for q in p.lasten]
-    lasten += [(f.kennung, f.lastfall, Flaechenlast(f.kennung, f.si("wert"), ecken))
-               for f, ecken in teile["flaechenlasten"]]
+    lasten: List[Tuple[str, str, Last]] = []
+    gebaeude = gebaeude or Gebaeudelasten({}, {})
+    faelle = {lf.kennung for lf in eintrag.lastfaelle}
+    for q, kennung, wo in [*((q, p.kennung, {"platte": p.kennung})
+                             for p in eintrag.platten for q in p.lasten),
+                           *((f, f.kennung, {"ecken": ecken})
+                             for f, ecken in teile["flaechenlasten"])]:
+        wert = q.si("wert")
+        if q.aus_schnee_wind and q.lastfall in faelle:
+            g = gebaeude.nehmen(q.aus, kennung, q.lastfall)
+            if g is None:
+                continue
+            wert = Groesse(g.wert, KN_PRO_M2).si
+        lasten.append((kennung, q.lastfall, Flaechenlast(kennung, wert, **wo)))
+    meldungen.extend(gebaeude.meldungen)
     lasten += [(l.kennung, l.lastfall, Linienlast(l.kennung, *ab, l.si("wert")))
                for l, ab in teile["linienlasten"]]
     lasten += [(e.kennung, e.lastfall,
@@ -110,10 +123,11 @@ def _betone(eintrag: DeckeEintrag, aufbau: Aufbau) -> Tuple[Dict[str, Baustoff],
 
 def bauen(art: "Bauteilart", eintrag: DeckeEintrag, aufbau: Aufbau) -> Bauteil:
     """Eine Decke: ihr Modell, ihre Betone, angemeldet im Rechenwerk."""
-    decke, meldungen = modell_von(eintrag)
+    gebaeude = Gebaeudelasten.von(aufbau)
+    decke, meldungen = modell_von(eintrag, gebaeude)
     betone, ohne = _betone(eintrag, aufbau)
     system = Deckensystem(name=eintrag.name, kennung=eintrag.kennung,
                           praefix=f"{art.raum}.{eintrag.kennung}", decke=decke, betone=betone,
-                          meldungen=meldungen + ohne)
+                          meldungen=meldungen + ohne, aus_schnee_wind=gebaeude.genommen)
     system.ins_rechenwerk(aufbau.werk)
     return Bauteil(eintrag, art, system, weitere_ziele=system.ziele())

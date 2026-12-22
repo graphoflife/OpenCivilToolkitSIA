@@ -99,6 +99,7 @@ WOERTER: Dict[str, Wort] = {
     "Flächenlast": Wort("Flächenlast", "Flächenlasten", "f"),
     "Linienlast": Wort("Linienlast", "Linienlasten", "f"),
     "Einzellast": Wort("Einzellast", "Einzellasten", "f"),
+    "Einflussbreite": Wort("Einflussbreite", "Einflussbreiten", "f"),
     "Raumlast": Wort("Raumlast", "Raumlasten", "f"),
     "Querlast": Wort("Querlast", "Querlasten", "f"),
     "Wind": Wort("Wind", "Winde", "m"),

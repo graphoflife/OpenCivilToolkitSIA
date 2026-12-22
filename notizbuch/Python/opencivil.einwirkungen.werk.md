@@ -1,5 +1,5 @@
 ---
-erzeugt: 5b90c337a440
+erzeugt: af89f433dd0d
 art: modul
 tags: [modul]
 ---
@@ -156,6 +156,7 @@ Schnee und Wind eines Gebäudes in einer Lösung – None, was dort nicht gerech
 
 ## Gebraucht von
 
+- [[opencivil.projekt.aufbau.aus_schnee_wind]]
 - [[opencivil.projekt.aufbau.schnee_wind]]
 - [[opencivil.projekt.schnee_wind]]
 - [[opencivil.web.schneewinddaten]]

@@ -51,6 +51,7 @@ from opencivil.projekt import Aufbau
 from opencivil.projekt.decke import DIAGRAMMGROESSEN, TEILE
 from opencivil.stabwerk.system import Meldung
 from opencivil.web.anzeige import zahl
+from opencivil.web.schneewinddaten import genommen
 
 #: Auf einen Zehntelmillimeter -- fuers Bild genug, und die Antwort bleibt klein.
 STELLEN = 4
@@ -64,7 +65,9 @@ EINHEITEN = {**{g: KNM_PRO_M if g.startswith("m") else KN_PRO_M for g in feld.BI
 
 def zeichnung(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     """Was die Zeichnung einer Decke unter ihre Teile legt -- auch wenn sie nicht rechnet."""
-    return uebersicht(loesung.befunde.get(aufbau.decken[kennung].rechnung.id))
+    decke = aufbau.decken[kennung]
+    return {**uebersicht(loesung.befunde.get(decke.rechnung.id)),
+            "aus_schnee_wind": genommen(decke.aus_schnee_wind)}
 
 
 def _punkte(ecken: Sequence[Tuple[float, float]]) -> List[List[float]]:

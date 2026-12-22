@@ -28,7 +28,7 @@ import {
 } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
 import {
-  amKnoten, auswahlEigenschaften, auswahltitel, frischeAntwort, jaNein, laengenzeile, lagefelder, listeDes,
+  amKnoten, auswahlEigenschaften, auswahltitel, feldSetzen, feldwert, frischeAntwort, jaNein, laengenzeile, lagefelder, listeDes,
   meldungszeilen, vorgabe, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
@@ -37,7 +37,10 @@ import {
   aktiverLastfall, gezeigterLastfall, lastfallText, lastfallWaehlen, lastfallZeile, punktlastFelder,
 } from './lastfaelle.js';
 import { t } from './sprache.js';
-import { eintragVon, feldangabe, gueltigesMaterial } from './zustand.js';
+import { gebaeudeFelder, genommen, quellenschalter } from './sw_last.js';
+import {
+  ausVorlage, eintragVon, feldangabe, gueltigesMaterial,
+} from './zustand.js';
 
 /**
  * Was der Kern in seiner Antwort meldet (cad_app.js): zur Decke, und zum
@@ -167,8 +170,11 @@ const FELDER = {
       schritt: 10, titel: t('Dieser Anteil der Last geht in Richtung 1 der Platte, der Rest in Richtung 2'),
     }),
   ],
-  flaechenlasten: (wert, setzen) => [
-    feldzeile('flaechenlast', 'wert', 'q', wert, setzen, { schritt: 0.5, titel: t('Nach unten positiv') }),
+  flaechenlasten: (wert, setzen, { kennung, ergebnis }) => [
+    quellenschalter(wert, setzen),
+    ...(wert('aus.quelle') === 'hand'
+      ? [feldzeile('flaechenlast', 'wert', 'q', wert, setzen, { schritt: 0.5, titel: t('Nach unten positiv') })]
+      : gebaeudeFelder(wert, setzen, { kennung, ergebnis })),
   ],
   linienlasten: (wert, setzen) => [
     feldzeile('linienlast', 'wert', 'q', wert, setzen, { schritt: 1, titel: t('Je Meter Linie, nach unten positiv') }),
@@ -238,7 +244,7 @@ export function neuEigenschaften(a, werkzeug) {
   const wert = (feld) => (feld === 'beton' ? vorgabeBeton(a) : v[feld]);
   return {
     inhalt: [...(LASTLISTEN.includes(liste) ? [lastfallText(a.dk)] : []),
-      ...FELDER[liste](wert, setzen, { streifen: nachStreifen(a) })],
+      ...FELDER[liste](wert, setzen, { streifen: nachStreifen(a), kennung: a.dk.kennung })].filter(Boolean),
     schluessel: JSON.stringify([werkzeug, v, vorgabeBeton(a), felderStand(a)]),
   };
 }
@@ -280,22 +286,39 @@ function knotenEigenschaften(a, z, knoten) {
 
 /**
  * Die Last auf den ganzen gewählten Platten im gezeigten Lastfall -- leer
- * heisst keine. Je Platte und Lastfall eine, wie im Kern.
+ * heisst keine. Je Platte und Lastfall eine, wie im Kern. Wer sie aus
+ * einem Gebäude nimmt, legt sie auf jede gewählte Platte.
  */
 function plattenlastFelder(a, platten) {
   const lf = gezeigterLastfall(a.dk);
   if (!lf) return [lastfallText(a.dk)];
   const kennungen = platten.map((p) => p.kennung);
   const angabe = feldangabe('plattenlast', 'wert');
+  const ohne = ausVorlage('plattenlast', { lastfall: lf.kennung });
+  const lastVon = (p) => p.lasten.find((x) => x.lastfall === lf.kennung);
+  const wertAus = (feld) => gemeinsam(platten.map((p) => feldwert(lastVon(p) ?? ohne, feld)));
+  const setzenAus = (feld) => (w) => a.aendern((zz) => {
+    for (const p of zz.platten.filter((x) => kennungen.includes(x.kennung))) {
+      if (!lastVon(p)) p.lasten.push(structuredClone(ohne));
+      feldSetzen(lastVon(p), feld, w);
+    }
+  });
+  const kopf = [lastfallText(a.dk), quellenschalter(wertAus, setzenAus)];
+  if (wertAus('aus.quelle') !== 'hand') {
+    return [...kopf, ...gebaeudeFelder(wertAus, setzenAus, {
+      kennung: a.dk.kennung,
+      ergebnis: kennungen.length === 1 ? genommen(frischeAntwort(a), kennungen[0], lf.kennung) : null,
+    })];
+  }
   const setzen = (w) => a.aendern((zz) => {
     for (const p of zz.platten) {
       if (!kennungen.includes(p.kennung)) continue;
       p.lasten = p.lasten.filter((x) => x.lastfall !== lf.kennung);
-      if (w !== null) p.lasten.push({ lastfall: lf.kennung, wert: w });
+      if (w !== null) p.lasten.push({ ...structuredClone(ohne), wert: w });
     }
   });
-  return [lastfallText(a.dk), cadZeile(t('q überall'), zahlfeldMitVar({
-    wert: gemeinsam(platten.map((p) => p.lasten.find((x) => x.lastfall === lf.kennung)?.wert ?? null)),
+  return [...kopf, cadZeile(t('q überall'), zahlfeldMitVar({
+    wert: gemeinsam(platten.map((p) => lastVon(p)?.wert ?? null)),
     schritt: 0.5, angabe, leer: null, platzhalter: t('keine'), beiAenderung: setzen,
     titel: t('Flächenlast auf der ganzen Platte im Lastfall «{name}», nach unten positiv – leer: keine',
       { name: lf.name }),
@@ -326,6 +349,9 @@ function teilEigenschaften(a, z, kennungen, liste) {
     }, t('Zu welchem Lastfall die Lasten gehören'))] : []),
     ...FELDER[liste](wert, setzen, {
       streifen: nachStreifen(a), richtungen: platten ? richtungenVonSelbst(a, gewaehlt) : null,
+      kennung: a.dk.kennung,
+      ergebnis: gewaehlt.length === 1
+        ? genommen(frischeAntwort(a), gewaehlt[0].kennung, gewaehlt[0].lastfall) : null,
     }),
     ...(platten ? plattenlastFelder(a, gewaehlt) : []),
   ];

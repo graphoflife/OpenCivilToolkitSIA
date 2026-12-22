@@ -80,4 +80,5 @@ SAETZE: Dict[str, str] = {
     "← alle Querschnitte": "← all [Querschnitt:pl]",
     "{wo}: –": "{wo}: –",
     "bei {stelle}": "at {stelle}",
+    "noch ohne Wert": "no value yet",
 }
