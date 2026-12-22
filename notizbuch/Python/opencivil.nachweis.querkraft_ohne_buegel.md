@@ -1,5 +1,5 @@
 ---
-erzeugt: 3e1ed6534dfe
+erzeugt: e9d5f9edd7bf
 art: modul
 tags: [modul]
 ---
@@ -86,7 +86,7 @@ def hoehen(self, seite: Zugseite) -> Optional[Tuple[float, float]]
 #### Kurvenbeiwerte.widerstand
 
 ```python
-def widerstand(self, seite: Zugseite, *, M_Ed: float, N_Ed: float, m_Rd: float, index: str='Rd') -> Widerstandspunkt
+def widerstand(self, seite: Zugseite, *, M_Ed: float, N_Ed: float, m_Rd: float) -> Widerstandspunkt
 ```
 
 Der Widerstand der Zugseite `seite` bei diesem Moment und
@@ -131,14 +131,12 @@ Funktion, sonst zeigte das Diagramm etwas anderes als der Nachweis.
 ### widerstand
 
 ```python
-def widerstand(*, M_Ed: float, N_Ed: float, h: float, d: float, d_v: float, tau_cd: float, f_yd: float, E_s: float, k_g: float, m_Rd: float, index: str='Rd') -> Widerstandspunkt
+def widerstand(*, M_Ed: float, N_Ed: float, h: float, d: float, d_v: float, tau_cd: float, f_yd: float, E_s: float, k_g: float, m_Rd: float) -> Widerstandspunkt
 ```
 
 Der Querkraftwiderstand bei diesem Moment und dieser Normalkraft.
 
 Alles in SI-Basis; `tau_cd` in Pa, `m_Rd` in Nm, Rueckgabe in N/m.
-`index` ist der des Momentenwiderstands, `Rd` oder `Rk` – je nach
-der Linie, aus der er kommt; er steht nur im Text.
 
 **DREI AESTE**
 
@@ -200,8 +198,7 @@ ueber dem Moment, ohne dass die Oberflaeche die Formel ein zweites Mal
 enthaelt. Steht nach dem Lauf in der Loesung, nicht am Nachweis.
 
 - `beiwerte: Kurvenbeiwerte` – Die geloesten Eingaenge – fuer [[opencivil.nachweis.querkraft_ohne_buegel#BefundOhneBuegel.kurve|kurve]].
-- `mn: MNBefund` – Der Befund des M-N-Nachweises: aus seiner Linie kommt `m_Rd(N_Ed)` der Kurve.
-- `index: str = 'Rd'` – Wie der Momentenwiderstand heisst – `Rd`, oder `Rk` mit charakteristischen Werten.
+- `mn: MNBefund` – Der Befund des M-N-Nachweises oder seiner Bemessungslinie: aus seiner Linie kommt `m_Rd(N_Ed)` der Kurve.
 - `ergebnisse: List['ErgebnisOhneBuegel'] = field(default_factory=list)`
 
 #### BefundOhneBuegel.kurve

@@ -905,7 +905,7 @@ Determinante: Distanza libera strato 2 (il grado di conformità minimo).
 
 ### Indicatori
 
-I vertici provengono dal calcolo manuale per la sicurezza strutturale – esso calcola allo stesso modo, a mano con i valori di dimensionamento.
+I vertici figurano più sopra, nel calcolo manuale della curva di interazione con i valori di dimensionamento.
 
 #### Flessione e sforzo normale
 
@@ -9986,7 +9986,7 @@ Ciò che la piastra riprende in x, senza riferimento a un’azione: i valori ai 
 
 Senza staffe la resistenza dipende dal momento: è massima con M\_Ed = 0, dove la deformazione specifica è nulla. Finché l’armatura resta elastica, è minima con M\_Ed = M\_Rd, dove l’acciaio inizia a snervarsi e la deformazione specifica raggiunge f\_yd/E\_s; se l’armatura può plasticizzarsi, vale 1.5·f\_yd/E\_s, e la resistenza è più bassa. Per ogni lato vale la sua altezza statica.
 
-Ciò che la sezione riprende, senza riferimento a un caso di carico: la quantità di armatura, le resistenze con N = 0 e con solo sforzo normale, l’altezza della zona compressa relativa e, con pareti di taglio, la resistenza alla forza di taglio e alla torsione, ciascuna da sola. Calcolato con le opzioni di calcolo per la sicurezza strutturale.
+Ciò che la sezione riprende, senza riferimento a un caso di carico: la quantità di armatura, le resistenze con N = 0 e con solo sforzo normale, l’altezza della zona compressa relativa e, con pareti di taglio, la resistenza alla forza di taglio e alla torsione, ciascuna da sola. Calcolato con la modalità di calcolo scelta per la sicurezza strutturale e con i valori di dimensionamento.
 
 Ogni carico da solo, senza sforzo normale, ripartito sulle pareti di taglio come nella verifica. La ripartizione è lineare: una parete con resistenza V\_Rd, sulla quale per carico unitario cade la forza V₁, porta V\_Rd/V₁. È determinante la parete che raggiunge per prima la sua resistenza.
 

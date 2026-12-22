@@ -1,5 +1,5 @@
 ---
-erzeugt: c25779122ff3
+erzeugt: 8d62ef89e568
 art: modul
 tags: [modul]
 ---
@@ -514,6 +514,17 @@ def index(self) -> str
 
 `Rd`, `Rk` oder gemischt `R` – wie ein Widerstand dieser Wahl heisst ([[opencivil.querschnitt.gesetzwahl#Wertesaetze.index|Wertesaetze.index]]).
 
+#### Rechenwahl.mit_bemessungswerten
+
+```python
+@property
+def mit_bemessungswerten(self) -> 'Rechenwahl'
+```
+
+Dieselbe Wahl, jeder Baustoff mit Bemessungswerten – fuer die
+Nachweise der Tragsicherheit, denen die Norm sie vorschreibt, gleich,
+womit Biegung und Normalkraft rechnen (Benutzer, 2026-12-22).
+
 #### Rechenwahl.beschriftung
 
 ```python
@@ -619,6 +630,7 @@ der Wahl ([[opencivil.querschnitt.gesetzwahl#Rechenwahl|Rechenwahl.modul]]), ohn
 - [[opencivil.nachweis.querschnittsloeser]]
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.nachweis.resistenzlinie]]
+- [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.pfahl.innen]]
 - [[opencivil.pfahl.quer]]

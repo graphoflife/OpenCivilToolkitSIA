@@ -258,6 +258,8 @@ class BiegungNormalkraft(Nachweis):
 
     THEMA = T("Biegung und Normalkraft")
     ART = "M-N"
+    KENNUNG = "mn"
+    """Wie er in den Kennungen seiner Werte heisst."""
 
     def __init__(
         self,
@@ -305,11 +307,8 @@ class BiegungNormalkraft(Nachweis):
 
         r = richtung.value
         idx = wahl.index
-        basis = f"{querschnitt.id}.nachweis.mn.{r}"
-        self.d_ausnutzung = grade_je_fall(
-            basis, self.kombinationen, f"eff,{r}", T("Erfüllungsgrad {richtung.beschriftung}",
-                                                     richtung=richtung),
-            "SIA 262:2025, 4.3.2.3")
+        basis = f"{querschnitt.id}.nachweis.{self.KENNUNG}.{r}"
+        self.d_ausnutzung = self._grade(basis)
         # Momentenwiderstand bei der tatsaechlich wirkenden Normalkraft, je
         # Kombination. Der Querkraftnachweis braucht genau diesen Wert -- bei
         # Druck liegt er deutlich ueber dem bei N = 0.
@@ -367,7 +366,14 @@ class BiegungNormalkraft(Nachweis):
             abschnitt=querschnitt.abschnitt,
         )
 
-    # -- Querschnittswerte --------------------------------------------------
+    def _grade(self, basis: str) -> Dict[str, WertDef]:
+        """Je Kombination ihr Erfuellungsgrad."""
+        return grade_je_fall(
+            basis, self.kombinationen, f"eff,{self.richtung.value}",
+            T("Erfüllungsgrad {richtung.beschriftung}", richtung=self.richtung),
+            "SIA 262:2025, 4.3.2.3")
+
+    # -- Rechnen ------------------------------------------------------------
 
     def pruefe(self, e: Eingaben, p: Protokoll):
         wahl = self.wahl
@@ -393,18 +399,24 @@ class BiegungNormalkraft(Nachweis):
 
         urteile: List[NachweisUrteil] = []
         for kombination in self.kombinationen:
-            auswertung = self._auswerten(linie, kombination, eckwerte)
-            befund.auswertungen.append(auswertung)
-            self._protokoll_kombination(p, auswertung, eckwerte)
+            urteile += self._ein_fall(p, befund, kombination, eckwerte)
             # Unabhaengig vom gewaehlten Massstab: der Momentenwiderstand bei
             # dieser Normalkraft, denn der Querkraftnachweis rechnet damit.
-            bei_n = self._messen(linie, kombination, geo.MOMENT, auswertung.innerhalb)
+            bei_n = self._messen(linie, kombination, geo.MOMENT, linie.innerhalb(
+                kombination.N_Ed.si, kombination.M_Ed.si))
             befund.bei_normalkraft[kombination.name] = bei_n
             ergebnis[self.d_m_rd[kombination.name].id] = Groesse.aus_si(
                 abs(bei_n.rd) if bei_n else 0.0, KNM)
-            urteile.append(self.urteil(self.d_ausnutzung[kombination.name], kombination.name,
-                                       auswertung.ausgang, auswertung.begruendung))
         return Ausfuehrung(ergebnis, urteile, befund)
+
+    def _ein_fall(self, p: Protokoll, befund: MNBefund, kombination: Schnittgroessen,
+                  eckwerte: Mapping[str, float]) -> List[NachweisUrteil]:
+        """Eine Kombination gegen die massgebende Linie: ausgewertet, hergeleitet, beurteilt."""
+        auswertung = self._auswerten(befund.massgebend, kombination, eckwerte)
+        befund.auswertungen.append(auswertung)
+        self._protokoll_kombination(p, auswertung, eckwerte)
+        return [self.urteil(self.d_ausnutzung[kombination.name], kombination.name,
+                            auswertung.ausgang, auswertung.begruendung)]
 
     def _linie(self, wahl: Rechenwahl, e: Eingaben, p: Protokoll) -> Widerstandslinie:
         """Die Resistenzlinie einer Wahl -- und ihre Herleitung in ``p``."""
@@ -659,6 +671,51 @@ class BiegungNormalkraft(Nachweis):
         vorlage = "@E + @a" if auswertung.innerhalb else r"\max\left(@E - @a;\ 0\right)"
         p.formel(widerstand, vorlage, {"E": einwirkung, "a": abstand},
                  titel=T("Widerstand im normierten Diagramm"))
+
+
+class Bemessungslinie(BiegungNormalkraft):
+    """
+    Dieselbe Resistenzlinie mit Bemessungswerten, ohne Urteil: ihre Eckwerte
+    und je Kombination ``M_Rd(N_Ed)`` -- fuer sproedes Versagen und Querkraft
+    ohne Buegel. Beiden schreibt die Norm ``M_Rd`` vor (SIA 262:2025, 4.3.1.2;
+    4.3.3.2.2, (39)), auch wenn Biegung und Normalkraft mit
+    charakteristischen Werten rechnen (Benutzer, 2026-12-22); bis dahin lasen
+    sie dort ``M_Rk``.
+    """
+
+    KENNUNG = "mn_bemessung"
+
+    @classmethod
+    def zu(cls, mn: BiegungNormalkraft) -> BiegungNormalkraft:
+        """Der M-N-Nachweis selbst, wo er mit Bemessungswerten rechnet -- sonst seine Bemessungslinie."""
+        wahl = mn.wahl.mit_bemessungswerten
+        if mn.wahl.gleiche_linie(wahl):
+            return mn
+        return cls(mn.querschnitt, mn.kombinationen, mn.richtung, wahl=wahl,
+                   schritte=mn.schritte, mit_vergleich=False)
+
+    def __init__(self, querschnitt: Plattenquerschnitt, *args, **kwargs) -> None:
+        super().__init__(querschnitt, *args, **kwargs)
+        self.titel = T("Resistenzlinie mit Bemessungswerten {richtung.beschriftung} – "
+                       "{querschnitt.name}", richtung=self.richtung, querschnitt=querschnitt)
+
+    def _grade(self, basis: str) -> Dict[str, WertDef]:
+        return {}
+
+    def _ein_fall(self, p: Protokoll, befund: MNBefund, kombination: Schnittgroessen,
+                  eckwerte: Mapping[str, float]) -> List[NachweisUrteil]:
+        """Kein Urteil: die Linie liefert nur ihren Widerstand."""
+        return []
+
+    def _linie(self, wahl: Rechenwahl, e: Eingaben, p: Protokoll) -> Widerstandslinie:
+        linie = resistenzlinie(wahl, e, p, querschnitt=self.querschnitt, posten=self.posten,
+                               richtung=self.richtung, basis=self.id, schritte=self.schritte,
+                               vorsatz=T("Bemessungswerte"),
+                               wahltitel=T("Rechenwahl – Bemessungswerte"))
+        p.hinweis(T("Biegung und Normalkraft rechnen nicht mit Bemessungswerten. Sprödes Versagen "
+                    "und die Querkraft ohne Bügel brauchen aber M_Rd – es kommt aus dieser "
+                    "Linie."))
+        return linie
 
 
 def linienbezuege(querschnitt: Plattenquerschnitt, posten, richtung: Richtung,

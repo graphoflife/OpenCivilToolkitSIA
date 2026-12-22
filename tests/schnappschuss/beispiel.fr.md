@@ -905,7 +905,7 @@ Déterminant : Distance libre nappe 2 (le degré de conformité le plus faible
 
 ### Indicateurs
 
-Les sommets proviennent du calcul manuel de la sécurité structurale – il calcule de la même manière, à la main avec des valeurs de dimensionnement.
+Les sommets figurent plus haut, dans le calcul manuel de la courbe d’interaction avec les valeurs de dimensionnement.
 
 #### Flexion et effort normal
 
@@ -9986,7 +9986,7 @@ Ce que la dalle reprend en x, sans référence à une action : les valeurs aux
 
 Sans étriers, la résistance dépend du moment : elle est maximale pour M\_Ed = 0, où la déformation spécifique est nulle. Tant que l’armature reste élastique, elle est minimale pour M\_Ed = M\_Rd, où l’acier commence à s’écouler et la déformation spécifique atteint f\_yd/E\_s ; si l’armature peut se plastifier, 1.5·f\_yd/E\_s s’applique, et la résistance est plus faible. Pour chaque côté, c’est sa hauteur statique qui compte.
 
-Ce que la section reprend, sans référence à un cas de charge : la quantité d’armature, les résistances pour N = 0 et sous un effort normal pur, la hauteur de la zone comprimée relative et, avec des parois de contreventement, la résistance à l’effort tranchant et à la torsion, chacun isolément. Calculé avec les options de calcul de la sécurité structurale.
+Ce que la section reprend, sans référence à un cas de charge : la quantité d’armature, les résistances pour N = 0 et sous un effort normal pur, la hauteur de la zone comprimée relative et, avec des parois de contreventement, la résistance à l’effort tranchant et à la torsion, chacun isolément. Calculé avec le mode de calcul de la sécurité structurale et avec les valeurs de dimensionnement.
 
 Chaque charge seule, sans effort normal, répartie sur les parois de contreventement comme dans la vérification. La répartition est linéaire : une paroi de résistance V\_Rd, qui reçoit la force V₁ par charge unitaire, porte V\_Rd/V₁. Est déterminante la paroi qui atteint la première sa résistance.
 

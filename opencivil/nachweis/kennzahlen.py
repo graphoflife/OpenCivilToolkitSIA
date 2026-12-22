@@ -181,8 +181,8 @@ class Plattenkennzahlen(Kennzahlprozedur):
             e, p, basis=f"{self.id}.hand", vorsatz=T("Kennzahlen"),
             wahltitel=T("Rechenwahl – Kennzahlen"),
             wenn_geteilt=lambda p: p.text(
-                T("Die Eckpunkte stammen aus der Handrechnung der Tragsicherheit – sie rechnet "
-                  "ebenso, von Hand mit Bemessungswerten.")))
+                T("Die Eckpunkte stehen schon oben, in der Handrechnung der Resistenzlinie mit "
+                  "Bemessungswerten.")))
 
         p.titel(T("Biegung und Normalkraft"), ebene=3)
         eckpunkt = {q.kennung: q for q in linie.punkte}

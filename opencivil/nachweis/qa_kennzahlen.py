@@ -26,7 +26,9 @@ Querkraftwiderstand ohne Buegel rechnet die Platte je Meter; hier traegt
 Querkraft nur, was als Schubwand gezeichnet ist.
 
 NICHTS ZWEIMAL:
-Gerechnet wird mit der Rechenwahl der Tragsicherheit, am selben
+Gerechnet wird mit der Rechenart der Tragsicherheit und immer mit
+Bemessungswerten, wie die Kennzahlen der Platte (bis 2026-12-22 mit den
+Werten der Tragsicherheit), am selben
 Bruchzustand wie Duktilitaet und sproedes Versagen
 (:meth:`~opencivil.querschnitt.biegung.Biegung.bei_reiner_biegung`); x und d
 misst :meth:`~opencivil.querschnitt.interaktion.Querschnitt.druckzone`, die
@@ -55,7 +57,8 @@ from opencivil.querschnitt.fachwerk import Buegelpunkt
 from opencivil.querschnitt.zugseite import Zugseite
 
 #: Woher die Widerstaende stammen -- ihre Erklaerung unter dem Querschnitt.
-BRUCH = T("N_Ed = 0, Dehnungsfächer mit der Rechenwahl der Tragsicherheit")
+BRUCH = T("N_Ed = 0, Dehnungsfächer mit der Rechenart der Tragsicherheit und mit "
+          "Bemessungswerten")
 
 #: Die Lasten, gegen die die Schubwaende einzeln widerstehen: Kurzname,
 #: Komponente der Verteilung, Zeichen, Einheit, Beschriftung.
@@ -118,7 +121,7 @@ class KennzahlenQA(Kennzahlprozedur):
                  rf"M_{{{seite.achse},Rd}}^{{{seite.zeichen}}}(N_{{Ed}} = 0)", KNM,
                  T("Momentenwiderstand bei N_Ed = 0, {seite.beschriftung}", seite=seite),
                  verbunden((T("Momentenwiderstand"), seite.beschriftung), ", "), BRUCH)
-        gleichmaessig = T("gleichmässige Dehnung – wie der M-N-Nachweis bei reiner Normalkraft")
+        gleichmaessig = T("gleichmässige Dehnung, mit Bemessungswerten")
         dazu("N_Rd_zug", r"N_{Rd}^{+}", KN, T("Zugwiderstand bei gleichmässiger Dehnung"),
              T("Zugwiderstand"), gleichmaessig)
         dazu("N_Rd_druck", r"N_{Rd}^{-}", KN, T("Druckwiderstand bei gleichmässiger Dehnung"),
@@ -167,11 +170,11 @@ class KennzahlenQA(Kennzahlprozedur):
             T("Was der Querschnitt aufnimmt, ohne Bezug auf einen Lastfall: das Bewehrungsmass, "
               "die Widerstände bei N = 0 und bei reiner Normalkraft, die bezogene Druckzonenhöhe "
               "und, mit Schubwänden, der Widerstand gegen Querkraft und Torsion je allein. "
-              "Gerechnet wird mit der Rechenwahl der Tragsicherheit."))
+              "Gerechnet wird mit der Rechenart der Tragsicherheit und mit Bemessungswerten."))
         werte = Zwischenwerte(self.id)
         ergebnis: Dict[str, Groesse] = {}
         self._bewehrungsmass(e, p, ergebnis)
-        q, _ = self.analyse.interaktion(e)
+        q, _ = self.analyse.interaktion(e, self.analyse.wahl.mit_bemessungswerten)
         self._biegung(p, werte, ergebnis, q)
         if self.getragen:
             self._schub(e, p, ergebnis)

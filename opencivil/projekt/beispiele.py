@@ -325,8 +325,9 @@ def pruefprojekt() -> Projekt:
     dach.verformungsfall("Feld", w=2.0, laenge=5.0)
 
     # Jede Rechenwahl einmal laut. Die Platte «Parabel» haelt die
-    # Tragsicherheit praezise mit charakteristischen Werten -- M_Rk,
-    # m_Rk in der Querkraft, sproedes Versagen --, rechnet die
+    # Tragsicherheit praezise mit charakteristischen Werten -- M_Rk, und
+    # dazu die Linie mit Bemessungswerten fuer die Querkraft und das
+    # sproede Versagen --, rechnet die
     # Stahlspannungen mit 0.85·x und praezise und knickt mit eigener
     # Linie: Verformung mit charakteristischen Werten, Widerstand praezise
     # mit Bemessungswerten. Die «Decke» knickt mit der Vorgabe 0.85·x

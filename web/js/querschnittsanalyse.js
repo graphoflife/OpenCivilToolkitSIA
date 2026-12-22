@@ -646,8 +646,8 @@ const ORT = {
   // Duktilität und sprödes Versagen unter Biegung rechnen am Querschnitt der
   // Tragsicherheit, das spröde Versagen unter Zug mit f_yd.
   rechenwerte: {
-    duktilitaet: t('Gerechnet mit den Rechenwerten der Tragsicherheit.'),
-    sproede: t('Unter Biegung mit den Rechenwerten der Tragsicherheit, unter Zug mit f_yd.'),
+    duktilitaet: t('Gerechnet mit Bemessungswerten, gleich, was die Tragsicherheit wählt.'),
+    sproede: t('Gerechnet mit Bemessungswerten, gleich, was die Tragsicherheit wählt.'),
   },
   // Das Knicken je Fall zu seiner Zugseite -- sie steht neben dem Namen.
   // Die Spalten nennt der Kern (`QAKnickEintrag.VORGABEN`).

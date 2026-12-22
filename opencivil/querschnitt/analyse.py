@@ -52,7 +52,7 @@ from opencivil.querschnitt.interaktion import Bewehrung, Querschnitt, Teil, Werk
 from opencivil.querschnitt.fachwerk import REFERENZ_ALPHA_MAX, REFERENZ_ALPHA_MIN, REFERENZ_K_C
 from opencivil.querschnitt.schubwaende import Wand
 from opencivil.querschnitt.fasern import FASERN
-from opencivil.querschnitt.gesetzwahl import Rechenwahl
+from opencivil.querschnitt.gesetzwahl import Rechenwahl, Werkstoffsatz
 from opencivil.querschnitt.spannglieder import Spannglied, Spannglieder
 from opencivil.querschnitt.torsion import torsion
 from opencivil.querschnitt.werkstoffe import (
@@ -635,17 +635,22 @@ class Querschnittsanalyse(Rechenobjekt):
                 + self.werkstoffbezuege()
                 + (self.glieder.gliedbezuege() if self.glieder is not None else []))
 
-    def interaktion(self, e: Eingaben) -> Tuple[Querschnitt, List[Bewehrungselement]]:
+    def interaktion(self, e: Eingaben, wahl: Optional[Rechenwahl] = None,
+                    ) -> Tuple[Querschnitt, List[Bewehrungselement]]:
         """
         Der Querschnitt im Bruchzustand, mit den gewaehlten Werkstoffgesetzen
         und dem Schwerpunkt aus dem Rechenwerk als Bezugspunkt -- dazu je
-        Bewehrung das Element, aus dem sie stammt.
+        Bewehrung das Element, aus dem sie stammt. ``wahl`` ist ohne Angabe
+        die der Analyse; Duktilitaet und sproedes Versagen nehmen dieselbe mit
+        Bemessungswerten
+        (:attr:`~opencivil.querschnitt.gesetzwahl.Rechenwahl.mit_bemessungswerten`).
         """
+        wahl = wahl or self.wahl
         # Einmal je Satz von Werten: die Nachweise der Analyse teilen sich den
         # Querschnitt und mit ihm alles, was er schon gesucht hat.
-        schluessel = tuple(e.g(b.name).si for b in self.grundbezuege())
+        schluessel = (wahl, *(e.g(b.name).si for b in self.grundbezuege()))
         if schluessel not in self._interaktionen:
-            werkstoffe, index = self.werkstoffe(e.si_nach_id(), self.wahl)
+            werkstoffe, index = self.werkstoffe(e.si_nach_id(), wahl)
             teile, bewehrung, herkunft = self.geometrie(index)
             self._interaktionen[schluessel] = (Querschnitt(
                 werkstoffe=werkstoffe, teile=teile, bewehrung=bewehrung,
@@ -695,18 +700,20 @@ class Querschnittsanalyse(Rechenobjekt):
 
     def schubwaende_mit(self, e: Eingaben) -> List[Wand]:
         """
-        Die Schubwaende mit den Festigkeiten ihrer Werkstoffe, wie deren
-        Rechenwahl sie waehlt: ``f_yd`` der Buegel -- ohne Buegel null --,
-        ``f_cd`` des Betons, in dem die Wand liegt. Der Nachweis der Waende
-        und die Kennzahlen lesen sie hier.
+        Die Schubwaende mit den Bemessungswerten ihrer Werkstoffe: ``f_yd``
+        der Buegel -- ohne Buegel null --, ``f_cd`` des Betons, in dem die
+        Wand liegt (SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47)). Der
+        Nachweis der Waende und die Kennzahlen lesen sie hier. Bis 2026-12-22
+        folgten sie der Rechenwahl von Biegung und Normalkraft und trugen
+        charakteristisch mit ``f_yk`` und ``f_ck``.
         """
         def f_yd(w: Wandangabe) -> float:
             if w.stahl is None:
                 return 0.0
-            return abs(self.kennwert(e, w.stahl, self.wahl.satz(w.stahl).stahl))
+            return abs(self.kennwert(e, w.stahl, Werkstoffsatz.BEMESSUNG.stahl))
 
         def f_cd(w: Wandangabe) -> float:
-            return abs(self.kennwert(e, w.beton, self.wahl.satz(w.beton).beton))
+            return abs(self.kennwert(e, w.beton, Werkstoffsatz.BEMESSUNG.beton))
 
         return self.schubwaende(f_yd=f_yd, f_cd=f_cd, k_c=e.g("k_c").si)
 

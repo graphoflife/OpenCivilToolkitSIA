@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING, List, Mapping, Optional, Sequence
 from opencivil.core.einheiten import KNM, KN_PRO_M, MM
 from opencivil.core.sprache import T
 from opencivil.material.basis import Baustoff
-from opencivil.nachweis.biegung_normalkraft import BiegungNormalkraft, Schnittgroessen
+from opencivil.nachweis.biegung_normalkraft import (
+    Bemessungslinie, BiegungNormalkraft, Schnittgroessen,
+)
 from opencivil.nachweis.duktilitaet import Duktilitaet
 from opencivil.nachweis.knicken import Knicken
 from opencivil.nachweis.konstruktive_regeln import KonstruktiveRegeln
@@ -114,8 +116,12 @@ def bauen(art: "Bauteilart", eintrag: QuerschnittEintrag, aufbau: Aufbau) -> Bau
             wahl=eintrag.tragsicherheit_wahl.wahl(stoffe), mit_vergleich=not schnell,
             schritte=SCHRITTE_SUCHE if schnell else SCHRITTE)
         aufbau.eintragen(teil, "nachweise", kennung_x, nachweis)
+        # Wo die Norm M_Rd verlangt, gleich, womit M-N rechnet.
+        bemessung = Bemessungslinie.zu(nachweis)
+        if bemessung is not nachweis:
+            aufbau.werk.registriere(bemessung)
 
-        _lagennachweise(eintrag, querschnitt, richtung, nachweis, aufbau, teil)
+        _lagennachweise(eintrag, querschnitt, richtung, bemessung, aufbau, teil)
         spannungsnachweise(
             eintrag, PlattenStellen(querschnitt, richtung), eintrag.kombinationen,
             lambda name, k, faktor: Gebrauchsfall(name=name, M_Ed=faktor * als_groesse(k, "M_Ed"),
@@ -139,12 +145,12 @@ def bauen(art: "Bauteilart", eintrag: QuerschnittEintrag, aufbau: Aufbau) -> Bau
             querschnitt,
             [Querkraftfall(name=k.name, **{f: als_groesse(k, f) for f in ("V_Ed", "M_Ed", "N_Ed")})
              for k in aktiv if k.V_Ed],
-            richtung, nachweis)
+            richtung, bemessung)
         aufbau.eintragen(teil, "querkraft", kennung_x, querkraft)
 
         # Was die Platte aufnimmt, ohne Einwirkung -- immer (Benutzer,
         # 2026-10-16). Am Ende der Platte, nach ihren Nachweisen.
-        kennzahlen = Plattenkennzahlen(querschnitt, nachweis, querkraft)
+        kennzahlen = Plattenkennzahlen(querschnitt, bemessung, querkraft)
         aufbau.werk.registriere(kennzahlen)
         aufbau.kennzahlen[eintrag.kennung] = kennzahlen
         teil.weitere_ziele += [faktor.id, kennzahlen.id]
@@ -173,7 +179,7 @@ def bauen(art: "Bauteilart", eintrag: QuerschnittEintrag, aufbau: Aufbau) -> Bau
 
 
 def _lagennachweise(eintrag: QuerschnittEintrag, querschnitt: Plattenquerschnitt,
-                    richtung: Richtung, nachweis: BiegungNormalkraft,
+                    richtung: Richtung, linie: BiegungNormalkraft,
                     aufbau: Aufbau, teil: Bauteil) -> None:
     """
     Die Nachweise je x-Lage: sproedes Versagen unter Biegung und unter Zug,
@@ -196,7 +202,7 @@ def _lagennachweise(eintrag: QuerschnittEintrag, querschnitt: Plattenquerschnitt
         return
     kennung_x = f"{eintrag.kennung}.x"
 
-    sproede = SproedesVersagen(querschnitt, richtung, lagen, nachweis)
+    sproede = SproedesVersagen(querschnitt, richtung, lagen, linie)
     sproede.still = not eintrag.sproede
     aufbau.eintragen(teil, "sproede", kennung_x, sproede)
     zug = SproedesVersagenZug(querschnitt, richtung)

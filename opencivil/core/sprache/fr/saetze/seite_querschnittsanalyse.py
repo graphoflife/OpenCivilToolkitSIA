@@ -205,10 +205,6 @@ SAETZE: Dict[str, str] = {
     "Zugseite: die Seite, die ein positives Moment zieht":
         "Côté tendu : le côté que tend [Moment:un] positif",
     "N in kN · M in kNm": "N en kN · M en kNm",
-    "Unter Biegung mit den Rechenwerten der Tragsicherheit, unter Zug mit f_yd.":
-        (
-            "En [Biegung:sg] avec [Bemessungswert:les] de [Tragsicherheit:le], en traction avec "
-            "f_yd."),
     "Zugseite: die Seite, zu der sich der Stab biegt":
         "Côté tendu : le côté vers lequel [Stab:le] fléchit",
     "Kein Knicknachweis.": "Pas [Nachweis:de] [Knicken:au].",
@@ -291,4 +287,6 @@ SAETZE: Dict[str, str] = {
         (
             "toute [Querschnitt:le] est fissurée : Σ A_c·k_t·f_ctm, t = plus petite dimension ; "
             "face à toutes les [Stab:pl] avec f_yd, sans limitation à 500 mm"),
+    "Gerechnet mit Bemessungswerten, gleich, was die Tragsicherheit wählt.":
+        "Calculé avec [Bemessungswert:les], quel que soit le choix pour [Tragsicherheit:le].",
 }

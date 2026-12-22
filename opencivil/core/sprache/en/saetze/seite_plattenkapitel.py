@@ -53,24 +53,6 @@ SAETZE: Dict[str, str] = {
         "Smallest inclination of the [Druckdiagonale:pl], whole °",
     "Kriechzahl φ im Vergrösserungsfaktor ω_w": "[Kriechzahl:Sg] φ in the amplification factor ω_w",
     "M, N je b = {b} mm": "M, N per b = {b} mm",
-    (
-        "M-N je Material nach Rechenwahl: Bemessung (f_cd, f_yd → M_Rd), charakteristisch (f_ck, "
-        "f_yk → M_Rk), gemischt M_R; V mit τ_cd, f_yd"):
-        (
-            "M-N per [Material:sg] as chosen in the [Berechnung:sg] options: [Bemessung:sg] (f_cd,"
-            " f_yd → M_Rd), characteristic (f_ck, f_yk → M_Rk), mixed M_R; V with τ_cd, f_yd"),
-    (
-        "M_Rd bei N = 0 aus der Linie der Tragsicherheit gegen Rissmoment des ungerissenen "
-        "Querschnitts"):
-        (
-            "M_Rd at N = 0 from the [Tragsicherheit:sg] curve against the [Rissmoment:sg] of the "
-            "uncracked [Querschnitt:sg]"),
-    (
-        "M_Rd wie die Tragsicherheit (charakteristisch: M_Rk, gemischt: M_R), M_Riss Mittelwert "
-        "(f_ctm)"):
-        (
-            "M_Rd as for [Tragsicherheit:sg] (characteristic: M_Rk, mixed: M_R), M_Riss "
-            "[Mittelwert:sg] (f_ctm)"),
     "Moment unter häufiger Einwirkung, in kNm":
         "[Moment:Sg] under frequent [Einwirkung:sg], in kNm",
     "Moment unter quasi-ständiger Einwirkung, in kNm":
@@ -166,12 +148,6 @@ SAETZE: Dict[str, str] = {
     "oben im Fenster, für alle Fälle der Platte; Vorgabe 2":
         "at the top of the window, for all cases of the [Platte:sg]; default 2",
     "oben|rand": "top",
-    (
-        "ohne Bügel k_d·τ_cd·d_v mit m_R aus derselben Linie, mit Bügeln Fachwerk bei günstigster "
-        "Neigung"):
-        (
-            "without [Bügel:pl] k_d·τ_cd·d_v with m_R from the same curve, with [Bügel:pl], "
-            "[Fachwerk:a] at the most favourable inclination"),
     "unten|rand": "bottom",
     "w in mm · L in m · nur x": "w in mm · L in m · x only",
     "w mit E_cm ermittelt, mal Vergrösserungsfaktor ω_w der gezogenen Seite":
@@ -185,4 +161,19 @@ SAETZE: Dict[str, str] = {
     "α_eff = Widerstand / Einwirkung ≥ 1": "α_eff = [Widerstand:sg] / [Einwirkung:sg] ≥ 1",
     "σ_s,adm mit dem dicksten Stab der Tragrichtung":
         "σ_s,adm with the thickest bar of the spanning direction",
+    (
+        "M-N je Material nach Rechenwahl: Bemessung (f_cd, f_yd → M_Rd), charakteristisch (f_ck, "
+        "f_yk → M_Rk), gemischt M_R; V immer mit Bemessungswerten"):
+        (
+            "M-N per [Material:sg] as chosen in the [Berechnung:sg] options: [Bemessung:sg] (f_cd,"
+            " f_yd → M_Rd), characteristic (f_ck, f_yk → M_Rk), mixed M_R; V always with "
+            "[Bemessungswert:pl]"),
+    "M_Rd bei N = 0 gegen Rissmoment des ungerissenen Querschnitts":
+        "M_Rd at N = 0 against the [Rissmoment:sg] of the uncracked [Querschnitt:sg]",
+    "M_Rd immer mit Bemessungswerten (f_cd, f_yd), M_Riss Mittelwert (f_ctm)":
+        "M_Rd always with [Bemessungswert:pl] (f_cd, f_yd), M_Riss [Mittelwert:sg] (f_ctm)",
+    "ohne Bügel k_d·τ_cd·d_v mit m_Rd, mit Bügeln Fachwerk bei günstigster Neigung":
+        (
+            "without [Bügel:pl] k_d·τ_cd·d_v with m_Rd, with [Bügel:pl], [Fachwerk:a] at the most "
+            "favourable inclination"),
 }

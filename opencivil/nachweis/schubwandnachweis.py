@@ -30,7 +30,7 @@ Widerstand zu; an der Grenze ist das dasselbe, und nur so verteilt er sich
 auf mehrere Waende -- nach Vorgabe, nicht nachgeschlagen. ``F`` ist
 ``P_inf``, wo die lotrechte Kraft wie ``V_z`` wirkt (4.3.3.4.8); wirkt sie
 entgegen, die groesste Kraft im Glied (4.3.3.4.9): mit Verbund ``A_p``
-mal die Fliessgrenze seines Wertesatzes -- so weit kann es im Bruch
+mal seine Fliessgrenze ``f_pd`` -- so weit kann es im Bruch
 tragen --, ohne Verbund ``A_p · sigma_p0``, die Kraft nach dem Spannen.
 Welche Kraft die groesste ist, sagt die Norm nicht: nach Vorgabe, nicht
 nachgeschlagen.
@@ -54,6 +54,7 @@ from opencivil.querschnitt import schubwaende as sw
 from opencivil.querschnitt.analyse import Lastfall, Querschnittsanalyse
 from opencivil.querschnitt.biegung import Biegung
 from opencivil.querschnitt.fachwerk import ALPHA_ZUG, Buegelpunkt, zu_flach
+from opencivil.querschnitt.gesetzwahl import Werkstoffsatz
 from opencivil.querschnitt.spannglieder import (
     NACH_VORGABE, REFERENZ_GUENSTIG, REFERENZ_UNGUENSTIG, Spannglied, Verbund, geneigt,
     guenstig, lotrecht,
@@ -348,7 +349,7 @@ class Schubwandnachweis(Nachweis):
             A_p = e[f"A_p__{k}"]
             if g.verbund is Verbund.MIT:
                 spannung = e[g.stahl.eingabename(
-                    self.analyse.wahl.satz(g.stahl).festigkeit(g.stahl.art))]
+                    Werkstoffsatz.BEMESSUNG.festigkeit(g.stahl.art))]
                 wie = T("mit Verbund bis zur Fliessgrenze")
             else:
                 spannung = e[f"sigma_p0__{k}"]

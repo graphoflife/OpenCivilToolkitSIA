@@ -53,7 +53,7 @@ schlicht ``R`` (nach Vorgabe, nicht nachgeschlagen).
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, FrozenSet, Mapping, Sequence, Tuple
 
 from opencivil.core.latex import als_text, formeltext
@@ -403,6 +403,15 @@ class Rechenwahl:
     def index(self) -> str:
         """``Rd``, ``Rk`` oder gemischt ``R`` -- wie ein Widerstand dieser Wahl heisst (:attr:`Wertesaetze.index`)."""
         return self.saetze.index
+
+    @property
+    def mit_bemessungswerten(self) -> "Rechenwahl":
+        """
+        Dieselbe Wahl, jeder Baustoff mit Bemessungswerten -- fuer die
+        Nachweise der Tragsicherheit, denen die Norm sie vorschreibt, gleich,
+        womit Biegung und Normalkraft rechnen (Benutzer, 2026-12-22).
+        """
+        return replace(self, saetze=Wertesaetze())
 
     def beschriftung(self, betone: Sequence = ()) -> str:
         """

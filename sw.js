@@ -149,8 +149,8 @@ const VORRAT = {
     "web/js/pf_zeichnung.js?v=c624714f60db",
     "web/js/pfahl.js?v=ce2129ac84dc",
     "web/js/platte.js?v=98c4ad2a899f",
-    "web/js/platte_bilder.js?v=982011a8499e",
-    "web/js/plattenkapitel.js?v=b3578fd7cea3",
+    "web/js/platte_bilder.js?v=96b0f29024c6",
+    "web/js/plattenkapitel.js?v=feaa7ee4fce7",
     "web/js/profilwahl.js?v=9ecfd88d341f",
     "web/js/programm.js?v=cf789b50c399",
     "web/js/projekte.js?v=eea98302f26e",
@@ -173,7 +173,7 @@ const VORRAT = {
     "web/js/qa_umriss.js?v=b15b0bf80cee",
     "web/js/qa_vorlagen.js?v=ee2bd0bd03a6",
     "web/js/qa_zeichnung.js?v=b93f3099a755",
-    "web/js/querschnittsanalyse.js?v=76415b2234e7",
+    "web/js/querschnittsanalyse.js?v=cdbd3eb1c56c",
     "web/js/schnee_wind.js?v=25faaa1202e4",
     "web/js/setzung.js?v=666133b64242",
     "web/js/sinnbilder.js?v=c720bfbed409",
@@ -205,11 +205,11 @@ const VORRAT = {
     "web/js/variablen.js?v=7af545f1ee32",
     "web/js/zeichnen.js?v=d91a92918ea8",
     "web/js/zustand.js?v=576f897ee775",
-    "web/kern/notizbuch.json?v=c82b3fd73c70",
-    "web/kern/quellen.json?v=296bcc50351a",
-    "web/sprachen/en.json?v=dd77dc01ad96",
-    "web/sprachen/fr.json?v=66df437b45c4",
-    "web/sprachen/it.json?v=3432b0c08b78"
+    "web/kern/notizbuch.json?v=1b77e94c0ab2",
+    "web/kern/quellen.json?v=3d29005df260",
+    "web/sprachen/en.json?v=19279d842395",
+    "web/sprachen/fr.json?v=f24fc9788baa",
+    "web/sprachen/it.json?v=e7896aa9f2ca"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1060ca9f058d
+erzeugt: 6361a7d8c6ac
 art: modul
 tags: [modul]
 ---
@@ -209,12 +209,29 @@ wird gegen die Linie der Wahl ([[opencivil.nachweis.biegung_normalkraft#MNBefund
 
 - `THEMA = T('Biegung und Normalkraft')`
 - `ART = 'M-N'`
+- `KENNUNG = 'mn'` – Wie er in den Kennungen seiner Werte heisst.
+
+#### BiegungNormalkraft._grade
+
+```python
+def _grade(self, basis: str) -> Dict[str, WertDef]
+```
+
+Je Kombination ihr Erfuellungsgrad.
 
 #### BiegungNormalkraft.pruefe
 
 ```python
 def pruefe(self, e: Eingaben, p: Protokoll)
 ```
+
+#### BiegungNormalkraft._ein_fall
+
+```python
+def _ein_fall(self, p: Protokoll, befund: MNBefund, kombination: Schnittgroessen, eckwerte: Mapping[str, float]) -> List[NachweisUrteil]
+```
+
+Eine Kombination gegen die massgebende Linie: ausgewertet, hergeleitet, beurteilt.
 
 #### BiegungNormalkraft._linie
 
@@ -323,6 +340,38 @@ def _protokoll_naechster(self, p: Protokoll, auswertung: Auswertung, eckwerte: M
 
 Der kuerzeste Abstand, Schritt fuer Schritt – und daraus Einwirkung und
 Widerstand im normierten Diagramm, deren Quotient der Grad ist.
+
+### Bemessungslinie
+
+```python
+class Bemessungslinie(BiegungNormalkraft)
+```
+
+Dieselbe Resistenzlinie mit Bemessungswerten, ohne Urteil: ihre Eckwerte
+und je Kombination `M_Rd(N_Ed)` – fuer sproedes Versagen und Querkraft
+ohne Buegel. Beiden schreibt die Norm `M_Rd` vor (SIA 262:2025, 4.3.1.2;
+4.3.3.2.2, (39)), auch wenn Biegung und Normalkraft mit
+charakteristischen Werten rechnen (Benutzer, 2026-12-22); bis dahin lasen
+sie dort `M_Rk`.
+
+- `KENNUNG = 'mn_bemessung'`
+
+#### Bemessungslinie.zu
+
+```python
+@classmethod
+def zu(cls, mn: BiegungNormalkraft) -> BiegungNormalkraft
+```
+
+Der M-N-Nachweis selbst, wo er mit Bemessungswerten rechnet – sonst seine Bemessungslinie.
+
+#### Bemessungslinie._ein_fall
+
+```python
+def _ein_fall(self, p: Protokoll, befund: MNBefund, kombination: Schnittgroessen, eckwerte: Mapping[str, float]) -> List[NachweisUrteil]
+```
+
+Kein Urteil: die Linie liefert nur ihren Widerstand.
 
 ### linienbezuege
 

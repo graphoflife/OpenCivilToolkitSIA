@@ -7,6 +7,38 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Bemessungswerte, wo die Norm sie verlangt
+
+Wer Biegung und Normalkraft charakteristisch rechnen liess, bekam auch bei
+drei anderen Nachweisen charakteristische Werte. Sie waren damit etwas zu
+günstig: sprödes Versagen, Querkraft ohne Bügel und die Schubwände der
+Querschnittsanalyse. Jetzt rechnen sie immer mit Bemessungswerten; die Wahl
+gilt nur noch für Biegung und Normalkraft. Der Benutzer hat das am
+2026-12-22 freigegeben («ja, korrigiere zuerst die zu günstigen Stellen»).
+
+Im Prüfprojekt, Platte «Parabel» mit charakteristischen Werten:
+
+| Nachweis | vorher | jetzt |
+|---|---|---|
+| Sprödes Versagen, Zug unten | 81.1 / 29 = 2.80 | 68.1 / 29 = 2.35 |
+| Querkraft ohne Bügel | 168.4 kN/m | 161.6 kN/m |
+
+Wer mit Bemessungswerten rechnet, also fast alle, sieht keine andere Zahl.
+
+Warum so gebaut:
+
+- **Eine zweite Resistenzlinie, nur wo sie nötig ist.** Rechnet die
+  Tragsicherheit schon mit Bemessungswerten, ist es dieselbe. Sonst steht
+  darunter «Resistenzlinie mit Bemessungswerten», mit einem Hinweis, wozu,
+  aber ohne eigenes Urteil: sie ist kein zweiter Nachweis.
+- **Die Rechenart bleibt die gewählte** (0.85·x, Parabel, von Hand), nur
+  die Festigkeiten wechseln.
+- **Mitgezogen in der Querschnittsanalyse:** Duktilität (4.1.4.2.5),
+  sprödes Versagen und die Kennzahlen. Bei der Platte rechneten die
+  Kennzahlen schon immer so. Das Knicken behält seine eigene Wahl.
+
+---
+
 ## 2026-12-22 · Fassung 1.5
 
 Vom Benutzer freigegeben am 2026-12-22 («mach die neue fassung und

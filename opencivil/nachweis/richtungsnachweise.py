@@ -9,7 +9,9 @@ Zug unten, oben, links, rechts -- einachsig nur unten und oben. In der
 Zusammenfassung steht die unguenstigere (:class:`Richtungsnachweis`).
 
 Gerechnet wird bei reiner Biegung, ``N = 0``, mit dem Bruchzustand aus
-:mod:`opencivil.querschnitt.interaktion`. Eine Richtung ohne Bewehrung auf
+:mod:`opencivil.querschnitt.interaktion` -- immer mit Bemessungswerten, wie
+bei der Platte; bis 2026-12-22 mit den Werten, die Biegung und Normalkraft
+waehlen, charakteristisch also mit ``M_Rk``. Eine Richtung ohne Bewehrung auf
 ihrer gezogenen Seite des Schwerpunkts hat keinen solchen Nachweis -- dort
 steht ein Satz und kein Urteil, wie bei einer unbewehrten Lage der Platte.
 
@@ -110,7 +112,7 @@ class DuktilitaetQA(Richtungsnachweis):
                          referenz=duktilitaet.REFERENZ, abschnitt=analyse.abschnitt)
 
     def pruefe(self, e: Eingaben, p: Protokoll):
-        q, _ = self.analyse.interaktion(e)
+        q, _ = self.analyse.interaktion(e, self.analyse.wahl.mit_bemessungswerten)
         p.erklaerung(
             T("Ein Querschnitt kann Schnittgrössen umlagern, wenn die Bewehrung fliesst, bevor "
               "der Beton bricht – dann ist die Druckzone klein. Gemessen wird das an x/d bei "
@@ -174,7 +176,7 @@ class SproedesVersagenQA(Richtungsnachweis):
                          referenz=SproedesVersagen.REFERENZ, abschnitt=analyse.abschnitt)
 
     def pruefe(self, e: Eingaben, p: Protokoll):
-        q, _ = self.analyse.interaktion(e)
+        q, _ = self.analyse.interaktion(e, self.analyse.wahl.mit_bemessungswerten)
         p.erklaerung(
             T("Ein zu schwach bewehrter Querschnitt reisst und versagt im selben Augenblick. "
               "Darum muss der bewehrte Querschnitt mehr tragen als der unbewehrte im Augenblick "

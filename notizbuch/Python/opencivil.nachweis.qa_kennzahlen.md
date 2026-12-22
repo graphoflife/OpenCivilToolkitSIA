@@ -1,5 +1,5 @@
 ---
-erzeugt: bd46d771274e
+erzeugt: bd004055c8b6
 art: modul
 tags: [modul]
 ---
@@ -37,7 +37,9 @@ Querkraft nur, was als Schubwand gezeichnet ist.
 
 ## NICHTS ZWEIMAL
 
-Gerechnet wird mit der Rechenwahl der Tragsicherheit, am selben
+Gerechnet wird mit der Rechenart der Tragsicherheit und immer mit
+Bemessungswerten, wie die Kennzahlen der Platte (bis 2026-12-22 mit den
+Werten der Tragsicherheit), am selben
 Bruchzustand wie Duktilitaet und sproedes Versagen
 ([[opencivil.querschnitt.biegung#Biegung.bei_reiner_biegung|bei_reiner_biegung]]); x und d
 misst [[opencivil.querschnitt.interaktion#Querschnitt.druckzone|druckzone]], die
@@ -98,7 +100,7 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]
 
 ## Konstanten
 
-- `BRUCH = T('N_Ed = 0, Dehnungsfächer mit der Rechenwahl der Tragsicherheit')` – Woher die Widerstaende stammen – ihre Erklaerung unter dem Querschnitt.
+- `BRUCH = T('N_Ed = 0, Dehnungsfächer mit der Rechenart der Tragsicherheit und …` – Woher die Widerstaende stammen – ihre Erklaerung unter dem Querschnitt.
 - `SCHUB = (('V_z_Rd', 'V_z', 'V_{z,Rd}', KN, T('Querkraftwiderstand in z'), sw.…` – Die Lasten, gegen die die Schubwaende einzeln widerstehen: Kurzname, Komponente der Verteilung, Zeichen, Einheit, Beschriftung.
 
 ## Braucht

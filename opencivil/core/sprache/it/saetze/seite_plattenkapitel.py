@@ -52,24 +52,6 @@ SAETZE: Dict[str, str] = {
     "Kriechzahl φ im Vergrösserungsfaktor ω_w":
         "[Kriechzahl:Sg] φ nel fattore di amplificazione ω_w",
     "M, N je b = {b} mm": "M, N per b = {b} mm",
-    (
-        "M-N je Material nach Rechenwahl: Bemessung (f_cd, f_yd → M_Rd), charakteristisch (f_ck, "
-        "f_yk → M_Rk), gemischt M_R; V mit τ_cd, f_yd"):
-        (
-            "M-N per [Material:sg] secondo le opzioni di [Berechnung:sg]: [Bemessung:sg] (f_cd, "
-            "f_yd → M_Rd), caratteristico (f_ck, f_yk → M_Rk), misto M_R; V con τ_cd, f_yd"),
-    (
-        "M_Rd bei N = 0 aus der Linie der Tragsicherheit gegen Rissmoment des ungerissenen "
-        "Querschnitts"):
-        (
-            "M_Rd con N = 0 dalla curva della [Tragsicherheit:sg] rispetto al [Rissmoment:sg] "
-            "[Querschnitt:del] non fessurata"),
-    (
-        "M_Rd wie die Tragsicherheit (charakteristisch: M_Rk, gemischt: M_R), M_Riss Mittelwert "
-        "(f_ctm)"):
-        (
-            "M_Rd come per [Tragsicherheit:il] (caratteristico: M_Rk, misto: M_R), M_Riss "
-            "[Mittelwert:sg] (f_ctm)"),
     "Moment unter häufiger Einwirkung, in kNm":
         "[Moment:Sg] sotto [Einwirkung:un] frequente, in kNm",
     "Moment unter quasi-ständiger Einwirkung, in kNm":
@@ -170,12 +152,6 @@ SAETZE: Dict[str, str] = {
     "oben im Fenster, für alle Fälle der Platte; Vorgabe 2":
         "in alto nella finestra, per tutti i casi [Platte:del]; predefinito 2",
     "oben|rand": "sopra",
-    (
-        "ohne Bügel k_d·τ_cd·d_v mit m_R aus derselben Linie, mit Bügeln Fachwerk bei günstigster "
-        "Neigung"):
-        (
-            "senza [Bügel:pl] k_d·τ_cd·d_v con m_R dalla stessa curva, con [Bügel:pl], "
-            "[Fachwerk:un] all’inclinazione più favorevole"),
     "unten|rand": "sotto",
     "w in mm · L in m · nur x": "w in mm · L in m · solo x",
     "w mit E_cm ermittelt, mal Vergrösserungsfaktor ω_w der gezogenen Seite":
@@ -189,4 +165,19 @@ SAETZE: Dict[str, str] = {
     "α_eff = Widerstand / Einwirkung ≥ 1": "α_eff = [Widerstand:sg] / [Einwirkung:sg] ≥ 1",
     "σ_s,adm mit dem dicksten Stab der Tragrichtung":
         "σ_s,adm con la barra più grossa della direzione portante",
+    (
+        "M-N je Material nach Rechenwahl: Bemessung (f_cd, f_yd → M_Rd), charakteristisch (f_ck, "
+        "f_yk → M_Rk), gemischt M_R; V immer mit Bemessungswerten"):
+        (
+            "M-N per [Material:sg] secondo le opzioni di [Berechnung:sg]: [Bemessung:sg] (f_cd, "
+            "f_yd → M_Rd), caratteristico (f_ck, f_yk → M_Rk), misto M_R; V sempre con "
+            "[Bemessungswert:i]"),
+    "M_Rd bei N = 0 gegen Rissmoment des ungerissenen Querschnitts":
+        "M_Rd con N = 0 rispetto [Rissmoment:al] [Querschnitt:del] non fessurata",
+    "M_Rd immer mit Bemessungswerten (f_cd, f_yd), M_Riss Mittelwert (f_ctm)":
+        "M_Rd sempre con [Bemessungswert:i] (f_cd, f_yd), M_Riss [Mittelwert:sg] (f_ctm)",
+    "ohne Bügel k_d·τ_cd·d_v mit m_Rd, mit Bügeln Fachwerk bei günstigster Neigung":
+        (
+            "senza [Bügel:pl] k_d·τ_cd·d_v con m_Rd, con [Bügel:pl], [Fachwerk:un] "
+            "all’inclinazione più favorevole"),
 }

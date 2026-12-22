@@ -19,9 +19,12 @@ war er ausserdem *weniger* streng als ``M_Rd``: ``f_yk/f_yd = 1.15`` wiegt den
 kleineren Hebelarm des gerissenen Querschnitts mehr als auf.
 
 ``M_Rd(N_Ed = 0)`` kommt aus der Resistenzlinie der Tragsicherheit und ist
-dort hergeleitet; hier wird es nur noch gegenuebergestellt. Rechnet die
-Tragsicherheit mit charakteristischen Werten, heisst es ``M_Rk``. Das Rissmoment gehoert
-dem **ungerissenen** Bruttoquerschnitt::
+dort hergeleitet; hier wird es nur noch gegenuebergestellt. Es ist immer der
+Bemessungswert: rechnet die Tragsicherheit mit charakteristischen Werten,
+kommt er aus der
+:class:`~opencivil.nachweis.biegung_normalkraft.Bemessungslinie`. Bis
+2026-12-22 stand hier dann ``M_Rk``, und es genuegten rund 13 % weniger
+Bewehrung. Das Rissmoment gehoert dem **ungerissenen** Bruttoquerschnitt::
 
     k_t      = 1 / (1 + 0.5 * h/3)            h in Metern
     f_ct,eff = k_t * f_ctm
@@ -68,7 +71,8 @@ class SproedesVersagen(Lagennachweis):
     Zusammenfassung steht die ungünstigere der beiden -- geht die auf, geht
     auch die andere auf.
 
-    ``M_Rd(N=0)`` kommt als Eingang aus dem M-N-Nachweis. Als Eingang und nicht
+    ``M_Rd(N=0)`` kommt als Eingang aus dem M-N-Nachweis oder seiner
+    Bemessungslinie (``linie``). Als Eingang und nicht
     als mitgegebene Zahl, damit die Abhängigkeit im Graphen steht und die
     Rückverfolgung sie zeigt.
     """
@@ -84,9 +88,8 @@ class SproedesVersagen(Lagennachweis):
         querschnitt,
         richtung: Richtung,
         lagen: Sequence[int],
-        mn_nachweis,
+        linie,
     ) -> None:
-        self.mn = mn_nachweis
         gewaehlt = self.lagen_waehlen(querschnitt, richtung, lagen)
         super().__init__(
             querschnitt, gewaehlt, richtung=richtung,
@@ -98,7 +101,7 @@ class SproedesVersagen(Lagennachweis):
                 # Je Seite der passende Eckwert: die untere Lage traegt das
                 # positive Moment, die obere das negative.
                 *[Eingabebezug(f"M_Rd_{lage.nummer}",
-                               mn_nachweis.d_eckwerte[f"M_Rd_N0_{lage.seite.marke}"].id)
+                               linie.d_eckwerte[f"M_Rd_N0_{lage.seite.marke}"].id)
                   for lage in gewaehlt],
             ])
 
@@ -117,7 +120,7 @@ class SproedesVersagen(Lagennachweis):
         erg.M_Rd = abs(e.g(f"M_Rd_{lage.nummer}").si)
         erg.ausgang = v = Vergleich(M_Riss, self._m_rd(erg))
         erg.begruendung = (
-            f"M_{self.mn.wahl.index}(N_Ed = 0) = {erg.M_Rd / 1e3:.1f} kNm "
+            f"M_Rd(N_Ed = 0) = {erg.M_Rd / 1e3:.1f} kNm "
             f"{'≥' if v.erfuellt else '<'} M_Riss = {groessen.M_Riss / 1e3:.1f} kNm.")
         return erg
 
@@ -125,7 +128,7 @@ class SproedesVersagen(Lagennachweis):
         """Der Biegewiderstand der Lage -- der Widerstand in Tabelle und Herleitung."""
         nummer, r = erg.lage.nummer, self.richtung.value
         return Zwischenwerte(f"{self.id}.lage{nummer}").moment(
-            "M_Rd", rf"M_{{{self.mn.wahl.index},{r}}}(N_{{Ed}} = 0)_{{{nummer}}}", erg.M_Rd,
+            "M_Rd", rf"M_{{Rd,{r}}}(N_{{Ed}} = 0)_{{{nummer}}}", erg.M_Rd,
             T("Widerstand"))
 
     # -- Mitschrift ---------------------------------------------------------
@@ -135,8 +138,7 @@ class SproedesVersagen(Lagennachweis):
         p.erklaerung(
             T("Ein zu schwach bewehrter Querschnitt reisst und versagt im selben Augenblick. "
               "Nachgewiesen wird deshalb, dass der bewehrte Querschnitt mehr trägt als der "
-              "unbewehrte im Augenblick des Risses: M_{self.mn.wahl.index}(N_Ed = 0) ≥ M_Riss.",
-              self=self)
+              "unbewehrte im Augenblick des Risses: M_Rd(N_Ed = 0) ≥ M_Riss.")
         )
         protokoll_rissmoment_rechteck(p, e, groessen, basis=self.id, referenz=self.REFERENZ)
 

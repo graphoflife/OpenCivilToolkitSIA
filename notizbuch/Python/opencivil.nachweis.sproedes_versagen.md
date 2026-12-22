@@ -1,5 +1,5 @@
 ---
-erzeugt: a2dd6a0d3c7d
+erzeugt: b78e1f4e2b5c
 art: modul
 tags: [modul]
 ---
@@ -30,9 +30,12 @@ war er ausserdem *weniger* streng als `M_Rd`: `f_yk/f_yd = 1.15` wiegt den
 kleineren Hebelarm des gerissenen Querschnitts mehr als auf.
 
 `M_Rd(N_Ed = 0)` kommt aus der Resistenzlinie der Tragsicherheit und ist
-dort hergeleitet; hier wird es nur noch gegenuebergestellt. Rechnet die
-Tragsicherheit mit charakteristischen Werten, heisst es `M_Rk`. Das Rissmoment gehoert
-dem **ungerissenen** Bruttoquerschnitt:
+dort hergeleitet; hier wird es nur noch gegenuebergestellt. Es ist immer der
+Bemessungswert: rechnet die Tragsicherheit mit charakteristischen Werten,
+kommt er aus der
+[[opencivil.nachweis.biegung_normalkraft#Bemessungslinie|Bemessungslinie]]. Bis
+2026-12-22 stand hier dann `M_Rk`, und es genuegten rund 13 % weniger
+Bewehrung. Das Rissmoment gehoert dem **ungerissenen** Bruttoquerschnitt:
 
 ```
 k_t      = 1 / (1 + 0.5 * h/3)            h in Metern
@@ -70,7 +73,8 @@ Ein Nachweis je Platte, ein Urteil je Lage der Tragrichtung. In der
 Zusammenfassung steht die ungünstigere der beiden – geht die auf, geht
 auch die andere auf.
 
-`M_Rd(N=0)` kommt als Eingang aus dem M-N-Nachweis. Als Eingang und nicht
+`M_Rd(N=0)` kommt als Eingang aus dem M-N-Nachweis oder seiner
+Bemessungslinie (`linie`). Als Eingang und nicht
 als mitgegebene Zahl, damit die Abhängigkeit im Graphen steht und die
 Rückverfolgung sie zeigt.
 

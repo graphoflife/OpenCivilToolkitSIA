@@ -21,22 +21,6 @@ Die alte Liste mit allem Erledigten steht in git:
       Vorschlag: die Hälfte davon bei Biegung und Normalkraft auf die Zugseite
       legen, wie die Querschnittsanalyse.
 
-- [ ] **Rechnet die Tragsicherheit charakteristisch,** nehmen drei
-      Nachweise charakteristische Werte, wo die Norm Bemessungswerte meint:
-      - Sprödes Versagen hält `M_Rk` statt `M_Rd` gegen das Rissmoment; die
-        Bedingung steht bei der Tragsicherheit (SIA 262:2025, 4.3.1.2). Es
-        genügt damit rund 13 % weniger Bewehrung (`f_yk/f_yd` = 1.15).
-      - Die Querkraft ohne Bügel nimmt ihr `m_Rk(N_Ed)` aus derselben Linie,
-        ihr eigenes `τ_cd` und `f_yd` bleiben Bemessungswerte. Die Norm setzt
-        in die Dehnung `m_Rd` (4.3.3.2.2, (39)); mit `m_Rk` wird sie um etwa
-        1/1.15 zu klein und `v_Rd` im Beispiel um 3.4 % zu gross.
-      - Die Schubwände der Querschnittsanalyse tragen mit `f_yk` und `f_ck`,
-        heissen aber weiter `v_Rd`. Die Platte nimmt immer Bemessungswerte.
-
-      Vorschlag: alle drei immer mit Bemessungswerten, gleich, wie der
-      M-N-Nachweis rechnet. Entscheid des Benutzers. Seit 2026-11-20 gilt
-      dasselbe, wenn nur ein Baustoff charakteristisch rechnet.
-
 - [ ] **Durchstanzbewehrung: die Regeln von ancoPLUS.** Eingebaut nach dem
       Gutachten Muttoni / Fernández Ruiz 2007 (zu SIA 262:2003):
       Abstände 0.375·d / 0.60·d bis zum dritten Anker / danach 0.75·d,

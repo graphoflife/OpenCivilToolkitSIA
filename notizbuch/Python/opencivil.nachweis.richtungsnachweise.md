@@ -1,5 +1,5 @@
 ---
-erzeugt: cadcef37fa0c
+erzeugt: 930db9d6f073
 art: modul
 tags: [modul]
 ---
@@ -16,7 +16,9 @@ Zug unten, oben, links, rechts – einachsig nur unten und oben. In der
 Zusammenfassung steht die unguenstigere ([[opencivil.nachweis.richtungsnachweise#Richtungsnachweis|Richtungsnachweis]]).
 
 Gerechnet wird bei reiner Biegung, `N = 0`, mit dem Bruchzustand aus
-[[opencivil.querschnitt.interaktion]]. Eine Richtung ohne Bewehrung auf
+[[opencivil.querschnitt.interaktion]] – immer mit Bemessungswerten, wie
+bei der Platte; bis 2026-12-22 mit den Werten, die Biegung und Normalkraft
+waehlen, charakteristisch also mit `M_Rk`. Eine Richtung ohne Bewehrung auf
 ihrer gezogenen Seite des Schwerpunkts hat keinen solchen Nachweis – dort
 steht ein Satz und kein Urteil, wie bei einer unbewehrten Lage der Platte.
 

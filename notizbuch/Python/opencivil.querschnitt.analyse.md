@@ -1,5 +1,5 @@
 ---
-erzeugt: 4997b92e0a04
+erzeugt: 300998b8579e
 art: modul
 tags: [modul]
 ---
@@ -351,12 +351,15 @@ und die Spannung und Vordehnung jedes Spannglieds.
 #### Querschnittsanalyse.interaktion
 
 ```python
-def interaktion(self, e: Eingaben) -> Tuple[Querschnitt, List[Bewehrungselement]]
+def interaktion(self, e: Eingaben, wahl: Optional[Rechenwahl]=None) -> Tuple[Querschnitt, List[Bewehrungselement]]
 ```
 
 Der Querschnitt im Bruchzustand, mit den gewaehlten Werkstoffgesetzen
 und dem Schwerpunkt aus dem Rechenwerk als Bezugspunkt – dazu je
-Bewehrung das Element, aus dem sie stammt.
+Bewehrung das Element, aus dem sie stammt. `wahl` ist ohne Angabe
+die der Analyse; Duktilitaet und sproedes Versagen nehmen dieselbe mit
+Bemessungswerten
+([[opencivil.querschnitt.gesetzwahl#Rechenwahl.mit_bemessungswerten|mit_bemessungswerten]]).
 
 #### Querschnittsanalyse.geometrie
 
@@ -385,10 +388,12 @@ Die Schubwaende in Metern, mit den Festigkeiten, die der Nachweis waehlt.
 def schubwaende_mit(self, e: Eingaben) -> List[Wand]
 ```
 
-Die Schubwaende mit den Festigkeiten ihrer Werkstoffe, wie deren
-Rechenwahl sie waehlt: `f_yd` der Buegel – ohne Buegel null –,
-`f_cd` des Betons, in dem die Wand liegt. Der Nachweis der Waende
-und die Kennzahlen lesen sie hier.
+Die Schubwaende mit den Bemessungswerten ihrer Werkstoffe: `f_yd`
+der Buegel – ohne Buegel null –, `f_cd` des Betons, in dem die
+Wand liegt (SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47)). Der
+Nachweis der Waende und die Kennzahlen lesen sie hier. Bis 2026-12-22
+folgten sie der Rechenwahl von Biegung und Normalkraft und trugen
+charakteristisch mit `f_yk` und `f_ck`.
 
 #### Querschnittsanalyse.neigungsgrenzen
 

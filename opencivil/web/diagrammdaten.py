@@ -134,9 +134,6 @@ def querkraftkurven(aufbau: Aufbau, loesung: Loesung) -> dict:
             "groessen": groessen_als_dict(MV),
             "hinweis": verbunden([t for t in (
                 woher, T("Blass: Punkte mit anderem N.") if erster is not None else "") if t]),
-            # Wie der Momentenwiderstand heisst: m_Rd, oder m_Rk, wenn die
-            # Tragsicherheit mit charakteristischen Werten rechnet.
-            "m_name": f"m_{nachweis.mn.wahl.index}",
             "aeste": [
                 {
                     "seite": ast["seite"],

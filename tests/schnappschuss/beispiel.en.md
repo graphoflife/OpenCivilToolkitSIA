@@ -905,7 +905,7 @@ Governing: Clear spacing layer 2 (smallest degree of compliance).
 
 ### Key figures
 
-The vertices come from the hand calculation for structural safety – it calculates in the same way, by hand with design values.
+The vertices are given above, in the hand calculation of the interaction curve with design values.
 
 #### Bending and axial force
 
@@ -9986,7 +9986,7 @@ What the slab resists in x, without reference to an action: the values at the ve
 
 Without stirrups the resistance depends on the moment: largest at M\_Ed = 0, where the strain is zero. As long as the reinforcement remains elastic, it is smallest at M\_Ed = M\_Rd, where the steel starts to yield and the strain reaches f\_yd/E\_s; if the reinforcement may become plastic, 1.5·f\_yd/E\_s applies, and the resistance is lower. For each side, its effective depth applies.
 
-What the cross-section resists, without reference to a load case: the reinforcement quantity, the resistances at N = 0 and under pure axial force, the relative depth of the compression zone and, with shear walls, the resistance against shear force and torsion, each on its own. Calculated with the structural safety calculation options.
+What the cross-section resists, without reference to a load case: the reinforcement quantity, the resistances at N = 0 and under pure axial force, the relative depth of the compression zone and, with shear walls, the resistance against shear force and torsion, each on its own. Calculated in the calculation mode of the structural safety, with design values.
 
 Each load alone, without axial force, distributed to the shear walls as in the verification. The distribution is linear: a wall with the resistance V\_Rd that receives the force V₁ under a load of magnitude 1 carries V\_Rd/V₁. The wall that first reaches its resistance governs.
 

@@ -131,8 +131,8 @@ class Kurvenbeiwerte:
             return None
         return d, wirksame_hoehe(d, self.einlage)
 
-    def widerstand(self, seite: Zugseite, *, M_Ed: float, N_Ed: float, m_Rd: float,
-                   index: str = "Rd") -> Widerstandspunkt:
+    def widerstand(self, seite: Zugseite, *, M_Ed: float, N_Ed: float,
+                   m_Rd: float) -> Widerstandspunkt:
         """
         Der Widerstand der Zugseite ``seite`` bei diesem Moment und
         dieser Normalkraft (:func:`widerstand`) -- fuer die Faelle, die Kurve
@@ -142,7 +142,7 @@ class Kurvenbeiwerte:
         d, d_v = self.hoehen(seite)
         f_yd, E_s = self.zugstahl[seite]
         return widerstand(M_Ed=M_Ed, N_Ed=N_Ed, h=self.h, d=d, d_v=d_v, tau_cd=self.tau_cd,
-                          f_yd=f_yd, E_s=E_s, k_g=self.k_g, m_Rd=m_Rd, index=index)
+                          f_yd=f_yd, E_s=E_s, k_g=self.k_g, m_Rd=m_Rd)
 
 
 def wirksame_hoehe(d: float, einlage: float) -> float:
@@ -184,14 +184,11 @@ class Widerstandspunkt:
 def widerstand(
     *, M_Ed: float, N_Ed: float, h: float, d: float, d_v: float,
     tau_cd: float, f_yd: float, E_s: float, k_g: float, m_Rd: float,
-    index: str = "Rd",
 ) -> Widerstandspunkt:
     """
     Der Querkraftwiderstand bei diesem Moment und dieser Normalkraft.
 
     Alles in SI-Basis; ``tau_cd`` in Pa, ``m_Rd`` in Nm, Rueckgabe in N/m.
-    ``index`` ist der des Momentenwiderstands, ``Rd`` oder ``Rk`` -- je nach
-    der Linie, aus der er kommt; er steht nur im Text.
 
     DREI AESTE:
 
@@ -223,8 +220,8 @@ def widerstand(
     elif nenner <= 0.0:
         return Widerstandspunkt(
             m_Dd=m_Dd, eps_v=0.0, k_d=0.0, v_Rd=0.0,
-            grund=T("m_{index}(N_Ed) = {m_Rd:.1f} kNm ≤ m_Dd = {m_Dd:.1f} kNm → V_Rd nicht "
-                    "bestimmbar.", index=index, m_Rd=m_Rd / 1e3, m_Dd=m_Dd / 1e3))
+            grund=T("m_Rd(N_Ed) = {m_Rd:.1f} kNm ≤ m_Dd = {m_Dd:.1f} kNm → V_Rd nicht "
+                    "bestimmbar.", m_Rd=m_Rd / 1e3, m_Dd=m_Dd / 1e3))
     elif abs(M_Ed) > m_Rd:
         eps_v = PLASTISCH * f_yd / E_s
         plastisch = True
@@ -313,10 +310,7 @@ class BefundOhneBuegel:
     """Die geloesten Eingaenge -- fuer :meth:`kurve`."""
 
     mn: MNBefund
-    """Der Befund des M-N-Nachweises: aus seiner Linie kommt ``m_Rd(N_Ed)`` der Kurve."""
-
-    index: str = "Rd"
-    """Wie der Momentenwiderstand heisst -- ``Rd``, oder ``Rk`` mit charakteristischen Werten."""
+    """Der Befund des M-N-Nachweises oder seiner Bemessungslinie: aus seiner Linie kommt ``m_Rd(N_Ed)`` der Kurve."""
 
     ergebnisse: List["ErgebnisOhneBuegel"] = field(default_factory=list)
 
@@ -374,7 +368,7 @@ class BefundOhneBuegel:
         vz = seite.vorzeichen
         punkte = []
         for M_Ed in stellen:
-            p = self.beiwerte.widerstand(seite, M_Ed=M_Ed, N_Ed=N_Ed, m_Rd=m_Rd, index=self.index)
+            p = self.beiwerte.widerstand(seite, M_Ed=M_Ed, N_Ed=N_Ed, m_Rd=m_Rd)
             punkte.append((vz * M_Ed, p.v_Rd, p.plastisch))
 
         return {"punkte": punkte, "m_Rd": vz * m_Rd, "d": d, "d_v": d_v, "seite": seite.value}
@@ -458,7 +452,7 @@ class QuerkraftOhneBuegel(Querkraft):
         beiwert = beiwert_k_g(p, self.id, e["D_max"], e["f_ck"])
         beiwerte = self.kurvenbeiwerte(e, beiwert.groesse.si)
         mn = e.befund("mn")
-        befund = BefundOhneBuegel(beiwerte=beiwerte, mn=mn, index=self.mn.wahl.index)
+        befund = BefundOhneBuegel(beiwerte=beiwerte, mn=mn)
 
         def ein_teil(fall: Querkraftfall) -> ErgebnisOhneBuegel:
             erg = self._einen_fall(fall, beiwerte, m_rd[fall.name])
@@ -486,7 +480,7 @@ class QuerkraftOhneBuegel(Querkraft):
 
         # Zug braucht keinen Sonderfall: er macht m_Dd negativ (siehe
         # widerstand). Frueher setzte hier einer v_Rd kurzerhand auf null.
-        punkt = w.widerstand(seite, M_Ed=M_Ed, N_Ed=N_Ed, m_Rd=m_Rd, index=self.mn.wahl.index)
+        punkt = w.widerstand(seite, M_Ed=M_Ed, N_Ed=N_Ed, m_Rd=m_Rd)
         erg.m_Dd = punkt.m_Dd
         erg.eps_v = punkt.eps_v
         erg.k_d = punkt.k_d
@@ -588,8 +582,7 @@ class QuerkraftOhneBuegel(Querkraft):
                 titel=T("Momentenwiderstand bei N_Ed = {n_ed:.1f} kN", n_ed=N_Ed / 1000.0))
 
         m_Ed = werte.moment("m_Ed", "m_{Ed}", M_Ed)
-        idx = self.mn.wahl.index
-        m_Rd = werte.moment("m_Rd", f"m_{{{idx}}}(N_{{Ed}})", erg.m_Rd)
+        m_Rd = werte.moment("m_Rd", "m_{Rd}(N_{Ed})", erg.m_Rd)
         eps_v = werte.dehnung("eps_v", r"\varepsilon_v", erg.eps_v, stellen=3)
         f_yd, E_s = self.zugstahl(e, Zugseite.aus_moment(M_Ed))
         stahl = {"f_yd": f_yd, "E_s": E_s}
@@ -600,9 +593,9 @@ class QuerkraftOhneBuegel(Querkraft):
             # Die Dehnung folgt hier nicht der Formel darüber -- sie ist fest.
             # Stünde die Formel mit den Zahlen da, ergäbe sie etwas anderes
             # als das Resultat daneben.
-            p.text(T("|m_Ed| = {groesse_aus_si_abs_m_ed} kNm > m_{idx}(N_Ed) = {m_rd_formatiert} "
+            p.text(T("|m_Ed| = {groesse_aus_si_abs_m_ed} kNm > m_Rd(N_Ed) = {m_rd_formatiert} "
                      "kNm → Bewehrung fliesst, ε_v fest.",
-                     groesse_aus_si_abs_m_ed=Groesse.aus_si(abs(M_Ed), KNM).formatiert(1), idx=idx,
+                     groesse_aus_si_abs_m_ed=Groesse.aus_si(abs(M_Ed), KNM).formatiert(1),
                      m_rd_formatiert=m_Rd.formatiert()))
             p.formel(eps_v, rf"{PLASTISCH} \cdot \frac{{@f_yd}}{{@E_s}}", stahl,
                      titel=DEHNUNG, referenz=REFERENZ_PLASTISCH, kurz=Kurz.EINSETZEN)

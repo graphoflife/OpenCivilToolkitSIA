@@ -6,6 +6,23 @@ Was der Benutzer zu den grossen Plänen festgelegt hat, aus der alten Liste
 
 ---
 
+## Vier zu günstige Stellen (2026-12-22)
+
+Vom Benutzer am 2026-12-22 freigegeben («ja, korrigiere zuerst die zu
+günstigen Stellen, dann der Plan»), je ein eigener Commit:
+
+- **Bemessungswerte** für sprödes Versagen, Querkraft ohne Bügel und
+  Schubwände, gleich, wie Biegung und Normalkraft rechnen.
+- **Platte mit Bügeln:** die Längszugkraft aus der Querkraft (SIA 262:2025,
+  4.3.3.4.11) zählt bei Biegung und Normalkraft mit.
+- **Durchbiegung der Platte:** das Grössere aus (103) und (104).
+- **Durchbiegung im Balkensystem:** gemessen von Lager zu Lager.
+
+Danach der Plan für Kombinationen, die sich aus den ψ selbst bilden, und
+der für die Verbindungen.
+
+---
+
 ## Stützmauer (2026-12-22)
 
 Vom Benutzer am 2026-12-22 als Plan freigegeben, in drei Teilen mit je

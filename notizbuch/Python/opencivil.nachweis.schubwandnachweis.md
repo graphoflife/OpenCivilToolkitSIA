@@ -1,5 +1,5 @@
 ---
-erzeugt: 02ff0712bb9b
+erzeugt: c8f0bcf04eb3
 art: modul
 tags: [modul]
 ---
@@ -41,7 +41,7 @@ Widerstand zu; an der Grenze ist das dasselbe, und nur so verteilt er sich
 auf mehrere Waende – nach Vorgabe, nicht nachgeschlagen. `F` ist
 `P_inf`, wo die lotrechte Kraft wie `V_z` wirkt (4.3.3.4.8); wirkt sie
 entgegen, die groesste Kraft im Glied (4.3.3.4.9): mit Verbund `A_p`
-mal die Fliessgrenze seines Wertesatzes – so weit kann es im Bruch
+mal seine Fliessgrenze `f_pd` – so weit kann es im Bruch
 tragen –, ohne Verbund `A_p · sigma_p0`, die Kraft nach dem Spannen.
 Welche Kraft die groesste ist, sagt die Norm nicht: nach Vorgabe, nicht
 nachgeschlagen.
@@ -173,6 +173,7 @@ geneigten Glieder und ihr Moment um den Schwerpunkt.
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.biegung]]
 - [[opencivil.querschnitt.fachwerk]]
+- [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.schubwaende]]
 - [[opencivil.querschnitt.spannglieder]]
 

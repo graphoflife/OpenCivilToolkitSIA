@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-2030 Berechnungen ausgeführt, 2862 Werte bestimmt.
+2032 Berechnungen ausgeführt, 2876 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -2017,7 +2017,7 @@ a_{4,y} = s_{4,y,g} - \varnothing_{4,y,g} = 150\,\mathrm{mm} - 12\,\mathrm{mm} =
 Massgebend: Bügelgehalt (kleinster Erfüllungsgrad).
 
 \subsection{Kennzahlen}
-Die Eckpunkte stammen aus der Handrechnung der Tragsicherheit – sie rechnet ebenso, von Hand mit Bemessungswerten.
+Die Eckpunkte stehen schon oben, in der Handrechnung der Resistenzlinie mit Bemessungswerten.
 
 \subsubsection{Biegung und Normalkraft}
 \noindent\textbf{Momentenwiderstand bei N\_Ed = 0, Zug unten}
@@ -2704,7 +2704,7 @@ a_{4,x} = s_{4,x,g} - \varnothing_{4,x,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} =
 Massgebend: Teilung 1. Lage (kleinster Erfüllungsgrad).
 
 \subsection{Kennzahlen}
-Die Eckpunkte stammen aus der Handrechnung der Tragsicherheit – sie rechnet ebenso, von Hand mit Bemessungswerten.
+Die Eckpunkte stehen schon oben, in der Handrechnung der Resistenzlinie mit Bemessungswerten.
 
 \subsubsection{Biegung und Normalkraft}
 \noindent\textbf{Momentenwiderstand bei N\_Ed = 0, Zug unten}
@@ -2942,6 +2942,50 @@ Massgebend: Beton C30/37, Rand oben auf der Grenzdehnung.
 \begin{equation*}
 \alpha_{eff,x,\text{Feld}} = \frac{M_{Rk}}{M_{Ed}} = \frac{99.3\,\mathrm{kNm}}{60\,\mathrm{kNm}} = 1.66 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
+\subsection{Bemessungswerte: Resistenzlinie aus Dehnungsebenen – x-Richtung}
+\noindent\textbf{Rechenwahl – Bemessungswerte}
+\begin{equation*}
+\varphi = 1 \qquad \text{Bemessungswerte}\ f_{cd},\ f_{yd} \qquad \text{Präzise ohne Vereinfachung}
+\end{equation*}
+\noindent\textbf{Wirksamer Modul der Parabel} \hfill \normref{SIA 262:2025, 3.1.2.6.1, (12)}
+\begin{equation*}
+E_{c,eff} = \frac{E_{cm}}{1 + \varphi} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{1 + 1} = 16810\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Werkstoffgesetze: Beiwert der Parabel} \hfill \normref{SIA 262:2025, 4.2.1.6, (27); Untergrenze 1 nach Vorgabe}
+\begin{equation*}
+k_{\sigma} = \max\left(1;\ \frac{E_{c,eff}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{16810\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 2.1
+\end{equation*}
+\noindent\textbf{Werkstoffgesetze: Beton, Parabel-Rechteck} \hfill \normref{SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27)}
+\begin{equation*}
+\sigma_c(\varepsilon_c) = \begin{cases} -f_{cd} \cdot \dfrac{k_\sigma\,\eta - \eta^2}{1 + (k_\sigma - 2)\,\eta} & 0 \le |\varepsilon_c| \le \varepsilon_{c1d},\ \eta = \dfrac{|\varepsilon_c|}{\varepsilon_{c1d}} \\[2ex] -f_{cd} & \varepsilon_{c1d} < |\varepsilon_c| \le \varepsilon_{c2d} \\[1ex] 0 & |\varepsilon_c| > \varepsilon_{c2d} \quad (\text{jenseits der Bruchstauchung}) \\[1ex] 0 & \varepsilon_c > 0 \quad (\text{Zug, gerissen}) \end{cases}
+\end{equation*}
+\noindent\textbf{Werkstoffgesetze: Werte des Betons}
+\begin{equation*}
+f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{c1d} = 2\,\text{‰} \quad \varepsilon_{c2d} = 3.5\,\text{‰}
+\end{equation*}
+\noindent\textbf{Werkstoffgesetze: Stahl, bilinear} \hfill \normref{SIA 262:2025, 4.2.2.2, Figur 16; 4.2.2.5}
+\begin{equation*}
+\sigma_s(\varepsilon_s) = \begin{cases} \min(E_s\,\varepsilon_s;\ f_{yd}) & 0 \le \varepsilon_s \le \varepsilon_{ud} \\[1ex] \max(E_s\,\varepsilon_s;\ -f_{yd}^{-}) & -\varepsilon_{ud} \le \varepsilon_s < 0 \\[1ex] 0 & |\varepsilon_s| > \varepsilon_{ud} \quad (\text{jenseits der Bruchdehnung}) \end{cases}
+\end{equation*}
+\noindent\textbf{Werkstoffgesetze: Werte des Stahls}
+\begin{equation*}
+f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
+\end{equation*}
+\noindent\textbf{Schnittgrössen aus der Spannungsverteilung} \hfill \normref{SIA 262:2025, 4.3.2.3}
+\begin{equation*}
+N = \int_A \sigma\,\mathrm{d}A \qquad M = \int_A \sigma \cdot \left(z - \tfrac{h}{2}\right)\,\mathrm{d}A
+\end{equation*}
+\noindent\textbf{Berücksichtigte Bewehrungslagen}
+\begin{longtable}{lrrr}
+\hline
+Lage & $a_s\ [\mathrm{mm}^2]$ & $z\ [\mathrm{mm}]$ & $f_{yd}\ [\mathrm{N/mm^2}]$ \\
+\hline
+\endhead
+2. Lage Grundbewehrung & $754$ & $199.0$ & $435$ \\
+3. Lage Grundbewehrung & $524$ & $50.0$ & $435$ \\
+\hline
+\end{longtable}
+\hinweis{Hinweis}{Biegung und Normalkraft rechnen nicht mit Bemessungswerten. Sprödes Versagen und die Querkraft ohne Bügel brauchen aber M\_Rd – es kommt aus dieser Linie.}
 \subsection{Querkraft – x-Richtung}
 \noindent\textbf{Ansatz} \hfill \normref{SIA 262:2025, 4.3.3.2.1, (35), (36)}
 \begin{equation*}
@@ -2986,7 +3030,7 @@ m_{Dd} = -\frac{N_{Ed} \cdot h}{6} = -\frac{-200\,\mathrm{kN} \cdot 250\,\mathrm
 \end{equation*}
 \noindent\textbf{Momentenwiderstand bei N\_Ed = -200.0 kN}
 \begin{equation*}
-\varepsilon_{oben} = -3.5\,\text{‰} \qquad \varepsilon_{unten} = 22.96\,\text{‰}
+\varepsilon_{oben} = -3.5\,\text{‰} \qquad \varepsilon_{unten} = 19.016\,\text{‰}
 \end{equation*}
 \noindent\textbf{Kräfte in diesem Bruchzustand – Zug positiv, z ab Oberkante}
 \begin{longtable}{lrrrrr}
@@ -2994,9 +3038,9 @@ m_{Dd} = -\frac{N_{Ed} \cdot h}{6} = -\frac{-200\,\mathrm{kN} \cdot 250\,\mathrm
 Teil & $\varepsilon\ [‰]$ & $\sigma\ [\mathrm{N/mm^2}]$ & $A\ [\mathrm{mm}^2]$ & $F\ [\mathrm{kN}]$ & $z\ [\mathrm{mm}]$ \\
 \hline
 \endhead
-Beton, Resultierende & $–$ & $–$ & $–$ & $-764.6$ & $13.2$ \\
-2. Lage Grundbewehrung & $17.562$ & $500.0$ & $754$ & $377.0$ & $199.0$ \\
-3. Lage Grundbewehrung & $1.792$ & $358.4$ & $524$ & $187.6$ & $50.0$ \\
+Beton, Resultierende & $–$ & $–$ & $–$ & $-632.9$ & $16.2$ \\
+2. Lage Grundbewehrung & $14.423$ & $434.8$ & $754$ & $327.8$ & $199.0$ \\
+3. Lage Grundbewehrung & $1.003$ & $200.7$ & $524$ & $105.1$ & $50.0$ \\
 \hline
 \end{longtable}
 \noindent\textbf{Probe: die Ebene trägt genau die Einwirkung}
@@ -3005,33 +3049,33 @@ Beton, Resultierende & $–$ & $–$ & $–$ & $-764.6$ & $13.2$ \\
 \end{equation*}
 \noindent\textbf{Momentenwiderstand aus den Teilkräften}
 \begin{equation*}
-M_{Rk} = \sum F_i \cdot \left(z_i - \tfrac{h}{2}\right) = 99.3\,\mathrm{kNm}
+M_{Rd} = \sum F_i \cdot \left(z_i - \tfrac{h}{2}\right) = 85.2\,\mathrm{kNm}
 \end{equation*}
 Massgebend: Beton C30/37, Rand oben auf der Grenzdehnung.
 
 \noindent\textbf{Nominelle Dehnung der Zugbewehrung} \hfill \normref{SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6}
 \begin{equation*}
 \begin{aligned}
-  \varepsilon_v &= \frac{f_{yd} \cdot \left(\left|m_{Ed}\right| - m_{Dd}\right)}{E_s \cdot \left(\left|m_{Rk}(N_{Ed})\right| - m_{Dd}\right)} \\
-  &= \frac{435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(\left|60\,\mathrm{kNm}\right| - 8.3\,\mathrm{kNm}\right)}{200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(\left|99.3\,\mathrm{kNm}\right| - 8.3\,\mathrm{kNm}\right)} \\
-  &= 1.235\,\text{‰}
+  \varepsilon_v &= \frac{f_{yd} \cdot \left(\left|m_{Ed}\right| - m_{Dd}\right)}{E_s \cdot \left(\left|m_{Rd}(N_{Ed})\right| - m_{Dd}\right)} \\
+  &= \frac{435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(\left|60\,\mathrm{kNm}\right| - 8.3\,\mathrm{kNm}\right)}{200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(\left|85.2\,\mathrm{kNm}\right| - 8.3\,\mathrm{kNm}\right)} \\
+  &= 1.461\,\text{‰}
 \end{aligned}
 \end{equation*}
 \noindent\textbf{Beiwert für den Querkraftwiderstand} \hfill \normref{SIA 262:2025, 4.3.3.2.1, (36)}
 \begin{equation*}
-k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 1.235\,\text{‰} \cdot 199 \cdot 1.2} = 0.7723 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 1.461\,\text{‰} \cdot 199 \cdot 1.2} = 0.7413 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
 \end{equation*}
 \noindent\textbf{Querkraftwiderstand} \hfill \normref{SIA 262:2025, 4.3.3.2.1, (35)}
 \begin{equation*}
 \begin{aligned}
   V_{Rd,x}(M_{Ed} = 60\,\mathrm{kNm},\ N_{Ed} = -200\,\mathrm{kN}) &= k_d \cdot \tau_{cd} \cdot d_v \\
-  &= 0.7723 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 199\,\mathrm{mm} \\
-  &= 168.4\,\mathrm{kN}/\mathrm{m}
+  &= 0.7413 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 199\,\mathrm{mm} \\
+  &= 161.6\,\mathrm{kN}/\mathrm{m}
 \end{aligned}
 \end{equation*}
 \noindent\textbf{Erfüllungsgrad}
 \begin{equation*}
-\alpha_{eff,V,x,\text{Feld}} = \frac{V_{Rd,x}}{V_{Ed,x}} = \frac{168.4\,\mathrm{kN}/\mathrm{m}}{50\,\mathrm{kN}/\mathrm{m}} = 3.37 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,V,x,\text{Feld}} = \frac{V_{Rd,x}}{V_{Ed,x}} = \frac{161.6\,\mathrm{kN}/\mathrm{m}}{50\,\mathrm{kN}/\mathrm{m}} = 3.23 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
 \subsection{Sprödes Versagen – x-Richtung}
 \noindent\textbf{Beiwert für die Plattendicke} \hfill \normref{SIA 262:2025, 4.4.1.3, (100)}
@@ -3049,20 +3093,20 @@ M_{Riss} = f_{ct,eff} \cdot \frac{h^{2} \cdot b}{6} = 2.78\,\mathrm{N}/\mathrm{m
 \subsubsection{Sprödes Versagen – 2. Lage x}
 \noindent\textbf{Biegewiderstand gegen Rissmoment}
 \begin{equation*}
-M_{Rk,x}(N_{Ed} = 0)_{2} = 81.1\,\mathrm{kNm} \quad \ge \quad M_{Riss} = 29\,\mathrm{kNm}
+M_{Rd,x}(N_{Ed} = 0)_{2} = 68.1\,\mathrm{kNm} \quad \ge \quad M_{Riss} = 29\,\mathrm{kNm}
 \end{equation*}
 \noindent\textbf{Erfüllungsgrad}
 \begin{equation*}
-\alpha_{eff,SV,2,x} = \frac{M_{Rk,x}(N_{Ed} = 0)_{2}}{M_{Riss}} = \frac{81.1\,\mathrm{kNm}}{29\,\mathrm{kNm}} = 2.80 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,SV,2,x} = \frac{M_{Rd,x}(N_{Ed} = 0)_{2}}{M_{Riss}} = \frac{68.1\,\mathrm{kNm}}{29\,\mathrm{kNm}} = 2.35 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
 \subsubsection{Sprödes Versagen – 3. Lage x}
 \noindent\textbf{Biegewiderstand gegen Rissmoment}
 \begin{equation*}
-M_{Rk,x}(N_{Ed} = 0)_{3} = 64.5\,\mathrm{kNm} \quad \ge \quad M_{Riss} = 29\,\mathrm{kNm}
+M_{Rd,x}(N_{Ed} = 0)_{3} = 53.7\,\mathrm{kNm} \quad \ge \quad M_{Riss} = 29\,\mathrm{kNm}
 \end{equation*}
 \noindent\textbf{Erfüllungsgrad}
 \begin{equation*}
-\alpha_{eff,SV,3,x} = \frac{M_{Rk,x}(N_{Ed} = 0)_{3}}{M_{Riss}} = \frac{64.5\,\mathrm{kNm}}{29\,\mathrm{kNm}} = 2.23 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,SV,3,x} = \frac{M_{Rd,x}(N_{Ed} = 0)_{3}}{M_{Riss}} = \frac{53.7\,\mathrm{kNm}}{29\,\mathrm{kNm}} = 1.85 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
 Massgebend: 3. Lage (kleinster Erfüllungsgrad).
 
@@ -5092,7 +5136,7 @@ d_{3,x,g} = h - z_{3,x,g} = 250\,\mathrm{mm} - 51\,\mathrm{mm} = 199\,\mathrm{mm
 \end{aligned}
 \end{equation*}
 \subsection{Kennzahlen}
-Die Eckpunkte stammen aus der Handrechnung der Tragsicherheit – sie rechnet ebenso, von Hand mit Bemessungswerten.
+Die Eckpunkte stehen schon oben, in der Handrechnung der Resistenzlinie mit Bemessungswerten.
 
 \subsubsection{Biegung und Normalkraft}
 \noindent\textbf{Momentenwiderstand bei N\_Ed = 0, Zug unten}
@@ -5429,6 +5473,160 @@ M_{R} = M_{R}(N_{Ed}=0)^{+} = 63.4\,\mathrm{kNm}
 \begin{equation*}
 \alpha_{eff,x,\text{Feld}} = \frac{M_{R}}{M_{Ed}} = \frac{63.4\,\mathrm{kNm}}{50\,\mathrm{kNm}} = 1.27 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
+\subsection{Bemessungswerte: Resistenzlinie aus Handrechnung – x-Richtung}
+\noindent\textbf{Rechenwahl – Bemessungswerte}
+\begin{equation*}
+\text{Bemessungswerte}\ f_{cd},\ f_{yd} \qquad \text{Handrechnung}
+\end{equation*}
+\noindent\textbf{Zusammengefasste Bewehrung}
+\begin{longtable}{lrrr}
+\hline
+Seite & $A_s\ [\mathrm{mm}^2]$ & $z\ [\mathrm{mm}]$ & $f_{yd}\ [\mathrm{N/mm^2}]$ \\
+\hline
+\endhead
+2. Lage Grundbewehrung & $754$ & $199.0$ & $435$ \\
+3. Lage Grundbewehrung & $524$ & $50.0$ & $435$ \\
+\hline
+\end{longtable}
+\subsubsection{Grösste Druckkraft}
+\noindent\textbf{Gleichmässiger Druck, ohne Bewehrung} \hfill \normref{SIA 262:2025, 4.2.1.5, Figur 12}
+\begin{equation*}
+N_{Rd}^{-} = -b \cdot h \cdot f_{cd} = -1000\,\mathrm{mm} \cdot 250\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = -5000\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Zugehöriges Moment}
+\begin{equation*}
+M_{Rd}(N_{Rd}^{-}) = 0\,\mathrm{kNm}
+\end{equation*}
+\subsubsection{Grösste Zugkraft}
+\noindent\textbf{Beide Lagen fliessen auf Zug} \hfill \normref{SIA 262:2025, 4.2.2.2, Figur 16}
+\begin{equation*}
+\begin{aligned}
+  N_{Rd}^{+} &= A_{s,2,x} \cdot f_{yd} + A_{s,3,x} \cdot f_{yd} \\
+  &= 754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} + 524\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 555.5\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Kräfte mal Hebelarm um die halbe Höhe}
+\begin{equation*}
+\begin{aligned}
+  M_{Rd}(N_{Rd}^{+}) &= A_{s,2,x} \cdot f_{yd} \cdot \left(z_{2,x} - \tfrac{h}{2}\right) + A_{s,3,x} \cdot f_{yd} \cdot \left(z_{3,x} - \tfrac{h}{2}\right) \\
+  &= 754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(199\,\mathrm{mm} - \tfrac{250\,\mathrm{mm}}{2}\right) + 524\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(50\,\mathrm{mm} - \tfrac{250\,\mathrm{mm}}{2}\right) \\
+  &= 7.2\,\mathrm{kNm}
+\end{aligned}
+\end{equation*}
+\subsubsection{Positives Moment (Zug unten)}
+\noindent\textbf{Statische Höhe der Lage unten, ab dem gedrückten Rand oben}
+\begin{equation*}
+d_{2,x} = z_{2,x} = 199\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Druckzonenhöhe aus dem Kräftegleichgewicht} \hfill \normref{SIA 262:2025, 4.2.1.5, Figur 12}
+\begin{equation*}
+x^{+} = \frac{A_{s,2,x} \cdot f_{yd}}{0.85 \cdot b \cdot f_{cd}} = \frac{754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{0.85 \cdot 1000\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 19.3\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Momentenwiderstand bei reiner Biegung}
+\begin{equation*}
+\begin{aligned}
+  M_{Rd}(N_{Ed}=0)^{+} &= A_{s,2,x} \cdot f_{yd} \cdot \left(d_{2,x} - \frac{0.85 \cdot x^{+}}{2}\right) \\
+  &= 754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(199\,\mathrm{mm} - \frac{0.85 \cdot 19.3\,\mathrm{mm}}{2}\right) \\
+  &= 62.5\,\mathrm{kNm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Nulllinie auf halber Höhe}
+\begin{equation*}
+x^{+} = \frac{h}{2} = \frac{250\,\mathrm{mm}}{2} = 125\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dehnung der Zugbewehrung} \hfill \normref{SIA 262:2025, 4.3.2.3; 4.2.1.4, Tabelle 8}
+\begin{equation*}
+\varepsilon_s^{+} = \left(d_{2,x} - x^{+}\right) \cdot \frac{\varepsilon_{c2d}}{x^{+}} = \left(199\,\mathrm{mm} - 125\,\mathrm{mm}\right) \cdot \frac{3.5\,\text{‰}}{125\,\mathrm{mm}} = 2.07\,\text{‰}
+\end{equation*}
+\noindent\textbf{Stahlspannung, höchstens die Fliessgrenze} \hfill \normref{SIA 262:2025, 4.2.2.2, Figur 16}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{sd} &= \min\left[E_s \cdot \varepsilon_s^{+};\ f_{yd}\right] \\
+  &= \min\left[200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2.07\,\text{‰};\ 435\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 414\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Kräftegleichgewicht}
+\begin{equation*}
+\begin{aligned}
+  N_{Rd}^{+} &= -f_{cd} \cdot b \cdot 0.85 \cdot x^{+} + A_{s,2,x} \cdot \sigma_{sd} \\
+  &= -20\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 0.85 \cdot 125\,\mathrm{mm} + 754\,\mathrm{mm}^{2} \cdot 414\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= -1812.5\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Momentengleichgewicht um die halbe Höhe}
+\begin{equation*}
+\begin{aligned}
+  M_{Rd}^{+} &= \left[f_{cd} \cdot b \cdot 0.85 \cdot x^{+} \cdot \left(\tfrac{h}{2} - \tfrac{0.85 \cdot x^{+}}{2}\right) + A_{s,2,x} \cdot \sigma_{sd} \cdot \left(d_{2,x} - \tfrac{h}{2}\right)\right] \\
+  &= \left[20\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 0.85 \cdot 125\,\mathrm{mm} \cdot \left(\tfrac{250\,\mathrm{mm}}{2} - \tfrac{0.85 \cdot 125\,\mathrm{mm}}{2}\right) + 754\,\mathrm{mm}^{2} \cdot 414\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(199\,\mathrm{mm} - \tfrac{250\,\mathrm{mm}}{2}\right)\right] \\
+  &= 175.9\,\mathrm{kNm}
+\end{aligned}
+\end{equation*}
+\subsubsection{Negatives Moment (Zug oben)}
+\noindent\textbf{Statische Höhe der Lage oben, ab dem gedrückten Rand unten}
+\begin{equation*}
+d_{3,x} = h - z_{3,x} = 250\,\mathrm{mm} - 50\,\mathrm{mm} = 200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Druckzonenhöhe aus dem Kräftegleichgewicht} \hfill \normref{SIA 262:2025, 4.2.1.5, Figur 12}
+\begin{equation*}
+x^{-} = \frac{A_{s,3,x} \cdot f_{yd}}{0.85 \cdot b \cdot f_{cd}} = \frac{524\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{0.85 \cdot 1000\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 13.4\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Momentenwiderstand bei reiner Biegung}
+\begin{equation*}
+\begin{aligned}
+  M_{Rd}(N_{Ed}=0)^{-} &= -A_{s,3,x} \cdot f_{yd} \cdot \left(d_{3,x} - \frac{0.85 \cdot x^{-}}{2}\right) \\
+  &= -524\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(200\,\mathrm{mm} - \frac{0.85 \cdot 13.4\,\mathrm{mm}}{2}\right) \\
+  &= -44.2\,\mathrm{kNm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Nulllinie auf halber Höhe}
+\begin{equation*}
+x^{-} = \frac{h}{2} = \frac{250\,\mathrm{mm}}{2} = 125\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dehnung der Zugbewehrung} \hfill \normref{SIA 262:2025, 4.3.2.3; 4.2.1.4, Tabelle 8}
+\begin{equation*}
+\varepsilon_s^{-} = \left(d_{3,x} - x^{-}\right) \cdot \frac{\varepsilon_{c2d}}{x^{-}} = \left(200\,\mathrm{mm} - 125\,\mathrm{mm}\right) \cdot \frac{3.5\,\text{‰}}{125\,\mathrm{mm}} = 2.1\,\text{‰}
+\end{equation*}
+\noindent\textbf{Stahlspannung, höchstens die Fliessgrenze} \hfill \normref{SIA 262:2025, 4.2.2.2, Figur 16}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{sd} &= \min\left[E_s \cdot \varepsilon_s^{-};\ f_{yd}\right] \\
+  &= \min\left[200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2.1\,\text{‰};\ 435\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 420\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Kräftegleichgewicht}
+\begin{equation*}
+\begin{aligned}
+  N_{Rd}^{-} &= -f_{cd} \cdot b \cdot 0.85 \cdot x^{-} + A_{s,3,x} \cdot \sigma_{sd} \\
+  &= -20\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 0.85 \cdot 125\,\mathrm{mm} + 524\,\mathrm{mm}^{2} \cdot 420\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= -1905.1\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Momentengleichgewicht um die halbe Höhe}
+\begin{equation*}
+\begin{aligned}
+  M_{Rd}^{-} &= -\left[f_{cd} \cdot b \cdot 0.85 \cdot x^{-} \cdot \left(\tfrac{h}{2} - \tfrac{0.85 \cdot x^{-}}{2}\right) + A_{s,3,x} \cdot \sigma_{sd} \cdot \left(d_{3,x} - \tfrac{h}{2}\right)\right] \\
+  &= -\left[20\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 0.85 \cdot 125\,\mathrm{mm} \cdot \left(\tfrac{250\,\mathrm{mm}}{2} - \tfrac{0.85 \cdot 125\,\mathrm{mm}}{2}\right) + 524\,\mathrm{mm}^{2} \cdot 420\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(200\,\mathrm{mm} - \tfrac{250\,\mathrm{mm}}{2}\right)\right] \\
+  &= -169.2\,\mathrm{kNm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Eckpunkte der Resistenzlinie aus Handrechnung}
+\begin{longtable}{lrr}
+\hline
+Eckpunkt & $N\ [\mathrm{kN}]$ & $M\ [\mathrm{kNm}]$ \\
+\hline
+\endhead
+$N_{Rd}^{-}$ & $-5000.0$ & $0.0$ \\
+$M_{Rd}(x=\tfrac{h}{2})^{+}$ & $-1812.5$ & $175.9$ \\
+$M_{Rd}(N_{Ed}=0)^{+}$ & $0.0$ & $62.5$ \\
+$N_{Rd}^{+}$ & $555.5$ & $7.2$ \\
+$M_{Rd}(N_{Ed}=0)^{-}$ & $0.0$ & $-44.2$ \\
+$M_{Rd}(x=\tfrac{h}{2})^{-}$ & $-1905.1$ & $-169.2$ \\
+\hline
+\end{longtable}
+\hinweis{Hinweis}{Biegung und Normalkraft rechnen nicht mit Bemessungswerten. Sprödes Versagen und die Querkraft ohne Bügel brauchen aber M\_Rd – es kommt aus dieser Linie.}
 \subsection{Querkraft – x-Richtung}
 \noindent\textbf{Ansatz} \hfill \normref{SIA 262:2025, 4.3.3.2.1, (35), (36)}
 \begin{equation*}
@@ -5473,31 +5671,31 @@ m_{Dd} = -\frac{N_{Ed} \cdot h}{6} = -\frac{0\,\mathrm{kN} \cdot 250\,\mathrm{mm
 \end{equation*}
 \noindent\textbf{Momentenwiderstand bei N\_Ed = 0.0 kN}
 \begin{equation*}
-M_{R} = M_{R}(N_{Ed}=0)^{+} = 63.4\,\mathrm{kNm}
+M_{Rd} = M_{Rd}(N_{Ed}=0)^{+} = 62.5\,\mathrm{kNm}
 \end{equation*}
 \noindent\textbf{Nominelle Dehnung der Zugbewehrung} \hfill \normref{SIA 262:2025, 4.3.3.2.2, (39); 4.3.3.2.6}
 \begin{equation*}
 \begin{aligned}
-  \varepsilon_v &= \frac{f_{yd} \cdot \left(\left|m_{Ed}\right| - m_{Dd}\right)}{E_s \cdot \left(\left|m_{R}(N_{Ed})\right| - m_{Dd}\right)} \\
-  &= \frac{435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(\left|50\,\mathrm{kNm}\right| - 0\,\mathrm{kNm}\right)}{200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(\left|63.4\,\mathrm{kNm}\right| - 0\,\mathrm{kNm}\right)} \\
-  &= 1.713\,\text{‰}
+  \varepsilon_v &= \frac{f_{yd} \cdot \left(\left|m_{Ed}\right| - m_{Dd}\right)}{E_s \cdot \left(\left|m_{Rd}(N_{Ed})\right| - m_{Dd}\right)} \\
+  &= \frac{435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(\left|50\,\mathrm{kNm}\right| - 0\,\mathrm{kNm}\right)}{200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(\left|62.5\,\mathrm{kNm}\right| - 0\,\mathrm{kNm}\right)} \\
+  &= 1.738\,\text{‰}
 \end{aligned}
 \end{equation*}
 \noindent\textbf{Beiwert für den Querkraftwiderstand} \hfill \normref{SIA 262:2025, 4.3.3.2.1, (36)}
 \begin{equation*}
-k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 1.713\,\text{‰} \cdot 199 \cdot 1.2} = 0.7097 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+k_d = \frac{1}{1 + \varepsilon_v \cdot d \cdot k_g} = \frac{1}{1 + 1.738\,\text{‰} \cdot 199 \cdot 1.2} = 0.7067 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
 \end{equation*}
 \noindent\textbf{Querkraftwiderstand} \hfill \normref{SIA 262:2025, 4.3.3.2.1, (35)}
 \begin{equation*}
 \begin{aligned}
   V_{Rd,x}(M_{Ed} = 50\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) &= k_d \cdot \tau_{cd} \cdot d_v \\
-  &= 0.7097 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 199\,\mathrm{mm} \\
-  &= 154.7\,\mathrm{kN}/\mathrm{m}
+  &= 0.7067 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 199\,\mathrm{mm} \\
+  &= 154.1\,\mathrm{kN}/\mathrm{m}
 \end{aligned}
 \end{equation*}
 \noindent\textbf{Erfüllungsgrad}
 \begin{equation*}
-\alpha_{eff,V,x,\text{Feld}} = \frac{V_{Rd,x}}{V_{Ed,x}} = \frac{154.7\,\mathrm{kN}/\mathrm{m}}{40\,\mathrm{kN}/\mathrm{m}} = 3.87 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,V,x,\text{Feld}} = \frac{V_{Rd,x}}{V_{Ed,x}} = \frac{154.1\,\mathrm{kN}/\mathrm{m}}{40\,\mathrm{kN}/\mathrm{m}} = 3.85 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
 \subsection{Stahlspannung unter quasi-ständiger Einwirkung – x-Richtung}
 \noindent\textbf{Rechenwahl}
@@ -5698,159 +5896,8 @@ d_{3,x,g} = h - z_{3,x,g} = 250\,\mathrm{mm} - 50\,\mathrm{mm} = 200\,\mathrm{mm
 \end{aligned}
 \end{equation*}
 \subsection{Kennzahlen}
-\subsubsection{Kennzahlen: Resistenzlinie aus Handrechnung – x-Richtung}
-\noindent\textbf{Rechenwahl – Kennzahlen}
-\begin{equation*}
-\text{Bemessungswerte}\ f_{cd},\ f_{yd} \qquad \text{Handrechnung}
-\end{equation*}
-\noindent\textbf{Zusammengefasste Bewehrung}
-\begin{longtable}{lrrr}
-\hline
-Seite & $A_s\ [\mathrm{mm}^2]$ & $z\ [\mathrm{mm}]$ & $f_{yd}\ [\mathrm{N/mm^2}]$ \\
-\hline
-\endhead
-2. Lage Grundbewehrung & $754$ & $199.0$ & $435$ \\
-3. Lage Grundbewehrung & $524$ & $50.0$ & $435$ \\
-\hline
-\end{longtable}
-\subsubsection{Grösste Druckkraft}
-\noindent\textbf{Gleichmässiger Druck, ohne Bewehrung} \hfill \normref{SIA 262:2025, 4.2.1.5, Figur 12}
-\begin{equation*}
-N_{Rd}^{-} = -b \cdot h \cdot f_{cd} = -1000\,\mathrm{mm} \cdot 250\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = -5000\,\mathrm{kN}
-\end{equation*}
-\noindent\textbf{Zugehöriges Moment}
-\begin{equation*}
-M_{Rd}(N_{Rd}^{-}) = 0\,\mathrm{kNm}
-\end{equation*}
-\subsubsection{Grösste Zugkraft}
-\noindent\textbf{Beide Lagen fliessen auf Zug} \hfill \normref{SIA 262:2025, 4.2.2.2, Figur 16}
-\begin{equation*}
-\begin{aligned}
-  N_{Rd}^{+} &= A_{s,2,x} \cdot f_{yd} + A_{s,3,x} \cdot f_{yd} \\
-  &= 754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} + 524\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \\
-  &= 555.5\,\mathrm{kN}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Kräfte mal Hebelarm um die halbe Höhe}
-\begin{equation*}
-\begin{aligned}
-  M_{Rd}(N_{Rd}^{+}) &= A_{s,2,x} \cdot f_{yd} \cdot \left(z_{2,x} - \tfrac{h}{2}\right) + A_{s,3,x} \cdot f_{yd} \cdot \left(z_{3,x} - \tfrac{h}{2}\right) \\
-  &= 754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(199\,\mathrm{mm} - \tfrac{250\,\mathrm{mm}}{2}\right) + 524\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(50\,\mathrm{mm} - \tfrac{250\,\mathrm{mm}}{2}\right) \\
-  &= 7.2\,\mathrm{kNm}
-\end{aligned}
-\end{equation*}
-\subsubsection{Positives Moment (Zug unten)}
-\noindent\textbf{Statische Höhe der Lage unten, ab dem gedrückten Rand oben}
-\begin{equation*}
-d_{2,x} = z_{2,x} = 199\,\mathrm{mm}
-\end{equation*}
-\noindent\textbf{Druckzonenhöhe aus dem Kräftegleichgewicht} \hfill \normref{SIA 262:2025, 4.2.1.5, Figur 12}
-\begin{equation*}
-x^{+} = \frac{A_{s,2,x} \cdot f_{yd}}{0.85 \cdot b \cdot f_{cd}} = \frac{754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{0.85 \cdot 1000\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 19.3\,\mathrm{mm}
-\end{equation*}
-\noindent\textbf{Momentenwiderstand bei reiner Biegung}
-\begin{equation*}
-\begin{aligned}
-  M_{Rd}(N_{Ed}=0)^{+} &= A_{s,2,x} \cdot f_{yd} \cdot \left(d_{2,x} - \frac{0.85 \cdot x^{+}}{2}\right) \\
-  &= 754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(199\,\mathrm{mm} - \frac{0.85 \cdot 19.3\,\mathrm{mm}}{2}\right) \\
-  &= 62.5\,\mathrm{kNm}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Nulllinie auf halber Höhe}
-\begin{equation*}
-x^{+} = \frac{h}{2} = \frac{250\,\mathrm{mm}}{2} = 125\,\mathrm{mm}
-\end{equation*}
-\noindent\textbf{Dehnung der Zugbewehrung} \hfill \normref{SIA 262:2025, 4.3.2.3; 4.2.1.4, Tabelle 8}
-\begin{equation*}
-\varepsilon_s^{+} = \left(d_{2,x} - x^{+}\right) \cdot \frac{\varepsilon_{c2d}}{x^{+}} = \left(199\,\mathrm{mm} - 125\,\mathrm{mm}\right) \cdot \frac{3.5\,\text{‰}}{125\,\mathrm{mm}} = 2.07\,\text{‰}
-\end{equation*}
-\noindent\textbf{Stahlspannung, höchstens die Fliessgrenze} \hfill \normref{SIA 262:2025, 4.2.2.2, Figur 16}
-\begin{equation*}
-\begin{aligned}
-  \sigma_{sd} &= \min\left[E_s \cdot \varepsilon_s^{+};\ f_{yd}\right] \\
-  &= \min\left[200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2.07\,\text{‰};\ 435\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
-  &= 414\,\mathrm{N}/\mathrm{mm}^{2}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Kräftegleichgewicht}
-\begin{equation*}
-\begin{aligned}
-  N_{Rd}^{+} &= -f_{cd} \cdot b \cdot 0.85 \cdot x^{+} + A_{s,2,x} \cdot \sigma_{sd} \\
-  &= -20\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 0.85 \cdot 125\,\mathrm{mm} + 754\,\mathrm{mm}^{2} \cdot 414\,\mathrm{N}/\mathrm{mm}^{2} \\
-  &= -1812.5\,\mathrm{kN}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Momentengleichgewicht um die halbe Höhe}
-\begin{equation*}
-\begin{aligned}
-  M_{Rd}^{+} &= \left[f_{cd} \cdot b \cdot 0.85 \cdot x^{+} \cdot \left(\tfrac{h}{2} - \tfrac{0.85 \cdot x^{+}}{2}\right) + A_{s,2,x} \cdot \sigma_{sd} \cdot \left(d_{2,x} - \tfrac{h}{2}\right)\right] \\
-  &= \left[20\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 0.85 \cdot 125\,\mathrm{mm} \cdot \left(\tfrac{250\,\mathrm{mm}}{2} - \tfrac{0.85 \cdot 125\,\mathrm{mm}}{2}\right) + 754\,\mathrm{mm}^{2} \cdot 414\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(199\,\mathrm{mm} - \tfrac{250\,\mathrm{mm}}{2}\right)\right] \\
-  &= 175.9\,\mathrm{kNm}
-\end{aligned}
-\end{equation*}
-\subsubsection{Negatives Moment (Zug oben)}
-\noindent\textbf{Statische Höhe der Lage oben, ab dem gedrückten Rand unten}
-\begin{equation*}
-d_{3,x} = h - z_{3,x} = 250\,\mathrm{mm} - 50\,\mathrm{mm} = 200\,\mathrm{mm}
-\end{equation*}
-\noindent\textbf{Druckzonenhöhe aus dem Kräftegleichgewicht} \hfill \normref{SIA 262:2025, 4.2.1.5, Figur 12}
-\begin{equation*}
-x^{-} = \frac{A_{s,3,x} \cdot f_{yd}}{0.85 \cdot b \cdot f_{cd}} = \frac{524\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{0.85 \cdot 1000\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 13.4\,\mathrm{mm}
-\end{equation*}
-\noindent\textbf{Momentenwiderstand bei reiner Biegung}
-\begin{equation*}
-\begin{aligned}
-  M_{Rd}(N_{Ed}=0)^{-} &= -A_{s,3,x} \cdot f_{yd} \cdot \left(d_{3,x} - \frac{0.85 \cdot x^{-}}{2}\right) \\
-  &= -524\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(200\,\mathrm{mm} - \frac{0.85 \cdot 13.4\,\mathrm{mm}}{2}\right) \\
-  &= -44.2\,\mathrm{kNm}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Nulllinie auf halber Höhe}
-\begin{equation*}
-x^{-} = \frac{h}{2} = \frac{250\,\mathrm{mm}}{2} = 125\,\mathrm{mm}
-\end{equation*}
-\noindent\textbf{Dehnung der Zugbewehrung} \hfill \normref{SIA 262:2025, 4.3.2.3; 4.2.1.4, Tabelle 8}
-\begin{equation*}
-\varepsilon_s^{-} = \left(d_{3,x} - x^{-}\right) \cdot \frac{\varepsilon_{c2d}}{x^{-}} = \left(200\,\mathrm{mm} - 125\,\mathrm{mm}\right) \cdot \frac{3.5\,\text{‰}}{125\,\mathrm{mm}} = 2.1\,\text{‰}
-\end{equation*}
-\noindent\textbf{Stahlspannung, höchstens die Fliessgrenze} \hfill \normref{SIA 262:2025, 4.2.2.2, Figur 16}
-\begin{equation*}
-\begin{aligned}
-  \sigma_{sd} &= \min\left[E_s \cdot \varepsilon_s^{-};\ f_{yd}\right] \\
-  &= \min\left[200000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2.1\,\text{‰};\ 435\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
-  &= 420\,\mathrm{N}/\mathrm{mm}^{2}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Kräftegleichgewicht}
-\begin{equation*}
-\begin{aligned}
-  N_{Rd}^{-} &= -f_{cd} \cdot b \cdot 0.85 \cdot x^{-} + A_{s,3,x} \cdot \sigma_{sd} \\
-  &= -20\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 0.85 \cdot 125\,\mathrm{mm} + 524\,\mathrm{mm}^{2} \cdot 420\,\mathrm{N}/\mathrm{mm}^{2} \\
-  &= -1905.1\,\mathrm{kN}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Momentengleichgewicht um die halbe Höhe}
-\begin{equation*}
-\begin{aligned}
-  M_{Rd}^{-} &= -\left[f_{cd} \cdot b \cdot 0.85 \cdot x^{-} \cdot \left(\tfrac{h}{2} - \tfrac{0.85 \cdot x^{-}}{2}\right) + A_{s,3,x} \cdot \sigma_{sd} \cdot \left(d_{3,x} - \tfrac{h}{2}\right)\right] \\
-  &= -\left[20\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 0.85 \cdot 125\,\mathrm{mm} \cdot \left(\tfrac{250\,\mathrm{mm}}{2} - \tfrac{0.85 \cdot 125\,\mathrm{mm}}{2}\right) + 524\,\mathrm{mm}^{2} \cdot 420\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(200\,\mathrm{mm} - \tfrac{250\,\mathrm{mm}}{2}\right)\right] \\
-  &= -169.2\,\mathrm{kNm}
-\end{aligned}
-\end{equation*}
-\noindent\textbf{Eckpunkte der Resistenzlinie aus Handrechnung}
-\begin{longtable}{lrr}
-\hline
-Eckpunkt & $N\ [\mathrm{kN}]$ & $M\ [\mathrm{kNm}]$ \\
-\hline
-\endhead
-$N_{Rd}^{-}$ & $-5000.0$ & $0.0$ \\
-$M_{Rd}(x=\tfrac{h}{2})^{+}$ & $-1812.5$ & $175.9$ \\
-$M_{Rd}(N_{Ed}=0)^{+}$ & $0.0$ & $62.5$ \\
-$N_{Rd}^{+}$ & $555.5$ & $7.2$ \\
-$M_{Rd}(N_{Ed}=0)^{-}$ & $0.0$ & $-44.2$ \\
-$M_{Rd}(x=\tfrac{h}{2})^{-}$ & $-1905.1$ & $-169.2$ \\
-\hline
-\end{longtable}
+Die Eckpunkte stehen schon oben, in der Handrechnung der Resistenzlinie mit Bemessungswerten.
+
 \subsubsection{Biegung und Normalkraft}
 \noindent\textbf{Momentenwiderstand bei N\_Ed = 0, Zug unten}
 \begin{equation*}
@@ -8327,27 +8374,27 @@ N_{Rd,K} = 3271.4\,\mathrm{kN} \quad \ge \quad \left|N_{Ed}\right| = 1200\,\math
 \subsubsection{Biegung und Normalkraft}
 \noindent\textbf{Momentenwiderstand bei N\_Ed = 0, Zug unten}
 \begin{equation*}
-M_{y,Rd}^{+}(N_{Ed} = 0) = 155.6\,\mathrm{kNm}
+M_{y,Rd}^{+}(N_{Ed} = 0) = 132.7\,\mathrm{kNm}
 \end{equation*}
 \noindent\textbf{Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug unten}
 \begin{equation*}
-\left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{48.6\,\mathrm{mm}}{350\,\mathrm{mm}} = 0.139
+\left(x/d\right)_{y}^{+} = \frac{x}{d} = \frac{53.6\,\mathrm{mm}}{350\,\mathrm{mm}} = 0.153
 \end{equation*}
 \noindent\textbf{Momentenwiderstand bei N\_Ed = 0, Zug oben}
 \begin{equation*}
-M_{y,Rd}^{-}(N_{Ed} = 0) = -155.6\,\mathrm{kNm}
+M_{y,Rd}^{-}(N_{Ed} = 0) = -132.7\,\mathrm{kNm}
 \end{equation*}
 \noindent\textbf{Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug oben}
 \begin{equation*}
-\left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{48.6\,\mathrm{mm}}{350\,\mathrm{mm}} = 0.139
+\left(x/d\right)_{y}^{-} = \frac{x}{d} = \frac{53.6\,\mathrm{mm}}{350\,\mathrm{mm}} = 0.153
 \end{equation*}
 \noindent\textbf{Reiner Zug, gleichmässig gedehnt}
 \begin{equation*}
-N_{Rd}^{+} = 942.5\,\mathrm{kN}
+N_{Rd}^{+} = 819.5\,\mathrm{kN}
 \end{equation*}
 \noindent\textbf{Reiner Druck, gleichmässig gedehnt}
 \begin{equation*}
-N_{Rd}^{-} = -5497.4\,\mathrm{kN}
+N_{Rd}^{-} = -3916.3\,\mathrm{kN}
 \end{equation*}
 \subsection{Querschnittsanalyse: Spannbeton}
 \noindent\textbf{Fläche und Schwerpunkt eines Polygons (Satz von Gauss)}
@@ -50354,8 +50401,6 @@ N_{s,adm} = A_s \cdot \sigma_{s,adm}
 \subsection{Sprödes Versagen}
 Ein zu schwach bewehrter Querschnitt reisst und versagt im selben Augenblick. Nachgewiesen wird deshalb, dass der bewehrte Querschnitt mehr trägt als der unbewehrte im Augenblick des Risses: M\_Rd(N\_Ed = 0) ≥ M\_Riss.
 
-Ein zu schwach bewehrter Querschnitt reisst und versagt im selben Augenblick. Nachgewiesen wird deshalb, dass der bewehrte Querschnitt mehr trägt als der unbewehrte im Augenblick des Risses: M\_Rk(N\_Ed = 0) ≥ M\_Riss.
-
 \noindent\textbf{Beiwert für die Plattendicke} \hfill \normref{SIA 262:2025, 4.4.1.3, (100)}
 \begin{equation*}
 k_t = \frac{1}{1 + 0.5 \cdot h/3} \quad \left(h\ \text{in}\ \mathrm{m}\right)
@@ -50674,7 +50719,7 @@ Mit Bügeln trägt das Fachwerk; gesucht wird ganzgradig zwischen α\_min und α
 
 Ohne Bügel hängt der Widerstand am Moment: am grössten bei M\_Ed = 0, wo die Dehnung null ist. Solange die Bewehrung elastisch bleibt, ist er am kleinsten bei M\_Ed = M\_Rd, wo sie zu fliessen beginnt und die Dehnung f\_yd/E\_s erreicht; darf sie plastisch werden, gilt 1.5·f\_yd/E\_s, und er liegt tiefer. Je Seite gilt ihre statische Höhe.
 
-Was der Querschnitt aufnimmt, ohne Bezug auf einen Lastfall: das Bewehrungsmass, die Widerstände bei N = 0 und bei reiner Normalkraft, die bezogene Druckzonenhöhe und, mit Schubwänden, der Widerstand gegen Querkraft und Torsion je allein. Gerechnet wird mit der Rechenwahl der Tragsicherheit.
+Was der Querschnitt aufnimmt, ohne Bezug auf einen Lastfall: das Bewehrungsmass, die Widerstände bei N = 0 und bei reiner Normalkraft, die bezogene Druckzonenhöhe und, mit Schubwänden, der Widerstand gegen Querkraft und Torsion je allein. Gerechnet wird mit der Rechenart der Tragsicherheit und mit Bemessungswerten.
 
 Jede Last allein, ohne Normalkraft, auf die Schubwände verteilt wie im Nachweis. Die Verteilung ist linear: eine Wand mit dem Widerstand V\_Rd, auf die je Einheitslast die Kraft V₁ fällt, trägt V\_Rd/V₁. Massgebend ist die Wand, die zuerst ihren Widerstand erreicht.
 
@@ -53556,8 +53601,8 @@ Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
 \hline
 \endhead
 Biegung und Normalkraft & Feld & $M_{Rk,x}(N_{Ed} = -200\,\mathrm{kN}) = 99.3\,\mathrm{kNm}$ & $M_{Ed,x} = 60.0\,\mathrm{kNm}$ & $1.66$ \\
-Querkraft & Feld & $V_{Rd,x}(M_{Ed} = 60\,\mathrm{kNm},\ N_{Ed} = -200\,\mathrm{kN}) = 168.4\,\mathrm{kN}/\mathrm{m}$ & $V_{Ed,x} = 50.0\,\mathrm{kN}/\mathrm{m}$ & $3.37$ \\
-Sprödes Versagen & 3. Lage & $M_{Rk,x}(N_{Ed} = 0)_{3} = 64.5\,\mathrm{kNm}$ & $M_{Riss} = 29.0\,\mathrm{kNm}$ & $2.23$ \\
+Querkraft & Feld & $V_{Rd,x}(M_{Ed} = 60\,\mathrm{kNm},\ N_{Ed} = -200\,\mathrm{kN}) = 161.6\,\mathrm{kN}/\mathrm{m}$ & $V_{Ed,x} = 50.0\,\mathrm{kN}/\mathrm{m}$ & $3.23$ \\
+Sprödes Versagen & 3. Lage & $M_{Rd,x}(N_{Ed} = 0)_{3} = 53.7\,\mathrm{kNm}$ & $M_{Riss} = 29.0\,\mathrm{kNm}$ & $1.85$ \\
 Risse: Quasi-ständige Lastfälle & Dauerlast & $\sigma_{s,adm} = 466\,\mathrm{N}/\mathrm{mm}^{2}$ & $\sigma_{s,x} = 208\,\mathrm{N}/\mathrm{mm}^{2}$ & $2.24$ \\
 Risse: Häufige Lastfälle & Gebrauch & $\sigma_{s,adm} = 355\,\mathrm{N}/\mathrm{mm}^{2}$ & $\sigma_{s,x} = 331\,\mathrm{N}/\mathrm{mm}^{2}$ & $1.07$ \\
 Knicken & Stütze & $N_{Rd,K} = 4067.1\,\mathrm{kN}$ & $N_{Ed} = 600.0\,\mathrm{kN}$ & $6.78$ \\
@@ -53755,7 +53800,7 @@ Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
 \hline
 \endhead
 Biegung und Normalkraft & Feld & $M_{R,x}(N_{Ed} = 0\,\mathrm{kN}) = 63.4\,\mathrm{kNm}$ & $M_{Ed,x} = 50.0\,\mathrm{kNm}$ & $1.27$ \\
-Querkraft & Feld & $V_{Rd,x}(M_{Ed} = 50\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) = 154.7\,\mathrm{kN}/\mathrm{m}$ & $V_{Ed,x} = 40.0\,\mathrm{kN}/\mathrm{m}$ & $3.87$ \\
+Querkraft & Feld & $V_{Rd,x}(M_{Ed} = 50\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) = 154.1\,\mathrm{kN}/\mathrm{m}$ & $V_{Ed,x} = 40.0\,\mathrm{kN}/\mathrm{m}$ & $3.85$ \\
 Risse: Quasi-ständige Lastfälle & Dauerlast & $\sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}$ & $\sigma_{s,x} = 177\,\mathrm{N}/\mathrm{mm}^{2}$ & $2.83$ \\
 Konstruktive Regeln & Teilung 2. Lage & $s_{max} = 300.0\,\mathrm{mm}$ & $s_{2,x,g} = 150\,\mathrm{mm}$ & $2.00$ \\
 \hline
@@ -53891,12 +53936,12 @@ Kennzahl & Zeichen & Wert \\
 \hline
 \endhead
 Bewehrungsmass & $\mu_s$ & $92\,\mathrm{kg}/\mathrm{m}^{3}$ \\
-Momentenwiderstand, Zug unten & $M_{y,Rd}^{+}(N_{Ed} = 0)$ & $155.6\,\mathrm{kNm}$ \\
-Momentenwiderstand, Zug oben & $M_{y,Rd}^{-}(N_{Ed} = 0)$ & $-155.6\,\mathrm{kNm}$ \\
-Zugwiderstand & $N_{Rd}^{+}$ & $942.5\,\mathrm{kN}$ \\
-Druckwiderstand & $N_{Rd}^{-}$ & $-5497.4\,\mathrm{kN}$ \\
-Bezogene Druckzonenhöhe, Zug unten & $\left(x/d\right)_{y}^{+}$ & $0.139$ \\
-Bezogene Druckzonenhöhe, Zug oben & $\left(x/d\right)_{y}^{-}$ & $0.139$ \\
+Momentenwiderstand, Zug unten & $M_{y,Rd}^{+}(N_{Ed} = 0)$ & $132.7\,\mathrm{kNm}$ \\
+Momentenwiderstand, Zug oben & $M_{y,Rd}^{-}(N_{Ed} = 0)$ & $-132.7\,\mathrm{kNm}$ \\
+Zugwiderstand & $N_{Rd}^{+}$ & $819.5\,\mathrm{kN}$ \\
+Druckwiderstand & $N_{Rd}^{-}$ & $-3916.3\,\mathrm{kN}$ \\
+Bezogene Druckzonenhöhe, Zug unten & $\left(x/d\right)_{y}^{+}$ & $0.153$ \\
+Bezogene Druckzonenhöhe, Zug oben & $\left(x/d\right)_{y}^{-}$ & $0.153$ \\
 \hline
 \end{longtable}
 \subsection{Spannbeton}
@@ -58256,16 +58301,23 @@ Grösster positiver Momentenwiderstand (x-Richtung) & $M_{Rk,x}^{+}$ & $256.8$ &
 Grösster negativer Momentenwiderstand (x-Richtung) & $M_{Rk,x}^{-}$ & $-259.2$ & kNm & berechnet \\
 Grösste aufnehmbare Druckkraft (x-Richtung) & $N_{Rk,x}^{-}$ & $-7972.7$ & kN & berechnet \\
 Grösste aufnehmbare Zugkraft (x-Richtung) & $N_{Rk,x}^{+}$ & $638.8$ & kN & berechnet \\
-Erfüllungsgrad Querkraft x-Richtung – Feld & $\alpha_{eff,V,x,\text{Feld}}$ & $3.37$ &  & berechnet \\
-Querkraftwiderstand x-Richtung – Feld & $V_{Rd,x}$ & $168.4$ & kN/m & berechnet \\
+Momentenwiderstand bei N\_Ed (x-Richtung) – Feld & $M_{Rd,x}(N_{Ed})_{\text{Feld}}$ & $85.2$ & kNm & berechnet \\
+Momentenwiderstand bei N = 0, negativ (x-Richtung) & $M_{Rd,x}(N=0)^{-}$ & $-53.7$ & kNm & berechnet \\
+Momentenwiderstand bei N = 0, positiv (x-Richtung) & $M_{Rd,x}(N=0)^{+}$ & $68.1$ & kNm & berechnet \\
+Grösster positiver Momentenwiderstand (x-Richtung) & $M_{Rd,x}^{+}$ & $187.1$ & kNm & berechnet \\
+Grösster negativer Momentenwiderstand (x-Richtung) & $M_{Rd,x}^{-}$ & $-187.1$ & kNm & berechnet \\
+Grösste aufnehmbare Druckkraft (x-Richtung) & $N_{Rd,x}^{-}$ & $-5485.5$ & kN & berechnet \\
+Grösste aufnehmbare Zugkraft (x-Richtung) & $N_{Rd,x}^{+}$ & $555.5$ & kN & berechnet \\
+Erfüllungsgrad Querkraft x-Richtung – Feld & $\alpha_{eff,V,x,\text{Feld}}$ & $3.23$ &  & berechnet \\
+Querkraftwiderstand x-Richtung – Feld & $V_{Rd,x}$ & $161.6$ & kN/m & berechnet \\
 Erfüllungsgrad Rissnormalkraft – 2. Lage x & $\alpha_{eff,NR,2,x}$ & $1.09$ &  & berechnet \\
 Erfüllungsgrad Rissnormalkraft – 3. Lage x & $\alpha_{eff,NR,3,x}$ & $0.81$ &  & berechnet \\
 Erfüllungsgrad Stahlspannung gegen Fliessen x-Richtung – Feld (70 \%) & $\alpha_{eff,\sigma,x,\text{Feld (70 \%)}}$ & $1.68$ &  & berechnet \\
 Erfüllungsgrad Stahlspannung gegen Fliessen x-Richtung – Gebrauch & $\alpha_{eff,\sigma,x,\text{Gebrauch}}$ & $1.07$ &  & berechnet \\
 Erfüllungsgrad Stahlspannung aus Rissbreite x-Richtung – Dauerlast & $\alpha_{eff,\sigma,w,x,\text{Dauerlast}}$ & $2.24$ &  & berechnet \\
 Erfüllungsgrad Stahlspannung aus Rissbreite x-Richtung – Feld (60 \%) & $\alpha_{eff,\sigma,w,x,\text{Feld (60 \%)}}$ & $3.04$ &  & berechnet \\
-Erfüllungsgrad sprödes Versagen – 2. Lage x & $\alpha_{eff,SV,2,x}$ & $2.80$ &  & berechnet \\
-Erfüllungsgrad sprödes Versagen – 3. Lage x & $\alpha_{eff,SV,3,x}$ & $2.23$ &  & berechnet \\
+Erfüllungsgrad sprödes Versagen – 2. Lage x & $\alpha_{eff,SV,2,x}$ & $2.35$ &  & berechnet \\
+Erfüllungsgrad sprödes Versagen – 3. Lage x & $\alpha_{eff,SV,3,x}$ & $1.85$ &  & berechnet \\
 Erfüllungsgrad sprödes Versagen unter Zug – 2. Lage x & $\alpha_{eff,SZ,2,x}$ & $1.02$ &  & berechnet \\
 Erfüllungsgrad sprödes Versagen unter Zug – 3. Lage x & $\alpha_{eff,SZ,3,x}$ & $0.71$ &  & berechnet \\
 Erfüllungsgrad Zwängung auf Biegung – 2. Lage x & $\alpha_{eff,ZB,2,x}$ & $2.26$ &  & berechnet \\
@@ -58478,14 +58530,21 @@ Grösster positiver Momentenwiderstand (x-Richtung) & $M_{R,x}^{+}$ & $252.2$ & 
 Grösster negativer Momentenwiderstand (x-Richtung) & $M_{R,x}^{-}$ & $-245.6$ & kNm & berechnet \\
 Grösste aufnehmbare Druckkraft (x-Richtung) & $N_{R,x}^{-}$ & $-7500$ & kN & berechnet \\
 Grösste aufnehmbare Zugkraft (x-Richtung) & $N_{R,x}^{+}$ & $555.5$ & kN & berechnet \\
-Erfüllungsgrad Querkraft x-Richtung – Feld & $\alpha_{eff,V,x,\text{Feld}}$ & $3.87$ &  & berechnet \\
-Querkraftwiderstand x-Richtung – Feld & $V_{Rd,x}$ & $154.7$ & kN/m & berechnet \\
+Momentenwiderstand bei N\_Ed (x-Richtung) – Feld & $M_{Rd,x}(N_{Ed})_{\text{Feld}}$ & $62.5$ & kNm & berechnet \\
+Momentenwiderstand bei N = 0, negativ (x-Richtung) & $M_{Rd,x}(N=0)^{-}$ & $-44.2$ & kNm & berechnet \\
+Momentenwiderstand bei N = 0, positiv (x-Richtung) & $M_{Rd,x}(N=0)^{+}$ & $62.5$ & kNm & berechnet \\
+Grösster positiver Momentenwiderstand (x-Richtung) & $M_{Rd,x}^{+}$ & $175.9$ & kNm & berechnet \\
+Grösster negativer Momentenwiderstand (x-Richtung) & $M_{Rd,x}^{-}$ & $-169.2$ & kNm & berechnet \\
+Grösste aufnehmbare Druckkraft (x-Richtung) & $N_{Rd,x}^{-}$ & $-5000$ & kN & berechnet \\
+Grösste aufnehmbare Zugkraft (x-Richtung) & $N_{Rd,x}^{+}$ & $555.5$ & kN & berechnet \\
+Erfüllungsgrad Querkraft x-Richtung – Feld & $\alpha_{eff,V,x,\text{Feld}}$ & $3.85$ &  & berechnet \\
+Querkraftwiderstand x-Richtung – Feld & $V_{Rd,x}$ & $154.1$ & kN/m & berechnet \\
 Erfüllungsgrad Rissnormalkraft – 2. Lage x & $\alpha_{eff,NR,2,x}$ & $1.17$ &  & berechnet \\
 Erfüllungsgrad Rissnormalkraft – 3. Lage x & $\alpha_{eff,NR,3,x}$ & $0.81$ &  & berechnet \\
 Erfüllungsgrad Stahlspannung aus Rissbreite x-Richtung – Dauerlast & $\alpha_{eff,\sigma,w,x,\text{Dauerlast}}$ & $2.83$ &  & berechnet \\
 Erfüllungsgrad Stahlspannung aus Rissbreite x-Richtung – Feld (60 \%) & $\alpha_{eff,\sigma,w,x,\text{Feld (60 \%)}}$ & $2.36$ &  & berechnet \\
-Erfüllungsgrad sprödes Versagen – 2. Lage x & $\alpha_{eff,SV,2,x}$ & $2.19$ &  & berechnet \\
-Erfüllungsgrad sprödes Versagen – 3. Lage x & $\alpha_{eff,SV,3,x}$ & $1.54$ &  & berechnet \\
+Erfüllungsgrad sprödes Versagen – 2. Lage x & $\alpha_{eff,SV,2,x}$ & $2.16$ &  & berechnet \\
+Erfüllungsgrad sprödes Versagen – 3. Lage x & $\alpha_{eff,SV,3,x}$ & $1.53$ &  & berechnet \\
 Erfüllungsgrad sprödes Versagen unter Zug – 2. Lage x & $\alpha_{eff,SZ,2,x}$ & $1.02$ &  & berechnet \\
 Erfüllungsgrad sprödes Versagen unter Zug – 3. Lage x & $\alpha_{eff,SZ,3,x}$ & $0.71$ &  & berechnet \\
 Erfüllungsgrad Zwängung auf Biegung – 2. Lage x & $\alpha_{eff,ZB,2,x}$ & $2.42$ &  & berechnet \\
@@ -58659,15 +58718,15 @@ Trägheitsmoment um z & $I_z$ & $2133.3$ & ·10⁶ mm⁴ & berechnet \\
 Grösste Neigung der Druckdiagonalen & $\alpha_{max}$ & $45$ & ° & Vorgabe \\
 Kleinste Neigung der Druckdiagonalen & $\alpha_{min}$ & $30$ & ° & Vorgabe \\
 Abminderung der Betondruckfestigkeit in der Druckdiagonalen & $k_c$ & $0.55$ &  & Vorgabe \\
-Momentenwiderstand bei N\_Ed = 0, Zug oben & $M_{y,Rd}^{-}(N_{Ed} = 0)$ & $-155.6$ & kNm & berechnet \\
-Momentenwiderstand bei N\_Ed = 0, Zug unten & $M_{y,Rd}^{+}(N_{Ed} = 0)$ & $155.6$ & kNm & berechnet \\
-Druckwiderstand bei gleichmässiger Dehnung & $N_{Rd}^{-}$ & $-5497.4$ & kN & berechnet \\
-Zugwiderstand bei gleichmässiger Dehnung & $N_{Rd}^{+}$ & $942.5$ & kN & berechnet \\
+Momentenwiderstand bei N\_Ed = 0, Zug oben & $M_{y,Rd}^{-}(N_{Ed} = 0)$ & $-132.7$ & kNm & berechnet \\
+Momentenwiderstand bei N\_Ed = 0, Zug unten & $M_{y,Rd}^{+}(N_{Ed} = 0)$ & $132.7$ & kNm & berechnet \\
+Druckwiderstand bei gleichmässiger Dehnung & $N_{Rd}^{-}$ & $-3916.3$ & kN & berechnet \\
+Zugwiderstand bei gleichmässiger Dehnung & $N_{Rd}^{+}$ & $819.5$ & kN & berechnet \\
 Bewehrungsmass je Kubikmeter Beton & $\mu_s$ & $92$ & kg/m³ & berechnet \\
-Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug oben & $\left(x/d\right)_{y}^{-}$ & $0.139$ &  & berechnet \\
-Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug unten & $\left(x/d\right)_{y}^{+}$ & $0.139$ &  & berechnet \\
-Erfüllungsgrad Duktilität – Zug oben & $\alpha_{eff,x/d,\text{Zug oben}}$ & $2.52$ &  & berechnet \\
-Erfüllungsgrad Duktilität – Zug unten & $\alpha_{eff,x/d,\text{Zug unten}}$ & $2.52$ &  & berechnet \\
+Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug oben & $\left(x/d\right)_{y}^{-}$ & $0.153$ &  & berechnet \\
+Bezogene Druckzonenhöhe bei N\_Ed = 0, Zug unten & $\left(x/d\right)_{y}^{+}$ & $0.153$ &  & berechnet \\
+Erfüllungsgrad Duktilität – Zug oben & $\alpha_{eff,x/d,\text{Zug oben}}$ & $2.29$ &  & berechnet \\
+Erfüllungsgrad Duktilität – Zug unten & $\alpha_{eff,x/d,\text{Zug unten}}$ & $2.29$ &  & berechnet \\
 Erfüllungsgrad Knicken – Seitlich & $\alpha_{eff,K,\text{Seitlich}}$ & $2.73$ &  & berechnet \\
 Erfüllungsgrad Knicken – Stütze & $\alpha_{eff,K,\text{Stütze}}$ & $2.02$ &  & berechnet \\
 Erfüllungsgrad Biegung und Normalkraft – Druck & $\alpha_{eff,\text{Druck}}$ & $2.91$ &  & berechnet \\
@@ -58677,8 +58736,8 @@ Erfüllungsgrad Biegung und Normalkraft – Zug & $\alpha_{eff,\text{Zug}}$ & $2
 Erfüllungsgrad Rissnormalkraft – ganzer Querschnitt & $\alpha_{eff,NR}$ & $2.44$ &  & berechnet \\
 Erfüllungsgrad Stahlspannung aus Rissbreite – Dauer & $\alpha_{eff,\sigma,w,\text{Dauer}}$ & $16.04$ &  & berechnet \\
 Erfüllungsgrad Stahlspannung aus Rissbreite – Zug (60 \%) & $\alpha_{eff,\sigma,w,\text{Zug (60 \%)}}$ & $3.93$ &  & berechnet \\
-Erfüllungsgrad sprödes Versagen – Zug oben & $\alpha_{eff,Riss,\text{Zug oben}}$ & $5.37$ &  & berechnet \\
-Erfüllungsgrad sprödes Versagen – Zug unten & $\alpha_{eff,Riss,\text{Zug unten}}$ & $5.37$ &  & berechnet \\
+Erfüllungsgrad sprödes Versagen – Zug oben & $\alpha_{eff,Riss,\text{Zug oben}}$ & $4.58$ &  & berechnet \\
+Erfüllungsgrad sprödes Versagen – Zug unten & $\alpha_{eff,Riss,\text{Zug unten}}$ & $4.58$ &  & berechnet \\
 Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt & $\alpha_{eff,SZ}$ & $2.12$ &  & berechnet \\
 Erfüllungsgrad Zwängung auf Biegung – Zug oben & $\alpha_{eff,ZB,\text{Zug oben}}$ & $5.23$ &  & berechnet \\
 Erfüllungsgrad Zwängung auf Biegung – Zug unten & $\alpha_{eff,ZB,\text{Zug unten}}$ & $5.23$ &  & berechnet \\

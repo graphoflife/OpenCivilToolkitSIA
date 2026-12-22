@@ -320,6 +320,27 @@ class TestBiegung(unittest.TestCase):
                    for t in b.zeilen if t[0] == "ΔN aus Querkraft und Torsion")
         self.assertIn("311.8", str(zug[1]))
 
+    def test_schub_duktilitaet_und_riss_bleiben_bei_bemessungswerten(self):
+        """
+        Was die Norm mit f_yd, f_cd oder M_Rd verlangt, folgt der Wahl von
+        Biegung und Normalkraft nicht (SIA 262:2025, 4.3.1.2; 4.3.3.4; Benutzer,
+        2026-12-22) -- auch die Kennzahlen, wie bei der Platte.
+        """
+        def werte(satz):
+            projekt = Projekt.beispiel()
+            eintrag = projekt.querschnittsanalysen[0]
+            eintrag.werkstoffsaetze = {k: satz for k in eintrag.materialien()}
+            aufbau = projekt.aufbauen()
+            loesung = aufbau.werk.loese(*aufbau.berichtsziele())
+            return {k: w.groesse.si for k, w in loesung.werte.items()
+                    if any(t in k for t in teile) and eintrag.kennung in k}
+
+        teile = ("nachweis.vt.", "nachweis.duktilitaet.", "nachweis.sproede.", "kennzahlen.")
+        bemessung, charakteristisch = werte("bemessung"), werte("charakteristisch")
+        for teil in teile:
+            self.assertTrue(any(teil in k for k in bemessung), teil)
+        self.assertEqual(charakteristisch, bemessung)
+
     def test_charakteristisch_traegt_mehr(self):
         def grad(satz):
             p = projekt(werkstoffsaetze={"b1": satz, "s1": satz})

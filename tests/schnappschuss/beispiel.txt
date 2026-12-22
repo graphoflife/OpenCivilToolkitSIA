@@ -566,8 +566,7 @@ Massgebend: Lichter Abstand 2. Lage (kleinster Erfüllungsgrad).
 Kennzahlen
 ----------
 
-Die Eckpunkte stammen aus der Handrechnung der Tragsicherheit – sie rechnet ebenso, von Hand mit
-Bemessungswerten.
+Die Eckpunkte stehen schon oben, in der Handrechnung der Resistenzlinie mit Bemessungswerten.
 
 Biegung und Normalkraft
 -----------------------
@@ -6626,7 +6625,8 @@ liegt tiefer. Je Seite gilt ihre statische Höhe.
 
 Was der Querschnitt aufnimmt, ohne Bezug auf einen Lastfall: das Bewehrungsmass, die Widerstände bei
 N = 0 und bei reiner Normalkraft, die bezogene Druckzonenhöhe und, mit Schubwänden, der Widerstand
-gegen Querkraft und Torsion je allein. Gerechnet wird mit der Rechenwahl der Tragsicherheit.
+gegen Querkraft und Torsion je allein. Gerechnet wird mit der Rechenart der Tragsicherheit und mit
+Bemessungswerten.
 
 Jede Last allein, ohne Normalkraft, auf die Schubwände verteilt wie im Nachweis. Die Verteilung ist
 linear: eine Wand mit dem Widerstand V_Rd, auf die je Einheitslast die Kraft V₁ fällt, trägt

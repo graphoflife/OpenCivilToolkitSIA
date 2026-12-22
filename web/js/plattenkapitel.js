@@ -56,9 +56,9 @@ const HILFE = {
   tragsicherheit: {
     zeilen: [
       ['M-N', t('Resistenzlinie nach Rechenwahl; Vorgabe Handrechnung: Block 0.85·x, Druckstahl weggelassen')],
-      ['V', t('ohne Bügel k_d·τ_cd·d_v mit m_R aus derselben Linie, mit Bügeln Fachwerk bei günstigster Neigung')],
+      ['V', t('ohne Bügel k_d·τ_cd·d_v mit m_Rd, mit Bügeln Fachwerk bei günstigster Neigung')],
       [t('Werte'), t('M-N je Material nach Rechenwahl: Bemessung (f_cd, f_yd → M_Rd), '
-        + 'charakteristisch (f_ck, f_yk → M_Rk), gemischt M_R; V mit τ_cd, f_yd')],
+        + 'charakteristisch (f_ck, f_yk → M_Rk), gemischt M_R; V immer mit Bemessungswerten')],
       ['φ', t('nach Rechenwahl, nur präzise → E_c,eff = E_cm / (1 + φ)')],
       [t('Drillung'), t('nicht gerechnet – ein Drillmoment selbst zum Moment zählen: '
         + 'm_xd + |m_xyd| ≤ m_xRd (SIA 262:2025, 4.3.2.6)')],
@@ -75,8 +75,8 @@ const HILFE = {
   },
   sproede: {
     zeilen: [
-      [t('Biegung'), t('M_Rd bei N = 0 aus der Linie der Tragsicherheit gegen Rissmoment des ungerissenen Querschnitts')],
-      [t('Werte'), t('M_Rd wie die Tragsicherheit (charakteristisch: M_Rk, gemischt: M_R), M_Riss Mittelwert (f_ctm)')],
+      [t('Biegung'), t('M_Rd bei N = 0 gegen Rissmoment des ungerissenen Querschnitts')],
+      [t('Werte'), t('M_Rd immer mit Bemessungswerten (f_cd, f_yd), M_Riss Mittelwert (f_ctm)')],
       [t('Zug'), t('je x-Lage A_s·f_yd gegen die Risskraft ihrer Hälfte, über die ganze Dicke (ohne Begrenzung auf 500 mm)')],
       ['φ', '–'],
     ],

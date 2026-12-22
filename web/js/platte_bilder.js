@@ -653,7 +653,7 @@ export function querkraftkurveZeichnen(kurve) {
       x: x(ast.m_Rd) + (ast.seite === 'unten' ? -6 : 6), y: feld.oben + 13,
       'text-anchor': ast.seite === 'unten' ? 'end' : 'start',
       'font-size': 11, 'font-weight': 600, fill: ton.massgebend,
-      text: `${kurve.m_name || 'm_Rd'} = ${masszahl(ast.m_Rd, gM)}`,
+      text: `m_Rd = ${masszahl(ast.m_Rd, gM)}`,
     }));
 
     // Zwei Züge: bis m_Rd durchgezogen, darüber gestrichelt.
@@ -678,7 +678,7 @@ export function querkraftkurveZeichnen(kurve) {
     const elastisch = ast.punkte.filter((p) => !p.plastisch);
     const plastisch = ast.punkte.filter((p) => p.plastisch);
     if (elastisch.length) {
-      marken.push([elastisch.at(-1), t('v_Rd bei {m}', { m: kurve.m_name || 'm_Rd' }), true]);
+      marken.push([elastisch.at(-1), t('v_Rd bei {m}', { m: 'm_Rd' }), true]);
     }
     if (plastisch.length) marken.push([plastisch[0], t('v_Rd nach Fliessbeginn'), false]);
   }

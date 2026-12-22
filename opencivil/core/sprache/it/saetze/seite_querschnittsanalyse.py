@@ -207,8 +207,6 @@ SAETZE: Dict[str, str] = {
     "Zugseite: die Seite, die ein positives Moment zieht":
         "Lato teso: il lato teso da [Moment:un] positivo",
     "N in kN · M in kNm": "N in kN · M in kNm",
-    "Unter Biegung mit den Rechenwerten der Tragsicherheit, unter Zug mit f_yd.":
-        "A [Biegung:sg] con [Bemessungswert:i] [Tragsicherheit:del], a trazione con f_yd.",
     "Zugseite: die Seite, zu der sich der Stab biegt":
         "Lato teso: il lato verso cui si inflette [Stab:il]",
     "Kein Knicknachweis.": "[Nachweis:Nessun] [Knicken:al].",
@@ -291,4 +289,6 @@ SAETZE: Dict[str, str] = {
         (
             "tutta [Querschnitt:il] è fessurata: Σ A_c·k_t·f_ctm, t = dimensione minima; rispetto "
             "a tutte le barre con f_yd, senza limitazione a 500 mm"),
+    "Gerechnet mit Bemessungswerten, gleich, was die Tragsicherheit wählt.":
+        "Calcolato con [Bemessungswert:i], qualunque sia la scelta per [Tragsicherheit:il].",
 }

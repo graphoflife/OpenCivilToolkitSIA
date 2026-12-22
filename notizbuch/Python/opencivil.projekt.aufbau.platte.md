@@ -1,5 +1,5 @@
 ---
-erzeugt: 4b369d789e73
+erzeugt: cd6e8af4b7c5
 art: modul
 tags: [modul]
 ---
@@ -37,7 +37,7 @@ hatte.
 ### _lagennachweise
 
 ```python
-def _lagennachweise(eintrag: QuerschnittEintrag, querschnitt: Plattenquerschnitt, richtung: Richtung, nachweis: BiegungNormalkraft, aufbau: Aufbau, teil: Bauteil) -> None
+def _lagennachweise(eintrag: QuerschnittEintrag, querschnitt: Plattenquerschnitt, richtung: Richtung, linie: BiegungNormalkraft, aufbau: Aufbau, teil: Bauteil) -> None
 ```
 
 Die Nachweise je x-Lage: sproedes Versagen unter Biegung und unter Zug,

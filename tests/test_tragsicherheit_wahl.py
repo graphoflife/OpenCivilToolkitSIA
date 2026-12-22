@@ -1,6 +1,6 @@
 """
-Die Tragsicherheit wählt, womit sie rechnet -- und Querkraft und sprödes
-Versagen lesen aus derselben Linie.
+Die Tragsicherheit wählt, womit sie rechnet -- Querkraft und sprödes Versagen
+nehmen trotzdem immer Bemessungswerte (2026-12-22).
 
 Vorgabe ist, was bis 2026-10-09 fest galt: die Handrechnung mit
 Bemessungswerten. Charakteristisch heissen die Widerstände R_k, die Kennungen
@@ -77,7 +77,6 @@ class TestCharakteristisch(unittest.TestCase):
         self.assertIn("M_{Rk,x}", wert.symbol)
         self.assertIn("N_{Rk,x}", self.loesung.werte[f"{BASIS}.N_Rd_zug"].symbol)
         self.assertIn("M_{Rk}", text(self.loesung))
-        self.assertNotIn("M_{Rd}(N_{Ed}=0)", text(self.loesung))
 
     def test_mehr_als_mit_bemessungswerten(self):
         _, bemessung = gerechnet()
@@ -85,15 +84,36 @@ class TestCharakteristisch(unittest.TestCase):
         self.assertGreater(self.loesung.werte[schluessel].groesse.si,
                            bemessung.werte[schluessel].groesse.si)
 
-    def test_querkraft_und_sproedes_versagen_folgen(self):
-        t = text(self.loesung)
-        self.assertIn("m_{Rk}(N_{Ed})", t)
-        sv = self.aufbau.feld("sproede")[KENNUNG]
-        M = self.loesung.werte[f"{BASIS}.M_Rd_N0_pos"].groesse.si
-        unten = next(e for e in self.loesung.befund(sv).ergebnisse
+    def test_querkraft_und_sproedes_versagen_bleiben_bei_bemessungswerten(self):
+        """
+        SIA 262:2025, 4.3.1.2 und (39) verlangen M_Rd: beide geben dieselben
+        Zahlen wie mit der Vorgabe, auch wenn nur ein Baustoff
+        charakteristisch rechnet. Bis 2026-12-22 lasen sie M_Rk.
+        """
+        aufbau, bemessung = gerechnet()
+        _, gemischt = gerechnet(je_material={"b1": "charakteristisch"})
+        for loesung in (self.loesung, gemischt):
+            t = text(loesung)
+            self.assertIn("m_{Rd}(N_{Ed})", t)
+            self.assertNotIn("m_{Rk}(N_{Ed})", t)
+            for feld in ("sproede", "querkraft"):
+                with self.subTest(feld=feld):
+                    werte = [w.id for w in bemessung.werte.values()
+                             if w.id.startswith(aufbau.feld(feld)[KENNUNG].id + ".")]
+                    self.assertTrue(werte)
+                    for i in werte:
+                        self.assertEqual(loesung.werte[i].groesse.si,
+                                         bemessung.werte[i].groesse.si, i)
+        unten = next(e for e in self.loesung.befund(self.aufbau.feld("sproede")[KENNUNG]).ergebnisse
                      if e.lage.seite is Zugseite.UNTEN)
-        self.assertEqual(unten.M_Rd, M)
-        self.assertIn("M_Rk(N_Ed = 0)", unten.begruendung)
+        self.assertEqual(unten.M_Rd, bemessung.werte[f"{BASIS}.M_Rd_N0_pos"].groesse.si)
+        self.assertIn("M_Rd(N_Ed = 0)", unten.begruendung)
+
+    def test_ohne_andere_wahl_keine_zweite_linie(self):
+        _, bemessung = gerechnet()
+        kennungen = [k for k in bemessung.werte if ".mn_bemessung." in k]
+        self.assertEqual(kennungen, [])
+        self.assertTrue(any(".mn_bemessung." in k for k in self.loesung.werte))
 
 
 class TestGemischt(unittest.TestCase):
@@ -126,7 +146,6 @@ class TestGemischt(unittest.TestCase):
     def test_die_zeichen_heissen_r(self):
         self.assertIn("M_{R,x}", self.loesung.werte[f"{BASIS}.M_Rd_N0_pos"].symbol)
         t = text(self.loesung)
-        self.assertIn("m_{R}(N_{Ed})", t)
         self.assertNotIn("M_{Rk}", t)
 
 

@@ -198,10 +198,6 @@ SAETZE: Dict[str, str] = {
     "Zugseite: die Seite, die ein positives Moment zieht":
         "Tension side: the side put in tension by a positive [Moment:sg]",
     "N in kN · M in kNm": "N in kN · M in kNm",
-    "Unter Biegung mit den Rechenwerten der Tragsicherheit, unter Zug mit f_yd.":
-        (
-            "Under [Biegung:sg] with the [Bemessungswert:pl] of [Tragsicherheit:sg], under tension"
-            " with f_yd."),
     "Zugseite: die Seite, zu der sich der Stab biegt":
         "Tension side: the side towards which the [Stab:sg] bends",
     "Kein Knicknachweis.": "No [Knicken:sg] [Nachweis:sg].",
@@ -284,4 +280,6 @@ SAETZE: Dict[str, str] = {
         (
             "the whole [Querschnitt:sg] is cracked: Σ A_c·k_t·f_ctm, t = smallest dimension; "
             "against all bars at f_yd, without the limit of 500 mm"),
+    "Gerechnet mit Bemessungswerten, gleich, was die Tragsicherheit wählt.":
+        "Calculated with [Bemessungswert:pl], whatever is chosen for [Tragsicherheit:sg].",
 }

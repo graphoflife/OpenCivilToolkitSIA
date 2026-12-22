@@ -377,10 +377,6 @@ SAETZE: Dict[str, str] = {
     "Momentenwiderstand, Zug unten": "[Moment:Sg] résistant, traction en bas",
     "N_Ed = 0 – wie im Nachweis der Duktilität":
         "N_Ed = 0 – comme dans [Nachweis:le] [Duktilität:de]",
-    "N_Ed = 0, Dehnungsfächer mit der Rechenwahl der Tragsicherheit":
-        (
-            "N_Ed = 0, éventail de [Dehnung:pl] avec les options de [Berechnung:sg] "
-            "[Tragsicherheit:de]"),
     "N_Ed = 0, M_Ed = 0 – das Kleinere beider Seiten":
         "N_Ed = 0, M_Ed = 0 – le plus petit des deux côtés",
     "N_Ed = 0, M_Ed = M_Rd – das Kleinere beider Seiten":
@@ -623,8 +619,6 @@ SAETZE: Dict[str, str] = {
             "{VERFORMUNG.saetze.vorgabe.mit_kennwerten}"),
     "ganzer Querschnitt": "[Querschnitt:sg] entière",
     "gedrückt": "comprimé",
-    "gleichmässige Dehnung – wie der M-N-Nachweis bei reiner Normalkraft":
-        "[Dehnung:sg] uniforme – comme [Nachweis:le] M-N sous [Normalkraft:sg] pur",
     "grösste Druckkraft": "[Druckkraft:sg] maximale",
     "grösste Druckkraft mit Gleichgewichtslage":
         "[Druckkraft:sg] maximale avec position [Gleichgewicht:de]",
@@ -781,12 +775,6 @@ SAETZE: Dict[str, str] = {
             "[Querschnitt:le] non fissurée. Le facteur ω_w du côté tendu la reporte sur "
             "[Platte:le] fissurée sous [Last:un] de longue durée ; [Nachweis:le] compare "
             "[Durchbiegung:le] ainsi augmentée à L/350."),
-    (
-        "Die Eckpunkte stammen aus der Handrechnung der Tragsicherheit – sie rechnet ebenso, von "
-        "Hand mit Bemessungswerten."):
-        (
-            "Les sommets proviennent [Handrechnung:du] de [Tragsicherheit:le] – il calcule de la "
-            "même manière, à la main avec [Bemessungswert:des]."),
     (
         "Die Lastfälle mit «({anteil:g} %)» im Namen sind die Kombinationen der Tragsicherheit mit"
         " {anteil:g} % ihrer Schnittgrössen – eine Annahme des Werkzeugs, keine Kombination nach "
@@ -968,17 +956,6 @@ SAETZE: Dict[str, str] = {
             "vérifié dans [Norm:le])."),
     "Vergrösserungsfaktor der Durchbiegung – allgemein":
         "Facteur d’amplification de [Durchbiegung:le] – général",
-    (
-        "Was der Querschnitt aufnimmt, ohne Bezug auf einen Lastfall: das Bewehrungsmass, die "
-        "Widerstände bei N = 0 und bei reiner Normalkraft, die bezogene Druckzonenhöhe und, mit "
-        "Schubwänden, der Widerstand gegen Querkraft und Torsion je allein. Gerechnet wird mit der"
-        " Rechenwahl der Tragsicherheit."):
-        (
-            "Ce que [Querschnitt:le] reprend, sans référence à [Lastfall:un] : la quantité "
-            "[Bewehrung:de], [Widerstand:les] pour N = 0 et sous [Normalkraft:un] pur, "
-            "[Druckzonenhöhe:le] relative et, avec [Schubwand:des], [Widerstand:le] [Querkraft:au]"
-            " et à [Torsion:le], chacun isolément. Calculé avec les options de [Berechnung:sg] de "
-            "[Tragsicherheit:le]."),
     (
         "Was die Platte in x aufnimmt, ohne Bezug auf eine Einwirkung: die Eckwerte der "
         "Handrechnung mit Bemessungswerten und der Querkraftwiderstand ohne Normalkraft. Wo eine "
@@ -1827,14 +1804,6 @@ SAETZE: Dict[str, str] = {
             "fissuration : M_Rd pour N = 0 au moins égal [Rissmoment:au]. [Rissmoment:Le] est "
             "celui [Querschnitt:du] brute non fissurée ; pour une forme non symétrique, avec le "
             "produit d’inertie."),
-    (
-        "Ein zu schwach bewehrter Querschnitt reisst und versagt im selben Augenblick. "
-        "Nachgewiesen wird deshalb, dass der bewehrte Querschnitt mehr trägt als der unbewehrte im"
-        " Augenblick des Risses: M_{self.mn.wahl.index}(N_Ed = 0) ≥ M_Riss."):
-        (
-            "[Querschnitt:Un] trop faiblement armée se rompt dès la fissuration. On vérifie donc "
-            "que [Querschnitt:le] armée porte plus que celle non armée à l’instant de la "
-            "fissuration : M_{self.mn.wahl.index}(N_Ed = 0) ≥ M_Riss."),
     "Einachsig bleibt die Nulllinie waagrecht, und M_z zählt nicht – wie in der Tragsicherheit.":
         (
             "Dans le cas uniaxial, [Nulllinie:le] reste horizontal et M_z ne compte pas – comme "
@@ -3250,12 +3219,6 @@ SAETZE: Dict[str, str] = {
     "|N_Ed| erreicht N_cr,eff,{a}: die Stütze knickt aus, k wächst ohne Grenze.":
         "|N_Ed| atteint N_cr,eff,{a} : [Stütze:le] flambe, k croît sans limite.",
     (
-        "|m_Ed| = {groesse_aus_si_abs_m_ed} kNm > m_{idx}(N_Ed) = {m_rd_formatiert} kNm → "
-        "Bewehrung fliesst, ε_v fest."):
-        (
-            "|m_Ed| = {groesse_aus_si_abs_m_ed} kNm > m_{idx}(N_Ed) = {m_rd_formatiert} kNm → "
-            "[Bewehrung:le] se plastifie, ε_v fixe."),
-    (
         "Über alles h × b = {h:.0f} × {b:.0f} mm, h/b = {s.hb:.2f} – zulässig von {vs.HB_AB:g} bis"
         " {vs.HB_BIS:g} ({vs.REFERENZ_HB})."):
         (
@@ -3344,8 +3307,6 @@ SAETZE: Dict[str, str] = {
     "um {a}": "autour de {a}",
     "Widerstand, {seite.beschriftung}": "[Widerstand:Sg], {seite.beschriftung}",
     "Widerstandsmoment, {seite.beschriftung}": "[Widerstandsmoment:Sg], {seite.beschriftung}",
-    "m_{index}(N_Ed) = {m_Rd:.1f} kNm ≤ m_Dd = {m_Dd:.1f} kNm → V_Rd nicht bestimmbar.":
-        "m_{index}(N_Ed) = {m_Rd:.1f} kNm ≤ m_Dd = {m_Dd:.1f} kNm → V_Rd indéterminable.",
     "|m_Ed| = {m_Ed} kNm ≤ m_Dd = {m_Dd} kNm → ungerissen, ε_v = 0.":
         "|m_Ed| = {m_Ed} kNm ≤ m_Dd = {m_Dd} kNm → non fissuré, ε_v = 0.",
     "quasi-ständiger": "quasi permanente",
@@ -3449,4 +3410,55 @@ SAETZE: Dict[str, str] = {
             "[Normalkraft:le] sont calculés sans elle."),
     "Längszugkraft aus der Querkraft, je zur Hälfte an beiden Gurten":
         "[Zugkraft:Sg] longitudinale due à [Querkraft:le], pour moitié à chaque membrure",
+    (
+        "Ein zu schwach bewehrter Querschnitt reisst und versagt im selben Augenblick. "
+        "Nachgewiesen wird deshalb, dass der bewehrte Querschnitt mehr trägt als der unbewehrte im"
+        " Augenblick des Risses: M_Rd(N_Ed = 0) ≥ M_Riss."):
+        (
+            "[Querschnitt:Un] trop faiblement armée se rompt dès la fissuration. On vérifie donc "
+            "que [Querschnitt:le] armée porte plus que celle non armée à l’instant de la "
+            "fissuration : M_Rd(N_Ed = 0) ≥ M_Riss."),
+    "m_Rd(N_Ed) = {m_Rd:.1f} kNm ≤ m_Dd = {m_Dd:.1f} kNm → V_Rd nicht bestimmbar.":
+        "m_Rd(N_Ed) = {m_Rd:.1f} kNm ≤ m_Dd = {m_Dd:.1f} kNm → V_Rd indéterminable.",
+    (
+        "|m_Ed| = {groesse_aus_si_abs_m_ed} kNm > m_Rd(N_Ed) = {m_rd_formatiert} kNm → Bewehrung "
+        "fliesst, ε_v fest."):
+        (
+            "|m_Ed| = {groesse_aus_si_abs_m_ed} kNm > m_Rd(N_Ed) = {m_rd_formatiert} kNm → "
+            "[Bewehrung:le] se plastifie, ε_v fixe."),
+    (
+        "Was der Querschnitt aufnimmt, ohne Bezug auf einen Lastfall: das Bewehrungsmass, die "
+        "Widerstände bei N = 0 und bei reiner Normalkraft, die bezogene Druckzonenhöhe und, mit "
+        "Schubwänden, der Widerstand gegen Querkraft und Torsion je allein. Gerechnet wird mit der"
+        " Rechenart der Tragsicherheit und mit Bemessungswerten."):
+        (
+            "Ce que [Querschnitt:le] reprend, sans référence à [Lastfall:un] : la quantité "
+            "[Bewehrung:de], [Widerstand:les] pour N = 0 et sous [Normalkraft:un] pur, "
+            "[Druckzonenhöhe:le] relative et, avec [Schubwand:des], [Widerstand:le] [Querkraft:au]"
+            " et à [Torsion:le], chacun isolément. Calculé avec le mode de [Berechnung:sg] de "
+            "[Tragsicherheit:le] et avec [Bemessungswert:les]."),
+    "N_Ed = 0, Dehnungsfächer mit der Rechenart der Tragsicherheit und mit Bemessungswerten":
+        (
+            "N_Ed = 0, éventail de [Dehnung:pl] selon le mode de [Berechnung:sg] de "
+            "[Tragsicherheit:le], avec [Bemessungswert:les]"),
+    "Rechenwahl – Bemessungswerte": "Options de [Berechnung:sg] – [Bemessungswert:pl]",
+    "Resistenzlinie mit Bemessungswerten {richtung.beschriftung} – {querschnitt.name}":
+        (
+            "Courbe d’interaction avec [Bemessungswert:les] {richtung.beschriftung} – "
+            "{querschnitt.name}"),
+    "gleichmässige Dehnung, mit Bemessungswerten":
+        "[Dehnung:sg] uniforme, avec [Bemessungswert:les]",
+    (
+        "Biegung und Normalkraft rechnen nicht mit Bemessungswerten. Sprödes Versagen und die "
+        "Querkraft ohne Bügel brauchen aber M_Rd – es kommt aus dieser Linie."):
+        (
+            "[Biegung:Sg] et [Normalkraft:sg] ne sont pas calculés avec [Bemessungswert:les]. "
+            "[Bruch:Le] fragile et [Querkraft:le] sans [Bügel:pl] exigent pourtant M_Rd – il "
+            "provient de cette courbe."),
+    (
+        "Die Eckpunkte stehen schon oben, in der Handrechnung der Resistenzlinie mit "
+        "Bemessungswerten."):
+        (
+            "Les sommets figurent plus haut, dans [Handrechnung:le] de la courbe d’interaction "
+            "avec [Bemessungswert:les]."),
 }

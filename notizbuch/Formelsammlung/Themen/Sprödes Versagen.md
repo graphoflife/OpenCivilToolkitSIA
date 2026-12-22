@@ -1,5 +1,5 @@
 ---
-erzeugt: 80410169ca0b
+erzeugt: 1108cbf51530
 art: thema
 tags: [thema]
 ---
@@ -9,8 +9,6 @@ tags: [thema]
 ## Was die Rechnung dazu sagt
 
 Ein zu schwach bewehrter Querschnitt reisst und versagt im selben Augenblick. Nachgewiesen wird deshalb, dass der bewehrte Querschnitt mehr trägt als der unbewehrte im Augenblick des Risses: M\_Rd(N\_Ed = 0) ≥ M\_Riss.
-
-Ein zu schwach bewehrter Querschnitt reisst und versagt im selben Augenblick. Nachgewiesen wird deshalb, dass der bewehrte Querschnitt mehr trägt als der unbewehrte im Augenblick des Risses: M\_Rk(N\_Ed = 0) ≥ M\_Riss.
 
 ## Formeln
 
@@ -39,10 +37,10 @@ er versagt ohne Vorwarnung.
 
 Nachgewiesen wird darum, dass der Biegewiderstand ohne Normalkraft das
 [[Rissmoment des ungerissenen Querschnitts]] übertrifft (SIA 262, 4.3.1.2).
-Rechnet die Tragsicherheit mit charakteristischen Werten, heisst er
-$M_{Rk}$ statt $M_{Rd}$; die Norm stellt die Bedingung bei der
-Tragsicherheit, mit Bemessungswerten. Das ist offen, siehe [[TODO]]. Unter
-Zug ist die Bedingung ein eigener Nachweis: [[Sprödes Versagen unter Zug]].
+Er ist immer $M_{Rd}$, mit Bemessungswerten: auch wenn man Biegung und
+Normalkraft charakteristisch rechnet, um zu sehen, wie viel der Querschnitt
+wirklich trägt. Unter Zug ist die Bedingung ein eigener Nachweis:
+[[Sprödes Versagen unter Zug]].
 
 Nicht zu verwechseln mit der [[Zwängung auf Normalkraft]] und der
 [[Zwängung auf Biegung]]: dort steht die Stahlspannung gegen ihre Grenze,
