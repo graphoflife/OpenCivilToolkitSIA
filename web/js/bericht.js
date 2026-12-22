@@ -469,7 +469,7 @@ function karteZeichnen(k, verfolgen, kennung) {
  */
 const SAETZE = {
   hinweis: (text) => el('p.hinweis', { text }),
-  warnung: (text) => el('p.hinweis.hinweis-warnung', { text }),
+  warnung: (text) => el('p.hinweis.hinweis-falsch', { text }),
   verfehlt: () => null,
   still: (text) => el('p.stiller-hinweis', { text }),
   leer: (text) => el('div.leer', { text }),

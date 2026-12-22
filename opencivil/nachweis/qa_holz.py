@@ -46,7 +46,7 @@ from typing import AbstractSet, Dict, List, Optional, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import fest
-from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Vergleich
+from opencivil.core.nachweis import NICHT_FUEHRBAR, VERFEHLT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Wert
@@ -201,11 +201,13 @@ class HolzBiegungQA(Lastfallnachweis):
     def _ein_fall(self, p: Protokoll, werte: Zwischenwerte, e: Eingaben, fall: Lastfall,
                   x: _Fall) -> Fallausgang:
         b = x.biegung
-        eta = beiwert(p, werte, e["eta_w"], fall.name in self.stossartig)
-        stoff = self.werte.stoff
         zug = x.N > 0.0
-        if zug and zugglied_grund(stoff):
-            p.hinweis(zugglied_grund(stoff))
+        verboten = zugglied_grund(self.werte.stoff) if zug else ""
+        if verboten:
+            # Wie klein die Spannung auch ist: die Norm laesst es nicht zu.
+            p.warnung(verboten)
+            return Fallausgang(ausgang=VERFEHLT, begruendung=verboten)
+        eta = beiwert(p, werte, e["eta_w"], fall.name in self.stossartig)
         glieder = []
         if x.N:
             glieder.append(self._normalspannung(p, e, werte, x, zug))

@@ -26,5 +26,6 @@ $$
 ## Theorie
 
 Die Zugspannung in Faserrichtung gegen die Zugfestigkeit. Aus C16 lässt
-die Norm kein Zugglied zu (Tabelle 6, Fussnote 2); das Werkzeug sagt es
-grau, wo ein Lastfall C16 auf Zug beansprucht.
+die Norm kein Zugglied zu (Tabelle 6, Fussnote 2); ein
+Lastfall, der C16 auf Zug beansprucht, ist darum nicht erfüllt, wie klein
+die Spannung auch ist.

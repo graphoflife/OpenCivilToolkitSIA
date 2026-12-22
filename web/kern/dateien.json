@@ -535,7 +535,7 @@
     "opencivil/nachweis/oertliche_pressung.py": "0c894a9b9e43",
     "opencivil/nachweis/qa_blechverbund.py": "d1ef5a5c12dc",
     "opencivil/nachweis/qa_gebrauch.py": "510cbfd2af6a",
-    "opencivil/nachweis/qa_holz.py": "2e675f9a66db",
+    "opencivil/nachweis/qa_holz.py": "d01918e330cd",
     "opencivil/nachweis/qa_holz_kennzahlen.py": "13babf4d5f7c",
     "opencivil/nachweis/qa_holz_stabilitaet.py": "c2d69c9bff29",
     "opencivil/nachweis/qa_holz_werte.py": "a9743522d58a",

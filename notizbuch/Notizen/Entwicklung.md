@@ -7,6 +7,31 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Was falsch ist, steht rot
+
+Die vierte der fünf Korrekturen. Die Regel «rot ist, was falsch ist» galt in
+der Zusammenfassung, aber nicht am Ort: «1. Lage: lichter Abstand 28 mm <
+a_min = 32 mm» stand unter der Bewehrung gelb, wie eine blosse Warnung.
+Jetzt haben solche Meldungen eine eigene rote Art, in jeder App; auch
+«Nichts zu rechnen», wo sich ein Eintrag widerspricht, und die verletzte
+Regel eines Herstellers beim Durchstanzen. Was nur fehlt, bleibt grau, und
+gelb bleibt, was nichts Falsches am Projekt meldet: «Die Suche brach ab»,
+ein abgelegter Stand, der nicht aufging.
+
+---
+
+## 2026-12-22 · C16 unter Zug ist nicht erfüllt
+
+Die dritte der fünf Korrekturen. SIA 265:2012 lässt aus C16 kein Zugglied zu
+(Tabelle 6, Fussnote 2). Bisher stand das als Hinweis in der Herleitung, und
+der Nachweis rechnete weiter: ein C16 mit wenig Zug war «erfüllt». Jetzt ist
+ein Lastfall mit Zug dort verfehlt, rot mit dem Grund – wie Zug in
+unbewehrtem Mauerwerk. Unter Druck und Biegung rechnet C16 wie jedes Holz;
+die Kennzahl «Zugwiderstand» bleibt mit ihrem Hinweis stehen. In den
+Beispielen steht kein C16 unter Zug.
+
+---
+
 ## 2026-12-22 · Druckdiagonalen: 25° bis 45°, k_c höchstens 1
 
 Die zweite der fünf Korrekturen. Das Feld nahm jede Neigung von 1° bis 89°

@@ -250,6 +250,8 @@ input[readonly], input:disabled, select:disabled {
 }
 .meldungsgruppe-zeilen { display: flex; flex-direction: column; gap: 1px; }
 .hinweis-warnung { border-left-color: var(--warn); background: var(--warn-hell); }
+/* Rot ist, was falsch ist; bis 2026-12-22 stand es gelb wie eine Warnung. */
+.hinweis-falsch { border-left-color: var(--schlecht); background: var(--schlecht-hell); }
 /* Die Sandbox: links wozu sie da ist, rechts «Beispiel laden …»
    (beispiele.js); ist es schmal, rutscht der Knopf unter den Satz. */
 .hinweis-sandbox {

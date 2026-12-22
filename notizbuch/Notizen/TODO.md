@@ -2662,16 +2662,9 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
         folgen der x-Lage oder bekommen den Mindestdurchmesser in der
         gesuchten Teilung. Eine y-Zulage des Benutzers bei «y wie x» könnte
         so zu eng liegen; der Nachweis zeigt es dann rot.
-- [ ] **Meldungen von etwas Falschem: gelb statt rot.** Unter der
-      Bewehrung der Platte, in der Decke, im Balkensystem und anderswo
-      steht eine Meldung von etwas Falschem gelb (`hinweis-warnung`), obwohl
-      die Regel «rot ist, was falsch ist» sagt und `meldungshinweise` in
-      `bausteine.js` «rot» verspricht; rot sind nur die Zeilen der
-      Zusammenfassung. Gesehen am 2026-12-03 an «1. Lage: lichter Abstand
-      28 mm < a_min = 32 mm». Vorschlag: eine eigene rote Art für Falsches
-      (`meldungshinweise`, `unfertigHinweis`); gelb bleibt für Warnungen,
-      die nichts Falsches melden, etwa «keine Schnittgrössen». Entscheid des
-      Benutzers.
+- [x] **Meldungen von etwas Falschem: gelb statt rot.** Seit 2026-12-22 rot
+      (`hinweis-falsch` in `15-bausteine.css`); gelb bleibt für Warnungen,
+      die nichts Falsches melden, etwa «Die Suche brach ab».
 - [ ] **Verbundstütze: Kriechzahl 0 nach Vorgabe.** Das Knicken im
       Stahlbeton kriecht seit 2026-12-03 nach Vorgabe mit φ = 2; die
       Verbundstütze der Querschnittsanalyse (SIA 264, `stuetze_kriechzahl`)
@@ -4265,13 +4258,9 @@ Je eine Annahme eingebaut, im Code mit «nach Vorgabe, nicht nachgeschlagen».
       «Füllung» mit dem Beton – das Loch wird dann selbst zur Fläche aus
       diesem Beton, genau, ohne Zeichnen. Entscheid des Benutzers.
 
-- [ ] **Holz: C16 unter Zug – zu entscheiden** (`opencivil/material/holz.py`,
-      `zugglied_grund`, seit 2026-11-26). SIA 265 lässt C16 nicht als
-      Zugglied zu (Tabelle 6, Fussnote 2). Heute steht das als Hinweis in
-      der Herleitung, und der Nachweis rechnet weiter: ein Rechteck aus C16
-      unter Zug ist «erfüllt», wenn die Spannung reicht. Empfehlung: rot am
-      Lastfall, als nicht erfüllt, mit dem Grund – das ist falsch, nicht
-      bloss unfertig.
+- [x] **Holz: C16 unter Zug.** Seit 2026-12-22 ist ein Lastfall mit Zug in
+      C16 nicht erfüllt, rot mit dem Grund (SIA 265:2012, Tabelle 6,
+      Fussnote 2); bis dahin stand dort nur ein Hinweis.
 
 - [ ] **Der Bezug des äquivalenten Moduls ohne Beton**
       (`opencivil/spannungsanalyse/rissfrei.py`, seit 2026-11-26). Hat ein

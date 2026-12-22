@@ -270,7 +270,7 @@ export function bildDer(k) {
  */
 export function unfertigHinweis(unfertig) {
   return unfertig
-    ? el(unfertig.falsch ? 'div.hinweis.hinweis-warnung' : 'div.hinweis', {},
+    ? el(unfertig.falsch ? 'div.hinweis.hinweis-falsch' : 'div.hinweis', {},
       [el('b', { text: `${t('Nichts zu rechnen:')} ` }), `${unfertig.grund}.`])
     : null;
 }
@@ -278,7 +278,7 @@ export function unfertigHinweis(unfertig) {
 /** Die Meldungen des Kerns (`{text, fehler}`) als Hinweise auf einer Karte: rot, was falsch ist, sonst grau. */
 export function meldungshinweise(meldungen) {
   return (meldungen || []).map((m) => el('p', {
-    class: m.fehler ? 'hinweis hinweis-warnung' : 'hinweis', text: m.text,
+    class: m.fehler ? 'hinweis hinweis-falsch' : 'hinweis', text: m.text,
   }));
 }
 

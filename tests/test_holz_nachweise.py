@@ -36,7 +36,7 @@ a = 3.5 m λ_rel,m = 0.979, k_m = 1.56 − 0.75 · 0.979 = 0.826.
 import unittest
 
 from opencivil.bericht.markdown import als_markdown
-from opencivil.core.nachweis import OHNE_EINWIRKUNG
+from opencivil.core.nachweis import OHNE_EINWIRKUNG, Stand
 from opencivil.holzbau import gleichungen as gl
 from opencivil.holzbau.querschnitt import k_2
 from opencivil.material.holz import HOLZSORTEN, Feuchteklasse, eta_t, holz, zugglied_grund
@@ -98,6 +98,16 @@ class TestMaterial(unittest.TestCase):
     def test_c16_ist_kein_zugglied(self):
         self.assertIn("Tabelle 6, Fussnote 2", zugglied_grund(holz("C16")))
         self.assertEqual(zugglied_grund(holz("C24")), "")
+
+    def test_c16_unter_zug_ist_nie_erfuellt(self):
+        """Auch bei 1 kN: verfehlt, mit dem Grund. Unter Druck rechnet C16 wie jedes Holz."""
+        for sorte, N, erfuellt in (("C16", 1.0, False), ("C16", -1.0, True), ("C24", 1.0, True)):
+            with self.subTest(sorte=sorte, N=N):
+                urteile, _, _ = rechnen(sorte, faelle=[("F", {"N_Ed": N, "M_y_Ed": 1.0})])
+                u = urteile[("M-N", "F")]
+                self.assertIs(u.erfuellt, erfuellt)
+                self.assertEqual("Tabelle 6, Fussnote 2" in u.begruendung, not erfuellt)
+                self.assertIs(u.stand, Stand.ERFUELLT if erfuellt else Stand.VERFEHLT)
 
     def test_der_katalog_fuer_die_oberflaeche(self):
         k = katalog()["querschnittsanalyse"]
