@@ -7,6 +7,22 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-22 · Fassung 1.5
+
+Vom Benutzer freigegeben am 2026-12-22 («mach die neue fassung und
+veröffentliche sie»): die Apps «Schnee und Wind» und «Stützmauern» und die
+fünf Korrekturen. «Was ist neu» in vier Sprachen, `fassungen/1.5.md`, je
+neun Sätze. Die Datenfassung ist 14.
+
+- **Zwei Läufe scheiterten, ohne dass ein Test rot war.** GitHub fand
+  15 Minuten lang keinen freien Mac, erst den mit Intel, dann den mit
+  Apple-Chip, und brach den Teil ab. Der Benutzer liess im zweiten Lauf nur
+  den fehlenden Teil wiederholen, und die Freigabe ging hinaus. Wie das
+  geht, steht jetzt in [[Arbeitsweise]].
+- **Die Seite im Netz** steht auf 1.5, der Zweig `freigabe` auf `v1.5.0`.
+
+---
+
 ## 2026-12-22 · Stützmauer, dritter Teil: die Schwergewichtsmauer
 
 Die App hat jetzt einen Schalter «Bauart»: Winkelstützmauer oder

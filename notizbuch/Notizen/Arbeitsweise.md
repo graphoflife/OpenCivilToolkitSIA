@@ -230,6 +230,12 @@ Nummer, bevor der Ablauf sie geprüft hat. So geht eine Freigabe:
    derselben Marke ersetzt ihn: beheben, die Marke löschen
    (`git push origin :refs/tags/v1.1.0`, `git tag -d v1.1.0`) und neu
    setzen.
+   Fand GitHub nur keinen freien Rechner («The job was not acquired by
+   Runner»), ist am Code nichts zu beheben, und die Marke bleibt: der
+   Benutzer klickt im Lauf auf «Re-run failed jobs». Das wiederholt nur den
+   fehlenden Teil; die grünen gelten weiter (2026-12-22). Ohne Anmeldung
+   gibt GitHub 60 Anfragen je Stunde: den Lauf höchstens alle drei Minuten
+   abfragen.
 
 Den Ablauf ausprobieren, ohne etwas freizugeben: eine Marke `probe-…`,
 etwa `probe-2026-12-04`, lässt ihn alles tun ausser der Freigabe. Danach
