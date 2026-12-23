@@ -1,5 +1,5 @@
 ---
-erzeugt: ec5bd7a067b7
+erzeugt: 1a4616bb8a09
 art: modul
 tags: [modul]
 ---
@@ -85,6 +85,22 @@ def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[Proj
 
 Was am ganzen Eintrag nur für diese Art gilt – ohne eigene Regel nichts.
 
+#### Artteil.laengs_des_stegs
+
+```python
+def laengs_des_stegs(self) -> bool
+```
+
+Ob ihr V längs des Stegs wirkt – sonst längs der Flansche.
+
+#### Artteil.profil_des_stabs
+
+```python
+def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
+```
+
+Das Stahlprofil des angeschlossenen Bauteils – leer, wo es keines ist.
+
 ### nur_i_profile
 
 ```python
@@ -153,6 +169,12 @@ Mit Profilen, die es gibt ([[opencivil.projekt.verbindung#FahnenblechEintrag.reg
 
 ```python
 def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
+```
+
+#### FahnenblechEintrag.profil_des_stabs
+
+```python
+def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
 ```
 
 ### StabduebelbildEintrag
@@ -272,6 +294,18 @@ Mit Profilen, die es gibt ([[opencivil.projekt.verbindung#StuetzenfussEintrag.re
 def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
 ```
 
+#### StuetzenfussEintrag.laengs_des_stegs
+
+```python
+def laengs_des_stegs(self) -> bool
+```
+
+#### StuetzenfussEintrag.profil_des_stabs
+
+```python
+def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
+```
+
 ### VerbindungEintrag
 
 ```python
@@ -298,7 +332,14 @@ Eine Verbindung – siehe Dateikopf.
 - `schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T('Schlitzblech'))`
 - `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
-- `kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)`
+- `kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)` – Die von Hand – die aus einem Balkensystem kommen im Aufbau dazu.
+- `von_stabenden: VonStabendenEintrag = teil(VonStabendenEintrag, heisst=T('Aus dem Balkensystem'))`
+
+#### VerbindungEintrag.bezuege
+
+```python
+def bezuege(self) -> List[str]
+```
 
 #### VerbindungEintrag.artteil
 
@@ -380,6 +421,7 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.material.holz]]
+- [[opencivil.projekt.aus_system]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]
 - [[opencivil.projekt.felder]]
@@ -401,6 +443,7 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.verbindung]]
+- [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.verbindungsdaten]]

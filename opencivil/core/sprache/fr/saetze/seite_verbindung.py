@@ -36,4 +36,5 @@ SAETZE: Dict[str, str] = {
     "Was wird verbunden?": "Qu’est-ce qui est assemblé ?",
     "Wie?": "Comment ?",
     "Womit verbunden wird": "Comment on assemble",
+    "Keine von Hand.": "Aucune saisie à la main.",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1af8a921755e
+erzeugt: 135ca4502f4a
 art: formel
 tags: [formel]
 ---
@@ -18,7 +18,7 @@ $$
 | --- | --- | --- | --- |
 | $\rho_{sb}$ | Dichte des Stahlbetons | kg/m³ | Vorgabe |
 | $g$ | Erdbeschleunigung | m/s² | Vorgabe |
-| $A_{\text{Q1}}$ | Querschnittsfläche, Stütze 300×300 | mm² | [[Fläche eines Rechtecks]] |
+| $A_{\text{Q1}}$ | Querschnittsfläche, Stütze 300×300 | mm² | [[Fläche eines Rechtecks]], [[Fläche eines I-Profils]] |
 
 ## Beispiel
 

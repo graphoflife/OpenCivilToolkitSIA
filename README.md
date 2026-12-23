@@ -386,6 +386,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `stabwerk/art` | eben oder im Raum: Achsen, Namen der Grössen und was die Herleitung anders sagt |
 | `stabwerk/system` | das ganze System, eben und im Raum mit sechs Unbekannten je Knoten: Unbekannte, Gelenke, Federn, Linienlager, Knoten auf Stäben, Kombinationen, Lagerkräfte, Gleichgewichtsprobe |
 | `stabwerk/verlauf` | N, V, M und Biegelinie längs der Stäbe als Polynome, mit Extremwerten |
+| `stabwerk/stabende` | je Kombination N, V und M an einem Stabende, vom Knoten in den Stab geschaut, für eine Verbindung |
 | `stabwerk/querschnitte` | die Querschnitte der Stäbe nach Vorlage, mit ihren Formeln |
 | `stahlprofile/` | die Stahlprofile, für Balkensystem und Querschnittsanalyse: je Form (I, U, Rechteck- und Rundrohr) die Masse und die Formeln für A, I_y, I_z und I_T (`formen`), welche Grössen es gibt (`tabelle`), und wie ein Profil im gezeichneten Querschnitt liegt – sein Umriss aus Mitte, Drehung und Spiegeln (`lage`); seine Bleche für die Querschnittsklasse, mit Breite, Dicke und Halterung (`bleche`) |
 | `stahlbau/` | ein Querschnitt aus Baustahl nach SIA 263:2013: die Grenzen der Querschnittsklasse, Beulwerte und mitwirkende Breite (`klasse`), der Querkraftwiderstand je Profil mit dem Schubbeulen (`schub`), der gezeichnete Querschnitt nach Stahl und Dicke, plastisch, elastisch und wirksam (`querschnitt`), der Widerstand je Lastfall: die Klasse im Lastfall, plastisch, nach (54) oder (60), mit dem, was eine grosse Querkraft den Blechen nimmt (`widerstand`) |
@@ -450,7 +451,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/pfahldaten.py` | was die Bilder eines Pfahls vom Kern brauchen: die Mantelreibung je Stück, den Spitzendruck, die Legende, je Kombination die Verläufe über die Tiefe, neben dem Bettungsdruck der Erdwiderstand |
 | `web/erddruckdaten.py` | was das Bild einer Wand vom Kern braucht: je Strecke der Erddruck, der Anteil der veränderlichen Auflast und der Wasserdruck, die Resultierenden mit ihrem Angriffspunkt, der Gleitkeil aus seinen Ecken oder der Satz, warum es keinen gibt, die Legende |
 | `web/stuetzmauerdaten.py` | was der Schnitt durch eine Stützmauer vom Kern braucht: die Gewichte mit ihrer Lage, die Stäbe, je Fall an der Sohle die Druckfigur an der gedachten Ebene oder der Rückseite, die Pressung und ihre Resultierende, die Legende |
-| `web/verbindungsdaten.py` | was das Bild einer Verbindung vom Kern braucht: Ansicht und Schnitt mit ihren Massen, auch wo ein Abstand zu klein ist und nichts rechnet, die Legende und was nicht geprüft ist |
+| `web/verbindungsdaten.py` | was das Bild einer Verbindung vom Kern braucht: Ansicht und Schnitt mit ihren Massen, auch wo ein Abstand zu klein ist und nichts rechnet, die Legende, was nicht geprüft ist und die Kräfte, die von Stabenden kommen |
 | `web/schneewinddaten.py` | was das Bild eines Gebäudes in Schnee und Wind vom Kern braucht: je Lastbild die Last jeder Dachseite, das Dreieck am Höhensprung, je Windrichtung der Druck auf jede Fläche, die Legende oder der Satz, warum nicht gerechnet wird |
 | `web/speicher.py` | Ergebnisse je Bauteil, damit nur Geändertes neu rechnet |
 | `web/dienst.py` | der Rechendienst, unabhängig vom Transportweg |
@@ -480,7 +481,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/js/pfahl.js`, `pf_zeichnung.js`, `pf_verlauf.js`, `sinnbilder_pfahl.js` | die Eingabe eines Pfahls, das Bild seiner Situation, seine Verläufe über die Tiefe und seine Zeichen |
 | `web/js/erddruck.js`, `ed_zeichnung.js`, `sinnbilder_erddruck.js` | die Eingabe einer Wand mit den Bildern ihrer Neigungen und der Arten des Erddrucks, das Bild ihres Erddrucks mit Druckfigur, Kräften und Gleitkeil, und ihre Zeichen |
 | `web/js/stuetzmauer.js`, `sm_zeichnung.js`, `sinnbilder_stuetzmauer.js` | die Eingabe einer Stützmauer, der Schnitt durch sie mit Bewehrung, Erddruck, Gewichten und der Pressung des gewählten Falls, und ihre Zeichen |
-| `web/js/verbindung.js`, `vb_zeichnung.js`, `sinnbilder_verbindung.js` | die Eingabe einer Verbindung, ihre Ansicht und ihr Schnitt im gleichen Massstab, ein zu kleines Mass rot, und ihre Zeichen |
+| `web/js/verbindung.js`, `vb_aus_system.js`, `systemwahl.js`, `vb_zeichnung.js`, `sinnbilder_verbindung.js` | die Eingabe einer Verbindung, die Wahl eines Balkensystems und seiner Stabenden im Bild, ihre Ansicht und ihr Schnitt im gleichen Massstab, ein zu kleines Mass rot, und ihre Zeichen |
 | `web/js/schnee_wind.js`, `sw_zeichnung.js`, `sw_last.js`, `sinnbilder_schnee_wind.js` | die Eingabe von Ort, Gebäude und Dach mit den Bildern der Dachformen, der Schnitt mit den Lastbildern darüber, die Felder einer Last, die von hier kommt, und ihre Zeichen |
 | `web/js/erdbeben.js`, `eb_zeichnung.js`, `eb_verlauf.js`, `sinnbilder_erdbeben.js` | die Eingabe eines Gebäudes im Erdbeben, seine Ansicht je Richtung mit den Massen und Kräften, daneben der Kern je Geschoss mit Querkraft und Moment über die Höhe, und seine Zeichen |
 | `web/js/python.js`, `konsole.js`, `variablen.js`, `zeichnen.js` | die App «Python»: Code und Konsole, der Faden der Sitzung, die Variablen rechts, die Diagramme |
@@ -1105,7 +1106,10 @@ man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
 gibt es das Fahnenblech (Stahl–Stahl), das Schlitzblech mit Stabdübeln
 (Stahl–Holz) und den Stützenfuss (Stahl–Beton). Beim Wechsel behält jede Art ihre eigenen Masse. Was eine
 Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
-gibt, bleibt offen und zählt nicht als erfüllt.
+gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
+ein oder nimmt sie, je Kombination der Tragsicherheit, von den Stabenden eines
+Balkensystems; beides steht nebeneinander. Was die Verbindung nicht aufnimmt,
+etwa ein Moment, hält sie rot an.
 
 Das Schlitzblech nach SIA 265:2012 und SIA 263:2013: ein bis vier Bleche in
 Schlitzen eines Holzes, mit Stabdübeln ⌀8 bis ⌀30, für Zug, Druck, Querkraft

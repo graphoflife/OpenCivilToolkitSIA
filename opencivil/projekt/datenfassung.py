@@ -513,6 +513,15 @@ def verbindungen_auf_beton(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def verbindungen_vom_stabende(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zu den Kraeften vom Stabende (2026-12-23): eine Verbindung
+    kann Kombinationen aus einem Balkensystem nehmen. Einer alten Datei fehlt
+    die Wahl: ihre Verbindungen haben kein System und rechnen wie bisher.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -535,6 +544,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(verbindungen),
     Uebergang(verbindungen_nach_art),
     Uebergang(verbindungen_auf_beton),
+    Uebergang(verbindungen_vom_stabende),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

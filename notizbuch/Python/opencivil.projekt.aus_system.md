@@ -1,10 +1,10 @@
 ---
-erzeugt: 95da5e4ffb82
+erzeugt: 947b2b1523dd
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/projekt/aus_system.py
-> was eine Querschnittsanalyse aus einem Balkensystem nimmt.
+> was ein Bauteil aus einem Balkensystem nimmt.
 > Paket [[opencivil.projekt]] · [Quelltext](../../opencivil/projekt/aus_system.py)
 
 ## VERANTWORTUNG
@@ -15,6 +15,10 @@ ist, oder gewaehlte ([[opencivil.projekt.aus_system#Stabwahl|Stabwahl]]). Je Kom
 massgebenden Stellen Lastfaelle der Nachweise, fuer die sie gilt (Plan vom 2026-11-27, Schritt
 12) – gebaut in [[opencivil.projekt.aufbau.aus_system]], gewaehlt in
 [[opencivil.stabwerk.stellen]].
+
+Ebenso eine Verbindung ([[opencivil.projekt.aus_system#VonStabendenEintrag|VonStabendenEintrag]]): je Kombination der
+Tragsicherheit die Kraefte an den gewaehlten Stabenden – gebaut in
+[[opencivil.projekt.aufbau.von_stabenden]].
 
 ## Inhalt
 
@@ -51,6 +55,29 @@ def bezuege(self) -> List[str]
 
 Das System, dessen Schnittgroessen die Analyse liest – oder keines.
 
+### VonStabendenEintrag
+
+```python
+@dataclass
+class VonStabendenEintrag(Beschreibung)
+```
+
+Das Balkensystem einer Verbindung und die Stabenden, die sie anschliesst
+– ohne System keines: dann hat sie nur ihre eigenen Kombinationen.
+Mehrere, wo derselbe Anschluss mehrmals vorkommt.
+
+- `system: str = ''` – Die Kennung eines ebenen (`r1`) oder raeumlichen (`u1`) Balkensystems; leer: keines.
+- `anfaenge: List[str] = field(default_factory=list)` – Die Kennungen der Linien (`L3`), an deren Anfang die Verbindung sitzt.
+- `enden: List[str] = field(default_factory=list)` – Die Kennungen der Linien, an deren Ende sie sitzt.
+
+#### VonStabendenEintrag.bezuege
+
+```python
+def bezuege(self) -> List[str]
+```
+
+Das System, dessen Kraefte die Verbindung liest – oder keines.
+
 
 ## Braucht
 
@@ -62,4 +89,5 @@ Das System, dessen Schnittgroessen die Analyse liest – oder keines.
 
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.projekt.verbindung]]
 - [[opencivil.web.qakatalog]]

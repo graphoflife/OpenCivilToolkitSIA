@@ -32,4 +32,55 @@ SAETZE: Dict[str, str] = {
     "Wie der Druck der Stütze in die Fussplatte geht":
         "Comment la compression [Stütze:du] passe dans [Fussplatte:le]",
     "Wie die Querkraft in den Beton kommt": "Comment [Querkraft:le] passe dans [Beton:le]",
+    "Das System, dessen Stabenden Kombinationen dieser Verbindung geben – leer: keines":
+        (
+            "Le système dont les extrémités [Stab:des] donnent des combinaisons de cet assemblage "
+            "– vide : aucun"),
+    "Die Kräfte stehen da, sobald die Verbindung rechnet.":
+        "Les forces s’affichent dès que l’assemblage se calcule.",
+    (
+        "Je Kombination der Tragsicherheit die Kräfte an den gewählten Stabenden. Jede ist eine "
+        "Kombination dieser Verbindung, neben denen von Hand; gezeigt wird die massgebende."):
+        (
+            "Pour chaque combinaison de [Tragsicherheit:le], les forces aux extrémités choisies "
+            "[Stab:des]. Chacune est une combinaison de cet assemblage, à côté de celles saisies à"
+            " la main ; la déterminante est affichée."),
+    "Kein System gewählt – die Verbindung rechnet nur ihre eigenen Kombinationen.":
+        "Aucun système choisi – l’assemblage ne calcule que ses propres combinaisons.",
+    "Kombinationen aus dem Balkensystem": "Combinaisons issues [Balkensystem:du]",
+    "Stabende": "Extrémité [Stab:du]",
+    "Stossartig": "Choc",
+    (
+        "Wo sitzt diese Verbindung? Ein Klick auf einen Kreis nimmt das Stabende dazu, noch einer "
+        "nimmt es weg. Mehrere, wenn derselbe Anschluss mehrmals vorkommt."):
+        (
+            "Où se trouve cet assemblage ? Un clic sur un cercle ajoute l’extrémité [Stab:du], un "
+            "second la retire. Plusieurs, si le même assemblage revient plusieurs fois."),
+    (
+        "das Gelenk der Verbindung liegt im Knoten des Systems. Trägt sie kein Moment, braucht der"
+        " Stab dort ein Gelenk oder ein freies Lager; sonst rechnet sie nicht und sagt, wie gross "
+        "das Moment ist"):
+        (
+            "[Gelenk:le] de l’assemblage se trouve au [Knoten:sg] du système. S’il ne reprend "
+            "[Moment:aucun], il faut là [Gelenk:un] à [Stab:le] ou [Auflager:un] libre ; sinon, il ne"
+            " se calcule pas et indique la valeur [Moment:du]"),
+    "gilt nur für eine Kombination von Hand":
+        "vaut seulement pour une combinaison saisie à la main",
+    "längs des Stegs, beim Stützenfuss je nach Wahl auch längs der Flansche":
+        "le long [Steg:du] ; pour [Stützenfuss:le], aussi le long [Flansch:des], selon le choix",
+    "nur die der Tragsicherheit, auch die, die sich selbst bilden":
+        "seulement celles de [Tragsicherheit:le], y compris celles qui se forment d’elles-mêmes",
+    (
+        "vom Knoten in den Stab hinein geschaut, unten ist die gestrichelte Faser: M mit Zug unten"
+        " positiv"):
+        (
+            "vu [Knoten:du] vers l’intérieur [Stab:du], la fibre en traitillé en bas : M positif "
+            "avec traction en bas"),
+    "{stab} – gelöscht": "{stab} – supprimée",
+    (
+        "der Schnitt gleich neben dem Knoten. Es zählen nur die Kräfte dieses Stabs, nicht, was "
+        "sonst am Knoten zieht oder drückt"):
+        (
+            "l’endroit juste à côté [Knoten:du]. Seules comptent les forces de cette [Stab:sg], "
+            "pas ce qui tire ou pousse encore au [Knoten:sg]"),
 }

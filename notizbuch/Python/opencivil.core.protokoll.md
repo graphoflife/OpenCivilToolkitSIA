@@ -1,5 +1,5 @@
 ---
-erzeugt: 494fb0ae6ae0
+erzeugt: 2e28ee5030be
 art: modul
 tags: [modul]
 ---
@@ -780,6 +780,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.stabwerk.art]]
 - [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.rechnung]]
+- [[opencivil.stabwerk.stabende]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
 - [[opencivil.stuetzmauer.baugrund]]

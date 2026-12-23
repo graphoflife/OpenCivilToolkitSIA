@@ -1,5 +1,5 @@
 ---
-erzeugt: 9abca26e2516
+erzeugt: c3a58552d0ff
 art: modul
 tags: [modul]
 ---
@@ -553,7 +553,8 @@ def _nur_massgebende(self, p: Protokoll, ab: int, urteile: Sequence[NachweisUrte
 
 Die Faelle der [[opencivil.core.nachweis#Nachweis|sammlung]] auf den massgebenden zusammenziehen,
 je Art von Urteil: die Urteile sind Teile einer Frage
-([[opencivil.core.nachweis#NachweisUrteil|NachweisUrteil.sammel]]), und von den Bloecken ab `ab`
+([[opencivil.core.nachweis#NachweisUrteil|NachweisUrteil.sammel]]) – sind es schon alle Faelle, auch die
+uebrigen, bleibt es diese eine –, und von den Bloecken ab `ab`
 bleiben neben denen der uebrigen Faelle nur seine, mit dem Satz, wie
 viele gerechnet sind.
 
@@ -734,6 +735,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.pfahl.quer]]
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.stuetzmauer.baugrund]]
 - [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.unbewehrt]]

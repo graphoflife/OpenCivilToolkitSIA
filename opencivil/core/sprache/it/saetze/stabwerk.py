@@ -465,4 +465,33 @@ SAETZE: Dict[str, str] = {
             "[Tragsicherheit:Sg]: i loro punti entrano in ogni [Nachweis:sg] calcolata per "
             "[Lastfall:sg]."),
     "«{titel}»": "«{titel}»",
+    "Aus dem Balkensystem kommt keine Kombination.":
+        "[Balkensystem:Il] non fornisce alcuna combinazione.",
+    (
+        "Aus dem Balkensystem «{system}»: {enden}. Je Kombination der Tragsicherheit die "
+        "Schnittgrössen gleich neben dem Knoten; jede ist eine Kombination dieser Verbindung."):
+        (
+            "[Balkensystem:Dal] «{system}»: {enden}. Per ogni combinazione di [Tragsicherheit:sg],"
+            " [Schnittgrösse:i] subito accanto [Knoten:al]; ognuna è una combinazione di questo "
+            "collegamento."),
+    (
+        "Das Gelenk der Verbindung liegt im Knoten des Systems. Es zählen nur die Kräfte dieses "
+        "Stabs: was sonst noch am Knoten zieht oder drückt, eine Last, ein Lager oder ein anderer "
+        "Stab, geht nicht durch diese Verbindung."):
+        (
+            "[Gelenk:Il] del collegamento si trova [Knoten:nel] del sistema. Contano solo le forze"
+            " di questa [Stab:sg]: ciò che altrimenti tira o spinge [Knoten:nel], [Last:un], "
+            "[Lager:un] o un’altra [Stab:sg], non passa per questo collegamento."),
+    "Das sind die äussersten Werte. Gerechnet sind alle {n}.":
+        "Questi sono i valori estremi. Sono calcolate tutte le {n}.",
+    "Die äussersten Kräfte": "Le forze estreme",
+    "Kräfte vom Stabende": "Forze all’estremità [Stab:del]",
+    (
+        "V und M sind vom Knoten in den Stab hinein geschaut, unten ist die Seite der "
+        "gestrichelten Faser: am Ende des Stabs kehrt sich V um."):
+        (
+            "V e M sono visti [Knoten:dal] verso l’interno [Stab:del], con il lato della fibra "
+            "tratteggiata in basso: alla fine [Stab:del], V cambia segno."),
+    "{stab} am Anfang": "{stab} all’inizio",
+    "{stab} am Ende": "{stab} alla fine",
 }

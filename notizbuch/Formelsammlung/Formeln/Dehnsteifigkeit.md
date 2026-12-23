@@ -1,5 +1,5 @@
 ---
-erzeugt: db7fc969b037
+erzeugt: 5410609916e0
 art: formel
 tags: [formel]
 ---
@@ -17,7 +17,7 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $E_{cm}$ | Mittelwert des Elastizitätsmoduls | N/mm² | [[Mittelwert des Elastizitätsmoduls]] |
-| $A_{\text{Q1}}$ | Querschnittsfläche, Stütze 300×300 | mm² | [[Fläche eines Rechtecks]] |
+| $A_{\text{Q1}}$ | Querschnittsfläche, Stütze 300×300 | mm² | [[Fläche eines Rechtecks]], [[Fläche eines I-Profils]] |
 
 ## Beispiel
 

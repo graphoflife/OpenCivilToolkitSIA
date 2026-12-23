@@ -1,5 +1,5 @@
 ---
-erzeugt: 235d9a701d01
+erzeugt: 0d6c1799caab
 art: modul
 tags: [modul]
 ---
@@ -122,14 +122,6 @@ Ihre Herleitung, als Prozedur ohne Ausgabe
 ([[opencivil.stabwerk.stellen#Stellenherleitung|Stellenherleitung]]) – `schwerpunkt`
 die Wert-IDs von `y_S` und `z_S` der Analyse.
 
-### _rechnet_nicht
-
-```python
-def _rechnet_nicht(name: str) -> str
-```
-
-Der graue Satz, wenn das Balkensystem `name` nicht rechnet.
-
 ### aus_dem_system
 
 ```python
@@ -150,16 +142,6 @@ Die Staebe, die zaehlen, in der Folge des Systems – und gewaehlte, die
 es dort nicht mehr gibt oder die keinen Querschnitt haben, in der Folge
 der Wahl.
 
-### _benannt
-
-```python
-def _benannt(stellen: List[Stelle], vergeben: List[str]) -> List[Tuple[str, Stelle]]
-```
-
-Je Stelle ihr Name als Lastfall. Die Nachweise fuehren einen Lastfall
-unter der Kennung seines Namens ([[opencivil.core.wert#kennung_aus|kennung_aus]]);
-gaebe es die schon, bekommt er eine Nummer dazu.
-
 
 ## Konstanten
 
@@ -169,9 +151,9 @@ gaebe es die schon, bekommt er eine Nummer dazu.
 
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.sprache]]
-- [[opencivil.core.wert]]
 - [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.projekt.aufbau.systemkombinationen]]
 - [[opencivil.projekt.aus_system]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.qa_lastfaelle]]

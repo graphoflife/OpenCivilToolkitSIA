@@ -540,13 +540,15 @@ class Bauteil:
     aus_system: Any = None
     """
     Bei einer Querschnittsanalyse mit Balkensystem, was sie daraus nahm
-    (:class:`~opencivil.projekt.aufbau.aus_system.AusDemSystem`). Sonst nichts.
+    (:class:`~opencivil.projekt.aufbau.aus_system.AusDemSystem`), ebenso bei
+    einer Verbindung (:class:`~opencivil.projekt.aufbau.von_stabenden.VonStabenden`).
+    Sonst nichts.
     """
 
     sammlung: Optional[Sammlung] = None
     """
     Welche seiner Faelle jeder Nachweis nur mit dem massgebenden zeigt: bei
-    einer Analyse die Stellen ihres Balkensystems. ``None``: jeden.
+    einer Analyse oder Verbindung die Stellen ihres Balkensystems. ``None``: jeden.
     """
 
     mitgezeigt: List[Nachweis] = field(default_factory=list)

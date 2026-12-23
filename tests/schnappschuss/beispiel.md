@@ -1,6 +1,6 @@
 # Beispiel
 
-496 Berechnungen ausgeführt, 644 Werte bestimmt.
+534 Berechnungen ausgeführt, 714 Werte bestimmt.
 
 ## Herleitung
 
@@ -4038,6 +4038,833 @@ $$
 | $\sum F_z$ | $-25.936$ | $25.936$ | $0.000$ | kN |
 | $\sum M_0$ | $-201.327$ | $201.327$ | $0.000$ | kNm |
 
+### Balkensystem: Stahlrahmen
+
+**Querschnittsfläche, «HEA 200» (HEA 200, um y, die starke Achse)**
+
+$$
+\begin{aligned}
+  A_{\text{Q1}} &= 2 \cdot b_{\text{Q1}} \cdot t_{f,\text{Q1}} + \left(h_{\text{Q1}} - 2 \cdot t_{f,\text{Q1}}\right) \cdot t_{w,\text{Q1}} + 4 \cdot 0.2146 \cdot \left(r_{\text{Q1}}\right)^{2} \\
+  &= 2 \cdot 200\,\mathrm{mm} \cdot 10\,\mathrm{mm} + \left(190\,\mathrm{mm} - 2 \cdot 10\,\mathrm{mm}\right) \cdot 6.5\,\mathrm{mm} + 4 \cdot 0.2146 \cdot \left(18\,\mathrm{mm}\right)^{2} \\
+  &= 53.83\,\mathrm{cm}^{2}
+\end{aligned}
+$$
+
+**Flächenträgheitsmoment um y, «HEA 200» (HEA 200, um y, die starke Achse)**
+
+$$
+\begin{aligned}
+  I_{y,\text{Q1}} &= \frac{t_{w,\text{Q1}} \cdot \left(h_{\text{Q1}} - 2 \cdot t_{f,\text{Q1}}\right)^{3}}{12} + \frac{b_{\text{Q1}} \cdot \left(t_{f,\text{Q1}}\right)^{3}}{6} + \frac{b_{\text{Q1}} \cdot t_{f,\text{Q1}} \cdot \left(h_{\text{Q1}} - t_{f,\text{Q1}}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(r_{\text{Q1}}\right)^{4} + 0.2146 \cdot \left(r_{\text{Q1}}\right)^{2} \cdot \left(\frac{h_{\text{Q1}}}{2} - t_{f,\text{Q1}} - 0.2234 \cdot r_{\text{Q1}}\right)^{2}\right) \\
+  &= \frac{6.5\,\mathrm{mm} \cdot \left(190\,\mathrm{mm} - 2 \cdot 10\,\mathrm{mm}\right)^{3}}{12} + \frac{200\,\mathrm{mm} \cdot \left(10\,\mathrm{mm}\right)^{3}}{6} + \frac{200\,\mathrm{mm} \cdot 10\,\mathrm{mm} \cdot \left(190\,\mathrm{mm} - 10\,\mathrm{mm}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(18\,\mathrm{mm}\right)^{4} + 0.2146 \cdot \left(18\,\mathrm{mm}\right)^{2} \cdot \left(\frac{190\,\mathrm{mm}}{2} - 10\,\mathrm{mm} - 0.2234 \cdot 18\,\mathrm{mm}\right)^{2}\right) \\
+  &= 3692.15\,\mathrm{cm}^{4}
+\end{aligned}
+$$
+
+**Querschnittsfläche, «IPE 300» (IPE 300, um y, die starke Achse)**
+
+$$
+\begin{aligned}
+  A_{\text{Q2}} &= 2 \cdot b_{\text{Q2}} \cdot t_{f,\text{Q2}} + \left(h_{\text{Q2}} - 2 \cdot t_{f,\text{Q2}}\right) \cdot t_{w,\text{Q2}} + 4 \cdot 0.2146 \cdot \left(r_{\text{Q2}}\right)^{2} \\
+  &= 2 \cdot 150\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} + \left(300\,\mathrm{mm} - 2 \cdot 10.7\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} + 4 \cdot 0.2146 \cdot \left(15\,\mathrm{mm}\right)^{2} \\
+  &= 53.81\,\mathrm{cm}^{2}
+\end{aligned}
+$$
+
+**Flächenträgheitsmoment um y, «IPE 300» (IPE 300, um y, die starke Achse)**
+
+$$
+\begin{aligned}
+  I_{y,\text{Q2}} &= \frac{t_{w,\text{Q2}} \cdot \left(h_{\text{Q2}} - 2 \cdot t_{f,\text{Q2}}\right)^{3}}{12} + \frac{b_{\text{Q2}} \cdot \left(t_{f,\text{Q2}}\right)^{3}}{6} + \frac{b_{\text{Q2}} \cdot t_{f,\text{Q2}} \cdot \left(h_{\text{Q2}} - t_{f,\text{Q2}}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(r_{\text{Q2}}\right)^{4} + 0.2146 \cdot \left(r_{\text{Q2}}\right)^{2} \cdot \left(\frac{h_{\text{Q2}}}{2} - t_{f,\text{Q2}} - 0.2234 \cdot r_{\text{Q2}}\right)^{2}\right) \\
+  &= \frac{7.1\,\mathrm{mm} \cdot \left(300\,\mathrm{mm} - 2 \cdot 10.7\,\mathrm{mm}\right)^{3}}{12} + \frac{150\,\mathrm{mm} \cdot \left(10.7\,\mathrm{mm}\right)^{3}}{6} + \frac{150\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} \cdot \left(300\,\mathrm{mm} - 10.7\,\mathrm{mm}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(15\,\mathrm{mm}\right)^{4} + 0.2146 \cdot \left(15\,\mathrm{mm}\right)^{2} \cdot \left(\frac{300\,\mathrm{mm}}{2} - 10.7\,\mathrm{mm} - 0.2234 \cdot 15\,\mathrm{mm}\right)^{2}\right) \\
+  &= 8356.1\,\mathrm{cm}^{4}
+\end{aligned}
+$$
+
+**Dehnsteifigkeit, «HEA 200» aus S355**
+
+$$
+EA_{\text{Q1}} = E_a \cdot A_{\text{Q1}} = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 53.83\,\mathrm{cm}^{2} = 1130\,\mathrm{MN}
+$$
+
+**Biegesteifigkeit, «HEA 200» aus S355**
+
+$$
+EI_{\text{Q1}} = E_a \cdot I_{y,\text{Q1}} = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 3692.15\,\mathrm{cm}^{4} = 7754\,\mathrm{kNm}^{2}
+$$
+
+**Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)**
+
+$$
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+$$
+
+**Eigengewicht, «HEA 200» aus S355**
+
+$$
+g_{k,\text{Q1}} = \rho_a \cdot g \cdot A_{\text{Q1}} = 7850\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} \cdot 53.83\,\mathrm{cm}^{2} = 0.42\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Dehnsteifigkeit, «IPE 300» aus S355**
+
+$$
+EA_{\text{Q2}} = E_a \cdot A_{\text{Q2}} = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 53.81\,\mathrm{cm}^{2} = 1130\,\mathrm{MN}
+$$
+
+**Biegesteifigkeit, «IPE 300» aus S355**
+
+$$
+EI_{\text{Q2}} = E_a \cdot I_{y,\text{Q2}} = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 8356.1\,\mathrm{cm}^{4} = 17548\,\mathrm{kNm}^{2}
+$$
+
+**Eigengewicht, «IPE 300» aus S355**
+
+$$
+g_{k,\text{Q2}} = \rho_a \cdot g \cdot A_{\text{Q2}} = 7850\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} \cdot 53.81\,\mathrm{cm}^{2} = 0.42\,\mathrm{kN}/\mathrm{m}
+$$
+
+> **Annahme:** Steifigkeit: E\_cm des Betons, E\_a des Baustahls oder das E eines eigenen Materials; bei einem Querschnitt aus Platte oder Querschnittsanalyse wahlweise sein E\_eq bei N und M, eine Sekantensteifigkeit (SIA 262:2025, 4.1.4.1.2). Gerechnet am ungerissenen Querschnitt, wie die Norm es für die Analyse in der Regel vorsieht (4.1.4.1.3), aber ohne die Bewehrung und ohne Schubverformung. Gleichgewicht am unverformten System (Theorie 1. Ordnung): das gilt, solange die Wirkungen 2. Ordnung klein bleiben (4.1.3.2.2). Schlanke Druckglieder sind nach 4.3.7 nachzuweisen; eine Schiefstellung nach 4.1.3.2.3, (17) lässt sich als waagrechte Last ansetzen.
+
+> **Annahme:** Die Durchbiegung w zählt gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2). Knoten im Feld unterbrechen sie nicht. Hängt an einem Knoten noch ein anderer Stab, gilt das strengere: das Feld bis zu ihm oder das über ihn hinweg (nach Vorgabe, nicht nachgeschlagen). w gilt kurzzeitig, mit dem eingesetzten E und dem ungerissenen Querschnitt, beim Beton die untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen.
+
+**Stäbe**
+
+| Stab | Knoten | $L\ [\mathrm{m}]$ | $\alpha\ [°]$ | Querschnitt | $EA\ [\mathrm{MN}]$ | $EI\ [\mathrm{kNm}^{2}]$ | Gelenk | Linienlager |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | K1 – K2 | $4.000$ | $90.0$ | HEA 200 | $1130$ | $7754$ | – | – |
+| L2 | K2 – K3 | $6.000$ | $0.0$ | IPE 300 | $1130$ | $17548$ | beide | – |
+| L3 | K4 – K3 | $4.000$ | $90.0$ | HEA 200 | $1130$ | $7754$ | – | – |
+
+**Lager**
+
+| Lager | Knoten | $x$ | $z$ | $\varphi$ |
+| ---: | ---: | ---: | ---: | ---: |
+| A1 | K1 | fest | fest | fest |
+| A2 | K4 | fest | fest | fest |
+
+#### Kombinationen aus den Einwirkungen
+
+Die ständigen Lasten wirken alle mit 1.35 oder alle mit 0.8 (SIA 260:2013, Tabelle 1). Von den veränderlichen führt je eine, die übrigen begleiten sie mit ψ₀; eine, die entlastet, fällt weg. Im Namen steht die führende zuerst. Von Schnee, Wind und Temperatur wirkt immer nur ein Lastfall.
+
+**Tragsicherheit** *(SIA 260:2013, 4.4.3.4, Gl. (16))*
+
+$$
+E_d = E\left\{\gamma_G \cdot G_k,\ \gamma_{Q1} \cdot Q_{k1},\ \psi_{0i} \cdot Q_{ki}\right\}
+$$
+
+**Gebrauch, selten** *(SIA 260:2013, 4.4.4.4, Gl. (20))*
+
+$$
+E_d = E\left\{G_k,\ Q_{k1},\ \psi_{0i} \cdot Q_{ki}\right\}
+$$
+
+**Gebrauch, häufig** *(SIA 260:2013, 4.4.4.4, Gl. (21))*
+
+$$
+E_d = E\left\{G_k,\ \psi_{11} \cdot Q_{k1},\ \psi_{2i} \cdot Q_{ki}\right\}
+$$
+
+**Gebrauch, quasi-ständig** *(SIA 260:2013, 4.4.4.4, Gl. (22))*
+
+$$
+E_d = E\left\{G_k,\ \psi_{2i} \cdot Q_{ki}\right\}
+$$
+
+**Beiwerte je Lastfall (SIA 260:2013, Tabelle 2)**
+
+| Lastfall | Einwirkung | $\gamma$ | $\psi_0$ | $\psi_1$ | $\psi_2$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Eigengewicht | ständig | $1.35\ /\ 0.80$ | – | – | – |
+| Auflast | ständig | $1.35\ /\ 0.80$ | – | – | – |
+| Nutzlast | Nutzlast, Wohnen | $1.50$ | $0.70$ | $0.50$ | $0.30$ |
+
+**Kombinationen: Tragsicherheit**
+
+| Kombination | Eigengewicht | Auflast | Nutzlast |
+| ---: | ---: | ---: | ---: |
+| GZT: nur ständige Lasten | $1.35$ | $1.35$ | – |
+| GZT: Nutzlast | $1.35$ | $1.35$ | $1.50$ |
+| GZT günstig: nur ständige Lasten | $0.80$ | $0.80$ | – |
+| GZT günstig: Nutzlast | $0.80$ | $0.80$ | $1.50$ |
+
+**Kombinationen: Gebrauch, selten**
+
+| Kombination | Eigengewicht | Auflast | Nutzlast |
+| ---: | ---: | ---: | ---: |
+| GZG selten: nur ständige Lasten | $1.00$ | $1.00$ | – |
+| GZG selten: Nutzlast | $1.00$ | $1.00$ | $1.00$ |
+
+**Kombinationen: Gebrauch, häufig**
+
+| Kombination | Eigengewicht | Auflast | Nutzlast |
+| ---: | ---: | ---: | ---: |
+| GZG häufig: nur ständige Lasten | $1.00$ | $1.00$ | – |
+| GZG häufig: Nutzlast | $1.00$ | $1.00$ | $0.50$ |
+
+**Kombinationen: Gebrauch, quasi-ständig**
+
+| Kombination | Eigengewicht | Auflast | Nutzlast |
+| ---: | ---: | ---: | ---: |
+| GZG quasi-ständig: nur ständige Lasten | $1.00$ | $1.00$ | – |
+| GZG quasi-ständig: Nutzlast | $1.00$ | $1.00$ | $0.30$ |
+
+**Steifigkeitsmatrix eines Stabs, in seinen Achsen**
+
+$$
+\mathbf{k} = \begin{bmatrix} \frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0 \\ 0 & \frac{12EI}{L^3} & \frac{6EI}{L^2} & 0 & -\frac{12EI}{L^3} & \frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{4EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{2EI}{L} \\ -\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0 \\ 0 & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 & \frac{12EI}{L^3} & -\frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix}
+$$
+
+**Von den Achsen des Systems in die des Stabs**
+
+$$
+\mathbf{d} = \mathbf{T} \cdot \mathbf{d}_{glob} \qquad \mathbf{T} = \begin{bmatrix} \mathbf{R} & \mathbf{0} \\ \mathbf{0} & \mathbf{R} \end{bmatrix} \qquad \mathbf{R} = \begin{bmatrix} \cos\alpha & \sin\alpha & 0 \\ -\sin\alpha & \cos\alpha & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+**Arbeitsgleiche Knotenkräfte der Lasten auf einem Stab**
+
+$$
+f_i = \int_0^L N_i(x) \cdot p(x)\,\mathrm{d}x + \int_0^L N_i'(x) \cdot m(x)\,\mathrm{d}x + \sum_j N_i(a_j) \cdot P_j + \sum_j N_i'(a_j) \cdot M_j
+$$
+
+**Gesamtsteifigkeitsmatrix und Gleichungssystem**
+
+$$
+\mathbf{K} = \sum_{\text{Stäbe}} \mathbf{T}^{\mathsf{T}} \cdot \mathbf{k} \cdot \mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}
+$$
+
+Ein Gelenk gibt dem Stabende eine eigene Drehung als Unbekannte; der Knoten dreht sich unabhängig davon.
+
+**Steifigkeitsmatrix L1, L = 4.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L1}} = \begin{bmatrix} 282614 & 0 & 0 & -282614 & 0 & 0 \\ 0 & 1454 & 2908 & 0 & -1454 & 2908 \\ 0 & 2908 & 7754 & 0 & -2908 & 3877 \\ -282614 & 0 & 0 & 282614 & 0 & 0 \\ 0 & -1454 & -2908 & 0 & 1454 & -2908 \\ 0 & 2908 & 3877 & 0 & -2908 & 7754 \end{bmatrix}
+$$
+
+**Steifigkeitsmatrix L2, L = 6.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L2}} = \begin{bmatrix} 188342 & 0 & 0 & -188342 & 0 & 0 \\ 0 & 974.9 & 2925 & 0 & -974.9 & 2925 \\ 0 & 2925 & 11699 & 0 & -2925 & 5849 \\ -188342 & 0 & 0 & 188342 & 0 & 0 \\ 0 & -974.9 & -2925 & 0 & 974.9 & -2925 \\ 0 & 2925 & 5849 & 0 & -2925 & 11699 \end{bmatrix}
+$$
+
+**Steifigkeitsmatrix L3, L = 4.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L3}} = \begin{bmatrix} 282614 & 0 & 0 & -282614 & 0 & 0 \\ 0 & 1454 & 2908 & 0 & -1454 & 2908 \\ 0 & 2908 & 7754 & 0 & -2908 & 3877 \\ -282614 & 0 & 0 & 282614 & 0 & 0 \\ 0 & -1454 & -2908 & 0 & 1454 & -2908 \\ 0 & 2908 & 3877 & 0 & -2908 & 7754 \end{bmatrix}
+$$
+
+**Schnittgrössen aus den Kräften an den Stabenden**
+
+$$
+N(0) = -s_{u,a} \qquad V(0) = s_{v,a} \qquad M(0) = -s_{\theta,a} \qquad \frac{\mathrm{d}N}{\mathrm{d}x} = -p_x \qquad \frac{\mathrm{d}V}{\mathrm{d}x} = p_y \qquad \frac{\mathrm{d}M}{\mathrm{d}x} = V - m
+$$
+
+**Biegelinie und Längsverschiebung**
+
+$$
+v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}
+$$
+
+8 Unbekannte: 1. u\_x(K2), 2. u\_z(K2), 3. φ(K2), 4. φ(L2, Anfang), 5. u\_x(K3), 6. u\_z(K3), 7. φ(K3), 8. φ(L2, Ende).
+
+**Gesamtsteifigkeitsmatrix (kN, m)**
+
+$$
+\mathbf{K} = \begin{bmatrix} 189796 & 0 & 2908 & 0 & -188342 & 0 & 0 & 0 \\ 0 & 283589 & 0 & 2925 & 0 & -974.9 & 0 & 2925 \\ 2908 & 0 & 7754 & 0 & 0 & 0 & 0 & 0 \\ 0 & 2925 & 0 & 11699 & 0 & -2925 & 0 & 5849 \\ -188342 & 0 & 0 & 0 & 189796 & 0 & 2908 & 0 \\ 0 & -974.9 & 0 & -2925 & 0 & 283589 & 0 & -2925 \\ 0 & 0 & 0 & 0 & 2908 & 0 & 7754 & 0 \\ 0 & 2925 & 0 & 5849 & 0 & -2925 & 0 & 11699 \end{bmatrix}
+$$
+
+#### Umhüllende GZT
+
+Der kleinste und der grösste Wert aus 4 Kombinationen, je mit der, aus der er kommt. Werte aus verschiedenen Kombinationen wirken nicht gleichzeitig.
+
+**Extremwerte**
+
+| Stab | Grösse | kleinst | $x\ [\mathrm{m}]$ | aus | grösst | $x\ [\mathrm{m}]$ | aus |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-90.4\ \mathrm{kN}$ | $0.00$ | GZT: Nutzlast | $-20.2\ \mathrm{kN}$ | $4.00$ | GZT günstig: nur ständige Lasten |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | GZT: nur ständige Lasten | $0.0\ \mathrm{kN}$ | $0.00$ | GZT: nur ständige Lasten |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | GZT: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | $0.00$ | GZT: nur ständige Lasten |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | GZT: nur ständige Lasten | $0.0\ \mathrm{kN}$ | $0.00$ | GZT: nur ständige Lasten |
+| L2 | $V$ | $-88.1\ \mathrm{kN}$ | $6.00$ | GZT: Nutzlast | $88.1\ \mathrm{kN}$ | $0.00$ | GZT: Nutzlast |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | GZT: nur ständige Lasten | $132.2\ \mathrm{kNm}$ | $3.00$ | GZT: Nutzlast |
+| L3 | $N$ | $-90.4\ \mathrm{kN}$ | $0.00$ | GZT: Nutzlast | $-20.2\ \mathrm{kN}$ | $4.00$ | GZT günstig: nur ständige Lasten |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | GZT: nur ständige Lasten | $0.0\ \mathrm{kN}$ | $0.00$ | GZT: nur ständige Lasten |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | GZT: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | $0.00$ | GZT: nur ständige Lasten |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Lager | Grösse | kleinst | aus | grösst | aus |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 (K1) | $R_x$ | $0.0\ \mathrm{kN}$ | GZT: nur ständige Lasten | $0.0\ \mathrm{kN}$ | GZT: nur ständige Lasten |
+| A1 (K1) | $R_z$ | $21.6\ \mathrm{kN}$ | GZT günstig: nur ständige Lasten | $90.4\ \mathrm{kN}$ | GZT: Nutzlast |
+| A1 (K1) | $M$ | $0.0\ \mathrm{kNm}$ | GZT: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | GZT: nur ständige Lasten |
+| A2 (K4) | $R_x$ | $0.0\ \mathrm{kN}$ | GZT: nur ständige Lasten | $0.0\ \mathrm{kN}$ | GZT: nur ständige Lasten |
+| A2 (K4) | $R_z$ | $21.6\ \mathrm{kN}$ | GZT günstig: nur ständige Lasten | $90.4\ \mathrm{kN}$ | GZT: Nutzlast |
+| A2 (K4) | $M$ | $0.0\ \mathrm{kNm}$ | GZT: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | GZT: nur ständige Lasten |
+
+#### Umhüllende GZG selten
+
+Der kleinste und der grösste Wert aus 2 Kombinationen, je mit der, aus der er kommt. Werte aus verschiedenen Kombinationen wirken nicht gleichzeitig.
+
+**Extremwerte**
+
+| Stab | Grösse | kleinst | $x\ [\mathrm{m}]$ | aus | grösst | $x\ [\mathrm{m}]$ | aus |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-63.0\ \mathrm{kN}$ | $0.00$ | GZG selten: Nutzlast | $-25.3\ \mathrm{kN}$ | $4.00$ | GZG selten: nur ständige Lasten |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | GZG selten: nur ständige Lasten | $0.0\ \mathrm{kN}$ | $0.00$ | GZG selten: nur ständige Lasten |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG selten: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG selten: nur ständige Lasten |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | GZG selten: nur ständige Lasten | $0.00\ \mathrm{mm}$ | $0.00$ | GZG selten: nur ständige Lasten |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | GZG selten: nur ständige Lasten | $0.0\ \mathrm{kN}$ | $0.00$ | GZG selten: nur ständige Lasten |
+| L2 | $V$ | $-61.3\ \mathrm{kN}$ | $6.00$ | GZG selten: Nutzlast | $61.3\ \mathrm{kN}$ | $0.00$ | GZG selten: Nutzlast |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG selten: nur ständige Lasten | $91.9\ \mathrm{kNm}$ | $3.00$ | GZG selten: Nutzlast |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | GZG selten: nur ständige Lasten | $19.64\ \mathrm{mm}$ | $3.00$ | GZG selten: Nutzlast |
+| L3 | $N$ | $-63.0\ \mathrm{kN}$ | $0.00$ | GZG selten: Nutzlast | $-25.3\ \mathrm{kN}$ | $4.00$ | GZG selten: nur ständige Lasten |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | GZG selten: nur ständige Lasten | $0.0\ \mathrm{kN}$ | $0.00$ | GZG selten: nur ständige Lasten |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG selten: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG selten: nur ständige Lasten |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | GZG selten: nur ständige Lasten | $0.00\ \mathrm{mm}$ | $0.00$ | GZG selten: nur ständige Lasten |
+
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ | aus |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $19.64$ | $306$ | GZG selten: Nutzlast |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Lager | Grösse | kleinst | aus | grösst | aus |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 (K1) | $R_x$ | $0.0\ \mathrm{kN}$ | GZG selten: nur ständige Lasten | $0.0\ \mathrm{kN}$ | GZG selten: nur ständige Lasten |
+| A1 (K1) | $R_z$ | $27.0\ \mathrm{kN}$ | GZG selten: nur ständige Lasten | $63.0\ \mathrm{kN}$ | GZG selten: Nutzlast |
+| A1 (K1) | $M$ | $0.0\ \mathrm{kNm}$ | GZG selten: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | GZG selten: nur ständige Lasten |
+| A2 (K4) | $R_x$ | $0.0\ \mathrm{kN}$ | GZG selten: nur ständige Lasten | $0.0\ \mathrm{kN}$ | GZG selten: nur ständige Lasten |
+| A2 (K4) | $R_z$ | $27.0\ \mathrm{kN}$ | GZG selten: nur ständige Lasten | $63.0\ \mathrm{kN}$ | GZG selten: Nutzlast |
+| A2 (K4) | $M$ | $0.0\ \mathrm{kNm}$ | GZG selten: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | GZG selten: nur ständige Lasten |
+
+#### Umhüllende GZG häufig
+
+Der kleinste und der grösste Wert aus 2 Kombinationen, je mit der, aus der er kommt. Werte aus verschiedenen Kombinationen wirken nicht gleichzeitig.
+
+**Extremwerte**
+
+| Stab | Grösse | kleinst | $x\ [\mathrm{m}]$ | aus | grösst | $x\ [\mathrm{m}]$ | aus |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-45.0\ \mathrm{kN}$ | $0.00$ | GZG häufig: Nutzlast | $-25.3\ \mathrm{kN}$ | $4.00$ | GZG häufig: nur ständige Lasten |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | GZG häufig: nur ständige Lasten | $0.0\ \mathrm{kN}$ | $0.00$ | GZG häufig: nur ständige Lasten |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG häufig: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG häufig: nur ständige Lasten |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | GZG häufig: nur ständige Lasten | $0.00\ \mathrm{mm}$ | $0.00$ | GZG häufig: nur ständige Lasten |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | GZG häufig: nur ständige Lasten | $0.0\ \mathrm{kN}$ | $0.00$ | GZG häufig: nur ständige Lasten |
+| L2 | $V$ | $-43.3\ \mathrm{kN}$ | $6.00$ | GZG häufig: Nutzlast | $43.3\ \mathrm{kN}$ | $0.00$ | GZG häufig: Nutzlast |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG häufig: nur ständige Lasten | $64.9\ \mathrm{kNm}$ | $3.00$ | GZG häufig: Nutzlast |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | GZG häufig: nur ständige Lasten | $13.87\ \mathrm{mm}$ | $3.00$ | GZG häufig: Nutzlast |
+| L3 | $N$ | $-45.0\ \mathrm{kN}$ | $0.00$ | GZG häufig: Nutzlast | $-25.3\ \mathrm{kN}$ | $4.00$ | GZG häufig: nur ständige Lasten |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | GZG häufig: nur ständige Lasten | $0.0\ \mathrm{kN}$ | $0.00$ | GZG häufig: nur ständige Lasten |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG häufig: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG häufig: nur ständige Lasten |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | GZG häufig: nur ständige Lasten | $0.00\ \mathrm{mm}$ | $0.00$ | GZG häufig: nur ständige Lasten |
+
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ | aus |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $13.87$ | $433$ | GZG häufig: Nutzlast |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Lager | Grösse | kleinst | aus | grösst | aus |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 (K1) | $R_x$ | $0.0\ \mathrm{kN}$ | GZG häufig: nur ständige Lasten | $0.0\ \mathrm{kN}$ | GZG häufig: nur ständige Lasten |
+| A1 (K1) | $R_z$ | $27.0\ \mathrm{kN}$ | GZG häufig: nur ständige Lasten | $45.0\ \mathrm{kN}$ | GZG häufig: Nutzlast |
+| A1 (K1) | $M$ | $0.0\ \mathrm{kNm}$ | GZG häufig: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | GZG häufig: nur ständige Lasten |
+| A2 (K4) | $R_x$ | $0.0\ \mathrm{kN}$ | GZG häufig: nur ständige Lasten | $0.0\ \mathrm{kN}$ | GZG häufig: nur ständige Lasten |
+| A2 (K4) | $R_z$ | $27.0\ \mathrm{kN}$ | GZG häufig: nur ständige Lasten | $45.0\ \mathrm{kN}$ | GZG häufig: Nutzlast |
+| A2 (K4) | $M$ | $0.0\ \mathrm{kNm}$ | GZG häufig: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | GZG häufig: nur ständige Lasten |
+
+#### Umhüllende GZG quasi-ständig
+
+Der kleinste und der grösste Wert aus 2 Kombinationen, je mit der, aus der er kommt. Werte aus verschiedenen Kombinationen wirken nicht gleichzeitig.
+
+**Extremwerte**
+
+| Stab | Grösse | kleinst | $x\ [\mathrm{m}]$ | aus | grösst | $x\ [\mathrm{m}]$ | aus |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-37.8\ \mathrm{kN}$ | $0.00$ | GZG quasi-ständig: Nutzlast | $-25.3\ \mathrm{kN}$ | $4.00$ | GZG quasi-ständig: nur ständige Lasten |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten | $0.0\ \mathrm{kN}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten | $0.00\ \mathrm{mm}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten | $0.0\ \mathrm{kN}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten |
+| L2 | $V$ | $-36.1\ \mathrm{kN}$ | $6.00$ | GZG quasi-ständig: Nutzlast | $36.1\ \mathrm{kN}$ | $0.00$ | GZG quasi-ständig: Nutzlast |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten | $54.1\ \mathrm{kNm}$ | $3.00$ | GZG quasi-ständig: Nutzlast |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten | $11.56\ \mathrm{mm}$ | $3.00$ | GZG quasi-ständig: Nutzlast |
+| L3 | $N$ | $-37.8\ \mathrm{kN}$ | $0.00$ | GZG quasi-ständig: Nutzlast | $-25.3\ \mathrm{kN}$ | $4.00$ | GZG quasi-ständig: nur ständige Lasten |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten | $0.0\ \mathrm{kN}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten | $0.00\ \mathrm{mm}$ | $0.00$ | GZG quasi-ständig: nur ständige Lasten |
+
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ | aus |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $11.56$ | $519$ | GZG quasi-ständig: Nutzlast |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Lager | Grösse | kleinst | aus | grösst | aus |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 (K1) | $R_x$ | $0.0\ \mathrm{kN}$ | GZG quasi-ständig: nur ständige Lasten | $0.0\ \mathrm{kN}$ | GZG quasi-ständig: nur ständige Lasten |
+| A1 (K1) | $R_z$ | $27.0\ \mathrm{kN}$ | GZG quasi-ständig: nur ständige Lasten | $37.8\ \mathrm{kN}$ | GZG quasi-ständig: Nutzlast |
+| A1 (K1) | $M$ | $0.0\ \mathrm{kNm}$ | GZG quasi-ständig: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | GZG quasi-ständig: nur ständige Lasten |
+| A2 (K4) | $R_x$ | $0.0\ \mathrm{kN}$ | GZG quasi-ständig: nur ständige Lasten | $0.0\ \mathrm{kN}$ | GZG quasi-ständig: nur ständige Lasten |
+| A2 (K4) | $R_z$ | $27.0\ \mathrm{kN}$ | GZG quasi-ständig: nur ständige Lasten | $37.8\ \mathrm{kN}$ | GZG quasi-ständig: Nutzlast |
+| A2 (K4) | $M$ | $0.0\ \mathrm{kNm}$ | GZG quasi-ständig: nur ständige Lasten | $0.0\ \mathrm{kNm}$ | GZG quasi-ständig: nur ständige Lasten |
+
+Ausgeschrieben sind die Lastfälle, die Kombinationen von Hand und die, die im ganzen System etwas bestimmen: den kleinsten oder den grössten Wert einer Schnittgrösse oder die strengste Durchbiegung. 6 weitere stehen nur in den Tabellen oben.
+
+#### Lastfall «Eigengewicht»
+
+**Lastvektor (kN, kNm) und Lösung (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -2.112 \\ 0 \\ -1.267 \\ 0 \\ -2.112 \\ 0 \\ 1.267 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -7.475 \cdot 10^{-6} \\ 0 \\ -2.167 \cdot 10^{-4} \\ 0 \\ -7.475 \cdot 10^{-6} \\ 0 \\ 2.167 \cdot 10^{-4} \end{bmatrix}
+$$
+
+**Verschiebungen der Knoten**
+
+| Knoten | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.01$ | $0.000$ |
+| K3 | $0.00$ | $-0.01$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Stab | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-3.0$ | $0.0$ | $0.0$ | $-1.3$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $1.3$ | $0.0$ | $0.0$ | $-1.3$ | $0.0$ |
+| L3 | $-3.0$ | $0.0$ | $0.0$ | $-1.3$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Lager | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $3.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $3.0$ | $0.0$ |
+
+**Extremwerte**
+
+| Stab | Grösse | kleinst | $x\ [\mathrm{m}]$ | grösst | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-3.0\ \mathrm{kN}$ | $0.00$ | $-1.3\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-1.3\ \mathrm{kN}$ | $6.00$ | $1.3\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $1.9\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.41\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-3.0\ \mathrm{kN}$ | $0.00$ | $-1.3\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $0.41$ | $14770$ |
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Lasten | Lager | Summe |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-5.915$ | $5.915$ | $0.000$ | kN |
+| $\sum M_0$ | $-17.745$ | $17.745$ | $0.000$ | kNm |
+
+#### Lastfall «Auflast»
+
+**Lastvektor (kN, kNm) und Lösung (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -24.00 \\ 0 \\ -24.00 \\ 0 \\ -24.00 \\ 0 \\ 24.00 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -8.492 \cdot 10^{-5} \\ 0 \\ -0.004103 \\ 0 \\ -8.492 \cdot 10^{-5} \\ 0 \\ 0.004103 \end{bmatrix}
+$$
+
+**Verschiebungen der Knoten**
+
+| Knoten | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.08$ | $0.000$ |
+| K3 | $0.00$ | $-0.08$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Stab | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-24.0$ | $0.0$ | $0.0$ | $-24.0$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $24.0$ | $0.0$ | $0.0$ | $-24.0$ | $0.0$ |
+| L3 | $-24.0$ | $0.0$ | $0.0$ | $-24.0$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Lager | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $24.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $24.0$ | $0.0$ |
+
+**Extremwerte**
+
+| Stab | Grösse | kleinst | $x\ [\mathrm{m}]$ | grösst | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-24.0\ \mathrm{kN}$ | $0.00$ | $-24.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-24.0\ \mathrm{kN}$ | $6.00$ | $24.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $36.0\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $7.69\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-24.0\ \mathrm{kN}$ | $0.00$ | $-24.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $7.69$ | $780$ |
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Lasten | Lager | Summe |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-48.000$ | $48.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-144.000$ | $144.000$ | $0.000$ | kNm |
+
+#### Lastfall «Nutzlast»
+
+**Lastvektor (kN, kNm) und Lösung (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -36.00 \\ 0 \\ -36.00 \\ 0 \\ -36.00 \\ 0 \\ 36.00 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -1.274 \cdot 10^{-4} \\ 0 \\ -0.006155 \\ 0 \\ -1.274 \cdot 10^{-4} \\ 0 \\ 0.006155 \end{bmatrix}
+$$
+
+**Verschiebungen der Knoten**
+
+| Knoten | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.13$ | $0.000$ |
+| K3 | $0.00$ | $-0.13$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Stab | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-36.0$ | $0.0$ | $0.0$ | $-36.0$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $36.0$ | $0.0$ | $0.0$ | $-36.0$ | $0.0$ |
+| L3 | $-36.0$ | $0.0$ | $0.0$ | $-36.0$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Lager | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $36.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $36.0$ | $0.0$ |
+
+**Extremwerte**
+
+| Stab | Grösse | kleinst | $x\ [\mathrm{m}]$ | grösst | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-36.0\ \mathrm{kN}$ | $0.00$ | $-36.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-36.0\ \mathrm{kN}$ | $6.00$ | $36.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $54.0\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $11.54\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-36.0\ \mathrm{kN}$ | $0.00$ | $-36.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $11.54$ | $520$ |
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Lasten | Lager | Summe |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-72.000$ | $72.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-216.000$ | $216.000$ | $0.000$ | kNm |
+
+#### Kombination «GZT: Nutzlast»
+
+1\.35 · Eigengewicht + 1.35 · Auflast + 1.5 · Nutzlast
+
+**Lastvektor (kN, kNm) und Lösung (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -89.25 \\ 0 \\ -88.11 \\ 0 \\ -89.25 \\ 0 \\ 88.11 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -3.158 \cdot 10^{-4} \\ 0 \\ -0.01506 \\ 0 \\ -3.158 \cdot 10^{-4} \\ 0 \\ 0.01506 \end{bmatrix}
+$$
+
+**Verschiebungen der Knoten**
+
+| Knoten | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.32$ | $0.000$ |
+| K3 | $0.00$ | $-0.32$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Stab | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-90.4$ | $0.0$ | $0.0$ | $-88.1$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $88.1$ | $0.0$ | $0.0$ | $-88.1$ | $0.0$ |
+| L3 | $-90.4$ | $0.0$ | $0.0$ | $-88.1$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Lager | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $90.4$ | $0.0$ |
+| A2 (K4) | $0.0$ | $90.4$ | $0.0$ |
+
+**Extremwerte**
+
+| Stab | Grösse | kleinst | $x\ [\mathrm{m}]$ | grösst | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-90.4\ \mathrm{kN}$ | $0.00$ | $-88.1\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-88.1\ \mathrm{kN}$ | $6.00$ | $88.1\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $132.2\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $28.24\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-90.4\ \mathrm{kN}$ | $0.00$ | $-88.1\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $28.24$ | $212$ |
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Lasten | Lager | Summe |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-180.785$ | $180.785$ | $0.000$ | kN |
+| $\sum M_0$ | $-542.356$ | $542.356$ | $0.000$ | kNm |
+
+#### Kombination «GZG selten: Nutzlast»
+
+1 · Eigengewicht + 1 · Auflast + 1 · Nutzlast
+
+**Lastvektor (kN, kNm) und Lösung (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -62.11 \\ 0 \\ -61.27 \\ 0 \\ -62.11 \\ 0 \\ 61.27 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -2.198 \cdot 10^{-4} \\ 0 \\ -0.01047 \\ 0 \\ -2.198 \cdot 10^{-4} \\ 0 \\ 0.01047 \end{bmatrix}
+$$
+
+**Verschiebungen der Knoten**
+
+| Knoten | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.22$ | $0.000$ |
+| K3 | $0.00$ | $-0.22$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Stab | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-63.0$ | $0.0$ | $0.0$ | $-61.3$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $61.3$ | $0.0$ | $0.0$ | $-61.3$ | $0.0$ |
+| L3 | $-63.0$ | $0.0$ | $0.0$ | $-61.3$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Lager | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $63.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $63.0$ | $0.0$ |
+
+**Extremwerte**
+
+| Stab | Grösse | kleinst | $x\ [\mathrm{m}]$ | grösst | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-63.0\ \mathrm{kN}$ | $0.00$ | $-61.3\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-61.3\ \mathrm{kN}$ | $6.00$ | $61.3\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $91.9\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $19.64\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-63.0\ \mathrm{kN}$ | $0.00$ | $-61.3\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $19.64$ | $306$ |
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Lasten | Lager | Summe |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-125.915$ | $125.915$ | $0.000$ | kN |
+| $\sum M_0$ | $-377.745$ | $377.745$ | $0.000$ | kNm |
+
+#### Kombination «GZG häufig: Nutzlast»
+
+1 · Eigengewicht + 1 · Auflast + 0.5 · Nutzlast
+
+**Lastvektor (kN, kNm) und Lösung (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -44.11 \\ 0 \\ -43.27 \\ 0 \\ -44.11 \\ 0 \\ 43.27 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -1.561 \cdot 10^{-4} \\ 0 \\ -0.007397 \\ 0 \\ -1.561 \cdot 10^{-4} \\ 0 \\ 0.007397 \end{bmatrix}
+$$
+
+**Verschiebungen der Knoten**
+
+| Knoten | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.16$ | $0.000$ |
+| K3 | $0.00$ | $-0.16$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Stab | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-45.0$ | $0.0$ | $0.0$ | $-43.3$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $43.3$ | $0.0$ | $0.0$ | $-43.3$ | $0.0$ |
+| L3 | $-45.0$ | $0.0$ | $0.0$ | $-43.3$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Lager | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $45.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $45.0$ | $0.0$ |
+
+**Extremwerte**
+
+| Stab | Grösse | kleinst | $x\ [\mathrm{m}]$ | grösst | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-45.0\ \mathrm{kN}$ | $0.00$ | $-43.3\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-43.3\ \mathrm{kN}$ | $6.00$ | $43.3\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $64.9\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $13.87\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-45.0\ \mathrm{kN}$ | $0.00$ | $-43.3\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $13.87$ | $433$ |
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Lasten | Lager | Summe |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-89.915$ | $89.915$ | $0.000$ | kN |
+| $\sum M_0$ | $-269.745$ | $269.745$ | $0.000$ | kNm |
+
+#### Kombination «GZG quasi-ständig: Nutzlast»
+
+1 · Eigengewicht + 1 · Auflast + 0.3 · Nutzlast
+
+**Lastvektor (kN, kNm) und Lösung (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -36.91 \\ 0 \\ -36.07 \\ 0 \\ -36.91 \\ 0 \\ 36.07 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -1.306 \cdot 10^{-4} \\ 0 \\ -0.006166 \\ 0 \\ -1.306 \cdot 10^{-4} \\ 0 \\ 0.006166 \end{bmatrix}
+$$
+
+**Verschiebungen der Knoten**
+
+| Knoten | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.13$ | $0.000$ |
+| K3 | $0.00$ | $-0.13$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Schnittgrössen an den Stabenden**
+
+| Stab | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-37.8$ | $0.0$ | $0.0$ | $-36.1$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $36.1$ | $0.0$ | $0.0$ | $-36.1$ | $0.0$ |
+| L3 | $-37.8$ | $0.0$ | $0.0$ | $-36.1$ | $0.0$ | $0.0$ |
+
+**Lagerkräfte, auf das Tragwerk**
+
+| Lager | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $37.8$ | $0.0$ |
+| A2 (K4) | $0.0$ | $37.8$ | $0.0$ |
+
+**Extremwerte**
+
+| Stab | Grösse | kleinst | $x\ [\mathrm{m}]$ | grösst | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-37.8\ \mathrm{kN}$ | $0.00$ | $-36.1\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-36.1\ \mathrm{kN}$ | $6.00$ | $36.1\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $54.1\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $11.56\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-37.8\ \mathrm{kN}$ | $0.00$ | $-36.1\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Durchbiegung gegenüber den Auflagern**
+
+| Feld | $L\ [\mathrm{m}]$ | Stab | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $11.56$ | $519$ |
+
+**Gleichgewichtsprobe (Moment um den Ursprung)**
+
+|  | Lasten | Lager | Summe |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-75.515$ | $75.515$ | $0.000$ | kN |
+| $\sum M_0$ | $-226.545$ | $226.545$ | $0.000$ | kNm |
+
 ### Fahnenblech: Träger an Stütze
 
 **Schrauben übereinander**
@@ -5099,6 +5926,434 @@ $$
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{967\,\mathrm{N}/\mathrm{mm}} = 1.52 \quad \Rightarrow \quad \text{erfüllt}
 $$
+
+### Fahnenblech: Träger im Stahlrahmen
+
+### Kräfte vom Stabende
+
+Aus dem Balkensystem «Stahlrahmen»: L2 am Anfang und L2 am Ende. Je Kombination der Tragsicherheit die Schnittgrössen gleich neben dem Knoten; jede ist eine Kombination dieser Verbindung.
+
+> **Annahme:** Das Gelenk der Verbindung liegt im Knoten des Systems. Es zählen nur die Kräfte dieses Stabs: was sonst noch am Knoten zieht oder drückt, eine Last, ein Lager oder ein anderer Stab, geht nicht durch diese Verbindung.
+
+> **Annahme:** V und M sind vom Knoten in den Stab hinein geschaut, unten ist die Seite der gestrichelten Faser: am Ende des Stabs kehrt sich V um.
+
+**Die äussersten Kräfte**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| GZT: Nutzlast, L2 am Anfang | $88.11$ | $0.00$ |
+
+Das sind die äussersten Werte. Gerechnet sind alle 8.
+
+**Schrauben übereinander**
+
+$$
+n_1 = 3
+$$
+
+**Abstand der Schrauben übereinander** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Randabstand im Blech oben und unten** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Randabstand im Blech zu seinem Ende** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+e_2 = 40\,\mathrm{mm}
+$$
+
+**Randabstand im Steg zum Ende des Trägers** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+e_T = 40\,\mathrm{mm}
+$$
+
+**Dicke des Fahnenblechs**
+
+$$
+t = 10\,\mathrm{mm}
+$$
+
+**Spalt zwischen dem Träger und dem tragenden Bauteil**
+
+$$
+g = 10\,\mathrm{mm}
+$$
+
+**Dicke der Kehlnaht, auf jeder Seite des Blechs**
+
+$$
+a = 6\,\mathrm{mm}
+$$
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+IPE 300 an HEA 200, Flansch der Stütze: ein Fahnenblech mit 3 Schrauben M20 8.8, einschnittig.
+
+**Höhe des Blechs**
+
+$$
+h_p = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1 = \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 200\,\mathrm{mm}
+$$
+
+**Hebelarm von der Naht zu den Schrauben** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+z = g + e_T = 10\,\mathrm{mm} + 40\,\mathrm{mm} = 50\,\mathrm{mm}
+$$
+
+> **Annahme:** Das Gelenk kann an der Naht oder in den Schrauben liegen: beide tragen V · z, je für sich.
+
+#### Nicht geprüft
+
+Die Stütze selbst, auch ihr Moment aus dem Anschluss neben ihrer Achse.
+
+Der Versatz zwischen der Mitte des Stegs und der Mitte des Blechs.
+
+Das Knicken des Blechs unter Druck.
+
+Kippen des Trägers: das Blech hält ihn nur, wo es sitzt.
+
+Ermüdung, Erdbeben und Brand.
+
+> **Hinweis:** Die Naht ist schwächer als das Blech: erst ab a = 6.9 mm fliesst das Blech vor ihr. Verdreht sich der Träger stark, reisst sie zuerst.
+
+### Abscheren der Schrauben
+
+#### Abscheren der Schrauben – GZT: Nutzlast, L2 am Anfang
+
+Massgebend von 8 Kombinationen aus dem Balkensystem: gerechnet sind alle, hergeleitet ist nur diese.
+
+**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 36.7\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{88.1\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 29.4\,\mathrm{kN}
+$$
+
+**Kraft der am stärksten belasteten Schraube**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(36.7\,\mathrm{kN}\right)^{2} + \left(29.4\,\mathrm{kN}\right)^{2}} = 47\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Schraubenkraft gegen Scherwiderstand**
+
+$$
+F_{v,Ed} = 47\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fv,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{47\,\mathrm{kN}} = 2.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: GZT: Nutzlast, L2 am Anfang (kleinster Erfüllungsgrad).
+
+### Lochleibung
+
+#### Lochleibung – GZT: Nutzlast, L2 am Anfang
+
+Massgebend von 8 Kombinationen aus dem Balkensystem: gerechnet sind alle, hergeleitet ist nur diese.
+
+**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 36.7\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{88.1\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 29.4\,\mathrm{kN}
+$$
+
+**Steg des Trägers: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 89.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Steg des Trägers: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 109.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Steg des Trägers: beide Richtungen zusammen**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{36.7\,\mathrm{kN}}{89.5\,\mathrm{kN}}\right)^{2} + \left(\frac{29.4\,\mathrm{kN}}{109.7\,\mathrm{kN}}\right)^{2}} = 0.49
+$$
+
+**Fahnenblech: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Fahnenblech: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Fahnenblech: beide Richtungen zusammen**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{36.7\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2} + \left(\frac{29.4\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2}} = 0.373
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{1}{\eta_w} = \frac{1}{0.49} = 2.04 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: GZT: Nutzlast, L2 am Anfang (kleinster Erfüllungsgrad).
+
+### Riss durch die Löcher
+
+#### Riss durch die Löcher – GZT: Nutzlast, L2 am Anfang
+
+Massgebend von 8 Kombinationen aus dem Balkensystem: gerechnet sind alle, hergeleitet ist nur diese.
+
+**Steg des Trägers: Schub durch die Lochreihe**
+
+$$
+\begin{aligned}
+  A_{v,w,v} &= \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w \\
+  &= \left(278.6\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} \\
+  &= 1509\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Steg des Trägers: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1509\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 320\,\mathrm{kN}
+$$
+
+**Steg des Trägers: ein Block reisst aus, unter V**
+
+$$
+A_{t,w,b} = \left(l_{t,w,b} - n_{t,w,b} \cdot d_0\right) \cdot t_w = \left(40\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} = 206\,\mathrm{mm}^{2}
+$$
+
+**Steg des Trägers: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,w,b} = l_{v,w,b} \cdot t_w = 199.3\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} = 1415\,\mathrm{mm}^{2}
+$$
+
+**Steg des Trägers: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,w,b} &= \frac{0.9 \cdot f_u \cdot A_{t,w,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,w,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 206\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1415\,\mathrm{mm}^{2}}{1.25} \\
+  &= 307.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Fahnenblech: Schub durch die Lochreihe**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(200\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 1340\,\mathrm{mm}^{2}
+$$
+
+**Fahnenblech: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_u \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 284.1\,\mathrm{kN}
+$$
+
+**Fahnenblech: ein Block reisst aus, unter V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(40\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 290\,\mathrm{mm}^{2}
+$$
+
+**Fahnenblech: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 160\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+$$
+
+**Fahnenblech: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_u \cdot A_{t,p,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 290\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 368.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Fahnenblech: Widerstandsmoment ohne die Löcher**
+
+$$
+W_{net} = 50.6\,\mathrm{cm}^{3}
+$$
+
+**Fahnenblech: Biegung in der Lochreihe** *(nach Vorgabe)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 50.6\,\mathrm{cm}^{3}}{1.25} = 18.57\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{V_{Rd,p,v}}{V_{Ed}} = \frac{284.1\,\mathrm{kN}}{88.1\,\mathrm{kN}} = 3.22 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: GZT: Nutzlast, L2 am Anfang (kleinster Erfüllungsgrad).
+
+### Spannung im Blech
+
+#### Spannung im Blech – GZT: Nutzlast, L2 am Anfang
+
+Massgebend von 8 Kombinationen aus dem Balkensystem: gerechnet sind alle, hergeleitet ist nur diese.
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 4.41\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 66.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{88.1\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 44.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(66.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(44.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 100.9\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 100.9\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{100.9\,\mathrm{N}/\mathrm{mm}^{2}} = 3.35 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: GZT: Nutzlast, L2 am Anfang (kleinster Erfüllungsgrad).
+
+### Kehlnaht
+
+#### Kehlnaht – GZT: Nutzlast, L2 am Anfang
+
+Massgebend von 8 Kombinationen aus dem Balkensystem: gerechnet sind alle, hergeleitet ist nur diese.
+
+**Je Naht am äussersten Punkt, aus N und M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{0\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 4.41\,\mathrm{kNm}}{2 \cdot \left(200\,\mathrm{mm}\right)^{2}} = 330\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Je Naht aus V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{88.1\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} = 220\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultierende je Länge** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(330\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(220\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 397\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft je Länge gegen Widerstand der Naht**
+
+$$
+F_{Ed} = 397\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fw,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{397\,\mathrm{N}/\mathrm{mm}} = 3.70 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: GZT: Nutzlast, L2 am Anfang (kleinster Erfüllungsgrad).
 
 ### Grundbruch: Fundament Stütze
 
@@ -14242,6 +15497,30 @@ $$
 | Querkraft am Fuss | GZT | $V_{Rd} = 220.0\,\mathrm{kN}$ | $V_{Ed} = 40.0\,\mathrm{kN}$ | $5.50$ |
 | Kehlnähte am Fuss | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 967\,\mathrm{N}/\mathrm{mm}$ | $1.52$ |
 
+### Träger im Stahlrahmen
+
+**Angaben zur Verbindung**
+
+$$
+t = 10\,\mathrm{mm} \qquad a = 6\,\mathrm{mm} \qquad g = 10\,\mathrm{mm} \qquad e_T = 40\,\mathrm{mm} \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in den Schrauben [kNm] | M an der Naht [kNm] |
+| :--- | ---: | ---: | ---: | ---: |
+| GZT: Nutzlast, L2 am Anfang | $88.1$ | $0.0$ | $4.41$ | $4.41$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Abscheren der Schrauben | GZT: Nutzlast, L2 am Anfang | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 47.0\,\mathrm{kN}$ | $2.00$ |
+| Lochleibung | GZT: Nutzlast, L2 am Anfang | $1 = 1$ | $\eta_w = 0.490$ | $2.04$ |
+| Riss durch die Löcher | GZT: Nutzlast, L2 am Anfang | $V_{Rd,p,v} = 284.1\,\mathrm{kN}$ | $V_{Ed} = 88.1\,\mathrm{kN}$ | $3.22$ |
+| Spannung im Blech | GZT: Nutzlast, L2 am Anfang | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 100.9\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.35$ |
+| Kehlnaht | GZT: Nutzlast, L2 am Anfang | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 397\,\mathrm{N}/\mathrm{mm}$ | $3.70$ |
+
+> **Hinweis:** Die Naht ist schwächer als das Blech: erst ab a = 6.9 mm fliesst das Blech vor ihr. Verdreht sich der Träger stark, reisst sie zuerst.
+
 ### Fundament Stütze
 
 **Angaben zum Fundament**
@@ -14556,6 +15835,27 @@ Alle geführten Nachweise sind erfüllt.
 | Ausrundung, HEA 300 | $r$ | $27$ | mm | Vorgabe |
 | Flanschdicke, HEA 300 | $t_f$ | $14$ | mm | Vorgabe |
 | Stegdicke, HEA 300 | $t_w$ | $8.5$ | mm | Vorgabe |
+| Erdbeschleunigung | $g$ | $10$ | m/s² | Vorgabe |
+| Querschnittsfläche, HEA 200 | $A_{\text{Q1}}$ | $53.83$ | cm² | berechnet |
+| Flächenträgheitsmoment um y, HEA 200 | $I_{y,\text{Q1}}$ | $3692.15$ | cm⁴ | berechnet |
+| Dehnsteifigkeit, HEA 200, S355 | $EA_{\text{Q1}}$ | $1130$ | MN | berechnet |
+| Biegesteifigkeit, HEA 200, S355 | $EI_{\text{Q1}}$ | $7754$ | kNm² | berechnet |
+| Eigengewicht je Meter, HEA 200, S355 | $g_{k,\text{Q1}}$ | $0.42$ | kN/m | berechnet |
+| Breite, HEA 200 | $b_{\text{Q1}}$ | $200$ | mm | Vorgabe |
+| Höhe, HEA 200 | $h_{\text{Q1}}$ | $190$ | mm | Vorgabe |
+| Ausrundung, HEA 200 | $r_{\text{Q1}}$ | $18$ | mm | Vorgabe |
+| Flanschdicke, HEA 200 | $t_{f,\text{Q1}}$ | $10$ | mm | Vorgabe |
+| Stegdicke, HEA 200 | $t_{w,\text{Q1}}$ | $6.5$ | mm | Vorgabe |
+| Querschnittsfläche, IPE 300 | $A_{\text{Q2}}$ | $53.81$ | cm² | berechnet |
+| Flächenträgheitsmoment um y, IPE 300 | $I_{y,\text{Q2}}$ | $8356.1$ | cm⁴ | berechnet |
+| Dehnsteifigkeit, IPE 300, S355 | $EA_{\text{Q2}}$ | $1130$ | MN | berechnet |
+| Biegesteifigkeit, IPE 300, S355 | $EI_{\text{Q2}}$ | $17548$ | kNm² | berechnet |
+| Eigengewicht je Meter, IPE 300, S355 | $g_{k,\text{Q2}}$ | $0.42$ | kN/m | berechnet |
+| Breite, IPE 300 | $b_{\text{Q2}}$ | $150$ | mm | Vorgabe |
+| Höhe, IPE 300 | $h_{\text{Q2}}$ | $300$ | mm | Vorgabe |
+| Ausrundung, IPE 300 | $r_{\text{Q2}}$ | $15$ | mm | Vorgabe |
+| Flanschdicke, IPE 300 | $t_{f,\text{Q2}}$ | $10.7$ | mm | Vorgabe |
+| Stegdicke, IPE 300 | $t_{w,\text{Q2}}$ | $7.1$ | mm | Vorgabe |
 | Erdbeschleunigung | $g$ | $10$ | m/s² | Vorgabe |
 | Elastizitätsmodul des Baustahls | $E_a$ | $210000$ | N/mm² | Vorgabe |
 | Zugfestigkeit | $f_u$ | $510$ | N/mm² | Vorgabe |
@@ -15174,3 +16474,52 @@ Alle geführten Nachweise sind erfüllt.
 | Erfüllungsgrad Querkraft am Fuss – GZT | $\alpha_{V,\text{GZT}}$ | $5.50$ |  | berechnet |
 | Dicke der Fussplatte | $t$ | $25$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |
+| Dicke der Kehlnaht, auf jeder Seite des Blechs | $a$ | $6$ | mm | Vorgabe |
+| Randabstand im Blech oben und unten | $e_1$ | $40$ | mm | Vorgabe |
+| Randabstand im Blech zu seinem Ende | $e_2$ | $40$ | mm | Vorgabe |
+| Randabstand im Steg zum Ende des Trägers | $e_T$ | $40$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Spalt zwischen dem Träger und dem tragenden Bauteil | $g$ | $10$ | mm | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – GZT: Nutzlast, L2 am Anfang | $\alpha_{Fv,\text{GZT: Nutzlast, L2 am Anfang}}$ | $2.00$ |  | berechnet |
+| Erfüllungsgrad Abscheren der Schrauben – GZT: Nutzlast, L2 am Ende | $\alpha_{Fv,\text{GZT: Nutzlast, L2 am Ende}}$ | $2.00$ |  | berechnet |
+| Erfüllungsgrad Abscheren der Schrauben – GZT: nur ständige Lasten, L2 am Anfang | $\alpha_{Fv,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $5.17$ |  | berechnet |
+| Erfüllungsgrad Abscheren der Schrauben – GZT: nur ständige Lasten, L2 am Ende | $\alpha_{Fv,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $5.17$ |  | berechnet |
+| Erfüllungsgrad Abscheren der Schrauben – GZT günstig: Nutzlast, L2 am Anfang | $\alpha_{Fv,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $2.38$ |  | berechnet |
+| Erfüllungsgrad Abscheren der Schrauben – GZT günstig: Nutzlast, L2 am Ende | $\alpha_{Fv,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $2.38$ |  | berechnet |
+| Erfüllungsgrad Abscheren der Schrauben – GZT günstig: nur ständige Lasten, L2 am Anfang | $\alpha_{Fv,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $8.72$ |  | berechnet |
+| Erfüllungsgrad Abscheren der Schrauben – GZT günstig: nur ständige Lasten, L2 am Ende | $\alpha_{Fv,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $8.72$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – GZT: Nutzlast, L2 am Anfang | $\alpha_{sig,\text{GZT: Nutzlast, L2 am Anfang}}$ | $3.35$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – GZT: Nutzlast, L2 am Ende | $\alpha_{sig,\text{GZT: Nutzlast, L2 am Ende}}$ | $3.35$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – GZT: nur ständige Lasten, L2 am Anfang | $\alpha_{sig,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $8.65$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – GZT: nur ständige Lasten, L2 am Ende | $\alpha_{sig,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $8.65$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – GZT günstig: Nutzlast, L2 am Anfang | $\alpha_{sig,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $3.98$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – GZT günstig: Nutzlast, L2 am Ende | $\alpha_{sig,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $3.98$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – GZT günstig: nur ständige Lasten, L2 am Anfang | $\alpha_{sig,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $14.60$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – GZT günstig: nur ständige Lasten, L2 am Ende | $\alpha_{sig,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $14.60$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – GZT: Nutzlast, L2 am Anfang | $\alpha_{Fw,\text{GZT: Nutzlast, L2 am Anfang}}$ | $3.70$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – GZT: Nutzlast, L2 am Ende | $\alpha_{Fw,\text{GZT: Nutzlast, L2 am Ende}}$ | $3.70$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – GZT: nur ständige Lasten, L2 am Anfang | $\alpha_{Fw,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $9.55$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – GZT: nur ständige Lasten, L2 am Ende | $\alpha_{Fw,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $9.55$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – GZT günstig: Nutzlast, L2 am Anfang | $\alpha_{Fw,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $4.39$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – GZT günstig: Nutzlast, L2 am Ende | $\alpha_{Fw,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $4.39$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – GZT günstig: nur ständige Lasten, L2 am Anfang | $\alpha_{Fw,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $16.12$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – GZT günstig: nur ständige Lasten, L2 am Ende | $\alpha_{Fw,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $16.12$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – GZT: Nutzlast, L2 am Anfang | $\alpha_{Fb,\text{GZT: Nutzlast, L2 am Anfang}}$ | $2.04$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – GZT: Nutzlast, L2 am Ende | $\alpha_{Fb,\text{GZT: Nutzlast, L2 am Ende}}$ | $2.04$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – GZT: nur ständige Lasten, L2 am Anfang | $\alpha_{Fb,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $5.27$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – GZT: nur ständige Lasten, L2 am Ende | $\alpha_{Fb,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $5.27$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – GZT günstig: Nutzlast, L2 am Anfang | $\alpha_{Fb,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $2.42$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – GZT günstig: Nutzlast, L2 am Ende | $\alpha_{Fb,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $2.42$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – GZT günstig: nur ständige Lasten, L2 am Anfang | $\alpha_{Fb,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $8.90$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – GZT günstig: nur ständige Lasten, L2 am Ende | $\alpha_{Fb,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $8.90$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – GZT: Nutzlast, L2 am Anfang | $\alpha_{net,\text{GZT: Nutzlast, L2 am Anfang}}$ | $3.22$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – GZT: Nutzlast, L2 am Ende | $\alpha_{net,\text{GZT: Nutzlast, L2 am Ende}}$ | $3.22$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – GZT: nur ständige Lasten, L2 am Anfang | $\alpha_{net,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $8.33$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – GZT: nur ständige Lasten, L2 am Ende | $\alpha_{net,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $8.33$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – GZT günstig: Nutzlast, L2 am Anfang | $\alpha_{net,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $3.83$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – GZT günstig: Nutzlast, L2 am Ende | $\alpha_{net,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $3.83$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – GZT günstig: nur ständige Lasten, L2 am Anfang | $\alpha_{net,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $14.05$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – GZT günstig: nur ständige Lasten, L2 am Ende | $\alpha_{net,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $14.05$ |  | berechnet |
+| Abstand der Schrauben übereinander | $p_1$ | $60$ | mm | Vorgabe |
+| Schrauben übereinander | $n_1$ | $3$ |  | Vorgabe |
+| Dicke des Fahnenblechs | $t$ | $10$ | mm | Vorgabe |

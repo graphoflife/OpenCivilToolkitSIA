@@ -2365,4 +2365,40 @@ SAETZE: Dict[str, str] = {
     "Wind hebt ab": "Sollevamento da [Wind:sg]",
     "Zu dünne Fussplatte": "[Fussplatte:Sg] troppo sottile",
     "Zu kleine Fussplatte": "[Fussplatte:Sg] troppo piccola",
+    "Aus dem Balkensystem": "[Balkensystem:Dal]",
+    (
+        "Massgebend von {n} Kombinationen aus dem Balkensystem: gerechnet sind alle, hergeleitet "
+        "ist nur diese."):
+        (
+            "Determinante tra {n} combinazioni [Balkensystem:dal]: sono calcolate tutte, solo "
+            "questa è sviluppata."),
+    "Stahlrahmen": "[Rahmen:Sg] in acciaio",
+    "Träger im Stahlrahmen": "[Träger:Sg] in un [Rahmen:sg] in acciaio",
+    (
+        "V und N kommen von beiden Enden des Trägers im Balkensystem «Stahlrahmen», je "
+        "Kombination, die sich dort selbst bildet. Eine neue Last im Rahmen rechnet den Anschluss "
+        "neu. Am knappsten sind die Schrauben. Erfüllt."):
+        (
+            "V e N vengono dalle due estremità [Träger:del] [Balkensystem:nel] «[Rahmen:Sg] in "
+            "acciaio», per ogni combinazione che lì si forma da sola. Un nuovo [Last:sg] "
+            "[Rahmen:sul] ricalcola il collegamento. Le più sollecitate sono [Schraube:i]. "
+            "Soddisfatto."),
+    (
+        "die Kräfte kommen aus dem Balkensystem «{sandbox.name}» der Sandbox. Es beginnt nach "
+        "jedem Laden der Seite neu, und hier rechnete es dann still mit anderem – eine Kopie davon"
+        " nehmen (⧉) und die wählen."):
+        (
+            "le forze vengono [Balkensystem:dal] «{sandbox.name}» della sandbox. Ricomincia da "
+            "capo a ogni caricamento della pagina, e qui si calcolerebbe allora in silenzio con "
+            "altro – prenderne una copia (⧉) e scegliere quella."),
+    (
+        "in «{kombination}» wirkt {groesse} = {wert} {einheit} ({ende}) – diese Verbindung nimmt "
+        "das nicht auf. Im Balkensystem dort ein Gelenk setzen oder eine andere Verbindung wählen"):
+        (
+            "in «{kombination}» agisce {groesse} = {wert} {einheit} ({ende}) – questo collegamento"
+            " non lo porta. Inserire lì [Gelenk:un] [Balkensystem:nel] o scegliere un altro "
+            "collegamento"),
+    "{stab} ist im Balkensystem ein {dort}, hier ist {hier} gewählt.":
+        "{stab} è {dort} [Balkensystem:nel]; qui è scelto {hier}.",
+    "Noch kein Stabende gewählt.": "Non è ancora scelta alcuna estremità [Stab:dei].",
 }

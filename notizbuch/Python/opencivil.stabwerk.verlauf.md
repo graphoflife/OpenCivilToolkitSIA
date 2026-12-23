@@ -1,5 +1,5 @@
 ---
-erzeugt: 2ec4b69a1cbb
+erzeugt: f2cdf6604cc3
 art: modul
 tags: [modul]
 ---
@@ -485,6 +485,7 @@ Dasselbe Intervall in x ab dem Anfang des ganzen Stabs.
 - [[opencivil.stabwerk.art]]
 - [[opencivil.stabwerk.felder]]
 - [[opencivil.stabwerk.rechnung]]
+- [[opencivil.stabwerk.stabende]]
 - [[opencivil.stabwerk.stellen]]
 - [[opencivil.stabwerk.umhuellende]]
 - [[opencivil.web.balkendaten]]

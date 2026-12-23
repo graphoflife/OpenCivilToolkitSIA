@@ -1,5 +1,5 @@
 ---
-erzeugt: f6ce1e0c3842
+erzeugt: d6031d7242c7
 art: modul
 tags: [modul]
 ---
@@ -15,6 +15,10 @@ Verbindung des Kerns, je nach ihrer Art
 Kombination ([[opencivil.projekt.aufbau.verbindung#bauen|bauen]]). Passen die Masse nicht zusammen – ein Blech
 höher als der Steg, ein Abstand unter dem kleinsten –, rechnet sie nicht,
 rot, mit den Sätzen des Kerns.
+
+Neben den Kombinationen von Hand stehen die aus einem Balkensystem
+([[opencivil.projekt.aufbau.von_stabenden|.von_stabenden]]); ihre Herleitung steht vor den Nachweisen, und jeder
+Nachweis zeigt von ihnen die massgebende.
 
 ## Inhalt
 
@@ -37,6 +41,7 @@ Die Verbindung des Kerns und ihre Nachweise – siehe Dateikopf.
 - [[opencivil.core.sprache]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.verbindung]]

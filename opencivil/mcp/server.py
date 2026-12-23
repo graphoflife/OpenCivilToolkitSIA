@@ -49,8 +49,11 @@ Streifenfundament bringt seinen Grundbruch und je Kombination des Gebrauchs eine
 eine Stützmauer ihren Grundbruch und eine Setzung: sie stehen in deren Apps, nur zum Lesen; \
 ändern lässt sie das Fundament oder die Mauer, eintrag_kopieren macht eine freie Kopie.
 
-Was eine Verbindung nicht prüft, sagt ihre Herleitung unter «Nicht geprüft»; ein Nachweis, \
-für den die Norm keine Formel gibt, ist nicht erfüllt, sondern offen, mit seinem Grund.
+Eine Verbindung hat ihre Kombinationen von Hand, unter kombinationen, und dazu die aus einem \
+Balkensystem: von_stabenden nennt das System und die Stäbe, an deren Anfang (anfaenge) oder Ende \
+(enden) sie sitzt. Was eine Verbindung nicht prüft, sagt ihre Herleitung unter «Nicht geprüft»; \
+ein Nachweis, für den die Norm keine Formel gibt, ist nicht erfüllt, sondern offen, mit seinem \
+Grund.
 
 In Balkensystem, Decke und Mauerwerk sagt jeder Lastfall mit einwirkung, was er ist; mit \
 automatisch = true bilden sich daraus alle Kombinationen nach SIA 260. Sie stehen nicht unter \

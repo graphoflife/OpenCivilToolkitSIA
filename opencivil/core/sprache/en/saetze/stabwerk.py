@@ -466,4 +466,33 @@ SAETZE: Dict[str, str] = {
             "[Tragsicherheit:Sg]: their locations go into every [Nachweis:sg] computed per "
             "[Lastfall:sg]."),
     "«{titel}»": "“{titel}”",
+    "Aus dem Balkensystem kommt keine Kombination.":
+        "The [Balkensystem:sg] provides no combination.",
+    (
+        "Aus dem Balkensystem «{system}»: {enden}. Je Kombination der Tragsicherheit die "
+        "Schnittgrössen gleich neben dem Knoten; jede ist eine Kombination dieser Verbindung."):
+        (
+            "From the [Balkensystem:sg] “{system}”: {enden}. For each combination of "
+            "[Tragsicherheit:sg], the [Schnittgrösse:pl] right next to the [Knoten:sg]; each is a "
+            "combination of this connection."),
+    (
+        "Das Gelenk der Verbindung liegt im Knoten des Systems. Es zählen nur die Kräfte dieses "
+        "Stabs: was sonst noch am Knoten zieht oder drückt, eine Last, ein Lager oder ein anderer "
+        "Stab, geht nicht durch diese Verbindung."):
+        (
+            "The [Gelenk:sg] of the connection lies at the [Knoten:sg] of the system. Only the "
+            "forces of this [Stab:sg] count: whatever else pulls or pushes at the [Knoten:sg], "
+            "[Last:a], [Auflager:a] or another [Stab:sg], does not pass through this connection."),
+    "Das sind die äussersten Werte. Gerechnet sind alle {n}.":
+        "These are the extreme values. All {n} are computed.",
+    "Die äussersten Kräfte": "The extreme forces",
+    "Kräfte vom Stabende": "Forces from the [Stab:sg] end",
+    (
+        "V und M sind vom Knoten in den Stab hinein geschaut, unten ist die Seite der "
+        "gestrichelten Faser: am Ende des Stabs kehrt sich V um."):
+        (
+            "V and M are seen from the [Knoten:sg] into the [Stab:sg], with the side of the dashed"
+            " fibre at the bottom: at the end of the [Stab:sg], V changes sign."),
+    "{stab} am Anfang": "{stab} at the start",
+    "{stab} am Ende": "{stab} at the end",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9c7b020319d5
+erzeugt: af10c3cb96c8
 art: modul
 tags: [modul]
 ---
@@ -80,5 +80,6 @@ def paarung(self) -> Paarung
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.verbindung]]
+- [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.web.verbindungsdaten]]

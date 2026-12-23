@@ -1,5 +1,5 @@
 ---
-erzeugt: d1afcf26963a
+erzeugt: 8c9f061e76f8
 art: modul
 tags: [modul]
 ---
@@ -291,6 +291,7 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.aufbau.stuetzmauer]]
 - [[opencivil.projekt.aufbau.verbindung]]
+- [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.balkensystem_analytisch]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispielsammlung]]

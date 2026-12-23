@@ -469,4 +469,33 @@ SAETZE: Dict[str, str] = {
             "[Tragsicherheit:Sg] : leurs endroits entrent dans chaque [Nachweis:sg] calculée par "
             "[Lastfall:sg]."),
     "«{titel}»": "« {titel} »",
+    "Aus dem Balkensystem kommt keine Kombination.":
+        "[Balkensystem:Le] ne fournit aucune combinaison.",
+    (
+        "Das Gelenk der Verbindung liegt im Knoten des Systems. Es zählen nur die Kräfte dieses "
+        "Stabs: was sonst noch am Knoten zieht oder drückt, eine Last, ein Lager oder ein anderer "
+        "Stab, geht nicht durch diese Verbindung."):
+        (
+            "[Gelenk:Le] de l’assemblage se trouve au [Knoten:sg] du système. Seules comptent les "
+            "forces de cette [Stab:sg] : ce qui tire ou pousse encore au [Knoten:sg], [Last:un], "
+            "[Lager:un] ou une autre [Stab:sg], ne passe pas par cet assemblage."),
+    "Das sind die äussersten Werte. Gerechnet sind alle {n}.":
+        "Ce sont les valeurs extrêmes. Toutes les {n} sont calculées.",
+    "Die äussersten Kräfte": "Les forces extrêmes",
+    "Kräfte vom Stabende": "Forces à l’extrémité [Stab:du]",
+    (
+        "V und M sind vom Knoten in den Stab hinein geschaut, unten ist die Seite der "
+        "gestrichelten Faser: am Ende des Stabs kehrt sich V um."):
+        (
+            "V et M sont vus [Knoten:du] vers l’intérieur [Stab:du], le côté de la fibre en "
+            "traitillé en bas : à la fin [Stab:du], V change de signe."),
+    "{stab} am Anfang": "{stab} au début",
+    "{stab} am Ende": "{stab} à la fin",
+    (
+        "Aus dem Balkensystem «{system}»: {enden}. Je Kombination der Tragsicherheit die "
+        "Schnittgrössen gleich neben dem Knoten; jede ist eine Kombination dieser Verbindung."):
+        (
+            "Depuis [Balkensystem:le] « {system} » : {enden}. Pour chaque combinaison de "
+            "[Tragsicherheit:le], [Schnittgrösse:les] juste à côté [Knoten:du] ; chacune est une "
+            "combinaison de cet assemblage."),
 }

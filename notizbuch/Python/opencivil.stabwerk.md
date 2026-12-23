@@ -1,5 +1,5 @@
 ---
-erzeugt: d3e0331ac312
+erzeugt: 10b2dc78e8b8
 art: modul
 tags: [modul]
 ---
@@ -50,6 +50,7 @@ Nur die Standardbibliothek: das Werkzeug rechnet auch im Browser.
 - [[opencivil.stabwerk.raumstab]] – der raeumliche Stab: drei ebene in einem.
 - [[opencivil.stabwerk.rechnung]] – das Balkensystem im Rechenwerk.
 - [[opencivil.stabwerk.stab]] – der ebene Stab: Steifigkeit, Lasten, Bettung.
+- [[opencivil.stabwerk.stabende]] – die Kräfte an den Enden eines Stabs, für eine Verbindung.
 - [[opencivil.stabwerk.stabquerschnitt]] – woher A und I eines Stabs kommen.
 - [[opencivil.stabwerk.stellen]] – die massgebenden Stellen eines Balkensystems fuer einen Querschnitt.
 - [[opencivil.stabwerk.system]] – das Stabwerk, eben und im Raum: Unbekannte, Zusammenbau, Loesen.

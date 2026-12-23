@@ -1,5 +1,5 @@
 ---
-erzeugt: 825974bda68d
+erzeugt: e118c61eeddf
 art: modul
 tags: [modul]
 ---
@@ -26,10 +26,10 @@ Die Masse, wie sie gerechnet wurden – was fehlt, fehlt.
 ### krafttabelle
 
 ```python
-def krafttabelle(verbindung: Verbindung, befund: Verbindungsbefund) -> TabellenBlock
+def krafttabelle(verbindung: Verbindung, befund: Verbindungsbefund, ohne: AbstractSet[str]=frozenset()) -> TabellenBlock
 ```
 
-Je Kombination eine Zeile mit den Kräften, die ihre Art zeigt.
+Je Kombination eine Zeile mit den Kräften, die ihre Art zeigt – die `ohne` genannten nicht.
 
 
 ## Braucht

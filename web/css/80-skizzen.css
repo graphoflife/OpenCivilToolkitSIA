@@ -767,3 +767,15 @@
 .ist-zu-klein .gb-masstext { font-weight: 700; }
 .vb-nicht { margin-top: 8px; font-size: 12px; color: var(--schrift-matt); }
 .vb-nicht ul { margin: 2px 0 0; padding-left: 18px; }
+
+/* Das Bild eines Balkensystems, in dem man die Enden seiner Stäbe wählt, und
+   darunter je Stab eine Zeile mit den Schaltern für Anfang und Ende. */
+.endenbild { display: block; width: 100%; max-width: 480px; margin: 8px 0 4px; }
+.eb-stab { stroke: var(--schrift); stroke-width: 2.4; stroke-linecap: round; }
+.eb-knoten { fill: var(--schrift); }
+.eb-name { font-size: 11px; fill: var(--schrift-matt); font-family: inherit; }
+.eb-ende { fill: var(--flaeche); stroke: var(--schrift); stroke-width: 1.4; cursor: pointer; }
+.eb-ende:hover { stroke-width: 2.6; }
+.eb-ende.ist-gewaehlt { fill: var(--last); stroke: var(--last); }
+.eb-liste { display: grid; gap: 4px; margin: 8px 0; font-size: 12.5px; }
+.eb-zeile { display: grid; grid-template-columns: minmax(90px, 1fr) auto auto; gap: 4px 16px; align-items: center; }

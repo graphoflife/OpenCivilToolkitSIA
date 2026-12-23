@@ -252,6 +252,12 @@ def _vorab_pruefen(eintrag: Any, wo: str, aufbau: Aufbau, sandboxen: Dict[str, A
                           "beginnt nach jedem Laden der Seite neu, und hier rechnete es dann still "
                           "mit anderem – eine Kopie davon nehmen (⧉) und die wählen.",
                           sandbox=sandbox), wo=wo, falsch=True)
+                if isinstance(sandbox, (BalkensystemEintrag, Balkensystem3dEintrag)):
+                    raise ProjektFehler(
+                        T("die Kräfte kommen aus dem Balkensystem «{sandbox.name}» der Sandbox. Es "
+                          "beginnt nach jedem Laden der Seite neu, und hier rechnete es dann still "
+                          "mit anderem – eine Kopie davon nehmen (⧉) und die wählen.",
+                          sandbox=sandbox), wo=wo, falsch=True)
                 raise ProjektFehler(
                     T("ein Querschnitt nimmt die {art} «{sandbox.name}». Sie"
                       " beginnt nach jedem Laden der Seite neu, und hier rechnete es dann still "
@@ -398,8 +404,8 @@ ERDBEBEN = Bauteilart("erdbeben", "erdbeben", ErdbebenEintrag, "h", "erdbeben", 
 #: Balkensystem liest Werte der Platten und Analysen, also kommt es nach
 #: ihnen, das Erdbeben ebenso; die Nachweise einer Analyse koennen Stellen
 #: eines Balkensystems lesen, darum baut sie sie im zweiten Gang
-#: (:attr:`Bauteilart.danach`). Decke, Durchstanzen, Fachwerkmodell,
-#: Verbindung, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erddruck lesen nichts von den anderen,
+#: (:attr:`Bauteilart.danach`). Eine Verbindung kann Stabenden eines Balkensystems
+#: lesen und kommt nach ihnen. Decke, Durchstanzen, Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erddruck lesen nichts von den anderen,
 #: Schnee und Wind auch nicht -- sie stehen vor den Tragwerken, die ihre Lasten tragen.
 #: Ein Fundament und eine Stützmauer binden einen Grundbruch und Setzungen; sie stehen gleich
 #: hinter ihnen (:mod:`~opencivil.projekt.aufbau.bindung`), nach den freien.

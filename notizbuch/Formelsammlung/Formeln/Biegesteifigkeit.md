@@ -1,5 +1,5 @@
 ---
-erzeugt: 9c11fe931cc9
+erzeugt: 64f10c29a300
 art: formel
 tags: [formel]
 ---
@@ -17,7 +17,7 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $E_{cm}$ | Mittelwert des Elastizitätsmoduls | N/mm² | [[Mittelwert des Elastizitätsmoduls]] |
-| $I_{y}$ | Flächenträgheitsmoment um y, Stütze 300×300 | ·10⁶ mm⁴ | [[Flächenträgheitsmoment eines Rechtecks]], [[Flächenträgheitsmoment eines Kreises]], [[Flächenträgheitsmoment eines T-Querschnitts]], [[Flächenträgheitsmoment eines Kreisrings]], [[Flächenträgheitsmoment eines I-Profils um y]], [[Flächenträgheitsmoment eines Trapezes]], [[Flächenträgheitsmoment eines Rechteckrohrs]] |
+| $I_{y}$ | Flächenträgheitsmoment um y, Stütze 300×300 | ·10⁶ mm⁴ | [[Flächenträgheitsmoment eines Rechtecks]], [[Flächenträgheitsmoment eines I-Profils um y]], [[Flächenträgheitsmoment eines Kreises]], [[Flächenträgheitsmoment eines T-Querschnitts]], [[Flächenträgheitsmoment eines Kreisrings]], [[Flächenträgheitsmoment eines Trapezes]], [[Flächenträgheitsmoment eines Rechteckrohrs]] |
 
 ## Beispiel
 

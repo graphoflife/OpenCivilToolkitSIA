@@ -1,5 +1,5 @@
 ---
-erzeugt: f2eac19cddf4
+erzeugt: 826b53ecdbd5
 art: modul
 tags: [modul]
 ---
@@ -324,6 +324,16 @@ Der Uebergang zum Stuetzenfuss (2026-12-23): eine Verbindung hat eine
 dritte Art, mit dem Stahl der Stuetze, dem Beton und einem eigenen Teil
 fuer ihre Masse. Einer alten Datei fehlen sie: ihre Verbindungen bleiben,
 was sie sind.
+
+### verbindungen_vom_stabende
+
+```python
+def verbindungen_vom_stabende(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den Kraeften vom Stabende (2026-12-23): eine Verbindung
+kann Kombinationen aus einem Balkensystem nehmen. Einer alten Datei fehlt
+die Wahl: ihre Verbindungen haben kein System und rechnen wie bisher.
 
 ### angegebene_datenfassung
 

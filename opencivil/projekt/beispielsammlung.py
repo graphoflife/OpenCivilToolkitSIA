@@ -523,6 +523,10 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             T("Eine Stütze HEB 200 auf einer Fussplatte 300 × 300 × 25 mm und 30 mm Mörtel, 1100 kN "
               "Druck und 40 kN Querkraft. Die Reibung hält die Querkraft, und am knappsten ist der "
               "Druck unter der Platte. Erfüllt."))),
+        Beispiel(T("Träger im Stahlrahmen"), START, (
+            T("V und N kommen von beiden Enden des Trägers im Balkensystem «Stahlrahmen», je "
+              "Kombination, die sich dort selbst bildet. Eine neue Last im Rahmen rechnet den "
+              "Anschluss neu. Am knappsten sind die Schrauben. Erfüllt."))),
         Beispiel(T("Nebenträger am Hauptträger"), PRUEF, (
             T("Ein IPE 360 am Steg eines IPE 500. Der Nebenträger endet vor den Flanschen, darum "
               "ist das Blech lang; zwei Lochreihen tragen das Moment, das daraus entsteht. "

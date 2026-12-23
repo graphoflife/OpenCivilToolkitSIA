@@ -32,4 +32,54 @@ SAETZE: Dict[str, str] = {
     "Wie der Druck der Stütze in die Fussplatte geht":
         "How the compression of the [Stütze:sg] goes into the [Fussplatte:sg]",
     "Wie die Querkraft in den Beton kommt": "How the [Querkraft:sg] gets into the [Beton:sg]",
+    "Das System, dessen Stabenden Kombinationen dieser Verbindung geben – leer: keines":
+        "The system whose [Stab:sg] ends give combinations of this connection – empty: none",
+    "Die Kräfte stehen da, sobald die Verbindung rechnet.":
+        "The forces appear as soon as the connection computes.",
+    (
+        "Je Kombination der Tragsicherheit die Kräfte an den gewählten Stabenden. Jede ist eine "
+        "Kombination dieser Verbindung, neben denen von Hand; gezeigt wird die massgebende."):
+        (
+            "For each combination of [Tragsicherheit:sg], the forces at the selected [Stab:sg] "
+            "ends. Each is a combination of this connection, next to those entered by hand; the "
+            "governing one is shown."),
+    "Kein System gewählt – die Verbindung rechnet nur ihre eigenen Kombinationen.":
+        "No system selected – the connection only computes its own combinations.",
+    "Kombinationen aus dem Balkensystem": "Combinations from the [Balkensystem:sg]",
+    "Stabende": "End of the [Stab:sg]",
+    "Stossartig": "Impact",
+    (
+        "Wo sitzt diese Verbindung? Ein Klick auf einen Kreis nimmt das Stabende dazu, noch einer "
+        "nimmt es weg. Mehrere, wenn derselbe Anschluss mehrmals vorkommt."):
+        (
+            "Where is this connection? A click on a circle adds the [Stab:sg] end, another click "
+            "removes it. Several, if the same connection occurs more than once."),
+    (
+        "das Gelenk der Verbindung liegt im Knoten des Systems. Trägt sie kein Moment, braucht der"
+        " Stab dort ein Gelenk oder ein freies Lager; sonst rechnet sie nicht und sagt, wie gross "
+        "das Moment ist"):
+        (
+            "the [Gelenk:sg] of the connection lies at the [Knoten:sg] of the system. If it "
+            "carries no [Moment:sg], the [Stab:sg] needs [Gelenk:a] or a free [Auflager:sg] there; "
+            "otherwise it does not compute and says how large the [Moment:sg] is"),
+    "gilt nur für eine Kombination von Hand": "applies only to a combination entered by hand",
+    "längs des Stegs, beim Stützenfuss je nach Wahl auch längs der Flansche":
+        (
+            "along the [Steg:sg]; for the [Stützenfuss:sg], along the [Flansch:pl] too, depending "
+            "on the choice"),
+    "nur die der Tragsicherheit, auch die, die sich selbst bilden":
+        "only those of [Tragsicherheit:sg], including those that form by themselves",
+    (
+        "vom Knoten in den Stab hinein geschaut, unten ist die gestrichelte Faser: M mit Zug unten"
+        " positiv"):
+        (
+            "seen from the [Knoten:sg] into the [Stab:sg], with the dashed fibre at the bottom: M "
+            "positive with tension at the bottom"),
+    "{stab} – gelöscht": "{stab} – deleted",
+    (
+        "der Schnitt gleich neben dem Knoten. Es zählen nur die Kräfte dieses Stabs, nicht, was "
+        "sonst am Knoten zieht oder drückt"):
+        (
+            "the place right next to the [Knoten:sg]. Only the forces of this [Stab:sg] count, not"
+            " whatever else pulls or pushes at the [Knoten:sg]"),
 }

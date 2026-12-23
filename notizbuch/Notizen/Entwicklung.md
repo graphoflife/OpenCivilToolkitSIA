@@ -7,6 +7,36 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-23 · Verbindungen: die Kräfte vom Stabende eines Balkensystems
+
+V, N und M einer Verbindung muss man nicht mehr abtippen. In der neuen Kachel
+«Aus dem Balkensystem» wählt man ein System, eben oder im Raum, und klickt im
+Bild an, an welchen Stabenden die Verbindung sitzt. Beispiel im Startprojekt:
+der Träger im Stahlrahmen, 6 m, 8 kN/m Auflast und 12 kN/m Nutzlast. An beiden
+Enden kommt V = 88.1 kN an, je Kombination, die sich im System selbst bildet.
+
+Warum so gebaut:
+
+- **Von Hand bleibt.** Eigene Kombinationen und die aus dem System stehen
+  nebeneinander, und beide zählen. Heissen zwei gleich, bekommt die aus dem
+  System eine Nummer.
+- **Mehrere Stabenden auf einmal:** derselbe Anschluss kommt in einem Tragwerk
+  oft mehrmals vor. Jeder Nachweis zeigt nur die massgebende Kombination und
+  sagt, wie viele gerechnet sind – wie bei der Querschnittsanalyse.
+- **Nichts fällt still weg.** Wirkt am Stabende ein Moment, eine Querkraft quer
+  zum Steg oder eine Torsion, die die Verbindung nicht aufnimmt, hält sie rot
+  an und nennt die grösste mit ihrem Wert. Ein Moment, das nur Rundung ist,
+  gilt als null.
+- **Was fehlt, steht grau:** ein gelöschtes System, ein gelöschter Stab, noch
+  kein Ende gewählt. Hat der Stab im System ein anderes Profil als hier, sagt
+  es ein Hinweis; gerechnet wird mit dem der Verbindung.
+- **Eine Regel, ein Ort:** ein System finden, seine Kombinationen holen und
+  Namen eindeutig machen tun Verbindung und Querschnittsanalyse gemeinsam.
+- **Datenfassung 21:** dazu kommt die Wahl des Systems und der Stabenden. Alte
+  Dateien rechnen gleich.
+
+---
+
 ## 2026-12-23 · Verbindungen, dritter Teil – der Stützenfuss auf Beton
 
 Neu unter «Stahl–Beton»: eine Stütze aus einem I-Profil auf ihrer Fussplatte,

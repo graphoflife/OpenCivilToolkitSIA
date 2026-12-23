@@ -730,12 +730,14 @@ class Nachweis(Berechnung):
         """
         Die Faelle der :attr:`sammlung` auf den massgebenden zusammenziehen,
         je Art von Urteil: die Urteile sind Teile einer Frage
-        (:attr:`NachweisUrteil.sammel`), und von den Bloecken ab ``ab``
+        (:attr:`NachweisUrteil.sammel`) -- sind es schon alle Faelle, auch die
+        uebrigen, bleibt es diese eine --, und von den Bloecken ab ``ab``
         bleiben neben denen der uebrigen Faelle nur seine, mit dem Satz, wie
         viele gerechnet sind.
         """
         namen = self.sammlung.namen
-        heraus = [replace(u, sammel=True, frage=u.art) if u.fall in namen else u for u in urteile]
+        heraus = [replace(u, sammel=True, frage=u.art)
+                  if u.fall in namen and (u.frage or not u.sammel) else u for u in urteile]
         fragen: Dict[str, List[NachweisUrteil]] = {}
         for u in heraus:
             if u.fall in namen and not u.still:

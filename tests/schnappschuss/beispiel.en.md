@@ -1,6 +1,6 @@
 # Beispiel
 
-496 calculations carried out, 644 values determined.
+534 calculations carried out, 714 values determined.
 
 ## Derivation
 
@@ -4038,6 +4038,833 @@ $$
 | $\sum F_z$ | $-25.936$ | $25.936$ | $0.000$ | kN |
 | $\sum M_0$ | $-201.327$ | $201.327$ | $0.000$ | kNm |
 
+### Beam system: Steel frame
+
+**Cross-section area, “HEA 200” (HEA 200, about y, the strong axis)**
+
+$$
+\begin{aligned}
+  A_{\text{Q1}} &= 2 \cdot b_{\text{Q1}} \cdot t_{f,\text{Q1}} + \left(h_{\text{Q1}} - 2 \cdot t_{f,\text{Q1}}\right) \cdot t_{w,\text{Q1}} + 4 \cdot 0.2146 \cdot \left(r_{\text{Q1}}\right)^{2} \\
+  &= 2 \cdot 200\,\mathrm{mm} \cdot 10\,\mathrm{mm} + \left(190\,\mathrm{mm} - 2 \cdot 10\,\mathrm{mm}\right) \cdot 6.5\,\mathrm{mm} + 4 \cdot 0.2146 \cdot \left(18\,\mathrm{mm}\right)^{2} \\
+  &= 53.83\,\mathrm{cm}^{2}
+\end{aligned}
+$$
+
+**Second moment of area about y, “HEA 200” (HEA 200, about y, the strong axis)**
+
+$$
+\begin{aligned}
+  I_{y,\text{Q1}} &= \frac{t_{w,\text{Q1}} \cdot \left(h_{\text{Q1}} - 2 \cdot t_{f,\text{Q1}}\right)^{3}}{12} + \frac{b_{\text{Q1}} \cdot \left(t_{f,\text{Q1}}\right)^{3}}{6} + \frac{b_{\text{Q1}} \cdot t_{f,\text{Q1}} \cdot \left(h_{\text{Q1}} - t_{f,\text{Q1}}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(r_{\text{Q1}}\right)^{4} + 0.2146 \cdot \left(r_{\text{Q1}}\right)^{2} \cdot \left(\frac{h_{\text{Q1}}}{2} - t_{f,\text{Q1}} - 0.2234 \cdot r_{\text{Q1}}\right)^{2}\right) \\
+  &= \frac{6.5\,\mathrm{mm} \cdot \left(190\,\mathrm{mm} - 2 \cdot 10\,\mathrm{mm}\right)^{3}}{12} + \frac{200\,\mathrm{mm} \cdot \left(10\,\mathrm{mm}\right)^{3}}{6} + \frac{200\,\mathrm{mm} \cdot 10\,\mathrm{mm} \cdot \left(190\,\mathrm{mm} - 10\,\mathrm{mm}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(18\,\mathrm{mm}\right)^{4} + 0.2146 \cdot \left(18\,\mathrm{mm}\right)^{2} \cdot \left(\frac{190\,\mathrm{mm}}{2} - 10\,\mathrm{mm} - 0.2234 \cdot 18\,\mathrm{mm}\right)^{2}\right) \\
+  &= 3692.15\,\mathrm{cm}^{4}
+\end{aligned}
+$$
+
+**Cross-section area, “IPE 300” (IPE 300, about y, the strong axis)**
+
+$$
+\begin{aligned}
+  A_{\text{Q2}} &= 2 \cdot b_{\text{Q2}} \cdot t_{f,\text{Q2}} + \left(h_{\text{Q2}} - 2 \cdot t_{f,\text{Q2}}\right) \cdot t_{w,\text{Q2}} + 4 \cdot 0.2146 \cdot \left(r_{\text{Q2}}\right)^{2} \\
+  &= 2 \cdot 150\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} + \left(300\,\mathrm{mm} - 2 \cdot 10.7\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} + 4 \cdot 0.2146 \cdot \left(15\,\mathrm{mm}\right)^{2} \\
+  &= 53.81\,\mathrm{cm}^{2}
+\end{aligned}
+$$
+
+**Second moment of area about y, “IPE 300” (IPE 300, about y, the strong axis)**
+
+$$
+\begin{aligned}
+  I_{y,\text{Q2}} &= \frac{t_{w,\text{Q2}} \cdot \left(h_{\text{Q2}} - 2 \cdot t_{f,\text{Q2}}\right)^{3}}{12} + \frac{b_{\text{Q2}} \cdot \left(t_{f,\text{Q2}}\right)^{3}}{6} + \frac{b_{\text{Q2}} \cdot t_{f,\text{Q2}} \cdot \left(h_{\text{Q2}} - t_{f,\text{Q2}}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(r_{\text{Q2}}\right)^{4} + 0.2146 \cdot \left(r_{\text{Q2}}\right)^{2} \cdot \left(\frac{h_{\text{Q2}}}{2} - t_{f,\text{Q2}} - 0.2234 \cdot r_{\text{Q2}}\right)^{2}\right) \\
+  &= \frac{7.1\,\mathrm{mm} \cdot \left(300\,\mathrm{mm} - 2 \cdot 10.7\,\mathrm{mm}\right)^{3}}{12} + \frac{150\,\mathrm{mm} \cdot \left(10.7\,\mathrm{mm}\right)^{3}}{6} + \frac{150\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} \cdot \left(300\,\mathrm{mm} - 10.7\,\mathrm{mm}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(15\,\mathrm{mm}\right)^{4} + 0.2146 \cdot \left(15\,\mathrm{mm}\right)^{2} \cdot \left(\frac{300\,\mathrm{mm}}{2} - 10.7\,\mathrm{mm} - 0.2234 \cdot 15\,\mathrm{mm}\right)^{2}\right) \\
+  &= 8356.1\,\mathrm{cm}^{4}
+\end{aligned}
+$$
+
+**Axial stiffness, “HEA 200” of S355**
+
+$$
+EA_{\text{Q1}} = E_a \cdot A_{\text{Q1}} = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 53.83\,\mathrm{cm}^{2} = 1130\,\mathrm{MN}
+$$
+
+**Flexural stiffness, “HEA 200” of S355**
+
+$$
+EI_{\text{Q1}} = E_a \cdot I_{y,\text{Q1}} = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 3692.15\,\mathrm{cm}^{4} = 7754\,\mathrm{kNm}^{2}
+$$
+
+**Gravitational acceleration for the self-weight (as set by the user)**
+
+$$
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+$$
+
+**Self-weight, “HEA 200” of S355**
+
+$$
+g_{k,\text{Q1}} = \rho_a \cdot g \cdot A_{\text{Q1}} = 7850\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} \cdot 53.83\,\mathrm{cm}^{2} = 0.42\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Axial stiffness, “IPE 300” of S355**
+
+$$
+EA_{\text{Q2}} = E_a \cdot A_{\text{Q2}} = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 53.81\,\mathrm{cm}^{2} = 1130\,\mathrm{MN}
+$$
+
+**Flexural stiffness, “IPE 300” of S355**
+
+$$
+EI_{\text{Q2}} = E_a \cdot I_{y,\text{Q2}} = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 8356.1\,\mathrm{cm}^{4} = 17548\,\mathrm{kNm}^{2}
+$$
+
+**Self-weight, “IPE 300” of S355**
+
+$$
+g_{k,\text{Q2}} = \rho_a \cdot g \cdot A_{\text{Q2}} = 7850\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} \cdot 53.81\,\mathrm{cm}^{2} = 0.42\,\mathrm{kN}/\mathrm{m}
+$$
+
+> **Assumption:** Stiffness: E\_cm of the concrete, E\_a of the structural steel or the E of a user-defined material; for a cross-section from a slab or a cross-section analysis, optionally its E\_eq at N and M, a secant stiffness (SIA 262:2025, 4.1.4.1.2). Calculated on the uncracked cross-section, as the standard generally provides for the analysis (4.1.4.1.3), but without the reinforcement and without shear deformation. Equilibrium on the undeformed system (first-order theory): this holds as long as second-order effects remain small (4.1.3.2.2). Slender structural members in compression are to be verified according to 4.3.7; an inclination according to 4.1.3.2.3, (17) can be applied as a horizontal load.
+
+> **Assumption:** The deflection w is measured from the supports (SIA 262:2025, 4.4.3.1.1), for a cantilever over twice the length (SIA 260:2013, 1.2.2). Nodes within the span do not interrupt it. Where another member is attached to a node, the stricter reading applies: the span up to it or the one passing over it (by default, not looked up). w applies short-term, with the E entered and the uncracked cross-section, for concrete the lower bound (SIA 262:2025, 4.4.3.2.2); cracks and creep are not included.
+
+**Bars**
+
+| Member | Nodes | $L\ [\mathrm{m}]$ | $\alpha\ [°]$ | Cross-section | $EA\ [\mathrm{MN}]$ | $EI\ [\mathrm{kNm}^{2}]$ | Hinge | Line support |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | K1 – K2 | $4.000$ | $90.0$ | HEA 200 | $1130$ | $7754$ | – | – |
+| L2 | K2 – K3 | $6.000$ | $0.0$ | IPE 300 | $1130$ | $17548$ | both | – |
+| L3 | K4 – K3 | $4.000$ | $90.0$ | HEA 200 | $1130$ | $7754$ | – | – |
+
+**Support**
+
+| Support | Nodes | $x$ | $z$ | $\varphi$ |
+| ---: | ---: | ---: | ---: | ---: |
+| A1 | K1 | fixed | fixed | fixed |
+| A2 | K4 | fixed | fixed | fixed |
+
+#### Combinations from the actions
+
+The permanent loads all act with 1.35 or all with 0.8 (SIA 260:2013, table 1). One of the variable ones leads at a time, the others accompany it with ψ₀; one that relieves is left out. The leading one comes first in the name. Of snow, wind and temperature, only one load case ever acts at a time.
+
+**Structural safety** *(SIA 260:2013, 4.4.3.4, eq. (16))*
+
+$$
+E_d = E\left\{\gamma_G \cdot G_k,\ \gamma_{Q1} \cdot Q_{k1},\ \psi_{0i} \cdot Q_{ki}\right\}
+$$
+
+**Serviceability, characteristic** *(SIA 260:2013, 4.4.4.4, eq. (20))*
+
+$$
+E_d = E\left\{G_k,\ Q_{k1},\ \psi_{0i} \cdot Q_{ki}\right\}
+$$
+
+**Serviceability, frequent** *(SIA 260:2013, 4.4.4.4, eq. (21))*
+
+$$
+E_d = E\left\{G_k,\ \psi_{11} \cdot Q_{k1},\ \psi_{2i} \cdot Q_{ki}\right\}
+$$
+
+**Serviceability, quasi-permanent** *(SIA 260:2013, 4.4.4.4, eq. (22))*
+
+$$
+E_d = E\left\{G_k,\ \psi_{2i} \cdot Q_{ki}\right\}
+$$
+
+**Factors per load case (SIA 260:2013, table 2)**
+
+| Load case | Action | $\gamma$ | $\psi_0$ | $\psi_1$ | $\psi_2$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Self-weight | permanent | $1.35\ /\ 0.80$ | – | – | – |
+| Surcharge | permanent | $1.35\ /\ 0.80$ | – | – | – |
+| Imposed load | Imposed load, housing | $1.50$ | $0.70$ | $0.50$ | $0.30$ |
+
+**Combinations: Structural safety**
+
+| Combination | Self-weight | Surcharge | Imposed load |
+| ---: | ---: | ---: | ---: |
+| ULS: permanent loads only | $1.35$ | $1.35$ | – |
+| ULS: Imposed load | $1.35$ | $1.35$ | $1.50$ |
+| ULS favourable: permanent loads only | $0.80$ | $0.80$ | – |
+| ULS favourable: Imposed load | $0.80$ | $0.80$ | $1.50$ |
+
+**Combinations: Serviceability, characteristic**
+
+| Combination | Self-weight | Surcharge | Imposed load |
+| ---: | ---: | ---: | ---: |
+| SLS characteristic: permanent loads only | $1.00$ | $1.00$ | – |
+| SLS characteristic: Imposed load | $1.00$ | $1.00$ | $1.00$ |
+
+**Combinations: Serviceability, frequent**
+
+| Combination | Self-weight | Surcharge | Imposed load |
+| ---: | ---: | ---: | ---: |
+| SLS frequent: permanent loads only | $1.00$ | $1.00$ | – |
+| SLS frequent: Imposed load | $1.00$ | $1.00$ | $0.50$ |
+
+**Combinations: Serviceability, quasi-permanent**
+
+| Combination | Self-weight | Surcharge | Imposed load |
+| ---: | ---: | ---: | ---: |
+| SLS quasi-permanent: permanent loads only | $1.00$ | $1.00$ | – |
+| SLS quasi-permanent: Imposed load | $1.00$ | $1.00$ | $0.30$ |
+
+**Stiffness matrix of a member, in its axes**
+
+$$
+\mathbf{k} = \begin{bmatrix} \frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0 \\ 0 & \frac{12EI}{L^3} & \frac{6EI}{L^2} & 0 & -\frac{12EI}{L^3} & \frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{4EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{2EI}{L} \\ -\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0 \\ 0 & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 & \frac{12EI}{L^3} & -\frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix}
+$$
+
+**From the axes of the system to those of the member**
+
+$$
+\mathbf{d} = \mathbf{T} \cdot \mathbf{d}_{glob} \qquad \mathbf{T} = \begin{bmatrix} \mathbf{R} & \mathbf{0} \\ \mathbf{0} & \mathbf{R} \end{bmatrix} \qquad \mathbf{R} = \begin{bmatrix} \cos\alpha & \sin\alpha & 0 \\ -\sin\alpha & \cos\alpha & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+**Work-equivalent nodal forces of the loads on a member**
+
+$$
+f_i = \int_0^L N_i(x) \cdot p(x)\,\mathrm{d}x + \int_0^L N_i'(x) \cdot m(x)\,\mathrm{d}x + \sum_j N_i(a_j) \cdot P_j + \sum_j N_i'(a_j) \cdot M_j
+$$
+
+**Global stiffness matrix and system of equations**
+
+$$
+\mathbf{K} = \sum_{\text{Stäbe}} \mathbf{T}^{\mathsf{T}} \cdot \mathbf{k} \cdot \mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}
+$$
+
+A hinge gives the end of the member its own rotation as an unknown; the node rotates independently of it.
+
+**Stiffness matrix L1, L = 4.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L1}} = \begin{bmatrix} 282614 & 0 & 0 & -282614 & 0 & 0 \\ 0 & 1454 & 2908 & 0 & -1454 & 2908 \\ 0 & 2908 & 7754 & 0 & -2908 & 3877 \\ -282614 & 0 & 0 & 282614 & 0 & 0 \\ 0 & -1454 & -2908 & 0 & 1454 & -2908 \\ 0 & 2908 & 3877 & 0 & -2908 & 7754 \end{bmatrix}
+$$
+
+**Stiffness matrix L2, L = 6.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L2}} = \begin{bmatrix} 188342 & 0 & 0 & -188342 & 0 & 0 \\ 0 & 974.9 & 2925 & 0 & -974.9 & 2925 \\ 0 & 2925 & 11699 & 0 & -2925 & 5849 \\ -188342 & 0 & 0 & 188342 & 0 & 0 \\ 0 & -974.9 & -2925 & 0 & 974.9 & -2925 \\ 0 & 2925 & 5849 & 0 & -2925 & 11699 \end{bmatrix}
+$$
+
+**Stiffness matrix L3, L = 4.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L3}} = \begin{bmatrix} 282614 & 0 & 0 & -282614 & 0 & 0 \\ 0 & 1454 & 2908 & 0 & -1454 & 2908 \\ 0 & 2908 & 7754 & 0 & -2908 & 3877 \\ -282614 & 0 & 0 & 282614 & 0 & 0 \\ 0 & -1454 & -2908 & 0 & 1454 & -2908 \\ 0 & 2908 & 3877 & 0 & -2908 & 7754 \end{bmatrix}
+$$
+
+**Internal forces from the forces at the ends of the member**
+
+$$
+N(0) = -s_{u,a} \qquad V(0) = s_{v,a} \qquad M(0) = -s_{\theta,a} \qquad \frac{\mathrm{d}N}{\mathrm{d}x} = -p_x \qquad \frac{\mathrm{d}V}{\mathrm{d}x} = p_y \qquad \frac{\mathrm{d}M}{\mathrm{d}x} = V - m
+$$
+
+**Elastic curve and longitudinal displacement**
+
+$$
+v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}
+$$
+
+8 unknowns: 1. u\_x(K2), 2. u\_z(K2), 3. φ(K2), 4. φ(L2, Start), 5. u\_x(K3), 6. u\_z(K3), 7. φ(K3), 8. φ(L2, End).
+
+**Global stiffness matrix (kN, m)**
+
+$$
+\mathbf{K} = \begin{bmatrix} 189796 & 0 & 2908 & 0 & -188342 & 0 & 0 & 0 \\ 0 & 283589 & 0 & 2925 & 0 & -974.9 & 0 & 2925 \\ 2908 & 0 & 7754 & 0 & 0 & 0 & 0 & 0 \\ 0 & 2925 & 0 & 11699 & 0 & -2925 & 0 & 5849 \\ -188342 & 0 & 0 & 0 & 189796 & 0 & 2908 & 0 \\ 0 & -974.9 & 0 & -2925 & 0 & 283589 & 0 & -2925 \\ 0 & 0 & 0 & 0 & 2908 & 0 & 7754 & 0 \\ 0 & 2925 & 0 & 5849 & 0 & -2925 & 0 & 11699 \end{bmatrix}
+$$
+
+#### ULS envelope
+
+The smallest and the largest value from 4 combinations, each with the one it comes from. Values from different combinations do not act at the same time.
+
+**Extreme values**
+
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | from | largest | $x\ [\mathrm{m}]$ | from |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-90.4\ \mathrm{kN}$ | $0.00$ | ULS: Imposed load | $-20.2\ \mathrm{kN}$ | $4.00$ | ULS favourable: permanent loads only |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | ULS: permanent loads only | $0.0\ \mathrm{kN}$ | $0.00$ | ULS: permanent loads only |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | ULS: permanent loads only | $0.0\ \mathrm{kNm}$ | $0.00$ | ULS: permanent loads only |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | ULS: permanent loads only | $0.0\ \mathrm{kN}$ | $0.00$ | ULS: permanent loads only |
+| L2 | $V$ | $-88.1\ \mathrm{kN}$ | $6.00$ | ULS: Imposed load | $88.1\ \mathrm{kN}$ | $0.00$ | ULS: Imposed load |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | ULS: permanent loads only | $132.2\ \mathrm{kNm}$ | $3.00$ | ULS: Imposed load |
+| L3 | $N$ | $-90.4\ \mathrm{kN}$ | $0.00$ | ULS: Imposed load | $-20.2\ \mathrm{kN}$ | $4.00$ | ULS favourable: permanent loads only |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | ULS: permanent loads only | $0.0\ \mathrm{kN}$ | $0.00$ | ULS: permanent loads only |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | ULS: permanent loads only | $0.0\ \mathrm{kNm}$ | $0.00$ | ULS: permanent loads only |
+
+**Support reactions, acting on the structure**
+
+| Support | Quantity | smallest | from | largest | from |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 (K1) | $R_x$ | $0.0\ \mathrm{kN}$ | ULS: permanent loads only | $0.0\ \mathrm{kN}$ | ULS: permanent loads only |
+| A1 (K1) | $R_z$ | $21.6\ \mathrm{kN}$ | ULS favourable: permanent loads only | $90.4\ \mathrm{kN}$ | ULS: Imposed load |
+| A1 (K1) | $M$ | $0.0\ \mathrm{kNm}$ | ULS: permanent loads only | $0.0\ \mathrm{kNm}$ | ULS: permanent loads only |
+| A2 (K4) | $R_x$ | $0.0\ \mathrm{kN}$ | ULS: permanent loads only | $0.0\ \mathrm{kN}$ | ULS: permanent loads only |
+| A2 (K4) | $R_z$ | $21.6\ \mathrm{kN}$ | ULS favourable: permanent loads only | $90.4\ \mathrm{kN}$ | ULS: Imposed load |
+| A2 (K4) | $M$ | $0.0\ \mathrm{kNm}$ | ULS: permanent loads only | $0.0\ \mathrm{kNm}$ | ULS: permanent loads only |
+
+#### SLS envelope, characteristic
+
+The smallest and the largest value from 2 combinations, each with the one it comes from. Values from different combinations do not act at the same time.
+
+**Extreme values**
+
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | from | largest | $x\ [\mathrm{m}]$ | from |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-63.0\ \mathrm{kN}$ | $0.00$ | SLS characteristic: Imposed load | $-25.3\ \mathrm{kN}$ | $4.00$ | SLS characteristic: permanent loads only |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLS characteristic: permanent loads only | $0.0\ \mathrm{kN}$ | $0.00$ | SLS characteristic: permanent loads only |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS characteristic: permanent loads only | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS characteristic: permanent loads only |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLS characteristic: permanent loads only | $0.00\ \mathrm{mm}$ | $0.00$ | SLS characteristic: permanent loads only |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLS characteristic: permanent loads only | $0.0\ \mathrm{kN}$ | $0.00$ | SLS characteristic: permanent loads only |
+| L2 | $V$ | $-61.3\ \mathrm{kN}$ | $6.00$ | SLS characteristic: Imposed load | $61.3\ \mathrm{kN}$ | $0.00$ | SLS characteristic: Imposed load |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS characteristic: permanent loads only | $91.9\ \mathrm{kNm}$ | $3.00$ | SLS characteristic: Imposed load |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLS characteristic: permanent loads only | $19.64\ \mathrm{mm}$ | $3.00$ | SLS characteristic: Imposed load |
+| L3 | $N$ | $-63.0\ \mathrm{kN}$ | $0.00$ | SLS characteristic: Imposed load | $-25.3\ \mathrm{kN}$ | $4.00$ | SLS characteristic: permanent loads only |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLS characteristic: permanent loads only | $0.0\ \mathrm{kN}$ | $0.00$ | SLS characteristic: permanent loads only |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS characteristic: permanent loads only | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS characteristic: permanent loads only |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLS characteristic: permanent loads only | $0.00\ \mathrm{mm}$ | $0.00$ | SLS characteristic: permanent loads only |
+
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ | from |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $19.64$ | $306$ | SLS characteristic: Imposed load |
+
+**Support reactions, acting on the structure**
+
+| Support | Quantity | smallest | from | largest | from |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 (K1) | $R_x$ | $0.0\ \mathrm{kN}$ | SLS characteristic: permanent loads only | $0.0\ \mathrm{kN}$ | SLS characteristic: permanent loads only |
+| A1 (K1) | $R_z$ | $27.0\ \mathrm{kN}$ | SLS characteristic: permanent loads only | $63.0\ \mathrm{kN}$ | SLS characteristic: Imposed load |
+| A1 (K1) | $M$ | $0.0\ \mathrm{kNm}$ | SLS characteristic: permanent loads only | $0.0\ \mathrm{kNm}$ | SLS characteristic: permanent loads only |
+| A2 (K4) | $R_x$ | $0.0\ \mathrm{kN}$ | SLS characteristic: permanent loads only | $0.0\ \mathrm{kN}$ | SLS characteristic: permanent loads only |
+| A2 (K4) | $R_z$ | $27.0\ \mathrm{kN}$ | SLS characteristic: permanent loads only | $63.0\ \mathrm{kN}$ | SLS characteristic: Imposed load |
+| A2 (K4) | $M$ | $0.0\ \mathrm{kNm}$ | SLS characteristic: permanent loads only | $0.0\ \mathrm{kNm}$ | SLS characteristic: permanent loads only |
+
+#### SLS envelope, frequent
+
+The smallest and the largest value from 2 combinations, each with the one it comes from. Values from different combinations do not act at the same time.
+
+**Extreme values**
+
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | from | largest | $x\ [\mathrm{m}]$ | from |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-45.0\ \mathrm{kN}$ | $0.00$ | SLS frequent: Imposed load | $-25.3\ \mathrm{kN}$ | $4.00$ | SLS frequent: permanent loads only |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLS frequent: permanent loads only | $0.0\ \mathrm{kN}$ | $0.00$ | SLS frequent: permanent loads only |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS frequent: permanent loads only | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS frequent: permanent loads only |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLS frequent: permanent loads only | $0.00\ \mathrm{mm}$ | $0.00$ | SLS frequent: permanent loads only |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLS frequent: permanent loads only | $0.0\ \mathrm{kN}$ | $0.00$ | SLS frequent: permanent loads only |
+| L2 | $V$ | $-43.3\ \mathrm{kN}$ | $6.00$ | SLS frequent: Imposed load | $43.3\ \mathrm{kN}$ | $0.00$ | SLS frequent: Imposed load |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS frequent: permanent loads only | $64.9\ \mathrm{kNm}$ | $3.00$ | SLS frequent: Imposed load |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLS frequent: permanent loads only | $13.87\ \mathrm{mm}$ | $3.00$ | SLS frequent: Imposed load |
+| L3 | $N$ | $-45.0\ \mathrm{kN}$ | $0.00$ | SLS frequent: Imposed load | $-25.3\ \mathrm{kN}$ | $4.00$ | SLS frequent: permanent loads only |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLS frequent: permanent loads only | $0.0\ \mathrm{kN}$ | $0.00$ | SLS frequent: permanent loads only |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS frequent: permanent loads only | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS frequent: permanent loads only |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLS frequent: permanent loads only | $0.00\ \mathrm{mm}$ | $0.00$ | SLS frequent: permanent loads only |
+
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ | from |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $13.87$ | $433$ | SLS frequent: Imposed load |
+
+**Support reactions, acting on the structure**
+
+| Support | Quantity | smallest | from | largest | from |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 (K1) | $R_x$ | $0.0\ \mathrm{kN}$ | SLS frequent: permanent loads only | $0.0\ \mathrm{kN}$ | SLS frequent: permanent loads only |
+| A1 (K1) | $R_z$ | $27.0\ \mathrm{kN}$ | SLS frequent: permanent loads only | $45.0\ \mathrm{kN}$ | SLS frequent: Imposed load |
+| A1 (K1) | $M$ | $0.0\ \mathrm{kNm}$ | SLS frequent: permanent loads only | $0.0\ \mathrm{kNm}$ | SLS frequent: permanent loads only |
+| A2 (K4) | $R_x$ | $0.0\ \mathrm{kN}$ | SLS frequent: permanent loads only | $0.0\ \mathrm{kN}$ | SLS frequent: permanent loads only |
+| A2 (K4) | $R_z$ | $27.0\ \mathrm{kN}$ | SLS frequent: permanent loads only | $45.0\ \mathrm{kN}$ | SLS frequent: Imposed load |
+| A2 (K4) | $M$ | $0.0\ \mathrm{kNm}$ | SLS frequent: permanent loads only | $0.0\ \mathrm{kNm}$ | SLS frequent: permanent loads only |
+
+#### SLS envelope, quasi-permanent
+
+The smallest and the largest value from 2 combinations, each with the one it comes from. Values from different combinations do not act at the same time.
+
+**Extreme values**
+
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | from | largest | $x\ [\mathrm{m}]$ | from |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-37.8\ \mathrm{kN}$ | $0.00$ | SLS quasi-permanent: Imposed load | $-25.3\ \mathrm{kN}$ | $4.00$ | SLS quasi-permanent: permanent loads only |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLS quasi-permanent: permanent loads only | $0.0\ \mathrm{kN}$ | $0.00$ | SLS quasi-permanent: permanent loads only |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS quasi-permanent: permanent loads only | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS quasi-permanent: permanent loads only |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLS quasi-permanent: permanent loads only | $0.00\ \mathrm{mm}$ | $0.00$ | SLS quasi-permanent: permanent loads only |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLS quasi-permanent: permanent loads only | $0.0\ \mathrm{kN}$ | $0.00$ | SLS quasi-permanent: permanent loads only |
+| L2 | $V$ | $-36.1\ \mathrm{kN}$ | $6.00$ | SLS quasi-permanent: Imposed load | $36.1\ \mathrm{kN}$ | $0.00$ | SLS quasi-permanent: Imposed load |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS quasi-permanent: permanent loads only | $54.1\ \mathrm{kNm}$ | $3.00$ | SLS quasi-permanent: Imposed load |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLS quasi-permanent: permanent loads only | $11.56\ \mathrm{mm}$ | $3.00$ | SLS quasi-permanent: Imposed load |
+| L3 | $N$ | $-37.8\ \mathrm{kN}$ | $0.00$ | SLS quasi-permanent: Imposed load | $-25.3\ \mathrm{kN}$ | $4.00$ | SLS quasi-permanent: permanent loads only |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLS quasi-permanent: permanent loads only | $0.0\ \mathrm{kN}$ | $0.00$ | SLS quasi-permanent: permanent loads only |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS quasi-permanent: permanent loads only | $0.0\ \mathrm{kNm}$ | $0.00$ | SLS quasi-permanent: permanent loads only |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLS quasi-permanent: permanent loads only | $0.00\ \mathrm{mm}$ | $0.00$ | SLS quasi-permanent: permanent loads only |
+
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ | from |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $11.56$ | $519$ | SLS quasi-permanent: Imposed load |
+
+**Support reactions, acting on the structure**
+
+| Support | Quantity | smallest | from | largest | from |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 (K1) | $R_x$ | $0.0\ \mathrm{kN}$ | SLS quasi-permanent: permanent loads only | $0.0\ \mathrm{kN}$ | SLS quasi-permanent: permanent loads only |
+| A1 (K1) | $R_z$ | $27.0\ \mathrm{kN}$ | SLS quasi-permanent: permanent loads only | $37.8\ \mathrm{kN}$ | SLS quasi-permanent: Imposed load |
+| A1 (K1) | $M$ | $0.0\ \mathrm{kNm}$ | SLS quasi-permanent: permanent loads only | $0.0\ \mathrm{kNm}$ | SLS quasi-permanent: permanent loads only |
+| A2 (K4) | $R_x$ | $0.0\ \mathrm{kN}$ | SLS quasi-permanent: permanent loads only | $0.0\ \mathrm{kN}$ | SLS quasi-permanent: permanent loads only |
+| A2 (K4) | $R_z$ | $27.0\ \mathrm{kN}$ | SLS quasi-permanent: permanent loads only | $37.8\ \mathrm{kN}$ | SLS quasi-permanent: Imposed load |
+| A2 (K4) | $M$ | $0.0\ \mathrm{kNm}$ | SLS quasi-permanent: permanent loads only | $0.0\ \mathrm{kNm}$ | SLS quasi-permanent: permanent loads only |
+
+Written out are the load cases, the combinations entered by hand and those that determine something in the whole system: the smallest or largest value of an internal force or the most severe deflection. 6 further combinations appear only in the tables above.
+
+#### Load case “Self-weight”
+
+**Load vector (kN, kNm) and solution (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -2.112 \\ 0 \\ -1.267 \\ 0 \\ -2.112 \\ 0 \\ 1.267 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -7.475 \cdot 10^{-6} \\ 0 \\ -2.167 \cdot 10^{-4} \\ 0 \\ -7.475 \cdot 10^{-6} \\ 0 \\ 2.167 \cdot 10^{-4} \end{bmatrix}
+$$
+
+**Displacements of the nodes**
+
+| Nodes | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.01$ | $0.000$ |
+| K3 | $0.00$ | $-0.01$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Internal forces at the ends of the members**
+
+| Member | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-3.0$ | $0.0$ | $0.0$ | $-1.3$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $1.3$ | $0.0$ | $0.0$ | $-1.3$ | $0.0$ |
+| L3 | $-3.0$ | $0.0$ | $0.0$ | $-1.3$ | $0.0$ | $0.0$ |
+
+**Support reactions, acting on the structure**
+
+| Support | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $3.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $3.0$ | $0.0$ |
+
+**Extreme values**
+
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-3.0\ \mathrm{kN}$ | $0.00$ | $-1.3\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-1.3\ \mathrm{kN}$ | $6.00$ | $1.3\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $1.9\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.41\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-3.0\ \mathrm{kN}$ | $0.00$ | $-1.3\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $0.41$ | $14770$ |
+
+**Equilibrium check (moment about the origin)**
+
+|  | Loads | Support | Sum |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-5.915$ | $5.915$ | $0.000$ | kN |
+| $\sum M_0$ | $-17.745$ | $17.745$ | $0.000$ | kNm |
+
+#### Load case “Surcharge”
+
+**Load vector (kN, kNm) and solution (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -24.00 \\ 0 \\ -24.00 \\ 0 \\ -24.00 \\ 0 \\ 24.00 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -8.492 \cdot 10^{-5} \\ 0 \\ -0.004103 \\ 0 \\ -8.492 \cdot 10^{-5} \\ 0 \\ 0.004103 \end{bmatrix}
+$$
+
+**Displacements of the nodes**
+
+| Nodes | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.08$ | $0.000$ |
+| K3 | $0.00$ | $-0.08$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Internal forces at the ends of the members**
+
+| Member | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-24.0$ | $0.0$ | $0.0$ | $-24.0$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $24.0$ | $0.0$ | $0.0$ | $-24.0$ | $0.0$ |
+| L3 | $-24.0$ | $0.0$ | $0.0$ | $-24.0$ | $0.0$ | $0.0$ |
+
+**Support reactions, acting on the structure**
+
+| Support | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $24.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $24.0$ | $0.0$ |
+
+**Extreme values**
+
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-24.0\ \mathrm{kN}$ | $0.00$ | $-24.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-24.0\ \mathrm{kN}$ | $6.00$ | $24.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $36.0\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $7.69\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-24.0\ \mathrm{kN}$ | $0.00$ | $-24.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $7.69$ | $780$ |
+
+**Equilibrium check (moment about the origin)**
+
+|  | Loads | Support | Sum |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-48.000$ | $48.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-144.000$ | $144.000$ | $0.000$ | kNm |
+
+#### Load case “Imposed load”
+
+**Load vector (kN, kNm) and solution (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -36.00 \\ 0 \\ -36.00 \\ 0 \\ -36.00 \\ 0 \\ 36.00 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -1.274 \cdot 10^{-4} \\ 0 \\ -0.006155 \\ 0 \\ -1.274 \cdot 10^{-4} \\ 0 \\ 0.006155 \end{bmatrix}
+$$
+
+**Displacements of the nodes**
+
+| Nodes | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.13$ | $0.000$ |
+| K3 | $0.00$ | $-0.13$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Internal forces at the ends of the members**
+
+| Member | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-36.0$ | $0.0$ | $0.0$ | $-36.0$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $36.0$ | $0.0$ | $0.0$ | $-36.0$ | $0.0$ |
+| L3 | $-36.0$ | $0.0$ | $0.0$ | $-36.0$ | $0.0$ | $0.0$ |
+
+**Support reactions, acting on the structure**
+
+| Support | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $36.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $36.0$ | $0.0$ |
+
+**Extreme values**
+
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-36.0\ \mathrm{kN}$ | $0.00$ | $-36.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-36.0\ \mathrm{kN}$ | $6.00$ | $36.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $54.0\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $11.54\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-36.0\ \mathrm{kN}$ | $0.00$ | $-36.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $11.54$ | $520$ |
+
+**Equilibrium check (moment about the origin)**
+
+|  | Loads | Support | Sum |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-72.000$ | $72.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-216.000$ | $216.000$ | $0.000$ | kNm |
+
+#### Combination “ULS: Imposed load”
+
+1\.35 · Eigengewicht + 1.35 · Auflast + 1.5 · Nutzlast
+
+**Load vector (kN, kNm) and solution (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -89.25 \\ 0 \\ -88.11 \\ 0 \\ -89.25 \\ 0 \\ 88.11 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -3.158 \cdot 10^{-4} \\ 0 \\ -0.01506 \\ 0 \\ -3.158 \cdot 10^{-4} \\ 0 \\ 0.01506 \end{bmatrix}
+$$
+
+**Displacements of the nodes**
+
+| Nodes | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.32$ | $0.000$ |
+| K3 | $0.00$ | $-0.32$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Internal forces at the ends of the members**
+
+| Member | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-90.4$ | $0.0$ | $0.0$ | $-88.1$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $88.1$ | $0.0$ | $0.0$ | $-88.1$ | $0.0$ |
+| L3 | $-90.4$ | $0.0$ | $0.0$ | $-88.1$ | $0.0$ | $0.0$ |
+
+**Support reactions, acting on the structure**
+
+| Support | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $90.4$ | $0.0$ |
+| A2 (K4) | $0.0$ | $90.4$ | $0.0$ |
+
+**Extreme values**
+
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-90.4\ \mathrm{kN}$ | $0.00$ | $-88.1\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-88.1\ \mathrm{kN}$ | $6.00$ | $88.1\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $132.2\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $28.24\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-90.4\ \mathrm{kN}$ | $0.00$ | $-88.1\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $28.24$ | $212$ |
+
+**Equilibrium check (moment about the origin)**
+
+|  | Loads | Support | Sum |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-180.785$ | $180.785$ | $0.000$ | kN |
+| $\sum M_0$ | $-542.356$ | $542.356$ | $0.000$ | kNm |
+
+#### Combination “SLS characteristic: Imposed load”
+
+1 · Eigengewicht + 1 · Auflast + 1 · Nutzlast
+
+**Load vector (kN, kNm) and solution (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -62.11 \\ 0 \\ -61.27 \\ 0 \\ -62.11 \\ 0 \\ 61.27 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -2.198 \cdot 10^{-4} \\ 0 \\ -0.01047 \\ 0 \\ -2.198 \cdot 10^{-4} \\ 0 \\ 0.01047 \end{bmatrix}
+$$
+
+**Displacements of the nodes**
+
+| Nodes | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.22$ | $0.000$ |
+| K3 | $0.00$ | $-0.22$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Internal forces at the ends of the members**
+
+| Member | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-63.0$ | $0.0$ | $0.0$ | $-61.3$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $61.3$ | $0.0$ | $0.0$ | $-61.3$ | $0.0$ |
+| L3 | $-63.0$ | $0.0$ | $0.0$ | $-61.3$ | $0.0$ | $0.0$ |
+
+**Support reactions, acting on the structure**
+
+| Support | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $63.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $63.0$ | $0.0$ |
+
+**Extreme values**
+
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-63.0\ \mathrm{kN}$ | $0.00$ | $-61.3\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-61.3\ \mathrm{kN}$ | $6.00$ | $61.3\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $91.9\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $19.64\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-63.0\ \mathrm{kN}$ | $0.00$ | $-61.3\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $19.64$ | $306$ |
+
+**Equilibrium check (moment about the origin)**
+
+|  | Loads | Support | Sum |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-125.915$ | $125.915$ | $0.000$ | kN |
+| $\sum M_0$ | $-377.745$ | $377.745$ | $0.000$ | kNm |
+
+#### Combination “SLS frequent: Imposed load”
+
+1 · Eigengewicht + 1 · Auflast + 0.5 · Nutzlast
+
+**Load vector (kN, kNm) and solution (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -44.11 \\ 0 \\ -43.27 \\ 0 \\ -44.11 \\ 0 \\ 43.27 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -1.561 \cdot 10^{-4} \\ 0 \\ -0.007397 \\ 0 \\ -1.561 \cdot 10^{-4} \\ 0 \\ 0.007397 \end{bmatrix}
+$$
+
+**Displacements of the nodes**
+
+| Nodes | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.16$ | $0.000$ |
+| K3 | $0.00$ | $-0.16$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Internal forces at the ends of the members**
+
+| Member | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-45.0$ | $0.0$ | $0.0$ | $-43.3$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $43.3$ | $0.0$ | $0.0$ | $-43.3$ | $0.0$ |
+| L3 | $-45.0$ | $0.0$ | $0.0$ | $-43.3$ | $0.0$ | $0.0$ |
+
+**Support reactions, acting on the structure**
+
+| Support | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $45.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $45.0$ | $0.0$ |
+
+**Extreme values**
+
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-45.0\ \mathrm{kN}$ | $0.00$ | $-43.3\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-43.3\ \mathrm{kN}$ | $6.00$ | $43.3\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $64.9\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $13.87\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-45.0\ \mathrm{kN}$ | $0.00$ | $-43.3\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $13.87$ | $433$ |
+
+**Equilibrium check (moment about the origin)**
+
+|  | Loads | Support | Sum |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-89.915$ | $89.915$ | $0.000$ | kN |
+| $\sum M_0$ | $-269.745$ | $269.745$ | $0.000$ | kNm |
+
+#### Combination “SLS quasi-permanent: Imposed load”
+
+1 · Eigengewicht + 1 · Auflast + 0.3 · Nutzlast
+
+**Load vector (kN, kNm) and solution (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -36.91 \\ 0 \\ -36.07 \\ 0 \\ -36.91 \\ 0 \\ 36.07 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -1.306 \cdot 10^{-4} \\ 0 \\ -0.006166 \\ 0 \\ -1.306 \cdot 10^{-4} \\ 0 \\ 0.006166 \end{bmatrix}
+$$
+
+**Displacements of the nodes**
+
+| Nodes | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.13$ | $0.000$ |
+| K3 | $0.00$ | $-0.13$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Internal forces at the ends of the members**
+
+| Member | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-37.8$ | $0.0$ | $0.0$ | $-36.1$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $36.1$ | $0.0$ | $0.0$ | $-36.1$ | $0.0$ |
+| L3 | $-37.8$ | $0.0$ | $0.0$ | $-36.1$ | $0.0$ | $0.0$ |
+
+**Support reactions, acting on the structure**
+
+| Support | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $37.8$ | $0.0$ |
+| A2 (K4) | $0.0$ | $37.8$ | $0.0$ |
+
+**Extreme values**
+
+| Member | Quantity | smallest | $x\ [\mathrm{m}]$ | largest | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-37.8\ \mathrm{kN}$ | $0.00$ | $-36.1\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-36.1\ \mathrm{kN}$ | $6.00$ | $36.1\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $54.1\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $11.56\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-37.8\ \mathrm{kN}$ | $0.00$ | $-36.1\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Deflection from the supports**
+
+| Span | $L\ [\mathrm{m}]$ | Member | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $11.56$ | $519$ |
+
+**Equilibrium check (moment about the origin)**
+
+|  | Loads | Support | Sum |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-75.515$ | $75.515$ | $0.000$ | kN |
+| $\sum M_0$ | $-226.545$ | $226.545$ | $0.000$ | kNm |
+
 ### Fin plate: Girder on column
 
 **Bolts one above the other**
@@ -5099,6 +5926,434 @@ $$
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{967\,\mathrm{N}/\mathrm{mm}} = 1.52 \quad \Rightarrow \quad \text{satisfied}
 $$
+
+### Fin plate: Girder in the steel frame
+
+### Forces from the member end
+
+From the beam system “Steel frame”: L2 at the start and L2 at the end. For each combination of structural safety, the internal forces right next to the node; each is a combination of this connection.
+
+> **Assumption:** The hinge of the connection lies at the node of the system. Only the forces of this member count: whatever else pulls or pushes at the node, a load, a support or another member, does not pass through this connection.
+
+> **Assumption:** V and M are seen from the node into the member, with the side of the dashed fibre at the bottom: at the end of the member, V changes sign.
+
+**The extreme forces**
+
+| Combination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| ULS: Imposed load, L2 at the start | $88.11$ | $0.00$ |
+
+These are the extreme values. All 8 are computed.
+
+**Bolts one above the other**
+
+$$
+n_1 = 3
+$$
+
+**Spacing of the bolts one above the other** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Edge distance in the plate at top and bottom** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Edge distance in the plate to its end** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+e_2 = 40\,\mathrm{mm}
+$$
+
+**Edge distance in the web to the end of the girder** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+e_T = 40\,\mathrm{mm}
+$$
+
+**Thickness of the fin plate**
+
+$$
+t = 10\,\mathrm{mm}
+$$
+
+**Gap between the girder and the supporting structural member**
+
+$$
+g = 10\,\mathrm{mm}
+$$
+
+**Throat thickness of the fillet weld, on each side of the plate**
+
+$$
+a = 6\,\mathrm{mm}
+$$
+
+**Tensile strength of the weld metal** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Shape
+
+IPE 300 to HEA 200, flange of the column: a fin plate with 3 bolts M20 8.8, in single shear.
+
+**Height of the plate**
+
+$$
+h_p = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1 = \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 200\,\mathrm{mm}
+$$
+
+**Lever arm from the weld to the bolts** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+z = g + e_T = 10\,\mathrm{mm} + 40\,\mathrm{mm} = 50\,\mathrm{mm}
+$$
+
+> **Assumption:** The hinge can lie at the weld or in the bolts: both carry V · z, each on its own.
+
+#### Not verified
+
+The column itself, including its moment from the connection beside its axis.
+
+The offset between the centre of the web and the centre of the plate.
+
+Flexural buckling of the plate in compression.
+
+Lateral-torsional buckling of the girder: the plate holds it only where it sits.
+
+Fatigue, earthquake and fire.
+
+> **Note:** The weld is weaker than the plate: only from a = 6.9 mm does the plate yield before it. If the girder rotates strongly, the weld tears first.
+
+### Shearing of the bolts
+
+#### Shearing of the bolts – ULS: Imposed load, L2 at the start
+
+Governing of 8 combinations from the beam system: all are computed, only this one is derived.
+
+**Component along the girder, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 36.7\,\mathrm{kN}
+$$
+
+**Component along the shear force, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{88.1\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 29.4\,\mathrm{kN}
+$$
+
+**Force of the most heavily loaded bolt**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(36.7\,\mathrm{kN}\right)^{2} + \left(29.4\,\mathrm{kN}\right)^{2}} = 47\,\mathrm{kN}
+$$
+
+**Tensile strength of the bolt, class 8.8** *(SIA 263:2013, 3.4.2, table 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Stress area M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Shear resistance of a bolt, per shear plane** *(SIA 263:2013, table 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Bolt force against shear resistance**
+
+$$
+F_{v,Ed} = 47\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fv,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{47\,\mathrm{kN}} = 2.00 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: ULS: Imposed load, L2 at the start (smallest degree of compliance).
+
+### Bearing at the holes
+
+#### Bearing at the holes – ULS: Imposed load, L2 at the start
+
+Governing of 8 combinations from the beam system: all are computed, only this one is derived.
+
+**Component along the girder, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 36.7\,\mathrm{kN}
+$$
+
+**Component along the shear force, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{88.1\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 29.4\,\mathrm{kN}
+$$
+
+**Web of the girder: bearing at the holes along the girder** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 89.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Web of the girder: bearing at the holes along the shear force** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 109.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Web of the girder: both directions together**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{36.7\,\mathrm{kN}}{89.5\,\mathrm{kN}}\right)^{2} + \left(\frac{29.4\,\mathrm{kN}}{109.7\,\mathrm{kN}}\right)^{2}} = 0.49
+$$
+
+**Fin plate: bearing at the holes along the girder** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Fin plate: bearing at the holes along the shear force** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Fin plate: both directions together**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{36.7\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2} + \left(\frac{29.4\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2}} = 0.373
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fb,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{1}{\eta_w} = \frac{1}{0.49} = 2.04 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: ULS: Imposed load, L2 at the start (smallest degree of compliance).
+
+### Tearing through the holes
+
+#### Tearing through the holes – ULS: Imposed load, L2 at the start
+
+Governing of 8 combinations from the beam system: all are computed, only this one is derived.
+
+**Web of the girder: Shear through the line of holes**
+
+$$
+\begin{aligned}
+  A_{v,w,v} &= \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w \\
+  &= \left(278.6\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} \\
+  &= 1509\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Web of the girder: Shear through the line of holes** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1509\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 320\,\mathrm{kN}
+$$
+
+**Web of the girder: a block tears out, under V**
+
+$$
+A_{t,w,b} = \left(l_{t,w,b} - n_{t,w,b} \cdot d_0\right) \cdot t_w = \left(40\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} = 206\,\mathrm{mm}^{2}
+$$
+
+**Web of the girder: shear area, without deducting the holes**
+
+$$
+A_{v,w,b} = l_{v,w,b} \cdot t_w = 199.3\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} = 1415\,\mathrm{mm}^{2}
+$$
+
+**Web of the girder: a block tears out, under V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,w,b} &= \frac{0.9 \cdot f_u \cdot A_{t,w,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,w,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 206\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1415\,\mathrm{mm}^{2}}{1.25} \\
+  &= 307.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Fin plate: Shear through the line of holes**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(200\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 1340\,\mathrm{mm}^{2}
+$$
+
+**Fin plate: Shear through the line of holes** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_u \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 284.1\,\mathrm{kN}
+$$
+
+**Fin plate: a block tears out, under V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(40\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 290\,\mathrm{mm}^{2}
+$$
+
+**Fin plate: shear area, without deducting the holes**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 160\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+$$
+
+**Fin plate: a block tears out, under V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_u \cdot A_{t,p,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 290\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 368.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Fin plate: section modulus without the holes**
+
+$$
+W_{net} = 50.6\,\mathrm{cm}^{3}
+$$
+
+**Fin plate: bending in the line of holes** *(by default)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 50.6\,\mathrm{cm}^{3}}{1.25} = 18.57\,\mathrm{kNm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{net,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{V_{Rd,p,v}}{V_{Ed}} = \frac{284.1\,\mathrm{kN}}{88.1\,\mathrm{kN}} = 3.22 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: ULS: Imposed load, L2 at the start (smallest degree of compliance).
+
+### Stress in the plate
+
+#### Stress in the plate – ULS: Imposed load, L2 at the start
+
+Governing of 8 combinations from the beam system: all are computed, only this one is derived.
+
+**Largest normal stress in the plate**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 4.41\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 66.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Shear stress in the plate, uniformly distributed**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{88.1\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 44.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(66.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(44.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 100.9\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 100.9\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{sig,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{100.9\,\mathrm{N}/\mathrm{mm}^{2}} = 3.35 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: ULS: Imposed load, L2 at the start (smallest degree of compliance).
+
+### Fillet weld
+
+#### Fillet weld – ULS: Imposed load, L2 at the start
+
+Governing of 8 combinations from the beam system: all are computed, only this one is derived.
+
+**Per weld at the outermost point, from N and M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{0\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 4.41\,\mathrm{kNm}}{2 \cdot \left(200\,\mathrm{mm}\right)^{2}} = 330\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Per weld from V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{88.1\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} = 220\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultant per length** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(330\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(220\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 397\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured through the throat** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured along the leg** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length against resistance of the weld**
+
+$$
+F_{Ed} = 397\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fw,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{397\,\mathrm{N}/\mathrm{mm}} = 3.70 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: ULS: Imposed load, L2 at the start (smallest degree of compliance).
 
 ### Bearing capacity failure: Fundament Stütze
 
@@ -14242,6 +15497,30 @@ $$
 | Shear force at the base | GZT | $V_{Rd} = 220.0\,\mathrm{kN}$ | $V_{Ed} = 40.0\,\mathrm{kN}$ | $5.50$ |
 | Fillet welds at the base | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 967\,\mathrm{N}/\mathrm{mm}$ | $1.52$ |
 
+### Girder in the steel frame
+
+**Data for the connection**
+
+$$
+t = 10\,\mathrm{mm} \qquad a = 6\,\mathrm{mm} \qquad g = 10\,\mathrm{mm} \qquad e_T = 40\,\mathrm{mm} \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in the bolts [kNm] | M at the weld [kNm] |
+| :--- | ---: | ---: | ---: | ---: |
+| ULS: Imposed load, L2 at the start | $88.1$ | $0.0$ | $4.41$ | $4.41$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Shearing of the bolts | ULS: Imposed load, L2 at the start | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 47.0\,\mathrm{kN}$ | $2.00$ |
+| Bearing at the holes | ULS: Imposed load, L2 at the start | $1 = 1$ | $\eta_w = 0.490$ | $2.04$ |
+| Tearing through the holes | ULS: Imposed load, L2 at the start | $V_{Rd,p,v} = 284.1\,\mathrm{kN}$ | $V_{Ed} = 88.1\,\mathrm{kN}$ | $3.22$ |
+| Stress in the plate | ULS: Imposed load, L2 at the start | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 100.9\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.35$ |
+| Fillet weld | ULS: Imposed load, L2 at the start | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 397\,\mathrm{N}/\mathrm{mm}$ | $3.70$ |
+
+> **Note:** The weld is weaker than the plate: only from a = 6.9 mm does the plate yield before it. If the girder rotates strongly, the weld tears first.
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -14556,6 +15835,27 @@ All verifications performed are satisfied.
 | Root radius, HEA 300 | $r$ | $27$ | mm | Default |
 | Flange thickness, HEA 300 | $t_f$ | $14$ | mm | Default |
 | Web thickness, HEA 300 | $t_w$ | $8.5$ | mm | Default |
+| Acceleration due to gravity | $g$ | $10$ | m/s² | Default |
+| Cross-section area, HEA 200 | $A_{\text{Q1}}$ | $53.83$ | cm² | calculated |
+| Second moment of area about y, HEA 200 | $I_{y,\text{Q1}}$ | $3692.15$ | cm⁴ | calculated |
+| Axial stiffness, HEA 200, S355 | $EA_{\text{Q1}}$ | $1130$ | MN | calculated |
+| Flexural stiffness, HEA 200, S355 | $EI_{\text{Q1}}$ | $7754$ | kNm² | calculated |
+| Self-weight per metre, HEA 200, S355 | $g_{k,\text{Q1}}$ | $0.42$ | kN/m | calculated |
+| Width, HEA 200 | $b_{\text{Q1}}$ | $200$ | mm | Default |
+| Height, HEA 200 | $h_{\text{Q1}}$ | $190$ | mm | Default |
+| Root radius, HEA 200 | $r_{\text{Q1}}$ | $18$ | mm | Default |
+| Flange thickness, HEA 200 | $t_{f,\text{Q1}}$ | $10$ | mm | Default |
+| Web thickness, HEA 200 | $t_{w,\text{Q1}}$ | $6.5$ | mm | Default |
+| Cross-section area, IPE 300 | $A_{\text{Q2}}$ | $53.81$ | cm² | calculated |
+| Second moment of area about y, IPE 300 | $I_{y,\text{Q2}}$ | $8356.1$ | cm⁴ | calculated |
+| Axial stiffness, IPE 300, S355 | $EA_{\text{Q2}}$ | $1130$ | MN | calculated |
+| Flexural stiffness, IPE 300, S355 | $EI_{\text{Q2}}$ | $17548$ | kNm² | calculated |
+| Self-weight per metre, IPE 300, S355 | $g_{k,\text{Q2}}$ | $0.42$ | kN/m | calculated |
+| Width, IPE 300 | $b_{\text{Q2}}$ | $150$ | mm | Default |
+| Height, IPE 300 | $h_{\text{Q2}}$ | $300$ | mm | Default |
+| Root radius, IPE 300 | $r_{\text{Q2}}$ | $15$ | mm | Default |
+| Flange thickness, IPE 300 | $t_{f,\text{Q2}}$ | $10.7$ | mm | Default |
+| Web thickness, IPE 300 | $t_{w,\text{Q2}}$ | $7.1$ | mm | Default |
 | Acceleration due to gravity | $g$ | $10$ | m/s² | Default |
 | Modulus of elasticity of structural steel | $E_a$ | $210000$ | N/mm² | Default |
 | Tensile strength | $f_u$ | $510$ | N/mm² | Default |
@@ -15174,3 +16474,52 @@ All verifications performed are satisfied.
 | Degree of compliance Shear force at the base – GZT | $\alpha_{V,\text{GZT}}$ | $5.50$ |  | calculated |
 | Thickness of the base plate | $t$ | $25$ | mm | Default |
 | Thickness of the mortar joint | $t_m$ | $30$ | mm | Default |
+| Throat thickness of the fillet weld, on each side of the plate | $a$ | $6$ | mm | Default |
+| Edge distance in the plate at top and bottom | $e_1$ | $40$ | mm | Default |
+| Edge distance in the plate to its end | $e_2$ | $40$ | mm | Default |
+| Edge distance in the web to the end of the girder | $e_T$ | $40$ | mm | Default |
+| Tensile strength of the weld metal | $f_{uE}$ | $510$ | N/mm² | Default |
+| Gap between the girder and the supporting structural member | $g$ | $10$ | mm | Default |
+| Degree of compliance Shearing of the bolts – ULS: Imposed load, L2 at the start | $\alpha_{Fv,\text{GZT: Nutzlast, L2 am Anfang}}$ | $2.00$ |  | calculated |
+| Degree of compliance Shearing of the bolts – ULS: Imposed load, L2 at the end | $\alpha_{Fv,\text{GZT: Nutzlast, L2 am Ende}}$ | $2.00$ |  | calculated |
+| Degree of compliance Shearing of the bolts – ULS: permanent loads only, L2 at the start | $\alpha_{Fv,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $5.17$ |  | calculated |
+| Degree of compliance Shearing of the bolts – ULS: permanent loads only, L2 at the end | $\alpha_{Fv,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $5.17$ |  | calculated |
+| Degree of compliance Shearing of the bolts – ULS favourable: Imposed load, L2 at the start | $\alpha_{Fv,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $2.38$ |  | calculated |
+| Degree of compliance Shearing of the bolts – ULS favourable: Imposed load, L2 at the end | $\alpha_{Fv,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $2.38$ |  | calculated |
+| Degree of compliance Shearing of the bolts – ULS favourable: permanent loads only, L2 at the start | $\alpha_{Fv,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $8.72$ |  | calculated |
+| Degree of compliance Shearing of the bolts – ULS favourable: permanent loads only, L2 at the end | $\alpha_{Fv,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $8.72$ |  | calculated |
+| Degree of compliance Stress in the plate – ULS: Imposed load, L2 at the start | $\alpha_{sig,\text{GZT: Nutzlast, L2 am Anfang}}$ | $3.35$ |  | calculated |
+| Degree of compliance Stress in the plate – ULS: Imposed load, L2 at the end | $\alpha_{sig,\text{GZT: Nutzlast, L2 am Ende}}$ | $3.35$ |  | calculated |
+| Degree of compliance Stress in the plate – ULS: permanent loads only, L2 at the start | $\alpha_{sig,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $8.65$ |  | calculated |
+| Degree of compliance Stress in the plate – ULS: permanent loads only, L2 at the end | $\alpha_{sig,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $8.65$ |  | calculated |
+| Degree of compliance Stress in the plate – ULS favourable: Imposed load, L2 at the start | $\alpha_{sig,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $3.98$ |  | calculated |
+| Degree of compliance Stress in the plate – ULS favourable: Imposed load, L2 at the end | $\alpha_{sig,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $3.98$ |  | calculated |
+| Degree of compliance Stress in the plate – ULS favourable: permanent loads only, L2 at the start | $\alpha_{sig,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $14.60$ |  | calculated |
+| Degree of compliance Stress in the plate – ULS favourable: permanent loads only, L2 at the end | $\alpha_{sig,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $14.60$ |  | calculated |
+| Degree of compliance Fillet weld – ULS: Imposed load, L2 at the start | $\alpha_{Fw,\text{GZT: Nutzlast, L2 am Anfang}}$ | $3.70$ |  | calculated |
+| Degree of compliance Fillet weld – ULS: Imposed load, L2 at the end | $\alpha_{Fw,\text{GZT: Nutzlast, L2 am Ende}}$ | $3.70$ |  | calculated |
+| Degree of compliance Fillet weld – ULS: permanent loads only, L2 at the start | $\alpha_{Fw,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $9.55$ |  | calculated |
+| Degree of compliance Fillet weld – ULS: permanent loads only, L2 at the end | $\alpha_{Fw,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $9.55$ |  | calculated |
+| Degree of compliance Fillet weld – ULS favourable: Imposed load, L2 at the start | $\alpha_{Fw,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $4.39$ |  | calculated |
+| Degree of compliance Fillet weld – ULS favourable: Imposed load, L2 at the end | $\alpha_{Fw,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $4.39$ |  | calculated |
+| Degree of compliance Fillet weld – ULS favourable: permanent loads only, L2 at the start | $\alpha_{Fw,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $16.12$ |  | calculated |
+| Degree of compliance Fillet weld – ULS favourable: permanent loads only, L2 at the end | $\alpha_{Fw,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $16.12$ |  | calculated |
+| Degree of compliance Bearing at the holes – ULS: Imposed load, L2 at the start | $\alpha_{Fb,\text{GZT: Nutzlast, L2 am Anfang}}$ | $2.04$ |  | calculated |
+| Degree of compliance Bearing at the holes – ULS: Imposed load, L2 at the end | $\alpha_{Fb,\text{GZT: Nutzlast, L2 am Ende}}$ | $2.04$ |  | calculated |
+| Degree of compliance Bearing at the holes – ULS: permanent loads only, L2 at the start | $\alpha_{Fb,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $5.27$ |  | calculated |
+| Degree of compliance Bearing at the holes – ULS: permanent loads only, L2 at the end | $\alpha_{Fb,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $5.27$ |  | calculated |
+| Degree of compliance Bearing at the holes – ULS favourable: Imposed load, L2 at the start | $\alpha_{Fb,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $2.42$ |  | calculated |
+| Degree of compliance Bearing at the holes – ULS favourable: Imposed load, L2 at the end | $\alpha_{Fb,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $2.42$ |  | calculated |
+| Degree of compliance Bearing at the holes – ULS favourable: permanent loads only, L2 at the start | $\alpha_{Fb,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $8.90$ |  | calculated |
+| Degree of compliance Bearing at the holes – ULS favourable: permanent loads only, L2 at the end | $\alpha_{Fb,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $8.90$ |  | calculated |
+| Degree of compliance Tearing through the holes – ULS: Imposed load, L2 at the start | $\alpha_{net,\text{GZT: Nutzlast, L2 am Anfang}}$ | $3.22$ |  | calculated |
+| Degree of compliance Tearing through the holes – ULS: Imposed load, L2 at the end | $\alpha_{net,\text{GZT: Nutzlast, L2 am Ende}}$ | $3.22$ |  | calculated |
+| Degree of compliance Tearing through the holes – ULS: permanent loads only, L2 at the start | $\alpha_{net,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $8.33$ |  | calculated |
+| Degree of compliance Tearing through the holes – ULS: permanent loads only, L2 at the end | $\alpha_{net,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $8.33$ |  | calculated |
+| Degree of compliance Tearing through the holes – ULS favourable: Imposed load, L2 at the start | $\alpha_{net,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $3.83$ |  | calculated |
+| Degree of compliance Tearing through the holes – ULS favourable: Imposed load, L2 at the end | $\alpha_{net,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $3.83$ |  | calculated |
+| Degree of compliance Tearing through the holes – ULS favourable: permanent loads only, L2 at the start | $\alpha_{net,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $14.05$ |  | calculated |
+| Degree of compliance Tearing through the holes – ULS favourable: permanent loads only, L2 at the end | $\alpha_{net,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $14.05$ |  | calculated |
+| Spacing of the bolts one above the other | $p_1$ | $60$ | mm | Default |
+| Bolts one above the other | $n_1$ | $3$ |  | Default |
+| Thickness of the fin plate | $t$ | $10$ | mm | Default |

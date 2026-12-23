@@ -6,7 +6,8 @@
  *     Verbindung Bezeichnung und Beschreibung
  *     Eingaben   je eine Kachel: was verbunden wird und wie, die Kacheln der
  *                gewählten Art (vb_fahnenblech.js, vb_schlitzblech.js,
- *                vb_stuetzenfuss.js), die Kombinationen
+ *                vb_stuetzenfuss.js), die Kombinationen von Hand und die aus
+ *                einem Balkensystem (vb_aus_system.js)
  *
  * Die Stellungen der Schalter und die Hilfe kommen aus dem Kern
  * (`katalog.verbindung`). Die Masse einer Art stehen im Eintrag unter ihrem
@@ -23,6 +24,7 @@ import { kachelApp, zeilenstand } from './kapitel.js';
 import { kopfPanel } from './maske.js';
 import { dauerSchalter } from './qa_fallteile.js';
 import { t } from './sprache.js';
+import { ausSystem } from './vb_aus_system.js';
 import { fahnenblechKacheln, fahnenblechKurztext } from './vb_fahnenblech.js';
 import { hilfeVon } from './vb_maske.js';
 import { schlitzblechKacheln, schlitzblechKurztext } from './vb_schlitzblech.js';
@@ -93,7 +95,7 @@ function kombinationen(e) {
     inhalt: () => [el('div.unterkapitel', {}, [
       e.kombinationen.length
         ? fallkopf(zahlen.map(([s]) => [`${s}_{Ed}`, feldangabe(klasse, s).einheit]))
-        : el('div.leer', { text: t('Ohne Kombination kein Nachweis.') }),
+        : el('div.leer', { text: e.von_stabenden.system ? t('Keine von Hand.') : t('Ohne Kombination kein Nachweis.') }),
       ...e.kombinationen.map(zeile),
       anfuegenKnopf(t('Kombination'), () => kernTat((p) => api.kombinationAnlegen(p, e.kennung))
         .catch((fehler) => melden(t('Nicht angelegt: {meldung}', { meldung: fehler.message }), true))),
@@ -107,7 +109,8 @@ function kombinationen(e) {
 function kapitel(e) {
   const aendern = (veraenderer) => eintragAendern(e.kennung, veraenderer);
   return [{
-    titel: '', kapitel: [artwahl(e, aendern), ...ARTEN[e.art].kacheln(e, aendern), kombinationen(e)],
+    titel: '', kapitel: [artwahl(e, aendern), ...ARTEN[e.art].kacheln(e, aendern), kombinationen(e),
+      ausSystem(e)],
   }];
 }
 

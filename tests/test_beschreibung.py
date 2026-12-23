@@ -81,9 +81,13 @@ class TestProjektBeschreibung(unittest.TestCase):
         self.assertEqual(sorted(u.art for u in zugstab), ["Fb", "Fh", "Ft90", "Hn", "net", "sig"])
         fuss = [u for u in laut if u.raum.startswith("verbindung.j3.")]
         self.assertEqual(sorted(u.art for u in fuss), ["Fw", "N", "V"])
+        # Je Nachweis eine Zeile je Kombination, die aus dem Stahlrahmen kommt.
+        rahmen = [u for u in laut if u.raum.startswith("verbindung.j4.")]
+        self.assertEqual(sorted(u.art for u in rahmen),
+                         sorted(["Fb", "Fv", "Fw", "net", "sig"] * 8))
         self.assertEqual(len(laut), len(platte) + len(unterzug) + len(fundament) + len(setzung)
                          + len(pfahl) + len(haus) + len(mauer) + len(schwer) + len(knoten)
-                         + len(zugstab) + len(fuss))
+                         + len(zugstab) + len(fuss) + len(rahmen))
         self.assertTrue(all(u.erfuellt for u in laut))
         self.assertTrue([u for u in loesung.urteile if u.still])
 

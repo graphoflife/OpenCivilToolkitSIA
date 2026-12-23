@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="./css/40-bericht.css?v=d3056883ca47">
   <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=057c8e93dd32">
   <link rel="stylesheet" href="./css/70-notizbuch.css?v=3522d0ea3707">
-  <link rel="stylesheet" href="./css/80-skizzen.css?v=9c5493a03f60">
+  <link rel="stylesheet" href="./css/80-skizzen.css?v=745b4ad1ed15">
   <link rel="stylesheet" href="./css/90-python.css?v=bec24d055c16">
   <script type="importmap">
   {
@@ -127,7 +127,7 @@
       "./js/projektstand.js": "./js/projektstand.js?v=12b822c85a9c",
       "./js/python.js": "./js/python.js?v=9493796fd74e",
       "./js/qa_aktionen.js": "./js/qa_aktionen.js?v=81cc3986ebfe",
-      "./js/qa_aus_system.js": "./js/qa_aus_system.js?v=a2fab92ce9e1",
+      "./js/qa_aus_system.js": "./js/qa_aus_system.js?v=26c4e7fe56df",
       "./js/qa_blechdecke.js": "./js/qa_blechdecke.js?v=54607bd53f8b",
       "./js/qa_diagramme.js": "./js/qa_diagramme.js?v=80980dfc2be5",
       "./js/qa_elemente.js": "./js/qa_elemente.js?v=7e38b06d886c",
@@ -172,21 +172,23 @@
       "./js/sw_last.js": "./js/sw_last.js?v=9befaf43cf20",
       "./js/sw_wind.js": "./js/sw_wind.js?v=2e00ba9b723d",
       "./js/sw_zeichnung.js": "./js/sw_zeichnung.js?v=98ca7fc327e3",
+      "./js/systemwahl.js": "./js/systemwahl.js?v=b9a5077a89ed",
       "./js/sz_zeichnung.js": "./js/sz_zeichnung.js?v=f65d61727b3c",
       "./js/variablen.js": "./js/variablen.js?v=7af545f1ee32",
+      "./js/vb_aus_system.js": "./js/vb_aus_system.js?v=cea811a40e7d",
       "./js/vb_fahnenblech.js": "./js/vb_fahnenblech.js?v=fe7474e47359",
       "./js/vb_maske.js": "./js/vb_maske.js?v=3b2474c46087",
       "./js/vb_schlitzblech.js": "./js/vb_schlitzblech.js?v=d307fad04d23",
       "./js/vb_stuetzenfuss.js": "./js/vb_stuetzenfuss.js?v=43097be1c653",
       "./js/vb_zeichnung.js": "./js/vb_zeichnung.js?v=8eff03b028bc",
-      "./js/verbindung.js": "./js/verbindung.js?v=58ff5db9421c",
+      "./js/verbindung.js": "./js/verbindung.js?v=0bdbafebfa04",
       "./js/zeichnen.js": "./js/zeichnen.js?v=d91a92918ea8",
       "./js/zustand.js": "./js/zustand.js?v=576f897ee775",
-      "./kern/notizbuch.json": "./kern/notizbuch.json?v=8fd6344911eb",
-      "./kern/quellen.json": "./kern/quellen.json?v=2111607188e9",
-      "./sprachen/en.json": "./sprachen/en.json?v=0a9534dd263e",
-      "./sprachen/fr.json": "./sprachen/fr.json?v=3ecb472e663a",
-      "./sprachen/it.json": "./sprachen/it.json?v=e361f9cfde5d"
+      "./kern/notizbuch.json": "./kern/notizbuch.json?v=886eed373bfb",
+      "./kern/quellen.json": "./kern/quellen.json?v=88cc4d5ad3b6",
+      "./sprachen/en.json": "./sprachen/en.json?v=07ebe1fbc895",
+      "./sprachen/fr.json": "./sprachen/fr.json?v=256af68e5ac2",
+      "./sprachen/it.json": "./sprachen/it.json?v=af0f287e9b8e"
     }
   }
   </script>
@@ -271,7 +273,7 @@
      in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
      was neu ist. -->
 <!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-<template id="fassung" data-fassung="1.5" data-datenfassung="20">
+<template id="fassung" data-fassung="1.5" data-datenfassung="21">
   <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a>
   <ul lang="de">
     <li>Neue App «Schnee und Wind»: Aus Ort, Grundriss und Dach rechnet sie die Schneelast und die Windlast nach SIA 261 auf jede Fläche des Gebäudes, mit Bild für jede Windrichtung.</li>

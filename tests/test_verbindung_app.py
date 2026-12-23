@@ -164,7 +164,7 @@ class TestBeispiele(unittest.TestCase):
 
     def test_das_beispiel_ist_erfuellt(self):
         p = Projekt.beispiel()
-        v, stab, fuss = p.verbindungen
+        v, stab, fuss, rahmen = p.verbindungen
         daten = gerechnet(p)
         ist = urteile(daten, v)
         self.assertEqual(list(ist), ["Abscheren der Schrauben", "Lochleibung",
@@ -180,6 +180,10 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(set(staende(daten, fuss).values()), {"erfuellt"})
         ist = urteile(daten, fuss)
         self.assertEqual(min(ist, key=ist.get), "Druck unter der Fussplatte")
+        # «Am knappsten sind die Schrauben»
+        self.assertEqual(set(staende(daten, rahmen).values()), {"erfuellt"})
+        ist = urteile(daten, rahmen)
+        self.assertEqual(min(ist, key=ist.get), "Abscheren der Schrauben")
 
     def test_das_pruefprojekt(self):
         """Erfüllt, erfüllt mit Zug, offen unter Druck, zu schwach -- und eines, das nicht rechnet."""

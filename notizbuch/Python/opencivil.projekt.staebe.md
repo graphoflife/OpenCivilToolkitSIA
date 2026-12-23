@@ -1,5 +1,5 @@
 ---
-erzeugt: 38f47ea24952
+erzeugt: d3c0d4e3184d
 art: modul
 tags: [modul]
 ---
@@ -681,6 +681,7 @@ Teilt eine Linie bei `stelle` m ab ihrem Anfang – siehe
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.balkensystem3d]]
+- [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.balkensystem_analytisch]]

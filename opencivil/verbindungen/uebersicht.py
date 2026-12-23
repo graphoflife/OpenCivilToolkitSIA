@@ -9,7 +9,7 @@ wird hier nichts: die Zahlen stehen im Befund.
 
 from __future__ import annotations
 
-from typing import Dict, List
+from typing import AbstractSet, Dict, List
 
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, Zelle, angabe
@@ -27,11 +27,12 @@ def angaben(verbindung: Verbindung, werte: Dict[str, Wert]) -> GleichungBlock:
                           titel=T("Angaben zur Verbindung"))
 
 
-def krafttabelle(verbindung: Verbindung, befund: Verbindungsbefund) -> TabellenBlock:
-    """Je Kombination eine Zeile mit den Kräften, die ihre Art zeigt."""
+def krafttabelle(verbindung: Verbindung, befund: Verbindungsbefund,
+                 ohne: AbstractSet[str] = frozenset()) -> TabellenBlock:
+    """Je Kombination eine Zeile mit den Kräften, die ihre Art zeigt -- die ``ohne`` genannten nicht."""
     spalten = verbindung.KRAEFTE
     zeilen: List[List[Zelle]] = [
         [k.name, *(Mathe(fest(s.kraft(befund.wirkungen[k.kennung]) / 1e3, s.stellen))
-                   for s in spalten)] for k in verbindung.kombinationen]
+                   for s in spalten)] for k in verbindung.kombinationen if k.name not in ohne]
     return TabellenBlock(kopf=[T("Kombination"), *(s.kopf for s in spalten)], zeilen=zeilen,
                          titel=T("Was wo wirkt"), ausrichtung="l" + "r" * len(spalten))

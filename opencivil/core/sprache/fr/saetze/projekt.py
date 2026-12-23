@@ -2400,4 +2400,40 @@ SAETZE: Dict[str, str] = {
     "Wind hebt ab": "Soulèvement par [Wind:le]",
     "Zu dünne Fussplatte": "[Fussplatte:Sg] trop mince",
     "Zu kleine Fussplatte": "[Fussplatte:Sg] trop petite",
+    "Aus dem Balkensystem": "Depuis [Balkensystem:le]",
+    (
+        "Massgebend von {n} Kombinationen aus dem Balkensystem: gerechnet sind alle, hergeleitet "
+        "ist nur diese."):
+        (
+            "Déterminante parmi {n} combinaisons issues [Balkensystem:du] : toutes sont calculées,"
+            " seule celle-ci est détaillée."),
+    "Noch kein Stabende gewählt.": "Aucune extrémité [Stab:de] choisie pour l’instant.",
+    "Stahlrahmen": "[Rahmen:Sg] en acier",
+    "Träger im Stahlrahmen": "[Träger:Sg] dans un [Rahmen:sg] en acier",
+    "{stab} ist im Balkensystem ein {dort}, hier ist {hier} gewählt.":
+        "{stab} est {dort} dans [Balkensystem:le] ; ici, {hier} est choisi.",
+    (
+        "V und N kommen von beiden Enden des Trägers im Balkensystem «Stahlrahmen», je "
+        "Kombination, die sich dort selbst bildet. Eine neue Last im Rahmen rechnet den Anschluss "
+        "neu. Am knappsten sind die Schrauben. Erfüllt."):
+        (
+            "V et N viennent des deux extrémités [Träger:du] dans [Balkensystem:le] « [Rahmen:Sg] "
+            "en acier », pour chaque combinaison qui s’y forme d’elle-même. Une nouvelle [Last:sg]"
+            " sur [Rahmen:le] recalcule l’assemblage. [Schraube:Les] sont les plus sollicités. "
+            "Vérifié."),
+    (
+        "die Kräfte kommen aus dem Balkensystem «{sandbox.name}» der Sandbox. Es beginnt nach "
+        "jedem Laden der Seite neu, und hier rechnete es dann still mit anderem – eine Kopie davon"
+        " nehmen (⧉) und die wählen."):
+        (
+            "les forces viennent [Balkensystem:du] « {sandbox.name} » de la sandbox. Il recommence"
+            " à neuf à chaque chargement de la page, et ici, on calculerait alors sans bruit avec "
+            "autre chose – en prendre une copie (⧉) et choisir celle-ci."),
+    (
+        "in «{kombination}» wirkt {groesse} = {wert} {einheit} ({ende}) – diese Verbindung nimmt "
+        "das nicht auf. Im Balkensystem dort ein Gelenk setzen oder eine andere Verbindung wählen"):
+        (
+            "dans « {kombination} » agit {groesse} = {wert} {einheit} ({ende}) – cet assemblage ne"
+            " le reprend pas. Placer là [Gelenk:un] dans [Balkensystem:le] ou choisir un autre "
+            "assemblage"),
 }

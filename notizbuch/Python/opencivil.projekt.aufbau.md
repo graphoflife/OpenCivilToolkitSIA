@@ -1,5 +1,5 @@
 ---
-erzeugt: a37a86eff7d8
+erzeugt: 9d86d73d7015
 art: modul
 tags: [modul]
 ---
@@ -93,7 +93,9 @@ in einer Datei von ueber tausend Zeilen.
 - [[opencivil.projekt.aufbau.schnee_wind]] – ein Gebäude mit Schnee und Wind wird Rechnung.
 - [[opencivil.projekt.aufbau.setzung]] – eine Setzungsberechnung wird Rechnung.
 - [[opencivil.projekt.aufbau.stuetzmauer]] – eine Stützmauer wird Rechnung.
+- [[opencivil.projekt.aufbau.systemkombinationen]] – die Kombinationen eines Balkensystems für ein anderes Bauteil.
 - [[opencivil.projekt.aufbau.verbindung]] – eine Verbindung wird Rechnung.
+- [[opencivil.projekt.aufbau.von_stabenden]] – die Kombinationen einer Verbindung aus einem Balkensystem.
 - [[opencivil.projekt.aufbau.zeichnung]] – was die Zeichnungen in der Ebene gleich lesen.
 
 ## Inhalt
@@ -213,7 +215,7 @@ Oberflaeche, siehe Dateikopf.
 - `ERDDRUCK = Bauteilart('erddruck', 'erddruecke', ErddruckEintrag, 'k', 'erddruck'…` – Die Kennungen k1, k2 ...: «e» tragen schon die Decken und «w» die Setzungen – k wie Keil. Ihr Abschnitt heisst wie ihr Titel in der Seite, eine Vorlage. Sie führt keine Nachweise: ihre Bemessungswerte stehen als Kennzahlen unter ihr.
 - `STUETZMAUER = Bauteilart('stuetzmauer', 'stuetzmauern', StuetzmauerEintrag, 'z', 's…` – Die Kennungen z1, z2 ...: «s» tragen schon die Betonstaehle – z wie Zurückhalten.
 - `ERDBEBEN = Bauteilart('erdbeben', 'erdbeben', ErdbebenEintrag, 'h', 'erdbeben', …` – Die Kennungen h1, h2 ...: «e» tragen schon die Decken – h wie Haus.
-- `BAUTEILE = (PLATTE, ANALYSE, SCHNEE_WIND, BALKENSYSTEM, BALKENSYSTEM3D, BALKENSY…` – Die Bauteilarten, in der Reihenfolge von Baum, Bericht und Rechnung – ein Balkensystem liest Werte der Platten und Analysen, also kommt es nach ihnen, das Erdbeben ebenso; die Nachweise einer Analyse koennen Stellen eines Balkensystems lesen, darum baut sie sie im zweiten Gang ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart.danach]]). Decke, Durchstanzen, Fachwerkmodell, Verbindung, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erddruck lesen nichts von den anderen, Schnee und Wind auch nicht – sie stehen vor den Tragwerken, die ihre Lasten tragen. Ein Fundament und eine Stützmauer binden einen Grundbruch und Setzungen; sie stehen gleich hinter ihnen ([[opencivil.projekt.aufbau.bindung|bindung]]), nach den freien. Wer alle Bauteile durchgeht (Lesen, Kennungen, Aufbau, Zwischenspeicher, Erkennen einer Datei), geht diese Liste durch.
+- `BAUTEILE = (PLATTE, ANALYSE, SCHNEE_WIND, BALKENSYSTEM, BALKENSYSTEM3D, BALKENSY…` – Die Bauteilarten, in der Reihenfolge von Baum, Bericht und Rechnung – ein Balkensystem liest Werte der Platten und Analysen, also kommt es nach ihnen, das Erdbeben ebenso; die Nachweise einer Analyse koennen Stellen eines Balkensystems lesen, darum baut sie sie im zweiten Gang ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart.danach]]). Eine Verbindung kann Stabenden eines Balkensystems lesen und kommt nach ihnen. Decke, Durchstanzen, Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erddruck lesen nichts von den anderen, Schnee und Wind auch nicht – sie stehen vor den Tragwerken, die ihre Lasten tragen. Ein Fundament und eine Stützmauer binden einen Grundbruch und Setzungen; sie stehen gleich hinter ihnen ([[opencivil.projekt.aufbau.bindung|bindung]]), nach den freien. Wer alle Bauteile durchgeht (Lesen, Kennungen, Aufbau, Zwischenspeicher, Erkennen einer Datei), geht diese Liste durch.
 
 ## Braucht
 

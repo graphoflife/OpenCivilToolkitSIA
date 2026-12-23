@@ -31,4 +31,54 @@ SAETZE: Dict[str, str] = {
     "Wie der Druck der Stütze in die Fussplatte geht":
         "Come la compressione [Stütze:del] passa [Fussplatte:nel]",
     "Wie die Querkraft in den Beton kommt": "Come [Querkraft:il] passa [Beton:nel]",
+    "Das System, dessen Stabenden Kombinationen dieser Verbindung geben – leer: keines":
+        (
+            "Il sistema le cui estremità [Stab:dei] danno combinazioni di questo collegamento – "
+            "vuoto: nessuno"),
+    "Die Kräfte stehen da, sobald die Verbindung rechnet.":
+        "Le forze compaiono non appena il collegamento si calcola.",
+    (
+        "Je Kombination der Tragsicherheit die Kräfte an den gewählten Stabenden. Jede ist eine "
+        "Kombination dieser Verbindung, neben denen von Hand; gezeigt wird die massgebende."):
+        (
+            "Per ogni combinazione di [Tragsicherheit:sg], le forze alle estremità scelte "
+            "[Stab:dei]. Ognuna è una combinazione di questo collegamento, accanto a quelle "
+            "inserite a mano; è mostrata quella determinante."),
+    "Kein System gewählt – die Verbindung rechnet nur ihre eigenen Kombinationen.":
+        "Nessun sistema scelto – il collegamento calcola solo le proprie combinazioni.",
+    "Kombinationen aus dem Balkensystem": "Combinazioni [Balkensystem:dal]",
+    "Stabende": "Estremità [Stab:del]",
+    "Stossartig": "Urto",
+    (
+        "Wo sitzt diese Verbindung? Ein Klick auf einen Kreis nimmt das Stabende dazu, noch einer "
+        "nimmt es weg. Mehrere, wenn derselbe Anschluss mehrmals vorkommt."):
+        (
+            "Dove si trova questo collegamento? Un clic su un cerchio aggiunge l’estremità "
+            "[Stab:del], un secondo la toglie. Più di una, se lo stesso collegamento si ripete."),
+    (
+        "das Gelenk der Verbindung liegt im Knoten des Systems. Trägt sie kein Moment, braucht der"
+        " Stab dort ein Gelenk oder ein freies Lager; sonst rechnet sie nicht und sagt, wie gross "
+        "das Moment ist"):
+        (
+            "[Gelenk:il] del collegamento si trova [Knoten:nel] del sistema. Se non porta "
+            "[Moment:nessun], lì serve [Gelenk:un] [Stab:nel] o [Auflager:un] libero; altrimenti non "
+            "si calcola e dice quanto vale [Moment:il]"),
+    "gilt nur für eine Kombination von Hand": "vale solo per una combinazione inserita a mano",
+    "längs des Stegs, beim Stützenfuss je nach Wahl auch längs der Flansche":
+        "lungo [Steg:il]; per [Stützenfuss:il], a scelta anche lungo [Flansch:i]",
+    "nur die der Tragsicherheit, auch die, die sich selbst bilden":
+        "solo quelle di [Tragsicherheit:sg], anche quelle che si formano da sole",
+    (
+        "vom Knoten in den Stab hinein geschaut, unten ist die gestrichelte Faser: M mit Zug unten"
+        " positiv"):
+        (
+            "visto [Knoten:dal] verso l’interno [Stab:del], con la fibra tratteggiata in basso: M "
+            "positivo con trazione in basso"),
+    "{stab} – gelöscht": "{stab} – eliminata",
+    (
+        "der Schnitt gleich neben dem Knoten. Es zählen nur die Kräfte dieses Stabs, nicht, was "
+        "sonst am Knoten zieht oder drückt"):
+        (
+            "il punto subito accanto [Knoten:al]. Contano solo le forze di questa [Stab:sg], non "
+            "ciò che altrimenti tira o spinge [Knoten:nel]"),
 }

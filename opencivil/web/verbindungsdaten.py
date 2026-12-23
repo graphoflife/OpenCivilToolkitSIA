@@ -38,7 +38,8 @@ from opencivil.web.anzeige import si, zahlformel, zeile
 
 def leer(meldungen: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Eine Verbindung, die nicht rechnet: nur die Meldungen, warum."""
-    return {"sichten": [], "legende": [], "nicht_geprueft": [], "meldungen": meldungen}
+    return {"sichten": [], "legende": [], "nicht_geprueft": [], "meldungen": meldungen,
+            "aus_system": None}
 
 
 def trotzdem(eintrag: VerbindungEintrag) -> Dict[str, Any]:
@@ -55,9 +56,25 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     """Was die Zeichnung einer Verbindung braucht."""
     teil = aufbau.bauteil(kennung)
     befund: Optional[Verbindungsbefund] = loesung.befunde.get(teil.objekt.rechnung.id)
+    aus = {"aus_system": _aus_system(teil)}
     if befund is None:
-        return {**leer([]), **trotzdem(teil.eintrag)}
-    return {**leer([]), **_bild(befund.form), "legende": _legende(teil.objekt, befund)}
+        return {**leer([]), **trotzdem(teil.eintrag), **aus}
+    return {**leer([]), **_bild(befund.form), "legende": _legende(teil.objekt, befund), **aus}
+
+
+def _aus_system(teil: Any) -> Optional[Dict[str, Any]]:
+    """
+    Was die Kachel «Aus dem Balkensystem» zeigt -- ``None`` ohne System: zu
+    welcher Wahl es gehört (nach einer anderen gilt es nicht mehr), die grauen
+    Sätze, wie viele Kombinationen gerechnet sind, und die äussersten in kN und kNm.
+    """
+    von = teil.aus_system
+    if von is None:
+        return None
+    return {"wahl": teil.eintrag.von_stabenden.als_dict(), "hinweise": von.hinweise,
+            "anzahl": len(von.kraefte), "mit_moment": von.mit_moment,
+            "kraefte": [{"name": name, **{z: getattr(k, z) / 1e3 for z in ("V", "N", "M")}}
+                        for name, k in von.aeusserste()]}
 
 
 def _legende(verbindung: Any, befund: Verbindungsbefund) -> List[list]:

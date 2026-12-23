@@ -1,5 +1,5 @@
 ---
-erzeugt: e748bad02b07
+erzeugt: 8611768baa67
 art: formel
 tags: [formel]
 ---
@@ -33,6 +33,11 @@ $$
   &= 112.53\,\mathrm{cm}^{2}
 \end{aligned}
 $$
+
+## Gebraucht von
+
+- [[Dehnsteifigkeit]]
+- [[Eigengewicht eines Stabs]]
 
 ## Im Code
 

@@ -42,9 +42,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import T, aufgezaehlt, verbunden
+from opencivil.core.sprache import T
 from opencivil.core.nachweis import Sammlung
-from opencivil.core.wert import kennung_aus
 from opencivil.einwirkungen.kombinationen import Grenzzustand
 from opencivil.projekt.aus_system import Stabwahl
 from opencivil.projekt.eintraege import abgeleiteter_fallname
@@ -54,6 +53,9 @@ from opencivil.projekt.staebe import Querschnittsart
 from opencivil.stabwerk.stellen import Stelle, Stellenherleitung, massgebende_stellen
 
 from opencivil.projekt.aufbau.kern import SPANNUNGEN, Aufbau
+from opencivil.projekt.aufbau.systemkombinationen import (
+    benannt, gewaehltes, kein_stab_mehr, kombinationen, ohne_tragsicherheit,
+)
 
 
 @dataclass
@@ -89,9 +91,7 @@ class AusDemSystem:
     @property
     def hinweise(self) -> List[str]:
         """Was grau an der Analyse steht, je ein Satz: warum kein Lastfall kommt, was fehlt."""
-        fehlen = (T("{staebe} {n:ist|sind} im System kein Stab mehr.",
-                    staebe=aufgezaehlt(self.fehlen), n=len(self.fehlen)) if self.fehlen else "")
-        return [s for s in (self.ohne, fehlen) if s]
+        return [s for s in (self.ohne, kein_stab_mehr(self.fehlen) if self.fehlen else "") if s]
 
     def gibt(self, art: Grenzzustand) -> bool:
         """Ob das System Kombinationen dieser Art hat -- dann schaetzt die Analyse sie nicht."""
@@ -150,11 +150,6 @@ _WAHL = {Stabwahl.MIT_QUERSCHNITT: T("die Stäbe mit dieser Querschnittsanalyse 
          Stabwahl.GEWAEHLT: T("die gewählten Stäbe")}
 
 
-def _rechnet_nicht(name: str) -> str:
-    """Der graue Satz, wenn das Balkensystem ``name`` nicht rechnet."""
-    return T("Das Balkensystem «{name}» rechnet nicht – warum, steht bei ihm.", name=name)
-
-
 def aus_dem_system(eintrag: QuerschnittsanalyseEintrag, aufbau: Aufbau,
                    arten: Sequence[Grenzzustand]) -> Optional[AusDemSystem]:
     """
@@ -165,13 +160,10 @@ def aus_dem_system(eintrag: QuerschnittsanalyseEintrag, aufbau: Aufbau,
     wahl = eintrag.aus_system
     if not wahl.system:
         return None
-    teil = aufbau.teile.get(wahl.system)
+    system = gewaehltes(aufbau, wahl.system)
+    teil = system.teil
     if teil is None:
-        unfertig = aufbau.unfertige.get(wahl.system)
-        if unfertig is None:
-            return AusDemSystem("", wahl.stabwahl, ohne=T("Das gewählte Balkensystem gibt es "
-                                                          "nicht mehr – ein anderes wählen."))
-        return AusDemSystem(unfertig.name, wahl.stabwahl, ohne=_rechnet_nicht(unfertig.name))
+        return AusDemSystem(system.name, wahl.stabwahl, ohne=system.ohne)
     staebe, fehlen = _staebe(eintrag, teil.eintrag)
     namen = {q.kennung: q.name for q in teil.eintrag.querschnitte}
     aus = AusDemSystem(teil.name, wahl.stabwahl, staebe=staebe, fehlen=fehlen,
@@ -181,24 +173,16 @@ def aus_dem_system(eintrag: QuerschnittsanalyseEintrag, aufbau: Aufbau,
         aus.ohne = (T("Im System hat noch kein Stab «{name}» als Querschnitt.", name=eintrag.name)
                     if wahl.stabwahl is Stabwahl.MIT_QUERSCHNITT else T("Noch kein Stab gewählt."))
         return aus
-    befund = aufbau.befund_im_aufbau(teil)
-    if befund is None or not befund.ergebnis.faelle:
-        aus.ohne = _rechnet_nicht(teil.name)
-        return aus
-    kombinationen: Dict[Grenzzustand, List[Tuple[str, Any]]] = {}
-    for k in befund.gerechnet.kombinationen:
-        kombinationen.setdefault(k.art, []).append((k.name, befund.verlaeufe(k.name)))
-    aus.ungenutzt = [art for art in Grenzzustand if art in kombinationen and art not in arten]
-    if not kombinationen:
-        aus.ohne = T("Das Balkensystem «{name}» hat noch keine Kombination.", name=teil.name)
+    je_art, aus.ohne = kombinationen(aufbau, teil)
+    aus.ungenutzt = [art for art in Grenzzustand if art in je_art and art not in arten]
+    if aus.ohne:
         return aus
     vergeben = [f.name for liste in (eintrag.lastfaelle, *(getattr(eintrag, s.liste).faelle
                                                            for s in SPANNUNGEN)) for f in liste]
-    aus.stellen = {art: _benannt(massgebende_stellen(kombinationen[art], staebe), vergeben)
-                   for art in arten if art in kombinationen}
+    aus.stellen = {art: benannt(massgebende_stellen(je_art[art], staebe), vergeben)
+                   for art in arten if art in je_art}
     if not aus.gibt(Grenzzustand.TRAGSICHERHEIT):
-        aus.ohne = T("Das Balkensystem «{name}» hat noch keine Kombination der Tragsicherheit.",
-                     name=teil.name)
+        aus.ohne = ohne_tragsicherheit(teil.name)
     elif not aus.stellen[Grenzzustand.TRAGSICHERHEIT]:
         aus.ohne = T("In keiner Kombination der Tragsicherheit wirkt auf diese Stäbe eine "
                      "Schnittgrösse.")
@@ -220,21 +204,3 @@ def _staebe(eintrag: QuerschnittsanalyseEintrag, system: Any) -> Tuple[List[str]
     eigene = {q.kennung for q in system.querschnitte
               if q.art is Querschnittsart.ANALYSE and q.bezug == eintrag.kennung}
     return [l.kennung for l in traegt if l.querschnitt in eigene], []
-
-
-def _benannt(stellen: List[Stelle], vergeben: List[str]) -> List[Tuple[str, Stelle]]:
-    """
-    Je Stelle ihr Name als Lastfall. Die Nachweise fuehren einen Lastfall
-    unter der Kennung seines Namens (:func:`~opencivil.core.wert.kennung_aus`);
-    gaebe es die schon, bekommt er eine Nummer dazu.
-    """
-    belegt = {kennung_aus(n) for n in vergeben}
-    heraus = []
-    for s in stellen:
-        name, n = s.name, 1
-        while kennung_aus(name) in belegt:
-            n += 1
-            name = verbunden((s.name, f"({n})"), " ")
-        belegt.add(kennung_aus(name))
-        heraus.append((name, s))
-    return heraus

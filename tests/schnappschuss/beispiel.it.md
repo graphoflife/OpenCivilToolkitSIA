@@ -1,6 +1,6 @@
 # Beispiel
 
-496 calcoli eseguiti, 644 valori determinati.
+534 calcoli eseguiti, 714 valori determinati.
 
 ## Sviluppo
 
@@ -4038,6 +4038,833 @@ $$
 | $\sum F_z$ | $-25.936$ | $25.936$ | $0.000$ | kN |
 | $\sum M_0$ | $-201.327$ | $201.327$ | $0.000$ | kNm |
 
+### Sistema di travi: Telaio in acciaio
+
+**Area della sezione, «HEA 200» (HEA 200, attorno a y, l’asse forte)**
+
+$$
+\begin{aligned}
+  A_{\text{Q1}} &= 2 \cdot b_{\text{Q1}} \cdot t_{f,\text{Q1}} + \left(h_{\text{Q1}} - 2 \cdot t_{f,\text{Q1}}\right) \cdot t_{w,\text{Q1}} + 4 \cdot 0.2146 \cdot \left(r_{\text{Q1}}\right)^{2} \\
+  &= 2 \cdot 200\,\mathrm{mm} \cdot 10\,\mathrm{mm} + \left(190\,\mathrm{mm} - 2 \cdot 10\,\mathrm{mm}\right) \cdot 6.5\,\mathrm{mm} + 4 \cdot 0.2146 \cdot \left(18\,\mathrm{mm}\right)^{2} \\
+  &= 53.83\,\mathrm{cm}^{2}
+\end{aligned}
+$$
+
+**Momento d’inerzia attorno a y, «HEA 200» (HEA 200, attorno a y, l’asse forte)**
+
+$$
+\begin{aligned}
+  I_{y,\text{Q1}} &= \frac{t_{w,\text{Q1}} \cdot \left(h_{\text{Q1}} - 2 \cdot t_{f,\text{Q1}}\right)^{3}}{12} + \frac{b_{\text{Q1}} \cdot \left(t_{f,\text{Q1}}\right)^{3}}{6} + \frac{b_{\text{Q1}} \cdot t_{f,\text{Q1}} \cdot \left(h_{\text{Q1}} - t_{f,\text{Q1}}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(r_{\text{Q1}}\right)^{4} + 0.2146 \cdot \left(r_{\text{Q1}}\right)^{2} \cdot \left(\frac{h_{\text{Q1}}}{2} - t_{f,\text{Q1}} - 0.2234 \cdot r_{\text{Q1}}\right)^{2}\right) \\
+  &= \frac{6.5\,\mathrm{mm} \cdot \left(190\,\mathrm{mm} - 2 \cdot 10\,\mathrm{mm}\right)^{3}}{12} + \frac{200\,\mathrm{mm} \cdot \left(10\,\mathrm{mm}\right)^{3}}{6} + \frac{200\,\mathrm{mm} \cdot 10\,\mathrm{mm} \cdot \left(190\,\mathrm{mm} - 10\,\mathrm{mm}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(18\,\mathrm{mm}\right)^{4} + 0.2146 \cdot \left(18\,\mathrm{mm}\right)^{2} \cdot \left(\frac{190\,\mathrm{mm}}{2} - 10\,\mathrm{mm} - 0.2234 \cdot 18\,\mathrm{mm}\right)^{2}\right) \\
+  &= 3692.15\,\mathrm{cm}^{4}
+\end{aligned}
+$$
+
+**Area della sezione, «IPE 300» (IPE 300, attorno a y, l’asse forte)**
+
+$$
+\begin{aligned}
+  A_{\text{Q2}} &= 2 \cdot b_{\text{Q2}} \cdot t_{f,\text{Q2}} + \left(h_{\text{Q2}} - 2 \cdot t_{f,\text{Q2}}\right) \cdot t_{w,\text{Q2}} + 4 \cdot 0.2146 \cdot \left(r_{\text{Q2}}\right)^{2} \\
+  &= 2 \cdot 150\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} + \left(300\,\mathrm{mm} - 2 \cdot 10.7\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} + 4 \cdot 0.2146 \cdot \left(15\,\mathrm{mm}\right)^{2} \\
+  &= 53.81\,\mathrm{cm}^{2}
+\end{aligned}
+$$
+
+**Momento d’inerzia attorno a y, «IPE 300» (IPE 300, attorno a y, l’asse forte)**
+
+$$
+\begin{aligned}
+  I_{y,\text{Q2}} &= \frac{t_{w,\text{Q2}} \cdot \left(h_{\text{Q2}} - 2 \cdot t_{f,\text{Q2}}\right)^{3}}{12} + \frac{b_{\text{Q2}} \cdot \left(t_{f,\text{Q2}}\right)^{3}}{6} + \frac{b_{\text{Q2}} \cdot t_{f,\text{Q2}} \cdot \left(h_{\text{Q2}} - t_{f,\text{Q2}}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(r_{\text{Q2}}\right)^{4} + 0.2146 \cdot \left(r_{\text{Q2}}\right)^{2} \cdot \left(\frac{h_{\text{Q2}}}{2} - t_{f,\text{Q2}} - 0.2234 \cdot r_{\text{Q2}}\right)^{2}\right) \\
+  &= \frac{7.1\,\mathrm{mm} \cdot \left(300\,\mathrm{mm} - 2 \cdot 10.7\,\mathrm{mm}\right)^{3}}{12} + \frac{150\,\mathrm{mm} \cdot \left(10.7\,\mathrm{mm}\right)^{3}}{6} + \frac{150\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} \cdot \left(300\,\mathrm{mm} - 10.7\,\mathrm{mm}\right)^{2}}{2} + 4 \cdot \left(0.00755 \cdot \left(15\,\mathrm{mm}\right)^{4} + 0.2146 \cdot \left(15\,\mathrm{mm}\right)^{2} \cdot \left(\frac{300\,\mathrm{mm}}{2} - 10.7\,\mathrm{mm} - 0.2234 \cdot 15\,\mathrm{mm}\right)^{2}\right) \\
+  &= 8356.1\,\mathrm{cm}^{4}
+\end{aligned}
+$$
+
+**Rigidezza assiale, «HEA 200» in S355**
+
+$$
+EA_{\text{Q1}} = E_a \cdot A_{\text{Q1}} = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 53.83\,\mathrm{cm}^{2} = 1130\,\mathrm{MN}
+$$
+
+**Rigidezza flessionale, «HEA 200» in S355**
+
+$$
+EI_{\text{Q1}} = E_a \cdot I_{y,\text{Q1}} = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 3692.15\,\mathrm{cm}^{4} = 7754\,\mathrm{kNm}^{2}
+$$
+
+**Accelerazione di gravità per il peso proprio (secondo l’utente)**
+
+$$
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+$$
+
+**Peso proprio, «HEA 200» in S355**
+
+$$
+g_{k,\text{Q1}} = \rho_a \cdot g \cdot A_{\text{Q1}} = 7850\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} \cdot 53.83\,\mathrm{cm}^{2} = 0.42\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Rigidezza assiale, «IPE 300» in S355**
+
+$$
+EA_{\text{Q2}} = E_a \cdot A_{\text{Q2}} = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 53.81\,\mathrm{cm}^{2} = 1130\,\mathrm{MN}
+$$
+
+**Rigidezza flessionale, «IPE 300» in S355**
+
+$$
+EI_{\text{Q2}} = E_a \cdot I_{y,\text{Q2}} = 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 8356.1\,\mathrm{cm}^{4} = 17548\,\mathrm{kNm}^{2}
+$$
+
+**Peso proprio, «IPE 300» in S355**
+
+$$
+g_{k,\text{Q2}} = \rho_a \cdot g \cdot A_{\text{Q2}} = 7850\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} \cdot 53.81\,\mathrm{cm}^{2} = 0.42\,\mathrm{kN}/\mathrm{m}
+$$
+
+> **Ipotesi:** Rigidezza: E\_cm del calcestruzzo, E\_a dell’acciaio da costruzione o l’E di un materiale proprio; per una sezione da una piastra o da un’analisi della sezione, a scelta il suo E\_eq con N e M, una rigidezza secante (SIA 262:2025, 4.1.4.1.2). Calcolato sulla sezione non fessurata, come la norma lo prevede di regola per l’analisi (4.1.4.1.3), ma senza l’armatura e senza deformazione a taglio. Equilibrio sul sistema indeformato (teoria del 1° ordine): ciò vale finché gli effetti del 2° ordine restano piccoli (4.1.3.2.2). Gli elementi compressi snelli vanno verificati secondo 4.3.7; un’inclinazione secondo 4.1.3.2.3, (17) si può applicare come un carico orizzontale.
+
+> **Ipotesi:** La freccia w si misura dagli appoggi (SIA 262:2025, 4.4.3.1.1), per uno sbalzo sul doppio della lunghezza (SIA 260:2013, 1.2.2). I nodi nella campata non la interrompono. Se a un nodo è collegato un altro elemento, vale la lettura più severa: la campata fino a esso o quella che lo supera (per impostazione, non verificato nella norma). w vale a breve termine, con l’E inserito e la sezione non fessurata, per il calcestruzzo il limite inferiore (SIA 262:2025, 4.4.3.2.2); le fessure e la viscosità non sono considerate.
+
+**Barre**
+
+| Asta | Nodi | $L\ [\mathrm{m}]$ | $\alpha\ [°]$ | Sezione | $EA\ [\mathrm{MN}]$ | $EI\ [\mathrm{kNm}^{2}]$ | Cerniera | Appoggio lineare |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | K1 – K2 | $4.000$ | $90.0$ | HEA 200 | $1130$ | $7754$ | – | – |
+| L2 | K2 – K3 | $6.000$ | $0.0$ | IPE 300 | $1130$ | $17548$ | entrambi | – |
+| L3 | K4 – K3 | $4.000$ | $90.0$ | HEA 200 | $1130$ | $7754$ | – | – |
+
+**Appoggio**
+
+| Appoggio | Nodi | $x$ | $z$ | $\varphi$ |
+| ---: | ---: | ---: | ---: | ---: |
+| A1 | K1 | fissa | fissa | fissa |
+| A2 | K4 | fissa | fissa | fissa |
+
+#### Combinazioni dalle azioni
+
+I carichi permanenti agiscono tutti con 1.35 o tutti con 0.8 (SIA 260:2013, tabella 1). Tra quelli variabili domina sempre uno solo, gli altri lo accompagnano con ψ₀; quello che scarica viene omesso. Nel nome il dominante viene per primo. Per la neve, il vento e la temperatura agisce sempre solo un caso di carico.
+
+**Sicurezza strutturale** *(SIA 260:2013, 4.4.3.4, eq. (16))*
+
+$$
+E_d = E\left\{\gamma_G \cdot G_k,\ \gamma_{Q1} \cdot Q_{k1},\ \psi_{0i} \cdot Q_{ki}\right\}
+$$
+
+**Efficienza funzionale, raro** *(SIA 260:2013, 4.4.4.4, eq. (20))*
+
+$$
+E_d = E\left\{G_k,\ Q_{k1},\ \psi_{0i} \cdot Q_{ki}\right\}
+$$
+
+**Efficienza funzionale, frequente** *(SIA 260:2013, 4.4.4.4, eq. (21))*
+
+$$
+E_d = E\left\{G_k,\ \psi_{11} \cdot Q_{k1},\ \psi_{2i} \cdot Q_{ki}\right\}
+$$
+
+**Efficienza funzionale, quasi permanente** *(SIA 260:2013, 4.4.4.4, eq. (22))*
+
+$$
+E_d = E\left\{G_k,\ \psi_{2i} \cdot Q_{ki}\right\}
+$$
+
+**Fattori per caso di carico (SIA 260:2013, tabella 2)**
+
+| Caso di carico | Azione | $\gamma$ | $\psi_0$ | $\psi_1$ | $\psi_2$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| Peso proprio | permanente | $1.35\ /\ 0.80$ | – | – | – |
+| Sovraccarico | permanente | $1.35\ /\ 0.80$ | – | – | – |
+| Carico utile | Carico utile, abitazione | $1.50$ | $0.70$ | $0.50$ | $0.30$ |
+
+**Combinazioni: Sicurezza strutturale**
+
+| Combinazione | Peso proprio | Sovraccarico | Carico utile |
+| ---: | ---: | ---: | ---: |
+| SLU: solo carichi permanenti | $1.35$ | $1.35$ | – |
+| SLU: Carico utile | $1.35$ | $1.35$ | $1.50$ |
+| SLU favorevole: solo carichi permanenti | $0.80$ | $0.80$ | – |
+| SLU favorevole: Carico utile | $0.80$ | $0.80$ | $1.50$ |
+
+**Combinazioni: Efficienza funzionale, raro**
+
+| Combinazione | Peso proprio | Sovraccarico | Carico utile |
+| ---: | ---: | ---: | ---: |
+| SLE raro: solo carichi permanenti | $1.00$ | $1.00$ | – |
+| SLE raro: Carico utile | $1.00$ | $1.00$ | $1.00$ |
+
+**Combinazioni: Efficienza funzionale, frequente**
+
+| Combinazione | Peso proprio | Sovraccarico | Carico utile |
+| ---: | ---: | ---: | ---: |
+| SLE frequente: solo carichi permanenti | $1.00$ | $1.00$ | – |
+| SLE frequente: Carico utile | $1.00$ | $1.00$ | $0.50$ |
+
+**Combinazioni: Efficienza funzionale, quasi permanente**
+
+| Combinazione | Peso proprio | Sovraccarico | Carico utile |
+| ---: | ---: | ---: | ---: |
+| SLE quasi permanente: solo carichi permanenti | $1.00$ | $1.00$ | – |
+| SLE quasi permanente: Carico utile | $1.00$ | $1.00$ | $0.30$ |
+
+**Matrice di rigidezza di un’asta, nei suoi assi**
+
+$$
+\mathbf{k} = \begin{bmatrix} \frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0 \\ 0 & \frac{12EI}{L^3} & \frac{6EI}{L^2} & 0 & -\frac{12EI}{L^3} & \frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{4EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{2EI}{L} \\ -\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0 \\ 0 & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 & \frac{12EI}{L^3} & -\frac{6EI}{L^2} \\ 0 & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix}
+$$
+
+**Dagli assi del sistema a quelli dell’asta**
+
+$$
+\mathbf{d} = \mathbf{T} \cdot \mathbf{d}_{glob} \qquad \mathbf{T} = \begin{bmatrix} \mathbf{R} & \mathbf{0} \\ \mathbf{0} & \mathbf{R} \end{bmatrix} \qquad \mathbf{R} = \begin{bmatrix} \cos\alpha & \sin\alpha & 0 \\ -\sin\alpha & \cos\alpha & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+**Forze nodali equivalenti in lavoro dei carichi su un’asta**
+
+$$
+f_i = \int_0^L N_i(x) \cdot p(x)\,\mathrm{d}x + \int_0^L N_i'(x) \cdot m(x)\,\mathrm{d}x + \sum_j N_i(a_j) \cdot P_j + \sum_j N_i'(a_j) \cdot M_j
+$$
+
+**Matrice di rigidezza globale e sistema di equazioni**
+
+$$
+\mathbf{K} = \sum_{\text{Stäbe}} \mathbf{T}^{\mathsf{T}} \cdot \mathbf{k} \cdot \mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}
+$$
+
+Una cerniera dà all’estremità dell’asta una propria rotazione come incognita; il nodo ruota indipendentemente.
+
+**Matrice di rigidezza L1, L = 4.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L1}} = \begin{bmatrix} 282614 & 0 & 0 & -282614 & 0 & 0 \\ 0 & 1454 & 2908 & 0 & -1454 & 2908 \\ 0 & 2908 & 7754 & 0 & -2908 & 3877 \\ -282614 & 0 & 0 & 282614 & 0 & 0 \\ 0 & -1454 & -2908 & 0 & 1454 & -2908 \\ 0 & 2908 & 3877 & 0 & -2908 & 7754 \end{bmatrix}
+$$
+
+**Matrice di rigidezza L2, L = 6.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L2}} = \begin{bmatrix} 188342 & 0 & 0 & -188342 & 0 & 0 \\ 0 & 974.9 & 2925 & 0 & -974.9 & 2925 \\ 0 & 2925 & 11699 & 0 & -2925 & 5849 \\ -188342 & 0 & 0 & 188342 & 0 & 0 \\ 0 & -974.9 & -2925 & 0 & 974.9 & -2925 \\ 0 & 2925 & 5849 & 0 & -2925 & 11699 \end{bmatrix}
+$$
+
+**Matrice di rigidezza L3, L = 4.000 m (kN, m)**
+
+$$
+\mathbf{k}_{\text{L3}} = \begin{bmatrix} 282614 & 0 & 0 & -282614 & 0 & 0 \\ 0 & 1454 & 2908 & 0 & -1454 & 2908 \\ 0 & 2908 & 7754 & 0 & -2908 & 3877 \\ -282614 & 0 & 0 & 282614 & 0 & 0 \\ 0 & -1454 & -2908 & 0 & 1454 & -2908 \\ 0 & 2908 & 3877 & 0 & -2908 & 7754 \end{bmatrix}
+$$
+
+**Sollecitazioni dalle forze alle estremità dell’asta**
+
+$$
+N(0) = -s_{u,a} \qquad V(0) = s_{v,a} \qquad M(0) = -s_{\theta,a} \qquad \frac{\mathrm{d}N}{\mathrm{d}x} = -p_x \qquad \frac{\mathrm{d}V}{\mathrm{d}x} = p_y \qquad \frac{\mathrm{d}M}{\mathrm{d}x} = V - m
+$$
+
+**Linea elastica e spostamento longitudinale**
+
+$$
+v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}
+$$
+
+8 incognite: 1. u\_x(K2), 2. u\_z(K2), 3. φ(K2), 4. φ(L2, Inizio), 5. u\_x(K3), 6. u\_z(K3), 7. φ(K3), 8. φ(L2, Fine).
+
+**Matrice di rigidezza globale (kN, m)**
+
+$$
+\mathbf{K} = \begin{bmatrix} 189796 & 0 & 2908 & 0 & -188342 & 0 & 0 & 0 \\ 0 & 283589 & 0 & 2925 & 0 & -974.9 & 0 & 2925 \\ 2908 & 0 & 7754 & 0 & 0 & 0 & 0 & 0 \\ 0 & 2925 & 0 & 11699 & 0 & -2925 & 0 & 5849 \\ -188342 & 0 & 0 & 0 & 189796 & 0 & 2908 & 0 \\ 0 & -974.9 & 0 & -2925 & 0 & 283589 & 0 & -2925 \\ 0 & 0 & 0 & 0 & 2908 & 0 & 7754 & 0 \\ 0 & 2925 & 0 & 5849 & 0 & -2925 & 0 & 11699 \end{bmatrix}
+$$
+
+#### Inviluppo SLU
+
+Il valore più piccolo e il più grande tra 4 combinazioni, ciascuno con quella da cui proviene. Valori di combinazioni diverse non agiscono contemporaneamente.
+
+**Valori estremi**
+
+| Asta | Grandezza | minimo | $x\ [\mathrm{m}]$ | da | più grande | $x\ [\mathrm{m}]$ | da |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-90.4\ \mathrm{kN}$ | $0.00$ | SLU: Carico utile | $-20.2\ \mathrm{kN}$ | $4.00$ | SLU favorevole: solo carichi permanenti |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLU: solo carichi permanenti | $0.0\ \mathrm{kN}$ | $0.00$ | SLU: solo carichi permanenti |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLU: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | $0.00$ | SLU: solo carichi permanenti |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLU: solo carichi permanenti | $0.0\ \mathrm{kN}$ | $0.00$ | SLU: solo carichi permanenti |
+| L2 | $V$ | $-88.1\ \mathrm{kN}$ | $6.00$ | SLU: Carico utile | $88.1\ \mathrm{kN}$ | $0.00$ | SLU: Carico utile |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLU: solo carichi permanenti | $132.2\ \mathrm{kNm}$ | $3.00$ | SLU: Carico utile |
+| L3 | $N$ | $-90.4\ \mathrm{kN}$ | $0.00$ | SLU: Carico utile | $-20.2\ \mathrm{kN}$ | $4.00$ | SLU favorevole: solo carichi permanenti |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLU: solo carichi permanenti | $0.0\ \mathrm{kN}$ | $0.00$ | SLU: solo carichi permanenti |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLU: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | $0.00$ | SLU: solo carichi permanenti |
+
+**Reazioni vincolari, agenti sulla struttura portante**
+
+| Appoggio | Grandezza | minimo | da | più grande | da |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 (K1) | $R_x$ | $0.0\ \mathrm{kN}$ | SLU: solo carichi permanenti | $0.0\ \mathrm{kN}$ | SLU: solo carichi permanenti |
+| A1 (K1) | $R_z$ | $21.6\ \mathrm{kN}$ | SLU favorevole: solo carichi permanenti | $90.4\ \mathrm{kN}$ | SLU: Carico utile |
+| A1 (K1) | $M$ | $0.0\ \mathrm{kNm}$ | SLU: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | SLU: solo carichi permanenti |
+| A2 (K4) | $R_x$ | $0.0\ \mathrm{kN}$ | SLU: solo carichi permanenti | $0.0\ \mathrm{kN}$ | SLU: solo carichi permanenti |
+| A2 (K4) | $R_z$ | $21.6\ \mathrm{kN}$ | SLU favorevole: solo carichi permanenti | $90.4\ \mathrm{kN}$ | SLU: Carico utile |
+| A2 (K4) | $M$ | $0.0\ \mathrm{kNm}$ | SLU: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | SLU: solo carichi permanenti |
+
+#### Inviluppo SLE raro
+
+Il valore più piccolo e il più grande tra 2 combinazioni, ciascuno con quella da cui proviene. Valori di combinazioni diverse non agiscono contemporaneamente.
+
+**Valori estremi**
+
+| Asta | Grandezza | minimo | $x\ [\mathrm{m}]$ | da | più grande | $x\ [\mathrm{m}]$ | da |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-63.0\ \mathrm{kN}$ | $0.00$ | SLE raro: Carico utile | $-25.3\ \mathrm{kN}$ | $4.00$ | SLE raro: solo carichi permanenti |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLE raro: solo carichi permanenti | $0.0\ \mathrm{kN}$ | $0.00$ | SLE raro: solo carichi permanenti |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE raro: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE raro: solo carichi permanenti |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLE raro: solo carichi permanenti | $0.00\ \mathrm{mm}$ | $0.00$ | SLE raro: solo carichi permanenti |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLE raro: solo carichi permanenti | $0.0\ \mathrm{kN}$ | $0.00$ | SLE raro: solo carichi permanenti |
+| L2 | $V$ | $-61.3\ \mathrm{kN}$ | $6.00$ | SLE raro: Carico utile | $61.3\ \mathrm{kN}$ | $0.00$ | SLE raro: Carico utile |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE raro: solo carichi permanenti | $91.9\ \mathrm{kNm}$ | $3.00$ | SLE raro: Carico utile |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLE raro: solo carichi permanenti | $19.64\ \mathrm{mm}$ | $3.00$ | SLE raro: Carico utile |
+| L3 | $N$ | $-63.0\ \mathrm{kN}$ | $0.00$ | SLE raro: Carico utile | $-25.3\ \mathrm{kN}$ | $4.00$ | SLE raro: solo carichi permanenti |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLE raro: solo carichi permanenti | $0.0\ \mathrm{kN}$ | $0.00$ | SLE raro: solo carichi permanenti |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE raro: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE raro: solo carichi permanenti |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLE raro: solo carichi permanenti | $0.00\ \mathrm{mm}$ | $0.00$ | SLE raro: solo carichi permanenti |
+
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ | da |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $19.64$ | $306$ | SLE raro: Carico utile |
+
+**Reazioni vincolari, agenti sulla struttura portante**
+
+| Appoggio | Grandezza | minimo | da | più grande | da |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 (K1) | $R_x$ | $0.0\ \mathrm{kN}$ | SLE raro: solo carichi permanenti | $0.0\ \mathrm{kN}$ | SLE raro: solo carichi permanenti |
+| A1 (K1) | $R_z$ | $27.0\ \mathrm{kN}$ | SLE raro: solo carichi permanenti | $63.0\ \mathrm{kN}$ | SLE raro: Carico utile |
+| A1 (K1) | $M$ | $0.0\ \mathrm{kNm}$ | SLE raro: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | SLE raro: solo carichi permanenti |
+| A2 (K4) | $R_x$ | $0.0\ \mathrm{kN}$ | SLE raro: solo carichi permanenti | $0.0\ \mathrm{kN}$ | SLE raro: solo carichi permanenti |
+| A2 (K4) | $R_z$ | $27.0\ \mathrm{kN}$ | SLE raro: solo carichi permanenti | $63.0\ \mathrm{kN}$ | SLE raro: Carico utile |
+| A2 (K4) | $M$ | $0.0\ \mathrm{kNm}$ | SLE raro: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | SLE raro: solo carichi permanenti |
+
+#### Inviluppo SLE frequente
+
+Il valore più piccolo e il più grande tra 2 combinazioni, ciascuno con quella da cui proviene. Valori di combinazioni diverse non agiscono contemporaneamente.
+
+**Valori estremi**
+
+| Asta | Grandezza | minimo | $x\ [\mathrm{m}]$ | da | più grande | $x\ [\mathrm{m}]$ | da |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-45.0\ \mathrm{kN}$ | $0.00$ | SLE frequente: Carico utile | $-25.3\ \mathrm{kN}$ | $4.00$ | SLE frequente: solo carichi permanenti |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLE frequente: solo carichi permanenti | $0.0\ \mathrm{kN}$ | $0.00$ | SLE frequente: solo carichi permanenti |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE frequente: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE frequente: solo carichi permanenti |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLE frequente: solo carichi permanenti | $0.00\ \mathrm{mm}$ | $0.00$ | SLE frequente: solo carichi permanenti |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLE frequente: solo carichi permanenti | $0.0\ \mathrm{kN}$ | $0.00$ | SLE frequente: solo carichi permanenti |
+| L2 | $V$ | $-43.3\ \mathrm{kN}$ | $6.00$ | SLE frequente: Carico utile | $43.3\ \mathrm{kN}$ | $0.00$ | SLE frequente: Carico utile |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE frequente: solo carichi permanenti | $64.9\ \mathrm{kNm}$ | $3.00$ | SLE frequente: Carico utile |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLE frequente: solo carichi permanenti | $13.87\ \mathrm{mm}$ | $3.00$ | SLE frequente: Carico utile |
+| L3 | $N$ | $-45.0\ \mathrm{kN}$ | $0.00$ | SLE frequente: Carico utile | $-25.3\ \mathrm{kN}$ | $4.00$ | SLE frequente: solo carichi permanenti |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLE frequente: solo carichi permanenti | $0.0\ \mathrm{kN}$ | $0.00$ | SLE frequente: solo carichi permanenti |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE frequente: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE frequente: solo carichi permanenti |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLE frequente: solo carichi permanenti | $0.00\ \mathrm{mm}$ | $0.00$ | SLE frequente: solo carichi permanenti |
+
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ | da |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $13.87$ | $433$ | SLE frequente: Carico utile |
+
+**Reazioni vincolari, agenti sulla struttura portante**
+
+| Appoggio | Grandezza | minimo | da | più grande | da |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 (K1) | $R_x$ | $0.0\ \mathrm{kN}$ | SLE frequente: solo carichi permanenti | $0.0\ \mathrm{kN}$ | SLE frequente: solo carichi permanenti |
+| A1 (K1) | $R_z$ | $27.0\ \mathrm{kN}$ | SLE frequente: solo carichi permanenti | $45.0\ \mathrm{kN}$ | SLE frequente: Carico utile |
+| A1 (K1) | $M$ | $0.0\ \mathrm{kNm}$ | SLE frequente: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | SLE frequente: solo carichi permanenti |
+| A2 (K4) | $R_x$ | $0.0\ \mathrm{kN}$ | SLE frequente: solo carichi permanenti | $0.0\ \mathrm{kN}$ | SLE frequente: solo carichi permanenti |
+| A2 (K4) | $R_z$ | $27.0\ \mathrm{kN}$ | SLE frequente: solo carichi permanenti | $45.0\ \mathrm{kN}$ | SLE frequente: Carico utile |
+| A2 (K4) | $M$ | $0.0\ \mathrm{kNm}$ | SLE frequente: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | SLE frequente: solo carichi permanenti |
+
+#### Inviluppo SLE quasi permanente
+
+Il valore più piccolo e il più grande tra 2 combinazioni, ciascuno con quella da cui proviene. Valori di combinazioni diverse non agiscono contemporaneamente.
+
+**Valori estremi**
+
+| Asta | Grandezza | minimo | $x\ [\mathrm{m}]$ | da | più grande | $x\ [\mathrm{m}]$ | da |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-37.8\ \mathrm{kN}$ | $0.00$ | SLE quasi permanente: Carico utile | $-25.3\ \mathrm{kN}$ | $4.00$ | SLE quasi permanente: solo carichi permanenti |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti | $0.0\ \mathrm{kN}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti | $0.00\ \mathrm{mm}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti | $0.0\ \mathrm{kN}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti |
+| L2 | $V$ | $-36.1\ \mathrm{kN}$ | $6.00$ | SLE quasi permanente: Carico utile | $36.1\ \mathrm{kN}$ | $0.00$ | SLE quasi permanente: Carico utile |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti | $54.1\ \mathrm{kNm}$ | $3.00$ | SLE quasi permanente: Carico utile |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti | $11.56\ \mathrm{mm}$ | $3.00$ | SLE quasi permanente: Carico utile |
+| L3 | $N$ | $-37.8\ \mathrm{kN}$ | $0.00$ | SLE quasi permanente: Carico utile | $-25.3\ \mathrm{kN}$ | $4.00$ | SLE quasi permanente: solo carichi permanenti |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti | $0.0\ \mathrm{kN}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti | $0.00\ \mathrm{mm}$ | $0.00$ | SLE quasi permanente: solo carichi permanenti |
+
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ | da |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $11.56$ | $519$ | SLE quasi permanente: Carico utile |
+
+**Reazioni vincolari, agenti sulla struttura portante**
+
+| Appoggio | Grandezza | minimo | da | più grande | da |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 (K1) | $R_x$ | $0.0\ \mathrm{kN}$ | SLE quasi permanente: solo carichi permanenti | $0.0\ \mathrm{kN}$ | SLE quasi permanente: solo carichi permanenti |
+| A1 (K1) | $R_z$ | $27.0\ \mathrm{kN}$ | SLE quasi permanente: solo carichi permanenti | $37.8\ \mathrm{kN}$ | SLE quasi permanente: Carico utile |
+| A1 (K1) | $M$ | $0.0\ \mathrm{kNm}$ | SLE quasi permanente: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | SLE quasi permanente: solo carichi permanenti |
+| A2 (K4) | $R_x$ | $0.0\ \mathrm{kN}$ | SLE quasi permanente: solo carichi permanenti | $0.0\ \mathrm{kN}$ | SLE quasi permanente: solo carichi permanenti |
+| A2 (K4) | $R_z$ | $27.0\ \mathrm{kN}$ | SLE quasi permanente: solo carichi permanenti | $37.8\ \mathrm{kN}$ | SLE quasi permanente: Carico utile |
+| A2 (K4) | $M$ | $0.0\ \mathrm{kNm}$ | SLE quasi permanente: solo carichi permanenti | $0.0\ \mathrm{kNm}$ | SLE quasi permanente: solo carichi permanenti |
+
+Sono riportati per esteso i casi di carico, le combinazioni a mano e quelle che determinano qualcosa nell’intero sistema: il valore più piccolo o più grande di una sollecitazione o la freccia più severa. 6 altre figurano solo nelle tabelle qui sopra.
+
+#### Caso di carico «Peso proprio»
+
+**Vettore dei carichi (kN, kNm) e soluzione (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -2.112 \\ 0 \\ -1.267 \\ 0 \\ -2.112 \\ 0 \\ 1.267 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -7.475 \cdot 10^{-6} \\ 0 \\ -2.167 \cdot 10^{-4} \\ 0 \\ -7.475 \cdot 10^{-6} \\ 0 \\ 2.167 \cdot 10^{-4} \end{bmatrix}
+$$
+
+**Spostamenti dei nodi**
+
+| Nodi | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.01$ | $0.000$ |
+| K3 | $0.00$ | $-0.01$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Sollecitazioni alle estremità delle aste**
+
+| Asta | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-3.0$ | $0.0$ | $0.0$ | $-1.3$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $1.3$ | $0.0$ | $0.0$ | $-1.3$ | $0.0$ |
+| L3 | $-3.0$ | $0.0$ | $0.0$ | $-1.3$ | $0.0$ | $0.0$ |
+
+**Reazioni vincolari, agenti sulla struttura portante**
+
+| Appoggio | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $3.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $3.0$ | $0.0$ |
+
+**Valori estremi**
+
+| Asta | Grandezza | minimo | $x\ [\mathrm{m}]$ | più grande | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-3.0\ \mathrm{kN}$ | $0.00$ | $-1.3\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-1.3\ \mathrm{kN}$ | $6.00$ | $1.3\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $1.9\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.41\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-3.0\ \mathrm{kN}$ | $0.00$ | $-1.3\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $0.41$ | $14770$ |
+
+**Controllo dell’equilibrio (momento rispetto all’origine)**
+
+|  | Carichi | Appoggio | Somma |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-5.915$ | $5.915$ | $0.000$ | kN |
+| $\sum M_0$ | $-17.745$ | $17.745$ | $0.000$ | kNm |
+
+#### Caso di carico «Sovraccarico»
+
+**Vettore dei carichi (kN, kNm) e soluzione (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -24.00 \\ 0 \\ -24.00 \\ 0 \\ -24.00 \\ 0 \\ 24.00 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -8.492 \cdot 10^{-5} \\ 0 \\ -0.004103 \\ 0 \\ -8.492 \cdot 10^{-5} \\ 0 \\ 0.004103 \end{bmatrix}
+$$
+
+**Spostamenti dei nodi**
+
+| Nodi | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.08$ | $0.000$ |
+| K3 | $0.00$ | $-0.08$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Sollecitazioni alle estremità delle aste**
+
+| Asta | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-24.0$ | $0.0$ | $0.0$ | $-24.0$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $24.0$ | $0.0$ | $0.0$ | $-24.0$ | $0.0$ |
+| L3 | $-24.0$ | $0.0$ | $0.0$ | $-24.0$ | $0.0$ | $0.0$ |
+
+**Reazioni vincolari, agenti sulla struttura portante**
+
+| Appoggio | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $24.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $24.0$ | $0.0$ |
+
+**Valori estremi**
+
+| Asta | Grandezza | minimo | $x\ [\mathrm{m}]$ | più grande | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-24.0\ \mathrm{kN}$ | $0.00$ | $-24.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-24.0\ \mathrm{kN}$ | $6.00$ | $24.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $36.0\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $7.69\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-24.0\ \mathrm{kN}$ | $0.00$ | $-24.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $7.69$ | $780$ |
+
+**Controllo dell’equilibrio (momento rispetto all’origine)**
+
+|  | Carichi | Appoggio | Somma |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-48.000$ | $48.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-144.000$ | $144.000$ | $0.000$ | kNm |
+
+#### Caso di carico «Carico utile»
+
+**Vettore dei carichi (kN, kNm) e soluzione (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -36.00 \\ 0 \\ -36.00 \\ 0 \\ -36.00 \\ 0 \\ 36.00 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -1.274 \cdot 10^{-4} \\ 0 \\ -0.006155 \\ 0 \\ -1.274 \cdot 10^{-4} \\ 0 \\ 0.006155 \end{bmatrix}
+$$
+
+**Spostamenti dei nodi**
+
+| Nodi | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.13$ | $0.000$ |
+| K3 | $0.00$ | $-0.13$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Sollecitazioni alle estremità delle aste**
+
+| Asta | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-36.0$ | $0.0$ | $0.0$ | $-36.0$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $36.0$ | $0.0$ | $0.0$ | $-36.0$ | $0.0$ |
+| L3 | $-36.0$ | $0.0$ | $0.0$ | $-36.0$ | $0.0$ | $0.0$ |
+
+**Reazioni vincolari, agenti sulla struttura portante**
+
+| Appoggio | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $36.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $36.0$ | $0.0$ |
+
+**Valori estremi**
+
+| Asta | Grandezza | minimo | $x\ [\mathrm{m}]$ | più grande | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-36.0\ \mathrm{kN}$ | $0.00$ | $-36.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-36.0\ \mathrm{kN}$ | $6.00$ | $36.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $54.0\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $11.54\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-36.0\ \mathrm{kN}$ | $0.00$ | $-36.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $11.54$ | $520$ |
+
+**Controllo dell’equilibrio (momento rispetto all’origine)**
+
+|  | Carichi | Appoggio | Somma |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-72.000$ | $72.000$ | $0.000$ | kN |
+| $\sum M_0$ | $-216.000$ | $216.000$ | $0.000$ | kNm |
+
+#### Combinazione «SLU: Carico utile»
+
+1\.35 · Eigengewicht + 1.35 · Auflast + 1.5 · Nutzlast
+
+**Vettore dei carichi (kN, kNm) e soluzione (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -89.25 \\ 0 \\ -88.11 \\ 0 \\ -89.25 \\ 0 \\ 88.11 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -3.158 \cdot 10^{-4} \\ 0 \\ -0.01506 \\ 0 \\ -3.158 \cdot 10^{-4} \\ 0 \\ 0.01506 \end{bmatrix}
+$$
+
+**Spostamenti dei nodi**
+
+| Nodi | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.32$ | $0.000$ |
+| K3 | $0.00$ | $-0.32$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Sollecitazioni alle estremità delle aste**
+
+| Asta | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-90.4$ | $0.0$ | $0.0$ | $-88.1$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $88.1$ | $0.0$ | $0.0$ | $-88.1$ | $0.0$ |
+| L3 | $-90.4$ | $0.0$ | $0.0$ | $-88.1$ | $0.0$ | $0.0$ |
+
+**Reazioni vincolari, agenti sulla struttura portante**
+
+| Appoggio | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $90.4$ | $0.0$ |
+| A2 (K4) | $0.0$ | $90.4$ | $0.0$ |
+
+**Valori estremi**
+
+| Asta | Grandezza | minimo | $x\ [\mathrm{m}]$ | più grande | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-90.4\ \mathrm{kN}$ | $0.00$ | $-88.1\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-88.1\ \mathrm{kN}$ | $6.00$ | $88.1\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $132.2\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $28.24\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-90.4\ \mathrm{kN}$ | $0.00$ | $-88.1\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $28.24$ | $212$ |
+
+**Controllo dell’equilibrio (momento rispetto all’origine)**
+
+|  | Carichi | Appoggio | Somma |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-180.785$ | $180.785$ | $0.000$ | kN |
+| $\sum M_0$ | $-542.356$ | $542.356$ | $0.000$ | kNm |
+
+#### Combinazione «SLE raro: Carico utile»
+
+1 · Eigengewicht + 1 · Auflast + 1 · Nutzlast
+
+**Vettore dei carichi (kN, kNm) e soluzione (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -62.11 \\ 0 \\ -61.27 \\ 0 \\ -62.11 \\ 0 \\ 61.27 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -2.198 \cdot 10^{-4} \\ 0 \\ -0.01047 \\ 0 \\ -2.198 \cdot 10^{-4} \\ 0 \\ 0.01047 \end{bmatrix}
+$$
+
+**Spostamenti dei nodi**
+
+| Nodi | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.22$ | $0.000$ |
+| K3 | $0.00$ | $-0.22$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Sollecitazioni alle estremità delle aste**
+
+| Asta | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-63.0$ | $0.0$ | $0.0$ | $-61.3$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $61.3$ | $0.0$ | $0.0$ | $-61.3$ | $0.0$ |
+| L3 | $-63.0$ | $0.0$ | $0.0$ | $-61.3$ | $0.0$ | $0.0$ |
+
+**Reazioni vincolari, agenti sulla struttura portante**
+
+| Appoggio | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $63.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $63.0$ | $0.0$ |
+
+**Valori estremi**
+
+| Asta | Grandezza | minimo | $x\ [\mathrm{m}]$ | più grande | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-63.0\ \mathrm{kN}$ | $0.00$ | $-61.3\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-61.3\ \mathrm{kN}$ | $6.00$ | $61.3\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $91.9\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $19.64\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-63.0\ \mathrm{kN}$ | $0.00$ | $-61.3\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $19.64$ | $306$ |
+
+**Controllo dell’equilibrio (momento rispetto all’origine)**
+
+|  | Carichi | Appoggio | Somma |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-125.915$ | $125.915$ | $0.000$ | kN |
+| $\sum M_0$ | $-377.745$ | $377.745$ | $0.000$ | kNm |
+
+#### Combinazione «SLE frequente: Carico utile»
+
+1 · Eigengewicht + 1 · Auflast + 0.5 · Nutzlast
+
+**Vettore dei carichi (kN, kNm) e soluzione (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -44.11 \\ 0 \\ -43.27 \\ 0 \\ -44.11 \\ 0 \\ 43.27 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -1.561 \cdot 10^{-4} \\ 0 \\ -0.007397 \\ 0 \\ -1.561 \cdot 10^{-4} \\ 0 \\ 0.007397 \end{bmatrix}
+$$
+
+**Spostamenti dei nodi**
+
+| Nodi | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.16$ | $0.000$ |
+| K3 | $0.00$ | $-0.16$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Sollecitazioni alle estremità delle aste**
+
+| Asta | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-45.0$ | $0.0$ | $0.0$ | $-43.3$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $43.3$ | $0.0$ | $0.0$ | $-43.3$ | $0.0$ |
+| L3 | $-45.0$ | $0.0$ | $0.0$ | $-43.3$ | $0.0$ | $0.0$ |
+
+**Reazioni vincolari, agenti sulla struttura portante**
+
+| Appoggio | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $45.0$ | $0.0$ |
+| A2 (K4) | $0.0$ | $45.0$ | $0.0$ |
+
+**Valori estremi**
+
+| Asta | Grandezza | minimo | $x\ [\mathrm{m}]$ | più grande | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-45.0\ \mathrm{kN}$ | $0.00$ | $-43.3\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-43.3\ \mathrm{kN}$ | $6.00$ | $43.3\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $64.9\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $13.87\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-45.0\ \mathrm{kN}$ | $0.00$ | $-43.3\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $13.87$ | $433$ |
+
+**Controllo dell’equilibrio (momento rispetto all’origine)**
+
+|  | Carichi | Appoggio | Somma |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-89.915$ | $89.915$ | $0.000$ | kN |
+| $\sum M_0$ | $-269.745$ | $269.745$ | $0.000$ | kNm |
+
+#### Combinazione «SLE quasi permanente: Carico utile»
+
+1 · Eigengewicht + 1 · Auflast + 0.3 · Nutzlast
+
+**Vettore dei carichi (kN, kNm) e soluzione (m, rad)**
+
+$$
+\mathbf{F} = \begin{bmatrix} 0 \\ -36.91 \\ 0 \\ -36.07 \\ 0 \\ -36.91 \\ 0 \\ 36.07 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0 \\ -1.306 \cdot 10^{-4} \\ 0 \\ -0.006166 \\ 0 \\ -1.306 \cdot 10^{-4} \\ 0 \\ 0.006166 \end{bmatrix}
+$$
+
+**Spostamenti dei nodi**
+
+| Nodi | $u_x\ [\mathrm{mm}]$ | $u_z\ [\mathrm{mm}]$ | $\varphi\ [\mathrm{mrad}]$ |
+| ---: | ---: | ---: | ---: |
+| K1 | $0.00$ | $0.00$ | $0.000$ |
+| K2 | $0.00$ | $-0.13$ | $0.000$ |
+| K3 | $0.00$ | $-0.13$ | $0.000$ |
+| K4 | $0.00$ | $0.00$ | $0.000$ |
+
+**Sollecitazioni alle estremità delle aste**
+
+| Asta | $N_{a}\ [\mathrm{kN}]$ | $V_{a}\ [\mathrm{kN}]$ | $M_{a}\ [\mathrm{kNm}]$ | $N_{b}\ [\mathrm{kN}]$ | $V_{b}\ [\mathrm{kN}]$ | $M_{b}\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $-37.8$ | $0.0$ | $0.0$ | $-36.1$ | $0.0$ | $0.0$ |
+| L2 | $0.0$ | $36.1$ | $0.0$ | $0.0$ | $-36.1$ | $0.0$ |
+| L3 | $-37.8$ | $0.0$ | $0.0$ | $-36.1$ | $0.0$ | $0.0$ |
+
+**Reazioni vincolari, agenti sulla struttura portante**
+
+| Appoggio | $R_x\ [\mathrm{kN}]$ | $R_z\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: |
+| A1 (K1) | $0.0$ | $37.8$ | $0.0$ |
+| A2 (K4) | $0.0$ | $37.8$ | $0.0$ |
+
+**Valori estremi**
+
+| Asta | Grandezza | minimo | $x\ [\mathrm{m}]$ | più grande | $x\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | $N$ | $-37.8\ \mathrm{kN}$ | $0.00$ | $-36.1\ \mathrm{kN}$ | $4.00$ |
+| L1 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L1 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L1 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+| L2 | $N$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L2 | $V$ | $-36.1\ \mathrm{kN}$ | $6.00$ | $36.1\ \mathrm{kN}$ | $0.00$ |
+| L2 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $54.1\ \mathrm{kNm}$ | $3.00$ |
+| L2 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $11.56\ \mathrm{mm}$ | $3.00$ |
+| L3 | $N$ | $-37.8\ \mathrm{kN}$ | $0.00$ | $-36.1\ \mathrm{kN}$ | $4.00$ |
+| L3 | $V$ | $0.0\ \mathrm{kN}$ | $0.00$ | $0.0\ \mathrm{kN}$ | $0.00$ |
+| L3 | $M$ | $0.0\ \mathrm{kNm}$ | $0.00$ | $0.0\ \mathrm{kNm}$ | $0.00$ |
+| L3 | $w$ | $0.00\ \mathrm{mm}$ | $0.00$ | $0.00\ \mathrm{mm}$ | $0.00$ |
+
+**Freccia dagli appoggi**
+
+| Campata | $L\ [\mathrm{m}]$ | Asta | $x\ [\mathrm{m}]$ | $w\ [\mathrm{mm}]$ | $L/\vert w\vert $ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| L2 | $6.00$ | L2 | $3.00$ | $11.56$ | $519$ |
+
+**Controllo dell’equilibrio (momento rispetto all’origine)**
+
+|  | Carichi | Appoggio | Somma |  |
+| ---: | ---: | ---: | ---: | ---: |
+| $\sum F_x$ | $0.000$ | $0.000$ | $0.000$ | kN |
+| $\sum F_z$ | $-75.515$ | $75.515$ | $0.000$ | kN |
+| $\sum M_0$ | $-226.545$ | $226.545$ | $0.000$ | kNm |
+
 ### Piatto d’attacco: Trave su pilastro
 
 **Bulloni sovrapposti**
@@ -5099,6 +5926,434 @@ $$
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{967\,\mathrm{N}/\mathrm{mm}} = 1.52 \quad \Rightarrow \quad \text{soddisfatto}
 $$
+
+### Piatto d’attacco: Trave in un telaio in acciaio
+
+### Forze all’estremità dell’asta
+
+Dal sistema di travi «Telaio in acciaio»: L2 all’inizio e L2 alla fine. Per ogni combinazione di sicurezza strutturale, le sollecitazioni subito accanto al nodo; ognuna è una combinazione di questo collegamento.
+
+> **Ipotesi:** La cerniera del collegamento si trova nel nodo del sistema. Contano solo le forze di questa asta: ciò che altrimenti tira o spinge nel nodo, un carico, un apparecchio d’appoggio o un’altra asta, non passa per questo collegamento.
+
+> **Ipotesi:** V e M sono visti dal nodo verso l’interno dell’asta, con il lato della fibra tratteggiata in basso: alla fine dell’asta, V cambia segno.
+
+**Le forze estreme**
+
+| Combinazione | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| SLU: Carico utile, L2 all’inizio | $88.11$ | $0.00$ |
+
+Questi sono i valori estremi. Sono calcolate tutte le 8.
+
+**Bulloni sovrapposti**
+
+$$
+n_1 = 3
+$$
+
+**Distanza verticale dei bulloni** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Distanza dal bordo nella lamiera in alto e in basso** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Distanza nella lamiera fino alla sua estremità** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+e_2 = 40\,\mathrm{mm}
+$$
+
+**Distanza nell’anima fino all’estremità della trave** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+e_T = 40\,\mathrm{mm}
+$$
+
+**Spessore del piatto d’attacco**
+
+$$
+t = 10\,\mathrm{mm}
+$$
+
+**Gioco tra la trave e l’elemento costruttivo portante**
+
+$$
+g = 10\,\mathrm{mm}
+$$
+
+**Spessore della saldatura d’angolo, su ogni lato della lamiera**
+
+$$
+a = 6\,\mathrm{mm}
+$$
+
+**Resistenza alla trazione del metallo d’apporto** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Forma
+
+IPE 300 su HEA 200, ala del pilastro: un piatto d’attacco con 3 bulloni M20 8.8, con una sola superficie di taglio.
+
+**Altezza della lamiera**
+
+$$
+h_p = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1 = \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 200\,\mathrm{mm}
+$$
+
+**Braccio di leva tra la saldatura e i bulloni** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+z = g + e_T = 10\,\mathrm{mm} + 40\,\mathrm{mm} = 50\,\mathrm{mm}
+$$
+
+> **Ipotesi:** La cerniera può trovarsi presso la saldatura o nei bulloni: entrambi portano V · z, ciascuno per sé.
+
+#### Non verificato
+
+Il pilastro stesso, compreso il suo momento dovuto al collegamento accanto al suo asse.
+
+Lo scostamento tra il centro dell’anima e il centro della lamiera.
+
+L’instabilità flessionale della lamiera in compressione.
+
+Lo svergolamento della trave: la lamiera la trattiene solo dove si trova.
+
+Fatica, terremoto e incendio.
+
+> **Nota:** La saldatura è più debole della lamiera: solo a partire da a = 6.9 mm la lamiera si snerva prima di essa. Se la trave ruota molto, la saldatura si rompe per prima.
+
+### Taglio dei bulloni
+
+#### Taglio dei bulloni – SLU: Carico utile, L2 all’inizio
+
+Determinante tra 8 combinazioni dal sistema di travi: sono calcolate tutte, solo questa è sviluppata.
+
+**Componente lungo la trave, da N e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 36.7\,\mathrm{kN}
+$$
+
+**Componente lungo la forza di taglio, da V e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{88.1\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 29.4\,\mathrm{kN}
+$$
+
+**Forza del bullone più sollecitato**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(36.7\,\mathrm{kN}\right)^{2} + \left(29.4\,\mathrm{kN}\right)^{2}} = 47\,\mathrm{kN}
+$$
+
+**Resistenza alla trazione del bullone, classe di resistenza 8.8** *(SIA 263:2013, 3.4.2, tabella 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Sezione resistente M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Resistenza a taglio di un bullone, per superficie di taglio** *(SIA 263:2013, tabella 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Forza del bullone contro resistenza a taglio**
+
+$$
+F_{v,Ed} = 47\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fv,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{47\,\mathrm{kN}} = 2.00 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: SLU: Carico utile, L2 all’inizio (il grado di conformità minimo).
+
+### Rifollamento
+
+#### Rifollamento – SLU: Carico utile, L2 all’inizio
+
+Determinante tra 8 combinazioni dal sistema di travi: sono calcolate tutte, solo questa è sviluppata.
+
+**Componente lungo la trave, da N e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 36.7\,\mathrm{kN}
+$$
+
+**Componente lungo la forza di taglio, da V e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{88.1\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 29.4\,\mathrm{kN}
+$$
+
+**Anima della trave: rifollamento lungo la trave** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 89.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Anima della trave: rifollamento lungo la forza di taglio** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 109.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Anima della trave: le due direzioni insieme**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{36.7\,\mathrm{kN}}{89.5\,\mathrm{kN}}\right)^{2} + \left(\frac{29.4\,\mathrm{kN}}{109.7\,\mathrm{kN}}\right)^{2}} = 0.49
+$$
+
+**Piatto d’attacco: rifollamento lungo la trave** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Piatto d’attacco: rifollamento lungo la forza di taglio** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Piatto d’attacco: le due direzioni insieme**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{36.7\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2} + \left(\frac{29.4\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2}} = 0.373
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fb,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{1}{\eta_w} = \frac{1}{0.49} = 2.04 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: SLU: Carico utile, L2 all’inizio (il grado di conformità minimo).
+
+### Rottura attraverso i fori
+
+#### Rottura attraverso i fori – SLU: Carico utile, L2 all’inizio
+
+Determinante tra 8 combinazioni dal sistema di travi: sono calcolate tutte, solo questa è sviluppata.
+
+**Anima della trave: Taglio attraverso la fila di fori**
+
+$$
+\begin{aligned}
+  A_{v,w,v} &= \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w \\
+  &= \left(278.6\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} \\
+  &= 1509\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Anima della trave: Taglio attraverso la fila di fori** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1509\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 320\,\mathrm{kN}
+$$
+
+**Anima della trave: un blocco si strappa, sotto V**
+
+$$
+A_{t,w,b} = \left(l_{t,w,b} - n_{t,w,b} \cdot d_0\right) \cdot t_w = \left(40\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} = 206\,\mathrm{mm}^{2}
+$$
+
+**Anima della trave: area di taglio, senza dedurre i fori**
+
+$$
+A_{v,w,b} = l_{v,w,b} \cdot t_w = 199.3\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} = 1415\,\mathrm{mm}^{2}
+$$
+
+**Anima della trave: un blocco si strappa, sotto V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,w,b} &= \frac{0.9 \cdot f_u \cdot A_{t,w,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,w,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 206\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1415\,\mathrm{mm}^{2}}{1.25} \\
+  &= 307.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Piatto d’attacco: Taglio attraverso la fila di fori**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(200\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 1340\,\mathrm{mm}^{2}
+$$
+
+**Piatto d’attacco: Taglio attraverso la fila di fori** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_u \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 284.1\,\mathrm{kN}
+$$
+
+**Piatto d’attacco: un blocco si strappa, sotto V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(40\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 290\,\mathrm{mm}^{2}
+$$
+
+**Piatto d’attacco: area di taglio, senza dedurre i fori**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 160\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+$$
+
+**Piatto d’attacco: un blocco si strappa, sotto V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_u \cdot A_{t,p,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 290\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 368.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Piatto d’attacco: modulo di resistenza senza i fori**
+
+$$
+W_{net} = 50.6\,\mathrm{cm}^{3}
+$$
+
+**Piatto d’attacco: flessione nella fila di fori** *(per impostazione)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 50.6\,\mathrm{cm}^{3}}{1.25} = 18.57\,\mathrm{kNm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{net,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{V_{Rd,p,v}}{V_{Ed}} = \frac{284.1\,\mathrm{kN}}{88.1\,\mathrm{kN}} = 3.22 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: SLU: Carico utile, L2 all’inizio (il grado di conformità minimo).
+
+### Tensione nella lamiera
+
+#### Tensione nella lamiera – SLU: Carico utile, L2 all’inizio
+
+Determinante tra 8 combinazioni dal sistema di travi: sono calcolate tutte, solo questa è sviluppata.
+
+**Tensione normale massima nella lamiera**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 4.41\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 66.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione tangenziale nella lamiera, distribuita uniformemente**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{88.1\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 44.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(66.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(44.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 100.9\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Tensione equivalente contro limite di snervamento**
+
+$$
+\sigma_{v,Ed} = 100.9\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{sig,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{100.9\,\mathrm{N}/\mathrm{mm}^{2}} = 3.35 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: SLU: Carico utile, L2 all’inizio (il grado di conformità minimo).
+
+### Saldatura d’angolo
+
+#### Saldatura d’angolo – SLU: Carico utile, L2 all’inizio
+
+Determinante tra 8 combinazioni dal sistema di travi: sono calcolate tutte, solo questa è sviluppata.
+
+**Per saldatura nel punto estremo, da N e M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{0\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 4.41\,\mathrm{kNm}}{2 \cdot \left(200\,\mathrm{mm}\right)^{2}} = 330\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Per saldatura, da V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{88.1\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} = 220\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Risultante per lunghezza** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(330\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(220\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 397\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata nella gola** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata lungo il lato** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza contro resistenza della saldatura**
+
+$$
+F_{Ed} = 397\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fw,\text{GZT: Nutzlast, L2 am Anfang}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{397\,\mathrm{N}/\mathrm{mm}} = 3.70 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: SLU: Carico utile, L2 all’inizio (il grado di conformità minimo).
 
 ### Rottura del terreno di fondazione: Fundament Stütze
 
@@ -14242,6 +15497,30 @@ $$
 | Forza di taglio al piede | GZT | $V_{Rd} = 220.0\,\mathrm{kN}$ | $V_{Ed} = 40.0\,\mathrm{kN}$ | $5.50$ |
 | Saldature d’angolo al piede | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 967\,\mathrm{N}/\mathrm{mm}$ | $1.52$ |
 
+### Trave in un telaio in acciaio
+
+**Dati del collegamento**
+
+$$
+t = 10\,\mathrm{mm} \qquad a = 6\,\mathrm{mm} \qquad g = 10\,\mathrm{mm} \qquad e_T = 40\,\mathrm{mm} \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M nei bulloni [kNm] | M presso la saldatura [kNm] |
+| :--- | ---: | ---: | ---: | ---: |
+| SLU: Carico utile, L2 all’inizio | $88.1$ | $0.0$ | $4.41$ | $4.41$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Taglio dei bulloni | SLU: Carico utile, L2 all’inizio | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 47.0\,\mathrm{kN}$ | $2.00$ |
+| Rifollamento | SLU: Carico utile, L2 all’inizio | $1 = 1$ | $\eta_w = 0.490$ | $2.04$ |
+| Rottura attraverso i fori | SLU: Carico utile, L2 all’inizio | $V_{Rd,p,v} = 284.1\,\mathrm{kN}$ | $V_{Ed} = 88.1\,\mathrm{kN}$ | $3.22$ |
+| Tensione nella lamiera | SLU: Carico utile, L2 all’inizio | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 100.9\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.35$ |
+| Saldatura d’angolo | SLU: Carico utile, L2 all’inizio | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 397\,\mathrm{N}/\mathrm{mm}$ | $3.70$ |
+
+> **Nota:** La saldatura è più debole della lamiera: solo a partire da a = 6.9 mm la lamiera si snerva prima di essa. Se la trave ruota molto, la saldatura si rompe per prima.
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -14556,6 +15835,27 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Raggio di raccordo, HEA 300 | $r$ | $27$ | mm | Valore predefinito |
 | Spessore dell’ala, HEA 300 | $t_f$ | $14$ | mm | Valore predefinito |
 | Spessore dell’anima, HEA 300 | $t_w$ | $8.5$ | mm | Valore predefinito |
+| Accelerazione di gravità | $g$ | $10$ | m/s² | Valore predefinito |
+| Area della sezione, HEA 200 | $A_{\text{Q1}}$ | $53.83$ | cm² | calcolato |
+| Momento d’inerzia attorno a y, HEA 200 | $I_{y,\text{Q1}}$ | $3692.15$ | cm⁴ | calcolato |
+| Rigidezza assiale, HEA 200, S355 | $EA_{\text{Q1}}$ | $1130$ | MN | calcolato |
+| Rigidezza flessionale, HEA 200, S355 | $EI_{\text{Q1}}$ | $7754$ | kNm² | calcolato |
+| Peso proprio per metro, HEA 200, S355 | $g_{k,\text{Q1}}$ | $0.42$ | kN/m | calcolato |
+| Larghezza, HEA 200 | $b_{\text{Q1}}$ | $200$ | mm | Valore predefinito |
+| Altezza, HEA 200 | $h_{\text{Q1}}$ | $190$ | mm | Valore predefinito |
+| Raggio di raccordo, HEA 200 | $r_{\text{Q1}}$ | $18$ | mm | Valore predefinito |
+| Spessore dell’ala, HEA 200 | $t_{f,\text{Q1}}$ | $10$ | mm | Valore predefinito |
+| Spessore dell’anima, HEA 200 | $t_{w,\text{Q1}}$ | $6.5$ | mm | Valore predefinito |
+| Area della sezione, IPE 300 | $A_{\text{Q2}}$ | $53.81$ | cm² | calcolato |
+| Momento d’inerzia attorno a y, IPE 300 | $I_{y,\text{Q2}}$ | $8356.1$ | cm⁴ | calcolato |
+| Rigidezza assiale, IPE 300, S355 | $EA_{\text{Q2}}$ | $1130$ | MN | calcolato |
+| Rigidezza flessionale, IPE 300, S355 | $EI_{\text{Q2}}$ | $17548$ | kNm² | calcolato |
+| Peso proprio per metro, IPE 300, S355 | $g_{k,\text{Q2}}$ | $0.42$ | kN/m | calcolato |
+| Larghezza, IPE 300 | $b_{\text{Q2}}$ | $150$ | mm | Valore predefinito |
+| Altezza, IPE 300 | $h_{\text{Q2}}$ | $300$ | mm | Valore predefinito |
+| Raggio di raccordo, IPE 300 | $r_{\text{Q2}}$ | $15$ | mm | Valore predefinito |
+| Spessore dell’ala, IPE 300 | $t_{f,\text{Q2}}$ | $10.7$ | mm | Valore predefinito |
+| Spessore dell’anima, IPE 300 | $t_{w,\text{Q2}}$ | $7.1$ | mm | Valore predefinito |
 | Accelerazione di gravità | $g$ | $10$ | m/s² | Valore predefinito |
 | Modulo di elasticità dell’acciaio da costruzione | $E_a$ | $210000$ | N/mm² | Valore predefinito |
 | Resistenza alla trazione | $f_u$ | $510$ | N/mm² | Valore predefinito |
@@ -15174,3 +16474,52 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità Forza di taglio al piede – GZT | $\alpha_{V,\text{GZT}}$ | $5.50$ |  | calcolato |
 | Spessore della piastra di base | $t$ | $25$ | mm | Valore predefinito |
 | Spessore del giunto di malta | $t_m$ | $30$ | mm | Valore predefinito |
+| Spessore della saldatura d’angolo, su ogni lato della lamiera | $a$ | $6$ | mm | Valore predefinito |
+| Distanza dal bordo nella lamiera in alto e in basso | $e_1$ | $40$ | mm | Valore predefinito |
+| Distanza nella lamiera fino alla sua estremità | $e_2$ | $40$ | mm | Valore predefinito |
+| Distanza nell’anima fino all’estremità della trave | $e_T$ | $40$ | mm | Valore predefinito |
+| Resistenza alla trazione del metallo d’apporto | $f_{uE}$ | $510$ | N/mm² | Valore predefinito |
+| Gioco tra la trave e l’elemento costruttivo portante | $g$ | $10$ | mm | Valore predefinito |
+| Grado di conformità Taglio dei bulloni – SLU: Carico utile, L2 all’inizio | $\alpha_{Fv,\text{GZT: Nutzlast, L2 am Anfang}}$ | $2.00$ |  | calcolato |
+| Grado di conformità Taglio dei bulloni – SLU: Carico utile, L2 alla fine | $\alpha_{Fv,\text{GZT: Nutzlast, L2 am Ende}}$ | $2.00$ |  | calcolato |
+| Grado di conformità Taglio dei bulloni – SLU: solo carichi permanenti, L2 all’inizio | $\alpha_{Fv,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $5.17$ |  | calcolato |
+| Grado di conformità Taglio dei bulloni – SLU: solo carichi permanenti, L2 alla fine | $\alpha_{Fv,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $5.17$ |  | calcolato |
+| Grado di conformità Taglio dei bulloni – SLU favorevole: Carico utile, L2 all’inizio | $\alpha_{Fv,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $2.38$ |  | calcolato |
+| Grado di conformità Taglio dei bulloni – SLU favorevole: Carico utile, L2 alla fine | $\alpha_{Fv,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $2.38$ |  | calcolato |
+| Grado di conformità Taglio dei bulloni – SLU favorevole: solo carichi permanenti, L2 all’inizio | $\alpha_{Fv,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $8.72$ |  | calcolato |
+| Grado di conformità Taglio dei bulloni – SLU favorevole: solo carichi permanenti, L2 alla fine | $\alpha_{Fv,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $8.72$ |  | calcolato |
+| Grado di conformità Tensione nella lamiera – SLU: Carico utile, L2 all’inizio | $\alpha_{sig,\text{GZT: Nutzlast, L2 am Anfang}}$ | $3.35$ |  | calcolato |
+| Grado di conformità Tensione nella lamiera – SLU: Carico utile, L2 alla fine | $\alpha_{sig,\text{GZT: Nutzlast, L2 am Ende}}$ | $3.35$ |  | calcolato |
+| Grado di conformità Tensione nella lamiera – SLU: solo carichi permanenti, L2 all’inizio | $\alpha_{sig,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $8.65$ |  | calcolato |
+| Grado di conformità Tensione nella lamiera – SLU: solo carichi permanenti, L2 alla fine | $\alpha_{sig,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $8.65$ |  | calcolato |
+| Grado di conformità Tensione nella lamiera – SLU favorevole: Carico utile, L2 all’inizio | $\alpha_{sig,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $3.98$ |  | calcolato |
+| Grado di conformità Tensione nella lamiera – SLU favorevole: Carico utile, L2 alla fine | $\alpha_{sig,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $3.98$ |  | calcolato |
+| Grado di conformità Tensione nella lamiera – SLU favorevole: solo carichi permanenti, L2 all’inizio | $\alpha_{sig,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $14.60$ |  | calcolato |
+| Grado di conformità Tensione nella lamiera – SLU favorevole: solo carichi permanenti, L2 alla fine | $\alpha_{sig,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $14.60$ |  | calcolato |
+| Grado di conformità Saldatura d’angolo – SLU: Carico utile, L2 all’inizio | $\alpha_{Fw,\text{GZT: Nutzlast, L2 am Anfang}}$ | $3.70$ |  | calcolato |
+| Grado di conformità Saldatura d’angolo – SLU: Carico utile, L2 alla fine | $\alpha_{Fw,\text{GZT: Nutzlast, L2 am Ende}}$ | $3.70$ |  | calcolato |
+| Grado di conformità Saldatura d’angolo – SLU: solo carichi permanenti, L2 all’inizio | $\alpha_{Fw,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $9.55$ |  | calcolato |
+| Grado di conformità Saldatura d’angolo – SLU: solo carichi permanenti, L2 alla fine | $\alpha_{Fw,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $9.55$ |  | calcolato |
+| Grado di conformità Saldatura d’angolo – SLU favorevole: Carico utile, L2 all’inizio | $\alpha_{Fw,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $4.39$ |  | calcolato |
+| Grado di conformità Saldatura d’angolo – SLU favorevole: Carico utile, L2 alla fine | $\alpha_{Fw,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $4.39$ |  | calcolato |
+| Grado di conformità Saldatura d’angolo – SLU favorevole: solo carichi permanenti, L2 all’inizio | $\alpha_{Fw,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $16.12$ |  | calcolato |
+| Grado di conformità Saldatura d’angolo – SLU favorevole: solo carichi permanenti, L2 alla fine | $\alpha_{Fw,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $16.12$ |  | calcolato |
+| Grado di conformità Rifollamento – SLU: Carico utile, L2 all’inizio | $\alpha_{Fb,\text{GZT: Nutzlast, L2 am Anfang}}$ | $2.04$ |  | calcolato |
+| Grado di conformità Rifollamento – SLU: Carico utile, L2 alla fine | $\alpha_{Fb,\text{GZT: Nutzlast, L2 am Ende}}$ | $2.04$ |  | calcolato |
+| Grado di conformità Rifollamento – SLU: solo carichi permanenti, L2 all’inizio | $\alpha_{Fb,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $5.27$ |  | calcolato |
+| Grado di conformità Rifollamento – SLU: solo carichi permanenti, L2 alla fine | $\alpha_{Fb,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $5.27$ |  | calcolato |
+| Grado di conformità Rifollamento – SLU favorevole: Carico utile, L2 all’inizio | $\alpha_{Fb,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $2.42$ |  | calcolato |
+| Grado di conformità Rifollamento – SLU favorevole: Carico utile, L2 alla fine | $\alpha_{Fb,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $2.42$ |  | calcolato |
+| Grado di conformità Rifollamento – SLU favorevole: solo carichi permanenti, L2 all’inizio | $\alpha_{Fb,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $8.90$ |  | calcolato |
+| Grado di conformità Rifollamento – SLU favorevole: solo carichi permanenti, L2 alla fine | $\alpha_{Fb,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $8.90$ |  | calcolato |
+| Grado di conformità Rottura attraverso i fori – SLU: Carico utile, L2 all’inizio | $\alpha_{net,\text{GZT: Nutzlast, L2 am Anfang}}$ | $3.22$ |  | calcolato |
+| Grado di conformità Rottura attraverso i fori – SLU: Carico utile, L2 alla fine | $\alpha_{net,\text{GZT: Nutzlast, L2 am Ende}}$ | $3.22$ |  | calcolato |
+| Grado di conformità Rottura attraverso i fori – SLU: solo carichi permanenti, L2 all’inizio | $\alpha_{net,\text{GZT: nur ständige Lasten, L2 am Anfang}}$ | $8.33$ |  | calcolato |
+| Grado di conformità Rottura attraverso i fori – SLU: solo carichi permanenti, L2 alla fine | $\alpha_{net,\text{GZT: nur ständige Lasten, L2 am Ende}}$ | $8.33$ |  | calcolato |
+| Grado di conformità Rottura attraverso i fori – SLU favorevole: Carico utile, L2 all’inizio | $\alpha_{net,\text{GZT günstig: Nutzlast, L2 am Anfang}}$ | $3.83$ |  | calcolato |
+| Grado di conformità Rottura attraverso i fori – SLU favorevole: Carico utile, L2 alla fine | $\alpha_{net,\text{GZT günstig: Nutzlast, L2 am Ende}}$ | $3.83$ |  | calcolato |
+| Grado di conformità Rottura attraverso i fori – SLU favorevole: solo carichi permanenti, L2 all’inizio | $\alpha_{net,\text{GZT günstig: nur ständige Lasten, L2 am Anfang}}$ | $14.05$ |  | calcolato |
+| Grado di conformità Rottura attraverso i fori – SLU favorevole: solo carichi permanenti, L2 alla fine | $\alpha_{net,\text{GZT günstig: nur ständige Lasten, L2 am Ende}}$ | $14.05$ |  | calcolato |
+| Distanza verticale dei bulloni | $p_1$ | $60$ | mm | Valore predefinito |
+| Bulloni sovrapposti | $n_1$ | $3$ |  | Valore predefinito |
+| Spessore del piatto d’attacco | $t$ | $10$ | mm | Valore predefinito |

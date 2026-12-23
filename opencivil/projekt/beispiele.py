@@ -193,6 +193,8 @@ def beispiel() -> Projekt:
     # -- grün; am knappsten ist der Druck unter der Platte.
     fuss = projekt.verbindung(T("Stützenfuss"), art="stuetzenfuss", stuetzenfuss={"a": 6.0})
     fuss.kombination("GZT", V=40.0, N=-1100.0)
+    # Und ein Träger in einem Rahmen, dessen Anschluss V und N von dort nimmt.
+    _stahlrahmen(projekt)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden
@@ -245,6 +247,33 @@ def _hallenbinder(p: Projekt, halle: SchneeWindEintrag) -> None:
     s.automatisch = True
     for groesse in ("M", "N", "lagerkraefte"):
         s.diagramm(Umfang.TRAGSICHERHEIT.value, groesse)
+
+
+def _stahlrahmen(p: Projekt) -> None:
+    """
+    Ein Träger von 6 m zwischen zwei Stützen, an beiden Enden gelenkig, und
+    sein Anschluss: ein Fahnenblech, das V und N von beiden Trägerenden
+    nimmt, je Kombination, die sich selbst bildet.
+    """
+    s = p.balkensystem(T("Stahlrahmen"))
+    stahl = s.baustahl(_erstes(p, "baustahl"))
+    stuetze = s.stahlprofil("HEA 200", "HEA 200")
+    profil = s.stahlprofil("IPE 300", "IPE 300")
+    s.linie((0, 0), (0, 4), querschnitt=stuetze, material=stahl)
+    traeger = s.linie((0, 4), (6, 4), querschnitt=profil, material=stahl, gelenk_anfang=True,
+                      gelenk_ende=True)
+    s.linie((6, 0), (6, 4), querschnitt=stuetze, material=stahl)
+    for x in (0, 6):
+        s.lager_an((x, 0), "eingespannt")
+    s.lastfall(T("Eigengewicht"), eigengewicht=True)
+    s.stablast(s.lastfall(T("Auflast"), einwirkung="staendig"), traeger, wert=8.0)
+    s.stablast(s.lastfall(T("Nutzlast"), einwirkung="nutzlast"), traeger, wert=12.0)
+    s.automatisch = True
+    s.diagramm(Umfang.TRAGSICHERHEIT.value, "V")
+    anschluss = p.verbindung(T("Träger im Stahlrahmen"))
+    anschluss.von_stabenden.system = s.kennung
+    anschluss.von_stabenden.anfaenge = [traeger.kennung]
+    anschluss.von_stabenden.enden = [traeger.kennung]
 
 
 def jeder_nachweis() -> Projekt:

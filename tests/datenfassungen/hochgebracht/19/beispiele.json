@@ -1,5 +1,5 @@
 {
-  "datenfassung": 20,
+  "datenfassung": 21,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2466,7 +2466,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         },
         {
           "vergeben": {},
@@ -2562,7 +2567,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         },
         {
           "vergeben": {},
@@ -2658,7 +2668,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         }
       ],
       "mauerwerke": [
@@ -14012,7 +14027,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         },
         {
           "vergeben": {},
@@ -14108,7 +14128,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         },
         {
           "vergeben": {},
@@ -14204,7 +14229,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         },
         {
           "vergeben": {},
@@ -14300,7 +14330,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         },
         {
           "vergeben": {},
@@ -14396,7 +14431,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         },
         {
           "vergeben": {},
@@ -14492,7 +14532,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         },
         {
           "vergeben": {},
@@ -14588,7 +14633,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         },
         {
           "vergeben": {},
@@ -14684,7 +14734,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         },
         {
           "vergeben": {},
@@ -14788,7 +14843,12 @@
               "stossartig": true,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         },
         {
           "vergeben": {},
@@ -14884,7 +14944,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         },
         {
           "vergeben": {},
@@ -14980,7 +15045,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         },
         {
           "vergeben": {},
@@ -15076,7 +15146,12 @@
               "stossartig": false,
               "aktiv": true
             }
-          ]
+          ],
+          "von_stabenden": {
+            "system": "",
+            "anfaenge": [],
+            "enden": []
+          }
         }
       ],
       "mauerwerke": [

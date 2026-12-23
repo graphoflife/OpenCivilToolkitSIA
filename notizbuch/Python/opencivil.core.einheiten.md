@@ -1,5 +1,5 @@
 ---
-erzeugt: 499a7c80bb0b
+erzeugt: d60decdb881e
 art: modul
 tags: [modul]
 ---
@@ -595,6 +595,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.platte]]
+- [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
@@ -636,6 +637,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.querschnitte]]
 - [[opencivil.stabwerk.rechnung]]
+- [[opencivil.stabwerk.stabende]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
 - [[opencivil.stahlprofile.formen]]

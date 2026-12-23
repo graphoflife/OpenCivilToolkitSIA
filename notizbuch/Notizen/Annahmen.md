@@ -1780,6 +1780,21 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
   hält. **Nicht gerechnet** sind die Anker, der Ausbruch der Betonkante vor der
   Knagge, die Biegung der Platte durch die Knagge, die Stütze und das
   Fundament.
+- Kräfte vom Stabende eines Balkensystems, nach Vorgabe, nicht
+  nachgeschlagen – je prüfen:
+  - **Das Gelenk der Verbindung liegt im Knoten des Systems.** Der Weg vom
+    Knoten bis zur Naht oder zum Flansch der Stütze zählt nicht.
+  - **Nur die Kräfte dieses Stabs,** nicht was am Knoten sonst angreift: eine
+    Last oder ein Lager dort, ein anderer Stab.
+  - **Vorzeichen:** vom Knoten in den Stab hinein geschaut, unten ist die
+    gestrichelte Faser. Am Ende des Stabs kehrt sich V um, N und M nicht.
+  - **Der Steg liegt in z des Stabs,** in der Ebene dort, wo sich das Profil um
+    seine starke Achse biegt. Ist es dort kein Profil mit zwei verschiedenen
+    Achsen, gilt die einzige Querkraft, wie auch immer die Verbindung steht.
+  - **Null** ist, was unter 0.001 N oder Nm liegt, oder unter einem
+    Milliardstel der grössten Schnittgrösse des Stabs. Was bleibt, ist auf
+    0.001 N oder Nm gerundet.
+  - **Nur Kombinationen der Tragsicherheit,** keine davon stossartig.
 - **Offen bleiben** das Knicken der Bleche unter Druck und der Querzug ohne
   Verstärkung. **Nicht gerechnet** sind das Holz neben dem Anschluss, die
   andere Seite der Bleche, Ermüdung, Erdbeben und Brand.

@@ -37,4 +37,5 @@ SAETZE: Dict[str, str] = {
     "Was wird verbunden?": "What is connected?",
     "Wie?": "How?",
     "Womit verbunden wird": "How it is connected",
+    "Keine von Hand.": "None entered by hand.",
 }

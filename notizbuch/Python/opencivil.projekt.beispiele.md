@@ -1,5 +1,5 @@
 ---
-erzeugt: ee07e09146b5
+erzeugt: 849f0eb969ac
 art: modul
 tags: [modul]
 ---
@@ -46,6 +46,16 @@ als Flächenlast mal Einflussbreite, dazu die Nutzlast des Dachs. Jeder
 Lastfall sagt, welche Einwirkung er ist, und die Kombinationen bilden
 sich selbst. Der First liegt, wo sich die beiden Dachneigungen treffen,
 11 m von links.
+
+### _stahlrahmen
+
+```python
+def _stahlrahmen(p: Projekt) -> None
+```
+
+Ein Träger von 6 m zwischen zwei Stützen, an beiden Enden gelenkig, und
+sein Anschluss: ein Fahnenblech, das V und N von beiden Trägerenden
+nimmt, je Kombination, die sich selbst bildet.
 
 ### jeder_nachweis
 

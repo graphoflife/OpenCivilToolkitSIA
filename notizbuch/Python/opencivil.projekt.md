@@ -1,5 +1,5 @@
 ---
-erzeugt: 05548ce7ad8e
+erzeugt: 958ffd3ed758
 art: modul
 tags: [modul]
 ---
@@ -100,7 +100,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 
 - [[opencivil.projekt.aufbau]] – aus der Beschreibung ein Rechenwerk.
 - [[opencivil.projekt.aus_schnee_wind]] – eine Last, die aus der App «Schnee und Wind» oder aus der Nutzung kommt.
-- [[opencivil.projekt.aus_system]] – was eine Querschnittsanalyse aus einem Balkensystem nimmt.
+- [[opencivil.projekt.aus_system]] – was ein Bauteil aus einem Balkensystem nimmt.
 - [[opencivil.projekt.balkensystem]] – ein 2D-Balkensystem, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.balkensystem_analytisch]] – ein Balkensystem in Zeichen, wie die Oberflaeche es beschreibt.

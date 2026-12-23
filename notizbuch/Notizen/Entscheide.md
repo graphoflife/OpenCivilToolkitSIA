@@ -24,8 +24,8 @@ stehen in [[TODO]], die Grundlagen in [[Unterlagen Verbindungen]].
 - **Fahnenblech:** das Gelenk an der Naht, in den Schrauben oder beides;
   Vorgabe ist beides.
 - **Stützenfuss:** Mörtel mit 0.6·f_cd, Reibung 0.20 als Vorgabe.
-- **Schnittgrössen** zuerst von Hand, nach Teil 3 vom Stabende eines
-  Balkensystems.
+- **Schnittgrössen** von Hand und vom Stabende eines Balkensystems, beides
+  nebeneinander. Was eine Verbindung nicht aufnimmt, fällt nie still weg.
 - **Winkelprofile (L)** kommen mit Teil 4 in die Profiltabelle.
 
 ---

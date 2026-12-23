@@ -1,5 +1,5 @@
 ---
-erzeugt: afa9bf3ec377
+erzeugt: 7210252b89df
 art: modul
 tags: [modul]
 ---
@@ -391,8 +391,8 @@ def beschreibung(self) -> str
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.pfahl.steifigkeit]]
 - [[opencivil.pfahl.uebersicht]]
-- [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.projekt.aufbau.systemkombinationen]]
 - [[opencivil.projekt.fallnamen]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.lagenaufbau]]

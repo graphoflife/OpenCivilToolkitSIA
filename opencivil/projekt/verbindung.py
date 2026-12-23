@@ -28,6 +28,7 @@ from typing import Any, Dict, Iterable, Iterator, List, Tuple
 from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, MM, N_PRO_MM2, Groesse
 from opencivil.core.sprache import T, ohne_punkt
 from opencivil.material.holz import Feuchteklasse
+from opencivil.projekt.aus_system import VonStabendenEintrag
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.felder import als_groesse, bereich, teil
@@ -84,6 +85,14 @@ class Artteil(Beschreibung):
     def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
         """Was am ganzen Eintrag nur für diese Art gilt -- ohne eigene Regel nichts."""
         return iter(())
+
+    def laengs_des_stegs(self) -> bool:
+        """Ob ihr V längs des Stegs wirkt -- sonst längs der Flansche."""
+        return True
+
+    def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
+        """Das Stahlprofil des angeschlossenen Bauteils -- leer, wo es keines ist."""
+        return ""
 
 
 def nur_i_profile(namen: Iterable[str], wo: str) -> Iterator[ProjektFehler]:
@@ -152,6 +161,9 @@ class FahnenblechEintrag(Artteil):
 
     def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
         return nur_i_profile((eintrag.traeger, eintrag.tragend), wo)
+
+    def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
+        return eintrag.traeger
 
 
 @dataclass
@@ -260,6 +272,12 @@ class StuetzenfussEintrag(Artteil):
     def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
         return nur_i_profile((self.stuetze, *([self.knagge] if self.mit_knagge else [])), wo)
 
+    def laengs_des_stegs(self) -> bool:
+        return self.richtung is am_fuss.Querrichtung.STEG
+
+    def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
+        return self.stuetze
+
 
 @dataclass
 class VerbindungEintrag(BauteilEintrag):
@@ -292,6 +310,12 @@ class VerbindungEintrag(BauteilEintrag):
     """Freier Text -- geht in keine Rechnung ein."""
 
     kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)
+    """Die von Hand -- die aus einem Balkensystem kommen im Aufbau dazu."""
+
+    von_stabenden: VonStabendenEintrag = teil(VonStabendenEintrag, heisst=T("Aus dem Balkensystem"))
+
+    def bezuege(self) -> List[str]:
+        return self.von_stabenden.bezuege()
 
     @property
     def artteil(self) -> Artteil:

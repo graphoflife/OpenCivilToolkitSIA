@@ -80,11 +80,12 @@ class Bauteilnachweis(Teilnachweis):
         vorweg = self.vorweg(e, p, b)
 
         def ein_teil(teil: Any) -> Optional[Fallausgang]:
-            p.titel(verbunden((self.THEMA, teil.name), " – "), ebene=3)
-            w = Zwischenwerte(f"{self.id}.{teil.kennung}")
-            erg = self.ein_teil(e, p, w, b, teil, vorweg)
-            if erg is not None:
-                erg.schluss(p, self.grad_des_teils(teil))
+            with p.fall(teil.name):
+                p.titel(verbunden((self.THEMA, teil.name), " – "), ebene=3)
+                w = Zwischenwerte(f"{self.id}.{teil.kennung}")
+                erg = self.ein_teil(e, p, w, b, teil, vorweg)
+                if erg is not None:
+                    erg.schluss(p, self.grad_des_teils(teil))
             return erg
 
         return self.je_teil(p, self.teile, ein_teil, befund=Fallbefund())

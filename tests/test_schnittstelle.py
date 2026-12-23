@@ -656,6 +656,8 @@ class TestAngabengruppen(unittest.TestCase):
                 "a_3", "eta_w")),
             *(f"verbindung.j3.{n}" for n in (
                 "h_p", "b_p", "t", "a", "f_uE", "t_m", "f_ckm", "L", "B", "H", "mu")),
+            *(f"verbindung.j4.{n}" for n in (
+                "reihen", "p_1", "e_1", "e_2", "e_T", "t", "g", "a", "f_uE")),
             *(f"grundbruch.{g}.{n}" for g in ("g2", "g3") for n in (
                 "phi_k", "gamma_phi", "c_k", "gamma_c", "gamma", "gamma_g", "b", "t",
                 "alpha", "t1", "beta", "q_Ed", "delta_faktor", "gamma_R")),

@@ -237,8 +237,8 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
 - [ ] **Verbindungen.** Freigegeben am 2026-12-22 ([[Entscheide]],
       Grundlagen in [[Unterlagen Verbindungen]]), je Teil ein Commit. Teil 1,
       das Fahnenblech, Teil 2, das Schlitzblech mit Stabdübeln, und
-      Teil 3, der Stützenfuss mit N und V, sind gebaut (2026-12-23). Es folgen:
-      Schnittgrössen vom Stabende eines Balkensystems; 4 Knotenblech, kurze
+      Teil 3, der Stützenfuss mit N und V, sind gebaut (2026-12-23), dazu die
+      Kräfte vom Stabende eines Balkensystems. Es folgen: 4 Knotenblech, kurze
       Stirnplatte, Ausklinkung, Winkel (mit L-Profilen); 5 Holz mit Bolzen,
       Laschen, Versatz, Querdruck; 6 Stützenfuss mit Moment, Betonierfuge,
       Holz auf Beton; 7 Rahmenknoten, Stösse, biegesteife Stirnplatte;

@@ -8,6 +8,10 @@ Verbindung des Kerns, je nach ihrer Art
 Kombination (:func:`bauen`). Passen die Masse nicht zusammen -- ein Blech
 höher als der Steg, ein Abstand unter dem kleinsten --, rechnet sie nicht,
 rot, mit den Sätzen des Kerns.
+
+Neben den Kombinationen von Hand stehen die aus einem Balkensystem
+(:mod:`.von_stabenden`); ihre Herleitung steht vor den Nachweisen, und jeder
+Nachweis zeigt von ihnen die massgebende.
 """
 
 from __future__ import annotations
@@ -25,6 +29,7 @@ from opencivil.verbindungen.arten import ARTEN
 from opencivil.verbindungen.bauteil import Verbindungsbefund
 
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material_von, ohne_kombination
+from opencivil.projekt.aufbau.von_stabenden import von_stabenden
 
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
@@ -45,7 +50,10 @@ STOFFE = {"stahl_traeger": ("traeger", T("Stahl des Trägers")),
 
 def bauen(art: "Bauteilart", eintrag: VerbindungEintrag, aufbau: Aufbau) -> Bauteil:
     """Die Verbindung des Kerns und ihre Nachweise -- siehe Dateikopf."""
-    wo = ort_von(eintrag)
+    selbst, wo = eintrag, ort_von(eintrag)
+    von = von_stabenden(eintrag, aufbau, wo)
+    if von is not None:
+        eintrag = von.eingesetzt(eintrag)
     kombinationen = [k.fuer_den_kern() for k in eintrag.kombinationen if k.aktiv]
     verbindung = ARTEN[eintrag.art](
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",
@@ -53,11 +61,17 @@ def bauen(art: "Bauteilart", eintrag: VerbindungEintrag, aufbau: Aufbau) -> Baut
                 for feld, (rolle, heisst) in STOFFE.items() if wirkt(eintrag, feld)},
         kombinationen=kombinationen, vorgaben=eintrag.kernvorgaben(), **eintrag.wahlen())
     verbindung.ins_rechenwerk(aufbau.werk)
-    teil = Bauteil(eintrag, art, verbindung)
+    teil = Bauteil(selbst, art, verbindung)
     befund: Verbindungsbefund = aufbau.befund_im_aufbau(teil)
     if not befund.bereit:
         raise ProjektFehler(ohne_punkt(verbunden(befund.meldungen)), wo=wo, falsch=True)
     teil.hinweise = list(befund.hinweise)
+    if von is not None:
+        teil.aus_system, teil.sammlung = von, von.sammlung()
+        herleitung = von.herleitung(f"{verbindung.id}.aus_system", abschnitt=verbindung.abschnitt)
+        aufbau.werk.registriere(herleitung)
+        teil.vorab.append(herleitung.id)
+        teil.hinweise = [*von.hinweise, *teil.hinweise]
     if not kombinationen:
         aufbau.ohne_nachweis(teil, wo, ohne_kombination(eintrag.kombinationen))
         return teil

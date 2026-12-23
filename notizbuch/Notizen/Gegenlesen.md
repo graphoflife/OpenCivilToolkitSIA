@@ -354,3 +354,8 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       punto; «massgebend von n Stellen» governing among, déterminant parmi,
       determinante tra; «hergeleitet» written out, détaillé, riportato per
       esteso
+
+- [ ] Fürs Gegenlesen, aus den Kräften vom Stabende: «Stabende» en member
+      end, fr extrémité de la barre, it estremità dell’asta; «stossartig» als
+      Stichwort der Hilfe impact/choc/urto; «Kombination von Hand» entered by
+      hand, saisie à la main, inserita a mano

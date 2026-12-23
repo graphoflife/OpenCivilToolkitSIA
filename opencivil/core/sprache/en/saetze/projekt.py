@@ -2369,4 +2369,40 @@ SAETZE: Dict[str, str] = {
     "Wind hebt ab": "[Wind:Sg] uplift",
     "Zu dünne Fussplatte": "[Fussplatte:Sg] too thin",
     "Zu kleine Fussplatte": "[Fussplatte:Sg] too small",
+    "Aus dem Balkensystem": "From the [Balkensystem:sg]",
+    (
+        "Massgebend von {n} Kombinationen aus dem Balkensystem: gerechnet sind alle, hergeleitet "
+        "ist nur diese."):
+        (
+            "Governing of {n} combinations from the [Balkensystem:sg]: all are computed, only this"
+            " one is derived."),
+    "Noch kein Stabende gewählt.": "No [Stab:sg] end selected yet.",
+    "Stahlrahmen": "Steel [Rahmen:sg]",
+    "Träger im Stahlrahmen": "[Träger:Sg] in the steel [Rahmen:sg]",
+    (
+        "V und N kommen von beiden Enden des Trägers im Balkensystem «Stahlrahmen», je "
+        "Kombination, die sich dort selbst bildet. Eine neue Last im Rahmen rechnet den Anschluss "
+        "neu. Am knappsten sind die Schrauben. Erfüllt."):
+        (
+            "V and N come from both ends of the [Träger:sg] in the [Balkensystem:sg] “Steel "
+            "[Rahmen:sg]”, for each combination that forms there by itself. A new [Last:sg] on the"
+            " [Rahmen:sg] recomputes the connection. The [Schraube:pl] are the most critical. "
+            "Satisfied."),
+    (
+        "die Kräfte kommen aus dem Balkensystem «{sandbox.name}» der Sandbox. Es beginnt nach "
+        "jedem Laden der Seite neu, und hier rechnete es dann still mit anderem – eine Kopie davon"
+        " nehmen (⧉) und die wählen."):
+        (
+            "the forces come from the [Balkensystem:sg] “{sandbox.name}” of the sandbox. It starts"
+            " afresh each time the page is loaded, and here it would then silently calculate with "
+            "something else – take a copy of it (⧉) and select that."),
+    (
+        "in «{kombination}» wirkt {groesse} = {wert} {einheit} ({ende}) – diese Verbindung nimmt "
+        "das nicht auf. Im Balkensystem dort ein Gelenk setzen oder eine andere Verbindung wählen"):
+        (
+            "in “{kombination}”, {groesse} = {wert} {einheit} acts ({ende}) – this connection does"
+            " not carry that. Place [Gelenk:a] there in the [Balkensystem:sg] or select another "
+            "connection"),
+    "{stab} ist im Balkensystem ein {dort}, hier ist {hier} gewählt.":
+        "{stab} is {dort} in the [Balkensystem:sg]; here {hier} is selected.",
 }

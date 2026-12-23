@@ -528,7 +528,8 @@ def _stuetzmauerangaben(teil, loesung: Loesung) -> Angaben:
 def _verbindungsangaben(teil, loesung: Loesung) -> Angaben:
     befund = loesung.befunde.get(teil.objekt.rechnung.id)
     return (verbindungsuebersicht.angaben(teil.objekt, loesung.werte),
-            verbindungsuebersicht.krafttabelle(teil.objekt, befund)
+            verbindungsuebersicht.krafttabelle(
+                teil.objekt, befund, teil.aus_system.verborgen() if teil.aus_system else frozenset())
             if befund is not None and befund.bereit else None)
 
 

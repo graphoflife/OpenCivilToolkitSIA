@@ -1,5 +1,5 @@
 ---
-erzeugt: 7392f26297d5
+erzeugt: 5f6cdeed3a87
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -351,10 +351,12 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.schnee_wind]] – ein Gebäude mit Schnee und Wind wird Rechnung.
       - [[opencivil.projekt.aufbau.setzung]] – eine Setzungsberechnung wird Rechnung.
       - [[opencivil.projekt.aufbau.stuetzmauer]] – eine Stützmauer wird Rechnung.
+      - [[opencivil.projekt.aufbau.systemkombinationen]] – die Kombinationen eines Balkensystems für ein anderes Bauteil.
       - [[opencivil.projekt.aufbau.verbindung]] – eine Verbindung wird Rechnung.
+      - [[opencivil.projekt.aufbau.von_stabenden]] – die Kombinationen einer Verbindung aus einem Balkensystem.
       - [[opencivil.projekt.aufbau.zeichnung]] – was die Zeichnungen in der Ebene gleich lesen.
     - [[opencivil.projekt.aus_schnee_wind]] – eine Last, die aus der App «Schnee und Wind» oder aus der Nutzung kommt.
-    - [[opencivil.projekt.aus_system]] – was eine Querschnittsanalyse aus einem Balkensystem nimmt.
+    - [[opencivil.projekt.aus_system]] – was ein Bauteil aus einem Balkensystem nimmt.
     - [[opencivil.projekt.balkensystem]] – ein 2D-Balkensystem, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.balkensystem_analytisch]] – ein Balkensystem in Zeichen, wie die Oberflaeche es beschreibt.
@@ -460,6 +462,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.stabwerk.raumstab]] – der raeumliche Stab: drei ebene in einem.
     - [[opencivil.stabwerk.rechnung]] – das Balkensystem im Rechenwerk.
     - [[opencivil.stabwerk.stab]] – der ebene Stab: Steifigkeit, Lasten, Bettung.
+    - [[opencivil.stabwerk.stabende]] – die Kräfte an den Enden eines Stabs, für eine Verbindung.
     - [[opencivil.stabwerk.stabquerschnitt]] – woher A und I eines Stabs kommen.
     - [[opencivil.stabwerk.stellen]] – die massgebenden Stellen eines Balkensystems fuer einen Querschnitt.
     - [[opencivil.stabwerk.system]] – das Stabwerk, eben und im Raum: Unbekannte, Zusammenbau, Loesen.

@@ -17,15 +17,8 @@ import {
 } from './bausteine.js';
 import { el } from './dom.js';
 import { t } from './sprache.js';
+import { systeme } from './systemwahl.js';
 import { eintragAendern, istSandbox, katalog, stellung, zustand } from './zustand.js';
-
-/** Die Systeme des Projekts zur Wahl, erst die ebenen, dann die räumlichen. */
-function systeme() {
-  const art = (liste, benennen) => (zustand.projekt[liste] || [])
-    .map((s) => ({ kennung: s.kennung, name: benennen(s.name) }));
-  return [...art('balkensysteme', (name) => t('{name} – eben', { name })),
-    ...art('balkensysteme3d', (name) => t('{name} – räumlich', { name }))];
-}
 
 /** Was der Kern dazu sagt -- nur, wenn es zum jetzigen System gehört: nach einer anderen Wahl gilt es nicht mehr. */
 function befund(analyse) {
