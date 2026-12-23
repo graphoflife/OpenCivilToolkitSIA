@@ -1775,6 +1775,16 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
   - **Das Moment** ist V mal Spalt oder Plattendicke plus Länge der Ausklinkung.
   - **Nicht gerechnet** ist das Beulen des freien Stegs. Die SIA 263 nennt dafür
     keine Regel; üblich ist, die Ausklinkung kurz zu halten.
+- Der Winkelanschluss, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Das Gelenk** liegt am tragenden Bauteil. Die Schrauben am Trägersteg tragen
+    dazu V · w_1, die am tragenden Bauteil je Winkel V/2 · w_2.
+  - **Ein einzelner Winkel** trägt V mit dem Hebelarm ab der Mitte des Stegs.
+    Seine Verdrehung ist nicht gerechnet.
+  - **Die Mutter** braucht 0.9 · d neben der Ausrundung des Winkels und des
+    tragenden Bauteils. Ob die Schrauben der beiden Schenkel und der Schlüssel
+    aneinander vorbeikommen, ist nicht geprüft.
+  - **Offen** bleiben Zug und Druck. **Nicht gerechnet** ist das Kippen des
+    Trägers.
 - Das Schlitzblech, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Stabdübel in der Kraft schräg zur Faser:** die Lochleibungsfestigkeit
     und das Verschiebungsmodul gehen zwischen längs und quer geradlinig über,

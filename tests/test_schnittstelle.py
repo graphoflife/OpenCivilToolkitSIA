@@ -402,7 +402,7 @@ class TestAngabengruppen(unittest.TestCase):
                           "Schicht 2: Kies, sandig", "Schicht 2: Moräne",
                           "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Schlitzbleche", "Schraubenbild",
                           "Schraubenreihe", "Sohlreibung", "Stab",
-                          "Stabdübel", "Verhaltensbeiwert", "Wand", "Wind",
+                          "Stabdübel", "Verhaltensbeiwert", "Wand", "Wind", "Winkel",
                           "Äusserer Widerstand", "Überdeckungen"])
         self.assertEqual(gruppen["Fundament"],
                          ["Breite des Fundaments", "Länge des Fundaments",
@@ -665,6 +665,7 @@ class TestAngabengruppen(unittest.TestCase):
                 "f_uE")),
             *(f"verbindung.j6.{n}" for n in (
                 "reihen", "w", "p_1", "e_1", "e_2", "t", "a", "f_uE")),
+            *(f"verbindung.j7.{n}" for n in ("reihen", "p_1", "e_1", "w_1", "w_2", "g")),
             *(f"grundbruch.{g}.{n}" for g in ("g2", "g3") for n in (
                 "phi_k", "gamma_phi", "c_k", "gamma_c", "gamma", "gamma_g", "b", "t",
                 "alpha", "t1", "beta", "q_Ed", "delta_faktor", "gamma_R")),

@@ -589,4 +589,14 @@ SAETZE: Dict[str, str] = {
         (
             "[Stirnplatte:Le] a une largeur de {b} et dépasse de {a} à côté [Steg:du] jusqu’aux "
             "[Schraube:pl]."),
+    "Am Trägersteg bekommt eine Schraube am meisten in «{name}»: {F}, mit {M} in allen zusammen.":
+        (
+            "Sur [Steg:le] [Träger:du], [Schraube:un] reçoit le plus dans « {name} » : {F}, avec "
+            "{M} dans tous ensemble."),
+    (
+        "Am tragenden Bauteil bekommt eine am meisten in «{name}»: {F}, mit {M} in den Schrauben "
+        "eines Winkels."):
+        (
+            "Sur [Bauteil:le] porteur, il reçoit le plus dans « {name} » : {F}, avec {M} dans "
+            "[Schraube:les] d’[Winkelprofil:un]."),
 }

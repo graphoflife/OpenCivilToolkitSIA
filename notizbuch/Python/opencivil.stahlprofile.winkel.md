@@ -1,5 +1,5 @@
 ---
-erzeugt: 3cc25241e374
+erzeugt: 17dbb199cbc5
 art: modul
 tags: [modul]
 ---
@@ -103,4 +103,5 @@ Der Winkel dieses Namens – einen anderen sagt ein `KeyError`, als Satz.
 
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.web.verbindungsdaten]]

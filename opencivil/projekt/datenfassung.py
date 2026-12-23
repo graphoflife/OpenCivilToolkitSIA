@@ -550,6 +550,15 @@ def ausgeklinkte_traeger(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def winkelanschluesse(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zum Winkelanschluss (2026-12-23): eine Verbindung hat einen
+    Teil fuer ihn mehr. Einer alten Datei fehlt er, und gebraucht wird er
+    erst, wenn man diese Art waehlt.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -576,6 +585,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(staebe_an_knotenblechen),
     Uebergang(kurze_stirnplatten),
     Uebergang(ausgeklinkte_traeger),
+    Uebergang(winkelanschluesse),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

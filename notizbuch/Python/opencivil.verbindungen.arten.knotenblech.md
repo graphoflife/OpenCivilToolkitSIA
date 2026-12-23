@@ -1,5 +1,5 @@
 ---
-erzeugt: e0199e085536
+erzeugt: 1b0f6afd8e57
 art: modul
 tags: [modul]
 ---
@@ -317,7 +317,7 @@ Ein Stab an einem Knotenblech – `stoffe` je Rolle: `stab`, `blech`, `tragend`.
 - `WAHLEN = ('stabform', 'winkel', 'schenkel', 'stabzahl', 'linie', 'groesse', 'k…`
 - `NACHWEISE = (pruefungen.Abscheren, pruefungen.Lochleibung, pruefungen.Lochriss, p…`
 - `MASSE = ('anzahl', 't', 'a', 'l_K', 'alpha', 'p_1', 'e_1')`
-- `KRAEFTE = (Kraftspalte(Mathe('N_{Ed}\\ [\\mathrm{kN}]'), lambda w: w.schrauben.…`
+- `KRAEFTE = (Kraftspalte(Mathe('N_{Ed}\\ [\\mathrm{kN}]'), lambda w: w.schrauben[…`
 - `NIMMT = ('N',)`
 - `stabform: Stabform`
 - `winkel: Optional[Winkelprofil]`
@@ -346,9 +346,7 @@ Wo die Kraft liegt, wie breit das Blech trägt, und was an der Naht ankommt.
 
 ## Konstanten
 
-- `REFERENZ_KLEMMDICKE = 'SIA 263:2013, 6.2.6.3'`
 - `AUSBREITUNG = math.radians(30.0)` – Unter diesem Winkel breitet sich die Kraft im Knotenblech aus – siehe Dateikopf.
-- `KLEMMDICKE_BIS = 5.0` – So viele Durchmesser dick darf sein, was eine nicht vorgespannte Schraube klemmt.
 - `VORGABEN_SCHRAUBEN = (Gruppe(T('Schraubenreihe'), _anzahl), Gruppe(T('Abstände der Schraub…` – Die Zahlen der Schrauben.
 - `VORGABEN_BLECH = (Gruppe(T('Stab'), _stab, nach=('stabform',)), Gruppe(T('Knotenblech …` – Die Zahlen des Stabs und des Blechs.
 

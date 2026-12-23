@@ -1,5 +1,5 @@
 ---
-erzeugt: 0630233abf19
+erzeugt: 6410a102d8f5
 art: modul
 tags: [modul]
 ---
@@ -652,6 +652,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.stabduebel]]

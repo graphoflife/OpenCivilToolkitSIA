@@ -1,5 +1,5 @@
 ---
-erzeugt: c77dc12ebb30
+erzeugt: bc525ec95306
 art: modul
 tags: [modul]
 ---
@@ -577,6 +577,7 @@ nimmt sie die Zeilenbreite ein, und nur diese Spalten brechen um
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.anzeige]]

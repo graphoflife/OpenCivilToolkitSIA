@@ -35,12 +35,12 @@ from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, MM, N_PRO_MM2
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, beschriftung, normstelle
+from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
-from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile.tabelle import Profil
 from opencivil.verbindungen import nachweise as pruefungen
 from opencivil.verbindungen.arten import stirnplatte_bild, traegerende
+from opencivil.verbindungen.arten.auflage import HALBE_MUTTER, Auflage, gebraucht
 from opencivil.verbindungen.arten.fahnenblech import Abstandswahl, Blechlage
 from opencivil.verbindungen.arten.traegerende import TOLERANZ, Ausklinkung, Traegerende
 from opencivil.verbindungen.bausteine import (
@@ -57,31 +57,8 @@ from opencivil.verbindungen.mittel.schraube import (
 from opencivil.verbindungen.zeichnung import Sicht
 
 #: Das halbe Eckmass einer Mutter, als Teil des Schraubendurchmessers.
-HALBE_MUTTER = 0.9
-
 #: Bis zu welcher Dicke, bezogen auf den Schraubendurchmesser, sich die Platte gut verbiegt.
 WEICH_BIS = 0.5
-
-
-# ===========================================================================
-# Die Wahlen
-# ===========================================================================
-
-
-class Auflage(Wahl):
-    """Woran die Stirnplatte geschraubt ist."""
-
-    STUETZENFLANSCH = ("stuetzenflansch", beschriftung(T("Flansch der Stütze")),
-                       T("Die Platte liegt am Flansch, die Schrauben sitzen beidseits des Stegs "
-                         "der Stütze"))
-    STUETZENSTEG = ("stuetzensteg", beschriftung(T("Steg der Stütze")),
-                    T("Die Platte liegt am Steg, zwischen den Flanschen der Stütze"))
-    TRAEGERSTEG = ("traegersteg", beschriftung(T("Steg eines Hauptträgers")),
-                   T("Die Platte liegt am Steg, zwischen den Flanschen des Hauptträgers"))
-
-    @property
-    def am_steg(self) -> bool:
-        return self is not Auflage.STUETZENFLANSCH
 
 
 # ===========================================================================
@@ -217,7 +194,7 @@ class Form:
     @property
     def t_an(self) -> float:
         """Die Dicke, an die geschraubt wird: Flansch oder Steg des tragenden Bauteils."""
-        return self.tragend.masse["t_w" if self.anschluss.am_steg else "t_f"] * 1e-3
+        return self.anschluss.dicke(self.tragend)
 
     # -- Ob sie geht --------------------------------------------------------
 
@@ -227,11 +204,8 @@ class Form:
         neben Steg und Naht des Trägers liegt -- am Flansch einer Stütze auch
         neben deren Steg und Ausrundung.
         """
-        halb = self.t_w / 2.0 + self.a * 2.0 ** 0.5
-        if not self.anschluss.am_steg:
-            m = self.tragend.masse
-            halb = max(halb, (m["t_w"] / 2.0 + m["r"]) * 1e-3)
-        return 2.0 * (halb + HALBE_MUTTER * self.schraube.d)
+        am_traeger = self.t_w / 2.0 + self.a * 2.0 ** 0.5 + HALBE_MUTTER * self.schraube.d
+        return 2.0 * max(am_traeger, self.anschluss.neben_dem_steg(self.tragend, self.schraube.d))
 
     def zu_klein(self) -> Dict[str, float]:
         """Je Abstand unter seinem Mindestwert (Tabelle 17) diesen Mindestwert, m."""
@@ -257,11 +231,7 @@ class Form:
         mm = 1e3
         m = {k: v * 1e-3 for k, v in self.tragend.masse.items()}
         if not self.anschluss.am_steg:
-            rand, ab = (m["b"] - self.w) / 2.0, self.schraube.groesse.mindest.e_2 * 1e-3
-            return [] if rand >= ab - TOLERANZ else [T(
-                "Im Flansch des {profil} bleiben neben den Schrauben {rand:.0f} mm bis zum Rand, "
-                "nötig sind {ab:.0f} mm ({stelle}).", profil=self.tragend.name, rand=rand * mm,
-                ab=ab * mm, stelle=normstelle(TABELLE_17))]
+            return self.anschluss.rand(self.tragend, self.w, self.schraube)
 
         def kein_platz(platz: float, breit: float, _vor: float) -> str:
             return T("Der {traeger} passt mit seiner Platte nicht zwischen die Flansche des "
@@ -276,12 +246,7 @@ class Form:
 
     def nicht_geprueft(self) -> Sequence[str]:
         """Was diese Verbindung nicht prüft, je ein Satz."""
-        traegt = (T("Der Hauptträger selbst, auch seine Verdrehung durch den einseitigen "
-                    "Anschluss.") if self.anschluss is Auflage.TRAEGERSTEG
-                  else T("Die Stütze selbst, auch ihr Moment aus dem Anschluss neben ihrer Achse."))
-        gegenueber = [T("Ein zweiter Träger auf der anderen Seite des Stegs: der Steg bekommt dann "
-                        "beide Querkräfte.")] if self.anschluss.am_steg else []
-        return (traegt, *gegenueber, *self.ende.nicht_geprueft(),
+        return (*self.anschluss.nicht_geprueft(), *self.ende.nicht_geprueft(),
                 T("Kippen des Trägers: die Platte hält ihn nur, wo sie sitzt."),
                 T("Ermüdung, Erdbeben und Brand."))
 
@@ -290,13 +255,6 @@ class Form:
         return stirnplatte_bild.bild(self)
 
     # -- Für die Nachweise --------------------------------------------------
-
-    @property
-    def name_der_auflage(self) -> str:
-        """Das Blech, an dem die Platte liegt, wie es in den Nachweisen heisst."""
-        return {Auflage.STUETZENFLANSCH: T("Flansch der Stütze"),
-                Auflage.STUETZENSTEG: T("Steg der Stütze"),
-                Auflage.TRAEGERSTEG: T("Steg des Hauptträgers")}[self.anschluss]
 
     def bausteine(self) -> Bausteine:
         b = self.bild
@@ -309,10 +267,10 @@ class Form:
         # Der Steg trägt V über die Höhe der Platte beidseits zu seinen Flanschen hin.
         risse = (Riss("v", T("Schub durch beide Lochreihen"), True,
                       schub=Linie(2.0 * self.h_p, 2.0 * b.reihen)),)
-        auflage = Lochblech(self.name_der_auflage, "s", "tragend", self.t_an, None, None,
+        auflage = Lochblech(self.anschluss.blech, "s", "tragend", self.t_an, None, None,
                             risse if self.anschluss.am_steg else ())
         return Bausteine(
-            gruppe=Schraubengruppe(self.schraube, b, (platte, auflage)),
+            gruppen=(Schraubengruppe(self.schraube, b, (platte, auflage)),),
             schnitte=(Blechschnitt("blech", self.t, self.h_p, T("in der Platte neben dem Steg")),
                       Blechschnitt("traeger", self.t_w, self.h_p,
                                    T("im Steg des Trägers neben der Naht"), knickt=False)),
@@ -324,7 +282,7 @@ class Form:
         V, N = k.V.si, k.N.si
         naht = Schnittkraefte(N, V, abs(N * self.versatz))
         halb = Schnittkraefte(0.0, V / 2.0, abs(V) / 2.0 * self.b_a)
-        return Wirkung(Schnittkraefte(0.0, V, 0.0), naht, (halb, naht))
+        return Wirkung((Schnittkraefte(0.0, V, 0.0),), naht, (halb, naht))
 
 
 # ===========================================================================
@@ -371,12 +329,7 @@ class Stirnplatte(Verbindung):
         Die Normalkraft nur, wo eine Kombination sie so hat, dass sie etwas
         biegt, den Rest des Trägers nur, wo er ausgeklinkt ist.
         """
-        biegt = any(k.N.si > pruefungen.NICHTS
-                    or self.anschluss.am_steg and k.N.si < -pruefungen.NICHTS
-                    for k in self.kombinationen)
-        weg = [k for k, da in ((pruefungen.Stirnkraft, biegt),
-                               (pruefungen.Ausklinkung, self.ausklinkung.schneidet)) if not da]
-        return [n for n in super().nachweise() if type(n) not in weg]
+        return gebraucht(super().nachweise(), self)
 
     def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll,
                        w: Zwischenwerte) -> None:

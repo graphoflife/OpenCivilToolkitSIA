@@ -1,5 +1,5 @@
 ---
-erzeugt: c689c8c58e96
+erzeugt: 7fce7ea39af6
 art: modul
 tags: [modul]
 ---
@@ -795,6 +795,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.schraube]]

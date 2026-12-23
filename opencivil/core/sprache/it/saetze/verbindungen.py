@@ -199,13 +199,6 @@ SAETZE: Dict[str, str] = {
     "Abscheren der Schrauben": "[Schub:Sg] [Schraube:dei]",
     "Abstand der Schrauben nebeneinander": "Distanza orizzontale [Schraube:dei]",
     "Abstand der Schrauben übereinander": "Distanza verticale [Schraube:dei]",
-    (
-        "Das Blech ist {h_p:.0f} mm hoch und passt so nicht zwischen die Flansche des {profil}: "
-        "gerade ist der Steg über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
-        (
-            "[Blech:Il] è alta {h_p:.0f} mm e così non entra tra [Flansch:i] del {profil}: "
-            "[Steg:il] è diritta per {platz:.0f} mm, a partire da {ab:.0f} mm sotto [Rand:il] "
-            "superiore."),
     "Das Blech steht auf dem Flansch, in der Ebene des Stegs":
         "[Blech:Il] sta [Flansch:sul], sul prolungamento [Steg:del]",
     "Das Gewinde reicht bis in die Fuge: der Spannungsquerschnitt trägt":
@@ -1098,14 +1091,6 @@ SAETZE: Dict[str, str] = {
             "[Stirnplatte:Il] è saldata solo [Steg:al] e si inflette quando [Träger:il] ruota: "
             "[Gelenk:il] si trova in quel punto. V si ripartisce uniformemente su tutti "
             "[Schraube:i]."),
-    "Die Platte liegt am Flansch, die Schrauben sitzen beidseits des Stegs der Stütze":
-        (
-            "[Stirnplatte:Il] è contro [Flansch:il], [Schraube:i] si trovano su entrambi i lati "
-            "[Steg:del] [Stütze:del]"),
-    "Die Platte liegt am Steg, zwischen den Flanschen der Stütze":
-        "[Stirnplatte:Il] è contro [Steg:il], tra [Flansch:i] [Stütze:del]",
-    "Die Platte liegt am Steg, zwischen den Flanschen des Hauptträgers":
-        "[Stirnplatte:Il] è contro [Steg:il], tra [Flansch:i] [Träger:del] principale",
     (
         "Die Platte sitzt {versatz:.0f} mm neben der Achse des Trägers: eine Normalkraft bringt "
         "dazu das Moment N · {versatz:.0f} mm in Steg und Naht."):
@@ -1162,12 +1147,6 @@ SAETZE: Dict[str, str] = {
     "Vom Steg zu den Schrauben einer Seite": "[Steg:Dal] [Schraube:ai] di un lato",
     "Von der Oberkante des Trägers zur Platte":
         "[Rand:Dal] superiore [Träger:del] [Stirnplatte:al]",
-    (
-        "Zug biegt die Platte und zieht an den Schrauben, mit Hebelkräften dazu – dafür gibt die "
-        "SIA 263 keine Formel, und das ist hier nicht geprüft."):
-        (
-            "La trazione inflette [Stirnplatte:il] e tira [Schraube:i], con in più forze di leva –"
-            " la SIA 263 non dà una formula, e qui non è verificato."),
     "beidseits reisst ein Block aus, unter V": "un blocco si strappa su entrambi i lati, sotto V",
     "die Dicke der Naht, nicht ihre Schenkellänge; sie liegt auf beiden Seiten des Stegs":
         (
@@ -1211,7 +1190,6 @@ SAETZE: Dict[str, str] = {
     "Abstand der beiden Spalten, quer zum Steg":
         "Distanza tra le due colonne di [Schraube:pl], trasversale [Steg:al]",
     "Schub durch beide Lochreihen": "[Schub:Sg] attraverso le due serie di [Aussparung:pl]",
-    "Normalkraft an der Stirnplatte": "[Normalkraft:Sg] [Stirnplatte:sul]",
     (
         "Druck biegt den Steg des tragenden Bauteils quer – dafür gibt die SIA 263 keine Formel, "
         "und das ist hier nicht geprüft."):
@@ -1234,12 +1212,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Beulen:Il] [Steg:del] accanto [Ausklinkung:al], e [Kippen:il] [Träger:del], che lì è"
             " più facile."),
-    (
-        "Das Blech ist {h_p:.0f} mm hoch und passt so nicht auf den ausgeklinkten Steg des "
-        "{profil}: gerade ist er über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
-        (
-            "[Blech:Il] è alta {h_p:.0f} mm e così non entra [Steg:sul] scantonata del {profil}: è"
-            " diritta su {platz:.0f} mm, a partire da {ab:.0f} mm sotto [Rand:il] superiore."),
     "Der Träger behält beide Flansche bis zu seinem Ende":
         "[Träger:Il] mantiene entrambe le [Flansch:pl] fino alla sua estremità",
     "Der obere Flansch fällt weg, damit beide Träger oben bündig sind":
@@ -1314,4 +1286,185 @@ SAETZE: Dict[str, str] = {
         "[Spannung:Sg] normale massima [Kante:sul] [Ausklinkung:del]",
     "Die Ecke der Ausklinkung ist ausgerundet, mit einem Radius von mindestens 5 mm ({stelle}).":
         "L’[Ecke:sg] [Ausklinkung:del] è arrotondato, con un raggio di almeno 5 mm ({stelle}).",
+    "Am Trägersteg": "[Steg:Sul] [Träger:del]",
+    "Am tragenden Bauteil": "[Bauteil:Sul] portante",
+    "Das Knicken der Schenkel unter Druck.": "[Knicken:Il] dei lati sotto compressione.",
+    (
+        "Der Anschluss ist {h_p:.0f} mm hoch und passt so nicht auf den ausgeklinkten Steg des "
+        "{profil}: gerade ist er über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
+        (
+            "Il collegamento è alto {h_p:.0f} mm e così non entra [Steg:sul] scantonata del "
+            "{profil}: è diritta su {platz:.0f} mm, a partire da {ab:.0f} mm sotto [Rand:il] "
+            "superiore."),
+    (
+        "Der Anschluss ist {h_p:.0f} mm hoch und passt so nicht zwischen die Flansche des "
+        "{profil}: gerade ist der Steg über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
+        (
+            "Il collegamento è alto {h_p:.0f} mm e così non entra tra [Flansch:i] del {profil}: "
+            "[Steg:il] è diritta su {platz:.0f} mm, a partire da {ab:.0f} mm sotto [Rand:il] "
+            "superiore."),
+    "Der Träger liegt zwischen den Flanschen der Stütze":
+        "[Träger:Il] sta tra [Flansch:i] [Stütze:del]",
+    "Der Träger liegt zwischen den Flanschen des Hauptträgers":
+        "[Träger:Il] sta tra [Flansch:i] [Träger:del] principale",
+    "Der kürzere Schenkel liegt am Trägersteg": "Il lato più corto è contro [Steg:il] [Träger:del]",
+    "Der längere Schenkel liegt am Trägersteg": "Il lato più lungo è contro [Steg:il] [Träger:del]",
+    (
+        "Der {traeger} passt mit seinen Winkeln nicht zwischen die Flansche des {profil}: dort "
+        "sind {platz:.0f} mm frei, er braucht {breit:.0f} mm."):
+        (
+            "Il {traeger} con i suoi [Winkelprofil:pl] non entra tra [Flansch:i] del {profil}: lì "
+            "sono liberi {platz:.0f} mm, ne servono {breit:.0f} mm."),
+    (
+        "Die Muttern haben neben der Ausrundung keinen Platz: {zeichen} muss mindestens {ab:.0f} "
+        "mm sein."):
+        "I dadi non hanno spazio accanto al raccordo: {zeichen} deve essere almeno {ab:.0f} mm.",
+    (
+        "Die Schenkel am tragenden Bauteil biegen sich, wenn sich der Träger verdreht: das Gelenk "
+        "liegt an ihnen. Die Schrauben am Trägersteg tragen dazu das Moment V · w_1."):
+        (
+            "I lati [Bauteil:sul] portante si piegano quando [Träger:il] ruota: [Gelenk:il] sta "
+            "lì. [Schraube:I] [Steg:sul] [Träger:del] portano inoltre [Moment:il] V · w_1."),
+    "Die Schrauben sitzen beidseits des Stegs der Stütze":
+        "[Schraube:I] si trovano su entrambi i lati [Steg:del] [Stütze:del]",
+    (
+        "Die Winkel sitzen {versatz:.0f} mm neben der Achse des Trägers: eine Normalkraft bringt "
+        "dazu das Moment N · {versatz:.0f} mm in die Schrauben am Trägersteg."):
+        (
+            "[Winkelprofil:I] stanno a {versatz:.0f} mm [Achse:dal] [Träger:del]: [Normalkraft:un]"
+            " porta inoltre [Moment:il] N · {versatz:.0f} mm nei [Schraube:pl] [Steg:sul] "
+            "[Träger:del]."),
+    (
+        "Gelenkig: ein oder zwei Winkel, an den Steg des Trägers und an Stütze oder Hauptträger "
+        "geschraubt, ohne Naht"):
+        (
+            "Incernierato: uno o due [Winkelprofil:pl], bullonati [Steg:sul] [Träger:del] e a "
+            "[Stütze:un] o a [Träger:un] principale, senza [Naht:sg]"),
+    "Kippen des Trägers: die Winkel halten ihn nur, wo sie sitzen.":
+        "[Kippen:Sg] [Träger:del]: [Winkelprofil:i] la trattengono solo dove si trovano.",
+    (
+        "Kürzer heisst weniger Moment in den Schrauben; neben der Ausrundung muss die Mutter Platz"
+        " haben"):
+        (
+            "Più corta significa meno [Moment:sg] nei [Schraube:pl]; il dado deve avere spazio "
+            "accanto al raccordo"),
+    "Lotrechter Anteil, aus V und M": "Componente verticale, da V e M",
+    "Länge der Winkel": "Lunghezza [Winkelprofil:dei]",
+    "M in den Schrauben am Trägersteg [kNm]": "M nei [Schraube:pl] [Steg:sul] [Träger:del] [kNm]",
+    "M in dessen Schrauben am tragenden Bauteil [kNm]":
+        "M nei suoi [Schraube:pl] [Bauteil:sul] portante [kNm]",
+    "Normalkraft am tragenden Bauteil": "[Normalkraft:Sg] [Bauteil:sul] portante",
+    "Ob die Schrauben der beiden Schenkel und der Schlüssel aneinander vorbeikommen.":
+        "Se [Schraube:i] dei due lati e la chiave passano senza ostacolarsi.",
+    "Randabstand im Schenkel am Trägersteg": "Distanza [Rand:dal] nel lato [Steg:sul] [Träger:del]",
+    "Randabstand im Schenkel am tragenden Bauteil":
+        "Distanza [Rand:dal] nel lato [Bauteil:sul] portante",
+    "Randabstand im Trägersteg, bis zu seinem Ende":
+        "Distanza [Rand:dal] [Steg:nel] [Träger:del], fino alla sua estremità",
+    "Randabstand im Winkel oben und unten":
+        "Distanza [Rand:dal] [Winkelprofil:nel] in alto e in basso",
+    "Schnitt durch die Winkel": "[Schnitt:Sg] attraverso [Winkelprofil:i]",
+    "Schrauben übereinander, in jedem Schenkel": "[Schraube:Pl] uno sopra l’altro, in ogni lato",
+    "V je Winkel [kN]": "V per [Winkelprofil:sg] [kN]",
+    "Vom Rücken des Winkels zu den Schrauben am tragenden Bauteil":
+        "Dal dorso [Winkelprofil:del] [Schraube:ai] [Bauteil:sul] portante",
+    "Vom Rücken des Winkels zu den Schrauben im Trägersteg":
+        "Dal dorso [Winkelprofil:del] [Schraube:ai] [Steg:nel] [Träger:del]",
+    "Von der Mitte des Trägerstegs zu den Schrauben am tragenden Bauteil":
+        "Dal centro [Steg:del] [Träger:del] [Schraube:ai] [Bauteil:sul] portante",
+    "Von der Oberkante des Trägers zum Winkel":
+        "[Rand:Dal] superiore [Träger:del] [Winkelprofil:al]",
+    "Waagrechter Anteil, aus M": "Componente orizzontale, da M",
+    "Winkel am Trägersteg": "[Winkelprofil:Sg] [Steg:sul] [Träger:del]",
+    "Winkel am tragenden Bauteil": "[Winkelprofil:Sg] [Bauteil:sul] portante",
+    (
+        "Zug biegt, was ans tragende Bauteil geschraubt ist, und zieht an den Schrauben, mit "
+        "Hebelkräften dazu – dafür gibt die SIA 263 keine Formel, und das ist hier nicht geprüft."):
+        (
+            "La trazione inflette ciò che è bullonato [Bauteil:al] portante e tira [Schraube:i], "
+            "con forze di leva in più – la SIA 263 non dà una formula, e qui non è verificato."),
+    "Zwei Winkel": "Due [Winkelprofil:pl]",
+    (
+        "die Normalkraft, Zug ist positiv. Zug biegt die Winkel auf, Druck kann sie ausknicken; "
+        "für beides gibt die Norm keine Formel, und der Nachweis bleibt offen"):
+        (
+            "[Normalkraft:il], la trazione è positiva. La trazione apre [Winkelprofil:i], la "
+            "compressione può farli instabilizzare; [Norm:il] non dà una formula per nessuna delle"
+            " due, e [Nachweis:il] resta aperta"),
+    "im Schenkel am Trägersteg": "nel lato [Steg:sul] [Träger:del]",
+    "im Schenkel am tragenden Bauteil": "nel lato [Bauteil:sul] portante",
+    "in den Schrauben am Trägersteg": "nei [Schraube:pl] [Steg:sul] [Träger:del]",
+    "in den Schrauben eines Winkels am tragenden Bauteil":
+        "nei [Schraube:pl] di [Winkelprofil:un] [Bauteil:sul] portante",
+    "vom Trägersteg zu den Schrauben am tragenden Bauteil, in jedem Winkel gleich":
+        (
+            "[Steg:dal] [Träger:del] [Schraube:ai] [Bauteil:sul] portante, uguale in ogni "
+            "[Winkelprofil:sg]"),
+    (
+        "von der Fläche des tragenden Bauteils zu den Schrauben im Trägersteg. V mal w_1 ist ihr "
+        "Moment"):
+        (
+            "dalla faccia [Bauteil:del] portante [Schraube:ai] [Steg:nel] [Träger:del]. V per w_1 "
+            "è il loro [Moment:sg]"),
+    "von der Schraube zum oberen und unteren Rand des Winkels":
+        "[Schraube:dal] [Rand:al] superiore e inferiore [Winkelprofil:del]",
+    (
+        "zwischen dem Ende des Trägers und dem tragenden Bauteil; er nimmt Toleranzen auf und "
+        "lässt den Träger sich verdrehen"):
+        (
+            "tra l’estremità [Träger:del] e [Bauteil:il] portante; assorbe le tolleranze e lascia "
+            "ruotare [Träger:il]"),
+    "{blech}: Fläche ohne die Löcher, alle {n} zusammen":
+        "{blech}: area senza i [Aussparung:pl], tutti e {n} insieme",
+    "{blech}: Lochleibung lotrecht": "{blech}: [Lochleibung:sg] verticale",
+    "{blech}: Lochleibung waagrecht": "{blech}: [Lochleibung:sg] orizzontale",
+    "{blech}: Widerstandsmoment ohne die Löcher, alle {n} zusammen":
+        "{blech}: [Widerstandsmoment:sg] senza i [Aussparung:pl], tutti e {n} insieme",
+    "Auf einer Seite des Stegs: jede Schraube im Steg schert einmal ab":
+        (
+            "Su un lato [Steg:del]: ogni [Schraube:sg] [Steg:nel] ha una sola superficie di "
+            "[Schub:sg]"),
+    "Beidseits des Stegs: jede Schraube im Steg schert zweimal ab":
+        (
+            "Su entrambi i lati [Steg:del]: ogni [Schraube:sg] [Steg:nel] ha due superfici di "
+            "[Schub:sg]"),
+    "Das Verdrehen des Winkels, weil er nur auf einer Seite des Stegs liegt.":
+        "[Torsion:Il] [Winkelprofil:del], perché sta solo su un lato [Steg:del].",
+    (
+        "Der Winkel trägt V aus der Mitte des Trägerstegs. Seine Schrauben am tragenden Bauteil "
+        "bekommen dazu das Moment V · z_2 in der Ebene des Schenkels."):
+        (
+            "[Winkelprofil:Il] porta V dal centro [Steg:del] [Träger:del]. I suoi [Schraube:pl] "
+            "[Bauteil:sul] portante ricevono inoltre [Moment:il] V · z_2, che agisce nel lato "
+            "stesso."),
+    (
+        "Jeder Winkel trägt V/2. Seine Schrauben am tragenden Bauteil bekommen dazu das Moment V/2"
+        " · w_2 in der Ebene des Schenkels und tragen es allein."):
+        (
+            "Ogni [Winkelprofil:sg] porta V/2. I suoi [Schraube:pl] [Bauteil:sul] portante "
+            "ricevono inoltre [Moment:il] V/2 · w_2, che agisce nel lato stesso, e lo portano da "
+            "soli."),
+    "M16 bis M24 in 8.8, das Gewinde in der Scherfuge, in beiden Schenkeln gleich viele":
+        (
+            "M16 fino a M24 in 8.8, la filettatura nella superficie di [Schub:sg], lo stesso "
+            "numero in entrambi i lati"),
+    (
+        "{traeger} an {tragend}, {anschluss}: ein Winkel {winkel}, je Schenkel {n} Schrauben "
+        "{schraube}, einschnittig."):
+        (
+            "{traeger} su {tragend}, {anschluss}: [Winkelprofil:un] {winkel}, {n} [Schraube:pl] "
+            "{schraube} per lato, con una sola superficie di [Schub:sg]."),
+    (
+        "{traeger} an {tragend}, {anschluss}: zwei Winkel {winkel}, je Schenkel {n} Schrauben "
+        "{schraube}, am Trägersteg zweischnittig."):
+        (
+            "{traeger} su {tragend}, {anschluss}: due [Winkelprofil:pl] {winkel}, {n} "
+            "[Schraube:pl] {schraube} per lato, con due superfici di [Schub:sg] [Steg:sul] "
+            "[Träger:del]."),
+    (
+        "üblich: die Schrauben im Trägersteg scheren zweimal ab, und nichts zieht den Träger zur "
+        "Seite"):
+        (
+            "usuale: [Schraube:i] [Steg:nel] [Träger:del] hanno due superfici di [Schub:sg], e "
+            "nulla tira [Träger:il] di lato"),
 }

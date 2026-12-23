@@ -143,7 +143,9 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       usuelles», «distanze usuali»; das Schweissgut “weld metal”, «métal
       d’apport», «metallo d’apporto». Stirnplatte ist “end plate”,
       «platine d’about», «piastra di testa»; Ausklinkung “notch”,
-      «grugeage», «scantonatura»; Knotenblech “gusset plate”,
+      «grugeage», «scantonatura»; Winkelanschluss “connection
+      with angle sections”, «attache par cornières», «collegamento con profili
+      angolari»; Knotenblech “gusset plate”,
       «gousset», «fazzoletto»; Winkelprofil “angle section”, «cornière»,
       «profilo angolare»; Schwerachse “centroidal axis”, «axe de gravité», «asse
       baricentrico»; Systemlinie “system line”, «ligne de système», «linea di

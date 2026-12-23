@@ -123,6 +123,55 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "winkelanschluss": {
+        "bauteile": {
+            "zeilen": [
+                [T("Träger"), T("was angeschlossen wird, ein I-Profil")],
+                [T("Tragendes Bauteil"), T("die Stütze oder der Hauptträger, ein I-Profil mit eigenem "
+                                           "Stahl")],
+            ],
+        },
+        "winkel": {
+            "zeilen": [
+                [T("Zwei Winkel"), T("üblich: die Schrauben im Trägersteg scheren zweimal ab, und "
+                                     "nichts zieht den Träger zur Seite")],
+                ["w_1", T("von der Fläche des tragenden Bauteils zu den Schrauben im Trägersteg. V "
+                          "mal w_1 ist ihr Moment")],
+                ["w_2", T("vom Trägersteg zu den Schrauben am tragenden Bauteil, in jedem Winkel "
+                          "gleich")],
+                ["g", T("zwischen dem Ende des Trägers und dem tragenden Bauteil; er nimmt "
+                        "Toleranzen auf und lässt den Träger sich verdrehen")],
+            ],
+        },
+        "schrauben": {
+            "zeilen": [
+                [T("Üblich"), T("M16 bis M24 in 8.8, das Gewinde in der Scherfuge, in beiden "
+                                "Schenkeln gleich viele")],
+                [T("Gewinde"), T("die Schraube schert durch ihr Gewinde: der kleinere Querschnitt "
+                                 "zählt")],
+                [T("Schaft"), T("die Fuge liegt im glatten Schaft; das muss auf der Baustelle "
+                                "stimmen")],
+            ],
+        },
+        "abstaende": {
+            "zeilen": [
+                [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner als "
+                                         "die Mindestabstände: ein zu kleiner steht im Bild rot")],
+                ["p_1", T("von Schraube zu Schraube, übereinander")],
+                ["e_1", T("von der Schraube zum oberen und unteren Rand des Winkels")],
+            ],
+        },
+        "ausklinkung": AUSKLINKUNG,
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte am Ende des Trägers")],
+                ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
+                ["N", T("die Normalkraft, Zug ist positiv. Zug biegt die Winkel auf, Druck kann sie "
+                        "ausknicken; für beides gibt die Norm keine Formel, und der Nachweis bleibt "
+                        "offen")],
+            ],
+        },
+    },
     "knotenblech": {
         "stab": {
             "zeilen": [

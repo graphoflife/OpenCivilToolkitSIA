@@ -1,10 +1,12 @@
 /**
  * vb_maske.js -- was die Masken aller Arten einer Verbindung teilen: die
- * Schalter aus dem Katalog, die Wahl eines I-Profils und der Schrauben, die
- * Kachel der Bauteile eines Trägers und die Hilfe ihrer Kapitel.
+ * Schalter aus dem Katalog, die Wahl eines I-Profils, eines Winkels und der
+ * Schrauben, die Kacheln der Ausklinkung und der Bauteile eines Trägers und
+ * die Hilfe ihrer Kapitel.
  */
 
 import { feld, karte, materialwahl, wahlBlock, wahlSchalter } from './bausteine.js';
+import { auswahl } from './dom.js';
 import { gruppenkapitel, standOhne } from './kapitel.js';
 import { eingabegruppen } from './maske.js';
 import { groessenZeilen, reihenSchalter } from './profilwahl.js';
@@ -32,6 +34,18 @@ export function schraubenwahl(s, aendern) {
     wahlBlock(t('Grösse'), schalter('groessen', s.groesse, setzen('groesse'), t('Der Durchmesser der Schrauben'))),
     wahlBlock(t('Festigkeitsklasse'), schalter('klassen', s.klasse, setzen('klasse'), t('Die Festigkeitsklasse der Schrauben'))),
     wahlBlock(t('In der Scherfuge'), schalter('fugen', s.fuge, setzen('fuge'), t('Welcher Teil der Schraube abschert'))),
+  ];
+}
+
+/** Ein Winkel aus der Tabelle, darunter `schenkel` -- nur wo seine Schenkel verschieden lang sind. */
+export function winkelwahl(gewaehlt, setzen, schenkel) {
+  const winkel = katalog('verbindung', 'winkel');
+  return [
+    feld(t('Profil'), auswahl({
+      werte: winkel.map((w) => ({ wert: w.name, beschriftung: w.name })), gewaehlt,
+      titel: t('Der Winkel, seine Masse nach der Tabelle'), beiAenderung: setzen,
+    })),
+    ...(winkel.find((w) => w.name === gewaehlt)?.ungleich ? schenkel : []),
   ];
 }
 

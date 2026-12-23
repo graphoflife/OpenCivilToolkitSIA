@@ -43,6 +43,20 @@ export const ZEICHEN = {
     pfade: ['M2.5 2v20 M7 2v20', 'M10 6.5h11.5 M10 17.5h11.5', 'M4.5 9.5h7 M4.5 14.5h7'],
     flaechen: ['M7 7.5h2.6v9H7z'],
   },
+  // Im waagrechten Schnitt: zwei Winkel, beidseits des Trägerstegs.
+  'vb-art-winkelanschluss': {
+    pfade: ['M2.5 2v20 M6 2v20', 'M8 10.8h13.5 M8 13.2h13.5', 'M4 5.5h6.5 M4 18.5h6.5 M14.5 7.2v9.6'],
+    flaechen: ['M6 3h2.2v5.6H17v2.2H6z', 'M6 21h2.2v-5.6H17v-2.2H6z'],
+  },
+  // Wie viele Winkel am Steg.
+  'vb-winkelzahl-einer': {
+    pfade: ['M3 11h18.5 M3 13h18.5', 'M3 2v20'],
+    flaechen: ['M3 3.5h2.2v5.3H15V11H3z'],
+  },
+  'vb-winkelzahl-zwei': {
+    pfade: ['M3 11h18.5 M3 13h18.5', 'M3 2v20'],
+    flaechen: ['M3 3.5h2.2v5.3H15V11H3z', 'M3 20.5h2.2v-5.3H15V13H3z'],
+  },
   // Im waagrechten Schnitt: das Blech im Schlitz, zwei Stabdübel quer durch.
   'vb-art-schlitzblech': {
     pfade: ['M8 3.5h13.5v17H8z', 'M11.5 3.5v17 M15.5 3.5v17'],

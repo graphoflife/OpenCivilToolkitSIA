@@ -1,5 +1,5 @@
 ---
-erzeugt: ab3d73be5506
+erzeugt: 8d19f0771873
 art: thema
 tags: [thema]
 ---
@@ -12,8 +12,8 @@ tags: [thema]
 2. [[Kraft einer Schraube]]
 3. [[Scherwiderstand einer Schraube]]
 4. [[Erfüllungsgrad]]
-5. [[Querschnitt des Schafts]]
-6. [[Kraft, auf mehrere gleiche Teile verteilt]]
+5. [[Kraft, auf mehrere gleiche Teile verteilt]]
+6. [[Querschnitt des Schafts]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -42,8 +42,9 @@ from opencivil.stahlprofile.tabelle import profil
 from opencivil.stahlprofile.winkel import winkel
 from opencivil.verbindungen.arten import (
     ARTEN, Verbindungsart, knotenblech as am_knoten, schlitzblech as im_holz,
-    stirnplatte as am_ende, stuetzenfuss as am_fuss, traegerende,
+    stirnplatte as am_ende, stuetzenfuss as am_fuss, traegerende, winkelanschluss as am_winkel,
 )
+from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.fahnenblech import (
     VORGABEN_BLECH, VORGABEN_SCHRAUBEN, Abstandswahl, Anschluss, Blechlage, Gelenk, Spalten,
 )
@@ -114,6 +115,14 @@ def nur_i_profile(namen: Iterable[str], wo: str) -> Iterator[ProjektFehler]:
             yield ProjektFehler(T("{profil} ist kein I-Profil – dieser Anschluss braucht einen "
                                   "Steg zwischen zwei Flanschen", profil=name), wo=wo,
                                 falsch=True)
+
+
+def nur_winkel(name: str, wo: str) -> Iterator[ProjektFehler]:
+    """Den Winkel gibt es."""
+    try:
+        winkel(name)
+    except KeyError as grund:
+        yield ProjektFehler(ohne_punkt(grund.args[0]), wo=wo, falsch=True)
 
 
 @dataclass
@@ -210,7 +219,7 @@ class StirnplatteEintrag(Artteil):
 
     VORGABEN = am_ende.VORGABEN_PLATTE
 
-    anschluss: am_ende.Auflage = am_ende.Auflage.STUETZENFLANSCH
+    anschluss: Auflage = Auflage.STUETZENFLANSCH
     lage: Blechlage = Blechlage.MITTE
     t: float = bereich(10.0, heisst=T("Dicke t"), einheit=MM, ueber=0.0, bis=30.0)
     a: float = bereich(4.0, heisst=T("Kehlnaht a"), einheit=MM, ueber=0.0)
@@ -234,6 +243,64 @@ class StirnplatteEintrag(Artteil):
 
     def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
         return nur_i_profile((eintrag.traeger, eintrag.tragend), wo)
+
+    def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
+        return eintrag.traeger
+
+
+@dataclass
+class SchraubenspalteEintrag(Beschreibung):
+    """Schrauben übereinander, in jedem Schenkel eines Winkels dieselben."""
+
+    VORGABEN = am_winkel.VORGABEN_SCHRAUBEN
+
+    groesse: Schraubengroesse = Schraubengroesse.M20
+    klasse: Festigkeitsklasse = Festigkeitsklasse.K8_8
+    fuge: Scherfuge = Scherfuge.GEWINDE
+    reihen: int = bereich(3, heisst=T("Schrauben übereinander"), ab=2, bis=12)
+    abstaende: Abstandswahl = Abstandswahl.REGEL
+    p_1: float = bereich(60.0, heisst=T("Abstand p_1"), einheit=MM, ueber=0.0)
+    e_1: float = bereich(40.0, heisst=T("Randabstand e_1"), einheit=MM, ueber=0.0)
+
+
+@dataclass
+class WinkelanschlussEintrag(Artteil):
+    """Die Masse eines Winkelanschlusses, mit seinen Schrauben."""
+
+    VORGABEN = am_winkel.VORGABEN_WINKEL
+
+    anschluss: Auflage = Auflage.STUETZENFLANSCH
+    winkel: str = "L 100 x 100 x 10"
+    schenkel: am_winkel.Stegschenkel = am_winkel.Stegschenkel.LANG
+    """Nur bei einem ungleichschenkligen Winkel gebraucht."""
+
+    winkelzahl: am_winkel.Winkelzahl = am_winkel.Winkelzahl.ZWEI
+    lage: Blechlage = Blechlage.MITTE
+    w_1: float = bereich(55.0, heisst=T("Wurzelmass w_1"), einheit=MM, ueber=0.0)
+    w_2: float = bereich(55.0, heisst=T("Wurzelmass w_2"), einheit=MM, ueber=0.0)
+    g: float = bereich(10.0, heisst=T("Spalt g"), einheit=MM, ab=0.0)
+    a_o: float = bereich(50.0, heisst=T("Abstand a_o"), einheit=MM, ab=0.0)
+    """Von der Oberkante des Trägers zum Winkel -- nur mit eigener Lage gebraucht."""
+
+    schrauben: SchraubenspalteEintrag = teil(SchraubenspalteEintrag, heisst=T("Schrauben"))
+    traegerende: TraegerendeEintrag = teil(TraegerendeEintrag, heisst=T("Ende des Trägers"))
+
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        return self.schrauben, self, self.traegerende
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        """Mit Profilen und einem Winkel, die es gibt (:meth:`regeln_der_art`)."""
+        s = self.schrauben
+        return {"anschluss": self.anschluss, "lage": self.lage,
+                "traeger": profil(eintrag.traeger), "tragend": profil(eintrag.tragend),
+                "winkel": winkel(self.winkel), "schenkel": self.schenkel,
+                "winkelzahl": self.winkelzahl, "groesse": s.groesse, "klasse": s.klasse,
+                "fuge": s.fuge, "abstaende": s.abstaende,
+                "ausklinkung": self.traegerende.ausklinkung}
+
+    def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
+        yield from nur_i_profile((eintrag.traeger, eintrag.tragend), wo)
+        yield from nur_winkel(self.winkel, wo)
 
     def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
         return eintrag.traeger
@@ -299,10 +366,7 @@ class KnotenblechEintrag(Artteil):
 
     def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
         if self.ist_winkel:
-            try:
-                winkel(self.winkel)
-            except KeyError as grund:
-                yield ProjektFehler(ohne_punkt(grund.args[0]), wo=wo, falsch=True)
+            yield from nur_winkel(self.winkel, wo)
 
 
 @dataclass
@@ -433,14 +497,15 @@ class VerbindungEintrag(BauteilEintrag):
     """Das Profil des Trägers, der angeschlossen wird."""
 
     stahl_traeger: str = materialfeld("baustahl", wirkt=wenn(
-        "art", Verbindungsart.FAHNENBLECH, Verbindungsart.STIRNPLATTE))
+        "art", Verbindungsart.FAHNENBLECH, Verbindungsart.STIRNPLATTE,
+        Verbindungsart.WINKELANSCHLUSS))
     stahl_stab: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.KNOTENBLECH))
     tragend: str = "HEA 200"
     """Das Profil, das ihn trägt: die Stütze oder der Hauptträger."""
 
     stahl_tragend: str = materialfeld("baustahl", wirkt=wenn(
         "art", Verbindungsart.FAHNENBLECH, Verbindungsart.STIRNPLATTE,
-        Verbindungsart.KNOTENBLECH))
+        Verbindungsart.WINKELANSCHLUSS, Verbindungsart.KNOTENBLECH))
     stahl_blech: str = materialfeld("baustahl")
     holz: str = materialfeld("holz", wirkt=wenn("art", Verbindungsart.SCHLITZBLECH))
     stahl_stuetze: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.STUETZENFUSS))
@@ -448,6 +513,8 @@ class VerbindungEintrag(BauteilEintrag):
 
     fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T("Fahnenblech"))
     stirnplatte: StirnplatteEintrag = teil(StirnplatteEintrag, heisst=T("Kurze Stirnplatte"))
+    winkelanschluss: WinkelanschlussEintrag = teil(WinkelanschlussEintrag,
+                                                   heisst=T("Winkelanschluss"))
     knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T("Stab an Knotenblech"))
     schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T("Schlitzblech"))
     stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T("Stützenfuss"))

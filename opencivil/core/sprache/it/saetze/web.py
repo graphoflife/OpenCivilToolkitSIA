@@ -573,4 +573,14 @@ SAETZE: Dict[str, str] = {
         "[Schraube:Un] riceve di più in «{name}»: {F}.",
     "Die Platte ist {b} breit und kragt neben dem Steg {a} bis zu den Schrauben aus.":
         "[Stirnplatte:Il] è larga {b} e sporge di {a} accanto [Steg:al] fino [Schraube:ai].",
+    "Am Trägersteg bekommt eine Schraube am meisten in «{name}»: {F}, mit {M} in allen zusammen.":
+        (
+            "[Steg:Sul] [Träger:del] [Schraube:un] riceve di più in «{name}»: {F}, con {M} in "
+            "tutti insieme."),
+    (
+        "Am tragenden Bauteil bekommt eine am meisten in «{name}»: {F}, mit {M} in den Schrauben "
+        "eines Winkels."):
+        (
+            "[Bauteil:Sul] portante riceve di più in «{name}»: {F}, con {M} nei [Schraube:pl] di "
+            "[Winkelprofil:un]."),
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1eeccdaf787b
+erzeugt: f14ded833e3c
 art: formel
 tags: [formel]
 ---
@@ -21,10 +21,10 @@ $$
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-F_{v,Ed,1} = \frac{F_{v,Ed}}{m} = \frac{123.8\,\mathrm{kN}}{2} = 61.9\,\mathrm{kN}
+F_{v,Ed,1} = \frac{F_{v,Ed}}{m} = \frac{85\,\mathrm{kN}}{2} = 42.5\,\mathrm{kN}
 $$
 
 ## Im Code

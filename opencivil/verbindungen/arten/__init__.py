@@ -20,6 +20,7 @@ from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
+from opencivil.verbindungen.arten.winkelanschluss import Winkelanschluss
 from opencivil.verbindungen.bauteil import Verbindung
 
 
@@ -44,6 +45,9 @@ class Verbindungsart(Wahl):
     STIRNPLATTE = ("stirnplatte", beschriftung(T("Kurze Stirnplatte")),
                    T("Gelenkig: eine Platte am Ende des Trägers, nur an seinen Steg geschweisst "
                      "und an Stütze oder Hauptträger geschraubt"))
+    WINKELANSCHLUSS = ("winkelanschluss", beschriftung(T("Winkelanschluss")),
+                       T("Gelenkig: ein oder zwei Winkel, an den Steg des Trägers und an Stütze "
+                         "oder Hauptträger geschraubt, ohne Naht"))
     KNOTENBLECH = ("knotenblech", beschriftung(T("Stab an Knotenblech")),
                    T("Ein Winkel oder Flachstahl eines Verbands, mit einer Reihe Schrauben an "
                      "einem angeschweissten Blech: für Zug und Druck"))
@@ -58,6 +62,7 @@ class Verbindungsart(Wahl):
     def paarung(self) -> Paarung:
         return {Verbindungsart.FAHNENBLECH: Paarung.STAHL_STAHL,
                 Verbindungsart.STIRNPLATTE: Paarung.STAHL_STAHL,
+                Verbindungsart.WINKELANSCHLUSS: Paarung.STAHL_STAHL,
                 Verbindungsart.KNOTENBLECH: Paarung.STAHL_STAHL,
                 Verbindungsart.SCHLITZBLECH: Paarung.STAHL_HOLZ,
                 Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON}[self]
@@ -66,6 +71,7 @@ class Verbindungsart(Wahl):
 #: Je Art ihre Klasse im Rechenwerk.
 ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fahnenblech,
                                                  Verbindungsart.STIRNPLATTE: Stirnplatte,
+                                                 Verbindungsart.WINKELANSCHLUSS: Winkelanschluss,
                                                  Verbindungsart.KNOTENBLECH: Knotenblech,
                                                  Verbindungsart.SCHLITZBLECH: Schlitzblech,
                                                  Verbindungsart.STUETZENFUSS: Stuetzenfuss}

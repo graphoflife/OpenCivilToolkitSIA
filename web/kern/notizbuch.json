@@ -4093,6 +4093,17 @@
       ]
     },
     {
+      "name": "Hebelarm an einem einzelnen Winkel",
+      "pfad": "Formelsammlung/Formeln/Hebelarm an einem einzelnen Winkel.md",
+      "art": "formel",
+      "zeichen": [
+        "z_2"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Hebelarm der inneren Kräfte",
       "pfad": "Formelsammlung/Formeln/Hebelarm der inneren Kräfte.md",
       "art": "formel",
@@ -4842,6 +4853,17 @@
       "art": "formel",
       "zeichen": [
         "b_f"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Länge eines Anschlusswinkels",
+      "pfad": "Formelsammlung/Formeln/Länge eines Anschlusswinkels.md",
+      "art": "formel",
+      "zeichen": [
+        "h_W"
       ],
       "themen": [
         "Verbindungen"
@@ -6258,6 +6280,28 @@
       ],
       "themen": [
         "Resultierende im Kern"
+      ]
+    },
+    {
+      "name": "Randabstand im Schenkel eines Winkels",
+      "pfad": "Formelsammlung/Formeln/Randabstand im Schenkel eines Winkels.md",
+      "art": "formel",
+      "zeichen": [
+        "e_S"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Randabstand im Steg vor einem Winkel",
+      "pfad": "Formelsammlung/Formeln/Randabstand im Steg vor einem Winkel.md",
+      "art": "formel",
+      "zeichen": [
+        "e_T"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -16404,6 +16448,7 @@
         "verbindungen",
         "_stirnplatten",
         "_ausgeklinkte",
+        "_winkelanschluesse",
         "_knotenbleche",
         "_schlitzbleche",
         "_stuetzenfuesse"
@@ -16541,6 +16586,7 @@
         "staebe_an_knotenblechen",
         "kurze_stirnplatten",
         "ausgeklinkte_traeger",
+        "winkelanschluesse",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17372,6 +17418,7 @@
         "Artteil.laengs_des_stegs",
         "Artteil.profil_des_stabs",
         "nur_i_profile",
+        "nur_winkel",
         "SchraubenbildEintrag",
         "TraegerendeEintrag",
         "FahnenblechEintrag",
@@ -17385,6 +17432,12 @@
         "StirnplatteEintrag.wahlen",
         "StirnplatteEintrag.regeln_der_art",
         "StirnplatteEintrag.profil_des_stabs",
+        "SchraubenspalteEintrag",
+        "WinkelanschlussEintrag",
+        "WinkelanschlussEintrag.traeger_der_vorgaben",
+        "WinkelanschlussEintrag.wahlen",
+        "WinkelanschlussEintrag.regeln_der_art",
+        "WinkelanschlussEintrag.profil_des_stabs",
         "SchraubenreiheEintrag",
         "KnotenblechEintrag",
         "KnotenblechEintrag.traeger_der_vorgaben",
@@ -19534,6 +19587,22 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.auflage",
+      "pfad": "Python/opencivil.verbindungen.arten.auflage.md",
+      "art": "modul",
+      "kurz": "woran ein Träger geschraubt ist, und ob dort Platz ist.",
+      "stichworte": [
+        "Auflage",
+        "Auflage.am_steg",
+        "Auflage.blech",
+        "Auflage.dicke",
+        "Auflage.neben_dem_steg",
+        "Auflage.rand",
+        "Auflage.nicht_geprueft",
+        "gebraucht"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.fahnenblech",
       "pfad": "Python/opencivil.verbindungen.arten.fahnenblech.md",
       "art": "modul",
@@ -19680,8 +19749,6 @@
       "art": "modul",
       "kurz": "ein Träger mit einer kurzen Stirnplatte.",
       "stichworte": [
-        "Auflage",
-        "Auflage.am_steg",
         "Form",
         "Form.aus",
         "Form.w",
@@ -19700,7 +19767,6 @@
         "Form._am_tragenden",
         "Form.nicht_geprueft",
         "Form.zeichnung",
-        "Form.name_der_auflage",
         "Form.bausteine",
         "Form.wirkung",
         "Stirnplatte",
@@ -19717,7 +19783,8 @@
       "kurz": "Ansicht und Schnitt einer kurzen Stirnplatte.",
       "stichworte": [
         "bild",
-        "_reihen_z"
+        "_reihen_z",
+        "tragendes_von_der_seite"
       ]
     },
     {
@@ -19784,6 +19851,52 @@
         "Traegerende.schreiben",
         "Traegerende.steg",
         "Traegerende.rest"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.winkelanschluss",
+      "pfad": "Python/opencivil.verbindungen.arten.winkelanschluss.md",
+      "art": "modul",
+      "kurz": "der Winkelanschluss: ein Träger an ein oder zwei Winkeln.",
+      "stichworte": [
+        "Winkelzahl",
+        "Winkelzahl.anzahl",
+        "Stegschenkel",
+        "Form",
+        "Form.aus",
+        "Form.traeger",
+        "Form.t",
+        "Form.b_1",
+        "Form.b_2",
+        "Form.h_W",
+        "Form.e_T",
+        "Form.e_S",
+        "Form.e_A",
+        "Form.w",
+        "Form.z_2",
+        "Form.oben",
+        "Form.versatz",
+        "Form.zu_klein",
+        "Form.pruefen",
+        "Form._am_tragenden",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Form.bausteine",
+        "Form.wirkung",
+        "Winkelanschluss",
+        "Winkelanschluss.fuellen",
+        "Winkelanschluss.nachweise",
+        "Winkelanschluss.form_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.winkelanschluss_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.winkelanschluss_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Schnitt eines Winkelanschlusses.",
+      "stichworte": [
+        "bild",
+        "_ende"
       ]
     },
     {
@@ -19933,6 +20046,7 @@
         "Schraube.flaeche",
         "Schraube.faktor",
         "Schraube.referenz",
+        "klemmhinweis",
         "beta_lang",
         "abscheren_schreiben",
         "massgebender_rand",
@@ -19997,15 +20111,19 @@
         "Verbindungsnachweis.ein_teil",
         "Verbindungsnachweis.fall",
         "wirkt",
+        "belastet",
         "Abscheren",
         "Abscheren.fall",
+        "Abscheren._gruppe",
         "_geteilt",
         "_je_blech",
         "schraubenkraft_schreiben",
         "Lochleibung",
         "Lochleibung.fall",
+        "Lochleibung._gruppe",
         "Lochriss",
         "Lochriss.fall",
+        "Lochriss._gruppe",
         "Lochriss._schwaechster",
         "Lochriss._riss",
         "Lochriss._lochreihe",

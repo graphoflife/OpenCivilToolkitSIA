@@ -1103,7 +1103,8 @@ Strecke, die Resultierenden an ihrem Angriffspunkt und den Gleitkeil, den
 man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
 
 **Verbindungen:** zuerst wählt man, was verbunden wird, dann wie. Bis jetzt
-gibt es das Fahnenblech, die kurze Stirnplatte und den Stab an einem Knotenblech (Stahl–Stahl), das
+gibt es das Fahnenblech, die kurze Stirnplatte, den Winkelanschluss und den Stab
+an einem Knotenblech (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln (Stahl–Holz) und den Stützenfuss (Stahl–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
@@ -1117,7 +1118,12 @@ Hauptträger. Sie trägt Querkraft, und am Flansch einer Stütze Druck durch
 Kontakt; Zug bleibt offen, weil die Norm für die Biegung der Platte keine
 Formel gibt.
 
-Bei Fahnenblech und Stirnplatte lässt sich der Träger ausklinken, oben oder oben
+Der Winkelanschluss nach SIA 263:2013: ein oder zwei Winkel, an den Steg des
+Trägers und an Stütze oder Hauptträger geschraubt. Er trägt Querkraft;
+Normalkraft bleibt offen, weil die Norm für die Biegung und das Knicken der
+Schenkel keine Formel gibt.
+
+Bei Fahnenblech, Stirnplatte und Winkelanschluss lässt sich der Träger ausklinken, oben oder oben
 und unten, damit er mit dem Hauptträger bündig ist. Dann ist auch nachgewiesen,
 was von ihm übrig bleibt, und die App sagt, ob die Ausklinkung lang genug ist.
 

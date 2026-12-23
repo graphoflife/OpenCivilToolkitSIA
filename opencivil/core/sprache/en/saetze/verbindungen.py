@@ -225,13 +225,6 @@ SAETZE: Dict[str, str] = {
     "Übereinander": "One above the other",
     "Üblich": "Usual",
     "Ab Oberkante": "From the top [Kante:sg]",
-    (
-        "Das Blech ist {h_p:.0f} mm hoch und passt so nicht zwischen die Flansche des {profil}: "
-        "gerade ist der Steg über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
-        (
-            "The [Blech:sg] is {h_p:.0f} mm high and so does not fit between the [Flansch:pl] of "
-            "the {profil}: the [Steg:sg] is straight over {platz:.0f} mm, from {ab:.0f} mm below "
-            "the top [Kante:sg]."),
     "Das Gewinde reicht bis in die Fuge: der Spannungsquerschnitt trägt":
         "The thread reaches into the [Schub:sg] plane: the [Spannung:sg] area carries",
     (
@@ -1125,18 +1118,6 @@ SAETZE: Dict[str, str] = {
         (
             "The [Stirnplatte:sg] is welded only to the [Steg:sg] and bends when the [Träger:sg] "
             "rotates: the [Gelenk:sg] lies at it. V is distributed evenly over all [Schraube:pl]."),
-    "Die Platte liegt am Flansch, die Schrauben sitzen beidseits des Stegs der Stütze":
-        (
-            "The [Stirnplatte:sg] lies against the [Flansch:sg], the [Schraube:pl] sit on both "
-            "sides of the [Steg:sg] of the [Stütze:sg]"),
-    "Die Platte liegt am Steg, zwischen den Flanschen der Stütze":
-        (
-            "The [Stirnplatte:sg] lies against the [Steg:sg], between the [Flansch:pl] of the "
-            "[Stütze:sg]"),
-    "Die Platte liegt am Steg, zwischen den Flanschen des Hauptträgers":
-        (
-            "The [Stirnplatte:sg] lies against the [Steg:sg], between the [Flansch:pl] of the main"
-            " [Träger:sg]"),
     (
         "Die Platte sitzt {versatz:.0f} mm neben der Achse des Trägers: eine Normalkraft bringt "
         "dazu das Moment N · {versatz:.0f} mm in Steg und Naht."):
@@ -1183,12 +1164,6 @@ SAETZE: Dict[str, str] = {
     "Vom Steg zu den Schrauben einer Seite": "From the [Steg:sg] to the [Schraube:pl] on one side",
     "Von der Oberkante des Trägers zur Platte":
         "From the top [Kante:sg] of the [Träger:sg] to the [Stirnplatte:sg]",
-    (
-        "Zug biegt die Platte und zieht an den Schrauben, mit Hebelkräften dazu – dafür gibt die "
-        "SIA 263 keine Formel, und das ist hier nicht geprüft."):
-        (
-            "Tension bends the [Stirnplatte:sg] and pulls on the [Schraube:pl], with prying forces"
-            " on top – SIA 263 gives no formula for that, and it is not verified here."),
     "beidseits reisst ein Block aus, unter V": "a block tears out on both sides, under V",
     "die Dicke der Naht, nicht ihre Schenkellänge; sie liegt auf beiden Seiten des Stegs":
         (
@@ -1243,7 +1218,6 @@ SAETZE: Dict[str, str] = {
             "the [Normalkraft:sg], tension is positive. Compression passes by contact; tension "
             "bends the [Stirnplatte:sg], and the [Norm:sg] gives no formula for that: the "
             "[Nachweis:sg] stays open"),
-    "Normalkraft an der Stirnplatte": "[Normalkraft:Sg] at the [Stirnplatte:sg]",
     (
         "Druck biegt den Steg des tragenden Bauteils quer – dafür gibt die SIA 263 keine Formel, "
         "und das ist hier nicht geprüft."):
@@ -1266,13 +1240,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Beulen:Sg] of the [Steg:sg] beside the [Ausklinkung:sg], and that the [Träger:sg] is"
             " more prone to [Kippen:sg] there."),
-    (
-        "Das Blech ist {h_p:.0f} mm hoch und passt so nicht auf den ausgeklinkten Steg des "
-        "{profil}: gerade ist er über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
-        (
-            "The [Blech:sg] is {h_p:.0f} mm high and does not fit onto the notched [Steg:sg] of "
-            "the {profil}: it is straight over {platz:.0f} mm, from {ab:.0f} mm below the top "
-            "[Kante:sg]."),
     "Der Träger behält beide Flansche bis zu seinem Ende":
         "The [Träger:sg] keeps both [Flansch:pl] up to its end",
     "Der obere Flansch fällt weg, damit beide Träger oben bündig sind":
@@ -1351,4 +1318,197 @@ SAETZE: Dict[str, str] = {
         (
             "from the end of the [Träger:sg]. At the end of the [Ausklinkung:sg], V times the "
             "distance from the [Auflagerkraft:sg] to there acts as [Moment:a]"),
+    "Am Trägersteg": "At the [Steg:sg] of the [Träger:sg]",
+    "Am tragenden Bauteil": "At the supporting [Bauteil:sg]",
+    "Auf einer Seite des Stegs: jede Schraube im Steg schert einmal ab":
+        (
+            "On one side of the [Steg:sg]: each [Schraube:sg] in the [Steg:sg] is in single "
+            "[Schub:sg]"),
+    "Beidseits des Stegs: jede Schraube im Steg schert zweimal ab":
+        (
+            "On both sides of the [Steg:sg]: each [Schraube:sg] in the [Steg:sg] is in double "
+            "[Schub:sg]"),
+    "Das Knicken der Schenkel unter Druck.": "[Knicken:Sg] of the legs under compression.",
+    "Das Verdrehen des Winkels, weil er nur auf einer Seite des Stegs liegt.":
+        (
+            "The twisting of the [Winkelprofil:sg], because it lies on only one side of the "
+            "[Steg:sg]."),
+    (
+        "Der Anschluss ist {h_p:.0f} mm hoch und passt so nicht auf den ausgeklinkten Steg des "
+        "{profil}: gerade ist er über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
+        (
+            "The connection is {h_p:.0f} mm high and does not fit onto the notched [Steg:sg] of "
+            "the {profil}: it is straight over {platz:.0f} mm, from {ab:.0f} mm below the top "
+            "[Kante:sg]."),
+    (
+        "Der Anschluss ist {h_p:.0f} mm hoch und passt so nicht zwischen die Flansche des "
+        "{profil}: gerade ist der Steg über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
+        (
+            "The connection is {h_p:.0f} mm high and does not fit between the [Flansch:pl] of the "
+            "{profil}: the [Steg:sg] is straight over {platz:.0f} mm, from {ab:.0f} mm below the "
+            "top [Kante:sg]."),
+    "Der Träger liegt zwischen den Flanschen der Stütze":
+        "The [Träger:sg] lies between the [Flansch:pl] of the [Stütze:sg]",
+    "Der Träger liegt zwischen den Flanschen des Hauptträgers":
+        "The [Träger:sg] lies between the [Flansch:pl] of the main [Träger:sg]",
+    (
+        "Der Winkel trägt V aus der Mitte des Trägerstegs. Seine Schrauben am tragenden Bauteil "
+        "bekommen dazu das Moment V · z_2 in der Ebene des Schenkels."):
+        (
+            "The [Winkelprofil:sg] carries V from the middle of the [Steg:sg] of the [Träger:sg]. "
+            "Its [Schraube:pl] at the supporting [Bauteil:sg] additionally get the [Moment:sg] V ·"
+            " z_2 in the plane of the leg."),
+    "Der kürzere Schenkel liegt am Trägersteg":
+        "The shorter leg lies against the [Steg:sg] of the [Träger:sg]",
+    "Der längere Schenkel liegt am Trägersteg":
+        "The longer leg lies against the [Steg:sg] of the [Träger:sg]",
+    (
+        "Der {traeger} passt mit seinen Winkeln nicht zwischen die Flansche des {profil}: dort "
+        "sind {platz:.0f} mm frei, er braucht {breit:.0f} mm."):
+        (
+            "The {traeger} with its [Winkelprofil:pl] does not fit between the [Flansch:pl] of the"
+            " {profil}: {platz:.0f} mm are free there, it needs {breit:.0f} mm."),
+    (
+        "Die Muttern haben neben der Ausrundung keinen Platz: {zeichen} muss mindestens {ab:.0f} "
+        "mm sein."):
+        "The nuts have no room beside the root fillet: {zeichen} must be at least {ab:.0f} mm.",
+    (
+        "Die Schenkel am tragenden Bauteil biegen sich, wenn sich der Träger verdreht: das Gelenk "
+        "liegt an ihnen. Die Schrauben am Trägersteg tragen dazu das Moment V · w_1."):
+        (
+            "The legs at the supporting [Bauteil:sg] bend when the [Träger:sg] rotates: the "
+            "[Gelenk:sg] lies at them. The [Schraube:pl] at the [Steg:sg] of the [Träger:sg] "
+            "additionally carry the [Moment:sg] V · w_1."),
+    "Die Schrauben sitzen beidseits des Stegs der Stütze":
+        "The [Schraube:pl] sit on both sides of the [Steg:sg] of the [Stütze:sg]",
+    (
+        "Die Winkel sitzen {versatz:.0f} mm neben der Achse des Trägers: eine Normalkraft bringt "
+        "dazu das Moment N · {versatz:.0f} mm in die Schrauben am Trägersteg."):
+        (
+            "The [Winkelprofil:pl] sit {versatz:.0f} mm off the [Achse:sg] of the [Träger:sg]: "
+            "[Normalkraft:a] additionally brings the [Moment:sg] N · {versatz:.0f} mm into the "
+            "[Schraube:pl] at the [Steg:sg] of the [Träger:sg]."),
+    (
+        "Gelenkig: ein oder zwei Winkel, an den Steg des Trägers und an Stütze oder Hauptträger "
+        "geschraubt, ohne Naht"):
+        (
+            "Pinned: one or two [Winkelprofil:pl], bolted to the [Steg:sg] of the [Träger:sg] and "
+            "to [Stütze:a] or main [Träger:sg], without [Naht:a]"),
+    (
+        "Jeder Winkel trägt V/2. Seine Schrauben am tragenden Bauteil bekommen dazu das Moment V/2"
+        " · w_2 in der Ebene des Schenkels und tragen es allein."):
+        (
+            "Each [Winkelprofil:sg] carries V/2. Its [Schraube:pl] at the supporting [Bauteil:sg] "
+            "additionally get the [Moment:sg] V/2 · w_2 in the plane of the leg and carry it "
+            "alone."),
+    "Kippen des Trägers: die Winkel halten ihn nur, wo sie sitzen.":
+        "[Kippen:Sg] of the [Träger:sg]: the [Winkelprofil:pl] only hold it where they sit.",
+    (
+        "Kürzer heisst weniger Moment in den Schrauben; neben der Ausrundung muss die Mutter Platz"
+        " haben"):
+        (
+            "Shorter means less [Moment:sg] in the [Schraube:pl]; the nut must have room beside "
+            "the root fillet"),
+    "Lotrechter Anteil, aus V und M": "Vertical component, from V and M",
+    "Länge der Winkel": "Length of the [Winkelprofil:pl]",
+    "M in den Schrauben am Trägersteg [kNm]":
+        "M in the [Schraube:pl] at the [Steg:sg] of the [Träger:sg] [kNm]",
+    "M in dessen Schrauben am tragenden Bauteil [kNm]":
+        "M in its [Schraube:pl] at the supporting [Bauteil:sg] [kNm]",
+    "M16 bis M24 in 8.8, das Gewinde in der Scherfuge, in beiden Schenkeln gleich viele":
+        "M16 to M24 in 8.8, the thread in the [Schub:sg] plane, the same number in both legs",
+    "Normalkraft am tragenden Bauteil": "[Normalkraft:Sg] at the supporting [Bauteil:sg]",
+    "Ob die Schrauben der beiden Schenkel und der Schlüssel aneinander vorbeikommen.":
+        "Whether the [Schraube:pl] of the two legs and the spanner clear each other.",
+    "Randabstand im Schenkel am Trägersteg":
+        "[Rand:Sg] distance in the leg at the [Steg:sg] of the [Träger:sg]",
+    "Randabstand im Schenkel am tragenden Bauteil":
+        "[Rand:Sg] distance in the leg at the supporting [Bauteil:sg]",
+    "Randabstand im Trägersteg, bis zu seinem Ende":
+        "[Rand:Sg] distance in the [Steg:sg] of the [Träger:sg], up to its end",
+    "Randabstand im Winkel oben und unten":
+        "[Rand:Sg] distance in the [Winkelprofil:sg] at the top and bottom",
+    "Schnitt durch die Winkel": "[Schnitt:Sg] through the [Winkelprofil:pl]",
+    "Schrauben übereinander, in jedem Schenkel": "[Schraube:Pl] one above the other, in each leg",
+    "V je Winkel [kN]": "V per [Winkelprofil:sg] [kN]",
+    "Vom Rücken des Winkels zu den Schrauben am tragenden Bauteil":
+        (
+            "From the heel of the [Winkelprofil:sg] to the [Schraube:pl] at the supporting "
+            "[Bauteil:sg]"),
+    "Vom Rücken des Winkels zu den Schrauben im Trägersteg":
+        (
+            "From the heel of the [Winkelprofil:sg] to the [Schraube:pl] in the [Steg:sg] of the "
+            "[Träger:sg]"),
+    "Von der Mitte des Trägerstegs zu den Schrauben am tragenden Bauteil":
+        (
+            "From the middle of the [Steg:sg] of the [Träger:sg] to the [Schraube:pl] at the "
+            "supporting [Bauteil:sg]"),
+    "Von der Oberkante des Trägers zum Winkel":
+        "From the top [Kante:sg] of the [Träger:sg] to the [Winkelprofil:sg]",
+    "Waagrechter Anteil, aus M": "Horizontal component, from M",
+    "Winkel am Trägersteg": "[Winkelprofil:Sg] at the [Steg:sg] of the [Träger:sg]",
+    "Winkel am tragenden Bauteil": "[Winkelprofil:Sg] at the supporting [Bauteil:sg]",
+    (
+        "Zug biegt, was ans tragende Bauteil geschraubt ist, und zieht an den Schrauben, mit "
+        "Hebelkräften dazu – dafür gibt die SIA 263 keine Formel, und das ist hier nicht geprüft."):
+        (
+            "Tension bends what is bolted to the supporting [Bauteil:sg] and pulls on the "
+            "[Schraube:pl], with prying forces on top – SIA 263 gives no formula for that, and it "
+            "is not verified here."),
+    "Zwei Winkel": "Two [Winkelprofil:pl]",
+    (
+        "die Normalkraft, Zug ist positiv. Zug biegt die Winkel auf, Druck kann sie ausknicken; "
+        "für beides gibt die Norm keine Formel, und der Nachweis bleibt offen"):
+        (
+            "the [Normalkraft:sg], tension is positive. Tension bends the [Winkelprofil:pl] open, "
+            "compression can buckle them; the [Norm:sg] gives no formula for either, and the "
+            "[Nachweis:sg] stays open"),
+    "im Schenkel am Trägersteg": "in the leg at the [Steg:sg] of the [Träger:sg]",
+    "im Schenkel am tragenden Bauteil": "in the leg at the supporting [Bauteil:sg]",
+    "in den Schrauben am Trägersteg": "in the [Schraube:pl] at the [Steg:sg] of the [Träger:sg]",
+    "in den Schrauben eines Winkels am tragenden Bauteil":
+        "in the [Schraube:pl] of one [Winkelprofil:sg] at the supporting [Bauteil:sg]",
+    "vom Trägersteg zu den Schrauben am tragenden Bauteil, in jedem Winkel gleich":
+        (
+            "from the [Steg:sg] of the [Träger:sg] to the [Schraube:pl] at the supporting "
+            "[Bauteil:sg], the same in each [Winkelprofil:sg]"),
+    (
+        "von der Fläche des tragenden Bauteils zu den Schrauben im Trägersteg. V mal w_1 ist ihr "
+        "Moment"):
+        (
+            "from the face of the supporting [Bauteil:sg] to the [Schraube:pl] in the [Steg:sg] of"
+            " the [Träger:sg]. V times w_1 is their [Moment:sg]"),
+    "von der Schraube zum oberen und unteren Rand des Winkels":
+        "from the [Schraube:sg] to the top and bottom [Rand:sg] of the [Winkelprofil:sg]",
+    (
+        "zwischen dem Ende des Trägers und dem tragenden Bauteil; er nimmt Toleranzen auf und "
+        "lässt den Träger sich verdrehen"):
+        (
+            "between the end of the [Träger:sg] and the supporting [Bauteil:sg]; it takes up "
+            "tolerances and lets the [Träger:sg] rotate"),
+    "{blech}: Fläche ohne die Löcher, alle {n} zusammen":
+        "{blech}: area without the holes, all {n} together",
+    "{blech}: Lochleibung lotrecht": "{blech}: [Lochleibung:sg] vertical",
+    "{blech}: Lochleibung waagrecht": "{blech}: [Lochleibung:sg] horizontal",
+    "{blech}: Widerstandsmoment ohne die Löcher, alle {n} zusammen":
+        "{blech}: [Widerstandsmoment:sg] without the holes, all {n} together",
+    (
+        "{traeger} an {tragend}, {anschluss}: ein Winkel {winkel}, je Schenkel {n} Schrauben "
+        "{schraube}, einschnittig."):
+        (
+            "{traeger} to {tragend}, {anschluss}: one [Winkelprofil:sg] {winkel}, {n} "
+            "[Schraube:pl] {schraube} per leg, in single [Schub:sg]."),
+    (
+        "{traeger} an {tragend}, {anschluss}: zwei Winkel {winkel}, je Schenkel {n} Schrauben "
+        "{schraube}, am Trägersteg zweischnittig."):
+        (
+            "{traeger} to {tragend}, {anschluss}: two [Winkelprofil:pl] {winkel}, {n} "
+            "[Schraube:pl] {schraube} per leg, in double [Schub:sg] at the [Steg:sg] of the "
+            "[Träger:sg]."),
+    (
+        "üblich: die Schrauben im Trägersteg scheren zweimal ab, und nichts zieht den Träger zur "
+        "Seite"):
+        (
+            "usual: the [Schraube:pl] in the [Steg:sg] of the [Träger:sg] are in double "
+            "[Schub:sg], and nothing pulls the [Träger:sg] sideways"),
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 52c373375777
+erzeugt: b515c8fa0b0d
 art: modul
 tags: [modul]
 ---
@@ -32,9 +32,9 @@ Schrauben auch die Biegung im Steg der Stütze nicht. Ein
 Anschluss mit zu wenigen und zu dünnen Schrauben. Und einer, dessen
 Schrauben zu nah am Rand stehen. Danach die Stirnplatten
 ([[opencivil.projekt.beispiele_verbindung#_stirnplatten|_stirnplatten]]), ausgeklinkte Träger
-([[opencivil.projekt.beispiele_verbindung#_ausgeklinkte|_ausgeklinkte]]), die Stäbe an Knotenblechen
-([[opencivil.projekt.beispiele_verbindung#_knotenbleche|_knotenbleche]]), die Schlitzbleche ([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]) und
-die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]).
+([[opencivil.projekt.beispiele_verbindung#_ausgeklinkte|_ausgeklinkte]]), Winkelanschlüsse ([[opencivil.projekt.beispiele_verbindung#_winkelanschluesse|_winkelanschluesse]]), die
+Stäbe an Knotenblechen ([[opencivil.projekt.beispiele_verbindung#_knotenbleche|_knotenbleche]]), die Schlitzbleche
+([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]) und die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]).
 
 ### _stirnplatten
 
@@ -58,6 +58,16 @@ Nebenträger, oben bündig mit dem Hauptträger: oben ausgeklinkt an einem
 Fahnenblech, beidseits an einer Stirnplatte, weil beide Träger gleich
 hoch sind. Und einer, dessen Ausklinkung nicht bis vor die Flansche des
 Hauptträgers reicht.
+
+### _winkelanschluesse
+
+```python
+def _winkelanschluesse(p: Projekt) -> None
+```
+
+Ein ausgeklinkter Nebenträger an zwei Winkeln, dazu mit Zug; einer an
+einem einzelnen Winkel, zu schwach; und Winkel, deren Muttern auf der
+Ausrundung sässen.
 
 ### _knotenbleche
 

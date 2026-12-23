@@ -1,5 +1,5 @@
 ---
-erzeugt: 8446859defb6
+erzeugt: f24373bdeda3
 art: modul
 tags: [modul]
 ---
@@ -105,6 +105,8 @@ Schrauben oder Stabdübel, die zusammen eine Kraft übertragen, und die Bleche d
 - `bild: Schraubenbild`
 - `bleche: Tuple[Lochblech, ...]`
 - `fugen: int = 1` – In wie vielen Fugen jede Schraube abschert.
+- `ort: str = ''` – Wo sie sitzen – nur, wo eine Verbindung mehrere Gruppen hat.
+- `quer: bool = False` – Ob sie an einer Fläche quer zum Stab sitzen: ihre Richtungen heissen dann waagrecht und lotrecht.
 
 ### Blechschnitt
 
@@ -247,12 +249,12 @@ Kräften `s` im Schwerpunkt der Stabdübel, M um die Achse des Holzes.
 class Wirkung(NamedTuple)
 ```
 
-Was eine Kombination bewirkt: in den Schrauben, an der Naht, wo die
-Bleche weitergehen, und in jedem Schnitt der Bleche – von mehreren
+Was eine Kombination bewirkt: in den Schrauben, an der Naht oder wo der
+Träger ohne Naht weitergeht, und in jedem Schnitt der Bleche – von mehreren
 gleichen Blechen im am stärksten belasteten –, und, wo Stabdübel in einem
 Holz stecken, in ihnen allen zusammen.
 
-- `schrauben: Schnittkraefte`
+- `schrauben: Tuple[Schnittkraefte, ...]` – Je [[opencivil.verbindungen.bausteine#Bausteine|Bausteine.gruppen]], in derselben Folge.
 - `naht: Schnittkraefte`
 - `schnitte: Tuple[Schnittkraefte, ...]` – Je [[opencivil.verbindungen.bausteine#Bausteine|Bausteine.schnitte]], in derselben Folge.
 - `holz: Optional[Schnittkraefte] = None`
@@ -274,7 +276,7 @@ class Bausteine
 
 Die Bausteine einer Verbindung – was es an ihr nicht gibt, ist `None`.
 
-- `gruppe: Schraubengruppe`
+- `gruppen: Tuple[Schraubengruppe, ...]` – Meist eine; ein Winkelanschluss hat eine am Träger und eine am tragenden Bauteil.
 - `schnitte: Tuple[Blechschnitt, ...]`
 - `naht: Optional[Nahtpaar] = None`
 - `steg: Optional[Steg] = None`
@@ -296,6 +298,7 @@ Die Bausteine einer Verbindung – was es an ihr nicht gibt, ist `None`.
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]

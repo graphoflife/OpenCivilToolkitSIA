@@ -1,5 +1,5 @@
 ---
-erzeugt: 09cbf6314f15
+erzeugt: a288582aba6d
 art: modul
 tags: [modul]
 ---
@@ -110,6 +110,14 @@ def nur_i_profile(namen: Iterable[str], wo: str) -> Iterator[ProjektFehler]
 ```
 
 Jedes Profil gibt es, und es hat einen Steg zwischen zwei Flanschen.
+
+### nur_winkel
+
+```python
+def nur_winkel(name: str, wo: str) -> Iterator[ProjektFehler]
+```
+
+Den Winkel gibt es.
 
 ### SchraubenbildEintrag
 
@@ -225,7 +233,7 @@ class StirnplatteEintrag(Artteil)
 Die Masse einer kurzen Stirnplatte, mit ihren Schrauben.
 
 - `VORGABEN = am_ende.VORGABEN_PLATTE`
-- `anschluss: am_ende.Auflage = am_ende.Auflage.STUETZENFLANSCH`
+- `anschluss: Auflage = Auflage.STUETZENFLANSCH`
 - `lage: Blechlage = Blechlage.MITTE`
 - `t: float = bereich(10.0, heisst=T('Dicke t'), einheit=MM, ueber=0.0, bis=30.0)`
 - `a: float = bereich(4.0, heisst=T('Kehlnaht a'), einheit=MM, ueber=0.0)`
@@ -255,6 +263,72 @@ def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[Proj
 ```
 
 #### StirnplatteEintrag.profil_des_stabs
+
+```python
+def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
+```
+
+### SchraubenspalteEintrag
+
+```python
+@dataclass
+class SchraubenspalteEintrag(Beschreibung)
+```
+
+Schrauben übereinander, in jedem Schenkel eines Winkels dieselben.
+
+- `VORGABEN = am_winkel.VORGABEN_SCHRAUBEN`
+- `groesse: Schraubengroesse = Schraubengroesse.M20`
+- `klasse: Festigkeitsklasse = Festigkeitsklasse.K8_8`
+- `fuge: Scherfuge = Scherfuge.GEWINDE`
+- `reihen: int = bereich(3, heisst=T('Schrauben übereinander'), ab=2, bis=12)`
+- `abstaende: Abstandswahl = Abstandswahl.REGEL`
+- `p_1: float = bereich(60.0, heisst=T('Abstand p_1'), einheit=MM, ueber=0.0)`
+- `e_1: float = bereich(40.0, heisst=T('Randabstand e_1'), einheit=MM, ueber=0.0)`
+
+### WinkelanschlussEintrag
+
+```python
+@dataclass
+class WinkelanschlussEintrag(Artteil)
+```
+
+Die Masse eines Winkelanschlusses, mit seinen Schrauben.
+
+- `VORGABEN = am_winkel.VORGABEN_WINKEL`
+- `anschluss: Auflage = Auflage.STUETZENFLANSCH`
+- `winkel: str = 'L 100 x 100 x 10'`
+- `schenkel: am_winkel.Stegschenkel = am_winkel.Stegschenkel.LANG` – Nur bei einem ungleichschenkligen Winkel gebraucht.
+- `winkelzahl: am_winkel.Winkelzahl = am_winkel.Winkelzahl.ZWEI`
+- `lage: Blechlage = Blechlage.MITTE`
+- `w_1: float = bereich(55.0, heisst=T('Wurzelmass w_1'), einheit=MM, ueber=0.0)`
+- `w_2: float = bereich(55.0, heisst=T('Wurzelmass w_2'), einheit=MM, ueber=0.0)`
+- `g: float = bereich(10.0, heisst=T('Spalt g'), einheit=MM, ab=0.0)`
+- `a_o: float = bereich(50.0, heisst=T('Abstand a_o'), einheit=MM, ab=0.0)` – Von der Oberkante des Trägers zum Winkel – nur mit eigener Lage gebraucht.
+- `schrauben: SchraubenspalteEintrag = teil(SchraubenspalteEintrag, heisst=T('Schrauben'))`
+- `traegerende: TraegerendeEintrag = teil(TraegerendeEintrag, heisst=T('Ende des Trägers'))`
+
+#### WinkelanschlussEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### WinkelanschlussEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+Mit Profilen und einem Winkel, die es gibt ([[opencivil.projekt.verbindung#WinkelanschlussEintrag.regeln_der_art|regeln_der_art]]).
+
+#### WinkelanschlussEintrag.regeln_der_art
+
+```python
+def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
+```
+
+#### WinkelanschlussEintrag.profil_des_stabs
 
 ```python
 def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
@@ -488,6 +562,7 @@ Eine Verbindung – siehe Dateikopf.
 - `beton: str = materialfeld('beton', wirkt=wenn('art', Verbindungsart.STUETZENFUSS))`
 - `fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T('Fahnenblech'))`
 - `stirnplatte: StirnplatteEintrag = teil(StirnplatteEintrag, heisst=T('Kurze Stirnplatte'))`
+- `winkelanschluss: WinkelanschlussEintrag = teil(WinkelanschlussEintrag, heisst=T('Winkelanschluss'))`
 - `knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T('Stab an Knotenblech'))`
 - `schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T('Schlitzblech'))`
 - `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
@@ -593,12 +668,14 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.stahlprofile.winkel]]
 - [[opencivil.verbindungen.arten]]
+- [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]

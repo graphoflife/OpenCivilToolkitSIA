@@ -1,6 +1,6 @@
 # Beispiel
 
-567 calculs effectués, 745 valeurs déterminées.
+578 calculs effectués, 755 valeurs déterminées.
 
 ## Développement
 
@@ -7137,6 +7137,562 @@ $$
 
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{375\,\mathrm{N}/\mathrm{mm}} = 2.61 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Attache par cornières : Poutre sur deux cornières
+
+**Boulons l’un au-dessus de l’autre, dans chaque côté**
+
+$$
+n_1 = 3
+$$
+
+**Entraxe vertical des boulons** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Distance au bord dans la cornière en haut et en bas** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Du dos de la cornière aux boulons dans l’âme de la poutre**
+
+$$
+w_1 = 55\,\mathrm{mm}
+$$
+
+**Du dos de la cornière aux boulons sur l’élément de construction porteur**
+
+$$
+w_2 = 55\,\mathrm{mm}
+$$
+
+**Jeu entre la poutre et l’élément de construction porteur**
+
+$$
+g = 10\,\mathrm{mm}
+$$
+
+#### Forme
+
+IPE 300 sur HEA 200, aile de la colonne : deux cornières L 100 x 100 x 10, 3 boulons M20 8.8 par côté, en double cisaillement sur l’âme de la poutre.
+
+**Longueur des cornières**
+
+$$
+h_W = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1 = \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 200\,\mathrm{mm}
+$$
+
+**Distance au bord dans l’âme de la poutre, jusqu’à son extrémité**
+
+$$
+e_T = w_1 - g = 55\,\mathrm{mm} - 10\,\mathrm{mm} = 45\,\mathrm{mm}
+$$
+
+**Distance au bord dans le côté sur l’âme de la poutre**
+
+$$
+e_S = b_1 - w_1 = 100\,\mathrm{mm} - 55\,\mathrm{mm} = 45\,\mathrm{mm}
+$$
+
+**Distance au bord dans le côté sur l’élément de construction porteur**
+
+$$
+e_A = b_2 - w_2 = 100\,\mathrm{mm} - 55\,\mathrm{mm} = 45\,\mathrm{mm}
+$$
+
+> **Hypothèse:** Les côtés sur l’élément de construction porteur se plient quand la poutre tourne : l’articulation se trouve à leur niveau. Les boulons sur l’âme de la poutre portent en plus le moment V · w\_1.
+
+> **Hypothèse:** Chaque cornière porte V/2. Ses boulons sur l’élément de construction porteur reçoivent en plus le moment V/2 · w\_2 dans le plan du côté et le portent seuls.
+
+#### Non vérifié
+
+La colonne elle-même, y compris son moment dû à l’assemblage à côté de son axe.
+
+Si les boulons des deux côtés et la clé passent sans se gêner.
+
+Le flambage des côtés sous compression.
+
+Déversement de la poutre : les cornières ne la tiennent que là où elles se trouvent.
+
+Fatigue, séisme et incendie.
+
+### Cisaillement des boulons
+
+#### Cisaillement des boulons – GZT
+
+##### Dans les boulons sur l’âme de la poutre
+
+**Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{8.25\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 68.8\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{150\,\mathrm{kN}}{3} + \frac{8.25\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 50\,\mathrm{kN}
+$$
+
+**Force du boulon le plus sollicité**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(68.8\,\mathrm{kN}\right)^{2} + \left(50\,\mathrm{kN}\right)^{2}} = 85\,\mathrm{kN}
+$$
+
+**Force par plan de cisaillement**
+
+$$
+F_{v,Ed,1} = \frac{F_{v,Ed}}{m} = \frac{85\,\mathrm{kN}}{2} = 42.5\,\mathrm{kN}
+$$
+
+**Résistance à la traction du boulon, classe de résistance 8.8** *(SIA 263:2013, 3.4.2, tableau 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Section résistante M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Résistance au cisaillement par boulon et par plan de cisaillement** *(SIA 263:2013, tableau 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Force du boulon contre résistance au cisaillement**
+
+$$
+F_{v,Ed,1} = 42.5\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+##### Dans les boulons d’une cornière sur l’élément de construction porteur
+
+**Part horizontale, due à M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{4.12\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 34.4\,\mathrm{kN}
+$$
+
+**Part verticale, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{75\,\mathrm{kN}}{3} + \frac{4.12\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 25\,\mathrm{kN}
+$$
+
+**Force du boulon le plus sollicité**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(34.4\,\mathrm{kN}\right)^{2} + \left(25\,\mathrm{kN}\right)^{2}} = 42.5\,\mathrm{kN}
+$$
+
+**Résistance à la traction du boulon, classe de résistance 8.8** *(SIA 263:2013, 3.4.2, tableau 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Section résistante M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Résistance au cisaillement par boulon et par plan de cisaillement** *(SIA 263:2013, tableau 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Force du boulon contre résistance au cisaillement**
+
+$$
+F_{v,Ed} = 42.5\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fv,\text{GZT}} = \frac{F_{v,Rd}}{F_{v,Ed,1}} = \frac{94.1\,\mathrm{kN}}{42.5\,\mathrm{kN}} = 2.21 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Pression latérale
+
+#### Pression latérale – GZT
+
+##### Dans les boulons sur l’âme de la poutre
+
+**Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{8.25\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 68.8\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{150\,\mathrm{kN}}{3} + \frac{8.25\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 50\,\mathrm{kN}
+$$
+
+**Âme de la poutre : pression latérale le long de la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 100.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Âme de la poutre : pression latérale perpendiculairement à la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 109.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Âme de la poutre : les deux directions ensemble**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{68.8\,\mathrm{kN}}{100.7\,\mathrm{kN}}\right)^{2} + \left(\frac{50\,\mathrm{kN}}{109.7\,\mathrm{kN}}\right)^{2}} = 0.821
+$$
+
+**Cornière sur l’âme de la poutre : pression latérale le long de la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 141.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Cornière sur l’âme de la poutre : pression latérale perpendiculairement à la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Cornière sur l’âme de la poutre : force dans l’un des 2**
+
+$$
+F_{x,Ed,p} = \frac{F_{x,Ed}}{m} = \frac{68.8\,\mathrm{kN}}{2} = 34.4\,\mathrm{kN}
+$$
+
+**Cornière sur l’âme de la poutre : force dans l’un des 2**
+
+$$
+F_{z,Ed,p} = \frac{F_{z,Ed}}{m} = \frac{50\,\mathrm{kN}}{2} = 25\,\mathrm{kN}
+$$
+
+**Cornière sur l’âme de la poutre : les deux directions ensemble**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed,p}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed,p}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{34.4\,\mathrm{kN}}{141.9\,\mathrm{kN}}\right)^{2} + \left(\frac{25\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2}} = 0.313
+$$
+
+##### Dans les boulons d’une cornière sur l’élément de construction porteur
+
+**Part horizontale, due à M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{4.12\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 34.4\,\mathrm{kN}
+$$
+
+**Part verticale, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{75\,\mathrm{kN}}{3} + \frac{4.12\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 25\,\mathrm{kN}
+$$
+
+**Cornière sur l’élément de construction porteur : pression latérale horizontale** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,a,x} &= 0.85 \cdot \frac{e_{1,a,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_a \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 141.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Cornière sur l’élément de construction porteur : pression latérale verticale** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,a,z} &= 0.85 \cdot \frac{e_{1,a,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_a \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Cornière sur l’élément de construction porteur : les deux directions ensemble**
+
+$$
+\eta_a = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,a,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,a,z}}\right)^{2}} = \sqrt{\left(\frac{34.4\,\mathrm{kN}}{141.9\,\mathrm{kN}}\right)^{2} + \left(\frac{25\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2}} = 0.313
+$$
+
+**Aile de la colonne : pression latérale horizontale** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+F_{b,Rd,s,x} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 195.8\,\mathrm{kN}
+$$
+
+**Aile de la colonne : pression latérale verticale** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,z} &= 0.85 \cdot \frac{p_{1,s,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 154.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Aile de la colonne : les deux directions ensemble**
+
+$$
+\eta_s = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,s,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,s,z}}\right)^{2}} = \sqrt{\left(\frac{34.4\,\mathrm{kN}}{195.8\,\mathrm{kN}}\right)^{2} + \left(\frac{25\,\mathrm{kN}}{154.5\,\mathrm{kN}}\right)^{2}} = 0.239
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{1}{\eta_w} = \frac{1}{0.821} = 1.22 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Rupture à travers les trous
+
+#### Rupture à travers les trous – GZT
+
+##### Dans les boulons sur l’âme de la poutre
+
+**Âme de la poutre : Cisaillement à travers la file de trous**
+
+$$
+\begin{aligned}
+  A_{v,w,v} &= \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w \\
+  &= \left(278.6\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} \\
+  &= 1509\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Âme de la poutre : Cisaillement à travers la file de trous** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1509\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 320\,\mathrm{kN}
+$$
+
+**Âme de la poutre : un bloc s’arrache, sous V**
+
+$$
+A_{t,w,b} = \left(l_{t,w,b} - n_{t,w,b} \cdot d_0\right) \cdot t_w = \left(45\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} = 241\,\mathrm{mm}^{2}
+$$
+
+**Âme de la poutre : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,w,b} = l_{v,w,b} \cdot t_w = 199.3\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} = 1415\,\mathrm{mm}^{2}
+$$
+
+**Âme de la poutre : un bloc s’arrache, sous V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,w,b} &= \frac{0.9 \cdot f_u \cdot A_{t,w,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,w,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 241\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1415\,\mathrm{mm}^{2}}{1.25} \\
+  &= 320.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Cornière sur l’âme de la poutre : force dans l’un des 2**
+
+$$
+F_{V,Ed,p} = \frac{V_{Ed}}{m} = \frac{150\,\mathrm{kN}}{2} = 75\,\mathrm{kN}
+$$
+
+**Cornière sur l’âme de la poutre : Cisaillement à travers la file de trous**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(200\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 1340\,\mathrm{mm}^{2}
+$$
+
+**Cornière sur l’âme de la poutre : Cisaillement à travers la file de trous** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_u \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 284.1\,\mathrm{kN}
+$$
+
+**Cornière sur l’âme de la poutre : un bloc s’arrache, sous V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(45\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 340\,\mathrm{mm}^{2}
+$$
+
+**Cornière sur l’âme de la poutre : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 160\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+$$
+
+**Cornière sur l’âme de la poutre : un bloc s’arrache, sous V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_u \cdot A_{t,p,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 340\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 387.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Cornière sur l’âme de la poutre : module de résistance sans les trous, les 2 ensemble**
+
+$$
+W_{net} = 101.1\,\mathrm{cm}^{3}
+$$
+
+**Cornière sur l’âme de la poutre : flexion dans la file de trous** *(par défaut)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 101.1\,\mathrm{cm}^{3}}{1.25} = 37.13\,\mathrm{kNm}
+$$
+
+##### Dans les boulons d’une cornière sur l’élément de construction porteur
+
+**Cornière sur l’élément de construction porteur : Cisaillement à travers la file de trous**
+
+$$
+A_{v,a,v} = \left(l_{v,a,v} - n_{v,a,v} \cdot d_0\right) \cdot t_a = \left(200\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 1340\,\mathrm{mm}^{2}
+$$
+
+**Cornière sur l’élément de construction porteur : Cisaillement à travers la file de trous** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,a,v} = \frac{0.9 \cdot f_u \cdot A_{v,a,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 284.1\,\mathrm{kN}
+$$
+
+**Cornière sur l’élément de construction porteur : un bloc s’arrache, sous V**
+
+$$
+A_{t,a,b} = \left(l_{t,a,b} - n_{t,a,b} \cdot d_0\right) \cdot t_a = \left(45\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 340\,\mathrm{mm}^{2}
+$$
+
+**Cornière sur l’élément de construction porteur : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,a,b} = l_{v,a,b} \cdot t_a = 160\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+$$
+
+**Cornière sur l’élément de construction porteur : un bloc s’arrache, sous V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,a,b} &= \frac{0.9 \cdot f_u \cdot A_{t,a,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,a,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 340\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 387.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Cornière sur l’élément de construction porteur : module de résistance sans les trous**
+
+$$
+W_{net} = 50.6\,\mathrm{cm}^{3}
+$$
+
+**Cornière sur l’élément de construction porteur : flexion dans la file de trous** *(par défaut)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 50.6\,\mathrm{cm}^{3}}{1.25} = 18.57\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{net,\text{GZT}} = \frac{V_{Rd,w,v}}{V_{Ed}} = \frac{320\,\mathrm{kN}}{150\,\mathrm{kN}} = 2.13 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Contrainte dans la tôle
+
+#### Contrainte dans la tôle – GZT
+
+##### Dans le côté sur l’âme de la poutre
+
+**Contrainte normale maximale dans la tôle**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_W} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_W\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 4.12\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 61.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de cisaillement dans la tôle, uniformément répartie**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_W} = \frac{75\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 37.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(61.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(37.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 89.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 89.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### Dans le côté sur l’élément de construction porteur
+
+**Contrainte normale maximale dans la tôle**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_W} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_W\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 4.12\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 61.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de cisaillement dans la tôle, uniformément répartie**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_W} = \frac{75\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 37.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(61.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(37.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 89.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 89.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{89.7\,\mathrm{N}/\mathrm{mm}^{2}} = 3.77 \quad \Rightarrow \quad \text{satisfait}
 $$
 
 ### Rupture du sol de fondation : Fundament Stütze
@@ -14823,6 +15379,24 @@ $$
 b_a = \frac{w - t_w}{2}
 $$
 
+**Longueur des cornières**
+
+$$
+h_W = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1
+$$
+
+**Distance au bord dans l’âme de la poutre, jusqu’à son extrémité**
+
+$$
+e_T = w_1 - g
+$$
+
+**Distance au bord dans le côté sur l’âme de la poutre**
+
+$$
+e_S = b_1 - w_1
+$$
+
 ### Cisaillement des boulons
 
 **Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
@@ -14841,6 +15415,12 @@ $$
 
 $$
 F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
+$$
+
+**Force par plan de cisaillement**
+
+$$
+F_{v,Ed,1} = \frac{F_{v,Ed}}{m}
 $$
 
 ### Pression latérale
@@ -16381,6 +16961,27 @@ $$
 
 > **Remarque:** La soudure est plus faible que l’âme : ce n’est qu’à partir de a = 4.9 mm que l’âme plastifie avant elle. Si la poutre tourne fortement, la soudure se rompt en premier.
 
+### Poutre sur deux cornières
+
+**Données de l’assemblage**
+
+$$
+n_1 = 3 \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm} \qquad w_1 = 55\,\mathrm{mm} \qquad w_2 = 55\,\mathrm{mm} \qquad g = 10\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M dans les boulons sur l’âme de la poutre [kNm] | V par cornière [kN] | M dans ses boulons sur l’élément de construction porteur [kNm] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $150.0$ | $0.0$ | $8.25$ | $75.0$ | $4.12$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Cisaillement des boulons | GZT | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed,1} = 42.5\,\mathrm{kN}$ | $2.21$ |
+| Pression latérale | GZT | $1 = 1$ | $\eta_w = 0.821$ | $1.22$ |
+| Rupture à travers les trous | GZT | $V_{Rd,w,v} = 320.0\,\mathrm{kN}$ | $V_{Ed} = 150.0\,\mathrm{kN}$ | $2.13$ |
+| Contrainte dans la tôle | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 89.7\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.77$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -17414,3 +18015,13 @@ Toutes les vérifications effectuées sont satisfaites.
 | Boulons superposés, par côté de l’âme | $n_1$ | $3$ |  | Valeur par défaut |
 | Épaisseur de la platine d’about | $t$ | $10$ | mm | Valeur par défaut |
 | Distance entre les deux files verticales, perpendiculairement à l’âme | $w$ | $110$ | mm | Valeur par défaut |
+| Distance au bord dans la cornière en haut et en bas | $e_1$ | $40$ | mm | Valeur par défaut |
+| Jeu entre la poutre et l’élément de construction porteur | $g$ | $10$ | mm | Valeur par défaut |
+| Degré de conformité Cisaillement des boulons – GZT | $\alpha_{Fv,\text{GZT}}$ | $2.21$ |  | calculé |
+| Degré de conformité Contrainte dans la tôle – GZT | $\alpha_{sig,\text{GZT}}$ | $3.77$ |  | calculé |
+| Degré de conformité Pression latérale – GZT | $\alpha_{Fb,\text{GZT}}$ | $1.22$ |  | calculé |
+| Degré de conformité Rupture à travers les trous – GZT | $\alpha_{net,\text{GZT}}$ | $2.13$ |  | calculé |
+| Entraxe vertical des boulons | $p_1$ | $60$ | mm | Valeur par défaut |
+| Boulons l’un au-dessus de l’autre, dans chaque côté | $n_1$ | $3$ |  | Valeur par défaut |
+| Du dos de la cornière aux boulons dans l’âme de la poutre | $w_1$ | $55$ | mm | Valeur par défaut |
+| Du dos de la cornière aux boulons sur l’élément de construction porteur | $w_2$ | $55$ | mm | Valeur par défaut |

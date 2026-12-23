@@ -320,7 +320,8 @@ class Form:
                           risse_am_ende(b, self.e_2, self.h_p, b.hoehe + self.e_1),
                           hoehe=self.h_p)
         return Bausteine(
-            gruppe=Schraubengruppe(self.schraube, b, (self.ende.steg(b, self.versatz, self.e_T), fahne)),
+            gruppen=(Schraubengruppe(self.schraube, b, (
+                self.ende.steg(b, self.versatz, self.e_T), fahne)),),
             schnitte=(Blechschnitt("blech", self.t, self.h_p),),
             naht=Nahtpaar(self.a, self.h_p, ("blech", "tragend")),
             steg=(Steg("tragend", self.t_an, self.h_p)
@@ -334,7 +335,7 @@ class Form:
         M = abs(V) * self.z
         schrauben = Schnittkraefte(N, V, aussermittig + (0.0 if gelenk is Gelenk.SCHRAUBEN else M))
         naht = Schnittkraefte(N, V, aussermittig + (0.0 if gelenk is Gelenk.NAHT else M))
-        return Wirkung(schrauben, naht, am_gelenk(schrauben, naht))
+        return Wirkung((schrauben,), naht, am_gelenk(schrauben, naht))
 
 
 # ===========================================================================
@@ -355,7 +356,7 @@ class Fahnenblech(Verbindung):
     KRAEFTE = (
         Kraftspalte(Mathe(r"V_{Ed}\ [\mathrm{kN}]"), lambda w: w.naht.V),
         Kraftspalte(Mathe(r"N_{Ed}\ [\mathrm{kN}]"), lambda w: w.naht.N),
-        Kraftspalte(T("M in den Schrauben [kNm]"), lambda w: w.schrauben.M, 2),
+        Kraftspalte(T("M in den Schrauben [kNm]"), lambda w: w.schrauben[0].M, 2),
         Kraftspalte(T("M an der Naht [kNm]"), lambda w: w.naht.M, 2),
     )
 
@@ -427,7 +428,7 @@ def hinweise(f: Form, e: Eingaben) -> List[str]:
     # Verdreht sich der Träger, drücken die Schrauben waagrecht auf die Lochwand.
     F_b = min(lochleibung(e=blech.rand_x, p=None, d=s.d, d_0=s.d_0, t=blech.t,
                           f_u=e.g(f"f_u_{blech.stahl}").si, gamma_M2=g_M2)
-              for blech in f.bausteine().gruppe.bleche)
+              for blech in f.bausteine().gruppen[0].bleche)
     if F_b > F_v:
         saetze.append(T("Die Schrauben scheren ab, bevor sich ein Loch weitet: der Anschluss "
                         "kann sich wenig verdrehen. Dünnere Bleche oder stärkere Schrauben "

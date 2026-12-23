@@ -7,6 +7,34 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-23 · Verbindungen, vierter Teil d) – der Winkelanschluss
+
+Der letzte Anschluss dieses Teils: ein Träger an einem oder zwei Winkeln, an
+seinen Steg und an Stütze oder Hauptträger geschraubt, ohne Naht. Beispiel: ein
+IPE 300 aus S235 an zwei L 100 x 100 x 10, je Schenkel drei M20 8.8, V = 150 kN.
+Vom Rücken der Winkel zu den Schrauben sind es 55 mm, das gibt im Steg 8.25 kNm.
+Die äusserste Schraube bekommt 85 kN, und die Lochwand im Steg, nur 7.1 mm dick,
+hält das nicht; so steht es von Hand gerechnet in den Tests.
+
+Warum so gebaut:
+
+- **Zwei Schraubengruppen.** Jede Art sagt jetzt, welche Gruppen sie hat, und jeder
+  Nachweis geht über alle und nennt die massgebende. Vorher gab es immer genau
+  eine.
+- **Beide Gruppen tragen ihr Moment.** Am Steg V · w_1, am tragenden Bauteil je
+  Winkel V/2 · w_2. Dass sich die beiden Schenkel dort oben aneinander
+  abstützen, zählt nicht: das ist auf der sicheren Seite.
+- **Ein einzelner Winkel** trägt V aus der Mitte des Stegs, der Hebelarm ist
+  also um die halbe Stegdicke länger. Dass er sich dabei verdreht, ist nicht
+  gerechnet, und die App sagt es.
+- **Zug und Druck bleiben offen:** Zug biegt die Winkel auf, Druck kann den
+  Schenkel ausknicken; für beides gibt die SIA 263 keine Formel.
+- **Woran angeschlossen wird,** steht jetzt an einer Stelle (`auflage.py`), für
+  Stirnplatte und Winkel zusammen.
+- **Datenfassung 25:** dazu kommt der Winkelanschluss. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-23 · Verbindungen, vierter Teil c) – der ausgeklinkte Träger
 
 Liegen Neben- und Hauptträger oben bündig, stossen ihre Flansche zusammen. Bei

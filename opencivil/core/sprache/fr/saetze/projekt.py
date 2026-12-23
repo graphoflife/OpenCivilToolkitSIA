@@ -2568,4 +2568,42 @@ SAETZE: Dict[str, str] = {
         (
             "Deux [Träger:pl] de même hauteur, IPE 300, avec [Stirnplatte:un] : [Ausklinkung:sg] "
             "en haut et en bas, et au bout il ne reste que [Steg:le]. Satisfait."),
+    (
+        "Am tragenden Bauteil sitzen die Schrauben 35 mm neben dem Rücken der Winkel: die Muttern "
+        "lägen auf der Ausrundung. Der Anschluss rechnet nicht und nennt das kleinste Mass."):
+        (
+            "Sur [Bauteil:le] porteur, [Schraube:les] sont à 35 mm du dos [Winkelprofil:des] : les"
+            " écrous seraient sur le congé. L’assemblage ne se calcule pas et indique la plus "
+            "petite dimension."),
+    (
+        "Derselbe Träger, IPE 300, an zwei Winkeln L 100 x 100 x 10 mit je drei Schrauben M20 8.8 "
+        "in jedem Schenkel, unter 150 kN. Vom Rücken der Winkel zu den Schrauben sind es 55 mm: am"
+        " knappsten ist die Lochleibung im Steg des Trägers. Erfüllt."):
+        (
+            "[Träger:Le] est la même, IPE 300, sur deux [Winkelprofil:pl] L 100 x 100 x 10 avec "
+            "trois [Schraube:pl] M20 8.8 dans chaque côté, sous 150 kN. Du dos [Winkelprofil:des] "
+            "aux [Schraube:pl], il y a 55 mm : le plus juste est [Lochleibung:le] dans [Steg:le] "
+            "[Träger:du]. Satisfait."),
+    (
+        "Ein IPE 300, oben ausgeklinkt, an zwei Winkeln am Steg eines IPE 360. Unter Querkraft "
+        "geht er auf. Mit Wind kommt Zug dazu: er biegt die Winkel auf, und dafür gibt die Norm "
+        "keine Formel – der Nachweis bleibt offen."):
+        (
+            "Un IPE 300, grugé en haut, sur deux [Winkelprofil:pl] contre [Steg:le] d’un IPE 360. "
+            "Sous [Querkraft:sg], tout est satisfait. Avec [Wind:le] s’ajoute une traction : elle "
+            "ouvre [Winkelprofil:les], et [Norm:le] ne donne pas de formule pour cela – "
+            "[Nachweis:le] reste ouverte."),
+    (
+        "Ein einzelner Winkel L 90 x 90 x 8 mit zwei Schrauben M16 je Schenkel soll 150 kN tragen."
+        " Nichts geht auf."):
+        (
+            "Une seule [Winkelprofil:sg] L 90 x 90 x 8 avec deux [Schraube:pl] M16 par côté doit "
+            "porter 150 kN. Rien n’est satisfait."),
+    "Muttern auf der Ausrundung": "Écrous sur le congé",
+    "Nebenträger an zwei Winkeln": "[Träger:Sg] secondaire sur deux [Winkelprofil:pl]",
+    "Träger an zwei Winkeln": "[Träger:Sg] sur deux [Winkelprofil:pl]",
+    "Winkelanschluss": "Attache par [Winkelprofil:pl]",
+    "Wurzelmass w_1": "Distance de trusquinage w_1",
+    "Wurzelmass w_2": "Distance de trusquinage w_2",
+    "Zu schwacher Winkel": "[Winkelprofil:Sg] trop faible",
 }

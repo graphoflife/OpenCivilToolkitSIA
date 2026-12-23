@@ -33,7 +33,7 @@ from __future__ import annotations
 
 import math
 import re
-from typing import Any, List, NamedTuple, Optional, Sequence, Tuple
+from typing import Any, Iterator, List, NamedTuple, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import CM3, CM4, N_PRO_MM, Groesse
@@ -44,9 +44,12 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle, satzanfang
 from opencivil.core.wert import Wert
 from opencivil.nachweis.bauteilnachweis import Bauteilnachweis
-from opencivil.verbindungen.bausteine import Blechschnitt, Lochblech, Riss, Wirkung
+from opencivil.verbindungen.bausteine import (
+    Blechschnitt, Lochblech, Riss, Schraubengruppe, Wirkung,
+)
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild, Schraubenkraft
 from opencivil.verbindungen.mittel import kehlnaht, schraube
+from opencivil.verbindungen.mittel.schraube import Schraube
 
 REFERENZ_GLEICHGEWICHT = "SIA 263:2013, 6.6.3.1"
 REFERENZ_FLIESSEN = "SIA 263:2013, 5.1.2.1, (38)"
@@ -67,10 +70,11 @@ class Ausnuetzung(NamedTuple):
     vergleich: Vergleich
 
 
-def massgebend(orte: Sequence[Ausnuetzung]) -> Fallausgang:
-    """Der Ort mit dem kleinsten Erfüllungsgrad."""
+def massgebend(orte: Sequence[Ausnuetzung], allein: str = "") -> Fallausgang:
+    """Der Ort mit dem kleinsten Erfüllungsgrad -- ``allein`` sagt, wo, wenn es nur einen gibt."""
     ort = min(orte, key=lambda o: o.vergleich.grad)
-    return Fallausgang(ausgang=ort.vergleich, begruendung=T("Massgebend: {ort}.", ort=ort.ort))
+    return Fallausgang(ausgang=ort.vergleich, begruendung=(
+        T("Massgebend: {ort}.", ort=ort.ort) if ort.ort else allein))
 
 
 def summe(p: Protokoll, w: Zwischenwerte, name: str,
@@ -117,6 +121,15 @@ def wirkt(s: Schnittkraefte) -> bool:
     return any(abs(x) > NICHTS for x in s)
 
 
+def belastet(p: Protokoll, b: Any, wirkung: Wirkung) -> Iterator[Tuple[Schraubengruppe, Schnittkraefte]]:
+    """Je Schraubengruppe, in der etwas wirkt, sie und ihre Kräfte, unter ihrer Überschrift."""
+    for gruppe, s in zip(b.bausteine.gruppen, wirkung.schrauben):
+        if wirkt(s):
+            if gruppe.ort:
+                p.titel(satzanfang(gruppe.ort), ebene=4)
+            yield gruppe, s
+
+
 class Abscheren(Verbindungsnachweis):
     """Die am stärksten belastete Schraube auf Abscheren."""
 
@@ -125,10 +138,15 @@ class Abscheren(Verbindungsnachweis):
     FELD = "abscheren"
 
     def fall(self, e, p, w, b, wirkung) -> Fallausgang:
-        if not wirkt(wirkung.schrauben):
-            return OHNE
-        gruppe = b.bausteine.gruppe
-        F_x, F_z = schraubenkraft_schreiben(p, w, gruppe.bild, wirkung.schrauben)
+        orte = [Ausnuetzung(gruppe.ort, self._gruppe(e, p, w, gruppe, s))
+                for gruppe, s in belastet(p, b, wirkung)]
+        return massgebend(orte, T("In der am stärksten belasteten Schraube.")) if orte else OHNE
+
+    @staticmethod
+    def _gruppe(e: Eingaben, p: Protokoll, w: Zwischenwerte, gruppe: Schraubengruppe,
+                s: Schnittkraefte) -> Vergleich:
+        """Die am stärksten belastete Schraube einer Gruppe."""
+        F_x, F_z = schraubenkraft_schreiben(p, w, gruppe.bild, s, quer=gruppe.quer)
         F = w.kraft("F_v_Ed", "F_{v,Ed}", math.hypot(F_x.groesse.si, F_z.groesse.si))
         p.formel(F, r"\sqrt{\left(@x\right)^{2} + \left(@z\right)^{2}}", {"x": F_x, "z": F_z},
                  titel=T("Kraft der am stärksten belasteten Schraube"),
@@ -139,7 +157,7 @@ class Abscheren(Verbindungsnachweis):
                                             max(gruppe.bild.hoehe, gruppe.bild.breite))
         v = Vergleich(F, F_Rd)
         v.bedingung(p, T("Schraubenkraft gegen Scherwiderstand"))
-        return Fallausgang(ausgang=v, begruendung=T("In der am stärksten belasteten Schraube."))
+        return v
 
 
 def _geteilt(p: Protokoll, w: Zwischenwerte, F: Wert, m: int, symbol: str, titel: str) -> Wert:
@@ -163,10 +181,12 @@ def _je_blech(p: Protokoll, w: Zwischenwerte, F: Wert, blech: Lochblech) -> Wert
 
 def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, bild: Schraubenbild,
                              s: Schnittkraefte, k: Optional[Schraubenkraft] = None,
-                             referenz: str = REFERENZ_GLEICHGEWICHT) -> Tuple[Wert, Wert]:
+                             referenz: str = REFERENZ_GLEICHGEWICHT,
+                             quer: bool = False) -> Tuple[Wert, Wert]:
     """
     Die Anteile längs N und längs V in der Schraube ``k``, ohne Angabe in der
-    am stärksten belasteten, als Beträge.
+    am stärksten belasteten, als Beträge. ``quer``: siehe
+    :attr:`~opencivil.verbindungen.bausteine.Schraubengruppe.quer`.
     """
     k = k or bild.groesste(s)
     I = bild.I_p
@@ -177,8 +197,10 @@ def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, bild: Schraubenbild
     I_p = w.flaeche("I_p", r"\Sigma r^{2}", I)
     heraus = []
     for achse, kraft, arm, titel, wert in (
-            ("x", N, abs(k.z), T("Anteil längs des Stabs, aus N und M"), k.F_x),
-            ("z", V, abs(k.x), T("Anteil quer zum Stab, aus V und M"), k.F_z)):
+            ("x", N, abs(k.z), T("Waagrechter Anteil, aus M") if quer else
+             T("Anteil längs des Stabs, aus N und M"), k.F_x),
+            ("z", V, abs(k.x), T("Lotrechter Anteil, aus V und M") if quer else
+             T("Anteil quer zum Stab, aus V und M"), k.F_z)):
         F = w.kraft(f"F_{achse}", f"F_{{{achse},Ed}}", abs(wert))
         r = w.laenge(f"r_{achse}", "r_z" if achse == "x" else "r_x", arm)
         # In einer anderen Schraube als der am stärksten belasteten kann M entlasten.
@@ -202,11 +224,15 @@ class Lochleibung(Verbindungsnachweis):
     FELD = "lochleibung"
 
     def fall(self, e, p, w, b, wirkung) -> Fallausgang:
-        if not wirkt(wirkung.schrauben):
-            return OHNE
-        gruppe = b.bausteine.gruppe
-        F_x, F_z = schraubenkraft_schreiben(p, w, gruppe.bild, wirkung.schrauben)
-        bild = gruppe.bild
+        orte = [ort for gruppe, s in belastet(p, b, wirkung)
+                for ort in self._gruppe(e, p, w, gruppe, s)]
+        return massgebend(orte) if orte else OHNE
+
+    def _gruppe(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, gruppe: Schraubengruppe,
+                s: Schnittkraefte) -> List[Ausnuetzung]:
+        """Je Blech einer Gruppe seine Lochwand."""
+        bild, quer_zum_stab = gruppe.bild, gruppe.quer
+        F_x, F_z = schraubenkraft_schreiben(p, w, bild, s, quer=quer_zum_stab)
         quer = bild.p_2 if bild.spalten > 1 else None
         laengs = bild.p_1 if bild.reihen > 1 else None
         orte = []
@@ -217,14 +243,18 @@ class Lochleibung(Verbindungsnachweis):
                              gamma_M2=e[f"gamma_M2_{blech.stahl}"])
             R_x = schraube.lochleibung_schreiben(
                 p, w, index=f"{i},x", e=blech.rand_x, abstand=quer, **gemeinsam,
-                titel=T("{blech}: Lochleibung längs des Stabs", blech=blech.name))
+                titel=(
+                    T("{blech}: Lochleibung waagrecht", blech=blech.name) if quer_zum_stab else
+                    T("{blech}: Lochleibung längs des Stabs", blech=blech.name)))
             R_z = schraube.lochleibung_schreiben(
                 p, w, index=f"{i},z", e=blech.rand_z, abstand=laengs, **gemeinsam,
-                titel=T("{blech}: Lochleibung quer zum Stab", blech=blech.name))
+                titel=(
+                    T("{blech}: Lochleibung lotrecht", blech=blech.name) if quer_zum_stab else
+                    T("{blech}: Lochleibung quer zum Stab", blech=blech.name)))
             orte.append(Ausnuetzung(blech.name, self._schraeg(
                 p, w, i, blech, _je_blech(p, w, F_x, blech), R_x, _je_blech(p, w, F_z, blech),
                 R_z)))
-        return massgebend(orte)
+        return orte
 
     @staticmethod
     def _schraeg(p: Protokoll, w: Zwischenwerte, i: str, blech: Lochblech, F_x: Wert, R_x: Wert,
@@ -250,10 +280,13 @@ class Lochriss(Verbindungsnachweis):
     FELD = "lochriss"
 
     def fall(self, e, p, w, b, wirkung) -> Fallausgang:
-        s = wirkung.schrauben
-        if not wirkt(s):
-            return OHNE
-        gruppe = b.bausteine.gruppe
+        orte = [ort for gruppe, s in belastet(p, b, wirkung)
+                for ort in self._gruppe(e, p, w, gruppe, s)]
+        return massgebend(orte) if orte else OHNE
+
+    def _gruppe(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, gruppe: Schraubengruppe,
+                s: Schnittkraefte) -> List[Ausnuetzung]:
+        """Je Blech einer Gruppe, wie es an ihren Löchern reisst."""
         V = w.kraft("V_Ed", "V_{Ed}", abs(s.V))
         N = w.kraft("N_Ed", "N_{Ed}", max(s.N, 0.0))
         orte: List[Ausnuetzung] = []
@@ -261,26 +294,26 @@ class Lochriss(Verbindungsnachweis):
             if not blech.risse:
                 continue
             v = summe(p, w, f"{blech.index},net", [
-                (_je_blech(p, w, E, blech), self._schwaechster(e, p, w, b, blech, quer))
+                (_je_blech(p, w, E, blech), self._schwaechster(e, p, w, gruppe.schraube, blech, quer))
                 for E, quer in ((V, True), (N, False)) if E.groesse.si > NICHTS])
             if v is not None:
                 orte.append(Ausnuetzung(blech.name, v))
             if blech.hoehe is not None:
-                orte += self._lochreihe(e, p, w, b, blech, N, s)
-        return massgebend(orte) if orte else OHNE
+                orte += self._lochreihe(e, p, w, gruppe, blech, N, s)
+        return orte
 
-    def _schwaechster(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any,
+    def _schwaechster(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Schraube,
                       blech: Lochblech, quer: bool) -> Wert:
         """Der kleinste Widerstand der Risse in einer Richtung."""
-        return min((self._riss(e, p, w, b, blech, r) for r in blech.risse if r.quer is quer),
+        return min((self._riss(e, p, w, s, blech, r) for r in blech.risse if r.quer is quer),
                    key=lambda r: r.groesse.si)
 
     @staticmethod
-    def _riss(e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, blech: Lochblech,
+    def _riss(e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Schraube, blech: Lochblech,
               r: Riss) -> Wert:
         """Der Widerstand entlang eines Risses, mit seinen Flächen."""
         i = f"{blech.index},{r.kurz}"
-        d_0 = w.laenge("d_0", "d_0", b.bausteine.gruppe.schraube.d_0, stellen=0)
+        d_0 = w.laenge("d_0", "d_0", s.d_0, stellen=0)
         t = w.laenge(f"t_{blech.index}", f"t_{blech.index}", blech.t)
         f_u, f_y = e[f"f_u_{blech.stahl}"], e[f"f_y_{blech.stahl}"]
         g = e[f"gamma_M2_{blech.stahl}"]
@@ -331,28 +364,38 @@ class Lochriss(Verbindungsnachweis):
         return R
 
     @staticmethod
-    def _lochreihe(e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, blech: Lochblech, N: Wert,
-                   s: Schnittkraefte) -> List[Ausnuetzung]:
-        """Zug und das Moment der Schrauben in der äussersten Lochreihe, elastisch im Nettoquerschnitt."""
-        gruppe = b.bausteine.gruppe
+    def _lochreihe(e: Eingaben, p: Protokoll, w: Zwischenwerte, gruppe: Schraubengruppe,
+                   blech: Lochblech, N: Wert, s: Schnittkraefte) -> List[Ausnuetzung]:
+        """
+        Zug und das Moment der Schrauben in der äussersten Lochreihe, elastisch
+        im Nettoquerschnitt -- von mehreren gleichen Blechen in allen zusammen.
+        """
         bild, d_0 = gruppe.bild, gruppe.schraube.d_0
         z_i = [bild.hoehe / 2.0 - j * bild.p_1 for j in range(bild.reihen)]
-        I = blech.t * (blech.hoehe ** 3 / 12.0 - sum(d_0 ** 3 / 12.0 + d_0 * z * z for z in z_i))
-        A = blech.t * (blech.hoehe - bild.reihen * d_0)
+        t = blech.anzahl * blech.t
+        I = t * (blech.hoehe ** 3 / 12.0 - sum(d_0 ** 3 / 12.0 + d_0 * z * z for z in z_i))
+        A = t * (blech.hoehe - bild.reihen * d_0)
         f_u, g = e[f"f_u_{blech.stahl}"], e[f"gamma_M2_{blech.stahl}"]
         M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=2)
         paare = []
         titel = T("{blech}: Zug in der Lochreihe", blech=blech.name)
         if N.groesse.si > NICHTS:
             A_net = w.flaeche("A_net", "A_{net}", A)
-            p.wert(A_net, titel=T("{blech}: Fläche ohne die Löcher", blech=blech.name))
+            p.wert(A_net, titel=(
+                T("{blech}: Fläche ohne die Löcher", blech=blech.name) if blech.anzahl == 1 else
+                T("{blech}: Fläche ohne die Löcher, alle {n} zusammen", blech=blech.name,
+                  n=blech.anzahl)))
             N_Rd = w.kraft("N_Rd_net", "N_{Rd,net}", 0.9 * f_u.groesse.si * A / g.groesse.si)
             p.formel(N_Rd, r"\frac{0.9 \cdot @f \cdot @A}{@g}", {"f": f_u, "A": A_net, "g": g},
                      titel=titel, referenz=REFERENZ_NETTOZUG, name="Zug im Nettoquerschnitt")
             paare.append((N, N_Rd))
         if M.groesse.si > NICHTS:
             W = w.wert("W_net", "W_{net}", Groesse.aus_si(I / (blech.hoehe / 2.0), CM3), 1)
-            p.wert(W, titel=T("{blech}: Widerstandsmoment ohne die Löcher", blech=blech.name))
+            p.wert(W, titel=(
+                T("{blech}: Widerstandsmoment ohne die Löcher", blech=blech.name)
+                if blech.anzahl == 1 else
+                T("{blech}: Widerstandsmoment ohne die Löcher, alle {n} zusammen", blech=blech.name,
+                  n=blech.anzahl)))
             M_Rd = w.moment("M_Rd_net", "M_{Rd,net}",
                             0.9 * f_u.groesse.si * W.groesse.si / g.groesse.si, stellen=2)
             p.formel(M_Rd, r"\frac{0.9 \cdot @f \cdot @W}{@g}", {"f": f_u, "W": W, "g": g},
@@ -394,13 +437,12 @@ class Blechspannung(Verbindungsnachweis):
             if schnitt.ort:
                 p.titel(satzanfang(schnitt.ort), ebene=4)
             orte.append(Ausnuetzung(schnitt.ort, self._schnitt(e, p, w, schnitt, s)))
-        ausgang = massgebend(orte)
+        ausgang = massgebend(orte, T("Im vollen Querschnitt des Blechs."))
         if ausgang.ausgang.erfuellt and any(
                 schnitt.knickt and s.N < -NICHTS for schnitt, s in paare):
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
                 "Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft."))
-        return ausgang if paare[0][0].ort else Fallausgang(
-            ausgang=ausgang.ausgang, begruendung=T("Im vollen Querschnitt des Blechs."))
+        return ausgang
 
     @staticmethod
     def _schnitt(e: Eingaben, p: Protokoll, w: Zwischenwerte, schnitt: Blechschnitt,
@@ -584,13 +626,14 @@ class Ausklinkung(Verbindungsnachweis):
 
 class Stirnkraft(Verbindungsnachweis):
     """
-    Eine Normalkraft quer zu einer Stirnplatte. Zug biegt sie, und die
-    Schrauben bekommen Hebelkräfte dazu; an einem Steg biegt auch Druck ihn
+    Eine Normalkraft quer zu einer Stirnplatte oder zu den Schenkeln von
+    Winkeln am tragenden Bauteil. Zug biegt sie, und die Schrauben bekommen
+    Hebelkräfte dazu; an einem Steg biegt auch Druck ihn
     quer. Beides verlangt die SIA 263 zu erfassen, gibt aber keine Formel.
     Druck auf den Flansch einer Stütze geht durch Kontakt in deren Steg.
     """
 
-    THEMA = T("Normalkraft an der Stirnplatte")
+    THEMA = T("Normalkraft am tragenden Bauteil")
     ART = "Ft"
     FELD = "stirnkraft"
 
@@ -598,8 +641,9 @@ class Stirnkraft(Verbindungsnachweis):
         N = wirkung.naht.N
         if N > NICHTS:
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
-                "Zug biegt die Platte und zieht an den Schrauben, mit Hebelkräften dazu – dafür "
-                "gibt die SIA 263 keine Formel, und das ist hier nicht geprüft."))
+                "Zug biegt, was ans tragende Bauteil geschraubt ist, und zieht an den Schrauben, "
+                "mit Hebelkräften dazu – dafür gibt die SIA 263 keine Formel, und das ist hier "
+                "nicht geprüft."))
         if N < -NICHTS and b.form.anschluss.am_steg:
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
                 "Druck biegt den Steg des tragenden Bauteils quer – dafür gibt die SIA 263 keine "

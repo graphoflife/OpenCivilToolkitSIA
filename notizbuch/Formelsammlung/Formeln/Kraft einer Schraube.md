@@ -1,5 +1,5 @@
 ---
-erzeugt: e9ba8ec29be4
+erzeugt: 2fac6269106c
 art: formel
 tags: [formel]
 ---
@@ -33,7 +33,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise#Abscheren.fall|Abscheren.fall]]
+- [[opencivil.verbindungen.nachweise#Abscheren._gruppe|Abscheren._gruppe]]
 - [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.im_holz|Stabduebeltrag.im_holz]]
 
 ## Themen

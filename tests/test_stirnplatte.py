@@ -11,7 +11,7 @@ from tests.test_verbindung_app import gerechnet, masse, staende, unfertig, urtei
 
 ABSCHEREN, LOCH, RISS, BLECH, NAHT, KRAFT = (
     "Abscheren der Schrauben", "Lochleibung", "Riss durch die Löcher", "Spannung im Blech",
-    "Kehlnaht", "Normalkraft an der Stirnplatte")
+    "Kehlnaht", "Normalkraft am tragenden Bauteil")
 
 
 def anschluss(V=100.0, N=0.0, traeger="IPE 300", tragend="HEA 200", **stirnplatte):
@@ -94,7 +94,7 @@ class TestAufbau(unittest.TestCase):
         _, v = anschluss(N=-40.0, lage="eigene", a_o=35.0)
         w = v.form().wirkung(v.kombinationen[0].fuer_den_kern())
         self.assertAlmostEqual(w.naht.M, 600.0)
-        self.assertEqual((w.schrauben.N, w.schrauben.M), (0.0, 0.0))
+        self.assertEqual((w.schrauben[0].N, w.schrauben[0].M), (0.0, 0.0))
 
     def test_was_nicht_zusammenpasst_ist_falsch(self):
         eigene = {"abstaende": "eigene"}

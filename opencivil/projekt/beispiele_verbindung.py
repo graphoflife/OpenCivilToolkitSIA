@@ -26,9 +26,9 @@ def verbindungen(p: Projekt) -> None:
     Anschluss mit zu wenigen und zu dünnen Schrauben. Und einer, dessen
     Schrauben zu nah am Rand stehen. Danach die Stirnplatten
     (:func:`_stirnplatten`), ausgeklinkte Träger
-    (:func:`_ausgeklinkte`), die Stäbe an Knotenblechen
-    (:func:`_knotenbleche`), die Schlitzbleche (:func:`_schlitzbleche`) und
-    die Stützenfüsse (:func:`_stuetzenfuesse`).
+    (:func:`_ausgeklinkte`), Winkelanschlüsse (:func:`_winkelanschluesse`), die
+    Stäbe an Knotenblechen (:func:`_knotenbleche`), die Schlitzbleche
+    (:func:`_schlitzbleche`) und die Stützenfüsse (:func:`_stuetzenfuesse`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -61,6 +61,7 @@ def verbindungen(p: Projekt) -> None:
     eng.kombination(T("Volle Last"), V=60.0)
     _stirnplatten(p)
     _ausgeklinkte(p)
+    _winkelanschluesse(p)
     _knotenbleche(p)
     _schlitzbleche(p)
     _stuetzenfuesse(p)
@@ -112,6 +113,28 @@ def _ausgeklinkte(p: Projekt) -> None:
     p.verbindung(T("Ausklinkung zu kurz"), art="fahnenblech", tragend="IPE 360", fahnenblech={
         "anschluss": "traegersteg", "traegerende": {"ausklinkung": "oben", "l_A": 50.0}},
     ).kombination(T("Volle Last"), V=80.0)
+
+
+def _winkelanschluesse(p: Projekt) -> None:
+    """
+    Ein ausgeklinkter Nebenträger an zwei Winkeln, dazu mit Zug; einer an
+    einem einzelnen Winkel, zu schwach; und Winkel, deren Muttern auf der
+    Ausrundung sässen.
+    """
+    neben = p.verbindung(T("Nebenträger an zwei Winkeln"), art="winkelanschluss", tragend="IPE 360",
+                         winkelanschluss={"anschluss": "traegersteg", "traegerende": {
+                             "ausklinkung": "oben", "l_A": 75.0}})
+    neben.kombination(T("Volle Last"), V=100.0)
+    neben.kombination(T("Mit Wind"), V=60.0, N=15.0)
+
+    p.verbindung(T("Zu schwacher Winkel"), art="winkelanschluss", winkelanschluss={
+        "winkel": "L 90 x 90 x 8", "winkelzahl": "einer", "w_1": 50.0, "w_2": 50.0,
+        "schrauben": {"groesse": "M16", "reihen": 2}},
+    ).kombination(T("Volle Last"), V=150.0)
+
+    p.verbindung(T("Muttern auf der Ausrundung"), art="winkelanschluss", winkelanschluss={
+        "w_1": 40.0, "w_2": 35.0},
+    ).kombination(T("Volle Last"), V=100.0)
 
 
 def _knotenbleche(p: Projekt) -> None:

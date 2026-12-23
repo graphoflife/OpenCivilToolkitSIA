@@ -1,6 +1,6 @@
 # Voll
 
-2461 Berechnungen ausgeführt, 3316 Werte bestimmt.
+2487 Berechnungen ausgeführt, 3346 Werte bestimmt.
 
 ## Herleitung
 
@@ -33098,13 +33098,13 @@ $$
 
 Massgebend: Volle Last (kleinster Erfüllungsgrad).
 
-### Normalkraft an der Stirnplatte
+### Normalkraft am tragenden Bauteil
 
-#### Normalkraft an der Stirnplatte – Volle Last
+#### Normalkraft am tragenden Bauteil – Volle Last
 
 Keine Einwirkung → kein Nachweis.
 
-#### Normalkraft an der Stirnplatte – Mit Wind
+#### Normalkraft am tragenden Bauteil – Mit Wind
 
 > **Hinweis:** Druck biegt den Steg des tragenden Bauteils quer – dafür gibt die SIA 263 keine Formel, und das ist hier nicht geprüft.
 
@@ -33754,15 +33754,15 @@ $$
 
 Massgebend: Volle Last (kleinster Erfüllungsgrad).
 
-### Normalkraft an der Stirnplatte
+### Normalkraft am tragenden Bauteil
 
-#### Normalkraft an der Stirnplatte – Volle Last
+#### Normalkraft am tragenden Bauteil – Volle Last
 
 Keine Einwirkung → kein Nachweis.
 
-#### Normalkraft an der Stirnplatte – Mit Wind
+#### Normalkraft am tragenden Bauteil – Mit Wind
 
-> **Hinweis:** Zug biegt die Platte und zieht an den Schrauben, mit Hebelkräften dazu – dafür gibt die SIA 263 keine Formel, und das ist hier nicht geprüft.
+> **Hinweis:** Zug biegt, was ans tragende Bauteil geschraubt ist, und zieht an den Schrauben, mit Hebelkräften dazu – dafür gibt die SIA 263 keine Formel, und das ist hier nicht geprüft.
 
 Massgebend: Mit Wind (kleinster Erfüllungsgrad).
 
@@ -35108,6 +35108,1906 @@ $$
 
 $$
 \alpha_{A,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{154.4\,\mathrm{N}/\mathrm{mm}^{2}} = 2.19 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Winkelanschluss: Nebenträger an zwei Winkeln
+
+**Schrauben übereinander, in jedem Schenkel**
+
+$$
+n_1 = 3
+$$
+
+**Abstand der Schrauben übereinander** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Randabstand im Winkel oben und unten** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Vom Rücken des Winkels zu den Schrauben im Trägersteg**
+
+$$
+w_1 = 55\,\mathrm{mm}
+$$
+
+**Vom Rücken des Winkels zu den Schrauben am tragenden Bauteil**
+
+$$
+w_2 = 55\,\mathrm{mm}
+$$
+
+**Spalt zwischen dem Träger und dem tragenden Bauteil**
+
+$$
+g = 10\,\mathrm{mm}
+$$
+
+**Länge der Ausklinkung, ab dem Ende des Trägers**
+
+$$
+l_A = 75\,\mathrm{mm}
+$$
+
+**Tiefe der Ausklinkung oben, ab der Oberkante des Trägers**
+
+$$
+h_o = 40\,\mathrm{mm}
+$$
+
+#### Form
+
+IPE 300 an IPE 360, Steg eines Hauptträgers: zwei Winkel L 100 x 100 x 10, je Schenkel 3 Schrauben M20 8.8, am Trägersteg zweischnittig.
+
+**Länge der Winkel**
+
+$$
+h_W = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1 = \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 200\,\mathrm{mm}
+$$
+
+**Randabstand im Trägersteg, bis zu seinem Ende**
+
+$$
+e_T = w_1 - g = 55\,\mathrm{mm} - 10\,\mathrm{mm} = 45\,\mathrm{mm}
+$$
+
+**Randabstand im Schenkel am Trägersteg**
+
+$$
+e_S = b_1 - w_1 = 100\,\mathrm{mm} - 55\,\mathrm{mm} = 45\,\mathrm{mm}
+$$
+
+**Randabstand im Schenkel am tragenden Bauteil**
+
+$$
+e_A = b_2 - w_2 = 100\,\mathrm{mm} - 55\,\mathrm{mm} = 45\,\mathrm{mm}
+$$
+
+> **Annahme:** Die Schenkel am tragenden Bauteil biegen sich, wenn sich der Träger verdreht: das Gelenk liegt an ihnen. Die Schrauben am Trägersteg tragen dazu das Moment V · w\_1.
+
+> **Annahme:** Jeder Winkel trägt V/2. Seine Schrauben am tragenden Bauteil bekommen dazu das Moment V/2 · w\_2 in der Ebene des Schenkels und tragen es allein.
+
+> **Annahme:** Die Ecke der Ausklinkung ist ausgerundet, mit einem Radius von mindestens 5 mm (SIA 263/1:2013, 5.5).
+
+> **Annahme:** Am Ende der Ausklinkung trägt nur, was vom Träger übrig ist, ohne seine Ausrundungen.
+
+#### Nicht geprüft
+
+Der Hauptträger selbst, auch seine Verdrehung durch den einseitigen Anschluss.
+
+Ein zweiter Träger auf der anderen Seite des Stegs: der Steg bekommt dann beide Querkräfte.
+
+Das Beulen des Stegs neben der Ausklinkung, und dass der Träger dort leichter kippt.
+
+Ob die Schrauben der beiden Schenkel und der Schlüssel aneinander vorbeikommen.
+
+Das Knicken der Schenkel unter Druck.
+
+Kippen des Trägers: die Winkel halten ihn nur, wo sie sitzen.
+
+Ermüdung, Erdbeben und Brand.
+
+### Abscheren der Schrauben
+
+#### Abscheren der Schrauben – Volle Last
+
+##### In den Schrauben am Trägersteg
+
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{5.5\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 45.8\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{100\,\mathrm{kN}}{3} + \frac{5.5\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 33.3\,\mathrm{kN}
+$$
+
+**Kraft der am stärksten belasteten Schraube**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(45.8\,\mathrm{kN}\right)^{2} + \left(33.3\,\mathrm{kN}\right)^{2}} = 56.7\,\mathrm{kN}
+$$
+
+**Kraft je Scherfuge**
+
+$$
+F_{v,Ed,1} = \frac{F_{v,Ed}}{m} = \frac{56.7\,\mathrm{kN}}{2} = 28.3\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Schraubenkraft gegen Scherwiderstand**
+
+$$
+F_{v,Ed,1} = 28.3\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+##### In den Schrauben eines Winkels am tragenden Bauteil
+
+**Waagrechter Anteil, aus M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{2.75\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 22.9\,\mathrm{kN}
+$$
+
+**Lotrechter Anteil, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{50\,\mathrm{kN}}{3} + \frac{2.75\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 16.7\,\mathrm{kN}
+$$
+
+**Kraft der am stärksten belasteten Schraube**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(22.9\,\mathrm{kN}\right)^{2} + \left(16.7\,\mathrm{kN}\right)^{2}} = 28.3\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Schraubenkraft gegen Scherwiderstand**
+
+$$
+F_{v,Ed} = 28.3\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fv,\text{Volle Last}} = \frac{F_{v,Rd}}{F_{v,Ed,1}} = \frac{94.1\,\mathrm{kN}}{28.3\,\mathrm{kN}} = 3.32 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Abscheren der Schrauben – Mit Wind
+
+##### In den Schrauben am Trägersteg
+
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{15\,\mathrm{kN}}{3} + \frac{3.3\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 32.5\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{60\,\mathrm{kN}}{3} + \frac{3.3\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 20\,\mathrm{kN}
+$$
+
+**Kraft der am stärksten belasteten Schraube**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(32.5\,\mathrm{kN}\right)^{2} + \left(20\,\mathrm{kN}\right)^{2}} = 38.2\,\mathrm{kN}
+$$
+
+**Kraft je Scherfuge**
+
+$$
+F_{v,Ed,1} = \frac{F_{v,Ed}}{m} = \frac{38.2\,\mathrm{kN}}{2} = 19.1\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Schraubenkraft gegen Scherwiderstand**
+
+$$
+F_{v,Ed,1} = 19.1\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+##### In den Schrauben eines Winkels am tragenden Bauteil
+
+**Waagrechter Anteil, aus M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{1.65\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 13.8\,\mathrm{kN}
+$$
+
+**Lotrechter Anteil, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{30\,\mathrm{kN}}{3} + \frac{1.65\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 10\,\mathrm{kN}
+$$
+
+**Kraft der am stärksten belasteten Schraube**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(13.8\,\mathrm{kN}\right)^{2} + \left(10\,\mathrm{kN}\right)^{2}} = 17\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Schraubenkraft gegen Scherwiderstand**
+
+$$
+F_{v,Ed} = 17\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fv,\text{Mit Wind}} = \frac{F_{v,Rd}}{F_{v,Ed,1}} = \frac{94.1\,\mathrm{kN}}{19.1\,\mathrm{kN}} = 4.93 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Lochleibung
+
+#### Lochleibung – Volle Last
+
+##### In den Schrauben am Trägersteg
+
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{5.5\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 45.8\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{100\,\mathrm{kN}}{3} + \frac{5.5\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 33.3\,\mathrm{kN}
+$$
+
+**Steg des Trägers: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 100.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Steg des Trägers: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 109.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Steg des Trägers: beide Richtungen zusammen**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{45.8\,\mathrm{kN}}{100.7\,\mathrm{kN}}\right)^{2} + \left(\frac{33.3\,\mathrm{kN}}{109.7\,\mathrm{kN}}\right)^{2}} = 0.547
+$$
+
+**Winkel am Trägersteg: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 141.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am Trägersteg: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am Trägersteg: Kraft in einem von 2**
+
+$$
+F_{x,Ed,p} = \frac{F_{x,Ed}}{m} = \frac{45.8\,\mathrm{kN}}{2} = 22.9\,\mathrm{kN}
+$$
+
+**Winkel am Trägersteg: Kraft in einem von 2**
+
+$$
+F_{z,Ed,p} = \frac{F_{z,Ed}}{m} = \frac{33.3\,\mathrm{kN}}{2} = 16.7\,\mathrm{kN}
+$$
+
+**Winkel am Trägersteg: beide Richtungen zusammen**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed,p}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed,p}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{22.9\,\mathrm{kN}}{141.9\,\mathrm{kN}}\right)^{2} + \left(\frac{16.7\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2}} = 0.209
+$$
+
+##### In den Schrauben eines Winkels am tragenden Bauteil
+
+**Waagrechter Anteil, aus M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{2.75\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 22.9\,\mathrm{kN}
+$$
+
+**Lotrechter Anteil, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{50\,\mathrm{kN}}{3} + \frac{2.75\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 16.7\,\mathrm{kN}
+$$
+
+**Winkel am tragenden Bauteil: Lochleibung waagrecht** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,a,x} &= 0.85 \cdot \frac{e_{1,a,x}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_a \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 141.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am tragenden Bauteil: Lochleibung lotrecht** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,a,z} &= 0.85 \cdot \frac{e_{1,a,z}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_a \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am tragenden Bauteil: beide Richtungen zusammen**
+
+$$
+\eta_a = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,a,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,a,z}}\right)^{2}} = \sqrt{\left(\frac{22.9\,\mathrm{kN}}{141.9\,\mathrm{kN}}\right)^{2} + \left(\frac{16.7\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2}} = 0.209
+$$
+
+**Steg des Hauptträgers: Lochleibung waagrecht** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,x} &= 2.4 \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_s \\
+  &= 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 156.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Steg des Hauptträgers: Lochleibung lotrecht** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,z} &= 0.85 \cdot \frac{p_{1,s,z} - d_0 / 2}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 123.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Steg des Hauptträgers: beide Richtungen zusammen**
+
+$$
+\eta_s = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,s,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,s,z}}\right)^{2}} = \sqrt{\left(\frac{22.9\,\mathrm{kN}}{156.7\,\mathrm{kN}}\right)^{2} + \left(\frac{16.7\,\mathrm{kN}}{123.6\,\mathrm{kN}}\right)^{2}} = 0.199
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Volle Last}} = \frac{1}{\eta_w} = \frac{1}{0.547} = 1.83 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Lochleibung – Mit Wind
+
+##### In den Schrauben am Trägersteg
+
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{15\,\mathrm{kN}}{3} + \frac{3.3\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 32.5\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{60\,\mathrm{kN}}{3} + \frac{3.3\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 20\,\mathrm{kN}
+$$
+
+**Steg des Trägers: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 100.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Steg des Trägers: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 109.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Steg des Trägers: beide Richtungen zusammen**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{32.5\,\mathrm{kN}}{100.7\,\mathrm{kN}}\right)^{2} + \left(\frac{20\,\mathrm{kN}}{109.7\,\mathrm{kN}}\right)^{2}} = 0.371
+$$
+
+**Winkel am Trägersteg: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 141.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am Trägersteg: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am Trägersteg: Kraft in einem von 2**
+
+$$
+F_{x,Ed,p} = \frac{F_{x,Ed}}{m} = \frac{32.5\,\mathrm{kN}}{2} = 16.2\,\mathrm{kN}
+$$
+
+**Winkel am Trägersteg: Kraft in einem von 2**
+
+$$
+F_{z,Ed,p} = \frac{F_{z,Ed}}{m} = \frac{20\,\mathrm{kN}}{2} = 10\,\mathrm{kN}
+$$
+
+**Winkel am Trägersteg: beide Richtungen zusammen**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed,p}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed,p}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{16.2\,\mathrm{kN}}{141.9\,\mathrm{kN}}\right)^{2} + \left(\frac{10\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2}} = 0.139
+$$
+
+##### In den Schrauben eines Winkels am tragenden Bauteil
+
+**Waagrechter Anteil, aus M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{1.65\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 13.8\,\mathrm{kN}
+$$
+
+**Lotrechter Anteil, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{30\,\mathrm{kN}}{3} + \frac{1.65\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 10\,\mathrm{kN}
+$$
+
+**Winkel am tragenden Bauteil: Lochleibung waagrecht** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,a,x} &= 0.85 \cdot \frac{e_{1,a,x}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_a \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 141.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am tragenden Bauteil: Lochleibung lotrecht** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,a,z} &= 0.85 \cdot \frac{e_{1,a,z}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_a \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am tragenden Bauteil: beide Richtungen zusammen**
+
+$$
+\eta_a = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,a,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,a,z}}\right)^{2}} = \sqrt{\left(\frac{13.8\,\mathrm{kN}}{141.9\,\mathrm{kN}}\right)^{2} + \left(\frac{10\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2}} = 0.125
+$$
+
+**Steg des Hauptträgers: Lochleibung waagrecht** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,x} &= 2.4 \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_s \\
+  &= 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 156.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Steg des Hauptträgers: Lochleibung lotrecht** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,z} &= 0.85 \cdot \frac{p_{1,s,z} - d_0 / 2}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 123.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Steg des Hauptträgers: beide Richtungen zusammen**
+
+$$
+\eta_s = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,s,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,s,z}}\right)^{2}} = \sqrt{\left(\frac{13.8\,\mathrm{kN}}{156.7\,\mathrm{kN}}\right)^{2} + \left(\frac{10\,\mathrm{kN}}{123.6\,\mathrm{kN}}\right)^{2}} = 0.119
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Mit Wind}} = \frac{1}{\eta_w} = \frac{1}{0.371} = 2.70 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Riss durch die Löcher
+
+#### Riss durch die Löcher – Volle Last
+
+##### In den Schrauben am Trägersteg
+
+**Steg des Trägers: Schub durch die Lochreihe**
+
+$$
+\begin{aligned}
+  A_{v,w,v} &= \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w \\
+  &= \left(249.3\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} \\
+  &= 1301\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Steg des Trägers: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1301\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 275.9\,\mathrm{kN}
+$$
+
+**Steg des Trägers: ein Block reisst aus, unter V**
+
+$$
+A_{t,w,b} = \left(l_{t,w,b} - n_{t,w,b} \cdot d_0\right) \cdot t_w = \left(45\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} = 241\,\mathrm{mm}^{2}
+$$
+
+**Steg des Trägers: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,w,b} = l_{v,w,b} \cdot t_w = 170\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} = 1207\,\mathrm{mm}^{2}
+$$
+
+**Steg des Trägers: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,w,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,w,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,w,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 241\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1207\,\mathrm{mm}^{2}}{1.25} \\
+  &= 286.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am Trägersteg: Kraft in einem von 2**
+
+$$
+F_{V,Ed,p} = \frac{V_{Ed}}{m} = \frac{100\,\mathrm{kN}}{2} = 50\,\mathrm{kN}
+$$
+
+**Winkel am Trägersteg: Schub durch die Lochreihe**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(200\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 1340\,\mathrm{mm}^{2}
+$$
+
+**Winkel am Trägersteg: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 284.1\,\mathrm{kN}
+$$
+
+**Winkel am Trägersteg: ein Block reisst aus, unter V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(45\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 340\,\mathrm{mm}^{2}
+$$
+
+**Winkel am Trägersteg: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 160\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+$$
+
+**Winkel am Trägersteg: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,p,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 340\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 387.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am Trägersteg: Widerstandsmoment ohne die Löcher, alle 2 zusammen**
+
+$$
+W_{net} = 101.1\,\mathrm{cm}^{3}
+$$
+
+**Winkel am Trägersteg: Biegung in der Lochreihe** *(nach Vorgabe)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot W_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 101.1\,\mathrm{cm}^{3}}{1.25} = 37.13\,\mathrm{kNm}
+$$
+
+##### In den Schrauben eines Winkels am tragenden Bauteil
+
+**Winkel am tragenden Bauteil: Schub durch die Lochreihe**
+
+$$
+A_{v,a,v} = \left(l_{v,a,v} - n_{v,a,v} \cdot d_0\right) \cdot t_a = \left(200\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 1340\,\mathrm{mm}^{2}
+$$
+
+**Winkel am tragenden Bauteil: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,a,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,a,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 284.1\,\mathrm{kN}
+$$
+
+**Winkel am tragenden Bauteil: ein Block reisst aus, unter V**
+
+$$
+A_{t,a,b} = \left(l_{t,a,b} - n_{t,a,b} \cdot d_0\right) \cdot t_a = \left(45\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 340\,\mathrm{mm}^{2}
+$$
+
+**Winkel am tragenden Bauteil: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,a,b} = l_{v,a,b} \cdot t_a = 160\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+$$
+
+**Winkel am tragenden Bauteil: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,a,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,a,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,a,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 340\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 387.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am tragenden Bauteil: Widerstandsmoment ohne die Löcher**
+
+$$
+W_{net} = 50.6\,\mathrm{cm}^{3}
+$$
+
+**Winkel am tragenden Bauteil: Biegung in der Lochreihe** *(nach Vorgabe)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot W_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 50.6\,\mathrm{cm}^{3}}{1.25} = 18.57\,\mathrm{kNm}
+$$
+
+**Steg des Hauptträgers: Schub durch die Lochreihe**
+
+$$
+A_{v,s,v} = \left(l_{v,s,v} - n_{v,s,v} \cdot d_0\right) \cdot t_s = \left(200\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 1072\,\mathrm{mm}^{2}
+$$
+
+**Steg des Hauptträgers: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,s,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,s,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1072\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 227.3\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{Volle Last}} = \frac{V_{Rd,w,v}}{V_{Ed}} = \frac{275.9\,\mathrm{kN}}{100\,\mathrm{kN}} = 2.76 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Riss durch die Löcher – Mit Wind
+
+##### In den Schrauben am Trägersteg
+
+**Steg des Trägers: Schub durch die Lochreihe**
+
+$$
+\begin{aligned}
+  A_{v,w,v} &= \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w \\
+  &= \left(249.3\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} \\
+  &= 1301\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Steg des Trägers: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1301\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 275.9\,\mathrm{kN}
+$$
+
+**Steg des Trägers: ein Block reisst aus, unter V**
+
+$$
+A_{t,w,b} = \left(l_{t,w,b} - n_{t,w,b} \cdot d_0\right) \cdot t_w = \left(45\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} = 241\,\mathrm{mm}^{2}
+$$
+
+**Steg des Trägers: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,w,b} = l_{v,w,b} \cdot t_w = 170\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} = 1207\,\mathrm{mm}^{2}
+$$
+
+**Steg des Trägers: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,w,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,w,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,w,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 241\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1207\,\mathrm{mm}^{2}}{1.25} \\
+  &= 286.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Steg des Trägers: ein Block reisst aus, unter Zug**
+
+$$
+A_{t,w,N} = \left(l_{t,w,N} - n_{t,w,N} \cdot d_0\right) \cdot t_w = \left(120\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} = 540\,\mathrm{mm}^{2}
+$$
+
+**Steg des Trägers: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,w,N} = l_{v,w,N} \cdot t_w = 90\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} = 639\,\mathrm{mm}^{2}
+$$
+
+**Steg des Trägers: ein Block reisst aus, unter Zug** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,w,N} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,w,N} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,w,N}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 540\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 639\,\mathrm{mm}^{2}}{1.25} \\
+  &= 302.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Beide zusammen, linear**
+
+$$
+\eta_{w,net} = \frac{V_{Ed}}{V_{Rd,w,v}} + \frac{N_{Ed}}{R_{Rd,w,N}} = \frac{60\,\mathrm{kN}}{275.9\,\mathrm{kN}} + \frac{15\,\mathrm{kN}}{302.9\,\mathrm{kN}} = 0.267
+$$
+
+**Winkel am Trägersteg: Kraft in einem von 2**
+
+$$
+F_{V,Ed,p} = \frac{V_{Ed}}{m} = \frac{60\,\mathrm{kN}}{2} = 30\,\mathrm{kN}
+$$
+
+**Winkel am Trägersteg: Schub durch die Lochreihe**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(200\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 1340\,\mathrm{mm}^{2}
+$$
+
+**Winkel am Trägersteg: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 284.1\,\mathrm{kN}
+$$
+
+**Winkel am Trägersteg: ein Block reisst aus, unter V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(45\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 340\,\mathrm{mm}^{2}
+$$
+
+**Winkel am Trägersteg: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 160\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+$$
+
+**Winkel am Trägersteg: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,p,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 340\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 387.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am Trägersteg: Kraft in einem von 2**
+
+$$
+F_{N,Ed,p} = \frac{N_{Ed}}{m} = \frac{15\,\mathrm{kN}}{2} = 7.5\,\mathrm{kN}
+$$
+
+**Winkel am Trägersteg: ein Block reisst aus, unter Zug**
+
+$$
+A_{t,p,N} = \left(l_{t,p,N} - n_{t,p,N} \cdot d_0\right) \cdot t_p = \left(120\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 760\,\mathrm{mm}^{2}
+$$
+
+**Winkel am Trägersteg: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,N} = l_{v,p,N} \cdot t_p = 90\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 900\,\mathrm{mm}^{2}
+$$
+
+**Winkel am Trägersteg: ein Block reisst aus, unter Zug** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,N} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,p,N} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,p,N}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 760\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 900\,\mathrm{mm}^{2}}{1.25} \\
+  &= 426.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Beide zusammen, linear**
+
+$$
+\eta_{p,net} = \frac{F_{V,Ed,p}}{V_{Rd,p,v}} + \frac{F_{N,Ed,p}}{R_{Rd,p,N}} = \frac{30\,\mathrm{kN}}{284.1\,\mathrm{kN}} + \frac{7.5\,\mathrm{kN}}{426.6\,\mathrm{kN}} = 0.123
+$$
+
+**Winkel am Trägersteg: Fläche ohne die Löcher, alle 2 zusammen**
+
+$$
+A_{net} = 2680\,\mathrm{mm}^{2}
+$$
+
+**Winkel am Trägersteg: Zug in der Lochreihe** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2680\,\mathrm{mm}^{2}}{1.25} = 984.1\,\mathrm{kN}
+$$
+
+**Winkel am Trägersteg: Widerstandsmoment ohne die Löcher, alle 2 zusammen**
+
+$$
+W_{net} = 101.1\,\mathrm{cm}^{3}
+$$
+
+**Winkel am Trägersteg: Biegung in der Lochreihe** *(nach Vorgabe)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot W_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 101.1\,\mathrm{cm}^{3}}{1.25} = 37.13\,\mathrm{kNm}
+$$
+
+**Beide zusammen, linear**
+
+$$
+\eta_{p,M} = \frac{N_{Ed}}{N_{Rd,net}} + \frac{M_{Ed}}{M_{Rd,net}} = \frac{15\,\mathrm{kN}}{984.1\,\mathrm{kN}} + \frac{3.3\,\mathrm{kNm}}{37.13\,\mathrm{kNm}} = 0.104
+$$
+
+##### In den Schrauben eines Winkels am tragenden Bauteil
+
+**Winkel am tragenden Bauteil: Schub durch die Lochreihe**
+
+$$
+A_{v,a,v} = \left(l_{v,a,v} - n_{v,a,v} \cdot d_0\right) \cdot t_a = \left(200\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 1340\,\mathrm{mm}^{2}
+$$
+
+**Winkel am tragenden Bauteil: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,a,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,a,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 284.1\,\mathrm{kN}
+$$
+
+**Winkel am tragenden Bauteil: ein Block reisst aus, unter V**
+
+$$
+A_{t,a,b} = \left(l_{t,a,b} - n_{t,a,b} \cdot d_0\right) \cdot t_a = \left(45\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 340\,\mathrm{mm}^{2}
+$$
+
+**Winkel am tragenden Bauteil: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,a,b} = l_{v,a,b} \cdot t_a = 160\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+$$
+
+**Winkel am tragenden Bauteil: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,a,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,a,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,a,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 340\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 387.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am tragenden Bauteil: Widerstandsmoment ohne die Löcher**
+
+$$
+W_{net} = 50.6\,\mathrm{cm}^{3}
+$$
+
+**Winkel am tragenden Bauteil: Biegung in der Lochreihe** *(nach Vorgabe)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot W_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 50.6\,\mathrm{cm}^{3}}{1.25} = 18.57\,\mathrm{kNm}
+$$
+
+**Steg des Hauptträgers: Schub durch die Lochreihe**
+
+$$
+A_{v,s,v} = \left(l_{v,s,v} - n_{v,s,v} \cdot d_0\right) \cdot t_s = \left(200\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 1072\,\mathrm{mm}^{2}
+$$
+
+**Steg des Hauptträgers: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,s,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,s,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1072\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 227.3\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{Mit Wind}} = \frac{1}{\eta_{w,net}} = \frac{1}{0.267} = 3.75 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Spannung im Blech
+
+#### Spannung im Blech – Volle Last
+
+##### Im Schenkel am Trägersteg
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_W} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_W\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 2.75\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 41.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_W} = \frac{50\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 25\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(41.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(25\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 59.8\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 59.8\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### Im Schenkel am tragenden Bauteil
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_W} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_W\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 2.75\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 41.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_W} = \frac{50\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 25\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(41.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(25\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 59.8\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 59.8\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{59.8\,\mathrm{N}/\mathrm{mm}^{2}} = 5.65 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Spannung im Blech – Mit Wind
+
+##### Im Schenkel am Trägersteg
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_W} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_W\right)^{2}} = \frac{7.5\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 1.65\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 28.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_W} = \frac{30\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 15\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(28.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(15\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 38.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 38.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### Im Schenkel am tragenden Bauteil
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_W} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_W\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 1.65\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 24.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_W} = \frac{30\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 15\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(24.7\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(15\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 35.9\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 35.9\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Mit Wind}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{38.6\,\mathrm{N}/\mathrm{mm}^{2}} = 8.77 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Träger an der Ausklinkung
+
+#### Träger an der Ausklinkung – Volle Last
+
+**Höhe des Stegs, der übrig ist**
+
+$$
+h_w = 249.3\,\mathrm{mm}
+$$
+
+**Fläche von Steg und Flansch**
+
+$$
+A_A = t_w \cdot h_w + b \cdot t_f = 7.1\,\mathrm{mm} \cdot 249.3\,\mathrm{mm} + 150\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} = 3375\,\mathrm{mm}^{2}
+$$
+
+**Schwerpunkt, ab der Kante der Ausklinkung**
+
+$$
+\begin{aligned}
+  z_s &= \frac{t_w \cdot \left(h_w\right)^{2} / 2 + b \cdot t_f \cdot \left(h_w + t_f / 2\right)}{A_A} \\
+  &= \frac{7.1\,\mathrm{mm} \cdot \left(249.3\,\mathrm{mm}\right)^{2} / 2 + 150\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} \cdot \left(249.3\,\mathrm{mm} + 10.7\,\mathrm{mm} / 2\right)}{3375\,\mathrm{mm}^{2}} \\
+  &= 186.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Trägheitsmoment**
+
+$$
+\begin{aligned}
+  I_A &= \frac{t_w \cdot \left(h_w\right)^{3} + b \cdot \left(t_f\right)^{3}}{12} + t_w \cdot h_w \cdot \left(z_s - \frac{h_w}{2}\right)^{2} + b \cdot t_f \cdot \left(h_w + \frac{t_f}{2} - z_s\right)^{2} \\
+  &= \frac{7.1\,\mathrm{mm} \cdot \left(249.3\,\mathrm{mm}\right)^{3} + 150\,\mathrm{mm} \cdot \left(10.7\,\mathrm{mm}\right)^{3}}{12} + 7.1\,\mathrm{mm} \cdot 249.3\,\mathrm{mm} \cdot \left(186.5\,\mathrm{mm} - \frac{249.3\,\mathrm{mm}}{2}\right)^{2} + 150\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} \cdot \left(249.3\,\mathrm{mm} + \frac{10.7\,\mathrm{mm}}{2} - 186.5\,\mathrm{mm}\right)^{2} \\
+  &= 2341\,\mathrm{cm}^{4}
+\end{aligned}
+$$
+
+**Widerstandsmoment an der Kante der Ausklinkung**
+
+$$
+W_A = \frac{I_A}{z_s} = \frac{2341\,\mathrm{cm}^{4}}{186.5\,\mathrm{mm}} = 125.5\,\mathrm{cm}^{3}
+$$
+
+**Von der Auflagerkraft bis ans Ende der Ausklinkung**
+
+$$
+l_M = 85\,\mathrm{mm}
+$$
+
+**Moment am Ende der Ausklinkung**
+
+$$
+M_{Ed} = V_{Ed} \cdot l_M = 100\,\mathrm{kN} \cdot 85\,\mathrm{mm} = 8.5\,\mathrm{kNm}
+$$
+
+**Grösste Normalspannung an der Kante der Ausklinkung**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{A_A} + \frac{M_{Ed}}{W_A} = \frac{0\,\mathrm{kN}}{3375\,\mathrm{mm}^{2}} + \frac{8.5\,\mathrm{kNm}}{125.5\,\mathrm{cm}^{3}} = 67.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Steg, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t_w \cdot h_w} = \frac{100\,\mathrm{kN}}{7.1\,\mathrm{mm} \cdot 249.3\,\mathrm{mm}} = 56.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(67.7\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(56.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 119\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 119\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{A,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{119\,\mathrm{N}/\mathrm{mm}^{2}} = 2.84 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Träger an der Ausklinkung – Mit Wind
+
+**Höhe des Stegs, der übrig ist**
+
+$$
+h_w = 249.3\,\mathrm{mm}
+$$
+
+**Fläche von Steg und Flansch**
+
+$$
+A_A = t_w \cdot h_w + b \cdot t_f = 7.1\,\mathrm{mm} \cdot 249.3\,\mathrm{mm} + 150\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} = 3375\,\mathrm{mm}^{2}
+$$
+
+**Schwerpunkt, ab der Kante der Ausklinkung**
+
+$$
+\begin{aligned}
+  z_s &= \frac{t_w \cdot \left(h_w\right)^{2} / 2 + b \cdot t_f \cdot \left(h_w + t_f / 2\right)}{A_A} \\
+  &= \frac{7.1\,\mathrm{mm} \cdot \left(249.3\,\mathrm{mm}\right)^{2} / 2 + 150\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} \cdot \left(249.3\,\mathrm{mm} + 10.7\,\mathrm{mm} / 2\right)}{3375\,\mathrm{mm}^{2}} \\
+  &= 186.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Trägheitsmoment**
+
+$$
+\begin{aligned}
+  I_A &= \frac{t_w \cdot \left(h_w\right)^{3} + b \cdot \left(t_f\right)^{3}}{12} + t_w \cdot h_w \cdot \left(z_s - \frac{h_w}{2}\right)^{2} + b \cdot t_f \cdot \left(h_w + \frac{t_f}{2} - z_s\right)^{2} \\
+  &= \frac{7.1\,\mathrm{mm} \cdot \left(249.3\,\mathrm{mm}\right)^{3} + 150\,\mathrm{mm} \cdot \left(10.7\,\mathrm{mm}\right)^{3}}{12} + 7.1\,\mathrm{mm} \cdot 249.3\,\mathrm{mm} \cdot \left(186.5\,\mathrm{mm} - \frac{249.3\,\mathrm{mm}}{2}\right)^{2} + 150\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} \cdot \left(249.3\,\mathrm{mm} + \frac{10.7\,\mathrm{mm}}{2} - 186.5\,\mathrm{mm}\right)^{2} \\
+  &= 2341\,\mathrm{cm}^{4}
+\end{aligned}
+$$
+
+**Widerstandsmoment an der Kante der Ausklinkung**
+
+$$
+W_A = \frac{I_A}{z_s} = \frac{2341\,\mathrm{cm}^{4}}{186.5\,\mathrm{mm}} = 125.5\,\mathrm{cm}^{3}
+$$
+
+**Von der Auflagerkraft bis ans Ende der Ausklinkung**
+
+$$
+l_M = 85\,\mathrm{mm}
+$$
+
+**Vom Schwerpunkt des Rests zur Achse des Trägers**
+
+$$
+e_s = 76.5\,\mathrm{mm}
+$$
+
+**Moment am Ende der Ausklinkung**
+
+$$
+M_{Ed} = V_{Ed} \cdot l_M + N_{Ed} \cdot e_s = 60\,\mathrm{kN} \cdot 85\,\mathrm{mm} + 15\,\mathrm{kN} \cdot 76.5\,\mathrm{mm} = 6.25\,\mathrm{kNm}
+$$
+
+**Grösste Normalspannung an der Kante der Ausklinkung**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{A_A} + \frac{M_{Ed}}{W_A} = \frac{15\,\mathrm{kN}}{3375\,\mathrm{mm}^{2}} + \frac{6.25\,\mathrm{kNm}}{125.5\,\mathrm{cm}^{3}} = 54.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Steg, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t_w \cdot h_w} = \frac{60\,\mathrm{kN}}{7.1\,\mathrm{mm} \cdot 249.3\,\mathrm{mm}} = 33.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(54.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(33.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 79.9\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 79.9\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{A,\text{Mit Wind}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{79.9\,\mathrm{N}/\mathrm{mm}^{2}} = 4.23 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Normalkraft am tragenden Bauteil
+
+#### Normalkraft am tragenden Bauteil – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+#### Normalkraft am tragenden Bauteil – Mit Wind
+
+> **Hinweis:** Zug biegt, was ans tragende Bauteil geschraubt ist, und zieht an den Schrauben, mit Hebelkräften dazu – dafür gibt die SIA 263 keine Formel, und das ist hier nicht geprüft.
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Winkelanschluss: Zu schwacher Winkel
+
+**Schrauben übereinander, in jedem Schenkel**
+
+$$
+n_1 = 2
+$$
+
+**Abstand der Schrauben übereinander** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+p_1 = 50\,\mathrm{mm}
+$$
+
+**Randabstand im Winkel oben und unten** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+e_1 = 35\,\mathrm{mm}
+$$
+
+**Vom Rücken des Winkels zu den Schrauben im Trägersteg**
+
+$$
+w_1 = 50\,\mathrm{mm}
+$$
+
+**Vom Rücken des Winkels zu den Schrauben am tragenden Bauteil**
+
+$$
+w_2 = 50\,\mathrm{mm}
+$$
+
+**Spalt zwischen dem Träger und dem tragenden Bauteil**
+
+$$
+g = 10\,\mathrm{mm}
+$$
+
+#### Form
+
+IPE 300 an HEA 200, Flansch der Stütze: ein Winkel L 90 x 90 x 8, je Schenkel 2 Schrauben M16 8.8, einschnittig.
+
+**Länge der Winkel**
+
+$$
+h_W = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1 = \left(2 - 1\right) \cdot 50\,\mathrm{mm} + 2 \cdot 35\,\mathrm{mm} = 120\,\mathrm{mm}
+$$
+
+**Randabstand im Trägersteg, bis zu seinem Ende**
+
+$$
+e_T = w_1 - g = 50\,\mathrm{mm} - 10\,\mathrm{mm} = 40\,\mathrm{mm}
+$$
+
+**Randabstand im Schenkel am Trägersteg**
+
+$$
+e_S = b_1 - w_1 = 90\,\mathrm{mm} - 50\,\mathrm{mm} = 40\,\mathrm{mm}
+$$
+
+**Randabstand im Schenkel am tragenden Bauteil**
+
+$$
+e_A = b_2 - w_2 = 90\,\mathrm{mm} - 50\,\mathrm{mm} = 40\,\mathrm{mm}
+$$
+
+**Von der Mitte des Trägerstegs zu den Schrauben am tragenden Bauteil**
+
+$$
+z_2 = w_2 + \frac{t_w}{2} = 50\,\mathrm{mm} + \frac{7.1\,\mathrm{mm}}{2} = 53.5\,\mathrm{mm}
+$$
+
+> **Annahme:** Die Schenkel am tragenden Bauteil biegen sich, wenn sich der Träger verdreht: das Gelenk liegt an ihnen. Die Schrauben am Trägersteg tragen dazu das Moment V · w\_1.
+
+> **Annahme:** Der Winkel trägt V aus der Mitte des Trägerstegs. Seine Schrauben am tragenden Bauteil bekommen dazu das Moment V · z\_2 in der Ebene des Schenkels.
+
+#### Nicht geprüft
+
+Die Stütze selbst, auch ihr Moment aus dem Anschluss neben ihrer Achse.
+
+Das Verdrehen des Winkels, weil er nur auf einer Seite des Stegs liegt.
+
+Ob die Schrauben der beiden Schenkel und der Schlüssel aneinander vorbeikommen.
+
+Das Knicken der Schenkel unter Druck.
+
+Kippen des Trägers: die Winkel halten ihn nur, wo sie sitzen.
+
+Ermüdung, Erdbeben und Brand.
+
+### Abscheren der Schrauben
+
+#### Abscheren der Schrauben – Volle Last
+
+##### In den Schrauben am Trägersteg
+
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{2} + \frac{7.5\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{1250\,\mathrm{mm}^{2}} = 150\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{150\,\mathrm{kN}}{2} + \frac{7.5\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{1250\,\mathrm{mm}^{2}} = 75\,\mathrm{kN}
+$$
+
+**Kraft der am stärksten belasteten Schraube**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(150\,\mathrm{kN}\right)^{2} + \left(75\,\mathrm{kN}\right)^{2}} = 167.7\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M16** *(ISO 898-1)*
+
+$$
+A_s = 157\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 157\,\mathrm{mm}^{2}}{1.25} = 60.3\,\mathrm{kN}
+$$
+
+**Schraubenkraft gegen Scherwiderstand**
+
+$$
+F_{v,Ed} = 167.7\,\mathrm{kN} \quad > \quad F_{v,Rd} = 60.3\,\mathrm{kN}
+$$
+
+##### In den Schrauben eines Winkels am tragenden Bauteil
+
+**Waagrechter Anteil, aus M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{2} + \frac{8.03\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{1250\,\mathrm{mm}^{2}} = 160.7\,\mathrm{kN}
+$$
+
+**Lotrechter Anteil, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{150\,\mathrm{kN}}{2} + \frac{8.03\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{1250\,\mathrm{mm}^{2}} = 75\,\mathrm{kN}
+$$
+
+**Kraft der am stärksten belasteten Schraube**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(160.7\,\mathrm{kN}\right)^{2} + \left(75\,\mathrm{kN}\right)^{2}} = 177.3\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M16** *(ISO 898-1)*
+
+$$
+A_s = 157\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 157\,\mathrm{mm}^{2}}{1.25} = 60.3\,\mathrm{kN}
+$$
+
+**Schraubenkraft gegen Scherwiderstand**
+
+$$
+F_{v,Ed} = 177.3\,\mathrm{kN} \quad > \quad F_{v,Rd} = 60.3\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fv,\text{Volle Last}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{60.3\,\mathrm{kN}}{177.3\,\mathrm{kN}} = 0.34 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Lochleibung
+
+#### Lochleibung – Volle Last
+
+##### In den Schrauben am Trägersteg
+
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{2} + \frac{7.5\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{1250\,\mathrm{mm}^{2}} = 150\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{150\,\mathrm{kN}}{2} + \frac{7.5\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{1250\,\mathrm{mm}^{2}} = 75\,\mathrm{kN}
+$$
+
+**Steg des Trägers: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{18\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 87.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Steg des Trägers: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 18\,\mathrm{mm} / 2}{18\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \\
+  &= 89.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Steg des Trägers: beide Richtungen zusammen**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{150\,\mathrm{kN}}{87.5\,\mathrm{kN}}\right)^{2} + \left(\frac{75\,\mathrm{kN}}{89.7\,\mathrm{kN}}\right)^{2}} = 1.906
+$$
+
+**Winkel am Trägersteg: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{18\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 98.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am Trägersteg: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{35\,\mathrm{mm}}{18\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 86.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am Trägersteg: beide Richtungen zusammen**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{150\,\mathrm{kN}}{98.6\,\mathrm{kN}}\right)^{2} + \left(\frac{75\,\mathrm{kN}}{86.3\,\mathrm{kN}}\right)^{2}} = 1.751
+$$
+
+##### In den Schrauben eines Winkels am tragenden Bauteil
+
+**Waagrechter Anteil, aus M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{2} + \frac{8.03\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{1250\,\mathrm{mm}^{2}} = 160.7\,\mathrm{kN}
+$$
+
+**Lotrechter Anteil, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{150\,\mathrm{kN}}{2} + \frac{8.03\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{1250\,\mathrm{mm}^{2}} = 75\,\mathrm{kN}
+$$
+
+**Winkel am tragenden Bauteil: Lochleibung waagrecht** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,a,x} &= 0.85 \cdot \frac{e_{1,a,x}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_a \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{18\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 98.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am tragenden Bauteil: Lochleibung lotrecht** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,a,z} &= 0.85 \cdot \frac{e_{1,a,z}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_a \\
+  &= 0.85 \cdot \frac{35\,\mathrm{mm}}{18\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 86.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am tragenden Bauteil: beide Richtungen zusammen**
+
+$$
+\eta_a = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,a,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,a,z}}\right)^{2}} = \sqrt{\left(\frac{160.7\,\mathrm{kN}}{98.6\,\mathrm{kN}}\right)^{2} + \left(\frac{75\,\mathrm{kN}}{86.3\,\mathrm{kN}}\right)^{2}} = 1.846
+$$
+
+**Flansch der Stütze: Lochleibung waagrecht** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,x} &= 2.4 \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_s \\
+  &= 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 156.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Flansch der Stütze: Lochleibung lotrecht** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,z} &= 0.85 \cdot \frac{p_{1,s,z} - d_0 / 2}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 18\,\mathrm{mm} / 2}{18\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Flansch der Stütze: beide Richtungen zusammen**
+
+$$
+\eta_s = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,s,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,s,z}}\right)^{2}} = \sqrt{\left(\frac{160.7\,\mathrm{kN}}{156.7\,\mathrm{kN}}\right)^{2} + \left(\frac{75\,\mathrm{kN}}{126.4\,\mathrm{kN}}\right)^{2}} = 1.185
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Volle Last}} = \frac{1}{\eta_w} = \frac{1}{1.906} = 0.52 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Riss durch die Löcher
+
+#### Riss durch die Löcher – Volle Last
+
+##### In den Schrauben am Trägersteg
+
+**Steg des Trägers: Schub durch die Lochreihe**
+
+$$
+\begin{aligned}
+  A_{v,w,v} &= \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w \\
+  &= \left(278.6\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} \\
+  &= 1722\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Steg des Trägers: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1722\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 365.2\,\mathrm{kN}
+$$
+
+**Steg des Trägers: ein Block reisst aus, unter V**
+
+$$
+A_{t,w,b} = \left(l_{t,w,b} - n_{t,w,b} \cdot d_0\right) \cdot t_w = \left(40\,\mathrm{mm} - 0.5 \cdot 18\,\mathrm{mm}\right) \cdot 7.1\,\mathrm{mm} = 220\,\mathrm{mm}^{2}
+$$
+
+**Steg des Trägers: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,w,b} = l_{v,w,b} \cdot t_w = 164.3\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} = 1167\,\mathrm{mm}^{2}
+$$
+
+**Steg des Trägers: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,w,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,w,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,w,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 220\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1167\,\mathrm{mm}^{2}}{1.25} \\
+  &= 272.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am Trägersteg: Schub durch die Lochreihe**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(120\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 672\,\mathrm{mm}^{2}
+$$
+
+**Winkel am Trägersteg: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 672\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 142.5\,\mathrm{kN}
+$$
+
+**Winkel am Trägersteg: ein Block reisst aus, unter V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(40\,\mathrm{mm} - 0.5 \cdot 18\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 248\,\mathrm{mm}^{2}
+$$
+
+**Winkel am Trägersteg: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 85\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 680\,\mathrm{mm}^{2}
+$$
+
+**Winkel am Trägersteg: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,p,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 248\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 680\,\mathrm{mm}^{2}}{1.25} \\
+  &= 202.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am Trägersteg: Widerstandsmoment ohne die Löcher**
+
+$$
+W_{net} = 16.1\,\mathrm{cm}^{3}
+$$
+
+**Winkel am Trägersteg: Biegung in der Lochreihe** *(nach Vorgabe)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot W_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 16.1\,\mathrm{cm}^{3}}{1.25} = 5.9\,\mathrm{kNm}
+$$
+
+##### In den Schrauben eines Winkels am tragenden Bauteil
+
+**Winkel am tragenden Bauteil: Schub durch die Lochreihe**
+
+$$
+A_{v,a,v} = \left(l_{v,a,v} - n_{v,a,v} \cdot d_0\right) \cdot t_a = \left(120\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 672\,\mathrm{mm}^{2}
+$$
+
+**Winkel am tragenden Bauteil: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,a,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,a,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 672\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 142.5\,\mathrm{kN}
+$$
+
+**Winkel am tragenden Bauteil: ein Block reisst aus, unter V**
+
+$$
+A_{t,a,b} = \left(l_{t,a,b} - n_{t,a,b} \cdot d_0\right) \cdot t_a = \left(40\,\mathrm{mm} - 0.5 \cdot 18\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 248\,\mathrm{mm}^{2}
+$$
+
+**Winkel am tragenden Bauteil: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,a,b} = l_{v,a,b} \cdot t_a = 85\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 680\,\mathrm{mm}^{2}
+$$
+
+**Winkel am tragenden Bauteil: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,a,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,a,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,a,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 248\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 680\,\mathrm{mm}^{2}}{1.25} \\
+  &= 202.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel am tragenden Bauteil: Widerstandsmoment ohne die Löcher**
+
+$$
+W_{net} = 16.1\,\mathrm{cm}^{3}
+$$
+
+**Winkel am tragenden Bauteil: Biegung in der Lochreihe** *(nach Vorgabe)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot W_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 16.1\,\mathrm{cm}^{3}}{1.25} = 5.9\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{Volle Last}} = \frac{M_{Rd,net}}{M_{Ed}} = \frac{5.9\,\mathrm{kNm}}{8.03\,\mathrm{kNm}} = 0.73 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Spannung im Blech
+
+#### Spannung im Blech – Volle Last
+
+##### Im Schenkel am Trägersteg
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_W} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_W\right)^{2}} = \frac{0\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 120\,\mathrm{mm}} + \frac{6 \cdot 7.5\,\mathrm{kNm}}{8\,\mathrm{mm} \cdot \left(120\,\mathrm{mm}\right)^{2}} = 390.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_W} = \frac{150\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 120\,\mathrm{mm}} = 156.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(390.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(156.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 475.2\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 475.2\,\mathrm{N}/\mathrm{mm}^{2} \quad > \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### Im Schenkel am tragenden Bauteil
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_W} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_W\right)^{2}} = \frac{0\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 120\,\mathrm{mm}} + \frac{6 \cdot 8.03\,\mathrm{kNm}}{8\,\mathrm{mm} \cdot \left(120\,\mathrm{mm}\right)^{2}} = 418.4\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_W} = \frac{150\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 120\,\mathrm{mm}} = 156.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(418.4\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(156.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 498.3\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 498.3\,\mathrm{N}/\mathrm{mm}^{2} \quad > \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{498.3\,\mathrm{N}/\mathrm{mm}^{2}} = 0.68 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
 ### Stab an Knotenblech: Zwei Winkel am Knotenblech
@@ -81220,6 +83120,30 @@ $$
 b_a = \frac{w - t_w}{2}
 $$
 
+**Länge der Winkel**
+
+$$
+h_W = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1
+$$
+
+**Randabstand im Trägersteg, bis zu seinem Ende**
+
+$$
+e_T = w_1 - g
+$$
+
+**Randabstand im Schenkel am Trägersteg**
+
+$$
+e_S = b_1 - w_1
+$$
+
+**Von der Mitte des Trägerstegs zu den Schrauben am tragenden Bauteil**
+
+$$
+z_2 = w_2 + \frac{t_w}{2}
+$$
+
 **Abstand der Schrauben von der Schwerachse**
 
 $$
@@ -81586,6 +83510,12 @@ $$
 
 $$
 W_A = \frac{t_w \cdot \left(h_w\right)^{2}}{6}
+$$
+
+**Moment am Ende der Ausklinkung**
+
+$$
+M_{Ed} = V_{Ed} \cdot l_M + N_{Ed} \cdot e_s
 $$
 
 ### Stabdübel im Holz
@@ -85128,9 +87058,9 @@ $$
 | Riss durch die Löcher | Volle Last | $V_{Rd,s,v} = 493.0\,\mathrm{kN}$ | $V_{Ed} = 110.0\,\mathrm{kN}$ | $4.48$ |
 | Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 149.1\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.27$ |
 | Kehlnaht | Volle Last | $F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 306\,\mathrm{N}/\mathrm{mm}$ | $2.40$ |
-| Normalkraft an der Stirnplatte | Mit Wind | – | – | – |
+| Normalkraft am tragenden Bauteil | Mit Wind | – | – | – |
 
-> **Hinweis:** Normalkraft an der Stirnplatte – Mit Wind: Druck biegt den Steg des tragenden Bauteils quer – dafür gibt die SIA 263 keine Formel, und das ist hier nicht geprüft.
+> **Hinweis:** Normalkraft am tragenden Bauteil – Mit Wind: Druck biegt den Steg des tragenden Bauteils quer – dafür gibt die SIA 263 keine Formel, und das ist hier nicht geprüft.
 
 > **Hinweis:** Die Platte ist dicker als der halbe Durchmesser der Schrauben: sie biegt sich wenig, und der Anschluss spannt den Träger etwas ein. Bis 10 mm bleibt er weich.
 
@@ -85160,9 +87090,9 @@ $$
 | Riss durch die Löcher | Volle Last | $V_{Rd,p,v} = 568.2\,\mathrm{kN}$ | $V_{Ed} = 110.0\,\mathrm{kN}$ | $5.17$ |
 | Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 135.8\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.49$ |
 | Kehlnaht | Volle Last | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 285\,\mathrm{N}/\mathrm{mm}$ | $3.44$ |
-| Normalkraft an der Stirnplatte | Mit Wind | – | – | – |
+| Normalkraft am tragenden Bauteil | Mit Wind | – | – | – |
 
-> **Hinweis:** Normalkraft an der Stirnplatte – Mit Wind: Zug biegt die Platte und zieht an den Schrauben, mit Hebelkräften dazu – dafür gibt die SIA 263 keine Formel, und das ist hier nicht geprüft.
+> **Hinweis:** Normalkraft am tragenden Bauteil – Mit Wind: Zug biegt, was ans tragende Bauteil geschraubt ist, und zieht an den Schrauben, mit Hebelkräften dazu – dafür gibt die SIA 263 keine Formel, und das ist hier nicht geprüft.
 
 > **Hinweis:** Die Naht ist schwächer als der Steg: erst ab a = 4.9 mm fliesst der Steg vor ihr. Verdreht sich der Träger stark, reisst sie zuerst.
 
@@ -85252,6 +87182,61 @@ $$
 | Träger an der Ausklinkung | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 154.4\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.19$ |
 
 > **Hinweis:** Die Naht ist schwächer als der Steg: erst ab a = 4.9 mm fliesst der Steg vor ihr. Verdreht sich der Träger stark, reisst sie zuerst.
+
+### Nebenträger an zwei Winkeln
+
+**Angaben zur Verbindung**
+
+$$
+n_1 = 3 \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm} \qquad w_1 = 55\,\mathrm{mm} \qquad w_2 = 55\,\mathrm{mm} \qquad g = 10\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in den Schrauben am Trägersteg [kNm] | V je Winkel [kN] | M in dessen Schrauben am tragenden Bauteil [kNm] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | $100.0$ | $0.0$ | $5.50$ | $50.0$ | $2.75$ |
+| Mit Wind | $60.0$ | $15.0$ | $3.30$ | $30.0$ | $1.65$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Abscheren der Schrauben | Volle Last | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed,1} = 28.3\,\mathrm{kN}$ | $3.32$ |
+| Lochleibung | Volle Last | $1 = 1$ | $\eta_w = 0.547$ | $1.83$ |
+| Riss durch die Löcher | Volle Last | $V_{Rd,w,v} = 275.9\,\mathrm{kN}$ | $V_{Ed} = 100.0\,\mathrm{kN}$ | $2.76$ |
+| Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 59.8\,\mathrm{N}/\mathrm{mm}^{2}$ | $5.65$ |
+| Träger an der Ausklinkung | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 119.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.84$ |
+| Normalkraft am tragenden Bauteil | Mit Wind | – | – | – |
+
+> **Hinweis:** Normalkraft am tragenden Bauteil – Mit Wind: Zug biegt, was ans tragende Bauteil geschraubt ist, und zieht an den Schrauben, mit Hebelkräften dazu – dafür gibt die SIA 263 keine Formel, und das ist hier nicht geprüft.
+
+### Zu schwacher Winkel
+
+**Angaben zur Verbindung**
+
+$$
+n_1 = 2 \qquad p_1 = 50\,\mathrm{mm} \qquad e_1 = 35\,\mathrm{mm} \qquad w_1 = 50\,\mathrm{mm} \qquad w_2 = 50\,\mathrm{mm} \qquad g = 10\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in den Schrauben am Trägersteg [kNm] | V je Winkel [kN] | M in dessen Schrauben am tragenden Bauteil [kNm] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | $150.0$ | $0.0$ | $7.50$ | $150.0$ | $8.03$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Abscheren der Schrauben | Volle Last | $F_{v,Rd} = 60.3\,\mathrm{kN}$ | $F_{v,Ed} = 177.3\,\mathrm{kN}$ | $0.34$ |
+| Lochleibung | Volle Last | $1 = 1$ | $\eta_w = 1.906$ | $0.52$ |
+| Riss durch die Löcher | Volle Last | $M_{Rd,net} = 5.90\,\mathrm{kNm}$ | $M_{Ed} = 8.03\,\mathrm{kNm}$ | $0.73$ |
+| Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 498.3\,\mathrm{N}/\mathrm{mm}^{2}$ | $0.68$ |
+
+> **Warnung:** Abscheren der Schrauben – Volle Last: nicht erfüllt. Massgebend: in den Schrauben eines Winkels am tragenden Bauteil.
+
+> **Warnung:** Lochleibung – Volle Last: nicht erfüllt. Massgebend: Steg des Trägers.
+
+> **Warnung:** Riss durch die Löcher – Volle Last: nicht erfüllt. Massgebend: Winkel am tragenden Bauteil, in der Lochreihe.
+
+> **Warnung:** Spannung im Blech – Volle Last: nicht erfüllt. Massgebend: im Schenkel am tragenden Bauteil.
 
 ### Zwei Winkel am Knotenblech
 
@@ -87239,6 +89224,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 > **Warnung:** Verbindung 'Kein Platz für die Muttern': Die Muttern haben neben dem Steg keinen Platz: w muss mindestens 79 mm sein → nichts zu rechnen.
 
 > **Warnung:** Verbindung 'Ausklinkung zu kurz': Die Ausklinkung muss mindestens 71 mm lang sein, damit der IPE 300 vor den Flanschen des IPE 360 bleibt → nichts zu rechnen.
+
+> **Warnung:** Verbindung 'Muttern auf der Ausrundung': Die Muttern haben neben der Ausrundung keinen Platz: w\_2 muss mindestens 40 mm sein → nichts zu rechnen.
 
 > **Warnung:** Verbindung 'Stab stösst an die Naht': Der Stab stösst mit einer Ecke an die Naht: g muss mindestens 58 mm sein → nichts zu rechnen.
 
@@ -90102,6 +92089,35 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Schrauben übereinander, je Seite des Stegs | $n_1$ | $3$ |  | Vorgabe |
 | Dicke der Stirnplatte | $t$ | $10$ | mm | Vorgabe |
 | Abstand der beiden Spalten, quer zum Steg | $w$ | $110$ | mm | Vorgabe |
+| Randabstand im Winkel oben und unten | $e_1$ | $40$ | mm | Vorgabe |
+| Spalt zwischen dem Träger und dem tragenden Bauteil | $g$ | $10$ | mm | Vorgabe |
+| Tiefe der Ausklinkung oben, ab der Oberkante des Trägers | $h_o$ | $40$ | mm | Vorgabe |
+| Länge der Ausklinkung, ab dem Ende des Trägers | $l_A$ | $75$ | mm | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $4.93$ |  | berechnet |
+| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $3.32$ |  | berechnet |
+| Erfüllungsgrad Träger an der Ausklinkung – Mit Wind | $\alpha_{A,\text{Mit Wind}}$ | $4.23$ |  | berechnet |
+| Erfüllungsgrad Träger an der Ausklinkung – Volle Last | $\alpha_{A,\text{Volle Last}}$ | $2.84$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $8.77$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $5.65$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $2.70$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $1.83$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $3.75$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $2.76$ |  | berechnet |
+| Erfüllungsgrad Normalkraft am tragenden Bauteil – Mit Wind | $\alpha_{Ft,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Abstand der Schrauben übereinander | $p_1$ | $60$ | mm | Vorgabe |
+| Schrauben übereinander, in jedem Schenkel | $n_1$ | $3$ |  | Vorgabe |
+| Vom Rücken des Winkels zu den Schrauben im Trägersteg | $w_1$ | $55$ | mm | Vorgabe |
+| Vom Rücken des Winkels zu den Schrauben am tragenden Bauteil | $w_2$ | $55$ | mm | Vorgabe |
+| Randabstand im Winkel oben und unten | $e_1$ | $35$ | mm | Vorgabe |
+| Spalt zwischen dem Träger und dem tragenden Bauteil | $g$ | $10$ | mm | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $0.34$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $0.68$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $0.52$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $0.73$ |  | berechnet |
+| Abstand der Schrauben übereinander | $p_1$ | $50$ | mm | Vorgabe |
+| Schrauben übereinander, in jedem Schenkel | $n_1$ | $2$ |  | Vorgabe |
+| Vom Rücken des Winkels zu den Schrauben im Trägersteg | $w_1$ | $50$ | mm | Vorgabe |
+| Vom Rücken des Winkels zu den Schrauben am tragenden Bauteil | $w_2$ | $50$ | mm | Vorgabe |
 | Dicke der Kehlnaht, auf jeder Seite des Blechs | $a$ | $6$ | mm | Vorgabe |
 | Winkel zwischen Stab und Naht | $\alpha$ | $60$ | ° | Vorgabe |
 | Schrauben hintereinander | $n$ | $4$ |  | Vorgabe |
@@ -90179,6 +92195,22 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Abstand der Schrauben längs des Stabs | $p_1$ | $50$ | mm | Vorgabe |
 | Dicke des Knotenblechs | $t$ | $10$ | mm | Vorgabe |
 | Vom Rücken des Winkels zu den Schrauben | $w$ | $45$ | mm | Vorgabe |
+| Dicke der Kehlnaht, auf jeder Seite des Blechs | $a$ | $6$ | mm | Vorgabe |
+| Von der Oberkante des Trägers zum Blech | $a_o$ | $40$ | mm | Vorgabe |
+| Randabstand im Blech oben und unten | $e_1$ | $40$ | mm | Vorgabe |
+| Randabstand im Blech zu seinem Ende | $e_2$ | $40$ | mm | Vorgabe |
+| Randabstand im Steg zum Ende des Trägers | $e_T$ | $40$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Spalt zwischen dem Träger und dem tragenden Bauteil | $g$ | $10$ | mm | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $2.50$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $2.78$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $2.18$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $2.55$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $2.54$ |  | berechnet |
+| Abstand der Schrauben übereinander | $p_1$ | $60$ | mm | Vorgabe |
+| Abstand der Schrauben nebeneinander | $p_2$ | $60$ | mm | Vorgabe |
+| Schrauben übereinander | $n_1$ | $3$ |  | Vorgabe |
+| Dicke des Fahnenblechs | $t$ | $12$ | mm | Vorgabe |
 | Abstand der Stabdübel längs der Faser | $a_1$ | $85$ | mm | Vorgabe |
 | Abstand der Reihen quer zur Faser | $a_2$ | $50$ | mm | Vorgabe |
 | Von der vordersten Spalte bis zum Hirnholz | $a_3$ | $85$ | mm | Vorgabe |
@@ -90221,22 +92253,6 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Hintereinander, längs der Faser | $n_2$ | $2$ |  | Vorgabe |
 | Dicke eines Schlitzblechs | $t$ | $8$ | mm | Vorgabe |
 | Vom Gelenk bis zum Hirnholz | $u$ | $20$ | mm | Vorgabe |
-| Dicke der Kehlnaht, auf jeder Seite des Blechs | $a$ | $6$ | mm | Vorgabe |
-| Von der Oberkante des Trägers zum Blech | $a_o$ | $40$ | mm | Vorgabe |
-| Randabstand im Blech oben und unten | $e_1$ | $40$ | mm | Vorgabe |
-| Randabstand im Blech zu seinem Ende | $e_2$ | $40$ | mm | Vorgabe |
-| Randabstand im Steg zum Ende des Trägers | $e_T$ | $40$ | mm | Vorgabe |
-| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
-| Spalt zwischen dem Träger und dem tragenden Bauteil | $g$ | $10$ | mm | Vorgabe |
-| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $2.50$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $2.78$ |  | berechnet |
-| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $2.18$ |  | berechnet |
-| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $2.55$ |  | berechnet |
-| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $2.54$ |  | berechnet |
-| Abstand der Schrauben übereinander | $p_1$ | $60$ | mm | Vorgabe |
-| Abstand der Schrauben nebeneinander | $p_2$ | $60$ | mm | Vorgabe |
-| Schrauben übereinander | $n_1$ | $3$ |  | Vorgabe |
-| Dicke des Fahnenblechs | $t$ | $12$ | mm | Vorgabe |
 | Widerstand der Verstärkung gegen Querzug, als Bemessungswert | $R_{90,d}$ | $20$ | kN | Vorgabe |
 | Abstand der Stabdübel längs der Faser | $a_1$ | $85$ | mm | Vorgabe |
 | Abstand der Reihen quer zur Faser | $a_2$ | $50$ | mm | Vorgabe |
@@ -90361,6 +92377,21 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Querkraft am Fuss – Mit Wind | $\alpha_{V,\text{Mit Wind}}$ | $2.07$ |  | berechnet |
 | Dicke der Fussplatte | $t$ | $30$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $50$ | mm | Vorgabe |
+| Dicke der Kehlnaht, auf jeder Seite des Blechs | $a$ | $6$ | mm | Vorgabe |
+| Randabstand im Blech oben und unten | $e_1$ | $35$ | mm | Vorgabe |
+| Randabstand im Blech zu seinem Ende | $e_2$ | $35$ | mm | Vorgabe |
+| Randabstand im Steg zum Ende des Trägers | $e_T$ | $35$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Spalt zwischen dem Träger und dem tragenden Bauteil | $g$ | $10$ | mm | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $4.32$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $3.01$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $3.38$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $4.45$ |  | berechnet |
+| Erfüllungsgrad Steg am Blech – Mit Wind | $\alpha_{Vw,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Abstand der Schrauben übereinander | $p_1$ | $50$ | mm | Vorgabe |
+| Schrauben übereinander | $n_1$ | $2$ |  | Vorgabe |
+| Dicke des Fahnenblechs | $t$ | $10$ | mm | Vorgabe |
 | Breite des Betons unter der Stütze, in der Richtung der Flansche | $B$ | $1200$ | mm | Vorgabe |
 | Höhe des Betons unter der Stütze | $H$ | $500$ | mm | Vorgabe |
 | Länge des Betons unter der Stütze, in der Richtung des Stegs | $L$ | $1200$ | mm | Vorgabe |
@@ -90390,21 +92421,6 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Querkraft am Fuss – Wind hebt ab | $\alpha_{V,\text{Wind hebt ab}}$ | $3.12$ |  | berechnet |
 | Dicke der Fussplatte | $t$ | $25$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |
-| Dicke der Kehlnaht, auf jeder Seite des Blechs | $a$ | $6$ | mm | Vorgabe |
-| Randabstand im Blech oben und unten | $e_1$ | $35$ | mm | Vorgabe |
-| Randabstand im Blech zu seinem Ende | $e_2$ | $35$ | mm | Vorgabe |
-| Randabstand im Steg zum Ende des Trägers | $e_T$ | $35$ | mm | Vorgabe |
-| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
-| Spalt zwischen dem Träger und dem tragenden Bauteil | $g$ | $10$ | mm | Vorgabe |
-| Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $4.32$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
-| Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $3.01$ |  | berechnet |
-| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $3.38$ |  | berechnet |
-| Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $4.45$ |  | berechnet |
-| Erfüllungsgrad Steg am Blech – Mit Wind | $\alpha_{Vw,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
-| Abstand der Schrauben übereinander | $p_1$ | $50$ | mm | Vorgabe |
-| Schrauben übereinander | $n_1$ | $2$ |  | Vorgabe |
-| Dicke des Fahnenblechs | $t$ | $10$ | mm | Vorgabe |
 | Dicke der Kehlnaht, auf jeder Seite des Blechs | $a$ | $3$ | mm | Vorgabe |
 | Randabstand im Blech oben und unten | $e_1$ | $35$ | mm | Vorgabe |
 | Randabstand im Blech zu seinem Ende | $e_2$ | $35$ | mm | Vorgabe |
@@ -90434,7 +92450,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $7.72$ |  | berechnet |
 | Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $6.16$ |  | berechnet |
 | Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $4.48$ |  | berechnet |
-| Erfüllungsgrad Normalkraft an der Stirnplatte – Mit Wind | $\alpha_{Ft,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Normalkraft am tragenden Bauteil – Mit Wind | $\alpha_{Ft,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
 | Abstand der Schrauben übereinander | $p_1$ | $55$ | mm | Vorgabe |
 | Schrauben übereinander, je Seite des Stegs | $n_1$ | $3$ |  | Vorgabe |
 | Dicke der Stirnplatte | $t$ | $15$ | mm | Vorgabe |
@@ -90453,7 +92469,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $6.88$ |  | berechnet |
 | Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $6.31$ |  | berechnet |
 | Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $5.17$ |  | berechnet |
-| Erfüllungsgrad Normalkraft an der Stirnplatte – Mit Wind | $\alpha_{Ft,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Normalkraft am tragenden Bauteil – Mit Wind | $\alpha_{Ft,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
 | Abstand der Schrauben übereinander | $p_1$ | $60$ | mm | Vorgabe |
 | Schrauben übereinander, je Seite des Stegs | $n_1$ | $3$ |  | Vorgabe |
 | Dicke der Stirnplatte | $t$ | $10$ | mm | Vorgabe |

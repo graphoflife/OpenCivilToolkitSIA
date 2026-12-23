@@ -1,5 +1,5 @@
 ---
-erzeugt: 86b04d1ca996
+erzeugt: 742139835b9d
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -62,7 +62,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Verbindungen**
 
-- [[Verbindungen]] · 29
+- [[Verbindungen]] · 33
 - [[Abscheren der Schrauben]] · 6
 - [[Lochleibung]] · 7
 - [[Riss durch die Löcher]] · 10
@@ -474,6 +474,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Hebel des Moments am Pfahlkopf]] · $e$
 - [[Hebelarm am Fahnenblech]] · $z$
 - [[Hebelarm am Schlitzblech]] · $z$
+- [[Hebelarm an einem einzelnen Winkel]] · $z_2$
 - [[Hebelarm der inneren Kräfte]] · $z$
 - [[Hebelarm einer Knagge]] · $z_K$
 - [[Hebelarm in der Stirnplatte]] · $b_a$
@@ -543,6 +544,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Länge des Dreiecks am Höhensprung]] · $l_s$
 - [[Länge des Streifens unter dem Steg]] · $l_s$
 - [[Länge des Streifens unter einem Flansch]] · $b_f$
+- [[Länge eines Anschlusswinkels]] · $h_W$
 - [[Längere Seite eines Rechtecks]] · $s_{\text{Q1}}$
 - [[Längsfeder des Pfahlkopfs]] · $k_v$
 - [[Längsschubwiderstand nach der m-k-Methode]] · $V_{L,Rd}$
@@ -671,6 +673,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querzug an einem Queranschluss]] · $F_{t,90,Ed}$
 - [[Radius des Bewehrungskreises]] · $r_s$
 - [[Rand des Kerns]] · $\eta_{K,gr}$
+- [[Randabstand im Schenkel eines Winkels]] · $e_S$
+- [[Randabstand im Steg vor einem Winkel]] · $e_T$
 - [[Randzugdehnung einer Wand aus Mauerwerk]] · $\varepsilon_{x,max}$
 - [[Raumlast der Flüssigkeit]] · $\gamma_{fl}$
 - [[Raumlast des Grundwassers]] · $\gamma_w$
@@ -920,7 +924,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-236 von 761 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+240 von 765 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
@@ -1026,6 +1030,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Grösste Krümmung]] · [[opencivil.spannungsanalyse.herleitung#herleitung|herleitung]]
 - [[Grösster Achsabstand einer Lage]] · [[opencivil.nachweis.konstruktive_regeln#KonstruktiveRegeln._teilung|KonstruktiveRegeln._teilung]]
 - [[Hebel des Moments am Pfahlkopf]] · [[opencivil.pfahl.quer#AeussererQuerwiderstand|AeussererQuerwiderstand._querkraft]]
+- [[Hebelarm an einem einzelnen Winkel]] · [[opencivil.verbindungen.arten.winkelanschluss#Winkelanschluss.form_schreiben|Winkelanschluss.form_schreiben]]
 - [[Hebelarm in der Stirnplatte]] · [[opencivil.verbindungen.arten.stirnplatte#Stirnplatte.form_schreiben|Stirnplatte.form_schreiben]]
 - [[Hilfsgrösse der Nulllinie]] · [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Höhe der Distanzhalter]] · [[opencivil.querschnitt.lagenaufbau#Lagenaufbau._kennzahlen|Lagenaufbau._kennzahlen]]
@@ -1034,7 +1039,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Innerer Hebelarm]] · [[opencivil.fundament.gemeinsam#biegewiderstand_schreiben|biegewiderstand_schreiben]], [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Kennwerte eines Profilblechs]] · [[opencivil.nachweis.qa_blechverbund#KennzahlenBlechQA._form|KennzahlenBlechQA._form]]
 - [[Kraft der Bewehrung]] · [[opencivil.fundament.konstruktiv#gegen_risskraft|gegen_risskraft]]
-- [[Kraft einer Schraube]] · [[opencivil.verbindungen.nachweise#Abscheren.fall|Abscheren.fall]], [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.im_holz|Stabduebeltrag.im_holz]]
+- [[Kraft einer Schraube]] · [[opencivil.verbindungen.nachweise#Abscheren._gruppe|Abscheren._gruppe]], [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.im_holz|Stabduebeltrag.im_holz]]
 - [[Kraft im Beton bei voller Verdübelung]] · [[opencivil.nachweis.qa_verbund#VerbundBiegungQA._verduebelung|VerbundBiegungQA._verduebelung]]
 - [[Kraft, auf mehrere gleiche Teile verteilt]] · [[opencivil.verbindungen.nachweise#_geteilt|_geteilt]]
 - [[Kräfte an der Sohle einer Stützmauer]] · [[opencivil.stuetzmauer.herleitung#_sohlen|_sohlen]]
@@ -1044,6 +1049,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kürzere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
 - [[Kürzester Abstand zur Resistenzlinie]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
 - [[Lage der Stabdübel in der Höhe]] · [[opencivil.verbindungen.nachweise_holz#Querzug.im_holz|Querzug.im_holz]]
+- [[Länge eines Anschlusswinkels]] · [[opencivil.verbindungen.arten.winkelanschluss#Winkelanschluss.form_schreiben|Winkelanschluss.form_schreiben]]
 - [[Längere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
 - [[Lichter Abstand]] · [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 - [[Lichter Abstand einer Lage]] · [[opencivil.nachweis.konstruktive_regeln#KonstruktiveRegeln._abstand|KonstruktiveRegeln._abstand]]
@@ -1086,6 +1092,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querschnittsfläche der Auflast]] · [[opencivil.fundament.herleitung#gewicht_schreiben|gewicht_schreiben]]
 - [[Querschnittsfläche des Fundaments]] · [[opencivil.fundament.herleitung#volumen_schreiben|volumen_schreiben]]
 - [[Radius des Bewehrungskreises]] · [[opencivil.pfahl.innen#InnererWiderstand|InnererWiderstand._bohrpfahl]]
+- [[Randabstand im Schenkel eines Winkels]] · [[opencivil.verbindungen.arten.winkelanschluss#Winkelanschluss.form_schreiben|Winkelanschluss.form_schreiben]]
+- [[Randabstand im Steg vor einem Winkel]] · [[opencivil.verbindungen.arten.winkelanschluss#Winkelanschluss.form_schreiben|Winkelanschluss.form_schreiben]]
 - [[Raumlast der Flüssigkeit]] · [[opencivil.material.fluessigkeit]]
 - [[Raumlast des Grundwassers]] · [[opencivil.geotechnik.wasser|_raumlast]]
 - [[Raumlast des Stahlbetons einer Stützmauer]] · [[opencivil.stuetzmauer.herleitung#_gewicht_winkel|_gewicht_winkel]]

@@ -31,12 +31,14 @@ import { hilfeVon } from './vb_maske.js';
 import { stirnplatteKacheln, stirnplatteKurztext } from './vb_stirnplatte.js';
 import { schlitzblechKacheln, schlitzblechKurztext } from './vb_schlitzblech.js';
 import { stuetzenfussKacheln, stuetzenfussKurztext } from './vb_stuetzenfuss.js';
+import { winkelanschlussKacheln, winkelanschlussKurztext } from './vb_winkelanschluss.js';
 import { eintragAendern, feldangabe, katalog, kernTat } from './zustand.js';
 
 /** Je Art, was in der Liste links steht, und ihre Kacheln. */
 const ARTEN = {
   fahnenblech: { kurztext: fahnenblechKurztext, kacheln: fahnenblechKacheln },
   stirnplatte: { kurztext: stirnplatteKurztext, kacheln: stirnplatteKacheln },
+  winkelanschluss: { kurztext: winkelanschlussKurztext, kacheln: winkelanschlussKacheln },
   knotenblech: { kurztext: knotenblechKurztext, kacheln: knotenblechKacheln },
   schlitzblech: { kurztext: schlitzblechKurztext, kacheln: schlitzblechKacheln },
   stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },

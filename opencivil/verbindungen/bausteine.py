@@ -103,6 +103,12 @@ class Schraubengruppe:
     fugen: int = 1
     """In wie vielen Fugen jede Schraube abschert."""
 
+    ort: str = ""
+    """Wo sie sitzen -- nur, wo eine Verbindung mehrere Gruppen hat."""
+
+    quer: bool = False
+    """Ob sie an einer Fläche quer zum Stab sitzen: ihre Richtungen heissen dann waagrecht und lotrecht."""
+
 
 @dataclass(frozen=True)
 class Blechschnitt:
@@ -229,13 +235,15 @@ class Holzanschluss:
 
 class Wirkung(NamedTuple):
     """
-    Was eine Kombination bewirkt: in den Schrauben, an der Naht, wo die
-    Bleche weitergehen, und in jedem Schnitt der Bleche -- von mehreren
+    Was eine Kombination bewirkt: in den Schrauben, an der Naht oder wo der
+    Träger ohne Naht weitergeht, und in jedem Schnitt der Bleche -- von mehreren
     gleichen Blechen im am stärksten belasteten --, und, wo Stabdübel in einem
     Holz stecken, in ihnen allen zusammen.
     """
 
-    schrauben: Schnittkraefte
+    schrauben: Tuple[Schnittkraefte, ...]
+    """Je :attr:`Bausteine.gruppen`, in derselben Folge."""
+
     naht: Schnittkraefte
     schnitte: Tuple[Schnittkraefte, ...]
     """Je :attr:`Bausteine.schnitte`, in derselben Folge."""
@@ -252,7 +260,9 @@ def am_gelenk(schrauben: Schnittkraefte, naht: Schnittkraefte) -> Tuple[Schnittk
 class Bausteine:
     """Die Bausteine einer Verbindung -- was es an ihr nicht gibt, ist ``None``."""
 
-    gruppe: Schraubengruppe
+    gruppen: Tuple[Schraubengruppe, ...]
+    """Meist eine; ein Winkelanschluss hat eine am Träger und eine am tragenden Bauteil."""
+
     schnitte: Tuple[Blechschnitt, ...]
     naht: Optional[Nahtpaar] = None
     steg: Optional[Steg] = None

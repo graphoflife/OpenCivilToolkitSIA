@@ -1,5 +1,5 @@
 ---
-erzeugt: c62f90c8ed09
+erzeugt: 6784c8d39157
 art: modul
 tags: [modul]
 ---
@@ -39,6 +39,14 @@ def _reihen_z(f: 'Form') -> List[float]
 
 Die Höhe jeder Reihe über der Achse des Trägers, mm, von oben.
 
+### tragendes_von_der_seite
+
+```python
+def tragendes_von_der_seite(s: Sicht, anschluss: Auflage, tragend: Profil, traeger: Traegerende) -> None
+```
+
+Das tragende Bauteil in der Ansicht: der Hauptträger geschnitten, die Stütze von der Seite.
+
 
 ## Konstanten
 
@@ -47,10 +55,14 @@ Die Höhe jeder Reihe über der Achse des Trägers, mm, von oben.
 ## Braucht
 
 - [[opencivil.core.sprache]]
+- [[opencivil.stahlprofile.tabelle]]
+- [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
+- [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.stirnplatte]]
+- [[opencivil.verbindungen.arten.winkelanschluss_bild]]

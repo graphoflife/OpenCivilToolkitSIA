@@ -238,10 +238,10 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       Grundlagen in [[Unterlagen Verbindungen]]), je Teil ein Commit. Teil 1,
       das Fahnenblech, Teil 2, das Schlitzblech mit Stabdübeln, und
       Teil 3, der Stützenfuss mit N und V, sind gebaut (2026-12-23), dazu die
-      Kräfte vom Stabende eines Balkensystems. Aus Teil 4 stehen der Stab am
-      Knotenblech mit den Winkelprofilen, die kurze Stirnplatte und die
-      Ausklinkung; es fehlt der Winkelanschluss, später auch ein Stab, der ans
-      Knotenblech geschweisst ist. Dann: 5 Holz mit Bolzen,
+      Kräfte vom Stabende eines Balkensystems. Teil 4 steht auch: der Stab
+      am Knotenblech mit den Winkelprofilen, die kurze Stirnplatte, die
+      Ausklinkung und der Winkelanschluss; später noch ein Stab, der ans
+      Knotenblech geschweisst ist. Als Nächstes: 5 Holz mit Bolzen,
       Laschen, Versatz, Querdruck; 6 Stützenfuss mit Moment, Betonierfuge,
       Holz auf Beton; 7 Rahmenknoten, Stösse, biegesteife Stirnplatte;
       8 Vollgewindeschrauben, Nägel, Balkenschuhe; 9 Ankerplatte, Konsole,

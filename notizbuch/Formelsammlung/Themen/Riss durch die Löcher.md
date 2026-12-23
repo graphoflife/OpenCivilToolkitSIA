@@ -1,5 +1,5 @@
 ---
-erzeugt: ae6b476f1fe7
+erzeugt: afa3eb7fccc0
 art: thema
 tags: [thema]
 ---
@@ -16,8 +16,8 @@ tags: [thema]
 6. [[Erfüllungsgrad]]
 7. [[Zug im Nettoquerschnitt]]
 8. [[Zug im vollen Querschnitt]]
-9. [[Ausnützung, linear zusammengezählt]]
-10. [[Kraft, auf mehrere gleiche Teile verteilt]]
+9. [[Kraft, auf mehrere gleiche Teile verteilt]]
+10. [[Ausnützung, linear zusammengezählt]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 890478067bc5
+erzeugt: 8504f778673d
 art: modul
 tags: [modul]
 ---
@@ -185,10 +185,13 @@ Ein Profil aus Vollstahl aus den Zahlen seines Namens, `teile` – siehe [[openc
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlprofile.bleche]]
 - [[opencivil.stahlprofile.lage]]
+- [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
+- [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.fuss]]
 - [[opencivil.verbund.querschnitt]]
 - [[opencivil.verbund.stuetze]]

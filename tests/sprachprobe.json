@@ -496,6 +496,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder schraubenspalte": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder schubflussfall": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -640,6 +644,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder winkelanschluss": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder zone": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -764,7 +772,7 @@
   "opencivil/projekt/beispiele_einfach.py": 22,
   "opencivil/projekt/beispiele_mauerwerk.py": 11,
   "opencivil/projekt/beispiele_verbund.py": 33,
-  "opencivil/projekt/beispielsammlung.py": 96,
+  "opencivil/projekt/beispielsammlung.py": 101,
   "opencivil/projekt/boeschung.py": 1,
   "opencivil/projekt/datei.py": 1,
   "opencivil/projekt/decke.py": 2,
@@ -823,6 +831,7 @@
   "web/js/vb_maske.js": 1,
   "web/js/vb_schlitzblech.js": 4,
   "web/js/vb_stirnplatte.js": 3,
-  "web/js/vb_stuetzenfuss.js": 3
+  "web/js/vb_stuetzenfuss.js": 3,
+  "web/js/vb_winkelanschluss.js": 3
  }
 }

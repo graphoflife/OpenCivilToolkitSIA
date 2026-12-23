@@ -21,13 +21,6 @@ SAETZE: Dict[str, str] = {
         "[Blech:Le] et [Naht:le] reprennent V · z, [Schraube:les] seulement V",
     "Blechdicke": "Épaisseur [Blech:du]",
     (
-        "Das Blech ist {h_p:.0f} mm hoch und passt so nicht zwischen die Flansche des {profil}: "
-        "gerade ist der Steg über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
-        (
-            "[Blech:Le] mesure {h_p:.0f} mm de haut et n’entre pas ainsi entre [Flansch:les] du "
-            "{profil} : [Steg:le] est droite sur {platz:.0f} mm, à partir de {ab:.0f} mm sous "
-            "l’arête supérieure."),
-    (
         "Das Blech ist {h_p:.0f} mm hoch, der Steg des {profil} ist aber nur über {platz:.0f} mm "
         "gerade."):
         (
@@ -1114,14 +1107,6 @@ SAETZE: Dict[str, str] = {
             "[Stirnplatte:Le] n’est soudée qu’à [Steg:le] et fléchit quand [Träger:le] tourne : "
             "[Gelenk:le] se trouve à son endroit. V se répartit uniformément sur tous "
             "[Schraube:les]."),
-    "Die Platte liegt am Flansch, die Schrauben sitzen beidseits des Stegs der Stütze":
-        (
-            "[Stirnplatte:Le] est contre [Flansch:le], [Schraube:les] se trouvent des deux côtés "
-            "[Steg:du] [Stütze:du]"),
-    "Die Platte liegt am Steg, zwischen den Flanschen der Stütze":
-        "[Stirnplatte:Le] est contre [Steg:le], entre [Flansch:les] [Stütze:du]",
-    "Die Platte liegt am Steg, zwischen den Flanschen des Hauptträgers":
-        "[Stirnplatte:Le] est contre [Steg:le], entre [Flansch:les] [Träger:du] principale",
     (
         "Die Platte sitzt {versatz:.0f} mm neben der Achse des Trägers: eine Normalkraft bringt "
         "dazu das Moment N · {versatz:.0f} mm in Steg und Naht."):
@@ -1178,13 +1163,6 @@ SAETZE: Dict[str, str] = {
     "Vom Steg zu den Schrauben einer Seite": "[Steg:Du] aux [Schraube:pl] d’un côté",
     "Von der Oberkante des Trägers zur Platte":
         "De l’arête supérieure [Träger:du] à [Stirnplatte:le]",
-    (
-        "Zug biegt die Platte und zieht an den Schrauben, mit Hebelkräften dazu – dafür gibt die "
-        "SIA 263 keine Formel, und das ist hier nicht geprüft."):
-        (
-            "La traction fléchit [Stirnplatte:le] et tire sur [Schraube:les], avec en plus des "
-            "forces de levier – la SIA 263 ne donne pas de formule pour cela, et ce n’est pas "
-            "vérifié ici."),
     "beidseits reisst ein Block aus, unter V": "un bloc s’arrache des deux côtés, sous V",
     "die Dicke der Naht, nicht ihre Schenkellänge; sie liegt auf beiden Seiten des Stegs":
         (
@@ -1225,7 +1203,6 @@ SAETZE: Dict[str, str] = {
             "[Normalkraft:le], la traction est positive. La compression passe par contact ; la "
             "traction fléchit [Stirnplatte:le], et [Norm:le] ne donne pas de formule pour cela : "
             "[Nachweis:le] reste ouverte"),
-    "Normalkraft an der Stirnplatte": "[Normalkraft:Sg] sur [Stirnplatte:le]",
     (
         "Druck biegt den Steg des tragenden Bauteils quer – dafür gibt die SIA 263 keine Formel, "
         "und das ist hier nicht geprüft."):
@@ -1246,13 +1223,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Beulen:Le] [Steg:du] à côté [Ausklinkung:du], et [Kippen:le] [Träger:du], qui y est "
             "plus facile."),
-    (
-        "Das Blech ist {h_p:.0f} mm hoch und passt so nicht auf den ausgeklinkten Steg des "
-        "{profil}: gerade ist er über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
-        (
-            "[Blech:Le] a une hauteur de {h_p:.0f} mm et n’entre pas ainsi sur [Steg:le] grugée du"
-            " {profil} : elle est droite sur {platz:.0f} mm, à partir de {ab:.0f} mm sous l’arête "
-            "supérieure."),
     "Der Träger behält beide Flansche bis zu seinem Ende":
         "[Träger:Le] garde ses deux [Flansch:pl] jusqu’à son extrémité",
     "Der obere Flansch fällt weg, damit beide Träger oben bündig sind":
@@ -1327,4 +1297,185 @@ SAETZE: Dict[str, str] = {
         (
             "au moins aussi profond que [Flansch:le] et le congé ; le bloc qui s’arrache sous V ne"
             " va que jusqu’à cette [Kante:sg]"),
+    "Am Trägersteg": "Sur [Steg:le] [Träger:du]",
+    "Am tragenden Bauteil": "Sur [Bauteil:le] porteur",
+    "Auf einer Seite des Stegs: jede Schraube im Steg schert einmal ab":
+        "D’un côté [Steg:du] : chaque [Schraube:sg] dans [Steg:le] est cisaillé une fois",
+    "Beidseits des Stegs: jede Schraube im Steg schert zweimal ab":
+        "Des deux côtés [Steg:du] : chaque [Schraube:sg] dans [Steg:le] est cisaillé deux fois",
+    "Das Knicken der Schenkel unter Druck.": "[Knicken:Le] des côtés sous compression.",
+    (
+        "Der Anschluss ist {h_p:.0f} mm hoch und passt so nicht auf den ausgeklinkten Steg des "
+        "{profil}: gerade ist er über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
+        (
+            "L’assemblage a une hauteur de {h_p:.0f} mm et n’entre pas ainsi sur [Steg:le] grugée "
+            "du {profil} : elle est droite sur {platz:.0f} mm, à partir de {ab:.0f} mm sous "
+            "l’[Kante:sg] supérieure."),
+    (
+        "Der Anschluss ist {h_p:.0f} mm hoch und passt so nicht zwischen die Flansche des "
+        "{profil}: gerade ist der Steg über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
+        (
+            "L’assemblage mesure {h_p:.0f} mm de haut et n’entre pas ainsi entre [Flansch:les] du "
+            "{profil} : [Steg:le] est droite sur {platz:.0f} mm, à partir de {ab:.0f} mm sous "
+            "l’[Kante:sg] supérieure."),
+    "Der Träger liegt zwischen den Flanschen der Stütze":
+        "[Träger:Le] se trouve entre [Flansch:les] [Stütze:du]",
+    "Der Träger liegt zwischen den Flanschen des Hauptträgers":
+        "[Träger:Le] se trouve entre [Flansch:les] [Träger:du] principale",
+    (
+        "Der Winkel trägt V aus der Mitte des Trägerstegs. Seine Schrauben am tragenden Bauteil "
+        "bekommen dazu das Moment V · z_2 in der Ebene des Schenkels."):
+        (
+            "[Winkelprofil:Le] porte V depuis le milieu [Steg:du] [Träger:du]. Ses [Schraube:pl] "
+            "sur [Bauteil:le] porteur reçoivent en plus [Moment:le] V · z_2 dans le plan du côté."),
+    "Der kürzere Schenkel liegt am Trägersteg": "Le côté court est contre [Steg:le] [Träger:du]",
+    "Der längere Schenkel liegt am Trägersteg": "Le côté long est contre [Steg:le] [Träger:du]",
+    (
+        "Der {traeger} passt mit seinen Winkeln nicht zwischen die Flansche des {profil}: dort "
+        "sind {platz:.0f} mm frei, er braucht {breit:.0f} mm."):
+        (
+            "Le {traeger} avec ses [Winkelprofil:pl] n’entre pas entre [Flansch:les] du {profil} :"
+            " {platz:.0f} mm y sont libres, il lui faut {breit:.0f} mm."),
+    (
+        "Die Muttern haben neben der Ausrundung keinen Platz: {zeichen} muss mindestens {ab:.0f} "
+        "mm sein."):
+        (
+            "Les écrous n’ont pas de place à côté du congé : {zeichen} doit valoir au moins "
+            "{ab:.0f} mm."),
+    (
+        "Die Schenkel am tragenden Bauteil biegen sich, wenn sich der Träger verdreht: das Gelenk "
+        "liegt an ihnen. Die Schrauben am Trägersteg tragen dazu das Moment V · w_1."):
+        (
+            "Les côtés sur [Bauteil:le] porteur se plient quand [Träger:le] tourne : [Gelenk:le] "
+            "se trouve à leur niveau. [Schraube:Les] sur [Steg:le] [Träger:du] portent en plus "
+            "[Moment:le] V · w_1."),
+    "Die Schrauben sitzen beidseits des Stegs der Stütze":
+        "[Schraube:Les] se trouvent des deux côtés [Steg:du] [Stütze:du]",
+    (
+        "Die Winkel sitzen {versatz:.0f} mm neben der Achse des Trägers: eine Normalkraft bringt "
+        "dazu das Moment N · {versatz:.0f} mm in die Schrauben am Trägersteg."):
+        (
+            "[Winkelprofil:Les] sont à {versatz:.0f} mm de [Achse:le] [Träger:du] : "
+            "[Normalkraft:un] apporte en plus [Moment:le] N · {versatz:.0f} mm dans [Schraube:les]"
+            " sur [Steg:le] [Träger:du]."),
+    (
+        "Gelenkig: ein oder zwei Winkel, an den Steg des Trägers und an Stütze oder Hauptträger "
+        "geschraubt, ohne Naht"):
+        (
+            "Articulé : une ou deux [Winkelprofil:pl], boulonnées sur [Steg:le] [Träger:du] et sur"
+            " [Stütze:un] ou [Träger:un] principale, sans [Naht:sg]"),
+    (
+        "Jeder Winkel trägt V/2. Seine Schrauben am tragenden Bauteil bekommen dazu das Moment V/2"
+        " · w_2 in der Ebene des Schenkels und tragen es allein."):
+        (
+            "Chaque [Winkelprofil:sg] porte V/2. Ses [Schraube:pl] sur [Bauteil:le] porteur "
+            "reçoivent en plus [Moment:le] V/2 · w_2 dans le plan du côté et le portent seuls."),
+    "Kippen des Trägers: die Winkel halten ihn nur, wo sie sitzen.":
+        (
+            "[Kippen:Sg] [Träger:du] : [Winkelprofil:les] ne la tiennent que là où elles se "
+            "trouvent."),
+    (
+        "Kürzer heisst weniger Moment in den Schrauben; neben der Ausrundung muss die Mutter Platz"
+        " haben"):
+        (
+            "Plus court signifie moins de [Moment:sg] dans [Schraube:les] ; l’écrou doit avoir de "
+            "la place à côté du congé"),
+    "Lotrechter Anteil, aus V und M": "Part verticale, due à V et M",
+    "Länge der Winkel": "Longueur [Winkelprofil:des]",
+    "M in den Schrauben am Trägersteg [kNm]":
+        "M dans [Schraube:les] sur [Steg:le] [Träger:du] [kNm]",
+    "M in dessen Schrauben am tragenden Bauteil [kNm]":
+        "M dans ses [Schraube:pl] sur [Bauteil:le] porteur [kNm]",
+    "M16 bis M24 in 8.8, das Gewinde in der Scherfuge, in beiden Schenkeln gleich viele":
+        "M16 à M24 en 8.8, le filetage dans le plan de [Schub:sg], autant dans les deux côtés",
+    "Normalkraft am tragenden Bauteil": "[Normalkraft:Sg] sur [Bauteil:le] porteur",
+    "Ob die Schrauben der beiden Schenkel und der Schlüssel aneinander vorbeikommen.":
+        "Si [Schraube:les] des deux côtés et la clé passent sans se gêner.",
+    "Randabstand im Schenkel am Trägersteg":
+        "Distance au [Rand:sg] dans le côté sur [Steg:le] [Träger:du]",
+    "Randabstand im Schenkel am tragenden Bauteil":
+        "Distance au [Rand:sg] dans le côté sur [Bauteil:le] porteur",
+    "Randabstand im Trägersteg, bis zu seinem Ende":
+        "Distance au [Rand:sg] dans [Steg:le] [Träger:du], jusqu’à son extrémité",
+    "Randabstand im Winkel oben und unten":
+        "Distance au [Rand:sg] dans [Winkelprofil:le] en haut et en bas",
+    "Schnitt durch die Winkel": "[Schnitt:Sg] à travers [Winkelprofil:les]",
+    "Schrauben übereinander, in jedem Schenkel":
+        "[Schraube:Pl] l’un au-dessus de l’autre, dans chaque côté",
+    "V je Winkel [kN]": "V par [Winkelprofil:sg] [kN]",
+    "Vom Rücken des Winkels zu den Schrauben am tragenden Bauteil":
+        "Du dos [Winkelprofil:du] aux [Schraube:pl] sur [Bauteil:le] porteur",
+    "Vom Rücken des Winkels zu den Schrauben im Trägersteg":
+        "Du dos [Winkelprofil:du] aux [Schraube:pl] dans [Steg:le] [Träger:du]",
+    "Von der Mitte des Trägerstegs zu den Schrauben am tragenden Bauteil":
+        "Du milieu [Steg:du] [Träger:du] aux [Schraube:pl] sur [Bauteil:le] porteur",
+    "Von der Oberkante des Trägers zum Winkel":
+        "De [Kante:le] supérieure [Träger:du] à [Winkelprofil:le]",
+    "Waagrechter Anteil, aus M": "Part horizontale, due à M",
+    "Winkel am Trägersteg": "[Winkelprofil:Sg] sur [Steg:le] [Träger:du]",
+    "Winkel am tragenden Bauteil": "[Winkelprofil:Sg] sur [Bauteil:le] porteur",
+    (
+        "Zug biegt, was ans tragende Bauteil geschraubt ist, und zieht an den Schrauben, mit "
+        "Hebelkräften dazu – dafür gibt die SIA 263 keine Formel, und das ist hier nicht geprüft."):
+        (
+            "La traction fléchit ce qui est boulonné sur [Bauteil:le] porteur et tire sur "
+            "[Schraube:les], avec des forces de levier en plus – la SIA 263 ne donne pas de "
+            "formule pour cela, et ce n’est pas vérifié ici."),
+    "Zwei Winkel": "Deux [Winkelprofil:pl]",
+    (
+        "die Normalkraft, Zug ist positiv. Zug biegt die Winkel auf, Druck kann sie ausknicken; "
+        "für beides gibt die Norm keine Formel, und der Nachweis bleibt offen"):
+        (
+            "[Normalkraft:le], la traction est positive. La traction ouvre [Winkelprofil:les], la "
+            "compression peut les faire flamber ; [Norm:le] ne donne de formule ni pour l’une ni "
+            "pour l’autre, et [Nachweis:le] reste ouverte"),
+    "im Schenkel am Trägersteg": "dans le côté sur [Steg:le] [Träger:du]",
+    "im Schenkel am tragenden Bauteil": "dans le côté sur [Bauteil:le] porteur",
+    "in den Schrauben am Trägersteg": "dans [Schraube:les] sur [Steg:le] [Träger:du]",
+    "in den Schrauben eines Winkels am tragenden Bauteil":
+        "dans [Schraube:les] d’[Winkelprofil:un] sur [Bauteil:le] porteur",
+    "vom Trägersteg zu den Schrauben am tragenden Bauteil, in jedem Winkel gleich":
+        (
+            "[Steg:du] [Träger:du] aux [Schraube:pl] sur [Bauteil:le] porteur, la même dans chaque"
+            " [Winkelprofil:sg]"),
+    (
+        "von der Fläche des tragenden Bauteils zu den Schrauben im Trägersteg. V mal w_1 ist ihr "
+        "Moment"):
+        (
+            "de la face [Bauteil:du] porteur aux [Schraube:pl] dans [Steg:le] [Träger:du]. V fois "
+            "w_1 est leur [Moment:sg]"),
+    "von der Schraube zum oberen und unteren Rand des Winkels":
+        "[Schraube:du] au [Rand:sg] supérieur et inférieur [Winkelprofil:du]",
+    (
+        "zwischen dem Ende des Trägers und dem tragenden Bauteil; er nimmt Toleranzen auf und "
+        "lässt den Träger sich verdrehen"):
+        (
+            "entre l’extrémité [Träger:du] et [Bauteil:le] porteur ; il absorbe les tolérances et "
+            "laisse [Träger:le] tourner"),
+    "{blech}: Fläche ohne die Löcher, alle {n} zusammen":
+        "{blech} : aire sans les trous, les {n} ensemble",
+    "{blech}: Lochleibung lotrecht": "{blech} : [Lochleibung:sg] verticale",
+    "{blech}: Lochleibung waagrecht": "{blech} : [Lochleibung:sg] horizontale",
+    "{blech}: Widerstandsmoment ohne die Löcher, alle {n} zusammen":
+        "{blech} : [Widerstandsmoment:sg] sans les trous, les {n} ensemble",
+    (
+        "{traeger} an {tragend}, {anschluss}: ein Winkel {winkel}, je Schenkel {n} Schrauben "
+        "{schraube}, einschnittig."):
+        (
+            "{traeger} sur {tragend}, {anschluss} : [Winkelprofil:un] {winkel}, {n} [Schraube:pl] "
+            "{schraube} par côté, en simple [Schub:sg]."),
+    (
+        "{traeger} an {tragend}, {anschluss}: zwei Winkel {winkel}, je Schenkel {n} Schrauben "
+        "{schraube}, am Trägersteg zweischnittig."):
+        (
+            "{traeger} sur {tragend}, {anschluss} : deux [Winkelprofil:pl] {winkel}, {n} "
+            "[Schraube:pl] {schraube} par côté, en double [Schub:sg] sur [Steg:le] [Träger:du]."),
+    (
+        "üblich: die Schrauben im Trägersteg scheren zweimal ab, und nichts zieht den Träger zur "
+        "Seite"):
+        (
+            "usuel : [Schraube:les] dans [Steg:le] [Träger:du] sont cisaillés deux fois, et rien "
+            "ne tire [Träger:le] de côté"),
+    "Das Verdrehen des Winkels, weil er nur auf einer Seite des Stegs liegt.":
+        "[Torsion:Le] [Winkelprofil:du], parce qu’elle n’est que d’un côté [Steg:du].",
 }

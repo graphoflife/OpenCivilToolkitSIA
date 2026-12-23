@@ -203,6 +203,10 @@ def beispiel() -> Projekt:
     # grün; am knappsten ist sein Steg neben der Naht.
     platte = projekt.verbindung(T("Träger mit Stirnplatte"), art="stirnplatte")
     platte.kombination("GZT", V=150.0)
+    # Derselbe Träger an zwei Winkeln -- grün; am knappsten ist die
+    # Lochleibung in seinem Steg.
+    winkel = projekt.verbindung(T("Träger an zwei Winkeln"), art="winkelanschluss")
+    winkel.kombination("GZT", V=150.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

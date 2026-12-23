@@ -1,5 +1,5 @@
 ---
-erzeugt: 53139610a872
+erzeugt: 6fa48cbe093b
 art: modul
 tags: [modul]
 ---
@@ -212,6 +212,14 @@ def referenz(self) -> str
 
 Die Gleichung der Tabelle 16, die gilt.
 
+### klemmhinweis
+
+```python
+def klemmhinweis(s: Schraube, dicke: float) -> List[str]
+```
+
+Ob eine Schraube mehr klemmt, als eine nicht vorgespannte soll – dann ein Satz.
+
 ### beta_lang
 
 ```python
@@ -263,21 +271,26 @@ steht an ihren Zeichen, `titel` nennt Bauteil und Richtung.
 - `REFERENZ_LANG = 'SIA 263:2013, 6.2.2.2, Figur 25'`
 - `REFERENZ_LOCHLEIBUNG = 'SIA 263:2013, Tabelle 16, (76)'`
 - `LANG_AB = 15.0` – Ab dem Wievielfachen des Durchmessers ein Anschluss als lang gilt (6.2.2.2).
+- `REFERENZ_KLEMMDICKE = 'SIA 263:2013, 6.2.6.3'`
+- `KLEMMDICKE_BIS = 5.0` – So viele Durchmesser dick darf sein, was eine nicht vorgespannte Schraube klemmt.
 - `_TAFEL = {Schraubengroesse.M12: (14.0, 84.3, Abstaende(40, 25, 20), Abstaende(…` – Je Grösse Loch, A_s, Regel- und Mindestabstände.
 
 ## Braucht
 
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 
 ## Gebraucht von
 
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.web.verbindungsdaten]]

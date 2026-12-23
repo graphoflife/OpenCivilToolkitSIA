@@ -1,5 +1,5 @@
 ---
-erzeugt: 37501acd380b
+erzeugt: b467790c8139
 art: modul
 tags: [modul]
 ---
@@ -40,25 +40,6 @@ Trägers nach oben, y quer zum Steg.
 SI-Basis; die Masse der Profile kommen in mm.
 
 ## Inhalt
-
-### Auflage
-
-```python
-class Auflage(Wahl)
-```
-
-Woran die Stirnplatte geschraubt ist.
-
-- `STUETZENFLANSCH = ('stuetzenflansch', beschriftung(T('Flansch der Stütze')), T('Die Pla…`
-- `STUETZENSTEG = ('stuetzensteg', beschriftung(T('Steg der Stütze')), T('Die Platte li…`
-- `TRAEGERSTEG = ('traegersteg', beschriftung(T('Steg eines Hauptträgers')), T('Die Pl…`
-
-#### Auflage.am_steg
-
-```python
-@property
-def am_steg(self) -> bool
-```
 
 ### Form
 
@@ -221,15 +202,6 @@ def zeichnung(self) -> List[Sicht]
 
 Ansicht und Blick auf die Platte.
 
-#### Form.name_der_auflage
-
-```python
-@property
-def name_der_auflage(self) -> str
-```
-
-Das Blech, an dem die Platte liegt, wie es in den Nachweisen heisst.
-
 #### Form.bausteine
 
 ```python
@@ -303,8 +275,7 @@ Was auffällt, ohne ein Nachweis zu sein: ob der Anschluss weich ist, und die Na
 
 ## Konstanten
 
-- `HALBE_MUTTER = 0.9` – Das halbe Eckmass einer Mutter, als Teil des Schraubendurchmessers.
-- `WEICH_BIS = 0.5` – Bis zu welcher Dicke, bezogen auf den Schraubendurchmesser, sich die Platte gut verbiegt.
+- `WEICH_BIS = 0.5` – Das halbe Eckmass einer Mutter, als Teil des Schraubendurchmessers. Bis zu welcher Dicke, bezogen auf den Schraubendurchmesser, sich die Platte gut verbiegt.
 - `VORGABEN_SCHRAUBEN = (Gruppe(T('Schraubenbild'), _reihen), Gruppe(T('Abstände der Schraube…` – Die Zahlen der Schrauben, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung.
 - `VORGABEN_PLATTE = (Gruppe(T('Platte und Naht'), _platte, nach=('lage',)),)` – Die Zahlen der Platte.
 
@@ -317,8 +288,8 @@ Was auffällt, ohne ein Nachweis zu sein: ob der Anschluss weich ist, und die Na
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.vorgaben]]
-- [[opencivil.core.wahl]]
 - [[opencivil.stahlprofile.tabelle]]
+- [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.traegerende]]

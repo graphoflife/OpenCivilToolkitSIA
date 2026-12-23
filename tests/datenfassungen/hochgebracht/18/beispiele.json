@@ -1,5 +1,5 @@
 {
-  "datenfassung": 24,
+  "datenfassung": 25,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2431,6 +2431,32 @@
               "h_u": 40.0
             }
           },
+          "winkelanschluss": {
+            "anschluss": "stuetzenflansch",
+            "winkel": "L 100 x 100 x 10",
+            "schenkel": "lang",
+            "winkelzahl": "zwei",
+            "lage": "mitte",
+            "w_1": 55.0,
+            "w_2": 55.0,
+            "g": 10.0,
+            "a_o": 50.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -2584,6 +2610,32 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
+            }
+          },
+          "winkelanschluss": {
+            "anschluss": "stuetzenflansch",
+            "winkel": "L 100 x 100 x 10",
+            "schenkel": "lang",
+            "winkelzahl": "zwei",
+            "lage": "mitte",
+            "w_1": 55.0,
+            "w_2": 55.0,
+            "g": 10.0,
+            "a_o": 50.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0
             },
             "traegerende": {
               "ausklinkung": "keine",
@@ -14003,6 +14055,32 @@
               "h_u": 40.0
             }
           },
+          "winkelanschluss": {
+            "anschluss": "stuetzenflansch",
+            "winkel": "L 100 x 100 x 10",
+            "schenkel": "lang",
+            "winkelzahl": "zwei",
+            "lage": "mitte",
+            "w_1": 55.0,
+            "w_2": 55.0,
+            "g": 10.0,
+            "a_o": 50.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -14172,6 +14250,32 @@
               "h_u": 40.0
             }
           },
+          "winkelanschluss": {
+            "anschluss": "stuetzenflansch",
+            "winkel": "L 100 x 100 x 10",
+            "schenkel": "lang",
+            "winkelzahl": "zwei",
+            "lage": "mitte",
+            "w_1": 55.0,
+            "w_2": 55.0,
+            "g": 10.0,
+            "a_o": 50.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -14325,6 +14429,32 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
+            }
+          },
+          "winkelanschluss": {
+            "anschluss": "stuetzenflansch",
+            "winkel": "L 100 x 100 x 10",
+            "schenkel": "lang",
+            "winkelzahl": "zwei",
+            "lage": "mitte",
+            "w_1": 55.0,
+            "w_2": 55.0,
+            "g": 10.0,
+            "a_o": 50.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0
             },
             "traegerende": {
               "ausklinkung": "keine",
@@ -14494,6 +14624,32 @@
               "h_u": 40.0
             }
           },
+          "winkelanschluss": {
+            "anschluss": "stuetzenflansch",
+            "winkel": "L 100 x 100 x 10",
+            "schenkel": "lang",
+            "winkelzahl": "zwei",
+            "lage": "mitte",
+            "w_1": 55.0,
+            "w_2": 55.0,
+            "g": 10.0,
+            "a_o": 50.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -14647,6 +14803,32 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
+            }
+          },
+          "winkelanschluss": {
+            "anschluss": "stuetzenflansch",
+            "winkel": "L 100 x 100 x 10",
+            "schenkel": "lang",
+            "winkelzahl": "zwei",
+            "lage": "mitte",
+            "w_1": 55.0,
+            "w_2": 55.0,
+            "g": 10.0,
+            "a_o": 50.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0
             },
             "traegerende": {
               "ausklinkung": "keine",

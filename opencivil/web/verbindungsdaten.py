@@ -24,8 +24,9 @@ from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import PROFILREIHEN
 from opencivil.stahlprofile.winkel import WINKEL
 from opencivil.verbindungen.arten import (
-    ARTEN, Paarung, knotenblech, schlitzblech, stirnplatte, stuetzenfuss,
+    ARTEN, Paarung, knotenblech, schlitzblech, stuetzenfuss, winkelanschluss,
 )
+from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.fahnenblech import (
     Abstandswahl, Anschluss, Blechlage, Fahnenblech, Gelenk, Spalten,
 )
@@ -34,6 +35,7 @@ from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.arten.traegerende import Ausklinkung
+from opencivil.verbindungen.arten.winkelanschluss import Winkelanschluss
 from opencivil.verbindungen.bauteil import Verbindungsbefund
 from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.hilfe import HILFE
@@ -93,7 +95,7 @@ def _am_meisten(verbindung: Any, befund: Verbindungsbefund,
     """In welcher Kombination eine Schraube oder ein Stabdübel am meisten bekommt, und wie viel."""
     if not verbindung.kombinationen:
         return None
-    bild = befund.bausteine.gruppe.bild
+    bild = befund.bausteine.gruppen[0].bild
     kraft, M, name = max(((bild.groesste(s), s.M, k.name) for k in verbindung.kombinationen
                           for s in (wirkt(befund.wirkungen[k.kennung]),)),
                          key=lambda stelle: stelle[0].F)
@@ -104,7 +106,7 @@ def _am_meisten(verbindung: Any, befund: Verbindungsbefund,
 def _an_schrauben(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     zeilen = [zeile(T("Der Hebelarm von der Naht zu den Schrauben ist {z}.",
                       z=zahlformel("z", si(befund.form.z * 1e3, MM), MM, 0)))]
-    werte = _am_meisten(verbindung, befund, lambda w: w.schrauben)
+    werte = _am_meisten(verbindung, befund, lambda w: w.schrauben[0])
     if werte:
         zeilen.append(zeile(T("Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den "
                               "Schrauben.", **werte)))
@@ -116,17 +118,28 @@ def _an_der_platte(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     zeilen = [zeile(T("Die Platte ist {b} breit und kragt neben dem Steg {a} bis zu den Schrauben aus.",
                       b=zahlformel("b_p", si(f.b_p * 1e3, MM), MM, 0),
                       a=zahlformel("b_a", si(f.b_a * 1e3, MM), MM, 0)))]
-    werte = _am_meisten(verbindung, befund, lambda w: w.schrauben)
+    werte = _am_meisten(verbindung, befund, lambda w: w.schrauben[0])
     if werte:
         zeilen.append(zeile(T("Am meisten bekommt eine Schraube in «{name}»: {F}.", **werte)))
     return zeilen
+
+
+def _an_winkeln(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    werte = _am_meisten(verbindung, befund, lambda w: w.schrauben[0])
+    am_tragenden = _am_meisten(verbindung, befund, lambda w: w.schrauben[1])
+    if not werte:
+        return []
+    return [zeile(T("Am Trägersteg bekommt eine Schraube am meisten in «{name}»: {F}, mit {M} in "
+                    "allen zusammen.", **werte)),
+            zeile(T("Am tragenden Bauteil bekommt eine am meisten in «{name}»: {F}, mit {M} in "
+                    "den Schrauben eines Winkels.", **am_tragenden))]
 
 
 def _am_knoten(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     zeilen = [zeile(T("Die strichpunktierte Linie ist die Systemlinie. An der hintersten Schraube "
                       "trägt das Knotenblech auf der Breite {b}.",
                       b=zahlformel("b_{eff}", si(befund.form.b_eff * 1e3, MM), MM, 0)))]
-    werte = _am_meisten(verbindung, befund, lambda w: w.schrauben)
+    werte = _am_meisten(verbindung, befund, lambda w: w.schrauben[0])
     if werte:
         zeilen.append(zeile(T("Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den "
                               "Schrauben.", **werte)))
@@ -155,7 +168,8 @@ def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
 
 #: Je Art, was unter ihrem Bild steht.
 _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
-    Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte, Knotenblech: _am_knoten,
+    Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte,
+    Winkelanschluss: _an_winkeln, Knotenblech: _am_knoten,
     Schlitzblech: _am_holz, Stuetzenfuss: _am_fuss}
 
 
@@ -169,7 +183,7 @@ def katalog() -> Dict[str, Any]:
         "paarungen": stellungen(Paarung, bild="vb-paarung",
                                 arten=lambda p: stellungen(p.arten, bild="vb-art")),
         "anschluesse": stellungen(Anschluss, bild="vb-anschluss"),
-        "auflagen": stellungen(stirnplatte.Auflage, bild="vb-anschluss"),
+        "auflagen": stellungen(Auflage, bild="vb-anschluss"),
         "ausklinkungen": stellungen(Ausklinkung, bild="vb-ende"),
         "gelenke": stellungen(Gelenk),
         "lagen": stellungen(Blechlage),
@@ -183,6 +197,8 @@ def katalog() -> Dict[str, Any]:
         "stabzahlen": stellungen(knotenblech.Stabzahl),
         "schenkel": stellungen(knotenblech.Schenkelwahl),
         "systemlinien": stellungen(knotenblech.Systemlinie),
+        "winkelzahlen": stellungen(winkelanschluss.Winkelzahl, bild="vb-winkelzahl"),
+        "stegschenkel": stellungen(winkelanschluss.Stegschenkel),
         "winkel": [{"name": w.name, "ungleich": not w.gleichschenklig} for w in WINKEL.values()],
         "stabduebel": stellungen(Stabduebelgroesse),
         "holzabstaende": stellungen(schlitzblech.Abstandswahl),

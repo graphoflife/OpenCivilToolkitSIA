@@ -2538,4 +2538,42 @@ SAETZE: Dict[str, str] = {
         (
             "Two [Träger:pl] of equal height, IPE 300, with [Stirnplatte:a]: notched top and "
             "bottom, only the [Steg:sg] remains at the end. Fulfilled."),
+    (
+        "Am tragenden Bauteil sitzen die Schrauben 35 mm neben dem Rücken der Winkel: die Muttern "
+        "lägen auf der Ausrundung. Der Anschluss rechnet nicht und nennt das kleinste Mass."):
+        (
+            "At the supporting [Bauteil:sg], the [Schraube:pl] sit 35 mm from the heel of the "
+            "[Winkelprofil:pl]: the nuts would lie on the root fillet. The connection does not "
+            "compute and names the smallest dimension."),
+    (
+        "Derselbe Träger, IPE 300, an zwei Winkeln L 100 x 100 x 10 mit je drei Schrauben M20 8.8 "
+        "in jedem Schenkel, unter 150 kN. Vom Rücken der Winkel zu den Schrauben sind es 55 mm: am"
+        " knappsten ist die Lochleibung im Steg des Trägers. Erfüllt."):
+        (
+            "The same [Träger:sg], IPE 300, on two [Winkelprofil:pl] L 100 x 100 x 10 with three "
+            "[Schraube:pl] M20 8.8 in each leg, under 150 kN. From the heel of the "
+            "[Winkelprofil:pl] to the [Schraube:pl] it is 55 mm: the tightest is [Lochleibung:sg] "
+            "in the [Steg:sg] of the [Träger:sg]. Fulfilled."),
+    (
+        "Ein IPE 300, oben ausgeklinkt, an zwei Winkeln am Steg eines IPE 360. Unter Querkraft "
+        "geht er auf. Mit Wind kommt Zug dazu: er biegt die Winkel auf, und dafür gibt die Norm "
+        "keine Formel – der Nachweis bleibt offen."):
+        (
+            "An IPE 300, notched at the top, on two [Winkelprofil:pl] at the [Steg:sg] of an IPE "
+            "360. Under [Querkraft:sg] it works out. With [Wind:sg], tension is added: it bends "
+            "the [Winkelprofil:pl] open, and the [Norm:sg] gives no formula for that – the "
+            "[Nachweis:sg] stays open."),
+    (
+        "Ein einzelner Winkel L 90 x 90 x 8 mit zwei Schrauben M16 je Schenkel soll 150 kN tragen."
+        " Nichts geht auf."):
+        (
+            "A single [Winkelprofil:sg] L 90 x 90 x 8 with two [Schraube:pl] M16 per leg is to "
+            "carry 150 kN. Nothing works out."),
+    "Muttern auf der Ausrundung": "Nuts on the root fillet",
+    "Nebenträger an zwei Winkeln": "Secondary [Träger:sg] on two [Winkelprofil:pl]",
+    "Träger an zwei Winkeln": "[Träger:Sg] on two [Winkelprofil:pl]",
+    "Winkelanschluss": "Connection with [Winkelprofil:pl]",
+    "Wurzelmass w_1": "Gauge w_1",
+    "Wurzelmass w_2": "Gauge w_2",
+    "Zu schwacher Winkel": "[Winkelprofil:Sg] too weak",
 }

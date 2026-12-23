@@ -582,4 +582,14 @@ SAETZE: Dict[str, str] = {
         (
             "The [Stirnplatte:sg] is {b} wide and extends {a} beside the [Steg:sg] up to the "
             "[Schraube:pl]."),
+    "Am Trägersteg bekommt eine Schraube am meisten in «{name}»: {F}, mit {M} in allen zusammen.":
+        (
+            "At the [Steg:sg] of the [Träger:sg], [Schraube:a] gets the most in “{name}”: {F}, "
+            "with {M} in all together."),
+    (
+        "Am tragenden Bauteil bekommt eine am meisten in «{name}»: {F}, mit {M} in den Schrauben "
+        "eines Winkels."):
+        (
+            "At the supporting [Bauteil:sg], it gets the most in “{name}”: {F}, with {M} in the "
+            "[Schraube:pl] of one [Winkelprofil:sg]."),
 }

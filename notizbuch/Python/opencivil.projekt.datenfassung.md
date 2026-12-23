@@ -1,5 +1,5 @@
 ---
-erzeugt: 064c2044c4fe
+erzeugt: df55f9a2f1f6
 art: modul
 tags: [modul]
 ---
@@ -365,6 +365,16 @@ def ausgeklinkte_traeger(roh: Any) -> Tuple[Any, List[str]]
 Der Uebergang zum ausgeklinkten Traeger (2026-12-23): Fahnenblech und
 Stirnplatte haben einen Teil fuer das Ende des Traegers. Einer alten
 Datei fehlt er: ihre Traeger sind nicht ausgeklinkt, wie bisher.
+
+### winkelanschluesse
+
+```python
+def winkelanschluesse(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum Winkelanschluss (2026-12-23): eine Verbindung hat einen
+Teil fuer ihn mehr. Einer alten Datei fehlt er, und gebraucht wird er
+erst, wenn man diese Art waehlt.
 
 ### angegebene_datenfassung
 

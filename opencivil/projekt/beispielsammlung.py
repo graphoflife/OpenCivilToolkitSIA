@@ -557,16 +557,20 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel(T("Zu nah am Rand"), PRUEF, (
             T("Die Schrauben stehen nur 20 mm vom Ende des Blechs. So nah lässt die Norm sie "
               "nicht zu: der Anschluss rechnet nicht, und im Bild steht das Mass rot."))),
+        Beispiel(T("Träger an zwei Winkeln"), START, (
+            T("Derselbe Träger, IPE 300, an zwei Winkeln L 100 x 100 x 10 mit je drei Schrauben M20 "
+              "8.8 in jedem Schenkel, unter 150 kN. Vom Rücken der Winkel zu den Schrauben sind es "
+              "55 mm: am knappsten ist die Lochleibung im Steg des Trägers. Erfüllt."))),
         Beispiel(T("Stirnplatte am Hauptträger"), PRUEF, (
             T("Ein IPE 300 am Steg eines IPE 500, die Platte über der Mitte, mit Wind auch 25 kN "
               "Druck. Druck biegt den Steg quer, und die Norm gibt dafür keine Formel: das bleibt "
               "grau. Die Platte ist dick und biegt sich wenig; ein Hinweis sagt es.")),
-                 grau=("Normalkraft an der Stirnplatte – Mit Wind",)),
+                 grau=("Normalkraft am tragenden Bauteil – Mit Wind",)),
         Beispiel(T("Stirnplatte mit Zug"), PRUEF, (
             T("Ein Träger am Flansch einer HEB 260, einmal mit 30 kN Druck, einmal mit 30 kN Zug. "
               "Druck geht durch Kontakt. Zug biegt die Platte, und die Norm gibt dafür keine "
               "Formel: dieser Nachweis bleibt grau, die übrigen sind erfüllt.")),
-                 grau=("Normalkraft an der Stirnplatte – Mit Wind",)),
+                 grau=("Normalkraft am tragenden Bauteil – Mit Wind",)),
         Beispiel(T("Zu dünne Stirnplatte"), PRUEF, (
             T("Eine Platte von 5 mm mit vier Schrauben M12 4.6 für V = 160 kN: kein Nachweis ist "
               "erfüllt.")),
@@ -586,6 +590,21 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel(T("Ausklinkung zu kurz"), PRUEF, (
             T("Sie endet nach 50 mm, noch zwischen den Flanschen des Hauptträgers: der Anschluss "
               "rechnet nicht und sagt, wie lang sie sein muss."))),
+        Beispiel(T("Nebenträger an zwei Winkeln"), PRUEF, (
+            T("Ein IPE 300, oben ausgeklinkt, an zwei Winkeln am Steg eines IPE 360. Unter Querkraft "
+              "geht er auf. Mit Wind kommt Zug dazu: er biegt die Winkel auf, und dafür gibt die "
+              "Norm keine Formel – der Nachweis bleibt offen.")),
+                 grau=("Normalkraft am tragenden Bauteil – Mit Wind",)),
+        Beispiel(T("Zu schwacher Winkel"), PRUEF, (
+            T("Ein einzelner Winkel L 90 x 90 x 8 mit zwei Schrauben M16 je Schenkel soll 150 kN "
+              "tragen. Nichts geht auf.")),
+                 verfehlt=("Abscheren der Schrauben – Volle Last", "Lochleibung – Volle Last",
+                           "Riss durch die Löcher – Volle Last",
+                           "Spannung im Blech – Volle Last")),
+        Beispiel(T("Muttern auf der Ausrundung"), PRUEF, (
+            T("Am tragenden Bauteil sitzen die Schrauben 35 mm neben dem Rücken der Winkel: die "
+              "Muttern lägen auf der Ausrundung. Der Anschluss rechnet nicht und nennt das "
+              "kleinste Mass."))),
         Beispiel(T("Zwei Winkel am Knotenblech"), PRUEF, (
             T("Zwei L 100 × 100 × 10 beidseits eines Blechs von 15 mm, mit vier Schrauben M24, die "
               "zweimal abscheren, 450 kN Zug. Die Naht sitzt neben der Systemlinie und bekommt "

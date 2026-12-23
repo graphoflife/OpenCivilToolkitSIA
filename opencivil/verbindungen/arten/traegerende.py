@@ -139,10 +139,10 @@ class Traegerende:
         if oben >= ab - TOLERANZ and oben + h_p <= self.h - bis + TOLERANZ:
             return []
         if self.ausgeklinkt:
-            return [T("Das Blech ist {h_p:.0f} mm hoch und passt so nicht auf den ausgeklinkten Steg "
+            return [T("Der Anschluss ist {h_p:.0f} mm hoch und passt so nicht auf den ausgeklinkten Steg "
                       "des {profil}: gerade ist er über {platz:.0f} mm, ab {ab:.0f} mm unter der "
                       "Oberkante.", h_p=h_p * mm, profil=name, platz=platz * mm, ab=ab * mm)]
-        return [T("Das Blech ist {h_p:.0f} mm hoch und passt so nicht zwischen die Flansche des "
+        return [T("Der Anschluss ist {h_p:.0f} mm hoch und passt so nicht zwischen die Flansche des "
                   "{profil}: gerade ist der Steg über {platz:.0f} mm, ab {ab:.0f} mm unter der "
                   "Oberkante.", h_p=h_p * mm, profil=name, platz=platz * mm, ab=ab * mm)]
 

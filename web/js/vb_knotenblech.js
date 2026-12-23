@@ -6,13 +6,11 @@
  * opencivil/verbindungen/arten/knotenblech.py); die Winkel ebenso.
  */
 
-import { feld, materialwahl, wahlBlock } from './bausteine.js';
-import { auswahl } from './dom.js';
+import { materialwahl, wahlBlock } from './bausteine.js';
 import { gruppenkapitel } from './kapitel.js';
 import { eingabegruppen } from './maske.js';
 import { t } from './sprache.js';
-import { hilfeVon, schalter, schraubenwahl } from './vb_maske.js';
-import { katalog } from './zustand.js';
+import { hilfeVon, schalter, schraubenwahl, winkelwahl } from './vb_maske.js';
 
 /** Der Stab: «L 80 x 80 x 8», «2 FL 80 x 10». */
 function stabname(k) {
@@ -37,20 +35,14 @@ export function knotenblechKacheln(e, aendern) {
   const amStab = stahl('stahl_stab', t('Baustahl'), t('Der Stahl des Stabs'));
   const imBlech = stahl('stahl_blech', t('Baustahl'), t('Der Stahl des Blechs'));
   const amGurt = stahl('stahl_tragend', t('Stahl an der Naht'), t('Der Stahl des Gurts oder der Stütze, an die das Blech geschweisst ist'));
-  const winkel = katalog('verbindung', 'winkel');
-  const ungleich = winkel.find((w) => w.name === k.winkel)?.ungleich;
   const alsWinkel = k.stabform === 'winkel';
   const kacheln = [
     gruppenkapitel(blech, 'Stab', {
       zeichen: 'vb-stab', hilfe: hilfeVon('knotenblech', 'stab'), wort: stabname(k), werte: [],
       vor: [
         wahlBlock(t('Form'), schalter('stabformen', k.stabform, setzen('stabform'), t('Was angeschlossen wird'))),
-        ...(alsWinkel ? [feld(t('Profil'), auswahl({
-          werte: winkel.map((w) => ({ wert: w.name, beschriftung: w.name })), gewaehlt: k.winkel,
-          titel: t('Der Winkel, seine Masse nach der Tabelle'), beiAenderung: setzen('winkel'),
-        }))] : []),
-        ...(alsWinkel && ungleich ? [wahlBlock(t('Schenkel am Blech'), schalter('schenkel', k.schenkel,
-          setzen('schenkel'), t('Welcher Schenkel am Blech liegt')))] : []),
+        ...(alsWinkel ? winkelwahl(k.winkel, setzen('winkel'), [wahlBlock(t('Schenkel am Blech'),
+          schalter('schenkel', k.schenkel, setzen('schenkel'), t('Welcher Schenkel am Blech liegt')))]) : []),
         wahlBlock(t('Anzahl'), schalter('stabzahlen', k.stabzahl, setzen('stabzahl'), t('Auf einer oder auf beiden Seiten des Blechs'))),
         amStab.zeile,
       ],

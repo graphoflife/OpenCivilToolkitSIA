@@ -1,5 +1,5 @@
 ---
-erzeugt: 34a0407c561c
+erzeugt: c6091a20b388
 art: modul
 tags: [modul]
 ---
@@ -138,3 +138,5 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenfuss_bild]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
+- [[opencivil.verbindungen.arten.winkelanschluss_bild]]

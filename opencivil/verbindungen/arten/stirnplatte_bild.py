@@ -19,9 +19,12 @@ import math
 from typing import TYPE_CHECKING, List
 
 from opencivil.core.sprache import T
+from opencivil.stahlprofile.tabelle import Profil
 from opencivil.verbindungen.arten.fahnenblech_bild import (
     KOPF, KOPFDICKE, UEBERSTAND, traeger_von_der_seite,
 )
+from opencivil.verbindungen.arten.auflage import Auflage
+from opencivil.verbindungen.arten.traegerende import Traegerende
 from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht, umriss
 
 if TYPE_CHECKING:
@@ -41,31 +44,31 @@ def _reihen_z(f: "Form") -> List[float]:
     return [(f.versatz + f.bild.hoehe / 2.0 - i * f.bild.p_1) * 1e3 for i in range(f.bild.reihen)]
 
 
-def _ansicht(f: "Form") -> Sicht:
-    from opencivil.verbindungen.arten.stirnplatte import Auflage
+def tragendes_von_der_seite(s: Sicht, anschluss: Auflage, tragend: Profil,
+                            traeger: Traegerende) -> None:
+    """Das tragende Bauteil in der Ansicht: der Hauptträger geschnitten, die Stütze von der Seite."""
+    m, h = tragend.masse, traeger.h * 1e3
+    hoch, vor = h / 2.0 + UEBERSTAND, (m["b"] - m["t_w"]) / 2.0
+    if anschluss is Auflage.TRAEGERSTEG:
+        s.flaeche(Rolle.TRAGEND, umriss(
+            tragend.name, -m["t_w"] / 2.0, (h - m["h"]) / 2.0 if traeger.ausgeklinkt else 0.0))
+        return
+    steg = anschluss is Auflage.STUETZENSTEG
+    s.rechteck(Rolle.TRAGEND, (-m["t_w" if steg else "h"], 0.0), (-hoch, hoch))
+    kanten = (-m["t_w"] - vor, vor) if steg else (-m["h"] + m["t_f"], -m["t_f"])
+    for x in kanten:
+        s.linie(Rolle.VERDECKT if steg else Rolle.KANTE, (x, -hoch), (x, hoch))
 
+
+def _ansicht(f: "Form") -> Sicht:
     mm = 1e3
     s = Sicht(T("Ansicht"))
-    m, h, t = f.tragend.masse, f.h * mm, f.t * mm
+    h, t = f.h * mm, f.t * mm
     ende = max(TRAEGERSTUECK, t + f.ende.laenge * mm + UEBERSTAND)
     oben = h / 2.0 - f.oben * mm
     unten = oben - f.h_p * mm
 
-    # Das tragende Bauteil: der Hauptträger geschnitten, die Stütze von der Seite.
-    hoch = h / 2.0 + UEBERSTAND
-    vor = (m["b"] - m["t_w"]) / 2.0
-    if f.anschluss is Auflage.TRAEGERSTEG:
-        s.flaeche(Rolle.TRAGEND, umriss(
-            f.tragend.name, -m["t_w"] / 2.0, (h - m["h"]) / 2.0 if f.ende.ausgeklinkt else 0.0))
-    elif f.anschluss is Auflage.STUETZENSTEG:
-        s.rechteck(Rolle.TRAGEND, (-m["t_w"], 0.0), (-hoch, hoch))
-        for x in (-m["t_w"] - vor, vor):
-            s.linie(Rolle.VERDECKT, (x, -hoch), (x, hoch))
-    else:
-        s.rechteck(Rolle.TRAGEND, (-m["h"], 0.0), (-hoch, hoch))
-        for x in (-m["h"] + m["t_f"], -m["t_f"]):
-            s.linie(Rolle.KANTE, (x, -hoch), (x, hoch))
-
+    tragendes_von_der_seite(s, f.anschluss, f.tragend, f.ende)
     traeger_von_der_seite(s, f.ende, t, ende)
     s.rechteck(Rolle.BLECH, (0.0, t), (unten, oben))
     s.rechteck(Rolle.NAHT, (t, t + f.a * mm * math.sqrt(2.0)), (unten, oben))

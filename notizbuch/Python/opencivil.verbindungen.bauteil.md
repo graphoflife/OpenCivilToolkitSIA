@@ -1,5 +1,5 @@
 ---
-erzeugt: d69ad5eaad62
+erzeugt: ca1f511d3052
 art: modul
 tags: [modul]
 ---
@@ -216,5 +216,6 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.verbindungsdaten]]

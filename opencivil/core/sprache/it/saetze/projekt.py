@@ -2535,4 +2535,41 @@ SAETZE: Dict[str, str] = {
         (
             "Due [Träger:pl] della stessa altezza, IPE 300, con [Stirnplatte:un]: [Ausklinkung:sg]"
             " in alto e in basso, e alla fine resta solo [Steg:il]. Soddisfatto."),
+    (
+        "Am tragenden Bauteil sitzen die Schrauben 35 mm neben dem Rücken der Winkel: die Muttern "
+        "lägen auf der Ausrundung. Der Anschluss rechnet nicht und nennt das kleinste Mass."):
+        (
+            "[Bauteil:Sul] portante [Schraube:i] stanno a 35 mm dal dorso [Winkelprofil:dei]: i "
+            "dadi poggerebbero sul raccordo. Il collegamento non si calcola e indica la misura "
+            "minima."),
+    (
+        "Derselbe Träger, IPE 300, an zwei Winkeln L 100 x 100 x 10 mit je drei Schrauben M20 8.8 "
+        "in jedem Schenkel, unter 150 kN. Vom Rücken der Winkel zu den Schrauben sind es 55 mm: am"
+        " knappsten ist die Lochleibung im Steg des Trägers. Erfüllt."):
+        (
+            "[Träger:Il] è la stessa, IPE 300, su due [Winkelprofil:pl] L 100 x 100 x 10 con tre "
+            "[Schraube:pl] M20 8.8 in ogni lato, sotto 150 kN. Dal dorso [Winkelprofil:dei] "
+            "[Schraube:ai] ci sono 55 mm: il più scarso è [Lochleibung:il] [Steg:nel] "
+            "[Träger:del]. Soddisfatto."),
+    (
+        "Ein IPE 300, oben ausgeklinkt, an zwei Winkeln am Steg eines IPE 360. Unter Querkraft "
+        "geht er auf. Mit Wind kommt Zug dazu: er biegt die Winkel auf, und dafür gibt die Norm "
+        "keine Formel – der Nachweis bleibt offen."):
+        (
+            "Un IPE 300, scantonato in alto, su due [Winkelprofil:pl] [Steg:sul] di un IPE 360. "
+            "Sotto [Querkraft:sg] tutto è soddisfatto. Con [Wind:il] si aggiunge una trazione: "
+            "apre [Winkelprofil:i], e [Norm:il] non dà una formula – [Nachweis:il] resta aperta."),
+    (
+        "Ein einzelner Winkel L 90 x 90 x 8 mit zwei Schrauben M16 je Schenkel soll 150 kN tragen."
+        " Nichts geht auf."):
+        (
+            "Un solo [Winkelprofil:sg] L 90 x 90 x 8 con due [Schraube:pl] M16 per lato deve "
+            "portare 150 kN. Nulla è soddisfatto."),
+    "Muttern auf der Ausrundung": "Dadi sul raccordo",
+    "Nebenträger an zwei Winkeln": "[Träger:Sg] secondaria su due [Winkelprofil:pl]",
+    "Träger an zwei Winkeln": "[Träger:Sg] su due [Winkelprofil:pl]",
+    "Winkelanschluss": "Collegamento con [Winkelprofil:pl]",
+    "Wurzelmass w_1": "Distanza di truschino w_1",
+    "Wurzelmass w_2": "Distanza di truschino w_2",
+    "Zu schwacher Winkel": "[Winkelprofil:Sg] troppo debole",
 }

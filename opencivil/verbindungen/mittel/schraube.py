@@ -28,10 +28,10 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import NamedTuple, Optional
+from typing import List, NamedTuple, Optional
 
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, beschriftung
+from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert
 
@@ -42,6 +42,11 @@ REFERENZ_LOCHLEIBUNG = "SIA 263:2013, Tabelle 16, (76)"
 
 #: Ab dem Wievielfachen des Durchmessers ein Anschluss als lang gilt (6.2.2.2).
 LANG_AB = 15.0
+
+REFERENZ_KLEMMDICKE = "SIA 263:2013, 6.2.6.3"
+
+#: So viele Durchmesser dick darf sein, was eine nicht vorgespannte Schraube klemmt.
+KLEMMDICKE_BIS = 5.0
 
 
 class Abstaende(NamedTuple):
@@ -167,6 +172,15 @@ class Schraube:
         if self.klasse is Festigkeitsklasse.K10_9:
             return "SIA 263:2013, Tabelle 16, (74)"
         return "SIA 263:2013, Tabelle 16, (73)"
+
+
+def klemmhinweis(s: Schraube, dicke: float) -> List[str]:
+    """Ob eine Schraube mehr klemmt, als eine nicht vorgespannte soll -- dann ein Satz."""
+    if dicke <= KLEMMDICKE_BIS * s.d + 1e-9:
+        return []
+    return [T("Die Schrauben klemmen {dicke:.0f} mm, mehr als fünfmal ihren Durchmesser: dann "
+              "braucht es vorgespannte hochfeste ({stelle}).", dicke=dicke * 1e3,
+              stelle=normstelle(REFERENZ_KLEMMDICKE))]
 
 
 def beta_lang(L_j: float, d: float) -> float:

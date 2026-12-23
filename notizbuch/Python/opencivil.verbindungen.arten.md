@@ -1,5 +1,5 @@
 ---
-erzeugt: 52cb6647d444
+erzeugt: 046b0eae0413
 art: modul
 tags: [modul]
 ---
@@ -16,6 +16,7 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 
 ## Module
 
+- [[opencivil.verbindungen.arten.auflage]] – woran ein Träger geschraubt ist, und ob dort Platz ist.
 - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
 - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
 - [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
@@ -27,6 +28,8 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
 - [[opencivil.verbindungen.arten.stuetzenfuss_bild]] – Ansicht und Grundriss eines Stützenfusses.
 - [[opencivil.verbindungen.arten.traegerende]] – das Ende eines Trägers, voll oder ausgeklinkt.
+- [[opencivil.verbindungen.arten.winkelanschluss]] – der Winkelanschluss: ein Träger an ein oder zwei Winkeln.
+- [[opencivil.verbindungen.arten.winkelanschluss_bild]] – Ansicht und Schnitt eines Winkelanschlusses.
 
 ## Inhalt
 
@@ -59,6 +62,7 @@ Womit verbunden wird.
 
 - `FAHNENBLECH = ('fahnenblech', beschriftung(T('Fahnenblech')), T('Gelenkig: ein Blec…`
 - `STIRNPLATTE = ('stirnplatte', beschriftung(T('Kurze Stirnplatte')), T('Gelenkig: ei…`
+- `WINKELANSCHLUSS = ('winkelanschluss', beschriftung(T('Winkelanschluss')), T('Gelenkig: …`
 - `KNOTENBLECH = ('knotenblech', beschriftung(T('Stab an Knotenblech')), T('Ein Winkel…`
 - `SCHLITZBLECH = ('schlitzblech', beschriftung(T('Schlitzblech')), T('Ein bis vier Ble…`
 - `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
@@ -84,6 +88,7 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 
 ## Gebraucht von

@@ -1,5 +1,5 @@
 ---
-erzeugt: e86cccf82c6e
+erzeugt: cd9338cf6388
 art: modul
 tags: [modul]
 ---
@@ -152,6 +152,7 @@ Die Schraube mit der grössten Kraft.
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]

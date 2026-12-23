@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c0eec52891e
+erzeugt: 5a2999f717de
 art: modul
 tags: [modul]
 ---
@@ -360,6 +360,7 @@ kann, und ob die Naht zu den Blechen passt.
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul

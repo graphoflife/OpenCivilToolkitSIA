@@ -351,7 +351,7 @@ class Form:
                           risse_am_ende(self.bild, self.e_x, self.h_p, self.bild.hoehe + self.e_z),
                           hoehe=self.h_p)
         return Bausteine(
-            gruppe=Schraubengruppe(self.stift, self.bild, (blech,)),
+            gruppen=(Schraubengruppe(self.stift, self.bild, (blech,)),),
             schnitte=(Blechschnitt("blech", self.t, self.h_p),),
             holz=Holzanschluss(self.stift, self.bild, self.lagen, self.h, self.versatz, self.a_3,
                                laubholz=holzart is Holzart.LAUBHOLZ,
@@ -371,7 +371,7 @@ class Form:
         s = self.kraefte(k)
         schrauben, naht = (Schnittkraefte(*(je_blech * x for x in teil))
                            for teil in (s, s._replace(M=k.M.si + k.N.si * self.versatz)))
-        return Wirkung(schrauben, naht, am_gelenk(schrauben, naht), holz=s)
+        return Wirkung((schrauben,), naht, am_gelenk(schrauben, naht), holz=s)
 
 
 # ===========================================================================

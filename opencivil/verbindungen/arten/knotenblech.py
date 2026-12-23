@@ -59,17 +59,12 @@ from opencivil.verbindungen.bauteil import (
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild
 from opencivil.verbindungen.mittel import kehlnaht
 from opencivil.verbindungen.mittel.schraube import (
-    TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse,
+    TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse, klemmhinweis,
 )
 from opencivil.verbindungen.zeichnung import Punkt, Sicht
 
-REFERENZ_KLEMMDICKE = "SIA 263:2013, 6.2.6.3"
-
 #: Unter diesem Winkel breitet sich die Kraft im Knotenblech aus -- siehe Dateikopf.
 AUSBREITUNG = math.radians(30.0)
-
-#: So viele Durchmesser dick darf sein, was eine nicht vorgespannte Schraube klemmt.
-KLEMMDICKE_BIS = 5.0
 
 
 # ===========================================================================
@@ -380,7 +375,7 @@ class Form:
             Riss("net", T("Riss durch die hinterste Schraube"), False,
                  zug=Linie(self.b_eff, 1.0)),))
         return Bausteine(
-            gruppe=Schraubengruppe(self.schraube, self.bild, (stab, blech), fugen=self.stabzahl),
+            gruppen=(Schraubengruppe(self.schraube, self.bild, (stab, blech), fugen=self.stabzahl),),
             schnitte=(Blechschnitt("blech", self.t, self.b_eff,
                                    T("im Streifen hinter den Schrauben"), "b_{eff}"),
                       Blechschnitt("blech", self.t, self.l_K, T("an der Naht"), "l_K")),
@@ -391,7 +386,7 @@ class Form:
         N = k.N.si
         quer = N * math.sin(self.alpha)
         naht = Schnittkraefte(quer, N * math.cos(self.alpha), quer * self.e_N)
-        return Wirkung(Schnittkraefte(N, 0.0, N * self.z_r), naht,
+        return Wirkung((Schnittkraefte(N, 0.0, N * self.z_r),), naht,
                        (Schnittkraefte(N, 0.0, 0.0), naht))
 
 
@@ -419,8 +414,8 @@ class Knotenblech(Verbindung):
                  pruefungen.Blechspannung, pruefungen.Kehlnaht)
     MASSE = ("anzahl", "t", "a", "l_K", "alpha", "p_1", "e_1")
     KRAEFTE = (
-        Kraftspalte(Mathe(r"N_{Ed}\ [\mathrm{kN}]"), lambda w: w.schrauben.N),
-        Kraftspalte(T("M in den Schrauben [kNm]"), lambda w: w.schrauben.M, 2),
+        Kraftspalte(Mathe(r"N_{Ed}\ [\mathrm{kN}]"), lambda w: w.schrauben[0].N),
+        Kraftspalte(T("M in den Schrauben [kNm]"), lambda w: w.schrauben[0].M, 2),
         Kraftspalte(T("Quer zur Naht [kN]"), lambda w: w.naht.N),
         Kraftspalte(T("Längs der Naht [kN]"), lambda w: w.naht.V),
         Kraftspalte(T("M an der Naht [kNm]"), lambda w: w.naht.M, 2),
@@ -443,12 +438,7 @@ class Knotenblech(Verbindung):
         b.bausteine = f.bausteine()
         b.wirkungen = {k.kennung: f.wirkung(k) for k in self.kombinationen}
         b.hinweise = kehlnaht.hinweise(f.a, f.t, f.t)
-        klemmdicke = f.t + f.stabzahl * f.t_s
-        if klemmdicke > KLEMMDICKE_BIS * f.schraube.d + TOLERANZ:
-            b.hinweise.append(T(
-                "Die Schrauben klemmen {dicke:.0f} mm, mehr als fünfmal ihren Durchmesser: dann "
-                "braucht es vorgespannte hochfeste ({stelle}).", dicke=klemmdicke * 1e3,
-                stelle=normstelle(REFERENZ_KLEMMDICKE)))
+        b.hinweise += klemmhinweis(f.schraube, f.t + f.stabzahl * f.t_s)
 
     def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll,
                        w: Zwischenwerte) -> None:

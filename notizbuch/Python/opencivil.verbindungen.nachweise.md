@@ -1,5 +1,5 @@
 ---
-erzeugt: 9b75fdc6c6a3
+erzeugt: fe64a94c26ca
 art: modul
 tags: [modul]
 ---
@@ -55,10 +55,10 @@ Ein Ort und was dort gegeneinander steht.
 ### massgebend
 
 ```python
-def massgebend(orte: Sequence[Ausnuetzung]) -> Fallausgang
+def massgebend(orte: Sequence[Ausnuetzung], allein: str='') -> Fallausgang
 ```
 
-Der Ort mit dem kleinsten Erfüllungsgrad.
+Der Ort mit dem kleinsten Erfüllungsgrad – `allein` sagt, wo, wenn es nur einen gibt.
 
 ### summe
 
@@ -103,6 +103,14 @@ def fall(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, wirkung: Wir
 def wirkt(s: Schnittkraefte) -> bool
 ```
 
+### belastet
+
+```python
+def belastet(p: Protokoll, b: Any, wirkung: Wirkung) -> Iterator[Tuple[Schraubengruppe, Schnittkraefte]]
+```
+
+Je Schraubengruppe, in der etwas wirkt, sie und ihre Kräfte, unter ihrer Überschrift.
+
 ### Abscheren
 
 ```python
@@ -120,6 +128,15 @@ Die am stärksten belastete Schraube auf Abscheren.
 ```python
 def fall(self, e, p, w, b, wirkung) -> Fallausgang
 ```
+
+#### Abscheren._gruppe
+
+```python
+@staticmethod
+def _gruppe(e: Eingaben, p: Protokoll, w: Zwischenwerte, gruppe: Schraubengruppe, s: Schnittkraefte) -> Vergleich
+```
+
+Die am stärksten belastete Schraube einer Gruppe.
 
 ### _geteilt
 
@@ -140,11 +157,12 @@ Was ein Blech von der Kraft `F` bekommt, wo mehrere gleiche liegen.
 ### schraubenkraft_schreiben
 
 ```python
-def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, bild: Schraubenbild, s: Schnittkraefte, k: Optional[Schraubenkraft]=None, referenz: str=REFERENZ_GLEICHGEWICHT) -> Tuple[Wert, Wert]
+def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, bild: Schraubenbild, s: Schnittkraefte, k: Optional[Schraubenkraft]=None, referenz: str=REFERENZ_GLEICHGEWICHT, quer: bool=False) -> Tuple[Wert, Wert]
 ```
 
 Die Anteile längs N und längs V in der Schraube `k`, ohne Angabe in der
-am stärksten belasteten, als Beträge.
+am stärksten belasteten, als Beträge. `quer`: siehe
+[[opencivil.verbindungen.bausteine#Schraubengruppe|quer]].
 
 ### Lochleibung
 
@@ -164,6 +182,14 @@ Der Druck der Schrauben auf die Lochwand, je Blech.
 def fall(self, e, p, w, b, wirkung) -> Fallausgang
 ```
 
+#### Lochleibung._gruppe
+
+```python
+def _gruppe(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, gruppe: Schraubengruppe, s: Schnittkraefte) -> List[Ausnuetzung]
+```
+
+Je Blech einer Gruppe seine Lochwand.
+
 ### Lochriss
 
 ```python
@@ -182,10 +208,18 @@ Das Blech reisst durch die Löcher: der Nettoquerschnitt oder ein Block.
 def fall(self, e, p, w, b, wirkung) -> Fallausgang
 ```
 
+#### Lochriss._gruppe
+
+```python
+def _gruppe(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, gruppe: Schraubengruppe, s: Schnittkraefte) -> List[Ausnuetzung]
+```
+
+Je Blech einer Gruppe, wie es an ihren Löchern reisst.
+
 #### Lochriss._schwaechster
 
 ```python
-def _schwaechster(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, blech: Lochblech, quer: bool) -> Wert
+def _schwaechster(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Schraube, blech: Lochblech, quer: bool) -> Wert
 ```
 
 Der kleinste Widerstand der Risse in einer Richtung.
@@ -194,7 +228,7 @@ Der kleinste Widerstand der Risse in einer Richtung.
 
 ```python
 @staticmethod
-def _riss(e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, blech: Lochblech, r: Riss) -> Wert
+def _riss(e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Schraube, blech: Lochblech, r: Riss) -> Wert
 ```
 
 Der Widerstand entlang eines Risses, mit seinen Flächen.
@@ -203,10 +237,11 @@ Der Widerstand entlang eines Risses, mit seinen Flächen.
 
 ```python
 @staticmethod
-def _lochreihe(e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, blech: Lochblech, N: Wert, s: Schnittkraefte) -> List[Ausnuetzung]
+def _lochreihe(e: Eingaben, p: Protokoll, w: Zwischenwerte, gruppe: Schraubengruppe, blech: Lochblech, N: Wert, s: Schnittkraefte) -> List[Ausnuetzung]
 ```
 
-Zug und das Moment der Schrauben in der äussersten Lochreihe, elastisch im Nettoquerschnitt.
+Zug und das Moment der Schrauben in der äussersten Lochreihe, elastisch
+im Nettoquerschnitt – von mehreren gleichen Blechen in allen zusammen.
 
 ### vergleichsspannung
 
@@ -308,12 +343,13 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 class Stirnkraft(Verbindungsnachweis)
 ```
 
-Eine Normalkraft quer zu einer Stirnplatte. Zug biegt sie, und die
-Schrauben bekommen Hebelkräfte dazu; an einem Steg biegt auch Druck ihn
+Eine Normalkraft quer zu einer Stirnplatte oder zu den Schenkeln von
+Winkeln am tragenden Bauteil. Zug biegt sie, und die Schrauben bekommen
+Hebelkräfte dazu; an einem Steg biegt auch Druck ihn
 quer. Beides verlangt die SIA 263 zu erfassen, gibt aber keine Formel.
 Druck auf den Flansch einer Stütze geht durch Kontakt in deren Steg.
 
-- `THEMA = T('Normalkraft an der Stirnplatte')`
+- `THEMA = T('Normalkraft am tragenden Bauteil')`
 - `ART = 'Ft'`
 - `FELD = 'stirnkraft'`
 
@@ -355,10 +391,12 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.verbindung]]
+- [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
@@ -371,7 +409,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[Bruttofläche einer Scherlinie]] · `Lochriss._riss`
 - [[Fläche an der Ausklinkung]] · `Ausklinkung.fall`
 - [[Fläche eines Stegs]] · `Ausklinkung.fall`
-- [[Kraft einer Schraube]] · `Abscheren.fall`
+- [[Kraft einer Schraube]] · `Abscheren._gruppe`
 - [[Kraft, auf mehrere gleiche Teile verteilt]] · `_geteilt`
 - [[Lochleibung unter schräger Kraft]] · `Lochleibung._schraeg`
 - [[Moment an der Ausklinkung]] · `Ausklinkung.fall`

@@ -152,6 +152,8 @@ class TestKatalog(unittest.TestCase):
                             "kombinationen"],
             "stirnplatte": ["bauteile", "schrauben", "abstaende", "blech", "ausklinkung",
                             "kombinationen"],
+            "winkelanschluss": ["bauteile", "winkel", "schrauben", "abstaende", "ausklinkung",
+                                "kombinationen"],
             "knotenblech": ["stab", "schrauben", "abstaende", "blech", "kombinationen"],
             "schlitzblech": ["holz", "stabduebel", "abstaende", "bleche", "kombinationen"],
             "stuetzenfuss": ["platte", "beton", "schub", "kombinationen"]})
@@ -159,7 +161,8 @@ class TestKatalog(unittest.TestCase):
     def test_jede_art_steht_unter_einer_paarung(self):
         k = katalogdaten.katalog()["verbindung"]
         self.assertEqual({p["wert"]: [a["wert"] for a in p["arten"]] for p in k["paarungen"]},
-                         {"stahl_stahl": ["fahnenblech", "stirnplatte", "knotenblech"],
+                         {"stahl_stahl": ["fahnenblech", "stirnplatte", "winkelanschluss",
+                                          "knotenblech"],
                           "stahl_holz": ["schlitzblech"],
                           "stahl_beton": ["stuetzenfuss"]})
         self.assertEqual([a for a, nimmt in k["nimmt"].items() if "M" in nimmt], ["schlitzblech"])
@@ -169,7 +172,7 @@ class TestBeispiele(unittest.TestCase):
 
     def test_das_beispiel_ist_erfuellt(self):
         p = Projekt.beispiel()
-        v, stab, fuss, rahmen, verband, platte = p.verbindungen
+        v, stab, fuss, rahmen, verband, platte, winkel = p.verbindungen
         daten = gerechnet(p)
         ist = urteile(daten, v)
         self.assertEqual(list(ist), ["Abscheren der Schrauben", "Lochleibung",
@@ -188,6 +191,10 @@ class TestBeispiele(unittest.TestCase):
         ist = urteile(daten, platte)
         self.assertGreaterEqual(min(ist.values()), 1.0)
         self.assertEqual(min(ist, key=ist.get), "Spannung im Blech")
+        # «Am knappsten ist die Lochleibung im Steg des Trägers»
+        ist = urteile(daten, winkel)
+        self.assertGreaterEqual(min(ist.values()), 1.0)
+        self.assertEqual(min(ist, key=ist.get), "Lochleibung")
         # «Am knappsten ist der Druck unter der Platte»
         self.assertEqual(set(staende(daten, fuss).values()), {"erfuellt"})
         ist = urteile(daten, fuss)
@@ -225,12 +232,15 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(je["Oben ausgeklinkt"], {"erfuellt"})
         self.assertEqual(je["Beidseits ausgeklinkt"], {"erfuellt"})
         self.assertEqual(je["Ausklinkung zu kurz"], set())
+        self.assertEqual(je["Nebenträger an zwei Winkeln"], {"erfuellt", "offen"})
+        self.assertEqual(je["Zu schwacher Winkel"], {"verfehlt"})
+        self.assertEqual(je["Muttern auf der Ausrundung"], set())
         self.assertEqual(je["Zwei Winkel am Knotenblech"], {"erfuellt"})
         self.assertIn("offen", je["Winkel unter Druck"])
         self.assertEqual(je["Flachstahl am Knotenblech"], {"erfuellt"})
         self.assertIn("verfehlt", je["Zu wenige Schrauben"])
         self.assertEqual(je["Stab stösst an die Naht"], set())
-        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True] * 6)
+        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True] * 7)
 
 
 if __name__ == "__main__":

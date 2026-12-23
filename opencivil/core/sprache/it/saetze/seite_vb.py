@@ -94,4 +94,10 @@ SAETZE: Dict[str, str] = {
     "Woran die Platte geschraubt ist": "A che cosa è imbullonata [Stirnplatte:il]",
     "Was am Ende des Trägers wegfällt": "Che cosa viene tolto all’estremità [Träger:del]",
     "keine|ausklinkung": "nessuna",
+    "Auf einer oder auf beiden Seiten des Trägerstegs":
+        "Su uno o su entrambi i lati [Steg:del] [Träger:del]",
+    "Schenkel am Träger": "Lato contro [Träger:il]",
+    "Welcher Schenkel am Trägersteg liegt": "Quale lato è contro [Steg:il] [Träger:del]",
+    "Woran die Winkel geschraubt sind": "A che cosa sono bullonati [Winkelprofil:i]",
+    "Der Stahl der Winkel": "[Baustahl:Il] [Winkelprofil:dei]",
 }
