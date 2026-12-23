@@ -25,6 +25,10 @@ export const ZEICHEN = {
   'vb-paarung-stahl_holz': {
     pfade: ['M4 3v18 M4 9h6 M4 15h6', 'M10 5h11.5v14H10z', 'M12.5 9.5h6.5 M14.5 12h6 M12.5 14.5h6.5'],
   },
+  'vb-paarung-stahl_beton': {
+    pfade: ['M9 2v10 M15 2v10 M12 2v10', 'M5.5 12h13v2.5h-13z', 'M2.5 14.5h19v7h-19z',
+      'M6 18.4v.01 M11 17.6v.01 M14.5 19.4v.01 M18.5 17.8v.01'],
+  },
   'vb-art-fahnenblech': {
     pfade: ['M3 2v20 M6.5 2v20', 'M9 5h12.5 M9 19h12.5 M9 5v14', 'M6.5 7.5h8v9h-8',
       'M11.3 9.4v.01 M11.3 12v.01 M11.3 14.6v.01'],
@@ -33,6 +37,39 @@ export const ZEICHEN = {
   'vb-art-schlitzblech': {
     pfade: ['M8 3.5h13.5v17H8z', 'M11.5 3.5v17 M15.5 3.5v17'],
     flaechen: ['M2 10.6h16v2.8H2z'],
+  },
+  // Die Stütze auf ihrer Platte, darunter Mörtel und Beton.
+  'vb-art-stuetzenfuss': {
+    pfade: ['M8.5 2v11 M15.5 2v11', 'M2.5 17h19v5h-19z'],
+    flaechen: ['M4.5 13h15v2.4h-15z'],
+  },
+  // Die Stütze von oben, dann die Fussplatte und der Beton unter ihr.
+  'vb-stuetze': {
+    pfade: ['M4 5h16 M4 19h16 M12 5v14'],
+  },
+  'vb-fussplatte': {
+    pfade: ['M3 3h18v18H3z', 'M7 7.5h10 M7 16.5h10 M12 7.5v9'],
+  },
+  'vb-beton': {
+    pfade: ['M6 7h12 M2.5 11h19v10.5h-19z', 'M7 15v.01 M11.5 18.5v.01 M16 14.5v.01 M18 18.6v.01 M6.5 18.8v.01'],
+    flaechen: ['M6 3.6h12V7H6z'],
+  },
+  // Was V hält: die Fläche, auf der die Platte reibt, oder die Knagge im Beton.
+  'vb-schub': {
+    pfade: ['M4 8h16v4H4z', 'M3 15h18', 'M5 18.5l-2 3 M10 18.5l-2 3 M15 18.5l-2 3 M20 18.5l-2 3', 'M8 4h8 M13.5 2 16 4l-2.5 2'],
+  },
+  'vb-schub-reibung': {
+    pfade: ['M4 7h16v4H4z', 'M3 14h18', 'M5 17l-2 3 M10 17l-2 3 M15 17l-2 3 M20 17l-2 3'],
+  },
+  'vb-schub-knagge': {
+    pfade: ['M4 4h16v4H4z', 'M9 8v9h6V8', 'M2.5 11H9 M15 11h6.5'],
+  },
+  // Die Richtung von V am Grundriss der Stütze: längs des Stegs, längs der Flansche.
+  'vb-richtung-steg': {
+    pfade: ['M4 5v10 M20 5v10 M4 10h16', 'M6 20h12 M15.5 18 18 20l-2.5 2'],
+  },
+  'vb-richtung-flansch': {
+    pfade: ['M6 3h12 M6 15h12 M12 3v12', 'M6 20h12 M15.5 18 18 20l-2.5 2'],
   },
   // Das Holz von der Stirn, mit seinen Jahrringen.
   'vb-holz': {

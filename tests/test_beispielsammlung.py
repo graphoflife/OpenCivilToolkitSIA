@@ -33,7 +33,8 @@ OHNE_NACHWEISE = ("balkensysteme", "balkensysteme3d", "balkensysteme_analytisch"
                   "fachwerkmodelle", "erddruecke", "schnee_wind")
 
 #: Was mit Absicht nichts rechnet: es zeigt, was noch fehlt.
-NICHTS_ZU_RECHNEN = ("Kern ohne Querschnitt", "Zu nah am Rand", "Zu nah am Hirnholz")
+NICHTS_ZU_RECHNEN = ("Kern ohne Querschnitt", "Zu nah am Rand", "Zu nah am Hirnholz",
+                     "Zu kleine Fussplatte")
 
 #: Was am längsten rechnet, vergleicht je eine eigene Datei, damit sich die
 #: Tests auf die Kerne verteilen (tests.alle): die Querschnittsanalysen

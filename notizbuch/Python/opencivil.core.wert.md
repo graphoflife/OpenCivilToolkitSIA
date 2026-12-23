@@ -1,5 +1,5 @@
 ---
-erzeugt: 5169a6c38c51
+erzeugt: afa9bf3ec377
 art: modul
 tags: [modul]
 ---
@@ -351,6 +351,7 @@ def beschreibung(self) -> str
 - [[opencivil.nachweis.lagennachweis]]
 - [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.mindestbewehrung]]
+- [[opencivil.nachweis.oertliche_pressung]]
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.qa_holz]]
@@ -413,11 +414,13 @@ def beschreibung(self) -> str
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.stuetzmauer.unbewehrt]]
+- [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.diagrammdaten]]

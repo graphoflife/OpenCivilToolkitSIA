@@ -519,6 +519,10 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             T("Ein Stab 160 × 240 mm aus Brettschichtholz GL24h an einem Blech von 8 mm im "
               "Schlitz, mit zwölf Stabdübeln ⌀12, 110 kN Zug. Am knappsten sind die Stabdübel. "
               "Erfüllt."))),
+        Beispiel(T("Stützenfuss"), START, (
+            T("Eine Stütze HEB 200 auf einer Fussplatte 300 × 300 × 25 mm und 30 mm Mörtel, 1100 kN "
+              "Druck und 40 kN Querkraft. Die Reibung hält die Querkraft, und am knappsten ist der "
+              "Druck unter der Platte. Erfüllt."))),
         Beispiel(T("Nebenträger am Hauptträger"), PRUEF, (
             T("Ein IPE 360 am Steg eines IPE 500. Der Nebenträger endet vor den Flanschen, darum "
               "ist das Blech lang; zwei Lochreihen tragen das Moment, das daraus entsteht. "
@@ -568,6 +572,27 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel(T("Zu nah am Hirnholz"), PRUEF, (
             T("Die vordersten Stabdübel stehen nur 50 mm vom Hirnholz. So nah lässt die Norm sie "
               "nicht zu: der Anschluss rechnet nicht, und im Bild steht das Mass rot."))),
+        Beispiel(T("Stützenfuss mit Knagge"), PRUEF, (
+            T("Ein Stück HEB 100 unter der Fussplatte hält die Querkraft. Es gibt sie tiefer ab, "
+              "als sie ankommt: der Druck muss das Moment daraus aufnehmen. Mit wenig Druck geht "
+              "das nicht mehr, es bräuchte Anker, und der Nachweis bleibt grau.")),
+                 grau=("Druck unter der Fussplatte – Wenig Druck",)),
+        Beispiel(T("Stützenfuss über Kontakt"), PRUEF, (
+            T("Eine HEA 240, eben gesägt, steht auf ihrer Platte auf: die Naht hält nur noch quer. "
+              "Der Wind drückt längs der Flansche, und der Sockel ist kaum breiter als die Platte. "
+              "Erfüllt; die Mörtelfuge ist dicker als empfohlen."))),
+        Beispiel(T("Zu dünne Fussplatte"), PRUEF, (
+            T("Eine Platte von 12 mm biegt sich neben der Stütze weg und drückt nur auf einer "
+              "kleinen Fläche. Auch Naht und Reibung reichen nicht.")),
+                 verfehlt=("Druck unter der Fussplatte – Volle Last",
+                           "Querkraft am Fuss – Volle Last", "Kehlnähte am Fuss – Volle Last")),
+        Beispiel(T("Stützenfuss mit Zug"), PRUEF, (
+            T("Der Wind hebt die Stütze an. Das halten nur Anker im Beton, und die rechnet die App "
+              "nicht: der Nachweis bleibt grau und nennt den Grund.")),
+                 grau=("Druck unter der Fussplatte – Wind hebt ab",)),
+        Beispiel(T("Zu kleine Fussplatte"), PRUEF, (
+            T("Die Platte ist so breit wie die Stütze: für die Naht ringsum bleibt kein Platz. Der "
+              "Fuss rechnet nicht, und im Bild steht das Mass rot."))),
     ),
     "erdbeben": (
         Beispiel(T("Wohnhaus"), START, (

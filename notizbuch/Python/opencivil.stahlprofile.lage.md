@@ -1,5 +1,5 @@
 ---
-erzeugt: c4a54447e474
+erzeugt: 31a803868309
 art: modul
 tags: [modul]
 ---
@@ -198,7 +198,7 @@ einziges steht unten.
 - [[opencivil.stahlbau.schub]]
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlprofile.bleche]]
-- [[opencivil.verbindungen.arten.fahnenblech_bild]]
+- [[opencivil.verbindungen.zeichnung]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.qakatalog]]

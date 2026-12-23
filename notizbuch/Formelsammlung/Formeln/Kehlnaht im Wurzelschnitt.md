@@ -1,5 +1,5 @@
 ---
-erzeugt: f80fe9767731
+erzeugt: 8e935d285d82
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 6.3.2.2, (87)"
@@ -36,6 +36,7 @@ $$
 ## Themen
 
 - [[Kehlnaht]]
+- [[Kehlnähte am Fuss]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

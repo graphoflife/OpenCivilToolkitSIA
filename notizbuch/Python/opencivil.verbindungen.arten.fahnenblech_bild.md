@@ -1,5 +1,5 @@
 ---
-erzeugt: 989c5c6beee3
+erzeugt: ab3f060360c6
 art: modul
 tags: [modul]
 ---
@@ -31,14 +31,6 @@ def bild(f: 'Form') -> List[Sicht]
 
 Die Ansicht und darunter der Schnitt.
 
-### _umriss
-
-```python
-def _umriss(name: str, x: float, y: float, drehung: int=0) -> List[Punkt]
-```
-
-Der Umriss eines Profils, seine Mitte bei (x, y).
-
 ### _ende
 
 ```python
@@ -55,7 +47,6 @@ Wo der Träger im Bild abbricht.
 ## Braucht
 
 - [[opencivil.core.sprache]]
-- [[opencivil.stahlprofile.lage]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.zeichnung]]
 

@@ -189,6 +189,10 @@ def beispiel() -> Projekt:
     stab = projekt.verbindung(T("Zugstab am Schlitzblech"), art="schlitzblech",
                               holz=projekt.holz("GL24h").kennung)
     stab.kombination("GZT", V=0.0, N=110.0)
+    # Und eine Stütze auf ihrem Fundament: die Reibung hält die Querkraft
+    # -- grün; am knappsten ist der Druck unter der Platte.
+    fuss = projekt.verbindung(T("Stützenfuss"), art="stuetzenfuss", stuetzenfuss={"a": 6.0})
+    fuss.kombination("GZT", V=40.0, N=-1100.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

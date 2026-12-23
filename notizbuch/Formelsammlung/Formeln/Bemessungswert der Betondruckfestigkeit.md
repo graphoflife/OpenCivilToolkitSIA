@@ -1,5 +1,5 @@
 ---
-erzeugt: 2640e1fb642c
+erzeugt: 02d738e571c8
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 2.4.2.3, (2)"
@@ -32,6 +32,8 @@ $$
 
 - [[Beiwert der Parabel]]
 - [[Druckfestigkeit des unbewehrten Betons]]
+- [[Druckfestigkeit unter einer Fussplatte]]
+- [[Druckfestigkeit vor einer Knagge]]
 - [[Druckzonenhöhe aus dem Kräftegleichgewicht]]
 - [[Druckzonenhöhe im Stützstreifen]]
 - [[Erhöhte Druckfestigkeit]]

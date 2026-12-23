@@ -1,5 +1,5 @@
 ---
-erzeugt: 3173134346a3
+erzeugt: 8d3ac662ba5e
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.2.1.11, Figur 15"
@@ -8,30 +8,31 @@ normstelle: "SIA 262:2025, 4.2.1.11, Figur 15"
 > SIA 262:2025, 4.2.1.11, Figur 15
 
 $$
-a_1 = \min\left[B_y;\ h\right]
+a_1 = \min\left[L;\ H\right]
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $B_y$ | Länge der Sohle in y | m | Vorgabe |
-| $h$ | Höhe des Fundaments an der Stütze oder Wand | m | Vorgabe |
+| $L$ | Länge des Betons unter der Stütze, in der Richtung des Stegs | mm | Vorgabe |
+| $H$ | Höhe des Betons unter der Stütze | mm | Vorgabe |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-a_1 = \min\left[B_y;\ h\right] = \min\left[2.2\,\mathrm{m};\ 0.6\,\mathrm{m}\right] = 0.6\,\mathrm{m}
+a_1 = \min\left[L;\ H\right] = \min\left[1200\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 0.5\,\mathrm{m}
 $$
 
 ## Im Code
 
-- [[opencivil.fundament.konstruktiv#OertlichePressung.ein_teil|OertlichePressung.ein_teil]]
+- [[opencivil.nachweis.oertliche_pressung#beiwert_schreiben|beiwert_schreiben]]
 
 ## Themen
 
+- [[Verbindungen]]
 - [[Örtliche Pressung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

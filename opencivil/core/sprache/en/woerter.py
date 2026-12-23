@@ -232,6 +232,18 @@ WOERTER: Dict[str, Wort] = {
         "tension perpendicular to the grain", "tensions perpendicular to the grain", "",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Stützenfuss": Wort(
+        "column base", "column bases", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch (EN 1993-1-8: column bases)"),
+    "Fussplatte": Wort(
+        "base plate", "base plates", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; aus Stahl, die einer Stützmauer heisst «base slab»"),
+    "Knagge": Wort(
+        "shear key", "shear keys", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; auch «shear lug» oder «shear nib»"),
     "Rippe": Wort("rib", "ribs", "", quelle="Wikidata/Wikipedia-Sprachlinks (de→en/fr/it)"),
     "Gewölbe": Wort(
         "vault", "vaults", "",

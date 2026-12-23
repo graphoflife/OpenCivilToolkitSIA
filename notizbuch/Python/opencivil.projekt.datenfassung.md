@@ -1,5 +1,5 @@
 ---
-erzeugt: 2763ac95fb74
+erzeugt: f2eac19cddf4
 art: modul
 tags: [modul]
 ---
@@ -313,6 +313,17 @@ Der Uebergang zum Schlitzblech (2026-12-23): eine Verbindung hat eine
 zweite Art, mit ihrem Holz und einem eigenen Teil fuer ihre Masse, eine
 Kombination dazu ein Moment und ob sie stossartig ist. Einer alten Datei
 fehlen sie: ihre Verbindungen bleiben Fahnenbleche ohne Moment.
+
+### verbindungen_auf_beton
+
+```python
+def verbindungen_auf_beton(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum Stuetzenfuss (2026-12-23): eine Verbindung hat eine
+dritte Art, mit dem Stahl der Stuetze, dem Beton und einem eigenen Teil
+fuer ihre Masse. Einer alten Datei fehlen sie: ihre Verbindungen bleiben,
+was sie sind.
 
 ### angegebene_datenfassung
 

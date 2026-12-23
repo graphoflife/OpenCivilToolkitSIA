@@ -1,6 +1,6 @@
 # Beispiel
 
-481 Berechnungen ausgeführt, 630 Werte bestimmt.
+496 Berechnungen ausgeführt, 644 Werte bestimmt.
 
 ## Herleitung
 
@@ -4816,6 +4816,288 @@ $$
 
 $$
 \alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{76.4\,\mathrm{N}/\mathrm{mm}^{2}} = 4.43 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Stützenfuss: Stützenfuss
+
+**Länge der Fussplatte, in der Richtung des Stegs**
+
+$$
+h_p = 300\,\mathrm{mm}
+$$
+
+**Breite der Fussplatte, in der Richtung der Flansche**
+
+$$
+b_p = 300\,\mathrm{mm}
+$$
+
+**Dicke der Fussplatte**
+
+$$
+t = 25\,\mathrm{mm}
+$$
+
+**Dicke der Kehlnaht rings um die Stütze**
+
+$$
+a = 6\,\mathrm{mm}
+$$
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Dicke der Mörtelfuge** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 30\,\mathrm{mm}
+$$
+
+**Druckfestigkeit des Mörtels, charakteristisch** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Länge des Betons unter der Stütze, in der Richtung des Stegs**
+
+$$
+L = 1200\,\mathrm{mm}
+$$
+
+**Breite des Betons unter der Stütze, in der Richtung der Flansche**
+
+$$
+B = 1200\,\mathrm{mm}
+$$
+
+**Höhe des Betons unter der Stütze**
+
+$$
+H = 500\,\mathrm{mm}
+$$
+
+**Reibbeiwert zwischen Fussplatte und Mörtel** *(nach Vorgabe)*
+
+$$
+\mu = 0.2
+$$
+
+#### Form
+
+HEB 200 auf einer Fussplatte 300 × 300 × 25 mm, auf 30 mm Mörtel. N und V gelten an der Unterkante der Platte.
+
+**Seite der Verteilfläche** *(SIA 262:2025, 4.2.1.11, Figur 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[1200\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 0.5\,\mathrm{m}
+$$
+
+**Fläche der Fussplatte**
+
+$$
+A_{c0} = 0.09\,\mathrm{m}^{2}
+$$
+
+**Verteilfläche, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, Figur 15)*
+
+$$
+A_{c1} = 0.25\,\mathrm{m}^{2}
+$$
+
+**Beiwert der örtlichen Pressung** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.25\,\mathrm{m}^{2}}{0.09\,\mathrm{m}^{2}}}\right]\right] = 1.667
+$$
+
+> **Annahme:** Die Querzugkräfte unter der Stütze nehmen Querdruck oder Bewehrung auf, wie 4.2.1.11 es verlangt.
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was unter der Platte drücken darf: Beton oder Mörtel** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[1.667 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**So weit neben Flansch und Steg drückt die Platte, elastisch** *(nach Vorgabe)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 25\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 61.6\,\mathrm{mm}
+$$
+
+**Streifen unter einem Flansch, Länge** *(nach Vorgabe)*
+
+$$
+b_f = \min\left[b_p;\ b + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot 61.6\,\mathrm{mm}\right] = 300\,\mathrm{mm}
+$$
+
+**Streifen unter einem Flansch, Tiefe** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  d_f &= t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 15\,\mathrm{mm} + \min\left[61.6\,\mathrm{mm};\ \frac{300\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] + \min\left[61.6\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 126.6\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Streifen unter dem Steg, Breite** *(nach Vorgabe)*
+
+$$
+b_s = \min\left[b_f;\ t_w + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 9\,\mathrm{mm} + 2 \cdot 61.6\,\mathrm{mm}\right] = 132.2\,\mathrm{mm}
+$$
+
+**Streifen unter dem Steg, Länge zwischen den Flanschstreifen** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  l_s &= h - 2 \cdot t_f - 2 \cdot \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot \min\left[61.6\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 46.8\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Wirksame Fläche** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  A_{eff} &= 2 \cdot b_f \cdot d_f + b_s \cdot l_s \\
+  &= 2 \cdot 300\,\mathrm{mm} \cdot 126.6\,\mathrm{mm} + 132.2\,\mathrm{mm} \cdot 46.8\,\mathrm{mm} \\
+  &= 82144\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Naht rings um die Stütze**
+
+$$
+\begin{aligned}
+  U_w &= 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r \\
+  &= 4 \cdot 200\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} - 2 \cdot 9\,\mathrm{mm} - \left(8 - 2 \cdot \pi\right) \cdot 18\,\mathrm{mm} \\
+  &= 1151\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Naht in der Richtung von V: beidseits des Stegs**
+
+$$
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right) = 2 \cdot \left(200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) = 268\,\mathrm{mm}
+$$
+
+#### Nicht geprüft
+
+Die Anker: sie halten den Fuss beim Montieren und zählen hier nicht.
+
+Die Stütze selbst, auch ihr Knicken.
+
+Das Fundament selbst: Biegung, Durchstanzen und die Bewehrung gegen den Querzug unter der Platte.
+
+Ermüdung, Erdbeben und Brand.
+
+### Druck unter der Fussplatte
+
+#### Druck unter der Fussplatte – GZT
+
+**Was die wirksame Fläche trägt** *(nach Vorgabe)*
+
+$$
+N_{Rd} = A_{eff} \cdot f_{Rd} = 82144\,\mathrm{mm}^{2} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 1525.1\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+N_{Ed} = 1100\,\mathrm{kN} \quad \le \quad N_{Rd} = 1525.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1525.1\,\mathrm{kN}}{1100\,\mathrm{kN}} = 1.39 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Querkraft am Fuss
+
+#### Querkraft am Fuss – GZT
+
+**Reibung unter der Fussplatte, mit dem Druck dieser Kombination** *(nach Vorgabe)*
+
+$$
+V_{Rd} = \mu \cdot N_{Ed} = 0.2 \cdot 1100\,\mathrm{kN} = 220\,\mathrm{kN}
+$$
+
+**Querkraft gegen Reibung**
+
+$$
+V_{Ed} = 40\,\mathrm{kN} \quad \le \quad V_{Rd} = 220\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{220\,\mathrm{kN}}{40\,\mathrm{kN}} = 5.50 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Kehlnähte am Fuss
+
+#### Kehlnähte am Fuss – GZT
+
+**Normalkraft je Länge, auf die Naht ringsum** *(nach Vorgabe)*
+
+$$
+q_{N,Ed} = \frac{N_{Ed}}{U_w} = \frac{1100\,\mathrm{kN}}{1151\,\mathrm{mm}} = 956\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Querkraft je Länge, auf die Nähte in ihrer Richtung** *(nach Vorgabe)*
+
+$$
+q_{V,Ed} = \frac{V_{Ed}}{l_V} = \frac{40\,\mathrm{kN}}{268\,\mathrm{mm}} = 149\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultierende je Länge** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{N,Ed}\right)^{2} + \left(q_{V,Ed}\right)^{2}} = \sqrt{\left(956\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(149\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 967\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft je Länge gegen Widerstand der Naht**
+
+$$
+F_{Ed} = 967\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{967\,\mathrm{N}/\mathrm{mm}} = 1.52 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Grundbruch: Fundament Stütze
@@ -12406,6 +12688,78 @@ $$
 K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1}
 $$
 
+**Seite der Verteilfläche** *(SIA 262:2025, 4.2.1.11, Figur 15)*
+
+$$
+a_1 = \min\left[L;\ H\right]
+$$
+
+**Beiwert der örtlichen Pressung** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right]
+$$
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+f_{cd,m} = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c}
+$$
+
+**Was unter der Platte drücken darf: Beton oder Mörtel** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right]
+$$
+
+**So weit neben Flansch und Steg drückt die Platte, elastisch** *(nach Vorgabe)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}}
+$$
+
+**Streifen unter einem Flansch, Länge** *(nach Vorgabe)*
+
+$$
+b_f = \min\left[b_p;\ b + 2 \cdot c\right]
+$$
+
+**Streifen unter einem Flansch, Tiefe** *(nach Vorgabe)*
+
+$$
+d_f = t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right]
+$$
+
+**Streifen unter dem Steg, Breite** *(nach Vorgabe)*
+
+$$
+b_s = \min\left[b_f;\ t_w + 2 \cdot c\right]
+$$
+
+**Streifen unter dem Steg, Länge zwischen den Flanschstreifen** *(nach Vorgabe)*
+
+$$
+l_s = h - 2 \cdot t_f - 2 \cdot \min\left[c;\ \frac{h}{2} - t_f\right]
+$$
+
+**Wirksame Fläche** *(nach Vorgabe)*
+
+$$
+A_{eff} = 2 \cdot b_f \cdot d_f + b_s \cdot l_s
+$$
+
+**Naht rings um die Stütze**
+
+$$
+U_w = 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r
+$$
+
+**Naht in der Richtung von V: beidseits des Stegs**
+
+$$
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right)
+$$
+
 ### Abscheren der Schrauben
 
 **Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
@@ -12604,6 +12958,36 @@ $$
 
 $$
 R_{v,d} = \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot \Sigma t \cdot l
+$$
+
+### Druck unter der Fussplatte
+
+**Was die wirksame Fläche trägt** *(nach Vorgabe)*
+
+$$
+N_{Rd} = A_{eff} \cdot f_{Rd}
+$$
+
+### Querkraft am Fuss
+
+**Reibung unter der Fussplatte, mit dem Druck dieser Kombination** *(nach Vorgabe)*
+
+$$
+V_{Rd} = \mu \cdot N_{Ed}
+$$
+
+### Kehlnähte am Fuss
+
+**Normalkraft je Länge, auf die Naht ringsum** *(nach Vorgabe)*
+
+$$
+q_{N,Ed} = \frac{N_{Ed}}{U_w}
+$$
+
+**Querkraft je Länge, auf die Nähte in ihrer Richtung** *(nach Vorgabe)*
+
+$$
+q_{V,Ed} = \frac{V_{Ed}}{l_V}
 $$
 
 ### Fundament
@@ -13838,6 +14222,26 @@ $$
 
 > **Hinweis:** Querzug im Holz – GZT: Keine Einwirkung → kein Nachweis.
 
+### Stützenfuss
+
+**Angaben zur Verbindung**
+
+$$
+h_p = 300\,\mathrm{mm} \qquad b_p = 300\,\mathrm{mm} \qquad t = 25\,\mathrm{mm} \qquad a = 6\,\mathrm{mm} \qquad t_m = 30\,\mathrm{mm} \qquad \mu = 0.2
+$$
+
+**Was wo wirkt**
+
+| Kombination | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | M aus der Knagge [kNm] |
+| :--- | ---: | ---: | ---: |
+| GZT | $-1100.0$ | $40.0$ | $0.00$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Druck unter der Fussplatte | GZT | $N_{Rd} = 1525.1\,\mathrm{kN}$ | $N_{Ed} = 1100.0\,\mathrm{kN}$ | $1.39$ |
+| Querkraft am Fuss | GZT | $V_{Rd} = 220.0\,\mathrm{kN}$ | $V_{Ed} = 40.0\,\mathrm{kN}$ | $5.50$ |
+| Kehlnähte am Fuss | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 967\,\mathrm{N}/\mathrm{mm}$ | $1.52$ |
+
 ### Fundament Stütze
 
 **Angaben zum Fundament**
@@ -14756,3 +15160,17 @@ Alle geführten Nachweise sind erfüllt.
 | Hintereinander, längs der Faser | $n_2$ | $4$ |  | Vorgabe |
 | Dicke eines Schlitzblechs | $t$ | $8$ | mm | Vorgabe |
 | Vom Gelenk bis zum Hirnholz | $u$ | $20$ | mm | Vorgabe |
+| Breite des Betons unter der Stütze, in der Richtung der Flansche | $B$ | $1200$ | mm | Vorgabe |
+| Höhe des Betons unter der Stütze | $H$ | $500$ | mm | Vorgabe |
+| Länge des Betons unter der Stütze, in der Richtung des Stegs | $L$ | $1200$ | mm | Vorgabe |
+| Dicke der Kehlnaht rings um die Stütze | $a$ | $6$ | mm | Vorgabe |
+| Breite der Fussplatte, in der Richtung der Flansche | $b_p$ | $300$ | mm | Vorgabe |
+| Druckfestigkeit des Mörtels, charakteristisch | $f_{ck,m}$ | $50$ | N/mm² | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Länge der Fussplatte, in der Richtung des Stegs | $h_p$ | $300$ | mm | Vorgabe |
+| Reibbeiwert zwischen Fussplatte und Mörtel | $\mu$ | $0.2$ |  | Vorgabe |
+| Erfüllungsgrad Druck unter der Fussplatte – GZT | $\alpha_{N,\text{GZT}}$ | $1.39$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte am Fuss – GZT | $\alpha_{Fw,\text{GZT}}$ | $1.52$ |  | berechnet |
+| Erfüllungsgrad Querkraft am Fuss – GZT | $\alpha_{V,\text{GZT}}$ | $5.50$ |  | berechnet |
+| Dicke der Fussplatte | $t$ | $25$ | mm | Vorgabe |
+| Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |

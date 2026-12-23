@@ -18,7 +18,14 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from opencivil.stahlprofile.lage import Profillage
+
 Punkt = Tuple[float, float]
+
+
+def umriss(name: str, x: float, y: float, drehung: int = 0) -> List[Punkt]:
+    """Der Umriss eines Profils, seine Mitte bei (x, y) -- um 90° gedreht liegt der Steg längs x."""
+    return [(a + x, b + y) for a, b in Profillage(name, drehung=drehung).umrisse[0]]
 
 
 class Rolle(Enum):
@@ -29,6 +36,11 @@ class Rolle(Enum):
     BLECH = "blech"
     HOLZ = "holz"
     SCHLITZ = "schlitz"
+    BETON = "beton"
+    MOERTEL = "moertel"
+    WIRKSAM = "wirksam"
+    """Die Fläche, die unter einer Platte wirklich drückt."""
+
     NAHT = "naht"
     SCHRAUBE = "schraube"
     """Auch ein Stabdübel."""

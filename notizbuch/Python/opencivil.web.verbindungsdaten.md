@@ -1,5 +1,5 @@
 ---
-erzeugt: 455149033930
+erzeugt: ba5baa4784c2
 art: modul
 tags: [modul]
 ---
@@ -48,7 +48,15 @@ Was die Zeichnung einer Verbindung braucht.
 def _legende(verbindung: Any, befund: Verbindungsbefund) -> List[list]
 ```
 
-Der Hebelarm, und in welcher Kombination eine Schraube oder ein Stabdübel am meisten bekommt.
+Was unter dem Bild steht, je Art – ohne Rechnung nichts.
+
+### _am_meisten
+
+```python
+def _am_meisten(verbindung: Any, befund: Verbindungsbefund, wirkt: Callable[[Any], Schnittkraefte]) -> Optional[Dict[str, Any]]
+```
+
+In welcher Kombination eine Schraube oder ein Stabdübel am meisten bekommt, und wie viel.
 
 ### katalog
 
@@ -60,6 +68,10 @@ Die Wahlen einer Verbindung – je ein Schalter –, zuerst ihre Paarungen,
 je mit ihren Arten, dann je Art die eigenen; die Reihen mit I-Profilen und
 die Hilfe.
 
+
+## Konstanten
+
+- `_LEGENDEN = {Fahnenblech: _an_schrauben, Schlitzblech: _am_holz, Stuetzenfuss: _a…` – Je Art, was unter ihrem Bild steht.
 
 ## Braucht
 
@@ -74,6 +86,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.hilfe]]

@@ -556,4 +556,11 @@ SAETZE: Dict[str, str] = {
         "[Stabdübel:Un] riceve di più in «{name}»: {F}, con {M} in tutti insieme.",
     "Der Hebelarm vom Gelenk zu den Stabdübeln ist {z}.":
         "[Hebelarm:Il] tra [Gelenk:il] e [Stabdübel:i] è {z}.",
+    (
+        "Hervorgehoben ist die Fläche, die drückt: neben Flansch und Steg reicht sie höchstens {c}"
+        " weit."):
+        (
+            "Evidenziata è l’area che preme: accanto [Flansch:al] e [Steg:al] si estende al "
+            "massimo per {c}."),
+    "In der Mitte belastet trägt sie {N}.": "Caricata al centro, porta {N}.",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1b6c4d8d7d55
+erzeugt: 71eb88fc9e8f
 art: modul
 tags: [modul]
 ---
@@ -186,6 +186,8 @@ Ein Profil aus Vollstahl aus den Zahlen seines Namens, `teile` – siehe [[openc
 - [[opencivil.stahlprofile.bleche]]
 - [[opencivil.stahlprofile.lage]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.fuss]]
 - [[opencivil.verbund.querschnitt]]
 - [[opencivil.verbund.stuetze]]
 - [[opencivil.web.katalogdaten]]

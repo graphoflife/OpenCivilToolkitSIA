@@ -1,5 +1,5 @@
 ---
-erzeugt: 6b1942224550
+erzeugt: 1c72608c6ae0
 art: modul
 tags: [modul]
 ---
@@ -65,8 +65,8 @@ Was die Prozedur einer Verbindung findet – ohne `bausteine`, wo die Masse nich
 - `form: Any`
 - `meldungen: List[str] = field(default_factory=list)` – Warum sie nicht rechnet.
 - `hinweise: List[str] = field(default_factory=list)`
-- `bausteine: Optional[Bausteine] = None`
-- `wirkungen: Dict[str, Wirkung] = field(default_factory=dict)` – Je Kennung einer Kombination, was sie bewirkt.
+- `bausteine: Union[Bausteine, Fuss, None] = None`
+- `wirkungen: Dict[str, Union[Wirkung, Fusswirkung]] = field(default_factory=dict)` – Je Kennung einer Kombination, was sie bewirkt.
 - `je_blech: float = 1.0` – Welcher Teil der Kräfte im am stärksten belasteten Blech wirkt – eins, wo es nur eines gibt.
 - `biegt_den_steg: bool = False` – Ob das Gelenk so liegt, dass die Naht ein Moment in den Steg bringen muss.
 
@@ -86,7 +86,7 @@ class Kraftspalte(NamedTuple)
 Eine Spalte der Tabelle, was in einer Kombination wo wirkt.
 
 - `kopf: Zelle`
-- `kraft: Callable[[Wirkung], float]` – N oder Nm.
+- `kraft: Callable[[Any], float]` – N oder Nm.
 - `stellen: int = 1`
 
 ### Verbindung
@@ -203,6 +203,7 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.verbindungen.bausteine]]
+- [[opencivil.verbindungen.fuss]]
 - [[opencivil.verbindungen.nachweise]]
 
 ## Gebraucht von
@@ -212,5 +213,6 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.verbindungsdaten]]

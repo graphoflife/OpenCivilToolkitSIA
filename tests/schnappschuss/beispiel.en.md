@@ -1,6 +1,6 @@
 # Beispiel
 
-481 calculations carried out, 630 values determined.
+496 calculations carried out, 644 values determined.
 
 ## Derivation
 
@@ -4816,6 +4816,288 @@ $$
 
 $$
 \alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{76.4\,\mathrm{N}/\mathrm{mm}^{2}} = 4.43 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Column base: Column base
+
+**Length of the base plate, in the direction of the web**
+
+$$
+h_p = 300\,\mathrm{mm}
+$$
+
+**Width of the base plate, in the direction of the flanges**
+
+$$
+b_p = 300\,\mathrm{mm}
+$$
+
+**Thickness of the base plate**
+
+$$
+t = 25\,\mathrm{mm}
+$$
+
+**Throat thickness of the fillet weld all around the column**
+
+$$
+a = 6\,\mathrm{mm}
+$$
+
+**Tensile strength of the weld metal** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Thickness of the mortar joint** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 30\,\mathrm{mm}
+$$
+
+**Compressive strength of the mortar, characteristic** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Length of the concrete under the column, in the direction of the web**
+
+$$
+L = 1200\,\mathrm{mm}
+$$
+
+**Width of the concrete under the column, in the direction of the flanges**
+
+$$
+B = 1200\,\mathrm{mm}
+$$
+
+**Depth of the concrete under the column**
+
+$$
+H = 500\,\mathrm{mm}
+$$
+
+**Friction coefficient between base plate and mortar** *(by default)*
+
+$$
+\mu = 0.2
+$$
+
+#### Shape
+
+HEB 200 on a base plate 300 × 300 × 25 mm, on 30 mm of mortar. N and V apply at the underside of the base plate.
+
+**Side of the distribution area** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[1200\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 0.5\,\mathrm{m}
+$$
+
+**Area of the base plate**
+
+$$
+A_{c0} = 0.09\,\mathrm{m}^{2}
+$$
+
+**Distribution area, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+A_{c1} = 0.25\,\mathrm{m}^{2}
+$$
+
+**Local pressure coefficient** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.25\,\mathrm{m}^{2}}{0.09\,\mathrm{m}^{2}}}\right]\right] = 1.667
+$$
+
+> **Assumption:** Transverse compression or reinforcement takes up the transverse tension below the column, as 4.2.1.11 requires.
+
+**Compressive strength of the mortar, calculated like concrete** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Permitted pressure under the base plate: concrete or mortar** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[1.667 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**How far beside flange and web the base plate presses, elastically** *(by default)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 25\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 61.6\,\mathrm{mm}
+$$
+
+**Strip under one flange, length** *(by default)*
+
+$$
+b_f = \min\left[b_p;\ b + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot 61.6\,\mathrm{mm}\right] = 300\,\mathrm{mm}
+$$
+
+**Strip under one flange, depth** *(by default)*
+
+$$
+\begin{aligned}
+  d_f &= t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 15\,\mathrm{mm} + \min\left[61.6\,\mathrm{mm};\ \frac{300\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] + \min\left[61.6\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 126.6\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Strip under the web, width** *(by default)*
+
+$$
+b_s = \min\left[b_f;\ t_w + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 9\,\mathrm{mm} + 2 \cdot 61.6\,\mathrm{mm}\right] = 132.2\,\mathrm{mm}
+$$
+
+**Strip under the web, length between the strips of the flanges** *(by default)*
+
+$$
+\begin{aligned}
+  l_s &= h - 2 \cdot t_f - 2 \cdot \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot \min\left[61.6\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 46.8\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Effective area** *(by default)*
+
+$$
+\begin{aligned}
+  A_{eff} &= 2 \cdot b_f \cdot d_f + b_s \cdot l_s \\
+  &= 2 \cdot 300\,\mathrm{mm} \cdot 126.6\,\mathrm{mm} + 132.2\,\mathrm{mm} \cdot 46.8\,\mathrm{mm} \\
+  &= 82144\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Weld all around the column**
+
+$$
+\begin{aligned}
+  U_w &= 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r \\
+  &= 4 \cdot 200\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} - 2 \cdot 9\,\mathrm{mm} - \left(8 - 2 \cdot \pi\right) \cdot 18\,\mathrm{mm} \\
+  &= 1151\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Weld in the direction of V: on both sides of the web**
+
+$$
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right) = 2 \cdot \left(200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) = 268\,\mathrm{mm}
+$$
+
+#### Not verified
+
+The anchor bolts: they hold the base during erection and do not count here.
+
+The column itself, including its flexural buckling.
+
+The foundation itself: bending, punching shear and the reinforcement against the transverse tension under the base plate.
+
+Fatigue, earthquake and fire.
+
+### Compression under the base plate
+
+#### Compression under the base plate – GZT
+
+**What the effective area carries** *(by default)*
+
+$$
+N_{Rd} = A_{eff} \cdot f_{Rd} = 82144\,\mathrm{mm}^{2} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 1525.1\,\mathrm{kN}
+$$
+
+**Compression against resistance**
+
+$$
+N_{Ed} = 1100\,\mathrm{kN} \quad \le \quad N_{Rd} = 1525.1\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1525.1\,\mathrm{kN}}{1100\,\mathrm{kN}} = 1.39 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Shear force at the base
+
+#### Shear force at the base – GZT
+
+**Friction under the base plate, with the compression of this combination** *(by default)*
+
+$$
+V_{Rd} = \mu \cdot N_{Ed} = 0.2 \cdot 1100\,\mathrm{kN} = 220\,\mathrm{kN}
+$$
+
+**Shear force against friction**
+
+$$
+V_{Ed} = 40\,\mathrm{kN} \quad \le \quad V_{Rd} = 220\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{220\,\mathrm{kN}}{40\,\mathrm{kN}} = 5.50 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Fillet welds at the base
+
+#### Fillet welds at the base – GZT
+
+**Axial force per length, on the weld all around** *(by default)*
+
+$$
+q_{N,Ed} = \frac{N_{Ed}}{U_w} = \frac{1100\,\mathrm{kN}}{1151\,\mathrm{mm}} = 956\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Shear force per length, on the welds in its direction** *(by default)*
+
+$$
+q_{V,Ed} = \frac{V_{Ed}}{l_V} = \frac{40\,\mathrm{kN}}{268\,\mathrm{mm}} = 149\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultant per length** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{N,Ed}\right)^{2} + \left(q_{V,Ed}\right)^{2}} = \sqrt{\left(956\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(149\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 967\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured through the throat** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured along the leg** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length against resistance of the weld**
+
+$$
+F_{Ed} = 967\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{967\,\mathrm{N}/\mathrm{mm}} = 1.52 \quad \Rightarrow \quad \text{satisfied}
 $$
 
 ### Bearing capacity failure: Fundament Stütze
@@ -12406,6 +12688,78 @@ $$
 K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1}
 $$
 
+**Side of the distribution area** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+a_1 = \min\left[L;\ H\right]
+$$
+
+**Local pressure coefficient** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right]
+$$
+
+**Compressive strength of the mortar, calculated like concrete** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+f_{cd,m} = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c}
+$$
+
+**Permitted pressure under the base plate: concrete or mortar** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right]
+$$
+
+**How far beside flange and web the base plate presses, elastically** *(by default)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}}
+$$
+
+**Strip under one flange, length** *(by default)*
+
+$$
+b_f = \min\left[b_p;\ b + 2 \cdot c\right]
+$$
+
+**Strip under one flange, depth** *(by default)*
+
+$$
+d_f = t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right]
+$$
+
+**Strip under the web, width** *(by default)*
+
+$$
+b_s = \min\left[b_f;\ t_w + 2 \cdot c\right]
+$$
+
+**Strip under the web, length between the strips of the flanges** *(by default)*
+
+$$
+l_s = h - 2 \cdot t_f - 2 \cdot \min\left[c;\ \frac{h}{2} - t_f\right]
+$$
+
+**Effective area** *(by default)*
+
+$$
+A_{eff} = 2 \cdot b_f \cdot d_f + b_s \cdot l_s
+$$
+
+**Weld all around the column**
+
+$$
+U_w = 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r
+$$
+
+**Weld in the direction of V: on both sides of the web**
+
+$$
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right)
+$$
+
 ### Shearing of the bolts
 
 **Component along the girder, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -12604,6 +12958,36 @@ $$
 
 $$
 R_{v,d} = \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot \Sigma t \cdot l
+$$
+
+### Compression under the base plate
+
+**What the effective area carries** *(by default)*
+
+$$
+N_{Rd} = A_{eff} \cdot f_{Rd}
+$$
+
+### Shear force at the base
+
+**Friction under the base plate, with the compression of this combination** *(by default)*
+
+$$
+V_{Rd} = \mu \cdot N_{Ed}
+$$
+
+### Fillet welds at the base
+
+**Axial force per length, on the weld all around** *(by default)*
+
+$$
+q_{N,Ed} = \frac{N_{Ed}}{U_w}
+$$
+
+**Shear force per length, on the welds in its direction** *(by default)*
+
+$$
+q_{V,Ed} = \frac{V_{Ed}}{l_V}
 $$
 
 ### Foundation
@@ -13838,6 +14222,26 @@ $$
 
 > **Note:** Tension perpendicular to the grain in the timber – GZT: No action → no verification.
 
+### Column base
+
+**Data for the connection**
+
+$$
+h_p = 300\,\mathrm{mm} \qquad b_p = 300\,\mathrm{mm} \qquad t = 25\,\mathrm{mm} \qquad a = 6\,\mathrm{mm} \qquad t_m = 30\,\mathrm{mm} \qquad \mu = 0.2
+$$
+
+**What acts where**
+
+| Combination | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | M from the shear key [kNm] |
+| :--- | ---: | ---: | ---: |
+| GZT | $-1100.0$ | $40.0$ | $0.00$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compression under the base plate | GZT | $N_{Rd} = 1525.1\,\mathrm{kN}$ | $N_{Ed} = 1100.0\,\mathrm{kN}$ | $1.39$ |
+| Shear force at the base | GZT | $V_{Rd} = 220.0\,\mathrm{kN}$ | $V_{Ed} = 40.0\,\mathrm{kN}$ | $5.50$ |
+| Fillet welds at the base | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 967\,\mathrm{N}/\mathrm{mm}$ | $1.52$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -14756,3 +15160,17 @@ All verifications performed are satisfied.
 | One behind the other, parallel to the grain | $n_2$ | $4$ |  | Default |
 | Thickness of a slotted-in plate | $t$ | $8$ | mm | Default |
 | From the hinge to the end grain | $u$ | $20$ | mm | Default |
+| Width of the concrete under the column, in the direction of the flanges | $B$ | $1200$ | mm | Default |
+| Depth of the concrete under the column | $H$ | $500$ | mm | Default |
+| Length of the concrete under the column, in the direction of the web | $L$ | $1200$ | mm | Default |
+| Throat thickness of the fillet weld all around the column | $a$ | $6$ | mm | Default |
+| Width of the base plate, in the direction of the flanges | $b_p$ | $300$ | mm | Default |
+| Compressive strength of the mortar, characteristic | $f_{ck,m}$ | $50$ | N/mm² | Default |
+| Tensile strength of the weld metal | $f_{uE}$ | $510$ | N/mm² | Default |
+| Length of the base plate, in the direction of the web | $h_p$ | $300$ | mm | Default |
+| Friction coefficient between base plate and mortar | $\mu$ | $0.2$ |  | Default |
+| Degree of compliance Compression under the base plate – GZT | $\alpha_{N,\text{GZT}}$ | $1.39$ |  | calculated |
+| Degree of compliance Fillet welds at the base – GZT | $\alpha_{Fw,\text{GZT}}$ | $1.52$ |  | calculated |
+| Degree of compliance Shear force at the base – GZT | $\alpha_{V,\text{GZT}}$ | $5.50$ |  | calculated |
+| Thickness of the base plate | $t$ | $25$ | mm | Default |
+| Thickness of the mortar joint | $t_m$ | $30$ | mm | Default |

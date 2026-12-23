@@ -595,4 +595,278 @@ SAETZE: Dict[str, str] = {
         (
             "several in one row each carry less, so one more row helps more than one more "
             "[Stabdübel:sg] in every row"),
+    "Fussplatte|stahl": "[Fussplatte:Sg]",
+    "Dicke der Fussplatte|stahl": "Thickness of the [Fussplatte:sg]",
+    "Am Rand": "Near the [Rand:sg]",
+    "Am Zylinder, aus dem Datenblatt; mindestens 20 N/mm²":
+        "On the cylinder, from the data sheet; at least 20 N/mm²",
+    "Ansicht, in der Richtung von V": "Elevation, in the direction of V",
+    "Beton vor der Knagge": "[Beton:Sg] in front of the [Knagge:sg]",
+    "Breite der Fussplatte, in der Richtung der Flansche":
+        "Width of the [Fussplatte:sg], in the direction of the [Flansch:pl]",
+    "Breite der Platte": "Width of the [Fussplatte:sg]",
+    "Breite des Betons": "Width of the [Beton:sg]",
+    "Breite des Betons unter der Stütze, in der Richtung der Flansche":
+        "Width of the [Beton:sg] under the [Stütze:sg], in the direction of the [Flansch:pl]",
+    (
+        "Darunter eine Knagge aus {profil}, ihr Steg in der Richtung von V, aus dem Stahl der "
+        "Platte."):
+        (
+            "Below it [Knagge:a] made of {profil}, its [Steg:sg] in the direction of V, in the "
+            "steel of the [Fussplatte:sg]."),
+    "Das Ende der Stütze ist eben gesägt und liegt auf: die Naht hält nur noch quer":
+        (
+            "The end of the [Stütze:sg] is sawn flat and rests on it: the [Naht:sg] only holds "
+            "sideways"),
+    (
+        "Das Fundament selbst: Biegung, Durchstanzen und die Bewehrung gegen den Querzug unter der"
+        " Platte."):
+        (
+            "The [Fundament:sg] itself: [Biegung:sg], [Durchstanzen:sg] and the [Bewehrung:sg] "
+            "against the transverse tension under the [Fussplatte:sg]."),
+    "Der Ausbruch der Betonkante vor der Knagge, und wie der Beton ihre Kraft weiter trägt.":
+        (
+            "The breakout of the [Beton:sg] [Kante:sg] in front of the [Knagge:sg], and how the "
+            "[Beton:sg] carries its force further."),
+    "Der Beton ist schmaler als die Fussplatte: {zeichen} muss mindestens {ab:.0f} mm sein.":
+        (
+            "The [Beton:sg] is narrower than the [Fussplatte:sg]: {zeichen} must be at least "
+            "{ab:.0f} mm."),
+    (
+        "Der Druck geht über Kontakt in die Fussplatte: das Ende der Stütze liegt eben auf "
+        "({stelle})."):
+        (
+            "The compression goes into the [Fussplatte:sg] by contact: the end of the [Stütze:sg] "
+            "rests flat on it ({stelle})."),
+    "Der Mörtel gehört dazu, zählt aber nicht": "The [Mörtel:sg] is included, but does not count",
+    "Dicke der Kehlnaht rings um die Knagge":
+        "Throat thickness of the [Kehlnaht:sg] all around the [Knagge:sg]",
+    "Dicke der Kehlnaht rings um die Stütze":
+        "Throat thickness of the [Kehlnaht:sg] all around the [Stütze:sg]",
+    "Dicke der Mörtelfuge": "Thickness of the [Mörtel:sg] joint",
+    "Dicke der Platte": "Thickness of the [Fussplatte:sg]",
+    "Die Anker: sie halten den Fuss beim Montieren und zählen hier nicht.":
+        "The anchor [Schraube:pl]: they hold the base during erection and do not count here.",
+    (
+        "Die Aussparung um die Knagge ist mit dem Mörtel vergossen, und der Beton nimmt ihre Kraft"
+        " mit seiner Bewehrung auf ({stelle})."):
+        (
+            "The pocket around the [Knagge:sg] is filled with the [Mörtel:sg], and the [Beton:sg] "
+            "takes its force with its [Bewehrung:sg] ({stelle})."),
+    (
+        "Die Fussplatte ist zu klein: {zeichen} muss für {profil} und ihre Naht mindestens "
+        "{ab:.0f} mm sein."):
+        (
+            "The [Fussplatte:sg] is too small: {zeichen} must be at least {ab:.0f} mm for {profil}"
+            " and its [Naht:sg]."),
+    "Die Kehlnaht ringsum trägt den ganzen Druck":
+        "The [Kehlnaht:sg] all around carries the whole compression",
+    "Die Knagge geht durch den ganzen Beton: l_K muss weniger als {bis:.0f} mm sein.":
+        "The [Knagge:sg] goes through the whole [Beton:sg]: l_K must be less than {bis:.0f} mm.",
+    (
+        "Die Knagge gibt V tiefer ab, als es ankommt. Das Moment daraus hält dieser Druck nicht im"
+        " Gleichgewicht: es bräuchte Anker auf Zug, und die sind hier nicht geprüft."):
+        (
+            "The [Knagge:sg] releases V lower down than it arrives. This compression does not "
+            "balance the resulting [Moment:sg]: anchor [Schraube:pl] in tension would be needed, "
+            "and they are not verified here."),
+    "Die Knagge steckt ganz im Mörtel: l_K muss mehr als {ab:.0f} mm sein.":
+        "The [Knagge:sg] lies entirely in the [Mörtel:sg]: l_K must be more than {ab:.0f} mm.",
+    "Die Knagge {profil} hat mit ihrer Naht unter der Fussplatte keinen Platz.":
+        "The [Knagge:sg] {profil} with its [Naht:sg] does not fit under the [Fussplatte:sg].",
+    "Die Platte reibt auf dem Mörtel: es zählt nur der Druck, der gleichzeitig wirkt":
+        (
+            "The [Fussplatte:sg] rubs on the [Mörtel:sg]: only the compression acting at the same "
+            "time counts"),
+    "Die Stütze biegt sich um ihre schwache Achse, etwa in einem Verband":
+        "The [Stütze:sg] bends about its weak [Achse:sg], for example in a bracing",
+    "Die Stütze biegt sich um ihre starke Achse":
+        "The [Stütze:sg] bends about its strong [Achse:sg]",
+    "Die Stütze selbst, auch ihr Knicken.": "The [Stütze:sg] itself, including its [Knicken:sg].",
+    "Druck gegen Widerstand": "Compression against [Widerstand:sg]",
+    "Druck unter der Fussplatte": "Compression under the [Fussplatte:sg]",
+    "Druckfestigkeit des Mörtels, charakteristisch":
+        "[Druckfestigkeit:Sg] of the [Mörtel:sg], characteristic",
+    "Druckfestigkeit des Mörtels, gerechnet wie Beton":
+        "[Druckfestigkeit:Sg] of the [Mörtel:sg], calculated like [Beton:sg]",
+    "Durch Reibung.": "By friction.",
+    "Ein Bauteil aus Stahl auf oder an Beton": "A steel element on or against [Beton:sg]",
+    "Ein Stück I-Profil unter der Platte drückt gegen den Beton und hält V allein":
+        (
+            "A piece of I [Profil:sg] under the [Fussplatte:sg] presses against the [Beton:sg] and"
+            " holds V alone"),
+    "Eine Mörtelfuge soll höchstens 15 % ihrer Breite dick sein, hier {bis:.0f} mm ({stelle}).":
+        (
+            "A [Mörtel:sg] joint should be at most 15 % of its width thick, here {bis:.0f} mm "
+            "({stelle})."),
+    "Flansche der Knagge": "[Flansch:Pl] of the [Knagge:sg]",
+    "Fläche der Fussplatte": "Area of the [Fussplatte:sg]",
+    "Fläche, die drückt": "Area in compression",
+    "Für Stahl auf Mörtel nennen SIA 262 und SIA 263 keinen Wert":
+        "For steel on [Mörtel:sg], SIA 262 and SIA 263 give no value",
+    "Gelenkig: eine Fussplatte auf Mörtel, die Querkraft durch Reibung oder über eine Knagge":
+        (
+            "Pinned: [Fussplatte:a] on [Mörtel:sg], the [Querkraft:sg] by friction or through "
+            "[Knagge:a]"),
+    "Grundriss, mit der Fläche, die drückt": "[Grundriss:Sg], with the area in compression",
+    "Hebelarm bis zur Mitte des Drucks vor der Knagge":
+        "[Hebelarm:Sg] to the centre of the pressure in front of the [Knagge:sg]",
+    "Höchstens 15 % der kleineren Seite der Platte":
+        "At most 15 % of the smaller side of the [Fussplatte:sg]",
+    "Höhe des Betons": "Depth of the [Beton:sg]",
+    "Höhe des Betons unter der Stütze": "Depth of the [Beton:sg] under the [Stütze:sg]",
+    "In der Richtung der Flansche": "In the direction of the [Flansch:pl]",
+    "In der Richtung der Flansche, die Stütze in der Mitte":
+        "In the direction of the [Flansch:pl], the [Stütze:sg] in the centre",
+    "In der Richtung des Stegs": "In the direction of the [Steg:sg]",
+    "In der Richtung des Stegs, die Stütze in der Mitte":
+        "In the direction of the [Steg:sg], the [Stütze:sg] in the centre",
+    "Je dicker, desto weiter drückt sie neben Flansch und Steg":
+        "The thicker, the further it presses beside [Flansch:sg] and [Steg:sg]",
+    "Kehlnähte am Fuss": "[Kehlnaht:Pl] at the base",
+    "Knagge": "[Knagge:Sg]",
+    "Knagge: Kraft je Länge am Steg, aus V":
+        "[Knagge:Sg]: force per length at the [Steg:sg], from V",
+    "Knagge: Kraft je Länge an einem Flansch, aus dem Moment":
+        "[Knagge:Sg]: force per length at one [Flansch:sg], from the [Moment:sg]",
+    "Länge der Fussplatte, in der Richtung des Stegs":
+        "Length of the [Fussplatte:sg], in the direction of the [Steg:sg]",
+    "Länge der Knagge": "Length of the [Knagge:sg]",
+    "Länge der Knagge ab der Fussplatte": "Length of the [Knagge:sg] from the [Fussplatte:sg]",
+    "Länge der Platte": "Length of the [Fussplatte:sg]",
+    "Länge des Betons": "Length of the [Beton:sg]",
+    "Länge des Betons unter der Stütze, in der Richtung des Stegs":
+        "Length of the [Beton:sg] under the [Stütze:sg], in the direction of the [Steg:sg]",
+    "Längs der Flansche": "Along the [Flansch:pl]",
+    "Längs des Stegs": "Along the [Steg:sg]",
+    "M aus der Knagge [kNm]": "M from the [Knagge:sg] [kNm]",
+    "Moment in der Knagge an der Fussplatte":
+        "[Moment:Sg] in the [Knagge:sg] at the [Fussplatte:sg]",
+    "Moment, das ihre Flansche tragen": "[Moment:Sg] carried by its [Flansch:pl]",
+    "Mörtel": "[Mörtel:Sg]",
+    "Mörtel und Beton": "[Mörtel:Sg] and [Beton:sg]",
+    "Mörtelfestigkeit": "[Mörtel:Sg] strength",
+    "Mörtelfuge": "[Mörtel:Sg] joint",
+    "Naht am Flansch der Knagge": "[Naht:Sg] at the [Flansch:sg] of the [Knagge:sg]",
+    "Naht am Steg der Knagge": "[Naht:Sg] at the [Steg:sg] of the [Knagge:sg]",
+    "Naht an der Stütze": "[Naht:Sg] at the [Stütze:sg]",
+    "Naht der Knagge": "[Naht:Sg] of the [Knagge:sg]",
+    "Naht in der Richtung von V: an beiden Flanschen":
+        "[Naht:Sg] in the direction of V: at both [Flansch:pl]",
+    "Naht in der Richtung von V: beidseits des Stegs":
+        "[Naht:Sg] in the direction of V: on both sides of the [Steg:sg]",
+    "Naht rings um die Stütze": "[Naht:Sg] all around the [Stütze:sg]",
+    "Normalkraft je Länge, auf die Naht ringsum":
+        "[Normalkraft:Sg] per length, on the [Naht:sg] all around",
+    "Ohne Druck gibt es keine Reibung: V braucht eine Knagge.":
+        "Without compression there is no friction: V needs [Knagge:a].",
+    "Querkraft am Fuss": "[Querkraft:Sg] at the base",
+    "Querkraft gegen Druck vor der Knagge":
+        "[Querkraft:Sg] against the pressure in front of the [Knagge:sg]",
+    "Querkraft gegen Reibung": "[Querkraft:Sg] against friction",
+    "Querkraft je Länge, auf die Nähte in ihrer Richtung":
+        "[Querkraft:Sg] per length, on the [Naht:pl] in its direction",
+    "Querkraft, die ihr Steg trägt": "[Querkraft:Sg] carried by its [Steg:sg]",
+    "Reibbeiwert": "Friction coefficient",
+    "Reibbeiwert zwischen Fussplatte und Mörtel":
+        "Friction coefficient between [Fussplatte:sg] and [Mörtel:sg]",
+    "Reibung": "Friction",
+    "Reibung unter der Fussplatte, mit dem Druck dieser Kombination":
+        "Friction under the [Fussplatte:sg], with the compression of this combination",
+    "Rings um die Stütze": "All around the [Stütze:sg]",
+    "So weit neben Flansch und Steg drückt die Platte, elastisch":
+        "How far beside [Flansch:sg] and [Steg:sg] the [Fussplatte:sg] presses, elastically",
+    "So weit neben dem Steg drückt der Flansch der Knagge, elastisch":
+        "How far beside the [Steg:sg] the [Flansch:sg] of the [Knagge:sg] presses, elastically",
+    "Stahl–Beton": "Steel–[Beton:sg]",
+    "Steg der Knagge": "[Steg:Sg] of the [Knagge:sg]",
+    "Streifen am Rand, der nicht drückt: der Rest hat dort seinen Schwerpunkt":
+        (
+            "Strip at the [Rand:sg] that does not press: the remainder has its [Schwerpunkt:sg] "
+            "there"),
+    "Streifen unter dem Steg, Breite": "Strip under the [Steg:sg], width",
+    "Streifen unter dem Steg, Länge zwischen den Flanschstreifen":
+        "Strip under the [Steg:sg], length between the strips of the [Flansch:pl]",
+    "Streifen unter einem Flansch, Länge": "Strip under one [Flansch:sg], length",
+    "Streifen unter einem Flansch, Tiefe": "Strip under one [Flansch:sg], depth",
+    "Tiefe der Knagge im Beton, ohne den Mörtel":
+        "Depth of the [Knagge:sg] in the [Beton:sg], without the [Mörtel:sg]",
+    "Unter Flanschen und Steg der Stütze.":
+        "Under the [Flansch:pl] and [Steg:sg] of the [Stütze:sg].",
+    "Was die Naht quer zur Stütze mindestens hält":
+        "What the [Naht:sg] must at least hold across the [Stütze:sg]",
+    "Was die wirksame Fläche trägt": "What the effective area carries",
+    "Was unter der Platte drücken darf: Beton oder Mörtel":
+        "Permitted pressure under the [Fussplatte:sg]: [Beton:sg] or [Mörtel:sg]",
+    "Was vor der Knagge drücken darf: Beton oder Verguss, ohne Erhöhung":
+        "Permitted pressure in front of the [Knagge:sg]: [Beton:sg] or grout, without increase",
+    "Wie die Knagge die Fussplatte biegt.": "How the [Knagge:sg] bends the [Fussplatte:sg].",
+    "Wie weit der Druck neben die Mitte rückt": "How far the compression moves off the centre",
+    "Wirksame Breite der Knagge": "Effective width of the [Knagge:sg]",
+    (
+        "Zug am Fuss braucht Anker. Was sie im Beton halten, sagen SIA 262 und SIA 263 nicht "
+        "({stelle}): das ist hier nicht geprüft."):
+        (
+            "Tension at the base needs anchor [Schraube:pl]. SIA 262 and SIA 263 do not say what "
+            "they hold in the [Beton:sg] ({stelle}): that is not verified here."),
+    (
+        "das Ende der Stütze muss eben aufliegen; die Naht hält dann V, mindestens aber 2.5 % des "
+        "Drucks quer dazu"):
+        (
+            "the end of the [Stütze:sg] must rest flat; the [Naht:sg] then holds V, but at least "
+            "2.5 % of the compression across it"),
+    (
+        "der Beton unter der Stütze. Ist er grösser als die Platte, trägt er unter ihr mehr als "
+        "f_cd, höchstens dreimal so viel"):
+        (
+            "the [Beton:sg] under the [Stütze:sg]. If it is larger than the [Fussplatte:sg], it "
+            "carries more than f_cd below it, at most three times as much"),
+    "die Kehlnaht trägt den ganzen Druck": "the [Kehlnaht:sg] carries the whole compression",
+    (
+        "die Knagge gibt V tiefer ab, als es ankommt. Der Druck rückt darum ein wenig neben die "
+        "Mitte; ist er zu klein dafür, braucht es Anker"):
+        (
+            "the [Knagge:sg] releases V lower down than it arrives. The compression therefore "
+            "moves a little off the centre; if it is too small for that, anchor [Schraube:pl] are "
+            "needed"),
+    (
+        "die Normalkraft, Druck ist negativ. Zug braucht Anker im Beton: das prüft die App nicht "
+        "und sagt es"):
+        (
+            "the [Normalkraft:sg], compression is negative. Tension needs anchor [Schraube:pl] in "
+            "the [Beton:sg]: the app does not verify that and says so"),
+    (
+        "eine dünne Platte biegt sich neben Flansch und Steg weg und drückt dort nicht: je dicker,"
+        " desto grösser die Fläche, die trägt"):
+        (
+            "a thin [Fussplatte:sg] bends away beside [Flansch:sg] and [Steg:sg] and does not "
+            "press there: the thicker, the larger the area that carries"),
+    "er zählt mit 60 % seiner Festigkeit und ist oft schwächer als der Beton darunter":
+        "it counts with 60 % of its strength and is often weaker than the [Beton:sg] below",
+    "je Kombination die Bemessungswerte an der Unterkante der Fussplatte":
+        "per combination the [Bemessungswert:pl] at the underside of the [Fussplatte:sg]",
+    "sie hält V allein, die Reibung zählt nicht dazu. Ihr Steg liegt in der Richtung von V":
+        (
+            "it holds V alone, friction does not count in addition. Its [Steg:sg] lies in the "
+            "direction of V"),
+    (
+        "sie zählt nur mit dem Druck derselben Kombination: es braucht auch eine mit dem kleinsten"
+        " N, das mit V zusammen wirkt"):
+        (
+            "it counts only with the compression of the same combination: one with the smallest N "
+            "acting together with V is needed too"),
+    (
+        "steht die Stütze nicht in der Mitte, zählt je Richtung der doppelte Abstand von ihrer "
+        "Achse zum näheren Rand"):
+        (
+            "if the [Stütze:sg] is not in the centre, twice the distance from its [Achse:sg] to "
+            "the nearer [Rand:sg] counts in each direction"),
+    (
+        "{stuetze} auf einer Fussplatte {h_p:.0f} × {b_p:.0f} × {t:.0f} mm, auf {t_m:.0f} mm "
+        "Mörtel. N und V gelten an der Unterkante der Platte."):
+        (
+            "{stuetze} on [Fussplatte:a] {h_p:.0f} × {b_p:.0f} × {t:.0f} mm, on {t_m:.0f} mm of "
+            "[Mörtel:sg]. N and V apply at the underside of the [Fussplatte:sg]."),
+    "Über Kontakt": "By contact",
+    "Über die Naht": "Through the [Naht:sg]",
 }

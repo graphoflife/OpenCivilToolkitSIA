@@ -275,6 +275,18 @@ WOERTER: Dict[str, Wort] = {
         "traction perpendiculaire au fil", "tractions perpendiculaires au fil", "f",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Stützenfuss": Wort(
+        "pied de colonne", "pieds de colonne", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; in Frankreich «pied de poteau»"),
+    "Fussplatte": Wort(
+        "plaque d’assise", "plaques d’assise", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; auch «platine»; aus Stahl, die einer Stützmauer heisst «semelle»"),
+    "Knagge": Wort(
+        "bêche", "bêches", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; auch «bêche d’ancrage»"),
     "Rippe": Wort(
         "nervure", "nervures", "f",
         quelle="keine gelesene Quelle, gängiger Fachbegriff",

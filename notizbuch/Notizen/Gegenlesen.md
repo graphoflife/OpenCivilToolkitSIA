@@ -109,6 +109,16 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       [Kragarm] für das Bauteil braucht: “extends freely”, «dépasse
       librement», «sporge liberamente».
 
+- [ ] **Übersetzungen des Stützenfusses gegenlesen** (2026-12-23): Stützenfuss
+      ist “column base”, «pied de colonne», «piede di pilastro»; Fussplatte
+      “base plate”, «plaque d’assise» (möglich auch «platine»), «piastra di
+      base» – die der Stützmauer heisst weiter “base slab”, «semelle»,
+      «soletta di base»; Knagge “shear key”, «bêche», «chiave di taglio»
+      (möglich auch «dente di taglio»). Keiner ist nachgeschlagen, alle stehen
+      im [[Lexikon]] als unsicher. Anker heissen “anchor bolts”, «tiges
+      d’ancrage», «tirafondi», damit sie nicht mit den Bodenankern
+      verwechselt werden.
+
 - [ ] **Übersetzungen des Schlitzblechs gegenlesen** (2026-12-23): Stabdübel
       ist “dowel”, «broche», «spinotto»; Schlitzblech “slotted-in plate”,
       «tôle insérée», «lamiera interna» (möglich auch «plaque en âme» und

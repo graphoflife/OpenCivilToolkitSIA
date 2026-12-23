@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-2239 Berechnungen ausgeführt, 3087 Werte bestimmt.
+2302 Berechnungen ausgeführt, 3149 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -27551,6 +27551,1168 @@ N_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{net}}{\gamma_{M2,\text{S
 \noindent\textbf{Erfüllungsgrad}
 \begin{equation*}
 \alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{96.2\,\mathrm{N}/\mathrm{mm}^{2}} = 3.52 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Stützenfuss: Stützenfuss mit Knagge}
+\noindent\textbf{Länge der Fussplatte, in der Richtung des Stegs}
+\begin{equation*}
+h_p = 300\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite der Fussplatte, in der Richtung der Flansche}
+\begin{equation*}
+b_p = 300\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Fussplatte}
+\begin{equation*}
+t = 25\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnaht rings um die Stütze}
+\begin{equation*}
+a = 6\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit des Schweissguts} \hfill \normref{SIA 263:2013, 6.3.2.2}
+\begin{equation*}
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Dicke der Mörtelfuge} \hfill \normref{SIA 262:2025, 5.5.5.5}
+\begin{equation*}
+t_m = 30\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Druckfestigkeit des Mörtels, charakteristisch} \hfill \normref{SIA 262:2025, 5.5.5.5}
+\begin{equation*}
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Länge des Betons unter der Stütze, in der Richtung des Stegs}
+\begin{equation*}
+L = 1200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Betons unter der Stütze, in der Richtung der Flansche}
+\begin{equation*}
+B = 1200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe des Betons unter der Stütze}
+\begin{equation*}
+H = 500\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge der Knagge ab der Fussplatte}
+\begin{equation*}
+l_K = 130\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnaht rings um die Knagge}
+\begin{equation*}
+a_K = 5\,\mathrm{mm}
+\end{equation*}
+\subsubsection{Form}
+HEB 200 auf einer Fussplatte 300 × 300 × 25 mm, auf 30 mm Mörtel. N und V gelten an der Unterkante der Platte.
+
+\noindent\textbf{Seite der Verteilfläche} \hfill \normref{SIA 262:2025, 4.2.1.11, Figur 15}
+\begin{equation*}
+a_1 = \min\left[L;\ H\right] = \min\left[1200\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 0.5\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Fläche der Fussplatte}
+\begin{equation*}
+A_{c0} = 0.09\,\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Verteilfläche, b\_1 = b\_0 + a\_1 − a\_0} \hfill \normref{SIA 262:2025, 4.2.1.11, Figur 15}
+\begin{equation*}
+A_{c1} = 0.25\,\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Beiwert der örtlichen Pressung} \hfill \normref{SIA 262:2025, 4.2.1.11, (32)}
+\begin{equation*}
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.25\,\mathrm{m}^{2}}{0.09\,\mathrm{m}^{2}}}\right]\right] = 1.667
+\end{equation*}
+\hinweis{Annahme}{Die Querzugkräfte unter der Stütze nehmen Querdruck oder Bewehrung auf, wie 4.2.1.11 es verlangt.}
+\noindent\textbf{Druckfestigkeit des Mörtels, gerechnet wie Beton} \hfill \normref{SIA 262:2025, 2.4.2.3, (2)}
+\begin{equation*}
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Was unter der Platte drücken darf: Beton oder Mörtel} \hfill \normref{SIA 262:2025, 4.3.4.3.2}
+\begin{equation*}
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[1.667 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{So weit neben Flansch und Steg drückt die Platte, elastisch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+c = t \cdot \sqrt{\frac{f_{yd,\text{S355}}}{3 \cdot f_{Rd}}} = 25\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 61.6\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen unter einem Flansch, Länge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_f = \min\left[b_p;\ b + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot 61.6\,\mathrm{mm}\right] = 300\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen unter einem Flansch, Tiefe} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  d_f &= t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 15\,\mathrm{mm} + \min\left[61.6\,\mathrm{mm};\ \frac{300\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] + \min\left[61.6\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 126.6\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Streifen unter dem Steg, Breite} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_s = \min\left[b_f;\ t_w + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 9\,\mathrm{mm} + 2 \cdot 61.6\,\mathrm{mm}\right] = 132.2\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen unter dem Steg, Länge zwischen den Flanschstreifen} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  l_s &= h - 2 \cdot t_f - 2 \cdot \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot \min\left[61.6\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 46.8\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Wirksame Fläche} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  A_{eff} &= 2 \cdot b_f \cdot d_f + b_s \cdot l_s \\
+  &= 2 \cdot 300\,\mathrm{mm} \cdot 126.6\,\mathrm{mm} + 132.2\,\mathrm{mm} \cdot 46.8\,\mathrm{mm} \\
+  &= 82144\,\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Naht rings um die Stütze}
+\begin{equation*}
+\begin{aligned}
+  U_w &= 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r \\
+  &= 4 \cdot 200\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} - 2 \cdot 9\,\mathrm{mm} - \left(8 - 2 \cdot \pi\right) \cdot 18\,\mathrm{mm} \\
+  &= 1151\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Naht in der Richtung von V: beidseits des Stegs}
+\begin{equation*}
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right) = 2 \cdot \left(200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) = 268\,\mathrm{mm}
+\end{equation*}
+Darunter eine Knagge aus HEB 100, ihr Steg in der Richtung von V, aus dem Stahl der Platte.
+
+\noindent\textbf{Tiefe der Knagge im Beton, ohne den Mörtel} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+h_n = l_K - t_m = 130\,\mathrm{mm} - 30\,\mathrm{mm} = 100\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Hebelarm bis zur Mitte des Drucks vor der Knagge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+z_K = t_m + \frac{h_n}{2} = 30\,\mathrm{mm} + \frac{100\,\mathrm{mm}}{2} = 80\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Was vor der Knagge drücken darf: Beton oder Verguss, ohne Erhöhung} \hfill \normref{SIA 262:2025, 4.3.4.3.2}
+\begin{equation*}
+\begin{aligned}
+  f_{K,Rd} &= \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{So weit neben dem Steg drückt der Flansch der Knagge, elastisch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+c_K = t_{f,K} \cdot \sqrt{\frac{f_{yd,\text{S355}}}{3 \cdot f_{K,Rd}}} = 10\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 24.6\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Wirksame Breite der Knagge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_{eff} = \min\left[b_{K};\ t_{w,K} + 2 \cdot c_K\right] = \min\left[100\,\mathrm{mm};\ 6\,\mathrm{mm} + 2 \cdot 24.6\,\mathrm{mm}\right] = 55.3\,\mathrm{mm}
+\end{equation*}
+\hinweis{Annahme}{Die Aussparung um die Knagge ist mit dem Mörtel vergossen, und der Beton nimmt ihre Kraft mit seiner Bewehrung auf (SIA 263:2013, 6.8.1.3).}
+\subsubsection{Nicht geprüft}
+Die Anker: sie halten den Fuss beim Montieren und zählen hier nicht.
+
+Die Stütze selbst, auch ihr Knicken.
+
+Das Fundament selbst: Biegung, Durchstanzen und die Bewehrung gegen den Querzug unter der Platte.
+
+Der Ausbruch der Betonkante vor der Knagge, und wie der Beton ihre Kraft weiter trägt.
+
+Wie die Knagge die Fussplatte biegt.
+
+Ermüdung, Erdbeben und Brand.
+
+\hinweis{Hinweis}{Eine Kehlnaht ist in der Regel höchstens 0.7-mal so dick wie das dünnere Teil, hier 4.2 mm (SIA 263:2013, 6.3.6.3).}
+\subsection{Druck unter der Fussplatte}
+\subsubsection{Druck unter der Fussplatte – Volle Last}
+\noindent\textbf{Wie weit der Druck neben die Mitte rückt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+e = \frac{M_{K,Ed}}{N_{Ed}} = \frac{4.4\,\mathrm{kNm}}{900\,\mathrm{kN}} = 4.9\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen am Rand, der nicht drückt: der Rest hat dort seinen Schwerpunkt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  \delta &= \frac{H_{r}}{2} + e - \sqrt{\left(\frac{H_{r}}{2} + e\right)^{2} - \frac{2 \cdot e \cdot A_{eff}}{B_{r}}} \\
+  &= \frac{300\,\mathrm{mm}}{2} + 4.9\,\mathrm{mm} - \sqrt{\left(\frac{300\,\mathrm{mm}}{2} + 4.9\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 4.9\,\mathrm{mm} \cdot 82144\,\mathrm{mm}^{2}}{300\,\mathrm{mm}}} \\
+  &= 8.9\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Fläche, die drückt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+A_{red} = A_{eff} - B_{r} \cdot \delta = 82144\,\mathrm{mm}^{2} - 300\,\mathrm{mm} \cdot 8.9\,\mathrm{mm} = 79475\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Was die wirksame Fläche trägt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+N_{Rd} = A_{red} \cdot f_{Rd} = 79475\,\mathrm{mm}^{2} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 1475.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Druck gegen Widerstand}
+\begin{equation*}
+N_{Ed} = 900\,\mathrm{kN} \quad \le \quad N_{Rd} = 1475.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{N,\text{Volle Last}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1475.6\,\mathrm{kN}}{900\,\mathrm{kN}} = 1.64 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Druck unter der Fussplatte – Wenig Druck}
+\hinweis{Hinweis}{Die Knagge gibt V tiefer ab, als es ankommt. Das Moment daraus hält dieser Druck nicht im Gleichgewicht: es bräuchte Anker auf Zug, und die sind hier nicht geprüft.}
+Massgebend: Wenig Druck (kleinster Erfüllungsgrad).
+
+\subsection{Querkraft am Fuss}
+\subsubsection{Querkraft am Fuss – Volle Last}
+\noindent\textbf{Beton vor der Knagge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+F_{c,Rd} = b_{eff} \cdot h_n \cdot f_{K,Rd} = 55.3\,\mathrm{mm} \cdot 100\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 102.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Querkraft gegen Druck vor der Knagge}
+\begin{equation*}
+V_{Ed} = 55\,\mathrm{kN} \quad \le \quad F_{c,Rd} = 102.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Moment in der Knagge an der Fussplatte} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+M_{K,Ed} = V_{Ed} \cdot z_K = 55\,\mathrm{kN} \cdot 80\,\mathrm{mm} = 4.4\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Moment, das ihre Flansche tragen} \hfill \normref{SIA 263:2013, 5.1.1.2; 5.1.3.1}
+\begin{equation*}
+\begin{aligned}
+  M_{K,Rd} &= b_{K} \cdot t_{f,K} \cdot \left(h_{K} - t_{f,K}\right) \cdot f_{yd,\text{S355}} \\
+  &= 100\,\mathrm{mm} \cdot 10\,\mathrm{mm} \cdot \left(100\,\mathrm{mm} - 10\,\mathrm{mm}\right) \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 30.43\,\mathrm{kNm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Moment gegen Biegewiderstand}
+\begin{equation*}
+M_{K,Ed} = 4.4\,\mathrm{kNm} \quad \le \quad M_{K,Rd} = 30.43\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Querkraft, die ihr Steg trägt} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+\begin{aligned}
+  V_{K,Rd} &= \left(h_{K} - 2 \cdot t_{f,K}\right) \cdot t_{w,K} \cdot \frac{\tau_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} \\
+  &= \left(100\,\mathrm{mm} - 2 \cdot 10\,\mathrm{mm}\right) \cdot 6\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \\
+  &= 93.7\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Querkraft gegen Schubwiderstand}
+\begin{equation*}
+V_{Ed} = 55\,\mathrm{kN} \quad \le \quad V_{K,Rd} = 93.7\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{V,\text{Volle Last}} = \frac{V_{K,Rd}}{V_{Ed}} = \frac{93.7\,\mathrm{kN}}{55\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Querkraft am Fuss – Wenig Druck}
+\noindent\textbf{Beton vor der Knagge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+F_{c,Rd} = b_{eff} \cdot h_n \cdot f_{K,Rd} = 55.3\,\mathrm{mm} \cdot 100\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 102.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Querkraft gegen Druck vor der Knagge}
+\begin{equation*}
+V_{Ed} = 55\,\mathrm{kN} \quad \le \quad F_{c,Rd} = 102.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Moment in der Knagge an der Fussplatte} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+M_{K,Ed} = V_{Ed} \cdot z_K = 55\,\mathrm{kN} \cdot 80\,\mathrm{mm} = 4.4\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Moment, das ihre Flansche tragen} \hfill \normref{SIA 263:2013, 5.1.1.2; 5.1.3.1}
+\begin{equation*}
+\begin{aligned}
+  M_{K,Rd} &= b_{K} \cdot t_{f,K} \cdot \left(h_{K} - t_{f,K}\right) \cdot f_{yd,\text{S355}} \\
+  &= 100\,\mathrm{mm} \cdot 10\,\mathrm{mm} \cdot \left(100\,\mathrm{mm} - 10\,\mathrm{mm}\right) \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 30.43\,\mathrm{kNm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Moment gegen Biegewiderstand}
+\begin{equation*}
+M_{K,Ed} = 4.4\,\mathrm{kNm} \quad \le \quad M_{K,Rd} = 30.43\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Querkraft, die ihr Steg trägt} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+\begin{aligned}
+  V_{K,Rd} &= \left(h_{K} - 2 \cdot t_{f,K}\right) \cdot t_{w,K} \cdot \frac{\tau_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} \\
+  &= \left(100\,\mathrm{mm} - 2 \cdot 10\,\mathrm{mm}\right) \cdot 6\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \\
+  &= 93.7\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Querkraft gegen Schubwiderstand}
+\begin{equation*}
+V_{Ed} = 55\,\mathrm{kN} \quad \le \quad V_{K,Rd} = 93.7\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{V,\text{Wenig Druck}} = \frac{V_{K,Rd}}{V_{Ed}} = \frac{93.7\,\mathrm{kN}}{55\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+\subsection{Kehlnähte am Fuss}
+\subsubsection{Kehlnähte am Fuss – Volle Last}
+\noindent\textbf{Normalkraft je Länge, auf die Naht ringsum} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{N,Ed} = \frac{N_{Ed}}{U_w} = \frac{900\,\mathrm{kN}}{1151\,\mathrm{mm}} = 782\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Querkraft je Länge, auf die Nähte in ihrer Richtung} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{V,Ed} = \frac{V_{Ed}}{l_V} = \frac{55\,\mathrm{kN}}{268\,\mathrm{mm}} = 205\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Resultierende je Länge} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \sqrt{\left(q_{N,Ed}\right)^{2} + \left(q_{V,Ed}\right)^{2}} = \sqrt{\left(782\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(205\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 808\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 808\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Knagge: Kraft je Länge an einem Flansch, aus dem Moment} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{f,Ed} = \frac{M_{K,Ed}}{\left(h_{K} - t_{f,K}\right) \cdot l_f} = \frac{4.4\,\mathrm{kNm}}{\left(100\,\mathrm{mm} - 10\,\mathrm{mm}\right) \cdot 170\,\mathrm{mm}} = 288\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Knagge: Kraft je Länge am Steg, aus V} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{w,Ed} = \frac{V_{Ed}}{l_w} = \frac{55\,\mathrm{kN}}{112\,\mathrm{mm}} = 491\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a_K \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a_K \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+q_{f,Ed} = 288\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+q_{w,Ed} = 491\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fw,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{808\,\mathrm{N}/\mathrm{mm}} = 1.82 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Kehlnähte am Fuss – Wenig Druck}
+\noindent\textbf{Normalkraft je Länge, auf die Naht ringsum} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{N,Ed} = \frac{N_{Ed}}{U_w} = \frac{40\,\mathrm{kN}}{1151\,\mathrm{mm}} = 35\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Querkraft je Länge, auf die Nähte in ihrer Richtung} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{V,Ed} = \frac{V_{Ed}}{l_V} = \frac{55\,\mathrm{kN}}{268\,\mathrm{mm}} = 205\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Resultierende je Länge} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \sqrt{\left(q_{N,Ed}\right)^{2} + \left(q_{V,Ed}\right)^{2}} = \sqrt{\left(35\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(205\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 208\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 208\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Knagge: Kraft je Länge an einem Flansch, aus dem Moment} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{f,Ed} = \frac{M_{K,Ed}}{\left(h_{K} - t_{f,K}\right) \cdot l_f} = \frac{4.4\,\mathrm{kNm}}{\left(100\,\mathrm{mm} - 10\,\mathrm{mm}\right) \cdot 170\,\mathrm{mm}} = 288\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Knagge: Kraft je Länge am Steg, aus V} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{w,Ed} = \frac{V_{Ed}}{l_w} = \frac{55\,\mathrm{kN}}{112\,\mathrm{mm}} = 491\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a_K \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a_K \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+q_{f,Ed} = 288\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+q_{w,Ed} = 491\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fw,\text{Wenig Druck}} = \frac{F_{w,Rd}}{q_{w,Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{491\,\mathrm{N}/\mathrm{mm}} = 2.49 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+\subsection{Stützenfuss: Stützenfuss über Kontakt}
+\noindent\textbf{Länge der Fussplatte, in der Richtung des Stegs}
+\begin{equation*}
+h_p = 320\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite der Fussplatte, in der Richtung der Flansche}
+\begin{equation*}
+b_p = 320\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Fussplatte}
+\begin{equation*}
+t = 30\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnaht rings um die Stütze}
+\begin{equation*}
+a = 5\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit des Schweissguts} \hfill \normref{SIA 263:2013, 6.3.2.2}
+\begin{equation*}
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Dicke der Mörtelfuge} \hfill \normref{SIA 262:2025, 5.5.5.5}
+\begin{equation*}
+t_m = 50\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Druckfestigkeit des Mörtels, charakteristisch} \hfill \normref{SIA 262:2025, 5.5.5.5}
+\begin{equation*}
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Länge des Betons unter der Stütze, in der Richtung des Stegs}
+\begin{equation*}
+L = 500\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Betons unter der Stütze, in der Richtung der Flansche}
+\begin{equation*}
+B = 450\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe des Betons unter der Stütze}
+\begin{equation*}
+H = 800\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge der Knagge ab der Fussplatte}
+\begin{equation*}
+l_K = 170\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnaht rings um die Knagge}
+\begin{equation*}
+a_K = 5\,\mathrm{mm}
+\end{equation*}
+\subsubsection{Form}
+HEA 240 auf einer Fussplatte 320 × 320 × 30 mm, auf 50 mm Mörtel. N und V gelten an der Unterkante der Platte.
+
+\noindent\textbf{Seite der Verteilfläche} \hfill \normref{SIA 262:2025, 4.2.1.11, Figur 15}
+\begin{equation*}
+a_1 = \min\left[B;\ H\right] = \min\left[450\,\mathrm{mm};\ 800\,\mathrm{mm}\right] = 0.45\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Fläche der Fussplatte}
+\begin{equation*}
+A_{c0} = 0.102\,\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Verteilfläche, b\_1 = b\_0 + a\_1 − a\_0} \hfill \normref{SIA 262:2025, 4.2.1.11, Figur 15}
+\begin{equation*}
+A_{c1} = 0.203\,\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Beiwert der örtlichen Pressung} \hfill \normref{SIA 262:2025, 4.2.1.11, (32)}
+\begin{equation*}
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.203\,\mathrm{m}^{2}}{0.102\,\mathrm{m}^{2}}}\right]\right] = 1.406
+\end{equation*}
+\hinweis{Annahme}{Die Querzugkräfte unter der Stütze nehmen Querdruck oder Bewehrung auf, wie 4.2.1.11 es verlangt.}
+\noindent\textbf{Druckfestigkeit des Mörtels, gerechnet wie Beton} \hfill \normref{SIA 262:2025, 2.4.2.3, (2)}
+\begin{equation*}
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Was unter der Platte drücken darf: Beton oder Mörtel} \hfill \normref{SIA 262:2025, 4.3.4.3.2}
+\begin{equation*}
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[1.406 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{So weit neben Flansch und Steg drückt die Platte, elastisch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+c = t \cdot \sqrt{\frac{f_{yd,\text{S355}}}{3 \cdot f_{Rd}}} = 30\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 73.9\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen unter einem Flansch, Länge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_f = \min\left[b_p;\ b + 2 \cdot c\right] = \min\left[320\,\mathrm{mm};\ 240\,\mathrm{mm} + 2 \cdot 73.9\,\mathrm{mm}\right] = 320\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen unter einem Flansch, Tiefe} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  d_f &= t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 12\,\mathrm{mm} + \min\left[73.9\,\mathrm{mm};\ \frac{320\,\mathrm{mm} - 230\,\mathrm{mm}}{2}\right] + \min\left[73.9\,\mathrm{mm};\ \frac{230\,\mathrm{mm}}{2} - 12\,\mathrm{mm}\right] \\
+  &= 130.9\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Streifen unter dem Steg, Breite} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_s = \min\left[b_f;\ t_w + 2 \cdot c\right] = \min\left[320\,\mathrm{mm};\ 7.5\,\mathrm{mm} + 2 \cdot 73.9\,\mathrm{mm}\right] = 155.3\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen unter dem Steg, Länge zwischen den Flanschstreifen} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  l_s &= h - 2 \cdot t_f - 2 \cdot \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 230\,\mathrm{mm} - 2 \cdot 12\,\mathrm{mm} - 2 \cdot \min\left[73.9\,\mathrm{mm};\ \frac{230\,\mathrm{mm}}{2} - 12\,\mathrm{mm}\right] \\
+  &= 58.2\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Wirksame Fläche} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  A_{eff} &= 2 \cdot b_f \cdot d_f + b_s \cdot l_s \\
+  &= 2 \cdot 320\,\mathrm{mm} \cdot 130.9\,\mathrm{mm} + 155.3\,\mathrm{mm} \cdot 58.2\,\mathrm{mm} \\
+  &= 92820\,\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Naht in der Richtung von V: an beiden Flanschen}
+\begin{equation*}
+l_V = 2 \cdot \left(2 \cdot b - t_w - 2 \cdot r\right) = 2 \cdot \left(2 \cdot 240\,\mathrm{mm} - 7.5\,\mathrm{mm} - 2 \cdot 21\,\mathrm{mm}\right) = 861\,\mathrm{mm}
+\end{equation*}
+Darunter eine Knagge aus HEB 120, ihr Steg in der Richtung von V, aus dem Stahl der Platte.
+
+\noindent\textbf{Tiefe der Knagge im Beton, ohne den Mörtel} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+h_n = l_K - t_m = 170\,\mathrm{mm} - 50\,\mathrm{mm} = 120\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Hebelarm bis zur Mitte des Drucks vor der Knagge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+z_K = t_m + \frac{h_n}{2} = 50\,\mathrm{mm} + \frac{120\,\mathrm{mm}}{2} = 110\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Was vor der Knagge drücken darf: Beton oder Verguss, ohne Erhöhung} \hfill \normref{SIA 262:2025, 4.3.4.3.2}
+\begin{equation*}
+\begin{aligned}
+  f_{K,Rd} &= \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{So weit neben dem Steg drückt der Flansch der Knagge, elastisch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+c_K = t_{f,K} \cdot \sqrt{\frac{f_{yd,\text{S355}}}{3 \cdot f_{K,Rd}}} = 11\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 27.1\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Wirksame Breite der Knagge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_{eff} = \min\left[b_{K};\ t_{w,K} + 2 \cdot c_K\right] = \min\left[120\,\mathrm{mm};\ 6.5\,\mathrm{mm} + 2 \cdot 27.1\,\mathrm{mm}\right] = 60.7\,\mathrm{mm}
+\end{equation*}
+\hinweis{Annahme}{Die Aussparung um die Knagge ist mit dem Mörtel vergossen, und der Beton nimmt ihre Kraft mit seiner Bewehrung auf (SIA 263:2013, 6.8.1.3).}
+\subsubsection{Nicht geprüft}
+Die Anker: sie halten den Fuss beim Montieren und zählen hier nicht.
+
+Die Stütze selbst, auch ihr Knicken.
+
+Das Fundament selbst: Biegung, Durchstanzen und die Bewehrung gegen den Querzug unter der Platte.
+
+Der Ausbruch der Betonkante vor der Knagge, und wie der Beton ihre Kraft weiter trägt.
+
+Wie die Knagge die Fussplatte biegt.
+
+Ermüdung, Erdbeben und Brand.
+
+\hinweis{Hinweis}{Eine Mörtelfuge soll höchstens 15 \% ihrer Breite dick sein, hier 48 mm (SIA 262:2025, 5.5.5.5).}
+\hinweis{Hinweis}{Für Teile dieser Dicke empfiehlt die Norm eine Kehlnaht ab 6 mm (SIA 263:2013, 6.3.6.4).}
+\hinweis{Hinweis}{Eine Kehlnaht ist in der Regel höchstens 0.7-mal so dick wie das dünnere Teil, hier 4.5 mm (SIA 263:2013, 6.3.6.3).}
+\subsection{Druck unter der Fussplatte}
+\subsubsection{Druck unter der Fussplatte – Mit Wind}
+\noindent\textbf{Wie weit der Druck neben die Mitte rückt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+e = \frac{M_{K,Ed}}{N_{Ed}} = \frac{6.6\,\mathrm{kNm}}{1000\,\mathrm{kN}} = 6.6\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen am Rand, der nicht drückt: der Rest hat dort seinen Schwerpunkt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  \delta &= \frac{H_{r}}{2} + e - \sqrt{\left(\frac{H_{r}}{2} + e\right)^{2} - \frac{2 \cdot e \cdot A_{eff}}{B_{r}}} \\
+  &= \frac{320\,\mathrm{mm}}{2} + 6.6\,\mathrm{mm} - \sqrt{\left(\frac{320\,\mathrm{mm}}{2} + 6.6\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 6.6\,\mathrm{mm} \cdot 92820\,\mathrm{mm}^{2}}{261.8\,\mathrm{mm}}} \\
+  &= 14.7\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Fläche, die drückt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+A_{red} = A_{eff} - B_{r} \cdot \delta = 92820\,\mathrm{mm}^{2} - 261.8\,\mathrm{mm} \cdot 14.7\,\mathrm{mm} = 88973\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Was die wirksame Fläche trägt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+N_{Rd} = A_{red} \cdot f_{Rd} = 88973\,\mathrm{mm}^{2} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 1651.9\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Druck gegen Widerstand}
+\begin{equation*}
+N_{Ed} = 1000\,\mathrm{kN} \quad \le \quad N_{Rd} = 1651.9\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{N,\text{Mit Wind}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1651.9\,\mathrm{kN}}{1000\,\mathrm{kN}} = 1.65 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Querkraft am Fuss}
+\subsubsection{Querkraft am Fuss – Mit Wind}
+\noindent\textbf{Beton vor der Knagge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+F_{c,Rd} = b_{eff} \cdot h_n \cdot f_{K,Rd} = 60.7\,\mathrm{mm} \cdot 120\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 135.2\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Querkraft gegen Druck vor der Knagge}
+\begin{equation*}
+V_{Ed} = 60\,\mathrm{kN} \quad \le \quad F_{c,Rd} = 135.2\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Moment in der Knagge an der Fussplatte} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+M_{K,Ed} = V_{Ed} \cdot z_K = 60\,\mathrm{kN} \cdot 110\,\mathrm{mm} = 6.6\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Moment, das ihre Flansche tragen} \hfill \normref{SIA 263:2013, 5.1.1.2; 5.1.3.1}
+\begin{equation*}
+\begin{aligned}
+  M_{K,Rd} &= b_{K} \cdot t_{f,K} \cdot \left(h_{K} - t_{f,K}\right) \cdot f_{yd,\text{S355}} \\
+  &= 120\,\mathrm{mm} \cdot 11\,\mathrm{mm} \cdot \left(120\,\mathrm{mm} - 11\,\mathrm{mm}\right) \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 48.65\,\mathrm{kNm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Moment gegen Biegewiderstand}
+\begin{equation*}
+M_{K,Ed} = 6.6\,\mathrm{kNm} \quad \le \quad M_{K,Rd} = 48.65\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Querkraft, die ihr Steg trägt} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+\begin{aligned}
+  V_{K,Rd} &= \left(h_{K} - 2 \cdot t_{f,K}\right) \cdot t_{w,K} \cdot \frac{\tau_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} \\
+  &= \left(120\,\mathrm{mm} - 2 \cdot 11\,\mathrm{mm}\right) \cdot 6.5\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \\
+  &= 124.4\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Querkraft gegen Schubwiderstand}
+\begin{equation*}
+V_{Ed} = 60\,\mathrm{kN} \quad \le \quad V_{K,Rd} = 124.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{V,\text{Mit Wind}} = \frac{V_{K,Rd}}{V_{Ed}} = \frac{124.4\,\mathrm{kN}}{60\,\mathrm{kN}} = 2.07 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Kehlnähte am Fuss}
+\subsubsection{Kehlnähte am Fuss – Mit Wind}
+\hinweis{Annahme}{Der Druck geht über Kontakt in die Fussplatte: das Ende der Stütze liegt eben auf (SIA 263:2013, 6.5.2.1).}
+\noindent\textbf{Was die Naht quer zur Stütze mindestens hält} \hfill \normref{SIA 263:2013, 6.5.2.2}
+\begin{equation*}
+V_{w,Ed} = \max\left[V_{Ed};\ 0.025 \cdot N_{Ed}\right] = \max\left[60\,\mathrm{kN};\ 0.025 \cdot 1000\,\mathrm{kN}\right] = 60\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Querkraft je Länge, auf die Nähte in ihrer Richtung} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{V,Ed} = \frac{V_{w,Ed}}{l_V} = \frac{60\,\mathrm{kN}}{861\,\mathrm{mm}} = 70\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+q_{V,Ed} = 70\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Knagge: Kraft je Länge an einem Flansch, aus dem Moment} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{f,Ed} = \frac{M_{K,Ed}}{\left(h_{K} - t_{f,K}\right) \cdot l_f} = \frac{6.6\,\mathrm{kNm}}{\left(120\,\mathrm{mm} - 11\,\mathrm{mm}\right) \cdot 210\,\mathrm{mm}} = 289\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Knagge: Kraft je Länge am Steg, aus V} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{w,Ed} = \frac{V_{Ed}}{l_w} = \frac{60\,\mathrm{kN}}{148\,\mathrm{mm}} = 405\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a_K \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a_K \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+q_{f,Ed} = 289\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+q_{w,Ed} = 405\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{q_{w,Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{405\,\mathrm{N}/\mathrm{mm}} = 3.02 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Stützenfuss: Zu dünne Fussplatte}
+\noindent\textbf{Länge der Fussplatte, in der Richtung des Stegs}
+\begin{equation*}
+h_p = 300\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite der Fussplatte, in der Richtung der Flansche}
+\begin{equation*}
+b_p = 300\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Fussplatte}
+\begin{equation*}
+t = 12\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnaht rings um die Stütze}
+\begin{equation*}
+a = 4\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit des Schweissguts} \hfill \normref{SIA 263:2013, 6.3.2.2}
+\begin{equation*}
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Dicke der Mörtelfuge} \hfill \normref{SIA 262:2025, 5.5.5.5}
+\begin{equation*}
+t_m = 30\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Druckfestigkeit des Mörtels, charakteristisch} \hfill \normref{SIA 262:2025, 5.5.5.5}
+\begin{equation*}
+f_{ck,m} = 25\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Länge des Betons unter der Stütze, in der Richtung des Stegs}
+\begin{equation*}
+L = 1200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Betons unter der Stütze, in der Richtung der Flansche}
+\begin{equation*}
+B = 1200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe des Betons unter der Stütze}
+\begin{equation*}
+H = 500\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Reibbeiwert zwischen Fussplatte und Mörtel} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\mu = 0.2
+\end{equation*}
+\subsubsection{Form}
+HEB 200 auf einer Fussplatte 300 × 300 × 12 mm, auf 30 mm Mörtel. N und V gelten an der Unterkante der Platte.
+
+\noindent\textbf{Seite der Verteilfläche} \hfill \normref{SIA 262:2025, 4.2.1.11, Figur 15}
+\begin{equation*}
+a_1 = \min\left[L;\ H\right] = \min\left[1200\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 0.5\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Fläche der Fussplatte}
+\begin{equation*}
+A_{c0} = 0.09\,\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Verteilfläche, b\_1 = b\_0 + a\_1 − a\_0} \hfill \normref{SIA 262:2025, 4.2.1.11, Figur 15}
+\begin{equation*}
+A_{c1} = 0.25\,\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Beiwert der örtlichen Pressung} \hfill \normref{SIA 262:2025, 4.2.1.11, (32)}
+\begin{equation*}
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.25\,\mathrm{m}^{2}}{0.09\,\mathrm{m}^{2}}}\right]\right] = 1.667
+\end{equation*}
+\hinweis{Annahme}{Die Querzugkräfte unter der Stütze nehmen Querdruck oder Bewehrung auf, wie 4.2.1.11 es verlangt.}
+\noindent\textbf{Druckfestigkeit des Mörtels, gerechnet wie Beton} \hfill \normref{SIA 262:2025, 2.4.2.3, (2)}
+\begin{equation*}
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{25\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 25\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 16.67\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Was unter der Platte drücken darf: Beton oder Mörtel} \hfill \normref{SIA 262:2025, 4.3.4.3.2}
+\begin{equation*}
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[1.667 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 16.67\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 10\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{So weit neben Flansch und Steg drückt die Platte, elastisch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+c = t \cdot \sqrt{\frac{f_{yd,\text{S355}}}{3 \cdot f_{Rd}}} = 12\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 10\,\mathrm{N}/\mathrm{mm}^{2}}} = 40.3\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen unter einem Flansch, Länge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_f = \min\left[b_p;\ b + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot 40.3\,\mathrm{mm}\right] = 280.6\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen unter einem Flansch, Tiefe} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  d_f &= t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 15\,\mathrm{mm} + \min\left[40.3\,\mathrm{mm};\ \frac{300\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] + \min\left[40.3\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 95.6\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Streifen unter dem Steg, Breite} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_s = \min\left[b_f;\ t_w + 2 \cdot c\right] = \min\left[280.6\,\mathrm{mm};\ 9\,\mathrm{mm} + 2 \cdot 40.3\,\mathrm{mm}\right] = 89.6\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen unter dem Steg, Länge zwischen den Flanschstreifen} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  l_s &= h - 2 \cdot t_f - 2 \cdot \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot \min\left[40.3\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 89.4\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Wirksame Fläche} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  A_{eff} &= 2 \cdot b_f \cdot d_f + b_s \cdot l_s \\
+  &= 2 \cdot 280.6\,\mathrm{mm} \cdot 95.6\,\mathrm{mm} + 89.6\,\mathrm{mm} \cdot 89.4\,\mathrm{mm} \\
+  &= 61638\,\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Naht rings um die Stütze}
+\begin{equation*}
+\begin{aligned}
+  U_w &= 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r \\
+  &= 4 \cdot 200\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} - 2 \cdot 9\,\mathrm{mm} - \left(8 - 2 \cdot \pi\right) \cdot 18\,\mathrm{mm} \\
+  &= 1151\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Naht in der Richtung von V: beidseits des Stegs}
+\begin{equation*}
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right) = 2 \cdot \left(200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) = 268\,\mathrm{mm}
+\end{equation*}
+\subsubsection{Nicht geprüft}
+Die Anker: sie halten den Fuss beim Montieren und zählen hier nicht.
+
+Die Stütze selbst, auch ihr Knicken.
+
+Das Fundament selbst: Biegung, Durchstanzen und die Bewehrung gegen den Querzug unter der Platte.
+
+Ermüdung, Erdbeben und Brand.
+
+\subsection{Druck unter der Fussplatte}
+\subsubsection{Druck unter der Fussplatte – Volle Last}
+\noindent\textbf{Was die wirksame Fläche trägt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+N_{Rd} = A_{eff} \cdot f_{Rd} = 61638\,\mathrm{mm}^{2} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2} = 616.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Druck gegen Widerstand}
+\begin{equation*}
+N_{Ed} = 1000\,\mathrm{kN} \quad > \quad N_{Rd} = 616.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{N,\text{Volle Last}} = \frac{N_{Rd}}{N_{Ed}} = \frac{616.4\,\mathrm{kN}}{1000\,\mathrm{kN}} = 0.62 \quad \Rightarrow \quad \text{NICHT erfüllt}
+\end{equation*}
+\subsection{Querkraft am Fuss}
+\subsubsection{Querkraft am Fuss – Volle Last}
+\noindent\textbf{Reibung unter der Fussplatte, mit dem Druck dieser Kombination} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+V_{Rd} = \mu \cdot N_{Ed} = 0.2 \cdot 1000\,\mathrm{kN} = 200\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Querkraft gegen Reibung}
+\begin{equation*}
+V_{Ed} = 220\,\mathrm{kN} \quad > \quad V_{Rd} = 200\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{V,\text{Volle Last}} = \frac{V_{Rd}}{V_{Ed}} = \frac{200\,\mathrm{kN}}{220\,\mathrm{kN}} = 0.91 \quad \Rightarrow \quad \text{NICHT erfüllt}
+\end{equation*}
+\subsection{Kehlnähte am Fuss}
+\subsubsection{Kehlnähte am Fuss – Volle Last}
+\noindent\textbf{Normalkraft je Länge, auf die Naht ringsum} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{N,Ed} = \frac{N_{Ed}}{U_w} = \frac{1000\,\mathrm{kN}}{1151\,\mathrm{mm}} = 869\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Querkraft je Länge, auf die Nähte in ihrer Richtung} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{V,Ed} = \frac{V_{Ed}}{l_V} = \frac{220\,\mathrm{kN}}{268\,\mathrm{mm}} = 821\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Resultierende je Länge} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \sqrt{\left(q_{N,Ed}\right)^{2} + \left(q_{V,Ed}\right)^{2}} = \sqrt{\left(869\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(821\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 1195\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 1195\,\mathrm{N}/\mathrm{mm} \quad > \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fw,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{1195\,\mathrm{N}/\mathrm{mm}} = 0.82 \quad \Rightarrow \quad \text{NICHT erfüllt}
+\end{equation*}
+\subsection{Stützenfuss: Stützenfuss mit Zug}
+\noindent\textbf{Länge der Fussplatte, in der Richtung des Stegs}
+\begin{equation*}
+h_p = 300\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite der Fussplatte, in der Richtung der Flansche}
+\begin{equation*}
+b_p = 300\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Fussplatte}
+\begin{equation*}
+t = 25\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnaht rings um die Stütze}
+\begin{equation*}
+a = 5\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit des Schweissguts} \hfill \normref{SIA 263:2013, 6.3.2.2}
+\begin{equation*}
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Dicke der Mörtelfuge} \hfill \normref{SIA 262:2025, 5.5.5.5}
+\begin{equation*}
+t_m = 30\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Druckfestigkeit des Mörtels, charakteristisch} \hfill \normref{SIA 262:2025, 5.5.5.5}
+\begin{equation*}
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Länge des Betons unter der Stütze, in der Richtung des Stegs}
+\begin{equation*}
+L = 1200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Betons unter der Stütze, in der Richtung der Flansche}
+\begin{equation*}
+B = 1200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe des Betons unter der Stütze}
+\begin{equation*}
+H = 500\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge der Knagge ab der Fussplatte}
+\begin{equation*}
+l_K = 130\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnaht rings um die Knagge}
+\begin{equation*}
+a_K = 5\,\mathrm{mm}
+\end{equation*}
+\subsubsection{Form}
+HEB 200 auf einer Fussplatte 300 × 300 × 25 mm, auf 30 mm Mörtel. N und V gelten an der Unterkante der Platte.
+
+\noindent\textbf{Seite der Verteilfläche} \hfill \normref{SIA 262:2025, 4.2.1.11, Figur 15}
+\begin{equation*}
+a_1 = \min\left[L;\ H\right] = \min\left[1200\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 0.5\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Fläche der Fussplatte}
+\begin{equation*}
+A_{c0} = 0.09\,\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Verteilfläche, b\_1 = b\_0 + a\_1 − a\_0} \hfill \normref{SIA 262:2025, 4.2.1.11, Figur 15}
+\begin{equation*}
+A_{c1} = 0.25\,\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Beiwert der örtlichen Pressung} \hfill \normref{SIA 262:2025, 4.2.1.11, (32)}
+\begin{equation*}
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.25\,\mathrm{m}^{2}}{0.09\,\mathrm{m}^{2}}}\right]\right] = 1.667
+\end{equation*}
+\hinweis{Annahme}{Die Querzugkräfte unter der Stütze nehmen Querdruck oder Bewehrung auf, wie 4.2.1.11 es verlangt.}
+\noindent\textbf{Druckfestigkeit des Mörtels, gerechnet wie Beton} \hfill \normref{SIA 262:2025, 2.4.2.3, (2)}
+\begin{equation*}
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Was unter der Platte drücken darf: Beton oder Mörtel} \hfill \normref{SIA 262:2025, 4.3.4.3.2}
+\begin{equation*}
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[1.667 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{So weit neben Flansch und Steg drückt die Platte, elastisch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+c = t \cdot \sqrt{\frac{f_{yd,\text{S355}}}{3 \cdot f_{Rd}}} = 25\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 61.6\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen unter einem Flansch, Länge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_f = \min\left[b_p;\ b + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot 61.6\,\mathrm{mm}\right] = 300\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen unter einem Flansch, Tiefe} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  d_f &= t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 15\,\mathrm{mm} + \min\left[61.6\,\mathrm{mm};\ \frac{300\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] + \min\left[61.6\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 126.6\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Streifen unter dem Steg, Breite} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_s = \min\left[b_f;\ t_w + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 9\,\mathrm{mm} + 2 \cdot 61.6\,\mathrm{mm}\right] = 132.2\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Streifen unter dem Steg, Länge zwischen den Flanschstreifen} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  l_s &= h - 2 \cdot t_f - 2 \cdot \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot \min\left[61.6\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 46.8\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Wirksame Fläche} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  A_{eff} &= 2 \cdot b_f \cdot d_f + b_s \cdot l_s \\
+  &= 2 \cdot 300\,\mathrm{mm} \cdot 126.6\,\mathrm{mm} + 132.2\,\mathrm{mm} \cdot 46.8\,\mathrm{mm} \\
+  &= 82144\,\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Naht rings um die Stütze}
+\begin{equation*}
+\begin{aligned}
+  U_w &= 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r \\
+  &= 4 \cdot 200\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} - 2 \cdot 9\,\mathrm{mm} - \left(8 - 2 \cdot \pi\right) \cdot 18\,\mathrm{mm} \\
+  &= 1151\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Naht in der Richtung von V: beidseits des Stegs}
+\begin{equation*}
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right) = 2 \cdot \left(200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) = 268\,\mathrm{mm}
+\end{equation*}
+Darunter eine Knagge aus HEB 100, ihr Steg in der Richtung von V, aus dem Stahl der Platte.
+
+\noindent\textbf{Tiefe der Knagge im Beton, ohne den Mörtel} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+h_n = l_K - t_m = 130\,\mathrm{mm} - 30\,\mathrm{mm} = 100\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Hebelarm bis zur Mitte des Drucks vor der Knagge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+z_K = t_m + \frac{h_n}{2} = 30\,\mathrm{mm} + \frac{100\,\mathrm{mm}}{2} = 80\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Was vor der Knagge drücken darf: Beton oder Verguss, ohne Erhöhung} \hfill \normref{SIA 262:2025, 4.3.4.3.2}
+\begin{equation*}
+\begin{aligned}
+  f_{K,Rd} &= \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{So weit neben dem Steg drückt der Flansch der Knagge, elastisch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+c_K = t_{f,K} \cdot \sqrt{\frac{f_{yd,\text{S355}}}{3 \cdot f_{K,Rd}}} = 10\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 24.6\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Wirksame Breite der Knagge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_{eff} = \min\left[b_{K};\ t_{w,K} + 2 \cdot c_K\right] = \min\left[100\,\mathrm{mm};\ 6\,\mathrm{mm} + 2 \cdot 24.6\,\mathrm{mm}\right] = 55.3\,\mathrm{mm}
+\end{equation*}
+\hinweis{Annahme}{Die Aussparung um die Knagge ist mit dem Mörtel vergossen, und der Beton nimmt ihre Kraft mit seiner Bewehrung auf (SIA 263:2013, 6.8.1.3).}
+\subsubsection{Nicht geprüft}
+Die Anker: sie halten den Fuss beim Montieren und zählen hier nicht.
+
+Die Stütze selbst, auch ihr Knicken.
+
+Das Fundament selbst: Biegung, Durchstanzen und die Bewehrung gegen den Querzug unter der Platte.
+
+Der Ausbruch der Betonkante vor der Knagge, und wie der Beton ihre Kraft weiter trägt.
+
+Wie die Knagge die Fussplatte biegt.
+
+Ermüdung, Erdbeben und Brand.
+
+\hinweis{Hinweis}{Eine Kehlnaht ist in der Regel höchstens 0.7-mal so dick wie das dünnere Teil, hier 4.2 mm (SIA 263:2013, 6.3.6.3).}
+\subsection{Druck unter der Fussplatte}
+\subsubsection{Druck unter der Fussplatte – Wind hebt ab}
+\hinweis{Hinweis}{Zug am Fuss braucht Anker. Was sie im Beton halten, sagen SIA 262 und SIA 263 nicht (SIA 263:2013, 6.8.2.3): das ist hier nicht geprüft.}
+\subsection{Querkraft am Fuss}
+\subsubsection{Querkraft am Fuss – Wind hebt ab}
+\noindent\textbf{Beton vor der Knagge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+F_{c,Rd} = b_{eff} \cdot h_n \cdot f_{K,Rd} = 55.3\,\mathrm{mm} \cdot 100\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 102.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Querkraft gegen Druck vor der Knagge}
+\begin{equation*}
+V_{Ed} = 30\,\mathrm{kN} \quad \le \quad F_{c,Rd} = 102.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Moment in der Knagge an der Fussplatte} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+M_{K,Ed} = V_{Ed} \cdot z_K = 30\,\mathrm{kN} \cdot 80\,\mathrm{mm} = 2.4\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Moment, das ihre Flansche tragen} \hfill \normref{SIA 263:2013, 5.1.1.2; 5.1.3.1}
+\begin{equation*}
+\begin{aligned}
+  M_{K,Rd} &= b_{K} \cdot t_{f,K} \cdot \left(h_{K} - t_{f,K}\right) \cdot f_{yd,\text{S355}} \\
+  &= 100\,\mathrm{mm} \cdot 10\,\mathrm{mm} \cdot \left(100\,\mathrm{mm} - 10\,\mathrm{mm}\right) \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 30.43\,\mathrm{kNm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Moment gegen Biegewiderstand}
+\begin{equation*}
+M_{K,Ed} = 2.4\,\mathrm{kNm} \quad \le \quad M_{K,Rd} = 30.43\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Querkraft, die ihr Steg trägt} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+\begin{aligned}
+  V_{K,Rd} &= \left(h_{K} - 2 \cdot t_{f,K}\right) \cdot t_{w,K} \cdot \frac{\tau_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} \\
+  &= \left(100\,\mathrm{mm} - 2 \cdot 10\,\mathrm{mm}\right) \cdot 6\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \\
+  &= 93.7\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Querkraft gegen Schubwiderstand}
+\begin{equation*}
+V_{Ed} = 30\,\mathrm{kN} \quad \le \quad V_{K,Rd} = 93.7\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{V,\text{Wind hebt ab}} = \frac{V_{K,Rd}}{V_{Ed}} = \frac{93.7\,\mathrm{kN}}{30\,\mathrm{kN}} = 3.12 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Kehlnähte am Fuss}
+\subsubsection{Kehlnähte am Fuss – Wind hebt ab}
+\noindent\textbf{Normalkraft je Länge, auf die Naht ringsum} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{N,Ed} = \frac{N_{Ed}}{U_w} = \frac{60\,\mathrm{kN}}{1151\,\mathrm{mm}} = 52\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Querkraft je Länge, auf die Nähte in ihrer Richtung} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{V,Ed} = \frac{V_{Ed}}{l_V} = \frac{30\,\mathrm{kN}}{268\,\mathrm{mm}} = 112\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Resultierende je Länge} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \sqrt{\left(q_{N,Ed}\right)^{2} + \left(q_{V,Ed}\right)^{2}} = \sqrt{\left(52\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(112\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 123\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 123\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Knagge: Kraft je Länge an einem Flansch, aus dem Moment} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{f,Ed} = \frac{M_{K,Ed}}{\left(h_{K} - t_{f,K}\right) \cdot l_f} = \frac{2.4\,\mathrm{kNm}}{\left(100\,\mathrm{mm} - 10\,\mathrm{mm}\right) \cdot 170\,\mathrm{mm}} = 157\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Knagge: Kraft je Länge am Steg, aus V} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{w,Ed} = \frac{V_{Ed}}{l_w} = \frac{30\,\mathrm{kN}}{112\,\mathrm{mm}} = 268\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a_K \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a_K \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+q_{f,Ed} = 157\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+q_{w,Ed} = 268\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fw,\text{Wind hebt ab}} = \frac{F_{w,Rd}}{q_{w,Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{268\,\mathrm{N}/\mathrm{mm}} = 4.57 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
 \subsection{Mauerwerk: Wand aus Kalksandstein}
 \noindent\textbf{Dicke der Wand}
@@ -55715,6 +56877,74 @@ z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2}
 \begin{equation*}
 t_2 = \frac{b - m \cdot s - 2 \cdot t_1}{m - 1}
 \end{equation*}
+\noindent\textbf{Seite der Verteilfläche} \hfill \normref{SIA 262:2025, 4.2.1.11, Figur 15}
+\begin{equation*}
+a_1 = \min\left[L;\ H\right]
+\end{equation*}
+\noindent\textbf{Beiwert der örtlichen Pressung} \hfill \normref{SIA 262:2025, 4.2.1.11, (32)}
+\begin{equation*}
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right]
+\end{equation*}
+\noindent\textbf{Druckfestigkeit des Mörtels, gerechnet wie Beton} \hfill \normref{SIA 262:2025, 2.4.2.3, (2)}
+\begin{equation*}
+f_{cd,m} = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c}
+\end{equation*}
+\noindent\textbf{Was unter der Platte drücken darf: Beton oder Mörtel} \hfill \normref{SIA 262:2025, 4.3.4.3.2}
+\begin{equation*}
+f_{Rd} = \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right]
+\end{equation*}
+\noindent\textbf{So weit neben Flansch und Steg drückt die Platte, elastisch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}}
+\end{equation*}
+\noindent\textbf{Streifen unter einem Flansch, Länge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_f = \min\left[b_p;\ b + 2 \cdot c\right]
+\end{equation*}
+\noindent\textbf{Streifen unter einem Flansch, Tiefe} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+d_f = t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right]
+\end{equation*}
+\noindent\textbf{Streifen unter dem Steg, Breite} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_s = \min\left[b_f;\ t_w + 2 \cdot c\right]
+\end{equation*}
+\noindent\textbf{Streifen unter dem Steg, Länge zwischen den Flanschstreifen} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+l_s = h - 2 \cdot t_f - 2 \cdot \min\left[c;\ \frac{h}{2} - t_f\right]
+\end{equation*}
+\noindent\textbf{Wirksame Fläche} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+A_{eff} = 2 \cdot b_f \cdot d_f + b_s \cdot l_s
+\end{equation*}
+\noindent\textbf{Naht rings um die Stütze}
+\begin{equation*}
+U_w = 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r
+\end{equation*}
+\noindent\textbf{Naht in der Richtung von V: beidseits des Stegs}
+\begin{equation*}
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right)
+\end{equation*}
+\noindent\textbf{Tiefe der Knagge im Beton, ohne den Mörtel} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+h_n = l_K - t_m
+\end{equation*}
+\noindent\textbf{Hebelarm bis zur Mitte des Drucks vor der Knagge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+z_K = t_m + \frac{h_n}{2}
+\end{equation*}
+\noindent\textbf{Was vor der Knagge drücken darf: Beton oder Verguss, ohne Erhöhung} \hfill \normref{SIA 262:2025, 4.3.4.3.2}
+\begin{equation*}
+f_{K,Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right]
+\end{equation*}
+\noindent\textbf{Wirksame Breite der Knagge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_{eff} = \min\left[b_{K};\ t_{w,K} + 2 \cdot c_K\right]
+\end{equation*}
+\noindent\textbf{Naht in der Richtung von V: an beiden Flanschen}
+\begin{equation*}
+l_V = 2 \cdot \left(2 \cdot b - t_w - 2 \cdot r\right)
+\end{equation*}
 \subsection{Abscheren der Schrauben}
 \noindent\textbf{Anteil längs des Trägers, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
 \begin{equation*}
@@ -55911,6 +57141,61 @@ a/h = \frac{a}{h}
 \noindent\textbf{Davon reisst das Holz auf} \hfill \normref{SIA 265:2012, Anhang D.2, (140)}
 \begin{equation*}
 F_{t,90,Ed} = \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed}
+\end{equation*}
+\subsection{Druck unter der Fussplatte}
+\noindent\textbf{Wie weit der Druck neben die Mitte rückt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+e = \frac{M_{K,Ed}}{N_{Ed}}
+\end{equation*}
+\noindent\textbf{Streifen am Rand, der nicht drückt: der Rest hat dort seinen Schwerpunkt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\delta = \frac{H_{r}}{2} + e - \sqrt{\left(\frac{H_{r}}{2} + e\right)^{2} - \frac{2 \cdot e \cdot A_{eff}}{B_{r}}}
+\end{equation*}
+\noindent\textbf{Fläche, die drückt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+A_{red} = A_{eff} - B_{r} \cdot \delta
+\end{equation*}
+\noindent\textbf{Was die wirksame Fläche trägt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+N_{Rd} = A_{red} \cdot f_{Rd}
+\end{equation*}
+\subsection{Querkraft am Fuss}
+\noindent\textbf{Beton vor der Knagge} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+F_{c,Rd} = b_{eff} \cdot h_n \cdot f_{K,Rd}
+\end{equation*}
+\noindent\textbf{Moment in der Knagge an der Fussplatte} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+M_{K,Ed} = V_{Ed} \cdot z_K
+\end{equation*}
+\noindent\textbf{Moment, das ihre Flansche tragen} \hfill \normref{SIA 263:2013, 5.1.1.2; 5.1.3.1}
+\begin{equation*}
+M_{K,Rd} = b_{K} \cdot t_{f,K} \cdot \left(h_{K} - t_{f,K}\right) \cdot f_{yd}
+\end{equation*}
+\noindent\textbf{Querkraft, die ihr Steg trägt} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+V_{K,Rd} = \left(h_{K} - 2 \cdot t_{f,K}\right) \cdot t_{w,K} \cdot \frac{\tau_{y}}{\gamma_{M1}}
+\end{equation*}
+\noindent\textbf{Reibung unter der Fussplatte, mit dem Druck dieser Kombination} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+V_{Rd} = \mu \cdot N_{Ed}
+\end{equation*}
+\subsection{Kehlnähte am Fuss}
+\noindent\textbf{Normalkraft je Länge, auf die Naht ringsum} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{N,Ed} = \frac{N_{Ed}}{U_w}
+\end{equation*}
+\noindent\textbf{Querkraft je Länge, auf die Nähte in ihrer Richtung} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{V,Ed} = \frac{V_{Ed}}{l_V}
+\end{equation*}
+\noindent\textbf{Knagge: Kraft je Länge an einem Flansch, aus dem Moment} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+q_{f,Ed} = \frac{M_{K,Ed}}{\left(h_{K} - t_{f,K}\right) \cdot l_f}
+\end{equation*}
+\noindent\textbf{Was die Naht quer zur Stütze mindestens hält} \hfill \normref{SIA 263:2013, 6.5.2.2}
+\begin{equation*}
+V_{w,Ed} = \max\left[V_{Ed};\ 0.025 \cdot N_{Ed}\right]
 \end{equation*}
 \subsection{Mauerwerk}
 Unter der Normalkraft biegt sich eine Wand aus, und die Ausmitte wächst. Der Pfeiler hält, solange er sich im Gleichgewicht verformen kann, ohne dass die Ausmitte irgendwo die Grenze der Figur 4 überschreitet. Die grösste Normalkraft, bei der das gerade noch gilt, ist k\_N · l\_w · t\_w · f\_xd.
@@ -56647,14 +57932,6 @@ d_o = h - c_o - \varnothing_o
 g_m = \frac{G}{B}
 \end{equation*}
 \subsection{Örtliche Pressung}
-\noindent\textbf{Seite der Verteilfläche} \hfill \normref{SIA 262:2025, 4.2.1.11, Figur 15}
-\begin{equation*}
-a_1 = \min\left[B_y;\ h\right]
-\end{equation*}
-\noindent\textbf{Beiwert der örtlichen Pressung} \hfill \normref{SIA 262:2025, 4.2.1.11, (32)}
-\begin{equation*}
-k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right]
-\end{equation*}
 \noindent\textbf{Pressung unter der Stütze}
 \begin{equation*}
 \sigma_c = \frac{N_d}{A_{c0}}
@@ -58898,6 +60175,113 @@ Spannung im Blech & Volle Last & $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{m
 \hinweis{Hinweis}{Querzug im Holz – Volle Last: Keine Einwirkung → kein Nachweis.}
 \hinweis{Warnung}{Stabdübel im Holz – Volle Last: nicht erfüllt. Der Stabdübel biegt sich, bevor das Holz bricht.}
 \hinweis{Warnung}{Holz im Anschluss – Volle Last: nicht erfüllt. Massgebend: der Block mit den Stabdübeln, der ausreisst.}
+\subsection{Stützenfuss mit Knagge}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+h_p = 300\,\mathrm{mm} \qquad b_p = 300\,\mathrm{mm} \qquad t = 25\,\mathrm{mm} \qquad a = 6\,\mathrm{mm} \qquad t_m = 30\,\mathrm{mm} \qquad l_K = 130\,\mathrm{mm} \qquad a_K = 5\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrrr}
+\hline
+Kombination & $N_{Ed}\ [\mathrm{kN}]$ & $V_{Ed}\ [\mathrm{kN}]$ & M aus der Knagge [kNm] \\
+\hline
+\endhead
+Volle Last & $-900.0$ & $55.0$ & $4.40$ \\
+Wenig Druck & $-40.0$ & $55.0$ & $4.40$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Druck unter der Fussplatte & Wenig Druck & – & – & – \\
+Querkraft am Fuss & Volle Last & $V_{K,Rd} = 93.7\,\mathrm{kN}$ & $V_{Ed} = 55.0\,\mathrm{kN}$ & $1.70$ \\
+Kehlnähte am Fuss & Volle Last & $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ & $F_{Ed} = 808\,\mathrm{N}/\mathrm{mm}$ & $1.82$ \\
+\hline
+\end{xltabular}
+\hinweis{Hinweis}{Druck unter der Fussplatte – Wenig Druck: Die Knagge gibt V tiefer ab, als es ankommt. Das Moment daraus hält dieser Druck nicht im Gleichgewicht: es bräuchte Anker auf Zug, und die sind hier nicht geprüft.}
+\hinweis{Hinweis}{Eine Kehlnaht ist in der Regel höchstens 0.7-mal so dick wie das dünnere Teil, hier 4.2 mm (SIA 263:2013, 6.3.6.3).}
+\subsection{Stützenfuss über Kontakt}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+h_p = 320\,\mathrm{mm} \qquad b_p = 320\,\mathrm{mm} \qquad t = 30\,\mathrm{mm} \qquad a = 5\,\mathrm{mm} \qquad t_m = 50\,\mathrm{mm} \qquad l_K = 170\,\mathrm{mm} \qquad a_K = 5\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrrr}
+\hline
+Kombination & $N_{Ed}\ [\mathrm{kN}]$ & $V_{Ed}\ [\mathrm{kN}]$ & M aus der Knagge [kNm] \\
+\hline
+\endhead
+Mit Wind & $-1000.0$ & $60.0$ & $6.60$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Druck unter der Fussplatte & Mit Wind & $N_{Rd} = 1651.9\,\mathrm{kN}$ & $N_{Ed} = 1000.0\,\mathrm{kN}$ & $1.65$ \\
+Querkraft am Fuss & Mit Wind & $V_{K,Rd} = 124.4\,\mathrm{kN}$ & $V_{Ed} = 60.0\,\mathrm{kN}$ & $2.07$ \\
+Kehlnähte am Fuss & Mit Wind & $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ & $q_{w,Ed} = 405\,\mathrm{N}/\mathrm{mm}$ & $3.02$ \\
+\hline
+\end{xltabular}
+\hinweis{Hinweis}{Eine Mörtelfuge soll höchstens 15 \% ihrer Breite dick sein, hier 48 mm (SIA 262:2025, 5.5.5.5).}
+\hinweis{Hinweis}{Für Teile dieser Dicke empfiehlt die Norm eine Kehlnaht ab 6 mm (SIA 263:2013, 6.3.6.4).}
+\hinweis{Hinweis}{Eine Kehlnaht ist in der Regel höchstens 0.7-mal so dick wie das dünnere Teil, hier 4.5 mm (SIA 263:2013, 6.3.6.3).}
+\subsection{Zu dünne Fussplatte}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+h_p = 300\,\mathrm{mm} \qquad b_p = 300\,\mathrm{mm} \qquad t = 12\,\mathrm{mm} \qquad a = 4\,\mathrm{mm} \qquad t_m = 30\,\mathrm{mm} \qquad \mu = 0.2
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrrr}
+\hline
+Kombination & $N_{Ed}\ [\mathrm{kN}]$ & $V_{Ed}\ [\mathrm{kN}]$ & M aus der Knagge [kNm] \\
+\hline
+\endhead
+Volle Last & $-1000.0$ & $220.0$ & $0.00$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Druck unter der Fussplatte & Volle Last & $N_{Rd} = 616.4\,\mathrm{kN}$ & $N_{Ed} = 1000.0\,\mathrm{kN}$ & $0.62$ \\
+Querkraft am Fuss & Volle Last & $V_{Rd} = 200.0\,\mathrm{kN}$ & $V_{Ed} = 220.0\,\mathrm{kN}$ & $0.91$ \\
+Kehlnähte am Fuss & Volle Last & $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ & $F_{Ed} = 1195\,\mathrm{N}/\mathrm{mm}$ & $0.82$ \\
+\hline
+\end{xltabular}
+\hinweis{Warnung}{Druck unter der Fussplatte – Volle Last: nicht erfüllt. Unter Flanschen und Steg der Stütze.}
+\hinweis{Warnung}{Querkraft am Fuss – Volle Last: nicht erfüllt. Durch Reibung.}
+\hinweis{Warnung}{Kehlnähte am Fuss – Volle Last: nicht erfüllt. Massgebend: Naht an der Stütze.}
+\subsection{Stützenfuss mit Zug}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+h_p = 300\,\mathrm{mm} \qquad b_p = 300\,\mathrm{mm} \qquad t = 25\,\mathrm{mm} \qquad a = 5\,\mathrm{mm} \qquad t_m = 30\,\mathrm{mm} \qquad l_K = 130\,\mathrm{mm} \qquad a_K = 5\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrrr}
+\hline
+Kombination & $N_{Ed}\ [\mathrm{kN}]$ & $V_{Ed}\ [\mathrm{kN}]$ & M aus der Knagge [kNm] \\
+\hline
+\endhead
+Wind hebt ab & $60.0$ & $30.0$ & $2.40$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Druck unter der Fussplatte & Wind hebt ab & – & – & – \\
+Querkraft am Fuss & Wind hebt ab & $V_{K,Rd} = 93.7\,\mathrm{kN}$ & $V_{Ed} = 30.0\,\mathrm{kN}$ & $3.12$ \\
+Kehlnähte am Fuss & Wind hebt ab & $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ & $q_{w,Ed} = 268\,\mathrm{N}/\mathrm{mm}$ & $4.57$ \\
+\hline
+\end{xltabular}
+\hinweis{Hinweis}{Druck unter der Fussplatte – Wind hebt ab: Zug am Fuss braucht Anker. Was sie im Beton halten, sagen SIA 262 und SIA 263 nicht (SIA 263:2013, 6.8.2.3): das ist hier nicht geprüft.}
+\hinweis{Hinweis}{Eine Kehlnaht ist in der Regel höchstens 0.7-mal so dick wie das dünnere Teil, hier 4.2 mm (SIA 263:2013, 6.3.6.3).}
 \subsection{Wand aus Kalksandstein}
 \noindent\textbf{Angaben zur Wand}
 \begin{equation*}
@@ -60706,6 +62090,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 \hinweis{Warnung}{Schnee und Wind 'Hütte über 2000 m': Über 2000 m Meereshöhe gelten die Schneelasten der Norm nicht – dort braucht es eine eigene Untersuchung des Orts (SIA 261:2020, 5.1.4) → nichts zu rechnen.}
 \hinweis{Warnung}{Verbindung 'Zu nah am Rand': Der Abstand e\_2 ist für M20 zu klein: mindestens 25 mm (SIA 263:2013, 6.2.6.2, Tabelle 17) → nichts zu rechnen.}
 \hinweis{Warnung}{Verbindung 'Zu nah am Hirnholz': Der Abstand a\_3 ist für ⌀12 zu klein: mindestens 84 mm (SIA 265:2012, 6.2.1.2, Tabelle 20) → nichts zu rechnen.}
+\hinweis{Warnung}{Verbindung 'Zu kleine Fussplatte': Die Fussplatte ist zu klein: b\_p muss für HEB 200 und ihre Naht mindestens 215 mm sein → nichts zu rechnen.}
 \hinweis{Warnung}{Setzung 'Ohne Schicht': noch keine Schicht – unter «Schichten» eine anlegen → kein Nachweis.}
 \hinweis{Warnung}{Pfahl 'Mikropfahl, Versuch': die Schichten reichen nicht bis unter den Fuss → keine Steifigkeit.}
 \hinweis{Warnung}{Erddruck 'Wand ohne Schicht': Noch keine Schicht – die Schichten hinter der Wand von oben nach unten eingeben → nichts zu rechnen.}
@@ -63565,6 +64950,68 @@ Breite eines Schlitzes & $s$ & $10$ & mm & Vorgabe \\
 Hintereinander, längs der Faser & $n_2$ & $2$ &  & Vorgabe \\
 Dicke eines Schlitzblechs & $t$ & $8$ & mm & Vorgabe \\
 Vom Gelenk bis zum Hirnholz & $u$ & $20$ & mm & Vorgabe \\
+Breite des Betons unter der Stütze, in der Richtung der Flansche & $B$ & $1200$ & mm & Vorgabe \\
+Höhe des Betons unter der Stütze & $H$ & $500$ & mm & Vorgabe \\
+Länge des Betons unter der Stütze, in der Richtung des Stegs & $L$ & $1200$ & mm & Vorgabe \\
+Dicke der Kehlnaht rings um die Stütze & $a$ & $6$ & mm & Vorgabe \\
+Dicke der Kehlnaht rings um die Knagge & $a_K$ & $5$ & mm & Vorgabe \\
+Breite der Fussplatte, in der Richtung der Flansche & $b_p$ & $300$ & mm & Vorgabe \\
+Druckfestigkeit des Mörtels, charakteristisch & $f_{ck,m}$ & $50$ & N/mm² & Vorgabe \\
+Zugfestigkeit des Schweissguts & $f_{uE}$ & $510$ & N/mm² & Vorgabe \\
+Länge der Fussplatte, in der Richtung des Stegs & $h_p$ & $300$ & mm & Vorgabe \\
+Länge der Knagge ab der Fussplatte & $l_K$ & $130$ & mm & Vorgabe \\
+Erfüllungsgrad Druck unter der Fussplatte – Volle Last & $\alpha_{N,\text{Volle Last}}$ & $1.64$ &  & berechnet \\
+Erfüllungsgrad Druck unter der Fussplatte – Wenig Druck & $\alpha_{N,\text{Wenig Druck}}$ & $0.00$ &  & berechnet \\
+Erfüllungsgrad Kehlnähte am Fuss – Volle Last & $\alpha_{Fw,\text{Volle Last}}$ & $1.82$ &  & berechnet \\
+Erfüllungsgrad Kehlnähte am Fuss – Wenig Druck & $\alpha_{Fw,\text{Wenig Druck}}$ & $2.49$ &  & berechnet \\
+Erfüllungsgrad Querkraft am Fuss – Volle Last & $\alpha_{V,\text{Volle Last}}$ & $1.70$ &  & berechnet \\
+Erfüllungsgrad Querkraft am Fuss – Wenig Druck & $\alpha_{V,\text{Wenig Druck}}$ & $1.70$ &  & berechnet \\
+Dicke der Fussplatte & $t$ & $25$ & mm & Vorgabe \\
+Dicke der Mörtelfuge & $t_m$ & $30$ & mm & Vorgabe \\
+Breite des Betons unter der Stütze, in der Richtung der Flansche & $B$ & $450$ & mm & Vorgabe \\
+Höhe des Betons unter der Stütze & $H$ & $800$ & mm & Vorgabe \\
+Länge des Betons unter der Stütze, in der Richtung des Stegs & $L$ & $500$ & mm & Vorgabe \\
+Dicke der Kehlnaht rings um die Stütze & $a$ & $5$ & mm & Vorgabe \\
+Dicke der Kehlnaht rings um die Knagge & $a_K$ & $5$ & mm & Vorgabe \\
+Breite der Fussplatte, in der Richtung der Flansche & $b_p$ & $320$ & mm & Vorgabe \\
+Druckfestigkeit des Mörtels, charakteristisch & $f_{ck,m}$ & $50$ & N/mm² & Vorgabe \\
+Zugfestigkeit des Schweissguts & $f_{uE}$ & $510$ & N/mm² & Vorgabe \\
+Länge der Fussplatte, in der Richtung des Stegs & $h_p$ & $320$ & mm & Vorgabe \\
+Länge der Knagge ab der Fussplatte & $l_K$ & $170$ & mm & Vorgabe \\
+Erfüllungsgrad Druck unter der Fussplatte – Mit Wind & $\alpha_{N,\text{Mit Wind}}$ & $1.65$ &  & berechnet \\
+Erfüllungsgrad Kehlnähte am Fuss – Mit Wind & $\alpha_{Fw,\text{Mit Wind}}$ & $3.02$ &  & berechnet \\
+Erfüllungsgrad Querkraft am Fuss – Mit Wind & $\alpha_{V,\text{Mit Wind}}$ & $2.07$ &  & berechnet \\
+Dicke der Fussplatte & $t$ & $30$ & mm & Vorgabe \\
+Dicke der Mörtelfuge & $t_m$ & $50$ & mm & Vorgabe \\
+Breite des Betons unter der Stütze, in der Richtung der Flansche & $B$ & $1200$ & mm & Vorgabe \\
+Höhe des Betons unter der Stütze & $H$ & $500$ & mm & Vorgabe \\
+Länge des Betons unter der Stütze, in der Richtung des Stegs & $L$ & $1200$ & mm & Vorgabe \\
+Dicke der Kehlnaht rings um die Stütze & $a$ & $4$ & mm & Vorgabe \\
+Breite der Fussplatte, in der Richtung der Flansche & $b_p$ & $300$ & mm & Vorgabe \\
+Druckfestigkeit des Mörtels, charakteristisch & $f_{ck,m}$ & $25$ & N/mm² & Vorgabe \\
+Zugfestigkeit des Schweissguts & $f_{uE}$ & $510$ & N/mm² & Vorgabe \\
+Länge der Fussplatte, in der Richtung des Stegs & $h_p$ & $300$ & mm & Vorgabe \\
+Reibbeiwert zwischen Fussplatte und Mörtel & $\mu$ & $0.2$ &  & Vorgabe \\
+Erfüllungsgrad Druck unter der Fussplatte – Volle Last & $\alpha_{N,\text{Volle Last}}$ & $0.62$ &  & berechnet \\
+Erfüllungsgrad Kehlnähte am Fuss – Volle Last & $\alpha_{Fw,\text{Volle Last}}$ & $0.82$ &  & berechnet \\
+Erfüllungsgrad Querkraft am Fuss – Volle Last & $\alpha_{V,\text{Volle Last}}$ & $0.91$ &  & berechnet \\
+Dicke der Fussplatte & $t$ & $12$ & mm & Vorgabe \\
+Dicke der Mörtelfuge & $t_m$ & $30$ & mm & Vorgabe \\
+Breite des Betons unter der Stütze, in der Richtung der Flansche & $B$ & $1200$ & mm & Vorgabe \\
+Höhe des Betons unter der Stütze & $H$ & $500$ & mm & Vorgabe \\
+Länge des Betons unter der Stütze, in der Richtung des Stegs & $L$ & $1200$ & mm & Vorgabe \\
+Dicke der Kehlnaht rings um die Stütze & $a$ & $5$ & mm & Vorgabe \\
+Dicke der Kehlnaht rings um die Knagge & $a_K$ & $5$ & mm & Vorgabe \\
+Breite der Fussplatte, in der Richtung der Flansche & $b_p$ & $300$ & mm & Vorgabe \\
+Druckfestigkeit des Mörtels, charakteristisch & $f_{ck,m}$ & $50$ & N/mm² & Vorgabe \\
+Zugfestigkeit des Schweissguts & $f_{uE}$ & $510$ & N/mm² & Vorgabe \\
+Länge der Fussplatte, in der Richtung des Stegs & $h_p$ & $300$ & mm & Vorgabe \\
+Länge der Knagge ab der Fussplatte & $l_K$ & $130$ & mm & Vorgabe \\
+Erfüllungsgrad Druck unter der Fussplatte – Wind hebt ab & $\alpha_{N,\text{Wind hebt ab}}$ & $0.00$ &  & berechnet \\
+Erfüllungsgrad Kehlnähte am Fuss – Wind hebt ab & $\alpha_{Fw,\text{Wind hebt ab}}$ & $4.57$ &  & berechnet \\
+Erfüllungsgrad Querkraft am Fuss – Wind hebt ab & $\alpha_{V,\text{Wind hebt ab}}$ & $3.12$ &  & berechnet \\
+Dicke der Fussplatte & $t$ & $25$ & mm & Vorgabe \\
+Dicke der Mörtelfuge & $t_m$ & $30$ & mm & Vorgabe \\
 Dicke der Kehlnaht, auf jeder Seite des Blechs & $a$ & $6$ & mm & Vorgabe \\
 Von der Oberkante des Trägers zum Blech & $a_o$ & $40$ & mm & Vorgabe \\
 Randabstand im Blech oben und unten & $e_1$ & $40$ & mm & Vorgabe \\

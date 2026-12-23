@@ -1,5 +1,5 @@
 ---
-erzeugt: e7a45eaa5b16
+erzeugt: 05548ce7ad8e
 art: modul
 tags: [modul]
 ---
@@ -58,7 +58,8 @@ erddruck.py    eine Wand mit dem Boden dahinter: Höhe und Neigung,
 stuetzmauer.py eine Winkelstützmauer: Form, Gelände mit Auflast, Schichten
                mit ihrem Boden, Grundwasser, Last am Kopf und Beiwerte
 verbindung.py  eine Verbindung: ihre Art mit deren Massen, die Profile
-               oder das Holz, Schrauben oder Stabdübel, Kombinationen
+               oder das Holz, Schrauben oder Stabdübel, der Fuss auf
+               Beton, Kombinationen
 erdbeben.py    ein Gebaeude im Erdbeben: Standort, Verhaltensbeiwerte,
                Geschosse, jedes mit seinem Kern aus einer
                Querschnittsanalyse

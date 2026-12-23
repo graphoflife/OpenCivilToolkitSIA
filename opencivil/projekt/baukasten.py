@@ -464,10 +464,12 @@ class Baukasten:
         Startkombination: wer rechnet, gibt sie mit ``kombination`` selbst
         an. Ohne ``art`` ein Träger an einem Fahnenblech
         (``traeger="IPE 300"``, ``tragend="HEA 200"``, ``stahl_blech`` ...),
-        mit ``art="schlitzblech"`` ein ``holz`` an Schlitzblechen. Die Masse
+        mit ``art="schlitzblech"`` ein ``holz`` an Schlitzblechen, mit
+        ``art="stuetzenfuss"`` eine Stahlstütze auf ``beton``. Die Masse
         einer Art gehen unter ihrem Namen an den Eintrag:
-        ``fahnenblech={"t": 10.0, "schrauben": {"reihen": 3}}`` oder
-        ``schlitzblech={"b": 160.0, "stabduebel": {"spalten": 4}}``; in mm.
+        ``fahnenblech={"t": 10.0, "schrauben": {"reihen": 3}}``,
+        ``schlitzblech={"b": 160.0, "stabduebel": {"spalten": 4}}`` oder
+        ``stuetzenfuss={"stuetze": "HEB 200", "t": 25.0}``; in mm.
         """
         return self._anlegen("verbindungen", name, felder)
 

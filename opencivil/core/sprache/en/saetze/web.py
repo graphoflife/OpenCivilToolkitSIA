@@ -563,4 +563,11 @@ SAETZE: Dict[str, str] = {
         "[Stabdübel:A] receives most in “{name}”: {F}, with {M} in all of them together.",
     "Der Hebelarm vom Gelenk zu den Stabdübeln ist {z}.":
         "The [Hebelarm:sg] from the [Gelenk:sg] to the [Stabdübel:pl] is {z}.",
+    (
+        "Hervorgehoben ist die Fläche, die drückt: neben Flansch und Steg reicht sie höchstens {c}"
+        " weit."):
+        (
+            "Highlighted is the area in compression: beside [Flansch:sg] and [Steg:sg] it extends "
+            "{c} at most."),
+    "In der Mitte belastet trägt sie {N}.": "Loaded at the centre, it carries {N}.",
 }

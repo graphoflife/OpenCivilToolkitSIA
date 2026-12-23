@@ -1,5 +1,5 @@
 ---
-erzeugt: 2ef64f767810
+erzeugt: 6d4535628f68
 art: formel
 tags: [formel]
 ---
@@ -94,6 +94,9 @@ $$
 - [[Kehlnaht]]
 - [[Stabdübel im Holz]]
 - [[Holz im Anschluss]]
+- [[Druck unter der Fussplatte]]
+- [[Querkraft am Fuss]]
+- [[Kehlnähte am Fuss]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

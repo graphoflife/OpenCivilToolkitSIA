@@ -586,4 +586,268 @@ SAETZE: Dict[str, str] = {
         (
             "più [Stabdübel:pl] in una fila portano ciascuno meno, perciò una fila in più aiuta "
             "più di uno in più in ogni fila"),
+    "Fussplatte|stahl": "[Fussplatte:Sg]",
+    "Dicke der Fussplatte|stahl": "Spessore [Fussplatte:del]",
+    "Am Rand": "Vicino [Rand:al]",
+    "Am Zylinder, aus dem Datenblatt; mindestens 20 N/mm²":
+        "Su cilindro, dalla scheda tecnica; almeno 20 N/mm²",
+    "Ansicht, in der Richtung von V": "Prospetto, nella direzione di V",
+    "Beton vor der Knagge": "[Beton:Sg] davanti [Knagge:al]",
+    "Breite der Fussplatte, in der Richtung der Flansche":
+        "Larghezza [Fussplatte:del], nella direzione [Flansch:dei]",
+    "Breite der Platte": "Larghezza [Fussplatte:del]",
+    "Breite des Betons": "Larghezza [Beton:del]",
+    "Breite des Betons unter der Stütze, in der Richtung der Flansche":
+        "Larghezza [Beton:del] sotto [Stütze:il], nella direzione [Flansch:dei]",
+    (
+        "Darunter eine Knagge aus {profil}, ihr Steg in der Richtung von V, aus dem Stahl der "
+        "Platte."):
+        (
+            "Sotto, [Knagge:un] in {profil}, con [Steg:il] nella direzione di V, dell’acciaio "
+            "[Fussplatte:del]."),
+    "Das Ende der Stütze ist eben gesägt und liegt auf: die Naht hält nur noch quer":
+        (
+            "L’estremità [Stütze:del] è segata piana e poggia: [Naht:il] tiene ormai solo "
+            "trasversalmente"),
+    (
+        "Das Fundament selbst: Biegung, Durchstanzen und die Bewehrung gegen den Querzug unter der"
+        " Platte."):
+        (
+            "[Fundament:Il] stessa: [Biegung:sg], [Durchstanzen:sg] e [Bewehrung:il] contro la "
+            "trazione trasversale sotto [Fussplatte:il]."),
+    "Der Ausbruch der Betonkante vor der Knagge, und wie der Beton ihre Kraft weiter trägt.":
+        (
+            "Il distacco [Rand:del] [Beton:del] davanti [Knagge:al], e come [Beton:il] trasmette "
+            "la sua forza."),
+    "Der Beton ist schmaler als die Fussplatte: {zeichen} muss mindestens {ab:.0f} mm sein.":
+        "[Beton:Il] è più stretto [Fussplatte:del]: {zeichen} deve essere almeno {ab:.0f} mm.",
+    (
+        "Der Druck geht über Kontakt in die Fussplatte: das Ende der Stütze liegt eben auf "
+        "({stelle})."):
+        (
+            "La compressione passa per contatto [Fussplatte:nel]: l’estremità [Stütze:del] poggia "
+            "piana ({stelle})."),
+    "Der Mörtel gehört dazu, zählt aber nicht": "[Mörtel:Il] ne fa parte, ma non conta",
+    "Dicke der Kehlnaht rings um die Knagge": "Spessore [Kehlnaht:del] tutt’attorno [Knagge:al]",
+    "Dicke der Kehlnaht rings um die Stütze": "Spessore [Kehlnaht:del] tutt’attorno [Stütze:al]",
+    "Dicke der Mörtelfuge": "Spessore del giunto di [Mörtel:sg]",
+    "Dicke der Platte": "Spessore [Fussplatte:del]",
+    "Die Anker: sie halten den Fuss beim Montieren und zählen hier nicht.":
+        "I tirafondi: tengono il piede durante il montaggio e qui non contano.",
+    (
+        "Die Aussparung um die Knagge ist mit dem Mörtel vergossen, und der Beton nimmt ihre Kraft"
+        " mit seiner Bewehrung auf ({stelle})."):
+        (
+            "La tasca attorno [Knagge:al] è riempita con [Mörtel:il], e [Beton:il] assorbe la sua "
+            "forza con la propria [Bewehrung:sg] ({stelle})."),
+    (
+        "Die Fussplatte ist zu klein: {zeichen} muss für {profil} und ihre Naht mindestens "
+        "{ab:.0f} mm sein."):
+        (
+            "[Fussplatte:Il] è troppo piccola: {zeichen} deve essere almeno {ab:.0f} mm per "
+            "{profil} e la sua [Naht:sg]."),
+    "Die Kehlnaht ringsum trägt den ganzen Druck":
+        "[Kehlnaht:Il] tutt’attorno porta tutta la compressione",
+    "Die Knagge geht durch den ganzen Beton: l_K muss weniger als {bis:.0f} mm sein.":
+        "[Knagge:Il] attraversa tutto [Beton:il]: l_K deve essere minore di {bis:.0f} mm.",
+    (
+        "Die Knagge gibt V tiefer ab, als es ankommt. Das Moment daraus hält dieser Druck nicht im"
+        " Gleichgewicht: es bräuchte Anker auf Zug, und die sind hier nicht geprüft."):
+        (
+            "[Knagge:Il] trasmette V più in basso di dove arriva. Questa compressione non "
+            "equilibra [Moment:il] che ne risulta: servirebbero tirafondi in trazione, e qui non "
+            "sono verificati."),
+    "Die Knagge steckt ganz im Mörtel: l_K muss mehr als {ab:.0f} mm sein.":
+        "[Knagge:Il] si trova interamente [Mörtel:nel]: l_K deve superare {ab:.0f} mm.",
+    "Die Knagge {profil} hat mit ihrer Naht unter der Fussplatte keinen Platz.":
+        "[Knagge:Il] {profil} con la sua [Naht:sg] non trova posto sotto [Fussplatte:il].",
+    "Die Platte reibt auf dem Mörtel: es zählt nur der Druck, der gleichzeitig wirkt":
+        (
+            "[Fussplatte:Il] sfrega [Mörtel:sul]: conta solo la compressione che agisce "
+            "contemporaneamente"),
+    "Die Stütze biegt sich um ihre schwache Achse, etwa in einem Verband":
+        "[Stütze:Il] si inflette attorno al suo [Achse:sg] debole, ad esempio in un controvento",
+    "Die Stütze biegt sich um ihre starke Achse":
+        "[Stütze:Il] si inflette attorno al suo [Achse:sg] forte",
+    "Die Stütze selbst, auch ihr Knicken.": "[Stütze:Il] stesso, compresa la sua [Knicken:sg].",
+    "Druck gegen Widerstand": "Compressione contro [Widerstand:sg]",
+    "Druck unter der Fussplatte": "Compressione sotto [Fussplatte:il]",
+    "Druckfestigkeit des Mörtels, charakteristisch":
+        "[Druckfestigkeit:Sg] [Mörtel:del], caratteristica",
+    "Druckfestigkeit des Mörtels, gerechnet wie Beton":
+        "[Druckfestigkeit:Sg] [Mörtel:del], calcolata come per [Beton:il]",
+    "Durch Reibung.": "Per attrito.",
+    "Ein Bauteil aus Stahl auf oder an Beton": "Un elemento d’acciaio su o contro [Beton:il]",
+    "Ein Stück I-Profil unter der Platte drückt gegen den Beton und hält V allein":
+        (
+            "Un pezzo di [Profil:sg] a I sotto [Fussplatte:il] preme contro [Beton:il] e tiene V "
+            "da solo"),
+    "Eine Mörtelfuge soll höchstens 15 % ihrer Breite dick sein, hier {bis:.0f} mm ({stelle}).":
+        (
+            "Un giunto di [Mörtel:sg] deve avere uno spessore al massimo del 15 % della sua "
+            "larghezza, qui {bis:.0f} mm ({stelle})."),
+    "Flansche der Knagge": "[Flansch:Pl] [Knagge:del]",
+    "Fläche der Fussplatte": "Area [Fussplatte:del]",
+    "Fläche, die drückt": "Area che preme",
+    "Für Stahl auf Mörtel nennen SIA 262 und SIA 263 keinen Wert":
+        "Per l’acciaio su [Mörtel:sg], la SIA 262 e la SIA 263 non danno alcun valore",
+    "Gelenkig: eine Fussplatte auf Mörtel, die Querkraft durch Reibung oder über eine Knagge":
+        (
+            "Incernierato: [Fussplatte:un] su [Mörtel:sg], [Querkraft:il] per attrito o tramite "
+            "[Knagge:un]"),
+    "Grundriss, mit der Fläche, die drückt": "[Grundriss:Sg], con l’area che preme",
+    "Hebelarm bis zur Mitte des Drucks vor der Knagge":
+        "[Hebelarm:Sg] fino al centro della pressione davanti [Knagge:al]",
+    "Höchstens 15 % der kleineren Seite der Platte":
+        "Al massimo il 15 % del lato minore [Fussplatte:del]",
+    "Höhe des Betons": "Altezza [Beton:del]",
+    "Höhe des Betons unter der Stütze": "Altezza [Beton:del] sotto [Stütze:il]",
+    "In der Richtung der Flansche": "Nella direzione [Flansch:dei]",
+    "In der Richtung der Flansche, die Stütze in der Mitte":
+        "Nella direzione [Flansch:dei], [Stütze:il] al centro",
+    "In der Richtung des Stegs": "Nella direzione [Steg:del]",
+    "In der Richtung des Stegs, die Stütze in der Mitte":
+        "Nella direzione [Steg:del], [Stütze:il] al centro",
+    "Je dicker, desto weiter drückt sie neben Flansch und Steg":
+        "Più è spessa, più lontano preme accanto [Flansch:al] e [Steg:al]",
+    "Kehlnähte am Fuss": "[Kehlnaht:Pl] al piede",
+    "Knagge": "[Knagge:Sg]",
+    "Knagge: Kraft je Länge am Steg, aus V": "[Knagge:Sg]: forza per lunghezza [Steg:sul], da V",
+    "Knagge: Kraft je Länge an einem Flansch, aus dem Moment":
+        "[Knagge:Sg]: forza per lunghezza su [Flansch:un], [Moment:dal]",
+    "Länge der Fussplatte, in der Richtung des Stegs":
+        "Lunghezza [Fussplatte:del], nella direzione [Steg:del]",
+    "Länge der Knagge": "Lunghezza [Knagge:del]",
+    "Länge der Knagge ab der Fussplatte": "Lunghezza [Knagge:del] a partire [Fussplatte:dal]",
+    "Länge der Platte": "Lunghezza [Fussplatte:del]",
+    "Länge des Betons": "Lunghezza [Beton:del]",
+    "Länge des Betons unter der Stütze, in der Richtung des Stegs":
+        "Lunghezza [Beton:del] sotto [Stütze:il], nella direzione [Steg:del]",
+    "Längs der Flansche": "Lungo [Flansch:i]",
+    "Längs des Stegs": "Lungo [Steg:il]",
+    "M aus der Knagge [kNm]": "M [Knagge:dal] [kNm]",
+    "Moment in der Knagge an der Fussplatte": "[Moment:Sg] [Knagge:nel], presso [Fussplatte:il]",
+    "Moment, das ihre Flansche tragen": "[Moment:Sg] portato dalle sue [Flansch:pl]",
+    "Mörtel": "[Mörtel:Sg]",
+    "Mörtel und Beton": "[Mörtel:Sg] e [Beton:sg]",
+    "Mörtelfestigkeit": "[Druckfestigkeit:Sg] [Mörtel:del]",
+    "Mörtelfuge": "Giunto di [Mörtel:sg]",
+    "Naht am Flansch der Knagge": "[Naht:Sg] [Flansch:sul] [Knagge:del]",
+    "Naht am Steg der Knagge": "[Naht:Sg] [Steg:sul] [Knagge:del]",
+    "Naht an der Stütze": "[Naht:Sg] [Stütze:sul]",
+    "Naht der Knagge": "[Naht:Sg] [Knagge:del]",
+    "Naht in der Richtung von V: an beiden Flanschen":
+        "[Naht:Sg] nella direzione di V: su entrambe le [Flansch:pl]",
+    "Naht in der Richtung von V: beidseits des Stegs":
+        "[Naht:Sg] nella direzione di V: su entrambi i lati [Steg:del]",
+    "Naht rings um die Stütze": "[Naht:Sg] tutt’attorno [Stütze:al]",
+    "Normalkraft je Länge, auf die Naht ringsum":
+        "[Normalkraft:Sg] per lunghezza, [Naht:sul] tutt’attorno",
+    "Ohne Druck gibt es keine Reibung: V braucht eine Knagge.":
+        "Senza compressione non c’è attrito: V richiede [Knagge:un].",
+    "Querkraft am Fuss": "[Querkraft:Sg] al piede",
+    "Querkraft gegen Druck vor der Knagge":
+        "[Querkraft:Sg] contro la pressione davanti [Knagge:al]",
+    "Querkraft gegen Reibung": "[Querkraft:Sg] contro attrito",
+    "Querkraft je Länge, auf die Nähte in ihrer Richtung":
+        "[Querkraft:Sg] per lunghezza, sulle [Naht:pl] nella sua direzione",
+    "Querkraft, die ihr Steg trägt": "[Querkraft:Sg] portata dalla sua [Steg:sg]",
+    "Reibbeiwert": "Coefficiente d’attrito",
+    "Reibbeiwert zwischen Fussplatte und Mörtel":
+        "Coefficiente d’attrito tra [Fussplatte:il] e [Mörtel:il]",
+    "Reibung": "Attrito",
+    "Reibung unter der Fussplatte, mit dem Druck dieser Kombination":
+        "Attrito sotto [Fussplatte:il], con la compressione di questa combinazione",
+    "Rings um die Stütze": "Tutt’attorno [Stütze:al]",
+    "So weit neben Flansch und Steg drückt die Platte, elastisch":
+        "Fin dove [Fussplatte:il] preme accanto [Flansch:al] e [Steg:al], elasticamente",
+    "So weit neben dem Steg drückt der Flansch der Knagge, elastisch":
+        "Fin dove [Flansch:il] [Knagge:del] preme accanto [Steg:al], elasticamente",
+    "Stahl–Beton": "Acciaio–[Beton:sg]",
+    "Steg der Knagge": "[Steg:Sg] [Knagge:del]",
+    "Streifen am Rand, der nicht drückt: der Rest hat dort seinen Schwerpunkt":
+        "Striscia [Rand:al] che non preme: il resto ha lì il suo [Schwerpunkt:sg]",
+    "Streifen unter dem Steg, Breite": "Striscia sotto [Steg:il], larghezza",
+    "Streifen unter dem Steg, Länge zwischen den Flanschstreifen":
+        "Striscia sotto [Steg:il], lunghezza tra le strisce [Flansch:dei]",
+    "Streifen unter einem Flansch, Länge": "Striscia sotto [Flansch:un], lunghezza",
+    "Streifen unter einem Flansch, Tiefe": "Striscia sotto [Flansch:un], profondità",
+    "Tiefe der Knagge im Beton, ohne den Mörtel":
+        "Profondità [Knagge:del] [Beton:nel], senza [Mörtel:il]",
+    "Unter Flanschen und Steg der Stütze.": "Sotto [Flansch:i] e [Steg:il] [Stütze:del].",
+    "Was die Naht quer zur Stütze mindestens hält":
+        "Quanto [Naht:il] tiene almeno trasversalmente [Stütze:al]",
+    "Was die wirksame Fläche trägt": "Quanto porta l’area efficace",
+    "Was unter der Platte drücken darf: Beton oder Mörtel":
+        "Pressione ammessa sotto [Fussplatte:il]: [Beton:sg] o [Mörtel:sg]",
+    "Was vor der Knagge drücken darf: Beton oder Verguss, ohne Erhöhung":
+        "Pressione ammessa davanti [Knagge:al]: [Beton:sg] o riempimento, senza aumento",
+    "Wie die Knagge die Fussplatte biegt.": "Come [Knagge:il] inflette [Fussplatte:il].",
+    "Wie weit der Druck neben die Mitte rückt": "Di quanto la compressione si sposta dal centro",
+    "Wirksame Breite der Knagge": "Larghezza efficace [Knagge:del]",
+    (
+        "Zug am Fuss braucht Anker. Was sie im Beton halten, sagen SIA 262 und SIA 263 nicht "
+        "({stelle}): das ist hier nicht geprüft."):
+        (
+            "Una trazione al piede richiede tirafondi. La SIA 262 e la SIA 263 non dicono quanto "
+            "tengono [Beton:nel] ({stelle}): qui non è verificato."),
+    (
+        "das Ende der Stütze muss eben aufliegen; die Naht hält dann V, mindestens aber 2.5 % des "
+        "Drucks quer dazu"):
+        (
+            "l’estremità [Stütze:del] deve poggiare piana; [Naht:il] tiene allora V, ma almeno il "
+            "2.5 % della compressione trasversalmente"),
+    (
+        "der Beton unter der Stütze. Ist er grösser als die Platte, trägt er unter ihr mehr als "
+        "f_cd, höchstens dreimal so viel"):
+        (
+            "[Beton:il] sotto [Stütze:il]. Se è più grande [Fussplatte:del], sotto di essa porta "
+            "più di f_cd, al massimo il triplo"),
+    "die Kehlnaht trägt den ganzen Druck": "[Kehlnaht:il] porta tutta la compressione",
+    (
+        "die Knagge gibt V tiefer ab, als es ankommt. Der Druck rückt darum ein wenig neben die "
+        "Mitte; ist er zu klein dafür, braucht es Anker"):
+        (
+            "[Knagge:il] trasmette V più in basso di dove arriva. La compressione si sposta perciò"
+            " un po’ dal centro; se è troppo piccola, servono tirafondi"),
+    (
+        "die Normalkraft, Druck ist negativ. Zug braucht Anker im Beton: das prüft die App nicht "
+        "und sagt es"):
+        (
+            "[Normalkraft:il], negativo in compressione. Una trazione richiede tirafondi "
+            "[Beton:nel]: l’app non lo controlla e lo dice"),
+    (
+        "eine dünne Platte biegt sich neben Flansch und Steg weg und drückt dort nicht: je dicker,"
+        " desto grösser die Fläche, die trägt"):
+        (
+            "una [Fussplatte:sg] sottile si piega via accanto [Flansch:al] e [Steg:al] e lì non "
+            "preme: più è spessa, più grande è l’area che porta"),
+    "er zählt mit 60 % seiner Festigkeit und ist oft schwächer als der Beton darunter":
+        (
+            "conta con il 60 % della sua [Druckfestigkeit:sg] ed è spesso più debole [Beton:del] "
+            "sottostante"),
+    "je Kombination die Bemessungswerte an der Unterkante der Fussplatte":
+        "per combinazione [Bemessungswert:i] alla faccia inferiore [Fussplatte:del]",
+    "sie hält V allein, die Reibung zählt nicht dazu. Ihr Steg liegt in der Richtung von V":
+        "tiene V da sola, l’attrito non si aggiunge. La sua [Steg:sg] è nella direzione di V",
+    (
+        "sie zählt nur mit dem Druck derselben Kombination: es braucht auch eine mit dem kleinsten"
+        " N, das mit V zusammen wirkt"):
+        (
+            "conta solo con la compressione della stessa combinazione: ne serve anche una con il "
+            "più piccolo N che agisce insieme a V"),
+    (
+        "steht die Stütze nicht in der Mitte, zählt je Richtung der doppelte Abstand von ihrer "
+        "Achse zum näheren Rand"):
+        (
+            "se [Stütze:il] non è al centro, in ogni direzione conta il doppio della distanza dal "
+            "suo [Achse:sg] [Rand:al] più vicino"),
+    (
+        "{stuetze} auf einer Fussplatte {h_p:.0f} × {b_p:.0f} × {t:.0f} mm, auf {t_m:.0f} mm "
+        "Mörtel. N und V gelten an der Unterkante der Platte."):
+        (
+            "{stuetze} su [Fussplatte:un] di {h_p:.0f} × {b_p:.0f} × {t:.0f} mm, su {t_m:.0f} mm "
+            "di [Mörtel:sg]. N e V valgono alla faccia inferiore [Fussplatte:del]."),
+    "Über Kontakt": "Per contatto",
+    "Über die Naht": "Tramite [Naht:il]",
 }

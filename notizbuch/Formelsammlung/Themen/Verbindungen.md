@@ -1,10 +1,10 @@
 ---
-erzeugt: a1f16cf0ffbd
+erzeugt: 295a62a858eb
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 7 Formeln, in der Folge, in der gerechnet wird.
+> 24 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -14,7 +14,24 @@ tags: [thema]
 4. [[Hebelarm am Schlitzblech]]
 5. [[Verschiebungsmodul eines Stabdübels, Stahl–Holz]]
 6. [[Verschiebungsmodul eines Anschlusses mit Stabdübeln]]
-7. [[Mittelholz zwischen Schlitzblechen]]
+7. [[Seite der Verteilfläche]]
+8. [[Beiwert der örtlichen Pressung]]
+9. [[Druckfestigkeit eines Fugenmörtels]]
+10. [[Druckfestigkeit unter einer Fussplatte]]
+11. [[Wirksamer Überstand eines Blechs]]
+12. [[Länge des Streifens unter einem Flansch]]
+13. [[Tiefe des Streifens unter einem Flansch]]
+14. [[Breite des Streifens unter dem Steg]]
+15. [[Länge des Streifens unter dem Steg]]
+16. [[Wirksame Fläche unter einer Fussplatte]]
+17. [[Umfang eines I-Profils]]
+18. [[Nähte am Steg eines I-Profils]]
+19. [[Mittelholz zwischen Schlitzblechen]]
+20. [[Tiefe einer Knagge im Beton]]
+21. [[Hebelarm einer Knagge]]
+22. [[Druckfestigkeit vor einer Knagge]]
+23. [[Wirksame Breite einer Knagge]]
+24. [[Nähte an beiden Flanschen eines I-Profils]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -23,6 +40,7 @@ tags: [thema]
 Eine Verbindung wird als Kette gerechnet: jedes Glied trägt dieselbe Kraft, und
 das schwächste entscheidet. Am Fahnenblech sind es Schrauben, Lochwände, Blech,
 Naht und der Steg dahinter, am Schlitzblech die Stabdübel, das Holz um sie
-herum und die Bleche. Dazu kommt das Moment aus dem Hebelarm. Wo am Fahnenblech
+herum und die Bleche, am Stützenfuss der Beton oder der Mörtel unter der Platte,
+die Naht und, was die Querkraft hält. Dazu kommt das Moment aus dem Hebelarm. Wo am Fahnenblech
 das Gelenk liegt, lässt die Norm offen; «Beides» rechnet je mit dem ungünstigen
 Fall ([[Annahmen]]).

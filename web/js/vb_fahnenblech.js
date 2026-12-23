@@ -7,22 +7,14 @@
  * opencivil/verbindungen/arten/fahnenblech.py).
  */
 
-import { feld, karte, materialwahl, wahlBlock } from './bausteine.js';
+import { karte, materialwahl, wahlBlock } from './bausteine.js';
 import { gruppenkapitel, standOhne } from './kapitel.js';
 import { eingabegruppen } from './maske.js';
-import { groessenZeilen, reihenSchalter } from './profilwahl.js';
 import { t } from './sprache.js';
-import { hilfeVon, schalter } from './vb_maske.js';
-import { katalog } from './zustand.js';
+import { hilfeVon, profilZeilen, schalter } from './vb_maske.js';
 
 /** Die beiden Profile in der Liste links: «IPE 300 – HEA 200». */
 export const fahnenblechKurztext = (e) => `${e.traeger} – ${e.tragend}`;
-
-/** Ein Profil: seine Reihe als Schalter, seine Grösse als Liste -- nur I-Profile. */
-const profilZeilen = (profil, setzen) => [
-  wahlBlock(t('Reihe'), reihenSchalter(profil, setzen, '', katalog('verbindung', 'reihen'))),
-  ...groessenZeilen(profil, setzen, feld),
-];
 
 /** Woran der Träger angeschlossen wird, und beide Profile mit ihrem Stahl. */
 function bauteile(e, aendern) {

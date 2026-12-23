@@ -2339,4 +2339,65 @@ SAETZE: Dict[str, str] = {
         (
             "la combinaison « {name} » a [Moment:un] de {M:g} kNm – cet assemblage n’en reprend "
             "aucun"),
+    "Breite b_p": "Largeur b_p",
+    (
+        "Der Wind hebt die Stütze an. Das halten nur Anker im Beton, und die rechnet die App "
+        "nicht: der Nachweis bleibt grau und nennt den Grund."):
+        (
+            "[Wind:Le] soulève [Stütze:le]. Seules des tiges d’ancrage dans [Beton:le] tiennent "
+            "cela, et l’app ne les calcule pas : [Nachweis:le] reste grise et indique la raison."),
+    (
+        "Die Platte ist so breit wie die Stütze: für die Naht ringsum bleibt kein Platz. Der Fuss "
+        "rechnet nicht, und im Bild steht das Mass rot."):
+        (
+            "[Fussplatte:Le] est aussi large que [Stütze:le] : il ne reste pas de place pour "
+            "[Naht:le] tout autour. Le pied n’est pas calculé, et la cote apparaît en rouge dans "
+            "l’image."),
+    (
+        "Ein Stück HEB 100 unter der Fussplatte hält die Querkraft. Es gibt sie tiefer ab, als sie"
+        " ankommt: der Druck muss das Moment daraus aufnehmen. Mit wenig Druck geht das nicht "
+        "mehr, es bräuchte Anker, und der Nachweis bleibt grau."):
+        (
+            "Un morceau de HEB 100 sous [Fussplatte:le] tient [Querkraft:le]. Il le transmet plus "
+            "bas qu’il n’arrive : la compression doit reprendre [Moment:le] qui en résulte. Avec "
+            "peu de compression, cela ne va plus, il faudrait des tiges d’ancrage, et "
+            "[Nachweis:le] reste grise."),
+    (
+        "Eine HEA 240, eben gesägt, steht auf ihrer Platte auf: die Naht hält nur noch quer. Der "
+        "Wind drückt längs der Flansche, und der Sockel ist kaum breiter als die Platte. Erfüllt; "
+        "die Mörtelfuge ist dicker als empfohlen."):
+        (
+            "Un HEA 240, scié plan, repose sur sa [Fussplatte:sg] : [Naht:le] ne tient plus que "
+            "transversalement. [Wind:Le] pousse le long [Flansch:des], et le socle est à peine "
+            "plus large que [Fussplatte:le]. Satisfait ; le joint de [Mörtel:sg] est plus épais "
+            "que recommandé."),
+    (
+        "Eine Platte von 12 mm biegt sich neben der Stütze weg und drückt nur auf einer kleinen "
+        "Fläche. Auch Naht und Reibung reichen nicht."):
+        (
+            "Une [Fussplatte:sg] de 12 mm se dérobe à côté [Stütze:du] et n’appuie que sur une "
+            "petite aire. [Naht:Le] et le frottement ne suffisent pas non plus."),
+    (
+        "Eine Stütze HEB 200 auf einer Fussplatte 300 × 300 × 25 mm und 30 mm Mörtel, 1100 kN "
+        "Druck und 40 kN Querkraft. Die Reibung hält die Querkraft, und am knappsten ist der Druck"
+        " unter der Platte. Erfüllt."):
+        (
+            "[Stütze:Un] HEB 200 sur [Fussplatte:un] de 300 × 300 × 25 mm et 30 mm de [Mörtel:sg],"
+            " 1100 kN de compression et 40 kN d’[Querkraft:sg]. Le frottement tient "
+            "[Querkraft:le], et le plus juste est la compression sous [Fussplatte:le]. Satisfait."),
+    "Kehlnaht a_K": "[Kehlnaht:Sg] a_K",
+    "Länge h_p": "Longueur h_p",
+    "Länge l_K": "Longueur l_K",
+    "Mörtelfestigkeit f_ck,m": "[Druckfestigkeit:Sg] [Mörtel:du] f_ck,m",
+    "Mörtelfuge t_m": "Joint de [Mörtel:sg] t_m",
+    "Reibbeiwert μ": "Coefficient de frottement μ",
+    "Stahl der Stütze": "Acier [Stütze:du]",
+    "Stützenfuss": "[Stützenfuss:Sg]",
+    "Stützenfuss mit Knagge": "[Stützenfuss:Sg] avec [Knagge:sg]",
+    "Stützenfuss mit Zug": "[Stützenfuss:Sg] en traction",
+    "Stützenfuss über Kontakt": "[Stützenfuss:Sg] par contact",
+    "Wenig Druck": "Peu de compression",
+    "Wind hebt ab": "Soulèvement par [Wind:le]",
+    "Zu dünne Fussplatte": "[Fussplatte:Sg] trop mince",
+    "Zu kleine Fussplatte": "[Fussplatte:Sg] trop petite",
 }

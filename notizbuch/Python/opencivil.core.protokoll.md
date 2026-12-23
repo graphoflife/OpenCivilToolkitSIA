@@ -1,5 +1,5 @@
 ---
-erzeugt: 873dda262195
+erzeugt: 494fb0ae6ae0
 art: modul
 tags: [modul]
 ---
@@ -717,6 +717,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.nachweis.lagennachweis]]
 - [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.mindestbewehrung]]
+- [[opencivil.nachweis.oertliche_pressung]]
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.qa_holz]]
@@ -789,11 +790,13 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.stuetzmauer.unbewehrt]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.loesungsdaten]]

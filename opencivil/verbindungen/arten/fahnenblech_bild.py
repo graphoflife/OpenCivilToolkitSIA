@@ -19,8 +19,7 @@ import math
 from typing import TYPE_CHECKING, List
 
 from opencivil.core.sprache import T
-from opencivil.stahlprofile.lage import Profillage
-from opencivil.verbindungen.zeichnung import Mass, Punkt, Rolle, Sicht
+from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht, umriss
 
 if TYPE_CHECKING:
     from opencivil.verbindungen.arten.fahnenblech import Form
@@ -35,11 +34,6 @@ KOPF, KOPFDICKE = 1.6, 0.7
 def bild(f: "Form") -> List[Sicht]:
     """Die Ansicht und darunter der Schnitt."""
     return [_ansicht(f), _schnitt(f)]
-
-
-def _umriss(name: str, x: float, y: float, drehung: int = 0) -> List[Punkt]:
-    """Der Umriss eines Profils, seine Mitte bei (x, y)."""
-    return [(a + x, b + y) for a, b in Profillage(name, drehung=drehung).umrisse[0]]
 
 
 def _ende(f: "Form") -> float:
@@ -64,7 +58,7 @@ def _ansicht(f: "Form") -> Sicht:
     hoch = h / 2.0 + UEBERSTAND
     vor = (t["b"] - t["t_w"]) / 2.0
     if f.anschluss is Anschluss.TRAEGERSTEG:
-        s.flaeche(Rolle.TRAGEND, _umriss(f.tragend.name, -t["t_w"] / 2.0, (oben + unten) / 2.0))
+        s.flaeche(Rolle.TRAGEND, umriss(f.tragend.name, -t["t_w"] / 2.0, (oben + unten) / 2.0))
     elif f.anschluss is Anschluss.STUETZENSTEG:
         s.rechteck(Rolle.TRAGEND, (-t["t_w"], 0.0), (-hoch, hoch))
         for x in (-t["t_w"] - vor, vor):
@@ -109,9 +103,9 @@ def _schnitt(f: "Form") -> Sicht:
     s = Sicht(T("Schnitt durch das Blech"))
     t, b, ende = f.tragend.masse, f.traeger.masse["b"], _ende(f)
     if f.anschluss is Anschluss.STUETZENFLANSCH:
-        s.flaeche(Rolle.TRAGEND, _umriss(f.tragend.name, -t["h"] / 2.0, 0.0, 90))
+        s.flaeche(Rolle.TRAGEND, umriss(f.tragend.name, -t["h"] / 2.0, 0.0, 90))
     elif f.anschluss is Anschluss.STUETZENSTEG:
-        s.flaeche(Rolle.TRAGEND, _umriss(f.tragend.name, -t["t_w"] / 2.0, 0.0))
+        s.flaeche(Rolle.TRAGEND, umriss(f.tragend.name, -t["t_w"] / 2.0, 0.0))
     else:
         breit, vor = b / 2.0 + UEBERSTAND / 2.0, (t["b"] - t["t_w"]) / 2.0
         s.rechteck(Rolle.TRAGEND, (-t["t_w"], 0.0), (-breit, breit))

@@ -1,5 +1,5 @@
 ---
-erzeugt: 10da95527f32
+erzeugt: 8ce59b266cbc
 art: modul
 tags: [modul]
 ---
@@ -31,7 +31,7 @@ Druck: das Knicken des Blechs ist nicht geprüft, und mit dem Gelenk in den
 Schrauben auch die Biegung im Steg der Stütze nicht. Ein
 Anschluss mit zu wenigen und zu dünnen Schrauben. Und einer, dessen
 Schrauben zu nah am Rand stehen. Danach die Schlitzbleche
-([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]).
+([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]) und die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]).
 
 ### _schlitzbleche
 
@@ -45,6 +45,18 @@ und derselbe mit einer Verstärkung. Drei Bleche mit eigener Teilung in
 feuchtem Holz, mit N, V und M, einmal stossartig. Zwei Bleche, zwischen
 denen das Holz so dünn ist, dass die Norm keine Formel gibt. Ein Zugstab
 mit zu wenigen Stabdübeln, und einer, wo sie zu nah am Hirnholz stehen.
+
+### _stuetzenfuesse
+
+```python
+def _stuetzenfuesse(p: Projekt) -> None
+```
+
+Eine Knagge längs des Stegs, und mit dem kleinsten Druck bräuchte es
+Anker. Eine Stütze, die über Kontakt trägt, die Knagge längs der
+Flansche, auf einem schmalen Sockel, die Fuge zu dick. Eine zu dünne
+Platte ohne genug Reibung. Zug im Fuss, der offen bleibt. Und eine
+Platte, die für ihr Profil zu klein ist.
 
 
 ## Braucht

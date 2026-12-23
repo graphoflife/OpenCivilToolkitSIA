@@ -287,6 +287,18 @@ WOERTER: Dict[str, Wort] = {
         "trazione perpendicolare alla fibratura", "trazioni perpendicolari alla fibratura", "f",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Stützenfuss": Wort(
+        "piede di pilastro", "piedi di pilastro", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; auch «base della colonna»"),
+    "Fussplatte": Wort(
+        "piastra di base", "piastre di base", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; aus Stahl, die einer Stützmauer heisst «soletta di base»"),
+    "Knagge": Wort(
+        "chiave di taglio", "chiavi di taglio", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; auch «dente di taglio»"),
     "Rippe": Wort(
         "nervatura", "nervature", "f",
         quelle="keine gelesene Quelle, gängiger Fachbegriff",

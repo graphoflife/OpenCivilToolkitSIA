@@ -1,5 +1,5 @@
 ---
-erzeugt: b90d598b9686
+erzeugt: 539f7b3c7fdc
 art: modul
 tags: [modul]
 ---
@@ -64,6 +64,7 @@ def meter(w: Zwischenwerte, name: str, symbol: str, si: float, stellen: int=3) -
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.querkraft]]
+- [[opencivil.nachweis.oertliche_pressung]]
 - [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.unbewehrt]]

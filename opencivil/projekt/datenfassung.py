@@ -503,6 +503,16 @@ def verbindungen_nach_art(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def verbindungen_auf_beton(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zum Stuetzenfuss (2026-12-23): eine Verbindung hat eine
+    dritte Art, mit dem Stahl der Stuetze, dem Beton und einem eigenen Teil
+    fuer ihre Masse. Einer alten Datei fehlen sie: ihre Verbindungen bleiben,
+    was sie sind.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -524,6 +534,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(stellen_nach_art),
     Uebergang(verbindungen),
     Uebergang(verbindungen_nach_art),
+    Uebergang(verbindungen_auf_beton),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

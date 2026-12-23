@@ -179,6 +179,24 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Druck unter der Fussplatte",
+      "pfad": "Formelsammlung/Themen/Druck unter der Fussplatte.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Querkraft am Fuss",
+      "pfad": "Formelsammlung/Themen/Querkraft am Fuss.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Kehlnähte am Fuss",
+      "pfad": "Formelsammlung/Themen/Kehlnähte am Fuss.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -780,6 +798,17 @@
       ]
     },
     {
+      "name": "Ausmitte am Stützenfuss",
+      "pfad": "Formelsammlung/Formeln/Ausmitte am Stützenfuss.md",
+      "art": "formel",
+      "zeichen": [
+        "e"
+      ],
+      "themen": [
+        "Druck unter der Fussplatte"
+      ]
+    },
+    {
       "name": "Ausmitte an der Sohle",
       "pfad": "Formelsammlung/Formeln/Ausmitte an der Sohle.md",
       "art": "formel",
@@ -1018,6 +1047,7 @@
         "k_c"
       ],
       "themen": [
+        "Verbindungen",
         "Örtliche Pressung"
       ]
     },
@@ -1900,6 +1930,17 @@
       ]
     },
     {
+      "name": "Biegewiderstand der Flansche eines I-Profils",
+      "pfad": "Formelsammlung/Formeln/Biegewiderstand der Flansche eines I-Profils.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{K,Rd}"
+      ],
+      "themen": [
+        "Querkraft am Fuss"
+      ]
+    },
+    {
       "name": "Biegewiderstand des Brettschichtholzes",
       "pfad": "Formelsammlung/Formeln/Biegewiderstand des Brettschichtholzes.md",
       "art": "formel",
@@ -2031,6 +2072,17 @@
       ],
       "themen": [
         "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Breite des Streifens unter dem Steg",
+      "pfad": "Formelsammlung/Formeln/Breite des Streifens unter dem Steg.md",
+      "art": "formel",
+      "zeichen": [
+        "b_s"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -2359,6 +2411,17 @@
       ]
     },
     {
+      "name": "Druck vor einer Knagge",
+      "pfad": "Formelsammlung/Formeln/Druck vor einer Knagge.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{c,Rd}"
+      ],
+      "themen": [
+        "Querkraft am Fuss"
+      ]
+    },
+    {
       "name": "Druckfestigkeit des unbewehrten Betons",
       "pfad": "Formelsammlung/Formeln/Druckfestigkeit des unbewehrten Betons.md",
       "art": "formel",
@@ -2367,6 +2430,50 @@
       ],
       "themen": [
         "Exzentrischer Druck in der Mauer"
+      ]
+    },
+    {
+      "name": "Druckfestigkeit eines Fugenmörtels",
+      "pfad": "Formelsammlung/Formeln/Druckfestigkeit eines Fugenmörtels.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{cd,m}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Druckfestigkeit unter einer Fussplatte",
+      "pfad": "Formelsammlung/Formeln/Druckfestigkeit unter einer Fussplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{Rd}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Druckfestigkeit vor einer Knagge",
+      "pfad": "Formelsammlung/Formeln/Druckfestigkeit vor einer Knagge.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{K,Rd}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Druckwiderstand einer Fussplatte",
+      "pfad": "Formelsammlung/Formeln/Druckwiderstand einer Fussplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd}"
+      ],
+      "themen": [
+        "Druck unter der Fussplatte"
       ]
     },
     {
@@ -2669,6 +2776,9 @@
         "Kehlnaht",
         "Stabdübel im Holz",
         "Holz im Anschluss",
+        "Druck unter der Fussplatte",
+        "Querkraft am Fuss",
+        "Kehlnähte am Fuss",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -3400,6 +3510,17 @@
       ]
     },
     {
+      "name": "Gedrückte Fläche unter einer Fussplatte",
+      "pfad": "Formelsammlung/Formeln/Gedrückte Fläche unter einer Fussplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{red}"
+      ],
+      "themen": [
+        "Druck unter der Fussplatte"
+      ]
+    },
+    {
       "name": "Gedrückte Länge eines Pfeilers",
       "pfad": "Formelsammlung/Formeln/Gedrückte Länge eines Pfeilers.md",
       "art": "formel",
@@ -3943,6 +4064,17 @@
       ]
     },
     {
+      "name": "Hebelarm einer Knagge",
+      "pfad": "Formelsammlung/Formeln/Hebelarm einer Knagge.md",
+      "art": "formel",
+      "zeichen": [
+        "z_K"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Hilfsgrösse der Nulllinie",
       "pfad": "Formelsammlung/Formeln/Hilfsgrösse der Nulllinie.md",
       "art": "formel",
@@ -4138,7 +4270,8 @@
         "F_{s,Rd}"
       ],
       "themen": [
-        "Kehlnaht"
+        "Kehlnaht",
+        "Kehlnähte am Fuss"
       ]
     },
     {
@@ -4149,7 +4282,8 @@
         "F_{w,Rd}"
       ],
       "themen": [
-        "Kehlnaht"
+        "Kehlnaht",
+        "Kehlnähte am Fuss"
       ]
     },
     {
@@ -4614,6 +4748,28 @@
       ],
       "themen": [
         "Schnee und Wind"
+      ]
+    },
+    {
+      "name": "Länge des Streifens unter dem Steg",
+      "pfad": "Formelsammlung/Formeln/Länge des Streifens unter dem Steg.md",
+      "art": "formel",
+      "zeichen": [
+        "l_s"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Länge des Streifens unter einem Flansch",
+      "pfad": "Formelsammlung/Formeln/Länge des Streifens unter einem Flansch.md",
+      "art": "formel",
+      "zeichen": [
+        "b_f"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -5118,6 +5274,28 @@
       ]
     },
     {
+      "name": "Moment einer Knagge",
+      "pfad": "Formelsammlung/Formeln/Moment einer Knagge.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{K,Ed}"
+      ],
+      "themen": [
+        "Querkraft am Fuss"
+      ]
+    },
+    {
+      "name": "Moment in den Nähten der Flansche",
+      "pfad": "Formelsammlung/Formeln/Moment in den Nähten der Flansche.md",
+      "art": "formel",
+      "zeichen": [
+        "q_{f,Ed}"
+      ],
+      "themen": [
+        "Kehlnähte am Fuss"
+      ]
+    },
+    {
       "name": "Moment oben am Anschnitt",
       "pfad": "Formelsammlung/Formeln/Moment oben am Anschnitt.md",
       "art": "formel",
@@ -5229,6 +5407,28 @@
       ]
     },
     {
+      "name": "Nähte am Steg eines I-Profils",
+      "pfad": "Formelsammlung/Formeln/Nähte am Steg eines I-Profils.md",
+      "art": "formel",
+      "zeichen": [
+        "l_V"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Nähte an beiden Flanschen eines I-Profils",
+      "pfad": "Formelsammlung/Formeln/Nähte an beiden Flanschen eines I-Profils.md",
+      "art": "formel",
+      "zeichen": [
+        "l_V"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Neigung der Druckstrebe in einem Pfeiler",
       "pfad": "Formelsammlung/Formeln/Neigung der Druckstrebe in einem Pfeiler.md",
       "art": "formel",
@@ -5305,6 +5505,17 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Normalkraft je Länge einer Naht ringsum",
+      "pfad": "Formelsammlung/Formeln/Normalkraft je Länge einer Naht ringsum.md",
+      "art": "formel",
+      "zeichen": [
+        "q_{N,Ed}"
+      ],
+      "themen": [
+        "Kehlnähte am Fuss"
       ]
     },
     {
@@ -5626,6 +5837,17 @@
       ]
     },
     {
+      "name": "Querkraft an einem Kontaktstoss",
+      "pfad": "Formelsammlung/Formeln/Querkraft an einem Kontaktstoss.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{w,Ed}"
+      ],
+      "themen": [
+        "Kehlnähte am Fuss"
+      ]
+    },
+    {
       "name": "Querkraft der Wände neben geneigten Spanngliedern",
       "pfad": "Formelsammlung/Formeln/Querkraft der Wände neben geneigten Spanngliedern.md",
       "art": "formel",
@@ -5656,6 +5878,17 @@
       ],
       "themen": [
         "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Querkraft je Länge einer Naht",
+      "pfad": "Formelsammlung/Formeln/Querkraft je Länge einer Naht.md",
+      "art": "formel",
+      "zeichen": [
+        "q_{V,Ed}"
+      ],
+      "themen": [
+        "Kehlnähte am Fuss"
       ]
     },
     {
@@ -6047,6 +6280,17 @@
       ]
     },
     {
+      "name": "Reibung unter einer Fussplatte",
+      "pfad": "Formelsammlung/Formeln/Reibung unter einer Fussplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd}"
+      ],
+      "themen": [
+        "Querkraft am Fuss"
+      ]
+    },
+    {
       "name": "Reibungswinkel der Sohlfuge",
       "pfad": "Formelsammlung/Formeln/Reibungswinkel der Sohlfuge.md",
       "art": "formel",
@@ -6155,7 +6399,8 @@
         "F_{Ed}"
       ],
       "themen": [
-        "Kehlnaht"
+        "Kehlnaht",
+        "Kehlnähte am Fuss"
       ]
     },
     {
@@ -6726,6 +6971,17 @@
       ]
     },
     {
+      "name": "Schubwiderstand des Stegs eines I-Profils",
+      "pfad": "Formelsammlung/Formeln/Schubwiderstand des Stegs eines I-Profils.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{K,Rd}"
+      ],
+      "themen": [
+        "Querkraft am Fuss"
+      ]
+    },
+    {
       "name": "Schubwiderstand eines Kopfbolzendübels",
       "pfad": "Formelsammlung/Formeln/Schubwiderstand eines Kopfbolzendübels.md",
       "art": "formel",
@@ -6837,6 +7093,7 @@
         "a_1"
       ],
       "themen": [
+        "Verbindungen",
         "Örtliche Pressung"
       ]
     },
@@ -7280,6 +7537,17 @@
       ]
     },
     {
+      "name": "Streifen ohne Pressung unter einer Fussplatte",
+      "pfad": "Formelsammlung/Formeln/Streifen ohne Pressung unter einer Fussplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "\\delta"
+      ],
+      "themen": [
+        "Druck unter der Fussplatte"
+      ]
+    },
+    {
       "name": "Teilung einer Stablinie – gleiche Felder, auf die Länge gerundet",
       "pfad": "Formelsammlung/Formeln/Teilung einer Stablinie – gleiche Felder, auf die Länge gerundet.md",
       "art": "formel",
@@ -7322,6 +7590,28 @@
         "Biegung",
         "Sprödes Versagen",
         "Obere Bewehrung"
+      ]
+    },
+    {
+      "name": "Tiefe des Streifens unter einem Flansch",
+      "pfad": "Formelsammlung/Formeln/Tiefe des Streifens unter einem Flansch.md",
+      "art": "formel",
+      "zeichen": [
+        "d_f"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Tiefe einer Knagge im Beton",
+      "pfad": "Formelsammlung/Formeln/Tiefe einer Knagge im Beton.md",
+      "art": "formel",
+      "zeichen": [
+        "h_n"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -7626,6 +7916,17 @@
       ],
       "themen": [
         "Äusserer Pfahlwiderstand"
+      ]
+    },
+    {
+      "name": "Umfang eines I-Profils",
+      "pfad": "Formelsammlung/Formeln/Umfang eines I-Profils.md",
+      "art": "formel",
+      "zeichen": [
+        "U_w"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -8161,6 +8462,17 @@
       ]
     },
     {
+      "name": "Wirksame Breite einer Knagge",
+      "pfad": "Formelsammlung/Formeln/Wirksame Breite einer Knagge.md",
+      "art": "formel",
+      "zeichen": [
+        "b_{eff}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Wirksame Durchbiegung",
       "pfad": "Formelsammlung/Formeln/Wirksame Durchbiegung.md",
       "art": "formel",
@@ -8169,6 +8481,17 @@
       ],
       "themen": [
         "Verformung"
+      ]
+    },
+    {
+      "name": "Wirksame Fläche unter einer Fussplatte",
+      "pfad": "Formelsammlung/Formeln/Wirksame Fläche unter einer Fussplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{eff}"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -8302,6 +8625,17 @@
       ],
       "themen": [
         "Verbundstütze"
+      ]
+    },
+    {
+      "name": "Wirksamer Überstand eines Blechs",
+      "pfad": "Formelsammlung/Formeln/Wirksamer Überstand eines Blechs.md",
+      "art": "formel",
+      "zeichen": [
+        "c"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -13695,7 +14029,8 @@
         "Teilflaeche.k_c",
         "rechteck",
         "kreis",
-        "streifen"
+        "streifen",
+        "beiwert_schreiben"
       ]
     },
     {
@@ -15857,7 +16192,8 @@
       "kurz": "die Verbindungen des Prüfprojekts.",
       "stichworte": [
         "verbindungen",
-        "_schlitzbleche"
+        "_schlitzbleche",
+        "_stuetzenfuesse"
       ]
     },
     {
@@ -15987,6 +16323,7 @@
         "stellen_nach_art",
         "verbindungen",
         "verbindungen_nach_art",
+        "verbindungen_auf_beton",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -16815,6 +17152,7 @@
         "Artteil.traeger_der_vorgaben",
         "Artteil.wahlen",
         "Artteil.regeln_der_art",
+        "nur_i_profile",
         "SchraubenbildEintrag",
         "FahnenblechEintrag",
         "FahnenblechEintrag.traeger_der_vorgaben",
@@ -16824,6 +17162,11 @@
         "SchlitzblechEintrag",
         "SchlitzblechEintrag.traeger_der_vorgaben",
         "SchlitzblechEintrag.wahlen",
+        "StuetzenfussEintrag",
+        "StuetzenfussEintrag.mit_knagge",
+        "StuetzenfussEintrag.traeger_der_vorgaben",
+        "StuetzenfussEintrag.wahlen",
+        "StuetzenfussEintrag.regeln_der_art",
         "VerbindungEintrag",
         "VerbindungEintrag.artteil",
         "VerbindungEintrag.regeln",
@@ -18962,7 +19305,6 @@
       "kurz": "Ansicht und Schnitt eines Fahnenblechs.",
       "stichworte": [
         "bild",
-        "_umriss",
         "_ende"
       ]
     },
@@ -19010,6 +19352,47 @@
       "stichworte": [
         "bild",
         "_lagen"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.stuetzenfuss",
+      "pfad": "Python/opencivil.verbindungen.arten.stuetzenfuss.md",
+      "art": "modul",
+      "kurz": "eine Stahlstütze auf Beton.",
+      "stichworte": [
+        "Schubweg",
+        "Querrichtung",
+        "Druckweg",
+        "Form",
+        "Form.aus",
+        "Form.mm",
+        "Form.h_n",
+        "Form.z_K",
+        "Form.aufstand",
+        "Form.zu_klein",
+        "Form.pruefen",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "moertelfestigkeit",
+        "Stuetzenfuss",
+        "Stuetzenfuss.pressung",
+        "Stuetzenfuss.fuellen",
+        "Stuetzenfuss._hinweise",
+        "Stuetzenfuss.form_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.stuetzenfuss_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.stuetzenfuss_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Grundriss eines Stützenfusses.",
+      "stichworte": [
+        "bild",
+        "_in_v",
+        "_beton_x",
+        "_naehte",
+        "_moertel",
+        "_wirksam"
       ]
     },
     {
@@ -19063,6 +19446,28 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.fuss",
+      "pfad": "Python/opencivil.verbindungen.fuss.md",
+      "art": "modul",
+      "kurz": "woraus der Fuss einer Stahlstütze auf Beton für seine Nachweise besteht.",
+      "stichworte": [
+        "ueberstand",
+        "Streifen",
+        "Aufstand",
+        "Aufstand.A",
+        "Aufstand.ohne_pressung",
+        "Naht",
+        "Naht.mm",
+        "Naht.umfang",
+        "Naht.am_steg",
+        "Naht.am_flansch",
+        "Knagge",
+        "Fuss",
+        "Fuss.l_V",
+        "Fusswirkung"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.gruppe",
       "pfad": "Python/opencivil.verbindungen.gruppe.md",
       "art": "modul",
@@ -19105,6 +19510,9 @@
         "schenkel",
         "voll_ab",
         "empfohlen",
+        "hinweise",
+        "zu_weich",
+        "schwaechster",
         "widerstand_schreiben"
       ]
     },
@@ -19215,6 +19623,24 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.nachweise_fuss",
+      "pfad": "Python/opencivil.verbindungen.nachweise_fuss.md",
+      "art": "modul",
+      "kurz": "die Nachweise am Fuss einer Stahlstütze auf Beton.",
+      "stichworte": [
+        "Fussdruck",
+        "Fussdruck.fall",
+        "Fussdruck._neben_der_mitte",
+        "Fussschub",
+        "Fussschub.fall",
+        "Fussschub._knagge",
+        "Fussnaht",
+        "Fussnaht.fall",
+        "Fussnaht._gegen",
+        "Fussnaht._knagge"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.nachweise_holz",
       "pfad": "Python/opencivil.verbindungen.nachweise_holz.md",
       "art": "modul",
@@ -19252,6 +19678,7 @@
       "art": "modul",
       "kurz": "woraus das Bild einer Verbindung besteht.",
       "stichworte": [
+        "umriss",
         "Rolle",
         "Mass",
         "Mass.als_dict",
@@ -20033,6 +20460,7 @@
         "trotzdem",
         "situation",
         "_legende",
+        "_am_meisten",
         "katalog"
       ]
     },

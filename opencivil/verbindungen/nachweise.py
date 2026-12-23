@@ -385,14 +385,9 @@ class Kehlnaht(Verbindungsnachweis):
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
                 "Eine Naht unter {ab:.0f} mm Länge zählt nicht ({stelle}).",
                 ab=kehlnaht.LAENGE_AB * 1e3, stelle=normstelle(kehlnaht.REFERENZ_LAENGE)))
-        f_uE = e["f_uE"]
-        zu_stark = [stahl for stahl in naht.staehle
-                    if e[f"f_u_{stahl}"].groesse.si > f_uE.groesse.si + 1.0]
-        if zu_stark:
-            f_u = max(e[f"f_u_{stahl}"].groesse.si for stahl in zu_stark)
-            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
-                "Der Stahl ist fester als das Schweissgut: f_uE muss mindestens {f_u:.0f} N/mm² "
-                "sein ({stelle}).", f_u=f_u / 1e6, stelle=normstelle(kehlnaht.REFERENZ_GUT)))
+        zu_weich = kehlnaht.zu_weich(e, naht.staehle)
+        if zu_weich:
+            return zu_weich
 
         def je_laenge(name: str, symbol: str, si: float) -> Wert:
             return w.wert(name, symbol, Groesse.aus_si(si, N_PRO_MM), 0)
@@ -413,8 +408,8 @@ class Kehlnaht(Verbindungsnachweis):
         p.formel(F, r"\sqrt{\left(@x\right)^{2} + \left(@z\right)^{2}}", {"x": q_x, "z": q_z},
                  titel=T("Resultierende je Länge"), referenz="SIA 263:2013, 6.3.2.1",
                  name="Resultierende in einer Kehlnaht")
-        f_y = min((e[f"f_y_{stahl}"] for stahl in naht.staehle), key=lambda f: f.groesse.si)
-        R = kehlnaht.widerstand_schreiben(p, w, a=e["a"], f_uE=f_uE, f_y=f_y,
+        R = kehlnaht.widerstand_schreiben(p, w, a=e["a"], f_uE=e["f_uE"],
+                                          f_y=kehlnaht.schwaechster(e, naht.staehle),
                                           gamma_M2=e["gamma_M2_blech"])
         v = Vergleich(F, R)
         v.bedingung(p, T("Kraft je Länge gegen Widerstand der Naht"))

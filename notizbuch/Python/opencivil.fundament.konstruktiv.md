@@ -1,5 +1,5 @@
 ---
-erzeugt: da8543998e0b
+erzeugt: e06bb53d49fe
 art: modul
 tags: [modul]
 ---
@@ -151,11 +151,9 @@ def vorweg(self, e, p, b) -> Any
 
 ## Formeln aus diesem Modul
 
-- [[Beiwert der örtlichen Pressung]] · `OertlichePressung.ein_teil`
 - [[Erhöhte Druckfestigkeit]] · `OertlichePressung.ein_teil`
 - [[Kraft der Bewehrung]] · `gegen_risskraft`
 - [[Pressung unter der Stütze]] · `OertlichePressung.ein_teil`
 - [[Rissaktive Dicke]] · `risskraft_schreiben`
 - [[Risskraft]] · `risskraft_schreiben`
 - [[Rissmoment]] · `rissmoment_schreiben`
-- [[Seite der Verteilfläche]] · `OertlichePressung.ein_teil`

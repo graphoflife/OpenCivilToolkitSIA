@@ -114,4 +114,44 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "stuetzenfuss": {
+        "platte": {
+            "zeilen": [
+                [T("Dicke"), T("eine dünne Platte biegt sich neben Flansch und Steg weg und drückt "
+                               "dort nicht: je dicker, desto grösser die Fläche, die trägt")],
+                [T("Über die Naht"), T("die Kehlnaht trägt den ganzen Druck")],
+                [T("Über Kontakt"), T("das Ende der Stütze muss eben aufliegen; die Naht hält dann "
+                                      "V, mindestens aber 2.5 % des Drucks quer dazu")],
+            ],
+        },
+        "beton": {
+            "zeilen": [
+                [T("Mörtel"), T("er zählt mit 60 % seiner Festigkeit und ist oft schwächer als der "
+                                "Beton darunter")],
+                ["L, B, H", T("der Beton unter der Stütze. Ist er grösser als die Platte, trägt er "
+                              "unter ihr mehr als f_cd, höchstens dreimal so viel")],
+                [T("Am Rand"), T("steht die Stütze nicht in der Mitte, zählt je Richtung der doppelte "
+                                 "Abstand von ihrer Achse zum näheren Rand")],
+            ],
+        },
+        "schub": {
+            "zeilen": [
+                [T("Reibung"), T("sie zählt nur mit dem Druck derselben Kombination: es braucht auch "
+                                 "eine mit dem kleinsten N, das mit V zusammen wirkt")],
+                [T("Knagge"), T("sie hält V allein, die Reibung zählt nicht dazu. Ihr Steg liegt in "
+                                "der Richtung von V")],
+                [T("Moment"), T("die Knagge gibt V tiefer ab, als es ankommt. Der Druck rückt darum "
+                                "ein wenig neben die Mitte; ist er zu klein dafür, braucht es "
+                                "Anker")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte an der Unterkante der Fussplatte")],
+                ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
+                ["N", T("die Normalkraft, Druck ist negativ. Zug braucht Anker im Beton: das prüft "
+                        "die App nicht und sagt es")],
+            ],
+        },
+    },
 }

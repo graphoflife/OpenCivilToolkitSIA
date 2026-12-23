@@ -1,5 +1,5 @@
 ---
-erzeugt: de8b168b067e
+erzeugt: 81b2c1f9e3e8
 art: modul
 tags: [modul]
 ---
@@ -17,7 +17,8 @@ und `b_1 = b_0 + a_1 − a_0` (Figur 15). Eine Kreisfläche sinngemäss: ihr
 Durchmesser wächst auf `min(a; h)`. Unter einem langen Streifen, je Meter,
 wächst nur die Breite: `k_c = √(a_1/a_0)`.
 
-Ein k_c unter eins erhöht nichts: dann gilt f_cd.
+Ein k_c unter eins erhöht nichts: dann gilt f_cd. Die Herleitung davon schreibt
+[[opencivil.nachweis.oertliche_pressung#beiwert_schreiben|beiwert_schreiben]], für das Fundament wie für den Stützenfuss.
 
 
 ## EINHEITEN
@@ -91,6 +92,16 @@ def streifen(*, c: float, B: float, h: float) -> Teilflaeche
 
 Ein Streifen der Breite c auf einem Bauteil der Breite B, je Meter.
 
+### beiwert_schreiben
+
+```python
+def beiwert_schreiben(p: Protokoll, w: Zwischenwerte, fl: Teilflaeche, *, seite: Wert, h: Wert, belastet: str) -> Tuple[Wert, Wert]
+```
+
+Die Herleitung von k_c: `seite` ist die Seite des Bauteils parallel zu
+a_0, `h` seine Höhe, `belastet` sagt, was die Teilfläche ist. Zurück
+kommen A_c0 und k_c.
+
 
 ## Konstanten
 
@@ -98,6 +109,20 @@ Ein Streifen der Breite c auf einem Bauteil der Breite B, je Meter.
 - `REFERENZ_FIGUR = 'SIA 262:2025, 4.2.1.11, Figur 15'`
 - `HOECHSTENS = 3.0` – Höchstens so viel (32).
 
+## Braucht
+
+- [[opencivil.core.einheiten]]
+- [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
+- [[opencivil.core.wert]]
+- [[opencivil.nachweis.groessen]]
+
 ## Gebraucht von
 
 - [[opencivil.fundament.konstruktiv]]
+- [[opencivil.verbindungen.arten.stuetzenfuss]]
+
+## Formeln aus diesem Modul
+
+- [[Beiwert der örtlichen Pressung]] · `beiwert_schreiben`
+- [[Seite der Verteilfläche]] · `beiwert_schreiben`

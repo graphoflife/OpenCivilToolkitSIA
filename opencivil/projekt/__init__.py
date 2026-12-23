@@ -48,7 +48,8 @@ Aufgabe ein Modul::
     stuetzmauer.py eine Winkelstützmauer: Form, Gelände mit Auflast, Schichten
                    mit ihrem Boden, Grundwasser, Last am Kopf und Beiwerte
     verbindung.py  eine Verbindung: ihre Art mit deren Massen, die Profile
-                   oder das Holz, Schrauben oder Stabdübel, Kombinationen
+                   oder das Holz, Schrauben oder Stabdübel, der Fuss auf
+                   Beton, Kombinationen
     erdbeben.py    ein Gebaeude im Erdbeben: Standort, Verhaltensbeiwerte,
                    Geschosse, jedes mit seinem Kern aus einer
                    Querschnittsanalyse

@@ -2307,4 +2307,66 @@ SAETZE: Dict[str, str] = {
             "[Norm:sg] gives no formula, and the [Stabdübel:pl] stay grey."),
     "die Kombination «{name}» hat ein Moment von {M:g} kNm – diese Verbindung trägt keines":
         "the combination “{name}” has [Moment:a] of {M:g} kNm – this connection carries none",
+    "Breite b_p": "Width b_p",
+    (
+        "Der Wind hebt die Stütze an. Das halten nur Anker im Beton, und die rechnet die App "
+        "nicht: der Nachweis bleibt grau und nennt den Grund."):
+        (
+            "The [Wind:sg] lifts the [Stütze:sg]. Only anchor [Schraube:pl] in the [Beton:sg] hold"
+            " that, and the app does not calculate them: the [Nachweis:sg] stays grey and gives "
+            "the reason."),
+    (
+        "Die Platte ist so breit wie die Stütze: für die Naht ringsum bleibt kein Platz. Der Fuss "
+        "rechnet nicht, und im Bild steht das Mass rot."):
+        (
+            "The [Fussplatte:sg] is as wide as the [Stütze:sg]: no room is left for the [Naht:sg] "
+            "all around. The base is not calculated, and the dimension is shown in red in the "
+            "picture."),
+    (
+        "Ein Stück HEB 100 unter der Fussplatte hält die Querkraft. Es gibt sie tiefer ab, als sie"
+        " ankommt: der Druck muss das Moment daraus aufnehmen. Mit wenig Druck geht das nicht "
+        "mehr, es bräuchte Anker, und der Nachweis bleibt grau."):
+        (
+            "A piece of HEB 100 under the [Fussplatte:sg] holds the [Querkraft:sg]. It releases it"
+            " lower down than it arrives: the compression must take the resulting [Moment:sg]. "
+            "With little compression that no longer works, anchor [Schraube:pl] would be needed, "
+            "and the [Nachweis:sg] stays grey."),
+    (
+        "Eine HEA 240, eben gesägt, steht auf ihrer Platte auf: die Naht hält nur noch quer. Der "
+        "Wind drückt längs der Flansche, und der Sockel ist kaum breiter als die Platte. Erfüllt; "
+        "die Mörtelfuge ist dicker als empfohlen."):
+        (
+            "An HEA 240, sawn flat, rests on its [Fussplatte:sg]: the [Naht:sg] only holds "
+            "sideways. The [Wind:sg] pushes along the [Flansch:pl], and the plinth is hardly wider"
+            " than the [Fussplatte:sg]. Satisfied; the [Mörtel:sg] joint is thicker than "
+            "recommended."),
+    (
+        "Eine Platte von 12 mm biegt sich neben der Stütze weg und drückt nur auf einer kleinen "
+        "Fläche. Auch Naht und Reibung reichen nicht."):
+        (
+            "A [Fussplatte:sg] of 12 mm bends away beside the [Stütze:sg] and presses on a small "
+            "area only. [Naht:Sg] and friction are not enough either."),
+    (
+        "Eine Stütze HEB 200 auf einer Fussplatte 300 × 300 × 25 mm und 30 mm Mörtel, 1100 kN "
+        "Druck und 40 kN Querkraft. Die Reibung hält die Querkraft, und am knappsten ist der Druck"
+        " unter der Platte. Erfüllt."):
+        (
+            "[Stütze:A] HEB 200 on [Fussplatte:a] 300 × 300 × 25 mm and 30 mm of [Mörtel:sg], 1100"
+            " kN of compression and 40 kN of [Querkraft:sg]. Friction holds the [Querkraft:sg], "
+            "and the tightest is the compression under the [Fussplatte:sg]. Satisfied."),
+    "Kehlnaht a_K": "[Kehlnaht:Sg] a_K",
+    "Länge h_p": "Length h_p",
+    "Länge l_K": "Length l_K",
+    "Mörtelfestigkeit f_ck,m": "[Mörtel:Sg] strength f_ck,m",
+    "Mörtelfuge t_m": "[Mörtel:Sg] joint t_m",
+    "Reibbeiwert μ": "Friction coefficient μ",
+    "Stahl der Stütze": "Steel of the [Stütze:sg]",
+    "Stützenfuss": "[Stützenfuss:Sg]",
+    "Stützenfuss mit Knagge": "[Stützenfuss:Sg] with [Knagge:sg]",
+    "Stützenfuss mit Zug": "[Stützenfuss:Sg] in tension",
+    "Stützenfuss über Kontakt": "[Stützenfuss:Sg] by contact",
+    "Wenig Druck": "Little compression",
+    "Wind hebt ab": "[Wind:Sg] uplift",
+    "Zu dünne Fussplatte": "[Fussplatte:Sg] too thin",
+    "Zu kleine Fussplatte": "[Fussplatte:Sg] too small",
 }

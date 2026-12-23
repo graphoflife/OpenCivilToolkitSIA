@@ -21,4 +21,15 @@ SAETZE: Dict[str, str] = {
     "Wie hoch die Stabdübel im Holz sitzen": "How high the [Stabdübel:pl] sit in the [Holz:sg]",
     "Wie viele Bleche im Holz stecken": "How many [Blech:pl] are in the [Holz:sg]",
     "Wo die Schlitze in der Breite liegen": "Where the slots lie across the width",
+    "Der Beton unter der Stütze": "The [Beton:sg] under the [Stütze:sg]",
+    "Der Stahl der Fussplatte und der Knagge":
+        "The steel of the [Fussplatte:sg] and the [Knagge:sg]",
+    "Der Stahl der Stütze": "The steel of the [Stütze:sg]",
+    "Druck in die Platte": "Compression into the [Fussplatte:sg]",
+    "In welcher Richtung die Querkraft wirkt": "In which direction the [Querkraft:sg] acts",
+    "Richtung von V": "Direction of V",
+    "Was V hält": "What holds V",
+    "Wie der Druck der Stütze in die Fussplatte geht":
+        "How the compression of the [Stütze:sg] goes into the [Fussplatte:sg]",
+    "Wie die Querkraft in den Beton kommt": "How the [Querkraft:sg] gets into the [Beton:sg]",
 }

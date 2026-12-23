@@ -14,10 +14,13 @@ SI-Basis, Nahtdicken in m, Widerstände in N/m.
 from __future__ import annotations
 
 import math
+from typing import List, Optional, Sequence
 
+from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import N_PRO_MM, Groesse
+from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, normstelle
 from opencivil.core.wert import Wert
 
 REFERENZ_WURZEL = "SIA 263:2013, 6.3.2.2, (87)"
@@ -54,6 +57,34 @@ def empfohlen(t_max: float) -> float:
     """Die kleinste empfohlene Dicke nach dem dickeren Teil (6.3.6.4), m -- null, wo die Norm keine nennt."""
     mm = t_max * 1e3
     return 0.0 if mm < 13.0 else 0.004 if mm < 18.0 else 0.005 if mm < 26.0 else 0.006
+
+
+def hinweise(a: float, t_1: float, t_2: float) -> List[str]:
+    """Wo eine Kehlnaht zwischen Teilen der Dicken ``t_1`` und ``t_2`` von der Empfehlung abweicht."""
+    saetze, duenn, ab = [], min(t_1, t_2), empfohlen(max(t_1, t_2))
+    if a > DICKE_BIS * duenn + 1e-6:
+        saetze.append(T("Eine Kehlnaht ist in der Regel höchstens 0.7-mal so dick wie das dünnere "
+                        "Teil, hier {bis:.1f} mm ({stelle}).", bis=DICKE_BIS * duenn * 1e3,
+                        stelle=normstelle(REFERENZ_DICKE)))
+    if a < ab - 1e-6:
+        saetze.append(T("Für Teile dieser Dicke empfiehlt die Norm eine Kehlnaht ab {ab:.0f} mm "
+                        "({stelle}).", ab=ab * 1e3, stelle=normstelle(REFERENZ_EMPFOHLEN)))
+    return saetze
+
+
+def zu_weich(e: Eingaben, staehle: Sequence[str]) -> Optional[Fallausgang]:
+    """Der Ausgang, wo ein Stahl fester ist als das Schweissgut (6.3.2.3) -- ``None``, wo es reicht."""
+    f_u = max(e[f"f_u_{stahl}"].groesse.si for stahl in staehle)
+    if f_u <= e["f_uE"].groesse.si + 1.0:
+        return None
+    return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
+        "Der Stahl ist fester als das Schweissgut: f_uE muss mindestens {f_u:.0f} N/mm² sein "
+        "({stelle}).", f_u=f_u / 1e6, stelle=normstelle(REFERENZ_GUT)))
+
+
+def schwaechster(e: Eingaben, staehle: Sequence[str]) -> Wert:
+    """Die Streckgrenze des schwächeren Stahls, für den Schenkelschnitt."""
+    return min((e[f"f_y_{stahl}"] for stahl in staehle), key=lambda f: f.groesse.si)
 
 
 def widerstand_schreiben(p: Protokoll, w: Zwischenwerte, *, a: Wert, f_uE: Wert, f_y: Wert,

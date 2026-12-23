@@ -1,5 +1,5 @@
 ---
-erzeugt: a17b258fca76
+erzeugt: b0070ca9ada5
 art: modul
 tags: [modul]
 ---
@@ -22,6 +22,14 @@ stehen im selben Massstab untereinander und teilen x.
 
 ## Inhalt
 
+### umriss
+
+```python
+def umriss(name: str, x: float, y: float, drehung: int=0) -> List[Punkt]
+```
+
+Der Umriss eines Profils, seine Mitte bei (x, y) – um 90° gedreht liegt der Steg längs x.
+
 ### Rolle
 
 ```python
@@ -35,6 +43,9 @@ Was ein Teil des Bilds ist – danach färbt ihn die Oberfläche.
 - `BLECH = 'blech'`
 - `HOLZ = 'holz'`
 - `SCHLITZ = 'schlitz'`
+- `BETON = 'beton'`
+- `MOERTEL = 'moertel'`
+- `WIRKSAM = 'wirksam'` – Die Fläche, die unter einer Platte wirklich drückt.
 - `NAHT = 'naht'`
 - `SCHRAUBE = 'schraube'` – Auch ein Stabdübel.
 - `KANTE = 'kante'`
@@ -111,9 +122,15 @@ def als_dict(self) -> Dict[str, Any]
 Für die Oberfläche, mit dem Rahmen um alle Teile.
 
 
+## Braucht
+
+- [[opencivil.stahlprofile.lage]]
+
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schlitzblech_bild]]
+- [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.arten.stuetzenfuss_bild]]

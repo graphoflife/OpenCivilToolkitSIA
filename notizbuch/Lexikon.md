@@ -1,5 +1,5 @@
 ---
-erzeugt: 2a4a2788d5d5
+erzeugt: 16b82524c306
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-279 Begriffe.
+282 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -123,6 +123,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Formelsammlung · die Formelsammlungen | formula collection · formula collections ? | le recueil de formules · les recueils de formules ? | la raccolta di formule · le raccolte di formule ? |
 | das Fundament · die Fundamente | foundation · foundations ? | la fondation · les fondations ? | la fondazione · le fondazioni ? |
 | die Fundamentsohle · die Fundamentsohlen | foundation base · foundation bases ? | la base de la fondation · les bases des fondations ? | il piano di posa della fondazione · i piani di posa delle fondazioni ? |
+| die Fussplatte · die Fussplatten | base plate · base plates ? | la plaque d’assise · les plaques d’assise ? | la piastra di base · le piastre di base ? |
 | das Gebäude · die Gebäude | building · buildings | le bâtiment · les bâtiments | l’edificio · gli edifici |
 | die Gebrauchstauglichkeit · die Gebrauchstauglichkeiten | serviceability | l’aptitude au service · les aptitude au service | l’efficienza funzionale · le efficienza funzionale ? |
 | die Geländekategorie · die Geländekategorien | terrain category · terrain categories ? | la catégorie de terrain · les catégories de terrain ? | la categoria di terreno · le categorie di terreno ? |
@@ -153,6 +154,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Kern · die Kerne | core · cores ? | le noyau · les noyaux ? | il nucleo · i nuclei ? |
 | das Kippen · die Kippen | lateral-torsional buckling ? | le déversement · les déversement | lo svergolamento · gli svergolamento ? |
 | die Kipplänge · die Kipplängen | lateral-torsional buckling length · lateral-torsional buckling lengths ? | la longueur de déversement · les longueurs de déversement ? | la lunghezza di svergolamento · le lunghezze di svergolamento ? |
+| die Knagge · die Knaggen | shear key · shear keys ? | la bêche · les bêches ? | la chiave di taglio · le chiavi di taglio ? |
 | das Knicken · die Knicken | flexural buckling | le flambage · les flambage ? | l’instabilità flessionale · le instabilità flessionale ? |
 | die Knicklänge · die Knicklängen | buckling length · buckling lengths ? | la longueur de flambage · les longueurs de flambage ? | la lunghezza di libera inflessione · le lunghezze di libera inflessione |
 | der Knoten · die Knoten | node · nodes ? | le nœud · les nœuds | il nodo · i nodi ? |
@@ -259,6 +261,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Stossfuge · die Stossfugen | perpend joint · perpend joints ? | le joint vertical · les joints verticaux ? | il giunto verticale · i giunti verticali ? |
 | der Sturz · die Stürze | lintel · lintels | le linteau · les linteaux | l’architrave · gli architravi |
 | die Stütze · die Stützen | column · columns ? | la colonne · les colonnes ? | il pilastro · i pilastri ? |
+| der Stützenfuss · die Stützenfüsse | column base · column bases ? | le pied de colonne · les pieds de colonne ? | il piede di pilastro · i piedi di pilastro ? |
 | der Stützstreifen · die Stützstreifen | column strip · column strips ? | la bande d’appui · les bandes d’appui ? | la striscia di colonna · le strisce di colonna ? |
 | die Teilung · die Teilungen | bar spacing · bar spacings ? | l’espacement · les espacements | l’interasse · gli interassi ? |
 | die Torsion · die Torsionen | torsion ? | la torsion · les torsion ? | la torsione · le torsione ? |
@@ -519,6 +522,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Fundamentsohle**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «underside of footing», «foundation level»
 - **Fundamentsohle**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «niveau de fondation», «fond de fouille»; Dlubal sagt «semelle» für das Fundament selbst
 - **Fundamentsohle**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «base della fondazione»
+- **Fussplatte**, English: nicht nachgeschlagen; aus Stahl, die einer Stützmauer heisst «base slab»
+- **Fussplatte**, Français: nicht nachgeschlagen; auch «platine»; aus Stahl, die einer Stützmauer heisst «semelle»
+- **Fussplatte**, Italiano: nicht nachgeschlagen; aus Stahl, die einer Stützmauer heisst «soletta di base»
 - **Gebrauchstauglichkeit**, Italiano: nur aus Auszügen einer Suche belegt; Schweizer SIA-Fassung nur aus Suchauszügen (PDF nicht geöffnet). Eurocode/Italien: «funzionalità» (IATE 1452358) bzw. «idoneità al servizio»; Grenzzustand «stato limite di esercizio».
 - **Geländekategorie**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Geländekategorie**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -590,6 +596,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Kipplänge**, English: Kein Beleg; gebildet aus «lateral-torsional buckling».
 - **Kipplänge**, Français: Kein Beleg; gebildet aus «déversement».
 - **Kipplänge**, Italiano: Kein Beleg; Dlubal: «lunghezza di libera inflessione» für das Biegedrillknicken (L_cr,LT).
+- **Knagge**, English: nicht nachgeschlagen; auch «shear lug» oder «shear nib»
+- **Knagge**, Français: nicht nachgeschlagen; auch «bêche d’ancrage»
+- **Knagge**, Italiano: nicht nachgeschlagen; auch «dente di taglio»
 - **Knicken**, Français: IATE 1401959 nennt auch «flambement»; Schweizer Lehre (EPFL) schreibt «flambage».
 - **Knicken**, Italiano: Allgemeiner auch «instabilità a carico di punta» (Wikipedia it); kein Schweizer Beleg.
 - **Knicklänge**, English: Auch «effective length» (IATE 1405815).
@@ -823,6 +832,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Stütze**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Stütze**, Français: in Frankreich und EN 1992 FR «poteau» (m)
 - **Stütze**, Italiano: nur aus Auszügen einer Suche belegt; auch «colonna» (f), etwa in EN 1994 IT
+- **Stützenfuss**, English: nicht nachgeschlagen, aus dem Fachgebrauch (EN 1993-1-8: column bases)
+- **Stützenfuss**, Français: nicht nachgeschlagen; in Frankreich «pied de poteau»
+- **Stützenfuss**, Italiano: nicht nachgeschlagen; auch «base della colonna»
 - **Stützstreifen**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Stützstreifen**, Français: EN 1992 FR (Febelcem) «bande sur appuis»; keine Schweizer Quelle gelesen
 - **Stützstreifen**, Italiano: zur Wahl «pilastro» passend wäre «striscia sui pilastri»; keine Schweizer Quelle gelesen
@@ -1002,7 +1014,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
 - Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Giebel (en), Giebel (fr), Giebel (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)
-- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knoten (en), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubwand (en), Stab (en), Steg (en), Stütze (en), Träger (en), Träger (fr), Träger (it)
+- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubwand (en), Stab (en), Steg (en), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Träger (en), Träger (fr), Träger (it)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990 1.5.1.1): Bauwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990; SIA 260 en: Basis of structural design): Tragwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 5.6.4): Fachwerkmodell (en)

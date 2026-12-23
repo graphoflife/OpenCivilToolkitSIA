@@ -1,5 +1,5 @@
 ---
-erzeugt: a37ad5cf0569
+erzeugt: 9c7b020319d5
 art: modul
 tags: [modul]
 ---
@@ -20,6 +20,8 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
 - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
 - [[opencivil.verbindungen.arten.schlitzblech_bild]] – Ansicht und Schnitt eines Schlitzblechs.
+- [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
+- [[opencivil.verbindungen.arten.stuetzenfuss_bild]] – Ansicht und Grundriss eines Stützenfusses.
 
 ## Inhalt
 
@@ -33,6 +35,7 @@ Was verbunden wird – jede hat mindestens eine Art.
 
 - `STAHL_STAHL = ('stahl_stahl', T('Stahl–Stahl'), T('Zwei Stahlprofile'))`
 - `STAHL_HOLZ = ('stahl_holz', T('Stahl–Holz'), T('Ein Holz an Blechen aus Stahl'))`
+- `STAHL_BETON = ('stahl_beton', T('Stahl–Beton'), T('Ein Bauteil aus Stahl auf oder a…`
 
 #### Paarung.arten
 
@@ -51,6 +54,7 @@ Womit verbunden wird.
 
 - `FAHNENBLECH = ('fahnenblech', beschriftung(T('Fahnenblech')), T('Gelenkig: ein Blec…`
 - `SCHLITZBLECH = ('schlitzblech', beschriftung(T('Schlitzblech')), T('Ein bis vier Ble…`
+- `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
 
 #### Verbindungsart.paarung
 
@@ -70,6 +74,7 @@ def paarung(self) -> Paarung
 - [[opencivil.core.wahl]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.bauteil]]
 
 ## Gebraucht von

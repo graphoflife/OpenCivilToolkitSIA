@@ -1,5 +1,5 @@
 ---
-erzeugt: 3089efe01903
+erzeugt: cea50abd4bf7
 art: modul
 tags: [modul]
 ---
@@ -281,6 +281,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
 
 ## Formeln aus diesem Modul

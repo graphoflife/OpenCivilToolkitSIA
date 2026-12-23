@@ -21,7 +21,9 @@ Die Vorgaben in den Einheiten ihrer Felder, sonst SI-Basis.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Callable, ClassVar, Dict, List, Mapping, NamedTuple, Optional, Sequence, Tuple
+from typing import (
+    Any, Callable, ClassVar, Dict, List, Mapping, NamedTuple, Sequence, Tuple, Union,
+)
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
 from opencivil.core.einheiten import Groesse
@@ -33,6 +35,7 @@ from opencivil.core.vorgaben import Gruppe
 from opencivil.core.wert import kennung_aus
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.verbindungen.bausteine import Bausteine, Wirkung
+from opencivil.verbindungen.fuss import Fuss, Fusswirkung
 from opencivil.verbindungen.nachweise import Verbindungsnachweis
 
 #: Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
@@ -40,6 +43,7 @@ THEMA = T("Verbindungen", zusammenhang="stahlbau")
 
 #: Was die Nachweise je Baustoff lesen, nach seiner Art.
 KENNWERTE = {Baustoffart.BAUSTAHL: ("f_y", "tau_y", "f_u", "f_yd", "gamma_M1", "gamma_M2"),
+             Baustoffart.BETON: ("f_cd", "eta_t", "gamma_c"),
              Baustoffart.HOLZ: ("rho_k", "f_t_0_d", "f_c_0_d", "f_m_d", "f_v_d")}
 
 
@@ -71,8 +75,8 @@ class Verbindungsbefund:
     """Warum sie nicht rechnet."""
 
     hinweise: List[str] = field(default_factory=list)
-    bausteine: Optional[Bausteine] = None
-    wirkungen: Dict[str, Wirkung] = field(default_factory=dict)
+    bausteine: Union[Bausteine, Fuss, None] = None
+    wirkungen: Dict[str, Union[Wirkung, Fusswirkung]] = field(default_factory=dict)
     """Je Kennung einer Kombination, was sie bewirkt."""
 
     je_blech: float = 1.0
@@ -90,7 +94,7 @@ class Kraftspalte(NamedTuple):
     """Eine Spalte der Tabelle, was in einer Kombination wo wirkt."""
 
     kopf: Zelle
-    kraft: Callable[[Wirkung], float]
+    kraft: Callable[[Any], float]
     """N oder Nm."""
 
     stellen: int = 1

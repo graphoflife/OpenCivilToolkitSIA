@@ -1,5 +1,5 @@
 {
-  "datenfassung": 19,
+  "datenfassung": 20,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2374,6 +2374,8 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "stahl_stuetze": "",
+          "beton": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
             "gelenk": "beides",
@@ -2425,6 +2427,26 @@
               "a_3": 85.0
             }
           },
+          "stuetzenfuss": {
+            "stuetze": "HEB 200",
+            "druckweg": "naht",
+            "h_p": 300.0,
+            "b_p": 300.0,
+            "t": 25.0,
+            "a": 5.0,
+            "f_uE": 510.0,
+            "t_m": 30.0,
+            "f_ckm": 50.0,
+            "L": 1200.0,
+            "B": 1200.0,
+            "H": 500.0,
+            "richtung": "steg",
+            "schub": "reibung",
+            "mu": 0.2,
+            "knagge": "HEB 100",
+            "l_K": 130.0,
+            "a_K": 5.0
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -2448,6 +2470,8 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "stahl_stuetze": "",
+          "beton": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
             "gelenk": "beides",
@@ -2498,6 +2522,26 @@
               "a_2": 50.0,
               "a_3": 85.0
             }
+          },
+          "stuetzenfuss": {
+            "stuetze": "HEB 200",
+            "druckweg": "naht",
+            "h_p": 300.0,
+            "b_p": 300.0,
+            "t": 25.0,
+            "a": 5.0,
+            "f_uE": 510.0,
+            "t_m": 30.0,
+            "f_ckm": 50.0,
+            "L": 1200.0,
+            "B": 1200.0,
+            "H": 500.0,
+            "richtung": "steg",
+            "schub": "reibung",
+            "mu": 0.2,
+            "knagge": "HEB 100",
+            "l_K": 130.0,
+            "a_K": 5.0
           },
           "beschreibung": "",
           "kombinationen": [
@@ -13772,6 +13816,8 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "stahl_stuetze": "",
+          "beton": "",
           "fahnenblech": {
             "anschluss": "traegersteg",
             "gelenk": "naht",
@@ -13823,6 +13869,26 @@
               "a_3": 85.0
             }
           },
+          "stuetzenfuss": {
+            "stuetze": "HEB 200",
+            "druckweg": "naht",
+            "h_p": 300.0,
+            "b_p": 300.0,
+            "t": 25.0,
+            "a": 5.0,
+            "f_uE": 510.0,
+            "t_m": 30.0,
+            "f_ckm": 50.0,
+            "L": 1200.0,
+            "B": 1200.0,
+            "H": 500.0,
+            "richtung": "steg",
+            "schub": "reibung",
+            "mu": 0.2,
+            "knagge": "HEB 100",
+            "l_K": 130.0,
+            "a_K": 5.0
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -13854,6 +13920,8 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "stahl_stuetze": "",
+          "beton": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
             "gelenk": "beides",
@@ -13905,6 +13973,26 @@
               "a_3": 85.0
             }
           },
+          "stuetzenfuss": {
+            "stuetze": "HEB 200",
+            "druckweg": "naht",
+            "h_p": 300.0,
+            "b_p": 300.0,
+            "t": 25.0,
+            "a": 5.0,
+            "f_uE": 510.0,
+            "t_m": 30.0,
+            "f_ckm": 50.0,
+            "L": 1200.0,
+            "B": 1200.0,
+            "H": 500.0,
+            "richtung": "steg",
+            "schub": "reibung",
+            "mu": 0.2,
+            "knagge": "HEB 100",
+            "l_K": 130.0,
+            "a_K": 5.0
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -13928,6 +14016,8 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "stahl_stuetze": "",
+          "beton": "",
           "fahnenblech": {
             "anschluss": "stuetzensteg",
             "gelenk": "schrauben",
@@ -13979,6 +14069,26 @@
               "a_3": 85.0
             }
           },
+          "stuetzenfuss": {
+            "stuetze": "HEB 200",
+            "druckweg": "naht",
+            "h_p": 300.0,
+            "b_p": 300.0,
+            "t": 25.0,
+            "a": 5.0,
+            "f_uE": 510.0,
+            "t_m": 30.0,
+            "f_ckm": 50.0,
+            "L": 1200.0,
+            "B": 1200.0,
+            "H": 500.0,
+            "richtung": "steg",
+            "schub": "reibung",
+            "mu": 0.2,
+            "knagge": "HEB 100",
+            "l_K": 130.0,
+            "a_K": 5.0
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -14002,6 +14112,8 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "stahl_stuetze": "",
+          "beton": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
             "gelenk": "beides",
@@ -14053,6 +14165,26 @@
               "a_3": 85.0
             }
           },
+          "stuetzenfuss": {
+            "stuetze": "HEB 200",
+            "druckweg": "naht",
+            "h_p": 300.0,
+            "b_p": 300.0,
+            "t": 25.0,
+            "a": 5.0,
+            "f_uE": 510.0,
+            "t_m": 30.0,
+            "f_ckm": 50.0,
+            "L": 1200.0,
+            "B": 1200.0,
+            "H": 500.0,
+            "richtung": "steg",
+            "schub": "reibung",
+            "mu": 0.2,
+            "knagge": "HEB 100",
+            "l_K": 130.0,
+            "a_K": 5.0
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -14076,6 +14208,8 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "stahl_stuetze": "",
+          "beton": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
             "gelenk": "beides",
@@ -14126,6 +14260,26 @@
               "a_2": 50.0,
               "a_3": 85.0
             }
+          },
+          "stuetzenfuss": {
+            "stuetze": "HEB 200",
+            "druckweg": "naht",
+            "h_p": 300.0,
+            "b_p": 300.0,
+            "t": 25.0,
+            "a": 5.0,
+            "f_uE": 510.0,
+            "t_m": 30.0,
+            "f_ckm": 50.0,
+            "L": 1200.0,
+            "B": 1200.0,
+            "H": 500.0,
+            "richtung": "steg",
+            "schub": "reibung",
+            "mu": 0.2,
+            "knagge": "HEB 100",
+            "l_K": 130.0,
+            "a_K": 5.0
           },
           "beschreibung": "",
           "kombinationen": [

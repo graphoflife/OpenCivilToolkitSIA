@@ -25,7 +25,7 @@ def verbindungen(p: Projekt) -> None:
     Schrauben auch die Biegung im Steg der Stütze nicht. Ein
     Anschluss mit zu wenigen und zu dünnen Schrauben. Und einer, dessen
     Schrauben zu nah am Rand stehen. Danach die Schlitzbleche
-    (:func:`_schlitzbleche`).
+    (:func:`_schlitzbleche`) und die Stützenfüsse (:func:`_stuetzenfuesse`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -57,6 +57,7 @@ def verbindungen(p: Projekt) -> None:
                        fahnenblech={"schrauben": {"abstaende": "eigene", "e_2": 20.0}})
     eng.kombination(T("Volle Last"), V=60.0)
     _schlitzbleche(p)
+    _stuetzenfuesse(p)
 
 
 def _schlitzbleche(p: Projekt) -> None:
@@ -98,3 +99,32 @@ def _schlitzbleche(p: Projekt) -> None:
     p.verbindung(T("Zu nah am Hirnholz"), art="schlitzblech", schlitzblech={
         "stabduebel": {"abstaende": "eigene", "a_3": 50.0}},
                  ).kombination(T("Volle Last"), V=0.0, N=60.0)
+
+
+def _stuetzenfuesse(p: Projekt) -> None:
+    """
+    Eine Knagge längs des Stegs, und mit dem kleinsten Druck bräuchte es
+    Anker. Eine Stütze, die über Kontakt trägt, die Knagge längs der
+    Flansche, auf einem schmalen Sockel, die Fuge zu dick. Eine zu dünne
+    Platte ohne genug Reibung. Zug im Fuss, der offen bleibt. Und eine
+    Platte, die für ihr Profil zu klein ist.
+    """
+    knagge = p.verbindung(T("Stützenfuss mit Knagge"), art="stuetzenfuss",
+                          stuetzenfuss={"schub": "knagge", "a": 6.0})
+    knagge.kombination(T("Volle Last"), N=-900.0, V=55.0)
+    knagge.kombination(T("Wenig Druck"), N=-40.0, V=55.0)
+
+    kontakt = p.verbindung(T("Stützenfuss über Kontakt"), art="stuetzenfuss", stuetzenfuss={
+        "stuetze": "HEA 240", "druckweg": "kontakt", "richtung": "flansch", "schub": "knagge",
+        "h_p": 320.0, "b_p": 320.0, "t": 30.0, "L": 500.0, "B": 450.0, "H": 800.0, "t_m": 50.0,
+        "knagge": "HEB 120", "l_K": 170.0})
+    kontakt.kombination(T("Mit Wind"), N=-1000.0, V=60.0)
+
+    schwach = p.verbindung(T("Zu dünne Fussplatte"), art="stuetzenfuss",
+                           stuetzenfuss={"t": 12.0, "a": 4.0, "f_ckm": 25.0})
+    schwach.kombination(T("Volle Last"), N=-1000.0, V=220.0)
+
+    p.verbindung(T("Stützenfuss mit Zug"), art="stuetzenfuss",
+                 stuetzenfuss={"schub": "knagge"}).kombination(T("Wind hebt ab"), N=60.0, V=30.0)
+    p.verbindung(T("Zu kleine Fussplatte"), art="stuetzenfuss",
+                 stuetzenfuss={"b_p": 200.0}).kombination(T("Volle Last"), N=-500.0, V=20.0)

@@ -1,5 +1,5 @@
 ---
-erzeugt: 99c75100eeee
+erzeugt: ec5bd7a067b7
 art: modul
 tags: [modul]
 ---
@@ -10,7 +10,7 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Der [[opencivil.projekt.verbindung#VerbindungEintrag|VerbindungEintrag]] als speicherbare Datenklasse: was verbunden
-wird – die Profile und ihre Stähle, das Holz –, die Art der Verbindung und
+wird – die Profile und ihre Stähle, das Holz, der Beton –, die Art der Verbindung und
 die Kombinationen. Die Masse je Art stehen in einem eigenen Teil unter dem
 Namen der Art ([[opencivil.projekt.verbindung#Artteil|Artteil]]), die Schrauben oder Stabdübel darin in einem
 weiteren: ein Wechsel der Art deutet so keine Zahl um, und eine Art kann
@@ -24,6 +24,9 @@ Ein IPE 300 an einer HEA 200, ein Fahnenblech von 10 mm mit drei Schrauben
 M20 8.8 in Regelabständen und Kehlnähten von 6 mm, das Gelenk «beides»
 (Benutzer, 2026-12-22), V = 100 kN. Ein Holz von 160 × 240 mm an einem
 Schlitzblech von 8 mm mit 3 × 4 Stabdübeln ⌀12 aus S235 in Regelabständen.
+Eine HEB 200 auf einer Fussplatte 300 × 300 × 25 mm, 30 mm Mörtel mit
+f_ck = 50 N/mm² und ein Beton von 1.2 × 1.2 × 0.5 m; die Reibung mit μ = 0.20
+hält V, sonst eine Knagge HEB 100 von 130 mm.
 
 ## Inhalt
 
@@ -81,6 +84,14 @@ def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[Proj
 ```
 
 Was am ganzen Eintrag nur für diese Art gilt – ohne eigene Regel nichts.
+
+### nur_i_profile
+
+```python
+def nur_i_profile(namen: Iterable[str], wo: str) -> Iterator[ProjektFehler]
+```
+
+Jedes Profil gibt es, und es hat einen Steg zwischen zwei Flanschen.
 
 ### SchraubenbildEintrag
 
@@ -144,8 +155,6 @@ Mit Profilen, die es gibt ([[opencivil.projekt.verbindung#FahnenblechEintrag.reg
 def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
 ```
 
-Beide Profile gibt es, und sie haben einen Steg zwischen zwei Flanschen.
-
 ### StabduebelbildEintrag
 
 ```python
@@ -207,6 +216,62 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 
 Dazu, welche Ränder die Kombinationen beanspruchen: ohne eine zählen alle als beansprucht.
 
+### StuetzenfussEintrag
+
+```python
+@dataclass
+class StuetzenfussEintrag(Artteil)
+```
+
+Eine Stütze auf ihrer Fussplatte, mit Mörtel, Beton und der Knagge.
+
+- `VORGABEN = am_fuss.VORGABEN`
+- `stuetze: str = 'HEB 200'`
+- `druckweg: am_fuss.Druckweg = am_fuss.Druckweg.NAHT`
+- `h_p: float = bereich(300.0, heisst=T('Länge h_p'), einheit=MM, ueber=0.0)`
+- `b_p: float = bereich(300.0, heisst=T('Breite b_p'), einheit=MM, ueber=0.0)`
+- `t: float = bereich(25.0, heisst=T('Dicke t'), einheit=MM, ueber=0.0)`
+- `a: float = bereich(5.0, heisst=T('Kehlnaht a'), einheit=MM, ueber=0.0)`
+- `f_uE: float = bereich(510.0, heisst=T('Schweissgut f_uE'), einheit=N_PRO_MM2, ueber…`
+- `t_m: float = bereich(30.0, heisst=T('Mörtelfuge t_m'), einheit=MM, ueber=0.0)`
+- `f_ckm: float = bereich(50.0, heisst=T('Mörtelfestigkeit f_ck,m'), einheit=N_PRO_MM2,…` – Mindestens 20 N/mm² (SIA 262:2025, 5.5.5.5).
+- `L: float = bereich(1200.0, heisst=T('Länge L'), einheit=MM, ueber=0.0)`
+- `B: float = bereich(1200.0, heisst=T('Breite B'), einheit=MM, ueber=0.0)`
+- `H: float = bereich(500.0, heisst=T('Höhe H'), einheit=MM, ueber=0.0)`
+- `richtung: am_fuss.Querrichtung = am_fuss.Querrichtung.STEG`
+- `schub: am_fuss.Schubweg = am_fuss.Schubweg.REIBUNG`
+- `mu: float = bereich(0.2, heisst=T('Reibbeiwert μ'), einheit=EINHEITSLOS, ab=0.0, …`
+- `knagge: str = 'HEB 100'`
+- `l_K: float = bereich(130.0, heisst=T('Länge l_K'), einheit=MM, ueber=0.0)`
+- `a_K: float = bereich(5.0, heisst=T('Kehlnaht a_K'), einheit=MM, ueber=0.0)`
+
+#### StuetzenfussEintrag.mit_knagge
+
+```python
+@property
+def mit_knagge(self) -> bool
+```
+
+#### StuetzenfussEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### StuetzenfussEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+Mit Profilen, die es gibt ([[opencivil.projekt.verbindung#StuetzenfussEintrag.regeln_der_art|regeln_der_art]]) – die Knagge nur, wo sie V hält.
+
+#### StuetzenfussEintrag.regeln_der_art
+
+```python
+def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
+```
+
 ### VerbindungEintrag
 
 ```python
@@ -227,8 +292,11 @@ Eine Verbindung – siehe Dateikopf.
 - `stahl_tragend: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.FAHNENBLECH…`
 - `stahl_blech: str = materialfeld('baustahl')`
 - `holz: str = materialfeld('holz', wirkt=wenn('art', Verbindungsart.SCHLITZBLECH))`
+- `stahl_stuetze: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.STUETZENFUS…`
+- `beton: str = materialfeld('beton', wirkt=wenn('art', Verbindungsart.STUETZENFUSS))`
 - `fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T('Fahnenblech'))`
 - `schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T('Schlitzblech'))`
+- `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)`
 
@@ -323,6 +391,7 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]

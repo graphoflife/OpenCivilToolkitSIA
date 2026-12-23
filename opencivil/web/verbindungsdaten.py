@@ -12,7 +12,7 @@ Gerechnet wird hier nichts, was nicht der Kern schon weiss.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 from opencivil.core.einheiten import KN, KNM, MM
 from opencivil.core.rechenwerk import Loesung
@@ -22,11 +22,12 @@ from opencivil.projekt import Aufbau
 from opencivil.projekt.verbindung import VerbindungEintrag
 from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import PROFILREIHEN
-from opencivil.verbindungen.arten import ARTEN, Paarung, schlitzblech
+from opencivil.verbindungen.arten import ARTEN, Paarung, schlitzblech, stuetzenfuss
 from opencivil.verbindungen.arten.fahnenblech import (
-    Abstandswahl, Anschluss, Blechlage, Gelenk, Spalten,
+    Abstandswahl, Anschluss, Blechlage, Fahnenblech, Gelenk, Spalten,
 )
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
+from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.bauteil import Verbindungsbefund
 from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.hilfe import HILFE
@@ -60,28 +61,56 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
 
 
 def _legende(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
-    """Der Hebelarm, und in welcher Kombination eine Schraube oder ein Stabdübel am meisten bekommt."""
-    im_holz = isinstance(verbindung, Schlitzblech)
-    z = zahlformel("z", si(befund.form.z * 1e3, MM), MM, befund.form.z_stellen if im_holz else 0)
-    zeilen = [zeile(T("Der Hebelarm vom Gelenk zu den Stabdübeln ist {z}.", z=z) if im_holz
-                    else T("Der Hebelarm von der Naht zu den Schrauben ist {z}.", z=z))]
-    if not befund.bereit or not verbindung.kombinationen:
-        return zeilen
+    """Was unter dem Bild steht, je Art -- ohne Rechnung nichts."""
+    return _LEGENDEN[type(verbindung)](verbindung, befund) if befund.bereit else []
 
-    def wirkt(k: Any) -> Schnittkraefte:
-        wirkung = befund.wirkungen[k.kennung]
-        return wirkung.holz if im_holz else wirkung.schrauben
 
+def _am_meisten(verbindung: Any, befund: Verbindungsbefund,
+                wirkt: Callable[[Any], Schnittkraefte]) -> Optional[Dict[str, Any]]:
+    """In welcher Kombination eine Schraube oder ein Stabdübel am meisten bekommt, und wie viel."""
+    if not verbindung.kombinationen:
+        return None
     bild = befund.bausteine.gruppe.bild
-    kraft, k = max(((bild.groesste(wirkt(k)), k) for k in verbindung.kombinationen),
-                   key=lambda paar: paar[0].F)
-    werte = {"name": k.name, "F": zahlformel("F_{Ed}", kraft.F, KN, 1),
-             "M": zahlformel("M_{Ed}", abs(wirkt(k).M), KNM, 2)}
-    zeilen.append(zeile(
-        T("Am meisten bekommt ein Stabdübel in «{name}»: {F}, mit {M} in allen zusammen.", **werte)
-        if im_holz else
-        T("Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den Schrauben.", **werte)))
+    kraft, M, name = max(((bild.groesste(s), s.M, k.name) for k in verbindung.kombinationen
+                          for s in (wirkt(befund.wirkungen[k.kennung]),)),
+                         key=lambda stelle: stelle[0].F)
+    return {"name": name, "F": zahlformel("F_{Ed}", kraft.F, KN, 1),
+            "M": zahlformel("M_{Ed}", abs(M), KNM, 2)}
+
+
+def _an_schrauben(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    zeilen = [zeile(T("Der Hebelarm von der Naht zu den Schrauben ist {z}.",
+                      z=zahlformel("z", si(befund.form.z * 1e3, MM), MM, 0)))]
+    werte = _am_meisten(verbindung, befund, lambda w: w.schrauben)
+    if werte:
+        zeilen.append(zeile(T("Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den "
+                              "Schrauben.", **werte)))
     return zeilen
+
+
+def _am_holz(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    f = befund.form
+    zeilen = [zeile(T("Der Hebelarm vom Gelenk zu den Stabdübeln ist {z}.",
+                      z=zahlformel("z", si(f.z * 1e3, MM), MM, f.z_stellen)))]
+    werte = _am_meisten(verbindung, befund, lambda w: w.holz)
+    if werte:
+        zeilen.append(zeile(T("Am meisten bekommt ein Stabdübel in «{name}»: {F}, mit {M} in allen "
+                              "zusammen.", **werte)))
+    return zeilen
+
+
+def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    fuss = befund.bausteine
+    c = zahlformel("c", si(befund.form.c * 1e3, MM), MM, 0)
+    return [zeile(T("Hervorgehoben ist die Fläche, die drückt: neben Flansch und Steg reicht sie "
+                    "höchstens {c} weit.", c=c)),
+            zeile(T("In der Mitte belastet trägt sie {N}.",
+                    N=zahlformel("N_{Rd}", fuss.aufstand.A * fuss.f, KN, 0)))]
+
+
+#: Je Art, was unter ihrem Bild steht.
+_LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
+    Fahnenblech: _an_schrauben, Schlitzblech: _am_holz, Stuetzenfuss: _am_fuss}
 
 
 def katalog() -> Dict[str, Any]:
@@ -108,6 +137,9 @@ def katalog() -> Dict[str, Any]:
         "teilungen": stellungen(schlitzblech.Teilung),
         "duebellagen": stellungen(schlitzblech.Duebellage),
         "verstaerkungen": stellungen(schlitzblech.Verstaerkung),
+        "druckwege": stellungen(stuetzenfuss.Druckweg),
+        "querrichtungen": stellungen(stuetzenfuss.Querrichtung, bild="vb-richtung"),
+        "schubwege": stellungen(stuetzenfuss.Schubweg, bild="vb-schub"),
         "mit_moment": [a.value for a, klasse in ARTEN.items() if klasse.MIT_MOMENT],
         "hilfe": HILFE,
     }

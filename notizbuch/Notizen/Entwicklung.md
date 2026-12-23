@@ -7,6 +7,41 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-23 · Verbindungen, dritter Teil – der Stützenfuss auf Beton
+
+Neu unter «Stahl–Beton»: eine Stütze aus einem I-Profil auf ihrer Fussplatte,
+mit Mörtel und Beton darunter. Beispiel: HEB 200 aus S235, Platte
+300 × 300 × 25, 30 mm Mörtel mit 50 N/mm², C25/30. Der Fuss trägt 1424 kN,
+begrenzt vom Mörtel, nicht vom Beton. So steht es auch als Handrechnung in den
+Tests.
+
+Warum so gebaut:
+
+- **Nicht die ganze Platte drückt.** Sie biegt sich neben Flansch und Steg weg.
+  Wirksam ist nur, was sie elastisch hält; das Bild hebt diese Fläche hervor.
+  Eine dickere Platte trägt darum mehr.
+- **Reibung zählt nur mit dem Druck derselben Kombination.** Sonst hielte ein
+  Druck die Querkraft, der gar nicht gleichzeitig wirkt.
+- **Reibung und Knagge zählen nie zusammen.** Wer eine Knagge wählt, dem hält
+  sie V allein.
+- **Eine Knagge macht ein Moment.** Sie gibt V tiefer ab, als es ankommt. Der
+  Druck nimmt es auf, indem er neben die Mitte rückt: am Rand fällt ein
+  Streifen der wirksamen Fläche weg. Ist der Druck dafür zu klein, bräuchte es
+  Anker, und der Nachweis bleibt grau. Das ist strenger als die übliche
+  Handrechnung, die dieses Moment weglässt; bei 40 kN und 1200 kN macht es
+  2 % aus.
+- **Anker sind keine Eingabe.** Was sie auf Zug halten, steht weder in SIA 262
+  noch in SIA 263. Eine Eingabe, die nichts bewirkt, täuschte.
+- **Kontakt ist eine Wahl,** nicht die Vorgabe: er verlangt ein eben gesägtes
+  Ende. Die Naht hält dann V, mindestens aber 2.5 % des Drucks.
+- **Der Beiwert der örtlichen Pressung** steht jetzt an einer Stelle, für das
+  Einzelfundament und den Stützenfuss; ebenso, was eine Kehlnaht an Hinweisen
+  gibt.
+- **Datenfassung 20:** dazu kommen der Stahl der Stütze, der Beton und die
+  Masse des Fusses. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-23 · Verbindungen, zweiter Teil – das Schlitzblech mit Stabdübeln
 
 Die App fragt jetzt zuerst, was verbunden wird, dann wie. Neu neben dem

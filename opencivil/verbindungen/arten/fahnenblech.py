@@ -427,7 +427,6 @@ def hinweise(f: Form, e: Eingaben) -> List[str]:
     Was auffällt, ohne ein Nachweis zu sein: ob sich der Träger verdrehen
     kann, und ob die Naht zu den Blechen passt.
     """
-    mm = 1e3
     saetze = []
     s, g_M2 = f.schraube, e.g("gamma_M2_blech").si
     F_v = (s.faktor * s.flaeche * s.klasse.f_ub * 1e6 / g_M2
@@ -445,14 +444,5 @@ def hinweise(f: Form, e: Eingaben) -> List[str]:
     if f.a < voll - 1e-6:
         saetze.append(T("Die Naht ist schwächer als das Blech: erst ab a = {voll:.1f} mm fliesst "
                         "das Blech vor ihr. Verdreht sich der Träger stark, reisst sie zuerst.",
-                        voll=voll * mm))
-    duenn = min(f.t, f.t_an)
-    if f.a > kehlnaht.DICKE_BIS * duenn + 1e-6:
-        saetze.append(T("Eine Kehlnaht ist in der Regel höchstens 0.7-mal so dick wie das dünnere "
-                        "Teil, hier {bis:.1f} mm ({stelle}).", bis=kehlnaht.DICKE_BIS * duenn * mm,
-                        stelle=normstelle(kehlnaht.REFERENZ_DICKE)))
-    ab = kehlnaht.empfohlen(max(f.t, f.t_an))
-    if f.a < ab - 1e-6:
-        saetze.append(T("Für Teile dieser Dicke empfiehlt die Norm eine Kehlnaht ab {ab:.0f} mm "
-                        "({stelle}).", ab=ab * mm, stelle=normstelle(kehlnaht.REFERENZ_EMPFOHLEN)))
-    return saetze
+                        voll=voll * 1e3))
+    return saetze + kehlnaht.hinweise(f.a, f.t, f.t_an)

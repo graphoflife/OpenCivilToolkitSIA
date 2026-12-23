@@ -380,7 +380,7 @@ class TestAngabengruppen(unittest.TestCase):
         # sechs seiner Setzung, acht des Pfahls, fünf des Wohnhauses,
         # dazu einer seines Kerns, drei der Halle im Schnee, je fünf der
         # beiden Wände im Erddruck, acht der Winkelstützmauer, sieben
-        # der Schwergewichtsmauer, drei und fünf der beiden Verbindungen
+        # der Schwergewichtsmauer, drei, fünf und drei der drei Verbindungen
         # und je die ihres Grundbruchs und ihrer Setzung
         # -- das «Fundament» der Setzung heisst wie das des Grundbruchs, die
         # dritte Schicht des Pfahls wie die der Setzung, die Schichten der
@@ -391,12 +391,12 @@ class TestAngabengruppen(unittest.TestCase):
                          ["Abmessungen – Beton C30/37", "Abstände der Schrauben", "Abstände der Stabdübel", "Baugrund", "Beiwerte",
                           "Beiwerte und Durchmesser",
                           "Bemessung", "Bewehrung", "Blech und Naht", "Boden",
-                          "Bruttoquerschnitt", "Dach", "Erddruck", "Form", "Fundament", "Gebäude", "Gelände und Auflast",
+                          "Bruttoquerschnitt", "Dach", "Erddruck", "Form", "Fundament", "Fussplatte", "Gebäude", "Gelände und Auflast",
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
-                          "Grundwasser", "Holz", "Kern «Kern aus vier Wänden»", "Last am Kopf", "Nachweis", "Ort", "Pfahl",
+                          "Grundwasser", "Holz", "Kern «Kern aus vier Wänden»", "Last am Kopf", "Mörtel und Beton", "Nachweis", "Ort", "Pfahl",
                           "Pressung in der Sohle",
-                          "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
+                          "Querkraft am Fuss", "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
                           "Schicht 2: Kies, sandig", "Schicht 2: Moräne",
                           "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Schlitzbleche", "Schraubenbild", "Sohlreibung",
@@ -654,6 +654,8 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"verbindung.j2.{n}" for n in (
                 "b", "h", "u", "t", "s", "e_x", "e_z", "d", "f_uk", "reihen", "spalten", "a_1", "a_2",
                 "a_3", "eta_w")),
+            *(f"verbindung.j3.{n}" for n in (
+                "h_p", "b_p", "t", "a", "f_uE", "t_m", "f_ckm", "L", "B", "H", "mu")),
             *(f"grundbruch.{g}.{n}" for g in ("g2", "g3") for n in (
                 "phi_k", "gamma_phi", "c_k", "gamma_c", "gamma", "gamma_g", "b", "t",
                 "alpha", "t1", "beta", "q_Ed", "delta_faktor", "gamma_R")),

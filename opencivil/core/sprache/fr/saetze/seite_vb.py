@@ -22,4 +22,14 @@ SAETZE: Dict[str, str] = {
         "À quelle hauteur [Stabdübel:les] se trouvent dans [Holz:le]",
     "Wie viele Bleche im Holz stecken": "Combien de [Blech:pl] se trouvent dans [Holz:le]",
     "Wo die Schlitze in der Breite liegen": "Où les fentes se trouvent dans la largeur",
+    "Der Beton unter der Stütze": "[Beton:Le] sous [Stütze:le]",
+    "Der Stahl der Fussplatte und der Knagge": "L’acier [Fussplatte:du] et [Knagge:du]",
+    "Der Stahl der Stütze": "L’acier [Stütze:du]",
+    "Druck in die Platte": "Compression dans [Fussplatte:le]",
+    "In welcher Richtung die Querkraft wirkt": "Dans quelle direction agit [Querkraft:le]",
+    "Richtung von V": "Direction de V",
+    "Was V hält": "Ce qui tient V",
+    "Wie der Druck der Stütze in die Fussplatte geht":
+        "Comment la compression [Stütze:du] passe dans [Fussplatte:le]",
+    "Wie die Querkraft in den Beton kommt": "Comment [Querkraft:le] passe dans [Beton:le]",
 }

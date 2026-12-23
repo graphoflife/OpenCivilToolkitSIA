@@ -1,5 +1,5 @@
 ---
-erzeugt: a3493fd6f642
+erzeugt: b935c1e8994e
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.2.1.11, (32)"
@@ -20,22 +20,24 @@ $$
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.36\,\mathrm{m}^{2}}{0.16\,\mathrm{m}^{2}}}\right]\right] = 1.5
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.25\,\mathrm{m}^{2}}{0.09\,\mathrm{m}^{2}}}\right]\right] = 1.667
 $$
 
 ## Gebraucht von
 
+- [[Druckfestigkeit unter einer Fussplatte]]
 - [[Erhöhte Druckfestigkeit]]
 
 ## Im Code
 
-- [[opencivil.fundament.konstruktiv#OertlichePressung.ein_teil|OertlichePressung.ein_teil]]
+- [[opencivil.nachweis.oertliche_pressung#beiwert_schreiben|beiwert_schreiben]]
 
 ## Themen
 
+- [[Verbindungen]]
 - [[Örtliche Pressung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

@@ -1,5 +1,5 @@
 ---
-erzeugt: 96f5ecb11516
+erzeugt: 6f615f37d8fc
 art: modul
 tags: [modul]
 ---
@@ -53,6 +53,30 @@ def empfohlen(t_max: float) -> float
 
 Die kleinste empfohlene Dicke nach dem dickeren Teil (6.3.6.4), m – null, wo die Norm keine nennt.
 
+### hinweise
+
+```python
+def hinweise(a: float, t_1: float, t_2: float) -> List[str]
+```
+
+Wo eine Kehlnaht zwischen Teilen der Dicken `t_1` und `t_2` von der Empfehlung abweicht.
+
+### zu_weich
+
+```python
+def zu_weich(e: Eingaben, staehle: Sequence[str]) -> Optional[Fallausgang]
+```
+
+Der Ausgang, wo ein Stahl fester ist als das Schweissgut (6.3.2.3) – `None`, wo es reicht.
+
+### schwaechster
+
+```python
+def schwaechster(e: Eingaben, staehle: Sequence[str]) -> Wert
+```
+
+Die Streckgrenze des schwächeren Stahls, für den Schenkelschnitt.
+
 ### widerstand_schreiben
 
 ```python
@@ -75,15 +99,20 @@ Der kleinere Widerstand der beiden Schnitte je Länge – `f_y` der des schwäch
 
 ## Braucht
 
+- [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
 
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_fuss]]
 
 ## Formeln aus diesem Modul
 

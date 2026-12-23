@@ -2305,4 +2305,64 @@ SAETZE: Dict[str, str] = {
             "i più critici. Soddisfatto."),
     "Reihen übereinander": "[Stabdübel:Pl] sovrapposti",
     "Schlitz s": "Intaglio s",
+    "Breite b_p": "Larghezza b_p",
+    (
+        "Der Wind hebt die Stütze an. Das halten nur Anker im Beton, und die rechnet die App "
+        "nicht: der Nachweis bleibt grau und nennt den Grund."):
+        (
+            "[Wind:Il] solleva [Stütze:il]. Lo tengono solo tirafondi [Beton:nel], e l’app non li "
+            "calcola: [Nachweis:il] resta grigia e indica il motivo."),
+    (
+        "Die Platte ist so breit wie die Stütze: für die Naht ringsum bleibt kein Platz. Der Fuss "
+        "rechnet nicht, und im Bild steht das Mass rot."):
+        (
+            "[Fussplatte:Il] è larga quanto [Stütze:il]: non resta posto per [Naht:il] "
+            "tutt’attorno. Il piede non viene calcolato, e nell’immagine la quota appare in rosso."),
+    (
+        "Ein Stück HEB 100 unter der Fussplatte hält die Querkraft. Es gibt sie tiefer ab, als sie"
+        " ankommt: der Druck muss das Moment daraus aufnehmen. Mit wenig Druck geht das nicht "
+        "mehr, es bräuchte Anker, und der Nachweis bleibt grau."):
+        (
+            "Un pezzo di HEB 100 sotto [Fussplatte:il] tiene [Querkraft:il]. La trasmette più in "
+            "basso di dove arriva: la compressione deve assorbire [Moment:il] che ne risulta. Con "
+            "poca compressione non basta più, servirebbero tirafondi, e [Nachweis:il] resta "
+            "grigia."),
+    (
+        "Eine HEA 240, eben gesägt, steht auf ihrer Platte auf: die Naht hält nur noch quer. Der "
+        "Wind drückt längs der Flansche, und der Sockel ist kaum breiter als die Platte. Erfüllt; "
+        "die Mörtelfuge ist dicker als empfohlen."):
+        (
+            "Un HEA 240, tagliato a squadra, poggia sulla sua [Fussplatte:sg]: [Naht:il] tiene "
+            "solo trasversalmente. [Wind:Il] spinge lungo [Flansch:i], e lo zoccolo è appena più "
+            "largo [Fussplatte:del]. Soddisfatto; il giunto di [Mörtel:sg] è più spesso di quanto "
+            "raccomandato."),
+    (
+        "Eine Platte von 12 mm biegt sich neben der Stütze weg und drückt nur auf einer kleinen "
+        "Fläche. Auch Naht und Reibung reichen nicht."):
+        (
+            "Una [Fussplatte:sg] di 12 mm si piega via accanto [Stütze:al] e preme solo su una "
+            "piccola area. Anche [Naht:il] e l’attrito non bastano."),
+    (
+        "Eine Stütze HEB 200 auf einer Fussplatte 300 × 300 × 25 mm und 30 mm Mörtel, 1100 kN "
+        "Druck und 40 kN Querkraft. Die Reibung hält die Querkraft, und am knappsten ist der Druck"
+        " unter der Platte. Erfüllt."):
+        (
+            "[Stütze:Un] HEB 200 su [Fussplatte:un] di 300 × 300 × 25 mm e 30 mm di [Mörtel:sg], "
+            "1100 kN di compressione e 40 kN di [Querkraft:sg]. L’attrito tiene [Querkraft:il], e "
+            "il margine minore è quello della compressione sotto [Fussplatte:il]. Soddisfatto."),
+    "Kehlnaht a_K": "[Kehlnaht:Sg] a_K",
+    "Länge h_p": "Lunghezza h_p",
+    "Länge l_K": "Lunghezza l_K",
+    "Mörtelfestigkeit f_ck,m": "[Druckfestigkeit:Sg] [Mörtel:del] f_ck,m",
+    "Mörtelfuge t_m": "Giunto di [Mörtel:sg] t_m",
+    "Reibbeiwert μ": "Coefficiente d’attrito μ",
+    "Stahl der Stütze": "Acciaio [Stütze:del]",
+    "Stützenfuss": "[Stützenfuss:Sg]",
+    "Stützenfuss mit Knagge": "[Stützenfuss:Sg] con [Knagge:sg]",
+    "Stützenfuss mit Zug": "[Stützenfuss:Sg] in trazione",
+    "Stützenfuss über Kontakt": "[Stützenfuss:Sg] per contatto",
+    "Wenig Druck": "Poca compressione",
+    "Wind hebt ab": "Sollevamento da [Wind:sg]",
+    "Zu dünne Fussplatte": "[Fussplatte:Sg] troppo sottile",
+    "Zu kleine Fussplatte": "[Fussplatte:Sg] troppo piccola",
 }

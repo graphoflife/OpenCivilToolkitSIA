@@ -1755,6 +1755,31 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     Regelabstand der Schrauben.
   - **Jedes Blech** nimmt gleich viel, bei ungleichen Fugen nach ihrem
     Beiwert.
+- Der Stützenfuss, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Welche Fläche drückt:** Flansche und Steg, ringsum um
+    c = t · √(f_yd / (3 · f)) breiter, höchstens bis an den Rand der Platte.
+    c kommt aus der elastischen Biegung der Platte als Kragarm. SIA 263 nennt
+    für Fussplatten keine Regel.
+  - **Der Mörtel** zählt mit 0.6 · f_cd (SIA 262:2025, 4.3.4.3.2; Benutzer,
+    2026-12-22) und hat dieselben γ_c und η_t wie der Beton darunter.
+  - **k_c** gilt für die ganze Platte als belastete Fläche; mit der kleineren
+    wirksamen wäre er grösser. Steht die Stütze am Rand, gibt man den Beton ein,
+    der symmetrisch um sie liegt.
+  - **Reibbeiwert 0.20** zwischen Fussplatte und Mörtel, als Vorgabe frei
+    änderbar (Benutzer, 2026-12-22). Reibung und Knagge zählen nie zusammen.
+  - **Vor der Knagge** gilt f_cd, höchstens 0.6 · f_cd des Mörtels, ohne k_c,
+    gleichmässig über ihre Tiefe im Beton; die Mörtelfuge zählt nicht. Ihr
+    Flansch drückt nur so breit, wie er elastisch hält.
+  - **In der Knagge** tragen die Flansche das Moment und der Steg die
+    Querkraft, ebenso in ihrer Naht.
+  - **Das Moment V · z der Knagge** nimmt der Druck auf, neben der Mitte und
+    ohne Anker.
+  - **Die Naht der Stütze:** N verteilt sich auf den ganzen Umfang, V nur auf
+    die Nähte in seiner Richtung.
+- **Beim Stützenfuss offen** bleiben Zug und ein Moment, das der Druck nicht
+  hält. **Nicht gerechnet** sind die Anker, der Ausbruch der Betonkante vor der
+  Knagge, die Biegung der Platte durch die Knagge, die Stütze und das
+  Fundament.
 - **Offen bleiben** das Knicken der Bleche unter Druck und der Querzug ohne
   Verstärkung. **Nicht gerechnet** sind das Holz neben dem Anschluss, die
   andere Seite der Bleche, Ermüdung, Erdbeben und Brand.

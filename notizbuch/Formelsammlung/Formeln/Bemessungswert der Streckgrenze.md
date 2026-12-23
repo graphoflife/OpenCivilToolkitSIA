@@ -1,5 +1,5 @@
 ---
-erzeugt: 0a9fb6e4d8b6
+erzeugt: be289cdecccf
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 4.1.1, (1); 4.1.3", "SIA 264:2014, 4.1.3, (1); 4.1.5"]
@@ -41,6 +41,11 @@ Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 $$
 f_{ypd} = \frac{f_{yp}}{\gamma_{ap}} = \frac{350\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 333\,\mathrm{N}/\mathrm{mm}^{2}
 $$
+
+## Gebraucht von
+
+- [[Biegewiderstand der Flansche eines I-Profils]]
+- [[Wirksamer Überstand eines Blechs]]
 
 ## Im Code
 

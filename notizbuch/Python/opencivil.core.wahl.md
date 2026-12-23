@@ -1,5 +1,5 @@
 ---
-erzeugt: f595b17caadb
+erzeugt: 405ab5252c24
 art: modul
 tags: [modul]
 ---
@@ -137,6 +137,7 @@ einmal.
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbund.blechdecke]]

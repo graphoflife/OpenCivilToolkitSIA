@@ -69,20 +69,9 @@ class OertlichePressung(Fundamentnachweis):
         else:
             fl = oertliche_pressung.rechteck(c_x=g.c_x, c_y=g.c_y, B_x=g.B_x, B_y=g.B_y, h=g.h)
         streifen = g.streifen
-        A_c0 = w.wert("A_c0", "A_{c0}", Groesse.aus_si(fl.A_c0, M2), 3)
-        A_c1 = w.wert("A_c1", "A_{c1}", Groesse.aus_si(fl.A_c1, M2), 3)
-        a_1 = meter(w, "a_1", "a_1", fl.a_1)
-        seite = e["B_x"] if abs(fl.a - g.B_x) <= 1e-12 else e["B_y"]
-        p.formel(a_1, r"\min\left[@B;\ @h\right]", {"B": seite, "h": e["h"]},
-                 titel=T("Seite der Verteilfläche"), referenz=oertliche_pressung.REFERENZ_FIGUR,
-                 name="Seite der Verteilfläche")
-        p.wert(A_c0, titel=T("Belastete Fläche unter der Stütze"))
-        p.wert(A_c1, titel=T("Verteilfläche, b_1 = b_0 + a_1 − a_0"),
-               referenz=oertliche_pressung.REFERENZ_FIGUR)
-        k_c = w.zahl("k_c", "k_c", fl.k_c, stellen=3)
-        p.formel(k_c, r"\min\left[3.0;\ \max\left[1;\ \sqrt{\frac{@A_c1}{@A_c0}}\right]\right]",
-                 {"A_c1": A_c1, "A_c0": A_c0}, titel=T("Beiwert der örtlichen Pressung"),
-                 referenz=oertliche_pressung.REFERENZ, name="Beiwert der örtlichen Pressung")
+        A_c0, k_c = oertliche_pressung.beiwert_schreiben(
+            p, w, fl, seite=e["B_x"] if abs(fl.a - g.B_x) <= 1e-12 else e["B_y"], h=e["h"],
+            belastet=T("Belastete Fläche unter der Stütze"))
         N = kraft(w, "N_d", "N_d", fall.N, streifen)
         sigma = w.spannung("sigma_c", r"\sigma_c", fall.N / fl.A_c0, stellen=1)
         p.formel(sigma, r"\frac{@N}{@A}", {"N": N, "A": A_c0}, titel=T("Pressung unter der Stütze"),

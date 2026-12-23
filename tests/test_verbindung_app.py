@@ -149,12 +149,14 @@ class TestKatalog(unittest.TestCase):
         self.assertEqual([g["wert"] for g in k["klassen"]], ["4.6", "8.8", "10.9"])
         self.assertEqual({art: list(kapitel) for art, kapitel in k["hilfe"].items()}, {
             "fahnenblech": ["bauteile", "schrauben", "abstaende", "blech", "kombinationen"],
-            "schlitzblech": ["holz", "stabduebel", "abstaende", "bleche", "kombinationen"]})
+            "schlitzblech": ["holz", "stabduebel", "abstaende", "bleche", "kombinationen"],
+            "stuetzenfuss": ["platte", "beton", "schub", "kombinationen"]})
 
     def test_jede_art_steht_unter_einer_paarung(self):
         k = katalogdaten.katalog()["verbindung"]
         self.assertEqual({p["wert"]: [a["wert"] for a in p["arten"]] for p in k["paarungen"]},
-                         {"stahl_stahl": ["fahnenblech"], "stahl_holz": ["schlitzblech"]})
+                         {"stahl_stahl": ["fahnenblech"], "stahl_holz": ["schlitzblech"],
+                          "stahl_beton": ["stuetzenfuss"]})
         self.assertEqual(k["mit_moment"], ["schlitzblech"])
 
 
@@ -162,7 +164,7 @@ class TestBeispiele(unittest.TestCase):
 
     def test_das_beispiel_ist_erfuellt(self):
         p = Projekt.beispiel()
-        v, stab = p.verbindungen
+        v, stab, fuss = p.verbindungen
         daten = gerechnet(p)
         ist = urteile(daten, v)
         self.assertEqual(list(ist), ["Abscheren der Schrauben", "Lochleibung",
@@ -174,6 +176,10 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(set(staende(daten, stab).values()), {"erfuellt", "ohne"})
         ist = {n: g for n, g in urteile(daten, stab).items() if g == g}
         self.assertEqual(min(ist, key=ist.get), "Stabdübel im Holz")
+        # «Am knappsten ist der Druck unter der Platte»
+        self.assertEqual(set(staende(daten, fuss).values()), {"erfuellt"})
+        ist = urteile(daten, fuss)
+        self.assertEqual(min(ist, key=ist.get), "Druck unter der Fussplatte")
 
     def test_das_pruefprojekt(self):
         """Erfüllt, erfüllt mit Zug, offen unter Druck, zu schwach -- und eines, das nicht rechnet."""
@@ -191,7 +197,12 @@ class TestBeispiele(unittest.TestCase):
         self.assertIn("offen", je["Ungleiche Teilung"])
         self.assertIn("verfehlt", je["Zu wenige Stabdübel"])
         self.assertEqual(je["Zu nah am Hirnholz"], set())
-        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True, True])
+        self.assertIn("offen", je["Stützenfuss mit Knagge"])
+        self.assertEqual(je["Stützenfuss über Kontakt"], {"erfuellt"})
+        self.assertEqual(je["Zu dünne Fussplatte"], {"verfehlt"})
+        self.assertIn("offen", je["Stützenfuss mit Zug"])
+        self.assertEqual(je["Zu kleine Fussplatte"], set())
+        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True, True, True])
 
 
 if __name__ == "__main__":
