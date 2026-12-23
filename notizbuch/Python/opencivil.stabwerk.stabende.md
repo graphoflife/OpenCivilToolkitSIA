@@ -1,5 +1,5 @@
 ---
-erzeugt: 089bb515c7b4
+erzeugt: 4104ba4e3360
 art: modul
 tags: [modul]
 ---
@@ -108,10 +108,10 @@ def M(self) -> float
 #### Endkraefte.uebrig
 
 ```python
-def uebrig(self, mit_moment: bool) -> List[str]
+def uebrig(self, nimmt: Sequence[str]) -> List[str]
 ```
 
-Welche Schnittgrössen wirken, ohne dass eine Verbindung sie nimmt – mit oder ohne M.
+Welche Schnittgrössen wirken, die eine Verbindung nicht nimmt – `nimmt` aus V, N und M.
 
 ### endkraefte
 

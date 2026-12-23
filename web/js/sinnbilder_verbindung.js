@@ -33,6 +33,11 @@ export const ZEICHEN = {
     pfade: ['M3 2v20 M6.5 2v20', 'M9 5h12.5 M9 19h12.5 M9 5v14', 'M6.5 7.5h8v9h-8',
       'M11.3 9.4v.01 M11.3 12v.01 M11.3 14.6v.01'],
   },
+  // Ein schräger Stab an seinem Blech in der Ecke von Gurt und Pfosten.
+  'vb-art-knotenblech': {
+    pfade: ['M2.5 17.5h19 M2.5 21.5h19', 'M4 17.5V9l6-4.5 8 8v5', 'M8.2 13.2 18 3.4 M11.8 16.8 21.6 7',
+      'M8.2 13.2l3.6 3.6', 'M12.4 12.6v.01 M15 10v.01'],
+  },
   // Im waagrechten Schnitt: das Blech im Schlitz, zwei Stabdübel quer durch.
   'vb-art-schlitzblech': {
     pfade: ['M8 3.5h13.5v17H8z', 'M11.5 3.5v17 M15.5 3.5v17'],
@@ -83,6 +88,15 @@ export const ZEICHEN = {
   'vb-schlitzbleche': {
     pfade: ['M3 5h18v14H3z'],
     flaechen: ['M7.8 2.5h2v19h-2z', 'M14.2 2.5h2v19h-2z'],
+  },
+  // Der Stab im Schnitt: ein Winkel.
+  'vb-stab': {
+    pfade: ['M5 3h4v12h12v4H5z'],
+  },
+  // Das Knotenblech auf seiner Naht.
+  'vb-knotenblech': {
+    pfade: ['M2.5 18.5h19 M2.5 22h19', 'M5 18.5V10l7-6.5L19 10v8.5'],
+    flaechen: ['M5 18.5l-2.6 0L5 15.6z', 'M19 18.5l2.6 0L19 15.6z'],
   },
   // Die Bauteile: Stütze und Träger allein.
   'vb-bauteile': {

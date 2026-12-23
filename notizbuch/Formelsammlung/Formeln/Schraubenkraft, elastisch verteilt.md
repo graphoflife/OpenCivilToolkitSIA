@@ -1,5 +1,5 @@
 ---
-erzeugt: b202a710de22
+erzeugt: 747c3c8ad29f
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 6.6.3.1", "nach Vorgabe"]
@@ -7,7 +7,7 @@ normstelle: ["SIA 263:2013, 6.6.3.1", "nach Vorgabe"]
 > [!info] Normstellen
 > SIA 263:2013, 6.6.3.1 · nach Vorgabe
 
-*In der Herleitung: «Anteil längs des Trägers, aus N und M»*
+*In der Herleitung: «Anteil längs des Stabs, aus N und M»*
 
 $$
 F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}}

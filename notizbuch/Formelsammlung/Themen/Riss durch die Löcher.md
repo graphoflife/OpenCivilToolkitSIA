@@ -1,10 +1,10 @@
 ---
-erzeugt: 67624b523336
+erzeugt: ae6b476f1fe7
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 8 Formeln, in der Folge, in der gerechnet wird.
+> 10 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -15,7 +15,9 @@ tags: [thema]
 5. [[Biegung im Nettoquerschnitt]]
 6. [[Erfüllungsgrad]]
 7. [[Zug im Nettoquerschnitt]]
-8. [[Ausnützung, linear zusammengezählt]]
+8. [[Zug im vollen Querschnitt]]
+9. [[Ausnützung, linear zusammengezählt]]
+10. [[Kraft, auf mehrere gleiche Teile verteilt]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

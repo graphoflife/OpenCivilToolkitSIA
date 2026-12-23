@@ -1737,6 +1737,24 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
 - **Nicht gerechnet** sind das tragende Bauteil, der Versatz zwischen
   Stegmitte und Blechmitte, das Kippen des Trägers, Ermüdung, Erdbeben und
   Brand. Die Seite und der Bericht sagen es.
+- Der Stab am Knotenblech, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Die Kraft liegt auf der Schwerachse des Winkels,** und die Schrauben
+    tragen das Moment aus ihrem Abstand dazu. Die Norm verlangt nur, Ausmitten
+    zu erfassen (SIA 263:2013, 5.4.1.2). Umstellen lässt es sich auf «Auf den
+    Schrauben».
+  - **Der Streifen im Knotenblech** breitet sich unter 30° aus, ab der
+    vordersten Schraube und höchstens bis zum näheren Rand. Die Norm nennt
+    keine Breite; oft heisst das «Whitmore-Breite».
+  - **Der Block im Winkel** hat die Zuglinie zur Spitze des Schenkels hin
+    (6.2.4.4, Figur 30).
+  - **Die Naht** trägt N elastisch verteilt, mit dem Moment aus dem Versatz
+    ihrer Mitte.
+  - **Die Masse der Winkel** kommen aus dem «Orange Book» von ArcelorMittal,
+    als Webseite gelesen am 2026-12-23. Fläche und Schwerpunkt sind daraus
+    gerechnet und stimmen mit der Quelle auf drei Stellen überein; beim
+    L 45 × 45 × 4.5 weicht der Schwerpunkt um 0.07 mm ab.
+  - **Nicht gerechnet** sind das Knicken des Stabs und des Blechs, der Gurt an
+    der Naht und der Platz für den Schlüssel.
 - Das Schlitzblech, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Stabdübel in der Kraft schräg zur Faser:** die Lochleibungsfestigkeit
     und das Verschiebungsmodul gehen zwischen längs und quer geradlinig über,

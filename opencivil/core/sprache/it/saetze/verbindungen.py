@@ -8,8 +8,6 @@ SAETZE: Dict[str, str] = {
     "Am äussersten Punkt der Naht.": "Nel punto estremo [Naht:del].",
     "An der Naht": "Presso [Naht:il]",
     "Angaben zur Verbindung": "Dati del collegamento",
-    "Anteil längs der Querkraft, aus V und M": "Componente lungo [Querkraft:il], da V e M",
-    "Anteil längs des Trägers, aus N und M": "Componente lungo [Träger:il], da N e M",
     "Auf halber Höhe des Trägers": "A metà altezza [Träger:del]",
     "Beide zusammen, linear": "Entrambi insieme, linearmente",
     "Beides": "Entrambi",
@@ -193,8 +191,6 @@ SAETZE: Dict[str, str] = {
     "was angeschlossen wird, ein I-Profil": "ciò che viene collegato, un [Profil:sg] a I",
     "zwischen den Schrauben: übereinander und nebeneinander":
         "tra [Schraube:i]: uno sopra l’altro e affiancati",
-    "{blech}: Lochleibung längs der Querkraft": "{blech}: [Lochleibung:sg] lungo [Querkraft:il]",
-    "{blech}: Lochleibung längs des Trägers": "{blech}: [Lochleibung:sg] lungo [Träger:il]",
     "{blech}: beide Richtungen zusammen": "{blech}: le due direzioni insieme",
     "{blech}: {riss}": "{blech}: {riss}",
     "Übereinander": "Uno sopra l’altro",
@@ -850,4 +846,223 @@ SAETZE: Dict[str, str] = {
             "di [Mörtel:sg]. N e V valgono alla faccia inferiore [Fussplatte:del]."),
     "Über Kontakt": "Per contatto",
     "Über die Naht": "Tramite [Naht:il]",
+    "Abstand der Schrauben von der Schwerachse": "Distanza [Schraube:dei] [Schwerachse:dal]",
+    (
+        "An der Naht teilt sich N nach dem Winkel α: N · sin α quer zu ihr, N · cos α längs. Liegt"
+        " ihre Mitte neben der Systemlinie, kommt das Moment N · sin α · e_N dazu."):
+        (
+            "Presso [Naht:il], N si scompone secondo l’angolo α: N · sin α perpendicolarmente, N ·"
+            " cos α lungo di essa. Se il suo centro è accanto [Systemlinie:al], si aggiunge "
+            "[Moment:il] N · sin α · e_N."),
+    "Anteil längs des Stabs, aus N und M": "Componente lungo [Stab:il], da N e M",
+    "Anteil quer zum Stab, aus V und M": "Componente perpendicolare [Stab:al], da V e M",
+    "Auf den Schrauben": "Sui [Schraube:pl]",
+    "Auf der Schwerachse": "Sull’[Schwerachse:sg]",
+    "Breite am Ende": "Larghezza all’estremità",
+    "Breite des Blechs an seinem Ende, quer zum Stab":
+        "Larghezza [Blech:del] alla sua estremità, perpendicolarmente [Stab:al]",
+    "Breite des Flachstahls": "Larghezza del piatto",
+    "Breite, die im Knotenblech an der hintersten Schraube trägt":
+        "Larghezza che porta nel [Knotenblech:sg] presso [Schraube:il] più arretrato",
+    "Das Knicken des Stabs.": "[Knicken:Il] [Stab:del].",
+    "Der Gurt oder die Stütze an der Naht.": "Il corrente o [Stütze:il] presso [Naht:il].",
+    "Der kürzere": "Il più corto",
+    "Der kürzere Schenkel liegt am Blech": "Il lato più corto è contro [Blech:il]",
+    "Der längere": "Il più lungo",
+    "Der längere Schenkel liegt am Blech": "Il lato più lungo è contro [Blech:il]",
+    "Dicke des Flachstahls": "Spessore del piatto",
+    "Dicke des Knotenblechs": "Spessore [Knotenblech:del]",
+    "Die Biegung des Stabs, weil seine Schrauben neben der Schwerachse sitzen.":
+        "[Biegung:Il] [Stab:del], perché i suoi [Schraube:pl] sono accanto [Schwerachse:al].",
+    (
+        "Die Kraft des Stabs liegt auf den Schrauben. Das Moment aus ihrem Abstand zur Schwerachse"
+        " gehört in den Nachweis des Stabs."):
+        (
+            "La forza [Stab:del] passa per [Schraube:i]. [Moment:Il] dovuto alla loro distanza "
+            "[Schwerachse:dal] va nella [Nachweis:sg] [Stab:del]."),
+    (
+        "Die Kraft des Stabs liegt auf seiner Schwerachse. Die Schrauben sitzen daneben und tragen"
+        " dazu das Moment N · e_r."):
+        (
+            "La forza [Stab:del] passa per il suo [Schwerachse:sg]. [Schraube:I] sono accanto e "
+            "portano in più [Moment:il] N · e_r."),
+    (
+        "Die Schrauben sitzen auf der Ausrundung des Winkels: das Wurzelmass w muss mindestens "
+        "{ab:.0f} mm sein."):
+        (
+            "[Schraube:I] sono sul raccordo [Winkelprofil:del]: la distanza di truschino w deve "
+            "essere almeno {ab:.0f} mm."),
+    "Die Schrauben sitzen in der Mitte": "[Schraube:I] sono al centro",
+    (
+        "Die Schrauben tragen dazu das Moment aus ihrem Abstand zur Schwerachse, auf der sicheren "
+        "Seite"):
+        (
+            "[Schraube:I] portano in più [Moment:il] dovuto alla loro distanza [Schwerachse:dal], "
+            "a favore di sicurezza"),
+    "Die Schrauben tragen nur N; das Moment trägt der Stab, in seinem eigenen Nachweis":
+        "[Schraube:I] portano solo N; [Stab:il] porta [Moment:il], nella propria [Nachweis:sg]",
+    "Ein Schenkel liegt am Knotenblech": "Un lato è contro [Knotenblech:il]",
+    (
+        "Ein Winkel oder Flachstahl eines Verbands, mit einer Reihe Schrauben an einem "
+        "angeschweissten Blech: für Zug und Druck"):
+        (
+            "[Winkelprofil:Un] o un piatto di un controvento, con una fila di [Schraube:pl] su una "
+            "[Blech:sg] saldata: per trazione e compressione"),
+    "Ende des Stabs": "Estremità [Stab:del]",
+    "Knotenblech": "[Knotenblech:Sg]",
+    "Knotenblech und Naht": "[Knotenblech:Sg] e [Naht:sg]",
+    "Länge der Naht": "Lunghezza [Naht:del]",
+    "Längs der Naht [kN]": "Lungo [Naht:il] [kN]",
+    "Naht bis Stab": "[Naht:Dal] [Stab:al]",
+    (
+        "Naht und Blech passen so nicht zusammen: das Blech muss neben dem Stab von der Naht bis "
+        "zu seinem Ende reichen."):
+        (
+            "[Naht:Il] e [Blech:il] così non vanno insieme: accanto [Stab:al], [Blech:il] deve "
+            "andare [Naht:dal] alla sua estremità."),
+    "Neben der Ausrundung muss der Schlüssel Platz haben":
+        "La chiave deve avere spazio accanto al raccordo",
+    "Null, wo die Systemlinie die Mitte der Naht trifft; positiv zum Stab hin":
+        "Zero dove [Systemlinie:il] incontra il centro [Naht:del]; positivo verso [Stab:il]",
+    "Nur für Zug: unter Druck knickt er früh":
+        "Solo per trazione: in compressione si instabilizza presto",
+    "Ob neben der Ausrundung des Winkels Platz für den Schlüssel ist.":
+        "Se accanto al raccordo [Winkelprofil:del] c’è spazio per la chiave.",
+    "Quer zur Naht [kN]": "Perpendicolare [Naht:al] [kN]",
+    "Schraubenreihe": "Fila di [Schraube:pl]",
+    "Stahl an der Naht": "Acciaio presso [Naht:il]",
+    "Systemlinie": "[Systemlinie:Sg]",
+    "Versatz der Naht": "Scostamento [Naht:del]",
+    "Vom Rücken des Winkels zu den Schrauben": "Dal dorso [Winkelprofil:del] ai [Schraube:pl]",
+    "Vom Rücken des Winkels zu seiner Schwerachse":
+        "Dal dorso [Winkelprofil:del] al suo [Schwerachse:sg]",
+    "Von der Naht zum Ende des Stabs, auf der Systemlinie":
+        "[Naht:Dal] all’estremità [Stab:del], [Systemlinie:sul]",
+    "Von der Systemlinie zur Mitte der Naht, längs der Naht":
+        "[Systemlinie:Dal] al centro [Naht:del], lungo [Naht:il]",
+    "Winkel|stahlprofil": "[Winkelprofil:Sg]",
+    "Wurzelmass": "Distanza di truschino",
+    "Zwei Stäbe": "Due [Stab:pl]",
+    "an der Naht": "presso [Naht:il]",
+    (
+        "der Winkel zwischen Stab und Naht, und auf der Systemlinie der Abstand von der Naht bis "
+        "zum Stab"):
+        (
+            "l’angolo tra [Stab:il] e [Naht:il], e [Systemlinie:sul] la distanza [Naht:dal] "
+            "[Stab:al]"),
+    "der volle Querschnitt fliesst": "[Querschnitt:il] piena si snerva",
+    (
+        "die Linie des Stabs im Fachwerk. Auf der Schwerachse bekommen die Schrauben ein Moment "
+        "dazu, weil sie daneben sitzen: das ist die sichere Seite. Auf den Schrauben bekommt es "
+        "der Stab"):
+        (
+            "la linea [Stab:del] nella [Fachwerk:sg]. Sull’[Schwerachse:sg], [Schraube:i] ricevono"
+            " in più [Moment:un], perché sono accanto: è a favore di sicurezza. Sui [Schraube:pl],"
+            " lo riceve [Stab:il]"),
+    "ein Block reisst aus dem Schenkel": "un blocco si strappa dal lato",
+    "im Streifen hinter den Schrauben": "nella striscia dietro [Schraube:i]",
+    "liegt die Mitte der Naht neben der Systemlinie, bekommt die Naht ein Moment":
+        "se il centro [Naht:del] è accanto [Systemlinie:al], [Naht:il] riceve [Moment:un]",
+    (
+        "mindestens zwei, damit sich der Stab nicht dreht. Mehr Schrauben machen auch den Streifen"
+        " breiter, der im Blech trägt"):
+        (
+            "almeno due, perché [Stab:il] non ruoti. Più [Schraube:pl] allargano anche la striscia"
+            " che porta nella [Blech:sg]"),
+    "vom Ende des Stabs zur ersten Schraube": "dall’estremità [Stab:del] al primo [Schraube:sg]",
+    (
+        "vom Rücken des Winkels zu den Schrauben; sie sitzen weit genug neben der Ausrundung, dass"
+        " der Schlüssel Platz hat"):
+        (
+            "dal dorso [Winkelprofil:del] ai [Schraube:pl]; sono abbastanza lontani dal raccordo "
+            "da lasciare spazio alla chiave"),
+    "von Schraube zu Schraube, längs des Stabs":
+        "da [Schraube:sg] a [Schraube:sg], lungo [Stab:il]",
+    "von der letzten Schraube zum Ende des Blechs":
+        "dall’ultimo [Schraube:sg] all’estremità [Blech:del]",
+    "{blech}: Kraft in einem von {anzahl}": "{blech}: forza in uno dei {anzahl}",
+    "{blech}: Lochleibung längs des Stabs": "{blech}: [Lochleibung:sg] lungo [Stab:il]",
+    "{blech}: Lochleibung quer zum Stab": "{blech}: [Lochleibung:sg] perpendicolarmente [Stab:al]",
+    "Abstand der Schrauben längs des Stabs": "Distanza tra [Schraube:i] lungo [Stab:il]",
+    "Auf einer Seite des Blechs: jede Schraube schert einmal ab":
+        "Su un lato [Blech:del]: ogni [Schraube:sg] lavora con una sola superficie di [Schub:sg]",
+    "Beidseits des Blechs: jede Schraube schert zweimal ab":
+        (
+            "Su entrambi i lati [Blech:del]: ogni [Schraube:sg] lavora con due superfici di "
+            "[Schub:sg]"),
+    "Der Stab stösst mit einer Ecke an die Naht: g muss mindestens {ab:.0f} mm sein.":
+        "[Ecke:Un] [Stab:del] urta [Naht:il]: g deve essere almeno {ab:.0f} mm.",
+    (
+        "Die Schrauben klemmen {dicke:.0f} mm, mehr als fünfmal ihren Durchmesser: dann braucht es"
+        " vorgespannte hochfeste ({stelle})."):
+        (
+            "[Schraube:I] serrano {dicke:.0f} mm, più del quintuplo del loro diametro: allora ne"
+            " servono ad alta [Widerstand:sg], precaricati ({stelle})."),
+    (
+        "Eine Schraube liegt nur {ist:.0f} mm vom Rand des Knotenblechs, mindestens sind es "
+        "{ab:.0f} mm ({stelle}). Ein breiteres Blech oder eine längere Naht hilft."):
+        (
+            "[Schraube:Un] è a soli {ist:.0f} mm [Rand:dal] [Knotenblech:del]; il minimo è "
+            "{ab:.0f} mm ({stelle}). Una [Blech:sg] più larga o una [Naht:sg] più lunga aiuta."),
+    (
+        "Im Knotenblech bleibt neben der hintersten Schraube nichts, das trägt: mehr Schrauben "
+        "oder ein grösserer Abstand p_1 helfen."):
+        (
+            "Nel [Knotenblech:sg] non resta nulla che porti accanto [Schraube:al] più arretrato: "
+            "più [Schraube:pl] o una distanza p_1 maggiore aiutano."),
+    (
+        "Im Knotenblech breitet sich die Kraft ab der vordersten Schraube unter 30° aus, höchstens"
+        " bis zum näheren Rand; c ist der Abstand bis dorthin."):
+        (
+            "Nel [Knotenblech:sg] la forza si diffonde a 30° [Schraube:dal] più avanzato, al "
+            "massimo fino [Rand:al] più vicino; c è la distanza fin lì."),
+    "Kraft je Scherfuge": "Forza per superficie di [Schub:sg]",
+    "M16 bis M24 in 8.8, das Gewinde in der Scherfuge, in einer Reihe längs des Stabs":
+        (
+            "Da M16 a M24 in 8.8, la filettatura nella superficie di [Schub:sg], in una fila lungo"
+            " [Stab:il]"),
+    "Randabstand zum Ende des Stabs": "Distanza [Rand:dal], all’estremità [Stab:del]",
+    "Riss durch die hinterste Schraube": "[Bruch:Sg] attraverso [Schraube:il] più arretrato",
+    "Riss durch die vorderste Schraube": "[Bruch:Sg] attraverso [Schraube:il] più avanzato",
+    "Schnitt durch die Schrauben": "[Schnitt:Sg] attraverso [Schraube:i]",
+    "Winkel zur Naht": "Inclinazione con [Naht:il]",
+    "Winkel zwischen Stab und Naht": "Inclinazione tra [Stab:il] e [Naht:il]",
+    (
+        "beidseits des Blechs: die Schrauben scheren zweimal ab, und nichts sitzt neben der Mitte "
+        "des Blechs"):
+        (
+            "su entrambi i lati [Blech:del]: [Schraube:i] lavorano con due superfici di "
+            "[Schub:sg], e nulla è spostato dal centro [Blech:del]"),
+    (
+        "der Gurt oder die Stütze, an die das Blech geschweisst ist. Das Bauteil selbst prüft die "
+        "App nicht"):
+        (
+            "il corrente o [Stütze:il] a cui è saldata [Blech:il]. L’app non controlla "
+            "l’[Bauteil:sg] stesso"),
+    (
+        "die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken von Stab und "
+        "Blech nicht und sagt es"):
+        (
+            "[Normalkraft:il], la trazione è positiva. In compressione l’app non controlla "
+            "[Knicken:il] [Stab:del] e [Blech:del], e lo dice"),
+    "je Kombination die Bemessungswerte der Kraft im Stab":
+        "per ogni combinazione, [Bemessungswert:i] della forza nell’[Stab:sg]",
+    (
+        "so breit ist das Blech an seinem Ende, und so lang die Naht; dazwischen sind die Ränder "
+        "gerade"):
+        (
+            "la larghezza [Blech:del] alla sua estremità, e la lunghezza [Naht:del]; tra le due "
+            "[Rand:i] sono dritti"),
+    (
+        "{stab} an einem Knotenblech von {t:.0f} mm, mit {n} Schrauben {schraube} hintereinander, "
+        "einschnittig."):
+        (
+            "{stab} su [Knotenblech:un] di {t:.0f} mm, con {n} [Schraube:pl] {schraube} in fila, "
+            "con una sola superficie di [Schub:sg]."),
+    (
+        "{stab} beidseits eines Knotenblechs von {t:.0f} mm, mit {n} Schrauben {schraube} "
+        "hintereinander, zweischnittig."):
+        (
+            "{stab} su entrambi i lati di [Knotenblech:un] di {t:.0f} mm, con {n} [Schraube:pl] "
+            "{schraube} in fila, con due superfici di [Schub:sg]."),
 }

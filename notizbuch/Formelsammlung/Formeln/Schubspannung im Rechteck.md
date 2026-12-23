@@ -1,5 +1,5 @@
 ---
-erzeugt: d5cdbde691b9
+erzeugt: 9aede7c8fa56
 art: formel
 tags: [formel]
 ---
@@ -34,7 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise#Blechspannung.fall|Blechspannung.fall]]
+- [[opencivil.verbindungen.nachweise#Blechspannung._schnitt|Blechspannung._schnitt]]
 
 ## Themen
 

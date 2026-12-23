@@ -126,8 +126,8 @@ class Verbindung(Rechenobjekt):
     KRAEFTE: ClassVar[Tuple[Kraftspalte, ...]] = ()
     """Die Spalten der Krafttabelle neben dem Namen der Kombination."""
 
-    MIT_MOMENT: ClassVar[bool] = False
-    """Ob sie ein Moment überträgt."""
+    NIMMT: ClassVar[Tuple[str, ...]] = ("V", "N")
+    """Welche der Schnittgrössen V, N und M sie überträgt -- eine andere steht rot da."""
 
     def __init__(self, *, name: str, kennung: str, praefix: str, stoffe: Mapping[str, Baustoff],
                  kombinationen: Sequence[Verbindungskombination],

@@ -82,4 +82,14 @@ SAETZE: Dict[str, str] = {
         (
             "the place right next to the [Knoten:sg]. Only the forces of this [Stab:sg] count, not"
             " whatever else pulls or pushes at the [Knoten:sg]"),
+    "Auf einer oder auf beiden Seiten des Blechs": "On one or on both sides of the [Blech:sg]",
+    "Der Stahl des Gurts oder der Stütze, an die das Blech geschweisst ist":
+        "The steel of the chord or the [Stütze:sg] to which the [Blech:sg] is welded",
+    "Der Stahl des Stabs": "The steel of the [Stab:sg]",
+    "Der Winkel, seine Masse nach der Tabelle":
+        "The [Winkelprofil:sg], its dimensions from the table",
+    "Schenkel am Blech": "Leg against the [Blech:sg]",
+    "Was angeschlossen wird": "What is connected",
+    "Welcher Schenkel am Blech liegt": "Which leg lies against the [Blech:sg]",
+    "Worauf die Kraft des Stabs liegt": "On what the force of the [Stab:sg] lies",
 }

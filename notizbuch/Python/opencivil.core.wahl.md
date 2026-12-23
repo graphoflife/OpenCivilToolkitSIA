@@ -1,5 +1,5 @@
 ---
-erzeugt: 405ab5252c24
+erzeugt: 36081bb991a4
 art: modul
 tags: [modul]
 ---
@@ -136,6 +136,7 @@ einmal.
 - [[opencivil.stuetzmauer.schnitte]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.mittel.schraube]]

@@ -2401,4 +2401,69 @@ SAETZE: Dict[str, str] = {
     "{stab} ist im Balkensystem ein {dort}, hier ist {hier} gewählt.":
         "{stab} è {dort} [Balkensystem:nel]; qui è scelto {hier}.",
     "Noch kein Stabende gewählt.": "Non è ancora scelta alcuna estremità [Stab:dei].",
+    "Abstand g": "Distanza g",
+    "Breite b_K": "Larghezza b_K",
+    "Breite b_s": "Larghezza b_s",
+    "Dicke t_s": "Spessore t_s",
+    (
+        "Ein Winkel L 80 × 80 × 8 mit drei Schrauben M20 8.8 an einem Knotenblech von 10 mm, unter"
+        " 45° zur Naht, 130 kN Zug. Die Schrauben sitzen neben der Schwerachse des Winkels und "
+        "tragen das Moment daraus; am knappsten sind die Schrauben. Erfüllt."):
+        (
+            "[Winkelprofil:Un] L 80 × 80 × 8 con tre [Schraube:pl] M20 8.8 su [Knotenblech:un] di "
+            "10 mm, a 45° [Naht:dal], 130 kN di trazione. [Schraube:I] sono accanto "
+            "[Schwerachse:al] [Winkelprofil:del] e portano [Moment:il] che ne risulta; i "
+            "più critici sono [Schraube:i]. Soddisfatto."),
+    "Flachstahl am Knotenblech": "Piatto su [Knotenblech:un]",
+    "Schrauben hintereinander": "[Schraube:Pl] in fila",
+    "Stab an Knotenblech": "[Stab:Sg] su [Knotenblech:un]",
+    "Stab stösst an die Naht": "[Stab:Sg] che urta [Naht:il]",
+    "Stahl des Stabs": "Acciaio [Stab:del]",
+    "Verband am Knotenblech": "Controvento su [Knotenblech:un]",
+    "Versatz e_N": "Scostamento e_N",
+    "Winkel unter Druck": "[Winkelprofil:Sg] in compressione",
+    "Wurzelmass w": "Distanza di truschino w",
+    "Zu wenige Schrauben": "Troppo pochi [Schraube:pl]",
+    "Zwei Winkel am Knotenblech": "Due [Winkelprofil:pl] su [Knotenblech:un]",
+    "die Kombination «{name}» hat eine Querkraft von {V:g} kN – diese Verbindung trägt keine":
+        (
+            "la combinazione «{name}» ha [Querkraft:un] di {V:g} kN – questo collegamento non ne "
+            "porta"),
+    "Randabstand e_K": "Distanza [Rand:dal] e_K",
+    "Winkel α": "Inclinazione α",
+    (
+        "Zwei L 100 × 100 × 10 beidseits eines Blechs von 15 mm, mit vier Schrauben M24, die "
+        "zweimal abscheren, 450 kN Zug. Die Naht sitzt neben der Systemlinie und bekommt daraus "
+        "ein Moment. Erfüllt."):
+        (
+            "Due L 100 × 100 × 10 su entrambi i lati di [Blech:un] di 15 mm, con quattro "
+            "[Schraube:pl] M24 e due superfici di [Schub:sg], 450 kN di trazione. [Naht:Il] è "
+            "accanto [Systemlinie:al] e ne riceve [Moment:un]. Soddisfatto."),
+    (
+        "Zwei Schrauben M16 4.6 sollen 150 kN Zug aus einem Winkel übertragen. Das volle Blech "
+        "und die Naht halten, die Schrauben und ihre Löcher nicht."):
+        (
+            "Due [Schraube:pl] M16 4.6 devono trasmettere 150 kN di trazione da [Winkelprofil:un]."
+            " [Blech:Il] piena e [Naht:il] reggono, [Schraube:i] e i loro [Aussparung:pl] no."),
+    (
+        "Der Winkel endet 20 mm vor der Naht. Weil sie schräg läuft, stösst seine Ecke schon an "
+        "sie: der Anschluss rechnet nicht und sagt, wie gross der Abstand sein muss."):
+        (
+            "[Winkelprofil:Il] termina 20 mm prima [Naht:del]. Poiché questa è inclinata, il suo "
+            "[Ecke:sg] la tocca già: il collegamento non si calcola e dice quanto deve essere la "
+            "distanza."),
+    (
+        "Ein L 120 × 80 × 10, der kürzere Schenkel am Blech, 80 kN Druck. Ob das Blech ausknickt, "
+        "rechnet die App nicht: die Spannung im Blech bleibt grau."):
+        (
+            "Un L 120 × 80 × 10, il lato più corto contro [Blech:il], 80 kN di compressione. L’app"
+            " non calcola se [Blech:il] si instabilizza: [Spannung:il] nella [Blech:sg] resta "
+            "grigia."),
+    (
+        "Ein dicker Flachstahl an einem dicken Blech, mit dünnen Schrauben M12. Erfüllt, aber die "
+        "Schrauben klemmen mehr als fünfmal ihren Durchmesser, und ein Hinweis sagt es."):
+        (
+            "Un piatto spesso su una [Blech:sg] spessa, con [Schraube:pl] sottili M12. "
+            "Soddisfatto, ma [Schraube:i] serrano più del quintuplo del loro diametro, e l’app lo "
+            "dice."),
 }

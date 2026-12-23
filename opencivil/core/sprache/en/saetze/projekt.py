@@ -2405,4 +2405,66 @@ SAETZE: Dict[str, str] = {
             "connection"),
     "{stab} ist im Balkensystem ein {dort}, hier ist {hier} gewählt.":
         "{stab} is {dort} in the [Balkensystem:sg]; here {hier} is selected.",
+    "Abstand g": "Distance g",
+    "Breite b_K": "Width b_K",
+    "Breite b_s": "Width b_s",
+    "Dicke t_s": "Thickness t_s",
+    (
+        "Ein Winkel L 80 × 80 × 8 mit drei Schrauben M20 8.8 an einem Knotenblech von 10 mm, unter"
+        " 45° zur Naht, 130 kN Zug. Die Schrauben sitzen neben der Schwerachse des Winkels und "
+        "tragen das Moment daraus; am knappsten sind die Schrauben. Erfüllt."):
+        (
+            "[Winkelprofil:A] L 80 × 80 × 8 with three [Schraube:pl] M20 8.8 on [Knotenblech:a] of"
+            " 10 mm, at 45° to the [Naht:sg], 130 kN of tension. The [Schraube:pl] sit beside the "
+            "[Schwerachse:sg] of the [Winkelprofil:sg] and carry the resulting [Moment:sg]; the "
+            "tightest are the [Schraube:pl]. Fulfilled."),
+    "Flachstahl am Knotenblech": "Flat bar on [Knotenblech:a]",
+    "Schrauben hintereinander": "[Schraube:Pl] in a row",
+    "Stab an Knotenblech": "[Stab:Sg] on [Knotenblech:a]",
+    "Stab stösst an die Naht": "[Stab:Sg] runs into the [Naht:sg]",
+    "Stahl des Stabs": "Steel of the [Stab:sg]",
+    "Verband am Knotenblech": "Bracing on [Knotenblech:a]",
+    "Versatz e_N": "Offset e_N",
+    "Winkel unter Druck": "[Winkelprofil:Sg] in compression",
+    "Winkel α": "Angle α",
+    "Wurzelmass w": "Gauge w",
+    "Zu wenige Schrauben": "Too few [Schraube:pl]",
+    "Zwei Winkel am Knotenblech": "Two [Winkelprofil:pl] on [Knotenblech:a]",
+    "die Kombination «{name}» hat eine Querkraft von {V:g} kN – diese Verbindung trägt keine":
+        "the combination “{name}” has [Querkraft:a] of {V:g} kN – this connection carries none",
+    "Randabstand e_K": "[Rand:Sg] distance e_K",
+    (
+        "Zwei L 100 × 100 × 10 beidseits eines Blechs von 15 mm, mit vier Schrauben M24, die "
+        "zweimal abscheren, 450 kN Zug. Die Naht sitzt neben der Systemlinie und bekommt daraus "
+        "ein Moment. Erfüllt."):
+        (
+            "Two L 100 × 100 × 10 on both sides of [Blech:a] of 15 mm, with four [Schraube:pl] M24"
+            " in double [Schub:sg], 450 kN of tension. The [Naht:sg] sits beside the "
+            "[Systemlinie:sg] and gets [Moment:a] from it. Fulfilled."),
+    (
+        "Zwei Schrauben M16 4.6 sollen 150 kN Zug aus einem Winkel übertragen. Das volle Blech "
+        "und die Naht halten, die Schrauben und ihre Löcher nicht."):
+        (
+            "Two [Schraube:pl] M16 4.6 are to transfer 150 kN of tension from [Winkelprofil:a]. "
+            "The full [Blech:sg] and the [Naht:sg] hold, the [Schraube:pl] and their holes do not."),
+    (
+        "Der Winkel endet 20 mm vor der Naht. Weil sie schräg läuft, stösst seine Ecke schon an "
+        "sie: der Anschluss rechnet nicht und sagt, wie gross der Abstand sein muss."):
+        (
+            "The [Winkelprofil:sg] ends 20 mm before the [Naht:sg]. Because that runs at a slant, "
+            "its [Ecke:sg] already touches it: the connection does not compute and says how large "
+            "the distance must be."),
+    (
+        "Ein L 120 × 80 × 10, der kürzere Schenkel am Blech, 80 kN Druck. Ob das Blech ausknickt, "
+        "rechnet die App nicht: die Spannung im Blech bleibt grau."):
+        (
+            "An L 120 × 80 × 10, the shorter leg against the [Blech:sg], 80 kN of compression. The"
+            " app does not compute whether the [Blech:sg] buckles: the [Spannung:sg] in the "
+            "[Blech:sg] stays grey."),
+    (
+        "Ein dicker Flachstahl an einem dicken Blech, mit dünnen Schrauben M12. Erfüllt, aber die "
+        "Schrauben klemmen mehr als fünfmal ihren Durchmesser, und ein Hinweis sagt es."):
+        (
+            "A thick flat bar on a thick [Blech:sg], with thin [Schraube:pl] M12. Fulfilled, but "
+            "the [Schraube:pl] clamp more than five times their diameter, and the app says so."),
 }

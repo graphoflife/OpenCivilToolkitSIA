@@ -1,5 +1,5 @@
 ---
-erzeugt: 76f079b9c761
+erzeugt: e9ba8ec29be4
 art: formel
 tags: [formel]
 ---
@@ -26,6 +26,10 @@ Mit den Zahlen aus dem Beispielprojekt:
 $$
 F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(41.7\,\mathrm{kN}\right)^{2} + \left(33.3\,\mathrm{kN}\right)^{2}} = 53.4\,\mathrm{kN}
 $$
+
+## Gebraucht von
+
+- [[Kraft, auf mehrere gleiche Teile verteilt]]
 
 ## Im Code
 

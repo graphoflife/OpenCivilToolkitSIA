@@ -1,5 +1,5 @@
 ---
-erzeugt: 826b53ecdbd5
+erzeugt: 290f23ac6c82
 art: modul
 tags: [modul]
 ---
@@ -334,6 +334,17 @@ def verbindungen_vom_stabende(roh: Any) -> Tuple[Any, List[str]]
 Der Uebergang zu den Kraeften vom Stabende (2026-12-23): eine Verbindung
 kann Kombinationen aus einem Balkensystem nehmen. Einer alten Datei fehlt
 die Wahl: ihre Verbindungen haben kein System und rechnen wie bisher.
+
+### staebe_an_knotenblechen
+
+```python
+def staebe_an_knotenblechen(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum Stab an einem Knotenblech (2026-12-23): eine Verbindung
+hat eine vierte Art, mit dem Stahl des Stabs und einem eigenen Teil fuer
+ihre Masse. Einer alten Datei fehlen sie: ihre Verbindungen bleiben, was
+sie sind.
 
 ### angegebene_datenfassung
 

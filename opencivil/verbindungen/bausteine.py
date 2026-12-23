@@ -51,6 +51,8 @@ class Riss:
 
     zug: Optional[Linie] = None
     schub: Optional[Linie] = None
+    voll: Optional[float] = None
+    """Statt eines Risses die ganze Fläche, m²: sie fliesst (SIA 263:2013, 5.1.2.1)."""
 
 
 @dataclass(frozen=True)
@@ -70,6 +72,9 @@ class Lochblech:
     risse: Tuple[Riss, ...]
     hoehe: Optional[float] = None
     """Die Höhe, wo das Blech in der Lochreihe auch das Moment der Schrauben trägt."""
+
+    anzahl: int = 1
+    """Wie viele gleiche nebeneinander liegen: jedes bekommt seinen Teil der Kraft."""
 
 
 def risse_am_ende(bild: Schraubenbild, e: float, hoehe: float,
@@ -95,6 +100,8 @@ class Schraubengruppe:
     schraube: Union[Schraube, Stabduebel]
     bild: Schraubenbild
     bleche: Tuple[Lochblech, ...]
+    fugen: int = 1
+    """In wie vielen Fugen jede Schraube abschert."""
 
 
 @dataclass(frozen=True)
@@ -104,6 +111,11 @@ class Blechschnitt:
     stahl: str
     t: float
     hoehe: float
+    ort: str = ""
+    """Wo er liegt -- nur, wo eine Verbindung mehrere hat."""
+
+    zeichen: str = "h_p"
+    """Wie seine Höhe in der Herleitung heisst."""
 
 
 @dataclass(frozen=True)
@@ -195,15 +207,23 @@ class Holzanschluss:
 
 class Wirkung(NamedTuple):
     """
-    Was eine Kombination bewirkt: in den Schrauben und an der Naht, wo die
-    Bleche weitergehen -- von mehreren gleichen Blechen im am stärksten
-    belasteten --, und, wo Stabdübel in einem Holz stecken, in ihnen allen
-    zusammen.
+    Was eine Kombination bewirkt: in den Schrauben, an der Naht, wo die
+    Bleche weitergehen, und in jedem Schnitt der Bleche -- von mehreren
+    gleichen Blechen im am stärksten belasteten --, und, wo Stabdübel in einem
+    Holz stecken, in ihnen allen zusammen.
     """
 
     schrauben: Schnittkraefte
     naht: Schnittkraefte
+    schnitte: Tuple[Schnittkraefte, ...]
+    """Je :attr:`Bausteine.schnitte`, in derselben Folge."""
+
     holz: Optional[Schnittkraefte] = None
+
+
+def am_gelenk(schrauben: Schnittkraefte, naht: Schnittkraefte) -> Tuple[Schnittkraefte, ...]:
+    """Was im einen Schnitt eines Blechs zählt: das grössere Moment, je nachdem, wo das Gelenk liegt."""
+    return (max(schrauben, naht, key=lambda k: abs(k.M)),)
 
 
 @dataclass(frozen=True)
@@ -211,7 +231,7 @@ class Bausteine:
     """Die Bausteine einer Verbindung -- was es an ihr nicht gibt, ist ``None``."""
 
     gruppe: Schraubengruppe
-    schnitt: Blechschnitt
+    schnitte: Tuple[Blechschnitt, ...]
     naht: Optional[Nahtpaar] = None
     steg: Optional[Steg] = None
     holz: Optional[Holzanschluss] = None

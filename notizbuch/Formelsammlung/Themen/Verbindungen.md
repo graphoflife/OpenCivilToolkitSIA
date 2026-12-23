@@ -1,10 +1,10 @@
 ---
-erzeugt: 295a62a858eb
+erzeugt: 8a6ddc536077
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 24 Formeln, in der Folge, in der gerechnet wird.
+> 26 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -26,12 +26,14 @@ tags: [thema]
 16. [[Wirksame Fläche unter einer Fussplatte]]
 17. [[Umfang eines I-Profils]]
 18. [[Nähte am Steg eines I-Profils]]
-19. [[Mittelholz zwischen Schlitzblechen]]
-20. [[Tiefe einer Knagge im Beton]]
-21. [[Hebelarm einer Knagge]]
-22. [[Druckfestigkeit vor einer Knagge]]
-23. [[Wirksame Breite einer Knagge]]
-24. [[Nähte an beiden Flanschen eines I-Profils]]
+19. [[Schrauben neben der Schwerachse eines Winkels]]
+20. [[Mittragende Breite eines Knotenblechs]]
+21. [[Mittelholz zwischen Schlitzblechen]]
+22. [[Tiefe einer Knagge im Beton]]
+23. [[Hebelarm einer Knagge]]
+24. [[Druckfestigkeit vor einer Knagge]]
+25. [[Wirksame Breite einer Knagge]]
+26. [[Nähte an beiden Flanschen eines I-Profils]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

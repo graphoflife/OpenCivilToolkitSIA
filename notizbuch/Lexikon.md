@@ -1,5 +1,5 @@
 ---
-erzeugt: 16b82524c306
+erzeugt: 398f5261f669
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-282 Begriffe.
+286 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -158,6 +158,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | das Knicken · die Knicken | flexural buckling | le flambage · les flambage ? | l’instabilità flessionale · le instabilità flessionale ? |
 | die Knicklänge · die Knicklängen | buckling length · buckling lengths ? | la longueur de flambage · les longueurs de flambage ? | la lunghezza di libera inflessione · le lunghezze di libera inflessione |
 | der Knoten · die Knoten | node · nodes ? | le nœud · les nœuds | il nodo · i nodi ? |
+| das Knotenblech · die Knotenbleche | gusset plate · gusset plates ? | le gousset · les goussets ? | il fazzoletto · i fazzoletti ? |
 | die Kohäsion · die Kohäsionen | cohesion ? | la cohésion · les cohésion ? | la coesione · le coesione ? |
 | der Kragarm · die Kragarme | cantilever · cantilevers | le porte-à-faux · les porte-à-faux ? | lo sbalzo · gli sbalzi ? |
 | das Kriechen · die Kriechen | creep ? | le fluage · les fluage ? | la viscosità · le viscosità ? |
@@ -238,6 +239,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Schubfluss · die Schubflüsse | shear flow · shear flows | le flux de cisaillement · les flux de cisaillement ? | il flusso di taglio · i flussi di taglio ? |
 | die Schubspannung · die Schubspannungen | shear stress · shear stresses ? | la contrainte de cisaillement · les contraintes de cisaillement ? | la tensione tangenziale · le tensioni tangenziali ? |
 | die Schubwand · die Schubwände | shear wall · shear walls ? | la paroi de contreventement · les parois de contreventement ? | la parete di taglio · le pareti di taglio ? |
+| die Schwerachse · die Schwerachsen | centroidal axis · centroidal axes ? | l’axe de gravité · les axes de gravité ? | l’asse baricentrico · gli assi baricentrici ? |
 | der Schwerpunkt · die Schwerpunkte | centroid · centroids ? | le centre de gravité · les centres de gravité ? | il baricentro · i baricentri |
 | das Schwinden · die Schwinden | shrinkage | le retrait · les retrait | il ritiro · i ritiro |
 | die Setzung · die Setzungen | settlement · settlements ? | le tassement · les tassements ? | il cedimento · i cedimenti ? |
@@ -263,6 +265,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Stütze · die Stützen | column · columns ? | la colonne · les colonnes ? | il pilastro · i pilastri ? |
 | der Stützenfuss · die Stützenfüsse | column base · column bases ? | le pied de colonne · les pieds de colonne ? | il piede di pilastro · i piedi di pilastro ? |
 | der Stützstreifen · die Stützstreifen | column strip · column strips ? | la bande d’appui · les bandes d’appui ? | la striscia di colonna · le strisce di colonna ? |
+| die Systemlinie · die Systemlinien | system line · system lines ? | la ligne de système · les lignes de système ? | la linea di sistema · le linee di sistema ? |
 | die Teilung · die Teilungen | bar spacing · bar spacings ? | l’espacement · les espacements | l’interasse · gli interassi ? |
 | die Torsion · die Torsionen | torsion ? | la torsion · les torsion ? | la torsione · le torsione ? |
 | das Torsionsmoment · die Torsionsmomente | torsional moment · torsional moments ? | le moment de torsion · les moments de torsion ? | il momento torcente · i momenti torcenti ? |
@@ -297,6 +300,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | das Widerstandsmoment · die Widerstandsmomente | section modulus · section moduli | le module de résistance · les modules de résistance ? | il modulo di resistenza · i moduli di resistenza ? |
 | der Wind · die Winde | wind · winds ? | le vent · les vents ? | il vento · i venti ? |
 | die Windlast · die Windlasten | wind load · wind loads ? | la charge de vent · les charges de vent ? | il carico del vento · i carichi del vento ? |
+| das Winkelprofil · die Winkelprofile | angle section · angle sections ? | la cornière · les cornières ? | il profilo angolare · i profili angolari ? |
 | die Zeichnung · die Zeichnungen | drawing · drawings | le dessin · les dessins ? | il disegno · i disegni ? |
 | die Zugbewehrung · die Zugbewehrungen | tension reinforcement ? | l’armature tendue · les armatures tendues ? | l’armatura tesa · le armature tese ? |
 | die Zugfestigkeit · die Zugfestigkeiten | tensile strength · tensile strengths | la résistance à la traction · les résistances à la traction ? | la resistenza alla trazione · le resistenze alla trazione ? |
@@ -605,6 +609,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Knicklänge**, Français: IATE 1405815: «longueur de flambement».
 - **Knoten**, English: nicht nachgeschlagen, aus dem Fachgebrauch; im Stahlbau als Verbindung «joint»
 - **Knoten**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Knotenblech**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Knotenblech**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Knotenblech**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «piastra di nodo»
 - **Kohäsion**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Kohäsion**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Kohäsion**, Italiano: nur aus Auszügen einer Suche belegt
@@ -789,6 +796,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Schubwand**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Schubwand**, Français: nur aus Auszügen einer Suche belegt; in Frankreich «voile de contreventement» (m)
 - **Schubwand**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «parete di controventamento»; keine Schweizer Quelle gelesen
+- **Schwerachse**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Schwerachse**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «axe neutre»
+- **Schwerachse**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Schwerpunkt**, English: Für Massen «centre of gravity» (IATE 1329368).
 - **Schwerpunkt**, Français: Geometrisch auch «centroïde» (IATE 3508097).
 - **Setzung**, English: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -838,6 +848,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Stützstreifen**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Stützstreifen**, Français: EN 1992 FR (Febelcem) «bande sur appuis»; keine Schweizer Quelle gelesen
 - **Stützstreifen**, Italiano: zur Wahl «pilastro» passend wäre «striscia sui pilastri»; keine Schweizer Quelle gelesen
+- **Systemlinie**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Systemlinie**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «ligne d’épure»
+- **Systemlinie**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Teilung**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Teilung**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Dlubal sagt «distanza»; auch «passo»
 - **Torsion**, English: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -920,6 +933,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Windlast**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Windlast**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Windlast**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Winkelprofil**, English: nicht nachgeschlagen, aus dem Fachgebrauch; oft kurz «angle»
+- **Winkelprofil**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Winkelprofil**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Zeichnung**, Français: Für das Planblatt im Bau sagt man «plan» (m).
 - **Zeichnung**, Italiano: Im Tessin heisst das Planblatt «piano» (m) oder «tavola» (f).
 - **Zugbewehrung**, English: nicht nachgeschlagen, aus dem Fachgebrauch; EC2 sagt «tension reinforcement»; «tensile reinforcement» ebenfalls üblich
@@ -1014,7 +1030,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
 - Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Giebel (en), Giebel (fr), Giebel (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)
-- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubwand (en), Stab (en), Steg (en), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Träger (en), Träger (fr), Träger (it)
+- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990 1.5.1.1): Bauwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990; SIA 260 en: Basis of structural design): Tragwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 5.6.4): Fachwerkmodell (en)

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c72608c6ae0
+erzeugt: f6e88967d4f2
 art: modul
 tags: [modul]
 ---
@@ -107,7 +107,7 @@ ihrem Namen.
 - `NACHWEISE: ClassVar[Tuple[type, ...]] = ()` – Ihre Nachweise, in der Folge ihrer Herleitung.
 - `MASSE: ClassVar[Tuple[str, ...]] = ()` – Welche Masse über der Nachweistabelle stehen.
 - `KRAEFTE: ClassVar[Tuple[Kraftspalte, ...]] = ()` – Die Spalten der Krafttabelle neben dem Namen der Kombination.
-- `MIT_MOMENT: ClassVar[bool] = False` – Ob sie ein Moment überträgt.
+- `NIMMT: ClassVar[Tuple[str, ...]] = ('V', 'N')` – Welche der Schnittgrössen V, N und M sie überträgt – eine andere steht rot da.
 
 #### Verbindung.baustoffe
 
@@ -212,6 +212,7 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.uebersicht]]

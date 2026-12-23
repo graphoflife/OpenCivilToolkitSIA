@@ -7,6 +7,38 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-23 · Verbindungen, vierter Teil a) – ein Stab an einem Knotenblech
+
+Neu unter «Stahl–Stahl»: der Stab eines Verbands oder Fachwerks, ein Winkel oder
+ein Flachstahl, einer oder zwei beidseits, mit einer Reihe Schrauben an einem
+Blech, das an einen Gurt oder eine Stütze geschweisst ist. Beispiel: ein
+L 80 × 80 × 8 aus S235 mit zwei M20 8.8 an einem Blech von 10 mm. Von Hand
+gerechnet tragen die Schrauben 188 kN, die Lochwand 142 kN und das Blech an der
+hintersten Schraube 123 kN; so steht es in den Tests.
+
+Warum so gebaut:
+
+- **46 Winkelprofile, aber nur hier.** Im Balkensystem und in der
+  Querschnittsanalyse lassen sie sich nicht wählen. Ein Winkel knickt um seine
+  schräge, schwächere Achse, und die beiden Apps rechnen längs der Schenkel:
+  das Knicken wäre zu günstig.
+- **Die Kraft liegt auf der Schwerachse des Winkels,** die Schrauben sitzen
+  daneben und bekommen das Moment daraus. Im Beispiel sinkt die Lochleibung
+  damit von 142 auf 108 kN. Wer das Moment dem Stab gibt, stellt die
+  Systemlinie auf die Schrauben; das Bild und der Bericht sagen es.
+- **Nur N.** Eine Querkraft oder ein Moment steht rot, statt wegzufallen. Eine
+  neue Kombination beginnt darum mit N = 100 kN.
+- **Der volle Querschnitt zählt mit:** bei kleinen Löchern fliesst der Stab,
+  bevor er am Loch reisst.
+- **Die Nachweise sind dieselben** wie beim Fahnenblech. Sie kennen neu
+  Schrauben, die in zwei Fugen abscheren, zwei gleiche Bleche nebeneinander
+  und mehrere Schnitte. Keine Zahl der bisherigen Arten hat sich geändert.
+- **Ein geschweisster Stab** fehlt noch, siehe [[TODO]].
+- **Datenfassung 22:** dazu kommt die vierte Art mit ihren Massen und dem Stahl
+  des Stabs. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-23 · Verbindungen: die Kräfte vom Stabende eines Balkensystems
 
 V, N und M einer Verbindung muss man nicht mehr abtippen. In der neuen Kachel

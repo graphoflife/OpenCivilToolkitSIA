@@ -1,10 +1,10 @@
 ---
-erzeugt: c55b11d2129c
+erzeugt: ab3d73be5506
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 5 Formeln, in der Folge, in der gerechnet wird.
+> 6 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -13,6 +13,7 @@ tags: [thema]
 3. [[Scherwiderstand einer Schraube]]
 4. [[Erfüllungsgrad]]
 5. [[Querschnitt des Schafts]]
+6. [[Kraft, auf mehrere gleiche Teile verteilt]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

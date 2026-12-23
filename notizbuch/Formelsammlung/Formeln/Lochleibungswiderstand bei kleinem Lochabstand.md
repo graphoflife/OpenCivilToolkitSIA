@@ -1,5 +1,5 @@
 ---
-erzeugt: 7185aaba6b40
+erzeugt: 761fd4e8ba8b
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, Tabelle 16, (76)"
@@ -7,7 +7,7 @@ normstelle: "SIA 263:2013, Tabelle 16, (76)"
 > [!info] Normstelle
 > SIA 263:2013, Tabelle 16, (76)
 
-*In der Herleitung: «Steg des Trägers: Lochleibung längs der Querkraft»*
+*In der Herleitung: «Steg des Trägers: Lochleibung quer zum Stab»*
 
 $$
 F_{b,Rd,w,z} = 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w

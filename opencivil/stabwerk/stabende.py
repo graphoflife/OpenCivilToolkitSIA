@@ -94,10 +94,11 @@ class Endkraefte:
     def M(self) -> float:
         return self.werte[MOMENT_ZU[self.ende.quer]]
 
-    def uebrig(self, mit_moment: bool) -> List[str]:
-        """Welche Schnittgrössen wirken, ohne dass eine Verbindung sie nimmt -- mit oder ohne M."""
-        nimmt = {"N", self.ende.quer, *([MOMENT_ZU[self.ende.quer]] if mit_moment else [])}
-        return [g for g in SCHNITTGROESSEN if self.werte[g] and g not in nimmt]
+    def uebrig(self, nimmt: Sequence[str]) -> List[str]:
+        """Welche Schnittgrössen wirken, die eine Verbindung nicht nimmt -- ``nimmt`` aus V, N und M."""
+        heisst = {"V": self.ende.quer, "N": "N", "M": MOMENT_ZU[self.ende.quer]}
+        genommen = {heisst[z] for z in nimmt}
+        return [g for g in SCHNITTGROESSEN if self.werte[g] and g not in genommen]
 
 
 def endkraefte(kombinationen: Sequence[Tuple[str, Mapping[str, Stabverlauf]]],
@@ -147,15 +148,15 @@ class Stabendenherleitung(Prozedur):
     THEMA = T("Kräfte vom Stabende")
 
     def __init__(self, id: str, *, system: str, kraefte: Sequence[Tuple[str, Endkraefte]],
-                 mit_moment: bool, hinweise: Sequence[str], **angaben) -> None:
+                 nimmt: Sequence[str], hinweise: Sequence[str], **angaben) -> None:
         """
         ``system`` sein Name, ``kraefte`` je mit ihrem Namen als Kombination;
-        ``mit_moment``: ob die Verbindung eines nimmt. ``hinweise``, je ein
+        ``nimmt``: was die Verbindung von V, N und M nimmt. ``hinweise``, je ein
         Satz, warum keine kommt oder was fehlt.
         """
         super().__init__(id, ausgaben=[], bezuege=[], titel=self.THEMA, **angaben)
         self.system, self.kraefte = system, list(kraefte)
-        self.mit_moment, self.hinweise = mit_moment, list(hinweise)
+        self.nimmt, self.hinweise = tuple(nimmt), list(hinweise)
 
     def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         p.titel(self.THEMA)
@@ -179,7 +180,7 @@ class Stabendenherleitung(Prozedur):
     def _tabelle(self, p: Protokoll) -> None:
         """Die äussersten -- und wie viele darüber hinaus gerechnet sind."""
         zeigen = aeusserste(self.kraefte)
-        spalten = [("V", "kN"), ("N", "kN"), *([("M", "kNm")] if self.mit_moment else [])]
+        spalten = [(z, "kNm" if z == "M" else "kN") for z in self.nimmt]
         p.tabelle(kopf=[T("Kombination"), *(Mathe(rf"{z}_{{Ed}}\ [\mathrm{{{einheit}}}]")
                                             for z, einheit in spalten)],
                   zeilen=[[name, *(Mathe(fest(getattr(k, z) / 1e3, 2)) for z, _ in spalten)]

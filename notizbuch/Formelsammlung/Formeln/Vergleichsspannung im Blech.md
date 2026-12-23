@@ -1,5 +1,5 @@
 ---
-erzeugt: a46aa2043c57
+erzeugt: 1102cf718b69
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.3.5.4, (6)"
@@ -30,7 +30,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise#Blechspannung.fall|Blechspannung.fall]]
+- [[opencivil.verbindungen.nachweise#Blechspannung._schnitt|Blechspannung._schnitt]]
 
 ## Themen
 

@@ -83,4 +83,14 @@ SAETZE: Dict[str, str] = {
         (
             "l’endroit juste à côté [Knoten:du]. Seules comptent les forces de cette [Stab:sg], "
             "pas ce qui tire ou pousse encore au [Knoten:sg]"),
+    "Auf einer oder auf beiden Seiten des Blechs": "D’un côté ou des deux côtés [Blech:du]",
+    "Der Stahl des Gurts oder der Stütze, an die das Blech geschweisst ist":
+        "L’acier de la membrure ou [Stütze:du] à laquelle [Blech:le] est soudée",
+    "Der Stahl des Stabs": "L’acier [Stab:du]",
+    "Der Winkel, seine Masse nach der Tabelle":
+        "[Winkelprofil:Le], ses dimensions selon le tableau",
+    "Schenkel am Blech": "Côté contre [Blech:le]",
+    "Was angeschlossen wird": "Ce qui est assemblé",
+    "Welcher Schenkel am Blech liegt": "Quel côté est contre [Blech:le]",
+    "Worauf die Kraft des Stabs liegt": "Sur quoi passe la force [Stab:du]",
 }

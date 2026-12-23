@@ -4578,6 +4578,19 @@
       ]
     },
     {
+      "name": "Kraft, auf mehrere gleiche Teile verteilt",
+      "pfad": "Formelsammlung/Formeln/Kraft, auf mehrere gleiche Teile verteilt.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{v,Ed,1}"
+      ],
+      "themen": [
+        "Abscheren der Schrauben",
+        "Lochleibung",
+        "Riss durch die Löcher"
+      ]
+    },
+    {
       "name": "Kräfte an der Sohle einer Stützmauer",
       "pfad": "Formelsammlung/Formeln/Kräfte an der Sohle einer Stützmauer.md",
       "art": "formel",
@@ -5216,6 +5229,17 @@
       ],
       "themen": [
         "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Mittragende Breite eines Knotenblechs",
+      "pfad": "Formelsammlung/Formeln/Mittragende Breite eines Knotenblechs.md",
+      "art": "formel",
+      "zeichen": [
+        "b_{eff}"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -6767,6 +6791,17 @@
       "zeichen": [],
       "themen": [
         "Streifenmethode"
+      ]
+    },
+    {
+      "name": "Schrauben neben der Schwerachse eines Winkels",
+      "pfad": "Formelsammlung/Formeln/Schrauben neben der Schwerachse eines Winkels.md",
+      "art": "formel",
+      "zeichen": [
+        "e_r"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -8684,6 +8719,17 @@
       "art": "formel",
       "zeichen": [
         "N_{Rd,net}"
+      ],
+      "themen": [
+        "Riss durch die Löcher"
+      ]
+    },
+    {
+      "name": "Zug im vollen Querschnitt",
+      "pfad": "Formelsammlung/Formeln/Zug im vollen Querschnitt.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd,s,pl}"
       ],
       "themen": [
         "Riss durch die Löcher"
@@ -16226,6 +16272,7 @@
       "kurz": "die Verbindungen des Prüfprojekts.",
       "stichworte": [
         "verbindungen",
+        "_knotenbleche",
         "_schlitzbleche",
         "_stuetzenfuesse"
       ]
@@ -16359,6 +16406,7 @@
         "verbindungen_nach_art",
         "verbindungen_auf_beton",
         "verbindungen_vom_stabende",
+        "staebe_an_knotenblechen",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17196,6 +17244,12 @@
         "FahnenblechEintrag.wahlen",
         "FahnenblechEintrag.regeln_der_art",
         "FahnenblechEintrag.profil_des_stabs",
+        "SchraubenreiheEintrag",
+        "KnotenblechEintrag",
+        "KnotenblechEintrag.traeger_der_vorgaben",
+        "KnotenblechEintrag.ist_winkel",
+        "KnotenblechEintrag.wahlen",
+        "KnotenblechEintrag.regeln_der_art",
         "StabduebelbildEintrag",
         "SchlitzblechEintrag",
         "SchlitzblechEintrag.traeger_der_vorgaben",
@@ -19017,6 +19071,20 @@
       ]
     },
     {
+      "name": "opencivil.stahlprofile.winkel",
+      "pfad": "Python/opencivil.stahlprofile.winkel.md",
+      "art": "modul",
+      "kurz": "die Winkelprofile, für die Verbindungen.",
+      "stichworte": [
+        "Winkelprofil",
+        "Winkelprofil.gleichschenklig",
+        "Winkelprofil.A",
+        "Winkelprofil.schwerpunkt",
+        "Winkelprofil.umriss",
+        "winkel"
+      ]
+    },
+    {
       "name": "opencivil.stahlprofile.zeilen",
       "pfad": "Python/opencivil.stahlprofile.zeilen.md",
       "art": "modul",
@@ -19372,6 +19440,53 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.knotenblech",
+      "pfad": "Python/opencivil.verbindungen.arten.knotenblech.md",
+      "art": "modul",
+      "kurz": "ein Stab an einem Knotenblech.",
+      "stichworte": [
+        "Stabform",
+        "Stabzahl",
+        "Stabzahl.anzahl",
+        "Schenkelwahl",
+        "Systemlinie",
+        "Form",
+        "Form.aus",
+        "Form.name_des_stabs",
+        "Form.bild",
+        "Form.A",
+        "Form.e_s",
+        "Form.z_r",
+        "Form.stab_z",
+        "Form.schrauben_x",
+        "Form.ende",
+        "Form.auf_der_naht",
+        "Form.umriss",
+        "Form.raender_hinten",
+        "Form.rand_K",
+        "Form.b_eff",
+        "Form.zu_klein",
+        "Form.pruefen",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Form.bausteine",
+        "Form.wirkung",
+        "_abstand",
+        "Knotenblech",
+        "Knotenblech.fuellen",
+        "Knotenblech.form_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.knotenblech_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.knotenblech_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Schnitt eines Stabs am Knotenblech.",
+      "stichworte": [
+        "bild"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.schlitzblech",
       "pfad": "Python/opencivil.verbindungen.arten.schlitzblech.md",
       "art": "modul",
@@ -19481,6 +19596,7 @@
         "Holzanschluss.W_net",
         "Holzanschluss.schnitte",
         "Wirkung",
+        "am_gelenk",
         "Bausteine"
       ]
     },
@@ -19669,6 +19785,8 @@
         "wirkt",
         "Abscheren",
         "Abscheren.fall",
+        "_geteilt",
+        "_je_blech",
         "schraubenkraft_schreiben",
         "Lochleibung",
         "Lochleibung.fall",
@@ -19679,6 +19797,7 @@
         "Lochriss._lochreihe",
         "Blechspannung",
         "Blechspannung.fall",
+        "Blechspannung._schnitt",
         "Kehlnaht",
         "Kehlnaht.fall",
         "Stegschub",

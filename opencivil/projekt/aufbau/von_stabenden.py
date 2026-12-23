@@ -26,7 +26,7 @@ stimmt (Plan vom 2026-12-22).
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import Any, List, Optional, Tuple
+from typing import Any, List, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import fest
 from opencivil.core.nachweis import Sammlung
@@ -54,7 +54,7 @@ class VonStabenden:
     system: str
     """Sein Name; leer, wenn es das System nicht mehr gibt."""
 
-    mit_moment: bool
+    nimmt: Tuple[str, ...]
     """Ob die Verbindung ein Moment nimmt."""
 
     kraefte: List[Tuple[str, Endkraefte]] = field(default_factory=list)
@@ -71,7 +71,7 @@ class VonStabenden:
         return replace(eintrag, kombinationen=[
             *eintrag.kombinationen,
             *(VerbindungskombinationEintrag(name=name, V=k.V / 1e3, N=k.N / 1e3,
-                                            M=k.M / 1e3 if self.mit_moment else 0.0)
+                                            M=k.M / 1e3)
               for name, k in self.kraefte)])
 
     def sammlung(self) -> Sammlung:
@@ -89,7 +89,7 @@ class VonStabenden:
 
     def herleitung(self, id: str, **angaben: Any) -> Stabendenherleitung:
         return Stabendenherleitung(id, system=self.system, kraefte=self.kraefte,
-                                   mit_moment=self.mit_moment, hinweise=self.hinweise, **angaben)
+                                   nimmt=self.nimmt, hinweise=self.hinweise, **angaben)
 
 
 def von_stabenden(eintrag: VerbindungEintrag, aufbau: Aufbau, wo: str) -> Optional[VonStabenden]:
@@ -98,7 +98,7 @@ def von_stabenden(eintrag: VerbindungEintrag, aufbau: Aufbau, wo: str) -> Option
     if not wahl.system:
         return None
     system = gewaehltes(aufbau, wahl.system)
-    von = VonStabenden(system.name, ARTEN[eintrag.art].MIT_MOMENT)
+    von = VonStabenden(system.name, ARTEN[eintrag.art].NIMMT)
     if system.teil is None:
         return _ohne(von, system.ohne)
     querschnitte = {q.kennung: q for q in system.teil.eintrag.querschnitte}
@@ -116,7 +116,7 @@ def von_stabenden(eintrag: VerbindungEintrag, aufbau: Aufbau, wo: str) -> Option
     if ohne:
         return _ohne(von, ohne)
     kraefte = endkraefte(je_art[Grenzzustand.TRAGSICHERHEIT], enden)
-    _alles_getragen(kraefte, von.mit_moment, wo)
+    _alles_getragen(kraefte, von.nimmt, wo)
     von.kraefte = benannt(kraefte, [k.name for k in eintrag.kombinationen])
     von.hinweise += _andere_profile(eintrag, {e.stab: staebe[e.stab] for e in enden})
     return von
@@ -141,9 +141,9 @@ def _querkraft(eintrag: VerbindungEintrag, querschnitt: Any) -> str:
 _EINHEIT = {"V_y": "kN", "V_z": "kN", "T": "kNm", "M_y": "kNm", "M_z": "kNm"}
 
 
-def _alles_getragen(kraefte: List[Endkraefte], mit_moment: bool, wo: str) -> None:
+def _alles_getragen(kraefte: List[Endkraefte], nimmt: Sequence[str], wo: str) -> None:
     """Wirft rot, wo an einem Ende etwas wirkt, das die Verbindung nicht aufnimmt -- das Grösste."""
-    uebrig = [(k, g) for k in kraefte for g in k.uebrig(mit_moment)]
+    uebrig = [(k, g) for k in kraefte for g in k.uebrig(nimmt)]
     if not uebrig:
         return
     k, groesse = max(uebrig, key=lambda kg: abs(kg[0].werte[kg[1]]))

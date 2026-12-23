@@ -1,5 +1,5 @@
 ---
-erzeugt: b0070ca9ada5
+erzeugt: c6a6b5825e56
 art: modul
 tags: [modul]
 ---
@@ -130,6 +130,8 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
+- [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.knotenblech_bild]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schlitzblech_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]

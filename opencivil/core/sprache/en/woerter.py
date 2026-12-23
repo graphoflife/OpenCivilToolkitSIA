@@ -192,6 +192,22 @@ WOERTER: Dict[str, Wort] = {
         "fin plate", "fin plates", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «shear tab» (USA)"),
+    "Knotenblech": Wort(
+        "gusset plate", "gusset plates", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Winkelprofil": Wort(
+        "angle section", "angle sections", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; oft kurz «angle»"),
+    "Schwerachse": Wort(
+        "centroidal axis", "centroidal axes", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Systemlinie": Wort(
+        "system line", "system lines", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Schraube": Wort(
         "bolt", "bolts", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

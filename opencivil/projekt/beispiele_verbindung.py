@@ -24,7 +24,8 @@ def verbindungen(p: Projekt) -> None:
     Druck: das Knicken des Blechs ist nicht geprüft, und mit dem Gelenk in den
     Schrauben auch die Biegung im Steg der Stütze nicht. Ein
     Anschluss mit zu wenigen und zu dünnen Schrauben. Und einer, dessen
-    Schrauben zu nah am Rand stehen. Danach die Schlitzbleche
+    Schrauben zu nah am Rand stehen. Danach die Stäbe an
+    Knotenblechen (:func:`_knotenbleche`), die Schlitzbleche
     (:func:`_schlitzbleche`) und die Stützenfüsse (:func:`_stuetzenfuesse`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
@@ -56,8 +57,42 @@ def verbindungen(p: Projekt) -> None:
     eng = p.verbindung(T("Zu nah am Rand"),
                        fahnenblech={"schrauben": {"abstaende": "eigene", "e_2": 20.0}})
     eng.kombination(T("Volle Last"), V=60.0)
+    _knotenbleche(p)
     _schlitzbleche(p)
     _stuetzenfuesse(p)
+
+
+def _knotenbleche(p: Projekt) -> None:
+    """
+    Zwei Winkel beidseits des Blechs, die Naht neben der Systemlinie. Ein
+    ungleichschenkliger mit dem kürzeren Schenkel am Blech unter Druck, die
+    Kraft auf den Schrauben: das Knicken des Blechs bleibt offen. Ein
+    Flachstahl mit dicken Blechen zwischen dünnen Schrauben. Ein Winkel mit
+    zu wenigen Schrauben, und einer, der an die Naht stösst.
+    """
+    zwei = p.verbindung(T("Zwei Winkel am Knotenblech"), art="knotenblech", knotenblech={
+        "winkel": "L 100 x 100 x 10", "stabzahl": "zwei", "w": 55.0, "t": 15.0, "b_K": 180.0,
+        "alpha": 60.0, "l_K": 320.0, "e_N": 20.0, "a": 6.0,
+        "schrauben": {"groesse": "M24", "anzahl": 4}})
+    zwei.kombination(T("Volle Last"), V=0.0, N=450.0)
+    zwei.kombination(T("Bauzustand"), V=0.0, N=60.0)
+
+    p.verbindung(T("Winkel unter Druck"), art="knotenblech", knotenblech={
+        "winkel": "L 120 x 80 x 10", "schenkel": "kurz", "linie": "schrauben", "alpha": 90.0,
+        "g": 20.0, "l_K": 200.0,
+    }).kombination(T("Mit Wind"), V=0.0, N=-80.0)
+
+    p.verbindung(T("Flachstahl am Knotenblech"), art="knotenblech", knotenblech={
+        "stabform": "flachstahl", "b_s": 70.0, "t_s": 35.0, "t": 30.0, "a": 8.0,
+        "schrauben": {"groesse": "M12", "anzahl": 3, "abstaende": "eigene", "p_1": 45.0,
+                      "e_1": 30.0, "e_K": 30.0},
+    }).kombination(T("Volle Last"), V=0.0, N=60.0)
+
+    p.verbindung(T("Zu wenige Schrauben"), art="knotenblech", knotenblech={
+        "a": 3.0, "schrauben": {"groesse": "M16", "klasse": "4.6", "anzahl": 2},
+    }).kombination(T("Volle Last"), V=0.0, N=150.0)
+    p.verbindung(T("Stab stösst an die Naht"), art="knotenblech",
+                 knotenblech={"g": 20.0}).kombination(T("Volle Last"), V=0.0, N=80.0)
 
 
 def _schlitzbleche(p: Projekt) -> None:

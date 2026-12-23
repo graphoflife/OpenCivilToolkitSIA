@@ -2436,4 +2436,67 @@ SAETZE: Dict[str, str] = {
             "dans « {kombination} » agit {groesse} = {wert} {einheit} ({ende}) – cet assemblage ne"
             " le reprend pas. Placer là [Gelenk:un] dans [Balkensystem:le] ou choisir un autre "
             "assemblage"),
+    "Abstand g": "Distance g",
+    "Breite b_K": "Largeur b_K",
+    "Breite b_s": "Largeur b_s",
+    "Dicke t_s": "Épaisseur t_s",
+    (
+        "Ein Winkel L 80 × 80 × 8 mit drei Schrauben M20 8.8 an einem Knotenblech von 10 mm, unter"
+        " 45° zur Naht, 130 kN Zug. Die Schrauben sitzen neben der Schwerachse des Winkels und "
+        "tragen das Moment daraus; am knappsten sind die Schrauben. Erfüllt."):
+        (
+            "[Winkelprofil:Un] L 80 × 80 × 8 avec trois [Schraube:pl] M20 8.8 sur [Knotenblech:un]"
+            " de 10 mm, à 45° de [Naht:le], 130 kN de traction. Les [Schraube:pl] sont à côté "
+            "[Schwerachse:du] [Winkelprofil:du] et portent [Moment:le] qui en résulte ; le plus "
+            "juste, ce sont les [Schraube:pl]. Satisfait."),
+    "Flachstahl am Knotenblech": "Fer plat sur [Knotenblech:un]",
+    "Schrauben hintereinander": "[Schraube:Pl] en file",
+    "Stab an Knotenblech": "[Stab:Sg] sur [Knotenblech:un]",
+    "Stab stösst an die Naht": "[Stab:Sg] butant contre [Naht:le]",
+    "Stahl des Stabs": "Acier [Stab:du]",
+    "Verband am Knotenblech": "Contreventement sur [Knotenblech:un]",
+    "Versatz e_N": "Décalage e_N",
+    "Winkel unter Druck": "[Winkelprofil:Sg] en compression",
+    "Wurzelmass w": "Distance de trusquinage w",
+    "Zu wenige Schrauben": "Trop peu de [Schraube:pl]",
+    "Zwei Winkel am Knotenblech": "Deux [Winkelprofil:pl] sur [Knotenblech:un]",
+    "die Kombination «{name}» hat eine Querkraft von {V:g} kN – diese Verbindung trägt keine":
+        "la combinaison « {name} » a [Querkraft:un] de {V:g} kN – cet assemblage n’en porte pas",
+    "Randabstand e_K": "Distance au [Rand:sg] e_K",
+    "Winkel α": "Inclinaison α",
+    (
+        "Zwei L 100 × 100 × 10 beidseits eines Blechs von 15 mm, mit vier Schrauben M24, die "
+        "zweimal abscheren, 450 kN Zug. Die Naht sitzt neben der Systemlinie und bekommt daraus "
+        "ein Moment. Erfüllt."):
+        (
+            "Deux L 100 × 100 × 10 des deux côtés d’[Blech:un] de 15 mm, avec quatre [Schraube:pl]"
+            " M24 en double [Schub:sg], 450 kN de traction. [Naht:Le] est à côté [Systemlinie:du] "
+            "et en reçoit [Moment:un]. Satisfait."),
+    (
+        "Zwei Schrauben M16 4.6 sollen 150 kN Zug aus einem Winkel übertragen. Das volle Blech "
+        "und die Naht halten, die Schrauben und ihre Löcher nicht."):
+        (
+            "Deux [Schraube:pl] M16 4.6 doivent transmettre 150 kN de traction depuis "
+            "[Winkelprofil:un]. [Blech:Le] pleine et [Naht:le] tiennent, [Schraube:les] et leurs trous non."),
+    (
+        "Der Winkel endet 20 mm vor der Naht. Weil sie schräg läuft, stösst seine Ecke schon an "
+        "sie: der Anschluss rechnet nicht und sagt, wie gross der Abstand sein muss."):
+        (
+            "[Winkelprofil:Le] s’arrête 20 mm avant [Naht:le]. Comme celle-ci est inclinée, son "
+            "coin la touche déjà : l’assemblage ne se calcule pas et dit quelle doit être la "
+            "distance."),
+    (
+        "Ein L 120 × 80 × 10, der kürzere Schenkel am Blech, 80 kN Druck. Ob das Blech ausknickt, "
+        "rechnet die App nicht: die Spannung im Blech bleibt grau."):
+        (
+            "Un L 120 × 80 × 10, le côté le plus court contre [Blech:le], 80 kN de compression. "
+            "L’app ne calcule pas si [Blech:le] flambe : [Spannung:le] dans [Blech:le] reste "
+            "grise."),
+    (
+        "Ein dicker Flachstahl an einem dicken Blech, mit dünnen Schrauben M12. Erfüllt, aber die "
+        "Schrauben klemmen mehr als fünfmal ihren Durchmesser, und ein Hinweis sagt es."):
+        (
+            "Un fer plat épais sur une [Blech:sg] épaisse, avec de minces [Schraube:pl] M12. "
+            "Satisfait, mais les [Schraube:pl] serrent plus de cinq fois leur diamètre, et l’app "
+            "le dit."),
 }

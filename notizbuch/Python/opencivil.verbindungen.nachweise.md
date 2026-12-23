@@ -1,5 +1,5 @@
 ---
-erzeugt: cea50abd4bf7
+erzeugt: 6921147c5bb4
 art: modul
 tags: [modul]
 ---
@@ -120,6 +120,22 @@ Die am stärksten belastete Schraube auf Abscheren.
 def fall(self, e, p, w, b, wirkung) -> Fallausgang
 ```
 
+### _geteilt
+
+```python
+def _geteilt(p: Protokoll, w: Zwischenwerte, F: Wert, m: int, symbol: str, titel: str) -> Wert
+```
+
+Ein `m`-tel einer Kraft: in jeder von `m` Scherfugen oder jedem von `m` gleichen Blechen.
+
+### _je_blech
+
+```python
+def _je_blech(p: Protokoll, w: Zwischenwerte, F: Wert, blech: Lochblech) -> Wert
+```
+
+Was ein Blech von der Kraft `F` bekommt, wo mehrere gleiche liegen.
+
 ### schraubenkraft_schreiben
 
 ```python
@@ -209,6 +225,15 @@ Das volle Blech unter N, V und M: die Vergleichsspannung.
 def fall(self, e, p, w, b, wirkung) -> Fallausgang
 ```
 
+#### Blechspannung._schnitt
+
+```python
+@staticmethod
+def _schnitt(e: Eingaben, p: Protokoll, w: Zwischenwerte, schnitt: Blechschnitt, s: Schnittkraefte) -> Vergleich
+```
+
+Die Vergleichsspannung in einem Schnitt.
+
 ### Kehlnaht
 
 ```python
@@ -251,6 +276,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 ## Konstanten
 
 - `REFERENZ_GLEICHGEWICHT = 'SIA 263:2013, 6.6.3.1'`
+- `REFERENZ_FLIESSEN = 'SIA 263:2013, 5.1.2.1, (38)'`
 - `REFERENZ_NETTOZUG = 'SIA 263:2013, 5.1.2.1, (39)'`
 - `REFERENZ_NETTOSCHUB = 'SIA 263:2013, 6.2.4.3, (82)'`
 - `REFERENZ_BLOCK = 'SIA 263:2013, 6.2.4.3, (83)'`
@@ -279,6 +305,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise_fuss]]
@@ -291,15 +318,18 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[Biegung im Nettoquerschnitt]] · `Lochriss._lochreihe`
 - [[Bruttofläche einer Scherlinie]] · `Lochriss._riss`
 - [[Kraft einer Schraube]] · `Abscheren.fall`
+- [[Kraft, auf mehrere gleiche Teile verteilt]] · `_geteilt`
 - [[Lochleibung unter schräger Kraft]] · `Lochleibung._schraeg`
 - [[Naht unter N und M, je Länge]] · `Kehlnaht.fall`
 - [[Naht unter V, je Länge]] · `Kehlnaht.fall`
 - [[Nettofläche einer Risslinie]] · `Lochriss._riss`
-- [[Normalspannung im Rechteck]] · `Blechspannung.fall`
+- [[Normalspannung im Rechteck]] · `Blechspannung._schnitt`
 - [[Resultierende in einer Kehlnaht]] · `Kehlnaht.fall`
 - [[Schraubenkraft, elastisch verteilt]] · `schraubenkraft_schreiben`
 - [[Schub im Nettoquerschnitt]] · `Lochriss._riss`
 - [[Schub im Steg am Blech]] · `Stegschub.fall`
-- [[Schubspannung im Rechteck]] · `Blechspannung.fall`
-- [[Vergleichsspannung im Blech]] · `Blechspannung.fall`
+- [[Schubspannung im Rechteck]] · `Blechspannung._schnitt`
+- [[Vergleichsspannung im Blech]] · `Blechspannung._schnitt`
 - [[Zug im Nettoquerschnitt]] · `Lochriss._lochreihe`
+- [[Zug im Nettoquerschnitt]] · `Lochriss._riss`
+- [[Zug im vollen Querschnitt]] · `Lochriss._riss`

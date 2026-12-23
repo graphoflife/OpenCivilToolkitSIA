@@ -276,6 +276,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder knotenblech": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder knotenlast": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -481,6 +485,10 @@
    "oberflaeche": 0
   },
   "claude felder schraubenbild": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder schraubenreihe": {
    "herleitung": 0,
    "oberflaeche": 0
   },
@@ -744,7 +752,7 @@
   "opencivil/projekt/beispiele_einfach.py": 22,
   "opencivil/projekt/beispiele_mauerwerk.py": 11,
   "opencivil/projekt/beispiele_verbund.py": 33,
-  "opencivil/projekt/beispielsammlung.py": 85,
+  "opencivil/projekt/beispielsammlung.py": 89,
   "opencivil/projekt/boeschung.py": 1,
   "opencivil/projekt/datei.py": 1,
   "opencivil/projekt/decke.py": 2,
@@ -799,6 +807,7 @@
   "web/js/setzung.js": 3,
   "web/js/spannungsbild.js": 2,
   "web/js/vb_fahnenblech.js": 3,
+  "web/js/vb_knotenblech.js": 4,
   "web/js/vb_schlitzblech.js": 4,
   "web/js/vb_stuetzenfuss.js": 3
  }

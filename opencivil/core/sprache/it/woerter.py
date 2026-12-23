@@ -247,6 +247,22 @@ WOERTER: Dict[str, Wort] = {
         "piatto d’attacco", "piatti d’attacco", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen; auch «piastra a taglio» oder «fazzoletto»"),
+    "Knotenblech": Wort(
+        "fazzoletto", "fazzoletti", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «piastra di nodo»"),
+    "Winkelprofil": Wort(
+        "profilo angolare", "profili angolari", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schwerachse": Wort(
+        "asse baricentrico", "assi baricentrici", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Systemlinie": Wort(
+        "linea di sistema", "linee di sistema", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Schraube": Wort(
         "bullone", "bulloni", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

@@ -1,5 +1,5 @@
 ---
-erzeugt: f881e682d042
+erzeugt: 746ea902e5fc
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, Tabelle 16, (76)"
@@ -7,7 +7,7 @@ normstelle: "SIA 263:2013, Tabelle 16, (76)"
 > [!info] Normstelle
 > SIA 263:2013, Tabelle 16, (76)
 
-*In der Herleitung: «Steg des Trägers: Lochleibung längs des Trägers»*
+*In der Herleitung: «Steg des Trägers: Lochleibung längs des Stabs»*
 
 $$
 F_{b,Rd,w,x} = 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w

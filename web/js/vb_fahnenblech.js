@@ -11,7 +11,7 @@ import { karte, materialwahl, wahlBlock } from './bausteine.js';
 import { gruppenkapitel, standOhne } from './kapitel.js';
 import { eingabegruppen } from './maske.js';
 import { t } from './sprache.js';
-import { hilfeVon, profilZeilen, schalter } from './vb_maske.js';
+import { hilfeVon, profilZeilen, schalter, schraubenwahl } from './vb_maske.js';
 
 /** Die beiden Profile in der Liste links: «IPE 300 – HEA 200». */
 export const fahnenblechKurztext = (e) => `${e.traeger} – ${e.tragend}`;
@@ -58,11 +58,7 @@ export function fahnenblechKacheln(e, aendern) {
     gruppenkapitel(schrauben, 'Schraubenbild', {
       zeichen: 'vb-schrauben', name: t('Schrauben'), fenster: t('Schrauben'), hilfe: hilfeVon('fahnenblech', 'schrauben'),
       wort: `${s.reihen * (s.spalten === 'zwei' ? 2 : 1)} × ${s.groesse} ${s.klasse}`,
-      vor: [
-        wahlBlock(t('Grösse'), schalter('groessen', s.groesse, schraube('groesse'), t('Der Durchmesser der Schrauben'))),
-        wahlBlock(t('Festigkeitsklasse'), schalter('klassen', s.klasse, schraube('klasse'), t('Die Festigkeitsklasse der Schrauben'))),
-        wahlBlock(t('In der Scherfuge'), schalter('fugen', s.fuge, schraube('fuge'), t('Welcher Teil der Schraube abschert'))),
-      ],
+      vor: schraubenwahl(s, anSchrauben),
       nach: [wahlBlock(t('Lochreihen nebeneinander'), schalter('spalten', s.spalten, schraube('spalten'),
         t('Wie viele Schrauben nebeneinander stehen')))],
     }),

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5f6cdeed3a87
+erzeugt: 71195063cdb7
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -479,6 +479,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.stahlprofile.formen]] – die Formen der Stahlprofile, mit ihren Formeln.
     - [[opencivil.stahlprofile.lage]] – ein Stahlprofil im gezeichneten Querschnitt.
     - [[opencivil.stahlprofile.tabelle]] – welche Stahlprofile es gibt, mit ihren Massen.
+    - [[opencivil.stahlprofile.winkel]] – die Winkelprofile, für die Verbindungen.
     - [[opencivil.stahlprofile.zeilen]] – die Masse der Stahlprofile, Zeile fuer Zeile.
 - [[opencivil.stuetzmauer]] – eine Stützmauer im Schnitt, je Meter.
     - [[opencivil.stuetzmauer.baugrund]] – die Nachweise einer Stützmauer an der Sohle: Kippen und Kern.
@@ -496,6 +497,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
   - [[opencivil.verbindungen.arten]] – je Art einer Verbindung ein Modul.
       - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
       - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
+      - [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
+      - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
       - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
       - [[opencivil.verbindungen.arten.schlitzblech_bild]] – Ansicht und Schnitt eines Schlitzblechs.
       - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.

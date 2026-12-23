@@ -563,4 +563,10 @@ SAETZE: Dict[str, str] = {
             "Evidenziata è l’area che preme: accanto [Flansch:al] e [Steg:al] si estende al "
             "massimo per {c}."),
     "In der Mitte belastet trägt sie {N}.": "Caricata al centro, porta {N}.",
+    (
+        "Die strichpunktierte Linie ist die Systemlinie. An der hintersten Schraube trägt das "
+        "Knotenblech auf der Breite {b}."):
+        (
+            "La linea a tratto e punto è [Systemlinie:il]. Presso [Schraube:il] più arretrato, "
+            "[Knotenblech:il] porta sulla larghezza {b}."),
 }

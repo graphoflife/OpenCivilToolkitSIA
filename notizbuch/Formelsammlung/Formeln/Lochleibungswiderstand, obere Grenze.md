@@ -1,5 +1,5 @@
 ---
-erzeugt: b92fcb2003bd
+erzeugt: d985488be398
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, Tabelle 16, (76)"
@@ -7,7 +7,7 @@ normstelle: "SIA 263:2013, Tabelle 16, (76)"
 > [!info] Normstelle
 > SIA 263:2013, Tabelle 16, (76)
 
-*In der Herleitung: «Schlitzblech: Lochleibung längs des Trägers»*
+*In der Herleitung: «Schlitzblech: Lochleibung längs des Stabs»*
 
 $$
 F_{b,Rd,p,x} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p

@@ -61,6 +61,57 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "knotenblech": {
+        "stab": {
+            "zeilen": [
+                [T("Zwei Stäbe"), T("beidseits des Blechs: die Schrauben scheren zweimal ab, und "
+                                    "nichts sitzt neben der Mitte des Blechs")],
+                [T("Wurzelmass"), T("vom Rücken des Winkels zu den Schrauben; sie sitzen weit genug "
+                                    "neben der Ausrundung, dass der Schlüssel Platz hat")],
+                [T("Systemlinie"), T("die Linie des Stabs im Fachwerk. Auf der Schwerachse bekommen "
+                                     "die Schrauben ein Moment dazu, weil sie daneben sitzen: das "
+                                     "ist die sichere Seite. Auf den Schrauben bekommt es der "
+                                     "Stab")],
+            ],
+        },
+        "schrauben": {
+            "zeilen": [
+                [T("Üblich"), T("M16 bis M24 in 8.8, das Gewinde in der Scherfuge, in einer Reihe "
+                                "längs des Stabs")],
+                [T("Hintereinander"), T("mindestens zwei, damit sich der Stab nicht dreht. Mehr "
+                                        "Schrauben machen auch den Streifen breiter, der im Blech "
+                                        "trägt")],
+            ],
+        },
+        "abstaende": {
+            "zeilen": [
+                [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner als "
+                                         "die Mindestabstände: ein zu kleiner steht im Bild rot")],
+                ["p_1", T("von Schraube zu Schraube, längs des Stabs")],
+                ["e_1", T("vom Ende des Stabs zur ersten Schraube")],
+                ["e_K", T("von der letzten Schraube zum Ende des Blechs")],
+            ],
+        },
+        "blech": {
+            "zeilen": [
+                [T("Stahl an der Naht"), T("der Gurt oder die Stütze, an die das Blech geschweisst "
+                                           "ist. Das Bauteil selbst prüft die App nicht")],
+                ["α, g", T("der Winkel zwischen Stab und Naht, und auf der Systemlinie der Abstand "
+                           "von der Naht bis zum Stab")],
+                ["b_K, l_K", T("so breit ist das Blech an seinem Ende, und so lang die Naht; "
+                               "dazwischen sind die Ränder gerade")],
+                ["e_N", T("liegt die Mitte der Naht neben der Systemlinie, bekommt die Naht ein "
+                          "Moment")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte der Kraft im Stab")],
+                ["N", T("die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken von "
+                        "Stab und Blech nicht und sagt es")],
+            ],
+        },
+    },
     "schlitzblech": {
         "holz": {
             "zeilen": [

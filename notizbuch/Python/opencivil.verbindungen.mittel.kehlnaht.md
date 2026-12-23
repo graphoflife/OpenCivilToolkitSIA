@@ -1,5 +1,5 @@
 ---
-erzeugt: 6f615f37d8fc
+erzeugt: 3b318e554a0d
 art: modul
 tags: [modul]
 ---
@@ -110,6 +110,7 @@ Der kleinere Widerstand der beiden Schnitte je Länge – `f_y` der des schwäch
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_fuss]]

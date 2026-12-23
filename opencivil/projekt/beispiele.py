@@ -195,6 +195,10 @@ def beispiel() -> Projekt:
     fuss.kombination("GZT", V=40.0, N=-1100.0)
     # Und ein Träger in einem Rahmen, dessen Anschluss V und N von dort nimmt.
     _stahlrahmen(projekt)
+    # Und die Diagonale eines Verbands: ein Winkel mit drei Schrauben an einem
+    # Knotenblech -- grün; am knappsten sind die Schrauben.
+    strebe = projekt.verbindung(T("Verband am Knotenblech"), art="knotenblech")
+    strebe.kombination("GZT", V=0.0, N=130.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

@@ -577,4 +577,10 @@ SAETZE: Dict[str, str] = {
             "L’aire qui appuie est mise en évidence : à côté [Flansch:du] et [Steg:du], elle "
             "s’étend sur {c} au plus."),
     "In der Mitte belastet trägt sie {N}.": "Chargée au milieu, elle porte {N}.",
+    (
+        "Die strichpunktierte Linie ist die Systemlinie. An der hintersten Schraube trägt das "
+        "Knotenblech auf der Breite {b}."):
+        (
+            "La ligne en trait mixte est [Systemlinie:le]. Au droit [Schraube:du] le plus en "
+            "arrière, [Knotenblech:le] porte sur la largeur {b}."),
 }

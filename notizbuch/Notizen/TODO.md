@@ -238,8 +238,10 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       Grundlagen in [[Unterlagen Verbindungen]]), je Teil ein Commit. Teil 1,
       das Fahnenblech, Teil 2, das Schlitzblech mit Stabdübeln, und
       Teil 3, der Stützenfuss mit N und V, sind gebaut (2026-12-23), dazu die
-      Kräfte vom Stabende eines Balkensystems. Es folgen: 4 Knotenblech, kurze
-      Stirnplatte, Ausklinkung, Winkel (mit L-Profilen); 5 Holz mit Bolzen,
+      Kräfte vom Stabende eines Balkensystems. Aus Teil 4 steht der Stab am
+      Knotenblech mit den Winkelprofilen; es fehlen kurze Stirnplatte,
+      Ausklinkung und Winkelanschluss, später auch ein Stab, der ans
+      Knotenblech geschweisst ist. Dann: 5 Holz mit Bolzen,
       Laschen, Versatz, Querdruck; 6 Stützenfuss mit Moment, Betonierfuge,
       Holz auf Beton; 7 Rahmenknoten, Stösse, biegesteife Stirnplatte;
       8 Vollgewindeschrauben, Nägel, Balkenschuhe; 9 Ankerplatte, Konsole,
@@ -426,8 +428,10 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       dort um drei Achsen; welches Bild es zeigen soll, ist offen. Die
       Zahlen stehen in der Herleitung.
 
-- [ ] **Stahlprofile, was fehlt:** L, INP, T und HEAA – die Tabelle des
-      Benutzers hat sie nicht. Das Verkaufsprogramm von ArcelorMittal dafür
+- [ ] **Stahlprofile, was fehlt:** INP, T und HEAA – die Tabelle des
+      Benutzers hat sie nicht. Die Winkel (L) gibt es seit dem 2026-12-23 nur
+      in den Verbindungen: für Balkensystem und Querschnittsanalyse fehlt das
+      Knicken um ihre schräge, schwächere Achse. Das Verkaufsprogramm von ArcelorMittal dafür
       hat er am 2026-11-27 nicht holen lassen: «weglassen». Die RRW sind seit
       dem Tag drin, aus dem Rohrkatalog derselben Firma, dazu Vierkant-,
       Rund- und Flachstahl mit freien Massen. Ein Flachstahl kippt im

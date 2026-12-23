@@ -235,6 +235,22 @@ WOERTER: Dict[str, Wort] = {
         "plat d’attache", "plats d’attache", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen; auch «éclisse d’âme» oder «gousset»"),
+    "Knotenblech": Wort(
+        "gousset", "goussets", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Winkelprofil": Wort(
+        "cornière", "cornières", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schwerachse": Wort(
+        "axe de gravité", "axes de gravité", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «axe neutre»"),
+    "Systemlinie": Wort(
+        "ligne de système", "lignes de système", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «ligne d’épure»"),
     "Schraube": Wort(
         "boulon", "boulons", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

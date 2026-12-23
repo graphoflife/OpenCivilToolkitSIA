@@ -1,5 +1,5 @@
 ---
-erzeugt: 32566c3f0f7c
+erzeugt: 2ebcbb6eeb03
 art: modul
 tags: [modul]
 ---
@@ -272,7 +272,7 @@ Ein Holz an Schlitzblechen – `stoffe` je Rolle: `holz` und `blech`.
 - `NACHWEISE = (*am_holz.NACHWEISE, am_blech.Lochleibung, am_blech.Lochriss, am_blec…`
 - `MASSE = ('b', 'h', 'reihen', 'spalten', 'a_1', 'a_2', 'a_3', 't')`
 - `KRAEFTE = (Kraftspalte(Mathe('V_{Ed}\\ [\\mathrm{kN}]'), lambda w: w.holz.V), K…`
-- `MIT_MOMENT = True`
+- `NIMMT = ('V', 'N', 'M')`
 - `groesse: Stabduebelgroesse`
 - `abstaende: Abstandswahl`
 - `bleche: Blechzahl`

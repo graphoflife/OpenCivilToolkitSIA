@@ -1,5 +1,5 @@
 ---
-erzeugt: af10c3cb96c8
+erzeugt: 7b064794dd87
 art: modul
 tags: [modul]
 ---
@@ -18,6 +18,8 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 
 - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
 - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
+- [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
+- [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
 - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
 - [[opencivil.verbindungen.arten.schlitzblech_bild]] – Ansicht und Schnitt eines Schlitzblechs.
 - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
@@ -53,6 +55,7 @@ class Verbindungsart(Wahl)
 Womit verbunden wird.
 
 - `FAHNENBLECH = ('fahnenblech', beschriftung(T('Fahnenblech')), T('Gelenkig: ein Blec…`
+- `KNOTENBLECH = ('knotenblech', beschriftung(T('Stab an Knotenblech')), T('Ein Winkel…`
 - `SCHLITZBLECH = ('schlitzblech', beschriftung(T('Schlitzblech')), T('Ein bis vier Ble…`
 - `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
 
@@ -66,13 +69,14 @@ def paarung(self) -> Paarung
 
 ## Konstanten
 
-- `ARTEN = {Verbindungsart.FAHNENBLECH: Fahnenblech, Verbindungsart.SCHLITZBLECH…` – Je Art ihre Klasse im Rechenwerk.
+- `ARTEN = {Verbindungsart.FAHNENBLECH: Fahnenblech, Verbindungsart.KNOTENBLECH:…` – Je Art ihre Klasse im Rechenwerk.
 
 ## Braucht
 
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.bauteil]]

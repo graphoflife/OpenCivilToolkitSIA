@@ -42,6 +42,7 @@ FELDER = tuple(f"verbindung_{k.FELD}" for k in (
 #: Je Materialfeld des Eintrags die Rolle des Stoffs im Kern und wie ihn die Maske nennt.
 STOFFE = {"stahl_traeger": ("traeger", T("Stahl des Trägers")),
           "stahl_tragend": ("tragend", T("Stahl des tragenden Bauteils")),
+          "stahl_stab": ("stab", T("Stahl des Stabs")),
           "stahl_blech": ("blech", T("Stahl des Blechs")),
           "holz": ("holz", T("Holz")),
           "stahl_stuetze": ("stuetze", T("Stahl der Stütze")),

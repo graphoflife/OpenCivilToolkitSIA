@@ -43,7 +43,8 @@ from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile.tabelle import Profil
 from opencivil.verbindungen import nachweise as pruefungen
 from opencivil.verbindungen.bausteine import (
-    Bausteine, Blechschnitt, Lochblech, Nahtpaar, Schraubengruppe, Steg, Wirkung, risse_am_ende,
+    Bausteine, Blechschnitt, Lochblech, Nahtpaar, Schraubengruppe, Steg, Wirkung, am_gelenk,
+    risse_am_ende,
 )
 from opencivil.verbindungen.arten import fahnenblech_bild
 from opencivil.verbindungen.bauteil import (
@@ -333,7 +334,7 @@ class Form:
                           hoehe=self.h_p)
         return Bausteine(
             gruppe=Schraubengruppe(self.schraube, b, (steg, fahne)),
-            schnitt=Blechschnitt("blech", self.t, self.h_p),
+            schnitte=(Blechschnitt("blech", self.t, self.h_p),),
             naht=Nahtpaar(self.a, self.h_p, ("blech", "tragend")),
             steg=(Steg("tragend", self.t_an, self.h_p)
                   if self.anschluss.am_steg else None))
@@ -343,9 +344,9 @@ class Form:
         V, N = k.V.si, k.N.si
         aussermittig = abs(N * self.versatz)
         M = abs(V) * self.z
-        return Wirkung(
-            Schnittkraefte(N, V, aussermittig + (0.0 if gelenk is Gelenk.SCHRAUBEN else M)),
-            Schnittkraefte(N, V, aussermittig + (0.0 if gelenk is Gelenk.NAHT else M)))
+        schrauben = Schnittkraefte(N, V, aussermittig + (0.0 if gelenk is Gelenk.SCHRAUBEN else M))
+        naht = Schnittkraefte(N, V, aussermittig + (0.0 if gelenk is Gelenk.NAHT else M))
+        return Wirkung(schrauben, naht, am_gelenk(schrauben, naht))
 
 
 # ===========================================================================

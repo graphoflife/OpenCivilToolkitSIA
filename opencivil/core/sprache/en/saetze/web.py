@@ -570,4 +570,10 @@ SAETZE: Dict[str, str] = {
             "Highlighted is the area in compression: beside [Flansch:sg] and [Steg:sg] it extends "
             "{c} at most."),
     "In der Mitte belastet trägt sie {N}.": "Loaded at the centre, it carries {N}.",
+    (
+        "Die strichpunktierte Linie ist die Systemlinie. An der hintersten Schraube trägt das "
+        "Knotenblech auf der Breite {b}."):
+        (
+            "The dash-dotted line is the [Systemlinie:sg]. At the rearmost [Schraube:sg] the "
+            "[Knotenblech:sg] carries over the width {b}."),
 }

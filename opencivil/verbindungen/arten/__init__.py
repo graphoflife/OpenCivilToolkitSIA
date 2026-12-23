@@ -16,6 +16,7 @@ from typing import Dict, List, Type
 from opencivil.core.sprache import T, beschriftung
 from opencivil.core.wahl import Wahl
 from opencivil.verbindungen.arten.fahnenblech import Fahnenblech
+from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.bauteil import Verbindung
@@ -39,6 +40,9 @@ class Verbindungsart(Wahl):
     FAHNENBLECH = ("fahnenblech", beschriftung(T("Fahnenblech")),
                    T("Gelenkig: ein Blech an Stütze oder Hauptträger geschweisst, der Steg des "
                      "Trägers daran geschraubt"))
+    KNOTENBLECH = ("knotenblech", beschriftung(T("Stab an Knotenblech")),
+                   T("Ein Winkel oder Flachstahl eines Verbands, mit einer Reihe Schrauben an "
+                     "einem angeschweissten Blech: für Zug und Druck"))
     SCHLITZBLECH = ("schlitzblech", beschriftung(T("Schlitzblech")),
                     T("Ein bis vier Bleche in Schlitzen im Holz, mit Stabdübeln: für Zug, Druck, "
                       "Querkraft und Moment"))
@@ -49,11 +53,13 @@ class Verbindungsart(Wahl):
     @property
     def paarung(self) -> Paarung:
         return {Verbindungsart.FAHNENBLECH: Paarung.STAHL_STAHL,
+                Verbindungsart.KNOTENBLECH: Paarung.STAHL_STAHL,
                 Verbindungsart.SCHLITZBLECH: Paarung.STAHL_HOLZ,
                 Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON}[self]
 
 
 #: Je Art ihre Klasse im Rechenwerk.
 ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fahnenblech,
+                                                 Verbindungsart.KNOTENBLECH: Knotenblech,
                                                  Verbindungsart.SCHLITZBLECH: Schlitzblech,
                                                  Verbindungsart.STUETZENFUSS: Stuetzenfuss}

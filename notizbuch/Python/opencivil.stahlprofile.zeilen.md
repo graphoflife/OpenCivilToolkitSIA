@@ -1,5 +1,5 @@
 ---
-erzeugt: 6f015200a766
+erzeugt: 8b7f3fd9eae8
 art: modul
 tags: [modul]
 ---
@@ -26,7 +26,12 @@ nicht: ihre Groessen kommen aus dem Katalog «Hollow Structural Sections» von
 ArcelorMittal Tubular Products Europe, 2024, Rohre nach EN 10210 – jede
 Wanddicke, die er fuer ein Mass h × b als lieferbar zeigt (geholt am
 2026-11-27 mit Erlaubnis des Benutzers). L, INP, T und HEAA hat der Benutzer
-am 2026-11-27 zurueckgestellt; sie stehen im Notizbuch unter TODO.
+am 2026-11-27 zurueckgestellt; INP, T und HEAA stehen im Notizbuch unter TODO.
+
+Die Winkel kamen mit den Verbindungen dazu (Benutzer, 2026-12-22): die Masse
+aus dem «Orange Book» von ArcelorMittal, orangebook.arcelormittal.com, Tafeln
+der gleich- und der ungleichschenkligen L, als Webseite gelesen am 2026-12-23.
+Von den ungleichschenkligen stehen nur die da, die es dort gibt.
 
 ## Konstanten
 
@@ -36,7 +41,9 @@ am 2026-11-27 zurueckgestellt; sie stehen im Notizbuch unter TODO.
 - `RRK = '\n 20 20 2\n 25 25 2\n 25 25 2.5\n 25 25 3\n 30 30 2\n 30 30 2.5\n 3…` – RRK: h, b, t – erst die quadratischen, dann die rechteckigen.
 - `RRW = '\n 80 80 5 6 6.3 7.1 8 10 12 12.5\n 90 90 5 6 6.3 7.1 8 10 12 12.5\n…` – RRW: h, b und dahinter jede lieferbare Wanddicke t – je Zeile, wie im Katalog: erst die quadratischen, dann die rechteckigen.
 - `ROR = '\n 21.3 2.3\n 21.3 2.6\n 21.3 3.2\n 26.9 2.3\n 26.9 2.6\n 26.9 3.2\n…` – ROR: D, t.
+- `WINKEL = '\n 40 40 4 6 3\n 45 45 4.5 7 3.5\n 45 45 5 7 3.5\n 50 50 5 7 3.5\n 5…` – Winkel: h, b, t, r_1 zwischen den Schenkeln, r_2 an den Spitzen.
 
 ## Gebraucht von
 
 - [[opencivil.stahlprofile.tabelle]]
+- [[opencivil.stahlprofile.winkel]]

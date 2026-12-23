@@ -1,6 +1,7 @@
 /**
  * vb_maske.js -- was die Masken aller Arten einer Verbindung teilen: die
- * Schalter aus dem Katalog, die Wahl eines I-Profils und die Hilfe ihrer Kapitel.
+ * Schalter aus dem Katalog, die Wahl eines I-Profils und der Schrauben und die
+ * Hilfe ihrer Kapitel.
  */
 
 import { feld, wahlBlock, wahlSchalter } from './bausteine.js';
@@ -21,3 +22,13 @@ export const profilZeilen = (profil, setzen) => [
   wahlBlock(t('Reihe'), reihenSchalter(profil, setzen, '', katalog('verbindung', 'reihen'))),
   ...groessenZeilen(profil, setzen, feld),
 ];
+
+/** Welche Schrauben: Grösse, Festigkeitsklasse und was in der Scherfuge liegt. */
+export function schraubenwahl(s, aendern) {
+  const setzen = (schluessel) => (w) => aendern((x) => { x[schluessel] = w; });
+  return [
+    wahlBlock(t('Grösse'), schalter('groessen', s.groesse, setzen('groesse'), t('Der Durchmesser der Schrauben'))),
+    wahlBlock(t('Festigkeitsklasse'), schalter('klassen', s.klasse, setzen('klasse'), t('Die Festigkeitsklasse der Schrauben'))),
+    wahlBlock(t('In der Scherfuge'), schalter('fugen', s.fuge, setzen('fuge'), t('Welcher Teil der Schraube abschert'))),
+  ];
+}

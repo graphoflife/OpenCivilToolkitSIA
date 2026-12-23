@@ -410,7 +410,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `pfahl/` | ein Einzelpfahl nach SIA 267:2013, Kapitel 9: Bohr- oder Mikropfahl in seinen Schichten, der äussere Widerstand aus Mantel und Fuss oder aus Versuchen, der innere aus dem Querschnitt, je auf Druck und Zug; die Steifigkeit als gebetteter Stab (`steifigkeit`, `bettung`): Federn am Kopf und Verläufe über die Tiefe; der äussere Widerstand quer (`quer`, `erdwiderstand`): Erdwiderstand, Bruchmechanismen und die Bettungskraft |
 | `erddruck/` | eine Wand und ihr Erddruck: die Schichten aus dem Profil ihrer Böden, je Ursache der Verlauf über die Tiefe und die Resultierende, die Bemessungswerte und der Gleitkeil (`wand`), im Rechenwerk mit den Bemessungswerten als Kennzahlen (`werk`), die Hilfe je Kapitel (`hilfe`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
 | `stuetzmauer/` | eine Stützmauer nach SIA 267:2013 und SIA 262:2025, je Meter: die Form je Bauart – Winkelstützmauer oder Schwergewichtsmauer –, was sie wiegt und was an Boden auf ihr liegt (`geometrie`), der Erddruck auf die gedachte Ebene oder die Rückseite, Wasser und Auftrieb und die Kräfte an der Sohle je Fall mit seinen Beiwerten (`kraefte`), Kippen und Kern (`baugrund`), die Bewehrung und was in Wand und Fussplatte wirkt (`schnitte`) mit den Nachweisen im Stahlbeton (`beton`), die Fugen der Schwergewichtsmauer (`fugen`) mit den Nachweisen im unbewehrten Beton (`unbewehrt`), im Rechenwerk (`bauteil`), was über ihrer Nachweistabelle steht (`uebersicht`), die Hilfe je Kapitel (`hilfe`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
-| `verbindungen/` | Verbindungen nach SIA 262:2025, SIA 263:2013 und SIA 265:2012: was eine Schraube, eine Kehlnaht und ein Stabdübel im Holz trägt (`mittel/`), die Kräfte im Schrauben- oder Stabdübelbild (`gruppe`), die Bausteine, aus denen jede Art besteht (`bausteine`), und die Nachweise, die nur diese Bausteine kennen, im Stahl (`nachweise`) und im Holz (`nachweise_holz`); je Art ihre Form, ihre Vorgaben und ihr Bild (`arten/`), bis jetzt das Fahnenblech, das Schlitzblech mit Stabdübeln und der Stützenfuss auf Beton (`fuss`, `nachweise_fuss`); die Formen des Bilds in mm (`zeichnung`), im Rechenwerk (`bauteil`), was über der Nachweistabelle steht (`uebersicht`) und die Hilfe je Kapitel (`hilfe`) |
+| `verbindungen/` | Verbindungen nach SIA 262:2025, SIA 263:2013 und SIA 265:2012: was eine Schraube, eine Kehlnaht und ein Stabdübel im Holz trägt (`mittel/`), die Kräfte im Schrauben- oder Stabdübelbild (`gruppe`), die Bausteine, aus denen jede Art besteht (`bausteine`), und die Nachweise, die nur diese Bausteine kennen, im Stahl (`nachweise`) und im Holz (`nachweise_holz`); je Art ihre Form, ihre Vorgaben und ihr Bild (`arten/`), bis jetzt das Fahnenblech, der Stab an einem Knotenblech, das Schlitzblech mit Stabdübeln und der Stützenfuss auf Beton (`fuss`, `nachweise_fuss`); die Formen des Bilds in mm (`zeichnung`), im Rechenwerk (`bauteil`), was über der Nachweistabelle steht (`uebersicht`) und die Hilfe je Kapitel (`hilfe`) |
 | `einwirkungen/` | die Schneelast eines Gebäudes nach SIA 261:2020, Kap. 5: auf dem Gelände, je Dachseite in den Lastmodellen 1 und 2, das Dreieck am Höhensprung, der Überhang am Dachrand und die ψ nach SIA 260 (`schnee`), im Rechenwerk mit den Lasten als Kennzahlen (`werk`), die Hilfe je Kapitel (`hilfe`) und die Herleitung (`herleitung`); die Windlast nach Kap. 6 und Anhang C: Staudruck, Drücke je Windrichtung und Gesamtkräfte (`wind`, `windherleitung`) mit den Tabellen 31 bis 41 (`windbeiwerte`); welche Last ein Stab oder eine Decke davon nimmt (`lastwahl`) |
 | `nachweis/linie` | Geometrie einer M-N-Linie, `Achse` als Wert |
 | `nachweis/handrechnung` | die von Hand nachrechenbaren Eckpunkte |
@@ -1103,13 +1103,19 @@ Strecke, die Resultierenden an ihrem Angriffspunkt und den Gleitkeil, den
 man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
 
 **Verbindungen:** zuerst wählt man, was verbunden wird, dann wie. Bis jetzt
-gibt es das Fahnenblech (Stahl–Stahl), das Schlitzblech mit Stabdübeln
-(Stahl–Holz) und den Stützenfuss (Stahl–Beton). Beim Wechsel behält jede Art ihre eigenen Masse. Was eine
-Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
+gibt es das Fahnenblech und den Stab an einem Knotenblech (Stahl–Stahl), das
+Schlitzblech mit Stabdübeln (Stahl–Holz) und den Stützenfuss (Stahl–Beton).
+Beim Wechsel behält jede Art ihre eigenen Masse. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
 ein oder nimmt sie, je Kombination der Tragsicherheit, von den Stabenden eines
 Balkensystems; beides steht nebeneinander. Was die Verbindung nicht aufnimmt,
 etwa ein Moment, hält sie rot an.
+
+Der Stab an einem Knotenblech nach SIA 263:2013: einer oder zwei Winkel oder
+Flachstähle eines Verbands, mit einer Reihe Schrauben, für Zug und Druck. Die
+Winkelprofile, 46 aus dem Programm von ArcelorMittal, gibt es nur hier: im
+Balkensystem und in der Querschnittsanalyse knickten sie zu günstig, weil ihre
+schwächste Achse schräg liegt.
 
 Das Schlitzblech nach SIA 265:2012 und SIA 263:2013: ein bis vier Bleche in
 Schlitzen eines Holzes, mit Stabdübeln ⌀8 bis ⌀30, für Zug, Druck, Querkraft

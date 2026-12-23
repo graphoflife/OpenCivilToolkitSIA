@@ -1,5 +1,5 @@
 ---
-erzeugt: 73eb8eed2d70
+erzeugt: 8090b5b67499
 art: modul
 tags: [modul]
 ---
@@ -25,4 +25,5 @@ ihrem Umriss – darum stehen sie in keinem der beiden Pakete (seit
 - [[opencivil.stahlprofile.formen]] – die Formen der Stahlprofile, mit ihren Formeln.
 - [[opencivil.stahlprofile.lage]] – ein Stahlprofil im gezeichneten Querschnitt.
 - [[opencivil.stahlprofile.tabelle]] – welche Stahlprofile es gibt, mit ihren Massen.
+- [[opencivil.stahlprofile.winkel]] – die Winkelprofile, für die Verbindungen.
 - [[opencivil.stahlprofile.zeilen]] – die Masse der Stahlprofile, Zeile fuer Zeile.

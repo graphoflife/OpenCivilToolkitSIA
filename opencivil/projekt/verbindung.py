@@ -17,7 +17,8 @@ M20 8.8 in Regelabständen und Kehlnähten von 6 mm, das Gelenk «beides»
 Schlitzblech von 8 mm mit 3 × 4 Stabdübeln ⌀12 aus S235 in Regelabständen.
 Eine HEB 200 auf einer Fussplatte 300 × 300 × 25 mm, 30 mm Mörtel mit
 f_ck = 50 N/mm² und ein Beton von 1.2 × 1.2 × 0.5 m; die Reibung mit μ = 0.20
-hält V, sonst eine Knagge HEB 100 von 130 mm.
+hält V, sonst eine Knagge HEB 100 von 130 mm. Ein L 80 × 80 × 8 mit drei M20
+8.8 an einem Knotenblech von 10 mm, unter 45° zur Naht.
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, Iterator, List, Tuple
 
-from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, MM, N_PRO_MM2, Groesse
+from opencivil.core.einheiten import EINHEITSLOS, GRAD, KN, KNM, MM, N_PRO_MM2, Groesse
 from opencivil.core.sprache import T, ohne_punkt
 from opencivil.material.holz import Feuchteklasse
 from opencivil.projekt.aus_system import VonStabendenEintrag
@@ -37,7 +38,11 @@ from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name, naechster_name
 from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import profil
-from opencivil.verbindungen.arten import ARTEN, Verbindungsart, schlitzblech as im_holz, stuetzenfuss as am_fuss
+from opencivil.stahlprofile.winkel import winkel
+from opencivil.verbindungen.arten import (
+    ARTEN, Verbindungsart, knotenblech as am_knoten, schlitzblech as im_holz,
+    stuetzenfuss as am_fuss,
+)
 from opencivil.verbindungen.arten.fahnenblech import (
     VORGABEN_BLECH, VORGABEN_SCHRAUBEN, Abstandswahl, Anschluss, Blechlage, Gelenk, Spalten,
 )
@@ -164,6 +169,72 @@ class FahnenblechEintrag(Artteil):
 
     def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
         return eintrag.traeger
+
+
+@dataclass
+class SchraubenreiheEintrag(Beschreibung):
+    """Eine Reihe Schrauben längs eines Stabs."""
+
+    VORGABEN = am_knoten.VORGABEN_SCHRAUBEN
+
+    groesse: Schraubengroesse = Schraubengroesse.M20
+    klasse: Festigkeitsklasse = Festigkeitsklasse.K8_8
+    fuge: Scherfuge = Scherfuge.GEWINDE
+    anzahl: int = bereich(3, heisst=T("Schrauben hintereinander"), ab=2, bis=10)
+    """Ab zwei: um eine einzige dreht sich der Stab."""
+
+    abstaende: Abstandswahl = Abstandswahl.REGEL
+    p_1: float = bereich(60.0, heisst=T("Abstand p_1"), einheit=MM, ueber=0.0)
+    e_1: float = bereich(40.0, heisst=T("Randabstand e_1"), einheit=MM, ueber=0.0)
+    e_K: float = bereich(40.0, heisst=T("Randabstand e_K"), einheit=MM, ueber=0.0)
+
+
+@dataclass
+class KnotenblechEintrag(Artteil):
+    """Ein Stab an seinem Knotenblech, mit den Schrauben."""
+
+    VORGABEN = am_knoten.VORGABEN_BLECH
+
+    stabform: am_knoten.Stabform = am_knoten.Stabform.WINKEL
+    winkel: str = "L 80 x 80 x 8"
+    schenkel: am_knoten.Schenkelwahl = am_knoten.Schenkelwahl.LANG
+    """Nur bei einem ungleichschenkligen Winkel gebraucht."""
+
+    stabzahl: am_knoten.Stabzahl = am_knoten.Stabzahl.EINER
+    linie: am_knoten.Systemlinie = am_knoten.Systemlinie.SCHWERACHSE
+    w: float = bereich(45.0, heisst=T("Wurzelmass w"), einheit=MM, ueber=0.0)
+    b_s: float = bereich(80.0, heisst=T("Breite b_s"), einheit=MM, ueber=0.0)
+    t_s: float = bereich(10.0, heisst=T("Dicke t_s"), einheit=MM, ueber=0.0, bis=40.0)
+    t: float = bereich(10.0, heisst=T("Dicke t"), einheit=MM, ueber=0.0, bis=40.0)
+    b_K: float = bereich(120.0, heisst=T("Breite b_K"), einheit=MM, ueber=0.0)
+    alpha: float = bereich(45.0, heisst=T("Winkel α"), einheit=GRAD, ab=20.0, bis=160.0)
+    g: float = bereich(60.0, heisst=T("Abstand g"), einheit=MM, ueber=0.0)
+    l_K: float = bereich(260.0, heisst=T("Länge l_K"), einheit=MM, ueber=0.0)
+    e_N: float = bereich(0.0, heisst=T("Versatz e_N"), einheit=MM)
+    a: float = bereich(4.0, heisst=T("Kehlnaht a"), einheit=MM, ueber=0.0)
+    f_uE: float = bereich(510.0, heisst=T("Schweissgut f_uE"), einheit=N_PRO_MM2, ueber=0.0)
+    schrauben: SchraubenreiheEintrag = teil(SchraubenreiheEintrag, heisst=T("Schrauben"))
+
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        return self.schrauben, self
+
+    @property
+    def ist_winkel(self) -> bool:
+        return self.stabform is am_knoten.Stabform.WINKEL
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        """Mit einem Winkel, den es gibt (:meth:`regeln_der_art`) -- oder ohne, als Flachstahl."""
+        s = self.schrauben
+        return {"stabform": self.stabform, "winkel": winkel(self.winkel) if self.ist_winkel else None,
+                "schenkel": self.schenkel, "stabzahl": self.stabzahl, "linie": self.linie,
+                "groesse": s.groesse, "klasse": s.klasse, "fuge": s.fuge, "abstaende": s.abstaende}
+
+    def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
+        if self.ist_winkel:
+            try:
+                winkel(self.winkel)
+            except KeyError as grund:
+                yield ProjektFehler(ohne_punkt(grund.args[0]), wo=wo, falsch=True)
 
 
 @dataclass
@@ -294,16 +365,19 @@ class VerbindungEintrag(BauteilEintrag):
     """Das Profil des Trägers, der angeschlossen wird."""
 
     stahl_traeger: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.FAHNENBLECH))
+    stahl_stab: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.KNOTENBLECH))
     tragend: str = "HEA 200"
     """Das Profil, das ihn trägt: die Stütze oder der Hauptträger."""
 
-    stahl_tragend: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.FAHNENBLECH))
+    stahl_tragend: str = materialfeld("baustahl", wirkt=wenn(
+        "art", Verbindungsart.FAHNENBLECH, Verbindungsart.KNOTENBLECH))
     stahl_blech: str = materialfeld("baustahl")
     holz: str = materialfeld("holz", wirkt=wenn("art", Verbindungsart.SCHLITZBLECH))
     stahl_stuetze: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.STUETZENFUSS))
     beton: str = materialfeld("beton", wirkt=wenn("art", Verbindungsart.STUETZENFUSS))
 
     fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T("Fahnenblech"))
+    knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T("Stab an Knotenblech"))
     schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T("Schlitzblech"))
     stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T("Stützenfuss"))
     beschreibung: str = ""
@@ -323,12 +397,15 @@ class VerbindungEintrag(BauteilEintrag):
         return getattr(self, self.art.value)
 
     def regeln(self, wo: str) -> Iterator[ProjektFehler]:
-        """Was die Art verlangt -- und ein Moment nur, wo sie eines trägt."""
+        """Was die Art verlangt -- und eine Querkraft oder ein Moment nur, wo sie es trägt."""
         yield from self.artteil.regeln_der_art(self, wo)
-        if ARTEN[self.art].MIT_MOMENT:
-            return
+        nimmt = ARTEN[self.art].NIMMT
         for k in self.kombinationen:
-            if k.aktiv and k.M:
+            if k.aktiv and k.V and "V" not in nimmt:
+                yield ProjektFehler(T("die Kombination «{name}» hat eine Querkraft von {V:g} kN – "
+                                      "diese Verbindung trägt keine", name=k.name, V=k.V),
+                                    wo=wo, falsch=True)
+            if k.aktiv and k.M and "M" not in nimmt:
                 yield ProjektFehler(T("die Kombination «{name}» hat ein Moment von {M:g} kNm – "
                                       "diese Verbindung trägt keines", name=k.name, M=k.M),
                                     wo=wo, falsch=True)
@@ -360,10 +437,16 @@ class VerbindungEintrag(BauteilEintrag):
             VerbindungskombinationEintrag(name=erster_name(T("Kombination"), sprache=sprache))])
 
     def kombination_anlegen(self, sprache: str = "de") -> VerbindungskombinationEintrag:
-        """«+ Kombination»: «Kombination 3» in ``sprache``, mit der Vorgabe ihrer Klasse."""
+        """
+        «+ Kombination»: «Kombination 3» in ``sprache``, mit der Vorgabe ihrer
+        Klasse -- wo die Art keine Querkraft trägt, zieht sie mit derselben Zahl.
+        """
         name = naechster_name(T("Kombination"), (k.name for k in self.kombinationen),
                               sprache=sprache)
-        return angehaengt(self.kombinationen, VerbindungskombinationEintrag(name=name))
+        neu = VerbindungskombinationEintrag(name=name)
+        if "V" not in ARTEN[self.art].NIMMT:
+            neu.V, neu.N = neu.N, neu.V
+        return angehaengt(self.kombinationen, neu)
 
     def fallnamen(self) -> List[Fallnamen]:
         """Die Namen der Kombinationen: jeder einmal, sonst träfen sich ihre Nachweise."""

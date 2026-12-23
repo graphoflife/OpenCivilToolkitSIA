@@ -11,8 +11,6 @@ SAETZE: Dict[str, str] = {
     "Am äussersten Punkt der Naht.": "Au point extrême [Naht:du].",
     "An der Naht": "À [Naht:le]",
     "Angaben zur Verbindung": "Données de l’assemblage",
-    "Anteil längs der Querkraft, aus V und M": "Composante le long [Querkraft:du], due à V et M",
-    "Anteil längs des Trägers, aus N und M": "Composante le long [Träger:du], due à N et M",
     "Auf halber Höhe des Trägers": "À mi-hauteur [Träger:du]",
     "Beide zusammen, linear": "Les deux ensemble, linéairement",
     "Beides": "Les deux",
@@ -250,8 +248,6 @@ SAETZE: Dict[str, str] = {
     "{blech}, in der Lochreihe": "{blech}, dans la file de trous",
     "{blech}: Biegung in der Lochreihe": "{blech} : [Biegung:sg] dans la file de trous",
     "{blech}: Fläche ohne die Löcher": "{blech} : aire sans les trous",
-    "{blech}: Lochleibung längs der Querkraft": "{blech} : [Lochleibung:sg] le long [Querkraft:du]",
-    "{blech}: Lochleibung längs des Trägers": "{blech} : [Lochleibung:sg] le long [Träger:du]",
     "{blech}: Widerstandsmoment ohne die Löcher": "{blech} : [Widerstandsmoment:sg] sans les trous",
     "{blech}: Zug in der Lochreihe": "{blech} : traction dans la file de trous",
     "{blech}: beide Richtungen zusammen": "{blech} : les deux directions ensemble",
@@ -864,4 +860,222 @@ SAETZE: Dict[str, str] = {
             " de [Mörtel:sg]. N et V s’appliquent à la face inférieure [Fussplatte:du]."),
     "Über Kontakt": "Par contact",
     "Über die Naht": "Par [Naht:le]",
+    "Abstand der Schrauben längs des Stabs": "Entraxe [Schraube:des] le long [Stab:du]",
+    "Abstand der Schrauben von der Schwerachse": "Distance [Schraube:des] à [Schwerachse:le]",
+    (
+        "An der Naht teilt sich N nach dem Winkel α: N · sin α quer zu ihr, N · cos α längs. Liegt"
+        " ihre Mitte neben der Systemlinie, kommt das Moment N · sin α · e_N dazu."):
+        (
+            "À [Naht:le], N se décompose selon l’angle α : N · sin α perpendiculairement, N · cos "
+            "α le long. Si son milieu est à côté [Systemlinie:du], [Moment:le] N · sin α · e_N s’y"
+            " ajoute."),
+    "Anteil längs des Stabs, aus N und M": "Part le long [Stab:du], due à N et M",
+    "Anteil quer zum Stab, aus V und M": "Part perpendiculaire [Stab:au], due à V et M",
+    "Auf den Schrauben": "Sur les [Schraube:pl]",
+    "Auf der Schwerachse": "Sur [Schwerachse:le]",
+    "Breite am Ende": "Largeur à l’extrémité",
+    "Breite des Blechs an seinem Ende, quer zum Stab":
+        "Largeur [Blech:du] à son extrémité, perpendiculairement [Stab:au]",
+    "Breite des Flachstahls": "Largeur du fer plat",
+    "Breite, die im Knotenblech an der hintersten Schraube trägt":
+        "Largeur qui porte dans [Knotenblech:le] au droit [Schraube:du] le plus en arrière",
+    "Das Knicken des Stabs.": "[Knicken:Le] [Stab:du].",
+    "Der Gurt oder die Stütze an der Naht.": "La membrure ou [Stütze:le] à [Naht:le].",
+    "Der Stab stösst mit einer Ecke an die Naht: g muss mindestens {ab:.0f} mm sein.":
+        "Un coin [Stab:du] bute contre [Naht:le] : g doit être d’au moins {ab:.0f} mm.",
+    "Der kürzere": "Le plus court",
+    "Der kürzere Schenkel liegt am Blech": "Le côté le plus court est contre [Blech:le]",
+    "Der längere": "Le plus long",
+    "Der längere Schenkel liegt am Blech": "Le côté le plus long est contre [Blech:le]",
+    "Dicke des Flachstahls": "Épaisseur du fer plat",
+    "Dicke des Knotenblechs": "Épaisseur [Knotenblech:du]",
+    "Die Biegung des Stabs, weil seine Schrauben neben der Schwerachse sitzen.":
+        "[Biegung:Le] [Stab:du], parce que ses [Schraube:pl] sont à côté [Schwerachse:du].",
+    (
+        "Die Kraft des Stabs liegt auf den Schrauben. Das Moment aus ihrem Abstand zur Schwerachse"
+        " gehört in den Nachweis des Stabs."):
+        (
+            "La force [Stab:du] passe par les [Schraube:pl]. [Moment:Le] dû à leur distance à "
+            "[Schwerachse:le] relève [Nachweis:du] [Stab:du]."),
+    (
+        "Die Kraft des Stabs liegt auf seiner Schwerachse. Die Schrauben sitzen daneben und tragen"
+        " dazu das Moment N · e_r."):
+        (
+            "La force [Stab:du] passe par son [Schwerachse:sg]. Les [Schraube:pl] sont à côté et "
+            "portent en plus [Moment:le] N · e_r."),
+    (
+        "Die Schrauben sitzen auf der Ausrundung des Winkels: das Wurzelmass w muss mindestens "
+        "{ab:.0f} mm sein."):
+        (
+            "Les [Schraube:pl] sont sur le congé [Winkelprofil:du] : la distance de trusquinage w "
+            "doit être d’au moins {ab:.0f} mm."),
+    "Die Schrauben sitzen in der Mitte": "Les [Schraube:pl] sont au milieu",
+    (
+        "Die Schrauben tragen dazu das Moment aus ihrem Abstand zur Schwerachse, auf der sicheren "
+        "Seite"):
+        (
+            "Les [Schraube:pl] portent en plus [Moment:le] dû à leur distance à [Schwerachse:le], "
+            "du côté de la sécurité"),
+    "Die Schrauben tragen nur N; das Moment trägt der Stab, in seinem eigenen Nachweis":
+        (
+            "Les [Schraube:pl] ne portent que N ; [Stab:le] porte [Moment:le], dans sa propre "
+            "[Nachweis:sg]"),
+    "Ein Schenkel liegt am Knotenblech": "Un côté est contre [Knotenblech:le]",
+    (
+        "Ein Winkel oder Flachstahl eines Verbands, mit einer Reihe Schrauben an einem "
+        "angeschweissten Blech: für Zug und Druck"):
+        (
+            "[Winkelprofil:Un] ou un fer plat d’un contreventement, avec une file de [Schraube:pl] "
+            "sur une [Blech:sg] soudée : pour la traction et la compression"),
+    "Ende des Stabs": "Extrémité [Stab:du]",
+    (
+        "Im Knotenblech bleibt neben der hintersten Schraube nichts, das trägt: mehr Schrauben "
+        "oder ein grösserer Abstand p_1 helfen."):
+        (
+            "Dans [Knotenblech:le], il ne reste rien qui porte à côté [Schraube:du] le plus en "
+            "arrière : plus de [Schraube:pl] ou un entraxe p_1 plus grand aident."),
+    "Knotenblech": "[Knotenblech:Sg]",
+    "Knotenblech und Naht": "[Knotenblech:Sg] et [Naht:sg]",
+    "Länge der Naht": "Longueur [Naht:du]",
+    "Längs der Naht [kN]": "Le long [Naht:du] [kN]",
+    "Naht bis Stab": "De [Naht:le] à [Stab:le]",
+    (
+        "Naht und Blech passen so nicht zusammen: das Blech muss neben dem Stab von der Naht bis "
+        "zu seinem Ende reichen."):
+        (
+            "[Naht:Le] et [Blech:le] ne vont pas ensemble ainsi : à côté [Stab:du], [Blech:le] "
+            "doit aller [Naht:du] à son extrémité."),
+    "Neben der Ausrundung muss der Schlüssel Platz haben":
+        "La clé doit avoir de la place à côté du congé",
+    "Null, wo die Systemlinie die Mitte der Naht trifft; positiv zum Stab hin":
+        "Zéro là où [Systemlinie:le] rencontre le milieu [Naht:du] ; positif vers [Stab:le]",
+    "Nur für Zug: unter Druck knickt er früh":
+        "Pour la traction seulement : en compression, il flambe tôt",
+    "Ob neben der Ausrundung des Winkels Platz für den Schlüssel ist.":
+        "S’il y a de la place pour la clé à côté du congé [Winkelprofil:du].",
+    "Quer zur Naht [kN]": "Perpendiculaire à [Naht:le] [kN]",
+    "Schraubenreihe": "File de [Schraube:pl]",
+    "Stahl an der Naht": "Acier à [Naht:le]",
+    "Systemlinie": "[Systemlinie:Sg]",
+    "Versatz der Naht": "Décalage [Naht:du]",
+    "Vom Rücken des Winkels zu den Schrauben": "Du dos [Winkelprofil:du] aux [Schraube:pl]",
+    "Vom Rücken des Winkels zu seiner Schwerachse":
+        "Du dos [Winkelprofil:du] à son [Schwerachse:sg]",
+    "Von der Naht zum Ende des Stabs, auf der Systemlinie":
+        "De [Naht:le] à l’extrémité [Stab:du], sur [Systemlinie:le]",
+    "Von der Systemlinie zur Mitte der Naht, längs der Naht":
+        "De [Systemlinie:le] au milieu [Naht:du], le long [Naht:du]",
+    "Winkel|stahlprofil": "[Winkelprofil:Sg]",
+    "Wurzelmass": "Distance de trusquinage",
+    "Zwei Stäbe": "Deux [Stab:pl]",
+    "an der Naht": "à [Naht:le]",
+    (
+        "der Gurt oder die Stütze, an die das Blech geschweisst ist. Das Bauteil selbst prüft die "
+        "App nicht"):
+        (
+            "la membrure ou [Stütze:le] à laquelle [Blech:le] est soudée. L’app ne vérifie pas cet"
+            " [Bauteil:sg] lui-même"),
+    (
+        "der Winkel zwischen Stab und Naht, und auf der Systemlinie der Abstand von der Naht bis "
+        "zum Stab"):
+        (
+            "l’angle entre [Stab:le] et [Naht:le], et sur [Systemlinie:le] la distance de "
+            "[Naht:le] à [Stab:le]"),
+    "der volle Querschnitt fliesst": "[Querschnitt:le] entière plastifie",
+    (
+        "die Linie des Stabs im Fachwerk. Auf der Schwerachse bekommen die Schrauben ein Moment "
+        "dazu, weil sie daneben sitzen: das ist die sichere Seite. Auf den Schrauben bekommt es "
+        "der Stab"):
+        (
+            "la ligne [Stab:du] dans [Fachwerk:le]. Sur [Schwerachse:le], les [Schraube:pl] "
+            "reçoivent en plus [Moment:un], car ils sont à côté : c’est le côté de la sécurité. "
+            "Sur les [Schraube:pl], c’est [Stab:le] qui le reçoit"),
+    (
+        "die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken von Stab und "
+        "Blech nicht und sagt es"):
+        (
+            "[Normalkraft:le], la traction est positive. En compression, l’app ne vérifie pas "
+            "[Knicken:le] [Stab:du] et [Blech:du], et le dit"),
+    "ein Block reisst aus dem Schenkel": "un bloc s’arrache du côté",
+    "im Streifen hinter den Schrauben": "dans la bande derrière les [Schraube:pl]",
+    "liegt die Mitte der Naht neben der Systemlinie, bekommt die Naht ein Moment":
+        "si le milieu [Naht:du] est à côté [Systemlinie:du], [Naht:le] reçoit [Moment:un]",
+    (
+        "mindestens zwei, damit sich der Stab nicht dreht. Mehr Schrauben machen auch den Streifen"
+        " breiter, der im Blech trägt"):
+        (
+            "au moins deux, pour que [Stab:le] ne tourne pas. Plus de [Schraube:pl] élargissent "
+            "aussi la bande qui porte dans [Blech:le]"),
+    "vom Ende des Stabs zur ersten Schraube": "de l’extrémité [Stab:du] au premier [Schraube:sg]",
+    (
+        "vom Rücken des Winkels zu den Schrauben; sie sitzen weit genug neben der Ausrundung, dass"
+        " der Schlüssel Platz hat"):
+        (
+            "du dos [Winkelprofil:du] aux [Schraube:pl] ; ils sont assez loin du congé pour que la"
+            " clé ait de la place"),
+    "von Schraube zu Schraube, längs des Stabs":
+        "de [Schraube:sg] à [Schraube:sg], le long [Stab:du]",
+    "von der letzten Schraube zum Ende des Blechs":
+        "du dernier [Schraube:sg] à l’extrémité [Blech:du]",
+    "{blech}: Kraft in einem von {anzahl}": "{blech} : force dans l’un des {anzahl}",
+    "{blech}: Lochleibung längs des Stabs": "{blech} : [Lochleibung:sg] le long [Stab:du]",
+    "{blech}: Lochleibung quer zum Stab":
+        "{blech} : [Lochleibung:sg] perpendiculairement [Stab:au]",
+    "Auf einer Seite des Blechs: jede Schraube schert einmal ab":
+        "D’un côté [Blech:du] : chaque [Schraube:sg] travaille en simple [Schub:sg]",
+    "Beidseits des Blechs: jede Schraube schert zweimal ab":
+        "Des deux côtés [Blech:du] : chaque [Schraube:sg] travaille en double [Schub:sg]",
+    (
+        "Die Schrauben klemmen {dicke:.0f} mm, mehr als fünfmal ihren Durchmesser: dann braucht es"
+        " vorgespannte hochfeste ({stelle})."):
+        (
+            "Les [Schraube:pl] serrent {dicke:.0f} mm, plus de cinq fois leur diamètre : il en "
+            "faut alors à haute [Widerstand:sg], précontraints ({stelle})."),
+    (
+        "Eine Schraube liegt nur {ist:.0f} mm vom Rand des Knotenblechs, mindestens sind es "
+        "{ab:.0f} mm ({stelle}). Ein breiteres Blech oder eine längere Naht hilft."):
+        (
+            "[Schraube:Un] n’est qu’à {ist:.0f} mm du [Rand:sg] [Knotenblech:du] ; le minimum est "
+            "{ab:.0f} mm ({stelle}). Une [Blech:sg] plus large ou une [Naht:sg] plus longue aide."),
+    (
+        "Im Knotenblech breitet sich die Kraft ab der vordersten Schraube unter 30° aus, höchstens"
+        " bis zum näheren Rand; c ist der Abstand bis dorthin."):
+        (
+            "Dans [Knotenblech:le], la force se diffuse à 30° depuis [Schraube:le] le plus en "
+            "avant, au plus jusqu’[Rand:au] le plus proche ; c est la distance jusque-là."),
+    "Kraft je Scherfuge": "Force par plan de [Schub:sg]",
+    "M16 bis M24 in 8.8, das Gewinde in der Scherfuge, in einer Reihe längs des Stabs":
+        "M16 à M24 en 8.8, le filetage dans le plan de [Schub:sg], en une file le long [Stab:du]",
+    "Randabstand zum Ende des Stabs": "Distance au [Rand:sg], à l’extrémité [Stab:du]",
+    "Riss durch die hinterste Schraube": "[Bruch:Sg] à travers [Schraube:le] le plus en arrière",
+    "Riss durch die vorderste Schraube": "[Bruch:Sg] à travers [Schraube:le] le plus en avant",
+    "Schnitt durch die Schrauben": "[Schnitt:Sg] à travers les [Schraube:pl]",
+    "Winkel zwischen Stab und Naht": "Inclinaison entre [Stab:le] et [Naht:le]",
+    (
+        "beidseits des Blechs: die Schrauben scheren zweimal ab, und nichts sitzt neben der Mitte "
+        "des Blechs"):
+        (
+            "des deux côtés [Blech:du] : les [Schraube:pl] travaillent en double [Schub:sg], et "
+            "rien n’est décalé du milieu [Blech:du]"),
+    "je Kombination die Bemessungswerte der Kraft im Stab":
+        "par combinaison, [Bemessungswert:les] de la force dans [Stab:le]",
+    (
+        "so breit ist das Blech an seinem Ende, und so lang die Naht; dazwischen sind die Ränder "
+        "gerade"):
+        (
+            "la largeur [Blech:du] à son extrémité, et la longueur [Naht:du] ; entre les deux, "
+            "[Rand:les] sont droits"),
+    (
+        "{stab} an einem Knotenblech von {t:.0f} mm, mit {n} Schrauben {schraube} hintereinander, "
+        "einschnittig."):
+        (
+            "{stab} sur [Knotenblech:un] de {t:.0f} mm, avec {n} [Schraube:pl] {schraube} en file,"
+            " en simple [Schub:sg]."),
+    (
+        "{stab} beidseits eines Knotenblechs von {t:.0f} mm, mit {n} Schrauben {schraube} "
+        "hintereinander, zweischnittig."):
+        (
+            "{stab} des deux côtés d’[Knotenblech:un] de {t:.0f} mm, avec {n} [Schraube:pl] "
+            "{schraube} en file, en double [Schub:sg]."),
+    "Winkel zur Naht": "Inclinaison sur [Naht:le]",
 }

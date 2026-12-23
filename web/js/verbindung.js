@@ -5,9 +5,9 @@
  *
  *     Verbindung Bezeichnung und Beschreibung
  *     Eingaben   je eine Kachel: was verbunden wird und wie, die Kacheln der
- *                gewählten Art (vb_fahnenblech.js, vb_schlitzblech.js,
- *                vb_stuetzenfuss.js), die Kombinationen von Hand und die aus
- *                einem Balkensystem (vb_aus_system.js)
+ *                gewählten Art (vb_fahnenblech.js, vb_knotenblech.js,
+ *                vb_schlitzblech.js, vb_stuetzenfuss.js), die Kombinationen
+ *                von Hand und die aus einem Balkensystem (vb_aus_system.js)
  *
  * Die Stellungen der Schalter und die Hilfe kommen aus dem Kern
  * (`katalog.verbindung`). Die Masse einer Art stehen im Eintrag unter ihrem
@@ -26,6 +26,7 @@ import { dauerSchalter } from './qa_fallteile.js';
 import { t } from './sprache.js';
 import { ausSystem } from './vb_aus_system.js';
 import { fahnenblechKacheln, fahnenblechKurztext } from './vb_fahnenblech.js';
+import { knotenblechKacheln, knotenblechKurztext } from './vb_knotenblech.js';
 import { hilfeVon } from './vb_maske.js';
 import { schlitzblechKacheln, schlitzblechKurztext } from './vb_schlitzblech.js';
 import { stuetzenfussKacheln, stuetzenfussKurztext } from './vb_stuetzenfuss.js';
@@ -34,6 +35,7 @@ import { eintragAendern, feldangabe, katalog, kernTat } from './zustand.js';
 /** Je Art, was in der Liste links steht, und ihre Kacheln. */
 const ARTEN = {
   fahnenblech: { kurztext: fahnenblechKurztext, kacheln: fahnenblechKacheln },
+  knotenblech: { kurztext: knotenblechKurztext, kacheln: knotenblechKacheln },
   schlitzblech: { kurztext: schlitzblechKurztext, kacheln: schlitzblechKacheln },
   stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },
 };
@@ -63,19 +65,17 @@ function artwahl(e, aendern) {
 }
 
 /**
- * Die Kombinationen: je eine Zeile mit V, N und, wo die Art eines trägt, M --
- * auch sonst, solange eine Kombination eines hat: es muss sich löschen lassen.
+ * Die Kombinationen: je eine Zeile mit dem, was die Art von V, N und M trägt --
+ * und mit dem, was eine Kombination sonst hat: es muss sich löschen lassen.
  * Am Holz dazu, ob sie stossartig ist. «+ Kombination» legt der Kern an.
  */
 function kombinationen(e) {
   const klasse = 'verbindungskombination';
-  const mitMoment = katalog('verbindung', 'mit_moment').includes(e.art)
-    || e.kombinationen.some((k) => k.M);
   const zahlen = [
     ['V', t('Querkraft am Gelenk')],
     ['N', t('Normalkraft, Zug positiv')],
-    ...(mitMoment ? [['M', t('Moment am Gelenk, mit Zug unten positiv')]] : []),
-  ];
+    ['M', t('Moment am Gelenk, mit Zug unten positiv')],
+  ].filter(([z]) => katalog('verbindung', 'nimmt', e.art).includes(z) || e.kombinationen.some((k) => k[z]));
   const zeile = (k, i) => {
     const aendern = (veraenderer) => eintragAendern(e.kennung, (x) => veraenderer(x.kombinationen[i]));
     return fallzeile({

@@ -75,4 +75,5 @@ SAETZE: Dict[str, str] = {
     "gespiegelt": "mirrored",
     "um {grad}° gedreht": "rotated by {grad}°",
     "einseitig": "one side",
+    "Einen Winkel «{name}» gibt es nicht.": "There is no [Winkelprofil:sg] “{name}”.",
 }

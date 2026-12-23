@@ -141,7 +141,13 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       «superficie di taglio», weil das Lexikon «piano» für das Geschoss
       braucht. «Regelabstände» heissen “usual distances”, «distances
       usuelles», «distanze usuali»; das Schweissgut “weld metal”, «métal
-      d’apport», «metallo d’apporto».
+      d’apport», «metallo d’apporto». Knotenblech ist “gusset plate”,
+      «gousset», «fazzoletto»; Winkelprofil “angle section”, «cornière»,
+      «profilo angolare»; Schwerachse “centroidal axis”, «axe de gravité», «asse
+      baricentrico»; Systemlinie “system line”, «ligne de système», «linea di
+      sistema»; Wurzelmass “gauge”, «distance de trusquinage», «distanza di
+      truschino». Der Schenkel heisst fr «côté», it «lato», weil das Lexikon
+      «aile» und «ala» für den Flansch braucht. Keiner ist nachgeschlagen.
       Die Schwergewichtsmauer ist “gravity wall”, «mur-poids», «muro a
       gravità»; die Betonierfuge “construction joint”, «joint de
       bétonnage», «giunto di ripresa»; die Haftung in der Fuge “adhesion”, «adhérence», «adesione»; das Klaffen “opening”, «ouverture»,

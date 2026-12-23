@@ -1,5 +1,5 @@
 ---
-erzeugt: 9e1ddcb92cd2
+erzeugt: 56cea1e4c9bf
 art: modul
 tags: [modul]
 ---
@@ -444,6 +444,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.stahlprofile.formen]]
 - [[opencivil.stahlprofile.lage]]
 - [[opencivil.stahlprofile.tabelle]]
+- [[opencivil.stahlprofile.winkel]]
 - [[opencivil.stuetzmauer.baugrund]]
 - [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.stuetzmauer.beton]]
@@ -458,6 +459,8 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
+- [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.knotenblech_bild]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schlitzblech_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]

@@ -47,7 +47,8 @@ from opencivil.material.holz import HOLZSORTEN, TABELLE_4, Feuchteklasse, Holzar
 from opencivil.verbindungen import nachweise as am_blech, nachweise_holz as am_holz
 from opencivil.verbindungen.arten import schlitzblech_bild
 from opencivil.verbindungen.bausteine import (
-    Bausteine, Blechschnitt, Holzanschluss, Lochblech, Schraubengruppe, Wirkung, risse_am_ende,
+    Bausteine, Blechschnitt, Holzanschluss, Lochblech, Schraubengruppe, Wirkung, am_gelenk,
+    risse_am_ende,
 )
 from opencivil.verbindungen.bauteil import (
     Kraftspalte, Verbindung, Verbindungsbefund, Verbindungskombination,
@@ -351,7 +352,7 @@ class Form:
                           hoehe=self.h_p)
         return Bausteine(
             gruppe=Schraubengruppe(self.stift, self.bild, (blech,)),
-            schnitt=Blechschnitt("blech", self.t, self.h_p),
+            schnitte=(Blechschnitt("blech", self.t, self.h_p),),
             holz=Holzanschluss(self.stift, self.bild, self.lagen, self.h, self.versatz, self.a_3,
                                laubholz=holzart is Holzart.LAUBHOLZ,
                                brettschicht=holzart is Holzart.BRETTSCHICHTHOLZ,
@@ -368,9 +369,9 @@ class Form:
         in seinen Löchern und am Gelenk.
         """
         s = self.kraefte(k)
-        am_gelenk = s._replace(M=k.M.si + k.N.si * self.versatz)
-        return Wirkung(*(Schnittkraefte(*(je_blech * x for x in teil)) for teil in (s, am_gelenk)),
-                       holz=s)
+        schrauben, naht = (Schnittkraefte(*(je_blech * x for x in teil))
+                           for teil in (s, s._replace(M=k.M.si + k.N.si * self.versatz)))
+        return Wirkung(schrauben, naht, am_gelenk(schrauben, naht), holz=s)
 
 
 # ===========================================================================
@@ -393,7 +394,7 @@ class Schlitzblech(Verbindung):
         Kraftspalte(Mathe(r"N_{Ed}\ [\mathrm{kN}]"), lambda w: w.holz.N),
         Kraftspalte(T("M in den Stabdübeln [kNm]"), lambda w: w.holz.M, 2),
     )
-    MIT_MOMENT = True
+    NIMMT = ("V", "N", "M")
 
     # Die Wahlen, wie die Grundlage sie setzt.
     groesse: Stabduebelgroesse

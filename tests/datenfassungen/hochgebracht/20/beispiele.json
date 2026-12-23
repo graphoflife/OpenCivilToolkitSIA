@@ -1,5 +1,5 @@
 {
-  "datenfassung": 21,
+  "datenfassung": 22,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2379,6 +2379,7 @@
           "art": "fahnenblech",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -2406,6 +2407,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -2480,6 +2509,7 @@
           "art": "fahnenblech",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -2507,6 +2537,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -2581,6 +2639,7 @@
           "art": "schlitzblech",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -2608,6 +2667,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -2682,6 +2769,7 @@
           "art": "stuetzenfuss",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -2709,6 +2797,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -14033,6 +14149,7 @@
           "art": "fahnenblech",
           "traeger": "IPE 360",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "IPE 500",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -14060,6 +14177,34 @@
               "e_1": 35.0,
               "e_2": 45.0,
               "e_T": 45.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -14142,6 +14287,7 @@
           "art": "fahnenblech",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -14169,6 +14315,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -14243,6 +14417,7 @@
           "art": "fahnenblech",
           "traeger": "IPE 240",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEB 260",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -14270,6 +14445,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -14344,6 +14547,7 @@
           "art": "fahnenblech",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -14371,6 +14575,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -14445,6 +14677,7 @@
           "art": "fahnenblech",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -14472,6 +14705,34 @@
               "e_1": 40.0,
               "e_2": 20.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -14546,6 +14807,7 @@
           "art": "schlitzblech",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -14573,6 +14835,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -14647,6 +14937,7 @@
           "art": "schlitzblech",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -14674,6 +14965,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -14748,6 +15067,7 @@
           "art": "schlitzblech",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -14775,6 +15095,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -14849,6 +15197,7 @@
           "art": "schlitzblech",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -14876,6 +15225,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -14958,6 +15335,7 @@
           "art": "schlitzblech",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -14985,6 +15363,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -15059,6 +15465,7 @@
           "art": "schlitzblech",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -15086,6 +15493,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -15160,6 +15595,7 @@
           "art": "schlitzblech",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -15187,6 +15623,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -15261,6 +15725,7 @@
           "art": "stuetzenfuss",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -15288,6 +15753,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -15370,6 +15863,7 @@
           "art": "stuetzenfuss",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -15397,6 +15891,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -15471,6 +15993,7 @@
           "art": "stuetzenfuss",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -15498,6 +16021,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -15572,6 +16123,7 @@
           "art": "stuetzenfuss",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -15599,6 +16151,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {
@@ -15673,6 +16253,7 @@
           "art": "stuetzenfuss",
           "traeger": "IPE 300",
           "stahl_traeger": "st1",
+          "stahl_stab": "",
           "tragend": "HEA 200",
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
@@ -15700,6 +16281,34 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "knotenblech": {
+            "stabform": "winkel",
+            "winkel": "L 80 x 80 x 8",
+            "schenkel": "lang",
+            "stabzahl": "einer",
+            "linie": "schwerachse",
+            "w": 45.0,
+            "b_s": 80.0,
+            "t_s": 10.0,
+            "t": 10.0,
+            "b_K": 120.0,
+            "alpha": 45.0,
+            "g": 60.0,
+            "l_K": 260.0,
+            "e_N": 0.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "anzahl": 3,
+              "abstaende": "regel",
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_K": 40.0
             }
           },
           "schlitzblech": {

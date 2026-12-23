@@ -22,10 +22,12 @@ from opencivil.projekt import Aufbau
 from opencivil.projekt.verbindung import VerbindungEintrag
 from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import PROFILREIHEN
-from opencivil.verbindungen.arten import ARTEN, Paarung, schlitzblech, stuetzenfuss
+from opencivil.stahlprofile.winkel import WINKEL
+from opencivil.verbindungen.arten import ARTEN, Paarung, knotenblech, schlitzblech, stuetzenfuss
 from opencivil.verbindungen.arten.fahnenblech import (
     Abstandswahl, Anschluss, Blechlage, Fahnenblech, Gelenk, Spalten,
 )
+from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.bauteil import Verbindungsbefund
@@ -72,7 +74,7 @@ def _aus_system(teil: Any) -> Optional[Dict[str, Any]]:
     if von is None:
         return None
     return {"wahl": teil.eintrag.von_stabenden.als_dict(), "hinweise": von.hinweise,
-            "anzahl": len(von.kraefte), "mit_moment": von.mit_moment,
+            "anzahl": len(von.kraefte), "nimmt": list(von.nimmt),
             "kraefte": [{"name": name, **{z: getattr(k, z) / 1e3 for z in ("V", "N", "M")}}
                         for name, k in von.aeusserste()]}
 
@@ -105,6 +107,17 @@ def _an_schrauben(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     return zeilen
 
 
+def _am_knoten(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    zeilen = [zeile(T("Die strichpunktierte Linie ist die Systemlinie. An der hintersten Schraube "
+                      "trägt das Knotenblech auf der Breite {b}.",
+                      b=zahlformel("b_{eff}", si(befund.form.b_eff * 1e3, MM), MM, 0)))]
+    werte = _am_meisten(verbindung, befund, lambda w: w.schrauben)
+    if werte:
+        zeilen.append(zeile(T("Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den "
+                              "Schrauben.", **werte)))
+    return zeilen
+
+
 def _am_holz(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     f = befund.form
     zeilen = [zeile(T("Der Hebelarm vom Gelenk zu den Stabdübeln ist {z}.",
@@ -127,7 +140,7 @@ def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
 
 #: Je Art, was unter ihrem Bild steht.
 _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
-    Fahnenblech: _an_schrauben, Schlitzblech: _am_holz, Stuetzenfuss: _am_fuss}
+    Fahnenblech: _an_schrauben, Knotenblech: _am_knoten, Schlitzblech: _am_holz, Stuetzenfuss: _am_fuss}
 
 
 def katalog() -> Dict[str, Any]:
@@ -148,6 +161,11 @@ def katalog() -> Dict[str, Any]:
         "spalten": stellungen(Spalten),
         "abstaende": stellungen(Abstandswahl),
         "reihen": [r.kurz for r in PROFILREIHEN if r.form is I_PROFIL],
+        "stabformen": stellungen(knotenblech.Stabform),
+        "stabzahlen": stellungen(knotenblech.Stabzahl),
+        "schenkel": stellungen(knotenblech.Schenkelwahl),
+        "systemlinien": stellungen(knotenblech.Systemlinie),
+        "winkel": [{"name": w.name, "ungleich": not w.gleichschenklig} for w in WINKEL.values()],
         "stabduebel": stellungen(Stabduebelgroesse),
         "holzabstaende": stellungen(schlitzblech.Abstandswahl),
         "blechzahlen": stellungen(schlitzblech.Blechzahl),
@@ -157,6 +175,6 @@ def katalog() -> Dict[str, Any]:
         "druckwege": stellungen(stuetzenfuss.Druckweg),
         "querrichtungen": stellungen(stuetzenfuss.Querrichtung, bild="vb-richtung"),
         "schubwege": stellungen(stuetzenfuss.Schubweg, bild="vb-schub"),
-        "mit_moment": [a.value for a, klasse in ARTEN.items() if klasse.MIT_MOMENT],
+        "nimmt": {a.value: list(klasse.NIMMT) for a, klasse in ARTEN.items()},
         "hilfe": HILFE,
     }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 40c6f4635ade
+erzeugt: e8bd3bda2c3c
 art: modul
 tags: [modul]
 ---
@@ -45,7 +45,7 @@ class VonStabenden
 Was eine Verbindung aus ihrem Balkensystem nahm – oder warum nichts.
 
 - `system: str` – Sein Name; leer, wenn es das System nicht mehr gibt.
-- `mit_moment: bool` – Ob die Verbindung ein Moment nimmt.
+- `nimmt: Tuple[str, ...]` – Ob die Verbindung ein Moment nimmt.
 - `kraefte: List[Tuple[str, Endkraefte]] = field(default_factory=list)` – Je Kombination und Ende die Kräfte, mit ihrem Namen – eindeutig in der Verbindung.
 - `ohne: str = ''` – Warum keine Kombination kommt, ein Satz – leer, wenn eine kommt.
 - `hinweise: List[str] = field(default_factory=list)` – Was dazu grau dasteht, je ein Satz: warum keine kommt, welcher Stab fehlt, ein anderes Profil.
@@ -105,7 +105,7 @@ Welche Querkraft eines Stabs mit diesem Querschnitt die Verbindung nimmt – sie
 ### _alles_getragen
 
 ```python
-def _alles_getragen(kraefte: List[Endkraefte], mit_moment: bool, wo: str) -> None
+def _alles_getragen(kraefte: List[Endkraefte], nimmt: Sequence[str], wo: str) -> None
 ```
 
 Wirft rot, wo an einem Ende etwas wirkt, das die Verbindung nicht aufnimmt – das Grösste.

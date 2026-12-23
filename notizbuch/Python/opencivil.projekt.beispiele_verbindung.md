@@ -1,5 +1,5 @@
 ---
-erzeugt: 8ce59b266cbc
+erzeugt: 020837fa2bbb
 art: modul
 tags: [modul]
 ---
@@ -30,8 +30,21 @@ Zug, das Blech über der Mitte. Ein Träger am Steg einer Stütze unter
 Druck: das Knicken des Blechs ist nicht geprüft, und mit dem Gelenk in den
 Schrauben auch die Biegung im Steg der Stütze nicht. Ein
 Anschluss mit zu wenigen und zu dünnen Schrauben. Und einer, dessen
-Schrauben zu nah am Rand stehen. Danach die Schlitzbleche
+Schrauben zu nah am Rand stehen. Danach die Stäbe an
+Knotenblechen ([[opencivil.projekt.beispiele_verbindung#_knotenbleche|_knotenbleche]]), die Schlitzbleche
 ([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]) und die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]).
+
+### _knotenbleche
+
+```python
+def _knotenbleche(p: Projekt) -> None
+```
+
+Zwei Winkel beidseits des Blechs, die Naht neben der Systemlinie. Ein
+ungleichschenkliger mit dem kürzeren Schenkel am Blech unter Druck, die
+Kraft auf den Schrauben: das Knicken des Blechs bleibt offen. Ein
+Flachstahl mit dicken Blechen zwischen dünnen Schrauben. Ein Winkel mit
+zu wenigen Schrauben, und einer, der an die Naht stösst.
 
 ### _schlitzbleche
 

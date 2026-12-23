@@ -3,7 +3,7 @@
  *
  * Ein ebenes oder räumliches Balkensystem und die Enden seiner Stäbe, an
  * denen diese Verbindung sitzt. Je Kombination der Tragsicherheit nimmt der
- * Kern dort V, N und, wo die Verbindung eines trägt, M; jede ist eine
+ * Kern dort, was die Verbindung von V, N und M trägt; jede ist eine
  * Kombination neben denen von Hand (opencivil/projekt/aufbau/von_stabenden.py).
  * Was daraus wird, sagt der Kern (`zeichendaten`); hier steht es nur da, und
  * nur, solange es zur jetzigen Wahl gehört.
@@ -69,7 +69,7 @@ function ergebnis(e, d) {
       el('p.hinweis', { text: t('Die Kräfte stehen da, sobald die Verbindung rechnet.') }),
     ] : [el('p.hinweis', { text: t('Wird gerechnet …') })];
   }
-  const spalten = [['V', 'V [kN]'], ['N', 'N [kN]'], ...(d.mit_moment ? [['M', 'M [kNm]']] : [])];
+  const spalten = d.nimmt.map((z) => [z, `${z} [${z === 'M' ? 'kNm' : 'kN'}]`]);
   return [
     ...d.hinweise.map((text) => el('p.hinweis', { text })),
     d.kraefte.length ? tabelle([t('Kombination'), ...spalten.map(([, kopf]) => kopf)],

@@ -11,8 +11,6 @@ SAETZE: Dict[str, str] = {
     "Am äussersten Punkt der Naht.": "At the outermost point of the [Naht:sg].",
     "An der Naht": "At the [Naht:sg]",
     "Angaben zur Verbindung": "Data for the connection",
-    "Anteil längs der Querkraft, aus V und M": "Component along the [Querkraft:sg], from V and M",
-    "Anteil längs des Trägers, aus N und M": "Component along the [Träger:sg], from N and M",
     "Auf halber Höhe des Trägers": "At mid-height of the [Träger:sg]",
     "Beide zusammen, linear": "Both together, linearly",
     "Beides": "Both",
@@ -220,9 +218,6 @@ SAETZE: Dict[str, str] = {
     "zwischen den Schrauben: übereinander und nebeneinander":
         "between the [Schraube:pl]: one above the other and side by side",
     "{blech}: Fläche ohne die Löcher": "{blech}: area without the holes",
-    "{blech}: Lochleibung längs der Querkraft":
-        "{blech}: [Lochleibung:sg] along the [Querkraft:sg]",
-    "{blech}: Lochleibung längs des Trägers": "{blech}: [Lochleibung:sg] along the [Träger:sg]",
     "{blech}: Widerstandsmoment ohne die Löcher":
         "{blech}: [Widerstandsmoment:sg] without the holes",
     "{blech}: beide Richtungen zusammen": "{blech}: both directions together",
@@ -869,4 +864,230 @@ SAETZE: Dict[str, str] = {
             "[Mörtel:sg]. N and V apply at the underside of the [Fussplatte:sg]."),
     "Über Kontakt": "By contact",
     "Über die Naht": "Through the [Naht:sg]",
+    "Abstand der Schrauben längs des Stabs": "Spacing of the [Schraube:pl] along the [Stab:sg]",
+    "Abstand der Schrauben von der Schwerachse":
+        "Distance of the [Schraube:pl] from the [Schwerachse:sg]",
+    (
+        "An der Naht teilt sich N nach dem Winkel α: N · sin α quer zu ihr, N · cos α längs. Liegt"
+        " ihre Mitte neben der Systemlinie, kommt das Moment N · sin α · e_N dazu."):
+        (
+            "At the [Naht:sg], N splits according to the angle α: N · sin α across it, N · cos α "
+            "along it. If its centre lies beside the [Systemlinie:sg], the [Moment:sg] N · sin α ·"
+            " e_N is added."),
+    "Anteil längs des Stabs, aus N und M": "Component along the [Stab:sg], from N and M",
+    "Anteil quer zum Stab, aus V und M": "Component across the [Stab:sg], from V and M",
+    "Auf den Schrauben": "On the [Schraube:pl]",
+    "Auf der Schwerachse": "On the [Schwerachse:sg]",
+    "Breite am Ende": "Width at the end",
+    "Breite des Blechs an seinem Ende, quer zum Stab":
+        "Width of the [Blech:sg] at its end, across the [Stab:sg]",
+    "Breite des Flachstahls": "Width of the flat bar",
+    "Breite, die im Knotenblech an der hintersten Schraube trägt":
+        "Width that carries in the [Knotenblech:sg] at the rearmost [Schraube:sg]",
+    "Das Knicken des Stabs.": "The [Knicken:sg] of the [Stab:sg].",
+    "Der Gurt oder die Stütze an der Naht.": "The chord or the [Stütze:sg] at the [Naht:sg].",
+    "Der kürzere": "The shorter one",
+    "Der kürzere Schenkel liegt am Blech": "The shorter leg lies against the [Blech:sg]",
+    "Der längere": "The longer one",
+    "Der längere Schenkel liegt am Blech": "The longer leg lies against the [Blech:sg]",
+    "Dicke des Flachstahls": "Thickness of the flat bar",
+    "Dicke des Knotenblechs": "Thickness of the [Knotenblech:sg]",
+    "Die Biegung des Stabs, weil seine Schrauben neben der Schwerachse sitzen.":
+        (
+            "The [Biegung:sg] of the [Stab:sg], because its [Schraube:pl] sit beside the "
+            "[Schwerachse:sg]."),
+    (
+        "Die Kraft des Stabs liegt auf den Schrauben. Das Moment aus ihrem Abstand zur Schwerachse"
+        " gehört in den Nachweis des Stabs."):
+        (
+            "The force of the [Stab:sg] lies on the [Schraube:pl]. The [Moment:sg] from their "
+            "distance to the [Schwerachse:sg] belongs in the [Nachweis:sg] of the [Stab:sg]."),
+    (
+        "Die Kraft des Stabs liegt auf seiner Schwerachse. Die Schrauben sitzen daneben und tragen"
+        " dazu das Moment N · e_r."):
+        (
+            "The force of the [Stab:sg] lies on its [Schwerachse:sg]. The [Schraube:pl] sit beside"
+            " it and also carry the [Moment:sg] N · e_r."),
+    (
+        "Die Schrauben klemmen {dicke:.0f} mm, mehr als fünfmal ihren Durchmesser: dann braucht es"
+        " vorgespannte hochfeste ({stelle})."):
+        (
+            "The [Schraube:pl] clamp {dicke:.0f} mm, more than five times their diameter: "
+            "preloaded high-strength ones are then needed ({stelle})."),
+    (
+        "Die Schrauben sitzen auf der Ausrundung des Winkels: das Wurzelmass w muss mindestens "
+        "{ab:.0f} mm sein."):
+        (
+            "The [Schraube:pl] sit on the root radius of the [Winkelprofil:sg]: the gauge w must "
+            "be at least {ab:.0f} mm."),
+    "Die Schrauben sitzen in der Mitte": "The [Schraube:pl] sit in the middle",
+    (
+        "Die Schrauben tragen dazu das Moment aus ihrem Abstand zur Schwerachse, auf der sicheren "
+        "Seite"):
+        (
+            "The [Schraube:pl] also carry the [Moment:sg] from their distance to the "
+            "[Schwerachse:sg], on the safe side"),
+    "Die Schrauben tragen nur N; das Moment trägt der Stab, in seinem eigenen Nachweis":
+        (
+            "The [Schraube:pl] only carry N; the [Stab:sg] carries the [Moment:sg], in its own "
+            "[Nachweis:sg]"),
+    "Ein Schenkel liegt am Knotenblech": "One leg lies against the [Knotenblech:sg]",
+    (
+        "Ein Winkel oder Flachstahl eines Verbands, mit einer Reihe Schrauben an einem "
+        "angeschweissten Blech: für Zug und Druck"):
+        (
+            "[Winkelprofil:A] or a flat bar of a bracing, with one row of [Schraube:pl] on a "
+            "welded [Blech:sg]: for tension and compression"),
+    "Ende des Stabs": "End of the [Stab:sg]",
+    (
+        "Im Knotenblech bleibt neben der hintersten Schraube nichts, das trägt: mehr Schrauben "
+        "oder ein grösserer Abstand p_1 helfen."):
+        (
+            "In the [Knotenblech:sg], nothing that carries remains beside the rearmost "
+            "[Schraube:sg]: more [Schraube:pl] or a larger spacing p_1 help."),
+    "Knotenblech": "[Knotenblech:Sg]",
+    "Knotenblech und Naht": "[Knotenblech:Sg] and [Naht:sg]",
+    "Länge der Naht": "Length of the [Naht:sg]",
+    "Längs der Naht [kN]": "Along the [Naht:sg] [kN]",
+    "Naht bis Stab": "[Naht:Sg] to [Stab:sg]",
+    (
+        "Naht und Blech passen so nicht zusammen: das Blech muss neben dem Stab von der Naht bis "
+        "zu seinem Ende reichen."):
+        (
+            "The [Naht:sg] and the [Blech:sg] do not fit together like this: beside the [Stab:sg],"
+            " the [Blech:sg] must reach from the [Naht:sg] to its end."),
+    "Neben der Ausrundung muss der Schlüssel Platz haben":
+        "The spanner needs room beside the root radius",
+    "Null, wo die Systemlinie die Mitte der Naht trifft; positiv zum Stab hin":
+        (
+            "Zero where the [Systemlinie:sg] meets the middle of the [Naht:sg]; positive towards "
+            "the [Stab:sg]"),
+    "Nur für Zug: unter Druck knickt er früh":
+        "For tension only: under compression it buckles early",
+    "Ob neben der Ausrundung des Winkels Platz für den Schlüssel ist.":
+        "Whether there is room for the spanner beside the root radius of the [Winkelprofil:sg].",
+    "Quer zur Naht [kN]": "Across the [Naht:sg] [kN]",
+    "Riss durch die hinterste Schraube": "Tear through the rearmost [Schraube:sg]",
+    "Riss durch die vorderste Schraube": "Tear through the foremost [Schraube:sg]",
+    "Schraubenreihe": "Row of [Schraube:pl]",
+    "Stahl an der Naht": "Steel at the [Naht:sg]",
+    "Systemlinie": "[Systemlinie:Sg]",
+    "Versatz der Naht": "Offset of the [Naht:sg]",
+    "Vom Rücken des Winkels zu den Schrauben":
+        "From the heel of the [Winkelprofil:sg] to the [Schraube:pl]",
+    "Vom Rücken des Winkels zu seiner Schwerachse":
+        "From the heel of the [Winkelprofil:sg] to its [Schwerachse:sg]",
+    "Von der Naht zum Ende des Stabs, auf der Systemlinie":
+        "From the [Naht:sg] to the end of the [Stab:sg], on the [Systemlinie:sg]",
+    "Von der Systemlinie zur Mitte der Naht, längs der Naht":
+        "From the [Systemlinie:sg] to the middle of the [Naht:sg], along the [Naht:sg]",
+    "Winkel zur Naht": "Angle to the [Naht:sg]",
+    "Winkel zwischen Stab und Naht": "Angle between [Stab:sg] and [Naht:sg]",
+    "Winkel|stahlprofil": "[Winkelprofil:Sg]",
+    "Wurzelmass": "Gauge",
+    "Zwei Stäbe": "Two [Stab:pl]",
+    "an der Naht": "at the [Naht:sg]",
+    (
+        "der Gurt oder die Stütze, an die das Blech geschweisst ist. Das Bauteil selbst prüft die "
+        "App nicht"):
+        (
+            "the chord or the [Stütze:sg] to which the [Blech:sg] is welded. The app does not "
+            "check that [Bauteil:sg] itself"),
+    (
+        "der Winkel zwischen Stab und Naht, und auf der Systemlinie der Abstand von der Naht bis "
+        "zum Stab"):
+        (
+            "the angle between [Stab:sg] and [Naht:sg], and on the [Systemlinie:sg] the distance "
+            "from the [Naht:sg] to the [Stab:sg]"),
+    "der volle Querschnitt fliesst": "the full [Querschnitt:sg] yields",
+    (
+        "die Linie des Stabs im Fachwerk. Auf der Schwerachse bekommen die Schrauben ein Moment "
+        "dazu, weil sie daneben sitzen: das ist die sichere Seite. Auf den Schrauben bekommt es "
+        "der Stab"):
+        (
+            "the line of the [Stab:sg] in the [Fachwerk:sg]. On the [Schwerachse:sg], the "
+            "[Schraube:pl] get [Moment:a] as well, because they sit beside it: that is the safe "
+            "side. On the [Schraube:pl], the [Stab:sg] gets it"),
+    (
+        "die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken von Stab und "
+        "Blech nicht und sagt es"):
+        (
+            "the [Normalkraft:sg], tension is positive. Under compression the app does not check "
+            "the [Knicken:sg] of the [Stab:sg] and the [Blech:sg], and says so"),
+    "ein Block reisst aus dem Schenkel": "a block tears out of the leg",
+    "im Streifen hinter den Schrauben": "in the strip behind the [Schraube:pl]",
+    "liegt die Mitte der Naht neben der Systemlinie, bekommt die Naht ein Moment":
+        (
+            "if the middle of the [Naht:sg] lies beside the [Systemlinie:sg], the [Naht:sg] gets "
+            "[Moment:a]"),
+    (
+        "mindestens zwei, damit sich der Stab nicht dreht. Mehr Schrauben machen auch den Streifen"
+        " breiter, der im Blech trägt"):
+        (
+            "at least two, so that the [Stab:sg] does not rotate. More [Schraube:pl] also widen "
+            "the strip that carries in the [Blech:sg]"),
+    "vom Ende des Stabs zur ersten Schraube":
+        "from the end of the [Stab:sg] to the first [Schraube:sg]",
+    (
+        "vom Rücken des Winkels zu den Schrauben; sie sitzen weit genug neben der Ausrundung, dass"
+        " der Schlüssel Platz hat"):
+        (
+            "from the heel of the [Winkelprofil:sg] to the [Schraube:pl]; they sit far enough "
+            "beside the root radius to leave room for the spanner"),
+    "von Schraube zu Schraube, längs des Stabs":
+        "from [Schraube:sg] to [Schraube:sg], along the [Stab:sg]",
+    "von der letzten Schraube zum Ende des Blechs":
+        "from the last [Schraube:sg] to the end of the [Blech:sg]",
+    "{blech}: Kraft in einem von {anzahl}": "{blech}: force in one of {anzahl}",
+    "{blech}: Lochleibung längs des Stabs": "{blech}: [Lochleibung:sg] along the [Stab:sg]",
+    "{blech}: Lochleibung quer zum Stab": "{blech}: [Lochleibung:sg] across the [Stab:sg]",
+    "Auf einer Seite des Blechs: jede Schraube schert einmal ab":
+        "On one side of the [Blech:sg]: each [Schraube:sg] is in single [Schub:sg]",
+    "Beidseits des Blechs: jede Schraube schert zweimal ab":
+        "On both sides of the [Blech:sg]: each [Schraube:sg] is in double [Schub:sg]",
+    "Der Stab stösst mit einer Ecke an die Naht: g muss mindestens {ab:.0f} mm sein.":
+        "[Ecke:A] of the [Stab:sg] runs into the [Naht:sg]: g must be at least {ab:.0f} mm.",
+    (
+        "Eine Schraube liegt nur {ist:.0f} mm vom Rand des Knotenblechs, mindestens sind es "
+        "{ab:.0f} mm ({stelle}). Ein breiteres Blech oder eine längere Naht hilft."):
+        (
+            "[Schraube:A] lies only {ist:.0f} mm from the [Rand:sg] of the [Knotenblech:sg]; the "
+            "minimum is {ab:.0f} mm ({stelle}). A wider [Blech:sg] or a longer [Naht:sg] helps."),
+    (
+        "Im Knotenblech breitet sich die Kraft ab der vordersten Schraube unter 30° aus, höchstens"
+        " bis zum näheren Rand; c ist der Abstand bis dorthin."):
+        (
+            "In the [Knotenblech:sg], the force spreads at 30° from the foremost [Schraube:sg], at"
+            " most to the nearer [Rand:sg]; c is the distance to it."),
+    "Kraft je Scherfuge": "Force per [Schub:sg] plane",
+    "M16 bis M24 in 8.8, das Gewinde in der Scherfuge, in einer Reihe längs des Stabs":
+        "M16 to M24 in 8.8, the thread in the [Schub:sg] plane, in one row along the [Stab:sg]",
+    "Randabstand zum Ende des Stabs": "[Rand:Sg] distance to the end of the [Stab:sg]",
+    "Schnitt durch die Schrauben": "[Schnitt:Sg] through the [Schraube:pl]",
+    (
+        "beidseits des Blechs: die Schrauben scheren zweimal ab, und nichts sitzt neben der Mitte "
+        "des Blechs"):
+        (
+            "on both sides of the [Blech:sg]: the [Schraube:pl] are in double [Schub:sg], and "
+            "nothing sits beside the middle of the [Blech:sg]"),
+    "je Kombination die Bemessungswerte der Kraft im Stab":
+        "for each combination, the [Bemessungswert:pl] of the force in the [Stab:sg]",
+    (
+        "so breit ist das Blech an seinem Ende, und so lang die Naht; dazwischen sind die Ränder "
+        "gerade"):
+        (
+            "the width of the [Blech:sg] at its end, and the length of the [Naht:sg]; the "
+            "[Rand:pl] between them are straight"),
+    (
+        "{stab} an einem Knotenblech von {t:.0f} mm, mit {n} Schrauben {schraube} hintereinander, "
+        "einschnittig."):
+        (
+            "{stab} on [Knotenblech:a] of {t:.0f} mm, with {n} [Schraube:pl] {schraube} in a row, "
+            "in single [Schub:sg]."),
+    (
+        "{stab} beidseits eines Knotenblechs von {t:.0f} mm, mit {n} Schrauben {schraube} "
+        "hintereinander, zweischnittig."):
+        (
+            "{stab} on both sides of [Knotenblech:a] of {t:.0f} mm, with {n} [Schraube:pl] "
+            "{schraube} in a row, in double [Schub:sg]."),
 }

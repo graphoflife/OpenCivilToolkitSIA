@@ -17,7 +17,12 @@ nicht: ihre Groessen kommen aus dem Katalog «Hollow Structural Sections» von
 ArcelorMittal Tubular Products Europe, 2024, Rohre nach EN 10210 -- jede
 Wanddicke, die er fuer ein Mass h × b als lieferbar zeigt (geholt am
 2026-11-27 mit Erlaubnis des Benutzers). L, INP, T und HEAA hat der Benutzer
-am 2026-11-27 zurueckgestellt; sie stehen im Notizbuch unter TODO.
+am 2026-11-27 zurueckgestellt; INP, T und HEAA stehen im Notizbuch unter TODO.
+
+Die Winkel kamen mit den Verbindungen dazu (Benutzer, 2026-12-22): die Masse
+aus dem «Orange Book» von ArcelorMittal, orangebook.arcelormittal.com, Tafeln
+der gleich- und der ungleichschenkligen L, als Webseite gelesen am 2026-12-23.
+Von den ungleichschenkligen stehen nur die da, die es dort gibt.
 """
 
 #: I-Profile: Name, h, b, t_w, t_f, r.
@@ -767,4 +772,54 @@ ROR = """
  1219    16
  1219    20
  1219    25
+"""
+
+#: Winkel: h, b, t, r_1 zwischen den Schenkeln, r_2 an den Spitzen.
+WINKEL = """
+ 40   40     4    6     3
+ 45   45   4.5    7   3.5
+ 45   45     5    7   3.5
+ 50   50     5    7   3.5
+ 50   50     6    7   3.5
+ 60   60     5    8     4
+ 60   60     6    8     4
+ 60   60     8    8     4
+ 65   65     7    9   4.5
+ 70   70     6    9   4.5
+ 70   70     7    9   4.5
+ 75   75     8    9   4.5
+ 80   80     8   10     5
+ 80   80    10   10     5
+ 90   90     7   11   5.5
+ 90   90     8   11   5.5
+ 90   90     9   11   5.5
+ 90   90    10   11   5.5
+100  100     8   12     6
+100  100    10   12     6
+100  100    12   12     6
+120  120    10   13   6.5
+120  120    12   13   6.5
+130  130    12   14     7
+150  150    10   16     8
+150  150    12   16     8
+150  150    15   16     8
+180  180    16   18     9
+180  180    18   18     9
+200  200    16   18     9
+200  200    18   18     9
+200  200    20   18     9
+200  200    24   18     9
+100   65     7   10     5
+100   65     8   10     5
+100   65    10   10     5
+120   80     8   11   5.5
+120   80    10   11   5.5
+120   80    12   11   5.5
+150   90    10   12     6
+150   90    12   12     6
+150  100    10   12     6
+150  100    12   12     6
+200  100    10   15   7.5
+200  100    12   15   7.5
+200  100    15   15   7.5
 """

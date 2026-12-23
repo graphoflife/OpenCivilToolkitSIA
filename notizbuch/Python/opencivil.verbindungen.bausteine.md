@@ -1,5 +1,5 @@
 ---
-erzeugt: 6368354e5a09
+erzeugt: fa9147dde7dd
 art: modul
 tags: [modul]
 ---
@@ -60,6 +60,7 @@ Eine Art, wie ein Blech reisst, unter V oder unter N.
 - `quer: bool` – Unter der Querkraft V – sonst unter der Zugkraft N.
 - `zug: Optional[Linie] = None`
 - `schub: Optional[Linie] = None`
+- `voll: Optional[float] = None` – Statt eines Risses die ganze Fläche, m²: sie fliesst (SIA 263:2013, 5.1.2.1).
 
 ### Lochblech
 
@@ -78,6 +79,7 @@ Ein Blech, durch das die Schrauben gehen.
 - `rand_z: Optional[float]` – Vom Loch zum Rand längs V.
 - `risse: Tuple[Riss, ...]`
 - `hoehe: Optional[float] = None` – Die Höhe, wo das Blech in der Lochreihe auch das Moment der Schrauben trägt.
+- `anzahl: int = 1` – Wie viele gleiche nebeneinander liegen: jedes bekommt seinen Teil der Kraft.
 
 ### risse_am_ende
 
@@ -102,6 +104,7 @@ Schrauben oder Stabdübel, die zusammen eine Kraft übertragen, und die Bleche d
 - `schraube: Union[Schraube, Stabduebel]`
 - `bild: Schraubenbild`
 - `bleche: Tuple[Lochblech, ...]`
+- `fugen: int = 1` – In wie vielen Fugen jede Schraube abschert.
 
 ### Blechschnitt
 
@@ -115,6 +118,8 @@ Ein voller Schnitt durch ein Blech, unter N, V und M in seiner Ebene.
 - `stahl: str`
 - `t: float`
 - `hoehe: float`
+- `ort: str = ''` – Wo er liegt – nur, wo eine Verbindung mehrere hat.
+- `zeichen: str = 'h_p'` – Wie seine Höhe in der Herleitung heisst.
 
 ### Nahtpaar
 
@@ -223,14 +228,23 @@ Kräften `s` im Schwerpunkt der Stabdübel, M um die Achse des Holzes.
 class Wirkung(NamedTuple)
 ```
 
-Was eine Kombination bewirkt: in den Schrauben und an der Naht, wo die
-Bleche weitergehen – von mehreren gleichen Blechen im am stärksten
-belasteten –, und, wo Stabdübel in einem Holz stecken, in ihnen allen
-zusammen.
+Was eine Kombination bewirkt: in den Schrauben, an der Naht, wo die
+Bleche weitergehen, und in jedem Schnitt der Bleche – von mehreren
+gleichen Blechen im am stärksten belasteten –, und, wo Stabdübel in einem
+Holz stecken, in ihnen allen zusammen.
 
 - `schrauben: Schnittkraefte`
 - `naht: Schnittkraefte`
+- `schnitte: Tuple[Schnittkraefte, ...]` – Je [[opencivil.verbindungen.bausteine#Bausteine|Bausteine.schnitte]], in derselben Folge.
 - `holz: Optional[Schnittkraefte] = None`
+
+### am_gelenk
+
+```python
+def am_gelenk(schrauben: Schnittkraefte, naht: Schnittkraefte) -> Tuple[Schnittkraefte, ...]
+```
+
+Was im einen Schnitt eines Blechs zählt: das grössere Moment, je nachdem, wo das Gelenk liegt.
 
 ### Bausteine
 
@@ -242,7 +256,7 @@ class Bausteine
 Die Bausteine einer Verbindung – was es an ihr nicht gibt, ist `None`.
 
 - `gruppe: Schraubengruppe`
-- `schnitt: Blechschnitt`
+- `schnitte: Tuple[Blechschnitt, ...]`
 - `naht: Optional[Nahtpaar] = None`
 - `steg: Optional[Steg] = None`
 - `holz: Optional[Holzanschluss] = None`
@@ -258,6 +272,7 @@ Die Bausteine einer Verbindung – was es an ihr nicht gibt, ist `None`.
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise]]

@@ -527,6 +527,11 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             T("V und N kommen von beiden Enden des Trägers im Balkensystem «Stahlrahmen», je "
               "Kombination, die sich dort selbst bildet. Eine neue Last im Rahmen rechnet den "
               "Anschluss neu. Am knappsten sind die Schrauben. Erfüllt."))),
+        Beispiel(T("Verband am Knotenblech"), START, (
+            T("Ein Winkel L 80 × 80 × 8 mit drei Schrauben M20 8.8 an einem Knotenblech von 10 mm, "
+              "unter 45° zur Naht, 130 kN Zug. Die Schrauben sitzen neben der Schwerachse des "
+              "Winkels und tragen das Moment daraus; am knappsten sind die Schrauben. "
+              "Erfüllt."))),
         Beispiel(T("Nebenträger am Hauptträger"), PRUEF, (
             T("Ein IPE 360 am Steg eines IPE 500. Der Nebenträger endet vor den Flanschen, darum "
               "ist das Blech lang; zwei Lochreihen tragen das Moment, das daraus entsteht. "
@@ -548,6 +553,26 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel(T("Zu nah am Rand"), PRUEF, (
             T("Die Schrauben stehen nur 20 mm vom Ende des Blechs. So nah lässt die Norm sie "
               "nicht zu: der Anschluss rechnet nicht, und im Bild steht das Mass rot."))),
+        Beispiel(T("Zwei Winkel am Knotenblech"), PRUEF, (
+            T("Zwei L 100 × 100 × 10 beidseits eines Blechs von 15 mm, mit vier Schrauben M24, die "
+              "zweimal abscheren, 450 kN Zug. Die Naht sitzt neben der Systemlinie und bekommt "
+              "daraus ein Moment. Erfüllt."))),
+        Beispiel(T("Winkel unter Druck"), PRUEF, (
+            T("Ein L 120 × 80 × 10, der kürzere Schenkel am Blech, 80 kN Druck. Ob das Blech "
+              "ausknickt, rechnet die App nicht: die Spannung im Blech bleibt grau.")),
+                 grau=("Spannung im Blech – Mit Wind",)),
+        Beispiel(T("Flachstahl am Knotenblech"), PRUEF, (
+            T("Ein dicker Flachstahl an einem dicken Blech, mit dünnen Schrauben M12. Erfüllt, "
+              "aber die Schrauben klemmen mehr als fünfmal ihren Durchmesser, und ein Hinweis "
+              "sagt es."))),
+        Beispiel(T("Zu wenige Schrauben"), PRUEF, (
+            T("Zwei Schrauben M16 4.6 sollen 150 kN Zug aus einem Winkel übertragen. Das volle "
+              "Blech und die Naht halten, die Schrauben und ihre Löcher nicht.")),
+                 verfehlt=("Abscheren der Schrauben – Volle Last", "Lochleibung – Volle Last",
+                           "Riss durch die Löcher – Volle Last")),
+        Beispiel(T("Stab stösst an die Naht"), PRUEF, (
+            T("Der Winkel endet 20 mm vor der Naht. Weil sie schräg läuft, stösst seine Ecke schon "
+              "an sie: der Anschluss rechnet nicht und sagt, wie gross der Abstand sein muss."))),
         Beispiel(T("Balken am Schlitzblech"), PRUEF, (
             T("Vier Stabdübel übereinander tragen die Querkraft und das Moment bis zum Gelenk. Sie "
               "reichen fast über die ganze Höhe, darum reisst das Holz nicht quer zur Faser auf. "

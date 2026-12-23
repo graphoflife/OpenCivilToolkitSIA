@@ -1,5 +1,5 @@
 ---
-erzeugt: be58a28a9750
+erzeugt: b59a8ed5a857
 art: modul
 tags: [modul]
 ---
@@ -212,6 +212,7 @@ im Verbund nicht.
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlprofile.bleche]]
 - [[opencivil.stahlprofile.tabelle]]
+- [[opencivil.stahlprofile.winkel]]
 - [[opencivil.verbund.querschnitt]]
 - [[opencivil.verbund.stuetze]]
 - [[opencivil.web.verbindungsdaten]]

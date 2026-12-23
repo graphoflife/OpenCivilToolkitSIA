@@ -1,6 +1,6 @@
 # Beispiel
 
-534 Berechnungen ausgeführt, 714 Werte bestimmt.
+553 Berechnungen ausgeführt, 732 Werte bestimmt.
 
 ## Herleitung
 
@@ -4955,13 +4955,13 @@ Ermüdung, Erdbeben und Brand.
 
 #### Abscheren der Schrauben – GZT
 
-**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
 
 $$
 F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{5\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 41.7\,\mathrm{kN}
 $$
 
-**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
 
 $$
 F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{100\,\mathrm{kN}}{3} + \frac{5\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 33.3\,\mathrm{kN}
@@ -5007,19 +5007,19 @@ $$
 
 #### Lochleibung – GZT
 
-**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
 
 $$
 F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{5\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 41.7\,\mathrm{kN}
 $$
 
-**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
 
 $$
 F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{100\,\mathrm{kN}}{3} + \frac{5\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 33.3\,\mathrm{kN}
 $$
 
-**Steg des Trägers: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+**Steg des Trägers: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
 
 $$
 \begin{aligned}
@@ -5029,7 +5029,7 @@ $$
 \end{aligned}
 $$
 
-**Steg des Trägers: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+**Steg des Trägers: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
 
 $$
 \begin{aligned}
@@ -5045,7 +5045,7 @@ $$
 \eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{41.7\,\mathrm{kN}}{89.5\,\mathrm{kN}}\right)^{2} + \left(\frac{33.3\,\mathrm{kN}}{109.7\,\mathrm{kN}}\right)^{2}} = 0.556
 $$
 
-**Fahnenblech: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+**Fahnenblech: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
 
 $$
 \begin{aligned}
@@ -5055,7 +5055,7 @@ $$
 \end{aligned}
 $$
 
-**Fahnenblech: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+**Fahnenblech: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
 
 $$
 \begin{aligned}
@@ -5393,13 +5393,13 @@ Ermüdung, Erdbeben und Brand.
 
 #### Stabdübel im Holz – GZT
 
-**Anteil längs des Trägers, aus N und M** *(nach Vorgabe)*
+**Anteil längs des Stabs, aus N und M** *(nach Vorgabe)*
 
 $$
 F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{110\,\mathrm{kN}}{12} + \frac{0\,\mathrm{kNm} \cdot 50\,\mathrm{mm}}{128375\,\mathrm{mm}^{2}} = 9.2\,\mathrm{kN}
 $$
 
-**Anteil längs der Querkraft, aus V und M** *(nach Vorgabe)*
+**Anteil quer zum Stab, aus V und M** *(nach Vorgabe)*
 
 $$
 F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{12} + \frac{0\,\mathrm{kNm} \cdot 127.5\,\mathrm{mm}}{128375\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
@@ -5537,25 +5537,25 @@ Keine Einwirkung → kein Nachweis.
 
 #### Lochleibung – GZT
 
-**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
 
 $$
 F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{110\,\mathrm{kN}}{12} + \frac{0\,\mathrm{kNm} \cdot 50\,\mathrm{mm}}{128375\,\mathrm{mm}^{2}} = 9.2\,\mathrm{kN}
 $$
 
-**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
 
 $$
 F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{12} + \frac{0\,\mathrm{kNm} \cdot 127.5\,\mathrm{mm}}{128375\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
 $$
 
-**Schlitzblech: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+**Schlitzblech: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
 
 $$
 F_{b,Rd,p,x} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
 $$
 
-**Schlitzblech: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+**Schlitzblech: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
 
 $$
 F_{b,Rd,p,z} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
@@ -6037,13 +6037,13 @@ Ermüdung, Erdbeben und Brand.
 
 Massgebend von 8 Kombinationen aus dem Balkensystem: gerechnet sind alle, hergeleitet ist nur diese.
 
-**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
 
 $$
 F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 36.7\,\mathrm{kN}
 $$
 
-**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
 
 $$
 F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{88.1\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 29.4\,\mathrm{kN}
@@ -6093,19 +6093,19 @@ Massgebend: GZT: Nutzlast, L2 am Anfang (kleinster Erfüllungsgrad).
 
 Massgebend von 8 Kombinationen aus dem Balkensystem: gerechnet sind alle, hergeleitet ist nur diese.
 
-**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
 
 $$
 F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 36.7\,\mathrm{kN}
 $$
 
-**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
 
 $$
 F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{88.1\,\mathrm{kN}}{3} + \frac{4.41\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 29.4\,\mathrm{kN}
 $$
 
-**Steg des Trägers: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+**Steg des Trägers: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
 
 $$
 \begin{aligned}
@@ -6115,7 +6115,7 @@ $$
 \end{aligned}
 $$
 
-**Steg des Trägers: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+**Steg des Trägers: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
 
 $$
 \begin{aligned}
@@ -6131,7 +6131,7 @@ $$
 \eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{36.7\,\mathrm{kN}}{89.5\,\mathrm{kN}}\right)^{2} + \left(\frac{29.4\,\mathrm{kN}}{109.7\,\mathrm{kN}}\right)^{2}} = 0.49
 $$
 
-**Fahnenblech: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+**Fahnenblech: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
 
 $$
 \begin{aligned}
@@ -6141,7 +6141,7 @@ $$
 \end{aligned}
 $$
 
-**Fahnenblech: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+**Fahnenblech: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
 
 $$
 \begin{aligned}
@@ -6354,6 +6354,438 @@ $$
 $$
 
 Massgebend: GZT: Nutzlast, L2 am Anfang (kleinster Erfüllungsgrad).
+
+### Stab an Knotenblech: Verband am Knotenblech
+
+**Schrauben hintereinander**
+
+$$
+n = 3
+$$
+
+**Abstand der Schrauben längs des Stabs** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Randabstand zum Ende des Stabs** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Randabstand im Blech zu seinem Ende** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+e_K = 40\,\mathrm{mm}
+$$
+
+**Vom Rücken des Winkels zu den Schrauben**
+
+$$
+w = 45\,\mathrm{mm}
+$$
+
+**Dicke des Knotenblechs**
+
+$$
+t = 10\,\mathrm{mm}
+$$
+
+**Breite des Blechs an seinem Ende, quer zum Stab**
+
+$$
+b_K = 120\,\mathrm{mm}
+$$
+
+**Winkel zwischen Stab und Naht**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**Von der Naht zum Ende des Stabs, auf der Systemlinie**
+
+$$
+g = 60\,\mathrm{mm}
+$$
+
+**Länge der Naht**
+
+$$
+l_K = 260\,\mathrm{mm}
+$$
+
+**Von der Systemlinie zur Mitte der Naht, längs der Naht**
+
+$$
+e_N = 0\,\mathrm{mm}
+$$
+
+**Dicke der Kehlnaht, auf jeder Seite des Blechs**
+
+$$
+a = 4\,\mathrm{mm}
+$$
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+L 80 x 80 x 8 an einem Knotenblech von 10 mm, mit 3 Schrauben M20 8.8 hintereinander, einschnittig.
+
+**Vom Rücken des Winkels zu seiner Schwerachse**
+
+$$
+e_s = 22.6\,\mathrm{mm}
+$$
+
+**Abstand der Schrauben von der Schwerachse**
+
+$$
+e_r = \left|w - e_s\right| = \left|45\,\mathrm{mm} - 22.6\,\mathrm{mm}\right| = 22.4\,\mathrm{mm}
+$$
+
+**Breite, die im Knotenblech an der hintersten Schraube trägt** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  b_{eff} &= 2 \cdot \min\left(\left(n - 1\right) \cdot p_1 \cdot \tan 30^{\circ};\ c\right) \\
+  &= 2 \cdot \min\left(\left(3 - 1\right) \cdot 60\,\mathrm{mm} \cdot \tan 30^{\circ};\ 69\,\mathrm{mm}\right) \\
+  &= 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Annahme:** Die Kraft des Stabs liegt auf seiner Schwerachse. Die Schrauben sitzen daneben und tragen dazu das Moment N · e\_r.
+
+> **Annahme:** Im Knotenblech breitet sich die Kraft ab der vordersten Schraube unter 30° aus, höchstens bis zum näheren Rand; c ist der Abstand bis dorthin.
+
+> **Annahme:** An der Naht teilt sich N nach dem Winkel α: N · sin α quer zu ihr, N · cos α längs. Liegt ihre Mitte neben der Systemlinie, kommt das Moment N · sin α · e\_N dazu.
+
+#### Nicht geprüft
+
+Der Gurt oder die Stütze an der Naht.
+
+Das Knicken des Stabs.
+
+Das Knicken des Blechs unter Druck.
+
+Ob neben der Ausrundung des Winkels Platz für den Schlüssel ist.
+
+Ermüdung, Erdbeben und Brand.
+
+### Abscheren der Schrauben
+
+#### Abscheren der Schrauben – GZT
+
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{130\,\mathrm{kN}}{3} + \frac{2.92\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 43.3\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{2.92\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 24.3\,\mathrm{kN}
+$$
+
+**Kraft der am stärksten belasteten Schraube**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(43.3\,\mathrm{kN}\right)^{2} + \left(24.3\,\mathrm{kN}\right)^{2}} = 49.7\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Schraubenkraft gegen Scherwiderstand**
+
+$$
+F_{v,Ed} = 49.7\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fv,\text{GZT}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{49.7\,\mathrm{kN}} = 1.89 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Lochleibung
+
+#### Lochleibung – GZT
+
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{130\,\mathrm{kN}}{3} + \frac{2.92\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 43.3\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{2.92\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 24.3\,\mathrm{kN}
+$$
+
+**Winkel: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,x} &= 0.85 \cdot \frac{e_{1,s,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 100.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,z} &= 0.85 \cdot \frac{e_{1,s,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{35\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 88.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel: beide Richtungen zusammen**
+
+$$
+\eta_s = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,s,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,s,z}}\right)^{2}} = \sqrt{\left(\frac{43.3\,\mathrm{kN}}{100.9\,\mathrm{kN}}\right)^{2} + \left(\frac{24.3\,\mathrm{kN}}{88.3\,\mathrm{kN}}\right)^{2}} = 0.51
+$$
+
+**Knotenblech: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Knotenblech: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,p,z} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 195.8\,\mathrm{kN}
+$$
+
+**Knotenblech: beide Richtungen zusammen**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{43.3\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2} + \left(\frac{24.3\,\mathrm{kN}}{195.8\,\mathrm{kN}}\right)^{2}} = 0.365
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{1}{\eta_s} = \frac{1}{0.51} = 1.96 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Riss durch die Löcher
+
+#### Riss durch die Löcher – GZT
+
+**Winkel: der volle Querschnitt fliesst** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd,s,pl} = \frac{A_{s} \cdot f_y}{\gamma_{M1}} = \frac{1227\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 414.8\,\mathrm{kN}
+$$
+
+**Winkel: Riss durch die vorderste Schraube**
+
+$$
+\begin{aligned}
+  A_{t,s,net} &= \left(l_{t,s,net} - n_{t,s,net} \cdot d_0\right) \cdot t_s \\
+  &= \left(153.3\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} \\
+  &= 1051\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Winkel: Riss durch die vorderste Schraube** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,s,net} = \frac{0.9 \cdot f_u \cdot A_{t,s,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1051\,\mathrm{mm}^{2}}{1.25} = 385.8\,\mathrm{kN}
+$$
+
+**Winkel: ein Block reisst aus dem Schenkel**
+
+$$
+A_{t,s,b} = \left(l_{t,s,b} - n_{t,s,b} \cdot d_0\right) \cdot t_s = \left(35\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 192\,\mathrm{mm}^{2}
+$$
+
+**Winkel: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,s,b} = l_{v,s,b} \cdot t_s = 160\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 1280\,\mathrm{mm}^{2}
+$$
+
+**Winkel: ein Block reisst aus dem Schenkel** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,s,b} &= \frac{0.9 \cdot f_u \cdot A_{t,s,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,s,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 192\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1280\,\mathrm{mm}^{2}}{1.25} \\
+  &= 280.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Knotenblech: Riss durch die hinterste Schraube**
+
+$$
+\begin{aligned}
+  A_{t,p,net} &= \left(l_{t,p,net} - n_{t,p,net} \cdot d_0\right) \cdot t_p \\
+  &= \left(138\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} \\
+  &= 1160\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Knotenblech: Riss durch die hinterste Schraube** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,p,net} = \frac{0.9 \cdot f_u \cdot A_{t,p,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1160\,\mathrm{mm}^{2}}{1.25} = 426.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{GZT}} = \frac{R_{Rd,s,b}}{N_{Ed}} = \frac{280.4\,\mathrm{kN}}{130\,\mathrm{kN}} = 2.16 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Spannung im Blech
+
+#### Spannung im Blech – GZT
+
+##### Im Streifen hinter den Schrauben
+
+**Grösste Normalspannung im Blech**
+
+$$
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{130\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 138\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(138\,\mathrm{mm}\right)^{2}} \\
+  &= 94.2\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 138\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(94.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 94.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 94.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### An der Naht
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{91.9\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 260\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(260\,\mathrm{mm}\right)^{2}} = 35.4\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{91.9\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 260\,\mathrm{mm}} = 35.4\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(35.4\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(35.4\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 70.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 70.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{94.2\,\mathrm{N}/\mathrm{mm}^{2}} = 3.59 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Kehlnaht
+
+#### Kehlnaht – GZT
+
+**Je Naht am äussersten Punkt, aus N und M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{91.9\,\mathrm{kN}}{2 \cdot 260\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(260\,\mathrm{mm}\right)^{2}} = 177\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Je Naht aus V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{91.9\,\mathrm{kN}}{2 \cdot 260\,\mathrm{mm}} = 177\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultierende je Länge** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(177\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(177\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 250\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft je Länge gegen Widerstand der Naht**
+
+$$
+F_{Ed} = 250\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{250\,\mathrm{N}/\mathrm{mm}} = 3.92 \quad \Rightarrow \quad \text{erfüllt}
+$$
 
 ### Grundbruch: Fundament Stütze
 
@@ -14015,9 +14447,21 @@ $$
 l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right)
 $$
 
+**Abstand der Schrauben von der Schwerachse**
+
+$$
+e_r = \left|w - e_s\right|
+$$
+
+**Breite, die im Knotenblech an der hintersten Schraube trägt** *(nach Vorgabe)*
+
+$$
+b_{eff} = 2 \cdot \min\left(\left(n - 1\right) \cdot p_1 \cdot \tan 30^{\circ};\ c\right)
+$$
+
 ### Abscheren der Schrauben
 
-**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
 
 $$
 F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}}
@@ -14037,13 +14481,13 @@ $$
 
 ### Lochleibung
 
-**Steg des Trägers: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+**Steg des Trägers: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
 
 $$
 F_{b,Rd,w,x} = 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w
 $$
 
-**Steg des Trägers: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+**Steg des Trägers: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
 
 $$
 F_{b,Rd,w,z} = 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w
@@ -14055,7 +14499,7 @@ $$
 \eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}}
 $$
 
-**Schlitzblech: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+**Schlitzblech: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
 
 $$
 F_{b,Rd,p,x} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p
@@ -14097,6 +14541,12 @@ $$
 
 $$
 N_{Rd,net} = \frac{0.9 \cdot f_u \cdot A_{net}}{\gamma_{M2}}
+$$
+
+**Winkel: der volle Querschnitt fliesst** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd,s,pl} = \frac{A_{s} \cdot f_y}{\gamma_{M1}}
 $$
 
 ### Spannung im Blech
@@ -15521,6 +15971,28 @@ $$
 
 > **Hinweis:** Die Naht ist schwächer als das Blech: erst ab a = 6.9 mm fliesst das Blech vor ihr. Verdreht sich der Träger stark, reisst sie zuerst.
 
+### Verband am Knotenblech
+
+**Angaben zur Verbindung**
+
+$$
+n = 3 \qquad t = 10\,\mathrm{mm} \qquad a = 4\,\mathrm{mm} \qquad l_K = 260\,\mathrm{mm} \qquad \alpha = 45{}^{\circ} \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $N_{Ed}\ [\mathrm{kN}]$ | M in den Schrauben [kNm] | Quer zur Naht [kN] | Längs der Naht [kN] | M an der Naht [kNm] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $130.0$ | $2.92$ | $91.9$ | $91.9$ | $0.00$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Abscheren der Schrauben | GZT | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 49.7\,\mathrm{kN}$ | $1.89$ |
+| Lochleibung | GZT | $1 = 1$ | $\eta_s = 0.510$ | $1.96$ |
+| Riss durch die Löcher | GZT | $R_{Rd,s,b} = 280.4\,\mathrm{kN}$ | $N_{Ed} = 130.0\,\mathrm{kN}$ | $2.16$ |
+| Spannung im Blech | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 94.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.59$ |
+| Kehlnaht | GZT | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 250\,\mathrm{N}/\mathrm{mm}$ | $3.92$ |
+
 ### Fundament Stütze
 
 **Angaben zum Fundament**
@@ -16523,3 +16995,21 @@ Alle geführten Nachweise sind erfüllt.
 | Abstand der Schrauben übereinander | $p_1$ | $60$ | mm | Vorgabe |
 | Schrauben übereinander | $n_1$ | $3$ |  | Vorgabe |
 | Dicke des Fahnenblechs | $t$ | $10$ | mm | Vorgabe |
+| Dicke der Kehlnaht, auf jeder Seite des Blechs | $a$ | $4$ | mm | Vorgabe |
+| Winkel zwischen Stab und Naht | $\alpha$ | $45$ | ° | Vorgabe |
+| Schrauben hintereinander | $n$ | $3$ |  | Vorgabe |
+| Breite des Blechs an seinem Ende, quer zum Stab | $b_K$ | $120$ | mm | Vorgabe |
+| Randabstand zum Ende des Stabs | $e_1$ | $40$ | mm | Vorgabe |
+| Randabstand im Blech zu seinem Ende | $e_K$ | $40$ | mm | Vorgabe |
+| Von der Systemlinie zur Mitte der Naht, längs der Naht | $e_N$ | $0$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Von der Naht zum Ende des Stabs, auf der Systemlinie | $g$ | $60$ | mm | Vorgabe |
+| Länge der Naht | $l_K$ | $260$ | mm | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – GZT | $\alpha_{Fv,\text{GZT}}$ | $1.89$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – GZT | $\alpha_{sig,\text{GZT}}$ | $3.59$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – GZT | $\alpha_{Fw,\text{GZT}}$ | $3.92$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – GZT | $\alpha_{Fb,\text{GZT}}$ | $1.96$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – GZT | $\alpha_{net,\text{GZT}}$ | $2.16$ |  | berechnet |
+| Abstand der Schrauben längs des Stabs | $p_1$ | $60$ | mm | Vorgabe |
+| Dicke des Knotenblechs | $t$ | $10$ | mm | Vorgabe |
+| Vom Rücken des Winkels zu den Schrauben | $w$ | $45$ | mm | Vorgabe |

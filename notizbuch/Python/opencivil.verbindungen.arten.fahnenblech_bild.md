@@ -1,5 +1,5 @@
 ---
-erzeugt: ab3f060360c6
+erzeugt: 180892b0be6d
 art: modul
 tags: [modul]
 ---
@@ -53,3 +53,4 @@ Wo der Träger im Bild abbricht.
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.knotenblech_bild]]
