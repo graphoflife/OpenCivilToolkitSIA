@@ -1,5 +1,5 @@
 ---
-erzeugt: 39f7e7b871c0
+erzeugt: 2763ac95fb74
 art: modul
 tags: [modul]
 ---
@@ -302,6 +302,17 @@ Der Uebergang zur App Verbindungen (2026-12-22): ein Projekt hat eine
 neue Liste ([[opencivil.projekt.verbindung#VerbindungEintrag|VerbindungEintrag]]).
 Einer alten Datei fehlt sie, und sie ist dann leer; was es gab, bleibt,
 wie es ist.
+
+### verbindungen_nach_art
+
+```python
+def verbindungen_nach_art(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum Schlitzblech (2026-12-23): eine Verbindung hat eine
+zweite Art, mit ihrem Holz und einem eigenen Teil fuer ihre Masse, eine
+Kombination dazu ein Moment und ob sie stossartig ist. Einer alten Datei
+fehlen sie: ihre Verbindungen bleiben Fahnenbleche ohne Moment.
 
 ### angegebene_datenfassung
 

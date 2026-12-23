@@ -300,8 +300,8 @@ class TestBaustoffeVorn(unittest.TestCase):
                  if isinstance(b, TitelBlock) and b.raum]
         # Die Böden, die Grundbruch, Setzung und Pfahl wählen; das Lockergestein
         # wählt keiner, es steht nicht im Bericht.
-        self.assertEqual(titel[:10], ["Herleitung", "Beton: C30/37", "Betonstahl: B500B",
-                                      "Baustahl: S355", "Flüssigkeit: Wasser",
+        self.assertEqual(titel[:11], ["Herleitung", "Beton: C30/37", "Betonstahl: B500B",
+                                      "Baustahl: S355", "Holz: GL24h", "Flüssigkeit: Wasser",
                                       "Boden: Auffüllung", "Boden: Kies, sandig",
                                       "Boden: Silt, tonig", "Boden: Moräne",
                                       "Plattenanalyse: Decke über EG"])

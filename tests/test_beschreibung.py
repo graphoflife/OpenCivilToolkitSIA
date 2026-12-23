@@ -31,8 +31,8 @@ from tests.unfertig import meldung
 class TestProjektBeschreibung(unittest.TestCase):
     def test_beispiel_baut_durch(self):
         aufbau = Projekt.beispiel().aufbauen()
-        # C30/37, B500B, S355, das Wasser und fünf Böden, das Lockergestein und vier eigene
-        self.assertEqual(len(aufbau.baustoffe), 9)
+        # C30/37, B500B, S355, GL24h, das Wasser und fünf Böden, das Lockergestein und vier eigene
+        self.assertEqual(len(aufbau.baustoffe), 10)
         self.assertEqual(len(aufbau.querschnitte), 1)
         self.assertEqual(len(aufbau.querschnittsanalysen), 2)   # Unterzug und Wand des Hauses
         self.assertEqual(sorted(aufbau.feld("nachweise")), ["q1.x"])
@@ -57,7 +57,7 @@ class TestProjektBeschreibung(unittest.TestCase):
         fundament = [u for u in laut if u.raum.startswith("grundbruch.g1.")]
         setzung = [u for u in laut if u.raum.startswith("setzung.w1.")]
         pfahl = [u for u in laut if u.raum.startswith("pfahl.t1.")]
-        haus = [u for u in laut if u.raum.startswith("erdbeben.h1.")]
+        haus = [u for u in laut if u.raum.startswith("erdbeben.h2.")]
         self.assertEqual(sorted(u.art for u in platte), ["KR"] * 6 + ["M-N", "M-N", "M-N", "w"])
         # Der eigene Lastfall, dazu aus dem Rahmen je zwei Stellen der GZT und der quasi-ständigen.
         self.assertEqual(sorted(u.art for u in unterzug),
@@ -77,8 +77,11 @@ class TestProjektBeschreibung(unittest.TestCase):
                          ["GB", "GB", "GL", "GL", "KF", "KL", "KW", "M-N", "V", "s"])
         knoten = [u for u in laut if u.raum.startswith("verbindung.j1.")]
         self.assertEqual(sorted(u.art for u in knoten), ["Fb", "Fv", "Fw", "net", "sig"])
+        zugstab = [u for u in laut if u.raum.startswith("verbindung.j2.")]
+        self.assertEqual(sorted(u.art for u in zugstab), ["Fb", "Fh", "Ft90", "Hn", "net", "sig"])
         self.assertEqual(len(laut), len(platte) + len(unterzug) + len(fundament) + len(setzung)
-                         + len(pfahl) + len(haus) + len(mauer) + len(schwer) + len(knoten))
+                         + len(pfahl) + len(haus) + len(mauer) + len(schwer) + len(knoten)
+                         + len(zugstab))
         self.assertTrue(all(u.erfuellt for u in laut))
         self.assertTrue([u for u in loesung.urteile if u.still])
 

@@ -20,10 +20,12 @@ def verbindungen(p: Projekt) -> None:
 
     Ein Nebenträger am Steg eines Hauptträgers, zwei Lochreihen
     nebeneinander, eigene Abstände, das Gelenk an der Naht. Ein Träger mit
-    Zug, das Blech über der Mitte. Ein Träger am Steg einer Stütze unter Druck: das Knicken des Blechs ist nicht
-    geprüft, und mit dem Gelenk in den Schrauben auch die Biegung im Steg der
-    Stütze nicht. Ein Anschluss mit zu wenigen und zu dünnen Schrauben. Und
-    einer, dessen Schrauben zu nah am Rand stehen.
+    Zug, das Blech über der Mitte. Ein Träger am Steg einer Stütze unter
+    Druck: das Knicken des Blechs ist nicht geprüft, und mit dem Gelenk in den
+    Schrauben auch die Biegung im Steg der Stütze nicht. Ein
+    Anschluss mit zu wenigen und zu dünnen Schrauben. Und einer, dessen
+    Schrauben zu nah am Rand stehen. Danach die Schlitzbleche
+    (:func:`_schlitzbleche`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -54,3 +56,45 @@ def verbindungen(p: Projekt) -> None:
     eng = p.verbindung(T("Zu nah am Rand"),
                        fahnenblech={"schrauben": {"abstaende": "eigene", "e_2": 20.0}})
     eng.kombination(T("Volle Last"), V=60.0)
+    _schlitzbleche(p)
+
+
+def _schlitzbleche(p: Projekt) -> None:
+    """
+    Ein Balken, dessen Stabdübel über fast die ganze Höhe reichen: kein
+    Querzug. Einer, wo sie nur unten sitzen -- der Querzug bleibt offen --,
+    und derselbe mit einer Verstärkung. Drei Bleche mit eigener Teilung in
+    feuchtem Holz, mit N, V und M, einmal stossartig. Zwei Bleche, zwischen
+    denen das Holz so dünn ist, dass die Norm keine Formel gibt. Ein Zugstab
+    mit zu wenigen Stabdübeln, und einer, wo sie zu nah am Hirnholz stehen.
+    """
+    balken = p.verbindung(T("Balken am Schlitzblech"), art="schlitzblech", schlitzblech={
+        "b": 140.0, "h": 260.0, "stabduebel": {"reihen": 4, "spalten": 1}})
+    balken.kombination(T("Volle Last"), V=12.0)
+
+    unten = {"b": 140.0, "h": 400.0, "lage": "eigene", "a_o": 60.0,
+             "stabduebel": {"reihen": 3, "spalten": 2}}
+    p.verbindung(T("Balken ohne Verstärkung"), art="schlitzblech",
+                 schlitzblech=unten).kombination(T("Volle Last"), V=15.0)
+    p.verbindung(T("Balken mit Verstärkung"), art="schlitzblech", schlitzblech={
+        **unten, "verstaerkung": "eigene", "R_90": 20.0,
+        "datenblatt": T("Vollgewindeschrauben, Datenblatt des Herstellers"),
+    }).kombination(T("Volle Last"), V=15.0)
+
+    knoten = p.verbindung(T("Knoten mit drei Blechen"), art="schlitzblech", schlitzblech={
+        "b": 240.0, "h": 480.0, "feuchteklasse": "2", "bleche": "3", "teilung": "eigene",
+        "t_1": 30.0, "verstaerkung": "eigene", "R_90": 40.0,
+        "stabduebel": {"groesse": "16", "reihen": 5, "spalten": 4, "f_uk": 510.0,
+                       "abstaende": "eigene", "a_1": 120.0, "a_2": 70.0, "a_3": 120.0}})
+    knoten.kombination(T("Volle Last"), N=300.0, V=30.0, M=5.0)
+    knoten.kombination(T("Anprall"), N=-200.0, V=50.0, stossartig=True)
+
+    p.verbindung(T("Ungleiche Teilung"), art="schlitzblech", schlitzblech={
+        "b": 200.0, "bleche": "2", "teilung": "eigene", "t_1": 55.0,
+    }).kombination(T("Volle Last"), V=0.0, N=150.0)
+
+    p.verbindung(T("Zu wenige Stabdübel"), art="schlitzblech", schlitzblech={
+        "stabduebel": {"reihen": 2, "spalten": 2}}).kombination(T("Volle Last"), V=0.0, N=100.0)
+    p.verbindung(T("Zu nah am Hirnholz"), art="schlitzblech", schlitzblech={
+        "stabduebel": {"abstaende": "eigene", "a_3": 50.0}},
+                 ).kombination(T("Volle Last"), V=0.0, N=60.0)

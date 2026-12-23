@@ -129,7 +129,7 @@ SAETZE: Dict[str, str] = {
         "Erdwiderstand vor ihr und M_Rd, höchstens V_Rd, oder von Hand mit R_d"):
         (
             "e.g. an excavation shoring, as a segment from [Knoten:sg] to [Knoten:sg], its upper "
-            "end is its head; if [Gleitfläche:a] crosses it, its part below holds as a dowel – "
+            "end is its head; if [Gleitfläche:a] crosses it, its part below holds as a pin – "
             "calculated from the [Erdwiderstand:sg] in front of it and M_Rd, at most V_Rd, or by "
             "hand with R_d"),
     (

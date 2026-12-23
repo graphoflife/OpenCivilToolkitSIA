@@ -1,5 +1,5 @@
 ---
-erzeugt: 0bd35354b46e
+erzeugt: 537e132a651a
 art: modul
 tags: [modul]
 ---
@@ -154,6 +154,15 @@ def eta_w(self) -> float
 
 Der Beiwert des Tragwiderstands – Tabelle 4.
 
+#### Feuchteklasse.eta_w_steif
+
+```python
+@property
+def eta_w_steif(self) -> float
+```
+
+Der Beiwert der Steifigkeit – Tabelle 4.
+
 ### Holzsorte
 
 ```python
@@ -250,6 +259,9 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 - [[opencivil.nachweis.qa_holz_werte]]
 - [[opencivil.projekt.beispiele_analysen]]
 - [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.projekt.verbindung]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.web.qakatalog]]
 
 ## Formeln aus diesem Modul

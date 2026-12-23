@@ -1,5 +1,5 @@
 ---
-erzeugt: d83ec5763d51
+erzeugt: 5169a6c38c51
 art: modul
 tags: [modul]
 ---
@@ -416,7 +416,9 @@ def beschreibung(self) -> str
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.schraube]]
+- [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.durchstanzdaten]]

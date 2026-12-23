@@ -47,6 +47,12 @@
       "bereich": "Baustoffe"
     },
     {
+      "name": "Holz",
+      "pfad": "Formelsammlung/Themen/Holz.md",
+      "art": "thema",
+      "bereich": "Baustoffe"
+    },
+    {
       "name": "Flüssigkeit",
       "pfad": "Formelsammlung/Themen/Flüssigkeit.md",
       "art": "thema",
@@ -157,6 +163,18 @@
     {
       "name": "Kehlnaht",
       "pfad": "Formelsammlung/Themen/Kehlnaht.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Stabdübel im Holz",
+      "pfad": "Formelsammlung/Themen/Stabdübel im Holz.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Holz im Anschluss",
+      "pfad": "Formelsammlung/Themen/Holz im Anschluss.md",
       "art": "thema",
       "bereich": "Verbindungen"
     },
@@ -305,12 +323,6 @@
       "bereich": "Baustoffe"
     },
     {
-      "name": "Holz",
-      "pfad": "Formelsammlung/Themen/Holz.md",
-      "art": "thema",
-      "bereich": "Baustoffe"
-    },
-    {
       "name": "Profilblechstahl",
       "pfad": "Formelsammlung/Themen/Profilblechstahl.md",
       "art": "thema",
@@ -451,6 +463,12 @@
     {
       "name": "Steg am Blech",
       "pfad": "Formelsammlung/Themen/Steg am Blech.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Querzug im Holz",
+      "pfad": "Formelsammlung/Themen/Querzug im Holz.md",
       "art": "thema",
       "bereich": "Verbindungen"
     },
@@ -829,7 +847,8 @@
         "\\eta_{w,net}"
       ],
       "themen": [
-        "Riss durch die Löcher"
+        "Riss durch die Löcher",
+        "Holz im Anschluss"
       ]
     },
     {
@@ -841,6 +860,28 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Ausreissen aus Brettschichtholz, auf Abscheren",
+      "pfad": "Formelsammlung/Formeln/Ausreissen aus Brettschichtholz, auf Abscheren.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{v,d}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
+      ]
+    },
+    {
+      "name": "Ausreissen aus dem Holz, auf Zug",
+      "pfad": "Formelsammlung/Formeln/Ausreissen aus dem Holz, auf Zug.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{t,d}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
       ]
     },
     {
@@ -938,7 +979,9 @@
       ],
       "themen": [
         "Holzquerschnitt",
-        "Knicken und Kippen eines Holzstabs"
+        "Knicken und Kippen eines Holzstabs",
+        "Stabdübel im Holz",
+        "Holz im Anschluss"
       ]
     },
     {
@@ -1090,6 +1133,17 @@
       "themen": [
         "Durchstanzen",
         "Durchstanzen der Bodenplatte"
+      ]
+    },
+    {
+      "name": "Beiwert mehrerer Stabdübel hintereinander",
+      "pfad": "Formelsammlung/Formeln/Beiwert mehrerer Stabdübel hintereinander.md",
+      "art": "formel",
+      "zeichen": [
+        "k_{red}"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
       ]
     },
     {
@@ -1868,6 +1922,17 @@
       ]
     },
     {
+      "name": "Biegewiderstand eines Restquerschnitts aus Holz",
+      "pfad": "Formelsammlung/Formeln/Biegewiderstand eines Restquerschnitts aus Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{Rd}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
+      ]
+    },
+    {
       "name": "Biegewiderstand im Stützstreifen",
       "pfad": "Formelsammlung/Formeln/Biegewiderstand im Stützstreifen.md",
       "art": "formel",
@@ -2265,6 +2330,17 @@
       ]
     },
     {
+      "name": "Druck und Biegung im Restquerschnitt aus Holz",
+      "pfad": "Formelsammlung/Formeln/Druck und Biegung im Restquerschnitt aus Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta_{net}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
+      ]
+    },
+    {
       "name": "Druck und zweiachsige Biegung im doppelsymmetrischen I-Stab",
       "pfad": "Formelsammlung/Formeln/Druck und zweiachsige Biegung im doppelsymmetrischen I-Stab.md",
       "art": "formel",
@@ -2591,6 +2667,8 @@
         "Riss durch die Löcher",
         "Spannung im Blech",
         "Kehlnaht",
+        "Stabdübel im Holz",
+        "Holz im Anschluss",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -2626,6 +2704,7 @@
         "Blechverbunddecke",
         "Durchstanzen",
         "Steg am Blech",
+        "Querzug im Holz",
         "Mauerwerk",
         "Obere Bewehrung",
         "Örtliche Pressung",
@@ -3234,6 +3313,17 @@
       ]
     },
     {
+      "name": "Fliessmoment eines Stabdübels",
+      "pfad": "Formelsammlung/Formeln/Fliessmoment eines Stabdübels.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{u,k}"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
+      ]
+    },
+    {
       "name": "Form- und Tiefenfaktor des Pfahlfusses",
       "pfad": "Formelsammlung/Formeln/Form- und Tiefenfaktor des Pfahlfusses.md",
       "art": "formel",
@@ -3831,6 +3921,17 @@
       ]
     },
     {
+      "name": "Hebelarm am Schlitzblech",
+      "pfad": "Formelsammlung/Formeln/Hebelarm am Schlitzblech.md",
+      "art": "formel",
+      "zeichen": [
+        "z"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Hebelarm der inneren Kräfte",
       "pfad": "Formelsammlung/Formeln/Hebelarm der inneren Kräfte.md",
       "art": "formel",
@@ -3864,6 +3965,61 @@
       ]
     },
     {
+      "name": "Hilfswert eines dünnen Seitenholzes",
+      "pfad": "Formelsammlung/Formeln/Hilfswert eines dünnen Seitenholzes.md",
+      "art": "formel",
+      "zeichen": [
+        "k_{\\beta,1}"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
+      ]
+    },
+    {
+      "name": "Hilfswert eines Mittelholzes",
+      "pfad": "Formelsammlung/Formeln/Hilfswert eines Mittelholzes.md",
+      "art": "formel",
+      "zeichen": [
+        "k_{\\beta,2}"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
+      ]
+    },
+    {
+      "name": "Hilfswert eines Seitenholzes",
+      "pfad": "Formelsammlung/Formeln/Hilfswert eines Seitenholzes.md",
+      "art": "formel",
+      "zeichen": [
+        "k_{\\beta,1}"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
+      ]
+    },
+    {
+      "name": "Hilfswerte aller Scherfugen, ein Blech",
+      "pfad": "Formelsammlung/Formeln/Hilfswerte aller Scherfugen, ein Blech.md",
+      "art": "formel",
+      "zeichen": [
+        "\\Sigma k_\\beta"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
+      ]
+    },
+    {
+      "name": "Hilfswerte aller Scherfugen, mehrere Bleche",
+      "pfad": "Formelsammlung/Formeln/Hilfswerte aller Scherfugen, mehrere Bleche.md",
+      "art": "formel",
+      "zeichen": [
+        "\\Sigma k_\\beta"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
+      ]
+    },
+    {
       "name": "Höhe der Distanzhalter",
       "pfad": "Formelsammlung/Formeln/Höhe der Distanzhalter.md",
       "art": "formel",
@@ -3894,6 +4050,28 @@
       ],
       "themen": [
         "Holzquerschnitt"
+      ]
+    },
+    {
+      "name": "Holzdicke für vollen Widerstand",
+      "pfad": "Formelsammlung/Formeln/Holzdicke für vollen Widerstand.md",
+      "art": "formel",
+      "zeichen": [
+        "t_{1,2}"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
+      ]
+    },
+    {
+      "name": "Holzdicke, ab der ein Stabdübel sich biegt",
+      "pfad": "Formelsammlung/Formeln/Holzdicke, ab der ein Stabdübel sich biegt.md",
+      "art": "formel",
+      "zeichen": [
+        "t_{1,1}"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
       ]
     },
     {
@@ -4241,7 +4419,8 @@
         "F_{v,Ed}"
       ],
       "themen": [
-        "Abscheren der Schrauben"
+        "Abscheren der Schrauben",
+        "Stabdübel im Holz"
       ]
     },
     {
@@ -4368,6 +4547,17 @@
       ],
       "themen": [
         "Biegung und Normalkraft"
+      ]
+    },
+    {
+      "name": "Lage der Stabdübel in der Höhe",
+      "pfad": "Formelsammlung/Formeln/Lage der Stabdübel in der Höhe.md",
+      "art": "formel",
+      "zeichen": [
+        "a/h"
+      ],
+      "themen": [
+        "Querzug im Holz"
       ]
     },
     {
@@ -4587,6 +4777,39 @@
       ]
     },
     {
+      "name": "Lochleibungsfestigkeit längs der Faser",
+      "pfad": "Formelsammlung/Formeln/Lochleibungsfestigkeit längs der Faser.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{h,0,k}"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
+      ]
+    },
+    {
+      "name": "Lochleibungsfestigkeit quer zur Faser",
+      "pfad": "Formelsammlung/Formeln/Lochleibungsfestigkeit quer zur Faser.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{h,90,k}"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
+      ]
+    },
+    {
+      "name": "Lochleibungsfestigkeit schräg zur Faser",
+      "pfad": "Formelsammlung/Formeln/Lochleibungsfestigkeit schräg zur Faser.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{h,\\alpha,k}"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
+      ]
+    },
+    {
       "name": "Lochleibungswiderstand",
       "pfad": "Formelsammlung/Formeln/Lochleibungswiderstand.md",
       "art": "formel",
@@ -4603,6 +4826,17 @@
       "art": "formel",
       "zeichen": [
         "F_{b,Rd,w,z}"
+      ],
+      "themen": [
+        "Lochleibung"
+      ]
+    },
+    {
+      "name": "Lochleibungswiderstand, obere Grenze",
+      "pfad": "Formelsammlung/Formeln/Lochleibungswiderstand, obere Grenze.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{b,Rd,p,x}"
       ],
       "themen": [
         "Lochleibung"
@@ -4736,6 +4970,17 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Mittelholz zwischen Schlitzblechen",
+      "pfad": "Formelsammlung/Formeln/Mittelholz zwischen Schlitzblechen.md",
+      "art": "formel",
+      "zeichen": [
+        "t_2"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -5104,6 +5349,17 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Normalkraftwiderstand eines Restquerschnitts aus Holz",
+      "pfad": "Formelsammlung/Formeln/Normalkraftwiderstand eines Restquerschnitts aus Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
       ]
     },
     {
@@ -5631,6 +5887,17 @@
       ]
     },
     {
+      "name": "Querzug an einem Queranschluss",
+      "pfad": "Formelsammlung/Formeln/Querzug an einem Queranschluss.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{t,90,Ed}"
+      ],
+      "themen": [
+        "Querzug im Holz"
+      ]
+    },
+    {
       "name": "Radius des Bewehrungskreises",
       "pfad": "Formelsammlung/Formeln/Radius des Bewehrungskreises.md",
       "art": "formel",
@@ -5857,6 +6124,17 @@
       "themen": [
         "Stützmauer",
         "Fundament"
+      ]
+    },
+    {
+      "name": "Restquerschnitt eines Holzes mit Schlitzblechen",
+      "pfad": "Formelsammlung/Formeln/Restquerschnitt eines Holzes mit Schlitzblechen.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{net}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
       ]
     },
     {
@@ -6255,7 +6533,8 @@
       ],
       "themen": [
         "Abscheren der Schrauben",
-        "Lochleibung"
+        "Lochleibung",
+        "Stabdübel im Holz"
       ]
     },
     {
@@ -6480,6 +6759,17 @@
       ]
     },
     {
+      "name": "Schubwiderstand eines Restquerschnitts aus Holz",
+      "pfad": "Formelsammlung/Formeln/Schubwiderstand eines Restquerschnitts aus Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
+      ]
+    },
+    {
       "name": "Schubwiderstand neben Torsion im Holz",
       "pfad": "Formelsammlung/Formeln/Schubwiderstand neben Torsion im Holz.md",
       "art": "formel",
@@ -6548,6 +6838,17 @@
       ],
       "themen": [
         "Örtliche Pressung"
+      ]
+    },
+    {
+      "name": "Seitenholz neben Schlitzblechen",
+      "pfad": "Formelsammlung/Formeln/Seitenholz neben Schlitzblechen.md",
+      "art": "formel",
+      "zeichen": [
+        "t_1"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -7456,6 +7757,28 @@
       ]
     },
     {
+      "name": "Verschiebungsmodul eines Anschlusses mit Stabdübeln",
+      "pfad": "Formelsammlung/Formeln/Verschiebungsmodul eines Anschlusses mit Stabdübeln.md",
+      "art": "formel",
+      "zeichen": [
+        "K_{ser}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Verschiebungsmodul eines Stabdübels, Stahl–Holz",
+      "pfad": "Formelsammlung/Formeln/Verschiebungsmodul eines Stabdübels, Stahl–Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "K_{ser,1}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Verschmierte Stahlfläche aus Stäben",
       "pfad": "Formelsammlung/Formeln/Verschmierte Stahlfläche aus Stäben.md",
       "art": "formel",
@@ -7696,6 +8019,17 @@
       ]
     },
     {
+      "name": "Widerstand eines Stabdübels im Holz",
+      "pfad": "Formelsammlung/Formeln/Widerstand eines Stabdübels im Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "R_d"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
+      ]
+    },
+    {
       "name": "Widerstand eines Sturzauflagers",
       "pfad": "Formelsammlung/Formeln/Widerstand eines Sturzauflagers.md",
       "art": "formel",
@@ -7801,6 +8135,17 @@
       ],
       "themen": [
         "Grundbruch"
+      ]
+    },
+    {
+      "name": "Winkel zwischen Kraft und Faser",
+      "pfad": "Formelsammlung/Formeln/Winkel zwischen Kraft und Faser.md",
+      "art": "formel",
+      "zeichen": [
+        "\\alpha"
+      ],
+      "themen": [
+        "Stabdübel im Holz"
       ]
     },
     {
@@ -12458,6 +12803,7 @@
         "Feuchteklasse",
         "Feuchteklasse.beschriftung",
         "Feuchteklasse.eta_w",
+        "Feuchteklasse.eta_w_steif",
         "Holzsorte",
         "Holzsorte.werte",
         "eta_t",
@@ -15510,7 +15856,8 @@
       "art": "modul",
       "kurz": "die Verbindungen des Prüfprojekts.",
       "stichworte": [
-        "verbindungen"
+        "verbindungen",
+        "_schlitzbleche"
       ]
     },
     {
@@ -15639,6 +15986,7 @@
         "eigene_umhuellende",
         "stellen_nach_art",
         "verbindungen",
+        "verbindungen_nach_art",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -16463,9 +16811,21 @@
       "stichworte": [
         "VerbindungskombinationEintrag",
         "VerbindungskombinationEintrag.fuer_den_kern",
+        "Artteil",
+        "Artteil.traeger_der_vorgaben",
+        "Artteil.wahlen",
+        "Artteil.regeln_der_art",
         "SchraubenbildEintrag",
         "FahnenblechEintrag",
+        "FahnenblechEintrag.traeger_der_vorgaben",
+        "FahnenblechEintrag.wahlen",
+        "FahnenblechEintrag.regeln_der_art",
+        "StabduebelbildEintrag",
+        "SchlitzblechEintrag",
+        "SchlitzblechEintrag.traeger_der_vorgaben",
+        "SchlitzblechEintrag.wahlen",
         "VerbindungEintrag",
+        "VerbindungEintrag.artteil",
         "VerbindungEintrag.regeln",
         "VerbindungEintrag.wahlen",
         "VerbindungEintrag.kernvorgaben",
@@ -18552,7 +18912,10 @@
       "art": "modul",
       "kurz": "je Art einer Verbindung ein Modul.",
       "stichworte": [
-        "Verbindungsart"
+        "Paarung",
+        "Paarung.arten",
+        "Verbindungsart",
+        "Verbindungsart.paarung"
       ]
     },
     {
@@ -18581,15 +18944,15 @@
         "Form.t_an",
         "Form.zu_klein",
         "Form.pruefen",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
         "Form.bausteine",
         "Form.wirkung",
         "Fahnenblech",
-        "Fahnenblech.form",
-        "Fahnenblech.rechnen_und_schreiben",
+        "Fahnenblech.fuellen",
         "Fahnenblech.nachweise",
-        "hinweise",
-        "nicht_geprueft",
-        "schreiben"
+        "Fahnenblech.form_schreiben",
+        "hinweise"
       ]
     },
     {
@@ -18604,6 +18967,52 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.schlitzblech",
+      "pfad": "Python/opencivil.verbindungen.arten.schlitzblech.md",
+      "art": "modul",
+      "kurz": "ein Holz an Schlitzblechen mit Stabdübeln.",
+      "stichworte": [
+        "Blechzahl",
+        "Blechzahl.anzahl",
+        "Teilung",
+        "Abstandswahl",
+        "Duebellage",
+        "Verstaerkung",
+        "Form",
+        "Form.aus",
+        "Form.z",
+        "Form.z_stellen",
+        "Form.versatz",
+        "Form.rand_oben",
+        "Form.rand_unten",
+        "Form.h_p",
+        "Form.blech_x",
+        "Form.zu_klein",
+        "Form.pruefen",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Form.bausteine",
+        "Form.kraefte",
+        "Form.wirkung",
+        "Schlitzblech",
+        "Schlitzblech.beiwerte_anmelden",
+        "Schlitzblech.holzart",
+        "Schlitzblech.fuellen",
+        "Schlitzblech._hinweise",
+        "Schlitzblech.form_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.schlitzblech_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.schlitzblech_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Schnitt eines Schlitzblechs.",
+      "stichworte": [
+        "bild",
+        "_lagen"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.bausteine",
       "pfad": "Python/opencivil.verbindungen.bausteine.md",
       "art": "modul",
@@ -18613,10 +19022,18 @@
         "Linie.netto",
         "Riss",
         "Lochblech",
+        "risse_am_ende",
         "Schraubengruppe",
         "Blechschnitt",
         "Nahtpaar",
         "Steg",
+        "Holzanschluss",
+        "Holzanschluss.hoehen",
+        "Holzanschluss.raender",
+        "Holzanschluss.A_net",
+        "Holzanschluss.schwerpunkt",
+        "Holzanschluss.W_net",
+        "Holzanschluss.schnitte",
         "Wirkung",
         "Bausteine"
       ]
@@ -18631,11 +19048,17 @@
         "Verbindungskombination.kennung",
         "Verbindungsbefund",
         "Verbindungsbefund.bereit",
+        "Kraftspalte",
         "Verbindung",
         "Verbindung.baustoffe",
         "Verbindung.abschnitt",
         "Verbindung.bezuege",
+        "Verbindung.beiwerte_anmelden",
+        "Verbindung.form",
         "Verbindung.rechnen_und_schreiben",
+        "Verbindung.fuellen",
+        "Verbindung._schreiben",
+        "Verbindung.form_schreiben",
         "Verbindung.nachweise"
       ]
     },
@@ -18717,6 +19140,49 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.mittel.stabduebel",
+      "pfad": "Python/opencivil.verbindungen.mittel.stabduebel.md",
+      "art": "modul",
+      "kurz": "Stabdübel im Holz mit Schlitzblechen.",
+      "stichworte": [
+        "Stabduebelgroesse",
+        "Stabduebelgroesse.d",
+        "Stabduebelgroesse.mindest",
+        "Stabduebelgroesse.regel",
+        "Holzabstaende",
+        "Stabduebel",
+        "Stabduebel.name",
+        "Stabduebel.d",
+        "Stabduebel.d_0",
+        "Holzlagen",
+        "Holzlagen.dicke",
+        "Holzlagen.fugen",
+        "Holzlagen.fugen_innen",
+        "Holzlagen.im_bereich",
+        "Stifttrag",
+        "Stifttrag.d",
+        "Stifttrag.f_h_0",
+        "Stifttrag.quer",
+        "Stifttrag.f_h_90",
+        "Stifttrag.f_h",
+        "Stifttrag.M_u",
+        "Stifttrag.grunddicke",
+        "Stifttrag.t_knick",
+        "Stifttrag.t_voll",
+        "Stifttrag.k_aussen",
+        "Stifttrag.k_innen",
+        "Stifttrag.ohne_formel",
+        "Stifttrag.duktil",
+        "Stifttrag.k_summe",
+        "Stifttrag.k_red",
+        "Stifttrag.R",
+        "blechanteil",
+        "verschiebungsmodul",
+        "stifttrag_schreiben",
+        "_hilfswerte_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.nachweise",
       "pfad": "Python/opencivil.verbindungen.nachweise.md",
       "art": "modul",
@@ -18726,6 +19192,7 @@
         "massgebend",
         "summe",
         "Verbindungsnachweis",
+        "Verbindungsnachweis.vorweg",
         "Verbindungsnachweis.ein_teil",
         "Verbindungsnachweis.fall",
         "wirkt",
@@ -18745,6 +19212,28 @@
         "Kehlnaht.fall",
         "Stegschub",
         "Stegschub.fall"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise_holz",
+      "pfad": "Python/opencivil.verbindungen.nachweise_holz.md",
+      "art": "modul",
+      "kurz": "die Nachweise am Holz einer Verbindung (SIA 265:2012).",
+      "stichworte": [
+        "stifttrag",
+        "Holznachweis",
+        "Holznachweis.vorweg",
+        "Holznachweis.ein_teil",
+        "Holznachweis.im_holz",
+        "Stabduebeltrag",
+        "Stabduebeltrag.im_holz",
+        "HolzImAnschluss",
+        "HolzImAnschluss.im_holz",
+        "HolzImAnschluss._normalspannung",
+        "HolzImAnschluss._schub",
+        "HolzImAnschluss._block",
+        "Querzug",
+        "Querzug.im_holz"
       ]
     },
     {

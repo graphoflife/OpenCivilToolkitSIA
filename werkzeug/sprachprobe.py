@@ -94,16 +94,17 @@ NIE = frozenset({"formelseite", "schluessel"})
 
 
 #: Wo ein gespeichertes Projekt freien Text des Benutzers trägt.
-FREITEXT = frozenset({"name", "beschreibung", "code"})
+FREITEXT = frozenset({"name", "beschreibung", "code", "datenblatt"})
 
 
 def gespeichert(*projekte: Any) -> Tuple[str, ...]:
     """
     Der freie Text in den Projekten (:data:`FREITEXT`), als das, was
-    gespeichert würde, der längste zuerst: Namen, Beschreibungen, das Skript
-    der App «Python». Was die Probe davon in einer Antwort findet, kommt vom
-    Benutzer und zählt nicht. Bis 2026-12-16 zählte es mit, und neun von
-    zehn Zeilen der Oberfläche waren Namen wie «Feld» oder «P1 – GZT Wind».
+    gespeichert würde, der längste zuerst: Namen, Beschreibungen, das
+    Datenblatt eines Werts, das Skript der App «Python». Was die Probe davon
+    in einer Antwort findet, kommt vom Benutzer und zählt nicht. Bis
+    2026-12-16 zählte es mit, und neun von zehn Zeilen der Oberfläche waren
+    Namen wie «Feld» oder «P1 – GZT Wind».
     Nicht dabei sind die Stellungen der Schalter («oben», «normal»): sie
     verdeckten ein Wort der Oberfläche, das noch nicht übersetzt ist.
     """

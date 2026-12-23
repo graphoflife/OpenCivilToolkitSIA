@@ -1,5 +1,5 @@
 ---
-erzeugt: 79b12f84d1d9
+erzeugt: 6530d403603f
 art: modul
 tags: [modul]
 ---
@@ -9,12 +9,12 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Was hinter dem Fragezeichen eines Kapitels steht: was seine Zahlen heissen
-und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dort.
+Was hinter dem Fragezeichen eines Kapitels steht, je Art: was seine Zahlen
+heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dort.
 
 ## Konstanten
 
-- `HILFE = {'bauteile': {'zeilen': [[T('Träger'), T('was angeschlossen wird, ein…`
+- `HILFE = {'fahnenblech': {'bauteile': {'zeilen': [[T('Träger'), T('was angesch…`
 
 ## Braucht
 

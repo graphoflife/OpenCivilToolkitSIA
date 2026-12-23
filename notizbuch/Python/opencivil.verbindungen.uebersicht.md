@@ -1,5 +1,5 @@
 ---
-erzeugt: c03ddbba900b
+erzeugt: 825974bda68d
 art: modul
 tags: [modul]
 ---
@@ -10,7 +10,7 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Ihre Masse aus den Werten der Lösung ([[opencivil.verbindungen.uebersicht#angaben|angaben]]) und je Kombination,
-was in den Schrauben und an der Naht wirkt ([[opencivil.verbindungen.uebersicht#krafttabelle|krafttabelle]]). Gerechnet
+was wo wirkt ([[opencivil.verbindungen.uebersicht#krafttabelle|krafttabelle]]). Gerechnet
 wird hier nichts: die Zahlen stehen im Befund.
 
 ## Inhalt
@@ -29,12 +29,8 @@ Die Masse, wie sie gerechnet wurden – was fehlt, fehlt.
 def krafttabelle(verbindung: Verbindung, befund: Verbindungsbefund) -> TabellenBlock
 ```
 
-Je Kombination eine Zeile: V und N, das Moment in den Schrauben und das an der Naht.
+Je Kombination eine Zeile mit den Kräften, die ihre Art zeigt.
 
-
-## Konstanten
-
-- `MASSE = ('t', 'a', 'g', 'e_T', 'p_1', 'e_1')` – Welche Masse über der Nachweistabelle stehen.
 
 ## Braucht
 

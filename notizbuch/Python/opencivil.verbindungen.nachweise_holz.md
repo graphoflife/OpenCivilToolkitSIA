@@ -1,0 +1,201 @@
+---
+erzeugt: ed8fec6e6425
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/verbindungen/nachweise_holz.py
+> die Nachweise am Holz einer Verbindung (SIA 265:2012).
+> Paket [[opencivil.verbindungen]] · [Quelltext](../../opencivil/verbindungen/nachweise_holz.py)
+
+## VERANTWORTUNG
+
+Je Frage ein Nachweis mit einem Erfüllungsgrad je Kombination, wie im
+Stahlbau ([[opencivil.verbindungen.nachweise|.nachweise]]):
+
+- die Stabdübel: je Stabdübel seine Kraft gegen seinen Widerstand, (88);
+- das Holz im Anschluss: der Restquerschnitt unter N und M, (6), (14), (21)
+  und (22), seine Schubspannung, (23), und der Block, der unter Zug ausreisst;
+- der Querzug: was die Stabdübel quer zur Faser abreissen wollen, (140).
+
+Die Bemessungswerte der Norm gelten für die Feuchteklasse 1 ohne stossartige
+Einwirkung: jeder Widerstand bekommt η = η_w · η_t.
+
+
+## NACH VORGABE, NICHT NACHGESCHLAGEN
+
+Die Norm nennt für den Block keine Formel. Er hält mit dem Grösseren aus dem
+Zug hinter der hintersten Spalte und dem Abscheren seiner beiden Flanken; die
+Flanken zählen mit den Werten von (26) und (27) und erst ab 150 mm Länge.
+Das Moment zählt nicht mit. Beim Querzug braucht es ab a/h = 0.7 nichts:
+darunter verlangt der Anhang eine Verstärkung, einen Widerstand des Holzes
+ohne sie nennt die Ausgabe 2012 nicht.
+
+
+## EINHEITEN
+
+SI-Basis.
+
+## Inhalt
+
+### stifttrag
+
+```python
+def stifttrag(holz: Holzanschluss, rho_k: float, k: Schraubenkraft) -> Stifttrag
+```
+
+Was der Stabdübel `k` trägt, unter dem Winkel seiner Kraft.
+
+### Holznachweis
+
+```python
+class Holznachweis(Verbindungsnachweis)
+```
+
+Ein Nachweis am Holz: er liest die Kräfte aller Stabdübel zusammen.
+
+#### Holznachweis.vorweg
+
+```python
+def vorweg(self, e: Eingaben, p: Protokoll, b: Any) -> None
+```
+
+Nichts: das Holz bekommt alles, nicht den Teil eines Blechs.
+
+#### Holznachweis.ein_teil
+
+```python
+def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, teil: Any, vorweg: Any) -> Fallausgang
+```
+
+#### Holznachweis.im_holz
+
+```python
+def im_holz(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss, s: Schnittkraefte, stossartig: bool) -> Fallausgang
+```
+
+### Stabduebeltrag
+
+```python
+class Stabduebeltrag(Holznachweis)
+```
+
+Jeder Stabdübel mit seiner Kraft und dem Widerstand unter ihrem Winkel.
+
+- `THEMA = T('Stabdübel im Holz')`
+- `ART = 'Fh'`
+- `FELD = 'stabduebel'`
+
+#### Stabduebeltrag.im_holz
+
+```python
+def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
+```
+
+### HolzImAnschluss
+
+```python
+class HolzImAnschluss(Holznachweis)
+```
+
+Der Querschnitt ohne Schlitze und Löcher, und der Block, der ausreisst.
+
+- `THEMA = T('Holz im Anschluss')`
+- `ART = 'Hn'`
+- `FELD = 'holz'`
+
+#### HolzImAnschluss.im_holz
+
+```python
+def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
+```
+
+#### HolzImAnschluss._normalspannung
+
+```python
+@staticmethod
+def _normalspannung(e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss, s: Schnittkraefte, eta: Wert, A: Wert) -> Optional[Ausnuetzung]
+```
+
+N und M im Restquerschnitt, an der Spalte, wo sie ihn am meisten ausnützen.
+
+#### HolzImAnschluss._schub
+
+```python
+@staticmethod
+def _schub(e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss, s: Schnittkraefte, eta: Wert, A: Wert) -> Optional[Ausnuetzung]
+```
+
+Die grösste Querkraft zwischen den Spalten: das Moment macht sie grösser als V.
+
+#### HolzImAnschluss._block
+
+```python
+def _block(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss, s: Schnittkraefte, eta: Wert) -> Optional[Ausnuetzung]
+```
+
+Der Block zwischen den äussersten Reihen, bis zum Hirnholz – `None`: nichts hält ihn.
+
+### Querzug
+
+```python
+class Querzug(Holznachweis)
+```
+
+Was die Stabdübel quer zur Faser vom Rest des Holzes abreissen wollen.
+
+- `THEMA = T('Querzug im Holz')`
+- `ART = 'Ft90'`
+- `FELD = 'querzug'`
+
+#### Querzug.im_holz
+
+```python
+def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
+```
+
+
+## Konstanten
+
+- `REFERENZ_NETTO = 'SIA 265:2012, 6.1.1.8'`
+- `REFERENZ_FLANKE = {False: 'SIA 265:2012, 4.2.6, (26)', True: 'SIA 265:2012, 4.2.6, (27)…`
+- `REFERENZ_QUERZUG = 'SIA 265:2012, Anhang D.2, (140)'`
+- `FLANKE = {False: 0.6, True: 0.8}` – Der Anteil von f_v,d an einer Flanke: Vollholz, Brettschichtholz.
+- `FLANKE_AB = 0.15` – Eine kürzere Flanke zählt nicht, m.
+- `OHNE_VERSTAERKUNG_AB = 0.7` – Ab diesem Verhältnis a/h braucht der Querzug keine Verstärkung.
+- `NACHWEISE = (Stabduebeltrag, HolzImAnschluss, Querzug)` – Die Nachweise am Holz, in der Folge ihrer Herleitung.
+
+## Braucht
+
+- [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
+- [[opencivil.core.nachweis]]
+- [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.normstelle]]
+- [[opencivil.core.wert]]
+- [[opencivil.holzbau.gleichungen]]
+- [[opencivil.material.holz]]
+- [[opencivil.nachweis.qa_holz_werte]]
+- [[opencivil.verbindungen.bausteine]]
+- [[opencivil.verbindungen.gruppe]]
+- [[opencivil.verbindungen.mittel.stabduebel]]
+- [[opencivil.verbindungen.nachweise]]
+
+## Gebraucht von
+
+- [[opencivil.projekt.aufbau.verbindung]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
+
+## Formeln aus diesem Modul
+
+- [[Ausreissen aus Brettschichtholz, auf Abscheren]] · `HolzImAnschluss._block`
+- [[Ausreissen aus dem Holz, auf Zug]] · `HolzImAnschluss._block`
+- [[Biegewiderstand eines Restquerschnitts aus Holz]] · `HolzImAnschluss._normalspannung`
+- [[Druck und Biegung im Restquerschnitt aus Holz]] · `HolzImAnschluss._normalspannung`
+- [[Kraft einer Schraube]] · `Stabduebeltrag.im_holz`
+- [[Lage der Stabdübel in der Höhe]] · `Querzug.im_holz`
+- [[Normalkraftwiderstand eines Restquerschnitts aus Holz]] · `HolzImAnschluss._normalspannung`
+- [[Querzug an einem Queranschluss]] · `Querzug.im_holz`
+- [[Restquerschnitt eines Holzes mit Schlitzblechen]] · `HolzImAnschluss.im_holz`
+- [[Schubwiderstand eines Restquerschnitts aus Holz]] · `HolzImAnschluss._schub`
+- [[Winkel zwischen Kraft und Faser]] · `Stabduebeltrag.im_holz`

@@ -1,5 +1,5 @@
 ---
-erzeugt: c38b6cfeb315
+erzeugt: 5abc7db8571e
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 2.2.6; SIA 265:2012, 3.3.2; 3.4.2.2"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\eta_w$ | Beiwert der Holzfeuchte | – | Zwischenwert |
+| $\eta_w$ | Beiwert der Holzfeuchte | – | Zwischenwert, Vorgabe |
 | $\eta_t$ | Beiwert der Einwirkungsdauer | – | Zwischenwert |
 
 ## Beispiel
@@ -36,6 +36,8 @@ $$
 
 - [[Holzquerschnitt]]
 - [[Knicken und Kippen eines Holzstabs]]
+- [[Stabdübel im Holz]]
+- [[Holz im Anschluss]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

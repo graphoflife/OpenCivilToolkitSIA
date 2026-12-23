@@ -72,7 +72,6 @@ SAETZE: Dict[str, str] = {
     "Stütz­mauern": "Retaining [Wand:pl]",
     "keine Stützmauer": "no retaining [Wand:sg]",
     "Verbindung hinzufügen": "Add connection",
-    "Verbindung im Stahlbau": "Connection in steel construction",
     "Ver­bindungen|stahlbau": "Con­nections",
     "keine Verbindung": "no connection",
 }

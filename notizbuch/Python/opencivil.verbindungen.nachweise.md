@@ -1,5 +1,5 @@
 ---
-erzeugt: db6bafb0188f
+erzeugt: 3089efe01903
 art: modul
 tags: [modul]
 ---
@@ -78,6 +78,12 @@ Ein Nachweis einer Verbindung: `bauteil` stellt die Bausteine, je Kombination ei
 
 - `UNBEREIT = T('Die Masse passen nicht zusammen.')`
 
+#### Verbindungsnachweis.vorweg
+
+```python
+def vorweg(self, e: Eingaben, p: Protokoll, b: Any) -> None
+```
+
 #### Verbindungsnachweis.ein_teil
 
 ```python
@@ -117,10 +123,11 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 ### schraubenkraft_schreiben
 
 ```python
-def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, b: Any, wirkung: Wirkung) -> Tuple[Wert, Wert]
+def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, bild: Schraubenbild, s: Schnittkraefte, k: Optional[Schraubenkraft]=None, referenz: str=REFERENZ_GLEICHGEWICHT) -> Tuple[Wert, Wert]
 ```
 
-Die Anteile längs N und längs V in der am stärksten belasteten Schraube, als Beträge.
+Die Anteile längs N und längs V in der Schraube `k`, ohne Angabe in der
+am stärksten belasteten, als Beträge.
 
 ### Lochleibung
 
@@ -272,7 +279,9 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.nachweise_holz]]
 
 ## Formeln aus diesem Modul
 

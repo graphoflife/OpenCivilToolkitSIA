@@ -109,6 +109,19 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       [Kragarm] für das Bauteil braucht: “extends freely”, «dépasse
       librement», «sporge liberamente».
 
+- [ ] **Übersetzungen des Schlitzblechs gegenlesen** (2026-12-23): Stabdübel
+      ist “dowel”, «broche», «spinotto»; Schlitzblech “slotted-in plate”,
+      «tôle insérée», «lamiera interna» (möglich auch «plaque en âme» und
+      «piastra a scomparsa»); Hirnholz “end grain”, «bois de bout», «legno di
+      testa»; Querzug “tension perpendicular to the grain”, «traction
+      perpendiculaire au fil», «trazione perpendicolare alla fibratura»;
+      Vollgewindeschraube “fully threaded screw”, «vis à filetage total»,
+      «vite a tutto filetto». Keiner ist nachgeschlagen, alle stehen im
+      [[Lexikon]] als unsicher. Seitenholz und Mittelholz sind umschrieben:
+      “side timber”, «bois latéral», «legno laterale». Der Schlitz ist it
+      «intaglio». Ein Dübel in der Böschung heisst jetzt en “pin”, it
+      «perno», damit “dowel” und «spinotto» dem Stabdübel gehören.
+
 - [ ] **Übersetzungen der Verbindungen gegenlesen** (2026-12-23): die App
       heisst «Connections», «Assemblages», «Collegamenti». Das Fahnenblech
       ist “fin plate”, «plat d’attache», «piatto d’attacco» – fr und it sind

@@ -7,6 +7,38 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-23 · Verbindungen, zweiter Teil – das Schlitzblech mit Stabdübeln
+
+Die App fragt jetzt zuerst, was verbunden wird, dann wie. Neu neben dem
+Fahnenblech: ein Holz auf ein bis vier Stahlblechen, die in Schlitzen stecken,
+mit Stabdübeln. Beispiel: ein Zugstab GL24h 160 × 240 mit einem Blech 8 mm und
+zwölf Stabdübeln ⌀12 trägt 133 kN; bei 110 kN sind die Stabdübel massgebend,
+Erfüllungsgrad 1.21. Als Handrechnung steht in den Tests der gleiche Stab mit
+120 kN, 1.11.
+
+Warum so gebaut:
+
+- **Nach SIA 265:2012,** weil nur diese Ausgabe vorliegt ([[Entscheide]]).
+- **Jeder Stabdübel hat seinen Winkel zur Faser** und damit seinen eigenen
+  Widerstand. Massgebend ist der am stärksten ausgenützte, nicht der am
+  stärksten belastete.
+- **Querzug ist nie still erfüllt.** Sitzen die Stabdübel nahe am
+  beanspruchten Rand, reisst eine Querkraft das Holz auf. Die Norm von 2012
+  verlangt dann eine Verstärkung und nennt keinen Widerstand ohne sie. Der
+  Nachweis bleibt grau, bis man den Widerstand der Verstärkung aus dem
+  Datenblatt eingibt, mit seiner Quelle.
+- **Ungleich verteilte Bleche bleiben offen,** wo die Norm keine Formel gibt,
+  und der Satz nennt das Verhältnis, das es braucht.
+- **Dieselben Bausteine:** Lochleibung, Riss und Spannung der Schlitzbleche
+  rechnen mit denselben Nachweisen wie das Fahnenblech. Neu sind nur die drei
+  im Holz.
+- **Ein Moment** gehört zur Kombination. Das Fahnenblech nimmt keines auf und
+  sagt es in Rot, statt es wegzulassen.
+- **Datenfassung 19:** die Masse stehen je Art unter ihrem Schlüssel, die
+  Kombination hat neu M und «stossartig». Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-23 · Neue App: Verbindungen, erster Teil – das Fahnenblech
 
 Bis jetzt prüfte das Werkzeug Träger und Stützen, aber nicht, wie sie

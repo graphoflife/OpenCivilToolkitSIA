@@ -1,5 +1,5 @@
 ---
-erzeugt: 70deefd6e57d
+erzeugt: 2fbf3849074a
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 6.6.3.1"
@@ -43,7 +43,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.fahnenblech#schreiben|schreiben]]
+- [[opencivil.verbindungen.arten.fahnenblech#Fahnenblech.form_schreiben|Fahnenblech.form_schreiben]]
 
 ## Themen
 

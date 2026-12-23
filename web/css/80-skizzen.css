@@ -752,6 +752,8 @@
   fill: color-mix(in srgb, var(--mat-baustahl-linie) 45%, var(--mat-baustahl)); fill-opacity: .8;
   stroke: var(--schrift); stroke-width: 1.4; stroke-linejoin: round;
 }
+.vb-holz { fill: var(--mat-holz); stroke: var(--mat-holz-linie); stroke-width: 1.4; stroke-linejoin: round; }
+.vb-schlitz { fill: var(--flaeche); stroke: var(--mat-holz-linie); stroke-width: 1; }
 .vb-naht { fill: var(--last); stroke: none; }
 .vb-schraube { fill: var(--flaeche); stroke: var(--schrift); stroke-width: 1.4; stroke-linejoin: round; }
 .vb-kante { fill: none; stroke: var(--mat-baustahl-linie); stroke-width: 1.1; }

@@ -559,4 +559,8 @@ SAETZE: Dict[str, str] = {
             "[Schraube:pl]."),
     "Der Hebelarm von der Naht zu den Schrauben ist {z}.":
         "The [Hebelarm:sg] from the [Naht:sg] to the [Schraube:pl] is {z}.",
+    "Am meisten bekommt ein Stabdübel in «{name}»: {F}, mit {M} in allen zusammen.":
+        "[Stabdübel:A] receives most in “{name}”: {F}, with {M} in all of them together.",
+    "Der Hebelarm vom Gelenk zu den Stabdübeln ist {z}.":
+        "The [Hebelarm:sg] from the [Gelenk:sg] to the [Stabdübel:pl] is {z}.",
 }

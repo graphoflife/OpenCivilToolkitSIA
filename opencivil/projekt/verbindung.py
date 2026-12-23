@@ -3,40 +3,43 @@ opencivil/projekt/verbindung.py -- Verbindungen, wie die Oberflaeche sie beschre
 
 VERANTWORTUNG:
 Der :class:`VerbindungEintrag` als speicherbare Datenklasse: was verbunden
-wird -- die Profile und ihre Stähle --, die Art der Verbindung und die
-Kombinationen. Die Masse je Art stehen in einem eigenen Teil unter dem Namen
-der Art, die Schrauben darin in einem :class:`SchraubenbildEintrag`: ein
-Wechsel der Art deutet so keine Zahl um, und eine Art kann mehrere
-Schraubenbilder haben (Plan vom 2026-12-22). Gerechnet wird in
+wird -- die Profile und ihre Stähle, das Holz --, die Art der Verbindung und
+die Kombinationen. Die Masse je Art stehen in einem eigenen Teil unter dem
+Namen der Art (:class:`Artteil`), die Schrauben oder Stabdübel darin in einem
+weiteren: ein Wechsel der Art deutet so keine Zahl um, und eine Art kann
+mehrere Schraubenbilder haben (Plan vom 2026-12-22). Gerechnet wird in
 :mod:`opencivil.verbindungen`.
 
 DIE VORGABEN (nach Vorgabe, nicht vom Benutzer):
 Ein IPE 300 an einer HEA 200, ein Fahnenblech von 10 mm mit drei Schrauben
 M20 8.8 in Regelabständen und Kehlnähten von 6 mm, das Gelenk «beides»
-(Benutzer, 2026-12-22), V = 100 kN.
+(Benutzer, 2026-12-22), V = 100 kN. Ein Holz von 160 × 240 mm an einem
+Schlitzblech von 8 mm mit 3 × 4 Stabdübeln ⌀12 aus S235 in Regelabständen.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Dict, Iterator, List
+from typing import Any, Dict, Iterator, List, Tuple
 
-from opencivil.core.einheiten import KN, MM, N_PRO_MM2, Groesse
+from opencivil.core.einheiten import KN, KNM, MM, N_PRO_MM2, Groesse
 from opencivil.core.sprache import T, ohne_punkt
+from opencivil.material.holz import Feuchteklasse
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.felder import als_groesse, bereich, teil
-from opencivil.projekt.materialfelder import materialfeld
+from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name, naechster_name
 from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import profil
-from opencivil.verbindungen.arten import Verbindungsart
+from opencivil.verbindungen.arten import ARTEN, Verbindungsart, schlitzblech as im_holz
 from opencivil.verbindungen.arten.fahnenblech import (
-    VORGABEN_BLECH, VORGABEN_SCHRAUBEN, Abstandswahl, Anschluss, Blechlage, Form, Gelenk, Spalten,
+    VORGABEN_BLECH, VORGABEN_SCHRAUBEN, Abstandswahl, Anschluss, Blechlage, Gelenk, Spalten,
 )
 from opencivil.verbindungen.bauteil import Verbindungskombination
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
+from opencivil.verbindungen.mittel.stabduebel import Stabduebelgroesse
 
 
 @dataclass
@@ -50,11 +53,34 @@ class VerbindungskombinationEintrag(Beschreibung):
     N: float = bereich(0.0, heisst=T("Normalkraft N"), einheit=KN)
     """Zug ist positiv."""
 
+    M: float = bereich(0.0, heisst=T("Moment M"), einheit=KNM)
+    """Mit Zug unten positiv -- nur, wo die Art ein Moment trägt."""
+
+    stossartig: bool = False
+    """Nur beim Holz: ob die Einwirkung stossartig ist."""
+
     aktiv: bool = True
     """Ob die Kombination gerechnet wird. Ausgeschaltet bleibt sie stehen."""
 
     def fuer_den_kern(self) -> Verbindungskombination:
-        return Verbindungskombination(self.name, als_groesse(self, "V"), als_groesse(self, "N"))
+        return Verbindungskombination(self.name, als_groesse(self, "V"), als_groesse(self, "N"),
+                                      als_groesse(self, "M"), self.stossartig)
+
+
+class Artteil(Beschreibung):
+    """Die Masse einer Art, mit ihren Schrauben oder Stabdübeln in einem Teil davon."""
+
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        """Die Teile, deren Felder die Vorgaben der Art sind."""
+        raise NotImplementedError
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        """Die Wahlen der Art, wie der Kern sie nimmt."""
+        raise NotImplementedError
+
+    def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
+        """Was am ganzen Eintrag nur für diese Art gilt -- ohne eigene Regel nichts."""
+        return iter(())
 
 
 @dataclass
@@ -77,7 +103,7 @@ class SchraubenbildEintrag(Beschreibung):
 
 
 @dataclass
-class FahnenblechEintrag(Beschreibung):
+class FahnenblechEintrag(Artteil):
     """Die Masse eines Fahnenblechs, mit seinen Schrauben."""
 
     VORGABEN = VORGABEN_BLECH
@@ -96,6 +122,93 @@ class FahnenblechEintrag(Beschreibung):
     f_uE: float = bereich(510.0, heisst=T("Schweissgut f_uE"), einheit=N_PRO_MM2, ueber=0.0)
     schrauben: SchraubenbildEintrag = teil(SchraubenbildEintrag, heisst=T("Schrauben"))
 
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        return self.schrauben, self
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        """Mit Profilen, die es gibt (:meth:`regeln_der_art`)."""
+        s = self.schrauben
+        return {"anschluss": self.anschluss, "gelenk": self.gelenk, "lage": self.lage,
+                "traeger": profil(eintrag.traeger), "tragend": profil(eintrag.tragend),
+                "groesse": s.groesse, "klasse": s.klasse, "fuge": s.fuge, "spalten": s.spalten,
+                "abstaende": s.abstaende}
+
+    def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
+        """Beide Profile gibt es, und sie haben einen Steg zwischen zwei Flanschen."""
+        for name in (eintrag.traeger, eintrag.tragend):
+            try:
+                form = profil(name).form
+            except KeyError as grund:
+                yield ProjektFehler(ohne_punkt(grund.args[0]), wo=wo, falsch=True)
+                continue
+            if form is not I_PROFIL:
+                yield ProjektFehler(T("{profil} ist kein I-Profil – dieser Anschluss braucht einen "
+                                      "Steg zwischen zwei Flanschen", profil=name), wo=wo,
+                                    falsch=True)
+
+
+@dataclass
+class StabduebelbildEintrag(Beschreibung):
+    """Die Stabdübel eines Anschlusses: welche, wie viele und wie sie stehen."""
+
+    VORGABEN = im_holz.VORGABEN_STABDUEBEL
+
+    groesse: Stabduebelgroesse = Stabduebelgroesse.D12
+    f_uk: float = bereich(360.0, heisst=T("Zugfestigkeit f_uk"), einheit=N_PRO_MM2, ueber=0.0,
+                          bis=1000.0)
+    reihen: int = bereich(3, heisst=T("Reihen übereinander"), ab=1, bis=20)
+    spalten: int = bereich(4, heisst=T("Stabdübel hintereinander"), ab=1, bis=20)
+    abstaende: im_holz.Abstandswahl = im_holz.Abstandswahl.REGEL
+    a_1: float = bereich(85.0, heisst=T("Abstand a_1"), einheit=MM, ueber=0.0)
+    a_2: float = bereich(50.0, heisst=T("Abstand a_2"), einheit=MM, ueber=0.0)
+    a_3: float = bereich(85.0, heisst=T("Abstand a_3"), einheit=MM, ueber=0.0)
+
+
+@dataclass
+class SchlitzblechEintrag(Artteil):
+    """Die Masse eines Holzes an Schlitzblechen, mit seinen Stabdübeln."""
+
+    VORGABEN = im_holz.VORGABEN_ANSCHLUSS
+
+    b: float = bereich(160.0, heisst=T("Breite b"), einheit=MM, ueber=0.0)
+    h: float = bereich(240.0, heisst=T("Höhe h"), einheit=MM, ueber=0.0)
+    feuchteklasse: Feuchteklasse = Feuchteklasse.EINS
+    u: float = bereich(20.0, heisst=T("Abstand u"), einheit=MM, ab=0.0)
+    """Vom Gelenk bis zum Hirnholz."""
+
+    bleche: im_holz.Blechzahl = im_holz.Blechzahl.EINS
+    t: float = bereich(8.0, heisst=T("Dicke t"), einheit=MM, ueber=0.0, bis=30.0)
+    s: float = bereich(10.0, heisst=T("Schlitz s"), einheit=MM, ueber=0.0)
+    teilung: im_holz.Teilung = im_holz.Teilung.REGEL
+    t_1: float = bereich(40.0, heisst=T("Seitenholz t_1"), einheit=MM, ueber=0.0)
+    """Nur mit eigener Teilung gebraucht, ab zwei Blechen."""
+
+    e_x: float = bereich(40.0, heisst=T("Randabstand e_x"), einheit=MM, ueber=0.0)
+    e_z: float = bereich(40.0, heisst=T("Randabstand e_z"), einheit=MM, ueber=0.0)
+    lage: im_holz.Duebellage = im_holz.Duebellage.MITTE
+    a_o: float = bereich(60.0, heisst=T("Abstand a_o"), einheit=MM, ueber=0.0)
+    """Von der Oberkante des Holzes zur obersten Reihe -- nur mit eigener Lage gebraucht."""
+
+    verstaerkung: im_holz.Verstaerkung = im_holz.Verstaerkung.KEINE
+    R_90: float = bereich(10.0, heisst=T("Widerstand R_90"), einheit=KN, ueber=0.0)
+    datenblatt: str = ""
+    """Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt."""
+
+    stabduebel: StabduebelbildEintrag = teil(StabduebelbildEintrag, heisst=T("Stabdübel"))
+
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        return self.stabduebel, self
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        """Dazu, welche Ränder die Kombinationen beanspruchen: ohne eine zählen alle als beansprucht."""
+        faelle = [k for k in eintrag.kombinationen if k.aktiv]
+        quer = not faelle or any(
+            k.V or k.M or (k.N and self.lage is im_holz.Duebellage.EIGENE) for k in faelle)
+        return {"groesse": self.stabduebel.groesse, "abstaende": self.stabduebel.abstaende,
+                "bleche": self.bleche, "teilung": self.teilung, "lage": self.lage,
+                "verstaerkung": self.verstaerkung, "feuchteklasse": self.feuchteklasse,
+                "datenblatt": self.datenblatt, "quer": quer, "zug": quer or any(k.N > 0.0 for k in faelle)}
+
 
 @dataclass
 class VerbindungEintrag(BauteilEintrag):
@@ -111,56 +224,53 @@ class VerbindungEintrag(BauteilEintrag):
     traeger: str = "IPE 300"
     """Das Profil des Trägers, der angeschlossen wird."""
 
-    stahl_traeger: str = materialfeld("baustahl")
+    stahl_traeger: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.FAHNENBLECH))
     tragend: str = "HEA 200"
     """Das Profil, das ihn trägt: die Stütze oder der Hauptträger."""
 
-    stahl_tragend: str = materialfeld("baustahl")
+    stahl_tragend: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.FAHNENBLECH))
     stahl_blech: str = materialfeld("baustahl")
+    holz: str = materialfeld("holz", wirkt=wenn("art", Verbindungsart.SCHLITZBLECH))
 
     fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T("Fahnenblech"))
+    schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T("Schlitzblech"))
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 
     kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)
 
+    @property
+    def artteil(self) -> Artteil:
+        """Die Masse der gewählten Art."""
+        return getattr(self, self.art.value)
+
     def regeln(self, wo: str) -> Iterator[ProjektFehler]:
-        """Beide Profile gibt es, und sie haben einen Steg zwischen zwei Flanschen."""
-        for name in (self.traeger, self.tragend):
-            try:
-                form = profil(name).form
-            except KeyError as grund:
-                yield ProjektFehler(ohne_punkt(grund.args[0]), wo=wo, falsch=True)
-                continue
-            if form is not I_PROFIL:
-                yield ProjektFehler(T("{profil} ist kein I-Profil – dieser Anschluss braucht einen "
-                                      "Steg zwischen zwei Flanschen", profil=name), wo=wo,
-                                    falsch=True)
+        """Was die Art verlangt -- und ein Moment nur, wo sie eines trägt."""
+        yield from self.artteil.regeln_der_art(self, wo)
+        if ARTEN[self.art].MIT_MOMENT:
+            return
+        for k in self.kombinationen:
+            if k.aktiv and k.M:
+                yield ProjektFehler(T("die Kombination «{name}» hat ein Moment von {M:g} kNm – "
+                                      "diese Verbindung trägt keines", name=k.name, M=k.M),
+                                    wo=wo, falsch=True)
 
     # -- Fuer den Kern --------------------------------------------------------
 
     def wahlen(self) -> Dict[str, Any]:
-        """
-        Die Wahlen des Fahnenblechs, wie der Kern sie nimmt -- mit Profilen,
-        die es gibt (:meth:`regeln`).
-        """
-        f = self.fahnenblech
-        s = f.schrauben
-        return {"anschluss": f.anschluss, "gelenk": f.gelenk, "lage": f.lage,
-                "traeger": profil(self.traeger), "tragend": profil(self.tragend),
-                "groesse": s.groesse, "klasse": s.klasse, "fuge": s.fuge, "spalten": s.spalten,
-                "abstaende": s.abstaende}
+        """Die Wahlen der Art, wie der Kern sie nimmt."""
+        return self.artteil.wahlen(self)
 
     def kernvorgaben(self) -> Dict[str, Groesse]:
         """Je Feld der Vorgaben, das gilt, seine Zahl -- eine feste kommt aus der Tabelle."""
         return {f.kurz: Groesse(f.bis, f.einheit) if f.fest else als_groesse(traeger, f.kurz)
-                for traeger in (self.fahnenblech.schrauben, self.fahnenblech)
+                for traeger in self.artteil.traeger_der_vorgaben()
                 for g in traeger.VORGABEN for f in g.fuer(traeger)}
 
-    def form(self) -> Form:
+    def form(self) -> Any:
         """Die Form aus den eingegebenen Zahlen -- für das Bild, auch wo nichts rechnet."""
         zahlen = self.kernvorgaben()
-        return Form.aus(self.wahlen(), lambda kurz: zahlen[kurz].si)
+        return ARTEN[self.art].FORM.aus(self.wahlen(), lambda kurz: zahlen[kurz].si)
 
     # -- Fuer die Oberflaeche -------------------------------------------------
 
@@ -184,5 +294,5 @@ class VerbindungEintrag(BauteilEintrag):
     # -- Fuer wer in Python baut (:mod:`opencivil.projekt.baukasten`) ------------
 
     def kombination(self, name: str, **felder: Any) -> VerbindungskombinationEintrag:
-        """Eine Kombination: ``V`` und ``N`` in kN, Zug positiv."""
+        """Eine Kombination: ``V`` und ``N`` in kN, Zug positiv, ``M`` in kNm."""
         return angehaengt(self.kombinationen, VerbindungskombinationEintrag(name=name, **felder))

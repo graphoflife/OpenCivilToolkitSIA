@@ -267,6 +267,26 @@ WOERTER: Dict[str, Wort] = {
         "saldatura d’angolo", "saldature d’angolo", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «cordone d’angolo»"),
+    "Stabdübel": Wort(
+        "spinotto", "spinotti", "m",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch (EN 1995: spinotti); vor «sp» lo, uno, gli"),
+    "Schlitzblech": Wort(
+        "lamiera interna", "lamiere interne", "f",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; auch «piastra a scomparsa»"),
+    "Vollgewindeschraube": Wort(
+        "vite a tutto filetto", "viti a tutto filetto", "f",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Hirnholz": Wort(
+        "legno di testa", "legni di testa", "m",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Querzug": Wort(
+        "trazione perpendicolare alla fibratura", "trazioni perpendicolari alla fibratura", "f",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Rippe": Wort(
         "nervatura", "nervature", "f",
         quelle="keine gelesene Quelle, gängiger Fachbegriff",

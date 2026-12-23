@@ -1,5 +1,5 @@
 ---
-erzeugt: 7f40ef072992
+erzeugt: f06260e1f7fc
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -493,6 +493,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
   - [[opencivil.verbindungen.arten]] – je Art einer Verbindung ein Modul.
       - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
       - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
+      - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
+      - [[opencivil.verbindungen.arten.schlitzblech_bild]] – Ansicht und Schnitt eines Schlitzblechs.
     - [[opencivil.verbindungen.bausteine]] – woraus eine Verbindung für ihre Nachweise besteht.
     - [[opencivil.verbindungen.bauteil]] – eine Verbindung im Rechenwerk.
     - [[opencivil.verbindungen.gruppe]] – ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.
@@ -500,7 +502,9 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
   - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
       - [[opencivil.verbindungen.mittel.kehlnaht]] – was eine Kehlnaht trägt.
       - [[opencivil.verbindungen.mittel.schraube]] – Schrauben im Stahlbau: Tabellen und Widerstände.
+      - [[opencivil.verbindungen.mittel.stabduebel]] – Stabdübel im Holz mit Schlitzblechen.
     - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
+    - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).
     - [[opencivil.verbindungen.uebersicht]] – was über der Nachweistabelle einer Verbindung steht.
     - [[opencivil.verbindungen.zeichnung]] – woraus das Bild einer Verbindung besteht.
 - [[opencivil.verbund]] – Verbundbau nach SIA 264:2014.

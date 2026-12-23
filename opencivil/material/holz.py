@@ -158,6 +158,11 @@ class Feuchteklasse(Wahl):
         """Der Beiwert des Tragwiderstands -- Tabelle 4."""
         return {Feuchteklasse.EINS: 1.0, Feuchteklasse.ZWEI: 0.8, Feuchteklasse.DREI: 0.6}[self]
 
+    @property
+    def eta_w_steif(self) -> float:
+        """Der Beiwert der Steifigkeit -- Tabelle 4."""
+        return {Feuchteklasse.EINS: 1.0, Feuchteklasse.ZWEI: 0.9, Feuchteklasse.DREI: 0.75}[self]
+
 
 @dataclass(frozen=True)
 class Holzsorte(Sorte):

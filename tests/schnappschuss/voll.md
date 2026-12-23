@@ -1,6 +1,6 @@
 # Voll
 
-2100 Berechnungen ausgeführt, 2948 Werte bestimmt.
+2239 Berechnungen ausgeführt, 3087 Werte bestimmt.
 
 ## Herleitung
 
@@ -364,6 +364,12 @@ $$
 
 $$
 E_{0,05} = 9400\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Rohdichte, 5%-Fraktil** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
+
+$$
+\rho_k = 380\,\mathrm{kg}/\mathrm{m}^{3}
 $$
 
 ### Profilblechstahl: SE 350 G
@@ -32404,6 +32410,3152 @@ $$
 
 $$
 \alpha_{Fw,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{734\,\mathrm{N}/\mathrm{mm}}{1231\,\mathrm{N}/\mathrm{mm}} = 0.60 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Schlitzblech: Balken am Schlitzblech
+
+**Reihen übereinander**
+
+$$
+n_1 = 4
+$$
+
+**Hintereinander, längs der Faser**
+
+$$
+n_2 = 1
+$$
+
+**Zugfestigkeit des Stabdübels** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+f_{u,k} = 360\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Abstand der Stabdübel längs der Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_1 = 85\,\mathrm{mm}
+$$
+
+**Abstand der Reihen quer zur Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_2 = 50\,\mathrm{mm}
+$$
+
+**Von der vordersten Spalte bis zum Hirnholz** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_3 = 85\,\mathrm{mm}
+$$
+
+**Breite des Holzes**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Höhe des Holzes**
+
+$$
+h = 260\,\mathrm{mm}
+$$
+
+**Vom Gelenk bis zum Hirnholz**
+
+$$
+u = 20\,\mathrm{mm}
+$$
+
+**Dicke eines Schlitzblechs**
+
+$$
+t = 8\,\mathrm{mm}
+$$
+
+**Breite eines Schlitzes**
+
+$$
+s = 10\,\mathrm{mm}
+$$
+
+**Randabstand im Blech zu seinem Ende**
+
+$$
+e_x = 40\,\mathrm{mm}
+$$
+
+**Randabstand im Blech oben und unten**
+
+$$
+e_z = 40\,\mathrm{mm}
+$$
+
+**Durchmesser der Stabdübel**
+
+$$
+d = 12\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+GL24h, 140 × 260 mm: 1 Schlitzblech mit 4 Stabdübeln ⌀12.
+
+**Dicke des Seitenholzes**
+
+$$
+t_1 = \frac{b - m \cdot s}{2 \cdot m} = \frac{140\,\mathrm{mm} - 1 \cdot 10\,\mathrm{mm}}{2 \cdot 1} = 65\,\mathrm{mm}
+$$
+
+**Hebelarm vom Gelenk zu den Stabdübeln** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 = 20\,\mathrm{mm} + 85\,\mathrm{mm} = 105\,\mathrm{mm}
+$$
+
+> **Annahme:** Die Stabdübel sind gleich lang wie das Holz breit, das Holz ist vorgebohrt, und das Loch im Blech ist 1 mm grösser als der Stabdübel (SIA 265:2012, 8.5.4).
+
+**Verschiebungsmodul je Stabdübel und Fuge, längs der Faser** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  &= 6 \cdot \sqrt{380} \cdot \left(12\right)^{1.7} \\
+  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im Balkensystem** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 1 \cdot 4 \cdot 2 \cdot 7992\,\mathrm{N}/\mathrm{mm} = 63.9\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Nicht geprüft
+
+Wie die Bleche auf der anderen Seite befestigt sind.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
+
+Das Knicken der Bleche unter Druck.
+
+In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
+
+Ermüdung, Erdbeben und Brand.
+
+### Stabdübel im Holz
+
+#### Stabdübel im Holz – Volle Last
+
+**Anteil längs des Trägers, aus N und M** *(nach Vorgabe)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{4} + \frac{1.26\,\mathrm{kNm} \cdot 75\,\mathrm{mm}}{12500\,\mathrm{mm}^{2}} = 7.6\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(nach Vorgabe)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{12\,\mathrm{kN}}{4} + \frac{1.26\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{12500\,\mathrm{mm}^{2}} = 3\,\mathrm{kN}
+$$
+
+**Kraft des am stärksten ausgenützten Stabdübels**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(7.6\,\mathrm{kN}\right)^{2} + \left(3\,\mathrm{kN}\right)^{2}} = 8.13\,\mathrm{kN}
+$$
+
+**Winkel der Kraft zur Faser**
+
+$$
+\alpha = \arctan\frac{F_{z,Ed}}{F_{x,Ed}} = \arctan\frac{3\,\mathrm{kN}}{7.6\,\mathrm{kN}} = 21.6{}^{\circ}
+$$
+
+**Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 12\right) \cdot 380 \\
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Quer zur Faser** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,90,k} &= \frac{f_{h,0,k}}{1.35 + 0.015 \cdot d} \\
+  &= \frac{27.42}{1.35 + 0.015 \cdot 12} \\
+  &= 17.92\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Schräg zur Faser, geradlinig dazwischen** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,\alpha,k} &= f_{h,0,k} + \left(f_{h,90,k} - f_{h,0,k}\right) \cdot \frac{\alpha}{90^{\circ}} \\
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} + \left(17.92\,\mathrm{N}/\mathrm{mm}^{2} - 27.42\,\mathrm{N}/\mathrm{mm}^{2}\right) \cdot \frac{21.6{}^{\circ}}{90^{\circ}} \\
+  &= 25.14\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Fliessmoment des Stabdübels** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 360 \cdot \left(12\right)^{2.6} \\
+  &= 69071\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Ab dieser Dicke trägt das Seitenholz voll** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+\begin{aligned}
+  t_{1,2} &= 2.52 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 2.52 \cdot \sqrt{\frac{360}{25.14}} \cdot \left(12\right)^{0.8} \\
+  &= 69.6\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Dünner bricht nur das Holz** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+\begin{aligned}
+  t_{1,1} &= 0.89 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 0.89 \cdot \sqrt{\frac{360}{25.14}} \cdot \left(12\right)^{0.8} \\
+  &= 24.6\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Hilfswert je Fuge am Seitenholz** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+k_{\beta,1} = 1.2 + 0.8 \cdot \frac{t_1 - t_{1,1}}{t_{1,2} - t_{1,1}} = 1.2 + 0.8 \cdot \frac{65\,\mathrm{mm} - 24.6\,\mathrm{mm}}{69.6\,\mathrm{mm} - 24.6\,\mathrm{mm}} = 1.918
+$$
+
+**Zwei Scherfugen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\Sigma k_\beta = 2 \cdot k_{\beta,1} = 2 \cdot 1.918 = 3.836
+$$
+
+**Nur ein Stabdübel in Faserrichtung** *(SIA 265:2012, 6.1.4.2, Tabelle 17)*
+
+$$
+k_{red} = 1
+$$
+
+**Widerstand eines Stabdübels, alle Fugen zusammen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\begin{aligned}
+  R_d &= 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,\alpha,k} \cdot d} \\
+  &= 0.73 \cdot 1 \cdot 1 \cdot 3.836 \cdot \sqrt{69071\,\mathrm{Nmm} \cdot 25.14\,\mathrm{N}/\mathrm{mm}^{2} \cdot 12\,\mathrm{mm}} \\
+  &= 12.78\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand eines Stabdübels**
+
+$$
+F_{Ed} = 8.13\,\mathrm{kN} \quad \le \quad R_d = 12.78\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fh,\text{Volle Last}} = \frac{R_d}{F_{Ed}} = \frac{12.78\,\mathrm{kN}}{8.13\,\mathrm{kN}} = 1.57 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Holz im Anschluss
+
+#### Holz im Anschluss – Volle Last
+
+**Restquerschnitt, ohne Schlitze und Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = \Sigma t \cdot \left(h - n_1 \cdot d\right) = 130\,\mathrm{mm} \cdot \left(260\,\mathrm{mm} - 4 \cdot 12\,\mathrm{mm}\right) = 27560\,\mathrm{mm}^{2}
+$$
+
+**Widerstandsmoment des Restquerschnitts, an der weitesten Faser** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+W_{net} = 1314.1\,\mathrm{cm}^{3}
+$$
+
+**Moment im Holz, um den Schwerpunkt des Restquerschnitts**
+
+$$
+M_{Ed} = 1.26\,\mathrm{kNm}
+$$
+
+**Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.3.1, (14))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1314.1\,\mathrm{cm}^{3} = 21.03\,\mathrm{kNm}
+$$
+
+**Grösste Querkraft im Holz, zwischen den Stabdübeln**
+
+$$
+V_{Ed} = 12\,\mathrm{kN}
+$$
+
+**Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
+
+$$
+V_{Rd} = \frac{\eta_w \cdot f_{v,d} \cdot A_{net}}{1.5} = \frac{1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 27560\,\mathrm{mm}^{2}}{1.5} = 33.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Hn,\text{Volle Last}} = \frac{V_{Rd}}{V_{Ed}} = \frac{33.1\,\mathrm{kN}}{12\,\mathrm{kN}} = 2.76 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+**Vom beanspruchten Rand bis zum entferntesten Stabdübel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 205\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{205\,\mathrm{mm}}{260\,\mathrm{mm}} = 0.79
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+Die Stabdübel reichen über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+### Lochleibung
+
+#### Lochleibung – Volle Last
+
+**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{4} + \frac{1.26\,\mathrm{kNm} \cdot 75\,\mathrm{mm}}{12500\,\mathrm{mm}^{2}} = 7.6\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{12\,\mathrm{kN}}{4} + \frac{1.26\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{12500\,\mathrm{mm}^{2}} = 3\,\mathrm{kN}
+$$
+
+**Schlitzblech: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,p,x} = 2.4 \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
+$$
+
+**Schlitzblech: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,p,z} = 2.4 \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
+$$
+
+**Schlitzblech: beide Richtungen zusammen**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{7.6\,\mathrm{kN}}{94\,\mathrm{kN}}\right)^{2} + \left(\frac{3\,\mathrm{kN}}{94\,\mathrm{kN}}\right)^{2}} = 0.087
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Volle Last}} = \frac{1}{\eta_p} = \frac{1}{0.087} = 11.56 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Riss durch die Löcher
+
+#### Riss durch die Löcher – Volle Last
+
+**Schlitzblech: Schub durch die Lochreihe**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(230\,\mathrm{mm} - 4 \cdot 13\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 1424\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1424\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 301.9\,\mathrm{kN}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(40\,\mathrm{mm} - 0.5 \cdot 13\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 268\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 190\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 1520\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,p,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 268\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1520\,\mathrm{mm}^{2}}{1.25} \\
+  &= 347.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Schlitzblech: Widerstandsmoment ohne die Löcher**
+
+$$
+W_{net} = 59.2\,\mathrm{cm}^{3}
+$$
+
+**Schlitzblech: Biegung in der Lochreihe** *(nach Vorgabe)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot W_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 59.2\,\mathrm{cm}^{3}}{1.25} = 21.73\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{Volle Last}} = \frac{M_{Rd,net}}{M_{Ed}} = \frac{21.73\,\mathrm{kNm}}{1.26\,\mathrm{kNm}} = 17.25 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Spannung im Blech
+
+#### Spannung im Blech – Volle Last
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{0\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 230\,\mathrm{mm}} + \frac{6 \cdot 1.26\,\mathrm{kNm}}{8\,\mathrm{mm} \cdot \left(230\,\mathrm{mm}\right)^{2}} = 17.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{12\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 230\,\mathrm{mm}} = 6.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(17.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(6.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 21.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 21.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{21.1\,\mathrm{N}/\mathrm{mm}^{2}} = 16.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Schlitzblech: Balken ohne Verstärkung
+
+**Reihen übereinander**
+
+$$
+n_1 = 3
+$$
+
+**Hintereinander, längs der Faser**
+
+$$
+n_2 = 2
+$$
+
+**Zugfestigkeit des Stabdübels** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+f_{u,k} = 360\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Abstand der Stabdübel längs der Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_1 = 85\,\mathrm{mm}
+$$
+
+**Abstand der Reihen quer zur Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_2 = 50\,\mathrm{mm}
+$$
+
+**Von der vordersten Spalte bis zum Hirnholz** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_3 = 85\,\mathrm{mm}
+$$
+
+**Breite des Holzes**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Höhe des Holzes**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Vom Gelenk bis zum Hirnholz**
+
+$$
+u = 20\,\mathrm{mm}
+$$
+
+**Von der Oberkante des Holzes zur obersten Reihe**
+
+$$
+a_o = 60\,\mathrm{mm}
+$$
+
+**Dicke eines Schlitzblechs**
+
+$$
+t = 8\,\mathrm{mm}
+$$
+
+**Breite eines Schlitzes**
+
+$$
+s = 10\,\mathrm{mm}
+$$
+
+**Randabstand im Blech zu seinem Ende**
+
+$$
+e_x = 40\,\mathrm{mm}
+$$
+
+**Randabstand im Blech oben und unten**
+
+$$
+e_z = 40\,\mathrm{mm}
+$$
+
+**Durchmesser der Stabdübel**
+
+$$
+d = 12\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+GL24h, 140 × 400 mm: 1 Schlitzblech mit 6 Stabdübeln ⌀12.
+
+**Dicke des Seitenholzes**
+
+$$
+t_1 = \frac{b - m \cdot s}{2 \cdot m} = \frac{140\,\mathrm{mm} - 1 \cdot 10\,\mathrm{mm}}{2 \cdot 1} = 65\,\mathrm{mm}
+$$
+
+**Hebelarm vom Gelenk zu den Stabdübeln** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 20\,\mathrm{mm} + 85\,\mathrm{mm} + \frac{\left(2 - 1\right) \cdot 85\,\mathrm{mm}}{2} = 147.5\,\mathrm{mm}
+$$
+
+Die Stabdübel sitzen 90 mm neben der Achse des Holzes: eine Normalkraft bringt dazu das Moment N · 90 mm.
+
+> **Annahme:** Die Stabdübel sind gleich lang wie das Holz breit, das Holz ist vorgebohrt, und das Loch im Blech ist 1 mm grösser als der Stabdübel (SIA 265:2012, 8.5.4).
+
+**Verschiebungsmodul je Stabdübel und Fuge, längs der Faser** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  &= 6 \cdot \sqrt{380} \cdot \left(12\right)^{1.7} \\
+  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im Balkensystem** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 1 \cdot 6 \cdot 2 \cdot 7992\,\mathrm{N}/\mathrm{mm} = 95.9\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Nicht geprüft
+
+Wie die Bleche auf der anderen Seite befestigt sind.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
+
+Das Knicken der Bleche unter Druck.
+
+In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
+
+Ermüdung, Erdbeben und Brand.
+
+### Stabdübel im Holz
+
+#### Stabdübel im Holz – Volle Last
+
+**Anteil längs des Trägers, aus N und M** *(nach Vorgabe)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{2.21\,\mathrm{kNm} \cdot 50\,\mathrm{mm}}{20838\,\mathrm{mm}^{2}} = 5.3\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(nach Vorgabe)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{15\,\mathrm{kN}}{6} + \frac{2.21\,\mathrm{kNm} \cdot 42.5\,\mathrm{mm}}{20838\,\mathrm{mm}^{2}} = 7\,\mathrm{kN}
+$$
+
+**Kraft des am stärksten ausgenützten Stabdübels**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(5.3\,\mathrm{kN}\right)^{2} + \left(7\,\mathrm{kN}\right)^{2}} = 8.8\,\mathrm{kN}
+$$
+
+**Winkel der Kraft zur Faser**
+
+$$
+\alpha = \arctan\frac{F_{z,Ed}}{F_{x,Ed}} = \arctan\frac{7\,\mathrm{kN}}{5.3\,\mathrm{kN}} = 52.9{}^{\circ}
+$$
+
+**Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 12\right) \cdot 380 \\
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Quer zur Faser** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,90,k} &= \frac{f_{h,0,k}}{1.35 + 0.015 \cdot d} \\
+  &= \frac{27.42}{1.35 + 0.015 \cdot 12} \\
+  &= 17.92\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Schräg zur Faser, geradlinig dazwischen** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,\alpha,k} &= f_{h,0,k} + \left(f_{h,90,k} - f_{h,0,k}\right) \cdot \frac{\alpha}{90^{\circ}} \\
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} + \left(17.92\,\mathrm{N}/\mathrm{mm}^{2} - 27.42\,\mathrm{N}/\mathrm{mm}^{2}\right) \cdot \frac{52.9{}^{\circ}}{90^{\circ}} \\
+  &= 21.84\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Fliessmoment des Stabdübels** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 360 \cdot \left(12\right)^{2.6} \\
+  &= 69071\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Ab dieser Dicke trägt das Seitenholz voll** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+\begin{aligned}
+  t_{1,2} &= 2.52 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 2.52 \cdot \sqrt{\frac{360}{21.84}} \cdot \left(12\right)^{0.8} \\
+  &= 74.7\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Dünner bricht nur das Holz** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+\begin{aligned}
+  t_{1,1} &= 0.89 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 0.89 \cdot \sqrt{\frac{360}{21.84}} \cdot \left(12\right)^{0.8} \\
+  &= 26.4\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Hilfswert je Fuge am Seitenholz** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+k_{\beta,1} = 1.2 + 0.8 \cdot \frac{t_1 - t_{1,1}}{t_{1,2} - t_{1,1}} = 1.2 + 0.8 \cdot \frac{65\,\mathrm{mm} - 26.4\,\mathrm{mm}}{74.7\,\mathrm{mm} - 26.4\,\mathrm{mm}} = 1.84
+$$
+
+**Zwei Scherfugen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\Sigma k_\beta = 2 \cdot k_{\beta,1} = 2 \cdot 1.84 = 3.679
+$$
+
+**Mehrere hintereinander tragen je weniger** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 2^{-0.1} \cdot \sqrt[4]{\frac{85\,\mathrm{mm}}{10 \cdot 12\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 52.9{}^{\circ}}{90^{\circ}} + \frac{52.9{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.941
+\end{aligned}
+$$
+
+**Widerstand eines Stabdübels, alle Fugen zusammen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\begin{aligned}
+  R_d &= 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,\alpha,k} \cdot d} \\
+  &= 0.73 \cdot 1 \cdot 0.941 \cdot 3.679 \cdot \sqrt{69071\,\mathrm{Nmm} \cdot 21.84\,\mathrm{N}/\mathrm{mm}^{2} \cdot 12\,\mathrm{mm}} \\
+  &= 10.75\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand eines Stabdübels**
+
+$$
+F_{Ed} = 8.8\,\mathrm{kN} \quad \le \quad R_d = 10.75\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fh,\text{Volle Last}} = \frac{R_d}{F_{Ed}} = \frac{10.75\,\mathrm{kN}}{8.8\,\mathrm{kN}} = 1.22 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Holz im Anschluss
+
+#### Holz im Anschluss – Volle Last
+
+**Restquerschnitt, ohne Schlitze und Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = \Sigma t \cdot \left(h - n_1 \cdot d\right) = 130\,\mathrm{mm} \cdot \left(400\,\mathrm{mm} - 3 \cdot 12\,\mathrm{mm}\right) = 47320\,\mathrm{mm}^{2}
+$$
+
+**Widerstandsmoment des Restquerschnitts, an der weitesten Faser** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+W_{net} = 3081.9\,\mathrm{cm}^{3}
+$$
+
+**Moment im Holz, um den Schwerpunkt des Restquerschnitts**
+
+$$
+M_{Ed} = 2.85\,\mathrm{kNm}
+$$
+
+**Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.3.1, (14))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 3081.9\,\mathrm{cm}^{3} = 49.31\,\mathrm{kNm}
+$$
+
+**Grösste Querkraft im Holz, zwischen den Stabdübeln**
+
+$$
+V_{Ed} = 21\,\mathrm{kN}
+$$
+
+**Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
+
+$$
+V_{Rd} = \frac{\eta_w \cdot f_{v,d} \cdot A_{net}}{1.5} = \frac{1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 47320\,\mathrm{mm}^{2}}{1.5} = 56.8\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Hn,\text{Volle Last}} = \frac{V_{Rd}}{V_{Ed}} = \frac{56.8\,\mathrm{kN}}{21\,\mathrm{kN}} = 2.70 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+**Vom beanspruchten Rand bis zum entferntesten Stabdübel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 160\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{160\,\mathrm{mm}}{400\,\mathrm{mm}} = 0.4
+$$
+
+**Was die Stabdübel quer zur Faser bringen**
+
+$$
+F_{90,Ed} = 21\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.4\right)^{2} + 2 \cdot \left(0.4\right)^{3}\right) \cdot 21\,\mathrm{kN} \\
+  &= 13.63\,\mathrm{kN}
+\end{aligned}
+$$
+
+> **Hinweis:** Die Stabdübel reissen das Holz mit 13.6 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+
+### Lochleibung
+
+#### Lochleibung – Volle Last
+
+**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{2.21\,\mathrm{kNm} \cdot 50\,\mathrm{mm}}{20838\,\mathrm{mm}^{2}} = 5.3\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{15\,\mathrm{kN}}{6} + \frac{2.21\,\mathrm{kNm} \cdot 42.5\,\mathrm{mm}}{20838\,\mathrm{mm}^{2}} = 7\,\mathrm{kN}
+$$
+
+**Schlitzblech: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,p,x} = 2.4 \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
+$$
+
+**Schlitzblech: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,p,z} = 2.4 \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
+$$
+
+**Schlitzblech: beide Richtungen zusammen**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{5.3\,\mathrm{kN}}{94\,\mathrm{kN}}\right)^{2} + \left(\frac{7\,\mathrm{kN}}{94\,\mathrm{kN}}\right)^{2}} = 0.094
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Volle Last}} = \frac{1}{\eta_p} = \frac{1}{0.094} = 10.69 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Riss durch die Löcher
+
+#### Riss durch die Löcher – Volle Last
+
+**Schlitzblech: Schub durch die Lochreihe**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(180\,\mathrm{mm} - 3 \cdot 13\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 1128\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1128\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 239.1\,\mathrm{kN}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(125\,\mathrm{mm} - 1.5 \cdot 13\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 844\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 140\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 1120\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,p,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 844\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1120\,\mathrm{mm}^{2}}{1.25} \\
+  &= 493.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Schlitzblech: Widerstandsmoment ohne die Löcher**
+
+$$
+W_{net} = 37.4\,\mathrm{cm}^{3}
+$$
+
+**Schlitzblech: Biegung in der Lochreihe** *(nach Vorgabe)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot W_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 37.4\,\mathrm{cm}^{3}}{1.25} = 13.72\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{Volle Last}} = \frac{M_{Rd,net}}{M_{Ed}} = \frac{13.72\,\mathrm{kNm}}{2.21\,\mathrm{kNm}} = 6.20 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Spannung im Blech
+
+#### Spannung im Blech – Volle Last
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{0\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 180\,\mathrm{mm}} + \frac{6 \cdot 2.21\,\mathrm{kNm}}{8\,\mathrm{mm} \cdot \left(180\,\mathrm{mm}\right)^{2}} = 51.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{15\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 180\,\mathrm{mm}} = 10.4\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(51.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(10.4\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 54.3\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 54.3\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{54.3\,\mathrm{N}/\mathrm{mm}^{2}} = 6.23 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Schlitzblech: Balken mit Verstärkung
+
+**Reihen übereinander**
+
+$$
+n_1 = 3
+$$
+
+**Hintereinander, längs der Faser**
+
+$$
+n_2 = 2
+$$
+
+**Zugfestigkeit des Stabdübels** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+f_{u,k} = 360\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Abstand der Stabdübel längs der Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_1 = 85\,\mathrm{mm}
+$$
+
+**Abstand der Reihen quer zur Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_2 = 50\,\mathrm{mm}
+$$
+
+**Von der vordersten Spalte bis zum Hirnholz** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_3 = 85\,\mathrm{mm}
+$$
+
+**Breite des Holzes**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Höhe des Holzes**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Vom Gelenk bis zum Hirnholz**
+
+$$
+u = 20\,\mathrm{mm}
+$$
+
+**Von der Oberkante des Holzes zur obersten Reihe**
+
+$$
+a_o = 60\,\mathrm{mm}
+$$
+
+**Widerstand der Verstärkung gegen Querzug, als Bemessungswert**
+
+$$
+R_{90,d} = 20\,\mathrm{kN}
+$$
+
+**Dicke eines Schlitzblechs**
+
+$$
+t = 8\,\mathrm{mm}
+$$
+
+**Breite eines Schlitzes**
+
+$$
+s = 10\,\mathrm{mm}
+$$
+
+**Randabstand im Blech zu seinem Ende**
+
+$$
+e_x = 40\,\mathrm{mm}
+$$
+
+**Randabstand im Blech oben und unten**
+
+$$
+e_z = 40\,\mathrm{mm}
+$$
+
+**Durchmesser der Stabdübel**
+
+$$
+d = 12\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+GL24h, 140 × 400 mm: 1 Schlitzblech mit 6 Stabdübeln ⌀12.
+
+**Dicke des Seitenholzes**
+
+$$
+t_1 = \frac{b - m \cdot s}{2 \cdot m} = \frac{140\,\mathrm{mm} - 1 \cdot 10\,\mathrm{mm}}{2 \cdot 1} = 65\,\mathrm{mm}
+$$
+
+**Hebelarm vom Gelenk zu den Stabdübeln** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 20\,\mathrm{mm} + 85\,\mathrm{mm} + \frac{\left(2 - 1\right) \cdot 85\,\mathrm{mm}}{2} = 147.5\,\mathrm{mm}
+$$
+
+Die Stabdübel sitzen 90 mm neben der Achse des Holzes: eine Normalkraft bringt dazu das Moment N · 90 mm.
+
+> **Annahme:** Die Stabdübel sind gleich lang wie das Holz breit, das Holz ist vorgebohrt, und das Loch im Blech ist 1 mm grösser als der Stabdübel (SIA 265:2012, 8.5.4).
+
+Verstärkung gegen Querzug nach: Vollgewindeschrauben, Datenblatt des Herstellers.
+
+**Verschiebungsmodul je Stabdübel und Fuge, längs der Faser** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  &= 6 \cdot \sqrt{380} \cdot \left(12\right)^{1.7} \\
+  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im Balkensystem** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 1 \cdot 6 \cdot 2 \cdot 7992\,\mathrm{N}/\mathrm{mm} = 95.9\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Nicht geprüft
+
+Wie die Bleche auf der anderen Seite befestigt sind.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
+
+Das Knicken der Bleche unter Druck.
+
+In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
+
+Ermüdung, Erdbeben und Brand.
+
+### Stabdübel im Holz
+
+#### Stabdübel im Holz – Volle Last
+
+**Anteil längs des Trägers, aus N und M** *(nach Vorgabe)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{2.21\,\mathrm{kNm} \cdot 50\,\mathrm{mm}}{20838\,\mathrm{mm}^{2}} = 5.3\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(nach Vorgabe)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{15\,\mathrm{kN}}{6} + \frac{2.21\,\mathrm{kNm} \cdot 42.5\,\mathrm{mm}}{20838\,\mathrm{mm}^{2}} = 7\,\mathrm{kN}
+$$
+
+**Kraft des am stärksten ausgenützten Stabdübels**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(5.3\,\mathrm{kN}\right)^{2} + \left(7\,\mathrm{kN}\right)^{2}} = 8.8\,\mathrm{kN}
+$$
+
+**Winkel der Kraft zur Faser**
+
+$$
+\alpha = \arctan\frac{F_{z,Ed}}{F_{x,Ed}} = \arctan\frac{7\,\mathrm{kN}}{5.3\,\mathrm{kN}} = 52.9{}^{\circ}
+$$
+
+**Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 12\right) \cdot 380 \\
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Quer zur Faser** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,90,k} &= \frac{f_{h,0,k}}{1.35 + 0.015 \cdot d} \\
+  &= \frac{27.42}{1.35 + 0.015 \cdot 12} \\
+  &= 17.92\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Schräg zur Faser, geradlinig dazwischen** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,\alpha,k} &= f_{h,0,k} + \left(f_{h,90,k} - f_{h,0,k}\right) \cdot \frac{\alpha}{90^{\circ}} \\
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} + \left(17.92\,\mathrm{N}/\mathrm{mm}^{2} - 27.42\,\mathrm{N}/\mathrm{mm}^{2}\right) \cdot \frac{52.9{}^{\circ}}{90^{\circ}} \\
+  &= 21.84\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Fliessmoment des Stabdübels** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 360 \cdot \left(12\right)^{2.6} \\
+  &= 69071\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Ab dieser Dicke trägt das Seitenholz voll** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+\begin{aligned}
+  t_{1,2} &= 2.52 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 2.52 \cdot \sqrt{\frac{360}{21.84}} \cdot \left(12\right)^{0.8} \\
+  &= 74.7\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Dünner bricht nur das Holz** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+\begin{aligned}
+  t_{1,1} &= 0.89 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 0.89 \cdot \sqrt{\frac{360}{21.84}} \cdot \left(12\right)^{0.8} \\
+  &= 26.4\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Hilfswert je Fuge am Seitenholz** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+k_{\beta,1} = 1.2 + 0.8 \cdot \frac{t_1 - t_{1,1}}{t_{1,2} - t_{1,1}} = 1.2 + 0.8 \cdot \frac{65\,\mathrm{mm} - 26.4\,\mathrm{mm}}{74.7\,\mathrm{mm} - 26.4\,\mathrm{mm}} = 1.84
+$$
+
+**Zwei Scherfugen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\Sigma k_\beta = 2 \cdot k_{\beta,1} = 2 \cdot 1.84 = 3.679
+$$
+
+**Mehrere hintereinander tragen je weniger** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 2^{-0.1} \cdot \sqrt[4]{\frac{85\,\mathrm{mm}}{10 \cdot 12\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 52.9{}^{\circ}}{90^{\circ}} + \frac{52.9{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.941
+\end{aligned}
+$$
+
+**Widerstand eines Stabdübels, alle Fugen zusammen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\begin{aligned}
+  R_d &= 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,\alpha,k} \cdot d} \\
+  &= 0.73 \cdot 1 \cdot 0.941 \cdot 3.679 \cdot \sqrt{69071\,\mathrm{Nmm} \cdot 21.84\,\mathrm{N}/\mathrm{mm}^{2} \cdot 12\,\mathrm{mm}} \\
+  &= 10.75\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand eines Stabdübels**
+
+$$
+F_{Ed} = 8.8\,\mathrm{kN} \quad \le \quad R_d = 10.75\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fh,\text{Volle Last}} = \frac{R_d}{F_{Ed}} = \frac{10.75\,\mathrm{kN}}{8.8\,\mathrm{kN}} = 1.22 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Holz im Anschluss
+
+#### Holz im Anschluss – Volle Last
+
+**Restquerschnitt, ohne Schlitze und Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = \Sigma t \cdot \left(h - n_1 \cdot d\right) = 130\,\mathrm{mm} \cdot \left(400\,\mathrm{mm} - 3 \cdot 12\,\mathrm{mm}\right) = 47320\,\mathrm{mm}^{2}
+$$
+
+**Widerstandsmoment des Restquerschnitts, an der weitesten Faser** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+W_{net} = 3081.9\,\mathrm{cm}^{3}
+$$
+
+**Moment im Holz, um den Schwerpunkt des Restquerschnitts**
+
+$$
+M_{Ed} = 2.85\,\mathrm{kNm}
+$$
+
+**Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.3.1, (14))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 3081.9\,\mathrm{cm}^{3} = 49.31\,\mathrm{kNm}
+$$
+
+**Grösste Querkraft im Holz, zwischen den Stabdübeln**
+
+$$
+V_{Ed} = 21\,\mathrm{kN}
+$$
+
+**Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
+
+$$
+V_{Rd} = \frac{\eta_w \cdot f_{v,d} \cdot A_{net}}{1.5} = \frac{1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 47320\,\mathrm{mm}^{2}}{1.5} = 56.8\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Hn,\text{Volle Last}} = \frac{V_{Rd}}{V_{Ed}} = \frac{56.8\,\mathrm{kN}}{21\,\mathrm{kN}} = 2.70 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+**Vom beanspruchten Rand bis zum entferntesten Stabdübel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 160\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{160\,\mathrm{mm}}{400\,\mathrm{mm}} = 0.4
+$$
+
+**Was die Stabdübel quer zur Faser bringen**
+
+$$
+F_{90,Ed} = 21\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.4\right)^{2} + 2 \cdot \left(0.4\right)^{3}\right) \cdot 21\,\mathrm{kN} \\
+  &= 13.63\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Querzug gegen die Verstärkung**
+
+$$
+F_{t,90,Ed} = 13.63\,\mathrm{kN} \quad \le \quad R_{90,d} = 20\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ft90,\text{Volle Last}} = \frac{R_{90,d}}{F_{t,90,Ed}} = \frac{20\,\mathrm{kN}}{13.63\,\mathrm{kN}} = 1.47 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Lochleibung
+
+#### Lochleibung – Volle Last
+
+**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{2.21\,\mathrm{kNm} \cdot 50\,\mathrm{mm}}{20838\,\mathrm{mm}^{2}} = 5.3\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{15\,\mathrm{kN}}{6} + \frac{2.21\,\mathrm{kNm} \cdot 42.5\,\mathrm{mm}}{20838\,\mathrm{mm}^{2}} = 7\,\mathrm{kN}
+$$
+
+**Schlitzblech: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,p,x} = 2.4 \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
+$$
+
+**Schlitzblech: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,p,z} = 2.4 \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
+$$
+
+**Schlitzblech: beide Richtungen zusammen**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{5.3\,\mathrm{kN}}{94\,\mathrm{kN}}\right)^{2} + \left(\frac{7\,\mathrm{kN}}{94\,\mathrm{kN}}\right)^{2}} = 0.094
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Volle Last}} = \frac{1}{\eta_p} = \frac{1}{0.094} = 10.69 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Riss durch die Löcher
+
+#### Riss durch die Löcher – Volle Last
+
+**Schlitzblech: Schub durch die Lochreihe**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(180\,\mathrm{mm} - 3 \cdot 13\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 1128\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1128\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 239.1\,\mathrm{kN}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(125\,\mathrm{mm} - 1.5 \cdot 13\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 844\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 140\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 1120\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,p,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 844\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1120\,\mathrm{mm}^{2}}{1.25} \\
+  &= 493.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Schlitzblech: Widerstandsmoment ohne die Löcher**
+
+$$
+W_{net} = 37.4\,\mathrm{cm}^{3}
+$$
+
+**Schlitzblech: Biegung in der Lochreihe** *(nach Vorgabe)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot W_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 37.4\,\mathrm{cm}^{3}}{1.25} = 13.72\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{Volle Last}} = \frac{M_{Rd,net}}{M_{Ed}} = \frac{13.72\,\mathrm{kNm}}{2.21\,\mathrm{kNm}} = 6.20 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Spannung im Blech
+
+#### Spannung im Blech – Volle Last
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{0\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 180\,\mathrm{mm}} + \frac{6 \cdot 2.21\,\mathrm{kNm}}{8\,\mathrm{mm} \cdot \left(180\,\mathrm{mm}\right)^{2}} = 51.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{15\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 180\,\mathrm{mm}} = 10.4\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(51.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(10.4\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 54.3\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 54.3\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{54.3\,\mathrm{N}/\mathrm{mm}^{2}} = 6.23 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Schlitzblech: Knoten mit drei Blechen
+
+**Reihen übereinander**
+
+$$
+n_1 = 5
+$$
+
+**Hintereinander, längs der Faser**
+
+$$
+n_2 = 4
+$$
+
+**Zugfestigkeit des Stabdübels** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+f_{u,k} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Abstand der Stabdübel längs der Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_1 = 120\,\mathrm{mm}
+$$
+
+**Abstand der Reihen quer zur Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_2 = 70\,\mathrm{mm}
+$$
+
+**Von der vordersten Spalte bis zum Hirnholz** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_3 = 120\,\mathrm{mm}
+$$
+
+**Breite des Holzes**
+
+$$
+b = 240\,\mathrm{mm}
+$$
+
+**Höhe des Holzes**
+
+$$
+h = 480\,\mathrm{mm}
+$$
+
+**Vom Gelenk bis zum Hirnholz**
+
+$$
+u = 20\,\mathrm{mm}
+$$
+
+**Widerstand der Verstärkung gegen Querzug, als Bemessungswert**
+
+$$
+R_{90,d} = 40\,\mathrm{kN}
+$$
+
+**Dicke des Seitenholzes**
+
+$$
+t_1 = 30\,\mathrm{mm}
+$$
+
+**Dicke eines Schlitzblechs**
+
+$$
+t = 8\,\mathrm{mm}
+$$
+
+**Breite eines Schlitzes**
+
+$$
+s = 10\,\mathrm{mm}
+$$
+
+**Randabstand im Blech zu seinem Ende**
+
+$$
+e_x = 40\,\mathrm{mm}
+$$
+
+**Randabstand im Blech oben und unten**
+
+$$
+e_z = 40\,\mathrm{mm}
+$$
+
+**Durchmesser der Stabdübel**
+
+$$
+d = 16\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 0.8
+$$
+
+#### Form
+
+GL24h, 240 × 480 mm: 3 Schlitzbleche mit 20 Stabdübeln ⌀16.
+
+**Dicke des Mittelholzes**
+
+$$
+t_2 = \frac{b - m \cdot s - 2 \cdot t_1}{m - 1} = \frac{240\,\mathrm{mm} - 3 \cdot 10\,\mathrm{mm} - 2 \cdot 30\,\mathrm{mm}}{3 - 1} = 75\,\mathrm{mm}
+$$
+
+**Hebelarm vom Gelenk zu den Stabdübeln** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 20\,\mathrm{mm} + 120\,\mathrm{mm} + \frac{\left(4 - 1\right) \cdot 120\,\mathrm{mm}}{2} = 320\,\mathrm{mm}
+$$
+
+> **Annahme:** Die Stabdübel sind gleich lang wie das Holz breit, das Holz ist vorgebohrt, und das Loch im Blech ist 1 mm grösser als der Stabdübel (SIA 265:2012, 8.5.4).
+
+**Verschiebungsmodul je Stabdübel und Fuge, längs der Faser** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  &= 6 \cdot \sqrt{380} \cdot \left(16\right)^{1.7} \\
+  &= 13033\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im Balkensystem** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 0.9 \cdot 20 \cdot 6 \cdot 13033\,\mathrm{N}/\mathrm{mm} = 1407.6\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Nicht geprüft
+
+Wie die Bleche auf der anderen Seite befestigt sind.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
+
+Das Knicken der Bleche unter Druck.
+
+In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
+
+Ermüdung, Erdbeben und Brand.
+
+> **Hinweis:** Zum Widerstand der Verstärkung fehlt noch, woher er kommt.
+
+### Stabdübel im Holz
+
+#### Stabdübel im Holz – Volle Last
+
+**Anteil längs des Trägers, aus N und M** *(nach Vorgabe)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{300\,\mathrm{kN}}{20} + \frac{14.6\,\mathrm{kNm} \cdot 140\,\mathrm{mm}}{556000\,\mathrm{mm}^{2}} = 18.7\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(nach Vorgabe)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{30\,\mathrm{kN}}{20} + \frac{14.6\,\mathrm{kNm} \cdot 180\,\mathrm{mm}}{556000\,\mathrm{mm}^{2}} = 6.2\,\mathrm{kN}
+$$
+
+**Kraft des am stärksten ausgenützten Stabdübels**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(18.7\,\mathrm{kN}\right)^{2} + \left(6.2\,\mathrm{kN}\right)^{2}} = 19.69\,\mathrm{kN}
+$$
+
+**Winkel der Kraft zur Faser**
+
+$$
+\alpha = \arctan\frac{F_{z,Ed}}{F_{x,Ed}} = \arctan\frac{6.2\,\mathrm{kN}}{18.7\,\mathrm{kN}} = 18.4{}^{\circ}
+$$
+
+**Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 16\right) \cdot 380 \\
+  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Quer zur Faser** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,90,k} &= \frac{f_{h,0,k}}{1.35 + 0.015 \cdot d} \\
+  &= \frac{26.17}{1.35 + 0.015 \cdot 16} \\
+  &= 16.46\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Schräg zur Faser, geradlinig dazwischen** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,\alpha,k} &= f_{h,0,k} + \left(f_{h,90,k} - f_{h,0,k}\right) \cdot \frac{\alpha}{90^{\circ}} \\
+  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} + \left(16.46\,\mathrm{N}/\mathrm{mm}^{2} - 26.17\,\mathrm{N}/\mathrm{mm}^{2}\right) \cdot \frac{18.4{}^{\circ}}{90^{\circ}} \\
+  &= 24.18\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Fliessmoment des Stabdübels** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 510 \cdot \left(16\right)^{2.6} \\
+  &= 206730\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Ab dieser Dicke trägt das Seitenholz voll** *(SIA 265:2012, Tabelle 42, (130))*
+
+$$
+\begin{aligned}
+  t_{1,2} &= 2.52 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 2.52 \cdot \sqrt{\frac{510}{24.18}} \cdot \left(16\right)^{0.8} \\
+  &= 106.3\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Dünner bricht nur das Holz** *(SIA 265:2012, Tabelle 42, (130))*
+
+$$
+\begin{aligned}
+  t_{1,1} &= 0.89 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 0.89 \cdot \sqrt{\frac{510}{24.18}} \cdot \left(16\right)^{0.8} \\
+  &= 37.6\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Hilfswert je Fuge am Seitenholz** *(SIA 265:2012, Tabelle 42, (130))*
+
+$$
+k_{\beta,1} = 1.2 \cdot \frac{t_1}{t_{1,1}} = 1.2 \cdot \frac{30\,\mathrm{mm}}{37.6\,\mathrm{mm}} = 0.959
+$$
+
+**Ab dieser Dicke trägt das Mittelholz voll** *(SIA 265:2012, Tabelle 42, (131))*
+
+$$
+\begin{aligned}
+  t_{2,2} &= 2.52 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 2.52 \cdot \sqrt{\frac{510}{24.18}} \cdot \left(16\right)^{0.8} \\
+  &= 106.3\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Hilfswert je Fuge am Mittelholz** *(SIA 265:2012, Tabelle 42, (131))*
+
+$$
+k_{\beta,2} = 2 \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right) = 2 \cdot \min\left(1;\ \frac{75\,\mathrm{mm}}{106.3\,\mathrm{mm}}\right) = 1.411
+$$
+
+**Zwei Fugen aussen, die übrigen innen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\Sigma k_\beta = 2 \cdot k_{\beta,1} + p_B \cdot k_{\beta,2} = 2 \cdot 0.959 + 4 \cdot 1.411 = 7.559
+$$
+
+**Mehrere hintereinander tragen je weniger** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 4^{-0.1} \cdot \sqrt[4]{\frac{120\,\mathrm{mm}}{10 \cdot 16\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 18.4{}^{\circ}}{90^{\circ}} + \frac{18.4{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.849
+\end{aligned}
+$$
+
+**Widerstand eines Stabdübels, alle Fugen zusammen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\begin{aligned}
+  R_d &= 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,\alpha,k} \cdot d} \\
+  &= 0.73 \cdot 0.8 \cdot 0.849 \cdot 7.559 \cdot \sqrt{206730\,\mathrm{Nmm} \cdot 24.18\,\mathrm{N}/\mathrm{mm}^{2} \cdot 16\,\mathrm{mm}} \\
+  &= 33.52\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand eines Stabdübels**
+
+$$
+F_{Ed} = 19.69\,\mathrm{kN} \quad \le \quad R_d = 33.52\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fh,\text{Volle Last}} = \frac{R_d}{F_{Ed}} = \frac{33.52\,\mathrm{kN}}{19.69\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Stabdübel im Holz – Anprall
+
+**Anteil längs des Trägers, aus N und M** *(nach Vorgabe)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{200\,\mathrm{kN}}{20} + \frac{16\,\mathrm{kNm} \cdot 140\,\mathrm{mm}}{556000\,\mathrm{mm}^{2}} = 14\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(nach Vorgabe)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{50\,\mathrm{kN}}{20} + \frac{16\,\mathrm{kNm} \cdot 180\,\mathrm{mm}}{556000\,\mathrm{mm}^{2}} = 7.7\,\mathrm{kN}
+$$
+
+**Kraft des am stärksten ausgenützten Stabdübels**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(14\,\mathrm{kN}\right)^{2} + \left(7.7\,\mathrm{kN}\right)^{2}} = 15.99\,\mathrm{kN}
+$$
+
+**Winkel der Kraft zur Faser**
+
+$$
+\alpha = \arctan\frac{F_{z,Ed}}{F_{x,Ed}} = \arctan\frac{7.7\,\mathrm{kN}}{14\,\mathrm{kN}} = 28.7{}^{\circ}
+$$
+
+**Stossartige Einwirkung: η\_t = 1.4 hebt die Bemessungswerte** *(SIA 265:2012, 2.2.6; SIA 265:2012, 3.3.2; 3.4.2.2)*
+
+$$
+\eta = \eta_w \cdot \eta_t = 0.8 \cdot 1.4 = 1.12
+$$
+
+**Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 16\right) \cdot 380 \\
+  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Quer zur Faser** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,90,k} &= \frac{f_{h,0,k}}{1.35 + 0.015 \cdot d} \\
+  &= \frac{26.17}{1.35 + 0.015 \cdot 16} \\
+  &= 16.46\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Schräg zur Faser, geradlinig dazwischen** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,\alpha,k} &= f_{h,0,k} + \left(f_{h,90,k} - f_{h,0,k}\right) \cdot \frac{\alpha}{90^{\circ}} \\
+  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} + \left(16.46\,\mathrm{N}/\mathrm{mm}^{2} - 26.17\,\mathrm{N}/\mathrm{mm}^{2}\right) \cdot \frac{28.7{}^{\circ}}{90^{\circ}} \\
+  &= 23.08\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Fliessmoment des Stabdübels** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 510 \cdot \left(16\right)^{2.6} \\
+  &= 206730\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Ab dieser Dicke trägt das Seitenholz voll** *(SIA 265:2012, Tabelle 42, (130))*
+
+$$
+\begin{aligned}
+  t_{1,2} &= 2.52 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 2.52 \cdot \sqrt{\frac{510}{23.08}} \cdot \left(16\right)^{0.8} \\
+  &= 108.9\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Dünner bricht nur das Holz** *(SIA 265:2012, Tabelle 42, (130))*
+
+$$
+\begin{aligned}
+  t_{1,1} &= 0.89 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 0.89 \cdot \sqrt{\frac{510}{23.08}} \cdot \left(16\right)^{0.8} \\
+  &= 38.4\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Hilfswert je Fuge am Seitenholz** *(SIA 265:2012, Tabelle 42, (130))*
+
+$$
+k_{\beta,1} = 1.2 \cdot \frac{t_1}{t_{1,1}} = 1.2 \cdot \frac{30\,\mathrm{mm}}{38.4\,\mathrm{mm}} = 0.936
+$$
+
+**Ab dieser Dicke trägt das Mittelholz voll** *(SIA 265:2012, Tabelle 42, (131))*
+
+$$
+\begin{aligned}
+  t_{2,2} &= 2.52 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 2.52 \cdot \sqrt{\frac{510}{23.08}} \cdot \left(16\right)^{0.8} \\
+  &= 108.9\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Hilfswert je Fuge am Mittelholz** *(SIA 265:2012, Tabelle 42, (131))*
+
+$$
+k_{\beta,2} = 2 \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right) = 2 \cdot \min\left(1;\ \frac{75\,\mathrm{mm}}{108.9\,\mathrm{mm}}\right) = 1.378
+$$
+
+**Zwei Fugen aussen, die übrigen innen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\Sigma k_\beta = 2 \cdot k_{\beta,1} + p_B \cdot k_{\beta,2} = 2 \cdot 0.936 + 4 \cdot 1.378 = 7.384
+$$
+
+**Mehrere hintereinander tragen je weniger** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 4^{-0.1} \cdot \sqrt[4]{\frac{120\,\mathrm{mm}}{10 \cdot 16\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 28.7{}^{\circ}}{90^{\circ}} + \frac{28.7{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.871
+\end{aligned}
+$$
+
+**Widerstand eines Stabdübels, alle Fugen zusammen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\begin{aligned}
+  R_d &= 0.73 \cdot \eta \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,\alpha,k} \cdot d} \\
+  &= 0.73 \cdot 1.12 \cdot 0.871 \cdot 7.384 \cdot \sqrt{206730\,\mathrm{Nmm} \cdot 23.08\,\mathrm{N}/\mathrm{mm}^{2} \cdot 16\,\mathrm{mm}} \\
+  &= 45.93\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand eines Stabdübels**
+
+$$
+F_{Ed} = 15.99\,\mathrm{kN} \quad \le \quad R_d = 45.93\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fh,\text{Anprall}} = \frac{R_d}{F_{Ed}} = \frac{45.93\,\mathrm{kN}}{15.99\,\mathrm{kN}} = 2.87 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Holz im Anschluss
+
+#### Holz im Anschluss – Volle Last
+
+**Restquerschnitt, ohne Schlitze und Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = \Sigma t \cdot \left(h - n_1 \cdot d\right) = 210\,\mathrm{mm} \cdot \left(480\,\mathrm{mm} - 5 \cdot 16\,\mathrm{mm}\right) = 84000\,\mathrm{mm}^{2}
+$$
+
+**Zugwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 0.8 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84000\,\mathrm{mm}^{2} = 806.4\,\mathrm{kN}
+$$
+
+**Widerstandsmoment des Restquerschnitts, an der weitesten Faser** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+W_{net} = 7376.5\,\mathrm{cm}^{3}
+$$
+
+**Moment im Holz, um den Schwerpunkt des Restquerschnitts**
+
+$$
+M_{Ed} = 20\,\mathrm{kNm}
+$$
+
+**Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 0.8 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 7376.5\,\mathrm{cm}^{3} = 94.42\,\mathrm{kNm}
+$$
+
+**Beide zusammen, linear**
+
+$$
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{Ed}}{M_{Rd}} = \frac{300\,\mathrm{kN}}{806.4\,\mathrm{kN}} + \frac{20\,\mathrm{kNm}}{94.42\,\mathrm{kNm}} = 0.584
+$$
+
+**Grösste Querkraft im Holz, zwischen den Stabdübeln**
+
+$$
+V_{Ed} = 46.5\,\mathrm{kN}
+$$
+
+**Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
+
+$$
+V_{Rd} = \frac{\eta_w \cdot f_{v,d} \cdot A_{net}}{1.5} = \frac{0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84000\,\mathrm{mm}^{2}}{1.5} = 80.6\,\mathrm{kN}
+$$
+
+**Der Block hält hinten auf Zug, zwischen den Reihen** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  R_{t,d} &= \eta_w \cdot f_{t,0,d} \cdot \Sigma t \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d\right) \\
+  &= 0.8 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 210\,\mathrm{mm} \cdot \left(5 - 1\right) \cdot \left(70\,\mathrm{mm} - 16\,\mathrm{mm}\right) \\
+  &= 435.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Oder an seinen beiden Flanken auf Abscheren, bis zum Hirnholz** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot \Sigma t \cdot l \\
+  &= 0.8 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 210\,\mathrm{mm} \cdot 480\,\mathrm{mm} \\
+  &= 232.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Hn,\text{Volle Last}} = \frac{R_{t,d}}{N_{Ed}} = \frac{435.5\,\mathrm{kN}}{300\,\mathrm{kN}} = 1.45 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Holz im Anschluss – Anprall
+
+**Stossartige Einwirkung: η\_t = 1.4 hebt die Bemessungswerte** *(SIA 265:2012, 2.2.6; SIA 265:2012, 3.3.2; 3.4.2.2)*
+
+$$
+\eta = \eta_w \cdot \eta_t = 0.8 \cdot 1.4 = 1.12
+$$
+
+**Restquerschnitt, ohne Schlitze und Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = \Sigma t \cdot \left(h - n_1 \cdot d\right) = 210\,\mathrm{mm} \cdot \left(480\,\mathrm{mm} - 5 \cdot 16\,\mathrm{mm}\right) = 84000\,\mathrm{mm}^{2}
+$$
+
+**Druckwiderstand des Restquerschnitts, ohne Knicken** *(SIA 265:2012, 4.2.4.2, (22))*
+
+$$
+N_{Rd} = \eta \cdot f_{c,0,d} \cdot A_{net} = 1.12 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84000\,\mathrm{mm}^{2} = 1364.2\,\mathrm{kN}
+$$
+
+**Widerstandsmoment des Restquerschnitts, an der weitesten Faser** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+W_{net} = 7376.5\,\mathrm{cm}^{3}
+$$
+
+**Moment im Holz, um den Schwerpunkt des Restquerschnitts**
+
+$$
+M_{Ed} = 25\,\mathrm{kNm}
+$$
+
+**Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.4.2, (22))*
+
+$$
+M_{Rd} = \eta \cdot f_{m,d} \cdot W_{net} = 1.12 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 7376.5\,\mathrm{cm}^{3} = 132.19\,\mathrm{kNm}
+$$
+
+**Druck und Biegung zusammen** *(SIA 265:2012, 4.2.4.2, (22))*
+
+$$
+\eta_{net} = \left(\frac{N_{Ed}}{N_{Rd}}\right)^{2} + \frac{M_{Ed}}{M_{Rd}} = \left(\frac{200\,\mathrm{kN}}{1364.2\,\mathrm{kN}}\right)^{2} + \frac{25\,\mathrm{kNm}}{132.19\,\mathrm{kNm}} = 0.211
+$$
+
+**Grösste Querkraft im Holz, zwischen den Stabdübeln**
+
+$$
+V_{Ed} = 63.4\,\mathrm{kN}
+$$
+
+**Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
+
+$$
+V_{Rd} = \frac{\eta \cdot f_{v,d} \cdot A_{net}}{1.5} = \frac{1.12 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84000\,\mathrm{mm}^{2}}{1.5} = 112.9\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Hn,\text{Anprall}} = \frac{V_{Rd}}{V_{Ed}} = \frac{112.9\,\mathrm{kN}}{63.4\,\mathrm{kN}} = 1.78 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+**Vom beanspruchten Rand bis zum entferntesten Stabdübel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 380\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{380\,\mathrm{mm}}{480\,\mathrm{mm}} = 0.79
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+Die Stabdübel reichen über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+#### Querzug im Holz – Anprall
+
+**Vom beanspruchten Rand bis zum entferntesten Stabdübel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 380\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{380\,\mathrm{mm}}{480\,\mathrm{mm}} = 0.79
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+Die Stabdübel reichen über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Lochleibung
+
+Alle Kräfte hier gelten für das am stärksten belastete Blech: es bekommt 37 % der ganzen.
+
+#### Lochleibung – Volle Last
+
+**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{112\,\mathrm{kN}}{20} + \frac{5.45\,\mathrm{kNm} \cdot 140\,\mathrm{mm}}{556000\,\mathrm{mm}^{2}} = 7\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{11.2\,\mathrm{kN}}{20} + \frac{5.45\,\mathrm{kNm} \cdot 180\,\mathrm{mm}}{556000\,\mathrm{mm}^{2}} = 2.3\,\mathrm{kN}
+$$
+
+**Schlitzblech: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{17\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 104.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Schlitzblech: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{17\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 104.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Schlitzblech: beide Richtungen zusammen**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{7\,\mathrm{kN}}{104.4\,\mathrm{kN}}\right)^{2} + \left(\frac{2.3\,\mathrm{kN}}{104.4\,\mathrm{kN}}\right)^{2}} = 0.07
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Volle Last}} = \frac{1}{\eta_p} = \frac{1}{0.07} = 14.22 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Lochleibung – Anprall
+
+**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{74.6\,\mathrm{kN}}{20} + \frac{5.97\,\mathrm{kNm} \cdot 140\,\mathrm{mm}}{556000\,\mathrm{mm}^{2}} = 5.2\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{18.7\,\mathrm{kN}}{20} + \frac{5.97\,\mathrm{kNm} \cdot 180\,\mathrm{mm}}{556000\,\mathrm{mm}^{2}} = 2.9\,\mathrm{kN}
+$$
+
+**Schlitzblech: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{17\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 104.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Schlitzblech: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{17\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 104.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Schlitzblech: beide Richtungen zusammen**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{5.2\,\mathrm{kN}}{104.4\,\mathrm{kN}}\right)^{2} + \left(\frac{2.9\,\mathrm{kN}}{104.4\,\mathrm{kN}}\right)^{2}} = 0.057
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Anprall}} = \frac{1}{\eta_p} = \frac{1}{0.057} = 17.50 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Riss durch die Löcher
+
+Alle Kräfte hier gelten für das am stärksten belastete Blech: es bekommt 37 % der ganzen.
+
+#### Riss durch die Löcher – Volle Last
+
+**Schlitzblech: Schub durch die Lochreihe**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(360\,\mathrm{mm} - 5 \cdot 17\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 2200\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2200\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 466.4\,\mathrm{kN}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(400\,\mathrm{mm} - 3.5 \cdot 17\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 2724\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 320\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 2560\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,p,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2724\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 2560\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1420\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter Zug**
+
+$$
+A_{t,p,N} = \left(l_{t,p,N} - n_{t,p,N} \cdot d_0\right) \cdot t_p = \left(280\,\mathrm{mm} - 4 \cdot 17\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 1696\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,N} = l_{v,p,N} \cdot t_p = 800\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 6400\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter Zug** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,N} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,p,N} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,p,N}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1696\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 6400\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1672.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Beide zusammen, linear**
+
+$$
+\eta_{p,net} = \frac{V_{Ed}}{V_{Rd,p,v}} + \frac{N_{Ed}}{R_{Rd,p,N}} = \frac{11.2\,\mathrm{kN}}{466.4\,\mathrm{kN}} + \frac{112\,\mathrm{kN}}{1672.2\,\mathrm{kN}} = 0.091
+$$
+
+**Schlitzblech: Fläche ohne die Löcher**
+
+$$
+A_{net} = 2200\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Zug in der Lochreihe** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2200\,\mathrm{mm}^{2}}{1.25} = 807.8\,\mathrm{kN}
+$$
+
+**Schlitzblech: Widerstandsmoment ohne die Löcher**
+
+$$
+W_{net} = 135.7\,\mathrm{cm}^{3}
+$$
+
+**Schlitzblech: Biegung in der Lochreihe** *(nach Vorgabe)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot W_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 135.7\,\mathrm{cm}^{3}}{1.25} = 49.82\,\mathrm{kNm}
+$$
+
+**Beide zusammen, linear**
+
+$$
+\eta_{p,M} = \frac{N_{Ed}}{N_{Rd,net}} + \frac{M_{Ed}}{M_{Rd,net}} = \frac{112\,\mathrm{kN}}{807.8\,\mathrm{kN}} + \frac{5.45\,\mathrm{kNm}}{49.82\,\mathrm{kNm}} = 0.248
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{Volle Last}} = \frac{1}{\eta_{p,M}} = \frac{1}{0.248} = 4.03 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Riss durch die Löcher – Anprall
+
+**Schlitzblech: Schub durch die Lochreihe**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(360\,\mathrm{mm} - 5 \cdot 17\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 2200\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Schub durch die Lochreihe** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2200\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 466.4\,\mathrm{kN}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(400\,\mathrm{mm} - 3.5 \cdot 17\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 2724\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 320\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 2560\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,p,b} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2724\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 2560\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1420\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Schlitzblech: Widerstandsmoment ohne die Löcher**
+
+$$
+W_{net} = 135.7\,\mathrm{cm}^{3}
+$$
+
+**Schlitzblech: Biegung in der Lochreihe** *(nach Vorgabe)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot W_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 135.7\,\mathrm{cm}^{3}}{1.25} = 49.82\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{Anprall}} = \frac{M_{Rd,net}}{M_{Ed}} = \frac{49.82\,\mathrm{kNm}}{5.97\,\mathrm{kNm}} = 8.34 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Spannung im Blech
+
+Alle Kräfte hier gelten für das am stärksten belastete Blech: es bekommt 37 % der ganzen.
+
+#### Spannung im Blech – Volle Last
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{112\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 360\,\mathrm{mm}} + \frac{6 \cdot 5.45\,\mathrm{kNm}}{8\,\mathrm{mm} \cdot \left(360\,\mathrm{mm}\right)^{2}} = 70.4\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{11.2\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 360\,\mathrm{mm}} = 3.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(70.4\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(3.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 70.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 70.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{70.7\,\mathrm{N}/\mathrm{mm}^{2}} = 4.78 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Spannung im Blech – Anprall
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{74.6\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 360\,\mathrm{mm}} + \frac{6 \cdot 5.97\,\mathrm{kNm}}{8\,\mathrm{mm} \cdot \left(360\,\mathrm{mm}\right)^{2}} = 60.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{18.7\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 360\,\mathrm{mm}} = 6.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(60.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(6.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 61.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 61.5\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+> **Hinweis:** Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft.
+
+Massgebend: Anprall (kleinster Erfüllungsgrad).
+
+### Schlitzblech: Ungleiche Teilung
+
+**Reihen übereinander**
+
+$$
+n_1 = 3
+$$
+
+**Hintereinander, längs der Faser**
+
+$$
+n_2 = 4
+$$
+
+**Zugfestigkeit des Stabdübels** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+f_{u,k} = 360\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Abstand der Stabdübel längs der Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_1 = 85\,\mathrm{mm}
+$$
+
+**Abstand der Reihen quer zur Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_2 = 50\,\mathrm{mm}
+$$
+
+**Von der vordersten Spalte bis zum Hirnholz** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_3 = 85\,\mathrm{mm}
+$$
+
+**Breite des Holzes**
+
+$$
+b = 200\,\mathrm{mm}
+$$
+
+**Höhe des Holzes**
+
+$$
+h = 240\,\mathrm{mm}
+$$
+
+**Vom Gelenk bis zum Hirnholz**
+
+$$
+u = 20\,\mathrm{mm}
+$$
+
+**Dicke des Seitenholzes**
+
+$$
+t_1 = 55\,\mathrm{mm}
+$$
+
+**Dicke eines Schlitzblechs**
+
+$$
+t = 8\,\mathrm{mm}
+$$
+
+**Breite eines Schlitzes**
+
+$$
+s = 10\,\mathrm{mm}
+$$
+
+**Randabstand im Blech zu seinem Ende**
+
+$$
+e_x = 40\,\mathrm{mm}
+$$
+
+**Randabstand im Blech oben und unten**
+
+$$
+e_z = 40\,\mathrm{mm}
+$$
+
+**Durchmesser der Stabdübel**
+
+$$
+d = 12\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+GL24h, 200 × 240 mm: 2 Schlitzbleche mit 12 Stabdübeln ⌀12.
+
+**Dicke des Mittelholzes**
+
+$$
+t_2 = \frac{b - m \cdot s - 2 \cdot t_1}{m - 1} = \frac{200\,\mathrm{mm} - 2 \cdot 10\,\mathrm{mm} - 2 \cdot 55\,\mathrm{mm}}{2 - 1} = 70\,\mathrm{mm}
+$$
+
+**Hebelarm vom Gelenk zu den Stabdübeln** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 20\,\mathrm{mm} + 85\,\mathrm{mm} + \frac{\left(4 - 1\right) \cdot 85\,\mathrm{mm}}{2} = 232.5\,\mathrm{mm}
+$$
+
+> **Annahme:** Die Stabdübel sind gleich lang wie das Holz breit, das Holz ist vorgebohrt, und das Loch im Blech ist 1 mm grösser als der Stabdübel (SIA 265:2012, 8.5.4).
+
+**Verschiebungsmodul je Stabdübel und Fuge, längs der Faser** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  &= 6 \cdot \sqrt{380} \cdot \left(12\right)^{1.7} \\
+  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im Balkensystem** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 1 \cdot 12 \cdot 4 \cdot 7992\,\mathrm{N}/\mathrm{mm} = 383.6\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Nicht geprüft
+
+Wie die Bleche auf der anderen Seite befestigt sind.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
+
+Das Knicken der Bleche unter Druck.
+
+In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
+
+Ermüdung, Erdbeben und Brand.
+
+### Stabdübel im Holz
+
+#### Stabdübel im Holz – Volle Last
+
+> **Hinweis:** Für diese Teilung gibt die Norm keine Formel: das Mittelholz ist 1.3-mal so dick wie das Seitenholz. Es braucht das 2- bis 2.8-Fache – oder überall mindestens 67 mm.
+
+### Holz im Anschluss
+
+#### Holz im Anschluss – Volle Last
+
+**Restquerschnitt, ohne Schlitze und Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = \Sigma t \cdot \left(h - n_1 \cdot d\right) = 180\,\mathrm{mm} \cdot \left(240\,\mathrm{mm} - 3 \cdot 12\,\mathrm{mm}\right) = 36720\,\mathrm{mm}^{2}
+$$
+
+**Zugwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.1.1, (6))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 36720\,\mathrm{mm}^{2} = 440.6\,\mathrm{kN}
+$$
+
+**Der Block hält hinten auf Zug, zwischen den Reihen** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  R_{t,d} &= \eta_w \cdot f_{t,0,d} \cdot \Sigma t \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d\right) \\
+  &= 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 180\,\mathrm{mm} \cdot \left(3 - 1\right) \cdot \left(50\,\mathrm{mm} - 12\,\mathrm{mm}\right) \\
+  &= 164.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Oder an seinen beiden Flanken auf Abscheren, bis zum Hirnholz** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot \Sigma t \cdot l \\
+  &= 1 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 180\,\mathrm{mm} \cdot 340\,\mathrm{mm} \\
+  &= 176.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Hn,\text{Volle Last}} = \frac{R_{v,d}}{N_{Ed}} = \frac{176.3\,\mathrm{kN}}{150\,\mathrm{kN}} = 1.18 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+### Lochleibung
+
+Alle Kräfte hier gelten für das am stärksten belastete Blech: es bekommt 50 % der ganzen.
+
+#### Lochleibung – Volle Last
+
+**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{75\,\mathrm{kN}}{12} + \frac{0\,\mathrm{kNm} \cdot 50\,\mathrm{mm}}{128375\,\mathrm{mm}^{2}} = 6.2\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{12} + \frac{0\,\mathrm{kNm} \cdot 127.5\,\mathrm{mm}}{128375\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Schlitzblech: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,p,x} = 2.4 \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
+$$
+
+**Schlitzblech: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,p,z} = 2.4 \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Volle Last}} = \frac{F_{b,Rd,p,x}}{F_{x,Ed}} = \frac{94\,\mathrm{kN}}{6.2\,\mathrm{kN}} = 15.04 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Riss durch die Löcher
+
+Alle Kräfte hier gelten für das am stärksten belastete Blech: es bekommt 50 % der ganzen.
+
+#### Riss durch die Löcher – Volle Last
+
+**Schlitzblech: ein Block reisst aus, unter Zug**
+
+$$
+A_{t,p,N} = \left(l_{t,p,N} - n_{t,p,N} \cdot d_0\right) \cdot t_p = \left(100\,\mathrm{mm} - 2 \cdot 13\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 592\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,N} = l_{v,p,N} \cdot t_p = 590\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 4720\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter Zug** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,N} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,p,N} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,p,N}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 592\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 4720\,\mathrm{mm}^{2}}{1.25} \\
+  &= 991.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Schlitzblech: Fläche ohne die Löcher**
+
+$$
+A_{net} = 1128\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Zug in der Lochreihe** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1128\,\mathrm{mm}^{2}}{1.25} = 414.2\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{Volle Last}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{414.2\,\mathrm{kN}}{75\,\mathrm{kN}} = 5.52 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Spannung im Blech
+
+Alle Kräfte hier gelten für das am stärksten belastete Blech: es bekommt 50 % der ganzen.
+
+#### Spannung im Blech – Volle Last
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{75\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 180\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{8\,\mathrm{mm} \cdot \left(180\,\mathrm{mm}\right)^{2}} = 52.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{0\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 180\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(52.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 52.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 52.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{52.1\,\mathrm{N}/\mathrm{mm}^{2}} = 6.49 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Schlitzblech: Zu wenige Stabdübel
+
+**Reihen übereinander**
+
+$$
+n_1 = 2
+$$
+
+**Hintereinander, längs der Faser**
+
+$$
+n_2 = 2
+$$
+
+**Zugfestigkeit des Stabdübels** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+f_{u,k} = 360\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Abstand der Stabdübel längs der Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_1 = 85\,\mathrm{mm}
+$$
+
+**Abstand der Reihen quer zur Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_2 = 50\,\mathrm{mm}
+$$
+
+**Von der vordersten Spalte bis zum Hirnholz** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_3 = 85\,\mathrm{mm}
+$$
+
+**Breite des Holzes**
+
+$$
+b = 160\,\mathrm{mm}
+$$
+
+**Höhe des Holzes**
+
+$$
+h = 240\,\mathrm{mm}
+$$
+
+**Vom Gelenk bis zum Hirnholz**
+
+$$
+u = 20\,\mathrm{mm}
+$$
+
+**Dicke eines Schlitzblechs**
+
+$$
+t = 8\,\mathrm{mm}
+$$
+
+**Breite eines Schlitzes**
+
+$$
+s = 10\,\mathrm{mm}
+$$
+
+**Randabstand im Blech zu seinem Ende**
+
+$$
+e_x = 40\,\mathrm{mm}
+$$
+
+**Randabstand im Blech oben und unten**
+
+$$
+e_z = 40\,\mathrm{mm}
+$$
+
+**Durchmesser der Stabdübel**
+
+$$
+d = 12\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+GL24h, 160 × 240 mm: 1 Schlitzblech mit 4 Stabdübeln ⌀12.
+
+**Dicke des Seitenholzes**
+
+$$
+t_1 = \frac{b - m \cdot s}{2 \cdot m} = \frac{160\,\mathrm{mm} - 1 \cdot 10\,\mathrm{mm}}{2 \cdot 1} = 75\,\mathrm{mm}
+$$
+
+**Hebelarm vom Gelenk zu den Stabdübeln** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 20\,\mathrm{mm} + 85\,\mathrm{mm} + \frac{\left(2 - 1\right) \cdot 85\,\mathrm{mm}}{2} = 147.5\,\mathrm{mm}
+$$
+
+> **Annahme:** Die Stabdübel sind gleich lang wie das Holz breit, das Holz ist vorgebohrt, und das Loch im Blech ist 1 mm grösser als der Stabdübel (SIA 265:2012, 8.5.4).
+
+**Verschiebungsmodul je Stabdübel und Fuge, längs der Faser** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  &= 6 \cdot \sqrt{380} \cdot \left(12\right)^{1.7} \\
+  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im Balkensystem** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 1 \cdot 4 \cdot 2 \cdot 7992\,\mathrm{N}/\mathrm{mm} = 63.9\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Nicht geprüft
+
+Wie die Bleche auf der anderen Seite befestigt sind.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
+
+Das Knicken der Bleche unter Druck.
+
+In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
+
+Ermüdung, Erdbeben und Brand.
+
+### Stabdübel im Holz
+
+#### Stabdübel im Holz – Volle Last
+
+**Anteil längs des Trägers, aus N und M** *(nach Vorgabe)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{100\,\mathrm{kN}}{4} + \frac{0\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{9725\,\mathrm{mm}^{2}} = 25\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(nach Vorgabe)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{4} + \frac{0\,\mathrm{kNm} \cdot 42.5\,\mathrm{mm}}{9725\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Kraft des am stärksten ausgenützten Stabdübels**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(25\,\mathrm{kN}\right)^{2} + \left(0\,\mathrm{kN}\right)^{2}} = 25\,\mathrm{kN}
+$$
+
+**Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 12\right) \cdot 380 \\
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Fliessmoment des Stabdübels** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 360 \cdot \left(12\right)^{2.6} \\
+  &= 69071\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Ab dieser Dicke trägt das Seitenholz voll** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+\begin{aligned}
+  t_{1,2} &= 2.52 \cdot \sqrt{\frac{f_{u,k}}{f_{h,0,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 2.52 \cdot \sqrt{\frac{360}{27.42}} \cdot \left(12\right)^{0.8} \\
+  &= 66.7\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Das Seitenholz ist dick genug** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+k_{\beta,1} = 2
+$$
+
+**Zwei Scherfugen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\Sigma k_\beta = 2 \cdot k_{\beta,1} = 2 \cdot 2 = 4
+$$
+
+**Mehrere hintereinander tragen je weniger** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 2^{-0.1} \cdot \sqrt[4]{\frac{85\,\mathrm{mm}}{10 \cdot 12\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 0{}^{\circ}}{90^{\circ}} + \frac{0{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.856
+\end{aligned}
+$$
+
+**Widerstand eines Stabdübels, alle Fugen zusammen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\begin{aligned}
+  R_d &= 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,0,k} \cdot d} \\
+  &= 0.73 \cdot 1 \cdot 0.856 \cdot 4 \cdot \sqrt{69071\,\mathrm{Nmm} \cdot 27.42\,\mathrm{N}/\mathrm{mm}^{2} \cdot 12\,\mathrm{mm}} \\
+  &= 11.92\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand eines Stabdübels**
+
+$$
+F_{Ed} = 25\,\mathrm{kN} \quad > \quad R_d = 11.92\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fh,\text{Volle Last}} = \frac{R_d}{F_{Ed}} = \frac{11.92\,\mathrm{kN}}{25\,\mathrm{kN}} = 0.48 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Holz im Anschluss
+
+#### Holz im Anschluss – Volle Last
+
+**Restquerschnitt, ohne Schlitze und Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = \Sigma t \cdot \left(h - n_1 \cdot d\right) = 150\,\mathrm{mm} \cdot \left(240\,\mathrm{mm} - 2 \cdot 12\,\mathrm{mm}\right) = 32400\,\mathrm{mm}^{2}
+$$
+
+**Zugwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.1.1, (6))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 32400\,\mathrm{mm}^{2} = 388.8\,\mathrm{kN}
+$$
+
+**Der Block hält hinten auf Zug, zwischen den Reihen** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  R_{t,d} &= \eta_w \cdot f_{t,0,d} \cdot \Sigma t \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d\right) \\
+  &= 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 150\,\mathrm{mm} \cdot \left(2 - 1\right) \cdot \left(50\,\mathrm{mm} - 12\,\mathrm{mm}\right) \\
+  &= 68.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Oder an seinen beiden Flanken auf Abscheren, bis zum Hirnholz** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot \Sigma t \cdot l \\
+  &= 1 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 150\,\mathrm{mm} \cdot 170\,\mathrm{mm} \\
+  &= 73.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Hn,\text{Volle Last}} = \frac{R_{v,d}}{N_{Ed}} = \frac{73.4\,\mathrm{kN}}{100\,\mathrm{kN}} = 0.73 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+### Lochleibung
+
+#### Lochleibung – Volle Last
+
+**Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{100\,\mathrm{kN}}{4} + \frac{0\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{9725\,\mathrm{mm}^{2}} = 25\,\mathrm{kN}
+$$
+
+**Anteil längs der Querkraft, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{4} + \frac{0\,\mathrm{kNm} \cdot 42.5\,\mathrm{mm}}{9725\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Schlitzblech: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,p,x} = 2.4 \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
+$$
+
+**Schlitzblech: Lochleibung längs der Querkraft** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,p,z} = 2.4 \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Volle Last}} = \frac{F_{b,Rd,p,x}}{F_{x,Ed}} = \frac{94\,\mathrm{kN}}{25\,\mathrm{kN}} = 3.76 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Riss durch die Löcher
+
+#### Riss durch die Löcher – Volle Last
+
+**Schlitzblech: ein Block reisst aus, unter Zug**
+
+$$
+A_{t,p,N} = \left(l_{t,p,N} - n_{t,p,N} \cdot d_0\right) \cdot t_p = \left(50\,\mathrm{mm} - 1 \cdot 13\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 296\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,N} = l_{v,p,N} \cdot t_p = 250\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 2000\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: ein Block reisst aus, unter Zug** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,N} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,p,N} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,p,N}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 296\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 2000\,\mathrm{mm}^{2}}{1.25} \\
+  &= 436.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Schlitzblech: Fläche ohne die Löcher**
+
+$$
+A_{net} = 832\,\mathrm{mm}^{2}
+$$
+
+**Schlitzblech: Zug in der Lochreihe** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 832\,\mathrm{mm}^{2}}{1.25} = 305.5\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{Volle Last}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{305.5\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.06 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Spannung im Blech
+
+#### Spannung im Blech – Volle Last
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{100\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 130\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{8\,\mathrm{mm} \cdot \left(130\,\mathrm{mm}\right)^{2}} = 96.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{0\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 130\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(96.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 96.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 96.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{96.2\,\mathrm{N}/\mathrm{mm}^{2}} = 3.52 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Mauerwerk: Wand aus Kalksandstein
@@ -71720,6 +74872,42 @@ $$
 z = g + e_T
 $$
 
+**Dicke des Seitenholzes**
+
+$$
+t_1 = \frac{b - m \cdot s}{2 \cdot m}
+$$
+
+**Hebelarm vom Gelenk zu den Stabdübeln** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3
+$$
+
+**Verschiebungsmodul je Stabdübel und Fuge, längs der Faser** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+K_{ser,1} = 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im Balkensystem** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1}
+$$
+
+**Hebelarm vom Gelenk zu den Stabdübeln** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2}
+$$
+
+**Dicke des Mittelholzes**
+
+$$
+t_2 = \frac{b - m \cdot s - 2 \cdot t_1}{m - 1}
+$$
+
 ### Abscheren der Schrauben
 
 **Anteil längs des Trägers, aus N und M** *(SIA 263:2013, 6.6.3.1)*
@@ -71764,6 +74952,12 @@ $$
 
 $$
 \eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}}
+$$
+
+**Schlitzblech: Lochleibung längs des Trägers** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,p,x} = 2.4 \cdot \frac{f_{u}}{\gamma_{M2}} \cdot d \cdot t_p
 $$
 
 ### Riss durch die Löcher
@@ -71868,6 +75062,150 @@ $$
 
 $$
 V_{Rd} = 2 \cdot h_p \cdot t_s \cdot \frac{\tau_{y}}{\gamma_{M1}}
+$$
+
+### Stabdübel im Holz
+
+**Winkel der Kraft zur Faser**
+
+$$
+\alpha = \arctan\frac{F_{z,Ed}}{F_{x,Ed}}
+$$
+
+**Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+f_{h,0,k} = 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+$$
+
+**Quer zur Faser** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+f_{h,90,k} = \frac{f_{h,0,k}}{1.35 + 0.015 \cdot d} \quad \left(f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Schräg zur Faser, geradlinig dazwischen** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+f_{h,\alpha,k} = f_{h,0,k} + \left(f_{h,90,k} - f_{h,0,k}\right) \cdot \frac{\alpha}{90^{\circ}}
+$$
+
+**Fliessmoment des Stabdübels** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+M_{u,k} = 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Ab dieser Dicke trägt das Seitenholz voll** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+t_{1,2} = 2.52 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Dünner bricht nur das Holz** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+t_{1,1} = 0.89 \cdot \sqrt{\frac{f_{u,k}}{f_{h,\alpha,k}}} \cdot \left(d\right)^{0.8} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Hilfswert je Fuge am Seitenholz** *(SIA 265:2012, Tabelle 42, (129))*
+
+$$
+k_{\beta,1} = 1.2 + 0.8 \cdot \frac{t_1 - t_{1,1}}{t_{1,2} - t_{1,1}}
+$$
+
+**Zwei Scherfugen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\Sigma k_\beta = 2 \cdot k_{\beta,1}
+$$
+
+**Widerstand eines Stabdübels, alle Fugen zusammen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+R_d = 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,\alpha,k} \cdot d}
+$$
+
+**Mehrere hintereinander tragen je weniger** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+k_{red} = \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right)
+$$
+
+**Hilfswert je Fuge am Seitenholz** *(SIA 265:2012, Tabelle 42, (130))*
+
+$$
+k_{\beta,1} = 1.2 \cdot \frac{t_1}{t_{1,1}}
+$$
+
+**Hilfswert je Fuge am Mittelholz** *(SIA 265:2012, Tabelle 42, (131))*
+
+$$
+k_{\beta,2} = 2 \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right)
+$$
+
+**Zwei Fugen aussen, die übrigen innen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\Sigma k_\beta = 2 \cdot k_{\beta,1} + p_B \cdot k_{\beta,2}
+$$
+
+### Holz im Anschluss
+
+**Restquerschnitt, ohne Schlitze und Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = \Sigma t \cdot \left(h - n_1 \cdot d\right)
+$$
+
+**Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.3.1, (14))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net}
+$$
+
+**Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
+
+$$
+V_{Rd} = \frac{\eta_w \cdot f_{v,d} \cdot A_{net}}{1.5}
+$$
+
+**Zugwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net}
+$$
+
+**Der Block hält hinten auf Zug, zwischen den Reihen** *(nach Vorgabe)*
+
+$$
+R_{t,d} = \eta_w \cdot f_{t,0,d} \cdot \Sigma t \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d\right)
+$$
+
+**Oder an seinen beiden Flanken auf Abscheren, bis zum Hirnholz** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+R_{v,d} = \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot \Sigma t \cdot l
+$$
+
+**Druck und Biegung zusammen** *(SIA 265:2012, 4.2.4.2, (22))*
+
+$$
+\eta_{net} = \left(\frac{N_{Ed}}{N_{Rd}}\right)^{2} + \frac{M_{Ed}}{M_{Rd}}
+$$
+
+### Querzug im Holz
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+F_{t,90,Ed} = \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed}
 $$
 
 ### Mauerwerk
@@ -75172,6 +78510,165 @@ $$
 
 > **Warnung:** Kehlnaht – Volle Last: nicht erfüllt. Am äussersten Punkt der Naht.
 
+### Balken am Schlitzblech
+
+**Angaben zur Verbindung**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 260\,\mathrm{mm} \qquad n_1 = 4 \qquad n_2 = 1 \qquad a_1 = 85\,\mathrm{mm} \qquad a_2 = 50\,\mathrm{mm} \qquad a_3 = 85\,\mathrm{mm} \qquad t = 8\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in den Stabdübeln [kNm] |
+| :--- | ---: | ---: | ---: |
+| Volle Last | $12.0$ | $0.0$ | $1.26$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Stabdübel im Holz | Volle Last | $R_d = 12.78\,\mathrm{kN}$ | $F_{Ed} = 8.13\,\mathrm{kN}$ | $1.57$ |
+| Holz im Anschluss | Volle Last | $V_{Rd} = 33.1\,\mathrm{kN}$ | $V_{Ed} = 12.0\,\mathrm{kN}$ | $2.76$ |
+| Querzug im Holz | Volle Last | – | – | – |
+| Lochleibung | Volle Last | $1 = 1$ | $\eta_p = 0.087$ | $11.56$ |
+| Riss durch die Löcher | Volle Last | $M_{Rd,net} = 21.73\,\mathrm{kNm}$ | $M_{Ed} = 1.26\,\mathrm{kNm}$ | $17.25$ |
+| Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 21.1\,\mathrm{N}/\mathrm{mm}^{2}$ | $16.00$ |
+
+> **Hinweis:** Querzug im Holz – Volle Last: Die Stabdübel reichen über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+### Balken ohne Verstärkung
+
+**Angaben zur Verbindung**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 400\,\mathrm{mm} \qquad n_1 = 3 \qquad n_2 = 2 \qquad a_1 = 85\,\mathrm{mm} \qquad a_2 = 50\,\mathrm{mm} \qquad a_3 = 85\,\mathrm{mm} \qquad t = 8\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in den Stabdübeln [kNm] |
+| :--- | ---: | ---: | ---: |
+| Volle Last | $15.0$ | $0.0$ | $2.21$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Stabdübel im Holz | Volle Last | $R_d = 10.75\,\mathrm{kN}$ | $F_{Ed} = 8.80\,\mathrm{kN}$ | $1.22$ |
+| Holz im Anschluss | Volle Last | $V_{Rd} = 56.8\,\mathrm{kN}$ | $V_{Ed} = 21.0\,\mathrm{kN}$ | $2.70$ |
+| Querzug im Holz | Volle Last | – | – | – |
+| Lochleibung | Volle Last | $1 = 1$ | $\eta_p = 0.094$ | $10.69$ |
+| Riss durch die Löcher | Volle Last | $M_{Rd,net} = 13.72\,\mathrm{kNm}$ | $M_{Ed} = 2.21\,\mathrm{kNm}$ | $6.20$ |
+| Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 54.3\,\mathrm{N}/\mathrm{mm}^{2}$ | $6.23$ |
+
+> **Hinweis:** Querzug im Holz – Volle Last: Die Stabdübel reissen das Holz mit 13.6 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+
+### Balken mit Verstärkung
+
+**Angaben zur Verbindung**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 400\,\mathrm{mm} \qquad n_1 = 3 \qquad n_2 = 2 \qquad a_1 = 85\,\mathrm{mm} \qquad a_2 = 50\,\mathrm{mm} \qquad a_3 = 85\,\mathrm{mm} \qquad t = 8\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in den Stabdübeln [kNm] |
+| :--- | ---: | ---: | ---: |
+| Volle Last | $15.0$ | $0.0$ | $2.21$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Stabdübel im Holz | Volle Last | $R_d = 10.75\,\mathrm{kN}$ | $F_{Ed} = 8.80\,\mathrm{kN}$ | $1.22$ |
+| Holz im Anschluss | Volle Last | $V_{Rd} = 56.8\,\mathrm{kN}$ | $V_{Ed} = 21.0\,\mathrm{kN}$ | $2.70$ |
+| Querzug im Holz | Volle Last | $R_{90,d} = 20.0\,\mathrm{kN}$ | $F_{t,90,Ed} = 13.63\,\mathrm{kN}$ | $1.47$ |
+| Lochleibung | Volle Last | $1 = 1$ | $\eta_p = 0.094$ | $10.69$ |
+| Riss durch die Löcher | Volle Last | $M_{Rd,net} = 13.72\,\mathrm{kNm}$ | $M_{Ed} = 2.21\,\mathrm{kNm}$ | $6.20$ |
+| Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 54.3\,\mathrm{N}/\mathrm{mm}^{2}$ | $6.23$ |
+
+### Knoten mit drei Blechen
+
+**Angaben zur Verbindung**
+
+$$
+b = 240\,\mathrm{mm} \qquad h = 480\,\mathrm{mm} \qquad n_1 = 5 \qquad n_2 = 4 \qquad a_1 = 120\,\mathrm{mm} \qquad a_2 = 70\,\mathrm{mm} \qquad a_3 = 120\,\mathrm{mm} \qquad t = 8\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in den Stabdübeln [kNm] |
+| :--- | ---: | ---: | ---: |
+| Volle Last | $30.0$ | $300.0$ | $14.60$ |
+| Anprall | $50.0$ | $-200.0$ | $16.00$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Stabdübel im Holz | Volle Last | $R_d = 33.52\,\mathrm{kN}$ | $F_{Ed} = 19.69\,\mathrm{kN}$ | $1.70$ |
+| Holz im Anschluss | Volle Last | $R_{t,d} = 435.5\,\mathrm{kN}$ | $N_{Ed} = 300.0\,\mathrm{kN}$ | $1.45$ |
+| Querzug im Holz | Volle Last | – | – | – |
+| Lochleibung | Volle Last | $1 = 1$ | $\eta_p = 0.070$ | $14.22$ |
+| Riss durch die Löcher | Volle Last | $1 = 1$ | $\eta_{p,M} = 0.248$ | $4.03$ |
+| Spannung im Blech | Anprall | – | – | – |
+
+> **Hinweis:** Querzug im Holz – Volle Last: Die Stabdübel reichen über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+> **Hinweis:** Spannung im Blech – Anprall: Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft.
+
+> **Hinweis:** Zum Widerstand der Verstärkung fehlt noch, woher er kommt.
+
+### Ungleiche Teilung
+
+**Angaben zur Verbindung**
+
+$$
+b = 200\,\mathrm{mm} \qquad h = 240\,\mathrm{mm} \qquad n_1 = 3 \qquad n_2 = 4 \qquad a_1 = 85\,\mathrm{mm} \qquad a_2 = 50\,\mathrm{mm} \qquad a_3 = 85\,\mathrm{mm} \qquad t = 8\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in den Stabdübeln [kNm] |
+| :--- | ---: | ---: | ---: |
+| Volle Last | $0.0$ | $150.0$ | $0.00$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Stabdübel im Holz | Volle Last | – | – | – |
+| Holz im Anschluss | Volle Last | $R_{v,d} = 176.3\,\mathrm{kN}$ | $N_{Ed} = 150.0\,\mathrm{kN}$ | $1.18$ |
+| Querzug im Holz | Volle Last | – | – | – |
+| Lochleibung | Volle Last | $F_{b,Rd,p,x} = 94.0\,\mathrm{kN}$ | $F_{x,Ed} = 6.2\,\mathrm{kN}$ | $15.04$ |
+| Riss durch die Löcher | Volle Last | $N_{Rd,net} = 414.2\,\mathrm{kN}$ | $N_{Ed} = 75.0\,\mathrm{kN}$ | $5.52$ |
+| Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 52.1\,\mathrm{N}/\mathrm{mm}^{2}$ | $6.49$ |
+
+> **Hinweis:** Stabdübel im Holz – Volle Last: Für diese Teilung gibt die Norm keine Formel: das Mittelholz ist 1.3-mal so dick wie das Seitenholz. Es braucht das 2- bis 2.8-Fache – oder überall mindestens 67 mm.
+
+> **Hinweis:** Querzug im Holz – Volle Last: Keine Einwirkung → kein Nachweis.
+
+### Zu wenige Stabdübel
+
+**Angaben zur Verbindung**
+
+$$
+b = 160\,\mathrm{mm} \qquad h = 240\,\mathrm{mm} \qquad n_1 = 2 \qquad n_2 = 2 \qquad a_1 = 85\,\mathrm{mm} \qquad a_2 = 50\,\mathrm{mm} \qquad a_3 = 85\,\mathrm{mm} \qquad t = 8\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in den Stabdübeln [kNm] |
+| :--- | ---: | ---: | ---: |
+| Volle Last | $0.0$ | $100.0$ | $0.00$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Stabdübel im Holz | Volle Last | $R_d = 11.92\,\mathrm{kN}$ | $F_{Ed} = 25.00\,\mathrm{kN}$ | $0.48$ |
+| Holz im Anschluss | Volle Last | $R_{v,d} = 73.4\,\mathrm{kN}$ | $N_{Ed} = 100.0\,\mathrm{kN}$ | $0.73$ |
+| Querzug im Holz | Volle Last | – | – | – |
+| Lochleibung | Volle Last | $F_{b,Rd,p,x} = 94.0\,\mathrm{kN}$ | $F_{x,Ed} = 25.0\,\mathrm{kN}$ | $3.76$ |
+| Riss durch die Löcher | Volle Last | $N_{Rd,net} = 305.5\,\mathrm{kN}$ | $N_{Ed} = 100.0\,\mathrm{kN}$ | $3.06$ |
+| Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 96.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.52$ |
+
+> **Hinweis:** Querzug im Holz – Volle Last: Keine Einwirkung → kein Nachweis.
+
+> **Warnung:** Stabdübel im Holz – Volle Last: nicht erfüllt. Der Stabdübel biegt sich, bevor das Holz bricht.
+
+> **Warnung:** Holz im Anschluss – Volle Last: nicht erfüllt. Massgebend: der Block mit den Stabdübeln, der ausreisst.
+
 ### Wand aus Kalksandstein
 
 **Angaben zur Wand**
@@ -76794,6 +80291,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 
 > **Warnung:** Verbindung 'Zu nah am Rand': Der Abstand e\_2 ist für M20 zu klein: mindestens 25 mm (SIA 263:2013, 6.2.6.2, Tabelle 17) → nichts zu rechnen.
 
+> **Warnung:** Verbindung 'Zu nah am Hirnholz': Der Abstand a\_3 ist für ⌀12 zu klein: mindestens 84 mm (SIA 265:2012, 6.2.1.2, Tabelle 20) → nichts zu rechnen.
+
 > **Warnung:** Setzung 'Ohne Schicht': noch keine Schicht – unter «Schichten» eine anlegen → kein Nachweis.
 
 > **Warnung:** Pfahl 'Mikropfahl, Versuch': die Schichten reichen nicht bis unter den Fuss → keine Steifigkeit.
@@ -77980,6 +81479,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Biegefestigkeit, kennzeichnend | $f_{m,k}$ | $24$ | N/mm² | Vorgabe |
 | Bemessungswert der Zugfestigkeit in Faserrichtung | $f_{t,0,d}$ | $12$ | N/mm² | Vorgabe |
 | Bemessungswert der Schubfestigkeit | $f_{v,d}$ | $1.8$ | N/mm² | Vorgabe |
+| Rohdichte, 5%-Fraktil | $\rho_k$ | $380$ | kg/m³ | Vorgabe |
 | Erdbeschleunigung | $g$ | $10$ | m/s² | Vorgabe |
 | Schichthöhe | $h_0$ | $200$ | mm | Vorgabe |
 | Länge eines Steins | $l_{St}$ | $300$ | mm | Vorgabe |
@@ -79614,6 +83114,47 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Abstand der Schrauben nebeneinander | $p_2$ | $70$ | mm | Vorgabe |
 | Schrauben übereinander | $n_1$ | $4$ |  | Vorgabe |
 | Dicke des Fahnenblechs | $t$ | $12$ | mm | Vorgabe |
+| Abstand der Stabdübel längs der Faser | $a_1$ | $85$ | mm | Vorgabe |
+| Abstand der Reihen quer zur Faser | $a_2$ | $50$ | mm | Vorgabe |
+| Von der vordersten Spalte bis zum Hirnholz | $a_3$ | $85$ | mm | Vorgabe |
+| Breite des Holzes | $b$ | $200$ | mm | Vorgabe |
+| Durchmesser der Stabdübel | $d$ | $12$ | mm | Vorgabe |
+| Randabstand im Blech zu seinem Ende | $e_x$ | $40$ | mm | Vorgabe |
+| Randabstand im Blech oben und unten | $e_z$ | $40$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Zugfestigkeit des Stabdübels | $f_{u,k}$ | $360$ | N/mm² | Vorgabe |
+| Höhe des Holzes | $h$ | $240$ | mm | Vorgabe |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $6.49$ |  | berechnet |
+| Erfüllungsgrad Holz im Anschluss – Volle Last | $\alpha_{Hn,\text{Volle Last}}$ | $1.18$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $15.04$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $5.52$ |  | berechnet |
+| Erfüllungsgrad Stabdübel im Holz – Volle Last | $\alpha_{Fh,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Reihen übereinander | $n_1$ | $3$ |  | Vorgabe |
+| Breite eines Schlitzes | $s$ | $10$ | mm | Vorgabe |
+| Hintereinander, längs der Faser | $n_2$ | $4$ |  | Vorgabe |
+| Dicke eines Schlitzblechs | $t$ | $8$ | mm | Vorgabe |
+| Dicke des Seitenholzes | $t_1$ | $55$ | mm | Vorgabe |
+| Vom Gelenk bis zum Hirnholz | $u$ | $20$ | mm | Vorgabe |
+| Abstand der Stabdübel längs der Faser | $a_1$ | $85$ | mm | Vorgabe |
+| Abstand der Reihen quer zur Faser | $a_2$ | $50$ | mm | Vorgabe |
+| Von der vordersten Spalte bis zum Hirnholz | $a_3$ | $85$ | mm | Vorgabe |
+| Breite des Holzes | $b$ | $160$ | mm | Vorgabe |
+| Durchmesser der Stabdübel | $d$ | $12$ | mm | Vorgabe |
+| Randabstand im Blech zu seinem Ende | $e_x$ | $40$ | mm | Vorgabe |
+| Randabstand im Blech oben und unten | $e_z$ | $40$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Zugfestigkeit des Stabdübels | $f_{u,k}$ | $360$ | N/mm² | Vorgabe |
+| Höhe des Holzes | $h$ | $240$ | mm | Vorgabe |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $3.52$ |  | berechnet |
+| Erfüllungsgrad Holz im Anschluss – Volle Last | $\alpha_{Hn,\text{Volle Last}}$ | $0.73$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $3.76$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $3.06$ |  | berechnet |
+| Erfüllungsgrad Stabdübel im Holz – Volle Last | $\alpha_{Fh,\text{Volle Last}}$ | $0.48$ |  | berechnet |
+| Reihen übereinander | $n_1$ | $2$ |  | Vorgabe |
+| Breite eines Schlitzes | $s$ | $10$ | mm | Vorgabe |
+| Hintereinander, längs der Faser | $n_2$ | $2$ |  | Vorgabe |
+| Dicke eines Schlitzblechs | $t$ | $8$ | mm | Vorgabe |
+| Vom Gelenk bis zum Hirnholz | $u$ | $20$ | mm | Vorgabe |
 | Dicke der Kehlnaht, auf jeder Seite des Blechs | $a$ | $6$ | mm | Vorgabe |
 | Von der Oberkante des Trägers zum Blech | $a_o$ | $40$ | mm | Vorgabe |
 | Randabstand im Blech oben und unten | $e_1$ | $40$ | mm | Vorgabe |
@@ -79659,3 +83200,95 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Abstand der Schrauben übereinander | $p_1$ | $50$ | mm | Vorgabe |
 | Schrauben übereinander | $n_1$ | $2$ |  | Vorgabe |
 | Dicke des Fahnenblechs | $t$ | $6$ | mm | Vorgabe |
+| Abstand der Stabdübel längs der Faser | $a_1$ | $85$ | mm | Vorgabe |
+| Abstand der Reihen quer zur Faser | $a_2$ | $50$ | mm | Vorgabe |
+| Von der vordersten Spalte bis zum Hirnholz | $a_3$ | $85$ | mm | Vorgabe |
+| Breite des Holzes | $b$ | $140$ | mm | Vorgabe |
+| Durchmesser der Stabdübel | $d$ | $12$ | mm | Vorgabe |
+| Randabstand im Blech zu seinem Ende | $e_x$ | $40$ | mm | Vorgabe |
+| Randabstand im Blech oben und unten | $e_z$ | $40$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Zugfestigkeit des Stabdübels | $f_{u,k}$ | $360$ | N/mm² | Vorgabe |
+| Höhe des Holzes | $h$ | $260$ | mm | Vorgabe |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $16.00$ |  | berechnet |
+| Erfüllungsgrad Holz im Anschluss – Volle Last | $\alpha_{Hn,\text{Volle Last}}$ | $2.76$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $11.56$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $17.25$ |  | berechnet |
+| Erfüllungsgrad Stabdübel im Holz – Volle Last | $\alpha_{Fh,\text{Volle Last}}$ | $1.57$ |  | berechnet |
+| Reihen übereinander | $n_1$ | $4$ |  | Vorgabe |
+| Breite eines Schlitzes | $s$ | $10$ | mm | Vorgabe |
+| Hintereinander, längs der Faser | $n_2$ | $1$ |  | Vorgabe |
+| Dicke eines Schlitzblechs | $t$ | $8$ | mm | Vorgabe |
+| Vom Gelenk bis zum Hirnholz | $u$ | $20$ | mm | Vorgabe |
+| Abstand der Stabdübel längs der Faser | $a_1$ | $85$ | mm | Vorgabe |
+| Abstand der Reihen quer zur Faser | $a_2$ | $50$ | mm | Vorgabe |
+| Von der vordersten Spalte bis zum Hirnholz | $a_3$ | $85$ | mm | Vorgabe |
+| Von der Oberkante des Holzes zur obersten Reihe | $a_o$ | $60$ | mm | Vorgabe |
+| Breite des Holzes | $b$ | $140$ | mm | Vorgabe |
+| Durchmesser der Stabdübel | $d$ | $12$ | mm | Vorgabe |
+| Randabstand im Blech zu seinem Ende | $e_x$ | $40$ | mm | Vorgabe |
+| Randabstand im Blech oben und unten | $e_z$ | $40$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Zugfestigkeit des Stabdübels | $f_{u,k}$ | $360$ | N/mm² | Vorgabe |
+| Höhe des Holzes | $h$ | $400$ | mm | Vorgabe |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $6.23$ |  | berechnet |
+| Erfüllungsgrad Holz im Anschluss – Volle Last | $\alpha_{Hn,\text{Volle Last}}$ | $2.70$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $10.69$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $6.20$ |  | berechnet |
+| Erfüllungsgrad Querzug im Holz – Volle Last | $\alpha_{Ft90,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Stabdübel im Holz – Volle Last | $\alpha_{Fh,\text{Volle Last}}$ | $1.22$ |  | berechnet |
+| Reihen übereinander | $n_1$ | $3$ |  | Vorgabe |
+| Breite eines Schlitzes | $s$ | $10$ | mm | Vorgabe |
+| Hintereinander, längs der Faser | $n_2$ | $2$ |  | Vorgabe |
+| Dicke eines Schlitzblechs | $t$ | $8$ | mm | Vorgabe |
+| Vom Gelenk bis zum Hirnholz | $u$ | $20$ | mm | Vorgabe |
+| Widerstand der Verstärkung gegen Querzug, als Bemessungswert | $R_{90,d}$ | $20$ | kN | Vorgabe |
+| Abstand der Stabdübel längs der Faser | $a_1$ | $85$ | mm | Vorgabe |
+| Abstand der Reihen quer zur Faser | $a_2$ | $50$ | mm | Vorgabe |
+| Von der vordersten Spalte bis zum Hirnholz | $a_3$ | $85$ | mm | Vorgabe |
+| Von der Oberkante des Holzes zur obersten Reihe | $a_o$ | $60$ | mm | Vorgabe |
+| Breite des Holzes | $b$ | $140$ | mm | Vorgabe |
+| Durchmesser der Stabdübel | $d$ | $12$ | mm | Vorgabe |
+| Randabstand im Blech zu seinem Ende | $e_x$ | $40$ | mm | Vorgabe |
+| Randabstand im Blech oben und unten | $e_z$ | $40$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Zugfestigkeit des Stabdübels | $f_{u,k}$ | $360$ | N/mm² | Vorgabe |
+| Höhe des Holzes | $h$ | $400$ | mm | Vorgabe |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $6.23$ |  | berechnet |
+| Erfüllungsgrad Holz im Anschluss – Volle Last | $\alpha_{Hn,\text{Volle Last}}$ | $2.70$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $10.69$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $6.20$ |  | berechnet |
+| Erfüllungsgrad Querzug im Holz – Volle Last | $\alpha_{Ft90,\text{Volle Last}}$ | $1.47$ |  | berechnet |
+| Erfüllungsgrad Stabdübel im Holz – Volle Last | $\alpha_{Fh,\text{Volle Last}}$ | $1.22$ |  | berechnet |
+| Reihen übereinander | $n_1$ | $3$ |  | Vorgabe |
+| Breite eines Schlitzes | $s$ | $10$ | mm | Vorgabe |
+| Hintereinander, längs der Faser | $n_2$ | $2$ |  | Vorgabe |
+| Dicke eines Schlitzblechs | $t$ | $8$ | mm | Vorgabe |
+| Vom Gelenk bis zum Hirnholz | $u$ | $20$ | mm | Vorgabe |
+| Widerstand der Verstärkung gegen Querzug, als Bemessungswert | $R_{90,d}$ | $40$ | kN | Vorgabe |
+| Abstand der Stabdübel längs der Faser | $a_1$ | $120$ | mm | Vorgabe |
+| Abstand der Reihen quer zur Faser | $a_2$ | $70$ | mm | Vorgabe |
+| Von der vordersten Spalte bis zum Hirnholz | $a_3$ | $120$ | mm | Vorgabe |
+| Breite des Holzes | $b$ | $240$ | mm | Vorgabe |
+| Durchmesser der Stabdübel | $d$ | $16$ | mm | Vorgabe |
+| Randabstand im Blech zu seinem Ende | $e_x$ | $40$ | mm | Vorgabe |
+| Randabstand im Blech oben und unten | $e_z$ | $40$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $0.8$ |  | Vorgabe |
+| Zugfestigkeit des Stabdübels | $f_{u,k}$ | $510$ | N/mm² | Vorgabe |
+| Höhe des Holzes | $h$ | $480$ | mm | Vorgabe |
+| Erfüllungsgrad Spannung im Blech – Anprall | $\alpha_{sig,\text{Anprall}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $4.78$ |  | berechnet |
+| Erfüllungsgrad Holz im Anschluss – Anprall | $\alpha_{Hn,\text{Anprall}}$ | $1.78$ |  | berechnet |
+| Erfüllungsgrad Holz im Anschluss – Volle Last | $\alpha_{Hn,\text{Volle Last}}$ | $1.45$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Anprall | $\alpha_{Fb,\text{Anprall}}$ | $17.50$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $14.22$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Anprall | $\alpha_{net,\text{Anprall}}$ | $8.34$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $4.03$ |  | berechnet |
+| Erfüllungsgrad Stabdübel im Holz – Anprall | $\alpha_{Fh,\text{Anprall}}$ | $2.87$ |  | berechnet |
+| Erfüllungsgrad Stabdübel im Holz – Volle Last | $\alpha_{Fh,\text{Volle Last}}$ | $1.70$ |  | berechnet |
+| Reihen übereinander | $n_1$ | $5$ |  | Vorgabe |
+| Breite eines Schlitzes | $s$ | $10$ | mm | Vorgabe |
+| Hintereinander, längs der Faser | $n_2$ | $4$ |  | Vorgabe |
+| Dicke eines Schlitzblechs | $t$ | $8$ | mm | Vorgabe |
+| Dicke des Seitenholzes | $t_1$ | $30$ | mm | Vorgabe |
+| Vom Gelenk bis zum Hirnholz | $u$ | $20$ | mm | Vorgabe |

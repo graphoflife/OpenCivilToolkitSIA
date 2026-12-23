@@ -22,13 +22,16 @@ from opencivil.projekt import Aufbau
 from opencivil.projekt.verbindung import VerbindungEintrag
 from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import PROFILREIHEN
+from opencivil.verbindungen.arten import ARTEN, Paarung, schlitzblech
 from opencivil.verbindungen.arten.fahnenblech import (
-    Abstandswahl, Anschluss, Blechlage, Form, Gelenk, Spalten, nicht_geprueft,
+    Abstandswahl, Anschluss, Blechlage, Gelenk, Spalten,
 )
-from opencivil.verbindungen.arten.fahnenblech_bild import bild
+from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.bauteil import Verbindungsbefund
+from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.hilfe import HILFE
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
+from opencivil.verbindungen.mittel.stabduebel import Stabduebelgroesse
 from opencivil.web.anzeige import si, zahlformel, zeile
 
 
@@ -42,9 +45,9 @@ def trotzdem(eintrag: VerbindungEintrag) -> Dict[str, Any]:
     return {} if any(eintrag.regeln("")) else _bild(eintrag.form())
 
 
-def _bild(form: Form) -> Dict[str, Any]:
-    return {"sichten": [s.als_dict() for s in bild(form)],
-            "nicht_geprueft": list(nicht_geprueft(form.anschluss))}
+def _bild(form: Any) -> Dict[str, Any]:
+    return {"sichten": [s.als_dict() for s in form.zeichnung()],
+            "nicht_geprueft": list(form.nicht_geprueft())}
 
 
 def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
@@ -57,24 +60,39 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
 
 
 def _legende(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
-    """Der Hebelarm, und in welcher Kombination eine Schraube am meisten bekommt."""
-    zeilen = [zeile(T("Der Hebelarm von der Naht zu den Schrauben ist {z}.",
-                      z=zahlformel("z", si(befund.form.z * 1e3, MM), MM, 0)))]
+    """Der Hebelarm, und in welcher Kombination eine Schraube oder ein Stabdübel am meisten bekommt."""
+    im_holz = isinstance(verbindung, Schlitzblech)
+    z = zahlformel("z", si(befund.form.z * 1e3, MM), MM, befund.form.z_stellen if im_holz else 0)
+    zeilen = [zeile(T("Der Hebelarm vom Gelenk zu den Stabdübeln ist {z}.", z=z) if im_holz
+                    else T("Der Hebelarm von der Naht zu den Schrauben ist {z}.", z=z))]
     if not befund.bereit or not verbindung.kombinationen:
         return zeilen
-    bild_der_schrauben = befund.bausteine.gruppe.bild
-    kraft, k = max(((bild_der_schrauben.groesste(befund.wirkungen[k.kennung].schrauben), k)
-                    for k in verbindung.kombinationen), key=lambda paar: paar[0].F)
-    M = befund.wirkungen[k.kennung].schrauben.M
-    zeilen.append(zeile(T("Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den "
-                          "Schrauben.", name=k.name, F=zahlformel("F_{Ed}", kraft.F, KN, 1),
-                          M=zahlformel("M_{Ed}", M, KNM, 2))))
+
+    def wirkt(k: Any) -> Schnittkraefte:
+        wirkung = befund.wirkungen[k.kennung]
+        return wirkung.holz if im_holz else wirkung.schrauben
+
+    bild = befund.bausteine.gruppe.bild
+    kraft, k = max(((bild.groesste(wirkt(k)), k) for k in verbindung.kombinationen),
+                   key=lambda paar: paar[0].F)
+    werte = {"name": k.name, "F": zahlformel("F_{Ed}", kraft.F, KN, 1),
+             "M": zahlformel("M_{Ed}", abs(wirkt(k).M), KNM, 2)}
+    zeilen.append(zeile(
+        T("Am meisten bekommt ein Stabdübel in «{name}»: {F}, mit {M} in allen zusammen.", **werte)
+        if im_holz else
+        T("Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den Schrauben.", **werte)))
     return zeilen
 
 
 def katalog() -> Dict[str, Any]:
-    """Die Wahlen einer Verbindung -- je ein Schalter --, die Reihen mit I-Profilen und die Hilfe."""
+    """
+    Die Wahlen einer Verbindung -- je ein Schalter --, zuerst ihre Paarungen,
+    je mit ihren Arten, dann je Art die eigenen; die Reihen mit I-Profilen und
+    die Hilfe.
+    """
     return {
+        "paarungen": stellungen(Paarung, bild="vb-paarung",
+                                arten=lambda p: stellungen(p.arten, bild="vb-art")),
         "anschluesse": stellungen(Anschluss, bild="vb-anschluss"),
         "gelenke": stellungen(Gelenk),
         "lagen": stellungen(Blechlage),
@@ -84,5 +102,12 @@ def katalog() -> Dict[str, Any]:
         "spalten": stellungen(Spalten),
         "abstaende": stellungen(Abstandswahl),
         "reihen": [r.kurz for r in PROFILREIHEN if r.form is I_PROFIL],
+        "stabduebel": stellungen(Stabduebelgroesse),
+        "holzabstaende": stellungen(schlitzblech.Abstandswahl),
+        "blechzahlen": stellungen(schlitzblech.Blechzahl),
+        "teilungen": stellungen(schlitzblech.Teilung),
+        "duebellagen": stellungen(schlitzblech.Duebellage),
+        "verstaerkungen": stellungen(schlitzblech.Verstaerkung),
+        "mit_moment": [a.value for a, klasse in ARTEN.items() if klasse.MIT_MOMENT],
         "hilfe": HILFE,
     }

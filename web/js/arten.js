@@ -161,7 +161,7 @@ export const ARTEN = [
     zeichen: 'verbindung',
     knopf: t('Ver\u00ADbindungen', {}, 'stahlbau'),
     titel: t('Verbindungen', {}, 'stahlbau'),
-    bezeichnung: t('Verbindung im Stahlbau'),
+    bezeichnung: t('Verbindung', {}, 'stahlbau'),
     einzahl: t('Verbindung', {}, 'stahlbau'),
     plus: t('Verbindung hinzufügen'),
     leer: t('keine Verbindung'),

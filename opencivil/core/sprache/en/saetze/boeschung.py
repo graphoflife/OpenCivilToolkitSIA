@@ -284,7 +284,7 @@ SAETZE: Dict[str, str] = {
         "Als Dübel unter der Gleitfläche, wie ein Pfahl quer zu seiner Achse: aus dem "
         "Erdwiderstand und dem Biegewiderstand M_Rd, höchstens V_Rd"):
         (
-            "As a dowel below the [Gleitfläche:sg], like a [Pfahl:sg] loaded transversely to its "
+            "As a pin below the [Gleitfläche:sg], like a [Pfahl:sg] loaded transversely to its "
             "[Achse:sg]: from the [Erdwiderstand:sg] and the [Biegewiderstand:sg] M_Rd, at most "
             "V_Rd"),
     (
@@ -629,7 +629,7 @@ SAETZE: Dict[str, str] = {
         "nachgeschlagen. Mit langem Fuss und gleichförmigem p_d ist S_d = √(2 · p_d · M_Rd), wie "
         "im Buch. Von Hand eingegeben ist ΔR_d = R_d."):
         (
-            "Below the [Gleitfläche:sg], [Wand:a] acts like a dowel, free to rotate at it: S_d is "
+            "Below the [Gleitfläche:sg], [Wand:a] acts like a pin, free to rotate at it: S_d is "
             "its easiest [Bruch:sg] – it rotates as a whole, kinks at [Gelenk:a] where the "
             "[Moment:sg] reaches M_Rd, or moves. e_p and e_a according to Rankine, without "
             "interface friction, with γ_M = {GAMMA_M:.1f} and η = {ETA:.1f}, from the [Boden:sg] on the "
@@ -812,7 +812,7 @@ SAETZE: Dict[str, str] = {
         "{d.bruch.H:.1f} kN/m. Mit V_Rd = {w.V_Rd:.1f} kN/m hält sie ΔR_d = min(S_d; V_Rd) = "
         "{h.delta_R:.1f} kN/m."):
         (
-            "{kreuzt}, {tief}. As a dowel, it fails most easily as follows: it {d.art}, S_d = "
+            "{kreuzt}, {tief}. As a pin, it fails most easily as follows: it {d.art}, S_d = "
             "{d.bruch.H:.1f} kN/m. With V_Rd = {w.V_Rd:.1f} kN/m it holds ΔR_d = min(S_d; V_Rd) = "
             "{h.delta_R:.1f} kN/m."),
     "{kreuzt}, {tief}. Sie {OHNE_BODEN}: ΔR_d = 0.": "{kreuzt}, {tief}. It {OHNE_BODEN}: ΔR_d = 0.",

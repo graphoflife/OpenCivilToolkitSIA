@@ -1,5 +1,5 @@
 ---
-erzeugt: acf5bb147df3
+erzeugt: 01025b58e0cd
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 3.1.2.2; die Grenze nach Vorgabe"
@@ -19,7 +19,7 @@ $$
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \varepsilon_{cu} = 3 \cdot \varepsilon_{c,0,d} = 3 \cdot 1.32\,\text{‰} = 3.95\,\text{‰}

@@ -1,11 +1,14 @@
 ---
-erzeugt: 553d15628800
+erzeugt: 9fb9b2260182
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/verbindungen/gruppe.py
 > ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.
 > Paket [[opencivil.verbindungen]] · [Quelltext](../../opencivil/verbindungen/gruppe.py)
+
+Stabdübel sind hier dasselbe wie Schrauben.
+
 
 ## VERANTWORTUNG
 
@@ -23,9 +26,12 @@ nennt aber kein Verfahren; dieses ist üblich und liegt auf der sicheren Seite
 
 ## ACHSEN
 
-x in Richtung von N, z in Richtung von V, der Ursprung im Schwerpunkt. V
-zieht nach unten, in -z; M dreht so, wie V am Hebelarm z rechts davon.
-Reihen liegen übereinander, längs z, Spalten nebeneinander, längs x.
+x in Richtung von N, vom tragenden Bauteil weg, z nach oben, der Ursprung im
+Schwerpunkt. Die Kräfte sind die, welche der angeschlossene Träger auf die
+Schrauben ausübt: V drückt sie nach unten, in -z. M ist das Moment im Träger
+an dieser Stelle, positiv mit Zug unten, wie V es am Hebelarm rechts vom
+Gelenk macht. Reihen liegen übereinander, längs z, Spalten nebeneinander,
+längs x.
 
 
 ## EINHEITEN
@@ -142,5 +148,8 @@ Die Schraube mit der grössten Kraft.
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.web.verbindungsdaten]]

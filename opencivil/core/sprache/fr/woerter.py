@@ -255,6 +255,26 @@ WOERTER: Dict[str, Wort] = {
         "soudure d’angle", "soudures d’angle", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «cordon d’angle»"),
+    "Stabdübel": Wort(
+        "broche", "broches", "f",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch (EN 1995: broches)"),
+    "Schlitzblech": Wort(
+        "tôle insérée", "tôles insérées", "f",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; auch «plaque en âme» oder «ferrure intérieure»"),
+    "Vollgewindeschraube": Wort(
+        "vis à filetage total", "vis à filetage total", "f",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Hirnholz": Wort(
+        "bois de bout", "bois de bout", "m",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Querzug": Wort(
+        "traction perpendiculaire au fil", "tractions perpendiculaires au fil", "f",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Rippe": Wort(
         "nervure", "nervures", "f",
         quelle="keine gelesene Quelle, gängiger Fachbegriff",

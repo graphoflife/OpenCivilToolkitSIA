@@ -212,6 +212,26 @@ WOERTER: Dict[str, Wort] = {
         "fillet weld", "fillet welds", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Stabdübel": Wort(
+        "dowel", "dowels", "",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch (EN 1995: dowels)"),
+    "Schlitzblech": Wort(
+        "slotted-in plate", "slotted-in plates", "",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen; auch «slotted-in steel plate»"),
+    "Vollgewindeschraube": Wort(
+        "fully threaded screw", "fully threaded screws", "",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Hirnholz": Wort(
+        "end grain", "end grains", "",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Querzug": Wort(
+        "tension perpendicular to the grain", "tensions perpendicular to the grain", "",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Rippe": Wort("rib", "ribs", "", quelle="Wikidata/Wikipedia-Sprachlinks (de→en/fr/it)"),
     "Gewölbe": Wort(
         "vault", "vaults", "",

@@ -1,6 +1,8 @@
 """
 opencivil/verbindungen/gruppe.py -- ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.
 
+Stabdübel sind hier dasselbe wie Schrauben.
+
 VERANTWORTUNG:
 Ein rechteckiges Bild aus Reihen und Spalten (:class:`Schraubenbild`) und
 die Verteilung von N, V und M auf seine Schrauben (:meth:`~Schraubenbild.kraefte`).
@@ -12,9 +14,12 @@ nennt aber kein Verfahren; dieses ist üblich und liegt auf der sicheren Seite
 (nach Vorgabe, nicht nachgeschlagen; Benutzer, 2026-12-22).
 
 ACHSEN:
-x in Richtung von N, z in Richtung von V, der Ursprung im Schwerpunkt. V
-zieht nach unten, in -z; M dreht so, wie V am Hebelarm z rechts davon.
-Reihen liegen übereinander, längs z, Spalten nebeneinander, längs x.
+x in Richtung von N, vom tragenden Bauteil weg, z nach oben, der Ursprung im
+Schwerpunkt. Die Kräfte sind die, welche der angeschlossene Träger auf die
+Schrauben ausübt: V drückt sie nach unten, in -z. M ist das Moment im Träger
+an dieser Stelle, positiv mit Zug unten, wie V es am Hebelarm rechts vom
+Gelenk macht. Reihen liegen übereinander, längs z, Spalten nebeneinander,
+längs x.
 
 EINHEITEN:
 SI-Basis.
@@ -85,7 +90,7 @@ class Schraubenbild:
         """Je Schraube ihre Kraft -- siehe Dateikopf."""
         n = self.anzahl
         je_r = s.M / self.I_p if s.M else 0.0
-        return [Schraubenkraft(x, z, s.N / n + je_r * z, -s.V / n - je_r * x)
+        return [Schraubenkraft(x, z, s.N / n - je_r * z, -s.V / n + je_r * x)
                 for x, z in self.punkte()]
 
     def groesste(self, s: Schnittkraefte) -> Schraubenkraft:

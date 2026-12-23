@@ -119,7 +119,7 @@ class Projekt(Baukasten, Beschreibung):
     """Scheiben mit Lagern und Lasten, für die ein Fachwerk gesucht wird -- eben, ohne Bemessung."""
 
     verbindungen: List[VerbindungEintrag] = field(default_factory=list)
-    """Verbindungen im Stahlbau: ein Träger an einer Stütze oder einem Hauptträger."""
+    """Verbindungen: ein Träger an einer Stütze oder einem Hauptträger, ein Holz an Schlitzblechen."""
 
     mauerwerke: List[MauerwerkEintrag] = field(default_factory=list)
     """Wände aus unbewehrtem Mauerwerk, in der Ansicht mit Türen, Fenstern und Stürzen."""

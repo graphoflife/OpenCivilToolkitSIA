@@ -460,12 +460,14 @@ class Baukasten:
 
     def verbindung(self, name: str, **felder: Any) -> VerbindungEintrag:
         """
-        Ein Träger an einem Fahnenblech, mit den Vorgaben der Oberfläche, aber
-        ohne ihre Startkombination: wer rechnet, gibt sie mit
-        ``kombination`` selbst an. Alles Weitere -- ``traeger="IPE 300"``,
-        ``tragend="HEA 200"``, ``stahl_blech`` ... -- geht als Stichwort an
-        den Eintrag, die Masse des Blechs als ``fahnenblech={"t": 10.0,
-        "schrauben": {"reihen": 3}}``; Masse in mm.
+        Eine Verbindung, mit den Vorgaben der Oberfläche, aber ohne ihre
+        Startkombination: wer rechnet, gibt sie mit ``kombination`` selbst
+        an. Ohne ``art`` ein Träger an einem Fahnenblech
+        (``traeger="IPE 300"``, ``tragend="HEA 200"``, ``stahl_blech`` ...),
+        mit ``art="schlitzblech"`` ein ``holz`` an Schlitzblechen. Die Masse
+        einer Art gehen unter ihrem Namen an den Eintrag:
+        ``fahnenblech={"t": 10.0, "schrauben": {"reihen": 3}}`` oder
+        ``schlitzblech={"b": 160.0, "stabduebel": {"spalten": 4}}``; in mm.
         """
         return self._anlegen("verbindungen", name, felder)
 

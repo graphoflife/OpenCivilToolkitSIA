@@ -43,7 +43,7 @@ from opencivil.core.sprache import T, normstelle
 from opencivil.core.wert import Wert
 from opencivil.nachweis.bauteilnachweis import Bauteilnachweis
 from opencivil.verbindungen.bausteine import Lochblech, Riss, Wirkung
-from opencivil.verbindungen.gruppe import Schnittkraefte
+from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild, Schraubenkraft
 from opencivil.verbindungen.mittel import kehlnaht, schraube
 
 REFERENZ_GLEICHGEWICHT = "SIA 263:2013, 6.6.3.1"
@@ -93,6 +93,11 @@ class Verbindungsnachweis(Bauteilnachweis):
 
     UNBEREIT = T("Die Masse passen nicht zusammen.")
 
+    def vorweg(self, e: Eingaben, p: Protokoll, b: Any) -> None:
+        if b.je_blech < 1.0:
+            p.text(T("Alle Kräfte hier gelten für das am stärksten belastete Blech: es bekommt "
+                     "{anteil:.0f} % der ganzen.", anteil=100.0 * b.je_blech))
+
     def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, teil: Any,
                  vorweg: Any) -> Fallausgang:
         return self.fall(e, p, w, b, b.wirkungen[teil.kennung])
@@ -120,7 +125,7 @@ class Abscheren(Verbindungsnachweis):
         if not wirkt(wirkung.schrauben):
             return OHNE
         gruppe = b.bausteine.gruppe
-        F_x, F_z = schraubenkraft_schreiben(p, w, b, wirkung)
+        F_x, F_z = schraubenkraft_schreiben(p, w, gruppe.bild, wirkung.schrauben)
         F = w.kraft("F_v_Ed", "F_{v,Ed}", math.hypot(F_x.groesse.si, F_z.groesse.si))
         p.formel(F, r"\sqrt{\left(@x\right)^{2} + \left(@z\right)^{2}}", {"x": F_x, "z": F_z},
                  titel=T("Kraft der am stärksten belasteten Schraube"),
@@ -132,25 +137,35 @@ class Abscheren(Verbindungsnachweis):
         return Fallausgang(ausgang=v, begruendung=T("In der am stärksten belasteten Schraube."))
 
 
-def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, b: Any,
-                             wirkung: Wirkung) -> Tuple[Wert, Wert]:
-    """Die Anteile längs N und längs V in der am stärksten belasteten Schraube, als Beträge."""
-    bild, s = b.bausteine.gruppe.bild, wirkung.schrauben
-    k = bild.groesste(s)
+def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, bild: Schraubenbild,
+                             s: Schnittkraefte, k: Optional[Schraubenkraft] = None,
+                             referenz: str = REFERENZ_GLEICHGEWICHT) -> Tuple[Wert, Wert]:
+    """
+    Die Anteile längs N und längs V in der Schraube ``k``, ohne Angabe in der
+    am stärksten belasteten, als Beträge.
+    """
+    k = k or bild.groesste(s)
+    I = bild.I_p
     n = w.zahl("n", "n", bild.anzahl, stellen=0)
     N = w.kraft("N_Ed", "N_{Ed}", abs(s.N))
     V = w.kraft("V_Ed", "V_{Ed}", abs(s.V))
     M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=2)
-    I_p = w.flaeche("I_p", r"\Sigma r^{2}", bild.I_p)
+    I_p = w.flaeche("I_p", r"\Sigma r^{2}", I)
     heraus = []
     for achse, kraft, arm, titel, wert in (
             ("x", N, abs(k.z), T("Anteil längs des Trägers, aus N und M"), k.F_x),
             ("z", V, abs(k.x), T("Anteil längs der Querkraft, aus V und M"), k.F_z)):
         F = w.kraft(f"F_{achse}", f"F_{{{achse},Ed}}", abs(wert))
         r = w.laenge(f"r_{achse}", "r_z" if achse == "x" else "r_x", arm)
-        p.formel(F, r"\frac{@K}{@n} + \frac{@M \cdot @r}{@I}",
-                 {"K": kraft, "n": n, "M": M, "r": r, "I": I_p}, titel=titel,
-                 referenz=REFERENZ_GLEICHGEWICHT, name="Schraubenkraft, elastisch verteilt")
+        # In einer anderen Schraube als der am stärksten belasteten kann M entlasten.
+        aus_M = M.groesse.si * arm / I if M.groesse.si > NICHTS else 0.0
+        entlastet = abs(wert) < kraft.groesse.si / bild.anzahl + aus_M - 1.0
+        vorlage, name = ((r"\left|\frac{@K}{@n} - \frac{@M \cdot @r}{@I}\right|",
+                          "Schraubenkraft, wo das Moment entlastet") if entlastet else
+                         (r"\frac{@K}{@n} + \frac{@M \cdot @r}{@I}",
+                          "Schraubenkraft, elastisch verteilt"))
+        p.formel(F, vorlage, {"K": kraft, "n": n, "M": M, "r": r, "I": I_p}, titel=titel,
+                 referenz=referenz, name=name)
         heraus.append(F)
     return heraus[0], heraus[1]
 
@@ -166,7 +181,7 @@ class Lochleibung(Verbindungsnachweis):
         if not wirkt(wirkung.schrauben):
             return OHNE
         gruppe = b.bausteine.gruppe
-        F_x, F_z = schraubenkraft_schreiben(p, w, b, wirkung)
+        F_x, F_z = schraubenkraft_schreiben(p, w, gruppe.bild, wirkung.schrauben)
         bild = gruppe.bild
         quer = bild.p_2 if bild.spalten > 1 else None
         laengs = bild.p_1 if bild.reihen > 1 else None
@@ -324,7 +339,7 @@ class Blechspannung(Verbindungsnachweis):
 
     def fall(self, e, p, w, b, wirkung) -> Fallausgang:
         # Das Moment wirkt an der Naht oder in den Schrauben, je nach Gelenk: das grössere zählt.
-        s = max(wirkung, key=lambda k: abs(k.M))
+        s = max(wirkung.schrauben, wirkung.naht, key=lambda k: abs(k.M))
         if not wirkt(s):
             return OHNE
         schnitt = b.bausteine.schnitt

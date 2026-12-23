@@ -134,7 +134,8 @@ class TestMaterialfelder(unittest.TestCase):
                     self.assertEqual(seite_wirkt(angaben[f.name], e.als_dict()), kern,
                                      f"{e.name}, {f.name}")
                     stellungen.add((katalogname(type(e)), kern))
-        self.assertEqual(stellungen, {(k, j) for k in ("pfahl", "grundbruch", "boeschung", "erddruck")
+        self.assertEqual(stellungen, {(k, j) for k in ("pfahl", "grundbruch", "boeschung", "erddruck",
+                                                           "verbindung")
                                       for j in (True, False)})
 
 

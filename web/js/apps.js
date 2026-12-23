@@ -494,7 +494,7 @@ const STUETZMAUER = bauteil('stuetzmauer', {
   karten: stuetzmauerKarten,
 });
 
-/** Eine Verbindung im Stahlbau. Die Liste nennt ihre beiden Profile. */
+/** Eine Verbindung. Die Liste nennt, was verbunden wird: zwei Profile, oder Holz und Stabdübel. */
 const VERBINDUNG = bauteil('verbindung', {
   kurztext: verbindungKurztext,
   ...verbindungApp,

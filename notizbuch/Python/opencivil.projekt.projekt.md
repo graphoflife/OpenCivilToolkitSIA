@@ -1,5 +1,5 @@
 ---
-erzeugt: fd29e4966a81
+erzeugt: ae841d9d47e7
 art: modul
 tags: [modul]
 ---
@@ -44,7 +44,7 @@ Die vollstaendige, speicherbare Beschreibung eines Projekts.
 - `decken: List[DeckeEintrag] = field(default_factory=list)` – Stahlbetondecken nach der Streifenmethode: Platten, Lager, Stützen, Träger.
 - `durchstanzstellen: List[DurchstanzEintrag] = field(default_factory=list)` – Stützen und Wände, an denen das Durchstanzen nachgewiesen wird.
 - `fachwerkmodelle: List[FachwerkmodellEintrag] = field(default_factory=list)` – Scheiben mit Lagern und Lasten, für die ein Fachwerk gesucht wird – eben, ohne Bemessung.
-- `verbindungen: List[VerbindungEintrag] = field(default_factory=list)` – Verbindungen im Stahlbau: ein Träger an einer Stütze oder einem Hauptträger.
+- `verbindungen: List[VerbindungEintrag] = field(default_factory=list)` – Verbindungen: ein Träger an einer Stütze oder einem Hauptträger, ein Holz an Schlitzblechen.
 - `mauerwerke: List[MauerwerkEintrag] = field(default_factory=list)` – Wände aus unbewehrtem Mauerwerk, in der Ansicht mit Türen, Fenstern und Stürzen.
 - `grundbrueche: List[GrundbruchEintrag] = field(default_factory=list)` – Flachfundamente mit Grundbruch und Gleiten.
 - `setzungen: List[SetzungEintrag] = field(default_factory=list)` – Flachfundamente auf geschichtetem Baugrund, mit ihrer Setzung.

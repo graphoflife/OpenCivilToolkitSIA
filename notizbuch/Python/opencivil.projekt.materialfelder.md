@@ -1,5 +1,5 @@
 ---
-erzeugt: 43a959f19038
+erzeugt: 9c9db4857e51
 art: modul
 tags: [modul]
 ---
@@ -170,6 +170,7 @@ Flaeche hiesse ein leeres Material eine Aussparung.
 - [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
+- [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]

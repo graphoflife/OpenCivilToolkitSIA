@@ -1,5 +1,5 @@
 ---
-erzeugt: ea2414bdfef2
+erzeugt: 455149033930
 art: modul
 tags: [modul]
 ---
@@ -48,7 +48,7 @@ Was die Zeichnung einer Verbindung braucht.
 def _legende(verbindung: Any, befund: Verbindungsbefund) -> List[list]
 ```
 
-Der Hebelarm, und in welcher Kombination eine Schraube am meisten bekommt.
+Der Hebelarm, und in welcher Kombination eine Schraube oder ein Stabdübel am meisten bekommt.
 
 ### katalog
 
@@ -56,7 +56,9 @@ Der Hebelarm, und in welcher Kombination eine Schraube am meisten bekommt.
 def katalog() -> Dict[str, Any]
 ```
 
-Die Wahlen einer Verbindung – je ein Schalter –, die Reihen mit I-Profilen und die Hilfe.
+Die Wahlen einer Verbindung – je ein Schalter –, zuerst ihre Paarungen,
+je mit ihren Arten, dann je Art die eigenen; die Reihen mit I-Profilen und
+die Hilfe.
 
 
 ## Braucht
@@ -69,11 +71,14 @@ Die Wahlen einer Verbindung – je ein Schalter –, die Reihen mit I-Profilen u
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.stahlprofile.formen]]
 - [[opencivil.stahlprofile.tabelle]]
+- [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
-- [[opencivil.verbindungen.arten.fahnenblech_bild]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.hilfe]]
 - [[opencivil.verbindungen.mittel.schraube]]
+- [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.web.anzeige]]
 
 ## Gebraucht von

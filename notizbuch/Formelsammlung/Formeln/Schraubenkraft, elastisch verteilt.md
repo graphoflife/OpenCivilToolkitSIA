@@ -1,11 +1,11 @@
 ---
-erzeugt: 1fa74a3a2f9c
+erzeugt: b202a710de22
 art: formel
 tags: [formel]
-normstelle: "SIA 263:2013, 6.6.3.1"
+normstelle: ["SIA 263:2013, 6.6.3.1", "nach Vorgabe"]
 ---
-> [!info] Normstelle
-> SIA 263:2013, 6.6.3.1
+> [!info] Normstellen
+> SIA 263:2013, 6.6.3.1 · nach Vorgabe
 
 *In der Herleitung: «Anteil längs des Trägers, aus N und M»*
 
@@ -35,6 +35,7 @@ $$
 
 - [[Kraft einer Schraube]]
 - [[Lochleibung unter schräger Kraft]]
+- [[Winkel zwischen Kraft und Faser]]
 
 ## Im Code
 
@@ -44,6 +45,7 @@ $$
 
 - [[Abscheren der Schrauben]]
 - [[Lochleibung]]
+- [[Stabdübel im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -184,6 +184,11 @@ def beispiel() -> Projekt:
     # -- grün; am knappsten sind die Schrauben.
     knoten = projekt.verbindung(T("Träger an Stütze"), fahnenblech={"a": 7.0})
     knoten.kombination("GZT", V=100.0)
+    # Und ein Zugstab aus Brettschichtholz an einem Schlitzblech mit zwölf
+    # Stabdübeln -- grün; am knappsten sind die Stabdübel.
+    stab = projekt.verbindung(T("Zugstab am Schlitzblech"), art="schlitzblech",
+                              holz=projekt.holz("GL24h").kennung)
+    stab.kombination("GZT", V=0.0, N=110.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

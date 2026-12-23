@@ -16,8 +16,6 @@ SAETZE: Dict[str, str] = {
     "Festigkeitsklasse": "[Festigkeitsklasse:Sg]",
     "Gelenk|fahnenblech": "[Gelenk:Sg]",
     "Lage am Träger": "Position on the [Träger:sg]",
-    "Normalkraft im Träger, Zug positiv": "[Normalkraft:Sg] in the [Träger:sg], tension positive",
-    "Querkraft am Ende des Trägers": "[Querkraft:Sg] at the end of the [Träger:sg]",
     "Welcher Teil der Schraube abschert": "Which part of the [Schraube:sg] shears",
     "Wie hoch das Blech am Träger sitzt": "How high the [Blech:sg] sits on the [Träger:sg]",
     "Wie viele Schrauben nebeneinander stehen": "How many [Schraube:pl] stand side by side",
@@ -30,4 +28,13 @@ SAETZE: Dict[str, str] = {
     "Übliche oder eigene Abstände": "Usual or own distances",
     "In der Scherfuge": "In the [Schub:sg] plane",
     "Lochreihen nebeneinander": "Lines of holes side by side",
+    "Art der Verbindung": "Type of connection",
+    "Moment am Gelenk, mit Zug unten positiv":
+        "[Moment:Sg] at the [Gelenk:sg], positive with tension at the bottom",
+    "Normalkraft, Zug positiv": "[Normalkraft:Sg], tension positive",
+    "Querkraft am Gelenk": "[Querkraft:Sg] at the [Gelenk:sg]",
+    "Was verbunden wird": "What is connected",
+    "Was wird verbunden?": "What is connected?",
+    "Wie?": "How?",
+    "Womit verbunden wird": "How it is connected",
 }

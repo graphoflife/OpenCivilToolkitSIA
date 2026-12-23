@@ -1,5 +1,5 @@
 ---
-erzeugt: 1bf083e4dcd3
+erzeugt: d4f1362e05df
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 3.1.2.1"
@@ -20,7 +20,7 @@ $$
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \varepsilon_{t,0,d} = \frac{f_{t,0,d}}{E_{0,mean}} = \frac{12\,\mathrm{N}/\mathrm{mm}^{2}}{11000\,\mathrm{N}/\mathrm{mm}^{2}} = 1.09\,\text{‰}

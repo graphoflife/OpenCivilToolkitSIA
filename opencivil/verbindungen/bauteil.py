@@ -3,11 +3,16 @@ opencivil/verbindungen/bauteil.py -- eine Verbindung im Rechenwerk.
 
 VERANTWORTUNG:
 Was jede Verbindung gleich macht, welche Art sie auch ist: sie meldet ihre
-Zahlen an und die Kennwerte ihrer Stähle, je Stahl unter seiner Rolle
-(``f_y_blech``), und rechnet in einer Prozedur ihren Befund
+Zahlen an und die Kennwerte ihrer Baustoffe, je Stoff unter seiner Rolle
+(``f_y_blech``, ``f_v_d_holz``), und rechnet in einer Prozedur ihren Befund
 (:class:`Verbindungsbefund`): die Form, die Bausteine der Nachweise
-(:mod:`.bausteine`) und je Kombination, was in Schrauben und Naht wirkt. Eine
-Art (:mod:`.arten`) erbt und sagt, wie ihre Form daraus wird.
+(:mod:`.bausteine`) und je Kombination, was in ihnen wirkt. Eine Art
+(:mod:`.arten`) erbt und sagt, wie ihre Form daraus wird.
+
+DIE FORM EINER ART:
+Jede Art hat ihre eigene (:attr:`Verbindung.FORM`). Jede kann ``aus`` den
+Wahlen und Zahlen entstehen, sich ``pruefen``, ihre ``zeichnung`` geben und sagen,
+was an ihr ``nicht_geprueft`` ist -- so fragt sie, wer nur zeichnet.
 
 EINHEITEN:
 Die Vorgaben in den Einheiten ihrer Felder, sonst SI-Basis.
@@ -16,33 +21,41 @@ Die Vorgaben in den Einheiten ihrer Felder, sonst SI-Basis.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, ClassVar, Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import Any, Callable, ClassVar, Dict, List, Mapping, NamedTuple, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
 from opencivil.core.einheiten import Groesse
-from opencivil.core.protokoll import Abschnitt, Protokoll
+from opencivil.core.latex import Zelle
+from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
 from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
 from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Gruppe
 from opencivil.core.wert import kennung_aus
-from opencivil.material.basis import Baustoff
+from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.verbindungen.bausteine import Bausteine, Wirkung
 from opencivil.verbindungen.nachweise import Verbindungsnachweis
 
 #: Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
 THEMA = T("Verbindungen", zusammenhang="stahlbau")
 
-#: Was die Nachweise je Stahl lesen.
-KENNWERTE = ("f_y", "tau_y", "f_u", "f_yd", "gamma_M1", "gamma_M2")
+#: Was die Nachweise je Baustoff lesen, nach seiner Art.
+KENNWERTE = {Baustoffart.BAUSTAHL: ("f_y", "tau_y", "f_u", "f_yd", "gamma_M1", "gamma_M2"),
+             Baustoffart.HOLZ: ("rho_k", "f_t_0_d", "f_c_0_d", "f_m_d", "f_v_d")}
 
 
 @dataclass(frozen=True)
 class Verbindungskombination:
-    """Was eine Verbindung überträgt, als Bemessungswerte: V und N, N als Zug positiv."""
+    """
+    Was eine Verbindung überträgt, als Bemessungswerte: V, N als Zug positiv
+    und, wo ihre Art eines trägt, M mit Zug unten positiv.
+    """
 
     name: str
     V: Groesse
     N: Groesse
+    M: Groesse
+    stossartig: bool = False
+    """Nur beim Holz: η_t = 1.4 (SIA 265:2012, 2.2.6)."""
 
     @property
     def kennung(self) -> str:
@@ -62,6 +75,9 @@ class Verbindungsbefund:
     wirkungen: Dict[str, Wirkung] = field(default_factory=dict)
     """Je Kennung einer Kombination, was sie bewirkt."""
 
+    je_blech: float = 1.0
+    """Welcher Teil der Kräfte im am stärksten belasteten Blech wirkt -- eins, wo es nur eines gibt."""
+
     biegt_den_steg: bool = False
     """Ob das Gelenk so liegt, dass die Naht ein Moment in den Steg bringen muss."""
 
@@ -70,10 +86,20 @@ class Verbindungsbefund:
         return not self.meldungen
 
 
+class Kraftspalte(NamedTuple):
+    """Eine Spalte der Tabelle, was in einer Kombination wo wirkt."""
+
+    kopf: Zelle
+    kraft: Callable[[Wirkung], float]
+    """N oder Nm."""
+
+    stellen: int = 1
+
+
 class Verbindung(Rechenobjekt):
     """
-    Eine Verbindung, fertig für das Rechenwerk. ``staehle`` je Rolle ihr
-    Stahl, ``vorgaben`` je Feld der Vorgaben seine Zahl, wie sie eingegeben
+    Eine Verbindung, fertig für das Rechenwerk. ``stoffe`` je Rolle ihr
+    Baustoff, ``vorgaben`` je Feld der Vorgaben seine Zahl, wie sie eingegeben
     ist; ``wahlen`` die Wahlen, nach denen sich die Vorgaben richten, je unter
     ihrem Namen.
     """
@@ -81,17 +107,36 @@ class Verbindung(Rechenobjekt):
     WAS = T("Verbindung", zusammenhang="stahlbau")
     VORGABEN: ClassVar[Tuple[Gruppe, ...]] = ()
 
-    def __init__(self, *, name: str, kennung: str, praefix: str, staehle: Mapping[str, Baustoff],
+    FORM: ClassVar[Any] = None
+    """Die Klasse ihrer Form -- siehe Dateikopf."""
+
+    WAHLEN: ClassVar[Tuple[str, ...]] = ()
+    """Die Wahlen, aus denen mit den Zahlen die Form wird."""
+
+    NACHWEISE: ClassVar[Tuple[type, ...]] = ()
+    """Ihre Nachweise, in der Folge ihrer Herleitung."""
+
+    MASSE: ClassVar[Tuple[str, ...]] = ()
+    """Welche Masse über der Nachweistabelle stehen."""
+
+    KRAEFTE: ClassVar[Tuple[Kraftspalte, ...]] = ()
+    """Die Spalten der Krafttabelle neben dem Namen der Kombination."""
+
+    MIT_MOMENT: ClassVar[bool] = False
+    """Ob sie ein Moment überträgt."""
+
+    def __init__(self, *, name: str, kennung: str, praefix: str, stoffe: Mapping[str, Baustoff],
                  kombinationen: Sequence[Verbindungskombination],
                  vorgaben: Mapping[str, Groesse], **wahlen: Any) -> None:
         super().__init__(name, kennung, praefix)
-        self.staehle = dict(staehle)
+        self.stoffe = dict(stoffe)
         self.kombinationen = list(kombinationen)
         self.__dict__.update(wahlen)
         for gruppe in self.VORGABEN:
             for f in gruppe.fuer(self):
                 self.anmelden(f.kurz, *f.vorgabe(self.id, self.abschnitt, gruppe.titel,
                                                  vorgaben[f.kurz]))
+        self.beiwerte_anmelden()
         self.rechnung = Bauteilprozedur(
             lambda e, p: Ausfuehrung({}, befund=self.rechnen_und_schreiben(e, p)),
             id=f"{self.id}.rechnung", ausgaben=[], bezuege=self.bezuege(), titel=self.WAS,
@@ -101,7 +146,7 @@ class Verbindung(Rechenobjekt):
 
     @property
     def baustoffe(self) -> Sequence[Baustoff]:
-        return tuple({id(s): s for s in self.staehle.values()}.values())
+        return tuple({id(s): s for s in self.stoffe.values()}.values())
 
     @property
     def abschnitt(self) -> Abschnitt:
@@ -110,12 +155,49 @@ class Verbindung(Rechenobjekt):
     def bezuege(self) -> List[Eingabebezug]:
         """Was die Rechnung und die Nachweise lesen: alle Vorgaben und je Rolle die Kennwerte."""
         return [*(Eingabebezug(k, d.id) for k, d in self.definitionen.items()),
-                *(Eingabebezug(f"{k}_{rolle}", stahl.id_von(k))
-                  for rolle, stahl in self.staehle.items() for k in KENNWERTE)]
+                *(Eingabebezug(f"{k}_{rolle}", stoff.id_von(k))
+                  for rolle, stoff in self.stoffe.items() for k in KENNWERTE[stoff.art])]
+
+    def beiwerte_anmelden(self) -> None:
+        """Was sie neben den Vorgaben liest und aus einer Wahl folgt, etwa η_w."""
+
+    def form(self, e: Eingaben) -> Any:
+        """Die Form aus den Zahlen des Rechenwerks -- mit Überschreibungen."""
+        return self.FORM.aus({w: getattr(self, w) for w in self.WAHLEN},
+                             lambda kurz: e.g(kurz).si)
 
     def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Verbindungsbefund:
+        form = self.form(e)
+        befund = Verbindungsbefund(form, form.pruefen())
+        if befund.bereit:
+            self.fuellen(befund, e)
+        if not p.still:
+            self._schreiben(befund, e, p)
+        return befund
+
+    def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None:
+        """Bausteine, Wirkungen und Hinweise einer Form, deren Masse passen."""
+        raise NotImplementedError
+
+    def _schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll) -> None:
+        """Die Herleitung der Prozedur: die Form, was nicht geprüft ist und was auffällt."""
+        for satz in b.meldungen:
+            p.warnung(satz)
+        if not b.bereit:
+            return
+        p.titel(T("Form"), ebene=3)
+        self.form_schreiben(b, e, p, Zwischenwerte(self.rechnung.id))
+        p.titel(T("Nicht geprüft"), ebene=3)
+        for satz in b.form.nicht_geprueft():
+            p.text(satz)
+        for satz in b.hinweise:
+            p.hinweis(satz)
+
+    def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll,
+                       w: Zwischenwerte) -> None:
+        """Was die Form rechnet, und wovon sie ausgeht."""
         raise NotImplementedError
 
     def nachweise(self) -> List[Verbindungsnachweis]:
-        """Die Nachweise dieser Art, in der Folge ihrer Herleitung."""
-        raise NotImplementedError
+        """Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung."""
+        return [k(self, self.kombinationen) for k in self.NACHWEISE]

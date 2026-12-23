@@ -2223,4 +2223,86 @@ SAETZE: Dict[str, str] = {
             "[Flansch:pl], perciò [Blech:il] è lunga; due serie di [Aussparung:pl] portano "
             "[Moment:il] che ne deriva. Soddisfatto."),
     "Volle Last": "[Last:Sg] pieno",
+    "Abstand a_1": "Distanza a_1",
+    "Abstand a_2": "Distanza a_2",
+    "Abstand a_3": "Distanza a_3",
+    "Abstand u": "Distanza u",
+    "Anprall": "Urto",
+    "Balken am Schlitzblech": "[Balken:Sg] su [Schlitzblech:un]",
+    "Balken mit Verstärkung": "[Balken:Sg] con rinforzo",
+    "Balken ohne Verstärkung": "[Balken:Sg] senza rinforzo",
+    (
+        "Derselbe Balken mit Vollgewindeschrauben quer zur Faser. Ihr Widerstand von 20 kN kommt "
+        "aus dem Datenblatt und nimmt den Querzug allein auf. Erfüllt."):
+        (
+            "La stessa [Balken:sg] con [Vollgewindeschraube:pl] perpendicolari alla fibratura. La "
+            "loro [Widerstand:sg] di 20 kN viene dalla scheda tecnica e assorbe da sola "
+            "[Querzug:il]. Soddisfatto."),
+    (
+        "Die Stabdübel sitzen nur im oberen Teil eines hohen Balkens. Die Querkraft reisst das "
+        "Holz quer zur Faser auf, und die Norm verlangt eine Verstärkung: der Querzug bleibt grau."):
+        (
+            "[Stabdübel:I] si trovano solo nella parte superiore di [Balken:un] alta. "
+            "[Querkraft:Il] fende [Holz:il] perpendicolarmente alla fibratura, e [Norm:il] "
+            "richiede un rinforzo: [Querzug:il] resta in grigio."),
+    (
+        "Die vordersten Stabdübel stehen nur 50 mm vom Hirnholz. So nah lässt die Norm sie nicht "
+        "zu: der Anschluss rechnet nicht, und im Bild steht das Mass rot."):
+        (
+            "I primi [Stabdübel:pl] distano solo 50 mm [Hirnholz:dal]. [Norm:Il] non li ammette "
+            "così vicini: il collegamento non viene calcolato, e la quota appare in rosso "
+            "nell’immagine."),
+    "Knoten mit drei Blechen": "[Knoten:Sg] con tre [Blech:pl]",
+    "Randabstand e_x": "Distanza [Rand:dal] e_x",
+    "Randabstand e_z": "Distanza [Rand:dal] e_z",
+    "Schlitzblech": "[Schlitzblech:Sg]",
+    "Seitenholz t_1": "[Holz:Sg] laterale t_1",
+    "Stabdübel": "[Stabdübel:Pl]",
+    "Stabdübel hintereinander": "[Stabdübel:Pl] uno dietro l’altro",
+    "Ungleiche Teilung": "Disposizione irregolare",
+    (
+        "Vier Stabdübel sollen 100 kN Zug tragen. Sie geben nach, und auch das Holz um sie herum "
+        "reisst aus."):
+        (
+            "Quattro [Stabdübel:pl] devono portare 100 kN di trazione. Cedono, e anche [Holz:il] "
+            "attorno a loro si strappa."),
+    (
+        "Vier Stabdübel übereinander tragen die Querkraft und das Moment bis zum Gelenk. Sie "
+        "reichen fast über die ganze Höhe, darum reisst das Holz nicht quer zur Faser auf. "
+        "Erfüllt."):
+        (
+            "Quattro [Stabdübel:pl] sovrapposti portano [Querkraft:il] e [Moment:il] fino "
+            "[Gelenk:al]. Si estendono quasi su tutta l’altezza, perciò [Holz:il] non si fende "
+            "perpendicolarmente alla fibratura. Soddisfatto."),
+    "Vollgewindeschrauben, Datenblatt des Herstellers":
+        "[Vollgewindeschraube:Pl], scheda tecnica del produttore",
+    "Widerstand R_90": "[Widerstand:Sg] R_90",
+    "Zu nah am Hirnholz": "Troppo vicino [Hirnholz:al]",
+    "Zu wenige Stabdübel": "Troppo pochi [Stabdübel:pl]",
+    "Zugfestigkeit f_uk": "[Zugfestigkeit:Sg] f_uk",
+    "Zugstab am Schlitzblech": "[Stab:Sg] tesa su [Schlitzblech:un]",
+    (
+        "Zwei Bleche, die zu nah beieinander liegen: für ein so dünnes Holz dazwischen gibt die "
+        "Norm keine Formel, und die Stabdübel bleiben grau."):
+        (
+            "Due [Blech:pl] troppo vicine tra loro: per un [Holz:sg] così sottile in mezzo "
+            "[Norm:il] non dà alcuna formula, e [Stabdübel:i] restano in grigio."),
+    "die Kombination «{name}» hat ein Moment von {M:g} kNm – diese Verbindung trägt keines":
+        "la combinazione «{name}» ha [Moment:un] di {M:g} kNm – questo collegamento non ne porta",
+    (
+        "Drei Bleche und zwanzig Stabdübel ⌀16 in feuchtem Holz, mit Zug, Querkraft und Moment. Im"
+        " Anprall drückt der Stab: das Knicken der Bleche rechnet die App nicht, es bleibt grau."):
+        (
+            "Tre [Blech:pl] e 20 [Stabdübel:pl] ⌀16 [Holz:nel] umido, con trazione, [Querkraft:sg]"
+            " e [Moment:sg]. Nell’urto [Stab:il] è compressa: l’app non calcola [Knicken:il] "
+            "[Blech:dei], che resta in grigio."),
+    (
+        "Ein Stab 160 × 240 mm aus Brettschichtholz GL24h an einem Blech von 8 mm im Schlitz, mit "
+        "zwölf Stabdübeln ⌀12, 110 kN Zug. Am knappsten sind die Stabdübel. Erfüllt."):
+        (
+            "[Stab:Un] di 160 × 240 mm in [Holz:sg] lamellare GL24h su [Blech:un] di 8 mm "
+            "nell’intaglio, con dodici [Stabdübel:pl] ⌀12, 110 kN di trazione. [Stabdübel:I] sono "
+            "i più critici. Soddisfatto."),
+    "Reihen übereinander": "[Stabdübel:Pl] sovrapposti",
+    "Schlitz s": "Intaglio s",
 }

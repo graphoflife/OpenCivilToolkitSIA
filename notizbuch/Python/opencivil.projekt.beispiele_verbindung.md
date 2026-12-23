@@ -1,5 +1,5 @@
 ---
-erzeugt: 150044894f8e
+erzeugt: 10da95527f32
 art: modul
 tags: [modul]
 ---
@@ -26,10 +26,25 @@ Was die Verbindung des Beispiels nie zeigt.
 
 Ein Nebenträger am Steg eines Hauptträgers, zwei Lochreihen
 nebeneinander, eigene Abstände, das Gelenk an der Naht. Ein Träger mit
-Zug, das Blech über der Mitte. Ein Träger am Steg einer Stütze unter Druck: das Knicken des Blechs ist nicht
-geprüft, und mit dem Gelenk in den Schrauben auch die Biegung im Steg der
-Stütze nicht. Ein Anschluss mit zu wenigen und zu dünnen Schrauben. Und
-einer, dessen Schrauben zu nah am Rand stehen.
+Zug, das Blech über der Mitte. Ein Träger am Steg einer Stütze unter
+Druck: das Knicken des Blechs ist nicht geprüft, und mit dem Gelenk in den
+Schrauben auch die Biegung im Steg der Stütze nicht. Ein
+Anschluss mit zu wenigen und zu dünnen Schrauben. Und einer, dessen
+Schrauben zu nah am Rand stehen. Danach die Schlitzbleche
+([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]).
+
+### _schlitzbleche
+
+```python
+def _schlitzbleche(p: Projekt) -> None
+```
+
+Ein Balken, dessen Stabdübel über fast die ganze Höhe reichen: kein
+Querzug. Einer, wo sie nur unten sitzen – der Querzug bleibt offen –,
+und derselbe mit einer Verstärkung. Drei Bleche mit eigener Teilung in
+feuchtem Holz, mit N, V und M, einmal stossartig. Zwei Bleche, zwischen
+denen das Holz so dünn ist, dass die Norm keine Formel gibt. Ein Zugstab
+mit zu wenigen Stabdübeln, und einer, wo sie zu nah am Hirnholz stehen.
 
 
 ## Braucht

@@ -552,4 +552,8 @@ SAETZE: Dict[str, str] = {
         "[Schraube:Il] più sollecitato lo è in «{name}»: {F}, con {M} nei [Schraube:pl].",
     "Der Hebelarm von der Naht zu den Schrauben ist {z}.":
         "[Hebelarm:Il] tra [Naht:il] e [Schraube:i] è {z}.",
+    "Am meisten bekommt ein Stabdübel in «{name}»: {F}, mit {M} in allen zusammen.":
+        "[Stabdübel:Un] riceve di più in «{name}»: {F}, con {M} in tutti insieme.",
+    "Der Hebelarm vom Gelenk zu den Stabdübeln ist {z}.":
+        "[Hebelarm:Il] tra [Gelenk:il] e [Stabdübel:i] è {z}.",
 }

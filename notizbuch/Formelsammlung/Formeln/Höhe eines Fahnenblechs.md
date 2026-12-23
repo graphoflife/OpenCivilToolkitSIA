@@ -1,5 +1,5 @@
 ---
-erzeugt: f328f239fc28
+erzeugt: e52a96e5d0aa
 art: formel
 tags: [formel]
 ---
@@ -30,7 +30,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.fahnenblech#schreiben|schreiben]]
+- [[opencivil.verbindungen.arten.fahnenblech#Fahnenblech.form_schreiben|Fahnenblech.form_schreiben]]
 
 ## Themen
 

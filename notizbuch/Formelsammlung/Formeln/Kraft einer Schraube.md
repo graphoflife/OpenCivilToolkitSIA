@@ -1,5 +1,5 @@
 ---
-erzeugt: d400fb67e735
+erzeugt: 76f079b9c761
 art: formel
 tags: [formel]
 ---
@@ -30,10 +30,12 @@ $$
 ## Im Code
 
 - [[opencivil.verbindungen.nachweise#Abscheren.fall|Abscheren.fall]]
+- [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.im_holz|Stabduebeltrag.im_holz]]
 
 ## Themen
 
 - [[Abscheren der Schrauben]]
+- [[Stabdübel im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

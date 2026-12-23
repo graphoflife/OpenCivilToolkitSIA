@@ -32,10 +32,13 @@ const TITEL = 24;
 const stufen = (masse, lotrecht) => Math.max(-1, ...masse.filter((m) => m.lotrecht === lotrecht)
   .map((m) => m.stufe)) + 1;
 
+/** Ein Mass in mm: auf eine Stelle, wo es keines auf den ganzen mm ist. */
+const mm = (x) => zahl(x, Math.abs(x - Math.round(x)) < 0.05 ? 0 : 1);
+
 /** Ein Mass mit seinem Zeichen: «e_2 = 20 mm», unter dem Mindestwert rot mit «≥ 25». */
 function masslinie(m, von, bis) {
   const klein = m.mindestens !== null;
-  const wert = ` = ${zahl(m.wert, 0)}${klein ? ` < ${zahl(m.mindestens, 0)}` : ''}`;
+  const wert = ` = ${mm(m.wert)}${klein ? ` < ${mm(m.mindestens)}` : ''}`;
   const g = mass(von, bis, [...zeichenteile(m.zeichen), wert]);
   if (klein) g.classList.add('ist-zu-klein');
   return g;

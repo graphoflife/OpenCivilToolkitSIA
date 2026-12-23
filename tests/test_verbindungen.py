@@ -92,7 +92,7 @@ class TestSchraubenbild(unittest.TestCase):
                     k = Schraubenbild(reihen, spalten, 0.06, 0.06).kraefte(s)
                     self.assertAlmostEqual(sum(q.F_x for q in k), s.N, places=3)
                     self.assertAlmostEqual(sum(q.F_z for q in k), -s.V, places=3)
-                    self.assertAlmostEqual(sum(q.z * q.F_x - q.x * q.F_z for q in k), s.M,
+                    self.assertAlmostEqual(sum(q.x * q.F_z - q.z * q.F_x for q in k), s.M,
                                            places=3)
 
     def test_drei_schrauben_von_hand(self):

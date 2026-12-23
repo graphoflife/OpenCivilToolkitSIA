@@ -1737,6 +1737,27 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
 - **Nicht gerechnet** sind das tragende Bauteil, der Versatz zwischen
   Stegmitte und Blechmitte, das Kippen des Trägers, Ermüdung, Erdbeben und
   Brand. Die Seite und der Bericht sagen es.
+- Das Schlitzblech, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Stabdübel in der Kraft schräg zur Faser:** die Lochleibungsfestigkeit
+    und das Verschiebungsmodul gehen zwischen längs und quer geradlinig über,
+    wie in der Norm; der Winkel ist der des einzelnen Stabdübels.
+  - **Ab der vollen Dicke überall** ist die Aufteilung der Schlitze frei: dann
+    zählt k_β = 2 an jeder Fuge, auch wo das Mittelholz nicht 2- bis 2.8-mal so
+    dick ist wie das Seitenholz. Dünner und ungleich: offen.
+  - **Der Block im Holz auf Zug** hält mit f_t,0,d auf dem Holz zwischen den
+    äussersten Reihen, oder an seinen Flanken; es zählt der grössere Wert,
+    nicht die Summe.
+  - **Querzug:** ab a/h = 0.7 braucht es keine Verstärkung. Das ist ein
+    Umkehrschluss: der Anhang D.2 der SIA 265:2012 regelt die Verstärkung nur
+    darunter. Mit der Ausgabe 2021 nachsehen. Die Verstärkung nimmt den
+    Querzug allein auf.
+  - **Der Rand der Bleche** misst mindestens 1.4 · d_0, wie beim
+    Regelabstand der Schrauben.
+  - **Jedes Blech** nimmt gleich viel, bei ungleichen Fugen nach ihrem
+    Beiwert.
+- **Offen bleiben** das Knicken der Bleche unter Druck und der Querzug ohne
+  Verstärkung. **Nicht gerechnet** sind das Holz neben dem Anschluss, die
+  andere Seite der Bleche, Ermüdung, Erdbeben und Brand.
 - **Was eine neue Verbindung mitbringt:** IPE 300 an HEA 200, drei M20 8.8 in
   Regelabständen, Blech 10 mm, Spalt 10 mm, Naht a = 6 mm, V = 100 kN.
 

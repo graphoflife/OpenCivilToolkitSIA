@@ -566,4 +566,8 @@ SAETZE: Dict[str, str] = {
             "[Schraube:les]."),
     "Der Hebelarm von der Naht zu den Schrauben ist {z}.":
         "[Hebelarm:Le] entre [Naht:le] et [Schraube:les] est de {z}.",
+    "Am meisten bekommt ein Stabdübel in «{name}»: {F}, mit {M} in allen zusammen.":
+        "[Stabdübel:Un] reçoit le plus dans « {name} » : {F}, avec {M} dans toutes ensemble.",
+    "Der Hebelarm vom Gelenk zu den Stabdübeln ist {z}.":
+        "[Hebelarm:Le] entre [Gelenk:le] et [Stabdübel:les] est de {z}.",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 894b51872790
+erzeugt: 6b1942224550
 art: modul
 tags: [modul]
 ---
@@ -10,11 +10,18 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Was jede Verbindung gleich macht, welche Art sie auch ist: sie meldet ihre
-Zahlen an und die Kennwerte ihrer Stähle, je Stahl unter seiner Rolle
-(`f_y_blech`), und rechnet in einer Prozedur ihren Befund
+Zahlen an und die Kennwerte ihrer Baustoffe, je Stoff unter seiner Rolle
+(`f_y_blech`, `f_v_d_holz`), und rechnet in einer Prozedur ihren Befund
 ([[opencivil.verbindungen.bauteil#Verbindungsbefund|Verbindungsbefund]]): die Form, die Bausteine der Nachweise
-([[opencivil.verbindungen.bausteine|.bausteine]]) und je Kombination, was in Schrauben und Naht wirkt. Eine
-Art ([[opencivil.verbindungen.arten|.arten]]) erbt und sagt, wie ihre Form daraus wird.
+([[opencivil.verbindungen.bausteine|.bausteine]]) und je Kombination, was in ihnen wirkt. Eine Art
+([[opencivil.verbindungen.arten|.arten]]) erbt und sagt, wie ihre Form daraus wird.
+
+
+## DIE FORM EINER ART
+
+Jede Art hat ihre eigene ([[opencivil.verbindungen.bauteil#Verbindung|Verbindung.FORM]]). Jede kann `aus` den
+Wahlen und Zahlen entstehen, sich `pruefen`, ihre `zeichnung` geben und sagen,
+was an ihr `nicht_geprueft` ist – so fragt sie, wer nur zeichnet.
 
 
 ## EINHEITEN
@@ -30,11 +37,14 @@ Die Vorgaben in den Einheiten ihrer Felder, sonst SI-Basis.
 class Verbindungskombination
 ```
 
-Was eine Verbindung überträgt, als Bemessungswerte: V und N, N als Zug positiv.
+Was eine Verbindung überträgt, als Bemessungswerte: V, N als Zug positiv
+und, wo ihre Art eines trägt, M mit Zug unten positiv.
 
 - `name: str`
 - `V: Groesse`
 - `N: Groesse`
+- `M: Groesse`
+- `stossartig: bool = False` – Nur beim Holz: η_t = 1.4 (SIA 265:2012, 2.2.6).
 
 #### Verbindungskombination.kennung
 
@@ -57,6 +67,7 @@ Was die Prozedur einer Verbindung findet – ohne `bausteine`, wo die Masse nich
 - `hinweise: List[str] = field(default_factory=list)`
 - `bausteine: Optional[Bausteine] = None`
 - `wirkungen: Dict[str, Wirkung] = field(default_factory=dict)` – Je Kennung einer Kombination, was sie bewirkt.
+- `je_blech: float = 1.0` – Welcher Teil der Kräfte im am stärksten belasteten Blech wirkt – eins, wo es nur eines gibt.
 - `biegt_den_steg: bool = False` – Ob das Gelenk so liegt, dass die Naht ein Moment in den Steg bringen muss.
 
 #### Verbindungsbefund.bereit
@@ -66,19 +77,37 @@ Was die Prozedur einer Verbindung findet – ohne `bausteine`, wo die Masse nich
 def bereit(self) -> bool
 ```
 
+### Kraftspalte
+
+```python
+class Kraftspalte(NamedTuple)
+```
+
+Eine Spalte der Tabelle, was in einer Kombination wo wirkt.
+
+- `kopf: Zelle`
+- `kraft: Callable[[Wirkung], float]` – N oder Nm.
+- `stellen: int = 1`
+
 ### Verbindung
 
 ```python
 class Verbindung(Rechenobjekt)
 ```
 
-Eine Verbindung, fertig für das Rechenwerk. `staehle` je Rolle ihr
-Stahl, `vorgaben` je Feld der Vorgaben seine Zahl, wie sie eingegeben
+Eine Verbindung, fertig für das Rechenwerk. `stoffe` je Rolle ihr
+Baustoff, `vorgaben` je Feld der Vorgaben seine Zahl, wie sie eingegeben
 ist; `wahlen` die Wahlen, nach denen sich die Vorgaben richten, je unter
 ihrem Namen.
 
 - `WAS = T('Verbindung', zusammenhang='stahlbau')`
 - `VORGABEN: ClassVar[Tuple[Gruppe, ...]] = ()`
+- `FORM: ClassVar[Any] = None` – Die Klasse ihrer Form – siehe Dateikopf.
+- `WAHLEN: ClassVar[Tuple[str, ...]] = ()` – Die Wahlen, aus denen mit den Zahlen die Form wird.
+- `NACHWEISE: ClassVar[Tuple[type, ...]] = ()` – Ihre Nachweise, in der Folge ihrer Herleitung.
+- `MASSE: ClassVar[Tuple[str, ...]] = ()` – Welche Masse über der Nachweistabelle stehen.
+- `KRAEFTE: ClassVar[Tuple[Kraftspalte, ...]] = ()` – Die Spalten der Krafttabelle neben dem Namen der Kombination.
+- `MIT_MOMENT: ClassVar[bool] = False` – Ob sie ein Moment überträgt.
 
 #### Verbindung.baustoffe
 
@@ -102,11 +131,51 @@ def bezuege(self) -> List[Eingabebezug]
 
 Was die Rechnung und die Nachweise lesen: alle Vorgaben und je Rolle die Kennwerte.
 
+#### Verbindung.beiwerte_anmelden
+
+```python
+def beiwerte_anmelden(self) -> None
+```
+
+Was sie neben den Vorgaben liest und aus einer Wahl folgt, etwa η_w.
+
+#### Verbindung.form
+
+```python
+def form(self, e: Eingaben) -> Any
+```
+
+Die Form aus den Zahlen des Rechenwerks – mit Überschreibungen.
+
 #### Verbindung.rechnen_und_schreiben
 
 ```python
 def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Verbindungsbefund
 ```
+
+#### Verbindung.fuellen
+
+```python
+def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
+```
+
+Bausteine, Wirkungen und Hinweise einer Form, deren Masse passen.
+
+#### Verbindung._schreiben
+
+```python
+def _schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll) -> None
+```
+
+Die Herleitung der Prozedur: die Form, was nicht geprüft ist und was auffällt.
+
+#### Verbindung.form_schreiben
+
+```python
+def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
+```
+
+Was die Form rechnet, und wovon sie ausgeht.
 
 #### Verbindung.nachweise
 
@@ -114,18 +183,19 @@ def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Verbindungsbefund
 def nachweise(self) -> List[Verbindungsnachweis]
 ```
 
-Die Nachweise dieser Art, in der Folge ihrer Herleitung.
+Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 
 
 ## Konstanten
 
 - `THEMA = T('Verbindungen', zusammenhang='stahlbau')` – Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
-- `KENNWERTE = ('f_y', 'tau_y', 'f_u', 'f_yd', 'gamma_M1', 'gamma_M2')` – Was die Nachweise je Stahl lesen.
+- `KENNWERTE = {Baustoffart.BAUSTAHL: ('f_y', 'tau_y', 'f_u', 'f_yd', 'gamma_M1', 'g…` – Was die Nachweise je Baustoff lesen, nach seiner Art.
 
 ## Braucht
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.sprache]]
@@ -141,5 +211,6 @@ Die Nachweise dieser Art, in der Folge ihrer Herleitung.
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.verbindungsdaten]]

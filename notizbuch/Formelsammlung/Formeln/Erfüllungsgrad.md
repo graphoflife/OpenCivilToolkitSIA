@@ -1,5 +1,5 @@
 ---
-erzeugt: 2bc0c45453fd
+erzeugt: 2ef64f767810
 art: formel
 tags: [formel]
 ---
@@ -92,6 +92,8 @@ $$
 - [[Riss durch die Löcher]]
 - [[Spannung im Blech]]
 - [[Kehlnaht]]
+- [[Stabdübel im Holz]]
+- [[Holz im Anschluss]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]
@@ -127,6 +129,7 @@ $$
 - [[Blechverbunddecke]]
 - [[Durchstanzen]]
 - [[Steg am Blech]]
+- [[Querzug im Holz]]
 - [[Mauerwerk]]
 - [[Obere Bewehrung]]
 - [[Örtliche Pressung]]

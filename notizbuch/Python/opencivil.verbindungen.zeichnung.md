@@ -1,5 +1,5 @@
 ---
-erzeugt: 37f451948455
+erzeugt: a17b258fca76
 art: modul
 tags: [modul]
 ---
@@ -33,8 +33,10 @@ Was ein Teil des Bilds ist – danach färbt ihn die Oberfläche.
 - `TRAGEND = 'tragend'`
 - `TRAEGER = 'traeger'`
 - `BLECH = 'blech'`
+- `HOLZ = 'holz'`
+- `SCHLITZ = 'schlitz'`
 - `NAHT = 'naht'`
-- `SCHRAUBE = 'schraube'`
+- `SCHRAUBE = 'schraube'` – Auch ein Stabdübel.
 - `KANTE = 'kante'`
 - `VERDECKT = 'verdeckt'`
 - `ACHSE = 'achse'`
@@ -111,4 +113,7 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 
 ## Gebraucht von
 
+- [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.schlitzblech_bild]]

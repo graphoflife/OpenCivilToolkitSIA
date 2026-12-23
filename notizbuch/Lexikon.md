@@ -1,5 +1,5 @@
 ---
-erzeugt: dd643313309d
+erzeugt: 2a4a2788d5d5
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-274 Begriffe.
+279 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -145,6 +145,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Hebelarm · die Hebelarme | lever arm · lever arms | le bras de levier · les bras de levier | il braccio di leva · i bracci di leva ? |
 | die Herleitung · die Herleitungen | derivation · derivations ? | le développement · les développements ? | lo sviluppo · gli sviluppi ? |
 | der Hinweis · die Hinweise | note · notes | la remarque · les remarques ? | la nota · le note |
+| das Hirnholz · die Hirnhölzer | end grain · end grains ? | le bois de bout · les bois de bout ? | il legno di testa · i legni di testa ? |
 | das Holz · die Hölzer | timber · timbers ? | le bois · les bois ? | il legno · i legni ? |
 | die Kante · die Kanten | edge · edges ? | l’arête · les arêtes ? | lo spigolo · gli spigoli ? |
 | die Kehlnaht · die Kehlnähte | fillet weld · fillet welds ? | la soudure d’angle · les soudures d’angle ? | la saldatura d’angolo · le saldature d’angolo ? |
@@ -209,6 +210,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Querschnitt · die Querschnitte | cross-section · cross-sections | la section · les sections ? | la sezione · le sezioni ? |
 | die Querschnittsanalyse · die Querschnittsanalysen | cross-section analysis · cross-section analyses | l’analyse de section · les analyses de section ? | l’analisi della sezione · le analisi delle sezioni ? |
 | der Querschnittskern · die Querschnittskerne | kern · kerns ? | le noyau central · les noyaux centraux ? | il nocciolo centrale d’inerzia · i noccioli centrali d’inerzia ? |
+| der Querzug · die Querzüge | tension perpendicular to the grain · tensions perpendicular to the grain ? | la traction perpendiculaire au fil · les tractions perpendiculaires au fil ? | la trazione perpendicolare alla fibratura · le trazioni perpendicolari alla fibratura ? |
 | der Rahmen · die Rahmen | frame · frames ? | le cadre · les cadres ? | il telaio · i telai ? |
 | der Rand · die Ränder | edge · edges ? | le bord · les bords ? | il bordo · i bordi ? |
 | die Raumlast · die Raumlasten | volume load · volume loads ? | la charge volumique · les charges volumiques ? | il carico volumico · i carichi volumici ? |
@@ -222,6 +224,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Scheibe · die Scheiben | diaphragm · diaphragms ? | le voile · les voiles ? | la lastra · le lastre ? |
 | die Scherfestigkeit · die Scherfestigkeiten | shear strength · shear strengths | la résistance au cisaillement · les résistances au cisaillement | la resistenza al taglio · le resistenze al taglio |
 | die Schlankheit · die Schlankheiten | slenderness | l’élancement · les élancements | la snellezza · le snellezze |
+| das Schlitzblech · die Schlitzbleche | slotted-in plate · slotted-in plates ? | la tôle insérée · les tôles insérées ? | la lamiera interna · le lamiere interne ? |
 | der Schnee · die Schnee | snow ? | la neige · les neiges ? | la neve · le nevi ? |
 | der Schneefang · die Schneefänge | snow guard · snow guards ? | le pare-neige · les pare-neige ? | il paraneve · i paraneve ? |
 | die Schneelast · die Schneelasten | snow load · snow loads ? | la charge de neige · les charges de neige ? | il carico da neve · i carichi da neve ? |
@@ -245,6 +248,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Spannweite · die Spannweiten | span · spans | la portée · les portées | la luce · le luci |
 | der Spitzendruck · die Spitzendrücke | base resistance · base resistances ? | la résistance de pointe · les résistances de pointe ? | la resistenza alla punta · le resistenze alla punta ? |
 | der Stab · die Stäbe | member · members ? | la barre · les barres | l’asta · le aste ? |
+| der Stabdübel · die Stabdübel | dowel · dowels ? | la broche · les broches ? | lo spinotto · gli spinotti ? |
 | der Stabdurchmesser · die Stabdurchmesser | bar diameter · bar diameters ? | le diamètre de barre · les diamètres de barre | il diametro della barra · i diametri delle barre |
 | der Stahlbeton · die Stahlbetone | reinforced concrete · reinforced concretes | le béton armé · les bétons armés | il calcestruzzo armato · i calcestruzzi armati ? |
 | der Stahlpilz · die Stahlpilze | steel shearhead · steel shearheads ? | la tête de poinçonnement en acier · les têtes de poinçonnement en acier ? | il fungo in acciaio · i funghi in acciaio ? |
@@ -277,6 +281,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Verhaltensbeiwert · die Verhaltensbeiwerte | behaviour factor · behaviour factors ? | le coefficient de comportement · les coefficients de comportement ? | il fattore di comportamento · i fattori di comportamento ? |
 | der Verputz · die Verputze | plaster · plasters ? | l’enduit · les enduits ? | l’intonaco · gli intonaci ? |
 | die Verschiebung · die Verschiebungen | displacement · displacements ? | le déplacement · les déplacements ? | lo spostamento · gli spostamenti ? |
+| die Vollgewindeschraube · die Vollgewindeschrauben | fully threaded screw · fully threaded screws ? | la vis à filetage total · les vis à filetage total ? | la vite a tutto filetto · le viti a tutto filetto ? |
 | die Vorlage · die Vorlagen | template · templates | le modèle · les modèles ? | il modello · i modelli ? |
 | die Vorspannung · die Vorspannungen | prestressing ? | la précontrainte · les précontraintes ? | la precompressione · le precompressioni |
 | die Wand · die Wände | wall · walls | la paroi · les parois ? | la parete · le pareti |
@@ -562,6 +567,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Herleitung**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; Keine Quelle gefunden. «dérivation» meint vor allem das Ableiten (Mathematik); Alternativen «détail du calcul», «démonstration».
 - **Herleitung**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Keine Quelle gefunden. Alternativen «passaggi di calcolo», «derivazione» (eher mathematisch).
 - **Hinweis**, Français: Microsoft zeigt das Etikett selbst als «Notes»; «note» (f) ist ebenso möglich.
+- **Hirnholz**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Hirnholz**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Hirnholz**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Holz**, English: nicht nachgeschlagen, aus dem Fachgebrauch; Wikidata: «wood»; für den Baustoff im britischen und Eurocode-Gebrauch «timber».
 - **Holz**, Français: SIA-265-Titel «Construction en bois» nur im Suchauszug (CRB, Lignum; PDF nicht geöffnet).
 - **Holz**, Italiano: SIA-265-Titel «Costruzioni di legno» nur im Suchauszug (CRB; PDF nicht geöffnet). Plural «legni» selten.
@@ -711,6 +719,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Querschnittskern**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «core of the section»
 - **Querschnittskern**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Querschnittskern**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «nucleo centrale d’inerzia»
+- **Querzug**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Querzug**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Querzug**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Rahmen**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Rahmen**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; in Frankreich üblich «portique» (m); Schweizer Quelle nicht gelesen
 - **Rahmen**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
@@ -737,6 +748,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Scheibe**, English: nicht nachgeschlagen, aus dem Fachgebrauch; kein einheitlicher Begriff; Alternativen «plate loaded in its plane», «deep beam» (Wandscheibe), «wall»
 - **Scheibe**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; Alternativen «paroi» (Schweiz, Wandscheibe), «poutre-cloison» (wandartiger Träger); «voile» auch Schale
 - **Scheibe**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; «lastra» (in der Ebene belastet) gegenüber «piastra» (Biegung) ist Lehrbuchgebrauch; keine gelesene Quelle
+- **Schlitzblech**, English: nicht nachgeschlagen; auch «slotted-in steel plate»
+- **Schlitzblech**, Français: nicht nachgeschlagen; auch «plaque en âme» oder «ferrure intérieure»
+- **Schlitzblech**, Italiano: nicht nachgeschlagen; auch «piastra a scomparsa»
 - **Schnee**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Schnee**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Schnee**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -787,6 +801,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Spitzendruck**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Stab**, English: nicht nachgeschlagen, aus dem Fachgebrauch; Wikidata-Label «bar»; im Rahmentragwerk Eurocode-üblich «member»
 - **Stab**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff; Alternative «elemento»
+- **Stabdübel**, English: nicht nachgeschlagen, aus dem Fachgebrauch (EN 1995: dowels)
+- **Stabdübel**, Français: nicht nachgeschlagen, aus dem Fachgebrauch (EN 1995: broches)
+- **Stabdübel**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch (EN 1995: spinotti); vor «sp» lo, uno, gli
 - **Stabdurchmesser**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Stahlbeton**, Italiano: in Italien auch «cemento armato»; Schweiz «calcestruzzo» (SIA 262 it)
 - **Stahlpilz**, English: nicht nachgeschlagen, aus dem Fachgebrauch; kein Normbegriff; auch «shearhead»
@@ -864,6 +881,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Verschiebung**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Verschiebung**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Verschiebung**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Vollgewindeschraube**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Vollgewindeschraube**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Vollgewindeschraube**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Vorlage**, Français: «modèle» heisst in Statiksoftware auch das Rechenmodell; Dlubal schreibt darum «modèle type». Alternative «gabarit».
 - **Vorlage**, Italiano: «modello» heisst auch das Rechenmodell; Alternative «template» (m, invariabel).
 - **Vorspannung**, English: nicht nachgeschlagen, aus dem Fachgebrauch; Für die Kraft selbst auch «prestress» (Eurocode: «prestressing force»).
@@ -989,6 +1009,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 Anhang I): Stützstreifen (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994 9): Blechverbunddecke (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994): Verbundstütze (en)
+- gängige Fachsprache im Holzbau, keine Online-Quelle gelesen: Hirnholz (en), Hirnholz (fr), Hirnholz (it), Querzug (en), Querzug (fr), Querzug (it), Schlitzblech (en), Schlitzblech (fr), Schlitzblech (it), Stabdübel (en), Stabdübel (fr), Stabdübel (it), Vollgewindeschraube (en), Vollgewindeschraube (fr), Vollgewindeschraube (it)
 - Graitec FR, méthode des bandes: Stützstreifen (fr)
 - hilti.ch, Leitfaden Durchstanzen SIA 262 fr/it (Suchauszug): Nachweisschnitt (fr), Nachweisschnitt (it)
 - https://api3.geo.admin.ch/rest/services/api/MapServer?searchText=gefahren&lang=en (Ebenen FOEN, SIA 261): Erdbebenzone (en)

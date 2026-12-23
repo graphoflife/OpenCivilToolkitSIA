@@ -1,5 +1,5 @@
 ---
-erzeugt: e64f5d7fc67f
+erzeugt: 901929ffdbed
 art: modul
 tags: [modul]
 ---
@@ -531,7 +531,9 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.unbewehrt]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.speicher]]

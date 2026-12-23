@@ -1,5 +1,5 @@
 ---
-erzeugt: 00a93dc74e81
+erzeugt: e03faa5ccd8c
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -12,9 +12,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Beton]] · 8
 - [[Betonstahl]] · 3
 - [[Baustahl]] · 3
+- [[Holz]] · 3
 - [[Flüssigkeit]] · 1
 - [[Spannstahl]] · 2
-- [[Holz]] · 3
 - [[Profilblechstahl]] · 3
 
 **Platte**
@@ -62,13 +62,16 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Verbindungen**
 
-- [[Verbindungen]] · 2
+- [[Verbindungen]] · 7
 - [[Abscheren der Schrauben]] · 5
-- [[Lochleibung]] · 5
+- [[Lochleibung]] · 6
 - [[Riss durch die Löcher]] · 8
 - [[Spannung im Blech]] · 4
 - [[Kehlnaht]] · 6
+- [[Stabdübel im Holz]] · 18
+- [[Holz im Anschluss]] · 10
 - [[Steg am Blech]] · 2
+- [[Querzug im Holz]] · 3
 
 **Grundbruch**
 
@@ -182,6 +185,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ausmitte, bezogen auf den Kern des Rechtecks]] · $\eta_K$
 - [[Ausnützung, linear zusammengezählt]] · $\eta_{w,net}$
 - [[Ausnutzungsgrad einer Wand aus Mauerwerk im Brand]] · $\eta_{fi}$
+- [[Ausreissen aus Brettschichtholz, auf Abscheren]] · $R_{v,d}$
+- [[Ausreissen aus dem Holz, auf Zug]] · $R_{t,d}$
 - [[Ausreissen eines Blocks]] · $R_{Rd,w,b}$
 - [[Äusserer Widerstand auf Druck]] · $R_{a,k}$
 - [[Äusserer Widerstand auf Zug]] · $R_{a,k,Z}$
@@ -203,6 +208,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Beiwert für die Dicke]] · $k_t$
 - [[Beiwert k_e]] · $k_e$
 - [[Beiwert k_r]] · $k_r$
+- [[Beiwert mehrerer Stabdübel hintereinander]] · $k_{red}$
 - [[Beiwert zur Berücksichtigung der Festigkeitsminderung]] · $\eta_{fc}$
 - [[Beiwert ε der Grenzschlankheiten]]
 - [[Beiwert η der Momentenverteilung beim Kippen]] · $\eta$
@@ -273,6 +279,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Biegewiderstand bis zum ersten Fliessen]] · $M_{y,Rd}^{+}$
 - [[Biegewiderstand des Brettschichtholzes]] · $M_{y,Rd}$
 - [[Biegewiderstand eines Holzquerschnitts]] · $M_{z,Rd}$
+- [[Biegewiderstand eines Restquerschnitts aus Holz]] · $M_{Rd}$
 - [[Biegewiderstand im Stützstreifen]] · $m_{Rd,x}$
 - [[Biegung im Holz]]
 - [[Biegung im Nettoquerschnitt]] · $M_{Rd,net}$
@@ -309,6 +316,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druck im Holz, ohne Knicken]]
 - [[Druck in der Fuge]] · $\sigma_d$
 - [[Druck und Biegung am wirksamen Querschnitt im Stab]]
+- [[Druck und Biegung im Restquerschnitt aus Holz]] · $\eta_{net}$
 - [[Druck und zweiachsige Biegung im doppelsymmetrischen I-Stab]]
 - [[Druck und zweiachsige Biegung im Stab]]
 - [[Druckfestigkeit des unbewehrten Betons]] · $f_{cd,red}$
@@ -393,6 +401,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Flächenträgheitsmoment eines U-Profils mit parallelen Flanschen um y]] · $I_{y}$
 - [[Flächenträgheitsmoment eines U-Profils mit parallelen Flanschen um z]] · $I_{z}$
 - [[Fliessdehnung]] · $\varepsilon_{yd}$
+- [[Fliessmoment eines Stabdübels]] · $M_{u,k}$
 - [[Form- und Tiefenfaktor des Pfahlfusses]] · $X$
 - [[Formfaktor s_c]] · $s_c$
 - [[Formfaktor s_q]] · $s_q$
@@ -448,12 +457,20 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Halbe Querkraft für das Verformungsvermögen]] · $V_d / 2$
 - [[Hebel des Moments am Pfahlkopf]] · $e$
 - [[Hebelarm am Fahnenblech]] · $z$
+- [[Hebelarm am Schlitzblech]] · $z$
 - [[Hebelarm der inneren Kräfte]] · $z$
 - [[Hilfsgrösse der Nulllinie]] · $\rho$
 - [[Hilfswert beim Knicken von Holz]] · $k_y$
+- [[Hilfswert eines dünnen Seitenholzes]] · $k_{\beta,1}$
+- [[Hilfswert eines Mittelholzes]] · $k_{\beta,2}$
+- [[Hilfswert eines Seitenholzes]] · $k_{\beta,1}$
+- [[Hilfswerte aller Scherfugen, ein Blech]] · $\Sigma k_\beta$
+- [[Hilfswerte aller Scherfugen, mehrere Bleche]] · $\Sigma k_\beta$
 - [[Höhe der Distanzhalter]] · $h_{Dist}$
 - [[Höhe eines Fahnenblechs]] · $h_p$
 - [[Höhenbeiwert des Brettschichtholzes]] · $k_h$
+- [[Holzdicke für vollen Widerstand]] · $t_{1,2}$
+- [[Holzdicke, ab der ein Stabdübel sich biegt]] · $t_{1,1}$
 - [[Ideelle Kippspannung]] · $\sigma_{cr,D}$
 - [[Ideelles Kippmoment]] · $M_{cr}$
 - [[Innerer Hebelarm]] · $z$
@@ -498,6 +515,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Krümmungsbeiwert der Spannungs-Dehnungs-Beziehung]] · $k_{\sigma}$
 - [[Kürzere Seite eines Rechtecks]] · $t_{\text{Q1}}$
 - [[Kürzester Abstand zur Resistenzlinie]] · $a$
+- [[Lage der Stabdübel in der Höhe]] · $a/h$
 - [[Lage des Punktes längs B]] · $y_K$
 - [[Lage des Punktes längs L]] · $x_K$
 - [[Lage des Punktes quer zum Streifen]] · $y_M$
@@ -518,8 +536,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Lineares Zusammenwirken im Stahlquerschnitt]]
 - [[Linearisierte Fliessbedingung]]
 - [[Lochleibung unter schräger Kraft]] · $\eta_w$
+- [[Lochleibungsfestigkeit längs der Faser]] · $f_{h,0,k}$
+- [[Lochleibungsfestigkeit quer zur Faser]] · $f_{h,90,k}$
+- [[Lochleibungsfestigkeit schräg zur Faser]] · $f_{h,\alpha,k}$
 - [[Lochleibungswiderstand]] · $F_{b,Rd,w,x}$
 - [[Lochleibungswiderstand bei kleinem Lochabstand]] · $F_{b,Rd,w,z}$
+- [[Lochleibungswiderstand, obere Grenze]] · $F_{b,Rd,p,x}$
 - [[Lotrechte Kraft der geneigten Spannglieder]] · $V_p$
 - [[Mantelreibung drainiert]]
 - [[Mantelreibung undrainiert]]
@@ -532,6 +554,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Minderung durch grosse Querkraft]] · $\rho_{z}$
 - [[Mindestbreite eines Pfeilers aus Mauerwerk im Brand]] · $b_{min}$
 - [[Mindestdicke einer tragenden Wand aus Mauerwerk]] · $t_{min}$
+- [[Mittelholz zwischen Schlitzblechen]] · $t_2$
 - [[Mittelwert der Zylinderdruckfestigkeit]] · $f_{cm}$
 - [[Mittelwert des Elastizitätsmoduls]] · $E_{cm}$
 - [[Mittelwert des Schubmoduls]] · $G_{cm}$
@@ -565,6 +588,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Normalkraft mit der Längszugkraft der Bügel]] · $N_{Ed,V}$
 - [[Normalkraftniveau eines Pfeilers]] · $n_d$
 - [[Normalkraftwiderstand eines Pfeilers aus Mauerwerk]] · $N_{xRd}$
+- [[Normalkraftwiderstand eines Restquerschnitts aus Holz]] · $N_{Rd}$
 - [[Normalkraftwiderstand eines Stahlquerschnitts]] · $N_{Rd}^{+}$
 - [[Normalspannung im Holz]] · $\sigma_{t,0,d}$
 - [[Normalspannung im Rechteck]] · $\sigma_{Ed}$
@@ -612,6 +636,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querschnittsfläche der Auflast]] · $A_A$
 - [[Querschnittsfläche des Fundaments]] · $A_F$
 - [[Querschnittsparameter einer Verbundstütze]] · $\delta$
+- [[Querzug an einem Queranschluss]] · $F_{t,90,Ed}$
 - [[Radius des Bewehrungskreises]] · $r_s$
 - [[Rand des Kerns]] · $\eta_{K,gr}$
 - [[Randzugdehnung einer Wand aus Mauerwerk]] · $\varepsilon_{x,max}$
@@ -632,6 +657,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Relative Schlankheit beim Kippen von Holz]] · $\lambda_{rel,m}$
 - [[Relative Schlankheit beim Knicken von Holz]] · $\lambda_{rel,y}$
 - [[Relative Steifigkeit]] · $K$
+- [[Restquerschnitt eines Holzes mit Schlitzblechen]] · $A_{net}$
 - [[Resultierende des Erddrucks und ihr Angriffspunkt]]
 - [[Resultierende in einer Kehlnaht]] · $F_{Ed}$
 - [[Rippenbreite einer Blechverbunddecke]] · $b_0$
@@ -689,12 +715,14 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schubwiderstand eines Kopfbolzendübels]] · $P_{Rd}$
 - [[Schubwiderstand eines Kopfbolzendübels – Betonstauchung]] · $P_{Rd,c}$
 - [[Schubwiderstand eines Kopfbolzendübels – Versagen des Dübels]] · $P_{Rd,s}$
+- [[Schubwiderstand eines Restquerschnitts aus Holz]] · $V_{Rd}$
 - [[Schubwiderstand neben Torsion im Holz]] · $\tau_{Rd}$
 - [[Schwerpunkt der zusammengefassten Lage]] · $z_{2,x}$
 - [[Schwerpunkt eines T-Querschnitts]] · $z_{S}$
 - [[Schwerpunkt eines U-Profils mit geneigten Flanschen]] · $e_{y}$
 - [[Schwerpunkt eines U-Profils mit parallelen Flanschen]] · $e_{y}$
 - [[Seite der Verteilfläche]] · $a_1$
+- [[Seitenholz neben Schlitzblechen]] · $t_1$
 - [[Setzung aus Erstbelastung]] · $s_E$
 - [[Setzung aus Wiederbelastung]] · $s_W$
 - [[Setzung einer Teilschicht]]
@@ -779,6 +807,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Vergrösserungsfaktor einer Verbundstütze]] · $k_{y}$
 - [[Verhältnisse ohne Einheiten]]
 - [[Versatz – Moment der Querkraftanteile um den Schwerpunkt]] · $\Delta T$
+- [[Verschiebungsmodul eines Anschlusses mit Stabdübeln]] · $K_{ser}$
+- [[Verschiebungsmodul eines Stabdübels, Stahl–Holz]] · $K_{ser,1}$
 - [[Verschmierte Stahlfläche aus Stäben]]
 - [[Volumen]] · $V_F$
 - [[Volumen der Auflast]] · $V_A$
@@ -801,6 +831,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstand einer Wand (Fachwerk, ihre Länge l als Hebelarm)]]
 - [[Widerstand einer Wand im Geländebruch]]
 - [[Widerstand eines Pfeilers gegen Gleiten]] · $V_{Rd}$
+- [[Widerstand eines Stabdübels im Holz]] · $R_d$
 - [[Widerstand eines Sturzauflagers]] · $R_{Rd}$
 - [[Widerstand im normierten Diagramm]] · $\bar{R}_{d,x}$
 - [[Widerstand in der Richtung der Einwirkung]] · $M_{Rd}$
@@ -810,6 +841,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Winddruck auf eine Fläche]] · $q_{ek,\mathrm{A}}$
 - [[Windkraft auf das Gebäude]] · $Q_{k,1}$
 - [[Winkel der Einbindetiefe]] · $\vartheta_t$
+- [[Winkel zwischen Kraft und Faser]] · $\alpha$
 - [[Wirksame Breite der Sohle]] · $b'$
 - [[Wirksame Durchbiegung]] · $w_{eff}$
 - [[Wirksame Höhe ohne Abzug]] · $d_v^{+}$
@@ -841,7 +873,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-216 von 689 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+220 von 718 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
@@ -946,11 +978,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Hebel des Moments am Pfahlkopf]] · [[opencivil.pfahl.quer#AeussererQuerwiderstand|AeussererQuerwiderstand._querkraft]]
 - [[Hilfsgrösse der Nulllinie]] · [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Höhe der Distanzhalter]] · [[opencivil.querschnitt.lagenaufbau#Lagenaufbau._kennzahlen|Lagenaufbau._kennzahlen]]
-- [[Höhe eines Fahnenblechs]] · [[opencivil.verbindungen.arten.fahnenblech#schreiben|schreiben]]
+- [[Höhe eines Fahnenblechs]] · [[opencivil.verbindungen.arten.fahnenblech#Fahnenblech.form_schreiben|Fahnenblech.form_schreiben]]
 - [[Innerer Hebelarm]] · [[opencivil.fundament.gemeinsam#biegewiderstand_schreiben|biegewiderstand_schreiben]], [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Kennwerte eines Profilblechs]] · [[opencivil.nachweis.qa_blechverbund#KennzahlenBlechQA._form|KennzahlenBlechQA._form]]
 - [[Kraft der Bewehrung]] · [[opencivil.fundament.konstruktiv#gegen_risskraft|gegen_risskraft]]
-- [[Kraft einer Schraube]] · [[opencivil.verbindungen.nachweise#Abscheren.fall|Abscheren.fall]]
+- [[Kraft einer Schraube]] · [[opencivil.verbindungen.nachweise#Abscheren.fall|Abscheren.fall]], [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.im_holz|Stabduebeltrag.im_holz]]
 - [[Kraft im Beton bei voller Verdübelung]] · [[opencivil.nachweis.qa_verbund#VerbundBiegungQA._verduebelung|VerbundBiegungQA._verduebelung]]
 - [[Kräfte an der Sohle einer Stützmauer]] · [[opencivil.stuetzmauer.herleitung#_sohlen|_sohlen]]
 - [[Kräfte mal Hebelarm um die halbe Höhe]] · [[opencivil.nachweis.handrechnung#Handrechnung._groesste_zugkraft|Handrechnung._groesste_zugkraft]]
@@ -958,10 +990,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kreis im Knoten eines I-Profils]] · [[opencivil.stahlprofile.formen]]
 - [[Kürzere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
 - [[Kürzester Abstand zur Resistenzlinie]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
+- [[Lage der Stabdübel in der Höhe]] · [[opencivil.verbindungen.nachweise_holz#Querzug.im_holz|Querzug.im_holz]]
 - [[Längere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
 - [[Lichter Abstand]] · [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 - [[Lichter Abstand einer Lage]] · [[opencivil.nachweis.konstruktive_regeln#KonstruktiveRegeln._abstand|KonstruktiveRegeln._abstand]]
 - [[Lochleibung unter schräger Kraft]] · [[opencivil.verbindungen.nachweise#Lochleibung|Lochleibung._schraeg]]
+- [[Mittelholz zwischen Schlitzblechen]] · [[opencivil.verbindungen.arten.schlitzblech#Schlitzblech|Schlitzblech._teilung_schreiben]]
 - [[Mittelwert des Schubmoduls]] · [[opencivil.material.beton]]
 - [[Mittlere Pressung]] · [[opencivil.fundament.herleitung|_fall_schreiben]]
 - [[Moment an der Sohle]] · [[opencivil.fundament.herleitung#_sohlmoment|_sohlmoment]]
@@ -1015,6 +1049,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schwerpunkt eines T-Querschnitts]] · [[opencivil.stabwerk.querschnitte]]
 - [[Schwerpunkt eines U-Profils mit geneigten Flanschen]] · [[opencivil.stahlprofile.formen]]
 - [[Schwerpunkt eines U-Profils mit parallelen Flanschen]] · [[opencivil.stahlprofile.formen]]
+- [[Seitenholz neben Schlitzblechen]] · [[opencivil.verbindungen.arten.schlitzblech#Schlitzblech|Schlitzblech._teilung_schreiben]]
 - [[Spannung aus dem Moment an der Ecke, die zuerst reisst]] · [[opencivil.spannungsanalyse.riss#Bruttoriss._herleitung_rissnormalkraft|Bruttoriss._herleitung_rissnormalkraft]]
 - [[Spannung im ungerissenen Querschnitt]] · [[opencivil.nachweis.rissgroessen#protokoll_spannung_ungerissen|protokoll_spannung_ungerissen]]
 - [[Spannungsfunktion von Prandtl]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse.torsion_protokollieren|Querschnittsanalyse.torsion_protokollieren]]
@@ -1056,6 +1091,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstandsmoment bis zur weitesten Faser]] · [[opencivil.nachweis.qa_holz_werte#HolzwerteQA|HolzwerteQA._biegung]], [[opencivil.nachweis.qa_stahl#StahlBiegungQA._wirksam|StahlBiegungQA._wirksam]], [[opencivil.nachweis.qa_stahl_stabilitaet#_Herleitung._biegung|_Herleitung._biegung]]
 - [[Widerstandsmoment zum gezogenen Rand]] · [[opencivil.spannungsanalyse.riss#Bruttoriss.herleitung_riss|Bruttoriss.herleitung_riss]]
 - [[Widerstandsmoment zum gezogensten Betonpunkt]] · [[opencivil.nachweis.rissgroessen#protokoll_widerstandsmoment|protokoll_widerstandsmoment]]
+- [[Winkel zwischen Kraft und Faser]] · [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.im_holz|Stabduebeltrag.im_holz]]
 - [[Zerlegung eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Zugkraft der Bewehrung]] · [[opencivil.fundament.gemeinsam#biegewiderstand_schreiben|biegewiderstand_schreiben]]
 - [[Zulässige Dehnung]] · [[opencivil.nachweis.spannungsbegrenzung#Spannungsbegrenzung._protokoll_fliessen|Spannungsbegrenzung._protokoll_fliessen]]

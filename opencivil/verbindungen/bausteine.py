@@ -2,9 +2,10 @@
 opencivil/verbindungen/bausteine.py -- woraus eine Verbindung für ihre Nachweise besteht.
 
 VERANTWORTUNG:
-Schraubengruppe, gelochtes Blech, Blechschnitt, Kehlnaht und Steg, je mit dem,
-was ein Nachweis davon liest. Die Art einer Verbindung (:mod:`.arten`) stellt
-sie zusammen; die Nachweise (:mod:`.nachweise`) kennen nur sie, nie die Art.
+Schraubengruppe, gelochtes Blech, Blechschnitt, Kehlnaht, Steg und das Holz
+mit seinen Stabdübeln, je mit dem, was ein Nachweis davon liest. Die Art einer
+Verbindung (:mod:`.arten`) stellt sie zusammen; die Nachweise
+(:mod:`.nachweise`, :mod:`.nachweise_holz`) kennen nur sie, nie die Art.
 
 DAS REISSEN EINES BLECHS:
 Ein Blech reisst entlang einer Linie (:class:`Linie`): ihre Länge, weniger
@@ -19,10 +20,12 @@ so heissen seine Kennwerte in den Eingaben, ``f_u_blech``.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import NamedTuple, Optional, Tuple
+from typing import List, NamedTuple, Optional, Tuple, Union
 
+from opencivil.core.sprache import T
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild
 from opencivil.verbindungen.mittel.schraube import Schraube
+from opencivil.verbindungen.mittel.stabduebel import Holzlagen, Stabduebel
 
 
 class Linie(NamedTuple):
@@ -69,11 +72,27 @@ class Lochblech:
     """Die Höhe, wo das Blech in der Lochreihe auch das Moment der Schrauben trägt."""
 
 
+def risse_am_ende(bild: Schraubenbild, e: float, hoehe: float,
+                  scherlinie: float) -> Tuple[Riss, ...]:
+    """
+    Wie ein Blech am Ende reisst, durch das die Schrauben ``bild`` gehen:
+    unter V durch die Lochreihe über seine ``hoehe`` oder als Block mit der
+    ``scherlinie``, unter N als Block. ``e`` ist der Rand hinter der letzten
+    Spalte.
+    """
+    n, m, quer = bild.reihen, bild.spalten, bild.breite + e
+    return (Riss("v", T("Schub durch die Lochreihe"), True, schub=Linie(hoehe, n)),
+            Riss("b", T("ein Block reisst aus, unter V"), True,
+                 zug=Linie(quer, m - 0.5), schub=Linie(scherlinie, 0.0)),
+            Riss("N", T("ein Block reisst aus, unter Zug"), False,
+                 zug=Linie(bild.hoehe, n - 1.0), schub=Linie(2.0 * quer, 0.0)))
+
+
 @dataclass(frozen=True)
 class Schraubengruppe:
-    """Schrauben, die zusammen eine Kraft übertragen, einschnittig durch ihre Bleche."""
+    """Schrauben oder Stabdübel, die zusammen eine Kraft übertragen, und die Bleche daran."""
 
-    schraube: Schraube
+    schraube: Union[Schraube, Stabduebel]
     bild: Schraubenbild
     bleche: Tuple[Lochblech, ...]
 
@@ -106,11 +125,85 @@ class Steg:
     hoehe: float
 
 
+@dataclass(frozen=True)
+class Holzanschluss:
+    """
+    Das Ende eines Holzes, in das Bleche geschlitzt sind, mit seinen
+    Stabdübeln. Die Schlitze gehen über die ganze Höhe.
+    """
+
+    stift: Stabduebel
+    bild: Schraubenbild
+    lagen: Holzlagen
+    h: float
+    versatz: float
+    """Wie weit die Mitte der Stabdübel über der Achse des Holzes liegt."""
+
+    a_3: float
+    """Von der vordersten Spalte bis zum Hirnholz."""
+
+    laubholz: bool
+    brettschicht: bool
+    verstaerkt: bool
+    """Ob eine Verstärkung den Querzug aufnimmt."""
+
+    @property
+    def hoehen(self) -> List[float]:
+        """Die Lage der Reihen über der Achse des Holzes, von oben nach unten."""
+        oben = self.versatz + self.bild.hoehe / 2.0
+        return [oben - j * self.bild.p_1 for j in range(self.bild.reihen)]
+
+    @property
+    def raender(self) -> Tuple[float, float]:
+        """Von der obersten Reihe zum oberen Rand und von der untersten zum unteren."""
+        return self.h / 2.0 - self.hoehen[0], self.h / 2.0 + self.hoehen[-1]
+
+    @property
+    def A_net(self) -> float:
+        """Ohne die Schlitze und ohne die Löcher einer Spalte."""
+        return self.lagen.dicke * (self.h - self.bild.reihen * self.stift.d)
+
+    @property
+    def schwerpunkt(self) -> float:
+        """Wie weit der Schwerpunkt des Restquerschnitts über der Achse des Holzes liegt."""
+        loecher = self.lagen.dicke * self.stift.d
+        return -loecher * sum(self.hoehen) / self.A_net
+
+    @property
+    def W_net(self) -> float:
+        """Das Widerstandsmoment des Restquerschnitts, an seiner weitesten Faser."""
+        d, z_s = self.stift.d, self.schwerpunkt
+        I = self.lagen.dicke * (self.h ** 3 / 12.0 + self.h * z_s ** 2 - sum(
+            d ** 3 / 12.0 + d * (z - z_s) ** 2 for z in self.hoehen))
+        return I / (self.h / 2.0 + abs(z_s))
+
+    def schnitte(self, s: Schnittkraefte) -> List[Schnittkraefte]:
+        """
+        Was im Holz selbst wirkt, je gleich hinter einer Spalte, vom Hirnholz
+        her: bis dahin haben die Stabdübel ihre Kräfte abgegeben. Aus den
+        Kräften ``s`` im Schwerpunkt der Stabdübel, M um die Achse des Holzes.
+        """
+        kraefte = self.bild.kraefte(s)
+        heraus = []
+        for x in sorted({round(k.x, 9) for k in kraefte}):
+            bis = [k for k in kraefte if k.x < x + 1e-6]
+            heraus.append(Schnittkraefte(
+                sum(k.F_x for k in bis), -sum(k.F_z for k in bis),
+                -sum(k.F_z * (x - k.x) + k.F_x * (k.z + self.versatz) for k in bis)))
+        return heraus
+
+
 class Wirkung(NamedTuple):
-    """Was eine Kombination in den Schrauben und an der Naht bewirkt."""
+    """
+    Was eine Kombination bewirkt: in den Schrauben und an der Naht, wo die
+    Bleche weitergehen -- von mehreren gleichen Blechen im am stärksten
+    belasteten --, und, wo Stabdübel in einem Holz stecken, in ihnen allen
+    zusammen.
+    """
 
     schrauben: Schnittkraefte
     naht: Schnittkraefte
+    holz: Optional[Schnittkraefte] = None
 
 
 @dataclass(frozen=True)
@@ -119,5 +212,6 @@ class Bausteine:
 
     gruppe: Schraubengruppe
     schnitt: Blechschnitt
-    naht: Nahtpaar
+    naht: Optional[Nahtpaar] = None
     steg: Optional[Steg] = None
+    holz: Optional[Holzanschluss] = None

@@ -282,7 +282,7 @@ SAETZE: Dict[str, str] = {
         "Als Dübel unter der Gleitfläche, wie ein Pfahl quer zu seiner Achse: aus dem "
         "Erdwiderstand und dem Biegewiderstand M_Rd, höchstens V_Rd"):
         (
-            "Come spinotto sotto [Gleitfläche:il], come [Pfahl:un] sollecitato trasversalmente al "
+            "Come perno sotto [Gleitfläche:il], come [Pfahl:un] sollecitato trasversalmente al "
             "suo [Achse:sg]: [Erdwiderstand:dal] e [Biegewiderstand:dal] M_Rd, al massimo V_Rd"),
     (
         "Eine Böschung oder freie Schwergewichtsmauer mit der grösseren Verschiebung der Tabelle "
@@ -599,7 +599,7 @@ SAETZE: Dict[str, str] = {
         "nachgeschlagen. Mit langem Fuss und gleichförmigem p_d ist S_d = √(2 · p_d · M_Rd), wie "
         "im Buch. Von Hand eingegeben ist ΔR_d = R_d."):
         (
-            "Sotto [Gleitfläche:il], [Wand:un] agisce come uno spinotto, libera di ruotare in "
+            "Sotto [Gleitfläche:il], [Wand:un] agisce come un perno, libera di ruotare in "
             "corrispondenza di essa: S_d è la sua [Bruch:sg] più facile – ruota come un tutto, si "
             "piega in [Gelenk:un] dove [Moment:il] raggiunge M_Rd, oppure si sposta. e_p ed e_a "
             "secondo Rankine, senza attrito d’interfaccia, con γ_M = {GAMMA_M:.1f} e η = "
@@ -769,7 +769,7 @@ SAETZE: Dict[str, str] = {
         "{d.bruch.H:.1f} kN/m. Mit V_Rd = {w.V_Rd:.1f} kN/m hält sie ΔR_d = min(S_d; V_Rd) = "
         "{h.delta_R:.1f} kN/m."):
         (
-            "{kreuzt}, {tief}. Come spinotto si rompe più facilmente così: {d.art}, S_d = "
+            "{kreuzt}, {tief}. Come perno si rompe più facilmente così: {d.art}, S_d = "
             "{d.bruch.H:.1f} kN/m. Con V_Rd = {w.V_Rd:.1f} kN/m trattiene ΔR_d = min(S_d; V_Rd) = "
             "{h.delta_R:.1f} kN/m."),
     "{kreuzt}, {tief}. Sie {OHNE_BODEN}: ΔR_d = 0.":

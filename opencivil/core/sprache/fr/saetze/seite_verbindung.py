@@ -16,8 +16,6 @@ SAETZE: Dict[str, str] = {
     "Gelenk|fahnenblech": "[Gelenk:Sg]",
     "Lage am Träger": "Position sur [Träger:le]",
     "Lochreihen nebeneinander": "Files de trous côte à côte",
-    "Normalkraft im Träger, Zug positiv": "[Normalkraft:Sg] dans [Träger:le], positif en traction",
-    "Querkraft am Ende des Trägers": "[Querkraft:Sg] à l’extrémité [Träger:du]",
     "Welcher Teil der Schraube abschert": "Quelle partie [Schraube:du] est cisaillée",
     "Wie hoch das Blech am Träger sitzt": "À quelle hauteur [Blech:le] se trouve sur [Träger:le]",
     "Wie viele Schrauben nebeneinander stehen": "Combien de [Schraube:pl] se trouvent côte à côte",
@@ -29,4 +27,13 @@ SAETZE: Dict[str, str] = {
     "{traeger} an {tragend}": "{traeger} sur {tragend}",
     "Übliche oder eigene Abstände": "Distances usuelles ou propres",
     "In der Scherfuge": "Dans le plan de [Schub:sg]",
+    "Art der Verbindung": "Type d’assemblage",
+    "Moment am Gelenk, mit Zug unten positiv":
+        "[Moment:Sg] à [Gelenk:le], positif avec traction en bas",
+    "Normalkraft, Zug positiv": "[Normalkraft:Sg], traction positive",
+    "Querkraft am Gelenk": "[Querkraft:Sg] à [Gelenk:le]",
+    "Was verbunden wird": "Ce qui est assemblé",
+    "Was wird verbunden?": "Qu’est-ce qui est assemblé ?",
+    "Wie?": "Comment ?",
+    "Womit verbunden wird": "Comment on assemble",
 }

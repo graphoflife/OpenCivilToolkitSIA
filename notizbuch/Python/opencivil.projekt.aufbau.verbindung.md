@@ -1,5 +1,5 @@
 ---
-erzeugt: 5b57050a5435
+erzeugt: a1f9f5e492c9
 art: modul
 tags: [modul]
 ---
@@ -29,19 +29,21 @@ Die Verbindung des Kerns und ihre Nachweise – siehe Dateikopf.
 
 ## Konstanten
 
-- `FELDER = tuple((f'verbindung_{k.FELD}' for k in NACHWEISE))` – Die Felder ihrer Nachweise, in der Folge der Herleitung.
-- `STAEHLE = {'traeger': T('Stahl des Trägers'), 'tragend': T('Stahl des tragenden…` – Je Rolle eines Stahls, wie ihn die Maske nennt.
+- `FELDER = tuple((f'verbindung_{k.FELD}' for k in (am_blech.Abscheren, *am_holz.…` – Die Felder der Nachweise aller Arten, in der Folge der Herleitung: zuerst die Verbindungsmittel, dann das Holz, dann der Stahl.
+- `STOFFE = {'stahl_traeger': ('traeger', T('Stahl des Trägers')), 'stahl_tragend…` – Je Materialfeld des Eintrags die Rolle des Stoffs im Kern und wie ihn die Maske nennt.
 
 ## Braucht
 
 - [[opencivil.core.sprache]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_holz]]
 
 ## Gebraucht von
 

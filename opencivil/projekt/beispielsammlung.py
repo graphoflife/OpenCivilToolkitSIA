@@ -515,6 +515,10 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             T("Ein IPE 300 an einer HEA 200: ein Fahnenblech 200 × 10 mm, drei Schrauben M20 8.8 "
               "und beidseits eine Kehlnaht von 7 mm, 100 kN Querkraft. Am knappsten sind die "
               "Schrauben, dicht gefolgt vom Loch im Steg des Trägers. Erfüllt."))),
+        Beispiel(T("Zugstab am Schlitzblech"), START, (
+            T("Ein Stab 160 × 240 mm aus Brettschichtholz GL24h an einem Blech von 8 mm im "
+              "Schlitz, mit zwölf Stabdübeln ⌀12, 110 kN Zug. Am knappsten sind die Stabdübel. "
+              "Erfüllt."))),
         Beispiel(T("Nebenträger am Hauptträger"), PRUEF, (
             T("Ein IPE 360 am Steg eines IPE 500. Der Nebenträger endet vor den Flanschen, darum "
               "ist das Blech lang; zwei Lochreihen tragen das Moment, das daraus entsteht. "
@@ -535,6 +539,34 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
                            "Spannung im Blech – Volle Last", "Kehlnaht – Volle Last")),
         Beispiel(T("Zu nah am Rand"), PRUEF, (
             T("Die Schrauben stehen nur 20 mm vom Ende des Blechs. So nah lässt die Norm sie "
+              "nicht zu: der Anschluss rechnet nicht, und im Bild steht das Mass rot."))),
+        Beispiel(T("Balken am Schlitzblech"), PRUEF, (
+            T("Vier Stabdübel übereinander tragen die Querkraft und das Moment bis zum Gelenk. Sie "
+              "reichen fast über die ganze Höhe, darum reisst das Holz nicht quer zur Faser auf. "
+              "Erfüllt."))),
+        Beispiel(T("Balken ohne Verstärkung"), PRUEF, (
+            T("Die Stabdübel sitzen nur im oberen Teil eines hohen Balkens. Die Querkraft reisst "
+              "das Holz quer zur Faser auf, und die Norm verlangt eine Verstärkung: der Querzug "
+              "bleibt grau.")),
+                 grau=("Querzug im Holz – Volle Last",)),
+        Beispiel(T("Balken mit Verstärkung"), PRUEF, (
+            T("Derselbe Balken mit Vollgewindeschrauben quer zur Faser. Ihr Widerstand von 20 kN "
+              "kommt aus dem Datenblatt und nimmt den Querzug allein auf. Erfüllt."))),
+        Beispiel(T("Knoten mit drei Blechen"), PRUEF, (
+            T("Drei Bleche und zwanzig Stabdübel ⌀16 in feuchtem Holz, mit Zug, Querkraft und "
+              "Moment. Im Anprall drückt der Stab: das Knicken der Bleche rechnet die App nicht, "
+              "es bleibt grau.")),
+                 grau=("Spannung im Blech – Anprall",)),
+        Beispiel(T("Ungleiche Teilung"), PRUEF, (
+            T("Zwei Bleche, die zu nah beieinander liegen: für ein so dünnes Holz dazwischen gibt "
+              "die Norm keine Formel, und die Stabdübel bleiben grau.")),
+                 grau=("Stabdübel im Holz – Volle Last",)),
+        Beispiel(T("Zu wenige Stabdübel"), PRUEF, (
+            T("Vier Stabdübel sollen 100 kN Zug tragen. Sie geben nach, und auch das Holz um sie "
+              "herum reisst aus.")),
+                 verfehlt=("Stabdübel im Holz – Volle Last", "Holz im Anschluss – Volle Last")),
+        Beispiel(T("Zu nah am Hirnholz"), PRUEF, (
+            T("Die vordersten Stabdübel stehen nur 50 mm vom Hirnholz. So nah lässt die Norm sie "
               "nicht zu: der Anschluss rechnet nicht, und im Bild steht das Mass rot."))),
     ),
     "erdbeben": (

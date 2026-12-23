@@ -1,5 +1,5 @@
 ---
-erzeugt: e691b7ccbdfc
+erzeugt: 67624b523336
 art: thema
 tags: [thema]
 ---
@@ -14,8 +14,8 @@ tags: [thema]
 4. [[Ausreissen eines Blocks]]
 5. [[Biegung im Nettoquerschnitt]]
 6. [[Erfüllungsgrad]]
-7. [[Ausnützung, linear zusammengezählt]]
-8. [[Zug im Nettoquerschnitt]]
+7. [[Zug im Nettoquerschnitt]]
+8. [[Ausnützung, linear zusammengezählt]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: f043a41e7e8a
+erzeugt: 112ea11ca9fb
 art: modul
 tags: [modul]
 ---
@@ -439,6 +439,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - `KN_PRO_M2 = Einheit('kN/m^2', SPANNUNG, 1000.0, latex='\\mathrm{kN}/\\mathrm{m}^{…`
 - `MN_PRO_M2 = Einheit('MN/m^2', SPANNUNG, 1000000.0, latex='\\mathrm{MN}/\\mathrm{m…` – Die M_E-Werte des Baugrunds – so stehen sie im geologischen Bericht.
 - `NM = Einheit('Nm', MOMENT, 1.0)`
+- `NMM = Einheit('Nmm', MOMENT, 0.001)`
 - `KNM = Einheit('kNm', MOMENT, 1000.0)`
 - `MNM = Einheit('MNm', MOMENT, 1000000.0)`
 - `KN_PRO_M = Einheit('kN/m', KRAFT_PRO_LAENGE, 1000.0, latex='\\mathrm{kN}/\\mathr…`
@@ -643,9 +644,12 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.stuetzmauer.unbewehrt]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
+- [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.balkendaten]]

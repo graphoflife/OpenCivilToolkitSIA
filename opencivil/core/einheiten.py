@@ -334,6 +334,8 @@ MN_PRO_M2 = Einheit("MN/m^2", SPANNUNG, 1e6, latex=r"\mathrm{MN}/\mathrm{m}^{2}"
 
 # Moment
 NM = Einheit("Nm", MOMENT, 1.0)
+# Das Fliessmoment eines Stabdübels kommt aus seiner empirischen Formel in Nmm.
+NMM = Einheit("Nmm", MOMENT, 1e-3)
 KNM = Einheit("kNm", MOMENT, 1e3)
 MNM = Einheit("MNm", MOMENT, 1e6)
 
@@ -394,7 +396,7 @@ EINHEITEN: Dict[str, Einheit] = {
         M2, CM2, MM2, M3, CM3, CM4, M4,
         N, KN, MN,
         PA, KPA, MPA, GPA, N_PRO_MM2, KN_PRO_M2, MN_PRO_M2,
-        NM, KNM, MNM,
+        NM, NMM, KNM, MNM,
         KN_PRO_M, N_PRO_MM, KNM_PRO_M, MM2_PRO_M, PRO_M,
         KNM2, KNM_PRO_RAD, MN_PRO_M, MNM_PRO_RAD, MNM2,
         KG, T, KG_PRO_M3, KN_PRO_M3, M_PRO_S2,

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0b810a6c96e0
+erzeugt: 99c75100eeee
 art: modul
 tags: [modul]
 ---
@@ -10,11 +10,11 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Der [[opencivil.projekt.verbindung#VerbindungEintrag|VerbindungEintrag]] als speicherbare Datenklasse: was verbunden
-wird – die Profile und ihre Stähle –, die Art der Verbindung und die
-Kombinationen. Die Masse je Art stehen in einem eigenen Teil unter dem Namen
-der Art, die Schrauben darin in einem [[opencivil.projekt.verbindung#SchraubenbildEintrag|SchraubenbildEintrag]]: ein
-Wechsel der Art deutet so keine Zahl um, und eine Art kann mehrere
-Schraubenbilder haben (Plan vom 2026-12-22). Gerechnet wird in
+wird – die Profile und ihre Stähle, das Holz –, die Art der Verbindung und
+die Kombinationen. Die Masse je Art stehen in einem eigenen Teil unter dem
+Namen der Art ([[opencivil.projekt.verbindung#Artteil|Artteil]]), die Schrauben oder Stabdübel darin in einem
+weiteren: ein Wechsel der Art deutet so keine Zahl um, und eine Art kann
+mehrere Schraubenbilder haben (Plan vom 2026-12-22). Gerechnet wird in
 [[opencivil.verbindungen]].
 
 
@@ -22,7 +22,8 @@ Schraubenbilder haben (Plan vom 2026-12-22). Gerechnet wird in
 
 Ein IPE 300 an einer HEA 200, ein Fahnenblech von 10 mm mit drei Schrauben
 M20 8.8 in Regelabständen und Kehlnähten von 6 mm, das Gelenk «beides»
-(Benutzer, 2026-12-22), V = 100 kN.
+(Benutzer, 2026-12-22), V = 100 kN. Ein Holz von 160 × 240 mm an einem
+Schlitzblech von 8 mm mit 3 × 4 Stabdübeln ⌀12 aus S235 in Regelabständen.
 
 ## Inhalt
 
@@ -39,6 +40,8 @@ Was die Verbindung überträgt, als Bemessungswerte der Tragsicherheit.
 - `name: str`
 - `V: float = bereich(100.0, heisst=T('Querkraft V'), einheit=KN)`
 - `N: float = bereich(0.0, heisst=T('Normalkraft N'), einheit=KN)` – Zug ist positiv.
+- `M: float = bereich(0.0, heisst=T('Moment M'), einheit=KNM)` – Mit Zug unten positiv – nur, wo die Art ein Moment trägt.
+- `stossartig: bool = False` – Nur beim Holz: ob die Einwirkung stossartig ist.
 - `aktiv: bool = True` – Ob die Kombination gerechnet wird. Ausgeschaltet bleibt sie stehen.
 
 #### VerbindungskombinationEintrag.fuer_den_kern
@@ -46,6 +49,38 @@ Was die Verbindung überträgt, als Bemessungswerte der Tragsicherheit.
 ```python
 def fuer_den_kern(self) -> Verbindungskombination
 ```
+
+### Artteil
+
+```python
+class Artteil(Beschreibung)
+```
+
+Die Masse einer Art, mit ihren Schrauben oder Stabdübeln in einem Teil davon.
+
+#### Artteil.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+Die Teile, deren Felder die Vorgaben der Art sind.
+
+#### Artteil.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+Die Wahlen der Art, wie der Kern sie nimmt.
+
+#### Artteil.regeln_der_art
+
+```python
+def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
+```
+
+Was am ganzen Eintrag nur für diese Art gilt – ohne eigene Regel nichts.
 
 ### SchraubenbildEintrag
 
@@ -73,7 +108,7 @@ Die Schrauben eines Anschlusses: welche, wie viele und wie sie stehen.
 
 ```python
 @dataclass
-class FahnenblechEintrag(Beschreibung)
+class FahnenblechEintrag(Artteil)
 ```
 
 Die Masse eines Fahnenblechs, mit seinen Schrauben.
@@ -88,6 +123,89 @@ Die Masse eines Fahnenblechs, mit seinen Schrauben.
 - `a_o: float = bereich(50.0, heisst=T('Abstand a_o'), einheit=MM, ab=0.0)` – Von der Oberkante des Trägers zum Blech – nur mit eigener Lage gebraucht.
 - `f_uE: float = bereich(510.0, heisst=T('Schweissgut f_uE'), einheit=N_PRO_MM2, ueber…`
 - `schrauben: SchraubenbildEintrag = teil(SchraubenbildEintrag, heisst=T('Schrauben'))`
+
+#### FahnenblechEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### FahnenblechEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+Mit Profilen, die es gibt ([[opencivil.projekt.verbindung#FahnenblechEintrag.regeln_der_art|regeln_der_art]]).
+
+#### FahnenblechEintrag.regeln_der_art
+
+```python
+def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
+```
+
+Beide Profile gibt es, und sie haben einen Steg zwischen zwei Flanschen.
+
+### StabduebelbildEintrag
+
+```python
+@dataclass
+class StabduebelbildEintrag(Beschreibung)
+```
+
+Die Stabdübel eines Anschlusses: welche, wie viele und wie sie stehen.
+
+- `VORGABEN = im_holz.VORGABEN_STABDUEBEL`
+- `groesse: Stabduebelgroesse = Stabduebelgroesse.D12`
+- `f_uk: float = bereich(360.0, heisst=T('Zugfestigkeit f_uk'), einheit=N_PRO_MM2, ueb…`
+- `reihen: int = bereich(3, heisst=T('Reihen übereinander'), ab=1, bis=20)`
+- `spalten: int = bereich(4, heisst=T('Stabdübel hintereinander'), ab=1, bis=20)`
+- `abstaende: im_holz.Abstandswahl = im_holz.Abstandswahl.REGEL`
+- `a_1: float = bereich(85.0, heisst=T('Abstand a_1'), einheit=MM, ueber=0.0)`
+- `a_2: float = bereich(50.0, heisst=T('Abstand a_2'), einheit=MM, ueber=0.0)`
+- `a_3: float = bereich(85.0, heisst=T('Abstand a_3'), einheit=MM, ueber=0.0)`
+
+### SchlitzblechEintrag
+
+```python
+@dataclass
+class SchlitzblechEintrag(Artteil)
+```
+
+Die Masse eines Holzes an Schlitzblechen, mit seinen Stabdübeln.
+
+- `VORGABEN = im_holz.VORGABEN_ANSCHLUSS`
+- `b: float = bereich(160.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `h: float = bereich(240.0, heisst=T('Höhe h'), einheit=MM, ueber=0.0)`
+- `feuchteklasse: Feuchteklasse = Feuchteklasse.EINS`
+- `u: float = bereich(20.0, heisst=T('Abstand u'), einheit=MM, ab=0.0)` – Vom Gelenk bis zum Hirnholz.
+- `bleche: im_holz.Blechzahl = im_holz.Blechzahl.EINS`
+- `t: float = bereich(8.0, heisst=T('Dicke t'), einheit=MM, ueber=0.0, bis=30.0)`
+- `s: float = bereich(10.0, heisst=T('Schlitz s'), einheit=MM, ueber=0.0)`
+- `teilung: im_holz.Teilung = im_holz.Teilung.REGEL`
+- `t_1: float = bereich(40.0, heisst=T('Seitenholz t_1'), einheit=MM, ueber=0.0)` – Nur mit eigener Teilung gebraucht, ab zwei Blechen.
+- `e_x: float = bereich(40.0, heisst=T('Randabstand e_x'), einheit=MM, ueber=0.0)`
+- `e_z: float = bereich(40.0, heisst=T('Randabstand e_z'), einheit=MM, ueber=0.0)`
+- `lage: im_holz.Duebellage = im_holz.Duebellage.MITTE`
+- `a_o: float = bereich(60.0, heisst=T('Abstand a_o'), einheit=MM, ueber=0.0)` – Von der Oberkante des Holzes zur obersten Reihe – nur mit eigener Lage gebraucht.
+- `verstaerkung: im_holz.Verstaerkung = im_holz.Verstaerkung.KEINE`
+- `R_90: float = bereich(10.0, heisst=T('Widerstand R_90'), einheit=KN, ueber=0.0)`
+- `datenblatt: str = ''` – Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt.
+- `stabduebel: StabduebelbildEintrag = teil(StabduebelbildEintrag, heisst=T('Stabdübel'))`
+
+#### SchlitzblechEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### SchlitzblechEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+Dazu, welche Ränder die Kombinationen beanspruchen: ohne eine zählen alle als beansprucht.
 
 ### VerbindungEintrag
 
@@ -104,13 +222,24 @@ Eine Verbindung – siehe Dateikopf.
 - `name: str`
 - `art: Verbindungsart = Verbindungsart.FAHNENBLECH`
 - `traeger: str = 'IPE 300'` – Das Profil des Trägers, der angeschlossen wird.
-- `stahl_traeger: str = materialfeld('baustahl')`
+- `stahl_traeger: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.FAHNENBLECH…`
 - `tragend: str = 'HEA 200'` – Das Profil, das ihn trägt: die Stütze oder der Hauptträger.
-- `stahl_tragend: str = materialfeld('baustahl')`
+- `stahl_tragend: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.FAHNENBLECH…`
 - `stahl_blech: str = materialfeld('baustahl')`
+- `holz: str = materialfeld('holz', wirkt=wenn('art', Verbindungsart.SCHLITZBLECH))`
 - `fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T('Fahnenblech'))`
+- `schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T('Schlitzblech'))`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)`
+
+#### VerbindungEintrag.artteil
+
+```python
+@property
+def artteil(self) -> Artteil
+```
+
+Die Masse der gewählten Art.
 
 #### VerbindungEintrag.regeln
 
@@ -118,7 +247,7 @@ Eine Verbindung – siehe Dateikopf.
 def regeln(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
-Beide Profile gibt es, und sie haben einen Steg zwischen zwei Flanschen.
+Was die Art verlangt – und ein Moment nur, wo sie eines trägt.
 
 #### VerbindungEintrag.wahlen
 
@@ -126,8 +255,7 @@ Beide Profile gibt es, und sie haben einen Steg zwischen zwei Flanschen.
 def wahlen(self) -> Dict[str, Any]
 ```
 
-Die Wahlen des Fahnenblechs, wie der Kern sie nimmt – mit Profilen,
-die es gibt ([[opencivil.projekt.verbindung#VerbindungEintrag.regeln|regeln]]).
+Die Wahlen der Art, wie der Kern sie nimmt.
 
 #### VerbindungEintrag.kernvorgaben
 
@@ -140,7 +268,7 @@ Je Feld der Vorgaben, das gilt, seine Zahl – eine feste kommt aus der Tabelle.
 #### VerbindungEintrag.form
 
 ```python
-def form(self) -> Form
+def form(self) -> Any
 ```
 
 Die Form aus den eingegebenen Zahlen – für das Bild, auch wo nichts rechnet.
@@ -176,13 +304,14 @@ Die Namen der Kombinationen: jeder einmal, sonst träfen sich ihre Nachweise.
 def kombination(self, name: str, **felder: Any) -> VerbindungskombinationEintrag
 ```
 
-Eine Kombination: `V` und `N` in kN, Zug positiv.
+Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
+- [[opencivil.material.holz]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]
 - [[opencivil.projekt.felder]]
@@ -193,8 +322,10 @@ Eine Kombination: `V` und `N` in kN, Zug positiv.
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.schraube]]
+- [[opencivil.verbindungen.mittel.stabduebel]]
 
 ## Gebraucht von
 

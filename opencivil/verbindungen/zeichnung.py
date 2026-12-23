@@ -27,8 +27,12 @@ class Rolle(Enum):
     TRAGEND = "tragend"
     TRAEGER = "traeger"
     BLECH = "blech"
+    HOLZ = "holz"
+    SCHLITZ = "schlitz"
     NAHT = "naht"
     SCHRAUBE = "schraube"
+    """Auch ein Stabdübel."""
+
     KANTE = "kante"
     VERDECKT = "verdeckt"
     ACHSE = "achse"

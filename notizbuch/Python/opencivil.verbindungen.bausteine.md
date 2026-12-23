@@ -1,5 +1,5 @@
 ---
-erzeugt: deb5b4edcb39
+erzeugt: 6368354e5a09
 art: modul
 tags: [modul]
 ---
@@ -9,9 +9,10 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Schraubengruppe, gelochtes Blech, Blechschnitt, Kehlnaht und Steg, je mit dem,
-was ein Nachweis davon liest. Die Art einer Verbindung ([[opencivil.verbindungen.arten|.arten]]) stellt
-sie zusammen; die Nachweise ([[opencivil.verbindungen.nachweise|.nachweise]]) kennen nur sie, nie die Art.
+Schraubengruppe, gelochtes Blech, Blechschnitt, Kehlnaht, Steg und das Holz
+mit seinen Stabdübeln, je mit dem, was ein Nachweis davon liest. Die Art einer
+Verbindung ([[opencivil.verbindungen.arten|.arten]]) stellt sie zusammen; die Nachweise
+([[opencivil.verbindungen.nachweise|.nachweise]], [[opencivil.verbindungen.nachweise_holz|.nachweise_holz]]) kennen nur sie, nie die Art.
 
 
 ## DAS REISSEN EINES BLECHS
@@ -78,6 +79,17 @@ Ein Blech, durch das die Schrauben gehen.
 - `risse: Tuple[Riss, ...]`
 - `hoehe: Optional[float] = None` – Die Höhe, wo das Blech in der Lochreihe auch das Moment der Schrauben trägt.
 
+### risse_am_ende
+
+```python
+def risse_am_ende(bild: Schraubenbild, e: float, hoehe: float, scherlinie: float) -> Tuple[Riss, ...]
+```
+
+Wie ein Blech am Ende reisst, durch das die Schrauben `bild` gehen:
+unter V durch die Lochreihe über seine `hoehe` oder als Block mit der
+`scherlinie`, unter N als Block. `e` ist der Rand hinter der letzten
+Spalte.
+
 ### Schraubengruppe
 
 ```python
@@ -85,9 +97,9 @@ Ein Blech, durch das die Schrauben gehen.
 class Schraubengruppe
 ```
 
-Schrauben, die zusammen eine Kraft übertragen, einschnittig durch ihre Bleche.
+Schrauben oder Stabdübel, die zusammen eine Kraft übertragen, und die Bleche daran.
 
-- `schraube: Schraube`
+- `schraube: Union[Schraube, Stabduebel]`
 - `bild: Schraubenbild`
 - `bleche: Tuple[Lochblech, ...]`
 
@@ -130,16 +142,95 @@ Der Steg, auf den ein Blech geschweisst ist, über dessen `hoehe`.
 - `t: float`
 - `hoehe: float`
 
+### Holzanschluss
+
+```python
+@dataclass(frozen=True)
+class Holzanschluss
+```
+
+Das Ende eines Holzes, in das Bleche geschlitzt sind, mit seinen
+Stabdübeln. Die Schlitze gehen über die ganze Höhe.
+
+- `stift: Stabduebel`
+- `bild: Schraubenbild`
+- `lagen: Holzlagen`
+- `h: float`
+- `versatz: float` – Wie weit die Mitte der Stabdübel über der Achse des Holzes liegt.
+- `a_3: float` – Von der vordersten Spalte bis zum Hirnholz.
+- `laubholz: bool`
+- `brettschicht: bool`
+- `verstaerkt: bool` – Ob eine Verstärkung den Querzug aufnimmt.
+
+#### Holzanschluss.hoehen
+
+```python
+@property
+def hoehen(self) -> List[float]
+```
+
+Die Lage der Reihen über der Achse des Holzes, von oben nach unten.
+
+#### Holzanschluss.raender
+
+```python
+@property
+def raender(self) -> Tuple[float, float]
+```
+
+Von der obersten Reihe zum oberen Rand und von der untersten zum unteren.
+
+#### Holzanschluss.A_net
+
+```python
+@property
+def A_net(self) -> float
+```
+
+Ohne die Schlitze und ohne die Löcher einer Spalte.
+
+#### Holzanschluss.schwerpunkt
+
+```python
+@property
+def schwerpunkt(self) -> float
+```
+
+Wie weit der Schwerpunkt des Restquerschnitts über der Achse des Holzes liegt.
+
+#### Holzanschluss.W_net
+
+```python
+@property
+def W_net(self) -> float
+```
+
+Das Widerstandsmoment des Restquerschnitts, an seiner weitesten Faser.
+
+#### Holzanschluss.schnitte
+
+```python
+def schnitte(self, s: Schnittkraefte) -> List[Schnittkraefte]
+```
+
+Was im Holz selbst wirkt, je gleich hinter einer Spalte, vom Hirnholz
+her: bis dahin haben die Stabdübel ihre Kräfte abgegeben. Aus den
+Kräften `s` im Schwerpunkt der Stabdübel, M um die Achse des Holzes.
+
 ### Wirkung
 
 ```python
 class Wirkung(NamedTuple)
 ```
 
-Was eine Kombination in den Schrauben und an der Naht bewirkt.
+Was eine Kombination bewirkt: in den Schrauben und an der Naht, wo die
+Bleche weitergehen – von mehreren gleichen Blechen im am stärksten
+belasteten –, und, wo Stabdübel in einem Holz stecken, in ihnen allen
+zusammen.
 
 - `schrauben: Schnittkraefte`
 - `naht: Schnittkraefte`
+- `holz: Optional[Schnittkraefte] = None`
 
 ### Bausteine
 
@@ -152,17 +243,22 @@ Die Bausteine einer Verbindung – was es an ihr nicht gibt, ist `None`.
 
 - `gruppe: Schraubengruppe`
 - `schnitt: Blechschnitt`
-- `naht: Nahtpaar`
+- `naht: Optional[Nahtpaar] = None`
 - `steg: Optional[Steg] = None`
+- `holz: Optional[Holzanschluss] = None`
 
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.mittel.schraube]]
+- [[opencivil.verbindungen.mittel.stabduebel]]
 
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_holz]]

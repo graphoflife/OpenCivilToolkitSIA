@@ -493,6 +493,16 @@ def verbindungen(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def verbindungen_nach_art(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zum Schlitzblech (2026-12-23): eine Verbindung hat eine
+    zweite Art, mit ihrem Holz und einem eigenen Teil fuer ihre Masse, eine
+    Kombination dazu ein Moment und ob sie stossartig ist. Einer alten Datei
+    fehlen sie: ihre Verbindungen bleiben Fahnenbleche ohne Moment.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -513,6 +523,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(eigene_umhuellende),
     Uebergang(stellen_nach_art),
     Uebergang(verbindungen),
+    Uebergang(verbindungen_nach_art),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

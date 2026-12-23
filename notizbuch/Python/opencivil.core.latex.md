@@ -1,5 +1,5 @@
 ---
-erzeugt: d0eb19e927c0
+erzeugt: ad6b4b67fde2
 art: modul
 tags: [modul]
 ---
@@ -571,6 +571,9 @@ nimmt sie die Zeilenbreite ein, und nur diese Spalten brechen um
 - [[opencivil.stuetzmauer.beton]]
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.uebersicht]]
+- [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.durchstanzdaten]]

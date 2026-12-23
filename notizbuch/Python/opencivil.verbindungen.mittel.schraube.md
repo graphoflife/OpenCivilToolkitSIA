@@ -1,5 +1,5 @@
 ---
-erzeugt: 0d44d9f0b215
+erzeugt: f2c183bb6f7f
 art: modul
 tags: [modul]
 ---
@@ -284,5 +284,6 @@ steht an ihren Zeichen, `titel` nennt Bauteil und Richtung.
 
 - [[Lochleibungswiderstand]] · `lochleibung_schreiben`
 - [[Lochleibungswiderstand bei kleinem Lochabstand]] · `lochleibung_schreiben`
+- [[Lochleibungswiderstand, obere Grenze]] · `lochleibung_schreiben`
 - [[Querschnitt des Schafts]] · `abscheren_schreiben`
 - [[Scherwiderstand einer Schraube]] · `abscheren_schreiben`

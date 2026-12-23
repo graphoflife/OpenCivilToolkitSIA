@@ -380,7 +380,7 @@ class TestAngabengruppen(unittest.TestCase):
         # sechs seiner Setzung, acht des Pfahls, fünf des Wohnhauses,
         # dazu einer seines Kerns, drei der Halle im Schnee, je fünf der
         # beiden Wände im Erddruck, acht der Winkelstützmauer, sieben
-        # der Schwergewichtsmauer, drei der Verbindung
+        # der Schwergewichtsmauer, drei und fünf der beiden Verbindungen
         # und je die ihres Grundbruchs und ihrer Setzung
         # -- das «Fundament» der Setzung heisst wie das des Grundbruchs, die
         # dritte Schicht des Pfahls wie die der Setzung, die Schichten der
@@ -388,17 +388,19 @@ class TestAngabengruppen(unittest.TestCase):
         # der Querschnitt des Kerns wie der des Unterzugs; sie stehen hier je
         # in einer Liste.
         self.assertEqual(sorted(gruppen),
-                         ["Abmessungen – Beton C30/37", "Abstände der Schrauben", "Baugrund", "Beiwerte",
+                         ["Abmessungen – Beton C30/37", "Abstände der Schrauben", "Abstände der Stabdübel", "Baugrund", "Beiwerte",
+                          "Beiwerte und Durchmesser",
                           "Bemessung", "Bewehrung", "Blech und Naht", "Boden",
                           "Bruttoquerschnitt", "Dach", "Erddruck", "Form", "Fundament", "Gebäude", "Gelände und Auflast",
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
-                          "Grundwasser", "Kern «Kern aus vier Wänden»", "Last am Kopf", "Nachweis", "Ort", "Pfahl",
+                          "Grundwasser", "Holz", "Kern «Kern aus vier Wänden»", "Last am Kopf", "Nachweis", "Ort", "Pfahl",
                           "Pressung in der Sohle",
                           "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
                           "Schicht 2: Kies, sandig", "Schicht 2: Moräne",
-                          "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Schraubenbild", "Sohlreibung", "Verhaltensbeiwert", "Wand", "Wind",
+                          "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Schlitzbleche", "Schraubenbild", "Sohlreibung",
+                          "Stabdübel", "Verhaltensbeiwert", "Wand", "Wind",
                           "Äusserer Widerstand", "Überdeckungen"])
         self.assertEqual(gruppen["Fundament"],
                          ["Breite des Fundaments", "Länge des Fundaments",
@@ -623,10 +625,10 @@ class TestAngabengruppen(unittest.TestCase):
               for n in ("d", "gamma", "gamma_g", "phi_k", "c_k", "E_s")),
             "pfahl.t1.q_s_1",
             *(f"pfahl.t1.{n}_{i}" for i in (2, 3) for n in ("K", "delta_faktor")),
-            "erdbeben.h1.q_x", "erdbeben.h1.q_y",
-            *(f"erdbeben.h1.{n}_{i}" for i in (1, 2, 3, 4)
+            "erdbeben.h2.q_x", "erdbeben.h2.q_y",
+            *(f"erdbeben.h2.{n}_{i}" for i in (1, 2, 3, 4)
               for n in ("h", "G_k", "Q_k", "psi_2", "eta_EI")),
-            *(f"erdbeben.h1.kern.a2.{n}" for n in ("I_y", "I_z", "I_yz")),
+            *(f"erdbeben.h2.kern.a2.{n}" for n in ("I_y", "I_z", "I_yz")),
             *(f"erddruck.{k}.{n}" for k in ("k1", "k2")
               for n in ("H", "alpha", "beta", "q_G", "q_Q")),
             *(f"schnee_wind.v1.{n}" for n in ("H_M", "b", "d", "h", "alpha_1", "alpha_2", "C_T",
@@ -649,6 +651,9 @@ class TestAngabengruppen(unittest.TestCase):
               for n in ("d", "gamma", "gamma_g", "phi_k", "c_k")),
             *(f"verbindung.j1.{n}" for n in (
                 "reihen", "p_1", "e_1", "e_2", "e_T", "t", "g", "a", "f_uE")),
+            *(f"verbindung.j2.{n}" for n in (
+                "b", "h", "u", "t", "s", "e_x", "e_z", "d", "f_uk", "reihen", "spalten", "a_1", "a_2",
+                "a_3", "eta_w")),
             *(f"grundbruch.{g}.{n}" for g in ("g2", "g3") for n in (
                 "phi_k", "gamma_phi", "c_k", "gamma_c", "gamma", "gamma_g", "b", "t",
                 "alpha", "t1", "beta", "q_Ed", "delta_faktor", "gamma_R")),

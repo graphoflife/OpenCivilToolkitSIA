@@ -1,6 +1,6 @@
 # Beispiel
 
-454 calculations carried out, 604 values determined.
+481 calculations carried out, 630 values determined.
 
 ## Derivation
 
@@ -194,6 +194,38 @@ $$
 
 $$
 \gamma_{M2} = 1.25
+$$
+
+### Timber: GL24h
+
+**Density, 5% fractile** *(SIA 265:2012, 3.3.2, table 6; 3.4.2.2, table 7)*
+
+$$
+\rho_k = 380\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+**Design value of the tensile strength parallel to the grain** *(SIA 265:2012, 3.3.2, table 6; 3.4.2.2, table 7)*
+
+$$
+f_{t,0,d} = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Design value of the compressive strength parallel to the grain** *(SIA 265:2012, 3.3.2, table 6; 3.4.2.2, table 7)*
+
+$$
+f_{c,0,d} = 14.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Design value of the bending strength** *(SIA 265:2012, 3.3.2, table 6; 3.4.2.2, table 7)*
+
+$$
+f_{m,d} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Design value of the shear strength** *(SIA 265:2012, 3.3.2, table 6; 3.4.2.2, table 7)*
+
+$$
+f_{v,d} = 1.8\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 ### Liquid: Water
@@ -4390,6 +4422,400 @@ $$
 
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1714\,\mathrm{N}/\mathrm{mm}}{451\,\mathrm{N}/\mathrm{mm}} = 3.80 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Slotted-in plate: Tension member on a slotted-in plate
+
+**Rows one above the other**
+
+$$
+n_1 = 3
+$$
+
+**One behind the other, parallel to the grain**
+
+$$
+n_2 = 4
+$$
+
+**Tensile strength of the dowel** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+f_{u,k} = 360\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spacing of the dowels parallel to the grain** *(SIA 265:2012, 6.2.1.2, table 20)*
+
+$$
+a_1 = 85\,\mathrm{mm}
+$$
+
+**Spacing of the rows perpendicular to the grain** *(SIA 265:2012, 6.2.1.2, table 20)*
+
+$$
+a_2 = 50\,\mathrm{mm}
+$$
+
+**From the foremost dowels to the end grain** *(SIA 265:2012, 6.2.1.2, table 20)*
+
+$$
+a_3 = 85\,\mathrm{mm}
+$$
+
+**Width of the timber**
+
+$$
+b = 160\,\mathrm{mm}
+$$
+
+**Depth of the timber**
+
+$$
+h = 240\,\mathrm{mm}
+$$
+
+**From the hinge to the end grain**
+
+$$
+u = 20\,\mathrm{mm}
+$$
+
+**Thickness of a slotted-in plate**
+
+$$
+t = 8\,\mathrm{mm}
+$$
+
+**Width of a slot**
+
+$$
+s = 10\,\mathrm{mm}
+$$
+
+**Edge distance in the plate to its end**
+
+$$
+e_x = 40\,\mathrm{mm}
+$$
+
+**Edge distance in the plate at top and bottom**
+
+$$
+e_z = 40\,\mathrm{mm}
+$$
+
+**Diameter of the dowels**
+
+$$
+d = 12\,\mathrm{mm}
+$$
+
+**Coefficient for the moisture content of timber** *(SIA 265:2012, 3.2.1.3, table 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Shape
+
+GL24h, 160 × 240 mm: 1 slotted-in plate with 12 dowels ⌀12.
+
+**Thickness of the side timber**
+
+$$
+t_1 = \frac{b - m \cdot s}{2 \cdot m} = \frac{160\,\mathrm{mm} - 1 \cdot 10\,\mathrm{mm}}{2 \cdot 1} = 75\,\mathrm{mm}
+$$
+
+**Lever arm from the hinge to the dowels** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 20\,\mathrm{mm} + 85\,\mathrm{mm} + \frac{\left(4 - 1\right) \cdot 85\,\mathrm{mm}}{2} = 232.5\,\mathrm{mm}
+$$
+
+> **Assumption:** The dowels are as long as the timber is wide, the timber is predrilled, and the hole in the plate is 1 mm larger than the dowel (SIA 265:2012, 8.5.4).
+
+**Slip modulus per dowel and joint, parallel to the grain** *(SIA 265:2012, 6.2.1.4, table 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  &= 6 \cdot \sqrt{380} \cdot \left(12\right)^{1.7} \\
+  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Of the whole connection, with the moisture of the timber – for a spring in the beam system** *(SIA 265:2012, 6.2.1.4, table 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 1 \cdot 12 \cdot 2 \cdot 7992\,\mathrm{N}/\mathrm{mm} = 191.8\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Not verified
+
+How the plates are fixed on the other side.
+
+The timber beside the connection, including its flexural buckling and lateral-torsional buckling.
+
+Flexural buckling of the plates in compression.
+
+In a truss calculated with hinges, the reduction for the bending of the members (SIA 265:2012, 5.3.6.2.2).
+
+Fatigue, earthquake and fire.
+
+### Dowels in the timber
+
+#### Dowels in the timber – GZT
+
+**Component along the girder, from N and M** *(by default)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{110\,\mathrm{kN}}{12} + \frac{0\,\mathrm{kNm} \cdot 50\,\mathrm{mm}}{128375\,\mathrm{mm}^{2}} = 9.2\,\mathrm{kN}
+$$
+
+**Component along the shear force, from V and M** *(by default)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{12} + \frac{0\,\mathrm{kNm} \cdot 127.5\,\mathrm{mm}}{128375\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Force of the most highly utilised dowel**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(9.2\,\mathrm{kN}\right)^{2} + \left(0\,\mathrm{kN}\right)^{2}} = 9.17\,\mathrm{kN}
+$$
+
+**Embedment strength parallel to the grain, predrilled** *(SIA 265:2012, 6.1.4.3, table 18)*
+
+$$
+\begin{aligned}
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 12\right) \cdot 380 \\
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Yield moment of the dowel** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 360 \cdot \left(12\right)^{2.6} \\
+  &= 69071\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**From this thickness on the side timber carries fully** *(SIA 265:2012, table 42, (129))*
+
+$$
+\begin{aligned}
+  t_{1,2} &= 2.52 \cdot \sqrt{\frac{f_{u,k}}{f_{h,0,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 2.52 \cdot \sqrt{\frac{360}{27.42}} \cdot \left(12\right)^{0.8} \\
+  &= 66.7\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**The side timber is thick enough** *(SIA 265:2012, table 42, (129))*
+
+$$
+k_{\beta,1} = 2
+$$
+
+**Two shear planes** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\Sigma k_\beta = 2 \cdot k_{\beta,1} = 2 \cdot 2 = 4
+$$
+
+**Several one behind the other each carry less** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 4^{-0.1} \cdot \sqrt[4]{\frac{85\,\mathrm{mm}}{10 \cdot 12\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 0{}^{\circ}}{90^{\circ}} + \frac{0{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.799
+\end{aligned}
+$$
+
+**Resistance of a dowel, all joints together** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\begin{aligned}
+  R_d &= 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,0,k} \cdot d} \\
+  &= 0.73 \cdot 1 \cdot 0.799 \cdot 4 \cdot \sqrt{69071\,\mathrm{Nmm} \cdot 27.42\,\mathrm{N}/\mathrm{mm}^{2} \cdot 12\,\mathrm{mm}} \\
+  &= 11.12\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force against resistance of a dowel**
+
+$$
+F_{Ed} = 9.17\,\mathrm{kN} \quad \le \quad R_d = 11.12\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fh,\text{GZT}} = \frac{R_d}{F_{Ed}} = \frac{11.12\,\mathrm{kN}}{9.17\,\mathrm{kN}} = 1.21 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Timber in the connection
+
+#### Timber in the connection – GZT
+
+**Net cross-section, without slots and holes** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = \Sigma t \cdot \left(h - n_1 \cdot d\right) = 150\,\mathrm{mm} \cdot \left(240\,\mathrm{mm} - 3 \cdot 12\,\mathrm{mm}\right) = 30600\,\mathrm{mm}^{2}
+$$
+
+**Tensile resistance of the net cross-section** *(SIA 265:2012, 4.2.1.1, (6))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 30600\,\mathrm{mm}^{2} = 367.2\,\mathrm{kN}
+$$
+
+**The block holds at the back in tension, between the rows** *(by default)*
+
+$$
+\begin{aligned}
+  R_{t,d} &= \eta_w \cdot f_{t,0,d} \cdot \Sigma t \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d\right) \\
+  &= 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 150\,\mathrm{mm} \cdot \left(3 - 1\right) \cdot \left(50\,\mathrm{mm} - 12\,\mathrm{mm}\right) \\
+  &= 136.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Or on its two sides in shear, up to the end grain** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot \Sigma t \cdot l \\
+  &= 1 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 150\,\mathrm{mm} \cdot 340\,\mathrm{mm} \\
+  &= 146.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Hn,\text{GZT}} = \frac{R_{v,d}}{N_{Ed}} = \frac{146.9\,\mathrm{kN}}{110\,\mathrm{kN}} = 1.34 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Tension perpendicular to the grain in the timber
+
+#### Tension perpendicular to the grain in the timber – GZT
+
+No action → no verification.
+
+### Bearing at the holes
+
+#### Bearing at the holes – GZT
+
+**Component along the girder, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{110\,\mathrm{kN}}{12} + \frac{0\,\mathrm{kNm} \cdot 50\,\mathrm{mm}}{128375\,\mathrm{mm}^{2}} = 9.2\,\mathrm{kN}
+$$
+
+**Component along the shear force, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{12} + \frac{0\,\mathrm{kNm} \cdot 127.5\,\mathrm{mm}}{128375\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Slotted-in plate: bearing at the holes along the girder** *(SIA 263:2013, table 16, (76))*
+
+$$
+F_{b,Rd,p,x} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
+$$
+
+**Slotted-in plate: bearing at the holes along the shear force** *(SIA 263:2013, table 16, (76))*
+
+$$
+F_{b,Rd,p,z} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{F_{b,Rd,p,x}}{F_{x,Ed}} = \frac{94\,\mathrm{kN}}{9.2\,\mathrm{kN}} = 10.25 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Tearing through the holes
+
+#### Tearing through the holes – GZT
+
+**Slotted-in plate: a block tears out, under tension**
+
+$$
+A_{t,p,N} = \left(l_{t,p,N} - n_{t,p,N} \cdot d_0\right) \cdot t_p = \left(100\,\mathrm{mm} - 2 \cdot 13\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 592\,\mathrm{mm}^{2}
+$$
+
+**Slotted-in plate: shear area, without deducting the holes**
+
+$$
+A_{v,p,N} = l_{v,p,N} \cdot t_p = 590\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 4720\,\mathrm{mm}^{2}
+$$
+
+**Slotted-in plate: a block tears out, under tension** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,N} &= \frac{0.9 \cdot f_u \cdot A_{t,p,N} + \frac{f_y}{\sqrt{3}} \cdot A_{v,p,N}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 592\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 4720\,\mathrm{mm}^{2}}{1.25} \\
+  &= 991.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Slotted-in plate: area without the holes**
+
+$$
+A_{net} = 1128\,\mathrm{mm}^{2}
+$$
+
+**Slotted-in plate: tension in the line of holes** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,net} = \frac{0.9 \cdot f_u \cdot A_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1128\,\mathrm{mm}^{2}}{1.25} = 414.2\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{net,\text{GZT}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{414.2\,\mathrm{kN}}{110\,\mathrm{kN}} = 3.77 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Stress in the plate
+
+#### Stress in the plate – GZT
+
+**Largest normal stress in the plate**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{110\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 180\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{8\,\mathrm{mm} \cdot \left(180\,\mathrm{mm}\right)^{2}} = 76.4\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Shear stress in the plate, uniformly distributed**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{0\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 180\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(76.4\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 76.4\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 76.4\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{76.4\,\mathrm{N}/\mathrm{mm}^{2}} = 4.43 \quad \Rightarrow \quad \text{satisfied}
 $$
 
 ### Bearing capacity failure: Fundament Stütze
@@ -11956,6 +12382,30 @@ $$
 z = g + e_T
 $$
 
+**Thickness of the side timber**
+
+$$
+t_1 = \frac{b - m \cdot s}{2 \cdot m}
+$$
+
+**Lever arm from the hinge to the dowels** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2}
+$$
+
+**Slip modulus per dowel and joint, parallel to the grain** *(SIA 265:2012, 6.2.1.4, table 21)*
+
+$$
+K_{ser,1} = 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Of the whole connection, with the moisture of the timber – for a spring in the beam system** *(SIA 265:2012, 6.2.1.4, table 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1}
+$$
+
 ### Shearing of the bolts
 
 **Component along the girder, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -11996,6 +12446,12 @@ $$
 \eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}}
 $$
 
+**Slotted-in plate: bearing at the holes along the girder** *(SIA 263:2013, table 16, (76))*
+
+$$
+F_{b,Rd,p,x} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p
+$$
+
 ### Tearing through the holes
 
 **Web of the girder: Shear through the line of holes**
@@ -12026,6 +12482,12 @@ $$
 
 $$
 M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}}
+$$
+
+**Slotted-in plate: tension in the line of holes** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,net} = \frac{0.9 \cdot f_u \cdot A_{net}}{\gamma_{M2}}
 $$
 
 ### Stress in the plate
@@ -12078,6 +12540,70 @@ $$
 
 $$
 F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}}
+$$
+
+### Dowels in the timber
+
+**Embedment strength parallel to the grain, predrilled** *(SIA 265:2012, 6.1.4.3, table 18)*
+
+$$
+f_{h,0,k} = 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+$$
+
+**Yield moment of the dowel** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+M_{u,k} = 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**From this thickness on the side timber carries fully** *(SIA 265:2012, table 42, (129))*
+
+$$
+t_{1,2} = 2.52 \cdot \sqrt{\frac{f_{u,k}}{f_{h,0,k}}} \cdot \left(d\right)^{0.8} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Two shear planes** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\Sigma k_\beta = 2 \cdot k_{\beta,1}
+$$
+
+**Several one behind the other each carry less** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+k_{red} = \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right)
+$$
+
+**Resistance of a dowel, all joints together** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+R_d = 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,0,k} \cdot d}
+$$
+
+### Timber in the connection
+
+**Net cross-section, without slots and holes** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = \Sigma t \cdot \left(h - n_1 \cdot d\right)
+$$
+
+**Tensile resistance of the net cross-section** *(SIA 265:2012, 4.2.1.1, (6))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net}
+$$
+
+**The block holds at the back in tension, between the rows** *(by default)*
+
+$$
+R_{t,d} = \eta_w \cdot f_{t,0,d} \cdot \Sigma t \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d\right)
+$$
+
+**Or on its two sides in shear, up to the end grain** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+R_{v,d} = \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot \Sigma t \cdot l
 $$
 
 ### Foundation
@@ -13287,6 +13813,31 @@ $$
 | Stress in the plate | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 114.6\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.95$ |
 | Fillet weld | GZT | $F_{w,Rd} = 1714\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 451\,\mathrm{N}/\mathrm{mm}$ | $3.80$ |
 
+### Tension member on a slotted-in plate
+
+**Data for the connection**
+
+$$
+b = 160\,\mathrm{mm} \qquad h = 240\,\mathrm{mm} \qquad n_1 = 3 \qquad n_2 = 4 \qquad a_1 = 85\,\mathrm{mm} \qquad a_2 = 50\,\mathrm{mm} \qquad a_3 = 85\,\mathrm{mm} \qquad t = 8\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in the dowels [kNm] |
+| :--- | ---: | ---: | ---: |
+| GZT | $0.0$ | $110.0$ | $0.00$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Dowels in the timber | GZT | $R_d = 11.12\,\mathrm{kN}$ | $F_{Ed} = 9.17\,\mathrm{kN}$ | $1.21$ |
+| Timber in the connection | GZT | $R_{v,d} = 146.9\,\mathrm{kN}$ | $N_{Ed} = 110.0\,\mathrm{kN}$ | $1.34$ |
+| Tension perpendicular to the grain in the timber | GZT | – | – | – |
+| Bearing at the holes | GZT | $F_{b,Rd,p,x} = 94.0\,\mathrm{kN}$ | $F_{x,Ed} = 9.2\,\mathrm{kN}$ | $10.25$ |
+| Tearing through the holes | GZT | $N_{Rd,net} = 414.2\,\mathrm{kN}$ | $N_{Ed} = 110.0\,\mathrm{kN}$ | $3.77$ |
+| Stress in the plate | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 76.4\,\mathrm{N}/\mathrm{mm}^{2}$ | $4.43$ |
+
+> **Note:** Tension perpendicular to the grain in the timber – GZT: No action → no verification.
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -13792,6 +14343,11 @@ All verifications performed are satisfied.
 | Permanent surcharge beside the foundation | $q_{Ed}$ | $0$ | kPa | Default |
 | Depth of the foundation base below terrain | $t$ | $1$ | m | Default |
 | Depth of the highest groundwater table below terrain | $t_1$ | $1$ | m | Default |
+| Design value of the compressive strength parallel to the grain | $f_{c,0,d}$ | $14.5$ | N/mm² | Default |
+| Design value of the bending strength | $f_{m,d}$ | $16$ | N/mm² | Default |
+| Design value of the tensile strength parallel to the grain | $f_{t,0,d}$ | $12$ | N/mm² | Default |
+| Design value of the shear strength | $f_{v,d}$ | $1.8$ | N/mm² | Default |
+| Density, 5% fractile | $\rho_k$ | $380$ | kg/m³ | Default |
 | Diameter of the pile | $D$ | $900$ | mm | Default |
 | Stiffness modulus of Layer 1, characteristic | $E_{s,k,1}$ | $10$ | MN/m² | calculated |
 | Stiffness modulus of Layer 2, characteristic | $E_{s,k,2}$ | $60$ | MN/m² | calculated |
@@ -14180,3 +14736,23 @@ All verifications performed are satisfied.
 | Spacing of the bolts one above the other | $p_1$ | $60$ | mm | Default |
 | Bolts one above the other | $n_1$ | $3$ |  | Default |
 | Thickness of the fin plate | $t$ | $10$ | mm | Default |
+| Spacing of the dowels parallel to the grain | $a_1$ | $85$ | mm | Default |
+| Spacing of the rows perpendicular to the grain | $a_2$ | $50$ | mm | Default |
+| From the foremost dowels to the end grain | $a_3$ | $85$ | mm | Default |
+| Width of the timber | $b$ | $160$ | mm | Default |
+| Diameter of the dowels | $d$ | $12$ | mm | Default |
+| Edge distance in the plate to its end | $e_x$ | $40$ | mm | Default |
+| Edge distance in the plate at top and bottom | $e_z$ | $40$ | mm | Default |
+| Coefficient for the moisture content of timber | $\eta_w$ | $1$ |  | Default |
+| Tensile strength of the dowel | $f_{u,k}$ | $360$ | N/mm² | Default |
+| Depth of the timber | $h$ | $240$ | mm | Default |
+| Degree of compliance Stress in the plate – GZT | $\alpha_{sig,\text{GZT}}$ | $4.43$ |  | calculated |
+| Degree of compliance Timber in the connection – GZT | $\alpha_{Hn,\text{GZT}}$ | $1.34$ |  | calculated |
+| Degree of compliance Bearing at the holes – GZT | $\alpha_{Fb,\text{GZT}}$ | $10.25$ |  | calculated |
+| Degree of compliance Tearing through the holes – GZT | $\alpha_{net,\text{GZT}}$ | $3.77$ |  | calculated |
+| Degree of compliance Dowels in the timber – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.21$ |  | calculated |
+| Rows one above the other | $n_1$ | $3$ |  | Default |
+| Width of a slot | $s$ | $10$ | mm | Default |
+| One behind the other, parallel to the grain | $n_2$ | $4$ |  | Default |
+| Thickness of a slotted-in plate | $t$ | $8$ | mm | Default |
+| From the hinge to the end grain | $u$ | $20$ | mm | Default |

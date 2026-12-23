@@ -1,5 +1,5 @@
 ---
-erzeugt: e2a72ecac30d
+erzeugt: 34f4eb578725
 art: modul
 tags: [modul]
 ---
@@ -26,5 +26,6 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.hilfe]] – die Hilfe je Kapitel der Maske einer Verbindung.
 - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
 - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
+- [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).
 - [[opencivil.verbindungen.uebersicht]] – was über der Nachweistabelle einer Verbindung steht.
 - [[opencivil.verbindungen.zeichnung]] – woraus das Bild einer Verbindung besteht.

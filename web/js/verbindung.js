@@ -4,75 +4,73 @@
  * Von oben nach unten:
  *
  *     Verbindung Bezeichnung und Beschreibung
- *     Eingaben   je eine Kachel: die Bauteile mit ihrem Stahl und woran
- *                angeschlossen wird, die Schrauben, ihre Abstände, Blech und
- *                Naht mit dem Gelenk, die Kombinationen
+ *     Eingaben   je eine Kachel: was verbunden wird und wie, die Kacheln der
+ *                gewählten Art (vb_fahnenblech.js, vb_schlitzblech.js), die
+ *                Kombinationen
  *
- * Felder, Gruppen und Zeichen kommen aus dem Kern (`katalog.vorgaben`,
- * opencivil/verbindungen/arten/fahnenblech.py), die Stellungen der Schalter
- * und die Hilfe ebenso (`katalog.verbindung`). Die Masse einer Art stehen im
- * Eintrag unter ihrem Namen, die Schrauben darin für sich. Gerechnet wird
- * nichts; das Bild steht unter «Diagramme» (vb_zeichnung.js).
+ * Die Stellungen der Schalter und die Hilfe kommen aus dem Kern
+ * (`katalog.verbindung`). Die Masse einer Art stehen im Eintrag unter ihrem
+ * Namen, ihre Schrauben oder Stabdübel darin für sich: ein Wechsel der Art
+ * ändert keine Zahl. Gerechnet wird nichts; das Bild steht unter «Diagramme»
+ * (vb_zeichnung.js).
  */
 
 import { api } from './api.js';
-import { feld, karte, materialwahl, wahlBlock, wahlSchalter } from './bausteine.js';
+import { karte, wahlBlock, wahlSchalter } from './bausteine.js';
 import { el, melden, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
-import { gruppenkapitel, kachelApp, standOhne, zeilenstand } from './kapitel.js';
-import { eingabegruppen, kopfPanel } from './maske.js';
-import { groessenZeilen, reihenSchalter } from './profilwahl.js';
+import { kachelApp, zeilenstand } from './kapitel.js';
+import { kopfPanel } from './maske.js';
+import { dauerSchalter } from './qa_fallteile.js';
 import { t } from './sprache.js';
+import { fahnenblechKacheln, fahnenblechKurztext } from './vb_fahnenblech.js';
+import { hilfeVon } from './vb_maske.js';
+import { schlitzblechKacheln, schlitzblechKurztext } from './vb_schlitzblech.js';
 import { eintragAendern, feldangabe, katalog, kernTat } from './zustand.js';
 
-/** Was hinter dem Fragezeichen eines Kapitels steht (opencivil/verbindungen/hilfe.py). */
-const hilfeVon = (kapitel) => katalog('verbindung', 'hilfe', kapitel);
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+const ARTEN = {
+  fahnenblech: { kurztext: fahnenblechKurztext, kacheln: fahnenblechKacheln },
+  schlitzblech: { kurztext: schlitzblechKurztext, kacheln: schlitzblechKacheln },
+};
 
-/** Ein Schalter aus den Stellungen des Katalogs. */
-const schalter = (liste, gewaehlt, setzen, titel) => wahlSchalter({
-  werte: katalog('verbindung', liste), gewaehlt, setzen, titel,
-});
+export const verbindungKurztext = (e) => ARTEN[e.art].kurztext(e);
 
-/** Die beiden Profile in der Liste links: «IPE 300 – HEA 200». */
-export const verbindungKurztext = (e) => `${e.traeger} – ${e.tragend}`;
-
-/** Ein Profil: seine Reihe als Schalter, seine Grösse als Liste -- nur I-Profile. */
-const profilZeilen = (profil, setzen) => [
-  wahlBlock(t('Reihe'), reihenSchalter(profil, setzen, '', katalog('verbindung', 'reihen'))),
-  ...groessenZeilen(profil, setzen, feld),
-];
-
-/** Woran der Träger angeschlossen wird, und beide Profile mit ihrem Stahl. */
-function bauteile(e, aendern) {
-  const setzen = (schluessel) => (w) => aendern((x) => { x[schluessel] = w; });
-  const stahl = (schluessel, titel) => materialwahl('verbindung', e, schluessel, {
-    text: t('Baustahl'), titel, setzen: setzen(schluessel),
-  });
-  const traeger = stahl('stahl_traeger', t('Der Stahl des Trägers'));
-  const tragend = stahl('stahl_tragend', t('Der Stahl der Stütze oder des Hauptträgers'));
+/** In zwei Schritten: was verbunden wird, dann wie. Eine andere Paarung nimmt ihre erste Art. */
+function artwahl(e, aendern) {
+  const paarungen = katalog('verbindung', 'paarungen');
+  const paarung = paarungen.find((p) => p.arten.some((a) => a.wert === e.art));
+  const art = paarung.arten.find((a) => a.wert === e.art);
+  const setzen = (wert) => aendern((x) => { x.art = wert; });
   return {
-    schluessel: 'vb-bauteile', name: t('Bauteile'), titel: t('Bauteile'), hilfe: hilfeVon('bauteile'),
-    inhalt: () => [
-      karte(t('Träger'), [...profilZeilen(e.traeger, setzen('traeger')), traeger.zeile]),
-      karte(t('Tragendes Bauteil'), [
-        wahlBlock(t('Angeschlossen an'), schalter('anschluesse', e.fahnenblech.anschluss,
-          (w) => aendern((x) => { x.fahnenblech.anschluss = w; }), t('Woran das Blech geschweisst ist'))),
-        ...profilZeilen(e.tragend, setzen('tragend')), tragend.zeile,
-      ]),
-    ],
-    stand: () => standOhne({
-      an: true,
-      text: t('{traeger} an {tragend}', { traeger: e.traeger, tragend: e.tragend }),
-    }, traeger.fehlt || tragend.fehlt),
+    schluessel: 'vb-art', name: t('Art'), titel: t('Art der Verbindung'), hilfe: null,
+    inhalt: () => [karte('', [
+      wahlBlock(t('Was wird verbunden?'), wahlSchalter({
+        werte: paarungen, gewaehlt: paarung.wert, titel: t('Was verbunden wird'),
+        setzen: (wert) => setzen(paarungen.find((p) => p.wert === wert).arten[0].wert),
+      })),
+      wahlBlock(t('Wie?'), wahlSchalter({
+        werte: paarung.arten, gewaehlt: e.art, titel: t('Womit verbunden wird'), setzen,
+      })),
+      el('p.qa-erlaeuterung', { text: art.titel }),
+    ])],
+    stand: () => ({ an: true, text: `${paarung.beschriftung}, ${art.beschriftung}` }),
   };
 }
 
-/** Die Kombinationen: je eine Zeile mit V und N; «+ Kombination» legt der Kern an. */
+/**
+ * Die Kombinationen: je eine Zeile mit V, N und, wo die Art eines trägt, M --
+ * auch sonst, solange eine Kombination eines hat: es muss sich löschen lassen.
+ * Am Holz dazu, ob sie stossartig ist. «+ Kombination» legt der Kern an.
+ */
 function kombinationen(e) {
   const klasse = 'verbindungskombination';
+  const mitMoment = katalog('verbindung', 'mit_moment').includes(e.art)
+    || e.kombinationen.some((k) => k.M);
   const zahlen = [
-    ['V', t('Querkraft am Ende des Trägers')],
-    ['N', t('Normalkraft im Träger, Zug positiv')],
+    ['V', t('Querkraft am Gelenk')],
+    ['N', t('Normalkraft, Zug positiv')],
+    ...(mitMoment ? [['M', t('Moment am Gelenk, mit Zug unten positiv')]] : []),
   ];
   const zeile = (k, i) => {
     const aendern = (veraenderer) => eintragAendern(e.kennung, (x) => veraenderer(x.kombinationen[i]));
@@ -82,13 +80,14 @@ function kombinationen(e) {
         wert: k[schluessel], schritt: 10, angabe: feldangabe(klasse, schluessel), titel,
         leer: 0, beiAenderung: (v) => aendern((x) => { x[schluessel] = v; }),
       })),
+      unten: e.art === 'schlitzblech' ? [dauerSchalter(k, aendern)] : null,
       entfernenTitel: t('Kombination entfernen'),
       entfernen: () => eintragAendern(e.kennung, (x) => { x.kombinationen.splice(i, 1); }),
     });
   };
   return {
     schluessel: 'kombinationen', name: t('Kombinationen'), titel: t('Kombinationen'),
-    hilfe: hilfeVon('kombinationen'),
+    hilfe: hilfeVon(e.art, 'kombinationen'),
     inhalt: () => [el('div.unterkapitel', {}, [
       e.kombinationen.length
         ? fallkopf(zahlen.map(([s]) => [`${s}_{Ed}`, feldangabe(klasse, s).einheit]))
@@ -105,51 +104,9 @@ function kombinationen(e) {
 /** Die Kacheln, in der Folge, in der man eine Verbindung entwirft. */
 function kapitel(e) {
   const aendern = (veraenderer) => eintragAendern(e.kennung, veraenderer);
-  const amBlech = (veraenderer) => aendern((x) => veraenderer(x.fahnenblech));
-  const anSchrauben = (veraenderer) => amBlech((b) => veraenderer(b.schrauben));
-  const b = e.fahnenblech;
-  const s = b.schrauben;
-  const blech = eingabegruppen('fahnenblech', b, amBlech);
-  const schrauben = eingabegruppen('schraubenbild', s, anSchrauben);
-  const schraube = (schluessel) => (w) => anSchrauben((x) => { x[schluessel] = w; });
-  const stahl = materialwahl('verbindung', e, 'stahl_blech', {
-    text: t('Baustahl'), titel: t('Der Stahl des Blechs'), setzen: (w) => aendern((x) => { x.stahl_blech = w; }),
-  });
-  const kacheln = [
-    bauteile(e, aendern),
-    gruppenkapitel(schrauben, 'Schraubenbild', {
-      zeichen: 'vb-schrauben', name: t('Schrauben'), fenster: t('Schrauben'), hilfe: hilfeVon('schrauben'),
-      wort: `${s.reihen * (s.spalten === 'zwei' ? 2 : 1)} × ${s.groesse} ${s.klasse}`,
-      vor: [
-        wahlBlock(t('Grösse'), schalter('groessen', s.groesse, schraube('groesse'), t('Der Durchmesser der Schrauben'))),
-        wahlBlock(t('Festigkeitsklasse'), schalter('klassen', s.klasse, schraube('klasse'), t('Die Festigkeitsklasse der Schrauben'))),
-        wahlBlock(t('In der Scherfuge'), schalter('fugen', s.fuge, schraube('fuge'), t('Welcher Teil der Schraube abschert'))),
-      ],
-      nach: [wahlBlock(t('Lochreihen nebeneinander'), schalter('spalten', s.spalten, schraube('spalten'),
-        t('Wie viele Schrauben nebeneinander stehen')))],
-    }),
-    gruppenkapitel(schrauben, 'Abstände der Schrauben', {
-      zeichen: 'vb-abstaende', name: t('Abstände'), hilfe: hilfeVon('abstaende'),
-      werte: ['p_1', 'e_1'],
-      vor: [wahlBlock(t('Abstände'), schalter('abstaende', s.abstaende, schraube('abstaende'),
-        t('Übliche oder eigene Abstände')))],
-    }),
-    gruppenkapitel(blech, 'Blech und Naht', {
-      zeichen: 'vb-blech', hilfe: hilfeVon('blech'), werte: ['t', 'a'],
-      vor: [
-        stahl.zeile,
-        wahlBlock(t('Gelenk', {}, 'fahnenblech'), schalter('gelenke', b.gelenk, (w) => amBlech((x) => { x.gelenk = w; }),
-          t('Wo sich der Träger verdreht: danach tragen Schrauben, Naht oder beide das Moment V · z'))),
-        wahlBlock(t('Lage am Träger'), schalter('lagen', b.lage, (w) => amBlech((x) => { x.lage = w; }),
-          t('Wie hoch das Blech am Träger sitzt'))),
-      ],
-      fehlt: stahl.fehlt,
-    }),
-    kombinationen(e),
-  ];
-  blech.vollstaendig();
-  schrauben.vollstaendig();
-  return [{ titel: '', kapitel: kacheln }];
+  return [{
+    titel: '', kapitel: [artwahl(e, aendern), ...ARTEN[e.art].kacheln(e, aendern), kombinationen(e)],
+  }];
 }
 
 /** Editor und Fenster einer Verbindung. */

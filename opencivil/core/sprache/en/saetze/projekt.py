@@ -2225,4 +2225,86 @@ SAETZE: Dict[str, str] = {
             "resulting [Moment:sg]. Satisfied."),
     "Schweissgut f_uE": "[Naht:Sg] metal f_uE",
     "Volle Last": "Full [Last:sg]",
+    "Abstand a_1": "Distance a_1",
+    "Abstand a_2": "Distance a_2",
+    "Abstand a_3": "Distance a_3",
+    "Abstand u": "Distance u",
+    "Anprall": "Collision",
+    "Balken am Schlitzblech": "[Balken:Sg] on [Schlitzblech:a]",
+    "Balken mit Verstärkung": "[Balken:Sg] with strengthening",
+    "Balken ohne Verstärkung": "[Balken:Sg] without strengthening",
+    (
+        "Derselbe Balken mit Vollgewindeschrauben quer zur Faser. Ihr Widerstand von 20 kN kommt "
+        "aus dem Datenblatt und nimmt den Querzug allein auf. Erfüllt."):
+        (
+            "The same [Balken:sg] with [Vollgewindeschraube:pl] perpendicular to the grain. Their "
+            "[Widerstand:sg] of 20 kN comes from the data sheet and takes the [Querzug:sg] alone. "
+            "Satisfied."),
+    (
+        "Die Stabdübel sitzen nur im oberen Teil eines hohen Balkens. Die Querkraft reisst das "
+        "Holz quer zur Faser auf, und die Norm verlangt eine Verstärkung: der Querzug bleibt grau."):
+        (
+            "The [Stabdübel:pl] sit only in the upper part of a deep [Balken:sg]. The "
+            "[Querkraft:sg] splits the [Holz:sg] perpendicular to the grain, and the [Norm:sg] "
+            "requires strengthening: the [Querzug:sg] stays grey."),
+    (
+        "Die vordersten Stabdübel stehen nur 50 mm vom Hirnholz. So nah lässt die Norm sie nicht "
+        "zu: der Anschluss rechnet nicht, und im Bild steht das Mass rot."):
+        (
+            "The foremost [Stabdübel:pl] are only 50 mm from the [Hirnholz:sg]. The [Norm:sg] does"
+            " not allow them that close: the connection is not calculated, and the dimension is "
+            "shown in red in the picture."),
+    (
+        "Drei Bleche und zwanzig Stabdübel ⌀16 in feuchtem Holz, mit Zug, Querkraft und Moment. Im"
+        " Anprall drückt der Stab: das Knicken der Bleche rechnet die App nicht, es bleibt grau."):
+        (
+            "Three [Blech:pl] and twenty [Stabdübel:pl] ⌀16 in moist [Holz:sg], with tension, "
+            "[Querkraft:sg] and [Moment:sg]. In a collision the [Stab:sg] is in compression: the "
+            "app does not calculate [Knicken:sg] of the [Blech:pl], it stays grey."),
+    (
+        "Ein Stab 160 × 240 mm aus Brettschichtholz GL24h an einem Blech von 8 mm im Schlitz, mit "
+        "zwölf Stabdübeln ⌀12, 110 kN Zug. Am knappsten sind die Stabdübel. Erfüllt."):
+        (
+            "[Stab:A] 160 × 240 mm of glued laminated [Holz:sg] GL24h on [Blech:a] of 8 mm in the "
+            "slot, with twelve [Stabdübel:pl] ⌀12, 110 kN tension. The [Stabdübel:pl] are the most"
+            " critical. Satisfied."),
+    "Knoten mit drei Blechen": "[Knoten:Sg] with three [Blech:pl]",
+    "Randabstand e_x": "[Rand:Sg] distance e_x",
+    "Randabstand e_z": "[Rand:Sg] distance e_z",
+    "Reihen übereinander": "Rows one above the other",
+    "Schlitz s": "Slot s",
+    "Schlitzblech": "[Schlitzblech:Sg]",
+    "Seitenholz t_1": "Side [Holz:sg] t_1",
+    "Stabdübel": "[Stabdübel:Pl]",
+    "Stabdübel hintereinander": "[Stabdübel:Pl] one behind the other",
+    "Ungleiche Teilung": "Uneven arrangement",
+    (
+        "Vier Stabdübel sollen 100 kN Zug tragen. Sie geben nach, und auch das Holz um sie herum "
+        "reisst aus."):
+        (
+            "Four [Stabdübel:pl] are to carry 100 kN tension. They give way, and the [Holz:sg] "
+            "around them tears out as well."),
+    (
+        "Vier Stabdübel übereinander tragen die Querkraft und das Moment bis zum Gelenk. Sie "
+        "reichen fast über die ganze Höhe, darum reisst das Holz nicht quer zur Faser auf. "
+        "Erfüllt."):
+        (
+            "Four [Stabdübel:pl] one above the other carry the [Querkraft:sg] and the [Moment:sg] "
+            "up to the [Gelenk:sg]. They extend over almost the full depth, so the [Holz:sg] does "
+            "not split perpendicular to the grain. Satisfied."),
+    "Vollgewindeschrauben, Datenblatt des Herstellers":
+        "[Vollgewindeschraube:Pl], manufacturer’s data sheet",
+    "Widerstand R_90": "[Widerstand:Sg] R_90",
+    "Zu nah am Hirnholz": "Too close to the [Hirnholz:sg]",
+    "Zu wenige Stabdübel": "Too few [Stabdübel:pl]",
+    "Zugfestigkeit f_uk": "[Zugfestigkeit:Sg] f_uk",
+    "Zugstab am Schlitzblech": "Tension [Stab:sg] on [Schlitzblech:a]",
+    (
+        "Zwei Bleche, die zu nah beieinander liegen: für ein so dünnes Holz dazwischen gibt die "
+        "Norm keine Formel, und die Stabdübel bleiben grau."):
+        (
+            "Two [Blech:pl] that lie too close together: for such thin [Holz:sg] in between the "
+            "[Norm:sg] gives no formula, and the [Stabdübel:pl] stay grey."),
+    "die Kombination «{name}» hat ein Moment von {M:g} kNm – diese Verbindung trägt keines":
+        "the combination “{name}” has [Moment:a] of {M:g} kNm – this connection carries none",
 }

@@ -35,6 +35,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, MM, N_PRO_MM2
+from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
@@ -42,15 +43,19 @@ from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile.tabelle import Profil
 from opencivil.verbindungen import nachweise as pruefungen
 from opencivil.verbindungen.bausteine import (
-    Bausteine, Blechschnitt, Linie, Lochblech, Nahtpaar, Riss, Schraubengruppe, Steg, Wirkung,
+    Bausteine, Blechschnitt, Lochblech, Nahtpaar, Schraubengruppe, Steg, Wirkung, risse_am_ende,
 )
-from opencivil.verbindungen.bauteil import Verbindung, Verbindungsbefund, Verbindungskombination
+from opencivil.verbindungen.arten import fahnenblech_bild
+from opencivil.verbindungen.bauteil import (
+    Kraftspalte, Verbindung, Verbindungsbefund, Verbindungskombination,
+)
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild
 from opencivil.verbindungen.mittel import kehlnaht
 from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse, beta_lang,
     lochleibung,
 )
+from opencivil.verbindungen.zeichnung import Sicht
 
 REFERENZ_HEBEL = "SIA 263:2013, 6.6.3.1"
 
@@ -176,11 +181,6 @@ VORGABEN_SCHRAUBEN = (
 VORGABEN_BLECH = (Gruppe(T("Blech und Naht"), _blech, nach=("lage",)),)
 
 
-#: Die Wahlen, aus denen mit den Zahlen die Form wird.
-WAHLEN = ("anschluss", "traeger", "tragend", "groesse", "klasse", "fuge", "spalten", "abstaende",
-          "lage")
-
-
 # ===========================================================================
 # Die Form
 # ===========================================================================
@@ -207,7 +207,7 @@ class Form:
     @classmethod
     def aus(cls, wahlen: Mapping[str, Any], zahl: Callable[[str], float]) -> "Form":
         """
-        Die Form aus den Wahlen (:data:`WAHLEN`) und je Feld seiner Zahl in
+        Die Form aus den Wahlen (:attr:`Fahnenblech.WAHLEN`) und je Feld seiner Zahl in
         m, wie es gilt -- aus dem Rechenwerk oder dem Eintrag.
         """
         w = SimpleNamespace(**wahlen)
@@ -306,30 +306,31 @@ class Form:
                 platz=frei * mm, breit=breit * mm, vor=math.ceil(vor * mm - 1e-6)))
         return saetze
 
+    def nicht_geprueft(self) -> Sequence[str]:
+        """Was diese Verbindung nicht prüft, je ein Satz."""
+        traegt = (T("Der Hauptträger selbst, auch seine Verdrehung durch den einseitigen "
+                    "Anschluss.") if self.anschluss is Anschluss.TRAEGERSTEG
+                  else T("Die Stütze selbst, auch ihr Moment aus dem Anschluss neben ihrer Achse."))
+        return (traegt,
+                T("Der Versatz zwischen der Mitte des Stegs und der Mitte des Blechs."),
+                T("Das Knicken des Blechs unter Druck."),
+                T("Kippen des Trägers: das Blech hält ihn nur, wo es sitzt."),
+                T("Ermüdung, Erdbeben und Brand."))
+
+    def zeichnung(self) -> List[Sicht]:
+        """Ansicht und Schnitt."""
+        return fahnenblech_bild.bild(self)
+
     # -- Für die Nachweise --------------------------------------------------
 
     def bausteine(self) -> Bausteine:
-        b, n, m = self.bild, self.bild.reihen, self.bild.spalten
+        b = self.bild
         zum_flansch = (self.h / 2.0 - self.t_f) - (self.versatz - b.hoehe / 2.0)
-
-        def bloecke(e: float, scherlinie: float) -> List[Riss]:
-            """Der Block unter V und der unter N, mit dem Rand ``e`` des Blechs in x."""
-            quer = b.breite + e
-            return [Riss("b", T("ein Block reisst aus, unter V"), True,
-                         zug=Linie(quer, m - 0.5), schub=Linie(scherlinie, 0.0)),
-                    Riss("N", T("ein Block reisst aus, unter Zug"), False,
-                         zug=Linie(b.hoehe, n - 1.0), schub=Linie(2.0 * quer, 0.0))]
-
-        def blech(name: str, index: str, rolle: str, t: float, e_x: float, e_z: Optional[float],
-                  hoehe: float, scherlinie: float, h_biegt: Optional[float]) -> Lochblech:
-            return Lochblech(name, index, rolle, t, e_x, e_z, hoehe=h_biegt, risse=(
-                Riss("v", T("Schub durch die Lochreihe"), True, schub=Linie(hoehe, n)),
-                *bloecke(e_x, scherlinie)))
-
-        steg = blech(T("Steg des Trägers"), "w", "traeger", self.t_w, self.e_T, None,
-                     self.h - 2.0 * self.t_f, zum_flansch, None)
-        fahne = blech(T("Fahnenblech"), "p", "blech", self.t, self.e_2, self.e_1, self.h_p,
-                      b.hoehe + self.e_1, self.h_p)
+        steg = Lochblech(T("Steg des Trägers"), "w", "traeger", self.t_w, self.e_T, None,
+                         risse_am_ende(b, self.e_T, self.h - 2.0 * self.t_f, zum_flansch))
+        fahne = Lochblech(T("Fahnenblech"), "p", "blech", self.t, self.e_2, self.e_1,
+                          risse_am_ende(b, self.e_2, self.h_p, b.hoehe + self.e_1),
+                          hoehe=self.h_p)
         return Bausteine(
             gruppe=Schraubengruppe(self.schraube, b, (steg, fahne)),
             schnitt=Blechschnitt("blech", self.t, self.h_p),
@@ -353,10 +354,21 @@ class Form:
 
 
 class Fahnenblech(Verbindung):
-    """Ein Träger an einem Fahnenblech -- ``staehle`` je Rolle: ``traeger``, ``blech``, ``tragend``."""
+    """Ein Träger an einem Fahnenblech -- ``stoffe`` je Rolle: ``traeger``, ``blech``, ``tragend``."""
 
     WAS = T("Fahnenblech")
     VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_BLECH)
+    FORM = Form
+    WAHLEN = ("anschluss", "traeger", "tragend", "groesse", "klasse", "fuge", "spalten",
+              "abstaende", "lage")
+    NACHWEISE = pruefungen.NACHWEISE
+    MASSE = ("t", "a", "g", "e_T", "p_1", "e_1")
+    KRAEFTE = (
+        Kraftspalte(Mathe(r"V_{Ed}\ [\mathrm{kN}]"), lambda w: w.naht.V),
+        Kraftspalte(Mathe(r"N_{Ed}\ [\mathrm{kN}]"), lambda w: w.naht.N),
+        Kraftspalte(T("M in den Schrauben [kNm]"), lambda w: w.schrauben.M, 2),
+        Kraftspalte(T("M an der Naht [kNm]"), lambda w: w.naht.M, 2),
+    )
 
     # Die Wahlen (WAHLEN), wie die Grundlage sie setzt.
     anschluss: Anschluss
@@ -370,26 +382,44 @@ class Fahnenblech(Verbindung):
     lage: Blechlage
     gelenk: Gelenk
 
-    def form(self, e: Eingaben) -> Form:
-        """Die Form aus den Zahlen des Rechenwerks -- mit Überschreibungen."""
-        return Form.aus({w: getattr(self, w) for w in WAHLEN}, lambda kurz: e.g(kurz).si)
-
-    def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Verbindungsbefund:
-        form = self.form(e)
-        befund = Verbindungsbefund(form, form.pruefen(),
-                                   biegt_den_steg=self.gelenk is Gelenk.SCHRAUBEN)
-        if befund.bereit:
-            befund.bausteine = form.bausteine()
-            befund.wirkungen = {k.kennung: form.wirkung(k, self.gelenk)
-                                for k in self.kombinationen}
-            befund.hinweise = hinweise(form, e)
-        schreiben(self, befund, e, p)
-        return befund
+    def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None:
+        b.biegt_den_steg = self.gelenk is Gelenk.SCHRAUBEN
+        b.bausteine = b.form.bausteine()
+        b.wirkungen = {k.kennung: b.form.wirkung(k, self.gelenk) for k in self.kombinationen}
+        b.hinweise = hinweise(b.form, e)
 
     def nachweise(self) -> List[pruefungen.Verbindungsnachweis]:
-        klassen = [k for k in pruefungen.NACHWEISE
-                   if k is not pruefungen.Stegschub or self.anschluss.am_steg]
-        return [k(self, self.kombinationen) for k in klassen]
+        return [n for n in super().nachweise()
+                if self.anschluss.am_steg or not isinstance(n, pruefungen.Stegschub)]
+
+    def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll,
+                       w: Zwischenwerte) -> None:
+        """Höhe, Hebelarm und wo das Gelenk liegt."""
+        f: Form = b.form
+        p.text(T("{traeger} an {tragend}, {anschluss}: ein Fahnenblech mit {n} "
+                 "{n:Schraube|Schrauben} {schraube}, einschnittig.", traeger=f.traeger.name,
+                 tragend=f.tragend.name, anschluss=f.anschluss.beschriftung, n=f.bild.anzahl,
+                 schraube=f.schraube.name))
+        h_p = w.laenge("h_p", "h_p", f.h_p, stellen=0)
+        p.formel(h_p, r"\left(@n - 1\right) \cdot @p + 2 \cdot @e",
+                 {"n": e["reihen"], "p": e["p_1"], "e": e["e_1"]}, titel=T("Höhe des Blechs"),
+                 name="Höhe eines Fahnenblechs")
+        z = w.laenge("z", "z", f.z, stellen=0)
+        zwei = f.bild.spalten > 1
+        p.formel(z, r"@g + @e + \frac{@p}{2}" if zwei else r"@g + @e",
+                 {"g": e["g"], "e": e["e_T"], **({"p": e["p_2"]} if zwei else {})},
+                 titel=T("Hebelarm von der Naht zu den Schrauben"), referenz=REFERENZ_HEBEL,
+                 name="Hebelarm am Fahnenblech")
+        p.annahme({
+            Gelenk.BEIDES: T("Das Gelenk kann an der Naht oder in den Schrauben liegen: beide "
+                             "tragen V · z, je für sich."),
+            Gelenk.NAHT: T("Das Gelenk liegt an der Naht: die Schrauben tragen V · z."),
+            Gelenk.SCHRAUBEN: T("Das Gelenk liegt in den Schrauben: Blech und Naht tragen V · z."),
+        }[self.gelenk])
+        if abs(f.versatz) > TOLERANZ:
+            p.text(T("Das Blech sitzt {versatz:.0f} mm neben der Achse des Trägers: eine "
+                     "Normalkraft bringt dazu das Moment N · {versatz:.0f} mm in Schrauben und "
+                     "Naht.", versatz=abs(f.versatz) * 1e3))
 
 
 def hinweise(f: Form, e: Eingaben) -> List[str]:
@@ -426,56 +456,3 @@ def hinweise(f: Form, e: Eingaben) -> List[str]:
         saetze.append(T("Für Teile dieser Dicke empfiehlt die Norm eine Kehlnaht ab {ab:.0f} mm "
                         "({stelle}).", ab=ab * mm, stelle=normstelle(kehlnaht.REFERENZ_EMPFOHLEN)))
     return saetze
-
-
-def nicht_geprueft(anschluss: Anschluss) -> Sequence[str]:
-    """Was diese Verbindung nicht prüft, je ein Satz."""
-    traegt = (T("Der Hauptträger selbst, auch seine Verdrehung durch den einseitigen Anschluss.")
-              if anschluss is Anschluss.TRAEGERSTEG
-              else T("Die Stütze selbst, auch ihr Moment aus dem Anschluss neben ihrer Achse."))
-    return (traegt,
-            T("Der Versatz zwischen der Mitte des Stegs und der Mitte des Blechs."),
-            T("Das Knicken des Blechs unter Druck."),
-            T("Kippen des Trägers: das Blech hält ihn nur, wo es sitzt."),
-            T("Ermüdung, Erdbeben und Brand."))
-
-
-def schreiben(v: Fahnenblech, b: Verbindungsbefund, e: Eingaben, p: Protokoll) -> None:
-    """Die Herleitung der Prozedur: Form, Hebelarm und was je Kombination wirkt."""
-    if p.still:
-        return
-    for satz in b.meldungen:
-        p.warnung(satz)
-    if not b.bereit:
-        return
-    f: Form = b.form
-    w = Zwischenwerte(v.rechnung.id)
-    p.titel(T("Form"), ebene=3)
-    p.text(T("{traeger} an {tragend}, {anschluss}: ein Fahnenblech mit {n} {n:Schraube|Schrauben} "
-             "{schraube}, einschnittig.", traeger=f.traeger.name, tragend=f.tragend.name,
-             anschluss=f.anschluss.beschriftung, n=f.bild.anzahl, schraube=f.schraube.name))
-    h_p = w.laenge("h_p", "h_p", f.h_p, stellen=0)
-    p.formel(h_p, r"\left(@n - 1\right) \cdot @p + 2 \cdot @e",
-             {"n": e["reihen"], "p": e["p_1"], "e": e["e_1"]}, titel=T("Höhe des Blechs"),
-             name="Höhe eines Fahnenblechs")
-    z = w.laenge("z", "z", f.z, stellen=0)
-    zwei = f.bild.spalten > 1
-    p.formel(z, r"@g + @e + \frac{@p}{2}" if zwei else r"@g + @e",
-             {"g": e["g"], "e": e["e_T"], **({"p": e["p_2"]} if zwei else {})},
-             titel=T("Hebelarm von der Naht zu den Schrauben"), referenz=REFERENZ_HEBEL,
-             name="Hebelarm am Fahnenblech")
-    p.annahme({
-        Gelenk.BEIDES: T("Das Gelenk kann an der Naht oder in den Schrauben liegen: beide "
-                         "tragen V · z, je für sich."),
-        Gelenk.NAHT: T("Das Gelenk liegt an der Naht: die Schrauben tragen V · z."),
-        Gelenk.SCHRAUBEN: T("Das Gelenk liegt in den Schrauben: Blech und Naht tragen V · z."),
-    }[v.gelenk])
-    if abs(f.versatz) > TOLERANZ:
-        p.text(T("Das Blech sitzt {versatz:.0f} mm neben der Achse des Trägers: eine Normalkraft "
-                 "bringt dazu das Moment N · {versatz:.0f} mm in Schrauben und Naht.",
-                 versatz=abs(f.versatz) * 1e3))
-    p.titel(T("Nicht geprüft"), ebene=3)
-    for satz in nicht_geprueft(f.anschluss):
-        p.text(satz)
-    for satz in b.hinweise:
-        p.hinweis(satz)

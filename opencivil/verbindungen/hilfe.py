@@ -2,8 +2,8 @@
 opencivil/verbindungen/hilfe.py -- die Hilfe je Kapitel der Maske einer Verbindung.
 
 VERANTWORTUNG:
-Was hinter dem Fragezeichen eines Kapitels steht: was seine Zahlen heissen
-und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dort.
+Was hinter dem Fragezeichen eines Kapitels steht, je Art: was seine Zahlen
+heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dort.
 """
 
 from __future__ import annotations
@@ -12,51 +12,106 @@ from typing import Dict
 
 from opencivil.core.sprache import T
 
-HILFE: Dict[str, dict] = {
-    "bauteile": {
-        "zeilen": [
-            [T("Träger"), T("was angeschlossen wird, ein I-Profil")],
-            [T("Tragendes Bauteil"), T("die Stütze oder der Hauptträger, ein I-Profil mit eigenem "
-                                       "Stahl")],
-        ],
+HILFE: Dict[str, Dict[str, dict]] = {
+    "fahnenblech": {
+        "bauteile": {
+            "zeilen": [
+                [T("Träger"), T("was angeschlossen wird, ein I-Profil")],
+                [T("Tragendes Bauteil"), T("die Stütze oder der Hauptträger, ein I-Profil mit eigenem "
+                                           "Stahl")],
+            ],
+        },
+        "schrauben": {
+            "zeilen": [
+                [T("Üblich"), T("M16 bis M24 in 8.8, das Gewinde in der Scherfuge; die Schrauben gehen "
+                                "einschnittig durch Steg und Blech")],
+                [T("Gewinde"), T("die Schraube schert durch ihr Gewinde: der kleinere Querschnitt "
+                                 "zählt")],
+                [T("Schaft"), T("die Fuge liegt im glatten Schaft; das muss auf der Baustelle "
+                                "stimmen")],
+            ],
+        },
+        "abstaende": {
+            "zeilen": [
+                [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner als "
+                                         "die Mindestabstände: ein zu kleiner steht im Bild rot")],
+                ["e_1, e_2", T("vom Rand des Blechs zur Schraube: oben und unten, und zu seinem "
+                               "Ende")],
+                ["e_T", T("vom Ende des Trägers zur ersten Schraube")],
+                ["p_1, p_2", T("zwischen den Schrauben: übereinander und nebeneinander")],
+            ],
+        },
+        "blech": {
+            "zeilen": [
+                [T("Höhe"), T("das Blech ist so hoch, wie die Schrauben mit ihren Randabständen es "
+                              "brauchen")],
+                [T("Gelenk"), T("V greift um den Hebelarm z neben der Naht an. Liegt das Gelenk an der "
+                                "Naht, tragen die Schrauben das Moment, liegt es in den Schrauben, "
+                                "tragen es Blech und Naht. «Beides» rechnet beide Fälle")],
+                ["a", T("die Dicke der Naht, nicht ihre Schenkellänge; sie liegt auf beiden Seiten des "
+                        "Blechs")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte am Ende des Trägers")],
+                ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
+                ["N", T("die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken des "
+                        "Blechs nicht und sagt es")],
+            ],
+        },
     },
-    "schrauben": {
-        "zeilen": [
-            [T("Üblich"), T("M16 bis M24 in 8.8, das Gewinde in der Scherfuge; die Schrauben gehen "
-                            "einschnittig durch Steg und Blech")],
-            [T("Gewinde"), T("die Schraube schert durch ihr Gewinde: der kleinere Querschnitt "
-                             "zählt")],
-            [T("Schaft"), T("die Fuge liegt im glatten Schaft; das muss auf der Baustelle "
-                            "stimmen")],
-        ],
-    },
-    "abstaende": {
-        "zeilen": [
-            [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner als "
-                                     "die Mindestabstände: ein zu kleiner steht im Bild rot")],
-            ["e_1, e_2", T("vom Rand des Blechs zur Schraube: oben und unten, und zu seinem "
-                           "Ende")],
-            ["e_T", T("vom Ende des Trägers zur ersten Schraube")],
-            ["p_1, p_2", T("zwischen den Schrauben: übereinander und nebeneinander")],
-        ],
-    },
-    "blech": {
-        "zeilen": [
-            [T("Höhe"), T("das Blech ist so hoch, wie die Schrauben mit ihren Randabständen es "
-                          "brauchen")],
-            [T("Gelenk"), T("V greift um den Hebelarm z neben der Naht an. Liegt das Gelenk an der "
-                            "Naht, tragen die Schrauben das Moment, liegt es in den Schrauben, "
-                            "tragen es Blech und Naht. «Beides» rechnet beide Fälle")],
-            ["a", T("die Dicke der Naht, nicht ihre Schenkellänge; sie liegt auf beiden Seiten des "
-                    "Blechs")],
-        ],
-    },
-    "kombinationen": {
-        "zeilen": [
-            [T("Was"), T("je Kombination die Bemessungswerte am Ende des Trägers")],
-            ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
-            ["N", T("die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken des "
-                    "Blechs nicht und sagt es")],
-        ],
+    "schlitzblech": {
+        "holz": {
+            "zeilen": [
+                [T("Gelenk"), T("der Punkt auf der Achse des Holzes, an dem V, N und M gelten. Bis "
+                                "zu den Stabdübeln kommt das Moment V · z dazu")],
+                [T("Feuchteklasse"), T("feuchtes Holz trägt weniger: jeder Widerstand am Holz geht "
+                                       "mit η_w")],
+                [T("Verstärkung"), T("sitzen die Stabdübel nahe am beanspruchten Rand, reissen sie "
+                                     "das Holz quer zur Faser auf. Den Widerstand der Verstärkung "
+                                     "gibt der Hersteller an")],
+            ],
+        },
+        "stabduebel": {
+            "zeilen": [
+                [T("Üblich"), T("⌀12 bis ⌀16 aus S235, das Holz ist vorgebohrt")],
+                [T("Hintereinander"), T("mehrere in einer Reihe tragen je weniger, darum hilft eine "
+                                        "Reihe mehr als eine Spalte mehr")],
+            ],
+        },
+        "abstaende": {
+            "zeilen": [
+                [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner "
+                                         "als die Mindestabstände: ein zu kleiner steht im Bild "
+                                         "rot")],
+                ["a_1", T("längs der Faser, von Stabdübel zu Stabdübel")],
+                ["a_2", T("quer zur Faser, von Reihe zu Reihe")],
+                ["a_3", T("bis zum Hirnholz; unter Zug mindestens 80 mm")],
+                [T("Rand"), T("oben und unten ergibt er sich aus der Höhe des Holzes. Ohne "
+                              "Querkraft und Moment darf er kleiner sein")],
+            ],
+        },
+        "bleche": {
+            "zeilen": [
+                [T("Anzahl"), T("jedes Blech gibt zwei Scherfugen mehr, macht aber das Holz "
+                                "dazwischen dünner")],
+                [T("Schlitz"), T("geht über die ganze Höhe des Holzes, üblich 2 mm breiter als das "
+                                 "Blech")],
+                [T("Teilung"), T("gleichmässig bekommt jedes Blech gleich viel Holz. Weit daneben "
+                                 "gibt die Norm keine Formel, und die App sagt es")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte am Gelenk")],
+                ["V", T("die Querkraft, positiv, wenn sie mit dem Hebelarm z Zug unten macht")],
+                ["N", T("die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken "
+                        "der Bleche nicht und sagt es")],
+                ["M", T("ein Moment am Gelenk, positiv mit Zug unten; ohne biegesteifen Anschluss "
+                        "null")],
+                [T("stossartig"), T("etwa Anprall oder Erdbeben: das Holz trägt mehr, η_t = 1.4")],
+            ],
+        },
     },
 }
