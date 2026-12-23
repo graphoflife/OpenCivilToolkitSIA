@@ -1,5 +1,5 @@
 ---
-erzeugt: c9908e8b0f78
+erzeugt: a27e03142f79
 art: modul
 tags: [modul]
 ---
@@ -100,6 +100,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.hilfe]]

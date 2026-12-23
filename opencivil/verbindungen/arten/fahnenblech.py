@@ -18,9 +18,10 @@ Achse des Trägers nach oben. In x folgen der Spalt g, der Abstand e_T zur
 ersten Lochreihe, p_2 zur zweiten und e_2 bis zum Ende des Blechs.
 
 DER RISS IM STEG DES TRÄGERS:
-Der Träger hat seine Flansche: unter V reisst der Steg nicht nach unten aus.
-Der Block geht von der untersten Schraube bis zum oberen Flansch, wie an
-einem nicht ausgeklinkten Träger üblich (SIA 263:2013, Figuren 29 und 30).
+Hat der Träger seine Flansche, reisst der Steg unter V nicht nach unten aus.
+Der Block geht von der untersten Schraube bis zum oberen Flansch oder, ist
+der Träger ausgeklinkt, bis zu dieser Kante (:mod:`.traegerende`; SIA
+263:2013, Figuren 29 und 30).
 
 EINHEITEN:
 SI-Basis; die Masse der Profile kommen in mm.
@@ -42,11 +43,12 @@ from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile.tabelle import Profil
 from opencivil.verbindungen import nachweise as pruefungen
+from opencivil.verbindungen.arten import fahnenblech_bild, traegerende
+from opencivil.verbindungen.arten.traegerende import TOLERANZ, Ausklinkung, Traegerende
 from opencivil.verbindungen.bausteine import (
     Bausteine, Blechschnitt, Lochblech, Nahtpaar, Schraubengruppe, Steg, Wirkung, am_gelenk,
     risse_am_ende,
 )
-from opencivil.verbindungen.arten import fahnenblech_bild
 from opencivil.verbindungen.bauteil import (
     Kraftspalte, Verbindung, Verbindungsbefund, Verbindungskombination,
 )
@@ -60,8 +62,6 @@ from opencivil.verbindungen.zeichnung import Sicht
 
 REFERENZ_HEBEL = "SIA 263:2013, 6.6.3.1"
 
-#: Unter diesem Abstand gelten zwei Masse als gleich, m.
-TOLERANZ = 1e-9
 
 
 # ===========================================================================
@@ -187,24 +187,12 @@ VORGABEN_BLECH = (Gruppe(T("Blech und Naht"), _blech, nach=("lage",)),)
 # ===========================================================================
 
 
-def am_steg_des_traegers(traeger: Profil, oben: float, h_p: float) -> List[str]:
-    """Ob ein Blech der Höhe ``h_p``, ``oben`` unter der Oberkante, auf den geraden Steg passt."""
-    m = {k: v * 1e-3 for k, v in traeger.masse.items()}
-    h, rand = m["h"], m["t_f"] + m["r"]
-    if oben >= rand - TOLERANZ and oben + h_p <= h - rand + TOLERANZ:
-        return []
-    return [T("Das Blech ist {h_p:.0f} mm hoch und passt so nicht zwischen die Flansche des "
-              "{profil}: gerade ist der Steg über {platz:.0f} mm, ab {ab:.0f} mm unter der "
-              "Oberkante.", h_p=h_p * 1e3, profil=traeger.name, platz=(h - 2.0 * rand) * 1e3,
-              ab=rand * 1e3)]
-
-
 @dataclass(frozen=True)
 class Form:
     """Die Masse des Anschlusses in m -- die Profile in mm, wie die Tabelle sie gibt."""
 
     anschluss: Anschluss
-    traeger: Profil
+    ende: Traegerende
     tragend: Profil
     schraube: Schraube
     bild: Schraubenbild
@@ -225,7 +213,8 @@ class Form:
         """
         w = SimpleNamespace(**wahlen)
         return cls(
-            anschluss=w.anschluss, traeger=w.traeger, tragend=w.tragend,
+            anschluss=w.anschluss, ende=Traegerende.aus(w.traeger, w.ausklinkung, zahl),
+            tragend=w.tragend,
             schraube=Schraube(w.groesse, w.klasse, w.fuge),
             bild=Schraubenbild(round(zahl("reihen")), w.spalten.anzahl, zahl("p_1"),
                                zahl("p_2") if w.spalten is Spalten.ZWEI else 0.0),
@@ -233,16 +222,16 @@ class Form:
             a_o=zahl("a_o") if w.lage is Blechlage.EIGENE else None)
 
     @property
+    def traeger(self) -> Profil:
+        return self.ende.profil
+
+    @property
     def h(self) -> float:
-        return self.traeger.masse["h"] * 1e-3
+        return self.ende.h
 
     @property
     def t_w(self) -> float:
-        return self.traeger.masse["t_w"] * 1e-3
-
-    @property
-    def t_f(self) -> float:
-        return self.traeger.masse["t_f"] * 1e-3
+        return self.ende.t_w
 
     @property
     def h_p(self) -> float:
@@ -292,7 +281,7 @@ class Form:
         saetze = [T("Der Abstand {zeichen} ist für {groesse} zu klein: mindestens {ab:.0f} mm "
                     "({stelle}).", zeichen=kurz, groesse=self.schraube.groesse.value, ab=ab * mm,
                     stelle=normstelle(TABELLE_17)) for kurz, ab in self.zu_klein().items()]
-        saetze += am_steg_des_traegers(self.traeger, self.oben, self.h_p)
+        saetze += self.ende.pruefen(self.oben, self.h_p)
         if not self.anschluss.am_steg:
             return saetze
         m = {k: v * 1e-3 for k, v in self.tragend.masse.items()}
@@ -302,22 +291,18 @@ class Form:
             saetze.append(T("Das Blech ist {h_p:.0f} mm hoch, der Steg des {profil} ist aber nur "
                             "über {platz:.0f} mm gerade.", h_p=self.h_p * mm,
                             profil=self.tragend.name, platz=frei * mm))
-        breit = self.h if am_traeger else self.traeger.masse["b"] * 1e-3
-        vor = (m["b"] - m["t_w"]) / 2.0
-        if breit > frei + TOLERANZ and self.g < vor - TOLERANZ:
-            saetze.append(T(
-                "Der {traeger} passt nicht zwischen die Flansche des {profil}: dort sind "
-                "{platz:.0f} mm frei, er braucht {breit:.0f} mm. Ein Spalt g ab {vor:.0f} mm "
-                "lässt ihn davor enden.", traeger=self.traeger.name, profil=self.tragend.name,
-                platz=frei * mm, breit=breit * mm, vor=math.ceil(vor * mm - 1e-6)))
-        return saetze
+        return saetze + self.ende.am_steg(self.tragend, self.g, am_traeger, lambda platz, breit, vor: T(
+            "Der {traeger} passt nicht zwischen die Flansche des {profil}: dort sind "
+            "{platz:.0f} mm frei, er braucht {breit:.0f} mm. Ein Spalt g ab {vor:.0f} mm "
+            "lässt ihn davor enden.", traeger=self.traeger.name, profil=self.tragend.name,
+            platz=platz, breit=breit, vor=vor))
 
     def nicht_geprueft(self) -> Sequence[str]:
         """Was diese Verbindung nicht prüft, je ein Satz."""
         traegt = (T("Der Hauptträger selbst, auch seine Verdrehung durch den einseitigen "
                     "Anschluss.") if self.anschluss is Anschluss.TRAEGERSTEG
                   else T("Die Stütze selbst, auch ihr Moment aus dem Anschluss neben ihrer Achse."))
-        return (traegt,
+        return (traegt, *self.ende.nicht_geprueft(),
                 T("Der Versatz zwischen der Mitte des Stegs und der Mitte des Blechs."),
                 T("Das Knicken des Blechs unter Druck."),
                 T("Kippen des Trägers: das Blech hält ihn nur, wo es sitzt."),
@@ -331,18 +316,16 @@ class Form:
 
     def bausteine(self) -> Bausteine:
         b = self.bild
-        zum_flansch = (self.h / 2.0 - self.t_f) - (self.versatz - b.hoehe / 2.0)
-        steg = Lochblech(T("Steg des Trägers"), "w", "traeger", self.t_w, self.e_T, None,
-                         risse_am_ende(b, self.e_T, self.h - 2.0 * self.t_f, zum_flansch))
         fahne = Lochblech(T("Fahnenblech"), "p", "blech", self.t, self.e_2, self.e_1,
                           risse_am_ende(b, self.e_2, self.h_p, b.hoehe + self.e_1),
                           hoehe=self.h_p)
         return Bausteine(
-            gruppe=Schraubengruppe(self.schraube, b, (steg, fahne)),
+            gruppe=Schraubengruppe(self.schraube, b, (self.ende.steg(b, self.versatz, self.e_T), fahne)),
             schnitte=(Blechschnitt("blech", self.t, self.h_p),),
             naht=Nahtpaar(self.a, self.h_p, ("blech", "tragend")),
             steg=(Steg("tragend", self.t_an, self.h_p)
-                  if self.anschluss.am_steg else None))
+                  if self.anschluss.am_steg else None),
+            rest=self.ende.rest(self.g))
 
     def wirkung(self, k: Verbindungskombination, gelenk: Gelenk) -> Wirkung:
         """Was V und N in den Schrauben und an der Naht bewirken, je mit dem Moment des Gelenks."""
@@ -363,10 +346,10 @@ class Fahnenblech(Verbindung):
     """Ein Träger an einem Fahnenblech -- ``stoffe`` je Rolle: ``traeger``, ``blech``, ``tragend``."""
 
     WAS = T("Fahnenblech")
-    VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_BLECH)
+    VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_BLECH, *traegerende.VORGABEN)
     FORM = Form
     WAHLEN = ("anschluss", "traeger", "tragend", "groesse", "klasse", "fuge", "spalten",
-              "abstaende", "lage")
+              "abstaende", "lage", "ausklinkung")
     NACHWEISE = pruefungen.NACHWEISE
     MASSE = ("t", "a", "g", "e_T", "p_1", "e_1")
     KRAEFTE = (
@@ -386,6 +369,7 @@ class Fahnenblech(Verbindung):
     spalten: Spalten
     abstaende: Abstandswahl
     lage: Blechlage
+    ausklinkung: Ausklinkung
     gelenk: Gelenk
 
     def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None:
@@ -395,8 +379,10 @@ class Fahnenblech(Verbindung):
         b.hinweise = hinweise(b.form, e)
 
     def nachweise(self) -> List[pruefungen.Verbindungsnachweis]:
-        return [n for n in super().nachweise()
-                if self.anschluss.am_steg or not isinstance(n, pruefungen.Stegschub)]
+        """Den Steg des tragenden Bauteils und den Rest des Trägers nur, wo es sie gibt."""
+        weg = [k for k, da in ((pruefungen.Stegschub, self.anschluss.am_steg),
+                               (pruefungen.Ausklinkung, self.ausklinkung.schneidet)) if not da]
+        return [n for n in super().nachweise() if type(n) not in weg]
 
     def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll,
                        w: Zwischenwerte) -> None:
@@ -422,6 +408,7 @@ class Fahnenblech(Verbindung):
             Gelenk.NAHT: T("Das Gelenk liegt an der Naht: die Schrauben tragen V · z."),
             Gelenk.SCHRAUBEN: T("Das Gelenk liegt in den Schrauben: Blech und Naht tragen V · z."),
         }[self.gelenk])
+        f.ende.schreiben(p)
         if abs(f.versatz) > TOLERANZ:
             p.text(T("Das Blech sitzt {versatz:.0f} mm neben der Achse des Trägers: eine "
                      "Normalkraft bringt dazu das Moment N · {versatz:.0f} mm in Schrauben und "

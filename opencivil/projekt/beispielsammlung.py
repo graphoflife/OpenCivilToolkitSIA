@@ -576,6 +576,16 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel(T("Kein Platz für die Muttern"), PRUEF, (
             T("Die Spalten stehen nur 70 mm auseinander, neben dem Steg der Stütze und seiner "
               "Ausrundung: der Anschluss rechnet nicht und sagt, wie weit es sein muss."))),
+        Beispiel(T("Oben ausgeklinkt"), PRUEF, (
+            T("Ein IPE 300 am Steg eines IPE 360, beide oben bündig: sein oberer Flansch ist über "
+              "75 mm weggeschnitten. Am Ende der Ausklinkung tragen der Steg und der untere "
+              "Flansch die Querkraft und ihr Moment. Erfüllt."))),
+        Beispiel(T("Beidseits ausgeklinkt"), PRUEF, (
+            T("Zwei gleich hohe Träger, IPE 300, mit einer Stirnplatte: oben und unten ist "
+              "ausgeklinkt, und am Ende bleibt nur der Steg. Erfüllt."))),
+        Beispiel(T("Ausklinkung zu kurz"), PRUEF, (
+            T("Sie endet nach 50 mm, noch zwischen den Flanschen des Hauptträgers: der Anschluss "
+              "rechnet nicht und sagt, wie lang sie sein muss."))),
         Beispiel(T("Zwei Winkel am Knotenblech"), PRUEF, (
             T("Zwei L 100 × 100 × 10 beidseits eines Blechs von 15 mm, mit vier Schrauben M24, die "
               "zweimal abscheren, 450 kN Zug. Die Naht sitzt neben der Systemlinie und bekommt "

@@ -11,7 +11,8 @@ Bausteinen (:mod:`.bausteine`) und dem, was in ihnen wirkt:
   der ausreisst, (83);
 - das volle Blech unter N, V und M: die Vergleichsspannung, (6);
 - die Kehlnaht, (87) und (88);
-- der Steg, an den das Blech geschweisst ist, auf Schub.
+- der Steg, an den das Blech geschweisst ist, auf Schub;
+- was von einem ausgeklinkten Träger übrig ist, unter N, V und M.
 
 Mehrere Bleche und Risse sind eine Frage: es zählt, was am meisten
 ausgenützt ist, und nur das steht im Urteil.
@@ -35,7 +36,7 @@ import re
 from typing import Any, List, NamedTuple, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import CM3, N_PRO_MM, Groesse
+from opencivil.core.einheiten import CM3, CM4, N_PRO_MM, Groesse
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Vergleich,
 )
@@ -363,6 +364,19 @@ class Lochriss(Verbindungsnachweis):
         return [] if v is None else [Ausnuetzung(ort, v)]
 
 
+def vergleichsspannung(p: Protokoll, w: Zwischenwerte, sigma: Wert, tau: Wert,
+                       f_yd: Wert) -> Vergleich:
+    """Normal- und Schubspannung zusammen, gegen die Streckgrenze."""
+    sigma_v = w.spannung("sigma_v", r"\sigma_{v,Ed}",
+                         math.sqrt(sigma.groesse.si ** 2 + 3.0 * tau.groesse.si ** 2), stellen=1)
+    p.formel(sigma_v, r"\sqrt{\left(@s\right)^{2} + 3 \cdot \left(@t\right)^{2}}",
+             {"s": sigma, "t": tau}, titel=T("Vergleichsspannung"),
+             referenz=REFERENZ_VERGLEICH, name="Vergleichsspannung im Blech")
+    v = Vergleich(sigma_v, f_yd)
+    v.bedingung(p, T("Vergleichsspannung gegen Streckgrenze"))
+    return v
+
+
 class Blechspannung(Verbindungsnachweis):
     """Das volle Blech unter N, V und M: die Vergleichsspannung."""
 
@@ -405,14 +419,7 @@ class Blechspannung(Verbindungsnachweis):
         p.formel(tau, r"\frac{@V}{@t \cdot @h}", {"V": V, "t": t, "h": h},
                  titel=T("Schubspannung im Blech, gleichmässig verteilt"),
                  name="Schubspannung im Rechteck")
-        sigma_v = w.spannung("sigma_v", r"\sigma_{v,Ed}",
-                             math.sqrt(sigma.groesse.si ** 2 + 3.0 * tau.groesse.si ** 2), stellen=1)
-        p.formel(sigma_v, r"\sqrt{\left(@s\right)^{2} + 3 \cdot \left(@t\right)^{2}}",
-                 {"s": sigma, "t": tau}, titel=T("Vergleichsspannung"),
-                 referenz=REFERENZ_VERGLEICH, name="Vergleichsspannung im Blech")
-        v = Vergleich(sigma_v, e[f"f_yd_{schnitt.stahl}"])
-        v.bedingung(p, T("Vergleichsspannung gegen Streckgrenze"))
-        return v
+        return vergleichsspannung(p, w, sigma, tau, e[f"f_yd_{schnitt.stahl}"])
 
 
 class Kehlnaht(Verbindungsnachweis):
@@ -496,6 +503,85 @@ class Stegschub(Verbindungsnachweis):
         return Fallausgang(ausgang=v, begruendung=T("Im Steg beidseits des Blechs."))
 
 
+class Ausklinkung(Verbindungsnachweis):
+    """
+    Der Rest eines ausgeklinkten Trägers am Ende der Ausklinkung: V mit dem
+    Moment aus dem Weg dorthin, N mit dem aus dem Versatz seines Schwerpunkts.
+    Elastisch, die grösste Normalspannung mit der mittleren Schubspannung im
+    Steg -- das eine am Rand, das andere in der Mitte: auf der sicheren Seite.
+    """
+
+    THEMA = T("Träger an der Ausklinkung")
+    ART = "A"
+    FELD = "ausklinkung"
+
+    def fall(self, e, p, w, b, wirkung) -> Fallausgang:
+        s, r = wirkung.naht, b.bausteine.rest
+        if not wirkt(s):
+            return OHNE
+        f_yd = e[f"f_yd_{r.stahl}"]
+        t, h = w.laenge("t_w", "t_w", r.t_w), w.laenge("h_w", "h_w", r.h_w)
+        p.wert(h, titel=T("Höhe des Stegs, der übrig ist"))
+        A_si = r.t_w * r.h_w + r.b * r.t_f
+        z_si = (r.t_w * r.h_w ** 2 / 2.0 + r.b * r.t_f * (r.h_w + r.t_f / 2.0)) / A_si
+        I_si = (r.t_w * r.h_w ** 3 / 12.0 + r.t_w * r.h_w * (z_si - r.h_w / 2.0) ** 2
+                + r.b * r.t_f ** 3 / 12.0 + r.b * r.t_f * (r.h_w + r.t_f / 2.0 - z_si) ** 2)
+        A = w.flaeche("A_A", "A_A", A_si)
+        z_s = w.laenge("z_s", "z_s", z_si)
+        W = w.wert("W_A", "W_A", Groesse.aus_si(I_si / z_si, CM3), 1)
+        if r.b:
+            b_f, t_f = w.laenge("b_f", "b", r.b), w.laenge("t_f", "t_f", r.t_f)
+            p.formel(A, r"@t \cdot @h + @b \cdot @f", {"t": t, "h": h, "b": b_f, "f": t_f},
+                     titel=T("Fläche von Steg und Flansch"), name="Fläche an der Ausklinkung")
+            p.formel(z_s, r"\frac{@t \cdot \left(@h\right)^{2} / 2 + @b \cdot @f \cdot "
+                          r"\left(@h + @f / 2\right)}{@A}",
+                     {"t": t, "h": h, "b": b_f, "f": t_f, "A": A},
+                     titel=T("Schwerpunkt, ab der Kante der Ausklinkung"),
+                     name="Schwerpunkt an der Ausklinkung")
+            I = w.wert("I_A", "I_A", Groesse.aus_si(I_si, CM4), 0)
+            p.formel(I, r"\frac{@t \cdot \left(@h\right)^{3} + @b \cdot \left(@f\right)^{3}}{12} + "
+                        r"@t \cdot @h \cdot \left(@z - \frac{@h}{2}\right)^{2} + @b \cdot @f \cdot "
+                        r"\left(@h + \frac{@f}{2} - @z\right)^{2}",
+                     {"t": t, "h": h, "b": b_f, "f": t_f, "z": z_s}, titel=T("Trägheitsmoment"),
+                     name="Trägheitsmoment an der Ausklinkung")
+            p.formel(W, r"\frac{@I}{@z}", {"I": I, "z": z_s},
+                     titel=T("Widerstandsmoment an der Kante der Ausklinkung"),
+                     name="Widerstandsmoment an der Ausklinkung")
+        else:
+            p.formel(A, r"@t \cdot @h", {"t": t, "h": h}, titel=T("Fläche des Stegs"),
+                     name="Fläche eines Stegs")
+            p.formel(W, r"\frac{@t \cdot \left(@h\right)^{2}}{6}", {"t": t, "h": h},
+                     titel=T("Widerstandsmoment des Stegs"), name="Widerstandsmoment eines Stegs")
+        N, V = w.kraft("N_Ed", "N_{Ed}", abs(s.N)), w.kraft("V_Ed", "V_{Ed}", abs(s.V))
+        M_si, glieder, werte = 0.0, [], {}
+        if abs(s.V) > NICHTS:
+            l = w.laenge("l_M", "l_M", r.hebel, stellen=0)
+            p.wert(l, titel=T("Von der Auflagerkraft bis ans Ende der Ausklinkung"))
+            M_si += abs(s.V) * r.hebel
+            glieder.append(r"@V \cdot @l")
+            werte.update(V=V, l=l)
+        if abs(s.N) > NICHTS:
+            versatz = abs(r.oben - z_si)
+            a = w.laenge("e_s", "e_s", versatz)
+            p.wert(a, titel=T("Vom Schwerpunkt des Rests zur Achse des Trägers"))
+            M_si += abs(s.N) * versatz
+            glieder.append(r"@N \cdot @a")
+            werte.update(N=N, a=a)
+        M = w.moment("M_Ed", "M_{Ed}", M_si, stellen=2)
+        p.formel(M, " + ".join(glieder), werte, titel=T("Moment am Ende der Ausklinkung"),
+                 name="Moment an der Ausklinkung")
+        sigma = w.spannung("sigma", r"\sigma_{Ed}", abs(s.N) / A_si + M_si * z_si / I_si, stellen=1)
+        p.formel(sigma, r"\frac{@N}{@A} + \frac{@M}{@W}", {"N": N, "A": A, "M": M, "W": W},
+                 titel=T("Grösste Normalspannung an der Kante der Ausklinkung"),
+                 name="Normalspannung an der Ausklinkung")
+        tau = w.spannung("tau", r"\tau_{Ed}", abs(s.V) / (r.t_w * r.h_w), stellen=1)
+        p.formel(tau, r"\frac{@V}{@t \cdot @h}", {"V": V, "t": t, "h": h},
+                 titel=T("Schubspannung im Steg, gleichmässig verteilt"),
+                 name="Schubspannung im Rechteck")
+        return Fallausgang(ausgang=vergleichsspannung(p, w, sigma, tau, f_yd),
+                           begruendung=T("Am Ende der Ausklinkung."))
+
+
 class Stirnkraft(Verbindungsnachweis):
     """
     Eine Normalkraft quer zu einer Stirnplatte. Zug biegt sie, und die
@@ -522,4 +608,4 @@ class Stirnkraft(Verbindungsnachweis):
 
 
 #: Die Nachweise eines Fahnenblechs, in der Folge ihrer Herleitung.
-NACHWEISE = (Abscheren, Lochleibung, Lochriss, Blechspannung, Kehlnaht, Stegschub)
+NACHWEISE = (Abscheren, Lochleibung, Lochriss, Blechspannung, Kehlnaht, Stegschub, Ausklinkung)

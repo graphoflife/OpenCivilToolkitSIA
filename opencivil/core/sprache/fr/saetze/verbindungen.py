@@ -1236,4 +1236,95 @@ SAETZE: Dict[str, str] = {
         (
             "Une seconde [Träger:sg] de l’autre côté [Steg:du] : [Steg:le] reçoit alors les deux "
             "[Querkraft:pl]."),
+    "Am Ende der Ausklinkung trägt nur, was vom Träger übrig ist, ohne seine Ausrundungen.":
+        "Au bout [Ausklinkung:du], seul ce qui reste [Träger:du] porte, sans ses congés.",
+    "Am Ende der Ausklinkung.": "Au bout [Ausklinkung:du].",
+    "Ausklinkung": "[Ausklinkung:Sg]",
+    "Beide Flansche fallen weg: am Ende bleibt nur der Steg":
+        "Les deux [Flansch:pl] disparaissent : au bout, il ne reste que [Steg:le]",
+    "Das Beulen des Stegs neben der Ausklinkung, und dass der Träger dort leichter kippt.":
+        (
+            "[Beulen:Le] [Steg:du] à côté [Ausklinkung:du], et [Kippen:le] [Träger:du], qui y est "
+            "plus facile."),
+    (
+        "Das Blech ist {h_p:.0f} mm hoch und passt so nicht auf den ausgeklinkten Steg des "
+        "{profil}: gerade ist er über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
+        (
+            "[Blech:Le] a une hauteur de {h_p:.0f} mm et n’entre pas ainsi sur [Steg:le] grugée du"
+            " {profil} : elle est droite sur {platz:.0f} mm, à partir de {ab:.0f} mm sous l’arête "
+            "supérieure."),
+    "Der Träger behält beide Flansche bis zu seinem Ende":
+        "[Träger:Le] garde ses deux [Flansch:pl] jusqu’à son extrémité",
+    "Der obere Flansch fällt weg, damit beide Träger oben bündig sind":
+        "[Flansch:Le] supérieure disparaît, afin que les deux [Träger:pl] soient à fleur en haut",
+    (
+        "Die Ausklinkung muss mindestens {ab:.0f} mm lang sein, damit der {traeger} vor den "
+        "Flanschen des {profil} bleibt."):
+        (
+            "[Ausklinkung:Le] doit avoir une longueur d’au moins {ab:.0f} mm pour que le {traeger}"
+            " reste devant [Flansch:les] du {profil}."),
+    (
+        "Die Ausklinkung muss mindestens {ab:.0f} mm tief sein: so weit reichen Flansch und "
+        "Ausrundung des {profil}."):
+        (
+            "[Ausklinkung:Le] doit avoir une profondeur d’au moins {ab:.0f} mm : c’est jusque-là "
+            "que vont [Flansch:le] et le congé du {profil}."),
+    "Die Ecke der Ausklinkung ist ausgerundet, mit einem Radius von mindestens 5 mm ({stelle}).":
+        "Le coin [Ausklinkung:du] est arrondi, avec un rayon d’au moins 5 mm ({stelle}).",
+    "Fläche des Stegs": "Aire [Steg:du]",
+    "Fläche von Steg und Flansch": "Aire [Steg:du] et [Flansch:du]",
+    "Höhe des Stegs, der übrig ist": "Hauteur [Steg:du] qui reste",
+    "Länge der Ausklinkung, ab dem Ende des Trägers":
+        "Longueur [Ausklinkung:du], depuis l’extrémité [Träger:du]",
+    "Mindestens Flansch und Ausrundung des Trägers":
+        "Au moins [Flansch:le] et le congé [Träger:du]",
+    "Moment am Ende der Ausklinkung": "[Moment:Sg] au bout [Ausklinkung:du]",
+    "Nicht ausgeklinkt": "Sans [Ausklinkung:sg]",
+    "Oben und unten ausgeklinkt": "[Ausklinkung:Sg] en haut et en bas",
+    "Schubspannung im Steg, gleichmässig verteilt":
+        "[Schubspannung:Sg] dans [Steg:le], uniformément répartie",
+    "Schwerpunkt, ab der Kante der Ausklinkung":
+        "[Schwerpunkt:Sg], depuis l’arête [Ausklinkung:du]",
+    (
+        "So lang, dass der Träger vor dem Flansch des Hauptträgers bleibt; je kürzer, desto "
+        "kleiner das Moment an ihrem Ende"):
+        (
+            "Assez long pour que [Träger:le] reste devant [Flansch:le] [Träger:du] principale ; "
+            "plus il est court, plus [Moment:le] à son bout est petit"),
+    "Tiefe der Ausklinkung oben, ab der Oberkante des Trägers":
+        "Profondeur [Ausklinkung:du] en haut, depuis l’arête supérieure [Träger:du]",
+    "Tiefe der Ausklinkung unten, ab der Unterkante des Trägers":
+        "Profondeur [Ausklinkung:du] en bas, depuis l’arête inférieure [Träger:du]",
+    "Tiefe oben": "Profondeur en haut",
+    "Tiefe unten": "Profondeur en bas",
+    "Träger an der Ausklinkung": "[Träger:Sg] au niveau [Ausklinkung:du]",
+    "Trägheitsmoment": "[Trägheitsmoment:Sg]",
+    "Vom Schwerpunkt des Rests zur Achse des Trägers":
+        "[Schwerpunkt:Du] de ce qui reste à [Achse:le] [Träger:du]",
+    "Widerstandsmoment an der Kante der Ausklinkung":
+        "[Widerstandsmoment:Sg] sur l’arête [Ausklinkung:du]",
+    "Widerstandsmoment des Stegs": "[Widerstandsmoment:Sg] [Steg:du]",
+    "Wozu": "Utilité",
+    "Grösste Normalspannung an der Kante der Ausklinkung":
+        "[Spannung:Sg] normale maximale sur [Kante:le] [Ausklinkung:du]",
+    "Von der Auflagerkraft bis ans Ende der Ausklinkung":
+        "[Auflagerkraft:Du] au bout [Ausklinkung:du]",
+    (
+        "vom Ende des Trägers aus. Am Ende der Ausklinkung wirkt V mal dem Weg von der "
+        "Auflagerkraft bis dorthin als Moment"):
+        (
+            "depuis l’extrémité [Träger:du]. Au bout [Ausklinkung:du], V fois la distance "
+            "[Auflagerkraft:du] jusque-là agit comme [Moment:sg]"),
+    (
+        "liegen Neben- und Hauptträger oben bündig, stossen ihre Flansche zusammen: man schneidet "
+        "den des Nebenträgers weg"):
+        (
+            "si les [Träger:pl] secondaire et principale sont à fleur en haut, leurs [Flansch:pl] "
+            "se heurtent : on enlève celle de la [Träger:sg] secondaire"),
+    (
+        "mindestens so tief wie Flansch und Ausrundung; der Block, der unter V ausreisst, geht nur"
+        " bis zu dieser Kante"):
+        (
+            "au moins aussi profond que [Flansch:le] et le congé ; le bloc qui s’arrache sous V ne"
+            " va que jusqu’à cette [Kante:sg]"),
 }

@@ -94,4 +94,6 @@ SAETZE: Dict[str, str] = {
     "Welcher Schenkel am Blech liegt": "Quel côté est contre [Blech:le]",
     "Worauf die Kraft des Stabs liegt": "Sur quoi passe la force [Stab:du]",
     "Woran die Platte geschraubt ist": "À quoi [Stirnplatte:le] est boulonnée",
+    "Was am Ende des Trägers wegfällt": "Ce qui disparaît à l’extrémité [Träger:du]",
+    "keine|ausklinkung": "aucun",
 }

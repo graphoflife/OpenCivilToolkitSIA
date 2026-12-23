@@ -42,11 +42,12 @@ from opencivil.stahlprofile.tabelle import profil
 from opencivil.stahlprofile.winkel import winkel
 from opencivil.verbindungen.arten import (
     ARTEN, Verbindungsart, knotenblech as am_knoten, schlitzblech as im_holz,
-    stirnplatte as am_ende, stuetzenfuss as am_fuss,
+    stirnplatte as am_ende, stuetzenfuss as am_fuss, traegerende,
 )
 from opencivil.verbindungen.arten.fahnenblech import (
     VORGABEN_BLECH, VORGABEN_SCHRAUBEN, Abstandswahl, Anschluss, Blechlage, Gelenk, Spalten,
 )
+from opencivil.verbindungen.arten.traegerende import Ausklinkung
 from opencivil.verbindungen.bauteil import Verbindungskombination
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
 from opencivil.verbindungen.mittel.stabduebel import Stabduebelgroesse
@@ -135,6 +136,19 @@ class SchraubenbildEintrag(Beschreibung):
 
 
 @dataclass
+class TraegerendeEintrag(Beschreibung):
+    """Was am Ende eines Trägers wegfällt."""
+
+    VORGABEN = traegerende.VORGABEN
+
+    ausklinkung: Ausklinkung = Ausklinkung.KEINE
+    l_A: float = bereich(100.0, heisst=T("Länge l_A"), einheit=MM, ueber=0.0)
+    h_o: float = bereich(40.0, heisst=T("Tiefe h_o"), einheit=MM, ueber=0.0)
+    h_u: float = bereich(40.0, heisst=T("Tiefe h_u"), einheit=MM, ueber=0.0)
+    """Nur gebraucht, wo auch unten ausgeklinkt ist."""
+
+
+@dataclass
 class FahnenblechEintrag(Artteil):
     """Die Masse eines Fahnenblechs, mit seinen Schrauben."""
 
@@ -153,9 +167,10 @@ class FahnenblechEintrag(Artteil):
 
     f_uE: float = bereich(510.0, heisst=T("Schweissgut f_uE"), einheit=N_PRO_MM2, ueber=0.0)
     schrauben: SchraubenbildEintrag = teil(SchraubenbildEintrag, heisst=T("Schrauben"))
+    traegerende: TraegerendeEintrag = teil(TraegerendeEintrag, heisst=T("Ende des Trägers"))
 
     def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
-        return self.schrauben, self
+        return self.schrauben, self, self.traegerende
 
     def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
         """Mit Profilen, die es gibt (:meth:`regeln_der_art`)."""
@@ -163,7 +178,7 @@ class FahnenblechEintrag(Artteil):
         return {"anschluss": self.anschluss, "gelenk": self.gelenk, "lage": self.lage,
                 "traeger": profil(eintrag.traeger), "tragend": profil(eintrag.tragend),
                 "groesse": s.groesse, "klasse": s.klasse, "fuge": s.fuge, "spalten": s.spalten,
-                "abstaende": s.abstaende}
+                "abstaende": s.abstaende, "ausklinkung": self.traegerende.ausklinkung}
 
     def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
         return nur_i_profile((eintrag.traeger, eintrag.tragend), wo)
@@ -204,16 +219,18 @@ class StirnplatteEintrag(Artteil):
 
     f_uE: float = bereich(510.0, heisst=T("Schweissgut f_uE"), einheit=N_PRO_MM2, ueber=0.0)
     schrauben: SchraubenpaareEintrag = teil(SchraubenpaareEintrag, heisst=T("Schrauben"))
+    traegerende: TraegerendeEintrag = teil(TraegerendeEintrag, heisst=T("Ende des Trägers"))
 
     def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
-        return self.schrauben, self
+        return self.schrauben, self, self.traegerende
 
     def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
         """Mit Profilen, die es gibt (:meth:`regeln_der_art`)."""
         s = self.schrauben
         return {"anschluss": self.anschluss, "lage": self.lage,
                 "traeger": profil(eintrag.traeger), "tragend": profil(eintrag.tragend),
-                "groesse": s.groesse, "klasse": s.klasse, "fuge": s.fuge, "abstaende": s.abstaende}
+                "groesse": s.groesse, "klasse": s.klasse, "fuge": s.fuge, "abstaende": s.abstaende,
+                "ausklinkung": self.traegerende.ausklinkung}
 
     def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
         return nur_i_profile((eintrag.traeger, eintrag.tragend), wo)

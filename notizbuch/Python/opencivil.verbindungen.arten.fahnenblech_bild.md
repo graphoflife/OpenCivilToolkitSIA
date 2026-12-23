@@ -1,5 +1,5 @@
 ---
-erzeugt: bb43e8a51e69
+erzeugt: e0d1f401c2dc
 art: modul
 tags: [modul]
 ---
@@ -39,15 +39,25 @@ def _ende(f: 'Form') -> float
 
 Wo der Träger im Bild abbricht.
 
+### traeger_von_der_seite
+
+```python
+def traeger_von_der_seite(s: Sicht, traeger: 'Traegerende', x: float, ende: float) -> None
+```
+
+Der Träger ab `x` in der Ansicht, mit seinen Flanschen und seiner Ausklinkung, mm.
+
 
 ## Konstanten
 
+- `ECKRADIUS = 10.0` – Der Radius der Ecke einer Ausklinkung, nur fürs Bild, mm.
 - `UEBERSTAND = 70.0` – Wie weit der Träger über das Blech hinaus und das tragende Bauteil über den Träger steht, mm.
 
 ## Braucht
 
 - [[opencivil.core.sprache]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

@@ -1,5 +1,5 @@
 ---
-erzeugt: 10482c17ae2c
+erzeugt: 064c2044c4fe
 art: modul
 tags: [modul]
 ---
@@ -355,6 +355,16 @@ def kurze_stirnplatten(roh: Any) -> Tuple[Any, List[str]]
 Der Uebergang zur kurzen Stirnplatte (2026-12-23): eine Verbindung hat
 eine fuenfte Art, mit einem eigenen Teil fuer ihre Masse. Einer alten Datei
 fehlt er: ihre Verbindungen bleiben, was sie sind.
+
+### ausgeklinkte_traeger
+
+```python
+def ausgeklinkte_traeger(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum ausgeklinkten Traeger (2026-12-23): Fahnenblech und
+Stirnplatte haben einen Teil fuer das Ende des Traegers. Einer alten
+Datei fehlt er: ihre Traeger sind nicht ausgeklinkt, wie bisher.
 
 ### angegebene_datenfassung
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: fa1d43ec236d
+erzeugt: 40e50d78dffa
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-287 Begriffe.
+288 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -29,6 +29,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | das Auflager · die Auflager | support · supports | l’appui · les appuis | l’appoggio · gli appoggi ? |
 | die Auflagerkraft · die Auflagerkräfte | support reaction · support reactions ? | la réaction d’appui · les réactions d’appui ? | la reazione vincolare · le reazioni vincolari ? |
 | die Auflast · die Auflasten | surcharge · surcharges ? | la surcharge · les surcharges ? | il sovraccarico · i sovraccarichi ? |
+| die Ausklinkung · die Ausklinkungen | notch · notches ? | le grugeage · les grugeages ? | la scantonatura · le scantonature ? |
 | die Ausmitte · die Ausmitten | eccentricity · eccentricities | l’excentricité · les excentricités | l’eccentricità · le eccentricità |
 | die Aussparung · die Aussparungen | recess · recesses ? | l’évidement · les évidements ? | il foro · i fori ? |
 | der Balken · die Balken | beam · beams ? | la poutre · les poutres ? | la trave · le travi ? |
@@ -333,6 +334,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Auflast**, English: nicht nachgeschlagen, aus dem Fachgebrauch; Im Hochbau auch «superimposed load»; «surcharge» ist der Begriff der Geotechnik.
 - **Auflast**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Auflast**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Ausklinkung**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «cope»
+- **Ausklinkung**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «entaille»
+- **Ausklinkung**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «intaglio», das heisst hier der Schlitz
 - **Aussparung**, English: nicht nachgeschlagen, aus dem Fachgebrauch; EN 1992 6.4.2 spricht bei Platten von «openings» (= Öffnung)
 - **Aussparung**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; EN 1992 FR «ouverture»; «trémie» (f) für Deckendurchbrüche
 - **Aussparung**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «incavo» (Vertiefung) oder «apertura»
@@ -1034,7 +1038,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
 - Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Giebel (en), Giebel (fr), Giebel (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)
-- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it)
+- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Ausklinkung (en), Ausklinkung (fr), Ausklinkung (it), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990 1.5.1.1): Bauwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990; SIA 260 en: Basis of structural design): Tragwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 5.6.4): Fachwerkmodell (en)

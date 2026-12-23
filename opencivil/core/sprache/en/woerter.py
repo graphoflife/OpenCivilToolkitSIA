@@ -196,6 +196,10 @@ WOERTER: Dict[str, Wort] = {
         "end plate", "end plates", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Ausklinkung": Wort(
+        "notch", "notches", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «cope»"),
     "Knotenblech": Wort(
         "gusset plate", "gusset plates", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

@@ -1,5 +1,5 @@
 ---
-erzeugt: 20976821c08a
+erzeugt: 9b75fdc6c6a3
 art: modul
 tags: [modul]
 ---
@@ -18,7 +18,8 @@ Bausteinen ([[opencivil.verbindungen.bausteine|.bausteine]]) und dem, was in ihn
   der ausreisst, (83);
 - das volle Blech unter N, V und M: die Vergleichsspannung, (6);
 - die Kehlnaht, (87) und (88);
-- der Steg, an den das Blech geschweisst ist, auf Schub.
+- der Steg, an den das Blech geschweisst ist, auf Schub;
+- was von einem ausgeklinkten Träger übrig ist, unter N, V und M.
 
 Mehrere Bleche und Risse sind eine Frage: es zählt, was am meisten
 ausgenützt ist, und nur das steht im Urteil.
@@ -207,6 +208,14 @@ def _lochreihe(e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, blech: Lochb
 
 Zug und das Moment der Schrauben in der äussersten Lochreihe, elastisch im Nettoquerschnitt.
 
+### vergleichsspannung
+
+```python
+def vergleichsspannung(p: Protokoll, w: Zwischenwerte, sigma: Wert, tau: Wert, f_yd: Wert) -> Vergleich
+```
+
+Normal- und Schubspannung zusammen, gegen die Streckgrenze.
+
 ### Blechspannung
 
 ```python
@@ -272,6 +281,27 @@ gibt die SIA 263 keine Formel.
 def fall(self, e, p, w, b, wirkung) -> Fallausgang
 ```
 
+### Ausklinkung
+
+```python
+class Ausklinkung(Verbindungsnachweis)
+```
+
+Der Rest eines ausgeklinkten Trägers am Ende der Ausklinkung: V mit dem
+Moment aus dem Weg dorthin, N mit dem aus dem Versatz seines Schwerpunkts.
+Elastisch, die grösste Normalspannung mit der mittleren Schubspannung im
+Steg – das eine am Rand, das andere in der Mitte: auf der sicheren Seite.
+
+- `THEMA = T('Träger an der Ausklinkung')`
+- `ART = 'A'`
+- `FELD = 'ausklinkung'`
+
+#### Ausklinkung.fall
+
+```python
+def fall(self, e, p, w, b, wirkung) -> Fallausgang
+```
+
 ### Stirnkraft
 
 ```python
@@ -305,7 +335,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - `REFERENZ_SCHUB = 'SIA 263:2013, 5.1.4.1'`
 - `NICHTS = 1e-06` – Unter dieser Kraft oder diesem Moment wirkt nichts, N und Nm.
 - `OHNE = Fallausgang(ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)`
-- `NACHWEISE = (Abscheren, Lochleibung, Lochriss, Blechspannung, Kehlnaht, Stegschub)` – Die Nachweise eines Fahnenblechs, in der Folge ihrer Herleitung.
+- `NACHWEISE = (Abscheren, Lochleibung, Lochriss, Blechspannung, Kehlnaht, Stegschub…` – Die Nachweise eines Fahnenblechs, in der Folge ihrer Herleitung.
 
 ## Braucht
 
@@ -339,19 +369,28 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[Ausreissen eines Blocks]] · `Lochriss._riss`
 - [[Biegung im Nettoquerschnitt]] · `Lochriss._lochreihe`
 - [[Bruttofläche einer Scherlinie]] · `Lochriss._riss`
+- [[Fläche an der Ausklinkung]] · `Ausklinkung.fall`
+- [[Fläche eines Stegs]] · `Ausklinkung.fall`
 - [[Kraft einer Schraube]] · `Abscheren.fall`
 - [[Kraft, auf mehrere gleiche Teile verteilt]] · `_geteilt`
 - [[Lochleibung unter schräger Kraft]] · `Lochleibung._schraeg`
+- [[Moment an der Ausklinkung]] · `Ausklinkung.fall`
 - [[Naht unter N und M, je Länge]] · `Kehlnaht.fall`
 - [[Naht unter V, je Länge]] · `Kehlnaht.fall`
 - [[Nettofläche einer Risslinie]] · `Lochriss._riss`
+- [[Normalspannung an der Ausklinkung]] · `Ausklinkung.fall`
 - [[Normalspannung im Rechteck]] · `Blechspannung._schnitt`
 - [[Resultierende in einer Kehlnaht]] · `Kehlnaht.fall`
 - [[Schraubenkraft, elastisch verteilt]] · `schraubenkraft_schreiben`
 - [[Schub im Nettoquerschnitt]] · `Lochriss._riss`
 - [[Schub im Steg am Blech]] · `Stegschub.fall`
+- [[Schubspannung im Rechteck]] · `Ausklinkung.fall`
 - [[Schubspannung im Rechteck]] · `Blechspannung._schnitt`
-- [[Vergleichsspannung im Blech]] · `Blechspannung._schnitt`
+- [[Schwerpunkt an der Ausklinkung]] · `Ausklinkung.fall`
+- [[Trägheitsmoment an der Ausklinkung]] · `Ausklinkung.fall`
+- [[Vergleichsspannung im Blech]] · `vergleichsspannung`
+- [[Widerstandsmoment an der Ausklinkung]] · `Ausklinkung.fall`
+- [[Widerstandsmoment eines Stegs]] · `Ausklinkung.fall`
 - [[Zug im Nettoquerschnitt]] · `Lochriss._lochreihe`
 - [[Zug im Nettoquerschnitt]] · `Lochriss._riss`
 - [[Zug im vollen Querschnitt]] · `Lochriss._riss`

@@ -2511,4 +2511,31 @@ SAETZE: Dict[str, str] = {
             "with [Wind:sg] also 25 kN of compression. Compression bends the [Steg:sg] "
             "transversely, and the [Norm:sg] gives no formula for that: it stays grey. The "
             "[Stirnplatte:sg] is thick and bends little; the app says so."),
+    "Ausklinkung zu kurz": "[Ausklinkung:Sg] too short",
+    "Beidseits ausgeklinkt": "Notched on both sides",
+    (
+        "Ein IPE 300 am Steg eines IPE 360, beide oben bündig: sein oberer Flansch ist über 75 mm "
+        "weggeschnitten. Am Ende der Ausklinkung tragen der Steg und der untere Flansch die "
+        "Querkraft und ihr Moment. Erfüllt."):
+        (
+            "An IPE 300 at the [Steg:sg] of an IPE 360, both flush at the top: its top "
+            "[Flansch:sg] is cut away over 75 mm. At the end of the [Ausklinkung:sg], the "
+            "[Steg:sg] and the bottom [Flansch:sg] carry the [Querkraft:sg] and its [Moment:sg]. "
+            "Fulfilled."),
+    "Länge l_A": "Length l_A",
+    "Oben ausgeklinkt": "Notched at the top",
+    (
+        "Sie endet nach 50 mm, noch zwischen den Flanschen des Hauptträgers: der Anschluss rechnet"
+        " nicht und sagt, wie lang sie sein muss."):
+        (
+            "It ends after 50 mm, still between the [Flansch:pl] of the main [Träger:sg]: the "
+            "connection does not compute and says how long it must be."),
+    "Tiefe h_o": "Depth h_o",
+    "Tiefe h_u": "Depth h_u",
+    (
+        "Zwei gleich hohe Träger, IPE 300, mit einer Stirnplatte: oben und unten ist ausgeklinkt, "
+        "und am Ende bleibt nur der Steg. Erfüllt."):
+        (
+            "Two [Träger:pl] of equal height, IPE 300, with [Stirnplatte:a]: notched top and "
+            "bottom, only the [Steg:sg] remains at the end. Fulfilled."),
 }

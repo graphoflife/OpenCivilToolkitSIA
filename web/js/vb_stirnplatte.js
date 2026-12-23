@@ -11,7 +11,9 @@ import { materialwahl, wahlBlock } from './bausteine.js';
 import { gruppenkapitel } from './kapitel.js';
 import { eingabegruppen } from './maske.js';
 import { t } from './sprache.js';
-import { bauteilkachel, hilfeVon, schalter, schraubenwahl, traegerKurztext } from './vb_maske.js';
+import {
+  ausklinkungkachel, bauteilkachel, hilfeVon, schalter, schraubenwahl, traegerKurztext,
+} from './vb_maske.js';
 
 export const stirnplatteKurztext = traegerKurztext;
 
@@ -47,6 +49,7 @@ export function stirnplatteKacheln(e, aendern) {
       ],
       fehlt: stahl.fehlt,
     }),
+    ausklinkungkachel('stirnplatte', e, aendern),
   ];
   platte.vollstaendig();
   schrauben.vollstaendig();

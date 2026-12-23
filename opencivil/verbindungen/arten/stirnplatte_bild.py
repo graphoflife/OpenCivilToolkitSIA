@@ -19,7 +19,9 @@ import math
 from typing import TYPE_CHECKING, List
 
 from opencivil.core.sprache import T
-from opencivil.verbindungen.arten.fahnenblech_bild import KOPF, KOPFDICKE, UEBERSTAND
+from opencivil.verbindungen.arten.fahnenblech_bild import (
+    KOPF, KOPFDICKE, UEBERSTAND, traeger_von_der_seite,
+)
 from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht, umriss
 
 if TYPE_CHECKING:
@@ -45,7 +47,7 @@ def _ansicht(f: "Form") -> Sicht:
     mm = 1e3
     s = Sicht(T("Ansicht"))
     m, h, t = f.tragend.masse, f.h * mm, f.t * mm
-    t_f, ende = f.traeger.masse["t_f"], TRAEGERSTUECK
+    ende = max(TRAEGERSTUECK, t + f.ende.laenge * mm + UEBERSTAND)
     oben = h / 2.0 - f.oben * mm
     unten = oben - f.h_p * mm
 
@@ -53,7 +55,8 @@ def _ansicht(f: "Form") -> Sicht:
     hoch = h / 2.0 + UEBERSTAND
     vor = (m["b"] - m["t_w"]) / 2.0
     if f.anschluss is Auflage.TRAEGERSTEG:
-        s.flaeche(Rolle.TRAGEND, umriss(f.tragend.name, -m["t_w"] / 2.0, 0.0))
+        s.flaeche(Rolle.TRAGEND, umriss(
+            f.tragend.name, -m["t_w"] / 2.0, (h - m["h"]) / 2.0 if f.ende.ausgeklinkt else 0.0))
     elif f.anschluss is Auflage.STUETZENSTEG:
         s.rechteck(Rolle.TRAGEND, (-m["t_w"], 0.0), (-hoch, hoch))
         for x in (-m["t_w"] - vor, vor):
@@ -63,10 +66,7 @@ def _ansicht(f: "Form") -> Sicht:
         for x in (-m["h"] + m["t_f"], -m["t_f"]):
             s.linie(Rolle.KANTE, (x, -hoch), (x, hoch))
 
-    s.rechteck(Rolle.TRAEGER, (t, ende), (-h / 2.0, h / 2.0))
-    for z in (h / 2.0 - t_f, t_f - h / 2.0):
-        s.linie(Rolle.KANTE, (t, z), (ende, z))
-    s.linie(Rolle.ACHSE, (t, 0.0), (ende, 0.0))
+    traeger_von_der_seite(s, f.ende, t, ende)
     s.rechteck(Rolle.BLECH, (0.0, t), (unten, oben))
     s.rechteck(Rolle.NAHT, (t, t + f.a * mm * math.sqrt(2.0)), (unten, oben))
     d, hinten = f.schraube.d * mm, -f.t_an * mm
@@ -76,6 +76,8 @@ def _ansicht(f: "Form") -> Sicht:
         for x in (hinten - KOPFDICKE * d, t):
             s.rechteck(Rolle.SCHRAUBE, (x, x + KOPFDICKE * d),
                        (z - KOPF * d / 2.0, z + KOPF * d / 2.0))
+    if f.ende.ausgeklinkt:
+        s.masse.append(Mass("l_A", t, t + f.ende.laenge * mm, False, 0))
     return s
 
 

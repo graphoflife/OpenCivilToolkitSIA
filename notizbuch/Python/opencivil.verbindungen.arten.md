@@ -1,5 +1,5 @@
 ---
-erzeugt: dcd98c98ad1f
+erzeugt: 52cb6647d444
 art: modul
 tags: [modul]
 ---
@@ -26,6 +26,7 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.stirnplatte_bild]] – Ansicht und Schnitt einer kurzen Stirnplatte.
 - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
 - [[opencivil.verbindungen.arten.stuetzenfuss_bild]] – Ansicht und Grundriss eines Stützenfusses.
+- [[opencivil.verbindungen.arten.traegerende]] – das Ende eines Trägers, voll oder ausgeklinkt.
 
 ## Inhalt
 

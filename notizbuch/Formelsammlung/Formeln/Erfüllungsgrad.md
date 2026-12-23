@@ -1,5 +1,5 @@
 ---
-erzeugt: 6d4535628f68
+erzeugt: 23c1cc23328a
 art: formel
 tags: [formel]
 ---
@@ -132,6 +132,7 @@ $$
 - [[Blechverbunddecke]]
 - [[Durchstanzen]]
 - [[Steg am Blech]]
+- [[Träger an der Ausklinkung]]
 - [[Querzug im Holz]]
 - [[Mauerwerk]]
 - [[Obere Bewehrung]]

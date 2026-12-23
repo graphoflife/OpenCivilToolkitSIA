@@ -1117,6 +1117,10 @@ Hauptträger. Sie trägt Querkraft, und am Flansch einer Stütze Druck durch
 Kontakt; Zug bleibt offen, weil die Norm für die Biegung der Platte keine
 Formel gibt.
 
+Bei Fahnenblech und Stirnplatte lässt sich der Träger ausklinken, oben oder oben
+und unten, damit er mit dem Hauptträger bündig ist. Dann ist auch nachgewiesen,
+was von ihm übrig bleibt, und die App sagt, ob die Ausklinkung lang genug ist.
+
 Der Stab an einem Knotenblech nach SIA 263:2013: einer oder zwei Winkel oder
 Flachstähle eines Verbands, mit einer Reihe Schrauben, für Zug und Druck. Die
 Winkelprofile, 46 aus dem Programm von ArcelorMittal, gibt es nur hier: im

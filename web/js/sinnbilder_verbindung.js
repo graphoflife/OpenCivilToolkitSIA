@@ -125,6 +125,20 @@ export const ZEICHEN = {
   'vb-blech': {
     pfade: ['M2.5 20.5h19v-4h-19z', 'M10 16.5V3h4v13.5', 'M10 12.5l-4 4 M14 12.5l4 4'],
   },
+  // Ein Träger am Hauptträger, oben ausgeklinkt.
+  'vb-ausklinkung': {
+    pfade: ['M3 2.5v19 M3 5h5 M3 19h5', 'M6 11h6V5h9.5 M6 11v7h15.5'],
+  },
+  // Das Ende eines Trägers von der Seite: voll, oben und beidseits ausgeklinkt.
+  'vb-ende-keine': {
+    pfade: ['M4 5v14 M4 5h17 M4 19h17', 'M4 7.5h17 M4 16.5h17'],
+  },
+  'vb-ende-oben': {
+    pfade: ['M4 10h7V5h10 M4 10v9h17', 'M11 7.5h10 M4 16.5h17'],
+  },
+  'vb-ende-beidseits': {
+    pfade: ['M4 10h7V5h10 M4 10v4h7v5h10', 'M11 7.5h10 M11 16.5h10'],
+  },
   // Woran angeschlossen wird, im waagrechten Schnitt: am Flansch der
   // Stütze, an ihrem Steg, am Steg eines Hauptträgers.
   'vb-anschluss-stuetzenflansch': {

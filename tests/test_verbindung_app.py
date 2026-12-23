@@ -148,8 +148,10 @@ class TestKatalog(unittest.TestCase):
                          ["M12", "M16", "M20", "M24", "M27", "M30"])
         self.assertEqual([g["wert"] for g in k["klassen"]], ["4.6", "8.8", "10.9"])
         self.assertEqual({art: list(kapitel) for art, kapitel in k["hilfe"].items()}, {
-            "fahnenblech": ["bauteile", "schrauben", "abstaende", "blech", "kombinationen"],
-            "stirnplatte": ["bauteile", "schrauben", "abstaende", "blech", "kombinationen"],
+            "fahnenblech": ["bauteile", "schrauben", "abstaende", "blech", "ausklinkung",
+                            "kombinationen"],
+            "stirnplatte": ["bauteile", "schrauben", "abstaende", "blech", "ausklinkung",
+                            "kombinationen"],
             "knotenblech": ["stab", "schrauben", "abstaende", "blech", "kombinationen"],
             "schlitzblech": ["holz", "stabduebel", "abstaende", "bleche", "kombinationen"],
             "stuetzenfuss": ["platte", "beton", "schub", "kombinationen"]})
@@ -220,12 +222,15 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(je["Stirnplatte mit Zug"], {"erfuellt", "offen"})
         self.assertEqual(je["Zu dünne Stirnplatte"], {"verfehlt"})
         self.assertEqual(je["Kein Platz für die Muttern"], set())
+        self.assertEqual(je["Oben ausgeklinkt"], {"erfuellt"})
+        self.assertEqual(je["Beidseits ausgeklinkt"], {"erfuellt"})
+        self.assertEqual(je["Ausklinkung zu kurz"], set())
         self.assertEqual(je["Zwei Winkel am Knotenblech"], {"erfuellt"})
         self.assertIn("offen", je["Winkel unter Druck"])
         self.assertEqual(je["Flachstahl am Knotenblech"], {"erfuellt"})
         self.assertIn("verfehlt", je["Zu wenige Schrauben"])
         self.assertEqual(je["Stab stösst an die Naht"], set())
-        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True] * 5)
+        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True] * 6)
 
 
 if __name__ == "__main__":

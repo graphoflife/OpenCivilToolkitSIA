@@ -11,7 +11,9 @@ import { materialwahl, wahlBlock } from './bausteine.js';
 import { gruppenkapitel } from './kapitel.js';
 import { eingabegruppen } from './maske.js';
 import { t } from './sprache.js';
-import { bauteilkachel, hilfeVon, schalter, schraubenwahl, traegerKurztext } from './vb_maske.js';
+import {
+  ausklinkungkachel, bauteilkachel, hilfeVon, schalter, schraubenwahl, traegerKurztext,
+} from './vb_maske.js';
 
 export const fahnenblechKurztext = traegerKurztext;
 
@@ -53,6 +55,7 @@ export function fahnenblechKacheln(e, aendern) {
       ],
       fehlt: stahl.fehlt,
     }),
+    ausklinkungkachel('fahnenblech', e, aendern),
   ];
   blech.vollstaendig();
   schrauben.vollstaendig();

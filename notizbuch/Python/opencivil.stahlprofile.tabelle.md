@@ -1,5 +1,5 @@
 ---
-erzeugt: 4a121f5c8035
+erzeugt: 890478067bc5
 art: modul
 tags: [modul]
 ---
@@ -188,6 +188,7 @@ Ein Profil aus Vollstahl aus den Zahlen seines Namens, `teile` – siehe [[openc
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.fuss]]
 - [[opencivil.verbund.querschnitt]]
 - [[opencivil.verbund.stuetze]]

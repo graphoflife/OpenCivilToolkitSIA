@@ -1,5 +1,5 @@
 ---
-erzeugt: 9aede7c8fa56
+erzeugt: bc9b995a1af2
 art: formel
 tags: [formel]
 ---
@@ -34,11 +34,13 @@ $$
 
 ## Im Code
 
+- [[opencivil.verbindungen.nachweise#Ausklinkung.fall|Ausklinkung.fall]]
 - [[opencivil.verbindungen.nachweise#Blechspannung._schnitt|Blechspannung._schnitt]]
 
 ## Themen
 
 - [[Spannung im Blech]]
+- [[Träger an der Ausklinkung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -485,6 +485,12 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Träger an der Ausklinkung",
+      "pfad": "Formelsammlung/Themen/Träger an der Ausklinkung.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Querzug im Holz",
       "pfad": "Formelsammlung/Themen/Querzug im Holz.md",
       "art": "thema",
@@ -2825,6 +2831,7 @@
         "Blechverbunddecke",
         "Durchstanzen",
         "Steg am Blech",
+        "Träger an der Ausklinkung",
         "Querzug im Holz",
         "Mauerwerk",
         "Obere Bewehrung",
@@ -3005,6 +3012,17 @@
       ]
     },
     {
+      "name": "Fläche an der Ausklinkung",
+      "pfad": "Formelsammlung/Formeln/Fläche an der Ausklinkung.md",
+      "art": "formel",
+      "zeichen": [
+        "A_A"
+      ],
+      "themen": [
+        "Träger an der Ausklinkung"
+      ]
+    },
+    {
       "name": "Fläche der Längsbewehrung",
       "pfad": "Formelsammlung/Formeln/Fläche der Längsbewehrung.md",
       "art": "formel",
@@ -3158,6 +3176,17 @@
       "themen": [
         "Stabquerschnitte",
         "Spannung-Dehnung-Analyse"
+      ]
+    },
+    {
+      "name": "Fläche eines Stegs",
+      "pfad": "Formelsammlung/Formeln/Fläche eines Stegs.md",
+      "art": "formel",
+      "zeichen": [
+        "A_A"
+      ],
+      "themen": [
+        "Träger an der Ausklinkung"
       ]
     },
     {
@@ -5298,6 +5327,17 @@
       ]
     },
     {
+      "name": "Moment an der Ausklinkung",
+      "pfad": "Formelsammlung/Formeln/Moment an der Ausklinkung.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{Ed}"
+      ],
+      "themen": [
+        "Träger an der Ausklinkung"
+      ]
+    },
+    {
       "name": "Moment an der Sohle",
       "pfad": "Formelsammlung/Formeln/Moment an der Sohle.md",
       "art": "formel",
@@ -5640,6 +5680,17 @@
       "themen": [
         "Kennzahlen",
         "Knicken und Kippen"
+      ]
+    },
+    {
+      "name": "Normalspannung an der Ausklinkung",
+      "pfad": "Formelsammlung/Formeln/Normalspannung an der Ausklinkung.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{Ed}"
+      ],
+      "themen": [
+        "Träger an der Ausklinkung"
       ]
     },
     {
@@ -7024,7 +7075,8 @@
         "\\tau_{Ed}"
       ],
       "themen": [
-        "Spannung im Blech"
+        "Spannung im Blech",
+        "Träger an der Ausklinkung"
       ]
     },
     {
@@ -7102,6 +7154,17 @@
       ],
       "themen": [
         "Holzquerschnitt"
+      ]
+    },
+    {
+      "name": "Schwerpunkt an der Ausklinkung",
+      "pfad": "Formelsammlung/Formeln/Schwerpunkt an der Ausklinkung.md",
+      "art": "formel",
+      "zeichen": [
+        "z_s"
+      ],
+      "themen": [
+        "Träger an der Ausklinkung"
       ]
     },
     {
@@ -7897,6 +7960,17 @@
       ]
     },
     {
+      "name": "Trägheitsmoment an der Ausklinkung",
+      "pfad": "Formelsammlung/Formeln/Trägheitsmoment an der Ausklinkung.md",
+      "art": "formel",
+      "zeichen": [
+        "I_A"
+      ],
+      "themen": [
+        "Träger an der Ausklinkung"
+      ]
+    },
+    {
       "name": "Trägheitsmomente des Kerns",
       "pfad": "Formelsammlung/Formeln/Trägheitsmomente des Kerns.md",
       "art": "formel",
@@ -8047,7 +8121,8 @@
         "\\sigma_{v,Ed}"
       ],
       "themen": [
-        "Spannung im Blech"
+        "Spannung im Blech",
+        "Träger an der Ausklinkung"
       ]
     },
     {
@@ -8437,6 +8512,17 @@
       ]
     },
     {
+      "name": "Widerstandsmoment an der Ausklinkung",
+      "pfad": "Formelsammlung/Formeln/Widerstandsmoment an der Ausklinkung.md",
+      "art": "formel",
+      "zeichen": [
+        "W_A"
+      ],
+      "themen": [
+        "Träger an der Ausklinkung"
+      ]
+    },
+    {
       "name": "Widerstandsmoment bis zur weitesten Faser",
       "pfad": "Formelsammlung/Formeln/Widerstandsmoment bis zur weitesten Faser.md",
       "art": "formel",
@@ -8447,6 +8533,17 @@
         "Stahlquerschnitt",
         "Knicken und Kippen",
         "Holzquerschnitt"
+      ]
+    },
+    {
+      "name": "Widerstandsmoment eines Stegs",
+      "pfad": "Formelsammlung/Formeln/Widerstandsmoment eines Stegs.md",
+      "art": "formel",
+      "zeichen": [
+        "W_A"
+      ],
+      "themen": [
+        "Träger an der Ausklinkung"
       ]
     },
     {
@@ -16306,6 +16403,7 @@
       "stichworte": [
         "verbindungen",
         "_stirnplatten",
+        "_ausgeklinkte",
         "_knotenbleche",
         "_schlitzbleche",
         "_stuetzenfuesse"
@@ -16442,6 +16540,7 @@
         "verbindungen_vom_stabende",
         "staebe_an_knotenblechen",
         "kurze_stirnplatten",
+        "ausgeklinkte_traeger",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17274,6 +17373,7 @@
         "Artteil.profil_des_stabs",
         "nur_i_profile",
         "SchraubenbildEintrag",
+        "TraegerendeEintrag",
         "FahnenblechEintrag",
         "FahnenblechEintrag.traeger_der_vorgaben",
         "FahnenblechEintrag.wahlen",
@@ -19446,12 +19546,11 @@
         "Abstandswahl",
         "Spalten",
         "Spalten.anzahl",
-        "am_steg_des_traegers",
         "Form",
         "Form.aus",
+        "Form.traeger",
         "Form.h",
         "Form.t_w",
-        "Form.t_f",
         "Form.h_p",
         "Form.b_p",
         "Form.z",
@@ -19478,7 +19577,8 @@
       "kurz": "Ansicht und Schnitt eines Fahnenblechs.",
       "stichworte": [
         "bild",
-        "_ende"
+        "_ende",
+        "traeger_von_der_seite"
       ]
     },
     {
@@ -19585,6 +19685,7 @@
         "Form",
         "Form.aus",
         "Form.w",
+        "Form.traeger",
         "Form.h",
         "Form.t_w",
         "Form.h_p",
@@ -19661,6 +19762,31 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.traegerende",
+      "pfad": "Python/opencivil.verbindungen.arten.traegerende.md",
+      "art": "modul",
+      "kurz": "das Ende eines Trägers, voll oder ausgeklinkt.",
+      "stichworte": [
+        "Ausklinkung",
+        "Ausklinkung.schneidet",
+        "Traegerende",
+        "Traegerende.aus",
+        "Traegerende.h",
+        "Traegerende.t_w",
+        "Traegerende.ausgeklinkt",
+        "Traegerende.flansch",
+        "Traegerende.hoehe",
+        "Traegerende._kante",
+        "Traegerende.pruefen",
+        "Traegerende.am_steg",
+        "Traegerende.rand",
+        "Traegerende.nicht_geprueft",
+        "Traegerende.schreiben",
+        "Traegerende.steg",
+        "Traegerende.rest"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.bausteine",
       "pfad": "Python/opencivil.verbindungen.bausteine.md",
       "art": "modul",
@@ -19675,6 +19801,7 @@
         "Blechschnitt",
         "Nahtpaar",
         "Steg",
+        "Restquerschnitt",
         "Holzanschluss",
         "Holzanschluss.hoehen",
         "Holzanschluss.raender",
@@ -19882,6 +20009,7 @@
         "Lochriss._schwaechster",
         "Lochriss._riss",
         "Lochriss._lochreihe",
+        "vergleichsspannung",
         "Blechspannung",
         "Blechspannung.fall",
         "Blechspannung._schnitt",
@@ -19889,6 +20017,8 @@
         "Kehlnaht.fall",
         "Stegschub",
         "Stegschub.fall",
+        "Ausklinkung",
+        "Ausklinkung.fall",
         "Stirnkraft",
         "Stirnkraft.fall"
       ]

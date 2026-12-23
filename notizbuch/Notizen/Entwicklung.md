@@ -7,6 +7,33 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-23 · Verbindungen, vierter Teil c) – der ausgeklinkte Träger
+
+Liegen Neben- und Hauptträger oben bündig, stossen ihre Flansche zusammen. Bei
+Fahnenblech und Stirnplatte gibt es darum die Kachel «Ausklinkung»: nicht, oben
+oder oben und unten. Beispiel: ein IPE 300 aus S235, oben 100 mm lang und 40 mm
+tief ausgeklinkt, V = 100 kN mit 10 mm Spalt. Übrig bleiben 125.5 cm³, das
+Moment ist 11 kNm, und der Rest ist zu 59 % ausgenützt; von Hand gerechnet, in
+den Tests.
+
+Warum so gebaut:
+
+- **Zwei Dinge ändern sich.** Am Ende der Ausklinkung trägt nur, was übrig ist:
+  ein neuer Nachweis. Und der Block, der aus dem Steg reisst, geht nur noch bis zu
+  ihrer Kante statt bis zum Flansch.
+- **Das Moment zählt ab der Fläche des tragenden Bauteils,** auch wenn das Gelenk
+  in den Schrauben liegt: das ist der längste Weg.
+- **Ob der Träger Platz hat,** rechnet die App jetzt mit der Ausklinkung: ist sie
+  zu kurz, um vor den Flanschen des Hauptträgers zu bleiben, nennt sie die
+  nötige Länge.
+- **Eine Stelle für das Trägerende.** Fahnenblech und Stirnplatte teilen sich
+  `traegerende.py`; der Winkelanschluss wird es auch.
+- **Nicht gerechnet** ist das Beulen des freien Stegs; die App sagt es.
+- **Datenfassung 24:** dazu kommt das Ende des Trägers. Alte Dateien rechnen
+  gleich.
+
+---
+
 ## 2026-12-23 · Verbindungen, vierter Teil b) – die kurze Stirnplatte
 
 Neu unter «Stahl–Stahl»: ein Träger mit einer Platte am Ende, nur an seinen Steg

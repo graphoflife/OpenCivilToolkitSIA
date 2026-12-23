@@ -251,6 +251,10 @@ WOERTER: Dict[str, Wort] = {
         "piastra di testa", "piastre di testa", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «flangia»"),
+    "Ausklinkung": Wort(
+        "scantonatura", "scantonature", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «intaglio», das heisst hier der Schlitz"),
     "Knotenblech": Wort(
         "fazzoletto", "fazzoletti", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

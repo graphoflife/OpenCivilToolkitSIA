@@ -5,7 +5,8 @@
  */
 
 import { feld, karte, materialwahl, wahlBlock, wahlSchalter } from './bausteine.js';
-import { standOhne } from './kapitel.js';
+import { gruppenkapitel, standOhne } from './kapitel.js';
+import { eingabegruppen } from './maske.js';
 import { groessenZeilen, reihenSchalter } from './profilwahl.js';
 import { t } from './sprache.js';
 import { katalog } from './zustand.js';
@@ -36,6 +37,21 @@ export function schraubenwahl(s, aendern) {
 
 /** Die beiden Profile in der Liste links: «IPE 300 – HEA 200». */
 export const traegerKurztext = (e) => `${e.traeger} – ${e.tragend}`;
+
+/** Die Kachel «Ausklinkung» eines Trägers bei der Art `art`: ob, wie lang und wie tief. */
+export function ausklinkungkachel(art, e, aendern) {
+  const ende = e[art].traegerende;
+  const amEnde = (veraenderer) => aendern((x) => veraenderer(x[art].traegerende));
+  const gruppen = eingabegruppen('traegerende', ende, amEnde);
+  const kachel = gruppenkapitel(gruppen, 'Ausklinkung', {
+    zeichen: 'vb-ausklinkung', hilfe: hilfeVon(art, 'ausklinkung'), werte: ['l_A', 'h_o'],
+    wort: ende.ausklinkung === 'keine' ? t('keine', {}, 'ausklinkung') : '',
+    vor: [wahlBlock(t('Ende des Trägers'), schalter('ausklinkungen', ende.ausklinkung,
+      (w) => amEnde((x) => { x.ausklinkung = w; }), t('Was am Ende des Trägers wegfällt')))],
+  });
+  gruppen.vollstaendig();
+  return kachel;
+}
 
 /**
  * Die Kachel «Bauteile» eines Trägers: beide Profile mit ihrem Stahl und woran

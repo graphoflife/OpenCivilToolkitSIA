@@ -40,10 +40,9 @@ from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile.tabelle import Profil
 from opencivil.verbindungen import nachweise as pruefungen
-from opencivil.verbindungen.arten import stirnplatte_bild
-from opencivil.verbindungen.arten.fahnenblech import (
-    TOLERANZ, Abstandswahl, Blechlage, am_steg_des_traegers,
-)
+from opencivil.verbindungen.arten import stirnplatte_bild, traegerende
+from opencivil.verbindungen.arten.fahnenblech import Abstandswahl, Blechlage
+from opencivil.verbindungen.arten.traegerende import TOLERANZ, Ausklinkung, Traegerende
 from opencivil.verbindungen.bausteine import (
     Bausteine, Blechschnitt, Linie, Lochblech, Nahtpaar, Riss, Schraubengruppe, Wirkung,
 )
@@ -149,7 +148,7 @@ class Form:
     """Die Masse des Anschlusses in m -- die Profile in mm, wie die Tabelle sie gibt."""
 
     anschluss: Auflage
-    traeger: Profil
+    ende: Traegerende
     tragend: Profil
     schraube: Schraube
     bild: Schraubenbild
@@ -167,7 +166,8 @@ class Form:
         """Die Form aus den Wahlen (:attr:`Stirnplatte.WAHLEN`) und je Feld seiner Zahl in m."""
         w = SimpleNamespace(**wahlen)
         return cls(
-            anschluss=w.anschluss, traeger=w.traeger, tragend=w.tragend,
+            anschluss=w.anschluss, ende=Traegerende.aus(w.traeger, w.ausklinkung, zahl),
+            tragend=w.tragend,
             schraube=Schraube(w.groesse, w.klasse, w.fuge),
             bild=Schraubenbild(round(zahl("reihen")), 2, zahl("p_1"), zahl("w")),
             **{k: zahl(k) for k in ("e_1", "e_2", "t", "a")},
@@ -178,12 +178,16 @@ class Form:
         return self.bild.p_2
 
     @property
+    def traeger(self) -> Profil:
+        return self.ende.profil
+
+    @property
     def h(self) -> float:
-        return self.traeger.masse["h"] * 1e-3
+        return self.ende.h
 
     @property
     def t_w(self) -> float:
-        return self.traeger.masse["t_w"] * 1e-3
+        return self.ende.t_w
 
     @property
     def h_p(self) -> float:
@@ -245,7 +249,7 @@ class Form:
         if self.w < self.w_mindestens() - TOLERANZ:
             saetze.append(T("Die Muttern haben neben dem Steg keinen Platz: w muss mindestens "
                             "{ab:.0f} mm sein.", ab=self.w_mindestens() * mm))
-        saetze += am_steg_des_traegers(self.traeger, self.oben, self.h_p)
+        saetze += self.ende.pruefen(self.oben, self.h_p)
         return saetze + self._am_tragenden()
 
     def _am_tragenden(self) -> List[str]:
@@ -258,15 +262,17 @@ class Form:
                 "Im Flansch des {profil} bleiben neben den Schrauben {rand:.0f} mm bis zum Rand, "
                 "nötig sind {ab:.0f} mm ({stelle}).", profil=self.tragend.name, rand=rand * mm,
                 ab=ab * mm, stelle=normstelle(TABELLE_17))]
+
+        def kein_platz(platz: float, breit: float, _vor: float) -> str:
+            return T("Der {traeger} passt mit seiner Platte nicht zwischen die Flansche des "
+                     "{profil}: dort sind {platz:.0f} mm frei, er braucht {breit:.0f} mm.",
+                     traeger=self.traeger.name, profil=self.tragend.name, platz=platz, breit=breit)
+
+        am_traeger = self.anschluss is Auflage.TRAEGERSTEG
         frei = m["h"] - 2.0 * (m["t_f"] + m["r"])
-        if self.anschluss is Auflage.TRAEGERSTEG:
-            breit = self.h
-        else:
-            breit = max(self.traeger.masse["b"] * 1e-3, self.b_p)
-        return [] if breit <= frei + TOLERANZ else [T(
-            "Der {traeger} passt mit seiner Platte nicht zwischen die Flansche des {profil}: dort "
-            "sind {platz:.0f} mm frei, er braucht {breit:.0f} mm.", traeger=self.traeger.name,
-            profil=self.tragend.name, platz=frei * mm, breit=breit * mm)]
+        if not am_traeger and self.b_p > frei + TOLERANZ:
+            return [kein_platz(frei * mm, self.b_p * mm, 0.0)]
+        return self.ende.am_steg(self.tragend, self.t, am_traeger, kein_platz)
 
     def nicht_geprueft(self) -> Sequence[str]:
         """Was diese Verbindung nicht prüft, je ein Satz."""
@@ -275,7 +281,7 @@ class Form:
                   else T("Die Stütze selbst, auch ihr Moment aus dem Anschluss neben ihrer Achse."))
         gegenueber = [T("Ein zweiter Träger auf der anderen Seite des Stegs: der Steg bekommt dann "
                         "beide Querkräfte.")] if self.anschluss.am_steg else []
-        return (traegt, *gegenueber,
+        return (traegt, *gegenueber, *self.ende.nicht_geprueft(),
                 T("Kippen des Trägers: die Platte hält ihn nur, wo sie sitzt."),
                 T("Ermüdung, Erdbeben und Brand."))
 
@@ -310,7 +316,8 @@ class Form:
             schnitte=(Blechschnitt("blech", self.t, self.h_p, T("in der Platte neben dem Steg")),
                       Blechschnitt("traeger", self.t_w, self.h_p,
                                    T("im Steg des Trägers neben der Naht"), knickt=False)),
-            naht=Nahtpaar(self.a, self.h_p, ("blech", "traeger")))
+            naht=Nahtpaar(self.a, self.h_p, ("blech", "traeger")),
+            rest=self.ende.rest(self.t))
 
     def wirkung(self, k: Verbindungskombination) -> Wirkung:
         """V in den Schrauben, an der Naht und in Platte und Steg, N nur im Steg und an der Naht."""
@@ -329,11 +336,13 @@ class Stirnplatte(Verbindung):
     """Ein Träger mit kurzer Stirnplatte -- ``stoffe`` je Rolle: ``traeger``, ``blech``, ``tragend``."""
 
     WAS = T("Kurze Stirnplatte")
-    VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_PLATTE)
+    VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_PLATTE, *traegerende.VORGABEN)
     FORM = Form
-    WAHLEN = ("anschluss", "traeger", "tragend", "groesse", "klasse", "fuge", "abstaende", "lage")
+    WAHLEN = ("anschluss", "traeger", "tragend", "groesse", "klasse", "fuge", "abstaende", "lage",
+              "ausklinkung")
     NACHWEISE = (pruefungen.Abscheren, pruefungen.Lochleibung, pruefungen.Lochriss,
-                 pruefungen.Blechspannung, pruefungen.Kehlnaht, pruefungen.Stirnkraft)
+                 pruefungen.Blechspannung, pruefungen.Kehlnaht, pruefungen.Stirnkraft,
+                 pruefungen.Ausklinkung)
     MASSE = ("t", "a", "w", "p_1", "e_1", "e_2")
     KRAEFTE = (
         Kraftspalte(Mathe(r"V_{Ed}\ [\mathrm{kN}]"), lambda w: w.naht.V),
@@ -350,6 +359,7 @@ class Stirnplatte(Verbindung):
     fuge: Scherfuge
     abstaende: Abstandswahl
     lage: Blechlage
+    ausklinkung: Ausklinkung
 
     def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None:
         b.bausteine = b.form.bausteine()
@@ -357,11 +367,16 @@ class Stirnplatte(Verbindung):
         b.hinweise = hinweise(b.form, e)
 
     def nachweise(self) -> List[pruefungen.Verbindungsnachweis]:
-        """Die Normalkraft nur, wo eine Kombination sie so hat, dass sie etwas biegt."""
+        """
+        Die Normalkraft nur, wo eine Kombination sie so hat, dass sie etwas
+        biegt, den Rest des Trägers nur, wo er ausgeklinkt ist.
+        """
         biegt = any(k.N.si > pruefungen.NICHTS
                     or self.anschluss.am_steg and k.N.si < -pruefungen.NICHTS
                     for k in self.kombinationen)
-        return [n for n in super().nachweise() if biegt or not isinstance(n, pruefungen.Stirnkraft)]
+        weg = [k for k, da in ((pruefungen.Stirnkraft, biegt),
+                               (pruefungen.Ausklinkung, self.ausklinkung.schneidet)) if not da]
+        return [n for n in super().nachweise() if type(n) not in weg]
 
     def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll,
                        w: Zwischenwerte) -> None:
@@ -389,6 +404,7 @@ class Stirnplatte(Verbindung):
         if any(k.N.si < -pruefungen.NICHTS for k in self.kombinationen):
             p.annahme(T("Druck geht durch Kontakt vom Steg über die Platte in das tragende "
                         "Bauteil."))
+        f.ende.schreiben(p)
         if abs(f.versatz) > TOLERANZ:
             p.text(T("Die Platte sitzt {versatz:.0f} mm neben der Achse des Trägers: eine "
                      "Normalkraft bringt dazu das Moment N · {versatz:.0f} mm in Steg und Naht.",

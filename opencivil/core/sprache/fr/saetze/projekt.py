@@ -2542,4 +2542,30 @@ SAETZE: Dict[str, str] = {
             "[Wind:le] aussi 25 kN de compression. La compression fléchit [Steg:le] "
             "transversalement, et [Norm:le] ne donne pas de formule pour cela : cela reste gris. "
             "[Stirnplatte:Le] est épaisse et fléchit peu ; l’app le dit."),
+    "Ausklinkung zu kurz": "[Ausklinkung:Sg] trop court",
+    "Beidseits ausgeklinkt": "[Ausklinkung:Sg] des deux côtés",
+    (
+        "Ein IPE 300 am Steg eines IPE 360, beide oben bündig: sein oberer Flansch ist über 75 mm "
+        "weggeschnitten. Am Ende der Ausklinkung tragen der Steg und der untere Flansch die "
+        "Querkraft und ihr Moment. Erfüllt."):
+        (
+            "Un IPE 300 sur [Steg:le] d’un IPE 360, tous deux à fleur en haut : son [Flansch:sg] "
+            "supérieure est coupée sur 75 mm. Au bout [Ausklinkung:du], [Steg:le] et [Flansch:le] "
+            "inférieure portent [Querkraft:le] et son [Moment:sg]. Satisfait."),
+    "Länge l_A": "Longueur l_A",
+    "Oben ausgeklinkt": "[Ausklinkung:Sg] en haut",
+    (
+        "Sie endet nach 50 mm, noch zwischen den Flanschen des Hauptträgers: der Anschluss rechnet"
+        " nicht und sagt, wie lang sie sein muss."):
+        (
+            "Il s’arrête après 50 mm, encore entre [Flansch:les] [Träger:du] principale : "
+            "l’assemblage ne se calcule pas et dit quelle longueur il lui faut."),
+    "Tiefe h_o": "Profondeur h_o",
+    "Tiefe h_u": "Profondeur h_u",
+    (
+        "Zwei gleich hohe Träger, IPE 300, mit einer Stirnplatte: oben und unten ist ausgeklinkt, "
+        "und am Ende bleibt nur der Steg. Erfüllt."):
+        (
+            "Deux [Träger:pl] de même hauteur, IPE 300, avec [Stirnplatte:un] : [Ausklinkung:sg] "
+            "en haut et en bas, et au bout il ne reste que [Steg:le]. Satisfait."),
 }

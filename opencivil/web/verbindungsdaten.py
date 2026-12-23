@@ -33,6 +33,7 @@ from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
+from opencivil.verbindungen.arten.traegerende import Ausklinkung
 from opencivil.verbindungen.bauteil import Verbindungsbefund
 from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.hilfe import HILFE
@@ -169,6 +170,7 @@ def katalog() -> Dict[str, Any]:
                                 arten=lambda p: stellungen(p.arten, bild="vb-art")),
         "anschluesse": stellungen(Anschluss, bild="vb-anschluss"),
         "auflagen": stellungen(stirnplatte.Auflage, bild="vb-anschluss"),
+        "ausklinkungen": stellungen(Ausklinkung, bild="vb-ende"),
         "gelenke": stellungen(Gelenk),
         "lagen": stellungen(Blechlage),
         "groessen": stellungen(Schraubengroesse),

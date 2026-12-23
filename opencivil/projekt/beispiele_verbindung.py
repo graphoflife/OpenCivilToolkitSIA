@@ -25,8 +25,10 @@ def verbindungen(p: Projekt) -> None:
     Schrauben auch die Biegung im Steg der Stütze nicht. Ein
     Anschluss mit zu wenigen und zu dünnen Schrauben. Und einer, dessen
     Schrauben zu nah am Rand stehen. Danach die Stirnplatten
-    (:func:`_stirnplatten`), die Stäbe an Knotenblechen (:func:`_knotenbleche`), die Schlitzbleche
-    (:func:`_schlitzbleche`) und die Stützenfüsse (:func:`_stuetzenfuesse`).
+    (:func:`_stirnplatten`), ausgeklinkte Träger
+    (:func:`_ausgeklinkte`), die Stäbe an Knotenblechen
+    (:func:`_knotenbleche`), die Schlitzbleche (:func:`_schlitzbleche`) und
+    die Stützenfüsse (:func:`_stuetzenfuesse`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -58,6 +60,7 @@ def verbindungen(p: Projekt) -> None:
                        fahnenblech={"schrauben": {"abstaende": "eigene", "e_2": 20.0}})
     eng.kombination(T("Volle Last"), V=60.0)
     _stirnplatten(p)
+    _ausgeklinkte(p)
     _knotenbleche(p)
     _schlitzbleche(p)
     _stuetzenfuesse(p)
@@ -89,6 +92,26 @@ def _stirnplatten(p: Projekt) -> None:
 
     p.verbindung(T("Kein Platz für die Muttern"), art="stirnplatte", stirnplatte={
         "schrauben": {"w": 70.0}}).kombination(T("Volle Last"), V=60.0)
+
+
+def _ausgeklinkte(p: Projekt) -> None:
+    """
+    Nebenträger, oben bündig mit dem Hauptträger: oben ausgeklinkt an einem
+    Fahnenblech, beidseits an einer Stirnplatte, weil beide Träger gleich
+    hoch sind. Und einer, dessen Ausklinkung nicht bis vor die Flansche des
+    Hauptträgers reicht.
+    """
+    p.verbindung(T("Oben ausgeklinkt"), art="fahnenblech", tragend="IPE 360", fahnenblech={
+        "anschluss": "traegersteg", "traegerende": {"ausklinkung": "oben", "l_A": 75.0}},
+    ).kombination(T("Volle Last"), V=80.0)
+
+    p.verbindung(T("Beidseits ausgeklinkt"), art="stirnplatte", tragend="IPE 300", stirnplatte={
+        "anschluss": "traegersteg", "traegerende": {"ausklinkung": "beidseits", "l_A": 65.0}},
+    ).kombination(T("Volle Last"), V=90.0)
+
+    p.verbindung(T("Ausklinkung zu kurz"), art="fahnenblech", tragend="IPE 360", fahnenblech={
+        "anschluss": "traegersteg", "traegerende": {"ausklinkung": "oben", "l_A": 50.0}},
+    ).kombination(T("Volle Last"), V=80.0)
 
 
 def _knotenbleche(p: Projekt) -> None:

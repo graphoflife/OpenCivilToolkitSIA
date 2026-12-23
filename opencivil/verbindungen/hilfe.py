@@ -12,6 +12,18 @@ from typing import Dict
 
 from opencivil.core.sprache import T
 
+#: Bei jeder Art mit einem Träger dieselbe.
+AUSKLINKUNG = {
+    "zeilen": [
+        [T("Wozu"), T("liegen Neben- und Hauptträger oben bündig, stossen ihre Flansche zusammen: man "
+                      "schneidet den des Nebenträgers weg")],
+        ["l_A", T("vom Ende des Trägers aus. Am Ende der Ausklinkung wirkt V mal dem Weg von der "
+                  "Auflagerkraft bis dorthin als Moment")],
+        ["h_o, h_u", T("mindestens so tief wie Flansch und Ausrundung; der Block, der unter V "
+                       "ausreisst, geht nur bis zu dieser Kante")],
+    ],
+}
+
 HILFE: Dict[str, Dict[str, dict]] = {
     "fahnenblech": {
         "bauteile": {
@@ -52,6 +64,7 @@ HILFE: Dict[str, Dict[str, dict]] = {
                         "Blechs")],
             ],
         },
+        "ausklinkung": AUSKLINKUNG,
         "kombinationen": {
             "zeilen": [
                 [T("Was"), T("je Kombination die Bemessungswerte am Ende des Trägers")],
@@ -100,6 +113,7 @@ HILFE: Dict[str, Dict[str, dict]] = {
                         "des Stegs")],
             ],
         },
+        "ausklinkung": AUSKLINKUNG,
         "kombinationen": {
             "zeilen": [
                 [T("Was"), T("je Kombination die Bemessungswerte am Ende des Trägers")],

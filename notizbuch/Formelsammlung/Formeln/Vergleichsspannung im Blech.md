@@ -1,5 +1,5 @@
 ---
-erzeugt: 1102cf718b69
+erzeugt: 779be9c48797
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.3.5.4, (6)"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\sigma_{Ed}$ | – | N/mm² | [[Normalspannung im Rechteck]] |
+| $\sigma_{Ed}$ | – | N/mm² | [[Normalspannung im Rechteck]], [[Normalspannung an der Ausklinkung]] |
 | $\tau_{Ed}$ | – | N/mm² | [[Schubspannung im Rechteck]] |
 
 ## Beispiel
@@ -30,11 +30,12 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise#Blechspannung._schnitt|Blechspannung._schnitt]]
+- [[opencivil.verbindungen.nachweise#vergleichsspannung|vergleichsspannung]]
 
 ## Themen
 
 - [[Spannung im Blech]]
+- [[Träger an der Ausklinkung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

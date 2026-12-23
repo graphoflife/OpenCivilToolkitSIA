@@ -1768,6 +1768,13 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     Nachweis.
   - **Offen** bleiben Zug, und an einem Steg auch Druck. **Nicht gerechnet** ist
     das Kippen des Trägers.
+- Der ausgeklinkte Träger, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Der Rest am Ende der Ausklinkung** trägt elastisch: die grösste
+    Normalspannung an der freien Kante mit der mittleren Schubspannung im Steg,
+    ohne die Ausrundungen.
+  - **Das Moment** ist V mal Spalt oder Plattendicke plus Länge der Ausklinkung.
+  - **Nicht gerechnet** ist das Beulen des freien Stegs. Die SIA 263 nennt dafür
+    keine Regel; üblich ist, die Ausklinkung kurz zu halten.
 - Das Schlitzblech, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Stabdübel in der Kraft schräg zur Faser:** die Lochleibungsfestigkeit
     und das Verschiebungsmodul gehen zwischen längs und quer geradlinig über,

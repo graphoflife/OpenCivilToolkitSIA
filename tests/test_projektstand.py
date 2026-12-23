@@ -85,7 +85,7 @@ class TestProjektstand(unittest.TestCase):
         huette = next(e for e in self.ganz.eintraege if e.name == "Hütte über 2000 m")
         self.assertEqual((huette.stand, str(huette.satz)), (Stand.VERFEHLT, "rechnet nicht"))
         self.assertIn("2000 m", huette.grund)
-        self.assertIn("7 Einträge sind falsch", str(self.ganz.satz))
+        self.assertIn("8 Einträge sind falsch", str(self.ganz.satz))
 
     def test_falsches_ist_rot(self):
         """Ein Stahl, wo ein Beton hingehoert: rot wie ein Nachweis, der nicht aufgeht."""

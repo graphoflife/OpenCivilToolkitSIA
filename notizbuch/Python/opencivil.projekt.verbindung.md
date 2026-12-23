@@ -1,5 +1,5 @@
 ---
-erzeugt: 1579b1bc6de8
+erzeugt: 09cbf6314f15
 art: modul
 tags: [modul]
 ---
@@ -133,6 +133,21 @@ Die Schrauben eines Anschlusses: welche, wie viele und wie sie stehen.
 - `e_2: float = bereich(40.0, heisst=T('Randabstand e_2'), einheit=MM, ueber=0.0)`
 - `e_T: float = bereich(40.0, heisst=T('Randabstand e_T'), einheit=MM, ueber=0.0)`
 
+### TraegerendeEintrag
+
+```python
+@dataclass
+class TraegerendeEintrag(Beschreibung)
+```
+
+Was am Ende eines Trägers wegfällt.
+
+- `VORGABEN = traegerende.VORGABEN`
+- `ausklinkung: Ausklinkung = Ausklinkung.KEINE`
+- `l_A: float = bereich(100.0, heisst=T('Länge l_A'), einheit=MM, ueber=0.0)`
+- `h_o: float = bereich(40.0, heisst=T('Tiefe h_o'), einheit=MM, ueber=0.0)`
+- `h_u: float = bereich(40.0, heisst=T('Tiefe h_u'), einheit=MM, ueber=0.0)` – Nur gebraucht, wo auch unten ausgeklinkt ist.
+
 ### FahnenblechEintrag
 
 ```python
@@ -152,6 +167,7 @@ Die Masse eines Fahnenblechs, mit seinen Schrauben.
 - `a_o: float = bereich(50.0, heisst=T('Abstand a_o'), einheit=MM, ab=0.0)` – Von der Oberkante des Trägers zum Blech – nur mit eigener Lage gebraucht.
 - `f_uE: float = bereich(510.0, heisst=T('Schweissgut f_uE'), einheit=N_PRO_MM2, ueber…`
 - `schrauben: SchraubenbildEintrag = teil(SchraubenbildEintrag, heisst=T('Schrauben'))`
+- `traegerende: TraegerendeEintrag = teil(TraegerendeEintrag, heisst=T('Ende des Trägers'))`
 
 #### FahnenblechEintrag.traeger_der_vorgaben
 
@@ -216,6 +232,7 @@ Die Masse einer kurzen Stirnplatte, mit ihren Schrauben.
 - `a_o: float = bereich(50.0, heisst=T('Abstand a_o'), einheit=MM, ab=0.0)` – Von der Oberkante des Trägers zur Platte – nur mit eigener Lage gebraucht.
 - `f_uE: float = bereich(510.0, heisst=T('Schweissgut f_uE'), einheit=N_PRO_MM2, ueber…`
 - `schrauben: SchraubenpaareEintrag = teil(SchraubenpaareEintrag, heisst=T('Schrauben'))`
+- `traegerende: TraegerendeEintrag = teil(TraegerendeEintrag, heisst=T('Ende des Trägers'))`
 
 #### StirnplatteEintrag.traeger_der_vorgaben
 
@@ -581,6 +598,7 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]

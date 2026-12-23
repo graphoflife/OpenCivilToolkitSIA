@@ -1,5 +1,5 @@
 ---
-erzeugt: 1efbcb9b6406
+erzeugt: 52c373375777
 art: modul
 tags: [modul]
 ---
@@ -31,8 +31,10 @@ Druck: das Knicken des Blechs ist nicht geprüft, und mit dem Gelenk in den
 Schrauben auch die Biegung im Steg der Stütze nicht. Ein
 Anschluss mit zu wenigen und zu dünnen Schrauben. Und einer, dessen
 Schrauben zu nah am Rand stehen. Danach die Stirnplatten
-([[opencivil.projekt.beispiele_verbindung#_stirnplatten|_stirnplatten]]), die Stäbe an Knotenblechen ([[opencivil.projekt.beispiele_verbindung#_knotenbleche|_knotenbleche]]), die Schlitzbleche
-([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]) und die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]).
+([[opencivil.projekt.beispiele_verbindung#_stirnplatten|_stirnplatten]]), ausgeklinkte Träger
+([[opencivil.projekt.beispiele_verbindung#_ausgeklinkte|_ausgeklinkte]]), die Stäbe an Knotenblechen
+([[opencivil.projekt.beispiele_verbindung#_knotenbleche|_knotenbleche]]), die Schlitzbleche ([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]) und
+die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]).
 
 ### _stirnplatten
 
@@ -45,6 +47,17 @@ dick, mit Druck, der den Steg quer biegt: das bleibt offen. Einer mit
 Druck und mit Zug am Flansch: nur der Zug bleibt offen. Einer mit zu
 dünner Platte und zu wenigen Schrauben. Und einer, dessen Schrauben so
 nah am Steg stehen, dass die Muttern keinen Platz haben.
+
+### _ausgeklinkte
+
+```python
+def _ausgeklinkte(p: Projekt) -> None
+```
+
+Nebenträger, oben bündig mit dem Hauptträger: oben ausgeklinkt an einem
+Fahnenblech, beidseits an einer Stirnplatte, weil beide Träger gleich
+hoch sind. Und einer, dessen Ausklinkung nicht bis vor die Flansche des
+Hauptträgers reicht.
 
 ### _knotenbleche
 

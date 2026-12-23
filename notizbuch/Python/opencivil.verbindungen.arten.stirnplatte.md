@@ -1,5 +1,5 @@
 ---
-erzeugt: 1afadb78e9d3
+erzeugt: 37501acd380b
 art: modul
 tags: [modul]
 ---
@@ -70,7 +70,7 @@ class Form
 Die Masse des Anschlusses in m – die Profile in mm, wie die Tabelle sie gibt.
 
 - `anschluss: Auflage`
-- `traeger: Profil`
+- `ende: Traegerende`
 - `tragend: Profil`
 - `schraube: Schraube`
 - `bild: Schraubenbild` – Zwei Spalten, um `w` auseinander.
@@ -94,6 +94,13 @@ Die Form aus den Wahlen ([[opencivil.verbindungen.arten.stirnplatte#Stirnplatte|
 ```python
 @property
 def w(self) -> float
+```
+
+#### Form.traeger
+
+```python
+@property
+def traeger(self) -> Profil
 ```
 
 #### Form.h
@@ -246,7 +253,7 @@ class Stirnplatte(Verbindung)
 Ein Träger mit kurzer Stirnplatte – `stoffe` je Rolle: `traeger`, `blech`, `tragend`.
 
 - `WAS = T('Kurze Stirnplatte')`
-- `VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_PLATTE)`
+- `VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_PLATTE, *traegerende.VORGABEN)`
 - `FORM = Form`
 - `WAHLEN = ('anschluss', 'traeger', 'tragend', 'groesse', 'klasse', 'fuge', 'abs…`
 - `NACHWEISE = (pruefungen.Abscheren, pruefungen.Lochleibung, pruefungen.Lochriss, p…`
@@ -260,6 +267,7 @@ Ein Träger mit kurzer Stirnplatte – `stoffe` je Rolle: `traeger`, `blech`, `t
 - `fuge: Scherfuge`
 - `abstaende: Abstandswahl`
 - `lage: Blechlage`
+- `ausklinkung: Ausklinkung`
 
 #### Stirnplatte.fuellen
 
@@ -273,7 +281,8 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 def nachweise(self) -> List[pruefungen.Verbindungsnachweis]
 ```
 
-Die Normalkraft nur, wo eine Kombination sie so hat, dass sie etwas biegt.
+Die Normalkraft nur, wo eine Kombination sie so hat, dass sie etwas
+biegt, den Rest des Trägers nur, wo er ausgeklinkt ist.
 
 #### Stirnplatte.form_schreiben
 
@@ -312,6 +321,7 @@ Was auffällt, ohne ein Nachweis zu sein: ob der Anschluss weich ist, und die Na
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
+- [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]

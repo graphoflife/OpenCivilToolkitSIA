@@ -2509,4 +2509,30 @@ SAETZE: Dict[str, str] = {
             "anche 25 kN di compressione. La compressione inflette [Steg:il] trasversalmente, e "
             "[Norm:il] non dà una formula: resta grigio. [Stirnplatte:Il] è spessa e si inflette "
             "poco; l’app lo dice."),
+    "Ausklinkung zu kurz": "[Ausklinkung:Sg] troppo corta",
+    "Beidseits ausgeklinkt": "[Ausklinkung:Sg] su entrambi i lati",
+    (
+        "Ein IPE 300 am Steg eines IPE 360, beide oben bündig: sein oberer Flansch ist über 75 mm "
+        "weggeschnitten. Am Ende der Ausklinkung tragen der Steg und der untere Flansch die "
+        "Querkraft und ihr Moment. Erfüllt."):
+        (
+            "Un IPE 300 [Steg:sul] di un IPE 360, entrambi a filo in alto: la sua [Flansch:sg] "
+            "superiore è tagliata per 75 mm. Alla fine [Ausklinkung:del], [Steg:il] e [Flansch:il]"
+            " inferiore portano [Querkraft:il] e il suo [Moment:sg]. Soddisfatto."),
+    "Länge l_A": "Lunghezza l_A",
+    "Oben ausgeklinkt": "[Ausklinkung:Sg] in alto",
+    (
+        "Sie endet nach 50 mm, noch zwischen den Flanschen des Hauptträgers: der Anschluss rechnet"
+        " nicht und sagt, wie lang sie sein muss."):
+        (
+            "Finisce dopo 50 mm, ancora tra [Flansch:i] [Träger:del] principale: il collegamento "
+            "non si calcola e dice quanto deve essere lunga."),
+    "Tiefe h_o": "Profondità h_o",
+    "Tiefe h_u": "Profondità h_u",
+    (
+        "Zwei gleich hohe Träger, IPE 300, mit einer Stirnplatte: oben und unten ist ausgeklinkt, "
+        "und am Ende bleibt nur der Steg. Erfüllt."):
+        (
+            "Due [Träger:pl] della stessa altezza, IPE 300, con [Stirnplatte:un]: [Ausklinkung:sg]"
+            " in alto e in basso, e alla fine resta solo [Steg:il]. Soddisfatto."),
 }

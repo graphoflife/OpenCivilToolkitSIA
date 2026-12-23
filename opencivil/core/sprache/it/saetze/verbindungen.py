@@ -1222,4 +1222,96 @@ SAETZE: Dict[str, str] = {
         (
             "Una seconda [Träger:sg] sull’altro lato [Steg:del]: [Steg:il] riceve allora entrambe "
             "le [Querkraft:pl]."),
+    "Am Ende der Ausklinkung trägt nur, was vom Träger übrig ist, ohne seine Ausrundungen.":
+        (
+            "Alla fine [Ausklinkung:del] porta solo ciò che resta [Träger:del], senza i suoi "
+            "raccordi."),
+    "Am Ende der Ausklinkung.": "Alla fine [Ausklinkung:del].",
+    "Ausklinkung": "[Ausklinkung:Sg]",
+    "Beide Flansche fallen weg: am Ende bleibt nur der Steg":
+        "Entrambe le [Flansch:pl] vengono tolte: alla fine resta solo [Steg:il]",
+    "Das Beulen des Stegs neben der Ausklinkung, und dass der Träger dort leichter kippt.":
+        (
+            "[Beulen:Il] [Steg:del] accanto [Ausklinkung:al], e [Kippen:il] [Träger:del], che lì è"
+            " più facile."),
+    (
+        "Das Blech ist {h_p:.0f} mm hoch und passt so nicht auf den ausgeklinkten Steg des "
+        "{profil}: gerade ist er über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
+        (
+            "[Blech:Il] è alta {h_p:.0f} mm e così non entra [Steg:sul] scantonata del {profil}: è"
+            " diritta su {platz:.0f} mm, a partire da {ab:.0f} mm sotto [Rand:il] superiore."),
+    "Der Träger behält beide Flansche bis zu seinem Ende":
+        "[Träger:Il] mantiene entrambe le [Flansch:pl] fino alla sua estremità",
+    "Der obere Flansch fällt weg, damit beide Träger oben bündig sind":
+        "[Flansch:Il] superiore viene tolta, perché le due [Träger:pl] siano a filo in alto",
+    (
+        "Die Ausklinkung muss mindestens {ab:.0f} mm lang sein, damit der {traeger} vor den "
+        "Flanschen des {profil} bleibt."):
+        (
+            "[Ausklinkung:Il] deve essere lunga almeno {ab:.0f} mm perché il {traeger} resti "
+            "davanti [Flansch:ai] del {profil}."),
+    (
+        "Die Ausklinkung muss mindestens {ab:.0f} mm tief sein: so weit reichen Flansch und "
+        "Ausrundung des {profil}."):
+        (
+            "[Ausklinkung:Il] deve essere profonda almeno {ab:.0f} mm: fin lì arrivano "
+            "[Flansch:il] e il raccordo del {profil}."),
+    "Fläche des Stegs": "Area [Steg:del]",
+    "Fläche von Steg und Flansch": "Area [Steg:del] e [Flansch:del]",
+    "Höhe des Stegs, der übrig ist": "Altezza [Steg:del] che resta",
+    "Länge der Ausklinkung, ab dem Ende des Trägers":
+        "Lunghezza [Ausklinkung:del], dall’estremità [Träger:del]",
+    "Mindestens Flansch und Ausrundung des Trägers":
+        "Almeno [Flansch:il] e il raccordo [Träger:del]",
+    "Moment am Ende der Ausklinkung": "[Moment:Sg] alla fine [Ausklinkung:del]",
+    "Nicht ausgeklinkt": "Senza [Ausklinkung:sg]",
+    "Oben und unten ausgeklinkt": "[Ausklinkung:Sg] in alto e in basso",
+    "Schubspannung im Steg, gleichmässig verteilt":
+        "[Schubspannung:Sg] [Steg:nel], distribuita uniformemente",
+    "Schwerpunkt, ab der Kante der Ausklinkung":
+        "[Schwerpunkt:Sg], dal [Rand:sg] [Ausklinkung:del]",
+    (
+        "So lang, dass der Träger vor dem Flansch des Hauptträgers bleibt; je kürzer, desto "
+        "kleiner das Moment an ihrem Ende"):
+        (
+            "Abbastanza lunga perché [Träger:il] resti davanti [Flansch:al] [Träger:del] "
+            "principale; più è corta, più piccolo è [Moment:il] alla sua fine"),
+    "Tiefe der Ausklinkung oben, ab der Oberkante des Trägers":
+        "Profondità [Ausklinkung:del] in alto, dal [Rand:sg] superiore [Träger:del]",
+    "Tiefe der Ausklinkung unten, ab der Unterkante des Trägers":
+        "Profondità [Ausklinkung:del] in basso, dal [Rand:sg] inferiore [Träger:del]",
+    "Tiefe oben": "Profondità in alto",
+    "Tiefe unten": "Profondità in basso",
+    "Träger an der Ausklinkung": "[Träger:Sg] presso [Ausklinkung:il]",
+    "Trägheitsmoment": "[Trägheitsmoment:Sg]",
+    "Vom Schwerpunkt des Rests zur Achse des Trägers":
+        "[Schwerpunkt:Dal] di ciò che resta [Achse:al] [Träger:del]",
+    "Von der Auflagerkraft bis ans Ende der Ausklinkung":
+        "Dalla reazione d’appoggio alla fine [Ausklinkung:del]",
+    "Widerstandsmoment an der Kante der Ausklinkung":
+        "[Widerstandsmoment:Sg] sul [Rand:sg] [Ausklinkung:del]",
+    "Widerstandsmoment des Stegs": "[Widerstandsmoment:Sg] [Steg:del]",
+    "Wozu": "A che cosa serve",
+    (
+        "liegen Neben- und Hauptträger oben bündig, stossen ihre Flansche zusammen: man schneidet "
+        "den des Nebenträgers weg"):
+        (
+            "se le [Träger:pl] secondaria e principale sono a filo in alto, le loro [Flansch:pl] "
+            "si urtano: si taglia via quella della [Träger:sg] secondaria"),
+    (
+        "mindestens so tief wie Flansch und Ausrundung; der Block, der unter V ausreisst, geht nur"
+        " bis zu dieser Kante"):
+        (
+            "profonda almeno quanto [Flansch:il] e il raccordo; il blocco che si strappa sotto V "
+            "arriva solo fino a questo [Rand:sg]"),
+    (
+        "vom Ende des Trägers aus. Am Ende der Ausklinkung wirkt V mal dem Weg von der "
+        "Auflagerkraft bis dorthin als Moment"):
+        (
+            "dall’estremità [Träger:del]. Alla fine [Ausklinkung:del], V per la distanza dalla "
+            "reazione d’appoggio fin lì agisce come [Moment:sg]"),
+    "Grösste Normalspannung an der Kante der Ausklinkung":
+        "[Spannung:Sg] normale massima [Kante:sul] [Ausklinkung:del]",
+    "Die Ecke der Ausklinkung ist ausgerundet, mit einem Radius von mindestens 5 mm ({stelle}).":
+        "L’[Ecke:sg] [Ausklinkung:del] è arrotondato, con un raggio di almeno 5 mm ({stelle}).",
 }

@@ -1254,4 +1254,101 @@ SAETZE: Dict[str, str] = {
         (
             "A second [Träger:sg] on the other side of the [Steg:sg]: the [Steg:sg] then receives "
             "both [Querkraft:pl]."),
+    "Am Ende der Ausklinkung trägt nur, was vom Träger übrig ist, ohne seine Ausrundungen.":
+        (
+            "At the end of the [Ausklinkung:sg], only what is left of the [Träger:sg] carries, "
+            "without its root fillets."),
+    "Am Ende der Ausklinkung.": "At the end of the [Ausklinkung:sg].",
+    "Ausklinkung": "[Ausklinkung:Sg]",
+    "Beide Flansche fallen weg: am Ende bleibt nur der Steg":
+        "Both [Flansch:pl] are cut away: only the [Steg:sg] remains at the end",
+    "Das Beulen des Stegs neben der Ausklinkung, und dass der Träger dort leichter kippt.":
+        (
+            "[Beulen:Sg] of the [Steg:sg] beside the [Ausklinkung:sg], and that the [Träger:sg] is"
+            " more prone to [Kippen:sg] there."),
+    (
+        "Das Blech ist {h_p:.0f} mm hoch und passt so nicht auf den ausgeklinkten Steg des "
+        "{profil}: gerade ist er über {platz:.0f} mm, ab {ab:.0f} mm unter der Oberkante."):
+        (
+            "The [Blech:sg] is {h_p:.0f} mm high and does not fit onto the notched [Steg:sg] of "
+            "the {profil}: it is straight over {platz:.0f} mm, from {ab:.0f} mm below the top "
+            "[Kante:sg]."),
+    "Der Träger behält beide Flansche bis zu seinem Ende":
+        "The [Träger:sg] keeps both [Flansch:pl] up to its end",
+    "Der obere Flansch fällt weg, damit beide Träger oben bündig sind":
+        "The top [Flansch:sg] is cut away so that both [Träger:pl] are flush at the top",
+    (
+        "Die Ausklinkung muss mindestens {ab:.0f} mm lang sein, damit der {traeger} vor den "
+        "Flanschen des {profil} bleibt."):
+        (
+            "The [Ausklinkung:sg] must be at least {ab:.0f} mm long so that the {traeger} stays in"
+            " front of the [Flansch:pl] of the {profil}."),
+    (
+        "Die Ausklinkung muss mindestens {ab:.0f} mm tief sein: so weit reichen Flansch und "
+        "Ausrundung des {profil}."):
+        (
+            "The [Ausklinkung:sg] must be at least {ab:.0f} mm deep: that is how far the "
+            "[Flansch:sg] and root fillet of the {profil} reach."),
+    "Die Ecke der Ausklinkung ist ausgerundet, mit einem Radius von mindestens 5 mm ({stelle}).":
+        (
+            "The inner [Ecke:sg] of the [Ausklinkung:sg] is rounded, with a radius of at least 5 "
+            "mm ({stelle})."),
+    "Fläche des Stegs": "Area of the [Steg:sg]",
+    "Fläche von Steg und Flansch": "Area of [Steg:sg] and [Flansch:sg]",
+    "Höhe des Stegs, der übrig ist": "Height of the [Steg:sg] that is left",
+    "Länge der Ausklinkung, ab dem Ende des Trägers":
+        "Length of the [Ausklinkung:sg], from the end of the [Träger:sg]",
+    "Mindestens Flansch und Ausrundung des Trägers":
+        "At least the [Flansch:sg] and root fillet of the [Träger:sg]",
+    "Moment am Ende der Ausklinkung": "[Moment:Sg] at the end of the [Ausklinkung:sg]",
+    "Nicht ausgeklinkt": "Not notched",
+    "Oben und unten ausgeklinkt": "Notched top and bottom",
+    "Schubspannung im Steg, gleichmässig verteilt":
+        "[Schubspannung:Sg] in the [Steg:sg], uniformly distributed",
+    "Schwerpunkt, ab der Kante der Ausklinkung":
+        "[Schwerpunkt:Sg], from the [Kante:sg] of the [Ausklinkung:sg]",
+    (
+        "So lang, dass der Träger vor dem Flansch des Hauptträgers bleibt; je kürzer, desto "
+        "kleiner das Moment an ihrem Ende"):
+        (
+            "Long enough that the [Träger:sg] stays in front of the [Flansch:sg] of the main "
+            "[Träger:sg]; the shorter, the smaller the [Moment:sg] at its end"),
+    "Tiefe der Ausklinkung oben, ab der Oberkante des Trägers":
+        "Depth of the [Ausklinkung:sg] at the top, from the top [Kante:sg] of the [Träger:sg]",
+    "Tiefe der Ausklinkung unten, ab der Unterkante des Trägers":
+        (
+            "Depth of the [Ausklinkung:sg] at the bottom, from the bottom [Kante:sg] of the "
+            "[Träger:sg]"),
+    "Tiefe oben": "Depth at the top",
+    "Tiefe unten": "Depth at the bottom",
+    "Träger an der Ausklinkung": "[Träger:Sg] at the [Ausklinkung:sg]",
+    "Trägheitsmoment": "[Trägheitsmoment:Sg]",
+    "Vom Schwerpunkt des Rests zur Achse des Trägers":
+        "From the [Schwerpunkt:sg] of what is left to the [Achse:sg] of the [Träger:sg]",
+    "Widerstandsmoment an der Kante der Ausklinkung":
+        "[Widerstandsmoment:Sg] at the [Kante:sg] of the [Ausklinkung:sg]",
+    "Widerstandsmoment des Stegs": "[Widerstandsmoment:Sg] of the [Steg:sg]",
+    "Wozu": "What for",
+    (
+        "liegen Neben- und Hauptträger oben bündig, stossen ihre Flansche zusammen: man schneidet "
+        "den des Nebenträgers weg"):
+        (
+            "if the secondary and main [Träger:pl] are flush at the top, their [Flansch:pl] "
+            "collide: the one of the secondary [Träger:sg] is cut away"),
+    (
+        "mindestens so tief wie Flansch und Ausrundung; der Block, der unter V ausreisst, geht nur"
+        " bis zu dieser Kante"):
+        (
+            "at least as deep as [Flansch:sg] and root fillet; the block that tears out under V "
+            "only reaches up to this [Kante:sg]"),
+    "Grösste Normalspannung an der Kante der Ausklinkung":
+        "Largest normal [Spannung:sg] at the [Kante:sg] of the [Ausklinkung:sg]",
+    "Von der Auflagerkraft bis ans Ende der Ausklinkung":
+        "From the [Auflagerkraft:sg] to the end of the [Ausklinkung:sg]",
+    (
+        "vom Ende des Trägers aus. Am Ende der Ausklinkung wirkt V mal dem Weg von der "
+        "Auflagerkraft bis dorthin als Moment"):
+        (
+            "from the end of the [Träger:sg]. At the end of the [Ausklinkung:sg], V times the "
+            "distance from the [Auflagerkraft:sg] to there acts as [Moment:a]"),
 }

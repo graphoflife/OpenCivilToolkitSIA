@@ -239,6 +239,10 @@ WOERTER: Dict[str, Wort] = {
         "platine d’about", "platines d’about", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «plaque d’about»"),
+    "Ausklinkung": Wort(
+        "grugeage", "grugeages", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «entaille»"),
     "Knotenblech": Wort(
         "gousset", "goussets", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

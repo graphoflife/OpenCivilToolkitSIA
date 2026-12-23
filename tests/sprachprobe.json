@@ -592,6 +592,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder traegerende": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder verbindung": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -816,6 +820,7 @@
   "web/js/spannungsbild.js": 2,
   "web/js/vb_fahnenblech.js": 3,
   "web/js/vb_knotenblech.js": 4,
+  "web/js/vb_maske.js": 1,
   "web/js/vb_schlitzblech.js": 4,
   "web/js/vb_stirnplatte.js": 3,
   "web/js/vb_stuetzenfuss.js": 3

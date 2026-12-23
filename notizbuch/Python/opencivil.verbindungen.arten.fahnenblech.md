@@ -1,5 +1,5 @@
 ---
-erzeugt: 8502cd1d1bbb
+erzeugt: 1c0eec52891e
 art: modul
 tags: [modul]
 ---
@@ -31,9 +31,10 @@ ersten Lochreihe, p_2 zur zweiten und e_2 bis zum Ende des Blechs.
 
 ## DER RISS IM STEG DES TRÄGERS
 
-Der Träger hat seine Flansche: unter V reisst der Steg nicht nach unten aus.
-Der Block geht von der untersten Schraube bis zum oberen Flansch, wie an
-einem nicht ausgeklinkten Träger üblich (SIA 263:2013, Figuren 29 und 30).
+Hat der Träger seine Flansche, reisst der Steg unter V nicht nach unten aus.
+Der Block geht von der untersten Schraube bis zum oberen Flansch oder, ist
+der Träger ausgeklinkt, bis zu dieser Kante ([[opencivil.verbindungen.arten.traegerende|.traegerende]]; SIA
+263:2013, Figuren 29 und 30).
 
 
 ## EINHEITEN
@@ -113,14 +114,6 @@ Wie viele Schrauben nebeneinander stehen.
 def anzahl(self) -> int
 ```
 
-### am_steg_des_traegers
-
-```python
-def am_steg_des_traegers(traeger: Profil, oben: float, h_p: float) -> List[str]
-```
-
-Ob ein Blech der Höhe `h_p`, `oben` unter der Oberkante, auf den geraden Steg passt.
-
 ### Form
 
 ```python
@@ -131,7 +124,7 @@ class Form
 Die Masse des Anschlusses in m – die Profile in mm, wie die Tabelle sie gibt.
 
 - `anschluss: Anschluss`
-- `traeger: Profil`
+- `ende: Traegerende`
 - `tragend: Profil`
 - `schraube: Schraube`
 - `bild: Schraubenbild`
@@ -153,6 +146,13 @@ def aus(cls, wahlen: Mapping[str, Any], zahl: Callable[[str], float]) -> 'Form'
 Die Form aus den Wahlen ([[opencivil.verbindungen.arten.fahnenblech#Fahnenblech|Fahnenblech.WAHLEN]]) und je Feld seiner Zahl in
 m, wie es gilt – aus dem Rechenwerk oder dem Eintrag.
 
+#### Form.traeger
+
+```python
+@property
+def traeger(self) -> Profil
+```
+
 #### Form.h
 
 ```python
@@ -165,13 +165,6 @@ def h(self) -> float
 ```python
 @property
 def t_w(self) -> float
-```
-
-#### Form.t_f
-
-```python
-@property
-def t_f(self) -> float
 ```
 
 #### Form.h_p
@@ -283,7 +276,7 @@ class Fahnenblech(Verbindung)
 Ein Träger an einem Fahnenblech – `stoffe` je Rolle: `traeger`, `blech`, `tragend`.
 
 - `WAS = T('Fahnenblech')`
-- `VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_BLECH)`
+- `VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_BLECH, *traegerende.VORGABEN)`
 - `FORM = Form`
 - `WAHLEN = ('anschluss', 'traeger', 'tragend', 'groesse', 'klasse', 'fuge', 'spa…`
 - `NACHWEISE = pruefungen.NACHWEISE`
@@ -298,6 +291,7 @@ Ein Träger an einem Fahnenblech – `stoffe` je Rolle: `traeger`, `blech`, `tra
 - `spalten: Spalten`
 - `abstaende: Abstandswahl`
 - `lage: Blechlage`
+- `ausklinkung: Ausklinkung`
 - `gelenk: Gelenk`
 
 #### Fahnenblech.fuellen
@@ -311,6 +305,8 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 ```python
 def nachweise(self) -> List[pruefungen.Verbindungsnachweis]
 ```
+
+Den Steg des tragenden Bauteils und den Rest des Trägers nur, wo es sie gibt.
 
 #### Fahnenblech.form_schreiben
 
@@ -333,7 +329,6 @@ kann, und ob die Naht zu den Blechen passt.
 ## Konstanten
 
 - `REFERENZ_HEBEL = 'SIA 263:2013, 6.6.3.1'`
-- `TOLERANZ = 1e-09` – Unter diesem Abstand gelten zwei Masse als gleich, m.
 - `VORGABEN_SCHRAUBEN = (Gruppe(T('Schraubenbild'), _reihen), Gruppe(T('Abstände der Schraube…` – Die Zahlen der Schrauben, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung.
 - `VORGABEN_BLECH = (Gruppe(T('Blech und Naht'), _blech, nach=('lage',)),)` – Die Zahlen des Blechs.
 
@@ -349,6 +344,7 @@ kann, und ob die Naht zu den Blechen passt.
 - [[opencivil.core.wahl]]
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
+- [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]

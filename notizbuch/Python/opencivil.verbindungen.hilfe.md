@@ -1,5 +1,5 @@
 ---
-erzeugt: 6530d403603f
+erzeugt: 406934002998
 art: modul
 tags: [modul]
 ---
@@ -14,6 +14,7 @@ heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dor
 
 ## Konstanten
 
+- `AUSKLINKUNG = {'zeilen': [[T('Wozu'), T('liegen Neben- und Hauptträger oben bündig,…` – Bei jeder Art mit einem Träger dieselbe.
 - `HILFE = {'fahnenblech': {'bauteile': {'zeilen': [[T('Träger'), T('was angesch…`
 
 ## Braucht

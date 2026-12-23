@@ -541,6 +541,15 @@ def kurze_stirnplatten(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def ausgeklinkte_traeger(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zum ausgeklinkten Traeger (2026-12-23): Fahnenblech und
+    Stirnplatte haben einen Teil fuer das Ende des Traegers. Einer alten
+    Datei fehlt er: ihre Traeger sind nicht ausgeklinkt, wie bisher.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -566,6 +575,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(verbindungen_vom_stabende),
     Uebergang(staebe_an_knotenblechen),
     Uebergang(kurze_stirnplatten),
+    Uebergang(ausgeklinkte_traeger),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

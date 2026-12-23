@@ -1,5 +1,5 @@
 ---
-erzeugt: 5a5c1220eabb
+erzeugt: 8446859defb6
 art: modul
 tags: [modul]
 ---
@@ -148,6 +148,24 @@ Der Steg, auf den ein Blech geschweisst ist, über dessen `hoehe`.
 - `t: float`
 - `hoehe: float`
 
+### Restquerschnitt
+
+```python
+@dataclass(frozen=True)
+class Restquerschnitt
+```
+
+Was am Ende einer Ausklinkung vom Träger übrig ist: der Steg über
+`h_w`, ohne `b` und `t_f` allein, sonst mit dem unteren Flansch.
+
+- `stahl: str`
+- `t_w: float`
+- `h_w: float`
+- `b: float`
+- `t_f: float`
+- `hebel: float` – Von der Auflagerkraft bis an sein Ende.
+- `oben: float` – Seine Oberkante über der Achse des Trägers.
+
 ### Holzanschluss
 
 ```python
@@ -261,6 +279,7 @@ Die Bausteine einer Verbindung – was es an ihr nicht gibt, ist `None`.
 - `naht: Optional[Nahtpaar] = None`
 - `steg: Optional[Steg] = None`
 - `holz: Optional[Holzanschluss] = None`
+- `rest: Optional[Restquerschnitt] = None`
 
 
 ## Braucht
@@ -276,6 +295,7 @@ Die Bausteine einer Verbindung – was es an ihr nicht gibt, ist `None`.
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
+- [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]

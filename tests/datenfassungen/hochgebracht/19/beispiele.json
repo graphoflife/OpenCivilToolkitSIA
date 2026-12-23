@@ -1,5 +1,5 @@
 {
-  "datenfassung": 23,
+  "datenfassung": 24,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2407,6 +2407,12 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -2426,6 +2432,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -2556,6 +2568,12 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -2575,6 +2593,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -2705,6 +2729,12 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -2724,6 +2754,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -14104,6 +14140,12 @@
               "e_1": 35.0,
               "e_2": 45.0,
               "e_T": 45.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -14123,6 +14165,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -14261,6 +14309,12 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -14280,6 +14334,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -14410,6 +14470,12 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -14429,6 +14495,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -14559,6 +14631,12 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -14578,6 +14656,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -14708,6 +14792,12 @@
               "e_1": 40.0,
               "e_2": 20.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -14727,6 +14817,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -14857,6 +14953,12 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -14876,6 +14978,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -15006,6 +15114,12 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -15025,6 +15139,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -15155,6 +15275,12 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -15174,6 +15300,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -15304,6 +15436,12 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -15323,6 +15461,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -15461,6 +15605,12 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -15480,6 +15630,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -15610,6 +15766,12 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -15629,6 +15791,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {
@@ -15759,6 +15927,12 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "stirnplatte": {
@@ -15778,6 +15952,12 @@
               "p_1": 60.0,
               "e_1": 40.0,
               "e_2": 40.0
+            },
+            "traegerende": {
+              "ausklinkung": "keine",
+              "l_A": 100.0,
+              "h_o": 40.0,
+              "h_u": 40.0
             }
           },
           "knotenblech": {

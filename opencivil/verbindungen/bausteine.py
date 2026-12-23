@@ -141,6 +141,25 @@ class Steg:
 
 
 @dataclass(frozen=True)
+class Restquerschnitt:
+    """
+    Was am Ende einer Ausklinkung vom Träger übrig ist: der Steg über
+    ``h_w``, ohne ``b`` und ``t_f`` allein, sonst mit dem unteren Flansch.
+    """
+
+    stahl: str
+    t_w: float
+    h_w: float
+    b: float
+    t_f: float
+    hebel: float
+    """Von der Auflagerkraft bis an sein Ende."""
+
+    oben: float
+    """Seine Oberkante über der Achse des Trägers."""
+
+
+@dataclass(frozen=True)
 class Holzanschluss:
     """
     Das Ende eines Holzes, in das Bleche geschlitzt sind, mit seinen
@@ -238,3 +257,4 @@ class Bausteine:
     naht: Optional[Nahtpaar] = None
     steg: Optional[Steg] = None
     holz: Optional[Holzanschluss] = None
+    rest: Optional[Restquerschnitt] = None

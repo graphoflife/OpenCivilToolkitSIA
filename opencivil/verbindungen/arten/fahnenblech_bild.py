@@ -19,10 +19,14 @@ import math
 from typing import TYPE_CHECKING, List
 
 from opencivil.core.sprache import T
-from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht, umriss
+from opencivil.verbindungen.zeichnung import Mass, Punkt, Rolle, Sicht, umriss
 
 if TYPE_CHECKING:
     from opencivil.verbindungen.arten.fahnenblech import Form
+    from opencivil.verbindungen.arten.traegerende import Traegerende
+
+#: Der Radius der Ecke einer Ausklinkung, nur fürs Bild, mm.
+ECKRADIUS = 10.0
 
 #: Wie weit der Träger über das Blech hinaus und das tragende Bauteil über den Träger steht, mm.
 UEBERSTAND = 70.0
@@ -38,7 +42,31 @@ def bild(f: "Form") -> List[Sicht]:
 
 def _ende(f: "Form") -> float:
     """Wo der Träger im Bild abbricht."""
-    return f.b_p * 1e3 + UEBERSTAND
+    return max(f.b_p, f.g + f.ende.laenge) * 1e3 + UEBERSTAND
+
+
+def traeger_von_der_seite(s: Sicht, traeger: "Traegerende", x: float, ende: float) -> None:
+    """Der Träger ab ``x`` in der Ansicht, mit seinen Flanschen und seiner Ausklinkung, mm."""
+    mm = 1e3
+    h, t_f = traeger.h * mm, traeger.profil.masse["t_f"]
+    bis = x + traeger.laenge * mm
+    rand: List[Punkt] = []
+    kanten = []
+    for seite, tiefe in ((1.0, traeger.oben), (-1.0, traeger.unten)):
+        aussen, flansch = seite * h / 2.0, seite * (h / 2.0 - t_f)
+        ecke = [(x, aussen)]
+        if tiefe is not None:
+            innen = seite * (h / 2.0 - tiefe * mm)
+            bogen = [(bis - ECKRADIUS * (1.0 - math.sin(w)),
+                      innen + seite * ECKRADIUS * (1.0 - math.cos(w)))
+                     for w in (i * math.pi / 8.0 for i in range(5))]
+            ecke = [(x, innen), *bogen, (bis, aussen)]
+        rand += [*ecke, (ende, aussen)] if seite > 0.0 else [(ende, aussen), *reversed(ecke)]
+        kanten.append(((x if tiefe is None else bis, flansch), (ende, flansch)))
+    s.flaeche(Rolle.TRAEGER, rand)
+    for von, nach in kanten:
+        s.linie(Rolle.KANTE, von, nach)
+    s.linie(Rolle.ACHSE, (x, 0.0), (ende, 0.0))
 
 
 def _schrauben_x(f: "Form") -> List[float]:
@@ -50,7 +78,7 @@ def _ansicht(f: "Form") -> Sicht:
 
     mm = 1e3
     s = Sicht(T("Ansicht"))
-    t, h, t_f, g, ende = f.tragend.masse, f.h * mm, f.t_f * mm, f.g * mm, _ende(f)
+    t, h, g, ende = f.tragend.masse, f.h * mm, f.g * mm, _ende(f)
     oben = h / 2.0 - f.oben * mm
     unten, h_p = oben - f.h_p * mm, f.h_p * mm
 
@@ -58,7 +86,9 @@ def _ansicht(f: "Form") -> Sicht:
     hoch = h / 2.0 + UEBERSTAND
     vor = (t["b"] - t["t_w"]) / 2.0
     if f.anschluss is Anschluss.TRAEGERSTEG:
-        s.flaeche(Rolle.TRAGEND, umriss(f.tragend.name, -t["t_w"] / 2.0, (oben + unten) / 2.0))
+        # Ausgeklinkt sind beide Träger oben bündig, sonst liegt der Hauptträger um das Blech.
+        mitte = (h - t["h"]) / 2.0 if f.ende.ausgeklinkt else (oben + unten) / 2.0
+        s.flaeche(Rolle.TRAGEND, umriss(f.tragend.name, -t["t_w"] / 2.0, mitte))
     elif f.anschluss is Anschluss.STUETZENSTEG:
         s.rechteck(Rolle.TRAGEND, (-t["t_w"], 0.0), (-hoch, hoch))
         for x in (-t["t_w"] - vor, vor):
@@ -69,10 +99,7 @@ def _ansicht(f: "Form") -> Sicht:
             s.linie(Rolle.KANTE, (x, -hoch), (x, hoch))
 
     # Der Träger, dann davor das Blech mit seiner Naht und den Schrauben.
-    s.rechteck(Rolle.TRAEGER, (g, ende), (-h / 2.0, h / 2.0))
-    for z in (h / 2.0 - t_f, t_f - h / 2.0):
-        s.linie(Rolle.KANTE, (g, z), (ende, z))
-    s.linie(Rolle.ACHSE, (g, 0.0), (ende, 0.0))
+    traeger_von_der_seite(s, f.ende, g, ende)
     s.rechteck(Rolle.BLECH, (0.0, f.b_p * mm), (unten, oben))
     s.rechteck(Rolle.NAHT, (0.0, f.a * mm * math.sqrt(2.0)), (unten, oben))
     mitte = (oben + unten) / 2.0
@@ -93,6 +120,8 @@ def _ansicht(f: "Form") -> Sicht:
         s.masse.append(Mass("p_2", x[0], x[1], False, 1, klein.get("p_2")))
     s.masse += [Mass("e_2", x[-1], f.b_p * mm, False, 0 if zwei else 1, klein.get("e_2")),
                 Mass("z", 0.0, f.z * mm, False, 3)]
+    if f.ende.ausgeklinkt:
+        s.masse.append(Mass("l_A", g, g + f.ende.laenge * mm, False, 4))
     return s
 
 

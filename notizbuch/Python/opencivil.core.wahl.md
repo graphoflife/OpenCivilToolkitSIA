@@ -1,5 +1,5 @@
 ---
-erzeugt: eed16c9d9985
+erzeugt: 05724131369d
 art: modul
 tags: [modul]
 ---
@@ -140,6 +140,7 @@ einmal.
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbund.blechdecke]]
