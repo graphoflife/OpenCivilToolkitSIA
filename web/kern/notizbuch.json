@@ -2119,6 +2119,17 @@
       ]
     },
     {
+      "name": "Breite einer Stirnplatte",
+      "pfad": "Formelsammlung/Formeln/Breite einer Stirnplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "b_p"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Bruchspannung in der Sohle",
       "pfad": "Formelsammlung/Formeln/Bruchspannung in der Sohle.md",
       "art": "formel",
@@ -4075,6 +4086,17 @@
       ]
     },
     {
+      "name": "Hebelarm in der Stirnplatte",
+      "pfad": "Formelsammlung/Formeln/Hebelarm in der Stirnplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "b_a"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Hilfsgrösse der Nulllinie",
       "pfad": "Formelsammlung/Formeln/Hilfsgrösse der Nulllinie.md",
       "art": "formel",
@@ -4160,6 +4182,17 @@
       ],
       "themen": [
         "Querschnitt"
+      ]
+    },
+    {
+      "name": "Höhe einer Stirnplatte",
+      "pfad": "Formelsammlung/Formeln/Höhe einer Stirnplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "h_p"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -16272,6 +16305,7 @@
       "kurz": "die Verbindungen des Prüfprojekts.",
       "stichworte": [
         "verbindungen",
+        "_stirnplatten",
         "_knotenbleche",
         "_schlitzbleche",
         "_stuetzenfuesse"
@@ -16407,6 +16441,7 @@
         "verbindungen_auf_beton",
         "verbindungen_vom_stabende",
         "staebe_an_knotenblechen",
+        "kurze_stirnplatten",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17244,6 +17279,12 @@
         "FahnenblechEintrag.wahlen",
         "FahnenblechEintrag.regeln_der_art",
         "FahnenblechEintrag.profil_des_stabs",
+        "SchraubenpaareEintrag",
+        "StirnplatteEintrag",
+        "StirnplatteEintrag.traeger_der_vorgaben",
+        "StirnplatteEintrag.wahlen",
+        "StirnplatteEintrag.regeln_der_art",
+        "StirnplatteEintrag.profil_des_stabs",
         "SchraubenreiheEintrag",
         "KnotenblechEintrag",
         "KnotenblechEintrag.traeger_der_vorgaben",
@@ -19405,6 +19446,7 @@
         "Abstandswahl",
         "Spalten",
         "Spalten.anzahl",
+        "am_steg_des_traegers",
         "Form",
         "Form.aus",
         "Form.h",
@@ -19530,6 +19572,51 @@
       "stichworte": [
         "bild",
         "_lagen"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.stirnplatte",
+      "pfad": "Python/opencivil.verbindungen.arten.stirnplatte.md",
+      "art": "modul",
+      "kurz": "ein Träger mit einer kurzen Stirnplatte.",
+      "stichworte": [
+        "Auflage",
+        "Auflage.am_steg",
+        "Form",
+        "Form.aus",
+        "Form.w",
+        "Form.h",
+        "Form.t_w",
+        "Form.h_p",
+        "Form.b_p",
+        "Form.oben",
+        "Form.versatz",
+        "Form.b_a",
+        "Form.t_an",
+        "Form.w_mindestens",
+        "Form.zu_klein",
+        "Form.pruefen",
+        "Form._am_tragenden",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Form.name_der_auflage",
+        "Form.bausteine",
+        "Form.wirkung",
+        "Stirnplatte",
+        "Stirnplatte.fuellen",
+        "Stirnplatte.nachweise",
+        "Stirnplatte.form_schreiben",
+        "hinweise"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.stirnplatte_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.stirnplatte_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Schnitt einer kurzen Stirnplatte.",
+      "stichworte": [
+        "bild",
+        "_reihen_z"
       ]
     },
     {
@@ -19801,7 +19888,9 @@
         "Kehlnaht",
         "Kehlnaht.fall",
         "Stegschub",
-        "Stegschub.fall"
+        "Stegschub.fall",
+        "Stirnkraft",
+        "Stirnkraft.fall"
       ]
     },
     {

@@ -192,6 +192,10 @@ WOERTER: Dict[str, Wort] = {
         "fin plate", "fin plates", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «shear tab» (USA)"),
+    "Stirnplatte": Wort(
+        "end plate", "end plates", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Knotenblech": Wort(
         "gusset plate", "gusset plates", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

@@ -1,5 +1,5 @@
 ---
-erzeugt: fa9147dde7dd
+erzeugt: 5a5c1220eabb
 art: modul
 tags: [modul]
 ---
@@ -120,6 +120,7 @@ Ein voller Schnitt durch ein Blech, unter N, V und M in seiner Ebene.
 - `hoehe: float`
 - `ort: str = ''` – Wo er liegt – nur, wo eine Verbindung mehrere hat.
 - `zeichen: str = 'h_p'` – Wie seine Höhe in der Herleitung heisst.
+- `knickt: bool = True` – Ob das Blech hier unter Druck ausknicken kann – nicht im Steg gleich neben einer Naht.
 
 ### Nahtpaar
 
@@ -274,6 +275,7 @@ Die Bausteine einer Verbindung – was es an ihr nicht gibt, ist `None`.
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]

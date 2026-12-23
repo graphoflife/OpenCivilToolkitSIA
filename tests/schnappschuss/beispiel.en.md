@@ -1,6 +1,6 @@
 # Beispiel
 
-553 calculations carried out, 732 values determined.
+567 calculations carried out, 745 values determined.
 
 ## Derivation
 
@@ -6785,6 +6785,358 @@ $$
 
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{250\,\mathrm{N}/\mathrm{mm}} = 3.92 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Short end plate: Girder with end plate
+
+**Bolts one above the other, per side of the web**
+
+$$
+n_1 = 3
+$$
+
+**Spacing of the two vertical lines of bolts, across the web**
+
+$$
+w = 110\,\mathrm{mm}
+$$
+
+**Spacing of the bolts one above the other** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Edge distance in the end plate at the top and bottom** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Edge distance in the end plate to the side** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+e_2 = 40\,\mathrm{mm}
+$$
+
+**Thickness of the end plate**
+
+$$
+t = 10\,\mathrm{mm}
+$$
+
+**Throat thickness of the fillet weld, on each side of the web**
+
+$$
+a = 4\,\mathrm{mm}
+$$
+
+**Tensile strength of the weld metal** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Shape
+
+IPE 300 to HEA 200, flange of the column: a short end plate with 2 × 3 bolts M20 8.8, in single shear.
+
+**Height of the end plate**
+
+$$
+h_p = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1 = \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 200\,\mathrm{mm}
+$$
+
+**Width of the base plate**
+
+$$
+b_p = w + 2 \cdot e_2 = 110\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 190\,\mathrm{mm}
+$$
+
+**From the web to the bolts on one side**
+
+$$
+b_a = \frac{w - t_w}{2} = \frac{110\,\mathrm{mm} - 7.1\,\mathrm{mm}}{2} = 51.5\,\mathrm{mm}
+$$
+
+> **Assumption:** The end plate is welded only to the web and bends when the girder rotates: the hinge lies at it. V is distributed evenly over all bolts.
+
+> **Assumption:** Each half of the end plate carries V/2 from the web to its bolts, with the moment V/2 · b\_a in its plane.
+
+#### Not verified
+
+The column itself, including its moment from the connection beside its axis.
+
+Lateral-torsional buckling of the girder: the end plate holds it only where it sits.
+
+Fatigue, earthquake and fire.
+
+> **Note:** The weld is weaker than the web: only from a = 4.9 mm does the web yield before it. If the girder rotates strongly, the weld tears first.
+
+### Shearing of the bolts
+
+#### Shearing of the bolts – GZT
+
+**Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{150\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 25\,\mathrm{kN}
+$$
+
+**Force of the most heavily loaded bolt**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(0\,\mathrm{kN}\right)^{2} + \left(25\,\mathrm{kN}\right)^{2}} = 25\,\mathrm{kN}
+$$
+
+**Tensile strength of the bolt, class 8.8** *(SIA 263:2013, 3.4.2, table 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Stress area M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Shear resistance of a bolt, per shear plane** *(SIA 263:2013, table 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Bolt force against shear resistance**
+
+$$
+F_{v,Ed} = 25\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fv,\text{GZT}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{25\,\mathrm{kN}} = 3.76 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Bearing at the holes
+
+#### Bearing at the holes – GZT
+
+**Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{150\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 25\,\mathrm{kN}
+$$
+
+**End plate: bearing at the holes along the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**End plate: bearing at the holes across the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Flange of the column: bearing at the holes along the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+F_{b,Rd,s,x} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 195.8\,\mathrm{kN}
+$$
+
+**Flange of the column: bearing at the holes across the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,z} &= 0.85 \cdot \frac{p_{1,s,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 154.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{F_{b,Rd,p,z}}{F_{z,Ed}} = \frac{126.1\,\mathrm{kN}}{25\,\mathrm{kN}} = 5.04 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Tearing through the holes
+
+#### Tearing through the holes – GZT
+
+**End plate: Shear through both lines of holes**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(400\,\mathrm{mm} - 6 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 2680\,\mathrm{mm}^{2}
+$$
+
+**End plate: Shear through both lines of holes** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_u \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2680\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 568.2\,\mathrm{kN}
+$$
+
+**End plate: a block tears out on both sides, under V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(80\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 580\,\mathrm{mm}^{2}
+$$
+
+**End plate: shear area, without deducting the holes**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 320\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 3200\,\mathrm{mm}^{2}
+$$
+
+**End plate: a block tears out on both sides, under V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_u \cdot A_{t,p,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 580\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3200\,\mathrm{mm}^{2}}{1.25} \\
+  &= 737.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{net,\text{GZT}} = \frac{V_{Rd,p,v}}{V_{Ed}} = \frac{568.2\,\mathrm{kN}}{150\,\mathrm{kN}} = 3.79 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Stress in the plate
+
+#### Stress in the plate – GZT
+
+##### In the end plate beside the web
+
+**Largest normal stress in the plate**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 3.86\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 57.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Shear stress in the plate, uniformly distributed**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{75\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 37.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(57.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(37.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 87\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 87\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### In the web of the girder beside the weld
+
+**Largest normal stress in the plate**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{0\,\mathrm{kN}}{7.1\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{7.1\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Shear stress in the plate, uniformly distributed**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{150\,\mathrm{kN}}{7.1\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 105.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(105.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 183\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 183\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{183\,\mathrm{N}/\mathrm{mm}^{2}} = 1.85 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Fillet weld
+
+#### Fillet weld – GZT
+
+**Per weld at the outermost point, from N and M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{0\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(200\,\mathrm{mm}\right)^{2}} = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Per weld from V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{150\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} = 375\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultant per length** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(0\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(375\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 375\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured through the throat** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured along the leg** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length against resistance of the weld**
+
+$$
+F_{Ed} = 375\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{375\,\mathrm{N}/\mathrm{mm}} = 2.61 \quad \Rightarrow \quad \text{satisfied}
 $$
 
 ### Bearing capacity failure: Fundament Stütze
@@ -14459,6 +14811,18 @@ $$
 b_{eff} = 2 \cdot \min\left(\left(n - 1\right) \cdot p_1 \cdot \tan 30^{\circ};\ c\right)
 $$
 
+**Width of the base plate**
+
+$$
+b_p = w + 2 \cdot e_2
+$$
+
+**From the web to the bolts on one side**
+
+$$
+b_a = \frac{w - t_w}{2}
+$$
+
 ### Shearing of the bolts
 
 **Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -15993,6 +16357,30 @@ $$
 | Stress in the plate | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 94.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.59$ |
 | Fillet weld | GZT | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 250\,\mathrm{N}/\mathrm{mm}$ | $3.92$ |
 
+### Girder with end plate
+
+**Data for the connection**
+
+$$
+t = 10\,\mathrm{mm} \qquad a = 4\,\mathrm{mm} \qquad w = 110\,\mathrm{mm} \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm} \qquad e_2 = 40\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in the end plate [kNm] |
+| :--- | ---: | ---: | ---: |
+| GZT | $150.0$ | $0.0$ | $3.86$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Shearing of the bolts | GZT | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 25.0\,\mathrm{kN}$ | $3.76$ |
+| Bearing at the holes | GZT | $F_{b,Rd,p,z} = 126.1\,\mathrm{kN}$ | $F_{z,Ed} = 25.0\,\mathrm{kN}$ | $5.04$ |
+| Tearing through the holes | GZT | $V_{Rd,p,v} = 568.2\,\mathrm{kN}$ | $V_{Ed} = 150.0\,\mathrm{kN}$ | $3.79$ |
+| Stress in the plate | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 183.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $1.85$ |
+| Fillet weld | GZT | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 375\,\mathrm{N}/\mathrm{mm}$ | $2.61$ |
+
+> **Note:** The weld is weaker than the web: only from a = 4.9 mm does the web yield before it. If the girder rotates strongly, the weld tears first.
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -17013,3 +17401,16 @@ All verifications performed are satisfied.
 | Spacing of the bolts along the member | $p_1$ | $60$ | mm | Default |
 | Thickness of the gusset plate | $t$ | $10$ | mm | Default |
 | From the heel of the angle section to the bolts | $w$ | $45$ | mm | Default |
+| Throat thickness of the fillet weld, on each side of the web | $a$ | $4$ | mm | Default |
+| Edge distance in the end plate at the top and bottom | $e_1$ | $40$ | mm | Default |
+| Edge distance in the end plate to the side | $e_2$ | $40$ | mm | Default |
+| Tensile strength of the weld metal | $f_{uE}$ | $510$ | N/mm² | Default |
+| Degree of compliance Shearing of the bolts – GZT | $\alpha_{Fv,\text{GZT}}$ | $3.76$ |  | calculated |
+| Degree of compliance Stress in the plate – GZT | $\alpha_{sig,\text{GZT}}$ | $1.85$ |  | calculated |
+| Degree of compliance Fillet weld – GZT | $\alpha_{Fw,\text{GZT}}$ | $2.61$ |  | calculated |
+| Degree of compliance Bearing at the holes – GZT | $\alpha_{Fb,\text{GZT}}$ | $5.04$ |  | calculated |
+| Degree of compliance Tearing through the holes – GZT | $\alpha_{net,\text{GZT}}$ | $3.79$ |  | calculated |
+| Spacing of the bolts one above the other | $p_1$ | $60$ | mm | Default |
+| Bolts one above the other, per side of the web | $n_1$ | $3$ |  | Default |
+| Thickness of the end plate | $t$ | $10$ | mm | Default |
+| Spacing of the two vertical lines of bolts, across the web | $w$ | $110$ | mm | Default |

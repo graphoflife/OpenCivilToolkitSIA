@@ -1078,4 +1078,162 @@ SAETZE: Dict[str, str] = {
             "{stab} des deux côtés d’[Knotenblech:un] de {t:.0f} mm, avec {n} [Schraube:pl] "
             "{schraube} en file, en double [Schub:sg]."),
     "Winkel zur Naht": "Inclinaison sur [Naht:le]",
+    "Abstand der beiden Spalten, quer zum Steg":
+        "Distance entre les deux files verticales, perpendiculairement à [Steg:le]",
+    "Beidseits des Stegs, über die ganze Höhe der Platte":
+        "Des deux côtés [Steg:du], sur toute la hauteur [Stirnplatte:du]",
+    (
+        "Der {traeger} passt mit seiner Platte nicht zwischen die Flansche des {profil}: dort sind"
+        " {platz:.0f} mm frei, er braucht {breit:.0f} mm."):
+        (
+            "Le {traeger} avec sa [Stirnplatte:sg] n’entre pas entre [Flansch:les] du {profil} : "
+            "il y a {platz:.0f} mm de libre, il lui faut {breit:.0f} mm."),
+    "Dicke der Kehlnaht, auf jeder Seite des Stegs":
+        "Épaisseur [Kehlnaht:du], de chaque côté [Steg:du]",
+    "Dicke der Stirnplatte": "Épaisseur [Stirnplatte:du]",
+    "Die Muttern haben neben dem Steg keinen Platz: w muss mindestens {ab:.0f} mm sein.":
+        "Les écrous n’ont pas de place à côté [Steg:du] : w doit valoir au moins {ab:.0f} mm.",
+    (
+        "Die Naht ist schwächer als der Steg: erst ab a = {voll:.1f} mm fliesst der Steg vor ihr. "
+        "Verdreht sich der Träger stark, reisst sie zuerst."):
+        (
+            "[Naht:Le] est plus faible que [Steg:le] : ce n’est qu’à partir de a = {voll:.1f} mm "
+            "que [Steg:le] plastifie avant elle. Si [Träger:le] tourne fortement, [Naht:le] se "
+            "rompt en premier."),
+    (
+        "Die Platte ist dicker als der halbe Durchmesser der Schrauben: sie biegt sich wenig, und "
+        "der Anschluss spannt den Träger etwas ein. Bis {bis:.0f} mm bleibt er weich."):
+        (
+            "[Stirnplatte:Le] est plus épaisse que la moitié du diamètre des [Schraube:pl] : elle "
+            "fléchit peu, et l’assemblage encastre un peu [Träger:le]. Jusqu’à {bis:.0f} mm, il "
+            "reste souple."),
+    (
+        "Die Platte ist nur am Steg geschweisst und biegt sich, wenn sich der Träger verdreht: das"
+        " Gelenk liegt an ihr. V verteilt sich gleichmässig auf alle Schrauben."):
+        (
+            "[Stirnplatte:Le] n’est soudée qu’à [Steg:le] et fléchit quand [Träger:le] tourne : "
+            "[Gelenk:le] se trouve à son endroit. V se répartit uniformément sur tous "
+            "[Schraube:les]."),
+    "Die Platte liegt am Flansch, die Schrauben sitzen beidseits des Stegs der Stütze":
+        (
+            "[Stirnplatte:Le] est contre [Flansch:le], [Schraube:les] se trouvent des deux côtés "
+            "[Steg:du] [Stütze:du]"),
+    "Die Platte liegt am Steg, zwischen den Flanschen der Stütze":
+        "[Stirnplatte:Le] est contre [Steg:le], entre [Flansch:les] [Stütze:du]",
+    "Die Platte liegt am Steg, zwischen den Flanschen des Hauptträgers":
+        "[Stirnplatte:Le] est contre [Steg:le], entre [Flansch:les] [Träger:du] principale",
+    (
+        "Die Platte sitzt {versatz:.0f} mm neben der Achse des Trägers: eine Normalkraft bringt "
+        "dazu das Moment N · {versatz:.0f} mm in Steg und Naht."):
+        (
+            "[Stirnplatte:Le] se trouve à {versatz:.0f} mm de [Achse:le] [Träger:du] : "
+            "[Normalkraft:un] ajoute donc [Moment:le] N · {versatz:.0f} mm dans [Steg:le] et "
+            "[Naht:le]."),
+    "Druck geht durch Kontakt vom Steg über die Platte in das tragende Bauteil.":
+        (
+            "La compression passe par contact [Steg:du] à travers [Stirnplatte:le] dans l’élément "
+            "porteur."),
+    "Dünn genug, dass sie sich biegt und der Träger sich verdrehen kann: 8 bis 12 mm sind üblich":
+        "Assez mince pour fléchir et laisser tourner [Träger:le] : 8 à 12 mm sont usuels",
+    (
+        "Gelenkig: eine Platte am Ende des Trägers, nur an seinen Steg geschweisst und an Stütze "
+        "oder Hauptträger geschraubt"):
+        (
+            "Articulé : [Stirnplatte:un] à l’extrémité [Träger:du], soudée seulement à son "
+            "[Steg:sg] et boulonnée à [Stütze:un] ou à [Träger:un] principale"),
+    "Höhe der Platte": "Hauteur [Stirnplatte:du]",
+    (
+        "Im Flansch des {profil} bleiben neben den Schrauben {rand:.0f} mm bis zum Rand, nötig "
+        "sind {ab:.0f} mm ({stelle})."):
+        (
+            "Dans [Flansch:le] du {profil}, il reste {rand:.0f} mm à côté des [Schraube:pl] "
+            "jusqu’au [Rand:sg] ; il faut {ab:.0f} mm ({stelle})."),
+    (
+        "Jede Hälfte der Platte trägt V/2 vom Steg zu ihren Schrauben, mit dem Moment V/2 · b_a in"
+        " ihrer Ebene."):
+        (
+            "Chaque moitié [Stirnplatte:du] porte V/2 [Steg:du] à ses [Schraube:pl], avec "
+            "[Moment:le] V/2 · b_a dans son plan."),
+    "Kippen des Trägers: die Platte hält ihn nur, wo sie sitzt.":
+        "[Kippen:Le] [Träger:du] : [Stirnplatte:le] ne la tient que là où elle se trouve.",
+    "M in der Platte [kNm]": "M dans [Stirnplatte:le] [kNm]",
+    "M16 bis M24 in 8.8, das Gewinde in der Scherfuge, beidseits des Stegs gleich viele":
+        (
+            "M16 à M24 en 8.8, le filetage dans le plan de [Schub:sg], autant de chaque côté "
+            "[Steg:du]"),
+    "Platte und Naht": "[Stirnplatte:Sg] et [Naht:sg]",
+    "Rand seitlich": "[Rand:Sg] latéral",
+    "Randabstand in der Platte oben und unten":
+        "Distance au [Rand:sg] dans [Stirnplatte:le], en haut et en bas",
+    "Randabstand in der Platte zur Seite":
+        "Distance au [Rand:sg] dans [Stirnplatte:le], sur le côté",
+    "Schrauben übereinander, je Seite des Stegs": "[Schraube:Pl] superposés, par côté [Steg:du]",
+    "Schub durch beide Lochreihen": "[Schub:Sg] à travers les deux files de trous",
+    "So weit, dass Schraube und Schlüssel neben Steg, Naht und Ausrundung Platz haben":
+        (
+            "Assez pour que [Schraube:le] et la clé aient de la place à côté [Steg:du], [Naht:du] "
+            "et du congé"),
+    "Steg des Hauptträgers": "[Steg:Sg] [Träger:du] principale",
+    "Stirnplatte": "[Stirnplatte:Sg]",
+    "Vom Steg zu den Schrauben einer Seite": "[Steg:Du] aux [Schraube:pl] d’un côté",
+    "Von der Oberkante des Trägers zur Platte":
+        "De l’arête supérieure [Träger:du] à [Stirnplatte:le]",
+    (
+        "Zug biegt die Platte und zieht an den Schrauben, mit Hebelkräften dazu – dafür gibt die "
+        "SIA 263 keine Formel, und das ist hier nicht geprüft."):
+        (
+            "La traction fléchit [Stirnplatte:le] et tire sur [Schraube:les], avec en plus des "
+            "forces de levier – la SIA 263 ne donne pas de formule pour cela, et ce n’est pas "
+            "vérifié ici."),
+    "beidseits reisst ein Block aus, unter V": "un bloc s’arrache des deux côtés, sous V",
+    "die Dicke der Naht, nicht ihre Schenkellänge; sie liegt auf beiden Seiten des Stegs":
+        (
+            "l’épaisseur [Naht:du], non la longueur de son côté ; elle se trouve des deux côtés "
+            "[Steg:du]"),
+    (
+        "die Platte ist so hoch, wie die Schrauben mit ihren Randabständen es brauchen, und lässt "
+        "die Flansche frei"):
+        (
+            "[Stirnplatte:le] est aussi haute que [Schraube:les] avec leurs distances aux "
+            "[Rand:pl] l’exigent, et laisse [Flansch:les] libres"),
+    "dünn ist gut: die Platte biegt sich, und der Träger kann sich verdrehen":
+        "mince, c’est bien : [Stirnplatte:le] fléchit, et [Träger:le] peut tourner",
+    "im Steg des Trägers neben der Naht": "dans [Steg:le] [Träger:du] à côté [Naht:du]",
+    "in der Platte neben dem Steg": "dans [Stirnplatte:le] à côté [Steg:du]",
+    "von Schraube zu Schraube, übereinander": "de [Schraube:sg] à [Schraube:sg], superposés",
+    (
+        "von Spalte zu Spalte, über den Steg. Die Muttern brauchen Platz neben Steg und Naht, am "
+        "Flansch einer Stütze auch neben deren Ausrundung"):
+        (
+            "d’une file verticale à l’autre, par-dessus [Steg:le]. Les écrous ont besoin de place "
+            "à côté [Steg:du] et [Naht:du], et sur [Flansch:le] d’[Stütze:un] aussi à côté de son "
+            "congé"),
+    "von der Schraube zum Rand der Platte: oben und unten, und zur Seite":
+        "[Schraube:du] au [Rand:sg] [Stirnplatte:du] : en haut et en bas, et sur le côté",
+    (
+        "{traeger} an {tragend}, {anschluss}: eine kurze Stirnplatte mit 2 × {n} Schrauben "
+        "{schraube}, einschnittig."):
+        (
+            "{traeger} sur {tragend}, {anschluss} : une courte [Stirnplatte:sg] avec 2 × {n} "
+            "[Schraube:pl] {schraube}, en simple [Schub:sg]."),
+    "Über den Steg": "Par-dessus [Steg:le]",
+    "Blick auf die Platte": "[Ansicht:Sg] [Stirnplatte:du]",
+    (
+        "die Normalkraft, Zug ist positiv. Druck geht durch Kontakt; Zug biegt die Platte, und "
+        "dafür gibt die Norm keine Formel: der Nachweis bleibt offen"):
+        (
+            "[Normalkraft:le], la traction est positive. La compression passe par contact ; la "
+            "traction fléchit [Stirnplatte:le], et [Norm:le] ne donne pas de formule pour cela : "
+            "[Nachweis:le] reste ouverte"),
+    "Normalkraft an der Stirnplatte": "[Normalkraft:Sg] sur [Stirnplatte:le]",
+    (
+        "Druck biegt den Steg des tragenden Bauteils quer – dafür gibt die SIA 263 keine Formel, "
+        "und das ist hier nicht geprüft."):
+        (
+            "La compression fléchit [Steg:le] de l’élément porteur transversalement – la SIA 263 "
+            "ne donne pas de formule pour cela, et ce n’est pas vérifié ici."),
+    "Ein zweiter Träger auf der anderen Seite des Stegs: der Steg bekommt dann beide Querkräfte.":
+        (
+            "Une seconde [Träger:sg] de l’autre côté [Steg:du] : [Steg:le] reçoit alors les deux "
+            "[Querkraft:pl]."),
 }

@@ -1103,13 +1103,19 @@ Strecke, die Resultierenden an ihrem Angriffspunkt und den Gleitkeil, den
 man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
 
 **Verbindungen:** zuerst wählt man, was verbunden wird, dann wie. Bis jetzt
-gibt es das Fahnenblech und den Stab an einem Knotenblech (Stahl–Stahl), das
+gibt es das Fahnenblech, die kurze Stirnplatte und den Stab an einem Knotenblech (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln (Stahl–Holz) und den Stützenfuss (Stahl–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
 ein oder nimmt sie, je Kombination der Tragsicherheit, von den Stabenden eines
 Balkensystems; beides steht nebeneinander. Was die Verbindung nicht aufnimmt,
 etwa ein Moment, hält sie rot an.
+
+Die kurze Stirnplatte nach SIA 263:2013: eine Platte am Ende eines Trägers, nur
+an seinen Steg geschweisst, mit zwei Spalten Schrauben an einer Stütze oder einem
+Hauptträger. Sie trägt Querkraft, und am Flansch einer Stütze Druck durch
+Kontakt; Zug bleibt offen, weil die Norm für die Biegung der Platte keine
+Formel gibt.
 
 Der Stab an einem Knotenblech nach SIA 263:2013: einer oder zwei Winkel oder
 Flachstähle eines Verbands, mit einer Reihe Schrauben, für Zug und Druck. Die

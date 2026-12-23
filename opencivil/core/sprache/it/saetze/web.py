@@ -569,4 +569,8 @@ SAETZE: Dict[str, str] = {
         (
             "La linea a tratto e punto è [Systemlinie:il]. Presso [Schraube:il] più arretrato, "
             "[Knotenblech:il] porta sulla larghezza {b}."),
+    "Am meisten bekommt eine Schraube in «{name}»: {F}.":
+        "[Schraube:Un] riceve di più in «{name}»: {F}.",
+    "Die Platte ist {b} breit und kragt neben dem Steg {a} bis zu den Schrauben aus.":
+        "[Stirnplatte:Il] è larga {b} e sporge di {a} accanto [Steg:al] fino [Schraube:ai].",
 }

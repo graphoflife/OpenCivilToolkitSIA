@@ -117,6 +117,9 @@ class Blechschnitt:
     zeichen: str = "h_p"
     """Wie seine Höhe in der Herleitung heisst."""
 
+    knickt: bool = True
+    """Ob das Blech hier unter Druck ausknicken kann -- nicht im Steg gleich neben einer Naht."""
+
 
 @dataclass(frozen=True)
 class Nahtpaar:

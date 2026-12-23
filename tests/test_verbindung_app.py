@@ -149,6 +149,7 @@ class TestKatalog(unittest.TestCase):
         self.assertEqual([g["wert"] for g in k["klassen"]], ["4.6", "8.8", "10.9"])
         self.assertEqual({art: list(kapitel) for art, kapitel in k["hilfe"].items()}, {
             "fahnenblech": ["bauteile", "schrauben", "abstaende", "blech", "kombinationen"],
+            "stirnplatte": ["bauteile", "schrauben", "abstaende", "blech", "kombinationen"],
             "knotenblech": ["stab", "schrauben", "abstaende", "blech", "kombinationen"],
             "schlitzblech": ["holz", "stabduebel", "abstaende", "bleche", "kombinationen"],
             "stuetzenfuss": ["platte", "beton", "schub", "kombinationen"]})
@@ -156,7 +157,7 @@ class TestKatalog(unittest.TestCase):
     def test_jede_art_steht_unter_einer_paarung(self):
         k = katalogdaten.katalog()["verbindung"]
         self.assertEqual({p["wert"]: [a["wert"] for a in p["arten"]] for p in k["paarungen"]},
-                         {"stahl_stahl": ["fahnenblech", "knotenblech"],
+                         {"stahl_stahl": ["fahnenblech", "stirnplatte", "knotenblech"],
                           "stahl_holz": ["schlitzblech"],
                           "stahl_beton": ["stuetzenfuss"]})
         self.assertEqual([a for a, nimmt in k["nimmt"].items() if "M" in nimmt], ["schlitzblech"])
@@ -166,7 +167,7 @@ class TestBeispiele(unittest.TestCase):
 
     def test_das_beispiel_ist_erfuellt(self):
         p = Projekt.beispiel()
-        v, stab, fuss, rahmen, verband = p.verbindungen
+        v, stab, fuss, rahmen, verband, platte = p.verbindungen
         daten = gerechnet(p)
         ist = urteile(daten, v)
         self.assertEqual(list(ist), ["Abscheren der Schrauben", "Lochleibung",
@@ -181,6 +182,10 @@ class TestBeispiele(unittest.TestCase):
         # «Am knappsten sind die Schrauben»
         ist = urteile(daten, verband)
         self.assertEqual(min(ist, key=ist.get), "Abscheren der Schrauben")
+        # «Am knappsten ist der Steg neben der Naht»
+        ist = urteile(daten, platte)
+        self.assertGreaterEqual(min(ist.values()), 1.0)
+        self.assertEqual(min(ist, key=ist.get), "Spannung im Blech")
         # «Am knappsten ist der Druck unter der Platte»
         self.assertEqual(set(staende(daten, fuss).values()), {"erfuellt"})
         ist = urteile(daten, fuss)
@@ -211,12 +216,16 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(je["Zu dünne Fussplatte"], {"verfehlt"})
         self.assertIn("offen", je["Stützenfuss mit Zug"])
         self.assertEqual(je["Zu kleine Fussplatte"], set())
+        self.assertEqual(je["Stirnplatte am Hauptträger"], {"erfuellt", "offen"})
+        self.assertEqual(je["Stirnplatte mit Zug"], {"erfuellt", "offen"})
+        self.assertEqual(je["Zu dünne Stirnplatte"], {"verfehlt"})
+        self.assertEqual(je["Kein Platz für die Muttern"], set())
         self.assertEqual(je["Zwei Winkel am Knotenblech"], {"erfuellt"})
         self.assertIn("offen", je["Winkel unter Druck"])
         self.assertEqual(je["Flachstahl am Knotenblech"], {"erfuellt"})
         self.assertIn("verfehlt", je["Zu wenige Schrauben"])
         self.assertEqual(je["Stab stösst an die Naht"], set())
-        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True] * 4)
+        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True] * 5)
 
 
 if __name__ == "__main__":

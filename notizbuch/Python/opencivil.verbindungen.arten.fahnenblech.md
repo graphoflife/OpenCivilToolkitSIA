@@ -1,5 +1,5 @@
 ---
-erzeugt: 407bc7c63ba2
+erzeugt: 8502cd1d1bbb
 art: modul
 tags: [modul]
 ---
@@ -112,6 +112,14 @@ Wie viele Schrauben nebeneinander stehen.
 @property
 def anzahl(self) -> int
 ```
+
+### am_steg_des_traegers
+
+```python
+def am_steg_des_traegers(traeger: Profil, oben: float, h_p: float) -> List[str]
+```
+
+Ob ein Blech der Höhe `h_p`, `oben` unter der Oberkante, auf den geraden Steg passt.
 
 ### Form
 
@@ -355,6 +363,7 @@ kann, und ob die Naht zu den Blechen passt.
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul

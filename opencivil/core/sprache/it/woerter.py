@@ -247,6 +247,10 @@ WOERTER: Dict[str, Wort] = {
         "piatto d’attacco", "piatti d’attacco", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen; auch «piastra a taglio» oder «fazzoletto»"),
+    "Stirnplatte": Wort(
+        "piastra di testa", "piastre di testa", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «flangia»"),
     "Knotenblech": Wort(
         "fazzoletto", "fazzoletti", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

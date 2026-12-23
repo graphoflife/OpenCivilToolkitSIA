@@ -141,7 +141,8 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       «superficie di taglio», weil das Lexikon «piano» für das Geschoss
       braucht. «Regelabstände» heissen “usual distances”, «distances
       usuelles», «distanze usuali»; das Schweissgut “weld metal”, «métal
-      d’apport», «metallo d’apporto». Knotenblech ist “gusset plate”,
+      d’apport», «metallo d’apporto». Stirnplatte ist “end plate”,
+      «platine d’about», «piastra di testa»; Knotenblech “gusset plate”,
       «gousset», «fazzoletto»; Winkelprofil “angle section”, «cornière»,
       «profilo angolare»; Schwerachse “centroidal axis”, «axe de gravité», «asse
       baricentrico»; Systemlinie “system line”, «ligne de système», «linea di

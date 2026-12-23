@@ -37,7 +37,8 @@ if TYPE_CHECKING:
 #: Die Felder der Nachweise aller Arten, in der Folge der Herleitung: zuerst
 #: die Verbindungsmittel, dann das Holz, dann der Stahl, dann der Stützenfuss.
 FELDER = tuple(f"verbindung_{k.FELD}" for k in (
-    am_blech.Abscheren, *am_holz.NACHWEISE, *am_blech.NACHWEISE[1:], *am_fuss.NACHWEISE))
+    am_blech.Abscheren, *am_holz.NACHWEISE, *am_blech.NACHWEISE[1:], am_blech.Stirnkraft,
+    *am_fuss.NACHWEISE))
 
 #: Je Materialfeld des Eintrags die Rolle des Stoffs im Kern und wie ihn die Maske nennt.
 STOFFE = {"stahl_traeger": ("traeger", T("Stahl des Trägers")),

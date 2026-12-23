@@ -1,5 +1,5 @@
 ---
-erzeugt: 6921147c5bb4
+erzeugt: 20976821c08a
 art: modul
 tags: [modul]
 ---
@@ -272,6 +272,27 @@ gibt die SIA 263 keine Formel.
 def fall(self, e, p, w, b, wirkung) -> Fallausgang
 ```
 
+### Stirnkraft
+
+```python
+class Stirnkraft(Verbindungsnachweis)
+```
+
+Eine Normalkraft quer zu einer Stirnplatte. Zug biegt sie, und die
+Schrauben bekommen Hebelkräfte dazu; an einem Steg biegt auch Druck ihn
+quer. Beides verlangt die SIA 263 zu erfassen, gibt aber keine Formel.
+Druck auf den Flansch einer Stütze geht durch Kontakt in deren Steg.
+
+- `THEMA = T('Normalkraft an der Stirnplatte')`
+- `ART = 'Ft'`
+- `FELD = 'stirnkraft'`
+
+#### Stirnkraft.fall
+
+```python
+def fall(self, e, p, w, b, wirkung) -> Fallausgang
+```
+
 
 ## Konstanten
 
@@ -284,7 +305,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - `REFERENZ_SCHUB = 'SIA 263:2013, 5.1.4.1'`
 - `NICHTS = 1e-06` – Unter dieser Kraft oder diesem Moment wirkt nichts, N und Nm.
 - `OHNE = Fallausgang(ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)`
-- `NACHWEISE = (Abscheren, Lochleibung, Lochriss, Blechspannung, Kehlnaht, Stegschub)` – Alle Nachweise, in der Folge ihrer Herleitung.
+- `NACHWEISE = (Abscheren, Lochleibung, Lochriss, Blechspannung, Kehlnaht, Stegschub)` – Die Nachweise eines Fahnenblechs, in der Folge ihrer Herleitung.
 
 ## Braucht
 
@@ -307,6 +328,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]

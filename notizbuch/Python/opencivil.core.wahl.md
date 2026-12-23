@@ -1,5 +1,5 @@
 ---
-erzeugt: 36081bb991a4
+erzeugt: eed16c9d9985
 art: modul
 tags: [modul]
 ---
@@ -138,6 +138,7 @@ einmal.
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]

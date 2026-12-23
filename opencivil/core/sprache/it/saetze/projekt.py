@@ -2466,4 +2466,47 @@ SAETZE: Dict[str, str] = {
             "Un piatto spesso su una [Blech:sg] spessa, con [Schraube:pl] sottili M12. "
             "Soddisfatto, ma [Schraube:i] serrano più del quintuplo del loro diametro, e l’app lo "
             "dice."),
+    "Abstand w": "Distanza w",
+    (
+        "Ein IPE 300 an einer HEA 200, mit einer Platte von 10 mm und 2 × 3 Schrauben M20 8.8, V ="
+        " 150 kN. Die Platte ist nur am Steg geschweisst: am knappsten ist der Steg neben der "
+        "Naht. Erfüllt."):
+        (
+            "Un IPE 300 su un HEA 200, con [Stirnplatte:un] di 10 mm e 2 × 3 [Schraube:pl] M20 "
+            "8.8, V = 150 kN. [Stirnplatte:Il] è saldata solo [Steg:al]: la parte più critica è "
+            "[Steg:il] accanto [Naht:al]. Soddisfatto."),
+    "Eine Platte von 5 mm mit vier Schrauben M12 4.6 für V = 160 kN: kein Nachweis ist erfüllt.":
+        (
+            "[Stirnplatte:Un] di 5 mm con quattro [Schraube:pl] M12 4.6 per V = 160 kN: "
+            "[Nachweis:nessun] è soddisfatta."),
+    "Kein Platz für die Muttern": "Nessuno spazio per i dadi",
+    "Kurze Stirnplatte": "[Stirnplatte:Sg] corta",
+    "Stirnplatte am Hauptträger": "[Stirnplatte:Sg] [Träger:sul] principale",
+    "Stirnplatte mit Zug": "[Stirnplatte:Sg] in trazione",
+    "Träger mit Stirnplatte": "[Träger:Sg] con [Stirnplatte:sg]",
+    "Zu dünne Stirnplatte": "[Stirnplatte:Sg] troppo sottile",
+    (
+        "Die Spalten stehen nur 70 mm auseinander, neben dem Steg der Stütze und seiner "
+        "Ausrundung: der Anschluss rechnet nicht und sagt, wie weit es sein muss."):
+        (
+            "Le colonne di [Schraube:pl] distano solo 70 mm, accanto [Steg:al] [Stütze:del] e al "
+            "suo raccordo: il collegamento non si calcola e dice quanto devono distare."),
+    (
+        "Ein Träger am Flansch einer HEB 260, einmal mit 30 kN Druck, einmal mit 30 kN Zug. Druck "
+        "geht durch Kontakt. Zug biegt die Platte, und die Norm gibt dafür keine Formel: dieser "
+        "Nachweis bleibt grau, die übrigen sind erfüllt."):
+        (
+            "[Träger:Un] [Flansch:sul] di un HEB 260, in un caso con 30 kN di compressione, "
+            "nell’altro con 30 kN di trazione. La compressione passa per contatto. La trazione "
+            "inflette [Stirnplatte:il], e [Norm:il] non dà una formula: questa [Nachweis:sg] resta"
+            " grigia, le altre sono soddisfatte."),
+    (
+        "Ein IPE 300 am Steg eines IPE 500, die Platte über der Mitte, mit Wind auch 25 kN Druck. "
+        "Druck biegt den Steg quer, und die Norm gibt dafür keine Formel: das bleibt grau. Die "
+        "Platte ist dick und biegt sich wenig; ein Hinweis sagt es."):
+        (
+            "Un IPE 300 [Steg:sul] di un IPE 500, [Stirnplatte:il] sopra la metà, con [Wind:il] "
+            "anche 25 kN di compressione. La compressione inflette [Steg:il] trasversalmente, e "
+            "[Norm:il] non dà una formula: resta grigio. [Stirnplatte:Il] è spessa e si inflette "
+            "poco; l’app lo dice."),
 }

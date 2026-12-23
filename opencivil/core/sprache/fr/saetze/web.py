@@ -583,4 +583,10 @@ SAETZE: Dict[str, str] = {
         (
             "La ligne en trait mixte est [Systemlinie:le]. Au droit [Schraube:du] le plus en "
             "arrière, [Knotenblech:le] porte sur la largeur {b}."),
+    "Am meisten bekommt eine Schraube in «{name}»: {F}.":
+        "[Schraube:Un] reçoit le plus dans « {name} » : {F}.",
+    "Die Platte ist {b} breit und kragt neben dem Steg {a} bis zu den Schrauben aus.":
+        (
+            "[Stirnplatte:Le] a une largeur de {b} et dépasse de {a} à côté [Steg:du] jusqu’aux "
+            "[Schraube:pl]."),
 }

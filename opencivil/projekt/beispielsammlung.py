@@ -532,6 +532,10 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
               "unter 45° zur Naht, 130 kN Zug. Die Schrauben sitzen neben der Schwerachse des "
               "Winkels und tragen das Moment daraus; am knappsten sind die Schrauben. "
               "Erfüllt."))),
+        Beispiel(T("Träger mit Stirnplatte"), START, (
+            T("Ein IPE 300 an einer HEA 200, mit einer Platte von 10 mm und 2 × 3 Schrauben "
+              "M20 8.8, V = 150 kN. Die Platte ist nur am Steg geschweisst: am knappsten ist der "
+              "Steg neben der Naht. Erfüllt."))),
         Beispiel(T("Nebenträger am Hauptträger"), PRUEF, (
             T("Ein IPE 360 am Steg eines IPE 500. Der Nebenträger endet vor den Flanschen, darum "
               "ist das Blech lang; zwei Lochreihen tragen das Moment, das daraus entsteht. "
@@ -553,6 +557,25 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel(T("Zu nah am Rand"), PRUEF, (
             T("Die Schrauben stehen nur 20 mm vom Ende des Blechs. So nah lässt die Norm sie "
               "nicht zu: der Anschluss rechnet nicht, und im Bild steht das Mass rot."))),
+        Beispiel(T("Stirnplatte am Hauptträger"), PRUEF, (
+            T("Ein IPE 300 am Steg eines IPE 500, die Platte über der Mitte, mit Wind auch 25 kN "
+              "Druck. Druck biegt den Steg quer, und die Norm gibt dafür keine Formel: das bleibt "
+              "grau. Die Platte ist dick und biegt sich wenig; ein Hinweis sagt es.")),
+                 grau=("Normalkraft an der Stirnplatte – Mit Wind",)),
+        Beispiel(T("Stirnplatte mit Zug"), PRUEF, (
+            T("Ein Träger am Flansch einer HEB 260, einmal mit 30 kN Druck, einmal mit 30 kN Zug. "
+              "Druck geht durch Kontakt. Zug biegt die Platte, und die Norm gibt dafür keine "
+              "Formel: dieser Nachweis bleibt grau, die übrigen sind erfüllt.")),
+                 grau=("Normalkraft an der Stirnplatte – Mit Wind",)),
+        Beispiel(T("Zu dünne Stirnplatte"), PRUEF, (
+            T("Eine Platte von 5 mm mit vier Schrauben M12 4.6 für V = 160 kN: kein Nachweis ist "
+              "erfüllt.")),
+                 verfehlt=("Abscheren der Schrauben – Volle Last", "Lochleibung – Volle Last",
+                           "Riss durch die Löcher – Volle Last",
+                           "Spannung im Blech – Volle Last", "Kehlnaht – Volle Last")),
+        Beispiel(T("Kein Platz für die Muttern"), PRUEF, (
+            T("Die Spalten stehen nur 70 mm auseinander, neben dem Steg der Stütze und seiner "
+              "Ausrundung: der Anschluss rechnet nicht und sagt, wie weit es sein muss."))),
         Beispiel(T("Zwei Winkel am Knotenblech"), PRUEF, (
             T("Zwei L 100 × 100 × 10 beidseits eines Blechs von 15 mm, mit vier Schrauben M24, die "
               "zweimal abscheren, 450 kN Zug. Die Naht sitzt neben der Systemlinie und bekommt "

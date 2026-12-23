@@ -1,5 +1,5 @@
 ---
-erzeugt: 71195063cdb7
+erzeugt: 8ca087ff40b4
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -501,6 +501,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
       - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
       - [[opencivil.verbindungen.arten.schlitzblech_bild]] – Ansicht und Schnitt eines Schlitzblechs.
+      - [[opencivil.verbindungen.arten.stirnplatte]] – ein Träger mit einer kurzen Stirnplatte.
+      - [[opencivil.verbindungen.arten.stirnplatte_bild]] – Ansicht und Schnitt einer kurzen Stirnplatte.
       - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
       - [[opencivil.verbindungen.arten.stuetzenfuss_bild]] – Ansicht und Grundriss eines Stützenfusses.
     - [[opencivil.verbindungen.bausteine]] – woraus eine Verbindung für ihre Nachweise besteht.

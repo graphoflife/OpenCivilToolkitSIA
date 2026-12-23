@@ -1,5 +1,5 @@
 {
-  "datenfassung": 22,
+  "datenfassung": 23,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2656,6 +2656,25 @@
               "e_T": 40.0
             }
           },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -2784,6 +2803,25 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
             }
           },
           "knotenblech": {
@@ -2916,6 +2954,25 @@
               "e_T": 40.0
             }
           },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -3046,6 +3103,25 @@
               "e_T": 40.0
             }
           },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -3174,6 +3250,25 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
             }
           },
           "knotenblech": {
@@ -14551,6 +14646,25 @@
               "e_T": 45.0
             }
           },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -14689,6 +14803,25 @@
               "e_T": 40.0
             }
           },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -14817,6 +14950,25 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
             }
           },
           "knotenblech": {
@@ -14949,6 +15101,25 @@
               "e_T": 40.0
             }
           },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -15077,6 +15248,25 @@
               "e_1": 40.0,
               "e_2": 20.0,
               "e_T": 40.0
+            }
+          },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
             }
           },
           "knotenblech": {
@@ -15209,6 +15399,25 @@
               "e_T": 40.0
             }
           },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -15337,6 +15546,25 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
             }
           },
           "knotenblech": {
@@ -15469,6 +15697,25 @@
               "e_T": 40.0
             }
           },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -15597,6 +15844,25 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
             }
           },
           "knotenblech": {
@@ -15737,6 +16003,25 @@
               "e_T": 40.0
             }
           },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -15865,6 +16150,25 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
             }
           },
           "knotenblech": {
@@ -15997,6 +16301,25 @@
               "e_T": 40.0
             }
           },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -16125,6 +16448,25 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
             }
           },
           "knotenblech": {
@@ -16265,6 +16607,25 @@
               "e_T": 40.0
             }
           },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -16393,6 +16754,25 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
             }
           },
           "knotenblech": {
@@ -16525,6 +16905,25 @@
               "e_T": 40.0
             }
           },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
+            }
+          },
           "knotenblech": {
             "stabform": "winkel",
             "winkel": "L 80 x 80 x 8",
@@ -16653,6 +17052,25 @@
               "e_1": 40.0,
               "e_2": 40.0,
               "e_T": 40.0
+            }
+          },
+          "stirnplatte": {
+            "anschluss": "stuetzenflansch",
+            "lage": "mitte",
+            "t": 10.0,
+            "a": 4.0,
+            "a_o": 50.0,
+            "f_uE": 510.0,
+            "schrauben": {
+              "groesse": "M20",
+              "klasse": "8.8",
+              "fuge": "gewinde",
+              "reihen": 3,
+              "abstaende": "regel",
+              "w": 110.0,
+              "p_1": 60.0,
+              "e_1": 40.0,
+              "e_2": 40.0
             }
           },
           "knotenblech": {

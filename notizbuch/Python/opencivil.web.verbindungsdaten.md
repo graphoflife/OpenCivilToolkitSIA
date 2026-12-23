@@ -1,5 +1,5 @@
 ---
-erzeugt: 2bd6a6f49727
+erzeugt: c9908e8b0f78
 art: modul
 tags: [modul]
 ---
@@ -81,7 +81,7 @@ die Hilfe.
 
 ## Konstanten
 
-- `_LEGENDEN = {Fahnenblech: _an_schrauben, Knotenblech: _am_knoten, Schlitzblech: _…` – Je Art, was unter ihrem Bild steht.
+- `_LEGENDEN = {Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte, Knotenblech…` – Je Art, was unter ihrem Bild steht.
 
 ## Braucht
 
@@ -98,6 +98,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]

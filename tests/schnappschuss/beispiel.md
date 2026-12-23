@@ -1,6 +1,6 @@
 # Beispiel
 
-553 Berechnungen ausgeführt, 732 Werte bestimmt.
+567 Berechnungen ausgeführt, 745 Werte bestimmt.
 
 ## Herleitung
 
@@ -6785,6 +6785,358 @@ $$
 
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{250\,\mathrm{N}/\mathrm{mm}} = 3.92 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Kurze Stirnplatte: Träger mit Stirnplatte
+
+**Schrauben übereinander, je Seite des Stegs**
+
+$$
+n_1 = 3
+$$
+
+**Abstand der beiden Spalten, quer zum Steg**
+
+$$
+w = 110\,\mathrm{mm}
+$$
+
+**Abstand der Schrauben übereinander** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Randabstand in der Platte oben und unten** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Randabstand in der Platte zur Seite** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+e_2 = 40\,\mathrm{mm}
+$$
+
+**Dicke der Stirnplatte**
+
+$$
+t = 10\,\mathrm{mm}
+$$
+
+**Dicke der Kehlnaht, auf jeder Seite des Stegs**
+
+$$
+a = 4\,\mathrm{mm}
+$$
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+IPE 300 an HEA 200, Flansch der Stütze: eine kurze Stirnplatte mit 2 × 3 Schrauben M20 8.8, einschnittig.
+
+**Höhe der Platte**
+
+$$
+h_p = \left(n_1 - 1\right) \cdot p_1 + 2 \cdot e_1 = \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 200\,\mathrm{mm}
+$$
+
+**Breite der Platte**
+
+$$
+b_p = w + 2 \cdot e_2 = 110\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 190\,\mathrm{mm}
+$$
+
+**Vom Steg zu den Schrauben einer Seite**
+
+$$
+b_a = \frac{w - t_w}{2} = \frac{110\,\mathrm{mm} - 7.1\,\mathrm{mm}}{2} = 51.5\,\mathrm{mm}
+$$
+
+> **Annahme:** Die Platte ist nur am Steg geschweisst und biegt sich, wenn sich der Träger verdreht: das Gelenk liegt an ihr. V verteilt sich gleichmässig auf alle Schrauben.
+
+> **Annahme:** Jede Hälfte der Platte trägt V/2 vom Steg zu ihren Schrauben, mit dem Moment V/2 · b\_a in ihrer Ebene.
+
+#### Nicht geprüft
+
+Die Stütze selbst, auch ihr Moment aus dem Anschluss neben ihrer Achse.
+
+Kippen des Trägers: die Platte hält ihn nur, wo sie sitzt.
+
+Ermüdung, Erdbeben und Brand.
+
+> **Hinweis:** Die Naht ist schwächer als der Steg: erst ab a = 4.9 mm fliesst der Steg vor ihr. Verdreht sich der Träger stark, reisst sie zuerst.
+
+### Abscheren der Schrauben
+
+#### Abscheren der Schrauben – GZT
+
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{150\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 25\,\mathrm{kN}
+$$
+
+**Kraft der am stärksten belasteten Schraube**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(0\,\mathrm{kN}\right)^{2} + \left(25\,\mathrm{kN}\right)^{2}} = 25\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Schraubenkraft gegen Scherwiderstand**
+
+$$
+F_{v,Ed} = 25\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fv,\text{GZT}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{25\,\mathrm{kN}} = 3.76 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Lochleibung
+
+#### Lochleibung – GZT
+
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{150\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 25\,\mathrm{kN}
+$$
+
+**Stirnplatte: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Stirnplatte: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Flansch der Stütze: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,s,x} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 195.8\,\mathrm{kN}
+$$
+
+**Flansch der Stütze: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,z} &= 0.85 \cdot \frac{p_{1,s,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 154.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{F_{b,Rd,p,z}}{F_{z,Ed}} = \frac{126.1\,\mathrm{kN}}{25\,\mathrm{kN}} = 5.04 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Riss durch die Löcher
+
+#### Riss durch die Löcher – GZT
+
+**Stirnplatte: Schub durch beide Lochreihen**
+
+$$
+A_{v,p,v} = \left(l_{v,p,v} - n_{v,p,v} \cdot d_0\right) \cdot t_p = \left(400\,\mathrm{mm} - 6 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 2680\,\mathrm{mm}^{2}
+$$
+
+**Stirnplatte: Schub durch beide Lochreihen** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,p,v} = \frac{0.9 \cdot f_u \cdot A_{v,p,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2680\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 568.2\,\mathrm{kN}
+$$
+
+**Stirnplatte: beidseits reisst ein Block aus, unter V**
+
+$$
+A_{t,p,b} = \left(l_{t,p,b} - n_{t,p,b} \cdot d_0\right) \cdot t_p = \left(80\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} = 580\,\mathrm{mm}^{2}
+$$
+
+**Stirnplatte: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,p,b} = l_{v,p,b} \cdot t_p = 320\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 3200\,\mathrm{mm}^{2}
+$$
+
+**Stirnplatte: beidseits reisst ein Block aus, unter V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,b} &= \frac{0.9 \cdot f_u \cdot A_{t,p,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,p,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 580\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3200\,\mathrm{mm}^{2}}{1.25} \\
+  &= 737.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{GZT}} = \frac{V_{Rd,p,v}}{V_{Ed}} = \frac{568.2\,\mathrm{kN}}{150\,\mathrm{kN}} = 3.79 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Spannung im Blech
+
+#### Spannung im Blech – GZT
+
+##### In der Platte neben dem Steg
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 3.86\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 57.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{75\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 37.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(57.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(37.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 87\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 87\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### Im Steg des Trägers neben der Naht
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{0\,\mathrm{kN}}{7.1\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{7.1\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{150\,\mathrm{kN}}{7.1\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 105.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(105.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 183\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 183\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{183\,\mathrm{N}/\mathrm{mm}^{2}} = 1.85 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Kehlnaht
+
+#### Kehlnaht – GZT
+
+**Je Naht am äussersten Punkt, aus N und M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{0\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(200\,\mathrm{mm}\right)^{2}} = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Je Naht aus V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{150\,\mathrm{kN}}{2 \cdot 200\,\mathrm{mm}} = 375\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultierende je Länge** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(0\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(375\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 375\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft je Länge gegen Widerstand der Naht**
+
+$$
+F_{Ed} = 375\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{375\,\mathrm{N}/\mathrm{mm}} = 2.61 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Grundbruch: Fundament Stütze
@@ -14459,6 +14811,18 @@ $$
 b_{eff} = 2 \cdot \min\left(\left(n - 1\right) \cdot p_1 \cdot \tan 30^{\circ};\ c\right)
 $$
 
+**Breite der Platte**
+
+$$
+b_p = w + 2 \cdot e_2
+$$
+
+**Vom Steg zu den Schrauben einer Seite**
+
+$$
+b_a = \frac{w - t_w}{2}
+$$
+
 ### Abscheren der Schrauben
 
 **Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
@@ -15993,6 +16357,30 @@ $$
 | Spannung im Blech | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 94.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.59$ |
 | Kehlnaht | GZT | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 250\,\mathrm{N}/\mathrm{mm}$ | $3.92$ |
 
+### Träger mit Stirnplatte
+
+**Angaben zur Verbindung**
+
+$$
+t = 10\,\mathrm{mm} \qquad a = 4\,\mathrm{mm} \qquad w = 110\,\mathrm{mm} \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm} \qquad e_2 = 40\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in der Platte [kNm] |
+| :--- | ---: | ---: | ---: |
+| GZT | $150.0$ | $0.0$ | $3.86$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Abscheren der Schrauben | GZT | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 25.0\,\mathrm{kN}$ | $3.76$ |
+| Lochleibung | GZT | $F_{b,Rd,p,z} = 126.1\,\mathrm{kN}$ | $F_{z,Ed} = 25.0\,\mathrm{kN}$ | $5.04$ |
+| Riss durch die Löcher | GZT | $V_{Rd,p,v} = 568.2\,\mathrm{kN}$ | $V_{Ed} = 150.0\,\mathrm{kN}$ | $3.79$ |
+| Spannung im Blech | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 183.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $1.85$ |
+| Kehlnaht | GZT | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 375\,\mathrm{N}/\mathrm{mm}$ | $2.61$ |
+
+> **Hinweis:** Die Naht ist schwächer als der Steg: erst ab a = 4.9 mm fliesst der Steg vor ihr. Verdreht sich der Träger stark, reisst sie zuerst.
+
 ### Fundament Stütze
 
 **Angaben zum Fundament**
@@ -17013,3 +17401,16 @@ Alle geführten Nachweise sind erfüllt.
 | Abstand der Schrauben längs des Stabs | $p_1$ | $60$ | mm | Vorgabe |
 | Dicke des Knotenblechs | $t$ | $10$ | mm | Vorgabe |
 | Vom Rücken des Winkels zu den Schrauben | $w$ | $45$ | mm | Vorgabe |
+| Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $4$ | mm | Vorgabe |
+| Randabstand in der Platte oben und unten | $e_1$ | $40$ | mm | Vorgabe |
+| Randabstand in der Platte zur Seite | $e_2$ | $40$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – GZT | $\alpha_{Fv,\text{GZT}}$ | $3.76$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – GZT | $\alpha_{sig,\text{GZT}}$ | $1.85$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – GZT | $\alpha_{Fw,\text{GZT}}$ | $2.61$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – GZT | $\alpha_{Fb,\text{GZT}}$ | $5.04$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – GZT | $\alpha_{net,\text{GZT}}$ | $3.79$ |  | berechnet |
+| Abstand der Schrauben übereinander | $p_1$ | $60$ | mm | Vorgabe |
+| Schrauben übereinander, je Seite des Stegs | $n_1$ | $3$ |  | Vorgabe |
+| Dicke der Stirnplatte | $t$ | $10$ | mm | Vorgabe |
+| Abstand der beiden Spalten, quer zum Steg | $w$ | $110$ | mm | Vorgabe |

@@ -532,6 +532,15 @@ def staebe_an_knotenblechen(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def kurze_stirnplatten(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zur kurzen Stirnplatte (2026-12-23): eine Verbindung hat
+    eine fuenfte Art, mit einem eigenen Teil fuer ihre Masse. Einer alten Datei
+    fehlt er: ihre Verbindungen bleiben, was sie sind.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -556,6 +565,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(verbindungen_auf_beton),
     Uebergang(verbindungen_vom_stabende),
     Uebergang(staebe_an_knotenblechen),
+    Uebergang(kurze_stirnplatten),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

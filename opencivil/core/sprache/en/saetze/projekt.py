@@ -2467,4 +2467,48 @@ SAETZE: Dict[str, str] = {
         (
             "A thick flat bar on a thick [Blech:sg], with thin [Schraube:pl] M12. Fulfilled, but "
             "the [Schraube:pl] clamp more than five times their diameter, and the app says so."),
+    "Abstand w": "Distance w",
+    (
+        "Die Spalten stehen nur 70 mm auseinander, neben dem Steg der Stütze und seiner "
+        "Ausrundung: der Anschluss rechnet nicht und sagt, wie weit es sein muss."):
+        (
+            "The vertical lines of [Schraube:pl] are only 70 mm apart, beside the [Steg:sg] of the"
+            " [Stütze:sg] and its root fillet: the connection does not compute and says how far it"
+            " must be."),
+    (
+        "Ein IPE 300 an einer HEA 200, mit einer Platte von 10 mm und 2 × 3 Schrauben M20 8.8, V ="
+        " 150 kN. Die Platte ist nur am Steg geschweisst: am knappsten ist der Steg neben der "
+        "Naht. Erfüllt."):
+        (
+            "An IPE 300 on an HEA 200, with [Stirnplatte:a] of 10 mm and 2 × 3 [Schraube:pl] M20 "
+            "8.8, V = 150 kN. The [Stirnplatte:sg] is welded only to the [Steg:sg]: the tightest "
+            "is the [Steg:sg] beside the [Naht:sg]. Fulfilled."),
+    "Eine Platte von 5 mm mit vier Schrauben M12 4.6 für V = 160 kN: kein Nachweis ist erfüllt.":
+        (
+            "[Stirnplatte:A] of 5 mm with four [Schraube:pl] M12 4.6 for V = 160 kN: no "
+            "[Nachweis:sg] is fulfilled."),
+    "Kein Platz für die Muttern": "No room for the nuts",
+    "Kurze Stirnplatte": "Short [Stirnplatte:sg]",
+    "Stirnplatte am Hauptträger": "[Stirnplatte:Sg] at the main [Träger:sg]",
+    "Stirnplatte mit Zug": "[Stirnplatte:Sg] in tension",
+    "Träger mit Stirnplatte": "[Träger:Sg] with [Stirnplatte:sg]",
+    "Zu dünne Stirnplatte": "[Stirnplatte:Sg] too thin",
+    (
+        "Ein Träger am Flansch einer HEB 260, einmal mit 30 kN Druck, einmal mit 30 kN Zug. Druck "
+        "geht durch Kontakt. Zug biegt die Platte, und die Norm gibt dafür keine Formel: dieser "
+        "Nachweis bleibt grau, die übrigen sind erfüllt."):
+        (
+            "[Träger:A] on the [Flansch:sg] of an HEB 260, once with 30 kN of compression, once "
+            "with 30 kN of tension. Compression passes by contact. Tension bends the "
+            "[Stirnplatte:sg], and the [Norm:sg] gives no formula for that: this [Nachweis:sg] "
+            "stays grey, the others are fulfilled."),
+    (
+        "Ein IPE 300 am Steg eines IPE 500, die Platte über der Mitte, mit Wind auch 25 kN Druck. "
+        "Druck biegt den Steg quer, und die Norm gibt dafür keine Formel: das bleibt grau. Die "
+        "Platte ist dick und biegt sich wenig; ein Hinweis sagt es."):
+        (
+            "An IPE 300 at the [Steg:sg] of an IPE 500, the [Stirnplatte:sg] above mid-height, "
+            "with [Wind:sg] also 25 kN of compression. Compression bends the [Steg:sg] "
+            "transversely, and the [Norm:sg] gives no formula for that: it stays grey. The "
+            "[Stirnplatte:sg] is thick and bends little; the app says so."),
 }

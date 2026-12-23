@@ -2499,4 +2499,47 @@ SAETZE: Dict[str, str] = {
             "Un fer plat épais sur une [Blech:sg] épaisse, avec de minces [Schraube:pl] M12. "
             "Satisfait, mais les [Schraube:pl] serrent plus de cinq fois leur diamètre, et l’app "
             "le dit."),
+    "Abstand w": "Distance w",
+    (
+        "Die Spalten stehen nur 70 mm auseinander, neben dem Steg der Stütze und seiner "
+        "Ausrundung: der Anschluss rechnet nicht und sagt, wie weit es sein muss."):
+        (
+            "Les files verticales ne sont écartées que de 70 mm, à côté [Steg:du] [Stütze:du] et "
+            "de son congé : l’assemblage ne se calcule pas et dit quel écart il faut."),
+    (
+        "Ein IPE 300 an einer HEA 200, mit einer Platte von 10 mm und 2 × 3 Schrauben M20 8.8, V ="
+        " 150 kN. Die Platte ist nur am Steg geschweisst: am knappsten ist der Steg neben der "
+        "Naht. Erfüllt."):
+        (
+            "Un IPE 300 sur un HEA 200, avec [Stirnplatte:un] de 10 mm et 2 × 3 [Schraube:pl] M20 "
+            "8.8, V = 150 kN. [Stirnplatte:Le] n’est soudée qu’à [Steg:le] : le plus critique est "
+            "[Steg:le] à côté [Naht:du]. Satisfait."),
+    "Eine Platte von 5 mm mit vier Schrauben M12 4.6 für V = 160 kN: kein Nachweis ist erfüllt.":
+        (
+            "[Stirnplatte:Un] de 5 mm avec quatre [Schraube:pl] M12 4.6 pour V = 160 kN : "
+            "[Nachweis:aucun] n’est satisfaite."),
+    "Kein Platz für die Muttern": "Pas de place pour les écrous",
+    "Kurze Stirnplatte": "Courte [Stirnplatte:sg]",
+    "Stirnplatte am Hauptträger": "[Stirnplatte:Sg] sur [Träger:un] principale",
+    "Stirnplatte mit Zug": "[Stirnplatte:Sg] en traction",
+    "Träger mit Stirnplatte": "[Träger:Sg] avec [Stirnplatte:sg]",
+    "Zu dünne Stirnplatte": "[Stirnplatte:Sg] trop mince",
+    (
+        "Ein Träger am Flansch einer HEB 260, einmal mit 30 kN Druck, einmal mit 30 kN Zug. Druck "
+        "geht durch Kontakt. Zug biegt die Platte, und die Norm gibt dafür keine Formel: dieser "
+        "Nachweis bleibt grau, die übrigen sind erfüllt."):
+        (
+            "[Träger:Un] sur [Flansch:le] d’un HEB 260, une fois avec 30 kN de compression, une "
+            "fois avec 30 kN de traction. La compression passe par contact. La traction fléchit "
+            "[Stirnplatte:le], et [Norm:le] ne donne pas de formule pour cela : cette "
+            "[Nachweis:sg] reste grise, les autres sont satisfaites."),
+    (
+        "Ein IPE 300 am Steg eines IPE 500, die Platte über der Mitte, mit Wind auch 25 kN Druck. "
+        "Druck biegt den Steg quer, und die Norm gibt dafür keine Formel: das bleibt grau. Die "
+        "Platte ist dick und biegt sich wenig; ein Hinweis sagt es."):
+        (
+            "Un IPE 300 sur [Steg:le] d’un IPE 500, [Stirnplatte:le] au-dessus du milieu, avec "
+            "[Wind:le] aussi 25 kN de compression. La compression fléchit [Steg:le] "
+            "transversalement, et [Norm:le] ne donne pas de formule pour cela : cela reste gris. "
+            "[Stirnplatte:Le] est épaisse et fléchit peu ; l’app le dit."),
 }

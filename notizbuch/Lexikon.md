@@ -1,5 +1,5 @@
 ---
-erzeugt: 398f5261f669
+erzeugt: fa1d43ec236d
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-286 Begriffe.
+287 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -260,6 +260,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Staudruck · die Staudrücke | velocity pressure · velocity pressures ? | la pression dynamique · les pressions dynamiques ? | la pressione dinamica · le pressioni dinamiche ? |
 | der Steg · die Stege | web · webs ? | l’âme · les âmes ? | l’anima · le anime ? |
 | die Steifigkeit · die Steifigkeiten | stiffness · stiffnesses | la rigidité · les rigidités | la rigidezza · le rigidezze |
+| die Stirnplatte · die Stirnplatten | end plate · end plates ? | la platine d’about · les platines d’about ? | la piastra di testa · le piastre di testa ? |
 | die Stossfuge · die Stossfugen | perpend joint · perpend joints ? | le joint vertical · les joints verticaux ? | il giunto verticale · i giunti verticali ? |
 | der Sturz · die Stürze | lintel · lintels | le linteau · les linteaux | l’architrave · gli architravi |
 | die Stütze · die Stützen | column · columns ? | la colonne · les colonnes ? | il pilastro · i pilastri ? |
@@ -836,6 +837,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Steg**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Steg**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
 - **Steg**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
+- **Stirnplatte**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Stirnplatte**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «plaque d’about»
+- **Stirnplatte**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «flangia»
 - **Stossfuge**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «head joint»
 - **Stossfuge**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; nicht online belegt; Frankreich auch «joint de tête»
 - **Stossfuge**, Italiano: nur aus Auszügen einer Suche belegt
@@ -1030,7 +1034,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
 - Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Giebel (en), Giebel (fr), Giebel (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)
-- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it)
+- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990 1.5.1.1): Bauwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990; SIA 260 en: Basis of structural design): Tragwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 5.6.4): Fachwerkmodell (en)

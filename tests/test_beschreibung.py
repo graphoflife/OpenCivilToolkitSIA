@@ -87,9 +87,11 @@ class TestProjektBeschreibung(unittest.TestCase):
                          sorted(["Fb", "Fv", "Fw", "net", "sig"] * 8))
         verband = [u for u in laut if u.raum.startswith("verbindung.j5.")]
         self.assertEqual(sorted(u.art for u in verband), ["Fb", "Fv", "Fw", "net", "sig"])
+        kopf = [u for u in laut if u.raum.startswith("verbindung.j6.")]
+        self.assertEqual(sorted(u.art for u in kopf), ["Fb", "Fv", "Fw", "net", "sig"])
         self.assertEqual(len(laut), len(platte) + len(unterzug) + len(fundament) + len(setzung)
                          + len(pfahl) + len(haus) + len(mauer) + len(schwer) + len(knoten)
-                         + len(zugstab) + len(fuss) + len(rahmen) + len(verband))
+                         + len(zugstab) + len(fuss) + len(rahmen) + len(verband) + len(kopf))
         self.assertTrue(all(u.erfuellt for u in laut))
         self.assertTrue([u for u in loesung.urteile if u.still])
 

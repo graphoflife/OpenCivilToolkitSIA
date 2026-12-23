@@ -187,6 +187,18 @@ VORGABEN_BLECH = (Gruppe(T("Blech und Naht"), _blech, nach=("lage",)),)
 # ===========================================================================
 
 
+def am_steg_des_traegers(traeger: Profil, oben: float, h_p: float) -> List[str]:
+    """Ob ein Blech der Höhe ``h_p``, ``oben`` unter der Oberkante, auf den geraden Steg passt."""
+    m = {k: v * 1e-3 for k, v in traeger.masse.items()}
+    h, rand = m["h"], m["t_f"] + m["r"]
+    if oben >= rand - TOLERANZ and oben + h_p <= h - rand + TOLERANZ:
+        return []
+    return [T("Das Blech ist {h_p:.0f} mm hoch und passt so nicht zwischen die Flansche des "
+              "{profil}: gerade ist der Steg über {platz:.0f} mm, ab {ab:.0f} mm unter der "
+              "Oberkante.", h_p=h_p * 1e3, profil=traeger.name, platz=(h - 2.0 * rand) * 1e3,
+              ab=rand * 1e3)]
+
+
 @dataclass(frozen=True)
 class Form:
     """Die Masse des Anschlusses in m -- die Profile in mm, wie die Tabelle sie gibt."""
@@ -277,17 +289,10 @@ class Form:
     def pruefen(self) -> List[str]:
         """Was nicht zusammenpasst, je ein Satz."""
         mm = 1e3
-        r = self.traeger.masse["r"] * 1e-3
         saetze = [T("Der Abstand {zeichen} ist für {groesse} zu klein: mindestens {ab:.0f} mm "
                     "({stelle}).", zeichen=kurz, groesse=self.schraube.groesse.value, ab=ab * mm,
                     stelle=normstelle(TABELLE_17)) for kurz, ab in self.zu_klein().items()]
-        rand = self.t_f + r
-        if self.oben < rand - TOLERANZ or self.oben + self.h_p > self.h - rand + TOLERANZ:
-            saetze.append(T("Das Blech ist {h_p:.0f} mm hoch und passt so nicht zwischen die "
-                            "Flansche des {profil}: gerade ist der Steg über {platz:.0f} mm, ab "
-                            "{ab:.0f} mm unter der Oberkante.", h_p=self.h_p * mm,
-                            profil=self.traeger.name, platz=(self.h - 2.0 * rand) * mm,
-                            ab=rand * mm))
+        saetze += am_steg_des_traegers(self.traeger, self.oben, self.h_p)
         if not self.anschluss.am_steg:
             return saetze
         m = {k: v * 1e-3 for k, v in self.tragend.masse.items()}

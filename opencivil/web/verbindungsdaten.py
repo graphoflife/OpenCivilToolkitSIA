@@ -23,12 +23,15 @@ from opencivil.projekt.verbindung import VerbindungEintrag
 from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import PROFILREIHEN
 from opencivil.stahlprofile.winkel import WINKEL
-from opencivil.verbindungen.arten import ARTEN, Paarung, knotenblech, schlitzblech, stuetzenfuss
+from opencivil.verbindungen.arten import (
+    ARTEN, Paarung, knotenblech, schlitzblech, stirnplatte, stuetzenfuss,
+)
 from opencivil.verbindungen.arten.fahnenblech import (
     Abstandswahl, Anschluss, Blechlage, Fahnenblech, Gelenk, Spalten,
 )
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
+from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.bauteil import Verbindungsbefund
 from opencivil.verbindungen.gruppe import Schnittkraefte
@@ -107,6 +110,17 @@ def _an_schrauben(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     return zeilen
 
 
+def _an_der_platte(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    f = befund.form
+    zeilen = [zeile(T("Die Platte ist {b} breit und kragt neben dem Steg {a} bis zu den Schrauben aus.",
+                      b=zahlformel("b_p", si(f.b_p * 1e3, MM), MM, 0),
+                      a=zahlformel("b_a", si(f.b_a * 1e3, MM), MM, 0)))]
+    werte = _am_meisten(verbindung, befund, lambda w: w.schrauben)
+    if werte:
+        zeilen.append(zeile(T("Am meisten bekommt eine Schraube in «{name}»: {F}.", **werte)))
+    return zeilen
+
+
 def _am_knoten(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     zeilen = [zeile(T("Die strichpunktierte Linie ist die Systemlinie. An der hintersten Schraube "
                       "trägt das Knotenblech auf der Breite {b}.",
@@ -140,7 +154,8 @@ def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
 
 #: Je Art, was unter ihrem Bild steht.
 _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
-    Fahnenblech: _an_schrauben, Knotenblech: _am_knoten, Schlitzblech: _am_holz, Stuetzenfuss: _am_fuss}
+    Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte, Knotenblech: _am_knoten,
+    Schlitzblech: _am_holz, Stuetzenfuss: _am_fuss}
 
 
 def katalog() -> Dict[str, Any]:
@@ -153,6 +168,7 @@ def katalog() -> Dict[str, Any]:
         "paarungen": stellungen(Paarung, bild="vb-paarung",
                                 arten=lambda p: stellungen(p.arten, bild="vb-art")),
         "anschluesse": stellungen(Anschluss, bild="vb-anschluss"),
+        "auflagen": stellungen(stirnplatte.Auflage, bild="vb-anschluss"),
         "gelenke": stellungen(Gelenk),
         "lagen": stellungen(Blechlage),
         "groessen": stellungen(Schraubengroesse),

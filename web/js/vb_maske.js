@@ -1,10 +1,11 @@
 /**
  * vb_maske.js -- was die Masken aller Arten einer Verbindung teilen: die
- * Schalter aus dem Katalog, die Wahl eines I-Profils und der Schrauben und die
- * Hilfe ihrer Kapitel.
+ * Schalter aus dem Katalog, die Wahl eines I-Profils und der Schrauben, die
+ * Kachel der Bauteile eines Trägers und die Hilfe ihrer Kapitel.
  */
 
-import { feld, wahlBlock, wahlSchalter } from './bausteine.js';
+import { feld, karte, materialwahl, wahlBlock, wahlSchalter } from './bausteine.js';
+import { standOhne } from './kapitel.js';
 import { groessenZeilen, reihenSchalter } from './profilwahl.js';
 import { t } from './sprache.js';
 import { katalog } from './zustand.js';
@@ -31,4 +32,35 @@ export function schraubenwahl(s, aendern) {
     wahlBlock(t('Festigkeitsklasse'), schalter('klassen', s.klasse, setzen('klasse'), t('Die Festigkeitsklasse der Schrauben'))),
     wahlBlock(t('In der Scherfuge'), schalter('fugen', s.fuge, setzen('fuge'), t('Welcher Teil der Schraube abschert'))),
   ];
+}
+
+/** Die beiden Profile in der Liste links: «IPE 300 – HEA 200». */
+export const traegerKurztext = (e) => `${e.traeger} – ${e.tragend}`;
+
+/**
+ * Die Kachel «Bauteile» eines Trägers: beide Profile mit ihrem Stahl und woran
+ * er bei der Art `art` angeschlossen wird -- die Stellungen aus `liste`.
+ */
+export function bauteilkachel(art, liste, titel, e, aendern) {
+  const setzen = (schluessel) => (w) => aendern((x) => { x[schluessel] = w; });
+  const stahl = (schluessel, titel) => materialwahl('verbindung', e, schluessel, {
+    text: t('Baustahl'), titel, setzen: setzen(schluessel),
+  });
+  const traeger = stahl('stahl_traeger', t('Der Stahl des Trägers'));
+  const tragend = stahl('stahl_tragend', t('Der Stahl der Stütze oder des Hauptträgers'));
+  return {
+    schluessel: 'vb-bauteile', name: t('Bauteile'), titel: t('Bauteile'), hilfe: hilfeVon(art, 'bauteile'),
+    inhalt: () => [
+      karte(t('Träger'), [...profilZeilen(e.traeger, setzen('traeger')), traeger.zeile]),
+      karte(t('Tragendes Bauteil'), [
+        wahlBlock(t('Angeschlossen an'), schalter(liste, e[art].anschluss,
+          (w) => aendern((x) => { x[art].anschluss = w; }), titel)),
+        ...profilZeilen(e.tragend, setzen('tragend')), tragend.zeile,
+      ]),
+    ],
+    stand: () => standOhne({
+      an: true,
+      text: t('{traeger} an {tragend}', { traeger: e.traeger, tragend: e.tragend }),
+    }, traeger.fehlt || tragend.fehlt),
+  };
 }

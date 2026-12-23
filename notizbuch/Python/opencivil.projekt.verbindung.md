@@ -1,5 +1,5 @@
 ---
-erzeugt: 97b72f2cce34
+erzeugt: 1579b1bc6de8
 art: modul
 tags: [modul]
 ---
@@ -27,7 +27,8 @@ Schlitzblech von 8 mm mit 3 × 4 Stabdübeln ⌀12 aus S235 in Regelabständen.
 Eine HEB 200 auf einer Fussplatte 300 × 300 × 25 mm, 30 mm Mörtel mit
 f_ck = 50 N/mm² und ein Beton von 1.2 × 1.2 × 0.5 m; die Reibung mit μ = 0.20
 hält V, sonst eine Knagge HEB 100 von 130 mm. Ein L 80 × 80 × 8 mit drei M20
-8.8 an einem Knotenblech von 10 mm, unter 45° zur Naht.
+8.8 an einem Knotenblech von 10 mm, unter 45° zur Naht. Eine Stirnplatte von
+10 mm mit 2 × 3 M20 8.8, 110 mm über den Steg, und Kehlnähten von 4 mm.
 
 ## Inhalt
 
@@ -173,6 +174,70 @@ def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[Proj
 ```
 
 #### FahnenblechEintrag.profil_des_stabs
+
+```python
+def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
+```
+
+### SchraubenpaareEintrag
+
+```python
+@dataclass
+class SchraubenpaareEintrag(Beschreibung)
+```
+
+Schrauben in zwei Spalten, beidseits eines Stegs.
+
+- `VORGABEN = am_ende.VORGABEN_SCHRAUBEN`
+- `groesse: Schraubengroesse = Schraubengroesse.M20`
+- `klasse: Festigkeitsklasse = Festigkeitsklasse.K8_8`
+- `fuge: Scherfuge = Scherfuge.GEWINDE`
+- `reihen: int = bereich(3, heisst=T('Schrauben übereinander'), ab=2, bis=12)`
+- `abstaende: Abstandswahl = Abstandswahl.REGEL`
+- `w: float = bereich(110.0, heisst=T('Abstand w'), einheit=MM, ueber=0.0)`
+- `p_1: float = bereich(60.0, heisst=T('Abstand p_1'), einheit=MM, ueber=0.0)`
+- `e_1: float = bereich(40.0, heisst=T('Randabstand e_1'), einheit=MM, ueber=0.0)`
+- `e_2: float = bereich(40.0, heisst=T('Randabstand e_2'), einheit=MM, ueber=0.0)`
+
+### StirnplatteEintrag
+
+```python
+@dataclass
+class StirnplatteEintrag(Artteil)
+```
+
+Die Masse einer kurzen Stirnplatte, mit ihren Schrauben.
+
+- `VORGABEN = am_ende.VORGABEN_PLATTE`
+- `anschluss: am_ende.Auflage = am_ende.Auflage.STUETZENFLANSCH`
+- `lage: Blechlage = Blechlage.MITTE`
+- `t: float = bereich(10.0, heisst=T('Dicke t'), einheit=MM, ueber=0.0, bis=30.0)`
+- `a: float = bereich(4.0, heisst=T('Kehlnaht a'), einheit=MM, ueber=0.0)`
+- `a_o: float = bereich(50.0, heisst=T('Abstand a_o'), einheit=MM, ab=0.0)` – Von der Oberkante des Trägers zur Platte – nur mit eigener Lage gebraucht.
+- `f_uE: float = bereich(510.0, heisst=T('Schweissgut f_uE'), einheit=N_PRO_MM2, ueber…`
+- `schrauben: SchraubenpaareEintrag = teil(SchraubenpaareEintrag, heisst=T('Schrauben'))`
+
+#### StirnplatteEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### StirnplatteEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+Mit Profilen, die es gibt ([[opencivil.projekt.verbindung#StirnplatteEintrag.regeln_der_art|regeln_der_art]]).
+
+#### StirnplatteEintrag.regeln_der_art
+
+```python
+def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
+```
+
+#### StirnplatteEintrag.profil_des_stabs
 
 ```python
 def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
@@ -405,6 +470,7 @@ Eine Verbindung – siehe Dateikopf.
 - `stahl_stuetze: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.STUETZENFUS…`
 - `beton: str = materialfeld('beton', wirkt=wenn('art', Verbindungsart.STUETZENFUSS))`
 - `fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T('Fahnenblech'))`
+- `stirnplatte: StirnplatteEintrag = teil(StirnplatteEintrag, heisst=T('Kurze Stirnplatte'))`
 - `knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T('Stab an Knotenblech'))`
 - `schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T('Schlitzblech'))`
 - `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
@@ -513,6 +579,7 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.schraube]]

@@ -38,6 +38,11 @@ export const ZEICHEN = {
     pfade: ['M2.5 17.5h19 M2.5 21.5h19', 'M4 17.5V9l6-4.5 8 8v5', 'M8.2 13.2 18 3.4 M11.8 16.8 21.6 7',
       'M8.2 13.2l3.6 3.6', 'M12.4 12.6v.01 M15 10v.01'],
   },
+  // Der Träger mit der Platte an seinem Ende, zwei Schrauben in den Flansch.
+  'vb-art-stirnplatte': {
+    pfade: ['M2.5 2v20 M7 2v20', 'M10 6.5h11.5 M10 17.5h11.5', 'M4.5 9.5h7 M4.5 14.5h7'],
+    flaechen: ['M7 7.5h2.6v9H7z'],
+  },
   // Im waagrechten Schnitt: das Blech im Schlitz, zwei Stabdübel quer durch.
   'vb-art-schlitzblech': {
     pfade: ['M8 3.5h13.5v17H8z', 'M11.5 3.5v17 M15.5 3.5v17'],
@@ -92,6 +97,11 @@ export const ZEICHEN = {
   // Der Stab im Schnitt: ein Winkel.
   'vb-stab': {
     pfade: ['M5 3h4v12h12v4H5z'],
+  },
+  // Die Platte von vorn: der Steg dahinter, zwei Spalten Schrauben.
+  'vb-stirnplatte': {
+    pfade: ['M4 3h16v18H4z', 'M8 7v.01 M8 12v.01 M8 17v.01 M16 7v.01 M16 12v.01 M16 17v.01'],
+    strich: ['M11 3v18 M13 3v18'],
   },
   // Das Knotenblech auf seiner Naht.
   'vb-knotenblech': {

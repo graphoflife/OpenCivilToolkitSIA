@@ -1,5 +1,5 @@
 ---
-erzeugt: 47a032f9bd89
+erzeugt: 77670731ce17
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -62,7 +62,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Verbindungen**
 
-- [[Verbindungen]] · 26
+- [[Verbindungen]] · 29
 - [[Abscheren der Schrauben]] · 6
 - [[Lochleibung]] · 7
 - [[Riss durch die Löcher]] · 10
@@ -298,6 +298,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Breite des Stützstreifens]] · $b_s$
 - [[Breite des Stützstreifens am Plattenrand]] · $b_{sr,y}$
 - [[Breite des Stützstreifens senkrecht zum Rand]] · $b_{s,y}$
+- [[Breite einer Stirnplatte]] · $b_p$
 - [[Bruchspannung in der Sohle]] · $\sigma_f$
 - [[Bruttofläche einer Scherlinie]] · $A_{v,w,b}$
 - [[Bügelquerschnitt je Länge einer Schubwand (n Schnitte)]]
@@ -472,6 +473,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Hebelarm am Schlitzblech]] · $z$
 - [[Hebelarm der inneren Kräfte]] · $z$
 - [[Hebelarm einer Knagge]] · $z_K$
+- [[Hebelarm in der Stirnplatte]] · $b_a$
 - [[Hilfsgrösse der Nulllinie]] · $\rho$
 - [[Hilfswert beim Knicken von Holz]] · $k_y$
 - [[Hilfswert eines dünnen Seitenholzes]] · $k_{\beta,1}$
@@ -480,6 +482,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Hilfswerte aller Scherfugen, ein Blech]] · $\Sigma k_\beta$
 - [[Hilfswerte aller Scherfugen, mehrere Bleche]] · $\Sigma k_\beta$
 - [[Höhe der Distanzhalter]] · $h_{Dist}$
+- [[Höhe einer Stirnplatte]] · $h_p$
 - [[Höhe eines Fahnenblechs]] · $h_p$
 - [[Höhenbeiwert des Brettschichtholzes]] · $k_h$
 - [[Holzdicke für vollen Widerstand]] · $t_{1,2}$
@@ -908,7 +911,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-225 von 750 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+228 von 753 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
@@ -944,6 +947,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Biegesteifigkeit um z]] · [[opencivil.stabwerk.rechnung#_modul_mal_kennwert|_modul_mal_kennwert]]
 - [[Breite der Sohle einer Schwergewichtsmauer]] · [[opencivil.stuetzmauer.herleitung#breite_schreiben|breite_schreiben]]
 - [[Breite der Sohle einer Winkelstützmauer]] · [[opencivil.stuetzmauer.herleitung#breite_schreiben|breite_schreiben]]
+- [[Breite einer Stirnplatte]] · [[opencivil.verbindungen.arten.stirnplatte#Stirnplatte.form_schreiben|Stirnplatte.form_schreiben]]
 - [[Bruttofläche einer Scherlinie]] · [[opencivil.verbindungen.nachweise#Lochriss._riss|Lochriss._riss]]
 - [[Bügelquerschnitt je Länge einer Schubwand (n Schnitte)]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse|Querschnittsanalyse._waende_protokollieren]]
 - [[Dehnsteifigkeit]] · [[opencivil.stabwerk.rechnung#_modul_mal_kennwert|_modul_mal_kennwert]]
@@ -1011,8 +1015,10 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Grösste Krümmung]] · [[opencivil.spannungsanalyse.herleitung#herleitung|herleitung]]
 - [[Grösster Achsabstand einer Lage]] · [[opencivil.nachweis.konstruktive_regeln#KonstruktiveRegeln._teilung|KonstruktiveRegeln._teilung]]
 - [[Hebel des Moments am Pfahlkopf]] · [[opencivil.pfahl.quer#AeussererQuerwiderstand|AeussererQuerwiderstand._querkraft]]
+- [[Hebelarm in der Stirnplatte]] · [[opencivil.verbindungen.arten.stirnplatte#Stirnplatte.form_schreiben|Stirnplatte.form_schreiben]]
 - [[Hilfsgrösse der Nulllinie]] · [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Höhe der Distanzhalter]] · [[opencivil.querschnitt.lagenaufbau#Lagenaufbau._kennzahlen|Lagenaufbau._kennzahlen]]
+- [[Höhe einer Stirnplatte]] · [[opencivil.verbindungen.arten.stirnplatte#Stirnplatte.form_schreiben|Stirnplatte.form_schreiben]]
 - [[Höhe eines Fahnenblechs]] · [[opencivil.verbindungen.arten.fahnenblech#Fahnenblech.form_schreiben|Fahnenblech.form_schreiben]]
 - [[Innerer Hebelarm]] · [[opencivil.fundament.gemeinsam#biegewiderstand_schreiben|biegewiderstand_schreiben]], [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Kennwerte eines Profilblechs]] · [[opencivil.nachweis.qa_blechverbund#KennzahlenBlechQA._form|KennzahlenBlechQA._form]]

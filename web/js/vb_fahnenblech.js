@@ -7,39 +7,13 @@
  * opencivil/verbindungen/arten/fahnenblech.py).
  */
 
-import { karte, materialwahl, wahlBlock } from './bausteine.js';
-import { gruppenkapitel, standOhne } from './kapitel.js';
+import { materialwahl, wahlBlock } from './bausteine.js';
+import { gruppenkapitel } from './kapitel.js';
 import { eingabegruppen } from './maske.js';
 import { t } from './sprache.js';
-import { hilfeVon, profilZeilen, schalter, schraubenwahl } from './vb_maske.js';
+import { bauteilkachel, hilfeVon, schalter, schraubenwahl, traegerKurztext } from './vb_maske.js';
 
-/** Die beiden Profile in der Liste links: «IPE 300 – HEA 200». */
-export const fahnenblechKurztext = (e) => `${e.traeger} – ${e.tragend}`;
-
-/** Woran der Träger angeschlossen wird, und beide Profile mit ihrem Stahl. */
-function bauteile(e, aendern) {
-  const setzen = (schluessel) => (w) => aendern((x) => { x[schluessel] = w; });
-  const stahl = (schluessel, titel) => materialwahl('verbindung', e, schluessel, {
-    text: t('Baustahl'), titel, setzen: setzen(schluessel),
-  });
-  const traeger = stahl('stahl_traeger', t('Der Stahl des Trägers'));
-  const tragend = stahl('stahl_tragend', t('Der Stahl der Stütze oder des Hauptträgers'));
-  return {
-    schluessel: 'vb-bauteile', name: t('Bauteile'), titel: t('Bauteile'), hilfe: hilfeVon('fahnenblech', 'bauteile'),
-    inhalt: () => [
-      karte(t('Träger'), [...profilZeilen(e.traeger, setzen('traeger')), traeger.zeile]),
-      karte(t('Tragendes Bauteil'), [
-        wahlBlock(t('Angeschlossen an'), schalter('anschluesse', e.fahnenblech.anschluss,
-          (w) => aendern((x) => { x.fahnenblech.anschluss = w; }), t('Woran das Blech geschweisst ist'))),
-        ...profilZeilen(e.tragend, setzen('tragend')), tragend.zeile,
-      ]),
-    ],
-    stand: () => standOhne({
-      an: true,
-      text: t('{traeger} an {tragend}', { traeger: e.traeger, tragend: e.tragend }),
-    }, traeger.fehlt || tragend.fehlt),
-  };
-}
+export const fahnenblechKurztext = traegerKurztext;
 
 /** Die Kacheln, in der Folge, in der man ein Fahnenblech entwirft. */
 export function fahnenblechKacheln(e, aendern) {
@@ -54,7 +28,7 @@ export function fahnenblechKacheln(e, aendern) {
     text: t('Baustahl'), titel: t('Der Stahl des Blechs'), setzen: (w) => aendern((x) => { x.stahl_blech = w; }),
   });
   const kacheln = [
-    bauteile(e, aendern),
+    bauteilkachel('fahnenblech', 'anschluesse', t('Woran das Blech geschweisst ist'), e, aendern),
     gruppenkapitel(schrauben, 'Schraubenbild', {
       zeichen: 'vb-schrauben', name: t('Schrauben'), fenster: t('Schrauben'), hilfe: hilfeVon('fahnenblech', 'schrauben'),
       wort: `${s.reihen * (s.spalten === 'zwei' ? 2 : 1)} × ${s.groesse} ${s.klasse}`,

@@ -1065,4 +1065,161 @@ SAETZE: Dict[str, str] = {
         (
             "{stab} su entrambi i lati di [Knotenblech:un] di {t:.0f} mm, con {n} [Schraube:pl] "
             "{schraube} in fila, con due superfici di [Schub:sg]."),
+    "Beidseits des Stegs, über die ganze Höhe der Platte":
+        "Su entrambi i lati [Steg:del], su tutta l’altezza [Stirnplatte:del]",
+    (
+        "Der {traeger} passt mit seiner Platte nicht zwischen die Flansche des {profil}: dort sind"
+        " {platz:.0f} mm frei, er braucht {breit:.0f} mm."):
+        (
+            "Il {traeger} con la sua [Stirnplatte:sg] non entra tra [Flansch:i] del {profil}: lì "
+            "sono liberi {platz:.0f} mm, gliene servono {breit:.0f} mm."),
+    "Dicke der Kehlnaht, auf jeder Seite des Stegs":
+        "Spessore [Kehlnaht:del], su ogni lato [Steg:del]",
+    "Dicke der Stirnplatte": "Spessore [Stirnplatte:del]",
+    "Die Muttern haben neben dem Steg keinen Platz: w muss mindestens {ab:.0f} mm sein.":
+        "I dadi non hanno spazio accanto [Steg:al]: w deve essere almeno {ab:.0f} mm.",
+    (
+        "Die Naht ist schwächer als der Steg: erst ab a = {voll:.1f} mm fliesst der Steg vor ihr. "
+        "Verdreht sich der Träger stark, reisst sie zuerst."):
+        (
+            "[Naht:Il] è più debole [Steg:del]: solo a partire da a = {voll:.1f} mm [Steg:il] si "
+            "snerva prima di essa. Se [Träger:il] ruota molto, [Naht:il] si rompe per prima."),
+    (
+        "Die Platte ist dicker als der halbe Durchmesser der Schrauben: sie biegt sich wenig, und "
+        "der Anschluss spannt den Träger etwas ein. Bis {bis:.0f} mm bleibt er weich."):
+        (
+            "[Stirnplatte:Il] è più spessa della metà del diametro [Schraube:dei]: si inflette "
+            "poco, e il collegamento incastra un poco [Träger:il]. Fino a {bis:.0f} mm resta "
+            "flessibile."),
+    (
+        "Die Platte ist nur am Steg geschweisst und biegt sich, wenn sich der Träger verdreht: das"
+        " Gelenk liegt an ihr. V verteilt sich gleichmässig auf alle Schrauben."):
+        (
+            "[Stirnplatte:Il] è saldata solo [Steg:al] e si inflette quando [Träger:il] ruota: "
+            "[Gelenk:il] si trova in quel punto. V si ripartisce uniformemente su tutti "
+            "[Schraube:i]."),
+    "Die Platte liegt am Flansch, die Schrauben sitzen beidseits des Stegs der Stütze":
+        (
+            "[Stirnplatte:Il] è contro [Flansch:il], [Schraube:i] si trovano su entrambi i lati "
+            "[Steg:del] [Stütze:del]"),
+    "Die Platte liegt am Steg, zwischen den Flanschen der Stütze":
+        "[Stirnplatte:Il] è contro [Steg:il], tra [Flansch:i] [Stütze:del]",
+    "Die Platte liegt am Steg, zwischen den Flanschen des Hauptträgers":
+        "[Stirnplatte:Il] è contro [Steg:il], tra [Flansch:i] [Träger:del] principale",
+    (
+        "Die Platte sitzt {versatz:.0f} mm neben der Achse des Trägers: eine Normalkraft bringt "
+        "dazu das Moment N · {versatz:.0f} mm in Steg und Naht."):
+        (
+            "[Stirnplatte:Il] si trova a {versatz:.0f} mm [Achse:dal] [Träger:del]: "
+            "[Normalkraft:un] aggiunge quindi [Moment:il] N · {versatz:.0f} mm [Steg:nel] e "
+            "[Naht:nel]."),
+    "Druck geht durch Kontakt vom Steg über die Platte in das tragende Bauteil.":
+        (
+            "La compressione passa per contatto [Steg:dal] attraverso [Stirnplatte:il] "
+            "nell’elemento portante."),
+    "Dünn genug, dass sie sich biegt und der Träger sich verdrehen kann: 8 bis 12 mm sind üblich":
+        (
+            "Abbastanza sottile da inflettersi e lasciar ruotare [Träger:il]: sono usuali da 8 a "
+            "12 mm"),
+    (
+        "Gelenkig: eine Platte am Ende des Trägers, nur an seinen Steg geschweisst und an Stütze "
+        "oder Hauptträger geschraubt"):
+        (
+            "Incernierato: [Stirnplatte:un] all’estremità [Träger:del], saldata solo alla sua "
+            "[Steg:sg] e imbullonata a [Stütze:un] o a [Träger:un] principale"),
+    "Höhe der Platte": "Altezza [Stirnplatte:del]",
+    (
+        "Im Flansch des {profil} bleiben neben den Schrauben {rand:.0f} mm bis zum Rand, nötig "
+        "sind {ab:.0f} mm ({stelle})."):
+        (
+            "Nell’[Flansch:sg] del {profil} restano accanto [Schraube:ai] {rand:.0f} mm fino "
+            "[Rand:al]; servono {ab:.0f} mm ({stelle})."),
+    (
+        "Jede Hälfte der Platte trägt V/2 vom Steg zu ihren Schrauben, mit dem Moment V/2 · b_a in"
+        " ihrer Ebene."):
+        (
+            "Ogni metà [Stirnplatte:del] porta V/2 [Steg:dal] ai suoi [Schraube:pl], con "
+            "[Moment:il] V/2 · b_a agente in essa."),
+    "Kippen des Trägers: die Platte hält ihn nur, wo sie sitzt.":
+        "[Kippen:Il] [Träger:del]: [Stirnplatte:il] la trattiene solo dove si trova.",
+    "M in der Platte [kNm]": "M [Stirnplatte:nel] [kNm]",
+    "M16 bis M24 in 8.8, das Gewinde in der Scherfuge, beidseits des Stegs gleich viele":
+        (
+            "M16 fino a M24 in 8.8, la filettatura nella superficie di [Schub:sg], lo stesso "
+            "numero su ogni lato [Steg:del]"),
+    "Platte und Naht": "[Stirnplatte:Sg] e [Naht:sg]",
+    "Rand seitlich": "[Rand:Sg] laterale",
+    "Randabstand in der Platte oben und unten":
+        "Distanza [Rand:dal] [Stirnplatte:nel], in alto e in basso",
+    "Randabstand in der Platte zur Seite": "Distanza [Rand:dal] [Stirnplatte:nel], di lato",
+    "Schrauben übereinander, je Seite des Stegs": "[Schraube:Pl] sovrapposti, per lato [Steg:del]",
+    "So weit, dass Schraube und Schlüssel neben Steg, Naht und Ausrundung Platz haben":
+        (
+            "Abbastanza perché [Schraube:il] e la chiave abbiano spazio accanto [Steg:al], "
+            "[Naht:al] e al raccordo"),
+    "Steg des Hauptträgers": "[Steg:Sg] [Träger:del] principale",
+    "Stirnplatte": "[Stirnplatte:Sg]",
+    "Vom Steg zu den Schrauben einer Seite": "[Steg:Dal] [Schraube:ai] di un lato",
+    "Von der Oberkante des Trägers zur Platte":
+        "[Rand:Dal] superiore [Träger:del] [Stirnplatte:al]",
+    (
+        "Zug biegt die Platte und zieht an den Schrauben, mit Hebelkräften dazu – dafür gibt die "
+        "SIA 263 keine Formel, und das ist hier nicht geprüft."):
+        (
+            "La trazione inflette [Stirnplatte:il] e tira [Schraube:i], con in più forze di leva –"
+            " la SIA 263 non dà una formula, e qui non è verificato."),
+    "beidseits reisst ein Block aus, unter V": "un blocco si strappa su entrambi i lati, sotto V",
+    "die Dicke der Naht, nicht ihre Schenkellänge; sie liegt auf beiden Seiten des Stegs":
+        (
+            "lo spessore [Naht:del], non la lunghezza del suo lato; si trova su entrambi i lati "
+            "[Steg:del]"),
+    (
+        "die Platte ist so hoch, wie die Schrauben mit ihren Randabständen es brauchen, und lässt "
+        "die Flansche frei"):
+        (
+            "[Stirnplatte:il] è alta quanto richiesto [Schraube:dai] con le loro distanze "
+            "[Rand:dai], e lascia libere [Flansch:i]"),
+    "dünn ist gut: die Platte biegt sich, und der Träger kann sich verdrehen":
+        "sottile va bene: [Stirnplatte:il] si inflette, e [Träger:il] può ruotare",
+    "im Steg des Trägers neben der Naht": "[Steg:nel] [Träger:del] accanto [Naht:al]",
+    "in der Platte neben dem Steg": "[Stirnplatte:nel] accanto [Steg:al]",
+    "von Schraube zu Schraube, übereinander": "da [Schraube:sg] a [Schraube:sg], sovrapposti",
+    (
+        "von Spalte zu Spalte, über den Steg. Die Muttern brauchen Platz neben Steg und Naht, am "
+        "Flansch einer Stütze auch neben deren Ausrundung"):
+        (
+            "da una fila verticale all’altra, attraverso [Steg:il]. I dadi hanno bisogno di spazio"
+            " accanto [Steg:al] e [Naht:al], e [Flansch:sul] di [Stütze:un] anche accanto al suo "
+            "raccordo"),
+    "von der Schraube zum Rand der Platte: oben und unten, und zur Seite":
+        "[Schraube:dal] [Rand:al] [Stirnplatte:del]: in alto e in basso, e di lato",
+    (
+        "{traeger} an {tragend}, {anschluss}: eine kurze Stirnplatte mit 2 × {n} Schrauben "
+        "{schraube}, einschnittig."):
+        (
+            "{traeger} su {tragend}, {anschluss}: una [Stirnplatte:sg] corta con 2 × {n} "
+            "[Schraube:pl] {schraube}, con una sola superficie di [Schub:sg]."),
+    "Über den Steg": "Attraverso [Steg:il]",
+    "Blick auf die Platte": "[Ansicht:Sg] [Stirnplatte:del]",
+    (
+        "die Normalkraft, Zug ist positiv. Druck geht durch Kontakt; Zug biegt die Platte, und "
+        "dafür gibt die Norm keine Formel: der Nachweis bleibt offen"):
+        (
+            "[Normalkraft:il], la trazione è positiva. La compressione passa per contatto; la "
+            "trazione inflette [Stirnplatte:il], e [Norm:il] non dà una formula: [Nachweis:il] "
+            "resta aperta"),
+    "Abstand der beiden Spalten, quer zum Steg":
+        "Distanza tra le due colonne di [Schraube:pl], trasversale [Steg:al]",
+    "Schub durch beide Lochreihen": "[Schub:Sg] attraverso le due serie di [Aussparung:pl]",
+    "Normalkraft an der Stirnplatte": "[Normalkraft:Sg] [Stirnplatte:sul]",
+    (
+        "Druck biegt den Steg des tragenden Bauteils quer – dafür gibt die SIA 263 keine Formel, "
+        "und das ist hier nicht geprüft."):
+        (
+            "La compressione inflette [Steg:il] dell’elemento portante trasversalmente – la SIA "
+            "263 non dà una formula, e qui non è verificato."),
+    "Ein zweiter Träger auf der anderen Seite des Stegs: der Steg bekommt dann beide Querkräfte.":
+        (
+            "Una seconda [Träger:sg] sull’altro lato [Steg:del]: [Steg:il] riceve allora entrambe "
+            "le [Querkraft:pl]."),
 }

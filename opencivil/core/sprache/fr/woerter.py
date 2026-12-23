@@ -235,6 +235,10 @@ WOERTER: Dict[str, Wort] = {
         "plat d’attache", "plats d’attache", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen; auch «éclisse d’âme» oder «gousset»"),
+    "Stirnplatte": Wort(
+        "platine d’about", "platines d’about", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «plaque d’about»"),
     "Knotenblech": Wort(
         "gousset", "goussets", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

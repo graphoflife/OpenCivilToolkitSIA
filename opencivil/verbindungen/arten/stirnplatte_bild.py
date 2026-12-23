@@ -1,0 +1,109 @@
+"""
+opencivil/verbindungen/arten/stirnplatte_bild.py -- Ansicht und Schnitt einer kurzen Stirnplatte.
+
+VERANTWORTUNG:
+Aus der :class:`~opencivil.verbindungen.arten.stirnplatte.Form` das Bild in
+den Wörtern von :mod:`opencivil.verbindungen.zeichnung`: oben die Ansicht
+auf den Steg des Trägers, darunter der Blick auf die Platte, vom tragenden
+Bauteil zum Träger hin. Gerechnet wird hier nichts.
+
+ACHSEN:
+In der Ansicht x wie in der Form, 0 an der Fläche des tragenden Bauteils; im
+Blick auf die Platte liegt die Mitte des Stegs so, dass sie unter dem Träger
+steht. Lotrecht 0 an der Achse des Trägers.
+"""
+
+from __future__ import annotations
+
+import math
+from typing import TYPE_CHECKING, List
+
+from opencivil.core.sprache import T
+from opencivil.verbindungen.arten.fahnenblech_bild import KOPF, KOPFDICKE, UEBERSTAND
+from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht, umriss
+
+if TYPE_CHECKING:
+    from opencivil.verbindungen.arten.stirnplatte import Form
+
+#: Wie viel vom Träger die Ansicht zeigt, mm.
+TRAEGERSTUECK = 260.0
+
+
+def bild(f: "Form") -> List[Sicht]:
+    """Die Ansicht und darunter der Blick auf die Platte."""
+    return [_ansicht(f), _platte(f)]
+
+
+def _reihen_z(f: "Form") -> List[float]:
+    """Die Höhe jeder Reihe über der Achse des Trägers, mm, von oben."""
+    return [(f.versatz + f.bild.hoehe / 2.0 - i * f.bild.p_1) * 1e3 for i in range(f.bild.reihen)]
+
+
+def _ansicht(f: "Form") -> Sicht:
+    from opencivil.verbindungen.arten.stirnplatte import Auflage
+
+    mm = 1e3
+    s = Sicht(T("Ansicht"))
+    m, h, t = f.tragend.masse, f.h * mm, f.t * mm
+    t_f, ende = f.traeger.masse["t_f"], TRAEGERSTUECK
+    oben = h / 2.0 - f.oben * mm
+    unten = oben - f.h_p * mm
+
+    # Das tragende Bauteil: der Hauptträger geschnitten, die Stütze von der Seite.
+    hoch = h / 2.0 + UEBERSTAND
+    vor = (m["b"] - m["t_w"]) / 2.0
+    if f.anschluss is Auflage.TRAEGERSTEG:
+        s.flaeche(Rolle.TRAGEND, umriss(f.tragend.name, -m["t_w"] / 2.0, 0.0))
+    elif f.anschluss is Auflage.STUETZENSTEG:
+        s.rechteck(Rolle.TRAGEND, (-m["t_w"], 0.0), (-hoch, hoch))
+        for x in (-m["t_w"] - vor, vor):
+            s.linie(Rolle.VERDECKT, (x, -hoch), (x, hoch))
+    else:
+        s.rechteck(Rolle.TRAGEND, (-m["h"], 0.0), (-hoch, hoch))
+        for x in (-m["h"] + m["t_f"], -m["t_f"]):
+            s.linie(Rolle.KANTE, (x, -hoch), (x, hoch))
+
+    s.rechteck(Rolle.TRAEGER, (t, ende), (-h / 2.0, h / 2.0))
+    for z in (h / 2.0 - t_f, t_f - h / 2.0):
+        s.linie(Rolle.KANTE, (t, z), (ende, z))
+    s.linie(Rolle.ACHSE, (t, 0.0), (ende, 0.0))
+    s.rechteck(Rolle.BLECH, (0.0, t), (unten, oben))
+    s.rechteck(Rolle.NAHT, (t, t + f.a * mm * math.sqrt(2.0)), (unten, oben))
+    d, hinten = f.schraube.d * mm, -f.t_an * mm
+    for z in _reihen_z(f):
+        s.rechteck(Rolle.SCHRAUBE, (hinten - KOPFDICKE * d, t + KOPFDICKE * d),
+                   (z - d / 2.0, z + d / 2.0))
+        for x in (hinten - KOPFDICKE * d, t):
+            s.rechteck(Rolle.SCHRAUBE, (x, x + KOPFDICKE * d),
+                       (z - KOPF * d / 2.0, z + KOPF * d / 2.0))
+    return s
+
+
+def _platte(f: "Form") -> Sicht:
+    mm = 1e3
+    s = Sicht(T("Blick auf die Platte"))
+    h, halb_h = f.h * mm, f.h * mm / 2.0
+    y = TRAEGERSTUECK / 2.0
+    oben = halb_h - f.oben * mm
+    unten, halb = oben - f.h_p * mm, f.b_p * mm / 2.0
+    s.flaeche(Rolle.TRAEGER, umriss(f.traeger.name, y, 0.0))
+    s.rechteck(Rolle.BLECH, (y - halb, y + halb), (unten, oben))
+    t_w, naht = f.t_w * mm / 2.0, f.a * mm * math.sqrt(2.0)
+    for seite in (-1.0, 1.0):
+        s.linie(Rolle.VERDECKT, (y + seite * t_w, unten), (y + seite * t_w, oben))
+        s.linie(Rolle.VERDECKT, (y + seite * (t_w + naht), unten), (y + seite * (t_w + naht), oben))
+    w, d = f.w * mm / 2.0, f.schraube.d * mm
+    reihen = _reihen_z(f)
+    for z in reihen:
+        for seite in (-1.0, 1.0):
+            s.kreis(Rolle.SCHRAUBE, (y + seite * w, z), d / 2.0)
+    klein = {k: v * mm for k, v in f.zu_klein().items()}
+    if f.w < f.w_mindestens() - 1e-9:
+        klein["w"] = f.w_mindestens() * mm
+    s.masse += [Mass("w", y - w, y + w, False, 0, klein.get("w")),
+                Mass("e_2", y + w, y + halb, False, 1, klein.get("e_2")),
+                Mass("b_p", y - halb, y + halb, False, 2),
+                Mass("e_1", oben, reihen[0], True, 0, klein.get("e_1")),
+                Mass("p_1", reihen[0], reihen[1], True, 0, klein.get("p_1")),
+                Mass("h_p", unten, oben, True, 1)]
+    return s

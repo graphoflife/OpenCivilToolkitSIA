@@ -1,5 +1,5 @@
 ---
-erzeugt: 56cea1e4c9bf
+erzeugt: 97ee18d5a721
 art: modul
 tags: [modul]
 ---
@@ -463,6 +463,8 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.arten.knotenblech_bild]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schlitzblech_bild]]
+- [[opencivil.verbindungen.arten.stirnplatte]]
+- [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenfuss_bild]]
 - [[opencivil.verbindungen.bausteine]]

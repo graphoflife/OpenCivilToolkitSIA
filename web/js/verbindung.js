@@ -5,9 +5,9 @@
  *
  *     Verbindung Bezeichnung und Beschreibung
  *     Eingaben   je eine Kachel: was verbunden wird und wie, die Kacheln der
- *                gewählten Art (vb_fahnenblech.js, vb_knotenblech.js,
- *                vb_schlitzblech.js, vb_stuetzenfuss.js), die Kombinationen
- *                von Hand und die aus einem Balkensystem (vb_aus_system.js)
+ *                gewählten Art (vb_fahnenblech.js, vb_stirnplatte.js,
+ *                vb_knotenblech.js, vb_schlitzblech.js,
+ *                vb_stuetzenfuss.js), die Kombinationen von Hand und die aus einem Balkensystem (vb_aus_system.js)
  *
  * Die Stellungen der Schalter und die Hilfe kommen aus dem Kern
  * (`katalog.verbindung`). Die Masse einer Art stehen im Eintrag unter ihrem
@@ -28,6 +28,7 @@ import { ausSystem } from './vb_aus_system.js';
 import { fahnenblechKacheln, fahnenblechKurztext } from './vb_fahnenblech.js';
 import { knotenblechKacheln, knotenblechKurztext } from './vb_knotenblech.js';
 import { hilfeVon } from './vb_maske.js';
+import { stirnplatteKacheln, stirnplatteKurztext } from './vb_stirnplatte.js';
 import { schlitzblechKacheln, schlitzblechKurztext } from './vb_schlitzblech.js';
 import { stuetzenfussKacheln, stuetzenfussKurztext } from './vb_stuetzenfuss.js';
 import { eintragAendern, feldangabe, katalog, kernTat } from './zustand.js';
@@ -35,6 +36,7 @@ import { eintragAendern, feldangabe, katalog, kernTat } from './zustand.js';
 /** Je Art, was in der Liste links steht, und ihre Kacheln. */
 const ARTEN = {
   fahnenblech: { kurztext: fahnenblechKurztext, kacheln: fahnenblechKacheln },
+  stirnplatte: { kurztext: stirnplatteKurztext, kacheln: stirnplatteKacheln },
   knotenblech: { kurztext: knotenblechKurztext, kacheln: knotenblechKacheln },
   schlitzblech: { kurztext: schlitzblechKurztext, kacheln: schlitzblechKacheln },
   stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },

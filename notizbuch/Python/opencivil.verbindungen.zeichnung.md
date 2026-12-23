@@ -1,5 +1,5 @@
 ---
-erzeugt: c6a6b5825e56
+erzeugt: 34a0407c561c
 art: modul
 tags: [modul]
 ---
@@ -134,5 +134,7 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.knotenblech_bild]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schlitzblech_bild]]
+- [[opencivil.verbindungen.arten.stirnplatte]]
+- [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenfuss_bild]]

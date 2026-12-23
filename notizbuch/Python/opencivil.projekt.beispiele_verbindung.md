@@ -1,5 +1,5 @@
 ---
-erzeugt: 020837fa2bbb
+erzeugt: 1efbcb9b6406
 art: modul
 tags: [modul]
 ---
@@ -30,9 +30,21 @@ Zug, das Blech über der Mitte. Ein Träger am Steg einer Stütze unter
 Druck: das Knicken des Blechs ist nicht geprüft, und mit dem Gelenk in den
 Schrauben auch die Biegung im Steg der Stütze nicht. Ein
 Anschluss mit zu wenigen und zu dünnen Schrauben. Und einer, dessen
-Schrauben zu nah am Rand stehen. Danach die Stäbe an
-Knotenblechen ([[opencivil.projekt.beispiele_verbindung#_knotenbleche|_knotenbleche]]), die Schlitzbleche
+Schrauben zu nah am Rand stehen. Danach die Stirnplatten
+([[opencivil.projekt.beispiele_verbindung#_stirnplatten|_stirnplatten]]), die Stäbe an Knotenblechen ([[opencivil.projekt.beispiele_verbindung#_knotenbleche|_knotenbleche]]), die Schlitzbleche
 ([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]) und die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]).
+
+### _stirnplatten
+
+```python
+def _stirnplatten(p: Projekt) -> None
+```
+
+Ein Nebenträger am Steg eines Hauptträgers, die Platte über der Mitte und
+dick, mit Druck, der den Steg quer biegt: das bleibt offen. Einer mit
+Druck und mit Zug am Flansch: nur der Zug bleibt offen. Einer mit zu
+dünner Platte und zu wenigen Schrauben. Und einer, dessen Schrauben so
+nah am Steg stehen, dass die Muttern keinen Platz haben.
 
 ### _knotenbleche
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 290f23ac6c82
+erzeugt: 10482c17ae2c
 art: modul
 tags: [modul]
 ---
@@ -345,6 +345,16 @@ Der Uebergang zum Stab an einem Knotenblech (2026-12-23): eine Verbindung
 hat eine vierte Art, mit dem Stahl des Stabs und einem eigenen Teil fuer
 ihre Masse. Einer alten Datei fehlen sie: ihre Verbindungen bleiben, was
 sie sind.
+
+### kurze_stirnplatten
+
+```python
+def kurze_stirnplatten(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zur kurzen Stirnplatte (2026-12-23): eine Verbindung hat
+eine fuenfte Art, mit einem eigenen Teil fuer ihre Masse. Einer alten Datei
+fehlt er: ihre Verbindungen bleiben, was sie sind.
 
 ### angegebene_datenfassung
 

@@ -93,4 +93,5 @@ SAETZE: Dict[str, str] = {
     "Was angeschlossen wird": "Ce qui est assemblé",
     "Welcher Schenkel am Blech liegt": "Quel côté est contre [Blech:le]",
     "Worauf die Kraft des Stabs liegt": "Sur quoi passe la force [Stab:du]",
+    "Woran die Platte geschraubt ist": "À quoi [Stirnplatte:le] est boulonnée",
 }

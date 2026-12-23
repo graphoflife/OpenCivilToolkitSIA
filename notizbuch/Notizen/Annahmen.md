@@ -1755,6 +1755,19 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     L 45 × 45 × 4.5 weicht der Schwerpunkt um 0.07 mm ab.
   - **Nicht gerechnet** sind das Knicken des Stabs und des Blechs, der Gurt an
     der Naht und der Platz für den Schlüssel.
+- Die kurze Stirnplatte, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **V verteilt sich gleichmässig** auf alle Schrauben, und jede Hälfte der
+    Platte trägt V/2 mit dem Hebelarm vom Steg bis zur Mitte der Schrauben.
+  - **Der Steg des Trägers** trägt V nur über die Höhe der Platte,
+    gleichmässig verteilt.
+  - **Der Steg des tragenden Bauteils** reisst durch beide Lochreihen, über die
+    Höhe der Platte gerechnet.
+  - **Die Mutter** braucht 0.9 · d neben Steg und Naht; das ist ihr halbes
+    Eckmass, nicht der Platz für den Schlüssel.
+  - **Weich** heisst die Platte bis zur Dicke 0.5 · d. Das ist ein Hinweis, kein
+    Nachweis.
+  - **Offen** bleiben Zug, und an einem Steg auch Druck. **Nicht gerechnet** ist
+    das Kippen des Trägers.
 - Das Schlitzblech, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Stabdübel in der Kraft schräg zur Faser:** die Lochleibungsfestigkeit
     und das Verschiebungsmodul gehen zwischen längs und quer geradlinig über,

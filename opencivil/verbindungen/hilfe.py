@@ -61,6 +61,54 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "stirnplatte": {
+        "bauteile": {
+            "zeilen": [
+                [T("Träger"), T("was angeschlossen wird, ein I-Profil")],
+                [T("Tragendes Bauteil"), T("die Stütze oder der Hauptträger, ein I-Profil mit eigenem "
+                                           "Stahl")],
+            ],
+        },
+        "schrauben": {
+            "zeilen": [
+                [T("Üblich"), T("M16 bis M24 in 8.8, das Gewinde in der Scherfuge, beidseits des "
+                                "Stegs gleich viele")],
+                [T("Gewinde"), T("die Schraube schert durch ihr Gewinde: der kleinere Querschnitt "
+                                 "zählt")],
+                [T("Schaft"), T("die Fuge liegt im glatten Schaft; das muss auf der Baustelle "
+                                "stimmen")],
+            ],
+        },
+        "abstaende": {
+            "zeilen": [
+                [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner als "
+                                         "die Mindestabstände: ein zu kleiner steht im Bild rot")],
+                ["w", T("von Spalte zu Spalte, über den Steg. Die Muttern brauchen Platz neben Steg "
+                        "und Naht, am Flansch einer Stütze auch neben deren Ausrundung")],
+                ["p_1", T("von Schraube zu Schraube, übereinander")],
+                ["e_1, e_2", T("von der Schraube zum Rand der Platte: oben und unten, und zur "
+                               "Seite")],
+            ],
+        },
+        "blech": {
+            "zeilen": [
+                [T("Höhe"), T("die Platte ist so hoch, wie die Schrauben mit ihren Randabständen es "
+                              "brauchen, und lässt die Flansche frei")],
+                [T("Dicke"), T("dünn ist gut: die Platte biegt sich, und der Träger kann sich "
+                               "verdrehen")],
+                ["a", T("die Dicke der Naht, nicht ihre Schenkellänge; sie liegt auf beiden Seiten "
+                        "des Stegs")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte am Ende des Trägers")],
+                ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
+                ["N", T("die Normalkraft, Zug ist positiv. Druck geht durch Kontakt; Zug biegt die "
+                        "Platte, und dafür gibt die Norm keine Formel: der Nachweis bleibt offen")],
+            ],
+        },
+    },
     "knotenblech": {
         "stab": {
             "zeilen": [

@@ -7,6 +7,36 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-23 · Verbindungen, vierter Teil b) – die kurze Stirnplatte
+
+Neu unter «Stahl–Stahl»: ein Träger mit einer Platte am Ende, nur an seinen Steg
+geschweisst und mit zwei Spalten Schrauben an eine Stütze oder einen Hauptträger
+geschraubt. Beispiel: ein IPE 300 aus S235, Platte 190 × 200 × 10 mm, sechs M20
+8.8, Naht 4 mm. Von Hand gerechnet tragen die Schrauben 564 kN, die Lochwand 534 kN,
+die Platte durch ihre Löcher 401 kN, die Naht 340 kN und der Steg neben der Naht
+183.5 kN; so steht es in den Tests.
+
+Warum so gebaut:
+
+- **Der Steg ist massgebend, nicht die Schrauben.** Er trägt V nur über die Höhe
+  der Platte. Wer mehr braucht, macht die Platte höher.
+- **V geht gleichmässig auf alle Schrauben,** weil die Kraft in der Fuge liegt:
+  anders als beim Fahnenblech haben sie kein Moment. Das Moment vom Steg zu
+  den Schrauben trägt die Platte in ihrer Ebene.
+- **Zug bleibt offen.** Er biegt die Platte, und die Schrauben bekommen
+  Hebelkräfte; eine Formel dafür steht in SN EN 1993-1-8. Druck geht an einem
+  Flansch durch Kontakt; an einem Steg biegt auch er ihn quer und bleibt offen,
+  wie beim Fahnenblech.
+- **Der Platz der Muttern** wird geprüft: stehen die Spalten zu nah am Steg,
+  nennt die App das kleinste w.
+- **Zwei Hinweise,** die kein Nachweis sind: eine Platte, dicker als der halbe
+  Schraubendurchmesser, ist nicht mehr weich, und eine Naht, schwächer als der
+  Steg, reisst vor ihm.
+- **Datenfassung 23:** dazu kommt die fünfte Art mit ihren Massen. Alte
+  Dateien rechnen gleich.
+
+---
+
 ## 2026-12-23 · Verbindungen, vierter Teil a) – ein Stab an einem Knotenblech
 
 Neu unter «Stahl–Stahl»: der Stab eines Verbands oder Fachwerks, ein Winkel oder

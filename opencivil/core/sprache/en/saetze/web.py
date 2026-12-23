@@ -576,4 +576,10 @@ SAETZE: Dict[str, str] = {
         (
             "The dash-dotted line is the [Systemlinie:sg]. At the rearmost [Schraube:sg] the "
             "[Knotenblech:sg] carries over the width {b}."),
+    "Am meisten bekommt eine Schraube in «{name}»: {F}.":
+        "[Schraube:A] receives the most in “{name}”: {F}.",
+    "Die Platte ist {b} breit und kragt neben dem Steg {a} bis zu den Schrauben aus.":
+        (
+            "The [Stirnplatte:sg] is {b} wide and extends {a} beside the [Steg:sg] up to the "
+            "[Schraube:pl]."),
 }

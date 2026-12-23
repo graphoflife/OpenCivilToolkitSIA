@@ -199,6 +199,10 @@ def beispiel() -> Projekt:
     # Knotenblech -- grün; am knappsten sind die Schrauben.
     strebe = projekt.verbindung(T("Verband am Knotenblech"), art="knotenblech")
     strebe.kombination("GZT", V=0.0, N=130.0)
+    # Und ein Träger mit kurzer Stirnplatte an derselben Stütze wie der erste --
+    # grün; am knappsten ist sein Steg neben der Naht.
+    platte = projekt.verbindung(T("Träger mit Stirnplatte"), art="stirnplatte")
+    platte.kombination("GZT", V=150.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

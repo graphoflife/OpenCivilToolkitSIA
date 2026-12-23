@@ -1090,4 +1090,168 @@ SAETZE: Dict[str, str] = {
         (
             "{stab} on both sides of [Knotenblech:a] of {t:.0f} mm, with {n} [Schraube:pl] "
             "{schraube} in a row, in double [Schub:sg]."),
+    "Abstand der beiden Spalten, quer zum Steg":
+        "Spacing of the two vertical lines of [Schraube:pl], across the [Steg:sg]",
+    "Beidseits des Stegs, über die ganze Höhe der Platte":
+        "On both sides of the [Steg:sg], over the full height of the [Stirnplatte:sg]",
+    (
+        "Der {traeger} passt mit seiner Platte nicht zwischen die Flansche des {profil}: dort sind"
+        " {platz:.0f} mm frei, er braucht {breit:.0f} mm."):
+        (
+            "The {traeger} with its [Stirnplatte:sg] does not fit between the [Flansch:pl] of the "
+            "{profil}: {platz:.0f} mm are free there, it needs {breit:.0f} mm."),
+    "Dicke der Kehlnaht, auf jeder Seite des Stegs":
+        "Throat thickness of the [Kehlnaht:sg], on each side of the [Steg:sg]",
+    "Dicke der Stirnplatte": "Thickness of the [Stirnplatte:sg]",
+    "Die Muttern haben neben dem Steg keinen Platz: w muss mindestens {ab:.0f} mm sein.":
+        "The nuts have no room beside the [Steg:sg]: w must be at least {ab:.0f} mm.",
+    (
+        "Die Naht ist schwächer als der Steg: erst ab a = {voll:.1f} mm fliesst der Steg vor ihr. "
+        "Verdreht sich der Träger stark, reisst sie zuerst."):
+        (
+            "The [Naht:sg] is weaker than the [Steg:sg]: only from a = {voll:.1f} mm does the "
+            "[Steg:sg] yield before it. If the [Träger:sg] rotates strongly, the [Naht:sg] tears "
+            "first."),
+    (
+        "Die Platte ist dicker als der halbe Durchmesser der Schrauben: sie biegt sich wenig, und "
+        "der Anschluss spannt den Träger etwas ein. Bis {bis:.0f} mm bleibt er weich."):
+        (
+            "The [Stirnplatte:sg] is thicker than half the diameter of the [Schraube:pl]: it bends"
+            " little, and the connection restrains the [Träger:sg] somewhat. Up to {bis:.0f} mm it"
+            " stays flexible."),
+    (
+        "Die Platte ist nur am Steg geschweisst und biegt sich, wenn sich der Träger verdreht: das"
+        " Gelenk liegt an ihr. V verteilt sich gleichmässig auf alle Schrauben."):
+        (
+            "The [Stirnplatte:sg] is welded only to the [Steg:sg] and bends when the [Träger:sg] "
+            "rotates: the [Gelenk:sg] lies at it. V is distributed evenly over all [Schraube:pl]."),
+    "Die Platte liegt am Flansch, die Schrauben sitzen beidseits des Stegs der Stütze":
+        (
+            "The [Stirnplatte:sg] lies against the [Flansch:sg], the [Schraube:pl] sit on both "
+            "sides of the [Steg:sg] of the [Stütze:sg]"),
+    "Die Platte liegt am Steg, zwischen den Flanschen der Stütze":
+        (
+            "The [Stirnplatte:sg] lies against the [Steg:sg], between the [Flansch:pl] of the "
+            "[Stütze:sg]"),
+    "Die Platte liegt am Steg, zwischen den Flanschen des Hauptträgers":
+        (
+            "The [Stirnplatte:sg] lies against the [Steg:sg], between the [Flansch:pl] of the main"
+            " [Träger:sg]"),
+    (
+        "Die Platte sitzt {versatz:.0f} mm neben der Achse des Trägers: eine Normalkraft bringt "
+        "dazu das Moment N · {versatz:.0f} mm in Steg und Naht."):
+        (
+            "The [Stirnplatte:sg] sits {versatz:.0f} mm off the [Achse:sg] of the [Träger:sg]: "
+            "[Normalkraft:a] therefore adds the [Moment:sg] N · {versatz:.0f} mm in the [Steg:sg] "
+            "and the [Naht:sg]."),
+    "Dünn genug, dass sie sich biegt und der Träger sich verdrehen kann: 8 bis 12 mm sind üblich":
+        "Thin enough to bend so that the [Träger:sg] can rotate: 8 to 12 mm are usual",
+    "Höhe der Platte": "Height of the [Stirnplatte:sg]",
+    (
+        "Im Flansch des {profil} bleiben neben den Schrauben {rand:.0f} mm bis zum Rand, nötig "
+        "sind {ab:.0f} mm ({stelle})."):
+        (
+            "In the [Flansch:sg] of the {profil}, {rand:.0f} mm remain beside the [Schraube:pl] up"
+            " to the [Rand:sg]; {ab:.0f} mm are needed ({stelle})."),
+    (
+        "Jede Hälfte der Platte trägt V/2 vom Steg zu ihren Schrauben, mit dem Moment V/2 · b_a in"
+        " ihrer Ebene."):
+        (
+            "Each half of the [Stirnplatte:sg] carries V/2 from the [Steg:sg] to its "
+            "[Schraube:pl], with the [Moment:sg] V/2 · b_a in its plane."),
+    "Kippen des Trägers: die Platte hält ihn nur, wo sie sitzt.":
+        "[Kippen:Sg] of the [Träger:sg]: the [Stirnplatte:sg] holds it only where it sits.",
+    "M in der Platte [kNm]": "M in the [Stirnplatte:sg] [kNm]",
+    "M16 bis M24 in 8.8, das Gewinde in der Scherfuge, beidseits des Stegs gleich viele":
+        (
+            "M16 to M24 in 8.8, with the thread in the [Schub:sg] plane, the same number on both "
+            "sides of the [Steg:sg]"),
+    "Platte und Naht": "[Stirnplatte:Sg] and [Naht:sg]",
+    "Rand seitlich": "Side [Rand:sg]",
+    "Randabstand in der Platte oben und unten":
+        "[Rand:Sg] distance in the [Stirnplatte:sg] at the top and bottom",
+    "Randabstand in der Platte zur Seite": "[Rand:Sg] distance in the [Stirnplatte:sg] to the side",
+    "Schrauben übereinander, je Seite des Stegs":
+        "[Schraube:Pl] one above the other, per side of the [Steg:sg]",
+    "Schub durch beide Lochreihen": "[Schub:Sg] through both lines of holes",
+    "So weit, dass Schraube und Schlüssel neben Steg, Naht und Ausrundung Platz haben":
+        (
+            "Far enough apart that [Schraube:sg] and wrench have room beside [Steg:sg], [Naht:sg] "
+            "and root fillet"),
+    "Steg des Hauptträgers": "[Steg:Sg] of the main [Träger:sg]",
+    "Stirnplatte": "[Stirnplatte:Sg]",
+    "Vom Steg zu den Schrauben einer Seite": "From the [Steg:sg] to the [Schraube:pl] on one side",
+    "Von der Oberkante des Trägers zur Platte":
+        "From the top [Kante:sg] of the [Träger:sg] to the [Stirnplatte:sg]",
+    (
+        "Zug biegt die Platte und zieht an den Schrauben, mit Hebelkräften dazu – dafür gibt die "
+        "SIA 263 keine Formel, und das ist hier nicht geprüft."):
+        (
+            "Tension bends the [Stirnplatte:sg] and pulls on the [Schraube:pl], with prying forces"
+            " on top – SIA 263 gives no formula for that, and it is not verified here."),
+    "beidseits reisst ein Block aus, unter V": "a block tears out on both sides, under V",
+    "die Dicke der Naht, nicht ihre Schenkellänge; sie liegt auf beiden Seiten des Stegs":
+        (
+            "the throat thickness of the [Naht:sg], not its leg length; it lies on both sides of "
+            "the [Steg:sg]"),
+    (
+        "die Platte ist so hoch, wie die Schrauben mit ihren Randabständen es brauchen, und lässt "
+        "die Flansche frei"):
+        (
+            "the [Stirnplatte:sg] is as high as the [Schraube:pl] with their [Rand:sg] distances "
+            "need, and leaves the [Flansch:pl] free"),
+    "dünn ist gut: die Platte biegt sich, und der Träger kann sich verdrehen":
+        "thin is good: the [Stirnplatte:sg] bends, and the [Träger:sg] can rotate",
+    "im Steg des Trägers neben der Naht":
+        "in the [Steg:sg] of the [Träger:sg] beside the [Naht:sg]",
+    "in der Platte neben dem Steg": "in the [Stirnplatte:sg] beside the [Steg:sg]",
+    "von Schraube zu Schraube, übereinander":
+        "from [Schraube:sg] to [Schraube:sg], one above the other",
+    (
+        "von Spalte zu Spalte, über den Steg. Die Muttern brauchen Platz neben Steg und Naht, am "
+        "Flansch einer Stütze auch neben deren Ausrundung"):
+        (
+            "from one vertical line to the other, across the [Steg:sg]. The nuts need room beside "
+            "[Steg:sg] and [Naht:sg], and on the [Flansch:sg] of [Stütze:a] also beside its root "
+            "fillet"),
+    "von der Schraube zum Rand der Platte: oben und unten, und zur Seite":
+        (
+            "from the [Schraube:sg] to the [Rand:sg] of the [Stirnplatte:sg]: at the top and "
+            "bottom, and to the side"),
+    (
+        "{traeger} an {tragend}, {anschluss}: eine kurze Stirnplatte mit 2 × {n} Schrauben "
+        "{schraube}, einschnittig."):
+        (
+            "{traeger} to {tragend}, {anschluss}: a short [Stirnplatte:sg] with 2 × {n} "
+            "[Schraube:pl] {schraube}, in single [Schub:sg]."),
+    "Über den Steg": "Across the [Steg:sg]",
+    "Blick auf die Platte": "[Ansicht:Sg] of the [Stirnplatte:sg]",
+    "Druck geht durch Kontakt vom Steg über die Platte in das tragende Bauteil.":
+        (
+            "Compression passes by contact from the [Steg:sg] through the [Stirnplatte:sg] into "
+            "the supporting [Bauteil:sg]."),
+    (
+        "Gelenkig: eine Platte am Ende des Trägers, nur an seinen Steg geschweisst und an Stütze "
+        "oder Hauptträger geschraubt"):
+        (
+            "Pinned: [Stirnplatte:a] on the [Träger:sg], welded only to its [Steg:sg] and bolted "
+            "to [Stütze:a] or main [Träger:sg]"),
+    (
+        "die Normalkraft, Zug ist positiv. Druck geht durch Kontakt; Zug biegt die Platte, und "
+        "dafür gibt die Norm keine Formel: der Nachweis bleibt offen"):
+        (
+            "the [Normalkraft:sg], tension is positive. Compression passes by contact; tension "
+            "bends the [Stirnplatte:sg], and the [Norm:sg] gives no formula for that: the "
+            "[Nachweis:sg] stays open"),
+    "Normalkraft an der Stirnplatte": "[Normalkraft:Sg] at the [Stirnplatte:sg]",
+    (
+        "Druck biegt den Steg des tragenden Bauteils quer – dafür gibt die SIA 263 keine Formel, "
+        "und das ist hier nicht geprüft."):
+        (
+            "Compression bends the [Steg:sg] of the supporting [Bauteil:sg] transversely – SIA 263"
+            " gives no formula for that, and it is not verified here."),
+    "Ein zweiter Träger auf der anderen Seite des Stegs: der Steg bekommt dann beide Querkräfte.":
+        (
+            "A second [Träger:sg] on the other side of the [Steg:sg]: the [Steg:sg] then receives "
+            "both [Querkraft:pl]."),
 }

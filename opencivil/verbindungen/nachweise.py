@@ -257,6 +257,8 @@ class Lochriss(Verbindungsnachweis):
         N = w.kraft("N_Ed", "N_{Ed}", max(s.N, 0.0))
         orte: List[Ausnuetzung] = []
         for blech in gruppe.bleche:
+            if not blech.risse:
+                continue
             v = summe(p, w, f"{blech.index},net", [
                 (_je_blech(p, w, E, blech), self._schwaechster(e, p, w, b, blech, quer))
                 for E, quer in ((V, True), (N, False)) if E.groesse.si > NICHTS])
@@ -379,7 +381,8 @@ class Blechspannung(Verbindungsnachweis):
                 p.titel(satzanfang(schnitt.ort), ebene=4)
             orte.append(Ausnuetzung(schnitt.ort, self._schnitt(e, p, w, schnitt, s)))
         ausgang = massgebend(orte)
-        if ausgang.ausgang.erfuellt and any(s.N < -NICHTS for _, s in paare):
+        if ausgang.ausgang.erfuellt and any(
+                schnitt.knickt and s.N < -NICHTS for schnitt, s in paare):
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
                 "Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft."))
         return ausgang if paare[0][0].ort else Fallausgang(
@@ -493,5 +496,30 @@ class Stegschub(Verbindungsnachweis):
         return Fallausgang(ausgang=v, begruendung=T("Im Steg beidseits des Blechs."))
 
 
-#: Alle Nachweise, in der Folge ihrer Herleitung.
+class Stirnkraft(Verbindungsnachweis):
+    """
+    Eine Normalkraft quer zu einer Stirnplatte. Zug biegt sie, und die
+    Schrauben bekommen Hebelkräfte dazu; an einem Steg biegt auch Druck ihn
+    quer. Beides verlangt die SIA 263 zu erfassen, gibt aber keine Formel.
+    Druck auf den Flansch einer Stütze geht durch Kontakt in deren Steg.
+    """
+
+    THEMA = T("Normalkraft an der Stirnplatte")
+    ART = "Ft"
+    FELD = "stirnkraft"
+
+    def fall(self, e, p, w, b, wirkung) -> Fallausgang:
+        N = wirkung.naht.N
+        if N > NICHTS:
+            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
+                "Zug biegt die Platte und zieht an den Schrauben, mit Hebelkräften dazu – dafür "
+                "gibt die SIA 263 keine Formel, und das ist hier nicht geprüft."))
+        if N < -NICHTS and b.form.anschluss.am_steg:
+            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
+                "Druck biegt den Steg des tragenden Bauteils quer – dafür gibt die SIA 263 keine "
+                "Formel, und das ist hier nicht geprüft."))
+        return OHNE
+
+
+#: Die Nachweise eines Fahnenblechs, in der Folge ihrer Herleitung.
 NACHWEISE = (Abscheren, Lochleibung, Lochriss, Blechspannung, Kehlnaht, Stegschub)

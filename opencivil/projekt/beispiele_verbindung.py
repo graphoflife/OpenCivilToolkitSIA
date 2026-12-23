@@ -24,8 +24,8 @@ def verbindungen(p: Projekt) -> None:
     Druck: das Knicken des Blechs ist nicht geprüft, und mit dem Gelenk in den
     Schrauben auch die Biegung im Steg der Stütze nicht. Ein
     Anschluss mit zu wenigen und zu dünnen Schrauben. Und einer, dessen
-    Schrauben zu nah am Rand stehen. Danach die Stäbe an
-    Knotenblechen (:func:`_knotenbleche`), die Schlitzbleche
+    Schrauben zu nah am Rand stehen. Danach die Stirnplatten
+    (:func:`_stirnplatten`), die Stäbe an Knotenblechen (:func:`_knotenbleche`), die Schlitzbleche
     (:func:`_schlitzbleche`) und die Stützenfüsse (:func:`_stuetzenfuesse`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
@@ -57,9 +57,38 @@ def verbindungen(p: Projekt) -> None:
     eng = p.verbindung(T("Zu nah am Rand"),
                        fahnenblech={"schrauben": {"abstaende": "eigene", "e_2": 20.0}})
     eng.kombination(T("Volle Last"), V=60.0)
+    _stirnplatten(p)
     _knotenbleche(p)
     _schlitzbleche(p)
     _stuetzenfuesse(p)
+
+
+def _stirnplatten(p: Projekt) -> None:
+    """
+    Ein Nebenträger am Steg eines Hauptträgers, die Platte über der Mitte und
+    dick, mit Druck, der den Steg quer biegt: das bleibt offen. Einer mit
+    Druck und mit Zug am Flansch: nur der Zug bleibt offen. Einer mit zu
+    dünner Platte und zu wenigen Schrauben. Und einer, dessen Schrauben so
+    nah am Steg stehen, dass die Muttern keinen Platz haben.
+    """
+    neben = p.verbindung(T("Stirnplatte am Hauptträger"), art="stirnplatte", traeger="IPE 300",
+                         tragend="IPE 500", stirnplatte={
+                             "anschluss": "traegersteg", "lage": "eigene", "a_o": 35.0, "t": 15.0,
+                             "a": 3.0, "schrauben": {"abstaende": "eigene", "w": 100.0, "p_1": 55.0,
+                                                     "e_1": 35.0, "e_2": 35.0, "fuge": "schaft"}})
+    neben.kombination(T("Volle Last"), V=110.0)
+    neben.kombination(T("Mit Wind"), V=80.0, N=-25.0)
+
+    zug = p.verbindung(T("Stirnplatte mit Zug"), art="stirnplatte", tragend="HEB 260")
+    zug.kombination(T("Volle Last"), V=110.0, N=-30.0)
+    zug.kombination(T("Mit Wind"), V=90.0, N=30.0)
+
+    p.verbindung(T("Zu dünne Stirnplatte"), art="stirnplatte", stirnplatte={
+        "t": 5.0, "a": 3.0, "schrauben": {"groesse": "M12", "klasse": "4.6", "reihen": 2}},
+    ).kombination(T("Volle Last"), V=160.0)
+
+    p.verbindung(T("Kein Platz für die Muttern"), art="stirnplatte", stirnplatte={
+        "schrauben": {"w": 70.0}}).kombination(T("Volle Last"), V=60.0)
 
 
 def _knotenbleche(p: Projekt) -> None:
