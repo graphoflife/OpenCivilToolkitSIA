@@ -1,6 +1,6 @@
 # Beispiel
 
-632 Berechnungen ausgeführt, 806 Werte bestimmt.
+656 Berechnungen ausgeführt, 828 Werte bestimmt.
 
 ## Herleitung
 
@@ -226,6 +226,12 @@ $$
 
 $$
 f_{v,d} = 1.8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Druckfestigkeit quer zur Faser** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
+
+$$
+f_{c,90,d} = 1.9\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 ### Flüssigkeit: Wasser
@@ -8837,6 +8843,300 @@ $$
 
 Keine Einwirkung → kein Nachweis.
 
+### Stütze auf Schwelle: Stütze auf der Schwelle
+
+**Breite der Stütze, quer zur Schwelle**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Tiefe der Stütze, längs der Schwelle**
+
+$$
+h = 140\,\mathrm{mm}
+$$
+
+**Breite der Schwelle**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Höhe der Schwelle**
+
+$$
+h_2 = 140\,\mathrm{mm}
+$$
+
+**Vorholz der Schwelle links der Stütze**
+
+$$
+v_l = 200\,\mathrm{mm}
+$$
+
+**Vorholz der Schwelle rechts der Stütze**
+
+$$
+v_r = 200\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+Stütze 140 × 140 mm aus GL24h auf einer Schwelle 140 × 140 mm aus GL24h. N wirkt in der Achse der Stütze.
+
+#### Nicht geprüft
+
+Die Stütze selbst, auch ihr Knicken.
+
+Was die Stütze seitlich hält, und eine Kraft, die sie abhebt.
+
+Was unter der Schwelle liegt.
+
+Ermüdung, Erdbeben und Brand.
+
+### Druck zwischen den Hölzern
+
+#### Druck zwischen den Hölzern – GZT
+
+##### Die Schwelle
+
+**Druckfestigkeit quer zur Faser, mit Vorholz auf beiden Seiten** *(SIA 265:2012, Tabelle 7)*
+
+$$
+f_{c,90,d} = 2.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was die Kontaktfläche trägt, quer zur Faser gedrückt** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 49\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+F_{Ed} = 40\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 49\,\mathrm{kN}
+$$
+
+##### Die Stirn der Stütze
+
+**Was die Stirn trägt, längs der Faser gedrückt** *(SIA 265:2012, 6.9.1.1)*
+
+$$
+\begin{aligned}
+  R_{c,0,d} &= 0.8 \cdot \eta_w \cdot f_{c,0,d} \cdot b_K \cdot l_K \\
+  &= 0.8 \cdot 1 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} \\
+  &= 227.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+F_{Ed} = 40\,\mathrm{kN} \quad \le \quad R_{c,0,d} = 227.4\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fc90,\text{GZT}} = \frac{R_{c,90,d}}{F_{Ed}} = \frac{49\,\mathrm{kN}}{40\,\mathrm{kN}} = 1.23 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Trägerauflager: Träger auf dem Unterzug
+
+**Breite des Trägers**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Höhe des Trägers**
+
+$$
+h = 240\,\mathrm{mm}
+$$
+
+**Auflagerlänge, längs des Trägers**
+
+$$
+l = 140\,\mathrm{mm}
+$$
+
+**Überstand des Trägers über das Auflager hinaus**
+
+$$
+ü = 0\,\mathrm{mm}
+$$
+
+**Breite des Unterzugs, längs des Trägers**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Höhe des Unterzugs**
+
+$$
+h_2 = 280\,\mathrm{mm}
+$$
+
+**Vorholz des Unterzugs auf der einen Seite des Trägers**
+
+$$
+v_l = 400\,\mathrm{mm}
+$$
+
+**Vorholz des Unterzugs auf der anderen Seite des Trägers**
+
+$$
+v_r = 400\,\mathrm{mm}
+$$
+
+**Tiefe der Ausklinkung**
+
+$$
+\Delta h = 40\,\mathrm{mm}
+$$
+
+**Vom Rand des Auflagers bis zur Ecke der Ausklinkung**
+
+$$
+s = 10\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+Träger 140 × 240 mm aus GL24h, 140 mm aufgelegt auf einen Unterzug 140 × 280 mm aus GL24h. V ist die ganze Kraft, die er hier abgibt.
+
+#### Nicht geprüft
+
+Der Träger selbst, auch sein Kippen am Auflager.
+
+Die Biegung im Rest des Trägers an der Ecke der Ausklinkung.
+
+Was den Träger seitlich hält, und eine Kraft, die ihn abhebt.
+
+Der Unterzug selbst.
+
+Ermüdung, Erdbeben und Brand.
+
+### Druck zwischen den Hölzern
+
+#### Druck zwischen den Hölzern – GZT
+
+##### Der Träger
+
+**Druckfestigkeit quer zur Faser, am Ende eines Trägers** *(SIA 265:2012, Tabelle 7)*
+
+$$
+f_{c,90,d} = 2.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was die Kontaktfläche trägt, quer zur Faser gedrückt** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 49\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+F_{Ed} = 20\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 49\,\mathrm{kN}
+$$
+
+##### Der Unterzug
+
+**Druckfestigkeit quer zur Faser, mit Vorholz auf beiden Seiten** *(SIA 265:2012, Tabelle 7)*
+
+$$
+f_{c,90,d} = 2.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was die Kontaktfläche trägt, quer zur Faser gedrückt** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 49\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+F_{Ed} = 20\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 49\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fc90,\text{GZT}} = \frac{R_{c,90,d}}{F_{Ed}} = \frac{49\,\mathrm{kN}}{20\,\mathrm{kN}} = 2.45 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Querkraft an der Ausklinkung
+
+#### Querkraft an der Ausklinkung – GZT
+
+**Höhe, die über dem Auflager bleibt**
+
+$$
+h_{ef} = h - \Delta h = 240\,\mathrm{mm} - 40\,\mathrm{mm} = 200\,\mathrm{mm}
+$$
+
+**Von der Auflagerkraft bis zur Ecke der Ausklinkung**
+
+$$
+c = \frac{l}{2} + s = \frac{140\,\mathrm{mm}}{2} + 10\,\mathrm{mm} = 80\,\mathrm{mm}
+$$
+
+**Festwert der Holzart** *(SIA 265:2012, Tabelle 12)*
+
+$$
+\Delta h_0 = 45\,\mathrm{mm}
+$$
+
+**Minderung, weil die Ecke das Holz quer zur Faser aufreisst** *(SIA 265:2012, Tabelle 12, (58))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left[1;\ \frac{\sqrt{\frac{\Delta h_0}{h}}}{\sqrt{\frac{h_{ef}}{h} - \left(\frac{h_{ef}}{h}\right)^{2}} + 0.8 \cdot \frac{c}{h} \cdot \sqrt{\frac{h}{h_{ef}} - \left(\frac{h_{ef}}{h}\right)^{2}}}\right] \\
+  &= \min\left[1;\ \frac{\sqrt{\frac{45\,\mathrm{mm}}{240\,\mathrm{mm}}}}{\sqrt{\frac{200\,\mathrm{mm}}{240\,\mathrm{mm}} - \left(\frac{200\,\mathrm{mm}}{240\,\mathrm{mm}}\right)^{2}} + 0.8 \cdot \frac{80\,\mathrm{mm}}{240\,\mathrm{mm}} \cdot \sqrt{\frac{240\,\mathrm{mm}}{200\,\mathrm{mm}} - \left(\frac{200\,\mathrm{mm}}{240\,\mathrm{mm}}\right)^{2}}}\right] \\
+  &= 0.77
+\end{aligned}
+$$
+
+**Querkraft, die der Rest des Trägers trägt** *(SIA 265:2012, 5.2.2.1, (57))*
+
+$$
+\begin{aligned}
+  V_{Rd} &= \frac{\eta_w \cdot k_{red} \cdot f_{v,d} \cdot b \cdot h_{ef}}{1.5} \\
+  &= \frac{1 \cdot 0.77 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 200\,\mathrm{mm}}{1.5} \\
+  &= 25.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Querkraft gegen Schubwiderstand**
+
+$$
+V_{Ed} = 20\,\mathrm{kN} \quad \le \quad V_{Rd} = 25.9\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fv90,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{25.9\,\mathrm{kN}}{20\,\mathrm{kN}} = 1.29 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
 ### Grundbruch: Fundament Stütze
 
 **Reibungswinkel, charakteristisch, «Kies, sandig»**
@@ -16887,6 +17187,46 @@ $$
 f_{h,2,\alpha,k} = f_{h,2,0,k} + \left(f_{h,2,90,k} - f_{h,2,0,k}\right) \cdot \frac{\alpha_2}{90^{\circ}}
 $$
 
+### Druck zwischen den Hölzern
+
+**Was die Kontaktfläche trägt, quer zur Faser gedrückt** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K
+$$
+
+**Was die Stirn trägt, längs der Faser gedrückt** *(SIA 265:2012, 6.9.1.1)*
+
+$$
+R_{c,0,d} = 0.8 \cdot \eta_w \cdot f_{c,0,d} \cdot b_K \cdot l_K
+$$
+
+### Querkraft an der Ausklinkung
+
+**Höhe, die über dem Auflager bleibt**
+
+$$
+h_{ef} = h - \Delta h
+$$
+
+**Von der Auflagerkraft bis zur Ecke der Ausklinkung**
+
+$$
+c = \frac{l}{2} + s
+$$
+
+**Minderung, weil die Ecke das Holz quer zur Faser aufreisst** *(SIA 265:2012, Tabelle 12, (58))*
+
+$$
+k_{red} = \min\left[1;\ \frac{\sqrt{\frac{\Delta h_0}{h}}}{\sqrt{\frac{h_{ef}}{h} - \left(\frac{h_{ef}}{h}\right)^{2}} + 0.8 \cdot \frac{c}{h} \cdot \sqrt{\frac{h}{h_{ef}} - \left(\frac{h_{ef}}{h}\right)^{2}}}\right]
+$$
+
+**Querkraft, die der Rest des Trägers trägt** *(SIA 265:2012, 5.2.2.1, (57))*
+
+$$
+V_{Rd} = \frac{\eta_w \cdot k_{red} \cdot f_{v,d} \cdot b \cdot h_{ef}}{1.5}
+$$
+
 ### Fundament
 
 **Reibungswinkel, Bemessungswert** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -18299,6 +18639,43 @@ $$
 
 > **Hinweis:** Querzug im Holz – GZT: Keine Einwirkung → kein Nachweis.
 
+### Stütze auf der Schwelle
+
+**Angaben zur Verbindung**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 140\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 140\,\mathrm{mm} \qquad v_l = 200\,\mathrm{mm} \qquad v_r = 200\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $N_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: |
+| GZT | $-40.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Druck zwischen den Hölzern | GZT | $R_{c,90,d} = 49.0\,\mathrm{kN}$ | $F_{Ed} = 40.0\,\mathrm{kN}$ | $1.23$ |
+
+### Träger auf dem Unterzug
+
+**Angaben zur Verbindung**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 240\,\mathrm{mm} \qquad l = 140\,\mathrm{mm} \qquad ü = 0\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 280\,\mathrm{mm} \qquad v_l = 400\,\mathrm{mm} \qquad v_r = 400\,\mathrm{mm} \qquad \Delta h = 40\,\mathrm{mm} \qquad s = 10\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: |
+| GZT | $20.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Druck zwischen den Hölzern | GZT | $R_{c,90,d} = 49.0\,\mathrm{kN}$ | $F_{Ed} = 20.0\,\mathrm{kN}$ | $2.45$ |
+| Querkraft an der Ausklinkung | GZT | $V_{Rd} = 25.9\,\mathrm{kN}$ | $V_{Ed} = 20.0\,\mathrm{kN}$ | $1.29$ |
+
 ### Fundament Stütze
 
 **Angaben zum Fundament**
@@ -18826,6 +19203,7 @@ Alle geführten Nachweise sind erfüllt.
 | Tiefe der Sohle unter Terrain | $t$ | $1$ | m | Vorgabe |
 | Tiefe des höchsten Grundwasserspiegels unter Terrain | $t_1$ | $1$ | m | Vorgabe |
 | Bemessungswert der Druckfestigkeit in Faserrichtung | $f_{c,0,d}$ | $14.5$ | N/mm² | Vorgabe |
+| Bemessungswert der Druckfestigkeit quer zur Faser | $f_{c,90,d}$ | $1.9$ | N/mm² | Vorgabe |
 | Bemessungswert der Biegefestigkeit | $f_{m,d}$ | $16$ | N/mm² | Vorgabe |
 | Bemessungswert der Zugfestigkeit in Faserrichtung | $f_{t,0,d}$ | $12$ | N/mm² | Vorgabe |
 | Bemessungswert der Schubfestigkeit | $f_{v,d}$ | $1.8$ | N/mm² | Vorgabe |
@@ -19233,6 +19611,27 @@ Alle geführten Nachweise sind erfüllt.
 | Erfüllungsgrad Bolzen im Holz – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.58$ |  | berechnet |
 | Reihen übereinander | $n_1$ | $2$ |  | Vorgabe |
 | Hintereinander, längs der Faser | $n_2$ | $2$ |  | Vorgabe |
+| Breite der Stütze, quer zur Schwelle | $b$ | $140$ | mm | Vorgabe |
+| Breite der Schwelle | $b_2$ | $140$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Tiefe der Stütze, längs der Schwelle | $h$ | $140$ | mm | Vorgabe |
+| Höhe der Schwelle | $h_2$ | $140$ | mm | Vorgabe |
+| Erfüllungsgrad Druck zwischen den Hölzern – GZT | $\alpha_{Fc90,\text{GZT}}$ | $1.23$ |  | berechnet |
+| Vorholz der Schwelle links der Stütze | $v_l$ | $200$ | mm | Vorgabe |
+| Vorholz der Schwelle rechts der Stütze | $v_r$ | $200$ | mm | Vorgabe |
+| Breite des Trägers | $b$ | $140$ | mm | Vorgabe |
+| Breite des Unterzugs, längs des Trägers | $b_2$ | $140$ | mm | Vorgabe |
+| Tiefe der Ausklinkung | $\Delta h$ | $40$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Höhe des Trägers | $h$ | $240$ | mm | Vorgabe |
+| Höhe des Unterzugs | $h_2$ | $280$ | mm | Vorgabe |
+| Auflagerlänge, längs des Trägers | $l$ | $140$ | mm | Vorgabe |
+| Erfüllungsgrad Querkraft an der Ausklinkung – GZT | $\alpha_{Fv90,\text{GZT}}$ | $1.29$ |  | berechnet |
+| Erfüllungsgrad Druck zwischen den Hölzern – GZT | $\alpha_{Fc90,\text{GZT}}$ | $2.45$ |  | berechnet |
+| Vom Rand des Auflagers bis zur Ecke der Ausklinkung | $s$ | $10$ | mm | Vorgabe |
+| Überstand des Trägers über das Auflager hinaus | $ü$ | $0$ | mm | Vorgabe |
+| Vorholz des Unterzugs auf der einen Seite des Trägers | $v_l$ | $400$ | mm | Vorgabe |
+| Vorholz des Unterzugs auf der anderen Seite des Trägers | $v_r$ | $400$ | mm | Vorgabe |
 | Abstand untereinander, längs der Faser | $a_1$ | $85$ | mm | Vorgabe |
 | Abstand der Reihen quer zur Faser | $a_2$ | $50$ | mm | Vorgabe |
 | Von der vordersten Spalte bis zum Hirnholz | $a_3$ | $85$ | mm | Vorgabe |

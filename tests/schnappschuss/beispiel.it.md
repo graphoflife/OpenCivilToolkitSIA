@@ -1,6 +1,6 @@
 # Beispiel
 
-632 calcoli eseguiti, 806 valori determinati.
+656 calcoli eseguiti, 828 valori determinati.
 
 ## Sviluppo
 
@@ -226,6 +226,12 @@ $$
 
 $$
 f_{v,d} = 1.8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Valore di dimensionamento della resistenza alla compressione perpendicolare alla fibratura** *(SIA 265:2012, 3.3.2, tabella 6; 3.4.2.2, tabella 7)*
+
+$$
+f_{c,90,d} = 1.9\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 ### Liquido: Acqua
@@ -8837,6 +8843,300 @@ $$
 
 Nessun’azione → nessuna verifica.
 
+### Pilastro su dormiente: Pilastro sul dormiente
+
+**Larghezza del pilastro, trasversalmente al dormiente**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Profondità del pilastro, lungo il dormiente**
+
+$$
+h = 140\,\mathrm{mm}
+$$
+
+**Larghezza del dormiente**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Altezza del dormiente**
+
+$$
+h_2 = 140\,\mathrm{mm}
+$$
+
+**Sporgenza del dormiente a sinistra del pilastro**
+
+$$
+v_l = 200\,\mathrm{mm}
+$$
+
+**Sporgenza del dormiente a destra del pilastro**
+
+$$
+v_r = 200\,\mathrm{mm}
+$$
+
+**Coefficiente di umidità del legno** *(SIA 265:2012, 3.2.1.3, tabella 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Forma
+
+Pilastro 140 × 140 mm in GL24h su un dormiente 140 × 140 mm in GL24h. N agisce nell’asse del pilastro.
+
+#### Non verificato
+
+Il pilastro stesso, compresa la sua instabilità flessionale.
+
+Ciò che trattiene lateralmente il pilastro, e una forza che lo solleva.
+
+Ciò che sta sotto il dormiente.
+
+Fatica, terremoto e incendio.
+
+### Compressione tra i legni
+
+#### Compressione tra i legni – GZT
+
+##### Il dormiente
+
+**Resistenza alla compressione perpendicolare alla fibratura, con una sporgenza su entrambi i lati** *(SIA 265:2012, tabella 7)*
+
+$$
+f_{c,90,d} = 2.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ciò che porta la superficie di contatto, compressa perpendicolarmente alla fibratura** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 49\,\mathrm{kN}
+$$
+
+**Compressione contro resistenza**
+
+$$
+F_{Ed} = 40\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 49\,\mathrm{kN}
+$$
+
+##### La testa del pilastro
+
+**Ciò che porta la testa, compressa lungo la fibratura** *(SIA 265:2012, 6.9.1.1)*
+
+$$
+\begin{aligned}
+  R_{c,0,d} &= 0.8 \cdot \eta_w \cdot f_{c,0,d} \cdot b_K \cdot l_K \\
+  &= 0.8 \cdot 1 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} \\
+  &= 227.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Compressione contro resistenza**
+
+$$
+F_{Ed} = 40\,\mathrm{kN} \quad \le \quad R_{c,0,d} = 227.4\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fc90,\text{GZT}} = \frac{R_{c,90,d}}{F_{Ed}} = \frac{49\,\mathrm{kN}}{40\,\mathrm{kN}} = 1.23 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Appoggio della trave: Trave sulla trave ribassata
+
+**Larghezza della trave**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Altezza della trave**
+
+$$
+h = 240\,\mathrm{mm}
+$$
+
+**Lunghezza d’appoggio, lungo la trave**
+
+$$
+l = 140\,\mathrm{mm}
+$$
+
+**Sporgenza della trave oltre l’appoggio**
+
+$$
+ü = 0\,\mathrm{mm}
+$$
+
+**Larghezza della trave ribassata, lungo la trave**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Altezza della trave ribassata**
+
+$$
+h_2 = 280\,\mathrm{mm}
+$$
+
+**Sporgenza della trave ribassata da un lato della trave**
+
+$$
+v_l = 400\,\mathrm{mm}
+$$
+
+**Sporgenza della trave ribassata dall’altro lato della trave**
+
+$$
+v_r = 400\,\mathrm{mm}
+$$
+
+**Profondità della scantonatura**
+
+$$
+\Delta h = 40\,\mathrm{mm}
+$$
+
+**Dal bordo dell’appoggio all’angolo della scantonatura**
+
+$$
+s = 10\,\mathrm{mm}
+$$
+
+**Coefficiente di umidità del legno** *(SIA 265:2012, 3.2.1.3, tabella 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Forma
+
+Trave 140 × 240 mm in GL24h, appoggiata per 140 mm su una trave ribassata 140 × 280 mm in GL24h. V è tutta la forza che trasmette qui.
+
+#### Non verificato
+
+La trave stessa, compreso il suo ribaltamento all’appoggio.
+
+La flessione nella parte restante della trave all’angolo della scantonatura.
+
+Ciò che trattiene lateralmente la trave, e una forza che la solleva.
+
+La trave ribassata stessa.
+
+Fatica, terremoto e incendio.
+
+### Compressione tra i legni
+
+#### Compressione tra i legni – GZT
+
+##### La trave
+
+**Resistenza alla compressione perpendicolare alla fibratura, all’estremità di una trave** *(SIA 265:2012, tabella 7)*
+
+$$
+f_{c,90,d} = 2.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ciò che porta la superficie di contatto, compressa perpendicolarmente alla fibratura** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 49\,\mathrm{kN}
+$$
+
+**Compressione contro resistenza**
+
+$$
+F_{Ed} = 20\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 49\,\mathrm{kN}
+$$
+
+##### La trave ribassata
+
+**Resistenza alla compressione perpendicolare alla fibratura, con una sporgenza su entrambi i lati** *(SIA 265:2012, tabella 7)*
+
+$$
+f_{c,90,d} = 2.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ciò che porta la superficie di contatto, compressa perpendicolarmente alla fibratura** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 49\,\mathrm{kN}
+$$
+
+**Compressione contro resistenza**
+
+$$
+F_{Ed} = 20\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 49\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fc90,\text{GZT}} = \frac{R_{c,90,d}}{F_{Ed}} = \frac{49\,\mathrm{kN}}{20\,\mathrm{kN}} = 2.45 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Forza di taglio alla scantonatura
+
+#### Forza di taglio alla scantonatura – GZT
+
+**Altezza che resta sopra l’appoggio**
+
+$$
+h_{ef} = h - \Delta h = 240\,\mathrm{mm} - 40\,\mathrm{mm} = 200\,\mathrm{mm}
+$$
+
+**Dalla reazione d’appoggio all’angolo della scantonatura**
+
+$$
+c = \frac{l}{2} + s = \frac{140\,\mathrm{mm}}{2} + 10\,\mathrm{mm} = 80\,\mathrm{mm}
+$$
+
+**Costante della specie legnosa** *(SIA 265:2012, tabella 12)*
+
+$$
+\Delta h_0 = 45\,\mathrm{mm}
+$$
+
+**Riduzione, perché l’angolo fende il legno perpendicolarmente alla fibratura** *(SIA 265:2012, tabella 12, (58))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left[1;\ \frac{\sqrt{\frac{\Delta h_0}{h}}}{\sqrt{\frac{h_{ef}}{h} - \left(\frac{h_{ef}}{h}\right)^{2}} + 0.8 \cdot \frac{c}{h} \cdot \sqrt{\frac{h}{h_{ef}} - \left(\frac{h_{ef}}{h}\right)^{2}}}\right] \\
+  &= \min\left[1;\ \frac{\sqrt{\frac{45\,\mathrm{mm}}{240\,\mathrm{mm}}}}{\sqrt{\frac{200\,\mathrm{mm}}{240\,\mathrm{mm}} - \left(\frac{200\,\mathrm{mm}}{240\,\mathrm{mm}}\right)^{2}} + 0.8 \cdot \frac{80\,\mathrm{mm}}{240\,\mathrm{mm}} \cdot \sqrt{\frac{240\,\mathrm{mm}}{200\,\mathrm{mm}} - \left(\frac{200\,\mathrm{mm}}{240\,\mathrm{mm}}\right)^{2}}}\right] \\
+  &= 0.77
+\end{aligned}
+$$
+
+**Forza di taglio portata dalla parte restante della trave** *(SIA 265:2012, 5.2.2.1, (57))*
+
+$$
+\begin{aligned}
+  V_{Rd} &= \frac{\eta_w \cdot k_{red} \cdot f_{v,d} \cdot b \cdot h_{ef}}{1.5} \\
+  &= \frac{1 \cdot 0.77 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 200\,\mathrm{mm}}{1.5} \\
+  &= 25.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Forza di taglio contro resistenza a taglio**
+
+$$
+V_{Ed} = 20\,\mathrm{kN} \quad \le \quad V_{Rd} = 25.9\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fv90,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{25.9\,\mathrm{kN}}{20\,\mathrm{kN}} = 1.29 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -16887,6 +17187,46 @@ $$
 f_{h,2,\alpha,k} = f_{h,2,0,k} + \left(f_{h,2,90,k} - f_{h,2,0,k}\right) \cdot \frac{\alpha_2}{90^{\circ}}
 $$
 
+### Compressione tra i legni
+
+**Ciò che porta la superficie di contatto, compressa perpendicolarmente alla fibratura** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K
+$$
+
+**Ciò che porta la testa, compressa lungo la fibratura** *(SIA 265:2012, 6.9.1.1)*
+
+$$
+R_{c,0,d} = 0.8 \cdot \eta_w \cdot f_{c,0,d} \cdot b_K \cdot l_K
+$$
+
+### Forza di taglio alla scantonatura
+
+**Altezza che resta sopra l’appoggio**
+
+$$
+h_{ef} = h - \Delta h
+$$
+
+**Dalla reazione d’appoggio all’angolo della scantonatura**
+
+$$
+c = \frac{l}{2} + s
+$$
+
+**Riduzione, perché l’angolo fende il legno perpendicolarmente alla fibratura** *(SIA 265:2012, tabella 12, (58))*
+
+$$
+k_{red} = \min\left[1;\ \frac{\sqrt{\frac{\Delta h_0}{h}}}{\sqrt{\frac{h_{ef}}{h} - \left(\frac{h_{ef}}{h}\right)^{2}} + 0.8 \cdot \frac{c}{h} \cdot \sqrt{\frac{h}{h_{ef}} - \left(\frac{h_{ef}}{h}\right)^{2}}}\right]
+$$
+
+**Forza di taglio portata dalla parte restante della trave** *(SIA 265:2012, 5.2.2.1, (57))*
+
+$$
+V_{Rd} = \frac{\eta_w \cdot k_{red} \cdot f_{v,d} \cdot b \cdot h_{ef}}{1.5}
+$$
+
 ### Fondazione
 
 **Angolo di attrito interno, valore di dimensionamento** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -18299,6 +18639,43 @@ $$
 
 > **Nota:** Trazione perpendicolare alla fibratura nel legno – GZT: Nessun’azione → nessuna verifica.
 
+### Pilastro sul dormiente
+
+**Dati del collegamento**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 140\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 140\,\mathrm{mm} \qquad v_l = 200\,\mathrm{mm} \qquad v_r = 200\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $N_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: |
+| GZT | $-40.0$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compressione tra i legni | GZT | $R_{c,90,d} = 49.0\,\mathrm{kN}$ | $F_{Ed} = 40.0\,\mathrm{kN}$ | $1.23$ |
+
+### Trave sulla trave ribassata
+
+**Dati del collegamento**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 240\,\mathrm{mm} \qquad l = 140\,\mathrm{mm} \qquad ü = 0\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 280\,\mathrm{mm} \qquad v_l = 400\,\mathrm{mm} \qquad v_r = 400\,\mathrm{mm} \qquad \Delta h = 40\,\mathrm{mm} \qquad s = 10\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $V_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: |
+| GZT | $20.0$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compressione tra i legni | GZT | $R_{c,90,d} = 49.0\,\mathrm{kN}$ | $F_{Ed} = 20.0\,\mathrm{kN}$ | $2.45$ |
+| Forza di taglio alla scantonatura | GZT | $V_{Rd} = 25.9\,\mathrm{kN}$ | $V_{Ed} = 20.0\,\mathrm{kN}$ | $1.29$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -18826,6 +19203,7 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Profondità del piano di posa della fondazione sotto il terreno | $t$ | $1$ | m | Valore predefinito |
 | Profondità del livello della falda più alto sotto il terreno | $t_1$ | $1$ | m | Valore predefinito |
 | Valore di dimensionamento della resistenza alla compressione parallela alla fibratura | $f_{c,0,d}$ | $14.5$ | N/mm² | Valore predefinito |
+| Valore di dimensionamento della resistenza alla compressione perpendicolare alla fibratura | $f_{c,90,d}$ | $1.9$ | N/mm² | Valore predefinito |
 | Valore di dimensionamento della resistenza alla flessione | $f_{m,d}$ | $16$ | N/mm² | Valore predefinito |
 | Valore di dimensionamento della resistenza alla trazione parallela alla fibratura | $f_{t,0,d}$ | $12$ | N/mm² | Valore predefinito |
 | Valore di dimensionamento della resistenza al taglio | $f_{v,d}$ | $1.8$ | N/mm² | Valore predefinito |
@@ -19233,6 +19611,27 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità Bulloni nel legno – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.58$ |  | calcolato |
 | Spinotti sovrapposti | $n_1$ | $2$ |  | Valore predefinito |
 | Uno dietro l’altro, parallelamente alla fibratura | $n_2$ | $2$ |  | Valore predefinito |
+| Larghezza del pilastro, trasversalmente al dormiente | $b$ | $140$ | mm | Valore predefinito |
+| Larghezza del dormiente | $b_2$ | $140$ | mm | Valore predefinito |
+| Coefficiente di umidità del legno | $\eta_w$ | $1$ |  | Valore predefinito |
+| Profondità del pilastro, lungo il dormiente | $h$ | $140$ | mm | Valore predefinito |
+| Altezza del dormiente | $h_2$ | $140$ | mm | Valore predefinito |
+| Grado di conformità Compressione tra i legni – GZT | $\alpha_{Fc90,\text{GZT}}$ | $1.23$ |  | calcolato |
+| Sporgenza del dormiente a sinistra del pilastro | $v_l$ | $200$ | mm | Valore predefinito |
+| Sporgenza del dormiente a destra del pilastro | $v_r$ | $200$ | mm | Valore predefinito |
+| Larghezza della trave | $b$ | $140$ | mm | Valore predefinito |
+| Larghezza della trave ribassata, lungo la trave | $b_2$ | $140$ | mm | Valore predefinito |
+| Profondità della scantonatura | $\Delta h$ | $40$ | mm | Valore predefinito |
+| Coefficiente di umidità del legno | $\eta_w$ | $1$ |  | Valore predefinito |
+| Altezza della trave | $h$ | $240$ | mm | Valore predefinito |
+| Altezza della trave ribassata | $h_2$ | $280$ | mm | Valore predefinito |
+| Lunghezza d’appoggio, lungo la trave | $l$ | $140$ | mm | Valore predefinito |
+| Grado di conformità Forza di taglio alla scantonatura – GZT | $\alpha_{Fv90,\text{GZT}}$ | $1.29$ |  | calcolato |
+| Grado di conformità Compressione tra i legni – GZT | $\alpha_{Fc90,\text{GZT}}$ | $2.45$ |  | calcolato |
+| Dal bordo dell’appoggio all’angolo della scantonatura | $s$ | $10$ | mm | Valore predefinito |
+| Sporgenza della trave oltre l’appoggio | $ü$ | $0$ | mm | Valore predefinito |
+| Sporgenza della trave ribassata da un lato della trave | $v_l$ | $400$ | mm | Valore predefinito |
+| Sporgenza della trave ribassata dall’altro lato della trave | $v_r$ | $400$ | mm | Valore predefinito |
 | Distanza tra loro, parallelamente alla fibratura | $a_1$ | $85$ | mm | Valore predefinito |
 | Distanza da una fila all’altra, perpendicolarmente alla fibratura | $a_2$ | $50$ | mm | Valore predefinito |
 | Dalla prima colonna di spinotti al legno di testa | $a_3$ | $85$ | mm | Valore predefinito |

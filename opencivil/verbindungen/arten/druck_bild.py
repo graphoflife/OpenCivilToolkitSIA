@@ -1,0 +1,100 @@
+"""
+opencivil/verbindungen/arten/druck_bild.py -- Ansicht und Schnitt, wo Holz auf Holz drückt.
+
+VERANTWORTUNG:
+Aus den Formen von :mod:`.schwelle` und :mod:`.holzauflager` das Bild in den
+Wörtern von :mod:`opencivil.verbindungen.zeichnung`: oben die Ansicht, darunter
+der Schnitt durch die Fuge. Gerechnet wird hier nichts.
+
+ACHSEN:
+In mm. Die Fuge liegt auf der Höhe null.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, List
+
+from opencivil.core.sprache import T
+from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht
+
+if TYPE_CHECKING:
+    from opencivil.verbindungen.arten import holzauflager, schwelle as _schwelle
+
+#: Wie weit ein Holz weitergezeichnet ist, das weitergeht, mal seiner Höhe.
+WEITER = 1.2
+
+#: Wie dick die Fläche gezeichnet ist, die drückt, mm.
+FUGE = 6.0
+
+
+def _fuge(s: Sicht, von: float, bis: float) -> None:
+    s.rechteck(Rolle.WIRKSAM, (von, bis), (-FUGE / 2.0, FUGE / 2.0))
+
+
+def schwelle(f: "_schwelle.Form") -> List[Sicht]:
+    mm = 1e3
+    b, h, b_2, h_2, v_l, v_r = (x * mm for x in (f.b, f.h, f.b_2, f.h_2, f.v_l, f.v_r))
+    hoch = WEITER * h
+    ansicht = Sicht(T("Ansicht"))
+    ansicht.rechteck(Rolle.LASCHE, (-h / 2.0 - v_l, h / 2.0 + v_r), (-h_2, 0.0))
+    ansicht.rechteck(Rolle.HOLZ, (-h / 2.0, h / 2.0), (0.0, hoch))
+    _fuge(ansicht, -h / 2.0, h / 2.0)
+    ansicht.linie(Rolle.ACHSE, (0.0, -h_2), (0.0, hoch))
+    ansicht.masse = [Mass("h_2", -h_2, 0.0, True), Mass("h", -h / 2.0, h / 2.0, False),
+                     *([Mass("v_l", -h / 2.0 - v_l, -h / 2.0, False)] if v_l else []),
+                     *([Mass("v_r", h / 2.0, h / 2.0 + v_r, False)] if v_r else [])]
+    schnitt = Sicht(T("Schnitt quer zur Schwelle"))
+    schnitt.rechteck(Rolle.LASCHE, (-b_2 / 2.0, b_2 / 2.0), (-h_2, 0.0))
+    schnitt.rechteck(Rolle.HOLZ, (-b / 2.0, b / 2.0), (0.0, hoch))
+    _fuge(schnitt, -f.b_K * mm / 2.0, f.b_K * mm / 2.0)
+    schnitt.masse = [Mass("b_2", -b_2 / 2.0, b_2 / 2.0, False), Mass("b", -b / 2.0, b / 2.0, False, 1)]
+    return [ansicht, schnitt]
+
+
+def auflager(f: "holzauflager.Form") -> List[Sicht]:
+    mm = 1e3
+    b, h, l, ue, dh, s = (x * mm for x in (f.b, f.h, f.l, f.ue, f.dh, f.s))
+    ende, ecke, kerbe = l + s + WEITER * h, l + s, f.kerbe
+    unterzug = f.b_S is None
+    tief = f.h_2 * mm if unterzug else WEITER * h
+    # Mit einer Ausklinkung unten hängt der Rest des Trägers unter die Fuge.
+    unten = -dh if kerbe and kerbe.unten else 0.0
+    oben = unten + h
+
+    ansicht = Sicht(T("Ansicht"))
+    # Der Unterzug darf breiter sein als das Auflager: der Rest steht unter dem Überstand vor.
+    breit = f.b_2 * mm if unterzug else l
+    ansicht.rechteck(Rolle.LASCHE, (l - breit, l), (-tief, 0.0))
+    if kerbe is None:
+        umriss = [(-ue, 0.0), (ende, 0.0), (ende, h), (-ue, h)]
+    elif kerbe.unten:
+        umriss = [(-ue, 0.0), (ecke, 0.0), (ecke, unten), (ende, unten), (ende, oben), (-ue, oben)]
+    else:
+        umriss = [(-ue, 0.0), (ende, 0.0), (ende, h), (ecke, h), (ecke, h - dh), (-ue, h - dh)]
+    ansicht.flaeche(Rolle.HOLZ, umriss)
+    _fuge(ansicht, 0.0, l)
+    # ü und s sind kurz: eine Reihe tiefer liegen ihre Zahlen nicht auf der von l.
+    ansicht.masse = [Mass("h", unten, oben, True, 1 if kerbe else 0),
+                     Mass("l", 0.0, l, False), *([Mass("ü", -ue, 0.0, False, 1)] if ue else [])]
+    if kerbe:
+        ansicht.masse.append(Mass("Δh", unten, 0.0, True) if kerbe.unten else
+                             Mass("Δh", h - dh, h, True))
+        if s:
+            ansicht.masse.append(Mass("s", l, ecke, False, 1))
+    if unterzug:
+        ansicht.masse.append(Mass("h_2", -tief, 0.0, True, 2 if kerbe else 0))
+
+    schnitt = Sicht(T("Schnitt quer zum Träger"))
+    if unterzug:
+        v_l, v_r = f.v_l * mm, f.v_r * mm
+        schnitt.rechteck(Rolle.LASCHE, (-b / 2.0 - v_l, b / 2.0 + v_r), (-tief, 0.0))
+        schnitt.masse = [*([Mass("v_l", -b / 2.0 - v_l, -b / 2.0, False)] if v_l else []),
+                         *([Mass("v_r", b / 2.0, b / 2.0 + v_r, False)] if v_r else [])]
+    else:
+        b_S = f.b_S * mm
+        schnitt.rechteck(Rolle.LASCHE, (-b_S / 2.0, b_S / 2.0), (-tief, 0.0))
+        schnitt.masse = [Mass("b_S", -b_S / 2.0, b_S / 2.0, False, 1)]
+    schnitt.rechteck(Rolle.HOLZ, (-b / 2.0, b / 2.0), (0.0, h - dh))
+    _fuge(schnitt, -f.b_K * mm / 2.0, f.b_K * mm / 2.0)
+    schnitt.masse.append(Mass("b", -b / 2.0, b / 2.0, False))
+    return [ansicht, schnitt]

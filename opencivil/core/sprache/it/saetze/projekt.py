@@ -2673,4 +2673,27 @@ SAETZE: Dict[str, str] = {
             "[Druckstrebe:Un] a 45° sta accanto [Balken:al] e spinge con 25 kN. C’è una sola "
             "superficie di [Schub:sg], e la forza agisce accanto [Achse:al]. Soddisfatto."),
     "Strebe am Träger": "[Druckstrebe:Sg] [Balken:sul]",
+    "Abstand l_1": "Distanza l_1",
+    "Abstand l_2": "Distanza l_2",
+    "Abstand s": "Distanza s",
+    "Auflagerlänge l": "Lunghezza d’appoggio l",
+    "Breite b_S": "Larghezza b_S",
+    "Schwelle, die sich eindrücken darf": "[Schwelle:Sg] che può schiacciarsi",
+    "Stütze am Ende der Schwelle": "[Stütze:Sg] all’estremità [Schwelle:del]",
+    "Stütze auf Schwelle": "[Stütze:Sg] su [Schwelle:sg]",
+    "Stütze auf der Schwelle": "[Stütze:Sg] [Schwelle:sul]",
+    "Tiefe h": "Profondità h",
+    "Tiefe Δh": "Profondità Δh",
+    "Träger auf dem Unterzug": "[Träger:Sg] [Balken:sul] ribassata",
+    "Träger auf einer Stütze": "[Träger:Sg] su [Stütze:un]",
+    "Trägerauflager": "[Auflager:Sg] [Träger:del]",
+    "Verstärkte Ausklinkung": "[Ausklinkung:Sg] rinforzata",
+    "Vorholz v_l": "Sporgenza v_l",
+    "Vorholz v_r": "Sporgenza v_r",
+    "Zu tiefe Ausklinkung": "[Ausklinkung:Sg] troppo profonda",
+    "die Kombination «{name}» hat eine Normalkraft von {N:g} kN – diese Verbindung trägt keine":
+        (
+            "la combinazione «{name}» ha [Normalkraft:un] di {N:g} kN – questo collegamento non ne"
+            " porta"),
+    "Überstand ü": "Sporgenza ü",
 }

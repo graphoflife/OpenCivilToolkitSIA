@@ -1727,4 +1727,288 @@ SAETZE: Dict[str, str] = {
         "Che i [Holz:pl] girino attorno al proprio [Achse:sg], perché sono affiancati.",
     "Abstand der Reihen, quer zur Faser des Stabs":
         "Distanza tra una fila e l’altra, perpendicolare alla fibratura [Stab:del]",
+    (
+        "Am Material «{name}» ist f_c,90,d auf {ist:.2f} N/mm² geändert. Das zählt hier nicht: für"
+        " diese Lage gilt der Wert der Norm für {sorte}."):
+        (
+            "[Material:Nel] «{name}» f_c,90,d è stato modificato a {ist:.2f} N/mm². Qui non conta:"
+            " per questa posizione vale il valore [Norm:del] per {sorte}."),
+    "Auf der Seite des Auflagers: an der Ecke reisst der Träger quer zur Faser auf":
+        (
+            "Dal lato [Auflager:del]: [Ecke:al] [Träger:il] si fende perpendicolarmente alla "
+            "fibratura"),
+    "Auf der anderen Seite: das Auflager drückt die Ecke zusammen":
+        "Dall’altro lato: [Auflager:il] comprime [Ecke:il]",
+    "Auflager": "[Auflager:Sg]",
+    "Auflager bis Ecke": "[Auflager:Dal] [Ecke:al]",
+    "Auflagerlänge": "Lunghezza d’appoggio",
+    "Auflagerlänge, längs des Trägers": "Lunghezza d’appoggio, lungo [Träger:il]",
+    "Beiwert für die Lage der Fläche": "Coefficiente per la posizione della superficie",
+    "Bis zum nächsten Träger": "Fino [Träger:al] più vicina",
+    "Bis zur nächsten Fläche": "Fino alla superficie più vicina",
+    "Bis zur nächsten Stütze": "Fino [Stütze:al] più vicino",
+    "Breite der Schwelle": "Larghezza [Schwelle:del]",
+    "Breite der Stütze, quer zum Träger": "Larghezza [Stütze:del], trasversalmente [Träger:al]",
+    "Breite der Stütze, quer zur Schwelle": "Larghezza [Stütze:del], trasversalmente [Schwelle:al]",
+    "Breite des Trägers": "Larghezza [Träger:del]",
+    "Breite des Unterzugs, längs des Trägers":
+        "Larghezza [Balken:del] ribassata, lungo [Träger:il]",
+    "Darf grösser sein": "Può essere maggiore",
+    (
+        "Der Träger kann höchstens auf der ganzen Breite des Unterzugs aufliegen: {ist:.0f} mm "
+        "Auflagerlänge auf {bis:.0f} mm."):
+        (
+            "[Träger:Il] può appoggiare al massimo su tutta la larghezza [Balken:del] ribassata: "
+            "{ist:.0f} mm di lunghezza d’appoggio su {bis:.0f} mm."),
+    "Der Träger liegt mit seiner ganzen Höhe auf": "[Träger:Il] appoggia con tutta la sua altezza",
+    "Der Träger selbst, auch sein Kippen am Auflager.":
+        "[Träger:Il] stessa, compreso il suo ribaltamento [Auflager:al].",
+    "Der Unterzug selbst.": "[Balken:Il] ribassata stessa.",
+    "Die Ausklinkung ist so tief wie der Träger hoch: es bleibt nichts übrig.":
+        "[Ausklinkung:Il] è profonda quanto [Träger:il] è alta: non resta nulla.",
+    "Die Biegung im Rest des Trägers an der Ecke der Ausklinkung.":
+        "[Biegung:Il] nella parte restante [Träger:del] [Ecke:al] [Ausklinkung:del].",
+    (
+        "Die Norm rechnet eine Ausklinkung nur bis zur halben Trägerhöhe und bis zu einem Abstand "
+        "c von 0.4 · h ({stelle}): hier c = {c:.0f} mm, erlaubt sind {bis:.0f} mm."):
+        (
+            "[Norm:Il] tratta [Ausklinkung:un] solo fino a metà dell’altezza [Träger:del] e fino a"
+            " una distanza c di 0.4 · h ({stelle}): qui c = {c:.0f} mm, sono ammessi {bis:.0f} mm."),
+    "Die Stirn einer Stütze aus Holz: sie wird längs der Faser gedrückt":
+        "L’estremità di [Stütze:un] di [Holz:sg]: è compressa lungo la fibratura",
+    (
+        "Diese Kraft hebt den Träger ab: das braucht eine Verankerung, und die ist hier nicht "
+        "geprüft."):
+        "Questa forza solleva [Träger:il]: serve [Verankerung:un], che qui non è controllato.",
+    "Druck zwischen den Hölzern": "Compressione tra i [Holz:pl]",
+    "Druckfestigkeit quer zur Faser für dieses Verfahren":
+        "[Druckfestigkeit:Sg] perpendicolare alla fibratura per questo [Verfahren:sg]",
+    "Druckfestigkeit quer zur Faser, am Ende eines Trägers":
+        "[Druckfestigkeit:Sg] perpendicolare alla fibratura, all’estremità di [Träger:un]",
+    "Druckfestigkeit quer zur Faser, mit Vorholz auf beiden Seiten":
+        (
+            "[Druckfestigkeit:Sg] perpendicolare alla fibratura, con una sporgenza su entrambi i "
+            "lati"),
+    "Ein Holz, das quer zum Träger durchläuft: auch es wird quer zur Faser gedrückt":
+        (
+            "[Holz:Un] che passa trasversalmente [Träger:al]: anch’esso è compresso "
+            "perpendicolarmente alla fibratura"),
+    (
+        "Ein Träger aus Holz liegt auf einem Unterzug oder einer Stütze, mit oder ohne "
+        "Ausklinkung: für die Auflagerkraft"):
+        (
+            "[Träger:Un] di [Holz:sg] appoggia su [Balken:un] ribassata o [Stütze:un], con o senza"
+            " [Ausklinkung:sg]: per la reazione d’appoggio"),
+    "Eindrückung": "Schiacciamento",
+    "Eine Fläche, die in der Faser bis 30 mm weiter reicht, mit einem Beiwert":
+        (
+            "Una superficie che si estende fino a 30 mm in più lungo la fibratura, con un "
+            "coefficiente"),
+    "Eine Stütze aus Holz steht auf einem liegenden Holz und drückt es quer zur Faser: für Druck":
+        (
+            "[Stütze:Un] di [Holz:sg] sta su [Holz:un] orizzontale e lo comprime "
+            "perpendicolarmente alla fibratura: per la compressione"),
+    "Festwert der Holzart": "Costante della specie legnosa",
+    (
+        "Für Laubholz nennt die Norm keinen Beiwert ({stelle}): diese Ausklinkung braucht eine "
+        "Verstärkung."):
+        (
+            "Per le latifoglie [Norm:il] non indica alcun coefficiente ({stelle}): questa "
+            "[Ausklinkung:sg] richiede un rinforzo."),
+    "Grössere Eindrückungen des Holzes schaden dem Tragwerk nicht: das ist nachgewiesen.":
+        "Schiacciamenti maggiori [Holz:del] non danneggiano [Tragwerk:il]: è dimostrato.",
+    (
+        "Holz bricht quer zur Faser nicht, es drückt sich ein. Wo grössere Eindrückungen dem "
+        "Tragwerk nicht schaden, lässt die Norm mehr zu: das muss nachgewiesen sein"):
+        (
+            "[Holz:Il] non si rompe perpendicolarmente alla fibratura, si schiaccia. Dove "
+            "schiacciamenti maggiori non danneggiano [Tragwerk:il], [Norm:il] ammette di più: deve"
+            " essere dimostrato"),
+    "Höhe der Schwelle": "Altezza [Schwelle:del]",
+    "Höhe des Trägers": "Altezza [Träger:del]",
+    "Höhe des Unterzugs": "Altezza [Balken:del] ribassata",
+    "Höhe, die über dem Auflager bleibt": "Altezza che resta sopra [Auflager:il]",
+    "Keine Minderung: das Auflager drückt die Ecke zusammen":
+        "Nessuna riduzione: [Auflager:il] comprime [Ecke:il]",
+    "Keine Minderung: die Verstärkung nimmt den Querzug":
+        "Nessuna riduzione: il rinforzo assorbe [Querzug:il]",
+    "Keine|ausklinkung": "Nessuna",
+    "Klein halten": "Tenere piccolo",
+    "Lichter Abstand zum nächsten Träger auf dem Unterzug":
+        "Distanza libera [Träger:dal] più vicina [Balken:sul] ribassata",
+    "Lichter Abstand zur nächsten Kontaktfläche am Träger":
+        "Distanza libera dalla superficie di contatto più vicina [Träger:sul]",
+    "Lichter Abstand zur nächsten Stütze auf der Schwelle":
+        "Distanza libera [Stütze:dal] più vicino [Schwelle:sul]",
+    "Länge in der Faser, die mitträgt": "Lunghezza lungo la fibratura che collabora",
+    "Längs der Schwelle": "Lungo [Schwelle:il]",
+    "Minderung, weil die Ecke das Holz quer zur Faser aufreisst":
+        "Riduzione, perché [Ecke:il] fende [Holz:il] perpendicolarmente alla fibratura",
+    "Mit dem Anhang C": "Con l’appendice C",
+    "Mit den Tabellen 6 und 7": "Con le tabelle 6 e 7",
+    "Mit den gewöhnlichen Werten": "Con i valori consueti",
+    (
+        "Mit den höheren Werten: nur, wo nachgewiesen ist, dass grössere Eindrückungen dem "
+        "Tragwerk nicht schaden"):
+        (
+            "Con i valori più alti: solo dove è dimostrato che schiacciamenti maggiori non "
+            "danneggiano [Tragwerk:il]"),
+    (
+        "Neben der Fläche geht das Holz nicht auf beiden Seiten mindestens 100 mm weiter: es gilt "
+        "der allgemeine Wert."):
+        (
+            "Accanto alla superficie [Holz:il] non prosegue di almeno 100 mm su entrambi i lati: "
+            "vale il valore generale."),
+    "Quer zur Schwelle": "Trasversalmente [Schwelle:al]",
+    "Querkraft an der Ausklinkung": "[Querkraft:Sg] [Ausklinkung:al]",
+    "Querkraft, die der Rest des Trägers trägt":
+        "[Querkraft:Sg] portata dalla parte restante [Träger:del]",
+    "Querzug gegen Widerstand der Verstärkung": "[Querzug:Sg] contro [Widerstand:sg] del rinforzo",
+    "Schnitt quer zum Träger": "[Schnitt:Sg] trasversale [Träger:al]",
+    "Schnitt quer zur Schwelle": "[Schnitt:Sg] trasversale [Schwelle:al]",
+    "Schwelle": "[Schwelle:Sg]",
+    "So weit geht die Schwelle neben der Stütze weiter":
+        "Di quanto [Schwelle:il] prosegue accanto [Stütze:al]",
+    "Stirn": "Testa",
+    "Stütze quer zum Träger": "[Stütze:Sg] trasversalmente [Träger:al]",
+    (
+        "Stütze {b:.0f} × {h:.0f} mm aus {holz} auf einer Schwelle {b_2:.0f} × {h_2:.0f} mm aus "
+        "{holz_2}. N wirkt in der Achse der Stütze."):
+        (
+            "[Stütze:Sg] {b:.0f} × {h:.0f} mm in {holz} su [Schwelle:un] {b_2:.0f} × {h_2:.0f} mm "
+            "in {holz_2}. N agisce [Achse:nel] [Stütze:del]."),
+    "Tiefe der Ausklinkung": "Profondità [Ausklinkung:del]",
+    "Tiefe der Stütze, längs der Schwelle": "Profondità [Stütze:del], lungo [Schwelle:il]",
+    (
+        "Träger {b:.0f} × {h:.0f} mm aus {holz}, {l:.0f} mm aufgelegt auf eine {b_S:.0f} mm breite"
+        " Stütze aus {holz_2}. V ist die ganze Kraft, die er hier abgibt."):
+        (
+            "[Träger:Sg] {b:.0f} × {h:.0f} mm in {holz}, appoggiata per {l:.0f} mm su [Stütze:un] "
+            "largo {b_S:.0f} mm in {holz_2}. V è tutta la forza che trasmette qui."),
+    (
+        "Träger {b:.0f} × {h:.0f} mm aus {holz}, {l:.0f} mm aufgelegt auf einen Unterzug {b_2:.0f}"
+        " × {h_2:.0f} mm aus {holz_2}. V ist die ganze Kraft, die er hier abgibt."):
+        (
+            "[Träger:Sg] {b:.0f} × {h:.0f} mm in {holz}, appoggiata per {l:.0f} mm su [Balken:un] "
+            "ribassata {b_2:.0f} × {h_2:.0f} mm in {holz_2}. V è tutta la forza che trasmette qui."),
+    "Unterlage": "Poggia su",
+    "Unterzug": "[Balken:Sg] ribassata",
+    "Unterzug, Breite": "[Balken:Sg] ribassata, larghezza",
+    "Unterzug, Höhe": "[Balken:Sg] ribassata, altezza",
+    "Unterzug, Vorholz links": "[Balken:Sg] ribassata, sporgenza a sinistra",
+    "Unterzug, Vorholz rechts": "[Balken:Sg] ribassata, sporgenza a destra",
+    "Vom Rand der Fläche bis zum Ende des Trägers":
+        "[Rand:Dal] della superficie all’estremità [Träger:del]",
+    "Vom Rand des Auflagers bis zur Ecke der Ausklinkung":
+        "[Rand:Dal] [Auflager:del] [Ecke:al] [Ausklinkung:del]",
+    "Von der Auflagerkraft bis zur Ecke der Ausklinkung":
+        "Dalla reazione d’appoggio [Ecke:al] [Ausklinkung:del]",
+    "Vorholz": "Sporgenza",
+    "Vorholz der Schwelle links der Stütze": "Sporgenza [Schwelle:del] a sinistra [Stütze:del]",
+    "Vorholz der Schwelle rechts der Stütze": "Sporgenza [Schwelle:del] a destra [Stütze:del]",
+    "Vorholz des Unterzugs auf der anderen Seite des Trägers":
+        "Sporgenza [Balken:del] ribassata dall’altro lato [Träger:del]",
+    "Vorholz des Unterzugs auf der einen Seite des Trägers":
+        "Sporgenza [Balken:del] ribassata da un lato [Träger:del]",
+    "Vorholz links": "Sporgenza a sinistra",
+    "Vorholz rechts": "Sporgenza a destra",
+    "Was den Träger seitlich hält, und eine Kraft, die ihn abhebt.":
+        "Ciò che trattiene lateralmente [Träger:il], e una forza che la solleva.",
+    "Was die Kontaktfläche trägt, quer zur Faser gedrückt":
+        "Ciò che porta la superficie di contatto, compressa perpendicolarmente alla fibratura",
+    "Was die Stirn trägt, längs der Faser gedrückt":
+        "Ciò che porta la testa, compressa lungo la fibratura",
+    "Was die Stütze seitlich hält, und eine Kraft, die sie abhebt.":
+        "Ciò che trattiene lateralmente [Stütze:il], e una forza che lo solleva.",
+    "Was die Verstärkung quer zur Faser halten muss":
+        "Ciò che il rinforzo deve trattenere perpendicolarmente alla fibratura",
+    "Was die wirksame Fläche trägt, quer zur Faser gedrückt":
+        "Ciò che porta la superficie efficace, compressa perpendicolarmente alla fibratura",
+    "Was unter der Schwelle liegt.": "Ciò che sta sotto [Schwelle:il].",
+    (
+        "Wie die Verstärkung eingebaut ist: dicht an der Ecke und mindestens über 70 % der "
+        "Trägerhöhe."):
+        (
+            "Come è posato il rinforzo: vicino [Ecke:al] e su almeno il 70 % dell’altezza "
+            "[Träger:del]."),
+    "Zug hebt die Stütze ab: das braucht eine Verankerung, und die ist hier nicht geprüft.":
+        "La trazione solleva [Stütze:il]: serve [Verankerung:un], che qui non è controllato.",
+    (
+        "an der Ecke zieht die Auflagerkraft das Holz quer zur Faser auf. Schon eine kleine "
+        "Ausklinkung kostet darum viel"):
+        (
+            "[Ecke:al] la reazione d’appoggio apre [Holz:il] perpendicolarmente alla fibratura. "
+            "Perciò anche una piccola [Ausklinkung:sg] costa molto"),
+    (
+        "beide stehen in der Norm. Mit dem Anhang C zählt eine etwas längere Fläche mit einem "
+        "kleineren Wert: das hilft bei kurzen Auflagern"):
+        (
+            "entrambi si trovano [Norm:nel]. Con l’appendice C conta una superficie un po’ più "
+            "lunga con un valore più piccolo: aiuta con [Auflager:pl] corti"),
+    "der Rest des Trägers": "la parte restante [Träger:del]",
+    "der Träger": "[Träger:il]",
+    (
+        "der Träger, der hier endet oder durchläuft. Geprüft ist nur sein Auflager, nicht seine "
+        "Biegung im Feld"):
+        (
+            "[Träger:il] che qui termina o prosegue. È controllato solo il suo [Auflager:sg], non "
+            "la sua [Biegung:sg] in [Feld:sg]"),
+    "der Unterzug": "[Balken:il] ribassata",
+    (
+        "die Norm rechnet nur Ausklinkungen bis zur halben Höhe, mit der Auflagerkraft höchstens "
+        "0.4 · h neben der Ecke"):
+        (
+            "[Norm:il] tratta solo le [Ausklinkung:pl] fino a metà altezza, con la reazione "
+            "d’appoggio al massimo a 0.4 · h [Ecke:dal]"),
+    (
+        "die Normalkraft, Druck ist negativ. Zug hebt die Stütze ab: das prüft die App nicht und "
+        "sagt es"):
+        (
+            "[Normalkraft:il], la compressione è negativa. La trazione solleva [Stütze:il]: l’app "
+            "non lo controlla e lo dice"),
+    "die Schwelle": "[Schwelle:il]",
+    "die Stirn der Stütze": "la testa [Stütze:del]",
+    (
+        "die Stütze drückt mit ihrer Stirn längs der Faser: dort trägt sie viel mehr als die "
+        "Schwelle quer dazu"):
+        (
+            "[Stütze:il] preme con la testa lungo la fibratura: lì porta molto più [Schwelle:del] "
+            "trasversalmente"),
+    "die Verstärkung": "il rinforzo",
+    "einen Unterzug drückt der Träger quer zur Faser, eine Stütze an ihrer Stirn":
+        (
+            "[Träger:il] comprime [Balken:un] ribassata perpendicolarmente alla fibratura, "
+            "[Stütze:un] sulla testa"),
+    (
+        "etwa Vollgewindeschrauben dicht an der Ecke, senkrecht zur Faser. Ihren Widerstand gibt "
+        "der Hersteller an"):
+        (
+            "ad esempio [Vollgewindeschraube:pl] vicino [Ecke:al], perpendicolari alla fibratura. "
+            "Il produttore indica la loro [Widerstand:sg]"),
+    (
+        "geht das Holz auf beiden Seiten mindestens 100 mm weiter, helfen die Fasern daneben mit, "
+        "und es trägt mehr"):
+        (
+            "se [Holz:il] prosegue di almeno 100 mm su entrambi i lati, le fibre accanto "
+            "collaborano, e porta di più"),
+    "geht der Träger mindestens 100 mm über das Auflager hinaus, trägt Vollholz mehr":
+        (
+            "se [Träger:il] sporge di almeno 100 mm oltre [Auflager:il], [Holz:il] massiccio porta"
+            " di più"),
+    "hier drückt das Auflager die Ecke zusammen: es zählt nur, dass der Träger weniger hoch ist":
+        "qui [Auflager:il] comprime [Ecke:il]: conta solo che [Träger:il] è meno alta",
+    "ist eines der Hölzer schmaler, drückt es nur dort, wo beide liegen":
+        "se uno dei [Holz:pl] è più stretto, preme solo dove si sovrappongono",
+    "je Kombination der Bemessungswert der ganzen Kraft, die der Träger hier abgibt":
+        (
+            "per ogni combinazione, [Bemessungswert:il] di tutta la forza che [Träger:il] "
+            "trasmette qui"),
+    "je Kombination der Bemessungswert in der Achse der Stütze":
+        "per ogni combinazione, [Bemessungswert:il] [Achse:nel] [Stütze:del]",
+    "nach unten positiv. Eine, die den Träger abhebt, prüft die App nicht und sagt es":
+        "positiva verso il basso. L’app non controlla quella che solleva [Träger:il], e lo dice",
+    "Überstand": "Sporgenza",
+    "Überstand des Trägers über das Auflager hinaus": "Sporgenza [Träger:del] oltre [Auflager:il]",
+    "Die Kontaktfläche mit einer Festigkeit, die vom Vorholz abhängt":
+        "La superficie di contatto con una [Druckfestigkeit:sg] che dipende dalla sporgenza",
 }

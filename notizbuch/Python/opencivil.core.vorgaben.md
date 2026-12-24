@@ -1,5 +1,5 @@
 ---
-erzeugt: ec1ab434abff
+erzeugt: 95567daf2c1a
 art: modul
 tags: [modul]
 ---
@@ -218,14 +218,17 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.projekt.stabilitaet]]
 - [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.druck]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
+- [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]

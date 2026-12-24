@@ -1,5 +1,5 @@
 ---
-erzeugt: 3fd59f3af5cc
+erzeugt: 88e01c4f21a7
 art: modul
 tags: [modul]
 ---
@@ -143,6 +143,7 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbund.stuetze]]

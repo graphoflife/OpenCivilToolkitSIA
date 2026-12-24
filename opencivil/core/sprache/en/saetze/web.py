@@ -602,4 +602,6 @@ SAETZE: Dict[str, str] = {
             "[Schraube:pl] is {z}."),
     "Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen zusammen.":
         "[Schraube:A] takes the most in “{name}”: {F}, with {M} in all together.",
+    "Hervorgehoben ist die Fläche, die drückt: {b} breit und {l} lang.":
+        "Highlighted is the area that presses: {b} wide and {l} long.",
 }

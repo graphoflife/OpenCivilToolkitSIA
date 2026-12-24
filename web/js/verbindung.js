@@ -6,7 +6,7 @@
  *     Verbindung Bezeichnung und Beschreibung
  *     Eingaben   je eine Kachel: was verbunden wird und wie, die Kacheln der
  *                gewählten Art (vb_fahnenblech.js, vb_stirnplatte.js,
- *                vb_knotenblech.js, vb_holzbleche.js,
+ *                vb_knotenblech.js, vb_holzbleche.js, vb_druck.js,
  *                vb_stuetzenfuss.js), die Kombinationen von Hand und die aus einem Balkensystem (vb_aus_system.js)
  *
  * Die Stellungen der Schalter und die Hilfe kommen aus dem Kern
@@ -25,6 +25,9 @@ import { kopfPanel } from './maske.js';
 import { dauerSchalter } from './qa_fallteile.js';
 import { t } from './sprache.js';
 import { ausSystem } from './vb_aus_system.js';
+import {
+  holzauflagerKacheln, holzauflagerKurztext, schwelleKacheln, schwelleKurztext,
+} from './vb_druck.js';
 import { fahnenblechKacheln, fahnenblechKurztext } from './vb_fahnenblech.js';
 import {
   aussenblecheKacheln, aussenblecheKurztext, gekreuztKacheln, gekreuztKurztext, laschenstossKacheln, laschenstossKurztext,
@@ -47,6 +50,8 @@ const ARTEN = {
   aussenbleche: { kurztext: aussenblecheKurztext, kacheln: aussenblecheKacheln },
   laschenstoss: { kurztext: laschenstossKurztext, kacheln: laschenstossKacheln },
   gekreuzt: { kurztext: gekreuztKurztext, kacheln: gekreuztKacheln },
+  schwelle: { kurztext: schwelleKurztext, kacheln: schwelleKacheln },
+  holzauflager: { kurztext: holzauflagerKurztext, kacheln: holzauflagerKacheln },
   stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },
 };
 

@@ -18,9 +18,11 @@ from opencivil.core.wahl import Wahl
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
 from opencivil.verbindungen.arten.fahnenblech import Fahnenblech
 from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
+from opencivil.verbindungen.arten.holzauflager import Holzauflager
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
+from opencivil.verbindungen.arten.schwelle import Schwelle
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.arten.winkelanschluss import Winkelanschluss
@@ -67,6 +69,12 @@ class Verbindungsart(Wahl):
     GEKREUZT = ("gekreuzt", beschriftung(T("Gekreuzte Hölzer")),
                 T("Zwei Hölzer unter einem Winkel, nebeneinander oder eines als Zange um das "
                   "andere, mit Bolzen"))
+    SCHWELLE = ("schwelle", beschriftung(T("Stütze auf Schwelle")),
+                T("Eine Stütze aus Holz steht auf einem liegenden Holz und drückt es quer zur Faser: "
+                  "für Druck"))
+    HOLZAUFLAGER = ("holzauflager", beschriftung(T("Trägerauflager")),
+                    T("Ein Träger aus Holz liegt auf einem Unterzug oder einer Stütze, mit oder ohne "
+                      "Ausklinkung: für die Auflagerkraft"))
     STUETZENFUSS = ("stuetzenfuss", beschriftung(T("Stützenfuss")),
                     T("Gelenkig: eine Fussplatte auf Mörtel, die Querkraft durch Reibung oder über "
                       "eine Knagge"))
@@ -81,6 +89,8 @@ class Verbindungsart(Wahl):
                 Verbindungsart.AUSSENBLECHE: Paarung.STAHL_HOLZ,
                 Verbindungsart.LASCHENSTOSS: Paarung.HOLZ_HOLZ,
                 Verbindungsart.GEKREUZT: Paarung.HOLZ_HOLZ,
+                Verbindungsart.SCHWELLE: Paarung.HOLZ_HOLZ,
+                Verbindungsart.HOLZAUFLAGER: Paarung.HOLZ_HOLZ,
                 Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON}[self]
 
 
@@ -93,4 +103,6 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.AUSSENBLECHE: Aussenbleche,
                                                  Verbindungsart.LASCHENSTOSS: Laschenstoss,
                                                  Verbindungsart.GEKREUZT: Gekreuzt,
+                                                 Verbindungsart.SCHWELLE: Schwelle,
+                                                 Verbindungsart.HOLZAUFLAGER: Holzauflager,
                                                  Verbindungsart.STUETZENFUSS: Stuetzenfuss}

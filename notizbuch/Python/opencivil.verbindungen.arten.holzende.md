@@ -1,5 +1,5 @@
 ---
-erzeugt: 5d159e29097c
+erzeugt: 2d93dd19e68b
 art: modul
 tags: [modul]
 ---
@@ -356,6 +356,7 @@ Wovon die Rechnung bei Stift und Loch ausgeht.
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holz_bild]]
+- [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]

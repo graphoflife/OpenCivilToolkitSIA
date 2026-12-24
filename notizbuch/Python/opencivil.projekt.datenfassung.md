@@ -1,5 +1,5 @@
 ---
-erzeugt: 15364dccfff0
+erzeugt: 9ddf9b6dd6ab
 art: modul
 tags: [modul]
 ---
@@ -404,6 +404,16 @@ def gekreuzte_hoelzer(roh: Any) -> Tuple[Any, List[str]]
 
 Der Uebergang zu den gekreuzten Hoelzern (2026-12-24): eine Verbindung hat
 einen Teil fuer sie mehr, der einer alten Datei fehlt.
+
+### druckstoesse
+
+```python
+def druckstoesse(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu Stuetze auf Schwelle und Traegerauflager (2026-12-24):
+eine Verbindung hat fuer beide einen Teil mehr. Einer alten Datei fehlen
+sie, und gebraucht werden sie erst, wenn man eine der Arten waehlt.
 
 ### angegebene_datenfassung
 

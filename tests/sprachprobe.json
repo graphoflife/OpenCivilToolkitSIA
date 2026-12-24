@@ -272,6 +272,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder holzauflager": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder knick": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -525,6 +529,10 @@
    "oberflaeche": 0
   },
   "claude felder schubwand": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder schwelle": {
    "herleitung": 0,
    "oberflaeche": 0
   },
@@ -847,6 +855,7 @@
   "web/js/pfahl.js": 6,
   "web/js/setzung.js": 3,
   "web/js/spannungsbild.js": 2,
+  "web/js/vb_druck.js": 5,
   "web/js/vb_fahnenblech.js": 3,
   "web/js/vb_holzbleche.js": 11,
   "web/js/vb_knotenblech.js": 4,

@@ -29,12 +29,14 @@ from opencivil.verbindungen.arten import (
 from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
 from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
+from opencivil.verbindungen.arten.holzauflager import Holzauflager, Kerblage, Unterlage
 from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
 from opencivil.verbindungen.arten.fahnenblech import (
     Abstandswahl, Anschluss, Blechlage, Fahnenblech, Gelenk, Spalten,
 )
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
+from opencivil.verbindungen.arten.schwelle import Schwelle
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.arten.traegerende import Ausklinkung
@@ -42,6 +44,7 @@ from opencivil.verbindungen.arten.winkelanschluss import Winkelanschluss
 from opencivil.verbindungen.bauteil import Verbindungsbefund
 from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.hilfe import HILFE
+from opencivil.verbindungen.mittel.querdruck import Eindrueckung, Verfahren
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
 from opencivil.verbindungen.mittel.stabduebel import Bolzengroesse, Stabduebelgroesse
 from opencivil.web.anzeige import si, zahlformel, zeile
@@ -179,6 +182,13 @@ def _am_kreuz(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
                     **werte))]
 
 
+def _in_der_fuge(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    flaeche = befund.bausteine.flaechen[0]
+    return [zeile(T("Hervorgehoben ist die Fläche, die drückt: {b} breit und {l} lang.",
+                    b=zahlformel("b_K", si(flaeche.b * 1e3, MM), MM, 0),
+                    l=zahlformel("l_K", si(flaeche.l * 1e3, MM), MM, 0)))]
+
+
 def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     fuss = befund.bausteine
     c = zahlformel("c", si(befund.form.c * 1e3, MM), MM, 0)
@@ -194,6 +204,7 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Winkelanschluss: _an_winkeln, Knotenblech: _am_knoten,
     Schlitzblech: _am_holz, Aussenbleche: _am_holz, Laschenstoss: _am_stoss,
     Gekreuzt: _am_kreuz,
+    Schwelle: _in_der_fuge, Holzauflager: _in_der_fuge,
     Stuetzenfuss: _am_fuss}
 
 
@@ -233,6 +244,10 @@ def katalog() -> Dict[str, Any]:
         "teilungen": stellungen(schlitzblech.Teilung),
         "stiftlagen": stellungen(holzende.Stiftlage),
         "verstaerkungen": stellungen(holzende.Verstaerkung),
+        "querdruckverfahren": stellungen(Verfahren),
+        "eindrueckungen": stellungen(Eindrueckung),
+        "unterlagen": stellungen(Unterlage, bild="vb-unterlage"),
+        "kerblagen": stellungen(Kerblage, bild="vb-kerbe"),
         "druckwege": stellungen(stuetzenfuss.Druckweg),
         "querrichtungen": stellungen(stuetzenfuss.Querrichtung, bild="vb-richtung"),
         "schubwege": stellungen(stuetzenfuss.Schubweg, bild="vb-schub"),

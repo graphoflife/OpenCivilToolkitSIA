@@ -303,6 +303,14 @@ WOERTER: Dict[str, Wort] = {
         "traction perpendiculaire au fil", "tractions perpendiculaires au fil", "f",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Querdruck": Wort(
+        "compression perpendiculaire au fil", "compressions perpendiculaires au fil", "f",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schwelle": Wort(
+        "sablière basse", "sablières basses", "f",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «semelle», «lisse basse»"),
     "Stützenfuss": Wort(
         "pied de colonne", "pieds de colonne", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

@@ -593,4 +593,6 @@ SAETZE: Dict[str, str] = {
             "[Schraube:ai] è {z}."),
     "Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen zusammen.":
         "[Schraube:Un] è più sollecitato in «{name}»: {F}, con {M} in tutti insieme.",
+    "Hervorgehoben ist die Fläche, die drückt: {b} breit und {l} lang.":
+        "È evidenziata la superficie che preme: larga {b} e lunga {l}.",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 6c197c822ec3
+erzeugt: cfd789a94cda
 art: modul
 tags: [modul]
 ---
@@ -130,15 +130,19 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.druck]]
+- [[opencivil.verbindungen.arten.druck_bild]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_bild]]
+- [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.knotenblech_bild]]
 - [[opencivil.verbindungen.arten.kreuz_bild]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]

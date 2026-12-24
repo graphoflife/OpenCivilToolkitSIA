@@ -1,6 +1,6 @@
 # Beispiel
 
-632 calculations carried out, 806 values determined.
+656 calculations carried out, 828 values determined.
 
 ## Derivation
 
@@ -226,6 +226,12 @@ $$
 
 $$
 f_{v,d} = 1.8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Design value of the compressive strength perpendicular to the grain** *(SIA 265:2012, 3.3.2, table 6; 3.4.2.2, table 7)*
+
+$$
+f_{c,90,d} = 1.9\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 ### Liquid: Water
@@ -8837,6 +8843,300 @@ $$
 
 No action → no verification.
 
+### Column on sill: Column on the sill
+
+**Width of the column, across the sill**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Depth of the column, along the sill**
+
+$$
+h = 140\,\mathrm{mm}
+$$
+
+**Width of the sill**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Depth of the sill**
+
+$$
+h_2 = 140\,\mathrm{mm}
+$$
+
+**Projection of the sill to the left of the column**
+
+$$
+v_l = 200\,\mathrm{mm}
+$$
+
+**Projection of the sill to the right of the column**
+
+$$
+v_r = 200\,\mathrm{mm}
+$$
+
+**Coefficient for the moisture content of timber** *(SIA 265:2012, 3.2.1.3, table 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Shape
+
+Column 140 × 140 mm of GL24h on a sill 140 × 140 mm of GL24h. N acts on the axis of the column.
+
+#### Not verified
+
+The column itself, including its flexural buckling.
+
+What holds the column sideways, and a force that lifts it off.
+
+What lies under the sill.
+
+Fatigue, earthquake and fire.
+
+### Compression between the timbers
+
+#### Compression between the timbers – GZT
+
+##### The sill
+
+**Compressive strength perpendicular to the grain, with a projection on both sides** *(SIA 265:2012, table 7)*
+
+$$
+f_{c,90,d} = 2.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the contact area carries, compressed perpendicular to the grain** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 49\,\mathrm{kN}
+$$
+
+**Compression against resistance**
+
+$$
+F_{Ed} = 40\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 49\,\mathrm{kN}
+$$
+
+##### The end face of the column
+
+**What the end face carries, compressed along the grain** *(SIA 265:2012, 6.9.1.1)*
+
+$$
+\begin{aligned}
+  R_{c,0,d} &= 0.8 \cdot \eta_w \cdot f_{c,0,d} \cdot b_K \cdot l_K \\
+  &= 0.8 \cdot 1 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} \\
+  &= 227.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Compression against resistance**
+
+$$
+F_{Ed} = 40\,\mathrm{kN} \quad \le \quad R_{c,0,d} = 227.4\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fc90,\text{GZT}} = \frac{R_{c,90,d}}{F_{Ed}} = \frac{49\,\mathrm{kN}}{40\,\mathrm{kN}} = 1.23 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Support of a girder: Girder on the downstand beam
+
+**Width of the girder**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Depth of the girder**
+
+$$
+h = 240\,\mathrm{mm}
+$$
+
+**Support length, along the girder**
+
+$$
+l = 140\,\mathrm{mm}
+$$
+
+**Projection of the girder beyond the support**
+
+$$
+ü = 0\,\mathrm{mm}
+$$
+
+**Width of the downstand beam, along the girder**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Depth of the downstand beam**
+
+$$
+h_2 = 280\,\mathrm{mm}
+$$
+
+**Projection of the downstand beam on one side of the girder**
+
+$$
+v_l = 400\,\mathrm{mm}
+$$
+
+**Projection of the downstand beam on the other side of the girder**
+
+$$
+v_r = 400\,\mathrm{mm}
+$$
+
+**Depth of the notch**
+
+$$
+\Delta h = 40\,\mathrm{mm}
+$$
+
+**From the edge of the support to the corner of the notch**
+
+$$
+s = 10\,\mathrm{mm}
+$$
+
+**Coefficient for the moisture content of timber** *(SIA 265:2012, 3.2.1.3, table 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Shape
+
+Girder 140 × 240 mm of GL24h, resting over 140 mm on a downstand beam 140 × 280 mm of GL24h. V is the full force it transfers here.
+
+#### Not verified
+
+The girder itself, including its overturning at the support.
+
+The bending in what is left of the girder at the corner of the notch.
+
+What holds the girder sideways, and a force that lifts it off.
+
+The downstand beam itself.
+
+Fatigue, earthquake and fire.
+
+### Compression between the timbers
+
+#### Compression between the timbers – GZT
+
+##### The girder
+
+**Compressive strength perpendicular to the grain, at the end of a girder** *(SIA 265:2012, table 7)*
+
+$$
+f_{c,90,d} = 2.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the contact area carries, compressed perpendicular to the grain** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 49\,\mathrm{kN}
+$$
+
+**Compression against resistance**
+
+$$
+F_{Ed} = 20\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 49\,\mathrm{kN}
+$$
+
+##### The downstand beam
+
+**Compressive strength perpendicular to the grain, with a projection on both sides** *(SIA 265:2012, table 7)*
+
+$$
+f_{c,90,d} = 2.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the contact area carries, compressed perpendicular to the grain** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 49\,\mathrm{kN}
+$$
+
+**Compression against resistance**
+
+$$
+F_{Ed} = 20\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 49\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fc90,\text{GZT}} = \frac{R_{c,90,d}}{F_{Ed}} = \frac{49\,\mathrm{kN}}{20\,\mathrm{kN}} = 2.45 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Shear force at the notch
+
+#### Shear force at the notch – GZT
+
+**Depth left above the support**
+
+$$
+h_{ef} = h - \Delta h = 240\,\mathrm{mm} - 40\,\mathrm{mm} = 200\,\mathrm{mm}
+$$
+
+**From the support reaction to the corner of the notch**
+
+$$
+c = \frac{l}{2} + s = \frac{140\,\mathrm{mm}}{2} + 10\,\mathrm{mm} = 80\,\mathrm{mm}
+$$
+
+**Constant of the timber species** *(SIA 265:2012, table 12)*
+
+$$
+\Delta h_0 = 45\,\mathrm{mm}
+$$
+
+**Reduction because the corner splits the timber perpendicular to the grain** *(SIA 265:2012, table 12, (58))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left[1;\ \frac{\sqrt{\frac{\Delta h_0}{h}}}{\sqrt{\frac{h_{ef}}{h} - \left(\frac{h_{ef}}{h}\right)^{2}} + 0.8 \cdot \frac{c}{h} \cdot \sqrt{\frac{h}{h_{ef}} - \left(\frac{h_{ef}}{h}\right)^{2}}}\right] \\
+  &= \min\left[1;\ \frac{\sqrt{\frac{45\,\mathrm{mm}}{240\,\mathrm{mm}}}}{\sqrt{\frac{200\,\mathrm{mm}}{240\,\mathrm{mm}} - \left(\frac{200\,\mathrm{mm}}{240\,\mathrm{mm}}\right)^{2}} + 0.8 \cdot \frac{80\,\mathrm{mm}}{240\,\mathrm{mm}} \cdot \sqrt{\frac{240\,\mathrm{mm}}{200\,\mathrm{mm}} - \left(\frac{200\,\mathrm{mm}}{240\,\mathrm{mm}}\right)^{2}}}\right] \\
+  &= 0.77
+\end{aligned}
+$$
+
+**Shear force carried by what is left of the girder** *(SIA 265:2012, 5.2.2.1, (57))*
+
+$$
+\begin{aligned}
+  V_{Rd} &= \frac{\eta_w \cdot k_{red} \cdot f_{v,d} \cdot b \cdot h_{ef}}{1.5} \\
+  &= \frac{1 \cdot 0.77 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 200\,\mathrm{mm}}{1.5} \\
+  &= 25.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Shear force against shear resistance**
+
+$$
+V_{Ed} = 20\,\mathrm{kN} \quad \le \quad V_{Rd} = 25.9\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fv90,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{25.9\,\mathrm{kN}}{20\,\mathrm{kN}} = 1.29 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -16887,6 +17187,46 @@ $$
 f_{h,2,\alpha,k} = f_{h,2,0,k} + \left(f_{h,2,90,k} - f_{h,2,0,k}\right) \cdot \frac{\alpha_2}{90^{\circ}}
 $$
 
+### Compression between the timbers
+
+**What the contact area carries, compressed perpendicular to the grain** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K
+$$
+
+**What the end face carries, compressed along the grain** *(SIA 265:2012, 6.9.1.1)*
+
+$$
+R_{c,0,d} = 0.8 \cdot \eta_w \cdot f_{c,0,d} \cdot b_K \cdot l_K
+$$
+
+### Shear force at the notch
+
+**Depth left above the support**
+
+$$
+h_{ef} = h - \Delta h
+$$
+
+**From the support reaction to the corner of the notch**
+
+$$
+c = \frac{l}{2} + s
+$$
+
+**Reduction because the corner splits the timber perpendicular to the grain** *(SIA 265:2012, table 12, (58))*
+
+$$
+k_{red} = \min\left[1;\ \frac{\sqrt{\frac{\Delta h_0}{h}}}{\sqrt{\frac{h_{ef}}{h} - \left(\frac{h_{ef}}{h}\right)^{2}} + 0.8 \cdot \frac{c}{h} \cdot \sqrt{\frac{h}{h_{ef}} - \left(\frac{h_{ef}}{h}\right)^{2}}}\right]
+$$
+
+**Shear force carried by what is left of the girder** *(SIA 265:2012, 5.2.2.1, (57))*
+
+$$
+V_{Rd} = \frac{\eta_w \cdot k_{red} \cdot f_{v,d} \cdot b \cdot h_{ef}}{1.5}
+$$
+
 ### Foundation
 
 **Angle of internal friction, design value** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -18299,6 +18639,43 @@ $$
 
 > **Note:** Tension perpendicular to the grain in the timber – GZT: No action → no verification.
 
+### Column on the sill
+
+**Data for the connection**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 140\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 140\,\mathrm{mm} \qquad v_l = 200\,\mathrm{mm} \qquad v_r = 200\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $N_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: |
+| GZT | $-40.0$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compression between the timbers | GZT | $R_{c,90,d} = 49.0\,\mathrm{kN}$ | $F_{Ed} = 40.0\,\mathrm{kN}$ | $1.23$ |
+
+### Girder on the downstand beam
+
+**Data for the connection**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 240\,\mathrm{mm} \qquad l = 140\,\mathrm{mm} \qquad ü = 0\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 280\,\mathrm{mm} \qquad v_l = 400\,\mathrm{mm} \qquad v_r = 400\,\mathrm{mm} \qquad \Delta h = 40\,\mathrm{mm} \qquad s = 10\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $V_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: |
+| GZT | $20.0$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compression between the timbers | GZT | $R_{c,90,d} = 49.0\,\mathrm{kN}$ | $F_{Ed} = 20.0\,\mathrm{kN}$ | $2.45$ |
+| Shear force at the notch | GZT | $V_{Rd} = 25.9\,\mathrm{kN}$ | $V_{Ed} = 20.0\,\mathrm{kN}$ | $1.29$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -18826,6 +19203,7 @@ All verifications performed are satisfied.
 | Depth of the foundation base below terrain | $t$ | $1$ | m | Default |
 | Depth of the highest groundwater table below terrain | $t_1$ | $1$ | m | Default |
 | Design value of the compressive strength parallel to the grain | $f_{c,0,d}$ | $14.5$ | N/mm² | Default |
+| Design value of the compressive strength perpendicular to the grain | $f_{c,90,d}$ | $1.9$ | N/mm² | Default |
 | Design value of the bending strength | $f_{m,d}$ | $16$ | N/mm² | Default |
 | Design value of the tensile strength parallel to the grain | $f_{t,0,d}$ | $12$ | N/mm² | Default |
 | Design value of the shear strength | $f_{v,d}$ | $1.8$ | N/mm² | Default |
@@ -19233,6 +19611,27 @@ All verifications performed are satisfied.
 | Degree of compliance Bolts in the timber – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.58$ |  | calculated |
 | Rows one above the other | $n_1$ | $2$ |  | Default |
 | One behind the other, parallel to the grain | $n_2$ | $2$ |  | Default |
+| Width of the column, across the sill | $b$ | $140$ | mm | Default |
+| Width of the sill | $b_2$ | $140$ | mm | Default |
+| Coefficient for the moisture content of timber | $\eta_w$ | $1$ |  | Default |
+| Depth of the column, along the sill | $h$ | $140$ | mm | Default |
+| Depth of the sill | $h_2$ | $140$ | mm | Default |
+| Degree of compliance Compression between the timbers – GZT | $\alpha_{Fc90,\text{GZT}}$ | $1.23$ |  | calculated |
+| Projection of the sill to the left of the column | $v_l$ | $200$ | mm | Default |
+| Projection of the sill to the right of the column | $v_r$ | $200$ | mm | Default |
+| Width of the girder | $b$ | $140$ | mm | Default |
+| Width of the downstand beam, along the girder | $b_2$ | $140$ | mm | Default |
+| Depth of the notch | $\Delta h$ | $40$ | mm | Default |
+| Coefficient for the moisture content of timber | $\eta_w$ | $1$ |  | Default |
+| Depth of the girder | $h$ | $240$ | mm | Default |
+| Depth of the downstand beam | $h_2$ | $280$ | mm | Default |
+| Support length, along the girder | $l$ | $140$ | mm | Default |
+| Degree of compliance Shear force at the notch – GZT | $\alpha_{Fv90,\text{GZT}}$ | $1.29$ |  | calculated |
+| Degree of compliance Compression between the timbers – GZT | $\alpha_{Fc90,\text{GZT}}$ | $2.45$ |  | calculated |
+| From the edge of the support to the corner of the notch | $s$ | $10$ | mm | Default |
+| Projection of the girder beyond the support | $ü$ | $0$ | mm | Default |
+| Projection of the downstand beam on one side of the girder | $v_l$ | $400$ | mm | Default |
+| Projection of the downstand beam on the other side of the girder | $v_r$ | $400$ | mm | Default |
 | Spacing between them, parallel to the grain | $a_1$ | $85$ | mm | Default |
 | Spacing of the rows perpendicular to the grain | $a_2$ | $50$ | mm | Default |
 | From the foremost dowels to the end grain | $a_3$ | $85$ | mm | Default |

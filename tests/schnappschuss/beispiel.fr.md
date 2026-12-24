@@ -1,6 +1,6 @@
 # Beispiel
 
-632 calculs effectués, 806 valeurs déterminées.
+656 calculs effectués, 828 valeurs déterminées.
 
 ## Développement
 
@@ -226,6 +226,12 @@ $$
 
 $$
 f_{v,d} = 1.8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Valeur de dimensionnement de la résistance à la compression perpendiculaire au fil** *(SIA 265:2012, 3.3.2, tableau 6; 3.4.2.2, tableau 7)*
+
+$$
+f_{c,90,d} = 1.9\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 ### Liquide : Eau
@@ -8837,6 +8843,300 @@ $$
 
 Pas d’action → pas de vérification.
 
+### Colonne sur sablière basse : Colonne sur la sablière basse
+
+**Largeur de la colonne, en travers de la sablière basse**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Profondeur de la colonne, le long de la sablière basse**
+
+$$
+h = 140\,\mathrm{mm}
+$$
+
+**Largeur de la sablière basse**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Hauteur de la sablière basse**
+
+$$
+h_2 = 140\,\mathrm{mm}
+$$
+
+**Débord de la sablière basse à gauche de la colonne**
+
+$$
+v_l = 200\,\mathrm{mm}
+$$
+
+**Débord de la sablière basse à droite de la colonne**
+
+$$
+v_r = 200\,\mathrm{mm}
+$$
+
+**Coefficient d’humidité du bois** *(SIA 265:2012, 3.2.1.3, tableau 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Forme
+
+Colonne 140 × 140 mm en GL24h sur une sablière basse 140 × 140 mm en GL24h. N agit dans l’axe de la colonne.
+
+#### Non vérifié
+
+La colonne elle-même, y compris son flambage.
+
+Ce qui maintient la colonne latéralement, et une force qui la soulève.
+
+Ce qui se trouve sous la sablière basse.
+
+Fatigue, séisme et incendie.
+
+### Compression entre les bois
+
+#### Compression entre les bois – GZT
+
+##### La sablière basse
+
+**Résistance à la compression perpendiculairement au fil, avec un débord des deux côtés** *(SIA 265:2012, tableau 7)*
+
+$$
+f_{c,90,d} = 2.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que porte la surface de contact, comprimée perpendiculairement au fil** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 49\,\mathrm{kN}
+$$
+
+**Compression contre résistance**
+
+$$
+F_{Ed} = 40\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 49\,\mathrm{kN}
+$$
+
+##### Le bout de la colonne
+
+**Ce que porte le bout, comprimé le long du fil** *(SIA 265:2012, 6.9.1.1)*
+
+$$
+\begin{aligned}
+  R_{c,0,d} &= 0.8 \cdot \eta_w \cdot f_{c,0,d} \cdot b_K \cdot l_K \\
+  &= 0.8 \cdot 1 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} \\
+  &= 227.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Compression contre résistance**
+
+$$
+F_{Ed} = 40\,\mathrm{kN} \quad \le \quad R_{c,0,d} = 227.4\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fc90,\text{GZT}} = \frac{R_{c,90,d}}{F_{Ed}} = \frac{49\,\mathrm{kN}}{40\,\mathrm{kN}} = 1.23 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Appui de la poutre : Poutre sur la poutre en retombée
+
+**Largeur de la poutre**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Hauteur de la poutre**
+
+$$
+h = 240\,\mathrm{mm}
+$$
+
+**Longueur de l’appui, le long de la poutre**
+
+$$
+l = 140\,\mathrm{mm}
+$$
+
+**Débord de la poutre au-delà de l’appui**
+
+$$
+ü = 0\,\mathrm{mm}
+$$
+
+**Largeur de la poutre en retombée, le long de la poutre**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Hauteur de la poutre en retombée**
+
+$$
+h_2 = 280\,\mathrm{mm}
+$$
+
+**Débord de la poutre en retombée d’un côté de la poutre**
+
+$$
+v_l = 400\,\mathrm{mm}
+$$
+
+**Débord de la poutre en retombée de l’autre côté de la poutre**
+
+$$
+v_r = 400\,\mathrm{mm}
+$$
+
+**Profondeur du grugeage**
+
+$$
+\Delta h = 40\,\mathrm{mm}
+$$
+
+**Du bord de l’appui jusqu’au coin du grugeage**
+
+$$
+s = 10\,\mathrm{mm}
+$$
+
+**Coefficient d’humidité du bois** *(SIA 265:2012, 3.2.1.3, tableau 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Forme
+
+Poutre 140 × 240 mm en GL24h, posée sur 140 mm sur une poutre en retombée 140 × 280 mm en GL24h. V est toute la force qu’elle transmet ici.
+
+#### Non vérifié
+
+La poutre elle-même, y compris son basculement à l’appui.
+
+La flexion dans le reste de la poutre au coin du grugeage.
+
+Ce qui maintient la poutre latéralement, et une force qui la soulève.
+
+La poutre en retombée elle-même.
+
+Fatigue, séisme et incendie.
+
+### Compression entre les bois
+
+#### Compression entre les bois – GZT
+
+##### La poutre
+
+**Résistance à la compression perpendiculairement au fil, à l’extrémité de la poutre** *(SIA 265:2012, tableau 7)*
+
+$$
+f_{c,90,d} = 2.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que porte la surface de contact, comprimée perpendiculairement au fil** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 49\,\mathrm{kN}
+$$
+
+**Compression contre résistance**
+
+$$
+F_{Ed} = 20\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 49\,\mathrm{kN}
+$$
+
+##### La poutre en retombée
+
+**Résistance à la compression perpendiculairement au fil, avec un débord des deux côtés** *(SIA 265:2012, tableau 7)*
+
+$$
+f_{c,90,d} = 2.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que porte la surface de contact, comprimée perpendiculairement au fil** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 49\,\mathrm{kN}
+$$
+
+**Compression contre résistance**
+
+$$
+F_{Ed} = 20\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 49\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fc90,\text{GZT}} = \frac{R_{c,90,d}}{F_{Ed}} = \frac{49\,\mathrm{kN}}{20\,\mathrm{kN}} = 2.45 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Effort tranchant au grugeage
+
+#### Effort tranchant au grugeage – GZT
+
+**Hauteur qui reste sur l’appui**
+
+$$
+h_{ef} = h - \Delta h = 240\,\mathrm{mm} - 40\,\mathrm{mm} = 200\,\mathrm{mm}
+$$
+
+**De la réaction d’appui jusqu’au coin du grugeage**
+
+$$
+c = \frac{l}{2} + s = \frac{140\,\mathrm{mm}}{2} + 10\,\mathrm{mm} = 80\,\mathrm{mm}
+$$
+
+**Constante de l’essence** *(SIA 265:2012, tableau 12)*
+
+$$
+\Delta h_0 = 45\,\mathrm{mm}
+$$
+
+**Réduction, car le coin fend le bois perpendiculairement au fil** *(SIA 265:2012, tableau 12, (58))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left[1;\ \frac{\sqrt{\frac{\Delta h_0}{h}}}{\sqrt{\frac{h_{ef}}{h} - \left(\frac{h_{ef}}{h}\right)^{2}} + 0.8 \cdot \frac{c}{h} \cdot \sqrt{\frac{h}{h_{ef}} - \left(\frac{h_{ef}}{h}\right)^{2}}}\right] \\
+  &= \min\left[1;\ \frac{\sqrt{\frac{45\,\mathrm{mm}}{240\,\mathrm{mm}}}}{\sqrt{\frac{200\,\mathrm{mm}}{240\,\mathrm{mm}} - \left(\frac{200\,\mathrm{mm}}{240\,\mathrm{mm}}\right)^{2}} + 0.8 \cdot \frac{80\,\mathrm{mm}}{240\,\mathrm{mm}} \cdot \sqrt{\frac{240\,\mathrm{mm}}{200\,\mathrm{mm}} - \left(\frac{200\,\mathrm{mm}}{240\,\mathrm{mm}}\right)^{2}}}\right] \\
+  &= 0.77
+\end{aligned}
+$$
+
+**Effort tranchant que porte le reste de la poutre** *(SIA 265:2012, 5.2.2.1, (57))*
+
+$$
+\begin{aligned}
+  V_{Rd} &= \frac{\eta_w \cdot k_{red} \cdot f_{v,d} \cdot b \cdot h_{ef}}{1.5} \\
+  &= \frac{1 \cdot 0.77 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 200\,\mathrm{mm}}{1.5} \\
+  &= 25.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Effort tranchant contre résistance au cisaillement**
+
+$$
+V_{Ed} = 20\,\mathrm{kN} \quad \le \quad V_{Rd} = 25.9\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fv90,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{25.9\,\mathrm{kN}}{20\,\mathrm{kN}} = 1.29 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -16887,6 +17187,46 @@ $$
 f_{h,2,\alpha,k} = f_{h,2,0,k} + \left(f_{h,2,90,k} - f_{h,2,0,k}\right) \cdot \frac{\alpha_2}{90^{\circ}}
 $$
 
+### Compression entre les bois
+
+**Ce que porte la surface de contact, comprimée perpendiculairement au fil** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K
+$$
+
+**Ce que porte le bout, comprimé le long du fil** *(SIA 265:2012, 6.9.1.1)*
+
+$$
+R_{c,0,d} = 0.8 \cdot \eta_w \cdot f_{c,0,d} \cdot b_K \cdot l_K
+$$
+
+### Effort tranchant au grugeage
+
+**Hauteur qui reste sur l’appui**
+
+$$
+h_{ef} = h - \Delta h
+$$
+
+**De la réaction d’appui jusqu’au coin du grugeage**
+
+$$
+c = \frac{l}{2} + s
+$$
+
+**Réduction, car le coin fend le bois perpendiculairement au fil** *(SIA 265:2012, tableau 12, (58))*
+
+$$
+k_{red} = \min\left[1;\ \frac{\sqrt{\frac{\Delta h_0}{h}}}{\sqrt{\frac{h_{ef}}{h} - \left(\frac{h_{ef}}{h}\right)^{2}} + 0.8 \cdot \frac{c}{h} \cdot \sqrt{\frac{h}{h_{ef}} - \left(\frac{h_{ef}}{h}\right)^{2}}}\right]
+$$
+
+**Effort tranchant que porte le reste de la poutre** *(SIA 265:2012, 5.2.2.1, (57))*
+
+$$
+V_{Rd} = \frac{\eta_w \cdot k_{red} \cdot f_{v,d} \cdot b \cdot h_{ef}}{1.5}
+$$
+
 ### Fondation
 
 **Angle de frottement interne, valeur de dimensionnement** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -18299,6 +18639,43 @@ $$
 
 > **Remarque:** Traction perpendiculaire au fil dans le bois – GZT : Pas d’action → pas de vérification.
 
+### Colonne sur la sablière basse
+
+**Données de l’assemblage**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 140\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 140\,\mathrm{mm} \qquad v_l = 200\,\mathrm{mm} \qquad v_r = 200\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $N_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: |
+| GZT | $-40.0$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compression entre les bois | GZT | $R_{c,90,d} = 49.0\,\mathrm{kN}$ | $F_{Ed} = 40.0\,\mathrm{kN}$ | $1.23$ |
+
+### Poutre sur la poutre en retombée
+
+**Données de l’assemblage**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 240\,\mathrm{mm} \qquad l = 140\,\mathrm{mm} \qquad ü = 0\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 280\,\mathrm{mm} \qquad v_l = 400\,\mathrm{mm} \qquad v_r = 400\,\mathrm{mm} \qquad \Delta h = 40\,\mathrm{mm} \qquad s = 10\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $V_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: |
+| GZT | $20.0$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compression entre les bois | GZT | $R_{c,90,d} = 49.0\,\mathrm{kN}$ | $F_{Ed} = 20.0\,\mathrm{kN}$ | $2.45$ |
+| Effort tranchant au grugeage | GZT | $V_{Rd} = 25.9\,\mathrm{kN}$ | $V_{Ed} = 20.0\,\mathrm{kN}$ | $1.29$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -18826,6 +19203,7 @@ Toutes les vérifications effectuées sont satisfaites.
 | Profondeur de la base de la fondation sous le terrain | $t$ | $1$ | m | Valeur par défaut |
 | Profondeur du niveau de la nappe phréatique le plus haut sous le terrain | $t_1$ | $1$ | m | Valeur par défaut |
 | Valeur de dimensionnement de la résistance à la compression parallèle au fil | $f_{c,0,d}$ | $14.5$ | N/mm² | Valeur par défaut |
+| Valeur de dimensionnement de la résistance à la compression perpendiculaire au fil | $f_{c,90,d}$ | $1.9$ | N/mm² | Valeur par défaut |
 | Valeur de dimensionnement de la résistance à la flexion | $f_{m,d}$ | $16$ | N/mm² | Valeur par défaut |
 | Valeur de dimensionnement de la résistance à la traction parallèle au fil | $f_{t,0,d}$ | $12$ | N/mm² | Valeur par défaut |
 | Valeur de dimensionnement de la résistance au cisaillement | $f_{v,d}$ | $1.8$ | N/mm² | Valeur par défaut |
@@ -19233,6 +19611,27 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité Boulons dans le bois – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.58$ |  | calculé |
 | Rangées superposées | $n_1$ | $2$ |  | Valeur par défaut |
 | L’une derrière l’autre, parallèlement au fil | $n_2$ | $2$ |  | Valeur par défaut |
+| Largeur de la colonne, en travers de la sablière basse | $b$ | $140$ | mm | Valeur par défaut |
+| Largeur de la sablière basse | $b_2$ | $140$ | mm | Valeur par défaut |
+| Coefficient d’humidité du bois | $\eta_w$ | $1$ |  | Valeur par défaut |
+| Profondeur de la colonne, le long de la sablière basse | $h$ | $140$ | mm | Valeur par défaut |
+| Hauteur de la sablière basse | $h_2$ | $140$ | mm | Valeur par défaut |
+| Degré de conformité Compression entre les bois – GZT | $\alpha_{Fc90,\text{GZT}}$ | $1.23$ |  | calculé |
+| Débord de la sablière basse à gauche de la colonne | $v_l$ | $200$ | mm | Valeur par défaut |
+| Débord de la sablière basse à droite de la colonne | $v_r$ | $200$ | mm | Valeur par défaut |
+| Largeur de la poutre | $b$ | $140$ | mm | Valeur par défaut |
+| Largeur de la poutre en retombée, le long de la poutre | $b_2$ | $140$ | mm | Valeur par défaut |
+| Profondeur du grugeage | $\Delta h$ | $40$ | mm | Valeur par défaut |
+| Coefficient d’humidité du bois | $\eta_w$ | $1$ |  | Valeur par défaut |
+| Hauteur de la poutre | $h$ | $240$ | mm | Valeur par défaut |
+| Hauteur de la poutre en retombée | $h_2$ | $280$ | mm | Valeur par défaut |
+| Longueur de l’appui, le long de la poutre | $l$ | $140$ | mm | Valeur par défaut |
+| Degré de conformité Effort tranchant au grugeage – GZT | $\alpha_{Fv90,\text{GZT}}$ | $1.29$ |  | calculé |
+| Degré de conformité Compression entre les bois – GZT | $\alpha_{Fc90,\text{GZT}}$ | $2.45$ |  | calculé |
+| Du bord de l’appui jusqu’au coin du grugeage | $s$ | $10$ | mm | Valeur par défaut |
+| Débord de la poutre au-delà de l’appui | $ü$ | $0$ | mm | Valeur par défaut |
+| Débord de la poutre en retombée d’un côté de la poutre | $v_l$ | $400$ | mm | Valeur par défaut |
+| Débord de la poutre en retombée de l’autre côté de la poutre | $v_r$ | $400$ | mm | Valeur par défaut |
 | Entraxe entre elles, parallèlement au fil | $a_1$ | $85$ | mm | Valeur par défaut |
 | Entraxe des rangées perpendiculairement au fil | $a_2$ | $50$ | mm | Valeur par défaut |
 | Des premières broches au bois de bout | $a_3$ | $85$ | mm | Valeur par défaut |

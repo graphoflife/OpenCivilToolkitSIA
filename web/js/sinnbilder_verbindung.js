@@ -98,6 +98,40 @@ export const ZEICHEN = {
   'vb-kreuz-mitte': {
     pfade: ['M8.5 7h7v10h-7z', 'M4 2.5h4.5v19H4z M15.5 2.5H20v19h-4.5z', 'M1.5 12h21'],
   },
+  // Die Stütze auf dem liegenden Holz.
+  'vb-art-schwelle': {
+    pfade: ['M8.5 2v12h7V2', 'M2 14h20v7H2z', 'M5 17.5h14'],
+  },
+  // Der Träger liegt auf, unten ausgeklinkt.
+  'vb-art-holzauflager': {
+    pfade: ['M4 4h18v11H12v-4H4z', 'M4 11h7v10H4z'],
+  },
+  'vb-holzstuetze': {
+    pfade: ['M7.5 2v20h9V2', 'M10.5 5v14 M13.5 5v14'],
+  },
+  'vb-schwelle': {
+    pfade: ['M2 11h20v9H2z', 'M9 3v8 M15 3v8', 'M5 15.5h14'],
+  },
+  'vb-auflager': {
+    pfade: ['M4 4h18v8H4z', 'M4 12h7v9H4z'],
+  },
+  // Worauf der Träger liegt: auf einem Holz von der Stirn, auf einer Stütze.
+  'vb-unterlage-unterzug': {
+    pfade: ['M2 4h20v6H2z', 'M7.5 10h9v9h-9z', 'M7.5 10l9 9 M16.5 10l-9 9'],
+  },
+  'vb-unterlage-stuetze': {
+    pfade: ['M2 4h20v6H2z', 'M7.5 10v12 M16.5 10v12', 'M10.5 13v8 M13.5 13v8'],
+  },
+  // Das Ende des Trägers auf seinem Auflager.
+  'vb-kerbe-keine': {
+    pfade: ['M4 5h18v9H4z', 'M4 14h6v7H4z'],
+  },
+  'vb-kerbe-unten': {
+    pfade: ['M4 5h18v11H12v-4H4z', 'M4 12h6v9H4z'],
+  },
+  'vb-kerbe-oben': {
+    pfade: ['M4 9h8V5h10v9H4z', 'M4 14h6v7H4z'],
+  },
   // Die Stütze auf ihrer Platte, darunter Mörtel und Beton.
   'vb-art-stuetzenfuss': {
     pfade: ['M8.5 2v11 M15.5 2v11', 'M2.5 17h19v5h-19z'],

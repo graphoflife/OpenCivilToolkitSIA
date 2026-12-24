@@ -71,6 +71,7 @@ def verbindungen(p: Projekt) -> None:
     fichte = p.holz("C24").kennung
     _laschenstoesse(p, fichte)
     _gekreuzte(p, fichte)
+    _druckstoesse(p, fichte)
     _stuetzenfuesse(p)
 
 
@@ -276,6 +277,33 @@ def _gekreuzte(p: Projekt, fichte: str) -> None:
     p.verbindung(T("Stab am hohen Riegel"), art="gekreuzt", holz=fichte, gekreuzt={
         "anordnung": "mitte", "b": 120.0, "b_2": 80.0, "h_2": 400.0,
     }).kombination(T("Volle Last"), V=0.0, N=20.0)
+
+
+def _druckstoesse(p: Projekt, fichte: str) -> None:
+    """
+    Eine Stütze am Ende ihrer Schwelle, überlastet, und mit Zug, der offen
+    bleibt. Dieselbe mit dem Anhang C, wo sich das Holz eindrücken darf. Ein
+    Träger auf einer schmalen Stütze, oben ausgeklinkt. Einer mit Verstärkung
+    nach dem Anhang C, stossartig. Und eine Ausklinkung, die zu tief ist.
+    """
+    ende = p.verbindung(T("Stütze am Ende der Schwelle"), art="schwelle", holz=fichte, holz_2=fichte,
+                        schwelle={"v_l": 0.0})
+    ende.kombination(T("Volle Last"), V=0.0, N=-45.0)
+    ende.kombination(T("Wind hebt ab"), V=0.0, N=5.0)
+    p.verbindung(T("Schwelle, die sich eindrücken darf"), art="schwelle", holz=fichte, holz_2=fichte,
+                 schwelle={"verfahren": "anhang_c", "eindrueckung": "groesser", "v_l": 20.0},
+                 ).kombination(T("Volle Last"), V=0.0, N=-45.0)
+    p.verbindung(T("Träger auf einer Stütze"), art="holzauflager", holz=fichte, holz_2=fichte,
+                 holzauflager={"unterlage": "stuetze", "b_S": 120.0, "ausklinkung": "oben",
+                               "ue": 100.0}).kombination(T("Volle Last"), V=20.0)
+    p.verbindung(T("Verstärkte Ausklinkung"), art="holzauflager", holz=fichte, holz_2=fichte,
+                 holzauflager={"ausklinkung": "unten", "dh": 80.0, "verstaerkung": "eigene",
+                               "R_90": 12.0, "verfahren": "anhang_c",
+                               "datenblatt": T("Vollgewindeschrauben, Datenblatt des Herstellers")},
+                 ).kombination(T("Anprall"), V=25.0, stossartig=True)
+    p.verbindung(T("Zu tiefe Ausklinkung"), art="holzauflager", holz=fichte, holz_2=fichte,
+                 holzauflager={"ausklinkung": "unten", "dh": 130.0},
+                 ).kombination(T("Volle Last"), V=10.0)
 
 
 def _stuetzenfuesse(p: Projekt) -> None:

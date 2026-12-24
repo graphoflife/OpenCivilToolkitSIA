@@ -1,5 +1,5 @@
 ---
-erzeugt: 96f54997b429
+erzeugt: 51ccbd782496
 art: modul
 tags: [modul]
 ---
@@ -423,6 +423,7 @@ def beschreibung(self) -> str
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.uebersicht]]

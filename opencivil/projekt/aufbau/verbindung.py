@@ -23,7 +23,8 @@ from opencivil.projekt.materialfelder import wirkt
 from opencivil.projekt.meldung import ProjektFehler, ort_von
 from opencivil.projekt.verbindung import VerbindungEintrag
 from opencivil.verbindungen import (
-    nachweise as am_blech, nachweise_fuss as am_fuss, nachweise_holz as am_holz,
+    nachweise as am_blech, nachweise_druck as am_druck, nachweise_fuss as am_fuss,
+    nachweise_holz as am_holz,
 )
 from opencivil.verbindungen.arten import ARTEN
 from opencivil.verbindungen.bauteil import Verbindungsbefund
@@ -37,7 +38,7 @@ if TYPE_CHECKING:
 #: Die Felder der Nachweise aller Arten, in der Folge der Herleitung: zuerst
 #: die Verbindungsmittel, dann das Holz, dann der Stahl, dann der Stützenfuss.
 FELDER = tuple(f"verbindung_{k.FELD}" for k in (
-    am_blech.Abscheren, *am_holz.NACHWEISE, *am_blech.NACHWEISE[1:], am_blech.Stirnkraft,
+    am_blech.Abscheren, *am_holz.NACHWEISE, *am_druck.NACHWEISE, *am_blech.NACHWEISE[1:], am_blech.Stirnkraft,
     *am_fuss.NACHWEISE))
 
 #: Je Materialfeld des Eintrags die Rolle des Stoffs im Kern und wie ihn die Maske nennt.

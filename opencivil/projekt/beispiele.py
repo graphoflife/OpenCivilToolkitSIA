@@ -222,6 +222,15 @@ def beispiel() -> Projekt:
     kreuz = projekt.verbindung(T("Zange an der Stütze"), art="gekreuzt", holz=stab.holz,
                                holz_2=stab.holz)
     kreuz.kombination("GZT", V=0.0, N=20.0)
+    # Zwei Stellen, an denen Holz auf Holz drückt, aus demselben Holz: eine
+    # Stütze 140 × 140 auf ihrer Schwelle und ein Träger 140 × 240, am Auflager
+    # unten 40 mm ausgeklinkt -- dort ist er am knappsten.
+    fuss = projekt.verbindung(T("Stütze auf der Schwelle"), art="schwelle", holz=stab.holz,
+                              holz_2=stab.holz)
+    fuss.kombination("GZT", V=0.0, N=-40.0)
+    ende = projekt.verbindung(T("Träger auf dem Unterzug"), art="holzauflager", holz=stab.holz,
+                              holz_2=stab.holz, holzauflager={"ausklinkung": "unten"})
+    ende.kombination("GZT", V=20.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

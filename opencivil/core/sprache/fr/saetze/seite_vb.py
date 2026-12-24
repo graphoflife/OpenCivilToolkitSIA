@@ -107,4 +107,14 @@ SAETZE: Dict[str, str] = {
     "Anordnung": "Disposition",
     "Das Holz, an dem der Stab endet": "Le [Holz:sg] auquel [Stab:le] se termine",
     "Wie die Hölzer nebeneinander liegen": "Comment les [Holz:pl] sont disposés côte à côte",
+    "Das Holz der Schwelle": "[Holz:Le] [Schwelle:du]",
+    "Das Holz der Stütze": "[Holz:Le] [Stütze:du]",
+    "Das Holz des Trägers": "[Holz:Le] [Träger:du]",
+    "Das Holz unter dem Träger": "[Holz:Le] sous [Träger:le]",
+    "Ob sich das Holz stärker eindrücken darf": "Si [Holz:le] peut s’enfoncer davantage",
+    "Ob und wo der Träger am Auflager ausgeklinkt ist":
+        "Si et où [Träger:le] est entaillée à [Auflager:le]",
+    "Querdruck": "[Querdruck:Sg]",
+    "Worauf der Träger liegt": "Sur quoi repose [Träger:le]",
+    "Womit der Druck quer zur Faser gerechnet wird": "Avec quoi [Querdruck:le] est calculée",
 }

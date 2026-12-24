@@ -1,5 +1,5 @@
 ---
-erzeugt: 08da20752ae7
+erzeugt: eb97435693f8
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -75,6 +75,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kehlnähte am Fuss]] · 8
 - [[Bolzen im Holz]] · 24
 - [[Querzug im Holz]] · 3
+- [[Druck zwischen den Hölzern]] · 6
+- [[Querkraft an der Ausklinkung]] · 7
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 
@@ -163,6 +165,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Abminderungsbeiwert β nach Figur 1]] · $\beta$
 - [[Abminderungsfaktor beim Knicken und Kippen]] · $\chi_{K,y}$
 - [[Abstand bis zum Rand]] · $r_{sx}$
+- [[Abstand der Auflagerkraft zur Ausklinkung]] · $c$
 - [[Abstand des Grundwassers unter der Sohle]] · $T$
 - [[Abstand zum Momentennullpunkt]] · $r_{sx}$
 - [[Abstand zum Momentennullpunkt am Plattenrand]] · $r_{sy}$
@@ -336,6 +339,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druckfestigkeit unter einer Fussplatte]] · $f_{Rd}$
 - [[Druckfestigkeit vor einer Knagge]] · $f_{K,Rd}$
 - [[Druckwiderstand einer Fussplatte]] · $N_{Rd}$
+- [[Druckwiderstand einer Stirn auf Holz]] · $R_{c,0,d}$
 - [[Druckwiderstand eines Holzquerschnitts]] · $N_{Rd}^{-}$
 - [[Druckzonenhöhe aus dem Kräftegleichgewicht]] · $x^{+}$
 - [[Druckzonenhöhe aus dem Spannungsblock]] · $x$
@@ -584,6 +588,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Massgebende Rotation]] · $\psi$
 - [[Materialwiderstand auf Druck]] · $R_{mat,d}$
 - [[Materialwiderstand des Stahls]] · $R_{mat,d,Z}$
+- [[Minderung an einer Ausklinkung]] · $k_{red}$
 - [[Minderung durch grosse Querkraft]] · $\rho_{z}$
 - [[Mindestbreite eines Pfeilers aus Mauerwerk im Brand]] · $b_{min}$
 - [[Mindestdicke einer tragenden Wand aus Mauerwerk]] · $t_{min}$
@@ -652,6 +657,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querbruch am eingespannten Kopf]]
 - [[Querbruch am frei drehbaren Kopf]]
 - [[Querbruch durch Verschieben]]
+- [[Querdruckwiderstand einer Kontaktfläche]] · $R_{c,90,d}$
+- [[Querdruckwiderstand nach Anhang C]] · $R_{c,90,d}$
 - [[Querfeder des eingespannten Pfahlkopfs]] · $K_{HH}$
 - [[Querfeder des frei drehbaren Pfahlkopfs]] · $k_h$
 - [[Querkraft an einem Kontaktstoss]] · $V_{w,Ed}$
@@ -682,6 +689,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querschnittsfläche des Fundaments]] · $A_F$
 - [[Querschnittsparameter einer Verbundstütze]] · $\delta$
 - [[Querzug an einem Queranschluss]] · $F_{t,90,Ed}$
+- [[Querzug an einer Ausklinkung]] · $F_{t,90,Ed}$
 - [[Radius des Bewehrungskreises]] · $r_s$
 - [[Rand des Kerns]] · $\eta_{K,gr}$
 - [[Randabstand im Schenkel eines Winkels]] · $e_S$
@@ -705,6 +713,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Relative Schlankheit beim Kippen von Holz]] · $\lambda_{rel,m}$
 - [[Relative Schlankheit beim Knicken von Holz]] · $\lambda_{rel,y}$
 - [[Relative Steifigkeit]] · $K$
+- [[Resthöhe an einer Ausklinkung]] · $h_{ef}$
 - [[Restquerschnitt eines Holzes mit Schlitzblechen]] · $A_{net}$
 - [[Resultierende des Erddrucks und ihr Angriffspunkt]]
 - [[Resultierende in einer Kehlnaht]] · $F_{Ed}$
@@ -761,6 +770,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schubspannung aus zwei Querkräften]] · $\tau_d$
 - [[Schubspannung im Rechteck]] · $\tau_{Ed}$
 - [[Schubspannung im Schnitt]] · $\tau$
+- [[Schubwiderstand an einer Ausklinkung]] · $V_{Rd}$
 - [[Schubwiderstand des Stegs eines I-Profils]] · $V_{K,Rd}$
 - [[Schubwiderstand eines Kopfbolzendübels]] · $P_{Rd}$
 - [[Schubwiderstand eines Kopfbolzendübels – Betonstauchung]] · $P_{Rd,c}$
@@ -913,6 +923,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Wirksame Höhe ohne Abzug]] · $d_v^{+}$
 - [[Wirksame Höhe, um die Einlage vermindert]] · $d_v$
 - [[Wirksame Länge der Sohle]] · $L'$
+- [[Wirksame Länge unter Querdruck]] · $l_{ef}$
 - [[Wirksame Schubfläche eines Kreisquerschnitts]] · $A_v$
 - [[Wirksame Spannung am Pfahlfuss]] · $\sigma'_{v,F}$
 - [[Wirksame statische Höhe im äusseren Nachweisschnitt]] · $d_{v,out}$
@@ -942,9 +953,10 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-241 von 782 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+243 von 791 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
+- [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]
 - [[Äquivalenter E-Modul über dem Moment]] · [[opencivil.spannungsanalyse.herleitung#_herleitung_modul|_herleitung_modul]]
@@ -1117,6 +1129,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Raumlast des Stahlbetons einer Stützmauer]] · [[opencivil.stuetzmauer.herleitung#_gewicht_winkel|_gewicht_winkel]]
 - [[Raumlast des unbewehrten Betons einer Stützmauer]] · [[opencivil.stuetzmauer.herleitung#_gewichte|_gewichte]]
 - [[Raumlast unter Auftrieb]] · [[opencivil.geotechnik.fundament|_gamma_auftrieb]]
+- [[Resthöhe an einer Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub.unter_druck|Kerbschub.unter_druck]]
 - [[Resultierende des Erddrucks und ihr Angriffspunkt]] · [[opencivil.erddruck.herleitung#_resultierende|_resultierende]]
 - [[Rissnormalkraft beim Moment]] · [[opencivil.spannungsanalyse.riss#Bruttoriss._herleitung_rissnormalkraft|Bruttoriss._herleitung_rissnormalkraft]]
 - [[Schnittgrössen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]

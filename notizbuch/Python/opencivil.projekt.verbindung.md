@@ -1,5 +1,5 @@
 ---
-erzeugt: dac7e00b75fe
+erzeugt: de2964d64a6e
 art: modul
 tags: [modul]
 ---
@@ -450,7 +450,7 @@ Eine Verbindung – siehe Dateikopf.
 - `stahl_tragend: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.FAHNENBLECH…`
 - `stahl_blech: str = materialfeld('baustahl', wirkt=wenn('art', *(a for a in Verbindungsar…`
 - `holz: str = materialfeld('holz', wirkt=wenn('art', Verbindungsart.SCHLITZBLECH, V…`
-- `holz_2: str = materialfeld('holz', wirkt=wenn('art', Verbindungsart.LASCHENSTOSS, V…` – Das zweite Holz: das der Laschen oder das, an dem der Stab endet.
+- `holz_2: str = materialfeld('holz', wirkt=wenn('art', *Paarung.HOLZ_HOLZ.arten))` – Das zweite Holz: das der Laschen, das, an dem der Stab endet, oder das, worauf er drückt.
 - `stahl_stuetze: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.STUETZENFUS…`
 - `beton: str = materialfeld('beton', wirkt=wenn('art', Verbindungsart.STUETZENFUSS))`
 - `fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T('Fahnenblech'))`
@@ -461,6 +461,8 @@ Eine Verbindung – siehe Dateikopf.
 - `aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T('Bleche aussen'))`
 - `laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T('Laschenstoss'))`
 - `gekreuzt: GekreuztEintrag = teil(GekreuztEintrag, heisst=T('Gekreuzte Hölzer'))`
+- `schwelle: SchwelleEintrag = teil(SchwelleEintrag, heisst=T('Stütze auf Schwelle'))`
+- `holzauflager: HolzauflagerEintrag = teil(HolzauflagerEintrag, heisst=T('Trägerauflager'))`
 - `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)` – Die von Hand – die aus einem Balkensystem kommen im Aufbau dazu.
@@ -487,7 +489,7 @@ Die Masse der gewählten Art.
 def regeln(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
-Was die Art verlangt – und eine Querkraft oder ein Moment nur, wo sie es trägt.
+Was die Art verlangt – und V, N und M nur, wo sie es trägt.
 
 #### VerbindungEintrag.wahlen
 

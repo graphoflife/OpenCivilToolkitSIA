@@ -260,6 +260,14 @@ WOERTER: Dict[str, Wort] = {
         "tension perpendicular to the grain", "tensions perpendicular to the grain", "",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Querdruck": Wort(
+        "compression perpendicular to the grain", "compressions perpendicular to the grain", "",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schwelle": Wort(
+        "sill", "sills", "",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «sill plate», «bottom plate»"),
     "Stützenfuss": Wort(
         "column base", "column bases", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

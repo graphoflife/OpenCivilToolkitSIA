@@ -1,5 +1,5 @@
 ---
-erzeugt: 35f7f669349e
+erzeugt: aeed6f7c6b1e
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-289 Begriffe.
+291 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -208,6 +208,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Profilblechstahl · die Profilblechstähle | profiled sheet steel · profiled sheet steels ? | l’acier pour tôles profilées · les aciers pour tôles profilées ? | l’acciaio per lamiere grecate · gli acciai per lamiere grecate ? |
 | das Projekt · die Projekte | project · projects | le projet · les projets | il progetto · i progetti |
 | das Pultdach · die Pultdächer | monopitch roof · monopitch roofs ? | la toiture à un versant · les toitures à un versant ? | il tetto a una falda · i tetti a una falda ? |
+| der Querdruck · die Querdrücke | compression perpendicular to the grain · compressions perpendicular to the grain ? | la compression perpendiculaire au fil · les compressions perpendiculaires au fil ? | la compressione perpendicolare alla fibratura · le compressioni perpendicolari alla fibratura ? |
 | die Querkraft · die Querkräfte | shear force · shear forces | l’effort tranchant · les efforts tranchants ? | la forza di taglio · le forze di taglio ? |
 | die Querkraftbewehrung · die Querkraftbewehrungen | shear reinforcement ? | l’armature d’effort tranchant · les armatures d’effort tranchant ? | l’armatura a taglio · le armature a taglio ? |
 | der Querkraftwiderstand · die Querkraftwiderstände | shear resistance · shear resistances | la résistance à l’effort tranchant · les résistances à l’effort tranchant | la resistenza al taglio · le resistenze al taglio ? |
@@ -241,6 +242,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Schubfluss · die Schubflüsse | shear flow · shear flows | le flux de cisaillement · les flux de cisaillement ? | il flusso di taglio · i flussi di taglio ? |
 | die Schubspannung · die Schubspannungen | shear stress · shear stresses ? | la contrainte de cisaillement · les contraintes de cisaillement ? | la tensione tangenziale · le tensioni tangenziali ? |
 | die Schubwand · die Schubwände | shear wall · shear walls ? | la paroi de contreventement · les parois de contreventement ? | la parete di taglio · le pareti di taglio ? |
+| die Schwelle · die Schwellen | sill · sills ? | la sablière basse · les sablières basses ? | il dormiente · i dormienti ? |
 | die Schwerachse · die Schwerachsen | centroidal axis · centroidal axes ? | l’axe de gravité · les axes de gravité ? | l’asse baricentrico · gli assi baricentrici ? |
 | der Schwerpunkt · die Schwerpunkte | centroid · centroids ? | le centre de gravité · les centres de gravité ? | il baricentro · i baricentri |
 | das Schwinden · die Schwinden | shrinkage | le retrait · les retrait | il ritiro · i ritiro |
@@ -728,6 +730,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Pultdach**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Pultdach**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; In der Schweiz auch «toit à un pan».
 - **Pultdach**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Querdruck**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Querdruck**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Querdruck**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Querkraft**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Querkraft**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Oft nur «taglio» (m, pl. «tagli») oder «sforzo di taglio»; kein Schweizer Beleg gefunden.
 - **Querkraftbewehrung**, English: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -805,6 +810,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Schubwand**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Schubwand**, Français: nur aus Auszügen einer Suche belegt; in Frankreich «voile de contreventement» (m)
 - **Schubwand**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «parete di controventamento»; keine Schweizer Quelle gelesen
+- **Schwelle**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «sill plate», «bottom plate»
+- **Schwelle**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «semelle», «lisse basse»
+- **Schwelle**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «banchina», «cordolo»
 - **Schwerachse**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Schwerachse**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «axe neutre»
 - **Schwerachse**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -1049,7 +1057,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 Anhang I): Stützstreifen (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994 9): Blechverbunddecke (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994): Verbundstütze (en)
-- gängige Fachsprache im Holzbau, keine Online-Quelle gelesen: Hirnholz (en), Hirnholz (fr), Hirnholz (it), Querzug (en), Querzug (fr), Querzug (it), Schlitzblech (en), Schlitzblech (fr), Schlitzblech (it), Stabdübel (en), Stabdübel (fr), Stabdübel (it), Vollgewindeschraube (en), Vollgewindeschraube (fr), Vollgewindeschraube (it)
+- gängige Fachsprache im Holzbau, keine Online-Quelle gelesen: Hirnholz (en), Hirnholz (fr), Hirnholz (it), Querdruck (en), Querdruck (fr), Querdruck (it), Querzug (en), Querzug (fr), Querzug (it), Schlitzblech (en), Schlitzblech (fr), Schlitzblech (it), Schwelle (en), Schwelle (fr), Schwelle (it), Stabdübel (en), Stabdübel (fr), Stabdübel (it), Vollgewindeschraube (en), Vollgewindeschraube (fr), Vollgewindeschraube (it)
 - gängige Fachsprache, keine Online-Quelle gelesen: Lasche (en), Lasche (fr), Lasche (it)
 - Graitec FR, méthode des bandes: Stützstreifen (fr)
 - hilti.ch, Leitfaden Durchstanzen SIA 262 fr/it (Suchauszug): Nachweisschnitt (fr), Nachweisschnitt (it)

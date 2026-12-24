@@ -1,5 +1,5 @@
 ---
-erzeugt: 0a1532445a92
+erzeugt: f2c2f4a1a6b4
 art: modul
 tags: [modul]
 ---
@@ -126,6 +126,17 @@ def _gekreuzte(p: Projekt, fichte: str) -> None
 Eine Strebe unter Druck, neben einem Träger, unter 45°. Eine Zange mit
 einem einzelnen Bolzen als Gelenk, verstärkt. Und ein Stab, der an einem
 hohen Riegel zieht: ohne Verstärkung bleibt der Querzug offen.
+
+### _druckstoesse
+
+```python
+def _druckstoesse(p: Projekt, fichte: str) -> None
+```
+
+Eine Stütze am Ende ihrer Schwelle, überlastet, und mit Zug, der offen
+bleibt. Dieselbe mit dem Anhang C, wo sich das Holz eindrücken darf. Ein
+Träger auf einer schmalen Stütze, oben ausgeklinkt. Einer mit Verstärkung
+nach dem Anhang C, stossartig. Und eine Ausklinkung, die zu tief ist.
 
 ### _stuetzenfuesse
 

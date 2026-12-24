@@ -1,5 +1,5 @@
 ---
-erzeugt: 144c554211f2
+erzeugt: a4d3de6285c7
 art: modul
 tags: [modul]
 ---
@@ -212,10 +212,13 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten]]
+- [[opencivil.verbindungen.arten.druck]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
+- [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]

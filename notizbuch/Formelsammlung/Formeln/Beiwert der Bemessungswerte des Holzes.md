@@ -1,5 +1,5 @@
 ---
-erzeugt: 5abc7db8571e
+erzeugt: dd7206798ab5
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 2.2.6; SIA 265:2012, 3.3.2; 3.4.2.2"
@@ -38,6 +38,8 @@ $$
 - [[Knicken und Kippen eines Holzstabs]]
 - [[Stabdübel im Holz]]
 - [[Holz im Anschluss]]
+- [[Druck zwischen den Hölzern]]
+- [[Querkraft an der Ausklinkung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

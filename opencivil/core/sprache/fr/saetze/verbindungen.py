@@ -1740,4 +1740,284 @@ SAETZE: Dict[str, str] = {
             " côte."),
     "Ihr Winkel zur Faser des zweiten Holzes": "Son inclinaison sur le fil du second [Holz:sg]",
     "Winkel zum Stab": "Inclinaison sur [Stab:le]",
+    (
+        "Am Material «{name}» ist f_c,90,d auf {ist:.2f} N/mm² geändert. Das zählt hier nicht: für"
+        " diese Lage gilt der Wert der Norm für {sorte}."):
+        (
+            "Dans [Material:le] « {name} », f_c,90,d a été modifié à {ist:.2f} N/mm². Cela ne "
+            "compte pas ici : pour cette position, la valeur de [Norm:le] pour {sorte} s’applique."),
+    "Auf der Seite des Auflagers: an der Ecke reisst der Träger quer zur Faser auf":
+        "Du côté [Auflager:du] : au coin, [Träger:le] se fend perpendiculairement au fil",
+    "Auf der anderen Seite: das Auflager drückt die Ecke zusammen":
+        "De l’autre côté : [Auflager:le] comprime le coin",
+    "Auflager": "[Auflager:Sg]",
+    "Auflager bis Ecke": "De [Auflager:le] au coin",
+    "Auflagerlänge": "Longueur [Auflager:du]",
+    "Auflagerlänge, längs des Trägers": "Longueur [Auflager:du], le long [Träger:du]",
+    "Beiwert für die Lage der Fläche": "Coefficient pour la position de la surface",
+    "Bis zum nächsten Träger": "Jusqu’à [Träger:le] la plus proche",
+    "Bis zur nächsten Fläche": "Jusqu’à la surface la plus proche",
+    "Bis zur nächsten Stütze": "Jusqu’à [Stütze:le] la plus proche",
+    "Breite der Schwelle": "Largeur [Schwelle:du]",
+    "Breite der Stütze, quer zum Träger": "Largeur [Stütze:du], en travers [Träger:du]",
+    "Breite der Stütze, quer zur Schwelle": "Largeur [Stütze:du], en travers [Schwelle:du]",
+    "Breite des Trägers": "Largeur [Träger:du]",
+    "Breite des Unterzugs, längs des Trägers":
+        "Largeur [Balken:du] en retombée, le long [Träger:du]",
+    "Darf grösser sein": "Peut être plus grand",
+    (
+        "Der Träger kann höchstens auf der ganzen Breite des Unterzugs aufliegen: {ist:.0f} mm "
+        "Auflagerlänge auf {bis:.0f} mm."):
+        (
+            "[Träger:Le] peut s’appuyer au plus sur toute la largeur [Balken:du] en retombée : "
+            "{ist:.0f} mm de longueur [Auflager:du] sur {bis:.0f} mm."),
+    "Der Träger liegt mit seiner ganzen Höhe auf": "[Träger:Le] s’appuie avec toute sa hauteur",
+    "Der Träger selbst, auch sein Kippen am Auflager.":
+        "[Träger:Le] elle-même, y compris son basculement à [Auflager:le].",
+    "Der Unterzug selbst.": "[Balken:Le] en retombée elle-même.",
+    "Die Ausklinkung ist so tief wie der Träger hoch: es bleibt nichts übrig.":
+        "[Ausklinkung:Le] est aussi profond que [Träger:le] est haute : il ne reste rien.",
+    "Die Biegung im Rest des Trägers an der Ecke der Ausklinkung.":
+        "[Biegung:Le] dans le reste [Träger:du] au coin [Ausklinkung:du].",
+    (
+        "Die Norm rechnet eine Ausklinkung nur bis zur halben Trägerhöhe und bis zu einem Abstand "
+        "c von 0.4 · h ({stelle}): hier c = {c:.0f} mm, erlaubt sind {bis:.0f} mm."):
+        (
+            "[Norm:Le] ne traite [Ausklinkung:un] que jusqu’à la moitié de la hauteur [Träger:du] "
+            "et jusqu’à une distance c de 0.4 · h ({stelle}) : ici c = {c:.0f} mm, {bis:.0f} mm "
+            "sont admis."),
+    "Die Stirn einer Stütze aus Holz: sie wird längs der Faser gedrückt":
+        "L’extrémité [Stütze:du] en [Holz:sg] : elle est comprimée le long du fil",
+    (
+        "Diese Kraft hebt den Träger ab: das braucht eine Verankerung, und die ist hier nicht "
+        "geprüft."):
+        "Cette force soulève [Träger:le] : il faut [Verankerung:un], qui n’est pas contrôlé ici.",
+    "Druck zwischen den Hölzern": "Compression entre les [Holz:pl]",
+    "Druckfestigkeit quer zur Faser für dieses Verfahren":
+        "[Druckfestigkeit:Sg] perpendiculairement au fil pour cette [Verfahren:sg]",
+    "Druckfestigkeit quer zur Faser, am Ende eines Trägers":
+        "[Druckfestigkeit:Sg] perpendiculairement au fil, à l’extrémité [Träger:du]",
+    "Druckfestigkeit quer zur Faser, mit Vorholz auf beiden Seiten":
+        "[Druckfestigkeit:Sg] perpendiculairement au fil, avec un débord des deux côtés",
+    "Ein Holz, das quer zum Träger durchläuft: auch es wird quer zur Faser gedrückt":
+        (
+            "[Holz:Un] qui passe en travers [Träger:du] : lui aussi est comprimé "
+            "perpendiculairement au fil"),
+    (
+        "Ein Träger aus Holz liegt auf einem Unterzug oder einer Stütze, mit oder ohne "
+        "Ausklinkung: für die Auflagerkraft"):
+        (
+            "[Träger:Un] en [Holz:sg] repose sur [Balken:un] en retombée ou [Stütze:un], avec ou "
+            "sans [Ausklinkung:sg] : pour [Auflagerkraft:le]"),
+    "Eindrückung": "Enfoncement",
+    "Eine Fläche, die in der Faser bis 30 mm weiter reicht, mit einem Beiwert":
+        "Une surface qui s’étend jusqu’à 30 mm de plus le long du fil, avec un coefficient",
+    "Eine Stütze aus Holz steht auf einem liegenden Holz und drückt es quer zur Faser: für Druck":
+        (
+            "[Stütze:Un] en [Holz:sg] repose sur [Holz:un] couché et le comprime "
+            "perpendiculairement au fil : pour la compression"),
+    "Festwert der Holzart": "Constante de l’essence",
+    (
+        "Für Laubholz nennt die Norm keinen Beiwert ({stelle}): diese Ausklinkung braucht eine "
+        "Verstärkung."):
+        (
+            "Pour les feuillus, [Norm:le] n’indique aucun coefficient ({stelle}) : ce "
+            "[Ausklinkung:sg] a besoin d’un renforcement."),
+    "Grössere Eindrückungen des Holzes schaden dem Tragwerk nicht: das ist nachgewiesen.":
+        "Des enfoncements plus grands [Holz:du] ne nuisent pas à [Tragwerk:le] : c’est démontré.",
+    (
+        "Holz bricht quer zur Faser nicht, es drückt sich ein. Wo grössere Eindrückungen dem "
+        "Tragwerk nicht schaden, lässt die Norm mehr zu: das muss nachgewiesen sein"):
+        (
+            "[Holz:Le] ne casse pas perpendiculairement au fil, il s’enfonce. Là où des "
+            "enfoncements plus grands ne nuisent pas à [Tragwerk:le], [Norm:le] admet davantage : "
+            "cela doit être démontré"),
+    "Höhe der Schwelle": "Hauteur [Schwelle:du]",
+    "Höhe des Trägers": "Hauteur [Träger:du]",
+    "Höhe des Unterzugs": "Hauteur [Balken:du] en retombée",
+    "Höhe, die über dem Auflager bleibt": "Hauteur qui reste sur [Auflager:le]",
+    "Keine Minderung: das Auflager drückt die Ecke zusammen":
+        "Pas de réduction : [Auflager:le] comprime le coin",
+    "Keine Minderung: die Verstärkung nimmt den Querzug":
+        "Pas de réduction : le renforcement reprend [Querzug:le]",
+    "Keine|ausklinkung": "Aucun",
+    "Klein halten": "Garder petit",
+    "Lichter Abstand zum nächsten Träger auf dem Unterzug":
+        "Distance libre jusqu’à [Träger:le] la plus proche sur [Balken:le] en retombée",
+    "Lichter Abstand zur nächsten Kontaktfläche am Träger":
+        "Distance libre jusqu’à la surface de contact la plus proche sur [Träger:le]",
+    "Lichter Abstand zur nächsten Stütze auf der Schwelle":
+        "Distance libre jusqu’à [Stütze:le] la plus proche sur [Schwelle:le]",
+    "Länge in der Faser, die mitträgt": "Longueur le long du fil qui participe",
+    "Längs der Schwelle": "Le long [Schwelle:du]",
+    "Minderung, weil die Ecke das Holz quer zur Faser aufreisst":
+        "Réduction, car le coin fend [Holz:le] perpendiculairement au fil",
+    "Mit dem Anhang C": "Avec l’annexe C",
+    "Mit den Tabellen 6 und 7": "Avec les tableaux 6 et 7",
+    "Mit den gewöhnlichen Werten": "Avec les valeurs habituelles",
+    (
+        "Mit den höheren Werten: nur, wo nachgewiesen ist, dass grössere Eindrückungen dem "
+        "Tragwerk nicht schaden"):
+        (
+            "Avec les valeurs plus élevées : seulement là où il est démontré que des enfoncements "
+            "plus grands ne nuisent pas à [Tragwerk:le]"),
+    (
+        "Neben der Fläche geht das Holz nicht auf beiden Seiten mindestens 100 mm weiter: es gilt "
+        "der allgemeine Wert."):
+        (
+            "À côté de la surface, [Holz:le] ne se prolonge pas d’au moins 100 mm des deux côtés :"
+            " la valeur générale s’applique."),
+    "Quer zur Schwelle": "En travers [Schwelle:du]",
+    "Querkraft an der Ausklinkung": "[Querkraft:Sg] [Ausklinkung:au]",
+    "Querkraft, die der Rest des Trägers trägt": "[Querkraft:Sg] que porte le reste [Träger:du]",
+    "Querzug gegen Widerstand der Verstärkung":
+        "[Querzug:Sg] contre [Widerstand:sg] du renforcement",
+    "Schnitt quer zum Träger": "[Schnitt:Sg] en travers [Träger:du]",
+    "Schnitt quer zur Schwelle": "[Schnitt:Sg] en travers [Schwelle:du]",
+    "Schwelle": "[Schwelle:Sg]",
+    "So weit geht die Schwelle neben der Stütze weiter":
+        "De combien [Schwelle:le] se prolonge à côté [Stütze:du]",
+    "Stirn": "Bout",
+    "Stütze quer zum Träger": "[Stütze:Sg] en travers [Träger:du]",
+    (
+        "Stütze {b:.0f} × {h:.0f} mm aus {holz} auf einer Schwelle {b_2:.0f} × {h_2:.0f} mm aus "
+        "{holz_2}. N wirkt in der Achse der Stütze."):
+        (
+            "[Stütze:Sg] {b:.0f} × {h:.0f} mm en {holz} sur [Schwelle:un] {b_2:.0f} × {h_2:.0f} mm"
+            " en {holz_2}. N agit dans [Achse:le] [Stütze:du]."),
+    "Tiefe der Ausklinkung": "Profondeur [Ausklinkung:du]",
+    "Tiefe der Stütze, längs der Schwelle": "Profondeur [Stütze:du], le long [Schwelle:du]",
+    (
+        "Träger {b:.0f} × {h:.0f} mm aus {holz}, {l:.0f} mm aufgelegt auf eine {b_S:.0f} mm breite"
+        " Stütze aus {holz_2}. V ist die ganze Kraft, die er hier abgibt."):
+        (
+            "[Träger:Sg] {b:.0f} × {h:.0f} mm en {holz}, posée sur {l:.0f} mm sur [Stütze:un] de "
+            "{b_S:.0f} mm de largeur en {holz_2}. V est toute la force qu’elle transmet ici."),
+    (
+        "Träger {b:.0f} × {h:.0f} mm aus {holz}, {l:.0f} mm aufgelegt auf einen Unterzug {b_2:.0f}"
+        " × {h_2:.0f} mm aus {holz_2}. V ist die ganze Kraft, die er hier abgibt."):
+        (
+            "[Träger:Sg] {b:.0f} × {h:.0f} mm en {holz}, posée sur {l:.0f} mm sur [Balken:un] en "
+            "retombée {b_2:.0f} × {h_2:.0f} mm en {holz_2}. V est toute la force qu’elle transmet "
+            "ici."),
+    "Unterlage": "Repose sur",
+    "Unterzug": "[Balken:Sg] en retombée",
+    "Unterzug, Breite": "[Balken:Sg] en retombée, largeur",
+    "Unterzug, Höhe": "[Balken:Sg] en retombée, hauteur",
+    "Unterzug, Vorholz links": "[Balken:Sg] en retombée, débord à gauche",
+    "Unterzug, Vorholz rechts": "[Balken:Sg] en retombée, débord à droite",
+    "Vom Rand der Fläche bis zum Ende des Trägers":
+        "[Rand:Du] de la surface jusqu’à l’extrémité [Träger:du]",
+    "Vom Rand des Auflagers bis zur Ecke der Ausklinkung":
+        "[Rand:Du] [Auflager:du] jusqu’au coin [Ausklinkung:du]",
+    "Von der Auflagerkraft bis zur Ecke der Ausklinkung":
+        "De [Auflagerkraft:le] jusqu’au coin [Ausklinkung:du]",
+    "Vorholz": "Débord",
+    "Vorholz der Schwelle links der Stütze": "Débord [Schwelle:du] à gauche [Stütze:du]",
+    "Vorholz der Schwelle rechts der Stütze": "Débord [Schwelle:du] à droite [Stütze:du]",
+    "Vorholz des Unterzugs auf der anderen Seite des Trägers":
+        "Débord [Balken:du] en retombée de l’autre côté [Träger:du]",
+    "Vorholz des Unterzugs auf der einen Seite des Trägers":
+        "Débord [Balken:du] en retombée d’un côté [Träger:du]",
+    "Vorholz links": "Débord à gauche",
+    "Vorholz rechts": "Débord à droite",
+    "Was den Träger seitlich hält, und eine Kraft, die ihn abhebt.":
+        "Ce qui maintient [Träger:le] latéralement, et une force qui la soulève.",
+    "Was die Kontaktfläche trägt, quer zur Faser gedrückt":
+        "Ce que porte la surface de contact, comprimée perpendiculairement au fil",
+    "Was die Stirn trägt, längs der Faser gedrückt":
+        "Ce que porte le bout, comprimé le long du fil",
+    "Was die Stütze seitlich hält, und eine Kraft, die sie abhebt.":
+        "Ce qui maintient [Stütze:le] latéralement, et une force qui la soulève.",
+    "Was die Verstärkung quer zur Faser halten muss":
+        "Ce que le renforcement doit retenir perpendiculairement au fil",
+    "Was die wirksame Fläche trägt, quer zur Faser gedrückt":
+        "Ce que porte la surface efficace, comprimée perpendiculairement au fil",
+    "Was unter der Schwelle liegt.": "Ce qui se trouve sous [Schwelle:le].",
+    (
+        "Wie die Verstärkung eingebaut ist: dicht an der Ecke und mindestens über 70 % der "
+        "Trägerhöhe."):
+        (
+            "Comment le renforcement est posé : tout près du coin et sur au moins 70 % de la "
+            "hauteur [Träger:du]."),
+    "Zug hebt die Stütze ab: das braucht eine Verankerung, und die ist hier nicht geprüft.":
+        "La traction soulève [Stütze:le] : il faut [Verankerung:un], qui n’est pas contrôlé ici.",
+    (
+        "an der Ecke zieht die Auflagerkraft das Holz quer zur Faser auf. Schon eine kleine "
+        "Ausklinkung kostet darum viel"):
+        (
+            "au coin, [Auflagerkraft:le] ouvre [Holz:le] perpendiculairement au fil. Même un petit"
+            " [Ausklinkung:sg] coûte donc beaucoup"),
+    (
+        "beide stehen in der Norm. Mit dem Anhang C zählt eine etwas längere Fläche mit einem "
+        "kleineren Wert: das hilft bei kurzen Auflagern"):
+        (
+            "les deux figurent dans [Norm:le]. Avec l’annexe C, une surface un peu plus longue "
+            "compte avec une valeur plus petite : cela aide pour les [Auflager:pl] courts"),
+    "der Rest des Trägers": "le reste [Träger:du]",
+    "der Träger": "[Träger:le]",
+    (
+        "der Träger, der hier endet oder durchläuft. Geprüft ist nur sein Auflager, nicht seine "
+        "Biegung im Feld"):
+        (
+            "[Träger:le] qui s’arrête ici ou continue. Seul son [Auflager:sg] est contrôlé, pas sa"
+            " [Biegung:sg] en [Feld:sg]"),
+    "der Unterzug": "[Balken:le] en retombée",
+    (
+        "die Norm rechnet nur Ausklinkungen bis zur halben Höhe, mit der Auflagerkraft höchstens "
+        "0.4 · h neben der Ecke"):
+        (
+            "[Norm:le] ne traite que les [Ausklinkung:pl] jusqu’à la moitié de la hauteur, avec "
+            "[Auflagerkraft:le] à au plus 0.4 · h du coin"),
+    (
+        "die Normalkraft, Druck ist negativ. Zug hebt die Stütze ab: das prüft die App nicht und "
+        "sagt es"):
+        (
+            "[Normalkraft:le], la compression est négative. La traction soulève [Stütze:le] : "
+            "l’app ne le contrôle pas et le dit"),
+    "die Schwelle": "[Schwelle:le]",
+    "die Stirn der Stütze": "le bout [Stütze:du]",
+    (
+        "die Stütze drückt mit ihrer Stirn längs der Faser: dort trägt sie viel mehr als die "
+        "Schwelle quer dazu"):
+        (
+            "[Stütze:le] appuie par son bout le long du fil : elle y porte bien plus que "
+            "[Schwelle:le] en travers"),
+    "die Verstärkung": "le renforcement",
+    "einen Unterzug drückt der Träger quer zur Faser, eine Stütze an ihrer Stirn":
+        (
+            "[Träger:le] comprime [Balken:un] en retombée perpendiculairement au fil, [Stütze:un] "
+            "sur son bout"),
+    (
+        "etwa Vollgewindeschrauben dicht an der Ecke, senkrecht zur Faser. Ihren Widerstand gibt "
+        "der Hersteller an"):
+        (
+            "par exemple des [Vollgewindeschraube:pl] tout près du coin, perpendiculaires au fil. "
+            "Le fabricant indique leur [Widerstand:sg]"),
+    (
+        "geht das Holz auf beiden Seiten mindestens 100 mm weiter, helfen die Fasern daneben mit, "
+        "und es trägt mehr"):
+        (
+            "si [Holz:le] se prolonge d’au moins 100 mm des deux côtés, les fibres voisines "
+            "participent, et il porte davantage"),
+    "geht der Träger mindestens 100 mm über das Auflager hinaus, trägt Vollholz mehr":
+        (
+            "si [Träger:le] dépasse d’au moins 100 mm [Auflager:le], [Holz:le] massif porte "
+            "davantage"),
+    "hier drückt das Auflager die Ecke zusammen: es zählt nur, dass der Träger weniger hoch ist":
+        (
+            "ici, [Auflager:le] comprime le coin : seul compte le fait que [Träger:le] est moins "
+            "haute"),
+    "ist eines der Hölzer schmaler, drückt es nur dort, wo beide liegen":
+        "si l’un des [Holz:pl] est plus étroit, il n’appuie que là où les deux se superposent",
+    "je Kombination der Bemessungswert der ganzen Kraft, die der Träger hier abgibt":
+        "par combinaison, [Bemessungswert:le] de toute la force que [Träger:le] transmet ici",
+    "je Kombination der Bemessungswert in der Achse der Stütze":
+        "par combinaison, [Bemessungswert:le] dans [Achse:le] [Stütze:du]",
+    "nach unten positiv. Eine, die den Träger abhebt, prüft die App nicht und sagt es":
+        "positive vers le bas. L’app ne contrôle pas celle qui soulève [Träger:le], et le dit",
+    "Überstand": "Débord",
+    "Überstand des Trägers über das Auflager hinaus": "Débord [Träger:du] au-delà [Auflager:du]",
+    "Die Kontaktfläche mit einer Festigkeit, die vom Vorholz abhängt":
+        "La surface de contact avec une [Druckfestigkeit:sg] qui dépend du débord",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: d6031d7242c7
+erzeugt: 92048da04817
 art: modul
 tags: [modul]
 ---
@@ -48,6 +48,7 @@ Die Verbindung des Kerns und ihre Nachweise – siehe Dateikopf.
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
 

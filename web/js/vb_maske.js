@@ -6,7 +6,7 @@
  */
 
 import { feld, karte, materialwahl, wahlBlock, wahlSchalter } from './bausteine.js';
-import { auswahl } from './dom.js';
+import { auswahl, el } from './dom.js';
 import { gruppenkapitel, standOhne } from './kapitel.js';
 import { eingabegruppen } from './maske.js';
 import { groessenZeilen, reihenSchalter } from './profilwahl.js';
@@ -20,6 +20,12 @@ export const hilfeVon = (art, kapitel) => katalog('verbindung', 'hilfe', art, ka
 export const schalter = (liste, gewaehlt, setzen, titel) => wahlSchalter({
   werte: katalog('verbindung', liste), gewaehlt, setzen, titel,
 });
+
+/** Woher der Widerstand der Verstärkung kommt: freier Text, er steht in der Herleitung. */
+export const datenblatt = (s, setzen) => feld(t('Quelle'), el('input', {
+  type: 'text', value: s.datenblatt, title: t('Produkt und Datenblatt, aus denen der Widerstand kommt'),
+  on: { change: (ereignis) => setzen(ereignis.target.value) },
+}), '');
 
 /** Ein Profil: seine Reihe als Schalter, seine Grösse als Liste -- nur I-Profile. */
 export const profilZeilen = (profil, setzen) => [

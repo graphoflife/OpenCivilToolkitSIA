@@ -1,5 +1,5 @@
 ---
-erzeugt: 73a6b48e4788
+erzeugt: 69b690de890e
 art: modul
 tags: [modul]
 ---
@@ -253,6 +253,85 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 
 Dazu, ob ein Moment in die Bolzen kommt: ein einzelner trägt keines.
 
+### Druckteil
+
+```python
+class Druckteil(Artteil)
+```
+
+Was die Masse gemeinsam haben, wo Holz auf Holz drückt.
+
+#### Druckteil.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### Druckteil.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+### SchwelleEintrag
+
+```python
+@dataclass
+class SchwelleEintrag(Druckteil)
+```
+
+Die Masse einer Stütze aus Holz und der Schwelle darunter.
+
+- `VORGABEN = auf_schwelle.VORGABEN`
+- `b: float = bereich(140.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `h: float = bereich(140.0, heisst=T('Tiefe h'), einheit=MM, ueber=0.0)`
+- `b_2: float = bereich(140.0, heisst=T('Breite b_2'), einheit=MM, ueber=0.0)`
+- `h_2: float = bereich(140.0, heisst=T('Höhe h_2'), einheit=MM, ueber=0.0)`
+- `v_l: float = bereich(200.0, heisst=T('Vorholz v_l'), einheit=MM, ab=0.0)`
+- `v_r: float = bereich(200.0, heisst=T('Vorholz v_r'), einheit=MM, ab=0.0)`
+- `l_1: float = bereich(2000.0, heisst=T('Abstand l_1'), einheit=MM, ueber=0.0)` – Bis zur nächsten Stütze – nur mit dem Anhang C gebraucht.
+- `verfahren: Verfahren = Verfahren.TABELLE`
+- `eindrueckung: Eindrueckung = Eindrueckung.KLEIN`
+- `feuchteklasse: Feuchteklasse = Feuchteklasse.EINS`
+
+### HolzauflagerEintrag
+
+```python
+@dataclass
+class HolzauflagerEintrag(Druckteil)
+```
+
+Die Masse eines Trägers aus Holz, seines Auflagers und seiner Ausklinkung.
+
+- `VORGABEN = auflager.VORGABEN`
+- `b: float = bereich(140.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `h: float = bereich(240.0, heisst=T('Höhe h'), einheit=MM, ueber=0.0)`
+- `l: float = bereich(140.0, heisst=T('Auflagerlänge l'), einheit=MM, ueber=0.0)`
+- `ue: float = bereich(0.0, heisst=T('Überstand ü'), einheit=MM, ab=0.0)`
+- `unterlage: auflager.Unterlage = auflager.Unterlage.UNTERZUG`
+- `b_S: float = bereich(140.0, heisst=T('Breite b_S'), einheit=MM, ueber=0.0)` – Die der Stütze – die übrigen Masse der Unterlage gelten für den Unterzug.
+- `b_2: float = bereich(140.0, heisst=T('Breite b_2'), einheit=MM, ueber=0.0)`
+- `h_2: float = bereich(280.0, heisst=T('Höhe h_2'), einheit=MM, ueber=0.0)`
+- `v_l: float = bereich(400.0, heisst=T('Vorholz v_l'), einheit=MM, ab=0.0)`
+- `v_r: float = bereich(400.0, heisst=T('Vorholz v_r'), einheit=MM, ab=0.0)`
+- `l_1: float = bereich(3000.0, heisst=T('Abstand l_1'), einheit=MM, ueber=0.0)` – Bis zur nächsten Kontaktfläche am Träger – mit `l_2` nur mit dem Anhang C gebraucht.
+- `l_2: float = bereich(500.0, heisst=T('Abstand l_2'), einheit=MM, ueber=0.0)`
+- `ausklinkung: auflager.Kerblage = auflager.Kerblage.KEINE`
+- `dh: float = bereich(40.0, heisst=T('Tiefe Δh'), einheit=MM, ueber=0.0)`
+- `s: float = bereich(10.0, heisst=T('Abstand s'), einheit=MM, ab=0.0)` – Vom Rand des Auflagers bis zur Ecke der Ausklinkung.
+- `verstaerkung: Verstaerkung = Verstaerkung.KEINE` – Nur mit einer Ausklinkung unten gebraucht.
+- `R_90: float = bereich(10.0, heisst=T('Widerstand R_90'), einheit=KN, ueber=0.0)`
+- `datenblatt: str = ''` – Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt.
+- `verfahren: Verfahren = Verfahren.TABELLE`
+- `eindrueckung: Eindrueckung = Eindrueckung.KLEIN`
+- `feuchteklasse: Feuchteklasse = Feuchteklasse.EINS`
+
+#### HolzauflagerEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
 
 ## Braucht
 
@@ -265,10 +344,13 @@ Dazu, ob ein Moment in die Bolzen kommt: ein einzelner trägt keines.
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
+- [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.schwelle]]
+- [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 

@@ -27,6 +27,7 @@ import math
 import re
 import sys
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 ORDNER = Path(__file__).parent / "schnappschuss"
@@ -216,6 +217,38 @@ class TestSchnappschuss(unittest.TestCase):
                         f"Die Formel gibt {ist!r}, die Zeile zeigt {soll.si!r}.")
                 nachgerechnet.add(block.name)
         self.assertEqual(AUS_KONSTANTEN - nachgerechnet, set())
+
+    def test_verbindungen_gehen_mit_den_gezeigten_zahlen_auf(self):
+        """
+        Wer die Formel einer Verbindung mit den Zahlen nachrechnet, wie sie
+        dastehen, trifft ihr Ergebnis auf 2 %: am 2026-12-24 stand dort
+        2 N/mm² · 140 mm · 140 mm = 49 kN, gerechnet mit 2.5.
+        """
+        from opencivil.core import formelbaum as fb
+        from opencivil.core.einheiten import Groesse
+
+        def gezeigt(wert):
+            zahl = round(wert.groesse.in_einheit(wert.einheit), wert.stellen)
+            return replace(wert, groesse=Groesse(zahl, wert.einheit))
+
+        nachgerechnet = 0
+        for name, (_, loesung) in _gerechnet().items():
+            for block in loesung.protokoll.gleichungen():
+                zeile = block.formelzeile
+                if zeile is None or zeile.vorlage is None or zeile.empirisch \
+                        or not zeile.resultat.id.startswith("verbindung.") \
+                        or not 1e-6 < abs(zeile.resultat.groesse.zahl) < math.inf:
+                    continue
+                gerundet = {n: gezeigt(w) for n, w in dict(zeile.eingaben).items()}
+                try:
+                    ist = fb.rechnen(fb.lesen(replace(zeile, eingaben=gerundet)))
+                except fb.Unlesbar:
+                    continue
+                soll = zeile.resultat.groesse.si
+                with self.subTest(projekt=name, formel=block.titel, vorlage=zeile.vorlage):
+                    self.assertLess(abs(ist / soll - 1.0), 0.02)
+                nachgerechnet += 1
+        self.assertGreater(nachgerechnet, 100)
 
     def test_der_bericht_ist_unveraendert(self):
         for name, ist in berichte().items():

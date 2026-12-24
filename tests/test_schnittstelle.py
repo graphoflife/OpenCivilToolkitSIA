@@ -388,7 +388,7 @@ class TestAngabengruppen(unittest.TestCase):
         # der Querschnitt des Kerns wie der des Unterzugs; sie stehen hier je
         # in einer Liste.
         self.assertEqual(sorted(gruppen),
-                         ["Abmessungen – Beton C30/37", "Abstände der Bolzen", "Abstände der Schrauben", "Abstände der Stabdübel", "Baugrund", "Beiwerte",
+                         ["Abmessungen – Beton C30/37", "Abstände der Bolzen", "Abstände der Schrauben", "Abstände der Stabdübel", "Auflager", "Ausklinkung", "Baugrund", "Beiwerte",
                           "Beiwerte und Durchmesser",
                           "Bemessung", "Bewehrung", "Blech und Naht", "Bleche aussen", "Boden", "Bolzen",
                           "Bruttoquerschnitt", "Dach", "Erddruck", "Form", "Fundament", "Fussplatte", "Gebäude", "Gelände und Auflast",
@@ -401,8 +401,8 @@ class TestAngabengruppen(unittest.TestCase):
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
                           "Schicht 2: Kies, sandig", "Schicht 2: Moräne",
                           "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Schlitzbleche", "Schraubenbild",
-                          "Schraubenreihe", "Sohlreibung", "Stab",
-                          "Stabdübel", "Verhaltensbeiwert", "Wand", "Wind", "Winkel", "Zweites Holz",
+                          "Schraubenreihe", "Schwelle", "Sohlreibung", "Stab",
+                          "Stabdübel", "Stütze", "Träger", "Verhaltensbeiwert", "Wand", "Wind", "Winkel", "Zweites Holz",
                           "Äusserer Widerstand", "Überdeckungen"])
         self.assertEqual(gruppen["Fundament"],
                          ["Breite des Fundaments", "Länge des Fundaments",
@@ -672,6 +672,9 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"verbindung.j9.{n}" for n in (
                 "b", "h", "u", "t_L", "d", "f_uk", "reihen", "spalten", "a_1", "a_2", "a_3",
                 "eta_w")),
+            *(f"verbindung.j11.{n}" for n in ("b", "h", "b_2", "h_2", "v_l", "v_r", "eta_w")),
+            *(f"verbindung.j12.{n}" for n in (
+                "b", "h", "b_2", "h_2", "l", "ue", "v_l", "v_r", "dh", "s", "eta_w")),
             *(f"verbindung.j10.{n}" for n in (
                 "b", "h", "b_2", "h_2", "gamma", "d", "f_uk", "reihen", "spalten", "a_1", "a_2",
                 "a_3", "eta_w")),

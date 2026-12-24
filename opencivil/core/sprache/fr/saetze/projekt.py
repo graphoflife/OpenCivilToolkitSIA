@@ -2708,4 +2708,27 @@ SAETZE: Dict[str, str] = {
             "[Schraube:pl] M12 traversent les trois. Dans le [Holz:sg] [Stütze:du], ils appuient "
             "perpendiculairement au fil : il y résiste moins. Vérifié."),
     "Zweites Holz": "Second [Holz:sg]",
+    "Abstand l_1": "Distance l_1",
+    "Abstand l_2": "Distance l_2",
+    "Abstand s": "Distance s",
+    "Auflagerlänge l": "Longueur [Auflager:du] l",
+    "Breite b_S": "Largeur b_S",
+    "Schwelle, die sich eindrücken darf": "[Schwelle:Sg] qui peut s’enfoncer",
+    "Stütze am Ende der Schwelle": "[Stütze:Sg] à l’extrémité [Schwelle:du]",
+    "Stütze auf Schwelle": "[Stütze:Sg] sur [Schwelle:sg]",
+    "Stütze auf der Schwelle": "[Stütze:Sg] sur [Schwelle:le]",
+    "Tiefe h": "Profondeur h",
+    "Tiefe Δh": "Profondeur Δh",
+    "Träger auf dem Unterzug": "[Träger:Sg] sur [Balken:le] en retombée",
+    "Träger auf einer Stütze": "[Träger:Sg] sur [Stütze:un]",
+    "Trägerauflager": "[Auflager:Sg] [Träger:du]",
+    "Verstärkte Ausklinkung": "[Ausklinkung:Sg] renforcé",
+    "Vorholz v_l": "Débord v_l",
+    "Vorholz v_r": "Débord v_r",
+    "Zu tiefe Ausklinkung": "[Ausklinkung:Sg] trop profond",
+    "die Kombination «{name}» hat eine Normalkraft von {N:g} kN – diese Verbindung trägt keine":
+        (
+            "la combinaison « {name} » a [Normalkraft:un] de {N:g} kN – cet assemblage n’en porte "
+            "pas"),
+    "Überstand ü": "Débord ü",
 }

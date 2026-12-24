@@ -8,12 +8,11 @@
  * opencivil/verbindungen/arten/holzende.py).
  */
 
-import { feld, materialwahl, wahlBlock, wahlSchalter } from './bausteine.js';
-import { el } from './dom.js';
+import { materialwahl, wahlBlock, wahlSchalter } from './bausteine.js';
 import { gruppenkapitel } from './kapitel.js';
 import { eingabegruppen } from './maske.js';
 import { t } from './sprache.js';
-import { hilfeVon, schalter } from './vb_maske.js';
+import { datenblatt, hilfeVon, schalter } from './vb_maske.js';
 import { katalog } from './zustand.js';
 
 /** Das Holz und seine Stifte in der Liste links: «160 × 240, 12 × ⌀12». */
@@ -23,12 +22,6 @@ export const schlitzblechKurztext = ({ schlitzblech: s }) => kurztext(s, s.stabd
 export const aussenblecheKurztext = ({ aussenbleche: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
 
 export const laschenstossKurztext = ({ laschenstoss: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
-
-/** Woher der Widerstand der Verstärkung kommt: freier Text, er steht in der Herleitung. */
-const datenblatt = (s, setzen) => feld(t('Quelle'), el('input', {
-  type: 'text', value: s.datenblatt, title: t('Produkt und Datenblatt, aus denen der Widerstand kommt'),
-  on: { change: (ereignis) => setzen(ereignis.target.value) },
-}), '');
 
 /** Was die Arten teilen: ihre Gruppen, das Setzen eines Felds und die Kachel des Holzes. */
 function holzende(art, e, aendern) {

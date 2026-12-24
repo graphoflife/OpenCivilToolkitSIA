@@ -380,3 +380,11 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       end, fr extrémité de la barre, it estremità dell’asta; «stossartig» als
       Stichwort der Hilfe impact/choc/urto; «Kombination von Hand» entered by
       hand, saisie à la main, inserita a mano
+
+- [ ] Fürs Gegenlesen, aus dem Trägerauflager: «Schwelle» en sill, fr
+      sablière basse, it dormiente; «Unterzug» downstand beam, poutre en
+      retombée, trave ribassata; «Vorholz» und «Überstand» projection, débord,
+      sporgenza; «Stirn» end face, bout, testa; «Eindrückung» indentation,
+      enfoncement, schiacciamento. «Ausklinkung» ist im Lexikon die des
+      Stahlträgers (grugeage, scantonatura): im Holzbau sagt man eher
+      entaille und intaglio

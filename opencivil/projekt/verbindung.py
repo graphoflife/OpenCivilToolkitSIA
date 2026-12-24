@@ -39,7 +39,8 @@ from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name, naechster_name
 from opencivil.projekt.verbindung_holz import (
-    AussenblecheEintrag, GekreuztEintrag, LaschenstossEintrag, SchlitzblechEintrag,
+    AussenblecheEintrag, GekreuztEintrag, HolzauflagerEintrag, LaschenstossEintrag, SchlitzblechEintrag,
+    SchwelleEintrag,
 )
 from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import profil
@@ -426,10 +427,9 @@ class VerbindungEintrag(BauteilEintrag):
         "art", *(a for a in Verbindungsart if a.paarung is not Paarung.HOLZ_HOLZ)))
     holz: str = materialfeld("holz", wirkt=wenn(
         "art", Verbindungsart.SCHLITZBLECH, Verbindungsart.AUSSENBLECHE,
-        Verbindungsart.LASCHENSTOSS, Verbindungsart.GEKREUZT))
-    holz_2: str = materialfeld("holz", wirkt=wenn(
-        "art", Verbindungsart.LASCHENSTOSS, Verbindungsart.GEKREUZT))
-    """Das zweite Holz: das der Laschen oder das, an dem der Stab endet."""
+        *Paarung.HOLZ_HOLZ.arten))
+    holz_2: str = materialfeld("holz", wirkt=wenn("art", *Paarung.HOLZ_HOLZ.arten))
+    """Das zweite Holz: das der Laschen, das, an dem der Stab endet, oder das, worauf er drückt."""
 
     stahl_stuetze: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.STUETZENFUSS))
     beton: str = materialfeld("beton", wirkt=wenn("art", Verbindungsart.STUETZENFUSS))
@@ -443,6 +443,8 @@ class VerbindungEintrag(BauteilEintrag):
     aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T("Bleche aussen"))
     laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T("Laschenstoss"))
     gekreuzt: GekreuztEintrag = teil(GekreuztEintrag, heisst=T("Gekreuzte Hölzer"))
+    schwelle: SchwelleEintrag = teil(SchwelleEintrag, heisst=T("Stütze auf Schwelle"))
+    holzauflager: HolzauflagerEintrag = teil(HolzauflagerEintrag, heisst=T("Trägerauflager"))
     stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T("Stützenfuss"))
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
@@ -461,13 +463,17 @@ class VerbindungEintrag(BauteilEintrag):
         return getattr(self, self.art.value)
 
     def regeln(self, wo: str) -> Iterator[ProjektFehler]:
-        """Was die Art verlangt -- und eine Querkraft oder ein Moment nur, wo sie es trägt."""
+        """Was die Art verlangt -- und V, N und M nur, wo sie es trägt."""
         yield from self.artteil.regeln_der_art(self, wo)
         nimmt = ARTEN[self.art].NIMMT
         for k in self.kombinationen:
             if k.aktiv and k.V and "V" not in nimmt:
                 yield ProjektFehler(T("die Kombination «{name}» hat eine Querkraft von {V:g} kN – "
                                       "diese Verbindung trägt keine", name=k.name, V=k.V),
+                                    wo=wo, falsch=True)
+            if k.aktiv and k.N and "N" not in nimmt:
+                yield ProjektFehler(T("die Kombination «{name}» hat eine Normalkraft von {N:g} kN – "
+                                      "diese Verbindung trägt keine", name=k.name, N=k.N),
                                     wo=wo, falsch=True)
             if k.aktiv and k.M and "M" not in nimmt:
                 yield ProjektFehler(T("die Kombination «{name}» hat ein Moment von {M:g} kNm – "

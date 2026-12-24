@@ -1,5 +1,5 @@
 {
-  "datenfassung": 28,
+  "datenfassung": 29,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2584,6 +2584,41 @@
               "a_3": 85.0
             }
           },
+          "schwelle": {
+            "b": 140.0,
+            "h": 140.0,
+            "b_2": 140.0,
+            "h_2": 140.0,
+            "v_l": 200.0,
+            "v_r": 200.0,
+            "l_1": 2000.0,
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "holzauflager": {
+            "b": 140.0,
+            "h": 240.0,
+            "l": 140.0,
+            "ue": 0.0,
+            "unterlage": "unterzug",
+            "b_S": 140.0,
+            "b_2": 140.0,
+            "h_2": 280.0,
+            "v_l": 400.0,
+            "v_r": 400.0,
+            "l_1": 3000.0,
+            "l_2": 500.0,
+            "ausklinkung": "keine",
+            "dh": 40.0,
+            "s": 10.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -2841,6 +2876,41 @@
               "a_2": 85.0,
               "a_3": 85.0
             }
+          },
+          "schwelle": {
+            "b": 140.0,
+            "h": 140.0,
+            "b_2": 140.0,
+            "h_2": 140.0,
+            "v_l": 200.0,
+            "v_r": 200.0,
+            "l_1": 2000.0,
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "holzauflager": {
+            "b": 140.0,
+            "h": 240.0,
+            "l": 140.0,
+            "ue": 0.0,
+            "unterlage": "unterzug",
+            "b_S": 140.0,
+            "b_2": 140.0,
+            "h_2": 280.0,
+            "v_l": 400.0,
+            "v_r": 400.0,
+            "l_1": 3000.0,
+            "l_2": 500.0,
+            "ausklinkung": "keine",
+            "dh": 40.0,
+            "s": 10.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
           },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
@@ -14350,6 +14420,41 @@
               "a_3": 85.0
             }
           },
+          "schwelle": {
+            "b": 140.0,
+            "h": 140.0,
+            "b_2": 140.0,
+            "h_2": 140.0,
+            "v_l": 200.0,
+            "v_r": 200.0,
+            "l_1": 2000.0,
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "holzauflager": {
+            "b": 140.0,
+            "h": 240.0,
+            "l": 140.0,
+            "ue": 0.0,
+            "unterlage": "unterzug",
+            "b_S": 140.0,
+            "b_2": 140.0,
+            "h_2": 280.0,
+            "v_l": 400.0,
+            "v_r": 400.0,
+            "l_1": 3000.0,
+            "l_2": 500.0,
+            "ausklinkung": "keine",
+            "dh": 40.0,
+            "s": 10.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -14616,6 +14721,41 @@
               "a_3": 85.0
             }
           },
+          "schwelle": {
+            "b": 140.0,
+            "h": 140.0,
+            "b_2": 140.0,
+            "h_2": 140.0,
+            "v_l": 200.0,
+            "v_r": 200.0,
+            "l_1": 2000.0,
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "holzauflager": {
+            "b": 140.0,
+            "h": 240.0,
+            "l": 140.0,
+            "ue": 0.0,
+            "unterlage": "unterzug",
+            "b_S": 140.0,
+            "b_2": 140.0,
+            "h_2": 280.0,
+            "v_l": 400.0,
+            "v_r": 400.0,
+            "l_1": 3000.0,
+            "l_2": 500.0,
+            "ausklinkung": "keine",
+            "dh": 40.0,
+            "s": 10.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -14873,6 +15013,41 @@
               "a_2": 85.0,
               "a_3": 85.0
             }
+          },
+          "schwelle": {
+            "b": 140.0,
+            "h": 140.0,
+            "b_2": 140.0,
+            "h_2": 140.0,
+            "v_l": 200.0,
+            "v_r": 200.0,
+            "l_1": 2000.0,
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "holzauflager": {
+            "b": 140.0,
+            "h": 240.0,
+            "l": 140.0,
+            "ue": 0.0,
+            "unterlage": "unterzug",
+            "b_S": 140.0,
+            "b_2": 140.0,
+            "h_2": 280.0,
+            "v_l": 400.0,
+            "v_r": 400.0,
+            "l_1": 3000.0,
+            "l_2": 500.0,
+            "ausklinkung": "keine",
+            "dh": 40.0,
+            "s": 10.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
           },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
@@ -15132,6 +15307,41 @@
               "a_3": 85.0
             }
           },
+          "schwelle": {
+            "b": 140.0,
+            "h": 140.0,
+            "b_2": 140.0,
+            "h_2": 140.0,
+            "v_l": 200.0,
+            "v_r": 200.0,
+            "l_1": 2000.0,
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "holzauflager": {
+            "b": 140.0,
+            "h": 240.0,
+            "l": 140.0,
+            "ue": 0.0,
+            "unterlage": "unterzug",
+            "b_S": 140.0,
+            "b_2": 140.0,
+            "h_2": 280.0,
+            "v_l": 400.0,
+            "v_r": 400.0,
+            "l_1": 3000.0,
+            "l_2": 500.0,
+            "ausklinkung": "keine",
+            "dh": 40.0,
+            "s": 10.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -15389,6 +15599,41 @@
               "a_2": 85.0,
               "a_3": 85.0
             }
+          },
+          "schwelle": {
+            "b": 140.0,
+            "h": 140.0,
+            "b_2": 140.0,
+            "h_2": 140.0,
+            "v_l": 200.0,
+            "v_r": 200.0,
+            "l_1": 2000.0,
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "holzauflager": {
+            "b": 140.0,
+            "h": 240.0,
+            "l": 140.0,
+            "ue": 0.0,
+            "unterlage": "unterzug",
+            "b_S": 140.0,
+            "b_2": 140.0,
+            "h_2": 280.0,
+            "v_l": 400.0,
+            "v_r": 400.0,
+            "l_1": 3000.0,
+            "l_2": 500.0,
+            "ausklinkung": "keine",
+            "dh": 40.0,
+            "s": 10.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "verfahren": "tabelle",
+            "eindrueckung": "klein",
+            "feuchteklasse": "1"
           },
           "stuetzenfuss": {
             "stuetze": "HEB 200",

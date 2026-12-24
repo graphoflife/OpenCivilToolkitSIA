@@ -1768,4 +1768,303 @@ SAETZE: Dict[str, str] = {
         (
             "V, N and M apply where the [Achse:pl] cross. The centre of the [Schraube:pl] lies "
             "there: there is no [Hebelarm:sg]."),
+    (
+        "Am Material «{name}» ist f_c,90,d auf {ist:.2f} N/mm² geändert. Das zählt hier nicht: für"
+        " diese Lage gilt der Wert der Norm für {sorte}."):
+        (
+            "In the [Material:sg] “{name}”, f_c,90,d has been changed to {ist:.2f} N/mm². That "
+            "does not count here: for this position the value of the [Norm:sg] for {sorte} "
+            "applies."),
+    "Auf der Seite des Auflagers: an der Ecke reisst der Träger quer zur Faser auf":
+        (
+            "On the side of the [Auflager:sg]: at the [Ecke:sg] the [Träger:sg] splits "
+            "perpendicular to the grain"),
+    "Auf der anderen Seite: das Auflager drückt die Ecke zusammen":
+        "On the other side: the [Auflager:sg] presses the [Ecke:sg] together",
+    "Auflager": "[Auflager:Sg]",
+    "Auflager bis Ecke": "[Auflager:Sg] to [Ecke:sg]",
+    "Beiwert für die Lage der Fläche": "Factor for the position of the area",
+    "Bis zum nächsten Träger": "To the next [Träger:sg]",
+    "Bis zur nächsten Fläche": "To the next area",
+    "Bis zur nächsten Stütze": "To the next [Stütze:sg]",
+    "Breite der Schwelle": "Width of the [Schwelle:sg]",
+    "Breite der Stütze, quer zum Träger": "Width of the [Stütze:sg], across the [Träger:sg]",
+    "Breite der Stütze, quer zur Schwelle": "Width of the [Stütze:sg], across the [Schwelle:sg]",
+    "Breite des Trägers": "Width of the [Träger:sg]",
+    "Breite des Unterzugs, längs des Trägers":
+        "Width of the downstand [Balken:sg], along the [Träger:sg]",
+    "Darf grösser sein": "May be larger",
+    "Der Träger liegt mit seiner ganzen Höhe auf": "The [Träger:sg] bears with its full depth",
+    "Der Träger selbst, auch sein Kippen am Auflager.":
+        "The [Träger:sg] itself, including its overturning at the [Auflager:sg].",
+    "Der Unterzug selbst.": "The downstand [Balken:sg] itself.",
+    "Die Ausklinkung ist so tief wie der Träger hoch: es bleibt nichts übrig.":
+        "The [Ausklinkung:sg] is as deep as the [Träger:sg]: nothing is left.",
+    "Die Biegung im Rest des Trägers an der Ecke der Ausklinkung.":
+        (
+            "The [Biegung:sg] in what is left of the [Träger:sg] at the [Ecke:sg] of the "
+            "[Ausklinkung:sg]."),
+    "Die Kontaktfläche mit einer Festigkeit, die vom Vorholz abhängt":
+        "The contact area with a strength that depends on the projection",
+    (
+        "Die Norm rechnet eine Ausklinkung nur bis zur halben Trägerhöhe und bis zu einem Abstand "
+        "c von 0.4 · h ({stelle}): hier c = {c:.0f} mm, erlaubt sind {bis:.0f} mm."):
+        (
+            "The [Norm:sg] covers [Ausklinkung:a] only up to half the depth of the [Träger:sg] and"
+            " up to a distance c of 0.4 · h ({stelle}): here c = {c:.0f} mm, {bis:.0f} mm is "
+            "allowed."),
+    "Die Stirn einer Stütze aus Holz: sie wird längs der Faser gedrückt":
+        "The end of a [Holz:sg] [Stütze:sg]: it is compressed along the grain",
+    (
+        "Diese Kraft hebt den Träger ab: das braucht eine Verankerung, und die ist hier nicht "
+        "geprüft."):
+        (
+            "This force lifts the [Träger:sg] off: that needs [Verankerung:a], which is not "
+            "checked here."),
+    "Druck zwischen den Hölzern": "Compression between the [Holz:pl]",
+    "Druckfestigkeit quer zur Faser für dieses Verfahren":
+        "[Druckfestigkeit:Sg] perpendicular to the grain for this [Verfahren:sg]",
+    "Druckfestigkeit quer zur Faser, am Ende eines Trägers":
+        "[Druckfestigkeit:Sg] perpendicular to the grain, at the end of [Träger:a]",
+    "Druckfestigkeit quer zur Faser, mit Vorholz auf beiden Seiten":
+        "[Druckfestigkeit:Sg] perpendicular to the grain, with a projection on both sides",
+    "Ein Holz, das quer zum Träger durchläuft: auch es wird quer zur Faser gedrückt":
+        (
+            "[Holz:A] that runs through across the [Träger:sg]: it too is compressed perpendicular"
+            " to the grain"),
+    (
+        "Ein Träger aus Holz liegt auf einem Unterzug oder einer Stütze, mit oder ohne "
+        "Ausklinkung: für die Auflagerkraft"):
+        (
+            "A [Holz:sg] [Träger:sg] rests on a downstand [Balken:sg] or [Stütze:a], with or "
+            "without [Ausklinkung:a]: for the [Auflagerkraft:sg]"),
+    "Eindrückung": "Indentation",
+    "Eine Fläche, die in der Faser bis 30 mm weiter reicht, mit einem Beiwert":
+        "An area that extends up to 30 mm further along the grain, with a factor",
+    "Eine Stütze aus Holz steht auf einem liegenden Holz und drückt es quer zur Faser: für Druck":
+        (
+            "A [Holz:sg] [Stütze:sg] stands on a horizontal [Holz:sg] and compresses it "
+            "perpendicular to the grain: for compression"),
+    "Festwert der Holzart": "Constant of the [Holz:sg] species",
+    (
+        "Für Laubholz nennt die Norm keinen Beiwert ({stelle}): diese Ausklinkung braucht eine "
+        "Verstärkung."):
+        (
+            "For hardwood the [Norm:sg] gives no factor ({stelle}): this [Ausklinkung:sg] needs "
+            "strengthening."),
+    "Grössere Eindrückungen des Holzes schaden dem Tragwerk nicht: das ist nachgewiesen.":
+        (
+            "Larger indentations of the [Holz:sg] do not harm the [Tragwerk:sg]: this has been "
+            "demonstrated."),
+    (
+        "Holz bricht quer zur Faser nicht, es drückt sich ein. Wo grössere Eindrückungen dem "
+        "Tragwerk nicht schaden, lässt die Norm mehr zu: das muss nachgewiesen sein"):
+        (
+            "[Holz:Sg] does not break perpendicular to the grain, it gets indented. Where larger "
+            "indentations do not harm the [Tragwerk:sg], the [Norm:sg] allows more: this must be "
+            "demonstrated"),
+    "Höhe der Schwelle": "Depth of the [Schwelle:sg]",
+    "Höhe des Trägers": "Depth of the [Träger:sg]",
+    "Höhe des Unterzugs": "Depth of the downstand [Balken:sg]",
+    "Höhe, die über dem Auflager bleibt": "Depth left above the [Auflager:sg]",
+    "Keine Minderung: das Auflager drückt die Ecke zusammen":
+        "No reduction: the [Auflager:sg] presses the [Ecke:sg] together",
+    "Keine Minderung: die Verstärkung nimmt den Querzug":
+        "No reduction: the strengthening takes the [Querzug:sg]",
+    "Keine|ausklinkung": "None",
+    "Klein halten": "Keep small",
+    "Lichter Abstand zum nächsten Träger auf dem Unterzug":
+        "Clear distance to the next [Träger:sg] on the downstand [Balken:sg]",
+    "Lichter Abstand zur nächsten Kontaktfläche am Träger":
+        "Clear distance to the next contact area on the [Träger:sg]",
+    "Lichter Abstand zur nächsten Stütze auf der Schwelle":
+        "Clear distance to the next [Stütze:sg] on the [Schwelle:sg]",
+    "Länge in der Faser, die mitträgt": "Length along the grain that contributes",
+    "Längs der Schwelle": "Along the [Schwelle:sg]",
+    "Minderung, weil die Ecke das Holz quer zur Faser aufreisst":
+        "Reduction because the [Ecke:sg] splits the [Holz:sg] perpendicular to the grain",
+    "Mit dem Anhang C": "With Annex C",
+    "Mit den Tabellen 6 und 7": "With Tables 6 and 7",
+    "Mit den gewöhnlichen Werten": "With the usual values",
+    (
+        "Mit den höheren Werten: nur, wo nachgewiesen ist, dass grössere Eindrückungen dem "
+        "Tragwerk nicht schaden"):
+        (
+            "With the higher values: only where it has been demonstrated that larger indentations "
+            "do not harm the [Tragwerk:sg]"),
+    (
+        "Neben der Fläche geht das Holz nicht auf beiden Seiten mindestens 100 mm weiter: es gilt "
+        "der allgemeine Wert."):
+        (
+            "Beside the area the [Holz:sg] does not continue at least 100 mm on both sides: the "
+            "general value applies."),
+    "Quer zur Schwelle": "Across the [Schwelle:sg]",
+    "Querkraft an der Ausklinkung": "[Querkraft:Sg] at the [Ausklinkung:sg]",
+    "Querkraft, die der Rest des Trägers trägt":
+        "[Querkraft:Sg] carried by what is left of the [Träger:sg]",
+    "Querzug gegen Widerstand der Verstärkung":
+        "[Querzug:Sg] against [Widerstand:sg] of the strengthening",
+    "Schnitt quer zum Träger": "[Schnitt:Sg] across the [Träger:sg]",
+    "Schnitt quer zur Schwelle": "[Schnitt:Sg] across the [Schwelle:sg]",
+    "Schwelle": "[Schwelle:Sg]",
+    "So weit geht die Schwelle neben der Stütze weiter":
+        "How far the [Schwelle:sg] continues beside the [Stütze:sg]",
+    "Stirn": "End face",
+    "Stütze quer zum Träger": "[Stütze:Sg] across the [Träger:sg]",
+    (
+        "Stütze {b:.0f} × {h:.0f} mm aus {holz} auf einer Schwelle {b_2:.0f} × {h_2:.0f} mm aus "
+        "{holz_2}. N wirkt in der Achse der Stütze."):
+        (
+            "[Stütze:Sg] {b:.0f} × {h:.0f} mm of {holz} on [Schwelle:a] {b_2:.0f} × {h_2:.0f} mm "
+            "of {holz_2}. N acts on the [Achse:sg] of the [Stütze:sg]."),
+    "Tiefe der Ausklinkung": "Depth of the [Ausklinkung:sg]",
+    "Tiefe der Stütze, längs der Schwelle": "Depth of the [Stütze:sg], along the [Schwelle:sg]",
+    "Unterzug": "Downstand [Balken:sg]",
+    "Unterzug, Breite": "Downstand [Balken:sg], width",
+    "Unterzug, Höhe": "Downstand [Balken:sg], depth",
+    "Unterzug, Vorholz links": "Downstand [Balken:sg], projection left",
+    "Unterzug, Vorholz rechts": "Downstand [Balken:sg], projection right",
+    "Vom Rand der Fläche bis zum Ende des Trägers":
+        "From the [Rand:sg] of the area to the end of the [Träger:sg]",
+    "Vom Rand des Auflagers bis zur Ecke der Ausklinkung":
+        "From the [Rand:sg] of the [Auflager:sg] to the [Ecke:sg] of the [Ausklinkung:sg]",
+    "Von der Auflagerkraft bis zur Ecke der Ausklinkung":
+        "From the [Auflagerkraft:sg] to the [Ecke:sg] of the [Ausklinkung:sg]",
+    "Vorholz": "Projection",
+    "Vorholz der Schwelle links der Stütze":
+        "Projection of the [Schwelle:sg] to the left of the [Stütze:sg]",
+    "Vorholz der Schwelle rechts der Stütze":
+        "Projection of the [Schwelle:sg] to the right of the [Stütze:sg]",
+    "Vorholz des Unterzugs auf der anderen Seite des Trägers":
+        "Projection of the downstand [Balken:sg] on the other side of the [Träger:sg]",
+    "Vorholz des Unterzugs auf der einen Seite des Trägers":
+        "Projection of the downstand [Balken:sg] on one side of the [Träger:sg]",
+    "Vorholz links": "Projection left",
+    "Vorholz rechts": "Projection right",
+    "Was den Träger seitlich hält, und eine Kraft, die ihn abhebt.":
+        "What holds the [Träger:sg] sideways, and a force that lifts it off.",
+    "Was die Kontaktfläche trägt, quer zur Faser gedrückt":
+        "What the contact area carries, compressed perpendicular to the grain",
+    "Was die Stirn trägt, längs der Faser gedrückt":
+        "What the end face carries, compressed along the grain",
+    "Was die Stütze seitlich hält, und eine Kraft, die sie abhebt.":
+        "What holds the [Stütze:sg] sideways, and a force that lifts it off.",
+    "Was die Verstärkung quer zur Faser halten muss":
+        "What the strengthening has to hold perpendicular to the grain",
+    "Was die wirksame Fläche trägt, quer zur Faser gedrückt":
+        "What the effective area carries, compressed perpendicular to the grain",
+    "Was unter der Schwelle liegt.": "What lies under the [Schwelle:sg].",
+    (
+        "Wie die Verstärkung eingebaut ist: dicht an der Ecke und mindestens über 70 % der "
+        "Trägerhöhe."):
+        (
+            "How the strengthening is installed: close to the [Ecke:sg] and over at least 70 % of "
+            "the depth of the [Träger:sg]."),
+    "Zug hebt die Stütze ab: das braucht eine Verankerung, und die ist hier nicht geprüft.":
+        (
+            "Tension lifts the [Stütze:sg] off: that needs [Verankerung:a], which is not checked "
+            "here."),
+    (
+        "an der Ecke zieht die Auflagerkraft das Holz quer zur Faser auf. Schon eine kleine "
+        "Ausklinkung kostet darum viel"):
+        (
+            "at the [Ecke:sg] the [Auflagerkraft:sg] pulls the [Holz:sg] apart perpendicular to "
+            "the grain. Even a small [Ausklinkung:sg] therefore costs a lot"),
+    (
+        "beide stehen in der Norm. Mit dem Anhang C zählt eine etwas längere Fläche mit einem "
+        "kleineren Wert: das hilft bei kurzen Auflagern"):
+        (
+            "both are in the [Norm:sg]. With Annex C a slightly longer area counts with a smaller "
+            "value: this helps with short [Auflager:pl]"),
+    "der Rest des Trägers": "what is left of the [Träger:sg]",
+    "der Träger": "the [Träger:sg]",
+    (
+        "der Träger, der hier endet oder durchläuft. Geprüft ist nur sein Auflager, nicht seine "
+        "Biegung im Feld"):
+        (
+            "the [Träger:sg] that ends here or runs through. Only its [Auflager:sg] is checked, "
+            "not its [Biegung:sg] in the [Feld:sg]"),
+    "der Unterzug": "the downstand [Balken:sg]",
+    (
+        "die Norm rechnet nur Ausklinkungen bis zur halben Höhe, mit der Auflagerkraft höchstens "
+        "0.4 · h neben der Ecke"):
+        (
+            "the [Norm:sg] covers only [Ausklinkung:pl] up to half the depth, with the "
+            "[Auflagerkraft:sg] at most 0.4 · h from the [Ecke:sg]"),
+    (
+        "die Normalkraft, Druck ist negativ. Zug hebt die Stütze ab: das prüft die App nicht und "
+        "sagt es"):
+        (
+            "the [Normalkraft:sg], compression is negative. Tension lifts the [Stütze:sg] off: the"
+            " app does not check that and says so"),
+    "die Schwelle": "the [Schwelle:sg]",
+    "die Stirn der Stütze": "the end face of the [Stütze:sg]",
+    (
+        "die Stütze drückt mit ihrer Stirn längs der Faser: dort trägt sie viel mehr als die "
+        "Schwelle quer dazu"):
+        (
+            "the [Stütze:sg] presses with its end face along the grain: there it carries much more"
+            " than the [Schwelle:sg] does across it"),
+    "die Verstärkung": "the strengthening",
+    "einen Unterzug drückt der Träger quer zur Faser, eine Stütze an ihrer Stirn":
+        (
+            "the [Träger:sg] compresses a downstand [Balken:sg] perpendicular to the grain, "
+            "[Stütze:a] at its end face"),
+    (
+        "etwa Vollgewindeschrauben dicht an der Ecke, senkrecht zur Faser. Ihren Widerstand gibt "
+        "der Hersteller an"):
+        (
+            "for example [Vollgewindeschraube:pl] close to the [Ecke:sg], perpendicular to the "
+            "grain. The manufacturer gives their [Widerstand:sg]"),
+    (
+        "geht das Holz auf beiden Seiten mindestens 100 mm weiter, helfen die Fasern daneben mit, "
+        "und es trägt mehr"):
+        (
+            "if the [Holz:sg] continues at least 100 mm on both sides, the fibres beside it help, "
+            "and it carries more"),
+    "hier drückt das Auflager die Ecke zusammen: es zählt nur, dass der Träger weniger hoch ist":
+        (
+            "here the [Auflager:sg] presses the [Ecke:sg] together: all that counts is that the "
+            "[Träger:sg] is less deep"),
+    "ist eines der Hölzer schmaler, drückt es nur dort, wo beide liegen":
+        "if one of the [Holz:pl] is narrower, it presses only where both lie",
+    "je Kombination der Bemessungswert der ganzen Kraft, die der Träger hier abgibt":
+        (
+            "per combination, the [Bemessungswert:sg] of the full force the [Träger:sg] transfers "
+            "here"),
+    "je Kombination der Bemessungswert in der Achse der Stütze":
+        "per combination, the [Bemessungswert:sg] on the [Achse:sg] of the [Stütze:sg]",
+    "nach unten positiv. Eine, die den Träger abhebt, prüft die App nicht und sagt es":
+        (
+            "positive downwards. The app does not check one that lifts the [Träger:sg] off, and "
+            "says so"),
+    "Überstand": "Projection",
+    "Überstand des Trägers über das Auflager hinaus":
+        "Projection of the [Träger:sg] beyond the [Auflager:sg]",
+    "Auflagerlänge": "[Auflager:Sg] length",
+    "Auflagerlänge, längs des Trägers": "[Auflager:Sg] length, along the [Träger:sg]",
+    (
+        "Der Träger kann höchstens auf der ganzen Breite des Unterzugs aufliegen: {ist:.0f} mm "
+        "Auflagerlänge auf {bis:.0f} mm."):
+        (
+            "The [Träger:sg] can rest at most on the full width of the downstand [Balken:sg]: "
+            "{ist:.0f} mm [Auflager:sg] length on {bis:.0f} mm."),
+    (
+        "Träger {b:.0f} × {h:.0f} mm aus {holz}, {l:.0f} mm aufgelegt auf eine {b_S:.0f} mm breite"
+        " Stütze aus {holz_2}. V ist die ganze Kraft, die er hier abgibt."):
+        (
+            "[Träger:Sg] {b:.0f} × {h:.0f} mm of {holz}, resting over {l:.0f} mm on a {b_S:.0f} mm"
+            " wide [Stütze:sg] of {holz_2}. V is the full force it transfers here."),
+    (
+        "Träger {b:.0f} × {h:.0f} mm aus {holz}, {l:.0f} mm aufgelegt auf einen Unterzug {b_2:.0f}"
+        " × {h_2:.0f} mm aus {holz_2}. V ist die ganze Kraft, die er hier abgibt."):
+        (
+            "[Träger:Sg] {b:.0f} × {h:.0f} mm of {holz}, resting over {l:.0f} mm on a downstand "
+            "[Balken:sg] {b_2:.0f} × {h_2:.0f} mm of {holz_2}. V is the full force it transfers "
+            "here."),
+    "Unterlage": "Rests on",
+    "geht der Träger mindestens 100 mm über das Auflager hinaus, trägt Vollholz mehr":
+        (
+            "if the [Träger:sg] extends at least 100 mm beyond the [Auflager:sg], solid [Holz:sg] "
+            "carries more"),
 }

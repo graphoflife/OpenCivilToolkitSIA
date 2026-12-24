@@ -7,6 +7,31 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-24 · Verbindungen, fünfter Teil d) – Stütze auf Schwelle, Trägerauflager
+
+Zwei Stellen, an denen Holz auf Holz drückt, ohne Verbindungsmittel. Beispiele
+aus GL24h: eine Stütze 140 × 140 mm auf ihrer Schwelle trägt 49 kN, weil die
+Schwelle quer zur Faser nur 2.5 N/mm² aushält; die Stirn der Stütze trüge fast
+das Vierfache. Ein Träger 140 × 240 mm, am Auflager unten 40 mm ausgeklinkt,
+trägt dort 25.9 kN; bei C24 wären es noch 16.1 kN.
+
+Warum so gebaut:
+
+- **Ein Nachweis für beide Hölzer.** Unter einer Stütze drückt sich nur die
+  Schwelle ein, unter einem Träger der Träger und der Unterzug. Der Nachweis
+  geht durch alle Flächen und nennt die, die am wenigsten hält.
+- **Beide Verfahren der Norm stehen zur Wahl:** die Tabellen 6 und 7, bei denen
+  das Vorholz zählt, und der Anhang C mit seiner längeren Fläche. Keines ist
+  immer günstiger; Vorgabe sind die Tabellen.
+- **Unten oder oben ausgeklinkt** ist nicht dasselbe: unten reisst die Ecke auf,
+  oben drückt sie das Auflager zusammen. Darum ist es eine eigene Wahl mit Bild.
+- **Was abhebt, bleibt offen.** Die Stütze nimmt nur N, das Auflager nur V: jede
+  andere Kraft steht rot da, statt still wegzufallen.
+- **Datenfassung 29:** dazu kommen die beiden Arten. Alte Dateien rechnen
+  gleich.
+
+---
+
 ## 2026-12-24 · Verbindungen, fünfter Teil c) – gekreuzte Hölzer
 
 Ein Stab endet an einem Holz, das durchläuft: nebeneinander, als Zange darum
@@ -26,6 +51,8 @@ Warum so gebaut:
   zieht, reisst ihn auf. Ohne Verstärkung bleibt der Nachweis offen.
 - **Eine Scherfuge** hat eigene Formeln (Tabelle 41, (124) und (125)): beide
   Hölzer rechnen wie ein Seitenholz.
+- **Ein einzelner Bolzen** zeigt seine Kraft als F/n, ohne den Anteil aus M:
+  Σr² ist dort null, und die Formel teilte durch null. Die Kraft stimmte.
 - **Datenfassung 28:** dazu kommen die gekreuzten Hölzer. Alte Dateien rechnen
   gleich.
 

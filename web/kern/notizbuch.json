@@ -209,6 +209,18 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Druck zwischen den Hölzern",
+      "pfad": "Formelsammlung/Themen/Druck zwischen den Hölzern.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Querkraft an der Ausklinkung",
+      "pfad": "Formelsammlung/Themen/Querkraft an der Ausklinkung.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -603,6 +615,17 @@
       "themen": [
         "Durchstanzen",
         "Durchstanzen der Bodenplatte"
+      ]
+    },
+    {
+      "name": "Abstand der Auflagerkraft zur Ausklinkung",
+      "pfad": "Formelsammlung/Formeln/Abstand der Auflagerkraft zur Ausklinkung.md",
+      "art": "formel",
+      "zeichen": [
+        "c"
+      ],
+      "themen": [
+        "Querkraft an der Ausklinkung"
       ]
     },
     {
@@ -1033,7 +1056,9 @@
         "Holzquerschnitt",
         "Knicken und Kippen eines Holzstabs",
         "Stabdübel im Holz",
-        "Holz im Anschluss"
+        "Holz im Anschluss",
+        "Druck zwischen den Hölzern",
+        "Querkraft an der Ausklinkung"
       ]
     },
     {
@@ -2523,6 +2548,17 @@
       ]
     },
     {
+      "name": "Druckwiderstand einer Stirn auf Holz",
+      "pfad": "Formelsammlung/Formeln/Druckwiderstand einer Stirn auf Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{c,0,d}"
+      ],
+      "themen": [
+        "Druck zwischen den Hölzern"
+      ]
+    },
+    {
       "name": "Druckwiderstand eines Holzquerschnitts",
       "pfad": "Formelsammlung/Formeln/Druckwiderstand eines Holzquerschnitts.md",
       "art": "formel",
@@ -2826,6 +2862,8 @@
         "Querkraft am Fuss",
         "Kehlnähte am Fuss",
         "Bolzen im Holz",
+        "Druck zwischen den Hölzern",
+        "Querkraft an der Ausklinkung",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -5296,6 +5334,17 @@
       ]
     },
     {
+      "name": "Minderung an einer Ausklinkung",
+      "pfad": "Formelsammlung/Formeln/Minderung an einer Ausklinkung.md",
+      "art": "formel",
+      "zeichen": [
+        "k_{red}"
+      ],
+      "themen": [
+        "Querkraft an der Ausklinkung"
+      ]
+    },
+    {
       "name": "Minderung durch grosse Querkraft",
       "pfad": "Formelsammlung/Formeln/Minderung durch grosse Querkraft.md",
       "art": "formel",
@@ -6060,6 +6109,28 @@
       ]
     },
     {
+      "name": "Querdruckwiderstand einer Kontaktfläche",
+      "pfad": "Formelsammlung/Formeln/Querdruckwiderstand einer Kontaktfläche.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{c,90,d}"
+      ],
+      "themen": [
+        "Druck zwischen den Hölzern"
+      ]
+    },
+    {
+      "name": "Querdruckwiderstand nach Anhang C",
+      "pfad": "Formelsammlung/Formeln/Querdruckwiderstand nach Anhang C.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{c,90,d}"
+      ],
+      "themen": [
+        "Druck zwischen den Hölzern"
+      ]
+    },
+    {
       "name": "Querfeder des eingespannten Pfahlkopfs",
       "pfad": "Formelsammlung/Formeln/Querfeder des eingespannten Pfahlkopfs.md",
       "art": "formel",
@@ -6387,6 +6458,17 @@
       ]
     },
     {
+      "name": "Querzug an einer Ausklinkung",
+      "pfad": "Formelsammlung/Formeln/Querzug an einer Ausklinkung.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{t,90,Ed}"
+      ],
+      "themen": [
+        "Querkraft an der Ausklinkung"
+      ]
+    },
+    {
       "name": "Radius des Bewehrungskreises",
       "pfad": "Formelsammlung/Formeln/Radius des Bewehrungskreises.md",
       "art": "formel",
@@ -6646,6 +6728,17 @@
       "themen": [
         "Stützmauer",
         "Fundament"
+      ]
+    },
+    {
+      "name": "Resthöhe an einer Ausklinkung",
+      "pfad": "Formelsammlung/Formeln/Resthöhe an einer Ausklinkung.md",
+      "art": "formel",
+      "zeichen": [
+        "h_{ef}"
+      ],
+      "themen": [
+        "Querkraft an der Ausklinkung"
       ]
     },
     {
@@ -7259,6 +7352,17 @@
       ],
       "themen": [
         "Schubfluss"
+      ]
+    },
+    {
+      "name": "Schubwiderstand an einer Ausklinkung",
+      "pfad": "Formelsammlung/Formeln/Schubwiderstand an einer Ausklinkung.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd}"
+      ],
+      "themen": [
+        "Querkraft an der Ausklinkung"
       ]
     },
     {
@@ -8932,6 +9036,17 @@
       ],
       "themen": [
         "Grundbruch"
+      ]
+    },
+    {
+      "name": "Wirksame Länge unter Querdruck",
+      "pfad": "Formelsammlung/Formeln/Wirksame Länge unter Querdruck.md",
+      "art": "formel",
+      "zeichen": [
+        "l_{ef}"
+      ],
+      "themen": [
+        "Druck zwischen den Hölzern"
       ]
     },
     {
@@ -16674,6 +16789,7 @@
         "_aussenbleche",
         "_laschenstoesse",
         "_gekreuzte",
+        "_druckstoesse",
         "_stuetzenfuesse"
       ]
     },
@@ -16813,6 +16929,7 @@
         "bleche_aussen",
         "laschenstoesse",
         "gekreuzte_hoelzer",
+        "druckstoesse",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17708,7 +17825,13 @@
         "LaschenstossEintrag.wahlen",
         "GekreuztEintrag",
         "GekreuztEintrag.stifte",
-        "GekreuztEintrag.wahlen"
+        "GekreuztEintrag.wahlen",
+        "Druckteil",
+        "Druckteil.traeger_der_vorgaben",
+        "Druckteil.wahlen",
+        "SchwelleEintrag",
+        "HolzauflagerEintrag",
+        "HolzauflagerEintrag.wahlen"
       ]
     },
     {
@@ -19860,6 +19983,42 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.druck",
+      "pfad": "Python/opencivil.verbindungen.arten.druck.md",
+      "art": "modul",
+      "kurz": "was Verbindungen teilen, in denen Holz auf Holz drückt.",
+      "stichworte": [
+        "feld_mm",
+        "Druckform",
+        "Druckform.gemeinsam",
+        "Druckform.kerbe",
+        "Druckform.flaechen",
+        "Druckform.bausteine",
+        "Druckform.pruefen",
+        "Druckform.zu_klein",
+        "Druckform.nicht_geprueft",
+        "Druckform.zeichnung",
+        "Druckverbindung",
+        "Druckverbindung.beiwerte_anmelden",
+        "Druckverbindung.bezuege",
+        "Druckverbindung.kraft",
+        "Druckverbindung.fuellen",
+        "Druckverbindung.hinweise",
+        "Druckverbindung.form_schreiben",
+        "Druckverbindung.lage_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.druck_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.druck_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Schnitt, wo Holz auf Holz drückt.",
+      "stichworte": [
+        "schwelle",
+        "auflager"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.fahnenblech",
       "pfad": "Python/opencivil.verbindungen.arten.fahnenblech.md",
       "art": "modul",
@@ -19965,6 +20124,29 @@
         "_lagen",
         "_ansicht",
         "_schnitt_aussen"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.holzauflager",
+      "pfad": "Python/opencivil.verbindungen.arten.holzauflager.md",
+      "art": "modul",
+      "kurz": "ein Träger aus Holz liegt auf einem Unterzug oder einer Stütze.",
+      "stichworte": [
+        "Unterlage",
+        "Kerblage",
+        "Form",
+        "Form.aus",
+        "Form.b_K",
+        "Form.kerbe",
+        "Form.flaechen",
+        "Form.pruefen",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Holzauflager",
+        "Holzauflager.kraft",
+        "Holzauflager.nachweise",
+        "Holzauflager.hinweise",
+        "Holzauflager.lage_schreiben"
       ]
     },
     {
@@ -20110,6 +20292,23 @@
         "Schlitzblech",
         "Schlitzblech.lagen_schreiben",
         "Schlitzblech.annahme"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.schwelle",
+      "pfad": "Python/opencivil.verbindungen.arten.schwelle.md",
+      "art": "modul",
+      "kurz": "eine Stütze aus Holz steht auf einer Schwelle.",
+      "stichworte": [
+        "Form",
+        "Form.aus",
+        "Form.b_K",
+        "Form.flaechen",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Schwelle",
+        "Schwelle.kraft",
+        "Schwelle.lage_schreiben"
       ]
     },
     {
@@ -20330,6 +20529,16 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.druckstoss",
+      "pfad": "Python/opencivil.verbindungen.druckstoss.md",
+      "art": "modul",
+      "kurz": "woraus ein Druckstoss zweier Hölzer für seine Nachweise besteht.",
+      "stichworte": [
+        "Druckstoss",
+        "Druckwirkung"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.fuss",
       "pfad": "Python/opencivil.verbindungen.fuss.md",
       "art": "modul",
@@ -20436,6 +20645,38 @@
         "zu_weich",
         "schwaechster",
         "widerstand_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.mittel.kerbe",
+      "pfad": "Python/opencivil.verbindungen.mittel.kerbe.md",
+      "art": "modul",
+      "kurz": "ein Träger aus Holz, am Auflager ausgeklinkt.",
+      "stichworte": [
+        "Kerbe",
+        "Kerbe.h_ef",
+        "Kerbe.in_der_tabelle",
+        "Kerbe.k_red",
+        "Kerbe.zuganteil"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.mittel.querdruck",
+      "pfad": "Python/opencivil.verbindungen.mittel.querdruck.md",
+      "art": "modul",
+      "kurz": "was Holz quer zur Faser und an seiner Stirn drücken darf.",
+      "stichworte": [
+        "Verfahren",
+        "Eindrueckung",
+        "Tafelwerte",
+        "Druckflaeche",
+        "Druckflaeche.mit_vorholz",
+        "Druckflaeche.tafelwert",
+        "Druckflaeche.l_ef",
+        "Druckflaeche.weit",
+        "Druckflaeche.k_c90",
+        "Stirnflaeche",
+        "tabelle_von"
       ]
     },
     {
@@ -20578,6 +20819,22 @@
         "Ausklinkung.fall",
         "Stirnkraft",
         "Stirnkraft.fall"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise_druck",
+      "pfad": "Python/opencivil.verbindungen.nachweise_druck.md",
+      "art": "modul",
+      "kurz": "die Nachweise, wo Holz auf Holz drückt (SIA 265:2012).",
+      "stichworte": [
+        "Druckstossnachweis",
+        "Druckstossnachweis.ein_teil",
+        "Druckstossnachweis.unter_druck",
+        "Druckstossnachweis.sorte",
+        "Querdruck",
+        "Querdruck.unter_druck",
+        "Kerbschub",
+        "Kerbschub.unter_druck"
       ]
     },
     {

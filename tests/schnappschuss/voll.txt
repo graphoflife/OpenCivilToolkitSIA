@@ -2,7 +2,7 @@
 Voll
 ====================================================================================================
 
-2659 Berechnungen ausgeführt, 3509 Werte bestimmt.
+2721 Berechnungen ausgeführt, 3567 Werte bestimmt.
 
 ====================================================================================================
 Herleitung
@@ -222,6 +222,9 @@ Bemessungswert der Biegefestigkeit   [SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, T
 
 Bemessungswert der Schubfestigkeit   [SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7]
     f_{v,d,\text{C24}} = 1.5\,\mathrm{N}/\mathrm{mm}^{2}
+
+Bemessungswert der Druckfestigkeit quer zur Faser   [SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7]
+    f_{c,90,d,\text{C24}} = 1.8\,\mathrm{N}/\mathrm{mm}^{2}
 
 Profilblechstahl: SE 350 G
 --------------------------
@@ -30529,6 +30532,551 @@ Der Stab
 [i] Hinweis: Ein Holz des zweiten: Die Stifte reissen das Holz mit 3.4 kN quer zur Faser auf. Die
 SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
 
+Stütze auf Schwelle: Stütze am Ende der Schwelle
+------------------------------------------------
+
+Breite der Stütze, quer zur Schwelle
+    b = 140\,\mathrm{mm}
+
+Tiefe der Stütze, längs der Schwelle
+    h = 140\,\mathrm{mm}
+
+Breite der Schwelle
+    b_2 = 140\,\mathrm{mm}
+
+Höhe der Schwelle
+    h_2 = 140\,\mathrm{mm}
+
+Vorholz der Schwelle links der Stütze
+    v_l = 0\,\mathrm{mm}
+
+Vorholz der Schwelle rechts der Stütze
+    v_r = 200\,\mathrm{mm}
+
+Beiwert der Holzfeuchte   [SIA 265:2012, 3.2.1.3, Tabelle 4]
+    \eta_w = 1
+
+Form
+----
+
+Stütze 140 × 140 mm aus C24 auf einer Schwelle 140 × 140 mm aus C24. N wirkt in der Achse der
+Stütze.
+
+Nicht geprüft
+-------------
+
+Die Stütze selbst, auch ihr Knicken.
+
+Was die Stütze seitlich hält, und eine Kraft, die sie abhebt.
+
+Was unter der Schwelle liegt.
+
+Ermüdung, Erdbeben und Brand.
+
+Druck zwischen den Hölzern
+--------------------------
+
+Druck zwischen den Hölzern – Volle Last
+---------------------------------------
+
+Die Schwelle
+------------
+
+Neben der Fläche geht das Holz nicht auf beiden Seiten mindestens 100 mm weiter: es gilt der
+allgemeine Wert.
+
+Was die Kontaktfläche trägt, quer zur Faser gedrückt   [SIA 265:2012, 4.2.2.2, (11)]
+    R_{c,90,d} = \eta_w \cdot f_{c,90,d,\text{C24}} \cdot b_K \cdot l_K = 1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 35.3\,\mathrm{kN}
+
+Druck gegen Widerstand
+    F_{Ed} = 45\,\mathrm{kN} \quad > \quad R_{c,90,d} = 35.3\,\mathrm{kN}
+
+Die Stirn der Stütze
+--------------------
+
+Was die Stirn trägt, längs der Faser gedrückt   [SIA 265:2012, 6.9.1.1]
+    \begin{aligned}
+      R_{c,0,d} &= 0.8 \cdot \eta_w \cdot f_{c,0,d,\text{C24}} \cdot b_K \cdot l_K \\
+      &= 0.8 \cdot 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} \\
+      &= 188.2\,\mathrm{kN}
+    \end{aligned}
+
+Druck gegen Widerstand
+    F_{Ed} = 45\,\mathrm{kN} \quad \le \quad R_{c,0,d} = 188.2\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Fc90,\text{Volle Last}} = \frac{R_{c,90,d}}{F_{Ed}} = \frac{35.3\,\mathrm{kN}}{45\,\mathrm{kN}} = 0.78 \quad \Rightarrow \quad \text{NICHT erfüllt}
+
+Druck zwischen den Hölzern – Wind hebt ab
+-----------------------------------------
+[i] Hinweis: Zug hebt die Stütze ab: das braucht eine Verankerung, und die ist hier nicht geprüft.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+Stütze auf Schwelle: Schwelle, die sich eindrücken darf
+-------------------------------------------------------
+
+Breite der Stütze, quer zur Schwelle
+    b = 140\,\mathrm{mm}
+
+Tiefe der Stütze, längs der Schwelle
+    h = 140\,\mathrm{mm}
+
+Breite der Schwelle
+    b_2 = 140\,\mathrm{mm}
+
+Höhe der Schwelle
+    h_2 = 140\,\mathrm{mm}
+
+Vorholz der Schwelle links der Stütze
+    v_l = 20\,\mathrm{mm}
+
+Vorholz der Schwelle rechts der Stütze
+    v_r = 200\,\mathrm{mm}
+
+Lichter Abstand zur nächsten Stütze auf der Schwelle
+    l_1 = 2000\,\mathrm{mm}
+
+Beiwert der Holzfeuchte   [SIA 265:2012, 3.2.1.3, Tabelle 4]
+    \eta_w = 1
+
+Form
+----
+
+Stütze 140 × 140 mm aus C24 auf einer Schwelle 140 × 140 mm aus C24. N wirkt in der Achse der
+Stütze.
+[*] Annahme: Grössere Eindrückungen des Holzes schaden dem Tragwerk nicht: das ist nachgewiesen.
+
+Nicht geprüft
+-------------
+
+Die Stütze selbst, auch ihr Knicken.
+
+Was die Stütze seitlich hält, und eine Kraft, die sie abhebt.
+
+Was unter der Schwelle liegt.
+
+Ermüdung, Erdbeben und Brand.
+
+Druck zwischen den Hölzern
+--------------------------
+
+Druck zwischen den Hölzern – Volle Last
+---------------------------------------
+
+Die Schwelle
+------------
+
+Druckfestigkeit quer zur Faser für dieses Verfahren   [SIA 265:2012, Tabelle 45]
+    f_{c,90,d} = 1.5\,\mathrm{N}/\mathrm{mm}^{2}
+
+Länge in der Faser, die mitträgt   [SIA 265:2012, Anhang C, (139)]
+    \begin{aligned}
+      l_{ef} &= l_K + \min\left[30\,\mathrm{mm};\ l_K;\ \frac{l_1}{2};\ v_1\right] + \min\left[30\,\mathrm{mm};\ l_K;\ \frac{l_1}{2};\ v_2\right] \\
+      &= 140\,\mathrm{mm} + \min\left[30\,\mathrm{mm};\ 140\,\mathrm{mm};\ \frac{2000\,\mathrm{mm}}{2};\ 20\,\mathrm{mm}\right] + \min\left[30\,\mathrm{mm};\ 140\,\mathrm{mm};\ \frac{2000\,\mathrm{mm}}{2};\ 200\,\mathrm{mm}\right] \\
+      &= 190\,\mathrm{mm}
+    \end{aligned}
+
+Beiwert für die Lage der Fläche   [SIA 265:2012, Anhang C]
+    k_{c,90} = 1.25
+
+Was die wirksame Fläche trägt, quer zur Faser gedrückt   [SIA 265:2012, Anhang C, (137)]
+    \begin{aligned}
+      R_{c,90,d} &= \eta_w \cdot k_{c,90} \cdot f_{c,90,d} \cdot b_K \cdot l_{ef} \\
+      &= 1 \cdot 1.25 \cdot 1.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 190\,\mathrm{mm} \\
+      &= 49.9\,\mathrm{kN}
+    \end{aligned}
+
+Druck gegen Widerstand
+    F_{Ed} = 45\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 49.9\,\mathrm{kN}
+
+Die Stirn der Stütze
+--------------------
+
+Was die Stirn trägt, längs der Faser gedrückt   [SIA 265:2012, 6.9.1.1]
+    \begin{aligned}
+      R_{c,0,d} &= 0.8 \cdot \eta_w \cdot f_{c,0,d,\text{C24}} \cdot b_K \cdot l_K \\
+      &= 0.8 \cdot 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} \\
+      &= 188.2\,\mathrm{kN}
+    \end{aligned}
+
+Druck gegen Widerstand
+    F_{Ed} = 45\,\mathrm{kN} \quad \le \quad R_{c,0,d} = 188.2\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Fc90,\text{Volle Last}} = \frac{R_{c,90,d}}{F_{Ed}} = \frac{49.9\,\mathrm{kN}}{45\,\mathrm{kN}} = 1.11 \quad \Rightarrow \quad \text{erfüllt}
+
+Trägerauflager: Träger auf einer Stütze
+---------------------------------------
+
+Breite des Trägers
+    b = 140\,\mathrm{mm}
+
+Höhe des Trägers
+    h = 240\,\mathrm{mm}
+
+Auflagerlänge, längs des Trägers
+    l = 140\,\mathrm{mm}
+
+Überstand des Trägers über das Auflager hinaus
+    ü = 100\,\mathrm{mm}
+
+Breite der Stütze, quer zum Träger
+    b_S = 120\,\mathrm{mm}
+
+Tiefe der Ausklinkung
+    \Delta h = 40\,\mathrm{mm}
+
+Vom Rand des Auflagers bis zur Ecke der Ausklinkung
+    s = 10\,\mathrm{mm}
+
+Beiwert der Holzfeuchte   [SIA 265:2012, 3.2.1.3, Tabelle 4]
+    \eta_w = 1
+
+Form
+----
+
+Träger 140 × 240 mm aus C24, 140 mm aufgelegt auf eine 120 mm breite Stütze aus C24. V ist die ganze
+Kraft, die er hier abgibt.
+
+Nicht geprüft
+-------------
+
+Der Träger selbst, auch sein Kippen am Auflager.
+
+Die Biegung im Rest des Trägers an der Ecke der Ausklinkung.
+
+Was den Träger seitlich hält, und eine Kraft, die ihn abhebt.
+
+Die Stütze selbst, auch ihr Knicken.
+
+Ermüdung, Erdbeben und Brand.
+
+Druck zwischen den Hölzern
+--------------------------
+
+Druck zwischen den Hölzern – Volle Last
+---------------------------------------
+
+Der Träger
+----------
+
+Druckfestigkeit quer zur Faser, mit Vorholz auf beiden Seiten   [SIA 265:2012, Tabelle 6]
+    f_{c,90,d} = 2.3\,\mathrm{N}/\mathrm{mm}^{2}
+
+Was die Kontaktfläche trägt, quer zur Faser gedrückt   [SIA 265:2012, 4.2.2.2, (11)]
+    R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.3\,\mathrm{N}/\mathrm{mm}^{2} \cdot 120\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 38.6\,\mathrm{kN}
+
+Druck gegen Widerstand
+    F_{Ed} = 20\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 38.6\,\mathrm{kN}
+
+Die Stirn der Stütze
+--------------------
+
+Was die Stirn trägt, längs der Faser gedrückt   [SIA 265:2012, 6.9.1.1]
+    \begin{aligned}
+      R_{c,0,d} &= 0.8 \cdot \eta_w \cdot f_{c,0,d,\text{C24}} \cdot b_K \cdot l_K \\
+      &= 0.8 \cdot 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 120\,\mathrm{mm} \cdot 140\,\mathrm{mm} \\
+      &= 161.3\,\mathrm{kN}
+    \end{aligned}
+
+Druck gegen Widerstand
+    F_{Ed} = 20\,\mathrm{kN} \quad \le \quad R_{c,0,d} = 161.3\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Fc90,\text{Volle Last}} = \frac{R_{c,90,d}}{F_{Ed}} = \frac{38.6\,\mathrm{kN}}{20\,\mathrm{kN}} = 1.93 \quad \Rightarrow \quad \text{erfüllt}
+
+Querkraft an der Ausklinkung
+----------------------------
+
+Querkraft an der Ausklinkung – Volle Last
+-----------------------------------------
+
+Höhe, die über dem Auflager bleibt
+    h_{ef} = h - \Delta h = 240\,\mathrm{mm} - 40\,\mathrm{mm} = 200\,\mathrm{mm}
+
+Keine Minderung: das Auflager drückt die Ecke zusammen   [SIA 265:2012, Tabelle 12, (60)]
+    k_{red} = 1
+
+Querkraft, die der Rest des Trägers trägt   [SIA 265:2012, 5.2.2.1, (57)]
+    \begin{aligned}
+      V_{Rd} &= \frac{\eta_w \cdot k_{red} \cdot f_{v,d,\text{C24}} \cdot b \cdot h_{ef}}{1.5} \\
+      &= \frac{1 \cdot 1 \cdot 1.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 200\,\mathrm{mm}}{1.5} \\
+      &= 28\,\mathrm{kN}
+    \end{aligned}
+
+Querkraft gegen Schubwiderstand
+    V_{Ed} = 20\,\mathrm{kN} \quad \le \quad V_{Rd} = 28\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Fv90,\text{Volle Last}} = \frac{V_{Rd}}{V_{Ed}} = \frac{28\,\mathrm{kN}}{20\,\mathrm{kN}} = 1.40 \quad \Rightarrow \quad \text{erfüllt}
+
+Trägerauflager: Verstärkte Ausklinkung
+--------------------------------------
+
+Breite des Trägers
+    b = 140\,\mathrm{mm}
+
+Höhe des Trägers
+    h = 240\,\mathrm{mm}
+
+Auflagerlänge, längs des Trägers
+    l = 140\,\mathrm{mm}
+
+Überstand des Trägers über das Auflager hinaus
+    ü = 0\,\mathrm{mm}
+
+Lichter Abstand zur nächsten Kontaktfläche am Träger
+    l_1 = 3000\,\mathrm{mm}
+
+Breite des Unterzugs, längs des Trägers
+    b_2 = 140\,\mathrm{mm}
+
+Höhe des Unterzugs
+    h_2 = 280\,\mathrm{mm}
+
+Vorholz des Unterzugs auf der einen Seite des Trägers
+    v_l = 400\,\mathrm{mm}
+
+Vorholz des Unterzugs auf der anderen Seite des Trägers
+    v_r = 400\,\mathrm{mm}
+
+Lichter Abstand zum nächsten Träger auf dem Unterzug
+    l_2 = 500\,\mathrm{mm}
+
+Tiefe der Ausklinkung
+    \Delta h = 80\,\mathrm{mm}
+
+Vom Rand des Auflagers bis zur Ecke der Ausklinkung
+    s = 10\,\mathrm{mm}
+
+Widerstand der Verstärkung gegen Querzug, als Bemessungswert
+    R_{90,d} = 12\,\mathrm{kN}
+
+Beiwert der Holzfeuchte   [SIA 265:2012, 3.2.1.3, Tabelle 4]
+    \eta_w = 1
+
+Form
+----
+
+Träger 140 × 240 mm aus C24, 140 mm aufgelegt auf einen Unterzug 140 × 280 mm aus C24. V ist die
+ganze Kraft, die er hier abgibt.
+
+Verstärkung gegen Querzug nach: Vollgewindeschrauben, Datenblatt des Herstellers.
+
+Nicht geprüft
+-------------
+
+Der Träger selbst, auch sein Kippen am Auflager.
+
+Die Biegung im Rest des Trägers an der Ecke der Ausklinkung.
+
+Wie die Verstärkung eingebaut ist: dicht an der Ecke und mindestens über 70 % der Trägerhöhe.
+
+Was den Träger seitlich hält, und eine Kraft, die ihn abhebt.
+
+Der Unterzug selbst.
+
+Ermüdung, Erdbeben und Brand.
+
+Druck zwischen den Hölzern
+--------------------------
+
+Druck zwischen den Hölzern – Anprall
+------------------------------------
+
+Stossartige Einwirkung: η_t = 1.4 hebt die Bemessungswerte   [SIA 265:2012, 2.2.6; SIA 265:2012, 3.3.2; 3.4.2.2]
+    \eta = \eta_w \cdot \eta_t = 1 \cdot 1.4 = 1.4
+
+Der Träger
+----------
+
+Druckfestigkeit quer zur Faser für dieses Verfahren   [SIA 265:2012, Tabelle 45]
+    f_{c,90,d} = 1.5\,\mathrm{N}/\mathrm{mm}^{2}
+
+Länge in der Faser, die mitträgt   [SIA 265:2012, Anhang C, (139)]
+    \begin{aligned}
+      l_{ef} &= l_K + \min\left[30\,\mathrm{mm};\ l_K;\ \frac{l_1}{2};\ v_1\right] + \min\left[30\,\mathrm{mm};\ l_K;\ \frac{l_1}{2}\right] \\
+      &= 140\,\mathrm{mm} + \min\left[30\,\mathrm{mm};\ 140\,\mathrm{mm};\ \frac{3000\,\mathrm{mm}}{2};\ 0\,\mathrm{mm}\right] + \min\left[30\,\mathrm{mm};\ 140\,\mathrm{mm};\ \frac{3000\,\mathrm{mm}}{2}\right] \\
+      &= 170\,\mathrm{mm}
+    \end{aligned}
+
+Beiwert für die Lage der Fläche   [SIA 265:2012, Anhang C]
+    k_{c,90} = 1
+
+Was die wirksame Fläche trägt, quer zur Faser gedrückt   [SIA 265:2012, Anhang C, (137)]
+    \begin{aligned}
+      R_{c,90,d} &= \eta \cdot k_{c,90} \cdot f_{c,90,d} \cdot b_K \cdot l_{ef} \\
+      &= 1.4 \cdot 1 \cdot 1.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 170\,\mathrm{mm} \\
+      &= 50\,\mathrm{kN}
+    \end{aligned}
+
+Druck gegen Widerstand
+    F_{Ed} = 25\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 50\,\mathrm{kN}
+
+Der Unterzug
+------------
+
+Druckfestigkeit quer zur Faser für dieses Verfahren   [SIA 265:2012, Tabelle 45]
+    f_{c,90,d} = 1.5\,\mathrm{N}/\mathrm{mm}^{2}
+
+Länge in der Faser, die mitträgt   [SIA 265:2012, Anhang C, (139)]
+    \begin{aligned}
+      l_{ef} &= l_K + \min\left[30\,\mathrm{mm};\ l_K;\ \frac{l_1}{2};\ v_1\right] + \min\left[30\,\mathrm{mm};\ l_K;\ \frac{l_1}{2};\ v_2\right] \\
+      &= 140\,\mathrm{mm} + \min\left[30\,\mathrm{mm};\ 140\,\mathrm{mm};\ \frac{500\,\mathrm{mm}}{2};\ 400\,\mathrm{mm}\right] + \min\left[30\,\mathrm{mm};\ 140\,\mathrm{mm};\ \frac{500\,\mathrm{mm}}{2};\ 400\,\mathrm{mm}\right] \\
+      &= 200\,\mathrm{mm}
+    \end{aligned}
+
+Beiwert für die Lage der Fläche   [SIA 265:2012, Anhang C]
+    k_{c,90} = 1
+
+Was die wirksame Fläche trägt, quer zur Faser gedrückt   [SIA 265:2012, Anhang C, (137)]
+    \begin{aligned}
+      R_{c,90,d} &= \eta \cdot k_{c,90} \cdot f_{c,90,d} \cdot b_K \cdot l_{ef} \\
+      &= 1.4 \cdot 1 \cdot 1.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 200\,\mathrm{mm} \\
+      &= 58.8\,\mathrm{kN}
+    \end{aligned}
+
+Druck gegen Widerstand
+    F_{Ed} = 25\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 58.8\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Fc90,\text{Anprall}} = \frac{R_{c,90,d}}{F_{Ed}} = \frac{50\,\mathrm{kN}}{25\,\mathrm{kN}} = 2.00 \quad \Rightarrow \quad \text{erfüllt}
+
+Querkraft an der Ausklinkung
+----------------------------
+
+Querkraft an der Ausklinkung – Anprall
+--------------------------------------
+
+Stossartige Einwirkung: η_t = 1.4 hebt die Bemessungswerte   [SIA 265:2012, 2.2.6; SIA 265:2012, 3.3.2; 3.4.2.2]
+    \eta = \eta_w \cdot \eta_t = 1 \cdot 1.4 = 1.4
+
+Höhe, die über dem Auflager bleibt
+    h_{ef} = h - \Delta h = 240\,\mathrm{mm} - 80\,\mathrm{mm} = 160\,\mathrm{mm}
+
+Keine Minderung: die Verstärkung nimmt den Querzug   [SIA 265:2012, Anhang D.3]
+    k_{red} = 1
+
+Querkraft, die der Rest des Trägers trägt   [SIA 265:2012, 5.2.2.1, (57)]
+    \begin{aligned}
+      V_{Rd} &= \frac{\eta \cdot k_{red} \cdot f_{v,d,\text{C24}} \cdot b \cdot h_{ef}}{1.5} \\
+      &= \frac{1.4 \cdot 1 \cdot 1.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 160\,\mathrm{mm}}{1.5} \\
+      &= 31.4\,\mathrm{kN}
+    \end{aligned}
+
+Querkraft gegen Schubwiderstand
+    V_{Ed} = 25\,\mathrm{kN} \quad \le \quad V_{Rd} = 31.4\,\mathrm{kN}
+
+Was die Verstärkung quer zur Faser halten muss   [SIA 265:2012, Anhang D.3, (141)]
+    \begin{aligned}
+      F_{t,90,Ed} &= 1.3 \cdot \left[3 \cdot \left(\frac{\Delta h}{h}\right)^{2} - 2 \cdot \left(\frac{\Delta h}{h}\right)^{3}\right] \cdot V_{Ed} \\
+      &= 1.3 \cdot \left[3 \cdot \left(\frac{80\,\mathrm{mm}}{240\,\mathrm{mm}}\right)^{2} - 2 \cdot \left(\frac{80\,\mathrm{mm}}{240\,\mathrm{mm}}\right)^{3}\right] \cdot 25\,\mathrm{kN} \\
+      &= 8.43\,\mathrm{kN}
+    \end{aligned}
+
+Querzug gegen Widerstand der Verstärkung
+    F_{t,90,Ed} = 8.43\,\mathrm{kN} \quad \le \quad R_{90,d} = 12\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Fv90,\text{Anprall}} = \frac{V_{Rd}}{V_{Ed}} = \frac{31.4\,\mathrm{kN}}{25\,\mathrm{kN}} = 1.25 \quad \Rightarrow \quad \text{erfüllt}
+
+Trägerauflager: Zu tiefe Ausklinkung
+------------------------------------
+
+Breite des Trägers
+    b = 140\,\mathrm{mm}
+
+Höhe des Trägers
+    h = 240\,\mathrm{mm}
+
+Auflagerlänge, längs des Trägers
+    l = 140\,\mathrm{mm}
+
+Überstand des Trägers über das Auflager hinaus
+    ü = 0\,\mathrm{mm}
+
+Breite des Unterzugs, längs des Trägers
+    b_2 = 140\,\mathrm{mm}
+
+Höhe des Unterzugs
+    h_2 = 280\,\mathrm{mm}
+
+Vorholz des Unterzugs auf der einen Seite des Trägers
+    v_l = 400\,\mathrm{mm}
+
+Vorholz des Unterzugs auf der anderen Seite des Trägers
+    v_r = 400\,\mathrm{mm}
+
+Tiefe der Ausklinkung
+    \Delta h = 130\,\mathrm{mm}
+
+Vom Rand des Auflagers bis zur Ecke der Ausklinkung
+    s = 10\,\mathrm{mm}
+
+Beiwert der Holzfeuchte   [SIA 265:2012, 3.2.1.3, Tabelle 4]
+    \eta_w = 1
+
+Form
+----
+
+Träger 140 × 240 mm aus C24, 140 mm aufgelegt auf einen Unterzug 140 × 280 mm aus C24. V ist die
+ganze Kraft, die er hier abgibt.
+
+Nicht geprüft
+-------------
+
+Der Träger selbst, auch sein Kippen am Auflager.
+
+Die Biegung im Rest des Trägers an der Ecke der Ausklinkung.
+
+Was den Träger seitlich hält, und eine Kraft, die ihn abhebt.
+
+Der Unterzug selbst.
+
+Ermüdung, Erdbeben und Brand.
+
+Druck zwischen den Hölzern
+--------------------------
+
+Druck zwischen den Hölzern – Volle Last
+---------------------------------------
+
+Der Träger
+----------
+
+Druckfestigkeit quer zur Faser, am Ende eines Trägers   [SIA 265:2012, Tabelle 6]
+    f_{c,90,d} = 1.8\,\mathrm{N}/\mathrm{mm}^{2}
+
+Was die Kontaktfläche trägt, quer zur Faser gedrückt   [SIA 265:2012, 4.2.2.2, (11)]
+    R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 35.3\,\mathrm{kN}
+
+Druck gegen Widerstand
+    F_{Ed} = 10\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 35.3\,\mathrm{kN}
+
+Der Unterzug
+------------
+
+Druckfestigkeit quer zur Faser, mit Vorholz auf beiden Seiten   [SIA 265:2012, Tabelle 6]
+    f_{c,90,d} = 2.3\,\mathrm{N}/\mathrm{mm}^{2}
+
+Was die Kontaktfläche trägt, quer zur Faser gedrückt   [SIA 265:2012, 4.2.2.2, (11)]
+    R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K = 1 \cdot 2.3\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 45.1\,\mathrm{kN}
+
+Druck gegen Widerstand
+    F_{Ed} = 10\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 45.1\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Fc90,\text{Volle Last}} = \frac{R_{c,90,d}}{F_{Ed}} = \frac{35.3\,\mathrm{kN}}{10\,\mathrm{kN}} = 3.53 \quad \Rightarrow \quad \text{erfüllt}
+
+Querkraft an der Ausklinkung
+----------------------------
+
+Querkraft an der Ausklinkung – Volle Last
+-----------------------------------------
+[i] Hinweis: Die Norm rechnet eine Ausklinkung nur bis zur halben Trägerhöhe und bis zu einem
+Abstand c von 0.4 · h (SIA 265:2012, Tabelle 12): hier c = 80 mm, erlaubt sind 96 mm.
+
 Stützenfuss: Stützenfuss mit Knagge
 -----------------------------------
 
@@ -57047,6 +57595,36 @@ Eine Scherfuge, mit dem kleineren Hilfswert   [SIA 265:2012, Anhang A.1, (118)]
 Anteil längs des Stabs, aus N und M   [nach Vorgabe]
     F_{x,Ed} = \frac{N_{Ed}}{n}
 
+Druck zwischen den Hölzern
+--------------------------
+
+Was die Kontaktfläche trägt, quer zur Faser gedrückt   [SIA 265:2012, 4.2.2.2, (11)]
+    R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot l_K
+
+Was die Stirn trägt, längs der Faser gedrückt   [SIA 265:2012, 6.9.1.1]
+    R_{c,0,d} = 0.8 \cdot \eta_w \cdot f_{c,0,d} \cdot b_K \cdot l_K
+
+Länge in der Faser, die mitträgt   [SIA 265:2012, Anhang C, (139)]
+    l_{ef} = l_K + \min\left[30\,\mathrm{mm};\ l_K;\ \frac{l_1}{2};\ v_1\right] + \min\left[30\,\mathrm{mm};\ l_K;\ \frac{l_1}{2};\ v_2\right]
+
+Was die wirksame Fläche trägt, quer zur Faser gedrückt   [SIA 265:2012, Anhang C, (137)]
+    R_{c,90,d} = \eta_w \cdot k_{c,90} \cdot f_{c,90,d} \cdot b_K \cdot l_{ef}
+
+Länge in der Faser, die mitträgt   [SIA 265:2012, Anhang C, (139)]
+    l_{ef} = l_K + \min\left[30\,\mathrm{mm};\ l_K;\ \frac{l_1}{2};\ v_1\right] + \min\left[30\,\mathrm{mm};\ l_K;\ \frac{l_1}{2}\right]
+
+Querkraft an der Ausklinkung
+----------------------------
+
+Höhe, die über dem Auflager bleibt
+    h_{ef} = h - \Delta h
+
+Querkraft, die der Rest des Trägers trägt   [SIA 265:2012, 5.2.2.1, (57)]
+    V_{Rd} = \frac{\eta_w \cdot k_{red} \cdot f_{v,d} \cdot b \cdot h_{ef}}{1.5}
+
+Was die Verstärkung quer zur Faser halten muss   [SIA 265:2012, Anhang D.3, (141)]
+    F_{t,90,Ed} = 1.3 \cdot \left[3 \cdot \left(\frac{\Delta h}{h}\right)^{2} - 2 \cdot \left(\frac{\Delta h}{h}\right)^{3}\right] \cdot V_{Ed}
+
 Druck unter der Fussplatte
 --------------------------
 
@@ -60040,6 +60618,89 @@ Was wo wirkt
 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit
 Vollgewindeschrauben.
 
+Stütze am Ende der Schwelle
+---------------------------
+
+Angaben zur Verbindung
+    b = 140\,\mathrm{mm} \qquad h = 140\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 140\,\mathrm{mm} \qquad v_l = 0\,\mathrm{mm} \qquad v_r = 200\,\mathrm{mm}
+
+Was wo wirkt
+    Kombination   N_{Ed}\ [\mathrm{kN}]
+    ------------  ---------------------
+    Volle Last                    -45.0
+    Wind hebt ab                    5.0
+
+    Nachweis                    Bezeichnung                      Widerstand                  Einwirkung  \alpha_{eff}
+    --------------------------  -----------  ------------------------------  --------------------------  ------------
+    Druck zwischen den Hölzern  Volle Last   R_{c,90,d} = 35.3\,\mathrm{kN}  F_{Ed} = 45.0\,\mathrm{kN}          0.78
+[!] Warnung: Druck zwischen den Hölzern – Volle Last: nicht erfüllt. Massgebend: die Schwelle.
+
+Schwelle, die sich eindrücken darf
+----------------------------------
+
+Angaben zur Verbindung
+    b = 140\,\mathrm{mm} \qquad h = 140\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 140\,\mathrm{mm} \qquad v_l = 20\,\mathrm{mm} \qquad v_r = 200\,\mathrm{mm} \qquad l_1 = 2000\,\mathrm{mm}
+
+Was wo wirkt
+    Kombination  N_{Ed}\ [\mathrm{kN}]
+    -----------  ---------------------
+    Volle Last                   -45.0
+
+    Nachweis                    Bezeichnung                      Widerstand                  Einwirkung  \alpha_{eff}
+    --------------------------  -----------  ------------------------------  --------------------------  ------------
+    Druck zwischen den Hölzern  Volle Last   R_{c,90,d} = 49.9\,\mathrm{kN}  F_{Ed} = 45.0\,\mathrm{kN}          1.11
+
+Träger auf einer Stütze
+-----------------------
+
+Angaben zur Verbindung
+    b = 140\,\mathrm{mm} \qquad h = 240\,\mathrm{mm} \qquad l = 140\,\mathrm{mm} \qquad ü = 100\,\mathrm{mm} \qquad b_S = 120\,\mathrm{mm} \qquad \Delta h = 40\,\mathrm{mm} \qquad s = 10\,\mathrm{mm}
+
+Was wo wirkt
+    Kombination  V_{Ed}\ [\mathrm{kN}]
+    -----------  ---------------------
+    Volle Last                    20.0
+
+    Nachweis                      Bezeichnung                      Widerstand                  Einwirkung  \alpha_{eff}
+    ----------------------------  -----------  ------------------------------  --------------------------  ------------
+    Druck zwischen den Hölzern    Volle Last   R_{c,90,d} = 38.6\,\mathrm{kN}  F_{Ed} = 20.0\,\mathrm{kN}          1.93
+    Querkraft an der Ausklinkung  Volle Last       V_{Rd} = 28.0\,\mathrm{kN}  V_{Ed} = 20.0\,\mathrm{kN}          1.40
+
+Verstärkte Ausklinkung
+----------------------
+
+Angaben zur Verbindung
+    b = 140\,\mathrm{mm} \qquad h = 240\,\mathrm{mm} \qquad l = 140\,\mathrm{mm} \qquad ü = 0\,\mathrm{mm} \qquad l_1 = 3000\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 280\,\mathrm{mm} \qquad v_l = 400\,\mathrm{mm} \qquad v_r = 400\,\mathrm{mm} \qquad l_2 = 500\,\mathrm{mm} \qquad \Delta h = 80\,\mathrm{mm} \qquad s = 10\,\mathrm{mm}
+
+Was wo wirkt
+    Kombination  V_{Ed}\ [\mathrm{kN}]
+    -----------  ---------------------
+    Anprall                       25.0
+
+    Nachweis                      Bezeichnung                      Widerstand                  Einwirkung  \alpha_{eff}
+    ----------------------------  -----------  ------------------------------  --------------------------  ------------
+    Druck zwischen den Hölzern    Anprall      R_{c,90,d} = 50.0\,\mathrm{kN}  F_{Ed} = 25.0\,\mathrm{kN}          2.00
+    Querkraft an der Ausklinkung  Anprall          V_{Rd} = 31.4\,\mathrm{kN}  V_{Ed} = 25.0\,\mathrm{kN}          1.25
+
+Zu tiefe Ausklinkung
+--------------------
+
+Angaben zur Verbindung
+    b = 140\,\mathrm{mm} \qquad h = 240\,\mathrm{mm} \qquad l = 140\,\mathrm{mm} \qquad ü = 0\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 280\,\mathrm{mm} \qquad v_l = 400\,\mathrm{mm} \qquad v_r = 400\,\mathrm{mm} \qquad \Delta h = 130\,\mathrm{mm} \qquad s = 10\,\mathrm{mm}
+
+Was wo wirkt
+    Kombination  V_{Ed}\ [\mathrm{kN}]
+    -----------  ---------------------
+    Volle Last                    10.0
+
+    Nachweis                      Bezeichnung                      Widerstand                  Einwirkung  \alpha_{eff}
+    ----------------------------  -----------  ------------------------------  --------------------------  ------------
+    Druck zwischen den Hölzern    Volle Last   R_{c,90,d} = 35.3\,\mathrm{kN}  F_{Ed} = 10.0\,\mathrm{kN}          3.53
+    Querkraft an der Ausklinkung  Volle Last                                –                           –             –
+[i] Hinweis: Querkraft an der Ausklinkung – Volle Last: Die Norm rechnet eine Ausklinkung nur bis
+zur halben Trägerhöhe und bis zu einem Abstand c von 0.4 · h (SIA 265:2012, Tabelle 12): hier c = 80
+mm, erlaubt sind 96 mm.
+
 Stützenfuss mit Knagge
 ----------------------
 
@@ -62784,6 +63445,7 @@ Werte
     Bemessungswert der Schubfestigkeit                                                        f_{v,d,\text{GL24h}}                                                          1.8  N/mm²     Vorgabe
     Rohdichte, 5%-Fraktil                                                                     \rho_{k,\text{GL24h}}                                                         380  kg/m³     Vorgabe
     Bemessungswert der Druckfestigkeit in Faserrichtung                                       f_{c,0,d,\text{C24}}                                                           12  N/mm²     Vorgabe
+    Bemessungswert der Druckfestigkeit quer zur Faser                                         f_{c,90,d,\text{C24}}                                                         1.8  N/mm²     Vorgabe
     Bemessungswert der Biegefestigkeit                                                        f_{m,d,\text{C24}}                                                             14  N/mm²     Vorgabe
     Bemessungswert der Zugfestigkeit in Faserrichtung                                         f_{t,0,d,\text{C24}}                                                            8  N/mm²     Vorgabe
     Bemessungswert der Schubfestigkeit                                                        f_{v,d,\text{C24}}                                                            1.5  N/mm²     Vorgabe
@@ -64880,6 +65542,77 @@ Werte
     Erfüllungsgrad Bolzen im Holz – Volle Last                                                \alpha_{Fh,\text{Volle Last}}                                                1.55            berechnet
     Reihen übereinander                                                                       n_1                                                                             2            Vorgabe
     Hintereinander, längs der Faser                                                           n_2                                                                             2            Vorgabe
+    Breite der Stütze, quer zur Schwelle                                                      b                                                                             140  mm        Vorgabe
+    Breite der Schwelle                                                                       b_2                                                                           140  mm        Vorgabe
+    Beiwert der Holzfeuchte                                                                   \eta_w                                                                          1            Vorgabe
+    Tiefe der Stütze, längs der Schwelle                                                      h                                                                             140  mm        Vorgabe
+    Höhe der Schwelle                                                                         h_2                                                                           140  mm        Vorgabe
+    Erfüllungsgrad Druck zwischen den Hölzern – Volle Last                                    \alpha_{Fc90,\text{Volle Last}}                                              0.78            berechnet
+    Erfüllungsgrad Druck zwischen den Hölzern – Wind hebt ab                                  \alpha_{Fc90,\text{Wind hebt ab}}                                            0.00            berechnet
+    Vorholz der Schwelle links der Stütze                                                     v_l                                                                             0  mm        Vorgabe
+    Vorholz der Schwelle rechts der Stütze                                                    v_r                                                                           200  mm        Vorgabe
+    Breite der Stütze, quer zur Schwelle                                                      b                                                                             140  mm        Vorgabe
+    Breite der Schwelle                                                                       b_2                                                                           140  mm        Vorgabe
+    Beiwert der Holzfeuchte                                                                   \eta_w                                                                          1            Vorgabe
+    Tiefe der Stütze, längs der Schwelle                                                      h                                                                             140  mm        Vorgabe
+    Höhe der Schwelle                                                                         h_2                                                                           140  mm        Vorgabe
+    Lichter Abstand zur nächsten Stütze auf der Schwelle                                      l_1                                                                          2000  mm        Vorgabe
+    Erfüllungsgrad Druck zwischen den Hölzern – Volle Last                                    \alpha_{Fc90,\text{Volle Last}}                                              1.11            berechnet
+    Vorholz der Schwelle links der Stütze                                                     v_l                                                                            20  mm        Vorgabe
+    Vorholz der Schwelle rechts der Stütze                                                    v_r                                                                           200  mm        Vorgabe
+    Breite des Trägers                                                                        b                                                                             140  mm        Vorgabe
+    Breite der Stütze, quer zum Träger                                                        b_S                                                                           120  mm        Vorgabe
+    Tiefe der Ausklinkung                                                                     \Delta h                                                                       40  mm        Vorgabe
+    Beiwert der Holzfeuchte                                                                   \eta_w                                                                          1            Vorgabe
+    Höhe des Trägers                                                                          h                                                                             240  mm        Vorgabe
+    Auflagerlänge, längs des Trägers                                                          l                                                                             140  mm        Vorgabe
+    Erfüllungsgrad Querkraft an der Ausklinkung – Volle Last                                  \alpha_{Fv90,\text{Volle Last}}                                              1.40            berechnet
+    Erfüllungsgrad Druck zwischen den Hölzern – Volle Last                                    \alpha_{Fc90,\text{Volle Last}}                                              1.93            berechnet
+    Vom Rand des Auflagers bis zur Ecke der Ausklinkung                                       s                                                                              10  mm        Vorgabe
+    Überstand des Trägers über das Auflager hinaus                                            ü                                                                             100  mm        Vorgabe
+    Dicke der Kehlnaht, auf jeder Seite des Blechs                                            a                                                                               3  mm        Vorgabe
+    Randabstand im Blech oben und unten                                                       e_1                                                                            35  mm        Vorgabe
+    Randabstand im Blech zu seinem Ende                                                       e_2                                                                            35  mm        Vorgabe
+    Randabstand im Steg zum Ende des Trägers                                                  e_T                                                                            35  mm        Vorgabe
+    Zugfestigkeit des Schweissguts                                                            f_{uE}                                                                        510  N/mm²     Vorgabe
+    Spalt zwischen dem Träger und dem tragenden Bauteil                                       g                                                                              10  mm        Vorgabe
+    Erfüllungsgrad Abscheren der Schrauben – Volle Last                                       \alpha_{Fv,\text{Volle Last}}                                                0.24            berechnet
+    Erfüllungsgrad Spannung im Blech – Volle Last                                             \alpha_{sig,\text{Volle Last}}                                               0.71            berechnet
+    Erfüllungsgrad Kehlnaht – Volle Last                                                      \alpha_{Fw,\text{Volle Last}}                                                0.60            berechnet
+    Erfüllungsgrad Lochleibung – Volle Last                                                   \alpha_{Fb,\text{Volle Last}}                                                0.52            berechnet
+    Erfüllungsgrad Riss durch die Löcher – Volle Last                                         \alpha_{net,\text{Volle Last}}                                               0.82            berechnet
+    Abstand der Schrauben übereinander                                                        p_1                                                                            50  mm        Vorgabe
+    Schrauben übereinander                                                                    n_1                                                                             2            Vorgabe
+    Dicke des Fahnenblechs                                                                    t                                                                               6  mm        Vorgabe
+    Widerstand der Verstärkung gegen Querzug, als Bemessungswert                              R_{90,d}                                                                       12  kN        Vorgabe
+    Breite des Trägers                                                                        b                                                                             140  mm        Vorgabe
+    Breite des Unterzugs, längs des Trägers                                                   b_2                                                                           140  mm        Vorgabe
+    Tiefe der Ausklinkung                                                                     \Delta h                                                                       80  mm        Vorgabe
+    Beiwert der Holzfeuchte                                                                   \eta_w                                                                          1            Vorgabe
+    Höhe des Trägers                                                                          h                                                                             240  mm        Vorgabe
+    Höhe des Unterzugs                                                                        h_2                                                                           280  mm        Vorgabe
+    Auflagerlänge, längs des Trägers                                                          l                                                                             140  mm        Vorgabe
+    Lichter Abstand zur nächsten Kontaktfläche am Träger                                      l_1                                                                          3000  mm        Vorgabe
+    Lichter Abstand zum nächsten Träger auf dem Unterzug                                      l_2                                                                           500  mm        Vorgabe
+    Erfüllungsgrad Querkraft an der Ausklinkung – Anprall                                     \alpha_{Fv90,\text{Anprall}}                                                 1.25            berechnet
+    Erfüllungsgrad Druck zwischen den Hölzern – Anprall                                       \alpha_{Fc90,\text{Anprall}}                                                 2.00            berechnet
+    Vom Rand des Auflagers bis zur Ecke der Ausklinkung                                       s                                                                              10  mm        Vorgabe
+    Überstand des Trägers über das Auflager hinaus                                            ü                                                                               0  mm        Vorgabe
+    Vorholz des Unterzugs auf der einen Seite des Trägers                                     v_l                                                                           400  mm        Vorgabe
+    Vorholz des Unterzugs auf der anderen Seite des Trägers                                   v_r                                                                           400  mm        Vorgabe
+    Breite des Trägers                                                                        b                                                                             140  mm        Vorgabe
+    Breite des Unterzugs, längs des Trägers                                                   b_2                                                                           140  mm        Vorgabe
+    Tiefe der Ausklinkung                                                                     \Delta h                                                                      130  mm        Vorgabe
+    Beiwert der Holzfeuchte                                                                   \eta_w                                                                          1            Vorgabe
+    Höhe des Trägers                                                                          h                                                                             240  mm        Vorgabe
+    Höhe des Unterzugs                                                                        h_2                                                                           280  mm        Vorgabe
+    Auflagerlänge, längs des Trägers                                                          l                                                                             140  mm        Vorgabe
+    Erfüllungsgrad Querkraft an der Ausklinkung – Volle Last                                  \alpha_{Fv90,\text{Volle Last}}                                              0.00            berechnet
+    Erfüllungsgrad Druck zwischen den Hölzern – Volle Last                                    \alpha_{Fc90,\text{Volle Last}}                                              3.53            berechnet
+    Vom Rand des Auflagers bis zur Ecke der Ausklinkung                                       s                                                                              10  mm        Vorgabe
+    Überstand des Trägers über das Auflager hinaus                                            ü                                                                               0  mm        Vorgabe
+    Vorholz des Unterzugs auf der einen Seite des Trägers                                     v_l                                                                           400  mm        Vorgabe
+    Vorholz des Unterzugs auf der anderen Seite des Trägers                                   v_r                                                                           400  mm        Vorgabe
     Breite des Betons unter der Stütze, in der Richtung der Flansche                          B                                                                            1200  mm        Vorgabe
     Höhe des Betons unter der Stütze                                                          H                                                                             500  mm        Vorgabe
     Länge des Betons unter der Stütze, in der Richtung des Stegs                              L                                                                            1200  mm        Vorgabe
@@ -64927,20 +65660,6 @@ Werte
     Erfüllungsgrad Querkraft am Fuss – Volle Last                                             \alpha_{V,\text{Volle Last}}                                                 0.91            berechnet
     Dicke der Fussplatte                                                                      t                                                                              12  mm        Vorgabe
     Dicke der Mörtelfuge                                                                      t_m                                                                            30  mm        Vorgabe
-    Dicke der Kehlnaht, auf jeder Seite des Blechs                                            a                                                                               3  mm        Vorgabe
-    Randabstand im Blech oben und unten                                                       e_1                                                                            35  mm        Vorgabe
-    Randabstand im Blech zu seinem Ende                                                       e_2                                                                            35  mm        Vorgabe
-    Randabstand im Steg zum Ende des Trägers                                                  e_T                                                                            35  mm        Vorgabe
-    Zugfestigkeit des Schweissguts                                                            f_{uE}                                                                        510  N/mm²     Vorgabe
-    Spalt zwischen dem Träger und dem tragenden Bauteil                                       g                                                                              10  mm        Vorgabe
-    Erfüllungsgrad Abscheren der Schrauben – Volle Last                                       \alpha_{Fv,\text{Volle Last}}                                                0.24            berechnet
-    Erfüllungsgrad Spannung im Blech – Volle Last                                             \alpha_{sig,\text{Volle Last}}                                               0.71            berechnet
-    Erfüllungsgrad Kehlnaht – Volle Last                                                      \alpha_{Fw,\text{Volle Last}}                                                0.60            berechnet
-    Erfüllungsgrad Lochleibung – Volle Last                                                   \alpha_{Fb,\text{Volle Last}}                                                0.52            berechnet
-    Erfüllungsgrad Riss durch die Löcher – Volle Last                                         \alpha_{net,\text{Volle Last}}                                               0.82            berechnet
-    Abstand der Schrauben übereinander                                                        p_1                                                                            50  mm        Vorgabe
-    Schrauben übereinander                                                                    n_1                                                                             2            Vorgabe
-    Dicke des Fahnenblechs                                                                    t                                                                               6  mm        Vorgabe
     Breite des Betons unter der Stütze, in der Richtung der Flansche                          B                                                                            1200  mm        Vorgabe
     Höhe des Betons unter der Stütze                                                          H                                                                             500  mm        Vorgabe
     Länge des Betons unter der Stütze, in der Richtung des Stegs                              L                                                                            1200  mm        Vorgabe

@@ -19,9 +19,11 @@ from opencivil.projekt.artteil import Artteil
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich, teil
 from opencivil.verbindungen.arten import (
-    aussenbleche as aussen, gekreuzt as kreuz, laschenstoss as stoss, mit_bolzen, schlitzblech as im_holz,
+    aussenbleche as aussen, gekreuzt as kreuz, holzauflager as auflager, laschenstoss as stoss, mit_bolzen,
+    schlitzblech as im_holz, schwelle as auf_schwelle,
 )
 from opencivil.verbindungen.arten.holzende import Abstandswahl, Stiftlage, Verstaerkung
+from opencivil.verbindungen.mittel.querdruck import Eindrueckung, Verfahren
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse
 from opencivil.verbindungen.mittel.stabduebel import Bolzengroesse, Stabduebelgroesse
 
@@ -245,3 +247,78 @@ class GekreuztEintrag(Holzteil):
                     for k in eintrag.kombinationen)
         return {**super().wahlen(eintrag), "klasse": self.bolzen.klasse,
                 "anordnung": self.anordnung, "dreht": dreht}
+
+
+class Druckteil(Artteil):
+    """Was die Masse gemeinsam haben, wo Holz auf Holz drückt."""
+
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        return (self,)
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        return {"verfahren": self.verfahren, "eindrueckung": self.eindrueckung,
+                "feuchteklasse": self.feuchteklasse}
+
+
+@dataclass
+class SchwelleEintrag(Druckteil):
+    """Die Masse einer Stütze aus Holz und der Schwelle darunter."""
+
+    VORGABEN = auf_schwelle.VORGABEN
+
+    b: float = bereich(140.0, heisst=T("Breite b"), einheit=MM, ueber=0.0)
+    h: float = bereich(140.0, heisst=T("Tiefe h"), einheit=MM, ueber=0.0)
+    b_2: float = bereich(140.0, heisst=T("Breite b_2"), einheit=MM, ueber=0.0)
+    h_2: float = bereich(140.0, heisst=T("Höhe h_2"), einheit=MM, ueber=0.0)
+    v_l: float = bereich(200.0, heisst=T("Vorholz v_l"), einheit=MM, ab=0.0)
+    v_r: float = bereich(200.0, heisst=T("Vorholz v_r"), einheit=MM, ab=0.0)
+    l_1: float = bereich(2000.0, heisst=T("Abstand l_1"), einheit=MM, ueber=0.0)
+    """Bis zur nächsten Stütze -- nur mit dem Anhang C gebraucht."""
+
+    verfahren: Verfahren = Verfahren.TABELLE
+    eindrueckung: Eindrueckung = Eindrueckung.KLEIN
+    feuchteklasse: Feuchteklasse = Feuchteklasse.EINS
+
+
+@dataclass
+class HolzauflagerEintrag(Druckteil):
+    """Die Masse eines Trägers aus Holz, seines Auflagers und seiner Ausklinkung."""
+
+    VORGABEN = auflager.VORGABEN
+
+    b: float = bereich(140.0, heisst=T("Breite b"), einheit=MM, ueber=0.0)
+    h: float = bereich(240.0, heisst=T("Höhe h"), einheit=MM, ueber=0.0)
+    l: float = bereich(140.0, heisst=T("Auflagerlänge l"), einheit=MM, ueber=0.0)
+    ue: float = bereich(0.0, heisst=T("Überstand ü"), einheit=MM, ab=0.0)
+    unterlage: auflager.Unterlage = auflager.Unterlage.UNTERZUG
+    b_S: float = bereich(140.0, heisst=T("Breite b_S"), einheit=MM, ueber=0.0)
+    """Die der Stütze -- die übrigen Masse der Unterlage gelten für den Unterzug."""
+
+    b_2: float = bereich(140.0, heisst=T("Breite b_2"), einheit=MM, ueber=0.0)
+    h_2: float = bereich(280.0, heisst=T("Höhe h_2"), einheit=MM, ueber=0.0)
+    v_l: float = bereich(400.0, heisst=T("Vorholz v_l"), einheit=MM, ab=0.0)
+    v_r: float = bereich(400.0, heisst=T("Vorholz v_r"), einheit=MM, ab=0.0)
+    l_1: float = bereich(3000.0, heisst=T("Abstand l_1"), einheit=MM, ueber=0.0)
+    """Bis zur nächsten Kontaktfläche am Träger -- mit ``l_2`` nur mit dem Anhang C gebraucht."""
+
+    l_2: float = bereich(500.0, heisst=T("Abstand l_2"), einheit=MM, ueber=0.0)
+    ausklinkung: auflager.Kerblage = auflager.Kerblage.KEINE
+    dh: float = bereich(40.0, heisst=T("Tiefe Δh"), einheit=MM, ueber=0.0)
+    s: float = bereich(10.0, heisst=T("Abstand s"), einheit=MM, ab=0.0)
+    """Vom Rand des Auflagers bis zur Ecke der Ausklinkung."""
+
+    verstaerkung: Verstaerkung = Verstaerkung.KEINE
+    """Nur mit einer Ausklinkung unten gebraucht."""
+
+    R_90: float = bereich(10.0, heisst=T("Widerstand R_90"), einheit=KN, ueber=0.0)
+    datenblatt: str = ""
+    """Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt."""
+
+    verfahren: Verfahren = Verfahren.TABELLE
+    eindrueckung: Eindrueckung = Eindrueckung.KLEIN
+    feuchteklasse: Feuchteklasse = Feuchteklasse.EINS
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        return {**super().wahlen(eintrag), "unterlage": self.unterlage,
+                "ausklinkung": self.ausklinkung, "verstaerkung": self.verstaerkung,
+                "datenblatt": self.datenblatt}

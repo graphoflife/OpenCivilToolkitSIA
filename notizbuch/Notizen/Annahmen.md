@@ -1846,6 +1846,19 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
   - **Ein einzelner Bolzen** ist erlaubt, wo kein Moment wirkt.
   - **Das Verschiebungsmodul** gilt längs des Stabs, abgemindert für den Winkel
     des zweiten Holzes.
+- Die Stütze auf der Schwelle und das Trägerauflager, nach Vorgabe, nicht
+  nachgeschlagen – je prüfen:
+  - **Am Ende einer Schwelle** gilt der allgemeine Wert der Tabelle 6 oder 7.
+    Den für das Ende eines Trägers nimmt die App nur beim Träger.
+  - **Vorholz zählt erst,** wenn es auf beiden Seiten mindestens 100 mm sind;
+    mit weniger gilt der allgemeine Wert, ohne Übergang.
+  - **Ist ein Holz schmaler,** drückt nur die Breite, auf der beide liegen, und
+    die Kraft verteilt sich dort gleichmässig.
+  - **Die Auflagerkraft** einer Ausklinkung steht in der Mitte des Auflagers.
+  - **Die Grenzen der Tabelle 12** (halbe Höhe, c bis 0.4 · h) gelten auch mit
+    Verstärkung und auch für eine Ausklinkung oben.
+  - **Mit Verstärkung** nimmt sie den ganzen Querzug, und der Rest des Trägers
+    trägt die Querkraft ohne Minderung.
 - Der Stützenfuss, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Welche Fläche drückt:** Flansche und Steg, ringsum um
     c = t · √(f_yd / (3 · f)) breiter, höchstens bis an den Rand der Platte.

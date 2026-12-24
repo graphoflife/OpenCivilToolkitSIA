@@ -1,5 +1,5 @@
 ---
-erzeugt: 7c48e1469b2f
+erzeugt: 285faf7386ad
 art: formel
 tags: [formel]
 ---
@@ -98,6 +98,8 @@ $$
 - [[Querkraft am Fuss]]
 - [[Kehlnähte am Fuss]]
 - [[Bolzen im Holz]]
+- [[Druck zwischen den Hölzern]]
+- [[Querkraft an der Ausklinkung]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

@@ -51,6 +51,19 @@ BOLZEN = {
     ],
 }
 
+#: Was das Holz neben einer gedrückten Fläche hilft.
+VORHOLZ = [T("Vorholz"), T("geht das Holz auf beiden Seiten mindestens 100 mm weiter, helfen die Fasern "
+                           "daneben mit, und es trägt mehr")]
+
+#: Wie der Querdruck gerechnet wird.
+QUERDRUCK = (
+    [T("Verfahren"), T("beide stehen in der Norm. Mit dem Anhang C zählt eine etwas längere Fläche "
+                       "mit einem kleineren Wert: das hilft bei kurzen Auflagern")],
+    [T("Eindrückung"), T("Holz bricht quer zur Faser nicht, es drückt sich ein. Wo grössere "
+                         "Eindrückungen dem Tragwerk nicht schaden, lässt die Norm mehr zu: das muss "
+                         "nachgewiesen sein")],
+)
+
 #: Was am Gelenk eines Holzes an Blechen wirkt.
 KOMBINATIONEN_AM_HOLZ = {
     "zeilen": [
@@ -375,6 +388,60 @@ HILFE: Dict[str, Dict[str, dict]] = {
                 ["N", T("die Normalkraft des Stabs, Zug ist positiv")],
                 ["M", T("ein Moment, das die Bolzen drehen; in einem Gelenk null")],
                 KOMBINATIONEN_AM_HOLZ["zeilen"][-1],
+            ],
+        },
+    },
+    "schwelle": {
+        "stuetze": {
+            "zeilen": [
+                [T("Stirn"), T("die Stütze drückt mit ihrer Stirn längs der Faser: dort trägt sie viel "
+                               "mehr als die Schwelle quer dazu")],
+                [T("Breite"), T("ist eines der Hölzer schmaler, drückt es nur dort, wo beide liegen")],
+            ],
+        },
+        "schwelle": {"zeilen": [VORHOLZ, *QUERDRUCK]},
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination der Bemessungswert in der Achse der Stütze")],
+                ["N", T("die Normalkraft, Druck ist negativ. Zug hebt die Stütze ab: das prüft die App "
+                        "nicht und sagt es")],
+            ],
+        },
+    },
+    "holzauflager": {
+        "traeger": {
+            "zeilen": [
+                [T("Was"), T("der Träger, der hier endet oder durchläuft. Geprüft ist nur sein "
+                             "Auflager, nicht seine Biegung im Feld")],
+            ],
+        },
+        "auflager": {
+            "zeilen": [
+                [T("Unterlage"), T("einen Unterzug drückt der Träger quer zur Faser, eine Stütze an "
+                                   "ihrer Stirn")],
+                [T("Überstand"), T("geht der Träger mindestens 100 mm über das Auflager hinaus, trägt "
+                                   "Vollholz mehr")],
+                *QUERDRUCK,
+            ],
+        },
+        "ausklinkung": {
+            "zeilen": [
+                [T("Unten"), T("an der Ecke zieht die Auflagerkraft das Holz quer zur Faser auf. Schon "
+                               "eine kleine Ausklinkung kostet darum viel")],
+                [T("Oben"), T("hier drückt das Auflager die Ecke zusammen: es zählt nur, dass der "
+                              "Träger weniger hoch ist")],
+                [T("Verstärkung"), T("etwa Vollgewindeschrauben dicht an der Ecke, senkrecht zur "
+                                     "Faser. Ihren Widerstand gibt der Hersteller an")],
+                [T("Grenzen"), T("die Norm rechnet nur Ausklinkungen bis zur halben Höhe, mit der "
+                                 "Auflagerkraft höchstens 0.4 · h neben der Ecke")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination der Bemessungswert der ganzen Kraft, die der Träger hier "
+                             "abgibt")],
+                ["V", T("nach unten positiv. Eine, die den Träger abhebt, prüft die App nicht und sagt "
+                        "es")],
             ],
         },
     },

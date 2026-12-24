@@ -585,6 +585,15 @@ def gekreuzte_hoelzer(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def druckstoesse(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zu Stuetze auf Schwelle und Traegerauflager (2026-12-24):
+    eine Verbindung hat fuer beide einen Teil mehr. Einer alten Datei fehlen
+    sie, und gebraucht werden sie erst, wenn man eine der Arten waehlt.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -615,6 +624,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(bleche_aussen),
     Uebergang(laschenstoesse),
     Uebergang(gekreuzte_hoelzer),
+    Uebergang(druckstoesse),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.
