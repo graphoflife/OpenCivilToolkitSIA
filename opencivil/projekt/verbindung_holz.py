@@ -20,7 +20,7 @@ from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich, teil
 from opencivil.verbindungen.arten import (
     aussenbleche as aussen, gekreuzt as kreuz, holzauflager as auflager, laschenstoss as stoss, mit_bolzen,
-    schlitzblech as im_holz, schwelle as auf_schwelle,
+    schlitzblech as im_holz, schwelle as auf_schwelle, versatz as am_gurt,
 )
 from opencivil.verbindungen.arten.holzende import Abstandswahl, Stiftlage, Verstaerkung
 from opencivil.verbindungen.mittel.querdruck import Eindrueckung, Verfahren
@@ -322,3 +322,30 @@ class HolzauflagerEintrag(Druckteil):
         return {**super().wahlen(eintrag), "unterlage": self.unterlage,
                 "ausklinkung": self.ausklinkung, "verstaerkung": self.verstaerkung,
                 "datenblatt": self.datenblatt}
+
+
+@dataclass
+class VersatzEintrag(Artteil):
+    """Die Masse einer Strebe, des Gurts und des Einschnitts darin."""
+
+    VORGABEN = am_gurt.VORGABEN
+
+    b: float = bereich(140.0, heisst=T("Breite b"), einheit=MM, ueber=0.0)
+    d: float = bereich(160.0, heisst=T("Höhe d"), einheit=MM, ueber=0.0)
+    beta: float = bereich(45.0, heisst=T("Winkel β"), einheit=GRAD, ab=15.0, bis=75.0)
+    b_2: float = bereich(140.0, heisst=T("Breite b_2"), einheit=MM, ueber=0.0)
+    h: float = bereich(200.0, heisst=T("Höhe h"), einheit=MM, ueber=0.0)
+    a_v: float = bereich(250.0, heisst=T("Vorholz a_v"), einheit=MM, ueber=0.0)
+    versatz: am_gurt.Versatzform = am_gurt.Versatzform.EINFACH
+    t_v: float = bereich(40.0, heisst=T("Tiefe t_v"), einheit=MM, ueber=0.0)
+    t_1: float = bereich(25.0, heisst=T("Tiefe t_1"), einheit=MM, ueber=0.0)
+    """Mit ``t_2`` nur beim doppelten Versatz gebraucht, ``t_v`` nur beim einfachen."""
+
+    t_2: float = bereich(45.0, heisst=T("Tiefe t_2"), einheit=MM, ueber=0.0)
+    feuchteklasse: Feuchteklasse = Feuchteklasse.EINS
+
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        return (self,)
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        return {"versatz": self.versatz, "feuchteklasse": self.feuchteklasse}

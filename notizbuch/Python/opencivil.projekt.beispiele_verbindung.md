@@ -1,5 +1,5 @@
 ---
-erzeugt: f2c2f4a1a6b4
+erzeugt: b7fdbf0cfe2c
 art: modul
 tags: [modul]
 ---
@@ -36,8 +36,8 @@ Schrauben zu nah am Rand stehen. Danach die Stirnplatten
 Stäbe an Knotenblechen ([[opencivil.projekt.beispiele_verbindung#_knotenbleche|_knotenbleche]]), die Schlitzbleche
 ([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]), die Bleche aussen ([[opencivil.projekt.beispiele_verbindung#_aussenbleche|_aussenbleche]]), die
 Laschenstösse ([[opencivil.projekt.beispiele_verbindung#_laschenstoesse|_laschenstoesse]]), die gekreuzten Hölzer
-([[opencivil.projekt.beispiele_verbindung#_gekreuzte|_gekreuzte]]) und die
-Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]).
+([[opencivil.projekt.beispiele_verbindung#_gekreuzte|_gekreuzte]]), die Druckstösse ([[opencivil.projekt.beispiele_verbindung#_druckstoesse|_druckstoesse]]), die Versätze
+([[opencivil.projekt.beispiele_verbindung#_versaetze|_versaetze]]) und die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]).
 
 ### _stirnplatten
 
@@ -137,6 +137,16 @@ Eine Stütze am Ende ihrer Schwelle, überlastet, und mit Zug, der offen
 bleibt. Dieselbe mit dem Anhang C, wo sich das Holz eindrücken darf. Ein
 Träger auf einer schmalen Stütze, oben ausgeklinkt. Einer mit Verstärkung
 nach dem Anhang C, stossartig. Und eine Ausklinkung, die zu tief ist.
+
+### _versaetze
+
+```python
+def _versaetze(p: Projekt, fichte: str) -> None
+```
+
+Ein doppelter Versatz im Freien, der auch Anprall und Zug bekommt: der Zug
+bleibt offen. Einer mit zu kurzem Vorholz. Und einer, der tiefer
+eingeschnitten ist als erlaubt.
 
 ### _stuetzenfuesse
 

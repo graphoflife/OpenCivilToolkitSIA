@@ -1,5 +1,5 @@
 ---
-erzeugt: 303052b25677
+erzeugt: 95e2c5e1c09b
 art: modul
 tags: [modul]
 ---
@@ -9,8 +9,8 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Aus den Formen von [[opencivil.verbindungen.arten.schwelle|.schwelle]] und [[opencivil.verbindungen.arten.holzauflager|.holzauflager]] das Bild in den
-Wörtern von [[opencivil.verbindungen.zeichnung]]: oben die Ansicht, darunter
+Aus den Formen von [[opencivil.verbindungen.arten.schwelle|.schwelle]], [[opencivil.verbindungen.arten.holzauflager|.holzauflager]] und [[opencivil.verbindungen.arten.versatz|.versatz]] das
+Bild in den Wörtern von [[opencivil.verbindungen.zeichnung]]: oben die Ansicht, darunter
 der Schnitt durch die Fuge. Gerechnet wird hier nichts.
 
 
@@ -32,6 +32,22 @@ def schwelle(f: '_schwelle.Form') -> List[Sicht]
 def auflager(f: 'holzauflager.Form') -> List[Sicht]
 ```
 
+### _stirn
+
+```python
+def _stirn(s: Sicht, von: Tuple[float, float], bis: Tuple[float, float]) -> None
+```
+
+Eine schräge Fläche, die drückt, als Streifen.
+
+### versatz
+
+```python
+def versatz(f: '_versatz.Form') -> List[Sicht]
+```
+
+Der Einschnitt beginnt bei null, die Oberkante des Gurts liegt auf null.
+
 
 ## Konstanten
 
@@ -43,9 +59,11 @@ def auflager(f: 'holzauflager.Form') -> List[Sicht]
 - [[opencivil.core.sprache]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.schwelle]]
+- [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.schwelle]]
+- [[opencivil.verbindungen.arten.versatz]]

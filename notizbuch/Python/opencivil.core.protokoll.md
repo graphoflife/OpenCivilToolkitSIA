@@ -1,5 +1,5 @@
 ---
-erzeugt: 8579a40a1648
+erzeugt: 0b9e022d4225
 art: modul
 tags: [modul]
 ---
@@ -803,6 +803,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
@@ -813,6 +814,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.zeichengeometrie]]

@@ -2067,4 +2067,139 @@ SAETZE: Dict[str, str] = {
         (
             "if the [Träger:sg] extends at least 100 mm beyond the [Auflager:sg], solid [Holz:sg] "
             "carries more"),
+    "Auf dieser Länge kann das Holz vor der Strebe abscheren":
+        "Over this length, the [Holz:sg] in front of the [Druckstrebe:sg] can fail in [Schub:sg]",
+    "Beide Einschnitte zusammen": "Both cuts together",
+    "Breite der Strebe": "Width of the [Druckstrebe:sg]",
+    "Breite des Gurts": "Width of the chord",
+    "Das Vorholz ist zu kurz: mindestens {ab:.0f} mm ({stelle}).":
+        "The projection is too short: at least {ab:.0f} mm ({stelle}).",
+    (
+        "Der Einschnitt ist länger, als die Strebe breit auf dem Gurt steht: weniger tief "
+        "schneiden oder eine höhere Strebe wählen."):
+        (
+            "The cut is longer than the length over which the [Druckstrebe:sg] stands on the "
+            "chord: cut less deep or choose a deeper [Druckstrebe:sg]."),
+    (
+        "Der Gurt neben dem Einschnitt, und was die Kraft quer zu ihm hält: sein Auflager gehört "
+        "unter den Schnittpunkt der Achsen."):
+        (
+            "The chord beside the cut, and what holds the force perpendicular to it: its "
+            "[Auflager:sg] belongs under the point where the [Achse:pl] meet."),
+    "Der hintere Einschnitt muss mehr als {um:.0f} mm tiefer sein als der vordere ({stelle}).":
+        "The rear cut must be more than {um:.0f} mm deeper than the front one ({stelle}).",
+    "Die Strebe selbst, auch ihr Knicken.":
+        "The [Druckstrebe:sg] itself, including its [Knicken:sg].",
+    "Doppelt": "Double",
+    "Druck am Versatz": "Compression at the [Versatz:sg]",
+    "Druckfestigkeit schräg zur Faser, Holz auf Holz":
+        "[Druckfestigkeit:Sg] at an inclination to the grain, [Holz:sg] on [Holz:sg]",
+    (
+        "Ein Einschnitt von {ist:.0f} mm ist zu tief: hier sind höchstens {bis:.0f} mm erlaubt "
+        "({stelle})."):
+        "A cut of {ist:.0f} mm is too deep: at most {bis:.0f} mm is allowed here ({stelle}).",
+    "Ein Einschnitt vorn an der Strebe": "One cut at the front of the [Druckstrebe:sg]",
+    "Eine Strebe aus Holz drückt in einem Einschnitt auf einen Gurt, nur über Kontakt: für Druck":
+        (
+            "A [Holz:sg] [Druckstrebe:sg] presses on a chord in a cut, by contact only: for "
+            "compression"),
+    "Einfach": "Single",
+    "Einschnitt": "Cut",
+    "Gurt": "Chord",
+    "Gurt am Versatz": "Chord at the [Versatz:sg]",
+    "Höhe der Strebe, quer zu ihrer Achse":
+        "Depth of the [Druckstrebe:sg], perpendicular to its [Achse:sg]",
+    "Höhe des Gurts": "Depth of the chord",
+    "Höhe, die unter dem Einschnitt bleibt": "Depth that remains below the cut",
+    "Kraft in der Strebe, bei der das Vorholz abschert":
+        "Force in the [Druckstrebe:sg] at which the projection fails in [Schub:sg]",
+    "Länge, auf der das Vorholz abschert": "Length over which the projection fails in [Schub:sg]",
+    "Moment, weil der Zug in der Achse des ganzen Gurts angreift":
+        "[Moment:Sg], because the tension acts in the [Achse:sg] of the full chord",
+    "Restquerschnitt": "Remaining [Querschnitt:sg]",
+    "Schnitt quer zum Gurt": "[Schnitt:Sg] perpendicular to the chord",
+    "Strebe": "[Druckstrebe:Sg]",
+    (
+        "Strebe {b:.0f} × {d:.0f} mm aus {holz}, unter {beta:.0f}° auf einem Gurt {b_2:.0f} × "
+        "{h:.0f} mm aus {holz_2}. N ist die Kraft in der Strebe."):
+        (
+            "[Druckstrebe:Sg] {b:.0f} × {d:.0f} mm of {holz}, at {beta:.0f}° on a chord {b_2:.0f} "
+            "× {h:.0f} mm of {holz_2}. N is the force in the [Druckstrebe:sg]."),
+    "Tiefe des Einschnitts": "Depth of the cut",
+    "Tiefe des hinteren Einschnitts": "Depth of the rear cut",
+    "Tiefe des vorderen Einschnitts": "Depth of the front cut",
+    "Tiefe hinten": "Depth, rear",
+    "Tiefe vorn": "Depth, front",
+    "Vorholz des Gurts, von seinem Ende bis zum Einschnitt":
+        "Projection of the chord, from its end to the cut",
+    "Was der Gurt unter der ganzen Strebe trägt":
+        "What the chord carries under the full [Druckstrebe:sg]",
+    "Was die Stirn des Einschnitts trägt": "What the end face of the cut carries",
+    "Was die Strebe seitlich hält und gegen Abheben sichert, etwa ein Bolzen.":
+        (
+            "What holds the [Druckstrebe:sg] sideways and secures it against uplift, for example a"
+            " [Schraube:sg]."),
+    "Widerstandsmoment des Restquerschnitts":
+        "[Widerstandsmoment:Sg] of the remaining [Querschnitt:sg]",
+    "Winkel zum Gurt": "Inclination to the chord",
+    "Winkel zwischen Strebe und Gurt": "Inclination between [Druckstrebe:sg] and chord",
+    "Winkel zwischen der Kraft und der Faser an der Stirn":
+        "Inclination between the force and the grain at the end face",
+    (
+        "Zug zieht die Strebe aus dem Versatz: das braucht eine andere Verbindung, und die ist "
+        "hier nicht geprüft."):
+        (
+            "Tension pulls the [Druckstrebe:sg] out of the [Versatz:sg]: that needs a different "
+            "connection, and it is not checked here."),
+    "Zug, den die Strebe in den Gurt bringt":
+        "Tension that the [Druckstrebe:sg] brings into the chord",
+    "Zwei Einschnitte hintereinander, der hintere tiefer: für grössere Kräfte":
+        "Two cuts one behind the other, the rear one deeper: for larger forces",
+    (
+        "das Holz zwischen dem Einschnitt und dem Ende des Gurts. Ist es zu kurz, schert es ab; "
+        "die Norm verlangt mindestens 150 mm"):
+        (
+            "the [Holz:sg] between the cut and the end of the chord. If it is too short, it fails "
+            "in [Schub:sg]; the [Norm:sg] requires at least 150 mm"),
+    "das Vorholz, auf Abscheren": "the projection, in [Schub:sg]",
+    "der Gurt unter der Strebe": "the chord under the [Druckstrebe:sg]",
+    "der Rest des Gurts am Einschnitt": "the rest of the chord at the cut",
+    (
+        "die Normalkraft, Druck ist negativ. Zug zieht die Strebe heraus: das prüft die App nicht "
+        "und sagt es"):
+        (
+            "the [Normalkraft:sg], compression is negative. Tension pulls the [Druckstrebe:sg] "
+            "out: the app does not check that and says so"),
+    "die Stirn des Einschnitts, im Gurt": "the end face of the cut, in the chord",
+    "die Stirn des Einschnitts, in der Strebe": "the end face of the cut, in the [Druckstrebe:sg]",
+    (
+        "die hintere Stirn steht rechtwinklig zur Strebe. Beide drücken zusammen, dafür müssen sie"
+        " genau passen"):
+        (
+            "the rear end face is perpendicular to the [Druckstrebe:sg]. Both press together, so "
+            "they must fit exactly"),
+    (
+        "ein einfacher Einschnitt geht höchstens auf ein Viertel der Höhe, bei steilen Streben auf"
+        " ein Sechstel"):
+        (
+            "a single cut goes at most to a quarter of the depth, for steep [Druckstrebe:pl] to a "
+            "sixth"),
+    "unter dem Einschnitt bleibt weniger Holz für den Zug, den die Strebe in den Gurt bringt":
+        (
+            "below the cut less [Holz:sg] remains for the tension that the [Druckstrebe:sg] brings"
+            " into the chord"),
+    (
+        "zwischen den Achsen der beiden Hölzer. Je flacher die Strebe, desto mehr schiebt sie das "
+        "Holz davor weg"):
+        (
+            "between the [Achse:pl] of the two pieces. The flatter the [Druckstrebe:sg], the more "
+            "it pushes away the [Holz:sg] in front of it"),
+    "je Kombination der Bemessungswert in der Achse der Strebe":
+        "per combination, the [Bemessungswert:sg] on the [Achse:sg] of the [Druckstrebe:sg]",
+    (
+        "die Stirn halbiert den stumpfen Winkel zwischen Strebe und Gurt: so drückt sie auf beide "
+        "Hölzer gleich schräg"):
+        (
+            "the end face halves the obtuse inclination between [Druckstrebe:sg] and chord: this "
+            "way it presses on both pieces equally inclined"),
 }

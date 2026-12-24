@@ -1,5 +1,5 @@
 ---
-erzeugt: bb295e1c5c1a
+erzeugt: df4387dd8eca
 art: modul
 tags: [modul]
 ---
@@ -31,5 +31,6 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.nachweise_druck]] – die Nachweise, wo Holz auf Holz drückt (SIA 265:2012).
 - [[opencivil.verbindungen.nachweise_fuss]] – die Nachweise am Fuss einer Stahlstütze auf Beton.
 - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).
+- [[opencivil.verbindungen.nachweise_versatz]] – die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).
 - [[opencivil.verbindungen.uebersicht]] – was über der Nachweistabelle einer Verbindung steht.
 - [[opencivil.verbindungen.zeichnung]] – woraus das Bild einer Verbindung besteht.

@@ -1,5 +1,5 @@
 ---
-erzeugt: beb115fd5ccc
+erzeugt: 25abfc5ee828
 art: modul
 tags: [modul]
 ---
@@ -481,6 +481,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenfuss_bild]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.arten.winkelanschluss_bild]]
 - [[opencivil.verbindungen.bausteine]]
@@ -495,6 +496,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.verbund.duebel]]

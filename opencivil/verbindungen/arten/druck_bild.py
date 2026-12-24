@@ -2,8 +2,8 @@
 opencivil/verbindungen/arten/druck_bild.py -- Ansicht und Schnitt, wo Holz auf Holz drückt.
 
 VERANTWORTUNG:
-Aus den Formen von :mod:`.schwelle` und :mod:`.holzauflager` das Bild in den
-Wörtern von :mod:`opencivil.verbindungen.zeichnung`: oben die Ansicht, darunter
+Aus den Formen von :mod:`.schwelle`, :mod:`.holzauflager` und :mod:`.versatz` das
+Bild in den Wörtern von :mod:`opencivil.verbindungen.zeichnung`: oben die Ansicht, darunter
 der Schnitt durch die Fuge. Gerechnet wird hier nichts.
 
 ACHSEN:
@@ -12,13 +12,14 @@ In mm. Die Fuge liegt auf der Höhe null.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, List
+import math
+from typing import TYPE_CHECKING, List, Tuple
 
 from opencivil.core.sprache import T
 from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht
 
 if TYPE_CHECKING:
-    from opencivil.verbindungen.arten import holzauflager, schwelle as _schwelle
+    from opencivil.verbindungen.arten import holzauflager, schwelle as _schwelle, versatz as _versatz
 
 #: Wie weit ein Holz weitergezeichnet ist, das weitergeht, mal seiner Höhe.
 WEITER = 1.2
@@ -97,4 +98,46 @@ def auflager(f: "holzauflager.Form") -> List[Sicht]:
     schnitt.rechteck(Rolle.HOLZ, (-b / 2.0, b / 2.0), (0.0, h - dh))
     _fuge(schnitt, -f.b_K * mm / 2.0, f.b_K * mm / 2.0)
     schnitt.masse.append(Mass("b", -b / 2.0, b / 2.0, False))
+    return [ansicht, schnitt]
+
+
+def _stirn(s: Sicht, von: Tuple[float, float], bis: Tuple[float, float]) -> None:
+    """Eine schräge Fläche, die drückt, als Streifen."""
+    lang = math.dist(von, bis)
+    quer = [(von[1] - bis[1]) / lang * FUGE / 2.0, (bis[0] - von[0]) / lang * FUGE / 2.0]
+    s.flaeche(Rolle.WIRKSAM, [(x + v * quer[0], y + v * quer[1])
+                              for (x, y), v in ((von, 1), (bis, 1), (bis, -1), (von, -1))])
+
+
+def versatz(f: "_versatz.Form") -> List[Sicht]:
+    """Der Einschnitt beginnt bei null, die Oberkante des Gurts liegt auf null."""
+    mm, v = 1e3, f.bausteine()
+    b, b_2, h, a_v, e, beta = f.b * mm, f.b_2 * mm, f.h * mm, f.a_v * mm, v.e * mm, f.beta
+    vorn = (v.t_1 * math.tan(beta / 2.0) * mm, -v.t_1 * mm)
+    unten = [(0.0, 0.0), vorn]
+    if v.t_2 is not None:
+        unten += [(e / 2.0, 0.0), (v.hinten * mm, -v.t_2 * mm)]
+    unten.append((e, 0.0))
+    lang = WEITER * h / math.sin(beta)
+    dx, dy = lang * math.cos(beta), lang * math.sin(beta)
+
+    ansicht = Sicht(T("Ansicht"))
+    ansicht.rechteck(Rolle.LASCHE, (-a_v, e + WEITER * h), (-h, 0.0))
+    ansicht.flaeche(Rolle.HOLZ, [*unten, (e + dx, dy), (dx, dy)])
+    for i in range(0, len(unten) - 1, 2):
+        _stirn(ansicht, unten[i], unten[i + 1])
+    ansicht.linie(Rolle.ACHSE, (-a_v, -h / 2.0), (e + WEITER * h, -h / 2.0))
+    # Die Achse der Strebe trifft die Oberkante in der Mitte ihrer Länge darauf.
+    tief = h / 2.0 / math.tan(beta)
+    ansicht.linie(Rolle.ACHSE, (e / 2.0 - tief, -h / 2.0), (e / 2.0 + dx, dy))
+    tiefen = ("t_v",) if v.t_2 is None else ("t_1", "t_2")
+    klein = {k: x * mm for k, x in f.zu_klein().items()}
+    ansicht.masse = [Mass("a_v", -a_v, 0.0, False, mindestens=klein.get("a_v")),
+                     Mass("h", -h, 0.0, True, len(tiefen)),
+                     *(Mass(z, -t * mm, 0.0, True, i) for i, (z, t) in enumerate(zip(tiefen, v.tiefen)))]
+
+    schnitt = Sicht(T("Schnitt quer zum Gurt"))
+    schnitt.rechteck(Rolle.LASCHE, (-b_2 / 2.0, b_2 / 2.0), (-h, 0.0))
+    schnitt.rechteck(Rolle.HOLZ, (-b / 2.0, b / 2.0), (-v.tiefst * mm, dy))
+    schnitt.masse = [Mass("b_2", -b_2 / 2.0, b_2 / 2.0, False), Mass("b", -b / 2.0, b / 2.0, False, 1)]
     return [ansicht, schnitt]

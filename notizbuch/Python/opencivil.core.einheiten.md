@@ -1,5 +1,5 @@
 ---
-erzeugt: b8801b7b10da
+erzeugt: a670e4086195
 art: modul
 tags: [modul]
 ---
@@ -661,6 +661,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
@@ -669,6 +670,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.balkendaten]]

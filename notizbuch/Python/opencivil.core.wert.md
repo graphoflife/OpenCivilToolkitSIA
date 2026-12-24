@@ -1,5 +1,5 @@
 ---
-erzeugt: 51ccbd782496
+erzeugt: 06c200289d2e
 art: modul
 tags: [modul]
 ---
@@ -426,6 +426,7 @@ def beschreibung(self) -> str
 - [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.durchstanzdaten]]

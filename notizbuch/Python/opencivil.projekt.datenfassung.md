@@ -1,5 +1,5 @@
 ---
-erzeugt: 9ddf9b6dd6ab
+erzeugt: ba9724fd2e32
 art: modul
 tags: [modul]
 ---
@@ -414,6 +414,15 @@ def druckstoesse(roh: Any) -> Tuple[Any, List[str]]
 Der Uebergang zu Stuetze auf Schwelle und Traegerauflager (2026-12-24):
 eine Verbindung hat fuer beide einen Teil mehr. Einer alten Datei fehlen
 sie, und gebraucht werden sie erst, wenn man eine der Arten waehlt.
+
+### versaetze
+
+```python
+def versaetze(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum Versatz (2026-12-24): eine Verbindung hat einen Teil fuer
+ihn mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung
 

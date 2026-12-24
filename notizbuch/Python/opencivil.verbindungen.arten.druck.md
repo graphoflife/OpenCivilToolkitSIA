@@ -1,5 +1,5 @@
 ---
-erzeugt: 8d9d0b24041a
+erzeugt: 37bf5cc18fe8
 art: modul
 tags: [modul]
 ---
@@ -9,11 +9,12 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Eine Stütze auf einer Schwelle ([[opencivil.verbindungen.arten.schwelle|.schwelle]]) und ein Träger auf seinem
-Auflager ([[opencivil.verbindungen.arten.holzauflager|.holzauflager]]) übertragen eine Kraft über eine Fuge, ohne
-Stifte. Hier steht, wie der Querdruck gerechnet wird, was der Nachweis davon
-bekommt ([[opencivil.verbindungen.arten.druck#Druckform|Druckform]]) und wie das Bauteil es füllt
-([[opencivil.verbindungen.arten.druck#Druckverbindung|Druckverbindung]]).
+Eine Stütze auf einer Schwelle ([[opencivil.verbindungen.arten.schwelle|.schwelle]]), ein Träger auf seinem
+Auflager ([[opencivil.verbindungen.arten.holzauflager|.holzauflager]]) und eine Strebe in ihrem Versatz
+([[opencivil.verbindungen.arten.versatz|.versatz]]) übertragen eine Kraft über eine Fuge, ohne Stifte:
+[[opencivil.verbindungen.arten.druck#Fugenform|Fugenform]] und [[opencivil.verbindungen.arten.druck#Fugenverbindung|Fugenverbindung]]. Die ersten beiden drücken quer
+zur Faser; wie das gerechnet wird, steht in [[opencivil.verbindungen.arten.druck#Druckform|Druckform]] und
+[[opencivil.verbindungen.arten.druck#Druckverbindung|Druckverbindung]].
 
 
 ## DIE KONTAKTFLÄCHE
@@ -36,18 +37,61 @@ def feld_mm(kurz: str, zeichen: str, beschreibung: str, beschriftung: str, schri
 
 Ein Mass in ganzen mm.
 
+### Fugenform
+
+```python
+class Fugenform
+```
+
+Was die Formen aller gemeinsam haben.
+
+- `ABHEBEN = ''` – Was gilt, wenn die Kraft abhebt, ein Satz.
+
+#### Fugenform.bausteine
+
+```python
+def bausteine(self) -> Union[Druckstoss, Versatz]
+```
+
+#### Fugenform.pruefen
+
+```python
+def pruefen(self) -> List[str]
+```
+
+Was nicht zusammenpasst, je ein Satz.
+
+#### Fugenform.zu_klein
+
+```python
+def zu_klein(self) -> Dict[str, float]
+```
+
+Je Mass unter seinem kleinsten Wert diesen, m.
+
+#### Fugenform.nicht_geprueft
+
+```python
+def nicht_geprueft(self) -> Sequence[str]
+```
+
+#### Fugenform.zeichnung
+
+```python
+def zeichnung(self) -> List[Sicht]
+```
+
 ### Druckform
 
 ```python
 @dataclass(frozen=True)
-class Druckform
+class Druckform(Fugenform)
 ```
 
-Was die Formen gemeinsam haben: wie gerechnet wird.
+Dazu, wie der Druck quer zur Faser gerechnet wird.
 
 - `anhang_c: bool`
 - `groesser: bool`
-- `ABHEBEN = ''` – Was gilt, wenn die Kraft abhebt, ein Satz.
 
 #### Druckform.gemeinsam
 
@@ -77,55 +121,24 @@ Die Kontaktfläche, je Holz, wie es sie spürt.
 def bausteine(self) -> Druckstoss
 ```
 
-#### Druckform.pruefen
+### Fugenverbindung
 
 ```python
-def pruefen(self) -> List[str]
-```
-
-Was nicht zusammenpasst, je ein Satz.
-
-#### Druckform.zu_klein
-
-```python
-def zu_klein(self) -> Dict[str, float]
-```
-
-Kein Abstand hat hier einen kleinsten Wert, ohne den es nicht geht.
-
-#### Druckform.nicht_geprueft
-
-```python
-def nicht_geprueft(self) -> Sequence[str]
-```
-
-#### Druckform.zeichnung
-
-```python
-def zeichnung(self) -> List[Sicht]
-```
-
-### Druckverbindung
-
-```python
-class Druckverbindung(Verbindung)
+class Fugenverbindung(Verbindung)
 ```
 
 Holz auf Holz, ohne Stifte – `stoffe` je Rolle: `holz` und `holz_2`.
 
-- `WAHLEN = ('verfahren', 'eindrueckung')`
 - `STOSSARTIG = True`
-- `verfahren: Verfahren`
-- `eindrueckung: Eindrueckung`
 - `feuchteklasse: Feuchteklasse`
 
-#### Druckverbindung.beiwerte_anmelden
+#### Fugenverbindung.beiwerte_anmelden
 
 ```python
 def beiwerte_anmelden(self) -> None
 ```
 
-#### Druckverbindung.bezuege
+#### Fugenverbindung.bezuege
 
 ```python
 def bezuege(self) -> List[Eingabebezug]
@@ -133,7 +146,7 @@ def bezuege(self) -> List[Eingabebezug]
 
 Dazu die Festigkeit quer zur Faser: nur hier zählt sie.
 
-#### Druckverbindung.kraft
+#### Fugenverbindung.kraft
 
 ```python
 def kraft(self, k: Verbindungskombination) -> float
@@ -141,11 +154,45 @@ def kraft(self, k: Verbindungskombination) -> float
 
 Was eine Kombination auf die Fuge drückt, N – negativ, wo sie abhebt.
 
-#### Druckverbindung.fuellen
+#### Fugenverbindung.fuellen
 
 ```python
 def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 ```
+
+#### Fugenverbindung.hinweise
+
+```python
+def hinweise(self, f: Any, e: Eingaben) -> List[str]
+```
+
+Was auffällt, ohne ein Nachweis zu sein.
+
+#### Fugenverbindung.form_schreiben
+
+```python
+def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
+```
+
+#### Fugenverbindung.lage_schreiben
+
+```python
+def lage_schreiben(self, f: Any, p: Protokoll) -> None
+```
+
+Was worauf liegt.
+
+### Druckverbindung
+
+```python
+class Druckverbindung(Fugenverbindung)
+```
+
+Zwei Hölzer, die quer zur Faser aufeinander drücken.
+
+- `WAHLEN = ('verfahren', 'eindrueckung')`
+- `verfahren: Verfahren`
+- `eindrueckung: Eindrueckung`
 
 #### Druckverbindung.hinweise
 
@@ -153,21 +200,11 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 def hinweise(self, f: Druckform, e: Eingaben) -> List[str]
 ```
 
-Was auffällt, ohne ein Nachweis zu sein.
-
 #### Druckverbindung.form_schreiben
 
 ```python
 def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
 ```
-
-#### Druckverbindung.lage_schreiben
-
-```python
-def lage_schreiben(self, f: Any, p: Protokoll) -> None
-```
-
-Was worauf liegt.
 
 
 ## Konstanten
@@ -186,9 +223,11 @@ Was worauf liegt.
 - [[opencivil.verbindungen.druckstoss]]
 - [[opencivil.verbindungen.mittel.kerbe]]
 - [[opencivil.verbindungen.mittel.querdruck]]
+- [[opencivil.verbindungen.mittel.versatz]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.schwelle]]
+- [[opencivil.verbindungen.arten.versatz]]

@@ -268,6 +268,10 @@ WOERTER: Dict[str, Wort] = {
         "sill", "sills", "",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «sill plate», «bottom plate»"),
+    "Versatz": Wort(
+        "step joint", "step joints", "",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «birdsmouth joint», «skew notch»"),
     "Stützenfuss": Wort(
         "column base", "column bases", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

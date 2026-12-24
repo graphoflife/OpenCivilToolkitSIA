@@ -1106,8 +1106,8 @@ man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
 gibt es das Fahnenblech, die kurze Stirnplatte, den Winkelanschluss und den Stab
 an einem Knotenblech (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln und die Bleche aussen mit Bolzen (Stahl–Holz), den
-Laschenstoss, die gekreuzten Hölzer, die Stütze auf der Schwelle und das
-Trägerauflager (Holz–Holz) und den Stützenfuss (Stahl–Beton).
+Laschenstoss, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
+Trägerauflager und den Versatz (Holz–Holz) und den Stützenfuss (Stahl–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
 ein oder nimmt sie, je Kombination der Tragsicherheit, von den Stabenden eines
@@ -1170,6 +1170,11 @@ oder mit dem Anhang C. Der Träger liegt auf einem Unterzug oder einer Stütze u
 lässt sich ausklinken, unten oder oben. Unten reisst die Ecke auf: das mindert
 die Querkraft, oder eine Verstärkung aus dem Datenblatt nimmt den Querzug. Was
 abhebt, bleibt offen.
+
+Der Versatz nach SIA 265:2012: eine Strebe drückt unter 15° bis 75° in einem
+Einschnitt auf einen Gurt, einfach oder doppelt. Nachgewiesen sind der Druck an
+der Stirn und unter der Strebe, schräg zur Faser, das Vorholz auf Abscheren und
+der Rest des Gurts neben dem Einschnitt. Zug bleibt offen.
 
 Der Stützenfuss nach SIA 262:2025 und SIA 263:2013: ein I-Profil auf einer
 Fussplatte, darunter Mörtel und Beton, für Druck und eine Querkraft. Die

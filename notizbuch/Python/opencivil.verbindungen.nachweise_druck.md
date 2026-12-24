@@ -1,5 +1,5 @@
 ---
-erzeugt: 3a840bb83ca7
+erzeugt: b045c68bf1bc
 art: modul
 tags: [modul]
 ---
@@ -121,6 +121,7 @@ def unter_druck(self, e, p, w, stoss, F, stossartig) -> Fallausgang
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.schwelle]]
+- [[opencivil.verbindungen.nachweise_versatz]]
 
 ## Formeln aus diesem Modul
 

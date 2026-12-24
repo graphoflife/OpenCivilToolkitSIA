@@ -2,11 +2,12 @@
 opencivil/verbindungen/arten/druck.py -- was Verbindungen teilen, in denen Holz auf Holz drückt.
 
 VERANTWORTUNG:
-Eine Stütze auf einer Schwelle (:mod:`.schwelle`) und ein Träger auf seinem
-Auflager (:mod:`.holzauflager`) übertragen eine Kraft über eine Fuge, ohne
-Stifte. Hier steht, wie der Querdruck gerechnet wird, was der Nachweis davon
-bekommt (:class:`Druckform`) und wie das Bauteil es füllt
-(:class:`Druckverbindung`).
+Eine Stütze auf einer Schwelle (:mod:`.schwelle`), ein Träger auf seinem
+Auflager (:mod:`.holzauflager`) und eine Strebe in ihrem Versatz
+(:mod:`.versatz`) übertragen eine Kraft über eine Fuge, ohne Stifte:
+:class:`Fugenform` und :class:`Fugenverbindung`. Die ersten beiden drücken quer
+zur Faser; wie das gerechnet wird, steht in :class:`Druckform` und
+:class:`Druckverbindung`.
 
 DIE KONTAKTFLÄCHE:
 Nur wo beide Hölzer liegen, drückt es: quer zur Faser zählt die kleinere der
@@ -34,6 +35,7 @@ from opencivil.verbindungen.mittel.kerbe import Kerbe
 from opencivil.verbindungen.mittel.querdruck import (
     Druckflaeche, Eindrueckung, Stirnflaeche, Verfahren,
 )
+from opencivil.verbindungen.mittel.versatz import Versatz
 from opencivil.verbindungen.zeichnung import Sicht
 
 #: Unter diesem Abstand gelten zwei Masse als gleich, m.
@@ -47,15 +49,36 @@ def feld_mm(kurz: str, zeichen: str, beschreibung: str, beschriftung: str, schri
                 hinweis=hinweis)
 
 
-@dataclass(frozen=True)
-class Druckform:
-    """Was die Formen gemeinsam haben: wie gerechnet wird."""
-
-    anhang_c: bool
-    groesser: bool
+class Fugenform:
+    """Was die Formen aller gemeinsam haben."""
 
     ABHEBEN = ""
     """Was gilt, wenn die Kraft abhebt, ein Satz."""
+
+    def bausteine(self) -> Union[Druckstoss, Versatz]:
+        raise NotImplementedError
+
+    def pruefen(self) -> List[str]:
+        """Was nicht zusammenpasst, je ein Satz."""
+        return []
+
+    def zu_klein(self) -> Dict[str, float]:
+        """Je Mass unter seinem kleinsten Wert diesen, m."""
+        return {}
+
+    def nicht_geprueft(self) -> Sequence[str]:
+        raise NotImplementedError
+
+    def zeichnung(self) -> List[Sicht]:
+        raise NotImplementedError
+
+
+@dataclass(frozen=True)
+class Druckform(Fugenform):
+    """Dazu, wie der Druck quer zur Faser gerechnet wird."""
+
+    anhang_c: bool
+    groesser: bool
 
     @staticmethod
     def gemeinsam(w: SimpleNamespace) -> Dict[str, Any]:
@@ -73,29 +96,12 @@ class Druckform:
     def bausteine(self) -> Druckstoss:
         return Druckstoss(self.flaechen(), self.anhang_c, self.groesser, self.ABHEBEN, self.kerbe)
 
-    def pruefen(self) -> List[str]:
-        """Was nicht zusammenpasst, je ein Satz."""
-        return []
 
-    def zu_klein(self) -> Dict[str, float]:
-        """Kein Abstand hat hier einen kleinsten Wert, ohne den es nicht geht."""
-        return {}
-
-    def nicht_geprueft(self) -> Sequence[str]:
-        raise NotImplementedError
-
-    def zeichnung(self) -> List[Sicht]:
-        raise NotImplementedError
-
-
-class Druckverbindung(Verbindung):
+class Fugenverbindung(Verbindung):
     """Holz auf Holz, ohne Stifte -- ``stoffe`` je Rolle: ``holz`` und ``holz_2``."""
 
-    WAHLEN = ("verfahren", "eindrueckung")
     STOSSARTIG = True
 
-    verfahren: Verfahren
-    eindrueckung: Eindrueckung
     feuchteklasse: Feuchteklasse
 
     def beiwerte_anmelden(self) -> None:
@@ -117,8 +123,28 @@ class Druckverbindung(Verbindung):
         b.wirkungen = {k.kennung: Druckwirkung(self.kraft(k)) for k in self.kombinationen}
         b.hinweise = self.hinweise(b.form, e)
 
-    def hinweise(self, f: Druckform, e: Eingaben) -> List[str]:
+    def hinweise(self, f: Any, e: Eingaben) -> List[str]:
         """Was auffällt, ohne ein Nachweis zu sein."""
+        return []
+
+    def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll,
+                       w: Zwischenwerte) -> None:
+        self.lage_schreiben(b.form, p)
+
+    def lage_schreiben(self, f: Any, p: Protokoll) -> None:
+        """Was worauf liegt."""
+        raise NotImplementedError
+
+
+class Druckverbindung(Fugenverbindung):
+    """Zwei Hölzer, die quer zur Faser aufeinander drücken."""
+
+    WAHLEN = ("verfahren", "eindrueckung")
+
+    verfahren: Verfahren
+    eindrueckung: Eindrueckung
+
+    def hinweise(self, f: Druckform, e: Eingaben) -> List[str]:
         saetze = []
         for flaeche in f.flaechen():
             if isinstance(flaeche, Stirnflaeche):
@@ -135,14 +161,10 @@ class Druckverbindung(Verbindung):
 
     def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll,
                        w: Zwischenwerte) -> None:
-        self.lage_schreiben(b.form, p)
+        super().form_schreiben(b, e, p, w)
         if self.eindrueckung is Eindrueckung.GROESSER:
             p.annahme(T("Grössere Eindrückungen des Holzes schaden dem Tragwerk nicht: das ist "
                         "nachgewiesen."))
-
-    def lage_schreiben(self, f: Any, p: Protokoll) -> None:
-        """Was worauf liegt."""
-        raise NotImplementedError
 
 
 Zahl = Callable[[str], float]

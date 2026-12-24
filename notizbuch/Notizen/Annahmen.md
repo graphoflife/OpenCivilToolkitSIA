@@ -1859,6 +1859,17 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     Verstärkung und auch für eine Ausklinkung oben.
   - **Mit Verstärkung** nimmt sie den ganzen Querzug, und der Rest des Trägers
     trägt die Querkraft ohne Minderung.
+- Der Versatz, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Das ganze Vorholz zählt,** auch ein sehr langes: die Norm nennt keine
+    Grenze, ab der mehr nichts mehr hilft. Bei C24 und den üblichen Massen ist
+    vorher die Stirn massgebend.
+  - **Der doppelte Versatz:** jeder Einschnitt nimmt die halbe Länge, auf der die
+    Strebe steht, und die hintere Stirn steht rechtwinklig zur Strebe. Beide
+    tragen gleichzeitig, mit der Summe ihrer Tiefen.
+  - **Der Restquerschnitt des Gurts** trägt F · cos β als Zug, der in der Achse
+    des ganzen Gurts angreift, also mit t/2 Ausmitte; linear zusammengezählt.
+  - **Sind Strebe und Gurt verschieden,** zählt an der Stirn das schwächere Holz.
+    Unter der ganzen Strebe zählt der Gurt.
 - Der Stützenfuss, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Welche Fläche drückt:** Flansche und Steg, ringsum um
     c = t · √(f_yd / (3 · f)) breiter, höchstens bis an den Rand der Platte.

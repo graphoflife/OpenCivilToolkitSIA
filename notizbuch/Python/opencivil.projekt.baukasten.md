@@ -1,5 +1,5 @@
 ---
-erzeugt: abd742fcc048
+erzeugt: 67c68cfab14e
 art: modul
 tags: [modul]
 ---
@@ -449,6 +449,7 @@ mit `art="schlitzblech"` ein `holz` an Schlitzblechen, mit
 `art="gekreuzt"` einer, der an einem durchlaufenden `holz_2` endet, mit
 `art="schwelle"` eine Stütze auf einer Schwelle aus `holz_2`, mit
 `art="holzauflager"` ein Träger auf einem Unterzug oder einer Stütze, mit
+`art="versatz"` eine Strebe auf einem Gurt aus `holz_2`, mit
 `art="stuetzenfuss"` eine Stahlstütze auf `beton`. Die Masse
 einer Art gehen unter ihrem Namen an den Eintrag:
 `fahnenblech={"t": 10.0, "schrauben": {"reihen": 3}}`,

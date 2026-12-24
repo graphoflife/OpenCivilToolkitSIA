@@ -96,8 +96,9 @@ Gemerkt = TypeVar("Gemerkt")
 #: nie kleiner wird: was ein verlassenes Projekt zuruecklaesst. Zwei Projekte
 #: in der Groesse des Beispiels haben nebeneinander Platz, sonst rechnete
 #: jeder Wechsel alles neu: mit der Schwergewichtsmauer waren es 38, und
-#: die 32 Plaetze von vorher reichten nicht mehr (2026-12-22).
-PLAETZE = 64
+#: die 32 Plaetze von vorher reichten nicht mehr (2026-12-22), mit dem
+#: Versatz 66 und die 64 nicht (2026-12-24). Je Beispiel sind es rund 15 MB.
+PLAETZE = 128
 
 
 def abdruck(projekt_dict: Mapping[str, Any], kennung: str,

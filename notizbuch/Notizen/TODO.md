@@ -241,10 +241,10 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       Kräfte vom Stabende eines Balkensystems. Teil 4 steht auch: der Stab
       am Knotenblech mit den Winkelprofilen, die kurze Stirnplatte, die
       Ausklinkung und der Winkelanschluss; später noch ein Stab, der ans
-      Knotenblech geschweisst ist. Von Teil 5, Holz, stehen die Bleche
-      aussen mit Bolzen, der Laschenstoss, die gekreuzten Hölzer, die
-      Stütze auf der Schwelle und das Trägerauflager mit Ausklinkung
-      (2026-12-24); es fehlt der Versatz.
+      Knotenblech geschweisst ist. Teil 5, Holz, ist fertig (2026-12-24): die
+      Bleche aussen mit Bolzen, der Laschenstoss, die gekreuzten Hölzer, die
+      Stütze auf der Schwelle, das Trägerauflager mit Ausklinkung und der
+      Versatz.
       Danach: 6 Stützenfuss mit Moment, Betonierfuge, Holz auf Beton; 7 Rahmenknoten, Stösse, biegesteife Stirnplatte;
       8 Vollgewindeschrauben, Nägel, Balkenschuhe; 9 Ankerplatte, Konsole,
       Köcher; 10 Rohrknoten und Seltenes. Zum Stützenfuss gehören

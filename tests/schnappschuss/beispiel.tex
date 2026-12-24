@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-656 Berechnungen ausgeführt, 828 Werte bestimmt.
+667 Berechnungen ausgeführt, 838 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -7692,6 +7692,127 @@ V_{Ed} = 20\,\mathrm{kN} \quad \le \quad V_{Rd} = 25.9\,\mathrm{kN}
 \begin{equation*}
 \alpha_{Fv90,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{25.9\,\mathrm{kN}}{20\,\mathrm{kN}} = 1.29 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
+\subsection{Versatz: Strebe im Versatz}
+\noindent\textbf{Breite der Strebe}
+\begin{equation*}
+b = 140\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe der Strebe, quer zu ihrer Achse}
+\begin{equation*}
+d = 160\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Winkel zwischen Strebe und Gurt}
+\begin{equation*}
+\beta = 45{}^{\circ}
+\end{equation*}
+\noindent\textbf{Breite des Gurts}
+\begin{equation*}
+b_2 = 140\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe des Gurts}
+\begin{equation*}
+h = 200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Vorholz des Gurts, von seinem Ende bis zum Einschnitt}
+\begin{equation*}
+a_v = 250\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Tiefe des Einschnitts}
+\begin{equation*}
+t_v = 40\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Beiwert der Holzfeuchte} \hfill \normref{SIA 265:2012, 3.2.1.3, Tabelle 4}
+\begin{equation*}
+\eta_w = 1
+\end{equation*}
+\subsubsection{Form}
+Strebe 140 × 160 mm aus GL24h, unter 45° auf einem Gurt 140 × 200 mm aus GL24h. N ist die Kraft in der Strebe.
+
+\subsubsection{Nicht geprüft}
+Die Strebe selbst, auch ihr Knicken.
+
+Der Gurt neben dem Einschnitt, und was die Kraft quer zu ihm hält: sein Auflager gehört unter den Schnittpunkt der Achsen.
+
+Was die Strebe seitlich hält und gegen Abheben sichert, etwa ein Bolzen.
+
+Ermüdung, Erdbeben und Brand.
+
+\subsection{Druck am Versatz}
+\subsubsection{Druck am Versatz – GZT}
+\noindent\textbf{Winkel zwischen der Kraft und der Faser an der Stirn} \hfill \normref{SIA 265:2012, 6.9.2.1, (115)}
+\begin{equation*}
+\alpha = \frac{\beta}{2} = \frac{45{}^{\circ}}{2} = 22.5{}^{\circ}
+\end{equation*}
+\noindent\textbf{Druckfestigkeit schräg zur Faser, Holz auf Holz} \hfill \normref{SIA 265:2012, 6.9.1.2, (113)}
+\begin{equation*}
+\begin{aligned}
+  f_{c,\alpha,d} &= \frac{0.8 \cdot f_{c,0,d} \cdot f_{c,90,d}}{0.8 \cdot f_{c,0,d} \cdot \sin^{2} \alpha + f_{c,90,d} \cdot \cos^{2} \alpha} \\
+  &= \frac{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1.9\,\mathrm{N}/\mathrm{mm}^{2}}{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot \sin^{2} 22.5{}^{\circ} + 1.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot \cos^{2} 22.5{}^{\circ}} \\
+  &= 6.64\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Was die Stirn des Einschnitts trägt} \hfill \normref{SIA 265:2012, 6.9.2.1, (115)}
+\begin{equation*}
+R_{S,d} = \frac{\eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot t_v}{\cos \beta} = \frac{1 \cdot 6.64\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 40\,\mathrm{mm}}{\cos 45{}^{\circ}} = 52.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Druckfestigkeit schräg zur Faser, Holz auf Holz} \hfill \normref{SIA 265:2012, 6.9.1.2, (113)}
+\begin{equation*}
+\begin{aligned}
+  f_{c,\alpha,d} &= \frac{0.8 \cdot f_{c,0,d} \cdot f_{c,90,d}}{0.8 \cdot f_{c,0,d} \cdot \sin^{2} \beta + f_{c,90,d} \cdot \cos^{2} \beta} \\
+  &= \frac{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1.9\,\mathrm{N}/\mathrm{mm}^{2}}{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot \sin^{2} 45{}^{\circ} + 1.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot \cos^{2} 45{}^{\circ}} \\
+  &= 3.27\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Was der Gurt unter der ganzen Strebe trägt} \hfill \normref{SIA 265:2012, 6.9.2.1, (116)}
+\begin{equation*}
+R_{\beta,d} = \eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot d = 1 \cdot 3.27\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 160\,\mathrm{mm} = 73.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fca,\text{GZT}} = \frac{R_{S,d}}{F_{Ed}} = \frac{52.6\,\mathrm{kN}}{45\,\mathrm{kN}} = 1.17 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Gurt am Versatz}
+\subsubsection{Gurt am Versatz – GZT}
+\noindent\textbf{Länge, auf der das Vorholz abschert}
+\begin{equation*}
+a = a_v + t_v \cdot \tan \frac{\beta}{2} = 250\,\mathrm{mm} + 40\,\mathrm{mm} \cdot \tan \frac{45{}^{\circ}}{2} = 267\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft in der Strebe, bei der das Vorholz abschert} \hfill \normref{SIA 265:2012, 6.9.2.1, (114)}
+\begin{equation*}
+R_{a,d} = \frac{\eta_w \cdot 0.8 \cdot f_{v,d} \cdot b_K \cdot a}{\cos \beta} = \frac{1 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 267\,\mathrm{mm}}{\cos 45{}^{\circ}} = 76\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Zug, den die Strebe in den Gurt bringt}
+\begin{equation*}
+N_{x,Ed} = F_{Ed} \cdot \cos \beta = 45\,\mathrm{kN} \cdot \cos 45{}^{\circ} = 31.8\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Höhe, die unter dem Einschnitt bleibt} \hfill \normref{SIA 265:2012, 6.1.1.8}
+\begin{equation*}
+h_{net} = h - t_v = 200\,\mathrm{mm} - 40\,\mathrm{mm} = 160\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Moment, weil der Zug in der Achse des ganzen Gurts angreift}
+\begin{equation*}
+M_{x,Ed} = N_{x,Ed} \cdot \frac{t_v}{2} = 31.8\,\mathrm{kN} \cdot \frac{40\,\mathrm{mm}}{2} = 0.64\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Zugwiderstand des Restquerschnitts} \hfill \normref{SIA 265:2012, 4.2.4.1, (21)}
+\begin{equation*}
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot b_2 \cdot h_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 160\,\mathrm{mm} = 268.8\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Widerstandsmoment des Restquerschnitts}
+\begin{equation*}
+W_{net} = \frac{b_2 \cdot \left(h_{net}\right)^{2}}{6} = \frac{140\,\mathrm{mm} \cdot \left(160\,\mathrm{mm}\right)^{2}}{6} = 597.3\,\mathrm{cm}^{3}
+\end{equation*}
+\noindent\textbf{Biegewiderstand des Restquerschnitts} \hfill \normref{SIA 265:2012, 4.2.4.1, (21)}
+\begin{equation*}
+M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 597.3\,\mathrm{cm}^{3} = 9.56\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Beide zusammen, linear}
+\begin{equation*}
+\eta_{net} = \frac{N_{x,Ed}}{N_{Rd}} + \frac{M_{x,Ed}}{M_{Rd}} = \frac{31.8\,\mathrm{kN}}{268.8\,\mathrm{kN}} + \frac{0.64\,\mathrm{kNm}}{9.56\,\mathrm{kNm}} = 0.185
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fva,\text{GZT}} = \frac{R_{a,d}}{F_{Ed}} = \frac{76\,\mathrm{kN}}{45\,\mathrm{kN}} = 1.69 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
 \subsection{Grundbruch: Fundament Stütze}
 \noindent\textbf{Reibungswinkel, charakteristisch, «Kies, sandig»}
 \begin{equation*}
@@ -13618,6 +13739,56 @@ k_{red} = \min\left[1;\ \frac{\sqrt{\frac{\Delta h_0}{h}}}{\sqrt{\frac{h_{ef}}{h
 \begin{equation*}
 V_{Rd} = \frac{\eta_w \cdot k_{red} \cdot f_{v,d} \cdot b \cdot h_{ef}}{1.5}
 \end{equation*}
+\subsection{Druck am Versatz}
+\noindent\textbf{Winkel zwischen der Kraft und der Faser an der Stirn} \hfill \normref{SIA 265:2012, 6.9.2.1, (115)}
+\begin{equation*}
+\alpha = \frac{\beta}{2}
+\end{equation*}
+\noindent\textbf{Druckfestigkeit schräg zur Faser, Holz auf Holz} \hfill \normref{SIA 265:2012, 6.9.1.2, (113)}
+\begin{equation*}
+f_{c,\alpha,d} = \frac{0.8 \cdot f_{c,0,d} \cdot f_{c,90,d}}{0.8 \cdot f_{c,0,d} \cdot \sin^{2} \alpha + f_{c,90,d} \cdot \cos^{2} \alpha}
+\end{equation*}
+\noindent\textbf{Was die Stirn des Einschnitts trägt} \hfill \normref{SIA 265:2012, 6.9.2.1, (115)}
+\begin{equation*}
+R_{S,d} = \frac{\eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot t_v}{\cos \beta}
+\end{equation*}
+\noindent\textbf{Was der Gurt unter der ganzen Strebe trägt} \hfill \normref{SIA 265:2012, 6.9.2.1, (116)}
+\begin{equation*}
+R_{\beta,d} = \eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot d
+\end{equation*}
+\subsection{Gurt am Versatz}
+\noindent\textbf{Länge, auf der das Vorholz abschert}
+\begin{equation*}
+a = a_v + t_v \cdot \tan \frac{\beta}{2}
+\end{equation*}
+\noindent\textbf{Kraft in der Strebe, bei der das Vorholz abschert} \hfill \normref{SIA 265:2012, 6.9.2.1, (114)}
+\begin{equation*}
+R_{a,d} = \frac{\eta_w \cdot 0.8 \cdot f_{v,d} \cdot b_K \cdot a}{\cos \beta}
+\end{equation*}
+\noindent\textbf{Zug, den die Strebe in den Gurt bringt}
+\begin{equation*}
+N_{x,Ed} = F_{Ed} \cdot \cos \beta
+\end{equation*}
+\noindent\textbf{Höhe, die unter dem Einschnitt bleibt} \hfill \normref{SIA 265:2012, 6.1.1.8}
+\begin{equation*}
+h_{net} = h - t_v
+\end{equation*}
+\noindent\textbf{Moment, weil der Zug in der Achse des ganzen Gurts angreift}
+\begin{equation*}
+M_{x,Ed} = N_{x,Ed} \cdot \frac{t_v}{2}
+\end{equation*}
+\noindent\textbf{Zugwiderstand des Restquerschnitts} \hfill \normref{SIA 265:2012, 4.2.4.1, (21)}
+\begin{equation*}
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot b_2 \cdot h_{net}
+\end{equation*}
+\noindent\textbf{Widerstandsmoment des Restquerschnitts}
+\begin{equation*}
+W_{net} = \frac{b_2 \cdot \left(h_{net}\right)^{2}}{6}
+\end{equation*}
+\noindent\textbf{Biegewiderstand des Restquerschnitts} \hfill \normref{SIA 265:2012, 4.2.4.1, (21)}
+\begin{equation*}
+M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net}
+\end{equation*}
 \subsection{Fundament}
 \noindent\textbf{Reibungswinkel, Bemessungswert} \hfill \normref{SIA 267:2013, 5.3.2.1, (5)}
 \begin{equation*}
@@ -14773,6 +14944,29 @@ Druck zwischen den Hölzern & GZT & $R_{c,90,d} = 49.0\,\mathrm{kN}$ & $F_{Ed} =
 Querkraft an der Ausklinkung & GZT & $V_{Rd} = 25.9\,\mathrm{kN}$ & $V_{Ed} = 20.0\,\mathrm{kN}$ & $1.29$ \\
 \hline
 \end{xltabular}
+\subsection{Strebe im Versatz}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+b = 140\,\mathrm{mm} \qquad d = 160\,\mathrm{mm} \qquad \beta = 45{}^{\circ} \qquad b_2 = 140\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad a_v = 250\,\mathrm{mm} \qquad t_v = 40\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lr}
+\hline
+Kombination & $N_{Ed}\ [\mathrm{kN}]$ \\
+\hline
+\endhead
+GZT & $-45.0$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Druck am Versatz & GZT & $R_{S,d} = 52.6\,\mathrm{kN}$ & $F_{Ed} = 45.0\,\mathrm{kN}$ & $1.17$ \\
+Gurt am Versatz & GZT & $R_{a,d} = 76.0\,\mathrm{kN}$ & $F_{Ed} = 45.0\,\mathrm{kN}$ & $1.69$ \\
+\hline
+\end{xltabular}
 \subsection{Fundament Stütze}
 \noindent\textbf{Angaben zum Fundament}
 \begin{equation*}
@@ -15771,6 +15965,16 @@ Vom Rand des Auflagers bis zur Ecke der Ausklinkung & $s$ & $10$ & mm & Vorgabe 
 Überstand des Trägers über das Auflager hinaus & $ü$ & $0$ & mm & Vorgabe \\
 Vorholz des Unterzugs auf der einen Seite des Trägers & $v_l$ & $400$ & mm & Vorgabe \\
 Vorholz des Unterzugs auf der anderen Seite des Trägers & $v_r$ & $400$ & mm & Vorgabe \\
+Vorholz des Gurts, von seinem Ende bis zum Einschnitt & $a_v$ & $250$ & mm & Vorgabe \\
+Breite der Strebe & $b$ & $140$ & mm & Vorgabe \\
+Breite des Gurts & $b_2$ & $140$ & mm & Vorgabe \\
+Winkel zwischen Strebe und Gurt & $\beta$ & $45$ & ° & Vorgabe \\
+Höhe der Strebe, quer zu ihrer Achse & $d$ & $160$ & mm & Vorgabe \\
+Beiwert der Holzfeuchte & $\eta_w$ & $1$ &  & Vorgabe \\
+Höhe des Gurts & $h$ & $200$ & mm & Vorgabe \\
+Erfüllungsgrad Druck am Versatz – GZT & $\alpha_{Fca,\text{GZT}}$ & $1.17$ &  & berechnet \\
+Erfüllungsgrad Gurt am Versatz – GZT & $\alpha_{Fva,\text{GZT}}$ & $1.69$ &  & berechnet \\
+Tiefe des Einschnitts & $t_v$ & $40$ & mm & Vorgabe \\
 Abstand untereinander, längs der Faser & $a_1$ & $85$ & mm & Vorgabe \\
 Abstand der Reihen quer zur Faser & $a_2$ & $50$ & mm & Vorgabe \\
 Von der vordersten Spalte bis zum Hirnholz & $a_3$ & $85$ & mm & Vorgabe \\

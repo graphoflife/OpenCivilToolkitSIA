@@ -2731,4 +2731,14 @@ SAETZE: Dict[str, str] = {
             "la combinaison « {name} » a [Normalkraft:un] de {N:g} kN – cet assemblage n’en porte "
             "pas"),
     "Überstand ü": "Débord ü",
+    "Doppelter Versatz": "Double [Versatz:sg]",
+    "Höhe d": "Hauteur d",
+    "Strebe im Versatz": "Contrefiche en [Versatz:sg]",
+    "Tiefe t_2": "Profondeur t_2",
+    "Tiefe t_v": "Profondeur t_v",
+    "Versatz": "[Versatz:Sg]",
+    "Vorholz a_v": "Débord a_v",
+    "Winkel β": "Inclinaison β",
+    "Zu kurzes Vorholz": "Débord trop court",
+    "Zu tiefer Versatz": "[Versatz:Sg] trop profond",
 }

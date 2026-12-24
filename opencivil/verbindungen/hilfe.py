@@ -445,6 +445,40 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "versatz": {
+        "strebe": {
+            "zeilen": [
+                [T("Winkel"), T("zwischen den Achsen der beiden Hölzer. Je flacher die Strebe, desto "
+                                "mehr schiebt sie das Holz davor weg")],
+                [T("Breite"), T("ist eines der Hölzer schmaler, drückt es nur dort, wo beide liegen")],
+            ],
+        },
+        "gurt": {
+            "zeilen": [
+                [T("Vorholz"), T("das Holz zwischen dem Einschnitt und dem Ende des Gurts. Ist es zu "
+                                 "kurz, schert es ab; die Norm verlangt mindestens 150 mm")],
+                [T("Restquerschnitt"), T("unter dem Einschnitt bleibt weniger Holz für den Zug, den "
+                                         "die Strebe in den Gurt bringt")],
+            ],
+        },
+        "einschnitt": {
+            "zeilen": [
+                [T("Einfach"), T("die Stirn halbiert den stumpfen Winkel zwischen Strebe und Gurt: so "
+                                 "drückt sie auf beide Hölzer gleich schräg")],
+                [T("Doppelt"), T("die hintere Stirn steht rechtwinklig zur Strebe. Beide drücken "
+                                 "zusammen, dafür müssen sie genau passen")],
+                [T("Grenzen"), T("ein einfacher Einschnitt geht höchstens auf ein Viertel der Höhe, bei "
+                                 "steilen Streben auf ein Sechstel")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination der Bemessungswert in der Achse der Strebe")],
+                ["N", T("die Normalkraft, Druck ist negativ. Zug zieht die Strebe heraus: das prüft die "
+                        "App nicht und sagt es")],
+            ],
+        },
+    },
     "stuetzenfuss": {
         "platte": {
             "zeilen": [

@@ -231,6 +231,11 @@ def beispiel() -> Projekt:
     ende = projekt.verbindung(T("Träger auf dem Unterzug"), art="holzauflager", holz=stab.holz,
                               holz_2=stab.holz, holzauflager={"ausklinkung": "unten"})
     ende.kombination("GZT", V=20.0)
+    # Und eine Strebe 140 × 160 unter 45°, 40 mm tief in einen Gurt 140 × 200
+    # versetzt -- grün; am knappsten ist die Stirn des Einschnitts.
+    strebe = projekt.verbindung(T("Strebe im Versatz"), art="versatz", holz=stab.holz,
+                                holz_2=stab.holz)
+    strebe.kombination("GZT", V=0.0, N=-45.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

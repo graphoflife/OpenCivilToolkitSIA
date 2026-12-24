@@ -40,7 +40,7 @@ from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name, naechster_name
 from opencivil.projekt.verbindung_holz import (
     AussenblecheEintrag, GekreuztEintrag, HolzauflagerEintrag, LaschenstossEintrag, SchlitzblechEintrag,
-    SchwelleEintrag,
+    SchwelleEintrag, VersatzEintrag,
 )
 from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import profil
@@ -445,6 +445,7 @@ class VerbindungEintrag(BauteilEintrag):
     gekreuzt: GekreuztEintrag = teil(GekreuztEintrag, heisst=T("Gekreuzte Hölzer"))
     schwelle: SchwelleEintrag = teil(SchwelleEintrag, heisst=T("Stütze auf Schwelle"))
     holzauflager: HolzauflagerEintrag = teil(HolzauflagerEintrag, heisst=T("Trägerauflager"))
+    versatz: VersatzEintrag = teil(VersatzEintrag, heisst=T("Versatz"))
     stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T("Stützenfuss"))
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""

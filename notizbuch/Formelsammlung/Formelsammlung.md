@@ -1,5 +1,5 @@
 ---
-erzeugt: eb97435693f8
+erzeugt: 1fe9158edc42
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -77,6 +77,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querzug im Holz]] · 3
 - [[Druck zwischen den Hölzern]] · 6
 - [[Querkraft an der Ausklinkung]] · 7
+- [[Druck am Versatz]] · 8
+- [[Gurt am Versatz]] · 12
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 
@@ -336,6 +338,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druck vor einer Knagge]] · $F_{c,Rd}$
 - [[Druckfestigkeit des unbewehrten Betons]] · $f_{cd,red}$
 - [[Druckfestigkeit eines Fugenmörtels]] · $f_{cd,m}$
+- [[Druckfestigkeit eines schiefen Stosses aus Holz]] · $f_{c,\alpha,d}$
 - [[Druckfestigkeit unter einer Fussplatte]] · $f_{Rd}$
 - [[Druckfestigkeit vor einer Knagge]] · $f_{K,Rd}$
 - [[Druckwiderstand einer Fussplatte]] · $N_{Rd}$
@@ -609,6 +612,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Moment aus der Vorspannung]] · $M_{p,y}$
 - [[Moment der Bewehrung bei zulässiger Stahlspannung]]
 - [[Moment einer Knagge]] · $M_{K,Ed}$
+- [[Moment im Rest eines Gurts]] · $M_{x,Ed}$
 - [[Moment in den Nähten der Flansche]] · $q_{f,Ed}$
 - [[Moment oben am Anschnitt]] · $M_{Ed}$
 - [[Momente der Platte nach Kirchhoff]]
@@ -714,6 +718,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Relative Schlankheit beim Knicken von Holz]] · $\lambda_{rel,y}$
 - [[Relative Steifigkeit]] · $K$
 - [[Resthöhe an einer Ausklinkung]] · $h_{ef}$
+- [[Resthöhe unter einem Versatz]] · $h_{net}$
 - [[Restquerschnitt eines Holzes mit Schlitzblechen]] · $A_{net}$
 - [[Resultierende des Erddrucks und ihr Angriffspunkt]]
 - [[Resultierende in einer Kehlnaht]] · $F_{Ed}$
@@ -734,6 +739,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ruhedruck über die Tiefe]]
 - [[Ruhedruckbeiwert]]
 - [[Saint-Venant-Anteil der Kippspannung]] · $\sigma_{Dv}$
+- [[Scherlänge vor einem doppelten Versatz]] · $a$
+- [[Scherlänge vor einem einfachen Versatz]] · $a$
 - [[Scherwiderstand einer Schraube]] · $F_{v,Rd}$
 - [[Scherwiderstand längs der Gleitfläche]] · $R_d$
 - [[Schiefstellung]] · $\alpha_i$
@@ -832,6 +839,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Tiefe des Spannungsblocks]] · $a$
 - [[Tiefe des Streifens unter einem Flansch]] · $d_f$
 - [[Tiefe einer Knagge im Beton]] · $h_n$
+- [[Tiefe eines doppelten Versatzes]] · $t$
 - [[Tiefenfaktor d_c]] · $d_c$
 - [[Tiefenfaktor d_q]] · $d_q$
 - [[Torsion aus der lotrechten Kraft der Spannglieder]] · $T_p$
@@ -896,7 +904,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstand der Druckstrebe in einem Pfeiler]] · $N_{Rd}$
 - [[Widerstand der ersten Betondruckdiagonale]] · $V_{Rd,max}$
 - [[Widerstand der Fuge gegen Abscheren]] · $V_{Rd}$
+- [[Widerstand der Stirn eines Versatzes]] · $R_{S,d}$
 - [[Widerstand der Wendel]] · $V_{Rd,s}$
+- [[Widerstand des Vorholzes eines Versatzes]] · $R_{a,d}$
 - [[Widerstand des waagrechten Druckgewölbes einer Wand]] · $p_{Rd,h}$
 - [[Widerstand einer Verbundstütze nach (25)]] · $M_{y,Rd}$
 - [[Widerstand einer Wand (Fachwerk, ihre Länge l als Hebelarm)]]
@@ -906,13 +916,17 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstand eines Sturzauflagers]] · $R_{Rd}$
 - [[Widerstand im normierten Diagramm]] · $\bar{R}_{d,x}$
 - [[Widerstand in der Richtung der Einwirkung]] · $M_{Rd}$
+- [[Widerstand unter der Strebe eines Versatzes]] · $R_{\beta,d}$
 - [[Widerstandsmoment an der Ausklinkung]] · $W_A$
 - [[Widerstandsmoment bis zur weitesten Faser]] · $W_{eff}$
 - [[Widerstandsmoment eines Stegs]] · $W_A$
+- [[Widerstandsmoment im Rest eines Gurts]] · $W_{net}$
 - [[Widerstandsmoment zum gezogenen Rand]] · $W$
 - [[Widerstandsmoment zum gezogensten Betonpunkt]] · $W$
 - [[Winddruck auf eine Fläche]] · $q_{ek,\mathrm{A}}$
 - [[Windkraft auf das Gebäude]] · $Q_{k,1}$
+- [[Winkel an der Stirn eines doppelten Versatzes]] · $\alpha$
+- [[Winkel an der Stirn eines einfachen Versatzes]] · $\alpha$
 - [[Winkel der Einbindetiefe]] · $\vartheta_t$
 - [[Winkel zwischen Kraft und Faser]] · $\alpha$
 - [[Winkel zwischen Kraft und Faser im zweiten Holz]] · $\alpha_2$
@@ -936,6 +950,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Wirksamer Umfang des Nachweisschnitts]] · $u$
 - [[Wölbanteil der Kippspannung]] · $\sigma_{Dw}$
 - [[Zerlegung eines Stabs im Raum]]
+- [[Zug im Gurt eines Versatzes]] · $N_{x,Ed}$
 - [[Zug im Holz]]
 - [[Zug im Nettoquerschnitt]] · $N_{Rd,net}$
 - [[Zug im vollen Querschnitt]] · $N_{Rd,s,pl}$
@@ -943,6 +958,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zugwiderstand der Bewehrung]] · $N_{Rd}$
 - [[Zugwiderstand der Lage]] · $N_{Rd,2,x}$
 - [[Zugwiderstand eines Holzquerschnitts]] · $N_{Rd}^{+}$
+- [[Zugwiderstand im Rest eines Gurts]] · $N_{Rd}$
 - [[Zulässige Dehnung]] · $\varepsilon_{s,adm}$
 - [[Zulässige Stahlspannung]] · $\sigma_{s,adm}$
 - [[Zulässige Stahlspannung (normale Anforderung)]] · $\sigma_{s,adm}$
@@ -953,7 +969,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-243 von 791 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+248 von 805 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]
@@ -1089,6 +1105,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Mittlere Pressung]] · [[opencivil.fundament.herleitung|_fall_schreiben]]
 - [[Moment an der Ausklinkung]] · [[opencivil.verbindungen.nachweise#Ausklinkung.fall|Ausklinkung.fall]]
 - [[Moment an der Sohle]] · [[opencivil.fundament.herleitung#_sohlmoment|_sohlmoment]]
+- [[Moment im Rest eines Gurts]] · [[opencivil.verbindungen.nachweise_versatz#Versatzgurt._rest|Versatzgurt._rest]]
 - [[Moment oben am Anschnitt]] · [[opencivil.fundament.biegung#ObereBewehrung.ein_teil|ObereBewehrung.ein_teil]]
 - [[Momente der Platte nach Kirchhoff]] · [[opencivil.decke.fem.herleitung#_ansaetze|_ansaetze]]
 - [[Momentengleichgewicht um die halbe Höhe]] · [[opencivil.nachweis.handrechnung#Handrechnung._halbe_hoehe|Handrechnung._halbe_hoehe]]
@@ -1132,6 +1149,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Resthöhe an einer Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub.unter_druck|Kerbschub.unter_druck]]
 - [[Resultierende des Erddrucks und ihr Angriffspunkt]] · [[opencivil.erddruck.herleitung#_resultierende|_resultierende]]
 - [[Rissnormalkraft beim Moment]] · [[opencivil.spannungsanalyse.riss#Bruttoriss._herleitung_rissnormalkraft|Bruttoriss._herleitung_rissnormalkraft]]
+- [[Scherlänge vor einem doppelten Versatz]] · [[opencivil.verbindungen.nachweise_versatz#Versatzgurt|Versatzgurt._vorholz]]
+- [[Scherlänge vor einem einfachen Versatz]] · [[opencivil.verbindungen.nachweise_versatz#Versatzgurt|Versatzgurt._vorholz]]
 - [[Schnittgrössen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Schnittgrössen längs eines Stabs]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Schrauben neben der Schwerachse eines Winkels]] · [[opencivil.verbindungen.arten.knotenblech#Knotenblech.form_schreiben|Knotenblech.form_schreiben]]
@@ -1191,10 +1210,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstandsmoment an der Ausklinkung]] · [[opencivil.verbindungen.nachweise#Ausklinkung.fall|Ausklinkung.fall]]
 - [[Widerstandsmoment bis zur weitesten Faser]] · [[opencivil.nachweis.qa_holz_werte#HolzwerteQA|HolzwerteQA._biegung]], [[opencivil.nachweis.qa_stahl#StahlBiegungQA._wirksam|StahlBiegungQA._wirksam]], [[opencivil.nachweis.qa_stahl_stabilitaet#_Herleitung._biegung|_Herleitung._biegung]]
 - [[Widerstandsmoment eines Stegs]] · [[opencivil.verbindungen.nachweise#Ausklinkung.fall|Ausklinkung.fall]]
+- [[Widerstandsmoment im Rest eines Gurts]] · [[opencivil.verbindungen.nachweise_versatz#Versatzgurt._rest|Versatzgurt._rest]]
 - [[Widerstandsmoment zum gezogenen Rand]] · [[opencivil.spannungsanalyse.riss#Bruttoriss.herleitung_riss|Bruttoriss.herleitung_riss]]
 - [[Widerstandsmoment zum gezogensten Betonpunkt]] · [[opencivil.nachweis.rissgroessen#protokoll_widerstandsmoment|protokoll_widerstandsmoment]]
 - [[Winkel zwischen Kraft und Faser]] · [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag._winkel|Stabduebeltrag._winkel]]
 - [[Winkel zwischen Kraft und Faser im zweiten Holz]] · [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag._winkel|Stabduebeltrag._winkel]]
 - [[Zerlegung eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
+- [[Zug im Gurt eines Versatzes]] · [[opencivil.verbindungen.nachweise_versatz#Versatzgurt._rest|Versatzgurt._rest]]
 - [[Zugkraft der Bewehrung]] · [[opencivil.fundament.gemeinsam#biegewiderstand_schreiben|biegewiderstand_schreiben]]
 - [[Zulässige Dehnung]] · [[opencivil.nachweis.spannungsbegrenzung#Spannungsbegrenzung._protokoll_fliessen|Spannungsbegrenzung._protokoll_fliessen]]

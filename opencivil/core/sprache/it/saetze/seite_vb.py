@@ -116,4 +116,7 @@ SAETZE: Dict[str, str] = {
     "Querdruck": "[Querdruck:Sg]",
     "Worauf der Träger liegt": "Su che cosa poggia [Träger:il]",
     "Womit der Druck quer zur Faser gerechnet wird": "Con che cosa si calcola [Querdruck:il]",
+    "Das Holz der Strebe": "[Holz:Il] [Druckstrebe:del]",
+    "Das Holz des Gurts": "[Holz:Il] del corrente",
+    "Wie oft der Gurt eingeschnitten ist": "Quanti intagli ha il corrente",
 }

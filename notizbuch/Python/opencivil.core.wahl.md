@@ -1,5 +1,5 @@
 ---
-erzeugt: 7d0e6327daaf
+erzeugt: 7df77945bec9
 art: modul
 tags: [modul]
 ---
@@ -144,6 +144,7 @@ einmal.
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]

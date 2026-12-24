@@ -311,6 +311,10 @@ WOERTER: Dict[str, Wort] = {
         "sablière basse", "sablières basses", "f",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «semelle», «lisse basse»"),
+    "Versatz": Wort(
+        "embrèvement", "embrèvements", "m",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «assemblage par embrèvement»"),
     "Stützenfuss": Wort(
         "pied de colonne", "pieds de colonne", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

@@ -1,7 +1,8 @@
 /**
  * vb_druck.js -- die Kacheln, wo Holz auf Holz drückt: eine Stütze auf ihrer
- * Schwelle, ein Träger auf seinem Auflager. Je das Holz, das drückt, und das
- * darunter, wie der Querdruck gerechnet wird, und am Träger die Ausklinkung.
+ * Schwelle, ein Träger auf seinem Auflager, eine Strebe in ihrem Versatz. Je
+ * das Holz, das drückt, und das darunter; dazu, wie der Querdruck gerechnet
+ * wird, am Träger die Ausklinkung und am Gurt der Einschnitt.
  *
  * Felder, Gruppen und Zeichen kommen aus dem Kern (`katalog.vorgaben`,
  * opencivil/verbindungen/arten/druck.py).
@@ -14,7 +15,7 @@ import { t } from './sprache.js';
 import { datenblatt, hilfeVon, schalter } from './vb_maske.js';
 import { katalog } from './zustand.js';
 
-/** Was beide teilen: ihre Gruppen, das Setzen eines Felds, die Hölzer und die Wahlen des Querdrucks. */
+/** Was alle teilen: ihre Gruppen, das Setzen eines Felds, die Hölzer und die Wahlen des Querdrucks. */
 function druck(art, e, aendern) {
   const s = e[art];
   const amTeil = (veraenderer) => aendern((x) => veraenderer(x[art]));
@@ -89,6 +90,32 @@ export function holzauflagerKacheln(e, aendern) {
           setzen('verstaerkung'), t('Was das Holz gegen Aufreissen quer zur Faser hält'))) : null,
       ],
       nach: [s.ausklinkung === 'unten' && s.verstaerkung === 'eigene' ? datenblatt(s, setzen('datenblatt')) : null],
+    }),
+  ];
+  gruppen.vollstaendig();
+  return kacheln;
+}
+
+export const versatzKurztext = ({ versatz: s }) => `${s.b} × ${s.d}, ${s.b_2} × ${s.h}, ${s.beta}°`;
+
+/** Die Kacheln einer Strebe in ihrem Versatz. */
+export function versatzKacheln(e, aendern) {
+  const { s, setzen, gruppen, hilfe, holz, feuchte } = druck('versatz', e, aendern);
+  const strebe = holz('holz', t('Das Holz der Strebe'));
+  const gurt = holz('holz_2', t('Das Holz des Gurts'));
+  const kacheln = [
+    gruppenkapitel(gruppen, 'Strebe', {
+      zeichen: 'vb-strebe', hilfe: hilfe('strebe'), werte: ['b', 'd', 'beta'], fehlt: strebe.fehlt,
+      vor: [strebe.zeile, feuchte()],
+    }),
+    gruppenkapitel(gruppen, 'Gurt', {
+      zeichen: 'vb-gurt', hilfe: hilfe('gurt'), werte: ['b_2', 'h', 'a_v'], fehlt: gurt.fehlt,
+      vor: [gurt.zeile],
+    }),
+    gruppenkapitel(gruppen, 'Einschnitt', {
+      zeichen: 'vb-einschnitt', hilfe: hilfe('einschnitt'), werte: ['t_v', 't_1', 't_2'],
+      vor: [wahlBlock(t('Einschnitt'), schalter('versatzformen', s.versatz, setzen('versatz'),
+        t('Wie oft der Gurt eingeschnitten ist')))],
     }),
   ];
   gruppen.vollstaendig();

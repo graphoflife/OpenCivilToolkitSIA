@@ -2011,4 +2011,142 @@ SAETZE: Dict[str, str] = {
     "Überstand des Trägers über das Auflager hinaus": "Sporgenza [Träger:del] oltre [Auflager:il]",
     "Die Kontaktfläche mit einer Festigkeit, die vom Vorholz abhängt":
         "La superficie di contatto con una [Druckfestigkeit:sg] che dipende dalla sporgenza",
+    "Auf dieser Länge kann das Holz vor der Strebe abscheren":
+        "Su questa lunghezza [Holz:il] davanti [Druckstrebe:al] può cedere per [Schub:sg]",
+    "Beide Einschnitte zusammen": "I due intagli insieme",
+    "Breite der Strebe": "Larghezza [Druckstrebe:del]",
+    "Breite des Gurts": "Larghezza del corrente",
+    "Das Vorholz ist zu kurz: mindestens {ab:.0f} mm ({stelle}).":
+        "La sporgenza è troppo corta: almeno {ab:.0f} mm ({stelle}).",
+    (
+        "Der Einschnitt ist länger, als die Strebe breit auf dem Gurt steht: weniger tief "
+        "schneiden oder eine höhere Strebe wählen."):
+        (
+            "L’intaglio è più lungo del tratto su cui [Druckstrebe:il] poggia sul corrente: "
+            "intagliare meno in profondità o scegliere [Druckstrebe:un] più alto."),
+    (
+        "Der Gurt neben dem Einschnitt, und was die Kraft quer zu ihm hält: sein Auflager gehört "
+        "unter den Schnittpunkt der Achsen."):
+        (
+            "Il corrente accanto all’intaglio, e ciò che regge la forza perpendicolare a esso: il "
+            "suo [Auflager:sg] va posto sotto il punto in cui [Achse:i] si incontrano."),
+    "Der hintere Einschnitt muss mehr als {um:.0f} mm tiefer sein als der vordere ({stelle}).":
+        (
+            "L’intaglio posteriore deve essere più profondo di quello anteriore di oltre {um:.0f} "
+            "mm ({stelle})."),
+    "Die Strebe selbst, auch ihr Knicken.":
+        "[Druckstrebe:Il] stesso, compresa la sua [Knicken:sg].",
+    "Doppelt": "Doppio",
+    "Druck am Versatz": "Compressione nel [Versatz:sg]",
+    "Druckfestigkeit schräg zur Faser, Holz auf Holz":
+        "[Druckfestigkeit:Sg] inclinata rispetto alla fibratura, [Holz:sg] su [Holz:sg]",
+    (
+        "Ein Einschnitt von {ist:.0f} mm ist zu tief: hier sind höchstens {bis:.0f} mm erlaubt "
+        "({stelle})."):
+        (
+            "Un intaglio di {ist:.0f} mm è troppo profondo: qui sono ammessi al massimo {bis:.0f} "
+            "mm ({stelle})."),
+    "Ein Einschnitt vorn an der Strebe": "Un intaglio davanti [Druckstrebe:al]",
+    "Eine Strebe aus Holz drückt in einem Einschnitt auf einen Gurt, nur über Kontakt: für Druck":
+        (
+            "[Druckstrebe:Un] di [Holz:sg] preme in un intaglio di un corrente, solo per contatto:"
+            " per la compressione"),
+    "Einfach": "Semplice",
+    "Einschnitt": "Intaglio",
+    "Gurt": "Corrente",
+    "Gurt am Versatz": "Corrente nel [Versatz:sg]",
+    "Höhe der Strebe, quer zu ihrer Achse":
+        "Altezza [Druckstrebe:del], perpendicolarmente al suo [Achse:sg]",
+    "Höhe des Gurts": "Altezza del corrente",
+    "Höhe, die unter dem Einschnitt bleibt": "Altezza che resta sotto l’intaglio",
+    "Kraft in der Strebe, bei der das Vorholz abschert":
+        "Forza nel [Druckstrebe:sg] con cui la sporgenza cede per [Schub:sg]",
+    "Länge, auf der das Vorholz abschert": "Lunghezza su cui la sporgenza cede per [Schub:sg]",
+    "Moment, weil der Zug in der Achse des ganzen Gurts angreift":
+        "[Moment:Sg], perché la trazione agisce [Achse:nel] del corrente intero",
+    "Restquerschnitt": "[Querschnitt:Sg] restante",
+    "Schnitt quer zum Gurt": "[Schnitt:Sg] perpendicolare al corrente",
+    "Strebe": "[Druckstrebe:Sg]",
+    (
+        "Strebe {b:.0f} × {d:.0f} mm aus {holz}, unter {beta:.0f}° auf einem Gurt {b_2:.0f} × "
+        "{h:.0f} mm aus {holz_2}. N ist die Kraft in der Strebe."):
+        (
+            "[Druckstrebe:Sg] {b:.0f} × {d:.0f} mm in {holz}, a {beta:.0f}° su un corrente "
+            "{b_2:.0f} × {h:.0f} mm in {holz_2}. N è la forza nel [Druckstrebe:sg]."),
+    "Tiefe des Einschnitts": "Profondità dell’intaglio",
+    "Tiefe des hinteren Einschnitts": "Profondità dell’intaglio posteriore",
+    "Tiefe des vorderen Einschnitts": "Profondità dell’intaglio anteriore",
+    "Tiefe hinten": "Profondità posteriore",
+    "Tiefe vorn": "Profondità anteriore",
+    "Vorholz des Gurts, von seinem Ende bis zum Einschnitt":
+        "Sporgenza del corrente, dalla sua estremità all’intaglio",
+    "Was der Gurt unter der ganzen Strebe trägt":
+        "Ciò che porta il corrente sotto l’intero [Druckstrebe:sg]",
+    "Was die Stirn des Einschnitts trägt": "Ciò che porta la testa dell’intaglio",
+    "Was die Strebe seitlich hält und gegen Abheben sichert, etwa ein Bolzen.":
+        (
+            "Ciò che tiene [Druckstrebe:il] di lato e lo assicura contro il sollevamento, per "
+            "esempio [Schraube:un]."),
+    "Widerstandsmoment des Restquerschnitts": "[Widerstandsmoment:Sg] [Querschnitt:del] restante",
+    "Winkel zum Gurt": "Inclinazione sul corrente",
+    "Winkel zwischen Strebe und Gurt": "Inclinazione tra [Druckstrebe:sg] e corrente",
+    "Winkel zwischen der Kraft und der Faser an der Stirn":
+        "Inclinazione tra la forza e la fibratura sulla testa",
+    (
+        "Zug zieht die Strebe aus dem Versatz: das braucht eine andere Verbindung, und die ist "
+        "hier nicht geprüft."):
+        (
+            "La trazione estrae [Druckstrebe:il] [Versatz:dal]: serve un altro collegamento, e qui"
+            " non è controllato."),
+    "Zug, den die Strebe in den Gurt bringt":
+        "Trazione che [Druckstrebe:il] introduce nel corrente",
+    "Zwei Einschnitte hintereinander, der hintere tiefer: für grössere Kräfte":
+        "Due intagli uno dietro l’altro, quello posteriore più profondo: per forze maggiori",
+    (
+        "das Holz zwischen dem Einschnitt und dem Ende des Gurts. Ist es zu kurz, schert es ab; "
+        "die Norm verlangt mindestens 150 mm"):
+        (
+            "[Holz:il] tra l’intaglio e l’estremità del corrente. Se è troppo corto, cede per "
+            "[Schub:sg]; [Norm:il] richiede almeno 150 mm"),
+    "das Vorholz, auf Abscheren": "la sporgenza, a [Schub:sg]",
+    "der Gurt unter der Strebe": "il corrente sotto [Druckstrebe:il]",
+    "der Rest des Gurts am Einschnitt": "il resto del corrente all’intaglio",
+    (
+        "die Normalkraft, Druck ist negativ. Zug zieht die Strebe heraus: das prüft die App nicht "
+        "und sagt es"):
+        (
+            "[Normalkraft:il], la compressione è negativa. La trazione estrae [Druckstrebe:il]: "
+            "l’app non lo controlla e lo dice"),
+    "die Stirn des Einschnitts, im Gurt": "la testa dell’intaglio, nel corrente",
+    "die Stirn des Einschnitts, in der Strebe": "la testa dell’intaglio, nel [Druckstrebe:sg]",
+    (
+        "die Stirn halbiert den stumpfen Winkel zwischen Strebe und Gurt: so drückt sie auf beide "
+        "Hölzer gleich schräg"):
+        (
+            "la testa dimezza l’apertura ottusa tra [Druckstrebe:sg] e corrente: così preme su "
+            "entrambi i pezzi con la stessa inclinazione"),
+    (
+        "die hintere Stirn steht rechtwinklig zur Strebe. Beide drücken zusammen, dafür müssen sie"
+        " genau passen"):
+        (
+            "la testa posteriore è perpendicolare [Druckstrebe:al]. Entrambe premono insieme, "
+            "perciò devono combaciare con precisione"),
+    (
+        "ein einfacher Einschnitt geht höchstens auf ein Viertel der Höhe, bei steilen Streben auf"
+        " ein Sechstel"):
+        (
+            "un intaglio semplice arriva al massimo a un quarto dell’altezza, a un sesto con "
+            "[Druckstrebe:pl] ripidi"),
+    "unter dem Einschnitt bleibt weniger Holz für den Zug, den die Strebe in den Gurt bringt":
+        (
+            "sotto l’intaglio resta meno [Holz:sg] per la trazione che [Druckstrebe:il] introduce "
+            "nel corrente"),
+    (
+        "zwischen den Achsen der beiden Hölzer. Je flacher die Strebe, desto mehr schiebt sie das "
+        "Holz davor weg"):
+        (
+            "tra [Achse:i] dei due pezzi. Più [Druckstrebe:il] è piatto, più spinge via [Holz:il] "
+            "davanti a sé"),
+    "je Kombination der Bemessungswert in der Achse der Strebe":
+        "per ogni combinazione, [Bemessungswert:il] [Achse:nel] [Druckstrebe:del]",
 }

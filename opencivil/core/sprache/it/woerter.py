@@ -323,6 +323,10 @@ WOERTER: Dict[str, Wort] = {
         "dormiente", "dormienti", "m",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «banchina», «cordolo»"),
+    "Versatz": Wort(
+        "giunto a dente", "giunti a dente", "m",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «dente», «incastro a dente»"),
     "Stützenfuss": Wort(
         "piede di pilastro", "piedi di pilastro", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

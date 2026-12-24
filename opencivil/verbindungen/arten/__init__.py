@@ -25,6 +25,7 @@ from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.schwelle import Schwelle
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
+from opencivil.verbindungen.arten.versatz import Strebenversatz
 from opencivil.verbindungen.arten.winkelanschluss import Winkelanschluss
 from opencivil.verbindungen.bauteil import Verbindung
 
@@ -75,6 +76,9 @@ class Verbindungsart(Wahl):
     HOLZAUFLAGER = ("holzauflager", beschriftung(T("Trägerauflager")),
                     T("Ein Träger aus Holz liegt auf einem Unterzug oder einer Stütze, mit oder ohne "
                       "Ausklinkung: für die Auflagerkraft"))
+    VERSATZ = ("versatz", beschriftung(T("Versatz")),
+               T("Eine Strebe aus Holz drückt in einem Einschnitt auf einen Gurt, nur über Kontakt: "
+                 "für Druck"))
     STUETZENFUSS = ("stuetzenfuss", beschriftung(T("Stützenfuss")),
                     T("Gelenkig: eine Fussplatte auf Mörtel, die Querkraft durch Reibung oder über "
                       "eine Knagge"))
@@ -91,6 +95,7 @@ class Verbindungsart(Wahl):
                 Verbindungsart.GEKREUZT: Paarung.HOLZ_HOLZ,
                 Verbindungsart.SCHWELLE: Paarung.HOLZ_HOLZ,
                 Verbindungsart.HOLZAUFLAGER: Paarung.HOLZ_HOLZ,
+                Verbindungsart.VERSATZ: Paarung.HOLZ_HOLZ,
                 Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON}[self]
 
 
@@ -105,4 +110,5 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.GEKREUZT: Gekreuzt,
                                                  Verbindungsart.SCHWELLE: Schwelle,
                                                  Verbindungsart.HOLZAUFLAGER: Holzauflager,
+                                                 Verbindungsart.VERSATZ: Strebenversatz,
                                                  Verbindungsart.STUETZENFUSS: Stuetzenfuss}

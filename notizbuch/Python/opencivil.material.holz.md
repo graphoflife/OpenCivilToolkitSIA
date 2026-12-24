@@ -1,5 +1,5 @@
 ---
-erzeugt: 79d0b3493f0d
+erzeugt: 1b8323625363
 art: modul
 tags: [modul]
 ---
@@ -269,6 +269,7 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.web.qakatalog]]
 
 ## Formeln aus diesem Modul

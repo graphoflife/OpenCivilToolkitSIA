@@ -1,5 +1,5 @@
 ---
-erzeugt: dd7206798ab5
+erzeugt: c5c83f40e63d
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 2.2.6; SIA 265:2012, 3.3.2; 3.4.2.2"
@@ -40,6 +40,8 @@ $$
 - [[Holz im Anschluss]]
 - [[Druck zwischen den Hölzern]]
 - [[Querkraft an der Ausklinkung]]
+- [[Druck am Versatz]]
+- [[Gurt am Versatz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

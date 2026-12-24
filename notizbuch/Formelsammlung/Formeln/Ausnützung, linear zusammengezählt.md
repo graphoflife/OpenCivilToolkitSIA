@@ -1,5 +1,5 @@
 ---
-erzeugt: 40f4fca55afc
+erzeugt: 14d0bb8a2a91
 art: formel
 tags: [formel]
 ---
@@ -23,7 +23,7 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $N_{Ed}$ | – | kN | Zwischenwert |
-| $N_{Rd}$ | – | kN | [[Normalkraftwiderstand eines Restquerschnitts aus Holz]] |
+| $N_{Rd}$ | – | kN | [[Normalkraftwiderstand eines Restquerschnitts aus Holz]], [[Zugwiderstand im Rest eines Gurts]] |
 | $M_{q,Ed}$ | – | kNm | [[Quermoment in einer Lasche]] |
 | $M_{q,Rd}$ | – | kNm | [[Biegewiderstand einer Lasche quer]] |
 | $M_{Ed}$ | – | kNm | Zwischenwert |
@@ -50,6 +50,7 @@ $$
 ## Themen
 
 - [[Holz im Anschluss]]
+- [[Gurt am Versatz]]
 - [[Riss durch die Löcher]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

@@ -391,10 +391,10 @@ class TestAngabengruppen(unittest.TestCase):
                          ["Abmessungen – Beton C30/37", "Abstände der Bolzen", "Abstände der Schrauben", "Abstände der Stabdübel", "Auflager", "Ausklinkung", "Baugrund", "Beiwerte",
                           "Beiwerte und Durchmesser",
                           "Bemessung", "Bewehrung", "Blech und Naht", "Bleche aussen", "Boden", "Bolzen",
-                          "Bruttoquerschnitt", "Dach", "Erddruck", "Form", "Fundament", "Fussplatte", "Gebäude", "Gelände und Auflast",
+                          "Bruttoquerschnitt", "Dach", "Einschnitt", "Erddruck", "Form", "Fundament", "Fussplatte", "Gebäude", "Gelände und Auflast",
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
-                          "Grundwasser", "Holz", "Kern «Kern aus vier Wänden»",
+                          "Grundwasser", "Gurt", "Holz", "Kern «Kern aus vier Wänden»",
                           "Knotenblech und Naht", "Laschen", "Last am Kopf", "Mörtel und Beton", "Nachweis", "Ort", "Pfahl",
                           "Platte und Naht", "Pressung in der Sohle",
                           "Querkraft am Fuss", "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
@@ -402,7 +402,7 @@ class TestAngabengruppen(unittest.TestCase):
                           "Schicht 2: Kies, sandig", "Schicht 2: Moräne",
                           "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Schlitzbleche", "Schraubenbild",
                           "Schraubenreihe", "Schwelle", "Sohlreibung", "Stab",
-                          "Stabdübel", "Stütze", "Träger", "Verhaltensbeiwert", "Wand", "Wind", "Winkel", "Zweites Holz",
+                          "Stabdübel", "Strebe", "Stütze", "Träger", "Verhaltensbeiwert", "Wand", "Wind", "Winkel", "Zweites Holz",
                           "Äusserer Widerstand", "Überdeckungen"])
         self.assertEqual(gruppen["Fundament"],
                          ["Breite des Fundaments", "Länge des Fundaments",
@@ -675,6 +675,8 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"verbindung.j11.{n}" for n in ("b", "h", "b_2", "h_2", "v_l", "v_r", "eta_w")),
             *(f"verbindung.j12.{n}" for n in (
                 "b", "h", "b_2", "h_2", "l", "ue", "v_l", "v_r", "dh", "s", "eta_w")),
+            *(f"verbindung.j13.{n}" for n in (
+                "b", "d", "beta", "b_2", "h", "a_v", "t_v", "eta_w")),
             *(f"verbindung.j10.{n}" for n in (
                 "b", "h", "b_2", "h_2", "gamma", "d", "f_uk", "reihen", "spalten", "a_1", "a_2",
                 "a_3", "eta_w")),

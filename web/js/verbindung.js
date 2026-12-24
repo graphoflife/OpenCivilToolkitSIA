@@ -27,6 +27,7 @@ import { t } from './sprache.js';
 import { ausSystem } from './vb_aus_system.js';
 import {
   holzauflagerKacheln, holzauflagerKurztext, schwelleKacheln, schwelleKurztext,
+  versatzKacheln, versatzKurztext,
 } from './vb_druck.js';
 import { fahnenblechKacheln, fahnenblechKurztext } from './vb_fahnenblech.js';
 import {
@@ -52,6 +53,7 @@ const ARTEN = {
   gekreuzt: { kurztext: gekreuztKurztext, kacheln: gekreuztKacheln },
   schwelle: { kurztext: schwelleKurztext, kacheln: schwelleKacheln },
   holzauflager: { kurztext: holzauflagerKurztext, kacheln: holzauflagerKacheln },
+  versatz: { kurztext: versatzKurztext, kacheln: versatzKacheln },
   stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },
 };
 

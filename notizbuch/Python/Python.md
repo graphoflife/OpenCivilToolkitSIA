@@ -1,5 +1,5 @@
 ---
-erzeugt: 583960dfb105
+erzeugt: 1f5b79930681
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -520,6 +520,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
       - [[opencivil.verbindungen.arten.stuetzenfuss_bild]] – Ansicht und Grundriss eines Stützenfusses.
       - [[opencivil.verbindungen.arten.traegerende]] – das Ende eines Trägers, voll oder ausgeklinkt.
+      - [[opencivil.verbindungen.arten.versatz]] – eine Strebe aus Holz drückt in einem Versatz auf einen Gurt.
       - [[opencivil.verbindungen.arten.winkelanschluss]] – der Winkelanschluss: ein Träger an ein oder zwei Winkeln.
       - [[opencivil.verbindungen.arten.winkelanschluss_bild]] – Ansicht und Schnitt eines Winkelanschlusses.
     - [[opencivil.verbindungen.bausteine]] – woraus eine Verbindung für ihre Nachweise besteht.
@@ -535,10 +536,12 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.mittel.querdruck]] – was Holz quer zur Faser und an seiner Stirn drücken darf.
       - [[opencivil.verbindungen.mittel.schraube]] – Schrauben im Stahlbau: Tabellen und Widerstände.
       - [[opencivil.verbindungen.mittel.stabduebel]] – Stabdübel und Bolzen im Holz.
+      - [[opencivil.verbindungen.mittel.versatz]] – eine Strebe, die in einem Einschnitt auf einen Gurt drückt.
     - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
     - [[opencivil.verbindungen.nachweise_druck]] – die Nachweise, wo Holz auf Holz drückt (SIA 265:2012).
     - [[opencivil.verbindungen.nachweise_fuss]] – die Nachweise am Fuss einer Stahlstütze auf Beton.
     - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).
+    - [[opencivil.verbindungen.nachweise_versatz]] – die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).
     - [[opencivil.verbindungen.uebersicht]] – was über der Nachweistabelle einer Verbindung steht.
     - [[opencivil.verbindungen.zeichnung]] – woraus das Bild einer Verbindung besteht.
 - [[opencivil.verbund]] – Verbundbau nach SIA 264:2014.

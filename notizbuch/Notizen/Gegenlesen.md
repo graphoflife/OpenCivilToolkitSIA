@@ -381,6 +381,11 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       Stichwort der Hilfe impact/choc/urto; «Kombination von Hand» entered by
       hand, saisie à la main, inserita a mano
 
+- [ ] Fürs Gegenlesen, aus dem Versatz: «Versatz» en step joint, fr
+      embrèvement, it giunto a dente; «Strebe» strut, contrefiche, puntone;
+      «Gurt» chord, membrure (im Dachstuhl eher entrait), corrente (eher
+      catena); «Einschnitt» cut, entaille, intaglio
+
 - [ ] Fürs Gegenlesen, aus dem Trägerauflager: «Schwelle» en sill, fr
       sablière basse, it dormiente; «Unterzug» downstand beam, poutre en
       retombée, trave ribassata; «Vorholz» und «Überstand» projection, débord,

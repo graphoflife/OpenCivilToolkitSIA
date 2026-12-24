@@ -221,6 +221,18 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Druck am Versatz",
+      "pfad": "Formelsammlung/Themen/Druck am Versatz.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Gurt am Versatz",
+      "pfad": "Formelsammlung/Themen/Gurt am Versatz.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -912,6 +924,7 @@
       ],
       "themen": [
         "Holz im Anschluss",
+        "Gurt am Versatz",
         "Riss durch die Löcher"
       ]
     },
@@ -1058,7 +1071,9 @@
         "Stabdübel im Holz",
         "Holz im Anschluss",
         "Druck zwischen den Hölzern",
-        "Querkraft an der Ausklinkung"
+        "Querkraft an der Ausklinkung",
+        "Druck am Versatz",
+        "Gurt am Versatz"
       ]
     },
     {
@@ -2030,6 +2045,7 @@
         "M_{Rd}"
       ],
       "themen": [
+        "Gurt am Versatz",
         "Holz im Anschluss"
       ]
     },
@@ -2515,6 +2531,17 @@
       ]
     },
     {
+      "name": "Druckfestigkeit eines schiefen Stosses aus Holz",
+      "pfad": "Formelsammlung/Formeln/Druckfestigkeit eines schiefen Stosses aus Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{c,\\alpha,d}"
+      ],
+      "themen": [
+        "Druck am Versatz"
+      ]
+    },
+    {
       "name": "Druckfestigkeit unter einer Fussplatte",
       "pfad": "Formelsammlung/Formeln/Druckfestigkeit unter einer Fussplatte.md",
       "art": "formel",
@@ -2864,6 +2891,8 @@
         "Bolzen im Holz",
         "Druck zwischen den Hölzern",
         "Querkraft an der Ausklinkung",
+        "Druck am Versatz",
+        "Gurt am Versatz",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -5568,6 +5597,17 @@
       ]
     },
     {
+      "name": "Moment im Rest eines Gurts",
+      "pfad": "Formelsammlung/Formeln/Moment im Rest eines Gurts.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{x,Ed}"
+      ],
+      "themen": [
+        "Gurt am Versatz"
+      ]
+    },
+    {
       "name": "Moment in den Nähten der Flansche",
       "pfad": "Formelsammlung/Formeln/Moment in den Nähten der Flansche.md",
       "art": "formel",
@@ -6742,6 +6782,17 @@
       ]
     },
     {
+      "name": "Resthöhe unter einem Versatz",
+      "pfad": "Formelsammlung/Formeln/Resthöhe unter einem Versatz.md",
+      "art": "formel",
+      "zeichen": [
+        "h_{net}"
+      ],
+      "themen": [
+        "Gurt am Versatz"
+      ]
+    },
+    {
       "name": "Restquerschnitt eines Holzes mit Schlitzblechen",
       "pfad": "Formelsammlung/Formeln/Restquerschnitt eines Holzes mit Schlitzblechen.md",
       "art": "formel",
@@ -6968,6 +7019,28 @@
       ],
       "themen": [
         "Knicken und Kippen"
+      ]
+    },
+    {
+      "name": "Scherlänge vor einem doppelten Versatz",
+      "pfad": "Formelsammlung/Formeln/Scherlänge vor einem doppelten Versatz.md",
+      "art": "formel",
+      "zeichen": [
+        "a"
+      ],
+      "themen": [
+        "Gurt am Versatz"
+      ]
+    },
+    {
+      "name": "Scherlänge vor einem einfachen Versatz",
+      "pfad": "Formelsammlung/Formeln/Scherlänge vor einem einfachen Versatz.md",
+      "art": "formel",
+      "zeichen": [
+        "a"
+      ],
+      "themen": [
+        "Gurt am Versatz"
       ]
     },
     {
@@ -8043,6 +8116,17 @@
       ]
     },
     {
+      "name": "Tiefe eines doppelten Versatzes",
+      "pfad": "Formelsammlung/Formeln/Tiefe eines doppelten Versatzes.md",
+      "art": "formel",
+      "zeichen": [
+        "t"
+      ],
+      "themen": [
+        "Druck am Versatz"
+      ]
+    },
+    {
       "name": "Tiefenfaktor d_c",
       "pfad": "Formelsammlung/Formeln/Tiefenfaktor d_c.md",
       "art": "formel",
@@ -8731,6 +8815,17 @@
       ]
     },
     {
+      "name": "Widerstand der Stirn eines Versatzes",
+      "pfad": "Formelsammlung/Formeln/Widerstand der Stirn eines Versatzes.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{S,d}"
+      ],
+      "themen": [
+        "Druck am Versatz"
+      ]
+    },
+    {
       "name": "Widerstand der Wendel",
       "pfad": "Formelsammlung/Formeln/Widerstand der Wendel.md",
       "art": "formel",
@@ -8739,6 +8834,17 @@
       ],
       "themen": [
         "Innerer Pfahlwiderstand quer"
+      ]
+    },
+    {
+      "name": "Widerstand des Vorholzes eines Versatzes",
+      "pfad": "Formelsammlung/Formeln/Widerstand des Vorholzes eines Versatzes.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{a,d}"
+      ],
+      "themen": [
+        "Gurt am Versatz"
       ]
     },
     {
@@ -8843,6 +8949,17 @@
       ]
     },
     {
+      "name": "Widerstand unter der Strebe eines Versatzes",
+      "pfad": "Formelsammlung/Formeln/Widerstand unter der Strebe eines Versatzes.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{\\beta,d}"
+      ],
+      "themen": [
+        "Druck am Versatz"
+      ]
+    },
+    {
       "name": "Widerstandsmoment an der Ausklinkung",
       "pfad": "Formelsammlung/Formeln/Widerstandsmoment an der Ausklinkung.md",
       "art": "formel",
@@ -8875,6 +8992,17 @@
       ],
       "themen": [
         "Träger an der Ausklinkung"
+      ]
+    },
+    {
+      "name": "Widerstandsmoment im Rest eines Gurts",
+      "pfad": "Formelsammlung/Formeln/Widerstandsmoment im Rest eines Gurts.md",
+      "art": "formel",
+      "zeichen": [
+        "W_{net}"
+      ],
+      "themen": [
+        "Gurt am Versatz"
       ]
     },
     {
@@ -8921,6 +9049,28 @@
       ],
       "themen": [
         "Schnee und Wind"
+      ]
+    },
+    {
+      "name": "Winkel an der Stirn eines doppelten Versatzes",
+      "pfad": "Formelsammlung/Formeln/Winkel an der Stirn eines doppelten Versatzes.md",
+      "art": "formel",
+      "zeichen": [
+        "\\alpha"
+      ],
+      "themen": [
+        "Druck am Versatz"
+      ]
+    },
+    {
+      "name": "Winkel an der Stirn eines einfachen Versatzes",
+      "pfad": "Formelsammlung/Formeln/Winkel an der Stirn eines einfachen Versatzes.md",
+      "art": "formel",
+      "zeichen": [
+        "\\alpha"
+      ],
+      "themen": [
+        "Druck am Versatz"
       ]
     },
     {
@@ -9189,6 +9339,17 @@
       ]
     },
     {
+      "name": "Zug im Gurt eines Versatzes",
+      "pfad": "Formelsammlung/Formeln/Zug im Gurt eines Versatzes.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{x,Ed}"
+      ],
+      "themen": [
+        "Gurt am Versatz"
+      ]
+    },
+    {
       "name": "Zug im Holz",
       "pfad": "Formelsammlung/Formeln/Zug im Holz.md",
       "art": "formel",
@@ -9264,6 +9425,17 @@
       "themen": [
         "Holzquerschnitt",
         "Kennzahlen"
+      ]
+    },
+    {
+      "name": "Zugwiderstand im Rest eines Gurts",
+      "pfad": "Formelsammlung/Formeln/Zugwiderstand im Rest eines Gurts.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd}"
+      ],
+      "themen": [
+        "Gurt am Versatz"
       ]
     },
     {
@@ -16790,6 +16962,7 @@
         "_laschenstoesse",
         "_gekreuzte",
         "_druckstoesse",
+        "_versaetze",
         "_stuetzenfuesse"
       ]
     },
@@ -16930,6 +17103,7 @@
         "laschenstoesse",
         "gekreuzte_hoelzer",
         "druckstoesse",
+        "versaetze",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17831,7 +18005,10 @@
         "Druckteil.wahlen",
         "SchwelleEintrag",
         "HolzauflagerEintrag",
-        "HolzauflagerEintrag.wahlen"
+        "HolzauflagerEintrag.wahlen",
+        "VersatzEintrag",
+        "VersatzEintrag.traeger_der_vorgaben",
+        "VersatzEintrag.wahlen"
       ]
     },
     {
@@ -19989,23 +20166,28 @@
       "kurz": "was Verbindungen teilen, in denen Holz auf Holz drückt.",
       "stichworte": [
         "feld_mm",
+        "Fugenform",
+        "Fugenform.bausteine",
+        "Fugenform.pruefen",
+        "Fugenform.zu_klein",
+        "Fugenform.nicht_geprueft",
+        "Fugenform.zeichnung",
         "Druckform",
         "Druckform.gemeinsam",
         "Druckform.kerbe",
         "Druckform.flaechen",
         "Druckform.bausteine",
-        "Druckform.pruefen",
-        "Druckform.zu_klein",
-        "Druckform.nicht_geprueft",
-        "Druckform.zeichnung",
+        "Fugenverbindung",
+        "Fugenverbindung.beiwerte_anmelden",
+        "Fugenverbindung.bezuege",
+        "Fugenverbindung.kraft",
+        "Fugenverbindung.fuellen",
+        "Fugenverbindung.hinweise",
+        "Fugenverbindung.form_schreiben",
+        "Fugenverbindung.lage_schreiben",
         "Druckverbindung",
-        "Druckverbindung.beiwerte_anmelden",
-        "Druckverbindung.bezuege",
-        "Druckverbindung.kraft",
-        "Druckverbindung.fuellen",
         "Druckverbindung.hinweise",
-        "Druckverbindung.form_schreiben",
-        "Druckverbindung.lage_schreiben"
+        "Druckverbindung.form_schreiben"
       ]
     },
     {
@@ -20015,7 +20197,9 @@
       "kurz": "Ansicht und Schnitt, wo Holz auf Holz drückt.",
       "stichworte": [
         "schwelle",
-        "auflager"
+        "auflager",
+        "_stirn",
+        "versatz"
       ]
     },
     {
@@ -20422,6 +20606,25 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.versatz",
+      "pfad": "Python/opencivil.verbindungen.arten.versatz.md",
+      "art": "modul",
+      "kurz": "eine Strebe aus Holz drückt in einem Versatz auf einen Gurt.",
+      "stichworte": [
+        "Versatzform",
+        "Form",
+        "Form.aus",
+        "Form.bausteine",
+        "Form.zu_klein",
+        "Form.pruefen",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Strebenversatz",
+        "Strebenversatz.kraft",
+        "Strebenversatz.lage_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.winkelanschluss",
       "pfad": "Python/opencivil.verbindungen.arten.winkelanschluss.md",
       "art": "modul",
@@ -20778,6 +20981,26 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.mittel.versatz",
+      "pfad": "Python/opencivil.verbindungen.mittel.versatz.md",
+      "art": "modul",
+      "kurz": "eine Strebe, die in einem Einschnitt auf einen Gurt drückt.",
+      "stichworte": [
+        "schief",
+        "Versatz",
+        "Versatz.tiefen",
+        "Versatz.t",
+        "Versatz.e",
+        "Versatz.hinten",
+        "Versatz.a",
+        "Versatz.alpha",
+        "Versatz.tiefst",
+        "Versatz.h_net",
+        "Versatz.grenzen",
+        "Versatz.passt"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.nachweise",
       "pfad": "Python/opencivil.verbindungen.nachweise.md",
       "art": "modul",
@@ -20884,6 +21107,19 @@
         "HolzImAnschluss._block",
         "Querzug",
         "Querzug.im_holz"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise_versatz",
+      "pfad": "Python/opencivil.verbindungen.nachweise_versatz.md",
+      "art": "modul",
+      "kurz": "die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).",
+      "stichworte": [
+        "Versatzdruck",
+        "Versatzdruck.unter_druck",
+        "Versatzgurt",
+        "Versatzgurt.unter_druck",
+        "Versatzgurt._rest"
       ]
     },
     {

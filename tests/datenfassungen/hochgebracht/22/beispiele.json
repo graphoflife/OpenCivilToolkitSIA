@@ -1,5 +1,5 @@
 {
-  "datenfassung": 29,
+  "datenfassung": 30,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2875,6 +2875,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -3166,6 +3179,19 @@
             "datenblatt": "",
             "verfahren": "tabelle",
             "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
             "feuchteklasse": "1"
           },
           "stuetzenfuss": {
@@ -3461,6 +3487,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -3752,6 +3791,19 @@
             "datenblatt": "",
             "verfahren": "tabelle",
             "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
             "feuchteklasse": "1"
           },
           "stuetzenfuss": {
@@ -4047,6 +4099,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -4333,6 +4398,19 @@
             "datenblatt": "",
             "verfahren": "tabelle",
             "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
             "feuchteklasse": "1"
           },
           "stuetzenfuss": {
@@ -15878,6 +15956,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -16179,6 +16270,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -16470,6 +16574,19 @@
             "datenblatt": "",
             "verfahren": "tabelle",
             "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
             "feuchteklasse": "1"
           },
           "stuetzenfuss": {
@@ -16765,6 +16882,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -17058,6 +17188,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -17349,6 +17492,19 @@
             "datenblatt": "",
             "verfahren": "tabelle",
             "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
             "feuchteklasse": "1"
           },
           "stuetzenfuss": {
@@ -17652,6 +17808,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -17943,6 +18112,19 @@
             "datenblatt": "",
             "verfahren": "tabelle",
             "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
             "feuchteklasse": "1"
           },
           "stuetzenfuss": {
@@ -18238,6 +18420,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -18529,6 +18724,19 @@
             "datenblatt": "",
             "verfahren": "tabelle",
             "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
             "feuchteklasse": "1"
           },
           "stuetzenfuss": {
@@ -18824,6 +19032,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -19115,6 +19336,19 @@
             "datenblatt": "",
             "verfahren": "tabelle",
             "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
             "feuchteklasse": "1"
           },
           "stuetzenfuss": {
@@ -19410,6 +19644,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -19701,6 +19948,19 @@
             "datenblatt": "",
             "verfahren": "tabelle",
             "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
             "feuchteklasse": "1"
           },
           "stuetzenfuss": {
@@ -20004,6 +20264,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -20295,6 +20568,19 @@
             "datenblatt": "",
             "verfahren": "tabelle",
             "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
             "feuchteklasse": "1"
           },
           "stuetzenfuss": {
@@ -20590,6 +20876,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -20881,6 +21180,19 @@
             "datenblatt": "",
             "verfahren": "tabelle",
             "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
             "feuchteklasse": "1"
           },
           "stuetzenfuss": {
@@ -21184,6 +21496,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEA 240",
             "druckweg": "kontakt",
@@ -21475,6 +21800,19 @@
             "datenblatt": "",
             "verfahren": "tabelle",
             "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
             "feuchteklasse": "1"
           },
           "stuetzenfuss": {
@@ -21770,6 +22108,19 @@
             "eindrueckung": "klein",
             "feuchteklasse": "1"
           },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -22061,6 +22412,19 @@
             "datenblatt": "",
             "verfahren": "tabelle",
             "eindrueckung": "klein",
+            "feuchteklasse": "1"
+          },
+          "versatz": {
+            "b": 140.0,
+            "d": 160.0,
+            "beta": 45.0,
+            "b_2": 140.0,
+            "h": 200.0,
+            "a_v": 250.0,
+            "versatz": "einfach",
+            "t_v": 40.0,
+            "t_1": 25.0,
+            "t_2": 45.0,
             "feuchteklasse": "1"
           },
           "stuetzenfuss": {

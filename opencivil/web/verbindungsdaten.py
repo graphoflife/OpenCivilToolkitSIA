@@ -37,6 +37,7 @@ from opencivil.verbindungen.arten.fahnenblech import (
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.schwelle import Schwelle
+from opencivil.verbindungen.arten.versatz import Strebenversatz, Versatzform
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.arten.traegerende import Ausklinkung
@@ -189,6 +190,12 @@ def _in_der_fuge(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
                     l=zahlformel("l_K", si(flaeche.l * 1e3, MM), MM, 0)))]
 
 
+def _am_versatz(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    v = befund.bausteine
+    return [zeile(T("Hervorgehoben ist die Stirn, die drückt. Das Vorholz schert auf {a} ab.",
+                    a=zahlformel("a", si(v.a * 1e3, MM), MM, 0)))]
+
+
 def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     fuss = befund.bausteine
     c = zahlformel("c", si(befund.form.c * 1e3, MM), MM, 0)
@@ -205,6 +212,7 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Schlitzblech: _am_holz, Aussenbleche: _am_holz, Laschenstoss: _am_stoss,
     Gekreuzt: _am_kreuz,
     Schwelle: _in_der_fuge, Holzauflager: _in_der_fuge,
+    Strebenversatz: _am_versatz,
     Stuetzenfuss: _am_fuss}
 
 
@@ -248,6 +256,7 @@ def katalog() -> Dict[str, Any]:
         "eindrueckungen": stellungen(Eindrueckung),
         "unterlagen": stellungen(Unterlage, bild="vb-unterlage"),
         "kerblagen": stellungen(Kerblage, bild="vb-kerbe"),
+        "versatzformen": stellungen(Versatzform, bild="vb-versatz"),
         "druckwege": stellungen(stuetzenfuss.Druckweg),
         "querrichtungen": stellungen(stuetzenfuss.Querrichtung, bild="vb-richtung"),
         "schubwege": stellungen(stuetzenfuss.Schubweg, bild="vb-schub"),

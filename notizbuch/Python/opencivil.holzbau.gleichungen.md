@@ -1,5 +1,5 @@
 ---
-erzeugt: 89d88141ac96
+erzeugt: f4b84d87c14d
 art: modul
 tags: [modul]
 ---
@@ -205,3 +205,4 @@ gelten je fuer sich (4.2.8.5).
 - [[opencivil.nachweis.qa_holz_stabilitaet]]
 - [[opencivil.nachweis.qa_holz_werte]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.nachweise_versatz]]

@@ -1,6 +1,6 @@
 # Beispiel
 
-656 calcoli eseguiti, 828 valori determinati.
+667 calcoli eseguiti, 838 valori determinati.
 
 ## Sviluppo
 
@@ -9137,6 +9137,182 @@ $$
 \alpha_{Fv90,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{25.9\,\mathrm{kN}}{20\,\mathrm{kN}} = 1.29 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+### Giunto a dente: Puntone con giunto a dente
+
+**Larghezza del puntone**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Altezza del puntone, perpendicolarmente al suo asse**
+
+$$
+d = 160\,\mathrm{mm}
+$$
+
+**Inclinazione tra puntone e corrente**
+
+$$
+\beta = 45{}^{\circ}
+$$
+
+**Larghezza del corrente**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Altezza del corrente**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Sporgenza del corrente, dalla sua estremità all’intaglio**
+
+$$
+a_v = 250\,\mathrm{mm}
+$$
+
+**Profondità dell’intaglio**
+
+$$
+t_v = 40\,\mathrm{mm}
+$$
+
+**Coefficiente di umidità del legno** *(SIA 265:2012, 3.2.1.3, tabella 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Forma
+
+Puntone 140 × 160 mm in GL24h, a 45° su un corrente 140 × 200 mm in GL24h. N è la forza nel puntone.
+
+#### Non verificato
+
+Il puntone stesso, compresa la sua instabilità flessionale.
+
+Il corrente accanto all’intaglio, e ciò che regge la forza perpendicolare a esso: il suo appoggio va posto sotto il punto in cui gli assi si incontrano.
+
+Ciò che tiene il puntone di lato e lo assicura contro il sollevamento, per esempio un bullone.
+
+Fatica, terremoto e incendio.
+
+### Compressione nel giunto a dente
+
+#### Compressione nel giunto a dente – GZT
+
+**Inclinazione tra la forza e la fibratura sulla testa** *(SIA 265:2012, 6.9.2.1, (115))*
+
+$$
+\alpha = \frac{\beta}{2} = \frac{45{}^{\circ}}{2} = 22.5{}^{\circ}
+$$
+
+**Resistenza alla compressione inclinata rispetto alla fibratura, legno su legno** *(SIA 265:2012, 6.9.1.2, (113))*
+
+$$
+\begin{aligned}
+  f_{c,\alpha,d} &= \frac{0.8 \cdot f_{c,0,d} \cdot f_{c,90,d}}{0.8 \cdot f_{c,0,d} \cdot \sin^{2} \alpha + f_{c,90,d} \cdot \cos^{2} \alpha} \\
+  &= \frac{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1.9\,\mathrm{N}/\mathrm{mm}^{2}}{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot \sin^{2} 22.5{}^{\circ} + 1.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot \cos^{2} 22.5{}^{\circ}} \\
+  &= 6.64\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Ciò che porta la testa dell’intaglio** *(SIA 265:2012, 6.9.2.1, (115))*
+
+$$
+R_{S,d} = \frac{\eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot t_v}{\cos \beta} = \frac{1 \cdot 6.64\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 40\,\mathrm{mm}}{\cos 45{}^{\circ}} = 52.6\,\mathrm{kN}
+$$
+
+**Resistenza alla compressione inclinata rispetto alla fibratura, legno su legno** *(SIA 265:2012, 6.9.1.2, (113))*
+
+$$
+\begin{aligned}
+  f_{c,\alpha,d} &= \frac{0.8 \cdot f_{c,0,d} \cdot f_{c,90,d}}{0.8 \cdot f_{c,0,d} \cdot \sin^{2} \beta + f_{c,90,d} \cdot \cos^{2} \beta} \\
+  &= \frac{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1.9\,\mathrm{N}/\mathrm{mm}^{2}}{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot \sin^{2} 45{}^{\circ} + 1.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot \cos^{2} 45{}^{\circ}} \\
+  &= 3.27\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Ciò che porta il corrente sotto l’intero puntone** *(SIA 265:2012, 6.9.2.1, (116))*
+
+$$
+R_{\beta,d} = \eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot d = 1 \cdot 3.27\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 160\,\mathrm{mm} = 73.1\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fca,\text{GZT}} = \frac{R_{S,d}}{F_{Ed}} = \frac{52.6\,\mathrm{kN}}{45\,\mathrm{kN}} = 1.17 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Corrente nel giunto a dente
+
+#### Corrente nel giunto a dente – GZT
+
+**Lunghezza su cui la sporgenza cede per taglio**
+
+$$
+a = a_v + t_v \cdot \tan \frac{\beta}{2} = 250\,\mathrm{mm} + 40\,\mathrm{mm} \cdot \tan \frac{45{}^{\circ}}{2} = 267\,\mathrm{mm}
+$$
+
+**Forza nel puntone con cui la sporgenza cede per taglio** *(SIA 265:2012, 6.9.2.1, (114))*
+
+$$
+R_{a,d} = \frac{\eta_w \cdot 0.8 \cdot f_{v,d} \cdot b_K \cdot a}{\cos \beta} = \frac{1 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 267\,\mathrm{mm}}{\cos 45{}^{\circ}} = 76\,\mathrm{kN}
+$$
+
+**Trazione che il puntone introduce nel corrente**
+
+$$
+N_{x,Ed} = F_{Ed} \cdot \cos \beta = 45\,\mathrm{kN} \cdot \cos 45{}^{\circ} = 31.8\,\mathrm{kN}
+$$
+
+**Altezza che resta sotto l’intaglio** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+h_{net} = h - t_v = 200\,\mathrm{mm} - 40\,\mathrm{mm} = 160\,\mathrm{mm}
+$$
+
+**Momento, perché la trazione agisce nell’asse del corrente intero**
+
+$$
+M_{x,Ed} = N_{x,Ed} \cdot \frac{t_v}{2} = 31.8\,\mathrm{kN} \cdot \frac{40\,\mathrm{mm}}{2} = 0.64\,\mathrm{kNm}
+$$
+
+**Resistenza a trazione della sezione netta** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot b_2 \cdot h_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 160\,\mathrm{mm} = 268.8\,\mathrm{kN}
+$$
+
+**Modulo di resistenza della sezione restante**
+
+$$
+W_{net} = \frac{b_2 \cdot \left(h_{net}\right)^{2}}{6} = \frac{140\,\mathrm{mm} \cdot \left(160\,\mathrm{mm}\right)^{2}}{6} = 597.3\,\mathrm{cm}^{3}
+$$
+
+**Resistenza alla flessione della sezione netta** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 597.3\,\mathrm{cm}^{3} = 9.56\,\mathrm{kNm}
+$$
+
+**Entrambi insieme, linearmente**
+
+$$
+\eta_{net} = \frac{N_{x,Ed}}{N_{Rd}} + \frac{M_{x,Ed}}{M_{Rd}} = \frac{31.8\,\mathrm{kN}}{268.8\,\mathrm{kN}} + \frac{0.64\,\mathrm{kNm}}{9.56\,\mathrm{kNm}} = 0.185
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fva,\text{GZT}} = \frac{R_{a,d}}{F_{Ed}} = \frac{76\,\mathrm{kN}}{45\,\mathrm{kN}} = 1.69 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -17227,6 +17403,82 @@ $$
 V_{Rd} = \frac{\eta_w \cdot k_{red} \cdot f_{v,d} \cdot b \cdot h_{ef}}{1.5}
 $$
 
+### Compressione nel giunto a dente
+
+**Inclinazione tra la forza e la fibratura sulla testa** *(SIA 265:2012, 6.9.2.1, (115))*
+
+$$
+\alpha = \frac{\beta}{2}
+$$
+
+**Resistenza alla compressione inclinata rispetto alla fibratura, legno su legno** *(SIA 265:2012, 6.9.1.2, (113))*
+
+$$
+f_{c,\alpha,d} = \frac{0.8 \cdot f_{c,0,d} \cdot f_{c,90,d}}{0.8 \cdot f_{c,0,d} \cdot \sin^{2} \alpha + f_{c,90,d} \cdot \cos^{2} \alpha}
+$$
+
+**Ciò che porta la testa dell’intaglio** *(SIA 265:2012, 6.9.2.1, (115))*
+
+$$
+R_{S,d} = \frac{\eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot t_v}{\cos \beta}
+$$
+
+**Ciò che porta il corrente sotto l’intero puntone** *(SIA 265:2012, 6.9.2.1, (116))*
+
+$$
+R_{\beta,d} = \eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot d
+$$
+
+### Corrente nel giunto a dente
+
+**Lunghezza su cui la sporgenza cede per taglio**
+
+$$
+a = a_v + t_v \cdot \tan \frac{\beta}{2}
+$$
+
+**Forza nel puntone con cui la sporgenza cede per taglio** *(SIA 265:2012, 6.9.2.1, (114))*
+
+$$
+R_{a,d} = \frac{\eta_w \cdot 0.8 \cdot f_{v,d} \cdot b_K \cdot a}{\cos \beta}
+$$
+
+**Trazione che il puntone introduce nel corrente**
+
+$$
+N_{x,Ed} = F_{Ed} \cdot \cos \beta
+$$
+
+**Altezza che resta sotto l’intaglio** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+h_{net} = h - t_v
+$$
+
+**Momento, perché la trazione agisce nell’asse del corrente intero**
+
+$$
+M_{x,Ed} = N_{x,Ed} \cdot \frac{t_v}{2}
+$$
+
+**Resistenza a trazione della sezione netta** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot b_2 \cdot h_{net}
+$$
+
+**Modulo di resistenza della sezione restante**
+
+$$
+W_{net} = \frac{b_2 \cdot \left(h_{net}\right)^{2}}{6}
+$$
+
+**Resistenza alla flessione della sezione netta** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net}
+$$
+
 ### Fondazione
 
 **Angolo di attrito interno, valore di dimensionamento** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -18676,6 +18928,25 @@ $$
 | Compressione tra i legni | GZT | $R_{c,90,d} = 49.0\,\mathrm{kN}$ | $F_{Ed} = 20.0\,\mathrm{kN}$ | $2.45$ |
 | Forza di taglio alla scantonatura | GZT | $V_{Rd} = 25.9\,\mathrm{kN}$ | $V_{Ed} = 20.0\,\mathrm{kN}$ | $1.29$ |
 
+### Puntone con giunto a dente
+
+**Dati del collegamento**
+
+$$
+b = 140\,\mathrm{mm} \qquad d = 160\,\mathrm{mm} \qquad \beta = 45{}^{\circ} \qquad b_2 = 140\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad a_v = 250\,\mathrm{mm} \qquad t_v = 40\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $N_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: |
+| GZT | $-45.0$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compressione nel giunto a dente | GZT | $R_{S,d} = 52.6\,\mathrm{kN}$ | $F_{Ed} = 45.0\,\mathrm{kN}$ | $1.17$ |
+| Corrente nel giunto a dente | GZT | $R_{a,d} = 76.0\,\mathrm{kN}$ | $F_{Ed} = 45.0\,\mathrm{kN}$ | $1.69$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -19632,6 +19903,16 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Sporgenza della trave oltre l’appoggio | $ü$ | $0$ | mm | Valore predefinito |
 | Sporgenza della trave ribassata da un lato della trave | $v_l$ | $400$ | mm | Valore predefinito |
 | Sporgenza della trave ribassata dall’altro lato della trave | $v_r$ | $400$ | mm | Valore predefinito |
+| Sporgenza del corrente, dalla sua estremità all’intaglio | $a_v$ | $250$ | mm | Valore predefinito |
+| Larghezza del puntone | $b$ | $140$ | mm | Valore predefinito |
+| Larghezza del corrente | $b_2$ | $140$ | mm | Valore predefinito |
+| Inclinazione tra puntone e corrente | $\beta$ | $45$ | ° | Valore predefinito |
+| Altezza del puntone, perpendicolarmente al suo asse | $d$ | $160$ | mm | Valore predefinito |
+| Coefficiente di umidità del legno | $\eta_w$ | $1$ |  | Valore predefinito |
+| Altezza del corrente | $h$ | $200$ | mm | Valore predefinito |
+| Grado di conformità Compressione nel giunto a dente – GZT | $\alpha_{Fca,\text{GZT}}$ | $1.17$ |  | calcolato |
+| Grado di conformità Corrente nel giunto a dente – GZT | $\alpha_{Fva,\text{GZT}}$ | $1.69$ |  | calcolato |
+| Profondità dell’intaglio | $t_v$ | $40$ | mm | Valore predefinito |
 | Distanza tra loro, parallelamente alla fibratura | $a_1$ | $85$ | mm | Valore predefinito |
 | Distanza da una fila all’altra, perpendicolarmente alla fibratura | $a_2$ | $50$ | mm | Valore predefinito |
 | Dalla prima colonna di spinotti al legno di testa | $a_3$ | $85$ | mm | Valore predefinito |

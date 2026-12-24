@@ -1,5 +1,5 @@
 ---
-erzeugt: 37653a03417b
+erzeugt: 1b25b7aa4042
 art: modul
 tags: [modul]
 ---
@@ -550,5 +550,6 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.speicher]]

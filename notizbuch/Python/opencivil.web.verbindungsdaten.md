@@ -1,5 +1,5 @@
 ---
-erzeugt: 5a3f5b07fccb
+erzeugt: cb5cf91d4e75
 art: modul
 tags: [modul]
 ---
@@ -108,6 +108,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]

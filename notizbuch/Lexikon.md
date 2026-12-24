@@ -1,5 +1,5 @@
 ---
-erzeugt: aeed6f7c6b1e
+erzeugt: b9eac3a50c90
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-291 Begriffe.
+292 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -291,6 +291,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | das Verformungsvermögen · die Verformungsvermögen | deformation capacity · deformation capacities | la capacité de déformation · les capacités de déformation ? | la capacità di deformazione · le capacità di deformazione ? |
 | der Verhaltensbeiwert · die Verhaltensbeiwerte | behaviour factor · behaviour factors ? | le coefficient de comportement · les coefficients de comportement ? | il fattore di comportamento · i fattori di comportamento ? |
 | der Verputz · die Verputze | plaster · plasters ? | l’enduit · les enduits ? | l’intonaco · gli intonaci ? |
+| der Versatz · die Versätze | step joint · step joints ? | l’embrèvement · les embrèvements ? | il giunto a dente · i giunti a dente ? |
 | die Verschiebung · die Verschiebungen | displacement · displacements ? | le déplacement · les déplacements ? | lo spostamento · gli spostamenti ? |
 | die Vollgewindeschraube · die Vollgewindeschrauben | fully threaded screw · fully threaded screws ? | la vis à filetage total · les vis à filetage total ? | la vite a tutto filetto · le viti a tutto filetto ? |
 | die Vorlage · die Vorlagen | template · templates | le modèle · les modèles ? | il modello · i modelli ? |
@@ -923,6 +924,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Verputz**, English: nicht nachgeschlagen, aus dem Fachgebrauch; aussen «render»; «plaster» innen
 - **Verputz**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; Schweiz auch «crépi»
 - **Verputz**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Versatz**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «birdsmouth joint», «skew notch»
+- **Versatz**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «assemblage par embrèvement»
+- **Versatz**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «dente», «incastro a dente»
 - **Verschiebung**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Verschiebung**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Verschiebung**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -1057,7 +1061,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 Anhang I): Stützstreifen (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994 9): Blechverbunddecke (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994): Verbundstütze (en)
-- gängige Fachsprache im Holzbau, keine Online-Quelle gelesen: Hirnholz (en), Hirnholz (fr), Hirnholz (it), Querdruck (en), Querdruck (fr), Querdruck (it), Querzug (en), Querzug (fr), Querzug (it), Schlitzblech (en), Schlitzblech (fr), Schlitzblech (it), Schwelle (en), Schwelle (fr), Schwelle (it), Stabdübel (en), Stabdübel (fr), Stabdübel (it), Vollgewindeschraube (en), Vollgewindeschraube (fr), Vollgewindeschraube (it)
+- gängige Fachsprache im Holzbau, keine Online-Quelle gelesen: Hirnholz (en), Hirnholz (fr), Hirnholz (it), Querdruck (en), Querdruck (fr), Querdruck (it), Querzug (en), Querzug (fr), Querzug (it), Schlitzblech (en), Schlitzblech (fr), Schlitzblech (it), Schwelle (en), Schwelle (fr), Schwelle (it), Stabdübel (en), Stabdübel (fr), Stabdübel (it), Versatz (en), Versatz (fr), Versatz (it), Vollgewindeschraube (en), Vollgewindeschraube (fr), Vollgewindeschraube (it)
 - gängige Fachsprache, keine Online-Quelle gelesen: Lasche (en), Lasche (fr), Lasche (it)
 - Graitec FR, méthode des bandes: Stützstreifen (fr)
 - hilti.ch, Leitfaden Durchstanzen SIA 262 fr/it (Suchauszug): Nachweisschnitt (fr), Nachweisschnitt (it)

@@ -1,5 +1,5 @@
 ---
-erzeugt: 32279e3b7144
+erzeugt: 54ef0c8c7669
 art: modul
 tags: [modul]
 ---
@@ -39,6 +39,7 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
 - [[opencivil.verbindungen.arten.stuetzenfuss_bild]] – Ansicht und Grundriss eines Stützenfusses.
 - [[opencivil.verbindungen.arten.traegerende]] – das Ende eines Trägers, voll oder ausgeklinkt.
+- [[opencivil.verbindungen.arten.versatz]] – eine Strebe aus Holz drückt in einem Versatz auf einen Gurt.
 - [[opencivil.verbindungen.arten.winkelanschluss]] – der Winkelanschluss: ein Träger an ein oder zwei Winkeln.
 - [[opencivil.verbindungen.arten.winkelanschluss_bild]] – Ansicht und Schnitt eines Winkelanschlusses.
 
@@ -82,6 +83,7 @@ Womit verbunden wird.
 - `GEKREUZT = ('gekreuzt', beschriftung(T('Gekreuzte Hölzer')), T('Zwei Hölzer unte…`
 - `SCHWELLE = ('schwelle', beschriftung(T('Stütze auf Schwelle')), T('Eine Stütze a…`
 - `HOLZAUFLAGER = ('holzauflager', beschriftung(T('Trägerauflager')), T('Ein Träger aus…`
+- `VERSATZ = ('versatz', beschriftung(T('Versatz')), T('Eine Strebe aus Holz drück…`
 - `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
 
 #### Verbindungsart.paarung
@@ -110,6 +112,7 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 

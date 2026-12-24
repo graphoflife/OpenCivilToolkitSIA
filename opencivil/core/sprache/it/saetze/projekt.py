@@ -2696,4 +2696,14 @@ SAETZE: Dict[str, str] = {
             "la combinazione «{name}» ha [Normalkraft:un] di {N:g} kN – questo collegamento non ne"
             " porta"),
     "Überstand ü": "Sporgenza ü",
+    "Doppelter Versatz": "Doppio [Versatz:sg]",
+    "Höhe d": "Altezza d",
+    "Strebe im Versatz": "[Druckstrebe:Sg] con [Versatz:sg]",
+    "Tiefe t_2": "Profondità t_2",
+    "Tiefe t_v": "Profondità t_v",
+    "Versatz": "[Versatz:Sg]",
+    "Vorholz a_v": "Sporgenza a_v",
+    "Winkel β": "Inclinazione β",
+    "Zu kurzes Vorholz": "Sporgenza troppo corta",
+    "Zu tiefer Versatz": "[Versatz:Sg] troppo profondo",
 }

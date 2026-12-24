@@ -613,4 +613,6 @@ SAETZE: Dict[str, str] = {
         "[Schraube:Un] est le plus sollicité dans « {name} » : {F}, avec {M} dans tous ensemble.",
     "Hervorgehoben ist die Fläche, die drückt: {b} breit und {l} lang.":
         "La surface qui appuie est mise en évidence : {b} de largeur et {l} de longueur.",
+    "Hervorgehoben ist die Stirn, die drückt. Das Vorholz schert auf {a} ab.":
+        "Le bout qui appuie est mis en évidence. Le débord cède par [Schub:sg] sur {a}.",
 }

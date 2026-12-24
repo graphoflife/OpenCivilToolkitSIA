@@ -604,4 +604,6 @@ SAETZE: Dict[str, str] = {
         "[Schraube:A] takes the most in “{name}”: {F}, with {M} in all together.",
     "Hervorgehoben ist die Fläche, die drückt: {b} breit und {l} lang.":
         "Highlighted is the area that presses: {b} wide and {l} long.",
+    "Hervorgehoben ist die Stirn, die drückt. Das Vorholz schert auf {a} ab.":
+        "The end face that presses is highlighted. The projection fails in [Schub:sg] over {a}.",
 }

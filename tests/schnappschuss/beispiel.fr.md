@@ -1,6 +1,6 @@
 # Beispiel
 
-656 calculs effectués, 828 valeurs déterminées.
+667 calculs effectués, 838 valeurs déterminées.
 
 ## Développement
 
@@ -9137,6 +9137,182 @@ $$
 \alpha_{Fv90,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{25.9\,\mathrm{kN}}{20\,\mathrm{kN}} = 1.29 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Embrèvement : Contrefiche en embrèvement
+
+**Largeur de la contrefiche**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Hauteur de la contrefiche, perpendiculairement à son axe**
+
+$$
+d = 160\,\mathrm{mm}
+$$
+
+**Inclinaison entre contrefiche et membrure**
+
+$$
+\beta = 45{}^{\circ}
+$$
+
+**Largeur de la membrure**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Hauteur de la membrure**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Débord de la membrure, de son extrémité à l’entaille**
+
+$$
+a_v = 250\,\mathrm{mm}
+$$
+
+**Profondeur de l’entaille**
+
+$$
+t_v = 40\,\mathrm{mm}
+$$
+
+**Coefficient d’humidité du bois** *(SIA 265:2012, 3.2.1.3, tableau 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Forme
+
+Contrefiche 140 × 160 mm en GL24h, à 45° sur une membrure 140 × 200 mm en GL24h. N est la force dans la contrefiche.
+
+#### Non vérifié
+
+La contrefiche elle-même, y compris son flambage.
+
+La membrure à côté de l’entaille, et ce qui retient la force perpendiculaire à elle : son appui doit se trouver sous le point où les axes se croisent.
+
+Ce qui tient la contrefiche latéralement et l’empêche de se soulever, par exemple un boulon.
+
+Fatigue, séisme et incendie.
+
+### Compression à l’embrèvement
+
+#### Compression à l’embrèvement – GZT
+
+**Inclinaison entre la force et le fil au bout** *(SIA 265:2012, 6.9.2.1, (115))*
+
+$$
+\alpha = \frac{\beta}{2} = \frac{45{}^{\circ}}{2} = 22.5{}^{\circ}
+$$
+
+**Résistance à la compression oblique au fil, bois sur bois** *(SIA 265:2012, 6.9.1.2, (113))*
+
+$$
+\begin{aligned}
+  f_{c,\alpha,d} &= \frac{0.8 \cdot f_{c,0,d} \cdot f_{c,90,d}}{0.8 \cdot f_{c,0,d} \cdot \sin^{2} \alpha + f_{c,90,d} \cdot \cos^{2} \alpha} \\
+  &= \frac{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1.9\,\mathrm{N}/\mathrm{mm}^{2}}{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot \sin^{2} 22.5{}^{\circ} + 1.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot \cos^{2} 22.5{}^{\circ}} \\
+  &= 6.64\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Ce que porte le bout de l’entaille** *(SIA 265:2012, 6.9.2.1, (115))*
+
+$$
+R_{S,d} = \frac{\eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot t_v}{\cos \beta} = \frac{1 \cdot 6.64\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 40\,\mathrm{mm}}{\cos 45{}^{\circ}} = 52.6\,\mathrm{kN}
+$$
+
+**Résistance à la compression oblique au fil, bois sur bois** *(SIA 265:2012, 6.9.1.2, (113))*
+
+$$
+\begin{aligned}
+  f_{c,\alpha,d} &= \frac{0.8 \cdot f_{c,0,d} \cdot f_{c,90,d}}{0.8 \cdot f_{c,0,d} \cdot \sin^{2} \beta + f_{c,90,d} \cdot \cos^{2} \beta} \\
+  &= \frac{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1.9\,\mathrm{N}/\mathrm{mm}^{2}}{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot \sin^{2} 45{}^{\circ} + 1.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot \cos^{2} 45{}^{\circ}} \\
+  &= 3.27\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Ce que porte la membrure sous toute la contrefiche** *(SIA 265:2012, 6.9.2.1, (116))*
+
+$$
+R_{\beta,d} = \eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot d = 1 \cdot 3.27\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 160\,\mathrm{mm} = 73.1\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fca,\text{GZT}} = \frac{R_{S,d}}{F_{Ed}} = \frac{52.6\,\mathrm{kN}}{45\,\mathrm{kN}} = 1.17 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Membrure à l’embrèvement
+
+#### Membrure à l’embrèvement – GZT
+
+**Longueur sur laquelle le débord cède par cisaillement**
+
+$$
+a = a_v + t_v \cdot \tan \frac{\beta}{2} = 250\,\mathrm{mm} + 40\,\mathrm{mm} \cdot \tan \frac{45{}^{\circ}}{2} = 267\,\mathrm{mm}
+$$
+
+**Force dans la contrefiche à laquelle le débord cède par cisaillement** *(SIA 265:2012, 6.9.2.1, (114))*
+
+$$
+R_{a,d} = \frac{\eta_w \cdot 0.8 \cdot f_{v,d} \cdot b_K \cdot a}{\cos \beta} = \frac{1 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 267\,\mathrm{mm}}{\cos 45{}^{\circ}} = 76\,\mathrm{kN}
+$$
+
+**Traction que la contrefiche introduit dans la membrure**
+
+$$
+N_{x,Ed} = F_{Ed} \cdot \cos \beta = 45\,\mathrm{kN} \cdot \cos 45{}^{\circ} = 31.8\,\mathrm{kN}
+$$
+
+**Hauteur qui reste sous l’entaille** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+h_{net} = h - t_v = 200\,\mathrm{mm} - 40\,\mathrm{mm} = 160\,\mathrm{mm}
+$$
+
+**Moment, car la traction agit dans l’axe de la membrure entière**
+
+$$
+M_{x,Ed} = N_{x,Ed} \cdot \frac{t_v}{2} = 31.8\,\mathrm{kN} \cdot \frac{40\,\mathrm{mm}}{2} = 0.64\,\mathrm{kNm}
+$$
+
+**Résistance à la traction de la section nette** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot b_2 \cdot h_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 160\,\mathrm{mm} = 268.8\,\mathrm{kN}
+$$
+
+**Module de résistance de la section restante**
+
+$$
+W_{net} = \frac{b_2 \cdot \left(h_{net}\right)^{2}}{6} = \frac{140\,\mathrm{mm} \cdot \left(160\,\mathrm{mm}\right)^{2}}{6} = 597.3\,\mathrm{cm}^{3}
+$$
+
+**Résistance à la flexion de la section nette** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 597.3\,\mathrm{cm}^{3} = 9.56\,\mathrm{kNm}
+$$
+
+**Les deux ensemble, linéairement**
+
+$$
+\eta_{net} = \frac{N_{x,Ed}}{N_{Rd}} + \frac{M_{x,Ed}}{M_{Rd}} = \frac{31.8\,\mathrm{kN}}{268.8\,\mathrm{kN}} + \frac{0.64\,\mathrm{kNm}}{9.56\,\mathrm{kNm}} = 0.185
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fva,\text{GZT}} = \frac{R_{a,d}}{F_{Ed}} = \frac{76\,\mathrm{kN}}{45\,\mathrm{kN}} = 1.69 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -17227,6 +17403,82 @@ $$
 V_{Rd} = \frac{\eta_w \cdot k_{red} \cdot f_{v,d} \cdot b \cdot h_{ef}}{1.5}
 $$
 
+### Compression à l’embrèvement
+
+**Inclinaison entre la force et le fil au bout** *(SIA 265:2012, 6.9.2.1, (115))*
+
+$$
+\alpha = \frac{\beta}{2}
+$$
+
+**Résistance à la compression oblique au fil, bois sur bois** *(SIA 265:2012, 6.9.1.2, (113))*
+
+$$
+f_{c,\alpha,d} = \frac{0.8 \cdot f_{c,0,d} \cdot f_{c,90,d}}{0.8 \cdot f_{c,0,d} \cdot \sin^{2} \alpha + f_{c,90,d} \cdot \cos^{2} \alpha}
+$$
+
+**Ce que porte le bout de l’entaille** *(SIA 265:2012, 6.9.2.1, (115))*
+
+$$
+R_{S,d} = \frac{\eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot t_v}{\cos \beta}
+$$
+
+**Ce que porte la membrure sous toute la contrefiche** *(SIA 265:2012, 6.9.2.1, (116))*
+
+$$
+R_{\beta,d} = \eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot d
+$$
+
+### Membrure à l’embrèvement
+
+**Longueur sur laquelle le débord cède par cisaillement**
+
+$$
+a = a_v + t_v \cdot \tan \frac{\beta}{2}
+$$
+
+**Force dans la contrefiche à laquelle le débord cède par cisaillement** *(SIA 265:2012, 6.9.2.1, (114))*
+
+$$
+R_{a,d} = \frac{\eta_w \cdot 0.8 \cdot f_{v,d} \cdot b_K \cdot a}{\cos \beta}
+$$
+
+**Traction que la contrefiche introduit dans la membrure**
+
+$$
+N_{x,Ed} = F_{Ed} \cdot \cos \beta
+$$
+
+**Hauteur qui reste sous l’entaille** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+h_{net} = h - t_v
+$$
+
+**Moment, car la traction agit dans l’axe de la membrure entière**
+
+$$
+M_{x,Ed} = N_{x,Ed} \cdot \frac{t_v}{2}
+$$
+
+**Résistance à la traction de la section nette** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot b_2 \cdot h_{net}
+$$
+
+**Module de résistance de la section restante**
+
+$$
+W_{net} = \frac{b_2 \cdot \left(h_{net}\right)^{2}}{6}
+$$
+
+**Résistance à la flexion de la section nette** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net}
+$$
+
 ### Fondation
 
 **Angle de frottement interne, valeur de dimensionnement** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -18676,6 +18928,25 @@ $$
 | Compression entre les bois | GZT | $R_{c,90,d} = 49.0\,\mathrm{kN}$ | $F_{Ed} = 20.0\,\mathrm{kN}$ | $2.45$ |
 | Effort tranchant au grugeage | GZT | $V_{Rd} = 25.9\,\mathrm{kN}$ | $V_{Ed} = 20.0\,\mathrm{kN}$ | $1.29$ |
 
+### Contrefiche en embrèvement
+
+**Données de l’assemblage**
+
+$$
+b = 140\,\mathrm{mm} \qquad d = 160\,\mathrm{mm} \qquad \beta = 45{}^{\circ} \qquad b_2 = 140\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad a_v = 250\,\mathrm{mm} \qquad t_v = 40\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $N_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: |
+| GZT | $-45.0$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compression à l’embrèvement | GZT | $R_{S,d} = 52.6\,\mathrm{kN}$ | $F_{Ed} = 45.0\,\mathrm{kN}$ | $1.17$ |
+| Membrure à l’embrèvement | GZT | $R_{a,d} = 76.0\,\mathrm{kN}$ | $F_{Ed} = 45.0\,\mathrm{kN}$ | $1.69$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -19632,6 +19903,16 @@ Toutes les vérifications effectuées sont satisfaites.
 | Débord de la poutre au-delà de l’appui | $ü$ | $0$ | mm | Valeur par défaut |
 | Débord de la poutre en retombée d’un côté de la poutre | $v_l$ | $400$ | mm | Valeur par défaut |
 | Débord de la poutre en retombée de l’autre côté de la poutre | $v_r$ | $400$ | mm | Valeur par défaut |
+| Débord de la membrure, de son extrémité à l’entaille | $a_v$ | $250$ | mm | Valeur par défaut |
+| Largeur de la contrefiche | $b$ | $140$ | mm | Valeur par défaut |
+| Largeur de la membrure | $b_2$ | $140$ | mm | Valeur par défaut |
+| Inclinaison entre contrefiche et membrure | $\beta$ | $45$ | ° | Valeur par défaut |
+| Hauteur de la contrefiche, perpendiculairement à son axe | $d$ | $160$ | mm | Valeur par défaut |
+| Coefficient d’humidité du bois | $\eta_w$ | $1$ |  | Valeur par défaut |
+| Hauteur de la membrure | $h$ | $200$ | mm | Valeur par défaut |
+| Degré de conformité Compression à l’embrèvement – GZT | $\alpha_{Fca,\text{GZT}}$ | $1.17$ |  | calculé |
+| Degré de conformité Membrure à l’embrèvement – GZT | $\alpha_{Fva,\text{GZT}}$ | $1.69$ |  | calculé |
+| Profondeur de l’entaille | $t_v$ | $40$ | mm | Valeur par défaut |
 | Entraxe entre elles, parallèlement au fil | $a_1$ | $85$ | mm | Valeur par défaut |
 | Entraxe des rangées perpendiculairement au fil | $a_2$ | $50$ | mm | Valeur par défaut |
 | Des premières broches au bois de bout | $a_3$ | $85$ | mm | Valeur par défaut |

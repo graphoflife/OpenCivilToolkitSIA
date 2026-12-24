@@ -30,8 +30,8 @@ def verbindungen(p: Projekt) -> None:
     Stäbe an Knotenblechen (:func:`_knotenbleche`), die Schlitzbleche
     (:func:`_schlitzbleche`), die Bleche aussen (:func:`_aussenbleche`), die
     Laschenstösse (:func:`_laschenstoesse`), die gekreuzten Hölzer
-    (:func:`_gekreuzte`) und die
-    Stützenfüsse (:func:`_stuetzenfuesse`).
+    (:func:`_gekreuzte`), die Druckstösse (:func:`_druckstoesse`), die Versätze
+    (:func:`_versaetze`) und die Stützenfüsse (:func:`_stuetzenfuesse`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -72,6 +72,7 @@ def verbindungen(p: Projekt) -> None:
     _laschenstoesse(p, fichte)
     _gekreuzte(p, fichte)
     _druckstoesse(p, fichte)
+    _versaetze(p, fichte)
     _stuetzenfuesse(p)
 
 
@@ -304,6 +305,23 @@ def _druckstoesse(p: Projekt, fichte: str) -> None:
     p.verbindung(T("Zu tiefe Ausklinkung"), art="holzauflager", holz=fichte, holz_2=fichte,
                  holzauflager={"ausklinkung": "unten", "dh": 130.0},
                  ).kombination(T("Volle Last"), V=10.0)
+
+
+def _versaetze(p: Projekt, fichte: str) -> None:
+    """
+    Ein doppelter Versatz im Freien, der auch Anprall und Zug bekommt: der Zug
+    bleibt offen. Einer mit zu kurzem Vorholz. Und einer, der tiefer
+    eingeschnitten ist als erlaubt.
+    """
+    doppelt = p.verbindung(T("Doppelter Versatz"), art="versatz", holz=fichte, holz_2=fichte,
+                           versatz={"versatz": "doppelt", "feuchteklasse": "2"})
+    doppelt.kombination(T("Volle Last"), V=0.0, N=-40.0)
+    doppelt.kombination(T("Anprall"), V=0.0, N=-55.0, stossartig=True)
+    doppelt.kombination(T("Wind hebt ab"), V=0.0, N=5.0)
+    p.verbindung(T("Zu kurzes Vorholz"), art="versatz", holz=fichte, holz_2=fichte,
+                 versatz={"a_v": 150.0}).kombination(T("Volle Last"), V=0.0, N=-35.0)
+    p.verbindung(T("Zu tiefer Versatz"), art="versatz", holz=fichte, holz_2=fichte,
+                 versatz={"beta": 60.0}).kombination(T("Volle Last"), V=0.0, N=-20.0)
 
 
 def _stuetzenfuesse(p: Projekt) -> None:

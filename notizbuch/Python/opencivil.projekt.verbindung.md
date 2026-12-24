@@ -1,5 +1,5 @@
 ---
-erzeugt: de2964d64a6e
+erzeugt: 7f3f7e8a36d9
 art: modul
 tags: [modul]
 ---
@@ -463,6 +463,7 @@ Eine Verbindung – siehe Dateikopf.
 - `gekreuzt: GekreuztEintrag = teil(GekreuztEintrag, heisst=T('Gekreuzte Hölzer'))`
 - `schwelle: SchwelleEintrag = teil(SchwelleEintrag, heisst=T('Stütze auf Schwelle'))`
 - `holzauflager: HolzauflagerEintrag = teil(HolzauflagerEintrag, heisst=T('Trägerauflager'))`
+- `versatz: VersatzEintrag = teil(VersatzEintrag, heisst=T('Versatz'))`
 - `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)` – Die von Hand – die aus einem Balkensystem kommen im Aufbau dazu.

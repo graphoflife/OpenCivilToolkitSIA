@@ -92,6 +92,7 @@ WOERTER: Dict[str, Wort] = {
     "Querzug": Wort("Querzug", "Querzüge", "m"),
     "Querdruck": Wort("Querdruck", "Querdrücke", "m"),
     "Schwelle": Wort("Schwelle", "Schwellen", "f"),
+    "Versatz": Wort("Versatz", "Versätze", "m"),
     "Stützenfuss": Wort("Stützenfuss", "Stützenfüsse", "m"),
     "Fussplatte": Wort("Fussplatte", "Fussplatten", "f"),
     "Knagge": Wort("Knagge", "Knaggen", "f"),

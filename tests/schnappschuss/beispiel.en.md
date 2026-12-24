@@ -1,6 +1,6 @@
 # Beispiel
 
-656 calculations carried out, 828 values determined.
+667 calculations carried out, 838 values determined.
 
 ## Derivation
 
@@ -9137,6 +9137,182 @@ $$
 \alpha_{Fv90,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{25.9\,\mathrm{kN}}{20\,\mathrm{kN}} = 1.29 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Step joint: Strut in a step joint
+
+**Width of the strut**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Depth of the strut, perpendicular to its axis**
+
+$$
+d = 160\,\mathrm{mm}
+$$
+
+**Inclination between strut and chord**
+
+$$
+\beta = 45{}^{\circ}
+$$
+
+**Width of the chord**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Depth of the chord**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Projection of the chord, from its end to the cut**
+
+$$
+a_v = 250\,\mathrm{mm}
+$$
+
+**Depth of the cut**
+
+$$
+t_v = 40\,\mathrm{mm}
+$$
+
+**Coefficient for the moisture content of timber** *(SIA 265:2012, 3.2.1.3, table 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Shape
+
+Strut 140 × 160 mm of GL24h, at 45° on a chord 140 × 200 mm of GL24h. N is the force in the strut.
+
+#### Not verified
+
+The strut itself, including its flexural buckling.
+
+The chord beside the cut, and what holds the force perpendicular to it: its support belongs under the point where the axes meet.
+
+What holds the strut sideways and secures it against uplift, for example a bolt.
+
+Fatigue, earthquake and fire.
+
+### Compression at the step joint
+
+#### Compression at the step joint – GZT
+
+**Inclination between the force and the grain at the end face** *(SIA 265:2012, 6.9.2.1, (115))*
+
+$$
+\alpha = \frac{\beta}{2} = \frac{45{}^{\circ}}{2} = 22.5{}^{\circ}
+$$
+
+**Compressive strength at an inclination to the grain, timber on timber** *(SIA 265:2012, 6.9.1.2, (113))*
+
+$$
+\begin{aligned}
+  f_{c,\alpha,d} &= \frac{0.8 \cdot f_{c,0,d} \cdot f_{c,90,d}}{0.8 \cdot f_{c,0,d} \cdot \sin^{2} \alpha + f_{c,90,d} \cdot \cos^{2} \alpha} \\
+  &= \frac{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1.9\,\mathrm{N}/\mathrm{mm}^{2}}{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot \sin^{2} 22.5{}^{\circ} + 1.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot \cos^{2} 22.5{}^{\circ}} \\
+  &= 6.64\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**What the end face of the cut carries** *(SIA 265:2012, 6.9.2.1, (115))*
+
+$$
+R_{S,d} = \frac{\eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot t_v}{\cos \beta} = \frac{1 \cdot 6.64\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 40\,\mathrm{mm}}{\cos 45{}^{\circ}} = 52.6\,\mathrm{kN}
+$$
+
+**Compressive strength at an inclination to the grain, timber on timber** *(SIA 265:2012, 6.9.1.2, (113))*
+
+$$
+\begin{aligned}
+  f_{c,\alpha,d} &= \frac{0.8 \cdot f_{c,0,d} \cdot f_{c,90,d}}{0.8 \cdot f_{c,0,d} \cdot \sin^{2} \beta + f_{c,90,d} \cdot \cos^{2} \beta} \\
+  &= \frac{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1.9\,\mathrm{N}/\mathrm{mm}^{2}}{0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot \sin^{2} 45{}^{\circ} + 1.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot \cos^{2} 45{}^{\circ}} \\
+  &= 3.27\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**What the chord carries under the full strut** *(SIA 265:2012, 6.9.2.1, (116))*
+
+$$
+R_{\beta,d} = \eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot d = 1 \cdot 3.27\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 160\,\mathrm{mm} = 73.1\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fca,\text{GZT}} = \frac{R_{S,d}}{F_{Ed}} = \frac{52.6\,\mathrm{kN}}{45\,\mathrm{kN}} = 1.17 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Chord at the step joint
+
+#### Chord at the step joint – GZT
+
+**Length over which the projection fails in shear**
+
+$$
+a = a_v + t_v \cdot \tan \frac{\beta}{2} = 250\,\mathrm{mm} + 40\,\mathrm{mm} \cdot \tan \frac{45{}^{\circ}}{2} = 267\,\mathrm{mm}
+$$
+
+**Force in the strut at which the projection fails in shear** *(SIA 265:2012, 6.9.2.1, (114))*
+
+$$
+R_{a,d} = \frac{\eta_w \cdot 0.8 \cdot f_{v,d} \cdot b_K \cdot a}{\cos \beta} = \frac{1 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 267\,\mathrm{mm}}{\cos 45{}^{\circ}} = 76\,\mathrm{kN}
+$$
+
+**Tension that the strut brings into the chord**
+
+$$
+N_{x,Ed} = F_{Ed} \cdot \cos \beta = 45\,\mathrm{kN} \cdot \cos 45{}^{\circ} = 31.8\,\mathrm{kN}
+$$
+
+**Depth that remains below the cut** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+h_{net} = h - t_v = 200\,\mathrm{mm} - 40\,\mathrm{mm} = 160\,\mathrm{mm}
+$$
+
+**Moment, because the tension acts in the axis of the full chord**
+
+$$
+M_{x,Ed} = N_{x,Ed} \cdot \frac{t_v}{2} = 31.8\,\mathrm{kN} \cdot \frac{40\,\mathrm{mm}}{2} = 0.64\,\mathrm{kNm}
+$$
+
+**Tensile resistance of the net cross-section** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot b_2 \cdot h_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 160\,\mathrm{mm} = 268.8\,\mathrm{kN}
+$$
+
+**Section modulus of the remaining cross-section**
+
+$$
+W_{net} = \frac{b_2 \cdot \left(h_{net}\right)^{2}}{6} = \frac{140\,\mathrm{mm} \cdot \left(160\,\mathrm{mm}\right)^{2}}{6} = 597.3\,\mathrm{cm}^{3}
+$$
+
+**Bending resistance of the net cross-section** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 597.3\,\mathrm{cm}^{3} = 9.56\,\mathrm{kNm}
+$$
+
+**Both together, linearly**
+
+$$
+\eta_{net} = \frac{N_{x,Ed}}{N_{Rd}} + \frac{M_{x,Ed}}{M_{Rd}} = \frac{31.8\,\mathrm{kN}}{268.8\,\mathrm{kN}} + \frac{0.64\,\mathrm{kNm}}{9.56\,\mathrm{kNm}} = 0.185
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fva,\text{GZT}} = \frac{R_{a,d}}{F_{Ed}} = \frac{76\,\mathrm{kN}}{45\,\mathrm{kN}} = 1.69 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -17227,6 +17403,82 @@ $$
 V_{Rd} = \frac{\eta_w \cdot k_{red} \cdot f_{v,d} \cdot b \cdot h_{ef}}{1.5}
 $$
 
+### Compression at the step joint
+
+**Inclination between the force and the grain at the end face** *(SIA 265:2012, 6.9.2.1, (115))*
+
+$$
+\alpha = \frac{\beta}{2}
+$$
+
+**Compressive strength at an inclination to the grain, timber on timber** *(SIA 265:2012, 6.9.1.2, (113))*
+
+$$
+f_{c,\alpha,d} = \frac{0.8 \cdot f_{c,0,d} \cdot f_{c,90,d}}{0.8 \cdot f_{c,0,d} \cdot \sin^{2} \alpha + f_{c,90,d} \cdot \cos^{2} \alpha}
+$$
+
+**What the end face of the cut carries** *(SIA 265:2012, 6.9.2.1, (115))*
+
+$$
+R_{S,d} = \frac{\eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot t_v}{\cos \beta}
+$$
+
+**What the chord carries under the full strut** *(SIA 265:2012, 6.9.2.1, (116))*
+
+$$
+R_{\beta,d} = \eta_w \cdot f_{c,\alpha,d} \cdot b_K \cdot d
+$$
+
+### Chord at the step joint
+
+**Length over which the projection fails in shear**
+
+$$
+a = a_v + t_v \cdot \tan \frac{\beta}{2}
+$$
+
+**Force in the strut at which the projection fails in shear** *(SIA 265:2012, 6.9.2.1, (114))*
+
+$$
+R_{a,d} = \frac{\eta_w \cdot 0.8 \cdot f_{v,d} \cdot b_K \cdot a}{\cos \beta}
+$$
+
+**Tension that the strut brings into the chord**
+
+$$
+N_{x,Ed} = F_{Ed} \cdot \cos \beta
+$$
+
+**Depth that remains below the cut** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+h_{net} = h - t_v
+$$
+
+**Moment, because the tension acts in the axis of the full chord**
+
+$$
+M_{x,Ed} = N_{x,Ed} \cdot \frac{t_v}{2}
+$$
+
+**Tensile resistance of the net cross-section** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot b_2 \cdot h_{net}
+$$
+
+**Section modulus of the remaining cross-section**
+
+$$
+W_{net} = \frac{b_2 \cdot \left(h_{net}\right)^{2}}{6}
+$$
+
+**Bending resistance of the net cross-section** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net}
+$$
+
 ### Foundation
 
 **Angle of internal friction, design value** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -18676,6 +18928,25 @@ $$
 | Compression between the timbers | GZT | $R_{c,90,d} = 49.0\,\mathrm{kN}$ | $F_{Ed} = 20.0\,\mathrm{kN}$ | $2.45$ |
 | Shear force at the notch | GZT | $V_{Rd} = 25.9\,\mathrm{kN}$ | $V_{Ed} = 20.0\,\mathrm{kN}$ | $1.29$ |
 
+### Strut in a step joint
+
+**Data for the connection**
+
+$$
+b = 140\,\mathrm{mm} \qquad d = 160\,\mathrm{mm} \qquad \beta = 45{}^{\circ} \qquad b_2 = 140\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad a_v = 250\,\mathrm{mm} \qquad t_v = 40\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $N_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: |
+| GZT | $-45.0$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compression at the step joint | GZT | $R_{S,d} = 52.6\,\mathrm{kN}$ | $F_{Ed} = 45.0\,\mathrm{kN}$ | $1.17$ |
+| Chord at the step joint | GZT | $R_{a,d} = 76.0\,\mathrm{kN}$ | $F_{Ed} = 45.0\,\mathrm{kN}$ | $1.69$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -19632,6 +19903,16 @@ All verifications performed are satisfied.
 | Projection of the girder beyond the support | $ü$ | $0$ | mm | Default |
 | Projection of the downstand beam on one side of the girder | $v_l$ | $400$ | mm | Default |
 | Projection of the downstand beam on the other side of the girder | $v_r$ | $400$ | mm | Default |
+| Projection of the chord, from its end to the cut | $a_v$ | $250$ | mm | Default |
+| Width of the strut | $b$ | $140$ | mm | Default |
+| Width of the chord | $b_2$ | $140$ | mm | Default |
+| Inclination between strut and chord | $\beta$ | $45$ | ° | Default |
+| Depth of the strut, perpendicular to its axis | $d$ | $160$ | mm | Default |
+| Coefficient for the moisture content of timber | $\eta_w$ | $1$ |  | Default |
+| Depth of the chord | $h$ | $200$ | mm | Default |
+| Degree of compliance Compression at the step joint – GZT | $\alpha_{Fca,\text{GZT}}$ | $1.17$ |  | calculated |
+| Degree of compliance Chord at the step joint – GZT | $\alpha_{Fva,\text{GZT}}$ | $1.69$ |  | calculated |
+| Depth of the cut | $t_v$ | $40$ | mm | Default |
 | Spacing between them, parallel to the grain | $a_1$ | $85$ | mm | Default |
 | Spacing of the rows perpendicular to the grain | $a_2$ | $50$ | mm | Default |
 | From the foremost dowels to the end grain | $a_3$ | $85$ | mm | Default |

@@ -1,5 +1,5 @@
 ---
-erzeugt: 95567daf2c1a
+erzeugt: 4a12e6ecfe0c
 art: modul
 tags: [modul]
 ---
@@ -232,5 +232,6 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]

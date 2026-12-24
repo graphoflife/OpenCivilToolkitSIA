@@ -2020,4 +2020,143 @@ SAETZE: Dict[str, str] = {
     "Überstand des Trägers über das Auflager hinaus": "Débord [Träger:du] au-delà [Auflager:du]",
     "Die Kontaktfläche mit einer Festigkeit, die vom Vorholz abhängt":
         "La surface de contact avec une [Druckfestigkeit:sg] qui dépend du débord",
+    "Auf dieser Länge kann das Holz vor der Strebe abscheren":
+        "Sur cette longueur, [Holz:le] devant la contrefiche peut céder par [Schub:sg]",
+    "Beide Einschnitte zusammen": "Les deux entailles ensemble",
+    "Breite der Strebe": "Largeur de la contrefiche",
+    "Breite des Gurts": "Largeur de la membrure",
+    "Das Vorholz ist zu kurz: mindestens {ab:.0f} mm ({stelle}).":
+        "Le débord est trop court : au moins {ab:.0f} mm ({stelle}).",
+    (
+        "Der Einschnitt ist länger, als die Strebe breit auf dem Gurt steht: weniger tief "
+        "schneiden oder eine höhere Strebe wählen."):
+        (
+            "L’entaille est plus longue que l’appui de la contrefiche sur la membrure : entailler "
+            "moins profond ou choisir une contrefiche plus haute."),
+    (
+        "Der Gurt neben dem Einschnitt, und was die Kraft quer zu ihm hält: sein Auflager gehört "
+        "unter den Schnittpunkt der Achsen."):
+        (
+            "La membrure à côté de l’entaille, et ce qui retient la force perpendiculaire à elle :"
+            " son [Auflager:sg] doit se trouver sous le point où les [Achse:pl] se croisent."),
+    "Der hintere Einschnitt muss mehr als {um:.0f} mm tiefer sein als der vordere ({stelle}).":
+        (
+            "L’entaille arrière doit être plus profonde que l’entaille avant de plus de {um:.0f} "
+            "mm ({stelle})."),
+    "Die Strebe selbst, auch ihr Knicken.": "La contrefiche elle-même, y compris son [Knicken:sg].",
+    "Doppelt": "Double",
+    "Druck am Versatz": "Compression à [Versatz:le]",
+    (
+        "Ein Einschnitt von {ist:.0f} mm ist zu tief: hier sind höchstens {bis:.0f} mm erlaubt "
+        "({stelle})."):
+        (
+            "Une entaille de {ist:.0f} mm est trop profonde : au plus {bis:.0f} mm sont admis ici "
+            "({stelle})."),
+    "Ein Einschnitt vorn an der Strebe": "Une entaille à l’avant de la contrefiche",
+    "Eine Strebe aus Holz drückt in einem Einschnitt auf einen Gurt, nur über Kontakt: für Druck":
+        (
+            "Une contrefiche en [Holz:sg] appuie dans une entaille d’une membrure, par contact "
+            "seulement : pour la compression"),
+    "Einfach": "Simple",
+    "Einschnitt": "Entaille",
+    "Gurt": "Membrure",
+    "Gurt am Versatz": "Membrure à [Versatz:le]",
+    "Höhe der Strebe, quer zu ihrer Achse":
+        "Hauteur de la contrefiche, perpendiculairement à son [Achse:sg]",
+    "Höhe des Gurts": "Hauteur de la membrure",
+    "Höhe, die unter dem Einschnitt bleibt": "Hauteur qui reste sous l’entaille",
+    "Kraft in der Strebe, bei der das Vorholz abschert":
+        "Force dans la contrefiche à laquelle le débord cède par [Schub:sg]",
+    "Länge, auf der das Vorholz abschert": "Longueur sur laquelle le débord cède par [Schub:sg]",
+    "Moment, weil der Zug in der Achse des ganzen Gurts angreift":
+        "[Moment:Sg], car la traction agit dans [Achse:le] de la membrure entière",
+    "Restquerschnitt": "[Querschnitt:Sg] restante",
+    "Schnitt quer zum Gurt": "[Schnitt:Sg] perpendiculaire à la membrure",
+    "Strebe": "Contrefiche",
+    (
+        "Strebe {b:.0f} × {d:.0f} mm aus {holz}, unter {beta:.0f}° auf einem Gurt {b_2:.0f} × "
+        "{h:.0f} mm aus {holz_2}. N ist die Kraft in der Strebe."):
+        (
+            "Contrefiche {b:.0f} × {d:.0f} mm en {holz}, à {beta:.0f}° sur une membrure {b_2:.0f} "
+            "× {h:.0f} mm en {holz_2}. N est la force dans la contrefiche."),
+    "Tiefe des Einschnitts": "Profondeur de l’entaille",
+    "Tiefe des hinteren Einschnitts": "Profondeur de l’entaille arrière",
+    "Tiefe des vorderen Einschnitts": "Profondeur de l’entaille avant",
+    "Tiefe hinten": "Profondeur arrière",
+    "Tiefe vorn": "Profondeur avant",
+    "Vorholz des Gurts, von seinem Ende bis zum Einschnitt":
+        "Débord de la membrure, de son extrémité à l’entaille",
+    "Was der Gurt unter der ganzen Strebe trägt":
+        "Ce que porte la membrure sous toute la contrefiche",
+    "Was die Stirn des Einschnitts trägt": "Ce que porte le bout de l’entaille",
+    "Was die Strebe seitlich hält und gegen Abheben sichert, etwa ein Bolzen.":
+        (
+            "Ce qui tient la contrefiche latéralement et l’empêche de se soulever, par exemple "
+            "[Schraube:un]."),
+    "Widerstandsmoment des Restquerschnitts": "[Widerstandsmoment:Sg] [Querschnitt:du] restante",
+    "Winkel zum Gurt": "Inclinaison sur la membrure",
+    "Winkel zwischen Strebe und Gurt": "Inclinaison entre contrefiche et membrure",
+    "Winkel zwischen der Kraft und der Faser an der Stirn":
+        "Inclinaison entre la force et le fil au bout",
+    (
+        "Zug zieht die Strebe aus dem Versatz: das braucht eine andere Verbindung, und die ist "
+        "hier nicht geprüft."):
+        (
+            "La traction tire la contrefiche hors [Versatz:du] : il faut un autre assemblage, et "
+            "il n’est pas vérifié ici."),
+    "Zug, den die Strebe in den Gurt bringt":
+        "Traction que la contrefiche introduit dans la membrure",
+    "Zwei Einschnitte hintereinander, der hintere tiefer: für grössere Kräfte":
+        (
+            "Deux entailles l’une derrière l’autre, celle de derrière plus profonde : pour des "
+            "forces plus grandes"),
+    (
+        "das Holz zwischen dem Einschnitt und dem Ende des Gurts. Ist es zu kurz, schert es ab; "
+        "die Norm verlangt mindestens 150 mm"):
+        (
+            "[Holz:le] entre l’entaille et l’extrémité de la membrure. S’il est trop court, il "
+            "cède par [Schub:sg] ; [Norm:le] exige au moins 150 mm"),
+    "das Vorholz, auf Abscheren": "le débord, en [Schub:sg]",
+    "der Gurt unter der Strebe": "la membrure sous la contrefiche",
+    "der Rest des Gurts am Einschnitt": "le reste de la membrure à l’entaille",
+    (
+        "die Normalkraft, Druck ist negativ. Zug zieht die Strebe heraus: das prüft die App nicht "
+        "und sagt es"):
+        (
+            "[Normalkraft:le], la compression est négative. La traction arrache la contrefiche : "
+            "l’app ne le vérifie pas et le dit"),
+    "die Stirn des Einschnitts, im Gurt": "le bout de l’entaille, dans la membrure",
+    "die Stirn des Einschnitts, in der Strebe": "le bout de l’entaille, dans la contrefiche",
+    (
+        "die Stirn halbiert den stumpfen Winkel zwischen Strebe und Gurt: so drückt sie auf beide "
+        "Hölzer gleich schräg"):
+        (
+            "le bout partage en deux l’ouverture obtuse entre contrefiche et membrure : ainsi il "
+            "appuie sur les deux pièces avec la même inclinaison"),
+    (
+        "die hintere Stirn steht rechtwinklig zur Strebe. Beide drücken zusammen, dafür müssen sie"
+        " genau passen"):
+        (
+            "le bout arrière est perpendiculaire à la contrefiche. Les deux appuient ensemble, ils"
+            " doivent donc être bien ajustés"),
+    (
+        "ein einfacher Einschnitt geht höchstens auf ein Viertel der Höhe, bei steilen Streben auf"
+        " ein Sechstel"):
+        (
+            "une entaille simple va au plus jusqu’au quart de la hauteur, jusqu’au sixième pour "
+            "les contrefiches raides"),
+    "unter dem Einschnitt bleibt weniger Holz für den Zug, den die Strebe in den Gurt bringt":
+        (
+            "sous l’entaille, il reste moins [Holz:de] pour la traction que la contrefiche "
+            "introduit dans la membrure"),
+    (
+        "zwischen den Achsen der beiden Hölzer. Je flacher die Strebe, desto mehr schiebt sie das "
+        "Holz davor weg"):
+        (
+            "entre les [Achse:pl] des deux pièces. Plus la contrefiche est plate, plus elle "
+            "repousse [Holz:le] devant elle"),
+    "Druckfestigkeit schräg zur Faser, Holz auf Holz":
+        "[Druckfestigkeit:Sg] oblique au fil, [Holz:sg] sur [Holz:sg]",
+    "je Kombination der Bemessungswert in der Achse der Strebe":
+        "par combinaison, [Bemessungswert:le] dans [Achse:le] de la contrefiche",
 }

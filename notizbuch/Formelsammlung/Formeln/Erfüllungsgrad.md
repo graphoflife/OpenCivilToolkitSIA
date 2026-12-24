@@ -1,5 +1,5 @@
 ---
-erzeugt: 285faf7386ad
+erzeugt: f7cbfec7c77f
 art: formel
 tags: [formel]
 ---
@@ -100,6 +100,8 @@ $$
 - [[Bolzen im Holz]]
 - [[Druck zwischen den Hölzern]]
 - [[Querkraft an der Ausklinkung]]
+- [[Druck am Versatz]]
+- [[Gurt am Versatz]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

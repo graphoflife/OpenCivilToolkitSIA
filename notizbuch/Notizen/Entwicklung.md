@@ -7,6 +7,35 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-24 · Verbindungen, fünfter Teil e) – der Versatz
+
+Eine Strebe drückt in einem Einschnitt auf einen Gurt, einfach oder doppelt.
+Beispiel aus GL24h: Strebe 140 × 160 mm unter 45°, 40 mm tief in einen Gurt
+140 × 200 mm versetzt, mit 250 mm Vorholz. Die Stirn trägt 52.6 kN, das Vorholz
+76 kN; bei C24 sind es 46.5 und 47.5 kN. Damit ist Teil 5, Holz, fertig.
+
+Warum so gebaut:
+
+- **Die Norm gibt Mindestmasse, hier stehen Widerstände.** Aus (114) bis (116)
+  folgt je eine Kraft, bei der es genau reicht: so steht der Versatz mit einem
+  Erfüllungsgrad da wie jede andere Verbindung.
+- **Zwei Nachweise:** der Druck an der Stirn und unter der Strebe, und der Gurt
+  mit Vorholz und Restquerschnitt. Sind die Hölzer verschieden, zählt an der
+  Stirn das schwächere.
+- **Zu tief, zu kurz, zu wenig gestuft steht rot da** und rechnet nicht: die
+  Norm lässt es nicht zu.
+- **Zug bleibt offen.** Er zieht die Strebe heraus; dafür gibt es keinen
+  Widerstand, also auch kein «erfüllt».
+- Was alle drei Verbindungen ohne Stifte teilen, steht in `Fugenform` und
+  `Fugenverbindung`; der Querdruck ist die Unterart, die nur Schwelle und
+  Auflager brauchen.
+- **128 Plätze im Zwischenspeicher** statt 64: das Startbeispiel hat jetzt 33
+  Bauteile, zwei solche Projekte nebeneinander brauchen 66. Mit 64 rechnete
+  jeder Wechsel zwischen ihnen alles neu.
+- **Datenfassung 30:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-24 · Verbindungen, fünfter Teil d) – Stütze auf Schwelle, Trägerauflager
 
 Zwei Stellen, an denen Holz auf Holz drückt, ohne Verbindungsmittel. Beispiele

@@ -132,6 +132,26 @@ export const ZEICHEN = {
   'vb-kerbe-oben': {
     pfade: ['M4 9h8V5h10v9H4z', 'M4 14h6v7H4z'],
   },
+  // Die Strebe kommt von rechts oben und drückt in den Einschnitt des Gurts.
+  'vb-art-versatz': {
+    pfade: ['M2 13h5l1.6 3.4L16 13h6v8H2z', 'M7 13L16.5 3.5 M16 13l6-6'],
+  },
+  'vb-strebe': {
+    pfade: ['M2 16L16 2 M8 22L22 8 M2 16l6 6', 'M8.5 15.5l7-7'],
+  },
+  'vb-gurt': {
+    pfade: ['M2 7h6l2 4.5L18 7h4v11H2z', 'M5 14.5h14'],
+  },
+  'vb-einschnitt': {
+    pfade: ['M2 8h5l3 8 9-8h3', 'M2 21h20'],
+  },
+  // Der Einschnitt im Gurt: einer, oder zwei hintereinander, der hintere tiefer.
+  'vb-versatz-einfach': {
+    pfade: ['M2 8h5l2.5 6L18 8h4v12H2z'],
+  },
+  'vb-versatz-doppelt': {
+    pfade: ['M2 8h4l1.8 4L12 8l3.5 6.5L19 8h3v12H2z'],
+  },
   // Die Stütze auf ihrer Platte, darunter Mörtel und Beton.
   'vb-art-stuetzenfuss': {
     pfade: ['M8.5 2v11 M15.5 2v11', 'M2.5 17h19v5h-19z'],

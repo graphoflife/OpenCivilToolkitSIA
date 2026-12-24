@@ -1,5 +1,5 @@
 ---
-erzeugt: 5fe26e014008
+erzeugt: 6a9be2d56068
 art: modul
 tags: [modul]
 ---
@@ -273,6 +273,7 @@ def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.nachweise_versatz]]
 
 ## Formeln aus diesem Modul
 

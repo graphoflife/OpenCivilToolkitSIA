@@ -1,5 +1,5 @@
 ---
-erzeugt: 69b690de890e
+erzeugt: 89fbb66431a5
 art: modul
 tags: [modul]
 ---
@@ -332,6 +332,40 @@ Die Masse eines Trägers aus Holz, seines Auflagers und seiner Ausklinkung.
 def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 ```
 
+### VersatzEintrag
+
+```python
+@dataclass
+class VersatzEintrag(Artteil)
+```
+
+Die Masse einer Strebe, des Gurts und des Einschnitts darin.
+
+- `VORGABEN = am_gurt.VORGABEN`
+- `b: float = bereich(140.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `d: float = bereich(160.0, heisst=T('Höhe d'), einheit=MM, ueber=0.0)`
+- `beta: float = bereich(45.0, heisst=T('Winkel β'), einheit=GRAD, ab=15.0, bis=75.0)`
+- `b_2: float = bereich(140.0, heisst=T('Breite b_2'), einheit=MM, ueber=0.0)`
+- `h: float = bereich(200.0, heisst=T('Höhe h'), einheit=MM, ueber=0.0)`
+- `a_v: float = bereich(250.0, heisst=T('Vorholz a_v'), einheit=MM, ueber=0.0)`
+- `versatz: am_gurt.Versatzform = am_gurt.Versatzform.EINFACH`
+- `t_v: float = bereich(40.0, heisst=T('Tiefe t_v'), einheit=MM, ueber=0.0)`
+- `t_1: float = bereich(25.0, heisst=T('Tiefe t_1'), einheit=MM, ueber=0.0)` – Mit `t_2` nur beim doppelten Versatz gebraucht, `t_v` nur beim einfachen.
+- `t_2: float = bereich(45.0, heisst=T('Tiefe t_2'), einheit=MM, ueber=0.0)`
+- `feuchteklasse: Feuchteklasse = Feuchteklasse.EINS`
+
+#### VersatzEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### VersatzEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
 
 ## Braucht
 
@@ -350,6 +384,7 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
+- [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
