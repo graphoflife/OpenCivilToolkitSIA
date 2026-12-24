@@ -1,5 +1,5 @@
 ---
-erzeugt: 8bd93cc8c8d8
+erzeugt: 6bc88e6b2867
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 4.2.2.1, (10)"
@@ -26,7 +26,7 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-N_{Rd}^{-} = -\eta_w \cdot f_{c,0,d} \cdot A = -0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64000\,\mathrm{mm}^{2} = -742.4\,\mathrm{kN}
+N_{Rd}^{-} = -\eta_w \cdot f_{c,0,d,\text{GL24h}} \cdot A = -0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64000\,\mathrm{mm}^{2} = -742.4\,\mathrm{kN}
 $$
 
 ## Im Code

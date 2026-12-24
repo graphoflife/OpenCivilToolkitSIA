@@ -2638,4 +2638,39 @@ SAETZE: Dict[str, str] = {
             "[Stab:Un] en [Holz:sg] lamellé-collé, 120 × 200 mm, entre deux [Blech:pl] de 8 mm, "
             "avec six [Schraube:pl] M16 4.6. [Schraube:Les] sont déterminants : trois en file "
             "portent chacun moins qu’un seul. Satisfait."),
+    "Dicke t_L": "Épaisseur t_L",
+    (
+        "Die Bolzen sitzen nur im unteren Teil des Balkens. Die Querkraft reisst Stab und Laschen "
+        "quer zur Faser auf: beide brauchen eine Verstärkung. Erfüllt."):
+        (
+            "[Schraube:Les] ne se trouvent que dans la partie inférieure [Balken:du]. "
+            "[Querkraft:Le] fend [Stab:sg] et [Lasche:pl] perpendiculairement au fil : les deux "
+            "ont besoin d’un renforcement. Vérifié."),
+    (
+        "Drei Bolzen übereinander und zwei hintereinander tragen Querkraft und Moment über den "
+        "Stoss. Stab und Laschen sind aus verschiedenem Holz. Erfüllt."):
+        (
+            "Trois [Schraube:pl] superposés et deux à la file transmettent [Querkraft:sg] et "
+            "[Moment:sg] à travers l’aboutage. [Stab:Sg] et [Lasche:pl] sont de [Holz:pl] "
+            "différents. Vérifié."),
+    (
+        "Ein Stab, 120 × 200 mm, in der Länge gestossen: zwei Laschen von 80 mm und je Seite sechs"
+        " Bolzen M16. Die Kraft biegt die Laschen quer, darum sind sie dicker als der halbe Stab. "
+        "Erfüllt."):
+        (
+            "[Stab:Un], 120 × 200 mm, aboutée en longueur : deux [Lasche:pl] de 80 mm et six "
+            "[Schraube:pl] M16 de chaque côté. La force fléchit [Lasche:les] latéralement, c’est "
+            "pourquoi ils sont plus épais que la moitié [Stab:du]. Vérifié."),
+    "Gestossener Balken": "[Balken:Sg] aboutée",
+    "Holz der Laschen": "[Holz:Sg] [Lasche:des]",
+    (
+        "Laschen von nur 30 mm. Die Bolzen halten, aber sie ziehen an der Innenseite der Laschen "
+        "und biegen sie: das Holz hält das nicht."):
+        (
+            "Des [Lasche:pl] de seulement 30 mm. [Schraube:Les] tiennent, mais ils tirent sur la "
+            "face intérieure [Lasche:des] et les fléchissent : [Holz:le] n’y résiste pas."),
+    "Laschenstoss": "Aboutage à [Lasche:pl]",
+    "Stoss mit Verstärkung": "Aboutage avec renforcement",
+    "Zu dünne Laschen": "[Lasche:Pl] trop minces",
+    "Zugstab mit Laschen": "[Stab:Sg] tendue avec [Lasche:pl]",
 }

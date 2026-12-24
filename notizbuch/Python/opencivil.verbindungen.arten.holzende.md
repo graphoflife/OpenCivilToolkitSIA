@@ -1,5 +1,5 @@
 ---
-erzeugt: 86f9a060947f
+erzeugt: e860426a41b8
 art: modul
 tags: [modul]
 ---
@@ -9,11 +9,10 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Ein Holz, das Stabdübel oder Bolzen an Bleche hängen: die Wahlen, die Zahlen
-seiner Abstände und des Holzes, die Form ohne die Lage der Bleche
-([[opencivil.verbindungen.arten.holzende#Holzende|Holzende]]) und das Bauteil im Rechenwerk
-([[opencivil.verbindungen.arten.holzende#Holzverbindung|Holzverbindung]]). Wo die Bleche liegen, sagt die Art: in Schlitzen
-([[opencivil.verbindungen.arten.schlitzblech|.schlitzblech]]) oder aussen ([[opencivil.verbindungen.arten.aussenbleche|.aussenbleche]]).
+Ein Holz, das an Stabdübeln oder Bolzen hängt: die Wahlen, die Zahlen seiner
+Abstände und des Holzes, die Form ([[opencivil.verbindungen.arten.holzende#Holzende|Holzende]]) und das Bauteil im
+Rechenwerk ([[opencivil.verbindungen.arten.holzende#Holzverbindung|Holzverbindung]]). Womit es verbunden ist, sagen die Arten:
+mit Blechen ([[opencivil.verbindungen.arten.holz_an_blech|.holz_an_blech]]) oder mit Laschen ([[opencivil.verbindungen.arten.laschenstoss|.laschenstoss]]).
 
 
 ## DIE KRÄFTE
@@ -28,8 +27,7 @@ verlangt es die Norm: äussere Ausmitten stecken nicht in ihren Werten
 ## DIE FORM
 
 x ab dem Gelenk in das Holz hinein, z ab seiner Achse nach oben. In x folgen
-u bis zum Hirnholz, a_3 bis zur ersten Spalte, a_1 je Spalte und e_x bis zum
-Ende der Bleche.
+u bis zum Hirnholz, a_3 bis zur ersten Spalte und a_1 je Spalte.
 
 
 ## EINHEITEN
@@ -95,13 +93,13 @@ def holzfelder(lage: Stiftlage, verstaerkung: Verstaerkung) -> List[Feld]
 
 Das Holz, wo das Gelenk liegt, und was von den Wahlen dazukommt.
 
-### randfelder
+### querschnitt_und
 
 ```python
-def randfelder() -> List[Feld]
+def querschnitt_und(u: Feld, lage: Stiftlage, verstaerkung: Verstaerkung) -> List[Feld]
 ```
 
-Die Ränder der Bleche.
+Breite und Höhe, der Abstand `u` der Art, und was von den Wahlen dazukommt.
 
 ### Holzende
 
@@ -110,7 +108,7 @@ Die Ränder der Bleche.
 class Holzende
 ```
 
-Die Masse des Anschlusses in m – wo die Bleche liegen, sagt die Art.
+Die Masse des Anschlusses in m – womit das Holz verbunden ist, sagt die Art.
 
 - `stift: Stift`
 - `bild: Schraubenbild`
@@ -119,14 +117,10 @@ Die Masse des Anschlusses in m – wo die Bleche liegen, sagt die Art.
 - `h: float`
 - `u: float`
 - `a_3: float`
-- `t: float`
-- `e_x: float`
-- `e_z: float`
 - `a_o: Any` – Von der Oberkante des Holzes zur obersten Reihe – `None`: in der Mitte.
 - `quer: bool` – Ob eine Kombination die Ränder oben und unten beansprucht.
 - `zug: bool` – Ob eine das Hirnholz beansprucht.
 - `verstaerkt: bool`
-- `BLECH: ClassVar[str] = ''` – Wie ein Blech in den Nachweisen heisst.
 
 #### Holzende.gemeinsam
 
@@ -178,24 +172,6 @@ def rand_oben(self) -> float
 def rand_unten(self) -> float
 ```
 
-#### Holzende.h_p
-
-```python
-@property
-def h_p(self) -> float
-```
-
-Die Höhe der Bleche.
-
-#### Holzende.blech_x
-
-```python
-@property
-def blech_x(self) -> List[float]
-```
-
-Die Mitte jedes Blechs in der Breite des Holzes, ab seiner Mitte.
-
 #### Holzende.zu_klein
 
 ```python
@@ -221,11 +197,21 @@ def nicht_geprueft(self) -> Sequence[str]
 
 Was diese Verbindung nicht prüft, je ein Satz.
 
+#### Holzende.holz
+
+```python
+def holz(self, holzart: Holzart, **eigen: Any) -> Holzanschluss
+```
+
+Der Baustein eines der Hölzer – alle haben dieselben Stifte und dieselbe Höhe.
+
 #### Holzende.bausteine
 
 ```python
-def bausteine(self, holzart: Holzart) -> Bausteine
+def bausteine(self, holzart: Callable[[str], Holzart]) -> Bausteine
 ```
+
+Woraus sie besteht – `holzart` je Rolle eines Holzes.
 
 #### Holzende.kraefte
 
@@ -235,25 +221,16 @@ def kraefte(self, k: Verbindungskombination) -> Schnittkraefte
 
 V, N und M im Schwerpunkt aller Stifte.
 
-#### Holzende.wirkung
-
-```python
-def wirkung(self, k: Verbindungskombination, je_blech: float) -> Wirkung
-```
-
-Dasselbe, und was davon das Blech mit dem Anteil `je_blech` bekommt:
-in seinen Löchern und am Gelenk.
-
 ### Holzverbindung
 
 ```python
 class Holzverbindung(Verbindung)
 ```
 
-Ein Holz an Blechen – `stoffe` je Rolle: `holz` und `blech`.
+Ein Holz an Stabdübeln oder Bolzen – die Rolle seines Stoffs ist `holz`.
 
 - `WAHLEN = ('groesse', 'abstaende', 'lage', 'verstaerkung', 'quer', 'zug')`
-- `MASSE = ('b', 'h', 'reihen', 'spalten', 'a_1', 'a_2', 'a_3', 't')`
+- `MASSE = ('b', 'h', 'reihen', 'spalten', 'a_1', 'a_2', 'a_3')`
 - `KRAEFTE = (Kraftspalte(Mathe('V_{Ed}\\ [\\mathrm{kN}]'), lambda w: w.holz.V), K…`
 - `NIMMT = ('V', 'N', 'M')`
 - `STOSSARTIG = True`
@@ -265,6 +242,8 @@ Ein Holz an Blechen – `stoffe` je Rolle: `holz` und `blech`.
 - `datenblatt: str`
 - `quer: bool`
 - `zug: bool`
+- `HEBELARM = T('Hebelarm vom Gelenk zu den Stiften')`
+- `STEIFIGKEIT = T('Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im Ba…`
 
 #### Holzverbindung.beiwerte_anmelden
 
@@ -281,8 +260,7 @@ def beiwert_anmelden(self, feld: Feld, zahl: float) -> None
 #### Holzverbindung.holzart
 
 ```python
-@property
-def holzart(self) -> Holzart
+def holzart(self, rolle: str) -> Holzart
 ```
 
 #### Holzverbindung.fuellen
@@ -294,7 +272,7 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 #### Holzverbindung._hinweise
 
 ```python
-def _hinweise(self, f: Holzende) -> List[str]
+def _hinweise(self, f: Any) -> List[str]
 ```
 
 Was auffällt, ohne ein Nachweis zu sein.
@@ -328,7 +306,6 @@ Wovon die Rechnung bei Stift und Loch ausgeht.
 
 - `REFERENZ_AUSMITTE = 'SIA 265:2012, 6.1.1.10'`
 - `REFERENZ_FACHWERK = 'SIA 265:2012, 5.3.6.2.2'`
-- `BLECHRAND = 1.4` – So viele Lochdurchmesser bis zum Rand des Blechs, mindestens (nach Vorgabe, wie bei den Schrauben des Stahlbaus).
 - `TOLERANZ = 1e-09` – Unter diesem Abstand gelten zwei Masse als gleich, m.
 
 ## Braucht
@@ -346,15 +323,16 @@ Wovon die Rechnung bei Stift und Loch ausgeht.
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
-- [[opencivil.verbindungen.nachweise]]
-- [[opencivil.verbindungen.nachweise_holz]]
 
 ## Gebraucht von
 
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.holz_an_blech]]
+- [[opencivil.verbindungen.arten.holz_bild]]
+- [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
-- [[opencivil.verbindungen.arten.schlitzblech_bild]]
 - [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul
@@ -362,3 +340,4 @@ Wovon die Rechnung bei Stift und Loch ausgeht.
 - [[Hebelarm am Schlitzblech]] · `Holzverbindung.form_schreiben`
 - [[Verschiebungsmodul eines Anschlusses mit Stabdübeln]] · `Holzverbindung._steifigkeit_schreiben`
 - [[Verschiebungsmodul eines Stabdübels, Stahl–Holz]] · `Holzverbindung._steifigkeit_schreiben`
+- [[Verschiebungsmodul eines Stifts, Holz–Holz]] · `Holzverbindung._steifigkeit_schreiben`

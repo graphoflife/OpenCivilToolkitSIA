@@ -1,5 +1,5 @@
 ---
-erzeugt: b4697af7a8b7
+erzeugt: 3094a26cf1d9
 art: modul
 tags: [modul]
 ---
@@ -385,6 +385,16 @@ def bleche_aussen(roh: Any) -> Tuple[Any, List[str]]
 Der Uebergang zu den Blechen aussen am Holz (2026-12-24): eine Verbindung
 hat einen Teil fuer sie mehr, der einer alten Datei fehlt wie dem
 Winkelanschluss der seine.
+
+### laschenstoesse
+
+```python
+def laschenstoesse(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum Laschenstoss (2026-12-24): eine Verbindung hat einen
+Teil fuer ihn und ein zweites Holz mehr. Einer alten Datei fehlen beide,
+und gebraucht werden sie erst, wenn man diese Art waehlt.
 
 ### angegebene_datenfassung
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7b2a24d29f36
+erzeugt: 4cff9b770664
 art: formel
 tags: [formel]
 ---
@@ -34,7 +34,7 @@ $$
 ## Im Code
 
 - [[opencivil.verbindungen.nachweise#Abscheren._gruppe|Abscheren._gruppe]]
-- [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.im_holz|Stabduebeltrag.im_holz]]
+- [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.in_allen|Stabduebeltrag.in_allen]]
 
 ## Themen
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8b51371afd4f
+erzeugt: 70838acfb951
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -501,11 +501,14 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.aussenbleche]] – ein Holz zwischen zwei Blechen, mit Bolzen.
       - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
       - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
+      - [[opencivil.verbindungen.arten.holz_an_blech]] – ein Holz, das an Blechen hängt.
+      - [[opencivil.verbindungen.arten.holz_bild]] – Ansicht und Schnitt eines Holzes mit Stiften.
       - [[opencivil.verbindungen.arten.holzende]] – was das Ende eines Holzes mit Stiften gemeinsam hat.
       - [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
       - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
+      - [[opencivil.verbindungen.arten.laschenstoss]] – zwei Hölzer, mit Laschen aus Holz gestossen.
+      - [[opencivil.verbindungen.arten.mit_bolzen]] – was die Verbindungen mit Bolzen im Holz teilen.
       - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
-      - [[opencivil.verbindungen.arten.schlitzblech_bild]] – Ansicht und Schnitt eines Holzes an Blechen.
       - [[opencivil.verbindungen.arten.stirnplatte]] – ein Träger mit einer kurzen Stirnplatte.
       - [[opencivil.verbindungen.arten.stirnplatte_bild]] – Ansicht und Schnitt einer kurzen Stirnplatte.
       - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
@@ -519,6 +522,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.gruppe]] – ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.
     - [[opencivil.verbindungen.hilfe]] – die Hilfe je Kapitel der Maske einer Verbindung.
   - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
+      - [[opencivil.verbindungen.mittel.holz_an_holz]] – Stifte, die nur durch Holz gehen (SIA 265:2012).
       - [[opencivil.verbindungen.mittel.kehlnaht]] – was eine Kehlnaht trägt.
       - [[opencivil.verbindungen.mittel.schraube]] – Schrauben im Stahlbau: Tabellen und Widerstände.
       - [[opencivil.verbindungen.mittel.stabduebel]] – Stabdübel und Bolzen im Holz.

@@ -18,6 +18,7 @@ from opencivil.core.wahl import Wahl
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
 from opencivil.verbindungen.arten.fahnenblech import Fahnenblech
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
+from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
@@ -30,6 +31,7 @@ class Paarung(Wahl):
 
     STAHL_STAHL = ("stahl_stahl", T("Stahl–Stahl"), T("Zwei Stahlprofile"))
     STAHL_HOLZ = ("stahl_holz", T("Stahl–Holz"), T("Ein Holz an Blechen aus Stahl"))
+    HOLZ_HOLZ = ("holz_holz", T("Holz–Holz"), T("Zwei Hölzer, ohne Bleche dazwischen"))
     STAHL_BETON = ("stahl_beton", T("Stahl–Beton"), T("Ein Bauteil aus Stahl auf oder an Beton"))
 
     @property
@@ -58,6 +60,9 @@ class Verbindungsart(Wahl):
     AUSSENBLECHE = ("aussenbleche", beschriftung(T("Bleche aussen")),
                     T("Zwei Bleche aussen am Holz, mit Bolzen durch alles: für Zug, Druck, "
                       "Querkraft und Moment"))
+    LASCHENSTOSS = ("laschenstoss", beschriftung(T("Laschenstoss")),
+                    T("Ein Stab in der Länge gestossen, mit zwei Laschen aus Holz und Bolzen durch "
+                      "alle drei: für Zug, Druck, Querkraft und Moment"))
     STUETZENFUSS = ("stuetzenfuss", beschriftung(T("Stützenfuss")),
                     T("Gelenkig: eine Fussplatte auf Mörtel, die Querkraft durch Reibung oder über "
                       "eine Knagge"))
@@ -70,6 +75,7 @@ class Verbindungsart(Wahl):
                 Verbindungsart.KNOTENBLECH: Paarung.STAHL_STAHL,
                 Verbindungsart.SCHLITZBLECH: Paarung.STAHL_HOLZ,
                 Verbindungsart.AUSSENBLECHE: Paarung.STAHL_HOLZ,
+                Verbindungsart.LASCHENSTOSS: Paarung.HOLZ_HOLZ,
                 Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON}[self]
 
 
@@ -80,4 +86,5 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.KNOTENBLECH: Knotenblech,
                                                  Verbindungsart.SCHLITZBLECH: Schlitzblech,
                                                  Verbindungsart.AUSSENBLECHE: Aussenbleche,
+                                                 Verbindungsart.LASCHENSTOSS: Laschenstoss,
                                                  Verbindungsart.STUETZENFUSS: Stuetzenfuss}

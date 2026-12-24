@@ -1,5 +1,5 @@
 ---
-erzeugt: 944092174370
+erzeugt: dd31ebcd9d84
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.1.8"
@@ -32,6 +32,7 @@ $$
 
 ## Gebraucht von
 
+- [[Biegewiderstand einer Lasche quer]]
 - [[Normalkraftwiderstand eines Restquerschnitts aus Holz]]
 - [[Schubwiderstand eines Restquerschnitts aus Holz]]
 

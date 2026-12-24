@@ -1,5 +1,5 @@
 ---
-erzeugt: 1ae9feb3c9fc
+erzeugt: ff62ec780646
 art: modul
 tags: [modul]
 ---
@@ -41,10 +41,18 @@ SI-Basis.
 ### stifttrag
 
 ```python
-def stifttrag(holz: Holzanschluss, rho_k: float, k: Schraubenkraft) -> Stifttrag
+def stifttrag(stifte: Stiftanschluss, rho_k: Callable[[str], float], k: Schraubenkraft) -> Stifttrag
 ```
 
-Was der Stift `k` trägt, unter dem Winkel seiner Kraft.
+Was der Stift `k` trägt, unter dem Winkel seiner Kraft – `rho_k` je Rolle eines Holzes.
+
+### rohdichte
+
+```python
+def rohdichte(e: Eingaben) -> Callable[[str], float]
+```
+
+Je Rolle eines Holzes seine charakteristische Rohdichte, kg/m³.
 
 ### Holznachweis
 
@@ -68,11 +76,27 @@ Nichts: das Holz bekommt alles, nicht den Teil eines Blechs.
 def ein_teil(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, b: Any, teil: Any, vorweg: Any) -> Fallausgang
 ```
 
+#### Holznachweis.in_allen
+
+```python
+def in_allen(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, stifte: Stiftanschluss, s: Schnittkraefte, stossartig: bool) -> Fallausgang
+```
+
+Jedes Holz für sich; es zählt, wo es am wenigsten aufgeht.
+
 #### Holznachweis.im_holz
 
 ```python
 def im_holz(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss, s: Schnittkraefte, stossartig: bool) -> Fallausgang
 ```
+
+### _rang
+
+```python
+def _rang(fall: Fallausgang) -> Tuple[int, float]
+```
+
+Zuerst, was nicht aufgeht, dann was offen bleibt, dann der kleinste Erfüllungsgrad.
 
 ### Stabduebeltrag
 
@@ -86,11 +110,13 @@ Jeder Stift mit seiner Kraft und dem Widerstand unter ihrem Winkel.
 - `ART = 'Fh'`
 - `FELD = 'stabduebel'`
 
-#### Stabduebeltrag.im_holz
+#### Stabduebeltrag.in_allen
 
 ```python
-def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
+def in_allen(self, e, p, w, stifte, s, stossartig) -> Fallausgang
 ```
+
+Ein Stift geht durch alle Hölzer: sie zählen zusammen.
 
 ### Bolzentrag
 
@@ -138,6 +164,15 @@ def _normalspannung(e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzansch
 
 N und M im Restquerschnitt, an der Spalte, wo sie ihn am meisten ausnützen.
 
+#### HolzImAnschluss._ausmitte
+
+```python
+@staticmethod
+def _ausmitte(p: Protokoll, w: Zwischenwerte, holz: Holzanschluss, N: Wert, f_m: Wert, eta: Wert, A: Wert) -> Tuple[Wert, Wert]
+```
+
+Die Stifte drücken an einer Seite auf das Holz, nicht in seiner Achse: das biegt es quer.
+
 #### HolzImAnschluss._schub
 
 ```python
@@ -177,6 +212,7 @@ def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
 ## Konstanten
 
 - `REFERENZ_NETTO = 'SIA 265:2012, 6.1.1.8'`
+- `REFERENZ_EINSEITIG = 'SIA 265:2012, 6.1.1.10'`
 - `REFERENZ_FLANKE = {False: 'SIA 265:2012, 4.2.6, (26)', True: 'SIA 265:2012, 4.2.6, (27)…`
 - `REFERENZ_QUERZUG = 'SIA 265:2012, Anhang D.2, (140)'`
 - `FLANKE = {False: 0.6, True: 0.8}` – Der Anteil von f_v,d an einer Flanke: Vollholz, Brettschichtholz.
@@ -206,19 +242,23 @@ def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
 
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
-- [[opencivil.verbindungen.arten.holzende]]
+- [[opencivil.verbindungen.arten.holz_an_blech]]
+- [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 
 ## Formeln aus diesem Modul
 
 - [[Ausreissen aus Brettschichtholz, auf Abscheren]] · `HolzImAnschluss._block`
 - [[Ausreissen aus dem Holz, auf Zug]] · `HolzImAnschluss._block`
+- [[Ausreissen aus Vollholz, auf Abscheren]] · `HolzImAnschluss._block`
+- [[Biegewiderstand einer Lasche quer]] · `HolzImAnschluss._ausmitte`
 - [[Biegewiderstand eines Restquerschnitts aus Holz]] · `HolzImAnschluss._normalspannung`
 - [[Druck und Biegung im Restquerschnitt aus Holz]] · `HolzImAnschluss._normalspannung`
-- [[Kraft einer Schraube]] · `Stabduebeltrag.im_holz`
+- [[Kraft einer Schraube]] · `Stabduebeltrag.in_allen`
 - [[Lage der Stabdübel in der Höhe]] · `Querzug.im_holz`
 - [[Normalkraftwiderstand eines Restquerschnitts aus Holz]] · `HolzImAnschluss._normalspannung`
+- [[Quermoment in einer Lasche]] · `HolzImAnschluss._ausmitte`
 - [[Querzug an einem Queranschluss]] · `Querzug.im_holz`
 - [[Restquerschnitt eines Holzes mit Schlitzblechen]] · `HolzImAnschluss.im_holz`
 - [[Schubwiderstand eines Restquerschnitts aus Holz]] · `HolzImAnschluss._schub`
-- [[Winkel zwischen Kraft und Faser]] · `Stabduebeltrag.im_holz`
+- [[Winkel zwischen Kraft und Faser]] · `Stabduebeltrag.in_allen`

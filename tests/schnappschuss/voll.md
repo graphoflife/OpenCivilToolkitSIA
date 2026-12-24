@@ -1,6 +1,6 @@
 # Voll
 
-2552 Berechnungen ausgeführt, 3408 Werte bestimmt.
+2607 Berechnungen ausgeführt, 3460 Werte bestimmt.
 
 ## Herleitung
 
@@ -327,49 +327,81 @@ $$
 **Bemessungswert der Biegefestigkeit** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
 
 $$
-f_{m,d} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+f_{m,d,\text{GL24h}} = 16\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Bemessungswert der Zugfestigkeit in Faserrichtung** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
 
 $$
-f_{t,0,d} = 12\,\mathrm{N}/\mathrm{mm}^{2}
+f_{t,0,d,\text{GL24h}} = 12\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Bemessungswert der Druckfestigkeit in Faserrichtung** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
 
 $$
-f_{c,0,d} = 14.5\,\mathrm{N}/\mathrm{mm}^{2}
+f_{c,0,d,\text{GL24h}} = 14.5\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Bemessungswert der Schubfestigkeit** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
 
 $$
-f_{v,d} = 1.8\,\mathrm{N}/\mathrm{mm}^{2}
+f_{v,d,\text{GL24h}} = 1.8\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Biegefestigkeit, kennzeichnend** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
 
 $$
-f_{m,k} = 24\,\mathrm{N}/\mathrm{mm}^{2}
+f_{m,k,\text{GL24h}} = 24\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Druckfestigkeit in Faserrichtung, kennzeichnend** *(SIA 265:2012, Anhang B, Tabellen 43 und 44)*
 
 $$
-f_{c,0,k} = 24\,\mathrm{N}/\mathrm{mm}^{2}
+f_{c,0,k,\text{GL24h}} = 24\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Elastizitätsmodul in Faserrichtung, 5%-Fraktil** *(SIA 265:2012, Anhang B, Tabellen 43 und 44)*
 
 $$
-E_{0,05} = 9400\,\mathrm{N}/\mathrm{mm}^{2}
+E_{0,05,\text{GL24h}} = 9400\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Rohdichte, 5%-Fraktil** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
 
 $$
-\rho_k = 380\,\mathrm{kg}/\mathrm{m}^{3}
+\rho_{k,\text{GL24h}} = 380\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+### Holz: C24
+
+**Rohdichte, 5%-Fraktil** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
+
+$$
+\rho_{k,\text{C24}} = 350\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+**Bemessungswert der Zugfestigkeit in Faserrichtung** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
+
+$$
+f_{t,0,d,\text{C24}} = 8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Druckfestigkeit in Faserrichtung** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
+
+$$
+f_{c,0,d,\text{C24}} = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Biegefestigkeit** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
+
+$$
+f_{m,d,\text{C24}} = 14\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Schubfestigkeit** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
+
+$$
+f_{v,d,\text{C24}} = 1.5\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 ### Profilblechstahl: SE 350 G
@@ -15110,7 +15142,7 @@ $$
 **Zugwiderstand** *(SIA 265:2012, 4.2.1.1, (6))*
 
 $$
-N_{Rd}^{+} = \eta_w \cdot f_{t,0,d} \cdot A = 0.8 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64000\,\mathrm{mm}^{2} = 614.4\,\mathrm{kN}
+N_{Rd}^{+} = \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot A = 0.8 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64000\,\mathrm{mm}^{2} = 614.4\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
@@ -15144,7 +15176,7 @@ $$
 **Druckwiderstand, ohne Knicken** *(SIA 265:2012, 4.2.2.1, (10))*
 
 $$
-N_{Rd}^{-} = -\eta_w \cdot f_{c,0,d} \cdot A = -0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64000\,\mathrm{mm}^{2} = -742.4\,\mathrm{kN}
+N_{Rd}^{-} = -\eta_w \cdot f_{c,0,d,\text{GL24h}} \cdot A = -0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64000\,\mathrm{mm}^{2} = -742.4\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
@@ -15194,7 +15226,7 @@ $$
 **Schubfestigkeit, mit η** *(SIA 265:2012, 3.3.2; 3.4.2.2)*
 
 $$
-\eta f_{v,d} = \eta_w \cdot f_{v,d} = 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} = 1.44\,\mathrm{N}/\mathrm{mm}^{2}
+\eta f_{v,d} = \eta_w \cdot f_{v,d,\text{GL24h}} = 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} = 1.44\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Schubspannung aus V\_z, nach Jourawski**
@@ -15252,7 +15284,7 @@ $$
 **Schubfestigkeit, mit η** *(SIA 265:2012, 3.3.2; 3.4.2.2)*
 
 $$
-\eta f_{v,d} = \eta_w \cdot f_{v,d} = 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} = 1.44\,\mathrm{N}/\mathrm{mm}^{2}
+\eta f_{v,d} = \eta_w \cdot f_{v,d,\text{GL24h}} = 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} = 1.44\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Schubspannung aus V\_z, nach Jourawski**
@@ -15292,7 +15324,7 @@ $$
 **Schubfestigkeit, mit η** *(SIA 265:2012, 3.3.2; 3.4.2.2)*
 
 $$
-\eta f_{v,d} = \eta \cdot f_{v,d} = 1.12 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} = 2.02\,\mathrm{N}/\mathrm{mm}^{2}
+\eta f_{v,d} = \eta \cdot f_{v,d,\text{GL24h}} = 1.12 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} = 2.02\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Schubspannung aus Torsion, in der Mitte der langen Seite**
@@ -15407,7 +15439,7 @@ $$
 **Relative Schlankheit um y** *(SIA 265:2012, 4.2.8.4, (34); Anhang B)*
 
 $$
-\lambda_{rel,y} = \frac{\lambda_y}{\pi} \cdot \sqrt{\frac{f_{c,0,k}}{E_{0,05}}} = \frac{34.6}{\pi} \cdot \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{9400\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.557
+\lambda_{rel,y} = \frac{\lambda_y}{\pi} \cdot \sqrt{\frac{f_{c,0,k,\text{GL24h}}}{E_{0,05,\text{GL24h}}}} = \frac{34.6}{\pi} \cdot \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{9400\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.557
 $$
 
 **Hilfswert um y, β\_c für Brettschichtholz aus Nadelholz** *(SIA 265:2012, 4.2.8.2, (30) und (31); 4.2.8.3)*
@@ -15429,13 +15461,17 @@ $$
 **Kippspannung des Rechtecks, Biegung um y** *(SIA 265:2012, 4.2.9.3, (40) und (41))*
 
 $$
-\sigma_{m,crit} = \frac{0.75 \cdot E_{0,05} \cdot b^2}{a \cdot h} = \frac{0.75 \cdot 9400\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(160\,\mathrm{mm}\right)^2}{4000\,\mathrm{mm} \cdot 400\,\mathrm{mm}} = 112.8\,\mathrm{N}/\mathrm{mm}^{2}
+\begin{aligned}
+  \sigma_{m,crit} &= \frac{0.75 \cdot E_{0,05,\text{GL24h}} \cdot b^2}{a \cdot h} \\
+  &= \frac{0.75 \cdot 9400\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(160\,\mathrm{mm}\right)^2}{4000\,\mathrm{mm} \cdot 400\,\mathrm{mm}} \\
+  &= 112.8\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
 $$
 
 **Relative Schlankheit beim Kippen** *(SIA 265:2012, 4.2.9.3, (40) und (41))*
 
 $$
-\lambda_{rel,m} = \sqrt{\frac{f_{m,k}}{\sigma_{m,crit}}} = \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{112.8\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.461
+\lambda_{rel,m} = \sqrt{\frac{f_{m,k,\text{GL24h}}}{\sigma_{m,crit}}} = \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{112.8\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.461
 $$
 
 **λ\_rel,m nicht über 0.75: der Stab kippt nicht, k\_m = 1** *(SIA 265:2012, 4.2.9.2, (39))*
@@ -15473,7 +15509,7 @@ $$
 **Relative Schlankheit um z** *(SIA 265:2012, 4.2.8.4, (34); Anhang B)*
 
 $$
-\lambda_{rel,z} = \frac{\lambda_z}{\pi} \cdot \sqrt{\frac{f_{c,0,k}}{E_{0,05}}} = \frac{86.6}{\pi} \cdot \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{9400\,\mathrm{N}/\mathrm{mm}^{2}}} = 1.393
+\lambda_{rel,z} = \frac{\lambda_z}{\pi} \cdot \sqrt{\frac{f_{c,0,k,\text{GL24h}}}{E_{0,05,\text{GL24h}}}} = \frac{86.6}{\pi} \cdot \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{9400\,\mathrm{N}/\mathrm{mm}^{2}}} = 1.393
 $$
 
 **Hilfswert um z, β\_c für Brettschichtholz aus Nadelholz** *(SIA 265:2012, 4.2.8.2, (30) und (31); 4.2.8.3)*
@@ -15502,7 +15538,7 @@ $$
 
 $$
 \begin{aligned}
-  N_{K,z,Rd} &= -k_{c,z} \cdot \eta_w \cdot f_{c,0,d} \cdot A \\
+  N_{K,z,Rd} &= -k_{c,z} \cdot \eta_w \cdot f_{c,0,d,\text{GL24h}} \cdot A \\
   &= -0.466 \cdot 0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64000\,\mathrm{mm}^{2} \\
   &= -346.1\,\mathrm{kN}
 \end{aligned}
@@ -15550,7 +15586,7 @@ $$
 **Relative Schlankheit um y** *(SIA 265:2012, 4.2.8.4, (34); Anhang B)*
 
 $$
-\lambda_{rel,y} = \frac{\lambda_y}{\pi} \cdot \sqrt{\frac{f_{c,0,k}}{E_{0,05}}} = \frac{34.6}{\pi} \cdot \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{9400\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.557
+\lambda_{rel,y} = \frac{\lambda_y}{\pi} \cdot \sqrt{\frac{f_{c,0,k,\text{GL24h}}}{E_{0,05,\text{GL24h}}}} = \frac{34.6}{\pi} \cdot \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{9400\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.557
 $$
 
 **Hilfswert um y, β\_c für Brettschichtholz aus Nadelholz** *(SIA 265:2012, 4.2.8.2, (30) und (31); 4.2.8.3)*
@@ -15592,7 +15628,7 @@ $$
 **Relative Schlankheit um z** *(SIA 265:2012, 4.2.8.4, (34); Anhang B)*
 
 $$
-\lambda_{rel,z} = \frac{\lambda_z}{\pi} \cdot \sqrt{\frac{f_{c,0,k}}{E_{0,05}}} = \frac{86.6}{\pi} \cdot \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{9400\,\mathrm{N}/\mathrm{mm}^{2}}} = 1.393
+\lambda_{rel,z} = \frac{\lambda_z}{\pi} \cdot \sqrt{\frac{f_{c,0,k,\text{GL24h}}}{E_{0,05,\text{GL24h}}}} = \frac{86.6}{\pi} \cdot \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{9400\,\mathrm{N}/\mathrm{mm}^{2}}} = 1.393
 $$
 
 **Hilfswert um z, β\_c für Brettschichtholz aus Nadelholz** *(SIA 265:2012, 4.2.8.2, (30) und (31); 4.2.8.3)*
@@ -15621,7 +15657,7 @@ $$
 
 $$
 \begin{aligned}
-  N_{K,z,Rd} &= -k_{c,z} \cdot \eta_w \cdot f_{c,0,d} \cdot A \\
+  N_{K,z,Rd} &= -k_{c,z} \cdot \eta_w \cdot f_{c,0,d,\text{GL24h}} \cdot A \\
   &= -0.466 \cdot 0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64000\,\mathrm{mm}^{2} \\
   &= -346.1\,\mathrm{kN}
 \end{aligned}
@@ -15657,13 +15693,17 @@ $$
 **Kippspannung des Rechtecks, Biegung um y** *(SIA 265:2012, 4.2.9.3, (40) und (41))*
 
 $$
-\sigma_{m,crit} = \frac{0.75 \cdot E_{0,05} \cdot b^2}{a \cdot h} = \frac{0.75 \cdot 9400\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(160\,\mathrm{mm}\right)^2}{12000\,\mathrm{mm} \cdot 400\,\mathrm{mm}} = 37.6\,\mathrm{N}/\mathrm{mm}^{2}
+\begin{aligned}
+  \sigma_{m,crit} &= \frac{0.75 \cdot E_{0,05,\text{GL24h}} \cdot b^2}{a \cdot h} \\
+  &= \frac{0.75 \cdot 9400\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(160\,\mathrm{mm}\right)^2}{12000\,\mathrm{mm} \cdot 400\,\mathrm{mm}} \\
+  &= 37.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
 $$
 
 **Relative Schlankheit beim Kippen** *(SIA 265:2012, 4.2.9.3, (40) und (41))*
 
 $$
-\lambda_{rel,m} = \sqrt{\frac{f_{m,k}}{\sigma_{m,crit}}} = \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{37.6\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.799
+\lambda_{rel,m} = \sqrt{\frac{f_{m,k,\text{GL24h}}}{\sigma_{m,crit}}} = \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{37.6\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.799
 $$
 
 **λ\_rel,m zwischen 0.75 und 1.4** *(SIA 265:2012, 4.2.9.2, (39))*
@@ -15736,13 +15776,13 @@ $$
 **Zugwiderstand** *(SIA 265:2012, 4.2.1.1, (6))*
 
 $$
-N_{Rd}^{+} = \eta_w \cdot f_{t,0,d} \cdot A = 0.8 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64000\,\mathrm{mm}^{2} = 614.4\,\mathrm{kN}
+N_{Rd}^{+} = \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot A = 0.8 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64000\,\mathrm{mm}^{2} = 614.4\,\mathrm{kN}
 $$
 
 **Druckwiderstand, ohne Knicken** *(SIA 265:2012, 4.2.2.1, (10))*
 
 $$
-N_{Rd}^{-} = -\eta_w \cdot f_{c,0,d} \cdot A = -0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64000\,\mathrm{mm}^{2} = -742.4\,\mathrm{kN}
+N_{Rd}^{-} = -\eta_w \cdot f_{c,0,d,\text{GL24h}} \cdot A = -0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64000\,\mathrm{mm}^{2} = -742.4\,\mathrm{kN}
 $$
 
 #### Biegung
@@ -15750,13 +15790,17 @@ $$
 **Biegewiderstand um y, mit dem Höhenbeiwert** *(SIA 265:2012, 4.2.3.1, (14))*
 
 $$
-M_{y,Rd} = \eta_w \cdot k_h \cdot f_{m,d} \cdot W_y = 0.8 \cdot 1.041 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 4266.7\,\mathrm{cm}^{3} = 56.9\,\mathrm{kNm}
+\begin{aligned}
+  M_{y,Rd} &= \eta_w \cdot k_h \cdot f_{m,d,\text{GL24h}} \cdot W_y \\
+  &= 0.8 \cdot 1.041 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 4266.7\,\mathrm{cm}^{3} \\
+  &= 56.9\,\mathrm{kNm}
+\end{aligned}
 $$
 
 **Biegewiderstand um z** *(SIA 265:2012, 4.2.3.1, (14))*
 
 $$
-M_{z,Rd} = \eta_w \cdot f_{m,d} \cdot W_z = 0.8 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1706.7\,\mathrm{cm}^{3} = 21.8\,\mathrm{kNm}
+M_{z,Rd} = \eta_w \cdot f_{m,d,\text{GL24h}} \cdot W_z = 0.8 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1706.7\,\mathrm{cm}^{3} = 21.8\,\mathrm{kNm}
 $$
 
 #### Schub
@@ -15764,19 +15808,19 @@ $$
 **Querkraftwiderstand in z** *(SIA 265:2012, 4.2.5.1, (23))*
 
 $$
-V_{z,Rd} = \eta_w \cdot f_{v,d} \cdot A_{V,z} = 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 42667\,\mathrm{mm}^{2} = 61.4\,\mathrm{kN}
+V_{z,Rd} = \eta_w \cdot f_{v,d,\text{GL24h}} \cdot A_{V,z} = 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 42667\,\mathrm{mm}^{2} = 61.4\,\mathrm{kN}
 $$
 
 **Querkraftwiderstand in y** *(SIA 265:2012, 4.2.5.1, (23))*
 
 $$
-V_{y,Rd} = \eta_w \cdot f_{v,d} \cdot A_{V,y} = 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 42667\,\mathrm{mm}^{2} = 61.4\,\mathrm{kN}
+V_{y,Rd} = \eta_w \cdot f_{v,d,\text{GL24h}} \cdot A_{V,y} = 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 42667\,\mathrm{mm}^{2} = 61.4\,\mathrm{kN}
 $$
 
 **Torsionswiderstand** *(SIA 265:2012, 4.2.5.2, (24))*
 
 $$
-T_{Rd} = \eta_w \cdot f_{v,d} \cdot W_T = 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2637.7\,\mathrm{cm}^{3} = 3.8\,\mathrm{kNm}
+T_{Rd} = \eta_w \cdot f_{v,d,\text{GL24h}} \cdot W_T = 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2637.7\,\mathrm{cm}^{3} = 3.8\,\mathrm{kNm}
 $$
 
 ### Querschnittsanalyse: Verbundträger
@@ -39096,9 +39140,9 @@ $$
 
 $$
 \begin{aligned}
-  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_{k,\text{GL24h}}} \cdot \left(d\right)^{1.7} \\
   &= 6 \cdot \sqrt{380} \cdot \left(12\right)^{1.7} \\
-  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
 \end{aligned}
 $$
 
@@ -39112,9 +39156,9 @@ $$
 
 Wie die Bleche auf der anderen Seite befestigt sind.
 
-Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
-
 Das Knicken der Bleche unter Druck.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
 
 In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
 
@@ -39152,9 +39196,9 @@ $$
 
 $$
 \begin{aligned}
-  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{GL24h}} \\
   &= 0.082 \cdot \left(1 - 0.01 \cdot 12\right) \cdot 380 \\
-  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
 \end{aligned}
 $$
 
@@ -39273,7 +39317,7 @@ $$
 **Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.3.1, (14))*
 
 $$
-M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1314.1\,\mathrm{cm}^{3} = 21.03\,\mathrm{kNm}
+M_{Rd} = \eta_w \cdot f_{m,d,\text{GL24h}} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1314.1\,\mathrm{cm}^{3} = 21.03\,\mathrm{kNm}
 $$
 
 **Grösste Querkraft im Holz, zwischen den Stiften**
@@ -39285,7 +39329,7 @@ $$
 **Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
 
 $$
-V_{Rd} = \frac{\eta_w \cdot f_{v,d} \cdot A_{net}}{1.5} = \frac{1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 27560\,\mathrm{mm}^{2}}{1.5} = 33.1\,\mathrm{kN}
+V_{Rd} = \frac{\eta_w \cdot f_{v,d,\text{GL24h}} \cdot A_{net}}{1.5} = \frac{1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 27560\,\mathrm{mm}^{2}}{1.5} = 33.1\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
@@ -39570,9 +39614,9 @@ Die Stifte sitzen 90 mm neben der Achse des Holzes: eine Normalkraft bringt dazu
 
 $$
 \begin{aligned}
-  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_{k,\text{GL24h}}} \cdot \left(d\right)^{1.7} \\
   &= 6 \cdot \sqrt{380} \cdot \left(12\right)^{1.7} \\
-  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
 \end{aligned}
 $$
 
@@ -39586,9 +39630,9 @@ $$
 
 Wie die Bleche auf der anderen Seite befestigt sind.
 
-Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
-
 Das Knicken der Bleche unter Druck.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
 
 In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
 
@@ -39626,9 +39670,9 @@ $$
 
 $$
 \begin{aligned}
-  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{GL24h}} \\
   &= 0.082 \cdot \left(1 - 0.01 \cdot 12\right) \cdot 380 \\
-  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
 \end{aligned}
 $$
 
@@ -39751,7 +39795,7 @@ $$
 **Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.3.1, (14))*
 
 $$
-M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 3081.9\,\mathrm{cm}^{3} = 49.31\,\mathrm{kNm}
+M_{Rd} = \eta_w \cdot f_{m,d,\text{GL24h}} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 3081.9\,\mathrm{cm}^{3} = 49.31\,\mathrm{kNm}
 $$
 
 **Grösste Querkraft im Holz, zwischen den Stiften**
@@ -39763,7 +39807,7 @@ $$
 **Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
 
 $$
-V_{Rd} = \frac{\eta_w \cdot f_{v,d} \cdot A_{net}}{1.5} = \frac{1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 47320\,\mathrm{mm}^{2}}{1.5} = 56.8\,\mathrm{kN}
+V_{Rd} = \frac{\eta_w \cdot f_{v,d,\text{GL24h}} \cdot A_{net}}{1.5} = \frac{1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 47320\,\mathrm{mm}^{2}}{1.5} = 56.8\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
@@ -40070,9 +40114,9 @@ Verstärkung gegen Querzug nach: Vollgewindeschrauben, Datenblatt des Hersteller
 
 $$
 \begin{aligned}
-  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_{k,\text{GL24h}}} \cdot \left(d\right)^{1.7} \\
   &= 6 \cdot \sqrt{380} \cdot \left(12\right)^{1.7} \\
-  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
 \end{aligned}
 $$
 
@@ -40086,9 +40130,9 @@ $$
 
 Wie die Bleche auf der anderen Seite befestigt sind.
 
-Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
-
 Das Knicken der Bleche unter Druck.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
 
 In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
 
@@ -40126,9 +40170,9 @@ $$
 
 $$
 \begin{aligned}
-  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{GL24h}} \\
   &= 0.082 \cdot \left(1 - 0.01 \cdot 12\right) \cdot 380 \\
-  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
 \end{aligned}
 $$
 
@@ -40251,7 +40295,7 @@ $$
 **Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.3.1, (14))*
 
 $$
-M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 3081.9\,\mathrm{cm}^{3} = 49.31\,\mathrm{kNm}
+M_{Rd} = \eta_w \cdot f_{m,d,\text{GL24h}} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 3081.9\,\mathrm{cm}^{3} = 49.31\,\mathrm{kNm}
 $$
 
 **Grösste Querkraft im Holz, zwischen den Stiften**
@@ -40263,7 +40307,7 @@ $$
 **Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
 
 $$
-V_{Rd} = \frac{\eta_w \cdot f_{v,d} \cdot A_{net}}{1.5} = \frac{1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 47320\,\mathrm{mm}^{2}}{1.5} = 56.8\,\mathrm{kN}
+V_{Rd} = \frac{\eta_w \cdot f_{v,d,\text{GL24h}} \cdot A_{net}}{1.5} = \frac{1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 47320\,\mathrm{mm}^{2}}{1.5} = 56.8\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
@@ -40576,9 +40620,9 @@ $$
 
 $$
 \begin{aligned}
-  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_{k,\text{GL24h}}} \cdot \left(d\right)^{1.7} \\
   &= 6 \cdot \sqrt{380} \cdot \left(16\right)^{1.7} \\
-  &= 13033\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+  &= 13033\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
 \end{aligned}
 $$
 
@@ -40592,9 +40636,9 @@ $$
 
 Wie die Bleche auf der anderen Seite befestigt sind.
 
-Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
-
 Das Knicken der Bleche unter Druck.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
 
 In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
 
@@ -40634,9 +40678,9 @@ $$
 
 $$
 \begin{aligned}
-  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{GL24h}} \\
   &= 0.082 \cdot \left(1 - 0.01 \cdot 16\right) \cdot 380 \\
-  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
 \end{aligned}
 $$
 
@@ -40786,9 +40830,9 @@ $$
 
 $$
 \begin{aligned}
-  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{GL24h}} \\
   &= 0.082 \cdot \left(1 - 0.01 \cdot 16\right) \cdot 380 \\
-  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
 \end{aligned}
 $$
 
@@ -40917,7 +40961,7 @@ $$
 **Zugwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.4.1, (21))*
 
 $$
-N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 0.8 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84000\,\mathrm{mm}^{2} = 806.4\,\mathrm{kN}
+N_{Rd} = \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot A_{net} = 0.8 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84000\,\mathrm{mm}^{2} = 806.4\,\mathrm{kN}
 $$
 
 **Widerstandsmoment des Restquerschnitts, an der weitesten Faser** *(SIA 265:2012, 6.1.1.8)*
@@ -40935,7 +40979,7 @@ $$
 **Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.4.1, (21))*
 
 $$
-M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 0.8 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 7376.5\,\mathrm{cm}^{3} = 94.42\,\mathrm{kNm}
+M_{Rd} = \eta_w \cdot f_{m,d,\text{GL24h}} \cdot W_{net} = 0.8 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 7376.5\,\mathrm{cm}^{3} = 94.42\,\mathrm{kNm}
 $$
 
 **Beide zusammen, linear**
@@ -40953,14 +40997,14 @@ $$
 **Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
 
 $$
-V_{Rd} = \frac{\eta_w \cdot f_{v,d} \cdot A_{net}}{1.5} = \frac{0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84000\,\mathrm{mm}^{2}}{1.5} = 80.6\,\mathrm{kN}
+V_{Rd} = \frac{\eta_w \cdot f_{v,d,\text{GL24h}} \cdot A_{net}}{1.5} = \frac{0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84000\,\mathrm{mm}^{2}}{1.5} = 80.6\,\mathrm{kN}
 $$
 
 **Der Block hält hinten auf Zug, zwischen den Reihen** *(nach Vorgabe)*
 
 $$
 \begin{aligned}
-  R_{t,d} &= \eta_w \cdot f_{t,0,d} \cdot \Sigma t \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d\right) \\
+  R_{t,d} &= \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot \Sigma t \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d\right) \\
   &= 0.8 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 210\,\mathrm{mm} \cdot \left(5 - 1\right) \cdot \left(70\,\mathrm{mm} - 16\,\mathrm{mm}\right) \\
   &= 435.5\,\mathrm{kN}
 \end{aligned}
@@ -40970,7 +41014,7 @@ $$
 
 $$
 \begin{aligned}
-  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot \Sigma t \cdot l \\
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d,\text{GL24h}} \cdot \Sigma t \cdot l \\
   &= 0.8 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 210\,\mathrm{mm} \cdot 480\,\mathrm{mm} \\
   &= 232.2\,\mathrm{kN}
 \end{aligned}
@@ -40999,7 +41043,7 @@ $$
 **Druckwiderstand des Restquerschnitts, ohne Knicken** *(SIA 265:2012, 4.2.4.2, (22))*
 
 $$
-N_{Rd} = \eta \cdot f_{c,0,d} \cdot A_{net} = 1.12 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84000\,\mathrm{mm}^{2} = 1364.2\,\mathrm{kN}
+N_{Rd} = \eta \cdot f_{c,0,d,\text{GL24h}} \cdot A_{net} = 1.12 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84000\,\mathrm{mm}^{2} = 1364.2\,\mathrm{kN}
 $$
 
 **Widerstandsmoment des Restquerschnitts, an der weitesten Faser** *(SIA 265:2012, 6.1.1.8)*
@@ -41017,7 +41061,7 @@ $$
 **Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.4.2, (22))*
 
 $$
-M_{Rd} = \eta \cdot f_{m,d} \cdot W_{net} = 1.12 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 7376.5\,\mathrm{cm}^{3} = 132.19\,\mathrm{kNm}
+M_{Rd} = \eta \cdot f_{m,d,\text{GL24h}} \cdot W_{net} = 1.12 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 7376.5\,\mathrm{cm}^{3} = 132.19\,\mathrm{kNm}
 $$
 
 **Druck und Biegung zusammen** *(SIA 265:2012, 4.2.4.2, (22))*
@@ -41035,7 +41079,7 @@ $$
 **Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
 
 $$
-V_{Rd} = \frac{\eta \cdot f_{v,d} \cdot A_{net}}{1.5} = \frac{1.12 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84000\,\mathrm{mm}^{2}}{1.5} = 112.9\,\mathrm{kN}
+V_{Rd} = \frac{\eta \cdot f_{v,d,\text{GL24h}} \cdot A_{net}}{1.5} = \frac{1.12 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84000\,\mathrm{mm}^{2}}{1.5} = 112.9\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
@@ -41538,9 +41582,9 @@ $$
 
 $$
 \begin{aligned}
-  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_{k,\text{GL24h}}} \cdot \left(d\right)^{1.7} \\
   &= 6 \cdot \sqrt{380} \cdot \left(12\right)^{1.7} \\
-  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
 \end{aligned}
 $$
 
@@ -41554,9 +41598,9 @@ $$
 
 Wie die Bleche auf der anderen Seite befestigt sind.
 
-Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
-
 Das Knicken der Bleche unter Druck.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
 
 In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
 
@@ -41581,14 +41625,14 @@ $$
 **Zugwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.1.1, (6))*
 
 $$
-N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 36720\,\mathrm{mm}^{2} = 440.6\,\mathrm{kN}
+N_{Rd} = \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 36720\,\mathrm{mm}^{2} = 440.6\,\mathrm{kN}
 $$
 
 **Der Block hält hinten auf Zug, zwischen den Reihen** *(nach Vorgabe)*
 
 $$
 \begin{aligned}
-  R_{t,d} &= \eta_w \cdot f_{t,0,d} \cdot \Sigma t \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d\right) \\
+  R_{t,d} &= \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot \Sigma t \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d\right) \\
   &= 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 180\,\mathrm{mm} \cdot \left(3 - 1\right) \cdot \left(50\,\mathrm{mm} - 12\,\mathrm{mm}\right) \\
   &= 164.2\,\mathrm{kN}
 \end{aligned}
@@ -41598,7 +41642,7 @@ $$
 
 $$
 \begin{aligned}
-  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot \Sigma t \cdot l \\
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d,\text{GL24h}} \cdot \Sigma t \cdot l \\
   &= 1 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 180\,\mathrm{mm} \cdot 340\,\mathrm{mm} \\
   &= 176.3\,\mathrm{kN}
 \end{aligned}
@@ -41848,9 +41892,9 @@ $$
 
 $$
 \begin{aligned}
-  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_{k,\text{GL24h}}} \cdot \left(d\right)^{1.7} \\
   &= 6 \cdot \sqrt{380} \cdot \left(12\right)^{1.7} \\
-  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+  &= 7992\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
 \end{aligned}
 $$
 
@@ -41864,9 +41908,9 @@ $$
 
 Wie die Bleche auf der anderen Seite befestigt sind.
 
-Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
-
 Das Knicken der Bleche unter Druck.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
 
 In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
 
@@ -41898,9 +41942,9 @@ $$
 
 $$
 \begin{aligned}
-  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{GL24h}} \\
   &= 0.082 \cdot \left(1 - 0.01 \cdot 12\right) \cdot 380 \\
-  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
 \end{aligned}
 $$
 
@@ -41981,14 +42025,14 @@ $$
 **Zugwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.1.1, (6))*
 
 $$
-N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 32400\,\mathrm{mm}^{2} = 388.8\,\mathrm{kN}
+N_{Rd} = \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 32400\,\mathrm{mm}^{2} = 388.8\,\mathrm{kN}
 $$
 
 **Der Block hält hinten auf Zug, zwischen den Reihen** *(nach Vorgabe)*
 
 $$
 \begin{aligned}
-  R_{t,d} &= \eta_w \cdot f_{t,0,d} \cdot \Sigma t \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d\right) \\
+  R_{t,d} &= \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot \Sigma t \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d\right) \\
   &= 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 150\,\mathrm{mm} \cdot \left(2 - 1\right) \cdot \left(50\,\mathrm{mm} - 12\,\mathrm{mm}\right) \\
   &= 68.4\,\mathrm{kN}
 \end{aligned}
@@ -41998,7 +42042,7 @@ $$
 
 $$
 \begin{aligned}
-  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot \Sigma t \cdot l \\
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d,\text{GL24h}} \cdot \Sigma t \cdot l \\
   &= 1 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 150\,\mathrm{mm} \cdot 170\,\mathrm{mm} \\
   &= 73.4\,\mathrm{kN}
 \end{aligned}
@@ -42232,9 +42276,9 @@ $$
 
 $$
 \begin{aligned}
-  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_{k,\text{GL24h}}} \cdot \left(d\right)^{1.7} \\
   &= 6 \cdot \sqrt{380} \cdot \left(16\right)^{1.7} \\
-  &= 13033\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+  &= 13033\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
 \end{aligned}
 $$
 
@@ -42248,9 +42292,9 @@ $$
 
 Wie die Bleche auf der anderen Seite befestigt sind.
 
-Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
-
 Das Knicken der Bleche unter Druck.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
 
 In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
 
@@ -42288,9 +42332,9 @@ $$
 
 $$
 \begin{aligned}
-  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{GL24h}} \\
   &= 0.082 \cdot \left(1 - 0.01 \cdot 16\right) \cdot 380 \\
-  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
 \end{aligned}
 $$
 
@@ -42399,7 +42443,7 @@ $$
 **Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.3.1, (14))*
 
 $$
-M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1218.3\,\mathrm{cm}^{3} = 19.49\,\mathrm{kNm}
+M_{Rd} = \eta_w \cdot f_{m,d,\text{GL24h}} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1218.3\,\mathrm{cm}^{3} = 19.49\,\mathrm{kNm}
 $$
 
 **Grösste Querkraft im Holz, zwischen den Stiften**
@@ -42411,7 +42455,7 @@ $$
 **Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
 
 $$
-V_{Rd} = \frac{\eta_w \cdot f_{v,d} \cdot A_{net}}{1.5} = \frac{1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 25080\,\mathrm{mm}^{2}}{1.5} = 30.1\,\mathrm{kN}
+V_{Rd} = \frac{\eta_w \cdot f_{v,d,\text{GL24h}} \cdot A_{net}}{1.5} = \frac{1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 25080\,\mathrm{mm}^{2}}{1.5} = 30.1\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
@@ -42708,9 +42752,9 @@ Verstärkung gegen Querzug nach: Vollgewindeschrauben, Datenblatt des Hersteller
 
 $$
 \begin{aligned}
-  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_{k,\text{GL24h}}} \cdot \left(d\right)^{1.7} \\
   &= 6 \cdot \sqrt{380} \cdot \left(20\right)^{1.7} \\
-  &= 19046\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+  &= 19046\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
 \end{aligned}
 $$
 
@@ -42724,9 +42768,9 @@ $$
 
 Wie die Bleche auf der anderen Seite befestigt sind.
 
-Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
-
 Das Knicken der Bleche unter Druck.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
 
 In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
 
@@ -42764,9 +42808,9 @@ $$
 
 $$
 \begin{aligned}
-  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{GL24h}} \\
   &= 0.082 \cdot \left(1 - 0.01 \cdot 20\right) \cdot 380 \\
-  &= 24.93\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+  &= 24.93\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
 \end{aligned}
 $$
 
@@ -42867,7 +42911,7 @@ $$
 **Zugwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.4.1, (21))*
 
 $$
-N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 0.8 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 57280\,\mathrm{mm}^{2} = 549.9\,\mathrm{kN}
+N_{Rd} = \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot A_{net} = 0.8 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 57280\,\mathrm{mm}^{2} = 549.9\,\mathrm{kN}
 $$
 
 **Widerstandsmoment des Restquerschnitts, an der weitesten Faser** *(SIA 265:2012, 6.1.1.8)*
@@ -42885,7 +42929,7 @@ $$
 **Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.4.1, (21))*
 
 $$
-M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 0.8 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 3892.8\,\mathrm{cm}^{3} = 49.83\,\mathrm{kNm}
+M_{Rd} = \eta_w \cdot f_{m,d,\text{GL24h}} \cdot W_{net} = 0.8 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 3892.8\,\mathrm{cm}^{3} = 49.83\,\mathrm{kNm}
 $$
 
 **Beide zusammen, linear**
@@ -42903,14 +42947,14 @@ $$
 **Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
 
 $$
-V_{Rd} = \frac{\eta_w \cdot f_{v,d} \cdot A_{net}}{1.5} = \frac{0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 57280\,\mathrm{mm}^{2}}{1.5} = 55\,\mathrm{kN}
+V_{Rd} = \frac{\eta_w \cdot f_{v,d,\text{GL24h}} \cdot A_{net}}{1.5} = \frac{0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 57280\,\mathrm{mm}^{2}}{1.5} = 55\,\mathrm{kN}
 $$
 
 **Der Block hält hinten auf Zug, zwischen den Reihen** *(nach Vorgabe)*
 
 $$
 \begin{aligned}
-  R_{t,d} &= \eta_w \cdot f_{t,0,d} \cdot b \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d_0\right) \\
+  R_{t,d} &= \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot b \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d_0\right) \\
   &= 0.8 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 160\,\mathrm{mm} \cdot \left(2 - 1\right) \cdot \left(140\,\mathrm{mm} - 21\,\mathrm{mm}\right) \\
   &= 182.8\,\mathrm{kN}
 \end{aligned}
@@ -42920,7 +42964,7 @@ $$
 
 $$
 \begin{aligned}
-  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot b \cdot l \\
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d,\text{GL24h}} \cdot b \cdot l \\
   &= 0.8 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 160\,\mathrm{mm} \cdot 300\,\mathrm{mm} \\
   &= 110.6\,\mathrm{kN}
 \end{aligned}
@@ -43274,9 +43318,9 @@ $$
 
 $$
 \begin{aligned}
-  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_{k,\text{GL24h}}} \cdot \left(d\right)^{1.7} \\
   &= 6 \cdot \sqrt{380} \cdot \left(20\right)^{1.7} \\
-  &= 19046\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+  &= 19046\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
 \end{aligned}
 $$
 
@@ -43290,9 +43334,9 @@ $$
 
 Wie die Bleche auf der anderen Seite befestigt sind.
 
-Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
-
 Das Knicken der Bleche unter Druck.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
 
 In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
 
@@ -43324,9 +43368,9 @@ $$
 
 $$
 \begin{aligned}
-  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{GL24h}} \\
   &= 0.082 \cdot \left(1 - 0.01 \cdot 20\right) \cdot 380 \\
-  &= 24.93\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+  &= 24.93\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
 \end{aligned}
 $$
 
@@ -43407,14 +43451,14 @@ $$
 **Zugwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.1.1, (6))*
 
 $$
-N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 12640\,\mathrm{mm}^{2} = 151.7\,\mathrm{kN}
+N_{Rd} = \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 12640\,\mathrm{mm}^{2} = 151.7\,\mathrm{kN}
 $$
 
 **Der Block hält hinten auf Zug, zwischen den Reihen** *(nach Vorgabe)*
 
 $$
 \begin{aligned}
-  R_{t,d} &= \eta_w \cdot f_{t,0,d} \cdot b \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d_0\right) \\
+  R_{t,d} &= \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot b \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d_0\right) \\
   &= 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 80\,\mathrm{mm} \cdot \left(2 - 1\right) \cdot \left(80\,\mathrm{mm} - 21\,\mathrm{mm}\right) \\
   &= 56.6\,\mathrm{kN}
 \end{aligned}
@@ -43424,7 +43468,7 @@ $$
 
 $$
 \begin{aligned}
-  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot b \cdot l \\
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d,\text{GL24h}} \cdot b \cdot l \\
   &= 1 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 80\,\mathrm{mm} \cdot 280\,\mathrm{mm} \\
   &= 64.5\,\mathrm{kN}
 \end{aligned}
@@ -43567,6 +43611,1350 @@ $$
 $$
 \alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}} = 6.76 \quad \Rightarrow \quad \text{erfüllt}
 $$
+
+### Laschenstoss: Gestossener Balken
+
+**Reihen übereinander**
+
+$$
+n_1 = 3
+$$
+
+**Hintereinander, längs der Faser**
+
+$$
+n_2 = 2
+$$
+
+**Abstand untereinander, längs der Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_1 = 115\,\mathrm{mm}
+$$
+
+**Abstand der Reihen quer zur Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_2 = 65\,\mathrm{mm}
+$$
+
+**Von der vordersten Spalte bis zum Hirnholz** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_3 = 115\,\mathrm{mm}
+$$
+
+**Breite des Holzes**
+
+$$
+b = 120\,\mathrm{mm}
+$$
+
+**Höhe des Holzes**
+
+$$
+h = 260\,\mathrm{mm}
+$$
+
+**Von der Mitte des Stosses bis zum Hirnholz**
+
+$$
+u = 0\,\mathrm{mm}
+$$
+
+**Dicke einer Lasche**
+
+$$
+t_L = 60\,\mathrm{mm}
+$$
+
+**Durchmesser der Stifte**
+
+$$
+d = 16\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Zugfestigkeit der Bolzen** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{u,k} = 400\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+GL24h, 120 × 260 mm, zwischen zwei Laschen aus C24 von 60 mm, auf jeder Seite des Stosses mit 6 Bolzen M16 4.6.
+
+Zur Verschiebung kommt der Schlupf dazu, das halbe bis ganze Lochspiel (SIA 265:2012, 6.3.1.4).
+
+**Hebelarm von der Mitte des Stosses zu den Bolzen** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 0\,\mathrm{mm} + 115\,\mathrm{mm} + \frac{\left(2 - 1\right) \cdot 115\,\mathrm{mm}}{2} = 172.5\,\mathrm{mm}
+$$
+
+> **Annahme:** Stab und Laschen sind miteinander gebohrt, 1 mm grösser als der Bolzen (SIA 265:2012, 6.3.1.1). In den Fugen liegt der glatte Schaft, unter Kopf und Mutter je eine Unterlagsscheibe. Dass die Stäbe aufeinander drücken, zählt nicht.
+
+**Verschiebungsmodul je Stift und Fuge, längs der Faser** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1} &= 3 \cdot \sqrt{\rho_{k,\text{C24}}} \cdot \left(d\right)^{1.7} \\
+  &= 3 \cdot \sqrt{350} \cdot \left(16\right)^{1.7} \\
+  &= 6254\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Einer Seite, mit der Holzfeuchte – der ganze Stoss ist halb so steif** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 1 \cdot 6 \cdot 2 \cdot 6254\,\mathrm{N}/\mathrm{mm} = 75\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Nicht geprüft
+
+Das Knicken der Laschen unter Druck.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
+
+In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
+
+Ermüdung, Erdbeben und Brand.
+
+### Bolzen im Holz
+
+#### Bolzen im Holz – Volle Last
+
+**Anteil längs des Stabs, aus N und M** *(nach Vorgabe)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{3.69\,\mathrm{kNm} \cdot 65\,\mathrm{mm}}{36738\,\mathrm{mm}^{2}} = 6.5\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(nach Vorgabe)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{4\,\mathrm{kN}}{6} + \frac{3.69\,\mathrm{kNm} \cdot 57.5\,\mathrm{mm}}{36738\,\mathrm{mm}^{2}} = 6.4\,\mathrm{kN}
+$$
+
+**Kraft des am stärksten ausgenützten Stifts**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(6.5\,\mathrm{kN}\right)^{2} + \left(6.4\,\mathrm{kN}\right)^{2}} = 9.17\,\mathrm{kN}
+$$
+
+**Winkel der Kraft zur Faser**
+
+$$
+\alpha = \arctan\frac{F_{z,Ed}}{F_{x,Ed}} = \arctan\frac{6.4\,\mathrm{kN}}{6.5\,\mathrm{kN}} = 44.6{}^{\circ}
+$$
+
+Eine Lasche
+
+**Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,1,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{C24}} \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 16\right) \cdot 350 \\
+  &= 24.11\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Quer zur Faser** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,1,90,k} &= \frac{f_{h,1,0,k}}{1.35 + 0.015 \cdot d} \\
+  &= \frac{24.11}{1.35 + 0.015 \cdot 16} \\
+  &= 15.16\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{h,1,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Schräg zur Faser, geradlinig dazwischen** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,1,\alpha,k} &= f_{h,1,0,k} + \left(f_{h,1,90,k} - f_{h,1,0,k}\right) \cdot \frac{\alpha}{90^{\circ}} \\
+  &= 24.11\,\mathrm{N}/\mathrm{mm}^{2} + \left(15.16\,\mathrm{N}/\mathrm{mm}^{2} - 24.11\,\mathrm{N}/\mathrm{mm}^{2}\right) \cdot \frac{44.6{}^{\circ}}{90^{\circ}} \\
+  &= 19.67\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+Der Stab
+
+**Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,2,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{GL24h}} \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 16\right) \cdot 380 \\
+  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Quer zur Faser** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,2,90,k} &= \frac{f_{h,2,0,k}}{1.35 + 0.015 \cdot d} \\
+  &= \frac{26.17}{1.35 + 0.015 \cdot 16} \\
+  &= 16.46\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{h,2,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Schräg zur Faser, geradlinig dazwischen** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,2,\alpha,k} &= f_{h,2,0,k} + \left(f_{h,2,90,k} - f_{h,2,0,k}\right) \cdot \frac{\alpha}{90^{\circ}} \\
+  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} + \left(16.46\,\mathrm{N}/\mathrm{mm}^{2} - 26.17\,\mathrm{N}/\mathrm{mm}^{2}\right) \cdot \frac{44.6{}^{\circ}}{90^{\circ}} \\
+  &= 21.36\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Fliessmoment des Stifts** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 400 \cdot \left(16\right)^{2.6} \\
+  &= 162141\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Mittelholz zu Seitenholz** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+\beta_f = \frac{f_{h,2,\alpha,k}}{f_{h,1,\alpha,k}} = \frac{21.36\,\mathrm{N}/\mathrm{mm}^{2}}{19.67\,\mathrm{N}/\mathrm{mm}^{2}} = 1.086
+$$
+
+**Hilfswert, wenn beide Hölzer dick genug sind** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+k_{\beta,0} = \sqrt{\frac{4 \cdot \beta_f}{1 + \beta_f}} = \sqrt{\frac{4 \cdot 1.086}{1 + 1.086}} = 1.443
+$$
+
+**Ab dieser Dicke trägt das Seitenholz voll** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+\begin{aligned}
+  t_{1,2} &= 1.26 \cdot \left(\sqrt{\frac{\beta_f}{1 + \beta_f}} + 1\right) \cdot \sqrt{\frac{f_{u,k}}{f_{h,1,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 1.26 \cdot \left(\sqrt{\frac{1.086}{1 + 1.086}} + 1\right) \cdot \sqrt{\frac{400}{19.67}} \cdot \left(16\right)^{0.8} \\
+  &= 89.9\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,1,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Dünner bricht nur das Holz** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+\begin{aligned}
+  t_{1,1} &= 0.44 \cdot \left(\sqrt{\frac{\beta_f}{1 + \beta_f}} + 1\right) \cdot \sqrt{\frac{f_{u,k}}{f_{h,1,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 0.44 \cdot \left(\sqrt{\frac{1.086}{1 + 1.086}} + 1\right) \cdot \sqrt{\frac{400}{19.67}} \cdot \left(16\right)^{0.8} \\
+  &= 31.4\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,1,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Hilfswert je Fuge am Seitenholz** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+\begin{aligned}
+  k_{\beta,1} &= k_{\beta,0} \cdot \left(0.6 + 0.4 \cdot \frac{t_1 - t_{1,1}}{t_{1,2} - t_{1,1}}\right) \\
+  &= 1.443 \cdot \left(0.6 + 0.4 \cdot \frac{60\,\mathrm{mm} - 31.4\,\mathrm{mm}}{89.9\,\mathrm{mm} - 31.4\,\mathrm{mm}}\right) \\
+  &= 1.148
+\end{aligned}
+$$
+
+**Ab dieser Dicke trägt das Mittelholz voll** *(SIA 265:2012, Tabelle 41, (121))*
+
+$$
+\begin{aligned}
+  t_{2,2} &= \frac{2.52}{\sqrt{1 + \beta_f}} \cdot \sqrt{\frac{f_{u,k}}{f_{h,2,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= \frac{2.52}{\sqrt{1 + 1.086}} \cdot \sqrt{\frac{400}{21.36}} \cdot \left(16\right)^{0.8} \\
+  &= 69.4\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,2,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Hilfswert je Fuge am Mittelholz** *(SIA 265:2012, Tabelle 41, (121))*
+
+$$
+k_{\beta,2} = k_{\beta,0} \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right) = 1.443 \cdot \min\left(1;\ \frac{120\,\mathrm{mm}}{69.4\,\mathrm{mm}}\right) = 1.443
+$$
+
+**Zwei Scherfugen, je mit dem kleineren Hilfswert** *(SIA 265:2012, Anhang A.1, (118))*
+
+$$
+\Sigma k_\beta = 2 \cdot \min\left(k_{\beta,1};\ k_{\beta,2}\right) = 2 \cdot \min\left(1.148;\ 1.443\right) = 2.296
+$$
+
+**Mehrere hintereinander tragen je weniger** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 2^{-0.1} \cdot \sqrt[4]{\frac{115\,\mathrm{mm}}{10 \cdot 16\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 44.6{}^{\circ}}{90^{\circ}} + \frac{44.6{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.929
+\end{aligned}
+$$
+
+**Widerstand eines Stifts, alle Fugen zusammen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\begin{aligned}
+  R_d &= 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,1,\alpha,k} \cdot d} \\
+  &= 0.73 \cdot 1 \cdot 0.929 \cdot 2.296 \cdot \sqrt{162141\,\mathrm{Nmm} \cdot 19.67\,\mathrm{N}/\mathrm{mm}^{2} \cdot 16\,\mathrm{mm}} \\
+  &= 11.12\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand eines Stifts**
+
+$$
+F_{Ed} = 9.17\,\mathrm{kN} \quad \le \quad R_d = 11.12\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fh,\text{Volle Last}} = \frac{R_d}{F_{Ed}} = \frac{11.12\,\mathrm{kN}}{9.17\,\mathrm{kN}} = 1.21 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Holz im Anschluss
+
+#### Holz im Anschluss – Volle Last
+
+##### Eine Lasche
+
+**Restquerschnitt, ohne die Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot \left(h - n_1 \cdot d_0\right) = 60\,\mathrm{mm} \cdot \left(260\,\mathrm{mm} - 3 \cdot 17\,\mathrm{mm}\right) = 12540\,\mathrm{mm}^{2}
+$$
+
+**Widerstandsmoment des Restquerschnitts, an der weitesten Faser** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+W_{net} = 609.1\,\mathrm{cm}^{3}
+$$
+
+**Moment im Holz, um den Schwerpunkt des Restquerschnitts**
+
+$$
+M_{Ed} = 1.73\,\mathrm{kNm}
+$$
+
+**Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.3.1, (14))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d,\text{C24}} \cdot W_{net} = 1 \cdot 14\,\mathrm{N}/\mathrm{mm}^{2} \cdot 609.1\,\mathrm{cm}^{3} = 8.53\,\mathrm{kNm}
+$$
+
+**Grösste Querkraft im Holz, zwischen den Stiften**
+
+$$
+V_{Ed} = 7.7\,\mathrm{kN}
+$$
+
+**Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
+
+$$
+V_{Rd} = \frac{\eta_w \cdot f_{v,d,\text{C24}} \cdot A_{net}}{1.5} = \frac{1 \cdot 1.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 12540\,\mathrm{mm}^{2}}{1.5} = 12.5\,\mathrm{kN}
+$$
+
+##### Der Stab
+
+**Restquerschnitt, ohne die Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot \left(h - n_1 \cdot d_0\right) = 120\,\mathrm{mm} \cdot \left(260\,\mathrm{mm} - 3 \cdot 17\,\mathrm{mm}\right) = 25080\,\mathrm{mm}^{2}
+$$
+
+**Widerstandsmoment des Restquerschnitts, an der weitesten Faser** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+W_{net} = 1218.3\,\mathrm{cm}^{3}
+$$
+
+**Moment im Holz, um den Schwerpunkt des Restquerschnitts**
+
+$$
+M_{Ed} = 3.92\,\mathrm{kNm}
+$$
+
+**Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.3.1, (14))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d,\text{GL24h}} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1218.3\,\mathrm{cm}^{3} = 19.49\,\mathrm{kNm}
+$$
+
+**Grösste Querkraft im Holz, zwischen den Stiften**
+
+$$
+V_{Ed} = 19.3\,\mathrm{kN}
+$$
+
+**Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
+
+$$
+V_{Rd} = \frac{\eta_w \cdot f_{v,d,\text{GL24h}} \cdot A_{net}}{1.5} = \frac{1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 25080\,\mathrm{mm}^{2}}{1.5} = 30.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Hn,\text{Volle Last}} = \frac{V_{Rd}}{V_{Ed}} = \frac{30.1\,\mathrm{kN}}{19.3\,\mathrm{kN}} = 1.56 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+##### Eine Lasche
+
+**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 195\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{195\,\mathrm{mm}}{260\,\mathrm{mm}} = 0.75
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+##### Der Stab
+
+**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 195\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{195\,\mathrm{mm}}{260\,\mathrm{mm}} = 0.75
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+Die Stifte reichen über 75 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+### Laschenstoss: Stoss mit Verstärkung
+
+**Reihen übereinander**
+
+$$
+n_1 = 2
+$$
+
+**Hintereinander, längs der Faser**
+
+$$
+n_2 = 2
+$$
+
+**Abstand untereinander, längs der Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_1 = 140\,\mathrm{mm}
+$$
+
+**Abstand der Reihen quer zur Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_2 = 80\,\mathrm{mm}
+$$
+
+**Von der vordersten Spalte bis zum Hirnholz** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_3 = 140\,\mathrm{mm}
+$$
+
+**Breite des Holzes**
+
+$$
+b = 160\,\mathrm{mm}
+$$
+
+**Höhe des Holzes**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Von der Mitte des Stosses bis zum Hirnholz**
+
+$$
+u = 5\,\mathrm{mm}
+$$
+
+**Von der Oberkante des Holzes zur obersten Reihe**
+
+$$
+a_o = 240\,\mathrm{mm}
+$$
+
+**Widerstand der Verstärkung gegen Querzug, als Bemessungswert**
+
+$$
+R_{90,d} = 20\,\mathrm{kN}
+$$
+
+**Dicke einer Lasche**
+
+$$
+t_L = 80\,\mathrm{mm}
+$$
+
+**Durchmesser der Stifte**
+
+$$
+d = 20\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 0.8
+$$
+
+**Zugfestigkeit der Bolzen** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{u,k} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+GL24h, 160 × 400 mm, zwischen zwei Laschen aus C24 von 80 mm, auf jeder Seite des Stosses mit 4 Bolzen M20 8.8.
+
+Zur Verschiebung kommt der Schlupf dazu, das halbe bis ganze Lochspiel (SIA 265:2012, 6.3.1.4).
+
+**Hebelarm von der Mitte des Stosses zu den Bolzen** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 5\,\mathrm{mm} + 140\,\mathrm{mm} + \frac{\left(2 - 1\right) \cdot 140\,\mathrm{mm}}{2} = 215\,\mathrm{mm}
+$$
+
+Die Stifte sitzen 80 mm neben der Achse des Holzes: eine Normalkraft bringt dazu das Moment N · 80 mm.
+
+> **Annahme:** Stab und Laschen sind miteinander gebohrt, 1 mm grösser als der Bolzen (SIA 265:2012, 6.3.1.1). In den Fugen liegt der glatte Schaft, unter Kopf und Mutter je eine Unterlagsscheibe. Dass die Stäbe aufeinander drücken, zählt nicht.
+
+Verstärkung gegen Querzug nach: Vollgewindeschrauben, Datenblatt des Herstellers.
+
+**Verschiebungsmodul je Stift und Fuge, längs der Faser** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1} &= 3 \cdot \sqrt{\rho_{k,\text{C24}}} \cdot \left(d\right)^{1.7} \\
+  &= 3 \cdot \sqrt{350} \cdot \left(20\right)^{1.7} \\
+  &= 9139\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Einer Seite, mit der Holzfeuchte – der ganze Stoss ist halb so steif** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 0.9 \cdot 4 \cdot 2 \cdot 9139\,\mathrm{N}/\mathrm{mm} = 65.8\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Nicht geprüft
+
+Das Knicken der Laschen unter Druck.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
+
+In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
+
+Ermüdung, Erdbeben und Brand.
+
+### Bolzen im Holz
+
+#### Bolzen im Holz – Volle Last
+
+**Anteil längs des Stabs, aus N und M** *(nach Vorgabe)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{2.67\,\mathrm{kNm} \cdot 40\,\mathrm{mm}}{26000\,\mathrm{mm}^{2}} = 9.1\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(nach Vorgabe)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{5\,\mathrm{kN}}{4} + \frac{2.67\,\mathrm{kNm} \cdot 70\,\mathrm{mm}}{26000\,\mathrm{mm}^{2}} = 8.5\,\mathrm{kN}
+$$
+
+**Kraft des am stärksten ausgenützten Stifts**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(9.1\,\mathrm{kN}\right)^{2} + \left(8.5\,\mathrm{kN}\right)^{2}} = 12.43\,\mathrm{kN}
+$$
+
+**Winkel der Kraft zur Faser**
+
+$$
+\alpha = \arctan\frac{F_{z,Ed}}{F_{x,Ed}} = \arctan\frac{8.5\,\mathrm{kN}}{9.1\,\mathrm{kN}} = 42.8{}^{\circ}
+$$
+
+Eine Lasche
+
+**Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,1,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{C24}} \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 20\right) \cdot 350 \\
+  &= 22.96\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Quer zur Faser** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,1,90,k} &= \frac{f_{h,1,0,k}}{1.35 + 0.015 \cdot d} \\
+  &= \frac{22.96}{1.35 + 0.015 \cdot 20} \\
+  &= 13.92\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{h,1,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Schräg zur Faser, geradlinig dazwischen** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,1,\alpha,k} &= f_{h,1,0,k} + \left(f_{h,1,90,k} - f_{h,1,0,k}\right) \cdot \frac{\alpha}{90^{\circ}} \\
+  &= 22.96\,\mathrm{N}/\mathrm{mm}^{2} + \left(13.92\,\mathrm{N}/\mathrm{mm}^{2} - 22.96\,\mathrm{N}/\mathrm{mm}^{2}\right) \cdot \frac{42.8{}^{\circ}}{90^{\circ}} \\
+  &= 18.65\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+Der Stab
+
+**Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,2,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{GL24h}} \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 20\right) \cdot 380 \\
+  &= 24.93\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Quer zur Faser** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,2,90,k} &= \frac{f_{h,2,0,k}}{1.35 + 0.015 \cdot d} \\
+  &= \frac{24.93}{1.35 + 0.015 \cdot 20} \\
+  &= 15.11\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{h,2,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Schräg zur Faser, geradlinig dazwischen** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,2,\alpha,k} &= f_{h,2,0,k} + \left(f_{h,2,90,k} - f_{h,2,0,k}\right) \cdot \frac{\alpha}{90^{\circ}} \\
+  &= 24.93\,\mathrm{N}/\mathrm{mm}^{2} + \left(15.11\,\mathrm{N}/\mathrm{mm}^{2} - 24.93\,\mathrm{N}/\mathrm{mm}^{2}\right) \cdot \frac{42.8{}^{\circ}}{90^{\circ}} \\
+  &= 20.25\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Fliessmoment des Stifts** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 800 \cdot \left(20\right)^{2.6} \\
+  &= 579281\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Mittelholz zu Seitenholz** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+\beta_f = \frac{f_{h,2,\alpha,k}}{f_{h,1,\alpha,k}} = \frac{20.25\,\mathrm{N}/\mathrm{mm}^{2}}{18.65\,\mathrm{N}/\mathrm{mm}^{2}} = 1.086
+$$
+
+**Hilfswert, wenn beide Hölzer dick genug sind** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+k_{\beta,0} = \sqrt{\frac{4 \cdot \beta_f}{1 + \beta_f}} = \sqrt{\frac{4 \cdot 1.086}{1 + 1.086}} = 1.443
+$$
+
+**Ab dieser Dicke trägt das Seitenholz voll** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+\begin{aligned}
+  t_{1,2} &= 1.26 \cdot \left(\sqrt{\frac{\beta_f}{1 + \beta_f}} + 1\right) \cdot \sqrt{\frac{f_{u,k}}{f_{h,1,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 1.26 \cdot \left(\sqrt{\frac{1.086}{1 + 1.086}} + 1\right) \cdot \sqrt{\frac{800}{18.65}} \cdot \left(20\right)^{0.8} \\
+  &= 156\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,1,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Dünner bricht nur das Holz** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+\begin{aligned}
+  t_{1,1} &= 0.44 \cdot \left(\sqrt{\frac{\beta_f}{1 + \beta_f}} + 1\right) \cdot \sqrt{\frac{f_{u,k}}{f_{h,1,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 0.44 \cdot \left(\sqrt{\frac{1.086}{1 + 1.086}} + 1\right) \cdot \sqrt{\frac{800}{18.65}} \cdot \left(20\right)^{0.8} \\
+  &= 54.5\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,1,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Hilfswert je Fuge am Seitenholz** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+\begin{aligned}
+  k_{\beta,1} &= k_{\beta,0} \cdot \left(0.6 + 0.4 \cdot \frac{t_1 - t_{1,1}}{t_{1,2} - t_{1,1}}\right) \\
+  &= 1.443 \cdot \left(0.6 + 0.4 \cdot \frac{80\,\mathrm{mm} - 54.5\,\mathrm{mm}}{156\,\mathrm{mm} - 54.5\,\mathrm{mm}}\right) \\
+  &= 1.011
+\end{aligned}
+$$
+
+**Ab dieser Dicke trägt das Mittelholz voll** *(SIA 265:2012, Tabelle 41, (121))*
+
+$$
+\begin{aligned}
+  t_{2,2} &= \frac{2.52}{\sqrt{1 + \beta_f}} \cdot \sqrt{\frac{f_{u,k}}{f_{h,2,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= \frac{2.52}{\sqrt{1 + 1.086}} \cdot \sqrt{\frac{800}{20.25}} \cdot \left(20\right)^{0.8} \\
+  &= 120.5\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,2,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Hilfswert je Fuge am Mittelholz** *(SIA 265:2012, Tabelle 41, (121))*
+
+$$
+k_{\beta,2} = k_{\beta,0} \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right) = 1.443 \cdot \min\left(1;\ \frac{160\,\mathrm{mm}}{120.5\,\mathrm{mm}}\right) = 1.443
+$$
+
+**Zwei Scherfugen, je mit dem kleineren Hilfswert** *(SIA 265:2012, Anhang A.1, (118))*
+
+$$
+\Sigma k_\beta = 2 \cdot \min\left(k_{\beta,1};\ k_{\beta,2}\right) = 2 \cdot \min\left(1.011;\ 1.443\right) = 2.022
+$$
+
+**Mehrere hintereinander tragen je weniger** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 2^{-0.1} \cdot \sqrt[4]{\frac{140\,\mathrm{mm}}{10 \cdot 20\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 42.8{}^{\circ}}{90^{\circ}} + \frac{42.8{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.923
+\end{aligned}
+$$
+
+**Widerstand eines Stifts, alle Fugen zusammen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\begin{aligned}
+  R_d &= 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,1,\alpha,k} \cdot d} \\
+  &= 0.73 \cdot 0.8 \cdot 0.923 \cdot 2.022 \cdot \sqrt{579281\,\mathrm{Nmm} \cdot 18.65\,\mathrm{N}/\mathrm{mm}^{2} \cdot 20\,\mathrm{mm}} \\
+  &= 16.02\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand eines Stifts**
+
+$$
+F_{Ed} = 12.43\,\mathrm{kN} \quad \le \quad R_d = 16.02\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fh,\text{Volle Last}} = \frac{R_d}{F_{Ed}} = \frac{16.02\,\mathrm{kN}}{12.43\,\mathrm{kN}} = 1.29 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Holz im Anschluss
+
+#### Holz im Anschluss – Volle Last
+
+##### Eine Lasche
+
+**Restquerschnitt, ohne die Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot \left(h - n_1 \cdot d_0\right) = 80\,\mathrm{mm} \cdot \left(400\,\mathrm{mm} - 2 \cdot 21\,\mathrm{mm}\right) = 28640\,\mathrm{mm}^{2}
+$$
+
+**Druckwiderstand des Restquerschnitts, ohne Knicken** *(SIA 265:2012, 4.2.4.2, (22))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{c,0,d,\text{C24}} \cdot A_{net} = 0.8 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 28640\,\mathrm{mm}^{2} = 274.9\,\mathrm{kN}
+$$
+
+**Widerstandsmoment des Restquerschnitts, an der weitesten Faser** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+W_{net} = 1896.7\,\mathrm{cm}^{3}
+$$
+
+**Moment im Holz, um den Schwerpunkt des Restquerschnitts**
+
+$$
+M_{Ed} = 0.27\,\mathrm{kNm}
+$$
+
+**Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.4.2, (22))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d,\text{C24}} \cdot W_{net} = 0.8 \cdot 14\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1896.7\,\mathrm{cm}^{3} = 21.24\,\mathrm{kNm}
+$$
+
+**Die Kraft greift an der Fuge an: das biegt das Holz quer** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+M_{q,Ed} = N_{Ed} \cdot \frac{b}{2} = 10\,\mathrm{kN} \cdot \frac{80\,\mathrm{mm}}{2} = 0.4\,\mathrm{kNm}
+$$
+
+**Biegewiderstand des Restquerschnitts quer** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+\begin{aligned}
+  M_{q,Rd} &= \eta_w \cdot f_{m,d,\text{C24}} \cdot \frac{b \cdot A_{net}}{6} \\
+  &= 0.8 \cdot 14\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{80\,\mathrm{mm} \cdot 28640\,\mathrm{mm}^{2}}{6} \\
+  &= 4.28\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Alle zusammen, linear**
+
+$$
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{Ed}}{M_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}} = \frac{10\,\mathrm{kN}}{274.9\,\mathrm{kN}} + \frac{0.27\,\mathrm{kNm}}{21.24\,\mathrm{kNm}} + \frac{0.4\,\mathrm{kNm}}{4.28\,\mathrm{kNm}} = 0.143
+$$
+
+**Grösste Querkraft im Holz, zwischen den Stiften**
+
+$$
+V_{Ed} = 6\,\mathrm{kN}
+$$
+
+**Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
+
+$$
+V_{Rd} = \frac{\eta_w \cdot f_{v,d,\text{C24}} \cdot A_{net}}{1.5} = \frac{0.8 \cdot 1.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 28640\,\mathrm{mm}^{2}}{1.5} = 22.9\,\mathrm{kN}
+$$
+
+##### Der Stab
+
+**Restquerschnitt, ohne die Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot \left(h - n_1 \cdot d_0\right) = 160\,\mathrm{mm} \cdot \left(400\,\mathrm{mm} - 2 \cdot 21\,\mathrm{mm}\right) = 57280\,\mathrm{mm}^{2}
+$$
+
+**Druckwiderstand des Restquerschnitts, ohne Knicken** *(SIA 265:2012, 4.2.4.2, (22))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{c,0,d,\text{GL24h}} \cdot A_{net} = 0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 57280\,\mathrm{mm}^{2} = 664.4\,\mathrm{kN}
+$$
+
+**Widerstandsmoment des Restquerschnitts, an der weitesten Faser** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+W_{net} = 3793.4\,\mathrm{cm}^{3}
+$$
+
+**Moment im Holz, um den Schwerpunkt des Restquerschnitts**
+
+$$
+M_{Ed} = 1.24\,\mathrm{kNm}
+$$
+
+**Biegewiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.4.2, (22))*
+
+$$
+M_{Rd} = \eta_w \cdot f_{m,d,\text{GL24h}} \cdot W_{net} = 0.8 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 3793.4\,\mathrm{cm}^{3} = 48.56\,\mathrm{kNm}
+$$
+
+**Druck und Biegung zusammen** *(SIA 265:2012, 4.2.4.2, (22))*
+
+$$
+\eta_{net} = \left(\frac{N_{Ed}}{N_{Rd}}\right)^{2} + \frac{M_{Ed}}{M_{Rd}} = \left(\frac{20\,\mathrm{kN}}{664.4\,\mathrm{kN}}\right)^{2} + \frac{1.24\,\mathrm{kNm}}{48.56\,\mathrm{kNm}} = 0.026
+$$
+
+**Grösste Querkraft im Holz, zwischen den Stiften**
+
+$$
+V_{Ed} = 16.9\,\mathrm{kN}
+$$
+
+**Schubwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.5.1, (23))*
+
+$$
+V_{Rd} = \frac{\eta_w \cdot f_{v,d,\text{GL24h}} \cdot A_{net}}{1.5} = \frac{0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 57280\,\mathrm{mm}^{2}}{1.5} = 55\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Hn,\text{Volle Last}} = \frac{V_{Rd}}{V_{Ed}} = \frac{55\,\mathrm{kN}}{16.9\,\mathrm{kN}} = 3.25 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+##### Eine Lasche
+
+**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 160\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{160\,\mathrm{mm}}{400\,\mathrm{mm}} = 0.4
+$$
+
+**Was die Stifte quer zur Faser bringen**
+
+$$
+F_{90,Ed} = 8.5\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.4\right)^{2} + 2 \cdot \left(0.4\right)^{3}\right) \cdot 8.5\,\mathrm{kN} \\
+  &= 5.48\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Querzug gegen die Verstärkung**
+
+$$
+F_{t,90,Ed} = 5.48\,\mathrm{kN} \quad \le \quad R_{90,d} = 20\,\mathrm{kN}
+$$
+
+##### Der Stab
+
+**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 160\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{160\,\mathrm{mm}}{400\,\mathrm{mm}} = 0.4
+$$
+
+**Was die Stifte quer zur Faser bringen**
+
+$$
+F_{90,Ed} = 11.9\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.4\right)^{2} + 2 \cdot \left(0.4\right)^{3}\right) \cdot 11.9\,\mathrm{kN} \\
+  &= 7.71\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Querzug gegen die Verstärkung**
+
+$$
+F_{t,90,Ed} = 7.71\,\mathrm{kN} \quad \le \quad R_{90,d} = 20\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ft90,\text{Volle Last}} = \frac{R_{90,d}}{F_{t,90,Ed}} = \frac{20\,\mathrm{kN}}{7.71\,\mathrm{kN}} = 2.59 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Laschenstoss: Zu dünne Laschen
+
+**Reihen übereinander**
+
+$$
+n_1 = 2
+$$
+
+**Hintereinander, längs der Faser**
+
+$$
+n_2 = 3
+$$
+
+**Abstand untereinander, längs der Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_1 = 115\,\mathrm{mm}
+$$
+
+**Abstand der Reihen quer zur Faser** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_2 = 65\,\mathrm{mm}
+$$
+
+**Von der vordersten Spalte bis zum Hirnholz** *(SIA 265:2012, 6.2.1.2, Tabelle 20)*
+
+$$
+a_3 = 115\,\mathrm{mm}
+$$
+
+**Breite des Holzes**
+
+$$
+b = 120\,\mathrm{mm}
+$$
+
+**Höhe des Holzes**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Von der Mitte des Stosses bis zum Hirnholz**
+
+$$
+u = 0\,\mathrm{mm}
+$$
+
+**Dicke einer Lasche**
+
+$$
+t_L = 30\,\mathrm{mm}
+$$
+
+**Durchmesser der Stifte**
+
+$$
+d = 16\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Zugfestigkeit der Bolzen** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{u,k} = 400\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+GL24h, 120 × 200 mm, zwischen zwei Laschen aus C24 von 30 mm, auf jeder Seite des Stosses mit 6 Bolzen M16 4.6.
+
+Zur Verschiebung kommt der Schlupf dazu, das halbe bis ganze Lochspiel (SIA 265:2012, 6.3.1.4).
+
+**Hebelarm von der Mitte des Stosses zu den Bolzen** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 0\,\mathrm{mm} + 115\,\mathrm{mm} + \frac{\left(3 - 1\right) \cdot 115\,\mathrm{mm}}{2} = 230\,\mathrm{mm}
+$$
+
+> **Annahme:** Stab und Laschen sind miteinander gebohrt, 1 mm grösser als der Bolzen (SIA 265:2012, 6.3.1.1). In den Fugen liegt der glatte Schaft, unter Kopf und Mutter je eine Unterlagsscheibe. Dass die Stäbe aufeinander drücken, zählt nicht.
+
+**Verschiebungsmodul je Stift und Fuge, längs der Faser** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1} &= 3 \cdot \sqrt{\rho_{k,\text{C24}}} \cdot \left(d\right)^{1.7} \\
+  &= 3 \cdot \sqrt{350} \cdot \left(16\right)^{1.7} \\
+  &= 6254\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Einer Seite, mit der Holzfeuchte – der ganze Stoss ist halb so steif** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 1 \cdot 6 \cdot 2 \cdot 6254\,\mathrm{N}/\mathrm{mm} = 75\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Nicht geprüft
+
+Das Knicken der Laschen unter Druck.
+
+Das Holz neben dem Anschluss, auch sein Knicken und Kippen.
+
+In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die Biegung der Stäbe (SIA 265:2012, 5.3.6.2.2).
+
+Ermüdung, Erdbeben und Brand.
+
+### Bolzen im Holz
+
+#### Bolzen im Holz – Volle Last
+
+**Anteil längs des Stabs, aus N und M** *(nach Vorgabe)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{40\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 32.5\,\mathrm{mm}}{59238\,\mathrm{mm}^{2}} = 6.7\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(nach Vorgabe)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 115\,\mathrm{mm}}{59238\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Kraft des am stärksten ausgenützten Stifts**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(6.7\,\mathrm{kN}\right)^{2} + \left(0\,\mathrm{kN}\right)^{2}} = 6.67\,\mathrm{kN}
+$$
+
+Eine Lasche
+
+**Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,1,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{C24}} \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 16\right) \cdot 350 \\
+  &= 24.11\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+Der Stab
+
+**Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
+
+$$
+\begin{aligned}
+  f_{h,2,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k,\text{GL24h}} \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 16\right) \cdot 380 \\
+  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Fliessmoment des Stifts** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 400 \cdot \left(16\right)^{2.6} \\
+  &= 162141\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Mittelholz zu Seitenholz** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+\beta_f = \frac{f_{h,2,0,k}}{f_{h,1,0,k}} = \frac{26.17\,\mathrm{N}/\mathrm{mm}^{2}}{24.11\,\mathrm{N}/\mathrm{mm}^{2}} = 1.086
+$$
+
+**Hilfswert, wenn beide Hölzer dick genug sind** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+k_{\beta,0} = \sqrt{\frac{4 \cdot \beta_f}{1 + \beta_f}} = \sqrt{\frac{4 \cdot 1.086}{1 + 1.086}} = 1.443
+$$
+
+**Ab dieser Dicke trägt das Seitenholz voll** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+\begin{aligned}
+  t_{1,2} &= 1.26 \cdot \left(\sqrt{\frac{\beta_f}{1 + \beta_f}} + 1\right) \cdot \sqrt{\frac{f_{u,k}}{f_{h,1,0,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 1.26 \cdot \left(\sqrt{\frac{1.086}{1 + 1.086}} + 1\right) \cdot \sqrt{\frac{400}{24.11}} \cdot \left(16\right)^{0.8} \\
+  &= 81.2\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,1,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Dünner bricht nur das Holz** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+\begin{aligned}
+  t_{1,1} &= 0.44 \cdot \left(\sqrt{\frac{\beta_f}{1 + \beta_f}} + 1\right) \cdot \sqrt{\frac{f_{u,k}}{f_{h,1,0,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 0.44 \cdot \left(\sqrt{\frac{1.086}{1 + 1.086}} + 1\right) \cdot \sqrt{\frac{400}{24.11}} \cdot \left(16\right)^{0.8} \\
+  &= 28.4\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,1,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Hilfswert je Fuge am Seitenholz** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+\begin{aligned}
+  k_{\beta,1} &= k_{\beta,0} \cdot \left(0.6 + 0.4 \cdot \frac{t_1 - t_{1,1}}{t_{1,2} - t_{1,1}}\right) \\
+  &= 1.443 \cdot \left(0.6 + 0.4 \cdot \frac{30\,\mathrm{mm} - 28.4\,\mathrm{mm}}{81.2\,\mathrm{mm} - 28.4\,\mathrm{mm}}\right) \\
+  &= 0.884
+\end{aligned}
+$$
+
+**Ab dieser Dicke trägt das Mittelholz voll** *(SIA 265:2012, Tabelle 41, (121))*
+
+$$
+\begin{aligned}
+  t_{2,2} &= \frac{2.52}{\sqrt{1 + \beta_f}} \cdot \sqrt{\frac{f_{u,k}}{f_{h,2,0,k}}} \cdot \left(d\right)^{0.8} \\
+  &= \frac{2.52}{\sqrt{1 + 1.086}} \cdot \sqrt{\frac{400}{26.17}} \cdot \left(16\right)^{0.8} \\
+  &= 62.7\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,2,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Hilfswert je Fuge am Mittelholz** *(SIA 265:2012, Tabelle 41, (121))*
+
+$$
+k_{\beta,2} = k_{\beta,0} \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right) = 1.443 \cdot \min\left(1;\ \frac{120\,\mathrm{mm}}{62.7\,\mathrm{mm}}\right) = 1.443
+$$
+
+**Zwei Scherfugen, je mit dem kleineren Hilfswert** *(SIA 265:2012, Anhang A.1, (118))*
+
+$$
+\Sigma k_\beta = 2 \cdot \min\left(k_{\beta,1};\ k_{\beta,2}\right) = 2 \cdot \min\left(0.884;\ 1.443\right) = 1.768
+$$
+
+**Mehrere hintereinander tragen je weniger** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 3^{-0.1} \cdot \sqrt[4]{\frac{115\,\mathrm{mm}}{10 \cdot 16\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 0{}^{\circ}}{90^{\circ}} + \frac{0{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.825
+\end{aligned}
+$$
+
+**Widerstand eines Stifts, alle Fugen zusammen** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\begin{aligned}
+  R_d &= 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,1,0,k} \cdot d} \\
+  &= 0.73 \cdot 1 \cdot 0.825 \cdot 1.768 \cdot \sqrt{162141\,\mathrm{Nmm} \cdot 24.11\,\mathrm{N}/\mathrm{mm}^{2} \cdot 16\,\mathrm{mm}} \\
+  &= 8.42\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand eines Stifts**
+
+$$
+F_{Ed} = 6.67\,\mathrm{kN} \quad \le \quad R_d = 8.42\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fh,\text{Volle Last}} = \frac{R_d}{F_{Ed}} = \frac{8.42\,\mathrm{kN}}{6.67\,\mathrm{kN}} = 1.26 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Holz im Anschluss
+
+#### Holz im Anschluss – Volle Last
+
+##### Eine Lasche
+
+**Restquerschnitt, ohne die Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot \left(h - n_1 \cdot d_0\right) = 30\,\mathrm{mm} \cdot \left(200\,\mathrm{mm} - 2 \cdot 17\,\mathrm{mm}\right) = 4980\,\mathrm{mm}^{2}
+$$
+
+**Zugwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d,\text{C24}} \cdot A_{net} = 1 \cdot 8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 4980\,\mathrm{mm}^{2} = 39.8\,\mathrm{kN}
+$$
+
+**Die Kraft greift an der Fuge an: das biegt das Holz quer** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+M_{q,Ed} = N_{Ed} \cdot \frac{b}{2} = 20\,\mathrm{kN} \cdot \frac{30\,\mathrm{mm}}{2} = 0.3\,\mathrm{kNm}
+$$
+
+**Biegewiderstand des Restquerschnitts quer** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+M_{q,Rd} = \eta_w \cdot f_{m,d,\text{C24}} \cdot \frac{b \cdot A_{net}}{6} = 1 \cdot 14\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{30\,\mathrm{mm} \cdot 4980\,\mathrm{mm}^{2}}{6} = 0.35\,\mathrm{kNm}
+$$
+
+**Beide zusammen, linear**
+
+$$
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}} = \frac{20\,\mathrm{kN}}{39.8\,\mathrm{kN}} + \frac{0.3\,\mathrm{kNm}}{0.35\,\mathrm{kNm}} = 1.363
+$$
+
+**Der Block hält hinten auf Zug, zwischen den Reihen** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  R_{t,d} &= \eta_w \cdot f_{t,0,d,\text{C24}} \cdot b \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d_0\right) \\
+  &= 1 \cdot 8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 30\,\mathrm{mm} \cdot \left(2 - 1\right) \cdot \left(65\,\mathrm{mm} - 17\,\mathrm{mm}\right) \\
+  &= 11.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Oder an seinen beiden Flanken auf Abscheren, bis zum Hirnholz** *(SIA 265:2012, 4.2.6, (26))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.6 \cdot f_{v,d,\text{C24}} \cdot b \cdot l \\
+  &= 1 \cdot 2 \cdot 0.6 \cdot 1.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 30\,\mathrm{mm} \cdot 345\,\mathrm{mm} \\
+  &= 18.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Der Stab
+
+**Restquerschnitt, ohne die Löcher** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot \left(h - n_1 \cdot d_0\right) = 120\,\mathrm{mm} \cdot \left(200\,\mathrm{mm} - 2 \cdot 17\,\mathrm{mm}\right) = 19920\,\mathrm{mm}^{2}
+$$
+
+**Zugwiderstand des Restquerschnitts** *(SIA 265:2012, 4.2.1.1, (6))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 19920\,\mathrm{mm}^{2} = 239\,\mathrm{kN}
+$$
+
+**Der Block hält hinten auf Zug, zwischen den Reihen** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  R_{t,d} &= \eta_w \cdot f_{t,0,d,\text{GL24h}} \cdot b \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d_0\right) \\
+  &= 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 120\,\mathrm{mm} \cdot \left(2 - 1\right) \cdot \left(65\,\mathrm{mm} - 17\,\mathrm{mm}\right) \\
+  &= 69.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Oder an seinen beiden Flanken auf Abscheren, bis zum Hirnholz** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d,\text{GL24h}} \cdot b \cdot l \\
+  &= 1 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 120\,\mathrm{mm} \cdot 345\,\mathrm{mm} \\
+  &= 119.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Hn,\text{Volle Last}} = \frac{1}{\eta_{net}} = \frac{1}{1.363} = 0.73 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+##### Eine Lasche
+
+##### Der Stab
+
+Keine Einwirkung → kein Nachweis.
 
 ### Stützenfuss: Stützenfuss mit Knagge
 
@@ -84611,7 +85999,7 @@ $$
 **Verschiebungsmodul je Stift und Fuge, längs der Faser** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
 
 $$
-K_{ser,1} = 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+K_{ser,1} = 6 \cdot \sqrt{\rho_{k}} \cdot \left(d\right)^{1.7} \quad \left(\rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
 $$
 
 **Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im Balkensystem** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
@@ -84630,6 +86018,12 @@ $$
 
 $$
 t_2 = \frac{b - m \cdot s - 2 \cdot t_1}{m - 1}
+$$
+
+**Verschiebungsmodul je Stift und Fuge, längs der Faser** *(SIA 265:2012, 6.2.1.4, Tabelle 21)*
+
+$$
+K_{ser,1} = 3 \cdot \sqrt{\rho_{k}} \cdot \left(d\right)^{1.7} \quad \left(\rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
 $$
 
 **Seite der Verteilfläche** *(SIA 262:2025, 4.2.1.11, Figur 15)*
@@ -84969,7 +86363,7 @@ $$
 **Lochleibungsfestigkeit längs der Faser, vorgebohrt** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
 
 $$
-f_{h,0,k} = 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+f_{h,0,k} = 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_{k} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{GL24h}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
 $$
 
 **Quer zur Faser** *(SIA 265:2012, 6.1.4.3, Tabelle 18)*
@@ -85088,6 +86482,30 @@ $$
 \eta_{net} = \left(\frac{N_{Ed}}{N_{Rd}}\right)^{2} + \frac{M_{Ed}}{M_{Rd}}
 $$
 
+**Die Kraft greift an der Fuge an: das biegt das Holz quer** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+M_{q,Ed} = N_{Ed} \cdot \frac{b}{2}
+$$
+
+**Biegewiderstand des Restquerschnitts quer** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+M_{q,Rd} = \eta_w \cdot f_{m,d} \cdot \frac{b \cdot A_{net}}{6}
+$$
+
+**Alle zusammen, linear**
+
+$$
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{Ed}}{M_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}}
+$$
+
+**Oder an seinen beiden Flanken auf Abscheren, bis zum Hirnholz** *(SIA 265:2012, 4.2.6, (26))*
+
+$$
+R_{v,d} = \eta_w \cdot 2 \cdot 0.6 \cdot f_{v,d} \cdot b \cdot l
+$$
+
 ### Querzug im Holz
 
 **Anteil an der Höhe**
@@ -85114,6 +86532,54 @@ $$
 
 $$
 k_\beta = \sqrt{2} \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right)
+$$
+
+**Mittelholz zu Seitenholz** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+\beta_f = \frac{f_{h,2,\alpha,k}}{f_{h,1,\alpha,k}}
+$$
+
+**Hilfswert, wenn beide Hölzer dick genug sind** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+k_{\beta,0} = \sqrt{\frac{4 \cdot \beta_f}{1 + \beta_f}}
+$$
+
+**Ab dieser Dicke trägt das Seitenholz voll** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+t_{1,2} = 1.26 \cdot \left(\sqrt{\frac{\beta_f}{1 + \beta_f}} + 1\right) \cdot \sqrt{\frac{f_{u,k}}{f_{h,1,\alpha,k}}} \cdot \left(d\right)^{0.8} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,1,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Dünner bricht nur das Holz** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+t_{1,1} = 0.44 \cdot \left(\sqrt{\frac{\beta_f}{1 + \beta_f}} + 1\right) \cdot \sqrt{\frac{f_{u,k}}{f_{h,1,\alpha,k}}} \cdot \left(d\right)^{0.8} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,1,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Hilfswert je Fuge am Seitenholz** *(SIA 265:2012, Tabelle 41, (120))*
+
+$$
+k_{\beta,1} = k_{\beta,0} \cdot \left(0.6 + 0.4 \cdot \frac{t_1 - t_{1,1}}{t_{1,2} - t_{1,1}}\right)
+$$
+
+**Ab dieser Dicke trägt das Mittelholz voll** *(SIA 265:2012, Tabelle 41, (121))*
+
+$$
+t_{2,2} = \frac{2.52}{\sqrt{1 + \beta_f}} \cdot \sqrt{\frac{f_{u,k}}{f_{h,2,\alpha,k}}} \cdot \left(d\right)^{0.8} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,2,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Hilfswert je Fuge am Mittelholz** *(SIA 265:2012, Tabelle 41, (121))*
+
+$$
+k_{\beta,2} = k_{\beta,0} \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right)
+$$
+
+**Zwei Scherfugen, je mit dem kleineren Hilfswert** *(SIA 265:2012, Anhang A.1, (118))*
+
+$$
+\Sigma k_\beta = 2 \cdot \min\left(k_{\beta,1};\ k_{\beta,2}\right)
 $$
 
 ### Druck unter der Fussplatte
@@ -89027,6 +90493,72 @@ $$
 
 > **Warnung:** Holz im Anschluss – Volle Last: nicht erfüllt. Massgebend: der Block mit den Stiften, der ausreisst.
 
+### Gestossener Balken
+
+**Angaben zur Verbindung**
+
+$$
+b = 120\,\mathrm{mm} \qquad h = 260\,\mathrm{mm} \qquad n_1 = 3 \qquad n_2 = 2 \qquad a_1 = 115\,\mathrm{mm} \qquad a_2 = 65\,\mathrm{mm} \qquad a_3 = 115\,\mathrm{mm} \qquad t_L = 60\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in den Stiften [kNm] |
+| :--- | ---: | ---: | ---: |
+| Volle Last | $4.0$ | $0.0$ | $3.69$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Bolzen im Holz | Volle Last | $R_d = 11.12\,\mathrm{kN}$ | $F_{Ed} = 9.17\,\mathrm{kN}$ | $1.21$ |
+| Holz im Anschluss | Volle Last | $V_{Rd} = 30.1\,\mathrm{kN}$ | $V_{Ed} = 19.3\,\mathrm{kN}$ | $1.56$ |
+| Querzug im Holz | Volle Last | – | – | – |
+
+> **Hinweis:** Querzug im Holz – Volle Last: Die Stifte reichen über 75 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+### Stoss mit Verstärkung
+
+**Angaben zur Verbindung**
+
+$$
+b = 160\,\mathrm{mm} \qquad h = 400\,\mathrm{mm} \qquad n_1 = 2 \qquad n_2 = 2 \qquad a_1 = 140\,\mathrm{mm} \qquad a_2 = 80\,\mathrm{mm} \qquad a_3 = 140\,\mathrm{mm} \qquad t_L = 80\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in den Stiften [kNm] |
+| :--- | ---: | ---: | ---: |
+| Volle Last | $5.0$ | $-20.0$ | $2.67$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Bolzen im Holz | Volle Last | $R_d = 16.02\,\mathrm{kN}$ | $F_{Ed} = 12.43\,\mathrm{kN}$ | $1.29$ |
+| Holz im Anschluss | Volle Last | $V_{Rd} = 55.0\,\mathrm{kN}$ | $V_{Ed} = 16.9\,\mathrm{kN}$ | $3.25$ |
+| Querzug im Holz | Volle Last | $R_{90,d} = 20.0\,\mathrm{kN}$ | $F_{t,90,Ed} = 7.71\,\mathrm{kN}$ | $2.59$ |
+
+### Zu dünne Laschen
+
+**Angaben zur Verbindung**
+
+$$
+b = 120\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad n_1 = 2 \qquad n_2 = 3 \qquad a_1 = 115\,\mathrm{mm} \qquad a_2 = 65\,\mathrm{mm} \qquad a_3 = 115\,\mathrm{mm} \qquad t_L = 30\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in den Stiften [kNm] |
+| :--- | ---: | ---: | ---: |
+| Volle Last | $0.0$ | $40.0$ | $0.00$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Bolzen im Holz | Volle Last | $R_d = 8.42\,\mathrm{kN}$ | $F_{Ed} = 6.67\,\mathrm{kN}$ | $1.26$ |
+| Holz im Anschluss | Volle Last | $1 = 1$ | $\eta_{net} = 1.363$ | $0.73$ |
+| Querzug im Holz | Volle Last | – | – | – |
+
+> **Hinweis:** Querzug im Holz – Volle Last: Keine Einwirkung → kein Nachweis.
+
+> **Warnung:** Holz im Anschluss – Volle Last: nicht erfüllt. Eine Lasche: Massgebend: der Restquerschnitt unter N und M.
+
 ### Stützenfuss mit Knagge
 
 **Angaben zur Verbindung**
@@ -91941,14 +93473,19 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Dauernde Auflast neben dem Fundament | $q_{Ed}$ | $0$ | kPa | Vorgabe |
 | Tiefe der Sohle unter Terrain | $t$ | $0.7$ | m | Vorgabe |
 | Tiefe des höchsten Grundwasserspiegels unter Terrain | $t_1$ | $3$ | m | Vorgabe |
-| Elastizitätsmodul in Faserrichtung, 5%-Fraktil | $E_{0,05}$ | $9400$ | N/mm² | Vorgabe |
-| Bemessungswert der Druckfestigkeit in Faserrichtung | $f_{c,0,d}$ | $14.5$ | N/mm² | Vorgabe |
-| Druckfestigkeit in Faserrichtung, kennzeichnend | $f_{c,0,k}$ | $24$ | N/mm² | Vorgabe |
-| Bemessungswert der Biegefestigkeit | $f_{m,d}$ | $16$ | N/mm² | Vorgabe |
-| Biegefestigkeit, kennzeichnend | $f_{m,k}$ | $24$ | N/mm² | Vorgabe |
-| Bemessungswert der Zugfestigkeit in Faserrichtung | $f_{t,0,d}$ | $12$ | N/mm² | Vorgabe |
-| Bemessungswert der Schubfestigkeit | $f_{v,d}$ | $1.8$ | N/mm² | Vorgabe |
-| Rohdichte, 5%-Fraktil | $\rho_k$ | $380$ | kg/m³ | Vorgabe |
+| Elastizitätsmodul in Faserrichtung, 5%-Fraktil | $E_{0,05,\text{GL24h}}$ | $9400$ | N/mm² | Vorgabe |
+| Bemessungswert der Druckfestigkeit in Faserrichtung | $f_{c,0,d,\text{GL24h}}$ | $14.5$ | N/mm² | Vorgabe |
+| Druckfestigkeit in Faserrichtung, kennzeichnend | $f_{c,0,k,\text{GL24h}}$ | $24$ | N/mm² | Vorgabe |
+| Bemessungswert der Biegefestigkeit | $f_{m,d,\text{GL24h}}$ | $16$ | N/mm² | Vorgabe |
+| Biegefestigkeit, kennzeichnend | $f_{m,k,\text{GL24h}}$ | $24$ | N/mm² | Vorgabe |
+| Bemessungswert der Zugfestigkeit in Faserrichtung | $f_{t,0,d,\text{GL24h}}$ | $12$ | N/mm² | Vorgabe |
+| Bemessungswert der Schubfestigkeit | $f_{v,d,\text{GL24h}}$ | $1.8$ | N/mm² | Vorgabe |
+| Rohdichte, 5%-Fraktil | $\rho_{k,\text{GL24h}}$ | $380$ | kg/m³ | Vorgabe |
+| Bemessungswert der Druckfestigkeit in Faserrichtung | $f_{c,0,d,\text{C24}}$ | $12$ | N/mm² | Vorgabe |
+| Bemessungswert der Biegefestigkeit | $f_{m,d,\text{C24}}$ | $14$ | N/mm² | Vorgabe |
+| Bemessungswert der Zugfestigkeit in Faserrichtung | $f_{t,0,d,\text{C24}}$ | $8$ | N/mm² | Vorgabe |
+| Bemessungswert der Schubfestigkeit | $f_{v,d,\text{C24}}$ | $1.5$ | N/mm² | Vorgabe |
+| Rohdichte, 5%-Fraktil | $\rho_{k,\text{C24}}$ | $350$ | kg/m³ | Vorgabe |
 | Erdbeschleunigung | $g$ | $10$ | m/s² | Vorgabe |
 | Schichthöhe | $h_0$ | $200$ | mm | Vorgabe |
 | Länge eines Steins | $l_{St}$ | $300$ | mm | Vorgabe |
@@ -93948,6 +95485,51 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Hintereinander, längs der Faser | $n_2$ | $2$ |  | Vorgabe |
 | Dicke eines Blechs | $t$ | $5$ | mm | Vorgabe |
 | Vom Gelenk bis zum Hirnholz | $u$ | $20$ | mm | Vorgabe |
+| Abstand untereinander, längs der Faser | $a_1$ | $115$ | mm | Vorgabe |
+| Abstand der Reihen quer zur Faser | $a_2$ | $65$ | mm | Vorgabe |
+| Von der vordersten Spalte bis zum Hirnholz | $a_3$ | $115$ | mm | Vorgabe |
+| Breite des Holzes | $b$ | $120$ | mm | Vorgabe |
+| Durchmesser der Stifte | $d$ | $16$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Zugfestigkeit der Bolzen | $f_{u,k}$ | $400$ | N/mm² | Vorgabe |
+| Höhe des Holzes | $h$ | $260$ | mm | Vorgabe |
+| Erfüllungsgrad Holz im Anschluss – Volle Last | $\alpha_{Hn,\text{Volle Last}}$ | $1.56$ |  | berechnet |
+| Erfüllungsgrad Bolzen im Holz – Volle Last | $\alpha_{Fh,\text{Volle Last}}$ | $1.21$ |  | berechnet |
+| Reihen übereinander | $n_1$ | $3$ |  | Vorgabe |
+| Hintereinander, längs der Faser | $n_2$ | $2$ |  | Vorgabe |
+| Dicke einer Lasche | $t_L$ | $60$ | mm | Vorgabe |
+| Von der Mitte des Stosses bis zum Hirnholz | $u$ | $0$ | mm | Vorgabe |
+| Widerstand der Verstärkung gegen Querzug, als Bemessungswert | $R_{90,d}$ | $20$ | kN | Vorgabe |
+| Abstand untereinander, längs der Faser | $a_1$ | $140$ | mm | Vorgabe |
+| Abstand der Reihen quer zur Faser | $a_2$ | $80$ | mm | Vorgabe |
+| Von der vordersten Spalte bis zum Hirnholz | $a_3$ | $140$ | mm | Vorgabe |
+| Von der Oberkante des Holzes zur obersten Reihe | $a_o$ | $240$ | mm | Vorgabe |
+| Breite des Holzes | $b$ | $160$ | mm | Vorgabe |
+| Durchmesser der Stifte | $d$ | $20$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $0.8$ |  | Vorgabe |
+| Zugfestigkeit der Bolzen | $f_{u,k}$ | $800$ | N/mm² | Vorgabe |
+| Höhe des Holzes | $h$ | $400$ | mm | Vorgabe |
+| Erfüllungsgrad Holz im Anschluss – Volle Last | $\alpha_{Hn,\text{Volle Last}}$ | $3.25$ |  | berechnet |
+| Erfüllungsgrad Querzug im Holz – Volle Last | $\alpha_{Ft90,\text{Volle Last}}$ | $2.59$ |  | berechnet |
+| Erfüllungsgrad Bolzen im Holz – Volle Last | $\alpha_{Fh,\text{Volle Last}}$ | $1.29$ |  | berechnet |
+| Reihen übereinander | $n_1$ | $2$ |  | Vorgabe |
+| Hintereinander, längs der Faser | $n_2$ | $2$ |  | Vorgabe |
+| Dicke einer Lasche | $t_L$ | $80$ | mm | Vorgabe |
+| Von der Mitte des Stosses bis zum Hirnholz | $u$ | $5$ | mm | Vorgabe |
+| Abstand untereinander, längs der Faser | $a_1$ | $115$ | mm | Vorgabe |
+| Abstand der Reihen quer zur Faser | $a_2$ | $65$ | mm | Vorgabe |
+| Von der vordersten Spalte bis zum Hirnholz | $a_3$ | $115$ | mm | Vorgabe |
+| Breite des Holzes | $b$ | $120$ | mm | Vorgabe |
+| Durchmesser der Stifte | $d$ | $16$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Zugfestigkeit der Bolzen | $f_{u,k}$ | $400$ | N/mm² | Vorgabe |
+| Höhe des Holzes | $h$ | $200$ | mm | Vorgabe |
+| Erfüllungsgrad Holz im Anschluss – Volle Last | $\alpha_{Hn,\text{Volle Last}}$ | $0.73$ |  | berechnet |
+| Erfüllungsgrad Bolzen im Holz – Volle Last | $\alpha_{Fh,\text{Volle Last}}$ | $1.26$ |  | berechnet |
+| Reihen übereinander | $n_1$ | $2$ |  | Vorgabe |
+| Hintereinander, längs der Faser | $n_2$ | $3$ |  | Vorgabe |
+| Dicke einer Lasche | $t_L$ | $30$ | mm | Vorgabe |
+| Von der Mitte des Stosses bis zum Hirnholz | $u$ | $0$ | mm | Vorgabe |
 | Breite des Betons unter der Stütze, in der Richtung der Flansche | $B$ | $1200$ | mm | Vorgabe |
 | Höhe des Betons unter der Stütze | $H$ | $500$ | mm | Vorgabe |
 | Länge des Betons unter der Stütze, in der Richtung des Stegs | $L$ | $1200$ | mm | Vorgabe |

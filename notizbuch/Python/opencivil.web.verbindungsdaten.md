@@ -1,5 +1,5 @@
 ---
-erzeugt: d173e417e6f6
+erzeugt: 551abcfa0448
 art: modul
 tags: [modul]
 ---
@@ -100,6 +100,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: d0857823d45b
+erzeugt: c5bc2578ee98
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.4.3, Tabelle 18"
@@ -38,7 +38,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.stabduebel#stifttrag_schreiben|stifttrag_schreiben]]
+- [[opencivil.verbindungen.mittel.stabduebel#_lochleibung_schreiben|_lochleibung_schreiben]]
 
 ## Themen
 

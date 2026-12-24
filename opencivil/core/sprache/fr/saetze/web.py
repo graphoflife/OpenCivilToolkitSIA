@@ -599,4 +599,14 @@ SAETZE: Dict[str, str] = {
         "Une tige reçoit le plus dans « {name} » : {F}, avec {M} dans toutes ensemble.",
     "Der Hebelarm vom Gelenk zu den Stiften ist {z}.":
         "[Hebelarm:Le] entre [Gelenk:le] et les tiges est de {z}.",
+    "Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen auf einer Seite.":
+        (
+            "[Schraube:Un] est le plus sollicité dans « {name} » : {F}, avec {M} dans tous ceux "
+            "d’un côté."),
+    (
+        "Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu den Bolzen "
+        "ist {z}."):
+        (
+            "La moitié droite de l’aboutage est représentée. [Hebelarm:Le] de son milieu "
+            "[Schraube:aux] est de {z}."),
 }

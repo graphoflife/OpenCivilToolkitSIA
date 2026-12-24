@@ -29,7 +29,6 @@ SI-Basis; die Masse der Profile kommen in mm.
 
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
 from types import SimpleNamespace
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence

@@ -1,5 +1,5 @@
 ---
-erzeugt: d6c36cd7cc8b
+erzeugt: f0b1441d5fcb
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 6.2.4.3, (83)"
@@ -34,10 +34,6 @@ $$
   &= 307.6\,\mathrm{kN}
 \end{aligned}
 $$
-
-## Gebraucht von
-
-- [[Ausnützung, linear zusammengezählt]]
 
 ## Im Code
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: d63b9e2f7028
+erzeugt: 8eca2edca1d6
 art: modul
 tags: [modul]
 ---
@@ -42,6 +42,7 @@ Was ein Teil des Bilds ist – danach färbt ihn die Oberfläche.
 - `TRAEGER = 'traeger'`
 - `BLECH = 'blech'`
 - `HOLZ = 'holz'`
+- `LASCHE = 'lasche'` – Ein zweites Holz, das vor dem ersten liegt.
 - `SCHLITZ = 'schlitz'`
 - `BETON = 'beton'`
 - `MOERTEL = 'moertel'`
@@ -131,10 +132,11 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
+- [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.knotenblech_bild]]
+- [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
-- [[opencivil.verbindungen.arten.schlitzblech_bild]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]

@@ -5,7 +5,7 @@ VERANTWORTUNG:
 Das Ende eines Holzes mit einem bis vier Blechen in Schlitzen und
 Stabdübeln, die durch alles gehen: wie die Bleche das Holz teilen, und was
 nur dafür gilt. Alles andere, auch wo die Kräfte gelten, steht in
-:mod:`.holzende`.
+:mod:`.holz_an_blech` und :mod:`.holzende`.
 
 DIE TEILUNG:
 Zwei Seitenhölzer t_1 und zwischen den Blechen Mittelhölzer t_2. Als Regel
@@ -29,9 +29,10 @@ from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.verbindungen import nachweise as am_blech, nachweise_holz as am_holz
-from opencivil.verbindungen.arten import schlitzblech_bild
+from opencivil.verbindungen.arten import holz_bild
+from opencivil.verbindungen.arten.holz_an_blech import Blechende, HolzAnBlech, randfelder
 from opencivil.verbindungen.arten.holzende import (
-    TOLERANZ, Holzende, Holzverbindung, abstandsfelder, anzahlfelder, holzfelder, randfelder,
+    TOLERANZ, abstandsfelder, anzahlfelder, holzfelder,
 )
 from opencivil.verbindungen.mittel.stabduebel import REFERENZ_FLIESSMOMENT, Holzlagen, Stift
 from opencivil.verbindungen.zeichnung import Sicht
@@ -102,13 +103,14 @@ VORGABEN_ANSCHLUSS = (
 
 
 @dataclass(frozen=True)
-class Form(Holzende):
+class Form(Blechende):
     """Die Masse des Anschlusses in m."""
 
     lagen: Holzlagen
     s: float
 
     BLECH = T("Schlitzblech")
+    GESCHLITZT = True
 
     @classmethod
     def aus(cls, wahlen: Mapping[str, Any], zahl: Callable[[str], float]) -> "Form":
@@ -125,6 +127,7 @@ class Form(Holzende):
 
     @property
     def blech_x(self) -> List[float]:
+        """Die Mitte jedes Blechs in der Breite des Holzes, ab seiner Mitte."""
         erstes, schritt = self.lagen.t_1 + self.s / 2.0 - self.b / 2.0, self.lagen.t_2 + self.s
         return [erstes + i * schritt for i in range(self.lagen.bleche)]
 
@@ -140,7 +143,7 @@ class Form(Holzende):
 
     def zeichnung(self) -> List[Sicht]:
         """Ansicht und Schnitt."""
-        return schlitzblech_bild.bild(self)
+        return holz_bild.bild(self)
 
 
 # ===========================================================================
@@ -148,13 +151,13 @@ class Form(Holzende):
 # ===========================================================================
 
 
-class Schlitzblech(Holzverbindung):
+class Schlitzblech(HolzAnBlech):
     """Ein Holz an Schlitzblechen."""
 
     WAS = T("Schlitzblech")
     VORGABEN = (*VORGABEN_STABDUEBEL, *VORGABEN_ANSCHLUSS)
     FORM = Form
-    WAHLEN = (*Holzverbindung.WAHLEN, "bleche", "teilung")
+    WAHLEN = (*HolzAnBlech.WAHLEN, "bleche", "teilung")
     NACHWEISE = (*am_holz.NACHWEISE, am_blech.Lochleibung, am_blech.Lochriss,
                  am_blech.Blechspannung)
 

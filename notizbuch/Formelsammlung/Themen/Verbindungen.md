@@ -1,10 +1,10 @@
 ---
-erzeugt: 1d1678b21969
+erzeugt: aaac43850e53
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 33 Formeln, in der Folge, in der gerechnet wird.
+> 34 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -34,13 +34,14 @@ tags: [thema]
 24. [[Länge eines Anschlusswinkels]]
 25. [[Randabstand im Steg vor einem Winkel]]
 26. [[Randabstand im Schenkel eines Winkels]]
-27. [[Hebelarm an einem einzelnen Winkel]]
-28. [[Mittelholz zwischen Schlitzblechen]]
-29. [[Tiefe einer Knagge im Beton]]
-30. [[Hebelarm einer Knagge]]
-31. [[Druckfestigkeit vor einer Knagge]]
-32. [[Wirksame Breite einer Knagge]]
-33. [[Nähte an beiden Flanschen eines I-Profils]]
+27. [[Verschiebungsmodul eines Stifts, Holz–Holz]]
+28. [[Hebelarm an einem einzelnen Winkel]]
+29. [[Mittelholz zwischen Schlitzblechen]]
+30. [[Tiefe einer Knagge im Beton]]
+31. [[Hebelarm einer Knagge]]
+32. [[Druckfestigkeit vor einer Knagge]]
+33. [[Wirksame Breite einer Knagge]]
+34. [[Nähte an beiden Flanschen eines I-Profils]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

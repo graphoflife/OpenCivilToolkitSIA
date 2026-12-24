@@ -1,10 +1,10 @@
 ---
-erzeugt: 8c673207cd03
+erzeugt: 923216e09844
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 13 Formeln, in der Folge, in der gerechnet wird.
+> 21 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -18,9 +18,17 @@ tags: [thema]
 8. [[Beiwert mehrerer Stabdübel hintereinander]]
 9. [[Widerstand eines Stabdübels im Holz]]
 10. [[Erfüllungsgrad]]
-11. [[Winkel zwischen Kraft und Faser]]
-12. [[Lochleibungsfestigkeit quer zur Faser]]
-13. [[Lochleibungsfestigkeit schräg zur Faser]]
+11. [[Verhältnis der Lochleibungsfestigkeiten zweier Hölzer]]
+12. [[Hilfswert zweier dicker Hölzer]]
+13. [[Seitenholz an Holz, volle Dicke]]
+14. [[Mittelholz an Holz, volle Dicke]]
+15. [[Hilfswert eines Mittelholzes an Holz]]
+16. [[Hilfswerte aller Scherfugen, Holz an Holz]]
+17. [[Winkel zwischen Kraft und Faser]]
+18. [[Lochleibungsfestigkeit quer zur Faser]]
+19. [[Lochleibungsfestigkeit schräg zur Faser]]
+20. [[Seitenholz an Holz, ab dem der Stift sich biegt]]
+21. [[Hilfswert eines Seitenholzes an Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -33,3 +41,7 @@ Bolzen, dann bekommt jeder seinen Winkel zur Faser und damit seinen Widerstand.
 Der Unterschied liegt im Loch. Es ist 1 mm grösser als der Bolzen, darum gibt
 der Anschluss zuerst nach, bis alle anliegen. Für den Widerstand spielt das
 keine Rolle, für die Verschiebung schon.
+
+Von Holz zu Holz trägt ein Bolzen weniger als an einem Blech: das Blech hält ihn
+gerade, ein zweites Holz gibt nach. Jedes Holz drückt er mit derselben Kraft, aber
+unter dem Winkel zu dessen eigener Faser. Das schwächere entscheidet.

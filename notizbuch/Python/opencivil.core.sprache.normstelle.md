@@ -1,5 +1,5 @@
 ---
-erzeugt: a7569b0c183a
+erzeugt: 26e5faf9292c
 art: modul
 tags: [modul]
 ---
@@ -132,6 +132,8 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]

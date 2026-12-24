@@ -568,6 +568,15 @@ def bleche_aussen(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def laschenstoesse(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zum Laschenstoss (2026-12-24): eine Verbindung hat einen
+    Teil fuer ihn und ein zweites Holz mehr. Einer alten Datei fehlen beide,
+    und gebraucht werden sie erst, wenn man diese Art waehlt.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -596,6 +605,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ausgeklinkte_traeger),
     Uebergang(winkelanschluesse),
     Uebergang(bleche_aussen),
+    Uebergang(laschenstoesse),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

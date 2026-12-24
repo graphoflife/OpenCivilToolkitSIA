@@ -103,4 +103,5 @@ SAETZE: Dict[str, str] = {
     "Die Festigkeitsklasse der Bolzen": "[Festigkeitsklasse:Le] [Schraube:des]",
     "Lage der Reihen": "Position des rangées",
     "Wie hoch die Reihen im Holz sitzen": "À quelle hauteur les rangées se trouvent dans [Holz:le]",
+    "Das Holz der Laschen": "[Holz:Le] [Lasche:des]",
 }

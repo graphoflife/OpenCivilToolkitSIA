@@ -1,5 +1,5 @@
 ---
-erzeugt: 872cb29ee053
+erzeugt: c713ee6a21d3
 art: formel
 tags: [formel]
 normstelle: ["SIA 265:2012, 4.2.1.1, (6)", "SIA 265:2012, 4.2.4.1, (21)", "SIA 265:2012, 4.2.4.2, (22)"]
@@ -31,6 +31,7 @@ $$
 
 ## Gebraucht von
 
+- [[Ausnützung, linear zusammengezählt]]
 - [[Druck und Biegung im Restquerschnitt aus Holz]]
 
 ## Im Code

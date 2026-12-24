@@ -1,5 +1,5 @@
 ---
-erzeugt: a2cb74ad642d
+erzeugt: 4bb91be7d7a5
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 4.2.8.4, (34); Anhang B"
@@ -26,7 +26,7 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-\lambda_{rel,y} = \frac{\lambda_y}{\pi} \cdot \sqrt{\frac{f_{c,0,k}}{E_{0,05}}} = \frac{34.6}{\pi} \cdot \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{9400\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.557
+\lambda_{rel,y} = \frac{\lambda_y}{\pi} \cdot \sqrt{\frac{f_{c,0,k,\text{GL24h}}}{E_{0,05,\text{GL24h}}}} = \frac{34.6}{\pi} \cdot \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{9400\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.557
 $$
 
 ## Gebraucht von

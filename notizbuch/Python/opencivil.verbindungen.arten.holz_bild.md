@@ -1,0 +1,108 @@
+---
+erzeugt: e2c226f072c2
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/verbindungen/arten/holz_bild.py
+> Ansicht und Schnitt eines Holzes mit Stiften.
+> Paket [[opencivil.verbindungen.arten]] · [Quelltext](../../opencivil/verbindungen/arten/holz_bild.py)
+
+## VERANTWORTUNG
+
+Aus dem [[opencivil.verbindungen.arten.holzende#Holzende|Holzende]] das Bild in
+den Wörtern von [[opencivil.verbindungen.zeichnung]]: oben die Ansicht von
+der Seite, darunter der waagrechte Schnitt durch eine Reihe Stifte. Bleche in
+Schlitzen ([[opencivil.verbindungen.arten.holz_bild#bild|bild]]) sind in der Ansicht verdeckt, Bleche aussen
+([[opencivil.verbindungen.arten.holz_bild#bild_aussen|bild_aussen]]) und Laschen ([[opencivil.verbindungen.arten.holz_bild#bild_laschen|bild_laschen]]) verdecken das Holz.
+Gerechnet wird hier nichts.
+
+
+## ACHSEN
+
+x wie in der Form: 0 am Gelenk oder in der Mitte des Stosses, in das Holz hinein. In der Ansicht 0 an der
+Achse des Holzes, im Schnitt 0 in der Mitte seiner Breite.
+
+## Inhalt
+
+### Beschlag
+
+```python
+class Beschlag(NamedTuple)
+```
+
+Was das Holz in der Ansicht hält: ein Blech oder eine Lasche.
+
+- `rolle: Rolle`
+- `hoehe: float`
+- `mitte: float` – Seine Mitte über der Achse des Holzes, wie die Höhe in mm.
+- `rand: float` – Hinter der letzten Spalte, mm.
+- `zeichen: str`
+
+### bild
+
+```python
+def bild(f: 'Form') -> List[Sicht]
+```
+
+Die Ansicht und darunter der Schnitt.
+
+### bild_aussen
+
+```python
+def bild_aussen(f: 'Aussenform') -> List[Sicht]
+```
+
+Dasselbe mit den Blechen aussen.
+
+### bild_laschen
+
+```python
+def bild_laschen(f: 'Stossform') -> List[Sicht]
+```
+
+Die eine Seite eines Stosses mit Laschen: so hoch wie das Holz, bis zu ihrem eigenen Hirnholz.
+
+### _lagen
+
+```python
+def _lagen(f: 'Holzende', rand: float)
+```
+
+In mm: das Hirnholz, die Spalten, das Ende des Beschlags, das des Holzes im Bild.
+
+### _ansicht
+
+```python
+def _ansicht(f: 'Holzende', am: Beschlag, vorne: bool) -> Sicht
+```
+
+Von der Seite – `vorne`: der Beschlag liegt vor dem Holz.
+
+### _schnitt_aussen
+
+```python
+def _schnitt_aussen(f: 'Holzende', am: Beschlag, dicke: Mass) -> Sicht
+```
+
+Mit dem Beschlag auf beiden Seiten; `dicke` ist sein Mass, ab null.
+
+
+## Konstanten
+
+- `MUTTER = 1.4` – Wie weit ein Bolzen im Schnitt über Blech und Mutter hinausreicht, mal seinem Durchmesser.
+
+## Braucht
+
+- [[opencivil.core.sprache]]
+- [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.holz_an_blech]]
+- [[opencivil.verbindungen.arten.holzende]]
+- [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.zeichnung]]
+
+## Gebraucht von
+
+- [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.schlitzblech]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 2ca389137530
+erzeugt: ce362e8fcb81
 art: modul
 tags: [modul]
 ---
@@ -20,11 +20,14 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.aussenbleche]] – ein Holz zwischen zwei Blechen, mit Bolzen.
 - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
 - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
+- [[opencivil.verbindungen.arten.holz_an_blech]] – ein Holz, das an Blechen hängt.
+- [[opencivil.verbindungen.arten.holz_bild]] – Ansicht und Schnitt eines Holzes mit Stiften.
 - [[opencivil.verbindungen.arten.holzende]] – was das Ende eines Holzes mit Stiften gemeinsam hat.
 - [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
 - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
+- [[opencivil.verbindungen.arten.laschenstoss]] – zwei Hölzer, mit Laschen aus Holz gestossen.
+- [[opencivil.verbindungen.arten.mit_bolzen]] – was die Verbindungen mit Bolzen im Holz teilen.
 - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
-- [[opencivil.verbindungen.arten.schlitzblech_bild]] – Ansicht und Schnitt eines Holzes an Blechen.
 - [[opencivil.verbindungen.arten.stirnplatte]] – ein Träger mit einer kurzen Stirnplatte.
 - [[opencivil.verbindungen.arten.stirnplatte_bild]] – Ansicht und Schnitt einer kurzen Stirnplatte.
 - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
@@ -45,6 +48,7 @@ Was verbunden wird – jede hat mindestens eine Art.
 
 - `STAHL_STAHL = ('stahl_stahl', T('Stahl–Stahl'), T('Zwei Stahlprofile'))`
 - `STAHL_HOLZ = ('stahl_holz', T('Stahl–Holz'), T('Ein Holz an Blechen aus Stahl'))`
+- `HOLZ_HOLZ = ('holz_holz', T('Holz–Holz'), T('Zwei Hölzer, ohne Bleche dazwischen'…`
 - `STAHL_BETON = ('stahl_beton', T('Stahl–Beton'), T('Ein Bauteil aus Stahl auf oder a…`
 
 #### Paarung.arten
@@ -68,6 +72,7 @@ Womit verbunden wird.
 - `KNOTENBLECH = ('knotenblech', beschriftung(T('Stab an Knotenblech')), T('Ein Winkel…`
 - `SCHLITZBLECH = ('schlitzblech', beschriftung(T('Schlitzblech')), T('Ein bis vier Ble…`
 - `AUSSENBLECHE = ('aussenbleche', beschriftung(T('Bleche aussen')), T('Zwei Bleche aus…`
+- `LASCHENSTOSS = ('laschenstoss', beschriftung(T('Laschenstoss')), T('Ein Stab in der …`
 - `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
 
 #### Verbindungsart.paarung
@@ -89,6 +94,7 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]

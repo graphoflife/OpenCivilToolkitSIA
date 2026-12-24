@@ -1,5 +1,5 @@
 ---
-erzeugt: cad983d2841a
+erzeugt: f61bc771cd22
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 6.2.4.3, (82)"
@@ -28,10 +28,6 @@ Mit den Zahlen aus dem Beispielprojekt:
 $$
 V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1509\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 320\,\mathrm{kN}
 $$
-
-## Gebraucht von
-
-- [[Ausnützung, linear zusammengezählt]]
 
 ## Im Code
 

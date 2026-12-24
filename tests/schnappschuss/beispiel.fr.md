@@ -1,6 +1,6 @@
 # Beispiel
 
-599 calculs effectués, 775 valeurs déterminées.
+615 calculs effectués, 790 valeurs déterminées.
 
 ## Développement
 
@@ -5381,9 +5381,9 @@ $$
 
 Comment les tôles sont fixées de l’autre côté.
 
-Le bois à côté de l’assemblage, y compris son flambage et son déversement.
-
 Le flambage des tôles en compression.
+
+Le bois à côté de l’assemblage, y compris son flambage et son déversement.
 
 Dans un treillis calculé avec des articulations, la réduction pour la flexion des barres (SIA 265:2012, 5.3.6.2.2).
 
@@ -7815,9 +7815,9 @@ $$
 
 Comment les tôles sont fixées de l’autre côté.
 
-Le bois à côté de l’assemblage, y compris son flambage et son déversement.
-
 Le flambage des tôles en compression.
+
+Le bois à côté de l’assemblage, y compris son flambage et son déversement.
 
 Dans un treillis calculé avec des articulations, la réduction pour la flexion des barres (SIA 265:2012, 5.3.6.2.2).
 
@@ -8092,6 +8092,364 @@ $$
 $$
 \alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{34.5\,\mathrm{N}/\mathrm{mm}^{2}} = 9.80 \quad \Rightarrow \quad \text{satisfait}
 $$
+
+### Aboutage à couvre-joints : Barre tendue avec couvre-joints
+
+**Rangées superposées**
+
+$$
+n_1 = 2
+$$
+
+**L’une derrière l’autre, parallèlement au fil**
+
+$$
+n_2 = 3
+$$
+
+**Entraxe entre elles, parallèlement au fil** *(SIA 265:2012, 6.2.1.2, tableau 20)*
+
+$$
+a_1 = 115\,\mathrm{mm}
+$$
+
+**Entraxe des rangées perpendiculairement au fil** *(SIA 265:2012, 6.2.1.2, tableau 20)*
+
+$$
+a_2 = 65\,\mathrm{mm}
+$$
+
+**Des premières broches au bois de bout** *(SIA 265:2012, 6.2.1.2, tableau 20)*
+
+$$
+a_3 = 115\,\mathrm{mm}
+$$
+
+**Largeur du bois**
+
+$$
+b = 120\,\mathrm{mm}
+$$
+
+**Hauteur du bois**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Du milieu de l’aboutage au bois de bout**
+
+$$
+u = 0\,\mathrm{mm}
+$$
+
+**Épaisseur d’un couvre-joint**
+
+$$
+t_L = 80\,\mathrm{mm}
+$$
+
+**Diamètre des tiges**
+
+$$
+d = 16\,\mathrm{mm}
+$$
+
+**Coefficient d’humidité du bois** *(SIA 265:2012, 3.2.1.3, tableau 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Résistance à la traction des boulons** *(SIA 263:2013, 3.4.2, tableau 2)*
+
+$$
+f_{u,k} = 400\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Forme
+
+GL24h, 120 × 200 mm, entre deux couvre-joints en GL24h de 80 mm, de chaque côté de l’aboutage avec 6 boulons M16 4.6.
+
+Au déplacement s’ajoute le jeu initial, de la moitié à la totalité du jeu du trou (SIA 265:2012, 6.3.1.4).
+
+**Bras de levier du milieu de l’aboutage aux boulons** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 0\,\mathrm{mm} + 115\,\mathrm{mm} + \frac{\left(3 - 1\right) \cdot 115\,\mathrm{mm}}{2} = 230\,\mathrm{mm}
+$$
+
+> **Hypothèse:** Barre et couvre-joints sont percés ensemble, 1 mm de plus que le boulon (SIA 265:2012, 6.3.1.1). La tige lisse se trouve aux interfaces, avec une rondelle sous la tête et sous l’écrou. Que les barres s’appuient l’une contre l’autre ne compte pas.
+
+**Module de déplacement par tige et par joint, parallèlement au fil** *(SIA 265:2012, 6.2.1.4, tableau 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1} &= 3 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  &= 3 \cdot \sqrt{380} \cdot \left(16\right)^{1.7} \\
+  &= 6517\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{en}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**D’un côté, avec l’humidité du bois – l’aboutage entier est deux fois moins rigide** *(SIA 265:2012, 6.2.1.4, tableau 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 1 \cdot 6 \cdot 2 \cdot 6517\,\mathrm{N}/\mathrm{mm} = 78.2\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Non vérifié
+
+Le flambage des couvre-joints en compression.
+
+Le bois à côté de l’assemblage, y compris son flambage et son déversement.
+
+Dans un treillis calculé avec des articulations, la réduction pour la flexion des barres (SIA 265:2012, 5.3.6.2.2).
+
+Fatigue, séisme et incendie.
+
+### Boulons dans le bois
+
+#### Boulons dans le bois – GZT
+
+**Part le long de la barre, due à N et M** *(par défaut)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{60\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 32.5\,\mathrm{mm}}{59238\,\mathrm{mm}^{2}} = 10\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(par défaut)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 115\,\mathrm{mm}}{59238\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Force de la tige la plus sollicitée**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(10\,\mathrm{kN}\right)^{2} + \left(0\,\mathrm{kN}\right)^{2}} = 10\,\mathrm{kN}
+$$
+
+Un couvre-joint
+
+**Portance locale parallèlement au fil, prépercé** *(SIA 265:2012, 6.1.4.3, tableau 18)*
+
+$$
+\begin{aligned}
+  f_{h,1,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 16\right) \cdot 380 \\
+  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{en}\ \mathrm{mm},\ \rho_k\ \text{en}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+La barre
+
+**Portance locale parallèlement au fil, prépercé** *(SIA 265:2012, 6.1.4.3, tableau 18)*
+
+$$
+\begin{aligned}
+  f_{h,2,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 16\right) \cdot 380 \\
+  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{en}\ \mathrm{mm},\ \rho_k\ \text{en}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Moment d’écoulement de la tige** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 400 \cdot \left(16\right)^{2.6} \\
+  &= 162141\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Bois central sur bois latéral** *(SIA 265:2012, tableau 41, (120))*
+
+$$
+\beta_f = \frac{f_{h,2,0,k}}{f_{h,1,0,k}} = \frac{26.17\,\mathrm{N}/\mathrm{mm}^{2}}{26.17\,\mathrm{N}/\mathrm{mm}^{2}} = 1
+$$
+
+**Valeur auxiliaire lorsque les deux bois sont assez épais** *(SIA 265:2012, tableau 41, (120))*
+
+$$
+k_{\beta,0} = \sqrt{\frac{4 \cdot \beta_f}{1 + \beta_f}} = \sqrt{\frac{4 \cdot 1}{1 + 1}} = 1.414
+$$
+
+**À partir de cette épaisseur, le bois latéral porte pleinement** *(SIA 265:2012, tableau 41, (120))*
+
+$$
+\begin{aligned}
+  t_{1,2} &= 1.26 \cdot \left(\sqrt{\frac{\beta_f}{1 + \beta_f}} + 1\right) \cdot \sqrt{\frac{f_{u,k}}{f_{h,1,0,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 1.26 \cdot \left(\sqrt{\frac{1}{1 + 1}} + 1\right) \cdot \sqrt{\frac{400}{26.17}} \cdot \left(16\right)^{0.8} \\
+  &= 77.3\,\mathrm{mm} \quad \left(f_{u,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,1,0,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Le bois latéral est assez épais** *(SIA 265:2012, tableau 41, (120))*
+
+$$
+k_{\beta,1} = 1.414
+$$
+
+**À partir de cette épaisseur, le bois central porte pleinement** *(SIA 265:2012, tableau 41, (121))*
+
+$$
+\begin{aligned}
+  t_{2,2} &= \frac{2.52}{\sqrt{1 + \beta_f}} \cdot \sqrt{\frac{f_{u,k}}{f_{h,2,0,k}}} \cdot \left(d\right)^{0.8} \\
+  &= \frac{2.52}{\sqrt{1 + 1}} \cdot \sqrt{\frac{400}{26.17}} \cdot \left(16\right)^{0.8} \\
+  &= 64\,\mathrm{mm} \quad \left(f_{u,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,2,0,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Valeur auxiliaire par joint au bois central** *(SIA 265:2012, tableau 41, (121))*
+
+$$
+k_{\beta,2} = k_{\beta,0} \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right) = 1.414 \cdot \min\left(1;\ \frac{120\,\mathrm{mm}}{64\,\mathrm{mm}}\right) = 1.414
+$$
+
+**Deux plans de cisaillement, chacun avec la plus petite valeur auxiliaire** *(SIA 265:2012, annexe A.1, (118))*
+
+$$
+\Sigma k_\beta = 2 \cdot \min\left(k_{\beta,1};\ k_{\beta,2}\right) = 2 \cdot \min\left(1.414;\ 1.414\right) = 2.828
+$$
+
+**Plusieurs l’une derrière l’autre portent chacune moins** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 3^{-0.1} \cdot \sqrt[4]{\frac{115\,\mathrm{mm}}{10 \cdot 16\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 0{}^{\circ}}{90^{\circ}} + \frac{0{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.825
+\end{aligned}
+$$
+
+**Résistance d’une tige, tous les joints ensemble** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\begin{aligned}
+  R_d &= 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,1,0,k} \cdot d} \\
+  &= 0.73 \cdot 1 \cdot 0.825 \cdot 2.828 \cdot \sqrt{162141\,\mathrm{Nmm} \cdot 26.17\,\mathrm{N}/\mathrm{mm}^{2} \cdot 16\,\mathrm{mm}} \\
+  &= 14.04\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force contre résistance d’une tige**
+
+$$
+F_{Ed} = 10\,\mathrm{kN} \quad \le \quad R_d = 14.04\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fh,\text{GZT}} = \frac{R_d}{F_{Ed}} = \frac{14.04\,\mathrm{kN}}{10\,\mathrm{kN}} = 1.40 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Bois dans l’assemblage
+
+#### Bois dans l’assemblage – GZT
+
+##### Un couvre-joint
+
+**Section nette, sans les trous** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot \left(h - n_1 \cdot d_0\right) = 80\,\mathrm{mm} \cdot \left(200\,\mathrm{mm} - 2 \cdot 17\,\mathrm{mm}\right) = 13280\,\mathrm{mm}^{2}
+$$
+
+**Résistance à la traction de la section nette** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 13280\,\mathrm{mm}^{2} = 159.4\,\mathrm{kN}
+$$
+
+**La force agit à l’interface : cela fléchit le bois latéralement** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+M_{q,Ed} = N_{Ed} \cdot \frac{b}{2} = 30\,\mathrm{kN} \cdot \frac{80\,\mathrm{mm}}{2} = 1.2\,\mathrm{kNm}
+$$
+
+**Résistance à la flexion latérale de la section nette** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+M_{q,Rd} = \eta_w \cdot f_{m,d} \cdot \frac{b \cdot A_{net}}{6} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{80\,\mathrm{mm} \cdot 13280\,\mathrm{mm}^{2}}{6} = 2.83\,\mathrm{kNm}
+$$
+
+**Les deux ensemble, linéairement**
+
+$$
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}} = \frac{30\,\mathrm{kN}}{159.4\,\mathrm{kN}} + \frac{1.2\,\mathrm{kNm}}{2.83\,\mathrm{kNm}} = 0.612
+$$
+
+**Le bloc tient à l’arrière en traction, entre les rangées** *(par défaut)*
+
+$$
+\begin{aligned}
+  R_{t,d} &= \eta_w \cdot f_{t,0,d} \cdot b \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d_0\right) \\
+  &= 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 80\,\mathrm{mm} \cdot \left(2 - 1\right) \cdot \left(65\,\mathrm{mm} - 17\,\mathrm{mm}\right) \\
+  &= 46.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Ou sur ses deux flancs en cisaillement, jusqu’au bois de bout** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot b \cdot l \\
+  &= 1 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 80\,\mathrm{mm} \cdot 345\,\mathrm{mm} \\
+  &= 79.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### La barre
+
+**Section nette, sans les trous** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot \left(h - n_1 \cdot d_0\right) = 120\,\mathrm{mm} \cdot \left(200\,\mathrm{mm} - 2 \cdot 17\,\mathrm{mm}\right) = 19920\,\mathrm{mm}^{2}
+$$
+
+**Résistance à la traction de la section nette** *(SIA 265:2012, 4.2.1.1, (6))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 19920\,\mathrm{mm}^{2} = 239\,\mathrm{kN}
+$$
+
+**Le bloc tient à l’arrière en traction, entre les rangées** *(par défaut)*
+
+$$
+\begin{aligned}
+  R_{t,d} &= \eta_w \cdot f_{t,0,d} \cdot b \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d_0\right) \\
+  &= 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 120\,\mathrm{mm} \cdot \left(2 - 1\right) \cdot \left(65\,\mathrm{mm} - 17\,\mathrm{mm}\right) \\
+  &= 69.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Ou sur ses deux flancs en cisaillement, jusqu’au bois de bout** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot b \cdot l \\
+  &= 1 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 120\,\mathrm{mm} \cdot 345\,\mathrm{mm} \\
+  &= 119.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Hn,\text{GZT}} = \frac{1}{\eta_{net}} = \frac{1}{0.612} = 1.63 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Traction perpendiculaire au fil dans le bois
+
+#### Traction perpendiculaire au fil dans le bois – GZT
+
+##### Un couvre-joint
+
+##### La barre
+
+Pas d’action → pas de vérification.
 
 ### Rupture du sol de fondation : Fundament Stütze
 
@@ -15795,6 +16153,12 @@ $$
 e_S = b_1 - w_1
 $$
 
+**Module de déplacement par tige et par joint, parallèlement au fil** *(SIA 265:2012, 6.2.1.4, tableau 21)*
+
+$$
+K_{ser,1} = 3 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \quad \left(\rho_k\ \text{en}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{en}\ \mathrm{mm}\right)
+$$
+
 ### Cisaillement des boulons
 
 **Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
@@ -16007,6 +16371,24 @@ $$
 R_{v,d} = \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot \Sigma t \cdot l
 $$
 
+**La force agit à l’interface : cela fléchit le bois latéralement** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+M_{q,Ed} = N_{Ed} \cdot \frac{b}{2}
+$$
+
+**Résistance à la flexion latérale de la section nette** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+M_{q,Rd} = \eta_w \cdot f_{m,d} \cdot \frac{b \cdot A_{net}}{6}
+$$
+
+**Les deux ensemble, linéairement**
+
+$$
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}}
+$$
+
 ### Compression sous la plaque d’assise
 
 **Ce que porte l’aire efficace** *(par défaut)*
@@ -16049,6 +16431,42 @@ $$
 
 $$
 k_\beta = \sqrt{2} \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right)
+$$
+
+**Bois central sur bois latéral** *(SIA 265:2012, tableau 41, (120))*
+
+$$
+\beta_f = \frac{f_{h,2,0,k}}{f_{h,1,0,k}}
+$$
+
+**Valeur auxiliaire lorsque les deux bois sont assez épais** *(SIA 265:2012, tableau 41, (120))*
+
+$$
+k_{\beta,0} = \sqrt{\frac{4 \cdot \beta_f}{1 + \beta_f}}
+$$
+
+**À partir de cette épaisseur, le bois latéral porte pleinement** *(SIA 265:2012, tableau 41, (120))*
+
+$$
+t_{1,2} = 1.26 \cdot \left(\sqrt{\frac{\beta_f}{1 + \beta_f}} + 1\right) \cdot \sqrt{\frac{f_{u,k}}{f_{h,1,0,k}}} \cdot \left(d\right)^{0.8} \quad \left(f_{u,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,1,0,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**À partir de cette épaisseur, le bois central porte pleinement** *(SIA 265:2012, tableau 41, (121))*
+
+$$
+t_{2,2} = \frac{2.52}{\sqrt{1 + \beta_f}} \cdot \sqrt{\frac{f_{u,k}}{f_{h,2,0,k}}} \cdot \left(d\right)^{0.8} \quad \left(f_{u,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,2,0,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**Valeur auxiliaire par joint au bois central** *(SIA 265:2012, tableau 41, (121))*
+
+$$
+k_{\beta,2} = k_{\beta,0} \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right)
+$$
+
+**Deux plans de cisaillement, chacun avec la plus petite valeur auxiliaire** *(SIA 265:2012, annexe A.1, (118))*
+
+$$
+\Sigma k_\beta = 2 \cdot \min\left(k_{\beta,1};\ k_{\beta,2}\right)
 $$
 
 ### Fondation
@@ -17419,6 +17837,28 @@ $$
 
 > **Remarque:** Traction perpendiculaire au fil dans le bois – GZT : Pas d’action → pas de vérification.
 
+### Barre tendue avec couvre-joints
+
+**Données de l’assemblage**
+
+$$
+b = 120\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad n_1 = 2 \qquad n_2 = 3 \qquad a_1 = 115\,\mathrm{mm} \qquad a_2 = 65\,\mathrm{mm} \qquad a_3 = 115\,\mathrm{mm} \qquad t_L = 80\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M dans les tiges [kNm] |
+| :--- | ---: | ---: | ---: |
+| GZT | $0.0$ | $60.0$ | $0.00$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Boulons dans le bois | GZT | $R_d = 14.04\,\mathrm{kN}$ | $F_{Ed} = 10.00\,\mathrm{kN}$ | $1.40$ |
+| Bois dans l’assemblage | GZT | $1 = 1$ | $\eta_{net} = 0.612$ | $1.63$ |
+| Traction perpendiculaire au fil dans le bois | GZT | – | – | – |
+
+> **Remarque:** Traction perpendiculaire au fil dans le bois – GZT : Pas d’action → pas de vérification.
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -18481,3 +18921,17 @@ Toutes les vérifications effectuées sont satisfaites.
 | L’une derrière l’autre, parallèlement au fil | $n_2$ | $3$ |  | Valeur par défaut |
 | Épaisseur d’une tôle | $t$ | $8$ | mm | Valeur par défaut |
 | De l’articulation au bois de bout | $u$ | $20$ | mm | Valeur par défaut |
+| Entraxe entre elles, parallèlement au fil | $a_1$ | $115$ | mm | Valeur par défaut |
+| Entraxe des rangées perpendiculairement au fil | $a_2$ | $65$ | mm | Valeur par défaut |
+| Des premières broches au bois de bout | $a_3$ | $115$ | mm | Valeur par défaut |
+| Largeur du bois | $b$ | $120$ | mm | Valeur par défaut |
+| Diamètre des tiges | $d$ | $16$ | mm | Valeur par défaut |
+| Coefficient d’humidité du bois | $\eta_w$ | $1$ |  | Valeur par défaut |
+| Résistance à la traction des boulons | $f_{u,k}$ | $400$ | N/mm² | Valeur par défaut |
+| Hauteur du bois | $h$ | $200$ | mm | Valeur par défaut |
+| Degré de conformité Bois dans l’assemblage – GZT | $\alpha_{Hn,\text{GZT}}$ | $1.63$ |  | calculé |
+| Degré de conformité Boulons dans le bois – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.40$ |  | calculé |
+| Rangées superposées | $n_1$ | $2$ |  | Valeur par défaut |
+| L’une derrière l’autre, parallèlement au fil | $n_2$ | $3$ |  | Valeur par défaut |
+| Épaisseur d’un couvre-joint | $t_L$ | $80$ | mm | Valeur par défaut |
+| Du milieu de l’aboutage au bois de bout | $u$ | $0$ | mm | Valeur par défaut |

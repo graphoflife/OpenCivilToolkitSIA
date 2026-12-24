@@ -10,7 +10,7 @@ import unittest
 
 from opencivil.projekt import Projekt
 from opencivil.verbindungen.mittel.stabduebel import (
-    Holzlagen, Schlitztrag, Stabduebelgroesse, Stift, verschiebungsmodul,
+    Holzlagen, Lochwand, Schlitztrag, Stabduebelgroesse, Stift, verschiebungsmodul,
 )
 from tests.test_verbindung_app import gerechnet, masse, staende, unfertig, urteile, zeichnung
 
@@ -41,7 +41,7 @@ class TestStabduebel(unittest.TestCase):
 
     def trag(self, lagen, alpha=0.0, n=4):
         stift = Stift(Stabduebelgroesse.D12, 360e6)
-        return Schlitztrag(stift, lagen, 380.0, False, n, 0.084, alpha)
+        return Schlitztrag(stift, lagen, (Lochwand(12.0, 380.0, False, n, 0.084, alpha),))
 
     def test_ein_stabduebel_am_schlitzblech(self):
         t = self.trag(Holzlagen(1, 0.075, 0.0))

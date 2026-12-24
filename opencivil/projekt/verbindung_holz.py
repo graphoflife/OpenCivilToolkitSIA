@@ -18,7 +18,9 @@ from opencivil.material.holz import Feuchteklasse
 from opencivil.projekt.artteil import Artteil
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich, teil
-from opencivil.verbindungen.arten import aussenbleche as aussen, schlitzblech as im_holz
+from opencivil.verbindungen.arten import (
+    aussenbleche as aussen, laschenstoss as stoss, mit_bolzen, schlitzblech as im_holz,
+)
 from opencivil.verbindungen.arten.holzende import Abstandswahl, Stiftlage, Verstaerkung
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse
 from opencivil.verbindungen.mittel.stabduebel import Bolzengroesse, Stabduebelgroesse
@@ -48,7 +50,7 @@ class StabduebelbildEintrag(Beschreibung):
 class BolzenbildEintrag(Beschreibung):
     """Die Bolzen eines Anschlusses: welche, wie viele und wie sie stehen."""
 
-    VORGABEN = aussen.VORGABEN_BOLZEN
+    VORGABEN = mit_bolzen.VORGABEN_BOLZEN
 
     groesse: Bolzengroesse = Bolzengroesse.M16
     klasse: Festigkeitsklasse = Festigkeitsklasse.K4_6
@@ -61,7 +63,7 @@ class BolzenbildEintrag(Beschreibung):
 
 
 class Holzteil(Artteil):
-    """Was die Masse eines Holzes an Blechen gemeinsam haben, wo auch immer die Bleche liegen."""
+    """Was die Masse eines Holzes mit Stiften gemeinsam haben, womit auch immer es verbunden ist."""
 
     @property
     def stifte(self) -> Any:
@@ -143,6 +145,40 @@ class AussenblecheEintrag(Holzteil):
 
     verstaerkung: Verstaerkung = Verstaerkung.KEINE
     R_90: float = bereich(10.0, heisst=T("Widerstand R_90"), einheit=KN, ueber=0.0)
+    datenblatt: str = ""
+    """Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt."""
+
+    bolzen: BolzenbildEintrag = teil(BolzenbildEintrag, heisst=T("Bolzen"))
+
+    @property
+    def stifte(self) -> BolzenbildEintrag:
+        return self.bolzen
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        return {**super().wahlen(eintrag), "klasse": self.bolzen.klasse}
+
+
+@dataclass
+class LaschenstossEintrag(Holzteil):
+    """Die Masse eines Stosses mit zwei Laschen aus Holz, mit den Bolzen einer Seite."""
+
+    VORGABEN = stoss.VORGABEN_ANSCHLUSS
+
+    b: float = bereich(120.0, heisst=T("Breite b"), einheit=MM, ueber=0.0)
+    h: float = bereich(200.0, heisst=T("Höhe h"), einheit=MM, ueber=0.0)
+    feuchteklasse: Feuchteklasse = Feuchteklasse.EINS
+    u: float = bereich(0.0, heisst=T("Abstand u"), einheit=MM, ab=0.0)
+    """Von der Mitte des Stosses bis zum Hirnholz."""
+
+    t_L: float = bereich(60.0, heisst=T("Dicke t_L"), einheit=MM, ueber=0.0)
+    lage: Stiftlage = Stiftlage.MITTE
+    a_o: float = bereich(65.0, heisst=T("Abstand a_o"), einheit=MM, ueber=0.0)
+    """Von der Oberkante des Holzes zur obersten Reihe -- nur mit eigener Lage gebraucht."""
+
+    verstaerkung: Verstaerkung = Verstaerkung.KEINE
+    R_90: float = bereich(10.0, heisst=T("Widerstand R_90"), einheit=KN, ueber=0.0)
+    """In jedem der Hölzer."""
+
     datenblatt: str = ""
     """Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt."""
 

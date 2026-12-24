@@ -1,5 +1,5 @@
 ---
-erzeugt: 36b0041b5cb3
+erzeugt: eed921de1cb8
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.4.3, Tabelle 18"
@@ -36,10 +36,11 @@ $$
 ## Gebraucht von
 
 - [[Holzdicke, ab der ein Stabdübel sich biegt]]
+- [[Seitenholz an Holz, ab dem der Stift sich biegt]]
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.stabduebel#stifttrag_schreiben|stifttrag_schreiben]]
+- [[opencivil.verbindungen.mittel.stabduebel#_lochleibung_schreiben|_lochleibung_schreiben]]
 
 ## Themen
 

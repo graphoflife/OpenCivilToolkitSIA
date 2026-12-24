@@ -291,6 +291,10 @@ WOERTER: Dict[str, Wort] = {
         "saldatura d’angolo", "saldature d’angolo", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «cordone d’angolo»"),
+    "Lasche": Wort(
+        "coprigiunto", "coprigiunti", "m",
+        quelle="gängige Fachsprache, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Stabdübel": Wort(
         "spinotto", "spinotti", "m",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",

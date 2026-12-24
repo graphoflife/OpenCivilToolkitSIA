@@ -38,12 +38,14 @@ from opencivil.projekt.felder import als_groesse, bereich, teil
 from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name, naechster_name
-from opencivil.projekt.verbindung_holz import AussenblecheEintrag, SchlitzblechEintrag
+from opencivil.projekt.verbindung_holz import (
+    AussenblecheEintrag, LaschenstossEintrag, SchlitzblechEintrag,
+)
 from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import profil
 from opencivil.stahlprofile.winkel import winkel
 from opencivil.verbindungen.arten import (
-    ARTEN, Verbindungsart, knotenblech as am_knoten, stirnplatte as am_ende,
+    ARTEN, Paarung, Verbindungsart, knotenblech as am_knoten, stirnplatte as am_ende,
     stuetzenfuss as am_fuss, traegerende, winkelanschluss as am_winkel,
 )
 from opencivil.verbindungen.arten.auflage import Auflage
@@ -420,9 +422,14 @@ class VerbindungEintrag(BauteilEintrag):
     stahl_tragend: str = materialfeld("baustahl", wirkt=wenn(
         "art", Verbindungsart.FAHNENBLECH, Verbindungsart.STIRNPLATTE,
         Verbindungsart.WINKELANSCHLUSS, Verbindungsart.KNOTENBLECH))
-    stahl_blech: str = materialfeld("baustahl")
+    stahl_blech: str = materialfeld("baustahl", wirkt=wenn(
+        "art", *(a for a in Verbindungsart if a.paarung is not Paarung.HOLZ_HOLZ)))
     holz: str = materialfeld("holz", wirkt=wenn(
-        "art", Verbindungsart.SCHLITZBLECH, Verbindungsart.AUSSENBLECHE))
+        "art", Verbindungsart.SCHLITZBLECH, Verbindungsart.AUSSENBLECHE,
+        Verbindungsart.LASCHENSTOSS))
+    holz_2: str = materialfeld("holz", wirkt=wenn("art", Verbindungsart.LASCHENSTOSS))
+    """Das zweite Holz, etwa das der Laschen."""
+
     stahl_stuetze: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.STUETZENFUSS))
     beton: str = materialfeld("beton", wirkt=wenn("art", Verbindungsart.STUETZENFUSS))
 
@@ -433,6 +440,7 @@ class VerbindungEintrag(BauteilEintrag):
     knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T("Stab an Knotenblech"))
     schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T("Schlitzblech"))
     aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T("Bleche aussen"))
+    laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T("Laschenstoss"))
     stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T("Stützenfuss"))
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""

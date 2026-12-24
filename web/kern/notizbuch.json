@@ -885,11 +885,11 @@
       "pfad": "Formelsammlung/Formeln/Ausnützung, linear zusammengezählt.md",
       "art": "formel",
       "zeichen": [
-        "\\eta_{w,net}"
+        "\\eta_{net}"
       ],
       "themen": [
-        "Riss durch die Löcher",
-        "Holz im Anschluss"
+        "Holz im Anschluss",
+        "Riss durch die Löcher"
       ]
     },
     {
@@ -920,6 +920,17 @@
       "art": "formel",
       "zeichen": [
         "R_{t,d}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
+      ]
+    },
+    {
+      "name": "Ausreissen aus Vollholz, auf Abscheren",
+      "pfad": "Formelsammlung/Formeln/Ausreissen aus Vollholz, auf Abscheren.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{v,d}"
       ],
       "themen": [
         "Holz im Anschluss"
@@ -1962,6 +1973,17 @@
       ],
       "themen": [
         "Kennzahlen"
+      ]
+    },
+    {
+      "name": "Biegewiderstand einer Lasche quer",
+      "pfad": "Formelsammlung/Formeln/Biegewiderstand einer Lasche quer.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{q,Rd}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
       ]
     },
     {
@@ -4201,6 +4223,17 @@
       ]
     },
     {
+      "name": "Hilfswert eines Mittelholzes an Holz",
+      "pfad": "Formelsammlung/Formeln/Hilfswert eines Mittelholzes an Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "k_{\\beta,2}"
+      ],
+      "themen": [
+        "Bolzen im Holz"
+      ]
+    },
+    {
       "name": "Hilfswert eines Seitenholzes",
       "pfad": "Formelsammlung/Formeln/Hilfswert eines Seitenholzes.md",
       "art": "formel",
@@ -4212,6 +4245,28 @@
       ]
     },
     {
+      "name": "Hilfswert eines Seitenholzes an Holz",
+      "pfad": "Formelsammlung/Formeln/Hilfswert eines Seitenholzes an Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "k_{\\beta,1}"
+      ],
+      "themen": [
+        "Bolzen im Holz"
+      ]
+    },
+    {
+      "name": "Hilfswert zweier dicker Hölzer",
+      "pfad": "Formelsammlung/Formeln/Hilfswert zweier dicker Hölzer.md",
+      "art": "formel",
+      "zeichen": [
+        "k_{\\beta,0}"
+      ],
+      "themen": [
+        "Bolzen im Holz"
+      ]
+    },
+    {
       "name": "Hilfswerte aller Scherfugen, ein Blech",
       "pfad": "Formelsammlung/Formeln/Hilfswerte aller Scherfugen, ein Blech.md",
       "art": "formel",
@@ -4220,6 +4275,17 @@
       ],
       "themen": [
         "Stabdübel im Holz",
+        "Bolzen im Holz"
+      ]
+    },
+    {
+      "name": "Hilfswerte aller Scherfugen, Holz an Holz",
+      "pfad": "Formelsammlung/Formeln/Hilfswerte aller Scherfugen, Holz an Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "\\Sigma k_\\beta"
+      ],
+      "themen": [
         "Bolzen im Holz"
       ]
     },
@@ -5253,6 +5319,17 @@
       ]
     },
     {
+      "name": "Mittelholz an Holz, volle Dicke",
+      "pfad": "Formelsammlung/Formeln/Mittelholz an Holz, volle Dicke.md",
+      "art": "formel",
+      "zeichen": [
+        "t_{2,2}"
+      ],
+      "themen": [
+        "Bolzen im Holz"
+      ]
+    },
+    {
       "name": "Mittelholz zwischen Schlitzblechen",
       "pfad": "Formelsammlung/Formeln/Mittelholz zwischen Schlitzblechen.md",
       "art": "formel",
@@ -6197,6 +6274,17 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Quermoment in einer Lasche",
+      "pfad": "Formelsammlung/Formeln/Quermoment in einer Lasche.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{q,Ed}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
       ]
     },
     {
@@ -7301,6 +7389,28 @@
       ]
     },
     {
+      "name": "Seitenholz an Holz, ab dem der Stift sich biegt",
+      "pfad": "Formelsammlung/Formeln/Seitenholz an Holz, ab dem der Stift sich biegt.md",
+      "art": "formel",
+      "zeichen": [
+        "t_{1,1}"
+      ],
+      "themen": [
+        "Bolzen im Holz"
+      ]
+    },
+    {
+      "name": "Seitenholz an Holz, volle Dicke",
+      "pfad": "Formelsammlung/Formeln/Seitenholz an Holz, volle Dicke.md",
+      "art": "formel",
+      "zeichen": [
+        "t_{1,2}"
+      ],
+      "themen": [
+        "Bolzen im Holz"
+      ]
+    },
+    {
       "name": "Seitenholz neben Schlitzblechen",
       "pfad": "Formelsammlung/Formeln/Seitenholz neben Schlitzblechen.md",
       "art": "formel",
@@ -8253,6 +8363,17 @@
       ]
     },
     {
+      "name": "Verhältnis der Lochleibungsfestigkeiten zweier Hölzer",
+      "pfad": "Formelsammlung/Formeln/Verhältnis der Lochleibungsfestigkeiten zweier Hölzer.md",
+      "art": "formel",
+      "zeichen": [
+        "\\beta_f"
+      ],
+      "themen": [
+        "Bolzen im Holz"
+      ]
+    },
+    {
       "name": "Verhältnisse ohne Einheiten",
       "pfad": "Formelsammlung/Formeln/Verhältnisse ohne Einheiten.md",
       "art": "formel",
@@ -8286,6 +8407,17 @@
     {
       "name": "Verschiebungsmodul eines Stabdübels, Stahl–Holz",
       "pfad": "Formelsammlung/Formeln/Verschiebungsmodul eines Stabdübels, Stahl–Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "K_{ser,1}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Verschiebungsmodul eines Stifts, Holz–Holz",
+      "pfad": "Formelsammlung/Formeln/Verschiebungsmodul eines Stifts, Holz–Holz.md",
       "art": "formel",
       "zeichen": [
         "K_{ser,1}"
@@ -16496,6 +16628,7 @@
         "_knotenbleche",
         "_schlitzbleche",
         "_aussenbleche",
+        "_laschenstoesse",
         "_stuetzenfuesse"
       ]
     },
@@ -16633,6 +16766,7 @@
         "ausgeklinkte_traeger",
         "winkelanschluesse",
         "bleche_aussen",
+        "laschenstoesse",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17521,7 +17655,10 @@
         "SchlitzblechEintrag.wahlen",
         "AussenblecheEintrag",
         "AussenblecheEintrag.stifte",
-        "AussenblecheEintrag.wahlen"
+        "AussenblecheEintrag.wahlen",
+        "LaschenstossEintrag",
+        "LaschenstossEintrag.stifte",
+        "LaschenstossEintrag.wahlen"
       ]
     },
     {
@@ -19668,7 +19805,6 @@
         "Form.aus",
         "Form.zeichnung",
         "Aussenbleche",
-        "Aussenbleche.beiwerte_anmelden",
         "Aussenbleche.lagen_schreiben",
         "Aussenbleche.annahme"
       ]
@@ -19722,6 +19858,40 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.holz_an_blech",
+      "pfad": "Python/opencivil.verbindungen.arten.holz_an_blech.md",
+      "art": "modul",
+      "kurz": "ein Holz, das an Blechen hängt.",
+      "stichworte": [
+        "randfelder",
+        "Blechende",
+        "Blechende.gemeinsam",
+        "Blechende.h_p",
+        "Blechende.zu_klein",
+        "Blechende.pruefen",
+        "Blechende.nicht_geprueft",
+        "Blechende.bausteine",
+        "Blechende.wirkung",
+        "HolzAnBlech",
+        "HolzAnBlech.fuellen"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.holz_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.holz_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Schnitt eines Holzes mit Stiften.",
+      "stichworte": [
+        "Beschlag",
+        "bild",
+        "bild_aussen",
+        "bild_laschen",
+        "_lagen",
+        "_ansicht",
+        "_schnitt_aussen"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.holzende",
       "pfad": "Python/opencivil.verbindungen.arten.holzende.md",
       "art": "modul",
@@ -19733,7 +19903,7 @@
         "anzahlfelder",
         "abstandsfelder",
         "holzfelder",
-        "randfelder",
+        "querschnitt_und",
         "Holzende",
         "Holzende.gemeinsam",
         "Holzende.z",
@@ -19741,14 +19911,12 @@
         "Holzende.versatz",
         "Holzende.rand_oben",
         "Holzende.rand_unten",
-        "Holzende.h_p",
-        "Holzende.blech_x",
         "Holzende.zu_klein",
         "Holzende.pruefen",
         "Holzende.nicht_geprueft",
+        "Holzende.holz",
         "Holzende.bausteine",
         "Holzende.kraefte",
-        "Holzende.wirkung",
         "Holzverbindung",
         "Holzverbindung.beiwerte_anmelden",
         "Holzverbindung.beiwert_anmelden",
@@ -19808,6 +19976,34 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.laschenstoss",
+      "pfad": "Python/opencivil.verbindungen.arten.laschenstoss.md",
+      "art": "modul",
+      "kurz": "zwei Hölzer, mit Laschen aus Holz gestossen.",
+      "stichworte": [
+        "Form",
+        "Form.aus",
+        "Form.nicht_geprueft",
+        "Form.bausteine",
+        "Form.zeichnung",
+        "Laschenstoss",
+        "Laschenstoss.lagen_schreiben",
+        "Laschenstoss.annahme"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.mit_bolzen",
+      "pfad": "Python/opencivil.verbindungen.arten.mit_bolzen.md",
+      "art": "modul",
+      "kurz": "was die Verbindungen mit Bolzen im Holz teilen.",
+      "stichworte": [
+        "bolzen",
+        "MitBolzen",
+        "MitBolzen.beiwerte_anmelden",
+        "MitBolzen.schlupf_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.schlitzblech",
       "pfad": "Python/opencivil.verbindungen.arten.schlitzblech.md",
       "art": "modul",
@@ -19824,18 +20020,6 @@
         "Schlitzblech",
         "Schlitzblech.lagen_schreiben",
         "Schlitzblech.annahme"
-      ]
-    },
-    {
-      "name": "opencivil.verbindungen.arten.schlitzblech_bild",
-      "pfad": "Python/opencivil.verbindungen.arten.schlitzblech_bild.md",
-      "art": "modul",
-      "kurz": "Ansicht und Schnitt eines Holzes an Blechen.",
-      "stichworte": [
-        "bild",
-        "bild_aussen",
-        "_lagen",
-        "_ansicht"
       ]
     },
     {
@@ -20011,15 +20195,19 @@
         "Steg",
         "Restquerschnitt",
         "Holzanschluss",
+        "Holzanschluss.kraefte",
         "Holzanschluss.hoehen",
         "Holzanschluss.raender",
         "Holzanschluss.A_net",
         "Holzanschluss.schwerpunkt",
         "Holzanschluss.W_net",
+        "Holzanschluss.W_quer",
         "Holzanschluss.schnitte",
+        "Stiftanschluss",
         "Wirkung",
         "am_gelenk",
-        "Bausteine"
+        "Bausteine",
+        "Bausteine.bild"
       ]
     },
     {
@@ -20102,6 +20290,28 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.verbindungen.mittel.holz_an_holz",
+      "pfad": "Python/opencivil.verbindungen.mittel.holz_an_holz.md",
+      "art": "modul",
+      "kurz": "Stifte, die nur durch Holz gehen (SIA 265:2012).",
+      "stichworte": [
+        "Laschenlagen",
+        "Laschenlagen.trag",
+        "Laschentrag",
+        "Laschentrag.beta",
+        "Laschentrag.k_voll",
+        "Laschentrag.dicke_aussen",
+        "Laschentrag.t_knick",
+        "Laschentrag.t_voll",
+        "Laschentrag.t_voll_innen",
+        "Laschentrag.k_aussen",
+        "Laschentrag.k_innen",
+        "Laschentrag.duktil",
+        "Laschentrag.k_summe",
+        "Laschentrag.hilfswerte_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.mittel.kehlnaht",
       "pfad": "Python/opencivil.verbindungen.mittel.kehlnaht.md",
       "art": "modul",
@@ -20175,14 +20385,18 @@
         "Holzlagen.trag",
         "Aussenlagen",
         "Aussenlagen.trag",
+        "Lochwand",
+        "Lochwand.f_h_0",
+        "Lochwand.quer",
+        "Lochwand.f_h_90",
+        "Lochwand.f_h",
+        "Lochwand.k_red",
         "Stifttrag",
         "Stifttrag.d",
-        "Stifttrag.f_h_0",
-        "Stifttrag.quer",
-        "Stifttrag.f_h_90",
         "Stifttrag.f_h",
         "Stifttrag.M_u",
         "Stifttrag.grunddicke",
+        "Stifttrag.grunddicke_in",
         "Stifttrag.k_summe",
         "Stifttrag.duktil",
         "Stifttrag.ohne_formel",
@@ -20206,7 +20420,9 @@
         "Aussentrag.hilfswerte_schreiben",
         "blechanteil",
         "verschiebungsmodul",
-        "stifttrag_schreiben"
+        "Wandwerte",
+        "stifttrag_schreiben",
+        "_lochleibung_schreiben"
       ]
     },
     {
@@ -20278,17 +20494,21 @@
       "kurz": "die Nachweise am Holz einer Verbindung (SIA 265:2012).",
       "stichworte": [
         "stifttrag",
+        "rohdichte",
         "Holznachweis",
         "Holznachweis.vorweg",
         "Holznachweis.ein_teil",
+        "Holznachweis.in_allen",
         "Holznachweis.im_holz",
+        "_rang",
         "Stabduebeltrag",
-        "Stabduebeltrag.im_holz",
+        "Stabduebeltrag.in_allen",
         "Bolzentrag",
         "HolzImAnschluss",
         "HolzImAnschluss.im_holz",
         "HolzImAnschluss._loch",
         "HolzImAnschluss._normalspannung",
+        "HolzImAnschluss._ausmitte",
         "HolzImAnschluss._schub",
         "HolzImAnschluss._block",
         "Querzug",

@@ -1,5 +1,5 @@
 ---
-erzeugt: cf40be773830
+erzeugt: dab682f37624
 art: formel
 tags: [formel]
 normstelle: ["SIA 265:2012, 4.2.3.1, (14)", "SIA 265:2012, 4.2.4.1, (21)", "SIA 265:2012, 4.2.4.2, (22)"]
@@ -26,11 +26,12 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1314.1\,\mathrm{cm}^{3} = 21.03\,\mathrm{kNm}
+M_{Rd} = \eta_w \cdot f_{m,d,\text{GL24h}} \cdot W_{net} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1314.1\,\mathrm{cm}^{3} = 21.03\,\mathrm{kNm}
 $$
 
 ## Gebraucht von
 
+- [[Ausnützung, linear zusammengezählt]]
 - [[Druck und Biegung im Restquerschnitt aus Holz]]
 
 ## Im Code

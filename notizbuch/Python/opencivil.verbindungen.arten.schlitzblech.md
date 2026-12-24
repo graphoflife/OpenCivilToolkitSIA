@@ -1,5 +1,5 @@
 ---
-erzeugt: d5456aed2122
+erzeugt: 761abe18943b
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,7 @@ tags: [modul]
 Das Ende eines Holzes mit einem bis vier Blechen in Schlitzen und
 Stabdübeln, die durch alles gehen: wie die Bleche das Holz teilen, und was
 nur dafür gilt. Alles andere, auch wo die Kräfte gelten, steht in
-[[opencivil.verbindungen.arten.holzende|.holzende]].
+[[opencivil.verbindungen.arten.holz_an_blech|.holz_an_blech]] und [[opencivil.verbindungen.arten.holzende|.holzende]].
 
 
 ## DIE TEILUNG
@@ -63,7 +63,7 @@ Wo die Schlitze in der Breite liegen.
 
 ```python
 @dataclass(frozen=True)
-class Form(Holzende)
+class Form(Blechende)
 ```
 
 Die Masse des Anschlusses in m.
@@ -71,6 +71,7 @@ Die Masse des Anschlusses in m.
 - `lagen: Holzlagen`
 - `s: float`
 - `BLECH = T('Schlitzblech')`
+- `GESCHLITZT = True`
 
 #### Form.aus
 
@@ -89,6 +90,8 @@ seiner Zahl in SI – aus dem Rechenwerk oder dem Eintrag.
 def blech_x(self) -> List[float]
 ```
 
+Die Mitte jedes Blechs in der Breite des Holzes, ab seiner Mitte.
+
 #### Form.pruefen
 
 ```python
@@ -106,7 +109,7 @@ Ansicht und Schnitt.
 ### Schlitzblech
 
 ```python
-class Schlitzblech(Holzverbindung)
+class Schlitzblech(HolzAnBlech)
 ```
 
 Ein Holz an Schlitzblechen.
@@ -114,7 +117,7 @@ Ein Holz an Schlitzblechen.
 - `WAS = T('Schlitzblech')`
 - `VORGABEN = (*VORGABEN_STABDUEBEL, *VORGABEN_ANSCHLUSS)`
 - `FORM = Form`
-- `WAHLEN = (*Holzverbindung.WAHLEN, 'bleche', 'teilung')`
+- `WAHLEN = (*HolzAnBlech.WAHLEN, 'bleche', 'teilung')`
 - `NACHWEISE = (*am_holz.NACHWEISE, am_blech.Lochleibung, am_blech.Lochriss, am_blec…`
 - `bleche: Blechzahl`
 - `teilung: Teilung`
@@ -147,8 +150,9 @@ def annahme(self) -> str
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
+- [[opencivil.verbindungen.arten.holz_an_blech]]
+- [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.verbindungen.arten.holzende]]
-- [[opencivil.verbindungen.arten.schlitzblech_bild]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]
@@ -158,7 +162,7 @@ def annahme(self) -> str
 
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten]]
-- [[opencivil.verbindungen.arten.schlitzblech_bild]]
+- [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul

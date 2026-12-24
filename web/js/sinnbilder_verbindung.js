@@ -25,6 +25,10 @@ export const ZEICHEN = {
   'vb-paarung-stahl_holz': {
     pfade: ['M4 3v18 M4 9h6 M4 15h6', 'M10 5h11.5v14H10z', 'M12.5 9.5h6.5 M14.5 12h6 M12.5 14.5h6.5'],
   },
+  // Zwei Hölzer übereinander, beide mit Maserung.
+  'vb-paarung-holz_holz': {
+    pfade: ['M2.5 4h12v7h-12z M9.5 13h12v7h-12z', 'M5 7.5h7 M12 16.5h7', 'M12 2.5v19'],
+  },
   'vb-paarung-stahl_beton': {
     pfade: ['M9 2v10 M15 2v10 M12 2v10', 'M5.5 12h13v2.5h-13z', 'M2.5 14.5h19v7h-19z',
       'M6 18.4v.01 M11 17.6v.01 M14.5 19.4v.01 M18.5 17.8v.01'],
@@ -66,6 +70,15 @@ export const ZEICHEN = {
   'vb-art-aussenbleche': {
     pfade: ['M8 3.5h13.5v17H8z', 'M2 8h15v8H2z',
       'M11 10.5v.01 M14.5 10.5v.01 M11 13.5v.01 M14.5 13.5v.01'],
+  },
+  // Im waagrechten Schnitt: zwei Stäbe stossen aneinander, oben und unten eine Lasche.
+  'vb-art-laschenstoss': {
+    pfade: ['M2 8.5h20v7H2z M12 8.5v7', 'M5 4.5h14v4H5z M5 15.5h14v4H5z',
+      'M8 2.5v19 M16 2.5v19'],
+  },
+  // Das Holz von der Stirn zwischen zwei Laschen, der Bolzen durch alle drei.
+  'vb-laschen': {
+    pfade: ['M8.5 4h7v16h-7z', 'M4 4h4.5v16H4z M15.5 4H20v16h-4.5z', 'M1.5 12h21'],
   },
   // Die Stütze auf ihrer Platte, darunter Mörtel und Beton.
   'vb-art-stuetzenfuss': {

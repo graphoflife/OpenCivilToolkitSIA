@@ -1546,4 +1546,78 @@ SAETZE: Dict[str, str] = {
         (
             "{holz}, {b:.0f} × {h:.0f} mm, between two [Blech:pl] of {t:.0f} mm, with {n} "
             "[Schraube:pl] {bolzen} {klasse}."),
+    "Alle zusammen, linear": "All together, linearly",
+    "Das Knicken der Laschen unter Druck.": "[Knicken:Sg] of the [Lasche:pl] in compression.",
+    "Dicke einer Lasche": "Thickness of one [Lasche:sg]",
+    "Die Kraft greift an der Fuge an: das biegt das Holz quer":
+        "The force acts at the interface: that bends the [Holz:sg] sideways",
+    "Die halbe Fuge zwischen den Stäben, null, wo sie sich berühren":
+        "Half the gap between the [Stab:pl], zero where they touch",
+    (
+        "Ein Stab in der Länge gestossen, mit zwei Laschen aus Holz und Bolzen durch alle drei: "
+        "für Zug, Druck, Querkraft und Moment"):
+        (
+            "[Stab:A] spliced lengthwise, with two [Lasche:pl] of [Holz:sg] and [Schraube:pl] "
+            "through all three: for tension, compression, [Querkraft:sg] and [Moment:sg]"),
+    "Einer Seite, mit der Holzfeuchte – der ganze Stoss ist halb so steif":
+        "Of one side, with the moisture of the [Holz:sg] – the whole splice is half as stiff",
+    "Hebelarm von der Mitte des Stosses zu den Bolzen":
+        "[Hebelarm:Sg] from the middle of the splice to the [Schraube:pl]",
+    "Hilfswert, wenn beide Hölzer dick genug sind":
+        "Auxiliary value when both [Holz:pl] are thick enough",
+    "Holz–Holz": "[Holz:Sg]–[Holz:sg]",
+    "Laschen": "[Lasche:Pl]",
+    "Mitte bis Hirnholz": "Middle to [Hirnholz:sg]",
+    "Mitte des Stosses": "Middle of the splice",
+    "Mittelholz zu Seitenholz": "Middle [Holz:sg] to side [Holz:sg]",
+    (
+        "Stab und Laschen sind miteinander gebohrt, 1 mm grösser als der Bolzen ({stelle}). In den"
+        " Fugen liegt der glatte Schaft, unter Kopf und Mutter je eine Unterlagsscheibe. Dass die "
+        "Stäbe aufeinander drücken, zählt nicht."):
+        (
+            "[Stab:Sg] and [Lasche:pl] are drilled together, 1 mm larger than the [Schraube:sg] "
+            "({stelle}). The smooth shank lies in the interfaces, with a washer under head and "
+            "nut. That the [Stab:pl] press against each other does not count."),
+    "Von der Mitte des Stosses bis zum Hirnholz":
+        "From the middle of the splice to the [Hirnholz:sg]",
+    "Zwei Hölzer, ohne Bleche dazwischen": "Two [Holz:pl], without steel between them",
+    "der Stab": "the [Stab:sg]",
+    (
+        "die Normalkraft, Zug ist positiv. Auch ein Druck geht ganz über die Bolzen, nicht von "
+        "Stab zu Stab"):
+        (
+            "the [Normalkraft:sg], tension is positive. Compression too goes entirely through the "
+            "[Schraube:pl], not from [Stab:sg] to [Stab:sg]"),
+    (
+        "dort gelten V, N und M. Bis zu den Bolzen kommt das Moment V · z dazu. Gerechnet ist eine"
+        " Seite, die andere ist gleich"):
+        (
+            "V, N and M apply there. Up to the [Schraube:pl] the [Moment:sg] V · z is added. One "
+            "side is calculated, the other is the same"),
+    "ein Moment, positiv mit Zug unten": "[Moment:a], positive with tension at the bottom",
+    "eine Lasche": "one [Lasche:sg]",
+    "je Kombination die Bemessungswerte in der Mitte des Stosses":
+        "for each combination the [Bemessungswert:pl] in the middle of the splice",
+    (
+        "je halb so dick wie der Stab. Unter Zug braucht es oft mehr: die Bolzen ziehen an der "
+        "Innenseite der Lasche und biegen sie"):
+        (
+            "each half as thick as the [Stab:sg]. In tension more is often needed: the "
+            "[Schraube:pl] pull at the inner face of the [Lasche:sg] and bend it"),
+    (
+        "zwei gleiche Laschen aus Holz, so hoch wie der Stab, je eine auf jeder Seite. Jede "
+        "bekommt die Hälfte"):
+        (
+            "two equal [Lasche:pl] of [Holz:sg], as deep as the [Stab:sg], one on each side. Each "
+            "takes half"),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zwei Laschen aus {lasche} von {t:.0f} mm, auf "
+        "jeder Seite des Stosses mit {n} Bolzen {bolzen} {klasse}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, between two [Lasche:pl] of {lasche}, {t:.0f} mm thick, "
+            "on each side of the splice with {n} [Schraube:pl] {bolzen} {klasse}."),
+    "Biegewiderstand des Restquerschnitts quer":
+        "[Biegewiderstand:Sg] of the net [Querschnitt:sg], sideways",
+    "Zwei Scherfugen, je mit dem kleineren Hilfswert":
+        "Two [Schub:sg] planes, each with the smaller auxiliary value",
 }

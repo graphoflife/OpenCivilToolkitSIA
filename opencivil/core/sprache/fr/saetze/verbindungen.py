@@ -1518,4 +1518,78 @@ SAETZE: Dict[str, str] = {
         (
             "[Verschiebung:Au] s’ajoute le jeu initial, de la moitié à la totalité du jeu du trou "
             "({stelle})."),
+    "Alle zusammen, linear": "Tous ensemble, linéairement",
+    "Das Knicken der Laschen unter Druck.": "[Knicken:Le] [Lasche:des] en compression.",
+    "Dicke einer Lasche": "Épaisseur d’un [Lasche:sg]",
+    "Die Kraft greift an der Fuge an: das biegt das Holz quer":
+        "La force agit à l’interface : cela fléchit [Holz:le] latéralement",
+    "Die halbe Fuge zwischen den Stäben, null, wo sie sich berühren":
+        "La moitié du vide entre [Stab:les], zéro là où elles se touchent",
+    (
+        "Ein Stab in der Länge gestossen, mit zwei Laschen aus Holz und Bolzen durch alle drei: "
+        "für Zug, Druck, Querkraft und Moment"):
+        (
+            "[Stab:Un] aboutée en longueur, avec deux [Lasche:pl] en [Holz:sg] et des "
+            "[Schraube:pl] à travers les trois : pour traction, compression, [Querkraft:sg] et "
+            "[Moment:sg]"),
+    "Einer Seite, mit der Holzfeuchte – der ganze Stoss ist halb so steif":
+        "D’un côté, avec l’humidité [Holz:du] – l’aboutage entier est deux fois moins rigide",
+    "Hebelarm von der Mitte des Stosses zu den Bolzen":
+        "[Hebelarm:Sg] du milieu de l’aboutage [Schraube:aux]",
+    "Hilfswert, wenn beide Hölzer dick genug sind":
+        "Valeur auxiliaire lorsque les deux [Holz:pl] sont assez épais",
+    "Holz–Holz": "[Holz:Sg]–[Holz:sg]",
+    "Laschen": "[Lasche:Pl]",
+    "Mitte bis Hirnholz": "Du milieu [Hirnholz:au]",
+    "Mitte des Stosses": "Milieu de l’aboutage",
+    "Mittelholz zu Seitenholz": "[Holz:Sg] central sur [Holz:sg] latéral",
+    (
+        "Stab und Laschen sind miteinander gebohrt, 1 mm grösser als der Bolzen ({stelle}). In den"
+        " Fugen liegt der glatte Schaft, unter Kopf und Mutter je eine Unterlagsscheibe. Dass die "
+        "Stäbe aufeinander drücken, zählt nicht."):
+        (
+            "[Stab:Sg] et [Lasche:pl] sont percés ensemble, 1 mm de plus que [Schraube:le] "
+            "({stelle}). La tige lisse se trouve aux interfaces, avec une rondelle sous la tête et"
+            " sous l’écrou. Que [Stab:les] s’appuient l’une contre l’autre ne compte pas."),
+    "Von der Mitte des Stosses bis zum Hirnholz": "Du milieu de l’aboutage [Hirnholz:au]",
+    "der Stab": "[Stab:le]",
+    (
+        "die Normalkraft, Zug ist positiv. Auch ein Druck geht ganz über die Bolzen, nicht von "
+        "Stab zu Stab"):
+        (
+            "[Normalkraft:le], la traction est positive. Même une compression passe entièrement "
+            "par [Schraube:les], pas de [Stab:sg] à [Stab:sg]"),
+    (
+        "dort gelten V, N und M. Bis zu den Bolzen kommt das Moment V · z dazu. Gerechnet ist eine"
+        " Seite, die andere ist gleich"):
+        (
+            "V, N et M y sont définis. Jusqu’[Schraube:aux] s’ajoute [Moment:le] V · z. Un côté "
+            "est calculé, l’autre est identique"),
+    "ein Moment, positiv mit Zug unten": "[Moment:un], positif avec traction en bas",
+    "eine Lasche": "[Lasche:un]",
+    "je Kombination die Bemessungswerte in der Mitte des Stosses":
+        "par combinaison [Bemessungswert:les] au milieu de l’aboutage",
+    (
+        "je halb so dick wie der Stab. Unter Zug braucht es oft mehr: die Bolzen ziehen an der "
+        "Innenseite der Lasche und biegen sie"):
+        (
+            "chacun deux fois moins épais que [Stab:le]. En traction il faut souvent davantage : "
+            "[Schraube:les] tirent sur la face intérieure [Lasche:du] et le fléchissent"),
+    (
+        "zwei gleiche Laschen aus Holz, so hoch wie der Stab, je eine auf jeder Seite. Jede "
+        "bekommt die Hälfte"):
+        (
+            "deux [Lasche:pl] identiques en [Holz:sg], aussi hauts que [Stab:le], un de chaque "
+            "côté. Chacun en reprend la moitié"),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zwei Laschen aus {lasche} von {t:.0f} mm, auf "
+        "jeder Seite des Stosses mit {n} Bolzen {bolzen} {klasse}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, entre deux [Lasche:pl] en {lasche} de {t:.0f} mm, de "
+            "chaque côté de l’aboutage avec {n} [Schraube:pl] {bolzen} {klasse}."),
+    "Biegewiderstand des Restquerschnitts quer":
+        "[Biegewiderstand:Sg] latérale de [Querschnitt:le] nette",
+    "Zwei Hölzer, ohne Bleche dazwischen": "Deux [Holz:pl], sans [Blech:pl] entre eux",
+    "Zwei Scherfugen, je mit dem kleineren Hilfswert":
+        "Deux plans de [Schub:sg], chacun avec la plus petite valeur auxiliaire",
 }

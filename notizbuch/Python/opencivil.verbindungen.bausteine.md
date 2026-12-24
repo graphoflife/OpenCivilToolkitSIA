@@ -1,5 +1,5 @@
 ---
-erzeugt: 5b6077c4a33f
+erzeugt: 0347306f6d5e
 art: modul
 tags: [modul]
 ---
@@ -175,18 +175,35 @@ Was am Ende einer Ausklinkung vom Träger übrig ist: der Steg über
 class Holzanschluss
 ```
 
-Das Ende eines Holzes zwischen oder um seine Bleche, mit seinen Stabdübeln
-oder Bolzen. Schlitze gehen über die ganze Höhe.
+Das Ende eines Holzes mit seinen Stabdübeln oder Bolzen, an Blechen oder an
+einem anderen Holz. Schlitze gehen über die ganze Höhe.
 
 - `stift: Stift`
 - `bild: Schraubenbild`
-- `lagen: Union[Holzlagen, Aussenlagen]`
+- `dicke: float` – Quer durch das Holz, ohne die Schlitze.
 - `h: float`
 - `versatz: float` – Wie weit die Mitte der Stifte über der Achse des Holzes liegt.
 - `a_3: float` – Von der vordersten Spalte bis zum Hirnholz.
 - `laubholz: bool`
 - `brettschicht: bool`
 - `verstaerkt: bool` – Ob eine Verstärkung den Querzug aufnimmt.
+- `geschlitzt: bool = False`
+- `rolle: str = 'holz'` – Die Rolle seines Stoffs: so heissen seine Kennwerte in den Eingaben.
+- `ort: str = ''` – Wie es heisst, als Satzteil – leer, wo die Verbindung nur eines hat.
+- `anteil: float = 1.0` – Welchen Teil der Kräfte es bekommt, wo mehrere gleiche liegen.
+- `gegenueber: bool = False` – Ob es von der anderen Seite des Stosses her kommt.
+- `ausmitte: float = 0.0` – Wie weit neben seiner Achse, quer zur Ebene der Kräfte, sie angreifen, m.
+- `weiter: float = 0.0` – Wie weit es hinter der letzten Spalte noch zur Verbindung gehört, m: eine Lasche bis zur Mitte des Stosses.
+
+#### Holzanschluss.kraefte
+
+```python
+def kraefte(self, s: Schnittkraefte) -> Schnittkraefte
+```
+
+Was von den Kräften `s` im Schwerpunkt der Stifte auf dieses Holz
+kommt, von seinem eigenen Hirnholz aus gesehen: von gegenüber zeigt V
+in die andere Richtung, M und N bleiben.
 
 #### Holzanschluss.hoehen
 
@@ -233,6 +250,15 @@ def W_net(self) -> float
 
 Das Widerstandsmoment des Restquerschnitts, an seiner weitesten Faser.
 
+#### Holzanschluss.W_quer
+
+```python
+@property
+def W_quer(self) -> float
+```
+
+Das Widerstandsmoment des Restquerschnitts um die andere Achse, durch seine Dicke.
+
 #### Holzanschluss.schnitte
 
 ```python
@@ -240,8 +266,23 @@ def schnitte(self, s: Schnittkraefte) -> List[Schnittkraefte]
 ```
 
 Was im Holz selbst wirkt, je gleich hinter einer Spalte, vom Hirnholz
-her: bis dahin haben die Stifte ihre Kräfte abgegeben. Aus den
-Kräften `s` im Schwerpunkt der Stifte, M um die Achse des Holzes.
+her: bis dahin haben die Stifte ihre Kräfte abgegeben – und am Ende
+von [[opencivil.verbindungen.bausteine#Holzanschluss|weiter]], wo V das Moment noch ändert. Aus den Kräften `s`
+im Schwerpunkt der Stifte, M um die Achse des Holzes.
+
+### Stiftanschluss
+
+```python
+@dataclass(frozen=True)
+class Stiftanschluss
+```
+
+Stabdübel oder Bolzen durch ein Holz und Bleche, oder durch mehrere Hölzer.
+
+- `stift: Stift`
+- `bild: Schraubenbild`
+- `lagen: Any` – Wie die Teile aufeinander folgen ([[opencivil.verbindungen.mittel.stabduebel|.mittel.stabduebel]]).
+- `hoelzer: Tuple[Holzanschluss, ...]` – In der Folge der Lagen, das Seitenholz zuerst.
 
 ### Wirkung
 
@@ -280,8 +321,17 @@ Die Bausteine einer Verbindung – was es an ihr nicht gibt, ist `None`.
 - `schnitte: Tuple[Blechschnitt, ...]`
 - `naht: Optional[Nahtpaar] = None`
 - `steg: Optional[Steg] = None`
-- `holz: Optional[Holzanschluss] = None`
+- `stifte: Optional[Stiftanschluss] = None`
 - `rest: Optional[Restquerschnitt] = None`
+
+#### Bausteine.bild
+
+```python
+@property
+def bild(self) -> Schraubenbild
+```
+
+Wie die Stifte im Holz stehen, sonst die Schrauben der ersten Gruppe.
 
 
 ## Braucht
@@ -294,8 +344,10 @@ Die Bausteine einer Verbindung – was es an ihr nicht gibt, ist `None`.
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]

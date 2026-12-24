@@ -1,5 +1,5 @@
 ---
-erzeugt: 40e50d78dffa
+erzeugt: 35f7f669349e
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-288 Begriffe.
+289 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -170,6 +170,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Lamelle · die Lamellen | slice · slices ? | la tranche · les tranches ? | il concio · i conci ? |
 | die Längsbewehrung · die Längsbewehrungen | longitudinal reinforcement ? | l’armature longitudinale · les armatures longitudinales ? | l’armatura longitudinale · le armature longitudinali ? |
 | der Längsschub · die Längsschübe | longitudinal shear ? | le cisaillement longitudinal · les cisaillement longitudinal ? | il taglio longitudinale · i taglio longitudinale ? |
+| die Lasche · die Laschen | splice plate · splice plates ? | le couvre-joint · les couvre-joints ? | il coprigiunto · i coprigiunti ? |
 | die Last · die Lasten | load · loads ? | la charge · les charges ? | il carico · i carichi ? |
 | der Lastfall · die Lastfälle | load case · load cases ? | le cas de charge · les cas de charge ? | il caso di carico · i casi di carico ? |
 | die Lastkombination · die Lastkombinationen | load combination · load combinations ? | la combinaison de charges · les combinaisons de charges ? | la combinazione di carico · le combinazioni di carico ? |
@@ -642,6 +643,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Längsschub**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Längsschub**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Längsschub**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Für die Fuge zwischen Betonierabschnitten auch «scorrimento» (m).
+- **Lasche**, English: nicht nachgeschlagen, aus dem Fachgebrauch, für Stahl wie für Holz
+- **Lasche**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «éclisse»
+- **Lasche**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Last**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Last**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Last**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -1046,6 +1050,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994 9): Blechverbunddecke (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994): Verbundstütze (en)
 - gängige Fachsprache im Holzbau, keine Online-Quelle gelesen: Hirnholz (en), Hirnholz (fr), Hirnholz (it), Querzug (en), Querzug (fr), Querzug (it), Schlitzblech (en), Schlitzblech (fr), Schlitzblech (it), Stabdübel (en), Stabdübel (fr), Stabdübel (it), Vollgewindeschraube (en), Vollgewindeschraube (fr), Vollgewindeschraube (it)
+- gängige Fachsprache, keine Online-Quelle gelesen: Lasche (en), Lasche (fr), Lasche (it)
 - Graitec FR, méthode des bandes: Stützstreifen (fr)
 - hilti.ch, Leitfaden Durchstanzen SIA 262 fr/it (Suchauszug): Nachweisschnitt (fr), Nachweisschnitt (it)
 - https://api3.geo.admin.ch/rest/services/api/MapServer?searchText=gefahren&lang=en (Ebenen FOEN, SIA 261): Erdbebenzone (en)

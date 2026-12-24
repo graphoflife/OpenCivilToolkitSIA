@@ -1,5 +1,5 @@
 ---
-erzeugt: a79aeb91f5e1
+erzeugt: 5c1b63f6b208
 art: modul
 tags: [modul]
 ---
@@ -20,8 +20,8 @@ die Herleitung.
 ## DIE LAGEN
 
 Wie Holz und Blech aufeinander folgen, bestimmt k_β: Bleche in Schlitzen
-([[opencivil.verbindungen.mittel.stabduebel#Holzlagen|Holzlagen]]) oder je eines aussen ([[opencivil.verbindungen.mittel.stabduebel#Aussenlagen|Aussenlagen]]). Jede Lage
-nennt ihre Klasse von [[opencivil.verbindungen.mittel.stabduebel#Stifttrag|Stifttrag]].
+([[opencivil.verbindungen.mittel.stabduebel#Holzlagen|Holzlagen]]), je eines aussen ([[opencivil.verbindungen.mittel.stabduebel#Aussenlagen|Aussenlagen]]) oder Holz an Holz
+([[opencivil.verbindungen.mittel.holz_an_holz|.holz_an_holz]]). Jede Lage nennt ihre Klasse von [[opencivil.verbindungen.mittel.stabduebel#Stifttrag|Stifttrag]].
 
 DER HILFSWERT k_β:
 Immer nach Anhang A.1, Tabelle 42: er enthält die vereinfachte Tabelle 19 und
@@ -246,40 +246,31 @@ Ein Holz der Dicke `dicke` zwischen zwei Blechen, m.
 def trag(self) -> 'type[Stifttrag]'
 ```
 
-### Stifttrag
+### Lochwand
 
 ```python
 @dataclass(frozen=True)
-class Stifttrag
+class Lochwand
 ```
 
-Was ein Stift unter einer Kraft im Winkel `alpha` (Grad) zur Faser
-trägt, für η_w = η_t = 1 – je Zwischenwert der Norm eine Eigenschaft, in
-mm und N. Je Art der `lagen` eine Klasse mit ihrem k_β.
+Ein Holz am Stift, unter einer Kraft im Winkel `alpha` (Grad) zu seiner
+Faser – je Zwischenwert der Norm eine Eigenschaft, in mm und N/mm².
 
-- `stift: Stift`
-- `lagen: Any`
+- `d: float`
 - `rho_k: float`
 - `laubholz: bool`
-- `n: int` – Wie viele hintereinander in Faserrichtung stehen.
+- `n: int` – Wie viele Stifte in ihm hintereinander in Faserrichtung stehen.
 - `a_1: float` – Ihr Abstand, m.
 - `alpha: float`
 
-#### Stifttrag.d
-
-```python
-@property
-def d(self) -> float
-```
-
-#### Stifttrag.f_h_0
+#### Lochwand.f_h_0
 
 ```python
 @property
 def f_h_0(self) -> float
 ```
 
-#### Stifttrag.quer
+#### Lochwand.quer
 
 ```python
 @property
@@ -288,11 +279,48 @@ def quer(self) -> float
 
 Der Grundwert im Nenner von f_h,90,k: 0.90 bei Laubholz, sonst 1.35.
 
-#### Stifttrag.f_h_90
+#### Lochwand.f_h_90
 
 ```python
 @property
 def f_h_90(self) -> float
+```
+
+#### Lochwand.f_h
+
+```python
+@property
+def f_h(self) -> float
+```
+
+Schräg zur Faser geradlinig zwischen beiden (Tabelle 18, Fussnote).
+
+#### Lochwand.k_red
+
+```python
+@property
+def k_red(self) -> float
+```
+
+### Stifttrag
+
+```python
+@dataclass(frozen=True)
+class Stifttrag
+```
+
+Was ein Stift trägt, für η_w = η_t = 1, in mm und N. Je Art der `lagen`
+eine Klasse mit ihrem k_β.
+
+- `stift: Stift`
+- `lagen: Any`
+- `waende: Tuple[Lochwand, ...]` – Die Hölzer, das Seitenholz zuerst: seine Lochleibungsfestigkeit steht in (88).
+
+#### Stifttrag.d
+
+```python
+@property
+def d(self) -> float
 ```
 
 #### Stifttrag.f_h
@@ -301,8 +329,6 @@ def f_h_90(self) -> float
 @property
 def f_h(self) -> float
 ```
-
-Schräg zur Faser geradlinig zwischen beiden (Tabelle 18, Fussnote).
 
 #### Stifttrag.M_u
 
@@ -319,6 +345,12 @@ def grunddicke(self) -> float
 ```
 
 √(f_u,k/f_h,k) · d^0.8: das Mass, in dem Tabelle 42 die Holzdicken zählt, mm.
+
+#### Stifttrag.grunddicke_in
+
+```python
+def grunddicke_in(self, wand: Lochwand) -> float
+```
 
 #### Stifttrag.k_summe
 
@@ -354,6 +386,8 @@ Ob die Norm für diese Lagen kein k_β gibt.
 def k_red(self) -> float
 ```
 
+Der kleinste aller Hölzer (6.1.4.2).
+
 #### Stifttrag.R
 
 ```python
@@ -366,10 +400,10 @@ Der Widerstand eines Stifts, N.
 #### Stifttrag.hilfswerte_schreiben
 
 ```python
-def hilfswerte_schreiben(self, p: Protokoll, w: Zwischenwerte, d: Wert, f_uk: Wert, f_h: Wert) -> Wert
+def hilfswerte_schreiben(self, p: Protokoll, w: Zwischenwerte, d: Wert, f_uk: Wert, f_h: Sequence[Wert]) -> Wert
 ```
 
-Die Holzdicken und k_β je Fuge – und ihre Summe p·k_β.
+Die Holzdicken und k_β je Fuge – und ihre Summe p·k_β. `f_h` je Holz, wie `waende`.
 
 #### Stifttrag.dicke_schreiben
 
@@ -510,19 +544,40 @@ eine Fuge A und eine B, innen zwei B; das Grösste aus `je_winkel`.
 ### verschiebungsmodul
 
 ```python
-def verschiebungsmodul(d: float, rho_k: float) -> float
+def verschiebungsmodul(d: float, rho_k: float, beiwert: int=6) -> float
 ```
 
-K_ser längs der Faser je Stift und Fuge Stahl–Holz (Tabelle 21), N/mm; `d` in mm.
+K_ser längs der Faser je Stift und Fuge (Tabelle 21), N/mm; `d` in mm –
+der `beiwert` ist 6 bei Stahl–Holz und 3 bei Holz–Holz.
+
+### Wandwerte
+
+```python
+class Wandwerte(NamedTuple)
+```
+
+Was die Herleitung zu einer [[opencivil.verbindungen.mittel.stabduebel#Lochwand|Lochwand]] braucht.
+
+- `rho_k: Wert`
+- `a_1: Optional[Wert]` – Nur, wo mehrere Stifte hintereinander stehen.
+- `ort: str` – Welches Holz – leer, wo es nur eines gibt.
 
 ### stifttrag_schreiben
 
 ```python
-def stifttrag_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, *, d: Wert, f_uk: Wert, rho_k: Wert, a_1: Optional[Wert], eta: Wert) -> Wert
+def stifttrag_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, *, d: Wert, f_uk: Wert, werte: Sequence[Wandwerte], eta: Wert) -> Wert
 ```
 
 Der Widerstand eines Stifts mit seiner Herleitung, mit dem Beiwert
-`eta` des Holzes – `a_1` nur, wo mehrere hintereinander stehen.
+`eta` des Holzes – `werte` je Holz, wie [[opencivil.verbindungen.mittel.stabduebel#Stifttrag|Stifttrag.waende]].
+
+### _lochleibung_schreiben
+
+```python
+def _lochleibung_schreiben(p: Protokoll, w: Zwischenwerte, s: Lochwand, x: Wandwerte, welches: str, d: Wert) -> Wert
+```
+
+f_h,α,k eines Holzes; `welches` ist im Index seine Nummer, etwa «1,».
 
 
 ## Konstanten
@@ -550,9 +605,12 @@ Der Widerstand eines Stifts mit seiner Herleitung, mit dem Beiwert
 
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holzende]]
+- [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bausteine]]
+- [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.web.verbindungsdaten]]
 
@@ -569,7 +627,7 @@ Der Widerstand eines Stifts mit seiner Herleitung, mit dem Beiwert
 - [[Hilfswerte aller Scherfugen, mehrere Bleche]] · `Schlitztrag.hilfswerte_schreiben`
 - [[Holzdicke für vollen Widerstand]] · `Stifttrag.dicke_schreiben`
 - [[Holzdicke, ab der ein Stabdübel sich biegt]] · `Stifttrag.dicke_schreiben`
-- [[Lochleibungsfestigkeit längs der Faser]] · `stifttrag_schreiben`
-- [[Lochleibungsfestigkeit quer zur Faser]] · `stifttrag_schreiben`
-- [[Lochleibungsfestigkeit schräg zur Faser]] · `stifttrag_schreiben`
+- [[Lochleibungsfestigkeit längs der Faser]] · `_lochleibung_schreiben`
+- [[Lochleibungsfestigkeit quer zur Faser]] · `_lochleibung_schreiben`
+- [[Lochleibungsfestigkeit schräg zur Faser]] · `_lochleibung_schreiben`
 - [[Widerstand eines Stabdübels im Holz]] · `stifttrag_schreiben`

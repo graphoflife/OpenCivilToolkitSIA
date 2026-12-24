@@ -28,7 +28,8 @@ def verbindungen(p: Projekt) -> None:
     (:func:`_stirnplatten`), ausgeklinkte Träger
     (:func:`_ausgeklinkte`), Winkelanschlüsse (:func:`_winkelanschluesse`), die
     Stäbe an Knotenblechen (:func:`_knotenbleche`), die Schlitzbleche
-    (:func:`_schlitzbleche`), die Bleche aussen (:func:`_aussenbleche`) und die
+    (:func:`_schlitzbleche`), die Bleche aussen (:func:`_aussenbleche`), die
+    Laschenstösse (:func:`_laschenstoesse`) und die
     Stützenfüsse (:func:`_stuetzenfuesse`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
@@ -66,6 +67,7 @@ def verbindungen(p: Projekt) -> None:
     _knotenbleche(p)
     _schlitzbleche(p)
     _aussenbleche(p)
+    _laschenstoesse(p)
     _stuetzenfuesse(p)
 
 
@@ -232,6 +234,26 @@ def _aussenbleche(p: Projekt) -> None:
     p.verbindung(T("Zu schmales Holz"), art="aussenbleche", aussenbleche={
         "b": 80.0, "t": 5.0, "bolzen": {"groesse": "M20", "klasse": "8.8", "spalten": 2},
     }).kombination(T("Volle Last"), V=0.0, N=80.0)
+
+
+def _laschenstoesse(p: Projekt) -> None:
+    """
+    Ein gestossener Balken mit drei Bolzen übereinander, die Laschen aus einem
+    anderen Holz. Ein hoher Stoss, dessen Bolzen nur unten sitzen, mit
+    Verstärkung. Und zu dünne Laschen: die Bolzen ziehen sie krumm.
+    """
+    fichte = p.holz("C24").kennung
+    p.verbindung(T("Gestossener Balken"), art="laschenstoss", holz_2=fichte, laschenstoss={
+        "h": 260.0, "bolzen": {"reihen": 3, "spalten": 2},
+    }).kombination(T("Volle Last"), V=4.0, M=3.0)
+    p.verbindung(T("Stoss mit Verstärkung"), art="laschenstoss", holz_2=fichte, laschenstoss={
+        "b": 160.0, "h": 400.0, "u": 5.0, "t_L": 80.0, "feuchteklasse": "2", "lage": "eigene",
+        "a_o": 240.0, "verstaerkung": "eigene", "R_90": 20.0,
+        "datenblatt": T("Vollgewindeschrauben, Datenblatt des Herstellers"),
+        "bolzen": {"groesse": "M20", "klasse": "8.8", "spalten": 2},
+    }).kombination(T("Volle Last"), V=5.0, N=-20.0)
+    p.verbindung(T("Zu dünne Laschen"), art="laschenstoss", holz_2=fichte, laschenstoss={
+        "t_L": 30.0}).kombination(T("Volle Last"), V=0.0, N=40.0)
 
 
 def _stuetzenfuesse(p: Projekt) -> None:

@@ -11,8 +11,8 @@ die Herleitung.
 
 DIE LAGEN:
 Wie Holz und Blech aufeinander folgen, bestimmt k_β: Bleche in Schlitzen
-(:class:`Holzlagen`) oder je eines aussen (:class:`Aussenlagen`). Jede Lage
-nennt ihre Klasse von :class:`Stifttrag`.
+(:class:`Holzlagen`), je eines aussen (:class:`Aussenlagen`) oder Holz an Holz
+(:mod:`.holz_an_holz`). Jede Lage nennt ihre Klasse von :class:`Stifttrag`.
 
 DER HILFSWERT k_β:
 Immer nach Anhang A.1, Tabelle 42: er enthält die vereinfachte Tabelle 19 und
@@ -37,11 +37,11 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, ClassVar, NamedTuple, Optional, Sequence
+from typing import Any, ClassVar, NamedTuple, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import GRAD, KG_PRO_M3, MM, N_PRO_MM2, NMM, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, satzanfang
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert
 
@@ -208,28 +208,22 @@ class Aussenlagen:
 
 
 @dataclass(frozen=True)
-class Stifttrag:
+class Lochwand:
     """
-    Was ein Stift unter einer Kraft im Winkel ``alpha`` (Grad) zur Faser
-    trägt, für η_w = η_t = 1 -- je Zwischenwert der Norm eine Eigenschaft, in
-    mm und N. Je Art der ``lagen`` eine Klasse mit ihrem k_β.
+    Ein Holz am Stift, unter einer Kraft im Winkel ``alpha`` (Grad) zu seiner
+    Faser -- je Zwischenwert der Norm eine Eigenschaft, in mm und N/mm².
     """
 
-    stift: Stift
-    lagen: Any
+    d: float
     rho_k: float
     laubholz: bool
     n: int
-    """Wie viele hintereinander in Faserrichtung stehen."""
+    """Wie viele Stifte in ihm hintereinander in Faserrichtung stehen."""
 
     a_1: float
     """Ihr Abstand, m."""
 
     alpha: float
-
-    @property
-    def d(self) -> float:
-        return self.stift.groesse.d
 
     @property
     def f_h_0(self) -> float:
@@ -250,13 +244,44 @@ class Stifttrag:
         return self.f_h_0 + (self.f_h_90 - self.f_h_0) * self.alpha / 90.0
 
     @property
+    def k_red(self) -> float:
+        if self.n == 1:
+            return 1.0
+        laengs = self.n ** -0.1 * (self.a_1 * 1e3 / (10.0 * self.d)) ** 0.25
+        return min(1.0, laengs * (90.0 - self.alpha) / 90.0 + self.alpha / 90.0)
+
+
+@dataclass(frozen=True)
+class Stifttrag:
+    """
+    Was ein Stift trägt, für η_w = η_t = 1, in mm und N. Je Art der ``lagen``
+    eine Klasse mit ihrem k_β.
+    """
+
+    stift: Stift
+    lagen: Any
+    waende: Tuple[Lochwand, ...]
+    """Die Hölzer, das Seitenholz zuerst: seine Lochleibungsfestigkeit steht in (88)."""
+
+    @property
+    def d(self) -> float:
+        return self.stift.groesse.d
+
+    @property
+    def f_h(self) -> float:
+        return self.waende[0].f_h
+
+    @property
     def M_u(self) -> float:
         return 0.3 * self.stift.f_uk / 1e6 * self.d ** 2.6
 
     @property
     def grunddicke(self) -> float:
         """√(f_u,k/f_h,k) · d^0.8: das Mass, in dem Tabelle 42 die Holzdicken zählt, mm."""
-        return math.sqrt(self.stift.f_uk / 1e6 / self.f_h) * self.d ** 0.8
+        return self.grunddicke_in(self.waende[0])
+
+    def grunddicke_in(self, wand: Lochwand) -> float:
+        return math.sqrt(self.stift.f_uk / 1e6 / wand.f_h) * self.d ** 0.8
 
     @property
     def k_summe(self) -> float:
@@ -275,10 +300,8 @@ class Stifttrag:
 
     @property
     def k_red(self) -> float:
-        if self.n == 1:
-            return 1.0
-        laengs = self.n ** -0.1 * (self.a_1 * 1e3 / (10.0 * self.d)) ** 0.25
-        return min(1.0, laengs * (90.0 - self.alpha) / 90.0 + self.alpha / 90.0)
+        """Der kleinste aller Hölzer (6.1.4.2)."""
+        return min(wand.k_red for wand in self.waende)
 
     @property
     def R(self) -> float:
@@ -286,8 +309,8 @@ class Stifttrag:
         return K_ALPHA * self.k_red * self.k_summe * math.sqrt(self.M_u * self.f_h * self.d)
 
     def hilfswerte_schreiben(self, p: Protokoll, w: Zwischenwerte, d: Wert, f_uk: Wert,
-                             f_h: Wert) -> Wert:
-        """Die Holzdicken und k_β je Fuge -- und ihre Summe p·k_β."""
+                             f_h: Sequence[Wert]) -> Wert:
+        """Die Holzdicken und k_β je Fuge -- und ihre Summe p·k_β. ``f_h`` je Holz, wie ``waende``."""
         raise NotImplementedError
 
     def dicke_schreiben(self, p: Protokoll, w: Zwischenwerte, name: str, symbol: str,
@@ -351,7 +374,7 @@ class Schlitztrag(Stifttrag):
     def hilfswerte_schreiben(self, p, w, d, f_uk, f_h) -> Wert:
         lagen = self.lagen
         aussen = REFERENZ_FUGE["einzeln" if lagen.bleche == 1 else "aussen"]
-        zahlen = {"u": f_uk, "h": f_h, "d": d}
+        zahlen = {"u": f_uk, "h": f_h[0], "d": d}
         t_1 = w.laenge("t_1", "t_1", lagen.t_1)
         voll = self.dicke_schreiben(p, w, "t_12", "t_{1,2}", DICKE_VOLL, zahlen,
                                     T("Ab dieser Dicke trägt das Seitenholz voll"), aussen)
@@ -411,7 +434,7 @@ class Aussentrag(Stifttrag):
     def hilfswerte_schreiben(self, p, w, d, f_uk, f_h) -> Wert:
         stelle = REFERENZ_FUGE["mitte"]
         voll = self.dicke_schreiben(p, w, "t_22", "t_{2,2}", DICKE_MITTE,
-                                    {"u": f_uk, "h": f_h, "d": d},
+                                    {"u": f_uk, "h": f_h[0], "d": d},
                                     T("Ab dieser Dicke trägt das Holz voll"), stelle)
         k = w.zahl("k_1", r"k_\beta", self.k_summe / 2.0)
         p.formel(k, r"\sqrt{2} \cdot \min\left(1;\ \frac{@t}{@v}\right)",
@@ -435,53 +458,78 @@ def blechanteil(lagen: Any, je_winkel: Sequence[Stifttrag]) -> float:
     return max(max(t.k_aussen + t.k_innen, 2.0 * t.k_innen) / t.k_summe for t in je_winkel)
 
 
-def verschiebungsmodul(d: float, rho_k: float) -> float:
-    """K_ser längs der Faser je Stift und Fuge Stahl–Holz (Tabelle 21), N/mm; ``d`` in mm."""
-    return 6.0 * math.sqrt(rho_k) * d ** 1.7
+def verschiebungsmodul(d: float, rho_k: float, beiwert: int = 6) -> float:
+    """
+    K_ser längs der Faser je Stift und Fuge (Tabelle 21), N/mm; ``d`` in mm --
+    der ``beiwert`` ist 6 bei Stahl–Holz und 3 bei Holz–Holz.
+    """
+    return beiwert * math.sqrt(rho_k) * d ** 1.7
+
+
+class Wandwerte(NamedTuple):
+    """Was die Herleitung zu einer :class:`Lochwand` braucht."""
+
+    rho_k: Wert
+    a_1: Optional[Wert]
+    """Nur, wo mehrere Stifte hintereinander stehen."""
+
+    ort: str
+    """Welches Holz -- leer, wo es nur eines gibt."""
 
 
 def stifttrag_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, *, d: Wert, f_uk: Wert,
-                        rho_k: Wert, a_1: Optional[Wert], eta: Wert) -> Wert:
+                        werte: Sequence[Wandwerte], eta: Wert) -> Wert:
     """
     Der Widerstand eines Stifts mit seiner Herleitung, mit dem Beiwert
-    ``eta`` des Holzes -- ``a_1`` nur, wo mehrere hintereinander stehen.
+    ``eta`` des Holzes -- ``werte`` je Holz, wie :attr:`Stifttrag.waende`.
     """
-    alpha = w.wert("alpha", r"\alpha", Groesse(s.alpha, GRAD), 1)
-    f_0 = w.spannung("f_h_0", "f_{h,0,k}", s.f_h_0 * 1e6, stellen=2)
-    p.formel(f_0, r"0.082 \cdot \left(1 - 0.01 \cdot @d\right) \cdot @r", {"d": d, "r": rho_k},
-             empirisch={"d": MM, "r": KG_PRO_M3},
-             titel=T("Lochleibungsfestigkeit längs der Faser, vorgebohrt"), referenz=TABELLE_18,
-             name="Lochleibungsfestigkeit längs der Faser")
-    f_h = f_0
-    if s.alpha > 0.0:
-        f_90 = w.spannung("f_h_90", "f_{h,90,k}", s.f_h_90 * 1e6, stellen=2)
-        p.formel(f_90, rf"\frac{{@f}}{{{s.quer:.2f} + 0.015 \cdot @d}}", {"f": f_0, "d": d},
-                 empirisch={"f": N_PRO_MM2, "d": MM}, titel=T("Quer zur Faser"), referenz=TABELLE_18,
-                 name=("Lochleibungsfestigkeit quer zur Faser, Laubholz" if s.laubholz
-                       else "Lochleibungsfestigkeit quer zur Faser"))
-        f_h = w.spannung("f_h", r"f_{h,\alpha,k}", s.f_h * 1e6, stellen=2)
-        p.formel(f_h, r"@l + \left(@q - @l\right) \cdot \frac{@a}{90^{\circ}}",
-                 {"l": f_0, "q": f_90, "a": alpha},
-                 titel=T("Schräg zur Faser, geradlinig dazwischen"), referenz=TABELLE_18,
-                 name="Lochleibungsfestigkeit schräg zur Faser")
+    f_h = [_lochleibung_schreiben(p, w, wand, x, f"{i}," if len(werte) > 1 else "", d)
+           for i, (wand, x) in enumerate(zip(s.waende, werte), 1)]
     M_u = w.wert("M_u", "M_{u,k}", Groesse(s.M_u, NMM), 0)
     p.formel(M_u, r"0.3 \cdot @f \cdot \left(@d\right)^{2.6}", {"f": f_uk, "d": d},
              empirisch={"f": N_PRO_MM2, "d": MM}, titel=T("Fliessmoment des Stifts"),
              referenz=REFERENZ_FLIESSMOMENT, name="Fliessmoment eines Stabdübels")
     summe = s.hilfswerte_schreiben(p, w, d, f_uk, f_h)
     k_red = w.zahl("k_red", "k_{red}", s.k_red)
-    n = w.zahl("n_0", "n", s.n, stellen=0)
-    if s.n == 1:
+    wand, x = min(zip(s.waende, werte), key=lambda paar: paar[0].k_red)
+    if wand.n == 1:
         p.wert(k_red, titel=T("Nur ein Stift in Faserrichtung"), referenz=REFERENZ_EINS)
     else:
         p.formel(k_red, r"\min\left(1;\ @n^{-0.1} \cdot \sqrt[4]{\frac{@a1}{10 \cdot @d}} \cdot "
                         r"\frac{90^{\circ} - @a}{90^{\circ}} + \frac{@a}{90^{\circ}}\right)",
-                 {"n": n, "a1": a_1, "d": d, "a": alpha},
+                 {"n": w.zahl("n_0", "n", wand.n, stellen=0), "a1": x.a_1, "d": d,
+                  "a": w.wert("alpha", r"\alpha", Groesse(wand.alpha, GRAD), 1)},
                  titel=T("Mehrere hintereinander tragen je weniger"), referenz=REFERENZ_REIHE,
                  name="Beiwert mehrerer Stabdübel hintereinander")
     R = w.kraft("R_d", "R_d", s.R * eta.groesse.si, stellen=2)
     p.formel(R, r"0.73 \cdot @e \cdot @r \cdot @k \cdot \sqrt{@M \cdot @f \cdot @d}",
-             {"e": eta, "r": k_red, "k": summe, "M": M_u, "f": f_h, "d": d},
+             {"e": eta, "r": k_red, "k": summe, "M": M_u, "f": f_h[0], "d": d},
              titel=T("Widerstand eines Stifts, alle Fugen zusammen"),
              referenz=REFERENZ_WIDERSTAND, name="Widerstand eines Stabdübels im Holz")
     return R
+
+
+def _lochleibung_schreiben(p: Protokoll, w: Zwischenwerte, s: Lochwand, x: Wandwerte, welches: str,
+                           d: Wert) -> Wert:
+    """f_h,α,k eines Holzes; ``welches`` ist im Index seine Nummer, etwa «1,»."""
+    if x.ort:
+        p.text(satzanfang(x.ort))
+    alpha = w.wert("alpha", r"\alpha", Groesse(s.alpha, GRAD), 1)
+    f_0 = w.spannung(f"f_h_0{welches}", f"f_{{h,{welches}0,k}}", s.f_h_0 * 1e6, stellen=2)
+    p.formel(f_0, r"0.082 \cdot \left(1 - 0.01 \cdot @d\right) \cdot @r", {"d": d, "r": x.rho_k},
+             empirisch={"d": MM, "r": KG_PRO_M3},
+             titel=T("Lochleibungsfestigkeit längs der Faser, vorgebohrt"), referenz=TABELLE_18,
+             name="Lochleibungsfestigkeit längs der Faser")
+    if s.alpha == 0.0:
+        return f_0
+    f_90 = w.spannung(f"f_h_90{welches}", f"f_{{h,{welches}90,k}}", s.f_h_90 * 1e6, stellen=2)
+    p.formel(f_90, rf"\frac{{@f}}{{{s.quer:.2f} + 0.015 \cdot @d}}", {"f": f_0, "d": d},
+             empirisch={"f": N_PRO_MM2, "d": MM}, titel=T("Quer zur Faser"), referenz=TABELLE_18,
+             name=("Lochleibungsfestigkeit quer zur Faser, Laubholz" if s.laubholz
+                   else "Lochleibungsfestigkeit quer zur Faser"))
+    f_h = w.spannung(f"f_h{welches}", rf"f_{{h,{welches}\alpha,k}}", s.f_h * 1e6, stellen=2)
+    p.formel(f_h, r"@l + \left(@q - @l\right) \cdot \frac{@a}{90^{\circ}}",
+             {"l": f_0, "q": f_90, "a": alpha},
+             titel=T("Schräg zur Faser, geradlinig dazwischen"), referenz=TABELLE_18,
+             name="Lochleibungsfestigkeit schräg zur Faser")
+    return f_h

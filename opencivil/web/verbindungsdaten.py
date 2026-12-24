@@ -28,6 +28,7 @@ from opencivil.verbindungen.arten import (
 )
 from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
+from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
 from opencivil.verbindungen.arten.fahnenblech import (
     Abstandswahl, Anschluss, Blechlage, Fahnenblech, Gelenk, Spalten,
 )
@@ -96,7 +97,7 @@ def _am_meisten(verbindung: Any, befund: Verbindungsbefund,
     """In welcher Kombination eine Schraube oder ein Stabdübel am meisten bekommt, und wie viel."""
     if not verbindung.kombinationen:
         return None
-    bild = befund.bausteine.gruppen[0].bild
+    bild = befund.bausteine.bild
     kraft, M, name = max(((bild.groesste(s), s.M, k.name) for k in verbindung.kombinationen
                           for s in (wirkt(befund.wirkungen[k.kennung]),)),
                          key=lambda stelle: stelle[0].F)
@@ -158,6 +159,17 @@ def _am_holz(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     return zeilen
 
 
+def _am_stoss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    f = befund.form
+    zeilen = [zeile(T("Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu "
+                      "den Bolzen ist {z}.", z=zahlformel("z", si(f.z * 1e3, MM), MM, f.z_stellen)))]
+    werte = _am_meisten(verbindung, befund, lambda w: w.holz)
+    if werte:
+        zeilen.append(zeile(T("Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen auf "
+                              "einer Seite.", **werte)))
+    return zeilen
+
+
 def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     fuss = befund.bausteine
     c = zahlformel("c", si(befund.form.c * 1e3, MM), MM, 0)
@@ -171,7 +183,8 @@ def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
 _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte,
     Winkelanschluss: _an_winkeln, Knotenblech: _am_knoten,
-    Schlitzblech: _am_holz, Aussenbleche: _am_holz, Stuetzenfuss: _am_fuss}
+    Schlitzblech: _am_holz, Aussenbleche: _am_holz, Laschenstoss: _am_stoss,
+    Stuetzenfuss: _am_fuss}
 
 
 def katalog() -> Dict[str, Any]:

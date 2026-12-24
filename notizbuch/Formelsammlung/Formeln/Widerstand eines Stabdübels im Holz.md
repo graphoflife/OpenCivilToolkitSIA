@@ -1,5 +1,5 @@
 ---
-erzeugt: cf106420a5e5
+erzeugt: d35a3182a281
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.2.1.1, (88)"
@@ -19,7 +19,7 @@ $$
 | --- | --- | --- | --- |
 | $\eta_w$ | Beiwert der Holzfeuchte | – | Vorgabe |
 | $k_{red}$ | – | – | [[Beiwert mehrerer Stabdübel hintereinander]], Zwischenwert |
-| $\Sigma k_\beta$ | – | – | [[Hilfswerte aller Scherfugen, ein Blech]], [[Hilfswerte aller Scherfugen, mehrere Bleche]] |
+| $\Sigma k_\beta$ | – | – | [[Hilfswerte aller Scherfugen, ein Blech]], [[Hilfswerte aller Scherfugen, Holz an Holz]], [[Hilfswerte aller Scherfugen, mehrere Bleche]] |
 | $M_{u,k}$ | – | Nmm | [[Fliessmoment eines Stabdübels]] |
 | $f_{h,0,k}$ | – | N/mm² | [[Lochleibungsfestigkeit längs der Faser]] |
 | $d$ | Durchmesser der Stifte | mm | Vorgabe |

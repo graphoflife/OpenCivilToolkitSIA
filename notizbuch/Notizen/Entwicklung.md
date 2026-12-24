@@ -7,6 +7,30 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-24 · Verbindungen, fünfter Teil b) – der Laschenstoss
+
+Die erste Verbindung Holz an Holz: ein Stab, in der Länge gestossen, mit zwei
+Laschen aus Holz und Bolzen durch alle drei. Beispiel: C24 120 × 200 mm, Laschen
+von 60 mm, je Seite sechs Bolzen M16 4.6. Ein Bolzen trägt 11.4 kN, zusammen
+68 kN. Bei 50 kN Zug ist trotzdem das Holz der Laschen knapper als die Bolzen:
+der Zug nützt sie zu 31 % aus, die Biegung daraus zu 54 %.
+
+Warum so gebaut:
+
+- **Gerechnet ist eine Seite,** die andere ist gleich. V, N und M gelten in der
+  Mitte des Stosses.
+- **Eine Lasche sieht den Stoss von der anderen Seite:** ihr Hirnholz liegt
+  hinter den Bolzen. Darum gelten für sie dieselben Nachweise wie für den Stab,
+  mit der Hälfte der Kräfte und V in die andere Richtung.
+- **Holz an Holz** hat eigene Hilfswerte (Tabelle 41): das Seitenholz mit einem
+  Knick, das Mittelholz ohne. Es zählt der kleinere.
+- **Ein Nachweis geht jetzt durch alle Hölzer** einer Verbindung und nennt das,
+  das am wenigsten hält: «Eine Lasche: massgebend ist der Restquerschnitt …».
+- **Datenfassung 27:** dazu kommen der Laschenstoss und ein zweites Holz. Alte
+  Dateien rechnen gleich.
+
+---
+
 ## 2026-12-24 · Verbindungen, fünfter Teil a) – Bleche aussen am Holz
 
 Ein Holz zwischen zwei Blechen, mit Bolzen durch alles: einfacher zu bauen als

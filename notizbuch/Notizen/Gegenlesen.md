@@ -132,6 +132,9 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       «intaglio». Ein Dübel in der Böschung heisst jetzt en “pin”, it
       «perno», damit “dowel” und «spinotto» dem Stabdübel gehören.
 
+- [ ] **Lasche und Stoss** (2026-12-24): “splice plate” und “splice”,
+      «couvre-joint» und «aboutage», «coprigiunto» und «giunzione». Für Holz
+      möglich auch fr «éclisse», it «giunto».
 - [ ] **«Stift» für Stabdübel oder Bolzen** (2026-12-24): “fastener”, «tige»,
       «mezzo di unione». Gemeint ist der glatte Stift quer durch das Holz; fr
       möglich auch «organe d’assemblage». «Bleche aussen» heisst “outside

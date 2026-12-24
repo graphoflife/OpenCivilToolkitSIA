@@ -1,5 +1,5 @@
 ---
-erzeugt: 88ca97bf312e
+erzeugt: 538f64637714
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 4.2.9.3, (40) und (41)"
@@ -25,7 +25,7 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-\lambda_{rel,m} = \sqrt{\frac{f_{m,k}}{\sigma_{m,crit}}} = \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{112.8\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.461
+\lambda_{rel,m} = \sqrt{\frac{f_{m,k,\text{GL24h}}}{\sigma_{m,crit}}} = \sqrt{\frac{24\,\mathrm{N}/\mathrm{mm}^{2}}{112.8\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.461
 $$
 
 ## Gebraucht von

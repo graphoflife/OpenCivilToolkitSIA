@@ -2608,4 +2608,39 @@ SAETZE: Dict[str, str] = {
             "[Stab:A] of glued laminated [Holz:sg], 120 × 200 mm, between two [Blech:pl] of 8 mm, "
             "with six [Schraube:pl] M16 4.6. The [Schraube:pl] are the most critical: three in a "
             "row each carry less than one alone. Satisfied."),
+    "Dicke t_L": "Thickness t_L",
+    (
+        "Drei Bolzen übereinander und zwei hintereinander tragen Querkraft und Moment über den "
+        "Stoss. Stab und Laschen sind aus verschiedenem Holz. Erfüllt."):
+        (
+            "Three [Schraube:pl] above one another and two in a row carry [Querkraft:sg] and "
+            "[Moment:sg] across the splice. [Stab:Sg] and [Lasche:pl] are of different [Holz:sg]. "
+            "Satisfied."),
+    (
+        "Ein Stab, 120 × 200 mm, in der Länge gestossen: zwei Laschen von 80 mm und je Seite sechs"
+        " Bolzen M16. Die Kraft biegt die Laschen quer, darum sind sie dicker als der halbe Stab. "
+        "Erfüllt."):
+        (
+            "[Stab:A], 120 × 200 mm, spliced lengthwise: two [Lasche:pl] of 80 mm and six "
+            "[Schraube:pl] M16 on each side. The force bends the [Lasche:pl] sideways, so they are"
+            " thicker than half the [Stab:sg]. Satisfied."),
+    "Gestossener Balken": "Spliced [Balken:sg]",
+    "Holz der Laschen": "[Holz:Sg] of the [Lasche:pl]",
+    (
+        "Laschen von nur 30 mm. Die Bolzen halten, aber sie ziehen an der Innenseite der Laschen "
+        "und biegen sie: das Holz hält das nicht."):
+        (
+            "[Lasche:Pl] of only 30 mm. The [Schraube:pl] hold, but they pull at the inner face of"
+            " the [Lasche:pl] and bend them: the [Holz:sg] cannot take that."),
+    "Laschenstoss": "Splice with [Lasche:pl]",
+    "Zu dünne Laschen": "[Lasche:Pl] that are too thin",
+    "Zugstab mit Laschen": "Tension [Stab:sg] with [Lasche:pl]",
+    (
+        "Die Bolzen sitzen nur im unteren Teil des Balkens. Die Querkraft reisst Stab und Laschen "
+        "quer zur Faser auf: beide brauchen eine Verstärkung. Erfüllt."):
+        (
+            "The [Schraube:pl] sit only in the lower part of the [Balken:sg]. The [Querkraft:sg] "
+            "splits [Stab:sg] and [Lasche:pl] perpendicular to the grain: both need strengthening."
+            " Satisfied."),
+    "Stoss mit Verstärkung": "Splice with strengthening",
 }

@@ -236,6 +236,10 @@ WOERTER: Dict[str, Wort] = {
         "fillet weld", "fillet welds", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Lasche": Wort(
+        "splice plate", "splice plates", "",
+        quelle="gängige Fachsprache, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch, für Stahl wie für Holz"),
     "Stabdübel": Wort(
         "dowel", "dowels", "",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",

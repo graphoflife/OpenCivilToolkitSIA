@@ -9,7 +9,7 @@ import unittest
 
 from opencivil.projekt import Projekt
 from opencivil.verbindungen.mittel.stabduebel import (
-    Aussenlagen, Aussentrag, Bolzengroesse, Stift, blechanteil,
+    Aussenlagen, Aussentrag, Bolzengroesse, Lochwand, Stift, blechanteil,
 )
 from tests.test_verbindung_app import gerechnet, masse, staende, unfertig, urteile, zeichnung
 
@@ -27,8 +27,8 @@ def anschluss(sorte="GL24h", bolzen=None, felder=None, **kraefte):
 class TestBolzen(unittest.TestCase):
 
     def trag(self, dicke, f_uk=400e6, n=3):
-        return Aussentrag(Stift(Bolzengroesse.M16, f_uk), Aussenlagen(dicke), 380.0, False, n,
-                          0.115, 0.0)
+        return Aussentrag(Stift(Bolzengroesse.M16, f_uk), Aussenlagen(dicke),
+                          (Lochwand(16.0, 380.0, False, n, 0.115, 0.0),))
 
     def test_ein_bolzen_zwischen_zwei_blechen(self):
         """

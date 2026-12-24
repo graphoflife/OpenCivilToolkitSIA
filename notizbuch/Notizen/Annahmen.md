@@ -1816,6 +1816,21 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     er sich im Holz.
   - **Der Schlupf** im Loch steckt nicht im Verschiebungsmodul; die
     Herleitung nennt ihn.
+- Der Laschenstoss, nach Vorgabe, nicht nachgeschlagen – je prüfen; dazu, was
+  bei den Blechen aussen zu Bolzen und Löchern steht:
+  - **Die Laschen biegen sich quer:** die Bolzen ziehen an ihrer Innenseite.
+    Die Norm verlangt, es zu berücksichtigen (SIA 265:2012, 6.1.1.10), nennt
+    aber keinen Hebelarm; gerechnet ist die halbe Dicke, zusammen mit dem Zug
+    linear. Bei C24 bleiben so 37 % des Zugwiderstands.
+  - **Druck geht ganz über die Bolzen.** Dass die Stäbe in der Mitte
+    aufeinander drücken, zählt nicht.
+  - **Die Laschen bis zur Mitte des Stosses** rechnen mit dem Restquerschnitt,
+    auch wo keine Löcher mehr sind: sichere Seite.
+  - **Zwei verschiedene Hölzer:** die Abminderung für mehrere Bolzen
+    hintereinander ist die kleinere der beiden, das Verschiebungsmodul das des
+    leichteren Holzes.
+  - **Eine Verstärkung** gegen Querzug steckt in jedem der drei Hölzer mit
+    demselben Widerstand.
 - Der Stützenfuss, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Welche Fläche drückt:** Flansche und Steg, ringsum um
     c = t · √(f_yd / (3 · f)) breiter, höchstens bis an den Rand der Platte.

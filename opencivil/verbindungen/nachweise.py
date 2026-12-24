@@ -91,7 +91,8 @@ def summe(p: Protokoll, w: Zwischenwerte, name: str,
     vorlage = " + ".join(rf"\frac{{@E{i}}}{{@R{i}}}" for i in range(len(wirksam)))
     p.formel(eta, vorlage, {f"{z}{i}": wert for i, paar in enumerate(wirksam)
                             for z, wert in zip("ER", paar)},
-             titel=T("Beide zusammen, linear"), name="Ausnützung, linear zusammengezählt")
+             titel=(T("Beide zusammen, linear") if len(wirksam) == 2
+                    else T("Alle zusammen, linear")), name="Ausnützung, linear zusammengezählt")
     return Vergleich(eta, w.zahl("eins", "1", 1.0, stellen=0))
 
 

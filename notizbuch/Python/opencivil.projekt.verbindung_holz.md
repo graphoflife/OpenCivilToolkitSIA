@@ -1,5 +1,5 @@
 ---
-erzeugt: b2c955f5a7ad
+erzeugt: 11a8c6f3488d
 art: modul
 tags: [modul]
 ---
@@ -43,7 +43,7 @@ class BolzenbildEintrag(Beschreibung)
 
 Die Bolzen eines Anschlusses: welche, wie viele und wie sie stehen.
 
-- `VORGABEN = aussen.VORGABEN_BOLZEN`
+- `VORGABEN = mit_bolzen.VORGABEN_BOLZEN`
 - `groesse: Bolzengroesse = Bolzengroesse.M16`
 - `klasse: Festigkeitsklasse = Festigkeitsklasse.K4_6`
 - `reihen: int = bereich(2, heisst=T('Reihen übereinander'), ab=1, bis=20)`
@@ -59,7 +59,7 @@ Die Bolzen eines Anschlusses: welche, wie viele und wie sie stehen.
 class Holzteil(Artteil)
 ```
 
-Was die Masse eines Holzes an Blechen gemeinsam haben, wo auch immer die Bleche liegen.
+Was die Masse eines Holzes mit Stiften gemeinsam haben, womit auch immer es verbunden ist.
 
 #### Holzteil.stifte
 
@@ -162,6 +162,41 @@ def stifte(self) -> BolzenbildEintrag
 def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 ```
 
+### LaschenstossEintrag
+
+```python
+@dataclass
+class LaschenstossEintrag(Holzteil)
+```
+
+Die Masse eines Stosses mit zwei Laschen aus Holz, mit den Bolzen einer Seite.
+
+- `VORGABEN = stoss.VORGABEN_ANSCHLUSS`
+- `b: float = bereich(120.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `h: float = bereich(200.0, heisst=T('Höhe h'), einheit=MM, ueber=0.0)`
+- `feuchteklasse: Feuchteklasse = Feuchteklasse.EINS`
+- `u: float = bereich(0.0, heisst=T('Abstand u'), einheit=MM, ab=0.0)` – Von der Mitte des Stosses bis zum Hirnholz.
+- `t_L: float = bereich(60.0, heisst=T('Dicke t_L'), einheit=MM, ueber=0.0)`
+- `lage: Stiftlage = Stiftlage.MITTE`
+- `a_o: float = bereich(65.0, heisst=T('Abstand a_o'), einheit=MM, ueber=0.0)` – Von der Oberkante des Holzes zur obersten Reihe – nur mit eigener Lage gebraucht.
+- `verstaerkung: Verstaerkung = Verstaerkung.KEINE`
+- `R_90: float = bereich(10.0, heisst=T('Widerstand R_90'), einheit=KN, ueber=0.0)` – In jedem der Hölzer.
+- `datenblatt: str = ''` – Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt.
+- `bolzen: BolzenbildEintrag = teil(BolzenbildEintrag, heisst=T('Bolzen'))`
+
+#### LaschenstossEintrag.stifte
+
+```python
+@property
+def stifte(self) -> BolzenbildEintrag
+```
+
+#### LaschenstossEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
 
 ## Braucht
 
@@ -174,6 +209,8 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.holzende]]
+- [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]

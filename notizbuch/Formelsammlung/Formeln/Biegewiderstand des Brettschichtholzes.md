@@ -1,5 +1,5 @@
 ---
-erzeugt: 53ade4ec9631
+erzeugt: a8a9750af6aa
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 4.2.3.1, (14)"
@@ -27,7 +27,11 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-M_{y,Rd} = \eta_w \cdot k_h \cdot f_{m,d} \cdot W_y = 0.8 \cdot 1.041 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 4266.7\,\mathrm{cm}^{3} = 56.9\,\mathrm{kNm}
+\begin{aligned}
+  M_{y,Rd} &= \eta_w \cdot k_h \cdot f_{m,d,\text{GL24h}} \cdot W_y \\
+  &= 0.8 \cdot 1.041 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot 4266.7\,\mathrm{cm}^{3} \\
+  &= 56.9\,\mathrm{kNm}
+\end{aligned}
 $$
 
 ## Im Code

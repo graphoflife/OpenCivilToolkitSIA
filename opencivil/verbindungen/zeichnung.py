@@ -35,6 +35,9 @@ class Rolle(Enum):
     TRAEGER = "traeger"
     BLECH = "blech"
     HOLZ = "holz"
+    LASCHE = "lasche"
+    """Ein zweites Holz, das vor dem ersten liegt."""
+
     SCHLITZ = "schlitz"
     BETON = "beton"
     MOERTEL = "moertel"

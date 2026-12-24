@@ -395,7 +395,7 @@ class TestAngabengruppen(unittest.TestCase):
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
                           "Grundwasser", "Holz", "Kern «Kern aus vier Wänden»",
-                          "Knotenblech und Naht", "Last am Kopf", "Mörtel und Beton", "Nachweis", "Ort", "Pfahl",
+                          "Knotenblech und Naht", "Laschen", "Last am Kopf", "Mörtel und Beton", "Nachweis", "Ort", "Pfahl",
                           "Platte und Naht", "Pressung in der Sohle",
                           "Querkraft am Fuss", "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
@@ -669,6 +669,9 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"verbindung.j8.{n}" for n in (
                 "b", "h", "u", "t", "e_x", "e_z", "d", "f_uk", "reihen", "spalten", "a_1", "a_2",
                 "a_3", "eta_w")),
+            *(f"verbindung.j9.{n}" for n in (
+                "b", "h", "u", "t_L", "d", "f_uk", "reihen", "spalten", "a_1", "a_2", "a_3",
+                "eta_w")),
             *(f"grundbruch.{g}.{n}" for g in ("g2", "g3") for n in (
                 "phi_k", "gamma_phi", "c_k", "gamma_c", "gamma", "gamma_g", "b", "t",
                 "alpha", "t1", "beta", "q_Ed", "delta_faktor", "gamma_R")),

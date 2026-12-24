@@ -51,7 +51,7 @@ BOLZEN = {
     ],
 }
 
-#: Was an einem Holz an Blechen wirkt.
+#: Was am Gelenk eines Holzes an Blechen wirkt.
 KOMBINATIONEN_AM_HOLZ = {
     "zeilen": [
         [T("Was"), T("je Kombination die Bemessungswerte am Gelenk")],
@@ -310,6 +310,36 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
         "kombinationen": KOMBINATIONEN_AM_HOLZ,
+    },
+    "laschenstoss": {
+        "holz": {
+            "zeilen": [
+                [T("Mitte des Stosses"), T("dort gelten V, N und M. Bis zu den Bolzen kommt das Moment "
+                                           "V · z dazu. Gerechnet ist eine Seite, die andere ist "
+                                           "gleich")],
+                *HOLZENDE["zeilen"][1:],
+            ],
+        },
+        "laschen": {
+            "zeilen": [
+                [T("Was"), T("zwei gleiche Laschen aus Holz, so hoch wie der Stab, je eine auf jeder "
+                             "Seite. Jede bekommt die Hälfte")],
+                [T("Üblich"), T("je halb so dick wie der Stab. Unter Zug braucht es oft mehr: die "
+                                "Bolzen ziehen an der Innenseite der Lasche und biegen sie")],
+            ],
+        },
+        "bolzen": BOLZEN,
+        "abstaende": STIFTABSTAENDE,
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte in der Mitte des Stosses")],
+                ["V", T("die Querkraft, positiv, wenn sie mit dem Hebelarm z Zug unten macht")],
+                ["N", T("die Normalkraft, Zug ist positiv. Auch ein Druck geht ganz über die Bolzen, "
+                        "nicht von Stab zu Stab")],
+                ["M", T("ein Moment, positiv mit Zug unten")],
+                KOMBINATIONEN_AM_HOLZ["zeilen"][-1],
+            ],
+        },
     },
     "stuetzenfuss": {
         "platte": {

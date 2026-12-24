@@ -1,5 +1,5 @@
 ---
-erzeugt: 8be92b4e02a5
+erzeugt: 9bfe6d37fe27
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 3.3.2; 3.4.2.2"
@@ -25,7 +25,7 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-\eta f_{v,d} = \eta_w \cdot f_{v,d} = 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} = 1.44\,\mathrm{N}/\mathrm{mm}^{2}
+\eta f_{v,d} = \eta_w \cdot f_{v,d,\text{GL24h}} = 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} = 1.44\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 ## Im Code

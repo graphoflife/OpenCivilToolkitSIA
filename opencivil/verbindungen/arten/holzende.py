@@ -2,11 +2,10 @@
 opencivil/verbindungen/arten/holzende.py -- was das Ende eines Holzes mit Stiften gemeinsam hat.
 
 VERANTWORTUNG:
-Ein Holz, das Stabdübel oder Bolzen an Bleche hängen: die Wahlen, die Zahlen
-seiner Abstände und des Holzes, die Form ohne die Lage der Bleche
-(:class:`Holzende`) und das Bauteil im Rechenwerk
-(:class:`Holzverbindung`). Wo die Bleche liegen, sagt die Art: in Schlitzen
-(:mod:`.schlitzblech`) oder aussen (:mod:`.aussenbleche`).
+Ein Holz, das an Stabdübeln oder Bolzen hängt: die Wahlen, die Zahlen seiner
+Abstände und des Holzes, die Form (:class:`Holzende`) und das Bauteil im
+Rechenwerk (:class:`Holzverbindung`). Womit es verbunden ist, sagen die Arten:
+mit Blechen (:mod:`.holz_an_blech`) oder mit Laschen (:mod:`.laschenstoss`).
 
 DIE KRÄFTE:
 V, N und M gelten am Gelenk, dem Punkt auf der Achse des Holzes, an dem es
@@ -17,8 +16,7 @@ verlangt es die Norm: äussere Ausmitten stecken nicht in ihren Werten
 
 DIE FORM:
 x ab dem Gelenk in das Holz hinein, z ab seiner Achse nach oben. In x folgen
-u bis zum Hirnholz, a_3 bis zur ersten Spalte, a_1 je Spalte und e_x bis zum
-Ende der Bleche.
+u bis zum Hirnholz, a_3 bis zur ersten Spalte und a_1 je Spalte.
 
 EINHEITEN:
 SI-Basis.
@@ -26,10 +24,9 @@ SI-Basis.
 
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
 from types import SimpleNamespace
-from typing import Any, ClassVar, Dict, List, Sequence
+from typing import Any, Callable, Dict, List, Sequence
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import (
@@ -41,26 +38,17 @@ from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld
 from opencivil.core.wahl import Wahl
 from opencivil.material.holz import HOLZSORTEN, TABELLE_4, Feuchteklasse, Holzart
-from opencivil.verbindungen import nachweise as am_blech, nachweise_holz as am_holz
-from opencivil.verbindungen.bausteine import (
-    Bausteine, Blechschnitt, Holzanschluss, Lochblech, Schraubengruppe, Wirkung, am_gelenk,
-    risse_am_ende,
-)
+from opencivil.verbindungen.bausteine import Bausteine, Holzanschluss, Wirkung
 from opencivil.verbindungen.bauteil import (
     Kraftspalte, Verbindung, Verbindungsbefund, Verbindungskombination,
 )
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild
 from opencivil.verbindungen.mittel.stabduebel import (
-    TABELLE_20, TABELLE_21, Stift, Stiftgroesse, blechanteil,
-    verschiebungsmodul,
+    TABELLE_20, TABELLE_21, Stift, Stiftgroesse, verschiebungsmodul,
 )
 
 REFERENZ_AUSMITTE = "SIA 265:2012, 6.1.1.10"
 REFERENZ_FACHWERK = "SIA 265:2012, 5.3.6.2.2"
-
-#: So viele Lochdurchmesser bis zum Rand des Blechs, mindestens (nach Vorgabe,
-#: wie bei den Schrauben des Stahlbaus).
-BLECHRAND = 1.4
 
 #: Unter diesem Abstand gelten zwei Masse als gleich, m.
 TOLERANZ = 1e-9
@@ -121,11 +109,16 @@ def abstandsfelder(groesse: Stiftgroesse, abstaende: Abstandswahl) -> List[Feld]
 
 def holzfelder(lage: Stiftlage, verstaerkung: Verstaerkung) -> List[Feld]:
     """Das Holz, wo das Gelenk liegt, und was von den Wahlen dazukommt."""
+    return querschnitt_und(
+        Feld("u", "u", MM, T("Vom Gelenk bis zum Hirnholz"), 0,
+             beschriftung=T("Gelenk bis Hirnholz"), schritt=5,
+             hinweis=T("Das Gelenk ist der Punkt, an dem V, N und M gelten")), lage, verstaerkung)
+
+
+def querschnitt_und(u: Feld, lage: Stiftlage, verstaerkung: Verstaerkung) -> List[Feld]:
+    """Breite und Höhe, der Abstand ``u`` der Art, und was von den Wahlen dazukommt."""
     felder = [Feld("b", "b", MM, T("Breite des Holzes"), 0, beschriftung=T("Breite"), schritt=20),
-              Feld("h", "h", MM, T("Höhe des Holzes"), 0, beschriftung=T("Höhe"), schritt=20),
-              Feld("u", "u", MM, T("Vom Gelenk bis zum Hirnholz"), 0,
-                   beschriftung=T("Gelenk bis Hirnholz"), schritt=5,
-                   hinweis=T("Das Gelenk ist der Punkt, an dem V, N und M gelten"))]
+              Feld("h", "h", MM, T("Höhe des Holzes"), 0, beschriftung=T("Höhe"), schritt=20), u]
     if lage is Stiftlage.EIGENE:
         felder.append(Feld("a_o", "a_o", MM, T("Von der Oberkante des Holzes zur obersten Reihe"),
                            0, beschriftung=T("Ab Oberkante"), schritt=5))
@@ -136,14 +129,6 @@ def holzfelder(lage: Stiftlage, verstaerkung: Verstaerkung) -> List[Feld]:
     return felder
 
 
-def randfelder() -> List[Feld]:
-    """Die Ränder der Bleche."""
-    return [Feld("e_x", "e_x", MM, T("Randabstand im Blech zu seinem Ende"), 0,
-                 beschriftung=T("Ende des Blechs"), schritt=5),
-            Feld("e_z", "e_z", MM, T("Randabstand im Blech oben und unten"), 0,
-                 beschriftung=T("Rand oben, unten"), schritt=5)]
-
-
 # ===========================================================================
 # Die Form
 # ===========================================================================
@@ -151,7 +136,7 @@ def randfelder() -> List[Feld]:
 
 @dataclass(frozen=True)
 class Holzende:
-    """Die Masse des Anschlusses in m -- wo die Bleche liegen, sagt die Art."""
+    """Die Masse des Anschlusses in m -- womit das Holz verbunden ist, sagt die Art."""
 
     stift: Stift
     bild: Schraubenbild
@@ -160,9 +145,6 @@ class Holzende:
     h: float
     u: float
     a_3: float
-    t: float
-    e_x: float
-    e_z: float
     a_o: Any
     """Von der Oberkante des Holzes zur obersten Reihe -- ``None``: in der Mitte."""
 
@@ -174,16 +156,13 @@ class Holzende:
 
     verstaerkt: bool
 
-    BLECH: ClassVar[str] = ""
-    """Wie ein Blech in den Nachweisen heisst."""
-
     @staticmethod
     def gemeinsam(w: SimpleNamespace, zahl: Any) -> Dict[str, Any]:
         """Was jede Art gleich liest: aus den Wahlen ``w`` und je Feld seiner Zahl in SI."""
         return dict(
             bild=Schraubenbild(round(zahl("reihen")), round(zahl("spalten")), zahl("a_2"),
                                zahl("a_1")),
-            **{k: zahl(k) for k in ("b", "h", "u", "a_3", "t", "e_x", "e_z")},
+            **{k: zahl(k) for k in ("b", "h", "u", "a_3")},
             a_o=zahl("a_o") if w.lage is Stiftlage.EIGENE else None,
             quer=w.quer, zug=w.zug, verstaerkt=w.verstaerkung is Verstaerkung.EIGENE)
 
@@ -210,16 +189,6 @@ class Holzende:
     def rand_unten(self) -> float:
         return self.h / 2.0 + self.versatz - self.bild.hoehe / 2.0
 
-    @property
-    def h_p(self) -> float:
-        """Die Höhe der Bleche."""
-        return self.bild.hoehe + 2.0 * self.e_z
-
-    @property
-    def blech_x(self) -> List[float]:
-        """Die Mitte jedes Blechs in der Breite des Holzes, ab seiner Mitte."""
-        raise NotImplementedError
-
     # -- Ob sie geht --------------------------------------------------------
 
     def zu_klein(self) -> Dict[str, float]:
@@ -229,10 +198,8 @@ class Holzende:
         """
         d, m = self.stift.groesse.d, self.stift.groesse.mindest
         rand = m.a_4 if self.quer else 3.0 * d
-        am_blech_ab = BLECHRAND * self.stift.d_0 * 1e3
         grenzen = {"a_3": (self.a_3, m.a_3 if self.zug else 5.0 * d),
-                   "a_o": (self.rand_oben, rand), "a_u": (self.rand_unten, rand),
-                   "e_x": (self.e_x, am_blech_ab), "e_z": (self.e_z, am_blech_ab)}
+                   "a_o": (self.rand_oben, rand), "a_u": (self.rand_unten, rand)}
         if self.bild.spalten > 1:
             grenzen["a_1"] = (self.bild.p_2, m.a_1)
         if self.bild.reihen > 1:
@@ -244,11 +211,8 @@ class Holzende:
         """Was nicht zusammenpasst, je ein Satz."""
         mm = 1e3
         saetze = []
-        for kurz, ab in self.zu_klein().items():
-            if kurz in ("e_x", "e_z"):
-                saetze.append(T("Der Abstand {zeichen} im Blech ist zu klein: mindestens {ab:.0f} "
-                                "mm.", zeichen=kurz, ab=math.ceil(ab * mm - 1e-6)))
-            elif kurz in ("a_o", "a_u"):
+        for kurz, ab in Holzende.zu_klein(self).items():
+            if kurz in ("a_o", "a_u"):
                 ist = self.rand_oben if kurz == "a_o" else self.rand_unten
                 vorlage = {"ist": ist * mm, "ab": ab * mm, "stelle": normstelle(TABELLE_20)}
                 saetze.append(
@@ -267,41 +231,28 @@ class Holzende:
 
     def nicht_geprueft(self) -> Sequence[str]:
         """Was diese Verbindung nicht prüft, je ein Satz."""
-        return (T("Wie die Bleche auf der anderen Seite befestigt sind."),
-                T("Das Holz neben dem Anschluss, auch sein Knicken und Kippen."),
-                T("Das Knicken der Bleche unter Druck."),
+        return (T("Das Holz neben dem Anschluss, auch sein Knicken und Kippen."),
                 T("In einem Fachwerk, das mit Gelenken gerechnet ist, die Abminderung für die "
                   "Biegung der Stäbe ({stelle}).", stelle=normstelle(REFERENZ_FACHWERK)),
                 T("Ermüdung, Erdbeben und Brand."))
 
     # -- Für die Nachweise --------------------------------------------------
 
-    def bausteine(self, holzart: Holzart) -> Bausteine:
-        blech = Lochblech(self.BLECH, "p", "blech", self.t, self.e_x, self.e_z,
-                          risse_am_ende(self.bild, self.e_x, self.h_p, self.bild.hoehe + self.e_z),
-                          hoehe=self.h_p)
-        return Bausteine(
-            gruppen=(Schraubengruppe(self.stift, self.bild, (blech,)),),
-            schnitte=(Blechschnitt("blech", self.t, self.h_p),),
-            holz=Holzanschluss(self.stift, self.bild, self.lagen, self.h, self.versatz, self.a_3,
-                               laubholz=holzart is Holzart.LAUBHOLZ,
-                               brettschicht=holzart is Holzart.BRETTSCHICHTHOLZ,
-                               verstaerkt=self.verstaerkt))
+    def holz(self, holzart: Holzart, **eigen: Any) -> Holzanschluss:
+        """Der Baustein eines der Hölzer -- alle haben dieselben Stifte und dieselbe Höhe."""
+        return Holzanschluss(self.stift, self.bild, h=self.h, versatz=self.versatz, a_3=self.a_3,
+                             laubholz=holzart is Holzart.LAUBHOLZ,
+                             brettschicht=holzart is Holzart.BRETTSCHICHTHOLZ,
+                             verstaerkt=self.verstaerkt, **eigen)
+
+    def bausteine(self, holzart: Callable[[str], Holzart]) -> Bausteine:
+        """Woraus sie besteht -- ``holzart`` je Rolle eines Holzes."""
+        raise NotImplementedError
 
     def kraefte(self, k: Verbindungskombination) -> Schnittkraefte:
         """V, N und M im Schwerpunkt aller Stifte."""
         V, N = k.V.si, k.N.si
         return Schnittkraefte(N, V, k.M.si + V * self.z + N * self.versatz)
-
-    def wirkung(self, k: Verbindungskombination, je_blech: float) -> Wirkung:
-        """
-        Dasselbe, und was davon das Blech mit dem Anteil ``je_blech`` bekommt:
-        in seinen Löchern und am Gelenk.
-        """
-        s = self.kraefte(k)
-        schrauben, naht = (Schnittkraefte(*(je_blech * x for x in teil))
-                           for teil in (s, s._replace(M=k.M.si + k.N.si * self.versatz)))
-        return Wirkung((schrauben,), naht, am_gelenk(schrauben, naht), holz=s)
 
 
 # ===========================================================================
@@ -310,10 +261,10 @@ class Holzende:
 
 
 class Holzverbindung(Verbindung):
-    """Ein Holz an Blechen -- ``stoffe`` je Rolle: ``holz`` und ``blech``."""
+    """Ein Holz an Stabdübeln oder Bolzen -- die Rolle seines Stoffs ist ``holz``."""
 
     WAHLEN = ("groesse", "abstaende", "lage", "verstaerkung", "quer", "zug")
-    MASSE = ("b", "h", "reihen", "spalten", "a_1", "a_2", "a_3", "t")
+    MASSE = ("b", "h", "reihen", "spalten", "a_1", "a_2", "a_3")
     KRAEFTE = (
         Kraftspalte(Mathe(r"V_{Ed}\ [\mathrm{kN}]"), lambda w: w.holz.V),
         Kraftspalte(Mathe(r"N_{Ed}\ [\mathrm{kN}]"), lambda w: w.holz.N),
@@ -344,26 +295,23 @@ class Holzverbindung(Verbindung):
                                                T("Beiwerte und Durchmesser"),
                                                Groesse(zahl, feld.einheit)))
 
-    @property
-    def holzart(self) -> Holzart:
-        return HOLZSORTEN[self.stoffe["holz"].sorte].art
+    HEBELARM = T("Hebelarm vom Gelenk zu den Stiften")
+    STEIFIGKEIT = T("Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im "
+                    "Balkensystem")
+
+    def holzart(self, rolle: str) -> Holzart:
+        return HOLZSORTEN[self.stoffe[rolle].sorte].art
 
     def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None:
         f: Holzende = b.form
         b.bausteine = f.bausteine(self.holzart)
-        rho_k = e.g("rho_k_holz").si
-        alle = [am_holz.stifttrag(b.bausteine.holz, rho_k, k)
-                for kombination in self.kombinationen
-                for k in f.bild.kraefte(f.kraefte(kombination)) if k.F > am_blech.NICHTS]
-        b.je_blech = blechanteil(f.lagen, alle) if alle else 1.0 / f.lagen.bleche
-        b.wirkungen = {k.kennung: f.wirkung(k, b.je_blech) for k in self.kombinationen}
+        b.wirkungen = {k.kennung: Wirkung((), Schnittkraefte(0.0, 0.0, 0.0), (),
+                                          holz=f.kraefte(k)) for k in self.kombinationen}
         b.hinweise = self._hinweise(f)
 
-    def _hinweise(self, f: Holzende) -> List[str]:
+    def _hinweise(self, f: Any) -> List[str]:
         """Was auffällt, ohne ein Nachweis zu sein."""
         saetze = []
-        if min(f.rand_oben, f.rand_unten) < f.e_z - TOLERANZ:
-            saetze.append(T("Das Blech ist höher als das Holz und steht daraus vor."))
         if f.verstaerkt and not self.datenblatt.strip():
             saetze.append(T("Zum Widerstand der Verstärkung fehlt noch, woher er kommt."))
         return saetze
@@ -379,7 +327,7 @@ class Holzverbindung(Verbindung):
                  else r"@u + @a",
                  {"u": e["u"], "a": e["a_3"],
                   **({"n": n_2, "b": e["a_1"]} if f.bild.spalten > 1 else {})},
-                 titel=T("Hebelarm vom Gelenk zu den Stiften"), referenz=REFERENZ_AUSMITTE,
+                 titel=self.HEBELARM, referenz=REFERENZ_AUSMITTE,
                  name="Hebelarm am Schlitzblech")
         if abs(f.versatz) > TOLERANZ:
             p.text(T("Die Stifte sitzen {versatz:.0f} mm neben der Achse des Holzes: eine "
@@ -401,19 +349,23 @@ class Holzverbindung(Verbindung):
     def _steifigkeit_schreiben(self, f: Holzende, e: Eingaben, p: Protokoll,
                                w: Zwischenwerte) -> None:
         eta = self.feuchteklasse.eta_w_steif
-        je = verschiebungsmodul(self.groesse.d, e.g("rho_k_holz").si)
+        rolle = min((h.rolle for h in f.bausteine(self.holzart).stifte.hoelzer),
+                    key=lambda r: e.g(f"rho_k_{r}").si)
+        beiwert = 3 if f.lagen.bleche == 0 else 6
+        je = verschiebungsmodul(self.groesse.d, e.g(f"rho_k_{rolle}").si, beiwert)
         K_1 = w.wert("K_1", "K_{ser,1}", Groesse(je, N_PRO_MM), 0)
-        p.formel(K_1, r"6 \cdot \sqrt{@r} \cdot \left(@d\right)^{1.7}",
-                 {"r": e["rho_k_holz"], "d": e["d"]},
+        p.formel(K_1, rf"{beiwert} \cdot \sqrt{{@r}} \cdot \left(@d\right)^{{1.7}}",
+                 {"r": e[f"rho_k_{rolle}"], "d": e["d"]},
                  empirisch={"r": KG_PRO_M3, "d": MM},
                  titel=T("Verschiebungsmodul je Stift und Fuge, längs der Faser"),
-                 referenz=TABELLE_21, name="Verschiebungsmodul eines Stabdübels, Stahl–Holz")
+                 referenz=TABELLE_21,
+                 name=("Verschiebungsmodul eines Stifts, Holz–Holz" if beiwert == 3
+                       else "Verschiebungsmodul eines Stabdübels, Stahl–Holz"))
         n, fugen = w.zahl("n", "n", f.bild.anzahl, stellen=0), w.zahl("p", "p", f.lagen.fugen,
                                                                       stellen=0)
         K = w.wert("K_ser", "K_{ser}", Groesse.aus_si(eta * f.bild.anzahl * f.lagen.fugen * je * 1e3,
                                                       MN_PRO_M), 1)
         p.formel(K, r"@e \cdot @n \cdot @p \cdot @K",
                  {"e": w.zahl("eta_K", r"\eta_{w}", eta, stellen=2), "n": n, "p": fugen, "K": K_1},
-                 titel=T("Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im "
-                         "Balkensystem"), referenz=TABELLE_21,
+                 titel=self.STEIFIGKEIT, referenz=TABELLE_21,
                  name="Verschiebungsmodul eines Anschlusses mit Stabdübeln")

@@ -242,7 +242,7 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       am Knotenblech mit den Winkelprofilen, die kurze Stirnplatte, die
       Ausklinkung und der Winkelanschluss; später noch ein Stab, der ans
       Knotenblech geschweisst ist. Von Teil 5, Holz, stehen die Bleche
-      aussen mit Bolzen (2026-12-24); es fehlen Laschenstoss, gekreuzte
+      aussen mit Bolzen und der Laschenstoss (2026-12-24); es fehlen gekreuzte
       Hölzer, Querdruck, Versatz und ausgeklinktes Auflager. Danach: 6 Stützenfuss mit Moment, Betonierfuge,
       Holz auf Beton; 7 Rahmenknoten, Stösse, biegesteife Stirnplatte;
       8 Vollgewindeschrauben, Nägel, Balkenschuhe; 9 Ankerplatte, Konsole,

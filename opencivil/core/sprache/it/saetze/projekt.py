@@ -2603,4 +2603,39 @@ SAETZE: Dict[str, str] = {
             "[Stab:Un] in [Holz:sg] lamellare, 120 × 200 mm, tra due [Blech:pl] di 8 mm, con sei "
             "[Schraube:pl] M16 4.6. I più critici sono [Schraube:i]: tre in fila portano ciascuno "
             "meno di uno solo. Soddisfatto."),
+    "Dicke t_L": "Spessore t_L",
+    (
+        "Die Bolzen sitzen nur im unteren Teil des Balkens. Die Querkraft reisst Stab und Laschen "
+        "quer zur Faser auf: beide brauchen eine Verstärkung. Erfüllt."):
+        (
+            "[Schraube:I] si trovano solo nella parte inferiore [Balken:del]. [Querkraft:Il] fende"
+            " [Stab:sg] e [Lasche:pl] perpendicolarmente alla fibratura: entrambi hanno bisogno di"
+            " un rinforzo. Soddisfatto."),
+    (
+        "Drei Bolzen übereinander und zwei hintereinander tragen Querkraft und Moment über den "
+        "Stoss. Stab und Laschen sind aus verschiedenem Holz. Erfüllt."):
+        (
+            "Tre [Schraube:pl] sovrapposti e due in fila trasmettono [Querkraft:sg] e [Moment:sg] "
+            "attraverso la giunzione. [Stab:Sg] e [Lasche:pl] sono di [Holz:pl] diversi. "
+            "Soddisfatto."),
+    (
+        "Ein Stab, 120 × 200 mm, in der Länge gestossen: zwei Laschen von 80 mm und je Seite sechs"
+        " Bolzen M16. Die Kraft biegt die Laschen quer, darum sind sie dicker als der halbe Stab. "
+        "Erfüllt."):
+        (
+            "[Stab:Un], 120 × 200 mm, giuntata in lunghezza: due [Lasche:pl] da 80 mm e sei "
+            "[Schraube:pl] M16 per lato. La forza inflette [Lasche:i] lateralmente, perciò sono "
+            "più spessi della metà [Stab:del]. Soddisfatto."),
+    "Gestossener Balken": "[Balken:Sg] giuntata",
+    "Holz der Laschen": "[Holz:Sg] [Lasche:dei]",
+    (
+        "Laschen von nur 30 mm. Die Bolzen halten, aber sie ziehen an der Innenseite der Laschen "
+        "und biegen sie: das Holz hält das nicht."):
+        (
+            "[Lasche:Pl] di soli 30 mm. [Schraube:I] tengono, ma tirano sulla faccia interna "
+            "[Lasche:dei] e li inflettono: [Holz:il] non resiste."),
+    "Laschenstoss": "Giunzione con [Lasche:pl]",
+    "Stoss mit Verstärkung": "Giunzione con rinforzo",
+    "Zu dünne Laschen": "[Lasche:Pl] troppo sottili",
+    "Zugstab mit Laschen": "[Stab:Sg] tesa con [Lasche:pl]",
 }

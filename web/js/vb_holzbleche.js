@@ -1,7 +1,8 @@
 /**
- * vb_holzbleche.js -- die Kacheln eines Holzes an Blechen, in Schlitzen mit
- * Stabdübeln oder aussen mit Bolzen: das Holz mit Feuchteklasse, Lage und
- * Verstärkung, die Stifte, ihre Abstände, die Bleche.
+ * vb_holzbleche.js -- die Kacheln eines Holzes mit Stiften: an Blechen in
+ * Schlitzen mit Stabdübeln, zwischen Blechen aussen oder Laschen mit Bolzen.
+ * Je das Holz mit Feuchteklasse, Lage und Verstärkung, die Stifte, ihre
+ * Abstände und die Bleche oder Laschen.
  *
  * Felder, Gruppen und Zeichen kommen aus dem Kern (`katalog.vorgaben`,
  * opencivil/verbindungen/arten/holzende.py).
@@ -21,13 +22,15 @@ const kurztext = (s, stifte, groesse) => `${s.b} × ${s.h}, ${stifte.reihen * st
 export const schlitzblechKurztext = ({ schlitzblech: s }) => kurztext(s, s.stabduebel, `⌀${s.stabduebel.groesse}`);
 export const aussenblecheKurztext = ({ aussenbleche: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
 
+export const laschenstossKurztext = ({ laschenstoss: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
+
 /** Woher der Widerstand der Verstärkung kommt: freier Text, er steht in der Herleitung. */
 const datenblatt = (s, setzen) => feld(t('Quelle'), el('input', {
   type: 'text', value: s.datenblatt, title: t('Produkt und Datenblatt, aus denen der Widerstand kommt'),
   on: { change: (ereignis) => setzen(ereignis.target.value) },
 }), '');
 
-/** Was beide Arten teilen: ihre Gruppen, das Setzen eines Felds und die Kachel des Holzes. */
+/** Was die Arten teilen: ihre Gruppen, das Setzen eines Felds und die Kachel des Holzes. */
 function holzende(art, e, aendern) {
   const s = e[art];
   const amAnschluss = (veraenderer) => aendern((x) => veraenderer(x[art]));
@@ -40,7 +43,7 @@ function holzende(art, e, aendern) {
   const stahl = materialwahl('verbindung', e, 'stahl_blech', {
     text: t('Baustahl'), titel: t('Der Stahl der Bleche'), setzen: (w) => aendern((x) => { x.stahl_blech = w; }),
   });
-  const holzkachel = () => gruppenkapitel(anschluss, 'Holz', {
+  const holzkachel = (gruppe = 'Holz') => gruppenkapitel(anschluss, gruppe, {
     zeichen: 'vb-holz', hilfe: hilfe('holz'), werte: ['b', 'h'], fehlt: holz.fehlt,
     vor: [
       holz.zeile,
@@ -125,6 +128,24 @@ export function aussenblecheKacheln(e, aendern) {
       zeichen: 'vb-aussenbleche', hilfe: hilfe('bleche'), wort: '2 ×', werte: ['t'], fehlt: stahl.fehlt,
       vor: [stahl.zeile],
     }),
+  ];
+  anschluss.vollstaendig();
+  return kacheln;
+}
+
+/** Die Kacheln eines Stosses mit zwei Laschen aus Holz. */
+export function laschenstossKacheln(e, aendern) {
+  const { s, amAnschluss, anschluss, hilfe, holzkachel } = holzende('laschenstoss', e, aendern);
+  const laschen = materialwahl('verbindung', e, 'holz_2', {
+    text: t('Holz'), titel: t('Das Holz der Laschen'), setzen: (w) => aendern((x) => { x.holz_2 = w; }),
+  });
+  const kacheln = [
+    holzkachel('Stab'),
+    gruppenkapitel(anschluss, 'Laschen', {
+      zeichen: 'vb-laschen', hilfe: hilfe('laschen'), wort: '2 ×', werte: ['t_L'], fehlt: laschen.fehlt,
+      vor: [laschen.zeile],
+    }),
+    ...bolzenkacheln(s.bolzen, (veraenderer) => amAnschluss((x) => veraenderer(x.bolzen)), hilfe),
   ];
   anschluss.vollstaendig();
   return kacheln;

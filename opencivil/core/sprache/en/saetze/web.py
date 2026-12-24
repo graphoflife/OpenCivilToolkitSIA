@@ -592,4 +592,12 @@ SAETZE: Dict[str, str] = {
         "One fastener receives most in “{name}”: {F}, with {M} in all of them together.",
     "Der Hebelarm vom Gelenk zu den Stiften ist {z}.":
         "The [Hebelarm:sg] from the [Gelenk:sg] to the fasteners is {z}.",
+    "Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen auf einer Seite.":
+        "[Schraube:A] takes the most in “{name}”: {F}, with {M} in all on one side.",
+    (
+        "Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu den Bolzen "
+        "ist {z}."):
+        (
+            "The right half of the splice is shown. The [Hebelarm:sg] from its middle to the "
+            "[Schraube:pl] is {z}."),
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: ada9c04cb181
+erzeugt: eb92c543cb25
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.4.3, Tabelle 18"
@@ -37,11 +37,14 @@ $$
 - [[Holzdicke für vollen Widerstand]]
 - [[Lochleibungsfestigkeit quer zur Faser]]
 - [[Lochleibungsfestigkeit schräg zur Faser]]
+- [[Mittelholz an Holz, volle Dicke]]
+- [[Seitenholz an Holz, volle Dicke]]
+- [[Verhältnis der Lochleibungsfestigkeiten zweier Hölzer]]
 - [[Widerstand eines Stabdübels im Holz]]
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.stabduebel#stifttrag_schreiben|stifttrag_schreiben]]
+- [[opencivil.verbindungen.mittel.stabduebel#_lochleibung_schreiben|_lochleibung_schreiben]]
 
 ## Themen
 

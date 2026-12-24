@@ -1,5 +1,5 @@
 ---
-erzeugt: 4d8cad8e7ae7
+erzeugt: af97f9991ff6
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -62,18 +62,18 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Verbindungen**
 
-- [[Verbindungen]] · 33
+- [[Verbindungen]] · 34
 - [[Abscheren der Schrauben]] · 6
 - [[Lochleibung]] · 7
 - [[Riss durch die Löcher]] · 10
 - [[Spannung im Blech]] · 4
 - [[Kehlnaht]] · 6
 - [[Stabdübel im Holz]] · 18
-- [[Holz im Anschluss]] · 10
+- [[Holz im Anschluss]] · 13
 - [[Druck unter der Fussplatte]] · 5
 - [[Querkraft am Fuss]] · 6
 - [[Kehlnähte am Fuss]] · 8
-- [[Bolzen im Holz]] · 13
+- [[Bolzen im Holz]] · 21
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 - [[Querzug im Holz]] · 3
@@ -189,10 +189,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ausmitte einer Wand unter Querlast]]
 - [[Ausmitte in der Fuge einer Schwergewichtsmauer]] · $e$
 - [[Ausmitte, bezogen auf den Kern des Rechtecks]] · $\eta_K$
-- [[Ausnützung, linear zusammengezählt]] · $\eta_{w,net}$
+- [[Ausnützung, linear zusammengezählt]] · $\eta_{net}$
 - [[Ausnutzungsgrad einer Wand aus Mauerwerk im Brand]] · $\eta_{fi}$
 - [[Ausreissen aus Brettschichtholz, auf Abscheren]] · $R_{v,d}$
 - [[Ausreissen aus dem Holz, auf Zug]] · $R_{t,d}$
+- [[Ausreissen aus Vollholz, auf Abscheren]] · $R_{v,d}$
 - [[Ausreissen eines Blocks]] · $R_{Rd,w,b}$
 - [[Äusserer Widerstand auf Druck]] · $R_{a,k}$
 - [[Äusserer Widerstand auf Zug]] · $R_{a,k,Z}$
@@ -285,6 +286,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Biegewiderstand bis zum ersten Fliessen]] · $M_{y,Rd}^{+}$
 - [[Biegewiderstand der Flansche eines I-Profils]] · $M_{K,Rd}$
 - [[Biegewiderstand des Brettschichtholzes]] · $M_{y,Rd}$
+- [[Biegewiderstand einer Lasche quer]] · $M_{q,Rd}$
 - [[Biegewiderstand eines Holzquerschnitts]] · $M_{z,Rd}$
 - [[Biegewiderstand eines Restquerschnitts aus Holz]] · $M_{Rd}$
 - [[Biegewiderstand im Stützstreifen]] · $m_{Rd,x}$
@@ -484,8 +486,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Hilfswert eines dünnen Seitenholzes]] · $k_{\beta,1}$
 - [[Hilfswert eines Holzes zwischen zwei Blechen]] · $k_\beta$
 - [[Hilfswert eines Mittelholzes]] · $k_{\beta,2}$
+- [[Hilfswert eines Mittelholzes an Holz]] · $k_{\beta,2}$
 - [[Hilfswert eines Seitenholzes]] · $k_{\beta,1}$
+- [[Hilfswert eines Seitenholzes an Holz]] · $k_{\beta,1}$
+- [[Hilfswert zweier dicker Hölzer]] · $k_{\beta,0}$
 - [[Hilfswerte aller Scherfugen, ein Blech]] · $\Sigma k_\beta$
+- [[Hilfswerte aller Scherfugen, Holz an Holz]] · $\Sigma k_\beta$
 - [[Hilfswerte aller Scherfugen, mehrere Bleche]] · $\Sigma k_\beta$
 - [[Höhe der Distanzhalter]] · $h_{Dist}$
 - [[Höhe einer Stirnplatte]] · $h_p$
@@ -580,6 +586,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Minderung durch grosse Querkraft]] · $\rho_{z}$
 - [[Mindestbreite eines Pfeilers aus Mauerwerk im Brand]] · $b_{min}$
 - [[Mindestdicke einer tragenden Wand aus Mauerwerk]] · $t_{min}$
+- [[Mittelholz an Holz, volle Dicke]] · $t_{2,2}$
 - [[Mittelholz zwischen Schlitzblechen]] · $t_2$
 - [[Mittelwert der Zylinderdruckfestigkeit]] · $f_{cm}$
 - [[Mittelwert des Elastizitätsmoduls]] · $E_{cm}$
@@ -665,6 +672,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querkraftwiderstand ohne Querkraftbewehrung]] · $V_{Rd}^{+}(M_{Ed} = M_{Rd}^{+})$
 - [[Querkraftwiderstand über die Breite]] · $V_{Rd}$
 - [[Querlastwiderstand einer Wand aus Mauerwerk]] · $p_{Rd}$
+- [[Quermoment in einer Lasche]] · $M_{q,Ed}$
 - [[Querschnitt der Wendel]] · $A_{sw}$
 - [[Querschnitt des Schafts]] · $A$
 - [[Querschnitt eines Bügelschenkels]] · $A_{\varnothing,V}$
@@ -764,6 +772,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schwerpunkt eines U-Profils mit geneigten Flanschen]] · $e_{y}$
 - [[Schwerpunkt eines U-Profils mit parallelen Flanschen]] · $e_{y}$
 - [[Seite der Verteilfläche]] · $a_1$
+- [[Seitenholz an Holz, ab dem der Stift sich biegt]] · $t_{1,1}$
+- [[Seitenholz an Holz, volle Dicke]] · $t_{1,2}$
 - [[Seitenholz neben Schlitzblechen]] · $t_1$
 - [[Setzung aus Erstbelastung]] · $s_E$
 - [[Setzung aus Wiederbelastung]] · $s_W$
@@ -852,10 +862,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Vergrösserungsfaktor der Imperfektion einer Verbundstütze]] · $k_{0,y}$
 - [[Vergrösserungsfaktor der ungerissenen Platte]] · $\omega_{I}$
 - [[Vergrösserungsfaktor einer Verbundstütze]] · $k_{y}$
+- [[Verhältnis der Lochleibungsfestigkeiten zweier Hölzer]] · $\beta_f$
 - [[Verhältnisse ohne Einheiten]]
 - [[Versatz – Moment der Querkraftanteile um den Schwerpunkt]] · $\Delta T$
 - [[Verschiebungsmodul eines Anschlusses mit Stabdübeln]] · $K_{ser}$
 - [[Verschiebungsmodul eines Stabdübels, Stahl–Holz]] · $K_{ser,1}$
+- [[Verschiebungsmodul eines Stifts, Holz–Holz]] · $K_{ser,1}$
 - [[Verschmierte Stahlfläche aus Stäben]]
 - [[Volumen]] · $V_F$
 - [[Volumen der Auflast]] · $V_A$
@@ -926,7 +938,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-240 von 766 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+240 von 778 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
@@ -1041,7 +1053,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Innerer Hebelarm]] · [[opencivil.fundament.gemeinsam#biegewiderstand_schreiben|biegewiderstand_schreiben]], [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Kennwerte eines Profilblechs]] · [[opencivil.nachweis.qa_blechverbund#KennzahlenBlechQA._form|KennzahlenBlechQA._form]]
 - [[Kraft der Bewehrung]] · [[opencivil.fundament.konstruktiv#gegen_risskraft|gegen_risskraft]]
-- [[Kraft einer Schraube]] · [[opencivil.verbindungen.nachweise#Abscheren._gruppe|Abscheren._gruppe]], [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.im_holz|Stabduebeltrag.im_holz]]
+- [[Kraft einer Schraube]] · [[opencivil.verbindungen.nachweise#Abscheren._gruppe|Abscheren._gruppe]], [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.in_allen|Stabduebeltrag.in_allen]]
 - [[Kraft im Beton bei voller Verdübelung]] · [[opencivil.nachweis.qa_verbund#VerbundBiegungQA._verduebelung|VerbundBiegungQA._verduebelung]]
 - [[Kraft, auf mehrere gleiche Teile verteilt]] · [[opencivil.verbindungen.nachweise#_geteilt|_geteilt]]
 - [[Kräfte an der Sohle einer Stützmauer]] · [[opencivil.stuetzmauer.herleitung#_sohlen|_sohlen]]
@@ -1164,7 +1176,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstandsmoment eines Stegs]] · [[opencivil.verbindungen.nachweise#Ausklinkung.fall|Ausklinkung.fall]]
 - [[Widerstandsmoment zum gezogenen Rand]] · [[opencivil.spannungsanalyse.riss#Bruttoriss.herleitung_riss|Bruttoriss.herleitung_riss]]
 - [[Widerstandsmoment zum gezogensten Betonpunkt]] · [[opencivil.nachweis.rissgroessen#protokoll_widerstandsmoment|protokoll_widerstandsmoment]]
-- [[Winkel zwischen Kraft und Faser]] · [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.im_holz|Stabduebeltrag.im_holz]]
+- [[Winkel zwischen Kraft und Faser]] · [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.in_allen|Stabduebeltrag.in_allen]]
 - [[Zerlegung eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Zugkraft der Bewehrung]] · [[opencivil.fundament.gemeinsam#biegewiderstand_schreiben|biegewiderstand_schreiben]]
 - [[Zulässige Dehnung]] · [[opencivil.nachweis.spannungsbegrenzung#Spannungsbegrenzung._protokoll_fliessen|Spannungsbegrenzung._protokoll_fliessen]]

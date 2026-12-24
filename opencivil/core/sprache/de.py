@@ -84,6 +84,7 @@ WOERTER: Dict[str, Wort] = {
     "Lochleibung": Wort("Lochleibung", "Lochleibungen", "f"),
     "Naht": Wort("Naht", "Nähte", "f"),
     "Kehlnaht": Wort("Kehlnaht", "Kehlnähte", "f"),
+    "Lasche": Wort("Lasche", "Laschen", "f"),
     "Stabdübel": Wort("Stabdübel", "Stabdübel", "m"),
     "Schlitzblech": Wort("Schlitzblech", "Schlitzbleche", "n"),
     "Vollgewindeschraube": Wort("Vollgewindeschraube", "Vollgewindeschrauben", "f"),

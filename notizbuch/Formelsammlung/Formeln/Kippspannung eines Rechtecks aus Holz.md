@@ -1,5 +1,5 @@
 ---
-erzeugt: 5dbbed828466
+erzeugt: e844059a6406
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 4.2.9.3, (40) und (41)"
@@ -27,7 +27,11 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-\sigma_{m,crit} = \frac{0.75 \cdot E_{0,05} \cdot b^2}{a \cdot h} = \frac{0.75 \cdot 9400\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(160\,\mathrm{mm}\right)^2}{4000\,\mathrm{mm} \cdot 400\,\mathrm{mm}} = 112.8\,\mathrm{N}/\mathrm{mm}^{2}
+\begin{aligned}
+  \sigma_{m,crit} &= \frac{0.75 \cdot E_{0,05,\text{GL24h}} \cdot b^2}{a \cdot h} \\
+  &= \frac{0.75 \cdot 9400\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(160\,\mathrm{mm}\right)^2}{4000\,\mathrm{mm} \cdot 400\,\mathrm{mm}} \\
+  &= 112.8\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
 $$
 
 ## Gebraucht von

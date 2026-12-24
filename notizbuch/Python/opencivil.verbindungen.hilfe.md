@@ -1,5 +1,5 @@
 ---
-erzeugt: ef348b998288
+erzeugt: 3bcbe7da4e13
 art: modul
 tags: [modul]
 ---
@@ -17,7 +17,7 @@ heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dor
 - `HOLZENDE = {'zeilen': [[T('Gelenk'), T('der Punkt auf der Achse des Holzes, an d…` – Das Holz an Blechen, in Schlitzen oder aussen.
 - `STIFTABSTAENDE = {'zeilen': [[T('Eigene Abstände'), T('dürfen kleiner sein als die übl…` – Die Abstände von Stabdübeln und Bolzen.
 - `BOLZEN = {'zeilen': [[T('Üblich'), T('M12 bis M20 in 4.6 oder 8.8. Ein Passbol…` – Bolzen im Holz.
-- `KOMBINATIONEN_AM_HOLZ = {'zeilen': [[T('Was'), T('je Kombination die Bemessungswerte am Gelen…` – Was an einem Holz an Blechen wirkt.
+- `KOMBINATIONEN_AM_HOLZ = {'zeilen': [[T('Was'), T('je Kombination die Bemessungswerte am Gelen…` – Was am Gelenk eines Holzes an Blechen wirkt.
 - `AUSKLINKUNG = {'zeilen': [[T('Wozu'), T('liegen Neben- und Hauptträger oben bündig,…` – Bei jeder Art mit einem Träger dieselbe.
 - `HILFE = {'fahnenblech': {'bauteile': {'zeilen': [[T('Träger'), T('was angesch…`
 

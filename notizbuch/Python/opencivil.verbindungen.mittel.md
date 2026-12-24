@@ -1,5 +1,5 @@
 ---
-erzeugt: ba46279c2930
+erzeugt: e226ef064321
 art: modul
 tags: [modul]
 ---
@@ -10,6 +10,7 @@ tags: [modul]
 
 ## Module
 
+- [[opencivil.verbindungen.mittel.holz_an_holz]] – Stifte, die nur durch Holz gehen (SIA 265:2012).
 - [[opencivil.verbindungen.mittel.kehlnaht]] – was eine Kehlnaht trägt.
 - [[opencivil.verbindungen.mittel.schraube]] – Schrauben im Stahlbau: Tabellen und Widerstände.
 - [[opencivil.verbindungen.mittel.stabduebel]] – Stabdübel und Bolzen im Holz.

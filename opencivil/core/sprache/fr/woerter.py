@@ -279,6 +279,10 @@ WOERTER: Dict[str, Wort] = {
         "soudure d’angle", "soudures d’angle", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «cordon d’angle»"),
+    "Lasche": Wort(
+        "couvre-joint", "couvre-joints", "m",
+        quelle="gängige Fachsprache, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «éclisse»"),
     "Stabdübel": Wort(
         "broche", "broches", "f",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",

@@ -583,4 +583,12 @@ SAETZE: Dict[str, str] = {
         "Un mezzo di unione riceve di più in «{name}»: {F}, con {M} in tutti insieme.",
     "Der Hebelarm vom Gelenk zu den Stiften ist {z}.":
         "[Hebelarm:Il] tra [Gelenk:il] e i mezzi di unione è {z}.",
+    "Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen auf einer Seite.":
+        "[Schraube:Un] è più sollecitato in «{name}»: {F}, con {M} in tutti quelli di un lato.",
+    (
+        "Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu den Bolzen "
+        "ist {z}."):
+        (
+            "È rappresentata la metà destra della giunzione. [Hebelarm:Il] dal suo centro "
+            "[Schraube:ai] è {z}."),
 }

@@ -1,5 +1,5 @@
 {
-  "datenfassung": 26,
+  "datenfassung": 27,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2375,6 +2375,7 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
           "fahnenblech": {
@@ -2537,6 +2538,28 @@
               "a_3": 115.0
             }
           },
+          "laschenstoss": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 60.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -2586,6 +2609,7 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
           "fahnenblech": {
@@ -2732,6 +2756,28 @@
             "t": 8.0,
             "e_x": 40.0,
             "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
+          "laschenstoss": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 60.0,
             "lage": "mitte",
             "a_o": 65.0,
             "verstaerkung": "keine",
@@ -14047,6 +14093,7 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
           "fahnenblech": {
@@ -14209,6 +14256,28 @@
               "a_3": 115.0
             }
           },
+          "laschenstoss": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 60.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -14266,6 +14335,7 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
           "fahnenblech": {
@@ -14428,6 +14498,28 @@
               "a_3": 115.0
             }
           },
+          "laschenstoss": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 60.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -14477,6 +14569,7 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
           "fahnenblech": {
@@ -14639,6 +14732,28 @@
               "a_3": 115.0
             }
           },
+          "laschenstoss": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 60.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -14688,6 +14803,7 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
           "fahnenblech": {
@@ -14850,6 +14966,28 @@
               "a_3": 115.0
             }
           },
+          "laschenstoss": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 60.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -14899,6 +15037,7 @@
           "stahl_tragend": "st1",
           "stahl_blech": "st1",
           "holz": "",
+          "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
           "fahnenblech": {
@@ -15045,6 +15184,28 @@
             "t": 8.0,
             "e_x": 40.0,
             "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
+          "laschenstoss": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 60.0,
             "lage": "mitte",
             "a_o": 65.0,
             "verstaerkung": "keine",

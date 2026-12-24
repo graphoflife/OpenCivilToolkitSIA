@@ -1507,4 +1507,77 @@ SAETZE: Dict[str, str] = {
         (
             "[Verschiebung:Al] si aggiunge l’assestamento iniziale, da metà a tutto il gioco "
             "[Aussparung:del] ({stelle})."),
+    "Alle zusammen, linear": "Tutti insieme, linearmente",
+    "Das Knicken der Laschen unter Druck.": "[Knicken:Il] [Lasche:dei] in compressione.",
+    "Dicke einer Lasche": "Spessore di un [Lasche:sg]",
+    "Die Kraft greift an der Fuge an: das biegt das Holz quer":
+        "La forza agisce all’interfaccia: questo inflette [Holz:il] lateralmente",
+    "Die halbe Fuge zwischen den Stäben, null, wo sie sich berühren":
+        "Metà dello spazio tra [Stab:i], zero dove si toccano",
+    (
+        "Ein Stab in der Länge gestossen, mit zwei Laschen aus Holz und Bolzen durch alle drei: "
+        "für Zug, Druck, Querkraft und Moment"):
+        (
+            "[Stab:Un] giuntata in lunghezza, con due [Lasche:pl] di [Holz:sg] e [Schraube:pl] "
+            "attraverso tutti e tre: per trazione, compressione, [Querkraft:sg] e [Moment:sg]"),
+    "Einer Seite, mit der Holzfeuchte – der ganze Stoss ist halb so steif":
+        "Di un lato, con l’umidità [Holz:del] – la giunzione intera è rigida la metà",
+    "Hebelarm von der Mitte des Stosses zu den Bolzen":
+        "[Hebelarm:Sg] dal centro della giunzione [Schraube:ai]",
+    "Hilfswert, wenn beide Hölzer dick genug sind":
+        "Valore ausiliario quando entrambi [Holz:i] sono abbastanza spessi",
+    "Holz–Holz": "[Holz:Sg]–[Holz:sg]",
+    "Laschen": "[Lasche:Pl]",
+    "Mitte bis Hirnholz": "Dal centro [Hirnholz:al]",
+    "Mitte des Stosses": "Centro della giunzione",
+    "Mittelholz zu Seitenholz": "[Holz:Sg] centrale su [Holz:sg] laterale",
+    (
+        "Stab und Laschen sind miteinander gebohrt, 1 mm grösser als der Bolzen ({stelle}). In den"
+        " Fugen liegt der glatte Schaft, unter Kopf und Mutter je eine Unterlagsscheibe. Dass die "
+        "Stäbe aufeinander drücken, zählt nicht."):
+        (
+            "[Stab:Sg] e [Lasche:pl] sono forati insieme, 1 mm più [Schraube:del] ({stelle}). Alle"
+            " interfacce si trova il gambo liscio, con una rondella sotto la testa e sotto il "
+            "dado. Che [Stab:i] premano l’una contro l’altra non conta."),
+    "Von der Mitte des Stosses bis zum Hirnholz": "Dal centro della giunzione [Hirnholz:al]",
+    "der Stab": "[Stab:il]",
+    (
+        "die Normalkraft, Zug ist positiv. Auch ein Druck geht ganz über die Bolzen, nicht von "
+        "Stab zu Stab"):
+        (
+            "[Normalkraft:il], la trazione è positiva. Anche una compressione passa interamente "
+            "per [Schraube:i], non da [Stab:sg] a [Stab:sg]"),
+    (
+        "dort gelten V, N und M. Bis zu den Bolzen kommt das Moment V · z dazu. Gerechnet ist eine"
+        " Seite, die andere ist gleich"):
+        (
+            "lì valgono V, N e M. Fino [Schraube:ai] si aggiunge [Moment:il] V · z. È calcolato un"
+            " lato, l’altro è uguale"),
+    "ein Moment, positiv mit Zug unten": "[Moment:un], positivo con trazione in basso",
+    "eine Lasche": "[Lasche:un]",
+    "je Kombination die Bemessungswerte in der Mitte des Stosses":
+        "per combinazione [Bemessungswert:i] al centro della giunzione",
+    (
+        "je halb so dick wie der Stab. Unter Zug braucht es oft mehr: die Bolzen ziehen an der "
+        "Innenseite der Lasche und biegen sie"):
+        (
+            "ciascuno spesso la metà [Stab:del]. In trazione serve spesso di più: [Schraube:i] "
+            "tirano sulla faccia interna [Lasche:del] e lo inflettono"),
+    (
+        "zwei gleiche Laschen aus Holz, so hoch wie der Stab, je eine auf jeder Seite. Jede "
+        "bekommt die Hälfte"):
+        (
+            "due [Lasche:pl] uguali di [Holz:sg], alti come [Stab:il], uno per lato. Ciascuno ne "
+            "prende la metà"),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zwei Laschen aus {lasche} von {t:.0f} mm, auf "
+        "jeder Seite des Stosses mit {n} Bolzen {bolzen} {klasse}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, tra due [Lasche:pl] di {lasche} da {t:.0f} mm, su ogni "
+            "lato della giunzione con {n} [Schraube:pl] {bolzen} {klasse}."),
+    "Biegewiderstand des Restquerschnitts quer":
+        "[Biegewiderstand:Sg] laterale [Querschnitt:del] netta",
+    "Zwei Hölzer, ohne Bleche dazwischen": "Due [Holz:pl], senza [Blech:pl] in mezzo",
+    "Zwei Scherfugen, je mit dem kleineren Hilfswert":
+        "Due superfici di [Schub:sg], ciascuna con il valore ausiliario minore",
 }

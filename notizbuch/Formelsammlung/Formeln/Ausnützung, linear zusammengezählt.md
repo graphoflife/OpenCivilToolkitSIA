@@ -1,5 +1,5 @@
 ---
-erzeugt: afca42db1670
+erzeugt: 40f4fca55afc
 art: formel
 tags: [formel]
 ---
@@ -9,24 +9,38 @@ tags: [formel]
 *In der Herleitung: «Beide zusammen, linear»*
 
 $$
-\eta_{w,net} = \frac{V_{Ed}}{V_{Rd,w,v}} + \frac{N_{Ed}}{R_{Rd,w,N}}
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}}
+$$
+
+*In der Herleitung: «Alle zusammen, linear»*
+
+$$
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{Ed}}{M_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}}
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $V_{Ed}$ | – | kN | Zwischenwert |
-| $V_{Rd,w,v}$ | – | kN | [[Schub im Nettoquerschnitt]] |
 | $N_{Ed}$ | – | kN | Zwischenwert |
-| $R_{Rd,w,N}$ | – | kN | [[Ausreissen eines Blocks]] |
+| $N_{Rd}$ | – | kN | [[Normalkraftwiderstand eines Restquerschnitts aus Holz]] |
+| $M_{q,Ed}$ | – | kNm | [[Quermoment in einer Lasche]] |
+| $M_{q,Rd}$ | – | kNm | [[Biegewiderstand einer Lasche quer]] |
+| $M_{Ed}$ | – | kNm | Zwischenwert |
+| $M_{Rd}$ | – | kNm | [[Biegewiderstand eines Restquerschnitts aus Holz]] |
 
 ## Beispiel
+
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}} = \frac{30\,\mathrm{kN}}{159.4\,\mathrm{kN}} + \frac{1.2\,\mathrm{kNm}}{2.83\,\mathrm{kNm}} = 0.612
+$$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-\eta_{w,net} = \frac{V_{Ed}}{V_{Rd,w,v}} + \frac{N_{Ed}}{R_{Rd,w,N}} = \frac{80\,\mathrm{kN}}{320\,\mathrm{kN}} + \frac{50\,\mathrm{kN}}{431\,\mathrm{kN}} = 0.366
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{Ed}}{M_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}} = \frac{10\,\mathrm{kN}}{274.9\,\mathrm{kN}} + \frac{0.27\,\mathrm{kNm}}{21.24\,\mathrm{kNm}} + \frac{0.4\,\mathrm{kNm}}{4.28\,\mathrm{kNm}} = 0.143
 $$
 
 ## Im Code
@@ -35,8 +49,8 @@ $$
 
 ## Themen
 
-- [[Riss durch die Löcher]]
 - [[Holz im Anschluss]]
+- [[Riss durch die Löcher]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -667,6 +667,20 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             T("Vier starke Bolzen M20 8.8 in einem Holz von nur 80 mm. Die Bolzen halten, aber das "
               "Holz um sie herum reisst aus.")),
                  verfehlt=("Holz im Anschluss – Volle Last",)),
+        Beispiel(T("Zugstab mit Laschen"), START, (
+            T("Ein Stab, 120 × 200 mm, in der Länge gestossen: zwei Laschen von 80 mm und je Seite "
+              "sechs Bolzen M16. Die Kraft biegt die Laschen quer, darum sind sie dicker als der "
+              "halbe Stab. Erfüllt."))),
+        Beispiel(T("Gestossener Balken"), PRUEF, (
+            T("Drei Bolzen übereinander und zwei hintereinander tragen Querkraft und Moment über "
+              "den Stoss. Stab und Laschen sind aus verschiedenem Holz. Erfüllt."))),
+        Beispiel(T("Stoss mit Verstärkung"), PRUEF, (
+            T("Die Bolzen sitzen nur im unteren Teil des Balkens. Die Querkraft reisst Stab und "
+              "Laschen quer zur Faser auf: beide brauchen eine Verstärkung. Erfüllt."))),
+        Beispiel(T("Zu dünne Laschen"), PRUEF, (
+            T("Laschen von nur 30 mm. Die Bolzen halten, aber sie ziehen an der Innenseite der "
+              "Laschen und biegen sie: das Holz hält das nicht.")),
+                 verfehlt=("Holz im Anschluss – Volle Last",)),
         Beispiel(T("Stützenfuss mit Knagge"), PRUEF, (
             T("Ein Stück HEB 100 unter der Fussplatte hält die Querkraft. Es gibt sie tiefer ab, "
               "als sie ankommt: der Druck muss das Moment daraus aufnehmen. Mit wenig Druck geht "

@@ -29,21 +29,21 @@ SI-Basis.
 from __future__ import annotations
 
 import math
-from typing import Any, List, Optional, Tuple
+from typing import Any, Callable, List, Optional, Tuple
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import CM3, GRAD, Groesse
 from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, VERFEHLT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import T, normstelle
+from opencivil.core.sprache import T, normstelle, satzanfang
 from opencivil.core.wert import Wert
 from opencivil.holzbau import gleichungen as gl
 from opencivil.material.holz import zugglied_grund
 from opencivil.nachweis.qa_holz_werte import beiwert
-from opencivil.verbindungen.bausteine import Holzanschluss
+from opencivil.verbindungen.bausteine import Holzanschluss, Stiftanschluss
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenkraft
 from opencivil.verbindungen.mittel.stabduebel import (
-    Holzlagen, Stifttrag, stifttrag_schreiben,
+    Lochwand, Stifttrag, Wandwerte, stifttrag_schreiben,
 )
 from opencivil.verbindungen.nachweise import (
     NICHTS, OHNE, Ausnuetzung, Verbindungsnachweis, massgebend, schraubenkraft_schreiben, summe,
@@ -51,6 +51,7 @@ from opencivil.verbindungen.nachweise import (
 )
 
 REFERENZ_NETTO = "SIA 265:2012, 6.1.1.8"
+REFERENZ_EINSEITIG = "SIA 265:2012, 6.1.1.10"
 REFERENZ_FLANKE = {False: "SIA 265:2012, 4.2.6, (26)", True: "SIA 265:2012, 4.2.6, (27)"}
 REFERENZ_QUERZUG = "SIA 265:2012, Anhang D.2, (140)"
 
@@ -64,12 +65,18 @@ FLANKE_AB = 0.150
 OHNE_VERSTAERKUNG_AB = 0.7
 
 
-def stifttrag(holz: Holzanschluss, rho_k: float, k: Schraubenkraft) -> Stifttrag:
-    """Was der Stift ``k`` trägt, unter dem Winkel seiner Kraft."""
+def stifttrag(stifte: Stiftanschluss, rho_k: Callable[[str], float], k: Schraubenkraft
+              ) -> Stifttrag:
+    """Was der Stift ``k`` trägt, unter dem Winkel seiner Kraft -- ``rho_k`` je Rolle eines Holzes."""
     alpha = math.degrees(math.atan2(abs(k.F_z), abs(k.F_x)))
-    return holz.lagen.trag(
-        holz.stift, holz.lagen, rho_k, holz.laubholz, holz.bild.spalten, holz.bild.p_2,
-        0.0 if alpha < 1e-6 else alpha)
+    return stifte.lagen.trag(stifte.stift, stifte.lagen, tuple(
+        Lochwand(stifte.stift.groesse.d, rho_k(h.rolle), h.laubholz, stifte.bild.spalten,
+                 stifte.bild.p_2, 0.0 if alpha < 1e-6 else alpha) for h in stifte.hoelzer))
+
+
+def rohdichte(e: Eingaben) -> Callable[[str], float]:
+    """Je Rolle eines Holzes seine charakteristische Rohdichte, kg/m³."""
+    return lambda rolle: e.g(f"rho_k_{rolle}").si
 
 
 class Holznachweis(Verbindungsnachweis):
@@ -83,11 +90,33 @@ class Holznachweis(Verbindungsnachweis):
         s = b.wirkungen[teil.kennung].holz
         if not wirkt(s):
             return OHNE
-        return self.im_holz(e, p, w, b.bausteine.holz, s, teil.stossartig)
+        return self.in_allen(e, p, w, b.bausteine.stifte, s, teil.stossartig)
+
+    def in_allen(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, stifte: Stiftanschluss,
+                 s: Schnittkraefte, stossartig: bool) -> Fallausgang:
+        """Jedes Holz für sich; es zählt, wo es am wenigsten aufgeht."""
+        heraus = []
+        for holz in stifte.hoelzer:
+            if holz.ort:
+                p.titel(satzanfang(holz.ort), ebene=4)
+            heraus.append((holz, self.im_holz(e, p, Zwischenwerte(f"{w.basis}.{holz.rolle}"), holz,
+                                              holz.kraefte(s), stossartig)))
+        holz, fall = min(heraus, key=lambda x: _rang(x[1]))
+        if not holz.ort or fall.ausgang is UNBESCHRAENKT:
+            return fall
+        return Fallausgang(ausgang=fall.ausgang,
+                           begruendung=T("{wo}: {grund}", wo=satzanfang(holz.ort), grund=fall.begruendung))
 
     def im_holz(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss,
                 s: Schnittkraefte, stossartig: bool) -> Fallausgang:
         raise NotImplementedError
+
+
+def _rang(fall: Fallausgang) -> Tuple[int, float]:
+    """Zuerst, was nicht aufgeht, dann was offen bleibt, dann der kleinste Erfüllungsgrad."""
+    if isinstance(fall.ausgang, Vergleich):
+        return (0 if fall.ausgang.grad < 1.0 else 2), fall.ausgang.grad
+    return {VERFEHLT: (0, 0.0), NICHT_FUEHRBAR: (1, 0.0)}.get(fall.ausgang, (3, 0.0))
 
 
 class Stabduebeltrag(Holznachweis):
@@ -97,30 +126,33 @@ class Stabduebeltrag(Holznachweis):
     ART = "Fh"
     FELD = "stabduebel"
 
-    def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang:
-        rho_k = e.g("rho_k_holz").si
-        belastet = [(k, stifttrag(holz, rho_k, k)) for k in holz.bild.kraefte(s) if k.F > NICHTS]
+    def in_allen(self, e, p, w, stifte, s, stossartig) -> Fallausgang:
+        """Ein Stift geht durch alle Hölzer: sie zählen zusammen."""
+        belastet = [(k, stifttrag(stifte, rohdichte(e), k)) for k in stifte.bild.kraefte(s)
+                    if k.F > NICHTS]
         # Unter gleich ausgenützten der weiter aussen: dort zählen sich N, V und M zusammen.
         k, trag = max(belastet, key=lambda x: (round(x[0].F / x[1].R, 9), round(x[0].F, 3)))
         if any(t.ohne_formel for _, t in belastet):
-            lagen = holz.lagen
+            lagen = stifte.lagen
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
                 "Für diese Teilung gibt die Norm keine Formel: das Mittelholz ist {v:.1f}-mal so "
                 "dick wie das Seitenholz. Es braucht das 2- bis 2.8-Fache – oder überall "
                 "mindestens {voll:.0f} mm.", v=lagen.t_2 / lagen.t_1,
                 voll=math.ceil(max(t.t_voll for _, t in belastet))))
-        F_x, F_z = schraubenkraft_schreiben(p, w, holz.bild, s, k, referenz="nach Vorgabe")
+        F_x, F_z = schraubenkraft_schreiben(p, w, stifte.bild, s, k, referenz="nach Vorgabe")
         F = w.kraft("F_Ed", "F_{Ed}", k.F, stellen=2)
         p.formel(F, r"\sqrt{\left(@x\right)^{2} + \left(@z\right)^{2}}", {"x": F_x, "z": F_z},
                  titel=T("Kraft des am stärksten ausgenützten Stifts"),
                  name="Kraft einer Schraube")
-        if 0.0 < trag.alpha < 90.0:
-            p.formel(w.wert("alpha", r"\alpha", Groesse(trag.alpha, GRAD), 1),
+        alpha = trag.waende[0].alpha
+        if 0.0 < alpha < 90.0:
+            p.formel(w.wert("alpha", r"\alpha", Groesse(alpha, GRAD), 1),
                      r"\arctan\frac{@z}{@x}", {"z": F_z, "x": F_x},
                      titel=T("Winkel der Kraft zur Faser"), name="Winkel zwischen Kraft und Faser")
         eta = beiwert(p, w, e["eta_w"], stossartig)
-        R = stifttrag_schreiben(p, w, trag, d=e["d"], f_uk=e["f_uk"], rho_k=e["rho_k_holz"],
-                                a_1=e["a_1"] if trag.n > 1 else None, eta=eta)
+        R = stifttrag_schreiben(p, w, trag, d=e["d"], f_uk=e["f_uk"], eta=eta, werte=[
+            Wandwerte(e[f"rho_k_{h.rolle}"], e["a_1"] if wand.n > 1 else None, h.ort)
+            for h, wand in zip(stifte.hoelzer, trag.waende)])
         v = Vergleich(F, R)
         v.bedingung(p, T("Kraft gegen Widerstand eines Stifts"))
         return Fallausgang(ausgang=v, begruendung=(
@@ -142,7 +174,7 @@ class HolzImAnschluss(Holznachweis):
     FELD = "holz"
 
     def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang:
-        verboten = zugglied_grund(self.bauteil.stoffe["holz"]) if s.N > NICHTS else ""
+        verboten = zugglied_grund(self.bauteil.stoffe[holz.rolle]) if s.N > NICHTS else ""
         if verboten:
             p.warnung(verboten)
             return Fallausgang(ausgang=VERFEHLT, begruendung=verboten)
@@ -151,7 +183,7 @@ class HolzImAnschluss(Holznachweis):
         p.formel(A, r"@t \cdot \left(@h - @n \cdot @d\right)",
                  {"t": self._dicke(w, holz), "h": e["h"], "n": e["reihen"], "d": self._loch(e, w, holz)},
                  titel=(T("Restquerschnitt, ohne Schlitze und Löcher")
-                        if isinstance(holz.lagen, Holzlagen) else
+                        if holz.geschlitzt else
                         T("Restquerschnitt, ohne die Löcher")), referenz=REFERENZ_NETTO,
                  name="Restquerschnitt eines Holzes mit Schlitzblechen")
         orte = [self._normalspannung(e, p, w, holz, s, eta, A), self._schub(e, p, w, holz, s, eta, A)]
@@ -168,8 +200,7 @@ class HolzImAnschluss(Holznachweis):
 
     @staticmethod
     def _dicke(w: Zwischenwerte, holz: Holzanschluss) -> Wert:
-        return w.laenge("t_h", r"\Sigma t" if isinstance(holz.lagen, Holzlagen) else "b",
-                        holz.lagen.dicke)
+        return w.laenge("t_h", r"\Sigma t" if holz.geschlitzt else "b", holz.dicke)
 
     @staticmethod
     def _loch(e: Eingaben, w: Zwischenwerte, holz: Holzanschluss) -> Wert:
@@ -181,12 +212,13 @@ class HolzImAnschluss(Holznachweis):
     def _normalspannung(e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss,
                         s: Schnittkraefte, eta: Wert, A: Wert) -> Optional[Ausnuetzung]:
         """N und M im Restquerschnitt, an der Spalte, wo sie ihn am meisten ausnützen."""
-        f_N = e["f_t_0_d_holz" if s.N > 0.0 else "f_c_0_d_holz"]
-        f_m, z_s, W_si = e["f_m_d_holz"], holz.schwerpunkt, holz.W_net
+        f_N = e[f"f_t_0_d_{holz.rolle}" if s.N > 0.0 else f"f_c_0_d_{holz.rolle}"]
+        f_m, z_s, W_si = e[f"f_m_d_{holz.rolle}"], holz.schwerpunkt, holz.W_net
 
         def spannung(k: Schnittkraefte) -> float:
             return (abs(k.N) / (holz.A_net * f_N.groesse.si)
-                    + abs(k.M + k.N * z_s) / (W_si * f_m.groesse.si))
+                    + abs(k.M + k.N * z_s) / (W_si * f_m.groesse.si)
+                    + abs(k.N) * holz.ausmitte / (holz.W_quer * f_m.groesse.si))
 
         k = max(holz.schnitte(s), key=spannung)
         N = w.kraft("N_h", "N_{Ed}", abs(k.N))
@@ -196,7 +228,8 @@ class HolzImAnschluss(Holznachweis):
             return None
         zug = s.N > 0.0
         gleichung = {(True, False): "(6)" if zug else "(10)", (False, True): "(14)",
-                     (True, True): "(21)" if zug else "(22)"}[zieht, biegt]
+                     (True, True): "(21)" if zug else "(22)"}[
+                         zieht, biegt or (zieht and holz.ausmitte > 0.0)]
         referenz = gl.REFERENZEN[gleichung]
         paare: List[Tuple[Wert, Wert]] = []
         if zieht:
@@ -216,8 +249,10 @@ class HolzImAnschluss(Holznachweis):
                      titel=T("Biegewiderstand des Restquerschnitts"), referenz=referenz,
                      name="Biegewiderstand eines Restquerschnitts aus Holz")
             paare.append((M, M_Rd))
+        if zieht and holz.ausmitte:
+            paare.append(HolzImAnschluss._ausmitte(p, w, holz, N, f_m, eta, A))
         ort = T("der Restquerschnitt unter N und M")
-        if gleichung != "(22)":
+        if gleichung != "(22)" or len(paare) > 2 or holz.ausmitte:
             v = summe(p, w, "net", paare)
             return None if v is None else Ausnuetzung(ort, v)
         grad = w.zahl("eta_net", r"\eta_{net}", (N.groesse.si / N_Rd.groesse.si) ** 2
@@ -228,13 +263,28 @@ class HolzImAnschluss(Holznachweis):
         return Ausnuetzung(ort, Vergleich(grad, w.zahl("eins", "1", 1.0, stellen=0)))
 
     @staticmethod
+    def _ausmitte(p: Protokoll, w: Zwischenwerte, holz: Holzanschluss, N: Wert, f_m: Wert,
+                  eta: Wert, A: Wert) -> Tuple[Wert, Wert]:
+        """Die Stifte drücken an einer Seite auf das Holz, nicht in seiner Achse: das biegt es quer."""
+        M = w.moment("M_q", "M_{q,Ed}", N.groesse.si * holz.ausmitte, stellen=2)
+        b = HolzImAnschluss._dicke(w, holz)
+        p.formel(M, r"@N \cdot \frac{@b}{2}", {"N": N, "b": b},
+                 titel=T("Die Kraft greift an der Fuge an: das biegt das Holz quer"),
+                 referenz=REFERENZ_EINSEITIG, name="Quermoment in einer Lasche")
+        M_Rd = w.moment("M_q_Rd", "M_{q,Rd}", eta.groesse.si * f_m.groesse.si * holz.W_quer, stellen=2)
+        p.formel(M_Rd, r"@e \cdot @f \cdot \frac{@b \cdot @A}{6}", {"e": eta, "f": f_m, "b": b, "A": A},
+                 titel=T("Biegewiderstand des Restquerschnitts quer"), referenz=REFERENZ_NETTO,
+                 name="Biegewiderstand einer Lasche quer")
+        return M, M_Rd
+
+    @staticmethod
     def _schub(e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss,
                s: Schnittkraefte, eta: Wert, A: Wert) -> Optional[Ausnuetzung]:
         """Die grösste Querkraft zwischen den Spalten: das Moment macht sie grösser als V."""
         V_si = max(abs(k.V) for k in holz.schnitte(s))
         if V_si <= NICHTS:
             return None
-        V, f = w.kraft("V_h", "V_{Ed}", V_si), e["f_v_d_holz"]
+        V, f = w.kraft("V_h", "V_{Ed}", V_si), e[f"f_v_d_{holz.rolle}"]
         p.wert(V, titel=T("Grösste Querkraft im Holz, zwischen den Stiften"))
         V_Rd = w.kraft("V_Rd", "V_{Rd}", eta.groesse.si * f.groesse.si * holz.A_net / 1.5)
         p.formel(V_Rd, r"\frac{@e \cdot @f \cdot @A}{1.5}", {"e": eta, "f": f, "A": A},
@@ -248,8 +298,8 @@ class HolzImAnschluss(Holznachweis):
         bild, dicke = holz.bild, self._dicke(w, holz)
         widerstaende = []
         if bild.reihen > 1:
-            f = e["f_t_0_d_holz"]
-            R = w.kraft("R_t", "R_{t,d}", eta.groesse.si * f.groesse.si * holz.lagen.dicke
+            f = e[f"f_t_0_d_{holz.rolle}"]
+            R = w.kraft("R_t", "R_{t,d}", eta.groesse.si * f.groesse.si * holz.dicke
                         * (bild.reihen - 1) * (bild.p_1 - holz.stift.d_holz))
             p.formel(R, r"@e \cdot @f \cdot @t \cdot \left(@n - 1\right) \cdot \left(@a - @d\right)",
                      {"e": eta, "f": f, "t": dicke, "n": e["reihen"], "a": e["a_2"],
@@ -259,10 +309,10 @@ class HolzImAnschluss(Holznachweis):
             widerstaende.append(R)
         laenge = holz.a_3 + bild.breite
         if laenge >= FLANKE_AB - 1e-9:
-            f, k = e["f_v_d_holz"], FLANKE[holz.brettschicht]
+            f, k = e[f"f_v_d_{holz.rolle}"], FLANKE[holz.brettschicht]
             l = w.laenge("l_f", "l", laenge, stellen=0)
             R = w.kraft("R_v", "R_{v,d}",
-                        eta.groesse.si * 2.0 * k * f.groesse.si * holz.lagen.dicke * laenge)
+                        eta.groesse.si * 2.0 * k * f.groesse.si * holz.dicke * laenge)
             p.formel(R, rf"@e \cdot 2 \cdot {k} \cdot @f \cdot @t \cdot @l",
                      {"e": eta, "f": f, "t": dicke, "l": l},
                      titel=T("Oder an seinen beiden Flanken auf Abscheren, bis zum Hirnholz"),

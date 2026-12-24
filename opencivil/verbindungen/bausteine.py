@@ -20,12 +20,12 @@ so heissen seine Kennwerte in den Eingaben, ``f_u_blech``.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, NamedTuple, Optional, Tuple, Union
+from typing import Any, List, NamedTuple, Optional, Tuple, Union
 
 from opencivil.core.sprache import T
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild
 from opencivil.verbindungen.mittel.schraube import Schraube
-from opencivil.verbindungen.mittel.stabduebel import Aussenlagen, Holzlagen, Stift
+from opencivil.verbindungen.mittel.stabduebel import Stift
 
 
 class Linie(NamedTuple):
@@ -168,13 +168,15 @@ class Restquerschnitt:
 @dataclass(frozen=True)
 class Holzanschluss:
     """
-    Das Ende eines Holzes zwischen oder um seine Bleche, mit seinen Stabdübeln
-    oder Bolzen. Schlitze gehen über die ganze Höhe.
+    Das Ende eines Holzes mit seinen Stabdübeln oder Bolzen, an Blechen oder an
+    einem anderen Holz. Schlitze gehen über die ganze Höhe.
     """
 
     stift: Stift
     bild: Schraubenbild
-    lagen: Union[Holzlagen, Aussenlagen]
+    dicke: float
+    """Quer durch das Holz, ohne die Schlitze."""
+
     h: float
     versatz: float
     """Wie weit die Mitte der Stifte über der Achse des Holzes liegt."""
@@ -186,6 +188,34 @@ class Holzanschluss:
     brettschicht: bool
     verstaerkt: bool
     """Ob eine Verstärkung den Querzug aufnimmt."""
+
+    geschlitzt: bool = False
+    rolle: str = "holz"
+    """Die Rolle seines Stoffs: so heissen seine Kennwerte in den Eingaben."""
+
+    ort: str = ""
+    """Wie es heisst, als Satzteil -- leer, wo die Verbindung nur eines hat."""
+
+    anteil: float = 1.0
+    """Welchen Teil der Kräfte es bekommt, wo mehrere gleiche liegen."""
+
+    gegenueber: bool = False
+    """Ob es von der anderen Seite des Stosses her kommt."""
+
+    ausmitte: float = 0.0
+    """Wie weit neben seiner Achse, quer zur Ebene der Kräfte, sie angreifen, m."""
+
+    weiter: float = 0.0
+    """Wie weit es hinter der letzten Spalte noch zur Verbindung gehört, m: eine Lasche bis zur Mitte des Stosses."""
+
+    def kraefte(self, s: Schnittkraefte) -> Schnittkraefte:
+        """
+        Was von den Kräften ``s`` im Schwerpunkt der Stifte auf dieses Holz
+        kommt, von seinem eigenen Hirnholz aus gesehen: von gegenüber zeigt V
+        in die andere Richtung, M und N bleiben.
+        """
+        return Schnittkraefte(self.anteil * s.N, self.anteil * (-s.V if self.gegenueber else s.V),
+                              self.anteil * s.M)
 
     @property
     def hoehen(self) -> List[float]:
@@ -201,27 +231,33 @@ class Holzanschluss:
     @property
     def A_net(self) -> float:
         """Ohne die Schlitze und ohne die Löcher einer Spalte."""
-        return self.lagen.dicke * (self.h - self.bild.reihen * self.stift.d_holz)
+        return self.dicke * (self.h - self.bild.reihen * self.stift.d_holz)
 
     @property
     def schwerpunkt(self) -> float:
         """Wie weit der Schwerpunkt des Restquerschnitts über der Achse des Holzes liegt."""
-        loecher = self.lagen.dicke * self.stift.d_holz
+        loecher = self.dicke * self.stift.d_holz
         return -loecher * sum(self.hoehen) / self.A_net
 
     @property
     def W_net(self) -> float:
         """Das Widerstandsmoment des Restquerschnitts, an seiner weitesten Faser."""
         d, z_s = self.stift.d_holz, self.schwerpunkt
-        I = self.lagen.dicke * (self.h ** 3 / 12.0 + self.h * z_s ** 2 - sum(
+        I = self.dicke * (self.h ** 3 / 12.0 + self.h * z_s ** 2 - sum(
             d ** 3 / 12.0 + d * (z - z_s) ** 2 for z in self.hoehen))
         return I / (self.h / 2.0 + abs(z_s))
+
+    @property
+    def W_quer(self) -> float:
+        """Das Widerstandsmoment des Restquerschnitts um die andere Achse, durch seine Dicke."""
+        return self.dicke * self.A_net / 6.0
 
     def schnitte(self, s: Schnittkraefte) -> List[Schnittkraefte]:
         """
         Was im Holz selbst wirkt, je gleich hinter einer Spalte, vom Hirnholz
-        her: bis dahin haben die Stifte ihre Kräfte abgegeben. Aus den
-        Kräften ``s`` im Schwerpunkt der Stifte, M um die Achse des Holzes.
+        her: bis dahin haben die Stifte ihre Kräfte abgegeben -- und am Ende
+        von :attr:`weiter`, wo V das Moment noch ändert. Aus den Kräften ``s``
+        im Schwerpunkt der Stifte, M um die Achse des Holzes.
         """
         kraefte = self.bild.kraefte(s)
         heraus = []
@@ -230,7 +266,23 @@ class Holzanschluss:
             heraus.append(Schnittkraefte(
                 sum(k.F_x for k in bis), -sum(k.F_z for k in bis),
                 -sum(k.F_z * (x - k.x) + k.F_x * (k.z + self.versatz) for k in bis)))
+        if self.weiter:
+            letzter = heraus[-1]
+            heraus.append(letzter._replace(M=letzter.M + letzter.V * self.weiter))
         return heraus
+
+
+@dataclass(frozen=True)
+class Stiftanschluss:
+    """Stabdübel oder Bolzen durch ein Holz und Bleche, oder durch mehrere Hölzer."""
+
+    stift: Stift
+    bild: Schraubenbild
+    lagen: Any
+    """Wie die Teile aufeinander folgen (:mod:`.mittel.stabduebel`)."""
+
+    hoelzer: Tuple[Holzanschluss, ...]
+    """In der Folge der Lagen, das Seitenholz zuerst."""
 
 
 class Wirkung(NamedTuple):
@@ -266,5 +318,10 @@ class Bausteine:
     schnitte: Tuple[Blechschnitt, ...]
     naht: Optional[Nahtpaar] = None
     steg: Optional[Steg] = None
-    holz: Optional[Holzanschluss] = None
+    stifte: Optional[Stiftanschluss] = None
     rest: Optional[Restquerschnitt] = None
+
+    @property
+    def bild(self) -> Schraubenbild:
+        """Wie die Stifte im Holz stehen, sonst die Schrauben der ersten Gruppe."""
+        return self.stifte.bild if self.stifte else self.gruppen[0].bild
