@@ -1,5 +1,5 @@
 ---
-erzeugt: f6b330553783
+erzeugt: 5325d0533f17
 art: modul
 tags: [modul]
 ---
@@ -755,6 +755,7 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.mcp.ausgabe]]
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.projekt]]
+- [[opencivil.projekt.artteil]]
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.platte]]
@@ -794,3 +795,4 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.projekt.staebe]]
 - [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_holz]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: a116c3065da1
+erzeugt: fcbe8f164047
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.4.4, (87)"
@@ -7,7 +7,7 @@ normstelle: "SIA 265:2012, 6.1.4.4, (87)"
 > [!info] Normstelle
 > SIA 265:2012, 6.1.4.4, (87)
 
-*In der Herleitung: «Fliessmoment des Stabdübels»*
+*In der Herleitung: «Fliessmoment des Stifts»*
 
 $$
 M_{u,k} = 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
@@ -18,7 +18,7 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $f_{u,k}$ | Zugfestigkeit des Stabdübels | N/mm² | Vorgabe |
-| $d$ | Durchmesser der Stabdübel | mm | Vorgabe |
+| $d$ | Durchmesser der Stifte | mm | Vorgabe |
 
 ## Beispiel
 
@@ -43,6 +43,7 @@ $$
 ## Themen
 
 - [[Stabdübel im Holz]]
+- [[Bolzen im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

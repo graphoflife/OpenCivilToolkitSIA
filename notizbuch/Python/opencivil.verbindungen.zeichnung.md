@@ -1,5 +1,5 @@
 ---
-erzeugt: c6091a20b388
+erzeugt: d63b9e2f7028
 art: modul
 tags: [modul]
 ---
@@ -128,6 +128,7 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 
 ## Gebraucht von
 
+- [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.knotenblech]]

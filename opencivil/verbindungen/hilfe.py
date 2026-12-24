@@ -12,6 +12,59 @@ from typing import Dict
 
 from opencivil.core.sprache import T
 
+#: Das Holz an Blechen, in Schlitzen oder aussen.
+HOLZENDE = {
+    "zeilen": [
+        [T("Gelenk"), T("der Punkt auf der Achse des Holzes, an dem V, N und M gelten. Bis "
+                        "zu den Stiften kommt das Moment V · z dazu")],
+        [T("Feuchteklasse"), T("feuchtes Holz trägt weniger: jeder Widerstand am Holz geht "
+                               "mit η_w")],
+        [T("Verstärkung"), T("sitzen die Stifte nahe am beanspruchten Rand, reissen sie "
+                             "das Holz quer zur Faser auf. Den Widerstand der Verstärkung "
+                             "gibt der Hersteller an")],
+    ],
+}
+
+#: Die Abstände von Stabdübeln und Bolzen.
+STIFTABSTAENDE = {
+    "zeilen": [
+        [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner "
+                                 "als die Mindestabstände: ein zu kleiner steht im Bild "
+                                 "rot")],
+        ["a_1", T("längs der Faser, von Stift zu Stift")],
+        ["a_2", T("quer zur Faser, von Reihe zu Reihe")],
+        ["a_3", T("bis zum Hirnholz; unter Zug mindestens 80 mm")],
+        [T("Rand"), T("oben und unten ergibt er sich aus der Höhe des Holzes. Ohne "
+                      "Querkraft und Moment darf er kleiner sein")],
+    ],
+}
+
+#: Bolzen im Holz.
+BOLZEN = {
+    "zeilen": [
+        [T("Üblich"), T("M12 bis M20 in 4.6 oder 8.8. Ein Passbolzen oder Stabdübel trägt gleich viel, "
+                        "gibt aber weniger nach: sein Loch hat kein Spiel")],
+        [T("Festigkeitsklasse"), T("8.8 trägt höchstens 1.4-mal so viel wie 4.6, und nur in dickerem "
+                                   "Holz")],
+        [T("Hintereinander"), T("mehrere in einer Reihe tragen je weniger, darum hilft eine Reihe mehr "
+                                "als eine Spalte mehr")],
+    ],
+}
+
+#: Was an einem Holz an Blechen wirkt.
+KOMBINATIONEN_AM_HOLZ = {
+    "zeilen": [
+        [T("Was"), T("je Kombination die Bemessungswerte am Gelenk")],
+        ["V", T("die Querkraft, positiv, wenn sie mit dem Hebelarm z Zug unten macht")],
+        ["N", T("die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken "
+                "der Bleche nicht und sagt es")],
+        ["M", T("ein Moment am Gelenk, positiv mit Zug unten; ohne biegesteifen Anschluss "
+                "null")],
+        [T("stossartig"), T("etwa Anprall oder Erdbeben: das Holz trägt mehr, η_t = 1.4")],
+    ],
+}
+
+
 #: Bei jeder Art mit einem Träger dieselbe.
 AUSKLINKUNG = {
     "zeilen": [
@@ -224,17 +277,7 @@ HILFE: Dict[str, Dict[str, dict]] = {
         },
     },
     "schlitzblech": {
-        "holz": {
-            "zeilen": [
-                [T("Gelenk"), T("der Punkt auf der Achse des Holzes, an dem V, N und M gelten. Bis "
-                                "zu den Stabdübeln kommt das Moment V · z dazu")],
-                [T("Feuchteklasse"), T("feuchtes Holz trägt weniger: jeder Widerstand am Holz geht "
-                                       "mit η_w")],
-                [T("Verstärkung"), T("sitzen die Stabdübel nahe am beanspruchten Rand, reissen sie "
-                                     "das Holz quer zur Faser auf. Den Widerstand der Verstärkung "
-                                     "gibt der Hersteller an")],
-            ],
-        },
+        "holz": HOLZENDE,
         "stabduebel": {
             "zeilen": [
                 [T("Üblich"), T("⌀12 bis ⌀16 aus S235, das Holz ist vorgebohrt")],
@@ -242,18 +285,7 @@ HILFE: Dict[str, Dict[str, dict]] = {
                                         "Reihe mehr als eine Spalte mehr")],
             ],
         },
-        "abstaende": {
-            "zeilen": [
-                [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner "
-                                         "als die Mindestabstände: ein zu kleiner steht im Bild "
-                                         "rot")],
-                ["a_1", T("längs der Faser, von Stabdübel zu Stabdübel")],
-                ["a_2", T("quer zur Faser, von Reihe zu Reihe")],
-                ["a_3", T("bis zum Hirnholz; unter Zug mindestens 80 mm")],
-                [T("Rand"), T("oben und unten ergibt er sich aus der Höhe des Holzes. Ohne "
-                              "Querkraft und Moment darf er kleiner sein")],
-            ],
-        },
+        "abstaende": STIFTABSTAENDE,
         "bleche": {
             "zeilen": [
                 [T("Anzahl"), T("jedes Blech gibt zwei Scherfugen mehr, macht aber das Holz "
@@ -264,17 +296,20 @@ HILFE: Dict[str, Dict[str, dict]] = {
                                  "gibt die Norm keine Formel, und die App sagt es")],
             ],
         },
-        "kombinationen": {
+        "kombinationen": KOMBINATIONEN_AM_HOLZ,
+    },
+    "aussenbleche": {
+        "holz": HOLZENDE,
+        "bolzen": BOLZEN,
+        "abstaende": STIFTABSTAENDE,
+        "bleche": {
             "zeilen": [
-                [T("Was"), T("je Kombination die Bemessungswerte am Gelenk")],
-                ["V", T("die Querkraft, positiv, wenn sie mit dem Hebelarm z Zug unten macht")],
-                ["N", T("die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken "
-                        "der Bleche nicht und sagt es")],
-                ["M", T("ein Moment am Gelenk, positiv mit Zug unten; ohne biegesteifen Anschluss "
-                        "null")],
-                [T("stossartig"), T("etwa Anprall oder Erdbeben: das Holz trägt mehr, η_t = 1.4")],
+                [T("Was"), T("zwei gleiche Bleche, je eines auf jeder Seite des Holzes. Jedes bekommt "
+                             "die Hälfte")],
+                [T("Üblich"), T("5 bis 10 mm dick; zusammen tragen sie meist viel mehr als das Holz")],
             ],
         },
+        "kombinationen": KOMBINATIONEN_AM_HOLZ,
     },
     "stuetzenfuss": {
         "platte": {

@@ -1,5 +1,5 @@
 ---
-erzeugt: ed8fec6e6425
+erzeugt: 1ae9feb3c9fc
 art: modul
 tags: [modul]
 ---
@@ -12,10 +12,11 @@ tags: [modul]
 Je Frage ein Nachweis mit einem Erfüllungsgrad je Kombination, wie im
 Stahlbau ([[opencivil.verbindungen.nachweise|.nachweise]]):
 
-- die Stabdübel: je Stabdübel seine Kraft gegen seinen Widerstand, (88);
+- die Stabdübel oder Bolzen, zusammen «Stifte»: je Stift seine Kraft gegen
+  seinen Widerstand, (88);
 - das Holz im Anschluss: der Restquerschnitt unter N und M, (6), (14), (21)
   und (22), seine Schubspannung, (23), und der Block, der unter Zug ausreisst;
-- der Querzug: was die Stabdübel quer zur Faser abreissen wollen, (140).
+- der Querzug: was die Stifte quer zur Faser abreissen wollen, (140).
 
 Die Bemessungswerte der Norm gelten für die Feuchteklasse 1 ohne stossartige
 Einwirkung: jeder Widerstand bekommt η = η_w · η_t.
@@ -43,7 +44,7 @@ SI-Basis.
 def stifttrag(holz: Holzanschluss, rho_k: float, k: Schraubenkraft) -> Stifttrag
 ```
 
-Was der Stabdübel `k` trägt, unter dem Winkel seiner Kraft.
+Was der Stift `k` trägt, unter dem Winkel seiner Kraft.
 
 ### Holznachweis
 
@@ -51,7 +52,7 @@ Was der Stabdübel `k` trägt, unter dem Winkel seiner Kraft.
 class Holznachweis(Verbindungsnachweis)
 ```
 
-Ein Nachweis am Holz: er liest die Kräfte aller Stabdübel zusammen.
+Ein Nachweis am Holz: er liest die Kräfte aller Stifte zusammen.
 
 #### Holznachweis.vorweg
 
@@ -79,7 +80,7 @@ def im_holz(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschlu
 class Stabduebeltrag(Holznachweis)
 ```
 
-Jeder Stabdübel mit seiner Kraft und dem Widerstand unter ihrem Winkel.
+Jeder Stift mit seiner Kraft und dem Widerstand unter ihrem Winkel.
 
 - `THEMA = T('Stabdübel im Holz')`
 - `ART = 'Fh'`
@@ -90,6 +91,16 @@ Jeder Stabdübel mit seiner Kraft und dem Widerstand unter ihrem Winkel.
 ```python
 def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
 ```
+
+### Bolzentrag
+
+```python
+class Bolzentrag(Stabduebeltrag)
+```
+
+Dasselbe mit Bolzen: sie tragen wie Stabdübel (SIA 265:2012, 6.3.1.2).
+
+- `THEMA = T('Bolzen im Holz')`
 
 ### HolzImAnschluss
 
@@ -108,6 +119,15 @@ Der Querschnitt ohne Schlitze und Löcher, und der Block, der ausreisst.
 ```python
 def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
 ```
+
+#### HolzImAnschluss._loch
+
+```python
+@staticmethod
+def _loch(e: Eingaben, w: Zwischenwerte, holz: Holzanschluss) -> Wert
+```
+
+Der Durchmesser eines Lochs: bei Stabdübeln ihr eigener.
 
 #### HolzImAnschluss._normalspannung
 
@@ -141,7 +161,7 @@ Der Block zwischen den äussersten Reihen, bis zum Hirnholz – `None`: nichts h
 class Querzug(Holznachweis)
 ```
 
-Was die Stabdübel quer zur Faser vom Rest des Holzes abreissen wollen.
+Was die Stifte quer zur Faser vom Rest des Holzes abreissen wollen.
 
 - `THEMA = T('Querzug im Holz')`
 - `ART = 'Ft90'`
@@ -162,7 +182,8 @@ def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
 - `FLANKE = {False: 0.6, True: 0.8}` – Der Anteil von f_v,d an einer Flanke: Vollholz, Brettschichtholz.
 - `FLANKE_AB = 0.15` – Eine kürzere Flanke zählt nicht, m.
 - `OHNE_VERSTAERKUNG_AB = 0.7` – Ab diesem Verhältnis a/h braucht der Querzug keine Verstärkung.
-- `NACHWEISE = (Stabduebeltrag, HolzImAnschluss, Querzug)` – Die Nachweise am Holz, in der Folge ihrer Herleitung.
+- `NACHWEISE = (Stabduebeltrag, HolzImAnschluss, Querzug)` – Die Nachweise am Holz mit Stabdübeln, in der Folge ihrer Herleitung.
+- `MIT_BOLZEN = (Bolzentrag, HolzImAnschluss, Querzug)` – Dieselben mit Bolzen.
 
 ## Braucht
 
@@ -184,6 +205,8 @@ def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.verbindung]]
+- [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 
 ## Formeln aus diesem Modul

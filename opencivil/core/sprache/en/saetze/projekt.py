@@ -2576,4 +2576,36 @@ SAETZE: Dict[str, str] = {
     "Wurzelmass w_1": "Gauge w_1",
     "Wurzelmass w_2": "Gauge w_2",
     "Zu schwacher Winkel": "[Winkelprofil:Sg] too weak",
+    "Balken mit Bolzen im Freien": "[Balken:Sg] with [Schraube:pl], outdoors",
+    "Balken zwischen zwei Blechen": "[Balken:Sg] between two [Blech:pl]",
+    "Bleche aussen": "Outside [Blech:pl]",
+    "Bolzen": "[Schraube:Pl]",
+    "Bolzen hintereinander": "[Schraube:Pl] in a row",
+    "Drei Bolzen übereinander tragen die Querkraft und das Moment bis zum Gelenk. Erfüllt.":
+        (
+            "Three [Schraube:pl] one above the other carry the [Querkraft:sg] and the [Moment:sg] "
+            "up to the [Gelenk:sg]. Satisfied."),
+    (
+        "Feuchtes Holz, und die Bolzen sitzen nur im oberen Teil des Balkens. Das Holz trägt "
+        "weniger, und gegen den Querzug braucht es eine Verstärkung. Erfüllt."):
+        (
+            "Moist [Holz:sg], and the [Schraube:pl] sit only in the upper part of the [Balken:sg]."
+            " The [Holz:sg] carries less, and strengthening is needed against [Querzug:sg]. "
+            "Satisfied."),
+    (
+        "Vier starke Bolzen M20 8.8 in einem Holz von nur 80 mm. Die Bolzen halten, aber das Holz "
+        "um sie herum reisst aus."):
+        (
+            "Four strong [Schraube:pl] M20 8.8 in [Holz:sg] of only 80 mm. The [Schraube:pl] hold,"
+            " but the [Holz:sg] around them tears out."),
+    "Zu schmales Holz": "[Holz:Sg] too narrow",
+    "Zugstab zwischen zwei Blechen": "Tension [Stab:sg] between two [Blech:pl]",
+    (
+        "Ein Stab aus Brettschichtholz, 120 × 200 mm, zwischen zwei Blechen von 8 mm, mit sechs "
+        "Bolzen M16 4.6. Am knappsten sind die Bolzen: drei hintereinander tragen je weniger als "
+        "einer allein. Erfüllt."):
+        (
+            "[Stab:A] of glued laminated [Holz:sg], 120 × 200 mm, between two [Blech:pl] of 8 mm, "
+            "with six [Schraube:pl] M16 4.6. The [Schraube:pl] are the most critical: three in a "
+            "row each carry less than one alone. Satisfied."),
 }

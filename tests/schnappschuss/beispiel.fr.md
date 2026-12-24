@@ -1,6 +1,6 @@
 # Beispiel
 
-578 calculs effectués, 755 valeurs déterminées.
+599 calculs effectués, 775 valeurs déterminées.
 
 ## Développement
 
@@ -5271,7 +5271,7 @@ $$
 f_{u,k} = 360\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Entraxe des broches parallèlement au fil** *(SIA 265:2012, 6.2.1.2, tableau 20)*
+**Entraxe entre elles, parallèlement au fil** *(SIA 265:2012, 6.2.1.2, tableau 20)*
 
 $$
 a_1 = 85\,\mathrm{mm}
@@ -5331,7 +5331,7 @@ $$
 e_z = 40\,\mathrm{mm}
 $$
 
-**Diamètre des broches**
+**Diamètre des tiges**
 
 $$
 d = 12\,\mathrm{mm}
@@ -5353,7 +5353,7 @@ $$
 t_1 = \frac{b - m \cdot s}{2 \cdot m} = \frac{160\,\mathrm{mm} - 1 \cdot 10\,\mathrm{mm}}{2 \cdot 1} = 75\,\mathrm{mm}
 $$
 
-**Bras de levier entre l’articulation et les broches** *(SIA 265:2012, 6.1.1.10)*
+**Bras de levier entre l’articulation et les tiges** *(SIA 265:2012, 6.1.1.10)*
 
 $$
 z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 20\,\mathrm{mm} + 85\,\mathrm{mm} + \frac{\left(4 - 1\right) \cdot 85\,\mathrm{mm}}{2} = 232.5\,\mathrm{mm}
@@ -5361,7 +5361,7 @@ $$
 
 > **Hypothèse:** Les broches sont aussi longues que le bois est large, le bois est prépercé, et le trou dans la tôle est 1 mm plus grand que la broche (SIA 265:2012, 8.5.4).
 
-**Module de déplacement par broche et par joint, parallèlement au fil** *(SIA 265:2012, 6.2.1.4, tableau 21)*
+**Module de déplacement par tige et par joint, parallèlement au fil** *(SIA 265:2012, 6.2.1.4, tableau 21)*
 
 $$
 \begin{aligned}
@@ -5405,7 +5405,7 @@ $$
 F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{12} + \frac{0\,\mathrm{kNm} \cdot 127.5\,\mathrm{mm}}{128375\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
 $$
 
-**Force de la broche la plus sollicitée**
+**Force de la tige la plus sollicitée**
 
 $$
 F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(9.2\,\mathrm{kN}\right)^{2} + \left(0\,\mathrm{kN}\right)^{2}} = 9.17\,\mathrm{kN}
@@ -5421,7 +5421,7 @@ $$
 \end{aligned}
 $$
 
-**Moment d’écoulement de la broche** *(SIA 265:2012, 6.1.4.4, (87))*
+**Moment d’écoulement de la tige** *(SIA 265:2012, 6.1.4.4, (87))*
 
 $$
 \begin{aligned}
@@ -5463,7 +5463,7 @@ $$
 \end{aligned}
 $$
 
-**Résistance d’une broche, tous les joints ensemble** *(SIA 265:2012, 6.2.1.1, (88))*
+**Résistance d’une tige, tous les joints ensemble** *(SIA 265:2012, 6.2.1.1, (88))*
 
 $$
 \begin{aligned}
@@ -5473,7 +5473,7 @@ $$
 \end{aligned}
 $$
 
-**Force contre résistance d’une broche**
+**Force contre résistance d’une tige**
 
 $$
 F_{Ed} = 9.17\,\mathrm{kN} \quad \le \quad R_d = 11.12\,\mathrm{kN}
@@ -7693,6 +7693,404 @@ $$
 
 $$
 \alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{89.7\,\mathrm{N}/\mathrm{mm}^{2}} = 3.77 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Tôles extérieures : Barre tendue entre deux tôles
+
+**Rangées superposées**
+
+$$
+n_1 = 2
+$$
+
+**L’une derrière l’autre, parallèlement au fil**
+
+$$
+n_2 = 3
+$$
+
+**Entraxe entre elles, parallèlement au fil** *(SIA 265:2012, 6.2.1.2, tableau 20)*
+
+$$
+a_1 = 115\,\mathrm{mm}
+$$
+
+**Entraxe des rangées perpendiculairement au fil** *(SIA 265:2012, 6.2.1.2, tableau 20)*
+
+$$
+a_2 = 65\,\mathrm{mm}
+$$
+
+**Des premières broches au bois de bout** *(SIA 265:2012, 6.2.1.2, tableau 20)*
+
+$$
+a_3 = 115\,\mathrm{mm}
+$$
+
+**Largeur du bois**
+
+$$
+b = 120\,\mathrm{mm}
+$$
+
+**Hauteur du bois**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**De l’articulation au bois de bout**
+
+$$
+u = 20\,\mathrm{mm}
+$$
+
+**Épaisseur d’une tôle**
+
+$$
+t = 8\,\mathrm{mm}
+$$
+
+**Distance dans la tôle jusqu’à son extrémité**
+
+$$
+e_x = 40\,\mathrm{mm}
+$$
+
+**Distance au bord dans la tôle, en haut et en bas**
+
+$$
+e_z = 40\,\mathrm{mm}
+$$
+
+**Diamètre des tiges**
+
+$$
+d = 16\,\mathrm{mm}
+$$
+
+**Coefficient d’humidité du bois** *(SIA 265:2012, 3.2.1.3, tableau 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Résistance à la traction des boulons** *(SIA 263:2013, 3.4.2, tableau 2)*
+
+$$
+f_{u,k} = 400\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Forme
+
+GL24h, 120 × 200 mm, entre deux tôles de 8 mm, avec 6 boulons M16 4.6.
+
+Au déplacement s’ajoute le jeu initial, de la moitié à la totalité du jeu du trou (SIA 265:2012, 6.3.1.4).
+
+**Bras de levier entre l’articulation et les tiges** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 20\,\mathrm{mm} + 115\,\mathrm{mm} + \frac{\left(3 - 1\right) \cdot 115\,\mathrm{mm}}{2} = 250\,\mathrm{mm}
+$$
+
+> **Hypothèse:** Le bois et les tôles sont percés ensemble, le trou est partout 1 mm plus grand que le boulon (SIA 265:2012, 6.3.1.1), et la tige lisse se trouve dans les plans de cisaillement.
+
+**Module de déplacement par tige et par joint, parallèlement au fil** *(SIA 265:2012, 6.2.1.4, tableau 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1} &= 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  &= 6 \cdot \sqrt{380} \cdot \left(16\right)^{1.7} \\
+  &= 13033\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{en}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**De tout l’assemblage, avec l’humidité du bois – pour un ressort dans le système de poutres** *(SIA 265:2012, 6.2.1.4, tableau 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 1 \cdot 6 \cdot 2 \cdot 13033\,\mathrm{N}/\mathrm{mm} = 156.4\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Non vérifié
+
+Comment les tôles sont fixées de l’autre côté.
+
+Le bois à côté de l’assemblage, y compris son flambage et son déversement.
+
+Le flambage des tôles en compression.
+
+Dans un treillis calculé avec des articulations, la réduction pour la flexion des barres (SIA 265:2012, 5.3.6.2.2).
+
+Fatigue, séisme et incendie.
+
+### Boulons dans le bois
+
+#### Boulons dans le bois – GZT
+
+**Part le long de la barre, due à N et M** *(par défaut)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{80\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 32.5\,\mathrm{mm}}{59238\,\mathrm{mm}^{2}} = 13.3\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(par défaut)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 115\,\mathrm{mm}}{59238\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Force de la tige la plus sollicitée**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(13.3\,\mathrm{kN}\right)^{2} + \left(0\,\mathrm{kN}\right)^{2}} = 13.33\,\mathrm{kN}
+$$
+
+**Portance locale parallèlement au fil, prépercé** *(SIA 265:2012, 6.1.4.3, tableau 18)*
+
+$$
+\begin{aligned}
+  f_{h,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 16\right) \cdot 380 \\
+  &= 26.17\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{en}\ \mathrm{mm},\ \rho_k\ \text{en}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Moment d’écoulement de la tige** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 400 \cdot \left(16\right)^{2.6} \\
+  &= 162141\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**À partir de cette épaisseur, le bois porte pleinement** *(SIA 265:2012, tableau 42, (128))*
+
+$$
+\begin{aligned}
+  t_{2,2} &= 1.78 \cdot \sqrt{\frac{f_{u,k}}{f_{h,0,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 1.78 \cdot \sqrt{\frac{400}{26.17}} \cdot \left(16\right)^{0.8} \\
+  &= 63.9\,\mathrm{mm} \quad \left(f_{u,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,0,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Valeur auxiliaire par plan de cisaillement** *(SIA 265:2012, tableau 42, (128))*
+
+$$
+k_\beta = \sqrt{2} \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right) = \sqrt{2} \cdot \min\left(1;\ \frac{120\,\mathrm{mm}}{63.9\,\mathrm{mm}}\right) = 1.414
+$$
+
+**Deux plans de cisaillement** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\Sigma k_\beta = 2 \cdot k_\beta = 2 \cdot 1.414 = 2.828
+$$
+
+**Plusieurs l’une derrière l’autre portent chacune moins** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 3^{-0.1} \cdot \sqrt[4]{\frac{115\,\mathrm{mm}}{10 \cdot 16\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 0{}^{\circ}}{90^{\circ}} + \frac{0{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.825
+\end{aligned}
+$$
+
+**Résistance d’une tige, tous les joints ensemble** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\begin{aligned}
+  R_d &= 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,0,k} \cdot d} \\
+  &= 0.73 \cdot 1 \cdot 0.825 \cdot 2.828 \cdot \sqrt{162141\,\mathrm{Nmm} \cdot 26.17\,\mathrm{N}/\mathrm{mm}^{2} \cdot 16\,\mathrm{mm}} \\
+  &= 14.04\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force contre résistance d’une tige**
+
+$$
+F_{Ed} = 13.33\,\mathrm{kN} \quad \le \quad R_d = 14.04\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fh,\text{GZT}} = \frac{R_d}{F_{Ed}} = \frac{14.04\,\mathrm{kN}}{13.33\,\mathrm{kN}} = 1.05 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Bois dans l’assemblage
+
+#### Bois dans l’assemblage – GZT
+
+**Section nette, sans les trous** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot \left(h - n_1 \cdot d_0\right) = 120\,\mathrm{mm} \cdot \left(200\,\mathrm{mm} - 2 \cdot 17\,\mathrm{mm}\right) = 19920\,\mathrm{mm}^{2}
+$$
+
+**Résistance à la traction de la section nette** *(SIA 265:2012, 4.2.1.1, (6))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 19920\,\mathrm{mm}^{2} = 239\,\mathrm{kN}
+$$
+
+**Le bloc tient à l’arrière en traction, entre les rangées** *(par défaut)*
+
+$$
+\begin{aligned}
+  R_{t,d} &= \eta_w \cdot f_{t,0,d} \cdot b \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d_0\right) \\
+  &= 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 120\,\mathrm{mm} \cdot \left(2 - 1\right) \cdot \left(65\,\mathrm{mm} - 17\,\mathrm{mm}\right) \\
+  &= 69.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Ou sur ses deux flancs en cisaillement, jusqu’au bois de bout** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot b \cdot l \\
+  &= 1 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 120\,\mathrm{mm} \cdot 345\,\mathrm{mm} \\
+  &= 119.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Hn,\text{GZT}} = \frac{R_{v,d}}{N_{Ed}} = \frac{119.2\,\mathrm{kN}}{80\,\mathrm{kN}} = 1.49 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Traction perpendiculaire au fil dans le bois
+
+#### Traction perpendiculaire au fil dans le bois – GZT
+
+Pas d’action → pas de vérification.
+
+### Pression latérale
+
+Toutes les forces ici valent pour la tôle la plus sollicitée : elle reçoit 50 % du total.
+
+#### Pression latérale – GZT
+
+**Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{40\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 32.5\,\mathrm{mm}}{59238\,\mathrm{mm}^{2}} = 6.7\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 115\,\mathrm{mm}}{59238\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Tôle : pression latérale le long de la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{17\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 104.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Tôle : pression latérale perpendiculairement à la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{17\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 16\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 104.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{F_{b,Rd,p,x}}{F_{x,Ed}} = \frac{104.4\,\mathrm{kN}}{6.7\,\mathrm{kN}} = 15.67 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Rupture à travers les trous
+
+Toutes les forces ici valent pour la tôle la plus sollicitée : elle reçoit 50 % du total.
+
+#### Rupture à travers les trous – GZT
+
+**Tôle : un bloc s’arrache, sous traction**
+
+$$
+A_{t,p,N} = \left(l_{t,p,N} - n_{t,p,N} \cdot d_0\right) \cdot t_p = \left(65\,\mathrm{mm} - 1 \cdot 17\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 384\,\mathrm{mm}^{2}
+$$
+
+**Tôle : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,p,N} = l_{v,p,N} \cdot t_p = 540\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 4320\,\mathrm{mm}^{2}
+$$
+
+**Tôle : un bloc s’arrache, sous traction** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,N} &= \frac{0.9 \cdot f_u \cdot A_{t,p,N} + \frac{f_y}{\sqrt{3}} \cdot A_{v,p,N}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 384\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 4320\,\mathrm{mm}^{2}}{1.25} \\
+  &= 849.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Tôle : aire sans les trous**
+
+$$
+A_{net} = 888\,\mathrm{mm}^{2}
+$$
+
+**Tôle : traction dans la file de trous** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,net} = \frac{0.9 \cdot f_u \cdot A_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 888\,\mathrm{mm}^{2}}{1.25} = 326.1\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{net,\text{GZT}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{326.1\,\mathrm{kN}}{40\,\mathrm{kN}} = 8.15 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Contrainte dans la tôle
+
+Toutes les forces ici valent pour la tôle la plus sollicitée : elle reçoit 50 % du total.
+
+#### Contrainte dans la tôle – GZT
+
+**Contrainte normale maximale dans la tôle**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_p} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_p\right)^{2}} = \frac{40\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 145\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{8\,\mathrm{mm} \cdot \left(145\,\mathrm{mm}\right)^{2}} = 34.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de cisaillement dans la tôle, uniformément répartie**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_p} = \frac{0\,\mathrm{kN}}{8\,\mathrm{mm} \cdot 145\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(34.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 34.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 34.5\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{34.5\,\mathrm{N}/\mathrm{mm}^{2}} = 9.80 \quad \Rightarrow \quad \text{satisfait}
 $$
 
 ### Rupture du sol de fondation : Fundament Stütze
@@ -15265,13 +15663,13 @@ $$
 t_1 = \frac{b - m \cdot s}{2 \cdot m}
 $$
 
-**Bras de levier entre l’articulation et les broches** *(SIA 265:2012, 6.1.1.10)*
+**Bras de levier entre l’articulation et les tiges** *(SIA 265:2012, 6.1.1.10)*
 
 $$
 z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2}
 $$
 
-**Module de déplacement par broche et par joint, parallèlement au fil** *(SIA 265:2012, 6.2.1.4, tableau 21)*
+**Module de déplacement par tige et par joint, parallèlement au fil** *(SIA 265:2012, 6.2.1.4, tableau 21)*
 
 $$
 K_{ser,1} = 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \quad \left(\rho_k\ \text{en}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{en}\ \mathrm{mm}\right)
@@ -15553,7 +15951,7 @@ $$
 f_{h,0,k} = 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \quad \left(d\ \text{en}\ \mathrm{mm},\ \rho_k\ \text{en}\ \mathrm{kg}/\mathrm{m}^{3}\right)
 $$
 
-**Moment d’écoulement de la broche** *(SIA 265:2012, 6.1.4.4, (87))*
+**Moment d’écoulement de la tige** *(SIA 265:2012, 6.1.4.4, (87))*
 
 $$
 M_{u,k} = 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \quad \left(f_{u,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{en}\ \mathrm{mm}\right)
@@ -15577,7 +15975,7 @@ $$
 k_{red} = \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right)
 $$
 
-**Résistance d’une broche, tous les joints ensemble** *(SIA 265:2012, 6.2.1.1, (88))*
+**Résistance d’une tige, tous les joints ensemble** *(SIA 265:2012, 6.2.1.1, (88))*
 
 $$
 R_d = 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,0,k} \cdot d}
@@ -15637,6 +16035,20 @@ $$
 
 $$
 q_{V,Ed} = \frac{V_{Ed}}{l_V}
+$$
+
+### Boulons dans le bois
+
+**À partir de cette épaisseur, le bois porte pleinement** *(SIA 265:2012, tableau 42, (128))*
+
+$$
+t_{2,2} = 1.78 \cdot \sqrt{\frac{f_{u,k}}{f_{h,0,k}}} \cdot \left(d\right)^{0.8} \quad \left(f_{u,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,0,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**Valeur auxiliaire par plan de cisaillement** *(SIA 265:2012, tableau 42, (128))*
+
+$$
+k_\beta = \sqrt{2} \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right)
 $$
 
 ### Fondation
@@ -16856,7 +17268,7 @@ $$
 
 **Ce qui agit où**
 
-| Combinaison | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M dans les broches [kNm] |
+| Combinaison | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M dans les tiges [kNm] |
 | :--- | ---: | ---: | ---: |
 | GZT | $0.0$ | $110.0$ | $0.00$ |
 
@@ -16981,6 +17393,31 @@ $$
 | Pression latérale | GZT | $1 = 1$ | $\eta_w = 0.821$ | $1.22$ |
 | Rupture à travers les trous | GZT | $V_{Rd,w,v} = 320.0\,\mathrm{kN}$ | $V_{Ed} = 150.0\,\mathrm{kN}$ | $2.13$ |
 | Contrainte dans la tôle | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 89.7\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.77$ |
+
+### Barre tendue entre deux tôles
+
+**Données de l’assemblage**
+
+$$
+b = 120\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad n_1 = 2 \qquad n_2 = 3 \qquad a_1 = 115\,\mathrm{mm} \qquad a_2 = 65\,\mathrm{mm} \qquad a_3 = 115\,\mathrm{mm} \qquad t = 8\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M dans les tiges [kNm] |
+| :--- | ---: | ---: | ---: |
+| GZT | $0.0$ | $80.0$ | $0.00$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Boulons dans le bois | GZT | $R_d = 14.04\,\mathrm{kN}$ | $F_{Ed} = 13.33\,\mathrm{kN}$ | $1.05$ |
+| Bois dans l’assemblage | GZT | $R_{v,d} = 119.2\,\mathrm{kN}$ | $N_{Ed} = 80.0\,\mathrm{kN}$ | $1.49$ |
+| Traction perpendiculaire au fil dans le bois | GZT | – | – | – |
+| Pression latérale | GZT | $F_{b,Rd,p,x} = 104.4\,\mathrm{kN}$ | $F_{x,Ed} = 6.7\,\mathrm{kN}$ | $15.67$ |
+| Rupture à travers les trous | GZT | $N_{Rd,net} = 326.1\,\mathrm{kN}$ | $N_{Ed} = 40.0\,\mathrm{kN}$ | $8.15$ |
+| Contrainte dans la tôle | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 34.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $9.80$ |
+
+> **Remarque:** Traction perpendiculaire au fil dans le bois – GZT : Pas d’action → pas de vérification.
 
 ### Fundament Stütze
 
@@ -17901,11 +18338,11 @@ Toutes les vérifications effectuées sont satisfaites.
 | Entraxe vertical des boulons | $p_1$ | $60$ | mm | Valeur par défaut |
 | Boulons superposés | $n_1$ | $3$ |  | Valeur par défaut |
 | Épaisseur du plat d’attache | $t$ | $10$ | mm | Valeur par défaut |
-| Entraxe des broches parallèlement au fil | $a_1$ | $85$ | mm | Valeur par défaut |
+| Entraxe entre elles, parallèlement au fil | $a_1$ | $85$ | mm | Valeur par défaut |
 | Entraxe des rangées perpendiculairement au fil | $a_2$ | $50$ | mm | Valeur par défaut |
 | Des premières broches au bois de bout | $a_3$ | $85$ | mm | Valeur par défaut |
 | Largeur du bois | $b$ | $160$ | mm | Valeur par défaut |
-| Diamètre des broches | $d$ | $12$ | mm | Valeur par défaut |
+| Diamètre des tiges | $d$ | $12$ | mm | Valeur par défaut |
 | Distance dans la tôle jusqu’à son extrémité | $e_x$ | $40$ | mm | Valeur par défaut |
 | Distance au bord dans la tôle, en haut et en bas | $e_z$ | $40$ | mm | Valeur par défaut |
 | Coefficient d’humidité du bois | $\eta_w$ | $1$ |  | Valeur par défaut |
@@ -18025,3 +18462,22 @@ Toutes les vérifications effectuées sont satisfaites.
 | Boulons l’un au-dessus de l’autre, dans chaque côté | $n_1$ | $3$ |  | Valeur par défaut |
 | Du dos de la cornière aux boulons dans l’âme de la poutre | $w_1$ | $55$ | mm | Valeur par défaut |
 | Du dos de la cornière aux boulons sur l’élément de construction porteur | $w_2$ | $55$ | mm | Valeur par défaut |
+| Entraxe entre elles, parallèlement au fil | $a_1$ | $115$ | mm | Valeur par défaut |
+| Entraxe des rangées perpendiculairement au fil | $a_2$ | $65$ | mm | Valeur par défaut |
+| Des premières broches au bois de bout | $a_3$ | $115$ | mm | Valeur par défaut |
+| Largeur du bois | $b$ | $120$ | mm | Valeur par défaut |
+| Diamètre des tiges | $d$ | $16$ | mm | Valeur par défaut |
+| Distance dans la tôle jusqu’à son extrémité | $e_x$ | $40$ | mm | Valeur par défaut |
+| Distance au bord dans la tôle, en haut et en bas | $e_z$ | $40$ | mm | Valeur par défaut |
+| Coefficient d’humidité du bois | $\eta_w$ | $1$ |  | Valeur par défaut |
+| Résistance à la traction des boulons | $f_{u,k}$ | $400$ | N/mm² | Valeur par défaut |
+| Hauteur du bois | $h$ | $200$ | mm | Valeur par défaut |
+| Degré de conformité Contrainte dans la tôle – GZT | $\alpha_{sig,\text{GZT}}$ | $9.80$ |  | calculé |
+| Degré de conformité Bois dans l’assemblage – GZT | $\alpha_{Hn,\text{GZT}}$ | $1.49$ |  | calculé |
+| Degré de conformité Pression latérale – GZT | $\alpha_{Fb,\text{GZT}}$ | $15.67$ |  | calculé |
+| Degré de conformité Rupture à travers les trous – GZT | $\alpha_{net,\text{GZT}}$ | $8.15$ |  | calculé |
+| Degré de conformité Boulons dans le bois – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.05$ |  | calculé |
+| Rangées superposées | $n_1$ | $2$ |  | Valeur par défaut |
+| L’une derrière l’autre, parallèlement au fil | $n_2$ | $3$ |  | Valeur par défaut |
+| Épaisseur d’une tôle | $t$ | $8$ | mm | Valeur par défaut |
+| De l’articulation au bois de bout | $u$ | $20$ | mm | Valeur par défaut |

@@ -1,5 +1,5 @@
 ---
-erzeugt: 6fa48cbe093b
+erzeugt: 740554536f0e
 art: modul
 tags: [modul]
 ---
@@ -286,7 +286,9 @@ steht an ihren Zeichen, `titel` nennt Bauteil und Richtung.
 ## Gebraucht von
 
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten.auflage]]
+- [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]

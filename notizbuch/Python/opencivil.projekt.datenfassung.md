@@ -1,5 +1,5 @@
 ---
-erzeugt: df55f9a2f1f6
+erzeugt: b4697af7a8b7
 art: modul
 tags: [modul]
 ---
@@ -375,6 +375,16 @@ def winkelanschluesse(roh: Any) -> Tuple[Any, List[str]]
 Der Uebergang zum Winkelanschluss (2026-12-23): eine Verbindung hat einen
 Teil fuer ihn mehr. Einer alten Datei fehlt er, und gebraucht wird er
 erst, wenn man diese Art waehlt.
+
+### bleche_aussen
+
+```python
+def bleche_aussen(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den Blechen aussen am Holz (2026-12-24): eine Verbindung
+hat einen Teil fuer sie mehr, der einer alten Datei fehlt wie dem
+Winkelanschluss der seine.
 
 ### angegebene_datenfassung
 

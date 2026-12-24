@@ -1,5 +1,5 @@
 ---
-erzeugt: 4deb1f31b209
+erzeugt: 949761f2460a
 art: formel
 tags: [formel]
 ---
@@ -39,6 +39,7 @@ $$
 ## Themen
 
 - [[Stabdübel im Holz]]
+- [[Bolzen im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

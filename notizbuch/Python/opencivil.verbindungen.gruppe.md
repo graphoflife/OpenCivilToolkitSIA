@@ -1,5 +1,5 @@
 ---
-erzeugt: cd9338cf6388
+erzeugt: b5e3b26587a0
 art: modul
 tags: [modul]
 ---
@@ -148,8 +148,8 @@ Die Schraube mit der grössten Kraft.
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
-- [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]

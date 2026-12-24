@@ -5,7 +5,7 @@ VERANTWORTUNG:
 Der :class:`VerbindungEintrag` als speicherbare Datenklasse: was verbunden
 wird -- die Profile und ihre Stähle, das Holz, der Beton --, die Art der Verbindung und
 die Kombinationen. Die Masse je Art stehen in einem eigenen Teil unter dem
-Namen der Art (:class:`Artteil`), die Schrauben oder Stabdübel darin in einem
+Namen der Art (:class:`~opencivil.projekt.artteil.Artteil`), die Schrauben oder Stabdübel darin in einem
 weiteren: ein Wechsel der Art deutet so keine Zahl um, und eine Art kann
 mehrere Schraubenbilder haben (Plan vom 2026-12-22). Gerechnet wird in
 :mod:`opencivil.verbindungen`.
@@ -14,7 +14,8 @@ DIE VORGABEN (nach Vorgabe, nicht vom Benutzer):
 Ein IPE 300 an einer HEA 200, ein Fahnenblech von 10 mm mit drei Schrauben
 M20 8.8 in Regelabständen und Kehlnähten von 6 mm, das Gelenk «beides»
 (Benutzer, 2026-12-22), V = 100 kN. Ein Holz von 160 × 240 mm an einem
-Schlitzblech von 8 mm mit 3 × 4 Stabdübeln ⌀12 aus S235 in Regelabständen.
+Schlitzblech von 8 mm mit 3 × 4 Stabdübeln ⌀12 aus S235 in Regelabständen, eines
+von 120 × 200 mm zwischen zwei Blechen von 8 mm mit 2 × 3 Bolzen M16 4.6.
 Eine HEB 200 auf einer Fussplatte 300 × 300 × 25 mm, 30 mm Mörtel mit
 f_ck = 50 N/mm² und ein Beton von 1.2 × 1.2 × 0.5 m; die Reibung mit μ = 0.20
 hält V, sonst eine Knagge HEB 100 von 130 mm. Ein L 80 × 80 × 8 mit drei M20
@@ -29,7 +30,7 @@ from typing import Any, Dict, Iterable, Iterator, List, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, GRAD, KN, KNM, MM, N_PRO_MM2, Groesse
 from opencivil.core.sprache import T, ohne_punkt
-from opencivil.material.holz import Feuchteklasse
+from opencivil.projekt.artteil import Artteil
 from opencivil.projekt.aus_system import VonStabendenEintrag
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
 from opencivil.projekt.fallnamen import Fallnamen
@@ -37,12 +38,13 @@ from opencivil.projekt.felder import als_groesse, bereich, teil
 from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name, naechster_name
+from opencivil.projekt.verbindung_holz import AussenblecheEintrag, SchlitzblechEintrag
 from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import profil
 from opencivil.stahlprofile.winkel import winkel
 from opencivil.verbindungen.arten import (
-    ARTEN, Verbindungsart, knotenblech as am_knoten, schlitzblech as im_holz,
-    stirnplatte as am_ende, stuetzenfuss as am_fuss, traegerende, winkelanschluss as am_winkel,
+    ARTEN, Verbindungsart, knotenblech as am_knoten, stirnplatte as am_ende,
+    stuetzenfuss as am_fuss, traegerende, winkelanschluss as am_winkel,
 )
 from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.fahnenblech import (
@@ -51,7 +53,6 @@ from opencivil.verbindungen.arten.fahnenblech import (
 from opencivil.verbindungen.arten.traegerende import Ausklinkung
 from opencivil.verbindungen.bauteil import Verbindungskombination
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
-from opencivil.verbindungen.mittel.stabduebel import Stabduebelgroesse
 
 
 @dataclass
@@ -77,30 +78,6 @@ class VerbindungskombinationEintrag(Beschreibung):
     def fuer_den_kern(self) -> Verbindungskombination:
         return Verbindungskombination(self.name, als_groesse(self, "V"), als_groesse(self, "N"),
                                       als_groesse(self, "M"), self.stossartig)
-
-
-class Artteil(Beschreibung):
-    """Die Masse einer Art, mit ihren Schrauben oder Stabdübeln in einem Teil davon."""
-
-    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
-        """Die Teile, deren Felder die Vorgaben der Art sind."""
-        raise NotImplementedError
-
-    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
-        """Die Wahlen der Art, wie der Kern sie nimmt."""
-        raise NotImplementedError
-
-    def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
-        """Was am ganzen Eintrag nur für diese Art gilt -- ohne eigene Regel nichts."""
-        return iter(())
-
-    def laengs_des_stegs(self) -> bool:
-        """Ob ihr V längs des Stegs wirkt -- sonst längs der Flansche."""
-        return True
-
-    def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
-        """Das Stahlprofil des angeschlossenen Bauteils -- leer, wo es keines ist."""
-        return ""
 
 
 def nur_i_profile(namen: Iterable[str], wo: str) -> Iterator[ProjektFehler]:
@@ -370,69 +347,6 @@ class KnotenblechEintrag(Artteil):
 
 
 @dataclass
-class StabduebelbildEintrag(Beschreibung):
-    """Die Stabdübel eines Anschlusses: welche, wie viele und wie sie stehen."""
-
-    VORGABEN = im_holz.VORGABEN_STABDUEBEL
-
-    groesse: Stabduebelgroesse = Stabduebelgroesse.D12
-    f_uk: float = bereich(360.0, heisst=T("Zugfestigkeit f_uk"), einheit=N_PRO_MM2, ueber=0.0,
-                          bis=1000.0)
-    reihen: int = bereich(3, heisst=T("Reihen übereinander"), ab=1, bis=20)
-    spalten: int = bereich(4, heisst=T("Stabdübel hintereinander"), ab=1, bis=20)
-    abstaende: im_holz.Abstandswahl = im_holz.Abstandswahl.REGEL
-    a_1: float = bereich(85.0, heisst=T("Abstand a_1"), einheit=MM, ueber=0.0)
-    a_2: float = bereich(50.0, heisst=T("Abstand a_2"), einheit=MM, ueber=0.0)
-    a_3: float = bereich(85.0, heisst=T("Abstand a_3"), einheit=MM, ueber=0.0)
-
-
-@dataclass
-class SchlitzblechEintrag(Artteil):
-    """Die Masse eines Holzes an Schlitzblechen, mit seinen Stabdübeln."""
-
-    VORGABEN = im_holz.VORGABEN_ANSCHLUSS
-
-    b: float = bereich(160.0, heisst=T("Breite b"), einheit=MM, ueber=0.0)
-    h: float = bereich(240.0, heisst=T("Höhe h"), einheit=MM, ueber=0.0)
-    feuchteklasse: Feuchteklasse = Feuchteklasse.EINS
-    u: float = bereich(20.0, heisst=T("Abstand u"), einheit=MM, ab=0.0)
-    """Vom Gelenk bis zum Hirnholz."""
-
-    bleche: im_holz.Blechzahl = im_holz.Blechzahl.EINS
-    t: float = bereich(8.0, heisst=T("Dicke t"), einheit=MM, ueber=0.0, bis=30.0)
-    s: float = bereich(10.0, heisst=T("Schlitz s"), einheit=MM, ueber=0.0)
-    teilung: im_holz.Teilung = im_holz.Teilung.REGEL
-    t_1: float = bereich(40.0, heisst=T("Seitenholz t_1"), einheit=MM, ueber=0.0)
-    """Nur mit eigener Teilung gebraucht, ab zwei Blechen."""
-
-    e_x: float = bereich(40.0, heisst=T("Randabstand e_x"), einheit=MM, ueber=0.0)
-    e_z: float = bereich(40.0, heisst=T("Randabstand e_z"), einheit=MM, ueber=0.0)
-    lage: im_holz.Duebellage = im_holz.Duebellage.MITTE
-    a_o: float = bereich(60.0, heisst=T("Abstand a_o"), einheit=MM, ueber=0.0)
-    """Von der Oberkante des Holzes zur obersten Reihe -- nur mit eigener Lage gebraucht."""
-
-    verstaerkung: im_holz.Verstaerkung = im_holz.Verstaerkung.KEINE
-    R_90: float = bereich(10.0, heisst=T("Widerstand R_90"), einheit=KN, ueber=0.0)
-    datenblatt: str = ""
-    """Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt."""
-
-    stabduebel: StabduebelbildEintrag = teil(StabduebelbildEintrag, heisst=T("Stabdübel"))
-
-    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
-        return self.stabduebel, self
-
-    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
-        """Dazu, welche Ränder die Kombinationen beanspruchen: ohne eine zählen alle als beansprucht."""
-        faelle = [k for k in eintrag.kombinationen if k.aktiv]
-        quer = not faelle or any(
-            k.V or k.M or (k.N and self.lage is im_holz.Duebellage.EIGENE) for k in faelle)
-        return {"groesse": self.stabduebel.groesse, "abstaende": self.stabduebel.abstaende,
-                "bleche": self.bleche, "teilung": self.teilung, "lage": self.lage,
-                "verstaerkung": self.verstaerkung, "feuchteklasse": self.feuchteklasse,
-                "datenblatt": self.datenblatt, "quer": quer, "zug": quer or any(k.N > 0.0 for k in faelle)}
-
-
-@dataclass
 class StuetzenfussEintrag(Artteil):
     """Eine Stütze auf ihrer Fussplatte, mit Mörtel, Beton und der Knagge."""
 
@@ -507,7 +421,8 @@ class VerbindungEintrag(BauteilEintrag):
         "art", Verbindungsart.FAHNENBLECH, Verbindungsart.STIRNPLATTE,
         Verbindungsart.WINKELANSCHLUSS, Verbindungsart.KNOTENBLECH))
     stahl_blech: str = materialfeld("baustahl")
-    holz: str = materialfeld("holz", wirkt=wenn("art", Verbindungsart.SCHLITZBLECH))
+    holz: str = materialfeld("holz", wirkt=wenn(
+        "art", Verbindungsart.SCHLITZBLECH, Verbindungsart.AUSSENBLECHE))
     stahl_stuetze: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.STUETZENFUSS))
     beton: str = materialfeld("beton", wirkt=wenn("art", Verbindungsart.STUETZENFUSS))
 
@@ -517,6 +432,7 @@ class VerbindungEintrag(BauteilEintrag):
                                                    heisst=T("Winkelanschluss"))
     knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T("Stab an Knotenblech"))
     schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T("Schlitzblech"))
+    aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T("Bleche aussen"))
     stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T("Stützenfuss"))
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""

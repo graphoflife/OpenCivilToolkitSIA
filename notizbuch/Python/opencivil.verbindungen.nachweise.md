@@ -1,5 +1,5 @@
 ---
-erzeugt: fe64a94c26ca
+erzeugt: 0d91a2bb276d
 art: modul
 tags: [modul]
 ---
@@ -392,7 +392,9 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.auflage]]
+- [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]

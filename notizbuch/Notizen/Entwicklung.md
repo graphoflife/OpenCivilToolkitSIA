@@ -7,6 +7,28 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-24 · Verbindungen, fünfter Teil a) – Bleche aussen am Holz
+
+Ein Holz zwischen zwei Blechen, mit Bolzen durch alles: einfacher zu bauen als
+ein Schlitz, dafür sieht man den Stahl. Beispiel: ein Zugstab GL24h 120 × 200 mm
+mit sechs Bolzen M16 4.6 zwischen zwei Blechen von 8 mm. Ab 64 mm trägt das Holz
+voll. Drei Bolzen hintereinander zählen je nur zu 83 %, das gibt 14.0 kN je
+Bolzen und 84 kN zusammen; von Hand gerechnet, in den Tests.
+
+Warum so gebaut:
+
+- **Was Schlitzblech und Bleche aussen teilen,** steht jetzt einmal
+  (`holzende.py`): Holz, Abstände, Hebelarm, Querzug, Verstärkung. Eine Art sagt
+  nur noch, wo ihre Bleche liegen.
+- **«Stift»** heisst in gemeinsamen Sätzen, was Stabdübel oder Bolzen sein kann.
+- **Die Festigkeitsklasse** wählt man wie bei den Schrauben des Stahlbaus; die
+  Zugfestigkeit kommt daraus.
+- **Bolzen haben Spiel.** Die Verschiebung ist darum grösser, als das
+  Verschiebungsmodul allein sagt; die Herleitung nennt den Schlupf.
+- **Datenfassung 26:** dazu kommen die Bleche aussen. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-23 · Verbindungen, vierter Teil d) – der Winkelanschluss
 
 Der letzte Anschluss dieses Teils: ein Träger an einem oder zwei Winkeln, an

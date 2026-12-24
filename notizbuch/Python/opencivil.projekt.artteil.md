@@ -1,0 +1,76 @@
+---
+erzeugt: 7539fefb0616
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/projekt/artteil.py
+> was die Masse jeder Art einer Verbindung gemeinsam haben.
+> Paket [[opencivil.projekt]] · [Quelltext](../../opencivil/projekt/artteil.py)
+
+## VERANTWORTUNG
+
+[[opencivil.projekt.artteil#Artteil|Artteil]]: ein Teil des Eintrags einer Verbindung
+([[opencivil.projekt.verbindung]]) unter dem Namen ihrer Art. Er sagt, wo
+ihre Vorgaben stehen, welche Wahlen der Kern bekommt und was nur für sie gilt.
+
+## Inhalt
+
+### Artteil
+
+```python
+class Artteil(Beschreibung)
+```
+
+Die Masse einer Art, mit ihren Schrauben oder Stabdübeln in einem Teil davon.
+
+#### Artteil.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+Die Teile, deren Felder die Vorgaben der Art sind.
+
+#### Artteil.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+Die Wahlen der Art, wie der Kern sie nimmt.
+
+#### Artteil.regeln_der_art
+
+```python
+def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
+```
+
+Was am ganzen Eintrag nur für diese Art gilt – ohne eigene Regel nichts.
+
+#### Artteil.laengs_des_stegs
+
+```python
+def laengs_des_stegs(self) -> bool
+```
+
+Ob ihr V längs des Stegs wirkt – sonst längs der Flansche.
+
+#### Artteil.profil_des_stabs
+
+```python
+def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
+```
+
+Das Stahlprofil des angeschlossenen Bauteils – leer, wo es keines ist.
+
+
+## Braucht
+
+- [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.meldung]]
+- [[opencivil.projekt.verbindung]]
+
+## Gebraucht von
+
+- [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_holz]]

@@ -2606,4 +2606,36 @@ SAETZE: Dict[str, str] = {
     "Wurzelmass w_1": "Distance de trusquinage w_1",
     "Wurzelmass w_2": "Distance de trusquinage w_2",
     "Zu schwacher Winkel": "[Winkelprofil:Sg] trop faible",
+    "Balken mit Bolzen im Freien": "[Balken:Sg] avec [Schraube:pl], à l’extérieur",
+    "Balken zwischen zwei Blechen": "[Balken:Sg] entre deux [Blech:pl]",
+    "Bleche aussen": "[Blech:Pl] extérieures",
+    "Bolzen": "[Schraube:Pl]",
+    "Bolzen hintereinander": "[Schraube:Pl] en file",
+    "Drei Bolzen übereinander tragen die Querkraft und das Moment bis zum Gelenk. Erfüllt.":
+        (
+            "Trois [Schraube:pl] superposés portent [Querkraft:le] et [Moment:le] jusqu’à "
+            "[Gelenk:le]. Satisfait."),
+    (
+        "Feuchtes Holz, und die Bolzen sitzen nur im oberen Teil des Balkens. Das Holz trägt "
+        "weniger, und gegen den Querzug braucht es eine Verstärkung. Erfüllt."):
+        (
+            "[Holz:Sg] humide, et [Schraube:les] ne se trouvent que dans la partie supérieure "
+            "[Balken:du]. [Holz:Le] porte moins, et il faut un renforcement contre [Querzug:le]. "
+            "Satisfait."),
+    (
+        "Vier starke Bolzen M20 8.8 in einem Holz von nur 80 mm. Die Bolzen halten, aber das Holz "
+        "um sie herum reisst aus."):
+        (
+            "Quatre [Schraube:pl] forts M20 8.8 dans [Holz:un] de seulement 80 mm. [Schraube:Les] "
+            "tiennent, mais [Holz:le] autour s’arrache."),
+    "Zu schmales Holz": "[Holz:Sg] trop étroit",
+    "Zugstab zwischen zwei Blechen": "[Stab:Sg] tendue entre deux [Blech:pl]",
+    (
+        "Ein Stab aus Brettschichtholz, 120 × 200 mm, zwischen zwei Blechen von 8 mm, mit sechs "
+        "Bolzen M16 4.6. Am knappsten sind die Bolzen: drei hintereinander tragen je weniger als "
+        "einer allein. Erfüllt."):
+        (
+            "[Stab:Un] en [Holz:sg] lamellé-collé, 120 × 200 mm, entre deux [Blech:pl] de 8 mm, "
+            "avec six [Schraube:pl] M16 4.6. [Schraube:Les] sont déterminants : trois en file "
+            "portent chacun moins qu’un seul. Satisfait."),
 }

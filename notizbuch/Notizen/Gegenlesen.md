@@ -132,6 +132,11 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       «intaglio». Ein Dübel in der Böschung heisst jetzt en “pin”, it
       «perno», damit “dowel” und «spinotto» dem Stabdübel gehören.
 
+- [ ] **«Stift» für Stabdübel oder Bolzen** (2026-12-24): “fastener”, «tige»,
+      «mezzo di unione». Gemeint ist der glatte Stift quer durch das Holz; fr
+      möglich auch «organe d’assemblage». «Bleche aussen» heisst “outside
+      plates”, «tôles extérieures», «lamiere esterne».
+
 - [ ] **Übersetzungen der Verbindungen gegenlesen** (2026-12-23): die App
       heisst «Connections», «Assemblages», «Collegamenti». Das Fahnenblech
       ist “fin plate”, «plat d’attache», «piatto d’attacco» – fr und it sind

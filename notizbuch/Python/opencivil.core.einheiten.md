@@ -1,5 +1,5 @@
 ---
-erzeugt: 6410a102d8f5
+erzeugt: 64e112ed1562
 art: modul
 tags: [modul]
 ---
@@ -625,6 +625,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.projekt.staebe]]
 - [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.platte]]
@@ -646,7 +647,9 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.stuetzmauer.unbewehrt]]
+- [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]

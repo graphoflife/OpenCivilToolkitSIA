@@ -1,5 +1,5 @@
 ---
-erzeugt: da5fd88be965
+erzeugt: 5b2316bfe902
 art: formel
 tags: [formel]
 normstelle: ["SIA 265:2012, Tabelle 42, (129)", "SIA 265:2012, Tabelle 42, (130)"]
@@ -19,7 +19,7 @@ $$
 | --- | --- | --- | --- |
 | $f_{u,k}$ | Zugfestigkeit des Stabdübels | N/mm² | Vorgabe |
 | $f_{h,\alpha,k}$ | – | N/mm² | [[Lochleibungsfestigkeit schräg zur Faser]] |
-| $d$ | Durchmesser der Stabdübel | mm | Vorgabe |
+| $d$ | Durchmesser der Stifte | mm | Vorgabe |
 
 ## Beispiel
 
@@ -40,7 +40,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.stabduebel#_hilfswerte_schreiben|_hilfswerte_schreiben]]
+- [[opencivil.verbindungen.mittel.stabduebel#Stifttrag.dicke_schreiben|Stifttrag.dicke_schreiben]]
 
 ## Themen
 

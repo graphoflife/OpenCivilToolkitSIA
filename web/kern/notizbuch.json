@@ -197,6 +197,12 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Bolzen im Holz",
+      "pfad": "Formelsammlung/Themen/Bolzen im Holz.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -1179,7 +1185,8 @@
         "k_{red}"
       ],
       "themen": [
-        "Stabdübel im Holz"
+        "Stabdübel im Holz",
+        "Bolzen im Holz"
       ]
     },
     {
@@ -2796,6 +2803,7 @@
         "Druck unter der Fussplatte",
         "Querkraft am Fuss",
         "Kehlnähte am Fuss",
+        "Bolzen im Holz",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -3470,7 +3478,8 @@
         "M_{u,k}"
       ],
       "themen": [
-        "Stabdübel im Holz"
+        "Stabdübel im Holz",
+        "Bolzen im Holz"
       ]
     },
     {
@@ -4170,6 +4179,17 @@
       ]
     },
     {
+      "name": "Hilfswert eines Holzes zwischen zwei Blechen",
+      "pfad": "Formelsammlung/Formeln/Hilfswert eines Holzes zwischen zwei Blechen.md",
+      "art": "formel",
+      "zeichen": [
+        "k_\\beta"
+      ],
+      "themen": [
+        "Bolzen im Holz"
+      ]
+    },
+    {
       "name": "Hilfswert eines Mittelholzes",
       "pfad": "Formelsammlung/Formeln/Hilfswert eines Mittelholzes.md",
       "art": "formel",
@@ -4199,7 +4219,8 @@
         "\\Sigma k_\\beta"
       ],
       "themen": [
-        "Stabdübel im Holz"
+        "Stabdübel im Holz",
+        "Bolzen im Holz"
       ]
     },
     {
@@ -4262,10 +4283,12 @@
       "pfad": "Formelsammlung/Formeln/Holzdicke für vollen Widerstand.md",
       "art": "formel",
       "zeichen": [
-        "t_{1,2}"
+        "t_{1,2}",
+        "t_{2,2}"
       ],
       "themen": [
-        "Stabdübel im Holz"
+        "Stabdübel im Holz",
+        "Bolzen im Holz"
       ]
     },
     {
@@ -4627,7 +4650,8 @@
       ],
       "themen": [
         "Abscheren der Schrauben",
-        "Stabdübel im Holz"
+        "Stabdübel im Holz",
+        "Bolzen im Holz"
       ]
     },
     {
@@ -5037,7 +5061,8 @@
         "f_{h,0,k}"
       ],
       "themen": [
-        "Stabdübel im Holz"
+        "Stabdübel im Holz",
+        "Bolzen im Holz"
       ]
     },
     {
@@ -5048,7 +5073,8 @@
         "f_{h,90,k}"
       ],
       "themen": [
-        "Stabdübel im Holz"
+        "Stabdübel im Holz",
+        "Bolzen im Holz"
       ]
     },
     {
@@ -5059,7 +5085,8 @@
         "f_{h,\\alpha,k}"
       ],
       "themen": [
-        "Stabdübel im Holz"
+        "Stabdübel im Holz",
+        "Bolzen im Holz"
       ]
     },
     {
@@ -6942,7 +6969,8 @@
       "themen": [
         "Abscheren der Schrauben",
         "Lochleibung",
-        "Stabdübel im Holz"
+        "Stabdübel im Holz",
+        "Bolzen im Holz"
       ]
     },
     {
@@ -8514,7 +8542,8 @@
         "R_d"
       ],
       "themen": [
-        "Stabdübel im Holz"
+        "Stabdübel im Holz",
+        "Bolzen im Holz"
       ]
     },
     {
@@ -8655,7 +8684,8 @@
         "\\alpha"
       ],
       "themen": [
-        "Stabdübel im Holz"
+        "Stabdübel im Holz",
+        "Bolzen im Holz"
       ]
     },
     {
@@ -15742,6 +15772,20 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.projekt.artteil",
+      "pfad": "Python/opencivil.projekt.artteil.md",
+      "art": "modul",
+      "kurz": "was die Masse jeder Art einer Verbindung gemeinsam haben.",
+      "stichworte": [
+        "Artteil",
+        "Artteil.traeger_der_vorgaben",
+        "Artteil.wahlen",
+        "Artteil.regeln_der_art",
+        "Artteil.laengs_des_stegs",
+        "Artteil.profil_des_stabs"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aufbau",
       "pfad": "Python/opencivil.projekt.aufbau.md",
       "art": "modul",
@@ -16451,6 +16495,7 @@
         "_winkelanschluesse",
         "_knotenbleche",
         "_schlitzbleche",
+        "_aussenbleche",
         "_stuetzenfuesse"
       ]
     },
@@ -16587,6 +16632,7 @@
         "kurze_stirnplatten",
         "ausgeklinkte_traeger",
         "winkelanschluesse",
+        "bleche_aussen",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17411,12 +17457,6 @@
       "stichworte": [
         "VerbindungskombinationEintrag",
         "VerbindungskombinationEintrag.fuer_den_kern",
-        "Artteil",
-        "Artteil.traeger_der_vorgaben",
-        "Artteil.wahlen",
-        "Artteil.regeln_der_art",
-        "Artteil.laengs_des_stegs",
-        "Artteil.profil_des_stabs",
         "nur_i_profile",
         "nur_winkel",
         "SchraubenbildEintrag",
@@ -17444,10 +17484,6 @@
         "KnotenblechEintrag.ist_winkel",
         "KnotenblechEintrag.wahlen",
         "KnotenblechEintrag.regeln_der_art",
-        "StabduebelbildEintrag",
-        "SchlitzblechEintrag",
-        "SchlitzblechEintrag.traeger_der_vorgaben",
-        "SchlitzblechEintrag.wahlen",
         "StuetzenfussEintrag",
         "StuetzenfussEintrag.mit_knagge",
         "StuetzenfussEintrag.traeger_der_vorgaben",
@@ -17466,6 +17502,26 @@
         "VerbindungEintrag.kombination_anlegen",
         "VerbindungEintrag.fallnamen",
         "VerbindungEintrag.kombination"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.verbindung_holz",
+      "pfad": "Python/opencivil.projekt.verbindung_holz.md",
+      "art": "modul",
+      "kurz": "die Verbindungen im Holz, wie die Oberfläche sie beschreibt.",
+      "stichworte": [
+        "StabduebelbildEintrag",
+        "BolzenbildEintrag",
+        "Holzteil",
+        "Holzteil.stifte",
+        "Holzteil.traeger_der_vorgaben",
+        "Holzteil.wahlen",
+        "SchlitzblechEintrag",
+        "SchlitzblechEintrag.stifte",
+        "SchlitzblechEintrag.wahlen",
+        "AussenblecheEintrag",
+        "AussenblecheEintrag.stifte",
+        "AussenblecheEintrag.wahlen"
       ]
     },
     {
@@ -19603,6 +19659,21 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.aussenbleche",
+      "pfad": "Python/opencivil.verbindungen.arten.aussenbleche.md",
+      "art": "modul",
+      "kurz": "ein Holz zwischen zwei Blechen, mit Bolzen.",
+      "stichworte": [
+        "Form",
+        "Form.aus",
+        "Form.zeichnung",
+        "Aussenbleche",
+        "Aussenbleche.beiwerte_anmelden",
+        "Aussenbleche.lagen_schreiben",
+        "Aussenbleche.annahme"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.fahnenblech",
       "pfad": "Python/opencivil.verbindungen.arten.fahnenblech.md",
       "art": "modul",
@@ -19648,6 +19719,45 @@
         "bild",
         "_ende",
         "traeger_von_der_seite"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.holzende",
+      "pfad": "Python/opencivil.verbindungen.arten.holzende.md",
+      "art": "modul",
+      "kurz": "was das Ende eines Holzes mit Stiften gemeinsam hat.",
+      "stichworte": [
+        "Abstandswahl",
+        "Stiftlage",
+        "Verstaerkung",
+        "anzahlfelder",
+        "abstandsfelder",
+        "holzfelder",
+        "randfelder",
+        "Holzende",
+        "Holzende.gemeinsam",
+        "Holzende.z",
+        "Holzende.z_stellen",
+        "Holzende.versatz",
+        "Holzende.rand_oben",
+        "Holzende.rand_unten",
+        "Holzende.h_p",
+        "Holzende.blech_x",
+        "Holzende.zu_klein",
+        "Holzende.pruefen",
+        "Holzende.nicht_geprueft",
+        "Holzende.bausteine",
+        "Holzende.kraefte",
+        "Holzende.wirkung",
+        "Holzverbindung",
+        "Holzverbindung.beiwerte_anmelden",
+        "Holzverbindung.beiwert_anmelden",
+        "Holzverbindung.holzart",
+        "Holzverbindung.fuellen",
+        "Holzverbindung._hinweise",
+        "Holzverbindung.form_schreiben",
+        "Holzverbindung.lagen_schreiben",
+        "Holzverbindung.annahme"
       ]
     },
     {
@@ -19706,41 +19816,26 @@
         "Blechzahl",
         "Blechzahl.anzahl",
         "Teilung",
-        "Abstandswahl",
-        "Duebellage",
-        "Verstaerkung",
         "Form",
         "Form.aus",
-        "Form.z",
-        "Form.z_stellen",
-        "Form.versatz",
-        "Form.rand_oben",
-        "Form.rand_unten",
-        "Form.h_p",
         "Form.blech_x",
-        "Form.zu_klein",
         "Form.pruefen",
-        "Form.nicht_geprueft",
         "Form.zeichnung",
-        "Form.bausteine",
-        "Form.kraefte",
-        "Form.wirkung",
         "Schlitzblech",
-        "Schlitzblech.beiwerte_anmelden",
-        "Schlitzblech.holzart",
-        "Schlitzblech.fuellen",
-        "Schlitzblech._hinweise",
-        "Schlitzblech.form_schreiben"
+        "Schlitzblech.lagen_schreiben",
+        "Schlitzblech.annahme"
       ]
     },
     {
       "name": "opencivil.verbindungen.arten.schlitzblech_bild",
       "pfad": "Python/opencivil.verbindungen.arten.schlitzblech_bild.md",
       "art": "modul",
-      "kurz": "Ansicht und Schnitt eines Schlitzblechs.",
+      "kurz": "Ansicht und Schnitt eines Holzes an Blechen.",
       "stichworte": [
         "bild",
-        "_lagen"
+        "bild_aussen",
+        "_lagen",
+        "_ansicht"
       ]
     },
     {
@@ -20058,22 +20153,28 @@
       "name": "opencivil.verbindungen.mittel.stabduebel",
       "pfad": "Python/opencivil.verbindungen.mittel.stabduebel.md",
       "art": "modul",
-      "kurz": "Stabdübel im Holz mit Schlitzblechen.",
+      "kurz": "Stabdübel und Bolzen im Holz.",
       "stichworte": [
+        "Stiftgroesse",
+        "Stiftgroesse.d",
+        "Stiftgroesse.mindest",
+        "Stiftgroesse.regel",
         "Stabduebelgroesse",
-        "Stabduebelgroesse.d",
-        "Stabduebelgroesse.mindest",
-        "Stabduebelgroesse.regel",
+        "Bolzengroesse",
         "Holzabstaende",
-        "Stabduebel",
-        "Stabduebel.name",
-        "Stabduebel.d",
-        "Stabduebel.d_0",
+        "Stift",
+        "Stift.name",
+        "Stift.d",
+        "Stift.d_0",
+        "Stift.d_holz",
         "Holzlagen",
         "Holzlagen.dicke",
         "Holzlagen.fugen",
         "Holzlagen.fugen_innen",
         "Holzlagen.im_bereich",
+        "Holzlagen.trag",
+        "Aussenlagen",
+        "Aussenlagen.trag",
         "Stifttrag",
         "Stifttrag.d",
         "Stifttrag.f_h_0",
@@ -20082,19 +20183,30 @@
         "Stifttrag.f_h",
         "Stifttrag.M_u",
         "Stifttrag.grunddicke",
-        "Stifttrag.t_knick",
-        "Stifttrag.t_voll",
-        "Stifttrag.k_aussen",
-        "Stifttrag.k_innen",
-        "Stifttrag.ohne_formel",
-        "Stifttrag.duktil",
         "Stifttrag.k_summe",
+        "Stifttrag.duktil",
+        "Stifttrag.ohne_formel",
         "Stifttrag.k_red",
         "Stifttrag.R",
+        "Stifttrag.hilfswerte_schreiben",
+        "Stifttrag.dicke_schreiben",
+        "Schlitztrag",
+        "Schlitztrag.t_knick",
+        "Schlitztrag.t_voll",
+        "Schlitztrag.k_aussen",
+        "Schlitztrag.k_innen",
+        "Schlitztrag.ohne_formel",
+        "Schlitztrag.duktil",
+        "Schlitztrag.k_summe",
+        "Schlitztrag.hilfswerte_schreiben",
+        "Aussentrag",
+        "Aussentrag.t_voll",
+        "Aussentrag.duktil",
+        "Aussentrag.k_summe",
+        "Aussentrag.hilfswerte_schreiben",
         "blechanteil",
         "verschiebungsmodul",
-        "stifttrag_schreiben",
-        "_hilfswerte_schreiben"
+        "stifttrag_schreiben"
       ]
     },
     {
@@ -20172,8 +20284,10 @@
         "Holznachweis.im_holz",
         "Stabduebeltrag",
         "Stabduebeltrag.im_holz",
+        "Bolzentrag",
         "HolzImAnschluss",
         "HolzImAnschluss.im_holz",
+        "HolzImAnschluss._loch",
         "HolzImAnschluss._normalspannung",
         "HolzImAnschluss._schub",
         "HolzImAnschluss._block",

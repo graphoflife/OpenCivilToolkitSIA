@@ -1,5 +1,5 @@
 ---
-erzeugt: 2fac6269106c
+erzeugt: 7b2a24d29f36
 art: formel
 tags: [formel]
 ---
@@ -40,6 +40,7 @@ $$
 
 - [[Abscheren der Schrauben]]
 - [[Stabdübel im Holz]]
+- [[Bolzen im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

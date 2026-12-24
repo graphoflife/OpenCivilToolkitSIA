@@ -1,5 +1,5 @@
 ---
-erzeugt: bae1369a1f7c
+erzeugt: 10c3b4e85b1b
 art: formel
 tags: [formel]
 ---
@@ -31,7 +31,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.schlitzblech#Schlitzblech|Schlitzblech._teilung_schreiben]]
+- [[opencivil.verbindungen.arten.schlitzblech#Schlitzblech.lagen_schreiben|Schlitzblech.lagen_schreiben]]
 
 ## Themen
 

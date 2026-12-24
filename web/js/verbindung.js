@@ -6,7 +6,7 @@
  *     Verbindung Bezeichnung und Beschreibung
  *     Eingaben   je eine Kachel: was verbunden wird und wie, die Kacheln der
  *                gewählten Art (vb_fahnenblech.js, vb_stirnplatte.js,
- *                vb_knotenblech.js, vb_schlitzblech.js,
+ *                vb_knotenblech.js, vb_holzbleche.js,
  *                vb_stuetzenfuss.js), die Kombinationen von Hand und die aus einem Balkensystem (vb_aus_system.js)
  *
  * Die Stellungen der Schalter und die Hilfe kommen aus dem Kern
@@ -26,10 +26,12 @@ import { dauerSchalter } from './qa_fallteile.js';
 import { t } from './sprache.js';
 import { ausSystem } from './vb_aus_system.js';
 import { fahnenblechKacheln, fahnenblechKurztext } from './vb_fahnenblech.js';
+import {
+  aussenblecheKacheln, aussenblecheKurztext, schlitzblechKacheln, schlitzblechKurztext,
+} from './vb_holzbleche.js';
 import { knotenblechKacheln, knotenblechKurztext } from './vb_knotenblech.js';
 import { hilfeVon } from './vb_maske.js';
 import { stirnplatteKacheln, stirnplatteKurztext } from './vb_stirnplatte.js';
-import { schlitzblechKacheln, schlitzblechKurztext } from './vb_schlitzblech.js';
 import { stuetzenfussKacheln, stuetzenfussKurztext } from './vb_stuetzenfuss.js';
 import { winkelanschlussKacheln, winkelanschlussKurztext } from './vb_winkelanschluss.js';
 import { eintragAendern, feldangabe, katalog, kernTat } from './zustand.js';
@@ -41,6 +43,7 @@ const ARTEN = {
   winkelanschluss: { kurztext: winkelanschlussKurztext, kacheln: winkelanschlussKacheln },
   knotenblech: { kurztext: knotenblechKurztext, kacheln: knotenblechKacheln },
   schlitzblech: { kurztext: schlitzblechKurztext, kacheln: schlitzblechKacheln },
+  aussenbleche: { kurztext: aussenblecheKurztext, kacheln: aussenblecheKacheln },
   stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },
 };
 
@@ -88,7 +91,7 @@ function kombinationen(e) {
         wert: k[schluessel], schritt: 10, angabe: feldangabe(klasse, schluessel), titel,
         leer: 0, beiAenderung: (v) => aendern((x) => { x[schluessel] = v; }),
       })),
-      unten: e.art === 'schlitzblech' ? [dauerSchalter(k, aendern)] : null,
+      unten: katalog('verbindung', 'stossartig').includes(e.art) ? [dauerSchalter(k, aendern)] : null,
       entfernenTitel: t('Kombination entfernen'),
       entfernen: () => eintragAendern(e.kennung, (x) => { x.kombinationen.splice(i, 1); }),
     });

@@ -1,5 +1,5 @@
 ---
-erzeugt: 958ffd3ed758
+erzeugt: 493dd527a3b1
 art: modul
 tags: [modul]
 ---
@@ -98,6 +98,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 
 ## Module
 
+- [[opencivil.projekt.artteil]] – was die Masse jeder Art einer Verbindung gemeinsam haben.
 - [[opencivil.projekt.aufbau]] – aus der Beschreibung ein Rechenwerk.
 - [[opencivil.projekt.aus_schnee_wind]] – eine Last, die aus der App «Schnee und Wind» oder aus der Nutzung kommt.
 - [[opencivil.projekt.aus_system]] – was ein Bauteil aus einem Balkensystem nimmt.
@@ -157,6 +158,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.stuetzmauer]] – eine Stützmauer, wie die Oberfläche sie beschreibt.
 - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
 - [[opencivil.projekt.verbindung]] – Verbindungen, wie die Oberflaeche sie beschreibt.
+- [[opencivil.projekt.verbindung_holz]] – die Verbindungen im Holz, wie die Oberfläche sie beschreibt.
 
 ## Braucht
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: e92756a0b37e
+erzeugt: 944092174370
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.1.8"
@@ -20,7 +20,7 @@ $$
 | $\Sigma t$ | – | mm | Zwischenwert |
 | $h$ | Höhe des Holzes | mm | Vorgabe |
 | $n_1$ | Reihen übereinander | – | Vorgabe |
-| $d$ | Durchmesser der Stabdübel | mm | Vorgabe |
+| $d$ | Durchmesser der Stifte | mm | Vorgabe |
 
 ## Beispiel
 

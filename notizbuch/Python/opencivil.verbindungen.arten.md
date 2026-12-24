@@ -1,5 +1,5 @@
 ---
-erzeugt: 046b0eae0413
+erzeugt: 2ca389137530
 art: modul
 tags: [modul]
 ---
@@ -17,12 +17,14 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 ## Module
 
 - [[opencivil.verbindungen.arten.auflage]] – woran ein Träger geschraubt ist, und ob dort Platz ist.
+- [[opencivil.verbindungen.arten.aussenbleche]] – ein Holz zwischen zwei Blechen, mit Bolzen.
 - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
 - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
+- [[opencivil.verbindungen.arten.holzende]] – was das Ende eines Holzes mit Stiften gemeinsam hat.
 - [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
 - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
 - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
-- [[opencivil.verbindungen.arten.schlitzblech_bild]] – Ansicht und Schnitt eines Schlitzblechs.
+- [[opencivil.verbindungen.arten.schlitzblech_bild]] – Ansicht und Schnitt eines Holzes an Blechen.
 - [[opencivil.verbindungen.arten.stirnplatte]] – ein Träger mit einer kurzen Stirnplatte.
 - [[opencivil.verbindungen.arten.stirnplatte_bild]] – Ansicht und Schnitt einer kurzen Stirnplatte.
 - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
@@ -65,6 +67,7 @@ Womit verbunden wird.
 - `WINKELANSCHLUSS = ('winkelanschluss', beschriftung(T('Winkelanschluss')), T('Gelenkig: …`
 - `KNOTENBLECH = ('knotenblech', beschriftung(T('Stab an Knotenblech')), T('Ein Winkel…`
 - `SCHLITZBLECH = ('schlitzblech', beschriftung(T('Schlitzblech')), T('Ein bis vier Ble…`
+- `AUSSENBLECHE = ('aussenbleche', beschriftung(T('Bleche aussen')), T('Zwei Bleche aus…`
 - `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
 
 #### Verbindungsart.paarung
@@ -83,6 +86,7 @@ def paarung(self) -> Paarung
 
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
+- [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]

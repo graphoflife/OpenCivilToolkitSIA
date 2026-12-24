@@ -290,8 +290,6 @@ SAETZE: Dict[str, str] = {
         "Da questo spessore [Holz:il] centrale porta pienamente",
     "Ab dieser Dicke trägt das Seitenholz voll":
         "Da questo spessore [Holz:il] laterale porta pienamente",
-    "Abstand der Stabdübel längs der Faser":
-        "Distanza tra [Stabdübel:i] parallelamente alla fibratura",
     "Abstände der Stabdübel": "Distanze [Stabdübel:dei]",
     (
         "Alle Kräfte hier gelten für das am stärksten belastete Blech: es bekommt {anteil:.0f} % "
@@ -316,8 +314,6 @@ SAETZE: Dict[str, str] = {
         "[Blech:Il] è più alta [Holz:del] e ne sporge.",
     "Das Gelenk ist der Punkt, an dem V, N und M gelten":
         "[Gelenk:Il] è il punto in cui valgono V, N e M",
-    "Das Holz ist dünn: es bricht, bevor sich der Stabdübel biegt.":
-        "[Holz:Il] è sottile: si rompe prima che [Stabdübel:il] si pieghi.",
     "Das Holz neben dem Anschluss, auch sein Knicken und Kippen.":
         "[Holz:Il] accanto al collegamento, comprese [Knicken:sg] e [Kippen:sg].",
     "Das Holz zwischen den Blechen ist doppelt so dick wie aussen":
@@ -327,35 +323,17 @@ SAETZE: Dict[str, str] = {
     "Davon reisst das Holz auf": "Di cui la parte che fende [Holz:il]",
     "Der Abstand {zeichen} im Blech ist zu klein: mindestens {ab:.0f} mm.":
         "La distanza {zeichen} [Blech:nel] è troppo piccola: almeno {ab:.0f} mm.",
-    "Der Stabdübel biegt sich, bevor das Holz bricht.":
-        "[Stabdübel:Il] si piega prima che [Holz:il] si rompa.",
     "Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im Balkensystem":
         "Dell’intero collegamento, con l’umidità [Holz:del] – per una molla [Balkensystem:nel]",
     "Dicke des Mittelholzes": "Spessore [Holz:del] centrale",
     "Dicke des Seitenholzes": "Spessore [Holz:del] laterale",
     "Dicke eines Schlitzblechs": "Spessore di [Schlitzblech:un]",
-    "Die Stabdübel reichen über {anteil:.0f} % der Höhe: ab 70 % braucht es keine Verstärkung.":
-        (
-            "[Stabdübel:I] si estendono sul {anteil:.0f} % dell’altezza: dal 70 % non serve alcun "
-            "rinforzo."),
-    (
-        "Die Stabdübel reissen das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von 2012 "
-        "verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben."):
-        (
-            "[Stabdübel:I] fendono [Holz:il] perpendicolarmente alla fibratura con {F:.1f} kN. La "
-            "SIA 265 del 2012 richiede qui un rinforzo, ad esempio con [Vollgewindeschraube:pl]."),
     (
         "Die Stabdübel sind gleich lang wie das Holz breit, das Holz ist vorgebohrt, und das Loch "
         "im Blech ist 1 mm grösser als der Stabdübel ({stelle})."):
         (
             "[Stabdübel:I] sono lunghi quanto [Holz:il] è largo, [Holz:il] è preforato, e "
             "[Aussparung:il] [Blech:nel] è 1 mm più grande [Stabdübel:del] ({stelle})."),
-    (
-        "Die Stabdübel sitzen {versatz:.0f} mm neben der Achse des Holzes: eine Normalkraft bringt"
-        " dazu das Moment N · {versatz:.0f} mm."):
-        (
-            "[Stabdübel:I] si trovano a {versatz:.0f} mm [Achse:dal] [Holz:del]: [Normalkraft:un] "
-            "aggiunge quindi [Moment:il] N · {versatz:.0f} mm."),
     "Die Verstärkung nimmt den Querzug allein auf.": "Il rinforzo assorbe da solo [Querzug:il].",
     (
         "Die oberste Reihe ist zu nah am Rand des Holzes: {ist:.0f} mm, es braucht mindestens "
@@ -372,22 +350,16 @@ SAETZE: Dict[str, str] = {
     "Druck und Biegung zusammen": "Compressione e [Biegung:sg] insieme",
     "Druckwiderstand des Restquerschnitts, ohne Knicken":
         "[Widerstand:Sg] a compressione [Querschnitt:del] netta, senza [Knicken:sg]",
-    "Durchmesser der Stabdübel": "Diametro [Stabdübel:dei]",
     "Dünner bricht nur das Holz": "Se è più sottile, si rompe solo [Holz:il]",
     "Ein Blech in der Mitte: das Übliche bis etwa 160 mm Holzbreite":
         (
             "Una [Blech:sg] al centro: la soluzione usuale fino a circa 160 mm di larghezza "
             "[Holz:del]"),
     "Ein Holz an Blechen aus Stahl": "[Holz:Sg] su [Blech:pl] d’acciaio",
-    "Ein Stabdübel allein hält das Holz nicht gegen Verdrehen: es braucht mindestens zwei.":
-        (
-            "Un solo [Stabdübel:sg] non trattiene [Holz:il] contro [Verdrehung:il]: ne servono "
-            "almeno due."),
     "Etwa Vollgewindeschrauben quer zur Faser, mit ihrem Widerstand vom Hersteller":
         (
             "Ad esempio [Vollgewindeschraube:pl] perpendicolari alla fibratura, con la loro "
             "[Widerstand:sg] fornita dal produttore"),
-    "Fliessmoment des Stabdübels": "[Moment:Sg] di snervamento [Stabdübel:del]",
     "Frei, ab den Mindestabständen der Tabelle 20":
         "Libere, a partire dalle distanze minime della tabella 20",
     "Gelenk bis Hirnholz": "[Gelenk:Dal] [Hirnholz:al]",
@@ -398,9 +370,6 @@ SAETZE: Dict[str, str] = {
             "Incernierato: [Blech:un] saldata a [Stütze:un] o a [Träger:un] principale, con "
             "[Steg:il] [Träger:del] imbullonata ad essa"),
     "Gleichmässig": "Uniforme",
-    "Grösste Querkraft im Holz, zwischen den Stabdübeln":
-        "Massima [Querkraft:sg] [Holz:nel], tra [Stabdübel:i]",
-    "Hebelarm vom Gelenk zu den Stabdübeln": "[Hebelarm:Sg] tra [Gelenk:il] e [Stabdübel:i]",
     "Hilfswert je Fuge am Mittelholz": "Valore ausiliario per giunto [Holz:al] centrale",
     "Hilfswert je Fuge am Seitenholz": "Valore ausiliario per giunto [Holz:al] laterale",
     "Hintereinander": "Uno dietro l’altro",
@@ -414,10 +383,7 @@ SAETZE: Dict[str, str] = {
             "In [Fachwerk:un] calcolata con [Gelenk:pl], la riduzione per [Biegung:il] [Stab:dei] "
             "({stelle})."),
     "Keine": "Nessuno",
-    "Kraft des am stärksten ausgenützten Stabdübels": "Forza [Stabdübel:del] più sfruttato",
-    "Kraft gegen Widerstand eines Stabdübels": "Forza contro [Widerstand:sg] di [Stabdübel:un]",
     "Längs der Faser": "Parallelamente alla fibratura",
-    "M in den Stabdübeln [kNm]": "M presso [Stabdübel:i] [kNm]",
     "Mit Verstärkung": "Con rinforzo",
     "Mit der Dicke t_1 des Seitenholzes": "Con lo spessore t_1 [Holz:del] laterale",
     "Moment im Holz, um den Schwerpunkt des Restquerschnitts":
@@ -427,7 +393,6 @@ SAETZE: Dict[str, str] = {
             "Secondo la tabella 20 della SIA 265, perpendicolarmente alla fibratura 4 invece di 3 "
             "diametri"),
     "Nur das Holz selbst": "Solo [Holz:il] stesso",
-    "Nur ein Stabdübel in Faserrichtung": "Un solo [Stabdübel:sg] [Faserrichtung:nel]",
     "Oder an seinen beiden Flanken auf Abscheren, bis zum Hirnholz":
         "Oppure sui suoi due fianchi a [Schub:sg], fino [Hirnholz:al]",
     "Quer zur Faser": "Perpendicolarmente alla fibratura",
@@ -442,21 +407,13 @@ SAETZE: Dict[str, str] = {
     "Stabdübel im Holz": "[Stabdübel:Pl] [Holz:nel]",
     "Stahl–Holz": "Acciaio–[Holz:sg]",
     "Stahl–Stahl": "Acciaio–acciaio",
-    "Verschiebungsmodul je Stabdübel und Fuge, längs der Faser":
-        "Modulo di [Gleiten:sg] per [Stabdübel:sg] e giunto, parallelamente alla fibratura",
     "Verstärkung": "Rinforzo",
     "Verstärkung gegen Querzug nach: {quelle}.": "Rinforzo contro [Querzug:il] secondo: {quelle}.",
     "Vom Gelenk bis zum Hirnholz": "[Gelenk:Dal] [Hirnholz:al]",
-    "Vom beanspruchten Rand bis zum entferntesten Stabdübel":
-        "[Rand:Dal] sollecitato [Stabdübel:al] più lontano",
     "Von der vordersten Spalte bis zum Hirnholz":
         "Dalla prima colonna di [Stabdübel:pl] [Hirnholz:al]",
-    "Was die Stabdübel quer zur Faser bringen":
-        "Ciò che [Stabdübel:i] apportano perpendicolarmente alla fibratura",
     "Widerstand der Verstärkung gegen Querzug, als Bemessungswert":
         "[Widerstand:Sg] del rinforzo contro [Querzug:il], come [Bemessungswert:sg]",
-    "Widerstand eines Stabdübels, alle Fugen zusammen":
-        "[Widerstand:Sg] di [Stabdübel:un], tutti i giunti insieme",
     "Widerstand quer": "[Widerstand:Sg] trasversale",
     "Widerstandsmoment des Restquerschnitts, an der weitesten Faser":
         "[Widerstandsmoment:Sg] [Querschnitt:del] netta, alla fibra più lontana",
@@ -470,13 +427,6 @@ SAETZE: Dict[str, str] = {
     "Zwei Fugen aussen, die übrigen innen": "Due giunti all’esterno, gli altri all’interno",
     "Zwei Stahlprofile": "Due [Profil:pl] in acciaio",
     "bis zum Hirnholz; unter Zug mindestens 80 mm": "fino [Hirnholz:al]; in trazione almeno 80 mm",
-    "der Block mit den Stabdübeln, der ausreisst": "il blocco con [Stabdübel:i] che si strappa",
-    (
-        "der Punkt auf der Achse des Holzes, an dem V, N und M gelten. Bis zu den Stabdübeln kommt"
-        " das Moment V · z dazu"):
-        (
-            "il punto [Achse:sul] [Holz:del] in cui valgono V, N e M. Per [Stabdübel:i] si "
-            "aggiunge [Moment:il] V · z"),
     "der Restquerschnitt unter N und M": "[Querschnitt:il] netta sotto N e M",
     "der Restquerschnitt unter V": "[Querschnitt:il] netta sotto V",
     (
@@ -505,8 +455,6 @@ SAETZE: Dict[str, str] = {
             " [Norm:il] non dà alcuna formula, e l’app lo dice"),
     "je Kombination die Bemessungswerte am Gelenk":
         "per combinazione [Bemessungswert:i] [Gelenk:nel]",
-    "längs der Faser, von Stabdübel zu Stabdübel":
-        "parallelamente alla fibratura, da [Stabdübel:sg] a [Stabdübel:sg]",
     (
         "oben und unten ergibt er sich aus der Höhe des Holzes. Ohne Querkraft und Moment darf er "
         "kleiner sein"):
@@ -514,12 +462,6 @@ SAETZE: Dict[str, str] = {
             "in alto e in basso risulta dall’altezza [Holz:del]. Senza [Querkraft:sg] e "
             "[Moment:sg] può essere minore"),
     "quer zur Faser, von Reihe zu Reihe": "perpendicolarmente alla fibratura, da fila a fila",
-    (
-        "sitzen die Stabdübel nahe am beanspruchten Rand, reissen sie das Holz quer zur Faser auf."
-        " Den Widerstand der Verstärkung gibt der Hersteller an"):
-        (
-            "se [Stabdübel:i] si trovano vicino [Rand:al] sollecitato, fendono [Holz:il] "
-            "perpendicolarmente alla fibratura. Il produttore indica [Widerstand:il] del rinforzo"),
     (
         "{holz}, {b:.0f} × {h:.0f} mm: {bleche} {bleche:Schlitzblech|Schlitzbleche} mit {n} "
         "Stabdübeln {duebel}."):
@@ -1467,4 +1409,102 @@ SAETZE: Dict[str, str] = {
         (
             "usuale: [Schraube:i] [Steg:nel] [Träger:del] hanno due superfici di [Schub:sg], e "
             "nulla tira [Träger:il] di lato"),
+    "5 bis 10 mm dick; zusammen tragen sie meist viel mehr als das Holz":
+        "spesse da 5 a 10 mm; insieme portano di solito molto più [Holz:del]",
+    "Ab dieser Dicke trägt das Holz voll": "Da questo spessore [Holz:il] porta pienamente",
+    "Abstand untereinander, längs der Faser": "Distanza tra loro, parallelamente alla fibratura",
+    "Abstände der Bolzen": "Distanze [Schraube:dei]",
+    "Bolzen im Holz": "[Schraube:Pl] [Holz:nel]",
+    "Das Holz ist dünn: es bricht, bevor sich der Stift biegt.":
+        "[Holz:Il] è sottile: si rompe prima che il mezzo di unione si pieghi.",
+    "Der Stift biegt sich, bevor das Holz bricht.":
+        "Il mezzo di unione si piega prima che [Holz:il] si rompa.",
+    "Dicke eines Blechs": "Spessore di [Blech:un]",
+    "Die Stifte reichen über {anteil:.0f} % der Höhe: ab 70 % braucht es keine Verstärkung.":
+        (
+            "I mezzi di unione si estendono sul {anteil:.0f} % dell’altezza: dal 70 % non serve "
+            "alcun rinforzo."),
+    (
+        "Die Stifte reissen das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von 2012 "
+        "verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben."):
+        (
+            "I mezzi di unione fendono [Holz:il] perpendicolarmente alla fibratura con {F:.1f} kN."
+            " La SIA 265 del 2012 richiede qui un rinforzo, ad esempio con "
+            "[Vollgewindeschraube:pl]."),
+    (
+        "Die Stifte sitzen {versatz:.0f} mm neben der Achse des Holzes: eine Normalkraft bringt "
+        "dazu das Moment N · {versatz:.0f} mm."):
+        (
+            "I mezzi di unione si trovano a {versatz:.0f} mm [Achse:dal] [Holz:del]: "
+            "[Normalkraft:un] aggiunge quindi [Moment:il] N · {versatz:.0f} mm."),
+    "Durchmesser der Stifte": "Diametro dei mezzi di unione",
+    "Ein einzelner Stift hält das Holz nicht gegen Verdrehen: es braucht mindestens zwei.":
+        (
+            "Un solo mezzo di unione non trattiene [Holz:il] contro [Verdrehung:il]: ne servono "
+            "almeno due."),
+    "Fliessmoment des Stifts": "[Moment:Sg] di snervamento del mezzo di unione",
+    "Grösste Querkraft im Holz, zwischen den Stiften":
+        "Massima [Querkraft:sg] [Holz:nel], tra i mezzi di unione",
+    "Hebelarm vom Gelenk zu den Stiften": "[Hebelarm:Sg] tra [Gelenk:il] e i mezzi di unione",
+    "Hilfswert je Scherfuge": "Valore ausiliario per superficie di [Schub:sg]",
+    (
+        "Holz und Bleche sind miteinander gebohrt, das Loch ist überall 1 mm grösser als der "
+        "Bolzen ({stelle}), und in den Fugen liegt der glatte Schaft."):
+        (
+            "[Holz:Il] e [Blech:i] sono forati insieme, [Aussparung:il] è ovunque 1 mm più grande "
+            "[Schraube:del] ({stelle}), e nelle superfici di [Schub:sg] c’è il gambo liscio."),
+    "Kraft des am stärksten ausgenützten Stifts": "Forza del mezzo di unione più sfruttato",
+    "Kraft gegen Widerstand eines Stifts": "Forza contro [Widerstand:sg] di un mezzo di unione",
+    "M in den Stiften [kNm]": "M nei mezzi di unione [kNm]",
+    (
+        "M12 bis M20 in 4.6 oder 8.8. Ein Passbolzen oder Stabdübel trägt gleich viel, gibt aber "
+        "weniger nach: sein Loch hat kein Spiel"):
+        (
+            "da M12 a M20 in 4.6 o 8.8. Un [Schraube:sg] calibrato o [Stabdübel:un] porta "
+            "altrettanto, ma cede meno: [Aussparung:il] è senza gioco"),
+    "Nur ein Stift in Faserrichtung": "Un solo mezzo di unione [Faserrichtung:nel]",
+    "Restquerschnitt, ohne die Löcher": "[Querschnitt:Sg] netta, senza [Aussparung:i]",
+    "Schnitt durch die Bolzen": "[Schnitt:Sg] attraverso [Schraube:i]",
+    "Verschiebungsmodul je Stift und Fuge, längs der Faser":
+        "Modulo di [Gleiten:sg] per mezzo di unione e giunto, parallelamente alla fibratura",
+    "Vom beanspruchten Rand bis zum entferntesten Stift":
+        "[Rand:Dal] sollecitato al mezzo di unione più lontano",
+    "Was die Stifte quer zur Faser bringen":
+        "Ciò che i mezzi di unione apportano perpendicolarmente alla fibratura",
+    "Widerstand eines Stifts, alle Fugen zusammen":
+        "[Widerstand:Sg] di un mezzo di unione, tutti i giunti insieme",
+    "Zugfestigkeit der Bolzen": "[Zugfestigkeit:Sg] [Schraube:dei]",
+    "Zwei Bleche aussen am Holz, mit Bolzen durch alles: für Zug, Druck, Querkraft und Moment":
+        (
+            "Due [Blech:pl] all’esterno [Holz:del], con [Schraube:pl] attraverso tutto: per "
+            "trazione, compressione, [Querkraft:sg] e [Moment:sg]"),
+    "der Block mit den Stiften, der ausreisst": "il blocco con i mezzi di unione che si strappa",
+    (
+        "der Punkt auf der Achse des Holzes, an dem V, N und M gelten. Bis zu den Stiften kommt "
+        "das Moment V · z dazu"):
+        (
+            "il punto [Achse:sul] [Holz:del] in cui valgono V, N e M. Fino ai mezzi di unione si "
+            "aggiunge [Moment:il] V · z"),
+    "längs der Faser, von Stift zu Stift":
+        "parallelamente alla fibratura, da un mezzo di unione all’altro",
+    (
+        "sitzen die Stifte nahe am beanspruchten Rand, reissen sie das Holz quer zur Faser auf. "
+        "Den Widerstand der Verstärkung gibt der Hersteller an"):
+        (
+            "se i mezzi di unione si trovano vicino [Rand:al] sollecitato, fendono [Holz:il] "
+            "perpendicolarmente alla fibratura. Il produttore indica [Widerstand:il] del rinforzo"),
+    "zwei gleiche Bleche, je eines auf jeder Seite des Holzes. Jedes bekommt die Hälfte":
+        "due [Blech:pl] uguali, una su ogni lato [Holz:del]. Ognuna riceve la metà",
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zwei Blechen von {t:.0f} mm, mit {n} Bolzen "
+        "{bolzen} {klasse}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, tra due [Blech:pl] di {t:.0f} mm, con {n} [Schraube:pl]"
+            " {bolzen} {klasse}."),
+    "8.8 trägt höchstens 1.4-mal so viel wie 4.6, und nur in dickerem Holz":
+        "8.8 porta al massimo il 40 % in più di 4.6, e solo se [Holz:il] è più spesso",
+    "Zur Verschiebung kommt der Schlupf dazu, das halbe bis ganze Lochspiel ({stelle}).":
+        (
+            "[Verschiebung:Al] si aggiunge l’assestamento iniziale, da metà a tutto il gioco "
+            "[Aussparung:del] ({stelle})."),
 }

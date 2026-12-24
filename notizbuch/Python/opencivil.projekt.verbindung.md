@@ -1,5 +1,5 @@
 ---
-erzeugt: a288582aba6d
+erzeugt: 2e068862ce04
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,7 @@ tags: [modul]
 Der [[opencivil.projekt.verbindung#VerbindungEintrag|VerbindungEintrag]] als speicherbare Datenklasse: was verbunden
 wird – die Profile und ihre Stähle, das Holz, der Beton –, die Art der Verbindung und
 die Kombinationen. Die Masse je Art stehen in einem eigenen Teil unter dem
-Namen der Art ([[opencivil.projekt.verbindung#Artteil|Artteil]]), die Schrauben oder Stabdübel darin in einem
+Namen der Art ([[opencivil.projekt.artteil#Artteil|Artteil]]), die Schrauben oder Stabdübel darin in einem
 weiteren: ein Wechsel der Art deutet so keine Zahl um, und eine Art kann
 mehrere Schraubenbilder haben (Plan vom 2026-12-22). Gerechnet wird in
 [[opencivil.verbindungen]].
@@ -23,7 +23,8 @@ mehrere Schraubenbilder haben (Plan vom 2026-12-22). Gerechnet wird in
 Ein IPE 300 an einer HEA 200, ein Fahnenblech von 10 mm mit drei Schrauben
 M20 8.8 in Regelabständen und Kehlnähten von 6 mm, das Gelenk «beides»
 (Benutzer, 2026-12-22), V = 100 kN. Ein Holz von 160 × 240 mm an einem
-Schlitzblech von 8 mm mit 3 × 4 Stabdübeln ⌀12 aus S235 in Regelabständen.
+Schlitzblech von 8 mm mit 3 × 4 Stabdübeln ⌀12 aus S235 in Regelabständen, eines
+von 120 × 200 mm zwischen zwei Blechen von 8 mm mit 2 × 3 Bolzen M16 4.6.
 Eine HEB 200 auf einer Fussplatte 300 × 300 × 25 mm, 30 mm Mörtel mit
 f_ck = 50 N/mm² und ein Beton von 1.2 × 1.2 × 0.5 m; die Reibung mit μ = 0.20
 hält V, sonst eine Knagge HEB 100 von 130 mm. Ein L 80 × 80 × 8 mit drei M20
@@ -54,54 +55,6 @@ Was die Verbindung überträgt, als Bemessungswerte der Tragsicherheit.
 ```python
 def fuer_den_kern(self) -> Verbindungskombination
 ```
-
-### Artteil
-
-```python
-class Artteil(Beschreibung)
-```
-
-Die Masse einer Art, mit ihren Schrauben oder Stabdübeln in einem Teil davon.
-
-#### Artteil.traeger_der_vorgaben
-
-```python
-def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
-```
-
-Die Teile, deren Felder die Vorgaben der Art sind.
-
-#### Artteil.wahlen
-
-```python
-def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
-```
-
-Die Wahlen der Art, wie der Kern sie nimmt.
-
-#### Artteil.regeln_der_art
-
-```python
-def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
-```
-
-Was am ganzen Eintrag nur für diese Art gilt – ohne eigene Regel nichts.
-
-#### Artteil.laengs_des_stegs
-
-```python
-def laengs_des_stegs(self) -> bool
-```
-
-Ob ihr V längs des Stegs wirkt – sonst längs der Flansche.
-
-#### Artteil.profil_des_stabs
-
-```python
-def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
-```
-
-Das Stahlprofil des angeschlossenen Bauteils – leer, wo es keines ist.
 
 ### nur_i_profile
 
@@ -408,67 +361,6 @@ Mit einem Winkel, den es gibt ([[opencivil.projekt.verbindung#KnotenblechEintrag
 def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
 ```
 
-### StabduebelbildEintrag
-
-```python
-@dataclass
-class StabduebelbildEintrag(Beschreibung)
-```
-
-Die Stabdübel eines Anschlusses: welche, wie viele und wie sie stehen.
-
-- `VORGABEN = im_holz.VORGABEN_STABDUEBEL`
-- `groesse: Stabduebelgroesse = Stabduebelgroesse.D12`
-- `f_uk: float = bereich(360.0, heisst=T('Zugfestigkeit f_uk'), einheit=N_PRO_MM2, ueb…`
-- `reihen: int = bereich(3, heisst=T('Reihen übereinander'), ab=1, bis=20)`
-- `spalten: int = bereich(4, heisst=T('Stabdübel hintereinander'), ab=1, bis=20)`
-- `abstaende: im_holz.Abstandswahl = im_holz.Abstandswahl.REGEL`
-- `a_1: float = bereich(85.0, heisst=T('Abstand a_1'), einheit=MM, ueber=0.0)`
-- `a_2: float = bereich(50.0, heisst=T('Abstand a_2'), einheit=MM, ueber=0.0)`
-- `a_3: float = bereich(85.0, heisst=T('Abstand a_3'), einheit=MM, ueber=0.0)`
-
-### SchlitzblechEintrag
-
-```python
-@dataclass
-class SchlitzblechEintrag(Artteil)
-```
-
-Die Masse eines Holzes an Schlitzblechen, mit seinen Stabdübeln.
-
-- `VORGABEN = im_holz.VORGABEN_ANSCHLUSS`
-- `b: float = bereich(160.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
-- `h: float = bereich(240.0, heisst=T('Höhe h'), einheit=MM, ueber=0.0)`
-- `feuchteklasse: Feuchteklasse = Feuchteklasse.EINS`
-- `u: float = bereich(20.0, heisst=T('Abstand u'), einheit=MM, ab=0.0)` – Vom Gelenk bis zum Hirnholz.
-- `bleche: im_holz.Blechzahl = im_holz.Blechzahl.EINS`
-- `t: float = bereich(8.0, heisst=T('Dicke t'), einheit=MM, ueber=0.0, bis=30.0)`
-- `s: float = bereich(10.0, heisst=T('Schlitz s'), einheit=MM, ueber=0.0)`
-- `teilung: im_holz.Teilung = im_holz.Teilung.REGEL`
-- `t_1: float = bereich(40.0, heisst=T('Seitenholz t_1'), einheit=MM, ueber=0.0)` – Nur mit eigener Teilung gebraucht, ab zwei Blechen.
-- `e_x: float = bereich(40.0, heisst=T('Randabstand e_x'), einheit=MM, ueber=0.0)`
-- `e_z: float = bereich(40.0, heisst=T('Randabstand e_z'), einheit=MM, ueber=0.0)`
-- `lage: im_holz.Duebellage = im_holz.Duebellage.MITTE`
-- `a_o: float = bereich(60.0, heisst=T('Abstand a_o'), einheit=MM, ueber=0.0)` – Von der Oberkante des Holzes zur obersten Reihe – nur mit eigener Lage gebraucht.
-- `verstaerkung: im_holz.Verstaerkung = im_holz.Verstaerkung.KEINE`
-- `R_90: float = bereich(10.0, heisst=T('Widerstand R_90'), einheit=KN, ueber=0.0)`
-- `datenblatt: str = ''` – Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt.
-- `stabduebel: StabduebelbildEintrag = teil(StabduebelbildEintrag, heisst=T('Stabdübel'))`
-
-#### SchlitzblechEintrag.traeger_der_vorgaben
-
-```python
-def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
-```
-
-#### SchlitzblechEintrag.wahlen
-
-```python
-def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
-```
-
-Dazu, welche Ränder die Kombinationen beanspruchen: ohne eine zählen alle als beansprucht.
-
 ### StuetzenfussEintrag
 
 ```python
@@ -557,7 +449,7 @@ Eine Verbindung – siehe Dateikopf.
 - `tragend: str = 'HEA 200'` – Das Profil, das ihn trägt: die Stütze oder der Hauptträger.
 - `stahl_tragend: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.FAHNENBLECH…`
 - `stahl_blech: str = materialfeld('baustahl')`
-- `holz: str = materialfeld('holz', wirkt=wenn('art', Verbindungsart.SCHLITZBLECH))`
+- `holz: str = materialfeld('holz', wirkt=wenn('art', Verbindungsart.SCHLITZBLECH, V…`
 - `stahl_stuetze: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.STUETZENFUS…`
 - `beton: str = materialfeld('beton', wirkt=wenn('art', Verbindungsart.STUETZENFUSS))`
 - `fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T('Fahnenblech'))`
@@ -565,6 +457,7 @@ Eine Verbindung – siehe Dateikopf.
 - `winkelanschluss: WinkelanschlussEintrag = teil(WinkelanschlussEintrag, heisst=T('Winkelanschluss'))`
 - `knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T('Stab an Knotenblech'))`
 - `schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T('Schlitzblech'))`
+- `aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T('Bleche aussen'))`
 - `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)` – Die von Hand – die aus einem Balkensystem kommen im Aufbau dazu.
@@ -656,7 +549,7 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
-- [[opencivil.material.holz]]
+- [[opencivil.projekt.artteil]]
 - [[opencivil.projekt.aus_system]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]
@@ -664,6 +557,7 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.namen]]
+- [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.stahlprofile.formen]]
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.stahlprofile.winkel]]
@@ -671,21 +565,21 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
-- [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.schraube]]
-- [[opencivil.verbindungen.mittel.stabduebel]]
 
 ## Gebraucht von
 
 - [[opencivil.projekt]]
+- [[opencivil.projekt.artteil]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
+- [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.web.verbindungsdaten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: f24373bdeda3
+erzeugt: 5b6077c4a33f
 art: modul
 tags: [modul]
 ---
@@ -10,7 +10,7 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Schraubengruppe, gelochtes Blech, Blechschnitt, Kehlnaht, Steg und das Holz
-mit seinen Stabdübeln, je mit dem, was ein Nachweis davon liest. Die Art einer
+mit seinen Stiften, je mit dem, was ein Nachweis davon liest. Die Art einer
 Verbindung ([[opencivil.verbindungen.arten|.arten]]) stellt sie zusammen; die Nachweise
 ([[opencivil.verbindungen.nachweise|.nachweise]], [[opencivil.verbindungen.nachweise_holz|.nachweise_holz]]) kennen nur sie, nie die Art.
 
@@ -99,9 +99,9 @@ Spalte.
 class Schraubengruppe
 ```
 
-Schrauben oder Stabdübel, die zusammen eine Kraft übertragen, und die Bleche daran.
+Schrauben oder Stifte im Holz, die zusammen eine Kraft übertragen, und die Bleche daran.
 
-- `schraube: Union[Schraube, Stabduebel]`
+- `schraube: Union[Schraube, Stift]`
 - `bild: Schraubenbild`
 - `bleche: Tuple[Lochblech, ...]`
 - `fugen: int = 1` – In wie vielen Fugen jede Schraube abschert.
@@ -175,14 +175,14 @@ Was am Ende einer Ausklinkung vom Träger übrig ist: der Steg über
 class Holzanschluss
 ```
 
-Das Ende eines Holzes, in das Bleche geschlitzt sind, mit seinen
-Stabdübeln. Die Schlitze gehen über die ganze Höhe.
+Das Ende eines Holzes zwischen oder um seine Bleche, mit seinen Stabdübeln
+oder Bolzen. Schlitze gehen über die ganze Höhe.
 
-- `stift: Stabduebel`
+- `stift: Stift`
 - `bild: Schraubenbild`
-- `lagen: Holzlagen`
+- `lagen: Union[Holzlagen, Aussenlagen]`
 - `h: float`
-- `versatz: float` – Wie weit die Mitte der Stabdübel über der Achse des Holzes liegt.
+- `versatz: float` – Wie weit die Mitte der Stifte über der Achse des Holzes liegt.
 - `a_3: float` – Von der vordersten Spalte bis zum Hirnholz.
 - `laubholz: bool`
 - `brettschicht: bool`
@@ -240,8 +240,8 @@ def schnitte(self, s: Schnittkraefte) -> List[Schnittkraefte]
 ```
 
 Was im Holz selbst wirkt, je gleich hinter einer Spalte, vom Hirnholz
-her: bis dahin haben die Stabdübel ihre Kräfte abgegeben. Aus den
-Kräften `s` im Schwerpunkt der Stabdübel, M um die Achse des Holzes.
+her: bis dahin haben die Stifte ihre Kräfte abgegeben. Aus den
+Kräften `s` im Schwerpunkt der Stifte, M um die Achse des Holzes.
 
 ### Wirkung
 
@@ -251,7 +251,7 @@ class Wirkung(NamedTuple)
 
 Was eine Kombination bewirkt: in den Schrauben, an der Naht oder wo der
 Träger ohne Naht weitergeht, und in jedem Schnitt der Bleche – von mehreren
-gleichen Blechen im am stärksten belasteten –, und, wo Stabdübel in einem
+gleichen Blechen im am stärksten belasteten –, und, wo Stifte in einem
 Holz stecken, in ihnen allen zusammen.
 
 - `schrauben: Tuple[Schnittkraefte, ...]` – Je [[opencivil.verbindungen.bausteine#Bausteine|Bausteine.gruppen]], in derselben Folge.
@@ -294,8 +294,8 @@ Die Bausteine einer Verbindung – was es an ihr nicht gibt, ist `None`.
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
-- [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]

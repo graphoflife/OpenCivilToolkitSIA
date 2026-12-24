@@ -1,5 +1,5 @@
 ---
-erzeugt: 747c3c8ad29f
+erzeugt: 4486b8ecef97
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 6.6.3.1", "nach Vorgabe"]
@@ -46,6 +46,7 @@ $$
 - [[Abscheren der Schrauben]]
 - [[Lochleibung]]
 - [[Stabdübel im Holz]]
+- [[Bolzen im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

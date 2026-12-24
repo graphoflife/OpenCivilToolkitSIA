@@ -1,5 +1,5 @@
 ---
-erzeugt: edb312d96f9e
+erzeugt: 8b51371afd4f
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -327,6 +327,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.programm.system]] – was das Programm je System anders macht.
     - [[opencivil.programm.windows]] – was das Programm nur unter Windows braucht.
 - [[opencivil.projekt]] – Serialisierbare Beschreibung eines ganzen Projekts.
+    - [[opencivil.projekt.artteil]] – was die Masse jeder Art einer Verbindung gemeinsam haben.
   - [[opencivil.projekt.aufbau]] – aus der Beschreibung ein Rechenwerk.
       - [[opencivil.projekt.aufbau.aus_schnee_wind]] – die Lasten eines Bauteils aus Schnee, Wind und Nutzung.
       - [[opencivil.projekt.aufbau.aus_system]] – die Lastfaelle einer Querschnittsanalyse aus einem Balkensystem.
@@ -413,6 +414,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.stuetzmauer]] – eine Stützmauer, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
     - [[opencivil.projekt.verbindung]] – Verbindungen, wie die Oberflaeche sie beschreibt.
+    - [[opencivil.projekt.verbindung_holz]] – die Verbindungen im Holz, wie die Oberfläche sie beschreibt.
 - [[opencivil.querschnitt]] – die Querschnitte: die Platte und der gezeichnete.
     - [[opencivil.querschnitt.abtrennen]] – was ein Schnitt vom Querschnitt abtrennt.
     - [[opencivil.querschnitt.analyse]] – der gezeichnete Querschnitt als Bauteil im Rechenwerk.
@@ -496,12 +498,14 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
 - [[opencivil.verbindungen]] – Verbindungen: wie Träger, Stützen und Bleche zusammenhängen.
   - [[opencivil.verbindungen.arten]] – je Art einer Verbindung ein Modul.
       - [[opencivil.verbindungen.arten.auflage]] – woran ein Träger geschraubt ist, und ob dort Platz ist.
+      - [[opencivil.verbindungen.arten.aussenbleche]] – ein Holz zwischen zwei Blechen, mit Bolzen.
       - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
       - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
+      - [[opencivil.verbindungen.arten.holzende]] – was das Ende eines Holzes mit Stiften gemeinsam hat.
       - [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
       - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
       - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
-      - [[opencivil.verbindungen.arten.schlitzblech_bild]] – Ansicht und Schnitt eines Schlitzblechs.
+      - [[opencivil.verbindungen.arten.schlitzblech_bild]] – Ansicht und Schnitt eines Holzes an Blechen.
       - [[opencivil.verbindungen.arten.stirnplatte]] – ein Träger mit einer kurzen Stirnplatte.
       - [[opencivil.verbindungen.arten.stirnplatte_bild]] – Ansicht und Schnitt einer kurzen Stirnplatte.
       - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
@@ -517,7 +521,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
   - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
       - [[opencivil.verbindungen.mittel.kehlnaht]] – was eine Kehlnaht trägt.
       - [[opencivil.verbindungen.mittel.schraube]] – Schrauben im Stahlbau: Tabellen und Widerstände.
-      - [[opencivil.verbindungen.mittel.stabduebel]] – Stabdübel im Holz mit Schlitzblechen.
+      - [[opencivil.verbindungen.mittel.stabduebel]] – Stabdübel und Bolzen im Holz.
     - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
     - [[opencivil.verbindungen.nachweise_fuss]] – die Nachweise am Fuss einer Stahlstütze auf Beton.
     - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).

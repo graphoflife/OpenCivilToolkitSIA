@@ -24,9 +24,10 @@ from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import PROFILREIHEN
 from opencivil.stahlprofile.winkel import WINKEL
 from opencivil.verbindungen.arten import (
-    ARTEN, Paarung, knotenblech, schlitzblech, stuetzenfuss, winkelanschluss,
+    ARTEN, Paarung, holzende, knotenblech, schlitzblech, stuetzenfuss, winkelanschluss,
 )
 from opencivil.verbindungen.arten.auflage import Auflage
+from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
 from opencivil.verbindungen.arten.fahnenblech import (
     Abstandswahl, Anschluss, Blechlage, Fahnenblech, Gelenk, Spalten,
 )
@@ -40,7 +41,7 @@ from opencivil.verbindungen.bauteil import Verbindungsbefund
 from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.hilfe import HILFE
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
-from opencivil.verbindungen.mittel.stabduebel import Stabduebelgroesse
+from opencivil.verbindungen.mittel.stabduebel import Bolzengroesse, Stabduebelgroesse
 from opencivil.web.anzeige import si, zahlformel, zeile
 
 
@@ -148,11 +149,11 @@ def _am_knoten(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
 
 def _am_holz(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     f = befund.form
-    zeilen = [zeile(T("Der Hebelarm vom Gelenk zu den Stabdübeln ist {z}.",
+    zeilen = [zeile(T("Der Hebelarm vom Gelenk zu den Stiften ist {z}.",
                       z=zahlformel("z", si(f.z * 1e3, MM), MM, f.z_stellen)))]
     werte = _am_meisten(verbindung, befund, lambda w: w.holz)
     if werte:
-        zeilen.append(zeile(T("Am meisten bekommt ein Stabdübel in «{name}»: {F}, mit {M} in allen "
+        zeilen.append(zeile(T("Am meisten bekommt ein Stift in «{name}»: {F}, mit {M} in allen "
                               "zusammen.", **werte)))
     return zeilen
 
@@ -170,7 +171,7 @@ def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
 _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte,
     Winkelanschluss: _an_winkeln, Knotenblech: _am_knoten,
-    Schlitzblech: _am_holz, Stuetzenfuss: _am_fuss}
+    Schlitzblech: _am_holz, Aussenbleche: _am_holz, Stuetzenfuss: _am_fuss}
 
 
 def katalog() -> Dict[str, Any]:
@@ -201,14 +202,16 @@ def katalog() -> Dict[str, Any]:
         "stegschenkel": stellungen(winkelanschluss.Stegschenkel),
         "winkel": [{"name": w.name, "ungleich": not w.gleichschenklig} for w in WINKEL.values()],
         "stabduebel": stellungen(Stabduebelgroesse),
-        "holzabstaende": stellungen(schlitzblech.Abstandswahl),
+        "bolzen": stellungen(Bolzengroesse),
+        "holzabstaende": stellungen(holzende.Abstandswahl),
         "blechzahlen": stellungen(schlitzblech.Blechzahl),
         "teilungen": stellungen(schlitzblech.Teilung),
-        "duebellagen": stellungen(schlitzblech.Duebellage),
-        "verstaerkungen": stellungen(schlitzblech.Verstaerkung),
+        "stiftlagen": stellungen(holzende.Stiftlage),
+        "verstaerkungen": stellungen(holzende.Verstaerkung),
         "druckwege": stellungen(stuetzenfuss.Druckweg),
         "querrichtungen": stellungen(stuetzenfuss.Querrichtung, bild="vb-richtung"),
         "schubwege": stellungen(stuetzenfuss.Schubweg, bild="vb-schub"),
         "nimmt": {a.value: list(klasse.NIMMT) for a, klasse in ARTEN.items()},
+        "stossartig": [a.value for a, klasse in ARTEN.items() if klasse.STOSSARTIG],
         "hilfe": HILFE,
     }

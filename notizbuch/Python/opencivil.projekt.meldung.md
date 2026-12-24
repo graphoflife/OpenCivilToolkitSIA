@@ -1,5 +1,5 @@
 ---
-erzeugt: 8c9f061e76f8
+erzeugt: 94cc5aef2218
 art: modul
 tags: [modul]
 ---
@@ -272,6 +272,7 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.mcp.werkzeuge]]
 - [[opencivil.mcp.zeiger]]
 - [[opencivil.projekt]]
+- [[opencivil.projekt.artteil]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.aus_schnee_wind]]
 - [[opencivil.projekt.aufbau.balkensystem]]

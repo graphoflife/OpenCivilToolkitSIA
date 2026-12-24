@@ -1803,6 +1803,19 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     Regelabstand der Schrauben.
   - **Jedes Blech** nimmt gleich viel, bei ungleichen Fugen nach ihrem
     Beiwert.
+- Die Bleche aussen am Holz, nach Vorgabe, nicht nachgeschlagen – je prüfen;
+  dazu alles vom Schlitzblech ausser den Schlitzen:
+  - **Bolzen tragen quer zu ihrer Achse wie Stabdübel** (SIA 265:2012,
+    6.3.1.2). Dass sie sich zwischen den Blechen verspannen und dadurch mehr
+    tragen, zählt nicht.
+  - **Im Holz fehlt das ganze Loch,** 1 mm mehr als der Bolzen, im
+    Restquerschnitt und im Block.
+  - **Der glatte Schaft** liegt in den Fugen. Mit dem Gewinde dort trüge der
+    Bolzen weniger; die App sagt die Annahme.
+  - **Das Abscheren des Bolzens selbst** ist nicht nachgewiesen: vorher biegt
+    er sich im Holz.
+  - **Der Schlupf** im Loch steckt nicht im Verschiebungsmodul; die
+    Herleitung nennt ihn.
 - Der Stützenfuss, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Welche Fläche drückt:** Flansche und Steg, ringsum um
     c = t · √(f_yd / (3 · f)) breiter, höchstens bis an den Rand der Platte.

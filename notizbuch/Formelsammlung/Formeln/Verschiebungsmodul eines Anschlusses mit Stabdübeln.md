@@ -1,5 +1,5 @@
 ---
-erzeugt: 9374469488ff
+erzeugt: 0cdafe67357c
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.2.1.4, Tabelle 21"
@@ -32,7 +32,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.schlitzblech#Schlitzblech|Schlitzblech._steifigkeit_schreiben]]
+- [[opencivil.verbindungen.arten.holzende#Holzverbindung|Holzverbindung._steifigkeit_schreiben]]
 
 ## Themen
 

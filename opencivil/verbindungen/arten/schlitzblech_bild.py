@@ -1,11 +1,12 @@
 """
-opencivil/verbindungen/arten/schlitzblech_bild.py -- Ansicht und Schnitt eines Schlitzblechs.
+opencivil/verbindungen/arten/schlitzblech_bild.py -- Ansicht und Schnitt eines Holzes an Blechen.
 
 VERANTWORTUNG:
-Aus der :class:`~opencivil.verbindungen.arten.schlitzblech.Form` das Bild in
+Aus dem :class:`~opencivil.verbindungen.arten.holzende.Holzende` das Bild in
 den Wörtern von :mod:`opencivil.verbindungen.zeichnung`: oben die Ansicht von
-der Seite, die Bleche im Holz verdeckt, darunter der waagrechte Schnitt durch
-eine Reihe Stabdübel. Gerechnet wird hier nichts.
+der Seite, darunter der waagrechte Schnitt durch eine Reihe Stifte. Bleche in
+Schlitzen (:func:`bild`) sind in der Ansicht verdeckt, Bleche aussen
+(:func:`bild_aussen`) verdecken das Holz. Gerechnet wird hier nichts.
 
 ACHSEN:
 x wie in der Form: 0 am Gelenk, in das Holz hinein. In der Ansicht 0 an der
@@ -20,18 +21,28 @@ from opencivil.core.sprache import T
 from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht
 
 if TYPE_CHECKING:
+    from opencivil.verbindungen.arten.aussenbleche import Form as Aussenform
+    from opencivil.verbindungen.arten.holzende import Holzende
     from opencivil.verbindungen.arten.schlitzblech import Form
 
 #: Wie weit das Holz hinter den Blechen und die Bleche vor dem Gelenk weitergehen, mm.
 UEBERSTAND, VORNE = 70.0, 30.0
 
+#: Wie weit ein Bolzen im Schnitt über Blech und Mutter hinausreicht, mal seinem Durchmesser.
+MUTTER = 1.4
+
 
 def bild(f: "Form") -> List[Sicht]:
     """Die Ansicht und darunter der Schnitt."""
-    return [_ansicht(f), _schnitt(f)]
+    return [_ansicht(f, vorne=False), _schnitt(f)]
 
 
-def _lagen(f: "Form"):
+def bild_aussen(f: "Aussenform") -> List[Sicht]:
+    """Dasselbe mit den Blechen aussen."""
+    return [_ansicht(f, vorne=True), _schnitt_aussen(f)]
+
+
+def _lagen(f: "Holzende"):
     """In mm: das Hirnholz, die Spalten, das Ende der Bleche, das des Holzes im Bild."""
     u, x_1 = f.u * 1e3, (f.u + f.a_3) * 1e3
     spalten = [x_1 + i * f.bild.p_2 * 1e3 for i in range(f.bild.spalten)]
@@ -39,17 +50,25 @@ def _lagen(f: "Form"):
     return u, spalten, ende, max(ende, spalten[-1]) + UEBERSTAND
 
 
-def _ansicht(f: "Form") -> Sicht:
+def _ansicht(f: "Holzende", vorne: bool) -> Sicht:
+    """Von der Seite -- ``vorne``: das Blech liegt vor dem Holz."""
     mm = 1e3
     s = Sicht(T("Ansicht"))
     u, spalten, ende, weit = _lagen(f)
     h, mitte, halb = f.h * mm / 2.0, f.versatz * mm, f.h_p * mm / 2.0
-    s.rechteck(Rolle.BLECH, (-VORNE, u), (mitte - halb, mitte + halb))
-    s.rechteck(Rolle.HOLZ, (u, weit), (-h, h))
+    if vorne:
+        s.rechteck(Rolle.HOLZ, (u, weit), (-h, h))
+        s.rechteck(Rolle.BLECH, (-VORNE, ende), (mitte - halb, mitte + halb))
+    else:
+        s.rechteck(Rolle.BLECH, (-VORNE, u), (mitte - halb, mitte + halb))
+        s.rechteck(Rolle.HOLZ, (u, weit), (-h, h))
     s.linie(Rolle.ACHSE, (-VORNE, 0.0), (weit, 0.0))
     s.linie(Rolle.ACHSE, (0.0, -h), (0.0, h))
-    s.linie(Rolle.VERDECKT, (u, mitte + halb), (ende, mitte + halb), (ende, mitte - halb),
-            (u, mitte - halb))
+    if vorne:
+        s.linie(Rolle.VERDECKT, (u, mitte + halb), (u, mitte - halb))
+    else:
+        s.linie(Rolle.VERDECKT, (u, mitte + halb), (ende, mitte + halb), (ende, mitte - halb),
+                (u, mitte - halb))
     r = f.stift.d * mm / 2.0
     reihen = [mitte + f.bild.hoehe * mm / 2.0 - j * f.bild.p_1 * mm for j in range(f.bild.reihen)]
     for x in spalten:
@@ -89,4 +108,20 @@ def _schnitt(f: "Form") -> Sicht:
         oben = b - f.lagen.t_1 * mm - 2.0 * schlitz
         s.masse.append(Mass("t_2", oben, oben - f.lagen.t_2 * mm, True, 0))
     s.masse.append(Mass("b", -b, b, True, 1))
+    return s
+
+
+def _schnitt_aussen(f: "Aussenform") -> Sicht:
+    mm = 1e3
+    s = Sicht(T("Schnitt durch die Bolzen"))
+    u, spalten, ende, weit = _lagen(f)
+    b, t, d = f.b * mm / 2.0, f.t * mm, f.stift.d * mm / 2.0
+    s.rechteck(Rolle.HOLZ, (u, weit), (-b, b))
+    s.rechteck(Rolle.BLECH, (-VORNE, ende), (b, b + t))
+    s.rechteck(Rolle.BLECH, (-VORNE, ende), (-b - t, -b))
+    lang = b + t + 2.0 * d * MUTTER
+    for x in spalten:
+        s.rechteck(Rolle.SCHRAUBE, (x - d, x + d), (-lang, lang))
+    s.linie(Rolle.ACHSE, (0.0, -b), (0.0, b))
+    s.masse += [Mass("t", b + t, b, True, 0), Mass("b", -b, b, True, 1)]
     return s

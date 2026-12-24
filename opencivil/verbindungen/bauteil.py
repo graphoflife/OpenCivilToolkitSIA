@@ -129,6 +129,9 @@ class Verbindung(Rechenobjekt):
     NIMMT: ClassVar[Tuple[str, ...]] = ("V", "N")
     """Welche der Schnittgrössen V, N und M sie überträgt -- eine andere steht rot da."""
 
+    STOSSARTIG: ClassVar[bool] = False
+    """Ob eine Kombination stossartig sein kann: nur beim Holz ändert es etwas."""
+
     def __init__(self, *, name: str, kennung: str, praefix: str, stoffe: Mapping[str, Baustoff],
                  kombinationen: Sequence[Verbindungskombination],
                  vorgaben: Mapping[str, Groesse], **wahlen: Any) -> None:

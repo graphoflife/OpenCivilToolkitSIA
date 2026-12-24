@@ -2572,4 +2572,35 @@ SAETZE: Dict[str, str] = {
     "Wurzelmass w_1": "Distanza di truschino w_1",
     "Wurzelmass w_2": "Distanza di truschino w_2",
     "Zu schwacher Winkel": "[Winkelprofil:Sg] troppo debole",
+    "Balken mit Bolzen im Freien": "[Balken:Sg] con [Schraube:pl], all’aperto",
+    "Balken zwischen zwei Blechen": "[Balken:Sg] tra due [Blech:pl]",
+    "Bleche aussen": "[Blech:Pl] esterne",
+    "Bolzen": "[Schraube:Pl]",
+    "Bolzen hintereinander": "[Schraube:Pl] in fila",
+    "Drei Bolzen übereinander tragen die Querkraft und das Moment bis zum Gelenk. Erfüllt.":
+        (
+            "Tre [Schraube:pl] sovrapposti portano [Querkraft:il] e [Moment:il] fino [Gelenk:al]. "
+            "Soddisfatto."),
+    (
+        "Feuchtes Holz, und die Bolzen sitzen nur im oberen Teil des Balkens. Das Holz trägt "
+        "weniger, und gegen den Querzug braucht es eine Verstärkung. Erfüllt."):
+        (
+            "[Holz:Sg] umido, e [Schraube:i] si trovano solo nella parte superiore [Balken:del]. "
+            "[Holz:Il] porta meno, e contro [Querzug:il] serve un rinforzo. Soddisfatto."),
+    (
+        "Vier starke Bolzen M20 8.8 in einem Holz von nur 80 mm. Die Bolzen halten, aber das Holz "
+        "um sie herum reisst aus."):
+        (
+            "Quattro [Schraube:pl] robusti M20 8.8 in [Holz:un] di soli 80 mm. [Schraube:I] "
+            "tengono, ma [Holz:il] attorno si strappa."),
+    "Zu schmales Holz": "[Holz:Sg] troppo stretto",
+    "Zugstab zwischen zwei Blechen": "[Stab:Sg] tesa tra due [Blech:pl]",
+    (
+        "Ein Stab aus Brettschichtholz, 120 × 200 mm, zwischen zwei Blechen von 8 mm, mit sechs "
+        "Bolzen M16 4.6. Am knappsten sind die Bolzen: drei hintereinander tragen je weniger als "
+        "einer allein. Erfüllt."):
+        (
+            "[Stab:Un] in [Holz:sg] lamellare, 120 × 200 mm, tra due [Blech:pl] di 8 mm, con sei "
+            "[Schraube:pl] M16 4.6. I più critici sono [Schraube:i]: tre in fila portano ciascuno "
+            "meno di uno solo. Soddisfatto."),
 }

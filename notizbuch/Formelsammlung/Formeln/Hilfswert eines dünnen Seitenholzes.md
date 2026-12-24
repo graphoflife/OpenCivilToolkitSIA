@@ -1,5 +1,5 @@
 ---
-erzeugt: 7e9a38990a56
+erzeugt: d39b420d21a9
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, Tabelle 42, (130)"
@@ -34,7 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.stabduebel#_hilfswerte_schreiben|_hilfswerte_schreiben]]
+- [[opencivil.verbindungen.mittel.stabduebel#Schlitztrag.hilfswerte_schreiben|Schlitztrag.hilfswerte_schreiben]]
 
 ## Themen
 

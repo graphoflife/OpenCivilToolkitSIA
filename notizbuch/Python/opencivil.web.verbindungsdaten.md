@@ -1,5 +1,5 @@
 ---
-erzeugt: 1e604e5d2d03
+erzeugt: d173e417e6f6
 art: modul
 tags: [modul]
 ---
@@ -96,7 +96,9 @@ die Hilfe.
 - [[opencivil.stahlprofile.winkel]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.auflage]]
+- [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]

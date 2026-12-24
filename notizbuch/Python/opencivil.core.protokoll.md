@@ -1,5 +1,5 @@
 ---
-erzeugt: 7fce7ea39af6
+erzeugt: a1d7bfdea90f
 art: modul
 tags: [modul]
 ---
@@ -789,7 +789,9 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.stuetzmauer.unbewehrt]]
+- [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]

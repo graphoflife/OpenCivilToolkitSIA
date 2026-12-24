@@ -28,7 +28,8 @@ def verbindungen(p: Projekt) -> None:
     (:func:`_stirnplatten`), ausgeklinkte Träger
     (:func:`_ausgeklinkte`), Winkelanschlüsse (:func:`_winkelanschluesse`), die
     Stäbe an Knotenblechen (:func:`_knotenbleche`), die Schlitzbleche
-    (:func:`_schlitzbleche`) und die Stützenfüsse (:func:`_stuetzenfuesse`).
+    (:func:`_schlitzbleche`), die Bleche aussen (:func:`_aussenbleche`) und die
+    Stützenfüsse (:func:`_stuetzenfuesse`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -64,6 +65,7 @@ def verbindungen(p: Projekt) -> None:
     _winkelanschluesse(p)
     _knotenbleche(p)
     _schlitzbleche(p)
+    _aussenbleche(p)
     _stuetzenfuesse(p)
 
 
@@ -209,6 +211,27 @@ def _schlitzbleche(p: Projekt) -> None:
     p.verbindung(T("Zu nah am Hirnholz"), art="schlitzblech", schlitzblech={
         "stabduebel": {"abstaende": "eigene", "a_3": 50.0}},
                  ).kombination(T("Volle Last"), V=0.0, N=60.0)
+
+
+def _aussenbleche(p: Projekt) -> None:
+    """
+    Ein Balken zwischen zwei Blechen, drei Bolzen übereinander: kein Querzug.
+    Einer in feuchtem Holz, die Bolzen nur oben, mit einer Verstärkung. Und
+    ein Stab, der für seine Bolzen zu schmal ist: das Holz reisst vorher aus.
+    """
+    p.verbindung(T("Balken zwischen zwei Blechen"), art="aussenbleche", aussenbleche={
+        "h": 260.0, "bolzen": {"reihen": 3, "spalten": 1},
+    }).kombination(T("Volle Last"), V=8.0)
+    p.verbindung(T("Balken mit Bolzen im Freien"), art="aussenbleche", aussenbleche={
+        "b": 160.0, "h": 400.0, "feuchteklasse": "2", "lage": "eigene", "a_o": 80.0,
+        "verstaerkung": "eigene", "R_90": 25.0,
+        "datenblatt": T("Vollgewindeschrauben, Datenblatt des Herstellers"),
+        "bolzen": {"groesse": "M20", "klasse": "8.8", "spalten": 2, "abstaende": "eigene",
+                   "a_1": 160.0, "a_2": 140.0, "a_3": 140.0},
+    }).kombination(T("Volle Last"), V=12.0, N=20.0)
+    p.verbindung(T("Zu schmales Holz"), art="aussenbleche", aussenbleche={
+        "b": 80.0, "t": 5.0, "bolzen": {"groesse": "M20", "klasse": "8.8", "spalten": 2},
+    }).kombination(T("Volle Last"), V=0.0, N=80.0)
 
 
 def _stuetzenfuesse(p: Projekt) -> None:

@@ -559,6 +559,15 @@ def winkelanschluesse(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def bleche_aussen(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zu den Blechen aussen am Holz (2026-12-24): eine Verbindung
+    hat einen Teil fuer sie mehr, der einer alten Datei fehlt wie dem
+    Winkelanschluss der seine.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -586,6 +595,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(kurze_stirnplatten),
     Uebergang(ausgeklinkte_traeger),
     Uebergang(winkelanschluesse),
+    Uebergang(bleche_aussen),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

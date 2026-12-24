@@ -1,5 +1,5 @@
 ---
-erzeugt: 23c1cc23328a
+erzeugt: 7c48e1469b2f
 art: formel
 tags: [formel]
 ---
@@ -97,6 +97,7 @@ $$
 - [[Druck unter der Fussplatte]]
 - [[Querkraft am Fuss]]
 - [[Kehlnähte am Fuss]]
+- [[Bolzen im Holz]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

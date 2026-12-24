@@ -13,12 +13,10 @@ SAETZE: Dict[str, str] = {
     "Der Durchmesser der Stabdübel": "The diameter of the [Stabdübel:pl]",
     "Der Stahl der Bleche": "The steel of the [Blech:pl]",
     "Gegen Querzug": "Against [Querzug:sg]",
-    "Lage der Stabdübel": "Position of the [Stabdübel:pl]",
     "Produkt und Datenblatt, aus denen der Widerstand kommt":
         "Product and data sheet from which the [Widerstand:sg] is taken",
     "Was das Holz gegen Aufreissen quer zur Faser hält":
         "What holds the [Holz:sg] against splitting perpendicular to the grain",
-    "Wie hoch die Stabdübel im Holz sitzen": "How high the [Stabdübel:pl] sit in the [Holz:sg]",
     "Wie viele Bleche im Holz stecken": "How many [Blech:pl] are in the [Holz:sg]",
     "Wo die Schlitze in der Breite liegen": "Where the slots lie across the width",
     "Der Beton unter der Stütze": "The [Beton:sg] under the [Stütze:sg]",
@@ -102,4 +100,8 @@ SAETZE: Dict[str, str] = {
         "Which leg lies against the [Steg:sg] of the [Träger:sg]",
     "Woran die Winkel geschraubt sind": "What the [Winkelprofil:pl] are bolted to",
     "Der Stahl der Winkel": "The [Baustahl:sg] of the [Winkelprofil:pl]",
+    "Der Durchmesser der Bolzen": "The diameter of the [Schraube:pl]",
+    "Die Festigkeitsklasse der Bolzen": "The [Festigkeitsklasse:sg] of the [Schraube:pl]",
+    "Lage der Reihen": "Position of the rows",
+    "Wie hoch die Reihen im Holz sitzen": "How high the rows sit in the [Holz:sg]",
 }

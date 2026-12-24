@@ -1,0 +1,156 @@
+"""
+opencivil/projekt/verbindung_holz.py -- die Verbindungen im Holz, wie die Oberfläche sie beschreibt.
+
+VERANTWORTUNG:
+Je Art einer Verbindung im Holz die Masse als speicherbare Datenklasse
+(:class:`~opencivil.projekt.artteil.Artteil`), ihre Stabdübel oder Bolzen in
+einem eigenen Teil darin. Die Vorgaben nennt :mod:`opencivil.projekt.verbindung`.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any, Dict, Tuple
+
+from opencivil.core.einheiten import KN, MM, N_PRO_MM2
+from opencivil.core.sprache import T
+from opencivil.material.holz import Feuchteklasse
+from opencivil.projekt.artteil import Artteil
+from opencivil.projekt.eintraege import Beschreibung
+from opencivil.projekt.felder import bereich, teil
+from opencivil.verbindungen.arten import aussenbleche as aussen, schlitzblech as im_holz
+from opencivil.verbindungen.arten.holzende import Abstandswahl, Stiftlage, Verstaerkung
+from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse
+from opencivil.verbindungen.mittel.stabduebel import Bolzengroesse, Stabduebelgroesse
+
+if TYPE_CHECKING:
+    from opencivil.projekt.verbindung import VerbindungEintrag
+
+
+@dataclass
+class StabduebelbildEintrag(Beschreibung):
+    """Die Stabdübel eines Anschlusses: welche, wie viele und wie sie stehen."""
+
+    VORGABEN = im_holz.VORGABEN_STABDUEBEL
+
+    groesse: Stabduebelgroesse = Stabduebelgroesse.D12
+    f_uk: float = bereich(360.0, heisst=T("Zugfestigkeit f_uk"), einheit=N_PRO_MM2, ueber=0.0,
+                          bis=1000.0)
+    reihen: int = bereich(3, heisst=T("Reihen übereinander"), ab=1, bis=20)
+    spalten: int = bereich(4, heisst=T("Stabdübel hintereinander"), ab=1, bis=20)
+    abstaende: Abstandswahl = Abstandswahl.REGEL
+    a_1: float = bereich(85.0, heisst=T("Abstand a_1"), einheit=MM, ueber=0.0)
+    a_2: float = bereich(50.0, heisst=T("Abstand a_2"), einheit=MM, ueber=0.0)
+    a_3: float = bereich(85.0, heisst=T("Abstand a_3"), einheit=MM, ueber=0.0)
+
+
+@dataclass
+class BolzenbildEintrag(Beschreibung):
+    """Die Bolzen eines Anschlusses: welche, wie viele und wie sie stehen."""
+
+    VORGABEN = aussen.VORGABEN_BOLZEN
+
+    groesse: Bolzengroesse = Bolzengroesse.M16
+    klasse: Festigkeitsklasse = Festigkeitsklasse.K4_6
+    reihen: int = bereich(2, heisst=T("Reihen übereinander"), ab=1, bis=20)
+    spalten: int = bereich(3, heisst=T("Bolzen hintereinander"), ab=1, bis=20)
+    abstaende: Abstandswahl = Abstandswahl.REGEL
+    a_1: float = bereich(115.0, heisst=T("Abstand a_1"), einheit=MM, ueber=0.0)
+    a_2: float = bereich(65.0, heisst=T("Abstand a_2"), einheit=MM, ueber=0.0)
+    a_3: float = bereich(115.0, heisst=T("Abstand a_3"), einheit=MM, ueber=0.0)
+
+
+class Holzteil(Artteil):
+    """Was die Masse eines Holzes an Blechen gemeinsam haben, wo auch immer die Bleche liegen."""
+
+    @property
+    def stifte(self) -> Any:
+        """Ihre Stabdübel oder Bolzen."""
+        raise NotImplementedError
+
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        return self.stifte, self
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        """Dazu, welche Ränder die Kombinationen beanspruchen: ohne eine zählen alle als beansprucht."""
+        faelle = [k for k in eintrag.kombinationen if k.aktiv]
+        quer = not faelle or any(
+            k.V or k.M or (k.N and self.lage is Stiftlage.EIGENE) for k in faelle)
+        return {"groesse": self.stifte.groesse, "abstaende": self.stifte.abstaende,
+                "lage": self.lage, "verstaerkung": self.verstaerkung,
+                "feuchteklasse": self.feuchteklasse, "datenblatt": self.datenblatt,
+                "quer": quer, "zug": quer or any(k.N > 0.0 for k in faelle)}
+
+
+@dataclass
+class SchlitzblechEintrag(Holzteil):
+    """Die Masse eines Holzes an Schlitzblechen, mit seinen Stabdübeln."""
+
+    VORGABEN = im_holz.VORGABEN_ANSCHLUSS
+
+    b: float = bereich(160.0, heisst=T("Breite b"), einheit=MM, ueber=0.0)
+    h: float = bereich(240.0, heisst=T("Höhe h"), einheit=MM, ueber=0.0)
+    feuchteklasse: Feuchteklasse = Feuchteklasse.EINS
+    u: float = bereich(20.0, heisst=T("Abstand u"), einheit=MM, ab=0.0)
+    """Vom Gelenk bis zum Hirnholz."""
+
+    bleche: im_holz.Blechzahl = im_holz.Blechzahl.EINS
+    t: float = bereich(8.0, heisst=T("Dicke t"), einheit=MM, ueber=0.0, bis=30.0)
+    s: float = bereich(10.0, heisst=T("Schlitz s"), einheit=MM, ueber=0.0)
+    teilung: im_holz.Teilung = im_holz.Teilung.REGEL
+    t_1: float = bereich(40.0, heisst=T("Seitenholz t_1"), einheit=MM, ueber=0.0)
+    """Nur mit eigener Teilung gebraucht, ab zwei Blechen."""
+
+    e_x: float = bereich(40.0, heisst=T("Randabstand e_x"), einheit=MM, ueber=0.0)
+    e_z: float = bereich(40.0, heisst=T("Randabstand e_z"), einheit=MM, ueber=0.0)
+    lage: Stiftlage = Stiftlage.MITTE
+    a_o: float = bereich(60.0, heisst=T("Abstand a_o"), einheit=MM, ueber=0.0)
+    """Von der Oberkante des Holzes zur obersten Reihe -- nur mit eigener Lage gebraucht."""
+
+    verstaerkung: Verstaerkung = Verstaerkung.KEINE
+    R_90: float = bereich(10.0, heisst=T("Widerstand R_90"), einheit=KN, ueber=0.0)
+    datenblatt: str = ""
+    """Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt."""
+
+    stabduebel: StabduebelbildEintrag = teil(StabduebelbildEintrag, heisst=T("Stabdübel"))
+
+    @property
+    def stifte(self) -> StabduebelbildEintrag:
+        return self.stabduebel
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        return {**super().wahlen(eintrag), "bleche": self.bleche, "teilung": self.teilung}
+
+
+@dataclass
+class AussenblecheEintrag(Holzteil):
+    """Die Masse eines Holzes zwischen zwei Blechen, mit seinen Bolzen."""
+
+    VORGABEN = aussen.VORGABEN_ANSCHLUSS
+
+    b: float = bereich(120.0, heisst=T("Breite b"), einheit=MM, ueber=0.0)
+    h: float = bereich(200.0, heisst=T("Höhe h"), einheit=MM, ueber=0.0)
+    feuchteklasse: Feuchteklasse = Feuchteklasse.EINS
+    u: float = bereich(20.0, heisst=T("Abstand u"), einheit=MM, ab=0.0)
+    """Vom Gelenk bis zum Hirnholz."""
+
+    t: float = bereich(8.0, heisst=T("Dicke t"), einheit=MM, ueber=0.0, bis=30.0)
+    e_x: float = bereich(40.0, heisst=T("Randabstand e_x"), einheit=MM, ueber=0.0)
+    e_z: float = bereich(40.0, heisst=T("Randabstand e_z"), einheit=MM, ueber=0.0)
+    lage: Stiftlage = Stiftlage.MITTE
+    a_o: float = bereich(65.0, heisst=T("Abstand a_o"), einheit=MM, ueber=0.0)
+    """Von der Oberkante des Holzes zur obersten Reihe -- nur mit eigener Lage gebraucht."""
+
+    verstaerkung: Verstaerkung = Verstaerkung.KEINE
+    R_90: float = bereich(10.0, heisst=T("Widerstand R_90"), einheit=KN, ueber=0.0)
+    datenblatt: str = ""
+    """Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt."""
+
+    bolzen: BolzenbildEintrag = teil(BolzenbildEintrag, heisst=T("Bolzen"))
+
+    @property
+    def stifte(self) -> BolzenbildEintrag:
+        return self.bolzen
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        return {**super().wahlen(eintrag), "klasse": self.bolzen.klasse}

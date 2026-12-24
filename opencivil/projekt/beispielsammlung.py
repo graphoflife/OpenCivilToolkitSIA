@@ -653,6 +653,20 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel(T("Zu nah am Hirnholz"), PRUEF, (
             T("Die vordersten Stabdübel stehen nur 50 mm vom Hirnholz. So nah lässt die Norm sie "
               "nicht zu: der Anschluss rechnet nicht, und im Bild steht das Mass rot."))),
+        Beispiel(T("Zugstab zwischen zwei Blechen"), START, (
+            T("Ein Stab aus Brettschichtholz, 120 × 200 mm, zwischen zwei Blechen von 8 mm, mit "
+              "sechs Bolzen M16 4.6. Am knappsten sind die Bolzen: drei hintereinander tragen je "
+              "weniger als einer allein. Erfüllt."))),
+        Beispiel(T("Balken zwischen zwei Blechen"), PRUEF, (
+            T("Drei Bolzen übereinander tragen die Querkraft und das Moment bis zum Gelenk. "
+              "Erfüllt."))),
+        Beispiel(T("Balken mit Bolzen im Freien"), PRUEF, (
+            T("Feuchtes Holz, und die Bolzen sitzen nur im oberen Teil des Balkens. Das Holz trägt "
+              "weniger, und gegen den Querzug braucht es eine Verstärkung. Erfüllt."))),
+        Beispiel(T("Zu schmales Holz"), PRUEF, (
+            T("Vier starke Bolzen M20 8.8 in einem Holz von nur 80 mm. Die Bolzen halten, aber das "
+              "Holz um sie herum reisst aus.")),
+                 verfehlt=("Holz im Anschluss – Volle Last",)),
         Beispiel(T("Stützenfuss mit Knagge"), PRUEF, (
             T("Ein Stück HEB 100 unter der Fussplatte hält die Querkraft. Es gibt sie tiefer ab, "
               "als sie ankommt: der Druck muss das Moment daraus aufnehmen. Mit wenig Druck geht "

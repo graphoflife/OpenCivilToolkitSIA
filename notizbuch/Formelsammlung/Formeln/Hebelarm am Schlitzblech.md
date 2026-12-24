@@ -1,5 +1,5 @@
 ---
-erzeugt: 6447a8a6b0ab
+erzeugt: 5f2b1d97355d
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.1.10"
@@ -7,13 +7,13 @@ normstelle: "SIA 265:2012, 6.1.1.10"
 > [!info] Normstelle
 > SIA 265:2012, 6.1.1.10
 
-*In der Herleitung: «Hebelarm vom Gelenk zu den Stabdübeln»*
+*In der Herleitung: «Hebelarm vom Gelenk zu den Stiften»*
 
 $$
 z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2}
 $$
 
-*In der Herleitung: «Hebelarm vom Gelenk zu den Stabdübeln»*
+*In der Herleitung: «Hebelarm vom Gelenk zu den Stiften»*
 
 $$
 z = u + a_3
@@ -26,7 +26,7 @@ $$
 | $u$ | Vom Gelenk bis zum Hirnholz | mm | Vorgabe |
 | $a_3$ | Von der vordersten Spalte bis zum Hirnholz | mm | Vorgabe |
 | $n_2$ | Hintereinander, längs der Faser | – | Vorgabe |
-| $a_1$ | Abstand der Stabdübel längs der Faser | mm | Vorgabe |
+| $a_1$ | Abstand untereinander, längs der Faser | mm | Vorgabe |
 
 ## Beispiel
 
@@ -44,7 +44,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.schlitzblech#Schlitzblech.form_schreiben|Schlitzblech.form_schreiben]]
+- [[opencivil.verbindungen.arten.holzende#Holzverbindung.form_schreiben|Holzverbindung.form_schreiben]]
 
 ## Themen
 

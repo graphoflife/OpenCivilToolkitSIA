@@ -1,5 +1,5 @@
 ---
-erzeugt: 537e132a651a
+erzeugt: 8fd626e1521c
 art: modul
 tags: [modul]
 ---
@@ -259,8 +259,8 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 - [[opencivil.nachweis.qa_holz_werte]]
 - [[opencivil.projekt.beispiele_analysen]]
 - [[opencivil.projekt.querschnittsanalyse]]
-- [[opencivil.projekt.verbindung]]
-- [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.projekt.verbindung_holz]]
+- [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.web.qakatalog]]
 

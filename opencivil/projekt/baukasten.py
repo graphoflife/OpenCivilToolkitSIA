@@ -465,6 +465,7 @@ class Baukasten:
         an. Ohne ``art`` ein Träger an einem Fahnenblech
         (``traeger="IPE 300"``, ``tragend="HEA 200"``, ``stahl_blech`` ...),
         mit ``art="schlitzblech"`` ein ``holz`` an Schlitzblechen, mit
+        ``art="aussenbleche"`` eines zwischen zwei Blechen mit Bolzen, mit
         ``art="stuetzenfuss"`` eine Stahlstütze auf ``beton``. Die Masse
         einer Art gehen unter ihrem Namen an den Eintrag:
         ``fahnenblech={"t": 10.0, "schrauben": {"reihen": 3}}``,

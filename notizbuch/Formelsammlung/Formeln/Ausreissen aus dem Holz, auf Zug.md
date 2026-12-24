@@ -1,5 +1,5 @@
 ---
-erzeugt: 033e8ab55c88
+erzeugt: 19567f141b2e
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -22,7 +22,7 @@ $$
 | $\Sigma t$ | – | mm | Zwischenwert |
 | $n_1$ | Reihen übereinander | – | Vorgabe |
 | $a_2$ | Abstand der Reihen quer zur Faser | mm | Vorgabe |
-| $d$ | Durchmesser der Stabdübel | mm | Vorgabe |
+| $d$ | Durchmesser der Stifte | mm | Vorgabe |
 
 ## Beispiel
 

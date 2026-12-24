@@ -1,5 +1,5 @@
 ---
-erzeugt: 76e72f598675
+erzeugt: cf106420a5e5
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.2.1.1, (88)"
@@ -7,7 +7,7 @@ normstelle: "SIA 265:2012, 6.2.1.1, (88)"
 > [!info] Normstelle
 > SIA 265:2012, 6.2.1.1, (88)
 
-*In der Herleitung: «Widerstand eines Stabdübels, alle Fugen zusammen»*
+*In der Herleitung: «Widerstand eines Stifts, alle Fugen zusammen»*
 
 $$
 R_d = 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,0,k} \cdot d}
@@ -22,7 +22,7 @@ $$
 | $\Sigma k_\beta$ | – | – | [[Hilfswerte aller Scherfugen, ein Blech]], [[Hilfswerte aller Scherfugen, mehrere Bleche]] |
 | $M_{u,k}$ | – | Nmm | [[Fliessmoment eines Stabdübels]] |
 | $f_{h,0,k}$ | – | N/mm² | [[Lochleibungsfestigkeit längs der Faser]] |
-| $d$ | Durchmesser der Stabdübel | mm | Vorgabe |
+| $d$ | Durchmesser der Stifte | mm | Vorgabe |
 
 ## Beispiel
 
@@ -43,6 +43,7 @@ $$
 ## Themen
 
 - [[Stabdübel im Holz]]
+- [[Bolzen im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

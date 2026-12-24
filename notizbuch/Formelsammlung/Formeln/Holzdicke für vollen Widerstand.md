@@ -1,16 +1,22 @@
 ---
-erzeugt: 5fdf00d21cb2
+erzeugt: 169b393807aa
 art: formel
 tags: [formel]
-normstelle: ["SIA 265:2012, Tabelle 42, (129)", "SIA 265:2012, Tabelle 42, (130)", "SIA 265:2012, Tabelle 42, (131)"]
+normstelle: ["SIA 265:2012, Tabelle 42, (129)", "SIA 265:2012, Tabelle 42, (128)", "SIA 265:2012, Tabelle 42, (130)", "SIA 265:2012, Tabelle 42, (131)"]
 ---
 > [!info] Normstellen
-> SIA 265:2012, Tabelle 42, (129) · SIA 265:2012, Tabelle 42, (130) · SIA 265:2012, Tabelle 42, (131)
+> SIA 265:2012, Tabelle 42, (129) · SIA 265:2012, Tabelle 42, (128) · SIA 265:2012, Tabelle 42, (130) · SIA 265:2012, Tabelle 42, (131)
 
 *In der Herleitung: «Ab dieser Dicke trägt das Seitenholz voll»*
 
 $$
 t_{1,2} = 2.52 \cdot \sqrt{\frac{f_{u,k}}{f_{h,0,k}}} \cdot \left(d\right)^{0.8} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+*In der Herleitung: «Ab dieser Dicke trägt das Holz voll»*
+
+$$
+t_{2,2} = 1.78 \cdot \sqrt{\frac{f_{u,k}}{f_{h,0,k}}} \cdot \left(d\right)^{0.8} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
 $$
 
 ## Grössen
@@ -19,7 +25,7 @@ $$
 | --- | --- | --- | --- |
 | $f_{u,k}$ | Zugfestigkeit des Stabdübels | N/mm² | Vorgabe |
 | $f_{h,0,k}$ | – | N/mm² | [[Lochleibungsfestigkeit längs der Faser]] |
-| $d$ | Durchmesser der Stabdübel | mm | Vorgabe |
+| $d$ | Durchmesser der Stifte | mm | Vorgabe |
 
 ## Beispiel
 
@@ -33,18 +39,30 @@ $$
 \end{aligned}
 $$
 
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+\begin{aligned}
+  t_{2,2} &= 1.78 \cdot \sqrt{\frac{f_{u,k}}{f_{h,0,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 1.78 \cdot \sqrt{\frac{400}{26.17}} \cdot \left(16\right)^{0.8} \\
+  &= 63.9\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
 ## Gebraucht von
 
+- [[Hilfswert eines Holzes zwischen zwei Blechen]]
 - [[Hilfswert eines Mittelholzes]]
 - [[Hilfswert eines Seitenholzes]]
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.stabduebel#_hilfswerte_schreiben|_hilfswerte_schreiben]]
+- [[opencivil.verbindungen.mittel.stabduebel#Stifttrag.dicke_schreiben|Stifttrag.dicke_schreiben]]
 
 ## Themen
 
 - [[Stabdübel im Holz]]
+- [[Bolzen im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

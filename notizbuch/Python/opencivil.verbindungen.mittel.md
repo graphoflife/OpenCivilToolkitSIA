@@ -1,5 +1,5 @@
 ---
-erzeugt: e7d42ddcb386
+erzeugt: ba46279c2930
 art: modul
 tags: [modul]
 ---
@@ -12,4 +12,4 @@ tags: [modul]
 
 - [[opencivil.verbindungen.mittel.kehlnaht]] – was eine Kehlnaht trägt.
 - [[opencivil.verbindungen.mittel.schraube]] – Schrauben im Stahlbau: Tabellen und Widerstände.
-- [[opencivil.verbindungen.mittel.stabduebel]] – Stabdübel im Holz mit Schlitzblechen.
+- [[opencivil.verbindungen.mittel.stabduebel]] – Stabdübel und Bolzen im Holz.

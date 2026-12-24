@@ -1,5 +1,5 @@
 ---
-erzeugt: b515c8fa0b0d
+erzeugt: 777729124d82
 art: modul
 tags: [modul]
 ---
@@ -34,7 +34,8 @@ Schrauben zu nah am Rand stehen. Danach die Stirnplatten
 ([[opencivil.projekt.beispiele_verbindung#_stirnplatten|_stirnplatten]]), ausgeklinkte Träger
 ([[opencivil.projekt.beispiele_verbindung#_ausgeklinkte|_ausgeklinkte]]), Winkelanschlüsse ([[opencivil.projekt.beispiele_verbindung#_winkelanschluesse|_winkelanschluesse]]), die
 Stäbe an Knotenblechen ([[opencivil.projekt.beispiele_verbindung#_knotenbleche|_knotenbleche]]), die Schlitzbleche
-([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]) und die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]).
+([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]), die Bleche aussen ([[opencivil.projekt.beispiele_verbindung#_aussenbleche|_aussenbleche]]) und die
+Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]).
 
 ### _stirnplatten
 
@@ -93,6 +94,16 @@ und derselbe mit einer Verstärkung. Drei Bleche mit eigener Teilung in
 feuchtem Holz, mit N, V und M, einmal stossartig. Zwei Bleche, zwischen
 denen das Holz so dünn ist, dass die Norm keine Formel gibt. Ein Zugstab
 mit zu wenigen Stabdübeln, und einer, wo sie zu nah am Hirnholz stehen.
+
+### _aussenbleche
+
+```python
+def _aussenbleche(p: Projekt) -> None
+```
+
+Ein Balken zwischen zwei Blechen, drei Bolzen übereinander: kein Querzug.
+Einer in feuchtem Holz, die Bolzen nur oben, mit einer Verstärkung. Und
+ein Stab, der für seine Bolzen zu schmal ist: das Holz reisst vorher aus.
 
 ### _stuetzenfuesse
 

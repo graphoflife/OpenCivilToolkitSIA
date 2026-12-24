@@ -294,7 +294,6 @@ SAETZE: Dict[str, str] = {
     "Ab dieser Dicke trägt das Seitenholz voll":
         "From this thickness on the side [Holz:sg] carries fully",
     "Abstand der Reihen quer zur Faser": "Spacing of the rows perpendicular to the grain",
-    "Abstand der Stabdübel längs der Faser": "Spacing of the [Stabdübel:pl] parallel to the grain",
     "Abstände der Stabdübel": "Spacings of the [Stabdübel:pl]",
     (
         "Alle Kräfte hier gelten für das am stärksten belastete Blech: es bekommt {anteil:.0f} % "
@@ -315,8 +314,6 @@ SAETZE: Dict[str, str] = {
         "The [Blech:sg] of {t:.0f} mm does not fit into the slot of {s:.0f} mm.",
     "Das Gelenk ist der Punkt, an dem V, N und M gelten":
         "The [Gelenk:sg] is the point at which V, N and M apply",
-    "Das Holz ist dünn: es bricht, bevor sich der Stabdübel biegt.":
-        "The [Holz:sg] is thin: it fails before the [Stabdübel:sg] bends.",
     "Das Holz neben dem Anschluss, auch sein Knicken und Kippen.":
         "The [Holz:sg] beside the connection, including its [Knicken:sg] and [Kippen:sg].",
     "Das Holz zwischen den Blechen ist doppelt so dick wie aussen":
@@ -328,8 +325,6 @@ SAETZE: Dict[str, str] = {
         "The distance {zeichen} in the [Blech:sg] is too small: at least {ab:.0f} mm.",
     "Der Block hält hinten auf Zug, zwischen den Reihen":
         "The block holds at the back in tension, between the rows",
-    "Der Stabdübel biegt sich, bevor das Holz bricht.":
-        "The [Stabdübel:sg] bends before the [Holz:sg] fails.",
     "Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im Balkensystem":
         (
             "Of the whole connection, with the moisture of the [Holz:sg] – for a spring in the "
@@ -337,29 +332,12 @@ SAETZE: Dict[str, str] = {
     "Dicke des Mittelholzes": "Thickness of the middle [Holz:sg]",
     "Dicke des Seitenholzes": "Thickness of the side [Holz:sg]",
     "Dicke eines Schlitzblechs": "Thickness of [Schlitzblech:a]",
-    "Die Stabdübel reichen über {anteil:.0f} % der Höhe: ab 70 % braucht es keine Verstärkung.":
-        (
-            "The [Stabdübel:pl] extend over {anteil:.0f} % of the depth: from 70 % no "
-            "strengthening is needed."),
-    (
-        "Die Stabdübel reissen das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von 2012 "
-        "verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben."):
-        (
-            "The [Stabdübel:pl] split the [Holz:sg] perpendicular to the grain with {F:.1f} kN. "
-            "SIA 265 of 2012 requires strengthening here, for example with "
-            "[Vollgewindeschraube:pl]."),
     (
         "Die Stabdübel sind gleich lang wie das Holz breit, das Holz ist vorgebohrt, und das Loch "
         "im Blech ist 1 mm grösser als der Stabdübel ({stelle})."):
         (
             "The [Stabdübel:pl] are as long as the [Holz:sg] is wide, the [Holz:sg] is predrilled,"
             " and the hole in the [Blech:sg] is 1 mm larger than the [Stabdübel:sg] ({stelle})."),
-    (
-        "Die Stabdübel sitzen {versatz:.0f} mm neben der Achse des Holzes: eine Normalkraft bringt"
-        " dazu das Moment N · {versatz:.0f} mm."):
-        (
-            "The [Stabdübel:pl] sit {versatz:.0f} mm off the [Achse:sg] of the [Holz:sg]: "
-            "[Normalkraft:a] therefore adds the [Moment:sg] N · {versatz:.0f} mm."),
     "Die Verstärkung nimmt den Querzug allein auf.":
         "The strengthening alone takes the [Querzug:sg].",
     (
@@ -379,16 +357,11 @@ SAETZE: Dict[str, str] = {
     "Druck und Biegung zusammen": "Compression and [Biegung:sg] together",
     "Druckwiderstand des Restquerschnitts, ohne Knicken":
         "Compressive [Widerstand:sg] of the net [Querschnitt:sg], without [Knicken:sg]",
-    "Durchmesser der Stabdübel": "Diameter of the [Stabdübel:pl]",
     "Dünner bricht nur das Holz": "If thinner, only the [Holz:sg] fails",
     "Eigene Teilung": "Own arrangement of the slots",
     "Ein Blech in der Mitte: das Übliche bis etwa 160 mm Holzbreite":
         "One [Blech:sg] in the middle: the usual choice up to about 160 mm [Holz:sg] width",
     "Ein Holz an Blechen aus Stahl": "[Holz:Sg] on steel [Blech:pl]",
-    "Ein Stabdübel allein hält das Holz nicht gegen Verdrehen: es braucht mindestens zwei.":
-        (
-            "A single [Stabdübel:sg] does not hold the [Holz:sg] against [Verdrehung:sg]: at least"
-            " two are needed."),
     (
         "Ein bis vier Bleche in Schlitzen im Holz, mit Stabdübeln: für Zug, Druck, Querkraft und "
         "Moment"):
@@ -399,7 +372,6 @@ SAETZE: Dict[str, str] = {
         (
             "For example [Vollgewindeschraube:pl] perpendicular to the grain, with their "
             "[Widerstand:sg] from the manufacturer"),
-    "Fliessmoment des Stabdübels": "Yield [Moment:sg] of the [Stabdübel:sg]",
     "Frei, ab den Mindestabständen der Tabelle 20": "Free, from the minimum distances of Table 20",
     (
         "Für diese Teilung gibt die Norm keine Formel: das Mittelholz ist {v:.1f}-mal so dick wie "
@@ -416,10 +388,6 @@ SAETZE: Dict[str, str] = {
             "Pinned: [Blech:a] welded to [Stütze:a] or main [Träger:sg], with the [Steg:sg] of the"
             " [Träger:sg] bolted to it"),
     "Gleichmässig": "Even",
-    "Grösste Querkraft im Holz, zwischen den Stabdübeln":
-        "Largest [Querkraft:sg] in the [Holz:sg], between the [Stabdübel:pl]",
-    "Hebelarm vom Gelenk zu den Stabdübeln":
-        "[Hebelarm:Sg] from the [Gelenk:sg] to the [Stabdübel:pl]",
     "Hilfswert je Fuge am Mittelholz": "Auxiliary value per joint at the middle [Holz:sg]",
     "Hilfswert je Fuge am Seitenholz": "Auxiliary value per joint at the side [Holz:sg]",
     "Hintereinander": "One behind the other",
@@ -433,13 +401,9 @@ SAETZE: Dict[str, str] = {
             "In [Fachwerk:a] calculated with [Gelenk:pl], the reduction for the [Biegung:sg] of "
             "the [Stab:pl] ({stelle})."),
     "Keine": "None",
-    "Kraft des am stärksten ausgenützten Stabdübels":
-        "Force of the most highly utilised [Stabdübel:sg]",
-    "Kraft gegen Widerstand eines Stabdübels": "Force against [Widerstand:sg] of a [Stabdübel:sg]",
     "Lochleibungsfestigkeit längs der Faser, vorgebohrt":
         "Embedment strength parallel to the grain, predrilled",
     "Längs der Faser": "Parallel to the grain",
-    "M in den Stabdübeln [kNm]": "M in the [Stabdübel:pl] [kNm]",
     "Mehrere hintereinander tragen je weniger": "Several one behind the other each carry less",
     "Mit Verstärkung": "With strengthening",
     "Mit dem Abstand von der Oberkante des Holzes":
@@ -452,7 +416,6 @@ SAETZE: Dict[str, str] = {
     "Neben den Schlitzen bleibt kein Holz: es ist {b:.0f} mm breit.":
         "No [Holz:sg] is left beside the slots: it is {b:.0f} mm wide.",
     "Nur das Holz selbst": "Only the [Holz:sg] itself",
-    "Nur ein Stabdübel in Faserrichtung": "Only one [Stabdübel:sg] in the [Faserrichtung:sg]",
     "Oder an seinen beiden Flanken auf Abscheren, bis zum Hirnholz":
         "Or on its two sides in [Schub:sg], up to the [Hirnholz:sg]",
     "Quer zur Faser": "Perpendicular to the grain",
@@ -470,24 +433,16 @@ SAETZE: Dict[str, str] = {
     "Stabdübel im Holz": "[Stabdübel:Pl] in the [Holz:sg]",
     "Stahl–Holz": "Steel–[Holz:sg]",
     "Stahl–Stahl": "Steel–steel",
-    "Verschiebungsmodul je Stabdübel und Fuge, längs der Faser":
-        "Slip modulus per [Stabdübel:sg] and joint, parallel to the grain",
     "Verstärkung": "Strengthening",
     "Verstärkung gegen Querzug nach: {quelle}.":
         "Strengthening against [Querzug:sg] according to: {quelle}.",
     "Vier Bleche: acht Scherfugen je Stabdübel":
         "Four [Blech:pl]: eight [Schub:sg] planes per [Stabdübel:sg]",
     "Vom Gelenk bis zum Hirnholz": "From the [Gelenk:sg] to the [Hirnholz:sg]",
-    "Vom beanspruchten Rand bis zum entferntesten Stabdübel":
-        "From the loaded [Rand:sg] to the farthest [Stabdübel:sg]",
     "Von der Oberkante des Holzes zur obersten Reihe":
         "From the top [Kante:sg] of the [Holz:sg] to the top row",
-    "Was die Stabdübel quer zur Faser bringen":
-        "What the [Stabdübel:pl] apply perpendicular to the grain",
     "Widerstand der Verstärkung gegen Querzug, als Bemessungswert":
         "[Widerstand:Sg] of the strengthening against [Querzug:sg], as [Bemessungswert:a]",
-    "Widerstand eines Stabdübels, alle Fugen zusammen":
-        "[Widerstand:Sg] of a [Stabdübel:sg], all joints together",
     "Widerstand quer": "Transverse [Widerstand:sg]",
     "Widerstandsmoment des Restquerschnitts, an der weitesten Faser":
         "[Widerstandsmoment:Sg] of the net [Querschnitt:sg], at the outermost fibre",
@@ -504,14 +459,6 @@ SAETZE: Dict[str, str] = {
     "Zwei Scherfugen": "Two [Schub:sg] planes",
     "bis zum Hirnholz; unter Zug mindestens 80 mm":
         "to the [Hirnholz:sg]; in tension at least 80 mm",
-    "der Block mit den Stabdübeln, der ausreisst":
-        "the block with the [Stabdübel:pl] that tears out",
-    (
-        "der Punkt auf der Achse des Holzes, an dem V, N und M gelten. Bis zu den Stabdübeln kommt"
-        " das Moment V · z dazu"):
-        (
-            "the point on the [Achse:sg] of the [Holz:sg] at which V, N and M apply. Up to the "
-            "[Stabdübel:pl] the [Moment:sg] V · z is added"),
     "der Restquerschnitt unter N und M": "the net [Querschnitt:sg] under N and M",
     "der Restquerschnitt unter V": "the net [Querschnitt:sg] under V",
     (
@@ -544,8 +491,6 @@ SAETZE: Dict[str, str] = {
         "per combination the [Bemessungswert:pl] at the [Gelenk:sg]",
     "jedes Blech gibt zwei Scherfugen mehr, macht aber das Holz dazwischen dünner":
         "every [Blech:sg] adds two [Schub:sg] planes, but makes the [Holz:sg] in between thinner",
-    "längs der Faser, von Stabdübel zu Stabdübel":
-        "parallel to the grain, from [Stabdübel:sg] to [Stabdübel:sg]",
     (
         "oben und unten ergibt er sich aus der Höhe des Holzes. Ohne Querkraft und Moment darf er "
         "kleiner sein"):
@@ -553,13 +498,6 @@ SAETZE: Dict[str, str] = {
             "at the top and bottom it follows from the depth of the [Holz:sg]. Without "
             "[Querkraft:sg] and [Moment:sg] it may be smaller"),
     "quer zur Faser, von Reihe zu Reihe": "perpendicular to the grain, from row to row",
-    (
-        "sitzen die Stabdübel nahe am beanspruchten Rand, reissen sie das Holz quer zur Faser auf."
-        " Den Widerstand der Verstärkung gibt der Hersteller an"):
-        (
-            "if the [Stabdübel:pl] sit close to the loaded [Rand:sg], they split the [Holz:sg] "
-            "perpendicular to the grain. The manufacturer gives the [Widerstand:sg] of the "
-            "strengthening"),
     (
         "{holz}, {b:.0f} × {h:.0f} mm: {bleche} {bleche:Schlitzblech|Schlitzbleche} mit {n} "
         "Stabdübeln {duebel}."):
@@ -1511,4 +1449,101 @@ SAETZE: Dict[str, str] = {
         (
             "usual: the [Schraube:pl] in the [Steg:sg] of the [Träger:sg] are in double "
             "[Schub:sg], and nothing pulls the [Träger:sg] sideways"),
+    "5 bis 10 mm dick; zusammen tragen sie meist viel mehr als das Holz":
+        "5 to 10 mm thick; together they usually carry far more than the [Holz:sg]",
+    "8.8 trägt höchstens 1.4-mal so viel wie 4.6, und nur in dickerem Holz":
+        "8.8 carries at most 1.4 times as much as 4.6, and only in thicker [Holz:sg]",
+    "Ab dieser Dicke trägt das Holz voll": "From this thickness on the [Holz:sg] carries fully",
+    "Abstand untereinander, längs der Faser": "Spacing between them, parallel to the grain",
+    "Abstände der Bolzen": "Distances of the [Schraube:pl]",
+    "Bolzen im Holz": "[Schraube:Pl] in the [Holz:sg]",
+    "Das Holz ist dünn: es bricht, bevor sich der Stift biegt.":
+        "The [Holz:sg] is thin: it fails before the fastener bends.",
+    "Der Stift biegt sich, bevor das Holz bricht.":
+        "The fastener bends before the [Holz:sg] fails.",
+    "Dicke eines Blechs": "Thickness of [Blech:a]",
+    "Die Stifte reichen über {anteil:.0f} % der Höhe: ab 70 % braucht es keine Verstärkung.":
+        (
+            "The fasteners extend over {anteil:.0f} % of the depth: from 70 % no strengthening is "
+            "needed."),
+    (
+        "Die Stifte reissen das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von 2012 "
+        "verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben."):
+        (
+            "The fasteners split the [Holz:sg] perpendicular to the grain with {F:.1f} kN. SIA 265"
+            " of 2012 requires strengthening here, for example with [Vollgewindeschraube:pl]."),
+    (
+        "Die Stifte sitzen {versatz:.0f} mm neben der Achse des Holzes: eine Normalkraft bringt "
+        "dazu das Moment N · {versatz:.0f} mm."):
+        (
+            "The fasteners sit {versatz:.0f} mm off the [Achse:sg] of the [Holz:sg]: "
+            "[Normalkraft:a] therefore adds the [Moment:sg] N · {versatz:.0f} mm."),
+    "Durchmesser der Stifte": "Diameter of the fasteners",
+    "Ein einzelner Stift hält das Holz nicht gegen Verdrehen: es braucht mindestens zwei.":
+        (
+            "A single fastener does not hold the [Holz:sg] against [Verdrehung:sg]: at least two "
+            "are needed."),
+    "Fliessmoment des Stifts": "Yield [Moment:sg] of the fastener",
+    "Grösste Querkraft im Holz, zwischen den Stiften":
+        "Largest [Querkraft:sg] in the [Holz:sg], between the fasteners",
+    "Hebelarm vom Gelenk zu den Stiften": "[Hebelarm:Sg] from the [Gelenk:sg] to the fasteners",
+    "Hilfswert je Scherfuge": "Auxiliary value per [Schub:sg] plane",
+    (
+        "Holz und Bleche sind miteinander gebohrt, das Loch ist überall 1 mm grösser als der "
+        "Bolzen ({stelle}), und in den Fugen liegt der glatte Schaft."):
+        (
+            "The [Holz:sg] and the [Blech:pl] are drilled together, the hole is everywhere 1 mm "
+            "larger than the [Schraube:sg] ({stelle}), and the plain shank lies in the [Schub:sg] "
+            "planes."),
+    "Kraft des am stärksten ausgenützten Stifts": "Force of the most highly utilised fastener",
+    "Kraft gegen Widerstand eines Stifts": "Force against [Widerstand:sg] of a fastener",
+    "M in den Stiften [kNm]": "M in the fasteners [kNm]",
+    (
+        "M12 bis M20 in 4.6 oder 8.8. Ein Passbolzen oder Stabdübel trägt gleich viel, gibt aber "
+        "weniger nach: sein Loch hat kein Spiel"):
+        (
+            "M12 to M20 in 4.6 or 8.8. A fitted [Schraube:sg] or [Stabdübel:a] carries the same "
+            "but yields less: its hole has no clearance"),
+    "Nur ein Stift in Faserrichtung": "Only one fastener in the [Faserrichtung:sg]",
+    "Restquerschnitt, ohne die Löcher": "Net [Querschnitt:sg], without the holes",
+    "Schnitt durch die Bolzen": "[Schnitt:Sg] through the [Schraube:pl]",
+    "Verschiebungsmodul je Stift und Fuge, längs der Faser":
+        "Slip modulus per fastener and joint, parallel to the grain",
+    "Vom beanspruchten Rand bis zum entferntesten Stift":
+        "From the loaded [Rand:sg] to the farthest fastener",
+    "Was die Stifte quer zur Faser bringen": "What the fasteners apply perpendicular to the grain",
+    "Widerstand eines Stifts, alle Fugen zusammen":
+        "[Widerstand:Sg] of a fastener, all joints together",
+    "Zugfestigkeit der Bolzen": "[Zugfestigkeit:Sg] of the [Schraube:pl]",
+    "Zur Verschiebung kommt der Schlupf dazu, das halbe bis ganze Lochspiel ({stelle}).":
+        (
+            "The [Verschiebung:sg] is increased by the slip, half to all of the hole clearance "
+            "({stelle})."),
+    "Zwei Bleche aussen am Holz, mit Bolzen durch alles: für Zug, Druck, Querkraft und Moment":
+        (
+            "Two [Blech:pl] outside on the [Holz:sg], with [Schraube:pl] through everything: for "
+            "tension, compression, [Querkraft:sg] and [Moment:sg]"),
+    "der Block mit den Stiften, der ausreisst": "the block with the fasteners that tears out",
+    (
+        "der Punkt auf der Achse des Holzes, an dem V, N und M gelten. Bis zu den Stiften kommt "
+        "das Moment V · z dazu"):
+        (
+            "the point on the [Achse:sg] of the [Holz:sg] at which V, N and M apply. Up to the "
+            "fasteners the [Moment:sg] V · z is added"),
+    "längs der Faser, von Stift zu Stift": "parallel to the grain, from fastener to fastener",
+    (
+        "sitzen die Stifte nahe am beanspruchten Rand, reissen sie das Holz quer zur Faser auf. "
+        "Den Widerstand der Verstärkung gibt der Hersteller an"):
+        (
+            "if the fasteners sit close to the loaded [Rand:sg], they split the [Holz:sg] "
+            "perpendicular to the grain. The manufacturer gives the [Widerstand:sg] of the "
+            "strengthening"),
+    "zwei gleiche Bleche, je eines auf jeder Seite des Holzes. Jedes bekommt die Hälfte":
+        "two identical [Blech:pl], one on each side of the [Holz:sg]. Each receives half",
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zwei Blechen von {t:.0f} mm, mit {n} Bolzen "
+        "{bolzen} {klasse}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, between two [Blech:pl] of {t:.0f} mm, with {n} "
+            "[Schraube:pl] {bolzen} {klasse}."),
 }

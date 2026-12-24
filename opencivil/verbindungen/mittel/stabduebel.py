@@ -1,13 +1,18 @@
 """
-opencivil/verbindungen/mittel/stabduebel.py -- Stabdübel im Holz mit Schlitzblechen.
+opencivil/verbindungen/mittel/stabduebel.py -- Stabdübel und Bolzen im Holz.
 
 VERANTWORTUNG:
-Durchmesser und Mindestabstände eines Stabdübels und was er rechtwinklig zu
-seiner Achse in einem Holz mit eingeschlitzten Blechen trägt, nach SIA
-265:2012, 6.1.4 und 6.2: Lochleibungsfestigkeit (Tabelle 18), Fliessmoment
-(87), Beiwert der Reihe (86), Hilfswert k_β je Scherfuge und Widerstand (88).
-:func:`stifttrag` rechnet, :func:`stifttrag_schreiben` schreibt dasselbe in
+Durchmesser und Mindestabstände eines Stifts -- Stabdübel oder Bolzen -- und
+was er rechtwinklig zu seiner Achse im Holz trägt, nach SIA 265:2012, 6.1.4,
+6.2 und 6.3: Lochleibungsfestigkeit (Tabelle 18), Fliessmoment (87), Beiwert
+der Reihe (86), Hilfswert k_β je Scherfuge und Widerstand (88).
+:class:`Stifttrag` rechnet, :func:`stifttrag_schreiben` schreibt dasselbe in
 die Herleitung.
+
+DIE LAGEN:
+Wie Holz und Blech aufeinander folgen, bestimmt k_β: Bleche in Schlitzen
+(:class:`Holzlagen`) oder je eines aussen (:class:`Aussenlagen`). Jede Lage
+nennt ihre Klasse von :class:`Stifttrag`.
 
 DER HILFSWERT k_β:
 Immer nach Anhang A.1, Tabelle 42: er enthält die vereinfachte Tabelle 19 und
@@ -20,7 +25,7 @@ ist. Ausserhalb gilt er nur, wo beide Hölzer ihre volle Dicke haben: dann
 versagt überall der Stahl, und k_β ist 2 (nach Vorgabe, nicht nachgeschlagen).
 Sonst gibt es keinen Widerstand (:attr:`Stifttrag.ohne_formel`).
 
-EIN STABDÜBEL ALLEIN IN SEINER REIHE:
+EIN STIFT ALLEIN IN SEINER REIHE:
 (86) gibt für n = 1 weniger als eins, Tabelle 17 nennt 1.0: es gilt die Tabelle.
 
 EINHEITEN:
@@ -32,7 +37,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import List, NamedTuple, Optional
+from typing import Any, ClassVar, NamedTuple, Optional, Sequence
 
 from opencivil.core.einheiten import GRAD, KG_PRO_M3, MM, N_PRO_MM2, NMM, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
@@ -49,7 +54,8 @@ REFERENZ_EINS = "SIA 265:2012, 6.1.4.2, Tabelle 17"
 REFERENZ_WIDERSTAND = "SIA 265:2012, 6.2.1.1, (88)"
 REFERENZ_FUGE = {"einzeln": "SIA 265:2012, Tabelle 42, (129)",
                  "aussen": "SIA 265:2012, Tabelle 42, (130)",
-                 "innen": "SIA 265:2012, Tabelle 42, (131)"}
+                 "innen": "SIA 265:2012, Tabelle 42, (131)",
+                 "mitte": "SIA 265:2012, Tabelle 42, (128)"}
 
 #: Der Beiwert k_α in (88): er enthält γ_M und η_M.
 K_ALPHA = 0.73
@@ -58,27 +64,24 @@ K_ALPHA = 0.73
 K_KNICK, K_VOLL = 1.2, 2.0
 DICKE_KNICK, DICKE_VOLL = 0.89, 2.52
 
+#: Dasselbe für ein Holz zwischen zwei Blechen: k_β bei voller Dicke, und deren Beiwert.
+K_MITTE, DICKE_MITTE = math.sqrt(2.0), 1.78
+
 #: Zwischen welchen Verhältnissen t_2/t_1 Tabelle 42 für mehrere Bleche gilt.
 VERHAELTNIS_AB, VERHAELTNIS_BIS = 2.0, 1.0 / 0.35
 
-#: Um so viel darf das Loch im Blech grösser sein als der Stabdübel, m (8.5.4).
+#: Um so viel darf das Loch grösser sein als der Stift, m: im Blech (8.5.4) und
+#: bei Bolzen auch im Holz (6.3.1.1).
 LOCHSPIEL = 1e-3
 
 
-class Stabduebelgroesse(Wahl):
-    """Der Durchmesser eines Stabdübels -- die Norm lässt 6 bis 30 mm zu (6.2.1.1)."""
-
-    D8 = ("8", "⌀8")
-    D10 = ("10", "⌀10")
-    D12 = ("12", "⌀12")
-    D16 = ("16", "⌀16")
-    D20 = ("20", "⌀20")
-    D24 = ("24", "⌀24")
+class Stiftgroesse(Wahl):
+    """Der Durchmesser eines Stifts -- die Norm lässt 6 bis 30 mm zu (6.2.1.1)."""
 
     @property
     def d(self) -> float:
         """In mm."""
-        return float(self.value)
+        return float(self.value.lstrip("M"))
 
     @property
     def mindest(self) -> "Holzabstaende":
@@ -97,6 +100,26 @@ class Stabduebelgroesse(Wahl):
                                for a in (m.a_1, m.a_4, m.a_3, m.a_4)))
 
 
+class Stabduebelgroesse(Stiftgroesse):
+    """Ein Stabdübel, satt im Holz."""
+
+    D8 = ("8", "⌀8")
+    D10 = ("10", "⌀10")
+    D12 = ("12", "⌀12")
+    D16 = ("16", "⌀16")
+    D20 = ("20", "⌀20")
+    D24 = ("24", "⌀24")
+
+
+class Bolzengroesse(Stiftgroesse):
+    """Ein Bolzen mit Mutter und zwei Unterlagsscheiben: er trägt wie ein Stabdübel (6.3.1.2)."""
+
+    M12 = "M12"
+    M16 = "M16"
+    M20 = "M20"
+    M24 = "M24"
+
+
 class Holzabstaende(NamedTuple):
     """
     Abstände in mm: a_1 untereinander längs der Faser, a_2 quer dazu, a_3 zum
@@ -110,10 +133,10 @@ class Holzabstaende(NamedTuple):
 
 
 @dataclass(frozen=True)
-class Stabduebel:
-    """Ein Stabdübel, wie er gewählt ist."""
+class Stift:
+    """Ein Stabdübel oder Bolzen, wie er gewählt ist."""
 
-    groesse: Stabduebelgroesse
+    groesse: Stiftgroesse
     f_uk: float
     """Seine Zugfestigkeit, Pa."""
 
@@ -129,6 +152,11 @@ class Stabduebel:
     def d_0(self) -> float:
         """Das Loch im Blech."""
         return self.d + LOCHSPIEL
+
+    @property
+    def d_holz(self) -> float:
+        """Das Loch im Holz: ein Stabdübel sitzt satt darin, ein Bolzen mit Spiel."""
+        return self.d_0 if isinstance(self.groesse, Bolzengroesse) else self.d
 
 
 @dataclass(frozen=True)
@@ -161,17 +189,34 @@ class Holzlagen:
             return True
         return VERHAELTNIS_AB - 1e-6 <= self.t_2 / self.t_1 <= VERHAELTNIS_BIS + 1e-6
 
+    @property
+    def trag(self) -> "type[Stifttrag]":
+        return Schlitztrag
+
+
+@dataclass(frozen=True)
+class Aussenlagen:
+    """Ein Holz der Dicke ``dicke`` zwischen zwei Blechen, m."""
+
+    dicke: float
+    bleche: ClassVar[int] = 2
+    fugen: ClassVar[int] = 2
+
+    @property
+    def trag(self) -> "type[Stifttrag]":
+        return Aussentrag
+
 
 @dataclass(frozen=True)
 class Stifttrag:
     """
-    Was ein Stabdübel unter einer Kraft im Winkel ``alpha`` (Grad) zur Faser
+    Was ein Stift unter einer Kraft im Winkel ``alpha`` (Grad) zur Faser
     trägt, für η_w = η_t = 1 -- je Zwischenwert der Norm eine Eigenschaft, in
-    mm und N.
+    mm und N. Je Art der ``lagen`` eine Klasse mit ihrem k_β.
     """
 
-    stift: Stabduebel
-    lagen: Holzlagen
+    stift: Stift
+    lagen: Any
     rho_k: float
     laubholz: bool
     n: int
@@ -214,13 +259,63 @@ class Stifttrag:
         return math.sqrt(self.stift.f_uk / 1e6 / self.f_h) * self.d ** 0.8
 
     @property
+    def k_summe(self) -> float:
+        """p · k_β über alle Fugen."""
+        raise NotImplementedError
+
+    @property
+    def duktil(self) -> bool:
+        """Ob der Stift sich biegt, bevor das Holz bricht (Tabelle 16)."""
+        raise NotImplementedError
+
+    @property
+    def ohne_formel(self) -> bool:
+        """Ob die Norm für diese Lagen kein k_β gibt."""
+        return False
+
+    @property
+    def k_red(self) -> float:
+        if self.n == 1:
+            return 1.0
+        laengs = self.n ** -0.1 * (self.a_1 * 1e3 / (10.0 * self.d)) ** 0.25
+        return min(1.0, laengs * (90.0 - self.alpha) / 90.0 + self.alpha / 90.0)
+
+    @property
+    def R(self) -> float:
+        """Der Widerstand eines Stifts, N."""
+        return K_ALPHA * self.k_red * self.k_summe * math.sqrt(self.M_u * self.f_h * self.d)
+
+    def hilfswerte_schreiben(self, p: Protokoll, w: Zwischenwerte, d: Wert, f_uk: Wert,
+                             f_h: Wert) -> Wert:
+        """Die Holzdicken und k_β je Fuge -- und ihre Summe p·k_β."""
+        raise NotImplementedError
+
+    def dicke_schreiben(self, p: Protokoll, w: Zwischenwerte, name: str, symbol: str,
+                        beiwert: float, zahlen: Any, titel: str, stelle: str) -> Wert:
+        """Eine Holzdicke der Tabelle 42: ``beiwert`` · :attr:`grunddicke`."""
+        wert = w.laenge(name, symbol, beiwert * self.grunddicke * 1e-3)
+        p.formel(wert, rf"{beiwert:.2f} \cdot \sqrt{{\frac{{@u}}{{@h}}}} \cdot "
+                       r"\left(@d\right)^{0.8}", zahlen, titel=titel, referenz=stelle,
+                 empirisch={"u": N_PRO_MM2, "h": N_PRO_MM2, "d": MM},
+                 name=("Holzdicke, ab der ein Stabdübel sich biegt" if beiwert == DICKE_KNICK
+                       else "Holzdicke für vollen Widerstand"))
+        return wert
+
+
+@dataclass(frozen=True)
+class Schlitztrag(Stifttrag):
+    """Mit Blechen in Schlitzen (:class:`Holzlagen`)."""
+
+    lagen: Holzlagen
+
+    @property
     def t_knick(self) -> float:
         """t_1,1: dünner versagt das Seitenholz nur auf Lochleibung."""
         return DICKE_KNICK * self.grunddicke
 
     @property
     def t_voll(self) -> float:
-        """t_1,2 und t_2,2: ab hier fliesst der Stabdübel, dickeres Holz bringt nichts mehr."""
+        """t_1,2 und t_2,2: ab hier fliesst der Stift, dickeres Holz bringt nichts mehr."""
         return DICKE_VOLL * self.grunddicke
 
     @property
@@ -245,7 +340,6 @@ class Stifttrag:
 
     @property
     def duktil(self) -> bool:
-        """Ob der Stabdübel sich biegt, bevor das Holz bricht (Tabelle 16)."""
         return (self.lagen.t_1 * 1e3 >= self.t_knick - 1e-6
                 and (self.lagen.bleche == 1 or self.lagen.t_2 * 1e3 >= self.t_voll - 1e-6))
 
@@ -254,20 +348,83 @@ class Stifttrag:
         """p · k_β über alle Fugen."""
         return 2.0 * self.k_aussen + self.lagen.fugen_innen * self.k_innen
 
-    @property
-    def k_red(self) -> float:
-        if self.n == 1:
-            return 1.0
-        laengs = self.n ** -0.1 * (self.a_1 * 1e3 / (10.0 * self.d)) ** 0.25
-        return min(1.0, laengs * (90.0 - self.alpha) / 90.0 + self.alpha / 90.0)
+    def hilfswerte_schreiben(self, p, w, d, f_uk, f_h) -> Wert:
+        lagen = self.lagen
+        aussen = REFERENZ_FUGE["einzeln" if lagen.bleche == 1 else "aussen"]
+        zahlen = {"u": f_uk, "h": f_h, "d": d}
+        t_1 = w.laenge("t_1", "t_1", lagen.t_1)
+        voll = self.dicke_schreiben(p, w, "t_12", "t_{1,2}", DICKE_VOLL, zahlen,
+                                    T("Ab dieser Dicke trägt das Seitenholz voll"), aussen)
+        k_1 = w.zahl("k_1", r"k_{\beta,1}", self.k_aussen)
+        if self.k_aussen >= K_VOLL:
+            p.wert(k_1, titel=T("Das Seitenholz ist dick genug"), referenz=aussen)
+        else:
+            knick = self.dicke_schreiben(p, w, "t_11", "t_{1,1}", DICKE_KNICK, zahlen,
+                                         T("Dünner bricht nur das Holz"), aussen)
+            titel = T("Hilfswert je Fuge am Seitenholz")
+            if lagen.t_1 * 1e3 <= self.t_knick:
+                p.formel(k_1, r"1.2 \cdot \frac{@t}{@a}", {"t": t_1, "a": knick}, titel=titel,
+                         referenz=aussen, name="Hilfswert eines dünnen Seitenholzes")
+            else:
+                p.formel(k_1, r"1.2 + 0.8 \cdot \frac{@t - @a}{@b - @a}",
+                         {"t": t_1, "a": knick, "b": voll}, titel=titel, referenz=aussen,
+                         name="Hilfswert eines Seitenholzes")
+        summe = w.zahl("k_summe", r"\Sigma k_\beta", self.k_summe)
+        if lagen.bleche == 1:
+            p.formel(summe, r"2 \cdot @k", {"k": k_1}, titel=T("Zwei Scherfugen"),
+                     referenz=REFERENZ_WIDERSTAND, name="Hilfswerte aller Scherfugen, ein Blech")
+            return summe
+        innen = REFERENZ_FUGE["innen"]
+        t_2 = w.laenge("t_2", "t_2", lagen.t_2)
+        k_2 = w.zahl("k_2", r"k_{\beta,2}", self.k_innen)
+        voll_2 = self.dicke_schreiben(p, w, "t_22", "t_{2,2}", DICKE_VOLL, zahlen,
+                                      T("Ab dieser Dicke trägt das Mittelholz voll"), innen)
+        p.formel(k_2, r"2 \cdot \min\left(1;\ \frac{@t}{@v}\right)", {"t": t_2, "v": voll_2},
+                 titel=T("Hilfswert je Fuge am Mittelholz"), referenz=innen,
+                 name="Hilfswert eines Mittelholzes")
+        p.formel(summe, r"2 \cdot @a + @n \cdot @b",
+                 {"a": k_1, "n": w.zahl("p_B", "p_B", lagen.fugen_innen, stellen=0), "b": k_2},
+                 titel=T("Zwei Fugen aussen, die übrigen innen"), referenz=REFERENZ_WIDERSTAND,
+                 name="Hilfswerte aller Scherfugen, mehrere Bleche")
+        return summe
+
+
+@dataclass(frozen=True)
+class Aussentrag(Stifttrag):
+    """Zwischen zwei Blechen aussen (:class:`Aussenlagen`): k_β wächst geradlinig bis t_2,2."""
+
+    lagen: Aussenlagen
 
     @property
-    def R(self) -> float:
-        """Der Widerstand eines Stabdübels, N."""
-        return K_ALPHA * self.k_red * self.k_summe * math.sqrt(self.M_u * self.f_h * self.d)
+    def t_voll(self) -> float:
+        """t_2,2: ab hier fliesst der Stift, mm."""
+        return DICKE_MITTE * self.grunddicke
+
+    @property
+    def duktil(self) -> bool:
+        return self.lagen.dicke * 1e3 >= self.t_voll - 1e-6
+
+    @property
+    def k_summe(self) -> float:
+        return 2.0 * K_MITTE * min(1.0, self.lagen.dicke * 1e3 / self.t_voll)
+
+    def hilfswerte_schreiben(self, p, w, d, f_uk, f_h) -> Wert:
+        stelle = REFERENZ_FUGE["mitte"]
+        voll = self.dicke_schreiben(p, w, "t_22", "t_{2,2}", DICKE_MITTE,
+                                    {"u": f_uk, "h": f_h, "d": d},
+                                    T("Ab dieser Dicke trägt das Holz voll"), stelle)
+        k = w.zahl("k_1", r"k_\beta", self.k_summe / 2.0)
+        p.formel(k, r"\sqrt{2} \cdot \min\left(1;\ \frac{@t}{@v}\right)",
+                 {"t": w.laenge("t_2", "t_2", self.lagen.dicke), "v": voll},
+                 titel=T("Hilfswert je Scherfuge"), referenz=stelle,
+                 name="Hilfswert eines Holzes zwischen zwei Blechen")
+        summe = w.zahl("k_summe", r"\Sigma k_\beta", self.k_summe)
+        p.formel(summe, r"2 \cdot @k", {"k": k}, titel=T("Zwei Scherfugen"),
+                 referenz=REFERENZ_WIDERSTAND, name="Hilfswerte aller Scherfugen, ein Blech")
+        return summe
 
 
-def blechanteil(lagen: Holzlagen, je_winkel: List[Stifttrag]) -> float:
+def blechanteil(lagen: Any, je_winkel: Sequence[Stifttrag]) -> float:
     """
     Wie viel der ganzen Kraft das am stärksten belastete Blech bekommt: es
     zählen die Fugen an seinen beiden Seiten, je mit ihrem k_β. Aussen liegt
@@ -279,14 +436,14 @@ def blechanteil(lagen: Holzlagen, je_winkel: List[Stifttrag]) -> float:
 
 
 def verschiebungsmodul(d: float, rho_k: float) -> float:
-    """K_ser längs der Faser je Stabdübel und Fuge Stahl–Holz (Tabelle 21), N/mm; ``d`` in mm."""
+    """K_ser längs der Faser je Stift und Fuge Stahl–Holz (Tabelle 21), N/mm; ``d`` in mm."""
     return 6.0 * math.sqrt(rho_k) * d ** 1.7
 
 
 def stifttrag_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, *, d: Wert, f_uk: Wert,
                         rho_k: Wert, a_1: Optional[Wert], eta: Wert) -> Wert:
     """
-    Der Widerstand eines Stabdübels mit seiner Herleitung, mit dem Beiwert
+    Der Widerstand eines Stifts mit seiner Herleitung, mit dem Beiwert
     ``eta`` des Holzes -- ``a_1`` nur, wo mehrere hintereinander stehen.
     """
     alpha = w.wert("alpha", r"\alpha", Groesse(s.alpha, GRAD), 1)
@@ -309,13 +466,13 @@ def stifttrag_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, *, d: Wert
                  name="Lochleibungsfestigkeit schräg zur Faser")
     M_u = w.wert("M_u", "M_{u,k}", Groesse(s.M_u, NMM), 0)
     p.formel(M_u, r"0.3 \cdot @f \cdot \left(@d\right)^{2.6}", {"f": f_uk, "d": d},
-             empirisch={"f": N_PRO_MM2, "d": MM}, titel=T("Fliessmoment des Stabdübels"), referenz=REFERENZ_FLIESSMOMENT,
-             name="Fliessmoment eines Stabdübels")
-    summe = _hilfswerte_schreiben(p, w, s, d, f_uk, f_h)
+             empirisch={"f": N_PRO_MM2, "d": MM}, titel=T("Fliessmoment des Stifts"),
+             referenz=REFERENZ_FLIESSMOMENT, name="Fliessmoment eines Stabdübels")
+    summe = s.hilfswerte_schreiben(p, w, d, f_uk, f_h)
     k_red = w.zahl("k_red", "k_{red}", s.k_red)
     n = w.zahl("n_0", "n", s.n, stellen=0)
     if s.n == 1:
-        p.wert(k_red, titel=T("Nur ein Stabdübel in Faserrichtung"), referenz=REFERENZ_EINS)
+        p.wert(k_red, titel=T("Nur ein Stift in Faserrichtung"), referenz=REFERENZ_EINS)
     else:
         p.formel(k_red, r"\min\left(1;\ @n^{-0.1} \cdot \sqrt[4]{\frac{@a1}{10 \cdot @d}} \cdot "
                         r"\frac{90^{\circ} - @a}{90^{\circ}} + \frac{@a}{90^{\circ}}\right)",
@@ -325,58 +482,6 @@ def stifttrag_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, *, d: Wert
     R = w.kraft("R_d", "R_d", s.R * eta.groesse.si, stellen=2)
     p.formel(R, r"0.73 \cdot @e \cdot @r \cdot @k \cdot \sqrt{@M \cdot @f \cdot @d}",
              {"e": eta, "r": k_red, "k": summe, "M": M_u, "f": f_h, "d": d},
-             titel=T("Widerstand eines Stabdübels, alle Fugen zusammen"),
+             titel=T("Widerstand eines Stifts, alle Fugen zusammen"),
              referenz=REFERENZ_WIDERSTAND, name="Widerstand eines Stabdübels im Holz")
     return R
-
-
-def _hilfswerte_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, d: Wert, f_uk: Wert,
-                          f_h: Wert) -> Wert:
-    """Die Holzdicken und k_β je Fuge -- und ihre Summe p·k_β."""
-    lagen, aussen = s.lagen, REFERENZ_FUGE["einzeln" if s.lagen.bleche == 1 else "aussen"]
-    zahlen = {"u": f_uk, "h": f_h, "d": d}
-
-    def dicke(name: str, symbol: str, beiwert: float, si: float, titel: str, stelle: str) -> Wert:
-        wert = w.laenge(name, symbol, si * 1e-3)
-        p.formel(wert, rf"{beiwert:.2f} \cdot \sqrt{{\frac{{@u}}{{@h}}}} \cdot "
-                       r"\left(@d\right)^{0.8}", zahlen, titel=titel, referenz=stelle,
-                 empirisch={"u": N_PRO_MM2, "h": N_PRO_MM2, "d": MM},
-                 name=("Holzdicke, ab der ein Stabdübel sich biegt" if beiwert == DICKE_KNICK
-                       else "Holzdicke für vollen Widerstand"))
-        return wert
-
-    t_1 = w.laenge("t_1", "t_1", lagen.t_1)
-    voll = dicke("t_12", "t_{1,2}", DICKE_VOLL, s.t_voll,
-                 T("Ab dieser Dicke trägt das Seitenholz voll"), aussen)
-    k_1 = w.zahl("k_1", r"k_{\beta,1}", s.k_aussen)
-    if s.k_aussen >= K_VOLL:
-        p.wert(k_1, titel=T("Das Seitenholz ist dick genug"), referenz=aussen)
-    else:
-        knick = dicke("t_11", "t_{1,1}", DICKE_KNICK, s.t_knick,
-                      T("Dünner bricht nur das Holz"), aussen)
-        titel = T("Hilfswert je Fuge am Seitenholz")
-        if s.lagen.t_1 * 1e3 <= s.t_knick:
-            p.formel(k_1, r"1.2 \cdot \frac{@t}{@a}", {"t": t_1, "a": knick}, titel=titel,
-                     referenz=aussen, name="Hilfswert eines dünnen Seitenholzes")
-        else:
-            p.formel(k_1, r"1.2 + 0.8 \cdot \frac{@t - @a}{@b - @a}",
-                     {"t": t_1, "a": knick, "b": voll}, titel=titel, referenz=aussen,
-                     name="Hilfswert eines Seitenholzes")
-    summe = w.zahl("k_summe", r"\Sigma k_\beta", s.k_summe)
-    if lagen.bleche == 1:
-        p.formel(summe, r"2 \cdot @k", {"k": k_1}, titel=T("Zwei Scherfugen"),
-                 referenz=REFERENZ_WIDERSTAND, name="Hilfswerte aller Scherfugen, ein Blech")
-        return summe
-    innen = REFERENZ_FUGE["innen"]
-    t_2 = w.laenge("t_2", "t_2", lagen.t_2)
-    k_2 = w.zahl("k_2", r"k_{\beta,2}", s.k_innen)
-    voll_2 = dicke("t_22", "t_{2,2}", DICKE_VOLL, s.t_voll,
-                   T("Ab dieser Dicke trägt das Mittelholz voll"), innen)
-    p.formel(k_2, r"2 \cdot \min\left(1;\ \frac{@t}{@v}\right)", {"t": t_2, "v": voll_2},
-             titel=T("Hilfswert je Fuge am Mittelholz"), referenz=innen,
-             name="Hilfswert eines Mittelholzes")
-    p.formel(summe, r"2 \cdot @a + @n \cdot @b",
-             {"a": k_1, "n": w.zahl("p_B", "p_B", lagen.fugen_innen, stellen=0), "b": k_2},
-             titel=T("Zwei Fugen aussen, die übrigen innen"), referenz=REFERENZ_WIDERSTAND,
-             name="Hilfswerte aller Scherfugen, mehrere Bleche")
-    return summe

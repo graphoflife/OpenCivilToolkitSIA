@@ -1,5 +1,5 @@
 ---
-erzeugt: ae07bc6df84b
+erzeugt: e0ee8dcebb33
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.2.1.1, (88)"
@@ -33,11 +33,13 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.stabduebel#_hilfswerte_schreiben|_hilfswerte_schreiben]]
+- [[opencivil.verbindungen.mittel.stabduebel#Aussentrag.hilfswerte_schreiben|Aussentrag.hilfswerte_schreiben]]
+- [[opencivil.verbindungen.mittel.stabduebel#Schlitztrag.hilfswerte_schreiben|Schlitztrag.hilfswerte_schreiben]]
 
 ## Themen
 
 - [[Stabdübel im Holz]]
+- [[Bolzen im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

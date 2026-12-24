@@ -1,5 +1,5 @@
 ---
-erzeugt: 424a15d74553
+erzeugt: 6c4bc0b6db9b
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.4.2, (86)"
@@ -18,8 +18,8 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $n$ | – | – | Zwischenwert |
-| $a_1$ | Abstand der Stabdübel längs der Faser | mm | Vorgabe |
-| $d$ | Durchmesser der Stabdübel | mm | Vorgabe |
+| $a_1$ | Abstand untereinander, längs der Faser | mm | Vorgabe |
+| $d$ | Durchmesser der Stifte | mm | Vorgabe |
 | $\alpha$ | – | ° | Zwischenwert, [[Winkel zwischen Kraft und Faser]] |
 
 ## Beispiel
@@ -45,6 +45,7 @@ $$
 ## Themen
 
 - [[Stabdübel im Holz]]
+- [[Bolzen im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

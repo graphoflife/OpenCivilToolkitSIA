@@ -388,9 +388,9 @@ class TestAngabengruppen(unittest.TestCase):
         # der Querschnitt des Kerns wie der des Unterzugs; sie stehen hier je
         # in einer Liste.
         self.assertEqual(sorted(gruppen),
-                         ["Abmessungen – Beton C30/37", "Abstände der Schrauben", "Abstände der Stabdübel", "Baugrund", "Beiwerte",
+                         ["Abmessungen – Beton C30/37", "Abstände der Bolzen", "Abstände der Schrauben", "Abstände der Stabdübel", "Baugrund", "Beiwerte",
                           "Beiwerte und Durchmesser",
-                          "Bemessung", "Bewehrung", "Blech und Naht", "Boden",
+                          "Bemessung", "Bewehrung", "Blech und Naht", "Bleche aussen", "Boden", "Bolzen",
                           "Bruttoquerschnitt", "Dach", "Erddruck", "Form", "Fundament", "Fussplatte", "Gebäude", "Gelände und Auflast",
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
@@ -666,6 +666,9 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"verbindung.j6.{n}" for n in (
                 "reihen", "w", "p_1", "e_1", "e_2", "t", "a", "f_uE")),
             *(f"verbindung.j7.{n}" for n in ("reihen", "p_1", "e_1", "w_1", "w_2", "g")),
+            *(f"verbindung.j8.{n}" for n in (
+                "b", "h", "u", "t", "e_x", "e_z", "d", "f_uk", "reihen", "spalten", "a_1", "a_2",
+                "a_3", "eta_w")),
             *(f"grundbruch.{g}.{n}" for g in ("g2", "g3") for n in (
                 "phi_k", "gamma_phi", "c_k", "gamma_c", "gamma", "gamma_g", "b", "t",
                 "alpha", "t1", "beta", "q_Ed", "delta_faktor", "gamma_R")),

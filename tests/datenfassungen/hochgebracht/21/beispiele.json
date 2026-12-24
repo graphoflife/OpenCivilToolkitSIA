@@ -1,5 +1,5 @@
 {
-  "datenfassung": 25,
+  "datenfassung": 26,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2769,6 +2769,30 @@
               "a_3": 85.0
             }
           },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -2954,6 +2978,30 @@
               "a_1": 85.0,
               "a_2": 50.0,
               "a_3": 85.0
+            }
+          },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
             }
           },
           "stuetzenfuss": {
@@ -3143,6 +3191,30 @@
               "a_3": 85.0
             }
           },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -3330,6 +3402,30 @@
               "a_3": 85.0
             }
           },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -3515,6 +3611,30 @@
               "a_1": 85.0,
               "a_2": 50.0,
               "a_3": 85.0
+            }
+          },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
             }
           },
           "stuetzenfuss": {
@@ -14949,6 +15069,30 @@
               "a_3": 85.0
             }
           },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -15144,6 +15288,30 @@
               "a_3": 85.0
             }
           },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -15329,6 +15497,30 @@
               "a_1": 85.0,
               "a_2": 50.0,
               "a_3": 85.0
+            }
+          },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
             }
           },
           "stuetzenfuss": {
@@ -15518,6 +15710,30 @@
               "a_3": 85.0
             }
           },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -15703,6 +15919,30 @@
               "a_1": 85.0,
               "a_2": 50.0,
               "a_3": 85.0
+            }
+          },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
             }
           },
           "stuetzenfuss": {
@@ -15892,6 +16132,30 @@
               "a_3": 85.0
             }
           },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -16077,6 +16341,30 @@
               "a_1": 85.0,
               "a_2": 50.0,
               "a_3": 85.0
+            }
+          },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
             }
           },
           "stuetzenfuss": {
@@ -16266,6 +16554,30 @@
               "a_3": 85.0
             }
           },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -16451,6 +16763,30 @@
               "a_1": 120.0,
               "a_2": 70.0,
               "a_3": 120.0
+            }
+          },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
             }
           },
           "stuetzenfuss": {
@@ -16648,6 +16984,30 @@
               "a_3": 85.0
             }
           },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -16833,6 +17193,30 @@
               "a_1": 85.0,
               "a_2": 50.0,
               "a_3": 85.0
+            }
+          },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
             }
           },
           "stuetzenfuss": {
@@ -17022,6 +17406,30 @@
               "a_3": 50.0
             }
           },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -17207,6 +17615,30 @@
               "a_1": 85.0,
               "a_2": 50.0,
               "a_3": 85.0
+            }
+          },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
             }
           },
           "stuetzenfuss": {
@@ -17404,6 +17836,30 @@
               "a_3": 85.0
             }
           },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEA 240",
             "druckweg": "kontakt",
@@ -17589,6 +18045,30 @@
               "a_1": 85.0,
               "a_2": 50.0,
               "a_3": 85.0
+            }
+          },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
             }
           },
           "stuetzenfuss": {
@@ -17778,6 +18258,30 @@
               "a_3": 85.0
             }
           },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -17963,6 +18467,30 @@
               "a_1": 85.0,
               "a_2": 50.0,
               "a_3": 85.0
+            }
+          },
+          "aussenbleche": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 20.0,
+            "t": 8.0,
+            "e_x": 40.0,
+            "e_z": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M16",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 3,
+              "abstaende": "regel",
+              "a_1": 115.0,
+              "a_2": 65.0,
+              "a_3": 115.0
             }
           },
           "stuetzenfuss": {

@@ -15,6 +15,7 @@ from typing import Dict, List, Type
 
 from opencivil.core.sprache import T, beschriftung
 from opencivil.core.wahl import Wahl
+from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
 from opencivil.verbindungen.arten.fahnenblech import Fahnenblech
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
@@ -54,6 +55,9 @@ class Verbindungsart(Wahl):
     SCHLITZBLECH = ("schlitzblech", beschriftung(T("Schlitzblech")),
                     T("Ein bis vier Bleche in Schlitzen im Holz, mit Stabdübeln: für Zug, Druck, "
                       "Querkraft und Moment"))
+    AUSSENBLECHE = ("aussenbleche", beschriftung(T("Bleche aussen")),
+                    T("Zwei Bleche aussen am Holz, mit Bolzen durch alles: für Zug, Druck, "
+                      "Querkraft und Moment"))
     STUETZENFUSS = ("stuetzenfuss", beschriftung(T("Stützenfuss")),
                     T("Gelenkig: eine Fussplatte auf Mörtel, die Querkraft durch Reibung oder über "
                       "eine Knagge"))
@@ -65,6 +69,7 @@ class Verbindungsart(Wahl):
                 Verbindungsart.WINKELANSCHLUSS: Paarung.STAHL_STAHL,
                 Verbindungsart.KNOTENBLECH: Paarung.STAHL_STAHL,
                 Verbindungsart.SCHLITZBLECH: Paarung.STAHL_HOLZ,
+                Verbindungsart.AUSSENBLECHE: Paarung.STAHL_HOLZ,
                 Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON}[self]
 
 
@@ -74,4 +79,5 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.WINKELANSCHLUSS: Winkelanschluss,
                                                  Verbindungsart.KNOTENBLECH: Knotenblech,
                                                  Verbindungsart.SCHLITZBLECH: Schlitzblech,
+                                                 Verbindungsart.AUSSENBLECHE: Aussenbleche,
                                                  Verbindungsart.STUETZENFUSS: Stuetzenfuss}

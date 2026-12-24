@@ -207,6 +207,11 @@ def beispiel() -> Projekt:
     # Lochleibung in seinem Steg.
     winkel = projekt.verbindung(T("Träger an zwei Winkeln"), art="winkelanschluss")
     winkel.kombination("GZT", V=150.0)
+    # Und ein Zugstab aus Brettschichtholz zwischen zwei Blechen, mit sechs
+    # Bolzen -- grün; am knappsten sind die Bolzen.
+    zange = projekt.verbindung(T("Zugstab zwischen zwei Blechen"), art="aussenbleche",
+                               holz=stab.holz)
+    zange.kombination("GZT", V=0.0, N=80.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

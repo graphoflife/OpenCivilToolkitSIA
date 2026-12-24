@@ -1,5 +1,5 @@
 ---
-erzeugt: 533ab98ddc62
+erzeugt: 302e04d3cc2b
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.2.1.4, Tabelle 21"
@@ -7,7 +7,7 @@ normstelle: "SIA 265:2012, 6.2.1.4, Tabelle 21"
 > [!info] Normstelle
 > SIA 265:2012, 6.2.1.4, Tabelle 21
 
-*In der Herleitung: «Verschiebungsmodul je Stabdübel und Fuge, längs der Faser»*
+*In der Herleitung: «Verschiebungsmodul je Stift und Fuge, längs der Faser»*
 
 $$
 K_{ser,1} = 6 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
@@ -18,7 +18,7 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $\rho_k$ | Rohdichte, 5%-Fraktil | kg/m³ | Vorgabe |
-| $d$ | Durchmesser der Stabdübel | mm | Vorgabe |
+| $d$ | Durchmesser der Stifte | mm | Vorgabe |
 
 ## Beispiel
 
@@ -38,7 +38,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.schlitzblech#Schlitzblech|Schlitzblech._steifigkeit_schreiben]]
+- [[opencivil.verbindungen.arten.holzende#Holzverbindung|Holzverbindung._steifigkeit_schreiben]]
 
 ## Themen
 

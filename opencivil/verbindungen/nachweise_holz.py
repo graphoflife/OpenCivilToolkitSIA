@@ -5,10 +5,11 @@ VERANTWORTUNG:
 Je Frage ein Nachweis mit einem Erfüllungsgrad je Kombination, wie im
 Stahlbau (:mod:`.nachweise`):
 
-- die Stabdübel: je Stabdübel seine Kraft gegen seinen Widerstand, (88);
+- die Stabdübel oder Bolzen, zusammen «Stifte»: je Stift seine Kraft gegen
+  seinen Widerstand, (88);
 - das Holz im Anschluss: der Restquerschnitt unter N und M, (6), (14), (21)
   und (22), seine Schubspannung, (23), und der Block, der unter Zug ausreisst;
-- der Querzug: was die Stabdübel quer zur Faser abreissen wollen, (140).
+- der Querzug: was die Stifte quer zur Faser abreissen wollen, (140).
 
 Die Bemessungswerte der Norm gelten für die Feuchteklasse 1 ohne stossartige
 Einwirkung: jeder Widerstand bekommt η = η_w · η_t.
@@ -41,7 +42,9 @@ from opencivil.material.holz import zugglied_grund
 from opencivil.nachweis.qa_holz_werte import beiwert
 from opencivil.verbindungen.bausteine import Holzanschluss
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenkraft
-from opencivil.verbindungen.mittel.stabduebel import Stifttrag, stifttrag_schreiben
+from opencivil.verbindungen.mittel.stabduebel import (
+    Holzlagen, Stifttrag, stifttrag_schreiben,
+)
 from opencivil.verbindungen.nachweise import (
     NICHTS, OHNE, Ausnuetzung, Verbindungsnachweis, massgebend, schraubenkraft_schreiben, summe,
     wirkt,
@@ -62,14 +65,15 @@ OHNE_VERSTAERKUNG_AB = 0.7
 
 
 def stifttrag(holz: Holzanschluss, rho_k: float, k: Schraubenkraft) -> Stifttrag:
-    """Was der Stabdübel ``k`` trägt, unter dem Winkel seiner Kraft."""
+    """Was der Stift ``k`` trägt, unter dem Winkel seiner Kraft."""
     alpha = math.degrees(math.atan2(abs(k.F_z), abs(k.F_x)))
-    return Stifttrag(holz.stift, holz.lagen, rho_k, holz.laubholz, holz.bild.spalten,
-                     holz.bild.p_2, 0.0 if alpha < 1e-6 else alpha)
+    return holz.lagen.trag(
+        holz.stift, holz.lagen, rho_k, holz.laubholz, holz.bild.spalten, holz.bild.p_2,
+        0.0 if alpha < 1e-6 else alpha)
 
 
 class Holznachweis(Verbindungsnachweis):
-    """Ein Nachweis am Holz: er liest die Kräfte aller Stabdübel zusammen."""
+    """Ein Nachweis am Holz: er liest die Kräfte aller Stifte zusammen."""
 
     def vorweg(self, e: Eingaben, p: Protokoll, b: Any) -> None:
         """Nichts: das Holz bekommt alles, nicht den Teil eines Blechs."""
@@ -87,7 +91,7 @@ class Holznachweis(Verbindungsnachweis):
 
 
 class Stabduebeltrag(Holznachweis):
-    """Jeder Stabdübel mit seiner Kraft und dem Widerstand unter ihrem Winkel."""
+    """Jeder Stift mit seiner Kraft und dem Widerstand unter ihrem Winkel."""
 
     THEMA = T("Stabdübel im Holz")
     ART = "Fh"
@@ -108,7 +112,7 @@ class Stabduebeltrag(Holznachweis):
         F_x, F_z = schraubenkraft_schreiben(p, w, holz.bild, s, k, referenz="nach Vorgabe")
         F = w.kraft("F_Ed", "F_{Ed}", k.F, stellen=2)
         p.formel(F, r"\sqrt{\left(@x\right)^{2} + \left(@z\right)^{2}}", {"x": F_x, "z": F_z},
-                 titel=T("Kraft des am stärksten ausgenützten Stabdübels"),
+                 titel=T("Kraft des am stärksten ausgenützten Stifts"),
                  name="Kraft einer Schraube")
         if 0.0 < trag.alpha < 90.0:
             p.formel(w.wert("alpha", r"\alpha", Groesse(trag.alpha, GRAD), 1),
@@ -118,10 +122,16 @@ class Stabduebeltrag(Holznachweis):
         R = stifttrag_schreiben(p, w, trag, d=e["d"], f_uk=e["f_uk"], rho_k=e["rho_k_holz"],
                                 a_1=e["a_1"] if trag.n > 1 else None, eta=eta)
         v = Vergleich(F, R)
-        v.bedingung(p, T("Kraft gegen Widerstand eines Stabdübels"))
+        v.bedingung(p, T("Kraft gegen Widerstand eines Stifts"))
         return Fallausgang(ausgang=v, begruendung=(
-            T("Der Stabdübel biegt sich, bevor das Holz bricht.") if trag.duktil
-            else T("Das Holz ist dünn: es bricht, bevor sich der Stabdübel biegt.")))
+            T("Der Stift biegt sich, bevor das Holz bricht.") if trag.duktil
+            else T("Das Holz ist dünn: es bricht, bevor sich der Stift biegt.")))
+
+
+class Bolzentrag(Stabduebeltrag):
+    """Dasselbe mit Bolzen: sie tragen wie Stabdübel (SIA 265:2012, 6.3.1.2)."""
+
+    THEMA = T("Bolzen im Holz")
 
 
 class HolzImAnschluss(Holznachweis):
@@ -139,8 +149,10 @@ class HolzImAnschluss(Holznachweis):
         eta = beiwert(p, w, e["eta_w"], stossartig)
         A = w.flaeche("A_net", "A_{net}", holz.A_net)
         p.formel(A, r"@t \cdot \left(@h - @n \cdot @d\right)",
-                 {"t": self._dicke(w, holz), "h": e["h"], "n": e["reihen"], "d": e["d"]},
-                 titel=T("Restquerschnitt, ohne Schlitze und Löcher"), referenz=REFERENZ_NETTO,
+                 {"t": self._dicke(w, holz), "h": e["h"], "n": e["reihen"], "d": self._loch(e, w, holz)},
+                 titel=(T("Restquerschnitt, ohne Schlitze und Löcher")
+                        if isinstance(holz.lagen, Holzlagen) else
+                        T("Restquerschnitt, ohne die Löcher")), referenz=REFERENZ_NETTO,
                  name="Restquerschnitt eines Holzes mit Schlitzblechen")
         orte = [self._normalspannung(e, p, w, holz, s, eta, A), self._schub(e, p, w, holz, s, eta, A)]
         if s.N > NICHTS:
@@ -156,7 +168,14 @@ class HolzImAnschluss(Holznachweis):
 
     @staticmethod
     def _dicke(w: Zwischenwerte, holz: Holzanschluss) -> Wert:
-        return w.laenge("t_h", r"\Sigma t", holz.lagen.dicke)
+        return w.laenge("t_h", r"\Sigma t" if isinstance(holz.lagen, Holzlagen) else "b",
+                        holz.lagen.dicke)
+
+    @staticmethod
+    def _loch(e: Eingaben, w: Zwischenwerte, holz: Holzanschluss) -> Wert:
+        """Der Durchmesser eines Lochs: bei Stabdübeln ihr eigener."""
+        d = holz.stift.d_holz
+        return e["d"] if d == holz.stift.d else w.laenge("d_0", "d_0", d, stellen=0)
 
     @staticmethod
     def _normalspannung(e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss,
@@ -216,7 +235,7 @@ class HolzImAnschluss(Holznachweis):
         if V_si <= NICHTS:
             return None
         V, f = w.kraft("V_h", "V_{Ed}", V_si), e["f_v_d_holz"]
-        p.wert(V, titel=T("Grösste Querkraft im Holz, zwischen den Stabdübeln"))
+        p.wert(V, titel=T("Grösste Querkraft im Holz, zwischen den Stiften"))
         V_Rd = w.kraft("V_Rd", "V_{Rd}", eta.groesse.si * f.groesse.si * holz.A_net / 1.5)
         p.formel(V_Rd, r"\frac{@e \cdot @f \cdot @A}{1.5}", {"e": eta, "f": f, "A": A},
                  titel=T("Schubwiderstand des Restquerschnitts"), referenz=gl.REFERENZ_23,
@@ -231,9 +250,10 @@ class HolzImAnschluss(Holznachweis):
         if bild.reihen > 1:
             f = e["f_t_0_d_holz"]
             R = w.kraft("R_t", "R_{t,d}", eta.groesse.si * f.groesse.si * holz.lagen.dicke
-                        * (bild.reihen - 1) * (bild.p_1 - holz.stift.d))
+                        * (bild.reihen - 1) * (bild.p_1 - holz.stift.d_holz))
             p.formel(R, r"@e \cdot @f \cdot @t \cdot \left(@n - 1\right) \cdot \left(@a - @d\right)",
-                     {"e": eta, "f": f, "t": dicke, "n": e["reihen"], "a": e["a_2"], "d": e["d"]},
+                     {"e": eta, "f": f, "t": dicke, "n": e["reihen"], "a": e["a_2"],
+                      "d": self._loch(e, w, holz)},
                      titel=T("Der Block hält hinten auf Zug, zwischen den Reihen"),
                      referenz="nach Vorgabe", name="Ausreissen aus dem Holz, auf Zug")
             widerstaende.append(R)
@@ -253,12 +273,12 @@ class HolzImAnschluss(Holznachweis):
         if not widerstaende:
             return None
         N = w.kraft("N_b", "N_{Ed}", s.N)
-        return Ausnuetzung(T("der Block mit den Stabdübeln, der ausreisst"),
+        return Ausnuetzung(T("der Block mit den Stiften, der ausreisst"),
                            Vergleich(N, max(widerstaende, key=lambda r: r.groesse.si)))
 
 
 class Querzug(Holznachweis):
-    """Was die Stabdübel quer zur Faser vom Rest des Holzes abreissen wollen."""
+    """Was die Stifte quer zur Faser vom Rest des Holzes abreissen wollen."""
 
     THEMA = T("Querzug im Holz")
     ART = "Ft90"
@@ -268,7 +288,7 @@ class Querzug(Holznachweis):
         kraefte = holz.bild.kraefte(s)
         oben, unten = holz.raender
         hoch = holz.bild.hoehe
-        # Drückt der Träger die Stabdübel nach unten, ziehen sie das Holz nach oben: der obere
+        # Drückt der Träger die Stifte nach unten, ziehen sie das Holz nach oben: der obere
         # Rand ist beansprucht, und a reicht von ihm bis zur untersten Reihe.
         richtungen = [(sum(-k.F_z for k in kraefte if k.F_z < 0.0), oben + hoch),
                       (sum(k.F_z for k in kraefte if k.F_z > 0.0), unten + hoch)]
@@ -284,7 +304,7 @@ class Querzug(Holznachweis):
         a = w.laenge("a", "a", a_si, stellen=0)
         h = e["h"]
         v = w.zahl("a_h", "a/h", a_si / holz.h, stellen=2)
-        p.wert(a, titel=T("Vom beanspruchten Rand bis zum entferntesten Stabdübel"),
+        p.wert(a, titel=T("Vom beanspruchten Rand bis zum entferntesten Stift"),
                referenz=REFERENZ_QUERZUG)
         p.formel(v, r"\frac{@a}{@h}", {"a": a, "h": h}, titel=T("Anteil an der Höhe"),
                  name="Lage der Stabdübel in der Höhe")
@@ -292,17 +312,17 @@ class Querzug(Holznachweis):
             p.annahme(T("Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus "
                         "dem Anhang D.2 geschlossen)."))
             return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=T(
-                "Die Stabdübel reichen über {anteil:.0f} % der Höhe: ab 70 % braucht es keine "
+                "Die Stifte reichen über {anteil:.0f} % der Höhe: ab 70 % braucht es keine "
                 "Verstärkung.", anteil=100.0 * a_si / holz.h))
         F = w.kraft("F_90", "F_{90,Ed}", F_si)
-        p.wert(F, titel=T("Was die Stabdübel quer zur Faser bringen"))
+        p.wert(F, titel=T("Was die Stifte quer zur Faser bringen"))
         F_t = w.kraft("F_t", "F_{t,90,Ed}", zug(F_si, a_si), stellen=2)
         p.formel(F_t, r"\left(1 - 3 \cdot \left(@v\right)^{2} + 2 \cdot \left(@v\right)^{3}\right) "
                       r"\cdot @F", {"v": v, "F": F}, titel=T("Davon reisst das Holz auf"),
                  referenz=REFERENZ_QUERZUG, name="Querzug an einem Queranschluss")
         if not holz.verstaerkt:
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
-                "Die Stabdübel reissen das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von "
+                "Die Stifte reissen das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von "
                 "2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.",
                 F=F_t.groesse.si / 1e3))
         vergleich = Vergleich(F_t, e["R_90"])
@@ -311,5 +331,8 @@ class Querzug(Holznachweis):
             "Die Verstärkung nimmt den Querzug allein auf."))
 
 
-#: Die Nachweise am Holz, in der Folge ihrer Herleitung.
+#: Die Nachweise am Holz mit Stabdübeln, in der Folge ihrer Herleitung.
 NACHWEISE = (Stabduebeltrag, HolzImAnschluss, Querzug)
+
+#: Dieselben mit Bolzen.
+MIT_BOLZEN = (Bolzentrag, HolzImAnschluss, Querzug)

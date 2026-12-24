@@ -1,5 +1,5 @@
 ---
-erzeugt: 742139835b9d
+erzeugt: 4d8cad8e7ae7
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -73,6 +73,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druck unter der Fussplatte]] · 5
 - [[Querkraft am Fuss]] · 6
 - [[Kehlnähte am Fuss]] · 8
+- [[Bolzen im Holz]] · 13
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 - [[Querzug im Holz]] · 3
@@ -481,6 +482,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Hilfsgrösse der Nulllinie]] · $\rho$
 - [[Hilfswert beim Knicken von Holz]] · $k_y$
 - [[Hilfswert eines dünnen Seitenholzes]] · $k_{\beta,1}$
+- [[Hilfswert eines Holzes zwischen zwei Blechen]] · $k_\beta$
 - [[Hilfswert eines Mittelholzes]] · $k_{\beta,2}$
 - [[Hilfswert eines Seitenholzes]] · $k_{\beta,1}$
 - [[Hilfswerte aller Scherfugen, ein Blech]] · $\Sigma k_\beta$
@@ -924,7 +926,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-240 von 765 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+240 von 766 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
@@ -1054,7 +1056,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Lichter Abstand]] · [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 - [[Lichter Abstand einer Lage]] · [[opencivil.nachweis.konstruktive_regeln#KonstruktiveRegeln._abstand|KonstruktiveRegeln._abstand]]
 - [[Lochleibung unter schräger Kraft]] · [[opencivil.verbindungen.nachweise#Lochleibung|Lochleibung._schraeg]]
-- [[Mittelholz zwischen Schlitzblechen]] · [[opencivil.verbindungen.arten.schlitzblech#Schlitzblech|Schlitzblech._teilung_schreiben]]
+- [[Mittelholz zwischen Schlitzblechen]] · [[opencivil.verbindungen.arten.schlitzblech#Schlitzblech.lagen_schreiben|Schlitzblech.lagen_schreiben]]
 - [[Mittelwert des Schubmoduls]] · [[opencivil.material.beton]]
 - [[Mittlere Pressung]] · [[opencivil.fundament.herleitung|_fall_schreiben]]
 - [[Moment an der Ausklinkung]] · [[opencivil.verbindungen.nachweise#Ausklinkung.fall|Ausklinkung.fall]]
@@ -1116,7 +1118,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schwerpunkt eines T-Querschnitts]] · [[opencivil.stabwerk.querschnitte]]
 - [[Schwerpunkt eines U-Profils mit geneigten Flanschen]] · [[opencivil.stahlprofile.formen]]
 - [[Schwerpunkt eines U-Profils mit parallelen Flanschen]] · [[opencivil.stahlprofile.formen]]
-- [[Seitenholz neben Schlitzblechen]] · [[opencivil.verbindungen.arten.schlitzblech#Schlitzblech|Schlitzblech._teilung_schreiben]]
+- [[Seitenholz neben Schlitzblechen]] · [[opencivil.verbindungen.arten.schlitzblech#Schlitzblech.lagen_schreiben|Schlitzblech.lagen_schreiben]]
 - [[Spannung aus dem Moment an der Ecke, die zuerst reisst]] · [[opencivil.spannungsanalyse.riss#Bruttoriss._herleitung_rissnormalkraft|Bruttoriss._herleitung_rissnormalkraft]]
 - [[Spannung im ungerissenen Querschnitt]] · [[opencivil.nachweis.rissgroessen#protokoll_spannung_ungerissen|protokoll_spannung_ungerissen]]
 - [[Spannungsfunktion von Prandtl]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse.torsion_protokollieren|Querschnittsanalyse.torsion_protokollieren]]

@@ -62,6 +62,11 @@ export const ZEICHEN = {
     pfade: ['M8 3.5h13.5v17H8z', 'M11.5 3.5v17 M15.5 3.5v17'],
     flaechen: ['M2 10.6h16v2.8H2z'],
   },
+  // Das Holz von der Seite, davor das Blech mit vier Bolzen.
+  'vb-art-aussenbleche': {
+    pfade: ['M8 3.5h13.5v17H8z', 'M2 8h15v8H2z',
+      'M11 10.5v.01 M14.5 10.5v.01 M11 13.5v.01 M14.5 13.5v.01'],
+  },
   // Die Stütze auf ihrer Platte, darunter Mörtel und Beton.
   'vb-art-stuetzenfuss': {
     pfade: ['M8.5 2v11 M15.5 2v11', 'M2.5 17h19v5h-19z'],
@@ -102,6 +107,15 @@ export const ZEICHEN = {
   // Stabdübel: glatte Stifte ohne Kopf, von der Seite und im Raster.
   'vb-stabduebel': {
     pfade: ['M3 5h18v4H3z', 'M6 14a2 2 0 1 0 .01 0z M12 14a2 2 0 1 0 .01 0z M18 14a2 2 0 1 0 .01 0z'],
+  },
+  // Ein Bolzen von der Seite: Kopf, Schaft und Mutter.
+  'vb-bolzen': {
+    pfade: ['M3 7.5h3.5v9H3z', 'M6.5 10h14.5v4H6.5z', 'M15.5 7.5h3.5v9h-3.5z'],
+  },
+  // Das Holz von der Stirn zwischen zwei Blechen, der Bolzen durch alles.
+  'vb-aussenbleche': {
+    pfade: ['M7 4h10v16H7z', 'M2.5 12h19'],
+    flaechen: ['M4.6 6h2.4v12H4.6z', 'M17 6h2.4v12H17z'],
   },
   // Zwei Bleche in ihren Schlitzen, von der Stirn.
   'vb-schlitzbleche': {

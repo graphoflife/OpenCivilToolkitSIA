@@ -1,5 +1,5 @@
 ---
-erzeugt: ddddb55245a0
+erzeugt: 36b0041b5cb3
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.4.3, Tabelle 18"
@@ -44,6 +44,7 @@ $$
 ## Themen
 
 - [[Stabdübel im Holz]]
+- [[Bolzen im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -1,20 +1,27 @@
 ---
-erzeugt: 8a1e6acef623
+erzeugt: a79aeb91f5e1
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/verbindungen/mittel/stabduebel.py
-> Stabdübel im Holz mit Schlitzblechen.
+> Stabdübel und Bolzen im Holz.
 > Paket [[opencivil.verbindungen.mittel]] · [Quelltext](../../opencivil/verbindungen/mittel/stabduebel.py)
 
 ## VERANTWORTUNG
 
-Durchmesser und Mindestabstände eines Stabdübels und was er rechtwinklig zu
-seiner Achse in einem Holz mit eingeschlitzten Blechen trägt, nach SIA
-265:2012, 6.1.4 und 6.2: Lochleibungsfestigkeit (Tabelle 18), Fliessmoment
-(87), Beiwert der Reihe (86), Hilfswert k_β je Scherfuge und Widerstand (88).
-[[opencivil.verbindungen.nachweise_holz#stifttrag|stifttrag]] rechnet, [[opencivil.verbindungen.mittel.stabduebel#stifttrag_schreiben|stifttrag_schreiben]] schreibt dasselbe in
+Durchmesser und Mindestabstände eines Stifts – Stabdübel oder Bolzen – und
+was er rechtwinklig zu seiner Achse im Holz trägt, nach SIA 265:2012, 6.1.4,
+6.2 und 6.3: Lochleibungsfestigkeit (Tabelle 18), Fliessmoment (87), Beiwert
+der Reihe (86), Hilfswert k_β je Scherfuge und Widerstand (88).
+[[opencivil.verbindungen.mittel.stabduebel#Stifttrag|Stifttrag]] rechnet, [[opencivil.verbindungen.mittel.stabduebel#stifttrag_schreiben|stifttrag_schreiben]] schreibt dasselbe in
 die Herleitung.
+
+
+## DIE LAGEN
+
+Wie Holz und Blech aufeinander folgen, bestimmt k_β: Bleche in Schlitzen
+([[opencivil.verbindungen.mittel.stabduebel#Holzlagen|Holzlagen]]) oder je eines aussen ([[opencivil.verbindungen.mittel.stabduebel#Aussenlagen|Aussenlagen]]). Jede Lage
+nennt ihre Klasse von [[opencivil.verbindungen.mittel.stabduebel#Stifttrag|Stifttrag]].
 
 DER HILFSWERT k_β:
 Immer nach Anhang A.1, Tabelle 42: er enthält die vereinfachte Tabelle 19 und
@@ -30,7 +37,7 @@ versagt überall der Stahl, und k_β ist 2 (nach Vorgabe, nicht nachgeschlagen).
 Sonst gibt es keinen Widerstand ([[opencivil.verbindungen.mittel.stabduebel#Stifttrag.ohne_formel|Stifttrag.ohne_formel]]).
 
 
-## EIN STABDÜBEL ALLEIN IN SEINER REIHE
+## EIN STIFT ALLEIN IN SEINER REIHE
 
 (86) gibt für n = 1 weniger als eins, Tabelle 17 nennt 1.0: es gilt die Tabelle.
 
@@ -42,22 +49,15 @@ Die Formeln der Norm sind an mm und N gebunden, die Rohdichte an kg/m³:
 
 ## Inhalt
 
-### Stabduebelgroesse
+### Stiftgroesse
 
 ```python
-class Stabduebelgroesse(Wahl)
+class Stiftgroesse(Wahl)
 ```
 
-Der Durchmesser eines Stabdübels – die Norm lässt 6 bis 30 mm zu (6.2.1.1).
+Der Durchmesser eines Stifts – die Norm lässt 6 bis 30 mm zu (6.2.1.1).
 
-- `D8 = ('8', '⌀8')`
-- `D10 = ('10', '⌀10')`
-- `D12 = ('12', '⌀12')`
-- `D16 = ('16', '⌀16')`
-- `D20 = ('20', '⌀20')`
-- `D24 = ('24', '⌀24')`
-
-#### Stabduebelgroesse.d
+#### Stiftgroesse.d
 
 ```python
 @property
@@ -66,7 +66,7 @@ def d(self) -> float
 
 In mm.
 
-#### Stabduebelgroesse.mindest
+#### Stiftgroesse.mindest
 
 ```python
 @property
@@ -75,7 +75,7 @@ def mindest(self) -> 'Holzabstaende'
 
 Die Mindestabstände in mm (Tabelle 20), Rand und Ende je als beansprucht.
 
-#### Stabduebelgroesse.regel
+#### Stiftgroesse.regel
 
 ```python
 @property
@@ -85,6 +85,34 @@ def regel(self) -> 'Holzabstaende'
 Womit gerechnet wird, wo niemand eigene Abstände wählt, in mm: die
 Mindestabstände, quer zur Faser 4 statt 3 Durchmesser, auf 5 mm
 aufgerundet (nach Vorgabe, nicht nachgeschlagen).
+
+### Stabduebelgroesse
+
+```python
+class Stabduebelgroesse(Stiftgroesse)
+```
+
+Ein Stabdübel, satt im Holz.
+
+- `D8 = ('8', '⌀8')`
+- `D10 = ('10', '⌀10')`
+- `D12 = ('12', '⌀12')`
+- `D16 = ('16', '⌀16')`
+- `D20 = ('20', '⌀20')`
+- `D24 = ('24', '⌀24')`
+
+### Bolzengroesse
+
+```python
+class Bolzengroesse(Stiftgroesse)
+```
+
+Ein Bolzen mit Mutter und zwei Unterlagsscheiben: er trägt wie ein Stabdübel (6.3.1.2).
+
+- `M12 = 'M12'`
+- `M16 = 'M16'`
+- `M20 = 'M20'`
+- `M24 = 'M24'`
 
 ### Holzabstaende
 
@@ -100,33 +128,33 @@ Hirnholz, a_4 zum Rand quer zur Faser.
 - `a_3: float`
 - `a_4: float`
 
-### Stabduebel
+### Stift
 
 ```python
 @dataclass(frozen=True)
-class Stabduebel
+class Stift
 ```
 
-Ein Stabdübel, wie er gewählt ist.
+Ein Stabdübel oder Bolzen, wie er gewählt ist.
 
-- `groesse: Stabduebelgroesse`
+- `groesse: Stiftgroesse`
 - `f_uk: float` – Seine Zugfestigkeit, Pa.
 
-#### Stabduebel.name
+#### Stift.name
 
 ```python
 @property
 def name(self) -> str
 ```
 
-#### Stabduebel.d
+#### Stift.d
 
 ```python
 @property
 def d(self) -> float
 ```
 
-#### Stabduebel.d_0
+#### Stift.d_0
 
 ```python
 @property
@@ -134,6 +162,15 @@ def d_0(self) -> float
 ```
 
 Das Loch im Blech.
+
+#### Stift.d_holz
+
+```python
+@property
+def d_holz(self) -> float
+```
+
+Das Loch im Holz: ein Stabdübel sitzt satt darin, ein Bolzen mit Spiel.
 
 ### Holzlagen
 
@@ -182,6 +219,33 @@ def im_bereich(self) -> bool
 
 Ob Tabelle 42 für diese Teilung k_β gibt.
 
+#### Holzlagen.trag
+
+```python
+@property
+def trag(self) -> 'type[Stifttrag]'
+```
+
+### Aussenlagen
+
+```python
+@dataclass(frozen=True)
+class Aussenlagen
+```
+
+Ein Holz der Dicke `dicke` zwischen zwei Blechen, m.
+
+- `dicke: float`
+- `bleche: ClassVar[int] = 2`
+- `fugen: ClassVar[int] = 2`
+
+#### Aussenlagen.trag
+
+```python
+@property
+def trag(self) -> 'type[Stifttrag]'
+```
+
 ### Stifttrag
 
 ```python
@@ -189,12 +253,12 @@ Ob Tabelle 42 für diese Teilung k_β gibt.
 class Stifttrag
 ```
 
-Was ein Stabdübel unter einer Kraft im Winkel `alpha` (Grad) zur Faser
+Was ein Stift unter einer Kraft im Winkel `alpha` (Grad) zur Faser
 trägt, für η_w = η_t = 1 – je Zwischenwert der Norm eine Eigenschaft, in
-mm und N.
+mm und N. Je Art der `lagen` eine Klasse mit ihrem k_β.
 
-- `stift: Stabduebel`
-- `lagen: Holzlagen`
+- `stift: Stift`
+- `lagen: Any`
 - `rho_k: float`
 - `laubholz: bool`
 - `n: int` – Wie viele hintereinander in Faserrichtung stehen.
@@ -256,60 +320,6 @@ def grunddicke(self) -> float
 
 √(f_u,k/f_h,k) · d^0.8: das Mass, in dem Tabelle 42 die Holzdicken zählt, mm.
 
-#### Stifttrag.t_knick
-
-```python
-@property
-def t_knick(self) -> float
-```
-
-t_1,1: dünner versagt das Seitenholz nur auf Lochleibung.
-
-#### Stifttrag.t_voll
-
-```python
-@property
-def t_voll(self) -> float
-```
-
-t_1,2 und t_2,2: ab hier fliesst der Stabdübel, dickeres Holz bringt nichts mehr.
-
-#### Stifttrag.k_aussen
-
-```python
-@property
-def k_aussen(self) -> float
-```
-
-k_β einer Fuge am Seitenholz.
-
-#### Stifttrag.k_innen
-
-```python
-@property
-def k_innen(self) -> float
-```
-
-k_β einer Fuge an einem Mittelholz.
-
-#### Stifttrag.ohne_formel
-
-```python
-@property
-def ohne_formel(self) -> bool
-```
-
-Ob die Norm für diese Teilung kein k_β gibt – siehe Dateikopf.
-
-#### Stifttrag.duktil
-
-```python
-@property
-def duktil(self) -> bool
-```
-
-Ob der Stabdübel sich biegt, bevor das Holz bricht (Tabelle 16).
-
 #### Stifttrag.k_summe
 
 ```python
@@ -318,6 +328,24 @@ def k_summe(self) -> float
 ```
 
 p · k_β über alle Fugen.
+
+#### Stifttrag.duktil
+
+```python
+@property
+def duktil(self) -> bool
+```
+
+Ob der Stift sich biegt, bevor das Holz bricht (Tabelle 16).
+
+#### Stifttrag.ohne_formel
+
+```python
+@property
+def ohne_formel(self) -> bool
+```
+
+Ob die Norm für diese Lagen kein k_β gibt.
 
 #### Stifttrag.k_red
 
@@ -333,12 +361,146 @@ def k_red(self) -> float
 def R(self) -> float
 ```
 
-Der Widerstand eines Stabdübels, N.
+Der Widerstand eines Stifts, N.
+
+#### Stifttrag.hilfswerte_schreiben
+
+```python
+def hilfswerte_schreiben(self, p: Protokoll, w: Zwischenwerte, d: Wert, f_uk: Wert, f_h: Wert) -> Wert
+```
+
+Die Holzdicken und k_β je Fuge – und ihre Summe p·k_β.
+
+#### Stifttrag.dicke_schreiben
+
+```python
+def dicke_schreiben(self, p: Protokoll, w: Zwischenwerte, name: str, symbol: str, beiwert: float, zahlen: Any, titel: str, stelle: str) -> Wert
+```
+
+Eine Holzdicke der Tabelle 42: `beiwert` · [[opencivil.verbindungen.mittel.stabduebel#Stifttrag.grunddicke|grunddicke]].
+
+### Schlitztrag
+
+```python
+@dataclass(frozen=True)
+class Schlitztrag(Stifttrag)
+```
+
+Mit Blechen in Schlitzen ([[opencivil.verbindungen.mittel.stabduebel#Holzlagen|Holzlagen]]).
+
+- `lagen: Holzlagen`
+
+#### Schlitztrag.t_knick
+
+```python
+@property
+def t_knick(self) -> float
+```
+
+t_1,1: dünner versagt das Seitenholz nur auf Lochleibung.
+
+#### Schlitztrag.t_voll
+
+```python
+@property
+def t_voll(self) -> float
+```
+
+t_1,2 und t_2,2: ab hier fliesst der Stift, dickeres Holz bringt nichts mehr.
+
+#### Schlitztrag.k_aussen
+
+```python
+@property
+def k_aussen(self) -> float
+```
+
+k_β einer Fuge am Seitenholz.
+
+#### Schlitztrag.k_innen
+
+```python
+@property
+def k_innen(self) -> float
+```
+
+k_β einer Fuge an einem Mittelholz.
+
+#### Schlitztrag.ohne_formel
+
+```python
+@property
+def ohne_formel(self) -> bool
+```
+
+Ob die Norm für diese Teilung kein k_β gibt – siehe Dateikopf.
+
+#### Schlitztrag.duktil
+
+```python
+@property
+def duktil(self) -> bool
+```
+
+#### Schlitztrag.k_summe
+
+```python
+@property
+def k_summe(self) -> float
+```
+
+p · k_β über alle Fugen.
+
+#### Schlitztrag.hilfswerte_schreiben
+
+```python
+def hilfswerte_schreiben(self, p, w, d, f_uk, f_h) -> Wert
+```
+
+### Aussentrag
+
+```python
+@dataclass(frozen=True)
+class Aussentrag(Stifttrag)
+```
+
+Zwischen zwei Blechen aussen ([[opencivil.verbindungen.mittel.stabduebel#Aussenlagen|Aussenlagen]]): k_β wächst geradlinig bis t_2,2.
+
+- `lagen: Aussenlagen`
+
+#### Aussentrag.t_voll
+
+```python
+@property
+def t_voll(self) -> float
+```
+
+t_2,2: ab hier fliesst der Stift, mm.
+
+#### Aussentrag.duktil
+
+```python
+@property
+def duktil(self) -> bool
+```
+
+#### Aussentrag.k_summe
+
+```python
+@property
+def k_summe(self) -> float
+```
+
+#### Aussentrag.hilfswerte_schreiben
+
+```python
+def hilfswerte_schreiben(self, p, w, d, f_uk, f_h) -> Wert
+```
 
 ### blechanteil
 
 ```python
-def blechanteil(lagen: Holzlagen, je_winkel: List[Stifttrag]) -> float
+def blechanteil(lagen: Any, je_winkel: Sequence[Stifttrag]) -> float
 ```
 
 Wie viel der ganzen Kraft das am stärksten belastete Blech bekommt: es
@@ -351,7 +513,7 @@ eine Fuge A und eine B, innen zwei B; das Grösste aus `je_winkel`.
 def verschiebungsmodul(d: float, rho_k: float) -> float
 ```
 
-K_ser längs der Faser je Stabdübel und Fuge Stahl–Holz (Tabelle 21), N/mm; `d` in mm.
+K_ser längs der Faser je Stift und Fuge Stahl–Holz (Tabelle 21), N/mm; `d` in mm.
 
 ### stifttrag_schreiben
 
@@ -359,16 +521,8 @@ K_ser längs der Faser je Stabdübel und Fuge Stahl–Holz (Tabelle 21), N/mm; `
 def stifttrag_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, *, d: Wert, f_uk: Wert, rho_k: Wert, a_1: Optional[Wert], eta: Wert) -> Wert
 ```
 
-Der Widerstand eines Stabdübels mit seiner Herleitung, mit dem Beiwert
+Der Widerstand eines Stifts mit seiner Herleitung, mit dem Beiwert
 `eta` des Holzes – `a_1` nur, wo mehrere hintereinander stehen.
-
-### _hilfswerte_schreiben
-
-```python
-def _hilfswerte_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, d: Wert, f_uk: Wert, f_h: Wert) -> Wert
-```
-
-Die Holzdicken und k_β je Fuge – und ihre Summe p·k_β.
 
 
 ## Konstanten
@@ -382,7 +536,7 @@ Die Holzdicken und k_β je Fuge – und ihre Summe p·k_β.
 - `REFERENZ_WIDERSTAND = 'SIA 265:2012, 6.2.1.1, (88)'`
 - `REFERENZ_FUGE = {'einzeln': 'SIA 265:2012, Tabelle 42, (129)', 'aussen': 'SIA 265:201…`
 - `K_ALPHA = 0.73` – Der Beiwert k_α in (88): er enthält γ_M und η_M.
-- `LOCHSPIEL = 0.001` – Um so viel darf das Loch im Blech grösser sein als der Stabdübel, m (8.5.4).
+- `LOCHSPIEL = 0.001` – Um so viel darf das Loch grösser sein als der Stift, m: im Blech (8.5.4) und bei Bolzen auch im Holz (6.3.1.1).
 
 ## Braucht
 
@@ -394,7 +548,9 @@ Die Holzdicken und k_β je Fuge – und ihre Summe p·k_β.
 
 ## Gebraucht von
 
-- [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_holz]]
+- [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.nachweise_holz]]
@@ -404,13 +560,15 @@ Die Holzdicken und k_β je Fuge – und ihre Summe p·k_β.
 
 - [[Beiwert mehrerer Stabdübel hintereinander]] · `stifttrag_schreiben`
 - [[Fliessmoment eines Stabdübels]] · `stifttrag_schreiben`
-- [[Hilfswert eines dünnen Seitenholzes]] · `_hilfswerte_schreiben`
-- [[Hilfswert eines Mittelholzes]] · `_hilfswerte_schreiben`
-- [[Hilfswert eines Seitenholzes]] · `_hilfswerte_schreiben`
-- [[Hilfswerte aller Scherfugen, ein Blech]] · `_hilfswerte_schreiben`
-- [[Hilfswerte aller Scherfugen, mehrere Bleche]] · `_hilfswerte_schreiben`
-- [[Holzdicke für vollen Widerstand]] · `_hilfswerte_schreiben`
-- [[Holzdicke, ab der ein Stabdübel sich biegt]] · `_hilfswerte_schreiben`
+- [[Hilfswert eines dünnen Seitenholzes]] · `Schlitztrag.hilfswerte_schreiben`
+- [[Hilfswert eines Holzes zwischen zwei Blechen]] · `Aussentrag.hilfswerte_schreiben`
+- [[Hilfswert eines Mittelholzes]] · `Schlitztrag.hilfswerte_schreiben`
+- [[Hilfswert eines Seitenholzes]] · `Schlitztrag.hilfswerte_schreiben`
+- [[Hilfswerte aller Scherfugen, ein Blech]] · `Aussentrag.hilfswerte_schreiben`
+- [[Hilfswerte aller Scherfugen, ein Blech]] · `Schlitztrag.hilfswerte_schreiben`
+- [[Hilfswerte aller Scherfugen, mehrere Bleche]] · `Schlitztrag.hilfswerte_schreiben`
+- [[Holzdicke für vollen Widerstand]] · `Stifttrag.dicke_schreiben`
+- [[Holzdicke, ab der ein Stabdübel sich biegt]] · `Stifttrag.dicke_schreiben`
 - [[Lochleibungsfestigkeit längs der Faser]] · `stifttrag_schreiben`
 - [[Lochleibungsfestigkeit quer zur Faser]] · `stifttrag_schreiben`
 - [[Lochleibungsfestigkeit schräg zur Faser]] · `stifttrag_schreiben`

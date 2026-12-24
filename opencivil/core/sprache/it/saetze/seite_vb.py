@@ -13,12 +13,10 @@ SAETZE: Dict[str, str] = {
     "Der Durchmesser der Stabdübel": "Il diametro [Stabdübel:dei]",
     "Der Stahl der Bleche": "L’acciaio [Blech:dei]",
     "Gegen Querzug": "Contro [Querzug:il]",
-    "Lage der Stabdübel": "Posizione [Stabdübel:dei]",
     "Produkt und Datenblatt, aus denen der Widerstand kommt":
         "Prodotto e scheda tecnica da cui proviene [Widerstand:il]",
     "Was das Holz gegen Aufreissen quer zur Faser hält":
         "Ciò che impedisce [Holz:al] di fendersi perpendicolarmente alla fibratura",
-    "Wie hoch die Stabdübel im Holz sitzen": "A quale altezza [Stabdübel:i] si trovano [Holz:nel]",
     "Wie viele Bleche im Holz stecken": "Quante [Blech:pl] si trovano [Holz:nel]",
     "Wo die Schlitze in der Breite liegen": "Dove si trovano gli intagli nella larghezza",
     "Der Beton unter der Stütze": "[Beton:Il] sotto [Stütze:il]",
@@ -100,4 +98,8 @@ SAETZE: Dict[str, str] = {
     "Welcher Schenkel am Trägersteg liegt": "Quale lato è contro [Steg:il] [Träger:del]",
     "Woran die Winkel geschraubt sind": "A che cosa sono bullonati [Winkelprofil:i]",
     "Der Stahl der Winkel": "[Baustahl:Il] [Winkelprofil:dei]",
+    "Der Durchmesser der Bolzen": "Il diametro [Schraube:dei]",
+    "Die Festigkeitsklasse der Bolzen": "[Festigkeitsklasse:Il] [Schraube:dei]",
+    "Lage der Reihen": "Posizione dei ranghi",
+    "Wie hoch die Reihen im Holz sitzen": "A quale altezza i ranghi si trovano [Holz:nel]",
 }

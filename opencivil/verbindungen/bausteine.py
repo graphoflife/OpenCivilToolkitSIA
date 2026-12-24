@@ -3,7 +3,7 @@ opencivil/verbindungen/bausteine.py -- woraus eine Verbindung für ihre Nachweis
 
 VERANTWORTUNG:
 Schraubengruppe, gelochtes Blech, Blechschnitt, Kehlnaht, Steg und das Holz
-mit seinen Stabdübeln, je mit dem, was ein Nachweis davon liest. Die Art einer
+mit seinen Stiften, je mit dem, was ein Nachweis davon liest. Die Art einer
 Verbindung (:mod:`.arten`) stellt sie zusammen; die Nachweise
 (:mod:`.nachweise`, :mod:`.nachweise_holz`) kennen nur sie, nie die Art.
 
@@ -25,7 +25,7 @@ from typing import List, NamedTuple, Optional, Tuple, Union
 from opencivil.core.sprache import T
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild
 from opencivil.verbindungen.mittel.schraube import Schraube
-from opencivil.verbindungen.mittel.stabduebel import Holzlagen, Stabduebel
+from opencivil.verbindungen.mittel.stabduebel import Aussenlagen, Holzlagen, Stift
 
 
 class Linie(NamedTuple):
@@ -95,9 +95,9 @@ def risse_am_ende(bild: Schraubenbild, e: float, hoehe: float,
 
 @dataclass(frozen=True)
 class Schraubengruppe:
-    """Schrauben oder Stabdübel, die zusammen eine Kraft übertragen, und die Bleche daran."""
+    """Schrauben oder Stifte im Holz, die zusammen eine Kraft übertragen, und die Bleche daran."""
 
-    schraube: Union[Schraube, Stabduebel]
+    schraube: Union[Schraube, Stift]
     bild: Schraubenbild
     bleche: Tuple[Lochblech, ...]
     fugen: int = 1
@@ -168,16 +168,16 @@ class Restquerschnitt:
 @dataclass(frozen=True)
 class Holzanschluss:
     """
-    Das Ende eines Holzes, in das Bleche geschlitzt sind, mit seinen
-    Stabdübeln. Die Schlitze gehen über die ganze Höhe.
+    Das Ende eines Holzes zwischen oder um seine Bleche, mit seinen Stabdübeln
+    oder Bolzen. Schlitze gehen über die ganze Höhe.
     """
 
-    stift: Stabduebel
+    stift: Stift
     bild: Schraubenbild
-    lagen: Holzlagen
+    lagen: Union[Holzlagen, Aussenlagen]
     h: float
     versatz: float
-    """Wie weit die Mitte der Stabdübel über der Achse des Holzes liegt."""
+    """Wie weit die Mitte der Stifte über der Achse des Holzes liegt."""
 
     a_3: float
     """Von der vordersten Spalte bis zum Hirnholz."""
@@ -201,18 +201,18 @@ class Holzanschluss:
     @property
     def A_net(self) -> float:
         """Ohne die Schlitze und ohne die Löcher einer Spalte."""
-        return self.lagen.dicke * (self.h - self.bild.reihen * self.stift.d)
+        return self.lagen.dicke * (self.h - self.bild.reihen * self.stift.d_holz)
 
     @property
     def schwerpunkt(self) -> float:
         """Wie weit der Schwerpunkt des Restquerschnitts über der Achse des Holzes liegt."""
-        loecher = self.lagen.dicke * self.stift.d
+        loecher = self.lagen.dicke * self.stift.d_holz
         return -loecher * sum(self.hoehen) / self.A_net
 
     @property
     def W_net(self) -> float:
         """Das Widerstandsmoment des Restquerschnitts, an seiner weitesten Faser."""
-        d, z_s = self.stift.d, self.schwerpunkt
+        d, z_s = self.stift.d_holz, self.schwerpunkt
         I = self.lagen.dicke * (self.h ** 3 / 12.0 + self.h * z_s ** 2 - sum(
             d ** 3 / 12.0 + d * (z - z_s) ** 2 for z in self.hoehen))
         return I / (self.h / 2.0 + abs(z_s))
@@ -220,8 +220,8 @@ class Holzanschluss:
     def schnitte(self, s: Schnittkraefte) -> List[Schnittkraefte]:
         """
         Was im Holz selbst wirkt, je gleich hinter einer Spalte, vom Hirnholz
-        her: bis dahin haben die Stabdübel ihre Kräfte abgegeben. Aus den
-        Kräften ``s`` im Schwerpunkt der Stabdübel, M um die Achse des Holzes.
+        her: bis dahin haben die Stifte ihre Kräfte abgegeben. Aus den
+        Kräften ``s`` im Schwerpunkt der Stifte, M um die Achse des Holzes.
         """
         kraefte = self.bild.kraefte(s)
         heraus = []
@@ -237,7 +237,7 @@ class Wirkung(NamedTuple):
     """
     Was eine Kombination bewirkt: in den Schrauben, an der Naht oder wo der
     Träger ohne Naht weitergeht, und in jedem Schnitt der Bleche -- von mehreren
-    gleichen Blechen im am stärksten belasteten --, und, wo Stabdübel in einem
+    gleichen Blechen im am stärksten belasteten --, und, wo Stifte in einem
     Holz stecken, in ihnen allen zusammen.
     """
 
