@@ -80,6 +80,24 @@ export const ZEICHEN = {
   'vb-laschen': {
     pfade: ['M8.5 4h7v16h-7z', 'M4 4h4.5v16H4z M15.5 4H20v16h-4.5z', 'M1.5 12h21'],
   },
+  // Ein Stab endet an einem durchlaufenden Holz, zwei Bolzen im Kreuz.
+  'vb-art-gekreuzt': {
+    pfade: ['M8 2v5 M16 2v5 M8 17v5 M16 17v5', 'M4 7h18v10H4z', 'M10 10v.01 M14 14v.01 M10 14v.01 M14 10v.01'],
+  },
+  // Das zweite Holz steht, der Stab läuft daran vorbei.
+  'vb-holz2': {
+    pfade: ['M8 2h8v20H8z', 'M2 9h6 M2 15h6 M16 9h6 M16 15h6'],
+  },
+  // Die Hölzer von der Stirn, der Bolzen durch alle: zwei, der Stab doppelt, der Stab einfach.
+  'vb-kreuz-einzeln': {
+    pfade: ['M5 7h7v10H5z', 'M12 2.5h7v19h-7z', 'M2 12h20'],
+  },
+  'vb-kreuz-zange': {
+    pfade: ['M4 7h4.5v10H4z M15.5 7H20v10h-4.5z', 'M8.5 2.5h7v19h-7z', 'M1.5 12h21'],
+  },
+  'vb-kreuz-mitte': {
+    pfade: ['M8.5 7h7v10h-7z', 'M4 2.5h4.5v19H4z M15.5 2.5H20v19h-4.5z', 'M1.5 12h21'],
+  },
   // Die Stütze auf ihrer Platte, darunter Mörtel und Beton.
   'vb-art-stuetzenfuss': {
     pfade: ['M8.5 2v11 M15.5 2v11', 'M2.5 17h19v5h-19z'],

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0347306f6d5e
+erzeugt: ef5cde0e3c7f
 art: modul
 tags: [modul]
 ---
@@ -168,6 +168,14 @@ Was am Ende einer Ausklinkung vom Träger übrig ist: der Steg über
 - `hebel: float` – Von der Auflagerkraft bis an sein Ende.
 - `oben: float` – Seine Oberkante über der Achse des Trägers.
 
+### kraftrichtung
+
+```python
+def kraftrichtung(k: Schraubenkraft) -> float
+```
+
+Die Richtung der Kraft eines Stifts, vom Stab aus nach oben gedreht, 0 bis 180 Grad.
+
 ### Holzanschluss
 
 ```python
@@ -175,15 +183,16 @@ Was am Ende einer Ausklinkung vom Träger übrig ist: der Steg über
 class Holzanschluss
 ```
 
-Das Ende eines Holzes mit seinen Stabdübeln oder Bolzen, an Blechen oder an
-einem anderen Holz. Schlitze gehen über die ganze Höhe.
+Ein Holz mit seinen Stabdübeln oder Bolzen, an Blechen oder an einem
+anderen Holz: sein Ende, oder eines, das unter `winkel` durchläuft.
+Schlitze gehen über die ganze Höhe.
 
 - `stift: Stift`
 - `bild: Schraubenbild`
 - `dicke: float` – Quer durch das Holz, ohne die Schlitze.
 - `h: float`
 - `versatz: float` – Wie weit die Mitte der Stifte über der Achse des Holzes liegt.
-- `a_3: float` – Von der vordersten Spalte bis zum Hirnholz.
+- `a_3: float` – Von der vordersten Spalte bis zum Hirnholz – ohne Bedeutung, wo es durchläuft.
 - `laubholz: bool`
 - `brettschicht: bool`
 - `verstaerkt: bool` – Ob eine Verstärkung den Querzug aufnimmt.
@@ -194,6 +203,44 @@ einem anderen Holz. Schlitze gehen über die ganze Höhe.
 - `gegenueber: bool = False` – Ob es von der anderen Seite des Stosses her kommt.
 - `ausmitte: float = 0.0` – Wie weit neben seiner Achse, quer zur Ebene der Kräfte, sie angreifen, m.
 - `weiter: float = 0.0` – Wie weit es hinter der letzten Spalte noch zur Verbindung gehört, m: eine Lasche bis zur Mitte des Stosses.
+- `winkel: Optional[float] = None` – Läuft es durch: unter welchem Winkel zum Holz, das hier endet, Grad.
+- `hoehe: str = 'h'` – Das Feld seiner Höhe.
+
+#### Holzanschluss.laeuft_durch
+
+```python
+@property
+def laeuft_durch(self) -> bool
+```
+
+#### Holzanschluss.stiftkraefte
+
+```python
+def stiftkraefte(self, s: Schnittkraefte) -> List[Schraubenkraft]
+```
+
+Was die Stifte von ihm bekommen, wenn sie zusammen `s` übertragen, je
+mit ihrem Ort: x längs seiner Faser, z über seiner Achse. Ein
+durchlaufendes Holz hält dagegen und hat eigene Achsen.
+
+#### Holzanschluss.zur_faser
+
+```python
+def zur_faser(self, k: Schraubenkraft) -> float
+```
+
+Der spitze Winkel zwischen der Kraft eines Stifts und seiner Faser, Grad.
+
+#### Holzanschluss.reihe
+
+```python
+@property
+def reihe(self) -> Tuple[int, float, str]
+```
+
+Wie viele Stifte in ihm hintereinander stehen, ihr Abstand und dessen
+Feld. Läuft es schräg, zählt die Richtung des Rasters, die seiner Faser
+näher liegt (nach Vorgabe, nicht nachgeschlagen).
 
 #### Holzanschluss.kraefte
 
@@ -344,6 +391,7 @@ Wie die Stifte im Holz stehen, sonst die Schrauben der ersten Gruppe.
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]

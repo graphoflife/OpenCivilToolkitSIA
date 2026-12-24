@@ -1,5 +1,5 @@
 ---
-erzeugt: 70838acfb951
+erzeugt: b1bf72c6dd2d
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -501,11 +501,13 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.aussenbleche]] – ein Holz zwischen zwei Blechen, mit Bolzen.
       - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
       - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
+      - [[opencivil.verbindungen.arten.gekreuzt]] – zwei Hölzer kreuzen sich, mit Bolzen verbunden.
       - [[opencivil.verbindungen.arten.holz_an_blech]] – ein Holz, das an Blechen hängt.
       - [[opencivil.verbindungen.arten.holz_bild]] – Ansicht und Schnitt eines Holzes mit Stiften.
       - [[opencivil.verbindungen.arten.holzende]] – was das Ende eines Holzes mit Stiften gemeinsam hat.
       - [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
       - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
+      - [[opencivil.verbindungen.arten.kreuz_bild]] – Ansicht und Schnitt zweier gekreuzter Hölzer.
       - [[opencivil.verbindungen.arten.laschenstoss]] – zwei Hölzer, mit Laschen aus Holz gestossen.
       - [[opencivil.verbindungen.arten.mit_bolzen]] – was die Verbindungen mit Bolzen im Holz teilen.
       - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.

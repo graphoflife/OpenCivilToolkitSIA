@@ -1,5 +1,5 @@
 ---
-erzeugt: dfbb0c59a448
+erzeugt: ec1ab434abff
 art: modul
 tags: [modul]
 ---
@@ -219,6 +219,7 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 282ad27cb6bd
+erzeugt: 3c3ab2613fe1
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.2.1.4, Tabelle 21"
@@ -35,6 +35,7 @@ $$
 ## Gebraucht von
 
 - [[Verschiebungsmodul eines Anschlusses mit Stabdübeln]]
+- [[Verschiebungsmodul eines Stifts schräg zur Faser]]
 
 ## Im Code
 

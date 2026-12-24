@@ -24,10 +24,11 @@ from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import PROFILREIHEN
 from opencivil.stahlprofile.winkel import WINKEL
 from opencivil.verbindungen.arten import (
-    ARTEN, Paarung, holzende, knotenblech, schlitzblech, stuetzenfuss, winkelanschluss,
+    ARTEN, Paarung, gekreuzt, holzende, knotenblech, schlitzblech, stuetzenfuss, winkelanschluss,
 )
 from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
+from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
 from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
 from opencivil.verbindungen.arten.fahnenblech import (
     Abstandswahl, Anschluss, Blechlage, Fahnenblech, Gelenk, Spalten,
@@ -170,6 +171,14 @@ def _am_stoss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     return zeilen
 
 
+def _am_kreuz(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    werte = _am_meisten(verbindung, befund, lambda w: w.holz)
+    if not werte:
+        return []
+    return [zeile(T("Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen zusammen.",
+                    **werte))]
+
+
 def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     fuss = befund.bausteine
     c = zahlformel("c", si(befund.form.c * 1e3, MM), MM, 0)
@@ -184,6 +193,7 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte,
     Winkelanschluss: _an_winkeln, Knotenblech: _am_knoten,
     Schlitzblech: _am_holz, Aussenbleche: _am_holz, Laschenstoss: _am_stoss,
+    Gekreuzt: _am_kreuz,
     Stuetzenfuss: _am_fuss}
 
 
@@ -217,6 +227,8 @@ def katalog() -> Dict[str, Any]:
         "stabduebel": stellungen(Stabduebelgroesse),
         "bolzen": stellungen(Bolzengroesse),
         "holzabstaende": stellungen(holzende.Abstandswahl),
+        "kreuzabstaende": stellungen(gekreuzt.Kreuzabstand),
+        "anordnungen": stellungen(gekreuzt.Anordnung, bild="vb-kreuz"),
         "blechzahlen": stellungen(schlitzblech.Blechzahl),
         "teilungen": stellungen(schlitzblech.Teilung),
         "stiftlagen": stellungen(holzende.Stiftlage),

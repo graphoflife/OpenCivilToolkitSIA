@@ -1,5 +1,5 @@
 ---
-erzeugt: 3877db072cf1
+erzeugt: 5294ad88d8ac
 art: formel
 tags: [formel]
 ---
@@ -9,7 +9,7 @@ tags: [formel]
 *In der Herleitung: «Anteil an der Höhe»*
 
 $$
-a/h = \frac{a}{h}
+a/h = \frac{a}{h_2}
 $$
 
 ## Grössen
@@ -17,14 +17,14 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $a$ | – | mm | Zwischenwert |
-| $h$ | Höhe des Holzes | mm | Vorgabe |
+| $h_2$ | Höhe des zweiten Holzes, quer zu seiner Faser | mm | Vorgabe |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-a/h = \frac{a}{h} = \frac{205\,\mathrm{mm}}{260\,\mathrm{mm}} = 0.79
+a/h = \frac{a}{h_2} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.71
 $$
 
 ## Gebraucht von

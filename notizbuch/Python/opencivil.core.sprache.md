@@ -1,5 +1,5 @@
 ---
-erzeugt: 6d61578755e9
+erzeugt: 1c05ee009a3c
 art: modul
 tags: [modul]
 ---
@@ -462,11 +462,13 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
+- [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.knotenblech_bild]]
+- [[opencivil.verbindungen.arten.kreuz_bild]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]

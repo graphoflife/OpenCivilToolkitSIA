@@ -1,5 +1,5 @@
 ---
-erzeugt: 4486b8ecef97
+erzeugt: e3313ac0f25e
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 6.6.3.1", "nach Vorgabe"]
@@ -11,6 +11,12 @@ normstelle: ["SIA 263:2013, 6.6.3.1", "nach Vorgabe"]
 
 $$
 F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}}
+$$
+
+*In der Herleitung: «Anteil längs des Stabs, aus N und M»*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n}
 $$
 
 ## Grössen
@@ -29,6 +35,12 @@ Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{5\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 41.7\,\mathrm{kN}
+$$
+
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} = \frac{10\,\mathrm{kN}}{1} = 10\,\mathrm{kN}
 $$
 
 ## Gebraucht von

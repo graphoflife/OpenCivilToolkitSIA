@@ -1106,7 +1106,7 @@ man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
 gibt es das Fahnenblech, die kurze Stirnplatte, den Winkelanschluss und den Stab
 an einem Knotenblech (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln und die Bleche aussen mit Bolzen (Stahl–Holz), den
-Laschenstoss (Holz–Holz) und den Stützenfuss (Stahl–Beton).
+Laschenstoss und die gekreuzten Hölzer (Holz–Holz) und den Stützenfuss (Stahl–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
 ein oder nimmt sie, je Kombination der Tragsicherheit, von den Stabenden eines
@@ -1156,6 +1156,11 @@ Laschen aus Holz und Bolzen durch alle drei. V, N und M gelten in der Mitte des
 Stosses. Stab und Laschen dürfen aus verschiedenem Holz sein; nachgewiesen sind
 beide, die Laschen auch auf die Biegung, weil die Bolzen nur an ihrer
 Innenseite ziehen.
+
+Die gekreuzten Hölzer nach SIA 265:2012: ein Stab endet unter 30° bis 150° an
+einem zweiten Holz, daneben, als Zange darum oder dazwischen, mit Bolzen durch
+alles. Lochleibung, Abstände und Querzug rechnen in jedem Holz mit dem Winkel
+zu seiner eigenen Faser.
 
 Der Stützenfuss nach SIA 262:2025 und SIA 263:2013: ein I-Profil auf einer
 Fussplatte, darunter Mörtel und Beton, für Druck und eine Querkraft. Die

@@ -60,7 +60,7 @@ class Form(Blechende):
         """Die Form aus den Wahlen (:attr:`Aussenbleche.WAHLEN`) und je Feld seiner Zahl in SI."""
         w = SimpleNamespace(**wahlen)
         return cls(stift=bolzen(w), lagen=Aussenlagen(zahl("b")),
-                   **cls.gemeinsam(w, zahl))
+                   **cls.gemeinsam(w, zahl), u=zahl("u"))
 
     def zeichnung(self) -> List[Sicht]:
         """Ansicht und Schnitt."""

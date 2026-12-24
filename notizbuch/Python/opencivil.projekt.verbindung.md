@@ -1,5 +1,5 @@
 ---
-erzeugt: 0eba12e1f79b
+erzeugt: dac7e00b75fe
 art: modul
 tags: [modul]
 ---
@@ -450,7 +450,7 @@ Eine Verbindung – siehe Dateikopf.
 - `stahl_tragend: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.FAHNENBLECH…`
 - `stahl_blech: str = materialfeld('baustahl', wirkt=wenn('art', *(a for a in Verbindungsar…`
 - `holz: str = materialfeld('holz', wirkt=wenn('art', Verbindungsart.SCHLITZBLECH, V…`
-- `holz_2: str = materialfeld('holz', wirkt=wenn('art', Verbindungsart.LASCHENSTOSS))` – Das zweite Holz, etwa das der Laschen.
+- `holz_2: str = materialfeld('holz', wirkt=wenn('art', Verbindungsart.LASCHENSTOSS, V…` – Das zweite Holz: das der Laschen oder das, an dem der Stab endet.
 - `stahl_stuetze: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.STUETZENFUS…`
 - `beton: str = materialfeld('beton', wirkt=wenn('art', Verbindungsart.STUETZENFUSS))`
 - `fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T('Fahnenblech'))`
@@ -460,6 +460,7 @@ Eine Verbindung – siehe Dateikopf.
 - `schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T('Schlitzblech'))`
 - `aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T('Bleche aussen'))`
 - `laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T('Laschenstoss'))`
+- `gekreuzt: GekreuztEintrag = teil(GekreuztEintrag, heisst=T('Gekreuzte Hölzer'))`
 - `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)` – Die von Hand – die aus einem Balkensystem kommen im Aufbau dazu.

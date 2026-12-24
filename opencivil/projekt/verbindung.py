@@ -39,7 +39,7 @@ from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name, naechster_name
 from opencivil.projekt.verbindung_holz import (
-    AussenblecheEintrag, LaschenstossEintrag, SchlitzblechEintrag,
+    AussenblecheEintrag, GekreuztEintrag, LaschenstossEintrag, SchlitzblechEintrag,
 )
 from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import profil
@@ -426,9 +426,10 @@ class VerbindungEintrag(BauteilEintrag):
         "art", *(a for a in Verbindungsart if a.paarung is not Paarung.HOLZ_HOLZ)))
     holz: str = materialfeld("holz", wirkt=wenn(
         "art", Verbindungsart.SCHLITZBLECH, Verbindungsart.AUSSENBLECHE,
-        Verbindungsart.LASCHENSTOSS))
-    holz_2: str = materialfeld("holz", wirkt=wenn("art", Verbindungsart.LASCHENSTOSS))
-    """Das zweite Holz, etwa das der Laschen."""
+        Verbindungsart.LASCHENSTOSS, Verbindungsart.GEKREUZT))
+    holz_2: str = materialfeld("holz", wirkt=wenn(
+        "art", Verbindungsart.LASCHENSTOSS, Verbindungsart.GEKREUZT))
+    """Das zweite Holz: das der Laschen oder das, an dem der Stab endet."""
 
     stahl_stuetze: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.STUETZENFUSS))
     beton: str = materialfeld("beton", wirkt=wenn("art", Verbindungsart.STUETZENFUSS))
@@ -441,6 +442,7 @@ class VerbindungEintrag(BauteilEintrag):
     schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T("Schlitzblech"))
     aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T("Bleche aussen"))
     laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T("Laschenstoss"))
+    gekreuzt: GekreuztEintrag = teil(GekreuztEintrag, heisst=T("Gekreuzte Hölzer"))
     stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T("Stützenfuss"))
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""

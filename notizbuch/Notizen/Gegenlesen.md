@@ -132,6 +132,9 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       «intaglio». Ein Dübel in der Böschung heisst jetzt en “pin”, it
       «perno», damit “dowel” und «spinotto» dem Stabdübel gehören.
 
+- [ ] **Zange** (2026-12-24): zwei Hölzer, die ein drittes fassen – “pair”,
+      «moise», «coppia». Die Strebe heisst fr «contrefiche»; en und it nehmen
+      das Wort der Druckstrebe, “strut”, «puntone».
 - [ ] **Lasche und Stoss** (2026-12-24): “splice plate” und “splice”,
       «couvre-joint» und «aboutage», «coprigiunto» und «giunzione». Für Holz
       möglich auch fr «éclisse», it «giunto».

@@ -1,11 +1,11 @@
 ---
-erzeugt: 8ace19a8630f
+erzeugt: 71632a79b47a
 art: formel
 tags: [formel]
-normstelle: "SIA 265:2012, Tabelle 41, (120)"
+normstelle: ["SIA 265:2012, Tabelle 41, (120)", "SIA 265:2012, Tabelle 41, (124)"]
 ---
-> [!info] Normstelle
-> SIA 265:2012, Tabelle 41, (120)
+> [!info] Normstellen
+> SIA 265:2012, Tabelle 41, (120) · SIA 265:2012, Tabelle 41, (124)
 
 *In der Herleitung: «Hilfswert je Fuge am Seitenholz»*
 
@@ -36,11 +36,12 @@ $$
 
 ## Gebraucht von
 
+- [[Hilfswert der Scherfuge zweier Hölzer]]
 - [[Hilfswerte aller Scherfugen, Holz an Holz]]
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.holz_an_holz#Laschentrag.hilfswerte_schreiben|Laschentrag.hilfswerte_schreiben]]
+- [[opencivil.verbindungen.mittel.holz_an_holz#Holztrag._mit_knick_schreiben|Holztrag._mit_knick_schreiben]]
 
 ## Themen
 

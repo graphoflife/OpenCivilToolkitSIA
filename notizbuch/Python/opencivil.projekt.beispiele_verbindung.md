@@ -1,5 +1,5 @@
 ---
-erzeugt: ac487c5c5c14
+erzeugt: 0a1532445a92
 art: modul
 tags: [modul]
 ---
@@ -35,7 +35,8 @@ Schrauben zu nah am Rand stehen. Danach die Stirnplatten
 ([[opencivil.projekt.beispiele_verbindung#_ausgeklinkte|_ausgeklinkte]]), Winkelanschlüsse ([[opencivil.projekt.beispiele_verbindung#_winkelanschluesse|_winkelanschluesse]]), die
 Stäbe an Knotenblechen ([[opencivil.projekt.beispiele_verbindung#_knotenbleche|_knotenbleche]]), die Schlitzbleche
 ([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]), die Bleche aussen ([[opencivil.projekt.beispiele_verbindung#_aussenbleche|_aussenbleche]]), die
-Laschenstösse ([[opencivil.projekt.beispiele_verbindung#_laschenstoesse|_laschenstoesse]]) und die
+Laschenstösse ([[opencivil.projekt.beispiele_verbindung#_laschenstoesse|_laschenstoesse]]), die gekreuzten Hölzer
+([[opencivil.projekt.beispiele_verbindung#_gekreuzte|_gekreuzte]]) und die
 Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]).
 
 ### _stirnplatten
@@ -109,12 +110,22 @@ ein Stab, der für seine Bolzen zu schmal ist: das Holz reisst vorher aus.
 ### _laschenstoesse
 
 ```python
-def _laschenstoesse(p: Projekt) -> None
+def _laschenstoesse(p: Projekt, fichte: str) -> None
 ```
 
 Ein gestossener Balken mit drei Bolzen übereinander, die Laschen aus einem
 anderen Holz. Ein hoher Stoss, dessen Bolzen nur unten sitzen, mit
 Verstärkung. Und zu dünne Laschen: die Bolzen ziehen sie krumm.
+
+### _gekreuzte
+
+```python
+def _gekreuzte(p: Projekt, fichte: str) -> None
+```
+
+Eine Strebe unter Druck, neben einem Träger, unter 45°. Eine Zange mit
+einem einzelnen Bolzen als Gelenk, verstärkt. Und ein Stab, der an einem
+hohen Riegel zieht: ohne Verstärkung bleibt der Querzug offen.
 
 ### _stuetzenfuesse
 

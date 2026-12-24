@@ -217,6 +217,11 @@ def beispiel() -> Projekt:
     stoss = projekt.verbindung(T("Zugstab mit Laschen"), art="laschenstoss", holz=stab.holz,
                                holz_2=stab.holz, laschenstoss={"t_L": 80.0})
     stoss.kombination("GZT", V=0.0, N=60.0)
+    # Und eine Zange aus zweimal 60 × 200 mm um eine Stütze 120 × 200 mm aus
+    # demselben Holz, mit vier Bolzen M12 -- grün; am knappsten sind die Bolzen.
+    kreuz = projekt.verbindung(T("Zange an der Stütze"), art="gekreuzt", holz=stab.holz,
+                               holz_2=stab.holz)
+    kreuz.kombination("GZT", V=0.0, N=20.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

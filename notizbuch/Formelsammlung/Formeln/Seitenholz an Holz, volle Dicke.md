@@ -1,11 +1,11 @@
 ---
-erzeugt: 742e34dc2435
+erzeugt: f455dac5797d
 art: formel
 tags: [formel]
-normstelle: "SIA 265:2012, Tabelle 41, (120)"
+normstelle: ["SIA 265:2012, Tabelle 41, (120)", "SIA 265:2012, Tabelle 41, (124)"]
 ---
-> [!info] Normstelle
-> SIA 265:2012, Tabelle 41, (120)
+> [!info] Normstellen
+> SIA 265:2012, Tabelle 41, (120) · SIA 265:2012, Tabelle 41, (124)
 
 *In der Herleitung: «Ab dieser Dicke trägt das Seitenholz voll»*
 
@@ -40,7 +40,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.holz_an_holz#Laschentrag.hilfswerte_schreiben|Laschentrag.hilfswerte_schreiben]]
+- [[opencivil.verbindungen.mittel.holz_an_holz#Holztrag._mit_knick_schreiben|Holztrag._mit_knick_schreiben]]
 
 ## Themen
 

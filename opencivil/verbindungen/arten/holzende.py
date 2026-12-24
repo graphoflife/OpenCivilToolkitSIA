@@ -26,7 +26,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from types import SimpleNamespace
-from typing import Any, Callable, Dict, List, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import (
@@ -37,6 +37,7 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld
 from opencivil.core.wahl import Wahl
+from opencivil.core.wert import Wert
 from opencivil.material.holz import HOLZSORTEN, TABELLE_4, Feuchteklasse, Holzart
 from opencivil.verbindungen.bausteine import Bausteine, Holzanschluss, Wirkung
 from opencivil.verbindungen.bauteil import (
@@ -115,10 +116,12 @@ def holzfelder(lage: Stiftlage, verstaerkung: Verstaerkung) -> List[Feld]:
              hinweis=T("Das Gelenk ist der Punkt, an dem V, N und M gelten")), lage, verstaerkung)
 
 
-def querschnitt_und(u: Feld, lage: Stiftlage, verstaerkung: Verstaerkung) -> List[Feld]:
-    """Breite und Höhe, der Abstand ``u`` der Art, und was von den Wahlen dazukommt."""
+def querschnitt_und(u: Optional[Feld], lage: Stiftlage, verstaerkung: Verstaerkung) -> List[Feld]:
+    """Breite und Höhe, der Abstand ``u`` der Art, wo sie einen hat, und was von den Wahlen dazukommt."""
     felder = [Feld("b", "b", MM, T("Breite des Holzes"), 0, beschriftung=T("Breite"), schritt=20),
-              Feld("h", "h", MM, T("Höhe des Holzes"), 0, beschriftung=T("Höhe"), schritt=20), u]
+              Feld("h", "h", MM, T("Höhe des Holzes"), 0, beschriftung=T("Höhe"), schritt=20)]
+    if u is not None:
+        felder.append(u)
     if lage is Stiftlage.EIGENE:
         felder.append(Feld("a_o", "a_o", MM, T("Von der Oberkante des Holzes zur obersten Reihe"),
                            0, beschriftung=T("Ab Oberkante"), schritt=5))
@@ -162,7 +165,7 @@ class Holzende:
         return dict(
             bild=Schraubenbild(round(zahl("reihen")), round(zahl("spalten")), zahl("a_2"),
                                zahl("a_1")),
-            **{k: zahl(k) for k in ("b", "h", "u", "a_3")},
+            **{k: zahl(k) for k in ("b", "h", "a_3")},
             a_o=zahl("a_o") if w.lage is Stiftlage.EIGENE else None,
             quer=w.quer, zug=w.zug, verstaerkt=w.verstaerkung is Verstaerkung.EIGENE)
 
@@ -225,9 +228,13 @@ class Holzende:
                                 "{ab:.0f} mm ({stelle}).", zeichen=kurz, groesse=self.stift.name,
                                 ab=ab * mm, stelle=normstelle(TABELLE_20)))
         if self.bild.anzahl < 2:
-            saetze.append(T("Ein einzelner Stift hält das Holz nicht gegen Verdrehen: es braucht "
-                            "mindestens zwei."))
+            saetze += self.nur_einer()
         return saetze
+
+    def nur_einer(self) -> List[str]:
+        """Was ein einzelner Stift nicht kann."""
+        return [T("Ein einzelner Stift hält das Holz nicht gegen Verdrehen: es braucht "
+                  "mindestens zwei.")]
 
     def nicht_geprueft(self) -> Sequence[str]:
         """Was diese Verbindung nicht prüft, je ein Satz."""
@@ -239,11 +246,11 @@ class Holzende:
     # -- Für die Nachweise --------------------------------------------------
 
     def holz(self, holzart: Holzart, **eigen: Any) -> Holzanschluss:
-        """Der Baustein eines der Hölzer -- alle haben dieselben Stifte und dieselbe Höhe."""
-        return Holzanschluss(self.stift, self.bild, h=self.h, versatz=self.versatz, a_3=self.a_3,
+        """Der Baustein eines der Hölzer -- alle haben dieselben Stifte, und wo ``eigen`` keine nennt, dieselbe Höhe."""
+        return Holzanschluss(self.stift, self.bild, **{"h": self.h, **eigen}, versatz=self.versatz, a_3=self.a_3,
                              laubholz=holzart is Holzart.LAUBHOLZ,
                              brettschicht=holzart is Holzart.BRETTSCHICHTHOLZ,
-                             verstaerkt=self.verstaerkt, **eigen)
+                             verstaerkt=self.verstaerkt)
 
     def bausteine(self, holzart: Callable[[str], Holzart]) -> Bausteine:
         """Woraus sie besteht -- ``holzart`` je Rolle eines Holzes."""
@@ -321,14 +328,7 @@ class Holzverbindung(Verbindung):
         """Die Holzdicken, der Hebelarm, wovon gerechnet wird -- und wie steif der Anschluss ist."""
         f: Holzende = b.form
         self.lagen_schreiben(f, e, p, w)
-        z = w.laenge("z", "z", f.z, stellen=f.z_stellen)
-        n_2 = e["spalten"]
-        p.formel(z, r"@u + @a + \frac{\left(@n - 1\right) \cdot @b}{2}" if f.bild.spalten > 1
-                 else r"@u + @a",
-                 {"u": e["u"], "a": e["a_3"],
-                  **({"n": n_2, "b": e["a_1"]} if f.bild.spalten > 1 else {})},
-                 titel=self.HEBELARM, referenz=REFERENZ_AUSMITTE,
-                 name="Hebelarm am Schlitzblech")
+        self.hebelarm_schreiben(f, e, p, w)
         if abs(f.versatz) > TOLERANZ:
             p.text(T("Die Stifte sitzen {versatz:.0f} mm neben der Achse des Holzes: eine "
                      "Normalkraft bringt dazu das Moment N · {versatz:.0f} mm.",
@@ -337,6 +337,22 @@ class Holzverbindung(Verbindung):
         if self.verstaerkung is Verstaerkung.EIGENE and self.datenblatt.strip():
             p.text(T("Verstärkung gegen Querzug nach: {quelle}.", quelle=self.datenblatt.strip()))
         self._steifigkeit_schreiben(f, e, p, w)
+
+    def hebelarm_schreiben(self, f: Any, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None:
+        """Wie weit die Stifte von dort weg sind, wo V, N und M gelten."""
+        z = w.laenge("z", "z", f.z, stellen=f.z_stellen)
+        n_2 = e["spalten"]
+        p.formel(z, r"@u + @a + \frac{\left(@n - 1\right) \cdot @b}{2}" if f.bild.spalten > 1
+                 else r"@u + @a",
+                 {"u": e["u"], "a": e["a_3"],
+                  **({"n": n_2, "b": e["a_1"]} if f.bild.spalten > 1 else {})},
+                 titel=self.HEBELARM, referenz=REFERENZ_AUSMITTE,
+                 name="Hebelarm am Schlitzblech")
+
+    def schraeg_schreiben(self, K_1: Wert, e: Eingaben, p: Protokoll, w: Zwischenwerte
+                          ) -> Tuple[Wert, float]:
+        """Das Verschiebungsmodul und was davon bleibt, wo ein Holz schräg liegt: hier alles."""
+        return K_1, 1.0
 
     def lagen_schreiben(self, f: Any, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None:
         """Was verbunden ist, und die Dicken der Hölzer."""
@@ -361,6 +377,8 @@ class Holzverbindung(Verbindung):
                  referenz=TABELLE_21,
                  name=("Verschiebungsmodul eines Stifts, Holz–Holz" if beiwert == 3
                        else "Verschiebungsmodul eines Stabdübels, Stahl–Holz"))
+        K_1, schraeg = self.schraeg_schreiben(K_1, e, p, w)
+        je *= schraeg
         n, fugen = w.zahl("n", "n", f.bild.anzahl, stellen=0), w.zahl("p", "p", f.lagen.fugen,
                                                                       stellen=0)
         K = w.wert("K_ser", "K_{ser}", Groesse.aus_si(eta * f.bild.anzahl * f.lagen.fugen * je * 1e3,

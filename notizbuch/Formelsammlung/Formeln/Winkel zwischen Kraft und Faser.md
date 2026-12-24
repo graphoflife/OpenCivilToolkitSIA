@@ -1,5 +1,5 @@
 ---
-erzeugt: 9c14c380c0c9
+erzeugt: 1a78a8204047
 art: formel
 tags: [formel]
 ---
@@ -30,11 +30,10 @@ $$
 ## Gebraucht von
 
 - [[Beiwert mehrerer Stabdübel hintereinander]]
-- [[Lochleibungsfestigkeit schräg zur Faser]]
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.in_allen|Stabduebeltrag.in_allen]]
+- [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag._winkel|Stabduebeltrag._winkel]]
 
 ## Themen
 

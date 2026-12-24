@@ -1,5 +1,5 @@
 ---
-erzeugt: 5f2b1d97355d
+erzeugt: bcdc5e0a854e
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.1.10"
@@ -44,7 +44,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.holzende#Holzverbindung.form_schreiben|Holzverbindung.form_schreiben]]
+- [[opencivil.verbindungen.arten.holzende#Holzverbindung.hebelarm_schreiben|Holzverbindung.hebelarm_schreiben]]
 
 ## Themen
 

@@ -1,5 +1,5 @@
 {
-  "datenfassung": 27,
+  "datenfassung": 28,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2816,6 +2816,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -3048,6 +3072,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -3284,6 +3332,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -3516,6 +3588,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -3752,6 +3848,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -3979,6 +4099,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -4215,6 +4359,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -4447,6 +4615,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -15933,6 +16125,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -16175,6 +16391,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -16407,6 +16647,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -16643,6 +16907,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -16877,6 +17165,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -17109,6 +17421,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -17353,6 +17689,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -17595,6 +17955,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -17827,6 +18211,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -18063,6 +18471,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -18295,6 +18727,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -18531,6 +18987,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -18763,6 +19243,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -19007,6 +19511,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -19241,6 +19769,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -19473,6 +20025,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -19717,6 +20293,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -19949,6 +20549,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -20185,6 +20809,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -20417,6 +21065,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -20653,6 +21325,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -20885,6 +21581,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -21121,6 +21841,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -21353,6 +22097,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -21597,6 +22365,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -21829,6 +22621,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -22065,6 +22881,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -22297,6 +23137,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -22541,6 +23405,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEA 240",
             "druckweg": "kontakt",
@@ -22773,6 +23661,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {
@@ -23009,6 +23921,30 @@
               "a_3": 115.0
             }
           },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
+            }
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "druckweg": "naht",
@@ -23241,6 +24177,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "gekreuzt": {
+            "anordnung": "zange",
+            "b": 60.0,
+            "h": 200.0,
+            "b_2": 120.0,
+            "h_2": 200.0,
+            "gamma": 90.0,
+            "feuchteklasse": "1",
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "bolzen": {
+              "groesse": "M12",
+              "klasse": "4.6",
+              "reihen": 2,
+              "spalten": 2,
+              "abstaende": "regel",
+              "a_1": 85.0,
+              "a_2": 85.0,
+              "a_3": 85.0
             }
           },
           "stuetzenfuss": {

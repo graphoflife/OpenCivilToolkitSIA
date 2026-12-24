@@ -1,5 +1,5 @@
 ---
-erzeugt: ff62ec780646
+erzeugt: 5fe26e014008
 art: modul
 tags: [modul]
 ---
@@ -84,6 +84,15 @@ def in_allen(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, stifte: Stiftans
 
 Jedes Holz für sich; es zählt, wo es am wenigsten aufgeht.
 
+#### Holznachweis.hoelzer
+
+```python
+@staticmethod
+def hoelzer(stifte: Stiftanschluss) -> Sequence[Holzanschluss]
+```
+
+Welche Hölzer er prüft.
+
 #### Holznachweis.im_holz
 
 ```python
@@ -118,6 +127,15 @@ def in_allen(self, e, p, w, stifte, s, stossartig) -> Fallausgang
 
 Ein Stift geht durch alle Hölzer: sie zählen zusammen.
 
+#### Stabduebeltrag._winkel
+
+```python
+@staticmethod
+def _winkel(e: Eingaben, p: Protokoll, w: Zwischenwerte, stifte: Stiftanschluss, k: Schraubenkraft, F_x: Wert, F_z: Wert) -> List[Wert]
+```
+
+Je Holz den Winkel der Kraft zu seiner Faser – in einem, das durchläuft, einen eigenen.
+
 ### Bolzentrag
 
 ```python
@@ -139,6 +157,15 @@ Der Querschnitt ohne Schlitze und Löcher, und der Block, der ausreisst.
 - `THEMA = T('Holz im Anschluss')`
 - `ART = 'Hn'`
 - `FELD = 'holz'`
+
+#### HolzImAnschluss.hoelzer
+
+```python
+@staticmethod
+def hoelzer(stifte)
+```
+
+Nur, was hier endet: ein durchlaufendes Holz hat eigene Kräfte, die niemand nennt.
 
 #### HolzImAnschluss.im_holz
 
@@ -242,6 +269,7 @@ def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
 
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
@@ -261,4 +289,5 @@ def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
 - [[Querzug an einem Queranschluss]] · `Querzug.im_holz`
 - [[Restquerschnitt eines Holzes mit Schlitzblechen]] · `HolzImAnschluss.im_holz`
 - [[Schubwiderstand eines Restquerschnitts aus Holz]] · `HolzImAnschluss._schub`
-- [[Winkel zwischen Kraft und Faser]] · `Stabduebeltrag.in_allen`
+- [[Winkel zwischen Kraft und Faser]] · `Stabduebeltrag._winkel`
+- [[Winkel zwischen Kraft und Faser im zweiten Holz]] · `Stabduebeltrag._winkel`

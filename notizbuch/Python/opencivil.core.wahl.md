@@ -1,5 +1,5 @@
 ---
-erzeugt: edc8447ba1b7
+erzeugt: 417a0f67bf56
 art: modul
 tags: [modul]
 ---
@@ -137,6 +137,7 @@ einmal.
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]

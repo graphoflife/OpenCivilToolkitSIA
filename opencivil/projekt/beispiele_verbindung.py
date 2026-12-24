@@ -29,7 +29,8 @@ def verbindungen(p: Projekt) -> None:
     (:func:`_ausgeklinkte`), Winkelanschlüsse (:func:`_winkelanschluesse`), die
     Stäbe an Knotenblechen (:func:`_knotenbleche`), die Schlitzbleche
     (:func:`_schlitzbleche`), die Bleche aussen (:func:`_aussenbleche`), die
-    Laschenstösse (:func:`_laschenstoesse`) und die
+    Laschenstösse (:func:`_laschenstoesse`), die gekreuzten Hölzer
+    (:func:`_gekreuzte`) und die
     Stützenfüsse (:func:`_stuetzenfuesse`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
@@ -67,7 +68,9 @@ def verbindungen(p: Projekt) -> None:
     _knotenbleche(p)
     _schlitzbleche(p)
     _aussenbleche(p)
-    _laschenstoesse(p)
+    fichte = p.holz("C24").kennung
+    _laschenstoesse(p, fichte)
+    _gekreuzte(p, fichte)
     _stuetzenfuesse(p)
 
 
@@ -236,13 +239,12 @@ def _aussenbleche(p: Projekt) -> None:
     }).kombination(T("Volle Last"), V=0.0, N=80.0)
 
 
-def _laschenstoesse(p: Projekt) -> None:
+def _laschenstoesse(p: Projekt, fichte: str) -> None:
     """
     Ein gestossener Balken mit drei Bolzen übereinander, die Laschen aus einem
     anderen Holz. Ein hoher Stoss, dessen Bolzen nur unten sitzen, mit
     Verstärkung. Und zu dünne Laschen: die Bolzen ziehen sie krumm.
     """
-    fichte = p.holz("C24").kennung
     p.verbindung(T("Gestossener Balken"), art="laschenstoss", holz_2=fichte, laschenstoss={
         "h": 260.0, "bolzen": {"reihen": 3, "spalten": 2},
     }).kombination(T("Volle Last"), V=4.0, M=3.0)
@@ -254,6 +256,26 @@ def _laschenstoesse(p: Projekt) -> None:
     }).kombination(T("Volle Last"), V=5.0, N=-20.0)
     p.verbindung(T("Zu dünne Laschen"), art="laschenstoss", holz_2=fichte, laschenstoss={
         "t_L": 30.0}).kombination(T("Volle Last"), V=0.0, N=40.0)
+
+
+def _gekreuzte(p: Projekt, fichte: str) -> None:
+    """
+    Eine Strebe unter Druck, neben einem Träger, unter 45°. Eine Zange mit
+    einem einzelnen Bolzen als Gelenk, verstärkt. Und ein Stab, der an einem
+    hohen Riegel zieht: ohne Verstärkung bleibt der Querzug offen.
+    """
+    p.verbindung(T("Strebe am Träger"), art="gekreuzt", holz=fichte, gekreuzt={
+        "anordnung": "einzeln", "gamma": 45.0, "b": 100.0, "h": 240.0, "b_2": 140.0, "h_2": 300.0,
+        "bolzen": {"groesse": "M16", "klasse": "8.8"},
+    }).kombination(T("Volle Last"), V=0.0, N=-25.0)
+    p.verbindung(T("Zange mit einem Bolzen"), art="gekreuzt", holz=fichte, holz_2=fichte, gekreuzt={
+        "verstaerkung": "eigene", "R_90": 8.0,
+        "datenblatt": T("Vollgewindeschrauben, Datenblatt des Herstellers"),
+        "bolzen": {"groesse": "M16", "reihen": 1, "spalten": 1, "abstaende": "eigene", "a_3": 160.0},
+    }).kombination(T("Volle Last"), V=0.0, N=10.0)
+    p.verbindung(T("Stab am hohen Riegel"), art="gekreuzt", holz=fichte, gekreuzt={
+        "anordnung": "mitte", "b": 120.0, "b_2": 80.0, "h_2": 400.0,
+    }).kombination(T("Volle Last"), V=0.0, N=20.0)
 
 
 def _stuetzenfuesse(p: Projekt) -> None:

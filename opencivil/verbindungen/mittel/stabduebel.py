@@ -39,7 +39,7 @@ import math
 from dataclasses import dataclass
 from typing import Any, ClassVar, NamedTuple, Optional, Sequence, Tuple
 
-from opencivil.core.einheiten import GRAD, KG_PRO_M3, MM, N_PRO_MM2, NMM, Groesse
+from opencivil.core.einheiten import KG_PRO_M3, MM, N_PRO_MM2, NMM, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, satzanfang
 from opencivil.core.wahl import Wahl
@@ -476,6 +476,9 @@ class Wandwerte(NamedTuple):
     ort: str
     """Welches Holz -- leer, wo es nur eines gibt."""
 
+    alpha: Wert
+    """Der Winkel der Kraft zu seiner Faser."""
+
 
 def stifttrag_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, *, d: Wert, f_uk: Wert,
                         werte: Sequence[Wandwerte], eta: Wert) -> Wert:
@@ -498,7 +501,7 @@ def stifttrag_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, *, d: Wert
         p.formel(k_red, r"\min\left(1;\ @n^{-0.1} \cdot \sqrt[4]{\frac{@a1}{10 \cdot @d}} \cdot "
                         r"\frac{90^{\circ} - @a}{90^{\circ}} + \frac{@a}{90^{\circ}}\right)",
                  {"n": w.zahl("n_0", "n", wand.n, stellen=0), "a1": x.a_1, "d": d,
-                  "a": w.wert("alpha", r"\alpha", Groesse(wand.alpha, GRAD), 1)},
+                  "a": x.alpha},
                  titel=T("Mehrere hintereinander tragen je weniger"), referenz=REFERENZ_REIHE,
                  name="Beiwert mehrerer Stabdübel hintereinander")
     R = w.kraft("R_d", "R_d", s.R * eta.groesse.si, stellen=2)
@@ -514,7 +517,6 @@ def _lochleibung_schreiben(p: Protokoll, w: Zwischenwerte, s: Lochwand, x: Wandw
     """f_h,α,k eines Holzes; ``welches`` ist im Index seine Nummer, etwa «1,»."""
     if x.ort:
         p.text(satzanfang(x.ort))
-    alpha = w.wert("alpha", r"\alpha", Groesse(s.alpha, GRAD), 1)
     f_0 = w.spannung(f"f_h_0{welches}", f"f_{{h,{welches}0,k}}", s.f_h_0 * 1e6, stellen=2)
     p.formel(f_0, r"0.082 \cdot \left(1 - 0.01 \cdot @d\right) \cdot @r", {"d": d, "r": x.rho_k},
              empirisch={"d": MM, "r": KG_PRO_M3},
@@ -529,7 +531,7 @@ def _lochleibung_schreiben(p: Protokoll, w: Zwischenwerte, s: Lochwand, x: Wandw
                    else "Lochleibungsfestigkeit quer zur Faser"))
     f_h = w.spannung(f"f_h{welches}", rf"f_{{h,{welches}\alpha,k}}", s.f_h * 1e6, stellen=2)
     p.formel(f_h, r"@l + \left(@q - @l\right) \cdot \frac{@a}{90^{\circ}}",
-             {"l": f_0, "q": f_90, "a": alpha},
+             {"l": f_0, "q": f_90, "a": x.alpha},
              titel=T("Schräg zur Faser, geradlinig dazwischen"), referenz=TABELLE_18,
              name="Lochleibungsfestigkeit schräg zur Faser")
     return f_h

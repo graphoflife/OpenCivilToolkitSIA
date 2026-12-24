@@ -1580,4 +1580,151 @@ SAETZE: Dict[str, str] = {
     "Zwei Hölzer, ohne Bleche dazwischen": "Due [Holz:pl], senza [Blech:pl] in mezzo",
     "Zwei Scherfugen, je mit dem kleineren Hilfswert":
         "Due superfici di [Schub:sg], ciascuna con il valore ausiliario minore",
+    "Ab dieser Dicke trägt das zweite Holz voll":
+        "Da questo spessore il secondo [Holz:sg] porta pienamente",
+    "Abstand untereinander, längs der Faser des Stabs":
+        "Distanza tra loro, lungo la fibratura [Stab:del]",
+    "Breite des zweiten Holzes, bei zweien die eines einzelnen":
+        "Larghezza del secondo [Holz:sg]; se sono due, quella di uno solo",
+    "Das zweite Holz besteht aus zwei gleichen, der Stab liegt dazwischen":
+        "Il secondo [Holz:sg] è formato da due pezzi uguali, [Stab:il] sta in mezzo",
+    "Das zweite Holz ist dick genug": "Il secondo [Holz:sg] è abbastanza spesso",
+    (
+        "Das zweite Holz unter seinen eigenen Kräften, geschwächt durch die Löcher; auch, dass es "
+        "auf beiden Seiten weit genug weiterläuft."):
+        (
+            "Il secondo [Holz:sg] sotto le proprie forze, indebolito dai [Aussparung:pl]; anche "
+            "che prosegua abbastanza da entrambi i lati."),
+    "Der Stab": "[Stab:Il]",
+    "Der Stab besteht aus zwei gleichen Hölzern, eines auf jeder Seite des zweiten":
+        "[Stab:Il] è formata da due [Holz:pl] uguali, uno per lato del secondo",
+    "Der ganzen Kreuzung längs des Stabs, mit der Holzfeuchte":
+        "Di tutto l’incrocio lungo [Stab:il], con l’umidità [Holz:del]",
+    (
+        "Die Hölzer sind miteinander gebohrt, 1 mm grösser als der Bolzen ({stelle}). In den Fugen"
+        " liegt der glatte Schaft, unter Kopf und Mutter je eine Unterlagsscheibe. Dass die Hölzer"
+        " aufeinander reiben, zählt nicht."):
+        (
+            "I [Holz:pl] sono forati insieme, 1 mm più [Schraube:del] ({stelle}). Alle interfacce "
+            "si trova il gambo liscio, con una rondella sotto la testa e sotto il dado. L’attrito "
+            "tra i [Holz:pl] non conta."),
+    "Ein einzelner Bolzen trägt kein Moment: es braucht mindestens zwei.":
+        "Un solo [Schraube:sg] non porta alcun [Moment:sg]: ne servono almeno due.",
+    "Eine Scherfuge, mit dem kleineren Hilfswert":
+        "Una superficie di [Schub:sg], con il valore ausiliario minore",
+    (
+        "Eine Zange aus zweimal {holz}, je {b:.0f} × {h:.0f} mm, um {zweites}, {b_2:.0f} × "
+        "{h_2:.0f} mm, unter {gamma:.0f}°, mit {n} {bolzen} {klasse}."):
+        (
+            "Una coppia di {holz}, {b:.0f} × {h:.0f} mm ciascuno, attorno a {zweites}, {b_2:.0f} ×"
+            " {h_2:.0f} mm, a {gamma:.0f}°, con {n} {bolzen} {klasse}."),
+    "Frei, ab den Mindestabständen der Tabelle 20 in beiden Hölzern":
+        "Libere, a partire dalle distanze minime della tabella 20 in entrambi i [Holz:pl]",
+    "Hilfswert am zweiten Holz": "Valore ausiliario al secondo [Holz:sg]",
+    "Höhe des zweiten Holzes, quer zu seiner Faser":
+        "Altezza del secondo [Holz:sg], perpendicolare alla sua fibratura",
+    "Ihr Winkel zur Faser des zweiten Holzes":
+        "La sua inclinazione rispetto alla fibratura del secondo [Holz:sg]",
+    (
+        "Im zweiten Holz ist ein Bolzen zu nah am Rand: {ist:.0f} mm, es braucht mindestens "
+        "{ab:.0f} mm ({stelle})."):
+        (
+            "Nel secondo [Holz:sg] [Schraube:un] è troppo vicino [Rand:al]: {ist:.0f} mm, servono "
+            "almeno {ab:.0f} mm ({stelle})."),
+    "Im zweiten Holz liegt die Kraft schräg oder quer":
+        "Nel secondo [Holz:sg] la forza è obliqua o perpendicolare alla fibratura",
+    (
+        "Im zweiten Holz sind zwei Bolzen zu nah beieinander: {ist:.0f} mm, es braucht in dieser "
+        "Richtung mindestens {ab:.0f} mm ({stelle})."):
+        (
+            "Nel secondo [Holz:sg] due [Schraube:pl] sono troppo vicini: {ist:.0f} mm, in questa "
+            "direzione servono almeno {ab:.0f} mm ({stelle})."),
+    "Längs des Stabs": "Lungo [Stab:il]",
+    (
+        "Nach Tabelle 20 der SIA 265, in beide Richtungen 7 Durchmesser: quer zum einen Holz ist "
+        "oft längs zum anderen"):
+        (
+            "Secondo la tabella 20 della SIA 265, 7 diametri in entrambe le direzioni: di traverso"
+            " a un [Holz:sg] è spesso lungo l’altro"),
+    "Quer zum Stab": "Di traverso [Stab:al]",
+    "Querzug": "[Querzug:Sg]",
+    "Richtung der Kraft, vom Stab aus nach oben gedreht":
+        "Direzione della forza, ruotata verso l’alto a partire [Stab:dal]",
+    "Stab als Zange": "[Stab:Sg] in coppia",
+    "Stab in der Mitte": "[Stab:Sg] al centro",
+    "Vom Stab aus nach oben gedreht, 90° ist rechtwinklig":
+        "Ruotato verso l’alto a partire [Stab:dal], 90° è perpendicolare",
+    "Von der äussersten Spalte bis zum Hirnholz des Stabs":
+        "Dai [Schraube:pl] più esterni [Hirnholz:al] [Stab:del]",
+    "Winkel": "Inclinazione",
+    "Winkel zum Stab": "Inclinazione rispetto [Stab:al]",
+    "Winkel zwischen Stab und zweitem Holz": "Inclinazione tra [Stab:il] e il secondo [Holz:sg]",
+    "Zwei Hölzer": "Due [Holz:pl]",
+    "Zwei Hölzer liegen aneinander: eine Scherfuge":
+        "Due [Holz:pl] sono l’uno contro l’altro: una superficie di [Schub:sg]",
+    (
+        "Zwei Hölzer unter einem Winkel, nebeneinander oder eines als Zange um das andere, mit "
+        "Bolzen"):
+        (
+            "Due [Holz:pl] che si incrociano, affiancati o uno in coppia attorno all’altro, con "
+            "[Schraube:pl]"),
+    "Zweites Holz zum ersten": "Secondo [Holz:sg] su primo",
+    "das Holz, an dem der Stab hängt. Es läuft auf beiden Seiten weiter":
+        "il [Holz:sg] a cui [Stab:il] è collegata. Prosegue da entrambi i lati",
+    (
+        "das Holz, das hier endet: V, N und M sind seine Kräfte, im Schnittpunkt der beiden "
+        "Achsen. Dort liegt auch die Mitte der Bolzen"):
+        (
+            "il [Holz:sg] che termina qui: V, N e M sono le sue forze, dove i due [Achse:pl] si "
+            "incrociano. Lì si trova anche il centro dei [Schraube:pl]"),
+    "das zweite Holz": "il secondo [Holz:sg]",
+    "die Abstände müssen in beiden stimmen. Darum sind die üblichen in beide Richtungen gleich":
+        (
+            "le distanze devono andare bene in entrambi. Perciò quelle usuali sono uguali nelle "
+            "due direzioni"),
+    "die Normalkraft des Stabs, Zug ist positiv":
+        "[Normalkraft:il] [Stab:del], la trazione è positiva",
+    "die Querkraft des Stabs, quer zu seiner Faser":
+        "[Querkraft:il] [Stab:del], perpendicolare alla sua fibratura",
+    "ein Holz des Stabs": "un [Holz:sg] [Stab:del]",
+    "ein Holz des zweiten": "un [Holz:sg] del secondo",
+    "ein Moment, das die Bolzen drehen; in einem Gelenk null":
+        "[Moment:un] che fa ruotare i [Schraube:pl]; nullo in [Gelenk:un]",
+    "je Kombination die Bemessungswerte am Ende des Stabs":
+        "per combinazione i [Bemessungswert:pl] all’estremità [Stab:del]",
+    (
+        "vom Stab aus nach oben gedreht. Bei 90° drückt der Bolzen hier quer zur Faser, wenn er im"
+        " Stab längs drückt: das trägt weniger"):
+        (
+            "ruotato verso l’alto a partire [Stab:dal]. A 90° [Schraube:il] preme qui "
+            "perpendicolarmente alla fibratura quando [Stab:nel] preme lungo di essa: così porta "
+            "meno"),
+    (
+        "zieht der Stab quer zur Faser, reisst er dieses Holz auf. Sitzen die Bolzen weit genug "
+        "vom gezogenen Rand weg, braucht es keine Verstärkung"):
+        (
+            "se [Stab:il] tira perpendicolarmente alla fibratura, fende questo [Holz:sg]. Se i "
+            "[Schraube:pl] sono abbastanza lontani [Rand:dal] teso, non serve alcun rinforzo"),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, neben {zweites}, {b_2:.0f} × {h_2:.0f} mm, unter "
+        "{gamma:.0f}°, mit {n} {bolzen} {klasse}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, accanto a {zweites}, {b_2:.0f} × {h_2:.0f} mm, a "
+            "{gamma:.0f}°, con {n} {bolzen} {klasse}."),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zweimal {zweites}, je {b_2:.0f} × {h_2:.0f} mm, "
+        "unter {gamma:.0f}°, mit {n} {bolzen} {klasse}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, tra due {zweites}, {b_2:.0f} × {h_2:.0f} mm ciascuno, a"
+            " {gamma:.0f}°, con {n} {bolzen} {klasse}."),
+    (
+        "V, N und M gelten im Schnittpunkt der Achsen. Dort liegt die Mitte der Bolzen: es gibt "
+        "keinen Hebelarm."):
+        (
+            "V, N e M valgono dove gli [Achse:pl] si incrociano. Lì si trova il centro dei "
+            "[Schraube:pl]: non c’è alcun [Hebelarm:sg]."),
+    "Das Verdrehen der Hölzer um ihre eigene Achse, weil sie nebeneinander liegen.":
+        "Che i [Holz:pl] girino attorno al proprio [Achse:sg], perché sono affiancati.",
+    "Abstand der Reihen, quer zur Faser des Stabs":
+        "Distanza tra una fila e l’altra, perpendicolare alla fibratura [Stab:del]",
 }

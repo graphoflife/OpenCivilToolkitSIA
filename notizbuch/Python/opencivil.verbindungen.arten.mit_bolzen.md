@@ -1,5 +1,5 @@
 ---
-erzeugt: 191252694d1f
+erzeugt: c9401ffff0e0
 art: modul
 tags: [modul]
 ---
@@ -75,4 +75,5 @@ def schlupf_schreiben(p: Protokoll) -> None
 
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.laschenstoss]]

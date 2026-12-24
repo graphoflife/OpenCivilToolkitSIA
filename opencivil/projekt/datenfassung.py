@@ -577,6 +577,14 @@ def laschenstoesse(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def gekreuzte_hoelzer(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zu den gekreuzten Hoelzern (2026-12-24): eine Verbindung hat
+    einen Teil fuer sie mehr, der einer alten Datei fehlt.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -606,6 +614,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(winkelanschluesse),
     Uebergang(bleche_aussen),
     Uebergang(laschenstoesse),
+    Uebergang(gekreuzte_hoelzer),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

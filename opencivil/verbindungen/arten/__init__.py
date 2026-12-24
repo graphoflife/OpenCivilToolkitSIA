@@ -17,6 +17,7 @@ from opencivil.core.sprache import T, beschriftung
 from opencivil.core.wahl import Wahl
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
 from opencivil.verbindungen.arten.fahnenblech import Fahnenblech
+from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
@@ -63,6 +64,9 @@ class Verbindungsart(Wahl):
     LASCHENSTOSS = ("laschenstoss", beschriftung(T("Laschenstoss")),
                     T("Ein Stab in der Länge gestossen, mit zwei Laschen aus Holz und Bolzen durch "
                       "alle drei: für Zug, Druck, Querkraft und Moment"))
+    GEKREUZT = ("gekreuzt", beschriftung(T("Gekreuzte Hölzer")),
+                T("Zwei Hölzer unter einem Winkel, nebeneinander oder eines als Zange um das "
+                  "andere, mit Bolzen"))
     STUETZENFUSS = ("stuetzenfuss", beschriftung(T("Stützenfuss")),
                     T("Gelenkig: eine Fussplatte auf Mörtel, die Querkraft durch Reibung oder über "
                       "eine Knagge"))
@@ -76,6 +80,7 @@ class Verbindungsart(Wahl):
                 Verbindungsart.SCHLITZBLECH: Paarung.STAHL_HOLZ,
                 Verbindungsart.AUSSENBLECHE: Paarung.STAHL_HOLZ,
                 Verbindungsart.LASCHENSTOSS: Paarung.HOLZ_HOLZ,
+                Verbindungsart.GEKREUZT: Paarung.HOLZ_HOLZ,
                 Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON}[self]
 
 
@@ -87,4 +92,5 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.SCHLITZBLECH: Schlitzblech,
                                                  Verbindungsart.AUSSENBLECHE: Aussenbleche,
                                                  Verbindungsart.LASCHENSTOSS: Laschenstoss,
+                                                 Verbindungsart.GEKREUZT: Gekreuzt,
                                                  Verbindungsart.STUETZENFUSS: Stuetzenfuss}

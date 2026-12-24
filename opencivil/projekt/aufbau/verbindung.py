@@ -46,7 +46,7 @@ STOFFE = {"stahl_traeger": ("traeger", T("Stahl des Trägers")),
           "stahl_stab": ("stab", T("Stahl des Stabs")),
           "stahl_blech": ("blech", T("Stahl des Blechs")),
           "holz": ("holz", T("Holz")),
-          "holz_2": ("holz_2", T("Holz der Laschen")),
+          "holz_2": ("holz_2", T("Zweites Holz")),
           "stahl_stuetze": ("stuetze", T("Stahl der Stütze")),
           "beton": ("beton", T("Beton"))}
 

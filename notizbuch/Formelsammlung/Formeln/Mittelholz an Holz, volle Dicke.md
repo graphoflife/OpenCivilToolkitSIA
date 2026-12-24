@@ -1,5 +1,5 @@
 ---
-erzeugt: 7728e3115db2
+erzeugt: af2cbcd7c9bc
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, Tabelle 41, (121)"
@@ -40,7 +40,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.holz_an_holz#Laschentrag.hilfswerte_schreiben|Laschentrag.hilfswerte_schreiben]]
+- [[opencivil.verbindungen.mittel.holz_an_holz#Laschentrag.innen_schreiben|Laschentrag.innen_schreiben]]
 
 ## Themen
 

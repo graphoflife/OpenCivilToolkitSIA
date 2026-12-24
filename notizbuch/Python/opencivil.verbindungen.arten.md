@@ -1,5 +1,5 @@
 ---
-erzeugt: ce362e8fcb81
+erzeugt: adc5c6edbd71
 art: modul
 tags: [modul]
 ---
@@ -20,11 +20,13 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.aussenbleche]] – ein Holz zwischen zwei Blechen, mit Bolzen.
 - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
 - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
+- [[opencivil.verbindungen.arten.gekreuzt]] – zwei Hölzer kreuzen sich, mit Bolzen verbunden.
 - [[opencivil.verbindungen.arten.holz_an_blech]] – ein Holz, das an Blechen hängt.
 - [[opencivil.verbindungen.arten.holz_bild]] – Ansicht und Schnitt eines Holzes mit Stiften.
 - [[opencivil.verbindungen.arten.holzende]] – was das Ende eines Holzes mit Stiften gemeinsam hat.
 - [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
 - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
+- [[opencivil.verbindungen.arten.kreuz_bild]] – Ansicht und Schnitt zweier gekreuzter Hölzer.
 - [[opencivil.verbindungen.arten.laschenstoss]] – zwei Hölzer, mit Laschen aus Holz gestossen.
 - [[opencivil.verbindungen.arten.mit_bolzen]] – was die Verbindungen mit Bolzen im Holz teilen.
 - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
@@ -73,6 +75,7 @@ Womit verbunden wird.
 - `SCHLITZBLECH = ('schlitzblech', beschriftung(T('Schlitzblech')), T('Ein bis vier Ble…`
 - `AUSSENBLECHE = ('aussenbleche', beschriftung(T('Bleche aussen')), T('Zwei Bleche aus…`
 - `LASCHENSTOSS = ('laschenstoss', beschriftung(T('Laschenstoss')), T('Ein Stab in der …`
+- `GEKREUZT = ('gekreuzt', beschriftung(T('Gekreuzte Hölzer')), T('Zwei Hölzer unte…`
 - `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
 
 #### Verbindungsart.paarung
@@ -93,6 +96,7 @@ def paarung(self) -> Paarung
 - [[opencivil.core.wahl]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]

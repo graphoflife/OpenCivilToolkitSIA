@@ -7,6 +7,30 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-24 · Verbindungen, fünfter Teil c) – gekreuzte Hölzer
+
+Ein Stab endet an einem Holz, das durchläuft: nebeneinander, als Zange darum
+oder zwischen zwei Hölzern. Beispiel: eine Zange aus zweimal C24 60 × 200 mm um
+eine Stütze 120 × 200 mm, mit vier Bolzen M12 4.6. Ein Bolzen trägt 7.6 kN,
+zusammen 30 kN. Zieht die Zange, drückt er in ihr längs, in der Stütze quer zur
+Faser; dort hält das Holz nur zwei Drittel davon aus.
+
+Warum so gebaut:
+
+- **Jedes Holz kennt seinen Winkel.** Dieselbe Kraft und dieselben Bolzen, in
+  den Achsen des anderen Holzes gesehen: davon leben Lochleibung, Querzug und
+  Abstände. Die Nachweise fragen das Holz, nicht die Art der Verbindung.
+- **Die Regelabstände sind in beide Richtungen 7 d.** Was für den Stab quer
+  ist, ist für die Stütze längs. So gehen sie unter jedem Winkel.
+- **Querzug im zweiten Holz:** ein Stab, der in der Mitte eines hohen Riegels
+  zieht, reisst ihn auf. Ohne Verstärkung bleibt der Nachweis offen.
+- **Eine Scherfuge** hat eigene Formeln (Tabelle 41, (124) und (125)): beide
+  Hölzer rechnen wie ein Seitenholz.
+- **Datenfassung 28:** dazu kommen die gekreuzten Hölzer. Alte Dateien rechnen
+  gleich.
+
+---
+
 ## 2026-12-24 · Verbindungen, fünfter Teil b) – der Laschenstoss
 
 Die erste Verbindung Holz an Holz: ein Stab, in der Länge gestossen, mit zwei

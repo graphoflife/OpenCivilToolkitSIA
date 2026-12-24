@@ -609,4 +609,6 @@ SAETZE: Dict[str, str] = {
         (
             "La moitié droite de l’aboutage est représentée. [Hebelarm:Le] de son milieu "
             "[Schraube:aux] est de {z}."),
+    "Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen zusammen.":
+        "[Schraube:Un] est le plus sollicité dans « {name} » : {F}, avec {M} dans tous ensemble.",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 11a8c6f3488d
+erzeugt: 73a6b48e4788
 art: modul
 tags: [modul]
 ---
@@ -52,6 +52,23 @@ Die Bolzen eines Anschlusses: welche, wie viele und wie sie stehen.
 - `a_1: float = bereich(115.0, heisst=T('Abstand a_1'), einheit=MM, ueber=0.0)`
 - `a_2: float = bereich(65.0, heisst=T('Abstand a_2'), einheit=MM, ueber=0.0)`
 - `a_3: float = bereich(115.0, heisst=T('Abstand a_3'), einheit=MM, ueber=0.0)`
+
+### KreuzbolzenEintrag
+
+```python
+@dataclass
+class KreuzbolzenEintrag(BolzenbildEintrag)
+```
+
+Die Bolzen einer Kreuzung: ihre Abstände gelten in zwei Hölzern.
+
+- `VORGABEN = kreuz.VORGABEN_BOLZEN`
+- `groesse: Bolzengroesse = Bolzengroesse.M12`
+- `spalten: int = bereich(2, heisst=T('Bolzen hintereinander'), ab=1, bis=20)`
+- `abstaende: kreuz.Kreuzabstand = kreuz.Kreuzabstand.REGEL`
+- `a_1: float = bereich(85.0, heisst=T('Abstand a_1'), einheit=MM, ueber=0.0)`
+- `a_2: float = bereich(85.0, heisst=T('Abstand a_2'), einheit=MM, ueber=0.0)`
+- `a_3: float = bereich(85.0, heisst=T('Abstand a_3'), einheit=MM, ueber=0.0)`
 
 ### Holzteil
 
@@ -197,6 +214,45 @@ def stifte(self) -> BolzenbildEintrag
 def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 ```
 
+### GekreuztEintrag
+
+```python
+@dataclass
+class GekreuztEintrag(Holzteil)
+```
+
+Die Masse zweier Hölzer, die sich kreuzen, mit ihren Bolzen.
+
+- `VORGABEN = kreuz.VORGABEN_ANSCHLUSS`
+- `anordnung: kreuz.Anordnung = kreuz.Anordnung.ZANGE`
+- `b: float = bereich(60.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)` – Die des Stabs – bei einer Zange die eines ihrer beiden Hölzer.
+- `h: float = bereich(200.0, heisst=T('Höhe h'), einheit=MM, ueber=0.0)`
+- `b_2: float = bereich(120.0, heisst=T('Breite b_2'), einheit=MM, ueber=0.0)`
+- `h_2: float = bereich(200.0, heisst=T('Höhe h_2'), einheit=MM, ueber=0.0)`
+- `gamma: float = bereich(90.0, heisst=T('Winkel γ'), einheit=GRAD, ab=kreuz.WINKEL_AB,…`
+- `feuchteklasse: Feuchteklasse = Feuchteklasse.EINS`
+- `lage: Stiftlage = Stiftlage.MITTE`
+- `a_o: float = bereich(60.0, heisst=T('Abstand a_o'), einheit=MM, ueber=0.0)` – Von der Oberkante des Stabs zur obersten Reihe – nur mit eigener Lage gebraucht.
+- `verstaerkung: Verstaerkung = Verstaerkung.KEINE`
+- `R_90: float = bereich(10.0, heisst=T('Widerstand R_90'), einheit=KN, ueber=0.0)` – In jedem der Hölzer.
+- `datenblatt: str = ''` – Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt.
+- `bolzen: KreuzbolzenEintrag = teil(KreuzbolzenEintrag, heisst=T('Bolzen'))`
+
+#### GekreuztEintrag.stifte
+
+```python
+@property
+def stifte(self) -> KreuzbolzenEintrag
+```
+
+#### GekreuztEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+Dazu, ob ein Moment in die Bolzen kommt: ein einzelner trägt keines.
+
 
 ## Braucht
 
@@ -208,6 +264,7 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]

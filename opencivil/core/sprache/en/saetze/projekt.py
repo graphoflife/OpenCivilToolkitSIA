@@ -2625,7 +2625,6 @@ SAETZE: Dict[str, str] = {
             "[Schraube:pl] M16 on each side. The force bends the [Lasche:pl] sideways, so they are"
             " thicker than half the [Stab:sg]. Satisfied."),
     "Gestossener Balken": "Spliced [Balken:sg]",
-    "Holz der Laschen": "[Holz:Sg] of the [Lasche:pl]",
     (
         "Laschen von nur 30 mm. Die Bolzen halten, aber sie ziehen an der Innenseite der Laschen "
         "und biegen sie: das Holz hält das nicht."):
@@ -2643,4 +2642,40 @@ SAETZE: Dict[str, str] = {
             "splits [Stab:sg] and [Lasche:pl] perpendicular to the grain: both need strengthening."
             " Satisfied."),
     "Stoss mit Verstärkung": "Splice with strengthening",
+    "Breite b_2": "Width b_2",
+    (
+        "Die Bolzen sitzen in der Mitte eines 400 mm hohen Riegels, der Stab zieht quer zu seiner "
+        "Faser. Ohne Verstärkung gibt die Norm keinen Widerstand: der Nachweis bleibt grau."):
+        (
+            "The [Schraube:pl] sit in the middle of [Balken:a] 400 mm deep, the [Stab:sg] pulls "
+            "perpendicular to its grain. Without strengthening the [Norm:sg] gives no "
+            "[Widerstand:sg]: the [Nachweis:sg] stays grey."),
+    (
+        "Ein einzelner Bolzen M16 als Gelenk. Er sitzt in der Mitte der Stütze und reisst sie quer"
+        " zur Faser auf, darum braucht sie eine Verstärkung. Erfüllt."):
+        (
+            "A single [Schraube:sg] M16 as [Gelenk:a]. It sits in the middle of the [Stütze:sg] "
+            "and splits it perpendicular to the grain, so it needs strengthening. Satisfied."),
+    "Gekreuzte Hölzer": "Crossed [Holz:pl]",
+    "Höhe h_2": "Depth h_2",
+    "Stab am hohen Riegel": "[Stab:Sg] on a deep [Balken:sg]",
+    "Winkel γ": "Inclination γ",
+    "Zange an der Stütze": "Pair on the [Stütze:sg]",
+    "Zange mit einem Bolzen": "Pair with one [Schraube:sg]",
+    (
+        "Zwei Hölzer, je 60 × 200 mm, fassen eine Stütze, 120 × 200 mm. Vier Bolzen M12 gehen "
+        "durch alle drei. Im Holz der Stütze drücken sie quer zur Faser: dort hält es weniger. "
+        "Erfüllt."):
+        (
+            "Two [Holz:pl], each 60 × 200 mm, clasp [Stütze:a], 120 × 200 mm. Four [Schraube:pl] "
+            "M12 go through all three. In the [Holz:sg] of the [Stütze:sg] they press "
+            "perpendicular to the grain: it holds less there. Satisfied."),
+    "Zweites Holz": "Second [Holz:sg]",
+    (
+        "Eine Strebe unter 45° liegt neben dem Träger und drückt mit 25 kN. Es gibt nur eine "
+        "Scherfuge, und die Kraft greift neben der Achse an. Erfüllt."):
+        (
+            "[Druckstrebe:A] at 45° lies beside the [Balken:sg] and pushes with 25 kN. There is "
+            "only one [Schub:sg] plane, and the force acts beside the [Achse:sg]. Satisfied."),
+    "Strebe am Träger": "[Druckstrebe:Sg] on the [Balken:sg]",
 }

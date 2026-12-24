@@ -96,9 +96,12 @@ export function schlitzblechKacheln(e, aendern) {
   return kacheln;
 }
 
-/** Die Kacheln «Bolzen» und «Abstände» eines Anschlusses im Holz: `b` sind seine Bolzen. */
-export function bolzenkacheln(b, anBolzen, hilfe) {
-  const gruppen = eingabegruppen('bolzenbild', b, anBolzen);
+/**
+ * Die Kacheln «Bolzen» und «Abstände» eines Anschlusses im Holz: `b` sind seine
+ * Bolzen, `beschreibung` ihr Name im Kern und `wahl` die ihrer Abstände.
+ */
+export function bolzenkacheln(b, anBolzen, hilfe, beschreibung = 'bolzenbild', wahl = 'holzabstaende') {
+  const gruppen = eingabegruppen(beschreibung, b, anBolzen);
   const setzen = (schluessel) => (w) => anBolzen((x) => { x[schluessel] = w; });
   const kacheln = [
     gruppenkapitel(gruppen, 'Bolzen', {
@@ -110,7 +113,7 @@ export function bolzenkacheln(b, anBolzen, hilfe) {
     }),
     gruppenkapitel(gruppen, 'Abstände der Bolzen', {
       zeichen: 'vb-abstaende', name: t('Abstände'), hilfe: hilfe('abstaende'), werte: ['a_1', 'a_2'],
-      vor: [wahlBlock(t('Abstände'), schalter('holzabstaende', b.abstaende, setzen('abstaende'),
+      vor: [wahlBlock(t('Abstände'), schalter(wahl, b.abstaende, setzen('abstaende'),
         t('Übliche oder eigene Abstände')))],
     }),
   ];
@@ -146,6 +149,31 @@ export function laschenstossKacheln(e, aendern) {
       vor: [laschen.zeile],
     }),
     ...bolzenkacheln(s.bolzen, (veraenderer) => amAnschluss((x) => veraenderer(x.bolzen)), hilfe),
+  ];
+  anschluss.vollstaendig();
+  return kacheln;
+}
+
+export const gekreuztKurztext = ({ gekreuzt: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
+
+/** Die Kacheln zweier Hölzer, die sich kreuzen. */
+export function gekreuztKacheln(e, aendern) {
+  const { s, amAnschluss, setzen, anschluss, hilfe, holzkachel } = holzende('gekreuzt', e, aendern);
+  const zweites = materialwahl('verbindung', e, 'holz_2', {
+    text: t('Holz'), titel: t('Das Holz, an dem der Stab endet'), setzen: (w) => aendern((x) => { x.holz_2 = w; }),
+  });
+  const kacheln = [
+    holzkachel('Stab'),
+    gruppenkapitel(anschluss, 'Zweites Holz', {
+      zeichen: 'vb-holz2', hilfe: hilfe('zweites'), werte: ['b_2', 'h_2', 'gamma'], fehlt: zweites.fehlt,
+      vor: [
+        zweites.zeile,
+        wahlBlock(t('Anordnung'), schalter('anordnungen', s.anordnung, setzen('anordnung'),
+          t('Wie die Hölzer nebeneinander liegen'))),
+      ],
+    }),
+    ...bolzenkacheln(s.bolzen, (veraenderer) => amAnschluss((x) => veraenderer(x.bolzen)), hilfe,
+      'kreuzbolzen', 'kreuzabstaende'),
   ];
   anschluss.vollstaendig();
   return kacheln;

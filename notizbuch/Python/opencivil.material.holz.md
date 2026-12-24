@@ -1,5 +1,5 @@
 ---
-erzeugt: ebf8e9c91f05
+erzeugt: 46dde9dd5c43
 art: modul
 tags: [modul]
 ---
@@ -260,6 +260,7 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 - [[opencivil.projekt.beispiele_analysen]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.verbindung_holz]]
+- [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.laschenstoss]]

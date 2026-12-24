@@ -1,6 +1,6 @@
 # Beispiel
 
-615 calculations carried out, 790 values determined.
+632 calculations carried out, 806 values determined.
 
 ## Derivation
 
@@ -8451,6 +8451,392 @@ $$
 
 No action → no verification.
 
+### Crossed timbers: Pair on the column
+
+**Rows one above the other**
+
+$$
+n_1 = 2
+$$
+
+**One behind the other, parallel to the grain**
+
+$$
+n_2 = 2
+$$
+
+**Distance between them, along the grain of the member** *(SIA 265:2012, 6.2.1.2, table 20)*
+
+$$
+a_1 = 85\,\mathrm{mm}
+$$
+
+**Distance between the rows, perpendicular to the grain of the member** *(SIA 265:2012, 6.2.1.2, table 20)*
+
+$$
+a_2 = 85\,\mathrm{mm}
+$$
+
+**From the outermost bolts to the end grain of the member** *(SIA 265:2012, 6.2.1.2, table 20)*
+
+$$
+a_3 = 85\,\mathrm{mm}
+$$
+
+**Width of the timber**
+
+$$
+b = 60\,\mathrm{mm}
+$$
+
+**Depth of the timber**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Width of the second timber; where there are two, that of a single one**
+
+$$
+b_2 = 120\,\mathrm{mm}
+$$
+
+**Depth of the second timber, perpendicular to its grain**
+
+$$
+h_2 = 200\,\mathrm{mm}
+$$
+
+**Inclination between member and second timber**
+
+$$
+\gamma = 90{}^{\circ}
+$$
+
+**Diameter of the fasteners**
+
+$$
+d = 12\,\mathrm{mm}
+$$
+
+**Coefficient for the moisture content of timber** *(SIA 265:2012, 3.2.1.3, table 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Tensile strength of the bolts** *(SIA 263:2013, 3.4.2, table 2)*
+
+$$
+f_{u,k} = 400\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Shape
+
+A pair of GL24h, each 60 × 200 mm, around GL24h, 120 × 200 mm, at 90°, with 4 M12 4.6.
+
+The displacement is increased by the slip, half to all of the hole clearance (SIA 265:2012, 6.3.1.4).
+
+V, N and M apply where the axes cross. The centre of the bolts lies there: there is no lever arm.
+
+> **Assumption:** The timbers are drilled together, 1 mm larger than the bolt (SIA 265:2012, 6.3.1.1). The smooth shank lies in the interfaces, with a washer under head and nut. Friction between the timbers does not count.
+
+**Slip modulus per fastener and joint, parallel to the grain** *(SIA 265:2012, 6.2.1.4, table 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1} &= 3 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \\
+  &= 3 \cdot \sqrt{380} \cdot \left(12\right)^{1.7} \\
+  &= 3996\,\mathrm{N}/\mathrm{mm} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**In the second timber the force lies oblique or perpendicular to the grain** *(SIA 265:2012, 6.2.1.4, table 21)*
+
+$$
+\begin{aligned}
+  K_{ser,1,\gamma} &= K_{ser,1} \cdot \left(1 - 0.5 \cdot \frac{\gamma}{90^{\circ}}\right) \\
+  &= 3996\,\mathrm{N}/\mathrm{mm} \cdot \left(1 - 0.5 \cdot \frac{90{}^{\circ}}{90^{\circ}}\right) \\
+  &= 1998\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Of the whole crossing along the member, with the moisture of the timber** *(SIA 265:2012, 6.2.1.4, table 21)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1,\gamma} = 1 \cdot 4 \cdot 2 \cdot 1998\,\mathrm{N}/\mathrm{mm} = 16\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Not verified
+
+The second timber under its own forces, weakened by the holes; also that it continues far enough on both sides.
+
+The timber beside the connection, including its flexural buckling and lateral-torsional buckling.
+
+In a truss calculated with hinges, the reduction for the bending of the members (SIA 265:2012, 5.3.6.2.2).
+
+Fatigue, earthquake and fire.
+
+### Bolts in the timber
+
+#### Bolts in the timber – GZT
+
+**Component along the member, from N and M** *(by default)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{0\,\mathrm{kNm} \cdot 42.5\,\mathrm{mm}}{14450\,\mathrm{mm}^{2}} = 5\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(by default)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{4} + \frac{0\,\mathrm{kNm} \cdot 42.5\,\mathrm{mm}}{14450\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Force of the most highly utilised fastener**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(5\,\mathrm{kN}\right)^{2} + \left(0\,\mathrm{kN}\right)^{2}} = 5\,\mathrm{kN}
+$$
+
+**Direction of the force, rotated upwards from the member**
+
+$$
+\varphi = 0{}^{\circ}
+$$
+
+**Its inclination to the grain of the second timber**
+
+$$
+\begin{aligned}
+  \alpha_2 &= \min\left(\left|\gamma - \varphi\right|;\ 180^{\circ} - \left|\gamma - \varphi\right|\right) \\
+  &= \min\left(\left|90{}^{\circ} - 0{}^{\circ}\right|;\ 180^{\circ} - \left|90{}^{\circ} - 0{}^{\circ}\right|\right) \\
+  &= 90{}^{\circ}
+\end{aligned}
+$$
+
+One timber of the member
+
+**Embedment strength parallel to the grain, predrilled** *(SIA 265:2012, 6.1.4.3, table 18)*
+
+$$
+\begin{aligned}
+  f_{h,1,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 12\right) \cdot 380 \\
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+The second timber
+
+**Embedment strength parallel to the grain, predrilled** *(SIA 265:2012, 6.1.4.3, table 18)*
+
+$$
+\begin{aligned}
+  f_{h,2,0,k} &= 0.082 \cdot \left(1 - 0.01 \cdot d\right) \cdot \rho_k \\
+  &= 0.082 \cdot \left(1 - 0.01 \cdot 12\right) \cdot 380 \\
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Perpendicular to the grain** *(SIA 265:2012, 6.1.4.3, table 18)*
+
+$$
+\begin{aligned}
+  f_{h,2,90,k} &= \frac{f_{h,2,0,k}}{1.35 + 0.015 \cdot d} \\
+  &= \frac{27.42}{1.35 + 0.015 \cdot 12} \\
+  &= 17.92\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{h,2,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Oblique to the grain, linear in between** *(SIA 265:2012, 6.1.4.3, table 18)*
+
+$$
+\begin{aligned}
+  f_{h,2,\alpha,k} &= f_{h,2,0,k} + \left(f_{h,2,90,k} - f_{h,2,0,k}\right) \cdot \frac{\alpha_2}{90^{\circ}} \\
+  &= 27.42\,\mathrm{N}/\mathrm{mm}^{2} + \left(17.92\,\mathrm{N}/\mathrm{mm}^{2} - 27.42\,\mathrm{N}/\mathrm{mm}^{2}\right) \cdot \frac{90{}^{\circ}}{90^{\circ}} \\
+  &= 17.92\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Yield moment of the fastener** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 400 \cdot \left(12\right)^{2.6} \\
+  &= 76745\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Middle timber to side timber** *(SIA 265:2012, table 41, (120))*
+
+$$
+\beta_f = \frac{f_{h,2,\alpha,k}}{f_{h,1,0,k}} = \frac{17.92\,\mathrm{N}/\mathrm{mm}^{2}}{27.42\,\mathrm{N}/\mathrm{mm}^{2}} = 0.654
+$$
+
+**Auxiliary value when both timbers are thick enough** *(SIA 265:2012, table 41, (120))*
+
+$$
+k_{\beta,0} = \sqrt{\frac{4 \cdot \beta_f}{1 + \beta_f}} = \sqrt{\frac{4 \cdot 0.654}{1 + 0.654}} = 1.257
+$$
+
+**From this thickness on the side timber carries fully** *(SIA 265:2012, table 41, (120))*
+
+$$
+\begin{aligned}
+  t_{1,2} &= 1.26 \cdot \left(\sqrt{\frac{\beta_f}{1 + \beta_f}} + 1\right) \cdot \sqrt{\frac{f_{u,k}}{f_{h,1,0,k}}} \cdot \left(d\right)^{0.8} \\
+  &= 1.26 \cdot \left(\sqrt{\frac{0.654}{1 + 0.654}} + 1\right) \cdot \sqrt{\frac{400}{27.42}} \cdot \left(12\right)^{0.8} \\
+  &= 57.2\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,1,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**The side timber is thick enough** *(SIA 265:2012, table 41, (120))*
+
+$$
+k_{\beta,1} = 1.257
+$$
+
+**From this thickness on the middle timber carries fully** *(SIA 265:2012, table 41, (121))*
+
+$$
+\begin{aligned}
+  t_{2,2} &= \frac{2.52}{\sqrt{1 + \beta_f}} \cdot \sqrt{\frac{f_{u,k}}{f_{h,2,\alpha,k}}} \cdot \left(d\right)^{0.8} \\
+  &= \frac{2.52}{\sqrt{1 + 0.654}} \cdot \sqrt{\frac{400}{17.92}} \cdot \left(12\right)^{0.8} \\
+  &= 67.6\,\mathrm{mm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{h,2,\alpha,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Auxiliary value per joint at the middle timber** *(SIA 265:2012, table 41, (121))*
+
+$$
+k_{\beta,2} = k_{\beta,0} \cdot \min\left(1;\ \frac{t_2}{t_{2,2}}\right) = 1.257 \cdot \min\left(1;\ \frac{120\,\mathrm{mm}}{67.6\,\mathrm{mm}}\right) = 1.257
+$$
+
+**Two shear planes, each with the smaller auxiliary value** *(SIA 265:2012, Annex A.1, (118))*
+
+$$
+\Sigma k_\beta = 2 \cdot \min\left(k_{\beta,1};\ k_{\beta,2}\right) = 2 \cdot \min\left(1.257;\ 1.257\right) = 2.515
+$$
+
+**Several one behind the other each carry less** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha_1}{90^{\circ}} + \frac{\alpha_1}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 2^{-0.1} \cdot \sqrt[4]{\frac{85\,\mathrm{mm}}{10 \cdot 12\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 0{}^{\circ}}{90^{\circ}} + \frac{0{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.856
+\end{aligned}
+$$
+
+**Resistance of a fastener, all joints together** *(SIA 265:2012, 6.2.1.1, (88))*
+
+$$
+\begin{aligned}
+  R_d &= 0.73 \cdot \eta_w \cdot k_{red} \cdot \Sigma k_\beta \cdot \sqrt{M_{u,k} \cdot f_{h,1,0,k} \cdot d} \\
+  &= 0.73 \cdot 1 \cdot 0.856 \cdot 2.515 \cdot \sqrt{76745\,\mathrm{Nmm} \cdot 27.42\,\mathrm{N}/\mathrm{mm}^{2} \cdot 12\,\mathrm{mm}} \\
+  &= 7.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force against resistance of a fastener**
+
+$$
+F_{Ed} = 5\,\mathrm{kN} \quad \le \quad R_d = 7.9\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fh,\text{GZT}} = \frac{R_d}{F_{Ed}} = \frac{7.9\,\mathrm{kN}}{5\,\mathrm{kN}} = 1.58 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Timber in the connection
+
+#### Timber in the connection – GZT
+
+##### One timber of the member
+
+**Net cross-section, without the holes** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot \left(h - n_1 \cdot d_0\right) = 60\,\mathrm{mm} \cdot \left(200\,\mathrm{mm} - 2 \cdot 13\,\mathrm{mm}\right) = 10440\,\mathrm{mm}^{2}
+$$
+
+**Tensile resistance of the net cross-section** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 10440\,\mathrm{mm}^{2} = 125.3\,\mathrm{kN}
+$$
+
+**The force acts at the interface: that bends the timber sideways** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+M_{q,Ed} = N_{Ed} \cdot \frac{b}{2} = 10\,\mathrm{kN} \cdot \frac{60\,\mathrm{mm}}{2} = 0.3\,\mathrm{kNm}
+$$
+
+**Bending resistance of the net cross-section, sideways** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+M_{q,Rd} = \eta_w \cdot f_{m,d} \cdot \frac{b \cdot A_{net}}{6} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{60\,\mathrm{mm} \cdot 10440\,\mathrm{mm}^{2}}{6} = 1.67\,\mathrm{kNm}
+$$
+
+**Both together, linearly**
+
+$$
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}} = \frac{10\,\mathrm{kN}}{125.3\,\mathrm{kN}} + \frac{0.3\,\mathrm{kNm}}{1.67\,\mathrm{kNm}} = 0.259
+$$
+
+**The block holds at the back in tension, between the rows** *(by default)*
+
+$$
+\begin{aligned}
+  R_{t,d} &= \eta_w \cdot f_{t,0,d} \cdot b \cdot \left(n_1 - 1\right) \cdot \left(a_2 - d_0\right) \\
+  &= 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 60\,\mathrm{mm} \cdot \left(2 - 1\right) \cdot \left(85\,\mathrm{mm} - 13\,\mathrm{mm}\right) \\
+  &= 51.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Or on its two sides in shear, up to the end grain** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= \eta_w \cdot 2 \cdot 0.8 \cdot f_{v,d} \cdot b \cdot l \\
+  &= 1 \cdot 2 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 60\,\mathrm{mm} \cdot 170\,\mathrm{mm} \\
+  &= 29.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Hn,\text{GZT}} = \frac{1}{\eta_{net}} = \frac{1}{0.259} = 3.85 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Tension perpendicular to the grain in the timber
+
+#### Tension perpendicular to the grain in the timber – GZT
+
+##### One timber of the member
+
+##### The second timber
+
+**From the loaded edge to the farthest fastener** *(SIA 265:2012, Annex D.2, (140))*
+
+$$
+a = 142\,\mathrm{mm}
+$$
+
+**Share of the depth**
+
+$$
+a/h = \frac{a}{h_2} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.71
+$$
+
+> **Assumption:** From a/h = 0.7 no strengthening against tension perpendicular to the grain is needed (as specified, inferred from Annex D.2).
+
+No action → no verification.
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -16159,6 +16545,12 @@ $$
 K_{ser,1} = 3 \cdot \sqrt{\rho_k} \cdot \left(d\right)^{1.7} \quad \left(\rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3},\ d\ \text{in}\ \mathrm{mm}\right)
 $$
 
+**In the second timber the force lies oblique or perpendicular to the grain** *(SIA 265:2012, 6.2.1.4, table 21)*
+
+$$
+K_{ser,1,\gamma} = K_{ser,1} \cdot \left(1 - 0.5 \cdot \frac{\gamma}{90^{\circ}}\right)
+$$
+
 ### Shearing of the bolts
 
 **Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -16389,6 +16781,14 @@ $$
 \eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}}
 $$
 
+### Tension perpendicular to the grain in the timber
+
+**Share of the depth**
+
+$$
+a/h = \frac{a}{h_2}
+$$
+
 ### Compression under the base plate
 
 **What the effective area carries** *(by default)*
@@ -16467,6 +16867,24 @@ $$
 
 $$
 \Sigma k_\beta = 2 \cdot \min\left(k_{\beta,1};\ k_{\beta,2}\right)
+$$
+
+**Its inclination to the grain of the second timber**
+
+$$
+\alpha_2 = \min\left(\left|\gamma - \varphi\right|;\ 180^{\circ} - \left|\gamma - \varphi\right|\right)
+$$
+
+**Perpendicular to the grain** *(SIA 265:2012, 6.1.4.3, table 18)*
+
+$$
+f_{h,2,90,k} = \frac{f_{h,2,0,k}}{1.35 + 0.015 \cdot d} \quad \left(f_{h,2,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Oblique to the grain, linear in between** *(SIA 265:2012, 6.1.4.3, table 18)*
+
+$$
+f_{h,2,\alpha,k} = f_{h,2,0,k} + \left(f_{h,2,90,k} - f_{h,2,0,k}\right) \cdot \frac{\alpha_2}{90^{\circ}}
 $$
 
 ### Foundation
@@ -17859,6 +18277,28 @@ $$
 
 > **Note:** Tension perpendicular to the grain in the timber – GZT: No action → no verification.
 
+### Pair on the column
+
+**Data for the connection**
+
+$$
+b = 60\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad n_1 = 2 \qquad n_2 = 2 \qquad a_1 = 85\,\mathrm{mm} \qquad a_2 = 85\,\mathrm{mm} \qquad a_3 = 85\,\mathrm{mm} \qquad b_2 = 120\,\mathrm{mm} \qquad h_2 = 200\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in the fasteners [kNm] |
+| :--- | ---: | ---: | ---: |
+| GZT | $0.0$ | $20.0$ | $0.00$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Bolts in the timber | GZT | $R_d = 7.90\,\mathrm{kN}$ | $F_{Ed} = 5.00\,\mathrm{kN}$ | $1.58$ |
+| Timber in the connection | GZT | $1 = 1$ | $\eta_{net} = 0.259$ | $3.85$ |
+| Tension perpendicular to the grain in the timber | GZT | – | – | – |
+
+> **Note:** Tension perpendicular to the grain in the timber – GZT: No action → no verification.
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -18778,6 +19218,21 @@ All verifications performed are satisfied.
 | Spacing of the bolts one above the other | $p_1$ | $60$ | mm | Default |
 | Bolts one above the other | $n_1$ | $3$ |  | Default |
 | Thickness of the fin plate | $t$ | $10$ | mm | Default |
+| Distance between them, along the grain of the member | $a_1$ | $85$ | mm | Default |
+| Distance between the rows, perpendicular to the grain of the member | $a_2$ | $85$ | mm | Default |
+| From the outermost bolts to the end grain of the member | $a_3$ | $85$ | mm | Default |
+| Width of the timber | $b$ | $60$ | mm | Default |
+| Width of the second timber; where there are two, that of a single one | $b_2$ | $120$ | mm | Default |
+| Diameter of the fasteners | $d$ | $12$ | mm | Default |
+| Coefficient for the moisture content of timber | $\eta_w$ | $1$ |  | Default |
+| Tensile strength of the bolts | $f_{u,k}$ | $400$ | N/mm² | Default |
+| Inclination between member and second timber | $\gamma$ | $90$ | ° | Default |
+| Depth of the timber | $h$ | $200$ | mm | Default |
+| Depth of the second timber, perpendicular to its grain | $h_2$ | $200$ | mm | Default |
+| Degree of compliance Timber in the connection – GZT | $\alpha_{Hn,\text{GZT}}$ | $3.85$ |  | calculated |
+| Degree of compliance Bolts in the timber – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.58$ |  | calculated |
+| Rows one above the other | $n_1$ | $2$ |  | Default |
+| One behind the other, parallel to the grain | $n_2$ | $2$ |  | Default |
 | Spacing between them, parallel to the grain | $a_1$ | $85$ | mm | Default |
 | Spacing of the rows perpendicular to the grain | $a_2$ | $50$ | mm | Default |
 | From the foremost dowels to the end grain | $a_3$ | $85$ | mm | Default |

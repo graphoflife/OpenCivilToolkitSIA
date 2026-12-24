@@ -1831,6 +1831,21 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     leichteren Holzes.
   - **Eine Verstärkung** gegen Querzug steckt in jedem der drei Hölzer mit
     demselben Widerstand.
+- Die gekreuzten Hölzer, nach Vorgabe, nicht nachgeschlagen – je prüfen; dazu,
+  was bei den Blechen aussen zu Bolzen und Löchern steht:
+  - **Abstände schräg zur Faser:** Tabelle 20 nennt nur 7 d längs und 3 d quer.
+    Dazwischen gilt eine Ellipse, bei 45° also 3.9 d.
+  - **Mehrere hintereinander:** liegt das zweite Holz schräg, zählt die
+    Richtung des Rasters, die seiner Faser näher ist.
+  - **Der Rand im zweiten Holz** gilt auf beiden Seiten als beansprucht: 4 d.
+  - **Liegen zwei Hölzer nebeneinander,** greift die Kraft an der Fuge an und
+    biegt den Stab quer, mit der halben Dicke als Hebelarm, wie bei der Lasche.
+    Das zweite Holz und das Verdrehen beider sind nicht geprüft; die App sagt es.
+  - **Das zweite Holz läuft weiter:** seine eigenen Kräfte und sein
+    Restquerschnitt gehören zu seinem Nachweis als Stab.
+  - **Ein einzelner Bolzen** ist erlaubt, wo kein Moment wirkt.
+  - **Das Verschiebungsmodul** gilt längs des Stabs, abgemindert für den Winkel
+    des zweiten Holzes.
 - Der Stützenfuss, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Welche Fläche drückt:** Flansche und Steg, ringsum um
     c = t · √(f_yd / (3 · f)) breiter, höchstens bis an den Rand der Platte.

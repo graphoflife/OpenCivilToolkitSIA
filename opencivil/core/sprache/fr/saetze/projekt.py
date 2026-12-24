@@ -2662,7 +2662,6 @@ SAETZE: Dict[str, str] = {
             "[Schraube:pl] M16 de chaque côté. La force fléchit [Lasche:les] latéralement, c’est "
             "pourquoi ils sont plus épais que la moitié [Stab:du]. Vérifié."),
     "Gestossener Balken": "[Balken:Sg] aboutée",
-    "Holz der Laschen": "[Holz:Sg] [Lasche:des]",
     (
         "Laschen von nur 30 mm. Die Bolzen halten, aber sie ziehen an der Innenseite der Laschen "
         "und biegen sie: das Holz hält das nicht."):
@@ -2673,4 +2672,40 @@ SAETZE: Dict[str, str] = {
     "Stoss mit Verstärkung": "Aboutage avec renforcement",
     "Zu dünne Laschen": "[Lasche:Pl] trop minces",
     "Zugstab mit Laschen": "[Stab:Sg] tendue avec [Lasche:pl]",
+    "Breite b_2": "Largeur b_2",
+    (
+        "Die Bolzen sitzen in der Mitte eines 400 mm hohen Riegels, der Stab zieht quer zu seiner "
+        "Faser. Ohne Verstärkung gibt die Norm keinen Widerstand: der Nachweis bleibt grau."):
+        (
+            "Les [Schraube:pl] se trouvent au milieu d’[Balken:un] de 400 mm de haut, [Stab:le] "
+            "tire perpendiculairement à son fil. Sans renforcement, [Norm:le] ne donne aucune "
+            "[Widerstand:sg] : [Nachweis:le] reste grise."),
+    (
+        "Ein einzelner Bolzen M16 als Gelenk. Er sitzt in der Mitte der Stütze und reisst sie quer"
+        " zur Faser auf, darum braucht sie eine Verstärkung. Erfüllt."):
+        (
+            "Un seul [Schraube:sg] M16 comme [Gelenk:sg]. Il se trouve au milieu [Stütze:du] et le"
+            " fend perpendiculairement au fil, c’est pourquoi il faut un renforcement. Vérifié."),
+    (
+        "Eine Strebe unter 45° liegt neben dem Träger und drückt mit 25 kN. Es gibt nur eine "
+        "Scherfuge, und die Kraft greift neben der Achse an. Erfüllt."):
+        (
+            "Une contrefiche à 45° est à côté [Balken:du] et pousse avec 25 kN. Il n’y a qu’un "
+            "plan de [Schub:sg], et la force agit à côté [Achse:du]. Vérifié."),
+    "Gekreuzte Hölzer": "[Holz:Pl] croisés",
+    "Höhe h_2": "Hauteur h_2",
+    "Stab am hohen Riegel": "[Stab:Sg] sur [Balken:un] haute",
+    "Strebe am Träger": "Contrefiche sur [Balken:le]",
+    "Winkel γ": "Inclinaison γ",
+    "Zange an der Stütze": "Moise sur [Stütze:le]",
+    "Zange mit einem Bolzen": "Moise avec un seul [Schraube:sg]",
+    (
+        "Zwei Hölzer, je 60 × 200 mm, fassen eine Stütze, 120 × 200 mm. Vier Bolzen M12 gehen "
+        "durch alle drei. Im Holz der Stütze drücken sie quer zur Faser: dort hält es weniger. "
+        "Erfüllt."):
+        (
+            "Deux [Holz:pl], de 60 × 200 mm chacun, enserrent [Stütze:un], 120 × 200 mm. Quatre "
+            "[Schraube:pl] M12 traversent les trois. Dans le [Holz:sg] [Stütze:du], ils appuient "
+            "perpendiculairement au fil : il y résiste moins. Vérifié."),
+    "Zweites Holz": "Second [Holz:sg]",
 }

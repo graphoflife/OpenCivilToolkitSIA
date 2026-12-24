@@ -1,5 +1,5 @@
 ---
-erzeugt: 7aff85c1f708
+erzeugt: 74fdf693ac48
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, Anhang A.1, (118)"
@@ -34,7 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.holz_an_holz#Laschentrag.hilfswerte_schreiben|Laschentrag.hilfswerte_schreiben]]
+- [[opencivil.verbindungen.mittel.holz_an_holz#Laschentrag.summe_schreiben|Laschentrag.summe_schreiben]]
 
 ## Themen
 

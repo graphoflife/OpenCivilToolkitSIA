@@ -1620,4 +1620,152 @@ SAETZE: Dict[str, str] = {
         "[Biegewiderstand:Sg] of the net [Querschnitt:sg], sideways",
     "Zwei Scherfugen, je mit dem kleineren Hilfswert":
         "Two [Schub:sg] planes, each with the smaller auxiliary value",
+    "Ab dieser Dicke trägt das zweite Holz voll":
+        "From this thickness the second [Holz:sg] carries fully",
+    "Abstand der Reihen, quer zur Faser des Stabs":
+        "Distance between the rows, perpendicular to the grain of the [Stab:sg]",
+    "Abstand untereinander, längs der Faser des Stabs":
+        "Distance between them, along the grain of the [Stab:sg]",
+    "Breite des zweiten Holzes, bei zweien die eines einzelnen":
+        "Width of the second [Holz:sg]; where there are two, that of a single one",
+    "Das Verdrehen der Hölzer um ihre eigene Achse, weil sie nebeneinander liegen.":
+        (
+            "The twisting of the [Holz:pl] about their own [Achse:sg], because they lie side by "
+            "side."),
+    "Das zweite Holz besteht aus zwei gleichen, der Stab liegt dazwischen":
+        "The second [Holz:sg] consists of two equal ones, the [Stab:sg] lies between them",
+    "Das zweite Holz ist dick genug": "The second [Holz:sg] is thick enough",
+    (
+        "Das zweite Holz unter seinen eigenen Kräften, geschwächt durch die Löcher; auch, dass es "
+        "auf beiden Seiten weit genug weiterläuft."):
+        (
+            "The second [Holz:sg] under its own forces, weakened by the holes; also that it "
+            "continues far enough on both sides."),
+    "Der Stab": "The [Stab:sg]",
+    "Der Stab besteht aus zwei gleichen Hölzern, eines auf jeder Seite des zweiten":
+        "The [Stab:sg] consists of two equal [Holz:pl], one on each side of the second",
+    "Der ganzen Kreuzung längs des Stabs, mit der Holzfeuchte":
+        "Of the whole crossing along the [Stab:sg], with the moisture of the [Holz:sg]",
+    (
+        "Die Hölzer sind miteinander gebohrt, 1 mm grösser als der Bolzen ({stelle}). In den Fugen"
+        " liegt der glatte Schaft, unter Kopf und Mutter je eine Unterlagsscheibe. Dass die Hölzer"
+        " aufeinander reiben, zählt nicht."):
+        (
+            "The [Holz:pl] are drilled together, 1 mm larger than the [Schraube:sg] ({stelle}). "
+            "The smooth shank lies in the interfaces, with a washer under head and nut. Friction "
+            "between the [Holz:pl] does not count."),
+    "Ein einzelner Bolzen trägt kein Moment: es braucht mindestens zwei.":
+        "A single [Schraube:sg] carries no [Moment:sg]: at least two are needed.",
+    "Eine Scherfuge, mit dem kleineren Hilfswert":
+        "One [Schub:sg] plane, with the smaller auxiliary value",
+    (
+        "Eine Zange aus zweimal {holz}, je {b:.0f} × {h:.0f} mm, um {zweites}, {b_2:.0f} × "
+        "{h_2:.0f} mm, unter {gamma:.0f}°, mit {n} {bolzen} {klasse}."):
+        (
+            "A pair of {holz}, each {b:.0f} × {h:.0f} mm, around {zweites}, {b_2:.0f} × {h_2:.0f} "
+            "mm, at {gamma:.0f}°, with {n} {bolzen} {klasse}."),
+    "Frei, ab den Mindestabständen der Tabelle 20 in beiden Hölzern":
+        "Free, from the minimum distances of Table 20 in both [Holz:pl]",
+    "Hilfswert am zweiten Holz": "Auxiliary value at the second [Holz:sg]",
+    "Höhe des zweiten Holzes, quer zu seiner Faser":
+        "Depth of the second [Holz:sg], perpendicular to its grain",
+    "Ihr Winkel zur Faser des zweiten Holzes":
+        "Its inclination to the grain of the second [Holz:sg]",
+    (
+        "Im zweiten Holz ist ein Bolzen zu nah am Rand: {ist:.0f} mm, es braucht mindestens "
+        "{ab:.0f} mm ({stelle})."):
+        (
+            "In the second [Holz:sg] [Schraube:a] is too close to the [Rand:sg]: {ist:.0f} mm, at "
+            "least {ab:.0f} mm is needed ({stelle})."),
+    "Im zweiten Holz liegt die Kraft schräg oder quer":
+        "In the second [Holz:sg] the force lies oblique or perpendicular to the grain",
+    (
+        "Im zweiten Holz sind zwei Bolzen zu nah beieinander: {ist:.0f} mm, es braucht in dieser "
+        "Richtung mindestens {ab:.0f} mm ({stelle})."):
+        (
+            "In the second [Holz:sg] two [Schraube:pl] are too close together: {ist:.0f} mm, at "
+            "least {ab:.0f} mm is needed in this direction ({stelle})."),
+    "Längs des Stabs": "Along the [Stab:sg]",
+    (
+        "Nach Tabelle 20 der SIA 265, in beide Richtungen 7 Durchmesser: quer zum einen Holz ist "
+        "oft längs zum anderen"):
+        (
+            "According to Table 20 of SIA 265, 7 diameters in both directions: perpendicular to "
+            "one [Holz:sg] is often along the other"),
+    "Quer zum Stab": "Perpendicular to the [Stab:sg]",
+    "Querzug": "[Querzug:Sg]",
+    "Richtung der Kraft, vom Stab aus nach oben gedreht":
+        "Direction of the force, rotated upwards from the [Stab:sg]",
+    "Stab als Zange": "[Stab:Sg] as a pair",
+    "Stab in der Mitte": "[Stab:Sg] in the middle",
+    "Vom Stab aus nach oben gedreht, 90° ist rechtwinklig":
+        "Rotated upwards from the [Stab:sg], 90° is perpendicular",
+    "Von der äussersten Spalte bis zum Hirnholz des Stabs":
+        "From the outermost [Schraube:pl] to the [Hirnholz:sg] of the [Stab:sg]",
+    "Winkel": "Inclination",
+    "Winkel zum Stab": "Inclination to the [Stab:sg]",
+    "Winkel zwischen Stab und zweitem Holz": "Inclination between [Stab:sg] and second [Holz:sg]",
+    "Zwei Hölzer": "Two [Holz:pl]",
+    "Zwei Hölzer liegen aneinander: eine Scherfuge":
+        "Two [Holz:pl] lie against each other: one [Schub:sg] plane",
+    (
+        "Zwei Hölzer unter einem Winkel, nebeneinander oder eines als Zange um das andere, mit "
+        "Bolzen"):
+        (
+            "Two [Holz:pl] crossing, side by side or one as a pair around the other, with "
+            "[Schraube:pl]"),
+    "Zweites Holz zum ersten": "Second [Holz:sg] to first",
+    "das Holz, an dem der Stab hängt. Es läuft auf beiden Seiten weiter":
+        "the [Holz:sg] to which the [Stab:sg] is attached. It continues on both sides",
+    (
+        "das Holz, das hier endet: V, N und M sind seine Kräfte, im Schnittpunkt der beiden "
+        "Achsen. Dort liegt auch die Mitte der Bolzen"):
+        (
+            "the [Holz:sg] that ends here: V, N and M are its forces, where the two [Achse:pl] "
+            "cross. The centre of the [Schraube:pl] lies there too"),
+    "das zweite Holz": "the second [Holz:sg]",
+    "die Abstände müssen in beiden stimmen. Darum sind die üblichen in beide Richtungen gleich":
+        (
+            "the distances must be right in both. That is why the usual ones are the same in both "
+            "directions"),
+    "die Normalkraft des Stabs, Zug ist positiv":
+        "the [Normalkraft:sg] of the [Stab:sg], tension is positive",
+    "die Querkraft des Stabs, quer zu seiner Faser":
+        "the [Querkraft:sg] of the [Stab:sg], perpendicular to its grain",
+    "ein Holz des Stabs": "one [Holz:sg] of the [Stab:sg]",
+    "ein Holz des zweiten": "one [Holz:sg] of the second",
+    "ein Moment, das die Bolzen drehen; in einem Gelenk null":
+        "[Moment:a] that turns the [Schraube:pl]; zero in [Gelenk:a]",
+    "je Kombination die Bemessungswerte am Ende des Stabs":
+        "for each combination the [Bemessungswert:pl] at the end of the [Stab:sg]",
+    (
+        "vom Stab aus nach oben gedreht. Bei 90° drückt der Bolzen hier quer zur Faser, wenn er im"
+        " Stab längs drückt: das trägt weniger"):
+        (
+            "rotated upwards from the [Stab:sg]. At 90° the [Schraube:sg] presses perpendicular to"
+            " the grain here when it presses along it in the [Stab:sg]: that carries less"),
+    (
+        "zieht der Stab quer zur Faser, reisst er dieses Holz auf. Sitzen die Bolzen weit genug "
+        "vom gezogenen Rand weg, braucht es keine Verstärkung"):
+        (
+            "if the [Stab:sg] pulls perpendicular to the grain, it splits this [Holz:sg]. If the "
+            "[Schraube:pl] sit far enough from the pulled [Rand:sg], no strengthening is needed"),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, neben {zweites}, {b_2:.0f} × {h_2:.0f} mm, unter "
+        "{gamma:.0f}°, mit {n} {bolzen} {klasse}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, beside {zweites}, {b_2:.0f} × {h_2:.0f} mm, at "
+            "{gamma:.0f}°, with {n} {bolzen} {klasse}."),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zweimal {zweites}, je {b_2:.0f} × {h_2:.0f} mm, "
+        "unter {gamma:.0f}°, mit {n} {bolzen} {klasse}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, between two {zweites}, each {b_2:.0f} × {h_2:.0f} mm, "
+            "at {gamma:.0f}°, with {n} {bolzen} {klasse}."),
+    (
+        "V, N und M gelten im Schnittpunkt der Achsen. Dort liegt die Mitte der Bolzen: es gibt "
+        "keinen Hebelarm."):
+        (
+            "V, N and M apply where the [Achse:pl] cross. The centre of the [Schraube:pl] lies "
+            "there: there is no [Hebelarm:sg]."),
 }

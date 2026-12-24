@@ -207,12 +207,16 @@ def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, bild: Schraubenbild
         # In einer anderen Schraube als der am stärksten belasteten kann M entlasten.
         aus_M = M.groesse.si * arm / I if M.groesse.si > NICHTS else 0.0
         entlastet = abs(wert) < kraft.groesse.si / bild.anzahl + aus_M - 1.0
-        vorlage, name = ((r"\left|\frac{@K}{@n} - \frac{@M \cdot @r}{@I}\right|",
-                          "Schraubenkraft, wo das Moment entlastet") if entlastet else
-                         (r"\frac{@K}{@n} + \frac{@M \cdot @r}{@I}",
-                          "Schraubenkraft, elastisch verteilt"))
-        p.formel(F, vorlage, {"K": kraft, "n": n, "M": M, "r": r, "I": I_p}, titel=titel,
-                 referenz=referenz, name=name)
+        verteilt = "Schraubenkraft, elastisch verteilt"
+        if bild.anzahl == 1:  # Allein nimmt eine Schraube kein Moment auf: Σr² ist null.
+            p.formel(F, r"\frac{@K}{@n}", {"K": kraft, "n": n}, titel=titel, referenz=referenz,
+                     name=verteilt)
+        else:
+            vorlage, name = ((r"\left|\frac{@K}{@n} - \frac{@M \cdot @r}{@I}\right|",
+                              "Schraubenkraft, wo das Moment entlastet") if entlastet else
+                             (r"\frac{@K}{@n} + \frac{@M \cdot @r}{@I}", verteilt))
+            p.formel(F, vorlage, {"K": kraft, "n": n, "M": M, "r": r, "I": I_p}, titel=titel,
+                     referenz=referenz, name=name)
         heraus.append(F)
     return heraus[0], heraus[1]
 

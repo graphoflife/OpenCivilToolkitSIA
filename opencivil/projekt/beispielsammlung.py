@@ -681,6 +681,21 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             T("Laschen von nur 30 mm. Die Bolzen halten, aber sie ziehen an der Innenseite der "
               "Laschen und biegen sie: das Holz hält das nicht.")),
                  verfehlt=("Holz im Anschluss – Volle Last",)),
+        Beispiel(T("Zange an der Stütze"), START, (
+            T("Zwei Hölzer, je 60 × 200 mm, fassen eine Stütze, 120 × 200 mm. Vier Bolzen M12 gehen "
+              "durch alle drei. Im Holz der Stütze drücken sie quer zur Faser: dort hält es "
+              "weniger. Erfüllt."))),
+        Beispiel(T("Strebe am Träger"), PRUEF, (
+            T("Eine Strebe unter 45° liegt neben dem Träger und drückt mit 25 kN. Es gibt nur eine "
+              "Scherfuge, und die Kraft greift neben der Achse an. Erfüllt."))),
+        Beispiel(T("Zange mit einem Bolzen"), PRUEF, (
+            T("Ein einzelner Bolzen M16 als Gelenk. Er sitzt in der Mitte der Stütze und reisst sie "
+              "quer zur Faser auf, darum braucht sie eine Verstärkung. Erfüllt."))),
+        Beispiel(T("Stab am hohen Riegel"), PRUEF, (
+            T("Die Bolzen sitzen in der Mitte eines 400 mm hohen Riegels, der Stab zieht quer zu "
+              "seiner Faser. Ohne Verstärkung gibt die Norm keinen Widerstand: der Nachweis bleibt "
+              "grau.")),
+                 grau=("Querzug im Holz – Volle Last",)),
         Beispiel(T("Stützenfuss mit Knagge"), PRUEF, (
             T("Ein Stück HEB 100 unter der Fussplatte hält die Querkraft. Es gibt sie tiefer ab, "
               "als sie ankommt: der Druck muss das Moment daraus aufnehmen. Mit wenig Druck geht "

@@ -232,6 +232,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder gekreuzt": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder geschoss": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -293,6 +297,10 @@
    "oberflaeche": 0
   },
   "claude felder kombination": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder kreuzbolzen": {
    "herleitung": 0,
    "oberflaeche": 0
   },
@@ -784,7 +792,7 @@
   "opencivil/projekt/beispiele_einfach.py": 22,
   "opencivil/projekt/beispiele_mauerwerk.py": 11,
   "opencivil/projekt/beispiele_verbund.py": 33,
-  "opencivil/projekt/beispielsammlung.py": 103,
+  "opencivil/projekt/beispielsammlung.py": 104,
   "opencivil/projekt/boeschung.py": 1,
   "opencivil/projekt/datei.py": 1,
   "opencivil/projekt/decke.py": 2,
@@ -815,6 +823,7 @@
   "opencivil/stabwerk/art.py": 10,
   "opencivil/stabwerk/querschnitte.py": 24,
   "opencivil/stahlprofile/formen.py": 11,
+  "opencivil/verbindungen/mittel/holz_an_holz.py": 4,
   "opencivil/verbindungen/nachweise.py": 2,
   "opencivil/web/anfrage.py": 2,
   "opencivil/web/bruecke.py": 23,
@@ -839,7 +848,7 @@
   "web/js/setzung.js": 3,
   "web/js/spannungsbild.js": 2,
   "web/js/vb_fahnenblech.js": 3,
-  "web/js/vb_holzbleche.js": 9,
+  "web/js/vb_holzbleche.js": 11,
   "web/js/vb_knotenblech.js": 4,
   "web/js/vb_maske.js": 1,
   "web/js/vb_stirnplatte.js": 3,

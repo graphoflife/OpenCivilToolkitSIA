@@ -1,5 +1,5 @@
 ---
-erzeugt: c5bc2578ee98
+erzeugt: 3b16b67eb6de
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.4.3, Tabelle 18"
@@ -10,25 +10,25 @@ normstelle: "SIA 265:2012, 6.1.4.3, Tabelle 18"
 *In der Herleitung: «Quer zur Faser»*
 
 $$
-f_{h,90,k} = \frac{f_{h,0,k}}{1.35 + 0.015 \cdot d} \quad \left(f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+f_{h,2,90,k} = \frac{f_{h,2,0,k}}{1.35 + 0.015 \cdot d} \quad \left(f_{h,2,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $f_{h,0,k}$ | – | N/mm² | [[Lochleibungsfestigkeit längs der Faser]] |
+| $f_{h,2,0,k}$ | – | N/mm² | [[Lochleibungsfestigkeit längs der Faser]] |
 | $d$ | Durchmesser der Stifte | mm | Vorgabe |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \begin{aligned}
-  f_{h,90,k} &= \frac{f_{h,0,k}}{1.35 + 0.015 \cdot d} \\
+  f_{h,2,90,k} &= \frac{f_{h,2,0,k}}{1.35 + 0.015 \cdot d} \\
   &= \frac{27.42}{1.35 + 0.015 \cdot 12} \\
-  &= 17.92\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{h,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+  &= 17.92\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{h,2,0,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
 \end{aligned}
 $$
 
@@ -42,8 +42,8 @@ $$
 
 ## Themen
 
-- [[Stabdübel im Holz]]
 - [[Bolzen im Holz]]
+- [[Stabdübel im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

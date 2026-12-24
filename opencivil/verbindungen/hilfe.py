@@ -341,6 +341,43 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "gekreuzt": {
+        "holz": {
+            "zeilen": [
+                [T("Der Stab"), T("das Holz, das hier endet: V, N und M sind seine Kräfte, im "
+                                  "Schnittpunkt der beiden Achsen. Dort liegt auch die Mitte der "
+                                  "Bolzen")],
+                *HOLZENDE["zeilen"][1:],
+            ],
+        },
+        "zweites": {
+            "zeilen": [
+                [T("Was"), T("das Holz, an dem der Stab hängt. Es läuft auf beiden Seiten weiter")],
+                [T("Winkel"), T("vom Stab aus nach oben gedreht. Bei 90° drückt der Bolzen hier quer "
+                                "zur Faser, wenn er im Stab längs drückt: das trägt weniger")],
+                [T("Querzug"), T("zieht der Stab quer zur Faser, reisst er dieses Holz auf. Sitzen "
+                                 "die Bolzen weit genug vom gezogenen Rand weg, braucht es "
+                                 "keine Verstärkung")],
+            ],
+        },
+        "bolzen": BOLZEN,
+        "abstaende": {
+            "zeilen": [
+                [T("Zwei Hölzer"), T("die Abstände müssen in beiden stimmen. Darum sind die üblichen "
+                                     "in beide Richtungen gleich")],
+                *STIFTABSTAENDE["zeilen"],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte am Ende des Stabs")],
+                ["V", T("die Querkraft des Stabs, quer zu seiner Faser")],
+                ["N", T("die Normalkraft des Stabs, Zug ist positiv")],
+                ["M", T("ein Moment, das die Bolzen drehen; in einem Gelenk null")],
+                KOMBINATIONEN_AM_HOLZ["zeilen"][-1],
+            ],
+        },
+    },
     "stuetzenfuss": {
         "platte": {
             "zeilen": [

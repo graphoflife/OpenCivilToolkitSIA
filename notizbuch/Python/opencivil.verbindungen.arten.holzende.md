@@ -1,5 +1,5 @@
 ---
-erzeugt: e860426a41b8
+erzeugt: 5d159e29097c
 art: modul
 tags: [modul]
 ---
@@ -96,10 +96,10 @@ Das Holz, wo das Gelenk liegt, und was von den Wahlen dazukommt.
 ### querschnitt_und
 
 ```python
-def querschnitt_und(u: Feld, lage: Stiftlage, verstaerkung: Verstaerkung) -> List[Feld]
+def querschnitt_und(u: Optional[Feld], lage: Stiftlage, verstaerkung: Verstaerkung) -> List[Feld]
 ```
 
-Breite und Höhe, der Abstand `u` der Art, und was von den Wahlen dazukommt.
+Breite und Höhe, der Abstand `u` der Art, wo sie einen hat, und was von den Wahlen dazukommt.
 
 ### Holzende
 
@@ -189,6 +189,14 @@ def pruefen(self) -> List[str]
 
 Was nicht zusammenpasst, je ein Satz.
 
+#### Holzende.nur_einer
+
+```python
+def nur_einer(self) -> List[str]
+```
+
+Was ein einzelner Stift nicht kann.
+
 #### Holzende.nicht_geprueft
 
 ```python
@@ -203,7 +211,7 @@ Was diese Verbindung nicht prüft, je ein Satz.
 def holz(self, holzart: Holzart, **eigen: Any) -> Holzanschluss
 ```
 
-Der Baustein eines der Hölzer – alle haben dieselben Stifte und dieselbe Höhe.
+Der Baustein eines der Hölzer – alle haben dieselben Stifte, und wo `eigen` keine nennt, dieselbe Höhe.
 
 #### Holzende.bausteine
 
@@ -285,6 +293,22 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 Die Holzdicken, der Hebelarm, wovon gerechnet wird – und wie steif der Anschluss ist.
 
+#### Holzverbindung.hebelarm_schreiben
+
+```python
+def hebelarm_schreiben(self, f: Any, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
+```
+
+Wie weit die Stifte von dort weg sind, wo V, N und M gelten.
+
+#### Holzverbindung.schraeg_schreiben
+
+```python
+def schraeg_schreiben(self, K_1: Wert, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Tuple[Wert, float]
+```
+
+Das Verschiebungsmodul und was davon bleibt, wo ein Holz schräg liegt: hier alles.
+
 #### Holzverbindung.lagen_schreiben
 
 ```python
@@ -318,6 +342,7 @@ Wovon die Rechnung bei Stift und Loch ausgeht.
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
+- [[opencivil.core.wert]]
 - [[opencivil.material.holz]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.bauteil]]
@@ -328,6 +353,7 @@ Wovon die Rechnung bei Stift und Loch ausgeht.
 
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
@@ -337,7 +363,7 @@ Wovon die Rechnung bei Stift und Loch ausgeht.
 
 ## Formeln aus diesem Modul
 
-- [[Hebelarm am Schlitzblech]] · `Holzverbindung.form_schreiben`
+- [[Hebelarm am Schlitzblech]] · `Holzverbindung.hebelarm_schreiben`
 - [[Verschiebungsmodul eines Anschlusses mit Stabdübeln]] · `Holzverbindung._steifigkeit_schreiben`
 - [[Verschiebungsmodul eines Stabdübels, Stahl–Holz]] · `Holzverbindung._steifigkeit_schreiben`
 - [[Verschiebungsmodul eines Stifts, Holz–Holz]] · `Holzverbindung._steifigkeit_schreiben`

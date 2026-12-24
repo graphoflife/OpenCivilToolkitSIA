@@ -1,10 +1,10 @@
 ---
-erzeugt: 923216e09844
+erzeugt: 2ee44d4d3bd4
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 21 Formeln, in der Folge, in der gerechnet wird.
+> 24 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -24,11 +24,14 @@ tags: [thema]
 14. [[Mittelholz an Holz, volle Dicke]]
 15. [[Hilfswert eines Mittelholzes an Holz]]
 16. [[Hilfswerte aller Scherfugen, Holz an Holz]]
-17. [[Winkel zwischen Kraft und Faser]]
+17. [[Winkel zwischen Kraft und Faser im zweiten Holz]]
 18. [[Lochleibungsfestigkeit quer zur Faser]]
 19. [[Lochleibungsfestigkeit schräg zur Faser]]
-20. [[Seitenholz an Holz, ab dem der Stift sich biegt]]
-21. [[Hilfswert eines Seitenholzes an Holz]]
+20. [[Winkel zwischen Kraft und Faser]]
+21. [[Seitenholz an Holz, ab dem der Stift sich biegt]]
+22. [[Hilfswert eines Seitenholzes an Holz]]
+23. [[Zweites Holz an Holz, volle Dicke]]
+24. [[Hilfswert der Scherfuge zweier Hölzer]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

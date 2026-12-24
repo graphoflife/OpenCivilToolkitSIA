@@ -1,5 +1,5 @@
 ---
-erzeugt: 3094a26cf1d9
+erzeugt: 15364dccfff0
 art: modul
 tags: [modul]
 ---
@@ -395,6 +395,15 @@ def laschenstoesse(roh: Any) -> Tuple[Any, List[str]]
 Der Uebergang zum Laschenstoss (2026-12-24): eine Verbindung hat einen
 Teil fuer ihn und ein zweites Holz mehr. Einer alten Datei fehlen beide,
 und gebraucht werden sie erst, wenn man diese Art waehlt.
+
+### gekreuzte_hoelzer
+
+```python
+def gekreuzte_hoelzer(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den gekreuzten Hoelzern (2026-12-24): eine Verbindung hat
+einen Teil fuer sie mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung
 

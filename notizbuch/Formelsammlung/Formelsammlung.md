@@ -1,5 +1,5 @@
 ---
-erzeugt: af97f9991ff6
+erzeugt: 08da20752ae7
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -62,7 +62,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Verbindungen**
 
-- [[Verbindungen]] · 34
+- [[Verbindungen]] · 35
 - [[Abscheren der Schrauben]] · 6
 - [[Lochleibung]] · 7
 - [[Riss durch die Löcher]] · 10
@@ -73,10 +73,10 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druck unter der Fussplatte]] · 5
 - [[Querkraft am Fuss]] · 6
 - [[Kehlnähte am Fuss]] · 8
-- [[Bolzen im Holz]] · 21
+- [[Bolzen im Holz]] · 24
+- [[Querzug im Holz]] · 3
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
-- [[Querzug im Holz]] · 3
 
 **Grundbruch**
 
@@ -483,6 +483,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Hebelarm in der Stirnplatte]] · $b_a$
 - [[Hilfsgrösse der Nulllinie]] · $\rho$
 - [[Hilfswert beim Knicken von Holz]] · $k_y$
+- [[Hilfswert der Scherfuge zweier Hölzer]] · $\Sigma k_\beta$
 - [[Hilfswert eines dünnen Seitenholzes]] · $k_{\beta,1}$
 - [[Hilfswert eines Holzes zwischen zwei Blechen]] · $k_\beta$
 - [[Hilfswert eines Mittelholzes]] · $k_{\beta,2}$
@@ -569,8 +570,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Linearisierte Fliessbedingung]]
 - [[Lochleibung unter schräger Kraft]] · $\eta_w$
 - [[Lochleibungsfestigkeit längs der Faser]] · $f_{h,0,k}$
-- [[Lochleibungsfestigkeit quer zur Faser]] · $f_{h,90,k}$
-- [[Lochleibungsfestigkeit schräg zur Faser]] · $f_{h,\alpha,k}$
+- [[Lochleibungsfestigkeit quer zur Faser]] · $f_{h,2,90,k}$
+- [[Lochleibungsfestigkeit schräg zur Faser]] · $f_{h,2,\alpha,k}$
 - [[Lochleibungswiderstand]] · $F_{b,Rd,w,x}$
 - [[Lochleibungswiderstand bei kleinem Lochabstand]] · $F_{b,Rd,w,z}$
 - [[Lochleibungswiderstand, obere Grenze]] · $F_{b,Rd,p,x}$
@@ -867,6 +868,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Versatz – Moment der Querkraftanteile um den Schwerpunkt]] · $\Delta T$
 - [[Verschiebungsmodul eines Anschlusses mit Stabdübeln]] · $K_{ser}$
 - [[Verschiebungsmodul eines Stabdübels, Stahl–Holz]] · $K_{ser,1}$
+- [[Verschiebungsmodul eines Stifts schräg zur Faser]] · $K_{ser,1,\gamma}$
 - [[Verschiebungsmodul eines Stifts, Holz–Holz]] · $K_{ser,1}$
 - [[Verschmierte Stahlfläche aus Stäben]]
 - [[Volumen]] · $V_F$
@@ -903,6 +905,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Windkraft auf das Gebäude]] · $Q_{k,1}$
 - [[Winkel der Einbindetiefe]] · $\vartheta_t$
 - [[Winkel zwischen Kraft und Faser]] · $\alpha$
+- [[Winkel zwischen Kraft und Faser im zweiten Holz]] · $\alpha_2$
 - [[Wirksame Breite der Sohle]] · $b'$
 - [[Wirksame Breite einer Knagge]] · $b_{eff}$
 - [[Wirksame Durchbiegung]] · $w_{eff}$
@@ -935,10 +938,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zulässige Stahlspannung (Rissbreite w_nom)]] · $\sigma_{s,adm,2,x}$
 - [[Zuwachs des Moments über Δx]] · $\Delta M$
 - [[Zweiachsige Biegung einer Verbundstütze]] · $\sum \frac{M_{Ed,II}}{\mu_d\, M_{pl,Rd}}$
+- [[Zweites Holz an Holz, volle Dicke]] · $t_{2,2}$
 
 ## Normstelle fehlt noch
 
-240 von 778 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+241 von 782 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
@@ -1176,7 +1180,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstandsmoment eines Stegs]] · [[opencivil.verbindungen.nachweise#Ausklinkung.fall|Ausklinkung.fall]]
 - [[Widerstandsmoment zum gezogenen Rand]] · [[opencivil.spannungsanalyse.riss#Bruttoriss.herleitung_riss|Bruttoriss.herleitung_riss]]
 - [[Widerstandsmoment zum gezogensten Betonpunkt]] · [[opencivil.nachweis.rissgroessen#protokoll_widerstandsmoment|protokoll_widerstandsmoment]]
-- [[Winkel zwischen Kraft und Faser]] · [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.in_allen|Stabduebeltrag.in_allen]]
+- [[Winkel zwischen Kraft und Faser]] · [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag._winkel|Stabduebeltrag._winkel]]
+- [[Winkel zwischen Kraft und Faser im zweiten Holz]] · [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag._winkel|Stabduebeltrag._winkel]]
 - [[Zerlegung eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Zugkraft der Bewehrung]] · [[opencivil.fundament.gemeinsam#biegewiderstand_schreiben|biegewiderstand_schreiben]]
 - [[Zulässige Dehnung]] · [[opencivil.nachweis.spannungsbegrenzung#Spannungsbegrenzung._protokoll_fliessen|Spannungsbegrenzung._protokoll_fliessen]]

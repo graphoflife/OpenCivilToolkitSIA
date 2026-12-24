@@ -467,6 +467,7 @@ class Baukasten:
         mit ``art="schlitzblech"`` ein ``holz`` an Schlitzblechen, mit
         ``art="aussenbleche"`` eines zwischen zwei Blechen mit Bolzen, mit
         ``art="laschenstoss"`` ein Stab zwischen zwei Laschen aus ``holz_2``, mit
+        ``art="gekreuzt"`` einer, der an einem durchlaufenden ``holz_2`` endet, mit
         ``art="stuetzenfuss"`` eine Stahlstütze auf ``beton``. Die Masse
         einer Art gehen unter ihrem Namen an den Eintrag:
         ``fahnenblech={"t": 10.0, "schrauben": {"reihen": 3}}``,

@@ -95,10 +95,12 @@ class TestProjektBeschreibung(unittest.TestCase):
         self.assertEqual(sorted(u.art for u in zange), ["Fb", "Fh", "Ft90", "Hn", "net", "sig"])
         stoss = [u for u in laut if u.raum.startswith("verbindung.j9.")]
         self.assertEqual(sorted(u.art for u in stoss), ["Fh", "Ft90", "Hn"])
+        kreuz = [u for u in laut if u.raum.startswith("verbindung.j10.")]
+        self.assertEqual(sorted(u.art for u in kreuz), ["Fh", "Ft90", "Hn"])
         self.assertEqual(len(laut), len(platte) + len(unterzug) + len(fundament) + len(setzung)
                          + len(pfahl) + len(haus) + len(mauer) + len(schwer) + len(knoten)
                          + len(zugstab) + len(fuss) + len(rahmen) + len(verband) + len(kopf) + len(winkel)
-                         + len(zange) + len(stoss))
+                         + len(zange) + len(stoss) + len(kreuz))
         self.assertTrue(all(u.erfuellt for u in laut))
         self.assertTrue([u for u in loesung.urteile if u.still])
 

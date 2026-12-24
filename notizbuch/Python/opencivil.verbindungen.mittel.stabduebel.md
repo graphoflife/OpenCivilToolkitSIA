@@ -1,5 +1,5 @@
 ---
-erzeugt: 5c1b63f6b208
+erzeugt: 13eb9ae3b15b
 art: modul
 tags: [modul]
 ---
@@ -561,6 +561,7 @@ Was die Herleitung zu einer [[opencivil.verbindungen.mittel.stabduebel#Lochwand|
 - `rho_k: Wert`
 - `a_1: Optional[Wert]` – Nur, wo mehrere Stifte hintereinander stehen.
 - `ort: str` – Welches Holz – leer, wo es nur eines gibt.
+- `alpha: Wert` – Der Winkel der Kraft zu seiner Faser.
 
 ### stifttrag_schreiben
 
@@ -605,6 +606,7 @@ f_h,α,k eines Holzes; `welches` ist im Index seine Nummer, etwa «1,».
 
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]

@@ -203,6 +203,12 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Querzug im Holz",
+      "pfad": "Formelsammlung/Themen/Querzug im Holz.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -493,12 +499,6 @@
     {
       "name": "Träger an der Ausklinkung",
       "pfad": "Formelsammlung/Themen/Träger an der Ausklinkung.md",
-      "art": "thema",
-      "bereich": "Verbindungen"
-    },
-    {
-      "name": "Querzug im Holz",
-      "pfad": "Formelsammlung/Themen/Querzug im Holz.md",
       "art": "thema",
       "bereich": "Verbindungen"
     },
@@ -4190,6 +4190,17 @@
       ]
     },
     {
+      "name": "Hilfswert der Scherfuge zweier Hölzer",
+      "pfad": "Formelsammlung/Formeln/Hilfswert der Scherfuge zweier Hölzer.md",
+      "art": "formel",
+      "zeichen": [
+        "\\Sigma k_\\beta"
+      ],
+      "themen": [
+        "Bolzen im Holz"
+      ]
+    },
+    {
       "name": "Hilfswert eines dünnen Seitenholzes",
       "pfad": "Formelsammlung/Formeln/Hilfswert eines dünnen Seitenholzes.md",
       "art": "formel",
@@ -5136,11 +5147,11 @@
       "pfad": "Formelsammlung/Formeln/Lochleibungsfestigkeit quer zur Faser.md",
       "art": "formel",
       "zeichen": [
-        "f_{h,90,k}"
+        "f_{h,2,90,k}"
       ],
       "themen": [
-        "Stabdübel im Holz",
-        "Bolzen im Holz"
+        "Bolzen im Holz",
+        "Stabdübel im Holz"
       ]
     },
     {
@@ -5148,11 +5159,11 @@
       "pfad": "Formelsammlung/Formeln/Lochleibungsfestigkeit schräg zur Faser.md",
       "art": "formel",
       "zeichen": [
-        "f_{h,\\alpha,k}"
+        "f_{h,2,\\alpha,k}"
       ],
       "themen": [
-        "Stabdübel im Holz",
-        "Bolzen im Holz"
+        "Bolzen im Holz",
+        "Stabdübel im Holz"
       ]
     },
     {
@@ -8416,6 +8427,17 @@
       ]
     },
     {
+      "name": "Verschiebungsmodul eines Stifts schräg zur Faser",
+      "pfad": "Formelsammlung/Formeln/Verschiebungsmodul eines Stifts schräg zur Faser.md",
+      "art": "formel",
+      "zeichen": [
+        "K_{ser,1,\\gamma}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Verschiebungsmodul eines Stifts, Holz–Holz",
       "pfad": "Formelsammlung/Formeln/Verschiebungsmodul eines Stifts, Holz–Holz.md",
       "art": "formel",
@@ -8821,6 +8843,17 @@
       ]
     },
     {
+      "name": "Winkel zwischen Kraft und Faser im zweiten Holz",
+      "pfad": "Formelsammlung/Formeln/Winkel zwischen Kraft und Faser im zweiten Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "\\alpha_2"
+      ],
+      "themen": [
+        "Bolzen im Holz"
+      ]
+    },
+    {
       "name": "Wirksame Breite der Sohle",
       "pfad": "Formelsammlung/Formeln/Wirksame Breite der Sohle.md",
       "art": "formel",
@@ -9188,6 +9221,17 @@
       ],
       "themen": [
         "Verbundstütze"
+      ]
+    },
+    {
+      "name": "Zweites Holz an Holz, volle Dicke",
+      "pfad": "Formelsammlung/Formeln/Zweites Holz an Holz, volle Dicke.md",
+      "art": "formel",
+      "zeichen": [
+        "t_{2,2}"
+      ],
+      "themen": [
+        "Bolzen im Holz"
       ]
     },
     {
@@ -16629,6 +16673,7 @@
         "_schlitzbleche",
         "_aussenbleche",
         "_laschenstoesse",
+        "_gekreuzte",
         "_stuetzenfuesse"
       ]
     },
@@ -16767,6 +16812,7 @@
         "winkelanschluesse",
         "bleche_aussen",
         "laschenstoesse",
+        "gekreuzte_hoelzer",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17646,6 +17692,7 @@
       "stichworte": [
         "StabduebelbildEintrag",
         "BolzenbildEintrag",
+        "KreuzbolzenEintrag",
         "Holzteil",
         "Holzteil.stifte",
         "Holzteil.traeger_der_vorgaben",
@@ -17658,7 +17705,10 @@
         "AussenblecheEintrag.wahlen",
         "LaschenstossEintrag",
         "LaschenstossEintrag.stifte",
-        "LaschenstossEintrag.wahlen"
+        "LaschenstossEintrag.wahlen",
+        "GekreuztEintrag",
+        "GekreuztEintrag.stifte",
+        "GekreuztEintrag.wahlen"
       ]
     },
     {
@@ -19858,6 +19908,32 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.gekreuzt",
+      "pfad": "Python/opencivil.verbindungen.arten.gekreuzt.md",
+      "art": "modul",
+      "kurz": "zwei Hölzer kreuzen sich, mit Bolzen verbunden.",
+      "stichworte": [
+        "Anordnung",
+        "Kreuzabstand",
+        "Form",
+        "Form.aus",
+        "Form.zweites_doppelt",
+        "Form.zweites",
+        "Form.orte_im_zweiten",
+        "Form.pruefen",
+        "Form._luecken",
+        "Form.nur_einer",
+        "Form.nicht_geprueft",
+        "Form.bausteine",
+        "Form.zeichnung",
+        "Gekreuzt",
+        "Gekreuzt.lagen_schreiben",
+        "Gekreuzt.hebelarm_schreiben",
+        "Gekreuzt.annahme",
+        "Gekreuzt.schraeg_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.holz_an_blech",
       "pfad": "Python/opencivil.verbindungen.arten.holz_an_blech.md",
       "art": "modul",
@@ -19913,6 +19989,7 @@
         "Holzende.rand_unten",
         "Holzende.zu_klein",
         "Holzende.pruefen",
+        "Holzende.nur_einer",
         "Holzende.nicht_geprueft",
         "Holzende.holz",
         "Holzende.bausteine",
@@ -19924,6 +20001,8 @@
         "Holzverbindung.fuellen",
         "Holzverbindung._hinweise",
         "Holzverbindung.form_schreiben",
+        "Holzverbindung.hebelarm_schreiben",
+        "Holzverbindung.schraeg_schreiben",
         "Holzverbindung.lagen_schreiben",
         "Holzverbindung.annahme"
       ]
@@ -19972,6 +20051,17 @@
       "art": "modul",
       "kurz": "Ansicht und Schnitt eines Stabs am Knotenblech.",
       "stichworte": [
+        "bild"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.kreuz_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.kreuz_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Schnitt zweier gekreuzter Hölzer.",
+      "stichworte": [
+        "_Masse",
+        "_Masse.rand",
         "bild"
       ]
     },
@@ -20194,7 +20284,12 @@
         "Nahtpaar",
         "Steg",
         "Restquerschnitt",
+        "kraftrichtung",
         "Holzanschluss",
+        "Holzanschluss.laeuft_durch",
+        "Holzanschluss.stiftkraefte",
+        "Holzanschluss.zur_faser",
+        "Holzanschluss.reihe",
         "Holzanschluss.kraefte",
         "Holzanschluss.hoehen",
         "Holzanschluss.raender",
@@ -20297,18 +20392,34 @@
       "stichworte": [
         "Laschenlagen",
         "Laschenlagen.trag",
+        "Einzellagen",
+        "Einzellagen.trag",
+        "_mit_knick",
+        "Holztrag",
+        "Holztrag.beta",
+        "Holztrag.k_voll",
+        "Holztrag.dicke_aussen",
+        "Holztrag.t_knick",
+        "Holztrag.t_voll",
+        "Holztrag.k_aussen",
+        "Holztrag.k_innen",
+        "Holztrag.k_summe",
+        "Holztrag.hilfswerte_schreiben",
+        "Holztrag.innen_schreiben",
+        "Holztrag.summe_schreiben",
+        "Holztrag._mit_knick_schreiben",
         "Laschentrag",
-        "Laschentrag.beta",
-        "Laschentrag.k_voll",
-        "Laschentrag.dicke_aussen",
-        "Laschentrag.t_knick",
-        "Laschentrag.t_voll",
         "Laschentrag.t_voll_innen",
-        "Laschentrag.k_aussen",
         "Laschentrag.k_innen",
         "Laschentrag.duktil",
-        "Laschentrag.k_summe",
-        "Laschentrag.hilfswerte_schreiben"
+        "Laschentrag.innen_schreiben",
+        "Laschentrag.summe_schreiben",
+        "Einzeltrag",
+        "Einzeltrag.dicke_innen",
+        "Einzeltrag.k_innen",
+        "Einzeltrag.duktil",
+        "Einzeltrag.innen_schreiben",
+        "Einzeltrag.summe_schreiben"
       ]
     },
     {
@@ -20499,12 +20610,15 @@
         "Holznachweis.vorweg",
         "Holznachweis.ein_teil",
         "Holznachweis.in_allen",
+        "Holznachweis.hoelzer",
         "Holznachweis.im_holz",
         "_rang",
         "Stabduebeltrag",
         "Stabduebeltrag.in_allen",
+        "Stabduebeltrag._winkel",
         "Bolzentrag",
         "HolzImAnschluss",
+        "HolzImAnschluss.hoelzer",
         "HolzImAnschluss.im_holz",
         "HolzImAnschluss._loch",
         "HolzImAnschluss._normalspannung",

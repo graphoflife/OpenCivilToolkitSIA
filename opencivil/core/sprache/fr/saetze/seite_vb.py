@@ -104,4 +104,7 @@ SAETZE: Dict[str, str] = {
     "Lage der Reihen": "Position des rangées",
     "Wie hoch die Reihen im Holz sitzen": "À quelle hauteur les rangées se trouvent dans [Holz:le]",
     "Das Holz der Laschen": "[Holz:Le] [Lasche:des]",
+    "Anordnung": "Disposition",
+    "Das Holz, an dem der Stab endet": "Le [Holz:sg] auquel [Stab:le] se termine",
+    "Wie die Hölzer nebeneinander liegen": "Comment les [Holz:pl] sont disposés côte à côte",
 }

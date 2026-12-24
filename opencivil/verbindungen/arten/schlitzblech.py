@@ -123,7 +123,7 @@ class Form(Blechende):
         t_1 = zahl("t_1") if m > 1 and w.teilung is Teilung.EIGENE else holz / (2.0 * m)
         return cls(stift=Stift(w.groesse, zahl("f_uk")),
                    lagen=Holzlagen(m, t_1, (holz - 2.0 * t_1) / (m - 1) if m > 1 else 0.0),
-                   s=zahl("s"), **cls.gemeinsam(w, zahl))
+                   s=zahl("s"), **cls.gemeinsam(w, zahl), u=zahl("u"))
 
     @property
     def blech_x(self) -> List[float]:

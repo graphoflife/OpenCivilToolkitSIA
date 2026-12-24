@@ -27,7 +27,7 @@ import { t } from './sprache.js';
 import { ausSystem } from './vb_aus_system.js';
 import { fahnenblechKacheln, fahnenblechKurztext } from './vb_fahnenblech.js';
 import {
-  aussenblecheKacheln, aussenblecheKurztext, laschenstossKacheln, laschenstossKurztext,
+  aussenblecheKacheln, aussenblecheKurztext, gekreuztKacheln, gekreuztKurztext, laschenstossKacheln, laschenstossKurztext,
   schlitzblechKacheln, schlitzblechKurztext,
 } from './vb_holzbleche.js';
 import { knotenblechKacheln, knotenblechKurztext } from './vb_knotenblech.js';
@@ -46,6 +46,7 @@ const ARTEN = {
   schlitzblech: { kurztext: schlitzblechKurztext, kacheln: schlitzblechKacheln },
   aussenbleche: { kurztext: aussenblecheKurztext, kacheln: aussenblecheKacheln },
   laschenstoss: { kurztext: laschenstossKurztext, kacheln: laschenstossKacheln },
+  gekreuzt: { kurztext: gekreuztKurztext, kacheln: gekreuztKacheln },
   stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },
 };
 

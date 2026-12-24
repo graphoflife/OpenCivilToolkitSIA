@@ -19,11 +19,12 @@ so heissen seine Kennwerte in den Eingaben, ``f_u_blech``.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Any, List, NamedTuple, Optional, Tuple, Union
 
 from opencivil.core.sprache import T
-from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild
+from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild, Schraubenkraft
 from opencivil.verbindungen.mittel.schraube import Schraube
 from opencivil.verbindungen.mittel.stabduebel import Stift
 
@@ -165,11 +166,18 @@ class Restquerschnitt:
     """Seine Oberkante über der Achse des Trägers."""
 
 
+def kraftrichtung(k: Schraubenkraft) -> float:
+    """Die Richtung der Kraft eines Stifts, vom Stab aus nach oben gedreht, 0 bis 180 Grad."""
+    phi = math.degrees(math.atan2(k.F_z, k.F_x)) % 180.0
+    return 0.0 if min(phi, 180.0 - phi) < 1e-6 else phi
+
+
 @dataclass(frozen=True)
 class Holzanschluss:
     """
-    Das Ende eines Holzes mit seinen Stabdübeln oder Bolzen, an Blechen oder an
-    einem anderen Holz. Schlitze gehen über die ganze Höhe.
+    Ein Holz mit seinen Stabdübeln oder Bolzen, an Blechen oder an einem
+    anderen Holz: sein Ende, oder eines, das unter ``winkel`` durchläuft.
+    Schlitze gehen über die ganze Höhe.
     """
 
     stift: Stift
@@ -182,7 +190,7 @@ class Holzanschluss:
     """Wie weit die Mitte der Stifte über der Achse des Holzes liegt."""
 
     a_3: float
-    """Von der vordersten Spalte bis zum Hirnholz."""
+    """Von der vordersten Spalte bis zum Hirnholz -- ohne Bedeutung, wo es durchläuft."""
 
     laubholz: bool
     brettschicht: bool
@@ -207,6 +215,46 @@ class Holzanschluss:
 
     weiter: float = 0.0
     """Wie weit es hinter der letzten Spalte noch zur Verbindung gehört, m: eine Lasche bis zur Mitte des Stosses."""
+
+    winkel: Optional[float] = None
+    """Läuft es durch: unter welchem Winkel zum Holz, das hier endet, Grad."""
+
+    hoehe: str = "h"
+    """Das Feld seiner Höhe."""
+
+    @property
+    def laeuft_durch(self) -> bool:
+        return self.winkel is not None
+
+    def stiftkraefte(self, s: Schnittkraefte) -> List[Schraubenkraft]:
+        """
+        Was die Stifte von ihm bekommen, wenn sie zusammen ``s`` übertragen, je
+        mit ihrem Ort: x längs seiner Faser, z über seiner Achse. Ein
+        durchlaufendes Holz hält dagegen und hat eigene Achsen.
+        """
+        kraefte = [k._replace(z=k.z + self.versatz) for k in self.bild.kraefte(s)]
+        if self.winkel is None:
+            return kraefte
+        c, q = math.cos(math.radians(self.winkel)), math.sin(math.radians(self.winkel))
+        return [Schraubenkraft(k.x * c + k.z * q, k.z * c - k.x * q,
+                               -(k.F_x * c + k.F_z * q), -(k.F_z * c - k.F_x * q)) for k in kraefte]
+
+    def zur_faser(self, k: Schraubenkraft) -> float:
+        """Der spitze Winkel zwischen der Kraft eines Stifts und seiner Faser, Grad."""
+        alpha = abs(kraftrichtung(k) - (self.winkel or 0.0))
+        alpha = min(alpha, 180.0 - alpha)
+        return 0.0 if alpha < 1e-6 else alpha
+
+    @property
+    def reihe(self) -> Tuple[int, float, str]:
+        """
+        Wie viele Stifte in ihm hintereinander stehen, ihr Abstand und dessen
+        Feld. Läuft es schräg, zählt die Richtung des Rasters, die seiner Faser
+        näher liegt (nach Vorgabe, nicht nachgeschlagen).
+        """
+        if self.winkel is None or abs(math.cos(math.radians(self.winkel))) > math.sqrt(0.5):
+            return self.bild.spalten, self.bild.p_2, "a_1"
+        return self.bild.reihen, self.bild.p_1, "a_2"
 
     def kraefte(self, s: Schnittkraefte) -> Schnittkraefte:
         """

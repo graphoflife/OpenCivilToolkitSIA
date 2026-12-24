@@ -1,11 +1,11 @@
 ---
-erzeugt: 9a9ebaedad00
+erzeugt: 8947b71ebb24
 art: formel
 tags: [formel]
-normstelle: "SIA 265:2012, Tabelle 41, (120)"
+normstelle: ["SIA 265:2012, Tabelle 41, (120)", "SIA 265:2012, Tabelle 41, (124)"]
 ---
-> [!info] Normstelle
-> SIA 265:2012, Tabelle 41, (120)
+> [!info] Normstellen
+> SIA 265:2012, Tabelle 41, (120) · SIA 265:2012, Tabelle 41, (124)
 
 *In der Herleitung: «Hilfswert, wenn beide Hölzer dick genug sind»*
 
@@ -34,7 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.holz_an_holz#Laschentrag.hilfswerte_schreiben|Laschentrag.hilfswerte_schreiben]]
+- [[opencivil.verbindungen.mittel.holz_an_holz#Holztrag.hilfswerte_schreiben|Holztrag.hilfswerte_schreiben]]
 
 ## Themen
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 77af48b97737
+erzeugt: 96f54997b429
 art: modul
 tags: [modul]
 ---
@@ -414,6 +414,8 @@ def beschreibung(self) -> str
 - [[opencivil.stuetzmauer.herleitung]]
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.stuetzmauer.unbewehrt]]
+- [[opencivil.verbindungen.arten.gekreuzt]]
+- [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]

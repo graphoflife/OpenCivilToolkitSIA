@@ -29,7 +29,7 @@ SI-Basis.
 from __future__ import annotations
 
 import math
-from typing import Any, Callable, List, Optional, Tuple
+from typing import Any, Callable, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import CM3, GRAD, Groesse
@@ -40,7 +40,7 @@ from opencivil.core.wert import Wert
 from opencivil.holzbau import gleichungen as gl
 from opencivil.material.holz import zugglied_grund
 from opencivil.nachweis.qa_holz_werte import beiwert
-from opencivil.verbindungen.bausteine import Holzanschluss, Stiftanschluss
+from opencivil.verbindungen.bausteine import Holzanschluss, Stiftanschluss, kraftrichtung
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenkraft
 from opencivil.verbindungen.mittel.stabduebel import (
     Lochwand, Stifttrag, Wandwerte, stifttrag_schreiben,
@@ -68,10 +68,9 @@ OHNE_VERSTAERKUNG_AB = 0.7
 def stifttrag(stifte: Stiftanschluss, rho_k: Callable[[str], float], k: Schraubenkraft
               ) -> Stifttrag:
     """Was der Stift ``k`` trägt, unter dem Winkel seiner Kraft -- ``rho_k`` je Rolle eines Holzes."""
-    alpha = math.degrees(math.atan2(abs(k.F_z), abs(k.F_x)))
     return stifte.lagen.trag(stifte.stift, stifte.lagen, tuple(
-        Lochwand(stifte.stift.groesse.d, rho_k(h.rolle), h.laubholz, stifte.bild.spalten,
-                 stifte.bild.p_2, 0.0 if alpha < 1e-6 else alpha) for h in stifte.hoelzer))
+        Lochwand(stifte.stift.groesse.d, rho_k(h.rolle), h.laubholz, *h.reihe[:2], h.zur_faser(k))
+        for h in stifte.hoelzer))
 
 
 def rohdichte(e: Eingaben) -> Callable[[str], float]:
@@ -96,7 +95,7 @@ class Holznachweis(Verbindungsnachweis):
                  s: Schnittkraefte, stossartig: bool) -> Fallausgang:
         """Jedes Holz für sich; es zählt, wo es am wenigsten aufgeht."""
         heraus = []
-        for holz in stifte.hoelzer:
+        for holz in self.hoelzer(stifte):
             if holz.ort:
                 p.titel(satzanfang(holz.ort), ebene=4)
             heraus.append((holz, self.im_holz(e, p, Zwischenwerte(f"{w.basis}.{holz.rolle}"), holz,
@@ -106,6 +105,11 @@ class Holznachweis(Verbindungsnachweis):
             return fall
         return Fallausgang(ausgang=fall.ausgang,
                            begruendung=T("{wo}: {grund}", wo=satzanfang(holz.ort), grund=fall.begruendung))
+
+    @staticmethod
+    def hoelzer(stifte: Stiftanschluss) -> Sequence[Holzanschluss]:
+        """Welche Hölzer er prüft."""
+        return stifte.hoelzer
 
     def im_holz(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss,
                 s: Schnittkraefte, stossartig: bool) -> Fallausgang:
@@ -144,20 +148,40 @@ class Stabduebeltrag(Holznachweis):
         p.formel(F, r"\sqrt{\left(@x\right)^{2} + \left(@z\right)^{2}}", {"x": F_x, "z": F_z},
                  titel=T("Kraft des am stärksten ausgenützten Stifts"),
                  name="Kraft einer Schraube")
-        alpha = trag.waende[0].alpha
-        if 0.0 < alpha < 90.0:
-            p.formel(w.wert("alpha", r"\alpha", Groesse(alpha, GRAD), 1),
-                     r"\arctan\frac{@z}{@x}", {"z": F_z, "x": F_x},
-                     titel=T("Winkel der Kraft zur Faser"), name="Winkel zwischen Kraft und Faser")
+        winkel = self._winkel(e, p, w, stifte, k, F_x, F_z)
         eta = beiwert(p, w, e["eta_w"], stossartig)
         R = stifttrag_schreiben(p, w, trag, d=e["d"], f_uk=e["f_uk"], eta=eta, werte=[
-            Wandwerte(e[f"rho_k_{h.rolle}"], e["a_1"] if wand.n > 1 else None, h.ort)
-            for h, wand in zip(stifte.hoelzer, trag.waende)])
+            Wandwerte(e[f"rho_k_{h.rolle}"], e[h.reihe[2]] if wand.n > 1 else None, h.ort, alpha)
+            for h, wand, alpha in zip(stifte.hoelzer, trag.waende, winkel)])
         v = Vergleich(F, R)
         v.bedingung(p, T("Kraft gegen Widerstand eines Stifts"))
         return Fallausgang(ausgang=v, begruendung=(
             T("Der Stift biegt sich, bevor das Holz bricht.") if trag.duktil
             else T("Das Holz ist dünn: es bricht, bevor sich der Stift biegt.")))
+
+    @staticmethod
+    def _winkel(e: Eingaben, p: Protokoll, w: Zwischenwerte, stifte: Stiftanschluss,
+                k: Schraubenkraft, F_x: Wert, F_z: Wert) -> List[Wert]:
+        """Je Holz den Winkel der Kraft zu seiner Faser -- in einem, das durchläuft, einen eigenen."""
+        kreuzt = any(h.laeuft_durch for h in stifte.hoelzer)
+        ende = Holzanschluss.zur_faser(next(h for h in stifte.hoelzer if not h.laeuft_durch), k)
+        alpha = w.wert("alpha", r"\alpha_1" if kreuzt else r"\alpha", Groesse(ende, GRAD), 1)
+        if 0.0 < ende < 90.0:
+            p.formel(alpha, r"\arctan\frac{@z}{@x}", {"z": F_z, "x": F_x},
+                     titel=T("Winkel der Kraft zur Faser"), name="Winkel zwischen Kraft und Faser")
+        heraus = []
+        for h in stifte.hoelzer:
+            if not h.laeuft_durch:
+                heraus.append(alpha)
+                continue
+            phi = w.wert("phi", r"\varphi", Groesse(kraftrichtung(k), GRAD), 1)
+            p.wert(phi, titel=T("Richtung der Kraft, vom Stab aus nach oben gedreht"))
+            zweiter = w.wert("alpha_2", r"\alpha_2", Groesse(h.zur_faser(k), GRAD), 1)
+            p.formel(zweiter, r"\min\left(\left|@g - @p\right|;\ 180^{\circ} - \left|@g - @p\right|\right)",
+                     {"g": e["gamma"], "p": phi}, titel=T("Ihr Winkel zur Faser des zweiten Holzes"),
+                     name="Winkel zwischen Kraft und Faser im zweiten Holz")
+            heraus.append(zweiter)
+        return heraus
 
 
 class Bolzentrag(Stabduebeltrag):
@@ -172,6 +196,11 @@ class HolzImAnschluss(Holznachweis):
     THEMA = T("Holz im Anschluss")
     ART = "Hn"
     FELD = "holz"
+
+    @staticmethod
+    def hoelzer(stifte):
+        """Nur, was hier endet: ein durchlaufendes Holz hat eigene Kräfte, die niemand nennt."""
+        return [h for h in stifte.hoelzer if not h.laeuft_durch]
 
     def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang:
         verboten = zugglied_grund(self.bauteil.stoffe[holz.rolle]) if s.N > NICHTS else ""
@@ -335,9 +364,9 @@ class Querzug(Holznachweis):
     FELD = "querzug"
 
     def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang:
-        kraefte = holz.bild.kraefte(s)
-        oben, unten = holz.raender
-        hoch = holz.bild.hoehe
+        kraefte = holz.stiftkraefte(s)
+        oberster, unterster = max(k.z for k in kraefte), min(k.z for k in kraefte)
+        oben, unten, hoch = holz.h / 2.0 - oberster, holz.h / 2.0 + unterster, oberster - unterster
         # Drückt der Träger die Stifte nach unten, ziehen sie das Holz nach oben: der obere
         # Rand ist beansprucht, und a reicht von ihm bis zur untersten Reihe.
         richtungen = [(sum(-k.F_z for k in kraefte if k.F_z < 0.0), oben + hoch),
@@ -352,7 +381,7 @@ class Querzug(Holznachweis):
 
         F_si, a_si = max(wirksam, key=lambda x: (zug(*x), -x[1]))
         a = w.laenge("a", "a", a_si, stellen=0)
-        h = e["h"]
+        h = e[holz.hoehe]
         v = w.zahl("a_h", "a/h", a_si / holz.h, stellen=2)
         p.wert(a, titel=T("Vom beanspruchten Rand bis zum entferntesten Stift"),
                referenz=REFERENZ_QUERZUG)

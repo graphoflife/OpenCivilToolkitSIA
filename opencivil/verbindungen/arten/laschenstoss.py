@@ -79,7 +79,7 @@ class Form(Holzende):
         """Die Form aus den Wahlen (:attr:`Laschenstoss.WAHLEN`) und je Feld seiner Zahl in SI."""
         w = SimpleNamespace(**wahlen)
         return cls(stift=bolzen(w), lagen=Laschenlagen(zahl("t_L"), zahl("b")),
-                   **cls.gemeinsam(w, zahl))
+                   **cls.gemeinsam(w, zahl), u=zahl("u"))
 
     def nicht_geprueft(self) -> Sequence[str]:
         return (T("Das Knicken der Laschen unter Druck."), *super().nicht_geprueft())

@@ -600,4 +600,6 @@ SAETZE: Dict[str, str] = {
         (
             "The right half of the splice is shown. The [Hebelarm:sg] from its middle to the "
             "[Schraube:pl] is {z}."),
+    "Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen zusammen.":
+        "[Schraube:A] takes the most in “{name}”: {F}, with {M} in all together.",
 }
