@@ -1,5 +1,5 @@
 ---
-erzeugt: ec297e87eb74
+erzeugt: bb3a2b77544b
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 5.2.5.8"
@@ -34,11 +34,12 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise_fuge#Stabverankerung|Stabverankerung._unten]]
+- [[opencivil.nachweis.verankerung#haken_schreiben|haken_schreiben]]
 
 ## Themen
 
 - [[Länge der Stäbe]]
+- [[Verankerung des Zugbands]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -38,10 +38,6 @@ from opencivil.verbindungen.nachweise import (
 )
 
 REFERENZ_BEIWERTE = "SIA 262:2025, 4.3.4.3.1"
-REFERENZ_HAKEN = "SIA 262:2025, 5.2.5.8"
-
-#: Um so viele Durchmesser ist ein Stab mit Endhaken kürzer, und wie lang er mindestens bleibt (5.2.5.8).
-HAKEN, HAKEN_AB = 15.0, 10.0
 
 #: Um so viel mehr hält ein Stoss, wo der Stahl fliessen könnte (SIA 262:2025, 5.2.6.6).
 PLASTISCH = 1.2
@@ -293,13 +289,7 @@ class Stabverankerung(Verbindungsnachweis):
         l_bd = self._fuer_sich(e, p, w, f, f_ck)
         if f.staebe.ende is Stabende.GERADE:
             return l_bd
-        D = e["D"]
-        l_h = w.laenge("l_bh", "l_{b,h}", max(l_bd.groesse.si - HAKEN * D.groesse.si, HAKEN_AB * D.groesse.si),
-                       stellen=0)
-        p.formel(l_h, r"\max\left[@l - 15 \cdot @D;\ 10 \cdot @D\right]", {"l": l_bd, "D": D},
-                 titel=T("Mit Haken am Ende: 15 Durchmesser kürzer"), referenz=REFERENZ_HAKEN,
-                 name="Verankerungslänge mit Endhaken")
-        return l_h
+        return verankerung.haken_schreiben(p, w, l_bd, e["D"])
 
     def _fuer_sich(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, f: Fuge, f_ck: Wert) -> Wert:
         c_s = w.laenge("c_s", "c_s", f.staebe.s - f.staebe.D)

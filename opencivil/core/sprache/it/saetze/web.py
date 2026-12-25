@@ -669,4 +669,10 @@ SAETZE: Dict[str, str] = {
             " sono nella scheda tecnica."),
     "Hervorgehoben ist die Fläche, die drückt: sie trägt {N}. Der Steg darüber leitet {F} ein.":
         "È evidenziata l’area che preme: porta {N}. [Steg:Il] sopra introduce {F}.",
+    (
+        "In der Ansicht zeigt die Linie, wie die Last in die Stütze geht; oben hält sie das "
+        "Zugband mit {A}. Die Bügel sind nicht gezeichnet."):
+        (
+            "Di fianco, la linea mostra come [Last:il] passa nel [Stütze:sg]; in alto lo trattiene"
+            " [Zugband:il] con {A}. Le [Bügel:pl] non sono disegnate."),
 }

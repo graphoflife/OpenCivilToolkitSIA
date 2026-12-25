@@ -696,7 +696,7 @@ SAETZE: Dict[str, str] = {
         "Beton, die Wendel als Zugglied, die Längsstäbe als Gurt."):
         (
             "[Pfahl:Il] porta la [Querkraft:sg] come [Steg:il] di [Balken:un]: [Druckdiagonale:pl]"
-            " inclinate [Beton:nel], la spirale come tirante, le barre longitudinali come "
+            " inclinate [Beton:nel], la spirale come [Zugband:sg], le barre longitudinali come "
             "corrente."),
     "Der ganze Pfahl verschoben": "Tutto [Pfahl:il] spostato",
     "Der innere Widerstand quer braucht eine Kombination, die den Pfahl quer belastet.":

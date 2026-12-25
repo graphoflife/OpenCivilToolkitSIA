@@ -7,6 +7,28 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, neunter Teil b) – Konsole
+
+Neu unter «Beton–Beton»: eine kurze Konsole an einer Stütze. Beispiel: 300 mm vor der
+Stütze, 400 mm hoch, C30/37, V = 250 kN und N = 50 kN, 150 mm vor der Stütze, oben vier
+⌀14 mit Haken. Die Strebe steht mit 60°, das Zugband zieht mit 196 kN und hält 268 kN,
+also 1.37. Am knappsten ist seine Verankerung in der Konsole mit 1.24.
+
+Warum so gebaut:
+
+- **Ein Stabwerk statt einer Formel für Konsolen.** Es trägt F und H zusammen, und das
+  ausgeklinkte Auflager ist dieselbe Konsole, nur auf den Kopf gestellt: es kommt als
+  Nächstes und nutzt `verbindungen/stabwerk.py` mit.
+- **Der untere Knoten liegt in der Stütze.** Läge er am Anschnitt, wäre der Hebelarm der
+  Last zu klein und das Zugband zu schwach.
+- **Die Verankerung ist meist das Knappste.** Darum steht sie als eigener Nachweis da,
+  je einmal vorn und hinten, und nicht als Hinweis.
+- **Der Haken** rechnet mit derselben Regel wie beim Bewehrungsanschluss; sie steht jetzt
+  bei der Verankerung.
+- **Datenfassung 43:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen, neunter Teil a) – Träger auf Beton
 
 Neu unter «Stahl–Beton»: ein I-Profil liegt mit seinem Ende auf einer Lagerplatte, etwa

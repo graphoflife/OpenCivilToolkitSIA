@@ -1,5 +1,5 @@
 ---
-erzeugt: bf75ac0c4683
+erzeugt: 39f725cd4a05
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-304 Begriffe.
+306 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -165,6 +165,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Knoten · die Knoten | node · nodes ? | le nœud · les nœuds | il nodo · i nodi ? |
 | das Knotenblech · die Knotenbleche | gusset plate · gusset plates ? | le gousset · les goussets ? | il fazzoletto · i fazzoletti ? |
 | die Kohäsion · die Kohäsionen | cohesion ? | la cohésion · les cohésion ? | la coesione · le coesione ? |
+| die Konsole · die Konsolen | corbel · corbels ? | la console courte · les consoles courtes ? | la mensola · le mensole ? |
 | der Kragarm · die Kragarme | cantilever · cantilevers | le porte-à-faux · les porte-à-faux ? | lo sbalzo · gli sbalzi ? |
 | das Kriechen · die Kriechen | creep ? | le fluage · les fluage ? | la viscosità · le viscosità ? |
 | die Kriechzahl · die Kriechzahlen | creep coefficient · creep coefficients ? | le coefficient de fluage · les coefficients de fluage ? | il coefficiente di viscosità · i coefficienti di viscosità ? |
@@ -320,6 +321,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | das Winkelprofil · die Winkelprofile | angle section · angle sections ? | la cornière · les cornières ? | il profilo angolare · i profili angolari ? |
 | der Winkelverbinder · die Winkelverbinder | angle bracket · angle brackets ? | l’équerre · les équerres ? | l’angolare · gli angolari ? |
 | die Zeichnung · die Zeichnungen | drawing · drawings | le dessin · les dessins ? | il disegno · i disegni ? |
+| das Zugband · die Zugbänder | tie · ties ? | le tirant · les tirants ? | il tirante · i tiranti ? |
 | die Zugbewehrung · die Zugbewehrungen | tension reinforcement ? | l’armature tendue · les armatures tendues ? | l’armatura tesa · le armature tese ? |
 | die Zugfestigkeit · die Zugfestigkeiten | tensile strength · tensile strengths | la résistance à la traction · les résistances à la traction ? | la resistenza alla trazione · le resistenze alla trazione ? |
 | die Zugkraft · die Zugkräfte | tensile force · tensile forces ? | la force de traction · les forces de traction ? | la forza di trazione · le forze di trazione ? |
@@ -648,6 +650,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Kohäsion**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Kohäsion**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Kohäsion**, Italiano: nur aus Auszügen einer Suche belegt
+- **Konsole**, English: nicht nachgeschlagen
+- **Konsole**, Français: nicht nachgeschlagen
+- **Konsole**, Italiano: nicht nachgeschlagen
 - **Kragarm**, Français: auch «console» (f)
 - **Kragarm**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «mensola» (f); Wikidata ohne it-Artikel
 - **Kriechen**, English: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -1010,6 +1015,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Winkelverbinder**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Zeichnung**, Français: Für das Planblatt im Bau sagt man «plan» (m).
 - **Zeichnung**, Italiano: Im Tessin heisst das Planblatt «piano» (m) oder «tavola» (f).
+- **Zugband**, English: nicht nachgeschlagen
+- **Zugband**, Français: nicht nachgeschlagen
+- **Zugband**, Italiano: nicht nachgeschlagen
 - **Zugbewehrung**, English: nicht nachgeschlagen, aus dem Fachgebrauch; EC2 sagt «tension reinforcement»; «tensile reinforcement» ebenfalls üblich
 - **Zugbewehrung**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Zugbewehrung**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -1102,7 +1110,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
 - Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Giebel (en), Giebel (fr), Giebel (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)
-- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Ausklinkung (en), Ausklinkung (fr), Ausklinkung (it), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Lagerplatte (en), Lagerplatte (fr), Lagerplatte (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rahmenknoten (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubfeld (en), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stegblech (en), Steife (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Stützenstoss (en), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Trägerstoss (en), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it)
+- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Ausklinkung (en), Ausklinkung (fr), Ausklinkung (it), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Konsole (en), Konsole (fr), Konsole (it), Lagerplatte (en), Lagerplatte (fr), Lagerplatte (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rahmenknoten (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubfeld (en), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stegblech (en), Steife (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Stützenstoss (en), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Trägerstoss (en), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it), Zugband (en), Zugband (fr), Zugband (it)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990 1.5.1.1): Bauwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990; SIA 260 en: Basis of structural design): Tragwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 5.6.4): Fachwerkmodell (en)

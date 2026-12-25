@@ -1,5 +1,5 @@
 ---
-erzeugt: 3ecacfd10606
+erzeugt: 156d94d55230
 art: modul
 tags: [modul]
 ---
@@ -186,6 +186,10 @@ Wie sich N und M auf Beton und Stäbe verteilen, so breit gedrückt wie möglich
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.arten.fuge_bild]]
+- [[opencivil.verbindungen.arten.konsole]]
+- [[opencivil.verbindungen.arten.konsole_bild]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise_fuge]]
+- [[opencivil.verbindungen.nachweise_stabwerk]]
+- [[opencivil.verbindungen.stabwerk]]
 - [[opencivil.web.verbindungsdaten]]

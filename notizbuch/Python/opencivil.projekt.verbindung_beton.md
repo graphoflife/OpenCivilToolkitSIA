@@ -1,17 +1,17 @@
 ---
-erzeugt: 1349f7ef42ba
+erzeugt: be2b3012a6a8
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/projekt/verbindung_beton.py
-> eine Fuge zwischen zwei Betonen, wie die Oberfläche sie beschreibt.
+> Beton an Beton, wie die Oberfläche ihn beschreibt.
 > Paket [[opencivil.projekt]] · [Quelltext](../../opencivil/projekt/verbindung_beton.py)
 
 ## VERANTWORTUNG
 
 Die Masse einer Betonierfuge und eines Bewehrungsanschlusses als speicherbare
 Datenklassen ([[opencivil.projekt.artteil#Artteil|Artteil]]): was beide haben
-([[opencivil.projekt.verbindung_beton#Fugenteil|Fugenteil]]), und je was nur einer hat. Die Vorgaben nennt
+([[opencivil.projekt.verbindung_beton#Fugenteil|Fugenteil]]), und je was nur einer hat. Dazu die einer Konsole. Die Vorgaben nennt
 [[opencivil.projekt.verbindung]].
 
 ## Inhalt
@@ -88,6 +88,42 @@ Eine Wand auf ihrem Fundament: unten mit Haken, oben gestossen.
 def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 ```
 
+### KonsoleEintrag
+
+```python
+@dataclass
+class KonsoleEintrag(Artteil)
+```
+
+Eine Konsole an einer Stütze 300 × 400 mm, das Zugband 4 ⌀14 mit Haken.
+
+- `VORGABEN = konsole.VORGABEN`
+- `l_K: float = bereich(300.0, heisst=T('Auskragung l_K'), einheit=MM, ueber=0.0)`
+- `h: float = bereich(400.0, heisst=T('Höhe h'), einheit=MM, ueber=0.0)`
+- `h_v: float = bereich(250.0, heisst=T('Höhe vorn h_v'), einheit=MM, ueber=0.0)`
+- `b: float = bereich(300.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `h_S: float = bereich(400.0, heisst=T('Dicke der Stütze h_S'), einheit=MM, ueber=0.…`
+- `a_c: float = bereich(150.0, heisst=T('Abstand der Last a_c'), einheit=MM, ueber=0.…`
+- `l_P: float = bereich(150.0, heisst=T('Länge l_P'), einheit=MM, ueber=0.0)`
+- `b_P: float = bereich(200.0, heisst=T('Breite b_P'), einheit=MM, ueber=0.0)`
+- `n: int = bereich(4, heisst=T('Anzahl Stäbe'), einheit=EINHEITSLOS, ab=2, bis=2…`
+- `D: float = bereich(14.0, heisst=T('Durchmesser ⌀'), einheit=MM, ab=6.0, bis=40.0)`
+- `c: float = bereich(35.0, heisst=T('Überdeckung c'), einheit=MM, ueber=0.0)`
+- `l_S: float = bereich(350.0, heisst=T('Länge in der Stütze l_S'), einheit=MM, ueber…`
+- `ende: Stabende = Stabende.HAKEN`
+
+#### KonsoleEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### KonsoleEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
 
 ## Braucht
 
@@ -99,6 +135,7 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten.betonierfuge]]
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
+- [[opencivil.verbindungen.arten.konsole]]
 - [[opencivil.verbindungen.fuge]]
 
 ## Gebraucht von

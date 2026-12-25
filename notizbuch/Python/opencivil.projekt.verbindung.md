@@ -1,5 +1,5 @@
 ---
-erzeugt: 61667568159d
+erzeugt: 6194141e3b26
 art: modul
 tags: [modul]
 ---
@@ -40,7 +40,8 @@ Derselbe IPE 300, biegesteif an die HEA 200 geschweisst: Kehlnähte von 6 mm an 
 Flanschen und 4 mm am Steg, ohne Rippen und Stegbleche; sonst Rippen 90 × 10 und
 ein Blech von 130 × 8 mm.
 Ein Meter einer glatten Fuge von 250 mm Dicke mit ⌀12 alle 150 mm an beiden
-Seiten; als Anschluss einer Wand unten mit Haken, oben gestossen.
+Seiten; als Anschluss einer Wand unten mit Haken, oben gestossen. Eine Konsole von
+300 × 400 mm Höhe, 300 mm vor der Stütze, die Last 150 mm vor ihr, mit vier ⌀14.
 
 ## Inhalt
 
@@ -388,8 +389,8 @@ Eine Verbindung – siehe Dateikopf.
 - `holz_2: str = materialfeld('holz', wirkt=wenn('art', *Paarung.HOLZ_HOLZ.arten))` – Das zweite Holz: das der Laschen, das, an dem der Stab endet, oder das, worauf er drückt.
 - `stahl_stuetze: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.STUETZENFUS…`
 - `beton: str = materialfeld('beton', wirkt=wenn('art', *Paarung.STAHL_BETON.arten, *…`
-- `beton_2: str = materialfeld('beton', wirkt=wenn('art', *Paarung.BETON_BETON.arten))` – Der zweite Beton: der neuere, über der Fuge.
-- `betonstahl: str = materialfeld('betonstahl', wirkt=Wenn(({'art': (Verbindungsart.EINSPA…` – Der Betonstahl der Stäbe: der Anker, wo sie gerippt sind, oder der durch eine Fuge.
+- `beton_2: str = materialfeld('beton', wirkt=wenn('art', Verbindungsart.BETONIERFUGE, …` – Der zweite Beton: der neuere, über der Fuge.
+- `betonstahl: str = materialfeld('betonstahl', wirkt=Wenn(({'art': (Verbindungsart.EINSPA…` – Der Betonstahl der Stäbe: der Anker, wo sie gerippt sind, der durch eine Fuge, oder eines Zugbands.
 - `fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T('Fahnenblech'))`
 - `stirnplatte: StirnplatteEintrag = teil(StirnplatteEintrag, heisst=T('Kurze Stirnplatte'))`
 - `winkelanschluss: WinkelanschlussEintrag = teil(WinkelanschlussEintrag, heisst=T('Winkelanschluss'))`
@@ -416,6 +417,7 @@ Eine Verbindung – siehe Dateikopf.
 - `schwellebeton: SchwelleBetonEintrag = teil(SchwelleBetonEintrag, heisst=T('Schwelle auf Beton'))`
 - `betonierfuge: BetonierfugeEintrag = teil(BetonierfugeEintrag, heisst=T('Betonierfuge'))`
 - `bewehrungsanschluss: BewehrungsanschlussEintrag = teil(BewehrungsanschlussEintrag, heisst=T('Bewehrungsanschluss'))`
+- `konsole: KonsoleEintrag = teil(KonsoleEintrag, heisst=T('Konsole'))`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)` – Die von Hand – die aus einem Balkensystem kommen im Aufbau dazu.
 - `von_stabenden: VonStabendenEintrag = teil(VonStabendenEintrag, heisst=T('Aus dem Balkensystem'))`

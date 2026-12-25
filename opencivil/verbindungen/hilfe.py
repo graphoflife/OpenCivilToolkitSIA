@@ -1085,4 +1085,39 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "konsole": {
+        "konsole": {
+            "zeilen": [
+                [T("Kurz"), T("eine Konsole ist kurz, wo die Last näher an der Stütze steht, als die Konsole hoch ist. "
+                              "Sonst ist sie ein Kragarm")],
+                [T("Höhe"), T("je höher, desto steiler die Strebe und desto kleiner der Zug oben")],
+                [T("Vorn"), T("unten darf sie abgeschrägt sein; vorn bleibt sie mindestens halb so hoch")],
+            ],
+        },
+        "last": {
+            "zeilen": [
+                [T("Abstand"), T("bis zur Mitte der Lagerplatte. Verdreht sich der Träger darauf, steht die Last "
+                                 "weiter vorn: dann den grösseren Abstand eingeben")],
+                [T("Lagerplatte"), T("wie lang und breit das Lager drückt, etwa ein Elastomer")],
+            ],
+        },
+        "zugband": {
+            "zeilen": [
+                [T("Stäbe"), T("oben in einer Lage. Eine liegende Schlaufe zählt als zwei Stäbe")],
+                [T("Ende"), T("mit Haken sind sie auf beiden Seiten abgebogen. Eine liegende Schlaufe biegt auch ab "
+                              "und zählt wie ein Haken")],
+                [T("In der Stütze"), T("die Länge zählt ab der Konsole. Geht das Zugband auf der anderen Seite weiter, "
+                                       "die ganze Dicke der Stütze eingeben")],
+                [T("Bügel"), T("darunter braucht es liegende Bügel, zusammen etwa ein Viertel des Zugbands")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte auf der Lagerplatte")],
+                ["V", T("die Last, nach unten positiv")],
+                ["N", T("die Kraft waagrecht, aus Reibung am Lager, Temperatur und Schwinden. Wo man sie nicht kennt, "
+                        "rechnet man oft mit einem Fünftel der Last")],
+            ],
+        },
+    },
 }

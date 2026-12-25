@@ -1,5 +1,5 @@
 ---
-erzeugt: 1ab1417f5d4f
+erzeugt: 95fbfa85992c
 art: modul
 tags: [modul]
 ---
@@ -39,8 +39,8 @@ Laschenstösse ([[opencivil.projekt.beispiele_verbindung#_laschenstoesse|_lasche
 ([[opencivil.projekt.beispiele_verbindung#_gekreuzte|_gekreuzte]]), die Druckstösse ([[opencivil.projekt.beispiele_verbindung#_druckstoesse|_druckstoesse]]), die Versätze
 ([[opencivil.projekt.beispiele_verbindung#_versaetze|_versaetze]]), die schrägen Schrauben ([[opencivil.projekt.beispiele_verbindung#_vollgewinde|_vollgewinde]]), die
 genagelten Lochbleche ([[opencivil.projekt.beispiele_verbindung#_lochbleche|_lochbleche]]), die Stützenfüsse
-([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]), die eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]) und die
-Träger auf Beton ([[opencivil.projekt.beispiele_verbindung#_stahlauflager|_stahlauflager]]).
+([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]), die eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]), die
+Träger auf Beton ([[opencivil.projekt.beispiele_verbindung#_stahlauflager|_stahlauflager]]) und die Konsolen ([[opencivil.projekt.beispiele_verbindung#_konsolen|_konsolen]]).
 
 ### _stirnplatten
 
@@ -290,6 +290,16 @@ def _stuetzenstoesse(p: Projekt) -> None
 ```
 
 Eine Stütze, deren Druck ganz durch die Laschen soll, und eine, die in der Fuge zu viel Druck hat.
+
+### _konsolen
+
+```python
+def _konsolen(p: Projekt) -> None
+```
+
+Eine hohe Konsole mit geraden Stäben, die der Wind anhebt und an der er allein
+zieht. Eine, an der alles zu schwach ist und die Last weit vorn steht. Eine so
+niedrige, dass die Strebe kein Gleichgewicht findet. Und eine, deren Last vor ihr steht.
 
 
 ## Braucht

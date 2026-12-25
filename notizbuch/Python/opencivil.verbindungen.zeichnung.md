@@ -1,5 +1,5 @@
 ---
-erzeugt: cdf30029aa06
+erzeugt: b52c000cd360
 art: modul
 tags: [modul]
 ---
@@ -156,6 +156,8 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.knotenblech_bild]]
+- [[opencivil.verbindungen.arten.konsole]]
+- [[opencivil.verbindungen.arten.konsole_bild]]
 - [[opencivil.verbindungen.arten.kreuz_bild]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.lochblech]]

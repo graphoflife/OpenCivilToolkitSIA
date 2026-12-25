@@ -33,8 +33,8 @@ def verbindungen(p: Projekt) -> None:
     (:func:`_gekreuzte`), die Druckstösse (:func:`_druckstoesse`), die Versätze
     (:func:`_versaetze`), die schrägen Schrauben (:func:`_vollgewinde`), die
     genagelten Lochbleche (:func:`_lochbleche`), die Stützenfüsse
-    (:func:`_stuetzenfuesse`), die eingespannten (:func:`_einspannungen`) und die
-    Träger auf Beton (:func:`_stahlauflager`).
+    (:func:`_stuetzenfuesse`), die eingespannten (:func:`_einspannungen`), die
+    Träger auf Beton (:func:`_stahlauflager`) und die Konsolen (:func:`_konsolen`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -90,6 +90,7 @@ def verbindungen(p: Projekt) -> None:
     _stahlauflager(p)
     _holz_auf_beton(p, fichte)
     _fugen(p)
+    _konsolen(p)
 
 
 def _stirnplatten(p: Projekt) -> None:
@@ -629,3 +630,24 @@ def _stuetzenstoesse(p: Projekt) -> None:
         "druckweg": "laschen", "n_f": 4, "g": 10.0}).kombination(T("Volle Last"), N=-1900.0, V=30.0, M=20.0)
     p.verbindung(T("Stützenstoss mit viel Druck"), art="stuetzenstoss").kombination(
         T("Volle Last"), N=-2800.0, V=10.0, M=5.0)
+
+
+def _konsolen(p: Projekt) -> None:
+    """
+    Eine hohe Konsole mit geraden Stäben, die der Wind anhebt und an der er allein
+    zieht. Eine, an der alles zu schwach ist und die Last weit vorn steht. Eine so
+    niedrige, dass die Strebe kein Gleichgewicht findet. Und eine, deren Last vor ihr steht.
+    """
+    hoch = p.verbindung(T("Hohe Konsole, gerade Stäbe"), art="konsole", konsole={
+        "l_K": 600.0, "h": 700.0, "h_v": 700.0, "b": 400.0, "h_S": 800.0, "a_c": 200.0, "l_P": 200.0, "b_P": 300.0, "n": 5,
+        "D": 16.0, "l_S": 750.0, "ende": "gerade"})
+    hoch.kombination(T("Volle Last"), V=420.0, N=-60.0)
+    hoch.kombination(T("Wind hebt ab"), V=-15.0, N=20.0)
+    hoch.kombination(T("Nur Wind"), V=0.0, N=25.0)
+    schwach = p.verbindung(T("Zu schwache Konsole"), art="konsole", konsole={
+        "l_K": 450.0, "a_c": 350.0, "l_P": 100.0, "b_P": 120.0, "n": 8, "D": 12.0, "c": 40.0, "h_v": 150.0, "l_S": 200.0})
+    schwach.kombination(T("Volle Last"), V=260.0, N=80.0)
+    p.verbindung(T("Zu niedrige Konsole"), art="konsole", konsole={
+        "h": 200.0, "h_v": 200.0}).kombination(T("Volle Last"), V=300.0)
+    p.verbindung(T("Last vor der Konsole"), art="konsole", konsole={
+        "a_c": 260.0}).kombination(T("Volle Last"), V=100.0)

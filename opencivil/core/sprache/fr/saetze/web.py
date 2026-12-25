@@ -693,4 +693,10 @@ SAETZE: Dict[str, str] = {
         (
             "L’aire qui appuie est mise en évidence : elle porte {N}. [Steg:Le] au-dessus "
             "introduit {F}."),
+    (
+        "In der Ansicht zeigt die Linie, wie die Last in die Stütze geht; oben hält sie das "
+        "Zugband mit {A}. Die Bügel sind nicht gezeichnet."):
+        (
+            "Sur l’élévation, la ligne montre comment [Last:le] passe dans [Stütze:le] ; en haut, "
+            "[Zugband:le] avec {A} la retient. Les [Bügel:pl] ne sont pas dessinés."),
 }

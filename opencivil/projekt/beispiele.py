@@ -301,6 +301,10 @@ def beispiel() -> Projekt:
     auf_wand = projekt.verbindung(T("Träger auf der Wand"), art="stahlauflager")
     auf_wand.kombination("GZT", V=100.0, N=5.0)
 
+    # Und eine Konsole an einer Stütze, die einen Träger der Fassade hält -- grün; am knappsten sind die
+    # Stäbe des Zugbands in der Konsole.
+    projekt.verbindung(T("Konsole an der Stütze"), art="konsole").kombination("GZT", V=250.0, N=50.0)
+
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

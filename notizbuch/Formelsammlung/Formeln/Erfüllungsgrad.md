@@ -1,5 +1,5 @@
 ---
-erzeugt: a7bf58c453ab
+erzeugt: 47400b6f3470
 art: formel
 tags: [formel]
 ---
@@ -126,6 +126,10 @@ $$
 - [[Druck unter der Lagerplatte]]
 - [[Steg über dem Auflager]]
 - [[Kraft längs des Trägers]]
+- [[Druck an der Lagerplatte]]
+- [[Schräge Strebe]]
+- [[Zugband]]
+- [[Verankerung des Zugbands]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

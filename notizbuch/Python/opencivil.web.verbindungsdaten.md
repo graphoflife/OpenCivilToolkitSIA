@@ -1,5 +1,5 @@
 ---
-erzeugt: 475550df1e43
+erzeugt: 829d3c8f209a
 art: modul
 tags: [modul]
 ---
@@ -107,6 +107,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.konsole]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.nagelstoss]]

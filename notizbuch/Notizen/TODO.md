@@ -255,8 +255,8 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       stehen die schrägen Vollgewindeschrauben, die genagelten Lochbleche, die
       genagelten Laschen, der Balkenschuh und die Winkelverbinder: Teil 8 ist
       fertig (2026-12-25), nach der SIA 265 von 2012. Von Teil 9 steht der
-      Träger auf Beton; es folgen Konsole, ausgeklinktes Auflager, Ankerplatte und
-      Köcher; 10 Rohrknoten und Seltenes. Zum Stützenfuss gehören
+      Träger auf Beton und die Konsole; es folgen das ausgeklinkte Auflager, die
+      Ankerplatte und der Köcher; 10 Rohrknoten und Seltenes. Zum Stützenfuss gehören
       später noch Rohre als Stütze und als Knagge.
 
 - [ ] **Normen, die nur der Benutzer beschaffen kann:** SIA 265:2021 (auch

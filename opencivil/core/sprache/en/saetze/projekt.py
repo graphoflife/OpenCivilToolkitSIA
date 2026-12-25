@@ -1554,7 +1554,7 @@ SAETZE: Dict[str, str] = {
         "Dieselbe Wand mit «Zug nur waagrecht und senkrecht»: Zugstäbe liegen wie eine Bewehrung, "
         "hier im Raster von 0.5 m. Dann «Fachwerk suchen»."):
         (
-            "The same [Wand:sg] with “Tension only horizontal and vertical”: ties lie like "
+            "The same [Wand:sg] with “Tension only horizontal and vertical”: [Zugband:pl] lie like "
             "[Bewehrung:sg], here with a 0.5 m grid. Then “Find [Fachwerk:sg]”."),
     "'{feld}' ist keine Zahl": "“{feld}” is not a number",
     "bleibt, solange noch darauf zeigt: {verweise}.":
@@ -2850,4 +2850,17 @@ SAETZE: Dict[str, str] = {
     "Träger auf der Wand": "[Träger:Sg] on the [Wand:sg]",
     "Kleine Lagerplatte am Rand": "Small [Lagerplatte:sg] at the [Rand:sg]",
     "Randabstand a_R": "Distance from [Rand:sg] a_R",
+    "Abstand der Last a_c": "Distance of the [Last:sg] a_c",
+    "Auskragung l_K": "Projection l_K",
+    "Breite b_P": "Width b_P",
+    "Dicke der Stütze h_S": "Thickness of the [Stütze:sg] h_S",
+    "Hohe Konsole, gerade Stäbe": "Deep [Konsole:sg], straight bars",
+    "Höhe vorn h_v": "Depth at the front h_v",
+    "Konsole an der Stütze": "[Konsole:Sg] on the [Stütze:sg]",
+    "Last vor der Konsole": "[Last:Sg] in front of the [Konsole:sg]",
+    "Länge in der Stütze l_S": "Length in the [Stütze:sg] l_S",
+    "Länge l_P": "Length l_P",
+    "Zu niedrige Konsole": "[Konsole:Sg] too shallow",
+    "Zu schwache Konsole": "[Konsole:Sg] too weak",
+    "Nur Wind": "[Wind:Sg] only",
 }

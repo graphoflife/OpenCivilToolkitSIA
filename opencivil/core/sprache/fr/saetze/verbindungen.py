@@ -2407,8 +2407,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Beton:Sg] {oben} sur {unten}, joint épais de {d:.0f} mm. N, V et M valent pour une "
             "bande de {b:.0f} mm, N au milieu de l’épaisseur."),
-    "Beton, der an älteren Beton betoniert ist":
-        "[Beton:Sg] coulé contre un [Beton:sg] plus ancien",
     "Beton–Beton": "[Beton:Sg]–[Beton:sg]",
     "Breite des Streifens, für den die Kräfte gelten":
         "Largeur de la bande pour laquelle valent les forces",
@@ -4426,4 +4424,217 @@ SAETZE: Dict[str, str] = {
             " distance de son [Achse:sg] [Rand:au] le plus proche"),
     "ein I-Profil, ohne Rippen über dem Auflager":
         "un [Profil:sg] en I, sans [Steife:pl] au-dessus [Auflager:du]",
+    "Abstand der Last": "Distance [Last:du]",
+    "Abstand der Last von der Stütze": "Distance entre [Last:le] et [Stütze:le]",
+    "Auskragung": "Saillie",
+    "Bis zu diesen Stäben, nicht bis zu den Bügeln":
+        "Jusqu’à ces [Stab:pl], pas jusqu’aux [Bügel:pl]",
+    "Breite der Konsole": "Largeur [Konsole:du]",
+    "Breite der Lagerplatte, quer zur Konsole":
+        "Largeur [Lagerplatte:du], perpendiculairement [Konsole:au]",
+    (
+        "Das Abplatzen der Ecke vor der Lagerplatte, und wo die Stäbe abgebogen sind, der Beton in"
+        " der Biegung."):
+        (
+            "L’éclatement du coin devant [Lagerplatte:le] et, là où [Stab:les] sont pliées, "
+            "[Beton:le] à l’intérieur du pli."),
+    "Das Zugband liegt oben und hat mässigen Verbund.":
+        "[Zugband:Le] est en haut et a une [Verbund:sg] moyenne.",
+    "Das Zugband liegt zu tief: die Konsole muss höher sein, oder die Überdeckung kleiner.":
+        (
+            "[Zugband:Le] est trop bas : [Konsole:le] doit être plus haute, ou l’enrobage plus "
+            "petit."),
+    "Dicke der Stütze": "Épaisseur [Stütze:du]",
+    "Dicke der Stütze, in der Richtung der Konsole":
+        "Épaisseur [Stütze:du], dans la direction [Konsole:du]",
+    "Die Konsole ist schmaler als die Lagerplatte: b muss mindestens {ab:.0f} mm sein.":
+        (
+            "[Konsole:Le] est plus étroite que [Lagerplatte:le] : b doit être d’au moins {ab:.0f} "
+            "mm."),
+    "Die Lagerplatte reicht in die Stütze: a_c muss mindestens {ab:.0f} mm sein.":
+        "[Lagerplatte:Le] entre dans [Stütze:le] : a_c doit être d’au moins {ab:.0f} mm.",
+    "Die Lagerplatte steht vorn über die Konsole vor: l_K muss mindestens {ab:.0f} mm sein.":
+        "[Lagerplatte:Le] dépasse l’avant [Konsole:du] : l_K doit être d’au moins {ab:.0f} mm.",
+    "Die Last geht in einer schrägen Strebe nach unten in die Stütze, oben hält sie das Zugband.":
+        (
+            "[Last:Le] descend dans [Stütze:le] par une [Druckstrebe:sg] inclinée ; en haut, "
+            "[Zugband:le] la retient."),
+    "Die Rissbreite. Wie die Last auf die Lagerplatte kommt, und eine Kraft quer zur Konsole.":
+        (
+            "[Rissbreite:Le]. Comment [Last:le] arrive sur [Lagerplatte:le], et une force "
+            "perpendiculaire [Konsole:au]."),
+    (
+        "Die Strebe liegt flacher als 45°: das ist ein Kragarm, mit Biegung und Querkraft zu "
+        "rechnen."):
+        (
+            "[Druckstrebe:Le] est plus plate que 45° : c’est [Kragarm:un], à calculer à "
+            "[Biegung:le] et à l’[Querkraft:sg]."),
+    "Die Stäbe des Zugbands haben nebeneinander keinen Platz: b muss mehr als {ab:.0f} mm sein.":
+        "[Stab:Les] [Zugband:du] n’ont pas la place côte à côte : b doit dépasser {ab:.0f} mm.",
+    (
+        "Die Stäbe des Zugbands liegen dicht: zwischen ihnen sind {ist:.0f} mm frei, es sollen "
+        "mindestens {ab:.0f} mm sein ({stelle})."):
+        (
+            "[Stab:Les] [Zugband:du] sont serrées : il y a {ist:.0f} mm de libre entre elles, il "
+            "en faudrait au moins {ab:.0f} mm ({stelle})."),
+    "Die Stäbe stehen hinten aus der Stütze: l_S darf höchstens {bis:.0f} mm sein.":
+        "[Stab:Les] ressortent à l’arrière [Stütze:du] : l_S doit être d’au plus {bis:.0f} mm.",
+    "Die Stütze ist mindestens so breit": "[Stütze:Le] est au moins aussi large",
+    (
+        "Die Stütze: ihr Moment aus der Last neben ihrer Achse, die Umlenkung des Zugbands in ihr "
+        "und ihre Bügel."):
+        (
+            "[Stütze:Le] : son [Moment:sg] dû à [Last:le] à côté de son [Achse:sg], la déviation "
+            "[Zugband:du] à l’intérieur et ses [Bügel:pl]."),
+    (
+        "Die liegenden Bügel, welche die Strebe zusammenhalten: üblich ist zusammen mindestens ein"
+        " Viertel des Zugbands, über die Höhe unter ihm verteilt."):
+        (
+            "Les [Bügel:pl] horizontaux qui maintiennent [Druckstrebe:le] : l’usage est un total "
+            "d’au moins un quart [Zugband:du], réparti sur la hauteur en dessous."),
+    "Druck gegen Widerstand der Strebe": "Compression contre [Widerstand:sg] [Druckstrebe:du]",
+    "Druck in der Strebe": "Compression dans [Druckstrebe:le]",
+    "Durchmesser der Stäbe des Zugbands": "Diamètre [Stab:des] [Zugband:du]",
+    (
+        "Eine Konsole {l_K:.0f} mm vor der Stütze, {h:.0f} mm hoch und {b:.0f} mm breit. V ist die"
+        " Last auf der Lagerplatte, nach unten positiv; N wirkt waagrecht an der Oberfläche der "
+        "Konsole."):
+        (
+            "[Konsole:Un] en saillie de {l_K:.0f} mm devant [Stütze:le], haute de {h:.0f} mm et "
+            "large de {b:.0f} mm. V est [Last:le] sur [Lagerplatte:le], positive vers le bas ; N "
+            "agit horizontalement à la surface [Konsole:du]."),
+    "Eine Kraft längs ohne Last ist hier nicht geprüft.":
+        "Une force longitudinale sans [Last:sg] n’est pas vérifiée ici.",
+    "Gleich hoch wie an der Stütze, wo sie unten nicht abgeschrägt ist":
+        "Aussi haute qu’à côté [Stütze:du] si le dessous n’est pas biseauté",
+    "Hebelarm der Last bis zur Mitte dieses Drucks":
+        "[Hebelarm:Sg] [Last:du] jusqu’au milieu de cette pression",
+    "Höhe an der Stütze": "Hauteur contre [Stütze:le]",
+    "Höhe der Konsole an der Stütze": "Hauteur [Konsole:du] contre [Stütze:le]",
+    "Höhe der Konsole vorn": "Hauteur [Konsole:du] à l’avant",
+    "Höhe vom Zugband bis unten": "Hauteur entre [Zugband:le] et le bas",
+    "Höhe vorn": "Hauteur à l’avant",
+    "Ihre Breite: im Knoten breitet sie sich 1 : 2 aus":
+        "Sa largeur : dans [Knoten:le], elle s’étale à 1 : 2",
+    "In der Richtung der Konsole": "Dans la direction [Konsole:du]",
+    "In einer Lage; eine liegende Schlaufe zählt als zwei":
+        "En une nappe ; une boucle horizontale compte pour deux",
+    "Lagerplatte": "[Lagerplatte:Sg]",
+    "Last gegen Widerstand": "[Last:Sg] contre [Widerstand:sg]",
+    "Last und Lagerplatte": "[Last:Sg] et [Lagerplatte:sg]",
+    "Länge der Lagerplatte, in der Richtung der Konsole":
+        "Longueur [Lagerplatte:du], dans la direction [Konsole:du]",
+    "Länge der Stäbe in der Stütze": "Longueur [Stab:des] dans [Stütze:le]",
+    "Länge in der Stütze": "Longueur dans [Stütze:le]",
+    "N zählt in beiden Richtungen als Zug von der Stütze weg.":
+        "N compte dans les deux sens comme une traction qui s’éloigne [Stütze:du].",
+    "Quer zur Konsole": "Perpendiculairement [Konsole:au]",
+    "Querschnitt des Zugbands": "Aire [Zugband:du]",
+    "Schräge Strebe": "[Druckstrebe:Sg] inclinée",
+    "So breit drückt die Strebe unten in die Stütze":
+        "Largeur sur laquelle [Druckstrebe:le] appuie en bas dans [Stütze:le]",
+    "Stahlspannung im Zugband": "[Spannung:Sg] de l’acier dans [Zugband:le]",
+    "Stäbe des Zugbands": "[Stab:Pl] [Zugband:du]",
+    "Verankerung des Zugbands": "[Verankerung:Sg] [Zugband:du]",
+    "Vom inneren Rand der Lagerplatte bis zum Ende der Stäbe":
+        "Du [Rand:sg] intérieur [Lagerplatte:du] au bout [Stab:des]",
+    "Von der Stütze bis zur Mitte der Lagerplatte": "[Stütze:Du] au milieu [Lagerplatte:du]",
+    "Vorn": "À l’avant",
+    "Vorn ist die Konsole höher als an der Stütze: h_v darf höchstens {bis:.0f} mm sein.":
+        (
+            "[Konsole:Le] est plus haute à l’avant que contre [Stütze:le] : h_v doit être d’au "
+            "plus {bis:.0f} mm."),
+    (
+        "Vorn ist die Konsole weniger als halb so hoch wie an der Stütze: die Strebe könnte unter "
+        "der Lagerplatte unten austreten."):
+        (
+            "À l’avant, [Konsole:le] a moins de la moitié de sa hauteur contre [Stütze:le] : "
+            "[Druckstrebe:le] pourrait sortir en bas sous [Lagerplatte:le]."),
+    "Waagrecht ab der Konsole, ohne das abgebogene Stück":
+        "À l’horizontale depuis [Konsole:le], sans la partie pliée",
+    "Was die Strebe trägt": "Ce que porte [Druckstrebe:le]",
+    "Was die Stäbe halten": "Ce que retiennent [Stab:les]",
+    "Wie weit die Konsole vor die Stütze steht":
+        "De combien [Konsole:le] dépasse devant [Stütze:le]",
+    "Winkel der Strebe gegen die Waagrechte": "Inclinaison [Druckstrebe:du] sur l’horizontale",
+    "Zug im Zugband, dazu die Kraft längs":
+        "Traction dans [Zugband:le], plus la force longitudinale",
+    "Zug im Zugband, wie dort hergeleitet": "Traction dans [Zugband:le], comme établie là",
+    "Zugband": "[Zugband:Sg]",
+    (
+        "bis zur Mitte der Lagerplatte. Verdreht sich der Träger darauf, steht die Last weiter "
+        "vorn: dann den grösseren Abstand eingeben"):
+        (
+            "jusqu’au milieu [Lagerplatte:du]. Si [Träger:le] tourne dessus, [Last:le] est plus en"
+            " avant : saisir alors la plus grande distance"),
+    "darunter braucht es liegende Bügel, zusammen etwa ein Viertel des Zugbands":
+        "en dessous, il faut des [Bügel:pl] horizontaux, au total environ un quart [Zugband:du]",
+    (
+        "die Kraft waagrecht, aus Reibung am Lager, Temperatur und Schwinden. Wo man sie nicht "
+        "kennt, rechnet man oft mit einem Fünftel der Last"):
+        (
+            "la force horizontale, due au frottement [Lager:au], à la température et au "
+            "[Schwinden:sg]. Si on ne la connaît pas, on prend souvent un cinquième [Last:du]"),
+    "die Last, nach unten positiv": "[Last:le], positive vers le bas",
+    (
+        "die Länge zählt ab der Konsole. Geht das Zugband auf der anderen Seite weiter, die ganze "
+        "Dicke der Stütze eingeben"):
+        (
+            "la longueur compte depuis [Konsole:le]. Si [Zugband:le] continue de l’autre côté, "
+            "saisir toute l’épaisseur [Stütze:du]"),
+    "in der Konsole": "dans [Konsole:le]",
+    "in der Stütze": "dans [Stütze:le]",
+    "je Kombination die Bemessungswerte auf der Lagerplatte":
+        "par combinaison, les [Bemessungswert:pl] sur [Lagerplatte:le]",
+    "je höher, desto steiler die Strebe und desto kleiner der Zug oben":
+        (
+            "plus elle est haute, plus [Druckstrebe:le] est raide et plus la traction en haut est "
+            "faible"),
+    (
+        "mit Haken sind sie auf beiden Seiten abgebogen. Eine liegende Schlaufe biegt auch ab und "
+        "zählt wie ein Haken"):
+        (
+            "avec crochets, elles sont pliées des deux côtés. Une boucle horizontale est pliée "
+            "aussi et compte comme un crochet"),
+    "oben in einer Lage. Eine liegende Schlaufe zählt als zwei Stäbe":
+        "en haut, en une nappe. Une boucle horizontale compte pour deux [Stab:pl]",
+    "unten darf sie abgeschrägt sein; vorn bleibt sie mindestens halb so hoch":
+        "le dessous peut être biseauté ; à l’avant, elle garde au moins la moitié de sa hauteur",
+    "wie lang und breit das Lager drückt, etwa ein Elastomer":
+        "sur quelle longueur et quelle largeur [Lager:le] appuie, par exemple un élastomère",
+    "Festigkeit der Strebe: Bewehrung quert sie schief":
+        "[Druckfestigkeit:Sg] dans [Druckstrebe:le] : une [Bewehrung:sg] la traverse en biais",
+    "Überdeckung des Zugbands, oben, zur Seite und vorn":
+        "[Betonüberdeckung:Sg] [Zugband:du], en haut, sur le côté et à l’avant",
+    "Beton an Beton: Fugen, Anschlüsse und kurze Konsolen":
+        "[Beton:Sg] contre [Beton:sg] : joints, raccords et [Konsole:pl]",
+    (
+        "Eine kurze Konsole an einer Stütze, mit einer Last auf einer Lagerplatte: eine schräge "
+        "Strebe und oben ein Zugband"):
+        (
+            "[Konsole:Un] sur [Stütze:un], avec [Last:un] sur [Lagerplatte:un] : une "
+            "[Druckstrebe:sg] inclinée et, en haut, [Zugband:un]"),
+    (
+        "eine Konsole ist kurz, wo die Last näher an der Stütze steht, als die Konsole hoch ist. "
+        "Sonst ist sie ein Kragarm"):
+        (
+            "on parle de [Konsole:sg] si [Last:le] est plus près [Stütze:du] que ne l’est la "
+            "hauteur de l’élément. Sinon, c’est [Kragarm:un]"),
+    "Kurz": "Limite",
+    "Druck an der Lagerplatte": "Pression contre [Lagerplatte:le]",
+    "Was der Beton an der Lagerplatte trägt": "Ce que porte [Beton:le] contre [Lagerplatte:le]",
+    "So hoch drückt sie am anderen Ende waagrecht":
+        "Hauteur sur laquelle elle appuie horizontalement à l’autre bout",
+    "Dicke der Strebe an der Lagerplatte, das Zugband in der Mitte des Knotens":
+        (
+            "Épaisseur [Druckstrebe:du] contre [Lagerplatte:le], avec [Zugband:le] au milieu "
+            "[Knoten:du]"),
+    "Festigkeit an der Lagerplatte: das Zugband quert den Druck rechtwinklig":
+        (
+            "[Druckfestigkeit:Sg] contre [Lagerplatte:le] : [Zugband:le] traverse la compression "
+            "perpendiculairement"),
+    "Die Last hebt ab: das ist hier nicht geprüft.":
+        "[Last:Le] se soulève : cela n’est pas vérifié ici.",
+    "Zu niedrig oder zu schmal: die Strebe findet kein Gleichgewicht.":
+        "Trop bas ou trop étroit : [Druckstrebe:le] ne trouve pas d’[Gleichgewicht:sg].",
 }

@@ -308,6 +308,14 @@ WOERTER: Dict[str, Wort] = {
         "column base", "column bases", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch (EN 1993-1-8: column bases)"),
+    "Konsole": Wort(
+        "corbel", "corbels", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen"),
+    "Zugband": Wort(
+        "tie", "ties", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen"),
     "Lagerplatte": Wort(
         "bearing plate", "bearing plates", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

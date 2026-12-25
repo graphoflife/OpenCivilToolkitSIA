@@ -1,5 +1,5 @@
 ---
-erzeugt: 113d69a31630
+erzeugt: ee48de04bcff
 art: modul
 tags: [modul]
 ---
@@ -138,7 +138,6 @@ def fall(self, e, p, w, b, wirkung: Fugenwirkung) -> Fallausgang
 ## Konstanten
 
 - `REFERENZ_BEIWERTE = 'SIA 262:2025, 4.3.4.3.1'`
-- `REFERENZ_HAKEN = 'SIA 262:2025, 5.2.5.8'`
 - `PLASTISCH = 1.2` – Um so viel mehr hält ein Stoss, wo der Stahl fliessen könnte (SIA 262:2025, 5.2.6.6).
 - `X_BIS = 0.5` – Weiter reicht die gedrückte Zone nie, bezogen auf d_s: so ziehen die Stäbe, bis sie fliessen.
 - `NACHWEISE = (Fugenmoment, Fugenschub, Stabverankerung)` – Die Nachweise in einer Fuge, in der Folge ihrer Herleitung.
@@ -176,7 +175,6 @@ def fall(self, e, p, w, b, wirkung: Fugenwirkung) -> Fallausgang
 - [[Stahlquerschnitt einer Lage]] · `lage_schreiben`
 - [[Stahlquerschnitt zweier Lagen]] · `Fugenschub._druck`
 - [[Stahlspannung am Stoss, wo der Stahl fliessen kann]] · `Stabverankerung._oben`
-- [[Verankerungslänge mit Endhaken]] · `Stabverankerung._unten`
 - [[Zug der Stäbe aus Moment und Normalkraft in einer Fuge]] · `Fugenschub._druck`
 - [[Zug einer Lage in einer offenen Fuge]] · `Fugenmoment._zug`
 - [[Zug einer Lage neben der gedrückten Zone]] · `Fugenmoment._moment`

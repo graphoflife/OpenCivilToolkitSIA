@@ -1579,8 +1579,7 @@ SAETZE: Dict[str, str] = {
         "Dieselbe Wand mit «Zug nur waagrecht und senkrecht»: Zugstäbe liegen wie eine Bewehrung, "
         "hier im Raster von 0.5 m. Dann «Fachwerk suchen»."):
         (
-            "La même [Wand:sg] avec « Traction seulement horizontale et verticale » : les tirants "
-            "sont disposés comme [Bewehrung:un], ici avec une trame de 0.5 m. Puis « Chercher "
+            "La même [Wand:sg] avec « Traction seulement horizontale et verticale » : les [Zugband:pl] sont disposés comme [Bewehrung:un], ici avec une trame de 0.5 m. Puis « Chercher "
             "[Fachwerk:un] »."),
     "'{feld}' ist keine Zahl": "« {feld} » n’est pas un nombre",
     "bleibt, solange noch darauf zeigt: {verweise}.":
@@ -2882,4 +2881,17 @@ SAETZE: Dict[str, str] = {
     "Träger auf der Wand": "[Träger:Sg] sur [Wand:le]",
     "Kleine Lagerplatte am Rand": "Petite [Lagerplatte:sg] [Rand:au]",
     "Randabstand a_R": "Distance [Rand:au] a_R",
+    "Abstand der Last a_c": "Distance [Last:du] a_c",
+    "Auskragung l_K": "Saillie l_K",
+    "Breite b_P": "Largeur b_P",
+    "Dicke der Stütze h_S": "Épaisseur [Stütze:du] h_S",
+    "Hohe Konsole, gerade Stäbe": "[Konsole:Sg] haute, [Stab:pl] droites",
+    "Höhe vorn h_v": "Hauteur à l’avant h_v",
+    "Konsole an der Stütze": "[Konsole:Sg] sur [Stütze:le]",
+    "Last vor der Konsole": "[Last:Sg] devant [Konsole:le]",
+    "Länge in der Stütze l_S": "Longueur dans [Stütze:le] l_S",
+    "Länge l_P": "Longueur l_P",
+    "Zu niedrige Konsole": "[Konsole:Sg] trop basse",
+    "Zu schwache Konsole": "[Konsole:Sg] trop faible",
+    "Nur Wind": "[Wind:Sg] seul",
 }

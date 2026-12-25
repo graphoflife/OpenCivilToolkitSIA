@@ -1,6 +1,6 @@
 # Beispiel
 
-873 calculs effectués, 1045 valeurs déterminées.
+890 calculs effectués, 1061 valeurs déterminées.
 
 ## Développement
 
@@ -14707,6 +14707,384 @@ $$
 \alpha_{V,\text{GZT}} = \frac{H_{Rd}}{H_{Ed}} = \frac{20\,\mathrm{kN}}{5\,\mathrm{kN}} = 4.00 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Console : Console courte sur la colonne
+
+**De combien la console courte dépasse devant la colonne**
+
+$$
+l_K = 300\,\mathrm{mm}
+$$
+
+**Hauteur de la console courte contre la colonne**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Hauteur de la console courte à l’avant**
+
+$$
+h_v = 250\,\mathrm{mm}
+$$
+
+**Largeur de la console courte**
+
+$$
+b = 300\,\mathrm{mm}
+$$
+
+**Épaisseur de la colonne, dans la direction de la console courte**
+
+$$
+h_S = 400\,\mathrm{mm}
+$$
+
+**Distance entre la charge et la colonne**
+
+$$
+a_c = 150\,\mathrm{mm}
+$$
+
+**Longueur de la plaque d’appui, dans la direction de la console courte**
+
+$$
+l_P = 150\,\mathrm{mm}
+$$
+
+**Largeur de la plaque d’appui, perpendiculairement à la console courte**
+
+$$
+b_P = 200\,\mathrm{mm}
+$$
+
+**Barres du tirant**
+
+$$
+n = 4
+$$
+
+**Diamètre des barres du tirant**
+
+$$
+\varnothing = 14\,\mathrm{mm}
+$$
+
+**Enrobage du tirant, en haut, sur le côté et à l’avant**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Longueur des barres dans la colonne**
+
+$$
+l_S = 350\,\mathrm{mm}
+$$
+
+#### Forme
+
+Une console courte en saillie de 300 mm devant la colonne, haute de 400 mm et large de 300 mm. V est la charge sur la plaque d’appui, positive vers le bas ; N agit horizontalement à la surface de la console courte.
+
+**Hauteur entre le tirant et le bas**
+
+$$
+d = h - c - \frac{\varnothing}{2} = 400\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 358\,\mathrm{mm}
+$$
+
+> **Hypothèse:** La charge descend dans la colonne par une bielle inclinée ; en haut, le tirant la retient.
+
+> **Hypothèse:** N compte dans les deux sens comme une traction qui s’éloigne de la colonne.
+
+> **Hypothèse:** Le tirant est en haut et a une adhérence moyenne.
+
+#### Non vérifié
+
+La colonne : son moment dû à la charge à côté de son axe, la déviation du tirant à l’intérieur et ses étriers.
+
+Les étriers horizontaux qui maintiennent la bielle : l’usage est un total d’au moins un quart du tirant, réparti sur la hauteur en dessous.
+
+L’éclatement du coin devant la plaque d’appui et, là où les barres sont pliées, le béton à l’intérieur du pli.
+
+L’ouverture des fissures. Comment la charge arrive sur la plaque d’appui, et une force perpendiculaire à la console courte.
+
+Fatigue, séisme et incendie.
+
+### Pression contre la plaque d’appui
+
+#### Pression contre la plaque d’appui – GZT
+
+**Résistance à la compression contre la plaque d’appui : le tirant traverse la compression perpendiculairement** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,L} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que porte le béton contre la plaque d’appui**
+
+$$
+F_{Rd} = l_P \cdot b_P \cdot f_{c,L} = 150\,\mathrm{mm} \cdot 200\,\mathrm{mm} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} = 480\,\mathrm{kN}
+$$
+
+**Charge contre résistance**
+
+$$
+F_{Ed} = 250\,\mathrm{kN} \quad \le \quad F_{Rd} = 480\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{F_{Rd}}{F_{Ed}} = \frac{480\,\mathrm{kN}}{250\,\mathrm{kN}} = 1.92 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Bielle inclinée
+
+#### Bielle inclinée – GZT
+
+**Résistance à la compression dans la bielle : une armature la traverse en biais** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Largeur sur laquelle la bielle appuie en bas dans la colonne** *(par défaut)*
+
+$$
+a_1 = \frac{F_{Ed}}{b \cdot f_{c,S}} = \frac{250\,\mathrm{kN}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}} = 75.8\,\mathrm{mm}
+$$
+
+**Bras de levier de la charge jusqu’au milieu de cette pression** *(par défaut)*
+
+$$
+\begin{aligned}
+  a &= a_c + \frac{a_1}{2} + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 150\,\mathrm{mm} + \frac{75.8\,\mathrm{mm}}{2} + \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right) \cdot \frac{50\,\mathrm{kN}}{250\,\mathrm{kN}} \\
+  &= 196.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Hauteur sur laquelle elle appuie horizontalement à l’autre bout** *(par défaut)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 358\,\mathrm{mm} - \sqrt{\left(358\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 250\,\mathrm{kN} \cdot 196.3\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 44.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Bras de levier des forces intérieures** *(par défaut)*
+
+$$
+z = d - \frac{y}{2} = 358\,\mathrm{mm} - \frac{44.3\,\mathrm{mm}}{2} = 335.9\,\mathrm{mm}
+$$
+
+**Inclinaison de la bielle sur l’horizontale**
+
+$$
+\theta = \arctan\left[\frac{z}{a}\right] = \arctan\left[\frac{335.9\,\mathrm{mm}}{196.3\,\mathrm{mm}}\right] = 59.7{}^{\circ}
+$$
+
+**Compression dans la bielle**
+
+$$
+D_{Ed} = \frac{F_{Ed}}{\sin \theta} = \frac{250\,\mathrm{kN}}{\sin 59.7{}^{\circ}} = 289.6\,\mathrm{kN}
+$$
+
+**Épaisseur de la bielle contre la plaque d’appui, avec le tirant au milieu du nœud** *(par défaut)*
+
+$$
+\begin{aligned}
+  w_S &= l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta \\
+  &= 150\,\mathrm{mm} \cdot \sin 59.7{}^{\circ} + 2 \cdot \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right) \cdot \cos 59.7{}^{\circ} \\
+  &= 171.9\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Sa largeur : dans le nœud, elle s’étale à 1 : 2** *(par défaut)*
+
+$$
+\begin{aligned}
+  b_S &= \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right] \\
+  &= \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right)\right] \\
+  &= 284\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Ce que porte la bielle** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = w_S \cdot b_S \cdot f_{c,S} = 171.9\,\mathrm{mm} \cdot 284\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} = 537\,\mathrm{kN}
+$$
+
+**Compression contre résistance de la bielle**
+
+$$
+D_{Ed} = 289.6\,\mathrm{kN} \quad \le \quad D_{Rd} = 537\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{D,\text{GZT}} = \frac{D_{Rd}}{D_{Ed}} = \frac{537\,\mathrm{kN}}{289.6\,\mathrm{kN}} = 1.85 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Tirant
+
+#### Tirant – GZT
+
+**Résistance à la compression dans la bielle : une armature la traverse en biais** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Largeur sur laquelle la bielle appuie en bas dans la colonne** *(par défaut)*
+
+$$
+a_1 = \frac{F_{Ed}}{b \cdot f_{c,S}} = \frac{250\,\mathrm{kN}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}} = 75.8\,\mathrm{mm}
+$$
+
+**Bras de levier de la charge jusqu’au milieu de cette pression** *(par défaut)*
+
+$$
+\begin{aligned}
+  a &= a_c + \frac{a_1}{2} + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 150\,\mathrm{mm} + \frac{75.8\,\mathrm{mm}}{2} + \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right) \cdot \frac{50\,\mathrm{kN}}{250\,\mathrm{kN}} \\
+  &= 196.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Hauteur sur laquelle elle appuie horizontalement à l’autre bout** *(par défaut)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 358\,\mathrm{mm} - \sqrt{\left(358\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 250\,\mathrm{kN} \cdot 196.3\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 44.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Bras de levier des forces intérieures** *(par défaut)*
+
+$$
+z = d - \frac{y}{2} = 358\,\mathrm{mm} - \frac{44.3\,\mathrm{mm}}{2} = 335.9\,\mathrm{mm}
+$$
+
+**Traction dans le tirant, plus la force longitudinale** *(par défaut)*
+
+$$
+\begin{aligned}
+  T_{Ed} &= F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed} \\
+  &= 250\,\mathrm{kN} \cdot \max\left[\frac{196.3\,\mathrm{mm}}{335.9\,\mathrm{mm}};\ 0.4\right] + 50\,\mathrm{kN} \\
+  &= 196.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Aire du tirant**
+
+$$
+A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**Ce que retiennent les barres**
+
+$$
+T_{Rd} = A_s \cdot f_{yd} = 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 267.7\,\mathrm{kN}
+$$
+
+**Traction contre résistance des barres**
+
+$$
+T_{Ed} = 196.1\,\mathrm{kN} \quad \le \quad T_{Rd} = 267.7\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{T,\text{GZT}} = \frac{T_{Rd}}{T_{Ed}} = \frac{267.7\,\mathrm{kN}}{196.1\,\mathrm{kN}} = 1.37 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Ancrage du tirant
+
+#### Ancrage du tirant – GZT
+
+**Traction dans le tirant, comme établie là**
+
+$$
+T_{Ed} = 196.1\,\mathrm{kN}
+$$
+
+**Contrainte de l’acier dans le tirant**
+
+$$
+\sigma_{sd} = \frac{T_{Ed}}{A_s} = \frac{196.1\,\mathrm{kN}}{616\,\mathrm{mm}^{2}} = 318\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Distance libre entre les barres**
+
+$$
+c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 4 \cdot 14\,\mathrm{mm}}{4 - 1} = 58\,\mathrm{mm}
+$$
+
+**Enrobage de calcul** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 58\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 14\,\mathrm{mm}\right] \\
+  &= 29\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Longueur d’ancrage d’une barre droite** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.2 \cdot 14 \cdot \left(\frac{318}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{14}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 14}{29}\right)^{1/2};\ 10 \cdot 14\right] \\
+  &= 363\,\mathrm{mm} \quad \left(\varnothing\ \text{en}\ \mathrm{mm},\ \sigma_{sd}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Avec un crochet au bout : 15 diamètres de moins** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+  &= \max\left[363\,\mathrm{mm} - 15 \cdot 14\,\mathrm{mm};\ 10 \cdot 14\,\mathrm{mm}\right] \\
+  &= 153\,\mathrm{mm}
+\end{aligned}
+$$
+
+##### Dans la console courte
+
+**Du bord intérieur de la plaque d’appui au bout des barres** *(par défaut)*
+
+$$
+l_{vorh} = l_K - a_c + \frac{l_P}{2} - c = 300\,\mathrm{mm} - 150\,\mathrm{mm} + \frac{150\,\mathrm{mm}}{2} - 35\,\mathrm{mm} = 190\,\mathrm{mm}
+$$
+
+**Longueur nécessaire contre longueur des barres**
+
+$$
+l_{b,h} = 153\,\mathrm{mm} \quad \le \quad l_{vorh} = 190\,\mathrm{mm}
+$$
+
+##### Dans la colonne
+
+**Longueur nécessaire contre longueur des barres**
+
+$$
+l_{b,h} = 153\,\mathrm{mm} \quad \le \quad l_S = 350\,\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{l,\text{GZT}} = \frac{l_{vorh}}{l_{b,h}} = \frac{190\,\mathrm{mm}}{153\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -22637,6 +23015,12 @@ $$
 F_{D,Rd} = \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot k_E
 $$
 
+**Hauteur entre le tirant et le bas**
+
+$$
+d = h - c - \frac{\varnothing}{2}
+$$
+
 ### Cisaillement des boulons
 
 **Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
@@ -23559,6 +23943,128 @@ $$
 
 $$
 H_{Rd} = \mu \cdot A_{Ed}
+$$
+
+### Pression contre la plaque d’appui
+
+**Résistance à la compression contre la plaque d’appui : le tirant traverse la compression perpendiculairement** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,L} = 0.8 \cdot f_{cd}
+$$
+
+**Ce que porte le béton contre la plaque d’appui**
+
+$$
+F_{Rd} = l_P \cdot b_P \cdot f_{c,L}
+$$
+
+### Bielle inclinée
+
+**Résistance à la compression dans la bielle : une armature la traverse en biais** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd}
+$$
+
+**Largeur sur laquelle la bielle appuie en bas dans la colonne** *(par défaut)*
+
+$$
+a_1 = \frac{F_{Ed}}{b \cdot f_{c,S}}
+$$
+
+**Bras de levier de la charge jusqu’au milieu de cette pression** *(par défaut)*
+
+$$
+a = a_c + \frac{a_1}{2} + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}}
+$$
+
+**Hauteur sur laquelle elle appuie horizontalement à l’autre bout** *(par défaut)*
+
+$$
+y = d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}}
+$$
+
+**Bras de levier des forces intérieures** *(par défaut)*
+
+$$
+z = d - \frac{y}{2}
+$$
+
+**Inclinaison de la bielle sur l’horizontale**
+
+$$
+\theta = \arctan\left[\frac{z}{a}\right]
+$$
+
+**Compression dans la bielle**
+
+$$
+D_{Ed} = \frac{F_{Ed}}{\sin \theta}
+$$
+
+**Épaisseur de la bielle contre la plaque d’appui, avec le tirant au milieu du nœud** *(par défaut)*
+
+$$
+w_S = l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta
+$$
+
+**Sa largeur : dans le nœud, elle s’étale à 1 : 2** *(par défaut)*
+
+$$
+b_S = \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right]
+$$
+
+**Ce que porte la bielle** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = w_S \cdot b_S \cdot f_{c,S}
+$$
+
+### Tirant
+
+**Traction dans le tirant, plus la force longitudinale** *(par défaut)*
+
+$$
+T_{Ed} = F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed}
+$$
+
+**Aire du tirant**
+
+$$
+A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4}
+$$
+
+**Ce que retiennent les barres**
+
+$$
+T_{Rd} = A_s \cdot f_{yd}
+$$
+
+### Ancrage du tirant
+
+**Contrainte de l’acier dans le tirant**
+
+$$
+\sigma_{sd} = \frac{T_{Ed}}{A_s}
+$$
+
+**Distance libre entre les barres**
+
+$$
+c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1}
+$$
+
+**Longueur d’ancrage d’une barre droite** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+l_{bd} = \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \quad \left(\varnothing\ \text{en}\ \mathrm{mm},\ \sigma_{sd}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**Du bord intérieur de la plaque d’appui au bout des barres** *(par défaut)*
+
+$$
+l_{vorh} = l_K - a_c + \frac{l_P}{2} - c
 $$
 
 ### Fondation
@@ -25297,6 +25803,27 @@ $$
 | Âme au-dessus de l’appui | GZT | $F_{D,Rd} = 376.7\,\mathrm{kN}$ | $A_{Ed} = 100.0\,\mathrm{kN}$ | $3.77$ |
 | Force le long de la poutre | GZT | $H_{Rd} = 20.0\,\mathrm{kN}$ | $H_{Ed} = 5.0\,\mathrm{kN}$ | $4.00$ |
 
+### Console courte sur la colonne
+
+**Données de l’assemblage**
+
+$$
+l_K = 300\,\mathrm{mm} \qquad h = 400\,\mathrm{mm} \qquad b = 300\,\mathrm{mm} \qquad a_c = 150\,\mathrm{mm} \qquad n = 4 \qquad \varnothing = 14\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $F_{Ed}\ [\mathrm{kN}]$ | $H_{Ed}\ [\mathrm{kN}]$ | $T_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $250.0$ | $50.0$ | $196.1$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Pression contre la plaque d’appui | GZT | $F_{Rd} = 480.0\,\mathrm{kN}$ | $F_{Ed} = 250.0\,\mathrm{kN}$ | $1.92$ |
+| Bielle inclinée | GZT | $D_{Rd} = 537.0\,\mathrm{kN}$ | $D_{Ed} = 289.6\,\mathrm{kN}$ | $1.85$ |
+| Tirant | GZT | $T_{Rd} = 267.7\,\mathrm{kN}$ | $T_{Ed} = 196.1\,\mathrm{kN}$ | $1.37$ |
+| Ancrage du tirant | GZT | $l_{vorh} = 190\,\mathrm{mm}$ | $l_{b,h} = 153\,\mathrm{mm}$ | $1.24$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -26479,6 +27006,22 @@ Toutes les vérifications effectuées sont satisfaites.
 | Épaisseur de la plaque d’appui | $t$ | $20$ | mm | Valeur par défaut |
 | Épaisseur du joint de mortier | $t_m$ | $20$ | mm | Valeur par défaut |
 | De combien la poutre se prolonge derrière la plaque d’appui | $ü$ | $0$ | mm | Valeur par défaut |
+| Diamètre des barres du tirant | $\varnothing$ | $14$ | mm | Valeur par défaut |
+| Distance entre la charge et la colonne | $a_c$ | $150$ | mm | Valeur par défaut |
+| Largeur de la console courte | $b$ | $300$ | mm | Valeur par défaut |
+| Largeur de la plaque d’appui, perpendiculairement à la console courte | $b_P$ | $200$ | mm | Valeur par défaut |
+| Enrobage du tirant, en haut, sur le côté et à l’avant | $c$ | $35$ | mm | Valeur par défaut |
+| Hauteur de la console courte contre la colonne | $h$ | $400$ | mm | Valeur par défaut |
+| Épaisseur de la colonne, dans la direction de la console courte | $h_S$ | $400$ | mm | Valeur par défaut |
+| Hauteur de la console courte à l’avant | $h_v$ | $250$ | mm | Valeur par défaut |
+| De combien la console courte dépasse devant la colonne | $l_K$ | $300$ | mm | Valeur par défaut |
+| Longueur de la plaque d’appui, dans la direction de la console courte | $l_P$ | $150$ | mm | Valeur par défaut |
+| Longueur des barres dans la colonne | $l_S$ | $350$ | mm | Valeur par défaut |
+| Barres du tirant | $n$ | $4$ |  | Valeur par défaut |
+| Degré de conformité Pression contre la plaque d’appui – GZT | $\alpha_{N,\text{GZT}}$ | $1.92$ |  | calculé |
+| Degré de conformité Bielle inclinée – GZT | $\alpha_{D,\text{GZT}}$ | $1.85$ |  | calculé |
+| Degré de conformité Tirant – GZT | $\alpha_{T,\text{GZT}}$ | $1.37$ |  | calculé |
+| Degré de conformité Ancrage du tirant – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | calculé |
 | Largeur du béton sous la colonne, dans la direction des ailes | $B$ | $1200$ | mm | Valeur par défaut |
 | Hauteur du béton sous la colonne | $H$ | $500$ | mm | Valeur par défaut |
 | Longueur du béton sous la colonne, dans la direction de l’âme | $L$ | $1200$ | mm | Valeur par défaut |

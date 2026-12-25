@@ -25,6 +25,7 @@ from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
 from opencivil.verbindungen.arten.holzauflager import Holzauflager
 from opencivil.verbindungen.arten.holzstuetze import Holzstuetze
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
+from opencivil.verbindungen.arten.konsole import Konsole
 from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
 from opencivil.verbindungen.arten.lochblech import Genagelt
 from opencivil.verbindungen.arten.nagelstoss import Nagelstoss
@@ -52,7 +53,7 @@ class Paarung(Wahl):
     HOLZ_HOLZ = ("holz_holz", T("Holz–Holz"), T("Zwei Hölzer, ohne Bleche dazwischen"))
     STAHL_BETON = ("stahl_beton", T("Stahl–Beton"), T("Ein Bauteil aus Stahl auf oder an Beton"))
     HOLZ_BETON = ("holz_beton", T("Holz–Beton"), T("Ein Holz, das auf Beton steht oder liegt"))
-    BETON_BETON = ("beton_beton", T("Beton–Beton"), T("Beton, der an älteren Beton betoniert ist"))
+    BETON_BETON = ("beton_beton", T("Beton–Beton"), T("Beton an Beton: Fugen, Anschlüsse und kurze Konsolen"))
 
     @property
     def arten(self) -> "List[Verbindungsart]":
@@ -140,6 +141,9 @@ class Verbindungsart(Wahl):
     BEWEHRUNGSANSCHLUSS = ("bewehrungsanschluss", beschriftung(T("Bewehrungs­anschluss")),
                            T("Eine Wand auf ihrem Fundament: Stäbe, die unten verankert sind und oben mit der "
                              "Bewehrung übergreifen, für Druck, Zug, Querkraft und Moment"))
+    KONSOLE = ("konsole", beschriftung(T("Konsole")),
+               T("Eine kurze Konsole an einer Stütze, mit einer Last auf einer Lagerplatte: eine schräge Strebe "
+                 "und oben ein Zugband"))
 
     @property
     def paarung(self) -> Paarung:
@@ -168,7 +172,8 @@ class Verbindungsart(Wahl):
                 Verbindungsart.HOLZSTUETZE: Paarung.HOLZ_BETON,
                 Verbindungsart.SCHWELLE_BETON: Paarung.HOLZ_BETON,
                 Verbindungsart.BETONIERFUGE: Paarung.BETON_BETON,
-                Verbindungsart.BEWEHRUNGSANSCHLUSS: Paarung.BETON_BETON}[self]
+                Verbindungsart.BEWEHRUNGSANSCHLUSS: Paarung.BETON_BETON,
+                Verbindungsart.KONSOLE: Paarung.BETON_BETON}[self]
 
 
 #: Je Art ihre Klasse im Rechenwerk.
@@ -197,4 +202,5 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.HOLZSTUETZE: Holzstuetze,
                                                  Verbindungsart.SCHWELLE_BETON: SchwelleAufBeton,
                                                  Verbindungsart.BETONIERFUGE: Betonierfuge,
-                                                 Verbindungsart.BEWEHRUNGSANSCHLUSS: Bewehrungsanschluss}
+                                                 Verbindungsart.BEWEHRUNGSANSCHLUSS: Bewehrungsanschluss,
+                                                 Verbindungsart.KONSOLE: Konsole}

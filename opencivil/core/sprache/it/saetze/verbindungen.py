@@ -2395,7 +2395,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Beton:Sg] {oben} su {unten}, giunto spesso {d:.0f} mm. N, V e M valgono per una "
             "striscia di {b:.0f} mm, N a metà dello spessore."),
-    "Beton, der an älteren Beton betoniert ist": "[Beton:Sg] gettato contro [Beton:sg] più vecchio",
     "Beton–Beton": "[Beton:Sg]–[Beton:sg]",
     "Breite des Streifens, für den die Kräfte gelten":
         "Larghezza della striscia per cui valgono le forze",
@@ -4381,4 +4380,213 @@ SAETZE: Dict[str, str] = {
         (
             "accanto [Steg:al] [Flansch:il] e [Lagerplatte:il] si piegano via: più "
             "[Lagerplatte:il] è spessa, più preme in larghezza"),
+    "Abstand der Last": "Distanza [Last:del]",
+    "Abstand der Last von der Stütze": "Distanza tra [Last:il] e [Stütze:il]",
+    "Auskragung": "Sporgenza",
+    "Bis zu diesen Stäben, nicht bis zu den Bügeln":
+        "Fino a queste barre, non fino alle [Bügel:pl]",
+    "Breite der Konsole": "Larghezza [Konsole:del]",
+    "Breite der Lagerplatte, quer zur Konsole":
+        "Larghezza [Lagerplatte:del], perpendicolare [Konsole:al]",
+    (
+        "Das Abplatzen der Ecke vor der Lagerplatte, und wo die Stäbe abgebogen sind, der Beton in"
+        " der Biegung."):
+        (
+            "Il distacco dell’angolo davanti [Lagerplatte:al] e, dove le barre sono piegate, "
+            "[Beton:il] all’interno della piega."),
+    "Das Zugband liegt oben und hat mässigen Verbund.":
+        "[Zugband:Il] sta in alto e ha un’[Verbund:sg] discreta.",
+    "Dicke der Stütze": "Spessore [Stütze:del]",
+    "Dicke der Stütze, in der Richtung der Konsole":
+        "Spessore [Stütze:del], nella direzione [Konsole:del]",
+    "Die Konsole ist schmaler als die Lagerplatte: b muss mindestens {ab:.0f} mm sein.":
+        "[Konsole:Il] è più stretta [Lagerplatte:del]: b dev’essere almeno {ab:.0f} mm.",
+    "Die Lagerplatte reicht in die Stütze: a_c muss mindestens {ab:.0f} mm sein.":
+        "[Lagerplatte:Il] entra nel [Stütze:sg]: a_c dev’essere almeno {ab:.0f} mm.",
+    "Die Lagerplatte steht vorn über die Konsole vor: l_K muss mindestens {ab:.0f} mm sein.":
+        (
+            "[Lagerplatte:Il] sporge oltre il davanti [Konsole:del]: l_K dev’essere almeno "
+            "{ab:.0f} mm."),
+    "Die Last geht in einer schrägen Strebe nach unten in die Stütze, oben hält sie das Zugband.":
+        (
+            "[Last:Il] scende nel [Stütze:sg] lungo un [Druckstrebe:sg] inclinato; in alto lo "
+            "trattiene [Zugband:il]."),
+    "Die Rissbreite. Wie die Last auf die Lagerplatte kommt, und eine Kraft quer zur Konsole.":
+        (
+            "[Rissbreite:Il]. Come [Last:il] arriva sulla [Lagerplatte:sg], e una forza "
+            "perpendicolare [Konsole:al]."),
+    (
+        "Die Strebe liegt flacher als 45°: das ist ein Kragarm, mit Biegung und Querkraft zu "
+        "rechnen."):
+        (
+            "[Druckstrebe:Il] è più piatto di 45°: è [Kragarm:un], da dimensionare a [Biegung:sg] "
+            "e [Querkraft:sg]."),
+    "Die Stäbe des Zugbands haben nebeneinander keinen Platz: b muss mehr als {ab:.0f} mm sein.":
+        "Le barre [Zugband:del] non ci stanno affiancate: b dev’essere più di {ab:.0f} mm.",
+    (
+        "Die Stäbe des Zugbands liegen dicht: zwischen ihnen sind {ist:.0f} mm frei, es sollen "
+        "mindestens {ab:.0f} mm sein ({stelle})."):
+        (
+            "Le barre [Zugband:del] sono fitte: tra loro ci sono {ist:.0f} mm liberi, dovrebbero "
+            "essere almeno {ab:.0f} mm ({stelle})."),
+    "Die Stäbe stehen hinten aus der Stütze: l_S darf höchstens {bis:.0f} mm sein.":
+        "Le barre escono dietro [Stütze:il]: l_S può essere al massimo {bis:.0f} mm.",
+    "Die Stütze ist mindestens so breit": "[Stütze:Il] è largo almeno altrettanto",
+    (
+        "Die Stütze: ihr Moment aus der Last neben ihrer Achse, die Umlenkung des Zugbands in ihr "
+        "und ihre Bügel."):
+        (
+            "[Stütze:Il]: il suo [Moment:sg] dovuto [Last:al] accanto al suo [Achse:sg], la "
+            "deviazione [Zugband:del] al suo interno e le sue [Bügel:pl]."),
+    (
+        "Die liegenden Bügel, welche die Strebe zusammenhalten: üblich ist zusammen mindestens ein"
+        " Viertel des Zugbands, über die Höhe unter ihm verteilt."):
+        (
+            "Le [Bügel:pl] orizzontali che tengono insieme [Druckstrebe:il]: d’uso è un totale di "
+            "almeno un quarto [Zugband:del], distribuito sull’altezza sotto di esso."),
+    "Druck gegen Widerstand der Strebe": "Compressione contro [Widerstand:sg] [Druckstrebe:del]",
+    "Druck in der Strebe": "Compressione nel [Druckstrebe:sg]",
+    "Durchmesser der Stäbe des Zugbands": "Diametro delle barre [Zugband:del]",
+    (
+        "Eine Konsole {l_K:.0f} mm vor der Stütze, {h:.0f} mm hoch und {b:.0f} mm breit. V ist die"
+        " Last auf der Lagerplatte, nach unten positiv; N wirkt waagrecht an der Oberfläche der "
+        "Konsole."):
+        (
+            "[Konsole:Un] che sporge {l_K:.0f} mm dal [Stütze:sg], alta {h:.0f} mm e larga {b:.0f}"
+            " mm. V è [Last:il] sulla [Lagerplatte:sg], positivo verso il basso; N agisce in "
+            "orizzontale sulla superficie [Konsole:del]."),
+    "Eine Kraft längs ohne Last ist hier nicht geprüft.":
+        "Una forza longitudinale senza [Last:sg] qui non è verificata.",
+    "Gleich hoch wie an der Stütze, wo sie unten nicht abgeschrägt ist":
+        "Alta come vicino [Stütze:al], dove sotto non è smussata",
+    "Hebelarm der Last bis zur Mitte dieses Drucks":
+        "[Hebelarm:Sg] [Last:del] fino al centro di questa pressione",
+    "Höhe an der Stütze": "Altezza contro [Stütze:il]",
+    "Höhe der Konsole an der Stütze": "Altezza [Konsole:del] contro [Stütze:il]",
+    "Höhe der Konsole vorn": "Altezza [Konsole:del] davanti",
+    "Höhe vom Zugband bis unten": "Altezza tra [Zugband:il] e il fondo",
+    "Höhe vorn": "Altezza davanti",
+    "Ihre Breite: im Knoten breitet sie sich 1 : 2 aus":
+        "La sua larghezza: nel [Knoten:sg] si allarga 1 : 2",
+    "In der Richtung der Konsole": "Nella direzione [Konsole:del]",
+    "In einer Lage; eine liegende Schlaufe zählt als zwei":
+        "In uno strato; un’ansa orizzontale conta per due",
+    "Lagerplatte": "[Lagerplatte:Sg]",
+    "Last gegen Widerstand": "[Last:Sg] contro [Widerstand:sg]",
+    "Last und Lagerplatte": "[Last:Sg] e [Lagerplatte:sg]",
+    "Länge der Lagerplatte, in der Richtung der Konsole":
+        "Lunghezza [Lagerplatte:del], nella direzione [Konsole:del]",
+    "Länge der Stäbe in der Stütze": "Lunghezza delle barre nel [Stütze:sg]",
+    "Länge in der Stütze": "Lunghezza nel [Stütze:sg]",
+    "N zählt in beiden Richtungen als Zug von der Stütze weg.":
+        "N conta in entrambe le direzioni come una trazione che si allontana dal [Stütze:sg].",
+    "Quer zur Konsole": "Perpendicolare [Konsole:al]",
+    "Querschnitt des Zugbands": "Area [Zugband:del]",
+    "Schräge Strebe": "[Druckstrebe:Sg] inclinato",
+    "So breit drückt die Strebe unten in die Stütze":
+        "Larghezza su cui [Druckstrebe:il] preme in basso nel [Stütze:sg]",
+    "Stahlspannung im Zugband": "[Spannung:Sg] dell’acciaio nel [Zugband:sg]",
+    "Stäbe des Zugbands": "Barre [Zugband:del]",
+    "Verankerung des Zugbands": "[Verankerung:Sg] [Zugband:del]",
+    "Vom inneren Rand der Lagerplatte bis zum Ende der Stäbe":
+        "Dal [Rand:sg] interno [Lagerplatte:del] alla fine delle barre",
+    "Von der Stütze bis zur Mitte der Lagerplatte": "Dal [Stütze:sg] al centro [Lagerplatte:del]",
+    "Vorn": "Davanti",
+    "Vorn ist die Konsole höher als an der Stütze: h_v darf höchstens {bis:.0f} mm sein.":
+        (
+            "[Konsole:Il] è più alta davanti che contro [Stütze:il]: h_v può essere al massimo "
+            "{bis:.0f} mm."),
+    (
+        "Vorn ist die Konsole weniger als halb so hoch wie an der Stütze: die Strebe könnte unter "
+        "der Lagerplatte unten austreten."):
+        (
+            "Davanti [Konsole:il] è alta meno della metà che contro [Stütze:il]: [Druckstrebe:il] "
+            "potrebbe uscire in basso sotto [Lagerplatte:il]."),
+    "Waagrecht ab der Konsole, ohne das abgebogene Stück":
+        "In orizzontale [Konsole:dal], senza la parte piegata",
+    "Was die Strebe trägt": "Quanto porta [Druckstrebe:il]",
+    "Was die Stäbe halten": "Quanto trattengono le barre",
+    "Wie weit die Konsole vor die Stütze steht": "Di quanto [Konsole:il] sporge dal [Stütze:sg]",
+    "Winkel der Strebe gegen die Waagrechte": "Inclinazione [Druckstrebe:del] sull’orizzontale",
+    "Zug im Zugband, dazu die Kraft längs": "Trazione nel [Zugband:sg], più la forza longitudinale",
+    "Zug im Zugband, wie dort hergeleitet": "Trazione nel [Zugband:sg], come ricavata lì",
+    "Zugband": "[Zugband:Sg]",
+    (
+        "bis zur Mitte der Lagerplatte. Verdreht sich der Träger darauf, steht die Last weiter "
+        "vorn: dann den grösseren Abstand eingeben"):
+        (
+            "fino al centro [Lagerplatte:del]. Se [Träger:il] vi ruota sopra, [Last:il] sta più in"
+            " avanti: inserire allora la distanza maggiore"),
+    "darunter braucht es liegende Bügel, zusammen etwa ein Viertel des Zugbands":
+        "sotto servono [Bügel:pl] orizzontali, in totale circa un quarto [Zugband:del]",
+    "die Last, nach unten positiv": "[Last:il], positivo verso il basso",
+    (
+        "die Länge zählt ab der Konsole. Geht das Zugband auf der anderen Seite weiter, die ganze "
+        "Dicke der Stütze eingeben"):
+        (
+            "la lunghezza conta [Konsole:dal]. Se [Zugband:il] prosegue dall’altra parte, inserire"
+            " tutto lo spessore [Stütze:del]"),
+    "in der Konsole": "nella [Konsole:sg]",
+    "in der Stütze": "nel [Stütze:sg]",
+    "je Kombination die Bemessungswerte auf der Lagerplatte":
+        "per ogni combinazione i [Bemessungswert:pl] sulla [Lagerplatte:sg]",
+    "je höher, desto steiler die Strebe und desto kleiner der Zug oben":
+        "più è alta, più [Druckstrebe:il] è ripido e minore è la trazione in alto",
+    (
+        "mit Haken sind sie auf beiden Seiten abgebogen. Eine liegende Schlaufe biegt auch ab und "
+        "zählt wie ein Haken"):
+        (
+            "con uncini sono piegate da entrambe le parti. Anche un’ansa orizzontale è piegata e "
+            "conta come un uncino"),
+    "oben in einer Lage. Eine liegende Schlaufe zählt als zwei Stäbe":
+        "in alto in uno strato. Un’ansa orizzontale conta come due barre",
+    "unten darf sie abgeschrägt sein; vorn bleibt sie mindestens halb so hoch":
+        "sotto può essere smussata; davanti resta alta almeno la metà",
+    "wie lang und breit das Lager drückt, etwa ein Elastomer":
+        "su quale lunghezza e larghezza preme [Lager:il], per esempio un elastomero",
+    "Festigkeit der Strebe: Bewehrung quert sie schief":
+        "[Druckfestigkeit:Sg] nel [Druckstrebe:sg]: un’[Bewehrung:sg] lo attraversa in obliquo",
+    "Überdeckung des Zugbands, oben, zur Seite und vorn":
+        "[Betonüberdeckung:Sg] [Zugband:del], sopra, di lato e davanti",
+    "Das Zugband liegt zu tief: die Konsole muss höher sein, oder die Überdeckung kleiner.":
+        (
+            "[Zugband:Il] è troppo basso: [Konsole:il] dev’essere più alta, o "
+            "[Betonüberdeckung:il] più piccolo."),
+    (
+        "die Kraft waagrecht, aus Reibung am Lager, Temperatur und Schwinden. Wo man sie nicht "
+        "kennt, rechnet man oft mit einem Fünftel der Last"):
+        (
+            "la forza orizzontale, da attrito [Lager:al], temperatura e [Schwinden:sg]. Dove non "
+            "la si conosce, si prende spesso un quinto [Last:del]"),
+    "Beton an Beton: Fugen, Anschlüsse und kurze Konsolen":
+        "[Beton:Sg] su [Beton:sg]: giunti, collegamenti e [Konsole:pl] corte",
+    (
+        "Eine kurze Konsole an einer Stütze, mit einer Last auf einer Lagerplatte: eine schräge "
+        "Strebe und oben ein Zugband"):
+        (
+            "Una [Konsole:sg] corta su [Stütze:un], con [Last:un] su [Lagerplatte:un]: un "
+            "[Druckstrebe:sg] inclinato e in alto [Zugband:un]"),
+    (
+        "eine Konsole ist kurz, wo die Last näher an der Stütze steht, als die Konsole hoch ist. "
+        "Sonst ist sie ein Kragarm"):
+        (
+            "[Konsole:un] è corta dove [Last:il] sta più vicino [Stütze:al] dell’altezza "
+            "[Konsole:del]. Altrimenti è [Kragarm:un]"),
+    "Kurz": "Corta",
+    "Druck an der Lagerplatte": "Pressione contro [Lagerplatte:il]",
+    "Festigkeit an der Lagerplatte: das Zugband quert den Druck rechtwinklig":
+        (
+            "[Druckfestigkeit:Sg] contro [Lagerplatte:il]: [Zugband:il] attraversa la compressione"
+            " in perpendicolare"),
+    "Was der Beton an der Lagerplatte trägt": "Quanto porta [Beton:il] contro [Lagerplatte:il]",
+    "Die Last hebt ab: das ist hier nicht geprüft.":
+        "[Last:Il] si solleva: qui questo non è verificato.",
+    "So hoch drückt sie am anderen Ende waagrecht":
+        "Altezza su cui preme in orizzontale all’altra estremità",
+    "Dicke der Strebe an der Lagerplatte, das Zugband in der Mitte des Knotens":
+        (
+            "Spessore [Druckstrebe:del] contro [Lagerplatte:il], con [Zugband:il] a metà "
+            "[Knoten:del]"),
+    "Zu niedrig oder zu schmal: die Strebe findet kein Gleichgewicht.":
+        "Troppo basso o troppo stretto: [Druckstrebe:il] non trova [Gleichgewicht:sg].",
 }

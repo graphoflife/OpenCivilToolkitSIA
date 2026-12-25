@@ -31,7 +31,8 @@ Derselbe IPE 300, biegesteif an die HEA 200 geschweisst: Kehlnähte von 6 mm an 
 Flanschen und 4 mm am Steg, ohne Rippen und Stegbleche; sonst Rippen 90 × 10 und
 ein Blech von 130 × 8 mm.
 Ein Meter einer glatten Fuge von 250 mm Dicke mit ⌀12 alle 150 mm an beiden
-Seiten; als Anschluss einer Wand unten mit Haken, oben gestossen.
+Seiten; als Anschluss einer Wand unten mit Haken, oben gestossen. Eine Konsole von
+300 × 400 mm Höhe, 300 mm vor der Stütze, die Last 150 mm vor ihr, mit vier ⌀14.
 """
 
 from __future__ import annotations
@@ -49,7 +50,7 @@ from opencivil.projekt.felder import als_groesse, bereich, teil
 from opencivil.projekt.materialfelder import Wenn, materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name, naechster_name
-from opencivil.projekt.verbindung_beton import BetonierfugeEintrag, BewehrungsanschlussEintrag
+from opencivil.projekt.verbindung_beton import BetonierfugeEintrag, BewehrungsanschlussEintrag, KonsoleEintrag
 from opencivil.projekt.verbindung_fuss import EinspannungEintrag, StahlauflagerEintrag, StuetzenfussEintrag
 from opencivil.projekt.verbindung_holz_beton import HolzstuetzeEintrag, SchwelleBetonEintrag
 from opencivil.projekt.verbindung_holz import (
@@ -394,14 +395,15 @@ class VerbindungEintrag(BauteilEintrag):
         "art", Verbindungsart.STUETZENFUSS, Verbindungsart.EINSPANNUNG, Verbindungsart.STUETZENSTOSS))
     beton: str = materialfeld("beton", wirkt=wenn(
         "art", *Paarung.STAHL_BETON.arten, *Paarung.HOLZ_BETON.arten, *Paarung.BETON_BETON.arten))
-    beton_2: str = materialfeld("beton", wirkt=wenn("art", *Paarung.BETON_BETON.arten))
+    beton_2: str = materialfeld("beton", wirkt=wenn(
+        "art", Verbindungsart.BETONIERFUGE, Verbindungsart.BEWEHRUNGSANSCHLUSS))
     """Der zweite Beton: der neuere, über der Fuge."""
 
     betonstahl: str = materialfeld("betonstahl", wirkt=Wenn((
         {"art": (Verbindungsart.EINSPANNUNG,), "einspannung/verankerung": (Verankerung.STOSS,)},
         {"art": (Verbindungsart.BETONIERFUGE,), "betonierfuge/bewehrt": (True,)},
-        {"art": (Verbindungsart.BEWEHRUNGSANSCHLUSS,)})))
-    """Der Betonstahl der Stäbe: der Anker, wo sie gerippt sind, oder der durch eine Fuge."""
+        {"art": (Verbindungsart.BEWEHRUNGSANSCHLUSS, Verbindungsart.KONSOLE)})))
+    """Der Betonstahl der Stäbe: der Anker, wo sie gerippt sind, der durch eine Fuge, oder eines Zugbands."""
 
     fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T("Fahnenblech"))
     stirnplatte: StirnplatteEintrag = teil(StirnplatteEintrag, heisst=T("Kurze Stirnplatte"))
@@ -431,6 +433,7 @@ class VerbindungEintrag(BauteilEintrag):
     betonierfuge: BetonierfugeEintrag = teil(BetonierfugeEintrag, heisst=T("Betonierfuge"))
     bewehrungsanschluss: BewehrungsanschlussEintrag = teil(BewehrungsanschlussEintrag,
                                                            heisst=T("Bewehrungsanschluss"))
+    konsole: KonsoleEintrag = teil(KonsoleEintrag, heisst=T("Konsole"))
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 

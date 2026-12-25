@@ -1,6 +1,6 @@
 # Beispiel
 
-873 calculations carried out, 1045 values determined.
+890 calculations carried out, 1061 values determined.
 
 ## Derivation
 
@@ -14707,6 +14707,384 @@ $$
 \alpha_{V,\text{GZT}} = \frac{H_{Rd}}{H_{Ed}} = \frac{20\,\mathrm{kN}}{5\,\mathrm{kN}} = 4.00 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Console: Corbel on the column
+
+**How far the corbel sticks out from the column**
+
+$$
+l_K = 300\,\mathrm{mm}
+$$
+
+**Depth of the corbel at the column**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Depth of the corbel at the front**
+
+$$
+h_v = 250\,\mathrm{mm}
+$$
+
+**Width of the corbel**
+
+$$
+b = 300\,\mathrm{mm}
+$$
+
+**Thickness of the column, in the direction of the corbel**
+
+$$
+h_S = 400\,\mathrm{mm}
+$$
+
+**Distance of the load from the column**
+
+$$
+a_c = 150\,\mathrm{mm}
+$$
+
+**Length of the bearing plate, in the direction of the corbel**
+
+$$
+l_P = 150\,\mathrm{mm}
+$$
+
+**Width of the bearing plate, across the corbel**
+
+$$
+b_P = 200\,\mathrm{mm}
+$$
+
+**Bars of the tie**
+
+$$
+n = 4
+$$
+
+**Diameter of the bars of the tie**
+
+$$
+\varnothing = 14\,\mathrm{mm}
+$$
+
+**Cover of the tie, at the top, side and front**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Length of the bars in the column**
+
+$$
+l_S = 350\,\mathrm{mm}
+$$
+
+#### Shape
+
+A corbel projecting 300 mm from the column, 400 mm deep and 300 mm wide. V is the load on the bearing plate, positive downwards; N acts horizontally at the surface of the corbel.
+
+**Depth from the tie to the bottom**
+
+$$
+d = h - c - \frac{\varnothing}{2} = 400\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 358\,\mathrm{mm}
+$$
+
+> **Assumption:** The load goes down into the column through an inclined strut; at the top the tie holds it.
+
+> **Assumption:** N counts in both directions as a pull away from the column.
+
+> **Assumption:** The tie lies at the top and has moderate bond.
+
+#### Not verified
+
+The column: its moment from the load beside its axis, how the tie is turned inside it, and its stirrups.
+
+The horizontal stirrups that hold the strut together: usual is a total of at least a quarter of the tie, spread over the depth below it.
+
+The spalling of the corner in front of the bearing plate and, where the bars are bent, the concrete inside the bend.
+
+The crack width. How the load gets onto the bearing plate, and a force across the corbel.
+
+Fatigue, earthquake and fire.
+
+### Pressure at the bearing plate
+
+#### Pressure at the bearing plate – GZT
+
+**Strength at the bearing plate: the tie crosses the compression at a right angle** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,L} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the concrete at the bearing plate carries**
+
+$$
+F_{Rd} = l_P \cdot b_P \cdot f_{c,L} = 150\,\mathrm{mm} \cdot 200\,\mathrm{mm} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} = 480\,\mathrm{kN}
+$$
+
+**Load against resistance**
+
+$$
+F_{Ed} = 250\,\mathrm{kN} \quad \le \quad F_{Rd} = 480\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{F_{Rd}}{F_{Ed}} = \frac{480\,\mathrm{kN}}{250\,\mathrm{kN}} = 1.92 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Inclined strut
+
+#### Inclined strut – GZT
+
+**Strength of the strut: reinforcement crosses it obliquely** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**This wide the strut presses into the column at the bottom** *(by default)*
+
+$$
+a_1 = \frac{F_{Ed}}{b \cdot f_{c,S}} = \frac{250\,\mathrm{kN}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}} = 75.8\,\mathrm{mm}
+$$
+
+**Lever arm of the load to the middle of this pressure** *(by default)*
+
+$$
+\begin{aligned}
+  a &= a_c + \frac{a_1}{2} + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 150\,\mathrm{mm} + \frac{75.8\,\mathrm{mm}}{2} + \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right) \cdot \frac{50\,\mathrm{kN}}{250\,\mathrm{kN}} \\
+  &= 196.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**This deep it presses horizontally at the other end** *(by default)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 358\,\mathrm{mm} - \sqrt{\left(358\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 250\,\mathrm{kN} \cdot 196.3\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 44.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Lever arm of the internal forces** *(by default)*
+
+$$
+z = d - \frac{y}{2} = 358\,\mathrm{mm} - \frac{44.3\,\mathrm{mm}}{2} = 335.9\,\mathrm{mm}
+$$
+
+**Inclination of the strut to the horizontal**
+
+$$
+\theta = \arctan\left[\frac{z}{a}\right] = \arctan\left[\frac{335.9\,\mathrm{mm}}{196.3\,\mathrm{mm}}\right] = 59.7{}^{\circ}
+$$
+
+**Compression in the strut**
+
+$$
+D_{Ed} = \frac{F_{Ed}}{\sin \theta} = \frac{250\,\mathrm{kN}}{\sin 59.7{}^{\circ}} = 289.6\,\mathrm{kN}
+$$
+
+**Thickness of the strut at the bearing plate, with the tie in the middle of the node** *(by default)*
+
+$$
+\begin{aligned}
+  w_S &= l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta \\
+  &= 150\,\mathrm{mm} \cdot \sin 59.7{}^{\circ} + 2 \cdot \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right) \cdot \cos 59.7{}^{\circ} \\
+  &= 171.9\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Its width: in the node it spreads 1 : 2** *(by default)*
+
+$$
+\begin{aligned}
+  b_S &= \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right] \\
+  &= \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right)\right] \\
+  &= 284\,\mathrm{mm}
+\end{aligned}
+$$
+
+**What the strut carries** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = w_S \cdot b_S \cdot f_{c,S} = 171.9\,\mathrm{mm} \cdot 284\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} = 537\,\mathrm{kN}
+$$
+
+**Compression against resistance of the strut**
+
+$$
+D_{Ed} = 289.6\,\mathrm{kN} \quad \le \quad D_{Rd} = 537\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{D,\text{GZT}} = \frac{D_{Rd}}{D_{Ed}} = \frac{537\,\mathrm{kN}}{289.6\,\mathrm{kN}} = 1.85 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Tie
+
+#### Tie – GZT
+
+**Strength of the strut: reinforcement crosses it obliquely** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**This wide the strut presses into the column at the bottom** *(by default)*
+
+$$
+a_1 = \frac{F_{Ed}}{b \cdot f_{c,S}} = \frac{250\,\mathrm{kN}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}} = 75.8\,\mathrm{mm}
+$$
+
+**Lever arm of the load to the middle of this pressure** *(by default)*
+
+$$
+\begin{aligned}
+  a &= a_c + \frac{a_1}{2} + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 150\,\mathrm{mm} + \frac{75.8\,\mathrm{mm}}{2} + \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right) \cdot \frac{50\,\mathrm{kN}}{250\,\mathrm{kN}} \\
+  &= 196.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**This deep it presses horizontally at the other end** *(by default)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 358\,\mathrm{mm} - \sqrt{\left(358\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 250\,\mathrm{kN} \cdot 196.3\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 44.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Lever arm of the internal forces** *(by default)*
+
+$$
+z = d - \frac{y}{2} = 358\,\mathrm{mm} - \frac{44.3\,\mathrm{mm}}{2} = 335.9\,\mathrm{mm}
+$$
+
+**Tension in the tie, plus the force along** *(by default)*
+
+$$
+\begin{aligned}
+  T_{Ed} &= F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed} \\
+  &= 250\,\mathrm{kN} \cdot \max\left[\frac{196.3\,\mathrm{mm}}{335.9\,\mathrm{mm}};\ 0.4\right] + 50\,\mathrm{kN} \\
+  &= 196.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Area of the tie**
+
+$$
+A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**What the bars hold**
+
+$$
+T_{Rd} = A_s \cdot f_{yd} = 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 267.7\,\mathrm{kN}
+$$
+
+**Tension against resistance of the bars**
+
+$$
+T_{Ed} = 196.1\,\mathrm{kN} \quad \le \quad T_{Rd} = 267.7\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{T,\text{GZT}} = \frac{T_{Rd}}{T_{Ed}} = \frac{267.7\,\mathrm{kN}}{196.1\,\mathrm{kN}} = 1.37 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Anchorage of the tie
+
+#### Anchorage of the tie – GZT
+
+**Tension in the tie, as derived there**
+
+$$
+T_{Ed} = 196.1\,\mathrm{kN}
+$$
+
+**Steel stress in the tie**
+
+$$
+\sigma_{sd} = \frac{T_{Ed}}{A_s} = \frac{196.1\,\mathrm{kN}}{616\,\mathrm{mm}^{2}} = 318\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Clear spacing of the bars**
+
+$$
+c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 4 \cdot 14\,\mathrm{mm}}{4 - 1} = 58\,\mathrm{mm}
+$$
+
+**Calculated concrete cover** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 58\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 14\,\mathrm{mm}\right] \\
+  &= 29\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Anchorage length of a straight bar** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.2 \cdot 14 \cdot \left(\frac{318}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{14}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 14}{29}\right)^{1/2};\ 10 \cdot 14\right] \\
+  &= 363\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**With a hook at the end: 15 diameters shorter** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+  &= \max\left[363\,\mathrm{mm} - 15 \cdot 14\,\mathrm{mm};\ 10 \cdot 14\,\mathrm{mm}\right] \\
+  &= 153\,\mathrm{mm}
+\end{aligned}
+$$
+
+##### In the corbel
+
+**From the inner edge of the bearing plate to the end of the bars** *(by default)*
+
+$$
+l_{vorh} = l_K - a_c + \frac{l_P}{2} - c = 300\,\mathrm{mm} - 150\,\mathrm{mm} + \frac{150\,\mathrm{mm}}{2} - 35\,\mathrm{mm} = 190\,\mathrm{mm}
+$$
+
+**Required length against length of the bars**
+
+$$
+l_{b,h} = 153\,\mathrm{mm} \quad \le \quad l_{vorh} = 190\,\mathrm{mm}
+$$
+
+##### In the column
+
+**Required length against length of the bars**
+
+$$
+l_{b,h} = 153\,\mathrm{mm} \quad \le \quad l_S = 350\,\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{l,\text{GZT}} = \frac{l_{vorh}}{l_{b,h}} = \frac{190\,\mathrm{mm}}{153\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -22637,6 +23015,12 @@ $$
 F_{D,Rd} = \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot k_E
 $$
 
+**Depth from the tie to the bottom**
+
+$$
+d = h - c - \frac{\varnothing}{2}
+$$
+
 ### Shearing of the bolts
 
 **Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -23559,6 +23943,128 @@ $$
 
 $$
 H_{Rd} = \mu \cdot A_{Ed}
+$$
+
+### Pressure at the bearing plate
+
+**Strength at the bearing plate: the tie crosses the compression at a right angle** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,L} = 0.8 \cdot f_{cd}
+$$
+
+**What the concrete at the bearing plate carries**
+
+$$
+F_{Rd} = l_P \cdot b_P \cdot f_{c,L}
+$$
+
+### Inclined strut
+
+**Strength of the strut: reinforcement crosses it obliquely** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd}
+$$
+
+**This wide the strut presses into the column at the bottom** *(by default)*
+
+$$
+a_1 = \frac{F_{Ed}}{b \cdot f_{c,S}}
+$$
+
+**Lever arm of the load to the middle of this pressure** *(by default)*
+
+$$
+a = a_c + \frac{a_1}{2} + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}}
+$$
+
+**This deep it presses horizontally at the other end** *(by default)*
+
+$$
+y = d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}}
+$$
+
+**Lever arm of the internal forces** *(by default)*
+
+$$
+z = d - \frac{y}{2}
+$$
+
+**Inclination of the strut to the horizontal**
+
+$$
+\theta = \arctan\left[\frac{z}{a}\right]
+$$
+
+**Compression in the strut**
+
+$$
+D_{Ed} = \frac{F_{Ed}}{\sin \theta}
+$$
+
+**Thickness of the strut at the bearing plate, with the tie in the middle of the node** *(by default)*
+
+$$
+w_S = l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta
+$$
+
+**Its width: in the node it spreads 1 : 2** *(by default)*
+
+$$
+b_S = \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right]
+$$
+
+**What the strut carries** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = w_S \cdot b_S \cdot f_{c,S}
+$$
+
+### Tie
+
+**Tension in the tie, plus the force along** *(by default)*
+
+$$
+T_{Ed} = F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed}
+$$
+
+**Area of the tie**
+
+$$
+A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4}
+$$
+
+**What the bars hold**
+
+$$
+T_{Rd} = A_s \cdot f_{yd}
+$$
+
+### Anchorage of the tie
+
+**Steel stress in the tie**
+
+$$
+\sigma_{sd} = \frac{T_{Ed}}{A_s}
+$$
+
+**Clear spacing of the bars**
+
+$$
+c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1}
+$$
+
+**Anchorage length of a straight bar** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+l_{bd} = \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**From the inner edge of the bearing plate to the end of the bars** *(by default)*
+
+$$
+l_{vorh} = l_K - a_c + \frac{l_P}{2} - c
 $$
 
 ### Foundation
@@ -25297,6 +25803,27 @@ $$
 | Web above the support | GZT | $F_{D,Rd} = 376.7\,\mathrm{kN}$ | $A_{Ed} = 100.0\,\mathrm{kN}$ | $3.77$ |
 | Force along the girder | GZT | $H_{Rd} = 20.0\,\mathrm{kN}$ | $H_{Ed} = 5.0\,\mathrm{kN}$ | $4.00$ |
 
+### Corbel on the column
+
+**Data for the connection**
+
+$$
+l_K = 300\,\mathrm{mm} \qquad h = 400\,\mathrm{mm} \qquad b = 300\,\mathrm{mm} \qquad a_c = 150\,\mathrm{mm} \qquad n = 4 \qquad \varnothing = 14\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $F_{Ed}\ [\mathrm{kN}]$ | $H_{Ed}\ [\mathrm{kN}]$ | $T_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $250.0$ | $50.0$ | $196.1$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Pressure at the bearing plate | GZT | $F_{Rd} = 480.0\,\mathrm{kN}$ | $F_{Ed} = 250.0\,\mathrm{kN}$ | $1.92$ |
+| Inclined strut | GZT | $D_{Rd} = 537.0\,\mathrm{kN}$ | $D_{Ed} = 289.6\,\mathrm{kN}$ | $1.85$ |
+| Tie | GZT | $T_{Rd} = 267.7\,\mathrm{kN}$ | $T_{Ed} = 196.1\,\mathrm{kN}$ | $1.37$ |
+| Anchorage of the tie | GZT | $l_{vorh} = 190\,\mathrm{mm}$ | $l_{b,h} = 153\,\mathrm{mm}$ | $1.24$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -26479,6 +27006,22 @@ All verifications performed are satisfied.
 | Thickness of the bearing plate | $t$ | $20$ | mm | Default |
 | Thickness of the mortar joint | $t_m$ | $20$ | mm | Default |
 | How far the girder continues behind the bearing plate | $ü$ | $0$ | mm | Default |
+| Diameter of the bars of the tie | $\varnothing$ | $14$ | mm | Default |
+| Distance of the load from the column | $a_c$ | $150$ | mm | Default |
+| Width of the corbel | $b$ | $300$ | mm | Default |
+| Width of the bearing plate, across the corbel | $b_P$ | $200$ | mm | Default |
+| Cover of the tie, at the top, side and front | $c$ | $35$ | mm | Default |
+| Depth of the corbel at the column | $h$ | $400$ | mm | Default |
+| Thickness of the column, in the direction of the corbel | $h_S$ | $400$ | mm | Default |
+| Depth of the corbel at the front | $h_v$ | $250$ | mm | Default |
+| How far the corbel sticks out from the column | $l_K$ | $300$ | mm | Default |
+| Length of the bearing plate, in the direction of the corbel | $l_P$ | $150$ | mm | Default |
+| Length of the bars in the column | $l_S$ | $350$ | mm | Default |
+| Bars of the tie | $n$ | $4$ |  | Default |
+| Degree of compliance Pressure at the bearing plate – GZT | $\alpha_{N,\text{GZT}}$ | $1.92$ |  | calculated |
+| Degree of compliance Inclined strut – GZT | $\alpha_{D,\text{GZT}}$ | $1.85$ |  | calculated |
+| Degree of compliance Tie – GZT | $\alpha_{T,\text{GZT}}$ | $1.37$ |  | calculated |
+| Degree of compliance Anchorage of the tie – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | calculated |
 | Width of the concrete under the column, in the direction of the flanges | $B$ | $1200$ | mm | Default |
 | Depth of the concrete under the column | $H$ | $500$ | mm | Default |
 | Length of the concrete under the column, in the direction of the web | $L$ | $1200$ | mm | Default |

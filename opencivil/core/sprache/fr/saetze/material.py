@@ -235,7 +235,7 @@ SAETZE: Dict[str, str] = {
         "Ein Zugglied aus {sorte} lässt SIA 265 nicht zu ({stelle}): mit Zug ist «{name}» hier "
         "eines."):
         (
-            "SIA 265 n’admet pas de tirant en {sorte} ({stelle}) : avec de la traction, « {name} »"
+            "SIA 265 n’admet pas de [Zugband:sg] en {sorte} ({stelle}) : avec de la traction, « {name} »"
             " en est un ici."),
     (
         "Nach Vorgabe, nicht nachgeschlagen: die Norm lässt den Druck fliessen, wo das Bauteil "

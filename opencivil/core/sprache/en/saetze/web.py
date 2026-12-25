@@ -684,4 +684,10 @@ SAETZE: Dict[str, str] = {
         (
             "Highlighted is the area that presses: it carries {N}. The [Steg:sg] above introduces "
             "{F}."),
+    (
+        "In der Ansicht zeigt die Linie, wie die Last in die Stütze geht; oben hält sie das "
+        "Zugband mit {A}. Die Bügel sind nicht gezeichnet."):
+        (
+            "In the elevation, the line shows how the [Last:sg] goes into the [Stütze:sg]; at the "
+            "top the [Zugband:sg] with {A} holds it. The [Bügel:pl] are not drawn."),
 }

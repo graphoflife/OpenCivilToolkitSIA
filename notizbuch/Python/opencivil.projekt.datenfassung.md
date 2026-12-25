@@ -1,5 +1,5 @@
 ---
-erzeugt: c01d93c32d37
+erzeugt: f1f2990df6d1
 art: modul
 tags: [modul]
 ---
@@ -532,6 +532,15 @@ def stahlauflager(roh: Any) -> Tuple[Any, List[str]]
 ```
 
 Der Uebergang zu den Traegern auf Beton (2026-12-25): eine Verbindung hat
+einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
+
+### konsole
+
+```python
+def konsole(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den Konsolen aus Beton (2026-12-25): eine Verbindung hat
 einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung

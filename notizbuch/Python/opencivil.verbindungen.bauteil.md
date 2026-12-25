@@ -1,5 +1,5 @@
 ---
-erzeugt: fa2cfa25a0a4
+erzeugt: 55f68a0f18b9
 art: modul
 tags: [modul]
 ---
@@ -65,8 +65,8 @@ Was die Prozedur einer Verbindung findet – ohne `bausteine`, wo die Masse nich
 - `form: Any`
 - `meldungen: List[str] = field(default_factory=list)` – Warum sie nicht rechnet.
 - `hinweise: List[str] = field(default_factory=list)`
-- `bausteine: Union[Auflager, Bausteine, Fuss, Fuge, Stoss, None] = None`
-- `wirkungen: Dict[str, Union[Auflagerkraefte, Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung, Stosskraefte]] = field(default_factory=dict)` – Je Kennung einer Kombination, was sie bewirkt.
+- `bausteine: Union[Auflager, Bausteine, Fuss, Fuge, Stabwerk, Stoss, None] = None`
+- `wirkungen: Dict[str, Union[Auflagerkraefte, Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung, Stabkraefte, Stosskraefte]] = field(default_factory=dict)` – Je Kennung einer Kombination, was sie bewirkt.
 - `je_blech: float = 1.0` – Welcher Teil der Kräfte im am stärksten belasteten Blech wirkt – eins, wo es nur eines gibt.
 - `biegt_den_steg: bool = False` – Ob das Gelenk so liegt, dass die Naht ein Moment in den Steg bringen muss.
 
@@ -209,6 +209,7 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.verbindungen.fuge]]
 - [[opencivil.verbindungen.fuss]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.stabwerk]]
 - [[opencivil.verbindungen.stoss]]
 
 ## Gebraucht von
@@ -230,6 +231,7 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.konsole]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.schwelle]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 87a724cb4c8f
+erzeugt: 87626067fdd0
 art: formel
 tags: [formel]
 normstelle: ["SIA 262:2025, 2.4.2.5, (4)", "SIA 262:2025, 2.4.2.5, (5); 4.2.3.1, Tabelle 10"]
@@ -64,6 +64,7 @@ $$
 - [[Zugkraft der Bewehrung]]
 - [[Zugwiderstand der Bewehrung]]
 - [[Zugwiderstand der Lage]]
+- [[Zugwiderstand eines Zugbands]]
 - [[Zulässige Stahlspannung]]
 
 ## Im Code

@@ -1,6 +1,6 @@
 # Beispiel
 
-873 Berechnungen ausgeführt, 1045 Werte bestimmt.
+890 Berechnungen ausgeführt, 1061 Werte bestimmt.
 
 ## Herleitung
 
@@ -14707,6 +14707,384 @@ $$
 \alpha_{V,\text{GZT}} = \frac{H_{Rd}}{H_{Ed}} = \frac{20\,\mathrm{kN}}{5\,\mathrm{kN}} = 4.00 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+### Konsole: Konsole an der Stütze
+
+**Wie weit die Konsole vor die Stütze steht**
+
+$$
+l_K = 300\,\mathrm{mm}
+$$
+
+**Höhe der Konsole an der Stütze**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Höhe der Konsole vorn**
+
+$$
+h_v = 250\,\mathrm{mm}
+$$
+
+**Breite der Konsole**
+
+$$
+b = 300\,\mathrm{mm}
+$$
+
+**Dicke der Stütze, in der Richtung der Konsole**
+
+$$
+h_S = 400\,\mathrm{mm}
+$$
+
+**Abstand der Last von der Stütze**
+
+$$
+a_c = 150\,\mathrm{mm}
+$$
+
+**Länge der Lagerplatte, in der Richtung der Konsole**
+
+$$
+l_P = 150\,\mathrm{mm}
+$$
+
+**Breite der Lagerplatte, quer zur Konsole**
+
+$$
+b_P = 200\,\mathrm{mm}
+$$
+
+**Stäbe des Zugbands**
+
+$$
+n = 4
+$$
+
+**Durchmesser der Stäbe des Zugbands**
+
+$$
+\varnothing = 14\,\mathrm{mm}
+$$
+
+**Überdeckung des Zugbands, oben, zur Seite und vorn**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Länge der Stäbe in der Stütze**
+
+$$
+l_S = 350\,\mathrm{mm}
+$$
+
+#### Form
+
+Eine Konsole 300 mm vor der Stütze, 400 mm hoch und 300 mm breit. V ist die Last auf der Lagerplatte, nach unten positiv; N wirkt waagrecht an der Oberfläche der Konsole.
+
+**Höhe vom Zugband bis unten**
+
+$$
+d = h - c - \frac{\varnothing}{2} = 400\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 358\,\mathrm{mm}
+$$
+
+> **Annahme:** Die Last geht in einer schrägen Strebe nach unten in die Stütze, oben hält sie das Zugband.
+
+> **Annahme:** N zählt in beiden Richtungen als Zug von der Stütze weg.
+
+> **Annahme:** Das Zugband liegt oben und hat mässigen Verbund.
+
+#### Nicht geprüft
+
+Die Stütze: ihr Moment aus der Last neben ihrer Achse, die Umlenkung des Zugbands in ihr und ihre Bügel.
+
+Die liegenden Bügel, welche die Strebe zusammenhalten: üblich ist zusammen mindestens ein Viertel des Zugbands, über die Höhe unter ihm verteilt.
+
+Das Abplatzen der Ecke vor der Lagerplatte, und wo die Stäbe abgebogen sind, der Beton in der Biegung.
+
+Die Rissbreite. Wie die Last auf die Lagerplatte kommt, und eine Kraft quer zur Konsole.
+
+Ermüdung, Erdbeben und Brand.
+
+### Druck an der Lagerplatte
+
+#### Druck an der Lagerplatte – GZT
+
+**Festigkeit an der Lagerplatte: das Zugband quert den Druck rechtwinklig** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,L} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was der Beton an der Lagerplatte trägt**
+
+$$
+F_{Rd} = l_P \cdot b_P \cdot f_{c,L} = 150\,\mathrm{mm} \cdot 200\,\mathrm{mm} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} = 480\,\mathrm{kN}
+$$
+
+**Last gegen Widerstand**
+
+$$
+F_{Ed} = 250\,\mathrm{kN} \quad \le \quad F_{Rd} = 480\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{F_{Rd}}{F_{Ed}} = \frac{480\,\mathrm{kN}}{250\,\mathrm{kN}} = 1.92 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Schräge Strebe
+
+#### Schräge Strebe – GZT
+
+**Festigkeit der Strebe: Bewehrung quert sie schief** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**So breit drückt die Strebe unten in die Stütze** *(nach Vorgabe)*
+
+$$
+a_1 = \frac{F_{Ed}}{b \cdot f_{c,S}} = \frac{250\,\mathrm{kN}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}} = 75.8\,\mathrm{mm}
+$$
+
+**Hebelarm der Last bis zur Mitte dieses Drucks** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  a &= a_c + \frac{a_1}{2} + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 150\,\mathrm{mm} + \frac{75.8\,\mathrm{mm}}{2} + \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right) \cdot \frac{50\,\mathrm{kN}}{250\,\mathrm{kN}} \\
+  &= 196.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**So hoch drückt sie am anderen Ende waagrecht** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 358\,\mathrm{mm} - \sqrt{\left(358\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 250\,\mathrm{kN} \cdot 196.3\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 44.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Hebelarm der inneren Kräfte** *(nach Vorgabe)*
+
+$$
+z = d - \frac{y}{2} = 358\,\mathrm{mm} - \frac{44.3\,\mathrm{mm}}{2} = 335.9\,\mathrm{mm}
+$$
+
+**Winkel der Strebe gegen die Waagrechte**
+
+$$
+\theta = \arctan\left[\frac{z}{a}\right] = \arctan\left[\frac{335.9\,\mathrm{mm}}{196.3\,\mathrm{mm}}\right] = 59.7{}^{\circ}
+$$
+
+**Druck in der Strebe**
+
+$$
+D_{Ed} = \frac{F_{Ed}}{\sin \theta} = \frac{250\,\mathrm{kN}}{\sin 59.7{}^{\circ}} = 289.6\,\mathrm{kN}
+$$
+
+**Dicke der Strebe an der Lagerplatte, das Zugband in der Mitte des Knotens** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  w_S &= l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta \\
+  &= 150\,\mathrm{mm} \cdot \sin 59.7{}^{\circ} + 2 \cdot \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right) \cdot \cos 59.7{}^{\circ} \\
+  &= 171.9\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Ihre Breite: im Knoten breitet sie sich 1 : 2 aus** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  b_S &= \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right] \\
+  &= \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right)\right] \\
+  &= 284\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Was die Strebe trägt** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = w_S \cdot b_S \cdot f_{c,S} = 171.9\,\mathrm{mm} \cdot 284\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} = 537\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand der Strebe**
+
+$$
+D_{Ed} = 289.6\,\mathrm{kN} \quad \le \quad D_{Rd} = 537\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{D,\text{GZT}} = \frac{D_{Rd}}{D_{Ed}} = \frac{537\,\mathrm{kN}}{289.6\,\mathrm{kN}} = 1.85 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Zugband
+
+#### Zugband – GZT
+
+**Festigkeit der Strebe: Bewehrung quert sie schief** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**So breit drückt die Strebe unten in die Stütze** *(nach Vorgabe)*
+
+$$
+a_1 = \frac{F_{Ed}}{b \cdot f_{c,S}} = \frac{250\,\mathrm{kN}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}} = 75.8\,\mathrm{mm}
+$$
+
+**Hebelarm der Last bis zur Mitte dieses Drucks** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  a &= a_c + \frac{a_1}{2} + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 150\,\mathrm{mm} + \frac{75.8\,\mathrm{mm}}{2} + \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right) \cdot \frac{50\,\mathrm{kN}}{250\,\mathrm{kN}} \\
+  &= 196.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**So hoch drückt sie am anderen Ende waagrecht** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 358\,\mathrm{mm} - \sqrt{\left(358\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 250\,\mathrm{kN} \cdot 196.3\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 44.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Hebelarm der inneren Kräfte** *(nach Vorgabe)*
+
+$$
+z = d - \frac{y}{2} = 358\,\mathrm{mm} - \frac{44.3\,\mathrm{mm}}{2} = 335.9\,\mathrm{mm}
+$$
+
+**Zug im Zugband, dazu die Kraft längs** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  T_{Ed} &= F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed} \\
+  &= 250\,\mathrm{kN} \cdot \max\left[\frac{196.3\,\mathrm{mm}}{335.9\,\mathrm{mm}};\ 0.4\right] + 50\,\mathrm{kN} \\
+  &= 196.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Querschnitt des Zugbands**
+
+$$
+A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**Was die Stäbe halten**
+
+$$
+T_{Rd} = A_s \cdot f_{yd} = 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 267.7\,\mathrm{kN}
+$$
+
+**Zug gegen Widerstand der Stäbe**
+
+$$
+T_{Ed} = 196.1\,\mathrm{kN} \quad \le \quad T_{Rd} = 267.7\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{T,\text{GZT}} = \frac{T_{Rd}}{T_{Ed}} = \frac{267.7\,\mathrm{kN}}{196.1\,\mathrm{kN}} = 1.37 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Verankerung des Zugbands
+
+#### Verankerung des Zugbands – GZT
+
+**Zug im Zugband, wie dort hergeleitet**
+
+$$
+T_{Ed} = 196.1\,\mathrm{kN}
+$$
+
+**Stahlspannung im Zugband**
+
+$$
+\sigma_{sd} = \frac{T_{Ed}}{A_s} = \frac{196.1\,\mathrm{kN}}{616\,\mathrm{mm}^{2}} = 318\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Lichter Abstand der Stäbe**
+
+$$
+c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 4 \cdot 14\,\mathrm{mm}}{4 - 1} = 58\,\mathrm{mm}
+$$
+
+**Rechnerische Überdeckung** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 58\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 14\,\mathrm{mm}\right] \\
+  &= 29\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Verankerungslänge eines geraden Stabs** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.2 \cdot 14 \cdot \left(\frac{318}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{14}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 14}{29}\right)^{1/2};\ 10 \cdot 14\right] \\
+  &= 363\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Mit Haken am Ende: 15 Durchmesser kürzer** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+  &= \max\left[363\,\mathrm{mm} - 15 \cdot 14\,\mathrm{mm};\ 10 \cdot 14\,\mathrm{mm}\right] \\
+  &= 153\,\mathrm{mm}
+\end{aligned}
+$$
+
+##### In der Konsole
+
+**Vom inneren Rand der Lagerplatte bis zum Ende der Stäbe** *(nach Vorgabe)*
+
+$$
+l_{vorh} = l_K - a_c + \frac{l_P}{2} - c = 300\,\mathrm{mm} - 150\,\mathrm{mm} + \frac{150\,\mathrm{mm}}{2} - 35\,\mathrm{mm} = 190\,\mathrm{mm}
+$$
+
+**Nötige Länge gegen Länge der Stäbe**
+
+$$
+l_{b,h} = 153\,\mathrm{mm} \quad \le \quad l_{vorh} = 190\,\mathrm{mm}
+$$
+
+##### In der Stütze
+
+**Nötige Länge gegen Länge der Stäbe**
+
+$$
+l_{b,h} = 153\,\mathrm{mm} \quad \le \quad l_S = 350\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{l,\text{GZT}} = \frac{l_{vorh}}{l_{b,h}} = \frac{190\,\mathrm{mm}}{153\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
 ### Grundbruch: Fundament Stütze
 
 **Reibungswinkel, charakteristisch, «Kies, sandig»**
@@ -22637,6 +23015,12 @@ $$
 F_{D,Rd} = \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot k_E
 $$
 
+**Höhe vom Zugband bis unten**
+
+$$
+d = h - c - \frac{\varnothing}{2}
+$$
+
 ### Abscheren der Schrauben
 
 **Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
@@ -23559,6 +23943,128 @@ $$
 
 $$
 H_{Rd} = \mu \cdot A_{Ed}
+$$
+
+### Druck an der Lagerplatte
+
+**Festigkeit an der Lagerplatte: das Zugband quert den Druck rechtwinklig** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,L} = 0.8 \cdot f_{cd}
+$$
+
+**Was der Beton an der Lagerplatte trägt**
+
+$$
+F_{Rd} = l_P \cdot b_P \cdot f_{c,L}
+$$
+
+### Schräge Strebe
+
+**Festigkeit der Strebe: Bewehrung quert sie schief** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd}
+$$
+
+**So breit drückt die Strebe unten in die Stütze** *(nach Vorgabe)*
+
+$$
+a_1 = \frac{F_{Ed}}{b \cdot f_{c,S}}
+$$
+
+**Hebelarm der Last bis zur Mitte dieses Drucks** *(nach Vorgabe)*
+
+$$
+a = a_c + \frac{a_1}{2} + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}}
+$$
+
+**So hoch drückt sie am anderen Ende waagrecht** *(nach Vorgabe)*
+
+$$
+y = d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}}
+$$
+
+**Hebelarm der inneren Kräfte** *(nach Vorgabe)*
+
+$$
+z = d - \frac{y}{2}
+$$
+
+**Winkel der Strebe gegen die Waagrechte**
+
+$$
+\theta = \arctan\left[\frac{z}{a}\right]
+$$
+
+**Druck in der Strebe**
+
+$$
+D_{Ed} = \frac{F_{Ed}}{\sin \theta}
+$$
+
+**Dicke der Strebe an der Lagerplatte, das Zugband in der Mitte des Knotens** *(nach Vorgabe)*
+
+$$
+w_S = l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta
+$$
+
+**Ihre Breite: im Knoten breitet sie sich 1 : 2 aus** *(nach Vorgabe)*
+
+$$
+b_S = \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right]
+$$
+
+**Was die Strebe trägt** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = w_S \cdot b_S \cdot f_{c,S}
+$$
+
+### Zugband
+
+**Zug im Zugband, dazu die Kraft längs** *(nach Vorgabe)*
+
+$$
+T_{Ed} = F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed}
+$$
+
+**Querschnitt des Zugbands**
+
+$$
+A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4}
+$$
+
+**Was die Stäbe halten**
+
+$$
+T_{Rd} = A_s \cdot f_{yd}
+$$
+
+### Verankerung des Zugbands
+
+**Stahlspannung im Zugband**
+
+$$
+\sigma_{sd} = \frac{T_{Ed}}{A_s}
+$$
+
+**Lichter Abstand der Stäbe**
+
+$$
+c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1}
+$$
+
+**Verankerungslänge eines geraden Stabs** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+l_{bd} = \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Vom inneren Rand der Lagerplatte bis zum Ende der Stäbe** *(nach Vorgabe)*
+
+$$
+l_{vorh} = l_K - a_c + \frac{l_P}{2} - c
 $$
 
 ### Fundament
@@ -25297,6 +25803,27 @@ $$
 | Steg über dem Auflager | GZT | $F_{D,Rd} = 376.7\,\mathrm{kN}$ | $A_{Ed} = 100.0\,\mathrm{kN}$ | $3.77$ |
 | Kraft längs des Trägers | GZT | $H_{Rd} = 20.0\,\mathrm{kN}$ | $H_{Ed} = 5.0\,\mathrm{kN}$ | $4.00$ |
 
+### Konsole an der Stütze
+
+**Angaben zur Verbindung**
+
+$$
+l_K = 300\,\mathrm{mm} \qquad h = 400\,\mathrm{mm} \qquad b = 300\,\mathrm{mm} \qquad a_c = 150\,\mathrm{mm} \qquad n = 4 \qquad \varnothing = 14\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $F_{Ed}\ [\mathrm{kN}]$ | $H_{Ed}\ [\mathrm{kN}]$ | $T_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $250.0$ | $50.0$ | $196.1$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Druck an der Lagerplatte | GZT | $F_{Rd} = 480.0\,\mathrm{kN}$ | $F_{Ed} = 250.0\,\mathrm{kN}$ | $1.92$ |
+| Schräge Strebe | GZT | $D_{Rd} = 537.0\,\mathrm{kN}$ | $D_{Ed} = 289.6\,\mathrm{kN}$ | $1.85$ |
+| Zugband | GZT | $T_{Rd} = 267.7\,\mathrm{kN}$ | $T_{Ed} = 196.1\,\mathrm{kN}$ | $1.37$ |
+| Verankerung des Zugbands | GZT | $l_{vorh} = 190\,\mathrm{mm}$ | $l_{b,h} = 153\,\mathrm{mm}$ | $1.24$ |
+
 ### Fundament Stütze
 
 **Angaben zum Fundament**
@@ -26479,6 +27006,22 @@ Alle geführten Nachweise sind erfüllt.
 | Dicke der Lagerplatte | $t$ | $20$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $20$ | mm | Vorgabe |
 | Wie weit der Träger hinter der Lagerplatte weitergeht | $ü$ | $0$ | mm | Vorgabe |
+| Durchmesser der Stäbe des Zugbands | $\varnothing$ | $14$ | mm | Vorgabe |
+| Abstand der Last von der Stütze | $a_c$ | $150$ | mm | Vorgabe |
+| Breite der Konsole | $b$ | $300$ | mm | Vorgabe |
+| Breite der Lagerplatte, quer zur Konsole | $b_P$ | $200$ | mm | Vorgabe |
+| Überdeckung des Zugbands, oben, zur Seite und vorn | $c$ | $35$ | mm | Vorgabe |
+| Höhe der Konsole an der Stütze | $h$ | $400$ | mm | Vorgabe |
+| Dicke der Stütze, in der Richtung der Konsole | $h_S$ | $400$ | mm | Vorgabe |
+| Höhe der Konsole vorn | $h_v$ | $250$ | mm | Vorgabe |
+| Wie weit die Konsole vor die Stütze steht | $l_K$ | $300$ | mm | Vorgabe |
+| Länge der Lagerplatte, in der Richtung der Konsole | $l_P$ | $150$ | mm | Vorgabe |
+| Länge der Stäbe in der Stütze | $l_S$ | $350$ | mm | Vorgabe |
+| Stäbe des Zugbands | $n$ | $4$ |  | Vorgabe |
+| Erfüllungsgrad Druck an der Lagerplatte – GZT | $\alpha_{N,\text{GZT}}$ | $1.92$ |  | berechnet |
+| Erfüllungsgrad Schräge Strebe – GZT | $\alpha_{D,\text{GZT}}$ | $1.85$ |  | berechnet |
+| Erfüllungsgrad Zugband – GZT | $\alpha_{T,\text{GZT}}$ | $1.37$ |  | berechnet |
+| Erfüllungsgrad Verankerung des Zugbands – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | berechnet |
 | Breite des Betons unter der Stütze, in der Richtung der Flansche | $B$ | $1200$ | mm | Vorgabe |
 | Höhe des Betons unter der Stütze | $H$ | $500$ | mm | Vorgabe |
 | Länge des Betons unter der Stütze, in der Richtung des Stegs | $L$ | $1200$ | mm | Vorgabe |

@@ -1987,6 +1987,20 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
   - **Reibbeiwert 0.20**, frei änderbar, mit der Auflagerkraft derselben Kombination.
   - **k_c** misst den Beton nach vorn und hinten gleich weit; nahe an der Kante
     bleibt davon wenig.
+- Die Konsole, nach Vorgabe, nicht nachgeschlagen – je prüfen (die Beiwerte k_c
+  stehen in SIA 262, 4.2.1.7, die Verankerung in 5.2.5):
+  - **Das Stabwerk:** eine schräge Strebe, ein Zugband. Unten endet die Strebe in
+    einem Knoten **innerhalb der Stütze**; er ist so gross, dass der Beton gerade
+    0.55·f_cd hat. Die Kraft längs greift an der Oberfläche an.
+  - **0.55·f_cd auch am unteren Knoten**, wo man 1.0 vertreten könnte; unter der
+    Lagerplatte 0.8·f_cd, ohne Erhöhung für örtlichen Druck.
+  - **Das Zugband trägt mindestens 0.4·F**, auch wenn die Strebe sehr steil steht.
+  - **Ab 45° ist es ein Kragarm:** flacher bleibt der Nachweis offen.
+  - **Die Strebe breitet sich im Knoten 1 : 2 aus,** höchstens bis zum Rand.
+  - **Verankert wird die Kraft, die wirkt,** mit mässigem Verbund, vorn ab dem
+    inneren Rand der Lagerplatte, hinten ab dem Anschnitt. Den Druck der
+    Lagerplatte auf die Stäbe lässt die Rechnung ungenutzt.
+  - **Liegende Bügel von einem Viertel des Zugbands** sind ein Rat, kein Nachweis.
 - Betonierfuge und Bewehrungsanschluss, nach Vorgabe, nicht nachgeschlagen – je
   prüfen:
   - **Haftung nur, wo die Fuge drückt.** Zieht es, zählt sie nicht. Die Norm

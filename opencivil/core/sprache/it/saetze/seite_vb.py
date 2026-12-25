@@ -198,4 +198,8 @@ SAETZE: Dict[str, str] = {
         "Trascinare l’immagine per girarla, anche con la tastiera.",
     "Der Beton unter der Lagerplatte": "[Beton:Il] sotto [Lagerplatte:il]",
     "Der Stahl der Lagerplatte": "L’acciaio [Lagerplatte:del]",
+    "Der Beton der Konsole und der Stütze": "[Beton:Il] [Konsole:del] e [Stütze:del]",
+    "Der Betonstahl des Zugbands": "[Betonstahl:Il] [Zugband:del]",
+    "Ende der Stäbe": "Fine delle barre",
+    "Wie die Stäbe auf beiden Seiten enden": "Come finiscono le barre da entrambe le parti",
 }

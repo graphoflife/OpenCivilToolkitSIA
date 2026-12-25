@@ -1110,7 +1110,7 @@ Schlitzblech mit Stabdübeln, die Bleche aussen mit Bolzen und die genagelten
 Lochbleche (Stahl–Holz), den
 Laschenstoss, die genagelten Laschen, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
 Trägerauflager, den Versatz, den Nebenträger mit schrägen Schrauben, den Balkenschuh und die Winkelverbinder (Holz–Holz), den Stützenfuss, gelenkig und eingespannt,
-und den Träger auf Beton (Stahl–Beton), die Holzstütze und die Schwelle auf Beton (Holz–Beton), die Betonierfuge und den Bewehrungsanschluss (Beton–Beton).
+und den Träger auf Beton (Stahl–Beton), die Holzstütze und die Schwelle auf Beton (Holz–Beton), die Betonierfuge, den Bewehrungsanschluss und die kurze Konsole (Beton–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Unter «Diagramme» steht jede auch in 3D: ziehen dreht
 sie, und «Durchsichtig» zeigt, was im Holz oder Beton steckt. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
@@ -1258,6 +1258,13 @@ stehen: an beiden Seiten oder in der Mitte, unten gerade oder mit Haken. Die
 Kräfte gelten für einen Streifen, 1000 mm breit, wenn man nichts ändert.
 Nachgewiesen sind Normalkraft und Moment in der Fuge, der Schub in ihr und die
 Länge der Stäbe, unten verankert und oben mit der Bewehrung übergreifend.
+
+Die kurze Konsole nach SIA 262:2025: eine Last steht dicht vor einer Stütze, auf
+einer Lagerplatte, und mit ihr oft eine Kraft längs aus Reibung und Schwinden.
+Eine schräge Strebe trägt sie nach unten in die Stütze, oben hält ein Zugband.
+Nachgewiesen sind der Beton unter der Lagerplatte, die Strebe, das Zugband und
+seine Verankerung vorn und hinten. Steht die Last zu weit vorn, ist es ein
+Kragarm: dann bleibt der Nachweis offen.
 
 Holz auf Beton nach SIA 265:2012 und SIA 262:2025: eine Holzstütze steht mit
 ihrer Stirn auf einer Stahlplatte, eine Schwelle liegt als Streifen auf dem

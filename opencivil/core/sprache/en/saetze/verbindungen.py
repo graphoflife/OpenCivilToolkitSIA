@@ -2466,7 +2466,6 @@ SAETZE: Dict[str, str] = {
         (
             "[Beton:Sg] {oben} on {unten}, the joint {d:.0f} mm thick. N, V and M apply to a strip"
             " of {b:.0f} mm, N at mid-thickness."),
-    "Beton, der an älteren Beton betoniert ist": "[Beton:Sg] cast against older [Beton:sg]",
     "Beton–Beton": "[Beton:Sg]–[Beton:sg]",
     "Breite des Streifens, für den die Kräfte gelten":
         "Width of the strip to which the forces apply",
@@ -4480,4 +4479,214 @@ SAETZE: Dict[str, str] = {
             "front two thirds count"),
     "ein I-Profil, ohne Rippen über dem Auflager":
         "an I-[Profil:sg], without [Steife:pl] above the [Auflager:sg]",
+    "Abstand der Last": "Distance of the [Last:sg]",
+    "Abstand der Last von der Stütze": "Distance of the [Last:sg] from the [Stütze:sg]",
+    "Auskragung": "Projection",
+    "Bis zu diesen Stäben, nicht bis zu den Bügeln": "Up to these bars, not to the [Bügel:pl]",
+    "Breite der Konsole": "Width of the [Konsole:sg]",
+    "Breite der Lagerplatte, quer zur Konsole":
+        "Width of the [Lagerplatte:sg], across the [Konsole:sg]",
+    "Das Zugband liegt oben und hat mässigen Verbund.":
+        "The [Zugband:sg] lies at the top and has moderate [Verbund:sg].",
+    "Das Zugband liegt zu tief: die Konsole muss höher sein, oder die Überdeckung kleiner.":
+        "The [Zugband:sg] is too low: the [Konsole:sg] must be deeper, or the cover smaller.",
+    "Dicke der Stütze": "Thickness of the [Stütze:sg]",
+    "Dicke der Stütze, in der Richtung der Konsole":
+        "Thickness of the [Stütze:sg], in the direction of the [Konsole:sg]",
+    "Die Konsole ist schmaler als die Lagerplatte: b muss mindestens {ab:.0f} mm sein.":
+        "The [Konsole:sg] is narrower than the [Lagerplatte:sg]: b must be at least {ab:.0f} mm.",
+    "Die Lagerplatte reicht in die Stütze: a_c muss mindestens {ab:.0f} mm sein.":
+        "The [Lagerplatte:sg] reaches into the [Stütze:sg]: a_c must be at least {ab:.0f} mm.",
+    "Die Lagerplatte steht vorn über die Konsole vor: l_K muss mindestens {ab:.0f} mm sein.":
+        (
+            "The [Lagerplatte:sg] sticks out beyond the front of the [Konsole:sg]: l_K must be at "
+            "least {ab:.0f} mm."),
+    "Die Last geht in einer schrägen Strebe nach unten in die Stütze, oben hält sie das Zugband.":
+        (
+            "The [Last:sg] goes down into the [Stütze:sg] through an inclined [Druckstrebe:sg]; at"
+            " the top the [Zugband:sg] holds it."),
+    "Die Rissbreite. Wie die Last auf die Lagerplatte kommt, und eine Kraft quer zur Konsole.":
+        (
+            "The [Rissbreite:sg]. How the [Last:sg] gets onto the [Lagerplatte:sg], and a force "
+            "across the [Konsole:sg]."),
+    (
+        "Die Strebe liegt flacher als 45°: das ist ein Kragarm, mit Biegung und Querkraft zu "
+        "rechnen."):
+        (
+            "The [Druckstrebe:sg] is flatter than 45°: this is [Kragarm:a], to be designed for "
+            "[Biegung:sg] and [Querkraft:sg]."),
+    "Die Stäbe des Zugbands haben nebeneinander keinen Platz: b muss mehr als {ab:.0f} mm sein.":
+        "The bars of the [Zugband:sg] do not fit side by side: b must be more than {ab:.0f} mm.",
+    (
+        "Die Stäbe des Zugbands liegen dicht: zwischen ihnen sind {ist:.0f} mm frei, es sollen "
+        "mindestens {ab:.0f} mm sein ({stelle})."):
+        (
+            "The bars of the [Zugband:sg] are close together: {ist:.0f} mm are free between them, "
+            "it should be at least {ab:.0f} mm ({stelle})."),
+    "Die Stäbe stehen hinten aus der Stütze: l_S darf höchstens {bis:.0f} mm sein.":
+        "The bars stick out of the back of the [Stütze:sg]: l_S may be at most {bis:.0f} mm.",
+    "Die Stütze ist mindestens so breit": "The [Stütze:sg] is at least this wide",
+    (
+        "Die Stütze: ihr Moment aus der Last neben ihrer Achse, die Umlenkung des Zugbands in ihr "
+        "und ihre Bügel."):
+        (
+            "The [Stütze:sg]: its [Moment:sg] from the [Last:sg] beside its [Achse:sg], how the "
+            "[Zugband:sg] is turned inside it, and its [Bügel:pl]."),
+    (
+        "Die liegenden Bügel, welche die Strebe zusammenhalten: üblich ist zusammen mindestens ein"
+        " Viertel des Zugbands, über die Höhe unter ihm verteilt."):
+        (
+            "The horizontal [Bügel:pl] that hold the [Druckstrebe:sg] together: usual is a total "
+            "of at least a quarter of the [Zugband:sg], spread over the depth below it."),
+    "Druck gegen Widerstand der Strebe":
+        "Compression against [Widerstand:sg] of the [Druckstrebe:sg]",
+    "Druck in der Strebe": "Compression in the [Druckstrebe:sg]",
+    "Durchmesser der Stäbe des Zugbands": "Diameter of the bars of the [Zugband:sg]",
+    (
+        "Eine Konsole {l_K:.0f} mm vor der Stütze, {h:.0f} mm hoch und {b:.0f} mm breit. V ist die"
+        " Last auf der Lagerplatte, nach unten positiv; N wirkt waagrecht an der Oberfläche der "
+        "Konsole."):
+        (
+            "[Konsole:A] projecting {l_K:.0f} mm from the [Stütze:sg], {h:.0f} mm deep and {b:.0f}"
+            " mm wide. V is the [Last:sg] on the [Lagerplatte:sg], positive downwards; N acts "
+            "horizontally at the surface of the [Konsole:sg]."),
+    "Eine Kraft längs ohne Last ist hier nicht geprüft.":
+        "A force along without [Last:sg] is not checked here.",
+    "Festigkeit der Strebe: Bewehrung quert sie schief":
+        "Strength of the [Druckstrebe:sg]: [Bewehrung:sg] crosses it obliquely",
+    "Gleich hoch wie an der Stütze, wo sie unten nicht abgeschrägt ist":
+        "As deep as at the [Stütze:sg] where it is not sloped at the bottom",
+    "Hebelarm der Last bis zur Mitte dieses Drucks":
+        "[Hebelarm:Sg] of the [Last:sg] to the middle of this pressure",
+    "Höhe an der Stütze": "Depth at the [Stütze:sg]",
+    "Höhe der Konsole an der Stütze": "Depth of the [Konsole:sg] at the [Stütze:sg]",
+    "Höhe der Konsole vorn": "Depth of the [Konsole:sg] at the front",
+    "Höhe vom Zugband bis unten": "Depth from the [Zugband:sg] to the bottom",
+    "Höhe vorn": "Depth at the front",
+    "Ihre Breite: im Knoten breitet sie sich 1 : 2 aus":
+        "Its width: in the [Knoten:sg] it spreads 1 : 2",
+    "In der Richtung der Konsole": "In the direction of the [Konsole:sg]",
+    "In einer Lage; eine liegende Schlaufe zählt als zwei":
+        "In one layer; a horizontal loop counts as two",
+    "Lagerplatte": "[Lagerplatte:Sg]",
+    "Last gegen Widerstand": "[Last:Sg] against [Widerstand:sg]",
+    "Last und Lagerplatte": "[Last:Sg] and [Lagerplatte:sg]",
+    "Länge der Lagerplatte, in der Richtung der Konsole":
+        "Length of the [Lagerplatte:sg], in the direction of the [Konsole:sg]",
+    "Länge der Stäbe in der Stütze": "Length of the bars in the [Stütze:sg]",
+    "Länge in der Stütze": "Length in the [Stütze:sg]",
+    "N zählt in beiden Richtungen als Zug von der Stütze weg.":
+        "N counts in both directions as a pull away from the [Stütze:sg].",
+    "Quer zur Konsole": "Across the [Konsole:sg]",
+    "Querschnitt des Zugbands": "Area of the [Zugband:sg]",
+    "Schräge Strebe": "Inclined [Druckstrebe:sg]",
+    "So breit drückt die Strebe unten in die Stütze":
+        "This wide the [Druckstrebe:sg] presses into the [Stütze:sg] at the bottom",
+    "Stahlspannung im Zugband": "Steel [Spannung:sg] in the [Zugband:sg]",
+    "Stäbe des Zugbands": "Bars of the [Zugband:sg]",
+    "Verankerung des Zugbands": "[Verankerung:Sg] of the [Zugband:sg]",
+    "Vom inneren Rand der Lagerplatte bis zum Ende der Stäbe":
+        "From the inner [Rand:sg] of the [Lagerplatte:sg] to the end of the bars",
+    "Von der Stütze bis zur Mitte der Lagerplatte":
+        "From the [Stütze:sg] to the middle of the [Lagerplatte:sg]",
+    "Vorn": "Front",
+    "Vorn ist die Konsole höher als an der Stütze: h_v darf höchstens {bis:.0f} mm sein.":
+        (
+            "The [Konsole:sg] is deeper at the front than at the [Stütze:sg]: h_v may be at most "
+            "{bis:.0f} mm."),
+    (
+        "Vorn ist die Konsole weniger als halb so hoch wie an der Stütze: die Strebe könnte unter "
+        "der Lagerplatte unten austreten."):
+        (
+            "At the front the [Konsole:sg] is less than half as deep as at the [Stütze:sg]: the "
+            "[Druckstrebe:sg] could come out at the bottom below the [Lagerplatte:sg]."),
+    "Waagrecht ab der Konsole, ohne das abgebogene Stück":
+        "Horizontally from the [Konsole:sg], without the bent part",
+    "Was die Strebe trägt": "What the [Druckstrebe:sg] carries",
+    "Was die Stäbe halten": "What the bars hold",
+    "Winkel der Strebe gegen die Waagrechte":
+        "Inclination of the [Druckstrebe:sg] to the horizontal",
+    "Zug im Zugband, dazu die Kraft längs": "Tension in the [Zugband:sg], plus the force along",
+    "Zug im Zugband, wie dort hergeleitet": "Tension in the [Zugband:sg], as derived there",
+    "Zugband": "[Zugband:Sg]",
+    (
+        "bis zur Mitte der Lagerplatte. Verdreht sich der Träger darauf, steht die Last weiter "
+        "vorn: dann den grösseren Abstand eingeben"):
+        (
+            "to the middle of the [Lagerplatte:sg]. If the [Träger:sg] rotates on it, the "
+            "[Last:sg] sits further out: then enter the larger distance"),
+    "darunter braucht es liegende Bügel, zusammen etwa ein Viertel des Zugbands":
+        (
+            "below it, horizontal [Bügel:pl] are needed, in total about a quarter of the "
+            "[Zugband:sg]"),
+    (
+        "die Kraft waagrecht, aus Reibung am Lager, Temperatur und Schwinden. Wo man sie nicht "
+        "kennt, rechnet man oft mit einem Fünftel der Last"):
+        (
+            "the horizontal force, from friction at the [Lager:sg], temperature and "
+            "[Schwinden:sg]. Where it is not known, a fifth of the [Last:sg] is often used"),
+    "die Last, nach unten positiv": "the [Last:sg], positive downwards",
+    (
+        "die Länge zählt ab der Konsole. Geht das Zugband auf der anderen Seite weiter, die ganze "
+        "Dicke der Stütze eingeben"):
+        (
+            "the length counts from the [Konsole:sg]. If the [Zugband:sg] continues on the other "
+            "side, enter the whole thickness of the [Stütze:sg]"),
+    "in der Konsole": "in the [Konsole:sg]",
+    "in der Stütze": "in the [Stütze:sg]",
+    "je Kombination die Bemessungswerte auf der Lagerplatte":
+        "for each combination the [Bemessungswert:pl] on the [Lagerplatte:sg]",
+    "je höher, desto steiler die Strebe und desto kleiner der Zug oben":
+        "the deeper, the steeper the [Druckstrebe:sg] and the smaller the tension at the top",
+    (
+        "mit Haken sind sie auf beiden Seiten abgebogen. Eine liegende Schlaufe biegt auch ab und "
+        "zählt wie ein Haken"):
+        "with hooks they are bent at both ends. A horizontal loop bends too and counts as a hook",
+    "oben in einer Lage. Eine liegende Schlaufe zählt als zwei Stäbe":
+        "at the top in one layer. A horizontal loop counts as two bars",
+    "unten darf sie abgeschrägt sein; vorn bleibt sie mindestens halb so hoch":
+        "at the bottom it may be sloped; at the front it stays at least half as deep",
+    "wie lang und breit das Lager drückt, etwa ein Elastomer":
+        "how long and wide the [Lager:sg] presses, for example an elastomer",
+    "Überdeckung des Zugbands, oben, zur Seite und vorn":
+        "Cover of the [Zugband:sg], at the top, side and front",
+    (
+        "Das Abplatzen der Ecke vor der Lagerplatte, und wo die Stäbe abgebogen sind, der Beton in"
+        " der Biegung."):
+        (
+            "The spalling of the [Ecke:sg] in front of the [Lagerplatte:sg] and, where the bars "
+            "are bent, the [Beton:sg] inside the bend."),
+    "Wie weit die Konsole vor die Stütze steht":
+        "How far the [Konsole:sg] sticks out from the [Stütze:sg]",
+    "Beton an Beton: Fugen, Anschlüsse und kurze Konsolen":
+        "[Beton:Sg] on [Beton:sg]: joints, connections and short [Konsole:pl]",
+    (
+        "Eine kurze Konsole an einer Stütze, mit einer Last auf einer Lagerplatte: eine schräge "
+        "Strebe und oben ein Zugband"):
+        (
+            "A short [Konsole:sg] on [Stütze:a], with [Last:a] on [Lagerplatte:a]: an inclined "
+            "[Druckstrebe:sg] and [Zugband:a] at the top"),
+    (
+        "eine Konsole ist kurz, wo die Last näher an der Stütze steht, als die Konsole hoch ist. "
+        "Sonst ist sie ein Kragarm"):
+        (
+            "[Konsole:a] is short where the [Last:sg] is closer to the [Stütze:sg] than the "
+            "[Konsole:sg] is deep. Otherwise it is [Kragarm:a]"),
+    "Kurz": "Short",
+    "Druck an der Lagerplatte": "Pressure at the [Lagerplatte:sg]",
+    "Festigkeit an der Lagerplatte: das Zugband quert den Druck rechtwinklig":
+        (
+            "Strength at the [Lagerplatte:sg]: the [Zugband:sg] crosses the compression at a right"
+            " angle"),
+    "Was der Beton an der Lagerplatte trägt": "What the [Beton:sg] at the [Lagerplatte:sg] carries",
+    "Die Last hebt ab: das ist hier nicht geprüft.":
+        "The [Last:sg] lifts off: this is not checked here.",
+    "So hoch drückt sie am anderen Ende waagrecht":
+        "This deep it presses horizontally at the other end",
+    "Dicke der Strebe an der Lagerplatte, das Zugband in der Mitte des Knotens":
+        (
+            "Thickness of the [Druckstrebe:sg] at the [Lagerplatte:sg], with the [Zugband:sg] in "
+            "the middle of the [Knoten:sg]"),
+    "Zu niedrig oder zu schmal: die Strebe findet kein Gleichgewicht.":
+        "Too shallow or too narrow: the [Druckstrebe:sg] finds no [Gleichgewicht:sg].",
 }

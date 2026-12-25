@@ -363,6 +363,14 @@ WOERTER: Dict[str, Wort] = {
         "piede di pilastro", "piedi di pilastro", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen; auch «base della colonna»"),
+    "Konsole": Wort(
+        "mensola", "mensole", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen"),
+    "Zugband": Wort(
+        "tirante", "tiranti", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen"),
     "Lagerplatte": Wort(
         "piastra d’appoggio", "piastre d’appoggio", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

@@ -1,5 +1,5 @@
 ---
-erzeugt: 4a8629dcca74
+erzeugt: a4a96680a322
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 5.2.5.3, (105)"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $c_s$ | – | mm | [[Lichter Abstand zweier Stösse]], [[Lichter Abstand der Stäbe einer Lage]], [[Lichter Abstand]] |
+| $c_s$ | – | mm | [[Lichter Abstand zweier Stösse]], [[Lichter Abstand der Stäbe einer Lage]], [[Lichter Abstand der Stäbe eines Zugbands]], [[Lichter Abstand]] |
 | $c_x$ | – | mm | Zwischenwert |
 | $c_y$ | – | mm | Zwischenwert, [[Überdeckung unter der Lage]] |
 | $\varnothing_A$ | Durchmesser des gerippten Stabs | mm | Vorgabe |
@@ -46,6 +46,7 @@ $$
 
 - [[Anker auf Zug]]
 - [[Länge der Stäbe]]
+- [[Verankerung des Zugbands]]
 - [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

@@ -1,5 +1,5 @@
 ---
-erzeugt: df85b169a17d
+erzeugt: 84832d4c5d75
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -414,7 +414,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.stuetzmauer]] – eine Stützmauer, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
     - [[opencivil.projekt.verbindung]] – Verbindungen, wie die Oberflaeche sie beschreibt.
-    - [[opencivil.projekt.verbindung_beton]] – eine Fuge zwischen zwei Betonen, wie die Oberfläche sie beschreibt.
+    - [[opencivil.projekt.verbindung_beton]] – Beton an Beton, wie die Oberfläche ihn beschreibt.
     - [[opencivil.projekt.verbindung_fuss]] – der Fuss einer Stahlstütze und ein Stahlträger auf Beton, wie die Oberfläche ihn beschreibt.
     - [[opencivil.projekt.verbindung_holz]] – die Verbindungen im Holz, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.verbindung_holz_beton]] – ein Holz auf Beton, wie die Oberfläche es beschreibt.
@@ -528,6 +528,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.holzstuetze]] – eine Stütze aus Holz auf Beton.
       - [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
       - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
+      - [[opencivil.verbindungen.arten.konsole]] – eine kurze Konsole aus Beton an einer Stütze.
+      - [[opencivil.verbindungen.arten.konsole_bild]] – Ansicht und Grundriss einer Konsole aus Beton.
       - [[opencivil.verbindungen.arten.kreuz_bild]] – Ansicht und Schnitt zweier gekreuzter Hölzer.
       - [[opencivil.verbindungen.arten.laschenstoss]] – zwei Hölzer, mit Laschen aus Holz gestossen.
       - [[opencivil.verbindungen.arten.lochblech]] – ein Holz zwischen zwei Lochblechen, genagelt.
@@ -590,10 +592,12 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.nachweise_holzfuss]] – die Nachweise für ein Holz auf Beton (SIA 265:2012, SIA 262:2025).
     - [[opencivil.verbindungen.nachweise_knoten]] – die Nachweise eines geschweissten Rahmenknotens (SIA 263:2013, 6.6).
     - [[opencivil.verbindungen.nachweise_nagel]] – die Nachweise am genagelten Holz (SIA 265:2012, 6.4).
+    - [[opencivil.verbindungen.nachweise_stabwerk]] – die Nachweise einer kurzen Konsole aus Beton (SIA 262:2025).
     - [[opencivil.verbindungen.nachweise_stoss]] – was ein Stoss mit Laschen neben Schrauben und Löchern braucht.
     - [[opencivil.verbindungen.nachweise_versatz]] – die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).
     - [[opencivil.verbindungen.nachweise_vollgewinde]] – die Nachweise an schrägen Vollgewindeschrauben.
     - [[opencivil.verbindungen.raumbild]] – woraus die drehbare Ansicht einer Verbindung besteht.
+    - [[opencivil.verbindungen.stabwerk]] – eine Last nahe an einem Rand: eine schräge Strebe und ein Zugband.
     - [[opencivil.verbindungen.stoss]] – woraus der Stoss eines I-Profils mit Laschen für seine Nachweise besteht.
     - [[opencivil.verbindungen.uebersicht]] – was über der Nachweistabelle einer Verbindung steht.
     - [[opencivil.verbindungen.zeichnung]] – woraus das Bild einer Verbindung besteht.

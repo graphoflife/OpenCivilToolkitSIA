@@ -327,6 +327,21 @@ export const ZEICHEN = {
   'vb-art-bewehrungsanschluss': {
     pfade: ['M7 2v12 M17 2v12', 'M2 14h20v8H2z', 'M9.5 5v14.5H5 M14.5 5v14.5H19'],
   },
+  // Eine Stütze mit einer Konsole, darauf die Last.
+  'vb-art-konsole': {
+    pfade: ['M3 2h7v20H3z', 'M10 9h10v5l-10 6', 'M5 11.5h13', 'M15.5 1.5v5 M13.8 5l1.7 1.8L17.2 5'],
+    flaechen: ['M12.5 7.2h6V9h-6z'],
+  },
+  'vb-konsole': {
+    pfade: ['M3 2h7v20H3z', 'M10 7h11v6l-11 7'],
+  },
+  'vb-last': {
+    pfade: ['M12 2v9 M8.8 8l3.2 3.4L15.2 8', 'M3 16.5h18V22H3z'],
+    flaechen: ['M6 13.4h12v3H6z'],
+  },
+  'vb-zugband': {
+    pfade: ['M4 13V6h16v7', 'M7 9.5v.01 M17 9.5v.01', 'M4 17h16 M6.5 14.8 4 17l2.5 2.2 M17.5 14.8 20 17l-2.5 2.2'],
+  },
   'vb-fuge': {
     pfade: ['M5 3h14v7H5z', 'M5 14h14v7H5z', 'M5 12l2-1 2 2 2-2 2 2 2-2 2 2 2-1'],
   },

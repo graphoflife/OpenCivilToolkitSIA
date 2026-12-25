@@ -1,6 +1,6 @@
 # Beispiel
 
-873 calcoli eseguiti, 1045 valori determinati.
+890 calcoli eseguiti, 1061 valori determinati.
 
 ## Sviluppo
 
@@ -14707,6 +14707,384 @@ $$
 \alpha_{V,\text{GZT}} = \frac{H_{Rd}}{H_{Ed}} = \frac{20\,\mathrm{kN}}{5\,\mathrm{kN}} = 4.00 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+### Console: Mensola sul pilastro
+
+**Di quanto la mensola sporge dal pilastro**
+
+$$
+l_K = 300\,\mathrm{mm}
+$$
+
+**Altezza della mensola contro il pilastro**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Altezza della mensola davanti**
+
+$$
+h_v = 250\,\mathrm{mm}
+$$
+
+**Larghezza della mensola**
+
+$$
+b = 300\,\mathrm{mm}
+$$
+
+**Spessore del pilastro, nella direzione della mensola**
+
+$$
+h_S = 400\,\mathrm{mm}
+$$
+
+**Distanza tra il carico e il pilastro**
+
+$$
+a_c = 150\,\mathrm{mm}
+$$
+
+**Lunghezza della piastra d’appoggio, nella direzione della mensola**
+
+$$
+l_P = 150\,\mathrm{mm}
+$$
+
+**Larghezza della piastra d’appoggio, perpendicolare alla mensola**
+
+$$
+b_P = 200\,\mathrm{mm}
+$$
+
+**Barre del tirante**
+
+$$
+n = 4
+$$
+
+**Diametro delle barre del tirante**
+
+$$
+\varnothing = 14\,\mathrm{mm}
+$$
+
+**Copriferro del tirante, sopra, di lato e davanti**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Lunghezza delle barre nel pilastro**
+
+$$
+l_S = 350\,\mathrm{mm}
+$$
+
+#### Forma
+
+Una mensola che sporge 300 mm dal pilastro, alta 400 mm e larga 300 mm. V è il carico sulla piastra d’appoggio, positivo verso il basso; N agisce in orizzontale sulla superficie della mensola.
+
+**Altezza tra il tirante e il fondo**
+
+$$
+d = h - c - \frac{\varnothing}{2} = 400\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 358\,\mathrm{mm}
+$$
+
+> **Ipotesi:** Il carico scende nel pilastro lungo un puntone inclinato; in alto lo trattiene il tirante.
+
+> **Ipotesi:** N conta in entrambe le direzioni come una trazione che si allontana dal pilastro.
+
+> **Ipotesi:** Il tirante sta in alto e ha un’aderenza discreta.
+
+#### Non verificato
+
+Il pilastro: il suo momento dovuto al carico accanto al suo asse, la deviazione del tirante al suo interno e le sue staffe.
+
+Le staffe orizzontali che tengono insieme il puntone: d’uso è un totale di almeno un quarto del tirante, distribuito sull’altezza sotto di esso.
+
+Il distacco dell’angolo davanti alla piastra d’appoggio e, dove le barre sono piegate, il calcestruzzo all’interno della piega.
+
+L’ampiezza delle fessure. Come il carico arriva sulla piastra d’appoggio, e una forza perpendicolare alla mensola.
+
+Fatica, terremoto e incendio.
+
+### Pressione contro la piastra d’appoggio
+
+#### Pressione contro la piastra d’appoggio – GZT
+
+**Resistenza alla compressione contro la piastra d’appoggio: il tirante attraversa la compressione in perpendicolare** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,L} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Quanto porta il calcestruzzo contro la piastra d’appoggio**
+
+$$
+F_{Rd} = l_P \cdot b_P \cdot f_{c,L} = 150\,\mathrm{mm} \cdot 200\,\mathrm{mm} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} = 480\,\mathrm{kN}
+$$
+
+**Carico contro resistenza**
+
+$$
+F_{Ed} = 250\,\mathrm{kN} \quad \le \quad F_{Rd} = 480\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{F_{Rd}}{F_{Ed}} = \frac{480\,\mathrm{kN}}{250\,\mathrm{kN}} = 1.92 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Puntone inclinato
+
+#### Puntone inclinato – GZT
+
+**Resistenza alla compressione nel puntone: un’armatura lo attraversa in obliquo** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Larghezza su cui il puntone preme in basso nel pilastro** *(per impostazione)*
+
+$$
+a_1 = \frac{F_{Ed}}{b \cdot f_{c,S}} = \frac{250\,\mathrm{kN}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}} = 75.8\,\mathrm{mm}
+$$
+
+**Braccio di leva del carico fino al centro di questa pressione** *(per impostazione)*
+
+$$
+\begin{aligned}
+  a &= a_c + \frac{a_1}{2} + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 150\,\mathrm{mm} + \frac{75.8\,\mathrm{mm}}{2} + \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right) \cdot \frac{50\,\mathrm{kN}}{250\,\mathrm{kN}} \\
+  &= 196.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Altezza su cui preme in orizzontale all’altra estremità** *(per impostazione)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 358\,\mathrm{mm} - \sqrt{\left(358\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 250\,\mathrm{kN} \cdot 196.3\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 44.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Braccio di leva delle forze interne** *(per impostazione)*
+
+$$
+z = d - \frac{y}{2} = 358\,\mathrm{mm} - \frac{44.3\,\mathrm{mm}}{2} = 335.9\,\mathrm{mm}
+$$
+
+**Inclinazione del puntone sull’orizzontale**
+
+$$
+\theta = \arctan\left[\frac{z}{a}\right] = \arctan\left[\frac{335.9\,\mathrm{mm}}{196.3\,\mathrm{mm}}\right] = 59.7{}^{\circ}
+$$
+
+**Compressione nel puntone**
+
+$$
+D_{Ed} = \frac{F_{Ed}}{\sin \theta} = \frac{250\,\mathrm{kN}}{\sin 59.7{}^{\circ}} = 289.6\,\mathrm{kN}
+$$
+
+**Spessore del puntone contro la piastra d’appoggio, con il tirante a metà del nodo** *(per impostazione)*
+
+$$
+\begin{aligned}
+  w_S &= l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta \\
+  &= 150\,\mathrm{mm} \cdot \sin 59.7{}^{\circ} + 2 \cdot \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right) \cdot \cos 59.7{}^{\circ} \\
+  &= 171.9\,\mathrm{mm}
+\end{aligned}
+$$
+
+**La sua larghezza: nel nodo si allarga 1 : 2** *(per impostazione)*
+
+$$
+\begin{aligned}
+  b_S &= \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right] \\
+  &= \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right)\right] \\
+  &= 284\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Quanto porta il puntone** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = w_S \cdot b_S \cdot f_{c,S} = 171.9\,\mathrm{mm} \cdot 284\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} = 537\,\mathrm{kN}
+$$
+
+**Compressione contro resistenza del puntone**
+
+$$
+D_{Ed} = 289.6\,\mathrm{kN} \quad \le \quad D_{Rd} = 537\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{D,\text{GZT}} = \frac{D_{Rd}}{D_{Ed}} = \frac{537\,\mathrm{kN}}{289.6\,\mathrm{kN}} = 1.85 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Tirante
+
+#### Tirante – GZT
+
+**Resistenza alla compressione nel puntone: un’armatura lo attraversa in obliquo** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Larghezza su cui il puntone preme in basso nel pilastro** *(per impostazione)*
+
+$$
+a_1 = \frac{F_{Ed}}{b \cdot f_{c,S}} = \frac{250\,\mathrm{kN}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}} = 75.8\,\mathrm{mm}
+$$
+
+**Braccio di leva del carico fino al centro di questa pressione** *(per impostazione)*
+
+$$
+\begin{aligned}
+  a &= a_c + \frac{a_1}{2} + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 150\,\mathrm{mm} + \frac{75.8\,\mathrm{mm}}{2} + \left(400\,\mathrm{mm} - 358\,\mathrm{mm}\right) \cdot \frac{50\,\mathrm{kN}}{250\,\mathrm{kN}} \\
+  &= 196.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Altezza su cui preme in orizzontale all’altra estremità** *(per impostazione)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 358\,\mathrm{mm} - \sqrt{\left(358\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 250\,\mathrm{kN} \cdot 196.3\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 44.3\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Braccio di leva delle forze interne** *(per impostazione)*
+
+$$
+z = d - \frac{y}{2} = 358\,\mathrm{mm} - \frac{44.3\,\mathrm{mm}}{2} = 335.9\,\mathrm{mm}
+$$
+
+**Trazione nel tirante, più la forza longitudinale** *(per impostazione)*
+
+$$
+\begin{aligned}
+  T_{Ed} &= F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed} \\
+  &= 250\,\mathrm{kN} \cdot \max\left[\frac{196.3\,\mathrm{mm}}{335.9\,\mathrm{mm}};\ 0.4\right] + 50\,\mathrm{kN} \\
+  &= 196.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Area del tirante**
+
+$$
+A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**Quanto trattengono le barre**
+
+$$
+T_{Rd} = A_s \cdot f_{yd} = 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 267.7\,\mathrm{kN}
+$$
+
+**Trazione contro resistenza delle barre**
+
+$$
+T_{Ed} = 196.1\,\mathrm{kN} \quad \le \quad T_{Rd} = 267.7\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{T,\text{GZT}} = \frac{T_{Rd}}{T_{Ed}} = \frac{267.7\,\mathrm{kN}}{196.1\,\mathrm{kN}} = 1.37 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Ancoraggio del tirante
+
+#### Ancoraggio del tirante – GZT
+
+**Trazione nel tirante, come ricavata lì**
+
+$$
+T_{Ed} = 196.1\,\mathrm{kN}
+$$
+
+**Tensione dell’acciaio nel tirante**
+
+$$
+\sigma_{sd} = \frac{T_{Ed}}{A_s} = \frac{196.1\,\mathrm{kN}}{616\,\mathrm{mm}^{2}} = 318\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Distanza libera tra le barre**
+
+$$
+c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 4 \cdot 14\,\mathrm{mm}}{4 - 1} = 58\,\mathrm{mm}
+$$
+
+**Copriferro di calcolo** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 58\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 14\,\mathrm{mm}\right] \\
+  &= 29\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Lunghezza di ancoraggio di una barra diritta** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.2 \cdot 14 \cdot \left(\frac{318}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{14}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 14}{29}\right)^{1/2};\ 10 \cdot 14\right] \\
+  &= 363\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Con un uncino all’estremità: 15 diametri in meno** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+  &= \max\left[363\,\mathrm{mm} - 15 \cdot 14\,\mathrm{mm};\ 10 \cdot 14\,\mathrm{mm}\right] \\
+  &= 153\,\mathrm{mm}
+\end{aligned}
+$$
+
+##### Nella mensola
+
+**Dal bordo interno della piastra d’appoggio alla fine delle barre** *(per impostazione)*
+
+$$
+l_{vorh} = l_K - a_c + \frac{l_P}{2} - c = 300\,\mathrm{mm} - 150\,\mathrm{mm} + \frac{150\,\mathrm{mm}}{2} - 35\,\mathrm{mm} = 190\,\mathrm{mm}
+$$
+
+**Lunghezza necessaria contro lunghezza delle barre**
+
+$$
+l_{b,h} = 153\,\mathrm{mm} \quad \le \quad l_{vorh} = 190\,\mathrm{mm}
+$$
+
+##### Nel pilastro
+
+**Lunghezza necessaria contro lunghezza delle barre**
+
+$$
+l_{b,h} = 153\,\mathrm{mm} \quad \le \quad l_S = 350\,\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{l,\text{GZT}} = \frac{l_{vorh}}{l_{b,h}} = \frac{190\,\mathrm{mm}}{153\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -22637,6 +23015,12 @@ $$
 F_{D,Rd} = \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot k_E
 $$
 
+**Altezza tra il tirante e il fondo**
+
+$$
+d = h - c - \frac{\varnothing}{2}
+$$
+
 ### Taglio dei bulloni
 
 **Componente lungo l’asta, da N e M** *(SIA 263:2013, 6.6.3.1)*
@@ -23559,6 +23943,128 @@ $$
 
 $$
 H_{Rd} = \mu \cdot A_{Ed}
+$$
+
+### Pressione contro la piastra d’appoggio
+
+**Resistenza alla compressione contro la piastra d’appoggio: il tirante attraversa la compressione in perpendicolare** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,L} = 0.8 \cdot f_{cd}
+$$
+
+**Quanto porta il calcestruzzo contro la piastra d’appoggio**
+
+$$
+F_{Rd} = l_P \cdot b_P \cdot f_{c,L}
+$$
+
+### Puntone inclinato
+
+**Resistenza alla compressione nel puntone: un’armatura lo attraversa in obliquo** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd}
+$$
+
+**Larghezza su cui il puntone preme in basso nel pilastro** *(per impostazione)*
+
+$$
+a_1 = \frac{F_{Ed}}{b \cdot f_{c,S}}
+$$
+
+**Braccio di leva del carico fino al centro di questa pressione** *(per impostazione)*
+
+$$
+a = a_c + \frac{a_1}{2} + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}}
+$$
+
+**Altezza su cui preme in orizzontale all’altra estremità** *(per impostazione)*
+
+$$
+y = d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}}
+$$
+
+**Braccio di leva delle forze interne** *(per impostazione)*
+
+$$
+z = d - \frac{y}{2}
+$$
+
+**Inclinazione del puntone sull’orizzontale**
+
+$$
+\theta = \arctan\left[\frac{z}{a}\right]
+$$
+
+**Compressione nel puntone**
+
+$$
+D_{Ed} = \frac{F_{Ed}}{\sin \theta}
+$$
+
+**Spessore del puntone contro la piastra d’appoggio, con il tirante a metà del nodo** *(per impostazione)*
+
+$$
+w_S = l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta
+$$
+
+**La sua larghezza: nel nodo si allarga 1 : 2** *(per impostazione)*
+
+$$
+b_S = \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right]
+$$
+
+**Quanto porta il puntone** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = w_S \cdot b_S \cdot f_{c,S}
+$$
+
+### Tirante
+
+**Trazione nel tirante, più la forza longitudinale** *(per impostazione)*
+
+$$
+T_{Ed} = F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed}
+$$
+
+**Area del tirante**
+
+$$
+A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4}
+$$
+
+**Quanto trattengono le barre**
+
+$$
+T_{Rd} = A_s \cdot f_{yd}
+$$
+
+### Ancoraggio del tirante
+
+**Tensione dell’acciaio nel tirante**
+
+$$
+\sigma_{sd} = \frac{T_{Ed}}{A_s}
+$$
+
+**Distanza libera tra le barre**
+
+$$
+c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1}
+$$
+
+**Lunghezza di ancoraggio di una barra diritta** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+l_{bd} = \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Dal bordo interno della piastra d’appoggio alla fine delle barre** *(per impostazione)*
+
+$$
+l_{vorh} = l_K - a_c + \frac{l_P}{2} - c
 $$
 
 ### Fondazione
@@ -25297,6 +25803,27 @@ $$
 | Anima sopra l’appoggio | GZT | $F_{D,Rd} = 376.7\,\mathrm{kN}$ | $A_{Ed} = 100.0\,\mathrm{kN}$ | $3.77$ |
 | Forza lungo la trave | GZT | $H_{Rd} = 20.0\,\mathrm{kN}$ | $H_{Ed} = 5.0\,\mathrm{kN}$ | $4.00$ |
 
+### Mensola sul pilastro
+
+**Dati del collegamento**
+
+$$
+l_K = 300\,\mathrm{mm} \qquad h = 400\,\mathrm{mm} \qquad b = 300\,\mathrm{mm} \qquad a_c = 150\,\mathrm{mm} \qquad n = 4 \qquad \varnothing = 14\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $F_{Ed}\ [\mathrm{kN}]$ | $H_{Ed}\ [\mathrm{kN}]$ | $T_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $250.0$ | $50.0$ | $196.1$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Pressione contro la piastra d’appoggio | GZT | $F_{Rd} = 480.0\,\mathrm{kN}$ | $F_{Ed} = 250.0\,\mathrm{kN}$ | $1.92$ |
+| Puntone inclinato | GZT | $D_{Rd} = 537.0\,\mathrm{kN}$ | $D_{Ed} = 289.6\,\mathrm{kN}$ | $1.85$ |
+| Tirante | GZT | $T_{Rd} = 267.7\,\mathrm{kN}$ | $T_{Ed} = 196.1\,\mathrm{kN}$ | $1.37$ |
+| Ancoraggio del tirante | GZT | $l_{vorh} = 190\,\mathrm{mm}$ | $l_{b,h} = 153\,\mathrm{mm}$ | $1.24$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -26479,6 +27006,22 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Spessore della piastra d’appoggio | $t$ | $20$ | mm | Valore predefinito |
 | Spessore del giunto di malta | $t_m$ | $20$ | mm | Valore predefinito |
 | Di quanto la trave prosegue dietro la piastra d’appoggio | $ü$ | $0$ | mm | Valore predefinito |
+| Diametro delle barre del tirante | $\varnothing$ | $14$ | mm | Valore predefinito |
+| Distanza tra il carico e il pilastro | $a_c$ | $150$ | mm | Valore predefinito |
+| Larghezza della mensola | $b$ | $300$ | mm | Valore predefinito |
+| Larghezza della piastra d’appoggio, perpendicolare alla mensola | $b_P$ | $200$ | mm | Valore predefinito |
+| Copriferro del tirante, sopra, di lato e davanti | $c$ | $35$ | mm | Valore predefinito |
+| Altezza della mensola contro il pilastro | $h$ | $400$ | mm | Valore predefinito |
+| Spessore del pilastro, nella direzione della mensola | $h_S$ | $400$ | mm | Valore predefinito |
+| Altezza della mensola davanti | $h_v$ | $250$ | mm | Valore predefinito |
+| Di quanto la mensola sporge dal pilastro | $l_K$ | $300$ | mm | Valore predefinito |
+| Lunghezza della piastra d’appoggio, nella direzione della mensola | $l_P$ | $150$ | mm | Valore predefinito |
+| Lunghezza delle barre nel pilastro | $l_S$ | $350$ | mm | Valore predefinito |
+| Barre del tirante | $n$ | $4$ |  | Valore predefinito |
+| Grado di conformità Pressione contro la piastra d’appoggio – GZT | $\alpha_{N,\text{GZT}}$ | $1.92$ |  | calcolato |
+| Grado di conformità Puntone inclinato – GZT | $\alpha_{D,\text{GZT}}$ | $1.85$ |  | calcolato |
+| Grado di conformità Tirante – GZT | $\alpha_{T,\text{GZT}}$ | $1.37$ |  | calcolato |
+| Grado di conformità Ancoraggio del tirante – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | calcolato |
 | Larghezza del calcestruzzo sotto il pilastro, nella direzione delle ali | $B$ | $1200$ | mm | Valore predefinito |
 | Altezza del calcestruzzo sotto il pilastro | $H$ | $500$ | mm | Valore predefinito |
 | Lunghezza del calcestruzzo sotto il pilastro, nella direzione dell’anima | $L$ | $1200$ | mm | Valore predefinito |

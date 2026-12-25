@@ -324,6 +324,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder konsole": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder kreuzbolzen": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -934,6 +938,7 @@
   "web/js/vb_holz_beton.js": 5,
   "web/js/vb_holzbleche.js": 14,
   "web/js/vb_knotenblech.js": 4,
+  "web/js/vb_konsole.js": 3,
   "web/js/vb_maske.js": 1,
   "web/js/vb_profilstoss.js": 4,
   "web/js/vb_rahmenknoten.js": 4,

@@ -198,4 +198,8 @@ SAETZE: Dict[str, str] = {
         "Faites glisser l’image pour la tourner, aussi avec le clavier.",
     "Der Beton unter der Lagerplatte": "[Beton:Le] sous [Lagerplatte:le]",
     "Der Stahl der Lagerplatte": "L’acier [Lagerplatte:du]",
+    "Der Beton der Konsole und der Stütze": "[Beton:Le] [Konsole:du] et [Stütze:du]",
+    "Der Betonstahl des Zugbands": "[Betonstahl:Le] [Zugband:du]",
+    "Ende der Stäbe": "Bout [Stab:des]",
+    "Wie die Stäbe auf beiden Seiten enden": "Comment [Stab:les] se terminent des deux côtés",
 }

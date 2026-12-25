@@ -1554,7 +1554,7 @@ SAETZE: Dict[str, str] = {
         "Dieselbe Wand mit «Zug nur waagrecht und senkrecht»: Zugstäbe liegen wie eine Bewehrung, "
         "hier im Raster von 0.5 m. Dann «Fachwerk suchen»."):
         (
-            "La stessa [Wand:sg] con «Trazione solo orizzontale e verticale»: i tiranti stanno "
+            "La stessa [Wand:sg] con «Trazione solo orizzontale e verticale»: i [Zugband:pl] stanno "
             "come [Bewehrung:un], qui con una griglia di 0.5 m. Poi «Cerca [Fachwerk:sg]»."),
     "'{feld}' ist keine Zahl": "«{feld}» non è un numero",
     "bleibt, solange noch darauf zeigt: {verweise}.":
@@ -2847,4 +2847,17 @@ SAETZE: Dict[str, str] = {
     "Träger auf der Wand": "[Träger:Sg] [Wand:sul]",
     "Kleine Lagerplatte am Rand": "Piccola [Lagerplatte:sg] [Rand:al]",
     "Randabstand a_R": "Distanza [Rand:dal] a_R",
+    "Abstand der Last a_c": "Distanza [Last:del] a_c",
+    "Auskragung l_K": "Sporgenza l_K",
+    "Breite b_P": "Larghezza b_P",
+    "Dicke der Stütze h_S": "Spessore [Stütze:del] h_S",
+    "Hohe Konsole, gerade Stäbe": "[Konsole:Sg] alta, barre diritte",
+    "Höhe vorn h_v": "Altezza davanti h_v",
+    "Konsole an der Stütze": "[Konsole:Sg] sul [Stütze:sg]",
+    "Last vor der Konsole": "[Last:Sg] davanti [Konsole:al]",
+    "Länge in der Stütze l_S": "Lunghezza nel [Stütze:sg] l_S",
+    "Länge l_P": "Lunghezza l_P",
+    "Zu niedrige Konsole": "[Konsole:Sg] troppo bassa",
+    "Zu schwache Konsole": "[Konsole:Sg] troppo debole",
+    "Nur Wind": "Solo [Wind:sg]",
 }

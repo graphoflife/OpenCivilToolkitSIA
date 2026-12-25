@@ -1,5 +1,5 @@
 ---
-erzeugt: a01ef596ff8b
+erzeugt: 0a3a9dec8255
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 2.4.2.3, (2)"
@@ -31,7 +31,9 @@ $$
 ## Gebraucht von
 
 - [[Beiwert der Parabel]]
+- [[Druckfestigkeit an der Lagerplatte eines Stabwerks]]
 - [[Druckfestigkeit des unbewehrten Betons]]
+- [[Druckfestigkeit einer Strebe]]
 - [[Druckfestigkeit in einer Fuge]]
 - [[Druckfestigkeit unter einer Fussplatte]]
 - [[Druckfestigkeit unter einer Schwelle]]

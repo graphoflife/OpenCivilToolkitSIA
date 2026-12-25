@@ -201,4 +201,9 @@ SAETZE: Dict[str, str] = {
     "3D-Ansicht der Verbindung {name}": "3D [Ansicht:sg] of the connection {name}",
     "Der Beton unter der Lagerplatte": "The [Beton:sg] under the [Lagerplatte:sg]",
     "Der Stahl der Lagerplatte": "The steel of the [Lagerplatte:sg]",
+    "Der Beton der Konsole und der Stütze":
+        "The [Beton:sg] of the [Konsole:sg] and the [Stütze:sg]",
+    "Der Betonstahl des Zugbands": "The [Betonstahl:sg] of the [Zugband:sg]",
+    "Ende der Stäbe": "End of the bars",
+    "Wie die Stäbe auf beiden Seiten enden": "How the bars end on both sides",
 }

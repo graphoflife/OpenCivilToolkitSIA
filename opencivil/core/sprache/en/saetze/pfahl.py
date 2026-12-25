@@ -698,7 +698,7 @@ SAETZE: Dict[str, str] = {
         "Beton, die Wendel als Zugglied, die Längsstäbe als Gurt."):
         (
             "The [Pfahl:sg] carries the [Querkraft:sg] like the [Steg:sg] of [Balken:a]: inclined "
-            "[Druckdiagonale:pl] in the [Beton:sg], the spiral as a tie, the longitudinal bars as "
+            "[Druckdiagonale:pl] in the [Beton:sg], the spiral as [Zugband:a], the longitudinal bars as "
             "a chord."),
     "Der ganze Pfahl verschoben": "The whole [Pfahl:sg] displaced",
     "Der kleinste Bruch: {bruch.was}": "The smallest [Bruch:sg]: {bruch.was}",

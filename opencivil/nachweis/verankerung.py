@@ -5,7 +5,8 @@ VERANTWORTUNG:
 Wie lang ein Stab sein muss, damit er seine Kraft an den Beton abgibt:
 die rechnerische Überdeckung c_d (5.2.5.3, (105)) und die
 Verankerungslänge der Näherungsstufe 2 (5.2.5.6, (108)), mindestens 10·Ø
--- die Richtwerte der Tabelle 19 sind in der Fassung 2025 gestrichen.
+-- die Richtwerte der Tabelle 19 sind in der Fassung 2025 gestrichen. Mit einem
+Endhaken ist sie 15·Ø kürzer (5.2.5.8).
 
 Was ein Stab an Länge hat, sagt, wer ihn verankert -- am Fundament die
 Stabenden, so lang, dass sie f_yd verankern
@@ -25,6 +26,7 @@ from opencivil.core.wert import Wert
 
 REFERENZ_C_D = "SIA 262:2025, 5.2.5.3, (105)"
 REFERENZ = "SIA 262:2025, 5.2.5.6, (108)"
+REFERENZ_HAKEN = "SIA 262:2025, 5.2.5.8"
 
 #: Die Spannung, auf die sich (108) bezieht, in Pa.
 BEZUG_SPANNUNG = 435e6
@@ -37,6 +39,12 @@ DECKEL = 3.75
 
 #: k_cp bei guten Verbundbedingungen (5.2.5.6): Stäbe nahe der unteren Begrenzung (5.2.5.3).
 K_CP_GUT = 1.0
+
+#: Und bei mässigen: Stäbe nahe der oberen Begrenzung.
+K_CP_MAESSIG = 1.2
+
+#: Um so viele Durchmesser ist ein Stab mit Endhaken kürzer, und wie lang er mindestens bleibt (5.2.5.8).
+HAKEN, HAKEN_AB = 15.0, 10.0
 
 
 def rechnerische_ueberdeckung(*, c_s: float, c_x: float, c_y: float, durchmesser: float) -> float:
@@ -79,3 +87,13 @@ def schreiben(p: Protokoll, w: Zwischenwerte, *, durchmesser: Wert, sigma_sd: We
              titel=T("Verankerungslänge eines geraden Stabs"), referenz=REFERENZ,
              name="Verankerungslänge nach Näherungsstufe 2")
     return l_bd
+
+
+def haken_schreiben(p: Protokoll, w: Zwischenwerte, l_bd: Wert, durchmesser: Wert) -> Wert:
+    """Was von ``l_bd`` bleibt, wo der Stab am Ende abgebogen ist."""
+    phi = durchmesser.groesse.si
+    l_h = w.laenge("l_bh", "l_{b,h}", max(l_bd.groesse.si - HAKEN * phi, HAKEN_AB * phi), stellen=0)
+    p.formel(l_h, r"\max\left[@l - 15 \cdot @D;\ 10 \cdot @D\right]", {"l": l_bd, "D": durchmesser},
+             titel=T("Mit Haken am Ende: 15 Durchmesser kürzer"), referenz=REFERENZ_HAKEN,
+             name="Verankerungslänge mit Endhaken")
+    return l_h

@@ -35,6 +35,7 @@ from opencivil.verbindungen.arten.bewehrungsanschluss import Bewehrungsanschluss
 from opencivil.verbindungen.arten.einspannung import Eingespannt
 from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
 from opencivil.verbindungen.arten.holzauflager import Holzauflager, Kerblage, Unterlage
+from opencivil.verbindungen.arten.konsole import Konsole
 from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
 from opencivil.verbindungen.arten.fahnenblech import (
     Abstandswahl, Anschluss, Blechlage, Fahnenblech, Gelenk, Spalten,
@@ -349,6 +350,12 @@ def _an_der_betonfuge(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
                     A=zahlformel("A_s", fuge.A_s, MM2, 0)))]
 
 
+def _an_der_konsole(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    s = befund.bausteine
+    return [zeile(T("In der Ansicht zeigt die Linie, wie die Last in die Stütze geht; oben hält sie das Zugband mit "
+                    "{A}. Die Bügel sind nicht gezeichnet.", A=zahlformel("A_s", s.zugband.A_s, MM2, 0)))]
+
+
 #: Je Art, was unter ihrem Bild steht.
 _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte,
@@ -364,7 +371,7 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Stuetzenfuss: _am_fuss, Eingespannt: _an_den_ankern,
     Stahlauflager: _unter_dem_traeger,
     Holzstuetze: _unter_der_holzstuetze, SchwelleAufBeton: _unter_der_schwelle,
-    Betonierfuge: _an_der_betonfuge, Bewehrungsanschluss: _an_der_betonfuge}
+    Betonierfuge: _an_der_betonfuge, Bewehrungsanschluss: _an_der_betonfuge, Konsole: _an_der_konsole}
 
 
 def katalog() -> Dict[str, Any]:

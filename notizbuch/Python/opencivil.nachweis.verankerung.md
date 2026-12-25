@@ -1,5 +1,5 @@
 ---
-erzeugt: 92171ca1bc12
+erzeugt: 38deee487618
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,8 @@ tags: [modul]
 Wie lang ein Stab sein muss, damit er seine Kraft an den Beton abgibt:
 die rechnerische Überdeckung c_d (5.2.5.3, (105)) und die
 Verankerungslänge der Näherungsstufe 2 (5.2.5.6, (108)), mindestens 10·Ø
-– die Richtwerte der Tabelle 19 sind in der Fassung 2025 gestrichen.
+– die Richtwerte der Tabelle 19 sind in der Fassung 2025 gestrichen. Mit einem
+Endhaken ist sie 15·Ø kürzer (5.2.5.8).
 
 Was ein Stab an Länge hat, sagt, wer ihn verankert – am Fundament die
 Stabenden, so lang, dass sie f_yd verankern
@@ -52,15 +53,25 @@ def schreiben(p: Protokoll, w: Zwischenwerte, *, durchmesser: Wert, sigma_sd: We
 
 c_d (105) und l_bd (108), je mit ihrer Zeile. Zurück kommt l_bd.
 
+### haken_schreiben
+
+```python
+def haken_schreiben(p: Protokoll, w: Zwischenwerte, l_bd: Wert, durchmesser: Wert) -> Wert
+```
+
+Was von `l_bd` bleibt, wo der Stab am Ende abgebogen ist.
+
 
 ## Konstanten
 
 - `REFERENZ_C_D = 'SIA 262:2025, 5.2.5.3, (105)'`
 - `REFERENZ = 'SIA 262:2025, 5.2.5.6, (108)'`
+- `REFERENZ_HAKEN = 'SIA 262:2025, 5.2.5.8'`
 - `BEZUG_SPANNUNG = 435000000.0` – Die Spannung, auf die sich (108) bezieht, in Pa.
 - `MINDESTENS = 10.0` – So viele Durchmesser braucht ein Stab mindestens (108).
 - `DECKEL = 3.75` – c_d ist höchstens so viele Durchmesser (105).
 - `K_CP_GUT = 1.0` – k_cp bei guten Verbundbedingungen (5.2.5.6): Stäbe nahe der unteren Begrenzung (5.2.5.3).
+- `K_CP_MAESSIG = 1.2` – Und bei mässigen: Stäbe nahe der oberen Begrenzung.
 
 ## Braucht
 
@@ -74,8 +85,10 @@ c_d (105) und l_bd (108), je mit ihrer Zeile. Zurück kommt l_bd.
 - [[opencivil.fundament.ausbildung]]
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.nachweise_fuge]]
+- [[opencivil.verbindungen.nachweise_stabwerk]]
 
 ## Formeln aus diesem Modul
 
 - [[Rechnerische Überdeckung für die Verankerung]] · `schreiben`
+- [[Verankerungslänge mit Endhaken]] · `haken_schreiben`
 - [[Verankerungslänge nach Näherungsstufe 2]] · `schreiben`

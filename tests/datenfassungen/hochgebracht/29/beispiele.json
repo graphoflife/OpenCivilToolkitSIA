@@ -1,5 +1,5 @@
 {
-  "datenfassung": 42,
+  "datenfassung": 43,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -3183,6 +3183,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -3763,6 +3778,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -4345,6 +4375,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -4925,6 +4970,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -5507,6 +5567,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [],
           "von_stabenden": {
@@ -6082,6 +6157,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -6664,6 +6754,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -7244,6 +7349,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -7826,6 +7946,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -8406,6 +8541,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -8988,6 +9138,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -9569,6 +9734,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -10149,6 +10329,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -21990,6 +22185,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -22579,6 +22789,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -23159,6 +23384,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -23741,6 +23981,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -24322,6 +24577,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -24902,6 +25172,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -25492,6 +25777,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -26081,6 +26381,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -26661,6 +26976,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -27243,6 +27573,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -27823,6 +28168,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -28405,6 +28765,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -28985,6 +29360,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -29575,6 +29965,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -30156,6 +30561,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -30736,6 +31156,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -31326,6 +31761,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -31906,6 +32356,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -32488,6 +32953,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -33068,6 +33548,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -33650,6 +34145,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -34230,6 +34740,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -34812,6 +35337,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -35392,6 +35932,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -35982,6 +36537,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -36562,6 +37132,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -37144,6 +37729,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -37724,6 +38324,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -38306,6 +38921,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -38886,6 +39516,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -39468,6 +40113,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -40048,6 +40708,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -40630,6 +41305,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -41210,6 +41900,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -41792,6 +42497,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -42373,6 +43093,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -42953,6 +43688,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -43543,6 +44293,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -44123,6 +44888,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -44705,6 +45485,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -45286,6 +46081,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -45866,6 +46676,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -46456,6 +47281,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -47036,6 +47876,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -47618,6 +48473,21 @@
             "H": 500.0,
             "plastisch": true
           },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -48198,6 +49068,21 @@
             "ende": "haken",
             "H": 500.0,
             "plastisch": true
+          },
+          "konsole": {
+            "l_K": 300.0,
+            "h": 400.0,
+            "h_v": 250.0,
+            "b": 300.0,
+            "h_S": 400.0,
+            "a_c": 150.0,
+            "l_P": 150.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 350.0,
+            "ende": "haken"
           },
           "beschreibung": "",
           "kombinationen": [

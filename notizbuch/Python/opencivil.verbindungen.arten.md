@@ -1,5 +1,5 @@
 ---
-erzeugt: 9973dd7156e0
+erzeugt: 964a80e655f0
 art: modul
 tags: [modul]
 ---
@@ -43,6 +43,8 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.holzstuetze]] – eine Stütze aus Holz auf Beton.
 - [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
 - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
+- [[opencivil.verbindungen.arten.konsole]] – eine kurze Konsole aus Beton an einer Stütze.
+- [[opencivil.verbindungen.arten.konsole_bild]] – Ansicht und Grundriss einer Konsole aus Beton.
 - [[opencivil.verbindungen.arten.kreuz_bild]] – Ansicht und Schnitt zweier gekreuzter Hölzer.
 - [[opencivil.verbindungen.arten.laschenstoss]] – zwei Hölzer, mit Laschen aus Holz gestossen.
 - [[opencivil.verbindungen.arten.lochblech]] – ein Holz zwischen zwei Lochblechen, genagelt.
@@ -85,7 +87,7 @@ Was verbunden wird – jede hat mindestens eine Art.
 - `HOLZ_HOLZ = ('holz_holz', T('Holz–Holz'), T('Zwei Hölzer, ohne Bleche dazwischen'…`
 - `STAHL_BETON = ('stahl_beton', T('Stahl–Beton'), T('Ein Bauteil aus Stahl auf oder a…`
 - `HOLZ_BETON = ('holz_beton', T('Holz–Beton'), T('Ein Holz, das auf Beton steht oder…`
-- `BETON_BETON = ('beton_beton', T('Beton–Beton'), T('Beton, der an älteren Beton beto…`
+- `BETON_BETON = ('beton_beton', T('Beton–Beton'), T('Beton an Beton: Fugen, Anschlüss…`
 
 #### Paarung.arten
 
@@ -128,6 +130,7 @@ Womit verbunden wird.
 - `SCHWELLE_BETON = ('schwellebeton', beschriftung(T('Schwelle auf Beton')), T('Ein liege…`
 - `BETONIERFUGE = ('betonierfuge', beschriftung(T('Betonierfuge')), T('Eine Fuge unter …`
 - `BEWEHRUNGSANSCHLUSS = ('bewehrungsanschluss', beschriftung(T('Bewehrungs\xadanschluss')), T…`
+- `KONSOLE = ('konsole', beschriftung(T('Konsole')), T('Eine kurze Konsole an eine…`
 
 #### Verbindungsart.paarung
 
@@ -155,6 +158,7 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.konsole]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.nagelstoss]]

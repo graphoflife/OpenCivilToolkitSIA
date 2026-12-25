@@ -442,6 +442,11 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       im Lexikon der Widerstand ist; «Fuge» joint, joint,
       giunto; «Zulassung» approval, agrément, omologazione
 
+- [ ] Fürs Gegenlesen, aus der Konsole: «Konsole» en corbel, fr console courte, it mensola;
+      «Zugband» tie, tirant, tirante; die Strebe heisst wie im Fachwerkmodell strut,
+      bielle, puntone; «mässiger Verbund» moderate, moyenne, discreta; «liegende
+      Schlaufe» horizontal loop, boucle horizontale, ansa orizzontale
+
 - [ ] Fürs Gegenlesen, aus dem Träger auf Beton: «Lagerplatte» en bearing plate,
       fr plaque d’appui, it piastra d’appoggio; «ausweichen» buckle, se dérober,
       sbandare; «Abplatzen» spalling, éclatement, distacco
