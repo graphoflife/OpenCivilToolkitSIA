@@ -652,6 +652,51 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "vollgewinde": {
+        "nebentraeger": {
+            "zeilen": [
+                [T("Feuchteklasse"), T("durch das Hirnholz dürfen Schrauben nur in den Klassen 1 und 2")],
+                [T("Gegen Querzug"), T("reichen die Schrauben über weniger als 70 % der Höhe, kann das Holz "
+                                       "aufreissen: dann braucht es eine Verstärkung, etwa Schrauben quer zur "
+                                       "Faser neben dem Anschluss")],
+            ],
+        },
+        "haupttraeger": {
+            "zeilen": [
+                [T("Verdrehen"), T("der Nebenträger hängt an einer Seite und dreht den Hauptträger: das prüft "
+                                   "die App nicht")],
+                [T("Nebenträger tiefer um"), T("null, wo beide oben bündig sind")],
+            ],
+        },
+        "schrauben": {
+            "zeilen": [
+                [T("Winkel"), T("je steiler die Schrauben, desto mehr Querkraft tragen sie; je flacher, desto "
+                                "weiter liegt ihr Gewinde hinter dem Hirnholz")],
+                [T("Gewinde"), T("die Schraube braucht mindestens beide Längen zusammen. Am meisten trägt sie, "
+                                 "wo sie in beiden Hölzern gleich gut hält")],
+                [T("Nur nach Norm"), T("die SIA 265 verlangt, dass die Schraube nicht reisst und nicht knickt, "
+                                       "nennt aber keinen Widerstand dafür. Dieser Nachweis bleibt offen")],
+                [T("Nach Datenblatt"), T("die Widerstände der Schraube und ihre kleineren Abstände stehen in "
+                                         "ihrer Zulassung")],
+            ],
+        },
+        "anordnung": {
+            "zeilen": [
+                [T("Gekreuzt"), T("eine Schraube des Paars zieht, die andere drückt: zusammen tragen sie wie ein "
+                                  "kleines Fachwerk")],
+                [T("Nur auf Zug"), T("die Schrauben ziehen die Hölzer aneinander, den Rest trägt der Druck in "
+                                     "der Fuge. Abheben hält das nicht")],
+                [T("In der Höhe"), T("die Schrauben gehen in der Mitte des Nebenträgers durch die Fuge")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte in der Fuge")],
+                ["V", T("die Querkraft des Nebenträgers, nach unten positiv")],
+                ["N", T("die Normalkraft, Zug ist positiv")],
+            ],
+        },
+    },
     "versatz": {
         "strebe": {
             "zeilen": [

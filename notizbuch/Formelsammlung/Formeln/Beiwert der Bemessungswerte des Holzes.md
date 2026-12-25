@@ -1,5 +1,5 @@
 ---
-erzeugt: c5c83f40e63d
+erzeugt: f3711656f47a
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 2.2.6; SIA 265:2012, 3.3.2; 3.4.2.2"
@@ -42,6 +42,7 @@ $$
 - [[Querkraft an der Ausklinkung]]
 - [[Druck am Versatz]]
 - [[Gurt am Versatz]]
+- [[Gewinde im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

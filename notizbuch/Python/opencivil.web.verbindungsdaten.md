@@ -1,5 +1,5 @@
 ---
-erzeugt: 810724f21b19
+erzeugt: 1b4d9fa98b50
 art: modul
 tags: [modul]
 ---
@@ -117,6 +117,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.versatz]]
+- [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.fuge]]
@@ -127,6 +128,7 @@ die Hilfe.
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
+- [[opencivil.verbindungen.mittel.vollgewinde]]
 - [[opencivil.web.anzeige]]
 
 ## Gebraucht von

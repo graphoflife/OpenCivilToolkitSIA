@@ -1,5 +1,5 @@
 ---
-erzeugt: 5aa811274239
+erzeugt: a3dcc8d8d71c
 art: modul
 tags: [modul]
 ---
@@ -148,6 +148,7 @@ einmal.
 - [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.versatz]]
+- [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.fuge]]
 - [[opencivil.verbindungen.holzfuss]]
@@ -155,6 +156,7 @@ einmal.
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
+- [[opencivil.verbindungen.mittel.vollgewinde]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.verbund.duebel]]
 - [[opencivil.web.analytischdaten]]

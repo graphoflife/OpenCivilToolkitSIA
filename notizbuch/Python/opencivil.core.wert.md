@@ -1,5 +1,5 @@
 ---
-erzeugt: 3ec2d2262053
+erzeugt: aa5aea2ccf2a
 art: modul
 tags: [modul]
 ---
@@ -433,6 +433,7 @@ def beschreibung(self) -> str
 - [[opencivil.verbindungen.nachweise_knoten]]
 - [[opencivil.verbindungen.nachweise_stoss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
+- [[opencivil.verbindungen.nachweise_vollgewinde]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.durchstanzdaten]]

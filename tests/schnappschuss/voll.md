@@ -1,6 +1,6 @@
 # Voll
 
-3022 Berechnungen ausgeführt, 3906 Werte bestimmt.
+3111 Berechnungen ausgeführt, 3998 Werte bestimmt.
 
 ## Herleitung
 
@@ -45498,7 +45498,7 @@ $$
 
 #### Querzug im Holz – Volle Last
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 205\,\mathrm{mm}
@@ -45507,12 +45507,12 @@ $$
 **Anteil an der Höhe**
 
 $$
-a/h = \frac{a}{h} = \frac{205\,\mathrm{mm}}{260\,\mathrm{mm}} = 0.79
+a/h = \frac{a}{h} = \frac{205\,\mathrm{mm}}{260\,\mathrm{mm}} = 0.788
 $$
 
 > **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
 
-Die Stifte reichen über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
+Der Anschluss reicht über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
 
 ### Lochleibung
 
@@ -45976,7 +45976,7 @@ $$
 
 #### Querzug im Holz – Volle Last
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 160\,\mathrm{mm}
@@ -45988,7 +45988,7 @@ $$
 a/h = \frac{a}{h} = \frac{160\,\mathrm{mm}}{400\,\mathrm{mm}} = 0.4
 $$
 
-**Was die Stifte quer zur Faser bringen**
+**Was der Anschluss quer zur Faser bringt**
 
 $$
 F_{90,Ed} = 21\,\mathrm{kN}
@@ -46004,7 +46004,7 @@ $$
 \end{aligned}
 $$
 
-> **Hinweis:** Die Stifte reissen das Holz mit 13.6 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+> **Hinweis:** Der Anschluss reisst das Holz mit 13.6 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
 
 ### Lochleibung
 
@@ -46476,7 +46476,7 @@ $$
 
 #### Querzug im Holz – Volle Last
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 160\,\mathrm{mm}
@@ -46488,7 +46488,7 @@ $$
 a/h = \frac{a}{h} = \frac{160\,\mathrm{mm}}{400\,\mathrm{mm}} = 0.4
 $$
 
-**Was die Stifte quer zur Faser bringen**
+**Was der Anschluss quer zur Faser bringt**
 
 $$
 F_{90,Ed} = 21\,\mathrm{kN}
@@ -47250,7 +47250,7 @@ Massgebend: Volle Last (kleinster Erfüllungsgrad).
 
 #### Querzug im Holz – Volle Last
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 380\,\mathrm{mm}
@@ -47259,16 +47259,16 @@ $$
 **Anteil an der Höhe**
 
 $$
-a/h = \frac{a}{h} = \frac{380\,\mathrm{mm}}{480\,\mathrm{mm}} = 0.79
+a/h = \frac{a}{h} = \frac{380\,\mathrm{mm}}{480\,\mathrm{mm}} = 0.792
 $$
 
 > **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
 
-Die Stifte reichen über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
+Der Anschluss reicht über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
 
 #### Querzug im Holz – Anprall
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 380\,\mathrm{mm}
@@ -47277,12 +47277,12 @@ $$
 **Anteil an der Höhe**
 
 $$
-a/h = \frac{a}{h} = \frac{380\,\mathrm{mm}}{480\,\mathrm{mm}} = 0.79
+a/h = \frac{a}{h} = \frac{380\,\mathrm{mm}}{480\,\mathrm{mm}} = 0.792
 $$
 
 > **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
 
-Die Stifte reichen über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
+Der Anschluss reicht über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
 
 Massgebend: Volle Last (kleinster Erfüllungsgrad).
 
@@ -48624,7 +48624,7 @@ $$
 
 #### Querzug im Holz – Volle Last
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 195\,\mathrm{mm}
@@ -48638,7 +48638,7 @@ $$
 
 > **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
 
-Die Stifte reichen über 75 % der Höhe: ab 70 % braucht es keine Verstärkung.
+Der Anschluss reicht über 75 % der Höhe: ab 70 % braucht es keine Verstärkung.
 
 ### Lochleibung
 
@@ -49136,7 +49136,7 @@ $$
 
 #### Querzug im Holz – Volle Last
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 220\,\mathrm{mm}
@@ -49148,7 +49148,7 @@ $$
 a/h = \frac{a}{h} = \frac{220\,\mathrm{mm}}{400\,\mathrm{mm}} = 0.55
 $$
 
-**Was die Stifte quer zur Faser bringen**
+**Was der Anschluss quer zur Faser bringt**
 
 $$
 F_{90,Ed} = 19.7\,\mathrm{kN}
@@ -50172,7 +50172,7 @@ $$
 
 ##### Eine Lasche
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 195\,\mathrm{mm}
@@ -50188,7 +50188,7 @@ $$
 
 ##### Der Stab
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 195\,\mathrm{mm}
@@ -50202,7 +50202,7 @@ $$
 
 > **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
 
-Die Stifte reichen über 75 % der Höhe: ab 70 % braucht es keine Verstärkung.
+Der Anschluss reicht über 75 % der Höhe: ab 70 % braucht es keine Verstärkung.
 
 ### Laschenstoss: Stoss mit Verstärkung
 
@@ -50664,7 +50664,7 @@ $$
 
 ##### Eine Lasche
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 160\,\mathrm{mm}
@@ -50676,7 +50676,7 @@ $$
 a/h = \frac{a}{h} = \frac{160\,\mathrm{mm}}{400\,\mathrm{mm}} = 0.4
 $$
 
-**Was die Stifte quer zur Faser bringen**
+**Was der Anschluss quer zur Faser bringt**
 
 $$
 F_{90,Ed} = 8.5\,\mathrm{kN}
@@ -50700,7 +50700,7 @@ $$
 
 ##### Der Stab
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 160\,\mathrm{mm}
@@ -50712,7 +50712,7 @@ $$
 a/h = \frac{a}{h} = \frac{160\,\mathrm{mm}}{400\,\mathrm{mm}} = 0.4
 $$
 
-**Was die Stifte quer zur Faser bringen**
+**Was der Anschluss quer zur Faser bringt**
 
 $$
 F_{90,Ed} = 11.9\,\mathrm{kN}
@@ -51482,7 +51482,7 @@ $$
 
 ##### Das zweite Holz
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 231\,\mathrm{mm}
@@ -51491,7 +51491,7 @@ $$
 **Anteil an der Höhe**
 
 $$
-a/h = \frac{a}{h_2} = \frac{231\,\mathrm{mm}}{300\,\mathrm{mm}} = 0.77
+a/h = \frac{a}{h_2} = \frac{231\,\mathrm{mm}}{300\,\mathrm{mm}} = 0.771
 $$
 
 > **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
@@ -51876,7 +51876,7 @@ $$
 
 ##### Das zweite Holz
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 100\,\mathrm{mm}
@@ -51888,7 +51888,7 @@ $$
 a/h = \frac{a}{h_2} = \frac{100\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.5
 $$
 
-**Was die Stifte quer zur Faser bringen**
+**Was der Anschluss quer zur Faser bringt**
 
 $$
 F_{90,Ed} = 10\,\mathrm{kN}
@@ -52266,7 +52266,7 @@ $$
 
 ##### Ein Holz des zweiten
 
-**Vom beanspruchten Rand bis zum entferntesten Stift** *(SIA 265:2012, Anhang D.2, (140))*
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
 
 $$
 a = 242\,\mathrm{mm}
@@ -52275,10 +52275,10 @@ $$
 **Anteil an der Höhe**
 
 $$
-a/h = \frac{a}{h_2} = \frac{242\,\mathrm{mm}}{400\,\mathrm{mm}} = 0.61
+a/h = \frac{a}{h_2} = \frac{242\,\mathrm{mm}}{400\,\mathrm{mm}} = 0.606
 $$
 
-**Was die Stifte quer zur Faser bringen**
+**Was der Anschluss quer zur Faser bringt**
 
 $$
 F_{90,Ed} = 10\,\mathrm{kN}
@@ -52289,14 +52289,14 @@ $$
 $$
 \begin{aligned}
   F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
-  &= \left(1 - 3 \cdot \left(0.61\right)^{2} + 2 \cdot \left(0.61\right)^{3}\right) \cdot 10\,\mathrm{kN} \\
+  &= \left(1 - 3 \cdot \left(0.606\right)^{2} + 2 \cdot \left(0.606\right)^{3}\right) \cdot 10\,\mathrm{kN} \\
   &= 3.43\,\mathrm{kN}
 \end{aligned}
 $$
 
 ##### Der Stab
 
-> **Hinweis:** Ein Holz des zweiten: Die Stifte reissen das Holz mit 3.4 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+> **Hinweis:** Ein Holz des zweiten: Der Anschluss reisst das Holz mit 3.4 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
 
 ### Stütze auf Schwelle: Stütze am Ende der Schwelle
 
@@ -53614,6 +53614,1650 @@ $$
 
 $$
 \alpha_{Fva,\text{Volle Last}} = \frac{R_{a,d}}{F_{Ed}} = \frac{29.7\,\mathrm{kN}}{35\,\mathrm{kN}} = 0.85 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Vollgewindeschrauben: Schräge Schrauben nach Norm
+
+**Breite des Nebenträgers**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Höhe des Nebenträgers**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Breite des Hauptträgers**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Höhe des Hauptträgers**
+
+$$
+h_2 = 240\,\mathrm{mm}
+$$
+
+**Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Winkel zwischen Schraube und Achse des Nebenträgers**
+
+$$
+\alpha = 30{}^{\circ}
+$$
+
+**Gewinde im Nebenträger, längs der Schraube**
+
+$$
+l_1 = 190\,\mathrm{mm}
+$$
+
+**Gewinde im Hauptträger, längs der Schraube**
+
+$$
+l_2 = 150\,\mathrm{mm}
+$$
+
+**Paare nebeneinander**
+
+$$
+n_y = 1
+$$
+
+**Abstand gleich gerichteter Schrauben nebeneinander**
+
+$$
+a_y = 60\,\mathrm{mm}
+$$
+
+**Abstand der beiden Schrauben eines Paars, wo sie sich kreuzen**
+
+$$
+c = 60\,\mathrm{mm}
+$$
+
+**Paare übereinander**
+
+$$
+n_z = 1
+$$
+
+**Abstand der Reihen übereinander, in der Fuge gemessen**
+
+$$
+a_z = 70\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Nenndurchmesser der Schrauben**
+
+$$
+d = 8\,\mathrm{mm}
+$$
+
+#### Form
+
+Nebenträger 140 × 200 mm aus C24, stirnseitig an einem Hauptträger 140 × 240 mm aus C24. V und N wirken in der Fuge, in der Mitte der Schrauben.
+
+2 Vollgewindeschrauben ⌀8, das Gewinde mindestens 340 mm lang: 190 mm im Nebenträger und 150 mm im Hauptträger.
+
+> **Annahme:** Der Kern des Gewindes misst 0.6 bis 0.75 vom Nenndurchmesser: nur dafür gilt die Ausziehfestigkeit der Norm.
+
+> **Annahme:** Jede Schraube wirkt nur in ihrer Achse, und alle gleich gerichteten gleich stark. Reibung in der Fuge zählt nicht mit.
+
+#### Nicht geprüft
+
+Der Hauptträger auf Verdrehen: der Nebenträger hängt nur an einer Seite.
+
+Die Hölzer neben dem Anschluss, auch die Querkraft im Nebenträger.
+
+Wie weit der Hauptträger neben den Schrauben weitergeht: bis zu seinem Ende braucht es zehn Durchmesser.
+
+Ermüdung, Erdbeben und Brand.
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+##### Der Nebenträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 148\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{148\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.737
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+##### Der Hauptträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 178\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{178\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.74
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+Der Anschluss reicht über 74 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+#### Querzug im Holz – Mit Wind
+
+##### Der Nebenträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 148\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{148\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.737
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+##### Der Hauptträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 178\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{178\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.74
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+Der Anschluss reicht über 74 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Gewinde im Holz
+
+#### Gewinde im Holz – Volle Last
+
+**Kraft in der am stärksten belasteten Schraube**
+
+$$
+\begin{aligned}
+  F_{ax,Ed} &= \frac{V_{Ed}}{2 \cdot n_1 \cdot \sin \alpha} + \frac{N_{Ed}}{2 \cdot n_1 \cdot \cos \alpha} \\
+  &= \frac{6\,\mathrm{kN}}{2 \cdot 1 \cdot \sin 30{}^{\circ}} + \frac{0\,\mathrm{kN}}{2 \cdot 1 \cdot \cos 30{}^{\circ}} \\
+  &= 6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Alle Schrauben der Verbindung** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+n_{tot} = 2
+$$
+
+##### Der Nebenträger
+
+**Ausziehfestigkeit rechtwinklig zur Faser** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_1\right)^{-0.1} \cdot \left(\rho_{k,\text{C24}}\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(190\right)^{-0.1} \cdot \left(350\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 11.8\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_1\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Winkel zwischen Schraube und Faser** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 30{}^{\circ}
+$$
+
+**Scherfestigkeit am Gewinde, unter diesem Winkel** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 11.8\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 30{}^{\circ} + 1.2 \cdot \cos^{2} 30{}^{\circ}\right)} \\
+  &= 2.02\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(2\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 190\,\mathrm{mm} \cdot 2.02\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 9.02\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand einer Schraube**
+
+$$
+F_{ax,Ed} = 6\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 9.02\,\mathrm{kN}
+$$
+
+##### Der Hauptträger
+
+**Ausziehfestigkeit rechtwinklig zur Faser** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_2\right)^{-0.1} \cdot \left(\rho_{k,\text{C24}}\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(150\right)^{-0.1} \cdot \left(350\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 12.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_2\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Winkel zwischen Schraube und Faser** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 90{}^{\circ}
+$$
+
+**Scherfestigkeit am Gewinde, unter diesem Winkel** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 12.1\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 90{}^{\circ} + 1.2 \cdot \cos^{2} 90{}^{\circ}\right)} \\
+  &= 2.38\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_2 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(2\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 150\,\mathrm{mm} \cdot 2.38\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 8.39\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand einer Schraube**
+
+$$
+F_{ax,Ed} = 6\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 8.39\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rax,\text{Volle Last}} = \frac{R_{ax,1,d}}{F_{ax,Ed}} = \frac{8.39\,\mathrm{kN}}{6\,\mathrm{kN}} = 1.40 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Gewinde im Holz – Mit Wind
+
+**Kraft in der am stärksten belasteten Schraube**
+
+$$
+\begin{aligned}
+  F_{ax,Ed} &= \frac{V_{Ed}}{2 \cdot n_1 \cdot \sin \alpha} + \frac{N_{Ed}}{2 \cdot n_1 \cdot \cos \alpha} \\
+  &= \frac{4\,\mathrm{kN}}{2 \cdot 1 \cdot \sin 30{}^{\circ}} + \frac{3\,\mathrm{kN}}{2 \cdot 1 \cdot \cos 30{}^{\circ}} \\
+  &= 5.73\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Alle Schrauben der Verbindung** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+n_{tot} = 2
+$$
+
+##### Der Nebenträger
+
+**Ausziehfestigkeit rechtwinklig zur Faser** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_1\right)^{-0.1} \cdot \left(\rho_{k,\text{C24}}\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(190\right)^{-0.1} \cdot \left(350\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 11.8\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_1\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Winkel zwischen Schraube und Faser** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 30{}^{\circ}
+$$
+
+**Scherfestigkeit am Gewinde, unter diesem Winkel** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 11.8\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 30{}^{\circ} + 1.2 \cdot \cos^{2} 30{}^{\circ}\right)} \\
+  &= 2.02\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(2\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 190\,\mathrm{mm} \cdot 2.02\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 9.02\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand einer Schraube**
+
+$$
+F_{ax,Ed} = 5.73\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 9.02\,\mathrm{kN}
+$$
+
+##### Der Hauptträger
+
+**Ausziehfestigkeit rechtwinklig zur Faser** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_2\right)^{-0.1} \cdot \left(\rho_{k,\text{C24}}\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(150\right)^{-0.1} \cdot \left(350\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 12.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_2\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Winkel zwischen Schraube und Faser** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 90{}^{\circ}
+$$
+
+**Scherfestigkeit am Gewinde, unter diesem Winkel** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 12.1\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 90{}^{\circ} + 1.2 \cdot \cos^{2} 90{}^{\circ}\right)} \\
+  &= 2.38\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_2 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(2\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 150\,\mathrm{mm} \cdot 2.38\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 8.39\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand einer Schraube**
+
+$$
+F_{ax,Ed} = 5.73\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 8.39\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rax,\text{Mit Wind}} = \frac{R_{ax,1,d}}{F_{ax,Ed}} = \frac{8.39\,\mathrm{kN}}{5.73\,\mathrm{kN}} = 1.46 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Zug und Knicken der Schrauben
+
+#### Zug und Knicken der Schrauben – Volle Last
+
+> **Hinweis:** Die Norm verlangt den Nachweis (SIA 265:2012, 6.5.3.2), nennt aber keinen Widerstand: mit «Nach Datenblatt» lassen sich Zug und Knicken der gewählten Schraube eingeben.
+
+#### Zug und Knicken der Schrauben – Mit Wind
+
+> **Hinweis:** Die Norm verlangt den Nachweis (SIA 265:2012, 6.5.3.2), nennt aber keinen Widerstand: mit «Nach Datenblatt» lassen sich Zug und Knicken der gewählten Schraube eingeben.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Vollgewindeschrauben: Schrauben nur auf Zug
+
+**Breite des Nebenträgers**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Höhe des Nebenträgers**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Breite des Hauptträgers**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Höhe des Hauptträgers**
+
+$$
+h_2 = 240\,\mathrm{mm}
+$$
+
+**Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Winkel zwischen Schraube und Achse des Nebenträgers**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**Gewinde im Nebenträger, längs der Schraube**
+
+$$
+l_1 = 120\,\mathrm{mm}
+$$
+
+**Gewinde im Hauptträger, längs der Schraube**
+
+$$
+l_2 = 120\,\mathrm{mm}
+$$
+
+**Zugwiderstand einer Schraube, als Bemessungswert**
+
+$$
+R_{t,d} = 12\,\mathrm{kN}
+$$
+
+**Knickwiderstand einer Schraube im Holz, als Bemessungswert**
+
+$$
+R_{k,d} = 7\,\mathrm{kN}
+$$
+
+**Mindestabstand zweier Schrauben, die sich kreuzen**
+
+$$
+a_{x,min} = 12\,\mathrm{mm}
+$$
+
+**Mindestabstand vom Hirnholz zum Schwerpunkt des Gewindes**
+
+$$
+a_{e,min} = 40\,\mathrm{mm}
+$$
+
+**Schrauben nebeneinander**
+
+$$
+n_y = 2
+$$
+
+**Abstand gleich gerichteter Schrauben nebeneinander**
+
+$$
+a_y = 60\,\mathrm{mm}
+$$
+
+**Schrauben übereinander**
+
+$$
+n_z = 1
+$$
+
+**Abstand der Reihen übereinander, in der Fuge gemessen**
+
+$$
+a_z = 70\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Nenndurchmesser der Schrauben**
+
+$$
+d = 8\,\mathrm{mm}
+$$
+
+#### Form
+
+Nebenträger 140 × 200 mm aus C24, stirnseitig an einem Hauptträger 140 × 240 mm aus C24. V und N wirken in der Fuge, in der Mitte der Schrauben.
+
+2 Vollgewindeschrauben ⌀8, das Gewinde mindestens 240 mm lang: 120 mm im Nebenträger und 120 mm im Hauptträger.
+
+> **Annahme:** Der Kern des Gewindes misst 0.6 bis 0.75 vom Nenndurchmesser: nur dafür gilt die Ausziehfestigkeit der Norm.
+
+> **Annahme:** Jede Schraube wirkt nur in ihrer Achse, und alle gleich gerichteten gleich stark. Reibung in der Fuge zählt nicht mit.
+
+#### Nicht geprüft
+
+Der Hauptträger auf Verdrehen: der Nebenträger hängt nur an einer Seite.
+
+Die Hölzer neben dem Anschluss, auch die Querkraft im Nebenträger.
+
+Wie weit der Hauptträger neben den Schrauben weitergeht: bis zu seinem Ende braucht es zehn Durchmesser.
+
+Ermüdung, Erdbeben und Brand.
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+##### Der Nebenträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 142\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.712
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+##### Der Hauptträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 182\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{182\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.76
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+Der Anschluss reicht über 71 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+#### Querzug im Holz – Wind hebt ab
+
+##### Der Nebenträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 58\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{58\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.288
+$$
+
+**Was der Anschluss quer zur Faser bringt**
+
+$$
+F_{90,Ed} = 2\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.288\right)^{2} + 2 \cdot \left(0.288\right)^{3}\right) \cdot 2\,\mathrm{kN} \\
+  &= 1.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Der Hauptträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 58\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{58\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.24
+$$
+
+**Was der Anschluss quer zur Faser bringt**
+
+$$
+F_{90,Ed} = 2\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.24\right)^{2} + 2 \cdot \left(0.24\right)^{3}\right) \cdot 2\,\mathrm{kN} \\
+  &= 1.71\,\mathrm{kN}
+\end{aligned}
+$$
+
+> **Hinweis:** Der Nebenträger: Der Anschluss reisst das Holz mit 1.6 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+
+Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
+
+### Gewinde im Holz
+
+#### Gewinde im Holz – Volle Last
+
+**Zug in einer Schraube: alle zusammen heben V**
+
+$$
+F_{ax,Ed} = \frac{V_{Ed}}{n_1 \cdot \sin \alpha} = \frac{8\,\mathrm{kN}}{2 \cdot \sin 45{}^{\circ}} = 5.66\,\mathrm{kN}
+$$
+
+**Alle Schrauben der Verbindung** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+n_{tot} = 2
+$$
+
+##### Der Nebenträger
+
+**Ausziehfestigkeit rechtwinklig zur Faser** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_1\right)^{-0.1} \cdot \left(\rho_{k,\text{C24}}\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(120\right)^{-0.1} \cdot \left(350\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 12.4\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_1\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Winkel zwischen Schraube und Faser** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 45{}^{\circ}
+$$
+
+**Scherfestigkeit am Gewinde, unter diesem Winkel** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 12.4\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 45{}^{\circ} + 1.2 \cdot \cos^{2} 45{}^{\circ}\right)} \\
+  &= 2.22\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(2\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 120\,\mathrm{mm} \cdot 2.22\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 6.24\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand einer Schraube**
+
+$$
+F_{ax,Ed} = 5.66\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 6.24\,\mathrm{kN}
+$$
+
+##### Der Hauptträger
+
+**Ausziehfestigkeit rechtwinklig zur Faser** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_2\right)^{-0.1} \cdot \left(\rho_{k,\text{C24}}\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(120\right)^{-0.1} \cdot \left(350\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 12.4\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_2\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Winkel zwischen Schraube und Faser** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 90{}^{\circ}
+$$
+
+**Scherfestigkeit am Gewinde, unter diesem Winkel** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 12.4\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 90{}^{\circ} + 1.2 \cdot \cos^{2} 90{}^{\circ}\right)} \\
+  &= 2.44\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_2 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(2\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 120\,\mathrm{mm} \cdot 2.44\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 6.86\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand einer Schraube**
+
+$$
+F_{ax,Ed} = 5.66\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 6.86\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rax,\text{Volle Last}} = \frac{R_{ax,1,d}}{F_{ax,Ed}} = \frac{6.24\,\mathrm{kN}}{5.66\,\mathrm{kN}} = 1.10 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Gewinde im Holz – Wind hebt ab
+
+**Zug in einer Schraube: alle zusammen heben V**
+
+$$
+F_{ax,Ed} = \frac{V_{Ed}}{n_1 \cdot \sin \alpha} = \frac{2\,\mathrm{kN}}{2 \cdot \sin 45{}^{\circ}} = 1.41\,\mathrm{kN}
+$$
+
+**Alle Schrauben der Verbindung** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+n_{tot} = 2
+$$
+
+##### Der Nebenträger
+
+**Ausziehfestigkeit rechtwinklig zur Faser** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_1\right)^{-0.1} \cdot \left(\rho_{k,\text{C24}}\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(120\right)^{-0.1} \cdot \left(350\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 12.4\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_1\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Winkel zwischen Schraube und Faser** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 45{}^{\circ}
+$$
+
+**Scherfestigkeit am Gewinde, unter diesem Winkel** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 12.4\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 45{}^{\circ} + 1.2 \cdot \cos^{2} 45{}^{\circ}\right)} \\
+  &= 2.22\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(2\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 120\,\mathrm{mm} \cdot 2.22\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 6.24\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand einer Schraube**
+
+$$
+F_{ax,Ed} = 1.41\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 6.24\,\mathrm{kN}
+$$
+
+##### Der Hauptträger
+
+**Ausziehfestigkeit rechtwinklig zur Faser** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_2\right)^{-0.1} \cdot \left(\rho_{k,\text{C24}}\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(120\right)^{-0.1} \cdot \left(350\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 12.4\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_2\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Winkel zwischen Schraube und Faser** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 90{}^{\circ}
+$$
+
+**Scherfestigkeit am Gewinde, unter diesem Winkel** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 12.4\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 90{}^{\circ} + 1.2 \cdot \cos^{2} 90{}^{\circ}\right)} \\
+  &= 2.44\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_2 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(2\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 120\,\mathrm{mm} \cdot 2.44\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 6.86\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand einer Schraube**
+
+$$
+F_{ax,Ed} = 1.41\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 6.86\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rax,\text{Wind hebt ab}} = \frac{R_{ax,1,d}}{F_{ax,Ed}} = \frac{6.24\,\mathrm{kN}}{1.41\,\mathrm{kN}} = 4.41 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Zug und Knicken der Schrauben
+
+#### Zug und Knicken der Schrauben – Volle Last
+
+Widerstände der Schraube nach: angenommen, für das Beispiel.
+
+**Grösster Zug in einer Schraube gegen ihren Zugwiderstand**
+
+$$
+F_{ax,t,Ed} = 5.66\,\mathrm{kN} \quad \le \quad R_{t,d} = 12\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rt,\text{Volle Last}} = \frac{R_{t,d}}{F_{ax,t,Ed}} = \frac{12\,\mathrm{kN}}{5.66\,\mathrm{kN}} = 2.12 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Zug und Knicken der Schrauben – Wind hebt ab
+
+Widerstände der Schraube nach: angenommen, für das Beispiel.
+
+**Grösster Druck in einer Schraube gegen ihren Knickwiderstand**
+
+$$
+F_{ax,c,Ed} = 1.41\,\mathrm{kN} \quad \le \quad R_{k,d} = 7\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rt,\text{Wind hebt ab}} = \frac{R_{k,d}}{F_{ax,c,Ed}} = \frac{7\,\mathrm{kN}}{1.41\,\mathrm{kN}} = 4.95 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Druck zwischen den Hölzern
+
+#### Druck zwischen den Hölzern – Volle Last
+
+**Was die schrägen Schrauben in die Fuge drücken**
+
+$$
+N_{K,Ed} = \frac{V_{Ed}}{\tan \alpha} - N_{Ed} = \frac{8\,\mathrm{kN}}{\tan 45{}^{\circ}} - 0\,\mathrm{kN} = 8\,\mathrm{kN}
+$$
+
+**Was die Kontaktfläche trägt, quer zur Faser gedrückt** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d,\text{C24}} \cdot b_K \cdot h_K = 1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140\,\mathrm{mm} \cdot 200\,\mathrm{mm} = 50.4\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+N_{K,Ed} = 8\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 50.4\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Nc,\text{Volle Last}} = \frac{R_{c,90,d}}{N_{K,Ed}} = \frac{50.4\,\mathrm{kN}}{8\,\mathrm{kN}} = 6.30 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druck zwischen den Hölzern – Wind hebt ab
+
+> **Hinweis:** Die Querkraft hebt den Nebenträger an: Schrauben, die alle auf Zug stehen, halten nur nach unten. Gekreuzte Schrauben tragen in beide Richtungen.
+
+Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
+
+### Vollgewindeschrauben: Kurze Schrauben im hohen Träger
+
+**Breite des Nebenträgers**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Höhe des Nebenträgers**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Breite des Hauptträgers**
+
+$$
+b_2 = 160\,\mathrm{mm}
+$$
+
+**Höhe des Hauptträgers**
+
+$$
+h_2 = 440\,\mathrm{mm}
+$$
+
+**Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Winkel zwischen Schraube und Achse des Nebenträgers**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**Gewinde im Nebenträger, längs der Schraube**
+
+$$
+l_1 = 160\,\mathrm{mm}
+$$
+
+**Gewinde im Hauptträger, längs der Schraube**
+
+$$
+l_2 = 160\,\mathrm{mm}
+$$
+
+**Zugwiderstand einer Schraube, als Bemessungswert**
+
+$$
+R_{t,d} = 12\,\mathrm{kN}
+$$
+
+**Knickwiderstand einer Schraube im Holz, als Bemessungswert**
+
+$$
+R_{k,d} = 7\,\mathrm{kN}
+$$
+
+**Mindestabstand zweier Schrauben, die sich kreuzen**
+
+$$
+a_{x,min} = 12\,\mathrm{mm}
+$$
+
+**Mindestabstand vom Hirnholz zum Schwerpunkt des Gewindes**
+
+$$
+a_{e,min} = 40\,\mathrm{mm}
+$$
+
+**Paare nebeneinander**
+
+$$
+n_y = 1
+$$
+
+**Abstand gleich gerichteter Schrauben nebeneinander**
+
+$$
+a_y = 60\,\mathrm{mm}
+$$
+
+**Abstand der beiden Schrauben eines Paars, wo sie sich kreuzen**
+
+$$
+c = 60\,\mathrm{mm}
+$$
+
+**Paare übereinander**
+
+$$
+n_z = 1
+$$
+
+**Abstand der Reihen übereinander, in der Fuge gemessen**
+
+$$
+a_z = 70\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Nenndurchmesser der Schrauben**
+
+$$
+d = 8\,\mathrm{mm}
+$$
+
+#### Form
+
+Nebenträger 140 × 400 mm aus C24, stirnseitig an einem Hauptträger 160 × 440 mm aus C24. V und N wirken in der Fuge, in der Mitte der Schrauben.
+
+2 Vollgewindeschrauben ⌀8, das Gewinde mindestens 320 mm lang: 160 mm im Nebenträger und 160 mm im Hauptträger.
+
+> **Annahme:** Der Kern des Gewindes misst 0.6 bis 0.75 vom Nenndurchmesser: nur dafür gilt die Ausziehfestigkeit der Norm.
+
+> **Annahme:** Jede Schraube wirkt nur in ihrer Achse, und alle gleich gerichteten gleich stark. Reibung in der Fuge zählt nicht mit.
+
+#### Nicht geprüft
+
+Der Hauptträger auf Verdrehen: der Nebenträger hängt nur an einer Seite.
+
+Die Hölzer neben dem Anschluss, auch die Querkraft im Nebenträger.
+
+Wie weit der Hauptträger neben den Schrauben weitergeht: bis zu seinem Ende braucht es zehn Durchmesser.
+
+Ermüdung, Erdbeben und Brand.
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+##### Der Nebenträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 257\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{257\,\mathrm{mm}}{400\,\mathrm{mm}} = 0.641
+$$
+
+**Was der Anschluss quer zur Faser bringt**
+
+$$
+F_{90,Ed} = 6\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.641\right)^{2} + 2 \cdot \left(0.641\right)^{3}\right) \cdot 6\,\mathrm{kN} \\
+  &= 1.76\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Der Hauptträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 297\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{297\,\mathrm{mm}}{440\,\mathrm{mm}} = 0.674
+$$
+
+**Was der Anschluss quer zur Faser bringt**
+
+$$
+F_{90,Ed} = 6\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.674\right)^{2} + 2 \cdot \left(0.674\right)^{3}\right) \cdot 6\,\mathrm{kN} \\
+  &= 1.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+> **Hinweis:** Der Nebenträger: Der Anschluss reisst das Holz mit 1.8 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+
+### Gewinde im Holz
+
+#### Gewinde im Holz – Volle Last
+
+**Kraft in der am stärksten belasteten Schraube**
+
+$$
+\begin{aligned}
+  F_{ax,Ed} &= \frac{V_{Ed}}{2 \cdot n_1 \cdot \sin \alpha} + \frac{N_{Ed}}{2 \cdot n_1 \cdot \cos \alpha} \\
+  &= \frac{6\,\mathrm{kN}}{2 \cdot 1 \cdot \sin 45{}^{\circ}} + \frac{0\,\mathrm{kN}}{2 \cdot 1 \cdot \cos 45{}^{\circ}} \\
+  &= 4.24\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Alle Schrauben der Verbindung** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+n_{tot} = 2
+$$
+
+##### Der Nebenträger
+
+**Ausziehfestigkeit rechtwinklig zur Faser** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_1\right)^{-0.1} \cdot \left(\rho_{k,\text{C24}}\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(160\right)^{-0.1} \cdot \left(350\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 12\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_1\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Winkel zwischen Schraube und Faser** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 45{}^{\circ}
+$$
+
+**Scherfestigkeit am Gewinde, unter diesem Winkel** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 45{}^{\circ} + 1.2 \cdot \cos^{2} 45{}^{\circ}\right)} \\
+  &= 2.15\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(2\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 160\,\mathrm{mm} \cdot 2.15\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 8.08\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand einer Schraube**
+
+$$
+F_{ax,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 8.08\,\mathrm{kN}
+$$
+
+##### Der Hauptträger
+
+**Ausziehfestigkeit rechtwinklig zur Faser** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_2\right)^{-0.1} \cdot \left(\rho_{k,\text{C24}}\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(160\right)^{-0.1} \cdot \left(350\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 12\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_2\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Winkel zwischen Schraube und Faser** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 90{}^{\circ}
+$$
+
+**Scherfestigkeit am Gewinde, unter diesem Winkel** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 90{}^{\circ} + 1.2 \cdot \cos^{2} 90{}^{\circ}\right)} \\
+  &= 2.37\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_2 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(2\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 160\,\mathrm{mm} \cdot 2.37\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 8.89\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand einer Schraube**
+
+$$
+F_{ax,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 8.89\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rax,\text{Volle Last}} = \frac{R_{ax,1,d}}{F_{ax,Ed}} = \frac{8.08\,\mathrm{kN}}{4.24\,\mathrm{kN}} = 1.90 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Zug und Knicken der Schrauben
+
+#### Zug und Knicken der Schrauben – Volle Last
+
+> **Hinweis:** Zu den Widerständen der Schraube fehlt noch, woher sie kommen: Produkt und Datenblatt.
+
+### Vollgewindeschrauben: Verstärkter hoher Träger
+
+**Breite des Nebenträgers**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Höhe des Nebenträgers**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Widerstand der Verstärkung gegen Querzug, als Bemessungswert**
+
+$$
+R_{90,d} = 8\,\mathrm{kN}
+$$
+
+**Breite des Hauptträgers**
+
+$$
+b_2 = 160\,\mathrm{mm}
+$$
+
+**Höhe des Hauptträgers**
+
+$$
+h_2 = 440\,\mathrm{mm}
+$$
+
+**Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Winkel zwischen Schraube und Achse des Nebenträgers**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**Gewinde im Nebenträger, längs der Schraube**
+
+$$
+l_1 = 160\,\mathrm{mm}
+$$
+
+**Gewinde im Hauptträger, längs der Schraube**
+
+$$
+l_2 = 160\,\mathrm{mm}
+$$
+
+**Zugwiderstand einer Schraube, als Bemessungswert**
+
+$$
+R_{t,d} = 12\,\mathrm{kN}
+$$
+
+**Knickwiderstand einer Schraube im Holz, als Bemessungswert**
+
+$$
+R_{k,d} = 7\,\mathrm{kN}
+$$
+
+**Mindestabstand zweier Schrauben, die sich kreuzen**
+
+$$
+a_{x,min} = 12\,\mathrm{mm}
+$$
+
+**Mindestabstand vom Hirnholz zum Schwerpunkt des Gewindes**
+
+$$
+a_{e,min} = 40\,\mathrm{mm}
+$$
+
+**Paare nebeneinander**
+
+$$
+n_y = 1
+$$
+
+**Abstand gleich gerichteter Schrauben nebeneinander**
+
+$$
+a_y = 60\,\mathrm{mm}
+$$
+
+**Abstand der beiden Schrauben eines Paars, wo sie sich kreuzen**
+
+$$
+c = 60\,\mathrm{mm}
+$$
+
+**Paare übereinander**
+
+$$
+n_z = 1
+$$
+
+**Abstand der Reihen übereinander, in der Fuge gemessen**
+
+$$
+a_z = 70\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Nenndurchmesser der Schrauben**
+
+$$
+d = 8\,\mathrm{mm}
+$$
+
+#### Form
+
+Nebenträger 140 × 400 mm aus C24, stirnseitig an einem Hauptträger 160 × 440 mm aus C24. V und N wirken in der Fuge, in der Mitte der Schrauben.
+
+2 Vollgewindeschrauben ⌀8, das Gewinde mindestens 320 mm lang: 160 mm im Nebenträger und 160 mm im Hauptträger.
+
+Verstärkung gegen Querzug nach: angenommen, für das Beispiel.
+
+> **Annahme:** Der Kern des Gewindes misst 0.6 bis 0.75 vom Nenndurchmesser: nur dafür gilt die Ausziehfestigkeit der Norm.
+
+> **Annahme:** Jede Schraube wirkt nur in ihrer Achse, und alle gleich gerichteten gleich stark. Reibung in der Fuge zählt nicht mit.
+
+#### Nicht geprüft
+
+Der Hauptträger auf Verdrehen: der Nebenträger hängt nur an einer Seite.
+
+Die Hölzer neben dem Anschluss, auch die Querkraft im Nebenträger.
+
+Wie weit der Hauptträger neben den Schrauben weitergeht: bis zu seinem Ende braucht es zehn Durchmesser.
+
+Ermüdung, Erdbeben und Brand.
+
+### Querzug im Holz
+
+#### Querzug im Holz – Anprall
+
+##### Der Nebenträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 257\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{257\,\mathrm{mm}}{400\,\mathrm{mm}} = 0.641
+$$
+
+**Was der Anschluss quer zur Faser bringt**
+
+$$
+F_{90,Ed} = 9\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.641\right)^{2} + 2 \cdot \left(0.641\right)^{3}\right) \cdot 9\,\mathrm{kN} \\
+  &= 2.64\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Querzug gegen die Verstärkung**
+
+$$
+F_{t,90,Ed} = 2.64\,\mathrm{kN} \quad \le \quad R_{90,d} = 8\,\mathrm{kN}
+$$
+
+##### Der Hauptträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 297\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{297\,\mathrm{mm}}{440\,\mathrm{mm}} = 0.674
+$$
+
+**Was der Anschluss quer zur Faser bringt**
+
+$$
+F_{90,Ed} = 9\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.674\right)^{2} + 2 \cdot \left(0.674\right)^{3}\right) \cdot 9\,\mathrm{kN} \\
+  &= 2.25\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Querzug gegen die Verstärkung**
+
+$$
+F_{t,90,Ed} = 2.25\,\mathrm{kN} \quad \le \quad R_{90,d} = 8\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ft90,\text{Anprall}} = \frac{R_{90,d}}{F_{t,90,Ed}} = \frac{8\,\mathrm{kN}}{2.64\,\mathrm{kN}} = 3.03 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Gewinde im Holz
+
+#### Gewinde im Holz – Anprall
+
+**Kraft in der am stärksten belasteten Schraube**
+
+$$
+\begin{aligned}
+  F_{ax,Ed} &= \frac{V_{Ed}}{2 \cdot n_1 \cdot \sin \alpha} + \frac{N_{Ed}}{2 \cdot n_1 \cdot \cos \alpha} \\
+  &= \frac{9\,\mathrm{kN}}{2 \cdot 1 \cdot \sin 45{}^{\circ}} + \frac{0\,\mathrm{kN}}{2 \cdot 1 \cdot \cos 45{}^{\circ}} \\
+  &= 6.36\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Stossartige Einwirkung: η\_t = 1.4 hebt die Bemessungswerte** *(SIA 265:2012, 2.2.6; SIA 265:2012, 3.3.2; 3.4.2.2)*
+
+$$
+\eta = \eta_w \cdot \eta_t = 1 \cdot 1.4 = 1.4
+$$
+
+**Alle Schrauben der Verbindung** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+n_{tot} = 2
+$$
+
+##### Der Nebenträger
+
+**Ausziehfestigkeit rechtwinklig zur Faser** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_1\right)^{-0.1} \cdot \left(\rho_{k,\text{C24}}\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(160\right)^{-0.1} \cdot \left(350\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 12\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_1\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Winkel zwischen Schraube und Faser** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 45{}^{\circ}
+$$
+
+**Scherfestigkeit am Gewinde, unter diesem Winkel** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 45{}^{\circ} + 1.2 \cdot \cos^{2} 45{}^{\circ}\right)} \\
+  &= 2.15\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d} \\
+  &= 1.4 \cdot \left(2\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 160\,\mathrm{mm} \cdot 2.15\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 11.31\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand einer Schraube**
+
+$$
+F_{ax,Ed} = 6.36\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 11.31\,\mathrm{kN}
+$$
+
+##### Der Hauptträger
+
+**Ausziehfestigkeit rechtwinklig zur Faser** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_2\right)^{-0.1} \cdot \left(\rho_{k,\text{C24}}\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(160\right)^{-0.1} \cdot \left(350\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 12\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_2\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Winkel zwischen Schraube und Faser** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 90{}^{\circ}
+$$
+
+**Scherfestigkeit am Gewinde, unter diesem Winkel** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 90{}^{\circ} + 1.2 \cdot \cos^{2} 90{}^{\circ}\right)} \\
+  &= 2.37\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_2 \cdot f_{v,\alpha,d} \\
+  &= 1.4 \cdot \left(2\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 160\,\mathrm{mm} \cdot 2.37\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 12.44\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand einer Schraube**
+
+$$
+F_{ax,Ed} = 6.36\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 12.44\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rax,\text{Anprall}} = \frac{R_{ax,1,d}}{F_{ax,Ed}} = \frac{11.31\,\mathrm{kN}}{6.36\,\mathrm{kN}} = 1.78 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Zug und Knicken der Schrauben
+
+#### Zug und Knicken der Schrauben – Anprall
+
+Widerstände der Schraube nach: angenommen, für das Beispiel.
+
+**Grösster Zug in einer Schraube gegen ihren Zugwiderstand**
+
+$$
+F_{ax,t,Ed} = 6.36\,\mathrm{kN} \quad \le \quad R_{t,d} = 12\,\mathrm{kN}
+$$
+
+**Grösster Druck in einer Schraube gegen ihren Knickwiderstand**
+
+$$
+F_{ax,c,Ed} = 6.36\,\mathrm{kN} \quad \le \quad R_{k,d} = 7\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rt,\text{Anprall}} = \frac{R_{k,d}}{F_{ax,c,Ed}} = \frac{7\,\mathrm{kN}}{6.36\,\mathrm{kN}} = 1.10 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Stützenfuss: Stützenfuss mit Knagge
@@ -100174,6 +101818,12 @@ $$
 l_{ef} = l_K + \min\left[30\,\mathrm{mm};\ l_K;\ \frac{l_1}{2};\ v_1\right] + \min\left[30\,\mathrm{mm};\ l_K;\ \frac{l_1}{2}\right]
 $$
 
+**Was die schrägen Schrauben in die Fuge drücken**
+
+$$
+N_{K,Ed} = \frac{V_{Ed}}{\tan \alpha} - N_{Ed}
+$$
+
 ### Querkraft an der Ausklinkung
 
 **Höhe, die über dem Auflager bleibt**
@@ -100280,6 +101930,38 @@ $$
 
 $$
 a = a_v + t_v \cdot \tan \frac{\beta}{2}
+$$
+
+### Gewinde im Holz
+
+**Kraft in der am stärksten belasteten Schraube**
+
+$$
+F_{ax,Ed} = \frac{V_{Ed}}{2 \cdot n_1 \cdot \sin \alpha} + \frac{N_{Ed}}{2 \cdot n_1 \cdot \cos \alpha}
+$$
+
+**Ausziehfestigkeit rechtwinklig zur Faser** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+f_{ax,k} = 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_1\right)^{-0.1} \cdot \left(\rho_{k}\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \quad \left(d\ \text{in}\ \mathrm{mm},\ l_1\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{C24}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+$$
+
+**Scherfestigkeit am Gewinde, unter diesem Winkel** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+f_{v,\alpha,d} = \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)}
+$$
+
+**Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+R_{ax,1,d} = \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d}
+$$
+
+**Zug in einer Schraube: alle zusammen heben V**
+
+$$
+F_{ax,Ed} = \frac{V_{Ed}}{n_1 \cdot \sin \alpha}
 $$
 
 ### Druck unter der Fussplatte
@@ -104416,7 +106098,7 @@ $$
 | Riss durch die Löcher | Volle Last | $M_{Rd,net} = 21.73\,\mathrm{kNm}$ | $M_{Ed} = 1.26\,\mathrm{kNm}$ | $17.25$ |
 | Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 21.1\,\mathrm{N}/\mathrm{mm}^{2}$ | $16.00$ |
 
-> **Hinweis:** Querzug im Holz – Volle Last: Die Stifte reichen über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
+> **Hinweis:** Querzug im Holz – Volle Last: Der Anschluss reicht über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
 
 ### Balken ohne Verstärkung
 
@@ -104441,7 +106123,7 @@ $$
 | Riss durch die Löcher | Volle Last | $M_{Rd,net} = 13.72\,\mathrm{kNm}$ | $M_{Ed} = 2.21\,\mathrm{kNm}$ | $6.20$ |
 | Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 54.3\,\mathrm{N}/\mathrm{mm}^{2}$ | $6.23$ |
 
-> **Hinweis:** Querzug im Holz – Volle Last: Die Stifte reissen das Holz mit 13.6 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+> **Hinweis:** Querzug im Holz – Volle Last: Der Anschluss reisst das Holz mit 13.6 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
 
 ### Balken mit Verstärkung
 
@@ -104490,7 +106172,7 @@ $$
 | Riss durch die Löcher | Volle Last | $1 = 1$ | $\eta_{p,M} = 0.248$ | $4.03$ |
 | Spannung im Blech | Anprall | – | – | – |
 
-> **Hinweis:** Querzug im Holz – Volle Last: Die Stifte reichen über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
+> **Hinweis:** Querzug im Holz – Volle Last: Der Anschluss reicht über 79 % der Höhe: ab 70 % braucht es keine Verstärkung.
 
 > **Hinweis:** Spannung im Blech – Anprall: Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft.
 
@@ -104575,7 +106257,7 @@ $$
 | Riss durch die Löcher | Volle Last | $M_{Rd,net} = 17.54\,\mathrm{kNm}$ | $M_{Ed} = 0.54\,\mathrm{kNm}$ | $32.48$ |
 | Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 10.1\,\mathrm{N}/\mathrm{mm}^{2}$ | $33.58$ |
 
-> **Hinweis:** Querzug im Holz – Volle Last: Die Stifte reichen über 75 % der Höhe: ab 70 % braucht es keine Verstärkung.
+> **Hinweis:** Querzug im Holz – Volle Last: Der Anschluss reicht über 75 % der Höhe: ab 70 % braucht es keine Verstärkung.
 
 ### Balken mit Bolzen im Freien
 
@@ -104647,7 +106329,7 @@ $$
 | Holz im Anschluss | Volle Last | $V_{Rd} = 30.1\,\mathrm{kN}$ | $V_{Ed} = 19.3\,\mathrm{kN}$ | $1.56$ |
 | Querzug im Holz | Volle Last | – | – | – |
 
-> **Hinweis:** Querzug im Holz – Volle Last: Die Stifte reichen über 75 % der Höhe: ab 70 % braucht es keine Verstärkung.
+> **Hinweis:** Querzug im Holz – Volle Last: Der Anschluss reicht über 75 % der Höhe: ab 70 % braucht es keine Verstärkung.
 
 ### Stoss mit Verstärkung
 
@@ -104755,7 +106437,7 @@ $$
 | Holz im Anschluss | Volle Last | $R_{t,d} = 69.1\,\mathrm{kN}$ | $N_{Ed} = 20.0\,\mathrm{kN}$ | $3.46$ |
 | Querzug im Holz | Volle Last | – | – | – |
 
-> **Hinweis:** Querzug im Holz – Volle Last: Ein Holz des zweiten: Die Stifte reissen das Holz mit 3.4 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+> **Hinweis:** Querzug im Holz – Volle Last: Ein Holz des zweiten: Der Anschluss reisst das Holz mit 3.4 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
 
 ### Stütze am Ende der Schwelle
 
@@ -104898,6 +106580,101 @@ $$
 | Gurt am Versatz | Volle Last | $R_{a,d} = 29.7\,\mathrm{kN}$ | $F_{Ed} = 35.0\,\mathrm{kN}$ | $0.85$ |
 
 > **Warnung:** Gurt am Versatz – Volle Last: nicht erfüllt. Massgebend: das Vorholz, auf Abscheren.
+
+### Schräge Schrauben nach Norm
+
+**Angaben zur Verbindung**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 240\,\mathrm{mm} \qquad \alpha = 30{}^{\circ} \qquad l_1 = 190\,\mathrm{mm} \qquad l_2 = 150\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | Zug je Schraube [kN] | Druck je Schraube [kN] |
+| :--- | ---: | ---: |
+| Volle Last | $6.00$ | $6.00$ |
+| Mit Wind | $5.73$ | $2.27$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Querzug im Holz | Volle Last | – | – | – |
+| Gewinde im Holz | Volle Last | $R_{ax,1,d} = 8.39\,\mathrm{kN}$ | $F_{ax,Ed} = 6.00\,\mathrm{kN}$ | $1.40$ |
+| Zug und Knicken der Schrauben | Volle Last | – | – | – |
+
+> **Hinweis:** Querzug im Holz – Volle Last: Der Anschluss reicht über 74 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+> **Hinweis:** Zug und Knicken der Schrauben – Volle Last: Die Norm verlangt den Nachweis (SIA 265:2012, 6.5.3.2), nennt aber keinen Widerstand: mit «Nach Datenblatt» lassen sich Zug und Knicken der gewählten Schraube eingeben.
+
+### Schrauben nur auf Zug
+
+**Angaben zur Verbindung**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 240\,\mathrm{mm} \qquad \alpha = 45{}^{\circ} \qquad l_1 = 120\,\mathrm{mm} \qquad l_2 = 120\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | Zug je Schraube [kN] | Druck je Schraube [kN] |
+| :--- | ---: | ---: |
+| Volle Last | $5.66$ | $0.00$ |
+| Wind hebt ab | $0.00$ | $1.41$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Querzug im Holz | Wind hebt ab | – | – | – |
+| Gewinde im Holz | Volle Last | $R_{ax,1,d} = 6.24\,\mathrm{kN}$ | $F_{ax,Ed} = 5.66\,\mathrm{kN}$ | $1.10$ |
+| Zug und Knicken der Schrauben | Volle Last | $R_{t,d} = 12.0\,\mathrm{kN}$ | $F_{ax,t,Ed} = 5.66\,\mathrm{kN}$ | $2.12$ |
+| Druck zwischen den Hölzern | Wind hebt ab | – | – | $0.00$ |
+
+> **Hinweis:** Querzug im Holz – Wind hebt ab: Der Nebenträger: Der Anschluss reisst das Holz mit 1.6 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+
+> **Hinweis:** Druck zwischen den Hölzern – Wind hebt ab: Die Querkraft hebt den Nebenträger an: Schrauben, die alle auf Zug stehen, halten nur nach unten. Gekreuzte Schrauben tragen in beide Richtungen.
+
+### Kurze Schrauben im hohen Träger
+
+**Angaben zur Verbindung**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 400\,\mathrm{mm} \qquad b_2 = 160\,\mathrm{mm} \qquad h_2 = 440\,\mathrm{mm} \qquad \alpha = 45{}^{\circ} \qquad l_1 = 160\,\mathrm{mm} \qquad l_2 = 160\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | Zug je Schraube [kN] | Druck je Schraube [kN] |
+| :--- | ---: | ---: |
+| Volle Last | $4.24$ | $4.24$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Querzug im Holz | Volle Last | – | – | – |
+| Gewinde im Holz | Volle Last | $R_{ax,1,d} = 8.08\,\mathrm{kN}$ | $F_{ax,Ed} = 4.24\,\mathrm{kN}$ | $1.90$ |
+| Zug und Knicken der Schrauben | Volle Last | – | – | – |
+
+> **Hinweis:** Querzug im Holz – Volle Last: Der Nebenträger: Der Anschluss reisst das Holz mit 1.8 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+
+> **Hinweis:** Zug und Knicken der Schrauben – Volle Last: Zu den Widerständen der Schraube fehlt noch, woher sie kommen: Produkt und Datenblatt.
+
+### Verstärkter hoher Träger
+
+**Angaben zur Verbindung**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 400\,\mathrm{mm} \qquad b_2 = 160\,\mathrm{mm} \qquad h_2 = 440\,\mathrm{mm} \qquad \alpha = 45{}^{\circ} \qquad l_1 = 160\,\mathrm{mm} \qquad l_2 = 160\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | Zug je Schraube [kN] | Druck je Schraube [kN] |
+| :--- | ---: | ---: |
+| Anprall | $6.36$ | $6.36$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Querzug im Holz | Anprall | $R_{90,d} = 8.0\,\mathrm{kN}$ | $F_{t,90,Ed} = 2.64\,\mathrm{kN}$ | $3.03$ |
+| Gewinde im Holz | Anprall | $R_{ax,1,d} = 11.31\,\mathrm{kN}$ | $F_{ax,Ed} = 6.36\,\mathrm{kN}$ | $1.78$ |
+| Zug und Knicken der Schrauben | Anprall | $R_{k,d} = 7.0\,\mathrm{kN}$ | $F_{ax,c,Ed} = 6.36\,\mathrm{kN}$ | $1.10$ |
 
 ### Stützenfuss mit Knagge
 
@@ -106899,6 +108676,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 > **Warnung:** Verbindung 'Zu nah am Hirnholz': Der Abstand a\_3 ist für ⌀12 zu klein: mindestens 84 mm (SIA 265:2012, 6.2.1.2, Tabelle 20) → nichts zu rechnen.
 
 > **Warnung:** Verbindung 'Zu tiefer Versatz': Ein Einschnitt von 40 mm ist zu tief: hier sind höchstens 33 mm erlaubt (SIA 265:2012, 6.9.2.2, Tabelle 38) → nichts zu rechnen.
+
+> **Warnung:** Verbindung 'Gewinde zu nah am Hirnholz': Der Schwerpunkt des Gewindes liegt im Nebenträger nur 42 mm hinter dem Hirnholz, es braucht 80 mm: längere Schrauben oder ein flacherer Winkel helfen → nichts zu rechnen.
 
 > **Warnung:** Verbindung 'Zu kleine Fussplatte': Die Fussplatte ist zu klein: b\_p muss für HEB 200 und ihre Naht mindestens 215 mm sein → nichts zu rechnen.
 
@@ -110420,6 +112199,95 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Druck am Versatz – Volle Last | $\alpha_{Fca,\text{Volle Last}}$ | $1.33$ |  | berechnet |
 | Erfüllungsgrad Gurt am Versatz – Volle Last | $\alpha_{Fva,\text{Volle Last}}$ | $0.85$ |  | berechnet |
 | Tiefe des Einschnitts | $t_v$ | $40$ | mm | Vorgabe |
+| Abstand gleich gerichteter Schrauben nebeneinander | $a_y$ | $60$ | mm | Vorgabe |
+| Abstand der Reihen übereinander, in der Fuge gemessen | $a_z$ | $70$ | mm | Vorgabe |
+| Winkel zwischen Schraube und Achse des Nebenträgers | $\alpha$ | $30$ | ° | Vorgabe |
+| Breite des Nebenträgers | $b$ | $140$ | mm | Vorgabe |
+| Breite des Hauptträgers | $b_2$ | $140$ | mm | Vorgabe |
+| Abstand der beiden Schrauben eines Paars, wo sie sich kreuzen | $c$ | $60$ | mm | Vorgabe |
+| Nenndurchmesser der Schrauben | $d$ | $8$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Höhe des Nebenträgers | $h$ | $200$ | mm | Vorgabe |
+| Höhe des Hauptträgers | $h_2$ | $240$ | mm | Vorgabe |
+| Gewinde im Nebenträger, längs der Schraube | $l_1$ | $190$ | mm | Vorgabe |
+| Gewinde im Hauptträger, längs der Schraube | $l_2$ | $150$ | mm | Vorgabe |
+| Erfüllungsgrad Gewinde im Holz – Mit Wind | $\alpha_{Rax,\text{Mit Wind}}$ | $1.46$ |  | berechnet |
+| Erfüllungsgrad Gewinde im Holz – Volle Last | $\alpha_{Rax,\text{Volle Last}}$ | $1.40$ |  | berechnet |
+| Erfüllungsgrad Zug und Knicken der Schrauben – Mit Wind | $\alpha_{Rt,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Zug und Knicken der Schrauben – Volle Last | $\alpha_{Rt,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers | $o$ | $0$ | mm | Vorgabe |
+| Paare übereinander | $n_z$ | $1$ |  | Vorgabe |
+| Paare nebeneinander | $n_y$ | $1$ |  | Vorgabe |
+| Knickwiderstand einer Schraube im Holz, als Bemessungswert | $R_{k,d}$ | $7$ | kN | Vorgabe |
+| Zugwiderstand einer Schraube, als Bemessungswert | $R_{t,d}$ | $12$ | kN | Vorgabe |
+| Mindestabstand vom Hirnholz zum Schwerpunkt des Gewindes | $a_{e,min}$ | $40$ | mm | Vorgabe |
+| Mindestabstand zweier Schrauben, die sich kreuzen | $a_{x,min}$ | $12$ | mm | Vorgabe |
+| Abstand gleich gerichteter Schrauben nebeneinander | $a_y$ | $60$ | mm | Vorgabe |
+| Abstand der Reihen übereinander, in der Fuge gemessen | $a_z$ | $70$ | mm | Vorgabe |
+| Winkel zwischen Schraube und Achse des Nebenträgers | $\alpha$ | $45$ | ° | Vorgabe |
+| Breite des Nebenträgers | $b$ | $140$ | mm | Vorgabe |
+| Breite des Hauptträgers | $b_2$ | $140$ | mm | Vorgabe |
+| Nenndurchmesser der Schrauben | $d$ | $8$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Höhe des Nebenträgers | $h$ | $200$ | mm | Vorgabe |
+| Höhe des Hauptträgers | $h_2$ | $240$ | mm | Vorgabe |
+| Gewinde im Nebenträger, längs der Schraube | $l_1$ | $120$ | mm | Vorgabe |
+| Gewinde im Hauptträger, längs der Schraube | $l_2$ | $120$ | mm | Vorgabe |
+| Erfüllungsgrad Druck zwischen den Hölzern – Volle Last | $\alpha_{Nc,\text{Volle Last}}$ | $6.30$ |  | berechnet |
+| Erfüllungsgrad Druck zwischen den Hölzern – Wind hebt ab | $\alpha_{Nc,\text{Wind hebt ab}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Gewinde im Holz – Volle Last | $\alpha_{Rax,\text{Volle Last}}$ | $1.10$ |  | berechnet |
+| Erfüllungsgrad Gewinde im Holz – Wind hebt ab | $\alpha_{Rax,\text{Wind hebt ab}}$ | $4.41$ |  | berechnet |
+| Erfüllungsgrad Querzug im Holz – Wind hebt ab | $\alpha_{Ft90,\text{Wind hebt ab}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Zug und Knicken der Schrauben – Volle Last | $\alpha_{Rt,\text{Volle Last}}$ | $2.12$ |  | berechnet |
+| Erfüllungsgrad Zug und Knicken der Schrauben – Wind hebt ab | $\alpha_{Rt,\text{Wind hebt ab}}$ | $4.95$ |  | berechnet |
+| Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers | $o$ | $0$ | mm | Vorgabe |
+| Schrauben übereinander | $n_z$ | $1$ |  | Vorgabe |
+| Schrauben nebeneinander | $n_y$ | $2$ |  | Vorgabe |
+| Knickwiderstand einer Schraube im Holz, als Bemessungswert | $R_{k,d}$ | $7$ | kN | Vorgabe |
+| Zugwiderstand einer Schraube, als Bemessungswert | $R_{t,d}$ | $12$ | kN | Vorgabe |
+| Mindestabstand vom Hirnholz zum Schwerpunkt des Gewindes | $a_{e,min}$ | $40$ | mm | Vorgabe |
+| Mindestabstand zweier Schrauben, die sich kreuzen | $a_{x,min}$ | $12$ | mm | Vorgabe |
+| Abstand gleich gerichteter Schrauben nebeneinander | $a_y$ | $60$ | mm | Vorgabe |
+| Abstand der Reihen übereinander, in der Fuge gemessen | $a_z$ | $70$ | mm | Vorgabe |
+| Winkel zwischen Schraube und Achse des Nebenträgers | $\alpha$ | $45$ | ° | Vorgabe |
+| Breite des Nebenträgers | $b$ | $140$ | mm | Vorgabe |
+| Breite des Hauptträgers | $b_2$ | $160$ | mm | Vorgabe |
+| Abstand der beiden Schrauben eines Paars, wo sie sich kreuzen | $c$ | $60$ | mm | Vorgabe |
+| Nenndurchmesser der Schrauben | $d$ | $8$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Höhe des Nebenträgers | $h$ | $400$ | mm | Vorgabe |
+| Höhe des Hauptträgers | $h_2$ | $440$ | mm | Vorgabe |
+| Gewinde im Nebenträger, längs der Schraube | $l_1$ | $160$ | mm | Vorgabe |
+| Gewinde im Hauptträger, längs der Schraube | $l_2$ | $160$ | mm | Vorgabe |
+| Erfüllungsgrad Gewinde im Holz – Volle Last | $\alpha_{Rax,\text{Volle Last}}$ | $1.90$ |  | berechnet |
+| Erfüllungsgrad Querzug im Holz – Volle Last | $\alpha_{Ft90,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Zug und Knicken der Schrauben – Volle Last | $\alpha_{Rt,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers | $o$ | $0$ | mm | Vorgabe |
+| Paare übereinander | $n_z$ | $1$ |  | Vorgabe |
+| Paare nebeneinander | $n_y$ | $1$ |  | Vorgabe |
+| Widerstand der Verstärkung gegen Querzug, als Bemessungswert | $R_{90,d}$ | $8$ | kN | Vorgabe |
+| Knickwiderstand einer Schraube im Holz, als Bemessungswert | $R_{k,d}$ | $7$ | kN | Vorgabe |
+| Zugwiderstand einer Schraube, als Bemessungswert | $R_{t,d}$ | $12$ | kN | Vorgabe |
+| Mindestabstand vom Hirnholz zum Schwerpunkt des Gewindes | $a_{e,min}$ | $40$ | mm | Vorgabe |
+| Mindestabstand zweier Schrauben, die sich kreuzen | $a_{x,min}$ | $12$ | mm | Vorgabe |
+| Abstand gleich gerichteter Schrauben nebeneinander | $a_y$ | $60$ | mm | Vorgabe |
+| Abstand der Reihen übereinander, in der Fuge gemessen | $a_z$ | $70$ | mm | Vorgabe |
+| Winkel zwischen Schraube und Achse des Nebenträgers | $\alpha$ | $45$ | ° | Vorgabe |
+| Breite des Nebenträgers | $b$ | $140$ | mm | Vorgabe |
+| Breite des Hauptträgers | $b_2$ | $160$ | mm | Vorgabe |
+| Abstand der beiden Schrauben eines Paars, wo sie sich kreuzen | $c$ | $60$ | mm | Vorgabe |
+| Nenndurchmesser der Schrauben | $d$ | $8$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Höhe des Nebenträgers | $h$ | $400$ | mm | Vorgabe |
+| Höhe des Hauptträgers | $h_2$ | $440$ | mm | Vorgabe |
+| Gewinde im Nebenträger, längs der Schraube | $l_1$ | $160$ | mm | Vorgabe |
+| Gewinde im Hauptträger, längs der Schraube | $l_2$ | $160$ | mm | Vorgabe |
+| Erfüllungsgrad Gewinde im Holz – Anprall | $\alpha_{Rax,\text{Anprall}}$ | $1.78$ |  | berechnet |
+| Erfüllungsgrad Querzug im Holz – Anprall | $\alpha_{Ft90,\text{Anprall}}$ | $3.03$ |  | berechnet |
+| Erfüllungsgrad Zug und Knicken der Schrauben – Anprall | $\alpha_{Rt,\text{Anprall}}$ | $1.10$ |  | berechnet |
+| Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers | $o$ | $0$ | mm | Vorgabe |
+| Paare übereinander | $n_z$ | $1$ |  | Vorgabe |
+| Paare nebeneinander | $n_y$ | $1$ |  | Vorgabe |
 | Breite des Betons unter der Stütze, in der Richtung der Flansche | $B$ | $1200$ | mm | Vorgabe |
 | Höhe des Betons unter der Stütze | $H$ | $500$ | mm | Vorgabe |
 | Länge des Betons unter der Stütze, in der Richtung des Stegs | $L$ | $1200$ | mm | Vorgabe |
@@ -110438,6 +112306,26 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Querkraft am Fuss – Wenig Druck | $\alpha_{V,\text{Wenig Druck}}$ | $1.70$ |  | berechnet |
 | Dicke der Fussplatte | $t$ | $25$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |
+| Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $3$ | mm | Vorgabe |
+| Von der Oberkante des Trägers zur Platte | $a_o$ | $35$ | mm | Vorgabe |
+| Randabstand in der Platte oben und unten | $e_1$ | $35$ | mm | Vorgabe |
+| Randabstand in der Platte zur Seite | $e_2$ | $35$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $9.05$ |  | berechnet |
+| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $6.58$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $2.96$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $2.27$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $2.87$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $2.40$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $10.61$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $7.72$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $6.16$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $4.48$ |  | berechnet |
+| Erfüllungsgrad Normalkraft am tragenden Bauteil – Mit Wind | $\alpha_{Ft,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Abstand der Schrauben übereinander | $p_1$ | $55$ | mm | Vorgabe |
+| Schrauben übereinander, je Seite des Stegs | $n_1$ | $3$ |  | Vorgabe |
+| Dicke der Stirnplatte | $t$ | $15$ | mm | Vorgabe |
+| Abstand der beiden Spalten, quer zum Steg | $w$ | $100$ | mm | Vorgabe |
 | Breite des Betons unter der Stütze, in der Richtung der Flansche | $B$ | $450$ | mm | Vorgabe |
 | Höhe des Betons unter der Stütze | $H$ | $800$ | mm | Vorgabe |
 | Länge des Betons unter der Stütze, in der Richtung des Stegs | $L$ | $500$ | mm | Vorgabe |
@@ -110510,26 +112398,6 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Abstand der Anker untereinander, längs des Flanschs | $p_A$ | $150$ | mm | Vorgabe |
 | Dicke der Fussplatte | $t$ | $35$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |
-| Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $3$ | mm | Vorgabe |
-| Von der Oberkante des Trägers zur Platte | $a_o$ | $35$ | mm | Vorgabe |
-| Randabstand in der Platte oben und unten | $e_1$ | $35$ | mm | Vorgabe |
-| Randabstand in der Platte zur Seite | $e_2$ | $35$ | mm | Vorgabe |
-| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
-| Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $9.05$ |  | berechnet |
-| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $6.58$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $2.96$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $2.27$ |  | berechnet |
-| Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $2.87$ |  | berechnet |
-| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $2.40$ |  | berechnet |
-| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $10.61$ |  | berechnet |
-| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $7.72$ |  | berechnet |
-| Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $6.16$ |  | berechnet |
-| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $4.48$ |  | berechnet |
-| Erfüllungsgrad Normalkraft am tragenden Bauteil – Mit Wind | $\alpha_{Ft,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
-| Abstand der Schrauben übereinander | $p_1$ | $55$ | mm | Vorgabe |
-| Schrauben übereinander, je Seite des Stegs | $n_1$ | $3$ |  | Vorgabe |
-| Dicke der Stirnplatte | $t$ | $15$ | mm | Vorgabe |
-| Abstand der beiden Spalten, quer zum Steg | $w$ | $100$ | mm | Vorgabe |
 | Breite des Betons unter der Stütze, in der Richtung der Flansche | $B$ | $1500$ | mm | Vorgabe |
 | Höhe des Betons unter der Stütze | $H$ | $1000$ | mm | Vorgabe |
 | Länge des Betons unter der Stütze, in der Richtung des Stegs | $L$ | $1500$ | mm | Vorgabe |
@@ -110601,6 +112469,25 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Druck im Holz – Volle Last | $\alpha_{Fc,\text{Volle Last}}$ | $0.90$ |  | berechnet |
 | Dicke der Fussplatte | $t$ | $5$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $20$ | mm | Vorgabe |
+| Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $4$ | mm | Vorgabe |
+| Randabstand in der Platte oben und unten | $e_1$ | $40$ | mm | Vorgabe |
+| Randabstand in der Platte zur Seite | $e_2$ | $40$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $6.27$ |  | berechnet |
+| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $5.13$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $3.02$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $2.49$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $4.13$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $3.44$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $8.41$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $6.88$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $6.31$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $5.17$ |  | berechnet |
+| Erfüllungsgrad Normalkraft am tragenden Bauteil – Mit Wind | $\alpha_{Ft,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Abstand der Schrauben übereinander | $p_1$ | $60$ | mm | Vorgabe |
+| Schrauben übereinander, je Seite des Stegs | $n_1$ | $3$ |  | Vorgabe |
+| Dicke der Stirnplatte | $t$ | $10$ | mm | Vorgabe |
+| Abstand der beiden Spalten, quer zum Steg | $w$ | $110$ | mm | Vorgabe |
 | Breite der Schwelle | $b$ | $140$ | mm | Vorgabe |
 | Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
 | Druckfestigkeit des Mörtels, charakteristisch | $f_{ck,m}$ | $50$ | N/mm² | Vorgabe |
@@ -110643,25 +112530,6 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Normalkraft und Moment in der Fuge – Wind hebt ab | $\alpha_{MN,\text{Wind hebt ab}}$ | $0.00$ |  | berechnet |
 | Erfüllungsgrad Schub in der Fuge – Volle Last | $\alpha_{V,\text{Volle Last}}$ | $1.62$ |  | berechnet |
 | Erfüllungsgrad Schub in der Fuge – Wind hebt ab | $\alpha_{V,\text{Wind hebt ab}}$ | $0.00$ |  | berechnet |
-| Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $4$ | mm | Vorgabe |
-| Randabstand in der Platte oben und unten | $e_1$ | $40$ | mm | Vorgabe |
-| Randabstand in der Platte zur Seite | $e_2$ | $40$ | mm | Vorgabe |
-| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
-| Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $6.27$ |  | berechnet |
-| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $5.13$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $3.02$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $2.49$ |  | berechnet |
-| Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $4.13$ |  | berechnet |
-| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $3.44$ |  | berechnet |
-| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $8.41$ |  | berechnet |
-| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $6.88$ |  | berechnet |
-| Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $6.31$ |  | berechnet |
-| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $5.17$ |  | berechnet |
-| Erfüllungsgrad Normalkraft am tragenden Bauteil – Mit Wind | $\alpha_{Ft,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
-| Abstand der Schrauben übereinander | $p_1$ | $60$ | mm | Vorgabe |
-| Schrauben übereinander, je Seite des Stegs | $n_1$ | $3$ |  | Vorgabe |
-| Dicke der Stirnplatte | $t$ | $10$ | mm | Vorgabe |
-| Abstand der beiden Spalten, quer zum Steg | $w$ | $110$ | mm | Vorgabe |
 | Durchmesser der Stäbe durch die Fuge | $\varnothing$ | $16$ | mm | Vorgabe |
 | Höhe des Betons unter der Fuge | $H$ | $600$ | mm | Vorgabe |
 | Breite des Streifens, für den die Kräfte gelten | $b$ | $1000$ | mm | Vorgabe |

@@ -245,6 +245,23 @@ export const ZEICHEN = {
   'vb-versatz-doppelt': {
     pfade: ['M2 8h4l1.8 4L12 8l3.5 6.5L19 8h3v12H2z'],
   },
+  // Der Nebenträger stösst rechts an den Hauptträger, schräge Schrauben gehen durch die Fuge.
+  'vb-art-vollgewinde': {
+    pfade: ['M2.5 3.5H9v17H2.5z M9 5.5h12.5v13H9', 'M4 7l11 10 M4 17L15 7'],
+  },
+  'vb-haupttraeger': {
+    pfade: ['M4 3h8v18H4z M12 7h9 M12 17h9', 'M6 7h4 M6 11h4 M6 15h4'],
+  },
+  // Eine Schraube mit Gewinde bis zum Kopf.
+  'vb-vollgewinde': {
+    pfade: ['M4 4l3-1.5 M4 4l-1.5 3 M4.5 4.5L20 20', 'M9.5 6l-3.5 3.5 M12.5 9L9 12.5 M15.5 12L12 15.5 M18.5 15L15 18.5'],
+  },
+  'vb-schraeg-gekreuzt': {
+    pfade: ['M12 2v20', 'M4 5l16 14 M4 19L20 5'],
+  },
+  'vb-schraeg-zug': {
+    pfade: ['M12 2v20', 'M4 3l16 11 M4 9.5l16 11'],
+  },
   // Die Stütze auf ihrer Platte, darunter Mörtel und Beton.
   'vb-art-stuetzenfuss': {
     pfade: ['M8.5 2v11 M15.5 2v11', 'M2.5 17h19v5h-19z'],

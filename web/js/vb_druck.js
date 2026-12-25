@@ -15,8 +15,8 @@ import { t } from './sprache.js';
 import { datenblatt, hilfeVon, schalter } from './vb_maske.js';
 import { katalog } from './zustand.js';
 
-/** Was alle teilen: ihre Gruppen, das Setzen eines Felds, die Hölzer und die Wahlen des Querdrucks. */
-function druck(art, e, aendern) {
+/** Was alle teilen, auch schräge Schrauben zwischen zwei Hölzern: ihre Gruppen, das Setzen eines Felds, die Hölzer und die Wahlen des Querdrucks. */
+export function druck(art, e, aendern) {
   const s = e[art];
   const amTeil = (veraenderer) => aendern((x) => veraenderer(x[art]));
   const setzen = (schluessel) => (w) => amTeil((x) => { x[schluessel] = w; });

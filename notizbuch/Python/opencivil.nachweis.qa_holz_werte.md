@@ -1,5 +1,5 @@
 ---
-erzeugt: 6b9bf8b32d07
+erzeugt: 0452fd60b5c4
 art: modul
 tags: [modul]
 ---
@@ -149,6 +149,7 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_holzfuss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
+- [[opencivil.verbindungen.nachweise_vollgewinde]]
 
 ## Formeln aus diesem Modul
 

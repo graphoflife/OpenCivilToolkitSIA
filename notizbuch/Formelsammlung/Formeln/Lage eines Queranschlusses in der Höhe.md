@@ -1,5 +1,5 @@
 ---
-erzeugt: 5294ad88d8ac
+erzeugt: 09d7bc855a43
 art: formel
 tags: [formel]
 ---
@@ -24,7 +24,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-a/h = \frac{a}{h_2} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.71
+a/h = \frac{a}{h_2} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.713
 $$
 
 ## Gebraucht von
@@ -33,7 +33,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise_holz#Querzug.im_holz|Querzug.im_holz]]
+- [[opencivil.verbindungen.nachweise_holz#queranschluss|queranschluss]]
 
 ## Themen
 
@@ -43,6 +43,6 @@ $$
 
 ## Theorie
 
-$a$ misst vom beanspruchten Rand bis zum Stabdübel, der am weitesten weg ist.
-Je tiefer die Stabdübel ins Holz reichen, desto weniger reisst es quer zur
-Faser auf.
+$a$ misst vom beanspruchten Rand bis zum Verbindungsmittel, das am weitesten weg
+ist; bei einer schrägen Schraube bis zum Schwerpunkt ihres Gewindes. Je tiefer
+der Anschluss ins Holz reicht, desto weniger reisst es quer zur Faser auf.

@@ -1443,16 +1443,6 @@ SAETZE: Dict[str, str] = {
     "Der Stift biegt sich, bevor das Holz bricht.":
         "The fastener bends before the [Holz:sg] fails.",
     "Dicke eines Blechs": "Thickness of [Blech:a]",
-    "Die Stifte reichen über {anteil:.0f} % der Höhe: ab 70 % braucht es keine Verstärkung.":
-        (
-            "The fasteners extend over {anteil:.0f} % of the depth: from 70 % no strengthening is "
-            "needed."),
-    (
-        "Die Stifte reissen das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von 2012 "
-        "verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben."):
-        (
-            "The fasteners split the [Holz:sg] perpendicular to the grain with {F:.1f} kN. SIA 265"
-            " of 2012 requires strengthening here, for example with [Vollgewindeschraube:pl]."),
     (
         "Die Stifte sitzen {versatz:.0f} mm neben der Achse des Holzes: eine Normalkraft bringt "
         "dazu das Moment N · {versatz:.0f} mm."):
@@ -1490,9 +1480,6 @@ SAETZE: Dict[str, str] = {
     "Schnitt durch die Bolzen": "[Schnitt:Sg] through the [Schraube:pl]",
     "Verschiebungsmodul je Stift und Fuge, längs der Faser":
         "Slip modulus per fastener and joint, parallel to the grain",
-    "Vom beanspruchten Rand bis zum entferntesten Stift":
-        "From the loaded [Rand:sg] to the farthest fastener",
-    "Was die Stifte quer zur Faser bringen": "What the fasteners apply perpendicular to the grain",
     "Widerstand eines Stifts, alle Fugen zusammen":
         "[Widerstand:Sg] of a fastener, all joints together",
     "Zugfestigkeit der Bolzen": "[Zugfestigkeit:Sg] of the [Schraube:pl]",
@@ -3535,4 +3522,305 @@ SAETZE: Dict[str, str] = {
         (
             "just above a [Decke:sg], where the [Stütze:sg] is held laterally: there it bends "
             "least when it buckles"),
+    "Abstand der Reihen übereinander, in der Fuge gemessen":
+        "Spacing of the rows one above the other, measured in the joint",
+    "Abstand der beiden Schrauben eines Paars, wo sie sich kreuzen":
+        "Distance between the two screws of a pair where they cross",
+    "Abstand gleich gerichteter Schrauben nebeneinander":
+        "Spacing of screws with the same direction, side by side",
+    "Alle Schrauben der Verbindung": "All the screws of the connection",
+    "Alle gleich gerichtet: sie ziehen den Nebenträger hoch und an den Hauptträger":
+        (
+            "All in the same direction: they pull the secondary [Träger:sg] up and against the "
+            "main [Träger:sg]"),
+    "Ausziehfestigkeit rechtwinklig zur Faser": "Withdrawal strength perpendicular to the grain",
+    "Breite des Hauptträgers": "Width of the main [Träger:sg]",
+    "Breite des Nebenträgers": "Width of the secondary [Träger:sg]",
+    "Höhe des Hauptträgers": "Height of the main [Träger:sg]",
+    "Höhe des Nebenträgers": "Height of the secondary [Träger:sg]",
+    "Das Gewinde im Hauptträger ist zu kurz: mindestens {ab:.0f} mm ({stelle}).":
+        "The thread in the main [Träger:sg] is too short: at least {ab:.0f} mm ({stelle}).",
+    (
+        "Das Gewinde im Nebenträger ist zu kurz: durch das Hirnholz braucht es mindestens {ab:.0f}"
+        " mm ({stelle})."):
+        (
+            "The thread in the secondary [Träger:sg] is too short: through the [Hirnholz:sg] at "
+            "least {ab:.0f} mm are needed ({stelle})."),
+    "Der Anschluss reicht über {anteil:.0f} % der Höhe: ab 70 % braucht es keine Verstärkung.":
+        (
+            "The connection extends over {anteil:.0f} % of the height: from 70 % on no "
+            "strengthening is needed."),
+    (
+        "Der Anschluss reisst das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von 2012 "
+        "verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben."):
+        (
+            "The connection splits the [Holz:sg] with {F:.1f} kN perpendicular to the grain. SIA "
+            "265 of 2012 requires strengthening here, for example with [Vollgewindeschraube:pl]."),
+    "Der Hauptträger auf Verdrehen: der Nebenträger hängt nur an einer Seite.":
+        "The main [Träger:sg] in [Torsion:sg]: the secondary [Träger:sg] hangs on one side only.",
+    "Der Hauptträger ist für diese Schrauben zu schmal: mindestens {ab:.0f} mm ({stelle}).":
+        "The main [Träger:sg] is too narrow for these screws: at least {ab:.0f} mm ({stelle}).",
+    "Der Nebenträger ist für diese Schrauben zu niedrig: mindestens {ab:.0f} mm ({stelle}).":
+        (
+            "The secondary [Träger:sg] is not high enough for these screws: at least {ab:.0f} mm "
+            "({stelle})."),
+    (
+        "Der Schwerpunkt des Gewindes liegt im Nebenträger nur {ist:.0f} mm hinter dem Hirnholz, "
+        "es braucht {ab:.0f} mm: längere Schrauben oder ein flacherer Winkel helfen."):
+        (
+            "The centre of the thread in the secondary [Träger:sg] lies only {ist:.0f} mm behind "
+            "the [Hirnholz:sg], {ab:.0f} mm are needed: longer screws or a flatter inclination "
+            "help."),
+    (
+        "Der Zug zieht die Hölzer auseinander: Schrauben, die alle auf Zug stehen, brauchen Druck "
+        "in der Fuge. Gekreuzte Schrauben tragen auch Zug."):
+        (
+            "The tension pulls the [Holz:pl] apart: screws that all work in tension need "
+            "compression in the joint. Crossed screws also carry tension."),
+    "Die Hölzer neben dem Anschluss, auch die Querkraft im Nebenträger.":
+        (
+            "The [Holz:pl] beside the connection, including the [Querkraft:sg] in the secondary "
+            "[Träger:sg]."),
+    (
+        "Die Querkraft hebt den Nebenträger an: Schrauben, die alle auf Zug stehen, halten nur "
+        "nach unten. Gekreuzte Schrauben tragen in beide Richtungen."):
+        (
+            "The [Querkraft:sg] lifts the secondary [Träger:sg]: screws that all work in tension "
+            "hold only downwards. Crossed screws carry in both directions."),
+    (
+        "Die Schrauben eines Paars kreuzen sich zu nah: es braucht mindestens {ab:.0f} mm von "
+        "Achse zu Achse."):
+        (
+            "The screws of a pair cross too closely: at least {ab:.0f} mm from [Achse:sg] to "
+            "[Achse:sg] are needed."),
+    (
+        "Die Schrauben schauen aus dem Nebenträger: mit {l:.0f} mm Gewinde reichen sie in der Höhe"
+        " {ist:.0f} mm von seiner Mitte weg, Platz sind {bis:.0f} mm."):
+        (
+            "The screws stick out of the secondary [Träger:sg]: with {l:.0f} mm of thread they "
+            "reach {ist:.0f} mm from its middle in height, there is room for {bis:.0f} mm."),
+    (
+        "Die Schrauben schauen hinten aus dem Hauptträger: sie reichen {ist:.0f} mm tief, er ist "
+        "{bis:.0f} mm breit."):
+        (
+            "The screws stick out at the back of the main [Träger:sg]: they reach {ist:.0f} mm "
+            "deep, it is {bis:.0f} mm wide."),
+    (
+        "Die Schrauben schauen oben aus dem Hauptträger: sie brauchen {ist:.0f} mm über der Mitte "
+        "des Nebenträgers, Platz sind {bis:.0f} mm."):
+        (
+            "The screws stick out at the top of the main [Träger:sg]: they need {ist:.0f} mm above"
+            " the middle of the secondary [Träger:sg], there is room for {bis:.0f} mm."),
+    (
+        "Die Schrauben schauen unten aus dem Hauptträger: sie brauchen {ist:.0f} mm unter der "
+        "Mitte des Nebenträgers, Platz sind {bis:.0f} mm."):
+        (
+            "The screws stick out at the bottom of the main [Träger:sg]: they need {ist:.0f} mm "
+            "below the middle of the secondary [Träger:sg], there is room for {bis:.0f} mm."),
+    (
+        "Die äussersten Schrauben sind zu nah am Rand des Nebenträgers: {ist:.0f} mm, es braucht "
+        "mindestens {ab:.0f} mm ({stelle})."):
+        (
+            "The outermost screws are too close to the [Rand:sg] of the secondary [Träger:sg]: "
+            "{ist:.0f} mm, at least {ab:.0f} mm are needed ({stelle})."),
+    "Druck je Schraube [kN]": "Compression per screw [kN]",
+    "Zug je Schraube [kN]": "Tension per screw [kN]",
+    (
+        "Ein Nebenträger stirnseitig an einem Hauptträger, mit schrägen Schrauben durch die Fuge: "
+        "für Querkraft und Normalkraft"):
+        (
+            "A secondary [Träger:sg] with its end face against a main [Träger:sg], with inclined "
+            "screws through the joint: for [Querkraft:sg] and [Normalkraft:sg]"),
+    "Gekreuzt": "Crossed",
+    "Nur auf Zug": "Tension only",
+    "Gewinde im Hauptträger": "Thread in the main [Träger:sg]",
+    "Gewinde im Nebenträger": "Thread in the secondary [Träger:sg]",
+    "Gewinde im Hauptträger, längs der Schraube": "Thread in the main [Träger:sg], along the screw",
+    "Gewinde im Nebenträger, längs der Schraube":
+        "Thread in the secondary [Träger:sg], along the screw",
+    "Gewinde im Holz": "Thread in the [Holz:sg]",
+    "Grösster Druck in einer Schraube gegen ihren Knickwiderstand":
+        "Largest compression in a screw against its [Widerstand:sg] to [Knicken:sg]",
+    "Grösster Zug in einer Schraube gegen ihren Zugwiderstand":
+        "Largest tension in a screw against its tensile [Widerstand:sg]",
+    "Hauptträger": "Main [Träger:sg]",
+    "Nebenträger": "Secondary [Träger:sg]",
+    "der Hauptträger": "the main [Träger:sg]",
+    "der Nebenträger": "the secondary [Träger:sg]",
+    "Hirnholz ab": "[Hirnholz:Sg] from",
+    "Kreuzende ab": "Crossing from",
+    (
+        "Im Hauptträger liegt der Schwerpunkt eines Gewindes zu nah am Rand: {ist:.0f} mm, es "
+        "braucht mindestens {ab:.0f} mm ({stelle})."):
+        (
+            "In the main [Träger:sg] the centre of a thread lies too close to the [Rand:sg]: "
+            "{ist:.0f} mm, at least {ab:.0f} mm are needed ({stelle})."),
+    (
+        "Im Nebenträger liegt der Schwerpunkt eines Gewindes zu nah am Rand: {ist:.0f} mm, es "
+        "braucht mindestens {ab:.0f} mm ({stelle})."):
+        (
+            "In the secondary [Träger:sg] the centre of a thread lies too close to the [Rand:sg]: "
+            "{ist:.0f} mm, at least {ab:.0f} mm are needed ({stelle})."),
+    "Im Paar": "Within the pair",
+    "In der Feuchteklasse 3 sind Schrauben durch das Hirnholz nicht zulässig ({stelle}).":
+        "In [Feuchteklasse:sg] 3, screws through the [Hirnholz:sg] are not permitted ({stelle}).",
+    "In der Höhe": "In height",
+    (
+        "Je Paar eine Schraube auf Zug und eine auf Druck: trägt Querkraft in beide Richtungen, "
+        "dazu Zug und Druck"):
+        (
+            "Per pair one screw in tension and one in compression: carries [Querkraft:sg] in both "
+            "directions, plus tension and compression"),
+    (
+        "Jede Schraube wirkt nur in ihrer Achse, und alle gleich gerichteten gleich stark. Reibung"
+        " in der Fuge zählt nicht mit."):
+        (
+            "Each screw acts only along its [Achse:sg], and all with the same direction equally. "
+            "Friction in the joint does not count."),
+    "Knickwiderstand einer Schraube im Holz, als Bemessungswert":
+        "[Widerstand:Sg] to [Knicken:sg] of a screw in the [Holz:sg], as [Bemessungswert:a]",
+    "Zugwiderstand einer Schraube, als Bemessungswert":
+        "Tensile [Widerstand:sg] of a screw, as [Bemessungswert:a]",
+    "Kraft gegen Widerstand einer Schraube": "Force against [Widerstand:sg] of a screw",
+    "Kraft in der am stärksten belasteten Schraube": "Force in the most heavily loaded screw",
+    "Mindestabstand vom Hirnholz zum Schwerpunkt des Gewindes":
+        "Minimum distance from the [Hirnholz:sg] to the centre of the thread",
+    "Mindestabstand zweier Schrauben, die sich kreuzen":
+        "Minimum distance between two screws that cross",
+    "Mindestabstände nach Tabelle 36; Zug und Knicken der Schraube bleiben offen":
+        (
+            "Minimum distances according to Table 36; tension and [Knicken:sg] of the screw remain"
+            " open"),
+    "Nebeneinander stehen die Schrauben zu eng: hier braucht es mindestens {ab:.0f} mm.":
+        "Side by side the screws are too close: at least {ab:.0f} mm are needed here.",
+    (
+        "Übereinander stehen die Schrauben zu eng: unter diesem Winkel braucht es mindestens "
+        "{ab:.0f} mm ({stelle})."):
+        (
+            "One above the other the screws are too close: with this inclination at least {ab:.0f}"
+            " mm are needed ({stelle})."),
+    "Nebenträger tiefer um": "Secondary [Träger:sg] lower by",
+    (
+        "Nebenträger {b:.0f} × {h:.0f} mm aus {holz}, stirnseitig an einem Hauptträger {b_2:.0f} ×"
+        " {h_2:.0f} mm aus {holz_2}. V und N wirken in der Fuge, in der Mitte der Schrauben."):
+        (
+            "Secondary [Träger:sg] {b:.0f} × {h:.0f} mm of {holz}, with its end face against a "
+            "main [Träger:sg] {b_2:.0f} × {h_2:.0f} mm of {holz_2}. V and N act in the joint, at "
+            "the middle of the screws."),
+    "Nenndurchmesser der Schrauben": "Nominal diameter of the screws",
+    "Paare nebeneinander": "Pairs side by side",
+    "Paare übereinander": "Pairs one above the other",
+    "Scherfestigkeit am Gewinde, unter diesem Winkel":
+        "[Schub:Sg] strength at the thread, with this inclination",
+    "Schräge Schrauben": "Inclined screws",
+    "Verdrehen": "Twisting",
+    "Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel":
+        "From the loaded [Rand:sg] to the furthest fastener",
+    "Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers":
+        "From the top of the main [Träger:sg] to the top of the secondary [Träger:sg]",
+    "Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken":
+        "What the thread of a screw holds, against pulling out and pushing in",
+    "Was der Anschluss quer zur Faser bringt":
+        "What the connection brings perpendicular to the grain",
+    "Was die schrägen Schrauben in die Fuge drücken":
+        "What the inclined screws press into the joint",
+    "Widerstände der Schraube nach: {quelle}.":
+        "[Widerstand:Pl] of the screw according to: {quelle}.",
+    (
+        "Wie weit der Hauptträger neben den Schrauben weitergeht: bis zu seinem Ende braucht es "
+        "zehn Durchmesser."):
+        (
+            "How far the main [Träger:sg] continues beside the screws: up to its end ten diameters"
+            " are needed."),
+    "Winkel zwischen Schraube und Achse des Nebenträgers":
+        "Inclination of the screw to the [Achse:sg] of the secondary [Träger:sg]",
+    "Winkel zwischen Schraube und Faser": "Inclination of the screw to the grain",
+    "Zu den Widerständen der Schraube fehlt noch, woher sie kommen: Produkt und Datenblatt.":
+        (
+            "For the [Widerstand:pl] of the screw the source is still missing: product and data "
+            "sheet."),
+    "Zug in einer Schraube: alle zusammen heben V": "Tension in a screw: all together lift V",
+    "Zug und Knicken der Schrauben": "Tension and [Knicken:sg] of the screws",
+    "Zug- und Knickwiderstand der Schraube und ihre Mindestabstände vom Hersteller":
+        (
+            "[Widerstand:Pl] of the screw to tension and [Knicken:sg] and its minimum distances "
+            "from the manufacturer"),
+    "das Knicken der Schraube": "the [Knicken:sg] of the screw",
+    "der Zug in der Schraube": "the tension in the screw",
+    "der Nebenträger hängt an einer Seite und dreht den Hauptträger: das prüft die App nicht":
+        (
+            "the secondary [Träger:sg] hangs on one side and twists the main [Träger:sg]: the app "
+            "does not check this"),
+    "die Normalkraft, Zug ist positiv": "the [Normalkraft:sg], tension is positive",
+    "die Querkraft des Nebenträgers, nach unten positiv":
+        "the [Querkraft:sg] of the secondary [Träger:sg], positive downwards",
+    (
+        "die SIA 265 verlangt, dass die Schraube nicht reisst und nicht knickt, nennt aber keinen "
+        "Widerstand dafür. Dieser Nachweis bleibt offen"):
+        (
+            "SIA 265 requires that the screw neither tears nor buckles but gives no "
+            "[Widerstand:sg] for it. This [Nachweis:sg] remains open"),
+    (
+        "die Schraube braucht mindestens beide Längen zusammen. Am meisten trägt sie, wo sie in "
+        "beiden Hölzern gleich gut hält"):
+        (
+            "the screw needs at least both lengths together. It carries most where it holds "
+            "equally well in both [Holz:pl]"),
+    "die Schrauben gehen in der Mitte des Nebenträgers durch die Fuge":
+        "the screws pass through the joint at the middle of the secondary [Träger:sg]",
+    (
+        "die Schrauben ziehen die Hölzer aneinander, den Rest trägt der Druck in der Fuge. Abheben"
+        " hält das nicht"):
+        (
+            "the screws pull the [Holz:pl] together, the compression in the joint carries the "
+            "rest. This does not hold against uplift"),
+    "die Widerstände der Schraube und ihre kleineren Abstände stehen in ihrer Zulassung":
+        "the [Widerstand:pl] of the screw and its smaller distances are given in its approval",
+    "durch das Hirnholz dürfen Schrauben nur in den Klassen 1 und 2":
+        "screws may go through the [Hirnholz:sg] only in classes 1 and 2",
+    (
+        "eine Schraube des Paars zieht, die andere drückt: zusammen tragen sie wie ein kleines "
+        "Fachwerk"):
+        (
+            "one screw of the pair pulls, the other pushes: together they carry like a small "
+            "[Fachwerk:sg]"),
+    "je Kombination die Bemessungswerte in der Fuge":
+        "for each combination the [Bemessungswert:pl] in the joint",
+    (
+        "je steiler die Schrauben, desto mehr Querkraft tragen sie; je flacher, desto weiter liegt"
+        " ihr Gewinde hinter dem Hirnholz"):
+        (
+            "the steeper the screws, the more [Querkraft:sg] they carry; the flatter, the further "
+            "their thread lies behind the [Hirnholz:sg]"),
+    "null, wo beide oben bündig sind": "zero where both are flush at the top",
+    (
+        "reichen die Schrauben über weniger als 70 % der Höhe, kann das Holz aufreissen: dann "
+        "braucht es eine Verstärkung, etwa Schrauben quer zur Faser neben dem Anschluss"):
+        (
+            "if the screws extend over less than 70 % of the height, the [Holz:sg] may split: then"
+            " strengthening is needed, for example screws perpendicular to the grain beside the "
+            "connection"),
+    (
+        "{n} {n:Vollgewindeschraube|Vollgewindeschrauben} {d}, das Gewinde mindestens {l:.0f} mm "
+        "lang: {l_1:.0f} mm im Nebenträger und {l_2:.0f} mm im Hauptträger."):
+        (
+            "{n} {n:fully threaded screw|fully threaded screws} {d}, the thread at least {l:.0f} "
+            "mm long: {l_1:.0f} mm in the secondary [Träger:sg] and {l_2:.0f} mm in the main "
+            "[Träger:sg]."),
+    "Blick auf die Fuge": "[Ansicht:Sg] of the joint",
+    (
+        "Der Kern des Gewindes misst 0.6 bis 0.75 vom Nenndurchmesser: nur dafür gilt die "
+        "Ausziehfestigkeit der Norm."):
+        (
+            "The thread root measures 0.6 to 0.75 of the nominal diameter: the withdrawal strength"
+            " of the [Norm:sg] is valid only for that."),
+    (
+        "Die Norm verlangt den Nachweis ({stelle}), nennt aber keinen Widerstand: mit «Nach "
+        "Datenblatt» lassen sich Zug und Knicken der gewählten Schraube eingeben."):
+        (
+            "The [Norm:sg] requires this [Nachweis:sg] ({stelle}) but gives no [Widerstand:sg]: "
+            "with “According to data sheet”, tension and [Knicken:sg] of the chosen screw can be "
+            "entered."),
+    "Nur nach Norm": "According to the [Norm:sg] only",
+    "Vollgewinde­schrauben": "[Vollgewindeschraube:Pl]",
 }

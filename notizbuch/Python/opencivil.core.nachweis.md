@@ -1,5 +1,5 @@
 ---
-erzeugt: 043422604e0c
+erzeugt: e04527faaf21
 art: modul
 tags: [modul]
 ---
@@ -750,6 +750,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.verbindungen.nachweise_knoten]]
 - [[opencivil.verbindungen.nachweise_stoss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
+- [[opencivil.verbindungen.nachweise_vollgewinde]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.durchstanzdaten]]

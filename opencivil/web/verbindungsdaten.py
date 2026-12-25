@@ -25,7 +25,7 @@ from opencivil.stahlprofile.tabelle import PROFILREIHEN
 from opencivil.stahlprofile.winkel import WINKEL
 from opencivil.verbindungen.arten import (
     ARTEN, Paarung, gekreuzt, holzende, knotenblech, profilstoss, rahmenknoten, schlitzblech, stuetzenfuss,
-    stuetzenstoss, winkelanschluss,
+    stuetzenstoss, vollgewinde, winkelanschluss,
 )
 from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
@@ -46,6 +46,7 @@ from opencivil.verbindungen.arten.stuetzenstoss import Stuetzenstoss
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.schwelle import Schwelle
 from opencivil.verbindungen.arten.versatz import Strebenversatz, Versatzform
+from opencivil.verbindungen.arten.vollgewinde import Vollgewindeanschluss
 from opencivil.verbindungen.arten.schwellebeton import SchwelleAufBeton
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
@@ -60,6 +61,7 @@ from opencivil.verbindungen.mittel.querdruck import Eindrueckung, Verfahren
 from opencivil.verbindungen.mittel.anker import Verankerung
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
 from opencivil.verbindungen.mittel.stabduebel import Bolzengroesse, Stabduebelgroesse
+from opencivil.verbindungen.mittel.vollgewinde import Gewindegroesse
 from opencivil.web.anzeige import si, zahlformel, zeile
 
 
@@ -239,6 +241,21 @@ def _am_versatz(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
                     a=zahlformel("a", si(v.a * 1e3, MM), MM, 0)))]
 
 
+def _an_schraegen_schrauben(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    k = max(verbindung.kombinationen, default=None,
+            key=lambda k: max(befund.wirkungen[k.kennung].zug, befund.wirkungen[k.kennung].druck))
+    if k is None:
+        return []
+    s = befund.wirkungen[k.kennung]
+    zug, druck = zahlformel("F_{ax,t,Ed}", s.zug, KN, 2), zahlformel("F_{ax,c,Ed}", s.druck, KN, 2)
+    return [zeile(T("Am meisten bekommen die Schrauben in «{name}»: {zug} Zug und {druck} Druck je Schraube.",
+                    name=k.name, zug=zug, druck=druck) if s.druck and s.zug else
+                  T("Am meisten bekommen die Schrauben in «{name}»: {zug} Zug je Schraube.", name=k.name,
+                    zug=zug) if s.zug else
+                  T("Am meisten bekommen die Schrauben in «{name}»: {druck} Druck je Schraube.", name=k.name,
+                    druck=druck))]
+
+
 def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     fuss = befund.bausteine
     c = zahlformel("c", si(befund.form.c * 1e3, MM), MM, 0)
@@ -298,6 +315,7 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Gekreuzt: _am_kreuz,
     Schwelle: _in_der_fuge, Holzauflager: _in_der_fuge,
     Strebenversatz: _am_versatz,
+    Vollgewindeanschluss: _an_schraegen_schrauben,
     Stuetzenfuss: _am_fuss, Eingespannt: _an_den_ankern,
     Holzstuetze: _unter_der_holzstuetze, SchwelleAufBeton: _unter_der_schwelle,
     Betonierfuge: _an_der_betonfuge, Bewehrungsanschluss: _an_der_betonfuge}
@@ -351,6 +369,9 @@ def katalog() -> Dict[str, Any]:
         "unterlagen": stellungen(Unterlage, bild="vb-unterlage"),
         "kerblagen": stellungen(Kerblage, bild="vb-kerbe"),
         "versatzformen": stellungen(Versatzform, bild="vb-versatz"),
+        "gewindegroessen": stellungen(Gewindegroesse),
+        "schraubenstellungen": stellungen(vollgewinde.Schraubenstellung, bild="vb-schraeg"),
+        "schraubenprodukte": stellungen(vollgewinde.Schraubenprodukt),
         "druckwege": stellungen(stuetzenfuss.Druckweg),
         "querrichtungen": stellungen(stuetzenfuss.Querrichtung, bild="vb-richtung"),
         "schubwege": stellungen(stuetzenfuss.Schubweg, bild="vb-schub"),

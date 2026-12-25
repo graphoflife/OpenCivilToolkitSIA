@@ -1,5 +1,5 @@
 ---
-erzeugt: a941d1c04120
+erzeugt: 3fb39313c116
 art: modul
 tags: [modul]
 ---
@@ -37,7 +37,7 @@ Stäbe an Knotenblechen ([[opencivil.projekt.beispiele_verbindung#_knotenbleche|
 ([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]), die Bleche aussen ([[opencivil.projekt.beispiele_verbindung#_aussenbleche|_aussenbleche]]), die
 Laschenstösse ([[opencivil.projekt.beispiele_verbindung#_laschenstoesse|_laschenstoesse]]), die gekreuzten Hölzer
 ([[opencivil.projekt.beispiele_verbindung#_gekreuzte|_gekreuzte]]), die Druckstösse ([[opencivil.projekt.beispiele_verbindung#_druckstoesse|_druckstoesse]]), die Versätze
-([[opencivil.projekt.beispiele_verbindung#_versaetze|_versaetze]]), die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]) und die
+([[opencivil.projekt.beispiele_verbindung#_versaetze|_versaetze]]), die schrägen Schrauben ([[opencivil.projekt.beispiele_verbindung#_vollgewinde|_vollgewinde]]), die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]) und die
 eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]).
 
 ### _stirnplatten
@@ -160,6 +160,17 @@ def _versaetze(p: Projekt, fichte: str) -> None
 Ein doppelter Versatz im Freien, der auch Anprall und Zug bekommt: der Zug
 bleibt offen. Einer mit zu kurzem Vorholz. Und einer, der tiefer
 eingeschnitten ist als erlaubt.
+
+### _vollgewinde
+
+```python
+def _vollgewinde(p: Projekt, fichte: str) -> None
+```
+
+Gekreuzte Schrauben nur nach der Norm, auch mit Zug: Reissen und Knicken
+bleiben offen. Schrauben, die alle ziehen, unter einer Last, die auch
+abhebt. Kurze in einem hohen Träger, der verstärkt ist und reisst, wo er es
+nicht ist. Und zu flache, die zu nah am Hirnholz halten.
 
 ### _stuetzenfuesse
 

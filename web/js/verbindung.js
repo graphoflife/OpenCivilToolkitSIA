@@ -52,6 +52,7 @@ import { stirnplatteKacheln, stirnplatteKurztext } from './vb_stirnplatte.js';
 import {
   einspannungKacheln, einspannungKurztext, stuetzenfussKacheln, stuetzenfussKurztext,
 } from './vb_stuetzenfuss.js';
+import { vollgewindeKacheln, vollgewindeKurztext } from './vb_vollgewinde.js';
 import { winkelanschlussKacheln, winkelanschlussKurztext } from './vb_winkelanschluss.js';
 import { eintragAendern, feldangabe, katalog, kernTat } from './zustand.js';
 
@@ -71,6 +72,7 @@ const ARTEN = {
   schwelle: { kurztext: schwelleKurztext, kacheln: schwelleKacheln },
   holzauflager: { kurztext: holzauflagerKurztext, kacheln: holzauflagerKacheln },
   versatz: { kurztext: versatzKurztext, kacheln: versatzKacheln },
+  vollgewinde: { kurztext: vollgewindeKurztext, kacheln: vollgewindeKacheln },
   stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },
   einspannung: { kurztext: einspannungKurztext, kacheln: einspannungKacheln },
   holzstuetze: { kurztext: holzstuetzeKurztext, kacheln: holzstuetzeKacheln },

@@ -1,5 +1,5 @@
 ---
-erzeugt: ab9af2d5bdbd
+erzeugt: 073ae4197ac8
 art: modul
 tags: [modul]
 ---
@@ -26,9 +26,11 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.einspannung_bild]] – Ansicht und Grundriss eines eingespannten Stützenfusses.
 - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
 - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
+- [[opencivil.verbindungen.arten.feuchte]] – eine Verbindung im Holz, die η_w und f_c,90,d braucht.
 - [[opencivil.verbindungen.arten.fuge]] – was Verbindungen teilen, in denen Beton an Beton betoniert ist.
 - [[opencivil.verbindungen.arten.fuge_bild]] – Schnitt und Aufsicht einer Fuge zwischen zwei Betonen.
 - [[opencivil.verbindungen.arten.gekreuzt]] – zwei Hölzer kreuzen sich, mit Bolzen verbunden.
+- [[opencivil.verbindungen.arten.gewinde_bild]] – schräge Schrauben zwischen zwei Trägern.
 - [[opencivil.verbindungen.arten.holz_an_blech]] – ein Holz, das an Blechen hängt.
 - [[opencivil.verbindungen.arten.holz_beton]] – was eine Holzstütze und eine Schwelle auf Beton teilen.
 - [[opencivil.verbindungen.arten.holz_beton_bild]] – Ansicht und Grundriss eines Holzes auf Beton.
@@ -55,6 +57,7 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.stuetzenstoss]] – eine Stütze, mit geschraubten Laschen gestossen.
 - [[opencivil.verbindungen.arten.traegerende]] – das Ende eines Trägers, voll oder ausgeklinkt.
 - [[opencivil.verbindungen.arten.versatz]] – eine Strebe aus Holz drückt in einem Versatz auf einen Gurt.
+- [[opencivil.verbindungen.arten.vollgewinde]] – ein Nebenträger, mit schrägen Schrauben am Hauptträger.
 - [[opencivil.verbindungen.arten.winkelanschluss]] – der Winkelanschluss: ein Träger an ein oder zwei Winkeln.
 - [[opencivil.verbindungen.arten.winkelanschluss_bild]] – Ansicht und Schnitt eines Winkelanschlusses.
 
@@ -104,6 +107,7 @@ Womit verbunden wird.
 - `SCHWELLE = ('schwelle', beschriftung(T('Stütze auf Schwelle')), T('Eine Stütze a…`
 - `HOLZAUFLAGER = ('holzauflager', beschriftung(T('Trägerauflager')), T('Ein Träger aus…`
 - `VERSATZ = ('versatz', beschriftung(T('Versatz')), T('Eine Strebe aus Holz drück…`
+- `VOLLGEWINDE = ('vollgewinde', beschriftung(T('Vollgewinde\xadschrauben')), T('Ein N…`
 - `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
 - `EINSPANNUNG = ('einspannung', beschriftung(T('Eingespannter Stützenfuss')), T('Bieg…`
 - `HOLZSTUETZE = ('holzstuetze', beschriftung(T('Holzstütze auf Beton')), T('Gelenkig:…`
@@ -146,6 +150,7 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.arten.versatz]]
+- [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 89128693e64b
+erzeugt: 64275066e75f
 art: modul
 tags: [modul]
 ---
@@ -147,6 +147,7 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.arten.fuge_bild]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
+- [[opencivil.verbindungen.arten.gewinde_bild]]
 - [[opencivil.verbindungen.arten.holz_beton_bild]]
 - [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.verbindungen.arten.holzauflager]]
@@ -168,5 +169,6 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.stuetzenfuss_bild]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.arten.versatz]]
+- [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.arten.winkelanschluss_bild]]

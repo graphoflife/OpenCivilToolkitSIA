@@ -1,6 +1,6 @@
 # Beispiel
 
-764 calculations carried out, 939 values determined.
+787 calculations carried out, 961 values determined.
 
 ## Derivation
 
@@ -8827,7 +8827,7 @@ $$
 
 ##### The second timber
 
-**From the loaded edge to the farthest fastener** *(SIA 265:2012, Annex D.2, (140))*
+**From the loaded edge to the furthest fastener** *(SIA 265:2012, Annex D.2, (140))*
 
 $$
 a = 142\,\mathrm{mm}
@@ -8836,7 +8836,7 @@ $$
 **Share of the depth**
 
 $$
-a/h = \frac{a}{h_2} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.71
+a/h = \frac{a}{h_2} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.713
 $$
 
 > **Assumption:** From a/h = 0.7 no strengthening against tension perpendicular to the grain is needed (as specified, inferred from Annex D.2).
@@ -12906,6 +12906,318 @@ $$
 No action → no verification.
 
 Governing: GZT (smallest degree of compliance).
+
+### Fully threaded screws: Secondary girder with inclined screws
+
+**Width of the secondary girder**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Height of the secondary girder**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Width of the main girder**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Height of the main girder**
+
+$$
+h_2 = 240\,\mathrm{mm}
+$$
+
+**From the top of the main girder to the top of the secondary girder**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Inclination of the screw to the axis of the secondary girder**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**Thread in the secondary girder, along the screw**
+
+$$
+l_1 = 120\,\mathrm{mm}
+$$
+
+**Thread in the main girder, along the screw**
+
+$$
+l_2 = 120\,\mathrm{mm}
+$$
+
+**Tensile resistance of a screw, as a design value**
+
+$$
+R_{t,d} = 12\,\mathrm{kN}
+$$
+
+**Resistance to flexural buckling of a screw in the timber, as a design value**
+
+$$
+R_{k,d} = 7\,\mathrm{kN}
+$$
+
+**Minimum distance between two screws that cross**
+
+$$
+a_{x,min} = 12\,\mathrm{mm}
+$$
+
+**Minimum distance from the end grain to the centre of the thread**
+
+$$
+a_{e,min} = 40\,\mathrm{mm}
+$$
+
+**Pairs side by side**
+
+$$
+n_y = 2
+$$
+
+**Spacing of screws with the same direction, side by side**
+
+$$
+a_y = 56\,\mathrm{mm}
+$$
+
+**Distance between the two screws of a pair where they cross**
+
+$$
+c = 12\,\mathrm{mm}
+$$
+
+**Pairs one above the other**
+
+$$
+n_z = 1
+$$
+
+**Spacing of the rows one above the other, measured in the joint**
+
+$$
+a_z = 70\,\mathrm{mm}
+$$
+
+**Coefficient for the moisture content of timber** *(SIA 265:2012, 3.2.1.3, table 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Nominal diameter of the screws**
+
+$$
+d = 8\,\mathrm{mm}
+$$
+
+#### Shape
+
+Secondary girder 140 × 200 mm of GL24h, with its end face against a main girder 140 × 240 mm of GL24h. V and N act in the joint, at the middle of the screws.
+
+4 fully threaded screws ⌀8, the thread at least 240 mm long: 120 mm in the secondary girder and 120 mm in the main girder.
+
+> **Assumption:** The thread root measures 0.6 to 0.75 of the nominal diameter: the withdrawal strength of the standard is valid only for that.
+
+> **Assumption:** Each screw acts only along its axis, and all with the same direction equally. Friction in the joint does not count.
+
+#### Not verified
+
+The main girder in torsion: the secondary girder hangs on one side only.
+
+The timbers beside the connection, including the shear force in the secondary girder.
+
+How far the main girder continues beside the screws: up to its end ten diameters are needed.
+
+Fatigue, earthquake and fire.
+
+### Tension perpendicular to the grain in the timber
+
+#### Tension perpendicular to the grain in the timber – GZT
+
+##### The secondary girder
+
+**From the loaded edge to the furthest fastener** *(SIA 265:2012, Annex D.2, (140))*
+
+$$
+a = 142\,\mathrm{mm}
+$$
+
+**Share of the depth**
+
+$$
+a/h = \frac{a}{h} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.712
+$$
+
+> **Assumption:** From a/h = 0.7 no strengthening against tension perpendicular to the grain is needed (as specified, inferred from Annex D.2).
+
+##### The main girder
+
+**From the loaded edge to the furthest fastener** *(SIA 265:2012, Annex D.2, (140))*
+
+$$
+a = 182\,\mathrm{mm}
+$$
+
+**Share of the depth**
+
+$$
+a/h = \frac{a}{h_2} = \frac{182\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.76
+$$
+
+> **Assumption:** From a/h = 0.7 no strengthening against tension perpendicular to the grain is needed (as specified, inferred from Annex D.2).
+
+The connection extends over 71 % of the height: from 70 % on no strengthening is needed.
+
+### Thread in the timber
+
+#### Thread in the timber – GZT
+
+**Force in the most heavily loaded screw**
+
+$$
+\begin{aligned}
+  F_{ax,Ed} &= \frac{V_{Ed}}{2 \cdot n_1 \cdot \sin \alpha} + \frac{N_{Ed}}{2 \cdot n_1 \cdot \cos \alpha} \\
+  &= \frac{12\,\mathrm{kN}}{2 \cdot 2 \cdot \sin 45{}^{\circ}} + \frac{0\,\mathrm{kN}}{2 \cdot 2 \cdot \cos 45{}^{\circ}} \\
+  &= 4.24\,\mathrm{kN}
+\end{aligned}
+$$
+
+**All the screws of the connection** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+n_{tot} = 4
+$$
+
+##### The secondary girder
+
+**Withdrawal strength perpendicular to the grain** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_1\right)^{-0.1} \cdot \left(\rho_k\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(120\right)^{-0.1} \cdot \left(380\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 13.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_1\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Inclination of the screw to the grain** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 45{}^{\circ}
+$$
+
+**Shear strength at the thread, with this inclination** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 13.2\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 45{}^{\circ} + 1.2 \cdot \cos^{2} 45{}^{\circ}\right)} \\
+  &= 2.37\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**What the thread of a screw holds, against pulling out and pushing in** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(4\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 120\,\mathrm{mm} \cdot 2.37\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 6.21\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force against resistance of a screw**
+
+$$
+F_{ax,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 6.21\,\mathrm{kN}
+$$
+
+##### The main girder
+
+**Withdrawal strength perpendicular to the grain** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_2\right)^{-0.1} \cdot \left(\rho_k\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(120\right)^{-0.1} \cdot \left(380\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 13.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_2\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Inclination of the screw to the grain** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 90{}^{\circ}
+$$
+
+**Shear strength at the thread, with this inclination** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 13.2\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 90{}^{\circ} + 1.2 \cdot \cos^{2} 90{}^{\circ}\right)} \\
+  &= 2.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**What the thread of a screw holds, against pulling out and pushing in** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_2 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(4\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 120\,\mathrm{mm} \cdot 2.6\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 6.84\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force against resistance of a screw**
+
+$$
+F_{ax,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 6.84\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Rax,\text{GZT}} = \frac{R_{ax,1,d}}{F_{ax,Ed}} = \frac{6.21\,\mathrm{kN}}{4.24\,\mathrm{kN}} = 1.46 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Tension and flexural buckling of the screws
+
+#### Tension and flexural buckling of the screws – GZT
+
+Resistances of the screw according to: angenommen, für das Beispiel.
+
+**Largest tension in a screw against its tensile resistance**
+
+$$
+F_{ax,t,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{t,d} = 12\,\mathrm{kN}
+$$
+
+**Largest compression in a screw against its resistance to flexural buckling**
+
+$$
+F_{ax,c,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{k,d} = 7\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Rt,\text{GZT}} = \frac{R_{k,d}}{F_{ax,c,Ed}} = \frac{7\,\mathrm{kN}}{4.24\,\mathrm{kN}} = 1.65 \quad \Rightarrow \quad \text{satisfied}
+$$
 
 ### Bearing capacity failure: Fundament Stütze
 
@@ -21565,6 +21877,32 @@ $$
 V_{Q} = 0.025 \cdot N_{Ed}
 $$
 
+### Thread in the timber
+
+**Force in the most heavily loaded screw**
+
+$$
+F_{ax,Ed} = \frac{V_{Ed}}{2 \cdot n_1 \cdot \sin \alpha} + \frac{N_{Ed}}{2 \cdot n_1 \cdot \cos \alpha}
+$$
+
+**Withdrawal strength perpendicular to the grain** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+f_{ax,k} = 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_1\right)^{-0.1} \cdot \left(\rho_k\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \quad \left(d\ \text{in}\ \mathrm{mm},\ l_1\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+$$
+
+**Shear strength at the thread, with this inclination** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+f_{v,\alpha,d} = \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)}
+$$
+
+**What the thread of a screw holds, against pulling out and pushing in** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+R_{ax,1,d} = \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d}
+$$
+
 ### Foundation
 
 **Angle of internal friction, design value** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -23167,6 +23505,28 @@ $$
 | Compression in the splice plates | GZT | $\sigma_{L,Rd} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{L,Ed} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $6.10$ |
 | Contact at the splice | GZT | $N_{K,Rd} = 2639.9\,\mathrm{kN}$ | $N_{Ed} = 800.0\,\mathrm{kN}$ | $3.30$ |
 
+### Secondary girder with inclined screws
+
+**Data for the connection**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 240\,\mathrm{mm} \qquad \alpha = 45{}^{\circ} \qquad l_1 = 120\,\mathrm{mm} \qquad l_2 = 120\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | Tension per screw [kN] | Compression per screw [kN] |
+| :--- | ---: | ---: |
+| GZT | $4.24$ | $4.24$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Tension perpendicular to the grain in the timber | GZT | – | – | – |
+| Thread in the timber | GZT | $R_{ax,1,d} = 6.21\,\mathrm{kN}$ | $F_{ax,Ed} = 4.24\,\mathrm{kN}$ | $1.46$ |
+| Tension and flexural buckling of the screws | GZT | $R_{k,d} = 7.0\,\mathrm{kN}$ | $F_{ax,c,Ed} = 4.24\,\mathrm{kN}$ | $1.65$ |
+
+> **Note:** Tension perpendicular to the grain in the timber – GZT: The connection extends over 71 % of the height: from 70 % on no strengthening is needed.
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -24251,6 +24611,27 @@ All verifications performed are satisfied.
 | One behind the other, parallel to the grain | $n_2$ | $4$ |  | Default |
 | Thickness of a slotted-in plate | $t$ | $8$ | mm | Default |
 | From the hinge to the end grain | $u$ | $20$ | mm | Default |
+| Resistance to flexural buckling of a screw in the timber, as a design value | $R_{k,d}$ | $7$ | kN | Default |
+| Tensile resistance of a screw, as a design value | $R_{t,d}$ | $12$ | kN | Default |
+| Minimum distance from the end grain to the centre of the thread | $a_{e,min}$ | $40$ | mm | Default |
+| Minimum distance between two screws that cross | $a_{x,min}$ | $12$ | mm | Default |
+| Spacing of screws with the same direction, side by side | $a_y$ | $56$ | mm | Default |
+| Spacing of the rows one above the other, measured in the joint | $a_z$ | $70$ | mm | Default |
+| Inclination of the screw to the axis of the secondary girder | $\alpha$ | $45$ | ° | Default |
+| Width of the secondary girder | $b$ | $140$ | mm | Default |
+| Width of the main girder | $b_2$ | $140$ | mm | Default |
+| Distance between the two screws of a pair where they cross | $c$ | $12$ | mm | Default |
+| Nominal diameter of the screws | $d$ | $8$ | mm | Default |
+| Coefficient for the moisture content of timber | $\eta_w$ | $1$ |  | Default |
+| Height of the secondary girder | $h$ | $200$ | mm | Default |
+| Height of the main girder | $h_2$ | $240$ | mm | Default |
+| Thread in the secondary girder, along the screw | $l_1$ | $120$ | mm | Default |
+| Thread in the main girder, along the screw | $l_2$ | $120$ | mm | Default |
+| Degree of compliance Thread in the timber – GZT | $\alpha_{Rax,\text{GZT}}$ | $1.46$ |  | calculated |
+| Degree of compliance Tension and flexural buckling of the screws – GZT | $\alpha_{Rt,\text{GZT}}$ | $1.65$ |  | calculated |
+| From the top of the main girder to the top of the secondary girder | $o$ | $0$ | mm | Default |
+| Pairs one above the other | $n_z$ | $1$ |  | Default |
+| Pairs side by side | $n_y$ | $2$ |  | Default |
 | Width of the concrete under the column, in the direction of the flanges | $B$ | $1200$ | mm | Default |
 | Depth of the concrete under the column | $H$ | $500$ | mm | Default |
 | Length of the concrete under the column, in the direction of the web | $L$ | $1200$ | mm | Default |

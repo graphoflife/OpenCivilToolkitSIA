@@ -329,6 +329,18 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Gewinde im Holz",
+      "pfad": "Formelsammlung/Themen/Gewinde im Holz.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Zug und Knicken der Schrauben",
+      "pfad": "Formelsammlung/Themen/Zug und Knicken der Schrauben.md",
+      "art": "thema",
+      "bereich": ""
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -1169,6 +1181,28 @@
       ]
     },
     {
+      "name": "Ausziehfestigkeit einer Holzschraube",
+      "pfad": "Formelsammlung/Formeln/Ausziehfestigkeit einer Holzschraube.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{ax,k}"
+      ],
+      "themen": [
+        "Gewinde im Holz"
+      ]
+    },
+    {
+      "name": "Ausziehwiderstand einer Schraube in der Gruppe",
+      "pfad": "Formelsammlung/Formeln/Ausziehwiderstand einer Schraube in der Gruppe.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{ax,1,d}"
+      ],
+      "themen": [
+        "Gewinde im Holz"
+      ]
+    },
+    {
       "name": "Bedingung der Duktilität",
       "pfad": "Formelsammlung/Formeln/Bedingung der Duktilität.md",
       "art": "formel",
@@ -1247,7 +1281,8 @@
         "Druck zwischen den Hölzern",
         "Querkraft an der Ausklinkung",
         "Druck am Versatz",
-        "Gurt am Versatz"
+        "Gurt am Versatz",
+        "Gewinde im Holz"
       ]
     },
     {
@@ -2734,6 +2769,17 @@
       ]
     },
     {
+      "name": "Druck in der Fuge unter schrägen Schrauben",
+      "pfad": "Formelsammlung/Formeln/Druck in der Fuge unter schrägen Schrauben.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{K,Ed}"
+      ],
+      "themen": [
+        "Druck zwischen den Hölzern"
+      ]
+    },
+    {
       "name": "Druck in einer Fuge mit Stäben",
       "pfad": "Formelsammlung/Formeln/Druck in einer Fuge mit Stäben.md",
       "art": "formel",
@@ -3305,6 +3351,8 @@
         "Zug im Flansch am Stoss",
         "Druck in den Laschen",
         "Kontakt in der Fuge",
+        "Gewinde im Holz",
+        "Zug und Knicken der Schrauben",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -5477,6 +5525,28 @@
       ]
     },
     {
+      "name": "Kraft in einer schrägen Schraube auf Zug",
+      "pfad": "Formelsammlung/Formeln/Kraft in einer schrägen Schraube auf Zug.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{ax,Ed}"
+      ],
+      "themen": [
+        "Gewinde im Holz"
+      ]
+    },
+    {
+      "name": "Kraft in gekreuzten Schrauben",
+      "pfad": "Formelsammlung/Formeln/Kraft in gekreuzten Schrauben.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{ax,Ed}"
+      ],
+      "themen": [
+        "Gewinde im Holz"
+      ]
+    },
+    {
       "name": "Kraft je Länge am Flansch einer eingespannten Stütze",
       "pfad": "Formelsammlung/Formeln/Kraft je Länge am Flansch einer eingespannten Stütze.md",
       "art": "formel",
@@ -5675,17 +5745,6 @@
       ]
     },
     {
-      "name": "Lage der Stabdübel in der Höhe",
-      "pfad": "Formelsammlung/Formeln/Lage der Stabdübel in der Höhe.md",
-      "art": "formel",
-      "zeichen": [
-        "a/h"
-      ],
-      "themen": [
-        "Querzug im Holz"
-      ]
-    },
-    {
       "name": "Lage des Punktes längs B",
       "pfad": "Formelsammlung/Formeln/Lage des Punktes längs B.md",
       "art": "formel",
@@ -5719,6 +5778,17 @@
       ],
       "themen": [
         "Setzung"
+      ]
+    },
+    {
+      "name": "Lage eines Queranschlusses in der Höhe",
+      "pfad": "Formelsammlung/Formeln/Lage eines Queranschlusses in der Höhe.md",
+      "art": "formel",
+      "zeichen": [
+        "a/h"
+      ],
+      "themen": [
+        "Querzug im Holz"
       ]
     },
     {
@@ -7984,6 +8054,17 @@
       ],
       "themen": [
         "Knicken und Kippen"
+      ]
+    },
+    {
+      "name": "Scherfestigkeit am Gewinde einer Holzschraube",
+      "pfad": "Formelsammlung/Formeln/Scherfestigkeit am Gewinde einer Holzschraube.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{v,\\alpha,d}"
+      ],
+      "themen": [
+        "Gewinde im Holz"
       ]
     },
     {
@@ -18237,6 +18318,7 @@
         "_gekreuzte",
         "_druckstoesse",
         "_versaetze",
+        "_vollgewinde",
         "_stuetzenfuesse",
         "_einspannungen",
         "_holz_auf_beton",
@@ -18389,6 +18471,7 @@
         "rahmenknoten",
         "traegerstoss",
         "stuetzenstoss",
+        "vollgewindeschrauben",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -19319,7 +19402,10 @@
         "HolzauflagerEintrag.wahlen",
         "VersatzEintrag",
         "VersatzEintrag.traeger_der_vorgaben",
-        "VersatzEintrag.wahlen"
+        "VersatzEintrag.wahlen",
+        "VollgewindeEintrag",
+        "VollgewindeEintrag.traeger_der_vorgaben",
+        "VollgewindeEintrag.wahlen"
       ]
     },
     {
@@ -21550,8 +21636,6 @@
         "Druckform.flaechen",
         "Druckform.bausteine",
         "Fugenverbindung",
-        "Fugenverbindung.beiwerte_anmelden",
-        "Fugenverbindung.bezuege",
         "Fugenverbindung.kraft",
         "Fugenverbindung.fuellen",
         "Fugenverbindung.hinweise",
@@ -21656,6 +21740,17 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.feuchte",
+      "pfad": "Python/opencivil.verbindungen.arten.feuchte.md",
+      "art": "modul",
+      "kurz": "eine Verbindung im Holz, die η_w und f_c,90,d braucht.",
+      "stichworte": [
+        "ImHolz",
+        "ImHolz.beiwerte_anmelden",
+        "ImHolz.bezuege"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.fuge",
       "pfad": "Python/opencivil.verbindungen.arten.fuge.md",
       "art": "modul",
@@ -21711,6 +21806,15 @@
         "Gekreuzt.hebelarm_schreiben",
         "Gekreuzt.annahme",
         "Gekreuzt.schraeg_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.gewinde_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.gewinde_bild.md",
+      "art": "modul",
+      "kurz": "schräge Schrauben zwischen zwei Trägern.",
+      "stichworte": [
+        "bild"
       ]
     },
     {
@@ -22240,6 +22344,38 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.vollgewinde",
+      "pfad": "Python/opencivil.verbindungen.arten.vollgewinde.md",
+      "art": "modul",
+      "kurz": "ein Nebenträger, mit schrägen Schrauben am Hauptträger.",
+      "stichworte": [
+        "Schraubenstellung",
+        "Schraubenprodukt",
+        "Form",
+        "Form.aus",
+        "Form.hoch",
+        "Form.breit",
+        "Form.steigt",
+        "Form.reicht",
+        "Form.raender",
+        "Form.ausladung",
+        "Form.zu_klein",
+        "Form.pruefen",
+        "Form._dicken",
+        "Form._spitzen",
+        "Form._schwerpunkte",
+        "Form.nicht_geprueft",
+        "Form.schwerpunkte",
+        "Form.bausteine",
+        "Form.zeichnung",
+        "Vollgewindeanschluss",
+        "Vollgewindeanschluss.beiwerte_anmelden",
+        "Vollgewindeanschluss.nachweise",
+        "Vollgewindeanschluss.fuellen",
+        "Vollgewindeanschluss.form_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.winkelanschluss",
       "pfad": "Python/opencivil.verbindungen.arten.winkelanschluss.md",
       "art": "modul",
@@ -22731,6 +22867,32 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.mittel.vollgewinde",
+      "pfad": "Python/opencivil.verbindungen.mittel.vollgewinde.md",
+      "art": "modul",
+      "kurz": "schräge Vollgewindeschrauben, in ihrer Achse belastet.",
+      "stichworte": [
+        "Gewindegroesse",
+        "Gewindegroesse.d",
+        "Gewindegroesse.abstand",
+        "Gewindegroesse.ende",
+        "Gewindegroesse.rand",
+        "Gewindegroesse.dicke",
+        "Gewindegroesse.gewinde_ab",
+        "Gewindegroesse.im_hirnholz_ab",
+        "f_ax_k",
+        "f_v_alpha",
+        "Gewinde",
+        "Eigenwiderstand",
+        "Schraegkraefte",
+        "Schraegkraefte.zug",
+        "Schraegkraefte.druck",
+        "Schraubenanschluss",
+        "Schraubenanschluss.n",
+        "Schraubenanschluss.kraefte"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.nachweise",
       "pfad": "Python/opencivil.verbindungen.nachweise.md",
       "art": "modul",
@@ -22859,6 +23021,7 @@
         "Holznachweis.in_allen",
         "Holznachweis.hoelzer",
         "Holznachweis.im_holz",
+        "schlechtester",
         "_rang",
         "Stabduebeltrag",
         "Stabduebeltrag.in_allen",
@@ -22873,7 +23036,8 @@
         "HolzImAnschluss._schub",
         "HolzImAnschluss._block",
         "Querzug",
-        "Querzug.im_holz"
+        "Querzug.im_holz",
+        "queranschluss"
       ]
     },
     {
@@ -22949,6 +23113,26 @@
         "Versatzgurt",
         "Versatzgurt.unter_druck",
         "Versatzgurt._rest"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise_vollgewinde",
+      "pfad": "Python/opencivil.verbindungen.nachweise_vollgewinde.md",
+      "art": "modul",
+      "kurz": "die Nachweise an schrägen Vollgewindeschrauben.",
+      "stichworte": [
+        "Schraubennachweis",
+        "Schraubennachweis.ein_teil",
+        "Schraubennachweis.an_schrauben",
+        "Gewindetrag",
+        "Gewindetrag.an_schrauben",
+        "_schraubenkraft",
+        "Schraubenstahl",
+        "Schraubenstahl.an_schrauben",
+        "Fugendruck",
+        "Fugendruck.an_schrauben",
+        "SchraegQuerzug",
+        "SchraegQuerzug.an_schrauben"
       ]
     },
     {

@@ -166,6 +166,7 @@ class TestKatalog(unittest.TestCase):
             "schwelle": ["stuetze", "schwelle", "kombinationen"],
             "holzauflager": ["traeger", "auflager", "ausklinkung", "kombinationen"],
             "versatz": ["strebe", "gurt", "einschnitt", "kombinationen"],
+            "vollgewinde": ["nebentraeger", "haupttraeger", "schrauben", "anordnung", "kombinationen"],
             "stuetzenfuss": ["platte", "beton", "schub", "kombinationen"],
             "einspannung": ["platte", "anker", "beton", "schub", "kombinationen"],
             "holzstuetze": ["stuetze", "platte", "beton", "halt", "kombinationen"],
@@ -189,7 +190,7 @@ class TestKatalog(unittest.TestCase):
                                           "stuetzenstoss"],
                           "stahl_holz": ["schlitzblech", "aussenbleche"],
                           "holz_holz": ["laschenstoss", "gekreuzt", "schwelle", "holzauflager",
-                                        "versatz"],
+                                        "versatz", "vollgewinde"],
                           "stahl_beton": ["stuetzenfuss", "einspannung"],
                           "holz_beton": ["holzstuetze", "schwellebeton"],
                           "beton_beton": ["betonierfuge", "bewehrungsanschluss"]})
@@ -197,7 +198,7 @@ class TestKatalog(unittest.TestCase):
                          ["rahmenknoten", "traegerstoss", "stuetzenstoss", "schlitzblech", "aussenbleche", "laschenstoss",
                           "gekreuzt", "einspannung", "bewehrungsanschluss"])
         self.assertEqual(k["stossartig"], ["schlitzblech", "aussenbleche", "laschenstoss",
-                                           "gekreuzt", "schwelle", "holzauflager", "versatz",
+                                           "gekreuzt", "schwelle", "holzauflager", "versatz", "vollgewinde",
                                            "holzstuetze", "schwellebeton"])
 
 
@@ -206,7 +207,7 @@ class TestBeispiele(unittest.TestCase):
     def test_das_beispiel_ist_erfuellt(self):
         p = Projekt.beispiel()
         (v, stab, fuss, rahmen, verband, platte, winkel, zange, stoss, kreuz, schwelle, ende,
-         strebe, mast, wand, pfosten, steif, gestossen, kontakt) = p.verbindungen
+         strebe, mast, wand, pfosten, steif, gestossen, kontakt, neben) = p.verbindungen
         daten = gerechnet(p)
         ist = urteile(daten, v)
         self.assertEqual(list(ist), ["Abscheren der Schrauben", "Lochleibung",
@@ -251,6 +252,11 @@ class TestBeispiele(unittest.TestCase):
         ist = urteile(daten, gestossen)
         self.assertGreaterEqual(min(ist.values()), 1.0)
         self.assertEqual(min(ist, key=ist.get), "Zug im Flansch am Stoss")
+        # «am knappsten ist das Gewinde»; über mehr als 70 % der Höhe reisst das Holz nicht auf.
+        self.assertEqual(staende(daten, neben)["Querzug im Holz"], "ohne")
+        ist = {n: g for n, g in urteile(daten, neben).items() if g == g}
+        self.assertEqual(min(ist, key=ist.get), "Gewinde im Holz")
+        self.assertGreaterEqual(min(ist.values()), 1.0)
         # «der Druck geht durch die Fuge»
         self.assertEqual(set(staende(daten, kontakt).values()), {"erfuellt"})
         self.assertAlmostEqual(urteile(daten, kontakt)["Kontakt in der Fuge"], 3.30, delta=0.01)
@@ -315,6 +321,11 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(je["Doppelter Versatz"], {"offen"})
         self.assertEqual(je["Zu kurzes Vorholz"], {"erfuellt", "verfehlt"})
         self.assertEqual(je["Zu tiefer Versatz"], set())
+        self.assertEqual(je["Schräge Schrauben nach Norm"], {"erfuellt", "offen", "ohne"})
+        self.assertIn("verfehlt", je["Schrauben nur auf Zug"])
+        self.assertEqual(je["Kurze Schrauben im hohen Träger"], {"erfuellt", "offen"})
+        self.assertEqual(je["Verstärkter hoher Träger"], {"erfuellt"})
+        self.assertEqual(je["Gewinde zu nah am Hirnholz"], set())
         self.assertIn("offen", je["Stützenfuss mit Knagge"])
         self.assertEqual(je["Stützenfuss über Kontakt"], {"erfuellt"})
         self.assertEqual(je["Zu dünne Fussplatte"], {"verfehlt"})
@@ -339,7 +350,7 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(je["Flachstahl am Knotenblech"], {"erfuellt"})
         self.assertIn("verfehlt", je["Zu wenige Schrauben"])
         self.assertEqual(je["Stab stösst an die Naht"], set())
-        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True] * 13)
+        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True] * 14)
 
 
 if __name__ == "__main__":

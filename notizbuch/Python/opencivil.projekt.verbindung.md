@@ -1,5 +1,5 @@
 ---
-erzeugt: b7999a2a3b8d
+erzeugt: 9fad20b7b91e
 art: modul
 tags: [modul]
 ---
@@ -402,6 +402,7 @@ Eine Verbindung – siehe Dateikopf.
 - `schwelle: SchwelleEintrag = teil(SchwelleEintrag, heisst=T('Stütze auf Schwelle'))`
 - `holzauflager: HolzauflagerEintrag = teil(HolzauflagerEintrag, heisst=T('Trägerauflager'))`
 - `versatz: VersatzEintrag = teil(VersatzEintrag, heisst=T('Versatz'))`
+- `vollgewinde: VollgewindeEintrag = teil(VollgewindeEintrag, heisst=T('Vollgewindeschrauben'))`
 - `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
 - `einspannung: EinspannungEintrag = teil(EinspannungEintrag, heisst=T('Eingespannter Stützenfuss'))`
 - `holzstuetze: HolzstuetzeEintrag = teil(HolzstuetzeEintrag, heisst=T('Holzstütze auf Beton'))`

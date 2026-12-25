@@ -388,20 +388,20 @@ class TestAngabengruppen(unittest.TestCase):
         # der Querschnitt des Kerns wie der des Unterzugs; sie stehen hier je
         # in einer Liste.
         self.assertEqual(sorted(gruppen),
-                         ["Abmessungen – Beton C30/37", "Abstände der Bolzen", "Abstände der Schrauben", "Abstände der Stabdübel", "Anker", "Auflager", "Ausklinkung", "Baugrund", "Beiwerte",
+                         ["Abmessungen – Beton C30/37", "Abstände der Bolzen", "Abstände der Schrauben", "Abstände der Stabdübel", "Anker", "Anordnung", "Auflager", "Ausklinkung", "Baugrund", "Beiwerte",
                           "Beiwerte und Durchmesser",
                           "Bemessung", "Bewehrung", "Blech und Naht", "Bleche aussen", "Boden", "Bolzen",
                           "Bruttoquerschnitt", "Dach", "Einschnitt", "Erddruck", "Form", "Fuge", "Fundament", "Fussplatte", "Gebäude", "Gelände und Auflast",
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
-                          "Grundwasser", "Gurt", "Holz", "Kern «Kern aus vier Wänden»",
-                          "Knotenblech und Naht", "Laschen", "Laschen am Flansch", "Laschen am Steg", "Last am Kopf", "Mörtel und Beton", "Nachweis", "Nähte am Träger", "Ort", "Pfahl",
+                          "Grundwasser", "Gurt", "Hauptträger", "Holz", "Kern «Kern aus vier Wänden»",
+                          "Knotenblech und Naht", "Laschen", "Laschen am Flansch", "Laschen am Steg", "Last am Kopf", "Mörtel und Beton", "Nachweis", "Nebenträger", "Nähte am Träger", "Ort", "Pfahl",
                           "Platte und Naht", "Pressung in der Sohle",
                           "Querkraft am Fuss", "Querkraft und Abheben", "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
                           "Schicht 2: Kies, sandig", "Schicht 2: Moräne",
                           "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Schlitzbleche", "Schrauben im Stoss", "Schraubenbild",
-                          "Schraubenreihe", "Schwelle", "Sohlreibung", "Stab",
+                          "Schraubenreihe", "Schräge Schrauben", "Schwelle", "Sohlreibung", "Stab",
                           "Stabdübel", "Strebe", "Stäbe durch die Fuge", "Stütze", "Stütze am Knoten", "Träger", "Verhaltensbeiwert", "Wand", "Wind", "Winkel", "Zweites Holz",
                           "Äusserer Widerstand", "Überdeckungen"])
         self.assertEqual(gruppen["Fundament"],
@@ -684,6 +684,9 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"verbindung.j17.{n}" for n in ("a_f", "a", "f_uE", "eta_S")),
             *(f"verbindung.j18.{n}" for n in ("n_f", "n_w", "m_w", "w", "p_z", "p_1", "e_1", "g", "t_L", "b_L", "t_S")),
             *(f"verbindung.j19.{n}" for n in ("n_f", "n_w", "m_w", "w", "p_z", "p_1", "e_1", "t_L", "b_L", "t_S")),
+            *(f"verbindung.j20.{n}" for n in (
+                "b", "h", "b_2", "h_2", "o", "d", "alpha", "l_1", "l_2", "R_t", "R_k", "a_x", "a_e", "spalten", "a_y",
+                "c", "reihen", "a_z", "eta_w")),
             *(f"verbindung.j13.{n}" for n in (
                 "b", "d", "beta", "b_2", "h", "a_v", "t_v", "eta_w")),
             *(f"verbindung.j10.{n}" for n in (

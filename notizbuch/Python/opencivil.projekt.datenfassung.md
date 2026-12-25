@@ -1,5 +1,5 @@
 ---
-erzeugt: d2d688c9ef5b
+erzeugt: c5bef6ef0fa9
 art: modul
 tags: [modul]
 ---
@@ -479,6 +479,15 @@ def stuetzenstoss(roh: Any) -> Tuple[Any, List[str]]
 
 Der Uebergang zum Stuetzenstoss (2026-12-25): eine Verbindung hat einen Teil
 fuer eine Art mehr, der einer alten Datei fehlt.
+
+### vollgewindeschrauben
+
+```python
+def vollgewindeschrauben(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den schraegen Vollgewindeschrauben (2026-12-25): eine
+Verbindung hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung
 

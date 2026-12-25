@@ -31,7 +31,7 @@ def verbindungen(p: Projekt) -> None:
     (:func:`_schlitzbleche`), die Bleche aussen (:func:`_aussenbleche`), die
     Laschenstösse (:func:`_laschenstoesse`), die gekreuzten Hölzer
     (:func:`_gekreuzte`), die Druckstösse (:func:`_druckstoesse`), die Versätze
-    (:func:`_versaetze`), die Stützenfüsse (:func:`_stuetzenfuesse`) und die
+    (:func:`_versaetze`), die schrägen Schrauben (:func:`_vollgewinde`), die Stützenfüsse (:func:`_stuetzenfuesse`) und die
     eingespannten (:func:`_einspannungen`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
@@ -77,6 +77,7 @@ def verbindungen(p: Projekt) -> None:
     _gekreuzte(p, fichte)
     _druckstoesse(p, fichte)
     _versaetze(p, fichte)
+    _vollgewinde(p, fichte)
     _stuetzenfuesse(p)
     _einspannungen(p)
     _holz_auf_beton(p, fichte)
@@ -356,6 +357,31 @@ def _versaetze(p: Projekt, fichte: str) -> None:
                  versatz={"a_v": 150.0}).kombination(T("Volle Last"), V=0.0, N=-35.0)
     p.verbindung(T("Zu tiefer Versatz"), art="versatz", holz=fichte, holz_2=fichte,
                  versatz={"beta": 60.0}).kombination(T("Volle Last"), V=0.0, N=-20.0)
+
+
+def _vollgewinde(p: Projekt, fichte: str) -> None:
+    """
+    Gekreuzte Schrauben nur nach der Norm, auch mit Zug: Reissen und Knicken
+    bleiben offen. Schrauben, die alle ziehen, unter einer Last, die auch
+    abhebt. Kurze in einem hohen Träger, der verstärkt ist und reisst, wo er es
+    nicht ist. Und zu flache, die zu nah am Hirnholz halten.
+    """
+    norm = p.verbindung(T("Schräge Schrauben nach Norm"), art="vollgewinde", holz=fichte, holz_2=fichte)
+    norm.kombination(T("Volle Last"), V=6.0)
+    norm.kombination(T("Mit Wind"), V=4.0, N=3.0)
+    zug = p.verbindung(T("Schrauben nur auf Zug"), art="vollgewinde", holz=fichte, holz_2=fichte, vollgewinde={
+        "stellung": "zug", "alpha": 45.0, "l_1": 120.0, "l_2": 120.0, "spalten": 2, "a_y": 60.0,
+        "produkt": "datenblatt", "datenblatt": T("angenommen, für das Beispiel")})
+    zug.kombination(T("Volle Last"), V=8.0)
+    zug.kombination(T("Wind hebt ab"), V=-2.0)
+    hoch = {"h": 400.0, "h_2": 440.0, "alpha": 45.0, "l_1": 160.0, "l_2": 160.0, "b_2": 160.0}
+    p.verbindung(T("Kurze Schrauben im hohen Träger"), art="vollgewinde", holz=fichte, holz_2=fichte,
+                 vollgewinde={**hoch, "produkt": "datenblatt"}).kombination(T("Volle Last"), V=6.0)
+    p.verbindung(T("Verstärkter hoher Träger"), art="vollgewinde", holz=fichte, holz_2=fichte, vollgewinde={
+        **hoch, "produkt": "datenblatt", "verstaerkung": "eigene", "R_90": 8.0,
+        "datenblatt": T("angenommen, für das Beispiel")}).kombination(T("Anprall"), V=9.0, stossartig=True)
+    p.verbindung(T("Gewinde zu nah am Hirnholz"), art="vollgewinde", holz=fichte, holz_2=fichte, vollgewinde={
+        "alpha": 45.0, "l_1": 120.0, "l_2": 120.0}).kombination(T("Volle Last"), V=6.0)
 
 
 def _stuetzenfuesse(p: Projekt) -> None:

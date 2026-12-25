@@ -680,6 +680,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder vollgewinde": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder vonstabenden": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -905,6 +909,7 @@
   "web/js/vb_rahmenknoten.js": 4,
   "web/js/vb_stirnplatte.js": 3,
   "web/js/vb_stuetzenfuss.js": 4,
+  "web/js/vb_vollgewinde.js": 4,
   "web/js/vb_winkelanschluss.js": 3
  }
 }

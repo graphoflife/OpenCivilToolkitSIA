@@ -1,10 +1,10 @@
 ---
-erzeugt: 02c3bd322b58
+erzeugt: 833762eaae93
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 6 Formeln, in der Folge, in der gerechnet wird.
+> 7 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -14,6 +14,7 @@ tags: [thema]
 4. [[Wirksame Länge unter Querdruck]]
 5. [[Querdruckwiderstand nach Anhang C]]
 6. [[Beiwert der Bemessungswerte des Holzes]]
+7. [[Druck in der Fuge unter schrägen Schrauben]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

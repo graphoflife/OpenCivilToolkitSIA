@@ -1,6 +1,6 @@
 # Beispiel
 
-764 calcoli eseguiti, 939 valori determinati.
+787 calcoli eseguiti, 961 valori determinati.
 
 ## Sviluppo
 
@@ -8827,7 +8827,7 @@ $$
 
 ##### Il secondo legno
 
-**Dal bordo sollecitato al mezzo di unione più lontano** *(SIA 265:2012, allegato D.2, (140))*
+**Dal bordo sollecitato fino al mezzo di unione più lontano** *(SIA 265:2012, allegato D.2, (140))*
 
 $$
 a = 142\,\mathrm{mm}
@@ -8836,7 +8836,7 @@ $$
 **Quota dell’altezza**
 
 $$
-a/h = \frac{a}{h_2} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.71
+a/h = \frac{a}{h_2} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.713
 $$
 
 > **Ipotesi:** Da a/h = 0.7 non serve alcun rinforzo contro la trazione perpendicolare alla fibratura (secondo indicazione, dedotto dall’allegato D.2).
@@ -12906,6 +12906,318 @@ $$
 Nessun’azione → nessuna verifica.
 
 Determinante: GZT (il grado di conformità minimo).
+
+### Viti a tutto filetto: Trave secondaria con viti inclinate
+
+**Larghezza della trave secondaria**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Altezza della trave secondaria**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Larghezza della trave principale**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Altezza della trave principale**
+
+$$
+h_2 = 240\,\mathrm{mm}
+$$
+
+**Dall’estradosso della trave principale a quello della trave secondaria**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Inclinazione della vite rispetto all’asse della trave secondaria**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**Filettatura nella trave secondaria, lungo la vite**
+
+$$
+l_1 = 120\,\mathrm{mm}
+$$
+
+**Filettatura nella trave principale, lungo la vite**
+
+$$
+l_2 = 120\,\mathrm{mm}
+$$
+
+**Resistenza a trazione di una vite, come valore di dimensionamento**
+
+$$
+R_{t,d} = 12\,\mathrm{kN}
+$$
+
+**Resistenza all’instabilità flessionale di una vite nel legno, come valore di dimensionamento**
+
+$$
+R_{k,d} = 7\,\mathrm{kN}
+$$
+
+**Distanza minima tra due viti che si incrociano**
+
+$$
+a_{x,min} = 12\,\mathrm{mm}
+$$
+
+**Distanza minima dal legno di testa al centro della filettatura**
+
+$$
+a_{e,min} = 40\,\mathrm{mm}
+$$
+
+**Coppie affiancate**
+
+$$
+n_y = 2
+$$
+
+**Distanza tra viti affiancate con la stessa direzione**
+
+$$
+a_y = 56\,\mathrm{mm}
+$$
+
+**Distanza tra le due viti di una coppia, dove si incrociano**
+
+$$
+c = 12\,\mathrm{mm}
+$$
+
+**Coppie sovrapposte**
+
+$$
+n_z = 1
+$$
+
+**Distanza verticale da una fila all’altra, misurata nel giunto**
+
+$$
+a_z = 70\,\mathrm{mm}
+$$
+
+**Coefficiente di umidità del legno** *(SIA 265:2012, 3.2.1.3, tabella 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Diametro nominale delle viti**
+
+$$
+d = 8\,\mathrm{mm}
+$$
+
+#### Forma
+
+Trave secondaria 140 × 200 mm in GL24h, di testa contro una trave principale 140 × 240 mm in GL24h. V e N agiscono nel giunto, al centro delle viti.
+
+4 viti a tutto filetto ⌀8, filettatura lunga almeno 240 mm: 120 mm nella trave secondaria e 120 mm nella trave principale.
+
+> **Ipotesi:** Il diametro di fondo della filettatura misura da 0.6 a 0.75 del diametro nominale: solo per questo vale la tenuta all’estrazione secondo la norma.
+
+> **Ipotesi:** Ogni vite agisce solo lungo il suo asse, e tutte quelle con la stessa direzione allo stesso modo. L’attrito nel giunto non conta.
+
+#### Non verificato
+
+La trave principale a torsione: la trave secondaria è appesa da un solo lato.
+
+I legni accanto al collegamento, compresa la forza di taglio nella trave secondaria.
+
+Fin dove la trave principale continua accanto alle viti: fino alla sua estremità servono dieci diametri.
+
+Fatica, terremoto e incendio.
+
+### Trazione perpendicolare alla fibratura nel legno
+
+#### Trazione perpendicolare alla fibratura nel legno – GZT
+
+##### La trave secondaria
+
+**Dal bordo sollecitato fino al mezzo di unione più lontano** *(SIA 265:2012, allegato D.2, (140))*
+
+$$
+a = 142\,\mathrm{mm}
+$$
+
+**Quota dell’altezza**
+
+$$
+a/h = \frac{a}{h} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.712
+$$
+
+> **Ipotesi:** Da a/h = 0.7 non serve alcun rinforzo contro la trazione perpendicolare alla fibratura (secondo indicazione, dedotto dall’allegato D.2).
+
+##### La trave principale
+
+**Dal bordo sollecitato fino al mezzo di unione più lontano** *(SIA 265:2012, allegato D.2, (140))*
+
+$$
+a = 182\,\mathrm{mm}
+$$
+
+**Quota dell’altezza**
+
+$$
+a/h = \frac{a}{h_2} = \frac{182\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.76
+$$
+
+> **Ipotesi:** Da a/h = 0.7 non serve alcun rinforzo contro la trazione perpendicolare alla fibratura (secondo indicazione, dedotto dall’allegato D.2).
+
+Il collegamento si estende sul 71 % dell’altezza: dal 70 % in su non serve alcun rinforzo.
+
+### Filettatura nel legno
+
+#### Filettatura nel legno – GZT
+
+**Forza nella vite più caricata**
+
+$$
+\begin{aligned}
+  F_{ax,Ed} &= \frac{V_{Ed}}{2 \cdot n_1 \cdot \sin \alpha} + \frac{N_{Ed}}{2 \cdot n_1 \cdot \cos \alpha} \\
+  &= \frac{12\,\mathrm{kN}}{2 \cdot 2 \cdot \sin 45{}^{\circ}} + \frac{0\,\mathrm{kN}}{2 \cdot 2 \cdot \cos 45{}^{\circ}} \\
+  &= 4.24\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Tutte le viti del collegamento** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+n_{tot} = 4
+$$
+
+##### La trave secondaria
+
+**Tenuta all’estrazione perpendicolarmente alla fibratura** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_1\right)^{-0.1} \cdot \left(\rho_k\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(120\right)^{-0.1} \cdot \left(380\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 13.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_1\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Inclinazione della vite rispetto alla fibratura** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 45{}^{\circ}
+$$
+
+**Tenuta al taglio lungo la filettatura, con questa inclinazione** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 13.2\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 45{}^{\circ} + 1.2 \cdot \cos^{2} 45{}^{\circ}\right)} \\
+  &= 2.37\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Ciò che tiene la filettatura di una vite, a estrazione e a penetrazione** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(4\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 120\,\mathrm{mm} \cdot 2.37\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 6.21\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Forza contro resistenza di una vite**
+
+$$
+F_{ax,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 6.21\,\mathrm{kN}
+$$
+
+##### La trave principale
+
+**Tenuta all’estrazione perpendicolarmente alla fibratura** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_2\right)^{-0.1} \cdot \left(\rho_k\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(120\right)^{-0.1} \cdot \left(380\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 13.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ l_2\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Inclinazione della vite rispetto alla fibratura** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 90{}^{\circ}
+$$
+
+**Tenuta al taglio lungo la filettatura, con questa inclinazione** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 13.2\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 90{}^{\circ} + 1.2 \cdot \cos^{2} 90{}^{\circ}\right)} \\
+  &= 2.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Ciò che tiene la filettatura di una vite, a estrazione e a penetrazione** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_2 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(4\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 120\,\mathrm{mm} \cdot 2.6\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 6.84\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Forza contro resistenza di una vite**
+
+$$
+F_{ax,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 6.84\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Rax,\text{GZT}} = \frac{R_{ax,1,d}}{F_{ax,Ed}} = \frac{6.21\,\mathrm{kN}}{4.24\,\mathrm{kN}} = 1.46 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Trazione e instabilità flessionale delle viti
+
+#### Trazione e instabilità flessionale delle viti – GZT
+
+Resistenze della vite secondo: angenommen, für das Beispiel.
+
+**Massima trazione in una vite contro la sua resistenza a trazione**
+
+$$
+F_{ax,t,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{t,d} = 12\,\mathrm{kN}
+$$
+
+**Massima compressione in una vite contro la sua resistenza all’instabilità flessionale**
+
+$$
+F_{ax,c,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{k,d} = 7\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Rt,\text{GZT}} = \frac{R_{k,d}}{F_{ax,c,Ed}} = \frac{7\,\mathrm{kN}}{4.24\,\mathrm{kN}} = 1.65 \quad \Rightarrow \quad \text{soddisfatto}
+$$
 
 ### Rottura del terreno di fondazione: Fundament Stütze
 
@@ -21565,6 +21877,32 @@ $$
 V_{Q} = 0.025 \cdot N_{Ed}
 $$
 
+### Filettatura nel legno
+
+**Forza nella vite più caricata**
+
+$$
+F_{ax,Ed} = \frac{V_{Ed}}{2 \cdot n_1 \cdot \sin \alpha} + \frac{N_{Ed}}{2 \cdot n_1 \cdot \cos \alpha}
+$$
+
+**Tenuta all’estrazione perpendicolarmente alla fibratura** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+f_{ax,k} = 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_1\right)^{-0.1} \cdot \left(\rho_k\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \quad \left(d\ \text{in}\ \mathrm{mm},\ l_1\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+$$
+
+**Tenuta al taglio lungo la filettatura, con questa inclinazione** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+f_{v,\alpha,d} = \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)}
+$$
+
+**Ciò che tiene la filettatura di una vite, a estrazione e a penetrazione** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+R_{ax,1,d} = \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d}
+$$
+
 ### Fondazione
 
 **Angolo di attrito interno, valore di dimensionamento** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -23167,6 +23505,28 @@ $$
 | Compressione nei coprigiunti | GZT | $\sigma_{L,Rd} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{L,Ed} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $6.10$ |
 | Contatto nel giunto | GZT | $N_{K,Rd} = 2639.9\,\mathrm{kN}$ | $N_{Ed} = 800.0\,\mathrm{kN}$ | $3.30$ |
 
+### Trave secondaria con viti inclinate
+
+**Dati del collegamento**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 240\,\mathrm{mm} \qquad \alpha = 45{}^{\circ} \qquad l_1 = 120\,\mathrm{mm} \qquad l_2 = 120\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | Trazione per vite [kN] | Compressione per vite [kN] |
+| :--- | ---: | ---: |
+| GZT | $4.24$ | $4.24$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Trazione perpendicolare alla fibratura nel legno | GZT | – | – | – |
+| Filettatura nel legno | GZT | $R_{ax,1,d} = 6.21\,\mathrm{kN}$ | $F_{ax,Ed} = 4.24\,\mathrm{kN}$ | $1.46$ |
+| Trazione e instabilità flessionale delle viti | GZT | $R_{k,d} = 7.0\,\mathrm{kN}$ | $F_{ax,c,Ed} = 4.24\,\mathrm{kN}$ | $1.65$ |
+
+> **Nota:** Trazione perpendicolare alla fibratura nel legno – GZT: Il collegamento si estende sul 71 % dell’altezza: dal 70 % in su non serve alcun rinforzo.
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -24251,6 +24611,27 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Uno dietro l’altro, parallelamente alla fibratura | $n_2$ | $4$ |  | Valore predefinito |
 | Spessore di una lamiera interna | $t$ | $8$ | mm | Valore predefinito |
 | Dalla cerniera al legno di testa | $u$ | $20$ | mm | Valore predefinito |
+| Resistenza all’instabilità flessionale di una vite nel legno, come valore di dimensionamento | $R_{k,d}$ | $7$ | kN | Valore predefinito |
+| Resistenza a trazione di una vite, come valore di dimensionamento | $R_{t,d}$ | $12$ | kN | Valore predefinito |
+| Distanza minima dal legno di testa al centro della filettatura | $a_{e,min}$ | $40$ | mm | Valore predefinito |
+| Distanza minima tra due viti che si incrociano | $a_{x,min}$ | $12$ | mm | Valore predefinito |
+| Distanza tra viti affiancate con la stessa direzione | $a_y$ | $56$ | mm | Valore predefinito |
+| Distanza verticale da una fila all’altra, misurata nel giunto | $a_z$ | $70$ | mm | Valore predefinito |
+| Inclinazione della vite rispetto all’asse della trave secondaria | $\alpha$ | $45$ | ° | Valore predefinito |
+| Larghezza della trave secondaria | $b$ | $140$ | mm | Valore predefinito |
+| Larghezza della trave principale | $b_2$ | $140$ | mm | Valore predefinito |
+| Distanza tra le due viti di una coppia, dove si incrociano | $c$ | $12$ | mm | Valore predefinito |
+| Diametro nominale delle viti | $d$ | $8$ | mm | Valore predefinito |
+| Coefficiente di umidità del legno | $\eta_w$ | $1$ |  | Valore predefinito |
+| Altezza della trave secondaria | $h$ | $200$ | mm | Valore predefinito |
+| Altezza della trave principale | $h_2$ | $240$ | mm | Valore predefinito |
+| Filettatura nella trave secondaria, lungo la vite | $l_1$ | $120$ | mm | Valore predefinito |
+| Filettatura nella trave principale, lungo la vite | $l_2$ | $120$ | mm | Valore predefinito |
+| Grado di conformità Filettatura nel legno – GZT | $\alpha_{Rax,\text{GZT}}$ | $1.46$ |  | calcolato |
+| Grado di conformità Trazione e instabilità flessionale delle viti – GZT | $\alpha_{Rt,\text{GZT}}$ | $1.65$ |  | calcolato |
+| Dall’estradosso della trave principale a quello della trave secondaria | $o$ | $0$ | mm | Valore predefinito |
+| Coppie sovrapposte | $n_z$ | $1$ |  | Valore predefinito |
+| Coppie affiancate | $n_y$ | $2$ |  | Valore predefinito |
 | Larghezza del calcestruzzo sotto il pilastro, nella direzione delle ali | $B$ | $1200$ | mm | Valore predefinito |
 | Altezza del calcestruzzo sotto il pilastro | $H$ | $500$ | mm | Valore predefinito |
 | Lunghezza del calcestruzzo sotto il pilastro, nella direzione dell’anima | $L$ | $1200$ | mm | Valore predefinito |

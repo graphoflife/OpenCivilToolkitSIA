@@ -653,4 +653,12 @@ SAETZE: Dict[str, str] = {
         (
             "Dans « {name} », {N} passe d’une pièce à l’autre par contact. [Lasche:Les] tiennent "
             "{V} transversalement et portent [Moment:le] {M}."),
+    "Am meisten bekommen die Schrauben in «{name}»: {druck} Druck je Schraube.":
+        "Les vis reçoivent le plus dans « {name} » : {druck} de compression par vis.",
+    "Am meisten bekommen die Schrauben in «{name}»: {zug} Zug je Schraube.":
+        "Les vis reçoivent le plus dans « {name} » : {zug} de traction par vis.",
+    "Am meisten bekommen die Schrauben in «{name}»: {zug} Zug und {druck} Druck je Schraube.":
+        (
+            "Les vis reçoivent le plus dans « {name} » : {zug} de traction et {druck} de "
+            "compression par vis."),
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 4ed16afedd9a
+erzeugt: ad8506bb1b1a
 art: modul
 tags: [modul]
 ---
@@ -20,3 +20,4 @@ tags: [modul]
 - [[opencivil.verbindungen.mittel.stabduebel]] – Stabdübel und Bolzen im Holz.
 - [[opencivil.verbindungen.mittel.unterlage]] – worauf ein Fuss steht: Mörtel, der Beton darunter und die Platte darüber.
 - [[opencivil.verbindungen.mittel.versatz]] – eine Strebe, die in einem Einschnitt auf einen Gurt drückt.
+- [[opencivil.verbindungen.mittel.vollgewinde]] – schräge Vollgewindeschrauben, in ihrer Achse belastet.

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7a57043a2d27
+erzeugt: a186180314db
 art: modul
 tags: [modul]
 ---
@@ -41,6 +41,7 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.nachweise_knoten]] – die Nachweise eines geschweissten Rahmenknotens (SIA 263:2013, 6.6).
 - [[opencivil.verbindungen.nachweise_stoss]] – was ein Stoss mit Laschen neben Schrauben und Löchern braucht.
 - [[opencivil.verbindungen.nachweise_versatz]] – die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).
+- [[opencivil.verbindungen.nachweise_vollgewinde]] – die Nachweise an schrägen Vollgewindeschrauben.
 - [[opencivil.verbindungen.stoss]] – woraus der Stoss eines I-Profils mit Laschen für seine Nachweise besteht.
 - [[opencivil.verbindungen.uebersicht]] – was über der Nachweistabelle einer Verbindung steht.
 - [[opencivil.verbindungen.zeichnung]] – woraus das Bild einer Verbindung besteht.

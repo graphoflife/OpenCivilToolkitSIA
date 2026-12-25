@@ -169,4 +169,11 @@ SAETZE: Dict[str, str] = {
     "Kontakt": "Contact",
     "Wie der Druck von einem Stück ins andere geht":
         "How the compression passes from one piece to the other",
+    "Das Holz des Hauptträgers": "The [Holz:sg] of the main [Träger:sg]",
+    "Das Holz des Nebenträgers": "The [Holz:sg] of the secondary [Träger:sg]",
+    "Der Nenndurchmesser der Schrauben": "The nominal diameter of the screws",
+    "Stellung": "Position",
+    "Wie die Schrauben zueinander stehen": "How the screws stand to each other",
+    "Woher kommt, was die Norm nicht sagt":
+        "Where the values come from that the [Norm:sg] does not give",
 }

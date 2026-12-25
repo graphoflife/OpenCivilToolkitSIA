@@ -34,6 +34,7 @@ from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.arten.stuetzenstoss import Stuetzenstoss
 from opencivil.verbindungen.arten.versatz import Strebenversatz
+from opencivil.verbindungen.arten.vollgewinde import Vollgewindeanschluss
 from opencivil.verbindungen.arten.winkelanschluss import Winkelanschluss
 from opencivil.verbindungen.bauteil import Verbindung
 
@@ -98,6 +99,9 @@ class Verbindungsart(Wahl):
     VERSATZ = ("versatz", beschriftung(T("Versatz")),
                T("Eine Strebe aus Holz drückt in einem Einschnitt auf einen Gurt, nur über Kontakt: "
                  "für Druck"))
+    VOLLGEWINDE = ("vollgewinde", beschriftung(T("Vollgewinde­schrauben")),
+                   T("Ein Nebenträger stirnseitig an einem Hauptträger, mit schrägen Schrauben durch die "
+                     "Fuge: für Querkraft und Normalkraft"))
     STUETZENFUSS = ("stuetzenfuss", beschriftung(T("Stützenfuss")),
                     T("Gelenkig: eine Fussplatte auf Mörtel, die Querkraft durch Reibung oder über "
                       "eine Knagge"))
@@ -133,6 +137,7 @@ class Verbindungsart(Wahl):
                 Verbindungsart.SCHWELLE: Paarung.HOLZ_HOLZ,
                 Verbindungsart.HOLZAUFLAGER: Paarung.HOLZ_HOLZ,
                 Verbindungsart.VERSATZ: Paarung.HOLZ_HOLZ,
+                Verbindungsart.VOLLGEWINDE: Paarung.HOLZ_HOLZ,
                 Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON,
                 Verbindungsart.EINSPANNUNG: Paarung.STAHL_BETON,
                 Verbindungsart.HOLZSTUETZE: Paarung.HOLZ_BETON,
@@ -156,6 +161,7 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.SCHWELLE: Schwelle,
                                                  Verbindungsart.HOLZAUFLAGER: Holzauflager,
                                                  Verbindungsart.VERSATZ: Strebenversatz,
+                                                 Verbindungsart.VOLLGEWINDE: Vollgewindeanschluss,
                                                  Verbindungsart.STUETZENFUSS: Stuetzenfuss,
                                                  Verbindungsart.EINSPANNUNG: Eingespannt,
                                                  Verbindungsart.HOLZSTUETZE: Holzstuetze,

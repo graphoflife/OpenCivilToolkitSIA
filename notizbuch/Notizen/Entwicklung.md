@@ -7,6 +7,30 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, achter Teil a) – schräge Vollgewindeschrauben
+
+Neu unter «Holz–Holz»: ein Nebenträger, stirnseitig mit schrägen Schrauben an einen
+Hauptträger geschraubt. Beispiel: 140 × 200 an 140 × 240 aus C24, zwei gekreuzte
+Paare ⌀ 8 unter 45°, je 120 mm Gewinde in beiden Hölzern. Das Gewinde trägt
+16.5 kN.
+
+Warum so gebaut:
+
+- **Zwei Stellungen.** Gekreuzt zieht eine Schraube und die andere drückt, wie in
+  einem kleinen Fachwerk; das trägt in beide Richtungen. Stehen alle auf Zug, trägt
+  der Druck in der Fuge mit, und Abheben hält nichts: dann ist der Nachweis verfehlt.
+- **Reissen und Knicken der Schraube bleiben offen,** solange kein Datenblatt da ist.
+  Die SIA 265:2012 verlangt beides (6.5.3.2), nennt aber keinen Widerstand.
+  Mit Datenblatt gibt man R_t und R_k ein, mit ihrer Quelle.
+- **Die Abstände sind die der Norm** (Tabelle 36), oder die kleineren der Zulassung für
+  zwei, die sich kreuzen, und für den Abstand vom Hirnholz.
+- **Der Querzug ist derselbe wie bei Stabdübeln** (Anhang D.2), nur von der Tiefe des
+  Gewindes aus. Reicht der Anschluss über 70 % der Höhe, braucht es nichts. Seine
+  Sätze reden darum jetzt vom Anschluss statt von Stiften.
+- **Datenfassung 37:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen, siebter Teil c) – der Stützenstoss
 
 Neu unter «Stahl–Stahl»: eine Stütze, mit Laschen gestossen. Beispiel: HEB 200 aus

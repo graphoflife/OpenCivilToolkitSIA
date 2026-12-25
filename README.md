@@ -1108,7 +1108,7 @@ an einem Knotenblech, den geschweissten Rahmenknoten, den Trägerstoss und den
 Stützenstoss mit Laschen (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln und die Bleche aussen mit Bolzen (Stahl–Holz), den
 Laschenstoss, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
-Trägerauflager und den Versatz (Holz–Holz), den Stützenfuss, gelenkig und eingespannt
+Trägerauflager, den Versatz und den Nebenträger mit schrägen Schrauben (Holz–Holz), den Stützenfuss, gelenkig und eingespannt
 (Stahl–Beton), die Holzstütze und die Schwelle auf Beton (Holz–Beton), die Betonierfuge und den Bewehrungsanschluss (Beton–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
@@ -1196,6 +1196,12 @@ Der Versatz nach SIA 265:2012: eine Strebe drückt unter 15° bis 75° in einem
 Einschnitt auf einen Gurt, einfach oder doppelt. Nachgewiesen sind der Druck an
 der Stirn und unter der Strebe, schräg zur Faser, das Vorholz auf Abscheren und
 der Rest des Gurts neben dem Einschnitt. Zug bleibt offen.
+
+Der Nebenträger mit schrägen Schrauben nach SIA 265:2012: Vollgewindeschrauben
+⌀ 6 bis 12 gehen unter 30° bis 60° durch die Fuge, gekreuzt oder alle auf Zug.
+Nachgewiesen sind das Gewinde in beiden Hölzern, der Druck in der Fuge und der
+Querzug. Reissen und Knicken der Schraube brauchen ihr Datenblatt; ohne es
+bleibt dieser Nachweis offen.
 
 Der Stützenfuss nach SIA 262:2025 und SIA 263:2013: ein I-Profil auf einer
 Fussplatte, darunter Mörtel und Beton, für Druck und eine Querkraft. Die

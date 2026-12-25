@@ -167,4 +167,10 @@ SAETZE: Dict[str, str] = {
     "Kontakt": "Contatto",
     "Wie der Druck von einem Stück ins andere geht":
         "Come la compressione passa da un pezzo all’altro",
+    "Das Holz des Hauptträgers": "[Holz:Il] [Träger:del] principale",
+    "Das Holz des Nebenträgers": "[Holz:Il] [Träger:del] secondaria",
+    "Der Nenndurchmesser der Schrauben": "Il diametro nominale delle viti",
+    "Stellung": "Posizione",
+    "Wie die Schrauben zueinander stehen": "Come le viti stanno tra loro",
+    "Woher kommt, was die Norm nicht sagt": "Da dove viene ciò che [Norm:il] non indica",
 }

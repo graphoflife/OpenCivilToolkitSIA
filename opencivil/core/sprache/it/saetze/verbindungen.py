@@ -1401,17 +1401,6 @@ SAETZE: Dict[str, str] = {
     "Der Stift biegt sich, bevor das Holz bricht.":
         "Il mezzo di unione si piega prima che [Holz:il] si rompa.",
     "Dicke eines Blechs": "Spessore di [Blech:un]",
-    "Die Stifte reichen über {anteil:.0f} % der Höhe: ab 70 % braucht es keine Verstärkung.":
-        (
-            "I mezzi di unione si estendono sul {anteil:.0f} % dell’altezza: dal 70 % non serve "
-            "alcun rinforzo."),
-    (
-        "Die Stifte reissen das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von 2012 "
-        "verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben."):
-        (
-            "I mezzi di unione fendono [Holz:il] perpendicolarmente alla fibratura con {F:.1f} kN."
-            " La SIA 265 del 2012 richiede qui un rinforzo, ad esempio con "
-            "[Vollgewindeschraube:pl]."),
     (
         "Die Stifte sitzen {versatz:.0f} mm neben der Achse des Holzes: eine Normalkraft bringt "
         "dazu das Moment N · {versatz:.0f} mm."):
@@ -1448,10 +1437,6 @@ SAETZE: Dict[str, str] = {
     "Schnitt durch die Bolzen": "[Schnitt:Sg] attraverso [Schraube:i]",
     "Verschiebungsmodul je Stift und Fuge, längs der Faser":
         "Modulo di [Gleiten:sg] per mezzo di unione e giunto, parallelamente alla fibratura",
-    "Vom beanspruchten Rand bis zum entferntesten Stift":
-        "[Rand:Dal] sollecitato al mezzo di unione più lontano",
-    "Was die Stifte quer zur Faser bringen":
-        "Ciò che i mezzi di unione apportano perpendicolarmente alla fibratura",
     "Widerstand eines Stifts, alle Fugen zusammen":
         "[Widerstand:Sg] di un mezzo di unione, tutti i giunti insieme",
     "Zugfestigkeit der Bolzen": "[Zugfestigkeit:Sg] [Schraube:dei]",
@@ -3440,4 +3425,303 @@ SAETZE: Dict[str, str] = {
         (
             "subito sopra un [Decke:sg], dove [Stütze:il] è trattenuto lateralmente: lì si incurva"
             " meno per [Knicken:sg]"),
+    "Abstand der beiden Schrauben eines Paars, wo sie sich kreuzen":
+        "Distanza tra le due viti di una coppia, dove si incrociano",
+    "Alle Schrauben der Verbindung": "Tutte le viti del collegamento",
+    "Alle gleich gerichtet: sie ziehen den Nebenträger hoch und an den Hauptträger":
+        (
+            "Tutte nella stessa direzione: tirano [Träger:il] secondaria verso l’alto e contro "
+            "[Träger:il] principale"),
+    "Blick auf die Fuge": "Sguardo sul giunto",
+    "Breite des Hauptträgers": "Larghezza [Träger:del] principale",
+    "Breite des Nebenträgers": "Larghezza [Träger:del] secondaria",
+    "Höhe des Hauptträgers": "Altezza [Träger:del] principale",
+    "Höhe des Nebenträgers": "Altezza [Träger:del] secondaria",
+    "Das Gewinde im Hauptträger ist zu kurz: mindestens {ab:.0f} mm ({stelle}).":
+        "La filettatura [Träger:nel] principale è troppo corta: almeno {ab:.0f} mm ({stelle}).",
+    (
+        "Das Gewinde im Nebenträger ist zu kurz: durch das Hirnholz braucht es mindestens {ab:.0f}"
+        " mm ({stelle})."):
+        (
+            "La filettatura [Träger:nel] secondaria è troppo corta: attraverso [Hirnholz:il] "
+            "servono almeno {ab:.0f} mm ({stelle})."),
+    "Der Anschluss reicht über {anteil:.0f} % der Höhe: ab 70 % braucht es keine Verstärkung.":
+        (
+            "Il collegamento si estende sul {anteil:.0f} % dell’altezza: dal 70 % in su non serve "
+            "alcun rinforzo."),
+    (
+        "Der Anschluss reisst das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von 2012 "
+        "verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben."):
+        (
+            "Il collegamento fende [Holz:il] con {F:.1f} kN perpendicolarmente alla fibratura. La "
+            "SIA 265 del 2012 richiede qui un rinforzo, ad esempio con [Vollgewindeschraube:pl]."),
+    "Der Hauptträger auf Verdrehen: der Nebenträger hängt nur an einer Seite.":
+        "[Träger:Il] principale a [Torsion:sg]: [Träger:il] secondaria è appesa da un solo lato.",
+    "Der Hauptträger ist für diese Schrauben zu schmal: mindestens {ab:.0f} mm ({stelle}).":
+        "[Träger:Il] principale è troppo stretta per queste viti: almeno {ab:.0f} mm ({stelle}).",
+    "Der Nebenträger ist für diese Schrauben zu niedrig: mindestens {ab:.0f} mm ({stelle}).":
+        "[Träger:Il] secondaria è troppo bassa per queste viti: almeno {ab:.0f} mm ({stelle}).",
+    (
+        "Der Schwerpunkt des Gewindes liegt im Nebenträger nur {ist:.0f} mm hinter dem Hirnholz, "
+        "es braucht {ab:.0f} mm: längere Schrauben oder ein flacherer Winkel helfen."):
+        (
+            "Il centro della filettatura [Träger:nel] secondaria è solo {ist:.0f} mm dietro "
+            "[Hirnholz:il], servono {ab:.0f} mm: aiutano viti più lunghe o un’inclinazione minore."),
+    (
+        "Der Zug zieht die Hölzer auseinander: Schrauben, die alle auf Zug stehen, brauchen Druck "
+        "in der Fuge. Gekreuzte Schrauben tragen auch Zug."):
+        (
+            "La trazione separa i [Holz:pl]: viti che lavorano tutte a trazione hanno bisogno di "
+            "compressione nel giunto. Viti incrociate portano anche trazione."),
+    "Die Hölzer neben dem Anschluss, auch die Querkraft im Nebenträger.":
+        "I [Holz:pl] accanto al collegamento, compresa [Querkraft:il] [Träger:nel] secondaria.",
+    (
+        "Die Querkraft hebt den Nebenträger an: Schrauben, die alle auf Zug stehen, halten nur "
+        "nach unten. Gekreuzte Schrauben tragen in beide Richtungen."):
+        (
+            "[Querkraft:Il] solleva [Träger:il] secondaria: viti che lavorano tutte a trazione "
+            "tengono solo verso il basso. Viti incrociate portano in entrambe le direzioni."),
+    (
+        "Die Schrauben eines Paars kreuzen sich zu nah: es braucht mindestens {ab:.0f} mm von "
+        "Achse zu Achse."):
+        (
+            "Le viti di una coppia si incrociano troppo vicino: servono almeno {ab:.0f} mm da "
+            "[Achse:sg] ad [Achse:sg]."),
+    (
+        "Die Schrauben schauen aus dem Nebenträger: mit {l:.0f} mm Gewinde reichen sie in der Höhe"
+        " {ist:.0f} mm von seiner Mitte weg, Platz sind {bis:.0f} mm."):
+        (
+            "Le viti sporgono [Träger:dal] secondaria: con {l:.0f} mm di filettatura arrivano in "
+            "altezza a {ist:.0f} mm dal suo centro, lo spazio è di {bis:.0f} mm."),
+    (
+        "Die Schrauben schauen hinten aus dem Hauptträger: sie reichen {ist:.0f} mm tief, er ist "
+        "{bis:.0f} mm breit."):
+        (
+            "Le viti sporgono dietro [Träger:il] principale: penetrano per {ist:.0f} mm, la sua "
+            "larghezza è di {bis:.0f} mm."),
+    (
+        "Die Schrauben schauen oben aus dem Hauptträger: sie brauchen {ist:.0f} mm über der Mitte "
+        "des Nebenträgers, Platz sind {bis:.0f} mm."):
+        (
+            "Le viti sporgono sopra [Träger:il] principale: servono {ist:.0f} mm sopra il centro "
+            "[Träger:del] secondaria, lo spazio è di {bis:.0f} mm."),
+    (
+        "Die Schrauben schauen unten aus dem Hauptträger: sie brauchen {ist:.0f} mm unter der "
+        "Mitte des Nebenträgers, Platz sind {bis:.0f} mm."):
+        (
+            "Le viti sporgono sotto [Träger:il] principale: servono {ist:.0f} mm sotto il centro "
+            "[Träger:del] secondaria, lo spazio è di {bis:.0f} mm."),
+    (
+        "Die äussersten Schrauben sind zu nah am Rand des Nebenträgers: {ist:.0f} mm, es braucht "
+        "mindestens {ab:.0f} mm ({stelle})."):
+        (
+            "Le viti più esterne sono troppo vicine [Rand:al] [Träger:del] secondaria: {ist:.0f} "
+            "mm, servono almeno {ab:.0f} mm ({stelle})."),
+    "Druck je Schraube [kN]": "Compressione per vite [kN]",
+    "Zug je Schraube [kN]": "Trazione per vite [kN]",
+    (
+        "Ein Nebenträger stirnseitig an einem Hauptträger, mit schrägen Schrauben durch die Fuge: "
+        "für Querkraft und Normalkraft"):
+        (
+            "[Träger:Un] secondaria di testa contro [Träger:un] principale, con viti inclinate "
+            "attraverso il giunto: per [Querkraft:il] e [Normalkraft:il]"),
+    "Gekreuzt": "Incrociate",
+    "Nur auf Zug": "Solo a trazione",
+    "Gewinde im Hauptträger": "Filettatura [Träger:nel] principale",
+    "Gewinde im Nebenträger": "Filettatura [Träger:nel] secondaria",
+    "Gewinde im Hauptträger, längs der Schraube":
+        "Filettatura [Träger:nel] principale, lungo la vite",
+    "Gewinde im Nebenträger, längs der Schraube":
+        "Filettatura [Träger:nel] secondaria, lungo la vite",
+    "Gewinde im Holz": "Filettatura [Holz:nel]",
+    "Grösster Druck in einer Schraube gegen ihren Knickwiderstand":
+        "Massima compressione in una vite contro la sua [Widerstand:sg] [Knicken:al]",
+    "Grösster Zug in einer Schraube gegen ihren Zugwiderstand":
+        "Massima trazione in una vite contro la sua [Widerstand:sg] a trazione",
+    "Hauptträger": "[Träger:Sg] principale",
+    "Nebenträger": "[Träger:Sg] secondaria",
+    "der Hauptträger": "[Träger:il] principale",
+    "der Nebenträger": "[Träger:il] secondaria",
+    "Hirnholz ab": "[Hirnholz:Sg] da",
+    "Kreuzende ab": "Incrociate da",
+    (
+        "Im Hauptträger liegt der Schwerpunkt eines Gewindes zu nah am Rand: {ist:.0f} mm, es "
+        "braucht mindestens {ab:.0f} mm ({stelle})."):
+        (
+            "[Träger:Nel] principale il centro di una filettatura è troppo vicino [Rand:al]: "
+            "{ist:.0f} mm, servono almeno {ab:.0f} mm ({stelle})."),
+    (
+        "Im Nebenträger liegt der Schwerpunkt eines Gewindes zu nah am Rand: {ist:.0f} mm, es "
+        "braucht mindestens {ab:.0f} mm ({stelle})."):
+        (
+            "[Träger:Nel] secondaria il centro di una filettatura è troppo vicino [Rand:al]: "
+            "{ist:.0f} mm, servono almeno {ab:.0f} mm ({stelle})."),
+    "Im Paar": "Nella coppia",
+    "In der Feuchteklasse 3 sind Schrauben durch das Hirnholz nicht zulässig ({stelle}).":
+        (
+            "Nella [Feuchteklasse:sg] 3 le viti attraverso [Hirnholz:il] non sono ammesse "
+            "({stelle})."),
+    "In der Höhe": "In altezza",
+    (
+        "Je Paar eine Schraube auf Zug und eine auf Druck: trägt Querkraft in beide Richtungen, "
+        "dazu Zug und Druck"):
+        (
+            "Per coppia una vite a trazione e una a compressione: porta [Querkraft:il] in entrambe"
+            " le direzioni, oltre a trazione e compressione"),
+    (
+        "Jede Schraube wirkt nur in ihrer Achse, und alle gleich gerichteten gleich stark. Reibung"
+        " in der Fuge zählt nicht mit."):
+        (
+            "Ogni vite agisce solo lungo il suo [Achse:sg], e tutte quelle con la stessa direzione"
+            " allo stesso modo. L’attrito nel giunto non conta."),
+    "Knickwiderstand einer Schraube im Holz, als Bemessungswert":
+        "[Widerstand:Sg] [Knicken:al] di una vite [Holz:nel], come [Bemessungswert:sg]",
+    "Zugwiderstand einer Schraube, als Bemessungswert":
+        "[Widerstand:Sg] a trazione di una vite, come [Bemessungswert:sg]",
+    "Kraft gegen Widerstand einer Schraube": "Forza contro [Widerstand:sg] di una vite",
+    "Kraft in der am stärksten belasteten Schraube": "Forza nella vite più caricata",
+    "Mindestabstand vom Hirnholz zum Schwerpunkt des Gewindes":
+        "Distanza minima [Hirnholz:dal] al centro della filettatura",
+    "Mindestabstand zweier Schrauben, die sich kreuzen":
+        "Distanza minima tra due viti che si incrociano",
+    "Mindestabstände nach Tabelle 36; Zug und Knicken der Schraube bleiben offen":
+        (
+            "Distanze minime secondo la tabella 36; trazione e [Knicken:sg] della vite restano "
+            "aperte"),
+    "Nebeneinander stehen die Schrauben zu eng: hier braucht es mindestens {ab:.0f} mm.":
+        "Affiancate, le viti sono troppo fitte: qui servono almeno {ab:.0f} mm.",
+    (
+        "Übereinander stehen die Schrauben zu eng: unter diesem Winkel braucht es mindestens "
+        "{ab:.0f} mm ({stelle})."):
+        (
+            "Una sopra l’altra, le viti sono troppo fitte: con questa inclinazione servono almeno "
+            "{ab:.0f} mm ({stelle})."),
+    "Nebenträger tiefer um": "[Träger:Sg] secondaria più bassa di",
+    (
+        "Nebenträger {b:.0f} × {h:.0f} mm aus {holz}, stirnseitig an einem Hauptträger {b_2:.0f} ×"
+        " {h_2:.0f} mm aus {holz_2}. V und N wirken in der Fuge, in der Mitte der Schrauben."):
+        (
+            "[Träger:Sg] secondaria {b:.0f} × {h:.0f} mm in {holz}, di testa contro [Träger:un] "
+            "principale {b_2:.0f} × {h_2:.0f} mm in {holz_2}. V e N agiscono nel giunto, al centro"
+            " delle viti."),
+    "Nenndurchmesser der Schrauben": "Diametro nominale delle viti",
+    "Paare nebeneinander": "Coppie affiancate",
+    "Paare übereinander": "Coppie sovrapposte",
+    "Schräge Schrauben": "Viti inclinate",
+    "Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel":
+        "[Rand:Dal] sollecitato fino al mezzo di unione più lontano",
+    "Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken":
+        "Ciò che tiene la filettatura di una vite, a estrazione e a penetrazione",
+    "Was der Anschluss quer zur Faser bringt":
+        "Ciò che il collegamento introduce perpendicolarmente alla fibratura",
+    "Was die schrägen Schrauben in die Fuge drücken":
+        "Ciò che le viti inclinate premono nel giunto",
+    "Widerstände der Schraube nach: {quelle}.": "[Widerstand:Pl] della vite secondo: {quelle}.",
+    (
+        "Wie weit der Hauptträger neben den Schrauben weitergeht: bis zu seinem Ende braucht es "
+        "zehn Durchmesser."):
+        (
+            "Fin dove [Träger:il] principale continua accanto alle viti: fino alla sua estremità "
+            "servono dieci diametri."),
+    "Winkel zwischen Schraube und Achse des Nebenträgers":
+        "Inclinazione della vite rispetto [Achse:al] [Träger:del] secondaria",
+    "Winkel zwischen Schraube und Faser": "Inclinazione della vite rispetto alla fibratura",
+    "Zu den Widerständen der Schraube fehlt noch, woher sie kommen: Produkt und Datenblatt.":
+        (
+            "Per le [Widerstand:pl] della vite manca ancora la provenienza: prodotto e scheda "
+            "tecnica."),
+    "Zug in einer Schraube: alle zusammen heben V":
+        "Trazione in una vite: tutte insieme sollevano V",
+    "Zug und Knicken der Schrauben": "Trazione e [Knicken:sg] delle viti",
+    "Zug- und Knickwiderstand der Schraube und ihre Mindestabstände vom Hersteller":
+        (
+            "[Widerstand:Pl] della vite a trazione e [Knicken:al] e le sue distanze minime, "
+            "fornite dal produttore"),
+    "das Knicken der Schraube": "[Knicken:il] della vite",
+    "der Zug in der Schraube": "la trazione nella vite",
+    "die Normalkraft, Zug ist positiv": "[Normalkraft:il], la trazione è positiva",
+    "die Querkraft des Nebenträgers, nach unten positiv":
+        "[Querkraft:il] [Träger:del] secondaria, positiva verso il basso",
+    (
+        "die SIA 265 verlangt, dass die Schraube nicht reisst und nicht knickt, nennt aber keinen "
+        "Widerstand dafür. Dieser Nachweis bleibt offen"):
+        (
+            "la SIA 265 richiede che la vite non si strappi e non si instabilizzi, ma non indica "
+            "alcuna [Widerstand:sg]. Questa [Nachweis:sg] resta aperta"),
+    (
+        "die Schraube braucht mindestens beide Längen zusammen. Am meisten trägt sie, wo sie in "
+        "beiden Hölzern gleich gut hält"):
+        (
+            "la vite deve avere almeno le due lunghezze insieme. Porta di più dove tiene "
+            "ugualmente bene in entrambi i [Holz:pl]"),
+    "die Schrauben gehen in der Mitte des Nebenträgers durch die Fuge":
+        "le viti attraversano il giunto a metà [Träger:del] secondaria",
+    (
+        "die Schrauben ziehen die Hölzer aneinander, den Rest trägt der Druck in der Fuge. Abheben"
+        " hält das nicht"):
+        (
+            "le viti stringono i [Holz:pl], la compressione nel giunto porta il resto. Questo non "
+            "tiene al sollevamento"),
+    "die Widerstände der Schraube und ihre kleineren Abstände stehen in ihrer Zulassung":
+        "le [Widerstand:pl] della vite e le sue distanze minori stanno nella sua omologazione",
+    (
+        "eine Schraube des Paars zieht, die andere drückt: zusammen tragen sie wie ein kleines "
+        "Fachwerk"):
+        (
+            "una vite della coppia tira, l’altra spinge: insieme portano come una piccola "
+            "[Fachwerk:sg]"),
+    "je Kombination die Bemessungswerte in der Fuge":
+        "per ogni combinazione [Bemessungswert:i] nel giunto",
+    (
+        "je steiler die Schrauben, desto mehr Querkraft tragen sie; je flacher, desto weiter liegt"
+        " ihr Gewinde hinter dem Hirnholz"):
+        (
+            "più le viti sono ripide, più [Querkraft:sg] portano; più sono piatte, più la loro "
+            "filettatura sta dietro [Hirnholz:il]"),
+    "null, wo beide oben bündig sind": "zero dove entrambe sono a filo in alto",
+    (
+        "reichen die Schrauben über weniger als 70 % der Höhe, kann das Holz aufreissen: dann "
+        "braucht es eine Verstärkung, etwa Schrauben quer zur Faser neben dem Anschluss"):
+        (
+            "se le viti si estendono su meno del 70 % dell’altezza, [Holz:il] può fendersi: serve "
+            "allora un rinforzo, ad esempio viti perpendicolari alla fibratura accanto al "
+            "collegamento"),
+    (
+        "{n} {n:Vollgewindeschraube|Vollgewindeschrauben} {d}, das Gewinde mindestens {l:.0f} mm "
+        "lang: {l_1:.0f} mm im Nebenträger und {l_2:.0f} mm im Hauptträger."):
+        (
+            "{n} {n:vite|viti} a tutto filetto {d}, filettatura lunga almeno {l:.0f} mm: {l_1:.0f}"
+            " mm [Träger:nel] secondaria e {l_2:.0f} mm [Träger:nel] principale."),
+    (
+        "Der Kern des Gewindes misst 0.6 bis 0.75 vom Nenndurchmesser: nur dafür gilt die "
+        "Ausziehfestigkeit der Norm."):
+        (
+            "Il diametro di fondo della filettatura misura da 0.6 a 0.75 del diametro nominale: "
+            "solo per questo vale la tenuta all’estrazione secondo [Norm:il]."),
+    (
+        "Die Norm verlangt den Nachweis ({stelle}), nennt aber keinen Widerstand: mit «Nach "
+        "Datenblatt» lassen sich Zug und Knicken der gewählten Schraube eingeben."):
+        (
+            "[Norm:Il] richiede [Nachweis:il] ({stelle}), ma non indica alcuna [Widerstand:sg]: "
+            "con «Secondo scheda tecnica» si possono inserire trazione e [Knicken:sg] della vite "
+            "scelta."),
+    "Nur nach Norm": "Solo secondo [Norm:il]",
+    "Vollgewinde­schrauben": "[Vollgewindeschraube:Pl]",
+    "Ausziehfestigkeit rechtwinklig zur Faser":
+        "Tenuta all’estrazione perpendicolarmente alla fibratura",
+    "Scherfestigkeit am Gewinde, unter diesem Winkel":
+        "Tenuta [Schub:al] lungo la filettatura, con questa inclinazione",
+    "durch das Hirnholz dürfen Schrauben nur in den Klassen 1 und 2":
+        "le viti possono attraversare [Hirnholz:il] solo nella [Feuchteklasse:sg] 1 o 2",
+    "Abstand der Reihen übereinander, in der Fuge gemessen":
+        "Distanza verticale da una fila all’altra, misurata nel giunto",
+    "Abstand gleich gerichteter Schrauben nebeneinander":
+        "Distanza tra viti affiancate con la stessa direzione",
+    "Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers":
+        "Dall’estradosso [Träger:del] principale a quello [Träger:del] secondaria",
+    "der Nebenträger hängt an einer Seite und dreht den Hauptträger: das prüft die App nicht":
+        (
+            "[Träger:il] secondaria è appesa da un lato e fa ruotare [Träger:il] principale: l’app"
+            " non lo controlla"),
+    "Verdrehen": "[Torsion:Sg]",
 }

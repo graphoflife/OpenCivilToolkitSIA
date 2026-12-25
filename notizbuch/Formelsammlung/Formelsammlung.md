@@ -1,5 +1,5 @@
 ---
-erzeugt: 00f567059b92
+erzeugt: 37a41f23950b
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -75,7 +75,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kehlnähte am Fuss]] · 9
 - [[Bolzen im Holz]] · 24
 - [[Querzug im Holz]] · 3
-- [[Druck zwischen den Hölzern]] · 6
+- [[Druck zwischen den Hölzern]] · 7
 - [[Querkraft an der Ausklinkung]] · 7
 - [[Druck am Versatz]] · 8
 - [[Gurt am Versatz]] · 12
@@ -94,6 +94,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zug im Flansch am Stoss]] · 6
 - [[Druck in den Laschen]] · 6
 - [[Kontakt in der Fuge]] · 3
+- [[Gewinde im Holz]] · 7
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 - [[Nähte der Rippen]] · 6
@@ -102,6 +103,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 **Weitere**
 
 - [[Kehlnaht am Steg]] · 6
+- [[Zug und Knicken der Schrauben]] · 1
 - [[Pfahl]] · 1
 
 **Grundbruch**
@@ -225,6 +227,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ausreissen eines Blocks]] · $R_{Rd,w,b}$
 - [[Äusserer Widerstand auf Druck]] · $R_{a,k}$
 - [[Äusserer Widerstand auf Zug]] · $R_{a,k,Z}$
+- [[Ausziehfestigkeit einer Holzschraube]] · $f_{ax,k}$
+- [[Ausziehwiderstand einer Schraube in der Gruppe]] · $R_{ax,1,d}$
 - [[Bedingung der Duktilität]]
 - [[Bedingung gegen sprödes Versagen]]
 - [[Beginn der Verankerung]] · $x_A$
@@ -364,6 +368,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druck aus der Normalkraft]] · $P_{Ed}$
 - [[Druck im Holz, ohne Knicken]]
 - [[Druck in der Fuge]] · $\sigma_d$
+- [[Druck in der Fuge unter schrägen Schrauben]] · $N_{K,Ed}$
 - [[Druck in einer Fuge mit Stäben]] · $F_c$
 - [[Druck und Biegung am wirksamen Querschnitt im Stab]]
 - [[Druck und Biegung im Restquerschnitt aus Holz]] · $\eta_{net}$
@@ -606,6 +611,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kraft einer Wand – ihr Schubfluss über ihre Länge]]
 - [[Kraft im Beton bei voller Verdübelung]] · $N_{c,f}$
 - [[Kraft in einem Rippenpaar]] · $F_{R,Ed}$
+- [[Kraft in einer schrägen Schraube auf Zug]] · $F_{ax,Ed}$
+- [[Kraft in gekreuzten Schrauben]] · $F_{ax,Ed}$
 - [[Kraft je Länge am Flansch einer eingespannten Stütze]] · $F_{f,Ed}$
 - [[Kraft je Länge in gleichen Nähten]] · $q_{f,Ed}$
 - [[Kraft, auf mehrere gleiche Teile verteilt]] · $F_{v,Ed,1}$
@@ -624,10 +631,10 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Krümmungsbeiwert der Spannungs-Dehnungs-Beziehung]] · $k_{\sigma}$
 - [[Kürzere Seite eines Rechtecks]] · $t_{\text{Q1}}$
 - [[Kürzester Abstand zur Resistenzlinie]] · $a$
-- [[Lage der Stabdübel in der Höhe]] · $a/h$
 - [[Lage des Punktes längs B]] · $y_K$
 - [[Lage des Punktes längs L]] · $x_K$
 - [[Lage des Punktes quer zum Streifen]] · $y_M$
+- [[Lage eines Queranschlusses in der Höhe]] · $a/h$
 - [[Lamelle einer unendlich langen Böschung]]
 - [[Länge der Laschen eines Stosses]] · $L_f$
 - [[Länge der Nähte an einem Flansch]] · $l_f$
@@ -831,6 +838,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ruhedruck über die Tiefe]]
 - [[Ruhedruckbeiwert]]
 - [[Saint-Venant-Anteil der Kippspannung]] · $\sigma_{Dv}$
+- [[Scherfestigkeit am Gewinde einer Holzschraube]] · $f_{v,\alpha,d}$
 - [[Scherlänge vor einem doppelten Versatz]] · $a$
 - [[Scherlänge vor einem einfachen Versatz]] · $a$
 - [[Scherwiderstand einer Schraube]] · $F_{v,Rd}$
@@ -1088,7 +1096,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-271 von 906 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+274 von 912 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]
@@ -1140,6 +1148,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Drehung in die Achsen des Stabs]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Druck aus der Normalkraft]] · [[opencivil.verbindungen.nachweise_fuge#druck_schreiben|druck_schreiben]]
 - [[Druck in der Fuge]] · [[opencivil.stuetzmauer.unbewehrt#Abscheren.in_der_fuge|Abscheren.in_der_fuge]]
+- [[Druck in der Fuge unter schrägen Schrauben]] · [[opencivil.verbindungen.nachweise_vollgewinde#Fugendruck.an_schrauben|Fugendruck.an_schrauben]]
 - [[Druckspannung in den Laschen am Steg]] · [[opencivil.verbindungen.nachweise_stoss#Laschendruck._am_steg|Laschendruck._am_steg]]
 - [[Druckspannung in einer Lasche]] · [[opencivil.verbindungen.nachweise_stoss#Laschendruck._am_flansch|Laschendruck._am_flansch]]
 - [[Eigengewicht der Wand je m² Ansicht, aus der Dichte ihres Mauerwerks]] · [[opencivil.mauerwerk.herleitung#_lasten|_lasten]]
@@ -1218,6 +1227,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kraft der Bewehrung]] · [[opencivil.fundament.konstruktiv#gegen_risskraft|gegen_risskraft]]
 - [[Kraft einer Schraube]] · [[opencivil.verbindungen.nachweise#Abscheren._gruppe|Abscheren._gruppe]], [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag.in_allen|Stabduebeltrag.in_allen]]
 - [[Kraft im Beton bei voller Verdübelung]] · [[opencivil.nachweis.qa_verbund#VerbundBiegungQA._verduebelung|VerbundBiegungQA._verduebelung]]
+- [[Kraft in einer schrägen Schraube auf Zug]] · [[opencivil.verbindungen.nachweise_vollgewinde#_schraubenkraft|_schraubenkraft]]
+- [[Kraft in gekreuzten Schrauben]] · [[opencivil.verbindungen.nachweise_vollgewinde#_schraubenkraft|_schraubenkraft]]
 - [[Kraft je Länge in gleichen Nähten]] · [[opencivil.verbindungen.nachweise_knoten#naht_schreiben|naht_schreiben]]
 - [[Kraft, auf mehrere gleiche Teile verteilt]] · [[opencivil.verbindungen.nachweise#_geteilt|_geteilt]]
 - [[Kräfte an der Sohle einer Stützmauer]] · [[opencivil.stuetzmauer.herleitung#_sohlen|_sohlen]]
@@ -1226,7 +1237,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kreis im Knoten eines I-Profils]] · [[opencivil.stahlprofile.formen]]
 - [[Kürzere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
 - [[Kürzester Abstand zur Resistenzlinie]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
-- [[Lage der Stabdübel in der Höhe]] · [[opencivil.verbindungen.nachweise_holz#Querzug.im_holz|Querzug.im_holz]]
+- [[Lage eines Queranschlusses in der Höhe]] · [[opencivil.verbindungen.nachweise_holz#queranschluss|queranschluss]]
 - [[Länge der Laschen eines Stosses]] · [[opencivil.verbindungen.arten.profilstoss#Traegerstoss.form_schreiben|Traegerstoss.form_schreiben]]
 - [[Länge eines Anschlusswinkels]] · [[opencivil.verbindungen.arten.winkelanschluss#Winkelanschluss.form_schreiben|Winkelanschluss.form_schreiben]]
 - [[Längere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]

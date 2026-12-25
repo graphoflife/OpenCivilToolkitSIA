@@ -267,6 +267,14 @@ def beispiel() -> Projekt:
     stuetzenstoss.kombination("GZT", N=-800.0, V=20.0, M=25.0)
     stuetzenstoss.kombination(T("Wind hebt ab"), N=60.0, V=20.0, M=15.0)
 
+    # Und ein Nebenträger 140 × 200, mit zwei gekreuzten Paaren ⌀ 8 stirnseitig an
+    # einem Hauptträger 140 × 240 -- grün; am knappsten ist das Gewinde.
+    neben = projekt.verbindung(
+        T("Nebenträger mit schrägen Schrauben"), art="vollgewinde", holz=stab.holz, holz_2=stab.holz,
+        vollgewinde={"alpha": 45.0, "l_1": 120.0, "l_2": 120.0, "spalten": 2, "a_y": 56.0, "c": 12.0,
+                     "produkt": "datenblatt", "datenblatt": T("angenommen, für das Beispiel")})
+    neben.kombination("GZT", V=12.0)
+
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

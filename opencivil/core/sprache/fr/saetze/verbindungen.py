@@ -1414,16 +1414,6 @@ SAETZE: Dict[str, str] = {
         "[Holz:Le] est mince : il rompt avant que la tige ne plie.",
     "Der Stift biegt sich, bevor das Holz bricht.": "La tige plie avant que [Holz:le] ne rompe.",
     "Dicke eines Blechs": "Épaisseur d’[Blech:un]",
-    "Die Stifte reichen über {anteil:.0f} % der Höhe: ab 70 % braucht es keine Verstärkung.":
-        (
-            "Les tiges s’étendent sur {anteil:.0f} % de la hauteur : à partir de 70 %, aucun "
-            "renforcement n’est nécessaire."),
-    (
-        "Die Stifte reissen das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von 2012 "
-        "verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben."):
-        (
-            "Les tiges fendent [Holz:le] perpendiculairement au fil avec {F:.1f} kN. La SIA 265 de"
-            " 2012 exige ici un renforcement, par exemple avec des [Vollgewindeschraube:pl]."),
     (
         "Die Stifte sitzen {versatz:.0f} mm neben der Achse des Holzes: eine Normalkraft bringt "
         "dazu das Moment N · {versatz:.0f} mm."):
@@ -1461,10 +1451,6 @@ SAETZE: Dict[str, str] = {
     "Schnitt durch die Bolzen": "[Schnitt:Sg] à travers les [Schraube:pl]",
     "Verschiebungsmodul je Stift und Fuge, längs der Faser":
         "Module de [Verschiebung:sg] par tige et par joint, parallèlement au fil",
-    "Vom beanspruchten Rand bis zum entferntesten Stift":
-        "[Rand:Du] sollicité à la tige la plus éloignée",
-    "Was die Stifte quer zur Faser bringen":
-        "Ce que les tiges apportent perpendiculairement au fil",
     "Widerstand eines Stifts, alle Fugen zusammen":
         "[Widerstand:Sg] d’une tige, tous les joints ensemble",
     "Zugfestigkeit der Bolzen": "[Zugfestigkeit:Sg] [Schraube:des]",
@@ -3471,4 +3457,313 @@ SAETZE: Dict[str, str] = {
         (
             "juste au-dessus d’un [Decke:sg], là où [Stütze:le] est tenue latéralement : c’est là "
             "qu’elle se courbe le moins au [Knicken:sg]"),
+    "Abstand der Reihen übereinander, in der Fuge gemessen":
+        "Entraxe des rangées superposées, mesuré dans le joint",
+    "Abstand der beiden Schrauben eines Paars, wo sie sich kreuzen":
+        "Distance entre les deux vis d’une paire, là où elles se croisent",
+    "Abstand gleich gerichteter Schrauben nebeneinander":
+        "Entraxe des vis de même direction, côte à côte",
+    "Alle Schrauben der Verbindung": "Toutes les vis de l’assemblage",
+    "Alle gleich gerichtet: sie ziehen den Nebenträger hoch und an den Hauptträger":
+        (
+            "Toutes dans la même direction : elles tirent [Träger:le] secondaire vers le haut et "
+            "contre [Träger:le] principale"),
+    "Blick auf die Fuge": "Regard sur le joint",
+    "Breite des Hauptträgers": "Largeur [Träger:du] principale",
+    "Breite des Nebenträgers": "Largeur [Träger:du] secondaire",
+    "Höhe des Hauptträgers": "Hauteur [Träger:du] principale",
+    "Höhe des Nebenträgers": "Hauteur [Träger:du] secondaire",
+    "Das Gewinde im Hauptträger ist zu kurz: mindestens {ab:.0f} mm ({stelle}).":
+        (
+            "Le filetage dans [Träger:le] principale est trop court : au moins {ab:.0f} mm "
+            "({stelle})."),
+    (
+        "Das Gewinde im Nebenträger ist zu kurz: durch das Hirnholz braucht es mindestens {ab:.0f}"
+        " mm ({stelle})."):
+        (
+            "Le filetage dans [Träger:le] secondaire est trop court : à travers [Hirnholz:le], il "
+            "faut au moins {ab:.0f} mm ({stelle})."),
+    "Der Anschluss reicht über {anteil:.0f} % der Höhe: ab 70 % braucht es keine Verstärkung.":
+        (
+            "L’assemblage s’étend sur {anteil:.0f} % de la hauteur : dès 70 %, aucun renforcement "
+            "n’est nécessaire."),
+    (
+        "Der Anschluss reisst das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von 2012 "
+        "verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben."):
+        (
+            "L’assemblage fend [Holz:le] avec {F:.1f} kN perpendiculairement au fil. La SIA 265 de"
+            " 2012 exige ici un renforcement, par exemple avec des [Vollgewindeschraube:pl]."),
+    "Der Hauptträger auf Verdrehen: der Nebenträger hängt nur an einer Seite.":
+        (
+            "[Träger:Le] principale en [Torsion:sg] : [Träger:le] secondaire n’est fixée que d’un "
+            "côté."),
+    "Der Hauptträger ist für diese Schrauben zu schmal: mindestens {ab:.0f} mm ({stelle}).":
+        "[Träger:Le] principale est trop étroite pour ces vis : au moins {ab:.0f} mm ({stelle}).",
+    "Der Nebenträger ist für diese Schrauben zu niedrig: mindestens {ab:.0f} mm ({stelle}).":
+        (
+            "[Träger:Le] secondaire n’est pas assez haute pour ces vis : au moins {ab:.0f} mm "
+            "({stelle})."),
+    (
+        "Der Schwerpunkt des Gewindes liegt im Nebenträger nur {ist:.0f} mm hinter dem Hirnholz, "
+        "es braucht {ab:.0f} mm: längere Schrauben oder ein flacherer Winkel helfen."):
+        (
+            "Le centre du filetage dans [Träger:le] secondaire n’est qu’à {ist:.0f} mm "
+            "[Hirnholz:du], il faut {ab:.0f} mm : des vis plus longues ou une inclinaison plus "
+            "faible aident."),
+    (
+        "Der Zug zieht die Hölzer auseinander: Schrauben, die alle auf Zug stehen, brauchen Druck "
+        "in der Fuge. Gekreuzte Schrauben tragen auch Zug."):
+        (
+            "La traction écarte les [Holz:pl] : des vis qui travaillent toutes en traction ont "
+            "besoin de compression dans le joint. Des vis croisées portent aussi la traction."),
+    "Die Hölzer neben dem Anschluss, auch die Querkraft im Nebenträger.":
+        (
+            "Les [Holz:pl] à côté de l’assemblage, y compris [Querkraft:le] dans [Träger:le] "
+            "secondaire."),
+    (
+        "Die Querkraft hebt den Nebenträger an: Schrauben, die alle auf Zug stehen, halten nur "
+        "nach unten. Gekreuzte Schrauben tragen in beide Richtungen."):
+        (
+            "[Querkraft:Le] soulève [Träger:le] secondaire : des vis qui travaillent toutes en "
+            "traction ne tiennent que vers le bas. Des vis croisées portent dans les deux sens."),
+    (
+        "Die Schrauben eines Paars kreuzen sich zu nah: es braucht mindestens {ab:.0f} mm von "
+        "Achse zu Achse."):
+        (
+            "Les vis d’une paire se croisent trop près : il faut au moins {ab:.0f} mm d’[Achse:sg]"
+            " en [Achse:sg]."),
+    (
+        "Die Schrauben schauen aus dem Nebenträger: mit {l:.0f} mm Gewinde reichen sie in der Höhe"
+        " {ist:.0f} mm von seiner Mitte weg, Platz sind {bis:.0f} mm."):
+        (
+            "Les vis dépassent [Träger:du] secondaire : avec {l:.0f} mm de filetage, elles "
+            "s’étendent en hauteur à {ist:.0f} mm de son milieu, la place disponible est de "
+            "{bis:.0f} mm."),
+    (
+        "Die Schrauben schauen hinten aus dem Hauptträger: sie reichen {ist:.0f} mm tief, er ist "
+        "{bis:.0f} mm breit."):
+        (
+            "Les vis dépassent à l’arrière [Träger:du] principale : elles pénètrent de {ist:.0f} "
+            "mm, sa largeur est de {bis:.0f} mm."),
+    (
+        "Die Schrauben schauen oben aus dem Hauptträger: sie brauchen {ist:.0f} mm über der Mitte "
+        "des Nebenträgers, Platz sind {bis:.0f} mm."):
+        (
+            "Les vis dépassent en haut [Träger:du] principale : il leur faut {ist:.0f} mm "
+            "au-dessus du milieu [Träger:du] secondaire, la place disponible est de {bis:.0f} mm."),
+    (
+        "Die Schrauben schauen unten aus dem Hauptträger: sie brauchen {ist:.0f} mm unter der "
+        "Mitte des Nebenträgers, Platz sind {bis:.0f} mm."):
+        (
+            "Les vis dépassent en bas [Träger:du] principale : il leur faut {ist:.0f} mm "
+            "au-dessous du milieu [Träger:du] secondaire, la place disponible est de {bis:.0f} mm."),
+    (
+        "Die äussersten Schrauben sind zu nah am Rand des Nebenträgers: {ist:.0f} mm, es braucht "
+        "mindestens {ab:.0f} mm ({stelle})."):
+        (
+            "Les vis extérieures sont trop près [Rand:du] [Träger:du] secondaire : {ist:.0f} mm, "
+            "il faut au moins {ab:.0f} mm ({stelle})."),
+    "Druck je Schraube [kN]": "Compression par vis [kN]",
+    "Zug je Schraube [kN]": "Traction par vis [kN]",
+    (
+        "Ein Nebenträger stirnseitig an einem Hauptträger, mit schrägen Schrauben durch die Fuge: "
+        "für Querkraft und Normalkraft"):
+        (
+            "[Träger:Un] secondaire dont l’extrémité bute contre [Träger:un] principale, avec des "
+            "vis inclinées à travers le joint : pour [Querkraft:le] et [Normalkraft:le]"),
+    "Gekreuzt": "Croisées",
+    "Nur auf Zug": "Traction seule",
+    "Gewinde im Hauptträger": "Filetage dans [Träger:le] principale",
+    "Gewinde im Nebenträger": "Filetage dans [Träger:le] secondaire",
+    "Gewinde im Hauptträger, längs der Schraube":
+        "Filetage dans [Träger:le] principale, le long de la vis",
+    "Gewinde im Nebenträger, längs der Schraube":
+        "Filetage dans [Träger:le] secondaire, le long de la vis",
+    "Gewinde im Holz": "Filetage dans [Holz:le]",
+    "Grösster Druck in einer Schraube gegen ihren Knickwiderstand":
+        "Plus grande compression dans une vis contre sa [Widerstand:sg] [Knicken:au]",
+    "Grösster Zug in einer Schraube gegen ihren Zugwiderstand":
+        "Plus grande traction dans une vis contre sa [Widerstand:sg] en traction",
+    "Hauptträger": "[Träger:Sg] principale",
+    "Nebenträger": "[Träger:Sg] secondaire",
+    "der Hauptträger": "[Träger:le] principale",
+    "der Nebenträger": "[Träger:le] secondaire",
+    "Hirnholz ab": "[Hirnholz:Sg] dès",
+    "Kreuzende ab": "Croisées dès",
+    (
+        "Im Hauptträger liegt der Schwerpunkt eines Gewindes zu nah am Rand: {ist:.0f} mm, es "
+        "braucht mindestens {ab:.0f} mm ({stelle})."):
+        (
+            "Dans [Träger:le] principale, le centre d’un filetage est trop près [Rand:du] : "
+            "{ist:.0f} mm, il faut au moins {ab:.0f} mm ({stelle})."),
+    (
+        "Im Nebenträger liegt der Schwerpunkt eines Gewindes zu nah am Rand: {ist:.0f} mm, es "
+        "braucht mindestens {ab:.0f} mm ({stelle})."):
+        (
+            "Dans [Träger:le] secondaire, le centre d’un filetage est trop près [Rand:du] : "
+            "{ist:.0f} mm, il faut au moins {ab:.0f} mm ({stelle})."),
+    "Im Paar": "Dans la paire",
+    "In der Feuchteklasse 3 sind Schrauben durch das Hirnholz nicht zulässig ({stelle}).":
+        (
+            "En [Feuchteklasse:sg] 3, les vis à travers [Hirnholz:le] ne sont pas admises "
+            "({stelle})."),
+    "In der Höhe": "En hauteur",
+    (
+        "Je Paar eine Schraube auf Zug und eine auf Druck: trägt Querkraft in beide Richtungen, "
+        "dazu Zug und Druck"):
+        (
+            "Par paire, une vis en traction et une en compression : porte [Querkraft:le] dans les "
+            "deux sens, ainsi que traction et compression"),
+    (
+        "Jede Schraube wirkt nur in ihrer Achse, und alle gleich gerichteten gleich stark. Reibung"
+        " in der Fuge zählt nicht mit."):
+        (
+            "Chaque vis n’agit que dans son [Achse:sg], et toutes celles de même direction "
+            "également. Le frottement dans le joint ne compte pas."),
+    "Knickwiderstand einer Schraube im Holz, als Bemessungswert":
+        "[Widerstand:Sg] [Knicken:au] d’une vis dans [Holz:le], en [Bemessungswert:sg]",
+    "Zugwiderstand einer Schraube, als Bemessungswert":
+        "[Widerstand:Sg] en traction d’une vis, en [Bemessungswert:sg]",
+    "Kraft gegen Widerstand einer Schraube": "Effort contre [Widerstand:sg] d’une vis",
+    "Kraft in der am stärksten belasteten Schraube": "Effort dans la vis la plus chargée",
+    "Mindestabstand vom Hirnholz zum Schwerpunkt des Gewindes":
+        "Distance minimale [Hirnholz:du] au centre du filetage",
+    "Mindestabstand zweier Schrauben, die sich kreuzen":
+        "Distance minimale entre deux vis qui se croisent",
+    "Mindestabstände nach Tabelle 36; Zug und Knicken der Schraube bleiben offen":
+        (
+            "Distances minimales selon le tableau 36 ; la traction et [Knicken:le] de la vis "
+            "restent ouverts"),
+    "Nebeneinander stehen die Schrauben zu eng: hier braucht es mindestens {ab:.0f} mm.":
+        "Côte à côte, les vis sont trop serrées : il faut ici au moins {ab:.0f} mm.",
+    (
+        "Übereinander stehen die Schrauben zu eng: unter diesem Winkel braucht es mindestens "
+        "{ab:.0f} mm ({stelle})."):
+        (
+            "L’une au-dessus de l’autre, les vis sont trop serrées : avec cette inclinaison, il "
+            "faut au moins {ab:.0f} mm ({stelle})."),
+    "Nebenträger tiefer um": "[Träger:Sg] secondaire plus basse de",
+    (
+        "Nebenträger {b:.0f} × {h:.0f} mm aus {holz}, stirnseitig an einem Hauptträger {b_2:.0f} ×"
+        " {h_2:.0f} mm aus {holz_2}. V und N wirken in der Fuge, in der Mitte der Schrauben."):
+        (
+            "[Träger:Sg] secondaire {b:.0f} × {h:.0f} mm en {holz}, dont l’extrémité bute contre "
+            "[Träger:un] principale {b_2:.0f} × {h_2:.0f} mm en {holz_2}. V et N agissent dans le "
+            "joint, au milieu des vis."),
+    "Nenndurchmesser der Schrauben": "Diamètre nominal des vis",
+    "Paare nebeneinander": "Paires côte à côte",
+    "Paare übereinander": "Paires superposées",
+    "Schräge Schrauben": "Vis inclinées",
+    "Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel":
+        "[Rand:Du] sollicité jusqu’à l’élément de fixation le plus éloigné",
+    "Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers":
+        "Du haut [Träger:du] principale au haut [Träger:du] secondaire",
+    "Was das Gewinde einer Schraube hält, auf Ausziehen und Eindrücken":
+        "Ce que tient le filetage d’une vis, à l’arrachement et à l’enfoncement",
+    "Was der Anschluss quer zur Faser bringt":
+        "Ce que l’assemblage introduit perpendiculairement au fil",
+    "Was die schrägen Schrauben in die Fuge drücken":
+        "Ce que les vis inclinées pressent dans le joint",
+    "Widerstände der Schraube nach: {quelle}.": "[Widerstand:Pl] de la vis selon : {quelle}.",
+    (
+        "Wie weit der Hauptträger neben den Schrauben weitergeht: bis zu seinem Ende braucht es "
+        "zehn Durchmesser."):
+        (
+            "Jusqu’où [Träger:le] principale continue à côté des vis : il faut dix diamètres "
+            "jusqu’à son extrémité."),
+    "Zu den Widerständen der Schraube fehlt noch, woher sie kommen: Produkt und Datenblatt.":
+        (
+            "Pour les [Widerstand:pl] de la vis, il manque encore la provenance : produit et fiche"
+            " technique."),
+    "Zug in einer Schraube: alle zusammen heben V":
+        "Traction dans une vis : toutes ensemble soulèvent V",
+    "Zug und Knicken der Schrauben": "Traction et [Knicken:sg] des vis",
+    "Zug- und Knickwiderstand der Schraube und ihre Mindestabstände vom Hersteller":
+        (
+            "[Widerstand:Pl] de la vis à la traction et [Knicken:au] et ses distances minimales, "
+            "données par le fabricant"),
+    "das Knicken der Schraube": "[Knicken:le] de la vis",
+    "der Zug in der Schraube": "la traction dans la vis",
+    "der Nebenträger hängt an einer Seite und dreht den Hauptträger: das prüft die App nicht":
+        (
+            "[Träger:le] secondaire est fixée d’un côté et fait tourner [Träger:le] principale : "
+            "l’application ne le vérifie pas"),
+    "die Normalkraft, Zug ist positiv": "[Normalkraft:le], la traction est positive",
+    "die Querkraft des Nebenträgers, nach unten positiv":
+        "[Querkraft:le] [Träger:du] secondaire, positif vers le bas",
+    (
+        "die SIA 265 verlangt, dass die Schraube nicht reisst und nicht knickt, nennt aber keinen "
+        "Widerstand dafür. Dieser Nachweis bleibt offen"):
+        (
+            "la SIA 265 exige que la vis ne se rompe pas et ne flambe pas, mais n’indique aucune "
+            "[Widerstand:sg]. Cette [Nachweis:sg] reste ouverte"),
+    (
+        "die Schraube braucht mindestens beide Längen zusammen. Am meisten trägt sie, wo sie in "
+        "beiden Hölzern gleich gut hält"):
+        (
+            "la vis doit avoir au moins les deux longueurs ensemble. Elle porte le plus quand elle"
+            " tient aussi bien dans les deux [Holz:pl]"),
+    "die Schrauben gehen in der Mitte des Nebenträgers durch die Fuge":
+        "les vis traversent le joint au milieu [Träger:du] secondaire",
+    (
+        "die Schrauben ziehen die Hölzer aneinander, den Rest trägt der Druck in der Fuge. Abheben"
+        " hält das nicht"):
+        (
+            "les vis serrent les [Holz:pl], la compression dans le joint porte le reste. Cela ne "
+            "tient pas au soulèvement"),
+    "die Widerstände der Schraube und ihre kleineren Abstände stehen in ihrer Zulassung":
+        "les [Widerstand:pl] de la vis et ses distances plus petites figurent dans son agrément",
+    (
+        "eine Schraube des Paars zieht, die andere drückt: zusammen tragen sie wie ein kleines "
+        "Fachwerk"):
+        (
+            "une vis de la paire tire, l’autre pousse : ensemble, elles portent comme un petit "
+            "[Fachwerk:sg]"),
+    "je Kombination die Bemessungswerte in der Fuge":
+        "par combinaison, [Bemessungswert:les] dans le joint",
+    (
+        "je steiler die Schrauben, desto mehr Querkraft tragen sie; je flacher, desto weiter liegt"
+        " ihr Gewinde hinter dem Hirnholz"):
+        (
+            "plus les vis sont raides, plus elles portent d’[Querkraft:sg] ; plus elles sont "
+            "plates, plus leur filetage est loin [Hirnholz:du]"),
+    "null, wo beide oben bündig sind": "zéro si les deux sont à fleur en haut",
+    (
+        "reichen die Schrauben über weniger als 70 % der Höhe, kann das Holz aufreissen: dann "
+        "braucht es eine Verstärkung, etwa Schrauben quer zur Faser neben dem Anschluss"):
+        (
+            "si les vis s’étendent sur moins de 70 % de la hauteur, [Holz:le] peut se fendre : il "
+            "faut alors un renforcement, par exemple des vis perpendiculaires au fil à côté de "
+            "l’assemblage"),
+    (
+        "Der Kern des Gewindes misst 0.6 bis 0.75 vom Nenndurchmesser: nur dafür gilt die "
+        "Ausziehfestigkeit der Norm."):
+        (
+            "Le diamètre à fond de filet mesure 0.6 à 0.75 du diamètre nominal : la tenue à "
+            "l’arrachement selon [Norm:le] ne vaut que dans ce cas."),
+    (
+        "Die Norm verlangt den Nachweis ({stelle}), nennt aber keinen Widerstand: mit «Nach "
+        "Datenblatt» lassen sich Zug und Knicken der gewählten Schraube eingeben."):
+        (
+            "[Norm:Le] exige [Nachweis:le] ({stelle}), mais n’indique aucune [Widerstand:sg] : "
+            "avec « Selon fiche technique », on peut saisir la traction et [Knicken:le] de la vis "
+            "choisie."),
+    "Nur nach Norm": "Selon [Norm:le] seulement",
+    "Vollgewinde­schrauben": "[Vollgewindeschraube:Pl]",
+    "Ausziehfestigkeit rechtwinklig zur Faser": "Tenue à l’arrachement perpendiculairement au fil",
+    "Scherfestigkeit am Gewinde, unter diesem Winkel":
+        "Tenue [Schub:au] le long du filetage, avec cette inclinaison",
+    "Winkel zwischen Schraube und Achse des Nebenträgers":
+        "Inclinaison entre la vis et [Achse:le] [Träger:du] secondaire",
+    "Winkel zwischen Schraube und Faser": "Inclinaison entre la vis et le fil",
+    "durch das Hirnholz dürfen Schrauben nur in den Klassen 1 und 2":
+        "les vis ne peuvent traverser [Hirnholz:le] qu’en [Feuchteklasse:sg] 1 ou 2",
+    (
+        "{n} {n:Vollgewindeschraube|Vollgewindeschrauben} {d}, das Gewinde mindestens {l:.0f} mm "
+        "lang: {l_1:.0f} mm im Nebenträger und {l_2:.0f} mm im Hauptträger."):
+        (
+            "{n} {n:[Vollgewindeschraube:sg]|[Vollgewindeschraube:pl]} {d}, filetage d’au moins "
+            "{l:.0f} mm : {l_1:.0f} mm dans [Träger:le] secondaire et {l_2:.0f} mm dans "
+            "[Träger:le] principale."),
+    "Verdrehen": "[Torsion:Sg]",
 }

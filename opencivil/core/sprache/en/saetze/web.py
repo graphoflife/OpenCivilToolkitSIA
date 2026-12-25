@@ -644,4 +644,12 @@ SAETZE: Dict[str, str] = {
         (
             "In “{name}” {N} goes through the contact faces from piece to piece. The [Lasche:pl] "
             "hold {V} crosswise and carry the [Moment:sg] {M}."),
+    "Am meisten bekommen die Schrauben in «{name}»: {druck} Druck je Schraube.":
+        "The screws receive the most in “{name}”: {druck} of compression per screw.",
+    "Am meisten bekommen die Schrauben in «{name}»: {zug} Zug je Schraube.":
+        "The screws receive the most in “{name}”: {zug} of tension per screw.",
+    "Am meisten bekommen die Schrauben in «{name}»: {zug} Zug und {druck} Druck je Schraube.":
+        (
+            "The screws receive the most in “{name}”: {zug} of tension and {druck} of compression "
+            "per screw."),
 }

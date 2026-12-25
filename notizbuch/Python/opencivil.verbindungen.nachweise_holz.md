@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a9be2d56068
+erzeugt: e517f00702d9
 art: modul
 tags: [modul]
 ---
@@ -98,6 +98,14 @@ Welche Hölzer er prüft.
 ```python
 def im_holz(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss, s: Schnittkraefte, stossartig: bool) -> Fallausgang
 ```
+
+### schlechtester
+
+```python
+def schlechtester(je_holz: Sequence[Tuple[str, Fallausgang]]) -> Fallausgang
+```
+
+Von mehreren Hölzern das, wo es am wenigsten aufgeht, mit seinem Ort im Satz.
 
 ### _rang
 
@@ -235,6 +243,16 @@ Was die Stifte quer zur Faser vom Rest des Holzes abreissen wollen.
 def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
 ```
 
+### queranschluss
+
+```python
+def queranschluss(p: Protokoll, w: Zwischenwerte, h: Wert, richtungen: Sequence[Tuple[float, float]], verstaerkung: Optional[Wert]) -> Fallausgang
+```
+
+Der Querzug in einem Holz der Höhe `h`: je Richtung die Kraft, die das
+Verbindungsmittel quer zur Faser bringt, und a, sein grösster Abstand vom
+beanspruchten Rand – `verstaerkung` der Widerstand quer zur Faser.
+
 
 ## Konstanten
 
@@ -274,6 +292,7 @@ def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.nachweise_versatz]]
+- [[opencivil.verbindungen.nachweise_vollgewinde]]
 
 ## Formeln aus diesem Modul
 
@@ -284,10 +303,10 @@ def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
 - [[Biegewiderstand eines Restquerschnitts aus Holz]] · `HolzImAnschluss._normalspannung`
 - [[Druck und Biegung im Restquerschnitt aus Holz]] · `HolzImAnschluss._normalspannung`
 - [[Kraft einer Schraube]] · `Stabduebeltrag.in_allen`
-- [[Lage der Stabdübel in der Höhe]] · `Querzug.im_holz`
+- [[Lage eines Queranschlusses in der Höhe]] · `queranschluss`
 - [[Normalkraftwiderstand eines Restquerschnitts aus Holz]] · `HolzImAnschluss._normalspannung`
 - [[Quermoment in einer Lasche]] · `HolzImAnschluss._ausmitte`
-- [[Querzug an einem Queranschluss]] · `Querzug.im_holz`
+- [[Querzug an einem Queranschluss]] · `queranschluss`
 - [[Restquerschnitt eines Holzes mit Schlitzblechen]] · `HolzImAnschluss.im_holz`
 - [[Schubwiderstand eines Restquerschnitts aus Holz]] · `HolzImAnschluss._schub`
 - [[Winkel zwischen Kraft und Faser]] · `Stabduebeltrag._winkel`

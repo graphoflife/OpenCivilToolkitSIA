@@ -1,5 +1,5 @@
 ---
-erzeugt: 90e1cf6bb423
+erzeugt: cb369b3cb703
 art: modul
 tags: [modul]
 ---
@@ -811,6 +811,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.versatz]]
+- [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.anker]]
@@ -829,6 +830,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.verbindungen.nachweise_knoten]]
 - [[opencivil.verbindungen.nachweise_stoss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
+- [[opencivil.verbindungen.nachweise_vollgewinde]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.zeichengeometrie]]

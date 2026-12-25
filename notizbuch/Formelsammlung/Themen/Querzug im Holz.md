@@ -1,5 +1,5 @@
 ---
-erzeugt: db9677d4abbc
+erzeugt: 3c176f0d57a8
 art: thema
 tags: [thema]
 ---
@@ -8,7 +8,7 @@ tags: [thema]
 
 ## Formeln
 
-1. [[Lage der Stabdübel in der Höhe]]
+1. [[Lage eines Queranschlusses in der Höhe]]
 2. [[Querzug an einem Queranschluss]]
 3. [[Erfüllungsgrad]]
 

@@ -23,14 +23,14 @@ from dataclasses import dataclass
 from types import SimpleNamespace
 from typing import Any, Callable, Dict, List, Mapping, Sequence, Tuple, Union
 
-from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.einheiten import EINHEITSLOS, MM, Groesse
+from opencivil.core.berechnung import Eingaben
+from opencivil.core.einheiten import MM
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld
-from opencivil.material.basis import Baustoffart
-from opencivil.material.holz import HOLZSORTEN, TABELLE_4, Feuchteklasse
-from opencivil.verbindungen.bauteil import Verbindung, Verbindungsbefund, Verbindungskombination
+from opencivil.material.holz import HOLZSORTEN
+from opencivil.verbindungen.arten.feuchte import ImHolz
+from opencivil.verbindungen.bauteil import Verbindungsbefund, Verbindungskombination
 from opencivil.verbindungen.druckstoss import Druckstoss, Druckwirkung
 from opencivil.verbindungen.mittel.kerbe import Kerbe
 from opencivil.verbindungen.mittel.querdruck import (
@@ -98,23 +98,8 @@ class Druckform(Fugenform):
         return Druckstoss(self.flaechen(), self.anhang_c, self.groesser, self.ABHEBEN, self.kerbe)
 
 
-class Fugenverbindung(Verbindung):
+class Fugenverbindung(ImHolz):
     """Ein Holz, das drückt, ohne Stifte -- ``stoffe`` je Rolle: ``holz`` und, was darunter liegt."""
-
-    STOSSARTIG = True
-
-    feuchteklasse: Feuchteklasse
-
-    def beiwerte_anmelden(self) -> None:
-        feld = Feld("eta_w", r"\eta_w", EINHEITSLOS, T("Beiwert der Holzfeuchte"), 2, TABELLE_4)
-        self.anmelden(feld.kurz, *feld.vorgabe(self.id, self.abschnitt, T("Beiwerte"),
-                                               Groesse(self.feuchteklasse.eta_w, feld.einheit)))
-
-    def bezuege(self) -> List[Eingabebezug]:
-        """Dazu die Festigkeit der Hölzer quer zur Faser: nur hier zählt sie."""
-        return [*super().bezuege(), *(Eingabebezug(f"f_c_90_d_{rolle}", stoff.id_von("f_c_90_d"))
-                                      for rolle, stoff in self.stoffe.items()
-                                      if stoff.art is Baustoffart.HOLZ)]
 
     def kraft(self, k: Verbindungskombination) -> float:
         """Was eine Kombination auf die Fuge drückt, N -- negativ, wo sie abhebt."""

@@ -421,3 +421,11 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       poteau, portapilastro; «Abheben» uplift, soulèvement, sollevamento;
       «Datenblatt» data sheet, fiche technique, scheda tecnica; die Anker der
       Schwelle anchors, ancrages, ancoraggi
+
+- [ ] Fürs Gegenlesen, aus den schrägen Schrauben: «Nebenträger» en secondary
+      girder, fr poutre secondaire, it trave secondaria; «Hauptträger» main
+      girder, poutre principale, trave principale («girder» kommt aus dem
+      Lexikon; im Holzbau sagt man eher beam); «Ausziehfestigkeit» withdrawal
+      strength, tenue à l’arrachement, tenuta all’estrazione, weil résistance
+      im Lexikon der Widerstand ist; «Fuge» joint, joint,
+      giunto; «Zulassung» approval, agrément, omologazione

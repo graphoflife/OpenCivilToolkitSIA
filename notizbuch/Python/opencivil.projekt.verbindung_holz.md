@@ -1,5 +1,5 @@
 ---
-erzeugt: 89fbb66431a5
+erzeugt: 8c3a406b0dd2
 art: modul
 tags: [modul]
 ---
@@ -366,6 +366,53 @@ def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
 def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 ```
 
+### VollgewindeEintrag
+
+```python
+@dataclass
+class VollgewindeEintrag(Artteil)
+```
+
+Die Masse zweier Träger und der schrägen Schrauben zwischen ihnen.
+
+- `VORGABEN = schraeg.VORGABEN`
+- `b: float = bereich(140.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `h: float = bereich(200.0, heisst=T('Höhe h'), einheit=MM, ueber=0.0)`
+- `b_2: float = bereich(140.0, heisst=T('Breite b_2'), einheit=MM, ueber=0.0)`
+- `h_2: float = bereich(240.0, heisst=T('Höhe h_2'), einheit=MM, ueber=0.0)`
+- `o: float = bereich(0.0, heisst=T('Abstand o'), einheit=MM, ab=0.0)`
+- `groesse: Gewindegroesse = Gewindegroesse.D8`
+- `stellung: schraeg.Schraubenstellung = schraeg.Schraubenstellung.GEKREUZT`
+- `alpha: float = bereich(30.0, heisst=T('Winkel α'), einheit=GRAD, ab=30.0, bis=60.0)` – Ab 30°: flacher gilt eine andere Gleichung der Norm.
+- `l_1: float = bereich(190.0, heisst=T('Gewinde l_1'), einheit=MM, ueber=0.0)`
+- `l_2: float = bereich(150.0, heisst=T('Gewinde l_2'), einheit=MM, ueber=0.0)`
+- `spalten: int = bereich(1, heisst=T('Schrauben nebeneinander', zusammenhang='holz'), …`
+- `a_y: float = bereich(60.0, heisst=T('Abstand a_y'), einheit=MM, ueber=0.0)`
+- `c: float = bereich(60.0, heisst=T('Abstand c'), einheit=MM, ab=0.0)` – Nur gebraucht, wo sich die Schrauben kreuzen.
+- `reihen: int = bereich(1, heisst=T('Schrauben übereinander', zusammenhang='holz'), a…`
+- `a_z: float = bereich(70.0, heisst=T('Abstand a_z'), einheit=MM, ueber=0.0)`
+- `produkt: schraeg.Schraubenprodukt = schraeg.Schraubenprodukt.NORM`
+- `R_t: float = bereich(12.0, heisst=T('Zugwiderstand R_t'), einheit=KN, ueber=0.0)` – Mit den nächsten vier nur nach Datenblatt gebraucht.
+- `R_k: float = bereich(7.0, heisst=T('Knickwiderstand R_k'), einheit=KN, ueber=0.0)`
+- `a_x: float = bereich(12.0, heisst=T('Mindestabstand a_x'), einheit=MM, ab=0.0)`
+- `a_e: float = bereich(40.0, heisst=T('Mindestabstand a_e'), einheit=MM, ab=0.0)`
+- `datenblatt: str = ''` – Woher die Widerstände der Schraube und der Verstärkung kommen, etwa Produkt und Datenblatt.
+- `verstaerkung: Verstaerkung = Verstaerkung.KEINE`
+- `R_90: float = bereich(10.0, heisst=T('Widerstand R_90'), einheit=KN, ueber=0.0)` – Der der Verstärkung quer zur Faser, in jedem der beiden Hölzer.
+- `feuchteklasse: Feuchteklasse = Feuchteklasse.EINS`
+
+#### VollgewindeEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### VollgewindeEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
 
 ## Braucht
 
@@ -385,9 +432,11 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.versatz]]
+- [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
+- [[opencivil.verbindungen.mittel.vollgewinde]]
 
 ## Gebraucht von
 

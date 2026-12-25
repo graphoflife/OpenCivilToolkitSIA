@@ -1,5 +1,5 @@
 ---
-erzeugt: 14b85cc3111e
+erzeugt: d9033ae7c815
 art: formel
 tags: [formel]
 ---
@@ -118,6 +118,8 @@ $$
 - [[Zug im Flansch am Stoss]]
 - [[Druck in den Laschen]]
 - [[Kontakt in der Fuge]]
+- [[Gewinde im Holz]]
+- [[Zug und Knicken der Schrauben]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

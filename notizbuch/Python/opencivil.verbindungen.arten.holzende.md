@@ -1,5 +1,5 @@
 ---
-erzeugt: 2d93dd19e68b
+erzeugt: bfd28ee9fdcc
 art: modul
 tags: [modul]
 ---
@@ -360,6 +360,7 @@ Wovon die Rechnung bei Stift und Loch ausgeht.
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul

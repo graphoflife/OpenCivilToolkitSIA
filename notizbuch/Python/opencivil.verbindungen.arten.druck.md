@@ -1,5 +1,5 @@
 ---
-erzeugt: 5b7d43d1336a
+erzeugt: ff6f3af014f4
 art: modul
 tags: [modul]
 ---
@@ -124,27 +124,10 @@ def bausteine(self) -> Druckstoss
 ### Fugenverbindung
 
 ```python
-class Fugenverbindung(Verbindung)
+class Fugenverbindung(ImHolz)
 ```
 
 Ein Holz, das drückt, ohne Stifte – `stoffe` je Rolle: `holz` und, was darunter liegt.
-
-- `STOSSARTIG = True`
-- `feuchteklasse: Feuchteklasse`
-
-#### Fugenverbindung.beiwerte_anmelden
-
-```python
-def beiwerte_anmelden(self) -> None
-```
-
-#### Fugenverbindung.bezuege
-
-```python
-def bezuege(self) -> List[Eingabebezug]
-```
-
-Dazu die Festigkeit der Hölzer quer zur Faser: nur hier zählt sie.
 
 #### Fugenverbindung.kraft
 
@@ -218,8 +201,8 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
-- [[opencivil.material.basis]]
 - [[opencivil.material.holz]]
+- [[opencivil.verbindungen.arten.feuchte]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.druckstoss]]
 - [[opencivil.verbindungen.mittel.kerbe]]
@@ -237,3 +220,4 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.versatz]]
+- [[opencivil.verbindungen.arten.vollgewinde]]

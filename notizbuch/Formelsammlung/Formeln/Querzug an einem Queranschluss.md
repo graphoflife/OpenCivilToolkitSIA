@@ -1,5 +1,5 @@
 ---
-erzeugt: b6de35658985
+erzeugt: 36a87d1d9be3
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, Anhang D.2, (140)"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $a/h$ | – | – | [[Lage der Stabdübel in der Höhe]] |
+| $a/h$ | – | – | [[Lage eines Queranschlusses in der Höhe]] |
 | $F_{90,Ed}$ | – | kN | Zwischenwert |
 
 ## Beispiel
@@ -34,7 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise_holz#Querzug.im_holz|Querzug.im_holz]]
+- [[opencivil.verbindungen.nachweise_holz#queranschluss|queranschluss]]
 
 ## Themen
 

@@ -186,3 +186,6 @@
 
 == 36/beispiele.json (Datenfassung 36)
 - (nichts angepasst)
+
+== 37/beispiele.json (Datenfassung 37)
+- (nichts angepasst)

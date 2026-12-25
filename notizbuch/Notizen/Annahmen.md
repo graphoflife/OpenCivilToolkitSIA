@@ -1870,6 +1870,20 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     des ganzen Gurts angreift, also mit t/2 Ausmitte; linear zusammengezählt.
   - **Sind Strebe und Gurt verschieden,** zählt an der Stirn das schwächere Holz.
     Unter der ganzen Strebe zählt der Gurt.
+- Die schrägen Vollgewindeschrauben, nach Vorgabe, nicht nachgeschlagen – je
+  prüfen:
+  - **In der Gruppe zählen alle Schrauben** der Verbindung, bei gekreuzten auch
+    die gedrückten: zwei Paare sind vier.
+  - **Auf Druck hält das Gewinde gleich viel** wie auf Zug.
+  - **Zwei, die sich kreuzen,** brauchen 7 d von Achse zu Achse. Die Norm nennt
+    dafür kein Mass; die Zulassungen erlauben meist viel weniger.
+  - **Die Fuge** drückt über das ganze kleinere Stück, auf dem beide Hölzer
+    liegen, und mit dem allgemeinen Wert quer zur Faser, ohne Zuschlag.
+    Reibung zählt nicht.
+  - **Der Querzug** misst a bis zum Schwerpunkt des Gewindes, das am weitesten
+    vom beanspruchten Rand weg ist, in beiden Hölzern.
+  - **V und N greifen in der Fuge an,** in der Mitte der Schrauben. Das Verdrehen
+    des Hauptträgers prüft die App nicht, und sie sagt es.
 - Der Stützenfuss, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Welche Fläche drückt:** Flansche und Steg, ringsum um
     c = t · √(f_yd / (3 · f)) breiter, höchstens bis an den Rand der Platte.

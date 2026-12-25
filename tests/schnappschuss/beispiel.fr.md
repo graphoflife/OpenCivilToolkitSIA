@@ -1,6 +1,6 @@
 # Beispiel
 
-764 calculs effectués, 939 valeurs déterminées.
+787 calculs effectués, 961 valeurs déterminées.
 
 ## Développement
 
@@ -8827,7 +8827,7 @@ $$
 
 ##### Le second bois
 
-**Du bord sollicité à la tige la plus éloignée** *(SIA 265:2012, annexe D.2, (140))*
+**Du bord sollicité jusqu’à l’élément de fixation le plus éloigné** *(SIA 265:2012, annexe D.2, (140))*
 
 $$
 a = 142\,\mathrm{mm}
@@ -8836,7 +8836,7 @@ $$
 **Part de la hauteur**
 
 $$
-a/h = \frac{a}{h_2} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.71
+a/h = \frac{a}{h_2} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.713
 $$
 
 > **Hypothèse:** À partir de a/h = 0.7, aucun renforcement contre la traction perpendiculaire au fil n’est nécessaire (selon indication, déduit de l’annexe D.2).
@@ -12906,6 +12906,318 @@ $$
 Pas d’action → pas de vérification.
 
 Déterminant : GZT (le degré de conformité le plus faible).
+
+### Vis à filetage total : Poutre secondaire avec vis inclinées
+
+**Largeur de la poutre secondaire**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Hauteur de la poutre secondaire**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Largeur de la poutre principale**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Hauteur de la poutre principale**
+
+$$
+h_2 = 240\,\mathrm{mm}
+$$
+
+**Du haut de la poutre principale au haut de la poutre secondaire**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Inclinaison entre la vis et l’axe de la poutre secondaire**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**Filetage dans la poutre secondaire, le long de la vis**
+
+$$
+l_1 = 120\,\mathrm{mm}
+$$
+
+**Filetage dans la poutre principale, le long de la vis**
+
+$$
+l_2 = 120\,\mathrm{mm}
+$$
+
+**Résistance en traction d’une vis, en valeur de dimensionnement**
+
+$$
+R_{t,d} = 12\,\mathrm{kN}
+$$
+
+**Résistance au flambage d’une vis dans le bois, en valeur de dimensionnement**
+
+$$
+R_{k,d} = 7\,\mathrm{kN}
+$$
+
+**Distance minimale entre deux vis qui se croisent**
+
+$$
+a_{x,min} = 12\,\mathrm{mm}
+$$
+
+**Distance minimale du bois de bout au centre du filetage**
+
+$$
+a_{e,min} = 40\,\mathrm{mm}
+$$
+
+**Paires côte à côte**
+
+$$
+n_y = 2
+$$
+
+**Entraxe des vis de même direction, côte à côte**
+
+$$
+a_y = 56\,\mathrm{mm}
+$$
+
+**Distance entre les deux vis d’une paire, là où elles se croisent**
+
+$$
+c = 12\,\mathrm{mm}
+$$
+
+**Paires superposées**
+
+$$
+n_z = 1
+$$
+
+**Entraxe des rangées superposées, mesuré dans le joint**
+
+$$
+a_z = 70\,\mathrm{mm}
+$$
+
+**Coefficient d’humidité du bois** *(SIA 265:2012, 3.2.1.3, tableau 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Diamètre nominal des vis**
+
+$$
+d = 8\,\mathrm{mm}
+$$
+
+#### Forme
+
+Poutre secondaire 140 × 200 mm en GL24h, dont l’extrémité bute contre une poutre principale 140 × 240 mm en GL24h. V et N agissent dans le joint, au milieu des vis.
+
+4 vis à filetage total ⌀8, filetage d’au moins 240 mm : 120 mm dans la poutre secondaire et 120 mm dans la poutre principale.
+
+> **Hypothèse:** Le diamètre à fond de filet mesure 0.6 à 0.75 du diamètre nominal : la tenue à l’arrachement selon la norme ne vaut que dans ce cas.
+
+> **Hypothèse:** Chaque vis n’agit que dans son axe, et toutes celles de même direction également. Le frottement dans le joint ne compte pas.
+
+#### Non vérifié
+
+La poutre principale en torsion : la poutre secondaire n’est fixée que d’un côté.
+
+Les bois à côté de l’assemblage, y compris l’effort tranchant dans la poutre secondaire.
+
+Jusqu’où la poutre principale continue à côté des vis : il faut dix diamètres jusqu’à son extrémité.
+
+Fatigue, séisme et incendie.
+
+### Traction perpendiculaire au fil dans le bois
+
+#### Traction perpendiculaire au fil dans le bois – GZT
+
+##### La poutre secondaire
+
+**Du bord sollicité jusqu’à l’élément de fixation le plus éloigné** *(SIA 265:2012, annexe D.2, (140))*
+
+$$
+a = 142\,\mathrm{mm}
+$$
+
+**Part de la hauteur**
+
+$$
+a/h = \frac{a}{h} = \frac{142\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.712
+$$
+
+> **Hypothèse:** À partir de a/h = 0.7, aucun renforcement contre la traction perpendiculaire au fil n’est nécessaire (selon indication, déduit de l’annexe D.2).
+
+##### La poutre principale
+
+**Du bord sollicité jusqu’à l’élément de fixation le plus éloigné** *(SIA 265:2012, annexe D.2, (140))*
+
+$$
+a = 182\,\mathrm{mm}
+$$
+
+**Part de la hauteur**
+
+$$
+a/h = \frac{a}{h_2} = \frac{182\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.76
+$$
+
+> **Hypothèse:** À partir de a/h = 0.7, aucun renforcement contre la traction perpendiculaire au fil n’est nécessaire (selon indication, déduit de l’annexe D.2).
+
+L’assemblage s’étend sur 71 % de la hauteur : dès 70 %, aucun renforcement n’est nécessaire.
+
+### Filetage dans le bois
+
+#### Filetage dans le bois – GZT
+
+**Effort dans la vis la plus chargée**
+
+$$
+\begin{aligned}
+  F_{ax,Ed} &= \frac{V_{Ed}}{2 \cdot n_1 \cdot \sin \alpha} + \frac{N_{Ed}}{2 \cdot n_1 \cdot \cos \alpha} \\
+  &= \frac{12\,\mathrm{kN}}{2 \cdot 2 \cdot \sin 45{}^{\circ}} + \frac{0\,\mathrm{kN}}{2 \cdot 2 \cdot \cos 45{}^{\circ}} \\
+  &= 4.24\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Toutes les vis de l’assemblage** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+n_{tot} = 4
+$$
+
+##### La poutre secondaire
+
+**Tenue à l’arrachement perpendiculairement au fil** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_1\right)^{-0.1} \cdot \left(\rho_k\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(120\right)^{-0.1} \cdot \left(380\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 13.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{en}\ \mathrm{mm},\ l_1\ \text{en}\ \mathrm{mm},\ \rho_k\ \text{en}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Inclinaison entre la vis et le fil** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 45{}^{\circ}
+$$
+
+**Tenue au cisaillement le long du filetage, avec cette inclinaison** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 13.2\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 45{}^{\circ} + 1.2 \cdot \cos^{2} 45{}^{\circ}\right)} \\
+  &= 2.37\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Ce que tient le filetage d’une vis, à l’arrachement et à l’enfoncement** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(4\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 120\,\mathrm{mm} \cdot 2.37\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 6.21\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Effort contre résistance d’une vis**
+
+$$
+F_{ax,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 6.21\,\mathrm{kN}
+$$
+
+##### La poutre principale
+
+**Tenue à l’arrachement perpendiculairement au fil** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+\begin{aligned}
+  f_{ax,k} &= 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_2\right)^{-0.1} \cdot \left(\rho_k\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \\
+  &= 0.52 \cdot \left(8\right)^{-0.5} \cdot \left(120\right)^{-0.1} \cdot \left(380\right)^{0.8} \cdot \min\left(\frac{8}{8};\ 1\right) \\
+  &= 13.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{en}\ \mathrm{mm},\ l_2\ \text{en}\ \mathrm{mm},\ \rho_k\ \text{en}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Inclinaison entre la vis et le fil** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\alpha_F = 90{}^{\circ}
+$$
+
+**Tenue au cisaillement le long du filetage, avec cette inclinaison** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+\begin{aligned}
+  f_{v,\alpha,d} &= \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)} \\
+  &= \frac{0.62 \cdot 13.2\,\mathrm{N}/\mathrm{mm}^{2}}{\pi \cdot \left(\sin^{2} 90{}^{\circ} + 1.2 \cdot \cos^{2} 90{}^{\circ}\right)} \\
+  &= 2.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Ce que tient le filetage d’une vis, à l’arrachement et à l’enfoncement** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+\begin{aligned}
+  R_{ax,1,d} &= \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_2 \cdot f_{v,\alpha,d} \\
+  &= 1 \cdot \left(4\right)^{-0.1} \cdot \pi \cdot 8\,\mathrm{mm} \cdot 120\,\mathrm{mm} \cdot 2.6\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 6.84\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Effort contre résistance d’une vis**
+
+$$
+F_{ax,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{ax,1,d} = 6.84\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Rax,\text{GZT}} = \frac{R_{ax,1,d}}{F_{ax,Ed}} = \frac{6.21\,\mathrm{kN}}{4.24\,\mathrm{kN}} = 1.46 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Traction et flambage des vis
+
+#### Traction et flambage des vis – GZT
+
+Résistances de la vis selon : angenommen, für das Beispiel.
+
+**Plus grande traction dans une vis contre sa résistance en traction**
+
+$$
+F_{ax,t,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{t,d} = 12\,\mathrm{kN}
+$$
+
+**Plus grande compression dans une vis contre sa résistance au flambage**
+
+$$
+F_{ax,c,Ed} = 4.24\,\mathrm{kN} \quad \le \quad R_{k,d} = 7\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Rt,\text{GZT}} = \frac{R_{k,d}}{F_{ax,c,Ed}} = \frac{7\,\mathrm{kN}}{4.24\,\mathrm{kN}} = 1.65 \quad \Rightarrow \quad \text{satisfait}
+$$
 
 ### Rupture du sol de fondation : Fundament Stütze
 
@@ -21565,6 +21877,32 @@ $$
 V_{Q} = 0.025 \cdot N_{Ed}
 $$
 
+### Filetage dans le bois
+
+**Effort dans la vis la plus chargée**
+
+$$
+F_{ax,Ed} = \frac{V_{Ed}}{2 \cdot n_1 \cdot \sin \alpha} + \frac{N_{Ed}}{2 \cdot n_1 \cdot \cos \alpha}
+$$
+
+**Tenue à l’arrachement perpendiculairement au fil** *(SIA 265:2012, 6.5.3.7, (106))*
+
+$$
+f_{ax,k} = 0.52 \cdot \left(d\right)^{-0.5} \cdot \left(l_1\right)^{-0.1} \cdot \left(\rho_k\right)^{0.8} \cdot \min\left(\frac{d}{8};\ 1\right) \quad \left(d\ \text{en}\ \mathrm{mm},\ l_1\ \text{en}\ \mathrm{mm},\ \rho_k\ \text{en}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+$$
+
+**Tenue au cisaillement le long du filetage, avec cette inclinaison** *(SIA 265:2012, 6.5.3.6, (104))*
+
+$$
+f_{v,\alpha,d} = \frac{0.62 \cdot f_{ax,k}}{\pi \cdot \left(\sin^{2} \alpha_F + 1.2 \cdot \cos^{2} \alpha_F\right)}
+$$
+
+**Ce que tient le filetage d’une vis, à l’arrachement et à l’enfoncement** *(SIA 265:2012, 6.5.3.5, (103))*
+
+$$
+R_{ax,1,d} = \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d}
+$$
+
 ### Fondation
 
 **Angle de frottement interne, valeur de dimensionnement** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -23167,6 +23505,28 @@ $$
 | Compression dans les couvre-joints | GZT | $\sigma_{L,Rd} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{L,Ed} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $6.10$ |
 | Contact au joint | GZT | $N_{K,Rd} = 2639.9\,\mathrm{kN}$ | $N_{Ed} = 800.0\,\mathrm{kN}$ | $3.30$ |
 
+### Poutre secondaire avec vis inclinées
+
+**Données de l’assemblage**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 240\,\mathrm{mm} \qquad \alpha = 45{}^{\circ} \qquad l_1 = 120\,\mathrm{mm} \qquad l_2 = 120\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | Traction par vis [kN] | Compression par vis [kN] |
+| :--- | ---: | ---: |
+| GZT | $4.24$ | $4.24$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Traction perpendiculaire au fil dans le bois | GZT | – | – | – |
+| Filetage dans le bois | GZT | $R_{ax,1,d} = 6.21\,\mathrm{kN}$ | $F_{ax,Ed} = 4.24\,\mathrm{kN}$ | $1.46$ |
+| Traction et flambage des vis | GZT | $R_{k,d} = 7.0\,\mathrm{kN}$ | $F_{ax,c,Ed} = 4.24\,\mathrm{kN}$ | $1.65$ |
+
+> **Remarque:** Traction perpendiculaire au fil dans le bois – GZT : L’assemblage s’étend sur 71 % de la hauteur : dès 70 %, aucun renforcement n’est nécessaire.
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -24251,6 +24611,27 @@ Toutes les vérifications effectuées sont satisfaites.
 | L’une derrière l’autre, parallèlement au fil | $n_2$ | $4$ |  | Valeur par défaut |
 | Épaisseur d’une tôle insérée | $t$ | $8$ | mm | Valeur par défaut |
 | De l’articulation au bois de bout | $u$ | $20$ | mm | Valeur par défaut |
+| Résistance au flambage d’une vis dans le bois, en valeur de dimensionnement | $R_{k,d}$ | $7$ | kN | Valeur par défaut |
+| Résistance en traction d’une vis, en valeur de dimensionnement | $R_{t,d}$ | $12$ | kN | Valeur par défaut |
+| Distance minimale du bois de bout au centre du filetage | $a_{e,min}$ | $40$ | mm | Valeur par défaut |
+| Distance minimale entre deux vis qui se croisent | $a_{x,min}$ | $12$ | mm | Valeur par défaut |
+| Entraxe des vis de même direction, côte à côte | $a_y$ | $56$ | mm | Valeur par défaut |
+| Entraxe des rangées superposées, mesuré dans le joint | $a_z$ | $70$ | mm | Valeur par défaut |
+| Inclinaison entre la vis et l’axe de la poutre secondaire | $\alpha$ | $45$ | ° | Valeur par défaut |
+| Largeur de la poutre secondaire | $b$ | $140$ | mm | Valeur par défaut |
+| Largeur de la poutre principale | $b_2$ | $140$ | mm | Valeur par défaut |
+| Distance entre les deux vis d’une paire, là où elles se croisent | $c$ | $12$ | mm | Valeur par défaut |
+| Diamètre nominal des vis | $d$ | $8$ | mm | Valeur par défaut |
+| Coefficient d’humidité du bois | $\eta_w$ | $1$ |  | Valeur par défaut |
+| Hauteur de la poutre secondaire | $h$ | $200$ | mm | Valeur par défaut |
+| Hauteur de la poutre principale | $h_2$ | $240$ | mm | Valeur par défaut |
+| Filetage dans la poutre secondaire, le long de la vis | $l_1$ | $120$ | mm | Valeur par défaut |
+| Filetage dans la poutre principale, le long de la vis | $l_2$ | $120$ | mm | Valeur par défaut |
+| Degré de conformité Filetage dans le bois – GZT | $\alpha_{Rax,\text{GZT}}$ | $1.46$ |  | calculé |
+| Degré de conformité Traction et flambage des vis – GZT | $\alpha_{Rt,\text{GZT}}$ | $1.65$ |  | calculé |
+| Du haut de la poutre principale au haut de la poutre secondaire | $o$ | $0$ | mm | Valeur par défaut |
+| Paires superposées | $n_z$ | $1$ |  | Valeur par défaut |
+| Paires côte à côte | $n_y$ | $2$ |  | Valeur par défaut |
 | Largeur du béton sous la colonne, dans la direction des ailes | $B$ | $1200$ | mm | Valeur par défaut |
 | Hauteur du béton sous la colonne | $H$ | $500$ | mm | Valeur par défaut |
 | Longueur du béton sous la colonne, dans la direction de l’âme | $L$ | $1200$ | mm | Valeur par défaut |

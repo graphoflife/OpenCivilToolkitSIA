@@ -98,13 +98,9 @@ class Holznachweis(Verbindungsnachweis):
         for holz in self.hoelzer(stifte):
             if holz.ort:
                 p.titel(satzanfang(holz.ort), ebene=4)
-            heraus.append((holz, self.im_holz(e, p, Zwischenwerte(f"{w.basis}.{holz.rolle}"), holz,
-                                              holz.kraefte(s), stossartig)))
-        holz, fall = min(heraus, key=lambda x: _rang(x[1]))
-        if not holz.ort or fall.ausgang is UNBESCHRAENKT:
-            return fall
-        return Fallausgang(ausgang=fall.ausgang,
-                           begruendung=T("{wo}: {grund}", wo=satzanfang(holz.ort), grund=fall.begruendung))
+            heraus.append((holz.ort, self.im_holz(
+                e, p, Zwischenwerte(f"{w.basis}.{holz.rolle}"), holz, holz.kraefte(s), stossartig)))
+        return schlechtester(heraus)
 
     @staticmethod
     def hoelzer(stifte: Stiftanschluss) -> Sequence[Holzanschluss]:
@@ -114,6 +110,15 @@ class Holznachweis(Verbindungsnachweis):
     def im_holz(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss,
                 s: Schnittkraefte, stossartig: bool) -> Fallausgang:
         raise NotImplementedError
+
+
+def schlechtester(je_holz: Sequence[Tuple[str, Fallausgang]]) -> Fallausgang:
+    """Von mehreren Hölzern das, wo es am wenigsten aufgeht, mit seinem Ort im Satz."""
+    ort, fall = min(je_holz, key=lambda x: _rang(x[1]))
+    if not ort or fall.ausgang is UNBESCHRAENKT:
+        return fall
+    return Fallausgang(ausgang=fall.ausgang,
+                       begruendung=T("{wo}: {grund}", wo=satzanfang(ort), grund=fall.begruendung))
 
 
 def _rang(fall: Fallausgang) -> Tuple[int, float]:
@@ -369,45 +374,56 @@ class Querzug(Holznachweis):
         oben, unten, hoch = holz.h / 2.0 - oberster, holz.h / 2.0 + unterster, oberster - unterster
         # Drückt der Träger die Stifte nach unten, ziehen sie das Holz nach oben: der obere
         # Rand ist beansprucht, und a reicht von ihm bis zur untersten Reihe.
-        richtungen = [(sum(-k.F_z for k in kraefte if k.F_z < 0.0), oben + hoch),
-                      (sum(k.F_z for k in kraefte if k.F_z > 0.0), unten + hoch)]
-        wirksam = [(F, a) for F, a in richtungen if F > NICHTS]
-        if not wirksam:
-            return OHNE
+        return queranschluss(p, w, e[holz.hoehe], [
+            (sum(-k.F_z for k in kraefte if k.F_z < 0.0), oben + hoch),
+            (sum(k.F_z for k in kraefte if k.F_z > 0.0), unten + hoch)],
+            e["R_90"] if holz.verstaerkt else None)
 
-        def zug(F: float, a: float) -> float:
-            v = a / holz.h
-            return F * (1.0 - 3.0 * v ** 2 + 2.0 * v ** 3) if v < OHNE_VERSTAERKUNG_AB else 0.0
 
-        F_si, a_si = max(wirksam, key=lambda x: (zug(*x), -x[1]))
-        a = w.laenge("a", "a", a_si, stellen=0)
-        h = e[holz.hoehe]
-        v = w.zahl("a_h", "a/h", a_si / holz.h, stellen=2)
-        p.wert(a, titel=T("Vom beanspruchten Rand bis zum entferntesten Stift"),
-               referenz=REFERENZ_QUERZUG)
-        p.formel(v, r"\frac{@a}{@h}", {"a": a, "h": h}, titel=T("Anteil an der Höhe"),
-                 name="Lage der Stabdübel in der Höhe")
-        if a_si / holz.h >= OHNE_VERSTAERKUNG_AB:
-            p.annahme(T("Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus "
-                        "dem Anhang D.2 geschlossen)."))
-            return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=T(
-                "Die Stifte reichen über {anteil:.0f} % der Höhe: ab 70 % braucht es keine "
-                "Verstärkung.", anteil=100.0 * a_si / holz.h))
-        F = w.kraft("F_90", "F_{90,Ed}", F_si)
-        p.wert(F, titel=T("Was die Stifte quer zur Faser bringen"))
-        F_t = w.kraft("F_t", "F_{t,90,Ed}", zug(F_si, a_si), stellen=2)
-        p.formel(F_t, r"\left(1 - 3 \cdot \left(@v\right)^{2} + 2 \cdot \left(@v\right)^{3}\right) "
-                      r"\cdot @F", {"v": v, "F": F}, titel=T("Davon reisst das Holz auf"),
-                 referenz=REFERENZ_QUERZUG, name="Querzug an einem Queranschluss")
-        if not holz.verstaerkt:
-            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
-                "Die Stifte reissen das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von "
-                "2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.",
-                F=F_t.groesse.si / 1e3))
-        vergleich = Vergleich(F_t, e["R_90"])
-        vergleich.bedingung(p, T("Querzug gegen die Verstärkung"))
-        return Fallausgang(ausgang=vergleich, begruendung=T(
-            "Die Verstärkung nimmt den Querzug allein auf."))
+def queranschluss(p: Protokoll, w: Zwischenwerte, h: Wert, richtungen: Sequence[Tuple[float, float]],
+                  verstaerkung: Optional[Wert]) -> Fallausgang:
+    """
+    Der Querzug in einem Holz der Höhe ``h``: je Richtung die Kraft, die das
+    Verbindungsmittel quer zur Faser bringt, und a, sein grösster Abstand vom
+    beanspruchten Rand -- ``verstaerkung`` der Widerstand quer zur Faser.
+    """
+    wirksam = [(F, a) for F, a in richtungen if F > NICHTS]
+    if not wirksam:
+        return OHNE
+    h_si = h.groesse.si
+
+    def zug(F: float, a: float) -> float:
+        v = a / h_si
+        return F * (1.0 - 3.0 * v ** 2 + 2.0 * v ** 3) if v < OHNE_VERSTAERKUNG_AB else 0.0
+
+    F_si, a_si = max(wirksam, key=lambda x: (zug(*x), -x[1]))
+    a = w.laenge("a", "a", a_si, stellen=0)
+    v = w.zahl("a_h", "a/h", a_si / h_si, stellen=3)
+    p.wert(a, titel=T("Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel"),
+           referenz=REFERENZ_QUERZUG)
+    p.formel(v, r"\frac{@a}{@h}", {"a": a, "h": h}, titel=T("Anteil an der Höhe"),
+             name="Lage eines Queranschlusses in der Höhe")
+    if a_si / h_si >= OHNE_VERSTAERKUNG_AB:
+        p.annahme(T("Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus "
+                    "dem Anhang D.2 geschlossen)."))
+        return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=T(
+            "Der Anschluss reicht über {anteil:.0f} % der Höhe: ab 70 % braucht es keine "
+            "Verstärkung.", anteil=100.0 * a_si / h_si))
+    F = w.kraft("F_90", "F_{90,Ed}", F_si)
+    p.wert(F, titel=T("Was der Anschluss quer zur Faser bringt"))
+    F_t = w.kraft("F_t", "F_{t,90,Ed}", zug(F_si, a_si), stellen=2)
+    p.formel(F_t, r"\left(1 - 3 \cdot \left(@v\right)^{2} + 2 \cdot \left(@v\right)^{3}\right) "
+                  r"\cdot @F", {"v": v, "F": F}, titel=T("Davon reisst das Holz auf"),
+             referenz=REFERENZ_QUERZUG, name="Querzug an einem Queranschluss")
+    if verstaerkung is None:
+        return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
+            "Der Anschluss reisst das Holz mit {F:.1f} kN quer zur Faser auf. Die SIA 265 von "
+            "2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.",
+            F=F_t.groesse.si / 1e3))
+    vergleich = Vergleich(F_t, verstaerkung)
+    vergleich.bedingung(p, T("Querzug gegen die Verstärkung"))
+    return Fallausgang(ausgang=vergleich, begruendung=T(
+        "Die Verstärkung nimmt den Querzug allein auf."))
 
 
 #: Die Nachweise am Holz mit Stabdübeln, in der Folge ihrer Herleitung.
