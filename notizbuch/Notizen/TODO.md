@@ -245,7 +245,9 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       Bleche aussen mit Bolzen, der Laschenstoss, die gekreuzten Hölzer, die
       Stütze auf der Schwelle, das Trägerauflager mit Ausklinkung und der
       Versatz.
-      Danach: 6 Stützenfuss mit Moment, Betonierfuge, Holz auf Beton; 7 Rahmenknoten, Stösse, biegesteife Stirnplatte;
+      Teil 6, Beton, ist im Bau: der eingespannte Stützenfuss steht
+      (2026-12-25), es folgen Betonierfuge und Bewehrungsanschluss, dann Holz
+      auf Beton. Danach: 7 Rahmenknoten, Stösse, biegesteife Stirnplatte;
       8 Vollgewindeschrauben, Nägel, Balkenschuhe; 9 Ankerplatte, Konsole,
       Köcher; 10 Rohrknoten und Seltenes. Zum Stützenfuss gehören
       später noch Rohre als Stütze und als Knagge.

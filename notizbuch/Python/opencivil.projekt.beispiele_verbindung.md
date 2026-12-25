@@ -1,5 +1,5 @@
 ---
-erzeugt: b7fdbf0cfe2c
+erzeugt: 000bcf16bf86
 art: modul
 tags: [modul]
 ---
@@ -37,7 +37,8 @@ Stäbe an Knotenblechen ([[opencivil.projekt.beispiele_verbindung#_knotenbleche|
 ([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]), die Bleche aussen ([[opencivil.projekt.beispiele_verbindung#_aussenbleche|_aussenbleche]]), die
 Laschenstösse ([[opencivil.projekt.beispiele_verbindung#_laschenstoesse|_laschenstoesse]]), die gekreuzten Hölzer
 ([[opencivil.projekt.beispiele_verbindung#_gekreuzte|_gekreuzte]]), die Druckstösse ([[opencivil.projekt.beispiele_verbindung#_druckstoesse|_druckstoesse]]), die Versätze
-([[opencivil.projekt.beispiele_verbindung#_versaetze|_versaetze]]) und die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]).
+([[opencivil.projekt.beispiele_verbindung#_versaetze|_versaetze]]), die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]) und die
+eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]).
 
 ### _stirnplatten
 
@@ -159,6 +160,18 @@ Anker. Eine Stütze, die über Kontakt trägt, die Knagge längs der
 Flansche, auf einem schmalen Sockel, die Fuge zu dick. Eine zu dünne
 Platte ohne genug Reibung. Zug im Fuss, der offen bleibt. Und eine
 Platte, die für ihr Profil zu klein ist.
+
+### _einspannungen
+
+```python
+def _einspannungen(p: Projekt) -> None
+```
+
+Eine Einspannung mit Knagge und Ankern nach Datenblatt, in jedem Zustand:
+beide Flansche drücken, einer drückt, die ganze Platte hebt ab. Eine mit
+Ankerschrauben, deren Halt im Beton offen bleibt. Eine mit zu dünner Platte
+und zu kurzen Stäben, die weit neben der Bewehrung liegen. Und eine, deren
+Anker am Flansch keinen Platz haben.
 
 
 ## Braucht

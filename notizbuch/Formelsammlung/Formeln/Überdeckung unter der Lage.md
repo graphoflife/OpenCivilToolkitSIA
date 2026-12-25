@@ -1,5 +1,5 @@
 ---
-erzeugt: cf15ec3c59de
+erzeugt: 1c87bbbc3b09
 art: formel
 tags: [formel]
 ---
@@ -24,6 +24,10 @@ Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 $$
 c_y = c_u + \varnothing_x = 50\,\mathrm{mm} + 16\,\mathrm{mm} = 66\,\mathrm{mm}
 $$
+
+## Gebraucht von
+
+- [[Rechnerische Überdeckung für die Verankerung]]
 
 ## Im Code
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: cc9fe874f5f5
+erzeugt: aa62a771ac6a
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -32,6 +32,7 @@ $$
 ## Gebraucht von
 
 - [[Breite des Streifens unter dem Steg]]
+- [[Hebelarm des Drucks unter einem Flansch]]
 - [[Länge des Streifens unter dem Steg]]
 - [[Länge des Streifens unter einem Flansch]]
 - [[Tiefe des Streifens unter einem Flansch]]
@@ -39,7 +40,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss|Stuetzenfuss._flaeche_schreiben]]
+- [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss._flansch_schreiben|Stuetzenfuss._flansch_schreiben]]
 - [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss|Stuetzenfuss._knagge_schreiben]]
 
 ## Themen

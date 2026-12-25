@@ -2344,7 +2344,7 @@ SAETZE: Dict[str, str] = {
         "Der Wind hebt die Stütze an. Das halten nur Anker im Beton, und die rechnet die App "
         "nicht: der Nachweis bleibt grau und nennt den Grund."):
         (
-            "[Wind:Le] soulève [Stütze:le]. Seules des tiges d’ancrage dans [Beton:le] tiennent "
+            "[Wind:Le] soulève [Stütze:le]. Seules des [Ankerschraube:pl] dans [Beton:le] tiennent "
             "cela, et l’app ne les calcule pas : [Nachweis:le] reste grise et indique la raison."),
     (
         "Die Platte ist so breit wie die Stütze: für die Naht ringsum bleibt kein Platz. Der Fuss "
@@ -2360,7 +2360,7 @@ SAETZE: Dict[str, str] = {
         (
             "Un morceau de HEB 100 sous [Fussplatte:le] tient [Querkraft:le]. Il le transmet plus "
             "bas qu’il n’arrive : la compression doit reprendre [Moment:le] qui en résulte. Avec "
-            "peu de compression, cela ne va plus, il faudrait des tiges d’ancrage, et "
+            "peu de compression, cela ne va plus, il faudrait des [Ankerschraube:pl], et "
             "[Nachweis:le] reste grise."),
     (
         "Eine HEA 240, eben gesägt, steht auf ihrer Platte auf: die Naht hält nur noch quer. Der "
@@ -2741,4 +2741,19 @@ SAETZE: Dict[str, str] = {
     "Winkel β": "Inclinaison β",
     "Zu kurzes Vorholz": "Débord trop court",
     "Zu tiefer Versatz": "[Versatz:Sg] trop profond",
+    "Abstand e_A": "Distance e_A",
+    "Anker je Seite": "[Ankerschraube:Pl] par côté",
+    "Ankerbolzen, Datenblatt des Herstellers": "[Ankerschraube:Sg], fiche technique du fabricant",
+    "Durchmesser ⌀_A": "Diamètre ⌀_A",
+    "Eingespannte Stütze": "[Stütze:Sg] encastrée",
+    "Eingespannter Stützenfuss": "[Stützenfuss:Sg] encastré",
+    "Einspannung mit Ankerschrauben": "[Einspannung:Sg] avec [Ankerschraube:pl]",
+    "Einspannung mit Knagge": "[Einspannung:Sg] avec [Knagge:sg]",
+    "Kein Platz für die Anker": "Pas de place pour [Ankerschraube:les]",
+    "Lichter Abstand s_A": "Distance libre s_A",
+    "Länge l_v": "Longueur l_v",
+    "Widerstand N_Rd,A": "[Widerstand:Sg] N_Rd,A",
+    "Zu dünne Platte und zu kurze Anker":
+        "[Fussplatte:Sg] trop mince et [Ankerschraube:pl] trop courtes",
+    "Abstand p_A": "Écartement p_A",
 }

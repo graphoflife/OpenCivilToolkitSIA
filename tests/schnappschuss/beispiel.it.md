@@ -1,6 +1,6 @@
 # Beispiel
 
-667 calcoli eseguiti, 838 valori determinati.
+690 calcoli eseguiti, 860 valori determinati.
 
 ## Sviluppo
 
@@ -9313,6 +9313,492 @@ $$
 \alpha_{Fva,\text{GZT}} = \frac{R_{a,d}}{F_{Ed}} = \frac{76\,\mathrm{kN}}{45\,\mathrm{kN}} = 1.69 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+### Piede di pilastro incastrato: Pilastro incastrato
+
+**Lunghezza della piastra di base, nella direzione dell’anima**
+
+$$
+h_p = 400\,\mathrm{mm}
+$$
+
+**Larghezza della piastra di base, nella direzione delle ali**
+
+$$
+b_p = 300\,\mathrm{mm}
+$$
+
+**Spessore della piastra di base**
+
+$$
+t = 30\,\mathrm{mm}
+$$
+
+**Spessore della saldatura d’angolo tutt’attorno al pilastro**
+
+$$
+a = 6\,\mathrm{mm}
+$$
+
+**Resistenza alla trazione del metallo d’apporto** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tirafondi per lato del pilastro**
+
+$$
+n_A = 2
+$$
+
+**Distanza dei tirafondi tra loro, lungo l’ala** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+p_A = 150\,\mathrm{mm}
+$$
+
+**Distanza dei tirafondi dal bordo della piastra di base, nella direzione dell’anima** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+e_A = 50\,\mathrm{mm}
+$$
+
+**Diametro del ferro nervato**
+
+$$
+\varnothing_A = 20\,\mathrm{mm}
+$$
+
+**Lunghezza dei tirafondi nel calcestruzzo, diritta** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_v = 900\,\mathrm{mm}
+$$
+
+**Distanza libera dei tirafondi dalle barre nella fondazione** *(SIA 262:2025, 5.2.6.3)*
+
+$$
+s_A = 0\,\mathrm{mm}
+$$
+
+**Spessore del giunto di malta** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 30\,\mathrm{mm}
+$$
+
+**Resistenza alla compressione della malta, caratteristica** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Lunghezza del calcestruzzo sotto il pilastro, nella direzione dell’anima**
+
+$$
+L = 1500\,\mathrm{mm}
+$$
+
+**Larghezza del calcestruzzo sotto il pilastro, nella direzione delle ali**
+
+$$
+B = 1500\,\mathrm{mm}
+$$
+
+**Altezza del calcestruzzo sotto il pilastro**
+
+$$
+H = 1000\,\mathrm{mm}
+$$
+
+**Coefficiente d’attrito tra la piastra di base e la malta** *(per impostazione)*
+
+$$
+\mu = 0.2
+$$
+
+#### Forma
+
+HEB 200 su una piastra di base di 400 × 300 × 30 mm, su 30 mm di malta, con 2 tirafondi M20 su ogni lato. N, V e M valgono sul lato inferiore della piastra di base, V lungo l’anima e M attorno all’asse forte.
+
+**Lato della superficie di ripartizione** *(SIA 262:2025, 4.2.1.11, figura 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[1500\,\mathrm{mm};\ 1000\,\mathrm{mm}\right] = 1\,\mathrm{m}
+$$
+
+**Area della piastra di base**
+
+$$
+A_{c0} = 0.12\,\mathrm{m}^{2}
+$$
+
+**Superficie di ripartizione, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, figura 15)*
+
+$$
+A_{c1} = 0.9\,\mathrm{m}^{2}
+$$
+
+**Coefficiente di pressione localizzata** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.9\,\mathrm{m}^{2}}{0.12\,\mathrm{m}^{2}}}\right]\right] = 2.739
+$$
+
+> **Ipotesi:** Una compressione trasversale o un’armatura assorbe le trazioni trasversali sotto il pilastro, come richiede 4.2.1.11.
+
+**Resistenza alla compressione della malta, calcolata come per il calcestruzzo** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Pressione ammessa sotto la piastra di base: calcestruzzo o malta** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[2.739 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Fin dove la piastra di base preme accanto all’ala e all’anima, elasticamente** *(per impostazione)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 30\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 73.9\,\mathrm{mm}
+$$
+
+**Striscia sotto un’ala, lunghezza** *(per impostazione)*
+
+$$
+b_f = \min\left[b_p;\ b + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot 73.9\,\mathrm{mm}\right] = 300\,\mathrm{mm}
+$$
+
+**Striscia sotto un’ala, profondità** *(per impostazione)*
+
+$$
+\begin{aligned}
+  d_f &= t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 15\,\mathrm{mm} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] + \min\left[73.9\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 162.8\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Dall’asse del pilastro al centro della compressione** *(per impostazione)*
+
+$$
+\begin{aligned}
+  z_c &= \frac{h}{2} + \min\left[c;\ \frac{h_p - h}{2}\right] - \frac{d_f}{2} \\
+  &= \frac{200\,\mathrm{mm}}{2} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] - \frac{162.8\,\mathrm{mm}}{2} \\
+  &= 92.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Dall’asse del pilastro ai tirafondi**
+
+$$
+z_t = \frac{h_p}{2} - e_A = \frac{400\,\mathrm{mm}}{2} - 50\,\mathrm{mm} = 150\,\mathrm{mm}
+$$
+
+> **Ipotesi:** N e M passano nel calcestruzzo come coppia: compressione sotto un’ala, trazione nei tirafondi dell’altro lato. Ciò che preme sotto l’anima non conta.
+
+**Dall’ala ai tirafondi: fin qui sporge la piastra di base**
+
+$$
+m = z_t - \frac{h}{2} = 150\,\mathrm{mm} - \frac{200\,\mathrm{mm}}{2} = 50\,\mathrm{mm}
+$$
+
+**Larghezza della piastra di base che porta la trazione fino all’ala: a 45° per ogni tirafondo** *(per impostazione)*
+
+$$
+\begin{aligned}
+  b_t &= \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right] \\
+  &= \min\left[200\,\mathrm{mm};\ \left(2 - 1\right) \cdot \min\left[150\,\mathrm{mm};\ 20\,\mathrm{mm} + 2 \cdot 50\,\mathrm{mm}\right] + 2 \cdot \min\left[\frac{20\,\mathrm{mm}}{2} + 50\,\mathrm{mm};\ \frac{300\,\mathrm{mm} - \left(2 - 1\right) \cdot 150\,\mathrm{mm}}{2}\right]\right] \\
+  &= 200\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Ipotesi:** La piastra di base tiene i tirafondi da sola, come sbalzo a partire dall’ala. Il suo bordo non deve appoggiarsi per questo: quindi nessun effetto leva nei tirafondi.
+
+> **Ipotesi:** I tirafondi sono barre nervate in B500B con filettatura tagliata. Si ancora il loro limite di snervamento, non solo la trazione che agisce: così l’acciaio cede prima del calcestruzzo (SIA 263:2013, 6.8.2.1).
+
+**Saldatura tutt’attorno al pilastro**
+
+$$
+\begin{aligned}
+  U_w &= 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r \\
+  &= 4 \cdot 200\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} - 2 \cdot 9\,\mathrm{mm} - \left(8 - 2 \cdot \pi\right) \cdot 18\,\mathrm{mm} \\
+  &= 1151\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Saldatura nella direzione di V: su entrambi i lati dell’anima**
+
+$$
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right) = 2 \cdot \left(200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) = 268\,\mathrm{mm}
+$$
+
+#### Non verificato
+
+Un momento attorno all’asse debole e una forza di taglio lungo le ali.
+
+L’armatura trasversale nella sovrapposizione dei tirafondi (SIA 262:2025, 5.2.6.2), e come la fondazione trasmette la loro trazione.
+
+Di quanto ruota il piede: non è mai del tutto rigido.
+
+Il pilastro stesso, compresa la sua instabilità flessionale.
+
+La fondazione stessa: flessione, punzonamento e l’armatura contro la trazione trasversale sotto la piastra di base.
+
+Fatica, terremoto e incendio.
+
+### Compressione sotto l’ala
+
+#### Compressione sotto l’ala – GZT
+
+**Trazione dei tirafondi da un lato: ciò che la compressione del pilastro non tiene** *(per impostazione)*
+
+$$
+T_{Ed} = \frac{M_{Ed} - N_{Ed} \cdot z_c}{z_t + z_c} = \frac{40\,\mathrm{kNm} - 300\,\mathrm{kN} \cdot 92.5\,\mathrm{mm}}{150\,\mathrm{mm} + 92.5\,\mathrm{mm}} = 50.5\,\mathrm{kN}
+$$
+
+**Compressione sotto l’ala, in equilibrio con i tirafondi** *(per impostazione)*
+
+$$
+C_{Ed} = T_{Ed} + N_{Ed} = 50.5\,\mathrm{kN} + 300\,\mathrm{kN} = 350.5\,\mathrm{kN}
+$$
+
+**Quanto porta la striscia sotto un’ala** *(per impostazione)*
+
+$$
+C_{Rd} = b_f \cdot d_f \cdot f_{Rd} = 300\,\mathrm{mm} \cdot 162.8\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 906.9\,\mathrm{kN}
+$$
+
+**Compressione contro resistenza**
+
+$$
+C_{Ed} = 350.5\,\mathrm{kN} \quad \le \quad C_{Rd} = 906.9\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{C,\text{GZT}} = \frac{C_{Rd}}{C_{Ed}} = \frac{906.9\,\mathrm{kN}}{350.5\,\mathrm{kN}} = 2.59 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Tirafondi a trazione
+
+#### Tirafondi a trazione – GZT
+
+**Trazione dei tirafondi da un lato: ciò che la compressione del pilastro non tiene** *(per impostazione)*
+
+$$
+T_{Ed} = \frac{M_{Ed} - N_{Ed} \cdot z_c}{z_t + z_c} = \frac{40\,\mathrm{kNm} - 300\,\mathrm{kN} \cdot 92.5\,\mathrm{mm}}{150\,\mathrm{mm} + 92.5\,\mathrm{mm}} = 50.5\,\mathrm{kN}
+$$
+
+**Trazione per tirafondo**
+
+$$
+F_{t,Ed} = \frac{T_{Ed}}{n_A} = \frac{50.5\,\mathrm{kN}}{2} = 25.3\,\mathrm{kN}
+$$
+
+**Sezione resistente M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Resistenza alla trazione dell’acciaio d’armatura, almeno** *(SIA 262:2025, 3.2.2.3, tabella 5)*
+
+$$
+f_{ub} = 1.05 \cdot f_{yk} = 1.05 \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 525\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Quanto porta la filettatura di un tirafondo** *(SIA 263:2013, tabella 16, (77); 6.2.1.4; 6.2.2.7)*
+
+$$
+\begin{aligned}
+  F_{t,Rd} &= 0.85 \cdot 0.75 \cdot 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} \\
+  &= 0.85 \cdot 0.75 \cdot 0.9 \cdot \frac{525\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} \\
+  &= 59\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Trazione e resistenza**
+
+$$
+F_{t,Ed} = 25.3\,\mathrm{kN} \quad \le \quad F_{t,Rd} = 59\,\mathrm{kN}
+$$
+
+**Distanza libera tra le sovrapposizioni, la barra della fondazione dello stesso diametro** *(SIA 262:2025, 5.2.6.4, figura 39)*
+
+$$
+c_s = p_A - 2 \cdot \varnothing_A = 150\,\mathrm{mm} - 2 \cdot 20\,\mathrm{mm} = 110\,\mathrm{mm}
+$$
+
+**Copriferro di calcolo** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c_x;\ c_y;\ 3.75 \cdot \varnothing_A\right] \\
+  &= \min\left[0.5 \cdot 110\,\mathrm{mm};\ 590\,\mathrm{mm};\ 665\,\mathrm{mm};\ 3.75 \cdot 20\,\mathrm{mm}\right] \\
+  &= 55\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Lunghezza di ancoraggio di una barra diritta** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing_A \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_A}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_A}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_A\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 20 \cdot \left(\frac{435}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{20}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 20}{55}\right)^{1/2};\ 10 \cdot 20\right] \\
+  &= 674\,\mathrm{mm} \quad \left(\varnothing_A\ \text{in}\ \mathrm{mm},\ f_{yd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Lunghezza di sovrapposizione con l’armatura della fondazione** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_{sd} = \max\left[1.2 \cdot l_{bd};\ 15 \cdot \varnothing_A\right] = \max\left[1.2 \cdot 674\,\mathrm{mm};\ 15 \cdot 20\,\mathrm{mm}\right] = 808\,\mathrm{mm}
+$$
+
+**Lunghezza necessaria e lunghezza disponibile nel calcestruzzo**
+
+$$
+l_{sd} = 808\,\mathrm{mm} \quad \le \quad l_v = 900\,\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{T,\text{GZT}} = \frac{l_v}{l_{sd}} = \frac{900\,\mathrm{mm}}{808\,\mathrm{mm}} = 1.11 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Flessione della piastra di base
+
+#### Flessione della piastra di base – GZT
+
+**Trazione dei tirafondi da un lato: ciò che la compressione del pilastro non tiene** *(per impostazione)*
+
+$$
+T_{Ed} = \frac{M_{Ed} - N_{Ed} \cdot z_c}{z_t + z_c} = \frac{40\,\mathrm{kNm} - 300\,\mathrm{kN} \cdot 92.5\,\mathrm{mm}}{150\,\mathrm{mm} + 92.5\,\mathrm{mm}} = 50.5\,\mathrm{kN}
+$$
+
+**Momento nella piastra di base all’attacco dell’ala** *(per impostazione)*
+
+$$
+M_{p,Ed} = T_{Ed} \cdot m = 50.5\,\mathrm{kN} \cdot 50\,\mathrm{mm} = 2.53\,\mathrm{kNm}
+$$
+
+**Momento che la piastra di base porta plasticamente** *(SIA 263:2013, 5.1.1.2; 5.1.3.1)*
+
+$$
+M_{p,Rd} = \frac{b_t \cdot t^{2}}{4} \cdot f_{yd} = \frac{200\,\mathrm{mm} \cdot \left(30\,\mathrm{mm}\right)^{2}}{4} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 15.21\,\mathrm{kNm}
+$$
+
+**Momento rispetto alla resistenza alla flessione**
+
+$$
+M_{p,Ed} = 2.53\,\mathrm{kNm} \quad \le \quad M_{p,Rd} = 15.21\,\mathrm{kNm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Mp,\text{GZT}} = \frac{M_{p,Rd}}{M_{p,Ed}} = \frac{15.21\,\mathrm{kNm}}{2.53\,\mathrm{kNm}} = 6.02 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Forza di taglio al piede
+
+#### Forza di taglio al piede – GZT
+
+**Attrito sotto la piastra di base, con la compressione di questa combinazione** *(per impostazione)*
+
+$$
+V_{Rd} = \mu \cdot N_{Ed} = 0.2 \cdot 300\,\mathrm{kN} = 60\,\mathrm{kN}
+$$
+
+**Forza di taglio contro attrito**
+
+$$
+V_{Ed} = 30\,\mathrm{kN} \quad \le \quad V_{Rd} = 60\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{60\,\mathrm{kN}}{30\,\mathrm{kN}} = 2.00 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Saldature d’angolo al piede
+
+#### Saldature d’angolo al piede – GZT
+
+**Sforzo normale per lunghezza, sulla saldatura tutt’attorno** *(per impostazione)*
+
+$$
+q_{N,Ed} = \frac{N_{Ed}}{U_w} = \frac{300\,\mathrm{kN}}{1151\,\mathrm{mm}} = 261\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza su un’ala, dovuta al momento** *(per impostazione)*
+
+$$
+q_{M,Ed} = \frac{M_{Ed}}{\left(h - t_f\right) \cdot l_f} = \frac{40\,\mathrm{kNm}}{\left(200\,\mathrm{mm} - 15\,\mathrm{mm}\right) \cdot 355\,\mathrm{mm}} = 609\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Insieme all’attacco dell’ala più caricata** *(per impostazione)*
+
+$$
+F_{f,Ed} = q_{N,Ed} + q_{M,Ed} = 261\,\mathrm{N}/\mathrm{mm} + 609\,\mathrm{N}/\mathrm{mm} = 870\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza di taglio per lunghezza, sulle saldature nella sua direzione** *(per impostazione)*
+
+$$
+q_{V,Ed} = \frac{V_{Ed}}{l_V} = \frac{30\,\mathrm{kN}}{268\,\mathrm{mm}} = 112\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Risultante per lunghezza sull’anima** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{w,Ed} = \sqrt{\left(q_{N,Ed}\right)^{2} + \left(q_{V,Ed}\right)^{2}} = \sqrt{\left(261\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(112\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 284\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata nella gola** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata lungo il lato** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza contro resistenza della saldatura**
+
+$$
+F_{f,Ed} = 870\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza contro resistenza della saldatura**
+
+$$
+F_{w,Ed} = 284\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{870\,\mathrm{N}/\mathrm{mm}} = 1.69 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -17027,6 +17513,30 @@ $$
 K_{ser,1,\gamma} = K_{ser,1} \cdot \left(1 - 0.5 \cdot \frac{\gamma}{90^{\circ}}\right)
 $$
 
+**Dall’asse del pilastro al centro della compressione** *(per impostazione)*
+
+$$
+z_c = \frac{h}{2} + \min\left[c;\ \frac{h_p - h}{2}\right] - \frac{d_f}{2}
+$$
+
+**Dall’asse del pilastro ai tirafondi**
+
+$$
+z_t = \frac{h_p}{2} - e_A
+$$
+
+**Dall’ala ai tirafondi: fin qui sporge la piastra di base**
+
+$$
+m = z_t - \frac{h}{2}
+$$
+
+**Larghezza della piastra di base che porta la trazione fino all’ala: a 45° per ogni tirafondo** *(per impostazione)*
+
+$$
+b_t = \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right]
+$$
+
 ### Taglio dei bulloni
 
 **Componente lungo l’asta, da N e M** *(SIA 263:2013, 6.6.3.1)*
@@ -17295,6 +17805,18 @@ $$
 q_{V,Ed} = \frac{V_{Ed}}{l_V}
 $$
 
+**Forza per lunghezza su un’ala, dovuta al momento** *(per impostazione)*
+
+$$
+q_{M,Ed} = \frac{M_{Ed}}{\left(h - t_f\right) \cdot l_f}
+$$
+
+**Insieme all’attacco dell’ala più caricata** *(per impostazione)*
+
+$$
+F_{f,Ed} = q_{N,Ed} + q_{M,Ed}
+$$
+
 ### Bulloni nel legno
 
 **Da questo spessore il legno porta pienamente** *(SIA 265:2012, tabella 42, (128))*
@@ -17477,6 +17999,84 @@ $$
 
 $$
 M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net}
+$$
+
+### Compressione sotto l’ala
+
+**Trazione dei tirafondi da un lato: ciò che la compressione del pilastro non tiene** *(per impostazione)*
+
+$$
+T_{Ed} = \frac{M_{Ed} - N_{Ed} \cdot z_c}{z_t + z_c}
+$$
+
+**Compressione sotto l’ala, in equilibrio con i tirafondi** *(per impostazione)*
+
+$$
+C_{Ed} = T_{Ed} + N_{Ed}
+$$
+
+**Quanto porta la striscia sotto un’ala** *(per impostazione)*
+
+$$
+C_{Rd} = b_f \cdot d_f \cdot f_{Rd}
+$$
+
+### Tirafondi a trazione
+
+**Trazione per tirafondo**
+
+$$
+F_{t,Ed} = \frac{T_{Ed}}{n_A}
+$$
+
+**Resistenza alla trazione dell’acciaio d’armatura, almeno** *(SIA 262:2025, 3.2.2.3, tabella 5)*
+
+$$
+f_{ub} = 1.05 \cdot f_{yk}
+$$
+
+**Quanto porta la filettatura di un tirafondo** *(SIA 263:2013, tabella 16, (77); 6.2.1.4; 6.2.2.7)*
+
+$$
+F_{t,Rd} = 0.85 \cdot 0.75 \cdot 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
+$$
+
+**Distanza libera tra le sovrapposizioni, la barra della fondazione dello stesso diametro** *(SIA 262:2025, 5.2.6.4, figura 39)*
+
+$$
+c_s = p_A - 2 \cdot \varnothing_A
+$$
+
+**Copriferro di calcolo** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+c_d = \min\left[0.5 \cdot c_s;\ c_x;\ c_y;\ 3.75 \cdot \varnothing_A\right]
+$$
+
+**Lunghezza di ancoraggio di una barra diritta** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+l_{bd} = \max\left[50 \cdot 1.0 \cdot \varnothing_A \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_A}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_A}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_A\right] \quad \left(\varnothing_A\ \text{in}\ \mathrm{mm},\ f_{yd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Lunghezza di sovrapposizione con l’armatura della fondazione** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_{sd} = \max\left[1.2 \cdot l_{bd};\ 15 \cdot \varnothing_A\right]
+$$
+
+### Flessione della piastra di base
+
+**Momento nella piastra di base all’attacco dell’ala** *(per impostazione)*
+
+$$
+M_{p,Ed} = T_{Ed} \cdot m
+$$
+
+**Momento che la piastra di base porta plasticamente** *(SIA 263:2013, 5.1.1.2; 5.1.3.1)*
+
+$$
+M_{p,Rd} = \frac{b_t \cdot t^{2}}{4} \cdot f_{yd}
 $$
 
 ### Fondazione
@@ -18947,6 +19547,28 @@ $$
 | Compressione nel giunto a dente | GZT | $R_{S,d} = 52.6\,\mathrm{kN}$ | $F_{Ed} = 45.0\,\mathrm{kN}$ | $1.17$ |
 | Corrente nel giunto a dente | GZT | $R_{a,d} = 76.0\,\mathrm{kN}$ | $F_{Ed} = 45.0\,\mathrm{kN}$ | $1.69$ |
 
+### Pilastro incastrato
+
+**Dati del collegamento**
+
+$$
+h_p = 400\,\mathrm{mm} \qquad b_p = 300\,\mathrm{mm} \qquad t = 30\,\mathrm{mm} \qquad a = 6\,\mathrm{mm} \qquad n_A = 2 \qquad e_A = 50\,\mathrm{mm} \qquad l_v = 900\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | M sotto la piastra di base [kNm] | C sull’ala [kN] | T dei tirafondi [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $-300.0$ | $30.0$ | $40.00$ | $350.5$ | $50.5$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compressione sotto l’ala | GZT | $C_{Rd} = 906.9\,\mathrm{kN}$ | $C_{Ed} = 350.5\,\mathrm{kN}$ | $2.59$ |
+| Tirafondi a trazione | GZT | $l_v = 900\,\mathrm{mm}$ | $l_{sd} = 808\,\mathrm{mm}$ | $1.11$ |
+| Flessione della piastra di base | GZT | $M_{p,Rd} = 15.21\,\mathrm{kNm}$ | $M_{p,Ed} = 2.53\,\mathrm{kNm}$ | $6.02$ |
+| Forza di taglio al piede | GZT | $V_{Rd} = 60.0\,\mathrm{kN}$ | $V_{Ed} = 30.0\,\mathrm{kN}$ | $2.00$ |
+| Saldature d’angolo al piede | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 870\,\mathrm{N}/\mathrm{mm}$ | $1.69$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -19913,6 +20535,28 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità Compressione nel giunto a dente – GZT | $\alpha_{Fca,\text{GZT}}$ | $1.17$ |  | calcolato |
 | Grado di conformità Corrente nel giunto a dente – GZT | $\alpha_{Fva,\text{GZT}}$ | $1.69$ |  | calcolato |
 | Profondità dell’intaglio | $t_v$ | $40$ | mm | Valore predefinito |
+| Larghezza del calcestruzzo sotto il pilastro, nella direzione delle ali | $B$ | $1500$ | mm | Valore predefinito |
+| Diametro del ferro nervato | $\varnothing_A$ | $20$ | mm | Valore predefinito |
+| Altezza del calcestruzzo sotto il pilastro | $H$ | $1000$ | mm | Valore predefinito |
+| Lunghezza del calcestruzzo sotto il pilastro, nella direzione dell’anima | $L$ | $1500$ | mm | Valore predefinito |
+| Spessore della saldatura d’angolo tutt’attorno al pilastro | $a$ | $6$ | mm | Valore predefinito |
+| Larghezza della piastra di base, nella direzione delle ali | $b_p$ | $300$ | mm | Valore predefinito |
+| Distanza dei tirafondi dal bordo della piastra di base, nella direzione dell’anima | $e_A$ | $50$ | mm | Valore predefinito |
+| Resistenza alla compressione della malta, caratteristica | $f_{ck,m}$ | $50$ | N/mm² | Valore predefinito |
+| Resistenza alla trazione del metallo d’apporto | $f_{uE}$ | $510$ | N/mm² | Valore predefinito |
+| Lunghezza della piastra di base, nella direzione dell’anima | $h_p$ | $400$ | mm | Valore predefinito |
+| Lunghezza dei tirafondi nel calcestruzzo, diritta | $l_v$ | $900$ | mm | Valore predefinito |
+| Coefficiente d’attrito tra la piastra di base e la malta | $\mu$ | $0.2$ |  | Valore predefinito |
+| Tirafondi per lato del pilastro | $n_A$ | $2$ |  | Valore predefinito |
+| Grado di conformità Tirafondi a trazione – GZT | $\alpha_{T,\text{GZT}}$ | $1.11$ |  | calcolato |
+| Grado di conformità Compressione sotto l’ala – GZT | $\alpha_{C,\text{GZT}}$ | $2.59$ |  | calcolato |
+| Grado di conformità Saldature d’angolo al piede – GZT | $\alpha_{Fw,\text{GZT}}$ | $1.69$ |  | calcolato |
+| Grado di conformità Forza di taglio al piede – GZT | $\alpha_{V,\text{GZT}}$ | $2.00$ |  | calcolato |
+| Grado di conformità Flessione della piastra di base – GZT | $\alpha_{Mp,\text{GZT}}$ | $6.02$ |  | calcolato |
+| Distanza dei tirafondi tra loro, lungo l’ala | $p_A$ | $150$ | mm | Valore predefinito |
+| Distanza libera dei tirafondi dalle barre nella fondazione | $s_A$ | $0$ | mm | Valore predefinito |
+| Spessore della piastra di base | $t$ | $30$ | mm | Valore predefinito |
+| Spessore del giunto di malta | $t_m$ | $30$ | mm | Valore predefinito |
 | Distanza tra loro, parallelamente alla fibratura | $a_1$ | $85$ | mm | Valore predefinito |
 | Distanza da una fila all’altra, perpendicolarmente alla fibratura | $a_2$ | $50$ | mm | Valore predefinito |
 | Dalla prima colonna di spinotti al legno di testa | $a_3$ | $85$ | mm | Valore predefinito |

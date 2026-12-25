@@ -1,5 +1,5 @@
 ---
-erzeugt: b9eac3a50c90
+erzeugt: 18943c2524e4
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,13 +17,14 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-292 Begriffe.
+293 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
 | die Abrostung · die Abrostungen | corrosion loss · corrosion losses ? | la perte d’épaisseur par corrosion · les pertes d’épaisseur par corrosion ? | la perdita di spessore per corrosione · le perdite di spessore per corrosione ? |
 | die Achse · die Achsen | axis · axes ? | l’axe · les axes ? | l’asse · gli assi ? |
 | der Anker · die Anker | ground anchor · ground anchors ? | le tirant d’ancrage · les tirants d’ancrage ? | il tirante d’ancoraggio · i tiranti d’ancoraggio ? |
+| die Ankerschraube · die Ankerschrauben | anchor bolt · anchor bolts ? | la tige d’ancrage · les tiges d’ancrage ? | il tirafondo · i tirafondi ? |
 | die Annahme · die Annahmen | assumption · assumptions ? | l’hypothèse · les hypothèses ? | l’ipotesi · le ipotesi ? |
 | die Ansicht · die Ansichten | view · views ? | la vue · les vues ? | la vista · le viste ? |
 | das Auflager · die Auflager | support · supports | l’appui · les appuis | l’appoggio · gli appoggi ? |
@@ -325,6 +326,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Anker**, English: nur aus Auszügen einer Suche belegt
 - **Anker**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Anker**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; oft kurz «tirante»
+- **Ankerschraube**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «holding-down bolt»
+- **Ankerschraube**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «boulon d’ancrage»
+- **Ankerschraube**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «barra di ancoraggio», «bullone di ancoraggio»
 - **Annahme**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Annahme**, Français: Quelle belegt «Hypothese», nicht «Annahme»; im Ingenieurgebrauch («hypothèses de calcul») passt es. Alternative «supposition».
 - **Annahme**, Italiano: Quelle belegt «Hypothese»; im Ingenieurgebrauch «ipotesi di calcolo». Alternative «assunzione» (f).
@@ -1062,6 +1066,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994 9): Blechverbunddecke (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994): Verbundstütze (en)
 - gängige Fachsprache im Holzbau, keine Online-Quelle gelesen: Hirnholz (en), Hirnholz (fr), Hirnholz (it), Querdruck (en), Querdruck (fr), Querdruck (it), Querzug (en), Querzug (fr), Querzug (it), Schlitzblech (en), Schlitzblech (fr), Schlitzblech (it), Schwelle (en), Schwelle (fr), Schwelle (it), Stabdübel (en), Stabdübel (fr), Stabdübel (it), Versatz (en), Versatz (fr), Versatz (it), Vollgewindeschraube (en), Vollgewindeschraube (fr), Vollgewindeschraube (it)
+- gängige Fachsprache im Stahlbau, keine Online-Quelle gelesen: Ankerschraube (en), Ankerschraube (fr), Ankerschraube (it)
 - gängige Fachsprache, keine Online-Quelle gelesen: Lasche (en), Lasche (fr), Lasche (it)
 - Graitec FR, méthode des bandes: Stützstreifen (fr)
 - hilti.ch, Leitfaden Durchstanzen SIA 262 fr/it (Suchauszug): Nachweisschnitt (fr), Nachweisschnitt (it)

@@ -28,6 +28,7 @@ from opencivil.verbindungen.arten import (
 )
 from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
+from opencivil.verbindungen.arten.einspannung import Eingespannt
 from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
 from opencivil.verbindungen.arten.holzauflager import Holzauflager, Kerblage, Unterlage
 from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
@@ -46,6 +47,7 @@ from opencivil.verbindungen.bauteil import Verbindungsbefund
 from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.hilfe import HILFE
 from opencivil.verbindungen.mittel.querdruck import Eindrueckung, Verfahren
+from opencivil.verbindungen.mittel.anker import Verankerung
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
 from opencivil.verbindungen.mittel.stabduebel import Bolzengroesse, Stabduebelgroesse
 from opencivil.web.anzeige import si, zahlformel, zeile
@@ -205,6 +207,19 @@ def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
                     N=zahlformel("N_{Rd}", fuss.aufstand.A * fuss.f, KN, 0)))]
 
 
+def _an_den_ankern(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    fuss = befund.bausteine
+    zeilen = [zeile(T("Hervorgehoben sind die Streifen, die unter den Flanschen drücken: jeder trägt {C}.",
+                      C=zahlformel("C_{Rd}", fuss.C_Rd, KN, 0)))]
+    k = max(verbindung.kombinationen, key=lambda k: befund.wirkungen[k.kennung].T, default=None)
+    if k is not None and befund.wirkungen[k.kennung].T > 0.0:
+        T_Ed = befund.wirkungen[k.kennung].T
+        zeilen.append(zeile(T("Am meisten Zug bekommen die Anker in «{name}»: {T_Ed} auf einer Seite, "
+                              "{F} je Anker.", name=k.name, T_Ed=zahlformel("T_{Ed}", T_Ed, KN, 0),
+                              F=zahlformel("F_{t,Ed}", T_Ed / fuss.anker.n, KN, 0))))
+    return zeilen
+
+
 #: Je Art, was unter ihrem Bild steht.
 _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte,
@@ -213,7 +228,7 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Gekreuzt: _am_kreuz,
     Schwelle: _in_der_fuge, Holzauflager: _in_der_fuge,
     Strebenversatz: _am_versatz,
-    Stuetzenfuss: _am_fuss}
+    Stuetzenfuss: _am_fuss, Eingespannt: _an_den_ankern}
 
 
 def katalog() -> Dict[str, Any]:
@@ -260,6 +275,7 @@ def katalog() -> Dict[str, Any]:
         "druckwege": stellungen(stuetzenfuss.Druckweg),
         "querrichtungen": stellungen(stuetzenfuss.Querrichtung, bild="vb-richtung"),
         "schubwege": stellungen(stuetzenfuss.Schubweg, bild="vb-schub"),
+        "verankerungen": stellungen(Verankerung, bild="vb-anker"),
         "nimmt": {a.value: list(klasse.NIMMT) for a, klasse in ARTEN.items()},
         "stossartig": [a.value for a, klasse in ARTEN.items() if klasse.STOSSARTIG],
         "hilfe": HILFE,

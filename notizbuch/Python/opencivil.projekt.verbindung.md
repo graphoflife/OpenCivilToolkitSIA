@@ -1,5 +1,5 @@
 ---
-erzeugt: 7f3f7e8a36d9
+erzeugt: 8c5662784c01
 art: modul
 tags: [modul]
 ---
@@ -30,6 +30,8 @@ f_ck = 50 N/mm² und ein Beton von 1.2 × 1.2 × 0.5 m; die Reibung mit μ = 0.2
 hält V, sonst eine Knagge HEB 100 von 130 mm. Ein L 80 × 80 × 8 mit drei M20
 8.8 an einem Knotenblech von 10 mm, unter 45° zur Naht. Eine Stirnplatte von
 10 mm mit 2 × 3 M20 8.8, 110 mm über den Steg, und Kehlnähten von 4 mm.
+Dieselbe HEB 200 eingespannt: eine Platte 400 × 300 × 30 mm auf einem Beton von
+1.5 × 1.5 × 1.0 m und je Seite zwei gerippte Stäbe ⌀20 mit M20, 900 mm im Beton.
 
 ## Inhalt
 
@@ -55,14 +57,6 @@ Was die Verbindung überträgt, als Bemessungswerte der Tragsicherheit.
 ```python
 def fuer_den_kern(self) -> Verbindungskombination
 ```
-
-### nur_i_profile
-
-```python
-def nur_i_profile(namen: Iterable[str], wo: str) -> Iterator[ProjektFehler]
-```
-
-Jedes Profil gibt es, und es hat einen Steg zwischen zwei Flanschen.
 
 ### nur_winkel
 
@@ -361,74 +355,6 @@ Mit einem Winkel, den es gibt ([[opencivil.projekt.verbindung#KnotenblechEintrag
 def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
 ```
 
-### StuetzenfussEintrag
-
-```python
-@dataclass
-class StuetzenfussEintrag(Artteil)
-```
-
-Eine Stütze auf ihrer Fussplatte, mit Mörtel, Beton und der Knagge.
-
-- `VORGABEN = am_fuss.VORGABEN`
-- `stuetze: str = 'HEB 200'`
-- `druckweg: am_fuss.Druckweg = am_fuss.Druckweg.NAHT`
-- `h_p: float = bereich(300.0, heisst=T('Länge h_p'), einheit=MM, ueber=0.0)`
-- `b_p: float = bereich(300.0, heisst=T('Breite b_p'), einheit=MM, ueber=0.0)`
-- `t: float = bereich(25.0, heisst=T('Dicke t'), einheit=MM, ueber=0.0)`
-- `a: float = bereich(5.0, heisst=T('Kehlnaht a'), einheit=MM, ueber=0.0)`
-- `f_uE: float = bereich(510.0, heisst=T('Schweissgut f_uE'), einheit=N_PRO_MM2, ueber…`
-- `t_m: float = bereich(30.0, heisst=T('Mörtelfuge t_m'), einheit=MM, ueber=0.0)`
-- `f_ckm: float = bereich(50.0, heisst=T('Mörtelfestigkeit f_ck,m'), einheit=N_PRO_MM2,…` – Mindestens 20 N/mm² (SIA 262:2025, 5.5.5.5).
-- `L: float = bereich(1200.0, heisst=T('Länge L'), einheit=MM, ueber=0.0)`
-- `B: float = bereich(1200.0, heisst=T('Breite B'), einheit=MM, ueber=0.0)`
-- `H: float = bereich(500.0, heisst=T('Höhe H'), einheit=MM, ueber=0.0)`
-- `richtung: am_fuss.Querrichtung = am_fuss.Querrichtung.STEG`
-- `schub: am_fuss.Schubweg = am_fuss.Schubweg.REIBUNG`
-- `mu: float = bereich(0.2, heisst=T('Reibbeiwert μ'), einheit=EINHEITSLOS, ab=0.0, …`
-- `knagge: str = 'HEB 100'`
-- `l_K: float = bereich(130.0, heisst=T('Länge l_K'), einheit=MM, ueber=0.0)`
-- `a_K: float = bereich(5.0, heisst=T('Kehlnaht a_K'), einheit=MM, ueber=0.0)`
-
-#### StuetzenfussEintrag.mit_knagge
-
-```python
-@property
-def mit_knagge(self) -> bool
-```
-
-#### StuetzenfussEintrag.traeger_der_vorgaben
-
-```python
-def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
-```
-
-#### StuetzenfussEintrag.wahlen
-
-```python
-def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
-```
-
-Mit Profilen, die es gibt ([[opencivil.projekt.verbindung#StuetzenfussEintrag.regeln_der_art|regeln_der_art]]) – die Knagge nur, wo sie V hält.
-
-#### StuetzenfussEintrag.regeln_der_art
-
-```python
-def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
-```
-
-#### StuetzenfussEintrag.laengs_des_stegs
-
-```python
-def laengs_des_stegs(self) -> bool
-```
-
-#### StuetzenfussEintrag.profil_des_stabs
-
-```python
-def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
-```
-
 ### VerbindungEintrag
 
 ```python
@@ -451,8 +377,9 @@ Eine Verbindung – siehe Dateikopf.
 - `stahl_blech: str = materialfeld('baustahl', wirkt=wenn('art', *(a for a in Verbindungsar…`
 - `holz: str = materialfeld('holz', wirkt=wenn('art', Verbindungsart.SCHLITZBLECH, V…`
 - `holz_2: str = materialfeld('holz', wirkt=wenn('art', *Paarung.HOLZ_HOLZ.arten))` – Das zweite Holz: das der Laschen, das, an dem der Stab endet, oder das, worauf er drückt.
-- `stahl_stuetze: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.STUETZENFUS…`
-- `beton: str = materialfeld('beton', wirkt=wenn('art', Verbindungsart.STUETZENFUSS))`
+- `stahl_stuetze: str = materialfeld('baustahl', wirkt=wenn('art', *Paarung.STAHL_BETON.arten…`
+- `beton: str = materialfeld('beton', wirkt=wenn('art', *Paarung.STAHL_BETON.arten))`
+- `betonstahl: str = materialfeld('betonstahl', wirkt=Wenn(({'art': (Verbindungsart.EINSPA…` – Der Betonstahl der Anker, wo sie gerippte Stäbe sind.
 - `fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T('Fahnenblech'))`
 - `stirnplatte: StirnplatteEintrag = teil(StirnplatteEintrag, heisst=T('Kurze Stirnplatte'))`
 - `winkelanschluss: WinkelanschlussEintrag = teil(WinkelanschlussEintrag, heisst=T('Winkelanschluss'))`
@@ -465,6 +392,7 @@ Eine Verbindung – siehe Dateikopf.
 - `holzauflager: HolzauflagerEintrag = teil(HolzauflagerEintrag, heisst=T('Trägerauflager'))`
 - `versatz: VersatzEintrag = teil(VersatzEintrag, heisst=T('Versatz'))`
 - `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
+- `einspannung: EinspannungEintrag = teil(EinspannungEintrag, heisst=T('Eingespannter Stützenfuss'))`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)` – Die von Hand – die aus einem Balkensystem kommen im Aufbau dazu.
 - `von_stabenden: VonStabendenEintrag = teil(VonStabendenEintrag, heisst=T('Aus dem Balkensystem'))`
@@ -563,8 +491,8 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.namen]]
+- [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
-- [[opencivil.stahlprofile.formen]]
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.stahlprofile.winkel]]
 - [[opencivil.verbindungen.arten]]
@@ -572,10 +500,10 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
-- [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.schraube]]
 
 ## Gebraucht von
@@ -587,5 +515,6 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
+- [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.web.verbindungsdaten]]

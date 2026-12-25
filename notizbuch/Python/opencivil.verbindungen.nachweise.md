@@ -1,5 +1,5 @@
 ---
-erzeugt: 58b8690d5bc8
+erzeugt: 0ff89d98e9d6
 art: modul
 tags: [modul]
 ---
@@ -402,6 +402,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise_druck]]
+- [[opencivil.verbindungen.nachweise_einspannung]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_versatz]]

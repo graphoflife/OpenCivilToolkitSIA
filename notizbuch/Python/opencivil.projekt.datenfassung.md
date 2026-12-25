@@ -1,5 +1,5 @@
 ---
-erzeugt: ba9724fd2e32
+erzeugt: 4492537d8cc6
 art: modul
 tags: [modul]
 ---
@@ -423,6 +423,16 @@ def versaetze(roh: Any) -> Tuple[Any, List[str]]
 
 Der Uebergang zum Versatz (2026-12-24): eine Verbindung hat einen Teil fuer
 ihn mehr, der einer alten Datei fehlt.
+
+### einspannung
+
+```python
+def einspannung(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum eingespannten Stuetzenfuss (2026-12-24): eine Verbindung
+hat einen Teil fuer ihn mehr und den Betonstahl der Anker, die einer alten
+Datei fehlen.
 
 ### angegebene_datenfassung
 

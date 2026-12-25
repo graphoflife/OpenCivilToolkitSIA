@@ -16,7 +16,7 @@ an der Oberfläche des Betons, im Grundriss in der Achse.
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING, List
+from typing import TYPE_CHECKING, Callable, List, Sequence
 
 from opencivil.core.sprache import T
 from opencivil.verbindungen.zeichnung import Mass, Punkt, Rolle, Sicht, umriss
@@ -31,7 +31,7 @@ HOCH, DANEBEN, DARUNTER = 130.0, 90.0, 60.0
 
 def bild(f: "Form") -> List[Sicht]:
     """Die Ansicht und darunter der Grundriss."""
-    return [_ansicht(f), _grundriss(f)]
+    return [ansicht(f), grundriss(f, _wirksam)]
 
 
 def _in_v(f: "Form", laengs_des_stegs: float, quer: float):
@@ -45,7 +45,7 @@ def _beton_x(f: "Form") -> float:
     return min(beton / 2.0, platte / 2.0 + DANEBEN)
 
 
-def _ansicht(f: "Form") -> Sicht:
+def ansicht(f: "Form") -> Sicht:
     mm = 1e3
     s = Sicht(T("Ansicht, in der Richtung von V"))
     m = f.stuetze.masse
@@ -95,7 +95,7 @@ def _moertel(f: "Form", s: Sicht, x_p: float, unten: float) -> None:
         s.rechteck(Rolle.MOERTEL, seite, (0.0, unten))
 
 
-def _grundriss(f: "Form") -> Sicht:
+def grundriss(f: "Form", wirksam: Callable[["Form"], Sequence[Sequence[Punkt]]]) -> Sicht:
     mm = 1e3
     s = Sicht(T("Grundriss") if f.c is None else T("Grundriss, mit der Fläche, die drückt"))
     x_p, y_p = (v * mm / 2.0 for v in _in_v(f, f.h_p, f.b_p))
@@ -103,7 +103,8 @@ def _grundriss(f: "Form") -> Sicht:
     s.rechteck(Rolle.BETON, (-_beton_x(f), _beton_x(f)), (-y_b, y_b))
     s.rechteck(Rolle.BLECH, (-x_p, x_p), (-y_p, y_p))
     if f.c is not None:
-        s.flaeche(Rolle.WIRKSAM, _wirksam(f))
+        for punkte in wirksam(f):
+            s.flaeche(Rolle.WIRKSAM, punkte)
     s.flaeche(Rolle.TRAEGER, umriss(f.stuetze.name, 0.0, 0.0, 90 if f.laengs else 0))
     if f.knagge is not None:
         punkte = umriss(f.knagge.name, 0.0, 0.0, 90)
@@ -116,7 +117,7 @@ def _grundriss(f: "Form") -> Sicht:
     return s
 
 
-def _wirksam(f: "Form") -> List[Punkt]:
+def _wirksam(f: "Form") -> List[List[Punkt]]:
     """Der Umriss der wirksamen Fläche, ein breites I."""
     a = f.aufstand(f.c)
     u_s, u = a.l_s / 2.0 * 1e3, (a.l_s / 2.0 + a.d_f) * 1e3
@@ -124,4 +125,4 @@ def _wirksam(f: "Form") -> List[Punkt]:
     viertel = [(u, -v), (u, v), (u_s, v), (u_s, v_s)]
     punkte = [*viertel, *((-x, y) for x, y in reversed(viertel[1:])),
               (-u, -v), (-u_s, -v), (-u_s, -v_s), (u_s, -v_s), (u_s, -v)]
-    return punkte if f.laengs else [(y, x) for x, y in punkte]
+    return [punkte if f.laengs else [(y, x) for x, y in punkte]]

@@ -1107,7 +1107,8 @@ gibt es das Fahnenblech, die kurze Stirnplatte, den Winkelanschluss und den Stab
 an einem Knotenblech (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln und die Bleche aussen mit Bolzen (Stahl–Holz), den
 Laschenstoss, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
-Trägerauflager und den Versatz (Holz–Holz) und den Stützenfuss (Stahl–Beton).
+Trägerauflager und den Versatz (Holz–Holz) und den Stützenfuss, gelenkig und eingespannt
+(Stahl–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
 ein oder nimmt sie, je Kombination der Tragsicherheit, von den Stabenden eines
@@ -1181,8 +1182,16 @@ Fussplatte, darunter Mörtel und Beton, für Druck und eine Querkraft. Die
 Querkraft hält die Reibung mit dem Druck derselben Kombination, oder eine
 Knagge: ein Stück I-Profil unter der Platte, im Beton vergossen. Nachgewiesen
 sind der Druck unter der Fläche, die wirklich drückt – das Bild zeigt sie –,
-die Querkraft und die Kehlnähte an Stütze und Knagge. Zug braucht Anker im
-Beton: dafür fehlt die Norm, der Nachweis bleibt offen und sagt es.
+die Querkraft und die Kehlnähte an Stütze und Knagge. Zug braucht Anker: dafür
+gibt es den eingespannten Stützenfuss.
+
+Der eingespannte Stützenfuss nimmt auch ein Moment um die starke Achse und Zug
+auf: ein Flansch drückt auf den Beton, auf der anderen Seite ziehen Anker. Sie
+sind gerippte Stäbe mit Gewinde, die mit der Bewehrung des Fundaments
+übergreifen, ein Produkt mit seinem Widerstand aus dem Datenblatt oder
+Ankerschrauben – bei diesen ist das Gewinde geprüft, ihr Halt im Beton bleibt
+offen. Nachgewiesen sind der Druck unter dem Flansch, die Anker mit ihrer Länge
+im Beton, die Biegung der Fussplatte, die Querkraft und die Kehlnähte.
 
 Das Fahnenblech nach SIA 263:2013: ein Blech, an
 den Flansch oder den Steg einer Stütze oder an einen Hauptträger geschweisst,

@@ -1,5 +1,5 @@
 ---
-erzeugt: 493dd527a3b1
+erzeugt: bd7686d19b05
 art: modul
 tags: [modul]
 ---
@@ -158,6 +158,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.stuetzmauer]] – eine Stützmauer, wie die Oberfläche sie beschreibt.
 - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
 - [[opencivil.projekt.verbindung]] – Verbindungen, wie die Oberflaeche sie beschreibt.
+- [[opencivil.projekt.verbindung_fuss]] – der Fuss einer Stahlstütze auf Beton, wie die Oberfläche ihn beschreibt.
 - [[opencivil.projekt.verbindung_holz]] – die Verbindungen im Holz, wie die Oberfläche sie beschreibt.
 
 ## Braucht

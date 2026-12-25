@@ -1,10 +1,10 @@
 ---
-erzeugt: d5cbb9f1de5d
+erzeugt: d87ddde22a9f
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 8 Formeln, in der Folge, in der gerechnet wird.
+> 9 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -15,7 +15,8 @@ tags: [thema]
 5. [[Kehlnaht im Schenkelschnitt]]
 6. [[Erfüllungsgrad]]
 7. [[Moment in den Nähten der Flansche]]
-8. [[Querkraft an einem Kontaktstoss]]
+8. [[Kraft je Länge am Flansch einer eingespannten Stütze]]
+9. [[Querkraft an einem Kontaktstoss]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -121,4 +121,10 @@ SAETZE: Dict[str, str] = {
     "Das Holz der Strebe": "The [Holz:sg] of the [Druckstrebe:sg]",
     "Das Holz des Gurts": "The [Holz:sg] of the chord",
     "Wie oft der Gurt eingeschnitten ist": "How many times the chord is cut",
+    "Das Gewinde der Anker": "The thread of the [Ankerschraube:pl]",
+    "Der Betonstahl der Anker": "The [Betonstahl:sg] of the [Ankerschraube:pl]",
+    "Die Festigkeitsklasse der Anker": "The [Festigkeitsklasse:sg] of the [Ankerschraube:pl]",
+    "Im Beton": "In the [Beton:sg]",
+    "Wie die Anker ihren Zug an den Beton abgeben":
+        "How the [Ankerschraube:pl] pass their tension on to the [Beton:sg]",
 }

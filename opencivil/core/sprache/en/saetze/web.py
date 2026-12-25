@@ -606,4 +606,10 @@ SAETZE: Dict[str, str] = {
         "Highlighted is the area that presses: {b} wide and {l} long.",
     "Hervorgehoben ist die Stirn, die drückt. Das Vorholz schert auf {a} ab.":
         "The end face that presses is highlighted. The projection fails in [Schub:sg] over {a}.",
+    "Am meisten Zug bekommen die Anker in «{name}»: {T_Ed} auf einer Seite, {F} je Anker.":
+        (
+            "The [Ankerschraube:pl] get the most tension in “{name}”: {T_Ed} on one side, {F} per "
+            "[Ankerschraube:sg]."),
+    "Hervorgehoben sind die Streifen, die unter den Flanschen drücken: jeder trägt {C}.":
+        "Highlighted are the strips that press under the [Flansch:pl]: each carries {C}.",
 }

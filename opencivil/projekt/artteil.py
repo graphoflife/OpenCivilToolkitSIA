@@ -4,18 +4,36 @@ opencivil/projekt/artteil.py -- was die Masse jeder Art einer Verbindung gemeins
 VERANTWORTUNG:
 :class:`Artteil`: ein Teil des Eintrags einer Verbindung
 (:mod:`opencivil.projekt.verbindung`) unter dem Namen ihrer Art. Er sagt, wo
-ihre Vorgaben stehen, welche Wahlen der Kern bekommt und was nur für sie gilt.
+ihre Vorgaben stehen, welche Wahlen der Kern bekommt und was nur für sie gilt. Dazu die Regel,
+die mehrere Arten teilen: ein Profil braucht einen Steg (:func:`nur_i_profile`).
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Dict, Iterator, Tuple
+from typing import TYPE_CHECKING, Any, Dict, Iterable, Iterator, Tuple
 
+from opencivil.core.sprache import T, ohne_punkt
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.meldung import ProjektFehler
+from opencivil.stahlprofile.formen import I_PROFIL
+from opencivil.stahlprofile.tabelle import profil
 
 if TYPE_CHECKING:
     from opencivil.projekt.verbindung import VerbindungEintrag
+
+
+def nur_i_profile(namen: Iterable[str], wo: str) -> Iterator[ProjektFehler]:
+    """Jedes Profil gibt es, und es hat einen Steg zwischen zwei Flanschen."""
+    for name in namen:
+        try:
+            form = profil(name).form
+        except KeyError as grund:
+            yield ProjektFehler(ohne_punkt(grund.args[0]), wo=wo, falsch=True)
+            continue
+        if form is not I_PROFIL:
+            yield ProjektFehler(T("{profil} ist kein I-Profil – dieser Anschluss braucht einen "
+                                  "Steg zwischen zwei Flanschen", profil=name), wo=wo,
+                                falsch=True)
 
 
 class Artteil(Beschreibung):

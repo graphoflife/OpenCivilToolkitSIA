@@ -7,6 +7,44 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Die Knöpfe der Apps sind immer quadratisch
+
+Vorher teilten sich immer vier Knöpfe die linke Tafel: zog man sie breiter,
+wurden sie zu flachen Rechtecken. Jetzt misst jeder 63 × 63 px, und eine
+breitere Tafel nimmt mehr je Reihe auf (Benutzer, 2026-12-25). Wie sie sich
+öffnet, sind es weiterhin vier; bei 420 px fünf, bei 200 px zwei. Eine feste
+Grösse statt einer, die den Rest der Reihe füllt: sonst wüchsen und schrumpften
+die Knöpfe beim Ziehen bei jeder neuen Spalte.
+Drei lange Namen, die auf Französisch und Italienisch über den Rand ragten, haben
+jetzt eine Trennstelle oder sind kürzer («Piastre in c.a.»).
+
+---
+
+## 2026-12-25 · Verbindungen, sechster Teil a) – der eingespannte Stützenfuss
+
+Eine Stahlstütze mit einem Moment am Fuss: ein Flansch drückt, auf der anderen
+Seite ziehen Anker. Beispiel: HEB 200 auf einer Platte 400 × 300 × 30 mm,
+N = −400 kN und M = 100 kNm. Die Anker einer Seite ziehen 260 kN, unter dem
+anderen Flansch drücken 660 kN; der Beton trüge 753 kN, die Platte aber ist mit
+30 mm zu dünn: sie trägt 10 statt 13 kNm.
+
+Warum so gebaut:
+
+- **Drei Arten Anker, drei Antworten.** Ein gerippter Stab liegt neben einem
+  Stab der Bewehrung: das ist ein Übergreifungsstoss, und den regelt SIA 262.
+  Ein Produkt bringt seinen Widerstand mit. Bei einer Ankerschraube mit Kopf
+  sagt keine Norm im Ordner, was sie aus dem Beton reisst: ihr Gewinde ist
+  geprüft, der Rest bleibt offen.
+- **Verankert wird die Fliessgrenze,** nicht der Zug, der wirkt. Darum hängt die
+  Länge im Beton nicht am Moment.
+- **Die Unterart eines Stützenfusses.** Mörtel, Beton, Reibung, Knagge und Bild
+  sind dieselben; neu sind die Anker, das Kräftepaar und die Biegung der Platte.
+- **Was nicht passt, steht rot da** und rechnet nicht: Anker im Flansch, breiter
+  als er, zu nah am Rand oder länger, als der Beton hoch ist.
+- **Datenfassung 31:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-24 · Verbindungen, fünfter Teil e) – der Versatz
 
 Eine Strebe drückt in einem Einschnitt auf einen Gurt, einfach oder doppelt.

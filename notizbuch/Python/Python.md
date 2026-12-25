@@ -1,5 +1,5 @@
 ---
-erzeugt: 1f5b79930681
+erzeugt: 8a8109867aa0
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -414,6 +414,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.stuetzmauer]] – eine Stützmauer, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
     - [[opencivil.projekt.verbindung]] – Verbindungen, wie die Oberflaeche sie beschreibt.
+    - [[opencivil.projekt.verbindung_fuss]] – der Fuss einer Stahlstütze auf Beton, wie die Oberfläche ihn beschreibt.
     - [[opencivil.projekt.verbindung_holz]] – die Verbindungen im Holz, wie die Oberfläche sie beschreibt.
 - [[opencivil.querschnitt]] – die Querschnitte: die Platte und der gezeichnete.
     - [[opencivil.querschnitt.abtrennen]] – was ein Schnitt vom Querschnitt abtrennt.
@@ -501,6 +502,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.aussenbleche]] – ein Holz zwischen zwei Blechen, mit Bolzen.
       - [[opencivil.verbindungen.arten.druck]] – was Verbindungen teilen, in denen Holz auf Holz drückt.
       - [[opencivil.verbindungen.arten.druck_bild]] – Ansicht und Schnitt, wo Holz auf Holz drückt.
+      - [[opencivil.verbindungen.arten.einspannung]] – eine Stahlstütze, im Beton eingespannt.
+      - [[opencivil.verbindungen.arten.einspannung_bild]] – Ansicht und Grundriss eines eingespannten Stützenfusses.
       - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
       - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
       - [[opencivil.verbindungen.arten.gekreuzt]] – zwei Hölzer kreuzen sich, mit Bolzen verbunden.
@@ -526,10 +529,12 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.bausteine]] – woraus eine Verbindung für ihre Nachweise besteht.
     - [[opencivil.verbindungen.bauteil]] – eine Verbindung im Rechenwerk.
     - [[opencivil.verbindungen.druckstoss]] – woraus ein Druckstoss zweier Hölzer für seine Nachweise besteht.
+    - [[opencivil.verbindungen.einspannung]] – woraus ein eingespannter Stützenfuss für seine Nachweise besteht.
     - [[opencivil.verbindungen.fuss]] – woraus der Fuss einer Stahlstütze auf Beton für seine Nachweise besteht.
     - [[opencivil.verbindungen.gruppe]] – ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.
     - [[opencivil.verbindungen.hilfe]] – die Hilfe je Kapitel der Maske einer Verbindung.
   - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
+      - [[opencivil.verbindungen.mittel.anker]] – Anker im Beton, die eine Fussplatte auf Zug halten.
       - [[opencivil.verbindungen.mittel.holz_an_holz]] – Stifte, die nur durch Holz gehen (SIA 265:2012).
       - [[opencivil.verbindungen.mittel.kehlnaht]] – was eine Kehlnaht trägt.
       - [[opencivil.verbindungen.mittel.kerbe]] – ein Träger aus Holz, am Auflager ausgeklinkt.
@@ -539,6 +544,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.mittel.versatz]] – eine Strebe, die in einem Einschnitt auf einen Gurt drückt.
     - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
     - [[opencivil.verbindungen.nachweise_druck]] – die Nachweise, wo Holz auf Holz drückt (SIA 265:2012).
+    - [[opencivil.verbindungen.nachweise_einspannung]] – die Nachweise am eingespannten Fuss einer Stahlstütze.
     - [[opencivil.verbindungen.nachweise_fuss]] – die Nachweise am Fuss einer Stahlstütze auf Beton.
     - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).
     - [[opencivil.verbindungen.nachweise_versatz]] – die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).

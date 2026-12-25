@@ -1,65 +1,102 @@
 /**
- * vb_stuetzenfuss.js -- die Kacheln eines Stützenfusses: die Stütze, die
- * Fussplatte mit ihrer Naht, Mörtel und Beton, und was die Querkraft hält --
- * die Reibung oder eine Knagge mit ihrem Profil.
+ * vb_stuetzenfuss.js -- die Kacheln eines Stützenfusses, gelenkig oder
+ * eingespannt: die Stütze, die Fussplatte mit ihrer Naht, am eingespannten die
+ * Anker, Mörtel und Beton, und was die Querkraft hält -- die Reibung oder eine
+ * Knagge mit ihrem Profil.
  *
  * Felder, Gruppen und Zeichen kommen aus dem Kern (`katalog.vorgaben`,
- * opencivil/verbindungen/arten/stuetzenfuss.py).
+ * opencivil/verbindungen/arten/stuetzenfuss.py und einspannung.py).
  */
 
 import { karte, materialwahl, wahlBlock } from './bausteine.js';
 import { gruppenkapitel, standOhne } from './kapitel.js';
 import { eingabegruppen } from './maske.js';
 import { t } from './sprache.js';
-import { hilfeVon, profilZeilen, schalter } from './vb_maske.js';
+import { datenblatt, hilfeVon, profilZeilen, schalter } from './vb_maske.js';
+
+const kurztext = (s) => `${s.stuetze}, ${s.h_p} × ${s.b_p} × ${s.t}`;
 
 /** Die Stütze und ihre Platte in der Liste links: «HEB 200, 300 × 300 × 25». */
-export function stuetzenfussKurztext(e) {
-  const s = e.stuetzenfuss;
-  return `${s.stuetze}, ${s.h_p} × ${s.b_p} × ${s.t}`;
-}
+export const stuetzenfussKurztext = (e) => kurztext(e.stuetzenfuss);
+export const einspannungKurztext = (e) => kurztext(e.einspannung);
 
-/** Die Kacheln, in der Folge, in der man einen Stützenfuss entwirft. */
-export function stuetzenfussKacheln(e, aendern) {
-  const amFuss = (veraenderer) => aendern((x) => veraenderer(x.stuetzenfuss));
-  const s = e.stuetzenfuss;
-  const setzen = (schluessel) => (w) => amFuss((x) => { x[schluessel] = w; });
-  const fuss = eingabegruppen('stuetzenfuss', s, amFuss);
+/** Was beide teilen: ihre Gruppen, das Setzen eines Felds, die Materialien und die gleichen Kacheln. */
+function amFuss(art, e, aendern) {
+  const s = e[art];
+  const amTeil = (veraenderer) => aendern((x) => veraenderer(x[art]));
+  const setzen = (schluessel) => (w) => amTeil((x) => { x[schluessel] = w; });
+  const gruppen = eingabegruppen(art, s, amTeil);
+  const hilfe = (kapitel) => hilfeVon(art, kapitel);
   const material = (schluessel, text, titel) => materialwahl('verbindung', e, schluessel, {
     text, titel, setzen: (w) => aendern((x) => { x[schluessel] = w; }),
   });
   const stuetze = material('stahl_stuetze', t('Baustahl'), t('Der Stahl der Stütze'));
   const platte = material('stahl_blech', t('Baustahl'), t('Der Stahl der Fussplatte und der Knagge'));
   const beton = material('beton', t('Beton'), t('Der Beton unter der Stütze'));
-  const hilfe = (kapitel) => hilfeVon('stuetzenfuss', kapitel);
-  const kacheln = [
-    {
+  return {
+    s, setzen, gruppen, hilfe, material,
+    stuetze: () => ({
       schluessel: 'vb-stuetze', name: t('Stütze'), titel: t('Stütze'), hilfe: null,
       inhalt: () => [karte('', [...profilZeilen(s.stuetze, setzen('stuetze')), stuetze.zeile])],
       stand: () => standOhne({ an: true, text: s.stuetze }, stuetze.fehlt),
-    },
-    gruppenkapitel(fuss, 'Fussplatte', {
-      zeichen: 'vb-fussplatte', hilfe: hilfe('platte'), werte: ['h_p', 'b_p', 't'], fehlt: platte.fehlt,
-      vor: [
-        platte.zeile,
-        wahlBlock(t('Druck in die Platte'), schalter('druckwege', s.druckweg, setzen('druckweg'),
-          t('Wie der Druck der Stütze in die Fussplatte geht'))),
-      ],
     }),
-    gruppenkapitel(fuss, 'Mörtel und Beton', {
+    platte: (...wahlen) => gruppenkapitel(gruppen, 'Fussplatte', {
+      zeichen: 'vb-fussplatte', hilfe: hilfe('platte'), werte: ['h_p', 'b_p', 't'], fehlt: platte.fehlt,
+      vor: [platte.zeile, ...wahlen],
+    }),
+    beton: () => gruppenkapitel(gruppen, 'Mörtel und Beton', {
       zeichen: 'vb-beton', hilfe: hilfe('beton'), werte: ['t_m', 'H'], fehlt: beton.fehlt, vor: [beton.zeile],
     }),
-    gruppenkapitel(fuss, 'Querkraft am Fuss', {
+    schub: (...wahlen) => gruppenkapitel(gruppen, 'Querkraft am Fuss', {
       zeichen: 'vb-schub', hilfe: hilfe('schub'), wort: s.schub === 'knagge' ? s.knagge : t('Reibung'), werte: ['mu', 'l_K'],
       vor: [
-        wahlBlock(t('Richtung von V'), schalter('querrichtungen', s.richtung, setzen('richtung'),
-          t('In welcher Richtung die Querkraft wirkt'))),
+        ...wahlen,
         wahlBlock(t('Was V hält'), schalter('schubwege', s.schub, setzen('schub'),
           t('Wie die Querkraft in den Beton kommt'))),
         ...(s.schub === 'knagge' ? profilZeilen(s.knagge, setzen('knagge')) : []),
       ],
     }),
+  };
+}
+
+/** Die Kacheln, in der Folge, in der man einen Stützenfuss entwirft. */
+export function stuetzenfussKacheln(e, aendern) {
+  const { s, setzen, gruppen, stuetze, platte, beton, schub } = amFuss('stuetzenfuss', e, aendern);
+  const kacheln = [
+    stuetze(),
+    platte(wahlBlock(t('Druck in die Platte'), schalter('druckwege', s.druckweg, setzen('druckweg'),
+      t('Wie der Druck der Stütze in die Fussplatte geht')))),
+    beton(),
+    schub(wahlBlock(t('Richtung von V'), schalter('querrichtungen', s.richtung, setzen('richtung'),
+      t('In welcher Richtung die Querkraft wirkt')))),
   ];
-  fuss.vollstaendig();
+  gruppen.vollstaendig();
+  return kacheln;
+}
+
+/** Dieselben am eingespannten Fuss, dazu die Anker. */
+export function einspannungKacheln(e, aendern) {
+  const { s, setzen, gruppen, hilfe, material, stuetze, platte, beton, schub } = amFuss('einspannung', e, aendern);
+  const stab = s.verankerung === 'stoss'
+    ? material('betonstahl', t('Betonstahl'), t('Der Betonstahl der Anker')) : null;
+  const kacheln = [
+    stuetze(),
+    platte(),
+    gruppenkapitel(gruppen, 'Anker', {
+      zeichen: 'vb-anker', hilfe: hilfe('anker'), wort: s.groesse, werte: ['n_A', 'l_v', 'N_A'], fehlt: stab?.fehlt,
+      vor: [
+        wahlBlock(t('Im Beton'), schalter('verankerungen', s.verankerung, setzen('verankerung'),
+          t('Wie die Anker ihren Zug an den Beton abgeben'))),
+        stab?.zeile,
+        wahlBlock(t('Gewinde'), schalter('groessen', s.groesse, setzen('groesse'), t('Das Gewinde der Anker'))),
+        s.verankerung === 'kopf' ? wahlBlock(t('Festigkeitsklasse'), schalter('klassen', s.klasse, setzen('klasse'),
+          t('Die Festigkeitsklasse der Anker'))) : null,
+      ],
+      nach: [s.verankerung === 'produkt' ? datenblatt(s, setzen('datenblatt')) : null],
+    }),
+    beton(),
+    schub(),
+  ];
+  gruppen.vollstaendig();
   return kacheln;
 }

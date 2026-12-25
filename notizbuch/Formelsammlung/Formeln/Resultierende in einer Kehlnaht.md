@@ -1,5 +1,5 @@
 ---
-erzeugt: 0091e9fd8d8f
+erzeugt: 3a1457e525ec
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 6.3.2.1"
@@ -31,6 +31,7 @@ $$
 ## Im Code
 
 - [[opencivil.verbindungen.nachweise#Kehlnaht.fall|Kehlnaht.fall]]
+- [[opencivil.verbindungen.nachweise_einspannung#Einspannnaht|Einspannnaht._stuetze]]
 - [[opencivil.verbindungen.nachweise_fuss#Fussnaht|Fussnaht._stuetze]]
 
 ## Themen

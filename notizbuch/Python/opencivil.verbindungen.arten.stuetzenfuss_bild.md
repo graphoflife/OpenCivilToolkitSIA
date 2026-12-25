@@ -1,5 +1,5 @@
 ---
-erzeugt: 0e5b14004a48
+erzeugt: a1fba254addc
 art: modul
 tags: [modul]
 ---
@@ -47,6 +47,12 @@ def _beton_x(f: 'Form') -> float
 
 Wie weit der Beton im Bild neben die Achse reicht, in der Richtung von V.
 
+### ansicht
+
+```python
+def ansicht(f: 'Form') -> Sicht
+```
+
 ### _naehte
 
 ```python
@@ -63,10 +69,16 @@ def _moertel(f: 'Form', s: Sicht, x_p: float, unten: float) -> None
 
 Die Fuge unter der Platte, mit einer Lücke für die Knagge, die durch sie geht.
 
+### grundriss
+
+```python
+def grundriss(f: 'Form', wirksam: Callable[['Form'], Sequence[Sequence[Punkt]]]) -> Sicht
+```
+
 ### _wirksam
 
 ```python
-def _wirksam(f: 'Form') -> List[Punkt]
+def _wirksam(f: 'Form') -> List[List[Punkt]]
 ```
 
 Der Umriss der wirksamen Fläche, ein breites I.
@@ -80,4 +92,5 @@ Der Umriss der wirksamen Fläche, ein breites I.
 
 ## Gebraucht von
 
+- [[opencivil.verbindungen.arten.einspannung_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]

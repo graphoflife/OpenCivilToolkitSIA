@@ -471,7 +471,8 @@ class Baukasten:
         ``art="schwelle"`` eine Stütze auf einer Schwelle aus ``holz_2``, mit
         ``art="holzauflager"`` ein Träger auf einem Unterzug oder einer Stütze, mit
         ``art="versatz"`` eine Strebe auf einem Gurt aus ``holz_2``, mit
-        ``art="stuetzenfuss"`` eine Stahlstütze auf ``beton``. Die Masse
+        ``art="stuetzenfuss"`` eine Stahlstütze auf ``beton``, mit
+        ``art="einspannung"`` eine mit Ankern aus ``betonstahl``. Die Masse
         einer Art gehen unter ihrem Namen an den Eintrag:
         ``fahnenblech={"t": 10.0, "schrauben": {"reihen": 3}}``,
         ``schlitzblech={"b": 160.0, "stabduebel": {"spalten": 4}}`` oder

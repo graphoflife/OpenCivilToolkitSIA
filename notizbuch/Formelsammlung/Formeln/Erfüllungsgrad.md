@@ -1,5 +1,5 @@
 ---
-erzeugt: f7cbfec7c77f
+erzeugt: 64e2111f75b3
 art: formel
 tags: [formel]
 ---
@@ -102,6 +102,9 @@ $$
 - [[Querkraft an der Ausklinkung]]
 - [[Druck am Versatz]]
 - [[Gurt am Versatz]]
+- [[Druck unter dem Flansch]]
+- [[Anker auf Zug]]
+- [[Biegung der Fussplatte]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

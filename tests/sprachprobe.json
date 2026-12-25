@@ -168,6 +168,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder einspannung": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder einwirkungsfall": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -835,6 +839,7 @@
   "opencivil/stabwerk/art.py": 10,
   "opencivil/stabwerk/querschnitte.py": 24,
   "opencivil/stahlprofile/formen.py": 11,
+  "opencivil/verbindungen/mittel/anker.py": 2,
   "opencivil/verbindungen/mittel/holz_an_holz.py": 4,
   "opencivil/verbindungen/nachweise.py": 2,
   "opencivil/web/anfrage.py": 2,
@@ -865,7 +870,7 @@
   "web/js/vb_knotenblech.js": 4,
   "web/js/vb_maske.js": 1,
   "web/js/vb_stirnplatte.js": 3,
-  "web/js/vb_stuetzenfuss.js": 3,
+  "web/js/vb_stuetzenfuss.js": 4,
   "web/js/vb_winkelanschluss.js": 3
  }
 }

@@ -589,13 +589,6 @@ SAETZE: Dict[str, str] = {
         "The [Kehlnaht:sg] all around carries the whole compression",
     "Die Knagge geht durch den ganzen Beton: l_K muss weniger als {bis:.0f} mm sein.":
         "The [Knagge:sg] goes through the whole [Beton:sg]: l_K must be less than {bis:.0f} mm.",
-    (
-        "Die Knagge gibt V tiefer ab, als es ankommt. Das Moment daraus hält dieser Druck nicht im"
-        " Gleichgewicht: es bräuchte Anker auf Zug, und die sind hier nicht geprüft."):
-        (
-            "The [Knagge:sg] releases V lower down than it arrives. This compression does not "
-            "balance the resulting [Moment:sg]: anchor [Schraube:pl] in tension would be needed, "
-            "and they are not verified here."),
     "Die Knagge steckt ganz im Mörtel: l_K muss mehr als {ab:.0f} mm sein.":
         "The [Knagge:sg] lies entirely in the [Mörtel:sg]: l_K must be more than {ab:.0f} mm.",
     "Die Knagge {profil} hat mit ihrer Naht unter der Fussplatte keinen Platz.":
@@ -730,12 +723,6 @@ SAETZE: Dict[str, str] = {
     "Wie weit der Druck neben die Mitte rückt": "How far the compression moves off the centre",
     "Wirksame Breite der Knagge": "Effective width of the [Knagge:sg]",
     (
-        "Zug am Fuss braucht Anker. Was sie im Beton halten, sagen SIA 262 und SIA 263 nicht "
-        "({stelle}): das ist hier nicht geprüft."):
-        (
-            "Tension at the base needs anchor [Schraube:pl]. SIA 262 and SIA 263 do not say what "
-            "they hold in the [Beton:sg] ({stelle}): that is not verified here."),
-    (
         "das Ende der Stütze muss eben aufliegen; die Naht hält dann V, mindestens aber 2.5 % des "
         "Drucks quer dazu"):
         (
@@ -755,12 +742,6 @@ SAETZE: Dict[str, str] = {
             "the [Knagge:sg] releases V lower down than it arrives. The compression therefore "
             "moves a little off the centre; if it is too small for that, anchor [Schraube:pl] are "
             "needed"),
-    (
-        "die Normalkraft, Druck ist negativ. Zug braucht Anker im Beton: das prüft die App nicht "
-        "und sagt es"):
-        (
-            "the [Normalkraft:sg], compression is negative. Tension needs anchor [Schraube:pl] in "
-            "the [Beton:sg]: the app does not verify that and says so"),
     (
         "eine dünne Platte biegt sich neben Flansch und Steg weg und drückt dort nicht: je dicker,"
         " desto grösser die Fläche, die trägt"):
@@ -2202,4 +2183,291 @@ SAETZE: Dict[str, str] = {
         (
             "the end face halves the obtuse inclination between [Druckstrebe:sg] and chord: this "
             "way it presses on both pieces equally inclined"),
+    "Ab der Oberfläche, neben der Bewehrung des Fundaments; ein Haken zählt nicht":
+        (
+            "From the surface, next to the [Bewehrung:sg] of the [Fundament:sg]; a hook does not "
+            "count"),
+    "Abstand der Anker": "Spacing of the [Ankerschraube:pl]",
+    "Abstand der Anker untereinander, längs des Flanschs":
+        "Spacing of the [Ankerschraube:pl] from each other, along the [Flansch:sg]",
+    "Abstand der Anker vom Rand der Platte, in der Richtung des Stegs":
+        (
+            "Distance of the [Ankerschraube:pl] from the [Rand:sg] of the [Fussplatte:sg], in the "
+            "direction of the [Steg:sg]"),
+    "Abstand vom Rand": "Distance from the [Rand:sg]",
+    "Abstand zur Bewehrung": "Distance to the [Bewehrung:sg]",
+    "Als Bemessungswert, für Stahl und Beton, mit diesen Abständen und Rändern":
+        (
+            "As [Bemessungswert:a], for the steel and the [Beton:sg], with these spacings and "
+            "[Rand:pl]"),
+    "Am Flansch, auf der Seite der Anker.":
+        "At the [Flansch:sg], on the side of the [Ankerschraube:pl].",
+    "Am stärker belasteten Flansch zusammen": "Together at the more heavily loaded [Flansch:sg]",
+    "Anker auf Zug": "[Ankerschraube:Pl] in tension",
+    "Anker je Seite der Stütze": "[Ankerschraube:Pl] per side of the [Stütze:sg]",
+    "Ankerschraube": "[Ankerschraube:Sg]",
+    "Auf der anderen Seite stehen gleich viele": "There are just as many on the other side",
+    "Beide Flansche drücken, der eine mehr.": "Both [Flansch:pl] press, one of them more.",
+    "Beide Flansche drücken: Die Anker bekommen keinen Zug.":
+        "Both [Flansch:pl] press: the [Ankerschraube:pl] get no tension.",
+    (
+        "Biegesteif: eine Fussplatte auf Mörtel, mit Ankern auf beiden Seiten der Stütze, für "
+        "Druck, Zug, Querkraft und Moment"):
+        (
+            "Rigid: [Fussplatte:a] on [Mörtel:sg], with [Ankerschraube:pl] on both sides of the "
+            "[Stütze:sg], for compression, tension, [Querkraft:sg] and [Moment:sg]"),
+    "Biegung der Fussplatte": "[Biegung:Sg] of the [Fussplatte:sg]",
+    "Breite der Platte, die den Zug zum Flansch trägt: je Anker unter 45°":
+        (
+            "Width of the [Fussplatte:sg] that carries the tension to the [Flansch:sg]: at 45° for"
+            " each [Ankerschraube:sg]"),
+    (
+        "Das Gewinde hält. Was eine Ankerschraube aus dem Beton reisst, sagen SIA 262 und SIA 263 "
+        "nicht ({stelle}): das ist hier nicht geprüft."):
+        (
+            "The thread holds. What pulls [Ankerschraube:a] out of the [Beton:sg] is not covered "
+            "by SIA 262 and SIA 263 ({stelle}): this is not checked here."),
+    "Die Anker gehen durch den ganzen Beton: l_v muss weniger als {bis:.0f} mm sein.":
+        (
+            "The [Ankerschraube:pl] go through the entire [Beton:sg]: l_v must be less than "
+            "{bis:.0f} mm."),
+    (
+        "Die Anker sind gerippte Stäbe aus {stahl} mit geschnittenem Gewinde. Verankert wird ihre "
+        "Fliessgrenze, nicht nur der Zug, der wirkt: der Stahl gibt so vor dem Beton nach "
+        "({stelle})."):
+        (
+            "The [Ankerschraube:pl] are ribbed bars made of {stahl} with a cut thread. Their "
+            "[Fliessgrenze:sg] is anchored, not only the tension that acts: this way the steel "
+            "yields before the [Beton:sg] ({stelle})."),
+    (
+        "Die Anker stehen breiter als der Flansch: bei {n} je Seite darf p_A höchstens {bis:.0f} "
+        "mm sein."):
+        (
+            "The [Ankerschraube:pl] stand wider than the [Flansch:sg]: with {n} per side, p_A may "
+            "be at most {bis:.0f} mm."),
+    "Die Anker stehen zu nah am Rand der Platte: b_p muss mindestens {ab:.0f} mm sein.":
+        (
+            "The [Ankerschraube:pl] are too close to the [Rand:sg] of the [Fussplatte:sg]: b_p "
+            "must be at least {ab:.0f} mm."),
+    (
+        "Die Anker stehen zu nah: {zeichen} muss für {groesse} mindestens {ab:.0f} mm sein "
+        "({stelle})."):
+        (
+            "The [Ankerschraube:pl] are too close: {zeichen} must be at least {ab:.0f} mm for "
+            "{groesse} ({stelle})."),
+    (
+        "Die Knagge gibt V tiefer ab, als es ankommt. Das Moment daraus hält dieser Druck nicht im"
+        " Gleichgewicht: es bräuchte Anker auf Zug, und die sind hier nicht geprüft. Dafür gibt es"
+        " den eingespannten Stützenfuss."):
+        (
+            "The [Knagge:sg] passes V on lower down than it arrives. This compression does not "
+            "balance the resulting [Moment:sg]: [Ankerschraube:pl] in tension would be needed, and"
+            " they are not checked here. For that there is the fixed [Stützenfuss:sg]."),
+    "Die Knagge {profil} stösst an die Anker.":
+        "The [Knagge:sg] {profil} collides with the [Ankerschraube:pl].",
+    (
+        "Die Platte hält die Anker allein, als Kragarm ab dem Flansch. Ihr Rand muss sich dafür "
+        "nicht abstützen: darum keine Hebelkräfte in den Ankern."):
+        (
+            "The [Fussplatte:sg] holds the [Ankerschraube:pl] on its own, as [Kragarm:a] from the "
+            "[Flansch:sg]. Its [Rand:sg] need not rest on anything for this: hence no prying "
+            "forces in the [Ankerschraube:pl]."),
+    (
+        "Die Querbewehrung am Stoss der Anker ({stelle}), und wie das Fundament ihren Zug "
+        "weiterträgt."):
+        (
+            "The transverse [Bewehrung:sg] at the splice of the [Ankerschraube:pl] ({stelle}), and"
+            " how the [Fundament:sg] carries their tension onwards."),
+    "Die Stäbe liegen auseinander: um ihren Achsabstand länger":
+        "The bars lie apart: longer by the distance between their [Achse:pl]",
+    "Die ganze Platte hebt ab: Unter ihr drückt nichts.":
+        "The whole [Fussplatte:sg] lifts off: nothing presses under it.",
+    "Druck unter dem Flansch": "Compression under the [Flansch:sg]",
+    "Druck unter dem Flansch, im Gleichgewicht mit den Ankern":
+        "Compression under the [Flansch:sg], in [Gleichgewicht:sg] with the [Ankerschraube:pl]",
+    "Druck unter dem stärker belasteten Flansch":
+        "Compression under the more heavily loaded [Flansch:sg]",
+    "C am Flansch [kN]": "C at the [Flansch:sg] [kN]",
+    "Durchmesser des gerippten Stabs": "Diameter of the ribbed bar",
+    "Ein Betonstahl mit Gewinde, der mit der Bewehrung des Fundaments übergreift":
+        (
+            "[Betonstahl:A] bar with a thread that laps with the [Bewehrung:sg] of the "
+            "[Fundament:sg]"),
+    "Ein Flansch drückt, auf der anderen Seite ziehen die Anker.":
+        "One [Flansch:sg] presses, on the other side the [Ankerschraube:pl] pull.",
+    "Ein Gewinde {groesse} passt nicht auf einen Stab ⌀{D:.0f}: er muss mindestens so dick sein.":
+        "A thread {groesse} does not fit on a bar ⌀{D:.0f}: the bar must be at least as thick.",
+    "Ein Moment um die schwache Achse und eine Querkraft längs der Flansche.":
+        "[Moment:A] about the weak [Achse:sg] and [Querkraft:a] along the [Flansch:pl].",
+    "Ein Produkt mit seinem Widerstand im Beton, als Bemessungswert vom Hersteller":
+        (
+            "A product with its [Widerstand:sg] in the [Beton:sg], as [Bemessungswert:a] from the "
+            "manufacturer"),
+    "Gerippter Stab": "Ribbed bar",
+    "Gewinde des Ankers": "Thread of the [Ankerschraube:sg]",
+    "Kraft je Länge an einem Flansch, aus dem Moment":
+        "Force per length at one [Flansch:sg], from the [Moment:sg]",
+    "Lichter Abstand der Anker zu den Stäben im Fundament":
+        "Clear distance of the [Ankerschraube:pl] to the bars in the [Fundament:sg]",
+    "Lichter Abstand der Stösse, der Stab des Fundaments gleich dick":
+        "Clear distance between the splices, the bar of the [Fundament:sg] equally thick",
+    "Länge der Anker im Beton": "Length of the [Ankerschraube:pl] in the [Beton:sg]",
+    "Länge der Anker im Beton, gerade":
+        "Length of the [Ankerschraube:pl] in the [Beton:sg], straight",
+    "Länge im Beton": "Length in the [Beton:sg]",
+    "Längs des Flanschs": "Along the [Flansch:sg]",
+    "M unter der Platte [kNm]": "M under the [Fussplatte:sg] [kNm]",
+    "Moment in der Platte am Flansch": "[Moment:Sg] in the [Fussplatte:sg] at the [Flansch:sg]",
+    "Moment unter der Platte, mit dem der Knagge":
+        "[Moment:Sg] under the [Fussplatte:sg], including that of the [Knagge:sg]",
+    "Moment, das die Platte plastisch trägt":
+        "[Moment:Sg] that the [Fussplatte:sg] carries plastically",
+    (
+        "N und M gehen als Kräftepaar in den Beton: Druck unter einem Flansch, Zug in den Ankern "
+        "der anderen Seite. Was unter dem Steg drückt, zählt nicht."):
+        (
+            "N and M go into the [Beton:sg] as a couple: compression under one [Flansch:sg], "
+            "tension in the [Ankerschraube:pl] on the other side. What presses under the [Steg:sg]"
+            " does not count."),
+    "Nach Datenblatt": "According to data sheet",
+    "Nach dem Datenblatt des Ankers.": "According to the data sheet of the [Ankerschraube:sg].",
+    "Naht am Flansch der Stütze": "[Naht:Sg] at the [Flansch:sg] of the [Stütze:sg]",
+    "Naht am Steg der Stütze": "[Naht:Sg] at the [Steg:sg] of the [Stütze:sg]",
+    (
+        "Neben den Ankern bleibt kein Platz für die Stäbe des Fundaments: p_A muss mehr als "
+        "{ab:.0f} mm sein."):
+        (
+            "There is no room next to the [Ankerschraube:pl] for the bars of the [Fundament:sg]: "
+            "p_A must be more than {ab:.0f} mm."),
+    "Null, wo sie sich berühren; über 50 mm oder 4 · Ø wird der Stoss länger":
+        "Zero where they touch; beyond 50 mm or 4 · Ø the splice gets longer",
+    "Nötige gegen vorhandene Länge im Beton": "Required versus available length in the [Beton:sg]",
+    "Ob der Widerstand aus dem Datenblatt für diese Abstände, Ränder und diesen Beton gilt.":
+        (
+            "Whether the [Widerstand:sg] from the data sheet applies to these spacings, [Rand:pl] "
+            "and this [Beton:sg]."),
+    "Resultierende je Länge am Steg": "Resultant per length at the [Steg:sg]",
+    "Stosslänge mit der Bewehrung des Fundaments":
+        "Lap length with the [Bewehrung:sg] of the [Fundament:sg]",
+    "Unter dem Gewinde, mindestens so dick wie dieses": "Below the thread, at least as thick as it",
+    "Von der Achse der Stütze zu den Ankern":
+        "From the [Achse:sg] of the [Stütze:sg] to the [Ankerschraube:pl]",
+    "Von der Achse der Stütze zur Mitte des Drucks":
+        "From the [Achse:sg] of the [Stütze:sg] to the centre of the compression",
+    "Was das Gewinde eines Ankers trägt": "What the thread of [Ankerschraube:a] carries",
+    "Was der Streifen unter einem Flansch trägt": "What the strip under one [Flansch:sg] carries",
+    "Widerstand der Anker nach: {quelle}.":
+        "[Widerstand:Sg] of the [Ankerschraube:pl] according to: {quelle}.",
+    "Widerstand je Anker": "[Widerstand:Sg] per [Ankerschraube:sg]",
+    "Wie weit sich der Fuss verdreht: ganz starr ist er nie.":
+        "How far the base rotates: it is never perfectly rigid.",
+    (
+        "Zug am Fuss braucht Anker, und die sind hier nicht geprüft: Dafür gibt es den "
+        "eingespannten Stützenfuss."):
+        (
+            "Tension at the base needs [Ankerschraube:pl], and they are not checked here: for that"
+            " there is the fixed [Stützenfuss:sg]."),
+    "Zug der Anker auf einer Seite, mit dem Zug der Stütze":
+        "Tension of the [Ankerschraube:pl] on one side, with the tension of the [Stütze:sg]",
+    "Zug der Anker auf einer Seite: was der Druck der Stütze nicht hält":
+        (
+            "Tension of the [Ankerschraube:pl] on one side: what the compression of the "
+            "[Stütze:sg] does not hold"),
+    "T der Anker [kN]": "T of the [Ankerschraube:pl] [kN]",
+    "Zug einer Ankerreihe: die Stütze zieht, und unter ihr drückt nichts":
+        (
+            "Tension of one row of [Ankerschraube:pl]: the [Stütze:sg] pulls, and nothing presses "
+            "under it"),
+    "Zug gegen Widerstand": "Tension versus [Widerstand:sg]",
+    "Zug je Anker": "Tension per [Ankerschraube:sg]",
+    "Zugfestigkeit des Betonstahls, mindestens":
+        "[Zugfestigkeit:Sg] of the [Betonstahl:sg], at least",
+    "Zugwiderstand je Anker nach Datenblatt":
+        "Tension [Widerstand:sg] per [Ankerschraube:sg] according to the data sheet",
+    "Zum Widerstand der Anker fehlt noch, woher er kommt.":
+        "For the [Widerstand:sg] of the [Ankerschraube:pl], its source is still missing.",
+    (
+        "Zwischen Flansch und Ankern ist zu wenig Platz: e_A darf höchstens {bis:.0f} mm sein, "
+        "oder die Platte wird länger."):
+        (
+            "There is too little room between the [Flansch:sg] and the [Ankerschraube:pl]: e_A may"
+            " be at most {bis:.0f} mm, or the [Fussplatte:sg] gets longer."),
+    (
+        "ausserhalb des Flanschs und nicht breiter als er: nur so trägt die Platte ihren Zug zur "
+        "Stütze"):
+        (
+            "outside the [Flansch:sg] and not wider than it: only then does the [Fussplatte:sg] "
+            "carry their tension to the [Stütze:sg]"),
+    (
+        "das Moment um die starke Achse; sein Vorzeichen spielt keine Rolle, weil auf beiden "
+        "Seiten gleich viele Anker stehen"):
+        (
+            "the [Moment:sg] about the strong [Achse:sg]; its sign does not matter, because there "
+            "are equally many [Ankerschraube:pl] on both sides"),
+    (
+        "die Normalkraft, Druck ist negativ. Der kleinste Druck gibt oft den grössten Zug in den "
+        "Ankern: es braucht auch diese Kombination"):
+        (
+            "the [Normalkraft:sg], compression is negative. The smallest compression often gives "
+            "the largest tension in the [Ankerschraube:pl]: this combination is needed too"),
+    (
+        "die Normalkraft, Druck ist negativ. Zug braucht Anker im Beton: dafür gibt es den "
+        "eingespannten Stützenfuss"):
+        (
+            "the [Normalkraft:sg], compression is negative. Tension needs [Ankerschraube:pl] in "
+            "the [Beton:sg]: for that there is the fixed [Stützenfuss:sg]"),
+    "die Querkraft längs des Stegs; ihr Vorzeichen spielt keine Rolle":
+        "the [Querkraft:sg] along the [Steg:sg]; its sign does not matter",
+    (
+        "ein Betonstahl mit Gewinde, der gerade im Fundament steckt und neben einem Stab der "
+        "Bewehrung liegt. Er braucht viel Tiefe: der Stahl muss fliessen, bevor er aus dem Beton "
+        "reisst"):
+        (
+            "[Betonstahl:a] bar with a thread that sits straight in the [Fundament:sg], next to a "
+            "bar of the [Bewehrung:sg]. It needs a lot of depth: the steel has to yield before it "
+            "tears out of the [Beton:sg]"),
+    (
+        "für ein Produkt. Sein Widerstand gilt für Stahl und Beton zusammen und hängt an Abständen"
+        " und Rändern"):
+        (
+            "for a product. Its [Widerstand:sg] applies to steel and [Beton:sg] together and "
+            "depends on spacings and [Rand:pl]"),
+    (
+        "geprüft ist nur ihr Gewinde. Was sie im Beton hält, bleibt offen: SIA 262 und SIA 263 "
+        "sagen es nicht"):
+        (
+            "only its thread is checked. What holds it in the [Beton:sg] stays open: SIA 262 and "
+            "SIA 263 do not say"),
+    (
+        "in der Richtung des Stegs. Je länger, desto weiter aussen stehen die Anker und desto "
+        "weniger ziehen sie – aber desto mehr biegt sich die Platte"):
+        (
+            "in the direction of the [Steg:sg]. The longer it is, the further out the "
+            "[Ankerschraube:pl] stand and the less they pull – but the more the [Fussplatte:sg] "
+            "bends"),
+    "sie halten nur Zug, nie V": "they hold only tension, never V",
+    (
+        "sie muss zwei Dinge halten: den Druck neben dem einen Flansch und den Zug der Anker neben"
+        " dem anderen"):
+        (
+            "it has to hold two things: the compression next to one [Flansch:sg] and the tension "
+            "of the [Ankerschraube:pl] next to the other"),
+    (
+        "{stuetze} auf einer Fussplatte {h_p:.0f} × {b_p:.0f} × {t:.0f} mm, auf {t_m:.0f} mm "
+        "Mörtel, mit {n} Ankern {groesse} auf jeder Seite. N, V und M gelten an der Unterkante der"
+        " Platte, V längs des Stegs und M um die starke Achse."):
+        (
+            "{stuetze} on [Fussplatte:a] {h_p:.0f} × {b_p:.0f} × {t:.0f} mm, on {t_m:.0f} mm of "
+            "[Mörtel:sg], with {n} [Ankerschraube:pl] {groesse} on each side. N, V and M apply at "
+            "the underside of the [Fussplatte:sg], V along the [Steg:sg] and M about the strong "
+            "[Achse:sg]."),
+    "Mit Kopf oder Ankerplatte im Beton: was der Beton hält, bleibt offen":
+        "With a head or a steel disc in the [Beton:sg]: what the [Beton:sg] holds stays open",
+    "Vom Flansch zu den Ankern: so weit kragt die Platte aus":
+        "From the [Flansch:sg] to the [Ankerschraube:pl]: how far the [Fussplatte:sg] overhangs",
+    "die Knagge gibt V tiefer ab, als es ankommt: was daraus entsteht, kommt zu M dazu":
+        (
+            "the [Knagge:sg] passes V on lower down than it arrives: the effect of this is added "
+            "to M"),
+    "Anker|fuss": "[Ankerschraube:Pl]",
 }

@@ -19,8 +19,8 @@ in ihrer Naht.
 
 WAS OFFEN BLEIBT:
 Zug im Fuss, und ein Moment, das der Druck nicht mehr aufnimmt: beides
-braucht Anker, und was sie im Beton halten, steht weder in SIA 262 noch in
-SIA 263 (6.8.2.3 verweist auf SIA 179).
+braucht Anker. Die hat der eingespannte Stützenfuss
+(:mod:`.nachweise_einspannung`).
 
 EINHEITEN:
 SI-Basis.
@@ -66,8 +66,8 @@ class Fussdruck(Verbindungsnachweis):
     def fall(self, e, p, w, b, wirkung: Fusswirkung) -> Fallausgang:
         if wirkung.N > NICHTS:
             return _braucht_anker(T(
-                "Zug am Fuss braucht Anker. Was sie im Beton halten, sagen SIA 262 und SIA 263 "
-                "nicht ({stelle}): das ist hier nicht geprüft.", stelle=normstelle(REFERENZ_ANKER)))
+                "Zug am Fuss braucht Anker, und die sind hier nicht geprüft: Dafür gibt es den "
+                "eingespannten Stützenfuss."))
         druck = -wirkung.N
         if druck <= NICHTS and wirkung.M <= NICHTS:
             return OHNE
@@ -81,7 +81,7 @@ class Fussdruck(Verbindungsnachweis):
                 return _braucht_anker(T(
                     "Die Knagge gibt V tiefer ab, als es ankommt. Das Moment daraus hält dieser "
                     "Druck nicht im Gleichgewicht: es bräuchte Anker auf Zug, und die sind hier "
-                    "nicht geprüft."))
+                    "nicht geprüft. Dafür gibt es den eingespannten Stützenfuss."))
             A = self._neben_der_mitte(p, w, A, N, wirkung, streifen)
         f = w.spannung("f_Rd", "f_{Rd}", fuss.f, stellen=2)
         N_Rd = w.kraft("N_Rd", "N_{Rd}", A.groesse.si * fuss.f)

@@ -1,5 +1,5 @@
 ---
-erzeugt: b59a8ed5a857
+erzeugt: 421288b2ddad
 art: modul
 tags: [modul]
 ---
@@ -207,7 +207,7 @@ im Verbund nicht.
 ## Gebraucht von
 
 - [[opencivil.nachweis.qa_stahl_stabilitaet]]
-- [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.artteil]]
 - [[opencivil.stahlbau.schub]]
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlprofile.bleche]]

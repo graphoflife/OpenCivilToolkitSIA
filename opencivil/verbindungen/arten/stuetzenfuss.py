@@ -255,12 +255,16 @@ class Form:
 
     def nicht_geprueft(self) -> Sequence[str]:
         """Was diese Verbindung nicht prüft, je ein Satz."""
+        return (T("Die Anker: sie halten den Fuss beim Montieren und zählen hier nicht."),
+                *self.auch_nicht_geprueft())
+
+    def auch_nicht_geprueft(self) -> Sequence[str]:
+        """Was an keinem Fuss geprüft ist, gelenkig oder eingespannt."""
         an_der_knagge = () if self.knagge is None else (
             T("Der Ausbruch der Betonkante vor der Knagge, und wie der Beton ihre Kraft weiter "
               "trägt."),
             T("Wie die Knagge die Fussplatte biegt."))
-        return (T("Die Anker: sie halten den Fuss beim Montieren und zählen hier nicht."),
-                T("Die Stütze selbst, auch ihr Knicken."),
+        return (T("Die Stütze selbst, auch ihr Knicken."),
                 T("Das Fundament selbst: Biegung, Durchstanzen und die Bewehrung gegen den Querzug "
                   "unter der Platte."),
                 *an_der_knagge,
@@ -320,18 +324,21 @@ class Stuetzenfuss(Verbindung):
             knagge = Knagge(f.knagge, f.h_n, f.z_K, min(m["b"], m["t_w"] + 2.0 * ueberstand(
                 m["t_f"], f_yd, vorn)), vorn)
         b.form = replace(f, c=c)
-        b.bausteine = Fuss(f.aufstand(c), unten, f.laengs, self.druckweg is Druckweg.KONTAKT,
-                           Naht(f.stuetze), knagge)
-        b.wirkungen = {k.kennung: self._wirkung(f, k) for k in self.kombinationen}
+        b.bausteine = self.bausteine(b.form, dict(
+            aufstand=f.aufstand(c), f=unten, laengs=f.laengs,
+            kontakt=self.druckweg is Druckweg.KONTAKT, naht=Naht(f.stuetze), knagge=knagge))
+        b.wirkungen = {k.kennung: self._wirkung(b.form, b.bausteine, k) for k in self.kombinationen}
         b.hinweise = self._hinweise(f)
 
-    @staticmethod
-    def _wirkung(f: Form, k: Verbindungskombination) -> Fusswirkung:
+    def bausteine(self, f: Form, teile: Dict[str, Any]) -> Fuss:
+        """Die Bausteine der Nachweise, aus dem, was jeder Fuss hat."""
+        return Fuss(**teile)
+
+    def _wirkung(self, f: Form, fuss: Fuss, k: Verbindungskombination) -> Fusswirkung:
         V = abs(k.V.si)
         return Fusswirkung(k.N.si, V, 0.0 if f.knagge is None else V * f.z_K)
 
-    @staticmethod
-    def _hinweise(f: Form) -> List[str]:
+    def _hinweise(self, f: Form) -> List[str]:
         """Was auffällt, ohne ein Nachweis zu sein: die Dicke der Fuge und der Nähte."""
         saetze = []
         bis = FUGE_BIS * min(f.h_p, f.b_p)
@@ -352,14 +359,18 @@ class Stuetzenfuss(Verbindung):
         """Was der Beton trägt, welche Fläche drückt, und die Masse von Knagge und Nähten."""
         f: Form = b.form
         fuss: Fuss = b.bausteine
-        p.text(T("{stuetze} auf einer Fussplatte {h_p:.0f} × {b_p:.0f} × {t:.0f} mm, auf {t_m:.0f} "
-                 "mm Mörtel. N und V gelten an der Unterkante der Platte.", stuetze=f.stuetze.name,
-                 h_p=f.h_p * 1e3, b_p=f.b_p * 1e3, t=f.t * 1e3, t_m=f.t_m * 1e3))
+        p.text(self.lage(f, dict(stuetze=f.stuetze.name, h_p=f.h_p * 1e3, b_p=f.b_p * 1e3,
+                                 t=f.t * 1e3, t_m=f.t_m * 1e3)))
         self._festigkeit_schreiben(f, fuss, e, p, w)
         self._flaeche_schreiben(f, fuss, e, p, w)
         self._naht_schreiben(f, fuss, p, w)
         if fuss.knagge is not None:
             self._knagge_schreiben(f, fuss.knagge, e, p, w)
+
+    def lage(self, f: Form, masse: Dict[str, Any]) -> str:
+        """Der erste Satz der Herleitung: was wo steht, und wo die Kräfte gelten."""
+        return T("{stuetze} auf einer Fussplatte {h_p:.0f} × {b_p:.0f} × {t:.0f} mm, auf {t_m:.0f} "
+                 "mm Mörtel. N und V gelten an der Unterkante der Platte.", **masse)
 
     def _festigkeit_schreiben(self, f: Form, fuss: Fuss, e: Eingaben, p: Protokoll,
                               w: Zwischenwerte) -> None:
@@ -389,8 +400,9 @@ class Stuetzenfuss(Verbindung):
         return f_cdm
 
     @staticmethod
-    def _flaeche_schreiben(f: Form, fuss: Fuss, e: Eingaben, p: Protokoll,
-                           w: Zwischenwerte) -> None:
+    def _flansch_schreiben(f: Form, fuss: Fuss, e: Eingaben, p: Protokoll,
+                           w: Zwischenwerte) -> Dict[str, Wert]:
+        """Der Streifen unter einem Flansch. Zurück kommen seine Masse und die der Stütze."""
         a = fuss.aufstand
         h, b, t_w, t_f = (w.laenge(k, k, f.mm(k)) for k in ("h", "b", "t_w", "t_f"))
         c = w.laenge("c", "c", f.c)
@@ -409,6 +421,13 @@ class Stuetzenfuss(Verbindung):
                  {"t": t_f, "c": c, "p": e["h_p"], "h": h},
                  titel=T("Streifen unter einem Flansch, Tiefe"), referenz="nach Vorgabe",
                  name="Tiefe des Streifens unter einem Flansch")
+        return {"h": h, "t_w": t_w, "t_f": t_f, "c": c, "b_f": b_f, "d_f": d_f}
+
+    def _flaeche_schreiben(self, f: Form, fuss: Fuss, e: Eingaben, p: Protokoll,
+                           w: Zwischenwerte) -> None:
+        a = fuss.aufstand
+        masse = self._flansch_schreiben(f, fuss, e, p, w)
+        h, t_w, t_f, c, b_f, d_f = (masse[k] for k in ("h", "t_w", "t_f", "c", "b_f", "d_f"))
         b_s = w.laenge("b_s", "b_s", a.b_s)
         p.formel(b_s, r"\min\left[@f;\ @t + 2 \cdot @c\right]", {"f": b_f, "t": t_w, "c": c},
                  titel=T("Streifen unter dem Steg, Breite"), referenz="nach Vorgabe",

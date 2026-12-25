@@ -1,6 +1,6 @@
 # Beispiel
 
-667 calculs effectués, 838 valeurs déterminées.
+690 calculs effectués, 860 valeurs déterminées.
 
 ## Développement
 
@@ -9313,6 +9313,492 @@ $$
 \alpha_{Fva,\text{GZT}} = \frac{R_{a,d}}{F_{Ed}} = \frac{76\,\mathrm{kN}}{45\,\mathrm{kN}} = 1.69 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Pied de colonne encastré : Colonne encastrée
+
+**Longueur de la plaque d’assise, dans la direction de l’âme**
+
+$$
+h_p = 400\,\mathrm{mm}
+$$
+
+**Largeur de la plaque d’assise, dans la direction des ailes**
+
+$$
+b_p = 300\,\mathrm{mm}
+$$
+
+**Épaisseur de la plaque d’assise**
+
+$$
+t = 30\,\mathrm{mm}
+$$
+
+**Épaisseur de la soudure d’angle tout autour de la colonne**
+
+$$
+a = 6\,\mathrm{mm}
+$$
+
+**Résistance à la traction du métal d’apport** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tiges d’ancrage par côté de la colonne**
+
+$$
+n_A = 2
+$$
+
+**Écartement des tiges d’ancrage entre elles, le long de l’aile** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+p_A = 150\,\mathrm{mm}
+$$
+
+**Distance des tiges d’ancrage au bord de la plaque d’assise, dans la direction de l’âme** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+e_A = 50\,\mathrm{mm}
+$$
+
+**Diamètre de la barre nervurée**
+
+$$
+\varnothing_A = 20\,\mathrm{mm}
+$$
+
+**Longueur des tiges d’ancrage dans le béton, droite** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_v = 900\,\mathrm{mm}
+$$
+
+**Distance libre des tiges d’ancrage aux barres dans la fondation** *(SIA 262:2025, 5.2.6.3)*
+
+$$
+s_A = 0\,\mathrm{mm}
+$$
+
+**Épaisseur du joint de mortier** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 30\,\mathrm{mm}
+$$
+
+**Résistance à la compression du mortier, caractéristique** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Longueur du béton sous la colonne, dans la direction de l’âme**
+
+$$
+L = 1500\,\mathrm{mm}
+$$
+
+**Largeur du béton sous la colonne, dans la direction des ailes**
+
+$$
+B = 1500\,\mathrm{mm}
+$$
+
+**Hauteur du béton sous la colonne**
+
+$$
+H = 1000\,\mathrm{mm}
+$$
+
+**Coefficient de frottement entre la plaque d’assise et le mortier** *(par défaut)*
+
+$$
+\mu = 0.2
+$$
+
+#### Forme
+
+HEB 200 sur une plaque d’assise de 400 × 300 × 30 mm, sur 30 mm de mortier, avec 2 tiges d’ancrage M20 de chaque côté. N, V et M s’appliquent à la face inférieure de la plaque d’assise, V le long de l’âme et M autour de l’axe fort.
+
+**Côté de la surface de répartition** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[1500\,\mathrm{mm};\ 1000\,\mathrm{mm}\right] = 1\,\mathrm{m}
+$$
+
+**Aire de la plaque d’assise**
+
+$$
+A_{c0} = 0.12\,\mathrm{m}^{2}
+$$
+
+**Surface de répartition, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+A_{c1} = 0.9\,\mathrm{m}^{2}
+$$
+
+**Coefficient de pression localisée** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.9\,\mathrm{m}^{2}}{0.12\,\mathrm{m}^{2}}}\right]\right] = 2.739
+$$
+
+> **Hypothèse:** Une compression transversale ou une armature reprend les efforts de traction transversaux sous la colonne, comme l’exige 4.2.1.11.
+
+**Résistance à la compression du mortier, calculée comme pour le béton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Pression admise sous la plaque d’assise : béton ou mortier** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[2.739 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Jusqu’où la plaque d’assise appuie à côté de l’aile et de l’âme, élastiquement** *(par défaut)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 30\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 73.9\,\mathrm{mm}
+$$
+
+**Bande sous une aile, longueur** *(par défaut)*
+
+$$
+b_f = \min\left[b_p;\ b + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot 73.9\,\mathrm{mm}\right] = 300\,\mathrm{mm}
+$$
+
+**Bande sous une aile, profondeur** *(par défaut)*
+
+$$
+\begin{aligned}
+  d_f &= t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 15\,\mathrm{mm} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] + \min\left[73.9\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 162.8\,\mathrm{mm}
+\end{aligned}
+$$
+
+**De l’axe de la colonne au centre de la compression** *(par défaut)*
+
+$$
+\begin{aligned}
+  z_c &= \frac{h}{2} + \min\left[c;\ \frac{h_p - h}{2}\right] - \frac{d_f}{2} \\
+  &= \frac{200\,\mathrm{mm}}{2} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] - \frac{162.8\,\mathrm{mm}}{2} \\
+  &= 92.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**De l’axe de la colonne aux tiges d’ancrage**
+
+$$
+z_t = \frac{h_p}{2} - e_A = \frac{400\,\mathrm{mm}}{2} - 50\,\mathrm{mm} = 150\,\mathrm{mm}
+$$
+
+> **Hypothèse:** N et M passent dans le béton sous forme de couple : compression sous une aile, traction dans les tiges d’ancrage de l’autre côté. Ce qui appuie sous l’âme ne compte pas.
+
+**De l’aile aux tiges d’ancrage : jusque-là la plaque d’assise est en saillie**
+
+$$
+m = z_t - \frac{h}{2} = 150\,\mathrm{mm} - \frac{200\,\mathrm{mm}}{2} = 50\,\mathrm{mm}
+$$
+
+**Largeur de la plaque d’assise qui porte la traction jusqu’à l’aile : à 45° pour chaque tige d’ancrage** *(par défaut)*
+
+$$
+\begin{aligned}
+  b_t &= \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right] \\
+  &= \min\left[200\,\mathrm{mm};\ \left(2 - 1\right) \cdot \min\left[150\,\mathrm{mm};\ 20\,\mathrm{mm} + 2 \cdot 50\,\mathrm{mm}\right] + 2 \cdot \min\left[\frac{20\,\mathrm{mm}}{2} + 50\,\mathrm{mm};\ \frac{300\,\mathrm{mm} - \left(2 - 1\right) \cdot 150\,\mathrm{mm}}{2}\right]\right] \\
+  &= 200\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Hypothèse:** La plaque d’assise tient les tiges d’ancrage à elle seule, en porte-à-faux depuis l’aile. Son bord n’a pas besoin de s’appuyer pour cela : donc pas d’effet de levier dans les tiges d’ancrage.
+
+> **Hypothèse:** Les tiges d’ancrage sont des barres nervurées en B500B à filetage taillé. On ancre leur limite d’écoulement, pas seulement la traction qui agit : l’acier cède ainsi avant le béton (SIA 263:2013, 6.8.2.1).
+
+**Soudure tout autour de la colonne**
+
+$$
+\begin{aligned}
+  U_w &= 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r \\
+  &= 4 \cdot 200\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} - 2 \cdot 9\,\mathrm{mm} - \left(8 - 2 \cdot \pi\right) \cdot 18\,\mathrm{mm} \\
+  &= 1151\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Soudure dans la direction de V : des deux côtés de l’âme**
+
+$$
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right) = 2 \cdot \left(200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) = 268\,\mathrm{mm}
+$$
+
+#### Non vérifié
+
+Un moment autour de l’axe faible et un effort tranchant le long des ailes.
+
+L’armature transversale au recouvrement des tiges d’ancrage (SIA 262:2025, 5.2.6.2), et comment la fondation transmet leur traction.
+
+De combien le pied tourne : il n’est jamais tout à fait rigide.
+
+La colonne elle-même, y compris son flambage.
+
+La fondation elle-même : flexion, poinçonnement et l’armature contre la traction transversale sous la plaque d’assise.
+
+Fatigue, séisme et incendie.
+
+### Compression sous l’aile
+
+#### Compression sous l’aile – GZT
+
+**Traction des tiges d’ancrage d’un côté : ce que la compression de la colonne ne tient pas** *(par défaut)*
+
+$$
+T_{Ed} = \frac{M_{Ed} - N_{Ed} \cdot z_c}{z_t + z_c} = \frac{40\,\mathrm{kNm} - 300\,\mathrm{kN} \cdot 92.5\,\mathrm{mm}}{150\,\mathrm{mm} + 92.5\,\mathrm{mm}} = 50.5\,\mathrm{kN}
+$$
+
+**Compression sous l’aile, en équilibre avec les tiges d’ancrage** *(par défaut)*
+
+$$
+C_{Ed} = T_{Ed} + N_{Ed} = 50.5\,\mathrm{kN} + 300\,\mathrm{kN} = 350.5\,\mathrm{kN}
+$$
+
+**Ce que porte la bande sous une aile** *(par défaut)*
+
+$$
+C_{Rd} = b_f \cdot d_f \cdot f_{Rd} = 300\,\mathrm{mm} \cdot 162.8\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 906.9\,\mathrm{kN}
+$$
+
+**Compression contre résistance**
+
+$$
+C_{Ed} = 350.5\,\mathrm{kN} \quad \le \quad C_{Rd} = 906.9\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{C,\text{GZT}} = \frac{C_{Rd}}{C_{Ed}} = \frac{906.9\,\mathrm{kN}}{350.5\,\mathrm{kN}} = 2.59 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Tiges d’ancrage en traction
+
+#### Tiges d’ancrage en traction – GZT
+
+**Traction des tiges d’ancrage d’un côté : ce que la compression de la colonne ne tient pas** *(par défaut)*
+
+$$
+T_{Ed} = \frac{M_{Ed} - N_{Ed} \cdot z_c}{z_t + z_c} = \frac{40\,\mathrm{kNm} - 300\,\mathrm{kN} \cdot 92.5\,\mathrm{mm}}{150\,\mathrm{mm} + 92.5\,\mathrm{mm}} = 50.5\,\mathrm{kN}
+$$
+
+**Traction par tige d’ancrage**
+
+$$
+F_{t,Ed} = \frac{T_{Ed}}{n_A} = \frac{50.5\,\mathrm{kN}}{2} = 25.3\,\mathrm{kN}
+$$
+
+**Section résistante M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Résistance à la traction de l’acier d’armature, au moins** *(SIA 262:2025, 3.2.2.3, tableau 5)*
+
+$$
+f_{ub} = 1.05 \cdot f_{yk} = 1.05 \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 525\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que porte le filetage d’une tige d’ancrage** *(SIA 263:2013, tableau 16, (77); 6.2.1.4; 6.2.2.7)*
+
+$$
+\begin{aligned}
+  F_{t,Rd} &= 0.85 \cdot 0.75 \cdot 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} \\
+  &= 0.85 \cdot 0.75 \cdot 0.9 \cdot \frac{525\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} \\
+  &= 59\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Traction et résistance**
+
+$$
+F_{t,Ed} = 25.3\,\mathrm{kN} \quad \le \quad F_{t,Rd} = 59\,\mathrm{kN}
+$$
+
+**Distance libre entre les recouvrements, la barre de la fondation de même diamètre** *(SIA 262:2025, 5.2.6.4, figure 39)*
+
+$$
+c_s = p_A - 2 \cdot \varnothing_A = 150\,\mathrm{mm} - 2 \cdot 20\,\mathrm{mm} = 110\,\mathrm{mm}
+$$
+
+**Enrobage de calcul** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c_x;\ c_y;\ 3.75 \cdot \varnothing_A\right] \\
+  &= \min\left[0.5 \cdot 110\,\mathrm{mm};\ 590\,\mathrm{mm};\ 665\,\mathrm{mm};\ 3.75 \cdot 20\,\mathrm{mm}\right] \\
+  &= 55\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Longueur d’ancrage d’une barre droite** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing_A \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_A}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_A}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_A\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 20 \cdot \left(\frac{435}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{20}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 20}{55}\right)^{1/2};\ 10 \cdot 20\right] \\
+  &= 674\,\mathrm{mm} \quad \left(\varnothing_A\ \text{en}\ \mathrm{mm},\ f_{yd}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Longueur de recouvrement avec l’armature de la fondation** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_{sd} = \max\left[1.2 \cdot l_{bd};\ 15 \cdot \varnothing_A\right] = \max\left[1.2 \cdot 674\,\mathrm{mm};\ 15 \cdot 20\,\mathrm{mm}\right] = 808\,\mathrm{mm}
+$$
+
+**Longueur nécessaire et longueur disponible dans le béton**
+
+$$
+l_{sd} = 808\,\mathrm{mm} \quad \le \quad l_v = 900\,\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{T,\text{GZT}} = \frac{l_v}{l_{sd}} = \frac{900\,\mathrm{mm}}{808\,\mathrm{mm}} = 1.11 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Flexion de la plaque d’assise
+
+#### Flexion de la plaque d’assise – GZT
+
+**Traction des tiges d’ancrage d’un côté : ce que la compression de la colonne ne tient pas** *(par défaut)*
+
+$$
+T_{Ed} = \frac{M_{Ed} - N_{Ed} \cdot z_c}{z_t + z_c} = \frac{40\,\mathrm{kNm} - 300\,\mathrm{kN} \cdot 92.5\,\mathrm{mm}}{150\,\mathrm{mm} + 92.5\,\mathrm{mm}} = 50.5\,\mathrm{kN}
+$$
+
+**Moment dans la plaque d’assise à l’aile** *(par défaut)*
+
+$$
+M_{p,Ed} = T_{Ed} \cdot m = 50.5\,\mathrm{kN} \cdot 50\,\mathrm{mm} = 2.53\,\mathrm{kNm}
+$$
+
+**Moment que la plaque d’assise porte plastiquement** *(SIA 263:2013, 5.1.1.2; 5.1.3.1)*
+
+$$
+M_{p,Rd} = \frac{b_t \cdot t^{2}}{4} \cdot f_{yd} = \frac{200\,\mathrm{mm} \cdot \left(30\,\mathrm{mm}\right)^{2}}{4} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 15.21\,\mathrm{kNm}
+$$
+
+**Moment face à la résistance à la flexion**
+
+$$
+M_{p,Ed} = 2.53\,\mathrm{kNm} \quad \le \quad M_{p,Rd} = 15.21\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Mp,\text{GZT}} = \frac{M_{p,Rd}}{M_{p,Ed}} = \frac{15.21\,\mathrm{kNm}}{2.53\,\mathrm{kNm}} = 6.02 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Effort tranchant au pied
+
+#### Effort tranchant au pied – GZT
+
+**Frottement sous la plaque d’assise, avec la compression de cette combinaison** *(par défaut)*
+
+$$
+V_{Rd} = \mu \cdot N_{Ed} = 0.2 \cdot 300\,\mathrm{kN} = 60\,\mathrm{kN}
+$$
+
+**Effort tranchant contre frottement**
+
+$$
+V_{Ed} = 30\,\mathrm{kN} \quad \le \quad V_{Rd} = 60\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{60\,\mathrm{kN}}{30\,\mathrm{kN}} = 2.00 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Soudures d’angle au pied
+
+#### Soudures d’angle au pied – GZT
+
+**Effort normal par longueur, sur la soudure tout autour** *(par défaut)*
+
+$$
+q_{N,Ed} = \frac{N_{Ed}}{U_w} = \frac{300\,\mathrm{kN}}{1151\,\mathrm{mm}} = 261\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force par longueur sur une aile, due au moment** *(par défaut)*
+
+$$
+q_{M,Ed} = \frac{M_{Ed}}{\left(h - t_f\right) \cdot l_f} = \frac{40\,\mathrm{kNm}}{\left(200\,\mathrm{mm} - 15\,\mathrm{mm}\right) \cdot 355\,\mathrm{mm}} = 609\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Ensemble à l’aile la plus chargée** *(par défaut)*
+
+$$
+F_{f,Ed} = q_{N,Ed} + q_{M,Ed} = 261\,\mathrm{N}/\mathrm{mm} + 609\,\mathrm{N}/\mathrm{mm} = 870\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Effort tranchant par longueur, sur les soudures dans sa direction** *(par défaut)*
+
+$$
+q_{V,Ed} = \frac{V_{Ed}}{l_V} = \frac{30\,\mathrm{kN}}{268\,\mathrm{mm}} = 112\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résultante par longueur à l’âme** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{w,Ed} = \sqrt{\left(q_{N,Ed}\right)^{2} + \left(q_{V,Ed}\right)^{2}} = \sqrt{\left(261\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(112\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 284\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée par la gorge** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée le long du côté** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force par longueur contre résistance de la soudure**
+
+$$
+F_{f,Ed} = 870\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force par longueur contre résistance de la soudure**
+
+$$
+F_{w,Ed} = 284\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{870\,\mathrm{N}/\mathrm{mm}} = 1.69 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -17027,6 +17513,30 @@ $$
 K_{ser,1,\gamma} = K_{ser,1} \cdot \left(1 - 0.5 \cdot \frac{\gamma}{90^{\circ}}\right)
 $$
 
+**De l’axe de la colonne au centre de la compression** *(par défaut)*
+
+$$
+z_c = \frac{h}{2} + \min\left[c;\ \frac{h_p - h}{2}\right] - \frac{d_f}{2}
+$$
+
+**De l’axe de la colonne aux tiges d’ancrage**
+
+$$
+z_t = \frac{h_p}{2} - e_A
+$$
+
+**De l’aile aux tiges d’ancrage : jusque-là la plaque d’assise est en saillie**
+
+$$
+m = z_t - \frac{h}{2}
+$$
+
+**Largeur de la plaque d’assise qui porte la traction jusqu’à l’aile : à 45° pour chaque tige d’ancrage** *(par défaut)*
+
+$$
+b_t = \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right]
+$$
+
 ### Cisaillement des boulons
 
 **Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
@@ -17295,6 +17805,18 @@ $$
 q_{V,Ed} = \frac{V_{Ed}}{l_V}
 $$
 
+**Force par longueur sur une aile, due au moment** *(par défaut)*
+
+$$
+q_{M,Ed} = \frac{M_{Ed}}{\left(h - t_f\right) \cdot l_f}
+$$
+
+**Ensemble à l’aile la plus chargée** *(par défaut)*
+
+$$
+F_{f,Ed} = q_{N,Ed} + q_{M,Ed}
+$$
+
 ### Boulons dans le bois
 
 **À partir de cette épaisseur, le bois porte pleinement** *(SIA 265:2012, tableau 42, (128))*
@@ -17477,6 +17999,84 @@ $$
 
 $$
 M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net}
+$$
+
+### Compression sous l’aile
+
+**Traction des tiges d’ancrage d’un côté : ce que la compression de la colonne ne tient pas** *(par défaut)*
+
+$$
+T_{Ed} = \frac{M_{Ed} - N_{Ed} \cdot z_c}{z_t + z_c}
+$$
+
+**Compression sous l’aile, en équilibre avec les tiges d’ancrage** *(par défaut)*
+
+$$
+C_{Ed} = T_{Ed} + N_{Ed}
+$$
+
+**Ce que porte la bande sous une aile** *(par défaut)*
+
+$$
+C_{Rd} = b_f \cdot d_f \cdot f_{Rd}
+$$
+
+### Tiges d’ancrage en traction
+
+**Traction par tige d’ancrage**
+
+$$
+F_{t,Ed} = \frac{T_{Ed}}{n_A}
+$$
+
+**Résistance à la traction de l’acier d’armature, au moins** *(SIA 262:2025, 3.2.2.3, tableau 5)*
+
+$$
+f_{ub} = 1.05 \cdot f_{yk}
+$$
+
+**Ce que porte le filetage d’une tige d’ancrage** *(SIA 263:2013, tableau 16, (77); 6.2.1.4; 6.2.2.7)*
+
+$$
+F_{t,Rd} = 0.85 \cdot 0.75 \cdot 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
+$$
+
+**Distance libre entre les recouvrements, la barre de la fondation de même diamètre** *(SIA 262:2025, 5.2.6.4, figure 39)*
+
+$$
+c_s = p_A - 2 \cdot \varnothing_A
+$$
+
+**Enrobage de calcul** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+c_d = \min\left[0.5 \cdot c_s;\ c_x;\ c_y;\ 3.75 \cdot \varnothing_A\right]
+$$
+
+**Longueur d’ancrage d’une barre droite** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+l_{bd} = \max\left[50 \cdot 1.0 \cdot \varnothing_A \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_A}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_A}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_A\right] \quad \left(\varnothing_A\ \text{en}\ \mathrm{mm},\ f_{yd}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**Longueur de recouvrement avec l’armature de la fondation** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_{sd} = \max\left[1.2 \cdot l_{bd};\ 15 \cdot \varnothing_A\right]
+$$
+
+### Flexion de la plaque d’assise
+
+**Moment dans la plaque d’assise à l’aile** *(par défaut)*
+
+$$
+M_{p,Ed} = T_{Ed} \cdot m
+$$
+
+**Moment que la plaque d’assise porte plastiquement** *(SIA 263:2013, 5.1.1.2; 5.1.3.1)*
+
+$$
+M_{p,Rd} = \frac{b_t \cdot t^{2}}{4} \cdot f_{yd}
 $$
 
 ### Fondation
@@ -18947,6 +19547,28 @@ $$
 | Compression à l’embrèvement | GZT | $R_{S,d} = 52.6\,\mathrm{kN}$ | $F_{Ed} = 45.0\,\mathrm{kN}$ | $1.17$ |
 | Membrure à l’embrèvement | GZT | $R_{a,d} = 76.0\,\mathrm{kN}$ | $F_{Ed} = 45.0\,\mathrm{kN}$ | $1.69$ |
 
+### Colonne encastrée
+
+**Données de l’assemblage**
+
+$$
+h_p = 400\,\mathrm{mm} \qquad b_p = 300\,\mathrm{mm} \qquad t = 30\,\mathrm{mm} \qquad a = 6\,\mathrm{mm} \qquad n_A = 2 \qquad e_A = 50\,\mathrm{mm} \qquad l_v = 900\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | M sous la plaque d’assise [kNm] | C à l’aile [kN] | T des tiges d’ancrage [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $-300.0$ | $30.0$ | $40.00$ | $350.5$ | $50.5$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compression sous l’aile | GZT | $C_{Rd} = 906.9\,\mathrm{kN}$ | $C_{Ed} = 350.5\,\mathrm{kN}$ | $2.59$ |
+| Tiges d’ancrage en traction | GZT | $l_v = 900\,\mathrm{mm}$ | $l_{sd} = 808\,\mathrm{mm}$ | $1.11$ |
+| Flexion de la plaque d’assise | GZT | $M_{p,Rd} = 15.21\,\mathrm{kNm}$ | $M_{p,Ed} = 2.53\,\mathrm{kNm}$ | $6.02$ |
+| Effort tranchant au pied | GZT | $V_{Rd} = 60.0\,\mathrm{kN}$ | $V_{Ed} = 30.0\,\mathrm{kN}$ | $2.00$ |
+| Soudures d’angle au pied | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 870\,\mathrm{N}/\mathrm{mm}$ | $1.69$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -19913,6 +20535,28 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité Compression à l’embrèvement – GZT | $\alpha_{Fca,\text{GZT}}$ | $1.17$ |  | calculé |
 | Degré de conformité Membrure à l’embrèvement – GZT | $\alpha_{Fva,\text{GZT}}$ | $1.69$ |  | calculé |
 | Profondeur de l’entaille | $t_v$ | $40$ | mm | Valeur par défaut |
+| Largeur du béton sous la colonne, dans la direction des ailes | $B$ | $1500$ | mm | Valeur par défaut |
+| Diamètre de la barre nervurée | $\varnothing_A$ | $20$ | mm | Valeur par défaut |
+| Hauteur du béton sous la colonne | $H$ | $1000$ | mm | Valeur par défaut |
+| Longueur du béton sous la colonne, dans la direction de l’âme | $L$ | $1500$ | mm | Valeur par défaut |
+| Épaisseur de la soudure d’angle tout autour de la colonne | $a$ | $6$ | mm | Valeur par défaut |
+| Largeur de la plaque d’assise, dans la direction des ailes | $b_p$ | $300$ | mm | Valeur par défaut |
+| Distance des tiges d’ancrage au bord de la plaque d’assise, dans la direction de l’âme | $e_A$ | $50$ | mm | Valeur par défaut |
+| Résistance à la compression du mortier, caractéristique | $f_{ck,m}$ | $50$ | N/mm² | Valeur par défaut |
+| Résistance à la traction du métal d’apport | $f_{uE}$ | $510$ | N/mm² | Valeur par défaut |
+| Longueur de la plaque d’assise, dans la direction de l’âme | $h_p$ | $400$ | mm | Valeur par défaut |
+| Longueur des tiges d’ancrage dans le béton, droite | $l_v$ | $900$ | mm | Valeur par défaut |
+| Coefficient de frottement entre la plaque d’assise et le mortier | $\mu$ | $0.2$ |  | Valeur par défaut |
+| Tiges d’ancrage par côté de la colonne | $n_A$ | $2$ |  | Valeur par défaut |
+| Degré de conformité Tiges d’ancrage en traction – GZT | $\alpha_{T,\text{GZT}}$ | $1.11$ |  | calculé |
+| Degré de conformité Compression sous l’aile – GZT | $\alpha_{C,\text{GZT}}$ | $2.59$ |  | calculé |
+| Degré de conformité Soudures d’angle au pied – GZT | $\alpha_{Fw,\text{GZT}}$ | $1.69$ |  | calculé |
+| Degré de conformité Effort tranchant au pied – GZT | $\alpha_{V,\text{GZT}}$ | $2.00$ |  | calculé |
+| Degré de conformité Flexion de la plaque d’assise – GZT | $\alpha_{Mp,\text{GZT}}$ | $6.02$ |  | calculé |
+| Écartement des tiges d’ancrage entre elles, le long de l’aile | $p_A$ | $150$ | mm | Valeur par défaut |
+| Distance libre des tiges d’ancrage aux barres dans la fondation | $s_A$ | $0$ | mm | Valeur par défaut |
+| Épaisseur de la plaque d’assise | $t$ | $30$ | mm | Valeur par défaut |
+| Épaisseur du joint de mortier | $t_m$ | $30$ | mm | Valeur par défaut |
 | Entraxe entre elles, parallèlement au fil | $a_1$ | $85$ | mm | Valeur par défaut |
 | Entraxe des rangées perpendiculairement au fil | $a_2$ | $50$ | mm | Valeur par défaut |
 | Des premières broches au bois de bout | $a_3$ | $85$ | mm | Valeur par défaut |

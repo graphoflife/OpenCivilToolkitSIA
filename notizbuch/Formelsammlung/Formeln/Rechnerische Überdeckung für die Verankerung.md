@@ -1,5 +1,5 @@
 ---
-erzeugt: 98c48a1ec7d3
+erzeugt: 0d0cd19137ab
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 5.2.5.3, (105)"
@@ -10,27 +10,27 @@ normstelle: "SIA 262:2025, 5.2.5.3, (105)"
 *In der Herleitung: «Rechnerische Überdeckung»*
 
 $$
-c_d = \min\left[0.5 \cdot c_s;\ c_R;\ c_u;\ 3.75 \cdot \varnothing_x\right]
+c_d = \min\left[0.5 \cdot c_s;\ c_x;\ c_y;\ 3.75 \cdot \varnothing_A\right]
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $c_s$ | – | mm | [[Lichter Abstand]] |
-| $c_R$ | Überdeckung am Rand, vor den Stabenden | mm | Vorgabe |
-| $c_u$ | Überdeckung unten | mm | Vorgabe |
-| $\varnothing_x$ | Durchmesser der Bewehrung unten in x | mm | Vorgabe |
+| $c_s$ | – | mm | [[Lichter Abstand zweier Stösse]], [[Lichter Abstand]] |
+| $c_x$ | – | mm | Zwischenwert |
+| $c_y$ | – | mm | Zwischenwert, [[Überdeckung unter der Lage]] |
+| $\varnothing_A$ | Durchmesser des gerippten Stabs | mm | Vorgabe |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \begin{aligned}
-  c_d &= \min\left[0.5 \cdot c_s;\ c_R;\ c_u;\ 3.75 \cdot \varnothing_x\right] \\
-  &= \min\left[0.5 \cdot 134\,\mathrm{mm};\ 50\,\mathrm{mm};\ 50\,\mathrm{mm};\ 3.75 \cdot 16\,\mathrm{mm}\right] \\
-  &= 50\,\mathrm{mm}
+  c_d &= \min\left[0.5 \cdot c_s;\ c_x;\ c_y;\ 3.75 \cdot \varnothing_A\right] \\
+  &= \min\left[0.5 \cdot 110\,\mathrm{mm};\ 590\,\mathrm{mm};\ 665\,\mathrm{mm};\ 3.75 \cdot 20\,\mathrm{mm}\right] \\
+  &= 55\,\mathrm{mm}
 \end{aligned}
 $$
 
@@ -44,6 +44,7 @@ $$
 
 ## Themen
 
+- [[Anker auf Zug]]
 - [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

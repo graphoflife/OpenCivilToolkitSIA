@@ -37,7 +37,9 @@ import {
 import { knotenblechKacheln, knotenblechKurztext } from './vb_knotenblech.js';
 import { hilfeVon } from './vb_maske.js';
 import { stirnplatteKacheln, stirnplatteKurztext } from './vb_stirnplatte.js';
-import { stuetzenfussKacheln, stuetzenfussKurztext } from './vb_stuetzenfuss.js';
+import {
+  einspannungKacheln, einspannungKurztext, stuetzenfussKacheln, stuetzenfussKurztext,
+} from './vb_stuetzenfuss.js';
 import { winkelanschlussKacheln, winkelanschlussKurztext } from './vb_winkelanschluss.js';
 import { eintragAendern, feldangabe, katalog, kernTat } from './zustand.js';
 
@@ -55,6 +57,7 @@ const ARTEN = {
   holzauflager: { kurztext: holzauflagerKurztext, kacheln: holzauflagerKacheln },
   versatz: { kurztext: versatzKurztext, kacheln: versatzKacheln },
   stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },
+  einspannung: { kurztext: einspannungKurztext, kacheln: einspannungKacheln },
 };
 
 export const verbindungKurztext = (e) => ARTEN[e.art].kurztext(e);

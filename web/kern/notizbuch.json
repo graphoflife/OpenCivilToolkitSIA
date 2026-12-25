@@ -233,6 +233,24 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Druck unter dem Flansch",
+      "pfad": "Formelsammlung/Themen/Druck unter dem Flansch.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Anker auf Zug",
+      "pfad": "Formelsammlung/Themen/Anker auf Zug.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Biegung der Fussplatte",
+      "pfad": "Formelsammlung/Themen/Biegung der Fussplatte.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -811,6 +829,17 @@
       ],
       "themen": [
         "Fundament"
+      ]
+    },
+    {
+      "name": "Auskragung einer Fussplatte bis zu den Ankern",
+      "pfad": "Formelsammlung/Formeln/Auskragung einer Fussplatte bis zu den Ankern.md",
+      "art": "formel",
+      "zeichen": [
+        "m"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -2498,6 +2527,28 @@
       ]
     },
     {
+      "name": "Druck unter einem Flansch neben Ankern",
+      "pfad": "Formelsammlung/Formeln/Druck unter einem Flansch neben Ankern.md",
+      "art": "formel",
+      "zeichen": [
+        "C_{Ed}"
+      ],
+      "themen": [
+        "Druck unter dem Flansch"
+      ]
+    },
+    {
+      "name": "Druck unter einem Flansch, wenn beide drücken",
+      "pfad": "Formelsammlung/Formeln/Druck unter einem Flansch, wenn beide drücken.md",
+      "art": "formel",
+      "zeichen": [
+        "C_{Ed}"
+      ],
+      "themen": [
+        "Druck unter dem Flansch"
+      ]
+    },
+    {
       "name": "Druck vor einer Knagge",
       "pfad": "Formelsammlung/Formeln/Druck vor einer Knagge.md",
       "art": "formel",
@@ -2595,6 +2646,17 @@
       "themen": [
         "Holzquerschnitt",
         "Kennzahlen"
+      ]
+    },
+    {
+      "name": "Druckwiderstand unter einem Flansch",
+      "pfad": "Formelsammlung/Formeln/Druckwiderstand unter einem Flansch.md",
+      "art": "formel",
+      "zeichen": [
+        "C_{Rd}"
+      ],
+      "themen": [
+        "Druck unter dem Flansch"
       ]
     },
     {
@@ -2893,6 +2955,9 @@
         "Querkraft an der Ausklinkung",
         "Druck am Versatz",
         "Gurt am Versatz",
+        "Druck unter dem Flansch",
+        "Anker auf Zug",
+        "Biegung der Fussplatte",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -4202,6 +4267,17 @@
       ]
     },
     {
+      "name": "Hebelarm der Anker",
+      "pfad": "Formelsammlung/Formeln/Hebelarm der Anker.md",
+      "art": "formel",
+      "zeichen": [
+        "z_t"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Hebelarm der inneren Kräfte",
       "pfad": "Formelsammlung/Formeln/Hebelarm der inneren Kräfte.md",
       "art": "formel",
@@ -4210,6 +4286,17 @@
       ],
       "themen": [
         "Innerer Pfahlwiderstand quer"
+      ]
+    },
+    {
+      "name": "Hebelarm des Drucks unter einem Flansch",
+      "pfad": "Formelsammlung/Formeln/Hebelarm des Drucks unter einem Flansch.md",
+      "art": "formel",
+      "zeichen": [
+        "z_c"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -4819,6 +4906,17 @@
       ]
     },
     {
+      "name": "Kraft je Länge am Flansch einer eingespannten Stütze",
+      "pfad": "Formelsammlung/Formeln/Kraft je Länge am Flansch einer eingespannten Stütze.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{f,Ed}"
+      ],
+      "themen": [
+        "Kehlnähte am Fuss"
+      ]
+    },
+    {
       "name": "Kraft, auf mehrere gleiche Teile verteilt",
       "pfad": "Formelsammlung/Formeln/Kraft, auf mehrere gleiche Teile verteilt.md",
       "art": "formel",
@@ -5168,6 +5266,17 @@
       ]
     },
     {
+      "name": "Lichter Abstand zweier Stösse",
+      "pfad": "Formelsammlung/Formeln/Lichter Abstand zweier Stösse.md",
+      "art": "formel",
+      "zeichen": [
+        "c_s"
+      ],
+      "themen": [
+        "Anker auf Zug"
+      ]
+    },
+    {
       "name": "Lineares Zusammenwirken im Stahlquerschnitt",
       "pfad": "Formelsammlung/Formeln/Lineares Zusammenwirken im Stahlquerschnitt.md",
       "art": "formel",
@@ -5509,6 +5618,17 @@
       ]
     },
     {
+      "name": "Mittragende Breite einer Fussplatte neben Ankern",
+      "pfad": "Formelsammlung/Formeln/Mittragende Breite einer Fussplatte neben Ankern.md",
+      "art": "formel",
+      "zeichen": [
+        "b_t"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Mittragende Breite eines Knotenblechs",
       "pfad": "Formelsammlung/Formeln/Mittragende Breite eines Knotenblechs.md",
       "art": "formel",
@@ -5612,10 +5732,21 @@
       "pfad": "Formelsammlung/Formeln/Moment in den Nähten der Flansche.md",
       "art": "formel",
       "zeichen": [
-        "q_{f,Ed}"
+        "q_{M,Ed}"
       ],
       "themen": [
         "Kehlnähte am Fuss"
+      ]
+    },
+    {
+      "name": "Moment in einer Fussplatte am Flansch",
+      "pfad": "Formelsammlung/Formeln/Moment in einer Fussplatte am Flansch.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{p,Ed}"
+      ],
+      "themen": [
+        "Biegung der Fussplatte"
       ]
     },
     {
@@ -5627,6 +5758,19 @@
       ],
       "themen": [
         "Obere Bewehrung"
+      ]
+    },
+    {
+      "name": "Moment unter einer Fussplatte mit Knagge",
+      "pfad": "Formelsammlung/Formeln/Moment unter einer Fussplatte mit Knagge.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{ges}"
+      ],
+      "themen": [
+        "Druck unter dem Flansch",
+        "Anker auf Zug",
+        "Biegung der Fussplatte"
       ]
     },
     {
@@ -5979,6 +6123,17 @@
         "Biegung und Normalkraft",
         "Zwängung auf Biegung",
         "Spannung-Dehnung-Analyse"
+      ]
+    },
+    {
+      "name": "Plastischer Biegewiderstand eines Blechs",
+      "pfad": "Formelsammlung/Formeln/Plastischer Biegewiderstand eines Blechs.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{p,Rd}"
+      ],
+      "themen": [
+        "Biegung der Fussplatte"
       ]
     },
     {
@@ -6652,6 +6807,7 @@
         "c_d"
       ],
       "themen": [
+        "Anker auf Zug",
         "Fundament"
       ]
     },
@@ -8038,6 +8194,28 @@
       ]
     },
     {
+      "name": "Stosslänge nach Näherungsstufe 2",
+      "pfad": "Formelsammlung/Formeln/Stosslänge nach Näherungsstufe 2.md",
+      "art": "formel",
+      "zeichen": [
+        "l_{sd}"
+      ],
+      "themen": [
+        "Anker auf Zug"
+      ]
+    },
+    {
+      "name": "Stosslänge weit auseinander liegender Stäbe",
+      "pfad": "Formelsammlung/Formeln/Stosslänge weit auseinander liegender Stäbe.md",
+      "art": "formel",
+      "zeichen": [
+        "l_{sd,s}"
+      ],
+      "themen": [
+        "Anker auf Zug"
+      ]
+    },
+    {
       "name": "Streifen ohne Pressung unter einer Fussplatte",
       "pfad": "Formelsammlung/Formeln/Streifen ohne Pressung unter einer Fussplatte.md",
       "art": "formel",
@@ -8480,6 +8658,7 @@
         "l_{bd}"
       ],
       "themen": [
+        "Anker auf Zug",
         "Fundament"
       ]
     },
@@ -9339,6 +9518,31 @@
       ]
     },
     {
+      "name": "Zug der Anker unter Moment und Druck",
+      "pfad": "Formelsammlung/Formeln/Zug der Anker unter Moment und Druck.md",
+      "art": "formel",
+      "zeichen": [
+        "T_{Ed}"
+      ],
+      "themen": [
+        "Druck unter dem Flansch",
+        "Anker auf Zug",
+        "Biegung der Fussplatte"
+      ]
+    },
+    {
+      "name": "Zug der Anker, wenn die ganze Platte abhebt",
+      "pfad": "Formelsammlung/Formeln/Zug der Anker, wenn die ganze Platte abhebt.md",
+      "art": "formel",
+      "zeichen": [
+        "T_{Ed}"
+      ],
+      "themen": [
+        "Anker auf Zug",
+        "Biegung der Fussplatte"
+      ]
+    },
+    {
       "name": "Zug im Gurt eines Versatzes",
       "pfad": "Formelsammlung/Formeln/Zug im Gurt eines Versatzes.md",
       "art": "formel",
@@ -9381,6 +9585,28 @@
       ]
     },
     {
+      "name": "Zug je Anker einer Reihe",
+      "pfad": "Formelsammlung/Formeln/Zug je Anker einer Reihe.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{t,Ed}"
+      ],
+      "themen": [
+        "Anker auf Zug"
+      ]
+    },
+    {
+      "name": "Zugfestigkeit eines Betonstahls",
+      "pfad": "Formelsammlung/Formeln/Zugfestigkeit eines Betonstahls.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{ub}"
+      ],
+      "themen": [
+        "Anker auf Zug"
+      ]
+    },
+    {
       "name": "Zugkraft der Bewehrung",
       "pfad": "Formelsammlung/Formeln/Zugkraft der Bewehrung.md",
       "art": "formel",
@@ -9413,6 +9639,28 @@
       ],
       "themen": [
         "Sprödes Versagen unter Zug"
+      ]
+    },
+    {
+      "name": "Zugwiderstand einer Ankerschraube",
+      "pfad": "Formelsammlung/Formeln/Zugwiderstand einer Ankerschraube.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{t,Rd}"
+      ],
+      "themen": [
+        "Anker auf Zug"
+      ]
+    },
+    {
+      "name": "Zugwiderstand eines Ankers aus Betonstahl",
+      "pfad": "Formelsammlung/Formeln/Zugwiderstand eines Ankers aus Betonstahl.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{t,Rd}"
+      ],
+      "themen": [
+        "Anker auf Zug"
       ]
     },
     {
@@ -16240,6 +16488,7 @@
       "art": "modul",
       "kurz": "was die Masse jeder Art einer Verbindung gemeinsam haben.",
       "stichworte": [
+        "nur_i_profile",
         "Artteil",
         "Artteil.traeger_der_vorgaben",
         "Artteil.wahlen",
@@ -16963,7 +17212,8 @@
         "_gekreuzte",
         "_druckstoesse",
         "_versaetze",
-        "_stuetzenfuesse"
+        "_stuetzenfuesse",
+        "_einspannungen"
       ]
     },
     {
@@ -17104,6 +17354,7 @@
         "gekreuzte_hoelzer",
         "druckstoesse",
         "versaetze",
+        "einspannung",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -17928,7 +18179,6 @@
       "stichworte": [
         "VerbindungskombinationEintrag",
         "VerbindungskombinationEintrag.fuer_den_kern",
-        "nur_i_profile",
         "nur_winkel",
         "SchraubenbildEintrag",
         "TraegerendeEintrag",
@@ -17955,13 +18205,6 @@
         "KnotenblechEintrag.ist_winkel",
         "KnotenblechEintrag.wahlen",
         "KnotenblechEintrag.regeln_der_art",
-        "StuetzenfussEintrag",
-        "StuetzenfussEintrag.mit_knagge",
-        "StuetzenfussEintrag.traeger_der_vorgaben",
-        "StuetzenfussEintrag.wahlen",
-        "StuetzenfussEintrag.regeln_der_art",
-        "StuetzenfussEintrag.laengs_des_stegs",
-        "StuetzenfussEintrag.profil_des_stabs",
         "VerbindungEintrag",
         "VerbindungEintrag.bezuege",
         "VerbindungEintrag.artteil",
@@ -17973,6 +18216,25 @@
         "VerbindungEintrag.kombination_anlegen",
         "VerbindungEintrag.fallnamen",
         "VerbindungEintrag.kombination"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.verbindung_fuss",
+      "pfad": "Python/opencivil.projekt.verbindung_fuss.md",
+      "art": "modul",
+      "kurz": "der Fuss einer Stahlstütze auf Beton, wie die Oberfläche ihn beschreibt.",
+      "stichworte": [
+        "Fussteil",
+        "Fussteil.mit_knagge",
+        "Fussteil.traeger_der_vorgaben",
+        "Fussteil.wahlen",
+        "Fussteil.regeln_der_art",
+        "Fussteil.profil_des_stabs",
+        "StuetzenfussEintrag",
+        "StuetzenfussEintrag.wahlen",
+        "StuetzenfussEintrag.laengs_des_stegs",
+        "EinspannungEintrag",
+        "EinspannungEintrag.wahlen"
       ]
     },
     {
@@ -20203,6 +20465,39 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.einspannung",
+      "pfad": "Python/opencivil.verbindungen.arten.einspannung.md",
+      "art": "modul",
+      "kurz": "eine Stahlstütze, im Beton eingespannt.",
+      "stichworte": [
+        "Form",
+        "Form.aus",
+        "Form.z_t",
+        "Form.m",
+        "Form.c_x",
+        "Form.c_y",
+        "Form.b_t",
+        "Form.zu_nah",
+        "Form.pruefen",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Eingespannt",
+        "Eingespannt.bausteine",
+        "Eingespannt.lage",
+        "Eingespannt._flaeche_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.einspannung_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.einspannung_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Grundriss eines eingespannten Stützenfusses.",
+      "stichworte": [
+        "bild",
+        "_streifen"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.fahnenblech",
       "pfad": "Python/opencivil.verbindungen.arten.fahnenblech.md",
       "art": "modul",
@@ -20557,13 +20852,17 @@
         "Form.zu_klein",
         "Form.pruefen",
         "Form.nicht_geprueft",
+        "Form.auch_nicht_geprueft",
         "Form.zeichnung",
         "moertelfestigkeit",
         "Stuetzenfuss",
         "Stuetzenfuss.pressung",
         "Stuetzenfuss.fuellen",
+        "Stuetzenfuss.bausteine",
         "Stuetzenfuss._hinweise",
-        "Stuetzenfuss.form_schreiben"
+        "Stuetzenfuss.form_schreiben",
+        "Stuetzenfuss.lage",
+        "Stuetzenfuss._flansch_schreiben"
       ]
     },
     {
@@ -20575,8 +20874,10 @@
         "bild",
         "_in_v",
         "_beton_x",
+        "ansicht",
         "_naehte",
         "_moertel",
+        "grundriss",
         "_wirksam"
       ]
     },
@@ -20742,6 +21043,19 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.einspannung",
+      "pfad": "Python/opencivil.verbindungen.einspannung.md",
+      "art": "modul",
+      "kurz": "woraus ein eingespannter Stützenfuss für seine Nachweise besteht.",
+      "stichworte": [
+        "druck_und_zug",
+        "Einspannung",
+        "Einspannung.C_Rd",
+        "Einspannwirkung",
+        "Einspannwirkung.M_ges"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.fuss",
       "pfad": "Python/opencivil.verbindungen.fuss.md",
       "art": "modul",
@@ -20795,6 +21109,21 @@
       "art": "modul",
       "kurz": "die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.",
       "stichworte": []
+    },
+    {
+      "name": "opencivil.verbindungen.mittel.anker",
+      "pfad": "Python/opencivil.verbindungen.mittel.anker.md",
+      "art": "modul",
+      "kurz": "Anker im Beton, die eine Fussplatte auf Zug halten.",
+      "stichworte": [
+        "Verankerung",
+        "Ankerreihe",
+        "Ankerreihe.d",
+        "Ankerreihe.breite",
+        "Ankerreihe.liegt_auseinander",
+        "gewinde_schreiben",
+        "stoss_schreiben"
+      ]
     },
     {
       "name": "opencivil.verbindungen.mittel.holz_an_holz",
@@ -21058,6 +21387,23 @@
         "Querdruck.unter_druck",
         "Kerbschub",
         "Kerbschub.unter_druck"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise_einspannung",
+      "pfad": "Python/opencivil.verbindungen.nachweise_einspannung.md",
+      "art": "modul",
+      "kurz": "die Nachweise am eingespannten Fuss einer Stahlstütze.",
+      "stichworte": [
+        "_moment_schreiben",
+        "zug_schreiben",
+        "Einspanndruck",
+        "Einspanndruck.fall",
+        "Ankerzug",
+        "Ankerzug.fall",
+        "Plattenbiegung",
+        "Plattenbiegung.fall",
+        "Einspannnaht"
       ]
     },
     {

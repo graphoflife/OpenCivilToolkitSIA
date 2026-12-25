@@ -78,6 +78,25 @@ KOMBINATIONEN_AM_HOLZ = {
 }
 
 
+#: Was der gelenkige und der eingespannte Stützenfuss gleich haben: der Beton, und was V hält.
+FUSS_BETON = {
+    "zeilen": [
+        [T("Mörtel"), T("er zählt mit 60 % seiner Festigkeit und ist oft schwächer als der "
+                        "Beton darunter")],
+        ["L, B, H", T("der Beton unter der Stütze. Ist er grösser als die Platte, trägt er "
+                      "unter ihr mehr als f_cd, höchstens dreimal so viel")],
+        [T("Am Rand"), T("steht die Stütze nicht in der Mitte, zählt je Richtung der doppelte "
+                         "Abstand von ihrer Achse zum näheren Rand")],
+    ],
+}
+
+FUSS_SCHUB = [
+    [T("Reibung"), T("sie zählt nur mit dem Druck derselben Kombination: es braucht auch "
+                     "eine mit dem kleinsten N, das mit V zusammen wirkt")],
+    [T("Knagge"), T("sie hält V allein, die Reibung zählt nicht dazu. Ihr Steg liegt in "
+                    "der Richtung von V")],
+]
+
 #: Bei jeder Art mit einem Träger dieselbe.
 AUSKLINKUNG = {
     "zeilen": [
@@ -489,22 +508,10 @@ HILFE: Dict[str, Dict[str, dict]] = {
                                       "V, mindestens aber 2.5 % des Drucks quer dazu")],
             ],
         },
-        "beton": {
-            "zeilen": [
-                [T("Mörtel"), T("er zählt mit 60 % seiner Festigkeit und ist oft schwächer als der "
-                                "Beton darunter")],
-                ["L, B, H", T("der Beton unter der Stütze. Ist er grösser als die Platte, trägt er "
-                              "unter ihr mehr als f_cd, höchstens dreimal so viel")],
-                [T("Am Rand"), T("steht die Stütze nicht in der Mitte, zählt je Richtung der doppelte "
-                                 "Abstand von ihrer Achse zum näheren Rand")],
-            ],
-        },
+        "beton": FUSS_BETON,
         "schub": {
             "zeilen": [
-                [T("Reibung"), T("sie zählt nur mit dem Druck derselben Kombination: es braucht auch "
-                                 "eine mit dem kleinsten N, das mit V zusammen wirkt")],
-                [T("Knagge"), T("sie hält V allein, die Reibung zählt nicht dazu. Ihr Steg liegt in "
-                                "der Richtung von V")],
+                *FUSS_SCHUB,
                 [T("Moment"), T("die Knagge gibt V tiefer ab, als es ankommt. Der Druck rückt darum "
                                 "ein wenig neben die Mitte; ist er zu klein dafür, braucht es "
                                 "Anker")],
@@ -514,8 +521,51 @@ HILFE: Dict[str, Dict[str, dict]] = {
             "zeilen": [
                 [T("Was"), T("je Kombination die Bemessungswerte an der Unterkante der Fussplatte")],
                 ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
-                ["N", T("die Normalkraft, Druck ist negativ. Zug braucht Anker im Beton: das prüft "
-                        "die App nicht und sagt es")],
+                ["N", T("die Normalkraft, Druck ist negativ. Zug braucht Anker im Beton: dafür gibt "
+                        "es den eingespannten Stützenfuss")],
+            ],
+        },
+    },
+    "einspannung": {
+        "platte": {
+            "zeilen": [
+                [T("Länge"), T("in der Richtung des Stegs. Je länger, desto weiter aussen stehen die "
+                               "Anker und desto weniger ziehen sie – aber desto mehr biegt sich die "
+                               "Platte")],
+                [T("Dicke"), T("sie muss zwei Dinge halten: den Druck neben dem einen Flansch und den "
+                               "Zug der Anker neben dem anderen")],
+            ],
+        },
+        "anker": {
+            "zeilen": [
+                [T("Gerippter Stab"), T("ein Betonstahl mit Gewinde, der gerade im Fundament steckt und "
+                                        "neben einem Stab der Bewehrung liegt. Er braucht viel Tiefe: "
+                                        "der Stahl muss fliessen, bevor er aus dem Beton reisst")],
+                [T("Nach Datenblatt"), T("für ein Produkt. Sein Widerstand gilt für Stahl und Beton "
+                                         "zusammen und hängt an Abständen und Rändern")],
+                [T("Ankerschraube"), T("geprüft ist nur ihr Gewinde. Was sie im Beton hält, bleibt "
+                                       "offen: SIA 262 und SIA 263 sagen es nicht")],
+                [T("Wo"), T("ausserhalb des Flanschs und nicht breiter als er: nur so trägt die Platte "
+                            "ihren Zug zur Stütze")],
+            ],
+        },
+        "beton": FUSS_BETON,
+        "schub": {
+            "zeilen": [
+                *FUSS_SCHUB,
+                [T("Moment"), T("die Knagge gibt V tiefer ab, als es ankommt: was daraus entsteht, "
+                                "kommt zu M dazu")],
+                [T("Anker"), T("sie halten nur Zug, nie V")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte an der Unterkante der Fussplatte")],
+                ["V", T("die Querkraft längs des Stegs; ihr Vorzeichen spielt keine Rolle")],
+                ["N", T("die Normalkraft, Druck ist negativ. Der kleinste Druck gibt oft den grössten "
+                        "Zug in den Ankern: es braucht auch diese Kombination")],
+                ["M", T("das Moment um die starke Achse; sein Vorzeichen spielt keine Rolle, weil auf "
+                        "beiden Seiten gleich viele Anker stehen")],
             ],
         },
     },

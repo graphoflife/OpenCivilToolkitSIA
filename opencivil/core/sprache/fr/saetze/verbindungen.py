@@ -574,7 +574,7 @@ SAETZE: Dict[str, str] = {
     "Dicke der Mörtelfuge": "Épaisseur du joint de [Mörtel:sg]",
     "Dicke der Platte": "Épaisseur [Fussplatte:du]",
     "Die Anker: sie halten den Fuss beim Montieren und zählen hier nicht.":
-        "Les tiges d’ancrage : elles tiennent le pied pendant le montage et ne comptent pas ici.",
+        "[Ankerschraube:Les] : elles tiennent le pied pendant le montage et ne comptent pas ici.",
     (
         "Die Aussparung um die Knagge ist mit dem Mörtel vergossen, und der Beton nimmt ihre Kraft"
         " mit seiner Bewehrung auf ({stelle})."):
@@ -591,13 +591,6 @@ SAETZE: Dict[str, str] = {
         "[Kehlnaht:Le] tout autour reprend toute la compression",
     "Die Knagge geht durch den ganzen Beton: l_K muss weniger als {bis:.0f} mm sein.":
         "[Knagge:Le] traverse tout [Beton:le] : l_K doit être inférieur à {bis:.0f} mm.",
-    (
-        "Die Knagge gibt V tiefer ab, als es ankommt. Das Moment daraus hält dieser Druck nicht im"
-        " Gleichgewicht: es bräuchte Anker auf Zug, und die sind hier nicht geprüft."):
-        (
-            "[Knagge:Le] transmet V plus bas qu’il n’arrive. Cette compression n’équilibre pas "
-            "[Moment:le] qui en résulte : il faudrait des tiges d’ancrage en traction, et elles ne"
-            " sont pas vérifiées ici."),
     "Die Knagge steckt ganz im Mörtel: l_K muss mehr als {ab:.0f} mm sein.":
         "[Knagge:Le] se trouve entièrement dans [Mörtel:le] : l_K doit dépasser {ab:.0f} mm.",
     "Die Knagge {profil} hat mit ihrer Naht unter der Fussplatte keinen Platz.":
@@ -729,13 +722,6 @@ SAETZE: Dict[str, str] = {
     "Wie weit der Druck neben die Mitte rückt": "De combien la compression s’écarte du milieu",
     "Wirksame Breite der Knagge": "Largeur efficace [Knagge:du]",
     (
-        "Zug am Fuss braucht Anker. Was sie im Beton halten, sagen SIA 262 und SIA 263 nicht "
-        "({stelle}): das ist hier nicht geprüft."):
-        (
-            "Une traction au pied nécessite des tiges d’ancrage. La SIA 262 et la SIA 263 ne "
-            "disent pas ce qu’elles tiennent dans [Beton:le] ({stelle}) : ce n’est pas vérifié "
-            "ici."),
-    (
         "das Ende der Stütze muss eben aufliegen; die Naht hält dann V, mindestens aber 2.5 % des "
         "Drucks quer dazu"):
         (
@@ -753,13 +739,7 @@ SAETZE: Dict[str, str] = {
         "Mitte; ist er zu klein dafür, braucht es Anker"):
         (
             "[Knagge:le] transmet V plus bas qu’il n’arrive. La compression s’écarte donc un peu "
-            "du milieu ; si elle est trop petite pour cela, il faut des tiges d’ancrage"),
-    (
-        "die Normalkraft, Druck ist negativ. Zug braucht Anker im Beton: das prüft die App nicht "
-        "und sagt es"):
-        (
-            "[Normalkraft:le], négatif en compression. Une traction nécessite des tiges d’ancrage "
-            "dans [Beton:le] : l’app ne le vérifie pas et le dit"),
+            "du milieu ; si elle est trop petite pour cela, il faut des [Ankerschraube:pl]"),
     (
         "eine dünne Platte biegt sich neben Flansch und Steg weg und drückt dort nicht: je dicker,"
         " desto grösser die Fläche, die trägt"):
@@ -2159,4 +2139,277 @@ SAETZE: Dict[str, str] = {
         "[Druckfestigkeit:Sg] oblique au fil, [Holz:sg] sur [Holz:sg]",
     "je Kombination der Bemessungswert in der Achse der Strebe":
         "par combinaison, [Bemessungswert:le] dans [Achse:le] de la contrefiche",
+    "Ab der Oberfläche, neben der Bewehrung des Fundaments; ein Haken zählt nicht":
+        "Depuis la surface, à côté [Bewehrung:du] [Fundament:du] ; un crochet ne compte pas",
+    "Abstand der Anker vom Rand der Platte, in der Richtung des Stegs":
+        "Distance [Ankerschraube:des] [Rand:au] [Fussplatte:du], dans la direction [Steg:du]",
+    "Abstand vom Rand": "Distance [Rand:au]",
+    "Abstand zur Bewehrung": "Distance à [Bewehrung:le]",
+    "Am Flansch, auf der Seite der Anker.": "À [Flansch:le], du côté [Ankerschraube:des].",
+    "Am stärker belasteten Flansch zusammen": "Ensemble à [Flansch:le] la plus chargée",
+    "Anker auf Zug": "[Ankerschraube:Pl] en traction",
+    "Anker je Seite der Stütze": "[Ankerschraube:Pl] par côté [Stütze:du]",
+    "Ankerschraube": "[Ankerschraube:Sg]",
+    "Auf der anderen Seite stehen gleich viele": "Il y en a autant de l’autre côté",
+    "Beide Flansche drücken, der eine mehr.": "Les deux [Flansch:pl] appuient, l’une davantage.",
+    "Beide Flansche drücken: Die Anker bekommen keinen Zug.":
+        "Les deux [Flansch:pl] appuient : [Ankerschraube:les] ne reçoivent pas de traction.",
+    (
+        "Biegesteif: eine Fussplatte auf Mörtel, mit Ankern auf beiden Seiten der Stütze, für "
+        "Druck, Zug, Querkraft und Moment"):
+        (
+            "Rigide : [Fussplatte:un] sur [Mörtel:sg], avec [Ankerschraube:des] des deux côtés "
+            "[Stütze:du], pour compression, traction, [Querkraft:sg] et [Moment:sg]"),
+    "Biegung der Fussplatte": "[Biegung:Sg] [Fussplatte:du]",
+    "Breite der Platte, die den Zug zum Flansch trägt: je Anker unter 45°":
+        (
+            "Largeur [Fussplatte:du] qui porte la traction jusqu’à [Flansch:le] : à 45° pour "
+            "chaque [Ankerschraube:sg]"),
+    (
+        "Das Gewinde hält. Was eine Ankerschraube aus dem Beton reisst, sagen SIA 262 und SIA 263 "
+        "nicht ({stelle}): das ist hier nicht geprüft."):
+        (
+            "Le filetage tient. Ce qui arrache [Ankerschraube:un] [Beton:du], SIA 262 et SIA 263 "
+            "ne le disent pas ({stelle}) : ce n’est pas vérifié ici."),
+    "Die Anker gehen durch den ganzen Beton: l_v muss weniger als {bis:.0f} mm sein.":
+        (
+            "[Ankerschraube:Les] traversent tout [Beton:le] : l_v doit être inférieur à {bis:.0f} "
+            "mm."),
+    (
+        "Die Anker stehen breiter als der Flansch: bei {n} je Seite darf p_A höchstens {bis:.0f} "
+        "mm sein."):
+        (
+            "[Ankerschraube:Les] dépassent la largeur [Flansch:du] : avec {n} par côté, p_A peut "
+            "valoir au plus {bis:.0f} mm."),
+    "Die Anker stehen zu nah am Rand der Platte: b_p muss mindestens {ab:.0f} mm sein.":
+        (
+            "[Ankerschraube:Les] sont trop près [Rand:du] [Fussplatte:du] : b_p doit être d’au "
+            "moins {ab:.0f} mm."),
+    (
+        "Die Anker stehen zu nah: {zeichen} muss für {groesse} mindestens {ab:.0f} mm sein "
+        "({stelle})."):
+        (
+            "[Ankerschraube:Les] sont trop près : {zeichen} doit être d’au moins {ab:.0f} mm pour "
+            "{groesse} ({stelle})."),
+    (
+        "Die Knagge gibt V tiefer ab, als es ankommt. Das Moment daraus hält dieser Druck nicht im"
+        " Gleichgewicht: es bräuchte Anker auf Zug, und die sind hier nicht geprüft. Dafür gibt es"
+        " den eingespannten Stützenfuss."):
+        (
+            "[Knagge:Le] transmet V plus bas qu’il n’arrive. Cette compression n’équilibre pas "
+            "[Moment:le] qui en résulte : il faudrait [Ankerschraube:des] en traction, et elles ne"
+            " sont pas vérifiées ici. Pour cela, il y a [Stützenfuss:le] encastré."),
+    "Die Knagge {profil} stösst an die Anker.": "[Knagge:Le] {profil} touche [Ankerschraube:les].",
+    (
+        "Die Platte hält die Anker allein, als Kragarm ab dem Flansch. Ihr Rand muss sich dafür "
+        "nicht abstützen: darum keine Hebelkräfte in den Ankern."):
+        (
+            "[Fussplatte:Le] tient [Ankerschraube:les] à elle seule, en [Kragarm:sg] depuis "
+            "[Flansch:le]. Son [Rand:sg] n’a pas besoin de s’appuyer pour cela : donc pas d’effet "
+            "de levier dans [Ankerschraube:les]."),
+    (
+        "Die Querbewehrung am Stoss der Anker ({stelle}), und wie das Fundament ihren Zug "
+        "weiterträgt."):
+        (
+            "[Bewehrung:Le] transversale au recouvrement [Ankerschraube:des] ({stelle}), et "
+            "comment [Fundament:le] transmet leur traction."),
+    "Die ganze Platte hebt ab: Unter ihr drückt nichts.":
+        "Toute [Fussplatte:le] se soulève : rien n’appuie dessous.",
+    "Druck unter dem Flansch": "Compression sous [Flansch:le]",
+    "Druck unter dem Flansch, im Gleichgewicht mit den Ankern":
+        "Compression sous [Flansch:le], en [Gleichgewicht:sg] avec [Ankerschraube:les]",
+    "Druck unter dem stärker belasteten Flansch": "Compression sous [Flansch:le] la plus chargée",
+    "C am Flansch [kN]": "C à [Flansch:le] [kN]",
+    "Ein Flansch drückt, auf der anderen Seite ziehen die Anker.":
+        "[Flansch:Un] appuie, de l’autre côté [Ankerschraube:les] tirent.",
+    "Ein Moment um die schwache Achse und eine Querkraft längs der Flansche.":
+        "[Moment:Un] autour de [Achse:le] faible et [Querkraft:un] le long [Flansch:des].",
+    "Ein Produkt mit seinem Widerstand im Beton, als Bemessungswert vom Hersteller":
+        (
+            "Un produit avec sa [Widerstand:sg] dans [Beton:le], comme [Bemessungswert:sg] du "
+            "fabricant"),
+    "Gewinde des Ankers": "Filetage [Ankerschraube:du]",
+    "Kraft je Länge an einem Flansch, aus dem Moment":
+        "Force par longueur sur [Flansch:un], due [Moment:au]",
+    "Länge der Anker im Beton": "Longueur [Ankerschraube:des] dans [Beton:le]",
+    "Länge der Anker im Beton, gerade": "Longueur [Ankerschraube:des] dans [Beton:le], droite",
+    "Länge im Beton": "Longueur dans [Beton:le]",
+    "Längs des Flanschs": "Le long [Flansch:du]",
+    "M unter der Platte [kNm]": "M sous [Fussplatte:le] [kNm]",
+    "Mit Kopf oder Ankerplatte im Beton: was der Beton hält, bleibt offen":
+        "Avec une tête ou une plaque dans [Beton:le] : ce que tient [Beton:le] reste ouvert",
+    "Moment in der Platte am Flansch": "[Moment:Sg] dans [Fussplatte:le] à [Flansch:le]",
+    "Moment unter der Platte, mit dem der Knagge":
+        "[Moment:Sg] sous [Fussplatte:le], avec celui [Knagge:du]",
+    "Moment, das die Platte plastisch trägt": "[Moment:Sg] que [Fussplatte:le] porte plastiquement",
+    (
+        "N und M gehen als Kräftepaar in den Beton: Druck unter einem Flansch, Zug in den Ankern "
+        "der anderen Seite. Was unter dem Steg drückt, zählt nicht."):
+        (
+            "N et M passent dans [Beton:le] sous forme de couple : compression sous [Flansch:un], "
+            "traction dans [Ankerschraube:les] de l’autre côté. Ce qui appuie sous [Steg:le] ne "
+            "compte pas."),
+    "Nach Datenblatt": "Selon fiche technique",
+    "Nach dem Datenblatt des Ankers.": "Selon la fiche technique [Ankerschraube:du].",
+    "Naht am Flansch der Stütze": "[Naht:Sg] à [Flansch:le] [Stütze:du]",
+    "Naht am Steg der Stütze": "[Naht:Sg] à [Steg:le] [Stütze:du]",
+    "Null, wo sie sich berühren; über 50 mm oder 4 · Ø wird der Stoss länger":
+        "Zéro là où elles se touchent ; au-delà de 50 mm ou 4 · Ø, le recouvrement s’allonge",
+    "Nötige gegen vorhandene Länge im Beton":
+        "Longueur nécessaire et longueur disponible dans [Beton:le]",
+    "Resultierende je Länge am Steg": "Résultante par longueur à [Steg:le]",
+    "Stosslänge mit der Bewehrung des Fundaments":
+        "Longueur de recouvrement avec [Bewehrung:le] [Fundament:du]",
+    "Unter dem Gewinde, mindestens so dick wie dieses":
+        "Sous le filetage, au moins aussi épaisse que lui",
+    "Vom Flansch zu den Ankern: so weit kragt die Platte aus":
+        "[Flansch:Du] [Ankerschraube:aux] : jusque-là [Fussplatte:le] est en saillie",
+    "Von der Achse der Stütze zu den Ankern": "De [Achse:le] [Stütze:du] [Ankerschraube:aux]",
+    "Von der Achse der Stütze zur Mitte des Drucks":
+        "De [Achse:le] [Stütze:du] au centre de la compression",
+    "Was das Gewinde eines Ankers trägt": "Ce que porte le filetage d’[Ankerschraube:un]",
+    "Was der Streifen unter einem Flansch trägt": "Ce que porte la bande sous [Flansch:un]",
+    "Widerstand der Anker nach: {quelle}.": "[Widerstand:Sg] [Ankerschraube:des] selon : {quelle}.",
+    "Widerstand je Anker": "[Widerstand:Sg] par [Ankerschraube:sg]",
+    "Wie weit sich der Fuss verdreht: ganz starr ist er nie.":
+        "De combien le pied tourne : il n’est jamais tout à fait rigide.",
+    (
+        "Zug am Fuss braucht Anker, und die sind hier nicht geprüft: Dafür gibt es den "
+        "eingespannten Stützenfuss."):
+        (
+            "Une traction au pied demande [Ankerschraube:des], et elles ne sont pas vérifiées "
+            "ici : pour cela, il y a [Stützenfuss:le] encastré."),
+    "Zug der Anker auf einer Seite, mit dem Zug der Stütze":
+        "Traction [Ankerschraube:des] d’un côté, avec la traction [Stütze:du]",
+    "Zug der Anker auf einer Seite: was der Druck der Stütze nicht hält":
+        "Traction [Ankerschraube:des] d’un côté : ce que la compression [Stütze:du] ne tient pas",
+    "T der Anker [kN]": "T [Ankerschraube:des] [kN]",
+    "Zug einer Ankerreihe: die Stütze zieht, und unter ihr drückt nichts":
+        "Traction d’une rangée [Ankerschraube:de] : [Stütze:le] tire, et rien n’appuie dessous",
+    "Zug gegen Widerstand": "Traction et [Widerstand:sg]",
+    "Zug je Anker": "Traction par [Ankerschraube:sg]",
+    "Zugfestigkeit des Betonstahls, mindestens": "[Zugfestigkeit:Sg] [Betonstahl:du], au moins",
+    "Zugwiderstand je Anker nach Datenblatt":
+        "[Widerstand:Sg] en traction par [Ankerschraube:sg] selon la fiche technique",
+    "Zum Widerstand der Anker fehlt noch, woher er kommt.":
+        "Pour [Widerstand:le] [Ankerschraube:des], il manque encore sa provenance.",
+    (
+        "Zwischen Flansch und Ankern ist zu wenig Platz: e_A darf höchstens {bis:.0f} mm sein, "
+        "oder die Platte wird länger."):
+        (
+            "Il y a trop peu de place entre [Flansch:le] et [Ankerschraube:les] : e_A peut valoir "
+            "au plus {bis:.0f} mm, ou bien [Fussplatte:le] s’allonge."),
+    (
+        "ausserhalb des Flanschs und nicht breiter als er: nur so trägt die Platte ihren Zug zur "
+        "Stütze"):
+        (
+            "à l’extérieur [Flansch:du] et pas plus large qu’elle : c’est ainsi seulement que "
+            "[Fussplatte:le] porte leur traction jusqu’à [Stütze:le]"),
+    (
+        "das Moment um die starke Achse; sein Vorzeichen spielt keine Rolle, weil auf beiden "
+        "Seiten gleich viele Anker stehen"):
+        (
+            "[Moment:le] autour de [Achse:le] fort ; son signe ne joue aucun rôle, car il y a "
+            "autant [Ankerschraube:de] des deux côtés"),
+    "die Knagge gibt V tiefer ab, als es ankommt: was daraus entsteht, kommt zu M dazu":
+        "[Knagge:le] transmet V plus bas qu’il n’arrive : ce qui en résulte s’ajoute à M",
+    (
+        "die Normalkraft, Druck ist negativ. Der kleinste Druck gibt oft den grössten Zug in den "
+        "Ankern: es braucht auch diese Kombination"):
+        (
+            "[Normalkraft:le], la compression est négative. La plus petite compression donne "
+            "souvent la plus grande traction dans [Ankerschraube:les] : il faut aussi cette "
+            "combinaison"),
+    (
+        "die Normalkraft, Druck ist negativ. Zug braucht Anker im Beton: dafür gibt es den "
+        "eingespannten Stützenfuss"):
+        (
+            "[Normalkraft:le], la compression est négative. Une traction demande "
+            "[Ankerschraube:des] dans [Beton:le] : pour cela, il y a [Stützenfuss:le] encastré"),
+    "die Querkraft längs des Stegs; ihr Vorzeichen spielt keine Rolle":
+        "[Querkraft:le] le long [Steg:du] ; son signe ne joue aucun rôle",
+    (
+        "geprüft ist nur ihr Gewinde. Was sie im Beton hält, bleibt offen: SIA 262 und SIA 263 "
+        "sagen es nicht"):
+        (
+            "seul son filetage est vérifié. Ce qui la tient dans [Beton:le] reste ouvert : SIA 262"
+            " et SIA 263 ne le disent pas"),
+    (
+        "in der Richtung des Stegs. Je länger, desto weiter aussen stehen die Anker und desto "
+        "weniger ziehen sie – aber desto mehr biegt sich die Platte"):
+        (
+            "dans la direction [Steg:du]. Plus elle est longue, plus [Ankerschraube:les] sont à "
+            "l’extérieur et moins elles tirent – mais plus [Fussplatte:le] fléchit"),
+    "sie halten nur Zug, nie V": "elles ne tiennent que la traction, jamais V",
+    (
+        "sie muss zwei Dinge halten: den Druck neben dem einen Flansch und den Zug der Anker neben"
+        " dem anderen"):
+        (
+            "elle doit tenir deux choses : la compression à côté d’[Flansch:un] et la traction "
+            "[Ankerschraube:des] à côté de l’autre"),
+    (
+        "{stuetze} auf einer Fussplatte {h_p:.0f} × {b_p:.0f} × {t:.0f} mm, auf {t_m:.0f} mm "
+        "Mörtel, mit {n} Ankern {groesse} auf jeder Seite. N, V und M gelten an der Unterkante der"
+        " Platte, V längs des Stegs und M um die starke Achse."):
+        (
+            "{stuetze} sur [Fussplatte:un] de {h_p:.0f} × {b_p:.0f} × {t:.0f} mm, sur {t_m:.0f} mm"
+            " de [Mörtel:sg], avec {n} [Ankerschraube:pl] {groesse} de chaque côté. N, V et M "
+            "s’appliquent à la face inférieure [Fussplatte:du], V le long [Steg:du] et M autour de"
+            " [Achse:le] fort."),
+    "Abstand der Anker": "Écartement [Ankerschraube:des]",
+    "Abstand der Anker untereinander, längs des Flanschs":
+        "Écartement [Ankerschraube:des] entre elles, le long [Flansch:du]",
+    "Als Bemessungswert, für Stahl und Beton, mit diesen Abständen und Rändern":
+        (
+            "Comme [Bemessungswert:sg], pour l’acier et [Beton:le], avec ces écartements et ces "
+            "[Rand:pl]"),
+    (
+        "Die Anker sind gerippte Stäbe aus {stahl} mit geschnittenem Gewinde. Verankert wird ihre "
+        "Fliessgrenze, nicht nur der Zug, der wirkt: der Stahl gibt so vor dem Beton nach "
+        "({stelle})."):
+        (
+            "[Ankerschraube:Les] sont des [Stab:pl] nervurées en {stahl} à filetage taillé. On "
+            "ancre leur [Fliessgrenze:sg], pas seulement la traction qui agit : l’acier cède ainsi"
+            " avant [Beton:le] ({stelle})."),
+    "Die Stäbe liegen auseinander: um ihren Achsabstand länger":
+        "[Stab:Les] sont écartées : plus long de la distance entre leurs [Achse:pl]",
+    "Durchmesser des gerippten Stabs": "Diamètre [Stab:du] nervurée",
+    "Ein Betonstahl mit Gewinde, der mit der Bewehrung des Fundaments übergreift":
+        (
+            "[Stab:Un] en [Betonstahl:sg] filetée, en recouvrement avec [Bewehrung:le] "
+            "[Fundament:du]"),
+    "Ein Gewinde {groesse} passt nicht auf einen Stab ⌀{D:.0f}: er muss mindestens so dick sein.":
+        (
+            "Un filetage {groesse} ne va pas sur [Stab:un] ⌀{D:.0f} : elle doit être au moins "
+            "aussi épaisse."),
+    "Gerippter Stab": "[Stab:Sg] nervurée",
+    "Lichter Abstand der Anker zu den Stäben im Fundament":
+        "Distance libre [Ankerschraube:des] [Stab:aux] dans [Fundament:le]",
+    "Lichter Abstand der Stösse, der Stab des Fundaments gleich dick":
+        "Distance libre entre les recouvrements, [Stab:le] [Fundament:du] de même diamètre",
+    (
+        "Neben den Ankern bleibt kein Platz für die Stäbe des Fundaments: p_A muss mehr als "
+        "{ab:.0f} mm sein."):
+        (
+            "À côté [Ankerschraube:des], il ne reste pas de place pour [Stab:les] [Fundament:du] :"
+            " p_A doit dépasser {ab:.0f} mm."),
+    "Ob der Widerstand aus dem Datenblatt für diese Abstände, Ränder und diesen Beton gilt.":
+        (
+            "Si [Widerstand:le] de la fiche technique vaut pour ces écartements, ces [Rand:pl] et "
+            "ce [Beton:sg]."),
+    (
+        "ein Betonstahl mit Gewinde, der gerade im Fundament steckt und neben einem Stab der "
+        "Bewehrung liegt. Er braucht viel Tiefe: der Stahl muss fliessen, bevor er aus dem Beton "
+        "reisst"):
+        (
+            "[Stab:un] en [Betonstahl:sg] filetée, placée droite dans [Fundament:le] à côté "
+            "d’[Stab:un] [Bewehrung:du]. Il lui faut beaucoup de profondeur : l’acier doit "
+            "s’écouler avant de s’arracher [Beton:du]"),
+    (
+        "für ein Produkt. Sein Widerstand gilt für Stahl und Beton zusammen und hängt an Abständen"
+        " und Rändern"):
+        (
+            "pour un produit. Sa [Widerstand:sg] vaut pour l’acier et [Beton:le] ensemble et "
+            "dépend des écartements et [Rand:des]"),
+    "Anker|fuss": "[Ankerschraube:Pl]",
 }

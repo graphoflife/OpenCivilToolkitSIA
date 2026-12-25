@@ -1,5 +1,5 @@
 ---
-erzeugt: 5325d0533f17
+erzeugt: d3771038a9a7
 art: modul
 tags: [modul]
 ---
@@ -795,4 +795,5 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.projekt.staebe]]
 - [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]

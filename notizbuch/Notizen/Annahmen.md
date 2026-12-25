@@ -1891,7 +1891,29 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     ohne Anker.
   - **Die Naht der Stütze:** N verteilt sich auf den ganzen Umfang, V nur auf
     die Nähte in seiner Richtung.
-- **Beim Stützenfuss offen** bleiben Zug und ein Moment, das der Druck nicht
+- Der eingespannte Stützenfuss, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Das Kräftepaar:** Druck nur unter einem Flansch, auf dem Streifen aus
+    b_f, d_f und ringsum c, Zug in den Ankern der anderen Seite. Was unter dem
+    Steg drückt, zählt nicht: auf der sicheren Seite.
+  - **Die Platte neben dem Flansch** ist ein Kragarm, plastisch gerechnet. Der
+    Zug jedes Ankers breitet sich unter 45° aus, zusammen höchstens so breit wie
+    der Flansch. Keine Hebelkräfte: der Rand der Platte muss sich nicht
+    abstützen.
+  - **Das Gewinde** eines gerippten Stabs trägt wie eine Zugstange nach SIA 263,
+    um 25 % vermindert, und 0.85 dazu, weil es geschnitten ist. f_u ist das
+    1.05-Fache von f_yk, was SIA 262 für die Klasse A mindestens verlangt.
+  - **Im Beton** gilt der Übergreifungsstoss mit einem gleich dicken Stab des
+    Fundaments, für die Fliessgrenze statt für den Zug, der wirkt. Ein Haken
+    zählt nicht.
+  - **Die Anker halten nie V.** Reibung gibt nur N, nicht der grössere Druck
+    unter dem Flansch.
+  - **Die Naht:** N auf den ganzen Umfang, M als Kräftepaar in den Nähten der
+    Flansche, V in denen des Stegs.
+- **Beim eingespannten Fuss offen** bleibt, was eine Ankerschraube aus dem
+  Beton reisst (SN EN 1992-4 fehlt). **Nicht gerechnet** sind ein Moment um die
+  schwache Achse, die Querbewehrung am Stoss der Anker, das Fundament und wie
+  weit sich der Fuss verdreht.
+- **Beim gelenkigen Stützenfuss offen** bleiben Zug und ein Moment, das der Druck nicht
   hält. **Nicht gerechnet** sind die Anker, der Ausbruch der Betonkante vor der
   Knagge, die Biegung der Platte durch die Knagge, die Stütze und das
   Fundament.

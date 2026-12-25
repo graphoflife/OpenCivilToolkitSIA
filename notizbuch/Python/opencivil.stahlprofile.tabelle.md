@@ -1,5 +1,5 @@
 ---
-erzeugt: 8504f778673d
+erzeugt: becc11633f32
 art: modul
 tags: [modul]
 ---
@@ -177,10 +177,12 @@ Ein Profil aus Vollstahl aus den Zahlen seines Namens, `teile` – siehe [[openc
 
 ## Gebraucht von
 
+- [[opencivil.projekt.artteil]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.stahlbau.schub]]
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlprofile.bleche]]

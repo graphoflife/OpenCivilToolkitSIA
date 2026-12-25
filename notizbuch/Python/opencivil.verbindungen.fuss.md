@@ -1,5 +1,5 @@
 ---
-erzeugt: e5825ddd4c02
+erzeugt: 611c99b1a632
 art: modul
 tags: [modul]
 ---
@@ -193,4 +193,5 @@ Was eine Kombination an der Unterkante der Fussplatte bewirkt, N als Zug positiv
 
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.einspannung]]
 - [[opencivil.verbindungen.nachweise_fuss]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: cb5cf91d4e75
+erzeugt: fc9363fcd087
 art: modul
 tags: [modul]
 ---
@@ -97,6 +97,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holzauflager]]
@@ -113,6 +114,7 @@ die Hilfe.
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.hilfe]]
+- [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]

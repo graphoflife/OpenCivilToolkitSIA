@@ -1,6 +1,6 @@
 # Beispiel
 
-667 calculations carried out, 838 values determined.
+690 calculations carried out, 860 values determined.
 
 ## Derivation
 
@@ -9313,6 +9313,492 @@ $$
 \alpha_{Fva,\text{GZT}} = \frac{R_{a,d}}{F_{Ed}} = \frac{76\,\mathrm{kN}}{45\,\mathrm{kN}} = 1.69 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Fixed column base: Fixed column
+
+**Length of the base plate, in the direction of the web**
+
+$$
+h_p = 400\,\mathrm{mm}
+$$
+
+**Width of the base plate, in the direction of the flanges**
+
+$$
+b_p = 300\,\mathrm{mm}
+$$
+
+**Thickness of the base plate**
+
+$$
+t = 30\,\mathrm{mm}
+$$
+
+**Throat thickness of the fillet weld all around the column**
+
+$$
+a = 6\,\mathrm{mm}
+$$
+
+**Tensile strength of the weld metal** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Anchor bolts per side of the column**
+
+$$
+n_A = 2
+$$
+
+**Spacing of the anchor bolts from each other, along the flange** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+p_A = 150\,\mathrm{mm}
+$$
+
+**Distance of the anchor bolts from the edge of the base plate, in the direction of the web** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+e_A = 50\,\mathrm{mm}
+$$
+
+**Diameter of the ribbed bar**
+
+$$
+\varnothing_A = 20\,\mathrm{mm}
+$$
+
+**Length of the anchor bolts in the concrete, straight** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_v = 900\,\mathrm{mm}
+$$
+
+**Clear distance of the anchor bolts to the bars in the foundation** *(SIA 262:2025, 5.2.6.3)*
+
+$$
+s_A = 0\,\mathrm{mm}
+$$
+
+**Thickness of the mortar joint** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 30\,\mathrm{mm}
+$$
+
+**Compressive strength of the mortar, characteristic** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Length of the concrete under the column, in the direction of the web**
+
+$$
+L = 1500\,\mathrm{mm}
+$$
+
+**Width of the concrete under the column, in the direction of the flanges**
+
+$$
+B = 1500\,\mathrm{mm}
+$$
+
+**Depth of the concrete under the column**
+
+$$
+H = 1000\,\mathrm{mm}
+$$
+
+**Friction coefficient between base plate and mortar** *(by default)*
+
+$$
+\mu = 0.2
+$$
+
+#### Shape
+
+HEB 200 on a base plate 400 × 300 × 30 mm, on 30 mm of mortar, with 2 anchor bolts M20 on each side. N, V and M apply at the underside of the base plate, V along the web and M about the strong axis.
+
+**Side of the distribution area** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[1500\,\mathrm{mm};\ 1000\,\mathrm{mm}\right] = 1\,\mathrm{m}
+$$
+
+**Area of the base plate**
+
+$$
+A_{c0} = 0.12\,\mathrm{m}^{2}
+$$
+
+**Distribution area, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+A_{c1} = 0.9\,\mathrm{m}^{2}
+$$
+
+**Local pressure coefficient** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.9\,\mathrm{m}^{2}}{0.12\,\mathrm{m}^{2}}}\right]\right] = 2.739
+$$
+
+> **Assumption:** Transverse compression or reinforcement takes up the transverse tension below the column, as 4.2.1.11 requires.
+
+**Compressive strength of the mortar, calculated like concrete** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Permitted pressure under the base plate: concrete or mortar** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[2.739 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**How far beside flange and web the base plate presses, elastically** *(by default)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 30\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 73.9\,\mathrm{mm}
+$$
+
+**Strip under one flange, length** *(by default)*
+
+$$
+b_f = \min\left[b_p;\ b + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot 73.9\,\mathrm{mm}\right] = 300\,\mathrm{mm}
+$$
+
+**Strip under one flange, depth** *(by default)*
+
+$$
+\begin{aligned}
+  d_f &= t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 15\,\mathrm{mm} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] + \min\left[73.9\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 162.8\,\mathrm{mm}
+\end{aligned}
+$$
+
+**From the axis of the column to the centre of the compression** *(by default)*
+
+$$
+\begin{aligned}
+  z_c &= \frac{h}{2} + \min\left[c;\ \frac{h_p - h}{2}\right] - \frac{d_f}{2} \\
+  &= \frac{200\,\mathrm{mm}}{2} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] - \frac{162.8\,\mathrm{mm}}{2} \\
+  &= 92.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**From the axis of the column to the anchor bolts**
+
+$$
+z_t = \frac{h_p}{2} - e_A = \frac{400\,\mathrm{mm}}{2} - 50\,\mathrm{mm} = 150\,\mathrm{mm}
+$$
+
+> **Assumption:** N and M go into the concrete as a couple: compression under one flange, tension in the anchor bolts on the other side. What presses under the web does not count.
+
+**From the flange to the anchor bolts: how far the base plate overhangs**
+
+$$
+m = z_t - \frac{h}{2} = 150\,\mathrm{mm} - \frac{200\,\mathrm{mm}}{2} = 50\,\mathrm{mm}
+$$
+
+**Width of the base plate that carries the tension to the flange: at 45° for each anchor bolt** *(by default)*
+
+$$
+\begin{aligned}
+  b_t &= \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right] \\
+  &= \min\left[200\,\mathrm{mm};\ \left(2 - 1\right) \cdot \min\left[150\,\mathrm{mm};\ 20\,\mathrm{mm} + 2 \cdot 50\,\mathrm{mm}\right] + 2 \cdot \min\left[\frac{20\,\mathrm{mm}}{2} + 50\,\mathrm{mm};\ \frac{300\,\mathrm{mm} - \left(2 - 1\right) \cdot 150\,\mathrm{mm}}{2}\right]\right] \\
+  &= 200\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Assumption:** The base plate holds the anchor bolts on its own, as a cantilever from the flange. Its edge need not rest on anything for this: hence no prying forces in the anchor bolts.
+
+> **Assumption:** The anchor bolts are ribbed bars made of B500B with a cut thread. Their yield strength is anchored, not only the tension that acts: this way the steel yields before the concrete (SIA 263:2013, 6.8.2.1).
+
+**Weld all around the column**
+
+$$
+\begin{aligned}
+  U_w &= 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r \\
+  &= 4 \cdot 200\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} - 2 \cdot 9\,\mathrm{mm} - \left(8 - 2 \cdot \pi\right) \cdot 18\,\mathrm{mm} \\
+  &= 1151\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Weld in the direction of V: on both sides of the web**
+
+$$
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right) = 2 \cdot \left(200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) = 268\,\mathrm{mm}
+$$
+
+#### Not verified
+
+A moment about the weak axis and a shear force along the flanges.
+
+The transverse reinforcement at the splice of the anchor bolts (SIA 262:2025, 5.2.6.2), and how the foundation carries their tension onwards.
+
+How far the base rotates: it is never perfectly rigid.
+
+The column itself, including its flexural buckling.
+
+The foundation itself: bending, punching shear and the reinforcement against the transverse tension under the base plate.
+
+Fatigue, earthquake and fire.
+
+### Compression under the flange
+
+#### Compression under the flange – GZT
+
+**Tension of the anchor bolts on one side: what the compression of the column does not hold** *(by default)*
+
+$$
+T_{Ed} = \frac{M_{Ed} - N_{Ed} \cdot z_c}{z_t + z_c} = \frac{40\,\mathrm{kNm} - 300\,\mathrm{kN} \cdot 92.5\,\mathrm{mm}}{150\,\mathrm{mm} + 92.5\,\mathrm{mm}} = 50.5\,\mathrm{kN}
+$$
+
+**Compression under the flange, in equilibrium with the anchor bolts** *(by default)*
+
+$$
+C_{Ed} = T_{Ed} + N_{Ed} = 50.5\,\mathrm{kN} + 300\,\mathrm{kN} = 350.5\,\mathrm{kN}
+$$
+
+**What the strip under one flange carries** *(by default)*
+
+$$
+C_{Rd} = b_f \cdot d_f \cdot f_{Rd} = 300\,\mathrm{mm} \cdot 162.8\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 906.9\,\mathrm{kN}
+$$
+
+**Compression against resistance**
+
+$$
+C_{Ed} = 350.5\,\mathrm{kN} \quad \le \quad C_{Rd} = 906.9\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{C,\text{GZT}} = \frac{C_{Rd}}{C_{Ed}} = \frac{906.9\,\mathrm{kN}}{350.5\,\mathrm{kN}} = 2.59 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Anchor bolts in tension
+
+#### Anchor bolts in tension – GZT
+
+**Tension of the anchor bolts on one side: what the compression of the column does not hold** *(by default)*
+
+$$
+T_{Ed} = \frac{M_{Ed} - N_{Ed} \cdot z_c}{z_t + z_c} = \frac{40\,\mathrm{kNm} - 300\,\mathrm{kN} \cdot 92.5\,\mathrm{mm}}{150\,\mathrm{mm} + 92.5\,\mathrm{mm}} = 50.5\,\mathrm{kN}
+$$
+
+**Tension per anchor bolt**
+
+$$
+F_{t,Ed} = \frac{T_{Ed}}{n_A} = \frac{50.5\,\mathrm{kN}}{2} = 25.3\,\mathrm{kN}
+$$
+
+**Stress area M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Tensile strength of the reinforcing steel, at least** *(SIA 262:2025, 3.2.2.3, table 5)*
+
+$$
+f_{ub} = 1.05 \cdot f_{yk} = 1.05 \cdot 500\,\mathrm{N}/\mathrm{mm}^{2} = 525\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the thread of an anchor bolt carries** *(SIA 263:2013, table 16, (77); 6.2.1.4; 6.2.2.7)*
+
+$$
+\begin{aligned}
+  F_{t,Rd} &= 0.85 \cdot 0.75 \cdot 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} \\
+  &= 0.85 \cdot 0.75 \cdot 0.9 \cdot \frac{525\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} \\
+  &= 59\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Tension versus resistance**
+
+$$
+F_{t,Ed} = 25.3\,\mathrm{kN} \quad \le \quad F_{t,Rd} = 59\,\mathrm{kN}
+$$
+
+**Clear distance between the splices, the bar of the foundation equally thick** *(SIA 262:2025, 5.2.6.4, figure 39)*
+
+$$
+c_s = p_A - 2 \cdot \varnothing_A = 150\,\mathrm{mm} - 2 \cdot 20\,\mathrm{mm} = 110\,\mathrm{mm}
+$$
+
+**Calculated concrete cover** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c_x;\ c_y;\ 3.75 \cdot \varnothing_A\right] \\
+  &= \min\left[0.5 \cdot 110\,\mathrm{mm};\ 590\,\mathrm{mm};\ 665\,\mathrm{mm};\ 3.75 \cdot 20\,\mathrm{mm}\right] \\
+  &= 55\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Anchorage length of a straight bar** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing_A \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_A}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_A}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_A\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 20 \cdot \left(\frac{435}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{20}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 20}{55}\right)^{1/2};\ 10 \cdot 20\right] \\
+  &= 674\,\mathrm{mm} \quad \left(\varnothing_A\ \text{in}\ \mathrm{mm},\ f_{yd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Lap length with the reinforcement of the foundation** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_{sd} = \max\left[1.2 \cdot l_{bd};\ 15 \cdot \varnothing_A\right] = \max\left[1.2 \cdot 674\,\mathrm{mm};\ 15 \cdot 20\,\mathrm{mm}\right] = 808\,\mathrm{mm}
+$$
+
+**Required versus available length in the concrete**
+
+$$
+l_{sd} = 808\,\mathrm{mm} \quad \le \quad l_v = 900\,\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{T,\text{GZT}} = \frac{l_v}{l_{sd}} = \frac{900\,\mathrm{mm}}{808\,\mathrm{mm}} = 1.11 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Bending of the base plate
+
+#### Bending of the base plate – GZT
+
+**Tension of the anchor bolts on one side: what the compression of the column does not hold** *(by default)*
+
+$$
+T_{Ed} = \frac{M_{Ed} - N_{Ed} \cdot z_c}{z_t + z_c} = \frac{40\,\mathrm{kNm} - 300\,\mathrm{kN} \cdot 92.5\,\mathrm{mm}}{150\,\mathrm{mm} + 92.5\,\mathrm{mm}} = 50.5\,\mathrm{kN}
+$$
+
+**Moment in the base plate at the flange** *(by default)*
+
+$$
+M_{p,Ed} = T_{Ed} \cdot m = 50.5\,\mathrm{kN} \cdot 50\,\mathrm{mm} = 2.53\,\mathrm{kNm}
+$$
+
+**Moment that the base plate carries plastically** *(SIA 263:2013, 5.1.1.2; 5.1.3.1)*
+
+$$
+M_{p,Rd} = \frac{b_t \cdot t^{2}}{4} \cdot f_{yd} = \frac{200\,\mathrm{mm} \cdot \left(30\,\mathrm{mm}\right)^{2}}{4} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 15.21\,\mathrm{kNm}
+$$
+
+**Moment against bending resistance**
+
+$$
+M_{p,Ed} = 2.53\,\mathrm{kNm} \quad \le \quad M_{p,Rd} = 15.21\,\mathrm{kNm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Mp,\text{GZT}} = \frac{M_{p,Rd}}{M_{p,Ed}} = \frac{15.21\,\mathrm{kNm}}{2.53\,\mathrm{kNm}} = 6.02 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Shear force at the base
+
+#### Shear force at the base – GZT
+
+**Friction under the base plate, with the compression of this combination** *(by default)*
+
+$$
+V_{Rd} = \mu \cdot N_{Ed} = 0.2 \cdot 300\,\mathrm{kN} = 60\,\mathrm{kN}
+$$
+
+**Shear force against friction**
+
+$$
+V_{Ed} = 30\,\mathrm{kN} \quad \le \quad V_{Rd} = 60\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{60\,\mathrm{kN}}{30\,\mathrm{kN}} = 2.00 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Fillet welds at the base
+
+#### Fillet welds at the base – GZT
+
+**Axial force per length, on the weld all around** *(by default)*
+
+$$
+q_{N,Ed} = \frac{N_{Ed}}{U_w} = \frac{300\,\mathrm{kN}}{1151\,\mathrm{mm}} = 261\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length at one flange, from the moment** *(by default)*
+
+$$
+q_{M,Ed} = \frac{M_{Ed}}{\left(h - t_f\right) \cdot l_f} = \frac{40\,\mathrm{kNm}}{\left(200\,\mathrm{mm} - 15\,\mathrm{mm}\right) \cdot 355\,\mathrm{mm}} = 609\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Together at the more heavily loaded flange** *(by default)*
+
+$$
+F_{f,Ed} = q_{N,Ed} + q_{M,Ed} = 261\,\mathrm{N}/\mathrm{mm} + 609\,\mathrm{N}/\mathrm{mm} = 870\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Shear force per length, on the welds in its direction** *(by default)*
+
+$$
+q_{V,Ed} = \frac{V_{Ed}}{l_V} = \frac{30\,\mathrm{kN}}{268\,\mathrm{mm}} = 112\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultant per length at the web** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{w,Ed} = \sqrt{\left(q_{N,Ed}\right)^{2} + \left(q_{V,Ed}\right)^{2}} = \sqrt{\left(261\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(112\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 284\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured through the throat** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured along the leg** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length against resistance of the weld**
+
+$$
+F_{f,Ed} = 870\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length against resistance of the weld**
+
+$$
+F_{w,Ed} = 284\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{870\,\mathrm{N}/\mathrm{mm}} = 1.69 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -17027,6 +17513,30 @@ $$
 K_{ser,1,\gamma} = K_{ser,1} \cdot \left(1 - 0.5 \cdot \frac{\gamma}{90^{\circ}}\right)
 $$
 
+**From the axis of the column to the centre of the compression** *(by default)*
+
+$$
+z_c = \frac{h}{2} + \min\left[c;\ \frac{h_p - h}{2}\right] - \frac{d_f}{2}
+$$
+
+**From the axis of the column to the anchor bolts**
+
+$$
+z_t = \frac{h_p}{2} - e_A
+$$
+
+**From the flange to the anchor bolts: how far the base plate overhangs**
+
+$$
+m = z_t - \frac{h}{2}
+$$
+
+**Width of the base plate that carries the tension to the flange: at 45° for each anchor bolt** *(by default)*
+
+$$
+b_t = \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right]
+$$
+
 ### Shearing of the bolts
 
 **Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -17295,6 +17805,18 @@ $$
 q_{V,Ed} = \frac{V_{Ed}}{l_V}
 $$
 
+**Force per length at one flange, from the moment** *(by default)*
+
+$$
+q_{M,Ed} = \frac{M_{Ed}}{\left(h - t_f\right) \cdot l_f}
+$$
+
+**Together at the more heavily loaded flange** *(by default)*
+
+$$
+F_{f,Ed} = q_{N,Ed} + q_{M,Ed}
+$$
+
 ### Bolts in the timber
 
 **From this thickness on the timber carries fully** *(SIA 265:2012, table 42, (128))*
@@ -17477,6 +17999,84 @@ $$
 
 $$
 M_{Rd} = \eta_w \cdot f_{m,d} \cdot W_{net}
+$$
+
+### Compression under the flange
+
+**Tension of the anchor bolts on one side: what the compression of the column does not hold** *(by default)*
+
+$$
+T_{Ed} = \frac{M_{Ed} - N_{Ed} \cdot z_c}{z_t + z_c}
+$$
+
+**Compression under the flange, in equilibrium with the anchor bolts** *(by default)*
+
+$$
+C_{Ed} = T_{Ed} + N_{Ed}
+$$
+
+**What the strip under one flange carries** *(by default)*
+
+$$
+C_{Rd} = b_f \cdot d_f \cdot f_{Rd}
+$$
+
+### Anchor bolts in tension
+
+**Tension per anchor bolt**
+
+$$
+F_{t,Ed} = \frac{T_{Ed}}{n_A}
+$$
+
+**Tensile strength of the reinforcing steel, at least** *(SIA 262:2025, 3.2.2.3, table 5)*
+
+$$
+f_{ub} = 1.05 \cdot f_{yk}
+$$
+
+**What the thread of an anchor bolt carries** *(SIA 263:2013, table 16, (77); 6.2.1.4; 6.2.2.7)*
+
+$$
+F_{t,Rd} = 0.85 \cdot 0.75 \cdot 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
+$$
+
+**Clear distance between the splices, the bar of the foundation equally thick** *(SIA 262:2025, 5.2.6.4, figure 39)*
+
+$$
+c_s = p_A - 2 \cdot \varnothing_A
+$$
+
+**Calculated concrete cover** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+c_d = \min\left[0.5 \cdot c_s;\ c_x;\ c_y;\ 3.75 \cdot \varnothing_A\right]
+$$
+
+**Anchorage length of a straight bar** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+l_{bd} = \max\left[50 \cdot 1.0 \cdot \varnothing_A \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_A}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_A}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_A\right] \quad \left(\varnothing_A\ \text{in}\ \mathrm{mm},\ f_{yd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Lap length with the reinforcement of the foundation** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_{sd} = \max\left[1.2 \cdot l_{bd};\ 15 \cdot \varnothing_A\right]
+$$
+
+### Bending of the base plate
+
+**Moment in the base plate at the flange** *(by default)*
+
+$$
+M_{p,Ed} = T_{Ed} \cdot m
+$$
+
+**Moment that the base plate carries plastically** *(SIA 263:2013, 5.1.1.2; 5.1.3.1)*
+
+$$
+M_{p,Rd} = \frac{b_t \cdot t^{2}}{4} \cdot f_{yd}
 $$
 
 ### Foundation
@@ -18947,6 +19547,28 @@ $$
 | Compression at the step joint | GZT | $R_{S,d} = 52.6\,\mathrm{kN}$ | $F_{Ed} = 45.0\,\mathrm{kN}$ | $1.17$ |
 | Chord at the step joint | GZT | $R_{a,d} = 76.0\,\mathrm{kN}$ | $F_{Ed} = 45.0\,\mathrm{kN}$ | $1.69$ |
 
+### Fixed column
+
+**Data for the connection**
+
+$$
+h_p = 400\,\mathrm{mm} \qquad b_p = 300\,\mathrm{mm} \qquad t = 30\,\mathrm{mm} \qquad a = 6\,\mathrm{mm} \qquad n_A = 2 \qquad e_A = 50\,\mathrm{mm} \qquad l_v = 900\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | M under the base plate [kNm] | C at the flange [kN] | T of the anchor bolts [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $-300.0$ | $30.0$ | $40.00$ | $350.5$ | $50.5$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compression under the flange | GZT | $C_{Rd} = 906.9\,\mathrm{kN}$ | $C_{Ed} = 350.5\,\mathrm{kN}$ | $2.59$ |
+| Anchor bolts in tension | GZT | $l_v = 900\,\mathrm{mm}$ | $l_{sd} = 808\,\mathrm{mm}$ | $1.11$ |
+| Bending of the base plate | GZT | $M_{p,Rd} = 15.21\,\mathrm{kNm}$ | $M_{p,Ed} = 2.53\,\mathrm{kNm}$ | $6.02$ |
+| Shear force at the base | GZT | $V_{Rd} = 60.0\,\mathrm{kN}$ | $V_{Ed} = 30.0\,\mathrm{kN}$ | $2.00$ |
+| Fillet welds at the base | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 870\,\mathrm{N}/\mathrm{mm}$ | $1.69$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -19913,6 +20535,28 @@ All verifications performed are satisfied.
 | Degree of compliance Compression at the step joint – GZT | $\alpha_{Fca,\text{GZT}}$ | $1.17$ |  | calculated |
 | Degree of compliance Chord at the step joint – GZT | $\alpha_{Fva,\text{GZT}}$ | $1.69$ |  | calculated |
 | Depth of the cut | $t_v$ | $40$ | mm | Default |
+| Width of the concrete under the column, in the direction of the flanges | $B$ | $1500$ | mm | Default |
+| Diameter of the ribbed bar | $\varnothing_A$ | $20$ | mm | Default |
+| Depth of the concrete under the column | $H$ | $1000$ | mm | Default |
+| Length of the concrete under the column, in the direction of the web | $L$ | $1500$ | mm | Default |
+| Throat thickness of the fillet weld all around the column | $a$ | $6$ | mm | Default |
+| Width of the base plate, in the direction of the flanges | $b_p$ | $300$ | mm | Default |
+| Distance of the anchor bolts from the edge of the base plate, in the direction of the web | $e_A$ | $50$ | mm | Default |
+| Compressive strength of the mortar, characteristic | $f_{ck,m}$ | $50$ | N/mm² | Default |
+| Tensile strength of the weld metal | $f_{uE}$ | $510$ | N/mm² | Default |
+| Length of the base plate, in the direction of the web | $h_p$ | $400$ | mm | Default |
+| Length of the anchor bolts in the concrete, straight | $l_v$ | $900$ | mm | Default |
+| Friction coefficient between base plate and mortar | $\mu$ | $0.2$ |  | Default |
+| Anchor bolts per side of the column | $n_A$ | $2$ |  | Default |
+| Degree of compliance Anchor bolts in tension – GZT | $\alpha_{T,\text{GZT}}$ | $1.11$ |  | calculated |
+| Degree of compliance Compression under the flange – GZT | $\alpha_{C,\text{GZT}}$ | $2.59$ |  | calculated |
+| Degree of compliance Fillet welds at the base – GZT | $\alpha_{Fw,\text{GZT}}$ | $1.69$ |  | calculated |
+| Degree of compliance Shear force at the base – GZT | $\alpha_{V,\text{GZT}}$ | $2.00$ |  | calculated |
+| Degree of compliance Bending of the base plate – GZT | $\alpha_{Mp,\text{GZT}}$ | $6.02$ |  | calculated |
+| Spacing of the anchor bolts from each other, along the flange | $p_A$ | $150$ | mm | Default |
+| Clear distance of the anchor bolts to the bars in the foundation | $s_A$ | $0$ | mm | Default |
+| Thickness of the base plate | $t$ | $30$ | mm | Default |
+| Thickness of the mortar joint | $t_m$ | $30$ | mm | Default |
 | Spacing between them, parallel to the grain | $a_1$ | $85$ | mm | Default |
 | Spacing of the rows perpendicular to the grain | $a_2$ | $50$ | mm | Default |
 | From the foremost dowels to the end grain | $a_3$ | $85$ | mm | Default |

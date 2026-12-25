@@ -615,4 +615,10 @@ SAETZE: Dict[str, str] = {
         "La surface qui appuie est mise en évidence : {b} de largeur et {l} de longueur.",
     "Hervorgehoben ist die Stirn, die drückt. Das Vorholz schert auf {a} ab.":
         "Le bout qui appuie est mis en évidence. Le débord cède par [Schub:sg] sur {a}.",
+    "Am meisten Zug bekommen die Anker in «{name}»: {T_Ed} auf einer Seite, {F} je Anker.":
+        (
+            "[Ankerschraube:Les] reçoivent le plus de traction dans « {name} » : {T_Ed} d’un côté,"
+            " {F} par [Ankerschraube:sg]."),
+    "Hervorgehoben sind die Streifen, die unter den Flanschen drücken: jeder trägt {C}.":
+        "En évidence, les bandes qui appuient sous [Flansch:les] : chacune porte {C}.",
 }

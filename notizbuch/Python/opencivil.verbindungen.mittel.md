@@ -1,5 +1,5 @@
 ---
-erzeugt: bc5fb0a974ed
+erzeugt: e7d2301e9cd5
 art: modul
 tags: [modul]
 ---
@@ -10,6 +10,7 @@ tags: [modul]
 
 ## Module
 
+- [[opencivil.verbindungen.mittel.anker]] – Anker im Beton, die eine Fussplatte auf Zug halten.
 - [[opencivil.verbindungen.mittel.holz_an_holz]] – Stifte, die nur durch Holz gehen (SIA 265:2012).
 - [[opencivil.verbindungen.mittel.kehlnaht]] – was eine Kehlnaht trägt.
 - [[opencivil.verbindungen.mittel.kerbe]] – ein Träger aus Holz, am Auflager ausgeklinkt.

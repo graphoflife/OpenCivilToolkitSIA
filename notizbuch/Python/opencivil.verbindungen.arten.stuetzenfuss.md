@@ -1,5 +1,5 @@
 ---
-erzeugt: 408301a5ce6d
+erzeugt: 4cb7c00ee4bf
 art: modul
 tags: [modul]
 ---
@@ -166,6 +166,14 @@ def nicht_geprueft(self) -> Sequence[str]
 
 Was diese Verbindung nicht prüft, je ein Satz.
 
+#### Form.auch_nicht_geprueft
+
+```python
+def auch_nicht_geprueft(self) -> Sequence[str]
+```
+
+Was an keinem Fuss geprüft ist, gelenkig oder eingespannt.
+
 #### Form.zeichnung
 
 ```python
@@ -215,11 +223,18 @@ def pressung(self, f: Form) -> oertliche_pressung.Teilflaeche
 def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 ```
 
+#### Stuetzenfuss.bausteine
+
+```python
+def bausteine(self, f: Form, teile: Dict[str, Any]) -> Fuss
+```
+
+Die Bausteine der Nachweise, aus dem, was jeder Fuss hat.
+
 #### Stuetzenfuss._hinweise
 
 ```python
-@staticmethod
-def _hinweise(f: Form) -> List[str]
+def _hinweise(self, f: Form) -> List[str]
 ```
 
 Was auffällt, ohne ein Nachweis zu sein: die Dicke der Fuge und der Nähte.
@@ -231,6 +246,23 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 ```
 
 Was der Beton trägt, welche Fläche drückt, und die Masse von Knagge und Nähten.
+
+#### Stuetzenfuss.lage
+
+```python
+def lage(self, f: Form, masse: Dict[str, Any]) -> str
+```
+
+Der erste Satz der Herleitung: was wo steht, und wo die Kräfte gelten.
+
+#### Stuetzenfuss._flansch_schreiben
+
+```python
+@staticmethod
+def _flansch_schreiben(f: Form, fuss: Fuss, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Dict[str, Wert]
+```
+
+Der Streifen unter einem Flansch. Zurück kommen seine Masse und die der Stütze.
 
 
 ## Konstanten
@@ -265,8 +297,9 @@ Was der Beton trägt, welche Fläche drückt, und die Masse von Knagge und Näht
 
 ## Gebraucht von
 
-- [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.verbindungen.arten]]
+- [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.stuetzenfuss_bild]]
 - [[opencivil.web.verbindungsdaten]]
 
@@ -278,13 +311,13 @@ Was der Beton trägt, welche Fläche drückt, und die Masse von Knagge und Näht
 - [[Druckfestigkeit vor einer Knagge]] · `Stuetzenfuss._knagge_schreiben`
 - [[Hebelarm einer Knagge]] · `Stuetzenfuss._knagge_schreiben`
 - [[Länge des Streifens unter dem Steg]] · `Stuetzenfuss._flaeche_schreiben`
-- [[Länge des Streifens unter einem Flansch]] · `Stuetzenfuss._flaeche_schreiben`
+- [[Länge des Streifens unter einem Flansch]] · `Stuetzenfuss._flansch_schreiben`
 - [[Nähte am Steg eines I-Profils]] · `Stuetzenfuss._naht_schreiben`
 - [[Nähte an beiden Flanschen eines I-Profils]] · `Stuetzenfuss._naht_schreiben`
-- [[Tiefe des Streifens unter einem Flansch]] · `Stuetzenfuss._flaeche_schreiben`
+- [[Tiefe des Streifens unter einem Flansch]] · `Stuetzenfuss._flansch_schreiben`
 - [[Tiefe einer Knagge im Beton]] · `Stuetzenfuss._knagge_schreiben`
 - [[Umfang eines I-Profils]] · `Stuetzenfuss._naht_schreiben`
 - [[Wirksame Breite einer Knagge]] · `Stuetzenfuss._knagge_schreiben`
 - [[Wirksame Fläche unter einer Fussplatte]] · `Stuetzenfuss._flaeche_schreiben`
-- [[Wirksamer Überstand eines Blechs]] · `Stuetzenfuss._flaeche_schreiben`
+- [[Wirksamer Überstand eines Blechs]] · `Stuetzenfuss._flansch_schreiben`
 - [[Wirksamer Überstand eines Blechs]] · `Stuetzenfuss._knagge_schreiben`

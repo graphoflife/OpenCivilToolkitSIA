@@ -1,5 +1,5 @@
 ---
-erzeugt: d893a7258e8c
+erzeugt: 37dd8660ee40
 art: modul
 tags: [modul]
 ---
@@ -66,7 +66,7 @@ Was die Prozedur einer Verbindung findet – ohne `bausteine`, wo die Masse nich
 - `meldungen: List[str] = field(default_factory=list)` – Warum sie nicht rechnet.
 - `hinweise: List[str] = field(default_factory=list)`
 - `bausteine: Union[Bausteine, Fuss, None] = None`
-- `wirkungen: Dict[str, Union[Wirkung, Fusswirkung]] = field(default_factory=dict)` – Je Kennung einer Kombination, was sie bewirkt.
+- `wirkungen: Dict[str, Union[Wirkung, Fusswirkung, Einspannwirkung]] = field(default_factory=dict)` – Je Kennung einer Kombination, was sie bewirkt.
 - `je_blech: float = 1.0` – Welcher Teil der Kräfte im am stärksten belasteten Blech wirkt – eins, wo es nur eines gibt.
 - `biegt_den_steg: bool = False` – Ob das Gelenk so liegt, dass die Naht ein Moment in den Steg bringen muss.
 
@@ -204,6 +204,7 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.verbindungen.bausteine]]
+- [[opencivil.verbindungen.einspannung]]
 - [[opencivil.verbindungen.fuss]]
 - [[opencivil.verbindungen.nachweise]]
 
@@ -213,6 +214,7 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.druck]]
+- [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holzauflager]]

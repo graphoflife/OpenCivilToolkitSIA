@@ -1,5 +1,5 @@
 ---
-erzeugt: 54ef0c8c7669
+erzeugt: de4daa3115c2
 art: modul
 tags: [modul]
 ---
@@ -20,6 +20,8 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.aussenbleche]] – ein Holz zwischen zwei Blechen, mit Bolzen.
 - [[opencivil.verbindungen.arten.druck]] – was Verbindungen teilen, in denen Holz auf Holz drückt.
 - [[opencivil.verbindungen.arten.druck_bild]] – Ansicht und Schnitt, wo Holz auf Holz drückt.
+- [[opencivil.verbindungen.arten.einspannung]] – eine Stahlstütze, im Beton eingespannt.
+- [[opencivil.verbindungen.arten.einspannung_bild]] – Ansicht und Grundriss eines eingespannten Stützenfusses.
 - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
 - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
 - [[opencivil.verbindungen.arten.gekreuzt]] – zwei Hölzer kreuzen sich, mit Bolzen verbunden.
@@ -85,6 +87,7 @@ Womit verbunden wird.
 - `HOLZAUFLAGER = ('holzauflager', beschriftung(T('Trägerauflager')), T('Ein Träger aus…`
 - `VERSATZ = ('versatz', beschriftung(T('Versatz')), T('Eine Strebe aus Holz drück…`
 - `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
+- `EINSPANNUNG = ('einspannung', beschriftung(T('Eingespannter Stützenfuss')), T('Bieg…`
 
 #### Verbindungsart.paarung
 
@@ -103,6 +106,7 @@ def paarung(self) -> Paarung
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holzauflager]]

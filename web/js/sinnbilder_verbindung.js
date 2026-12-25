@@ -157,6 +157,26 @@ export const ZEICHEN = {
     pfade: ['M8.5 2v11 M15.5 2v11', 'M2.5 17h19v5h-19z'],
     flaechen: ['M4.5 13h15v2.4h-15z'],
   },
+  // Derselbe Fuss mit einem Anker auf jeder Seite der Stütze.
+  'vb-art-einspannung': {
+    pfade: ['M9 2v9 M15 2v9', 'M2 15h20v7H2z', 'M5 8.5V20 M19 8.5V20', 'M3.4 20h3.2 M17.4 20h3.2'],
+    flaechen: ['M3 11h18v2.4H3z'],
+  },
+  // Die Anker: Mutter, Platte und Schaft; dann, was sie im Beton hält.
+  'vb-anker': {
+    pfade: ['M12 2.5V21', 'M2 11.5h20', 'M8.5 21h7', 'M5 15v.01 M18.5 14.5v.01 M7 19v.01 M17 18.5v.01'],
+    flaechen: ['M8.5 5h7v3h-7z', 'M4 8.6h16v2H4z'],
+  },
+  'vb-anker-stoss': {
+    pfade: ['M10 2v17 M14 8v14', 'M8.6 7l2.8-1 M8.6 11l2.8-1 M8.6 15l2.8-1 M12.6 12l2.8-1 M12.6 16l2.8-1 M12.6 20l2.8-1', 'M2 5h6 M16 5h6'],
+  },
+  'vb-anker-produkt': {
+    pfade: ['M12 2v7', 'M2 5h7 M15 5h7', 'M9 9h6v11H9z', 'M9 12.5h6 M9 16h6'],
+  },
+  'vb-anker-kopf': {
+    pfade: ['M12 2v16', 'M2 5h7 M15 5h7'],
+    flaechen: ['M7.5 18h9v3h-9z'],
+  },
   // Die Stütze von oben, dann die Fussplatte und der Beton unter ihr.
   'vb-stuetze': {
     pfade: ['M4 5h16 M4 19h16 M12 5v14'],

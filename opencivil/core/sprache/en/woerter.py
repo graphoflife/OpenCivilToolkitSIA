@@ -280,6 +280,10 @@ WOERTER: Dict[str, Wort] = {
         "base plate", "base plates", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen; aus Stahl, die einer Stützmauer heisst «base slab»"),
+    "Ankerschraube": Wort(
+        "anchor bolt", "anchor bolts", "",
+        quelle="gängige Fachsprache im Stahlbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «holding-down bolt»"),
     "Knagge": Wort(
         "shear key", "shear keys", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

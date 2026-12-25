@@ -1,5 +1,5 @@
 ---
-erzeugt: b7dbaad1aa60
+erzeugt: 2f0d77f32c28
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -36,7 +36,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss|Stuetzenfuss._flaeche_schreiben]]
+- [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss._flansch_schreiben|Stuetzenfuss._flansch_schreiben]]
 
 ## Themen
 

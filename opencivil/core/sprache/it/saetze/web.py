@@ -597,4 +597,10 @@ SAETZE: Dict[str, str] = {
         "È evidenziata la superficie che preme: larga {b} e lunga {l}.",
     "Hervorgehoben ist die Stirn, die drückt. Das Vorholz schert auf {a} ab.":
         "È evidenziata la testa che preme. La sporgenza cede per [Schub:sg] su {a}.",
+    "Am meisten Zug bekommen die Anker in «{name}»: {T_Ed} auf einer Seite, {F} je Anker.":
+        (
+            "[Ankerschraube:I] ricevono la trazione maggiore in «{name}»: {T_Ed} da un lato, {F} "
+            "per [Ankerschraube:sg]."),
+    "Hervorgehoben sind die Streifen, die unter den Flanschen drücken: jeder trägt {C}.":
+        "In evidenza le strisce che premono sotto [Flansch:i]: ciascuna porta {C}.",
 }

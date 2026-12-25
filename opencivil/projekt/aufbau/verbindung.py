@@ -23,8 +23,8 @@ from opencivil.projekt.materialfelder import wirkt
 from opencivil.projekt.meldung import ProjektFehler, ort_von
 from opencivil.projekt.verbindung import VerbindungEintrag
 from opencivil.verbindungen import (
-    nachweise as am_blech, nachweise_druck as am_druck, nachweise_fuss as am_fuss,
-    nachweise_holz as am_holz, nachweise_versatz as am_versatz,
+    nachweise as am_blech, nachweise_druck as am_druck, nachweise_einspannung as am_anker,
+    nachweise_fuss as am_fuss, nachweise_holz as am_holz, nachweise_versatz as am_versatz,
 )
 from opencivil.verbindungen.arten import ARTEN
 from opencivil.verbindungen.bauteil import Verbindungsbefund
@@ -39,7 +39,8 @@ if TYPE_CHECKING:
 #: die Verbindungsmittel, dann das Holz, dann der Stahl, dann der Stützenfuss.
 FELDER = tuple(f"verbindung_{k.FELD}" for k in (
     am_blech.Abscheren, *am_holz.NACHWEISE, *am_druck.NACHWEISE, *am_versatz.NACHWEISE,
-    *am_blech.NACHWEISE[1:], am_blech.Stirnkraft, *am_fuss.NACHWEISE))
+    *am_blech.NACHWEISE[1:], am_blech.Stirnkraft, am_fuss.Fussdruck, *am_anker.NACHWEISE[:3],
+    *am_fuss.NACHWEISE[1:]))
 
 #: Je Materialfeld des Eintrags die Rolle des Stoffs im Kern und wie ihn die Maske nennt.
 STOFFE = {"stahl_traeger": ("traeger", T("Stahl des Trägers")),
@@ -49,7 +50,8 @@ STOFFE = {"stahl_traeger": ("traeger", T("Stahl des Trägers")),
           "holz": ("holz", T("Holz")),
           "holz_2": ("holz_2", T("Zweites Holz")),
           "stahl_stuetze": ("stuetze", T("Stahl der Stütze")),
-          "beton": ("beton", T("Beton"))}
+          "beton": ("beton", T("Beton")),
+          "betonstahl": ("betonstahl", T("Betonstahl"))}
 
 
 def bauen(art: "Bauteilart", eintrag: VerbindungEintrag, aufbau: Aufbau) -> Bauteil:

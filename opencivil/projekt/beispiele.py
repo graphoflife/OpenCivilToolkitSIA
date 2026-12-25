@@ -236,6 +236,10 @@ def beispiel() -> Projekt:
     strebe = projekt.verbindung(T("Strebe im Versatz"), art="versatz", holz=stab.holz,
                                 holz_2=stab.holz)
     strebe.kombination("GZT", V=0.0, N=-45.0)
+    # Und eine eingespannte Stütze mit Moment: zwei gerippte Stäbe auf jeder
+    # Seite -- grün; am knappsten ist die Länge der Anker im Beton.
+    mast = projekt.verbindung(T("Eingespannte Stütze"), art="einspannung")
+    mast.kombination("GZT", N=-300.0, V=30.0, M=40.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

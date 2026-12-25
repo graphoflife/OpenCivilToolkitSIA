@@ -1,5 +1,5 @@
 ---
-erzeugt: f4d06d2bc816
+erzeugt: 5b22c6ce6dae
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 5.2.5.6, (108)"
@@ -10,33 +10,34 @@ normstelle: "SIA 262:2025, 5.2.5.6, (108)"
 *In der Herleitung: «Verankerungslänge eines geraden Stabs»*
 
 $$
-l_{bd} = \max\left[50 \cdot 1.0 \cdot \varnothing_x \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_x}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_x}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_x\right] \quad \left(\varnothing_x\ \text{in}\ \mathrm{mm},\ f_{yd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+l_{bd} = \max\left[50 \cdot 1.0 \cdot \varnothing_A \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_A}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_A}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_A\right] \quad \left(\varnothing_A\ \text{in}\ \mathrm{mm},\ f_{yd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\varnothing_x$ | Durchmesser der Bewehrung unten in x | mm | Vorgabe |
+| $\varnothing_A$ | Durchmesser des gerippten Stabs | mm | Vorgabe |
 | $f_{yd}$ | Bemessungswert der Fliessgrenze | N/mm² | [[Bemessungswert der Fliessgrenze]] |
 | $f_{ck}$ | Charakteristische Zylinderdruckfestigkeit | N/mm² | Vorgabe |
 | $c_d$ | – | mm | [[Rechnerische Überdeckung für die Verankerung]] |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \begin{aligned}
-  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing_x \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_x}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_x}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_x\right] \\
-  &= \max\left[50 \cdot 1.0 \cdot 16 \cdot \left(\frac{435}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{16}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 16}{50}\right)^{1/2};\ 10 \cdot 16\right] \\
-  &= 469\,\mathrm{mm} \quad \left(\varnothing_x\ \text{in}\ \mathrm{mm},\ f_{yd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing_A \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_A}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_A}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_A\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 20 \cdot \left(\frac{435}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{20}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 20}{55}\right)^{1/2};\ 10 \cdot 20\right] \\
+  &= 674\,\mathrm{mm} \quad \left(\varnothing_A\ \text{in}\ \mathrm{mm},\ f_{yd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
 \end{aligned}
 $$
 
 ## Gebraucht von
 
 - [[Aufgebogener Schenkel]]
+- [[Stosslänge nach Näherungsstufe 2]]
 
 ## Im Code
 
@@ -44,6 +45,7 @@ $$
 
 ## Themen
 
+- [[Anker auf Zug]]
 - [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

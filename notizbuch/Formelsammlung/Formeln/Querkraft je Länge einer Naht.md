@@ -1,5 +1,5 @@
 ---
-erzeugt: 553c0aa7e2b6
+erzeugt: 7e8798f0aa31
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -30,6 +30,7 @@ $$
 
 ## Im Code
 
+- [[opencivil.verbindungen.nachweise_einspannung#Einspannnaht|Einspannnaht._stuetze]]
 - [[opencivil.verbindungen.nachweise_fuss#Fussnaht._knagge|Fussnaht._knagge]]
 - [[opencivil.verbindungen.nachweise_fuss#Fussnaht|Fussnaht._stuetze]]
 

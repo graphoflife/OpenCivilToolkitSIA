@@ -1,5 +1,5 @@
 ---
-erzeugt: c79880847c13
+erzeugt: d0f19e4f58ec
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -7,31 +7,36 @@ normstelle: "nach Vorgabe"
 > [!info] Normstelle
 > nach Vorgabe
 
-*In der Herleitung: «Knagge: Kraft je Länge an einem Flansch, aus dem Moment»*
+*In der Herleitung: «Kraft je Länge an einem Flansch, aus dem Moment»*
 
 $$
-q_{f,Ed} = \frac{M_{K,Ed}}{\left(h_{K} - t_{f,K}\right) \cdot l_f}
+q_{M,Ed} = \frac{M_{Ed}}{\left(h - t_f\right) \cdot l_f}
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $M_{K,Ed}$ | – | kNm | Zwischenwert |
-| $h_{K}$ | – | mm | Zwischenwert |
-| $t_{f,K}$ | – | mm | Zwischenwert |
+| $M_{Ed}$ | – | kNm | Zwischenwert |
+| $h$ | – | mm | Zwischenwert |
+| $t_f$ | – | mm | Zwischenwert |
 | $l_f$ | – | mm | Zwischenwert |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-q_{f,Ed} = \frac{M_{K,Ed}}{\left(h_{K} - t_{f,K}\right) \cdot l_f} = \frac{4.4\,\mathrm{kNm}}{\left(100\,\mathrm{mm} - 10\,\mathrm{mm}\right) \cdot 170\,\mathrm{mm}} = 288\,\mathrm{N}/\mathrm{mm}
+q_{M,Ed} = \frac{M_{Ed}}{\left(h - t_f\right) \cdot l_f} = \frac{40\,\mathrm{kNm}}{\left(200\,\mathrm{mm} - 15\,\mathrm{mm}\right) \cdot 355\,\mathrm{mm}} = 609\,\mathrm{N}/\mathrm{mm}
 $$
+
+## Gebraucht von
+
+- [[Kraft je Länge am Flansch einer eingespannten Stütze]]
 
 ## Im Code
 
+- [[opencivil.verbindungen.nachweise_einspannung#Einspannnaht|Einspannnaht._stuetze]]
 - [[opencivil.verbindungen.nachweise_fuss#Fussnaht._knagge|Fussnaht._knagge]]
 
 ## Themen

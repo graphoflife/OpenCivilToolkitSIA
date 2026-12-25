@@ -16,6 +16,7 @@ from typing import Dict, List, Type
 from opencivil.core.sprache import T, beschriftung
 from opencivil.core.wahl import Wahl
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
+from opencivil.verbindungen.arten.einspannung import Eingespannt
 from opencivil.verbindungen.arten.fahnenblech import Fahnenblech
 from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
 from opencivil.verbindungen.arten.holzauflager import Holzauflager
@@ -82,6 +83,9 @@ class Verbindungsart(Wahl):
     STUETZENFUSS = ("stuetzenfuss", beschriftung(T("Stützenfuss")),
                     T("Gelenkig: eine Fussplatte auf Mörtel, die Querkraft durch Reibung oder über "
                       "eine Knagge"))
+    EINSPANNUNG = ("einspannung", beschriftung(T("Eingespannter Stützenfuss")),
+                   T("Biegesteif: eine Fussplatte auf Mörtel, mit Ankern auf beiden Seiten der Stütze, "
+                     "für Druck, Zug, Querkraft und Moment"))
 
     @property
     def paarung(self) -> Paarung:
@@ -96,7 +100,8 @@ class Verbindungsart(Wahl):
                 Verbindungsart.SCHWELLE: Paarung.HOLZ_HOLZ,
                 Verbindungsart.HOLZAUFLAGER: Paarung.HOLZ_HOLZ,
                 Verbindungsart.VERSATZ: Paarung.HOLZ_HOLZ,
-                Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON}[self]
+                Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON,
+                Verbindungsart.EINSPANNUNG: Paarung.STAHL_BETON}[self]
 
 
 #: Je Art ihre Klasse im Rechenwerk.
@@ -111,4 +116,5 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.SCHWELLE: Schwelle,
                                                  Verbindungsart.HOLZAUFLAGER: Holzauflager,
                                                  Verbindungsart.VERSATZ: Strebenversatz,
-                                                 Verbindungsart.STUETZENFUSS: Stuetzenfuss}
+                                                 Verbindungsart.STUETZENFUSS: Stuetzenfuss,
+                                                 Verbindungsart.EINSPANNUNG: Eingespannt}

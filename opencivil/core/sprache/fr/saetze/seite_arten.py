@@ -18,7 +18,7 @@ SAETZE: Dict[str, str] = {
     "Decken": "[Decke:Pl]",
     "Durchstanznachweis": "[Nachweis:Sg] [Durchstanzen:du]",
     "Durchstanzstelle hinzufügen": "Ajouter un point de [Durchstanzen:sg]",
-    "Durch­stanzen": "[Durchstanzen:Sg]",
+    "Durch­stanzen": "Poin­çonnement",
     "Erdbeben – Ersatzkraftverfahren": "[Erdbeben:Sg] – [Ersatzkraftverfahren:sg]",
     "Fachwerkmodell einer Scheibe": "[Fachwerkmodell:Sg] pour [Scheibe:un]",
     "Fachwerkmodell hinzufügen": "Ajouter [Fachwerkmodell:un]",

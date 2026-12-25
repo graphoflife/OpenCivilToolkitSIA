@@ -31,7 +31,8 @@ def verbindungen(p: Projekt) -> None:
     (:func:`_schlitzbleche`), die Bleche aussen (:func:`_aussenbleche`), die
     Laschenstösse (:func:`_laschenstoesse`), die gekreuzten Hölzer
     (:func:`_gekreuzte`), die Druckstösse (:func:`_druckstoesse`), die Versätze
-    (:func:`_versaetze`) und die Stützenfüsse (:func:`_stuetzenfuesse`).
+    (:func:`_versaetze`), die Stützenfüsse (:func:`_stuetzenfuesse`) und die
+    eingespannten (:func:`_einspannungen`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -74,6 +75,7 @@ def verbindungen(p: Projekt) -> None:
     _druckstoesse(p, fichte)
     _versaetze(p, fichte)
     _stuetzenfuesse(p)
+    _einspannungen(p)
 
 
 def _stirnplatten(p: Projekt) -> None:
@@ -351,3 +353,26 @@ def _stuetzenfuesse(p: Projekt) -> None:
                  stuetzenfuss={"schub": "knagge"}).kombination(T("Wind hebt ab"), N=60.0, V=30.0)
     p.verbindung(T("Zu kleine Fussplatte"), art="stuetzenfuss",
                  stuetzenfuss={"b_p": 200.0}).kombination(T("Volle Last"), N=-500.0, V=20.0)
+
+
+def _einspannungen(p: Projekt) -> None:
+    """
+    Eine Einspannung mit Knagge und Ankern nach Datenblatt, in jedem Zustand:
+    beide Flansche drücken, einer drückt, die ganze Platte hebt ab. Eine mit
+    Ankerschrauben, deren Halt im Beton offen bleibt. Eine mit zu dünner Platte
+    und zu kurzen Stäben, die weit neben der Bewehrung liegen. Und eine, deren
+    Anker am Flansch keinen Platz haben.
+    """
+    produkt = p.verbindung(T("Einspannung mit Knagge"), art="einspannung", einspannung={
+        "schub": "knagge", "verankerung": "produkt", "N_A": 90.0, "groesse": "M24", "t": 35.0,
+        "datenblatt": T("Ankerbolzen, Datenblatt des Herstellers")})
+    produkt.kombination(T("Volle Last"), N=-700.0, V=35.0, M=25.0)
+    produkt.kombination(T("Mit Wind"), N=-250.0, V=45.0, M=45.0)
+    produkt.kombination(T("Wind hebt ab"), N=120.0, V=10.0, M=5.0)
+
+    p.verbindung(T("Einspannung mit Ankerschrauben"), art="einspannung", einspannung={
+        "verankerung": "kopf", "a": 8.0}).kombination(T("Mit Wind"), N=-300.0, V=30.0, M=60.0)
+    p.verbindung(T("Zu dünne Platte und zu kurze Anker"), art="einspannung", einspannung={
+        "t": 15.0, "l_v": 600.0, "s_A": 60.0}).kombination(T("Mit Wind"), N=-100.0, V=15.0, M=35.0)
+    p.verbindung(T("Kein Platz für die Anker"), art="einspannung", einspannung={
+        "h_p": 300.0}).kombination(T("Mit Wind"), N=-200.0, V=20.0, M=30.0)

@@ -602,6 +602,15 @@ def versaetze(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def einspannung(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zum eingespannten Stuetzenfuss (2026-12-24): eine Verbindung
+    hat einen Teil fuer ihn mehr und den Betonstahl der Anker, die einer alten
+    Datei fehlen.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -634,6 +643,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(gekreuzte_hoelzer),
     Uebergang(druckstoesse),
     Uebergang(versaetze),
+    Uebergang(einspannung),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

@@ -564,7 +564,7 @@ SAETZE: Dict[str, str] = {
     "Dicke der Mörtelfuge": "Spessore del giunto di [Mörtel:sg]",
     "Dicke der Platte": "Spessore [Fussplatte:del]",
     "Die Anker: sie halten den Fuss beim Montieren und zählen hier nicht.":
-        "I tirafondi: tengono il piede durante il montaggio e qui non contano.",
+        "[Ankerschraube:I]: tengono il piede durante il montaggio e qui non contano.",
     (
         "Die Aussparung um die Knagge ist mit dem Mörtel vergossen, und der Beton nimmt ihre Kraft"
         " mit seiner Bewehrung auf ({stelle})."):
@@ -581,13 +581,6 @@ SAETZE: Dict[str, str] = {
         "[Kehlnaht:Il] tutt’attorno porta tutta la compressione",
     "Die Knagge geht durch den ganzen Beton: l_K muss weniger als {bis:.0f} mm sein.":
         "[Knagge:Il] attraversa tutto [Beton:il]: l_K deve essere minore di {bis:.0f} mm.",
-    (
-        "Die Knagge gibt V tiefer ab, als es ankommt. Das Moment daraus hält dieser Druck nicht im"
-        " Gleichgewicht: es bräuchte Anker auf Zug, und die sind hier nicht geprüft."):
-        (
-            "[Knagge:Il] trasmette V più in basso di dove arriva. Questa compressione non "
-            "equilibra [Moment:il] che ne risulta: servirebbero tirafondi in trazione, e qui non "
-            "sono verificati."),
     "Die Knagge steckt ganz im Mörtel: l_K muss mehr als {ab:.0f} mm sein.":
         "[Knagge:Il] si trova interamente [Mörtel:nel]: l_K deve superare {ab:.0f} mm.",
     "Die Knagge {profil} hat mit ihrer Naht unter der Fussplatte keinen Platz.":
@@ -717,12 +710,6 @@ SAETZE: Dict[str, str] = {
     "Wie weit der Druck neben die Mitte rückt": "Di quanto la compressione si sposta dal centro",
     "Wirksame Breite der Knagge": "Larghezza efficace [Knagge:del]",
     (
-        "Zug am Fuss braucht Anker. Was sie im Beton halten, sagen SIA 262 und SIA 263 nicht "
-        "({stelle}): das ist hier nicht geprüft."):
-        (
-            "Una trazione al piede richiede tirafondi. La SIA 262 e la SIA 263 non dicono quanto "
-            "tengono [Beton:nel] ({stelle}): qui non è verificato."),
-    (
         "das Ende der Stütze muss eben aufliegen; die Naht hält dann V, mindestens aber 2.5 % des "
         "Drucks quer dazu"):
         (
@@ -740,13 +727,7 @@ SAETZE: Dict[str, str] = {
         "Mitte; ist er zu klein dafür, braucht es Anker"):
         (
             "[Knagge:il] trasmette V più in basso di dove arriva. La compressione si sposta perciò"
-            " un po’ dal centro; se è troppo piccola, servono tirafondi"),
-    (
-        "die Normalkraft, Druck ist negativ. Zug braucht Anker im Beton: das prüft die App nicht "
-        "und sagt es"):
-        (
-            "[Normalkraft:il], negativo in compressione. Una trazione richiede tirafondi "
-            "[Beton:nel]: l’app non lo controlla e lo dice"),
+            " un po’ dal centro; se è troppo piccola, servono [Ankerschraube:pl]"),
     (
         "eine dünne Platte biegt sich neben Flansch und Steg weg und drückt dort nicht: je dicker,"
         " desto grösser die Fläche, die trägt"):
@@ -2149,4 +2130,275 @@ SAETZE: Dict[str, str] = {
             "davanti a sé"),
     "je Kombination der Bemessungswert in der Achse der Strebe":
         "per ogni combinazione, [Bemessungswert:il] [Achse:nel] [Druckstrebe:del]",
+    "Ab der Oberfläche, neben der Bewehrung des Fundaments; ein Haken zählt nicht":
+        "Dalla superficie, accanto [Bewehrung:al] [Fundament:del]; un gancio non conta",
+    "Abstand der Anker vom Rand der Platte, in der Richtung des Stegs":
+        "Distanza [Ankerschraube:dei] [Rand:dal] [Fussplatte:del], nella direzione [Steg:del]",
+    "Abstand vom Rand": "Distanza [Rand:dal]",
+    "Abstand zur Bewehrung": "Distanza [Bewehrung:dal]",
+    "Am Flansch, auf der Seite der Anker.":
+        "All’attacco [Flansch:del], dal lato [Ankerschraube:dei].",
+    "Am stärker belasteten Flansch zusammen": "Insieme all’attacco [Flansch:del] più caricata",
+    "Anker auf Zug": "[Ankerschraube:Pl] a trazione",
+    "Anker je Seite der Stütze": "[Ankerschraube:Pl] per lato [Stütze:del]",
+    "Ankerschraube": "[Ankerschraube:Sg]",
+    "Auf der anderen Seite stehen gleich viele": "Dall’altro lato ce ne sono altrettanti",
+    "Beide Flansche drücken, der eine mehr.": "Entrambe le [Flansch:pl] premono, una di più.",
+    "Beide Flansche drücken: Die Anker bekommen keinen Zug.":
+        "Entrambe le [Flansch:pl] premono: [Ankerschraube:i] non ricevono trazione.",
+    (
+        "Biegesteif: eine Fussplatte auf Mörtel, mit Ankern auf beiden Seiten der Stütze, für "
+        "Druck, Zug, Querkraft und Moment"):
+        (
+            "Rigido: [Fussplatte:un] su [Mörtel:sg], con [Ankerschraube:pl] su entrambi i lati "
+            "[Stütze:del], per compressione, trazione, [Querkraft:sg] e [Moment:sg]"),
+    "Biegung der Fussplatte": "[Biegung:Sg] [Fussplatte:del]",
+    "Breite der Platte, die den Zug zum Flansch trägt: je Anker unter 45°":
+        (
+            "Larghezza [Fussplatte:del] che porta la trazione fino [Flansch:al]: a 45° per ogni "
+            "[Ankerschraube:sg]"),
+    (
+        "Das Gewinde hält. Was eine Ankerschraube aus dem Beton reisst, sagen SIA 262 und SIA 263 "
+        "nicht ({stelle}): das ist hier nicht geprüft."):
+        (
+            "La filettatura tiene. Che cosa strappa [Ankerschraube:un] [Beton:dal], SIA 262 e SIA "
+            "263 non lo dicono ({stelle}): qui non è verificato."),
+    "Die Anker gehen durch den ganzen Beton: l_v muss weniger als {bis:.0f} mm sein.":
+        (
+            "[Ankerschraube:I] attraversano tutto [Beton:il]: l_v deve essere minore di {bis:.0f} "
+            "mm."),
+    (
+        "Die Anker sind gerippte Stäbe aus {stahl} mit geschnittenem Gewinde. Verankert wird ihre "
+        "Fliessgrenze, nicht nur der Zug, der wirkt: der Stahl gibt so vor dem Beton nach "
+        "({stelle})."):
+        (
+            "[Ankerschraube:I] sono barre nervate in {stahl} con filettatura tagliata. Si ancora "
+            "il loro [Fliessgrenze:sg], non solo la trazione che agisce: così l’acciaio cede prima"
+            " [Beton:del] ({stelle})."),
+    (
+        "Die Anker stehen breiter als der Flansch: bei {n} je Seite darf p_A höchstens {bis:.0f} "
+        "mm sein."):
+        (
+            "[Ankerschraube:I] superano la larghezza [Flansch:del]: con {n} per lato, p_A può "
+            "essere al massimo {bis:.0f} mm."),
+    "Die Anker stehen zu nah am Rand der Platte: b_p muss mindestens {ab:.0f} mm sein.":
+        (
+            "[Ankerschraube:I] sono troppo vicini [Rand:al] [Fussplatte:del]: b_p deve essere "
+            "almeno {ab:.0f} mm."),
+    (
+        "Die Anker stehen zu nah: {zeichen} muss für {groesse} mindestens {ab:.0f} mm sein "
+        "({stelle})."):
+        (
+            "[Ankerschraube:I] sono troppo vicini: {zeichen} deve essere almeno {ab:.0f} mm per "
+            "{groesse} ({stelle})."),
+    (
+        "Die Knagge gibt V tiefer ab, als es ankommt. Das Moment daraus hält dieser Druck nicht im"
+        " Gleichgewicht: es bräuchte Anker auf Zug, und die sind hier nicht geprüft. Dafür gibt es"
+        " den eingespannten Stützenfuss."):
+        (
+            "[Knagge:Il] trasmette V più in basso di dove arriva. Questa compressione non "
+            "equilibra [Moment:il] che ne risulta: servirebbero [Ankerschraube:pl] a trazione, e "
+            "qui non sono verificati. Per questo c’è [Stützenfuss:il] incastrato."),
+    "Die Knagge {profil} stösst an die Anker.":
+        "[Knagge:Il] {profil} urta contro [Ankerschraube:i].",
+    (
+        "Die Platte hält die Anker allein, als Kragarm ab dem Flansch. Ihr Rand muss sich dafür "
+        "nicht abstützen: darum keine Hebelkräfte in den Ankern."):
+        (
+            "[Fussplatte:Il] tiene [Ankerschraube:i] da sola, come [Kragarm:sg] a partire "
+            "[Flansch:dal]. Il suo [Rand:sg] non deve appoggiarsi per questo: quindi nessun "
+            "effetto leva [Ankerschraube:nei]."),
+    (
+        "Die Querbewehrung am Stoss der Anker ({stelle}), und wie das Fundament ihren Zug "
+        "weiterträgt."):
+        (
+            "[Bewehrung:Il] trasversale nella sovrapposizione [Ankerschraube:dei] ({stelle}), e "
+            "come [Fundament:il] trasmette la loro trazione."),
+    "Die Stäbe liegen auseinander: um ihren Achsabstand länger":
+        "Le barre sono distanziate: più lunga della distanza tra i loro [Achse:pl]",
+    "Die ganze Platte hebt ab: Unter ihr drückt nichts.":
+        "Tutta [Fussplatte:il] si solleva: sotto non preme nulla.",
+    "Druck unter dem Flansch": "Compressione sotto [Flansch:il]",
+    "Druck unter dem Flansch, im Gleichgewicht mit den Ankern":
+        "Compressione sotto [Flansch:il], in [Gleichgewicht:sg] con [Ankerschraube:i]",
+    "Druck unter dem stärker belasteten Flansch": "Compressione sotto [Flansch:il] più caricata",
+    "C am Flansch [kN]": "C [Flansch:sul] [kN]",
+    "Ein Betonstahl mit Gewinde, der mit der Bewehrung des Fundaments übergreift":
+        "Una barra di [Betonstahl:sg] filettata, sovrapposta [Bewehrung:al] [Fundament:del]",
+    "Ein Flansch drückt, auf der anderen Seite ziehen die Anker.":
+        "[Flansch:Un] preme, dall’altro lato [Ankerschraube:i] tirano.",
+    "Ein Gewinde {groesse} passt nicht auf einen Stab ⌀{D:.0f}: er muss mindestens so dick sein.":
+        (
+            "Una filettatura {groesse} non va su una barra ⌀{D:.0f}: deve essere almeno "
+            "altrettanto spessa."),
+    "Ein Moment um die schwache Achse und eine Querkraft längs der Flansche.":
+        "[Moment:Un] attorno [Achse:al] debole e [Querkraft:un] lungo [Flansch:i].",
+    "Ein Produkt mit seinem Widerstand im Beton, als Bemessungswert vom Hersteller":
+        (
+            "Un prodotto con la sua [Widerstand:sg] [Beton:nel], come [Bemessungswert:sg] del "
+            "produttore"),
+    "Gerippter Stab": "Barra nervata",
+    "Gewinde des Ankers": "Filettatura [Ankerschraube:del]",
+    "Kraft je Länge an einem Flansch, aus dem Moment":
+        "Forza per lunghezza su [Flansch:un], dovuta [Moment:al]",
+    "Lichter Abstand der Anker zu den Stäben im Fundament":
+        "Distanza libera [Ankerschraube:dei] dalle barre [Fundament:nel]",
+    "Lichter Abstand der Stösse, der Stab des Fundaments gleich dick":
+        "Distanza libera tra le sovrapposizioni, la barra [Fundament:del] dello stesso diametro",
+    "Länge der Anker im Beton": "Lunghezza [Ankerschraube:dei] [Beton:nel]",
+    "Länge der Anker im Beton, gerade": "Lunghezza [Ankerschraube:dei] [Beton:nel], diritta",
+    "Länge im Beton": "Lunghezza [Beton:nel]",
+    "Längs des Flanschs": "Lungo [Flansch:il]",
+    "M unter der Platte [kNm]": "M sotto [Fussplatte:il] [kNm]",
+    "Mit Kopf oder Ankerplatte im Beton: was der Beton hält, bleibt offen":
+        "Con testa o piastrina [Beton:nel]: quanto tiene [Beton:il] resta aperto",
+    "Moment in der Platte am Flansch": "[Moment:Sg] [Fussplatte:nel] all’attacco [Flansch:del]",
+    "Moment unter der Platte, mit dem der Knagge":
+        "[Moment:Sg] sotto [Fussplatte:il], con quello [Knagge:del]",
+    "Moment, das die Platte plastisch trägt": "[Moment:Sg] che [Fussplatte:il] porta plasticamente",
+    (
+        "N und M gehen als Kräftepaar in den Beton: Druck unter einem Flansch, Zug in den Ankern "
+        "der anderen Seite. Was unter dem Steg drückt, zählt nicht."):
+        (
+            "N e M passano [Beton:nel] come coppia: compressione sotto [Flansch:un], trazione "
+            "[Ankerschraube:nei] dell’altro lato. Ciò che preme sotto [Steg:il] non conta."),
+    "Nach Datenblatt": "Secondo scheda tecnica",
+    "Nach dem Datenblatt des Ankers.": "Secondo la scheda tecnica [Ankerschraube:del].",
+    "Naht am Flansch der Stütze": "[Naht:Sg] [Flansch:sul] [Stütze:del]",
+    "Naht am Steg der Stütze": "[Naht:Sg] [Steg:sul] [Stütze:del]",
+    (
+        "Neben den Ankern bleibt kein Platz für die Stäbe des Fundaments: p_A muss mehr als "
+        "{ab:.0f} mm sein."):
+        (
+            "Accanto [Ankerschraube:ai] non resta posto per le barre [Fundament:del]: p_A deve "
+            "superare {ab:.0f} mm."),
+    "Null, wo sie sich berühren; über 50 mm oder 4 · Ø wird der Stoss länger":
+        "Zero dove si toccano; oltre 50 mm o 4 · Ø la sovrapposizione si allunga",
+    "Nötige gegen vorhandene Länge im Beton":
+        "Lunghezza necessaria e lunghezza disponibile [Beton:nel]",
+    "Resultierende je Länge am Steg": "Risultante per lunghezza [Steg:sul]",
+    "Stosslänge mit der Bewehrung des Fundaments":
+        "Lunghezza di sovrapposizione con [Bewehrung:il] [Fundament:del]",
+    "Unter dem Gewinde, mindestens so dick wie dieses":
+        "Sotto la filettatura, spessa almeno quanto essa",
+    "Vom Flansch zu den Ankern: so weit kragt die Platte aus":
+        "[Flansch:Dal] [Ankerschraube:ai]: fin qui sporge [Fussplatte:il]",
+    "Von der Achse der Stütze zu den Ankern": "[Achse:Dal] [Stütze:del] [Ankerschraube:ai]",
+    "Von der Achse der Stütze zur Mitte des Drucks":
+        "[Achse:Dal] [Stütze:del] al centro della compressione",
+    "Was das Gewinde eines Ankers trägt": "Quanto porta la filettatura di [Ankerschraube:un]",
+    "Was der Streifen unter einem Flansch trägt": "Quanto porta la striscia sotto [Flansch:un]",
+    "Widerstand der Anker nach: {quelle}.":
+        "[Widerstand:Sg] [Ankerschraube:dei] secondo: {quelle}.",
+    "Widerstand je Anker": "[Widerstand:Sg] per [Ankerschraube:sg]",
+    "Wie weit sich der Fuss verdreht: ganz starr ist er nie.":
+        "Di quanto ruota il piede: non è mai del tutto rigido.",
+    (
+        "Zug am Fuss braucht Anker, und die sind hier nicht geprüft: Dafür gibt es den "
+        "eingespannten Stützenfuss."):
+        (
+            "Una trazione al piede richiede [Ankerschraube:pl], e qui non sono verificati: per "
+            "questo c’è [Stützenfuss:il] incastrato."),
+    "Zug der Anker auf einer Seite, mit dem Zug der Stütze":
+        "Trazione [Ankerschraube:dei] da un lato, con la trazione [Stütze:del]",
+    "Zug der Anker auf einer Seite: was der Druck der Stütze nicht hält":
+        "Trazione [Ankerschraube:dei] da un lato: ciò che la compressione [Stütze:del] non tiene",
+    "T der Anker [kN]": "T [Ankerschraube:dei] [kN]",
+    "Zug einer Ankerreihe: die Stütze zieht, und unter ihr drückt nichts":
+        "Trazione di una fila di [Ankerschraube:pl]: [Stütze:il] tira, e sotto non preme nulla",
+    "Zug gegen Widerstand": "Trazione e [Widerstand:sg]",
+    "Zug je Anker": "Trazione per [Ankerschraube:sg]",
+    "Zugfestigkeit des Betonstahls, mindestens": "[Zugfestigkeit:Sg] [Betonstahl:del], almeno",
+    "Zugwiderstand je Anker nach Datenblatt":
+        "[Widerstand:Sg] a trazione per [Ankerschraube:sg] secondo la scheda tecnica",
+    "Zum Widerstand der Anker fehlt noch, woher er kommt.":
+        "Per [Widerstand:il] [Ankerschraube:dei] manca ancora la provenienza.",
+    (
+        "Zwischen Flansch und Ankern ist zu wenig Platz: e_A darf höchstens {bis:.0f} mm sein, "
+        "oder die Platte wird länger."):
+        (
+            "Tra [Flansch:il] e [Ankerschraube:i] c’è troppo poco posto: e_A può essere al massimo"
+            " {bis:.0f} mm, oppure [Fussplatte:il] si allunga."),
+    (
+        "ausserhalb des Flanschs und nicht breiter als er: nur so trägt die Platte ihren Zug zur "
+        "Stütze"):
+        (
+            "all’esterno [Flansch:del] e non più larghi di essa: solo così [Fussplatte:il] porta "
+            "la loro trazione [Stütze:al]"),
+    (
+        "das Moment um die starke Achse; sein Vorzeichen spielt keine Rolle, weil auf beiden "
+        "Seiten gleich viele Anker stehen"):
+        (
+            "[Moment:il] attorno [Achse:al] forte; il suo segno non conta, perché su entrambi i "
+            "lati ci sono altrettanti [Ankerschraube:pl]"),
+    "die Knagge gibt V tiefer ab, als es ankommt: was daraus entsteht, kommt zu M dazu":
+        "[Knagge:il] trasmette V più in basso di dove arriva: ciò che ne risulta si aggiunge a M",
+    (
+        "die Normalkraft, Druck ist negativ. Der kleinste Druck gibt oft den grössten Zug in den "
+        "Ankern: es braucht auch diese Kombination"):
+        (
+            "[Normalkraft:il], la compressione è negativa. La compressione più piccola dà spesso "
+            "la trazione più grande [Ankerschraube:nei]: serve anche questa combinazione"),
+    (
+        "die Normalkraft, Druck ist negativ. Zug braucht Anker im Beton: dafür gibt es den "
+        "eingespannten Stützenfuss"):
+        (
+            "[Normalkraft:il], la compressione è negativa. Una trazione richiede "
+            "[Ankerschraube:pl] [Beton:nel]: per questo c’è [Stützenfuss:il] incastrato"),
+    "die Querkraft längs des Stegs; ihr Vorzeichen spielt keine Rolle":
+        "[Querkraft:il] lungo [Steg:il]; il suo segno non conta",
+    (
+        "ein Betonstahl mit Gewinde, der gerade im Fundament steckt und neben einem Stab der "
+        "Bewehrung liegt. Er braucht viel Tiefe: der Stahl muss fliessen, bevor er aus dem Beton "
+        "reisst"):
+        (
+            "una barra di [Betonstahl:sg] filettata, diritta [Fundament:nel] accanto a una barra "
+            "[Bewehrung:del]. Le serve molta profondità: l’acciaio deve snervarsi prima di "
+            "strapparsi [Beton:dal]"),
+    (
+        "geprüft ist nur ihr Gewinde. Was sie im Beton hält, bleibt offen: SIA 262 und SIA 263 "
+        "sagen es nicht"):
+        (
+            "è verificata solo la sua filettatura. Che cosa lo tiene [Beton:nel] resta aperto: SIA"
+            " 262 e SIA 263 non lo dicono"),
+    (
+        "in der Richtung des Stegs. Je länger, desto weiter aussen stehen die Anker und desto "
+        "weniger ziehen sie – aber desto mehr biegt sich die Platte"):
+        (
+            "nella direzione [Steg:del]. Più è lunga, più [Ankerschraube:i] stanno all’esterno e "
+            "meno tirano – ma più [Fussplatte:il] si inflette"),
+    "sie halten nur Zug, nie V": "tengono solo trazione, mai V",
+    (
+        "sie muss zwei Dinge halten: den Druck neben dem einen Flansch und den Zug der Anker neben"
+        " dem anderen"):
+        (
+            "deve tenere due cose: la compressione accanto a [Flansch:un] e la trazione "
+            "[Ankerschraube:dei] accanto all’altra"),
+    (
+        "{stuetze} auf einer Fussplatte {h_p:.0f} × {b_p:.0f} × {t:.0f} mm, auf {t_m:.0f} mm "
+        "Mörtel, mit {n} Ankern {groesse} auf jeder Seite. N, V und M gelten an der Unterkante der"
+        " Platte, V längs des Stegs und M um die starke Achse."):
+        (
+            "{stuetze} su [Fussplatte:un] di {h_p:.0f} × {b_p:.0f} × {t:.0f} mm, su {t_m:.0f} mm "
+            "di [Mörtel:sg], con {n} [Ankerschraube:pl] {groesse} su ogni lato. N, V e M valgono "
+            "sul lato inferiore [Fussplatte:del], V lungo [Steg:il] e M attorno [Achse:al] forte."),
+    "Abstand der Anker": "Distanza [Ankerschraube:dei]",
+    "Abstand der Anker untereinander, längs des Flanschs":
+        "Distanza [Ankerschraube:dei] tra loro, lungo [Flansch:il]",
+    "Als Bemessungswert, für Stahl und Beton, mit diesen Abständen und Rändern":
+        (
+            "Come [Bemessungswert:sg], per l’acciaio e [Beton:il], con queste distanze e questi "
+            "[Rand:pl]"),
+    "Durchmesser des gerippten Stabs": "Diametro del ferro nervato",
+    "Ob der Widerstand aus dem Datenblatt für diese Abstände, Ränder und diesen Beton gilt.":
+        (
+            "Se [Widerstand:il] della scheda tecnica vale per queste distanze, questi [Rand:pl] e "
+            "questo [Beton:sg]."),
+    (
+        "für ein Produkt. Sein Widerstand gilt für Stahl und Beton zusammen und hängt an Abständen"
+        " und Rändern"):
+        (
+            "per un prodotto. La sua [Widerstand:sg] vale per acciaio e [Beton:sg] insieme e "
+            "dipende da distanze e [Rand:pl]"),
+    "Anker|fuss": "[Ankerschraube:Pl]",
 }

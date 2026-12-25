@@ -21,33 +21,35 @@ f_ck = 50 N/mm² und ein Beton von 1.2 × 1.2 × 0.5 m; die Reibung mit μ = 0.2
 hält V, sonst eine Knagge HEB 100 von 130 mm. Ein L 80 × 80 × 8 mit drei M20
 8.8 an einem Knotenblech von 10 mm, unter 45° zur Naht. Eine Stirnplatte von
 10 mm mit 2 × 3 M20 8.8, 110 mm über den Steg, und Kehlnähten von 4 mm.
+Dieselbe HEB 200 eingespannt: eine Platte 400 × 300 × 30 mm auf einem Beton von
+1.5 × 1.5 × 1.0 m und je Seite zwei gerippte Stäbe ⌀20 mit M20, 900 mm im Beton.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Dict, Iterable, Iterator, List, Tuple
+from typing import Any, Dict, Iterator, List, Tuple
 
-from opencivil.core.einheiten import EINHEITSLOS, GRAD, KN, KNM, MM, N_PRO_MM2, Groesse
+from opencivil.core.einheiten import GRAD, KN, KNM, MM, N_PRO_MM2, Groesse
 from opencivil.core.sprache import T, ohne_punkt
-from opencivil.projekt.artteil import Artteil
+from opencivil.projekt.artteil import Artteil, nur_i_profile
 from opencivil.projekt.aus_system import VonStabendenEintrag
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung, angehaengt
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.felder import als_groesse, bereich, teil
-from opencivil.projekt.materialfelder import materialfeld, wenn
+from opencivil.projekt.materialfelder import Wenn, materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name, naechster_name
+from opencivil.projekt.verbindung_fuss import EinspannungEintrag, StuetzenfussEintrag
 from opencivil.projekt.verbindung_holz import (
     AussenblecheEintrag, GekreuztEintrag, HolzauflagerEintrag, LaschenstossEintrag, SchlitzblechEintrag,
     SchwelleEintrag, VersatzEintrag,
 )
-from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import profil
 from opencivil.stahlprofile.winkel import winkel
 from opencivil.verbindungen.arten import (
     ARTEN, Paarung, Verbindungsart, knotenblech as am_knoten, stirnplatte as am_ende,
-    stuetzenfuss as am_fuss, traegerende, winkelanschluss as am_winkel,
+    traegerende, winkelanschluss as am_winkel,
 )
 from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.fahnenblech import (
@@ -55,6 +57,7 @@ from opencivil.verbindungen.arten.fahnenblech import (
 )
 from opencivil.verbindungen.arten.traegerende import Ausklinkung
 from opencivil.verbindungen.bauteil import Verbindungskombination
+from opencivil.verbindungen.mittel.anker import Verankerung
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
 
 
@@ -81,20 +84,6 @@ class VerbindungskombinationEintrag(Beschreibung):
     def fuer_den_kern(self) -> Verbindungskombination:
         return Verbindungskombination(self.name, als_groesse(self, "V"), als_groesse(self, "N"),
                                       als_groesse(self, "M"), self.stossartig)
-
-
-def nur_i_profile(namen: Iterable[str], wo: str) -> Iterator[ProjektFehler]:
-    """Jedes Profil gibt es, und es hat einen Steg zwischen zwei Flanschen."""
-    for name in namen:
-        try:
-            form = profil(name).form
-        except KeyError as grund:
-            yield ProjektFehler(ohne_punkt(grund.args[0]), wo=wo, falsch=True)
-            continue
-        if form is not I_PROFIL:
-            yield ProjektFehler(T("{profil} ist kein I-Profil – dieser Anschluss braucht einen "
-                                  "Steg zwischen zwei Flanschen", profil=name), wo=wo,
-                                falsch=True)
 
 
 def nur_winkel(name: str, wo: str) -> Iterator[ProjektFehler]:
@@ -350,56 +339,6 @@ class KnotenblechEintrag(Artteil):
 
 
 @dataclass
-class StuetzenfussEintrag(Artteil):
-    """Eine Stütze auf ihrer Fussplatte, mit Mörtel, Beton und der Knagge."""
-
-    VORGABEN = am_fuss.VORGABEN
-
-    stuetze: str = "HEB 200"
-    druckweg: am_fuss.Druckweg = am_fuss.Druckweg.NAHT
-    h_p: float = bereich(300.0, heisst=T("Länge h_p"), einheit=MM, ueber=0.0)
-    b_p: float = bereich(300.0, heisst=T("Breite b_p"), einheit=MM, ueber=0.0)
-    t: float = bereich(25.0, heisst=T("Dicke t"), einheit=MM, ueber=0.0)
-    a: float = bereich(5.0, heisst=T("Kehlnaht a"), einheit=MM, ueber=0.0)
-    f_uE: float = bereich(510.0, heisst=T("Schweissgut f_uE"), einheit=N_PRO_MM2, ueber=0.0)
-    t_m: float = bereich(30.0, heisst=T("Mörtelfuge t_m"), einheit=MM, ueber=0.0)
-    f_ckm: float = bereich(50.0, heisst=T("Mörtelfestigkeit f_ck,m"), einheit=N_PRO_MM2, ab=20.0)
-    """Mindestens 20 N/mm² (SIA 262:2025, 5.5.5.5)."""
-
-    L: float = bereich(1200.0, heisst=T("Länge L"), einheit=MM, ueber=0.0)
-    B: float = bereich(1200.0, heisst=T("Breite B"), einheit=MM, ueber=0.0)
-    H: float = bereich(500.0, heisst=T("Höhe H"), einheit=MM, ueber=0.0)
-    richtung: am_fuss.Querrichtung = am_fuss.Querrichtung.STEG
-    schub: am_fuss.Schubweg = am_fuss.Schubweg.REIBUNG
-    mu: float = bereich(0.2, heisst=T("Reibbeiwert μ"), einheit=EINHEITSLOS, ab=0.0, bis=1.0)
-    knagge: str = "HEB 100"
-    l_K: float = bereich(130.0, heisst=T("Länge l_K"), einheit=MM, ueber=0.0)
-    a_K: float = bereich(5.0, heisst=T("Kehlnaht a_K"), einheit=MM, ueber=0.0)
-
-    @property
-    def mit_knagge(self) -> bool:
-        return self.schub is am_fuss.Schubweg.KNAGGE
-
-    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
-        return (self,)
-
-    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
-        """Mit Profilen, die es gibt (:meth:`regeln_der_art`) -- die Knagge nur, wo sie V hält."""
-        return {"stuetze": profil(self.stuetze), "druckweg": self.druckweg,
-                "schub": self.schub, "richtung": self.richtung,
-                "knagge": profil(self.knagge) if self.mit_knagge else None}
-
-    def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
-        return nur_i_profile((self.stuetze, *([self.knagge] if self.mit_knagge else [])), wo)
-
-    def laengs_des_stegs(self) -> bool:
-        return self.richtung is am_fuss.Querrichtung.STEG
-
-    def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
-        return self.stuetze
-
-
-@dataclass
 class VerbindungEintrag(BauteilEintrag):
     """Eine Verbindung -- siehe Dateikopf."""
 
@@ -431,8 +370,11 @@ class VerbindungEintrag(BauteilEintrag):
     holz_2: str = materialfeld("holz", wirkt=wenn("art", *Paarung.HOLZ_HOLZ.arten))
     """Das zweite Holz: das der Laschen, das, an dem der Stab endet, oder das, worauf er drückt."""
 
-    stahl_stuetze: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.STUETZENFUSS))
-    beton: str = materialfeld("beton", wirkt=wenn("art", Verbindungsart.STUETZENFUSS))
+    stahl_stuetze: str = materialfeld("baustahl", wirkt=wenn("art", *Paarung.STAHL_BETON.arten))
+    beton: str = materialfeld("beton", wirkt=wenn("art", *Paarung.STAHL_BETON.arten))
+    betonstahl: str = materialfeld("betonstahl", wirkt=Wenn(({
+        "art": (Verbindungsart.EINSPANNUNG,), "einspannung/verankerung": (Verankerung.STOSS,)},)))
+    """Der Betonstahl der Anker, wo sie gerippte Stäbe sind."""
 
     fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T("Fahnenblech"))
     stirnplatte: StirnplatteEintrag = teil(StirnplatteEintrag, heisst=T("Kurze Stirnplatte"))
@@ -447,6 +389,7 @@ class VerbindungEintrag(BauteilEintrag):
     holzauflager: HolzauflagerEintrag = teil(HolzauflagerEintrag, heisst=T("Trägerauflager"))
     versatz: VersatzEintrag = teil(VersatzEintrag, heisst=T("Versatz"))
     stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T("Stützenfuss"))
+    einspannung: EinspannungEintrag = teil(EinspannungEintrag, heisst=T("Eingespannter Stützenfuss"))
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 

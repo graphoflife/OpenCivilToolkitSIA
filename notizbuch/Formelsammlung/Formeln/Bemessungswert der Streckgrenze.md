@@ -1,5 +1,5 @@
 ---
-erzeugt: be289cdecccf
+erzeugt: db62c7725be9
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 4.1.1, (1); 4.1.3", "SIA 264:2014, 4.1.3, (1); 4.1.5"]
@@ -45,6 +45,7 @@ $$
 ## Gebraucht von
 
 - [[Biegewiderstand der Flansche eines I-Profils]]
+- [[Plastischer Biegewiderstand eines Blechs]]
 - [[Wirksamer Überstand eines Blechs]]
 
 ## Im Code

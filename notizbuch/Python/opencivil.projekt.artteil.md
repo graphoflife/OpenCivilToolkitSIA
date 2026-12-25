@@ -1,5 +1,5 @@
 ---
-erzeugt: 7539fefb0616
+erzeugt: 819471fff8a2
 art: modul
 tags: [modul]
 ---
@@ -11,9 +11,18 @@ tags: [modul]
 
 [[opencivil.projekt.artteil#Artteil|Artteil]]: ein Teil des Eintrags einer Verbindung
 ([[opencivil.projekt.verbindung]]) unter dem Namen ihrer Art. Er sagt, wo
-ihre Vorgaben stehen, welche Wahlen der Kern bekommt und was nur für sie gilt.
+ihre Vorgaben stehen, welche Wahlen der Kern bekommt und was nur für sie gilt. Dazu die Regel,
+die mehrere Arten teilen: ein Profil braucht einen Steg ([[opencivil.projekt.artteil#nur_i_profile|nur_i_profile]]).
 
 ## Inhalt
+
+### nur_i_profile
+
+```python
+def nur_i_profile(namen: Iterable[str], wo: str) -> Iterator[ProjektFehler]
+```
+
+Jedes Profil gibt es, und es hat einen Steg zwischen zwei Flanschen.
 
 ### Artteil
 
@@ -66,11 +75,15 @@ Das Stahlprofil des angeschlossenen Bauteils – leer, wo es keines ist.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.stahlprofile.formen]]
+- [[opencivil.stahlprofile.tabelle]]
 
 ## Gebraucht von
 
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]

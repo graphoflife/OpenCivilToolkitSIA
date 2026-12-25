@@ -117,7 +117,11 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       (möglich auch «dente di taglio»). Keiner ist nachgeschlagen, alle stehen
       im [[Lexikon]] als unsicher. Anker heissen “anchor bolts”, «tiges
       d’ancrage», «tirafondi», damit sie nicht mit den Bodenankern
-      verwechselt werden.
+      verwechselt werden. Der eingespannte Fuss (2026-12-25) ist “fixed column
+      base”, «pied de colonne encastré», «piede di pilastro incastrato» (möglich
+      auch “moment-resisting”); ein gerippter Stab “ribbed bar”, «barre
+      nervurée», «barra nervata»; Hebelkräfte “prying forces”, «effet de
+      levier», «effetto leva».
 
 - [ ] **Übersetzungen des Schlitzblechs gegenlesen** (2026-12-23): Stabdübel
       ist “dowel”, «broche», «spinotto»; Schlitzblech “slotted-in plate”,

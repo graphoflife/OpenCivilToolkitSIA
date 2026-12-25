@@ -335,6 +335,10 @@ WOERTER: Dict[str, Wort] = {
         "piastra di base", "piastre di base", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen; aus Stahl, die einer Stützmauer heisst «soletta di base»"),
+    "Ankerschraube": Wort(
+        "tirafondo", "tirafondi", "m",
+        quelle="gängige Fachsprache im Stahlbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «barra di ancoraggio», «bullone di ancoraggio»"),
     "Knagge": Wort(
         "chiave di taglio", "chiavi di taglio", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

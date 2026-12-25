@@ -46,7 +46,7 @@ const VORRAT = {
   "dateien": [
     "web/css/10-grundlage.css?v=a62d44198c9b",
     "web/css/15-bausteine.css?v=69526fb1001b",
-    "web/css/20-seite.css?v=221882263b65",
+    "web/css/20-seite.css?v=8a8140bc6cac",
     "web/css/30-eingaben.css?v=21ffa631f5f8",
     "web/css/40-bericht.css?v=d3056883ca47",
     "web/css/60-zeichenfenster.css?v=057c8e93dd32",
@@ -193,7 +193,7 @@ const VORRAT = {
     "web/js/sinnbilder_schnee_wind.js?v=a83767f97c6d",
     "web/js/sinnbilder_setzung.js?v=bcf09064d076",
     "web/js/sinnbilder_stuetzmauer.js?v=0d71ca6db1d6",
-    "web/js/sinnbilder_verbindung.js?v=dd427ba8207f",
+    "web/js/sinnbilder_verbindung.js?v=15d81f3f1ffc",
     "web/js/sm_zeichnung.js?v=85279e8c2a6b",
     "web/js/spannungsbild.js?v=92b5e19c7031",
     "web/js/sprache.js?v=bfd6b0eafa96",
@@ -212,17 +212,17 @@ const VORRAT = {
     "web/js/vb_knotenblech.js?v=64cbaf42574e",
     "web/js/vb_maske.js?v=f1c94098a4c8",
     "web/js/vb_stirnplatte.js?v=ec2625ed103a",
-    "web/js/vb_stuetzenfuss.js?v=43097be1c653",
+    "web/js/vb_stuetzenfuss.js?v=bee8c6465722",
     "web/js/vb_winkelanschluss.js?v=e857f82834fb",
     "web/js/vb_zeichnung.js?v=8eff03b028bc",
-    "web/js/verbindung.js?v=37776f341ed3",
+    "web/js/verbindung.js?v=3a69a8000778",
     "web/js/zeichnen.js?v=d91a92918ea8",
     "web/js/zustand.js?v=576f897ee775",
-    "web/kern/notizbuch.json?v=f5a2c28336ae",
-    "web/kern/quellen.json?v=dde6f7d03a69",
-    "web/sprachen/en.json?v=a1a1620c5eba",
-    "web/sprachen/fr.json?v=8fb559b7d81d",
-    "web/sprachen/it.json?v=87d0b916c197"
+    "web/kern/notizbuch.json?v=2846cf2a37f4",
+    "web/kern/quellen.json?v=f55d52971489",
+    "web/sprachen/en.json?v=50379a8d532b",
+    "web/sprachen/fr.json?v=cce80e657d1d",
+    "web/sprachen/it.json?v=a80d18b04669"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0f2d53f78d5e
+erzeugt: afa07f814dc8
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -36,11 +36,12 @@ $$
 
 ## Gebraucht von
 
+- [[Hebelarm des Drucks unter einem Flansch]]
 - [[Wirksame Fläche unter einer Fussplatte]]
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss|Stuetzenfuss._flaeche_schreiben]]
+- [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss._flansch_schreiben|Stuetzenfuss._flansch_schreiben]]
 
 ## Themen
 

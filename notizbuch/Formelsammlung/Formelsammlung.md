@@ -1,5 +1,5 @@
 ---
-erzeugt: 1fe9158edc42
+erzeugt: 93eb713896b6
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -62,7 +62,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Verbindungen**
 
-- [[Verbindungen]] · 35
+- [[Verbindungen]] · 39
 - [[Abscheren der Schrauben]] · 6
 - [[Lochleibung]] · 7
 - [[Riss durch die Löcher]] · 10
@@ -72,13 +72,16 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Holz im Anschluss]] · 13
 - [[Druck unter der Fussplatte]] · 5
 - [[Querkraft am Fuss]] · 6
-- [[Kehlnähte am Fuss]] · 8
+- [[Kehlnähte am Fuss]] · 9
 - [[Bolzen im Holz]] · 24
 - [[Querzug im Holz]] · 3
 - [[Druck zwischen den Hölzern]] · 6
 - [[Querkraft an der Ausklinkung]] · 7
 - [[Druck am Versatz]] · 8
 - [[Gurt am Versatz]] · 12
+- [[Druck unter dem Flansch]] · 6
+- [[Anker auf Zug]] · 13
+- [[Biegung der Fussplatte]] · 6
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 
@@ -185,6 +188,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Aufnehmbare Risskraft]] · $N_{s,adm,2,x}$
 - [[Aufnehmbares Moment der Bewehrung]] · $M_{s,adm,2,x}$
 - [[Ausgriff der geneigten Seite]] · $u$
+- [[Auskragung einer Fussplatte bis zu den Ankern]] · $m$
 - [[Auslenkung aus einem Geschoss]]
 - [[Auslenkung des Dachs]] · $u_x$
 - [[Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen]] · $e_o$
@@ -335,6 +339,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druck und Biegung im Restquerschnitt aus Holz]] · $\eta_{net}$
 - [[Druck und zweiachsige Biegung im doppelsymmetrischen I-Stab]]
 - [[Druck und zweiachsige Biegung im Stab]]
+- [[Druck unter einem Flansch neben Ankern]] · $C_{Ed}$
+- [[Druck unter einem Flansch, wenn beide drücken]] · $C_{Ed}$
 - [[Druck vor einer Knagge]] · $F_{c,Rd}$
 - [[Druckfestigkeit des unbewehrten Betons]] · $f_{cd,red}$
 - [[Druckfestigkeit eines Fugenmörtels]] · $f_{cd,m}$
@@ -344,6 +350,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druckwiderstand einer Fussplatte]] · $N_{Rd}$
 - [[Druckwiderstand einer Stirn auf Holz]] · $R_{c,0,d}$
 - [[Druckwiderstand eines Holzquerschnitts]] · $N_{Rd}^{-}$
+- [[Druckwiderstand unter einem Flansch]] · $C_{Rd}$
 - [[Druckzonenhöhe aus dem Kräftegleichgewicht]] · $x^{+}$
 - [[Druckzonenhöhe aus dem Spannungsblock]] · $x$
 - [[Druckzonenhöhe im Stützstreifen]] · $x_x$
@@ -485,7 +492,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Hebelarm am Fahnenblech]] · $z$
 - [[Hebelarm am Schlitzblech]] · $z$
 - [[Hebelarm an einem einzelnen Winkel]] · $z_2$
+- [[Hebelarm der Anker]] · $z_t$
 - [[Hebelarm der inneren Kräfte]] · $z$
+- [[Hebelarm des Drucks unter einem Flansch]] · $z_c$
 - [[Hebelarm einer Knagge]] · $z_K$
 - [[Hebelarm in der Stirnplatte]] · $b_a$
 - [[Hilfsgrösse der Nulllinie]] · $\rho$
@@ -541,6 +550,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kraft einer Schraube]] · $F_{v,Ed}$
 - [[Kraft einer Wand – ihr Schubfluss über ihre Länge]]
 - [[Kraft im Beton bei voller Verdübelung]] · $N_{c,f}$
+- [[Kraft je Länge am Flansch einer eingespannten Stütze]] · $F_{f,Ed}$
 - [[Kraft, auf mehrere gleiche Teile verteilt]] · $F_{v,Ed,1}$
 - [[Kräfte an der Sohle einer Stützmauer]]
 - [[Kräfte mal Hebelarm um die halbe Höhe]] · $M_{Rd}(N_{Rd}^{+})$
@@ -573,6 +583,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Leichtestes Fachwerk]]
 - [[Lichter Abstand]] · $c_s$
 - [[Lichter Abstand einer Lage]] · $a_{1,y}$
+- [[Lichter Abstand zweier Stösse]] · $c_s$
 - [[Lineares Zusammenwirken im Stahlquerschnitt]]
 - [[Linearisierte Fliessbedingung]]
 - [[Lochleibung unter schräger Kraft]] · $\eta_w$
@@ -604,6 +615,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Mittlere statische Höhe]] · $d_v$
 - [[Mittlere statische Höhe der beiden Lagen der Zugbewehrung]] · $d$
 - [[Mittleres Moment im Stützstreifen]] · $m_{sd,x}$
+- [[Mittragende Breite einer Fussplatte neben Ankern]] · $b_t$
 - [[Mittragende Breite eines Knotenblechs]] · $b_{eff}$
 - [[Mitwirkende Breite eines Blechs]]
 - [[Moment 2. Ordnung einer Verbundstütze]] · $M_{y,Ed,II}$
@@ -613,8 +625,10 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Moment der Bewehrung bei zulässiger Stahlspannung]]
 - [[Moment einer Knagge]] · $M_{K,Ed}$
 - [[Moment im Rest eines Gurts]] · $M_{x,Ed}$
-- [[Moment in den Nähten der Flansche]] · $q_{f,Ed}$
+- [[Moment in den Nähten der Flansche]] · $q_{M,Ed}$
+- [[Moment in einer Fussplatte am Flansch]] · $M_{p,Ed}$
 - [[Moment oben am Anschnitt]] · $M_{Ed}$
+- [[Moment unter einer Fussplatte mit Knagge]] · $M_{ges}$
 - [[Momente der Platte nach Kirchhoff]]
 - [[Momentengleichgewicht um die halbe Höhe]] · $M_{Rd}^{+}$
 - [[Momentenwiderstand bei reiner Biegung]] · $M_{Rd}(N_{Ed}=0)^{+}$
@@ -646,6 +660,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Nulllinie auf halber Höhe]] · $x^{+}$
 - [[Nulllinie des gerissenen Querschnitts]] · $x$
 - [[Parabel-Rechteck-Beziehung des Betons]]
+- [[Plastischer Biegewiderstand eines Blechs]] · $M_{p,Rd}$
 - [[Plastischer Biegewiderstand eines Stahlquerschnitts]] · $M_{y,Rd}^{+}$
 - [[Plastischer Biegewiderstand mit β]] · $M_{y,Rd}^{+}$
 - [[Plastischer Normalkraftwiderstand eines gefüllten Rohrs]]
@@ -832,6 +847,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Steifigkeitsmatrix eines Stabs der Länge ℓ]]
 - [[Steifste Form]]
 - [[Stockwerksverschiebung einer Wand aus Mauerwerk]] · $v$
+- [[Stosslänge nach Näherungsstufe 2]] · $l_{sd}$
+- [[Stosslänge weit auseinander liegender Stäbe]] · $l_{sd,s}$
 - [[Streifen ohne Pressung unter einer Fussplatte]] · $\delta$
 - [[Teilung einer Stablinie – gleiche Felder, auf die Länge gerundet]]
 - [[Teilung in y aus der Stabzahl]] · $s_{V,y}$
@@ -950,13 +967,19 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Wirksamer Umfang des Nachweisschnitts]] · $u$
 - [[Wölbanteil der Kippspannung]] · $\sigma_{Dw}$
 - [[Zerlegung eines Stabs im Raum]]
+- [[Zug der Anker unter Moment und Druck]] · $T_{Ed}$
+- [[Zug der Anker, wenn die ganze Platte abhebt]] · $T_{Ed}$
 - [[Zug im Gurt eines Versatzes]] · $N_{x,Ed}$
 - [[Zug im Holz]]
 - [[Zug im Nettoquerschnitt]] · $N_{Rd,net}$
 - [[Zug im vollen Querschnitt]] · $N_{Rd,s,pl}$
+- [[Zug je Anker einer Reihe]] · $F_{t,Ed}$
+- [[Zugfestigkeit eines Betonstahls]] · $f_{ub}$
 - [[Zugkraft der Bewehrung]] · $F_s$
 - [[Zugwiderstand der Bewehrung]] · $N_{Rd}$
 - [[Zugwiderstand der Lage]] · $N_{Rd,2,x}$
+- [[Zugwiderstand einer Ankerschraube]] · $F_{t,Rd}$
+- [[Zugwiderstand eines Ankers aus Betonstahl]] · $F_{t,Rd}$
 - [[Zugwiderstand eines Holzquerschnitts]] · $N_{Rd}^{+}$
 - [[Zugwiderstand im Rest eines Gurts]] · $N_{Rd}$
 - [[Zulässige Dehnung]] · $\varepsilon_{s,adm}$
@@ -969,7 +992,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-248 von 805 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+251 von 825 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]
@@ -981,6 +1004,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Arbeitsgleiche Knotenkräfte, genau]] · [[opencivil.analytisch.herleitung|_ansaetze]]
 - [[Aufgebogener Schenkel]] · [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 - [[Ausgriff der geneigten Seite]] · [[opencivil.fundament.herleitung#_u_schreiben|_u_schreiben]]
+- [[Auskragung einer Fussplatte bis zu den Ankern]] · [[opencivil.verbindungen.arten.einspannung#Eingespannt._flaeche_schreiben|Eingespannt._flaeche_schreiben]]
 - [[Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen]] · [[opencivil.mauerwerk.nachweise#_kopf|_kopf]]
 - [[Ausmitte an der Sohle]] · [[opencivil.fundament.herleitung|_fall_schreiben]], [[opencivil.geotechnik.ausmitte#ausmitte_schreiben|ausmitte_schreiben]]
 - [[Ausmitte in der Fuge einer Schwergewichtsmauer]] · [[opencivil.stuetzmauer.unbewehrt#_ausmitte_schreiben|_ausmitte_schreiben]]
@@ -1077,6 +1101,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Grösster Achsabstand einer Lage]] · [[opencivil.nachweis.konstruktive_regeln#KonstruktiveRegeln._teilung|KonstruktiveRegeln._teilung]]
 - [[Hebel des Moments am Pfahlkopf]] · [[opencivil.pfahl.quer#AeussererQuerwiderstand|AeussererQuerwiderstand._querkraft]]
 - [[Hebelarm an einem einzelnen Winkel]] · [[opencivil.verbindungen.arten.winkelanschluss#Winkelanschluss.form_schreiben|Winkelanschluss.form_schreiben]]
+- [[Hebelarm der Anker]] · [[opencivil.verbindungen.arten.einspannung#Eingespannt._flaeche_schreiben|Eingespannt._flaeche_schreiben]]
 - [[Hebelarm in der Stirnplatte]] · [[opencivil.verbindungen.arten.stirnplatte#Stirnplatte.form_schreiben|Stirnplatte.form_schreiben]]
 - [[Hilfsgrösse der Nulllinie]] · [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Höhe der Distanzhalter]] · [[opencivil.querschnitt.lagenaufbau#Lagenaufbau._kennzahlen|Lagenaufbau._kennzahlen]]
@@ -1217,5 +1242,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Winkel zwischen Kraft und Faser im zweiten Holz]] · [[opencivil.verbindungen.nachweise_holz#Stabduebeltrag._winkel|Stabduebeltrag._winkel]]
 - [[Zerlegung eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Zug im Gurt eines Versatzes]] · [[opencivil.verbindungen.nachweise_versatz#Versatzgurt._rest|Versatzgurt._rest]]
+- [[Zug je Anker einer Reihe]] · [[opencivil.verbindungen.nachweise_einspannung#Ankerzug.fall|Ankerzug.fall]]
 - [[Zugkraft der Bewehrung]] · [[opencivil.fundament.gemeinsam#biegewiderstand_schreiben|biegewiderstand_schreiben]]
 - [[Zulässige Dehnung]] · [[opencivil.nachweis.spannungsbegrenzung#Spannungsbegrenzung._protokoll_fliessen|Spannungsbegrenzung._protokoll_fliessen]]

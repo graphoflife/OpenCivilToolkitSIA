@@ -1,5 +1,5 @@
 ---
-erzeugt: e7cdb5e4befa
+erzeugt: 739551783da7
 art: modul
 tags: [modul]
 ---
@@ -132,6 +132,8 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.druck]]
 - [[opencivil.verbindungen.arten.druck_bild]]
+- [[opencivil.verbindungen.arten.einspannung]]
+- [[opencivil.verbindungen.arten.einspannung_bild]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.gekreuzt]]

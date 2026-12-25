@@ -1,5 +1,5 @@
 ---
-erzeugt: 4b581228bc63
+erzeugt: e5527a286cf1
 art: modul
 tags: [modul]
 ---
@@ -30,8 +30,8 @@ in ihrer Naht.
 ## WAS OFFEN BLEIBT
 
 Zug im Fuss, und ein Moment, das der Druck nicht mehr aufnimmt: beides
-braucht Anker, und was sie im Beton halten, steht weder in SIA 262 noch in
-SIA 263 (6.8.2.3 verweist auf SIA 179).
+braucht Anker. Die hat der eingespannte Stützenfuss
+([[opencivil.verbindungen.nachweise_einspannung|.nachweise_einspannung]]).
 
 
 ## EINHEITEN
@@ -155,6 +155,7 @@ Das Moment als Kräftepaar in den Nähten der Flansche, V in denen des Stegs.
 
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.nachweise_einspannung]]
 
 ## Formeln aus diesem Modul
 
