@@ -42,9 +42,9 @@ WURZEL = Path(__file__).resolve().parent.parent
 ORDNER = WURZEL / "tests"
 DAUERN = ORDNER / ".dauern.json"
 
-#: Die längste Datei brauchte am 2026-11-27 keine zwei Minuten; eine, die
-#: zehn braucht, hängt.
-GRENZE_S = 600.0
+#: Die längste Datei, die Sprachprobe, brauchte am 2026-12-25 allein sieben
+#: Minuten, auf einem ausgelasteten Rechner; eine, die zwanzig braucht, hängt.
+GRENZE_S = 1200.0
 
 _GELAUFEN = re.compile(r"^Ran (\d+) tests? in [\d.]+s$", re.M)
 _ZAEHLER = re.compile(r"(failures|errors|skipped|expected failures|unexpected successes)=(\d+)")

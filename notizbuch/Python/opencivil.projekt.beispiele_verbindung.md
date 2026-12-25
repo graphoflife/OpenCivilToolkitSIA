@@ -1,5 +1,5 @@
 ---
-erzeugt: 37190a68f2ee
+erzeugt: a941d1c04120
 art: modul
 tags: [modul]
 ---
@@ -217,6 +217,14 @@ Ein HEB 300 mit Laschen aussen und innen: unter dem vollen Moment reissen die am
 unter reiner Normalkraft hält er. Ein IPE 500, dessen Flansche das ganze Moment
 tragen und an den Löchern reissen. Und einer, dessen Laschen nicht zwischen
 die Ausrundungen passen.
+
+### _stuetzenstoesse
+
+```python
+def _stuetzenstoesse(p: Projekt) -> None
+```
+
+Eine Stütze, deren Druck ganz durch die Laschen soll, und eine, die in der Fuge zu viel Druck hat.
 
 
 ## Braucht

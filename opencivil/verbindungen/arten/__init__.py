@@ -32,6 +32,7 @@ from opencivil.verbindungen.arten.schwelle import Schwelle
 from opencivil.verbindungen.arten.schwellebeton import SchwelleAufBeton
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
+from opencivil.verbindungen.arten.stuetzenstoss import Stuetzenstoss
 from opencivil.verbindungen.arten.versatz import Strebenversatz
 from opencivil.verbindungen.arten.winkelanschluss import Winkelanschluss
 from opencivil.verbindungen.bauteil import Verbindung
@@ -73,6 +74,9 @@ class Verbindungsart(Wahl):
     TRAEGERSTOSS = ("traegerstoss", beschriftung(T("Trägerstoss")),
                     T("Biegesteif: zwei Stücke desselben Trägers, mit Laschen an Flanschen und Steg "
                       "zusammengeschraubt, für Moment, Querkraft und Normalkraft"))
+    STUETZENSTOSS = ("stuetzenstoss", beschriftung(T("Stützenstoss")),
+                     T("Zwei Stücke derselben Stütze, mit Laschen verschraubt; der Druck geht durch die Laschen "
+                       "oder durch Kontakt"))
     SCHLITZBLECH = ("schlitzblech", beschriftung(T("Schlitzblech")),
                     T("Ein bis vier Bleche in Schlitzen im Holz, mit Stabdübeln: für Zug, Druck, "
                       "Querkraft und Moment"))
@@ -121,6 +125,7 @@ class Verbindungsart(Wahl):
                 Verbindungsart.KNOTENBLECH: Paarung.STAHL_STAHL,
                 Verbindungsart.RAHMENKNOTEN: Paarung.STAHL_STAHL,
                 Verbindungsart.TRAEGERSTOSS: Paarung.STAHL_STAHL,
+                Verbindungsart.STUETZENSTOSS: Paarung.STAHL_STAHL,
                 Verbindungsart.SCHLITZBLECH: Paarung.STAHL_HOLZ,
                 Verbindungsart.AUSSENBLECHE: Paarung.STAHL_HOLZ,
                 Verbindungsart.LASCHENSTOSS: Paarung.HOLZ_HOLZ,
@@ -143,6 +148,7 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.KNOTENBLECH: Knotenblech,
                                                  Verbindungsart.RAHMENKNOTEN: Rahmenknoten,
                                                  Verbindungsart.TRAEGERSTOSS: Traegerstoss,
+                                                 Verbindungsart.STUETZENSTOSS: Stuetzenstoss,
                                                  Verbindungsart.SCHLITZBLECH: Schlitzblech,
                                                  Verbindungsart.AUSSENBLECHE: Aussenbleche,
                                                  Verbindungsart.LASCHENSTOSS: Laschenstoss,

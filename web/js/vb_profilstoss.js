@@ -1,31 +1,31 @@
 /**
- * vb_profilstoss.js -- die Kacheln eines Stosses mit Laschen: das Profil, die
- * Schrauben und ihre Abstände, die Laschen am Flansch und am Steg.
+ * vb_profilstoss.js -- die Kacheln eines Stosses mit Laschen, an einem Träger
+ * oder einer Stütze: das Profil, der Weg des Drucks, die Schrauben und ihre Abstände, die Laschen am Flansch und am Steg.
  *
  * Felder, Gruppen und Zeichen kommen aus dem Kern (`katalog.vorgaben`,
- * opencivil/verbindungen/arten/profilstoss.py).
+ * opencivil/verbindungen/arten/profilstoss.py und stuetzenstoss.py).
  */
 
-import { materialwahl, wahlBlock } from './bausteine.js';
+import { karte, materialwahl, wahlBlock } from './bausteine.js';
 import { gruppenkapitel } from './kapitel.js';
 import { eingabegruppen } from './maske.js';
 import { t } from './sprache.js';
-import { hilfeVon, profilkachel, schalter, schraubenwahl } from './vb_maske.js';
+import { hilfeVon, schalter, schraubenwahl, stuetzenkachel, traegerkachel } from './vb_maske.js';
 
 export const traegerstossKurztext = (e) => e.traeger;
 
-/** Die Kacheln, in der Folge, in der man einen Stoss entwirft. */
-export function traegerstossKacheln(e, aendern) {
-  const s = e.traegerstoss;
-  const amStoss = (veraenderer) => aendern((x) => veraenderer(x.traegerstoss));
+/** Die Kacheln, in der Folge, in der man einen Stoss entwirft; `vorne` ist, was nur diese Art hat. */
+function stosskacheln(art, e, aendern, vorne) {
+  const s = e[art];
+  const amStoss = (veraenderer) => aendern((x) => veraenderer(x[art]));
   const setzen = (schluessel) => (w) => amStoss((x) => { x[schluessel] = w; });
-  const gruppen = eingabegruppen('traegerstoss', s, amStoss);
+  const gruppen = eingabegruppen(art, s, amStoss);
   const stahl = materialwahl('verbindung', e, 'stahl_blech', {
     text: t('Baustahl'), titel: t('Der Stahl der Laschen'), setzen: (w) => aendern((x) => { x.stahl_blech = w; }),
   });
-  const hilfe = (kapitel) => hilfeVon('traegerstoss', kapitel);
+  const hilfe = (kapitel) => hilfeVon(art, kapitel);
   const kacheln = [
-    profilkachel('traegerstoss', e, aendern),
+    ...vorne,
     gruppenkapitel(gruppen, 'Schrauben im Stoss', {
       zeichen: 'vb-schrauben', name: t('Schrauben'), fenster: t('Schrauben'), hilfe: hilfe('schrauben'),
       wort: `${s.groesse} ${s.klasse}`, werte: [], vor: schraubenwahl(s, amStoss),
@@ -49,4 +49,23 @@ export function traegerstossKacheln(e, aendern) {
   ];
   gruppen.vollstaendig();
   return kacheln;
+}
+
+export const traegerstossKacheln = (e, aendern) => stosskacheln('traegerstoss', e, aendern,
+  [traegerkachel('traegerstoss', e, aendern)]);
+
+export const stuetzenstossKurztext = (e) => e.stuetzenstoss.stuetze;
+
+export function stuetzenstossKacheln(e, aendern) {
+  const s = e.stuetzenstoss;
+  const setzen = (w) => aendern((x) => { x.stuetzenstoss.druckweg = w; });
+  return stosskacheln('stuetzenstoss', e, aendern, [
+    stuetzenkachel('stuetzenstoss', e, aendern, hilfeVon('stuetzenstoss', 'stuetze')),
+    {
+      schluessel: 'vb-stossdruck', name: t('Druck'), titel: t('Druck in der Fuge'), hilfe: hilfeVon('stuetzenstoss', 'druck'),
+      inhalt: () => [karte('', [wahlBlock(t('Druck'), schalter('stossdruckwege', s.druckweg, setzen,
+        t('Wie der Druck von einem Stück ins andere geht')))])],
+      stand: () => ({ an: true, text: s.druckweg === 'kontakt' ? t('Kontakt') : t('Laschen') }),
+    },
+  ]);
 }

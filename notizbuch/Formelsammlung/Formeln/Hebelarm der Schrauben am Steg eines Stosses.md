@@ -1,5 +1,5 @@
 ---
-erzeugt: e1a629d0c7c6
+erzeugt: af3423828e9a
 art: formel
 tags: [formel]
 ---
@@ -10,6 +10,12 @@ tags: [formel]
 
 $$
 e_S = \frac{g}{2} + e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2}
+$$
+
+*In der Herleitung: «Von der Mitte des Stosses zum Schwerpunkt der Schrauben am Steg»*
+
+$$
+e_S = e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2}
 $$
 
 ## Grössen
@@ -27,6 +33,12 @@ Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 e_S = \frac{g}{2} + e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2} = \frac{10\,\mathrm{mm}}{2} + 40\,\mathrm{mm} + \frac{\left(2 - 1\right) \cdot 60\,\mathrm{mm}}{2} = 75\,\mathrm{mm}
+$$
+
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+e_S = e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2} = 40\,\mathrm{mm} + \frac{\left(2 - 1\right) \cdot 60\,\mathrm{mm}}{2} = 70\,\mathrm{mm}
 $$
 
 ## Im Code

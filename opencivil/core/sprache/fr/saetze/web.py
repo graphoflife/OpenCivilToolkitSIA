@@ -647,4 +647,10 @@ SAETZE: Dict[str, str] = {
         (
             "[Lasche:Les] sur une [Flansch:sg] reçoivent le plus dans « {name} » : {F}. Il reste "
             "{V} et {M} pour [Schraube:les] sur [Steg:le]."),
+    (
+        "In «{name}» gehen {N} durch die Fuge von Stück zu Stück. Die Laschen halten quer {V} und "
+        "tragen das Moment {M}."):
+        (
+            "Dans « {name} », {N} passe d’une pièce à l’autre par contact. [Lasche:Les] tiennent "
+            "{V} transversalement et portent [Moment:le] {M}."),
 }

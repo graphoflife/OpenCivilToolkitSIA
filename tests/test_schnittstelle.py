@@ -683,6 +683,7 @@ class TestAngabengruppen(unittest.TestCase):
                                               "Z_R", "eta_w")),
             *(f"verbindung.j17.{n}" for n in ("a_f", "a", "f_uE", "eta_S")),
             *(f"verbindung.j18.{n}" for n in ("n_f", "n_w", "m_w", "w", "p_z", "p_1", "e_1", "g", "t_L", "b_L", "t_S")),
+            *(f"verbindung.j19.{n}" for n in ("n_f", "n_w", "m_w", "w", "p_z", "p_1", "e_1", "t_L", "b_L", "t_S")),
             *(f"verbindung.j13.{n}" for n in (
                 "b", "d", "beta", "b_2", "h", "a_v", "t_v", "eta_w")),
             *(f"verbindung.j10.{n}" for n in (

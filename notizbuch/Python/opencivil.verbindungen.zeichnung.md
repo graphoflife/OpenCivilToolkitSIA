@@ -1,5 +1,5 @@
 ---
-erzeugt: 3051b196168e
+erzeugt: 89128693e64b
 art: modul
 tags: [modul]
 ---
@@ -114,6 +114,14 @@ def linie(self, rolle: Rolle, *punkte: Punkt) -> None
 def kreis(self, rolle: Rolle, mitte: Punkt, r: float) -> None
 ```
 
+#### Sicht.aufrecht
+
+```python
+def aufrecht(self) -> 'Sicht'
+```
+
+Dieselbe Sicht, gekippt: was waagrecht lag, steht.
+
 #### Sicht.als_dict
 
 ```python
@@ -158,6 +166,7 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenfuss_bild]]
+- [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.arten.winkelanschluss_bild]]

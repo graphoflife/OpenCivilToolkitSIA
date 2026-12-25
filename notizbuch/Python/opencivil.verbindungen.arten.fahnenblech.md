@@ -1,5 +1,5 @@
 ---
-erzeugt: 5fcde981dcb6
+erzeugt: 2e0fcd354c4e
 art: modul
 tags: [modul]
 ---
@@ -362,6 +362,7 @@ kann, und ob die Naht zu den Blechen passt.
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
+- [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.web.verbindungsdaten]]
 

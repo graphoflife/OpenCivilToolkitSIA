@@ -165,4 +165,8 @@ SAETZE: Dict[str, str] = {
         "Whether there are also [Lasche:pl] inside the [Flansch:sg]",
     "Was das Moment über den Stoss trägt": "What carries the [Moment:sg] across the splice",
     "Der Stahl der Laschen": "The steel quality of the [Lasche:pl]",
+    "Druck in der Fuge": "Compression at the splice",
+    "Kontakt": "Contact",
+    "Wie der Druck von einem Stück ins andere geht":
+        "How the compression passes from one piece to the other",
 }

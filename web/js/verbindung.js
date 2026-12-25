@@ -44,7 +44,9 @@ import {
 } from './vb_holz_beton.js';
 import { knotenblechKacheln, knotenblechKurztext } from './vb_knotenblech.js';
 import { hilfeVon } from './vb_maske.js';
-import { traegerstossKacheln, traegerstossKurztext } from './vb_profilstoss.js';
+import {
+  stuetzenstossKacheln, stuetzenstossKurztext, traegerstossKacheln, traegerstossKurztext,
+} from './vb_profilstoss.js';
 import { rahmenknotenKacheln, rahmenknotenKurztext } from './vb_rahmenknoten.js';
 import { stirnplatteKacheln, stirnplatteKurztext } from './vb_stirnplatte.js';
 import {
@@ -61,6 +63,7 @@ const ARTEN = {
   knotenblech: { kurztext: knotenblechKurztext, kacheln: knotenblechKacheln },
   rahmenknoten: { kurztext: rahmenknotenKurztext, kacheln: rahmenknotenKacheln },
   traegerstoss: { kurztext: traegerstossKurztext, kacheln: traegerstossKacheln },
+  stuetzenstoss: { kurztext: stuetzenstossKurztext, kacheln: stuetzenstossKacheln },
   schlitzblech: { kurztext: schlitzblechKurztext, kacheln: schlitzblechKacheln },
   aussenbleche: { kurztext: aussenblecheKurztext, kacheln: aussenblecheKacheln },
   laschenstoss: { kurztext: laschenstossKurztext, kacheln: laschenstossKacheln },

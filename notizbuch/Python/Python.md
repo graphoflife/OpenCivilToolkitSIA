@@ -1,5 +1,5 @@
 ---
-erzeugt: 92e3c8ad481a
+erzeugt: 2f1ef14ccdbf
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -537,6 +537,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.stirnplatte_bild]] – Ansicht und Schnitt einer kurzen Stirnplatte.
       - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
       - [[opencivil.verbindungen.arten.stuetzenfuss_bild]] – Ansicht und Grundriss eines Stützenfusses.
+      - [[opencivil.verbindungen.arten.stuetzenstoss]] – eine Stütze, mit geschraubten Laschen gestossen.
       - [[opencivil.verbindungen.arten.traegerende]] – das Ende eines Trägers, voll oder ausgeklinkt.
       - [[opencivil.verbindungen.arten.versatz]] – eine Strebe aus Holz drückt in einem Versatz auf einen Gurt.
       - [[opencivil.verbindungen.arten.winkelanschluss]] – der Winkelanschluss: ein Träger an ein oder zwei Winkeln.

@@ -102,15 +102,24 @@ export function bauteilkachel(art, liste, titel, e, aendern) {
   };
 }
 
-/** Die Kachel «Bauteile», wo auf beiden Seiten dasselbe Profil liegt. */
-export function profilkachel(art, e, aendern) {
-  const setzen = (schluessel) => (w) => aendern((x) => { x[schluessel] = w; });
-  const stahl = materialwahl('verbindung', e, 'stahl_traeger', {
-    text: t('Baustahl'), titel: t('Der Stahl des Trägers'), setzen: setzen('stahl_traeger'),
+/** Die Kachel eines einzelnen Profils mit seinem Stahl: `stahl` ist das Feld seines Materials. */
+function profilkachel(kachel, profil, setzen, { stahl, titel }, e, aendern) {
+  const wahl = materialwahl('verbindung', e, stahl, {
+    text: t('Baustahl'), titel, setzen: (w) => aendern((x) => { x[stahl] = w; }),
   });
   return {
-    schluessel: 'vb-bauteile', name: t('Bauteile'), titel: t('Bauteile'), hilfe: hilfeVon(art, 'bauteile'),
-    inhalt: () => [karte(t('Träger'), [...profilZeilen(e.traeger, setzen('traeger')), stahl.zeile])],
-    stand: () => standOhne({ an: true, text: e.traeger }, stahl.fehlt),
+    ...kachel,
+    inhalt: () => [karte('', [...profilZeilen(profil, setzen), wahl.zeile])],
+    stand: () => standOhne({ an: true, text: profil }, wahl.fehlt),
   };
 }
+
+/** Der Träger, wo auf beiden Seiten dasselbe Profil liegt. */
+export const traegerkachel = (art, e, aendern) => profilkachel({
+  schluessel: 'vb-bauteile', name: t('Träger'), titel: t('Träger'), hilfe: hilfeVon(art, 'bauteile'),
+}, e.traeger, (w) => aendern((x) => { x.traeger = w; }), { stahl: 'stahl_traeger', titel: t('Der Stahl des Trägers') }, e, aendern);
+
+/** Die Stütze einer Art, die ihr Profil selbst führt. */
+export const stuetzenkachel = (art, e, aendern, hilfe = null) => profilkachel({
+  schluessel: 'vb-stuetze', name: t('Stütze'), titel: t('Stütze'), hilfe,
+}, e[art].stuetze, (w) => aendern((x) => { x[art].stuetze = w; }), { stahl: 'stahl_stuetze', titel: t('Der Stahl der Stütze') }, e, aendern);

@@ -250,8 +250,8 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       Schwelle auf Beton. Von Teil 7 steht der geschweisste
       Rahmenknoten (2026-12-25); später noch schräge Rippen im Schubfeld, ein
       Träger auf beiden Seiten und die Drehfeder. Der Trägerstoss mit Laschen steht
-      auch; später noch gleitfeste, vorgespannte Schrauben. Es folgen: 7
-      Stützenstoss, biegesteife Stirnplatte;
+      auch, ebenso der Stützenstoss; später noch gleitfeste, vorgespannte
+      Schrauben. Die biegesteife Stirnplatte wartet auf SN EN 1993-1-8. Es folgen:
       8 Vollgewindeschrauben, Nägel, Balkenschuhe; 9 Ankerplatte, Konsole,
       Köcher; 10 Rohrknoten und Seltenes. Zum Stützenfuss gehören
       später noch Rohre als Stütze und als Knagge.

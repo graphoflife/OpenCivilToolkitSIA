@@ -23,7 +23,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from types import SimpleNamespace
-from typing import Any, Callable, Dict, List, Mapping, Sequence, Tuple
+from typing import Any, Callable, ClassVar, Dict, List, Mapping, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, MM
@@ -89,7 +89,8 @@ def _schrauben() -> List[Feld]:
                  beschriftung=T("Am Steg hintereinander"), schritt=1)]
 
 
-def _abstaende(groesse: Schraubengroesse, abstaende: Abstandswahl) -> List[Feld]:
+def abstandsfelder(groesse: Schraubengroesse, abstaende: Abstandswahl, fuge: str = "") -> List[Feld]:
+    """Die Abstände, mit der Fuge, wo ``fuge`` sie beschreibt."""
     regel, fest = groesse.regel, abstaende is Abstandswahl.REGEL
 
     def feld(kurz: str, zahl: float, beschreibung: str, kurz_gesagt: str) -> Feld:
@@ -106,8 +107,12 @@ def _abstaende(groesse: Schraubengroesse, abstaende: Abstandswahl) -> List[Feld]
                  T("Hintereinander")),
             feld("e_1", regel.e_1, T("Randabstand am Ende der Laschen und des Profils, am Steg auch oben und "
                                      "unten"), T("Rand")),
-            Feld("g", "g", MM, T("Fuge zwischen den beiden Trägern"), 0, beschriftung=T("Fuge"), schritt=5,
-                 hinweis=T("5 bis 10 mm sind üblich, damit sich die Stücke einpassen lassen"))]
+            *([Feld("g", "g", MM, fuge, 0, beschriftung=T("Fuge"), schritt=5,
+                    hinweis=T("5 bis 10 mm sind üblich, damit sich die Stücke einpassen lassen"))] if fuge else [])]
+
+
+def _abstaende(groesse: Schraubengroesse, abstaende: Abstandswahl) -> List[Feld]:
+    return abstandsfelder(groesse, abstaende, T("Fuge zwischen den beiden Trägern"))
 
 
 def _am_flansch(laschen: Flanschlaschen) -> List[Feld]:
@@ -130,12 +135,9 @@ def _am_steg() -> List[Feld]:
 
 
 #: Die Zahlen eines Stosses, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung.
-VORGABEN = (
-    Gruppe(T("Schrauben im Stoss"), _schrauben),
-    Gruppe(T("Abstände der Schrauben"), _abstaende, nach=("groesse", "abstaende")),
-    Gruppe(T("Laschen am Flansch"), _am_flansch, nach=("laschen",)),
-    Gruppe(T("Laschen am Steg"), _am_steg),
-)
+SCHRAUBEN = Gruppe(T("Schrauben im Stoss"), _schrauben)
+LASCHEN = (Gruppe(T("Laschen am Flansch"), _am_flansch, nach=("laschen",)), Gruppe(T("Laschen am Steg"), _am_steg))
+VORGABEN = (SCHRAUBEN, Gruppe(T("Abstände der Schrauben"), _abstaende, nach=("groesse", "abstaende")), *LASCHEN)
 
 
 # ===========================================================================
@@ -165,16 +167,32 @@ class Form:
     nur_flansche: bool = False
     """Ob die Flansche das ganze Moment tragen."""
 
+    kontakt: bool = False
+    """Ob die Stücke aufeinander stehen und der Druck durch die Fuge geht."""
+
+    ROLLE: ClassVar[str] = "traeger"
+    """Unter welchem Namen sein Stahl steht."""
+
+    FLANSCH: ClassVar[str] = T("Flansch des Trägers")
+    STEG: ClassVar[str] = T("Steg des Trägers")
+
     @classmethod
     def aus(cls, wahlen: Mapping[str, Any], zahl: Callable[[str], float]) -> "Form":
         """Die Form aus den Wahlen (:attr:`Profilstoss.WAHLEN`) und je Feld seiner Zahl in m."""
         w = SimpleNamespace(**wahlen)
         innen = ("t_I", "b_I") if w.laschen is Flanschlaschen.BEIDSEITS else ()
-        return cls(w.traeger, Schraube(w.groesse, w.klasse, w.fuge),
+        kontakt = cls._mit_kontakt(w)
+        masse = {k: zahl(k) for k in ("e_1", "t_L", "b_L", "t_S", *innen)}
+        return cls(wahlen[cls.ROLLE], Schraube(w.groesse, w.klasse, w.fuge),
                    Schraubenbild(2, round(zahl("n_f")), zahl("w"), zahl("p_1")),
                    Schraubenbild(round(zahl("n_w")), round(zahl("m_w")), zahl("p_z"), zahl("p_1")),
-                   nur_flansche=w.momentweg is Momentweg.FLANSCHE,
-                   **{k: zahl(k) for k in ("e_1", "g", "t_L", "b_L", "t_S", *innen)})
+                   g=0.0 if kontakt else zahl("g"), kontakt=kontakt,
+                   nur_flansche=w.momentweg is Momentweg.FLANSCHE, **masse)
+
+    @classmethod
+    def _mit_kontakt(cls, wahl: SimpleNamespace) -> bool:
+        """Ein Träger ist kein Druckglied: seine Stücke berühren sich nicht."""
+        return False
 
     def mass(self, zeichen: str) -> float:
         """Ein Mass des Profils, m."""
@@ -198,6 +216,12 @@ class Form:
     def h_w(self) -> float:
         """Der Steg zwischen den Flanschen."""
         return self.mass("h") - 2.0 * self.mass("t_f")
+
+    @property
+    def A(self) -> float:
+        """Die Fläche des Profils, mit den Ausrundungen."""
+        return (2.0 * self.mass("b") * self.mass("t_f") + self.mass("t_w") * self.h_w
+                + (4.0 - math.pi) * self.mass("r") ** 2)
 
     @property
     def h_S(self) -> float:
@@ -320,16 +344,19 @@ class Form:
             e_S=self.x_1 + self.am_steg.breite / 2.0,
             gruppen=(*flansche, self._gruppe_am_steg()),
             schnitte=(Blechschnitt("blech", 2.0 * self.t_S, self.h_S, T("in den beiden Laschen am Steg"), "h_S",
-                                   knickt=False),),
-            flansch=Flansch(b, t_f, 2, self.schraube.d_0, self.x_1 + self.am_flansch.breite),
-            laschen=self._druckbleche())
+                                   knickt=False),
+                      *((Blechschnitt("blech", self.t_L, self.b_L, T("in der Lasche aussen"), "b_L", knickt=False),)
+                        if self.kontakt else ())),
+            flansch=Flansch(self.ROLLE, b, t_f, 2, self.schraube.d_0, self.x_1 + self.am_flansch.breite),
+            laschen=self._druckbleche(), kontakt=self.kontakt, A=self.A,
+            e_f=self.x_1 + self.am_flansch.breite / 2.0)
 
     def _bleche_am_flansch(self) -> Tuple[Lochblech, ...]:
         """Die Laschen und der Flansch, durch die dieselben Schrauben gehen."""
         laenge = 2.0 * (self.am_flansch.breite + self.e_1)
 
         def risse(breite: float, zug: Linie, am_rand: str) -> Tuple[Riss, ...]:
-            return (Riss("pl", T("der volle Querschnitt fliesst"), False, voll=breite),
+            return (*self._quer(zug), Riss("pl", T("der volle Querschnitt fliesst"), False, voll=breite),
                     Riss("net", T("Riss durch die ersten beiden Schrauben"), False, zug=zug),
                     *((Riss("b", am_rand, False, zug=Linie(2.0 * self.rand_aussen, 1.0),
                             schub=Linie(laenge, 0.0)),) if am_rand else ()))
@@ -341,8 +368,8 @@ class Form:
                   schub=Linie(laenge, 0.0))), anzahl=2 if self.innen else 1, teil=T("Lasche aussen: die halbe Kraft"))
         # Zwischen den Schrauben hält der Steg den Flansch: es reissen nur die Streifen am Rand aus.
         flansch = Lochblech(
-            T("Flansch des Trägers"), "f", "traeger", self.mass("t_f"), self.e_1, self.rand_flansch,
-            (Riss("b", T("die Streifen neben den Schrauben reissen aus"), False,
+            self.FLANSCH, "f", self.ROLLE, self.mass("t_f"), self.e_1, self.rand_flansch,
+            (*self._quer(Linie(self.mass("b"), 2.0)), Riss("b", T("die Streifen neben den Schrauben reissen aus"), False,
                   zug=Linie(2.0 * self.rand_flansch, 1.0), schub=Linie(laenge, 0.0)),))
         if not self.innen:
             return aussen, flansch
@@ -355,11 +382,15 @@ class Form:
             anzahl=2, teil=T("Laschen innen: zusammen die halbe Kraft"))
         return aussen, flansch, innen
 
+    def _quer(self, linie: Linie) -> Tuple[Riss, ...]:
+        """Der Riss durch beide Löcher unter der Kraft quer zum Steg, die nur ein Kontaktstoss bringt."""
+        return (Riss("v", T("Schub durch die Lochreihe"), True, schub=linie),) if self.kontakt else ()
+
     def _gruppe_am_steg(self) -> Schraubengruppe:
         b, e = self.am_steg, self.e_1
         lasche = Lochblech(T("Lasche am Steg"), "S", "blech", self.t_S, e, e,
                            risse_am_ende(b, e, self.h_S, b.hoehe + e), hoehe=self.h_S, anzahl=2)
-        steg = Lochblech(T("Steg des Trägers"), "w", "traeger", self.mass("t_w"), e, None, (
+        steg = Lochblech(self.STEG, "w", self.ROLLE, self.mass("t_w"), e, None, (
             Riss("v", T("Schub durch die Lochreihe"), True, schub=Linie(self.h_w, b.reihen)),
             Riss("N", T("ein Block reisst aus, unter Zug"), False, zug=Linie(b.hoehe, b.reihen - 1.0),
                  schub=Linie(2.0 * (b.breite + e), 0.0))))
@@ -419,6 +450,7 @@ class Traegerstoss(Verbindung):
         """Die Laschen, und welcher Teil von M und N durch den Steg geht."""
         f: Form = b.form
         s: Stoss = b.bausteine
+        fuge = {} if f.kontakt else {"g": e["g"]}
         p.text(T("{profil}, gestossen mit Laschen an beiden Flanschen und am Steg. Je Seite des Stosses {n} "
                  "Schrauben {schraube} an jedem Flansch und {m} am Steg.", profil=f.profil.name,
                  n=f.am_flansch.anzahl, m=f.am_steg.anzahl, schraube=f.schraube.name))
@@ -426,8 +458,8 @@ class Traegerstoss(Verbindung):
                 ("L_f", "L_f", f.am_flansch, e["n_f"], T("Länge der Laschen am Flansch")),
                 ("L_w", "L_w", f.am_steg, e["m_w"], T("Länge der Laschen am Steg"))):
             p.formel(w.laenge(kurz, zeichen, f.laenge(bild), stellen=0),
-                     r"2 \cdot \left(@n - 1\right) \cdot @p + 4 \cdot @e + @g",
-                     {"n": anzahl, "p": e["p_1"], "e": e["e_1"], "g": e["g"]}, titel=titel,
+                     r"2 \cdot \left(@n - 1\right) \cdot @p + 4 \cdot @e" + ("" if f.kontakt else " + @g"),
+                     {"n": anzahl, "p": e["p_1"], "e": e["e_1"], **fuge}, titel=titel,
                      name="Länge der Laschen eines Stosses")
         p.formel(w.laenge("h_S", "h_S", f.h_S, stellen=0), r"\left(@n - 1\right) \cdot @p + 2 \cdot @e",
                  {"n": e["n_w"], "p": e["p_z"], "e": e["e_1"]}, titel=T("Höhe der Laschen am Steg"),
@@ -447,8 +479,9 @@ class Traegerstoss(Verbindung):
                  r"\frac{@w \cdot @h}{@w \cdot @h + 2 \cdot @b \cdot @f}", {"w": t_w, "h": h_w, "b": b_f, "f": t_f},
                  titel=T("Teil der Normalkraft, der durch den Steg geht"), referenz="nach Vorgabe",
                  name="Anteil des Stegs an der Normalkraft")
-        p.formel(w.laenge("e_S", "e_S", s.e_S), r"\frac{@g}{2} + @e + \frac{\left(@n - 1\right) \cdot @p}{2}",
-                 {"g": e["g"], "e": e["e_1"], "n": e["m_w"], "p": e["p_1"]},
+        p.formel(w.laenge("e_S", "e_S", s.e_S),
+                 ("" if f.kontakt else r"\frac{@g}{2} + ") + r"@e + \frac{\left(@n - 1\right) \cdot @p}{2}",
+                 {**fuge, "e": e["e_1"], "n": e["m_w"], "p": e["p_1"]},
                  titel=T("Von der Mitte des Stosses zum Schwerpunkt der Schrauben am Steg"),
                  name="Hebelarm der Schrauben am Steg eines Stosses")
         p.annahme(T("Die Flansche tragen das ganze Moment als Kräftepaar, der Steg die Querkraft.")
@@ -459,7 +492,13 @@ class Traegerstoss(Verbindung):
                     "Moment V · e_S."))
         if f.innen:
             p.annahme(T("Die Laschen aussen und die beiden innen bekommen je die halbe Kraft eines Flanschs."))
-        p.annahme(T("Auch Druck geht ganz durch die Laschen: in der Fuge berühren sich die Stücke nicht."))
+        for satz in self.zum_druck(f):
+            p.annahme(satz)
+
+    @staticmethod
+    def zum_druck(f: Form) -> Sequence[str]:
+        """Welchen Weg der Druck nimmt, je ein Satz."""
+        return (T("Auch Druck geht ganz durch die Laschen: in der Fuge berühren sich die Stücke nicht."),)
 
 
 def hinweise(f: Form, e: Eingaben) -> List[str]:
@@ -467,8 +506,8 @@ def hinweise(f: Form, e: Eingaben) -> List[str]:
     innen, aussen = 2.0 * f.b_I * f.t_I, f.b_L * f.t_L
     saetze = []
     laschen = (aussen + innen) * e.g("f_yd_blech").si
-    flansch = f.mass("b") * f.mass("t_f") * e.g("f_yd_traeger").si
-    if laschen < flansch * (1.0 - 1e-9):
+    flansch = f.mass("b") * f.mass("t_f") * e.g(f"f_yd_{f.ROLLE}").si
+    if laschen < flansch * (1.0 - 1e-9) and not f.kontakt:
         saetze.append(T("Die Laschen an einem Flansch sind schwächer als er selbst: sie fliessen bei {laschen:.0f} "
                         "kN, er bei {flansch:.0f} kN.", laschen=laschen / 1e3, flansch=flansch / 1e3))
     if f.innen and max(innen, aussen) > UNGLEICH_AB * min(innen, aussen):

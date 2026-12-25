@@ -113,12 +113,14 @@ class TestProjektBeschreibung(unittest.TestCase):
         self.assertEqual(sorted(u.art for u in knick), ["Ff", "Fw", "M", "VKn"])
         gestossen = [u for u in laut if u.raum.startswith("verbindung.j18.")]
         self.assertEqual(sorted(u.art for u in gestossen), ["Fb", "Fv", "NL", "Nf", "net", "sig"])
+        kontakt = [u for u in laut if u.raum.startswith("verbindung.j19.")]
+        self.assertEqual(sorted(u.art for u in kontakt), sorted(["Fb", "Fv", "NK", "NL", "Nf", "net", "sig"] * 2))
         self.assertEqual(len(laut), len(platte) + len(unterzug) + len(fundament) + len(setzung)
                          + len(pfahl) + len(haus) + len(mauer) + len(schwer) + len(knoten)
                          + len(zugstab) + len(fuss) + len(rahmen) + len(verband) + len(kopf) + len(winkel)
                          + len(zange) + len(stoss) + len(kreuz) + len(schwelle) + len(ende)
                          + len(strebe) + len(mast) + len(wand) + len(pfosten) + len(knick)
-                         + len(gestossen))
+                         + len(gestossen) + len(kontakt))
         self.assertTrue(all(u.erfuellt for u in laut))
         self.assertTrue([u for u in loesung.urteile if u.still])
 

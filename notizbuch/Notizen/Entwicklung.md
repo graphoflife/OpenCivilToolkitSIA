@@ -7,6 +7,28 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, siebter Teil c) – der Stützenstoss
+
+Neu unter «Stahl–Stahl»: eine Stütze, mit Laschen gestossen. Beispiel: HEB 200 aus
+S235 mit N = −800 kN und M = 25 kNm. Stehen die Stücke aufeinander, trägt die Fuge
+1747 kN, und sechs Schrauben je Flansch reichen gut. Geht der ganze Druck durch die
+Laschen, haben dieselben Schrauben noch 1.35.
+
+Warum so gebaut:
+
+- **Kontakt ist die Vorgabe,** weil es so üblich ist. Die Norm erlaubt ihn nur neben
+  einem seitlich gehaltenen Punkt; das weiss die App nicht, darum sagt sie es.
+- **Quer mindestens 2.5 % des Drucks** (6.5.2.2), in jeder Richtung: in der Ebene
+  des Stegs halten sie die Laschen am Steg, quer dazu die an den Flanschen.
+- **Der Druck entlastet die Laschen nicht.** Sie tragen das ganze Moment, auch das,
+  was der Druck wegnähme. Das ist sicher und bleibt richtig, wenn der Druck fehlt.
+- **Zug geht immer durch die Laschen,** auch bei Kontakt.
+- **Der Stoss ist der des Trägers:** Schrauben, Bleche und Nachweise sind dieselben,
+  neu ist nur der Druck in der Fuge.
+- **Datenfassung 36:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen, siebter Teil b) – der Trägerstoss mit Laschen
 
 Neu unter «Stahl–Stahl»: zwei Stücke desselben I-Profils, mit Laschen an beiden

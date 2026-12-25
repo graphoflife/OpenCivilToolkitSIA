@@ -1,5 +1,5 @@
 ---
-erzeugt: 3d984069263c
+erzeugt: 5d795aa6e0b3
 art: formel
 tags: [formel]
 ---
@@ -10,6 +10,12 @@ tags: [formel]
 
 $$
 L_f = 2 \cdot \left(n_f - 1\right) \cdot p_1 + 4 \cdot e_1 + g
+$$
+
+*In der Herleitung: «Länge der Laschen am Flansch»*
+
+$$
+L_f = 2 \cdot \left(n_f - 1\right) \cdot p_1 + 4 \cdot e_1
 $$
 
 ## Grössen
@@ -31,6 +37,12 @@ $$
   &= 2 \cdot \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 4 \cdot 40\,\mathrm{mm} + 10\,\mathrm{mm} \\
   &= 410\,\mathrm{mm}
 \end{aligned}
+$$
+
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+L_f = 2 \cdot \left(n_f - 1\right) \cdot p_1 + 4 \cdot e_1 = 2 \cdot \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 4 \cdot 40\,\mathrm{mm} = 400\,\mathrm{mm}
 $$
 
 ## Im Code

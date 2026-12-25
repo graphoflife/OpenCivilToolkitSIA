@@ -1,5 +1,5 @@
 ---
-erzeugt: 3df7867350a0
+erzeugt: df3d0212213f
 art: modul
 tags: [modul]
 ---
@@ -99,11 +99,31 @@ def _knicken(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, l: Druckblech, s
 
 Die Spannung gegen die, bei der die Lasche zwischen den Schrauben knickt.
 
+### Kontakt
+
+```python
+class Kontakt(Verbindungsnachweis)
+```
+
+Der Druck, der in der Fuge von Stück zu Stück geht, und was die Laschen dabei quer halten.
+
+- `THEMA = T('Kontakt in der Fuge')`
+- `ART = 'NK'`
+- `FELD = 'kontakt'`
+
+#### Kontakt.fall
+
+```python
+def fall(self, e, p, w, b, wirkung: Stosskraefte) -> Fallausgang
+```
+
 
 ## Konstanten
 
-- `EIGENE = (Flanschzug, Laschendruck)` – Nur hier.
-- `NACHWEISE = (Abscheren, Lochleibung, Lochriss, Blechspannung, *EIGENE)` – Alle Nachweise eines Stosses, in der Folge ihrer Herleitung.
+- `REFERENZ_KONTAKT = 'SIA 263:2013, 6.5.2.1'`
+- `REFERENZ_QUER = 'SIA 263:2013, 6.5.2.2'`
+- `EIGENE = (Flanschzug, Laschendruck, Kontakt)` – Nur hier.
+- `NACHWEISE = (Abscheren, Lochleibung, Lochriss, Blechspannung, Flanschzug, Laschen…` – Alle Nachweise eines Stosses ohne Kontakt, in der Folge ihrer Herleitung.
 
 ## Braucht
 
@@ -120,6 +140,7 @@ Die Spannung gegen die, bei der die Lasche zwischen den Schrauben knickt.
 
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.profilstoss]]
+- [[opencivil.verbindungen.arten.stuetzenstoss]]
 
 ## Formeln aus diesem Modul
 
@@ -128,7 +149,9 @@ Die Spannung gegen die, bei der die Lasche zwischen den Schrauben knickt.
 - [[Druckspannung in einer Lasche]] · `Laschendruck._am_flansch`
 - [[Flanschkraft in einem Stoss]] · `flanschkraft_schreiben`
 - [[Knickspannung einer Lasche]] · `Laschendruck._knicken`
+- [[Kontakt in einem Stoss]] · `Kontakt.fall`
 - [[Moment am äussersten Loch eines Stosses]] · `Flanschzug.fall`
 - [[Nettofläche eines Flanschs]] · `Flanschzug.fall`
+- [[Querkraft eines Kontaktstosses]] · `Kontakt.fall`
 - [[Zug im Nettoquerschnitt]] · `Flanschzug.fall`
 - [[Zug in einem Flansch]] · `Flanschzug.fall`

@@ -1972,6 +1972,12 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     deren ganzem Abstand als Knicklänge.
   - **Der gezogene Flansch** wird am äussersten Loch mit |M| + |V| · x_a geprüft.
   - **Platz für die Muttern:** sie stehen mit Scheibe 1.1 · d vor.
+- Der Stützenstoss durch Kontakt: die Bedingungen und die 2.5 % quer stehen in
+  SIA 263, 6.5.2. Nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Der Druck entlastet das Moment nicht:** die Laschen tragen M ganz, der
+    Kontakt nur N, mittig und auf der ganzen Fläche mit f_y/γ_M1.
+  - **Quer zum Steg** halten die Laschen der Flansche die 2.5 %, je zur Hälfte;
+    in der Ebene des Stegs die am Steg, zusammen mit V gilt der grössere Wert.
 - **Beim Rahmenknoten nicht gerechnet** sind seine Verdrehung, ein Träger auf der
   anderen Seite der Stütze und das Zusammenwirken von Schubfeld und
   Krafteinleitung im selben Steg; sind beide über die Hälfte ausgenützt, sagt es

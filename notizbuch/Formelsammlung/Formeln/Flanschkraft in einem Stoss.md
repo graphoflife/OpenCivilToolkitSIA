@@ -1,5 +1,5 @@
 ---
-erzeugt: ff32074cbae7
+erzeugt: 0d989ce9699f
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -16,13 +16,13 @@ $$
 *In der Herleitung: «Kraft im gezogenen Flansch»*
 
 $$
-F_{f,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} - \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2}
-$$
-
-*In der Herleitung: «Kraft im gezogenen Flansch»*
-
-$$
 F_{f,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} + \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2}
+$$
+
+*In der Herleitung: «Kraft im gedrückten Flansch»*
+
+$$
+F_{D,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{Ed}}{z} - \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2}
 $$
 
 *In der Herleitung: «Kraft im gezogenen Flansch»*
@@ -40,6 +40,7 @@ $$
 | $z$ | – | mm | Zwischenwert |
 | $\kappa_N$ | – | – | Zwischenwert |
 | $N_{Ed}$ | – | kN | Zwischenwert |
+| $M_{Ed}$ | – | kNm | Zwischenwert |
 
 ## Beispiel
 
@@ -49,23 +50,23 @@ $$
 F_{f,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} = \frac{\left(1 - 0.16\right) \cdot 79.9\,\mathrm{kNm}}{289.3\,\mathrm{mm}} = 232\,\mathrm{kN}
 $$
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
-
-$$
-\begin{aligned}
-  F_{f,Ed} &= \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} - \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2} \\
-  &= \frac{\left(1 - 0.068\right) \cdot 384\,\mathrm{kNm}}{281\,\mathrm{mm}} - \frac{\left(1 - 0.202\right) \cdot 100\,\mathrm{kN}}{2} \\
-  &= 1233.4\,\mathrm{kN}
-\end{aligned}
-$$
-
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \begin{aligned}
   F_{f,Ed} &= \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} + \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2} \\
-  &= \frac{\left(1 - 0.068\right) \cdot 34.5\,\mathrm{kNm}}{281\,\mathrm{mm}} + \frac{\left(1 - 0.202\right) \cdot 900\,\mathrm{kN}}{2} \\
-  &= 473.6\,\mathrm{kN}
+  &= \frac{\left(1 - 0.067\right) \cdot 18.2\,\mathrm{kNm}}{185\,\mathrm{mm}} + \frac{\left(1 - 0.203\right) \cdot 60\,\mathrm{kN}}{2} \\
+  &= 115.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+\begin{aligned}
+  F_{D,Ed} &= \frac{\left(1 - \kappa_M\right) \cdot M_{Ed}}{z} - \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2} \\
+  &= \frac{\left(1 - 0.067\right) \cdot 15\,\mathrm{kNm}}{185\,\mathrm{mm}} - \frac{\left(1 - 0.203\right) \cdot 60\,\mathrm{kN}}{2} \\
+  &= 51.7\,\mathrm{kN}
 \end{aligned}
 $$
 

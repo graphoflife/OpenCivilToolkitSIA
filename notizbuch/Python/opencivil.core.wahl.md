@@ -1,5 +1,5 @@
 ---
-erzeugt: 43cc08a24be4
+erzeugt: 5aa811274239
 art: modul
 tags: [modul]
 ---
@@ -145,6 +145,7 @@ einmal.
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]

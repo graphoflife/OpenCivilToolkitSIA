@@ -54,7 +54,9 @@ from opencivil.projekt.verbindung_holz import (
     AussenblecheEintrag, GekreuztEintrag, HolzauflagerEintrag, LaschenstossEintrag, SchlitzblechEintrag,
     SchwelleEintrag, VersatzEintrag,
 )
-from opencivil.projekt.verbindung_stahl import RahmenknotenEintrag, TraegerstossEintrag
+from opencivil.projekt.verbindung_stahl import (
+    RahmenknotenEintrag, StuetzenstossEintrag, TraegerstossEintrag,
+)
 from opencivil.stahlprofile.tabelle import profil
 from opencivil.stahlprofile.winkel import winkel
 from opencivil.verbindungen.arten import (
@@ -385,7 +387,8 @@ class VerbindungEintrag(BauteilEintrag):
     holz_2: str = materialfeld("holz", wirkt=wenn("art", *Paarung.HOLZ_HOLZ.arten))
     """Das zweite Holz: das der Laschen, das, an dem der Stab endet, oder das, worauf er drückt."""
 
-    stahl_stuetze: str = materialfeld("baustahl", wirkt=wenn("art", *Paarung.STAHL_BETON.arten))
+    stahl_stuetze: str = materialfeld("baustahl", wirkt=wenn(
+        "art", *Paarung.STAHL_BETON.arten, Verbindungsart.STUETZENSTOSS))
     beton: str = materialfeld("beton", wirkt=wenn(
         "art", *Paarung.STAHL_BETON.arten, *Paarung.HOLZ_BETON.arten, *Paarung.BETON_BETON.arten))
     beton_2: str = materialfeld("beton", wirkt=wenn("art", *Paarung.BETON_BETON.arten))
@@ -404,6 +407,7 @@ class VerbindungEintrag(BauteilEintrag):
     knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T("Stab an Knotenblech"))
     rahmenknoten: RahmenknotenEintrag = teil(RahmenknotenEintrag, heisst=T("Rahmenknoten"))
     traegerstoss: TraegerstossEintrag = teil(TraegerstossEintrag, heisst=T("Trägerstoss"))
+    stuetzenstoss: StuetzenstossEintrag = teil(StuetzenstossEintrag, heisst=T("Stützenstoss"))
     schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T("Schlitzblech"))
     aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T("Bleche aussen"))
     laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T("Laschenstoss"))

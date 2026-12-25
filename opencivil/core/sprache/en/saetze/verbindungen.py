@@ -3438,4 +3438,101 @@ SAETZE: Dict[str, str] = {
         (
             "from the hole to the end of the [Lasche:pl] and the [Profil:sg], at the [Steg:sg] "
             "also upwards and downwards"),
+    "Blick auf den Flansch": "[Ansicht:Sg] of the [Flansch:sg]",
+    (
+        "Das Rutschen im Spiel der Löcher: die Stütze knickt am Stoss etwas ab. Wo das stört, "
+        "braucht es vorgespannte Schrauben, die nicht gleiten."):
+        (
+            "Slip within the hole clearance: the [Stütze:sg] gets a slight kink at the splice. "
+            "Where that matters, it takes preloaded [Schraube:pl] that do not slip."),
+    (
+        "Die Laschen tragen das ganze Moment, als gäbe es keinen Druck, der es entlastet. Quer "
+        "halten sie in jeder Richtung mindestens 2.5 % des Drucks."):
+        (
+            "The [Lasche:pl] carry the whole [Moment:sg], as if there were no compression to "
+            "relieve it. Crosswise they hold at least 2.5 % of the compression in every direction."),
+    "Die Stücke liegen mit dem ganzen Querschnitt auf":
+        "The pieces are in contact over the whole [Querschnitt:sg]",
+    (
+        "Die Stücke sind eben gesägt und stehen aufeinander: die Laschen halten Moment, Zug und "
+        "Querkraft"):
+        (
+            "The pieces are sawn flat and stand on each other: the [Lasche:pl] hold [Moment:sg], "
+            "tension and [Querkraft:sg]"),
+    "Druck durch Kontakt [kN]": "Compression through contact [kN]",
+    (
+        "Druck geht durch die Fuge, von Stück zu Stück. Das ist nur dort erlaubt, wo die Stütze "
+        "gleich neben dem Stoss seitlich gehalten ist, und mit ebenen Enden."):
+        (
+            "Compression goes through the contact faces, from piece to piece. That is allowed only"
+            " where the [Stütze:sg] is held laterally right next to the splice, and with flat "
+            "ends."),
+    "Druck in der Fuge gegen Widerstand": "Compression at the contact against [Widerstand:sg]",
+    "Durch Kontakt": "Through contact",
+    "Durch die Laschen": "Through the [Lasche:pl]",
+    "Fuge zwischen den beiden Stücken": "Gap between the two pieces",
+    "Kontakt in der Fuge": "Contact at the splice",
+    "So viel halten die Laschen quer mindestens, in jeder Richtung":
+        "The [Lasche:pl] hold at least this much crosswise, in every direction",
+    "V in den Laschen [kN]": "V in the [Lasche:pl] [kN]",
+    (
+        "Zwei Stücke derselben Stütze, mit Laschen verschraubt; der Druck geht durch die Laschen "
+        "oder durch Kontakt"):
+        (
+            "Two pieces of the same [Stütze:sg], bolted together with [Lasche:pl]; compression "
+            "goes through the [Lasche:pl] or through contact"),
+    "Zwischen den Stücken bleibt eine Fuge, und die Laschen tragen alles":
+        "A gap remains between the pieces, and the [Lasche:pl] carry everything",
+    "braucht keine ebenen Enden, aber viel mehr Schrauben: der ganze Druck muss über die Fuge":
+        (
+            "needs no flat ends, but many more [Schraube:pl]: all the compression has to cross the"
+            " gap"),
+    "die Normalkraft in der Stütze: Druck ist negativ, etwa −800":
+        "the [Normalkraft:sg] in the [Stütze:sg]: compression is negative, e.g. −800",
+    "die Querkraft; bei Kontakt zählen mindestens 2.5 % des Drucks":
+        "the [Querkraft:sg]; with contact at least 2.5 % of the compression counts",
+    "ein I-Profil, unter und über dem Stoss dasselbe":
+        "an I-[Profil:sg], the same below and above the splice",
+    "geht immer durch die Laschen, etwa wenn der Wind abhebt":
+        "always goes through the [Lasche:pl], for instance under uplift",
+    (
+        "je Seite des Stosses zwei Reihen, eine auf jeder Seite des Stegs. Bei Kontakt tragen sie "
+        "nur das Moment und Zug"):
+        (
+            "two rows per side of the splice, one on each side of the [Steg:sg]. With contact they"
+            " carry only the [Moment:sg] and tension"),
+    "sie tragen die Querkraft und scheren immer in zwei Fugen ab":
+        "they carry the [Querkraft:sg] and always work in two [Schub:sg] planes",
+    (
+        "üblich: die Enden werden gesägt, und die Laschen bleiben kurz. Erlaubt nur neben einem "
+        "seitlich gehaltenen Punkt"):
+        (
+            "usual: the ends are sawn and the [Lasche:pl] stay short. Allowed only next to a point"
+            " held laterally"),
+    (
+        "bei Kontakt meist so dick wie der halbe Flansch, mindestens 8 mm. Geht der Druck durch "
+        "die Laschen, zusammen etwa so stark wie der Flansch"):
+        (
+            "with contact mostly half as thick as the [Flansch:sg], at least 8 mm. If compression "
+            "goes through the [Lasche:pl], together about as strong as the [Flansch:sg]"),
+    (
+        "Die Stütze selbst, auch ihr Knicken: M und N im Stoss sind die Werte aus der Rechnung, "
+        "die es enthält, mit dem Moment aus der Verformung."):
+        (
+            "The [Stütze:sg] itself, including its [Knicken:sg]: M and N at the splice are the "
+            "values from the analysis that covers it, including second-order effects."),
+    (
+        "Ob die Enden eben genug sind und sich beim Bauen nicht verschieben: das gehört in die "
+        "Pläne und in die Kontrolle."):
+        (
+            "Whether the ends are flat enough and do not shift during erection: that has to be "
+            "specified and inspected."),
+    "das Moment um die starke Achse, mit dem Anteil aus der Verformung (Theorie 2. Ordnung)":
+        "the [Moment:sg] about the major [Achse:sg], including second-order effects",
+    (
+        "gleich über einer Decke, wo die Stütze seitlich gehalten ist: dort biegt sie sich beim "
+        "Knicken am wenigsten"):
+        (
+            "just above a [Decke:sg], where the [Stütze:sg] is held laterally: there it bends "
+            "least when it buckles"),
 }

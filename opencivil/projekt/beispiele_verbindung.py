@@ -69,6 +69,7 @@ def verbindungen(p: Projekt) -> None:
     _knotenbleche(p)
     _rahmenknoten(p)
     _traegerstoesse(p)
+    _stuetzenstoesse(p)
     _schlitzbleche(p)
     _aussenbleche(p)
     fichte = p.holz("C24").kennung
@@ -482,3 +483,11 @@ def _traegerstoesse(p: Projekt) -> None:
         "b_L": 200.0}).kombination(T("Volle Last"), V=250.0, M=350.0)
     p.verbindung(T("Trägerstoss, zu hohe Laschen"), art="traegerstoss", traegerstoss={
         "n_w": 4}).kombination(T("Volle Last"), V=60.0, M=40.0)
+
+
+def _stuetzenstoesse(p: Projekt) -> None:
+    """Eine Stütze, deren Druck ganz durch die Laschen soll, und eine, die in der Fuge zu viel Druck hat."""
+    p.verbindung(T("Stützenstoss, Druck durch die Laschen"), art="stuetzenstoss", stuetzenstoss={
+        "druckweg": "laschen", "n_f": 4, "g": 10.0}).kombination(T("Volle Last"), N=-1900.0, V=30.0, M=20.0)
+    p.verbindung(T("Stützenstoss mit viel Druck"), art="stuetzenstoss").kombination(
+        T("Volle Last"), N=-2800.0, V=10.0, M=5.0)

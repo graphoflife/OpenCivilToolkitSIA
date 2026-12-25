@@ -1,5 +1,5 @@
 ---
-erzeugt: 11259f7a81ac
+erzeugt: c5b7b6c124a5
 art: modul
 tags: [modul]
 ---
@@ -20,6 +20,8 @@ heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dor
 - `VORHOLZ = [T('Vorholz'), T('geht das Holz auf beiden Seiten mindestens 100 mm w…` – Was das Holz neben einer gedrückten Fläche hilft.
 - `QUERDRUCK = ([T('Verfahren'), T('beide stehen in der Norm. Mit dem Anhang C zählt…` – Wie der Querdruck gerechnet wird.
 - `KOMBINATIONEN_AM_HOLZ = {'zeilen': [[T('Was'), T('je Kombination die Bemessungswerte am Gelen…` – Was am Gelenk eines Holzes an Blechen wirkt.
+- `STOSS_ABSTAENDE = {'zeilen': [[T('Eigene Abstände'), T('dürfen kleiner sein als die übl…` – Was ein Trägerstoss und ein Stützenstoss gleich haben.
+- `STOSS_AM_STEG = {'zeilen': [[T('Moment'), T('der Steg trägt je nach Profil 5 bis 20 %…`
 - `FUSS_BETON = {'zeilen': [[T('Mörtel'), T('er zählt mit 60 % seiner Festigkeit und …` – Was der gelenkige und der eingespannte Stützenfuss gleich haben: der Beton, und was V hält.
 - `FUSS_SCHUB = [[T('Reibung'), T('sie zählt nur mit dem Druck derselben Kombination:…`
 - `FEUCHTE_AM_FUSS = [T('Feuchteklasse'), T('am Boden wird Holz leicht nass: feucht trägt …` – Holz auf Beton: wie nass es wird, was es hält, und was in der Fuge wirkt.

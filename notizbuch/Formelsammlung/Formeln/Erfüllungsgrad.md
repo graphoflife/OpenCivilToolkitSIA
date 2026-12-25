@@ -1,5 +1,5 @@
 ---
-erzeugt: 880d99d21455
+erzeugt: 14b85cc3111e
 art: formel
 tags: [formel]
 ---
@@ -117,6 +117,7 @@ $$
 - [[Kehlnaht am Steg]]
 - [[Zug im Flansch am Stoss]]
 - [[Druck in den Laschen]]
+- [[Kontakt in der Fuge]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

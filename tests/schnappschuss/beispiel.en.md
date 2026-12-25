@@ -1,6 +1,6 @@
 # Beispiel
 
-746 calculations carried out, 915 values determined.
+764 calculations carried out, 939 values determined.
 
 ## Derivation
 
@@ -11415,6 +11415,1498 @@ $$
 \alpha_{NL,\text{GZT}} = \frac{\sigma_{L,Rd}}{\sigma_{L,Ed}} = \frac{314\,\mathrm{N}/\mathrm{mm}^{2}}{112.9\,\mathrm{N}/\mathrm{mm}^{2}} = 2.78 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Column splice: Column spliced with contact
+
+**Bolts in line at the flange, in each of the two rows of one side**
+
+$$
+n_f = 3
+$$
+
+**Bolts one above the other at the web**
+
+$$
+n_w = 2
+$$
+
+**Bolts in line at the web, on one side of the splice**
+
+$$
+m_w = 2
+$$
+
+**Distance between the two rows at the flange, across the web**
+
+$$
+w = 110\,\mathrm{mm}
+$$
+
+**Spacing of the bolts at the web, one above the other**
+
+$$
+p_z = 50\,\mathrm{mm}
+$$
+
+**Spacing of the bolts in line, at the flange and at the web** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Distance to the end of the splice plates and the section, at the web also at top and bottom** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Thickness of the splice plates outside the flange**
+
+$$
+t_L = 12\,\mathrm{mm}
+$$
+
+**Width of the splice plates outside the flange**
+
+$$
+b_L = 200\,\mathrm{mm}
+$$
+
+**Thickness of one splice plate at the web**
+
+$$
+t_S = 8\,\mathrm{mm}
+$$
+
+#### Shape
+
+HEB 200, spliced with splice plates at both flanges and at the web. Per side of the splice 6 bolts M20 8.8 at each flange and 4 at the web.
+
+**Length of the splice plates at the flange**
+
+$$
+L_f = 2 \cdot \left(n_f - 1\right) \cdot p_1 + 4 \cdot e_1 = 2 \cdot \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 4 \cdot 40\,\mathrm{mm} = 400\,\mathrm{mm}
+$$
+
+**Length of the splice plates at the web**
+
+$$
+L_w = 2 \cdot \left(m_w - 1\right) \cdot p_1 + 4 \cdot e_1 = 2 \cdot \left(2 - 1\right) \cdot 60\,\mathrm{mm} + 4 \cdot 40\,\mathrm{mm} = 280\,\mathrm{mm}
+$$
+
+**Height of the splice plates at the web**
+
+$$
+h_S = \left(n_w - 1\right) \cdot p_z + 2 \cdot e_1 = \left(2 - 1\right) \cdot 50\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 130\,\mathrm{mm}
+$$
+
+**Between the centre lines of the flanges**
+
+$$
+z = h - t_f = 200\,\mathrm{mm} - 15\,\mathrm{mm} = 185\,\mathrm{mm}
+$$
+
+**Part of the moment that goes through the web** *(by default)*
+
+$$
+\begin{aligned}
+  \kappa_M &= \frac{t_w \cdot \left(h_w\right)^{3} / 12}{t_w \cdot \left(h_w\right)^{3} / 12 + b \cdot t_f \cdot \left(z\right)^{2} / 2} \\
+  &= \frac{9\,\mathrm{mm} \cdot \left(170\,\mathrm{mm}\right)^{3} / 12}{9\,\mathrm{mm} \cdot \left(170\,\mathrm{mm}\right)^{3} / 12 + 200\,\mathrm{mm} \cdot 15\,\mathrm{mm} \cdot \left(185\,\mathrm{mm}\right)^{2} / 2} \\
+  &= 0.067
+\end{aligned}
+$$
+
+**Part of the axial force that goes through the web** *(by default)*
+
+$$
+\kappa_N = \frac{t_w \cdot h_w}{t_w \cdot h_w + 2 \cdot b \cdot t_f} = \frac{9\,\mathrm{mm} \cdot 170\,\mathrm{mm}}{9\,\mathrm{mm} \cdot 170\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} \cdot 15\,\mathrm{mm}} = 0.203
+$$
+
+**From the middle of the splice to the centroid of the bolts at the web**
+
+$$
+e_S = e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2} = 40\,\mathrm{mm} + \frac{\left(2 - 1\right) \cdot 60\,\mathrm{mm}}{2} = 70\,\mathrm{mm}
+$$
+
+> **Assumption:** Moment and axial force are shared between flanges and web by stiffness, the shear force goes through the web.
+
+> **Assumption:** The bolts at the web sit beside the middle of the splice: the shear force adds the moment V · e\_S to them.
+
+> **Assumption:** Compression goes through the contact faces, from piece to piece. That is allowed only where the column is held laterally right next to the splice, and with flat ends.
+
+> **Assumption:** The splice plates carry the whole moment, as if there were no compression to relieve it. Crosswise they hold at least 2.5 % of the compression in every direction.
+
+#### Not verified
+
+Whether the ends are flat enough and do not shift during erection: that has to be specified and inspected.
+
+The column itself, including its flexural buckling: M and N at the splice are the values from the analysis that covers it, including second-order effects.
+
+Slip within the hole clearance: the column gets a slight kink at the splice. Where that matters, it takes preloaded bolts that do not slip.
+
+Bending across the web and torsion.
+
+Fatigue, earthquake and fire.
+
+### Shearing of the bolts
+
+#### Shearing of the bolts – GZT
+
+##### At the flange in tension
+
+**Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{126.1\,\mathrm{kN}}{6} + \frac{1\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 22.7\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{10\,\mathrm{kN}}{6} + \frac{1\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 3.5\,\mathrm{kN}
+$$
+
+**Force of the most heavily loaded bolt**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(22.7\,\mathrm{kN}\right)^{2} + \left(3.5\,\mathrm{kN}\right)^{2}} = 23\,\mathrm{kN}
+$$
+
+**Tensile strength of the bolt, class 8.8** *(SIA 263:2013, 3.4.2, table 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Stress area M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Shear resistance of a bolt, per shear plane** *(SIA 263:2013, table 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Bolt force against shear resistance**
+
+$$
+F_{v,Ed} = 23\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+##### At the web
+
+**Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{4} + \frac{3.07\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 12.6\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{3.07\,\mathrm{kNm} \cdot 30\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 20.1\,\mathrm{kN}
+$$
+
+**Force of the most heavily loaded bolt**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(12.6\,\mathrm{kN}\right)^{2} + \left(20.1\,\mathrm{kN}\right)^{2}} = 23.7\,\mathrm{kN}
+$$
+
+**Force per shear plane**
+
+$$
+F_{v,Ed,1} = \frac{F_{v,Ed}}{m} = \frac{23.7\,\mathrm{kN}}{2} = 11.9\,\mathrm{kN}
+$$
+
+**Tensile strength of the bolt, class 8.8** *(SIA 263:2013, 3.4.2, table 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Stress area M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Shear resistance of a bolt, per shear plane** *(SIA 263:2013, table 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Bolt force against shear resistance**
+
+$$
+F_{v,Ed,1} = 11.9\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fv,\text{GZT}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{23\,\mathrm{kN}} = 4.10 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Shearing of the bolts – Wind uplift
+
+##### At the flange in tension
+
+**Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{99.6\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 16.6\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Force of the most heavily loaded bolt**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(16.6\,\mathrm{kN}\right)^{2} + \left(0\,\mathrm{kN}\right)^{2}} = 16.6\,\mathrm{kN}
+$$
+
+**Tensile strength of the bolt, class 8.8** *(SIA 263:2013, 3.4.2, table 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Stress area M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Shear resistance of a bolt, per shear plane** *(SIA 263:2013, table 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Bolt force against shear resistance**
+
+$$
+F_{v,Ed} = 16.6\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+##### At the web
+
+**Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{12.2\,\mathrm{kN}}{4} + \frac{2.4\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 12.9\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{2.4\,\mathrm{kNm} \cdot 30\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 16.8\,\mathrm{kN}
+$$
+
+**Force of the most heavily loaded bolt**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(12.9\,\mathrm{kN}\right)^{2} + \left(16.8\,\mathrm{kN}\right)^{2}} = 21.2\,\mathrm{kN}
+$$
+
+**Force per shear plane**
+
+$$
+F_{v,Ed,1} = \frac{F_{v,Ed}}{m} = \frac{21.2\,\mathrm{kN}}{2} = 10.6\,\mathrm{kN}
+$$
+
+**Tensile strength of the bolt, class 8.8** *(SIA 263:2013, 3.4.2, table 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Stress area M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Shear resistance of a bolt, per shear plane** *(SIA 263:2013, table 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Bolt force against shear resistance**
+
+$$
+F_{v,Ed,1} = 10.6\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fv,\text{Wind hebt ab}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{16.6\,\mathrm{kN}} = 5.67 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: GZT (smallest degree of compliance).
+
+### Bearing at the holes
+
+#### Bearing at the holes – GZT
+
+##### At the flange in tension
+
+**Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{126.1\,\mathrm{kN}}{6} + \frac{1\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 22.7\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{10\,\mathrm{kN}}{6} + \frac{1\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 3.5\,\mathrm{kN}
+$$
+
+**Outer splice plate: bearing at the holes along the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,L,x} &= 0.85 \cdot \frac{e_{1,L,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_L \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 151.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Outer splice plate: bearing at the holes across the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,L,z} &= 0.85 \cdot \frac{e_{1,L,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_L \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 170.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Outer splice plate: both directions together**
+
+$$
+\eta_L = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,L,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,L,z}}\right)^{2}} = \sqrt{\left(\frac{22.7\,\mathrm{kN}}{151.3\,\mathrm{kN}}\right)^{2} + \left(\frac{3.5\,\mathrm{kN}}{170.2\,\mathrm{kN}}\right)^{2}} = 0.151
+$$
+
+**Flange of the column: bearing at the holes along the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,f,x} &= 0.85 \cdot \frac{e_{1,f,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_f \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 189.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Flange of the column: bearing at the holes across the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,f,z} &= 0.85 \cdot \frac{e_{1,f,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_f \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 212.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Flange of the column: both directions together**
+
+$$
+\eta_f = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,f,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,f,z}}\right)^{2}} = \sqrt{\left(\frac{22.7\,\mathrm{kN}}{189.2\,\mathrm{kN}}\right)^{2} + \left(\frac{3.5\,\mathrm{kN}}{212.8\,\mathrm{kN}}\right)^{2}} = 0.121
+$$
+
+##### At the web
+
+**Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{4} + \frac{3.07\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 12.6\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{3.07\,\mathrm{kNm} \cdot 30\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 20.1\,\mathrm{kN}
+$$
+
+**Splice plate at the web: bearing at the holes along the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,S,x} &= 0.85 \cdot \frac{e_{1,S,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_S \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 100.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Splice plate at the web: bearing at the holes across the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,S,z} &= 0.85 \cdot \frac{p_{1,S,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_S \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 98.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Splice plate at the web: force in one of 2**
+
+$$
+F_{x,Ed,S} = \frac{F_{x,Ed}}{m} = \frac{12.6\,\mathrm{kN}}{2} = 6.3\,\mathrm{kN}
+$$
+
+**Splice plate at the web: force in one of 2**
+
+$$
+F_{z,Ed,S} = \frac{F_{z,Ed}}{m} = \frac{20.1\,\mathrm{kN}}{2} = 10.1\,\mathrm{kN}
+$$
+
+**Splice plate at the web: both directions together**
+
+$$
+\eta_S = \sqrt{\left(\frac{F_{x,Ed,S}}{F_{b,Rd,S,x}}\right)^{2} + \left(\frac{F_{z,Ed,S}}{F_{b,Rd,S,z}}\right)^{2}} = \sqrt{\left(\frac{6.3\,\mathrm{kN}}{100.9\,\mathrm{kN}}\right)^{2} + \left(\frac{10.1\,\mathrm{kN}}{98.4\,\mathrm{kN}}\right)^{2}} = 0.12
+$$
+
+**Web of the column: bearing at the holes along the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 9\,\mathrm{mm} \\
+  &= 113.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Web of the column: bearing at the holes across the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 9\,\mathrm{mm} \\
+  &= 110.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Web of the column: both directions together**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{12.6\,\mathrm{kN}}{113.5\,\mathrm{kN}}\right)^{2} + \left(\frac{20.1\,\mathrm{kN}}{110.7\,\mathrm{kN}}\right)^{2}} = 0.213
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{1}{\eta_w} = \frac{1}{0.213} = 4.69 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Bearing at the holes – Wind uplift
+
+##### At the flange in tension
+
+**Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{99.6\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 16.6\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Outer splice plate: bearing at the holes along the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,L,x} &= 0.85 \cdot \frac{e_{1,L,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_L \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 151.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Outer splice plate: bearing at the holes across the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,L,z} &= 0.85 \cdot \frac{e_{1,L,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_L \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 170.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Flange of the column: bearing at the holes along the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,f,x} &= 0.85 \cdot \frac{e_{1,f,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_f \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 189.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Flange of the column: bearing at the holes across the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,f,z} &= 0.85 \cdot \frac{e_{1,f,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_f \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 212.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### At the web
+
+**Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{12.2\,\mathrm{kN}}{4} + \frac{2.4\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 12.9\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{2.4\,\mathrm{kNm} \cdot 30\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 16.8\,\mathrm{kN}
+$$
+
+**Splice plate at the web: bearing at the holes along the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,S,x} &= 0.85 \cdot \frac{e_{1,S,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_S \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 100.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Splice plate at the web: bearing at the holes across the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,S,z} &= 0.85 \cdot \frac{p_{1,S,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_S \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 98.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Splice plate at the web: force in one of 2**
+
+$$
+F_{x,Ed,S} = \frac{F_{x,Ed}}{m} = \frac{12.9\,\mathrm{kN}}{2} = 6.5\,\mathrm{kN}
+$$
+
+**Splice plate at the web: force in one of 2**
+
+$$
+F_{z,Ed,S} = \frac{F_{z,Ed}}{m} = \frac{16.8\,\mathrm{kN}}{2} = 8.4\,\mathrm{kN}
+$$
+
+**Splice plate at the web: both directions together**
+
+$$
+\eta_S = \sqrt{\left(\frac{F_{x,Ed,S}}{F_{b,Rd,S,x}}\right)^{2} + \left(\frac{F_{z,Ed,S}}{F_{b,Rd,S,z}}\right)^{2}} = \sqrt{\left(\frac{6.5\,\mathrm{kN}}{100.9\,\mathrm{kN}}\right)^{2} + \left(\frac{8.4\,\mathrm{kN}}{98.4\,\mathrm{kN}}\right)^{2}} = 0.107
+$$
+
+**Web of the column: bearing at the holes along the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 9\,\mathrm{mm} \\
+  &= 113.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Web of the column: bearing at the holes across the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 9\,\mathrm{mm} \\
+  &= 110.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Web of the column: both directions together**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{12.9\,\mathrm{kN}}{113.5\,\mathrm{kN}}\right)^{2} + \left(\frac{16.8\,\mathrm{kN}}{110.7\,\mathrm{kN}}\right)^{2}} = 0.19
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fb,\text{Wind hebt ab}} = \frac{1}{\eta_w} = \frac{1}{0.19} = 5.27 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: GZT (smallest degree of compliance).
+
+### Tearing through the holes
+
+#### Tearing through the holes – GZT
+
+##### At the flange in tension
+
+**Outer splice plate: Shear through the line of holes**
+
+$$
+A_{v,L,v} = \left(l_{v,L,v} - n_{v,L,v} \cdot d_0\right) \cdot t_L = \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 1872\,\mathrm{mm}^{2}
+$$
+
+**Outer splice plate: Shear through the line of holes** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,L,v} = \frac{0.9 \cdot f_u \cdot A_{v,L,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1872\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 396.9\,\mathrm{kN}
+$$
+
+**Outer splice plate: the full cross-section yields** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd,L,pl} = \frac{A_{L} \cdot f_y}{\gamma_{M1}} = \frac{2400\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 811.4\,\mathrm{kN}
+$$
+
+**Outer splice plate: Tearing through the first two bolts**
+
+$$
+\begin{aligned}
+  A_{t,L,net} &= \left(l_{t,L,net} - n_{t,L,net} \cdot d_0\right) \cdot t_L \\
+  &= \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} \\
+  &= 1872\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Outer splice plate: Tearing through the first two bolts** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,L,net} = \frac{0.9 \cdot f_u \cdot A_{t,L,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1872\,\mathrm{mm}^{2}}{1.25} = 687.4\,\mathrm{kN}
+$$
+
+**Outer splice plate: the strips beside the bolts tear out**
+
+$$
+A_{t,L,b} = \left(l_{t,L,b} - n_{t,L,b} \cdot d_0\right) \cdot t_L = \left(90\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 816\,\mathrm{mm}^{2}
+$$
+
+**Outer splice plate: shear area, without deducting the holes**
+
+$$
+A_{v,L,b} = l_{v,L,b} \cdot t_L = 320\,\mathrm{mm} \cdot 12\,\mathrm{mm} = 3840\,\mathrm{mm}^{2}
+$$
+
+**Outer splice plate: the strips beside the bolts tear out** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,L,b} &= \frac{0.9 \cdot f_u \cdot A_{t,L,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,L,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 816\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3840\,\mathrm{mm}^{2}}{1.25} \\
+  &= 929.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Outer splice plate: the piece between the bolts tears out**
+
+$$
+A_{t,L,m} = \left(l_{t,L,m} - n_{t,L,m} \cdot d_0\right) \cdot t_L = \left(110\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 1056\,\mathrm{mm}^{2}
+$$
+
+**Outer splice plate: shear area, without deducting the holes**
+
+$$
+A_{v,L,m} = l_{v,L,m} \cdot t_L = 320\,\mathrm{mm} \cdot 12\,\mathrm{mm} = 3840\,\mathrm{mm}^{2}
+$$
+
+**Outer splice plate: the piece between the bolts tears out** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,L,m} &= \frac{0.9 \cdot f_u \cdot A_{t,L,m} + \frac{f_y}{\sqrt{3}} \cdot A_{v,L,m}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1056\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3840\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1017.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Both together, linearly**
+
+$$
+\eta_{L,net} = \frac{V_{Ed}}{V_{Rd,L,v}} + \frac{N_{Ed}}{N_{Rd,L,net}} = \frac{10\,\mathrm{kN}}{396.9\,\mathrm{kN}} + \frac{126.1\,\mathrm{kN}}{687.4\,\mathrm{kN}} = 0.209
+$$
+
+**Flange of the column: Shear through the line of holes**
+
+$$
+A_{v,f,v} = \left(l_{v,f,v} - n_{v,f,v} \cdot d_0\right) \cdot t_f = \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 2340\,\mathrm{mm}^{2}
+$$
+
+**Flange of the column: Shear through the line of holes** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,f,v} = \frac{0.9 \cdot f_u \cdot A_{v,f,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 496.1\,\mathrm{kN}
+$$
+
+**Flange of the column: the strips beside the bolts tear out**
+
+$$
+A_{t,f,b} = \left(l_{t,f,b} - n_{t,f,b} \cdot d_0\right) \cdot t_f = \left(90\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 1020\,\mathrm{mm}^{2}
+$$
+
+**Flange of the column: shear area, without deducting the holes**
+
+$$
+A_{v,f,b} = l_{v,f,b} \cdot t_f = 320\,\mathrm{mm} \cdot 15\,\mathrm{mm} = 4800\,\mathrm{mm}^{2}
+$$
+
+**Flange of the column: the strips beside the bolts tear out** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,f,b} &= \frac{0.9 \cdot f_u \cdot A_{t,f,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,f,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1020\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 4800\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1161.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Both together, linearly**
+
+$$
+\eta_{f,net} = \frac{V_{Ed}}{V_{Rd,f,v}} + \frac{N_{Ed}}{R_{Rd,f,b}} = \frac{10\,\mathrm{kN}}{496.1\,\mathrm{kN}} + \frac{126.1\,\mathrm{kN}}{1161.6\,\mathrm{kN}} = 0.129
+$$
+
+##### At the web
+
+**Splice plate at the web: force in one of 2**
+
+$$
+F_{V,Ed,S} = \frac{V_{Ed}}{m} = \frac{20\,\mathrm{kN}}{2} = 10\,\mathrm{kN}
+$$
+
+**Splice plate at the web: Shear through the line of holes**
+
+$$
+A_{v,S,v} = \left(l_{v,S,v} - n_{v,S,v} \cdot d_0\right) \cdot t_S = \left(130\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 688\,\mathrm{mm}^{2}
+$$
+
+**Splice plate at the web: Shear through the line of holes** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,S,v} = \frac{0.9 \cdot f_u \cdot A_{v,S,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 688\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 145.9\,\mathrm{kN}
+$$
+
+**Splice plate at the web: a block tears out, under V**
+
+$$
+A_{t,S,b} = \left(l_{t,S,b} - n_{t,S,b} \cdot d_0\right) \cdot t_S = \left(100\,\mathrm{mm} - 1.5 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 536\,\mathrm{mm}^{2}
+$$
+
+**Splice plate at the web: shear area, without deducting the holes**
+
+$$
+A_{v,S,b} = l_{v,S,b} \cdot t_S = 90\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 720\,\mathrm{mm}^{2}
+$$
+
+**Splice plate at the web: a block tears out, under V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,S,b} &= \frac{0.9 \cdot f_u \cdot A_{t,S,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,S,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 536\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 720\,\mathrm{mm}^{2}}{1.25} \\
+  &= 314.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Splice plate at the web: section modulus without the holes, all 2 together**
+
+$$
+W_{net} = 37.9\,\mathrm{cm}^{3}
+$$
+
+**Splice plate at the web: bending in the line of holes** *(by default)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 37.9\,\mathrm{cm}^{3}}{1.25} = 13.9\,\mathrm{kNm}
+$$
+
+**Web of the column: Shear through the line of holes**
+
+$$
+A_{v,w,v} = \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w = \left(170\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 9\,\mathrm{mm} = 1134\,\mathrm{mm}^{2}
+$$
+
+**Web of the column: Shear through the line of holes** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1134\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 240.4\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{net,\text{GZT}} = \frac{M_{Rd,net}}{M_{Ed}} = \frac{13.9\,\mathrm{kNm}}{3.07\,\mathrm{kNm}} = 4.52 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Tearing through the holes – Wind uplift
+
+##### At the flange in tension
+
+**Outer splice plate: the full cross-section yields** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd,L,pl} = \frac{A_{L} \cdot f_y}{\gamma_{M1}} = \frac{2400\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 811.4\,\mathrm{kN}
+$$
+
+**Outer splice plate: Tearing through the first two bolts**
+
+$$
+\begin{aligned}
+  A_{t,L,net} &= \left(l_{t,L,net} - n_{t,L,net} \cdot d_0\right) \cdot t_L \\
+  &= \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} \\
+  &= 1872\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Outer splice plate: Tearing through the first two bolts** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,L,net} = \frac{0.9 \cdot f_u \cdot A_{t,L,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1872\,\mathrm{mm}^{2}}{1.25} = 687.4\,\mathrm{kN}
+$$
+
+**Outer splice plate: the strips beside the bolts tear out**
+
+$$
+A_{t,L,b} = \left(l_{t,L,b} - n_{t,L,b} \cdot d_0\right) \cdot t_L = \left(90\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 816\,\mathrm{mm}^{2}
+$$
+
+**Outer splice plate: shear area, without deducting the holes**
+
+$$
+A_{v,L,b} = l_{v,L,b} \cdot t_L = 320\,\mathrm{mm} \cdot 12\,\mathrm{mm} = 3840\,\mathrm{mm}^{2}
+$$
+
+**Outer splice plate: the strips beside the bolts tear out** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,L,b} &= \frac{0.9 \cdot f_u \cdot A_{t,L,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,L,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 816\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3840\,\mathrm{mm}^{2}}{1.25} \\
+  &= 929.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Outer splice plate: the piece between the bolts tears out**
+
+$$
+A_{t,L,m} = \left(l_{t,L,m} - n_{t,L,m} \cdot d_0\right) \cdot t_L = \left(110\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 1056\,\mathrm{mm}^{2}
+$$
+
+**Outer splice plate: shear area, without deducting the holes**
+
+$$
+A_{v,L,m} = l_{v,L,m} \cdot t_L = 320\,\mathrm{mm} \cdot 12\,\mathrm{mm} = 3840\,\mathrm{mm}^{2}
+$$
+
+**Outer splice plate: the piece between the bolts tears out** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,L,m} &= \frac{0.9 \cdot f_u \cdot A_{t,L,m} + \frac{f_y}{\sqrt{3}} \cdot A_{v,L,m}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1056\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3840\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1017.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Flange of the column: the strips beside the bolts tear out**
+
+$$
+A_{t,f,b} = \left(l_{t,f,b} - n_{t,f,b} \cdot d_0\right) \cdot t_f = \left(90\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 1020\,\mathrm{mm}^{2}
+$$
+
+**Flange of the column: shear area, without deducting the holes**
+
+$$
+A_{v,f,b} = l_{v,f,b} \cdot t_f = 320\,\mathrm{mm} \cdot 15\,\mathrm{mm} = 4800\,\mathrm{mm}^{2}
+$$
+
+**Flange of the column: the strips beside the bolts tear out** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,f,b} &= \frac{0.9 \cdot f_u \cdot A_{t,f,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,f,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1020\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 4800\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1161.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### At the web
+
+**Splice plate at the web: force in one of 2**
+
+$$
+F_{V,Ed,S} = \frac{V_{Ed}}{m} = \frac{20\,\mathrm{kN}}{2} = 10\,\mathrm{kN}
+$$
+
+**Splice plate at the web: Shear through the line of holes**
+
+$$
+A_{v,S,v} = \left(l_{v,S,v} - n_{v,S,v} \cdot d_0\right) \cdot t_S = \left(130\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 688\,\mathrm{mm}^{2}
+$$
+
+**Splice plate at the web: Shear through the line of holes** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,S,v} = \frac{0.9 \cdot f_u \cdot A_{v,S,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 688\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 145.9\,\mathrm{kN}
+$$
+
+**Splice plate at the web: a block tears out, under V**
+
+$$
+A_{t,S,b} = \left(l_{t,S,b} - n_{t,S,b} \cdot d_0\right) \cdot t_S = \left(100\,\mathrm{mm} - 1.5 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 536\,\mathrm{mm}^{2}
+$$
+
+**Splice plate at the web: shear area, without deducting the holes**
+
+$$
+A_{v,S,b} = l_{v,S,b} \cdot t_S = 90\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 720\,\mathrm{mm}^{2}
+$$
+
+**Splice plate at the web: a block tears out, under V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,S,b} &= \frac{0.9 \cdot f_u \cdot A_{t,S,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,S,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 536\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 720\,\mathrm{mm}^{2}}{1.25} \\
+  &= 314.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Splice plate at the web: force in one of 2**
+
+$$
+F_{N,Ed,S} = \frac{N_{Ed}}{m} = \frac{12.2\,\mathrm{kN}}{2} = 6.1\,\mathrm{kN}
+$$
+
+**Splice plate at the web: a block tears out, under tension**
+
+$$
+A_{t,S,N} = \left(l_{t,S,N} - n_{t,S,N} \cdot d_0\right) \cdot t_S = \left(50\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 224\,\mathrm{mm}^{2}
+$$
+
+**Splice plate at the web: shear area, without deducting the holes**
+
+$$
+A_{v,S,N} = l_{v,S,N} \cdot t_S = 200\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+$$
+
+**Splice plate at the web: a block tears out, under tension** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,S,N} &= \frac{0.9 \cdot f_u \cdot A_{t,S,N} + \frac{f_y}{\sqrt{3}} \cdot A_{v,S,N}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 224\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 344.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Both together, linearly**
+
+$$
+\eta_{S,net} = \frac{F_{V,Ed,S}}{V_{Rd,S,v}} + \frac{F_{N,Ed,S}}{R_{Rd,S,N}} = \frac{10\,\mathrm{kN}}{145.9\,\mathrm{kN}} + \frac{6.1\,\mathrm{kN}}{344.6\,\mathrm{kN}} = 0.086
+$$
+
+**Splice plate at the web: area without the holes, all 2 together**
+
+$$
+A_{net} = 1376\,\mathrm{mm}^{2}
+$$
+
+**Splice plate at the web: tension in the line of holes** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,net} = \frac{0.9 \cdot f_u \cdot A_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1376\,\mathrm{mm}^{2}}{1.25} = 505.3\,\mathrm{kN}
+$$
+
+**Splice plate at the web: section modulus without the holes, all 2 together**
+
+$$
+W_{net} = 37.9\,\mathrm{cm}^{3}
+$$
+
+**Splice plate at the web: bending in the line of holes** *(by default)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 37.9\,\mathrm{cm}^{3}}{1.25} = 13.9\,\mathrm{kNm}
+$$
+
+**Both together, linearly**
+
+$$
+\eta_{S,M} = \frac{N_{Ed}}{N_{Rd,net}} + \frac{M_{Ed}}{M_{Rd,net}} = \frac{12.2\,\mathrm{kN}}{505.3\,\mathrm{kN}} + \frac{2.4\,\mathrm{kNm}}{13.9\,\mathrm{kNm}} = 0.197
+$$
+
+**Web of the column: Shear through the line of holes**
+
+$$
+A_{v,w,v} = \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w = \left(170\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 9\,\mathrm{mm} = 1134\,\mathrm{mm}^{2}
+$$
+
+**Web of the column: Shear through the line of holes** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1134\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 240.4\,\mathrm{kN}
+$$
+
+**Web of the column: a block tears out, under tension**
+
+$$
+A_{t,w,N} = \left(l_{t,w,N} - n_{t,w,N} \cdot d_0\right) \cdot t_w = \left(50\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 9\,\mathrm{mm} = 252\,\mathrm{mm}^{2}
+$$
+
+**Web of the column: shear area, without deducting the holes**
+
+$$
+A_{v,w,N} = l_{v,w,N} \cdot t_w = 200\,\mathrm{mm} \cdot 9\,\mathrm{mm} = 1800\,\mathrm{mm}^{2}
+$$
+
+**Web of the column: a block tears out, under tension** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,w,N} &= \frac{0.9 \cdot f_u \cdot A_{t,w,N} + \frac{f_y}{\sqrt{3}} \cdot A_{v,w,N}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 252\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1800\,\mathrm{mm}^{2}}{1.25} \\
+  &= 387.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Both together, linearly**
+
+$$
+\eta_{w,net} = \frac{V_{Ed}}{V_{Rd,w,v}} + \frac{N_{Ed}}{R_{Rd,w,N}} = \frac{20\,\mathrm{kN}}{240.4\,\mathrm{kN}} + \frac{12.2\,\mathrm{kN}}{387.7\,\mathrm{kN}} = 0.115
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{net,\text{Wind hebt ab}} = \frac{1}{\eta_{S,M}} = \frac{1}{0.197} = 5.07 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: GZT (smallest degree of compliance).
+
+### Stress in the plate
+
+#### Stress in the plate – GZT
+
+##### In the two splice plates at the web
+
+**Largest normal stress in the plate**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_S} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_S\right)^{2}} = \frac{0\,\mathrm{kN}}{16\,\mathrm{mm} \cdot 130\,\mathrm{mm}} + \frac{6 \cdot 1.67\,\mathrm{kNm}}{16\,\mathrm{mm} \cdot \left(130\,\mathrm{mm}\right)^{2}} = 37.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Shear stress in the plate, uniformly distributed**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_S} = \frac{20\,\mathrm{kN}}{16\,\mathrm{mm} \cdot 130\,\mathrm{mm}} = 9.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(37.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(9.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 40.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 40.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### In the outer splice plate
+
+**Largest normal stress in the plate**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot b_L} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_L\right)^{2}} = \frac{126.1\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Shear stress in the plate, uniformly distributed**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_L} = \frac{10\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 4.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(52.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(4.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 53\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 53\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{53\,\mathrm{N}/\mathrm{mm}^{2}} = 6.38 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Stress in the plate – Wind uplift
+
+##### In the two splice plates at the web
+
+**Largest normal stress in the plate**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_S} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_S\right)^{2}} = \frac{12.2\,\mathrm{kN}}{16\,\mathrm{mm} \cdot 130\,\mathrm{mm}} + \frac{6 \cdot 1\,\mathrm{kNm}}{16\,\mathrm{mm} \cdot \left(130\,\mathrm{mm}\right)^{2}} = 28.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Shear stress in the plate, uniformly distributed**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_S} = \frac{20\,\mathrm{kN}}{16\,\mathrm{mm} \cdot 130\,\mathrm{mm}} = 9.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(28.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(9.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 32.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 32.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{sig,\text{Wind hebt ab}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{32.7\,\mathrm{N}/\mathrm{mm}^{2}} = 10.34 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: GZT (smallest degree of compliance).
+
+### Tension in the flange at the splice
+
+#### Tension in the flange at the splice – GZT
+
+**Moment at the outermost hole, at most**
+
+$$
+M_{a,Ed} = M_{Ed} + V_{Ed} \cdot x_a = 25\,\mathrm{kNm} + 20\,\mathrm{kN} \cdot 160\,\mathrm{mm} = 28.2\,\mathrm{kNm}
+$$
+
+**Force in the flange in tension** *(by default)*
+
+$$
+F_{f,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} = \frac{\left(1 - 0.067\right) \cdot 28.2\,\mathrm{kNm}}{185\,\mathrm{mm}} = 142.2\,\mathrm{kN}
+$$
+
+**The full flange yields** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{f,Rd} = \frac{b \cdot t_f \cdot f_y}{\gamma_{M1}} = \frac{200\,\mathrm{mm} \cdot 15\,\mathrm{mm} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 1014.3\,\mathrm{kN}
+$$
+
+**Flange without the holes**
+
+$$
+A_{f,net} = \left(b - n_L \cdot d_0\right) \cdot t_f = \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 2340\,\mathrm{mm}^{2}
+$$
+
+**The flange tears through the holes** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{f,net,Rd} = \frac{0.9 \cdot f_u \cdot A_{f,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2340\,\mathrm{mm}^{2}}{1.25} = 859.2\,\mathrm{kN}
+$$
+
+**Force in the flange against resistance**
+
+$$
+F_{f,Ed} = 142.2\,\mathrm{kN} \quad \le \quad N_{f,net,Rd} = 859.2\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Nf,\text{GZT}} = \frac{N_{f,net,Rd}}{F_{f,Ed}} = \frac{859.2\,\mathrm{kN}}{142.2\,\mathrm{kN}} = 6.04 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Tension in the flange at the splice – Wind uplift
+
+**Moment at the outermost hole, at most**
+
+$$
+M_{a,Ed} = M_{Ed} + V_{Ed} \cdot x_a = 15\,\mathrm{kNm} + 20\,\mathrm{kN} \cdot 160\,\mathrm{mm} = 18.2\,\mathrm{kNm}
+$$
+
+**Force in the flange in tension** *(by default)*
+
+$$
+\begin{aligned}
+  F_{f,Ed} &= \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} + \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2} \\
+  &= \frac{\left(1 - 0.067\right) \cdot 18.2\,\mathrm{kNm}}{185\,\mathrm{mm}} + \frac{\left(1 - 0.203\right) \cdot 60\,\mathrm{kN}}{2} \\
+  &= 115.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**The full flange yields** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{f,Rd} = \frac{b \cdot t_f \cdot f_y}{\gamma_{M1}} = \frac{200\,\mathrm{mm} \cdot 15\,\mathrm{mm} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 1014.3\,\mathrm{kN}
+$$
+
+**Flange without the holes**
+
+$$
+A_{f,net} = \left(b - n_L \cdot d_0\right) \cdot t_f = \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 2340\,\mathrm{mm}^{2}
+$$
+
+**The flange tears through the holes** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{f,net,Rd} = \frac{0.9 \cdot f_u \cdot A_{f,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2340\,\mathrm{mm}^{2}}{1.25} = 859.2\,\mathrm{kN}
+$$
+
+**Force in the flange against resistance**
+
+$$
+F_{f,Ed} = 115.7\,\mathrm{kN} \quad \le \quad N_{f,net,Rd} = 859.2\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Nf,\text{Wind hebt ab}} = \frac{N_{f,net,Rd}}{F_{f,Ed}} = \frac{859.2\,\mathrm{kN}}{115.7\,\mathrm{kN}} = 7.43 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: GZT (smallest degree of compliance).
+
+### Compression in the splice plates
+
+#### Compression in the splice plates – GZT
+
+##### In the outer splice plate
+
+**Force in the flange in compression** *(by default)*
+
+$$
+F_{D,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{Ed}}{z} = \frac{\left(1 - 0.067\right) \cdot 25\,\mathrm{kNm}}{185\,\mathrm{mm}} = 126.1\,\mathrm{kN}
+$$
+
+**Compressive stress in the splice plate**
+
+$$
+\sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{126.1\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Relative slenderness between the bolts** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.302
+$$
+
+**Reduction by buckling curve c** *(SIA 263:2013, 4.5.1.4, (8); table 8)*
+
+$$
+\chi_{L} = 0.948
+$$
+
+**Compressive stress at which it buckles** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{L,Rd} = \chi_{L} \cdot f_{yd} = 0.948 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Compressive stress against flexural buckling stress**
+
+$$
+\sigma_{L,Ed} = 52.5\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{L,Rd} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### In the splice plates at the web
+
+**Largest compressive stress in the two splice plates**
+
+$$
+\begin{aligned}
+  \sigma_{S,Ed} &= \frac{N_{w,Ed}}{n_S \cdot t_{S} \cdot h_{S}} + \frac{6 \cdot M_{w,Ed}}{n_S \cdot t_{S} \cdot \left(h_{S}\right)^{2}} \\
+  &= \frac{0\,\mathrm{kN}}{2 \cdot 8\,\mathrm{mm} \cdot 130\,\mathrm{mm}} + \frac{6 \cdot 1.67\,\mathrm{kNm}}{2 \cdot 8\,\mathrm{mm} \cdot \left(130\,\mathrm{mm}\right)^{2}} \\
+  &= 37.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Relative slenderness between the bolts** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.453
+$$
+
+**Reduction by buckling curve c** *(SIA 263:2013, 4.5.1.4, (8); table 8)*
+
+$$
+\chi_{S} = 0.869
+$$
+
+**Compressive stress at which it buckles** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{S,Rd} = \chi_{S} \cdot f_{yd} = 0.869 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Compressive stress against flexural buckling stress**
+
+$$
+\sigma_{S,Ed} = 37.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{S,Rd} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{NL,\text{GZT}} = \frac{\sigma_{L,Rd}}{\sigma_{L,Ed}} = \frac{320.5\,\mathrm{N}/\mathrm{mm}^{2}}{52.5\,\mathrm{N}/\mathrm{mm}^{2}} = 6.10 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Compression in the splice plates – Wind uplift
+
+##### In the outer splice plate
+
+**Force in the flange in compression** *(by default)*
+
+$$
+\begin{aligned}
+  F_{D,Ed} &= \frac{\left(1 - \kappa_M\right) \cdot M_{Ed}}{z} - \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2} \\
+  &= \frac{\left(1 - 0.067\right) \cdot 15\,\mathrm{kNm}}{185\,\mathrm{mm}} - \frac{\left(1 - 0.203\right) \cdot 60\,\mathrm{kN}}{2} \\
+  &= 51.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Compressive stress in the splice plate**
+
+$$
+\sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{51.7\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 21.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Relative slenderness between the bolts** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.302
+$$
+
+**Reduction by buckling curve c** *(SIA 263:2013, 4.5.1.4, (8); table 8)*
+
+$$
+\chi_{L} = 0.948
+$$
+
+**Compressive stress at which it buckles** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{L,Rd} = \chi_{L} \cdot f_{yd} = 0.948 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Compressive stress against flexural buckling stress**
+
+$$
+\sigma_{L,Ed} = 21.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{L,Rd} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### In the splice plates at the web
+
+**Largest compressive stress in the two splice plates**
+
+$$
+\begin{aligned}
+  \sigma_{S,Ed} &= \frac{N_{w,Ed}}{n_S \cdot t_{S} \cdot h_{S}} + \frac{6 \cdot M_{w,Ed}}{n_S \cdot t_{S} \cdot \left(h_{S}\right)^{2}} \\
+  &= \frac{0\,\mathrm{kN}}{2 \cdot 8\,\mathrm{mm} \cdot 130\,\mathrm{mm}} + \frac{6 \cdot 1\,\mathrm{kNm}}{2 \cdot 8\,\mathrm{mm} \cdot \left(130\,\mathrm{mm}\right)^{2}} \\
+  &= 22.3\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Relative slenderness between the bolts** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.453
+$$
+
+**Reduction by buckling curve c** *(SIA 263:2013, 4.5.1.4, (8); table 8)*
+
+$$
+\chi_{S} = 0.869
+$$
+
+**Compressive stress at which it buckles** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{S,Rd} = \chi_{S} \cdot f_{yd} = 0.869 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Compressive stress against flexural buckling stress**
+
+$$
+\sigma_{S,Ed} = 22.3\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{S,Rd} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{NL,\text{Wind hebt ab}} = \frac{\sigma_{S,Rd}}{\sigma_{S,Ed}} = \frac{293.7\,\mathrm{N}/\mathrm{mm}^{2}}{22.3\,\mathrm{N}/\mathrm{mm}^{2}} = 13.18 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: GZT (smallest degree of compliance).
+
+### Contact at the splice
+
+#### Contact at the splice – GZT
+
+**The pieces are in contact over the whole cross-section** *(SIA 263:2013, 6.5.2.1)*
+
+$$
+N_{K,Rd} = A \cdot f_{yd} = 7808\,\mathrm{mm}^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 2639.9\,\mathrm{kN}
+$$
+
+**The splice plates hold at least this much crosswise, in every direction** *(SIA 263:2013, 6.5.2.2)*
+
+$$
+V_{Q} = 0.025 \cdot N_{Ed} = 0.025 \cdot 800\,\mathrm{kN} = 20\,\mathrm{kN}
+$$
+
+**Compression at the contact against resistance**
+
+$$
+N_{Ed} = 800\,\mathrm{kN} \quad \le \quad N_{K,Rd} = 2639.9\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{NK,\text{GZT}} = \frac{N_{K,Rd}}{N_{Ed}} = \frac{2639.9\,\mathrm{kN}}{800\,\mathrm{kN}} = 3.30 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Contact at the splice – Wind uplift
+
+No action → no verification.
+
+Governing: GZT (smallest degree of compliance).
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -19285,6 +20777,18 @@ $$
 e_S = \frac{g}{2} + e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2}
 $$
 
+**Length of the splice plates at the flange**
+
+$$
+L_f = 2 \cdot \left(n_f - 1\right) \cdot p_1 + 4 \cdot e_1
+$$
+
+**From the middle of the splice to the centroid of the bolts at the web**
+
+$$
+e_S = e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2}
+$$
+
 ### Shearing of the bolts
 
 **Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -20009,6 +21513,12 @@ $$
 A_{f,net} = \left(b - n_L \cdot d_0\right) \cdot t_f
 $$
 
+**Force in the flange in tension** *(by default)*
+
+$$
+F_{f,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} + \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2}
+$$
+
 ### Compression in the splice plates
 
 **Compressive stress in the splice plate**
@@ -20033,6 +21543,26 @@ $$
 
 $$
 \sigma_{S,Ed} = \frac{N_{w,Ed}}{n_S \cdot t_{S} \cdot h_{S}} + \frac{6 \cdot M_{w,Ed}}{n_S \cdot t_{S} \cdot \left(h_{S}\right)^{2}}
+$$
+
+**Force in the flange in compression** *(by default)*
+
+$$
+F_{D,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{Ed}}{z} - \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2}
+$$
+
+### Contact at the splice
+
+**The pieces are in contact over the whole cross-section** *(SIA 263:2013, 6.5.2.1)*
+
+$$
+N_{K,Rd} = A \cdot f_{yd}
+$$
+
+**The splice plates hold at least this much crosswise, in every direction** *(SIA 263:2013, 6.5.2.2)*
+
+$$
+V_{Q} = 0.025 \cdot N_{Ed}
 $$
 
 ### Foundation
@@ -21612,6 +23142,31 @@ $$
 | Tension in the flange at the splice | GZT | $N_{f,net,Rd} = 416.5\,\mathrm{kN}$ | $F_{f,Ed} = 232.0\,\mathrm{kN}$ | $1.80$ |
 | Compression in the splice plates | GZT | $\sigma_{L,Rd} = 314.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{L,Ed} = 112.9\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.78$ |
 
+### Column spliced with contact
+
+**Data for the connection**
+
+$$
+t_L = 12\,\mathrm{mm} \qquad b_L = 200\,\mathrm{mm} \qquad t_S = 8\,\mathrm{mm} \qquad w = 110\,\mathrm{mm} \qquad p_1 = 60\,\mathrm{mm} \qquad p_z = 50\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $N_{Ed}\ [\mathrm{kN}]$ | Compression through contact [kN] | V in the splice plates [kN] | $M_{Ed}\ [\mathrm{kNm}]$ | Tension in the flange [kN] | Compression in the flange [kN] | M in the bolts at the web [kNm] |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GZT | $-800.0$ | $800.0$ | $20.0$ | $25.0$ | $126.1$ | $126.1$ | $3.1$ |
+| Wind uplift | $60.0$ | $0.0$ | $20.0$ | $15.0$ | $99.6$ | $51.7$ | $2.4$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Shearing of the bolts | GZT | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 23.0\,\mathrm{kN}$ | $4.10$ |
+| Bearing at the holes | GZT | $1 = 1$ | $\eta_w = 0.213$ | $4.69$ |
+| Tearing through the holes | GZT | $M_{Rd,net} = 13.90\,\mathrm{kNm}$ | $M_{Ed} = 3.07\,\mathrm{kNm}$ | $4.52$ |
+| Stress in the plate | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 53.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $6.38$ |
+| Tension in the flange at the splice | GZT | $N_{f,net,Rd} = 859.2\,\mathrm{kN}$ | $F_{f,Ed} = 142.2\,\mathrm{kN}$ | $6.04$ |
+| Compression in the splice plates | GZT | $\sigma_{L,Rd} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{L,Ed} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $6.10$ |
+| Contact at the splice | GZT | $N_{K,Rd} = 2639.9\,\mathrm{kN}$ | $N_{Ed} = 800.0\,\mathrm{kN}$ | $3.30$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -22653,6 +24208,29 @@ All verifications performed are satisfied.
 | Thickness of the splice plates outside the flange | $t_L$ | $12$ | mm | Default |
 | Thickness of one splice plate at the web | $t_S$ | $8$ | mm | Default |
 | Distance between the two rows at the flange, across the web | $w$ | $90$ | mm | Default |
+| Width of the splice plates outside the flange | $b_L$ | $200$ | mm | Default |
+| Distance to the end of the splice plates and the section, at the web also at top and bottom | $e_1$ | $40$ | mm | Default |
+| Bolts in line at the web, on one side of the splice | $m_w$ | $2$ |  | Default |
+| Bolts in line at the flange, in each of the two rows of one side | $n_f$ | $3$ |  | Default |
+| Bolts one above the other at the web | $n_w$ | $2$ |  | Default |
+| Degree of compliance Shearing of the bolts – GZT | $\alpha_{Fv,\text{GZT}}$ | $4.10$ |  | calculated |
+| Degree of compliance Shearing of the bolts – Wind uplift | $\alpha_{Fv,\text{Wind hebt ab}}$ | $5.67$ |  | calculated |
+| Degree of compliance Stress in the plate – GZT | $\alpha_{sig,\text{GZT}}$ | $6.38$ |  | calculated |
+| Degree of compliance Stress in the plate – Wind uplift | $\alpha_{sig,\text{Wind hebt ab}}$ | $10.34$ |  | calculated |
+| Degree of compliance Tension in the flange at the splice – GZT | $\alpha_{Nf,\text{GZT}}$ | $6.04$ |  | calculated |
+| Degree of compliance Tension in the flange at the splice – Wind uplift | $\alpha_{Nf,\text{Wind hebt ab}}$ | $7.43$ |  | calculated |
+| Degree of compliance Contact at the splice – GZT | $\alpha_{NK,\text{GZT}}$ | $3.30$ |  | calculated |
+| Degree of compliance Compression in the splice plates – GZT | $\alpha_{NL,\text{GZT}}$ | $6.10$ |  | calculated |
+| Degree of compliance Compression in the splice plates – Wind uplift | $\alpha_{NL,\text{Wind hebt ab}}$ | $13.18$ |  | calculated |
+| Degree of compliance Bearing at the holes – GZT | $\alpha_{Fb,\text{GZT}}$ | $4.69$ |  | calculated |
+| Degree of compliance Bearing at the holes – Wind uplift | $\alpha_{Fb,\text{Wind hebt ab}}$ | $5.27$ |  | calculated |
+| Degree of compliance Tearing through the holes – GZT | $\alpha_{net,\text{GZT}}$ | $4.52$ |  | calculated |
+| Degree of compliance Tearing through the holes – Wind uplift | $\alpha_{net,\text{Wind hebt ab}}$ | $5.07$ |  | calculated |
+| Spacing of the bolts in line, at the flange and at the web | $p_1$ | $60$ | mm | Default |
+| Spacing of the bolts at the web, one above the other | $p_z$ | $50$ | mm | Default |
+| Thickness of the splice plates outside the flange | $t_L$ | $12$ | mm | Default |
+| Thickness of one splice plate at the web | $t_S$ | $8$ | mm | Default |
+| Distance between the two rows at the flange, across the web | $w$ | $110$ | mm | Default |
 | Spacing between them, parallel to the grain | $a_1$ | $85$ | mm | Default |
 | Spacing of the rows perpendicular to the grain | $a_2$ | $50$ | mm | Default |
 | From the foremost dowels to the end grain | $a_3$ | $85$ | mm | Default |

@@ -629,4 +629,10 @@ SAETZE: Dict[str, str] = {
         (
             "[Lasche:I] su [Flansch:un] ricevono di più in «{name}»: {F}. [Schraube:Ai] [Steg:sul]"
             " restano {V} e {M}."),
+    (
+        "In «{name}» gehen {N} durch die Fuge von Stück zu Stück. Die Laschen halten quer {V} und "
+        "tragen das Moment {M}."):
+        (
+            "In «{name}» {N} passa per contatto da un pezzo all’altro. [Lasche:I] tengono {V} "
+            "trasversalmente e portano [Moment:il] {M}."),
 }

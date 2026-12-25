@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-746 Berechnungen ausgeführt, 915 Werte bestimmt.
+764 Berechnungen ausgeführt, 939 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -9267,6 +9267,1041 @@ F_{D,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{Ed}}{z} = \frac{\left(1 - 0.
 \begin{equation*}
 \alpha_{NL,\text{GZT}} = \frac{\sigma_{L,Rd}}{\sigma_{L,Ed}} = \frac{314\,\mathrm{N}/\mathrm{mm}^{2}}{112.9\,\mathrm{N}/\mathrm{mm}^{2}} = 2.78 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
+\subsection{Stützenstoss: Stütze mit Kontakt gestossen}
+\noindent\textbf{Schrauben hintereinander am Flansch, in jeder der zwei Reihen einer Seite}
+\begin{equation*}
+n_f = 3
+\end{equation*}
+\noindent\textbf{Schrauben übereinander am Steg}
+\begin{equation*}
+n_w = 2
+\end{equation*}
+\noindent\textbf{Schrauben hintereinander am Steg, auf einer Seite des Stosses}
+\begin{equation*}
+m_w = 2
+\end{equation*}
+\noindent\textbf{Abstand der beiden Reihen am Flansch, quer zum Steg}
+\begin{equation*}
+w = 110\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Abstand der Schrauben am Steg übereinander}
+\begin{equation*}
+p_z = 50\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Abstand der Schrauben hintereinander, am Flansch und am Steg} \hfill \normref{SIA 263:2013, 6.2.6.2, Tabelle 17}
+\begin{equation*}
+p_1 = 60\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Randabstand am Ende der Laschen und des Profils, am Steg auch oben und unten} \hfill \normref{SIA 263:2013, 6.2.6.2, Tabelle 17}
+\begin{equation*}
+e_1 = 40\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Laschen aussen am Flansch}
+\begin{equation*}
+t_L = 12\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite der Laschen aussen am Flansch}
+\begin{equation*}
+b_L = 200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke einer Lasche am Steg}
+\begin{equation*}
+t_S = 8\,\mathrm{mm}
+\end{equation*}
+\subsubsection{Form}
+HEB 200, gestossen mit Laschen an beiden Flanschen und am Steg. Je Seite des Stosses 6 Schrauben M20 8.8 an jedem Flansch und 4 am Steg.
+
+\noindent\textbf{Länge der Laschen am Flansch}
+\begin{equation*}
+L_f = 2 \cdot \left(n_f - 1\right) \cdot p_1 + 4 \cdot e_1 = 2 \cdot \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 4 \cdot 40\,\mathrm{mm} = 400\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge der Laschen am Steg}
+\begin{equation*}
+L_w = 2 \cdot \left(m_w - 1\right) \cdot p_1 + 4 \cdot e_1 = 2 \cdot \left(2 - 1\right) \cdot 60\,\mathrm{mm} + 4 \cdot 40\,\mathrm{mm} = 280\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe der Laschen am Steg}
+\begin{equation*}
+h_S = \left(n_w - 1\right) \cdot p_z + 2 \cdot e_1 = \left(2 - 1\right) \cdot 50\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 130\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Zwischen den Achsen der Flansche}
+\begin{equation*}
+z = h - t_f = 200\,\mathrm{mm} - 15\,\mathrm{mm} = 185\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Teil des Moments, der durch den Steg geht} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  \kappa_M &= \frac{t_w \cdot \left(h_w\right)^{3} / 12}{t_w \cdot \left(h_w\right)^{3} / 12 + b \cdot t_f \cdot \left(z\right)^{2} / 2} \\
+  &= \frac{9\,\mathrm{mm} \cdot \left(170\,\mathrm{mm}\right)^{3} / 12}{9\,\mathrm{mm} \cdot \left(170\,\mathrm{mm}\right)^{3} / 12 + 200\,\mathrm{mm} \cdot 15\,\mathrm{mm} \cdot \left(185\,\mathrm{mm}\right)^{2} / 2} \\
+  &= 0.067
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Teil der Normalkraft, der durch den Steg geht} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\kappa_N = \frac{t_w \cdot h_w}{t_w \cdot h_w + 2 \cdot b \cdot t_f} = \frac{9\,\mathrm{mm} \cdot 170\,\mathrm{mm}}{9\,\mathrm{mm} \cdot 170\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} \cdot 15\,\mathrm{mm}} = 0.203
+\end{equation*}
+\noindent\textbf{Von der Mitte des Stosses zum Schwerpunkt der Schrauben am Steg}
+\begin{equation*}
+e_S = e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2} = 40\,\mathrm{mm} + \frac{\left(2 - 1\right) \cdot 60\,\mathrm{mm}}{2} = 70\,\mathrm{mm}
+\end{equation*}
+\hinweis{Annahme}{Moment und Normalkraft verteilen sich nach der Steifigkeit auf Flansche und Steg, die Querkraft geht durch den Steg.}
+\hinweis{Annahme}{Die Schrauben am Steg sitzen neben der Mitte des Stosses: die Querkraft bringt ihnen dazu das Moment V · e\_S.}
+\hinweis{Annahme}{Druck geht durch die Fuge, von Stück zu Stück. Das ist nur dort erlaubt, wo die Stütze gleich neben dem Stoss seitlich gehalten ist, und mit ebenen Enden.}
+\hinweis{Annahme}{Die Laschen tragen das ganze Moment, als gäbe es keinen Druck, der es entlastet. Quer halten sie in jeder Richtung mindestens 2.5 \% des Drucks.}
+\subsubsection{Nicht geprüft}
+Ob die Enden eben genug sind und sich beim Bauen nicht verschieben: das gehört in die Pläne und in die Kontrolle.
+
+Die Stütze selbst, auch ihr Knicken: M und N im Stoss sind die Werte aus der Rechnung, die es enthält, mit dem Moment aus der Verformung.
+
+Das Rutschen im Spiel der Löcher: die Stütze knickt am Stoss etwas ab. Wo das stört, braucht es vorgespannte Schrauben, die nicht gleiten.
+
+Biegung quer zum Steg und Torsion.
+
+Ermüdung, Erdbeben und Brand.
+
+\subsection{Abscheren der Schrauben}
+\subsubsection{Abscheren der Schrauben – GZT}
+\paragraph{Am gezogenen Flansch}
+\noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{126.1\,\mathrm{kN}}{6} + \frac{1\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 22.7\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Anteil quer zum Stab, aus V und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{10\,\mathrm{kN}}{6} + \frac{1\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 3.5\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Kraft der am stärksten belasteten Schraube}
+\begin{equation*}
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(22.7\,\mathrm{kN}\right)^{2} + \left(3.5\,\mathrm{kN}\right)^{2}} = 23\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit der Schraube, Klasse 8.8} \hfill \normref{SIA 263:2013, 3.4.2, Tabelle 2}
+\begin{equation*}
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Spannungsquerschnitt M20} \hfill \normref{ISO 898-1}
+\begin{equation*}
+A_s = 245\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Scherwiderstand einer Schraube, je Fuge} \hfill \normref{SIA 263:2013, Tabelle 16, (73)}
+\begin{equation*}
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Schraubenkraft gegen Scherwiderstand}
+\begin{equation*}
+F_{v,Ed} = 23\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+\end{equation*}
+\paragraph{Am Steg}
+\noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{4} + \frac{3.07\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 12.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Anteil quer zum Stab, aus V und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{3.07\,\mathrm{kNm} \cdot 30\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 20.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Kraft der am stärksten belasteten Schraube}
+\begin{equation*}
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(12.6\,\mathrm{kN}\right)^{2} + \left(20.1\,\mathrm{kN}\right)^{2}} = 23.7\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Kraft je Scherfuge}
+\begin{equation*}
+F_{v,Ed,1} = \frac{F_{v,Ed}}{m} = \frac{23.7\,\mathrm{kN}}{2} = 11.9\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit der Schraube, Klasse 8.8} \hfill \normref{SIA 263:2013, 3.4.2, Tabelle 2}
+\begin{equation*}
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Spannungsquerschnitt M20} \hfill \normref{ISO 898-1}
+\begin{equation*}
+A_s = 245\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Scherwiderstand einer Schraube, je Fuge} \hfill \normref{SIA 263:2013, Tabelle 16, (73)}
+\begin{equation*}
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Schraubenkraft gegen Scherwiderstand}
+\begin{equation*}
+F_{v,Ed,1} = 11.9\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fv,\text{GZT}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{23\,\mathrm{kN}} = 4.10 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Abscheren der Schrauben – Wind hebt ab}
+\paragraph{Am gezogenen Flansch}
+\noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{99.6\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 16.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Anteil quer zum Stab, aus V und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Kraft der am stärksten belasteten Schraube}
+\begin{equation*}
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(16.6\,\mathrm{kN}\right)^{2} + \left(0\,\mathrm{kN}\right)^{2}} = 16.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit der Schraube, Klasse 8.8} \hfill \normref{SIA 263:2013, 3.4.2, Tabelle 2}
+\begin{equation*}
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Spannungsquerschnitt M20} \hfill \normref{ISO 898-1}
+\begin{equation*}
+A_s = 245\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Scherwiderstand einer Schraube, je Fuge} \hfill \normref{SIA 263:2013, Tabelle 16, (73)}
+\begin{equation*}
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Schraubenkraft gegen Scherwiderstand}
+\begin{equation*}
+F_{v,Ed} = 16.6\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+\end{equation*}
+\paragraph{Am Steg}
+\noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{12.2\,\mathrm{kN}}{4} + \frac{2.4\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 12.9\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Anteil quer zum Stab, aus V und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{2.4\,\mathrm{kNm} \cdot 30\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 16.8\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Kraft der am stärksten belasteten Schraube}
+\begin{equation*}
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(12.9\,\mathrm{kN}\right)^{2} + \left(16.8\,\mathrm{kN}\right)^{2}} = 21.2\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Kraft je Scherfuge}
+\begin{equation*}
+F_{v,Ed,1} = \frac{F_{v,Ed}}{m} = \frac{21.2\,\mathrm{kN}}{2} = 10.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit der Schraube, Klasse 8.8} \hfill \normref{SIA 263:2013, 3.4.2, Tabelle 2}
+\begin{equation*}
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Spannungsquerschnitt M20} \hfill \normref{ISO 898-1}
+\begin{equation*}
+A_s = 245\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Scherwiderstand einer Schraube, je Fuge} \hfill \normref{SIA 263:2013, Tabelle 16, (73)}
+\begin{equation*}
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Schraubenkraft gegen Scherwiderstand}
+\begin{equation*}
+F_{v,Ed,1} = 10.6\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fv,\text{Wind hebt ab}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{16.6\,\mathrm{kN}} = 5.67 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: GZT (kleinster Erfüllungsgrad).
+
+\subsection{Lochleibung}
+\subsubsection{Lochleibung – GZT}
+\paragraph{Am gezogenen Flansch}
+\noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{126.1\,\mathrm{kN}}{6} + \frac{1\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 22.7\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Anteil quer zum Stab, aus V und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{10\,\mathrm{kN}}{6} + \frac{1\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 3.5\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche aussen: Lochleibung längs des Stabs} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,L,x} &= 0.85 \cdot \frac{e_{1,L,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_L \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 151.3\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lasche aussen: Lochleibung quer zum Stab} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,L,z} &= 0.85 \cdot \frac{e_{1,L,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_L \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 170.2\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lasche aussen: beide Richtungen zusammen}
+\begin{equation*}
+\eta_L = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,L,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,L,z}}\right)^{2}} = \sqrt{\left(\frac{22.7\,\mathrm{kN}}{151.3\,\mathrm{kN}}\right)^{2} + \left(\frac{3.5\,\mathrm{kN}}{170.2\,\mathrm{kN}}\right)^{2}} = 0.151
+\end{equation*}
+\noindent\textbf{Flansch der Stütze: Lochleibung längs des Stabs} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,f,x} &= 0.85 \cdot \frac{e_{1,f,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_f \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 189.2\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Flansch der Stütze: Lochleibung quer zum Stab} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,f,z} &= 0.85 \cdot \frac{e_{1,f,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_f \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 212.8\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Flansch der Stütze: beide Richtungen zusammen}
+\begin{equation*}
+\eta_f = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,f,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,f,z}}\right)^{2}} = \sqrt{\left(\frac{22.7\,\mathrm{kN}}{189.2\,\mathrm{kN}}\right)^{2} + \left(\frac{3.5\,\mathrm{kN}}{212.8\,\mathrm{kN}}\right)^{2}} = 0.121
+\end{equation*}
+\paragraph{Am Steg}
+\noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{4} + \frac{3.07\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 12.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Anteil quer zum Stab, aus V und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{3.07\,\mathrm{kNm} \cdot 30\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 20.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Lochleibung längs des Stabs} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,S,x} &= 0.85 \cdot \frac{e_{1,S,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_S \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 100.9\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Lochleibung quer zum Stab} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,S,z} &= 0.85 \cdot \frac{p_{1,S,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_S \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 98.4\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Kraft in einem von 2}
+\begin{equation*}
+F_{x,Ed,S} = \frac{F_{x,Ed}}{m} = \frac{12.6\,\mathrm{kN}}{2} = 6.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Kraft in einem von 2}
+\begin{equation*}
+F_{z,Ed,S} = \frac{F_{z,Ed}}{m} = \frac{20.1\,\mathrm{kN}}{2} = 10.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: beide Richtungen zusammen}
+\begin{equation*}
+\eta_S = \sqrt{\left(\frac{F_{x,Ed,S}}{F_{b,Rd,S,x}}\right)^{2} + \left(\frac{F_{z,Ed,S}}{F_{b,Rd,S,z}}\right)^{2}} = \sqrt{\left(\frac{6.3\,\mathrm{kN}}{100.9\,\mathrm{kN}}\right)^{2} + \left(\frac{10.1\,\mathrm{kN}}{98.4\,\mathrm{kN}}\right)^{2}} = 0.12
+\end{equation*}
+\noindent\textbf{Steg der Stütze: Lochleibung längs des Stabs} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 9\,\mathrm{mm} \\
+  &= 113.5\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Steg der Stütze: Lochleibung quer zum Stab} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 9\,\mathrm{mm} \\
+  &= 110.7\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Steg der Stütze: beide Richtungen zusammen}
+\begin{equation*}
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{12.6\,\mathrm{kN}}{113.5\,\mathrm{kN}}\right)^{2} + \left(\frac{20.1\,\mathrm{kN}}{110.7\,\mathrm{kN}}\right)^{2}} = 0.213
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fb,\text{GZT}} = \frac{1}{\eta_w} = \frac{1}{0.213} = 4.69 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Lochleibung – Wind hebt ab}
+\paragraph{Am gezogenen Flansch}
+\noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{99.6\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 16.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Anteil quer zum Stab, aus V und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche aussen: Lochleibung längs des Stabs} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,L,x} &= 0.85 \cdot \frac{e_{1,L,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_L \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 151.3\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lasche aussen: Lochleibung quer zum Stab} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,L,z} &= 0.85 \cdot \frac{e_{1,L,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_L \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 170.2\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Flansch der Stütze: Lochleibung längs des Stabs} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,f,x} &= 0.85 \cdot \frac{e_{1,f,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_f \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 189.2\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Flansch der Stütze: Lochleibung quer zum Stab} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,f,z} &= 0.85 \cdot \frac{e_{1,f,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_f \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 212.8\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\paragraph{Am Steg}
+\noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{12.2\,\mathrm{kN}}{4} + \frac{2.4\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 12.9\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Anteil quer zum Stab, aus V und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{2.4\,\mathrm{kNm} \cdot 30\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 16.8\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Lochleibung längs des Stabs} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,S,x} &= 0.85 \cdot \frac{e_{1,S,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_S \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 100.9\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Lochleibung quer zum Stab} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,S,z} &= 0.85 \cdot \frac{p_{1,S,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_S \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 98.4\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Kraft in einem von 2}
+\begin{equation*}
+F_{x,Ed,S} = \frac{F_{x,Ed}}{m} = \frac{12.9\,\mathrm{kN}}{2} = 6.5\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Kraft in einem von 2}
+\begin{equation*}
+F_{z,Ed,S} = \frac{F_{z,Ed}}{m} = \frac{16.8\,\mathrm{kN}}{2} = 8.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: beide Richtungen zusammen}
+\begin{equation*}
+\eta_S = \sqrt{\left(\frac{F_{x,Ed,S}}{F_{b,Rd,S,x}}\right)^{2} + \left(\frac{F_{z,Ed,S}}{F_{b,Rd,S,z}}\right)^{2}} = \sqrt{\left(\frac{6.5\,\mathrm{kN}}{100.9\,\mathrm{kN}}\right)^{2} + \left(\frac{8.4\,\mathrm{kN}}{98.4\,\mathrm{kN}}\right)^{2}} = 0.107
+\end{equation*}
+\noindent\textbf{Steg der Stütze: Lochleibung längs des Stabs} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 9\,\mathrm{mm} \\
+  &= 113.5\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Steg der Stütze: Lochleibung quer zum Stab} \hfill \normref{SIA 263:2013, Tabelle 16, (76)}
+\begin{equation*}
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 9\,\mathrm{mm} \\
+  &= 110.7\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Steg der Stütze: beide Richtungen zusammen}
+\begin{equation*}
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{12.9\,\mathrm{kN}}{113.5\,\mathrm{kN}}\right)^{2} + \left(\frac{16.8\,\mathrm{kN}}{110.7\,\mathrm{kN}}\right)^{2}} = 0.19
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fb,\text{Wind hebt ab}} = \frac{1}{\eta_w} = \frac{1}{0.19} = 5.27 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: GZT (kleinster Erfüllungsgrad).
+
+\subsection{Riss durch die Löcher}
+\subsubsection{Riss durch die Löcher – GZT}
+\paragraph{Am gezogenen Flansch}
+\noindent\textbf{Lasche aussen: Schub durch die Lochreihe}
+\begin{equation*}
+A_{v,L,v} = \left(l_{v,L,v} - n_{v,L,v} \cdot d_0\right) \cdot t_L = \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 1872\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche aussen: Schub durch die Lochreihe} \hfill \normref{SIA 263:2013, 6.2.4.3, (82)}
+\begin{equation*}
+V_{Rd,L,v} = \frac{0.9 \cdot f_u \cdot A_{v,L,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1872\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 396.9\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche aussen: der volle Querschnitt fliesst} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{Rd,L,pl} = \frac{A_{L} \cdot f_y}{\gamma_{M1}} = \frac{2400\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 811.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche aussen: Riss durch die ersten beiden Schrauben}
+\begin{equation*}
+\begin{aligned}
+  A_{t,L,net} &= \left(l_{t,L,net} - n_{t,L,net} \cdot d_0\right) \cdot t_L \\
+  &= \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} \\
+  &= 1872\,\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lasche aussen: Riss durch die ersten beiden Schrauben} \hfill \normref{SIA 263:2013, 5.1.2.1, (39)}
+\begin{equation*}
+N_{Rd,L,net} = \frac{0.9 \cdot f_u \cdot A_{t,L,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1872\,\mathrm{mm}^{2}}{1.25} = 687.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche aussen: die Streifen neben den Schrauben reissen aus}
+\begin{equation*}
+A_{t,L,b} = \left(l_{t,L,b} - n_{t,L,b} \cdot d_0\right) \cdot t_L = \left(90\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 816\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche aussen: Scherfläche, ohne Abzug der Löcher}
+\begin{equation*}
+A_{v,L,b} = l_{v,L,b} \cdot t_L = 320\,\mathrm{mm} \cdot 12\,\mathrm{mm} = 3840\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche aussen: die Streifen neben den Schrauben reissen aus} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,L,b} &= \frac{0.9 \cdot f_u \cdot A_{t,L,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,L,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 816\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3840\,\mathrm{mm}^{2}}{1.25} \\
+  &= 929.3\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lasche aussen: das Stück zwischen den Schrauben reisst aus}
+\begin{equation*}
+A_{t,L,m} = \left(l_{t,L,m} - n_{t,L,m} \cdot d_0\right) \cdot t_L = \left(110\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 1056\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche aussen: Scherfläche, ohne Abzug der Löcher}
+\begin{equation*}
+A_{v,L,m} = l_{v,L,m} \cdot t_L = 320\,\mathrm{mm} \cdot 12\,\mathrm{mm} = 3840\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche aussen: das Stück zwischen den Schrauben reisst aus} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,L,m} &= \frac{0.9 \cdot f_u \cdot A_{t,L,m} + \frac{f_y}{\sqrt{3}} \cdot A_{v,L,m}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1056\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3840\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1017.4\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Beide zusammen, linear}
+\begin{equation*}
+\eta_{L,net} = \frac{V_{Ed}}{V_{Rd,L,v}} + \frac{N_{Ed}}{N_{Rd,L,net}} = \frac{10\,\mathrm{kN}}{396.9\,\mathrm{kN}} + \frac{126.1\,\mathrm{kN}}{687.4\,\mathrm{kN}} = 0.209
+\end{equation*}
+\noindent\textbf{Flansch der Stütze: Schub durch die Lochreihe}
+\begin{equation*}
+A_{v,f,v} = \left(l_{v,f,v} - n_{v,f,v} \cdot d_0\right) \cdot t_f = \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 2340\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Flansch der Stütze: Schub durch die Lochreihe} \hfill \normref{SIA 263:2013, 6.2.4.3, (82)}
+\begin{equation*}
+V_{Rd,f,v} = \frac{0.9 \cdot f_u \cdot A_{v,f,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 496.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Flansch der Stütze: die Streifen neben den Schrauben reissen aus}
+\begin{equation*}
+A_{t,f,b} = \left(l_{t,f,b} - n_{t,f,b} \cdot d_0\right) \cdot t_f = \left(90\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 1020\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Flansch der Stütze: Scherfläche, ohne Abzug der Löcher}
+\begin{equation*}
+A_{v,f,b} = l_{v,f,b} \cdot t_f = 320\,\mathrm{mm} \cdot 15\,\mathrm{mm} = 4800\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Flansch der Stütze: die Streifen neben den Schrauben reissen aus} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,f,b} &= \frac{0.9 \cdot f_u \cdot A_{t,f,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,f,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1020\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 4800\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1161.6\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Beide zusammen, linear}
+\begin{equation*}
+\eta_{f,net} = \frac{V_{Ed}}{V_{Rd,f,v}} + \frac{N_{Ed}}{R_{Rd,f,b}} = \frac{10\,\mathrm{kN}}{496.1\,\mathrm{kN}} + \frac{126.1\,\mathrm{kN}}{1161.6\,\mathrm{kN}} = 0.129
+\end{equation*}
+\paragraph{Am Steg}
+\noindent\textbf{Lasche am Steg: Kraft in einem von 2}
+\begin{equation*}
+F_{V,Ed,S} = \frac{V_{Ed}}{m} = \frac{20\,\mathrm{kN}}{2} = 10\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Schub durch die Lochreihe}
+\begin{equation*}
+A_{v,S,v} = \left(l_{v,S,v} - n_{v,S,v} \cdot d_0\right) \cdot t_S = \left(130\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 688\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Schub durch die Lochreihe} \hfill \normref{SIA 263:2013, 6.2.4.3, (82)}
+\begin{equation*}
+V_{Rd,S,v} = \frac{0.9 \cdot f_u \cdot A_{v,S,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 688\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 145.9\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: ein Block reisst aus, unter V}
+\begin{equation*}
+A_{t,S,b} = \left(l_{t,S,b} - n_{t,S,b} \cdot d_0\right) \cdot t_S = \left(100\,\mathrm{mm} - 1.5 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 536\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Scherfläche, ohne Abzug der Löcher}
+\begin{equation*}
+A_{v,S,b} = l_{v,S,b} \cdot t_S = 90\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 720\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: ein Block reisst aus, unter V} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,S,b} &= \frac{0.9 \cdot f_u \cdot A_{t,S,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,S,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 536\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 720\,\mathrm{mm}^{2}}{1.25} \\
+  &= 314.9\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Widerstandsmoment ohne die Löcher, alle 2 zusammen}
+\begin{equation*}
+W_{net} = 37.9\,\mathrm{cm}^{3}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Biegung in der Lochreihe} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 37.9\,\mathrm{cm}^{3}}{1.25} = 13.9\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Steg der Stütze: Schub durch die Lochreihe}
+\begin{equation*}
+A_{v,w,v} = \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w = \left(170\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 9\,\mathrm{mm} = 1134\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Steg der Stütze: Schub durch die Lochreihe} \hfill \normref{SIA 263:2013, 6.2.4.3, (82)}
+\begin{equation*}
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1134\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 240.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{net,\text{GZT}} = \frac{M_{Rd,net}}{M_{Ed}} = \frac{13.9\,\mathrm{kNm}}{3.07\,\mathrm{kNm}} = 4.52 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Riss durch die Löcher – Wind hebt ab}
+\paragraph{Am gezogenen Flansch}
+\noindent\textbf{Lasche aussen: der volle Querschnitt fliesst} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{Rd,L,pl} = \frac{A_{L} \cdot f_y}{\gamma_{M1}} = \frac{2400\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 811.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche aussen: Riss durch die ersten beiden Schrauben}
+\begin{equation*}
+\begin{aligned}
+  A_{t,L,net} &= \left(l_{t,L,net} - n_{t,L,net} \cdot d_0\right) \cdot t_L \\
+  &= \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} \\
+  &= 1872\,\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lasche aussen: Riss durch die ersten beiden Schrauben} \hfill \normref{SIA 263:2013, 5.1.2.1, (39)}
+\begin{equation*}
+N_{Rd,L,net} = \frac{0.9 \cdot f_u \cdot A_{t,L,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1872\,\mathrm{mm}^{2}}{1.25} = 687.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche aussen: die Streifen neben den Schrauben reissen aus}
+\begin{equation*}
+A_{t,L,b} = \left(l_{t,L,b} - n_{t,L,b} \cdot d_0\right) \cdot t_L = \left(90\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 816\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche aussen: Scherfläche, ohne Abzug der Löcher}
+\begin{equation*}
+A_{v,L,b} = l_{v,L,b} \cdot t_L = 320\,\mathrm{mm} \cdot 12\,\mathrm{mm} = 3840\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche aussen: die Streifen neben den Schrauben reissen aus} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,L,b} &= \frac{0.9 \cdot f_u \cdot A_{t,L,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,L,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 816\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3840\,\mathrm{mm}^{2}}{1.25} \\
+  &= 929.3\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lasche aussen: das Stück zwischen den Schrauben reisst aus}
+\begin{equation*}
+A_{t,L,m} = \left(l_{t,L,m} - n_{t,L,m} \cdot d_0\right) \cdot t_L = \left(110\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 1056\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche aussen: Scherfläche, ohne Abzug der Löcher}
+\begin{equation*}
+A_{v,L,m} = l_{v,L,m} \cdot t_L = 320\,\mathrm{mm} \cdot 12\,\mathrm{mm} = 3840\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche aussen: das Stück zwischen den Schrauben reisst aus} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,L,m} &= \frac{0.9 \cdot f_u \cdot A_{t,L,m} + \frac{f_y}{\sqrt{3}} \cdot A_{v,L,m}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1056\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3840\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1017.4\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Flansch der Stütze: die Streifen neben den Schrauben reissen aus}
+\begin{equation*}
+A_{t,f,b} = \left(l_{t,f,b} - n_{t,f,b} \cdot d_0\right) \cdot t_f = \left(90\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 1020\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Flansch der Stütze: Scherfläche, ohne Abzug der Löcher}
+\begin{equation*}
+A_{v,f,b} = l_{v,f,b} \cdot t_f = 320\,\mathrm{mm} \cdot 15\,\mathrm{mm} = 4800\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Flansch der Stütze: die Streifen neben den Schrauben reissen aus} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,f,b} &= \frac{0.9 \cdot f_u \cdot A_{t,f,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,f,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1020\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 4800\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1161.6\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\paragraph{Am Steg}
+\noindent\textbf{Lasche am Steg: Kraft in einem von 2}
+\begin{equation*}
+F_{V,Ed,S} = \frac{V_{Ed}}{m} = \frac{20\,\mathrm{kN}}{2} = 10\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Schub durch die Lochreihe}
+\begin{equation*}
+A_{v,S,v} = \left(l_{v,S,v} - n_{v,S,v} \cdot d_0\right) \cdot t_S = \left(130\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 688\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Schub durch die Lochreihe} \hfill \normref{SIA 263:2013, 6.2.4.3, (82)}
+\begin{equation*}
+V_{Rd,S,v} = \frac{0.9 \cdot f_u \cdot A_{v,S,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 688\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 145.9\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: ein Block reisst aus, unter V}
+\begin{equation*}
+A_{t,S,b} = \left(l_{t,S,b} - n_{t,S,b} \cdot d_0\right) \cdot t_S = \left(100\,\mathrm{mm} - 1.5 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 536\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Scherfläche, ohne Abzug der Löcher}
+\begin{equation*}
+A_{v,S,b} = l_{v,S,b} \cdot t_S = 90\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 720\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: ein Block reisst aus, unter V} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,S,b} &= \frac{0.9 \cdot f_u \cdot A_{t,S,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,S,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 536\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 720\,\mathrm{mm}^{2}}{1.25} \\
+  &= 314.9\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Kraft in einem von 2}
+\begin{equation*}
+F_{N,Ed,S} = \frac{N_{Ed}}{m} = \frac{12.2\,\mathrm{kN}}{2} = 6.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: ein Block reisst aus, unter Zug}
+\begin{equation*}
+A_{t,S,N} = \left(l_{t,S,N} - n_{t,S,N} \cdot d_0\right) \cdot t_S = \left(50\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 224\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Scherfläche, ohne Abzug der Löcher}
+\begin{equation*}
+A_{v,S,N} = l_{v,S,N} \cdot t_S = 200\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: ein Block reisst aus, unter Zug} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,S,N} &= \frac{0.9 \cdot f_u \cdot A_{t,S,N} + \frac{f_y}{\sqrt{3}} \cdot A_{v,S,N}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 224\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 344.6\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Beide zusammen, linear}
+\begin{equation*}
+\eta_{S,net} = \frac{F_{V,Ed,S}}{V_{Rd,S,v}} + \frac{F_{N,Ed,S}}{R_{Rd,S,N}} = \frac{10\,\mathrm{kN}}{145.9\,\mathrm{kN}} + \frac{6.1\,\mathrm{kN}}{344.6\,\mathrm{kN}} = 0.086
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Fläche ohne die Löcher, alle 2 zusammen}
+\begin{equation*}
+A_{net} = 1376\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Zug in der Lochreihe} \hfill \normref{SIA 263:2013, 5.1.2.1, (39)}
+\begin{equation*}
+N_{Rd,net} = \frac{0.9 \cdot f_u \cdot A_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1376\,\mathrm{mm}^{2}}{1.25} = 505.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Widerstandsmoment ohne die Löcher, alle 2 zusammen}
+\begin{equation*}
+W_{net} = 37.9\,\mathrm{cm}^{3}
+\end{equation*}
+\noindent\textbf{Lasche am Steg: Biegung in der Lochreihe} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 37.9\,\mathrm{cm}^{3}}{1.25} = 13.9\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Beide zusammen, linear}
+\begin{equation*}
+\eta_{S,M} = \frac{N_{Ed}}{N_{Rd,net}} + \frac{M_{Ed}}{M_{Rd,net}} = \frac{12.2\,\mathrm{kN}}{505.3\,\mathrm{kN}} + \frac{2.4\,\mathrm{kNm}}{13.9\,\mathrm{kNm}} = 0.197
+\end{equation*}
+\noindent\textbf{Steg der Stütze: Schub durch die Lochreihe}
+\begin{equation*}
+A_{v,w,v} = \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w = \left(170\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 9\,\mathrm{mm} = 1134\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Steg der Stütze: Schub durch die Lochreihe} \hfill \normref{SIA 263:2013, 6.2.4.3, (82)}
+\begin{equation*}
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1134\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 240.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Steg der Stütze: ein Block reisst aus, unter Zug}
+\begin{equation*}
+A_{t,w,N} = \left(l_{t,w,N} - n_{t,w,N} \cdot d_0\right) \cdot t_w = \left(50\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 9\,\mathrm{mm} = 252\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Steg der Stütze: Scherfläche, ohne Abzug der Löcher}
+\begin{equation*}
+A_{v,w,N} = l_{v,w,N} \cdot t_w = 200\,\mathrm{mm} \cdot 9\,\mathrm{mm} = 1800\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Steg der Stütze: ein Block reisst aus, unter Zug} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,w,N} &= \frac{0.9 \cdot f_u \cdot A_{t,w,N} + \frac{f_y}{\sqrt{3}} \cdot A_{v,w,N}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 252\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1800\,\mathrm{mm}^{2}}{1.25} \\
+  &= 387.7\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Beide zusammen, linear}
+\begin{equation*}
+\eta_{w,net} = \frac{V_{Ed}}{V_{Rd,w,v}} + \frac{N_{Ed}}{R_{Rd,w,N}} = \frac{20\,\mathrm{kN}}{240.4\,\mathrm{kN}} + \frac{12.2\,\mathrm{kN}}{387.7\,\mathrm{kN}} = 0.115
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{net,\text{Wind hebt ab}} = \frac{1}{\eta_{S,M}} = \frac{1}{0.197} = 5.07 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: GZT (kleinster Erfüllungsgrad).
+
+\subsection{Spannung im Blech}
+\subsubsection{Spannung im Blech – GZT}
+\paragraph{In den beiden Laschen am Steg}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_S} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_S\right)^{2}} = \frac{0\,\mathrm{kN}}{16\,\mathrm{mm} \cdot 130\,\mathrm{mm}} + \frac{6 \cdot 1.67\,\mathrm{kNm}}{16\,\mathrm{mm} \cdot \left(130\,\mathrm{mm}\right)^{2}} = 37.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_S} = \frac{20\,\mathrm{kN}}{16\,\mathrm{mm} \cdot 130\,\mathrm{mm}} = 9.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(37.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(9.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 40.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 40.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\paragraph{In der Lasche aussen}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot b_L} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_L\right)^{2}} = \frac{126.1\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_L} = \frac{10\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 4.2\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(52.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(4.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 53\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 53\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{53\,\mathrm{N}/\mathrm{mm}^{2}} = 6.38 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Spannung im Blech – Wind hebt ab}
+\paragraph{In den beiden Laschen am Steg}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_S} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_S\right)^{2}} = \frac{12.2\,\mathrm{kN}}{16\,\mathrm{mm} \cdot 130\,\mathrm{mm}} + \frac{6 \cdot 1\,\mathrm{kNm}}{16\,\mathrm{mm} \cdot \left(130\,\mathrm{mm}\right)^{2}} = 28.2\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_S} = \frac{20\,\mathrm{kN}}{16\,\mathrm{mm} \cdot 130\,\mathrm{mm}} = 9.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(28.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(9.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 32.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 32.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{sig,\text{Wind hebt ab}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{32.7\,\mathrm{N}/\mathrm{mm}^{2}} = 10.34 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: GZT (kleinster Erfüllungsgrad).
+
+\subsection{Zug im Flansch am Stoss}
+\subsubsection{Zug im Flansch am Stoss – GZT}
+\noindent\textbf{Moment am äussersten Loch, höchstens}
+\begin{equation*}
+M_{a,Ed} = M_{Ed} + V_{Ed} \cdot x_a = 25\,\mathrm{kNm} + 20\,\mathrm{kN} \cdot 160\,\mathrm{mm} = 28.2\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Kraft im gezogenen Flansch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+F_{f,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} = \frac{\left(1 - 0.067\right) \cdot 28.2\,\mathrm{kNm}}{185\,\mathrm{mm}} = 142.2\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Der volle Flansch fliesst} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{f,Rd} = \frac{b \cdot t_f \cdot f_y}{\gamma_{M1}} = \frac{200\,\mathrm{mm} \cdot 15\,\mathrm{mm} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 1014.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Flansch ohne die Löcher}
+\begin{equation*}
+A_{f,net} = \left(b - n_L \cdot d_0\right) \cdot t_f = \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 2340\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Der Flansch reisst durch die Löcher} \hfill \normref{SIA 263:2013, 5.1.2.1, (39)}
+\begin{equation*}
+N_{f,net,Rd} = \frac{0.9 \cdot f_u \cdot A_{f,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2340\,\mathrm{mm}^{2}}{1.25} = 859.2\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Kraft im Flansch gegen Widerstand}
+\begin{equation*}
+F_{f,Ed} = 142.2\,\mathrm{kN} \quad \le \quad N_{f,net,Rd} = 859.2\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Nf,\text{GZT}} = \frac{N_{f,net,Rd}}{F_{f,Ed}} = \frac{859.2\,\mathrm{kN}}{142.2\,\mathrm{kN}} = 6.04 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Zug im Flansch am Stoss – Wind hebt ab}
+\noindent\textbf{Moment am äussersten Loch, höchstens}
+\begin{equation*}
+M_{a,Ed} = M_{Ed} + V_{Ed} \cdot x_a = 15\,\mathrm{kNm} + 20\,\mathrm{kN} \cdot 160\,\mathrm{mm} = 18.2\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Kraft im gezogenen Flansch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  F_{f,Ed} &= \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} + \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2} \\
+  &= \frac{\left(1 - 0.067\right) \cdot 18.2\,\mathrm{kNm}}{185\,\mathrm{mm}} + \frac{\left(1 - 0.203\right) \cdot 60\,\mathrm{kN}}{2} \\
+  &= 115.7\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Der volle Flansch fliesst} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{f,Rd} = \frac{b \cdot t_f \cdot f_y}{\gamma_{M1}} = \frac{200\,\mathrm{mm} \cdot 15\,\mathrm{mm} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 1014.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Flansch ohne die Löcher}
+\begin{equation*}
+A_{f,net} = \left(b - n_L \cdot d_0\right) \cdot t_f = \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 2340\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Der Flansch reisst durch die Löcher} \hfill \normref{SIA 263:2013, 5.1.2.1, (39)}
+\begin{equation*}
+N_{f,net,Rd} = \frac{0.9 \cdot f_u \cdot A_{f,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2340\,\mathrm{mm}^{2}}{1.25} = 859.2\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Kraft im Flansch gegen Widerstand}
+\begin{equation*}
+F_{f,Ed} = 115.7\,\mathrm{kN} \quad \le \quad N_{f,net,Rd} = 859.2\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Nf,\text{Wind hebt ab}} = \frac{N_{f,net,Rd}}{F_{f,Ed}} = \frac{859.2\,\mathrm{kN}}{115.7\,\mathrm{kN}} = 7.43 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: GZT (kleinster Erfüllungsgrad).
+
+\subsection{Druck in den Laschen}
+\subsubsection{Druck in den Laschen – GZT}
+\paragraph{In der Lasche aussen}
+\noindent\textbf{Kraft im gedrückten Flansch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+F_{D,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{Ed}}{z} = \frac{\left(1 - 0.067\right) \cdot 25\,\mathrm{kNm}}{185\,\mathrm{mm}} = 126.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Druckspannung in der Lasche}
+\begin{equation*}
+\sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{126.1\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Bezogene Schlankheit zwischen den Schrauben} \hfill \normref{SIA 263:2013, 4.5.1.3, (7)}
+\begin{equation*}
+\bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.302
+\end{equation*}
+\noindent\textbf{Abminderung nach der Knickspannungskurve c} \hfill \normref{SIA 263:2013, 4.5.1.4, (8); Tabelle 8}
+\begin{equation*}
+\chi_{L} = 0.948
+\end{equation*}
+\noindent\textbf{Druckspannung, bei der sie knickt} \hfill \normref{SIA 263:2013, 4.5.1.3, (7)}
+\begin{equation*}
+\sigma_{L,Rd} = \chi_{L} \cdot f_{yd} = 0.948 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Druckspannung gegen Knickspannung}
+\begin{equation*}
+\sigma_{L,Ed} = 52.5\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{L,Rd} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\paragraph{In den Laschen am Steg}
+\noindent\textbf{Grösste Druckspannung in den beiden Laschen}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{S,Ed} &= \frac{N_{w,Ed}}{n_S \cdot t_{S} \cdot h_{S}} + \frac{6 \cdot M_{w,Ed}}{n_S \cdot t_{S} \cdot \left(h_{S}\right)^{2}} \\
+  &= \frac{0\,\mathrm{kN}}{2 \cdot 8\,\mathrm{mm} \cdot 130\,\mathrm{mm}} + \frac{6 \cdot 1.67\,\mathrm{kNm}}{2 \cdot 8\,\mathrm{mm} \cdot \left(130\,\mathrm{mm}\right)^{2}} \\
+  &= 37.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Bezogene Schlankheit zwischen den Schrauben} \hfill \normref{SIA 263:2013, 4.5.1.3, (7)}
+\begin{equation*}
+\bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.453
+\end{equation*}
+\noindent\textbf{Abminderung nach der Knickspannungskurve c} \hfill \normref{SIA 263:2013, 4.5.1.4, (8); Tabelle 8}
+\begin{equation*}
+\chi_{S} = 0.869
+\end{equation*}
+\noindent\textbf{Druckspannung, bei der sie knickt} \hfill \normref{SIA 263:2013, 4.5.1.3, (7)}
+\begin{equation*}
+\sigma_{S,Rd} = \chi_{S} \cdot f_{yd} = 0.869 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Druckspannung gegen Knickspannung}
+\begin{equation*}
+\sigma_{S,Ed} = 37.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{S,Rd} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{NL,\text{GZT}} = \frac{\sigma_{L,Rd}}{\sigma_{L,Ed}} = \frac{320.5\,\mathrm{N}/\mathrm{mm}^{2}}{52.5\,\mathrm{N}/\mathrm{mm}^{2}} = 6.10 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Druck in den Laschen – Wind hebt ab}
+\paragraph{In der Lasche aussen}
+\noindent\textbf{Kraft im gedrückten Flansch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  F_{D,Ed} &= \frac{\left(1 - \kappa_M\right) \cdot M_{Ed}}{z} - \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2} \\
+  &= \frac{\left(1 - 0.067\right) \cdot 15\,\mathrm{kNm}}{185\,\mathrm{mm}} - \frac{\left(1 - 0.203\right) \cdot 60\,\mathrm{kN}}{2} \\
+  &= 51.7\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Druckspannung in der Lasche}
+\begin{equation*}
+\sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{51.7\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 21.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Bezogene Schlankheit zwischen den Schrauben} \hfill \normref{SIA 263:2013, 4.5.1.3, (7)}
+\begin{equation*}
+\bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.302
+\end{equation*}
+\noindent\textbf{Abminderung nach der Knickspannungskurve c} \hfill \normref{SIA 263:2013, 4.5.1.4, (8); Tabelle 8}
+\begin{equation*}
+\chi_{L} = 0.948
+\end{equation*}
+\noindent\textbf{Druckspannung, bei der sie knickt} \hfill \normref{SIA 263:2013, 4.5.1.3, (7)}
+\begin{equation*}
+\sigma_{L,Rd} = \chi_{L} \cdot f_{yd} = 0.948 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Druckspannung gegen Knickspannung}
+\begin{equation*}
+\sigma_{L,Ed} = 21.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{L,Rd} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\paragraph{In den Laschen am Steg}
+\noindent\textbf{Grösste Druckspannung in den beiden Laschen}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{S,Ed} &= \frac{N_{w,Ed}}{n_S \cdot t_{S} \cdot h_{S}} + \frac{6 \cdot M_{w,Ed}}{n_S \cdot t_{S} \cdot \left(h_{S}\right)^{2}} \\
+  &= \frac{0\,\mathrm{kN}}{2 \cdot 8\,\mathrm{mm} \cdot 130\,\mathrm{mm}} + \frac{6 \cdot 1\,\mathrm{kNm}}{2 \cdot 8\,\mathrm{mm} \cdot \left(130\,\mathrm{mm}\right)^{2}} \\
+  &= 22.3\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Bezogene Schlankheit zwischen den Schrauben} \hfill \normref{SIA 263:2013, 4.5.1.3, (7)}
+\begin{equation*}
+\bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.453
+\end{equation*}
+\noindent\textbf{Abminderung nach der Knickspannungskurve c} \hfill \normref{SIA 263:2013, 4.5.1.4, (8); Tabelle 8}
+\begin{equation*}
+\chi_{S} = 0.869
+\end{equation*}
+\noindent\textbf{Druckspannung, bei der sie knickt} \hfill \normref{SIA 263:2013, 4.5.1.3, (7)}
+\begin{equation*}
+\sigma_{S,Rd} = \chi_{S} \cdot f_{yd} = 0.869 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Druckspannung gegen Knickspannung}
+\begin{equation*}
+\sigma_{S,Ed} = 22.3\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{S,Rd} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{NL,\text{Wind hebt ab}} = \frac{\sigma_{S,Rd}}{\sigma_{S,Ed}} = \frac{293.7\,\mathrm{N}/\mathrm{mm}^{2}}{22.3\,\mathrm{N}/\mathrm{mm}^{2}} = 13.18 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: GZT (kleinster Erfüllungsgrad).
+
+\subsection{Kontakt in der Fuge}
+\subsubsection{Kontakt in der Fuge – GZT}
+\noindent\textbf{Die Stücke liegen mit dem ganzen Querschnitt auf} \hfill \normref{SIA 263:2013, 6.5.2.1}
+\begin{equation*}
+N_{K,Rd} = A \cdot f_{yd} = 7808\,\mathrm{mm}^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 2639.9\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{So viel halten die Laschen quer mindestens, in jeder Richtung} \hfill \normref{SIA 263:2013, 6.5.2.2}
+\begin{equation*}
+V_{Q} = 0.025 \cdot N_{Ed} = 0.025 \cdot 800\,\mathrm{kN} = 20\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Druck in der Fuge gegen Widerstand}
+\begin{equation*}
+N_{Ed} = 800\,\mathrm{kN} \quad \le \quad N_{K,Rd} = 2639.9\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{NK,\text{GZT}} = \frac{N_{K,Rd}}{N_{Ed}} = \frac{2639.9\,\mathrm{kN}}{800\,\mathrm{kN}} = 3.30 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Kontakt in der Fuge – Wind hebt ab}
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: GZT (kleinster Erfüllungsgrad).
+
 \subsection{Grundbruch: Fundament Stütze}
 \noindent\textbf{Reibungswinkel, charakteristisch, «Kies, sandig»}
 \begin{equation*}
@@ -15051,6 +16086,14 @@ z = h - t_f
 \begin{equation*}
 e_S = \frac{g}{2} + e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2}
 \end{equation*}
+\noindent\textbf{Länge der Laschen am Flansch}
+\begin{equation*}
+L_f = 2 \cdot \left(n_f - 1\right) \cdot p_1 + 4 \cdot e_1
+\end{equation*}
+\noindent\textbf{Von der Mitte des Stosses zum Schwerpunkt der Schrauben am Steg}
+\begin{equation*}
+e_S = e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2}
+\end{equation*}
 \subsection{Abscheren der Schrauben}
 \noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
 \begin{equation*}
@@ -15524,6 +16567,10 @@ N_{f,Rd} = \frac{b \cdot t_f \cdot f_y}{\gamma_{M1}}
 \begin{equation*}
 A_{f,net} = \left(b - n_L \cdot d_0\right) \cdot t_f
 \end{equation*}
+\noindent\textbf{Kraft im gezogenen Flansch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+F_{f,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} + \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2}
+\end{equation*}
 \subsection{Druck in den Laschen}
 \noindent\textbf{Druckspannung in der Lasche}
 \begin{equation*}
@@ -15540,6 +16587,19 @@ A_{f,net} = \left(b - n_L \cdot d_0\right) \cdot t_f
 \noindent\textbf{Grösste Druckspannung in den beiden Laschen}
 \begin{equation*}
 \sigma_{S,Ed} = \frac{N_{w,Ed}}{n_S \cdot t_{S} \cdot h_{S}} + \frac{6 \cdot M_{w,Ed}}{n_S \cdot t_{S} \cdot \left(h_{S}\right)^{2}}
+\end{equation*}
+\noindent\textbf{Kraft im gedrückten Flansch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+F_{D,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{Ed}}{z} - \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2}
+\end{equation*}
+\subsection{Kontakt in der Fuge}
+\noindent\textbf{Die Stücke liegen mit dem ganzen Querschnitt auf} \hfill \normref{SIA 263:2013, 6.5.2.1}
+\begin{equation*}
+N_{K,Rd} = A \cdot f_{yd}
+\end{equation*}
+\noindent\textbf{So viel halten die Laschen quer mindestens, in jeder Richtung} \hfill \normref{SIA 263:2013, 6.5.2.2}
+\begin{equation*}
+V_{Q} = 0.025 \cdot N_{Ed}
 \end{equation*}
 \subsection{Fundament}
 \noindent\textbf{Reibungswinkel, Bemessungswert} \hfill \normref{SIA 267:2013, 5.3.2.1, (5)}
@@ -16847,6 +17907,35 @@ Zug im Flansch am Stoss & GZT & $N_{f,net,Rd} = 416.5\,\mathrm{kN}$ & $F_{f,Ed} 
 Druck in den Laschen & GZT & $\sigma_{L,Rd} = 314.0\,\mathrm{N}/\mathrm{mm}^{2}$ & $\sigma_{L,Ed} = 112.9\,\mathrm{N}/\mathrm{mm}^{2}$ & $2.78$ \\
 \hline
 \end{xltabular}
+\subsection{Stütze mit Kontakt gestossen}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+t_L = 12\,\mathrm{mm} \qquad b_L = 200\,\mathrm{mm} \qquad t_S = 8\,\mathrm{mm} \qquad w = 110\,\mathrm{mm} \qquad p_1 = 60\,\mathrm{mm} \qquad p_z = 50\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrrrrrrr}
+\hline
+Kombination & $N_{Ed}\ [\mathrm{kN}]$ & Druck durch Kontakt [kN] & V in den Laschen [kN] & $M_{Ed}\ [\mathrm{kNm}]$ & Zug im Flansch [kN] & Druck im Flansch [kN] & M in den Schrauben am Steg [kNm] \\
+\hline
+\endhead
+GZT & $-800.0$ & $800.0$ & $20.0$ & $25.0$ & $126.1$ & $126.1$ & $3.1$ \\
+Wind hebt ab & $60.0$ & $0.0$ & $20.0$ & $15.0$ & $99.6$ & $51.7$ & $2.4$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Abscheren der Schrauben & GZT & $F_{v,Rd} = 94.1\,\mathrm{kN}$ & $F_{v,Ed} = 23.0\,\mathrm{kN}$ & $4.10$ \\
+Lochleibung & GZT & $1 = 1$ & $\eta_w = 0.213$ & $4.69$ \\
+Riss durch die Löcher & GZT & $M_{Rd,net} = 13.90\,\mathrm{kNm}$ & $M_{Ed} = 3.07\,\mathrm{kNm}$ & $4.52$ \\
+Spannung im Blech & GZT & $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ & $\sigma_{v,Ed} = 53.0\,\mathrm{N}/\mathrm{mm}^{2}$ & $6.38$ \\
+Zug im Flansch am Stoss & GZT & $N_{f,net,Rd} = 859.2\,\mathrm{kN}$ & $F_{f,Ed} = 142.2\,\mathrm{kN}$ & $6.04$ \\
+Druck in den Laschen & GZT & $\sigma_{L,Rd} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}$ & $\sigma_{L,Ed} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}$ & $6.10$ \\
+Kontakt in der Fuge & GZT & $N_{K,Rd} = 2639.9\,\mathrm{kN}$ & $N_{Ed} = 800.0\,\mathrm{kN}$ & $3.30$ \\
+\hline
+\end{xltabular}
 \subsection{Fundament Stütze}
 \noindent\textbf{Angaben zum Fundament}
 \begin{equation*}
@@ -17930,6 +19019,29 @@ Abstand der Schrauben am Steg übereinander & $p_z$ & $70$ & mm & Vorgabe \\
 Dicke der Laschen aussen am Flansch & $t_L$ & $12$ & mm & Vorgabe \\
 Dicke einer Lasche am Steg & $t_S$ & $8$ & mm & Vorgabe \\
 Abstand der beiden Reihen am Flansch, quer zum Steg & $w$ & $90$ & mm & Vorgabe \\
+Breite der Laschen aussen am Flansch & $b_L$ & $200$ & mm & Vorgabe \\
+Randabstand am Ende der Laschen und des Profils, am Steg auch oben und unten & $e_1$ & $40$ & mm & Vorgabe \\
+Schrauben hintereinander am Steg, auf einer Seite des Stosses & $m_w$ & $2$ &  & Vorgabe \\
+Schrauben hintereinander am Flansch, in jeder der zwei Reihen einer Seite & $n_f$ & $3$ &  & Vorgabe \\
+Schrauben übereinander am Steg & $n_w$ & $2$ &  & Vorgabe \\
+Erfüllungsgrad Abscheren der Schrauben – GZT & $\alpha_{Fv,\text{GZT}}$ & $4.10$ &  & berechnet \\
+Erfüllungsgrad Abscheren der Schrauben – Wind hebt ab & $\alpha_{Fv,\text{Wind hebt ab}}$ & $5.67$ &  & berechnet \\
+Erfüllungsgrad Spannung im Blech – GZT & $\alpha_{sig,\text{GZT}}$ & $6.38$ &  & berechnet \\
+Erfüllungsgrad Spannung im Blech – Wind hebt ab & $\alpha_{sig,\text{Wind hebt ab}}$ & $10.34$ &  & berechnet \\
+Erfüllungsgrad Zug im Flansch am Stoss – GZT & $\alpha_{Nf,\text{GZT}}$ & $6.04$ &  & berechnet \\
+Erfüllungsgrad Zug im Flansch am Stoss – Wind hebt ab & $\alpha_{Nf,\text{Wind hebt ab}}$ & $7.43$ &  & berechnet \\
+Erfüllungsgrad Kontakt in der Fuge – GZT & $\alpha_{NK,\text{GZT}}$ & $3.30$ &  & berechnet \\
+Erfüllungsgrad Druck in den Laschen – GZT & $\alpha_{NL,\text{GZT}}$ & $6.10$ &  & berechnet \\
+Erfüllungsgrad Druck in den Laschen – Wind hebt ab & $\alpha_{NL,\text{Wind hebt ab}}$ & $13.18$ &  & berechnet \\
+Erfüllungsgrad Lochleibung – GZT & $\alpha_{Fb,\text{GZT}}$ & $4.69$ &  & berechnet \\
+Erfüllungsgrad Lochleibung – Wind hebt ab & $\alpha_{Fb,\text{Wind hebt ab}}$ & $5.27$ &  & berechnet \\
+Erfüllungsgrad Riss durch die Löcher – GZT & $\alpha_{net,\text{GZT}}$ & $4.52$ &  & berechnet \\
+Erfüllungsgrad Riss durch die Löcher – Wind hebt ab & $\alpha_{net,\text{Wind hebt ab}}$ & $5.07$ &  & berechnet \\
+Abstand der Schrauben hintereinander, am Flansch und am Steg & $p_1$ & $60$ & mm & Vorgabe \\
+Abstand der Schrauben am Steg übereinander & $p_z$ & $50$ & mm & Vorgabe \\
+Dicke der Laschen aussen am Flansch & $t_L$ & $12$ & mm & Vorgabe \\
+Dicke einer Lasche am Steg & $t_S$ & $8$ & mm & Vorgabe \\
+Abstand der beiden Reihen am Flansch, quer zum Steg & $w$ & $110$ & mm & Vorgabe \\
 Abstand untereinander, längs der Faser & $a_1$ & $85$ & mm & Vorgabe \\
 Abstand der Reihen quer zur Faser & $a_2$ & $50$ & mm & Vorgabe \\
 Von der vordersten Spalte bis zum Hirnholz & $a_3$ & $85$ & mm & Vorgabe \\

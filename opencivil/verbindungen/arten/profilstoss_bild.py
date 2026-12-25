@@ -33,7 +33,14 @@ SEITEN = (-1.0, 1.0)
 def bild(f: "Form") -> List[Sicht]:
     """Die Ansicht, darunter der Blick von oben und der Schnitt."""
     ende = max(f.laenge(f.am_flansch), f.laenge(f.am_steg)) * 1e3 / 2.0 + WEITER
-    return [_ansicht(f, ende), _von_oben(f, ende), _schnitt(f)]
+    return [_ansicht(f, ende), _auf_den_flansch(f, ende), _schnitt(f)]
+
+
+def aufrecht(f: "Form") -> List[Sicht]:
+    """Dieselben Bilder einer Stütze: Ansicht und Blick auf den Flansch stehend."""
+    ansicht, flansch, schnitt = bild(f)
+    flansch.titel = T("Blick auf den Flansch")
+    return [ansicht.aufrecht(), flansch.aufrecht(), schnitt]
 
 
 def _spalten(f: "Form", bild_: Schraubenbild) -> List[float]:
@@ -82,7 +89,9 @@ def _ansicht(f: "Form", ende: float) -> Sicht:
                 s.kreis(Rolle.SCHRAUBE, (seite * x, z), d / 2.0)
     klein = {k: v * mm for k, v in f.zu_klein().items()}
     x = _spalten(f, f.am_steg)
-    s.masse += [Mass("g", -fuge, fuge, False, 0), Mass("e_1", x[-1], kurz, False, 0, klein.get("e_1")),
+    if fuge:
+        s.masse.append(Mass("g", -fuge, fuge, False, 0))
+    s.masse += [Mass("e_1", x[-1], kurz, False, 0, klein.get("e_1")),
                 Mass("p_z", reihen[0], reihen[1], True, 0, klein.get("p_z")),
                 Mass("h_S", -h_S, h_S, True, 1)]
     if f.am_steg.spalten > 1:
@@ -90,7 +99,7 @@ def _ansicht(f: "Form", ende: float) -> Sicht:
     return s
 
 
-def _von_oben(f: "Form", ende: float) -> Sicht:
+def _auf_den_flansch(f: "Form", ende: float) -> Sicht:
     mm = 1e3
     s = Sicht(T("Blick auf den oberen Flansch"))
     halb, fuge, t_w = f.mass("b") * mm / 2.0, f.g * mm / 2.0, f.mass("t_w") * mm / 2.0

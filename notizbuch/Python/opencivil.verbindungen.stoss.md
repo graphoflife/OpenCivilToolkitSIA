@@ -1,5 +1,5 @@
 ---
-erzeugt: 86711495c8bd
+erzeugt: 971446779f53
 art: modul
 tags: [modul]
 ---
@@ -25,6 +25,10 @@ Schrauben dort neben der Mitte sitzen, bekommen sie dazu V · e_S. Das ist ein
 Gleichgewicht, wie es SIA 263:2013, 6.6.3.1 verlangt; ein Verfahren nennt die
 Norm nicht (nach Vorgabe, nicht nachgeschlagen).
 
+Stehen die Stücke aufeinander ([[opencivil.verbindungen.stoss#Stoss|Stoss.kontakt]]), geht der Druck durch die
+Fuge (6.5.2.1). Die Laschen tragen das ganze Moment, ohne dass der Druck es
+entlastet, und quer in jeder Richtung mindestens 2.5 % des Drucks (6.5.2.2).
+
 
 ## EINHEITEN
 
@@ -41,6 +45,7 @@ class Flansch
 
 Der Flansch des gestossenen Profils am äussersten Loch, wo noch keine Lasche hilft.
 
+- `stahl: str` – Die Rolle seines Stahls.
 - `b: float`
 - `t: float`
 - `loecher: int`
@@ -84,7 +89,7 @@ Laschen, die unter Druck zwischen zwei Schraubenreihen ausknicken können.
 class Stosskraefte(NamedTuple)
 ```
 
-Was eine Kombination im Stoss bewirkt, N und Nm.
+Was eine Kombination in den Laschen bewirkt, N und Nm – den Druck im Kontakt nennt `kontakt`.
 
 - `N: float`
 - `V: float`
@@ -96,6 +101,7 @@ Was eine Kombination im Stoss bewirkt, N und Nm.
 - `steg: Schnittkraefte` – Dasselbe im Schwerpunkt der Schrauben einer Seite.
 - `schrauben: Tuple[Schnittkraefte, ...]` – Je [[opencivil.verbindungen.stoss#Stoss|Stoss.gruppen]], in derselben Folge.
 - `schnitte: Tuple[Schnittkraefte, ...]` – Je [[opencivil.verbindungen.stoss#Stoss|Stoss.schnitte]].
+- `kontakt: float = 0.0` – Der Druck, der von Stück zu Stück geht, als Betrag.
 
 ### Stoss
 
@@ -114,6 +120,9 @@ Ein Stoss mit Laschen an beiden Flanschen und am Steg.
 - `schnitte: Tuple[Blechschnitt, ...]`
 - `flansch: Flansch`
 - `laschen: Tuple[Druckblech, ...]`
+- `kontakt: bool = False` – Ob der Druck durch die Fuge geht, statt durch die Laschen.
+- `A: float = 0.0` – Die Fläche des Profils, auf der es dann aufliegt.
+- `e_f: float = 0.0` – Von der Mitte des Stosses zum Schwerpunkt der Schrauben einer Seite des Flanschs.
 
 #### Stoss.im_flansch
 
@@ -129,10 +138,20 @@ Der Zug im gezogenen Flansch; mit `-N` der Druck im gedrückten.
 def wirkung(self, N: float, V: float, M: float) -> Stosskraefte
 ```
 
+#### Stoss.lagen
+
+```python
+@property
+def lagen(self) -> int
+```
+
+Auf wie viele Lagen Laschen sich die Kraft eines Flanschs verteilt.
+
 
 ## Konstanten
 
 - `NICHTS = Schnittkraefte(0.0, 0.0, 0.0)`
+- `QUER_ANTEIL = 0.025` – So viel vom Druck durch den Kontakt müssen die Laschen quer übernehmen können (6.5.2.2).
 
 ## Braucht
 

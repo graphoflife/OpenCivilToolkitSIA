@@ -14,7 +14,7 @@ stehen im selben Massstab untereinander und teilen x.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -93,6 +93,15 @@ class Sicht:
 
     def kreis(self, rolle: Rolle, mitte: Punkt, r: float) -> None:
         self.teile.append({"rolle": rolle.value, "kreis": list(mitte), "r": r})
+
+    def aufrecht(self) -> "Sicht":
+        """Dieselbe Sicht, gekippt: was waagrecht lag, steht."""
+        def teil(t: Dict[str, Any]) -> Dict[str, Any]:
+            return {**t, **{k: [p[::-1] for p in t[k]] for k in ("flaeche", "linie") if k in t},
+                    **({"kreis": t["kreis"][::-1]} if "kreis" in t else {})}
+
+        return Sicht(self.titel, [teil(t) for t in self.teile],
+                     [replace(m, lotrecht=not m.lotrecht) for m in self.masse])
 
     def als_dict(self) -> Dict[str, Any]:
         """Für die Oberfläche, mit dem Rahmen um alle Teile."""

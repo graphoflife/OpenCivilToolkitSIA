@@ -638,4 +638,10 @@ SAETZE: Dict[str, str] = {
         (
             "The [Lasche:pl] at one [Flansch:sg] get the most in “{name}”: {F}. The [Schraube:pl] "
             "at the [Steg:sg] are left with {V} and {M}."),
+    (
+        "In «{name}» gehen {N} durch die Fuge von Stück zu Stück. Die Laschen halten quer {V} und "
+        "tragen das Moment {M}."):
+        (
+            "In “{name}” {N} goes through the contact faces from piece to piece. The [Lasche:pl] "
+            "hold {V} crosswise and carry the [Moment:sg] {M}."),
 }

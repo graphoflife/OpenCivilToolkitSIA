@@ -1,6 +1,6 @@
 # Beispiel
 
-746 calculs effectués, 915 valeurs déterminées.
+764 calculs effectués, 939 valeurs déterminées.
 
 ## Développement
 
@@ -11415,6 +11415,1498 @@ $$
 \alpha_{NL,\text{GZT}} = \frac{\sigma_{L,Rd}}{\sigma_{L,Ed}} = \frac{314\,\mathrm{N}/\mathrm{mm}^{2}}{112.9\,\mathrm{N}/\mathrm{mm}^{2}} = 2.78 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Joint de colonne : Colonne assemblée bout à bout par contact
+
+**Boulons en file sur l’aile, dans chacune des deux files d’un côté**
+
+$$
+n_f = 3
+$$
+
+**Boulons superposés sur l’âme**
+
+$$
+n_w = 2
+$$
+
+**Boulons en file sur l’âme, d’un côté du joint**
+
+$$
+m_w = 2
+$$
+
+**Distance entre les deux files sur l’aile, perpendiculairement à l’âme**
+
+$$
+w = 110\,\mathrm{mm}
+$$
+
+**Entraxe vertical des boulons sur l’âme**
+
+$$
+p_z = 50\,\mathrm{mm}
+$$
+
+**Entraxe des boulons en file, sur l’aile et sur l’âme** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Distance à l’extrémité des couvre-joints et du profilé, sur l’âme aussi en haut et en bas** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Épaisseur des couvre-joints extérieurs sur l’aile**
+
+$$
+t_L = 12\,\mathrm{mm}
+$$
+
+**Largeur des couvre-joints extérieurs sur l’aile**
+
+$$
+b_L = 200\,\mathrm{mm}
+$$
+
+**Épaisseur d’un couvre-joint sur l’âme**
+
+$$
+t_S = 8\,\mathrm{mm}
+$$
+
+#### Forme
+
+HEB 200, assemblé bout à bout avec des couvre-joints sur les deux ailes et sur l’âme. Par côté du joint 6 boulons M20 8.8 sur chaque aile et 4 sur l’âme.
+
+**Longueur des couvre-joints sur l’aile**
+
+$$
+L_f = 2 \cdot \left(n_f - 1\right) \cdot p_1 + 4 \cdot e_1 = 2 \cdot \left(3 - 1\right) \cdot 60\,\mathrm{mm} + 4 \cdot 40\,\mathrm{mm} = 400\,\mathrm{mm}
+$$
+
+**Longueur des couvre-joints sur l’âme**
+
+$$
+L_w = 2 \cdot \left(m_w - 1\right) \cdot p_1 + 4 \cdot e_1 = 2 \cdot \left(2 - 1\right) \cdot 60\,\mathrm{mm} + 4 \cdot 40\,\mathrm{mm} = 280\,\mathrm{mm}
+$$
+
+**Hauteur des couvre-joints sur l’âme**
+
+$$
+h_S = \left(n_w - 1\right) \cdot p_z + 2 \cdot e_1 = \left(2 - 1\right) \cdot 50\,\mathrm{mm} + 2 \cdot 40\,\mathrm{mm} = 130\,\mathrm{mm}
+$$
+
+**Entre les lignes médianes des ailes**
+
+$$
+z = h - t_f = 200\,\mathrm{mm} - 15\,\mathrm{mm} = 185\,\mathrm{mm}
+$$
+
+**Part du moment qui passe par l’âme** *(par défaut)*
+
+$$
+\begin{aligned}
+  \kappa_M &= \frac{t_w \cdot \left(h_w\right)^{3} / 12}{t_w \cdot \left(h_w\right)^{3} / 12 + b \cdot t_f \cdot \left(z\right)^{2} / 2} \\
+  &= \frac{9\,\mathrm{mm} \cdot \left(170\,\mathrm{mm}\right)^{3} / 12}{9\,\mathrm{mm} \cdot \left(170\,\mathrm{mm}\right)^{3} / 12 + 200\,\mathrm{mm} \cdot 15\,\mathrm{mm} \cdot \left(185\,\mathrm{mm}\right)^{2} / 2} \\
+  &= 0.067
+\end{aligned}
+$$
+
+**Part de l’effort normal qui passe par l’âme** *(par défaut)*
+
+$$
+\kappa_N = \frac{t_w \cdot h_w}{t_w \cdot h_w + 2 \cdot b \cdot t_f} = \frac{9\,\mathrm{mm} \cdot 170\,\mathrm{mm}}{9\,\mathrm{mm} \cdot 170\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} \cdot 15\,\mathrm{mm}} = 0.203
+$$
+
+**Du milieu du joint au centre de gravité des boulons sur l’âme**
+
+$$
+e_S = e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2} = 40\,\mathrm{mm} + \frac{\left(2 - 1\right) \cdot 60\,\mathrm{mm}}{2} = 70\,\mathrm{mm}
+$$
+
+> **Hypothèse:** Le moment et l’effort normal se répartissent entre les ailes et l’âme selon la rigidité, l’effort tranchant passe par l’âme.
+
+> **Hypothèse:** Les boulons sur l’âme se trouvent à côté du milieu du joint : l’effort tranchant leur ajoute le moment V · e\_S.
+
+> **Hypothèse:** La compression passe par les faces en contact, d’une pièce à l’autre. Cela n’est permis que là où la colonne est tenue latéralement tout près du joint, et avec des extrémités planes.
+
+> **Hypothèse:** Les couvre-joints portent tout le moment, comme s’il n’y avait pas de compression pour le soulager. Transversalement, ils tiennent dans chaque direction au moins 2.5 % de la compression.
+
+#### Non vérifié
+
+Si les extrémités sont assez planes et ne se déplacent pas au montage : cela relève des plans et du contrôle.
+
+La colonne elle-même, y compris son flambage : M et N au joint sont les valeurs de l’analyse qui en tient compte, effets du 2e ordre compris.
+
+Le jeu des trous : la colonne fait un léger pli au joint. Là où cela gêne, il faut des boulons précontraints, qui ne glissent pas.
+
+La flexion perpendiculaire à l’âme et la torsion.
+
+Fatigue, séisme et incendie.
+
+### Cisaillement des boulons
+
+#### Cisaillement des boulons – GZT
+
+##### Sur l’aile tendue
+
+**Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{126.1\,\mathrm{kN}}{6} + \frac{1\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 22.7\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{10\,\mathrm{kN}}{6} + \frac{1\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 3.5\,\mathrm{kN}
+$$
+
+**Force du boulon le plus sollicité**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(22.7\,\mathrm{kN}\right)^{2} + \left(3.5\,\mathrm{kN}\right)^{2}} = 23\,\mathrm{kN}
+$$
+
+**Résistance à la traction du boulon, classe de résistance 8.8** *(SIA 263:2013, 3.4.2, tableau 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Section résistante M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Résistance au cisaillement par boulon et par plan de cisaillement** *(SIA 263:2013, tableau 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Force du boulon contre résistance au cisaillement**
+
+$$
+F_{v,Ed} = 23\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+##### Sur l’âme
+
+**Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{4} + \frac{3.07\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 12.6\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{3.07\,\mathrm{kNm} \cdot 30\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 20.1\,\mathrm{kN}
+$$
+
+**Force du boulon le plus sollicité**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(12.6\,\mathrm{kN}\right)^{2} + \left(20.1\,\mathrm{kN}\right)^{2}} = 23.7\,\mathrm{kN}
+$$
+
+**Force par plan de cisaillement**
+
+$$
+F_{v,Ed,1} = \frac{F_{v,Ed}}{m} = \frac{23.7\,\mathrm{kN}}{2} = 11.9\,\mathrm{kN}
+$$
+
+**Résistance à la traction du boulon, classe de résistance 8.8** *(SIA 263:2013, 3.4.2, tableau 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Section résistante M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Résistance au cisaillement par boulon et par plan de cisaillement** *(SIA 263:2013, tableau 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Force du boulon contre résistance au cisaillement**
+
+$$
+F_{v,Ed,1} = 11.9\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fv,\text{GZT}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{23\,\mathrm{kN}} = 4.10 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Cisaillement des boulons – Soulèvement par le vent
+
+##### Sur l’aile tendue
+
+**Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{99.6\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 16.6\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Force du boulon le plus sollicité**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(16.6\,\mathrm{kN}\right)^{2} + \left(0\,\mathrm{kN}\right)^{2}} = 16.6\,\mathrm{kN}
+$$
+
+**Résistance à la traction du boulon, classe de résistance 8.8** *(SIA 263:2013, 3.4.2, tableau 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Section résistante M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Résistance au cisaillement par boulon et par plan de cisaillement** *(SIA 263:2013, tableau 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Force du boulon contre résistance au cisaillement**
+
+$$
+F_{v,Ed} = 16.6\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+##### Sur l’âme
+
+**Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{12.2\,\mathrm{kN}}{4} + \frac{2.4\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 12.9\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{2.4\,\mathrm{kNm} \cdot 30\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 16.8\,\mathrm{kN}
+$$
+
+**Force du boulon le plus sollicité**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(12.9\,\mathrm{kN}\right)^{2} + \left(16.8\,\mathrm{kN}\right)^{2}} = 21.2\,\mathrm{kN}
+$$
+
+**Force par plan de cisaillement**
+
+$$
+F_{v,Ed,1} = \frac{F_{v,Ed}}{m} = \frac{21.2\,\mathrm{kN}}{2} = 10.6\,\mathrm{kN}
+$$
+
+**Résistance à la traction du boulon, classe de résistance 8.8** *(SIA 263:2013, 3.4.2, tableau 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Section résistante M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Résistance au cisaillement par boulon et par plan de cisaillement** *(SIA 263:2013, tableau 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Force du boulon contre résistance au cisaillement**
+
+$$
+F_{v,Ed,1} = 10.6\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fv,\text{Wind hebt ab}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{16.6\,\mathrm{kN}} = 5.67 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : GZT (le degré de conformité le plus faible).
+
+### Pression latérale
+
+#### Pression latérale – GZT
+
+##### Sur l’aile tendue
+
+**Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{126.1\,\mathrm{kN}}{6} + \frac{1\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 22.7\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{10\,\mathrm{kN}}{6} + \frac{1\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 3.5\,\mathrm{kN}
+$$
+
+**Couvre-joint extérieur : pression latérale le long de la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,L,x} &= 0.85 \cdot \frac{e_{1,L,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_L \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 151.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Couvre-joint extérieur : pression latérale perpendiculairement à la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,L,z} &= 0.85 \cdot \frac{e_{1,L,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_L \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 170.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Couvre-joint extérieur : les deux directions ensemble**
+
+$$
+\eta_L = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,L,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,L,z}}\right)^{2}} = \sqrt{\left(\frac{22.7\,\mathrm{kN}}{151.3\,\mathrm{kN}}\right)^{2} + \left(\frac{3.5\,\mathrm{kN}}{170.2\,\mathrm{kN}}\right)^{2}} = 0.151
+$$
+
+**Aile de la colonne : pression latérale le long de la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,f,x} &= 0.85 \cdot \frac{e_{1,f,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_f \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 189.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Aile de la colonne : pression latérale perpendiculairement à la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,f,z} &= 0.85 \cdot \frac{e_{1,f,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_f \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 212.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Aile de la colonne : les deux directions ensemble**
+
+$$
+\eta_f = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,f,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,f,z}}\right)^{2}} = \sqrt{\left(\frac{22.7\,\mathrm{kN}}{189.2\,\mathrm{kN}}\right)^{2} + \left(\frac{3.5\,\mathrm{kN}}{212.8\,\mathrm{kN}}\right)^{2}} = 0.121
+$$
+
+##### Sur l’âme
+
+**Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{4} + \frac{3.07\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 12.6\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{3.07\,\mathrm{kNm} \cdot 30\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 20.1\,\mathrm{kN}
+$$
+
+**Couvre-joint sur l’âme : pression latérale le long de la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,S,x} &= 0.85 \cdot \frac{e_{1,S,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_S \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 100.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Couvre-joint sur l’âme : pression latérale perpendiculairement à la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,S,z} &= 0.85 \cdot \frac{p_{1,S,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_S \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 98.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Couvre-joint sur l’âme : force dans l’un des 2**
+
+$$
+F_{x,Ed,S} = \frac{F_{x,Ed}}{m} = \frac{12.6\,\mathrm{kN}}{2} = 6.3\,\mathrm{kN}
+$$
+
+**Couvre-joint sur l’âme : force dans l’un des 2**
+
+$$
+F_{z,Ed,S} = \frac{F_{z,Ed}}{m} = \frac{20.1\,\mathrm{kN}}{2} = 10.1\,\mathrm{kN}
+$$
+
+**Couvre-joint sur l’âme : les deux directions ensemble**
+
+$$
+\eta_S = \sqrt{\left(\frac{F_{x,Ed,S}}{F_{b,Rd,S,x}}\right)^{2} + \left(\frac{F_{z,Ed,S}}{F_{b,Rd,S,z}}\right)^{2}} = \sqrt{\left(\frac{6.3\,\mathrm{kN}}{100.9\,\mathrm{kN}}\right)^{2} + \left(\frac{10.1\,\mathrm{kN}}{98.4\,\mathrm{kN}}\right)^{2}} = 0.12
+$$
+
+**Âme de la colonne : pression latérale le long de la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 9\,\mathrm{mm} \\
+  &= 113.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Âme de la colonne : pression latérale perpendiculairement à la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 9\,\mathrm{mm} \\
+  &= 110.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Âme de la colonne : les deux directions ensemble**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{12.6\,\mathrm{kN}}{113.5\,\mathrm{kN}}\right)^{2} + \left(\frac{20.1\,\mathrm{kN}}{110.7\,\mathrm{kN}}\right)^{2}} = 0.213
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{1}{\eta_w} = \frac{1}{0.213} = 4.69 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Pression latérale – Soulèvement par le vent
+
+##### Sur l’aile tendue
+
+**Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{99.6\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 55\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 16.6\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{6} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{32550\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Couvre-joint extérieur : pression latérale le long de la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,L,x} &= 0.85 \cdot \frac{e_{1,L,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_L \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 151.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Couvre-joint extérieur : pression latérale perpendiculairement à la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,L,z} &= 0.85 \cdot \frac{e_{1,L,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_L \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 170.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Aile de la colonne : pression latérale le long de la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,f,x} &= 0.85 \cdot \frac{e_{1,f,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_f \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 189.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Aile de la colonne : pression latérale perpendiculairement à la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,f,z} &= 0.85 \cdot \frac{e_{1,f,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_f \\
+  &= 0.85 \cdot \frac{45\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 212.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Sur l’âme
+
+**Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{12.2\,\mathrm{kN}}{4} + \frac{2.4\,\mathrm{kNm} \cdot 25\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 12.9\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{20\,\mathrm{kN}}{4} + \frac{2.4\,\mathrm{kNm} \cdot 30\,\mathrm{mm}}{6100\,\mathrm{mm}^{2}} = 16.8\,\mathrm{kN}
+$$
+
+**Couvre-joint sur l’âme : pression latérale le long de la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,S,x} &= 0.85 \cdot \frac{e_{1,S,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_S \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 100.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Couvre-joint sur l’âme : pression latérale perpendiculairement à la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,S,z} &= 0.85 \cdot \frac{p_{1,S,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_S \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 98.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Couvre-joint sur l’âme : force dans l’un des 2**
+
+$$
+F_{x,Ed,S} = \frac{F_{x,Ed}}{m} = \frac{12.9\,\mathrm{kN}}{2} = 6.5\,\mathrm{kN}
+$$
+
+**Couvre-joint sur l’âme : force dans l’un des 2**
+
+$$
+F_{z,Ed,S} = \frac{F_{z,Ed}}{m} = \frac{16.8\,\mathrm{kN}}{2} = 8.4\,\mathrm{kN}
+$$
+
+**Couvre-joint sur l’âme : les deux directions ensemble**
+
+$$
+\eta_S = \sqrt{\left(\frac{F_{x,Ed,S}}{F_{b,Rd,S,x}}\right)^{2} + \left(\frac{F_{z,Ed,S}}{F_{b,Rd,S,z}}\right)^{2}} = \sqrt{\left(\frac{6.5\,\mathrm{kN}}{100.9\,\mathrm{kN}}\right)^{2} + \left(\frac{8.4\,\mathrm{kN}}{98.4\,\mathrm{kN}}\right)^{2}} = 0.107
+$$
+
+**Âme de la colonne : pression latérale le long de la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,x} &= 0.85 \cdot \frac{e_{1,w,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 9\,\mathrm{mm} \\
+  &= 113.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Âme de la colonne : pression latérale perpendiculairement à la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,w,z} &= 0.85 \cdot \frac{p_{1,w,z} - d_0 / 2}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_w \\
+  &= 0.85 \cdot \frac{50\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 9\,\mathrm{mm} \\
+  &= 110.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Âme de la colonne : les deux directions ensemble**
+
+$$
+\eta_w = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,w,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,w,z}}\right)^{2}} = \sqrt{\left(\frac{12.9\,\mathrm{kN}}{113.5\,\mathrm{kN}}\right)^{2} + \left(\frac{16.8\,\mathrm{kN}}{110.7\,\mathrm{kN}}\right)^{2}} = 0.19
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fb,\text{Wind hebt ab}} = \frac{1}{\eta_w} = \frac{1}{0.19} = 5.27 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : GZT (le degré de conformité le plus faible).
+
+### Rupture à travers les trous
+
+#### Rupture à travers les trous – GZT
+
+##### Sur l’aile tendue
+
+**Couvre-joint extérieur : Cisaillement à travers la file de trous**
+
+$$
+A_{v,L,v} = \left(l_{v,L,v} - n_{v,L,v} \cdot d_0\right) \cdot t_L = \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 1872\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint extérieur : Cisaillement à travers la file de trous** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,L,v} = \frac{0.9 \cdot f_u \cdot A_{v,L,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1872\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 396.9\,\mathrm{kN}
+$$
+
+**Couvre-joint extérieur : la section entière plastifie** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd,L,pl} = \frac{A_{L} \cdot f_y}{\gamma_{M1}} = \frac{2400\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 811.4\,\mathrm{kN}
+$$
+
+**Couvre-joint extérieur : Déchirure à travers les deux premiers boulons**
+
+$$
+\begin{aligned}
+  A_{t,L,net} &= \left(l_{t,L,net} - n_{t,L,net} \cdot d_0\right) \cdot t_L \\
+  &= \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} \\
+  &= 1872\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Couvre-joint extérieur : Déchirure à travers les deux premiers boulons** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,L,net} = \frac{0.9 \cdot f_u \cdot A_{t,L,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1872\,\mathrm{mm}^{2}}{1.25} = 687.4\,\mathrm{kN}
+$$
+
+**Couvre-joint extérieur : les bandes à côté des boulons s’arrachent**
+
+$$
+A_{t,L,b} = \left(l_{t,L,b} - n_{t,L,b} \cdot d_0\right) \cdot t_L = \left(90\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 816\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint extérieur : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,L,b} = l_{v,L,b} \cdot t_L = 320\,\mathrm{mm} \cdot 12\,\mathrm{mm} = 3840\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint extérieur : les bandes à côté des boulons s’arrachent** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,L,b} &= \frac{0.9 \cdot f_u \cdot A_{t,L,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,L,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 816\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3840\,\mathrm{mm}^{2}}{1.25} \\
+  &= 929.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Couvre-joint extérieur : la partie entre les boulons s’arrache**
+
+$$
+A_{t,L,m} = \left(l_{t,L,m} - n_{t,L,m} \cdot d_0\right) \cdot t_L = \left(110\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 1056\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint extérieur : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,L,m} = l_{v,L,m} \cdot t_L = 320\,\mathrm{mm} \cdot 12\,\mathrm{mm} = 3840\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint extérieur : la partie entre les boulons s’arrache** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,L,m} &= \frac{0.9 \cdot f_u \cdot A_{t,L,m} + \frac{f_y}{\sqrt{3}} \cdot A_{v,L,m}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1056\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3840\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1017.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Les deux ensemble, linéairement**
+
+$$
+\eta_{L,net} = \frac{V_{Ed}}{V_{Rd,L,v}} + \frac{N_{Ed}}{N_{Rd,L,net}} = \frac{10\,\mathrm{kN}}{396.9\,\mathrm{kN}} + \frac{126.1\,\mathrm{kN}}{687.4\,\mathrm{kN}} = 0.209
+$$
+
+**Aile de la colonne : Cisaillement à travers la file de trous**
+
+$$
+A_{v,f,v} = \left(l_{v,f,v} - n_{v,f,v} \cdot d_0\right) \cdot t_f = \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 2340\,\mathrm{mm}^{2}
+$$
+
+**Aile de la colonne : Cisaillement à travers la file de trous** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,f,v} = \frac{0.9 \cdot f_u \cdot A_{v,f,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2340\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 496.1\,\mathrm{kN}
+$$
+
+**Aile de la colonne : les bandes à côté des boulons s’arrachent**
+
+$$
+A_{t,f,b} = \left(l_{t,f,b} - n_{t,f,b} \cdot d_0\right) \cdot t_f = \left(90\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 1020\,\mathrm{mm}^{2}
+$$
+
+**Aile de la colonne : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,f,b} = l_{v,f,b} \cdot t_f = 320\,\mathrm{mm} \cdot 15\,\mathrm{mm} = 4800\,\mathrm{mm}^{2}
+$$
+
+**Aile de la colonne : les bandes à côté des boulons s’arrachent** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,f,b} &= \frac{0.9 \cdot f_u \cdot A_{t,f,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,f,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1020\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 4800\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1161.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Les deux ensemble, linéairement**
+
+$$
+\eta_{f,net} = \frac{V_{Ed}}{V_{Rd,f,v}} + \frac{N_{Ed}}{R_{Rd,f,b}} = \frac{10\,\mathrm{kN}}{496.1\,\mathrm{kN}} + \frac{126.1\,\mathrm{kN}}{1161.6\,\mathrm{kN}} = 0.129
+$$
+
+##### Sur l’âme
+
+**Couvre-joint sur l’âme : force dans l’un des 2**
+
+$$
+F_{V,Ed,S} = \frac{V_{Ed}}{m} = \frac{20\,\mathrm{kN}}{2} = 10\,\mathrm{kN}
+$$
+
+**Couvre-joint sur l’âme : Cisaillement à travers la file de trous**
+
+$$
+A_{v,S,v} = \left(l_{v,S,v} - n_{v,S,v} \cdot d_0\right) \cdot t_S = \left(130\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 688\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint sur l’âme : Cisaillement à travers la file de trous** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,S,v} = \frac{0.9 \cdot f_u \cdot A_{v,S,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 688\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 145.9\,\mathrm{kN}
+$$
+
+**Couvre-joint sur l’âme : un bloc s’arrache, sous V**
+
+$$
+A_{t,S,b} = \left(l_{t,S,b} - n_{t,S,b} \cdot d_0\right) \cdot t_S = \left(100\,\mathrm{mm} - 1.5 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 536\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint sur l’âme : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,S,b} = l_{v,S,b} \cdot t_S = 90\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 720\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint sur l’âme : un bloc s’arrache, sous V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,S,b} &= \frac{0.9 \cdot f_u \cdot A_{t,S,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,S,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 536\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 720\,\mathrm{mm}^{2}}{1.25} \\
+  &= 314.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Couvre-joint sur l’âme : module de résistance sans les trous, les 2 ensemble**
+
+$$
+W_{net} = 37.9\,\mathrm{cm}^{3}
+$$
+
+**Couvre-joint sur l’âme : flexion dans la file de trous** *(par défaut)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 37.9\,\mathrm{cm}^{3}}{1.25} = 13.9\,\mathrm{kNm}
+$$
+
+**Âme de la colonne : Cisaillement à travers la file de trous**
+
+$$
+A_{v,w,v} = \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w = \left(170\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 9\,\mathrm{mm} = 1134\,\mathrm{mm}^{2}
+$$
+
+**Âme de la colonne : Cisaillement à travers la file de trous** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1134\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 240.4\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{net,\text{GZT}} = \frac{M_{Rd,net}}{M_{Ed}} = \frac{13.9\,\mathrm{kNm}}{3.07\,\mathrm{kNm}} = 4.52 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Rupture à travers les trous – Soulèvement par le vent
+
+##### Sur l’aile tendue
+
+**Couvre-joint extérieur : la section entière plastifie** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd,L,pl} = \frac{A_{L} \cdot f_y}{\gamma_{M1}} = \frac{2400\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 811.4\,\mathrm{kN}
+$$
+
+**Couvre-joint extérieur : Déchirure à travers les deux premiers boulons**
+
+$$
+\begin{aligned}
+  A_{t,L,net} &= \left(l_{t,L,net} - n_{t,L,net} \cdot d_0\right) \cdot t_L \\
+  &= \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} \\
+  &= 1872\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Couvre-joint extérieur : Déchirure à travers les deux premiers boulons** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,L,net} = \frac{0.9 \cdot f_u \cdot A_{t,L,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1872\,\mathrm{mm}^{2}}{1.25} = 687.4\,\mathrm{kN}
+$$
+
+**Couvre-joint extérieur : les bandes à côté des boulons s’arrachent**
+
+$$
+A_{t,L,b} = \left(l_{t,L,b} - n_{t,L,b} \cdot d_0\right) \cdot t_L = \left(90\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 816\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint extérieur : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,L,b} = l_{v,L,b} \cdot t_L = 320\,\mathrm{mm} \cdot 12\,\mathrm{mm} = 3840\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint extérieur : les bandes à côté des boulons s’arrachent** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,L,b} &= \frac{0.9 \cdot f_u \cdot A_{t,L,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,L,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 816\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3840\,\mathrm{mm}^{2}}{1.25} \\
+  &= 929.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Couvre-joint extérieur : la partie entre les boulons s’arrache**
+
+$$
+A_{t,L,m} = \left(l_{t,L,m} - n_{t,L,m} \cdot d_0\right) \cdot t_L = \left(110\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm} = 1056\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint extérieur : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,L,m} = l_{v,L,m} \cdot t_L = 320\,\mathrm{mm} \cdot 12\,\mathrm{mm} = 3840\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint extérieur : la partie entre les boulons s’arrache** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,L,m} &= \frac{0.9 \cdot f_u \cdot A_{t,L,m} + \frac{f_y}{\sqrt{3}} \cdot A_{v,L,m}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1056\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 3840\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1017.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Aile de la colonne : les bandes à côté des boulons s’arrachent**
+
+$$
+A_{t,f,b} = \left(l_{t,f,b} - n_{t,f,b} \cdot d_0\right) \cdot t_f = \left(90\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 1020\,\mathrm{mm}^{2}
+$$
+
+**Aile de la colonne : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,f,b} = l_{v,f,b} \cdot t_f = 320\,\mathrm{mm} \cdot 15\,\mathrm{mm} = 4800\,\mathrm{mm}^{2}
+$$
+
+**Aile de la colonne : les bandes à côté des boulons s’arrachent** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,f,b} &= \frac{0.9 \cdot f_u \cdot A_{t,f,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,f,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1020\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 4800\,\mathrm{mm}^{2}}{1.25} \\
+  &= 1161.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Sur l’âme
+
+**Couvre-joint sur l’âme : force dans l’un des 2**
+
+$$
+F_{V,Ed,S} = \frac{V_{Ed}}{m} = \frac{20\,\mathrm{kN}}{2} = 10\,\mathrm{kN}
+$$
+
+**Couvre-joint sur l’âme : Cisaillement à travers la file de trous**
+
+$$
+A_{v,S,v} = \left(l_{v,S,v} - n_{v,S,v} \cdot d_0\right) \cdot t_S = \left(130\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 688\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint sur l’âme : Cisaillement à travers la file de trous** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,S,v} = \frac{0.9 \cdot f_u \cdot A_{v,S,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 688\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 145.9\,\mathrm{kN}
+$$
+
+**Couvre-joint sur l’âme : un bloc s’arrache, sous V**
+
+$$
+A_{t,S,b} = \left(l_{t,S,b} - n_{t,S,b} \cdot d_0\right) \cdot t_S = \left(100\,\mathrm{mm} - 1.5 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 536\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint sur l’âme : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,S,b} = l_{v,S,b} \cdot t_S = 90\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 720\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint sur l’âme : un bloc s’arrache, sous V** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,S,b} &= \frac{0.9 \cdot f_u \cdot A_{t,S,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,S,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 536\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 720\,\mathrm{mm}^{2}}{1.25} \\
+  &= 314.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Couvre-joint sur l’âme : force dans l’un des 2**
+
+$$
+F_{N,Ed,S} = \frac{N_{Ed}}{m} = \frac{12.2\,\mathrm{kN}}{2} = 6.1\,\mathrm{kN}
+$$
+
+**Couvre-joint sur l’âme : un bloc s’arrache, sous traction**
+
+$$
+A_{t,S,N} = \left(l_{t,S,N} - n_{t,S,N} \cdot d_0\right) \cdot t_S = \left(50\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 224\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint sur l’âme : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,S,N} = l_{v,S,N} \cdot t_S = 200\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 1600\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint sur l’âme : un bloc s’arrache, sous traction** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,S,N} &= \frac{0.9 \cdot f_u \cdot A_{t,S,N} + \frac{f_y}{\sqrt{3}} \cdot A_{v,S,N}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 224\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1600\,\mathrm{mm}^{2}}{1.25} \\
+  &= 344.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Les deux ensemble, linéairement**
+
+$$
+\eta_{S,net} = \frac{F_{V,Ed,S}}{V_{Rd,S,v}} + \frac{F_{N,Ed,S}}{R_{Rd,S,N}} = \frac{10\,\mathrm{kN}}{145.9\,\mathrm{kN}} + \frac{6.1\,\mathrm{kN}}{344.6\,\mathrm{kN}} = 0.086
+$$
+
+**Couvre-joint sur l’âme : aire sans les trous, les 2 ensemble**
+
+$$
+A_{net} = 1376\,\mathrm{mm}^{2}
+$$
+
+**Couvre-joint sur l’âme : traction dans la file de trous** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,net} = \frac{0.9 \cdot f_u \cdot A_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1376\,\mathrm{mm}^{2}}{1.25} = 505.3\,\mathrm{kN}
+$$
+
+**Couvre-joint sur l’âme : module de résistance sans les trous, les 2 ensemble**
+
+$$
+W_{net} = 37.9\,\mathrm{cm}^{3}
+$$
+
+**Couvre-joint sur l’âme : flexion dans la file de trous** *(par défaut)*
+
+$$
+M_{Rd,net} = \frac{0.9 \cdot f_u \cdot W_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 37.9\,\mathrm{cm}^{3}}{1.25} = 13.9\,\mathrm{kNm}
+$$
+
+**Les deux ensemble, linéairement**
+
+$$
+\eta_{S,M} = \frac{N_{Ed}}{N_{Rd,net}} + \frac{M_{Ed}}{M_{Rd,net}} = \frac{12.2\,\mathrm{kN}}{505.3\,\mathrm{kN}} + \frac{2.4\,\mathrm{kNm}}{13.9\,\mathrm{kNm}} = 0.197
+$$
+
+**Âme de la colonne : Cisaillement à travers la file de trous**
+
+$$
+A_{v,w,v} = \left(l_{v,w,v} - n_{v,w,v} \cdot d_0\right) \cdot t_w = \left(170\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 9\,\mathrm{mm} = 1134\,\mathrm{mm}^{2}
+$$
+
+**Âme de la colonne : Cisaillement à travers la file de trous** *(SIA 263:2013, 6.2.4.3, (82))*
+
+$$
+V_{Rd,w,v} = \frac{0.9 \cdot f_u \cdot A_{v,w,v}}{\sqrt{3} \cdot \gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1134\,\mathrm{mm}^{2}}{\sqrt{3} \cdot 1.25} = 240.4\,\mathrm{kN}
+$$
+
+**Âme de la colonne : un bloc s’arrache, sous traction**
+
+$$
+A_{t,w,N} = \left(l_{t,w,N} - n_{t,w,N} \cdot d_0\right) \cdot t_w = \left(50\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 9\,\mathrm{mm} = 252\,\mathrm{mm}^{2}
+$$
+
+**Âme de la colonne : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,w,N} = l_{v,w,N} \cdot t_w = 200\,\mathrm{mm} \cdot 9\,\mathrm{mm} = 1800\,\mathrm{mm}^{2}
+$$
+
+**Âme de la colonne : un bloc s’arrache, sous traction** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,w,N} &= \frac{0.9 \cdot f_u \cdot A_{t,w,N} + \frac{f_y}{\sqrt{3}} \cdot A_{v,w,N}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 252\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1800\,\mathrm{mm}^{2}}{1.25} \\
+  &= 387.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Les deux ensemble, linéairement**
+
+$$
+\eta_{w,net} = \frac{V_{Ed}}{V_{Rd,w,v}} + \frac{N_{Ed}}{R_{Rd,w,N}} = \frac{20\,\mathrm{kN}}{240.4\,\mathrm{kN}} + \frac{12.2\,\mathrm{kN}}{387.7\,\mathrm{kN}} = 0.115
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{net,\text{Wind hebt ab}} = \frac{1}{\eta_{S,M}} = \frac{1}{0.197} = 5.07 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : GZT (le degré de conformité le plus faible).
+
+### Contrainte dans la tôle
+
+#### Contrainte dans la tôle – GZT
+
+##### Dans les deux couvre-joints sur l’âme
+
+**Contrainte normale maximale dans la tôle**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_S} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_S\right)^{2}} = \frac{0\,\mathrm{kN}}{16\,\mathrm{mm} \cdot 130\,\mathrm{mm}} + \frac{6 \cdot 1.67\,\mathrm{kNm}}{16\,\mathrm{mm} \cdot \left(130\,\mathrm{mm}\right)^{2}} = 37.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de cisaillement dans la tôle, uniformément répartie**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_S} = \frac{20\,\mathrm{kN}}{16\,\mathrm{mm} \cdot 130\,\mathrm{mm}} = 9.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(37.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(9.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 40.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 40.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### Dans le couvre-joint extérieur
+
+**Contrainte normale maximale dans la tôle**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot b_L} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_L\right)^{2}} = \frac{126.1\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de cisaillement dans la tôle, uniformément répartie**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_L} = \frac{10\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 4.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(52.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(4.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 53\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 53\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{53\,\mathrm{N}/\mathrm{mm}^{2}} = 6.38 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Contrainte dans la tôle – Soulèvement par le vent
+
+##### Dans les deux couvre-joints sur l’âme
+
+**Contrainte normale maximale dans la tôle**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_S} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_S\right)^{2}} = \frac{12.2\,\mathrm{kN}}{16\,\mathrm{mm} \cdot 130\,\mathrm{mm}} + \frac{6 \cdot 1\,\mathrm{kNm}}{16\,\mathrm{mm} \cdot \left(130\,\mathrm{mm}\right)^{2}} = 28.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de cisaillement dans la tôle, uniformément répartie**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_S} = \frac{20\,\mathrm{kN}}{16\,\mathrm{mm} \cdot 130\,\mathrm{mm}} = 9.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(28.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(9.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 32.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 32.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{sig,\text{Wind hebt ab}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{32.7\,\mathrm{N}/\mathrm{mm}^{2}} = 10.34 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : GZT (le degré de conformité le plus faible).
+
+### Traction dans l’aile au joint
+
+#### Traction dans l’aile au joint – GZT
+
+**Moment au trou le plus éloigné, au plus**
+
+$$
+M_{a,Ed} = M_{Ed} + V_{Ed} \cdot x_a = 25\,\mathrm{kNm} + 20\,\mathrm{kN} \cdot 160\,\mathrm{mm} = 28.2\,\mathrm{kNm}
+$$
+
+**Force dans l’aile tendue** *(par défaut)*
+
+$$
+F_{f,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} = \frac{\left(1 - 0.067\right) \cdot 28.2\,\mathrm{kNm}}{185\,\mathrm{mm}} = 142.2\,\mathrm{kN}
+$$
+
+**L’aile entière plastifie** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{f,Rd} = \frac{b \cdot t_f \cdot f_y}{\gamma_{M1}} = \frac{200\,\mathrm{mm} \cdot 15\,\mathrm{mm} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 1014.3\,\mathrm{kN}
+$$
+
+**Aile sans les trous**
+
+$$
+A_{f,net} = \left(b - n_L \cdot d_0\right) \cdot t_f = \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 2340\,\mathrm{mm}^{2}
+$$
+
+**L’aile se déchire à travers les trous** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{f,net,Rd} = \frac{0.9 \cdot f_u \cdot A_{f,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2340\,\mathrm{mm}^{2}}{1.25} = 859.2\,\mathrm{kN}
+$$
+
+**Force dans l’aile contre résistance**
+
+$$
+F_{f,Ed} = 142.2\,\mathrm{kN} \quad \le \quad N_{f,net,Rd} = 859.2\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Nf,\text{GZT}} = \frac{N_{f,net,Rd}}{F_{f,Ed}} = \frac{859.2\,\mathrm{kN}}{142.2\,\mathrm{kN}} = 6.04 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Traction dans l’aile au joint – Soulèvement par le vent
+
+**Moment au trou le plus éloigné, au plus**
+
+$$
+M_{a,Ed} = M_{Ed} + V_{Ed} \cdot x_a = 15\,\mathrm{kNm} + 20\,\mathrm{kN} \cdot 160\,\mathrm{mm} = 18.2\,\mathrm{kNm}
+$$
+
+**Force dans l’aile tendue** *(par défaut)*
+
+$$
+\begin{aligned}
+  F_{f,Ed} &= \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} + \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2} \\
+  &= \frac{\left(1 - 0.067\right) \cdot 18.2\,\mathrm{kNm}}{185\,\mathrm{mm}} + \frac{\left(1 - 0.203\right) \cdot 60\,\mathrm{kN}}{2} \\
+  &= 115.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**L’aile entière plastifie** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{f,Rd} = \frac{b \cdot t_f \cdot f_y}{\gamma_{M1}} = \frac{200\,\mathrm{mm} \cdot 15\,\mathrm{mm} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 1014.3\,\mathrm{kN}
+$$
+
+**Aile sans les trous**
+
+$$
+A_{f,net} = \left(b - n_L \cdot d_0\right) \cdot t_f = \left(200\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm} = 2340\,\mathrm{mm}^{2}
+$$
+
+**L’aile se déchire à travers les trous** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{f,net,Rd} = \frac{0.9 \cdot f_u \cdot A_{f,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2340\,\mathrm{mm}^{2}}{1.25} = 859.2\,\mathrm{kN}
+$$
+
+**Force dans l’aile contre résistance**
+
+$$
+F_{f,Ed} = 115.7\,\mathrm{kN} \quad \le \quad N_{f,net,Rd} = 859.2\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Nf,\text{Wind hebt ab}} = \frac{N_{f,net,Rd}}{F_{f,Ed}} = \frac{859.2\,\mathrm{kN}}{115.7\,\mathrm{kN}} = 7.43 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : GZT (le degré de conformité le plus faible).
+
+### Compression dans les couvre-joints
+
+#### Compression dans les couvre-joints – GZT
+
+##### Dans le couvre-joint extérieur
+
+**Force dans l’aile comprimée** *(par défaut)*
+
+$$
+F_{D,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{Ed}}{z} = \frac{\left(1 - 0.067\right) \cdot 25\,\mathrm{kNm}}{185\,\mathrm{mm}} = 126.1\,\mathrm{kN}
+$$
+
+**Contrainte de compression dans le couvre-joint**
+
+$$
+\sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{126.1\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Élancement réduit entre les boulons** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.302
+$$
+
+**Réduction selon la courbe de flambage c** *(SIA 263:2013, 4.5.1.4, (8); tableau 8)*
+
+$$
+\chi_{L} = 0.948
+$$
+
+**Contrainte de compression à laquelle il flambe** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{L,Rd} = \chi_{L} \cdot f_{yd} = 0.948 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de compression contre contrainte de flambage**
+
+$$
+\sigma_{L,Ed} = 52.5\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{L,Rd} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### Dans les couvre-joints sur l’âme
+
+**Plus grande contrainte de compression dans les deux couvre-joints**
+
+$$
+\begin{aligned}
+  \sigma_{S,Ed} &= \frac{N_{w,Ed}}{n_S \cdot t_{S} \cdot h_{S}} + \frac{6 \cdot M_{w,Ed}}{n_S \cdot t_{S} \cdot \left(h_{S}\right)^{2}} \\
+  &= \frac{0\,\mathrm{kN}}{2 \cdot 8\,\mathrm{mm} \cdot 130\,\mathrm{mm}} + \frac{6 \cdot 1.67\,\mathrm{kNm}}{2 \cdot 8\,\mathrm{mm} \cdot \left(130\,\mathrm{mm}\right)^{2}} \\
+  &= 37.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Élancement réduit entre les boulons** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.453
+$$
+
+**Réduction selon la courbe de flambage c** *(SIA 263:2013, 4.5.1.4, (8); tableau 8)*
+
+$$
+\chi_{S} = 0.869
+$$
+
+**Contrainte de compression à laquelle il flambe** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{S,Rd} = \chi_{S} \cdot f_{yd} = 0.869 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de compression contre contrainte de flambage**
+
+$$
+\sigma_{S,Ed} = 37.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{S,Rd} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{NL,\text{GZT}} = \frac{\sigma_{L,Rd}}{\sigma_{L,Ed}} = \frac{320.5\,\mathrm{N}/\mathrm{mm}^{2}}{52.5\,\mathrm{N}/\mathrm{mm}^{2}} = 6.10 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Compression dans les couvre-joints – Soulèvement par le vent
+
+##### Dans le couvre-joint extérieur
+
+**Force dans l’aile comprimée** *(par défaut)*
+
+$$
+\begin{aligned}
+  F_{D,Ed} &= \frac{\left(1 - \kappa_M\right) \cdot M_{Ed}}{z} - \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2} \\
+  &= \frac{\left(1 - 0.067\right) \cdot 15\,\mathrm{kNm}}{185\,\mathrm{mm}} - \frac{\left(1 - 0.203\right) \cdot 60\,\mathrm{kN}}{2} \\
+  &= 51.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Contrainte de compression dans le couvre-joint**
+
+$$
+\sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{51.7\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 21.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Élancement réduit entre les boulons** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.302
+$$
+
+**Réduction selon la courbe de flambage c** *(SIA 263:2013, 4.5.1.4, (8); tableau 8)*
+
+$$
+\chi_{L} = 0.948
+$$
+
+**Contrainte de compression à laquelle il flambe** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{L,Rd} = \chi_{L} \cdot f_{yd} = 0.948 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de compression contre contrainte de flambage**
+
+$$
+\sigma_{L,Ed} = 21.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{L,Rd} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### Dans les couvre-joints sur l’âme
+
+**Plus grande contrainte de compression dans les deux couvre-joints**
+
+$$
+\begin{aligned}
+  \sigma_{S,Ed} &= \frac{N_{w,Ed}}{n_S \cdot t_{S} \cdot h_{S}} + \frac{6 \cdot M_{w,Ed}}{n_S \cdot t_{S} \cdot \left(h_{S}\right)^{2}} \\
+  &= \frac{0\,\mathrm{kN}}{2 \cdot 8\,\mathrm{mm} \cdot 130\,\mathrm{mm}} + \frac{6 \cdot 1\,\mathrm{kNm}}{2 \cdot 8\,\mathrm{mm} \cdot \left(130\,\mathrm{mm}\right)^{2}} \\
+  &= 22.3\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Élancement réduit entre les boulons** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.453
+$$
+
+**Réduction selon la courbe de flambage c** *(SIA 263:2013, 4.5.1.4, (8); tableau 8)*
+
+$$
+\chi_{S} = 0.869
+$$
+
+**Contrainte de compression à laquelle il flambe** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{S,Rd} = \chi_{S} \cdot f_{yd} = 0.869 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de compression contre contrainte de flambage**
+
+$$
+\sigma_{S,Ed} = 22.3\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{S,Rd} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{NL,\text{Wind hebt ab}} = \frac{\sigma_{S,Rd}}{\sigma_{S,Ed}} = \frac{293.7\,\mathrm{N}/\mathrm{mm}^{2}}{22.3\,\mathrm{N}/\mathrm{mm}^{2}} = 13.18 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : GZT (le degré de conformité le plus faible).
+
+### Contact au joint
+
+#### Contact au joint – GZT
+
+**Les pièces sont en contact sur la section entière** *(SIA 263:2013, 6.5.2.1)*
+
+$$
+N_{K,Rd} = A \cdot f_{yd} = 7808\,\mathrm{mm}^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 2639.9\,\mathrm{kN}
+$$
+
+**Les couvre-joints tiennent au moins cela transversalement, dans chaque direction** *(SIA 263:2013, 6.5.2.2)*
+
+$$
+V_{Q} = 0.025 \cdot N_{Ed} = 0.025 \cdot 800\,\mathrm{kN} = 20\,\mathrm{kN}
+$$
+
+**Compression au contact contre résistance**
+
+$$
+N_{Ed} = 800\,\mathrm{kN} \quad \le \quad N_{K,Rd} = 2639.9\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{NK,\text{GZT}} = \frac{N_{K,Rd}}{N_{Ed}} = \frac{2639.9\,\mathrm{kN}}{800\,\mathrm{kN}} = 3.30 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Contact au joint – Soulèvement par le vent
+
+Pas d’action → pas de vérification.
+
+Déterminant : GZT (le degré de conformité le plus faible).
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -19285,6 +20777,18 @@ $$
 e_S = \frac{g}{2} + e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2}
 $$
 
+**Longueur des couvre-joints sur l’aile**
+
+$$
+L_f = 2 \cdot \left(n_f - 1\right) \cdot p_1 + 4 \cdot e_1
+$$
+
+**Du milieu du joint au centre de gravité des boulons sur l’âme**
+
+$$
+e_S = e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2}
+$$
+
 ### Cisaillement des boulons
 
 **Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
@@ -20009,6 +21513,12 @@ $$
 A_{f,net} = \left(b - n_L \cdot d_0\right) \cdot t_f
 $$
 
+**Force dans l’aile tendue** *(par défaut)*
+
+$$
+F_{f,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{a,Ed}}{z} + \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2}
+$$
+
 ### Compression dans les couvre-joints
 
 **Contrainte de compression dans le couvre-joint**
@@ -20033,6 +21543,26 @@ $$
 
 $$
 \sigma_{S,Ed} = \frac{N_{w,Ed}}{n_S \cdot t_{S} \cdot h_{S}} + \frac{6 \cdot M_{w,Ed}}{n_S \cdot t_{S} \cdot \left(h_{S}\right)^{2}}
+$$
+
+**Force dans l’aile comprimée** *(par défaut)*
+
+$$
+F_{D,Ed} = \frac{\left(1 - \kappa_M\right) \cdot M_{Ed}}{z} - \frac{\left(1 - \kappa_N\right) \cdot N_{Ed}}{2}
+$$
+
+### Contact au joint
+
+**Les pièces sont en contact sur la section entière** *(SIA 263:2013, 6.5.2.1)*
+
+$$
+N_{K,Rd} = A \cdot f_{yd}
+$$
+
+**Les couvre-joints tiennent au moins cela transversalement, dans chaque direction** *(SIA 263:2013, 6.5.2.2)*
+
+$$
+V_{Q} = 0.025 \cdot N_{Ed}
 $$
 
 ### Fondation
@@ -21612,6 +23142,31 @@ $$
 | Traction dans l’aile au joint | GZT | $N_{f,net,Rd} = 416.5\,\mathrm{kN}$ | $F_{f,Ed} = 232.0\,\mathrm{kN}$ | $1.80$ |
 | Compression dans les couvre-joints | GZT | $\sigma_{L,Rd} = 314.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{L,Ed} = 112.9\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.78$ |
 
+### Colonne assemblée bout à bout par contact
+
+**Données de l’assemblage**
+
+$$
+t_L = 12\,\mathrm{mm} \qquad b_L = 200\,\mathrm{mm} \qquad t_S = 8\,\mathrm{mm} \qquad w = 110\,\mathrm{mm} \qquad p_1 = 60\,\mathrm{mm} \qquad p_z = 50\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $N_{Ed}\ [\mathrm{kN}]$ | Compression par contact [kN] | V dans les couvre-joints [kN] | $M_{Ed}\ [\mathrm{kNm}]$ | Traction dans l’aile [kN] | Compression dans l’aile [kN] | M dans les boulons sur l’âme [kNm] |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GZT | $-800.0$ | $800.0$ | $20.0$ | $25.0$ | $126.1$ | $126.1$ | $3.1$ |
+| Soulèvement par le vent | $60.0$ | $0.0$ | $20.0$ | $15.0$ | $99.6$ | $51.7$ | $2.4$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Cisaillement des boulons | GZT | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 23.0\,\mathrm{kN}$ | $4.10$ |
+| Pression latérale | GZT | $1 = 1$ | $\eta_w = 0.213$ | $4.69$ |
+| Rupture à travers les trous | GZT | $M_{Rd,net} = 13.90\,\mathrm{kNm}$ | $M_{Ed} = 3.07\,\mathrm{kNm}$ | $4.52$ |
+| Contrainte dans la tôle | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 53.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $6.38$ |
+| Traction dans l’aile au joint | GZT | $N_{f,net,Rd} = 859.2\,\mathrm{kN}$ | $F_{f,Ed} = 142.2\,\mathrm{kN}$ | $6.04$ |
+| Compression dans les couvre-joints | GZT | $\sigma_{L,Rd} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{L,Ed} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $6.10$ |
+| Contact au joint | GZT | $N_{K,Rd} = 2639.9\,\mathrm{kN}$ | $N_{Ed} = 800.0\,\mathrm{kN}$ | $3.30$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -22653,6 +24208,29 @@ Toutes les vérifications effectuées sont satisfaites.
 | Épaisseur des couvre-joints extérieurs sur l’aile | $t_L$ | $12$ | mm | Valeur par défaut |
 | Épaisseur d’un couvre-joint sur l’âme | $t_S$ | $8$ | mm | Valeur par défaut |
 | Distance entre les deux files sur l’aile, perpendiculairement à l’âme | $w$ | $90$ | mm | Valeur par défaut |
+| Largeur des couvre-joints extérieurs sur l’aile | $b_L$ | $200$ | mm | Valeur par défaut |
+| Distance à l’extrémité des couvre-joints et du profilé, sur l’âme aussi en haut et en bas | $e_1$ | $40$ | mm | Valeur par défaut |
+| Boulons en file sur l’âme, d’un côté du joint | $m_w$ | $2$ |  | Valeur par défaut |
+| Boulons en file sur l’aile, dans chacune des deux files d’un côté | $n_f$ | $3$ |  | Valeur par défaut |
+| Boulons superposés sur l’âme | $n_w$ | $2$ |  | Valeur par défaut |
+| Degré de conformité Cisaillement des boulons – GZT | $\alpha_{Fv,\text{GZT}}$ | $4.10$ |  | calculé |
+| Degré de conformité Cisaillement des boulons – Soulèvement par le vent | $\alpha_{Fv,\text{Wind hebt ab}}$ | $5.67$ |  | calculé |
+| Degré de conformité Contrainte dans la tôle – GZT | $\alpha_{sig,\text{GZT}}$ | $6.38$ |  | calculé |
+| Degré de conformité Contrainte dans la tôle – Soulèvement par le vent | $\alpha_{sig,\text{Wind hebt ab}}$ | $10.34$ |  | calculé |
+| Degré de conformité Traction dans l’aile au joint – GZT | $\alpha_{Nf,\text{GZT}}$ | $6.04$ |  | calculé |
+| Degré de conformité Traction dans l’aile au joint – Soulèvement par le vent | $\alpha_{Nf,\text{Wind hebt ab}}$ | $7.43$ |  | calculé |
+| Degré de conformité Contact au joint – GZT | $\alpha_{NK,\text{GZT}}$ | $3.30$ |  | calculé |
+| Degré de conformité Compression dans les couvre-joints – GZT | $\alpha_{NL,\text{GZT}}$ | $6.10$ |  | calculé |
+| Degré de conformité Compression dans les couvre-joints – Soulèvement par le vent | $\alpha_{NL,\text{Wind hebt ab}}$ | $13.18$ |  | calculé |
+| Degré de conformité Pression latérale – GZT | $\alpha_{Fb,\text{GZT}}$ | $4.69$ |  | calculé |
+| Degré de conformité Pression latérale – Soulèvement par le vent | $\alpha_{Fb,\text{Wind hebt ab}}$ | $5.27$ |  | calculé |
+| Degré de conformité Rupture à travers les trous – GZT | $\alpha_{net,\text{GZT}}$ | $4.52$ |  | calculé |
+| Degré de conformité Rupture à travers les trous – Soulèvement par le vent | $\alpha_{net,\text{Wind hebt ab}}$ | $5.07$ |  | calculé |
+| Entraxe des boulons en file, sur l’aile et sur l’âme | $p_1$ | $60$ | mm | Valeur par défaut |
+| Entraxe vertical des boulons sur l’âme | $p_z$ | $50$ | mm | Valeur par défaut |
+| Épaisseur des couvre-joints extérieurs sur l’aile | $t_L$ | $12$ | mm | Valeur par défaut |
+| Épaisseur d’un couvre-joint sur l’âme | $t_S$ | $8$ | mm | Valeur par défaut |
+| Distance entre les deux files sur l’aile, perpendiculairement à l’âme | $w$ | $110$ | mm | Valeur par défaut |
 | Entraxe entre elles, parallèlement au fil | $a_1$ | $85$ | mm | Valeur par défaut |
 | Entraxe des rangées perpendiculairement au fil | $a_2$ | $50$ | mm | Valeur par défaut |
 | Des premières broches au bois de bout | $a_3$ | $85$ | mm | Valeur par défaut |

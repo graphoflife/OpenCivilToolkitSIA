@@ -16,6 +16,10 @@ Schrauben dort neben der Mitte sitzen, bekommen sie dazu V · e_S. Das ist ein
 Gleichgewicht, wie es SIA 263:2013, 6.6.3.1 verlangt; ein Verfahren nennt die
 Norm nicht (nach Vorgabe, nicht nachgeschlagen).
 
+Stehen die Stücke aufeinander (:attr:`Stoss.kontakt`), geht der Druck durch die
+Fuge (6.5.2.1). Die Laschen tragen das ganze Moment, ohne dass der Druck es
+entlastet, und quer in jeder Richtung mindestens 2.5 % des Drucks (6.5.2.2).
+
 EINHEITEN:
 SI-Basis; N als Zug positiv.
 """
@@ -30,10 +34,16 @@ from opencivil.verbindungen.gruppe import Schnittkraefte
 
 NICHTS = Schnittkraefte(0.0, 0.0, 0.0)
 
+#: So viel vom Druck durch den Kontakt müssen die Laschen quer übernehmen können (6.5.2.2).
+QUER_ANTEIL = 0.025
+
 
 @dataclass(frozen=True)
 class Flansch:
     """Der Flansch des gestossenen Profils am äussersten Loch, wo noch keine Lasche hilft."""
+
+    stahl: str
+    """Die Rolle seines Stahls."""
 
     b: float
     t: float
@@ -71,7 +81,7 @@ class Druckblech:
 
 
 class Stosskraefte(NamedTuple):
-    """Was eine Kombination im Stoss bewirkt, N und Nm."""
+    """Was eine Kombination in den Laschen bewirkt, N und Nm -- den Druck im Kontakt nennt ``kontakt``."""
 
     N: float
     V: float
@@ -97,6 +107,9 @@ class Stosskraefte(NamedTuple):
     schnitte: Tuple[Schnittkraefte, ...]
     """Je :attr:`Stoss.schnitte`."""
 
+    kontakt: float = 0.0
+    """Der Druck, der von Stück zu Stück geht, als Betrag."""
+
 
 @dataclass(frozen=True)
 class Stoss:
@@ -120,17 +133,38 @@ class Stoss:
     schnitte: Tuple[Blechschnitt, ...]
     flansch: Flansch
     laschen: Tuple[Druckblech, ...]
+    kontakt: bool = False
+    """Ob der Druck durch die Fuge geht, statt durch die Laschen."""
+
+    A: float = 0.0
+    """Die Fläche des Profils, auf der es dann aufliegt."""
+
+    e_f: float = 0.0
+    """Von der Mitte des Stosses zum Schwerpunkt der Schrauben einer Seite des Flanschs."""
 
     def im_flansch(self, N: float, M: float) -> float:
         """Der Zug im gezogenen Flansch; mit ``-N`` der Druck im gedrückten."""
         return (1.0 - self.kappa_M) * abs(M) / self.z + (1.0 - self.kappa_N) * N / 2.0
 
     def wirkung(self, N: float, V: float, M: float) -> Stosskraefte:
+        durch_kontakt = -N if self.kontakt and N < 0.0 else 0.0
+        if durch_kontakt:
+            N, V = 0.0, max(abs(V), QUER_ANTEIL * durch_kontakt)
+        # Quer zum Steg halten die Laschen an den Flanschen, je zur Hälfte.
+        quer = QUER_ANTEIL * durch_kontakt / 2.0
         zug, druck = max(self.im_flansch(N, M), 0.0), max(self.im_flansch(-N, M), 0.0)
         mitte = Schnittkraefte(self.kappa_N * N, V, self.kappa_M * abs(M))
         steg = mitte._replace(M=mitte.M + abs(V) * self.e_S)
         aussen = max(self.im_flansch(N, abs(M) + abs(V) * self.flansch.x_a), 0.0)
         # Beide Flansche haben dieselben Schrauben: der gedrückte zählt nur, wo er mehr bekommt.
-        return Stosskraefte(N, V, M, zug, druck, aussen, mitte, steg, (
-            Schnittkraefte(zug, 0.0, 0.0) if zug else NICHTS,
-            Schnittkraefte(-druck, 0.0, 0.0) if druck > zug * (1.0 + 1e-9) else NICHTS, steg), (mitte,))
+        am_zug = Schnittkraefte(zug, quer, quer * self.e_f) if zug else NICHTS
+        am_druck = (Schnittkraefte(-druck, quer, quer * self.e_f)
+                    if druck > zug * (1.0 + 1e-9) or quer and not zug else NICHTS)
+        am_flansch = Schnittkraefte(max(zug, druck) / self.lagen, quer / self.lagen, 0.0) if quer else NICHTS
+        return Stosskraefte(N, V, M, zug, druck, aussen, mitte, steg, (am_zug, am_druck, steg),
+                            (mitte, am_flansch)[:len(self.schnitte)], durch_kontakt)
+
+    @property
+    def lagen(self) -> int:
+        """Auf wie viele Lagen Laschen sich die Kraft eines Flanschs verteilt."""
+        return self.laschen[0].n

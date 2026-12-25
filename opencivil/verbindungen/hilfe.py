@@ -78,6 +78,28 @@ KOMBINATIONEN_AM_HOLZ = {
 }
 
 
+#: Was ein Trägerstoss und ein Stützenstoss gleich haben.
+STOSS_ABSTAENDE = {
+    "zeilen": [
+        [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner "
+                                 "als die Mindestabstände: ein zu kleiner steht im Bild "
+                                 "rot")],
+        ["w", T("so gross, dass die Mutter neben der Ausrundung und den Laschen am Steg Platz hat")],
+        ["p_1", T("hintereinander, am Flansch und am Steg gleich")],
+        ["p_z", T("am Steg übereinander: je weiter auseinander, desto mehr Moment tragen sie")],
+        ["e_1", T("vom Loch zum Ende der Laschen und des Profils, am Steg auch nach oben und unten")],
+    ],
+}
+
+STOSS_AM_STEG = {
+    "zeilen": [
+        [T("Moment"), T("der Steg trägt je nach Profil 5 bis 20 % davon. Tragen nur die Flansche, werden "
+                        "ihre Laschen stärker und die Schrauben am Steg weniger")],
+        [T("Dicke"), T("üblich ist jede etwas dicker als der halbe Steg, mindestens 6 mm")],
+    ],
+}
+
+
 #: Was der gelenkige und der eingespannte Stützenfuss gleich haben: der Beton, und was V hält.
 FUSS_BETON = {
     "zeilen": [
@@ -361,17 +383,7 @@ HILFE: Dict[str, Dict[str, dict]] = {
                                  "das die Querkraft neben der Mitte des Stosses macht")],
             ],
         },
-        "abstaende": {
-            "zeilen": [
-                [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner "
-                                         "als die Mindestabstände: ein zu kleiner steht im Bild "
-                                         "rot")],
-                ["w", T("so gross, dass die Mutter neben der Ausrundung und den Laschen am Steg Platz hat")],
-                ["p_1", T("hintereinander, am Flansch und am Steg gleich")],
-                ["p_z", T("am Steg übereinander: je weiter auseinander, desto mehr Moment tragen sie")],
-                ["e_1", T("vom Loch zum Ende der Laschen und des Profils, am Steg auch nach oben und unten")],
-            ],
-        },
+        "abstaende": STOSS_ABSTAENDE,
         "am_flansch": {
             "zeilen": [
                 [T("Aussen und innen"), T("so scheren die Schrauben in zwei Fugen ab, und der Stoss wird kürzer. "
@@ -380,19 +392,54 @@ HILFE: Dict[str, Dict[str, dict]] = {
                                "mehr Fläche als er: die Löcher schwächen auch sie")],
             ],
         },
-        "am_steg": {
-            "zeilen": [
-                [T("Moment"), T("der Steg trägt je nach Profil 5 bis 20 % davon. Tragen nur die Flansche, werden "
-                                "ihre Laschen stärker und die Schrauben am Steg weniger")],
-                [T("Dicke"), T("üblich ist jede etwas dicker als der halbe Steg, mindestens 6 mm")],
-            ],
-        },
+        "am_steg": STOSS_AM_STEG,
         "kombinationen": {
             "zeilen": [
                 [T("Was"), T("je Kombination die Bemessungswerte in der Mitte des Stosses")],
                 ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
                 ["N", T("die Normalkraft im Träger, Zug ist positiv")],
                 ["M", T("das Moment; ob oben oder unten Zug ist, spielt keine Rolle")],
+            ],
+        },
+    },
+    "stuetzenstoss": {
+        "stuetze": {
+            "zeilen": [
+                [T("Stütze"), T("ein I-Profil, unter und über dem Stoss dasselbe")],
+                [T("Wo stossen"), T("gleich über einer Decke, wo die Stütze seitlich gehalten ist: dort biegt sie "
+                                    "sich beim Knicken am wenigsten")],
+            ],
+        },
+        "druck": {
+            "zeilen": [
+                [T("Durch Kontakt"), T("üblich: die Enden werden gesägt, und die Laschen bleiben kurz. Erlaubt nur "
+                                       "neben einem seitlich gehaltenen Punkt")],
+                [T("Durch die Laschen"), T("braucht keine ebenen Enden, aber viel mehr Schrauben: der ganze Druck "
+                                           "muss über die Fuge")],
+                [T("Zug"), T("geht immer durch die Laschen, etwa wenn der Wind abhebt")],
+            ],
+        },
+        "schrauben": {
+            "zeilen": [
+                [T("Am Flansch"), T("je Seite des Stosses zwei Reihen, eine auf jeder Seite des Stegs. Bei Kontakt "
+                                    "tragen sie nur das Moment und Zug")],
+                [T("Am Steg"), T("sie tragen die Querkraft und scheren immer in zwei Fugen ab")],
+            ],
+        },
+        "abstaende": STOSS_ABSTAENDE,
+        "am_flansch": {
+            "zeilen": [
+                [T("Dicke"), T("bei Kontakt meist so dick wie der halbe Flansch, mindestens 8 mm. Geht der Druck "
+                               "durch die Laschen, zusammen etwa so stark wie der Flansch")],
+            ],
+        },
+        "am_steg": STOSS_AM_STEG,
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte in der Mitte des Stosses")],
+                ["N", T("die Normalkraft in der Stütze: Druck ist negativ, etwa −800")],
+                ["V", T("die Querkraft; bei Kontakt zählen mindestens 2.5 % des Drucks")],
+                ["M", T("das Moment um die starke Achse, mit dem Anteil aus der Verformung (Theorie 2. Ordnung)")],
             ],
         },
     },

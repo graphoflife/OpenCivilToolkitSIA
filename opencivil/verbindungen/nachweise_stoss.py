@@ -34,7 +34,10 @@ from opencivil.verbindungen.nachweise import (
     NICHTS, OHNE, REFERENZ_FLIESSEN, REFERENZ_NETTOZUG, Abscheren, Ausnuetzung, Blechspannung, Lochleibung,
     Lochriss, Verbindungsnachweis, massgebend,
 )
-from opencivil.verbindungen.stoss import Druckblech, Stoss, Stosskraefte
+from opencivil.verbindungen.stoss import QUER_ANTEIL, Druckblech, Stoss, Stosskraefte
+
+REFERENZ_KONTAKT = "SIA 263:2013, 6.5.2.1"
+REFERENZ_QUER = "SIA 263:2013, 6.5.2.2"
 
 
 def flanschkraft_schreiben(p: Protokoll, w: Zwischenwerte, stoss: Stoss, M: Wert, N_si: float, *,
@@ -65,6 +68,8 @@ class Flanschzug(Verbindungsnachweis):
         f, s = stoss.flansch, wirkung
         if max(abs(s.N), abs(s.V), abs(s.M)) <= NICHTS:
             return OHNE
+        if s.zug_aussen <= NICHTS and s.kontakt:
+            return OHNE
         if s.zug_aussen <= NICHTS:
             return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=T("Beide Flansche sind gedrückt."))
         M = w.moment("M_a", "M_{a,Ed}", abs(s.M) + abs(s.V) * f.x_a)
@@ -73,8 +78,8 @@ class Flanschzug(Verbindungsnachweis):
                   "x": w.laenge("x_a", "x_a", f.x_a, stellen=0)},
                  titel=T("Moment am äussersten Loch, höchstens"), name="Moment am äussersten Loch eines Stosses")
         F = flanschkraft_schreiben(p, w, stoss, M, s.N, kurz="f", titel=T("Kraft im gezogenen Flansch"))
-        f_y, f_u = e["f_y_traeger"], e["f_u_traeger"]
-        g_1, g_2 = e["gamma_M1_traeger"], e["gamma_M2_traeger"]
+        f_y, f_u = e[f"f_y_{f.stahl}"], e[f"f_u_{f.stahl}"]
+        g_1, g_2 = e[f"gamma_M1_{f.stahl}"], e[f"gamma_M2_{f.stahl}"]
         b_f, t_f = w.laenge("b", "b", f.b, stellen=0), w.laenge("t_f", "t_f", f.t)
         voll = w.kraft("N_f_Rd", "N_{f,Rd}", f.A * f_y.groesse.si / g_1.groesse.si)
         p.formel(voll, r"\frac{@b \cdot @t \cdot @f}{@g}", {"b": b_f, "t": t_f, "f": f_y, "g": g_1},
@@ -172,8 +177,33 @@ class Laschendruck(Verbindungsnachweis):
         return v
 
 
-#: Nur hier.
-EIGENE = (Flanschzug, Laschendruck)
+class Kontakt(Verbindungsnachweis):
+    """Der Druck, der in der Fuge von Stück zu Stück geht, und was die Laschen dabei quer halten."""
 
-#: Alle Nachweise eines Stosses, in der Folge ihrer Herleitung.
-NACHWEISE = (Abscheren, Lochleibung, Lochriss, Blechspannung, *EIGENE)
+    THEMA = T("Kontakt in der Fuge")
+    ART = "NK"
+    FELD = "kontakt"
+
+    def fall(self, e, p, w, b, wirkung: Stosskraefte) -> Fallausgang:
+        if not wirkung.kontakt:
+            return OHNE
+        stoss: Stoss = b.bausteine
+        N, f_yd = w.kraft("N_Ed", "N_{Ed}", wirkung.kontakt), e[f"f_yd_{stoss.flansch.stahl}"]
+        R = w.kraft("N_K_Rd", "N_{K,Rd}", stoss.A * f_yd.groesse.si)
+        p.formel(R, r"@A \cdot @f", {"A": w.flaeche("A", "A", stoss.A), "f": f_yd},
+                 titel=T("Die Stücke liegen mit dem ganzen Querschnitt auf"), referenz=REFERENZ_KONTAKT,
+                 name="Kontakt in einem Stoss")
+        Q = w.kraft("V_Q", "V_{Q}", QUER_ANTEIL * wirkung.kontakt)
+        p.formel(Q, r"0.025 \cdot @N", {"N": N},
+                 titel=T("So viel halten die Laschen quer mindestens, in jeder Richtung"), referenz=REFERENZ_QUER,
+                 name="Querkraft eines Kontaktstosses")
+        v = Vergleich(N, R)
+        v.bedingung(p, T("Druck in der Fuge gegen Widerstand"))
+        return Fallausgang(ausgang=v)
+
+
+#: Nur hier.
+EIGENE = (Flanschzug, Laschendruck, Kontakt)
+
+#: Alle Nachweise eines Stosses ohne Kontakt, in der Folge ihrer Herleitung.
+NACHWEISE = (Abscheren, Lochleibung, Lochriss, Blechspannung, Flanschzug, Laschendruck)

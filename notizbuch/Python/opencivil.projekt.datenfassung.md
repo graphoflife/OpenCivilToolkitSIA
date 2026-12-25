@@ -1,5 +1,5 @@
 ---
-erzeugt: 163f00ddbbc6
+erzeugt: d2d688c9ef5b
 art: modul
 tags: [modul]
 ---
@@ -470,6 +470,15 @@ def traegerstoss(roh: Any) -> Tuple[Any, List[str]]
 
 Der Uebergang zum Traegerstoss mit Laschen (2026-12-25): eine Verbindung
 hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
+
+### stuetzenstoss
+
+```python
+def stuetzenstoss(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum Stuetzenstoss (2026-12-25): eine Verbindung hat einen Teil
+fuer eine Art mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung
 

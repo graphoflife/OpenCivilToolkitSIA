@@ -1,5 +1,5 @@
 ---
-erzeugt: b2612af9d222
+erzeugt: 810724f21b19
 art: modul
 tags: [modul]
 ---
@@ -114,6 +114,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]

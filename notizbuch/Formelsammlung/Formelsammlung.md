@@ -1,5 +1,5 @@
 ---
-erzeugt: 16263c594952
+erzeugt: 00f567059b92
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -93,6 +93,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kehlnaht am Flansch]] · 6
 - [[Zug im Flansch am Stoss]] · 6
 - [[Druck in den Laschen]] · 6
+- [[Kontakt in der Fuge]] · 3
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 - [[Nähte der Rippen]] · 6
@@ -598,6 +599,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Knickwiderstand einer Verbundstütze]] · $N_{K,z,Rd}$
 - [[Knickwiderstand eines Holzstabs]] · $N_{K,z,Rd}$
 - [[Kohäsion für örtliches Abscheren]] · $c^{*}$
+- [[Kontakt in einem Stoss]] · $N_{K,Rd}$
 - [[Kopplung am Pfahlkopf]] · $K_{HM}$
 - [[Kraft der Bewehrung]] · $n_s$
 - [[Kraft einer Schraube]] · $F_{v,Ed}$
@@ -754,6 +756,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querkraft an einem Kontaktstoss]] · $V_{w,Ed}$
 - [[Querkraft der Wände neben geneigten Spanngliedern]] · $V_{z,w}$
 - [[Querkraft durch den Schnitt in der Platte]] · $V_{d,red}$
+- [[Querkraft eines Kontaktstosses]] · $V_{Q}$
 - [[Querkraft für die Durchstanzbewehrung]] · $V_{d,s}$
 - [[Querkraft je Länge einer Naht]] · $q_{V,Ed}$
 - [[Querkraft über die Federn der Wände]]
@@ -1085,7 +1088,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-271 von 904 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+271 von 906 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]

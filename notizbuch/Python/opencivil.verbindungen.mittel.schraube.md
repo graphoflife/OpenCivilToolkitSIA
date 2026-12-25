@@ -1,5 +1,5 @@
 ---
-erzeugt: fefe66723bc8
+erzeugt: 759564b10f54
 art: modul
 tags: [modul]
 ---
@@ -296,6 +296,7 @@ steht an ihren Zeichen, `titel` nennt Bauteil und Richtung.
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
+- [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.mittel.anker]]

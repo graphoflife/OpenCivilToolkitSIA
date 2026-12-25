@@ -3372,4 +3372,103 @@ SAETZE: Dict[str, str] = {
         (
             "du trou à l’extrémité [Lasche:des] et [Profil:du], sur [Steg:le] aussi vers le haut "
             "et le bas"),
+    "Blick auf den Flansch": "[Ansicht:Sg] sur [Flansch:le]",
+    (
+        "Das Rutschen im Spiel der Löcher: die Stütze knickt am Stoss etwas ab. Wo das stört, "
+        "braucht es vorgespannte Schrauben, die nicht gleiten."):
+        (
+            "Le jeu des trous : [Stütze:le] fait un léger pli au joint. Là où cela gêne, il faut "
+            "des [Schraube:pl] précontraints, qui ne glissent pas."),
+    (
+        "Die Laschen tragen das ganze Moment, als gäbe es keinen Druck, der es entlastet. Quer "
+        "halten sie in jeder Richtung mindestens 2.5 % des Drucks."):
+        (
+            "[Lasche:Les] portent tout [Moment:le], comme s’il n’y avait pas de compression pour "
+            "le soulager. Transversalement, ils tiennent dans chaque direction au moins 2.5 % de "
+            "la compression."),
+    "Die Stücke liegen mit dem ganzen Querschnitt auf":
+        "Les pièces sont en contact sur [Querschnitt:le] entière",
+    (
+        "Die Stücke sind eben gesägt und stehen aufeinander: die Laschen halten Moment, Zug und "
+        "Querkraft"):
+        (
+            "Les pièces sont sciées à plat et posées l’une sur l’autre : [Lasche:les] tiennent "
+            "[Moment:sg], traction et [Querkraft:sg]"),
+    "Druck durch Kontakt [kN]": "Compression par contact [kN]",
+    (
+        "Druck geht durch die Fuge, von Stück zu Stück. Das ist nur dort erlaubt, wo die Stütze "
+        "gleich neben dem Stoss seitlich gehalten ist, und mit ebenen Enden."):
+        (
+            "La compression passe par les faces en contact, d’une pièce à l’autre. Cela n’est "
+            "permis que là où [Stütze:le] est tenue latéralement tout près du joint, et avec des "
+            "extrémités planes."),
+    "Druck in der Fuge gegen Widerstand": "Compression au contact contre [Widerstand:sg]",
+    "Durch Kontakt": "Par contact",
+    "Durch die Laschen": "Par [Lasche:les]",
+    "Fuge zwischen den beiden Stücken": "Intervalle entre les deux pièces",
+    "Kontakt in der Fuge": "Contact au joint",
+    (
+        "Ob die Enden eben genug sind und sich beim Bauen nicht verschieben: das gehört in die "
+        "Pläne und in die Kontrolle."):
+        (
+            "Si les extrémités sont assez planes et ne se déplacent pas au montage : cela relève "
+            "des plans et du contrôle."),
+    "So viel halten die Laschen quer mindestens, in jeder Richtung":
+        "[Lasche:Les] tiennent au moins cela transversalement, dans chaque direction",
+    "V in den Laschen [kN]": "V dans [Lasche:les] [kN]",
+    (
+        "Zwei Stücke derselben Stütze, mit Laschen verschraubt; der Druck geht durch die Laschen "
+        "oder durch Kontakt"):
+        (
+            "Deux tronçons de la même [Stütze:sg], boulonnés avec des [Lasche:pl] ; la compression"
+            " passe par [Lasche:les] ou par contact"),
+    "Zwischen den Stücken bleibt eine Fuge, und die Laschen tragen alles":
+        "Un intervalle reste entre les pièces, et [Lasche:les] portent tout",
+    "braucht keine ebenen Enden, aber viel mehr Schrauben: der ganze Druck muss über die Fuge":
+        (
+            "ne demande pas d’extrémités planes, mais beaucoup plus de [Schraube:pl] : toute la "
+            "compression doit franchir l’intervalle"),
+    "die Normalkraft in der Stütze: Druck ist negativ, etwa −800":
+        "[Normalkraft:le] dans [Stütze:le] : la compression est négative, p. ex. −800",
+    "die Querkraft; bei Kontakt zählen mindestens 2.5 % des Drucks":
+        "[Querkraft:le] ; en cas de contact, on compte au moins 2.5 % de la compression",
+    "ein I-Profil, unter und über dem Stoss dasselbe":
+        "un [Profil:sg] en I, le même au-dessous et au-dessus du joint",
+    "geht immer durch die Laschen, etwa wenn der Wind abhebt":
+        "passe toujours par [Lasche:les], par exemple en cas de soulèvement",
+    (
+        "je Seite des Stosses zwei Reihen, eine auf jeder Seite des Stegs. Bei Kontakt tragen sie "
+        "nur das Moment und Zug"):
+        (
+            "deux files par côté du joint, une de chaque côté [Steg:du]. En cas de contact, elles "
+            "ne portent que [Moment:le] et la traction"),
+    "sie tragen die Querkraft und scheren immer in zwei Fugen ab":
+        "ils portent [Querkraft:le] et travaillent toujours sur deux plans de [Schub:sg]",
+    (
+        "üblich: die Enden werden gesägt, und die Laschen bleiben kurz. Erlaubt nur neben einem "
+        "seitlich gehaltenen Punkt"):
+        (
+            "usuel : les extrémités sont sciées et [Lasche:les] restent courts. Permis seulement "
+            "près d’un point tenu latéralement"),
+    (
+        "bei Kontakt meist so dick wie der halbe Flansch, mindestens 8 mm. Geht der Druck durch "
+        "die Laschen, zusammen etwa so stark wie der Flansch"):
+        (
+            "en cas de contact, le plus souvent la moitié de l’épaisseur [Flansch:du], au moins 8 "
+            "mm. Si la compression passe par [Lasche:les], ensemble à peu près aussi forts que "
+            "[Flansch:le]"),
+    (
+        "Die Stütze selbst, auch ihr Knicken: M und N im Stoss sind die Werte aus der Rechnung, "
+        "die es enthält, mit dem Moment aus der Verformung."):
+        (
+            "[Stütze:Le] elle-même, y compris son [Knicken:sg] : M et N au joint sont les valeurs "
+            "de l’analyse qui en tient compte, effets du 2e ordre compris."),
+    "das Moment um die starke Achse, mit dem Anteil aus der Verformung (Theorie 2. Ordnung)":
+        "[Moment:le] autour de [Achse:le] fort, effets du 2e ordre compris",
+    (
+        "gleich über einer Decke, wo die Stütze seitlich gehalten ist: dort biegt sie sich beim "
+        "Knicken am wenigsten"):
+        (
+            "juste au-dessus d’un [Decke:sg], là où [Stütze:le] est tenue latéralement : c’est là "
+            "qu’elle se courbe le moins au [Knicken:sg]"),
 }

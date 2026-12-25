@@ -163,4 +163,8 @@ SAETZE: Dict[str, str] = {
     "Ob auch innen am Flansch Laschen liegen":
         "Se ci sono [Lasche:pl] anche all’interno [Flansch:del]",
     "Was das Moment über den Stoss trägt": "Che cosa porta [Moment:il] attraverso il giunto",
+    "Druck in der Fuge": "Compressione nel giunto",
+    "Kontakt": "Contatto",
+    "Wie der Druck von einem Stück ins andere geht":
+        "Come la compressione passa da un pezzo all’altro",
 }

@@ -323,6 +323,12 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Kontakt in der Fuge",
+      "pfad": "Formelsammlung/Themen/Kontakt in der Fuge.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -3298,6 +3304,7 @@
         "Kehlnaht am Steg",
         "Zug im Flansch am Stoss",
         "Druck in den Laschen",
+        "Kontakt in der Fuge",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -4017,7 +4024,8 @@
       "pfad": "Formelsammlung/Formeln/Flanschkraft in einem Stoss.md",
       "art": "formel",
       "zeichen": [
-        "F_{f,Ed}"
+        "F_{f,Ed}",
+        "F_{D,Ed}"
       ],
       "themen": [
         "Zug im Flansch am Stoss",
@@ -5389,6 +5397,17 @@
       "themen": [
         "Äusserer Pfahlwiderstand",
         "Fundament"
+      ]
+    },
+    {
+      "name": "Kontakt in einem Stoss",
+      "pfad": "Formelsammlung/Formeln/Kontakt in einem Stoss.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{K,Rd}"
+      ],
+      "themen": [
+        "Kontakt in der Fuge"
       ]
     },
     {
@@ -7122,6 +7141,17 @@
       ],
       "themen": [
         "Durchstanzen der Bodenplatte"
+      ]
+    },
+    {
+      "name": "Querkraft eines Kontaktstosses",
+      "pfad": "Formelsammlung/Formeln/Querkraft eines Kontaktstosses.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Q}"
+      ],
+      "themen": [
+        "Kontakt in der Fuge"
       ]
     },
     {
@@ -18211,7 +18241,8 @@
         "_einspannungen",
         "_holz_auf_beton",
         "_fugen",
-        "_traegerstoesse"
+        "_traegerstoesse",
+        "_stuetzenstoesse"
       ]
     },
     {
@@ -18357,6 +18388,7 @@
         "holz_auf_beton",
         "rahmenknoten",
         "traegerstoss",
+        "stuetzenstoss",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -19318,7 +19350,11 @@
         "TraegerstossEintrag.traeger_der_vorgaben",
         "TraegerstossEintrag.wahlen",
         "TraegerstossEintrag.regeln_der_art",
-        "TraegerstossEintrag.profil_des_stabs"
+        "TraegerstossEintrag.profil_des_stabs",
+        "StuetzenstossEintrag",
+        "StuetzenstossEintrag.wahlen",
+        "StuetzenstossEintrag.regeln_der_art",
+        "StuetzenstossEintrag.profil_des_stabs"
       ]
     },
     {
@@ -21911,13 +21947,16 @@
       "stichworte": [
         "Flanschlaschen",
         "Momentweg",
+        "abstandsfelder",
         "Form",
         "Form.aus",
+        "Form._mit_kontakt",
         "Form.mass",
         "Form.innen",
         "Form.w",
         "Form.z",
         "Form.h_w",
+        "Form.A",
         "Form.h_S",
         "Form.x_1",
         "Form.L_K",
@@ -21933,10 +21972,12 @@
         "Form.zeichnung",
         "Form.stoss",
         "Form._bleche_am_flansch",
+        "Form._quer",
         "Traegerstoss",
         "Traegerstoss.bezuege",
         "Traegerstoss.fuellen",
         "Traegerstoss.form_schreiben",
+        "Traegerstoss.zum_druck",
         "hinweise"
       ]
     },
@@ -21947,6 +21988,7 @@
       "kurz": "Ansicht, Blick von oben und Schnitt eines Stosses mit Laschen.",
       "stichworte": [
         "bild",
+        "aufrecht",
         "_spalten",
         "_schraube_lotrecht",
         "_flanschlagen"
@@ -22136,6 +22178,21 @@
         "_moertel",
         "grundriss",
         "_wirksam"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.stuetzenstoss",
+      "pfad": "Python/opencivil.verbindungen.arten.stuetzenstoss.md",
+      "art": "modul",
+      "kurz": "eine Stütze, mit geschraubten Laschen gestossen.",
+      "stichworte": [
+        "Druckweg",
+        "Form",
+        "Form.zeichnung",
+        "Form.nicht_geprueft",
+        "Stuetzenstoss",
+        "Stuetzenstoss.nachweise",
+        "Stuetzenstoss.zum_druck"
       ]
     },
     {
@@ -22876,7 +22933,9 @@
         "Laschendruck.fall",
         "Laschendruck._am_flansch",
         "Laschendruck._am_steg",
-        "Laschendruck._knicken"
+        "Laschendruck._knicken",
+        "Kontakt",
+        "Kontakt.fall"
       ]
     },
     {
@@ -22905,7 +22964,8 @@
         "Stosskraefte",
         "Stoss",
         "Stoss.im_flansch",
-        "Stoss.wirkung"
+        "Stoss.wirkung",
+        "Stoss.lagen"
       ]
     },
     {
@@ -22933,6 +22993,7 @@
         "Sicht.rechteck",
         "Sicht.linie",
         "Sicht.kreis",
+        "Sicht.aufrecht",
         "Sicht.als_dict"
       ]
     },

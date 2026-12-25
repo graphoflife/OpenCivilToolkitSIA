@@ -3343,4 +3343,101 @@ SAETZE: Dict[str, str] = {
         (
             "[Aussparung:dal] all’estremità [Lasche:dei] e [Profil:del], [Steg:sul] anche verso "
             "l’alto e il basso"),
+    "Blick auf den Flansch": "[Ansicht:Sg] [Flansch:del]",
+    (
+        "Das Rutschen im Spiel der Löcher: die Stütze knickt am Stoss etwas ab. Wo das stört, "
+        "braucht es vorgespannte Schrauben, die nicht gleiten."):
+        (
+            "Il gioco dei [Aussparung:pl]: [Stütze:il] fa una leggera piega nel giunto. Dove ciò "
+            "disturba servono [Schraube:pl] precaricati, che non slittano."),
+    (
+        "Die Laschen tragen das ganze Moment, als gäbe es keinen Druck, der es entlastet. Quer "
+        "halten sie in jeder Richtung mindestens 2.5 % des Drucks."):
+        (
+            "[Lasche:I] portano tutto [Moment:il], come se non ci fosse compressione a ridurlo. "
+            "Trasversalmente tengono in ogni direzione almeno il 2.5 % della compressione."),
+    "Die Stücke liegen mit dem ganzen Querschnitt auf":
+        "I pezzi sono a contatto con [Querschnitt:il] intera",
+    "Druck durch Kontakt [kN]": "Compressione per contatto [kN]",
+    (
+        "Druck geht durch die Fuge, von Stück zu Stück. Das ist nur dort erlaubt, wo die Stütze "
+        "gleich neben dem Stoss seitlich gehalten ist, und mit ebenen Enden."):
+        (
+            "La compressione passa per le facce a contatto, da un pezzo all’altro. È ammesso solo "
+            "dove [Stütze:il] è trattenuto lateralmente subito accanto al giunto, e con estremità "
+            "piane."),
+    "Druck in der Fuge gegen Widerstand": "Compressione al contatto contro [Widerstand:sg]",
+    "Durch Kontakt": "Per contatto",
+    "Durch die Laschen": "Attraverso [Lasche:i]",
+    "Fuge zwischen den beiden Stücken": "Spazio tra i due pezzi",
+    "Kontakt in der Fuge": "Contatto nel giunto",
+    "So viel halten die Laschen quer mindestens, in jeder Richtung":
+        "[Lasche:I] tengono trasversalmente almeno questo, in ogni direzione",
+    "V in den Laschen [kN]": "V [Lasche:nei] [kN]",
+    (
+        "Zwei Stücke derselben Stütze, mit Laschen verschraubt; der Druck geht durch die Laschen "
+        "oder durch Kontakt"):
+        (
+            "Due pezzi dello stesso [Stütze:sg], bullonati con [Lasche:pl]; la compressione passa "
+            "attraverso [Lasche:i] o per contatto"),
+    "Zwischen den Stücken bleibt eine Fuge, und die Laschen tragen alles":
+        "Tra i pezzi resta uno spazio, e [Lasche:i] portano tutto",
+    "braucht keine ebenen Enden, aber viel mehr Schrauben: der ganze Druck muss über die Fuge":
+        (
+            "non richiede estremità piane, ma molti più [Schraube:pl]: tutta la compressione deve "
+            "superare lo spazio"),
+    "die Normalkraft in der Stütze: Druck ist negativ, etwa −800":
+        "[Normalkraft:il] [Stütze:nel]: la compressione è negativa, ad es. −800",
+    "die Querkraft; bei Kontakt zählen mindestens 2.5 % des Drucks":
+        "[Querkraft:il]; con il contatto conta almeno il 2.5 % della compressione",
+    "ein I-Profil, unter und über dem Stoss dasselbe":
+        "un [Profil:sg] a I, lo stesso sotto e sopra il giunto",
+    "geht immer durch die Laschen, etwa wenn der Wind abhebt":
+        "passa sempre attraverso [Lasche:i], per esempio in caso di sollevamento",
+    (
+        "je Seite des Stosses zwei Reihen, eine auf jeder Seite des Stegs. Bei Kontakt tragen sie "
+        "nur das Moment und Zug"):
+        (
+            "due righe per lato del giunto, una per ogni lato [Steg:del]. Con il contatto portano "
+            "solo [Moment:il] e la trazione"),
+    "sie tragen die Querkraft und scheren immer in zwei Fugen ab":
+        "portano [Querkraft:il] e lavorano sempre su due superfici di [Schub:sg]",
+    (
+        "üblich: die Enden werden gesägt, und die Laschen bleiben kurz. Erlaubt nur neben einem "
+        "seitlich gehaltenen Punkt"):
+        (
+            "usuale: le estremità sono segate e [Lasche:i] restano corti. Ammesso solo accanto a "
+            "un punto trattenuto lateralmente"),
+    (
+        "bei Kontakt meist so dick wie der halbe Flansch, mindestens 8 mm. Geht der Druck durch "
+        "die Laschen, zusammen etwa so stark wie der Flansch"):
+        (
+            "con il contatto di solito metà dello spessore [Flansch:del], almeno 8 mm. Se la "
+            "compressione passa attraverso [Lasche:i], insieme forti circa quanto [Flansch:il]"),
+    (
+        "Die Stücke sind eben gesägt und stehen aufeinander: die Laschen halten Moment, Zug und "
+        "Querkraft"):
+        (
+            "I pezzi sono segati diritti e poggiano l’uno sull’altro: [Lasche:i] tengono "
+            "[Moment:sg], trazione e [Querkraft:sg]"),
+    (
+        "Die Stütze selbst, auch ihr Knicken: M und N im Stoss sind die Werte aus der Rechnung, "
+        "die es enthält, mit dem Moment aus der Verformung."):
+        (
+            "[Stütze:Il] stesso, anche la sua [Knicken:sg]: M e N nel giunto sono i valori "
+            "dell’analisi che ne tiene conto, effetti del 2° ordine compresi."),
+    (
+        "Ob die Enden eben genug sind und sich beim Bauen nicht verschieben: das gehört in die "
+        "Pläne und in die Kontrolle."):
+        (
+            "Se le estremità sono abbastanza piane e non si spostano durante il montaggio: va "
+            "prescritto e controllato."),
+    "das Moment um die starke Achse, mit dem Anteil aus der Verformung (Theorie 2. Ordnung)":
+        "[Moment:il] attorno [Achse:al] forte, effetti del 2° ordine compresi",
+    (
+        "gleich über einer Decke, wo die Stütze seitlich gehalten ist: dort biegt sie sich beim "
+        "Knicken am wenigsten"):
+        (
+            "subito sopra un [Decke:sg], dove [Stütze:il] è trattenuto lateralmente: lì si incurva"
+            " meno per [Knicken:sg]"),
 }

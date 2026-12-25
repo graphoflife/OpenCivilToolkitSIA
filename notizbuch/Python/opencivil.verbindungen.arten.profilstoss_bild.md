@@ -1,5 +1,5 @@
 ---
-erzeugt: 89c8b742de56
+erzeugt: bb24424ec21a
 art: modul
 tags: [modul]
 ---
@@ -29,6 +29,14 @@ def bild(f: 'Form') -> List[Sicht]
 ```
 
 Die Ansicht, darunter der Blick von oben und der Schnitt.
+
+### aufrecht
+
+```python
+def aufrecht(f: 'Form') -> List[Sicht]
+```
+
+Dieselben Bilder einer Stütze: Ansicht und Blick auf den Flansch stehend.
 
 ### _spalten
 
@@ -71,3 +79,4 @@ Wo die Schrauben eines Flanschs beginnen und enden, mm, von unten nach oben.
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.profilstoss]]
+- [[opencivil.verbindungen.arten.stuetzenstoss]]

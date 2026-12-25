@@ -1,5 +1,5 @@
 ---
-erzeugt: 190b81d31ed6
+erzeugt: 4b8bacdf05a8
 art: modul
 tags: [modul]
 ---
@@ -54,6 +54,14 @@ Was das Moment über den Stoss trägt.
 - `ALLE = ('alle', beschriftung(T('Flansche und Steg')), T('Jeder Teil nimmt so…`
 - `FLANSCHE = ('flansche', beschriftung(T('Nur die Flansche')), T('Die Laschen an d…`
 
+### abstandsfelder
+
+```python
+def abstandsfelder(groesse: Schraubengroesse, abstaende: Abstandswahl, fuge: str='') -> List[Feld]
+```
+
+Die Abstände, mit der Fuge, wo `fuge` sie beschreibt.
+
 ### Form
 
 ```python
@@ -75,6 +83,10 @@ Die Masse einer Seite des Stosses in m – das Profil in mm, wie die Tabelle es 
 - `t_I: float = 0.0` – Ohne Laschen innen null.
 - `b_I: float = 0.0`
 - `nur_flansche: bool = False` – Ob die Flansche das ganze Moment tragen.
+- `kontakt: bool = False` – Ob die Stücke aufeinander stehen und der Druck durch die Fuge geht.
+- `ROLLE: ClassVar[str] = 'traeger'` – Unter welchem Namen sein Stahl steht.
+- `FLANSCH: ClassVar[str] = T('Flansch des Trägers')`
+- `STEG: ClassVar[str] = T('Steg des Trägers')`
 
 #### Form.aus
 
@@ -84,6 +96,15 @@ def aus(cls, wahlen: Mapping[str, Any], zahl: Callable[[str], float]) -> 'Form'
 ```
 
 Die Form aus den Wahlen ([[opencivil.verbindungen.arten.profilstoss#Form|Profilstoss.WAHLEN]]) und je Feld seiner Zahl in m.
+
+#### Form._mit_kontakt
+
+```python
+@classmethod
+def _mit_kontakt(cls, wahl: SimpleNamespace) -> bool
+```
+
+Ein Träger ist kein Druckglied: seine Stücke berühren sich nicht.
 
 #### Form.mass
 
@@ -126,6 +147,15 @@ def h_w(self) -> float
 ```
 
 Der Steg zwischen den Flanschen.
+
+#### Form.A
+
+```python
+@property
+def A(self) -> float
+```
+
+Die Fläche des Profils, mit den Ausrundungen.
 
 #### Form.h_S
 
@@ -252,6 +282,14 @@ def _bleche_am_flansch(self) -> Tuple[Lochblech, ...]
 
 Die Laschen und der Flansch, durch die dieselben Schrauben gehen.
 
+#### Form._quer
+
+```python
+def _quer(self, linie: Linie) -> Tuple[Riss, ...]
+```
+
+Der Riss durch beide Löcher unter der Kraft quer zum Steg, die nur ein Kontaktstoss bringt.
+
 ### Traegerstoss
 
 ```python
@@ -298,6 +336,15 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 Die Laschen, und welcher Teil von M und N durch den Steg geht.
 
+#### Traegerstoss.zum_druck
+
+```python
+@staticmethod
+def zum_druck(f: Form) -> Sequence[str]
+```
+
+Welchen Weg der Druck nimmt, je ein Satz.
+
 ### hinweise
 
 ```python
@@ -311,7 +358,9 @@ Was auffällt, ohne ein Nachweis zu sein.
 
 - `MUTTERHOEHE = 1.1` – Wie weit eine Mutter mit Scheibe und dem Ende der Schraube vorsteht, als Teil des Durchmessers.
 - `UNGLEICH_AB = 1.25` – So verschieden dürfen die Flächen der Laschen aussen und innen sein, bis ein Hinweis steht (nach Vorgabe).
-- `VORGABEN = (Gruppe(T('Schrauben im Stoss'), _schrauben), Gruppe(T('Abstände der …` – Die Zahlen eines Stosses, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung.
+- `SCHRAUBEN = Gruppe(T('Schrauben im Stoss'), _schrauben)` – Die Zahlen eines Stosses, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung.
+- `LASCHEN = (Gruppe(T('Laschen am Flansch'), _am_flansch, nach=('laschen',)), Gru…`
+- `VORGABEN = (SCHRAUBEN, Gruppe(T('Abstände der Schrauben'), _abstaende, nach=('gr…`
 
 ## Braucht
 
@@ -341,6 +390,7 @@ Was auffällt, ohne ein Nachweis zu sein.
 - [[opencivil.projekt.verbindung_stahl]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.profilstoss_bild]]
+- [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul

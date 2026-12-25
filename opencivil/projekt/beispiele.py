@@ -260,6 +260,13 @@ def beispiel() -> Projekt:
     # knappsten ist der gezogene Flansch an seinen Schraubenlöchern.
     stoss = projekt.verbindung(T("Träger mit Laschen gestossen"), art="traegerstoss")
     stoss.kombination("GZT", V=60.0, M=70.0)
+
+    # Und eine Stütze HEB 200, deren Stücke aufeinander stehen -- grün; der Druck
+    # geht durch die Fuge, die Laschen tragen das Moment und die Querkraft.
+    stuetzenstoss = projekt.verbindung(T("Stütze mit Kontakt gestossen"), art="stuetzenstoss")
+    stuetzenstoss.kombination("GZT", N=-800.0, V=20.0, M=25.0)
+    stuetzenstoss.kombination(T("Wind hebt ab"), N=60.0, V=20.0, M=15.0)
+
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

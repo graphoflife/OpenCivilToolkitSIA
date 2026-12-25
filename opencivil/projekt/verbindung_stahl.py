@@ -19,7 +19,9 @@ from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.stahlprofile.tabelle import profil
-from opencivil.verbindungen.arten import profilstoss as am_stoss, rahmenknoten as am_knoten
+from opencivil.verbindungen.arten import (
+    profilstoss as am_stoss, rahmenknoten as am_knoten, stuetzenstoss as an_der_stuetze,
+)
 from opencivil.verbindungen.arten.fahnenblech import Abstandswahl
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
 
@@ -111,3 +113,30 @@ class TraegerstossEintrag(Artteil):
 
     def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
         return eintrag.traeger
+
+
+@dataclass
+class StuetzenstossEintrag(TraegerstossEintrag):
+    """Zwei Stücke derselben Stütze -- mit den Massen eines Trägerstosses, dem Profil und dem Weg des Drucks."""
+
+    VORGABEN = an_der_stuetze.VORGABEN
+
+    n_w: int = bereich(2, heisst=T("Schrauben am Steg übereinander"), ab=2, bis=12)
+    p_z: float = bereich(50.0, heisst=T("Abstand p_z"), einheit=MM, ueber=0.0)
+    w: float = bereich(110.0, heisst=T("Abstand w"), einheit=MM, ueber=0.0)
+    b_L: float = bereich(200.0, heisst=T("Breite b_L"), einheit=MM, ueber=0.0)
+    b_I: float = bereich(75.0, heisst=T("Breite b_I"), einheit=MM, ueber=0.0)
+    stuetze: str = "HEB 200"
+    druckweg: an_der_stuetze.Druckweg = an_der_stuetze.Druckweg.KONTAKT
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        """Mit einem Profil, das es gibt (:meth:`regeln_der_art`)."""
+        w = super().wahlen(eintrag)
+        del w["traeger"]
+        return {**w, "stuetze": profil(self.stuetze), "druckweg": self.druckweg}
+
+    def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
+        return nur_i_profile((self.stuetze,), wo)
+
+    def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
+        return self.stuetze

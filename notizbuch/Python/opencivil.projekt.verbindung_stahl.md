@@ -1,5 +1,5 @@
 ---
-erzeugt: 3f70c230fbd8
+erzeugt: 30faa98b2b73
 art: modul
 tags: [modul]
 ---
@@ -123,6 +123,44 @@ def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[Proj
 def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
 ```
 
+### StuetzenstossEintrag
+
+```python
+@dataclass
+class StuetzenstossEintrag(TraegerstossEintrag)
+```
+
+Zwei Stücke derselben Stütze – mit den Massen eines Trägerstosses, dem Profil und dem Weg des Drucks.
+
+- `VORGABEN = an_der_stuetze.VORGABEN`
+- `n_w: int = bereich(2, heisst=T('Schrauben am Steg übereinander'), ab=2, bis=12)`
+- `p_z: float = bereich(50.0, heisst=T('Abstand p_z'), einheit=MM, ueber=0.0)`
+- `w: float = bereich(110.0, heisst=T('Abstand w'), einheit=MM, ueber=0.0)`
+- `b_L: float = bereich(200.0, heisst=T('Breite b_L'), einheit=MM, ueber=0.0)`
+- `b_I: float = bereich(75.0, heisst=T('Breite b_I'), einheit=MM, ueber=0.0)`
+- `stuetze: str = 'HEB 200'`
+- `druckweg: an_der_stuetze.Druckweg = an_der_stuetze.Druckweg.KONTAKT`
+
+#### StuetzenstossEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+Mit einem Profil, das es gibt ([[opencivil.projekt.verbindung_stahl#StuetzenstossEintrag.regeln_der_art|regeln_der_art]]).
+
+#### StuetzenstossEintrag.regeln_der_art
+
+```python
+def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
+```
+
+#### StuetzenstossEintrag.profil_des_stabs
+
+```python
+def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
+```
+
 
 ## Braucht
 
@@ -137,6 +175,7 @@ def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.mittel.schraube]]
 
 ## Gebraucht von

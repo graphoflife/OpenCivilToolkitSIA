@@ -57,6 +57,18 @@ export const ZEICHEN = {
     pfade: ['M1.5 6h9.3v12H1.5 M22.5 6h-9.3v12h9.3', 'M7.5 9.5h9v5h-9z'],
     flaechen: ['M5.5 3.4h13v2.6h-13z', 'M5.5 18h13v2.6h-13z'],
   },
+  // Zwei Stücke einer Stütze übereinander, mit Laschen.
+  'vb-art-stuetzenstoss': {
+    pfade: ['M6 1.5v9.3h12V1.5 M6 22.5v-9.3h12v9.3', 'M9.5 7.5v9h5v-9z'],
+    flaechen: ['M3.4 5.5h2.6v13H3.4z', 'M18 5.5h2.6v13H18z'],
+  },
+  // Der Weg des Drucks über die Fuge: durch die Laschen daneben oder von Stück zu Stück.
+  'vb-stossdruck': { pfade: ['M8 1.5v10h8v-10 M8 22.5v-10h8v10', 'M12 3v6 M10 7l2 2 2-2 M12 21v-6 M10 17l2-2 2 2'] },
+  'vb-stossdruck-kontakt': { pfade: ['M8 1.5v10h8v-10 M8 22.5v-10h8v10', 'M12 3v6 M10 7l2 2 2-2 M12 21v-6 M10 17l2-2 2 2'] },
+  'vb-stossdruck-laschen': {
+    pfade: ['M8 1.5V10h8V1.5 M8 22.5V14h8v8.5', 'M4.7 8v7 M19.3 8v7'],
+    flaechen: ['M3.4 5h2.6v14H3.4z', 'M18 5h2.6v14H18z'],
+  },
   // Die Laschen am Flansch, von der Seite: Flansch, Lasche und die Schraube durch beide.
   'vb-laschenflansch': {
     pfade: ['M1.5 11h9.3v3.4H1.5 M22.5 11h-9.3v3.4h9.3', 'M7 5v12 M17 5v12'],

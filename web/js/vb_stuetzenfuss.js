@@ -8,11 +8,11 @@
  * opencivil/verbindungen/arten/stuetzenfuss.py und einspannung.py).
  */
 
-import { karte, materialwahl, wahlBlock } from './bausteine.js';
-import { gruppenkapitel, standOhne } from './kapitel.js';
+import { materialwahl, wahlBlock } from './bausteine.js';
+import { gruppenkapitel } from './kapitel.js';
 import { eingabegruppen } from './maske.js';
 import { t } from './sprache.js';
-import { datenblatt, hilfeVon, profilZeilen, schalter } from './vb_maske.js';
+import { datenblatt, hilfeVon, profilZeilen, schalter, stuetzenkachel } from './vb_maske.js';
 
 const kurztext = (s) => `${s.stuetze}, ${s.h_p} × ${s.b_p} × ${s.t}`;
 
@@ -30,16 +30,11 @@ function amFuss(art, e, aendern) {
   const material = (schluessel, text, titel) => materialwahl('verbindung', e, schluessel, {
     text, titel, setzen: (w) => aendern((x) => { x[schluessel] = w; }),
   });
-  const stuetze = material('stahl_stuetze', t('Baustahl'), t('Der Stahl der Stütze'));
   const platte = material('stahl_blech', t('Baustahl'), t('Der Stahl der Fussplatte und der Knagge'));
   const beton = material('beton', t('Beton'), t('Der Beton unter der Stütze'));
   return {
     s, setzen, gruppen, hilfe, material,
-    stuetze: () => ({
-      schluessel: 'vb-stuetze', name: t('Stütze'), titel: t('Stütze'), hilfe: null,
-      inhalt: () => [karte('', [...profilZeilen(s.stuetze, setzen('stuetze')), stuetze.zeile])],
-      stand: () => standOhne({ an: true, text: s.stuetze }, stuetze.fehlt),
-    }),
+    stuetze: () => stuetzenkachel(art, e, aendern),
     platte: (...wahlen) => gruppenkapitel(gruppen, 'Fussplatte', {
       zeichen: 'vb-fussplatte', hilfe: hilfe('platte'), werte: ['h_p', 'b_p', 't'], fehlt: platte.fehlt,
       vor: [platte.zeile, ...wahlen],

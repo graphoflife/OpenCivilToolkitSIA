@@ -2779,4 +2779,9 @@ SAETZE: Dict[str, str] = {
     "Trägerstoss, nur die Flansche tragen M": "[Trägerstoss:Sg], solo [Flansch:i] portano M",
     "Trägerstoss, zu hohe Laschen": "[Trägerstoss:Sg], [Lasche:pl] troppo alti",
     "Träger mit Laschen gestossen": "[Träger:Sg] giuntata con [Lasche:pl]",
+    "Stützenstoss": "[Stützenstoss:Sg]",
+    "Stütze mit Kontakt gestossen": "[Stütze:Sg] giuntato per contatto",
+    "Stützenstoss, Druck durch die Laschen":
+        "[Stützenstoss:Sg], compressione attraverso [Lasche:i]",
+    "Stützenstoss mit viel Druck": "[Stützenstoss:Sg] con forte compressione",
 }
