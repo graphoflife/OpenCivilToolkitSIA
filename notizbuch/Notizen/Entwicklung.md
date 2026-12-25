@@ -12,7 +12,7 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 Neu unter «Stahl–Stahl»: eine Stütze, mit Laschen gestossen. Beispiel: HEB 200 aus
 S235 mit N = −800 kN und M = 25 kNm. Stehen die Stücke aufeinander, trägt die Fuge
 1747 kN, und sechs Schrauben je Flansch reichen gut. Geht der ganze Druck durch die
-Laschen, haben dieselben Schrauben noch 1.35.
+Laschen, haben dieselben Schrauben noch 1.27 und die gedrückten Laschen 1.16.
 
 Warum so gebaut:
 
