@@ -4606,8 +4606,6 @@ SAETZE: Dict[str, str] = {
         "[Druckfestigkeit:Sg] dans [Druckstrebe:le] : une [Bewehrung:sg] la traverse en biais",
     "Überdeckung des Zugbands, oben, zur Seite und vorn":
         "[Betonüberdeckung:Sg] [Zugband:du], en haut, sur le côté et à l’avant",
-    "Beton an Beton: Fugen, Anschlüsse und kurze Konsolen":
-        "[Beton:Sg] contre [Beton:sg] : joints, raccords et [Konsole:pl]",
     (
         "Eine kurze Konsole an einer Stütze, mit einer Last auf einer Lagerplatte: eine schräge "
         "Strebe und oben ein Zugband"):
@@ -4637,4 +4635,204 @@ SAETZE: Dict[str, str] = {
         "[Last:Le] se soulève : cela n’est pas vérifié ici.",
     "Zu niedrig oder zu schmal: die Strebe findet kein Gleichgewicht.":
         "Trop bas ou trop étroit : [Druckstrebe:le] ne trouve pas d’[Gleichgewicht:sg].",
+    "Abstand des Lagers": "Distance [Lager:du]",
+    "Achse zu Achse": "D’[Achse:sg] en [Achse:sg]",
+    "Aufhängebewehrung": "[Bewehrung:Sg] de suspension",
+    "Aufhängung": "Suspension",
+    "Auflagerkraft gegen Widerstand der Bügel":
+        "[Auflagerkraft:Sg] contre [Widerstand:sg] [Bügel:des]",
+    "Beton an Beton: Fugen, Anschlüsse, Konsolen und Auflager":
+        "[Beton:Sg] contre [Beton:sg] : joints, raccords, [Konsole:pl] et [Auflager:pl]",
+    "Bis zu seiner Achse; so nahe wie möglich": "Jusqu’à son [Achse:sg] ; aussi près que possible",
+    "Breite des Trägers und der Nase": "Largeur [Träger:du] et du nez",
+    "Bügel der Aufhängung": "[Bügel:Pl] de la suspension",
+    "Das Zugband endet in der Aufhängung: l_S muss mehr als {ab:.0f} mm sein.":
+        "[Zugband:Le] s’arrête dans la suspension : l_S doit dépasser {ab:.0f} mm.",
+    "Das Zugband hat mässigen Verbund, die Stäbe unten im Träger guten.":
+        "[Zugband:Le] a une [Verbund:sg] moyenne, [Stab:les] en bas [Träger:du] une bonne.",
+    "Das Zugband liegt zu hoch: die Nase muss höher sein, oder die Überdeckung kleiner.":
+        (
+            "[Zugband:Le] est trop haut : le nez doit être plus haut, ou l’[Betonüberdeckung:sg] "
+            "plus petit."),
+    "Dazu": "En plus",
+    (
+        "Der Träger hinter der Aufhängung: Biegung und Querkraft, und ob seine Bügel eine Strebe "
+        "unter 45° erlauben."):
+        (
+            "[Träger:Le] derrière la suspension : [Biegung:sg] et [Querkraft:sg], et si ses "
+            "[Bügel:pl] permettent [Druckstrebe:un] à 45°."),
+    "Der Träger ist schmaler als die Lagerplatte: b muss mindestens {ab:.0f} mm sein.":
+        "[Träger:Le] est plus étroite que [Lagerplatte:le] : b doit être d’au moins {ab:.0f} mm.",
+    "Der erste Bügel hat zu wenig Überdeckung: e_1 muss mindestens {ab:.0f} mm sein.":
+        (
+            "Le premier [Bügel:sg] a trop peu d’[Betonüberdeckung:sg] : e_1 doit être d’au moins "
+            "{ab:.0f} mm."),
+    (
+        "Die Auflagerkraft geht in einer schrägen Strebe nach oben zur Aufhängung, unten in der "
+        "Nase hält sie das Zugband."):
+        (
+            "[Auflagerkraft:Le] monte vers la suspension par une [Druckstrebe:sg] inclinée ; en "
+            "bas du nez, [Zugband:le] la retient."),
+    (
+        "Die Bügel der Aufhängung tragen die ganze Auflagerkraft; hinter ihnen steht die Strebe im"
+        " Träger unter 45°."):
+        (
+            "Les [Bügel:pl] de la suspension portent toute [Auflagerkraft:le] ; derrière eux, "
+            "[Druckstrebe:le] dans [Träger:le] est à 45°."),
+    "Die Bügel haben hintereinander keinen Platz: s_h muss mehr als {ab:.0f} mm sein.":
+        (
+            "Les [Bügel:pl] n’ont pas la place l’un derrière l’autre : s_h doit dépasser {ab:.0f} "
+            "mm."),
+    "Die Lagerplatte steht über das Ende der Nase vor: l_N muss mindestens {ab:.0f} mm sein.":
+        "[Lagerplatte:Le] dépasse le bout du nez : l_N doit être d’au moins {ab:.0f} mm.",
+    "Die Nase ist so hoch wie der Träger: h muss unter {bis:.0f} mm sein.":
+        "Le nez est aussi haut que [Träger:le] : h doit être inférieur à {bis:.0f} mm.",
+    (
+        "Die liegenden Bügel in der Nase, welche die Strebe zusammenhalten: üblich ist zusammen "
+        "mindestens ein Viertel des Zugbands."):
+        (
+            "Les [Bügel:pl] horizontaux dans le nez qui maintiennent [Druckstrebe:le] : l’usage "
+            "est un total d’au moins un quart [Zugband:du]."),
+    "Durchmesser der Bügel": "Diamètre [Bügel:des]",
+    "Durchmesser der Stäbe unten im Träger": "Diamètre [Stab:des] en bas [Träger:du]",
+    (
+        "Ein Träger liegt mit einer Nase auf, mit weniger Höhe als er selbst hat: Bügel hängen die"
+        " Auflagerkraft dahinter auf"):
+        (
+            "[Träger:Un] repose par un nez moins haut qu’elle : derrière, des [Bügel:pl] "
+            "suspendent [Auflagerkraft:le]"),
+    (
+        "Ein Träger von {h_T:.0f} mm Höhe liegt mit einer Nase auf, {h:.0f} mm hoch und {l:.0f} mm"
+        " lang. V ist die Auflagerkraft, positiv, wenn er aufliegt; N wirkt waagrecht am Lager."):
+        (
+            "[Träger:Un] haute de {h_T:.0f} mm repose par un nez, haut de {h:.0f} mm et long de "
+            "{l:.0f} mm. V est [Auflagerkraft:le], positive si elle appuie ; N agit "
+            "horizontalement [Lager:au]."),
+    "Erster Bügel": "Premier [Bügel:sg]",
+    "Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung":
+        "[Hebelarm:Sg] [Auflagerkraft:du] jusqu’au milieu de la suspension",
+    "Höhe der Nase": "Hauteur du nez",
+    "Höhe vom Zugband bis zur Oberfläche": "Hauteur entre [Zugband:le] et la surface",
+    "Im Träger": "Dans [Träger:le]",
+    "Jeder mit zwei Schenkeln, um die Stäbe oben und unten":
+        "Chacun à deux branches, autour [Stab:des] en haut et en bas",
+    "Lager und Lagerplatte": "[Lager:Sg] et [Lagerplatte:sg]",
+    "Länge der Nase": "Longueur du nez",
+    "Länge im Träger": "Longueur dans [Träger:le]",
+    "N zählt in beiden Richtungen als Zug an der Nase.":
+        "N compte dans les deux sens comme une traction sur le nez.",
+    "Nase": "Nez",
+    "Querschnitt der Bügel, je zwei Schenkel": "Aire [Bügel:des], deux branches chacun",
+    "Querschnitt der Stäbe unten": "Aire [Stab:des] du bas",
+    "Schnitt durch die Aufhängung": "[Schnitt:Sg] dans la suspension",
+    "Stahlspannung in den Stäben unten": "[Spannung:Sg] de l’acier dans [Stab:les] du bas",
+    "Stäbe unten": "[Stab:Pl] du bas",
+    "Stäbe unten im Träger": "[Stab:Pl] en bas [Träger:du]",
+    "Stäbe unten im Träger, bis zur Stirne": "[Stab:Pl] en bas [Träger:du], jusqu’à son extrémité",
+    "Träger und Nase": "[Träger:Sg] et nez",
+    "Unten, zur Seite und an den Enden, auch bei den Stäben unten im Träger":
+        "En bas, sur le côté et aux bouts, aussi pour [Stab:les] en bas [Träger:du]",
+    "Verankerung der Stäbe unten": "[Verankerung:Sg] [Stab:des] du bas",
+    "Von der Stirne bis hinter die Aufhängung": "De l’extrémité jusque derrière la suspension",
+    "Was die Bügel aufhängen": "Ce que suspendent les [Bügel:pl]",
+    "Was hinter der Aufhängung bleibt": "Ce qui reste derrière la suspension",
+    "Welche": "Lesquelles",
+    "Wie die Bügel oben und unten verankert sind: sie umfassen dort Stäbe.":
+        "Comment les [Bügel:pl] sont ancrés en haut et en bas : ils y entourent des [Stab:pl].",
+    "Zug in den Stäben unten, die Strebe im Träger unter 45°":
+        "Traction dans [Stab:les] du bas, avec [Druckstrebe:le] dans [Träger:le] à 45°",
+    "Zugband der Nase": "[Zugband:Sg] du nez",
+    "bis zur Stirne ist wenig Platz: meist brauchen sie Haken oder liegende Schlaufen":
+        (
+            "il y a peu de place jusqu’à l’extrémité : il faut le plus souvent des crochets ou des"
+            " boucles horizontales"),
+    "die Auflagerkraft, positiv, wenn der Träger aufliegt":
+        "[Auflagerkraft:le], positive si [Träger:le] appuie",
+    "die Bügel für die Querkraft des Trägers sind andere; sie beginnen dahinter":
+        (
+            "les [Bügel:pl] pour l’[Querkraft:sg] [Träger:du] sont d’autres ; ils commencent "
+            "derrière"),
+    "hinter dem Lager müssen die Stäbe noch Platz haben, um ihre Kraft abzugeben":
+        "au-delà [Lager:du], [Stab:les] doivent encore avoir la place de transmettre leur force",
+    "im Träger": "dans [Träger:le]",
+    "in der Nase": "dans le nez",
+    "in der Nase braucht es dazu liegende Bügel, zusammen etwa ein Viertel des Zugbands":
+        (
+            "dans le nez, il faut en plus des [Bügel:pl] horizontaux, au total environ un quart "
+            "[Zugband:du]"),
+    "je Kombination die Bemessungswerte am Lager":
+        "par combinaison, les [Bemessungswert:pl] [Lager:au]",
+    "sie gehen gerade weiter und müssen hinter den Bügeln noch lang genug sein":
+        (
+            "elles continuent tout droit et doivent être encore assez longues derrière les "
+            "[Bügel:pl]"),
+    (
+        "so klein wie möglich: er dreht an der Nase. Verschiebt sich das Lager oder verdreht sich "
+        "der Träger, den grösseren Abstand eingeben"):
+        (
+            "aussi petite que possible : elle fait tourner le nez. Si [Lager:le] se déplace ou si "
+            "[Träger:le] tourne, saisir la plus grande distance"),
+    "unten in der Nase, in einer Lage. Eine liegende Schlaufe zählt als zwei Stäbe":
+        "en bas du nez, en une nappe. Une boucle horizontale compte pour deux [Stab:pl]",
+    "{n} Stäbe ⌀{D:.0f} haben nebeneinander keinen Platz: b muss mehr als {ab:.0f} mm sein.":
+        "{n} [Stab:pl] ⌀{D:.0f} n’ont pas la place côte à côte : b doit dépasser {ab:.0f} mm.",
+    (
+        "{n} Stäbe ⌀{D:.0f} liegen dicht: zwischen ihnen sind {ist:.0f} mm frei, es sollen "
+        "mindestens {ab:.0f} mm sein ({stelle})."):
+        (
+            "{n} [Stab:pl] ⌀{D:.0f} sont serrées : il y a {ist:.0f} mm de libre entre elles, il en"
+            " faudrait au moins {ab:.0f} mm ({stelle})."),
+    "Überdeckung aller Stäbe": "[Betonüberdeckung:Sg] de toutes [Stab:les]",
+    "Ab der Ausklinkung, unter den Bügeln durch":
+        "Depuis [Ausklinkung:le], en passant sous les [Bügel:pl]",
+    "Abstand des Lagers von der Ausklinkung": "Distance entre [Lager:le] et [Ausklinkung:le]",
+    "Abstand des ersten Bügels von der Ausklinkung":
+        "Distance entre le premier [Bügel:sg] et [Ausklinkung:le]",
+    (
+        "Das Abplatzen der Ecke hinter der Lagerplatte, das Lager selbst und eine Kraft quer zum "
+        "Träger."):
+        (
+            "L’éclatement du coin derrière [Lagerplatte:le], [Lager:le] lui-même et une force "
+            "perpendiculaire [Träger:au]."),
+    "Die Lagerplatte reicht in die Ausklinkung: a_c muss mindestens {ab:.0f} mm sein.":
+        "[Lagerplatte:Le] dépasse [Ausklinkung:le] : a_c doit être d’au moins {ab:.0f} mm.",
+    (
+        "Die Rissbreite in der Ecke der Ausklinkung. Schräge Stäbe dort helfen, zählen hier aber "
+        "nicht."):
+        (
+            "[Rissbreite:Le] dans le coin [Ausklinkung:du]. Des [Stab:pl] inclinées y aident, mais"
+            " ne comptent pas ici."),
+    "Höhe des Trägers hinter der Ausklinkung": "Hauteur [Träger:du] derrière [Ausklinkung:le]",
+    "Länge der Stäbe im Träger, ab der Ausklinkung":
+        "Longueur [Stab:des] dans [Träger:le], depuis [Ausklinkung:le]",
+    "Nur die, welche bis zur Ausklinkung reichen":
+        "Seulement celles qui vont jusqu’à [Ausklinkung:le]",
+    "Von der Ausklinkung bis zum Ende des Trägers": "[Ausklinkung:Du] au bout [Träger:du]",
+    "Von der Ausklinkung bis zur Mitte der Aufhängung":
+        "[Ausklinkung:Du] au milieu de la suspension",
+    "Von der Ausklinkung bis zur Mitte der Lagerplatte":
+        "[Ausklinkung:Du] au milieu [Lagerplatte:du]",
+    "Was über der Ausklinkung bleibt": "Ce qui reste au-dessus [Ausklinkung:du]",
+    (
+        "dicht an der Ausklinkung und dicht beieinander: liegt ihre Mitte weiter hinten, wächst "
+        "der Zug in der Nase"):
+        (
+            "tout près [Ausklinkung:du] et serrés : si leur milieu est plus en arrière, la "
+            "traction dans le nez augmente"),
+    "die Stäbe unten im Träger, die bis zur Ausklinkung reichen":
+        "[Stab:les] en bas [Träger:du] qui vont jusqu’à [Ausklinkung:le]",
+    (
+        "gleich hinter der Ausklinkung tragen sie die ganze Auflagerkraft vom unteren Rand des "
+        "Trägers nach oben"):
+        (
+            "juste derrière [Ausklinkung:le], ils portent toute [Auflagerkraft:le] entre le haut "
+            "et le bas [Träger:du]"),
+    (
+        "was am Ende über der Ausklinkung vom Träger bleibt. Je höher sie ist, desto kleiner der "
+        "Zug in ihr"):
+        (
+            "ce qui reste [Träger:du] à son bout, au-dessus [Ausklinkung:du]. Plus il est haut, "
+            "plus la traction y est faible"),
+    "Abstand der Bügel": "Entraxe [Bügel:des]",
+    "Abstand der Bügel unter sich": "Entraxe [Bügel:des] entre eux",
 }

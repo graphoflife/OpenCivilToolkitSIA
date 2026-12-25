@@ -388,21 +388,21 @@ class TestAngabengruppen(unittest.TestCase):
         # der Querschnitt des Kerns wie der des Unterzugs; sie stehen hier je
         # in einer Liste.
         self.assertEqual(sorted(gruppen),
-                         ["Abmessungen – Beton C30/37", "Abstände der Bolzen", "Abstände der Nägel", "Abstände der Schrauben", "Abstände der Stabdübel", "Anker", "Anordnung", "Auflager", "Ausklinkung", "Balkenschuh", "Baugrund", "Beiwerte",
+                         ["Abmessungen – Beton C30/37", "Abstände der Bolzen", "Abstände der Nägel", "Abstände der Schrauben", "Abstände der Stabdübel", "Anker", "Anordnung", "Aufhängung", "Auflager", "Ausklinkung", "Balkenschuh", "Baugrund", "Beiwerte",
                           "Beiwerte und Durchmesser",
                           "Bemessung", "Bewehrung", "Blech und Naht", "Bleche aussen", "Boden", "Bolzen",
                           "Bruttoquerschnitt", "Dach", "Einschnitt", "Erddruck", "Form", "Fuge", "Fundament", "Fussplatte", "Gebäude", "Gelände und Auflast",
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
                           "Grundwasser", "Gurt", "Hauptträger", "Holz", "Kern «Kern aus vier Wänden»",
-                          "Knotenblech und Naht", "Konsole", "Lagerplatte", "Laschen", "Laschen am Flansch", "Laschen am Steg", "Last am Kopf", "Last und Lagerplatte", "Lochbleche", "Mörtel und Beton", "Nachweis", "Nebenträger", "Nägel", "Nähte am Träger", "Oberes Holz", "Ort", "Pfahl",
+                          "Knotenblech und Naht", "Konsole", "Lager und Lagerplatte", "Lagerplatte", "Laschen", "Laschen am Flansch", "Laschen am Steg", "Last am Kopf", "Last und Lagerplatte", "Lochbleche", "Mörtel und Beton", "Nachweis", "Nebenträger", "Nägel", "Nähte am Träger", "Oberes Holz", "Ort", "Pfahl",
                           "Platte und Naht", "Pressung in der Sohle",
                           "Querkraft am Fuss", "Querkraft und Abheben", "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
                           "Schicht 2: Kies, sandig", "Schicht 2: Moräne",
                           "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Schlitzbleche", "Schrauben im Stoss", "Schraubenbild",
                           "Schraubenreihe", "Schräge Schrauben", "Schwelle", "Sohlreibung", "Stab",
-                          "Stabdübel", "Strebe", "Stäbe durch die Fuge", "Stütze", "Stütze am Knoten", "Träger", "Unteres Holz", "Verhaltensbeiwert", "Wand", "Wind", "Winkel", "Winkelverbinder", "Zugband", "Zweites Holz",
+                          "Stabdübel", "Strebe", "Stäbe durch die Fuge", "Stäbe unten", "Stütze", "Stütze am Knoten", "Träger", "Träger und Nase", "Unteres Holz", "Verhaltensbeiwert", "Wand", "Wind", "Winkel", "Winkelverbinder", "Zugband", "Zugband der Nase", "Zweites Holz",
                           "Äusserer Widerstand", "Überdeckungen"])
         self.assertEqual(gruppen["Fundament"],
                          ["Breite des Fundaments", "Länge des Fundaments",
@@ -700,6 +700,9 @@ class TestAngabengruppen(unittest.TestCase):
                 "l_p", "b_p", "t", "ue", "t_m", "f_ckm", "a_R", "d", "B", "H", "mu")),
             *(f"verbindung.j26.{n}" for n in (
                 "l_K", "h", "h_v", "b", "h_S", "a_c", "l_P", "b_P", "n", "D", "c", "l_S")),
+            *(f"verbindung.j27.{n}" for n in (
+                "h_T", "b", "h", "l_K", "a_c", "l_P", "b_P", "n", "D", "c", "l_S", "n_h", "D_h", "e_1", "s_h", "n_u",
+                "D_u")),
             *(f"verbindung.j13.{n}" for n in (
                 "b", "d", "beta", "b_2", "h", "a_v", "t_v", "eta_w")),
             *(f"verbindung.j10.{n}" for n in (

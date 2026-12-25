@@ -1,5 +1,5 @@
 ---
-erzeugt: bb3a2b77544b
+erzeugt: e98ff40a2e7e
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 5.2.5.8"
@@ -40,6 +40,7 @@ $$
 
 - [[Länge der Stäbe]]
 - [[Verankerung des Zugbands]]
+- [[Verankerung der Stäbe unten]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

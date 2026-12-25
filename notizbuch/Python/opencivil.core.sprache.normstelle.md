@@ -1,5 +1,5 @@
 ---
-erzeugt: deb25de9a714
+erzeugt: 9260b7965b0e
 art: modul
 tags: [modul]
 ---
@@ -130,6 +130,7 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
+- [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]

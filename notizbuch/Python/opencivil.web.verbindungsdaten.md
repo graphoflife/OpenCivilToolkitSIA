@@ -1,5 +1,5 @@
 ---
-erzeugt: 829d3c8f209a
+erzeugt: c8dd66a9677f
 art: modul
 tags: [modul]
 ---
@@ -98,6 +98,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
+- [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.betonierfuge]]
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.einspannung]]

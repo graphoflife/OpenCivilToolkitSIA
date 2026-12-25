@@ -1,5 +1,5 @@
 ---
-erzeugt: 60b6c09a53e8
+erzeugt: a59737003b94
 art: modul
 tags: [modul]
 ---
@@ -652,6 +652,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.stuetzmauer.unbewehrt]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.druck]]
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]

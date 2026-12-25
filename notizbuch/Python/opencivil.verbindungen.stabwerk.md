@@ -1,5 +1,5 @@
 ---
-erzeugt: a87bc4333889
+erzeugt: 3f2ef425c738
 art: modul
 tags: [modul]
 ---
@@ -22,6 +22,11 @@ auf die Höhe `y`. Um diesen Knoten dreht die Last mit dem Hebelarm
 `a = a_c + a_1/2 + h_a · H/F`: eine Kraft längs wirkt um h_a über dem Zugband
 und schiebt die Last so weit hinaus. `b · f_c · y · (d − y/2) = F · a` gibt y,
 und damit den Hebelarm `z = d − y/2` und das Zugband `T = F · a/z + H`.
+
+Am ausgeklinkten Ende eines Trägers ([[opencivil.verbindungen.stabwerk#Ausklinkung|Ausklinkung]]) steht dasselbe auf dem
+Kopf: die Strebe endet oben an der Aufhängung, in der Mitte ihrer Bügel, und
+`a = a_c + e_h + h_a · H/F`. Die Bügel tragen F nach unten; dort setzt die nächste
+Strebe an, unter 45°, und zieht mit F an den Stäben unten.
 
 
 ## NACH VORGABE, NICHT NACHGESCHLAGEN
@@ -56,7 +61,8 @@ Stäbe in einer Lage, quer verteilt.
 - `D: float`
 - `c: float` – Die Überdeckung, oben, zur Seite und vorn.
 - `l_innen: float` – Wie weit sie über den Anschnitt hinaus in das tragende Bauteil reichen.
-- `ende: Stabende`
+- `ende: Stabende` – Am Rand, hinter der Lagerplatte.
+- `ende_innen: Stabende` – Und im tragenden Bauteil.
 
 #### Zugband.A_s
 
@@ -93,6 +99,15 @@ Die Masse, von denen die Nachweise lesen.
 - `f_c: float` – Und in der Strebe.
 - `zugband: Zugband`
 
+#### Stabwerk.e_h
+
+```python
+@property
+def e_h(self) -> Optional[float]
+```
+
+Vom Anschnitt zur Mitte der Aufhängung – eine Konsole hat keine.
+
 #### Stabwerk.h_a
 
 ```python
@@ -119,6 +134,73 @@ def b_S(self) -> float
 ```
 
 Wie breit die Strebe unter der Last ist: über die Höhe des Knotens breitet sie sich 1 : 2 aus.
+
+### Aufhaengung
+
+```python
+@dataclass(frozen=True)
+class Aufhaengung
+```
+
+Zweischnittige Bügel, die eine Kraft von oben nach unten tragen.
+
+- `n: int`
+- `D: float`
+- `erster: float` – Vom Anschnitt bis zur Achse des ersten.
+- `s: float`
+
+#### Aufhaengung.A_s
+
+```python
+@property
+def A_s(self) -> float
+```
+
+#### Aufhaengung.e_h
+
+```python
+@property
+def e_h(self) -> float
+```
+
+Vom Anschnitt zu ihrer Mitte.
+
+### Ausklinkung
+
+```python
+@dataclass(frozen=True)
+class Ausklinkung(Stabwerk)
+```
+
+Das Stabwerk im ausgeklinkten Ende eines Trägers.
+
+- `aufhaengung: Aufhaengung`
+- `unten: Zugband` – Die Stäbe unten im Träger; `l_innen` zählt bei ihnen nicht.
+
+#### Ausklinkung.e_h
+
+```python
+@property
+def e_h(self) -> float
+```
+
+#### Ausklinkung.l_innen
+
+```python
+@property
+def l_innen(self) -> float
+```
+
+Was vom Zugband hinter der Aufhängung bleibt.
+
+#### Ausklinkung.l_unten
+
+```python
+@property
+def l_unten(self) -> float
+```
+
+Von der Stirne bis hinter die Aufhängung, so weit reichen die Stäbe unten.
 
 ### Stabkraefte
 
@@ -183,6 +265,9 @@ Wie dick die Strebe unter der Last ist, quer zu ihrer Richtung.
 
 ## Gebraucht von
 
+- [[opencivil.verbindungen.arten.betonauflager]]
+- [[opencivil.verbindungen.arten.betonauflager_bild]]
 - [[opencivil.verbindungen.arten.konsole]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.nachweise_ausklinkung]]
 - [[opencivil.verbindungen.nachweise_stabwerk]]

@@ -4,7 +4,8 @@ opencivil/projekt/verbindung_beton.py -- Beton an Beton, wie die Oberfläche ihn
 VERANTWORTUNG:
 Die Masse einer Betonierfuge und eines Bewehrungsanschlusses als speicherbare
 Datenklassen (:class:`~opencivil.projekt.artteil.Artteil`): was beide haben
-(:class:`Fugenteil`), und je was nur einer hat. Dazu die einer Konsole. Die Vorgaben nennt
+(:class:`Fugenteil`), und je was nur einer hat. Dazu die einer Konsole und eines
+ausgeklinkten Auflagers. Die Vorgaben nennt
 :mod:`opencivil.projekt.verbindung`.
 """
 
@@ -18,7 +19,9 @@ from opencivil.core.sprache import T
 from opencivil.projekt.artteil import Artteil
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich
-from opencivil.verbindungen.arten import betonierfuge as unter_schub, bewehrungsanschluss as mit_moment, konsole
+from opencivil.verbindungen.arten import (
+    betonauflager, betonierfuge as unter_schub, bewehrungsanschluss as mit_moment, konsole,
+)
 from opencivil.verbindungen.fuge import Fugenflaeche, Stabende, Stablage
 
 if TYPE_CHECKING:
@@ -103,3 +106,38 @@ class KonsoleEintrag(Artteil):
 
     def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
         return {"ende": self.ende}
+
+
+@dataclass
+class BetonauflagerEintrag(Artteil):
+    """Ein Träger 300 × 650 mm mit einer Nase von 350 mm, dahinter vier Bügel ⌀10."""
+
+    VORGABEN = betonauflager.VORGABEN
+
+    h_T: float = bereich(650.0, heisst=T("Höhe des Trägers h_T"), einheit=MM, ueber=0.0)
+    b: float = bereich(300.0, heisst=T("Breite b"), einheit=MM, ueber=0.0)
+    h: float = bereich(350.0, heisst=T("Höhe der Nase h"), einheit=MM, ueber=0.0)
+    l_K: float = bereich(260.0, heisst=T("Länge der Nase l_N"), einheit=MM, ueber=0.0)
+    a_c: float = bereich(100.0, heisst=T("Abstand des Lagers a_c"), einheit=MM, ueber=0.0)
+    l_P: float = bereich(100.0, heisst=T("Länge l_P"), einheit=MM, ueber=0.0)
+    b_P: float = bereich(200.0, heisst=T("Breite b_P"), einheit=MM, ueber=0.0)
+    n: int = bereich(4, heisst=T("Anzahl Stäbe"), einheit=EINHEITSLOS, ab=2, bis=20)
+    D: float = bereich(14.0, heisst=T("Durchmesser ⌀"), einheit=MM, ab=6.0, bis=40.0)
+    c: float = bereich(35.0, heisst=T("Überdeckung c"), einheit=MM, ueber=0.0)
+    l_S: float = bereich(650.0, heisst=T("Länge im Träger l_S"), einheit=MM, ueber=0.0)
+    ende: Stabende = Stabende.HAKEN
+    """Vorn in der Nase; im Träger sind die Stäbe gerade."""
+
+    n_h: int = bereich(4, heisst=T("Anzahl Bügel"), einheit=EINHEITSLOS, ab=1, bis=20)
+    D_h: float = bereich(10.0, heisst=T("Durchmesser ⌀_h"), einheit=MM, ab=6.0, bis=40.0)
+    e_1: float = bereich(40.0, heisst=T("Erster Bügel e_1"), einheit=MM, ueber=0.0)
+    s_h: float = bereich(50.0, heisst=T("Abstand der Bügel s_h"), einheit=MM, ueber=0.0)
+    n_u: int = bereich(3, heisst=T("Anzahl Stäbe unten"), einheit=EINHEITSLOS, ab=2, bis=20)
+    D_u: float = bereich(16.0, heisst=T("Durchmesser ⌀_u"), einheit=MM, ab=6.0, bis=40.0)
+    ende_unten: Stabende = Stabende.HAKEN
+
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        return (self,)
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        return {"ende": self.ende, "ende_unten": self.ende_unten}

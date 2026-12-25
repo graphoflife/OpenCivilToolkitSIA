@@ -1,5 +1,5 @@
 ---
-erzeugt: 6bcdec4c4eab
+erzeugt: e29c683c7e2e
 art: modul
 tags: [modul]
 ---
@@ -138,6 +138,8 @@ Dasselbe, gekippt: was längs x lag, steht.
 
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
+- [[opencivil.verbindungen.arten.betonauflager]]
+- [[opencivil.verbindungen.arten.betonauflager_bild]]
 - [[opencivil.verbindungen.arten.druck]]
 - [[opencivil.verbindungen.arten.druck_bild]]
 - [[opencivil.verbindungen.arten.einspannung]]

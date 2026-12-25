@@ -26,7 +26,7 @@ from opencivil.verbindungen import (
     nachweise as am_blech, nachweise_auflager as am_auflager, nachweise_druck as am_druck, nachweise_einspannung as am_anker,
     nachweise_formteil as am_formteil, nachweise_fuge as am_beton, nachweise_fuss as am_fuss, nachweise_holz as am_holz,
     nachweise_holzfuss as am_holzfuss, nachweise_knoten as am_knoten,
-    nachweise_stabwerk as am_stabwerk, nachweise_stoss as am_stoss, nachweise_versatz as am_versatz, nachweise_vollgewinde as am_gewinde,
+    nachweise_ausklinkung as an_ausklinkung, nachweise_stabwerk as am_stabwerk, nachweise_stoss as am_stoss, nachweise_versatz as am_versatz, nachweise_vollgewinde as am_gewinde,
 )
 from opencivil.verbindungen.arten import ARTEN
 from opencivil.verbindungen.bauteil import Verbindungsbefund
@@ -39,13 +39,13 @@ if TYPE_CHECKING:
 
 #: Die Felder der Nachweise aller Arten, in der Folge der Herleitung: zuerst
 #: die Verbindungsmittel, dann das Holz, dann der Stahl, der Stoss, der Rahmenknoten, der Stützenfuss,
-#: der Träger auf Beton, die Fuge im Beton und die Konsole.
+#: der Träger auf Beton, die Fuge im Beton, die Konsole und das ausgeklinkte Auflager.
 FELDER = tuple(f"verbindung_{k.FELD}" for k in (
     am_blech.Abscheren, am_formteil.Formteiltrag, *am_holz.NACHWEISE, *am_druck.NACHWEISE, *am_versatz.NACHWEISE,
     *am_gewinde.NACHWEISE[:3], *am_holzfuss.NACHWEISE,
     *am_blech.NACHWEISE[1:], am_blech.Stirnkraft, *am_stoss.EIGENE, *am_knoten.NACHWEISE,
     am_fuss.Fussdruck, *am_anker.NACHWEISE[:3],
-    *am_fuss.NACHWEISE[1:], *am_auflager.NACHWEISE, *am_beton.NACHWEISE, *am_stabwerk.NACHWEISE))
+    *am_fuss.NACHWEISE[1:], *am_auflager.NACHWEISE, *am_beton.NACHWEISE, *am_stabwerk.NACHWEISE, *an_ausklinkung.EIGENE))
 
 #: Je Materialfeld des Eintrags die Rolle des Stoffs im Kern und wie ihn die Maske nennt.
 STOFFE = {"stahl_traeger": ("traeger", T("Stahl des Trägers")),

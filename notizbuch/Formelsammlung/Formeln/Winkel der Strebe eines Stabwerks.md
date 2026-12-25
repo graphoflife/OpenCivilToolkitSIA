@@ -1,5 +1,5 @@
 ---
-erzeugt: 6833d763c383
+erzeugt: 409c557d4d3a
 art: formel
 tags: [formel]
 ---
@@ -17,7 +17,7 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $z$ | – | mm | [[Hebelarm der inneren Kräfte eines Stabwerks]] |
-| $a$ | – | mm | [[Hebelarm der Last auf einer Konsole]] |
+| $a$ | – | mm | [[Hebelarm der Last auf einer Konsole]], [[Hebelarm an einem ausgeklinkten Auflager]] |
 
 ## Beispiel
 

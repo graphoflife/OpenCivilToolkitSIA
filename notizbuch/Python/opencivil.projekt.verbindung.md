@@ -1,5 +1,5 @@
 ---
-erzeugt: 6194141e3b26
+erzeugt: d954b6440b3d
 art: modul
 tags: [modul]
 ---
@@ -42,6 +42,8 @@ ein Blech von 130 × 8 mm.
 Ein Meter einer glatten Fuge von 250 mm Dicke mit ⌀12 alle 150 mm an beiden
 Seiten; als Anschluss einer Wand unten mit Haken, oben gestossen. Eine Konsole von
 300 × 400 mm Höhe, 300 mm vor der Stütze, die Last 150 mm vor ihr, mit vier ⌀14.
+Ein Träger 300 × 650 mit einer Nase von 350 mm Höhe, darin vier ⌀14, dahinter vier
+Bügel ⌀10 alle 50 mm und unten drei ⌀16.
 
 ## Inhalt
 
@@ -418,6 +420,7 @@ Eine Verbindung – siehe Dateikopf.
 - `betonierfuge: BetonierfugeEintrag = teil(BetonierfugeEintrag, heisst=T('Betonierfuge'))`
 - `bewehrungsanschluss: BewehrungsanschlussEintrag = teil(BewehrungsanschlussEintrag, heisst=T('Bewehrungsanschluss'))`
 - `konsole: KonsoleEintrag = teil(KonsoleEintrag, heisst=T('Konsole'))`
+- `betonauflager: BetonauflagerEintrag = teil(BetonauflagerEintrag, heisst=T('Ausgeklinktes Auflager'))`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)` – Die von Hand – die aus einem Balkensystem kommen im Aufbau dazu.
 - `von_stabenden: VonStabendenEintrag = teil(VonStabendenEintrag, heisst=T('Aus dem Balkensystem'))`

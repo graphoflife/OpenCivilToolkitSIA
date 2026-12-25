@@ -332,6 +332,20 @@ export const ZEICHEN = {
     pfade: ['M3 2h7v20H3z', 'M10 9h10v5l-10 6', 'M5 11.5h13', 'M15.5 1.5v5 M13.8 5l1.7 1.8L17.2 5'],
     flaechen: ['M12.5 7.2h6V9h-6z'],
   },
+  // Ein Träger, der mit seiner Nase auf einem Lager liegt.
+  'vb-art-betonauflager': {
+    pfade: ['M2 3h19v8h-7v9H2z', 'M7.5 5.5v12 M10.5 5.5v12', 'M14 16h8v6h-8z'],
+    flaechen: ['M15.8 12h4v3h-4z'],
+  },
+  'vb-nase': {
+    pfade: ['M2 3h19v8h-7v9H2z', 'M5 8.5h13.5v-3'],
+  },
+  'vb-aufhaengung': {
+    pfade: ['M2 3h19v8h-7v9H2z', 'M5.5 5.5v12 M8.5 5.5v12 M11.5 5.5v12'],
+  },
+  'vb-staebe-unten': {
+    pfade: ['M2 3h19v8h-7v9H2z', 'M2 17.5h9.5v-3.5'],
+  },
   'vb-konsole': {
     pfade: ['M3 2h7v20H3z', 'M10 7h11v6l-11 7'],
   },

@@ -1,5 +1,5 @@
 ---
-erzeugt: 219aef486d3d
+erzeugt: 35ab51b0e6a3
 art: formel
 tags: [formel]
 ---
@@ -33,11 +33,13 @@ $$
 
 ## Im Code
 
+- [[opencivil.verbindungen.nachweise_ausklinkung#Laengslaenge.vergleich|Laengslaenge.vergleich]]
 - [[opencivil.verbindungen.nachweise_stabwerk#Zugbandlaenge.im_stabwerk|Zugbandlaenge.im_stabwerk]]
 
 ## Themen
 
 - [[Verankerung des Zugbands]]
+- [[Verankerung der Stäbe unten]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

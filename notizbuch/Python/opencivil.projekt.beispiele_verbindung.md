@@ -1,5 +1,5 @@
 ---
-erzeugt: 95fbfa85992c
+erzeugt: 67be317f4693
 art: modul
 tags: [modul]
 ---
@@ -40,7 +40,8 @@ Laschenstösse ([[opencivil.projekt.beispiele_verbindung#_laschenstoesse|_lasche
 ([[opencivil.projekt.beispiele_verbindung#_versaetze|_versaetze]]), die schrägen Schrauben ([[opencivil.projekt.beispiele_verbindung#_vollgewinde|_vollgewinde]]), die
 genagelten Lochbleche ([[opencivil.projekt.beispiele_verbindung#_lochbleche|_lochbleche]]), die Stützenfüsse
 ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]), die eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]), die
-Träger auf Beton ([[opencivil.projekt.beispiele_verbindung#_stahlauflager|_stahlauflager]]) und die Konsolen ([[opencivil.projekt.beispiele_verbindung#_konsolen|_konsolen]]).
+Träger auf Beton ([[opencivil.projekt.beispiele_verbindung#_stahlauflager|_stahlauflager]]), die Konsolen ([[opencivil.projekt.beispiele_verbindung#_konsolen|_konsolen]]) und die
+ausgeklinkten Auflager ([[opencivil.projekt.beispiele_verbindung#_betonauflager|_betonauflager]]).
 
 ### _stirnplatten
 
@@ -300,6 +301,15 @@ def _konsolen(p: Projekt) -> None
 Eine hohe Konsole mit geraden Stäben, die der Wind anhebt und an der er allein
 zieht. Eine, an der alles zu schwach ist und die Last weit vorn steht. Eine so
 niedrige, dass die Strebe kein Gleichgewicht findet. Und eine, deren Last vor ihr steht.
+
+### _betonauflager
+
+```python
+def _betonauflager(p: Projekt) -> None
+```
+
+Ein hoher Träger, den der Wind auch anhebt; seine geraden Stäbe reichen unten nicht. Einer, an dem alles
+zu schwach ist. Eine Nase, die für ihre Strebe zu lang ist. Und eine, deren Zugband schon in den Bügeln endet.
 
 
 ## Braucht

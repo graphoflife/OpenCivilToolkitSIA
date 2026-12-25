@@ -1,5 +1,5 @@
 ---
-erzeugt: f1f2990df6d1
+erzeugt: ede97920a1af
 art: modul
 tags: [modul]
 ---
@@ -542,6 +542,15 @@ def konsole(roh: Any) -> Tuple[Any, List[str]]
 
 Der Uebergang zu den Konsolen aus Beton (2026-12-25): eine Verbindung hat
 einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
+
+### betonauflager
+
+```python
+def betonauflager(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum ausgeklinkten Auflager aus Beton (2026-12-25): eine
+Verbindung hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 13630a1d0276
+erzeugt: 33e73095f98e
 art: modul
 tags: [modul]
 ---
@@ -466,6 +466,8 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
+- [[opencivil.verbindungen.arten.betonauflager]]
+- [[opencivil.verbindungen.arten.betonauflager_bild]]
 - [[opencivil.verbindungen.arten.betonierfuge]]
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.druck]]
@@ -535,6 +537,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.mittel.vollgewinde]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_auflager]]
+- [[opencivil.verbindungen.nachweise_ausklinkung]]
 - [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.nachweise_einspannung]]
 - [[opencivil.verbindungen.nachweise_formteil]]

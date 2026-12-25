@@ -1,5 +1,5 @@
 ---
-erzeugt: be2b3012a6a8
+erzeugt: 3e9c6dc1ff5c
 art: modul
 tags: [modul]
 ---
@@ -11,7 +11,8 @@ tags: [modul]
 
 Die Masse einer Betonierfuge und eines Bewehrungsanschlusses als speicherbare
 Datenklassen ([[opencivil.projekt.artteil#Artteil|Artteil]]): was beide haben
-([[opencivil.projekt.verbindung_beton#Fugenteil|Fugenteil]]), und je was nur einer hat. Dazu die einer Konsole. Die Vorgaben nennt
+([[opencivil.projekt.verbindung_beton#Fugenteil|Fugenteil]]), und je was nur einer hat. Dazu die einer Konsole und eines
+ausgeklinkten Auflagers. Die Vorgaben nennt
 [[opencivil.projekt.verbindung]].
 
 ## Inhalt
@@ -124,6 +125,48 @@ def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
 def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 ```
 
+### BetonauflagerEintrag
+
+```python
+@dataclass
+class BetonauflagerEintrag(Artteil)
+```
+
+Ein Träger 300 × 650 mm mit einer Nase von 350 mm, dahinter vier Bügel ⌀10.
+
+- `VORGABEN = betonauflager.VORGABEN`
+- `h_T: float = bereich(650.0, heisst=T('Höhe des Trägers h_T'), einheit=MM, ueber=0.…`
+- `b: float = bereich(300.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `h: float = bereich(350.0, heisst=T('Höhe der Nase h'), einheit=MM, ueber=0.0)`
+- `l_K: float = bereich(260.0, heisst=T('Länge der Nase l_N'), einheit=MM, ueber=0.0)`
+- `a_c: float = bereich(100.0, heisst=T('Abstand des Lagers a_c'), einheit=MM, ueber=…`
+- `l_P: float = bereich(100.0, heisst=T('Länge l_P'), einheit=MM, ueber=0.0)`
+- `b_P: float = bereich(200.0, heisst=T('Breite b_P'), einheit=MM, ueber=0.0)`
+- `n: int = bereich(4, heisst=T('Anzahl Stäbe'), einheit=EINHEITSLOS, ab=2, bis=2…`
+- `D: float = bereich(14.0, heisst=T('Durchmesser ⌀'), einheit=MM, ab=6.0, bis=40.0)`
+- `c: float = bereich(35.0, heisst=T('Überdeckung c'), einheit=MM, ueber=0.0)`
+- `l_S: float = bereich(650.0, heisst=T('Länge im Träger l_S'), einheit=MM, ueber=0.0)`
+- `ende: Stabende = Stabende.HAKEN` – Vorn in der Nase; im Träger sind die Stäbe gerade.
+- `n_h: int = bereich(4, heisst=T('Anzahl Bügel'), einheit=EINHEITSLOS, ab=1, bis=2…`
+- `D_h: float = bereich(10.0, heisst=T('Durchmesser ⌀_h'), einheit=MM, ab=6.0, bis=40…`
+- `e_1: float = bereich(40.0, heisst=T('Erster Bügel e_1'), einheit=MM, ueber=0.0)`
+- `s_h: float = bereich(50.0, heisst=T('Abstand der Bügel s_h'), einheit=MM, ueber=0.…`
+- `n_u: int = bereich(3, heisst=T('Anzahl Stäbe unten'), einheit=EINHEITSLOS, ab=2,…`
+- `D_u: float = bereich(16.0, heisst=T('Durchmesser ⌀_u'), einheit=MM, ab=6.0, bis=40…`
+- `ende_unten: Stabende = Stabende.HAKEN`
+
+#### BetonauflagerEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### BetonauflagerEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
 
 ## Braucht
 
@@ -133,6 +176,7 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.betonierfuge]]
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.konsole]]

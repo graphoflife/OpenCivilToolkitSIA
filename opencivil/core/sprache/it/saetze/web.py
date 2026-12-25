@@ -675,4 +675,10 @@ SAETZE: Dict[str, str] = {
         (
             "Di fianco, la linea mostra come [Last:il] passa nel [Stütze:sg]; in alto lo trattiene"
             " [Zugband:il] con {A}. Le [Bügel:pl] non sono disegnate."),
+    (
+        "In der Ansicht zeigt die Linie, wie die Auflagerkraft nach oben zu den Bügeln geht. Diese"
+        " haben zusammen {A}, das Zugband der Nase {B}. Die übrigen Bügel sind nicht gezeichnet."):
+        (
+            "Di fianco, la linea mostra come [Auflagerkraft:il] sale alle [Bügel:pl]. Queste hanno"
+            " in totale {A}, [Zugband:il] del dente {B}. Le altre [Bügel:pl] non sono disegnate."),
 }

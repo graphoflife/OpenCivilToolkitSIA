@@ -1,5 +1,5 @@
 ---
-erzeugt: 056e53cca5dd
+erzeugt: 6902320fdca2
 art: modul
 tags: [modul]
 ---
@@ -791,6 +791,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.stuetzmauer.unbewehrt]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
+- [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.druck]]
 - [[opencivil.verbindungen.arten.einspannung]]

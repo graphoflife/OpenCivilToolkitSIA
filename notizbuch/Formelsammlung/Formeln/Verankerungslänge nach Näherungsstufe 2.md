@@ -1,5 +1,5 @@
 ---
-erzeugt: 287b91bc7ebf
+erzeugt: f725acf40315
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 5.2.5.6, (108)"
@@ -67,6 +67,7 @@ $$
 - [[Anker auf Zug]]
 - [[Länge der Stäbe]]
 - [[Verankerung des Zugbands]]
+- [[Verankerung der Stäbe unten]]
 - [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

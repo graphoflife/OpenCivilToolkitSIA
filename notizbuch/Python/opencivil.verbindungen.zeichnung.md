@@ -1,5 +1,5 @@
 ---
-erzeugt: b52c000cd360
+erzeugt: fb90d2b38643
 art: modul
 tags: [modul]
 ---
@@ -139,6 +139,8 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
+- [[opencivil.verbindungen.arten.betonauflager]]
+- [[opencivil.verbindungen.arten.betonauflager_bild]]
 - [[opencivil.verbindungen.arten.druck]]
 - [[opencivil.verbindungen.arten.druck_bild]]
 - [[opencivil.verbindungen.arten.einspannung]]

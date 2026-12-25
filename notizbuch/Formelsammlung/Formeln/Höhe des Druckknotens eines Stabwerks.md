@@ -1,5 +1,5 @@
 ---
-erzeugt: eb04fca0b4dc
+erzeugt: 388ce2b1412c
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -19,7 +19,7 @@ $$
 | --- | --- | --- | --- |
 | $d$ | – | mm | Zwischenwert |
 | $F_{Ed}$ | – | kN | Zwischenwert |
-| $a$ | – | mm | [[Hebelarm der Last auf einer Konsole]] |
+| $a$ | – | mm | [[Hebelarm der Last auf einer Konsole]], [[Hebelarm an einem ausgeklinkten Auflager]] |
 | $b$ | Breite der Konsole | mm | Vorgabe |
 | $f_{c,S}$ | – | N/mm² | [[Druckfestigkeit einer Strebe]] |
 

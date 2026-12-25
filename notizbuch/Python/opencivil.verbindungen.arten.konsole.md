@@ -1,5 +1,5 @@
 ---
-erzeugt: 575ece3c6dcc
+erzeugt: 224429e7a074
 art: modul
 tags: [modul]
 ---
@@ -169,6 +169,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 - [[opencivil.projekt.verbindung_beton]]
 - [[opencivil.verbindungen.arten]]
+- [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.konsole_bild]]
 - [[opencivil.web.verbindungsdaten]]
 

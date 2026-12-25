@@ -7,6 +7,26 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, neunter Teil c) – ausgeklinktes Auflager
+
+Neu unter «Beton–Beton»: ein Träger, der mit einer Nase aufliegt. Beispiel: Träger
+300 × 650, Nase 350 mm hoch, C30/37, V = 200 kN und N = 40 kN, das Lager 100 mm vor der
+Ausklinkung. Das Zugband der Nase zieht mit 197 kN und hält 268 kN, also 1.36; die vier
+Bügel ⌀10 dahinter haben 1.37. Am knappsten ist die Verankerung vorn am Lager mit 1.12.
+
+Warum so gebaut:
+
+- **Die Nase ist die Konsole auf dem Kopf.** Druck am Lager, Strebe, Zugband und seine
+  Verankerung sind dieselben Nachweise; neu sind nur die Bügel und die Stäbe unten.
+- **Statt des Knotens in der Stütze steht die Mitte der Bügel.** Stehen sie weit
+  auseinander, wächst der Hebelarm: das sieht man sofort am Zugband.
+- **Die Bügel für die Querkraft zählen nicht mit.** Wer sie doppelt rechnet, hat an der
+  Ausklinkung zu wenig; darum heissen sie hier Aufhängung und haben eigene Felder.
+- **Schräge Stäbe in der Ecke** fehlen mit Absicht und stehen unter «Nicht geprüft».
+- **Datenfassung 44:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen, neunter Teil b) – Konsole
 
 Neu unter «Beton–Beton»: eine kurze Konsole an einer Stütze. Beispiel: 300 mm vor der

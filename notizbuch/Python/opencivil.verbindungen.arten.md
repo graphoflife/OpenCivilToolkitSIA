@@ -1,5 +1,5 @@
 ---
-erzeugt: 964a80e655f0
+erzeugt: ee13db92f4cb
 art: modul
 tags: [modul]
 ---
@@ -19,6 +19,8 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.auflage]] – woran ein Träger geschraubt ist, und ob dort Platz ist.
 - [[opencivil.verbindungen.arten.aussenbleche]] – ein Holz zwischen zwei Blechen, mit Bolzen.
 - [[opencivil.verbindungen.arten.balkenschuh]] – ein Nebenträger in einem Balkenschuh.
+- [[opencivil.verbindungen.arten.betonauflager]] – das ausgeklinkte Ende eines Trägers aus Beton.
+- [[opencivil.verbindungen.arten.betonauflager_bild]] – Ansicht und Schnitt eines ausgeklinkten Trägerendes.
 - [[opencivil.verbindungen.arten.betonierfuge]] – eine Betonierfuge unter Schub, mit oder ohne Stäbe.
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]] – eine Wand auf ihrem Fundament, mit Anschlussbewehrung.
 - [[opencivil.verbindungen.arten.druck]] – was Verbindungen teilen, in denen Holz auf Holz drückt.
@@ -131,6 +133,7 @@ Womit verbunden wird.
 - `BETONIERFUGE = ('betonierfuge', beschriftung(T('Betonierfuge')), T('Eine Fuge unter …`
 - `BEWEHRUNGSANSCHLUSS = ('bewehrungsanschluss', beschriftung(T('Bewehrungs\xadanschluss')), T…`
 - `KONSOLE = ('konsole', beschriftung(T('Konsole')), T('Eine kurze Konsole an eine…`
+- `BETONAUFLAGER = ('betonauflager', beschriftung(T('Ausgeklinktes Auflager')), T('Ein T…`
 
 #### Verbindungsart.paarung
 
@@ -150,6 +153,7 @@ def paarung(self) -> Paarung
 - [[opencivil.core.wahl]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
+- [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.betonierfuge]]
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.einspannung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 55f68a0f18b9
+erzeugt: 937aa5bf9ee1
 art: modul
 tags: [modul]
 ---
@@ -218,6 +218,7 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
+- [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.betonierfuge]]
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.druck]]

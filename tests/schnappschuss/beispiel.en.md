@@ -1,6 +1,6 @@
 # Beispiel
 
-890 calculations carried out, 1061 values determined.
+915 calculations carried out, 1085 values determined.
 
 ## Derivation
 
@@ -15085,6 +15085,556 @@ $$
 \alpha_{l,\text{GZT}} = \frac{l_{vorh}}{l_{b,h}} = \frac{190\,\mathrm{mm}}{153\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Dapped end: Dapped-end girder
+
+**Depth of the girder behind the notch**
+
+$$
+h_T = 650\,\mathrm{mm}
+$$
+
+**Width of the girder and the nib**
+
+$$
+b = 300\,\mathrm{mm}
+$$
+
+**Depth of the nib**
+
+$$
+h = 350\,\mathrm{mm}
+$$
+
+**Length of the nib**
+
+$$
+l_N = 260\,\mathrm{mm}
+$$
+
+**Distance of the bearing from the notch**
+
+$$
+a_c = 100\,\mathrm{mm}
+$$
+
+**Length of the bearing plate, along the girder**
+
+$$
+l_P = 100\,\mathrm{mm}
+$$
+
+**Width of the bearing plate, across the girder**
+
+$$
+b_P = 200\,\mathrm{mm}
+$$
+
+**Bars of the tie**
+
+$$
+n = 4
+$$
+
+**Diameter of the bars of the tie**
+
+$$
+\varnothing = 14\,\mathrm{mm}
+$$
+
+**Cover of all bars**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Length of the bars in the girder, from the notch**
+
+$$
+l_S = 650\,\mathrm{mm}
+$$
+
+**Stirrups of the hangers**
+
+$$
+n_h = 4
+$$
+
+**Diameter of the stirrups**
+
+$$
+\varnothing_h = 10\,\mathrm{mm}
+$$
+
+**Distance of the first stirrup from the notch**
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Spacing of the stirrups between each other**
+
+$$
+s_h = 50\,\mathrm{mm}
+$$
+
+**Bars at the bottom of the girder, up to its end face**
+
+$$
+n_u = 3
+$$
+
+**Diameter of the bars at the bottom of the girder**
+
+$$
+\varnothing_u = 16\,\mathrm{mm}
+$$
+
+#### Shape
+
+A girder 650 mm deep rests on a nib, 350 mm deep and 260 mm long. V is the support reaction, positive when it bears; N acts horizontally at the bearing.
+
+**Depth from the tie to the surface**
+
+$$
+d = h - c - \frac{\varnothing}{2} = 350\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 308\,\mathrm{mm}
+$$
+
+**From the notch to the middle of the hangers**
+
+$$
+e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2} = 40\,\mathrm{mm} + \frac{\left(4 - 1\right) \cdot 50\,\mathrm{mm}}{2} = 115\,\mathrm{mm}
+$$
+
+> **Assumption:** The support reaction goes up to the hangers through an inclined strut; at the bottom of the nib the tie holds it.
+
+> **Assumption:** The stirrups of the hangers carry the whole support reaction; behind them the strut in the girder stands at 45°.
+
+> **Assumption:** N counts in both directions as a pull on the nib.
+
+> **Assumption:** The tie has moderate bond, the bars at the bottom of the girder good bond.
+
+#### Not verified
+
+The girder behind the hangers: bending and shear force, and whether its stirrups allow a strut at 45°.
+
+How the stirrups are anchored at the top and bottom: they enclose bars there.
+
+The horizontal stirrups in the nib that hold the strut together: usual is a total of at least a quarter of the tie.
+
+The crack width in the corner of the notch. Inclined bars there help, but do not count here.
+
+The spalling of the corner behind the bearing plate, the bearing itself, and a force across the girder.
+
+Fatigue, earthquake and fire.
+
+### Pressure at the bearing plate
+
+#### Pressure at the bearing plate – GZT
+
+**Strength at the bearing plate: the tie crosses the compression at a right angle** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,L} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the concrete at the bearing plate carries**
+
+$$
+F_{Rd} = l_P \cdot b_P \cdot f_{c,L} = 100\,\mathrm{mm} \cdot 200\,\mathrm{mm} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} = 320\,\mathrm{kN}
+$$
+
+**Load against resistance**
+
+$$
+F_{Ed} = 200\,\mathrm{kN} \quad \le \quad F_{Rd} = 320\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{F_{Rd}}{F_{Ed}} = \frac{320\,\mathrm{kN}}{200\,\mathrm{kN}} = 1.60 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Inclined strut
+
+#### Inclined strut – GZT
+
+**Strength of the strut: reinforcement crosses it obliquely** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Lever arm of the support reaction to the middle of the hangers** *(by default)*
+
+$$
+\begin{aligned}
+  a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 100\,\mathrm{mm} + 115\,\mathrm{mm} + \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \frac{40\,\mathrm{kN}}{200\,\mathrm{kN}} \\
+  &= 223.4\,\mathrm{mm}
+\end{aligned}
+$$
+
+**This deep it presses horizontally at the other end** *(by default)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 308\,\mathrm{mm} - \sqrt{\left(308\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 200\,\mathrm{kN} \cdot 223.4\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 47.6\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Lever arm of the internal forces** *(by default)*
+
+$$
+z = d - \frac{y}{2} = 308\,\mathrm{mm} - \frac{47.6\,\mathrm{mm}}{2} = 284.2\,\mathrm{mm}
+$$
+
+**Inclination of the strut to the horizontal**
+
+$$
+\theta = \arctan\left[\frac{z}{a}\right] = \arctan\left[\frac{284.2\,\mathrm{mm}}{223.4\,\mathrm{mm}}\right] = 51.8{}^{\circ}
+$$
+
+**Compression in the strut**
+
+$$
+D_{Ed} = \frac{F_{Ed}}{\sin \theta} = \frac{200\,\mathrm{kN}}{\sin 51.8{}^{\circ}} = 254.4\,\mathrm{kN}
+$$
+
+**Thickness of the strut at the bearing plate, with the tie in the middle of the node** *(by default)*
+
+$$
+\begin{aligned}
+  w_S &= l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta \\
+  &= 100\,\mathrm{mm} \cdot \sin 51.8{}^{\circ} + 2 \cdot \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \cos 51.8{}^{\circ} \\
+  &= 130.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Its width: in the node it spreads 1 : 2** *(by default)*
+
+$$
+\begin{aligned}
+  b_S &= \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right] \\
+  &= \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right)\right] \\
+  &= 284\,\mathrm{mm}
+\end{aligned}
+$$
+
+**What the strut carries** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = w_S \cdot b_S \cdot f_{c,S} = 130.5\,\mathrm{mm} \cdot 284\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} = 407.8\,\mathrm{kN}
+$$
+
+**Compression against resistance of the strut**
+
+$$
+D_{Ed} = 254.4\,\mathrm{kN} \quad \le \quad D_{Rd} = 407.8\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{D,\text{GZT}} = \frac{D_{Rd}}{D_{Ed}} = \frac{407.8\,\mathrm{kN}}{254.4\,\mathrm{kN}} = 1.60 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Tie
+
+#### Tie – GZT
+
+**Strength of the strut: reinforcement crosses it obliquely** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Lever arm of the support reaction to the middle of the hangers** *(by default)*
+
+$$
+\begin{aligned}
+  a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 100\,\mathrm{mm} + 115\,\mathrm{mm} + \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \frac{40\,\mathrm{kN}}{200\,\mathrm{kN}} \\
+  &= 223.4\,\mathrm{mm}
+\end{aligned}
+$$
+
+**This deep it presses horizontally at the other end** *(by default)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 308\,\mathrm{mm} - \sqrt{\left(308\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 200\,\mathrm{kN} \cdot 223.4\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 47.6\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Lever arm of the internal forces** *(by default)*
+
+$$
+z = d - \frac{y}{2} = 308\,\mathrm{mm} - \frac{47.6\,\mathrm{mm}}{2} = 284.2\,\mathrm{mm}
+$$
+
+**Tension in the tie, plus the force along** *(by default)*
+
+$$
+\begin{aligned}
+  T_{Ed} &= F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed} \\
+  &= 200\,\mathrm{kN} \cdot \max\left[\frac{223.4\,\mathrm{mm}}{284.2\,\mathrm{mm}};\ 0.4\right] + 40\,\mathrm{kN} \\
+  &= 197.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Area of the tie**
+
+$$
+A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**What the bars hold**
+
+$$
+T_{Rd} = A_s \cdot f_{yd} = 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 267.7\,\mathrm{kN}
+$$
+
+**Tension against resistance of the bars**
+
+$$
+T_{Ed} = 197.2\,\mathrm{kN} \quad \le \quad T_{Rd} = 267.7\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{T,\text{GZT}} = \frac{T_{Rd}}{T_{Ed}} = \frac{267.7\,\mathrm{kN}}{197.2\,\mathrm{kN}} = 1.36 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Anchorage of the tie
+
+#### Anchorage of the tie – GZT
+
+**Tension in the tie, as derived there**
+
+$$
+T_{Ed} = 197.2\,\mathrm{kN}
+$$
+
+**Steel stress in the tie**
+
+$$
+\sigma_{sd} = \frac{T_{Ed}}{A_s} = \frac{197.2\,\mathrm{kN}}{616\,\mathrm{mm}^{2}} = 320\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Clear spacing of the bars**
+
+$$
+c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 4 \cdot 14\,\mathrm{mm}}{4 - 1} = 58\,\mathrm{mm}
+$$
+
+**Calculated concrete cover** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 58\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 14\,\mathrm{mm}\right] \\
+  &= 29\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Anchorage length of a straight bar** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.2 \cdot 14 \cdot \left(\frac{320}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{14}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 14}{29}\right)^{1/2};\ 10 \cdot 14\right] \\
+  &= 366\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**With a hook at the end: 15 diameters shorter** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+  &= \max\left[366\,\mathrm{mm} - 15 \cdot 14\,\mathrm{mm};\ 10 \cdot 14\,\mathrm{mm}\right] \\
+  &= 156\,\mathrm{mm}
+\end{aligned}
+$$
+
+##### In the nib
+
+**From the inner edge of the bearing plate to the end of the bars** *(by default)*
+
+$$
+l_{vorh} = l_N - a_c + \frac{l_P}{2} - c = 260\,\mathrm{mm} - 100\,\mathrm{mm} + \frac{100\,\mathrm{mm}}{2} - 35\,\mathrm{mm} = 175\,\mathrm{mm}
+$$
+
+**Required length against length of the bars**
+
+$$
+l_{b,h} = 156\,\mathrm{mm} \quad \le \quad l_{vorh} = 175\,\mathrm{mm}
+$$
+
+##### In the girder
+
+**What remains behind the hangers** *(by default)*
+
+$$
+l_T = l_S - 2 \cdot e_h = 650\,\mathrm{mm} - 2 \cdot 115\,\mathrm{mm} = 420\,\mathrm{mm}
+$$
+
+**Required length against length of the bars**
+
+$$
+l_{bd} = 366\,\mathrm{mm} \quad \le \quad l_T = 420\,\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{l,\text{GZT}} = \frac{l_{vorh}}{l_{b,h}} = \frac{175\,\mathrm{mm}}{156\,\mathrm{mm}} = 1.12 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Hanger reinforcement
+
+#### Hanger reinforcement – GZT
+
+**Area of the stirrups, two legs each**
+
+$$
+A_{s,h} = 2 \cdot n_h \cdot \frac{\pi \cdot \left(\varnothing_h\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(10\,\mathrm{mm}\right)^{2}}{4} = 628\,\mathrm{mm}^{2}
+$$
+
+**What the stirrups hang up** *(SIA 262:2025, 4.3.3.4.5)*
+
+$$
+F_{h,Rd} = A_{s,h} \cdot f_{yd} = 628\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 273.2\,\mathrm{kN}
+$$
+
+**Support reaction against resistance of the stirrups**
+
+$$
+F_{Ed} = 200\,\mathrm{kN} \quad \le \quad F_{h,Rd} = 273.2\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fh,\text{GZT}} = \frac{F_{h,Rd}}{F_{Ed}} = \frac{273.2\,\mathrm{kN}}{200\,\mathrm{kN}} = 1.37 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Bars at the bottom of the girder
+
+#### Bars at the bottom of the girder – GZT
+
+**Tension in the bars at the bottom, with the strut in the girder at 45°** *(by default)*
+
+$$
+T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 200\,\mathrm{kN} \cdot \cot 45^{\circ} = 200\,\mathrm{kN}
+$$
+
+**Area of the bars at the bottom**
+
+$$
+A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 3 \cdot \frac{\pi \cdot \left(16\,\mathrm{mm}\right)^{2}}{4} = 603\,\mathrm{mm}^{2}
+$$
+
+**What the bars hold**
+
+$$
+T_{u,Rd} = A_{s,u} \cdot f_{yd} = 603\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 262.3\,\mathrm{kN}
+$$
+
+**Tension against resistance of the bars**
+
+$$
+T_{u,Ed} = 200\,\mathrm{kN} \quad \le \quad T_{u,Rd} = 262.3\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Tu,\text{GZT}} = \frac{T_{u,Rd}}{T_{u,Ed}} = \frac{262.3\,\mathrm{kN}}{200\,\mathrm{kN}} = 1.31 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Anchorage of the bars at the bottom
+
+#### Anchorage of the bars at the bottom – GZT
+
+**Tension in the bars at the bottom, with the strut in the girder at 45°** *(by default)*
+
+$$
+T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 200\,\mathrm{kN} \cdot \cot 45^{\circ} = 200\,\mathrm{kN}
+$$
+
+**Area of the bars at the bottom**
+
+$$
+A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 3 \cdot \frac{\pi \cdot \left(16\,\mathrm{mm}\right)^{2}}{4} = 603\,\mathrm{mm}^{2}
+$$
+
+**Steel stress in the bars at the bottom**
+
+$$
+\sigma_{su} = \frac{T_{u,Ed}}{A_{s,u}} = \frac{200\,\mathrm{kN}}{603\,\mathrm{mm}^{2}} = 332\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Clear spacing of the bars**
+
+$$
+c_s = \frac{b - 2 \cdot c - n_u \cdot \varnothing_u}{n_u - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 3 \cdot 16\,\mathrm{mm}}{3 - 1} = 91\,\mathrm{mm}
+$$
+
+**Calculated concrete cover** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing_u\right] \\
+  &= \min\left[0.5 \cdot 91\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 16\,\mathrm{mm}\right] \\
+  &= 35\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Anchorage length of a straight bar** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing_u \cdot \left(\frac{\sigma_{su}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_u}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_u}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_u\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 16 \cdot \left(\frac{332}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{16}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 16}{35}\right)^{1/2};\ 10 \cdot 16\right] \\
+  &= 374\,\mathrm{mm} \quad \left(\varnothing_u\ \text{in}\ \mathrm{mm},\ \sigma_{su}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**With a hook at the end: 15 diameters shorter** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing_u;\ 10 \cdot \varnothing_u\right] \\
+  &= \max\left[374\,\mathrm{mm} - 15 \cdot 16\,\mathrm{mm};\ 10 \cdot 16\,\mathrm{mm}\right] \\
+  &= 160\,\mathrm{mm}
+\end{aligned}
+$$
+
+**From the end face to behind the hangers** *(by default)*
+
+$$
+l_u = 2 \cdot e_h - c = 2 \cdot 115\,\mathrm{mm} - 35\,\mathrm{mm} = 195\,\mathrm{mm}
+$$
+
+**Required length against length of the bars**
+
+$$
+l_{b,h} = 160\,\mathrm{mm} \quad \le \quad l_u = 195\,\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{lu,\text{GZT}} = \frac{l_u}{l_{b,h}} = \frac{195\,\mathrm{mm}}{160\,\mathrm{mm}} = 1.22 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -23021,6 +23571,12 @@ $$
 d = h - c - \frac{\varnothing}{2}
 $$
 
+**From the notch to the middle of the hangers**
+
+$$
+e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2}
+$$
+
 ### Shearing of the bolts
 
 **Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -24021,6 +24577,12 @@ $$
 D_{Rd} = w_S \cdot b_S \cdot f_{c,S}
 $$
 
+**Lever arm of the support reaction to the middle of the hangers** *(by default)*
+
+$$
+a = a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}}
+$$
+
 ### Tie
 
 **Tension in the tie, plus the force along** *(by default)*
@@ -24065,6 +24627,42 @@ $$
 
 $$
 l_{vorh} = l_K - a_c + \frac{l_P}{2} - c
+$$
+
+**What remains behind the hangers** *(by default)*
+
+$$
+l_T = l_S - 2 \cdot e_h
+$$
+
+### Hanger reinforcement
+
+**Area of the stirrups, two legs each**
+
+$$
+A_{s,h} = 2 \cdot n_h \cdot \frac{\pi \cdot \left(\varnothing_h\right)^{2}}{4}
+$$
+
+**What the stirrups hang up** *(SIA 262:2025, 4.3.3.4.5)*
+
+$$
+F_{h,Rd} = A_{s,h} \cdot f_{yd}
+$$
+
+### Bars at the bottom of the girder
+
+**Tension in the bars at the bottom, with the strut in the girder at 45°** *(by default)*
+
+$$
+T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ}
+$$
+
+### Anchorage of the bars at the bottom
+
+**From the end face to behind the hangers** *(by default)*
+
+$$
+l_u = 2 \cdot e_h - c
 $$
 
 ### Foundation
@@ -25824,6 +26422,30 @@ $$
 | Tie | GZT | $T_{Rd} = 267.7\,\mathrm{kN}$ | $T_{Ed} = 196.1\,\mathrm{kN}$ | $1.37$ |
 | Anchorage of the tie | GZT | $l_{vorh} = 190\,\mathrm{mm}$ | $l_{b,h} = 153\,\mathrm{mm}$ | $1.24$ |
 
+### Dapped-end girder
+
+**Data for the connection**
+
+$$
+h_T = 650\,\mathrm{mm} \qquad h = 350\,\mathrm{mm} \qquad b = 300\,\mathrm{mm} \qquad a_c = 100\,\mathrm{mm} \qquad n = 4 \qquad \varnothing = 14\,\mathrm{mm} \qquad n_h = 4 \qquad \varnothing_h = 10\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $F_{Ed}\ [\mathrm{kN}]$ | $H_{Ed}\ [\mathrm{kN}]$ | $T_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $200.0$ | $40.0$ | $197.2$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Pressure at the bearing plate | GZT | $F_{Rd} = 320.0\,\mathrm{kN}$ | $F_{Ed} = 200.0\,\mathrm{kN}$ | $1.60$ |
+| Inclined strut | GZT | $D_{Rd} = 407.8\,\mathrm{kN}$ | $D_{Ed} = 254.4\,\mathrm{kN}$ | $1.60$ |
+| Tie | GZT | $T_{Rd} = 267.7\,\mathrm{kN}$ | $T_{Ed} = 197.2\,\mathrm{kN}$ | $1.36$ |
+| Anchorage of the tie | GZT | $l_{vorh} = 175\,\mathrm{mm}$ | $l_{b,h} = 156\,\mathrm{mm}$ | $1.12$ |
+| Hanger reinforcement | GZT | $F_{h,Rd} = 273.2\,\mathrm{kN}$ | $F_{Ed} = 200.0\,\mathrm{kN}$ | $1.37$ |
+| Bars at the bottom of the girder | GZT | $T_{u,Rd} = 262.3\,\mathrm{kN}$ | $T_{u,Ed} = 200.0\,\mathrm{kN}$ | $1.31$ |
+| Anchorage of the bars at the bottom | GZT | $l_u = 195\,\mathrm{mm}$ | $l_{b,h} = 160\,\mathrm{mm}$ | $1.22$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -27022,6 +27644,30 @@ All verifications performed are satisfied.
 | Degree of compliance Inclined strut – GZT | $\alpha_{D,\text{GZT}}$ | $1.85$ |  | calculated |
 | Degree of compliance Tie – GZT | $\alpha_{T,\text{GZT}}$ | $1.37$ |  | calculated |
 | Degree of compliance Anchorage of the tie – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | calculated |
+| Diameter of the bars of the tie | $\varnothing$ | $14$ | mm | Default |
+| Diameter of the stirrups | $\varnothing_h$ | $10$ | mm | Default |
+| Diameter of the bars at the bottom of the girder | $\varnothing_u$ | $16$ | mm | Default |
+| Distance of the bearing from the notch | $a_c$ | $100$ | mm | Default |
+| Width of the girder and the nib | $b$ | $300$ | mm | Default |
+| Width of the bearing plate, across the girder | $b_P$ | $200$ | mm | Default |
+| Cover of all bars | $c$ | $35$ | mm | Default |
+| Distance of the first stirrup from the notch | $e_1$ | $40$ | mm | Default |
+| Depth of the nib | $h$ | $350$ | mm | Default |
+| Depth of the girder behind the notch | $h_T$ | $650$ | mm | Default |
+| Length of the nib | $l_N$ | $260$ | mm | Default |
+| Length of the bearing plate, along the girder | $l_P$ | $100$ | mm | Default |
+| Length of the bars in the girder, from the notch | $l_S$ | $650$ | mm | Default |
+| Bars of the tie | $n$ | $4$ |  | Default |
+| Stirrups of the hangers | $n_h$ | $4$ |  | Default |
+| Bars at the bottom of the girder, up to its end face | $n_u$ | $3$ |  | Default |
+| Degree of compliance Hanger reinforcement – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.37$ |  | calculated |
+| Degree of compliance Pressure at the bearing plate – GZT | $\alpha_{N,\text{GZT}}$ | $1.60$ |  | calculated |
+| Degree of compliance Bars at the bottom of the girder – GZT | $\alpha_{Tu,\text{GZT}}$ | $1.31$ |  | calculated |
+| Degree of compliance Anchorage of the bars at the bottom – GZT | $\alpha_{lu,\text{GZT}}$ | $1.22$ |  | calculated |
+| Degree of compliance Inclined strut – GZT | $\alpha_{D,\text{GZT}}$ | $1.60$ |  | calculated |
+| Degree of compliance Tie – GZT | $\alpha_{T,\text{GZT}}$ | $1.36$ |  | calculated |
+| Degree of compliance Anchorage of the tie – GZT | $\alpha_{l,\text{GZT}}$ | $1.12$ |  | calculated |
+| Spacing of the stirrups between each other | $s_h$ | $50$ | mm | Default |
 | Width of the concrete under the column, in the direction of the flanges | $B$ | $1200$ | mm | Default |
 | Depth of the concrete under the column | $H$ | $500$ | mm | Default |
 | Length of the concrete under the column, in the direction of the web | $L$ | $1200$ | mm | Default |

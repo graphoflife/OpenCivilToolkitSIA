@@ -43,7 +43,7 @@ import {
 import {
   holzstuetzeKacheln, holzstuetzeKurztext, schwelleBetonKacheln, schwelleBetonKurztext,
 } from './vb_holz_beton.js';
-import { konsoleKacheln, konsoleKurztext } from './vb_konsole.js';
+import { betonauflagerKacheln, betonauflagerKurztext, konsoleKacheln, konsoleKurztext } from './vb_konsole.js';
 import { knotenblechKacheln, knotenblechKurztext } from './vb_knotenblech.js';
 import { hilfeVon } from './vb_maske.js';
 import {
@@ -90,6 +90,7 @@ const ARTEN = {
   betonierfuge: { kurztext: betonierfugeKurztext, kacheln: betonierfugeKacheln },
   bewehrungsanschluss: { kurztext: bewehrungsanschlussKurztext, kacheln: bewehrungsanschlussKacheln },
   konsole: { kurztext: konsoleKurztext, kacheln: konsoleKacheln },
+  betonauflager: { kurztext: betonauflagerKurztext, kacheln: betonauflagerKacheln },
 };
 
 export const verbindungKurztext = (e) => ARTEN[e.art].kurztext(e);

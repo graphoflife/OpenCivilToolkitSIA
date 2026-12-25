@@ -4558,8 +4558,6 @@ SAETZE: Dict[str, str] = {
         (
             "la forza orizzontale, da attrito [Lager:al], temperatura e [Schwinden:sg]. Dove non "
             "la si conosce, si prende spesso un quinto [Last:del]"),
-    "Beton an Beton: Fugen, Anschlüsse und kurze Konsolen":
-        "[Beton:Sg] su [Beton:sg]: giunti, collegamenti e [Konsole:pl] corte",
     (
         "Eine kurze Konsole an einer Stütze, mit einer Last auf einer Lagerplatte: eine schräge "
         "Strebe und oben ein Zugband"):
@@ -4589,4 +4587,191 @@ SAETZE: Dict[str, str] = {
             "[Knoten:del]"),
     "Zu niedrig oder zu schmal: die Strebe findet kein Gleichgewicht.":
         "Troppo basso o troppo stretto: [Druckstrebe:il] non trova [Gleichgewicht:sg].",
+    "Abstand des Lagers": "Distanza [Lager:del]",
+    "Achse zu Achse": "Da [Achse:sg] a [Achse:sg]",
+    "Aufhängebewehrung": "[Bewehrung:Sg] di sospensione",
+    "Aufhängung": "Sospensione",
+    "Auflagerkraft gegen Widerstand der Bügel":
+        "[Auflagerkraft:Sg] contro [Widerstand:sg] delle [Bügel:pl]",
+    "Beton an Beton: Fugen, Anschlüsse, Konsolen und Auflager":
+        "[Beton:Sg] su [Beton:sg]: giunti, collegamenti, [Konsole:pl] e [Auflager:pl]",
+    "Bis zu seiner Achse; so nahe wie möglich": "Fino al suo [Achse:sg]; il più vicino possibile",
+    "Breite des Trägers und der Nase": "Larghezza [Träger:del] e del dente",
+    "Bügel der Aufhängung": "[Bügel:Pl] della sospensione",
+    "Das Zugband endet in der Aufhängung: l_S muss mehr als {ab:.0f} mm sein.":
+        "[Zugband:Il] finisce nella sospensione: l_S dev’essere più di {ab:.0f} mm.",
+    "Das Zugband hat mässigen Verbund, die Stäbe unten im Träger guten.":
+        "[Zugband:Il] ha un’[Verbund:sg] discreta, le barre in basso [Träger:nel] una buona.",
+    "Das Zugband liegt zu hoch: die Nase muss höher sein, oder die Überdeckung kleiner.":
+        (
+            "[Zugband:Il] è troppo alto: il dente dev’essere più alto, o [Betonüberdeckung:il] più"
+            " piccolo."),
+    "Dazu": "Inoltre",
+    (
+        "Der Träger hinter der Aufhängung: Biegung und Querkraft, und ob seine Bügel eine Strebe "
+        "unter 45° erlauben."):
+        (
+            "[Träger:Il] dietro la sospensione: [Biegung:sg] e [Querkraft:sg], e se le sue "
+            "[Bügel:pl] permettono [Druckstrebe:un] a 45°."),
+    "Der Träger ist schmaler als die Lagerplatte: b muss mindestens {ab:.0f} mm sein.":
+        "[Träger:Il] è più stretta [Lagerplatte:del]: b dev’essere almeno {ab:.0f} mm.",
+    "Der erste Bügel hat zu wenig Überdeckung: e_1 muss mindestens {ab:.0f} mm sein.":
+        (
+            "La prima [Bügel:sg] ha troppo poco [Betonüberdeckung:sg]: e_1 dev’essere almeno "
+            "{ab:.0f} mm."),
+    (
+        "Die Auflagerkraft geht in einer schrägen Strebe nach oben zur Aufhängung, unten in der "
+        "Nase hält sie das Zugband."):
+        (
+            "[Auflagerkraft:Il] sale alla sospensione lungo un [Druckstrebe:sg] inclinato; in "
+            "basso nel dente lo trattiene [Zugband:il]."),
+    (
+        "Die Bügel der Aufhängung tragen die ganze Auflagerkraft; hinter ihnen steht die Strebe im"
+        " Träger unter 45°."):
+        (
+            "Le [Bügel:pl] della sospensione portano tutta [Auflagerkraft:il]; dietro di esse "
+            "[Druckstrebe:il] [Träger:nel] sta a 45°."),
+    "Die Bügel haben hintereinander keinen Platz: s_h muss mehr als {ab:.0f} mm sein.":
+        "Le [Bügel:pl] non ci stanno una dietro l’altra: s_h dev’essere più di {ab:.0f} mm.",
+    "Die Lagerplatte steht über das Ende der Nase vor: l_N muss mindestens {ab:.0f} mm sein.":
+        "[Lagerplatte:Il] sporge oltre la fine del dente: l_N dev’essere almeno {ab:.0f} mm.",
+    "Die Nase ist so hoch wie der Träger: h muss unter {bis:.0f} mm sein.":
+        "Il dente è alto come [Träger:il]: h dev’essere sotto {bis:.0f} mm.",
+    (
+        "Die liegenden Bügel in der Nase, welche die Strebe zusammenhalten: üblich ist zusammen "
+        "mindestens ein Viertel des Zugbands."):
+        (
+            "Le [Bügel:pl] orizzontali nel dente che tengono insieme [Druckstrebe:il]: d’uso è un "
+            "totale di almeno un quarto [Zugband:del]."),
+    "Durchmesser der Bügel": "Diametro delle [Bügel:pl]",
+    "Durchmesser der Stäbe unten im Träger": "Diametro delle barre in basso [Träger:nel]",
+    (
+        "Ein Träger liegt mit einer Nase auf, mit weniger Höhe als er selbst hat: Bügel hängen die"
+        " Auflagerkraft dahinter auf"):
+        (
+            "[Träger:Un] poggia con un dente meno alto di essa: dietro, [Bügel:pl] sospendono "
+            "[Auflagerkraft:il]"),
+    (
+        "Ein Träger von {h_T:.0f} mm Höhe liegt mit einer Nase auf, {h:.0f} mm hoch und {l:.0f} mm"
+        " lang. V ist die Auflagerkraft, positiv, wenn er aufliegt; N wirkt waagrecht am Lager."):
+        (
+            "[Träger:Un] alta {h_T:.0f} mm poggia con un dente, alto {h:.0f} mm e lungo {l:.0f} "
+            "mm. V è [Auflagerkraft:il], positiva se appoggia; N agisce in orizzontale [Lager:al]."),
+    "Erster Bügel": "Prima [Bügel:sg]",
+    "Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung":
+        "[Hebelarm:Sg] [Auflagerkraft:del] fino al centro della sospensione",
+    "Höhe der Nase": "Altezza del dente",
+    "Höhe vom Zugband bis zur Oberfläche": "Altezza tra [Zugband:il] e la superficie",
+    "Im Träger": "[Träger:Nel]",
+    "Jeder mit zwei Schenkeln, um die Stäbe oben und unten":
+        "Ognuna con due bracci, attorno alle barre in alto e in basso",
+    "Lager und Lagerplatte": "[Lager:Sg] e [Lagerplatte:sg]",
+    "Länge der Nase": "Lunghezza del dente",
+    "Länge im Träger": "Lunghezza [Träger:nel]",
+    "N zählt in beiden Richtungen als Zug an der Nase.":
+        "N conta in entrambe le direzioni come una trazione sul dente.",
+    "Nase": "Dente",
+    "Querschnitt der Bügel, je zwei Schenkel": "Area delle [Bügel:pl], due bracci ciascuna",
+    "Querschnitt der Stäbe unten": "Area delle barre in basso",
+    "Schnitt durch die Aufhängung": "[Schnitt:Sg] nella sospensione",
+    "Stahlspannung in den Stäben unten": "[Spannung:Sg] dell’acciaio nelle barre in basso",
+    "Stäbe unten": "Barre in basso",
+    "Stäbe unten im Träger": "Barre in basso [Träger:nel]",
+    "Stäbe unten im Träger, bis zur Stirne": "Barre in basso [Träger:nel], fino alla sua estremità",
+    "Träger und Nase": "[Träger:Sg] e dente",
+    "Unten, zur Seite und an den Enden, auch bei den Stäben unten im Träger":
+        "Sotto, di lato e alle estremità, anche per le barre in basso [Träger:nel]",
+    "Verankerung der Stäbe unten": "[Verankerung:Sg] delle barre in basso",
+    "Von der Stirne bis hinter die Aufhängung": "Dall’estremità fin dietro la sospensione",
+    "Was die Bügel aufhängen": "Quanto sospendono le [Bügel:pl]",
+    "Was hinter der Aufhängung bleibt": "Quanto resta dietro la sospensione",
+    "Welche": "Quali",
+    "Wie die Bügel oben und unten verankert sind: sie umfassen dort Stäbe.":
+        "Come le [Bügel:pl] sono ancorate in alto e in basso: lì abbracciano delle barre.",
+    "Zug in den Stäben unten, die Strebe im Träger unter 45°":
+        "Trazione nelle barre in basso, con [Druckstrebe:il] [Träger:nel] a 45°",
+    "Zugband der Nase": "[Zugband:Sg] del dente",
+    "bis zur Stirne ist wenig Platz: meist brauchen sie Haken oder liegende Schlaufen":
+        "fino all’estremità c’è poco spazio: di solito servono uncini o anse orizzontali",
+    "die Auflagerkraft, positiv, wenn der Träger aufliegt":
+        "[Auflagerkraft:il], positiva se [Träger:il] appoggia",
+    "die Bügel für die Querkraft des Trägers sind andere; sie beginnen dahinter":
+        "le [Bügel:pl] per la [Querkraft:sg] [Träger:del] sono altre; cominciano dietro",
+    "hinter dem Lager müssen die Stäbe noch Platz haben, um ihre Kraft abzugeben":
+        "oltre [Lager:il] le barre devono avere ancora posto per cedere la loro forza",
+    "im Träger": "[Träger:nel]",
+    "in der Nase": "nel dente",
+    "in der Nase braucht es dazu liegende Bügel, zusammen etwa ein Viertel des Zugbands":
+        (
+            "nel dente servono inoltre [Bügel:pl] orizzontali, in totale circa un quarto "
+            "[Zugband:del]"),
+    "je Kombination die Bemessungswerte am Lager":
+        "per ogni combinazione i [Bemessungswert:pl] [Lager:al]",
+    "sie gehen gerade weiter und müssen hinter den Bügeln noch lang genug sein":
+        "proseguono diritte e devono essere ancora abbastanza lunghe dietro le [Bügel:pl]",
+    (
+        "so klein wie möglich: er dreht an der Nase. Verschiebt sich das Lager oder verdreht sich "
+        "der Träger, den grösseren Abstand eingeben"):
+        (
+            "la più piccola possibile: fa ruotare il dente. Se [Lager:il] si sposta o [Träger:il] "
+            "ruota, inserire la distanza maggiore"),
+    "unten in der Nase, in einer Lage. Eine liegende Schlaufe zählt als zwei Stäbe":
+        "in basso nel dente, in uno strato. Un’ansa orizzontale conta come due barre",
+    "{n} Stäbe ⌀{D:.0f} haben nebeneinander keinen Platz: b muss mehr als {ab:.0f} mm sein.":
+        "{n} barre ⌀{D:.0f} non ci stanno affiancate: b dev’essere più di {ab:.0f} mm.",
+    (
+        "{n} Stäbe ⌀{D:.0f} liegen dicht: zwischen ihnen sind {ist:.0f} mm frei, es sollen "
+        "mindestens {ab:.0f} mm sein ({stelle})."):
+        (
+            "{n} barre ⌀{D:.0f} sono fitte: tra loro ci sono {ist:.0f} mm liberi, dovrebbero "
+            "essere almeno {ab:.0f} mm ({stelle})."),
+    "Überdeckung aller Stäbe": "[Betonüberdeckung:Sg] di tutte le barre",
+    "Ab der Ausklinkung, unter den Bügeln durch": "[Ausklinkung:Dal], passando sotto le [Bügel:pl]",
+    "Abstand der Bügel": "Distanza delle [Bügel:pl]",
+    "Abstand der Bügel unter sich": "Distanza delle [Bügel:pl] tra loro",
+    "Abstand des Lagers von der Ausklinkung": "Distanza tra [Lager:il] e [Ausklinkung:il]",
+    "Abstand des ersten Bügels von der Ausklinkung":
+        "Distanza tra la prima [Bügel:sg] e [Ausklinkung:il]",
+    "Die Lagerplatte reicht in die Ausklinkung: a_c muss mindestens {ab:.0f} mm sein.":
+        "[Lagerplatte:Il] supera [Ausklinkung:il]: a_c dev’essere almeno {ab:.0f} mm.",
+    "Höhe des Trägers hinter der Ausklinkung": "Altezza [Träger:del] dietro [Ausklinkung:il]",
+    "Länge der Stäbe im Träger, ab der Ausklinkung":
+        "Lunghezza delle barre [Träger:nel], [Ausklinkung:dal]",
+    "Nur die, welche bis zur Ausklinkung reichen": "Solo quelle che arrivano [Ausklinkung:al]",
+    "Von der Ausklinkung bis zum Ende des Trägers": "[Ausklinkung:Dal] alla fine [Träger:del]",
+    "Von der Ausklinkung bis zur Mitte der Aufhängung":
+        "[Ausklinkung:Dal] al centro della sospensione",
+    "Von der Ausklinkung bis zur Mitte der Lagerplatte":
+        "[Ausklinkung:Dal] al centro [Lagerplatte:del]",
+    "Was über der Ausklinkung bleibt": "Quanto resta sopra [Ausklinkung:il]",
+    (
+        "dicht an der Ausklinkung und dicht beieinander: liegt ihre Mitte weiter hinten, wächst "
+        "der Zug in der Nase"):
+        (
+            "vicino [Ausklinkung:al] e fitte: se il loro centro sta più indietro, cresce la "
+            "trazione nel dente"),
+    "die Stäbe unten im Träger, die bis zur Ausklinkung reichen":
+        "le barre in basso [Träger:nel] che arrivano [Ausklinkung:al]",
+    (
+        "gleich hinter der Ausklinkung tragen sie die ganze Auflagerkraft vom unteren Rand des "
+        "Trägers nach oben"):
+        (
+            "subito dietro [Ausklinkung:il] portano tutta [Auflagerkraft:il] tra l’alto e il basso"
+            " [Träger:del]"),
+    (
+        "was am Ende über der Ausklinkung vom Träger bleibt. Je höher sie ist, desto kleiner der "
+        "Zug in ihr"):
+        (
+            "quanto resta [Träger:del] alla fine, sopra [Ausklinkung:il]. Più è alto, minore è la "
+            "trazione al suo interno"),
+    (
+        "Die Rissbreite in der Ecke der Ausklinkung. Schräge Stäbe dort helfen, zählen hier aber "
+        "nicht."):
+        "[Rissbreite:Il] nell’intaglio. Barre inclinate lì aiutano, ma qui non contano.",
+    (
+        "Das Abplatzen der Ecke hinter der Lagerplatte, das Lager selbst und eine Kraft quer zum "
+        "Träger."):
+        (
+            "Il distacco del [Beton:sg] oltre [Lagerplatte:il], [Lager:il] stesso e una forza "
+            "perpendicolare [Träger:al]."),
 }

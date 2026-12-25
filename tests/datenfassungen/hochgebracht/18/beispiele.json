@@ -1,5 +1,5 @@
 {
-  "datenfassung": 43,
+  "datenfassung": 44,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2942,6 +2942,27 @@
             "l_S": 350.0,
             "ende": "haken"
           },
+          "betonauflager": {
+            "h_T": 650.0,
+            "b": 300.0,
+            "h": 350.0,
+            "l_K": 260.0,
+            "a_c": 100.0,
+            "l_P": 100.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 650.0,
+            "ende": "haken",
+            "n_h": 4,
+            "D_h": 10.0,
+            "e_1": 40.0,
+            "s_h": 50.0,
+            "n_u": 3,
+            "D_u": 16.0,
+            "ende_unten": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -3537,6 +3558,27 @@
             "c": 35.0,
             "l_S": 350.0,
             "ende": "haken"
+          },
+          "betonauflager": {
+            "h_T": 650.0,
+            "b": 300.0,
+            "h": 350.0,
+            "l_K": 260.0,
+            "a_c": 100.0,
+            "l_P": 100.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 650.0,
+            "ende": "haken",
+            "n_h": 4,
+            "D_h": 10.0,
+            "e_1": 40.0,
+            "s_h": 50.0,
+            "n_u": 3,
+            "D_u": 16.0,
+            "ende_unten": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -15384,6 +15426,27 @@
             "l_S": 350.0,
             "ende": "haken"
           },
+          "betonauflager": {
+            "h_T": 650.0,
+            "b": 300.0,
+            "h": 350.0,
+            "l_K": 260.0,
+            "a_c": 100.0,
+            "l_P": 100.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 650.0,
+            "ende": "haken",
+            "n_h": 4,
+            "D_h": 10.0,
+            "e_1": 40.0,
+            "s_h": 50.0,
+            "n_u": 3,
+            "D_u": 16.0,
+            "ende_unten": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -15988,6 +16051,27 @@
             "l_S": 350.0,
             "ende": "haken"
           },
+          "betonauflager": {
+            "h_T": 650.0,
+            "b": 300.0,
+            "h": 350.0,
+            "l_K": 260.0,
+            "a_c": 100.0,
+            "l_P": 100.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 650.0,
+            "ende": "haken",
+            "n_h": 4,
+            "D_h": 10.0,
+            "e_1": 40.0,
+            "s_h": 50.0,
+            "n_u": 3,
+            "D_u": 16.0,
+            "ende_unten": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -16583,6 +16667,27 @@
             "c": 35.0,
             "l_S": 350.0,
             "ende": "haken"
+          },
+          "betonauflager": {
+            "h_T": 650.0,
+            "b": 300.0,
+            "h": 350.0,
+            "l_K": 260.0,
+            "a_c": 100.0,
+            "l_P": 100.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 650.0,
+            "ende": "haken",
+            "n_h": 4,
+            "D_h": 10.0,
+            "e_1": 40.0,
+            "s_h": 50.0,
+            "n_u": 3,
+            "D_u": 16.0,
+            "ende_unten": "haken"
           },
           "beschreibung": "",
           "kombinationen": [
@@ -17180,6 +17285,27 @@
             "l_S": 350.0,
             "ende": "haken"
           },
+          "betonauflager": {
+            "h_T": 650.0,
+            "b": 300.0,
+            "h": 350.0,
+            "l_K": 260.0,
+            "a_c": 100.0,
+            "l_P": 100.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 650.0,
+            "ende": "haken",
+            "n_h": 4,
+            "D_h": 10.0,
+            "e_1": 40.0,
+            "s_h": 50.0,
+            "n_u": 3,
+            "D_u": 16.0,
+            "ende_unten": "haken"
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -17775,6 +17901,27 @@
             "c": 35.0,
             "l_S": 350.0,
             "ende": "haken"
+          },
+          "betonauflager": {
+            "h_T": 650.0,
+            "b": 300.0,
+            "h": 350.0,
+            "l_K": 260.0,
+            "a_c": 100.0,
+            "l_P": 100.0,
+            "b_P": 200.0,
+            "n": 4,
+            "D": 14.0,
+            "c": 35.0,
+            "l_S": 650.0,
+            "ende": "haken",
+            "n_h": 4,
+            "D_h": 10.0,
+            "e_1": 40.0,
+            "s_h": 50.0,
+            "n_u": 3,
+            "D_u": 16.0,
+            "ende_unten": "haken"
           },
           "beschreibung": "",
           "kombinationen": [

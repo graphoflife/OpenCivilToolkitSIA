@@ -34,7 +34,8 @@ def verbindungen(p: Projekt) -> None:
     (:func:`_versaetze`), die schrägen Schrauben (:func:`_vollgewinde`), die
     genagelten Lochbleche (:func:`_lochbleche`), die Stützenfüsse
     (:func:`_stuetzenfuesse`), die eingespannten (:func:`_einspannungen`), die
-    Träger auf Beton (:func:`_stahlauflager`) und die Konsolen (:func:`_konsolen`).
+    Träger auf Beton (:func:`_stahlauflager`), die Konsolen (:func:`_konsolen`) und die
+    ausgeklinkten Auflager (:func:`_betonauflager`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -91,6 +92,7 @@ def verbindungen(p: Projekt) -> None:
     _holz_auf_beton(p, fichte)
     _fugen(p)
     _konsolen(p)
+    _betonauflager(p)
 
 
 def _stirnplatten(p: Projekt) -> None:
@@ -651,3 +653,22 @@ def _konsolen(p: Projekt) -> None:
         "h": 200.0, "h_v": 200.0}).kombination(T("Volle Last"), V=300.0)
     p.verbindung(T("Last vor der Konsole"), art="konsole", konsole={
         "a_c": 260.0}).kombination(T("Volle Last"), V=100.0)
+
+
+def _betonauflager(p: Projekt) -> None:
+    """
+    Ein hoher Träger, den der Wind auch anhebt; seine geraden Stäbe reichen unten nicht. Einer, an dem alles
+    zu schwach ist. Eine Nase, die für ihre Strebe zu lang ist. Und eine, deren Zugband schon in den Bügeln endet.
+    """
+    hoch = p.verbindung(T("Hoher Träger, gerade Stäbe"), art="betonauflager", betonauflager={
+        "h_T": 1200.0, "b": 400.0, "h": 600.0, "l_K": 700.0, "a_c": 150.0, "l_P": 200.0, "b_P": 300.0, "n": 5, "D": 16.0,
+        "l_S": 1200.0, "ende": "gerade", "n_h": 6, "D_h": 12.0, "n_u": 5, "D_u": 20.0, "ende_unten": "gerade", "e_1": 45.0, "s_h": 100.0})
+    hoch.kombination(T("Volle Last"), V=420.0, N=-60.0)
+    hoch.kombination(T("Wind hebt ab"), V=-15.0, N=20.0)
+    schwach = p.verbindung(T("Zu schwache Nase"), art="betonauflager", betonauflager={
+        "n": 9, "D": 10.0, "l_K": 160.0, "b_P": 100.0, "n_h": 2, "D_h": 8.0, "n_u": 2, "D_u": 12.0, "l_S": 200.0})
+    schwach.kombination(T("Volle Last"), V=200.0, N=60.0)
+    p.verbindung(T("Zu lange Nase"), art="betonauflager", betonauflager={
+        "l_K": 500.0, "a_c": 400.0}).kombination(T("Volle Last"), V=120.0)
+    p.verbindung(T("Zugband endet in den Bügeln"), art="betonauflager", betonauflager={
+        "l_S": 200.0}).kombination(T("Volle Last"), V=100.0)

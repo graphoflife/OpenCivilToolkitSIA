@@ -2001,6 +2001,17 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     inneren Rand der Lagerplatte, hinten ab dem Anschnitt. Den Druck der
     Lagerplatte auf die Stäbe lässt die Rechnung ungenutzt.
   - **Liegende Bügel von einem Viertel des Zugbands** sind ein Rat, kein Nachweis.
+- Das ausgeklinkte Auflager, nach Vorgabe, nicht nachgeschlagen – je prüfen. Für die
+  Nase gilt, was bei der Konsole steht; dazu:
+  - **Ein Stabwerk allein:** Strebe, Zugband in der Nase, Bügel dahinter, Stäbe unten.
+    Ein zweites mit schrägen Stäben in der Ecke, das man oft dazu überlagert, fehlt;
+    schräge Stäbe zählen darum nicht.
+  - **Der obere Knoten liegt in der Mitte aller Bügel** der Aufhängung. Weiter hinten
+    ist strenger als die übliche Annahme am ersten Bügel.
+  - **Die Bügel tragen die ganze Auflagerkraft**, je zwei Schenkel, ohne den Beton.
+  - **Unten ziehen die Stäbe so stark wie die Auflagerkraft:** die Strebe dahinter
+    steht unter 45°. Die Stäbe unten haben guten Verbund, die der Nase mässigen.
+  - **Die Bügel selbst** gelten als verankert, wenn sie oben und unten Stäbe umfassen.
 - Betonierfuge und Bewehrungsanschluss, nach Vorgabe, nicht nachgeschlagen – je
   prüfen:
   - **Haftung nur, wo die Fuge drückt.** Zieht es, zählt sie nicht. Die Norm

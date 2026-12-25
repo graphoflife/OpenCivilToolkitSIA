@@ -1110,7 +1110,7 @@ Schlitzblech mit Stabdübeln, die Bleche aussen mit Bolzen und die genagelten
 Lochbleche (Stahl–Holz), den
 Laschenstoss, die genagelten Laschen, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
 Trägerauflager, den Versatz, den Nebenträger mit schrägen Schrauben, den Balkenschuh und die Winkelverbinder (Holz–Holz), den Stützenfuss, gelenkig und eingespannt,
-und den Träger auf Beton (Stahl–Beton), die Holzstütze und die Schwelle auf Beton (Holz–Beton), die Betonierfuge, den Bewehrungsanschluss und die kurze Konsole (Beton–Beton).
+und den Träger auf Beton (Stahl–Beton), die Holzstütze und die Schwelle auf Beton (Holz–Beton), die Betonierfuge, den Bewehrungsanschluss, die kurze Konsole und das ausgeklinkte Auflager (Beton–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Unter «Diagramme» steht jede auch in 3D: ziehen dreht
 sie, und «Durchsichtig» zeigt, was im Holz oder Beton steckt. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
@@ -1265,6 +1265,13 @@ Eine schräge Strebe trägt sie nach unten in die Stütze, oben hält ein Zugban
 Nachgewiesen sind der Beton unter der Lagerplatte, die Strebe, das Zugband und
 seine Verankerung vorn und hinten. Steht die Last zu weit vorn, ist es ein
 Kragarm: dann bleibt der Nachweis offen.
+
+Das ausgeklinkte Auflager nach SIA 262:2025: ein Träger liegt nur mit einer Nase
+auf, dem Stück über seiner Ausklinkung. In ihr trägt eine schräge Strebe die
+Auflagerkraft nach oben und ein Zugband hält sie, wie in einer Konsole auf dem
+Kopf; gleich hinter der Ausklinkung hängen Bügel die ganze Kraft auf, und unten
+im Träger ziehen seine Stäbe. Nachgewiesen sind der Beton am Lager, die Strebe,
+beide Lagen Stäbe mit ihrer Verankerung und die Bügel.
 
 Holz auf Beton nach SIA 265:2012 und SIA 262:2025: eine Holzstütze steht mit
 ihrer Stirn auf einer Stahlplatte, eine Schwelle liegt als Streifen auf dem

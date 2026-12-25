@@ -14,6 +14,11 @@ auf die Höhe ``y``. Um diesen Knoten dreht die Last mit dem Hebelarm
 und schiebt die Last so weit hinaus. ``b · f_c · y · (d − y/2) = F · a`` gibt y,
 und damit den Hebelarm ``z = d − y/2`` und das Zugband ``T = F · a/z + H``.
 
+Am ausgeklinkten Ende eines Trägers (:class:`Ausklinkung`) steht dasselbe auf dem
+Kopf: die Strebe endet oben an der Aufhängung, in der Mitte ihrer Bügel, und
+``a = a_c + e_h + h_a · H/F``. Die Bügel tragen F nach unten; dort setzt die nächste
+Strebe an, unter 45°, und zieht mit F an den Stäben unten.
+
 NACH VORGABE, NICHT NACHGESCHLAGEN:
 Das Zugband hält mindestens 0.4 · F und die Kraft längs: eine Strebe, die
 steiler als etwa 68° steht, breitet sich aus. Ist sie flacher als 45°
@@ -60,6 +65,10 @@ class Zugband:
     """Wie weit sie über den Anschnitt hinaus in das tragende Bauteil reichen."""
 
     ende: Stabende
+    """Am Rand, hinter der Lagerplatte."""
+
+    ende_innen: Stabende
+    """Und im tragenden Bauteil."""
 
     @property
     def A_s(self) -> float:
@@ -94,6 +103,11 @@ class Stabwerk:
     zugband: Zugband
 
     @property
+    def e_h(self) -> Optional[float]:
+        """Vom Anschnitt zur Mitte der Aufhängung -- eine Konsole hat keine."""
+        return None
+
+    @property
     def h_a(self) -> float:
         """Vom Zugband zur Oberfläche, an der die Last steht."""
         return self.h - self.d
@@ -107,6 +121,50 @@ class Stabwerk:
     def b_S(self) -> float:
         """Wie breit die Strebe unter der Last ist: über die Höhe des Knotens breitet sie sich 1 : 2 aus."""
         return min(self.b, self.b_P + self.u)
+
+
+@dataclass(frozen=True)
+class Aufhaengung:
+    """Zweischnittige Bügel, die eine Kraft von oben nach unten tragen."""
+
+    n: int
+    D: float
+    erster: float
+    """Vom Anschnitt bis zur Achse des ersten."""
+
+    s: float
+
+    @property
+    def A_s(self) -> float:
+        return 2.0 * self.n * math.pi * self.D ** 2 / 4.0
+
+    @property
+    def e_h(self) -> float:
+        """Vom Anschnitt zu ihrer Mitte."""
+        return self.erster + (self.n - 1) * self.s / 2.0
+
+
+@dataclass(frozen=True)
+class Ausklinkung(Stabwerk):
+    """Das Stabwerk im ausgeklinkten Ende eines Trägers."""
+
+    aufhaengung: Aufhaengung
+    unten: Zugband
+    """Die Stäbe unten im Träger; ``l_innen`` zählt bei ihnen nicht."""
+
+    @property
+    def e_h(self) -> float:
+        return self.aufhaengung.e_h
+
+    @property
+    def l_innen(self) -> float:
+        """Was vom Zugband hinter der Aufhängung bleibt."""
+        return self.zugband.l_innen - 2.0 * self.e_h
+
+    @property
+    def l_unten(self) -> float:
+        """Von der Stirne bis hinter die Aufhängung, so weit reichen die Stäbe unten."""
+        return 2.0 * self.e_h - self.unten.c
 
 
 class Stabkraefte(NamedTuple):
@@ -141,7 +199,7 @@ def gleichgewicht(s: Stabwerk, F: float, H: float) -> Stabkraefte:
     if F <= 0.0:
         return Stabkraefte(F, H)
     a_1 = F / (s.b * s.f_c)
-    a = s.a_c + a_1 / 2.0 + s.h_a * H / F
+    a = s.a_c + (a_1 / 2.0 if s.e_h is None else s.e_h) + s.h_a * H / F
     wurzel = s.d ** 2 - 2.0 * F * a / (s.b * s.f_c)
     if wurzel <= 0.0:
         return Stabkraefte(F, H, a_1, a)

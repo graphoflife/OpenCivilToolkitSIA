@@ -1,5 +1,5 @@
 ---
-erzeugt: 38deee487618
+erzeugt: 45b72a1411dc
 art: modul
 tags: [modul]
 ---
@@ -84,6 +84,7 @@ Was von `l_bd` bleibt, wo der Stab am Ende abgebogen ist.
 
 - [[opencivil.fundament.ausbildung]]
 - [[opencivil.verbindungen.mittel.anker]]
+- [[opencivil.verbindungen.nachweise_ausklinkung]]
 - [[opencivil.verbindungen.nachweise_fuge]]
 - [[opencivil.verbindungen.nachweise_stabwerk]]
 

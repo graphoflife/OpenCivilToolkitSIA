@@ -4658,8 +4658,6 @@ SAETZE: Dict[str, str] = {
             "are bent, the [Beton:sg] inside the bend."),
     "Wie weit die Konsole vor die Stütze steht":
         "How far the [Konsole:sg] sticks out from the [Stütze:sg]",
-    "Beton an Beton: Fugen, Anschlüsse und kurze Konsolen":
-        "[Beton:Sg] on [Beton:sg]: joints, connections and short [Konsole:pl]",
     (
         "Eine kurze Konsole an einer Stütze, mit einer Last auf einer Lagerplatte: eine schräge "
         "Strebe und oben ein Zugband"):
@@ -4689,4 +4687,204 @@ SAETZE: Dict[str, str] = {
             "the middle of the [Knoten:sg]"),
     "Zu niedrig oder zu schmal: die Strebe findet kein Gleichgewicht.":
         "Too shallow or too narrow: the [Druckstrebe:sg] finds no [Gleichgewicht:sg].",
+    "Abstand des Lagers": "Distance of the [Lager:sg]",
+    "Achse zu Achse": "[Achse:Sg] to [Achse:sg]",
+    "Aufhängebewehrung": "Hanger [Bewehrung:sg]",
+    "Aufhängung": "Hangers",
+    "Auflagerkraft gegen Widerstand der Bügel":
+        "[Auflagerkraft:Sg] against [Widerstand:sg] of the [Bügel:pl]",
+    "Beton an Beton: Fugen, Anschlüsse, Konsolen und Auflager":
+        "[Beton:Sg] on [Beton:sg]: joints, connections, [Konsole:pl] and [Auflager:pl]",
+    "Bis zu seiner Achse; so nahe wie möglich": "To its [Achse:sg]; as close as possible",
+    "Breite des Trägers und der Nase": "Width of the [Träger:sg] and the nib",
+    "Bügel der Aufhängung": "[Bügel:Pl] of the hangers",
+    "Das Zugband endet in der Aufhängung: l_S muss mehr als {ab:.0f} mm sein.":
+        "The [Zugband:sg] ends within the hangers: l_S must be more than {ab:.0f} mm.",
+    "Das Zugband hat mässigen Verbund, die Stäbe unten im Träger guten.":
+        (
+            "The [Zugband:sg] has moderate [Verbund:sg], the bars at the bottom of the [Träger:sg]"
+            " good [Verbund:sg]."),
+    "Das Zugband liegt zu hoch: die Nase muss höher sein, oder die Überdeckung kleiner.":
+        "The [Zugband:sg] is too high: the nib must be deeper, or the cover smaller.",
+    "Dazu": "In addition",
+    (
+        "Der Träger hinter der Aufhängung: Biegung und Querkraft, und ob seine Bügel eine Strebe "
+        "unter 45° erlauben."):
+        (
+            "The [Träger:sg] behind the hangers: [Biegung:sg] and [Querkraft:sg], and whether its "
+            "[Bügel:pl] allow [Druckstrebe:a] at 45°."),
+    "Der Träger ist schmaler als die Lagerplatte: b muss mindestens {ab:.0f} mm sein.":
+        "The [Träger:sg] is narrower than the [Lagerplatte:sg]: b must be at least {ab:.0f} mm.",
+    "Der erste Bügel hat zu wenig Überdeckung: e_1 muss mindestens {ab:.0f} mm sein.":
+        "The first [Bügel:sg] has too little cover: e_1 must be at least {ab:.0f} mm.",
+    (
+        "Die Auflagerkraft geht in einer schrägen Strebe nach oben zur Aufhängung, unten in der "
+        "Nase hält sie das Zugband."):
+        (
+            "The [Auflagerkraft:sg] goes up to the hangers through an inclined [Druckstrebe:sg]; "
+            "at the bottom of the nib the [Zugband:sg] holds it."),
+    (
+        "Die Bügel der Aufhängung tragen die ganze Auflagerkraft; hinter ihnen steht die Strebe im"
+        " Träger unter 45°."):
+        (
+            "The [Bügel:pl] of the hangers carry the whole [Auflagerkraft:sg]; behind them the "
+            "[Druckstrebe:sg] in the [Träger:sg] stands at 45°."),
+    "Die Bügel haben hintereinander keinen Platz: s_h muss mehr als {ab:.0f} mm sein.":
+        "The [Bügel:pl] do not fit one behind the other: s_h must be more than {ab:.0f} mm.",
+    "Die Lagerplatte steht über das Ende der Nase vor: l_N muss mindestens {ab:.0f} mm sein.":
+        (
+            "The [Lagerplatte:sg] sticks out beyond the end of the nib: l_N must be at least "
+            "{ab:.0f} mm."),
+    "Die Nase ist so hoch wie der Träger: h muss unter {bis:.0f} mm sein.":
+        "The nib is as deep as the [Träger:sg]: h must be below {bis:.0f} mm.",
+    (
+        "Die liegenden Bügel in der Nase, welche die Strebe zusammenhalten: üblich ist zusammen "
+        "mindestens ein Viertel des Zugbands."):
+        (
+            "The horizontal [Bügel:pl] in the nib that hold the [Druckstrebe:sg] together: usual "
+            "is a total of at least a quarter of the [Zugband:sg]."),
+    "Durchmesser der Bügel": "Diameter of the [Bügel:pl]",
+    "Durchmesser der Stäbe unten im Träger":
+        "Diameter of the bars at the bottom of the [Träger:sg]",
+    (
+        "Ein Träger liegt mit einer Nase auf, mit weniger Höhe als er selbst hat: Bügel hängen die"
+        " Auflagerkraft dahinter auf"):
+        (
+            "[Träger:A] rests on a nib that is shallower than the [Träger:sg] itself: behind it, "
+            "[Bügel:pl] hang up the [Auflagerkraft:sg]"),
+    (
+        "Ein Träger von {h_T:.0f} mm Höhe liegt mit einer Nase auf, {h:.0f} mm hoch und {l:.0f} mm"
+        " lang. V ist die Auflagerkraft, positiv, wenn er aufliegt; N wirkt waagrecht am Lager."):
+        (
+            "[Träger:A] {h_T:.0f} mm deep rests on a nib, {h:.0f} mm deep and {l:.0f} mm long. V "
+            "is the [Auflagerkraft:sg], positive when it bears; N acts horizontally at the "
+            "[Lager:sg]."),
+    "Erster Bügel": "First [Bügel:sg]",
+    "Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung":
+        "[Hebelarm:Sg] of the [Auflagerkraft:sg] to the middle of the hangers",
+    "Höhe der Nase": "Depth of the nib",
+    "Höhe vom Zugband bis zur Oberfläche": "Depth from the [Zugband:sg] to the surface",
+    "Im Träger": "In the [Träger:sg]",
+    "Jeder mit zwei Schenkeln, um die Stäbe oben und unten":
+        "Each with two legs, around the bars at the top and bottom",
+    "Lager und Lagerplatte": "[Lager:Sg] and [Lagerplatte:sg]",
+    "Länge der Nase": "Length of the nib",
+    "Länge im Träger": "Length in the [Träger:sg]",
+    "N zählt in beiden Richtungen als Zug an der Nase.":
+        "N counts in both directions as a pull on the nib.",
+    "Nase": "Nib",
+    "Querschnitt der Bügel, je zwei Schenkel": "Area of the [Bügel:pl], two legs each",
+    "Querschnitt der Stäbe unten": "Area of the bars at the bottom",
+    "Schnitt durch die Aufhängung": "[Schnitt:Sg] through the hangers",
+    "Stahlspannung in den Stäben unten": "Steel [Spannung:sg] in the bars at the bottom",
+    "Stäbe unten": "Bars at the bottom",
+    "Stäbe unten im Träger": "Bars at the bottom of the [Träger:sg]",
+    "Stäbe unten im Träger, bis zur Stirne":
+        "Bars at the bottom of the [Träger:sg], up to its end face",
+    "Träger und Nase": "[Träger:Sg] and nib",
+    "Unten, zur Seite und an den Enden, auch bei den Stäben unten im Träger":
+        "At the bottom, side and ends, also for the bars at the bottom of the [Träger:sg]",
+    "Verankerung der Stäbe unten": "[Verankerung:Sg] of the bars at the bottom",
+    "Von der Stirne bis hinter die Aufhängung": "From the end face to behind the hangers",
+    "Was die Bügel aufhängen": "What the [Bügel:pl] hang up",
+    "Was hinter der Aufhängung bleibt": "What remains behind the hangers",
+    "Welche": "Which ones",
+    "Wie die Bügel oben und unten verankert sind: sie umfassen dort Stäbe.":
+        "How the [Bügel:pl] are anchored at the top and bottom: they enclose bars there.",
+    "Zug in den Stäben unten, die Strebe im Träger unter 45°":
+        "Tension in the bars at the bottom, with the [Druckstrebe:sg] in the [Träger:sg] at 45°",
+    "Zugband der Nase": "[Zugband:Sg] of the nib",
+    "bis zur Stirne ist wenig Platz: meist brauchen sie Haken oder liegende Schlaufen":
+        "there is little room up to the end face: they usually need hooks or horizontal loops",
+    "die Auflagerkraft, positiv, wenn der Träger aufliegt":
+        "the [Auflagerkraft:sg], positive when the [Träger:sg] bears",
+    "die Bügel für die Querkraft des Trägers sind andere; sie beginnen dahinter":
+        (
+            "the [Bügel:pl] for the [Querkraft:sg] of the [Träger:sg] are different ones; they "
+            "start behind"),
+    "hinter dem Lager müssen die Stäbe noch Platz haben, um ihre Kraft abzugeben":
+        "beyond the [Lager:sg] the bars still need room to hand over their force",
+    "im Träger": "in the [Träger:sg]",
+    "in der Nase": "in the nib",
+    "in der Nase braucht es dazu liegende Bügel, zusammen etwa ein Viertel des Zugbands":
+        (
+            "in the nib, horizontal [Bügel:pl] are needed as well, in total about a quarter of the"
+            " [Zugband:sg]"),
+    "je Kombination die Bemessungswerte am Lager":
+        "for each combination the [Bemessungswert:pl] at the [Lager:sg]",
+    "sie gehen gerade weiter und müssen hinter den Bügeln noch lang genug sein":
+        "they continue straight and must still be long enough behind the [Bügel:pl]",
+    (
+        "so klein wie möglich: er dreht an der Nase. Verschiebt sich das Lager oder verdreht sich "
+        "der Träger, den grösseren Abstand eingeben"):
+        (
+            "as small as possible: it turns the nib. If the [Lager:sg] shifts or the [Träger:sg] "
+            "rotates, enter the larger distance"),
+    "unten in der Nase, in einer Lage. Eine liegende Schlaufe zählt als zwei Stäbe":
+        "at the bottom of the nib, in one layer. A horizontal loop counts as two bars",
+    "{n} Stäbe ⌀{D:.0f} haben nebeneinander keinen Platz: b muss mehr als {ab:.0f} mm sein.":
+        "{n} bars ⌀{D:.0f} do not fit side by side: b must be more than {ab:.0f} mm.",
+    (
+        "{n} Stäbe ⌀{D:.0f} liegen dicht: zwischen ihnen sind {ist:.0f} mm frei, es sollen "
+        "mindestens {ab:.0f} mm sein ({stelle})."):
+        (
+            "{n} bars ⌀{D:.0f} are close together: {ist:.0f} mm are free between them, it should "
+            "be at least {ab:.0f} mm ({stelle})."),
+    "Überdeckung aller Stäbe": "Cover of all bars",
+    "Ab der Ausklinkung, unter den Bügeln durch":
+        "From the [Ausklinkung:sg], passing below the [Bügel:pl]",
+    "Abstand der Bügel": "Spacing of the [Bügel:pl]",
+    "Abstand der Bügel unter sich": "Spacing of the [Bügel:pl] between each other",
+    "Abstand des Lagers von der Ausklinkung":
+        "Distance of the [Lager:sg] from the [Ausklinkung:sg]",
+    "Abstand des ersten Bügels von der Ausklinkung":
+        "Distance of the first [Bügel:sg] from the [Ausklinkung:sg]",
+    (
+        "Das Abplatzen der Ecke hinter der Lagerplatte, das Lager selbst und eine Kraft quer zum "
+        "Träger."):
+        (
+            "The spalling of the [Ecke:sg] behind the [Lagerplatte:sg], the [Lager:sg] itself, and"
+            " a force across the [Träger:sg]."),
+    "Die Lagerplatte reicht in die Ausklinkung: a_c muss mindestens {ab:.0f} mm sein.":
+        (
+            "The [Lagerplatte:sg] reaches past the [Ausklinkung:sg]: a_c must be at least {ab:.0f}"
+            " mm."),
+    (
+        "Die Rissbreite in der Ecke der Ausklinkung. Schräge Stäbe dort helfen, zählen hier aber "
+        "nicht."):
+        (
+            "The [Rissbreite:sg] in the [Ecke:sg] of the [Ausklinkung:sg]. Inclined bars there "
+            "help, but do not count here."),
+    "Höhe des Trägers hinter der Ausklinkung":
+        "Depth of the [Träger:sg] behind the [Ausklinkung:sg]",
+    "Länge der Stäbe im Träger, ab der Ausklinkung":
+        "Length of the bars in the [Träger:sg], from the [Ausklinkung:sg]",
+    "Nur die, welche bis zur Ausklinkung reichen": "Only those that reach the [Ausklinkung:sg]",
+    "Von der Ausklinkung bis zum Ende des Trägers":
+        "From the [Ausklinkung:sg] to the end of the [Träger:sg]",
+    "Von der Ausklinkung bis zur Mitte der Aufhängung":
+        "From the [Ausklinkung:sg] to the middle of the hangers",
+    "Von der Ausklinkung bis zur Mitte der Lagerplatte":
+        "From the [Ausklinkung:sg] to the middle of the [Lagerplatte:sg]",
+    "Was über der Ausklinkung bleibt": "What remains above the [Ausklinkung:sg]",
+    (
+        "dicht an der Ausklinkung und dicht beieinander: liegt ihre Mitte weiter hinten, wächst "
+        "der Zug in der Nase"):
+        (
+            "close to the [Ausklinkung:sg] and close together: if their middle is further back, "
+            "the tension in the nib grows"),
+    "die Stäbe unten im Träger, die bis zur Ausklinkung reichen":
+        "the bars at the bottom of the [Träger:sg] that reach the [Ausklinkung:sg]",
+    (
+        "gleich hinter der Ausklinkung tragen sie die ganze Auflagerkraft vom unteren Rand des "
+        "Trägers nach oben"):
+        (
+            "right behind the [Ausklinkung:sg] they carry the whole [Auflagerkraft:sg] between the"
+            " top and the bottom of the [Träger:sg]"),
+    (
+        "was am Ende über der Ausklinkung vom Träger bleibt. Je höher sie ist, desto kleiner der "
+        "Zug in ihr"):
+        (
+            "what remains of the [Träger:sg] at its end above the [Ausklinkung:sg]. The deeper it "
+            "is, the smaller the tension in it"),
 }

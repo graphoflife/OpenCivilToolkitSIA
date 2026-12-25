@@ -1,5 +1,5 @@
 ---
-erzeugt: 7267a11c199e
+erzeugt: b8eee42e5903
 art: modul
 tags: [modul]
 ---
@@ -34,6 +34,7 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
 - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
 - [[opencivil.verbindungen.nachweise_auflager]] – die Nachweise am Auflager eines Stahlträgers auf Beton.
+- [[opencivil.verbindungen.nachweise_ausklinkung]] – die Nachweise eines ausgeklinkten Trägerendes aus Beton.
 - [[opencivil.verbindungen.nachweise_druck]] – die Nachweise, wo Holz auf Holz drückt (SIA 265:2012).
 - [[opencivil.verbindungen.nachweise_einspannung]] – die Nachweise am eingespannten Fuss einer Stahlstütze.
 - [[opencivil.verbindungen.nachweise_formteil]] – die Nachweise an einem Formteil nach Datenblatt.

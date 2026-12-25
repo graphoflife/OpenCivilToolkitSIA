@@ -1,10 +1,10 @@
 ---
-erzeugt: 57f28b033e78
+erzeugt: f732247d242d
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 7 Formeln, in der Folge, in der gerechnet wird.
+> 8 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -15,6 +15,7 @@ tags: [thema]
 5. [[Verankerungslänge mit Endhaken]]
 6. [[Länge des Zugbands hinter der Lagerplatte]]
 7. [[Erfüllungsgrad]]
+8. [[Länge des Zugbands hinter einer Aufhängung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

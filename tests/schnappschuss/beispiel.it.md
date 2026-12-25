@@ -1,6 +1,6 @@
 # Beispiel
 
-890 calcoli eseguiti, 1061 valori determinati.
+915 calcoli eseguiti, 1085 valori determinati.
 
 ## Sviluppo
 
@@ -15085,6 +15085,556 @@ $$
 \alpha_{l,\text{GZT}} = \frac{l_{vorh}}{l_{b,h}} = \frac{190\,\mathrm{mm}}{153\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+### Estremità a dente: Trave con estremità a dente
+
+**Altezza della trave dietro la scantonatura**
+
+$$
+h_T = 650\,\mathrm{mm}
+$$
+
+**Larghezza della trave e del dente**
+
+$$
+b = 300\,\mathrm{mm}
+$$
+
+**Altezza del dente**
+
+$$
+h = 350\,\mathrm{mm}
+$$
+
+**Lunghezza del dente**
+
+$$
+l_N = 260\,\mathrm{mm}
+$$
+
+**Distanza tra l’apparecchio d’appoggio e la scantonatura**
+
+$$
+a_c = 100\,\mathrm{mm}
+$$
+
+**Lunghezza della piastra d’appoggio, lungo la trave**
+
+$$
+l_P = 100\,\mathrm{mm}
+$$
+
+**Larghezza della piastra d’appoggio, perpendicolare alla trave**
+
+$$
+b_P = 200\,\mathrm{mm}
+$$
+
+**Barre del tirante**
+
+$$
+n = 4
+$$
+
+**Diametro delle barre del tirante**
+
+$$
+\varnothing = 14\,\mathrm{mm}
+$$
+
+**Copriferro di tutte le barre**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Lunghezza delle barre nella trave, dalla scantonatura**
+
+$$
+l_S = 650\,\mathrm{mm}
+$$
+
+**Staffe della sospensione**
+
+$$
+n_h = 4
+$$
+
+**Diametro delle staffe**
+
+$$
+\varnothing_h = 10\,\mathrm{mm}
+$$
+
+**Distanza tra la prima staffa e la scantonatura**
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Distanza delle staffe tra loro**
+
+$$
+s_h = 50\,\mathrm{mm}
+$$
+
+**Barre in basso nella trave, fino alla sua estremità**
+
+$$
+n_u = 3
+$$
+
+**Diametro delle barre in basso nella trave**
+
+$$
+\varnothing_u = 16\,\mathrm{mm}
+$$
+
+#### Forma
+
+Una trave alta 650 mm poggia con un dente, alto 350 mm e lungo 260 mm. V è la reazione vincolare, positiva se appoggia; N agisce in orizzontale all’apparecchio d’appoggio.
+
+**Altezza tra il tirante e la superficie**
+
+$$
+d = h - c - \frac{\varnothing}{2} = 350\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 308\,\mathrm{mm}
+$$
+
+**Dalla scantonatura al centro della sospensione**
+
+$$
+e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2} = 40\,\mathrm{mm} + \frac{\left(4 - 1\right) \cdot 50\,\mathrm{mm}}{2} = 115\,\mathrm{mm}
+$$
+
+> **Ipotesi:** La reazione vincolare sale alla sospensione lungo un puntone inclinato; in basso nel dente lo trattiene il tirante.
+
+> **Ipotesi:** Le staffe della sospensione portano tutta la reazione vincolare; dietro di esse il puntone nella trave sta a 45°.
+
+> **Ipotesi:** N conta in entrambe le direzioni come una trazione sul dente.
+
+> **Ipotesi:** Il tirante ha un’aderenza discreta, le barre in basso nella trave una buona.
+
+#### Non verificato
+
+La trave dietro la sospensione: flessione e forza di taglio, e se le sue staffe permettono un puntone a 45°.
+
+Come le staffe sono ancorate in alto e in basso: lì abbracciano delle barre.
+
+Le staffe orizzontali nel dente che tengono insieme il puntone: d’uso è un totale di almeno un quarto del tirante.
+
+L’ampiezza delle fessure nell’intaglio. Barre inclinate lì aiutano, ma qui non contano.
+
+Il distacco del calcestruzzo oltre la piastra d’appoggio, l’apparecchio d’appoggio stesso e una forza perpendicolare alla trave.
+
+Fatica, terremoto e incendio.
+
+### Pressione contro la piastra d’appoggio
+
+#### Pressione contro la piastra d’appoggio – GZT
+
+**Resistenza alla compressione contro la piastra d’appoggio: il tirante attraversa la compressione in perpendicolare** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,L} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Quanto porta il calcestruzzo contro la piastra d’appoggio**
+
+$$
+F_{Rd} = l_P \cdot b_P \cdot f_{c,L} = 100\,\mathrm{mm} \cdot 200\,\mathrm{mm} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} = 320\,\mathrm{kN}
+$$
+
+**Carico contro resistenza**
+
+$$
+F_{Ed} = 200\,\mathrm{kN} \quad \le \quad F_{Rd} = 320\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{F_{Rd}}{F_{Ed}} = \frac{320\,\mathrm{kN}}{200\,\mathrm{kN}} = 1.60 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Puntone inclinato
+
+#### Puntone inclinato – GZT
+
+**Resistenza alla compressione nel puntone: un’armatura lo attraversa in obliquo** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Braccio di leva della reazione vincolare fino al centro della sospensione** *(per impostazione)*
+
+$$
+\begin{aligned}
+  a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 100\,\mathrm{mm} + 115\,\mathrm{mm} + \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \frac{40\,\mathrm{kN}}{200\,\mathrm{kN}} \\
+  &= 223.4\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Altezza su cui preme in orizzontale all’altra estremità** *(per impostazione)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 308\,\mathrm{mm} - \sqrt{\left(308\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 200\,\mathrm{kN} \cdot 223.4\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 47.6\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Braccio di leva delle forze interne** *(per impostazione)*
+
+$$
+z = d - \frac{y}{2} = 308\,\mathrm{mm} - \frac{47.6\,\mathrm{mm}}{2} = 284.2\,\mathrm{mm}
+$$
+
+**Inclinazione del puntone sull’orizzontale**
+
+$$
+\theta = \arctan\left[\frac{z}{a}\right] = \arctan\left[\frac{284.2\,\mathrm{mm}}{223.4\,\mathrm{mm}}\right] = 51.8{}^{\circ}
+$$
+
+**Compressione nel puntone**
+
+$$
+D_{Ed} = \frac{F_{Ed}}{\sin \theta} = \frac{200\,\mathrm{kN}}{\sin 51.8{}^{\circ}} = 254.4\,\mathrm{kN}
+$$
+
+**Spessore del puntone contro la piastra d’appoggio, con il tirante a metà del nodo** *(per impostazione)*
+
+$$
+\begin{aligned}
+  w_S &= l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta \\
+  &= 100\,\mathrm{mm} \cdot \sin 51.8{}^{\circ} + 2 \cdot \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \cos 51.8{}^{\circ} \\
+  &= 130.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**La sua larghezza: nel nodo si allarga 1 : 2** *(per impostazione)*
+
+$$
+\begin{aligned}
+  b_S &= \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right] \\
+  &= \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right)\right] \\
+  &= 284\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Quanto porta il puntone** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = w_S \cdot b_S \cdot f_{c,S} = 130.5\,\mathrm{mm} \cdot 284\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} = 407.8\,\mathrm{kN}
+$$
+
+**Compressione contro resistenza del puntone**
+
+$$
+D_{Ed} = 254.4\,\mathrm{kN} \quad \le \quad D_{Rd} = 407.8\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{D,\text{GZT}} = \frac{D_{Rd}}{D_{Ed}} = \frac{407.8\,\mathrm{kN}}{254.4\,\mathrm{kN}} = 1.60 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Tirante
+
+#### Tirante – GZT
+
+**Resistenza alla compressione nel puntone: un’armatura lo attraversa in obliquo** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Braccio di leva della reazione vincolare fino al centro della sospensione** *(per impostazione)*
+
+$$
+\begin{aligned}
+  a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 100\,\mathrm{mm} + 115\,\mathrm{mm} + \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \frac{40\,\mathrm{kN}}{200\,\mathrm{kN}} \\
+  &= 223.4\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Altezza su cui preme in orizzontale all’altra estremità** *(per impostazione)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 308\,\mathrm{mm} - \sqrt{\left(308\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 200\,\mathrm{kN} \cdot 223.4\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 47.6\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Braccio di leva delle forze interne** *(per impostazione)*
+
+$$
+z = d - \frac{y}{2} = 308\,\mathrm{mm} - \frac{47.6\,\mathrm{mm}}{2} = 284.2\,\mathrm{mm}
+$$
+
+**Trazione nel tirante, più la forza longitudinale** *(per impostazione)*
+
+$$
+\begin{aligned}
+  T_{Ed} &= F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed} \\
+  &= 200\,\mathrm{kN} \cdot \max\left[\frac{223.4\,\mathrm{mm}}{284.2\,\mathrm{mm}};\ 0.4\right] + 40\,\mathrm{kN} \\
+  &= 197.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Area del tirante**
+
+$$
+A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**Quanto trattengono le barre**
+
+$$
+T_{Rd} = A_s \cdot f_{yd} = 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 267.7\,\mathrm{kN}
+$$
+
+**Trazione contro resistenza delle barre**
+
+$$
+T_{Ed} = 197.2\,\mathrm{kN} \quad \le \quad T_{Rd} = 267.7\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{T,\text{GZT}} = \frac{T_{Rd}}{T_{Ed}} = \frac{267.7\,\mathrm{kN}}{197.2\,\mathrm{kN}} = 1.36 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Ancoraggio del tirante
+
+#### Ancoraggio del tirante – GZT
+
+**Trazione nel tirante, come ricavata lì**
+
+$$
+T_{Ed} = 197.2\,\mathrm{kN}
+$$
+
+**Tensione dell’acciaio nel tirante**
+
+$$
+\sigma_{sd} = \frac{T_{Ed}}{A_s} = \frac{197.2\,\mathrm{kN}}{616\,\mathrm{mm}^{2}} = 320\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Distanza libera tra le barre**
+
+$$
+c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 4 \cdot 14\,\mathrm{mm}}{4 - 1} = 58\,\mathrm{mm}
+$$
+
+**Copriferro di calcolo** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 58\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 14\,\mathrm{mm}\right] \\
+  &= 29\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Lunghezza di ancoraggio di una barra diritta** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.2 \cdot 14 \cdot \left(\frac{320}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{14}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 14}{29}\right)^{1/2};\ 10 \cdot 14\right] \\
+  &= 366\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Con un uncino all’estremità: 15 diametri in meno** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+  &= \max\left[366\,\mathrm{mm} - 15 \cdot 14\,\mathrm{mm};\ 10 \cdot 14\,\mathrm{mm}\right] \\
+  &= 156\,\mathrm{mm}
+\end{aligned}
+$$
+
+##### Nel dente
+
+**Dal bordo interno della piastra d’appoggio alla fine delle barre** *(per impostazione)*
+
+$$
+l_{vorh} = l_N - a_c + \frac{l_P}{2} - c = 260\,\mathrm{mm} - 100\,\mathrm{mm} + \frac{100\,\mathrm{mm}}{2} - 35\,\mathrm{mm} = 175\,\mathrm{mm}
+$$
+
+**Lunghezza necessaria contro lunghezza delle barre**
+
+$$
+l_{b,h} = 156\,\mathrm{mm} \quad \le \quad l_{vorh} = 175\,\mathrm{mm}
+$$
+
+##### Nella trave
+
+**Quanto resta dietro la sospensione** *(per impostazione)*
+
+$$
+l_T = l_S - 2 \cdot e_h = 650\,\mathrm{mm} - 2 \cdot 115\,\mathrm{mm} = 420\,\mathrm{mm}
+$$
+
+**Lunghezza necessaria contro lunghezza delle barre**
+
+$$
+l_{bd} = 366\,\mathrm{mm} \quad \le \quad l_T = 420\,\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{l,\text{GZT}} = \frac{l_{vorh}}{l_{b,h}} = \frac{175\,\mathrm{mm}}{156\,\mathrm{mm}} = 1.12 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Armatura di sospensione
+
+#### Armatura di sospensione – GZT
+
+**Area delle staffe, due bracci ciascuna**
+
+$$
+A_{s,h} = 2 \cdot n_h \cdot \frac{\pi \cdot \left(\varnothing_h\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(10\,\mathrm{mm}\right)^{2}}{4} = 628\,\mathrm{mm}^{2}
+$$
+
+**Quanto sospendono le staffe** *(SIA 262:2025, 4.3.3.4.5)*
+
+$$
+F_{h,Rd} = A_{s,h} \cdot f_{yd} = 628\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 273.2\,\mathrm{kN}
+$$
+
+**Reazione vincolare contro resistenza delle staffe**
+
+$$
+F_{Ed} = 200\,\mathrm{kN} \quad \le \quad F_{h,Rd} = 273.2\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fh,\text{GZT}} = \frac{F_{h,Rd}}{F_{Ed}} = \frac{273.2\,\mathrm{kN}}{200\,\mathrm{kN}} = 1.37 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Barre in basso nella trave
+
+#### Barre in basso nella trave – GZT
+
+**Trazione nelle barre in basso, con il puntone nella trave a 45°** *(per impostazione)*
+
+$$
+T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 200\,\mathrm{kN} \cdot \cot 45^{\circ} = 200\,\mathrm{kN}
+$$
+
+**Area delle barre in basso**
+
+$$
+A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 3 \cdot \frac{\pi \cdot \left(16\,\mathrm{mm}\right)^{2}}{4} = 603\,\mathrm{mm}^{2}
+$$
+
+**Quanto trattengono le barre**
+
+$$
+T_{u,Rd} = A_{s,u} \cdot f_{yd} = 603\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 262.3\,\mathrm{kN}
+$$
+
+**Trazione contro resistenza delle barre**
+
+$$
+T_{u,Ed} = 200\,\mathrm{kN} \quad \le \quad T_{u,Rd} = 262.3\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Tu,\text{GZT}} = \frac{T_{u,Rd}}{T_{u,Ed}} = \frac{262.3\,\mathrm{kN}}{200\,\mathrm{kN}} = 1.31 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Ancoraggio delle barre in basso
+
+#### Ancoraggio delle barre in basso – GZT
+
+**Trazione nelle barre in basso, con il puntone nella trave a 45°** *(per impostazione)*
+
+$$
+T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 200\,\mathrm{kN} \cdot \cot 45^{\circ} = 200\,\mathrm{kN}
+$$
+
+**Area delle barre in basso**
+
+$$
+A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 3 \cdot \frac{\pi \cdot \left(16\,\mathrm{mm}\right)^{2}}{4} = 603\,\mathrm{mm}^{2}
+$$
+
+**Tensione dell’acciaio nelle barre in basso**
+
+$$
+\sigma_{su} = \frac{T_{u,Ed}}{A_{s,u}} = \frac{200\,\mathrm{kN}}{603\,\mathrm{mm}^{2}} = 332\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Distanza libera tra le barre**
+
+$$
+c_s = \frac{b - 2 \cdot c - n_u \cdot \varnothing_u}{n_u - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 3 \cdot 16\,\mathrm{mm}}{3 - 1} = 91\,\mathrm{mm}
+$$
+
+**Copriferro di calcolo** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing_u\right] \\
+  &= \min\left[0.5 \cdot 91\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 16\,\mathrm{mm}\right] \\
+  &= 35\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Lunghezza di ancoraggio di una barra diritta** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing_u \cdot \left(\frac{\sigma_{su}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_u}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_u}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_u\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 16 \cdot \left(\frac{332}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{16}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 16}{35}\right)^{1/2};\ 10 \cdot 16\right] \\
+  &= 374\,\mathrm{mm} \quad \left(\varnothing_u\ \text{in}\ \mathrm{mm},\ \sigma_{su}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Con un uncino all’estremità: 15 diametri in meno** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing_u;\ 10 \cdot \varnothing_u\right] \\
+  &= \max\left[374\,\mathrm{mm} - 15 \cdot 16\,\mathrm{mm};\ 10 \cdot 16\,\mathrm{mm}\right] \\
+  &= 160\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Dall’estremità fin dietro la sospensione** *(per impostazione)*
+
+$$
+l_u = 2 \cdot e_h - c = 2 \cdot 115\,\mathrm{mm} - 35\,\mathrm{mm} = 195\,\mathrm{mm}
+$$
+
+**Lunghezza necessaria contro lunghezza delle barre**
+
+$$
+l_{b,h} = 160\,\mathrm{mm} \quad \le \quad l_u = 195\,\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{lu,\text{GZT}} = \frac{l_u}{l_{b,h}} = \frac{195\,\mathrm{mm}}{160\,\mathrm{mm}} = 1.22 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -23021,6 +23571,12 @@ $$
 d = h - c - \frac{\varnothing}{2}
 $$
 
+**Dalla scantonatura al centro della sospensione**
+
+$$
+e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2}
+$$
+
 ### Taglio dei bulloni
 
 **Componente lungo l’asta, da N e M** *(SIA 263:2013, 6.6.3.1)*
@@ -24021,6 +24577,12 @@ $$
 D_{Rd} = w_S \cdot b_S \cdot f_{c,S}
 $$
 
+**Braccio di leva della reazione vincolare fino al centro della sospensione** *(per impostazione)*
+
+$$
+a = a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}}
+$$
+
 ### Tirante
 
 **Trazione nel tirante, più la forza longitudinale** *(per impostazione)*
@@ -24065,6 +24627,42 @@ $$
 
 $$
 l_{vorh} = l_K - a_c + \frac{l_P}{2} - c
+$$
+
+**Quanto resta dietro la sospensione** *(per impostazione)*
+
+$$
+l_T = l_S - 2 \cdot e_h
+$$
+
+### Armatura di sospensione
+
+**Area delle staffe, due bracci ciascuna**
+
+$$
+A_{s,h} = 2 \cdot n_h \cdot \frac{\pi \cdot \left(\varnothing_h\right)^{2}}{4}
+$$
+
+**Quanto sospendono le staffe** *(SIA 262:2025, 4.3.3.4.5)*
+
+$$
+F_{h,Rd} = A_{s,h} \cdot f_{yd}
+$$
+
+### Barre in basso nella trave
+
+**Trazione nelle barre in basso, con il puntone nella trave a 45°** *(per impostazione)*
+
+$$
+T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ}
+$$
+
+### Ancoraggio delle barre in basso
+
+**Dall’estremità fin dietro la sospensione** *(per impostazione)*
+
+$$
+l_u = 2 \cdot e_h - c
 $$
 
 ### Fondazione
@@ -25824,6 +26422,30 @@ $$
 | Tirante | GZT | $T_{Rd} = 267.7\,\mathrm{kN}$ | $T_{Ed} = 196.1\,\mathrm{kN}$ | $1.37$ |
 | Ancoraggio del tirante | GZT | $l_{vorh} = 190\,\mathrm{mm}$ | $l_{b,h} = 153\,\mathrm{mm}$ | $1.24$ |
 
+### Trave con estremità a dente
+
+**Dati del collegamento**
+
+$$
+h_T = 650\,\mathrm{mm} \qquad h = 350\,\mathrm{mm} \qquad b = 300\,\mathrm{mm} \qquad a_c = 100\,\mathrm{mm} \qquad n = 4 \qquad \varnothing = 14\,\mathrm{mm} \qquad n_h = 4 \qquad \varnothing_h = 10\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $F_{Ed}\ [\mathrm{kN}]$ | $H_{Ed}\ [\mathrm{kN}]$ | $T_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $200.0$ | $40.0$ | $197.2$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Pressione contro la piastra d’appoggio | GZT | $F_{Rd} = 320.0\,\mathrm{kN}$ | $F_{Ed} = 200.0\,\mathrm{kN}$ | $1.60$ |
+| Puntone inclinato | GZT | $D_{Rd} = 407.8\,\mathrm{kN}$ | $D_{Ed} = 254.4\,\mathrm{kN}$ | $1.60$ |
+| Tirante | GZT | $T_{Rd} = 267.7\,\mathrm{kN}$ | $T_{Ed} = 197.2\,\mathrm{kN}$ | $1.36$ |
+| Ancoraggio del tirante | GZT | $l_{vorh} = 175\,\mathrm{mm}$ | $l_{b,h} = 156\,\mathrm{mm}$ | $1.12$ |
+| Armatura di sospensione | GZT | $F_{h,Rd} = 273.2\,\mathrm{kN}$ | $F_{Ed} = 200.0\,\mathrm{kN}$ | $1.37$ |
+| Barre in basso nella trave | GZT | $T_{u,Rd} = 262.3\,\mathrm{kN}$ | $T_{u,Ed} = 200.0\,\mathrm{kN}$ | $1.31$ |
+| Ancoraggio delle barre in basso | GZT | $l_u = 195\,\mathrm{mm}$ | $l_{b,h} = 160\,\mathrm{mm}$ | $1.22$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -27022,6 +27644,30 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità Puntone inclinato – GZT | $\alpha_{D,\text{GZT}}$ | $1.85$ |  | calcolato |
 | Grado di conformità Tirante – GZT | $\alpha_{T,\text{GZT}}$ | $1.37$ |  | calcolato |
 | Grado di conformità Ancoraggio del tirante – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | calcolato |
+| Diametro delle barre del tirante | $\varnothing$ | $14$ | mm | Valore predefinito |
+| Diametro delle staffe | $\varnothing_h$ | $10$ | mm | Valore predefinito |
+| Diametro delle barre in basso nella trave | $\varnothing_u$ | $16$ | mm | Valore predefinito |
+| Distanza tra l’apparecchio d’appoggio e la scantonatura | $a_c$ | $100$ | mm | Valore predefinito |
+| Larghezza della trave e del dente | $b$ | $300$ | mm | Valore predefinito |
+| Larghezza della piastra d’appoggio, perpendicolare alla trave | $b_P$ | $200$ | mm | Valore predefinito |
+| Copriferro di tutte le barre | $c$ | $35$ | mm | Valore predefinito |
+| Distanza tra la prima staffa e la scantonatura | $e_1$ | $40$ | mm | Valore predefinito |
+| Altezza del dente | $h$ | $350$ | mm | Valore predefinito |
+| Altezza della trave dietro la scantonatura | $h_T$ | $650$ | mm | Valore predefinito |
+| Lunghezza del dente | $l_N$ | $260$ | mm | Valore predefinito |
+| Lunghezza della piastra d’appoggio, lungo la trave | $l_P$ | $100$ | mm | Valore predefinito |
+| Lunghezza delle barre nella trave, dalla scantonatura | $l_S$ | $650$ | mm | Valore predefinito |
+| Barre del tirante | $n$ | $4$ |  | Valore predefinito |
+| Staffe della sospensione | $n_h$ | $4$ |  | Valore predefinito |
+| Barre in basso nella trave, fino alla sua estremità | $n_u$ | $3$ |  | Valore predefinito |
+| Grado di conformità Armatura di sospensione – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.37$ |  | calcolato |
+| Grado di conformità Pressione contro la piastra d’appoggio – GZT | $\alpha_{N,\text{GZT}}$ | $1.60$ |  | calcolato |
+| Grado di conformità Barre in basso nella trave – GZT | $\alpha_{Tu,\text{GZT}}$ | $1.31$ |  | calcolato |
+| Grado di conformità Ancoraggio delle barre in basso – GZT | $\alpha_{lu,\text{GZT}}$ | $1.22$ |  | calcolato |
+| Grado di conformità Puntone inclinato – GZT | $\alpha_{D,\text{GZT}}$ | $1.60$ |  | calcolato |
+| Grado di conformità Tirante – GZT | $\alpha_{T,\text{GZT}}$ | $1.36$ |  | calcolato |
+| Grado di conformità Ancoraggio del tirante – GZT | $\alpha_{l,\text{GZT}}$ | $1.12$ |  | calcolato |
+| Distanza delle staffe tra loro | $s_h$ | $50$ | mm | Valore predefinito |
 | Larghezza del calcestruzzo sotto il pilastro, nella direzione delle ali | $B$ | $1200$ | mm | Valore predefinito |
 | Altezza del calcestruzzo sotto il pilastro | $H$ | $500$ | mm | Valore predefinito |
 | Lunghezza del calcestruzzo sotto il pilastro, nella direzione dell’anima | $L$ | $1200$ | mm | Valore predefinito |

@@ -690,4 +690,11 @@ SAETZE: Dict[str, str] = {
         (
             "In the elevation, the line shows how the [Last:sg] goes into the [Stütze:sg]; at the "
             "top the [Zugband:sg] with {A} holds it. The [Bügel:pl] are not drawn."),
+    (
+        "In der Ansicht zeigt die Linie, wie die Auflagerkraft nach oben zu den Bügeln geht. Diese"
+        " haben zusammen {A}, das Zugband der Nase {B}. Die übrigen Bügel sind nicht gezeichnet."):
+        (
+            "In the elevation, the line shows how the [Auflagerkraft:sg] goes up to the "
+            "[Bügel:pl]. These have {A} in total, the [Zugband:sg] of the nib {B}. The other "
+            "[Bügel:pl] are not drawn."),
 }

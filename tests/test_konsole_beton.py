@@ -48,7 +48,7 @@ class TestStabwerk(unittest.TestCase):
     def test_die_kraefte_sind_im_gleichgewicht(self):
         """Waagrecht: T − H = b · y · f_c. Um den unteren Knoten: F · Hebel + H · Hebel = T · z."""
         s = Stabwerk(0.3, 0.4, 0.358, 0.15, 0.15, 0.2, 0.19, 16e6, 11e6,
-                     Zugband(4, 0.014, 0.035, 0.35, Stabende.HAKEN))
+                     Zugband(4, 0.014, 0.035, 0.35, Stabende.HAKEN, Stabende.HAKEN))
         F, H = 250e3, 50e3
         k = gleichgewicht(s, F, H)
         self.assertAlmostEqual(k.T - H, 0.3 * k.y * 11e6, delta=1.0)

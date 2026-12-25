@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-890 Berechnungen ausgeführt, 1061 Werte bestimmt.
+915 Berechnungen ausgeführt, 1085 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -11823,6 +11823,387 @@ l_{b,h} = 153\,\mathrm{mm} \quad \le \quad l_S = 350\,\mathrm{mm}
 \begin{equation*}
 \alpha_{l,\text{GZT}} = \frac{l_{vorh}}{l_{b,h}} = \frac{190\,\mathrm{mm}}{153\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
+\subsection{Ausgeklinktes Auflager: Ausgeklinkter Träger}
+\noindent\textbf{Höhe des Trägers hinter der Ausklinkung}
+\begin{equation*}
+h_T = 650\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Trägers und der Nase}
+\begin{equation*}
+b = 300\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe der Nase}
+\begin{equation*}
+h = 350\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge der Nase}
+\begin{equation*}
+l_N = 260\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Abstand des Lagers von der Ausklinkung}
+\begin{equation*}
+a_c = 100\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge der Lagerplatte, längs des Trägers}
+\begin{equation*}
+l_P = 100\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite der Lagerplatte, quer zum Träger}
+\begin{equation*}
+b_P = 200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Stäbe des Zugbands}
+\begin{equation*}
+n = 4
+\end{equation*}
+\noindent\textbf{Durchmesser der Stäbe des Zugbands}
+\begin{equation*}
+\varnothing = 14\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Überdeckung aller Stäbe}
+\begin{equation*}
+c = 35\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge der Stäbe im Träger, ab der Ausklinkung}
+\begin{equation*}
+l_S = 650\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Bügel der Aufhängung}
+\begin{equation*}
+n_h = 4
+\end{equation*}
+\noindent\textbf{Durchmesser der Bügel}
+\begin{equation*}
+\varnothing_h = 10\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Abstand des ersten Bügels von der Ausklinkung}
+\begin{equation*}
+e_1 = 40\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Abstand der Bügel unter sich}
+\begin{equation*}
+s_h = 50\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Stäbe unten im Träger, bis zur Stirne}
+\begin{equation*}
+n_u = 3
+\end{equation*}
+\noindent\textbf{Durchmesser der Stäbe unten im Träger}
+\begin{equation*}
+\varnothing_u = 16\,\mathrm{mm}
+\end{equation*}
+\subsubsection{Form}
+Ein Träger von 650 mm Höhe liegt mit einer Nase auf, 350 mm hoch und 260 mm lang. V ist die Auflagerkraft, positiv, wenn er aufliegt; N wirkt waagrecht am Lager.
+
+\noindent\textbf{Höhe vom Zugband bis zur Oberfläche}
+\begin{equation*}
+d = h - c - \frac{\varnothing}{2} = 350\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 308\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Von der Ausklinkung bis zur Mitte der Aufhängung}
+\begin{equation*}
+e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2} = 40\,\mathrm{mm} + \frac{\left(4 - 1\right) \cdot 50\,\mathrm{mm}}{2} = 115\,\mathrm{mm}
+\end{equation*}
+\hinweis{Annahme}{Die Auflagerkraft geht in einer schrägen Strebe nach oben zur Aufhängung, unten in der Nase hält sie das Zugband.}
+\hinweis{Annahme}{Die Bügel der Aufhängung tragen die ganze Auflagerkraft; hinter ihnen steht die Strebe im Träger unter 45°.}
+\hinweis{Annahme}{N zählt in beiden Richtungen als Zug an der Nase.}
+\hinweis{Annahme}{Das Zugband hat mässigen Verbund, die Stäbe unten im Träger guten.}
+\subsubsection{Nicht geprüft}
+Der Träger hinter der Aufhängung: Biegung und Querkraft, und ob seine Bügel eine Strebe unter 45° erlauben.
+
+Wie die Bügel oben und unten verankert sind: sie umfassen dort Stäbe.
+
+Die liegenden Bügel in der Nase, welche die Strebe zusammenhalten: üblich ist zusammen mindestens ein Viertel des Zugbands.
+
+Die Rissbreite in der Ecke der Ausklinkung. Schräge Stäbe dort helfen, zählen hier aber nicht.
+
+Das Abplatzen der Ecke hinter der Lagerplatte, das Lager selbst und eine Kraft quer zum Träger.
+
+Ermüdung, Erdbeben und Brand.
+
+\subsection{Druck an der Lagerplatte}
+\subsubsection{Druck an der Lagerplatte – GZT}
+\noindent\textbf{Festigkeit an der Lagerplatte: das Zugband quert den Druck rechtwinklig} \hfill \normref{SIA 262:2025, 4.2.1.7}
+\begin{equation*}
+f_{c,L} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Was der Beton an der Lagerplatte trägt}
+\begin{equation*}
+F_{Rd} = l_P \cdot b_P \cdot f_{c,L} = 100\,\mathrm{mm} \cdot 200\,\mathrm{mm} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} = 320\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Last gegen Widerstand}
+\begin{equation*}
+F_{Ed} = 200\,\mathrm{kN} \quad \le \quad F_{Rd} = 320\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{N,\text{GZT}} = \frac{F_{Rd}}{F_{Ed}} = \frac{320\,\mathrm{kN}}{200\,\mathrm{kN}} = 1.60 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Schräge Strebe}
+\subsubsection{Schräge Strebe – GZT}
+\noindent\textbf{Festigkeit der Strebe: Bewehrung quert sie schief} \hfill \normref{SIA 262:2025, 4.2.1.7}
+\begin{equation*}
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 100\,\mathrm{mm} + 115\,\mathrm{mm} + \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \frac{40\,\mathrm{kN}}{200\,\mathrm{kN}} \\
+  &= 223.4\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{So hoch drückt sie am anderen Ende waagrecht} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 308\,\mathrm{mm} - \sqrt{\left(308\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 200\,\mathrm{kN} \cdot 223.4\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 47.6\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Hebelarm der inneren Kräfte} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+z = d - \frac{y}{2} = 308\,\mathrm{mm} - \frac{47.6\,\mathrm{mm}}{2} = 284.2\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Winkel der Strebe gegen die Waagrechte}
+\begin{equation*}
+\theta = \arctan\left[\frac{z}{a}\right] = \arctan\left[\frac{284.2\,\mathrm{mm}}{223.4\,\mathrm{mm}}\right] = 51.8{}^{\circ}
+\end{equation*}
+\noindent\textbf{Druck in der Strebe}
+\begin{equation*}
+D_{Ed} = \frac{F_{Ed}}{\sin \theta} = \frac{200\,\mathrm{kN}}{\sin 51.8{}^{\circ}} = 254.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Dicke der Strebe an der Lagerplatte, das Zugband in der Mitte des Knotens} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  w_S &= l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta \\
+  &= 100\,\mathrm{mm} \cdot \sin 51.8{}^{\circ} + 2 \cdot \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \cos 51.8{}^{\circ} \\
+  &= 130.5\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Ihre Breite: im Knoten breitet sie sich 1 : 2 aus} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  b_S &= \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right] \\
+  &= \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right)\right] \\
+  &= 284\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Was die Strebe trägt} \hfill \normref{SIA 262:2025, 4.2.1.7}
+\begin{equation*}
+D_{Rd} = w_S \cdot b_S \cdot f_{c,S} = 130.5\,\mathrm{mm} \cdot 284\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} = 407.8\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Druck gegen Widerstand der Strebe}
+\begin{equation*}
+D_{Ed} = 254.4\,\mathrm{kN} \quad \le \quad D_{Rd} = 407.8\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{D,\text{GZT}} = \frac{D_{Rd}}{D_{Ed}} = \frac{407.8\,\mathrm{kN}}{254.4\,\mathrm{kN}} = 1.60 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Zugband}
+\subsubsection{Zugband – GZT}
+\noindent\textbf{Festigkeit der Strebe: Bewehrung quert sie schief} \hfill \normref{SIA 262:2025, 4.2.1.7}
+\begin{equation*}
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 100\,\mathrm{mm} + 115\,\mathrm{mm} + \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \frac{40\,\mathrm{kN}}{200\,\mathrm{kN}} \\
+  &= 223.4\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{So hoch drückt sie am anderen Ende waagrecht} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 308\,\mathrm{mm} - \sqrt{\left(308\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 200\,\mathrm{kN} \cdot 223.4\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 47.6\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Hebelarm der inneren Kräfte} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+z = d - \frac{y}{2} = 308\,\mathrm{mm} - \frac{47.6\,\mathrm{mm}}{2} = 284.2\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Zug im Zugband, dazu die Kraft längs} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  T_{Ed} &= F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed} \\
+  &= 200\,\mathrm{kN} \cdot \max\left[\frac{223.4\,\mathrm{mm}}{284.2\,\mathrm{mm}};\ 0.4\right] + 40\,\mathrm{kN} \\
+  &= 197.2\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Querschnitt des Zugbands}
+\begin{equation*}
+A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Was die Stäbe halten}
+\begin{equation*}
+T_{Rd} = A_s \cdot f_{yd} = 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 267.7\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Zug gegen Widerstand der Stäbe}
+\begin{equation*}
+T_{Ed} = 197.2\,\mathrm{kN} \quad \le \quad T_{Rd} = 267.7\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{T,\text{GZT}} = \frac{T_{Rd}}{T_{Ed}} = \frac{267.7\,\mathrm{kN}}{197.2\,\mathrm{kN}} = 1.36 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Verankerung des Zugbands}
+\subsubsection{Verankerung des Zugbands – GZT}
+\noindent\textbf{Zug im Zugband, wie dort hergeleitet}
+\begin{equation*}
+T_{Ed} = 197.2\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Stahlspannung im Zugband}
+\begin{equation*}
+\sigma_{sd} = \frac{T_{Ed}}{A_s} = \frac{197.2\,\mathrm{kN}}{616\,\mathrm{mm}^{2}} = 320\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lichter Abstand der Stäbe}
+\begin{equation*}
+c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 4 \cdot 14\,\mathrm{mm}}{4 - 1} = 58\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Rechnerische Überdeckung} \hfill \normref{SIA 262:2025, 5.2.5.3, (105)}
+\begin{equation*}
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 58\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 14\,\mathrm{mm}\right] \\
+  &= 29\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Verankerungslänge eines geraden Stabs} \hfill \normref{SIA 262:2025, 5.2.5.6, (108)}
+\begin{equation*}
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.2 \cdot 14 \cdot \left(\frac{320}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{14}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 14}{29}\right)^{1/2};\ 10 \cdot 14\right] \\
+  &= 366\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Mit Haken am Ende: 15 Durchmesser kürzer} \hfill \normref{SIA 262:2025, 5.2.5.8}
+\begin{equation*}
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+  &= \max\left[366\,\mathrm{mm} - 15 \cdot 14\,\mathrm{mm};\ 10 \cdot 14\,\mathrm{mm}\right] \\
+  &= 156\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\paragraph{In der Nase}
+\noindent\textbf{Vom inneren Rand der Lagerplatte bis zum Ende der Stäbe} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+l_{vorh} = l_N - a_c + \frac{l_P}{2} - c = 260\,\mathrm{mm} - 100\,\mathrm{mm} + \frac{100\,\mathrm{mm}}{2} - 35\,\mathrm{mm} = 175\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Nötige Länge gegen Länge der Stäbe}
+\begin{equation*}
+l_{b,h} = 156\,\mathrm{mm} \quad \le \quad l_{vorh} = 175\,\mathrm{mm}
+\end{equation*}
+\paragraph{Im Träger}
+\noindent\textbf{Was hinter der Aufhängung bleibt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+l_T = l_S - 2 \cdot e_h = 650\,\mathrm{mm} - 2 \cdot 115\,\mathrm{mm} = 420\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Nötige Länge gegen Länge der Stäbe}
+\begin{equation*}
+l_{bd} = 366\,\mathrm{mm} \quad \le \quad l_T = 420\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{l,\text{GZT}} = \frac{l_{vorh}}{l_{b,h}} = \frac{175\,\mathrm{mm}}{156\,\mathrm{mm}} = 1.12 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Aufhängebewehrung}
+\subsubsection{Aufhängebewehrung – GZT}
+\noindent\textbf{Querschnitt der Bügel, je zwei Schenkel}
+\begin{equation*}
+A_{s,h} = 2 \cdot n_h \cdot \frac{\pi \cdot \left(\varnothing_h\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(10\,\mathrm{mm}\right)^{2}}{4} = 628\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Was die Bügel aufhängen} \hfill \normref{SIA 262:2025, 4.3.3.4.5}
+\begin{equation*}
+F_{h,Rd} = A_{s,h} \cdot f_{yd} = 628\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 273.2\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Auflagerkraft gegen Widerstand der Bügel}
+\begin{equation*}
+F_{Ed} = 200\,\mathrm{kN} \quad \le \quad F_{h,Rd} = 273.2\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fh,\text{GZT}} = \frac{F_{h,Rd}}{F_{Ed}} = \frac{273.2\,\mathrm{kN}}{200\,\mathrm{kN}} = 1.37 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Stäbe unten im Träger}
+\subsubsection{Stäbe unten im Träger – GZT}
+\noindent\textbf{Zug in den Stäben unten, die Strebe im Träger unter 45°} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 200\,\mathrm{kN} \cdot \cot 45^{\circ} = 200\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Querschnitt der Stäbe unten}
+\begin{equation*}
+A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 3 \cdot \frac{\pi \cdot \left(16\,\mathrm{mm}\right)^{2}}{4} = 603\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Was die Stäbe halten}
+\begin{equation*}
+T_{u,Rd} = A_{s,u} \cdot f_{yd} = 603\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 262.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Zug gegen Widerstand der Stäbe}
+\begin{equation*}
+T_{u,Ed} = 200\,\mathrm{kN} \quad \le \quad T_{u,Rd} = 262.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Tu,\text{GZT}} = \frac{T_{u,Rd}}{T_{u,Ed}} = \frac{262.3\,\mathrm{kN}}{200\,\mathrm{kN}} = 1.31 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Verankerung der Stäbe unten}
+\subsubsection{Verankerung der Stäbe unten – GZT}
+\noindent\textbf{Zug in den Stäben unten, die Strebe im Träger unter 45°} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 200\,\mathrm{kN} \cdot \cot 45^{\circ} = 200\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Querschnitt der Stäbe unten}
+\begin{equation*}
+A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 3 \cdot \frac{\pi \cdot \left(16\,\mathrm{mm}\right)^{2}}{4} = 603\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Stahlspannung in den Stäben unten}
+\begin{equation*}
+\sigma_{su} = \frac{T_{u,Ed}}{A_{s,u}} = \frac{200\,\mathrm{kN}}{603\,\mathrm{mm}^{2}} = 332\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Lichter Abstand der Stäbe}
+\begin{equation*}
+c_s = \frac{b - 2 \cdot c - n_u \cdot \varnothing_u}{n_u - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 3 \cdot 16\,\mathrm{mm}}{3 - 1} = 91\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Rechnerische Überdeckung} \hfill \normref{SIA 262:2025, 5.2.5.3, (105)}
+\begin{equation*}
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing_u\right] \\
+  &= \min\left[0.5 \cdot 91\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 16\,\mathrm{mm}\right] \\
+  &= 35\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Verankerungslänge eines geraden Stabs} \hfill \normref{SIA 262:2025, 5.2.5.6, (108)}
+\begin{equation*}
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing_u \cdot \left(\frac{\sigma_{su}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_u}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_u}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_u\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 16 \cdot \left(\frac{332}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{16}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 16}{35}\right)^{1/2};\ 10 \cdot 16\right] \\
+  &= 374\,\mathrm{mm} \quad \left(\varnothing_u\ \text{in}\ \mathrm{mm},\ \sigma_{su}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Mit Haken am Ende: 15 Durchmesser kürzer} \hfill \normref{SIA 262:2025, 5.2.5.8}
+\begin{equation*}
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing_u;\ 10 \cdot \varnothing_u\right] \\
+  &= \max\left[374\,\mathrm{mm} - 15 \cdot 16\,\mathrm{mm};\ 10 \cdot 16\,\mathrm{mm}\right] \\
+  &= 160\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Von der Stirne bis hinter die Aufhängung} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+l_u = 2 \cdot e_h - c = 2 \cdot 115\,\mathrm{mm} - 35\,\mathrm{mm} = 195\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Nötige Länge gegen Länge der Stäbe}
+\begin{equation*}
+l_{b,h} = 160\,\mathrm{mm} \quad \le \quad l_u = 195\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{lu,\text{GZT}} = \frac{l_u}{l_{b,h}} = \frac{195\,\mathrm{mm}}{160\,\mathrm{mm}} = 1.22 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
 \subsection{Grundbruch: Fundament Stütze}
 \noindent\textbf{Reibungswinkel, charakteristisch, «Kies, sandig»}
 \begin{equation*}
@@ -17651,6 +18032,10 @@ F_{D,Rd} = \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \s
 \begin{equation*}
 d = h - c - \frac{\varnothing}{2}
 \end{equation*}
+\noindent\textbf{Von der Ausklinkung bis zur Mitte der Aufhängung}
+\begin{equation*}
+e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2}
+\end{equation*}
 \subsection{Abscheren der Schrauben}
 \noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
 \begin{equation*}
@@ -18305,6 +18690,10 @@ b_S = \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right]
 \begin{equation*}
 D_{Rd} = w_S \cdot b_S \cdot f_{c,S}
 \end{equation*}
+\noindent\textbf{Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+a = a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}}
+\end{equation*}
 \subsection{Zugband}
 \noindent\textbf{Zug im Zugband, dazu die Kraft längs} \hfill \normref{nach Vorgabe}
 \begin{equation*}
@@ -18334,6 +18723,29 @@ l_{bd} = \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}
 \noindent\textbf{Vom inneren Rand der Lagerplatte bis zum Ende der Stäbe} \hfill \normref{nach Vorgabe}
 \begin{equation*}
 l_{vorh} = l_K - a_c + \frac{l_P}{2} - c
+\end{equation*}
+\noindent\textbf{Was hinter der Aufhängung bleibt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+l_T = l_S - 2 \cdot e_h
+\end{equation*}
+\subsection{Aufhängebewehrung}
+\noindent\textbf{Querschnitt der Bügel, je zwei Schenkel}
+\begin{equation*}
+A_{s,h} = 2 \cdot n_h \cdot \frac{\pi \cdot \left(\varnothing_h\right)^{2}}{4}
+\end{equation*}
+\noindent\textbf{Was die Bügel aufhängen} \hfill \normref{SIA 262:2025, 4.3.3.4.5}
+\begin{equation*}
+F_{h,Rd} = A_{s,h} \cdot f_{yd}
+\end{equation*}
+\subsection{Stäbe unten im Träger}
+\noindent\textbf{Zug in den Stäben unten, die Strebe im Träger unter 45°} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ}
+\end{equation*}
+\subsection{Verankerung der Stäbe unten}
+\noindent\textbf{Von der Stirne bis hinter die Aufhängung} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+l_u = 2 \cdot e_h - c
 \end{equation*}
 \subsection{Fundament}
 \noindent\textbf{Reibungswinkel, Bemessungswert} \hfill \normref{SIA 267:2013, 5.3.2.1, (5)}
@@ -19848,6 +20260,34 @@ Zugband & GZT & $T_{Rd} = 267.7\,\mathrm{kN}$ & $T_{Ed} = 196.1\,\mathrm{kN}$ & 
 Verankerung des Zugbands & GZT & $l_{vorh} = 190\,\mathrm{mm}$ & $l_{b,h} = 153\,\mathrm{mm}$ & $1.24$ \\
 \hline
 \end{xltabular}
+\subsection{Ausgeklinkter Träger}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+h_T = 650\,\mathrm{mm} \qquad h = 350\,\mathrm{mm} \qquad b = 300\,\mathrm{mm} \qquad a_c = 100\,\mathrm{mm} \qquad n = 4 \qquad \varnothing = 14\,\mathrm{mm} \qquad n_h = 4 \qquad \varnothing_h = 10\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrrr}
+\hline
+Kombination & $F_{Ed}\ [\mathrm{kN}]$ & $H_{Ed}\ [\mathrm{kN}]$ & $T_{Ed}\ [\mathrm{kN}]$ \\
+\hline
+\endhead
+GZT & $200.0$ & $40.0$ & $197.2$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Druck an der Lagerplatte & GZT & $F_{Rd} = 320.0\,\mathrm{kN}$ & $F_{Ed} = 200.0\,\mathrm{kN}$ & $1.60$ \\
+Schräge Strebe & GZT & $D_{Rd} = 407.8\,\mathrm{kN}$ & $D_{Ed} = 254.4\,\mathrm{kN}$ & $1.60$ \\
+Zugband & GZT & $T_{Rd} = 267.7\,\mathrm{kN}$ & $T_{Ed} = 197.2\,\mathrm{kN}$ & $1.36$ \\
+Verankerung des Zugbands & GZT & $l_{vorh} = 175\,\mathrm{mm}$ & $l_{b,h} = 156\,\mathrm{mm}$ & $1.12$ \\
+Aufhängebewehrung & GZT & $F_{h,Rd} = 273.2\,\mathrm{kN}$ & $F_{Ed} = 200.0\,\mathrm{kN}$ & $1.37$ \\
+Stäbe unten im Träger & GZT & $T_{u,Rd} = 262.3\,\mathrm{kN}$ & $T_{u,Ed} = 200.0\,\mathrm{kN}$ & $1.31$ \\
+Verankerung der Stäbe unten & GZT & $l_u = 195\,\mathrm{mm}$ & $l_{b,h} = 160\,\mathrm{mm}$ & $1.22$ \\
+\hline
+\end{xltabular}
 \subsection{Fundament Stütze}
 \noindent\textbf{Angaben zum Fundament}
 \begin{equation*}
@@ -21088,6 +21528,30 @@ Erfüllungsgrad Druck an der Lagerplatte – GZT & $\alpha_{N,\text{GZT}}$ & $1.
 Erfüllungsgrad Schräge Strebe – GZT & $\alpha_{D,\text{GZT}}$ & $1.85$ &  & berechnet \\
 Erfüllungsgrad Zugband – GZT & $\alpha_{T,\text{GZT}}$ & $1.37$ &  & berechnet \\
 Erfüllungsgrad Verankerung des Zugbands – GZT & $\alpha_{l,\text{GZT}}$ & $1.24$ &  & berechnet \\
+Durchmesser der Stäbe des Zugbands & $\varnothing$ & $14$ & mm & Vorgabe \\
+Durchmesser der Bügel & $\varnothing_h$ & $10$ & mm & Vorgabe \\
+Durchmesser der Stäbe unten im Träger & $\varnothing_u$ & $16$ & mm & Vorgabe \\
+Abstand des Lagers von der Ausklinkung & $a_c$ & $100$ & mm & Vorgabe \\
+Breite des Trägers und der Nase & $b$ & $300$ & mm & Vorgabe \\
+Breite der Lagerplatte, quer zum Träger & $b_P$ & $200$ & mm & Vorgabe \\
+Überdeckung aller Stäbe & $c$ & $35$ & mm & Vorgabe \\
+Abstand des ersten Bügels von der Ausklinkung & $e_1$ & $40$ & mm & Vorgabe \\
+Höhe der Nase & $h$ & $350$ & mm & Vorgabe \\
+Höhe des Trägers hinter der Ausklinkung & $h_T$ & $650$ & mm & Vorgabe \\
+Länge der Nase & $l_N$ & $260$ & mm & Vorgabe \\
+Länge der Lagerplatte, längs des Trägers & $l_P$ & $100$ & mm & Vorgabe \\
+Länge der Stäbe im Träger, ab der Ausklinkung & $l_S$ & $650$ & mm & Vorgabe \\
+Stäbe des Zugbands & $n$ & $4$ &  & Vorgabe \\
+Bügel der Aufhängung & $n_h$ & $4$ &  & Vorgabe \\
+Stäbe unten im Träger, bis zur Stirne & $n_u$ & $3$ &  & Vorgabe \\
+Erfüllungsgrad Aufhängebewehrung – GZT & $\alpha_{Fh,\text{GZT}}$ & $1.37$ &  & berechnet \\
+Erfüllungsgrad Druck an der Lagerplatte – GZT & $\alpha_{N,\text{GZT}}$ & $1.60$ &  & berechnet \\
+Erfüllungsgrad Stäbe unten im Träger – GZT & $\alpha_{Tu,\text{GZT}}$ & $1.31$ &  & berechnet \\
+Erfüllungsgrad Verankerung der Stäbe unten – GZT & $\alpha_{lu,\text{GZT}}$ & $1.22$ &  & berechnet \\
+Erfüllungsgrad Schräge Strebe – GZT & $\alpha_{D,\text{GZT}}$ & $1.60$ &  & berechnet \\
+Erfüllungsgrad Zugband – GZT & $\alpha_{T,\text{GZT}}$ & $1.36$ &  & berechnet \\
+Erfüllungsgrad Verankerung des Zugbands – GZT & $\alpha_{l,\text{GZT}}$ & $1.12$ &  & berechnet \\
+Abstand der Bügel unter sich & $s_h$ & $50$ & mm & Vorgabe \\
 Breite des Betons unter der Stütze, in der Richtung der Flansche & $B$ & $1200$ & mm & Vorgabe \\
 Höhe des Betons unter der Stütze & $H$ & $500$ & mm & Vorgabe \\
 Länge des Betons unter der Stütze, in der Richtung des Stegs & $L$ & $1200$ & mm & Vorgabe \\

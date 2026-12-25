@@ -1,10 +1,10 @@
 ---
-erzeugt: 81c7925b4a27
+erzeugt: 659410ee5cea
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 11 Formeln, in der Folge, in der gerechnet wird.
+> 12 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -19,6 +19,7 @@ tags: [thema]
 9. [[Breite der Strebe an der Lagerplatte]]
 10. [[Druckwiderstand der Strebe eines Stabwerks]]
 11. [[Erfüllungsgrad]]
+12. [[Hebelarm an einem ausgeklinkten Auflager]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

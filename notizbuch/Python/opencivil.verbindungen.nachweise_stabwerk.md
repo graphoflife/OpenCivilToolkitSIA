@@ -1,5 +1,5 @@
 ---
-erzeugt: 8862887983fc
+erzeugt: 32b0261a2d6a
 art: modul
 tags: [modul]
 ---
@@ -135,6 +135,15 @@ Ob die Stäbe des Zugbands auf beiden Seiten lang genug sind.
 - `THEMA = T('Verankerung des Zugbands')`
 - `ART = 'l'`
 - `FELD = 'zugbandlaenge'`
+- `ORTE = (T('in der Konsole'), T('in der Stütze'))`
+
+#### Zugbandlaenge.innen
+
+```python
+def innen(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Stabwerk) -> Wert
+```
+
+Wie lang die Stäbe im tragenden Bauteil sind.
 
 #### Zugbandlaenge.vorab
 
@@ -172,6 +181,7 @@ def im_stabwerk(self, e, p, w, s, k, werte) -> Fallausgang
 
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.konsole]]
+- [[opencivil.verbindungen.nachweise_ausklinkung]]
 
 ## Formeln aus diesem Modul
 
@@ -183,6 +193,7 @@ def im_stabwerk(self, e, p, w, s, k, werte) -> Fallausgang
 - [[Druckfestigkeit einer Strebe]] · `gleichgewicht_schreiben`
 - [[Druckwiderstand an der Lagerplatte eines Stabwerks]] · `Lagerdruck.fall`
 - [[Druckwiderstand der Strebe eines Stabwerks]] · `Strebe.im_stabwerk`
+- [[Hebelarm an einem ausgeklinkten Auflager]] · `gleichgewicht_schreiben`
 - [[Hebelarm der inneren Kräfte eines Stabwerks]] · `gleichgewicht_schreiben`
 - [[Hebelarm der Last auf einer Konsole]] · `gleichgewicht_schreiben`
 - [[Höhe des Druckknotens eines Stabwerks]] · `gleichgewicht_schreiben`

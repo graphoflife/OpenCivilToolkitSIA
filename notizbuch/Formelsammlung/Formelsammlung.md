@@ -1,5 +1,5 @@
 ---
-erzeugt: f9a73caf75e5
+erzeugt: 357e0fcd7c93
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -62,7 +62,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Verbindungen**
 
-- [[Verbindungen]] · 84
+- [[Verbindungen]] · 85
 - [[Abscheren der Schrauben]] · 8
 - [[Lochleibung]] · 7
 - [[Riss durch die Löcher]] · 10
@@ -100,9 +100,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druck unter der Lagerplatte]] · 2
 - [[Kraft längs des Trägers]] · 2
 - [[Druck an der Lagerplatte]] · 3
-- [[Schräge Strebe]] · 11
-- [[Zugband]] · 9
-- [[Verankerung des Zugbands]] · 7
+- [[Schräge Strebe]] · 12
+- [[Zugband]] · 10
+- [[Verankerung des Zugbands]] · 8
+- [[Aufhängebewehrung]] · 3
+- [[Stäbe unten im Träger]] · 4
+- [[Verankerung der Stäbe unten]] · 9
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 - [[Nähte der Rippen]] · 6
@@ -568,6 +571,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Hebel des Moments am Pfahlkopf]] · $e$
 - [[Hebelarm am Fahnenblech]] · $z$
 - [[Hebelarm am Schlitzblech]] · $z$
+- [[Hebelarm an einem ausgeklinkten Auflager]] · $a$
 - [[Hebelarm an einem einzelnen Winkel]] · $z_2$
 - [[Hebelarm der Anker]] · $z_t$
 - [[Hebelarm der Flansche]] · $z$
@@ -666,11 +670,13 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Lamelle einer unendlich langen Böschung]]
 - [[Länge der Laschen eines Stosses]] · $L_f$
 - [[Länge der Nähte an einem Flansch]] · $l_f$
+- [[Länge der Stäbe unten an einem ausgeklinkten Auflager]] · $l_u$
 - [[Länge des Blocks an Nägeln]] · $l_n$
 - [[Länge des Dreiecks am Höhensprung]] · $l_s$
 - [[Länge des Streifens unter dem Steg]] · $l_s$
 - [[Länge des Streifens unter einem Flansch]] · $b_f$
 - [[Länge des Zugbands hinter der Lagerplatte]] · $l_{vorh}$
+- [[Länge des Zugbands hinter einer Aufhängung]] · $l_T$
 - [[Länge eines Anschlusswinkels]] · $h_W$
 - [[Längere Seite eines Rechtecks]] · $s_{\text{Q1}}$
 - [[Längsfeder des Pfahlkopfs]] · $k_v$
@@ -711,6 +717,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Minderung durch grosse Querkraft]] · $\rho_{z}$
 - [[Mindestbreite eines Pfeilers aus Mauerwerk im Brand]] · $b_{min}$
 - [[Mindestdicke einer tragenden Wand aus Mauerwerk]] · $t_{min}$
+- [[Mitte einer Aufhängung]] · $e_h$
 - [[Mittelholz an Holz, volle Dicke]] · $t_{2,2}$
 - [[Mittelholz zwischen Schlitzblechen]] · $t_2$
 - [[Mittelwert der Zylinderdruckfestigkeit]] · $f_{cm}$
@@ -957,6 +964,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Spitzendruck drainiert]] · $q_{b,k}$
 - [[Spitzendruck undrainiert]] · $q_{b,k}$
 - [[Spitzenwiderstand]] · $R_{b,k}$
+- [[Stahlquerschnitt einer Aufhängung]] · $A_{s,h}$
 - [[Stahlquerschnitt einer Lage]] · $A_{s,1}$
 - [[Stahlquerschnitt eines Zugbands]] · $A_s$
 - [[Stahlquerschnitt zweier Lagen]] · $A_s$
@@ -1063,6 +1071,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstand der Wendel]] · $V_{Rd,s}$
 - [[Widerstand des Vorholzes eines Versatzes]] · $R_{a,d}$
 - [[Widerstand des waagrechten Druckgewölbes einer Wand]] · $p_{Rd,h}$
+- [[Widerstand einer Aufhängung]] · $F_{h,Rd}$
 - [[Widerstand einer Verbundstütze nach (25)]] · $M_{y,Rd}$
 - [[Widerstand einer Wand (Fachwerk, ihre Länge l als Hebelarm)]]
 - [[Widerstand einer Wand im Geländebruch]]
@@ -1130,6 +1139,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zug im Zugband eines Stabwerks]] · $T_{Ed}$
 - [[Zug in einem Flansch]] · $N_{f,Rd}$
 - [[Zug je Anker einer Reihe]] · $F_{t,Ed}$
+- [[Zug unten an einem ausgeklinkten Auflager]] · $T_{u,Ed}$
 - [[Zugfestigkeit der Stäbe in einer Fuge]] · $f_{s,F}$
 - [[Zugfestigkeit eines Betonstahls]] · $f_{ub}$
 - [[Zugkraft der Bewehrung]] · $F_s$
@@ -1152,7 +1162,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-285 von 959 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+287 von 966 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]
@@ -1304,10 +1314,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Längere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
 - [[Lichter Abstand]] · [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 - [[Lichter Abstand der Stäbe einer Lage]] · [[opencivil.verbindungen.nachweise_fuge#Stabverankerung|Stabverankerung._fuer_sich]]
-- [[Lichter Abstand der Stäbe eines Zugbands]] · [[opencivil.verbindungen.nachweise_stabwerk#Zugbandlaenge.im_stabwerk|Zugbandlaenge.im_stabwerk]]
+- [[Lichter Abstand der Stäbe eines Zugbands]] · [[opencivil.verbindungen.nachweise_ausklinkung#Laengslaenge.vergleich|Laengslaenge.vergleich]], [[opencivil.verbindungen.nachweise_stabwerk#Zugbandlaenge.im_stabwerk|Zugbandlaenge.im_stabwerk]]
 - [[Lichter Abstand einer Lage]] · [[opencivil.nachweis.konstruktive_regeln#KonstruktiveRegeln._abstand|KonstruktiveRegeln._abstand]]
 - [[Lochleibung unter schräger Kraft]] · [[opencivil.verbindungen.nachweise#Lochleibung|Lochleibung._schraeg]]
 - [[Massgebende Flanschkraft]] · [[opencivil.verbindungen.nachweise_knoten#Knotenmoment.am_knoten|Knotenmoment.am_knoten]]
+- [[Mitte einer Aufhängung]] · [[opencivil.verbindungen.arten.betonauflager#Betonauflager.form_schreiben|Betonauflager.form_schreiben]]
 - [[Mittelholz zwischen Schlitzblechen]] · [[opencivil.verbindungen.arten.schlitzblech#Schlitzblech.lagen_schreiben|Schlitzblech.lagen_schreiben]]
 - [[Mittelwert des Schubmoduls]] · [[opencivil.material.beton]]
 - [[Mittlere Pressung]] · [[opencivil.fundament.herleitung|_fall_schreiben]]
@@ -1380,15 +1391,16 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Spannung aus dem Moment an der Ecke, die zuerst reisst]] · [[opencivil.spannungsanalyse.riss#Bruttoriss._herleitung_rissnormalkraft|Bruttoriss._herleitung_rissnormalkraft]]
 - [[Spannung im ungerissenen Querschnitt]] · [[opencivil.nachweis.rissgroessen#protokoll_spannung_ungerissen|protokoll_spannung_ungerissen]]
 - [[Spannungsfunktion von Prandtl]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse.torsion_protokollieren|Querschnittsanalyse.torsion_protokollieren]]
+- [[Stahlquerschnitt einer Aufhängung]] · [[opencivil.verbindungen.nachweise_ausklinkung#Aufhaengungszug.vergleich|Aufhaengungszug.vergleich]]
 - [[Stahlquerschnitt einer Lage]] · [[opencivil.verbindungen.nachweise_fuge#lage_schreiben|lage_schreiben]]
-- [[Stahlquerschnitt eines Zugbands]] · [[opencivil.verbindungen.nachweise_stabwerk#Zugbandzug.im_stabwerk|Zugbandzug.im_stabwerk]]
+- [[Stahlquerschnitt eines Zugbands]] · [[opencivil.verbindungen.nachweise_ausklinkung|_StaebeUnten.flaeche_schreiben]], [[opencivil.verbindungen.nachweise_stabwerk#Zugbandzug.im_stabwerk|Zugbandzug.im_stabwerk]]
 - [[Stahlquerschnitt zweier Lagen]] · [[opencivil.verbindungen.nachweise_fuge#Fugenschub._druck|Fugenschub._druck]]
-- [[Stahlspannung in einem Zugband]] · [[opencivil.verbindungen.nachweise_stabwerk#Zugbandlaenge.im_stabwerk|Zugbandlaenge.im_stabwerk]]
+- [[Stahlspannung in einem Zugband]] · [[opencivil.verbindungen.nachweise_ausklinkung#Laengslaenge.vergleich|Laengslaenge.vergleich]], [[opencivil.verbindungen.nachweise_stabwerk#Zugbandlaenge.im_stabwerk|Zugbandlaenge.im_stabwerk]]
 - [[Statische Höhe]] · [[opencivil.fundament.gemeinsam#d_schreiben|d_schreiben]], [[opencivil.querschnitt.lagenaufbau#protokoll_statische_hoehe|protokoll_statische_hoehe]], [[opencivil.stuetzmauer.beton#d_schreiben|d_schreiben]]
 - [[Statische Höhe der äusseren Lage]] · [[opencivil.durchstanzen.nachweis#Stuetzenrechnung._statische_hoehe|Stuetzenrechnung._statische_hoehe]]
 - [[Statische Höhe der Bodenplatte]] · [[opencivil.fundament.gemeinsam#d_platte_schreiben|d_platte_schreiben]]
 - [[Statische Höhe der inneren Lage]] · [[opencivil.durchstanzen.nachweis#Stuetzenrechnung._statische_hoehe|Stuetzenrechnung._statische_hoehe]]
-- [[Statische Höhe einer Konsole]] · [[opencivil.verbindungen.arten.konsole#Konsole.form_schreiben|Konsole.form_schreiben]]
+- [[Statische Höhe einer Konsole]] · [[opencivil.verbindungen.arten.betonauflager#Betonauflager.form_schreiben|Betonauflager.form_schreiben]], [[opencivil.verbindungen.arten.konsole#Konsole.form_schreiben|Konsole.form_schreiben]]
 - [[Statische Höhe oben]] · [[opencivil.fundament.biegung#ObereBewehrung.ein_teil|ObereBewehrung.ein_teil]]
 - [[Stegbreite des Kreisquerschnitts]] · [[opencivil.pfahl.innen_quer#InnererQuerwiderstand._fachwerk|InnererQuerwiderstand._fachwerk]]
 - [[Steifigkeitsmatrix eines Stabs]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
@@ -1437,5 +1449,5 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zug je Anker einer Reihe]] · [[opencivil.verbindungen.nachweise_einspannung#Ankerzug.fall|Ankerzug.fall]]
 - [[Zugkraft der Bewehrung]] · [[opencivil.fundament.gemeinsam#biegewiderstand_schreiben|biegewiderstand_schreiben]]
 - [[Zugwiderstand einer Lage in einer Fuge]] · [[opencivil.verbindungen.nachweise_fuge#Fugenmoment|Fugenmoment._zug]]
-- [[Zugwiderstand eines Zugbands]] · [[opencivil.verbindungen.nachweise_stabwerk#Zugbandzug.im_stabwerk|Zugbandzug.im_stabwerk]]
+- [[Zugwiderstand eines Zugbands]] · [[opencivil.verbindungen.nachweise_ausklinkung#Laengszug.vergleich|Laengszug.vergleich]], [[opencivil.verbindungen.nachweise_stabwerk#Zugbandzug.im_stabwerk|Zugbandzug.im_stabwerk]]
 - [[Zulässige Dehnung]] · [[opencivil.nachweis.spannungsbegrenzung#Spannungsbegrenzung._protokoll_fliessen|Spannungsbegrenzung._protokoll_fliessen]]

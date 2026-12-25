@@ -33,6 +33,8 @@ ein Blech von 130 × 8 mm.
 Ein Meter einer glatten Fuge von 250 mm Dicke mit ⌀12 alle 150 mm an beiden
 Seiten; als Anschluss einer Wand unten mit Haken, oben gestossen. Eine Konsole von
 300 × 400 mm Höhe, 300 mm vor der Stütze, die Last 150 mm vor ihr, mit vier ⌀14.
+Ein Träger 300 × 650 mit einer Nase von 350 mm Höhe, darin vier ⌀14, dahinter vier
+Bügel ⌀10 alle 50 mm und unten drei ⌀16.
 """
 
 from __future__ import annotations
@@ -50,7 +52,9 @@ from opencivil.projekt.felder import als_groesse, bereich, teil
 from opencivil.projekt.materialfelder import Wenn, materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name, naechster_name
-from opencivil.projekt.verbindung_beton import BetonierfugeEintrag, BewehrungsanschlussEintrag, KonsoleEintrag
+from opencivil.projekt.verbindung_beton import (
+    BetonauflagerEintrag, BetonierfugeEintrag, BewehrungsanschlussEintrag, KonsoleEintrag,
+)
 from opencivil.projekt.verbindung_fuss import EinspannungEintrag, StahlauflagerEintrag, StuetzenfussEintrag
 from opencivil.projekt.verbindung_holz_beton import HolzstuetzeEintrag, SchwelleBetonEintrag
 from opencivil.projekt.verbindung_holz import (
@@ -402,7 +406,7 @@ class VerbindungEintrag(BauteilEintrag):
     betonstahl: str = materialfeld("betonstahl", wirkt=Wenn((
         {"art": (Verbindungsart.EINSPANNUNG,), "einspannung/verankerung": (Verankerung.STOSS,)},
         {"art": (Verbindungsart.BETONIERFUGE,), "betonierfuge/bewehrt": (True,)},
-        {"art": (Verbindungsart.BEWEHRUNGSANSCHLUSS, Verbindungsart.KONSOLE)})))
+        {"art": (Verbindungsart.BEWEHRUNGSANSCHLUSS, Verbindungsart.KONSOLE, Verbindungsart.BETONAUFLAGER)})))
     """Der Betonstahl der Stäbe: der Anker, wo sie gerippt sind, der durch eine Fuge, oder eines Zugbands."""
 
     fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T("Fahnenblech"))
@@ -434,6 +438,7 @@ class VerbindungEintrag(BauteilEintrag):
     bewehrungsanschluss: BewehrungsanschlussEintrag = teil(BewehrungsanschlussEintrag,
                                                            heisst=T("Bewehrungsanschluss"))
     konsole: KonsoleEintrag = teil(KonsoleEintrag, heisst=T("Konsole"))
+    betonauflager: BetonauflagerEintrag = teil(BetonauflagerEintrag, heisst=T("Ausgeklinktes Auflager"))
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 

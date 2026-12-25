@@ -199,7 +199,11 @@ SAETZE: Dict[str, str] = {
     "Der Beton unter der Lagerplatte": "[Beton:Il] sotto [Lagerplatte:il]",
     "Der Stahl der Lagerplatte": "L’acciaio [Lagerplatte:del]",
     "Der Beton der Konsole und der Stütze": "[Beton:Il] [Konsole:del] e [Stütze:del]",
-    "Der Betonstahl des Zugbands": "[Betonstahl:Il] [Zugband:del]",
     "Ende der Stäbe": "Fine delle barre",
     "Wie die Stäbe auf beiden Seiten enden": "Come finiscono le barre da entrambe le parti",
+    "Der Beton des Trägers": "[Beton:Il] [Träger:del]",
+    "Der Betonstahl der Stäbe und Bügel": "[Betonstahl:Il] delle barre e delle [Bügel:pl]",
+    "Wie die Stäbe an der Stirne des Trägers enden":
+        "Come finiscono le barre all’estremità [Träger:del]",
+    "Wie die Stäbe vorn in der Nase enden": "Come finiscono le barre davanti nel dente",
 }

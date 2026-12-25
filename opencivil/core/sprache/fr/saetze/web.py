@@ -699,4 +699,11 @@ SAETZE: Dict[str, str] = {
         (
             "Sur l’élévation, la ligne montre comment [Last:le] passe dans [Stütze:le] ; en haut, "
             "[Zugband:le] avec {A} la retient. Les [Bügel:pl] ne sont pas dessinés."),
+    (
+        "In der Ansicht zeigt die Linie, wie die Auflagerkraft nach oben zu den Bügeln geht. Diese"
+        " haben zusammen {A}, das Zugband der Nase {B}. Die übrigen Bügel sind nicht gezeichnet."):
+        (
+            "Sur l’élévation, la ligne montre comment [Auflagerkraft:le] monte vers les "
+            "[Bügel:pl]. Ceux-ci ont au total {A}, [Zugband:le] du nez {B}. Les autres [Bügel:pl] "
+            "ne sont pas dessinés."),
 }

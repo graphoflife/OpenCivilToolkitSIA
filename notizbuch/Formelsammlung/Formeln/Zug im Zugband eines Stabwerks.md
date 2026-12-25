@@ -1,5 +1,5 @@
 ---
-erzeugt: 9bc6e9b6592c
+erzeugt: 402ea5a5c077
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -18,7 +18,7 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $F_{Ed}$ | – | kN | Zwischenwert |
-| $a$ | – | mm | [[Hebelarm der Last auf einer Konsole]] |
+| $a$ | – | mm | [[Hebelarm der Last auf einer Konsole]], [[Hebelarm an einem ausgeklinkten Auflager]] |
 | $z$ | – | mm | [[Hebelarm der inneren Kräfte eines Stabwerks]] |
 | $H_{Ed}$ | – | kN | Zwischenwert |
 

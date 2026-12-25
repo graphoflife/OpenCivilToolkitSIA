@@ -1120,4 +1120,50 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "betonauflager": {
+        "traeger": {
+            "zeilen": [
+                [T("Nase"), T("was am Ende über der Ausklinkung vom Träger bleibt. Je höher sie ist, desto kleiner der "
+                              "Zug in ihr")],
+                [T("Länge"), T("hinter dem Lager müssen die Stäbe noch Platz haben, um ihre Kraft abzugeben")],
+            ],
+        },
+        "lager": {
+            "zeilen": [
+                [T("Abstand"), T("so klein wie möglich: er dreht an der Nase. Verschiebt sich das Lager oder verdreht "
+                                 "sich der Träger, den grösseren Abstand eingeben")],
+                [T("Lagerplatte"), T("wie lang und breit das Lager drückt, etwa ein Elastomer")],
+            ],
+        },
+        "nase": {
+            "zeilen": [
+                [T("Stäbe"), T("unten in der Nase, in einer Lage. Eine liegende Schlaufe zählt als zwei Stäbe")],
+                [T("Im Träger"), T("sie gehen gerade weiter und müssen hinter den Bügeln noch lang genug sein")],
+                [T("Bügel"), T("in der Nase braucht es dazu liegende Bügel, zusammen etwa ein Viertel des Zugbands")],
+            ],
+        },
+        "aufhaengung": {
+            "zeilen": [
+                [T("Wozu"), T("gleich hinter der Ausklinkung tragen sie die ganze Auflagerkraft vom unteren Rand des "
+                              "Trägers nach oben")],
+                [T("Lage"), T("dicht an der Ausklinkung und dicht beieinander: liegt ihre Mitte weiter hinten, wächst "
+                              "der Zug in der Nase")],
+                [T("Dazu"), T("die Bügel für die Querkraft des Trägers sind andere; sie beginnen dahinter")],
+            ],
+        },
+        "unten": {
+            "zeilen": [
+                [T("Welche"), T("die Stäbe unten im Träger, die bis zur Ausklinkung reichen")],
+                [T("Ende"), T("bis zur Stirne ist wenig Platz: meist brauchen sie Haken oder liegende Schlaufen")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte am Lager")],
+                ["V", T("die Auflagerkraft, positiv, wenn der Träger aufliegt")],
+                ["N", T("die Kraft waagrecht, aus Reibung am Lager, Temperatur und Schwinden. Wo man sie nicht kennt, "
+                        "rechnet man oft mit einem Fünftel der Last")],
+            ],
+        },
+    },
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 47400b6f3470
+erzeugt: bcbe23644a86
 art: formel
 tags: [formel]
 ---
@@ -130,6 +130,9 @@ $$
 - [[Schräge Strebe]]
 - [[Zugband]]
 - [[Verankerung des Zugbands]]
+- [[Aufhängebewehrung]]
+- [[Stäbe unten im Träger]]
+- [[Verankerung der Stäbe unten]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: f41fe3ed0e05
+erzeugt: d20bc3b6fecf
 art: formel
 tags: [formel]
 ---
@@ -30,6 +30,7 @@ $$
 
 ## Im Code
 
+- [[opencivil.verbindungen.arten.betonauflager#Betonauflager.form_schreiben|Betonauflager.form_schreiben]]
 - [[opencivil.verbindungen.arten.konsole#Konsole.form_schreiben|Konsole.form_schreiben]]
 
 ## Themen

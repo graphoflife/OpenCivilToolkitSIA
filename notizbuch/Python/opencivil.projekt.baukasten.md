@@ -1,5 +1,5 @@
 ---
-erzeugt: aefb9bbc5526
+erzeugt: 6a46656afadc
 art: modul
 tags: [modul]
 ---
@@ -463,7 +463,8 @@ mit `art="schlitzblech"` ein `holz` an Schlitzblechen, mit
 `art="stahlauflager"` ein `traeger` auf einer Lagerplatte auf `beton`, mit
 `art="holzstuetze"` eine Holzstütze und mit `art="schwellebeton"` eine
 Schwelle auf `beton`, mit `art="betonierfuge"` oder `art="bewehrungsanschluss"` ein `beton_2` auf
-`beton`, mit Stäben aus `betonstahl`, und mit `art="konsole"` eine Konsole aus beiden.
+`beton`, mit Stäben aus `betonstahl`, und mit `art="konsole"` eine Konsole oder mit
+`art="betonauflager"` ein ausgeklinktes Trägerende aus beiden.
 Die Masse einer Art gehen unter ihrem Namen an den Eintrag:
 `fahnenblech={"t": 10.0, "schrauben": {"reihen": 3}}`,
 `schlitzblech={"b": 160.0, "stabduebel": {"spalten": 4}}` oder

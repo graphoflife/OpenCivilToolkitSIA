@@ -1,5 +1,5 @@
 ---
-erzeugt: edc2fe144da1
+erzeugt: 0cfb48bc5a2c
 art: formel
 tags: [formel]
 ---
@@ -33,11 +33,14 @@ $$
 
 ## Im Code
 
+- [[opencivil.verbindungen.nachweise_ausklinkung|_StaebeUnten.flaeche_schreiben]]
 - [[opencivil.verbindungen.nachweise_stabwerk#Zugbandzug.im_stabwerk|Zugbandzug.im_stabwerk]]
 
 ## Themen
 
 - [[Zugband]]
+- [[Stäbe unten im Träger]]
+- [[Verankerung der Stäbe unten]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

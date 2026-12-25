@@ -1,5 +1,5 @@
 ---
-erzeugt: c694de4fd079
+erzeugt: 17c14659193d
 art: formel
 tags: [formel]
 ---
@@ -29,11 +29,13 @@ $$
 
 ## Im Code
 
+- [[opencivil.verbindungen.nachweise_ausklinkung#Laengszug.vergleich|Laengszug.vergleich]]
 - [[opencivil.verbindungen.nachweise_stabwerk#Zugbandzug.im_stabwerk|Zugbandzug.im_stabwerk]]
 
 ## Themen
 
 - [[Zugband]]
+- [[Stäbe unten im Träger]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

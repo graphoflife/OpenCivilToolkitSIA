@@ -442,6 +442,12 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       im Lexikon der Widerstand ist; «Fuge» joint, joint,
       giunto; «Zulassung» approval, agrément, omologazione
 
+- [ ] Fürs Gegenlesen, aus dem ausgeklinkten Auflager: «Nase» en nib, fr nez, it dente;
+      «ausgeklinktes Auflager» dapped end, about entaillé, estremità a dente;
+      «Aufhängung» hangers, suspension, sospensione; «Aufhängebewehrung» hanger
+      reinforcement, armature de suspension, armatura di sospensione; die Ausklinkung im
+      Beton heisst entaille und intaglio, nicht wie im Stahlbau grugeage und scantonatura
+
 - [ ] Fürs Gegenlesen, aus der Konsole: «Konsole» en corbel, fr console courte, it mensola;
       «Zugband» tie, tirant, tirante; die Strebe heisst wie im Fachwerkmodell strut,
       bielle, puntone; «mässiger Verbund» moderate, moyenne, discreta; «liegende

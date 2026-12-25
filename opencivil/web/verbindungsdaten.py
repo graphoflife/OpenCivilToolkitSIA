@@ -30,6 +30,7 @@ from opencivil.verbindungen.arten import (
 from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
 from opencivil.verbindungen.arten.balkenschuh import Balkenschuh
+from opencivil.verbindungen.arten.betonauflager import Betonauflager
 from opencivil.verbindungen.arten.betonierfuge import Betonierfuge
 from opencivil.verbindungen.arten.bewehrungsanschluss import Bewehrungsanschluss
 from opencivil.verbindungen.arten.einspannung import Eingespannt
@@ -356,6 +357,13 @@ def _an_der_konsole(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
                     "{A}. Die Bügel sind nicht gezeichnet.", A=zahlformel("A_s", s.zugband.A_s, MM2, 0)))]
 
 
+def _am_ausgeklinkten_ende(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    s = befund.bausteine
+    return [zeile(T("In der Ansicht zeigt die Linie, wie die Auflagerkraft nach oben zu den Bügeln geht. Diese haben "
+                    "zusammen {A}, das Zugband der Nase {B}. Die übrigen Bügel sind nicht gezeichnet.",
+                    A=zahlformel("A_{s,h}", s.aufhaengung.A_s, MM2, 0), B=zahlformel("A_s", s.zugband.A_s, MM2, 0)))]
+
+
 #: Je Art, was unter ihrem Bild steht.
 _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte,
@@ -371,7 +379,8 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Stuetzenfuss: _am_fuss, Eingespannt: _an_den_ankern,
     Stahlauflager: _unter_dem_traeger,
     Holzstuetze: _unter_der_holzstuetze, SchwelleAufBeton: _unter_der_schwelle,
-    Betonierfuge: _an_der_betonfuge, Bewehrungsanschluss: _an_der_betonfuge, Konsole: _an_der_konsole}
+    Betonierfuge: _an_der_betonfuge, Bewehrungsanschluss: _an_der_betonfuge, Konsole: _an_der_konsole,
+    Betonauflager: _am_ausgeklinkten_ende}
 
 
 def katalog() -> Dict[str, Any]:

@@ -395,6 +395,24 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Aufhängebewehrung",
+      "pfad": "Formelsammlung/Themen/Aufhängebewehrung.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Stäbe unten im Träger",
+      "pfad": "Formelsammlung/Themen/Stäbe unten im Träger.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Verankerung der Stäbe unten",
+      "pfad": "Formelsammlung/Themen/Verankerung der Stäbe unten.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -3596,6 +3614,9 @@
         "Schräge Strebe",
         "Zugband",
         "Verankerung des Zugbands",
+        "Aufhängebewehrung",
+        "Stäbe unten im Träger",
+        "Verankerung der Stäbe unten",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -5011,6 +5032,18 @@
       ]
     },
     {
+      "name": "Hebelarm an einem ausgeklinkten Auflager",
+      "pfad": "Formelsammlung/Formeln/Hebelarm an einem ausgeklinkten Auflager.md",
+      "art": "formel",
+      "zeichen": [
+        "a"
+      ],
+      "themen": [
+        "Schräge Strebe",
+        "Zugband"
+      ]
+    },
+    {
       "name": "Hebelarm an einem einzelnen Winkel",
       "pfad": "Formelsammlung/Formeln/Hebelarm an einem einzelnen Winkel.md",
       "art": "formel",
@@ -6104,6 +6137,17 @@
       ]
     },
     {
+      "name": "Länge der Stäbe unten an einem ausgeklinkten Auflager",
+      "pfad": "Formelsammlung/Formeln/Länge der Stäbe unten an einem ausgeklinkten Auflager.md",
+      "art": "formel",
+      "zeichen": [
+        "l_u"
+      ],
+      "themen": [
+        "Verankerung der Stäbe unten"
+      ]
+    },
+    {
       "name": "Länge des Blocks an Nägeln",
       "pfad": "Formelsammlung/Formeln/Länge des Blocks an Nägeln.md",
       "art": "formel",
@@ -6153,6 +6197,17 @@
       "art": "formel",
       "zeichen": [
         "l_{vorh}"
+      ],
+      "themen": [
+        "Verankerung des Zugbands"
+      ]
+    },
+    {
+      "name": "Länge des Zugbands hinter einer Aufhängung",
+      "pfad": "Formelsammlung/Formeln/Länge des Zugbands hinter einer Aufhängung.md",
+      "art": "formel",
+      "zeichen": [
+        "l_T"
       ],
       "themen": [
         "Verankerung des Zugbands"
@@ -6306,7 +6361,8 @@
         "c_s"
       ],
       "themen": [
-        "Verankerung des Zugbands"
+        "Verankerung des Zugbands",
+        "Verankerung der Stäbe unten"
       ]
     },
     {
@@ -6594,6 +6650,17 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Mitte einer Aufhängung",
+      "pfad": "Formelsammlung/Formeln/Mitte einer Aufhängung.md",
+      "art": "formel",
+      "zeichen": [
+        "e_h"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -8025,6 +8092,7 @@
         "Anker auf Zug",
         "Länge der Stäbe",
         "Verankerung des Zugbands",
+        "Verankerung der Stäbe unten",
         "Fundament"
       ]
     },
@@ -9330,6 +9398,17 @@
       ]
     },
     {
+      "name": "Stahlquerschnitt einer Aufhängung",
+      "pfad": "Formelsammlung/Formeln/Stahlquerschnitt einer Aufhängung.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{s,h}"
+      ],
+      "themen": [
+        "Aufhängebewehrung"
+      ]
+    },
+    {
       "name": "Stahlquerschnitt einer Lage",
       "pfad": "Formelsammlung/Formeln/Stahlquerschnitt einer Lage.md",
       "art": "formel",
@@ -9349,7 +9428,9 @@
         "A_s"
       ],
       "themen": [
-        "Zugband"
+        "Zugband",
+        "Stäbe unten im Träger",
+        "Verankerung der Stäbe unten"
       ]
     },
     {
@@ -9382,7 +9463,8 @@
         "\\sigma_{sd}"
       ],
       "themen": [
-        "Verankerung des Zugbands"
+        "Verankerung des Zugbands",
+        "Verankerung der Stäbe unten"
       ]
     },
     {
@@ -10079,7 +10161,8 @@
       ],
       "themen": [
         "Länge der Stäbe",
-        "Verankerung des Zugbands"
+        "Verankerung des Zugbands",
+        "Verankerung der Stäbe unten"
       ]
     },
     {
@@ -10093,6 +10176,7 @@
         "Anker auf Zug",
         "Länge der Stäbe",
         "Verankerung des Zugbands",
+        "Verankerung der Stäbe unten",
         "Fundament"
       ]
     },
@@ -10491,6 +10575,17 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Widerstand einer Aufhängung",
+      "pfad": "Formelsammlung/Formeln/Widerstand einer Aufhängung.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{h,Rd}"
+      ],
+      "themen": [
+        "Aufhängebewehrung"
       ]
     },
     {
@@ -11252,6 +11347,18 @@
       ]
     },
     {
+      "name": "Zug unten an einem ausgeklinkten Auflager",
+      "pfad": "Formelsammlung/Formeln/Zug unten an einem ausgeklinkten Auflager.md",
+      "art": "formel",
+      "zeichen": [
+        "T_{u,Ed}"
+      ],
+      "themen": [
+        "Stäbe unten im Träger",
+        "Verankerung der Stäbe unten"
+      ]
+    },
+    {
       "name": "Zugfestigkeit der Stäbe in einer Fuge",
       "pfad": "Formelsammlung/Formeln/Zugfestigkeit der Stäbe in einer Fuge.md",
       "art": "formel",
@@ -11373,7 +11480,8 @@
         "T_{Rd}"
       ],
       "themen": [
-        "Zugband"
+        "Zugband",
+        "Stäbe unten im Träger"
       ]
     },
     {
@@ -18927,7 +19035,8 @@
         "_fugen",
         "_traegerstoesse",
         "_stuetzenstoesse",
-        "_konsolen"
+        "_konsolen",
+        "_betonauflager"
       ]
     },
     {
@@ -19081,6 +19190,7 @@
         "winkelverbinder",
         "stahlauflager",
         "konsole",
+        "betonauflager",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -19959,7 +20069,10 @@
         "BewehrungsanschlussEintrag.wahlen",
         "KonsoleEintrag",
         "KonsoleEintrag.traeger_der_vorgaben",
-        "KonsoleEintrag.wahlen"
+        "KonsoleEintrag.wahlen",
+        "BetonauflagerEintrag",
+        "BetonauflagerEintrag.traeger_der_vorgaben",
+        "BetonauflagerEintrag.wahlen"
       ]
     },
     {
@@ -22245,6 +22358,39 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.betonauflager",
+      "pfad": "Python/opencivil.verbindungen.arten.betonauflager.md",
+      "art": "modul",
+      "kurz": "das ausgeklinkte Ende eines Trägers aus Beton.",
+      "stichworte": [
+        "Form",
+        "Form.aus",
+        "Form.d",
+        "Form.stabwerk",
+        "Form.pruefen",
+        "Form.hinweise",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Form.raumbild",
+        "Betonauflager",
+        "Betonauflager.fuellen",
+        "Betonauflager.form_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.betonauflager_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.betonauflager_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Schnitt eines ausgeklinkten Trägerendes.",
+      "stichworte": [
+        "_reihe",
+        "_lagen",
+        "_buegel",
+        "bild",
+        "raum"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.betonierfuge",
       "pfad": "Python/opencivil.verbindungen.arten.betonierfuge.md",
       "art": "modul",
@@ -23929,6 +24075,25 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.nachweise_ausklinkung",
+      "pfad": "Python/opencivil.verbindungen.nachweise_ausklinkung.md",
+      "art": "modul",
+      "kurz": "die Nachweise eines ausgeklinkten Trägerendes aus Beton.",
+      "stichworte": [
+        "Nasenlaenge",
+        "Nasenlaenge.innen",
+        "_AmTraeger",
+        "_AmTraeger.fall",
+        "_AmTraeger.vergleich",
+        "Aufhaengungszug",
+        "Aufhaengungszug.vergleich",
+        "Laengszug",
+        "Laengszug.vergleich",
+        "Laengslaenge",
+        "Laengslaenge.vergleich"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.nachweise_druck",
       "pfad": "Python/opencivil.verbindungen.nachweise_druck.md",
       "art": "modul",
@@ -24130,6 +24295,7 @@
         "Zugbandzug",
         "Zugbandzug.im_stabwerk",
         "Zugbandlaenge",
+        "Zugbandlaenge.innen",
         "Zugbandlaenge.vorab",
         "Zugbandlaenge.im_stabwerk"
       ]
@@ -24216,9 +24382,17 @@
         "Zugband.A_s",
         "Zugband.licht",
         "Stabwerk",
+        "Stabwerk.e_h",
         "Stabwerk.h_a",
         "Stabwerk.u",
         "Stabwerk.b_S",
+        "Aufhaengung",
+        "Aufhaengung.A_s",
+        "Aufhaengung.e_h",
+        "Ausklinkung",
+        "Ausklinkung.e_h",
+        "Ausklinkung.l_innen",
+        "Ausklinkung.l_unten",
         "Stabkraefte",
         "Stabkraefte.steigung",
         "Stabkraefte.D",

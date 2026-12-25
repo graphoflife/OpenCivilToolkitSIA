@@ -1,10 +1,10 @@
 ---
-erzeugt: 9632f24f49e2
+erzeugt: 543ba1d9f681
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 9 Formeln, in der Folge, in der gerechnet wird.
+> 10 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -17,6 +17,7 @@ tags: [thema]
 7. [[Stahlquerschnitt eines Zugbands]]
 8. [[Zugwiderstand eines Zugbands]]
 9. [[Erfüllungsgrad]]
+10. [[Hebelarm an einem ausgeklinkten Auflager]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

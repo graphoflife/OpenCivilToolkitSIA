@@ -95,9 +95,9 @@ class Form:
 
     @classmethod
     def aus(cls, wahlen: Mapping[str, Any], zahl: Callable[[str], float]) -> "Form":
+        ende = SimpleNamespace(**wahlen).ende
         return cls(**{k: zahl(k) for k in ("l_K", "h", "h_v", "b", "h_S", "a_c", "l_P", "b_P")},
-                   zugband=Zugband(round(zahl("n")), zahl("D"), zahl("c"), zahl("l_S"),
-                                   SimpleNamespace(**wahlen).ende))
+                   zugband=Zugband(round(zahl("n")), zahl("D"), zahl("c"), zahl("l_S"), ende, ende))
 
     @property
     def d(self) -> float:

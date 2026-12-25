@@ -50,15 +50,21 @@ def gleichgewicht_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, s: Stab
     p.formel(f_c, rf"{K_SCHIEF} \cdot @f", {"f": e["f_cd_beton"]},
              titel=T("Festigkeit der Strebe: Bewehrung quert sie schief"), referenz=REFERENZ_BETON,
              name="Druckfestigkeit einer Strebe")
-    a_1 = w.laenge("a_1", "a_1", k.a_1)
-    p.formel(a_1, r"\frac{@F}{@b \cdot @f}", {"F": F, "b": e["b"], "f": f_c},
-             titel=T("So breit drückt die Strebe unten in die Stütze"), referenz="nach Vorgabe",
-             name="Breite des unteren Knotens einer Konsole")
     a = werte["a"] = w.laenge("a", "a", k.a)
-    p.formel(a, r"@c + \frac{@k}{2} + \left(@h - @d\right) \cdot \frac{@H}{@F}",
-             {"c": e["a_c"], "k": a_1, "h": e["h"], "d": d, "H": H, "F": F},
-             titel=T("Hebelarm der Last bis zur Mitte dieses Drucks"), referenz="nach Vorgabe",
-             name="Hebelarm der Last auf einer Konsole")
+    teile = {"c": e["a_c"], "h": e["h"], "d": d, "H": H, "F": F}
+    if s.e_h is None:
+        a_1 = w.laenge("a_1", "a_1", k.a_1)
+        p.formel(a_1, r"\frac{@F}{@b \cdot @f}", {"F": F, "b": e["b"], "f": f_c},
+                 titel=T("So breit drückt die Strebe unten in die Stütze"), referenz="nach Vorgabe",
+                 name="Breite des unteren Knotens einer Konsole")
+        p.formel(a, r"@c + \frac{@k}{2} + \left(@h - @d\right) \cdot \frac{@H}{@F}", {**teile, "k": a_1},
+                 titel=T("Hebelarm der Last bis zur Mitte dieses Drucks"), referenz="nach Vorgabe",
+                 name="Hebelarm der Last auf einer Konsole")
+    else:
+        p.formel(a, r"@c + @e + \left(@h - @d\right) \cdot \frac{@H}{@F}",
+                 {**teile, "e": w.laenge("e_h", "e_h", s.e_h)},
+                 titel=T("Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung"), referenz="nach Vorgabe",
+                 name="Hebelarm an einem ausgeklinkten Auflager")
     if k.y is None:
         return werte
     y = w.laenge("y", "y", k.y)
@@ -188,6 +194,11 @@ class Zugbandlaenge(_ImStabwerk):
     THEMA = T("Verankerung des Zugbands")
     ART = "l"
     FELD = "zugbandlaenge"
+    ORTE = (T("in der Konsole"), T("in der Stütze"))
+
+    def innen(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Stabwerk) -> Wert:
+        """Wie lang die Stäbe im tragenden Bauteil sind."""
+        return e["l_S"]
 
     def vorab(self, p, w, e, s, k) -> Dict[str, Wert]:
         """Die Kraft hat schon das Zugband hergeleitet."""
@@ -204,20 +215,24 @@ class Zugbandlaenge(_ImStabwerk):
         c_s = w.laenge("c_s", "c_s", band.licht(s.b))
         p.formel(c_s, r"\frac{@b - 2 \cdot @c - @n \cdot @D}{@n - 1}", {"b": e["b"], "c": c, "n": e["n"], "D": D},
                  titel=T("Lichter Abstand der Stäbe"), name="Lichter Abstand der Stäbe eines Zugbands")
-        noetig = verankerung.schreiben(p, w, durchmesser=D, sigma_sd=sigma, f_ck=e["f_ck_beton"], c_s=c_s,
+        gerade = verankerung.schreiben(p, w, durchmesser=D, sigma_sd=sigma, f_ck=e["f_ck_beton"], c_s=c_s,
                                        c_x=c, c_y=c, k_cp=verankerung.K_CP_MAESSIG)
-        if band.ende is Stabende.HAKEN:
-            noetig = verankerung.haken_schreiben(p, w, noetig, D)
+        noetig = {Stabende.GERADE: gerade}
+        if Stabende.HAKEN in (band.ende, band.ende_innen):
+            noetig[Stabende.HAKEN] = verankerung.haken_schreiben(p, w, gerade, D)
         orte = []
         aussen = w.laenge("l_vorh", "l_{vorh}", s.l_aussen, stellen=0)
-        for ort, laenge in ((T("in der Konsole"), aussen), (T("in der Stütze"), e["l_S"])):
+        for ort, ende in zip(self.ORTE, (band.ende, band.ende_innen)):
             p.titel(satzanfang(ort), ebene=4)
-            if laenge is aussen:
+            if ort is self.ORTE[0]:
+                laenge = aussen
                 p.formel(aussen, r"@K - @a + \frac{@l}{2} - @c",
                          {"K": e["l_K"], "a": e["a_c"], "l": e["l_P"], "c": c},
                          titel=T("Vom inneren Rand der Lagerplatte bis zum Ende der Stäbe"),
                          referenz="nach Vorgabe", name="Länge des Zugbands hinter der Lagerplatte")
-            v = Vergleich(noetig, laenge)
+            else:
+                laenge = self.innen(e, p, w, s)
+            v = Vergleich(noetig[ende], laenge)
             v.bedingung(p, T("Nötige Länge gegen Länge der Stäbe"))
             orte.append(Ausnuetzung(ort, v))
         return massgebend(orte)

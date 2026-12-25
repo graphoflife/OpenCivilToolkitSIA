@@ -1,5 +1,5 @@
 ---
-erzeugt: 87626067fdd0
+erzeugt: 4dfe249aca0c
 art: formel
 tags: [formel]
 normstelle: ["SIA 262:2025, 2.4.2.5, (4)", "SIA 262:2025, 2.4.2.5, (5); 4.2.3.1, Tabelle 10"]
@@ -60,6 +60,7 @@ $$
 - [[Verankerungslänge nach Näherungsstufe 2]]
 - [[Widerstand der Bügel]]
 - [[Widerstand der Wendel]]
+- [[Widerstand einer Aufhängung]]
 - [[Zugfestigkeit der Stäbe in einer Fuge]]
 - [[Zugkraft der Bewehrung]]
 - [[Zugwiderstand der Bewehrung]]

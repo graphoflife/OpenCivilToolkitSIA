@@ -305,6 +305,9 @@ def beispiel() -> Projekt:
     # Stäbe des Zugbands in der Konsole.
     projekt.verbindung(T("Konsole an der Stütze"), art="konsole").kombination("GZT", V=250.0, N=50.0)
 
+    # Der Träger darauf, am Ende ausgeklinkt: grün; am knappsten sind wieder die Stäbe der Nase, vorn am Lager.
+    projekt.verbindung(T("Ausgeklinkter Träger"), art="betonauflager").kombination("GZT", V=200.0, N=40.0)
+
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

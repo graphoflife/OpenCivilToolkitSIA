@@ -1,6 +1,6 @@
 # Beispiel
 
-890 calculs effectués, 1061 valeurs déterminées.
+915 calculs effectués, 1085 valeurs déterminées.
 
 ## Développement
 
@@ -15085,6 +15085,556 @@ $$
 \alpha_{l,\text{GZT}} = \frac{l_{vorh}}{l_{b,h}} = \frac{190\,\mathrm{mm}}{153\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### About entaillé : Poutre à bout entaillé
+
+**Hauteur de la poutre derrière le grugeage**
+
+$$
+h_T = 650\,\mathrm{mm}
+$$
+
+**Largeur de la poutre et du nez**
+
+$$
+b = 300\,\mathrm{mm}
+$$
+
+**Hauteur du nez**
+
+$$
+h = 350\,\mathrm{mm}
+$$
+
+**Longueur du nez**
+
+$$
+l_N = 260\,\mathrm{mm}
+$$
+
+**Distance entre l’appareil d’appui et le grugeage**
+
+$$
+a_c = 100\,\mathrm{mm}
+$$
+
+**Longueur de la plaque d’appui, le long de la poutre**
+
+$$
+l_P = 100\,\mathrm{mm}
+$$
+
+**Largeur de la plaque d’appui, perpendiculairement à la poutre**
+
+$$
+b_P = 200\,\mathrm{mm}
+$$
+
+**Barres du tirant**
+
+$$
+n = 4
+$$
+
+**Diamètre des barres du tirant**
+
+$$
+\varnothing = 14\,\mathrm{mm}
+$$
+
+**Enrobage de toutes les barres**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Longueur des barres dans la poutre, depuis le grugeage**
+
+$$
+l_S = 650\,\mathrm{mm}
+$$
+
+**Étriers de la suspension**
+
+$$
+n_h = 4
+$$
+
+**Diamètre des étriers**
+
+$$
+\varnothing_h = 10\,\mathrm{mm}
+$$
+
+**Distance entre le premier étrier et le grugeage**
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Entraxe des étriers entre eux**
+
+$$
+s_h = 50\,\mathrm{mm}
+$$
+
+**Barres en bas de la poutre, jusqu’à son extrémité**
+
+$$
+n_u = 3
+$$
+
+**Diamètre des barres en bas de la poutre**
+
+$$
+\varnothing_u = 16\,\mathrm{mm}
+$$
+
+#### Forme
+
+Une poutre haute de 650 mm repose par un nez, haut de 350 mm et long de 260 mm. V est la réaction d’appui, positive si elle appuie ; N agit horizontalement à l’appareil d’appui.
+
+**Hauteur entre le tirant et la surface**
+
+$$
+d = h - c - \frac{\varnothing}{2} = 350\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 308\,\mathrm{mm}
+$$
+
+**Du grugeage au milieu de la suspension**
+
+$$
+e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2} = 40\,\mathrm{mm} + \frac{\left(4 - 1\right) \cdot 50\,\mathrm{mm}}{2} = 115\,\mathrm{mm}
+$$
+
+> **Hypothèse:** La réaction d’appui monte vers la suspension par une bielle inclinée ; en bas du nez, le tirant la retient.
+
+> **Hypothèse:** Les étriers de la suspension portent toute la réaction d’appui ; derrière eux, la bielle dans la poutre est à 45°.
+
+> **Hypothèse:** N compte dans les deux sens comme une traction sur le nez.
+
+> **Hypothèse:** Le tirant a une adhérence moyenne, les barres en bas de la poutre une bonne.
+
+#### Non vérifié
+
+La poutre derrière la suspension : flexion et effort tranchant, et si ses étriers permettent une bielle à 45°.
+
+Comment les étriers sont ancrés en haut et en bas : ils y entourent des barres.
+
+Les étriers horizontaux dans le nez qui maintiennent la bielle : l’usage est un total d’au moins un quart du tirant.
+
+L’ouverture des fissures dans le coin du grugeage. Des barres inclinées y aident, mais ne comptent pas ici.
+
+L’éclatement du coin derrière la plaque d’appui, l’appareil d’appui lui-même et une force perpendiculaire à la poutre.
+
+Fatigue, séisme et incendie.
+
+### Pression contre la plaque d’appui
+
+#### Pression contre la plaque d’appui – GZT
+
+**Résistance à la compression contre la plaque d’appui : le tirant traverse la compression perpendiculairement** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,L} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que porte le béton contre la plaque d’appui**
+
+$$
+F_{Rd} = l_P \cdot b_P \cdot f_{c,L} = 100\,\mathrm{mm} \cdot 200\,\mathrm{mm} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} = 320\,\mathrm{kN}
+$$
+
+**Charge contre résistance**
+
+$$
+F_{Ed} = 200\,\mathrm{kN} \quad \le \quad F_{Rd} = 320\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{F_{Rd}}{F_{Ed}} = \frac{320\,\mathrm{kN}}{200\,\mathrm{kN}} = 1.60 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Bielle inclinée
+
+#### Bielle inclinée – GZT
+
+**Résistance à la compression dans la bielle : une armature la traverse en biais** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bras de levier de la réaction d’appui jusqu’au milieu de la suspension** *(par défaut)*
+
+$$
+\begin{aligned}
+  a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 100\,\mathrm{mm} + 115\,\mathrm{mm} + \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \frac{40\,\mathrm{kN}}{200\,\mathrm{kN}} \\
+  &= 223.4\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Hauteur sur laquelle elle appuie horizontalement à l’autre bout** *(par défaut)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 308\,\mathrm{mm} - \sqrt{\left(308\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 200\,\mathrm{kN} \cdot 223.4\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 47.6\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Bras de levier des forces intérieures** *(par défaut)*
+
+$$
+z = d - \frac{y}{2} = 308\,\mathrm{mm} - \frac{47.6\,\mathrm{mm}}{2} = 284.2\,\mathrm{mm}
+$$
+
+**Inclinaison de la bielle sur l’horizontale**
+
+$$
+\theta = \arctan\left[\frac{z}{a}\right] = \arctan\left[\frac{284.2\,\mathrm{mm}}{223.4\,\mathrm{mm}}\right] = 51.8{}^{\circ}
+$$
+
+**Compression dans la bielle**
+
+$$
+D_{Ed} = \frac{F_{Ed}}{\sin \theta} = \frac{200\,\mathrm{kN}}{\sin 51.8{}^{\circ}} = 254.4\,\mathrm{kN}
+$$
+
+**Épaisseur de la bielle contre la plaque d’appui, avec le tirant au milieu du nœud** *(par défaut)*
+
+$$
+\begin{aligned}
+  w_S &= l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta \\
+  &= 100\,\mathrm{mm} \cdot \sin 51.8{}^{\circ} + 2 \cdot \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \cos 51.8{}^{\circ} \\
+  &= 130.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Sa largeur : dans le nœud, elle s’étale à 1 : 2** *(par défaut)*
+
+$$
+\begin{aligned}
+  b_S &= \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right] \\
+  &= \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right)\right] \\
+  &= 284\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Ce que porte la bielle** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = w_S \cdot b_S \cdot f_{c,S} = 130.5\,\mathrm{mm} \cdot 284\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} = 407.8\,\mathrm{kN}
+$$
+
+**Compression contre résistance de la bielle**
+
+$$
+D_{Ed} = 254.4\,\mathrm{kN} \quad \le \quad D_{Rd} = 407.8\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{D,\text{GZT}} = \frac{D_{Rd}}{D_{Ed}} = \frac{407.8\,\mathrm{kN}}{254.4\,\mathrm{kN}} = 1.60 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Tirant
+
+#### Tirant – GZT
+
+**Résistance à la compression dans la bielle : une armature la traverse en biais** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bras de levier de la réaction d’appui jusqu’au milieu de la suspension** *(par défaut)*
+
+$$
+\begin{aligned}
+  a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+  &= 100\,\mathrm{mm} + 115\,\mathrm{mm} + \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \frac{40\,\mathrm{kN}}{200\,\mathrm{kN}} \\
+  &= 223.4\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Hauteur sur laquelle elle appuie horizontalement à l’autre bout** *(par défaut)*
+
+$$
+\begin{aligned}
+  y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+  &= 308\,\mathrm{mm} - \sqrt{\left(308\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 200\,\mathrm{kN} \cdot 223.4\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 47.6\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Bras de levier des forces intérieures** *(par défaut)*
+
+$$
+z = d - \frac{y}{2} = 308\,\mathrm{mm} - \frac{47.6\,\mathrm{mm}}{2} = 284.2\,\mathrm{mm}
+$$
+
+**Traction dans le tirant, plus la force longitudinale** *(par défaut)*
+
+$$
+\begin{aligned}
+  T_{Ed} &= F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed} \\
+  &= 200\,\mathrm{kN} \cdot \max\left[\frac{223.4\,\mathrm{mm}}{284.2\,\mathrm{mm}};\ 0.4\right] + 40\,\mathrm{kN} \\
+  &= 197.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Aire du tirant**
+
+$$
+A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**Ce que retiennent les barres**
+
+$$
+T_{Rd} = A_s \cdot f_{yd} = 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 267.7\,\mathrm{kN}
+$$
+
+**Traction contre résistance des barres**
+
+$$
+T_{Ed} = 197.2\,\mathrm{kN} \quad \le \quad T_{Rd} = 267.7\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{T,\text{GZT}} = \frac{T_{Rd}}{T_{Ed}} = \frac{267.7\,\mathrm{kN}}{197.2\,\mathrm{kN}} = 1.36 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Ancrage du tirant
+
+#### Ancrage du tirant – GZT
+
+**Traction dans le tirant, comme établie là**
+
+$$
+T_{Ed} = 197.2\,\mathrm{kN}
+$$
+
+**Contrainte de l’acier dans le tirant**
+
+$$
+\sigma_{sd} = \frac{T_{Ed}}{A_s} = \frac{197.2\,\mathrm{kN}}{616\,\mathrm{mm}^{2}} = 320\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Distance libre entre les barres**
+
+$$
+c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 4 \cdot 14\,\mathrm{mm}}{4 - 1} = 58\,\mathrm{mm}
+$$
+
+**Enrobage de calcul** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 58\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 14\,\mathrm{mm}\right] \\
+  &= 29\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Longueur d’ancrage d’une barre droite** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.2 \cdot 14 \cdot \left(\frac{320}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{14}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 14}{29}\right)^{1/2};\ 10 \cdot 14\right] \\
+  &= 366\,\mathrm{mm} \quad \left(\varnothing\ \text{en}\ \mathrm{mm},\ \sigma_{sd}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Avec un crochet au bout : 15 diamètres de moins** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+  &= \max\left[366\,\mathrm{mm} - 15 \cdot 14\,\mathrm{mm};\ 10 \cdot 14\,\mathrm{mm}\right] \\
+  &= 156\,\mathrm{mm}
+\end{aligned}
+$$
+
+##### Dans le nez
+
+**Du bord intérieur de la plaque d’appui au bout des barres** *(par défaut)*
+
+$$
+l_{vorh} = l_N - a_c + \frac{l_P}{2} - c = 260\,\mathrm{mm} - 100\,\mathrm{mm} + \frac{100\,\mathrm{mm}}{2} - 35\,\mathrm{mm} = 175\,\mathrm{mm}
+$$
+
+**Longueur nécessaire contre longueur des barres**
+
+$$
+l_{b,h} = 156\,\mathrm{mm} \quad \le \quad l_{vorh} = 175\,\mathrm{mm}
+$$
+
+##### Dans la poutre
+
+**Ce qui reste derrière la suspension** *(par défaut)*
+
+$$
+l_T = l_S - 2 \cdot e_h = 650\,\mathrm{mm} - 2 \cdot 115\,\mathrm{mm} = 420\,\mathrm{mm}
+$$
+
+**Longueur nécessaire contre longueur des barres**
+
+$$
+l_{bd} = 366\,\mathrm{mm} \quad \le \quad l_T = 420\,\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{l,\text{GZT}} = \frac{l_{vorh}}{l_{b,h}} = \frac{175\,\mathrm{mm}}{156\,\mathrm{mm}} = 1.12 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Armature de suspension
+
+#### Armature de suspension – GZT
+
+**Aire des étriers, deux branches chacun**
+
+$$
+A_{s,h} = 2 \cdot n_h \cdot \frac{\pi \cdot \left(\varnothing_h\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(10\,\mathrm{mm}\right)^{2}}{4} = 628\,\mathrm{mm}^{2}
+$$
+
+**Ce que suspendent les étriers** *(SIA 262:2025, 4.3.3.4.5)*
+
+$$
+F_{h,Rd} = A_{s,h} \cdot f_{yd} = 628\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 273.2\,\mathrm{kN}
+$$
+
+**Réaction d’appui contre résistance des étriers**
+
+$$
+F_{Ed} = 200\,\mathrm{kN} \quad \le \quad F_{h,Rd} = 273.2\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fh,\text{GZT}} = \frac{F_{h,Rd}}{F_{Ed}} = \frac{273.2\,\mathrm{kN}}{200\,\mathrm{kN}} = 1.37 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Barres en bas de la poutre
+
+#### Barres en bas de la poutre – GZT
+
+**Traction dans les barres du bas, avec la bielle dans la poutre à 45°** *(par défaut)*
+
+$$
+T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 200\,\mathrm{kN} \cdot \cot 45^{\circ} = 200\,\mathrm{kN}
+$$
+
+**Aire des barres du bas**
+
+$$
+A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 3 \cdot \frac{\pi \cdot \left(16\,\mathrm{mm}\right)^{2}}{4} = 603\,\mathrm{mm}^{2}
+$$
+
+**Ce que retiennent les barres**
+
+$$
+T_{u,Rd} = A_{s,u} \cdot f_{yd} = 603\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 262.3\,\mathrm{kN}
+$$
+
+**Traction contre résistance des barres**
+
+$$
+T_{u,Ed} = 200\,\mathrm{kN} \quad \le \quad T_{u,Rd} = 262.3\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Tu,\text{GZT}} = \frac{T_{u,Rd}}{T_{u,Ed}} = \frac{262.3\,\mathrm{kN}}{200\,\mathrm{kN}} = 1.31 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Ancrage des barres du bas
+
+#### Ancrage des barres du bas – GZT
+
+**Traction dans les barres du bas, avec la bielle dans la poutre à 45°** *(par défaut)*
+
+$$
+T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 200\,\mathrm{kN} \cdot \cot 45^{\circ} = 200\,\mathrm{kN}
+$$
+
+**Aire des barres du bas**
+
+$$
+A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 3 \cdot \frac{\pi \cdot \left(16\,\mathrm{mm}\right)^{2}}{4} = 603\,\mathrm{mm}^{2}
+$$
+
+**Contrainte de l’acier dans les barres du bas**
+
+$$
+\sigma_{su} = \frac{T_{u,Ed}}{A_{s,u}} = \frac{200\,\mathrm{kN}}{603\,\mathrm{mm}^{2}} = 332\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Distance libre entre les barres**
+
+$$
+c_s = \frac{b - 2 \cdot c - n_u \cdot \varnothing_u}{n_u - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 3 \cdot 16\,\mathrm{mm}}{3 - 1} = 91\,\mathrm{mm}
+$$
+
+**Enrobage de calcul** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing_u\right] \\
+  &= \min\left[0.5 \cdot 91\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 16\,\mathrm{mm}\right] \\
+  &= 35\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Longueur d’ancrage d’une barre droite** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing_u \cdot \left(\frac{\sigma_{su}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_u}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_u}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_u\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 16 \cdot \left(\frac{332}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{16}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 16}{35}\right)^{1/2};\ 10 \cdot 16\right] \\
+  &= 374\,\mathrm{mm} \quad \left(\varnothing_u\ \text{en}\ \mathrm{mm},\ \sigma_{su}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Avec un crochet au bout : 15 diamètres de moins** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing_u;\ 10 \cdot \varnothing_u\right] \\
+  &= \max\left[374\,\mathrm{mm} - 15 \cdot 16\,\mathrm{mm};\ 10 \cdot 16\,\mathrm{mm}\right] \\
+  &= 160\,\mathrm{mm}
+\end{aligned}
+$$
+
+**De l’extrémité jusque derrière la suspension** *(par défaut)*
+
+$$
+l_u = 2 \cdot e_h - c = 2 \cdot 115\,\mathrm{mm} - 35\,\mathrm{mm} = 195\,\mathrm{mm}
+$$
+
+**Longueur nécessaire contre longueur des barres**
+
+$$
+l_{b,h} = 160\,\mathrm{mm} \quad \le \quad l_u = 195\,\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{lu,\text{GZT}} = \frac{l_u}{l_{b,h}} = \frac{195\,\mathrm{mm}}{160\,\mathrm{mm}} = 1.22 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -23021,6 +23571,12 @@ $$
 d = h - c - \frac{\varnothing}{2}
 $$
 
+**Du grugeage au milieu de la suspension**
+
+$$
+e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2}
+$$
+
 ### Cisaillement des boulons
 
 **Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
@@ -24021,6 +24577,12 @@ $$
 D_{Rd} = w_S \cdot b_S \cdot f_{c,S}
 $$
 
+**Bras de levier de la réaction d’appui jusqu’au milieu de la suspension** *(par défaut)*
+
+$$
+a = a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}}
+$$
+
 ### Tirant
 
 **Traction dans le tirant, plus la force longitudinale** *(par défaut)*
@@ -24065,6 +24627,42 @@ $$
 
 $$
 l_{vorh} = l_K - a_c + \frac{l_P}{2} - c
+$$
+
+**Ce qui reste derrière la suspension** *(par défaut)*
+
+$$
+l_T = l_S - 2 \cdot e_h
+$$
+
+### Armature de suspension
+
+**Aire des étriers, deux branches chacun**
+
+$$
+A_{s,h} = 2 \cdot n_h \cdot \frac{\pi \cdot \left(\varnothing_h\right)^{2}}{4}
+$$
+
+**Ce que suspendent les étriers** *(SIA 262:2025, 4.3.3.4.5)*
+
+$$
+F_{h,Rd} = A_{s,h} \cdot f_{yd}
+$$
+
+### Barres en bas de la poutre
+
+**Traction dans les barres du bas, avec la bielle dans la poutre à 45°** *(par défaut)*
+
+$$
+T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ}
+$$
+
+### Ancrage des barres du bas
+
+**De l’extrémité jusque derrière la suspension** *(par défaut)*
+
+$$
+l_u = 2 \cdot e_h - c
 $$
 
 ### Fondation
@@ -25824,6 +26422,30 @@ $$
 | Tirant | GZT | $T_{Rd} = 267.7\,\mathrm{kN}$ | $T_{Ed} = 196.1\,\mathrm{kN}$ | $1.37$ |
 | Ancrage du tirant | GZT | $l_{vorh} = 190\,\mathrm{mm}$ | $l_{b,h} = 153\,\mathrm{mm}$ | $1.24$ |
 
+### Poutre à bout entaillé
+
+**Données de l’assemblage**
+
+$$
+h_T = 650\,\mathrm{mm} \qquad h = 350\,\mathrm{mm} \qquad b = 300\,\mathrm{mm} \qquad a_c = 100\,\mathrm{mm} \qquad n = 4 \qquad \varnothing = 14\,\mathrm{mm} \qquad n_h = 4 \qquad \varnothing_h = 10\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $F_{Ed}\ [\mathrm{kN}]$ | $H_{Ed}\ [\mathrm{kN}]$ | $T_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $200.0$ | $40.0$ | $197.2$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Pression contre la plaque d’appui | GZT | $F_{Rd} = 320.0\,\mathrm{kN}$ | $F_{Ed} = 200.0\,\mathrm{kN}$ | $1.60$ |
+| Bielle inclinée | GZT | $D_{Rd} = 407.8\,\mathrm{kN}$ | $D_{Ed} = 254.4\,\mathrm{kN}$ | $1.60$ |
+| Tirant | GZT | $T_{Rd} = 267.7\,\mathrm{kN}$ | $T_{Ed} = 197.2\,\mathrm{kN}$ | $1.36$ |
+| Ancrage du tirant | GZT | $l_{vorh} = 175\,\mathrm{mm}$ | $l_{b,h} = 156\,\mathrm{mm}$ | $1.12$ |
+| Armature de suspension | GZT | $F_{h,Rd} = 273.2\,\mathrm{kN}$ | $F_{Ed} = 200.0\,\mathrm{kN}$ | $1.37$ |
+| Barres en bas de la poutre | GZT | $T_{u,Rd} = 262.3\,\mathrm{kN}$ | $T_{u,Ed} = 200.0\,\mathrm{kN}$ | $1.31$ |
+| Ancrage des barres du bas | GZT | $l_u = 195\,\mathrm{mm}$ | $l_{b,h} = 160\,\mathrm{mm}$ | $1.22$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -27022,6 +27644,30 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité Bielle inclinée – GZT | $\alpha_{D,\text{GZT}}$ | $1.85$ |  | calculé |
 | Degré de conformité Tirant – GZT | $\alpha_{T,\text{GZT}}$ | $1.37$ |  | calculé |
 | Degré de conformité Ancrage du tirant – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | calculé |
+| Diamètre des barres du tirant | $\varnothing$ | $14$ | mm | Valeur par défaut |
+| Diamètre des étriers | $\varnothing_h$ | $10$ | mm | Valeur par défaut |
+| Diamètre des barres en bas de la poutre | $\varnothing_u$ | $16$ | mm | Valeur par défaut |
+| Distance entre l’appareil d’appui et le grugeage | $a_c$ | $100$ | mm | Valeur par défaut |
+| Largeur de la poutre et du nez | $b$ | $300$ | mm | Valeur par défaut |
+| Largeur de la plaque d’appui, perpendiculairement à la poutre | $b_P$ | $200$ | mm | Valeur par défaut |
+| Enrobage de toutes les barres | $c$ | $35$ | mm | Valeur par défaut |
+| Distance entre le premier étrier et le grugeage | $e_1$ | $40$ | mm | Valeur par défaut |
+| Hauteur du nez | $h$ | $350$ | mm | Valeur par défaut |
+| Hauteur de la poutre derrière le grugeage | $h_T$ | $650$ | mm | Valeur par défaut |
+| Longueur du nez | $l_N$ | $260$ | mm | Valeur par défaut |
+| Longueur de la plaque d’appui, le long de la poutre | $l_P$ | $100$ | mm | Valeur par défaut |
+| Longueur des barres dans la poutre, depuis le grugeage | $l_S$ | $650$ | mm | Valeur par défaut |
+| Barres du tirant | $n$ | $4$ |  | Valeur par défaut |
+| Étriers de la suspension | $n_h$ | $4$ |  | Valeur par défaut |
+| Barres en bas de la poutre, jusqu’à son extrémité | $n_u$ | $3$ |  | Valeur par défaut |
+| Degré de conformité Armature de suspension – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.37$ |  | calculé |
+| Degré de conformité Pression contre la plaque d’appui – GZT | $\alpha_{N,\text{GZT}}$ | $1.60$ |  | calculé |
+| Degré de conformité Barres en bas de la poutre – GZT | $\alpha_{Tu,\text{GZT}}$ | $1.31$ |  | calculé |
+| Degré de conformité Ancrage des barres du bas – GZT | $\alpha_{lu,\text{GZT}}$ | $1.22$ |  | calculé |
+| Degré de conformité Bielle inclinée – GZT | $\alpha_{D,\text{GZT}}$ | $1.60$ |  | calculé |
+| Degré de conformité Tirant – GZT | $\alpha_{T,\text{GZT}}$ | $1.36$ |  | calculé |
+| Degré de conformité Ancrage du tirant – GZT | $\alpha_{l,\text{GZT}}$ | $1.12$ |  | calculé |
+| Entraxe des étriers entre eux | $s_h$ | $50$ | mm | Valeur par défaut |
 | Largeur du béton sous la colonne, dans la direction des ailes | $B$ | $1200$ | mm | Valeur par défaut |
 | Hauteur du béton sous la colonne | $H$ | $500$ | mm | Valeur par défaut |
 | Longueur du béton sous la colonne, dans la direction de l’âme | $L$ | $1200$ | mm | Valeur par défaut |

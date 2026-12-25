@@ -1,5 +1,5 @@
 ---
-erzeugt: 84832d4c5d75
+erzeugt: 4a6f77f959bc
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -504,6 +504,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.auflage]] – woran ein Träger geschraubt ist, und ob dort Platz ist.
       - [[opencivil.verbindungen.arten.aussenbleche]] – ein Holz zwischen zwei Blechen, mit Bolzen.
       - [[opencivil.verbindungen.arten.balkenschuh]] – ein Nebenträger in einem Balkenschuh.
+      - [[opencivil.verbindungen.arten.betonauflager]] – das ausgeklinkte Ende eines Trägers aus Beton.
+      - [[opencivil.verbindungen.arten.betonauflager_bild]] – Ansicht und Schnitt eines ausgeklinkten Trägerendes.
       - [[opencivil.verbindungen.arten.betonierfuge]] – eine Betonierfuge unter Schub, mit oder ohne Stäbe.
       - [[opencivil.verbindungen.arten.bewehrungsanschluss]] – eine Wand auf ihrem Fundament, mit Anschlussbewehrung.
       - [[opencivil.verbindungen.arten.druck]] – was Verbindungen teilen, in denen Holz auf Holz drückt.
@@ -583,6 +585,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.mittel.vollgewinde]] – schräge Vollgewindeschrauben, in ihrer Achse belastet.
     - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
     - [[opencivil.verbindungen.nachweise_auflager]] – die Nachweise am Auflager eines Stahlträgers auf Beton.
+    - [[opencivil.verbindungen.nachweise_ausklinkung]] – die Nachweise eines ausgeklinkten Trägerendes aus Beton.
     - [[opencivil.verbindungen.nachweise_druck]] – die Nachweise, wo Holz auf Holz drückt (SIA 265:2012).
     - [[opencivil.verbindungen.nachweise_einspannung]] – die Nachweise am eingespannten Fuss einer Stahlstütze.
     - [[opencivil.verbindungen.nachweise_formteil]] – die Nachweise an einem Formteil nach Datenblatt.

@@ -2,7 +2,7 @@
 Voll
 ====================================================================================================
 
-3451 Berechnungen ausgeführt, 4339 Werte bestimmt.
+3526 Berechnungen ausgeführt, 4418 Werte bestimmt.
 
 ====================================================================================================
 Herleitung
@@ -44152,6 +44152,1071 @@ Verankerung des Zugbands – Volle Last
 -------------------------------------
 [i] Hinweis: Zu niedrig oder zu schmal: die Strebe findet kein Gleichgewicht.
 
+Ausgeklinktes Auflager: Hoher Träger, gerade Stäbe
+--------------------------------------------------
+
+Höhe des Trägers hinter der Ausklinkung
+    h_T = 1200\,\mathrm{mm}
+
+Breite des Trägers und der Nase
+    b = 400\,\mathrm{mm}
+
+Höhe der Nase
+    h = 600\,\mathrm{mm}
+
+Länge der Nase
+    l_N = 700\,\mathrm{mm}
+
+Abstand des Lagers von der Ausklinkung
+    a_c = 150\,\mathrm{mm}
+
+Länge der Lagerplatte, längs des Trägers
+    l_P = 200\,\mathrm{mm}
+
+Breite der Lagerplatte, quer zum Träger
+    b_P = 300\,\mathrm{mm}
+
+Stäbe des Zugbands
+    n = 5
+
+Durchmesser der Stäbe des Zugbands
+    \varnothing = 16\,\mathrm{mm}
+
+Überdeckung aller Stäbe
+    c = 35\,\mathrm{mm}
+
+Länge der Stäbe im Träger, ab der Ausklinkung
+    l_S = 1200\,\mathrm{mm}
+
+Bügel der Aufhängung
+    n_h = 6
+
+Durchmesser der Bügel
+    \varnothing_h = 12\,\mathrm{mm}
+
+Abstand des ersten Bügels von der Ausklinkung
+    e_1 = 45\,\mathrm{mm}
+
+Abstand der Bügel unter sich
+    s_h = 100\,\mathrm{mm}
+
+Stäbe unten im Träger, bis zur Stirne
+    n_u = 5
+
+Durchmesser der Stäbe unten im Träger
+    \varnothing_u = 20\,\mathrm{mm}
+
+Form
+----
+
+Ein Träger von 1200 mm Höhe liegt mit einer Nase auf, 600 mm hoch und 700 mm lang. V ist die
+Auflagerkraft, positiv, wenn er aufliegt; N wirkt waagrecht am Lager.
+
+Höhe vom Zugband bis zur Oberfläche
+    d = h - c - \frac{\varnothing}{2} = 600\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{16\,\mathrm{mm}}{2} = 557\,\mathrm{mm}
+
+Von der Ausklinkung bis zur Mitte der Aufhängung
+    e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2} = 45\,\mathrm{mm} + \frac{\left(6 - 1\right) \cdot 100\,\mathrm{mm}}{2} = 295\,\mathrm{mm}
+[*] Annahme: Die Auflagerkraft geht in einer schrägen Strebe nach oben zur Aufhängung, unten in der
+Nase hält sie das Zugband.
+[*] Annahme: Die Bügel der Aufhängung tragen die ganze Auflagerkraft; hinter ihnen steht die Strebe
+im Träger unter 45°.
+[*] Annahme: N zählt in beiden Richtungen als Zug an der Nase.
+[*] Annahme: Das Zugband hat mässigen Verbund, die Stäbe unten im Träger guten.
+
+Nicht geprüft
+-------------
+
+Der Träger hinter der Aufhängung: Biegung und Querkraft, und ob seine Bügel eine Strebe unter 45°
+erlauben.
+
+Wie die Bügel oben und unten verankert sind: sie umfassen dort Stäbe.
+
+Die liegenden Bügel in der Nase, welche die Strebe zusammenhalten: üblich ist zusammen mindestens
+ein Viertel des Zugbands.
+
+Die Rissbreite in der Ecke der Ausklinkung. Schräge Stäbe dort helfen, zählen hier aber nicht.
+
+Das Abplatzen der Ecke hinter der Lagerplatte, das Lager selbst und eine Kraft quer zum Träger.
+
+Ermüdung, Erdbeben und Brand.
+
+Druck an der Lagerplatte
+------------------------
+
+Druck an der Lagerplatte – Volle Last
+-------------------------------------
+
+Festigkeit an der Lagerplatte: das Zugband quert den Druck rechtwinklig   [SIA 262:2025, 4.2.1.7]
+    f_{c,L} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+
+Was der Beton an der Lagerplatte trägt
+    F_{Rd} = l_P \cdot b_P \cdot f_{c,L} = 200\,\mathrm{mm} \cdot 300\,\mathrm{mm} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} = 960\,\mathrm{kN}
+
+Last gegen Widerstand
+    F_{Ed} = 420\,\mathrm{kN} \quad \le \quad F_{Rd} = 960\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{N,\text{Volle Last}} = \frac{F_{Rd}}{F_{Ed}} = \frac{960\,\mathrm{kN}}{420\,\mathrm{kN}} = 2.29 \quad \Rightarrow \quad \text{erfüllt}
+
+Druck an der Lagerplatte – Wind hebt ab
+---------------------------------------
+[i] Hinweis: Die Last hebt ab: das ist hier nicht geprüft.
+
+Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
+
+Schräge Strebe
+--------------
+
+Schräge Strebe – Volle Last
+---------------------------
+
+Festigkeit der Strebe: Bewehrung quert sie schief   [SIA 262:2025, 4.2.1.7]
+    f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+
+Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung   [nach Vorgabe]
+    \begin{aligned}
+      a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+      &= 150\,\mathrm{mm} + 295\,\mathrm{mm} + \left(600\,\mathrm{mm} - 557\,\mathrm{mm}\right) \cdot \frac{60\,\mathrm{kN}}{420\,\mathrm{kN}} \\
+      &= 451.1\,\mathrm{mm}
+    \end{aligned}
+
+So hoch drückt sie am anderen Ende waagrecht   [nach Vorgabe]
+    \begin{aligned}
+      y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+      &= 557\,\mathrm{mm} - \sqrt{\left(557\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 420\,\mathrm{kN} \cdot 451.1\,\mathrm{mm}}{400\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+      &= 83.6\,\mathrm{mm}
+    \end{aligned}
+
+Hebelarm der inneren Kräfte   [nach Vorgabe]
+    z = d - \frac{y}{2} = 557\,\mathrm{mm} - \frac{83.6\,\mathrm{mm}}{2} = 515.2\,\mathrm{mm}
+
+Winkel der Strebe gegen die Waagrechte
+    \theta = \arctan\left[\frac{z}{a}\right] = \arctan\left[\frac{515.2\,\mathrm{mm}}{451.1\,\mathrm{mm}}\right] = 48.8{}^{\circ}
+
+Druck in der Strebe
+    D_{Ed} = \frac{F_{Ed}}{\sin \theta} = \frac{420\,\mathrm{kN}}{\sin 48.8{}^{\circ}} = 558.3\,\mathrm{kN}
+
+Dicke der Strebe an der Lagerplatte, das Zugband in der Mitte des Knotens   [nach Vorgabe]
+    \begin{aligned}
+      w_S &= l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta \\
+      &= 200\,\mathrm{mm} \cdot \sin 48.8{}^{\circ} + 2 \cdot \left(600\,\mathrm{mm} - 557\,\mathrm{mm}\right) \cdot \cos 48.8{}^{\circ} \\
+      &= 207.1\,\mathrm{mm}
+    \end{aligned}
+
+Ihre Breite: im Knoten breitet sie sich 1 : 2 aus   [nach Vorgabe]
+    \begin{aligned}
+      b_S &= \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right] \\
+      &= \min\left[400\,\mathrm{mm};\ 300\,\mathrm{mm} + 2 \cdot \left(600\,\mathrm{mm} - 557\,\mathrm{mm}\right)\right] \\
+      &= 386\,\mathrm{mm}
+    \end{aligned}
+
+Was die Strebe trägt   [SIA 262:2025, 4.2.1.7]
+    D_{Rd} = w_S \cdot b_S \cdot f_{c,S} = 207.1\,\mathrm{mm} \cdot 386\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} = 879.4\,\mathrm{kN}
+
+Druck gegen Widerstand der Strebe
+    D_{Ed} = 558.3\,\mathrm{kN} \quad \le \quad D_{Rd} = 879.4\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{D,\text{Volle Last}} = \frac{D_{Rd}}{D_{Ed}} = \frac{879.4\,\mathrm{kN}}{558.3\,\mathrm{kN}} = 1.58 \quad \Rightarrow \quad \text{erfüllt}
+
+Schräge Strebe – Wind hebt ab
+-----------------------------
+
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+Zugband
+-------
+
+Zugband – Volle Last
+--------------------
+
+Festigkeit der Strebe: Bewehrung quert sie schief   [SIA 262:2025, 4.2.1.7]
+    f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+
+Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung   [nach Vorgabe]
+    \begin{aligned}
+      a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+      &= 150\,\mathrm{mm} + 295\,\mathrm{mm} + \left(600\,\mathrm{mm} - 557\,\mathrm{mm}\right) \cdot \frac{60\,\mathrm{kN}}{420\,\mathrm{kN}} \\
+      &= 451.1\,\mathrm{mm}
+    \end{aligned}
+
+So hoch drückt sie am anderen Ende waagrecht   [nach Vorgabe]
+    \begin{aligned}
+      y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+      &= 557\,\mathrm{mm} - \sqrt{\left(557\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 420\,\mathrm{kN} \cdot 451.1\,\mathrm{mm}}{400\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+      &= 83.6\,\mathrm{mm}
+    \end{aligned}
+
+Hebelarm der inneren Kräfte   [nach Vorgabe]
+    z = d - \frac{y}{2} = 557\,\mathrm{mm} - \frac{83.6\,\mathrm{mm}}{2} = 515.2\,\mathrm{mm}
+
+Zug im Zugband, dazu die Kraft längs   [nach Vorgabe]
+    \begin{aligned}
+      T_{Ed} &= F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed} \\
+      &= 420\,\mathrm{kN} \cdot \max\left[\frac{451.1\,\mathrm{mm}}{515.2\,\mathrm{mm}};\ 0.4\right] + 60\,\mathrm{kN} \\
+      &= 427.8\,\mathrm{kN}
+    \end{aligned}
+
+Querschnitt des Zugbands
+    A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4} = 5 \cdot \frac{\pi \cdot \left(16\,\mathrm{mm}\right)^{2}}{4} = 1005\,\mathrm{mm}^{2}
+
+Was die Stäbe halten
+    T_{Rd} = A_s \cdot f_{yd} = 1005\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 437.1\,\mathrm{kN}
+
+Zug gegen Widerstand der Stäbe
+    T_{Ed} = 427.8\,\mathrm{kN} \quad \le \quad T_{Rd} = 437.1\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{T,\text{Volle Last}} = \frac{T_{Rd}}{T_{Ed}} = \frac{437.1\,\mathrm{kN}}{427.8\,\mathrm{kN}} = 1.02 \quad \Rightarrow \quad \text{erfüllt}
+
+Zugband – Wind hebt ab
+----------------------
+
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+Verankerung des Zugbands
+------------------------
+
+Verankerung des Zugbands – Volle Last
+-------------------------------------
+
+Zug im Zugband, wie dort hergeleitet
+    T_{Ed} = 427.8\,\mathrm{kN}
+
+Stahlspannung im Zugband
+    \sigma_{sd} = \frac{T_{Ed}}{A_s} = \frac{427.8\,\mathrm{kN}}{1005\,\mathrm{mm}^{2}} = 426\,\mathrm{N}/\mathrm{mm}^{2}
+
+Lichter Abstand der Stäbe
+    c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1} = \frac{400\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 5 \cdot 16\,\mathrm{mm}}{5 - 1} = 62.5\,\mathrm{mm}
+
+Rechnerische Überdeckung   [SIA 262:2025, 5.2.5.3, (105)]
+    \begin{aligned}
+      c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+      &= \min\left[0.5 \cdot 62.5\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 16\,\mathrm{mm}\right] \\
+      &= 31.2\,\mathrm{mm}
+    \end{aligned}
+
+Verankerungslänge eines geraden Stabs   [SIA 262:2025, 5.2.5.6, (108)]
+    \begin{aligned}
+      l_{bd} &= \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+      &= \max\left[50 \cdot 1.2 \cdot 16 \cdot \left(\frac{426}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{16}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 16}{31.2}\right)^{1/2};\ 10 \cdot 16\right] \\
+      &= 690\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+    \end{aligned}
+
+In der Nase
+-----------
+
+Vom inneren Rand der Lagerplatte bis zum Ende der Stäbe   [nach Vorgabe]
+    l_{vorh} = l_N - a_c + \frac{l_P}{2} - c = 700\,\mathrm{mm} - 150\,\mathrm{mm} + \frac{200\,\mathrm{mm}}{2} - 35\,\mathrm{mm} = 615\,\mathrm{mm}
+
+Nötige Länge gegen Länge der Stäbe
+    l_{bd} = 690\,\mathrm{mm} \quad > \quad l_{vorh} = 615\,\mathrm{mm}
+
+Im Träger
+---------
+
+Was hinter der Aufhängung bleibt   [nach Vorgabe]
+    l_T = l_S - 2 \cdot e_h = 1200\,\mathrm{mm} - 2 \cdot 295\,\mathrm{mm} = 610\,\mathrm{mm}
+
+Nötige Länge gegen Länge der Stäbe
+    l_{bd} = 690\,\mathrm{mm} \quad > \quad l_T = 610\,\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{l,\text{Volle Last}} = \frac{l_T}{l_{bd}} = \frac{610\,\mathrm{mm}}{690\,\mathrm{mm}} = 0.88 \quad \Rightarrow \quad \text{NICHT erfüllt}
+
+Verankerung des Zugbands – Wind hebt ab
+---------------------------------------
+
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+Aufhängebewehrung
+-----------------
+
+Aufhängebewehrung – Volle Last
+------------------------------
+
+Querschnitt der Bügel, je zwei Schenkel
+    A_{s,h} = 2 \cdot n_h \cdot \frac{\pi \cdot \left(\varnothing_h\right)^{2}}{4} = 2 \cdot 6 \cdot \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} = 1357\,\mathrm{mm}^{2}
+
+Was die Bügel aufhängen   [SIA 262:2025, 4.3.3.4.5]
+    F_{h,Rd} = A_{s,h} \cdot f_{yd} = 1357\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 590.1\,\mathrm{kN}
+
+Auflagerkraft gegen Widerstand der Bügel
+    F_{Ed} = 420\,\mathrm{kN} \quad \le \quad F_{h,Rd} = 590.1\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Fh,\text{Volle Last}} = \frac{F_{h,Rd}}{F_{Ed}} = \frac{590.1\,\mathrm{kN}}{420\,\mathrm{kN}} = 1.40 \quad \Rightarrow \quad \text{erfüllt}
+
+Aufhängebewehrung – Wind hebt ab
+--------------------------------
+
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+Stäbe unten im Träger
+---------------------
+
+Stäbe unten im Träger – Volle Last
+----------------------------------
+
+Zug in den Stäben unten, die Strebe im Träger unter 45°   [nach Vorgabe]
+    T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 420\,\mathrm{kN} \cdot \cot 45^{\circ} = 420\,\mathrm{kN}
+
+Querschnitt der Stäbe unten
+    A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 5 \cdot \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4} = 1571\,\mathrm{mm}^{2}
+
+Was die Stäbe halten
+    T_{u,Rd} = A_{s,u} \cdot f_{yd} = 1571\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 683\,\mathrm{kN}
+
+Zug gegen Widerstand der Stäbe
+    T_{u,Ed} = 420\,\mathrm{kN} \quad \le \quad T_{u,Rd} = 683\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Tu,\text{Volle Last}} = \frac{T_{u,Rd}}{T_{u,Ed}} = \frac{683\,\mathrm{kN}}{420\,\mathrm{kN}} = 1.63 \quad \Rightarrow \quad \text{erfüllt}
+
+Stäbe unten im Träger – Wind hebt ab
+------------------------------------
+
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+Verankerung der Stäbe unten
+---------------------------
+
+Verankerung der Stäbe unten – Volle Last
+----------------------------------------
+
+Zug in den Stäben unten, die Strebe im Träger unter 45°   [nach Vorgabe]
+    T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 420\,\mathrm{kN} \cdot \cot 45^{\circ} = 420\,\mathrm{kN}
+
+Querschnitt der Stäbe unten
+    A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 5 \cdot \frac{\pi \cdot \left(20\,\mathrm{mm}\right)^{2}}{4} = 1571\,\mathrm{mm}^{2}
+
+Stahlspannung in den Stäben unten
+    \sigma_{su} = \frac{T_{u,Ed}}{A_{s,u}} = \frac{420\,\mathrm{kN}}{1571\,\mathrm{mm}^{2}} = 267\,\mathrm{N}/\mathrm{mm}^{2}
+
+Lichter Abstand der Stäbe
+    c_s = \frac{b - 2 \cdot c - n_u \cdot \varnothing_u}{n_u - 1} = \frac{400\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 5 \cdot 20\,\mathrm{mm}}{5 - 1} = 57.5\,\mathrm{mm}
+
+Rechnerische Überdeckung   [SIA 262:2025, 5.2.5.3, (105)]
+    \begin{aligned}
+      c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing_u\right] \\
+      &= \min\left[0.5 \cdot 57.5\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 20\,\mathrm{mm}\right] \\
+      &= 28.8\,\mathrm{mm}
+    \end{aligned}
+
+Verankerungslänge eines geraden Stabs   [SIA 262:2025, 5.2.5.6, (108)]
+    \begin{aligned}
+      l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing_u \cdot \left(\frac{\sigma_{su}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_u}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_u}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_u\right] \\
+      &= \max\left[50 \cdot 1.0 \cdot 20 \cdot \left(\frac{267}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{20}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 20}{28.8}\right)^{1/2};\ 10 \cdot 20\right] \\
+      &= 449\,\mathrm{mm} \quad \left(\varnothing_u\ \text{in}\ \mathrm{mm},\ \sigma_{su}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+    \end{aligned}
+
+Von der Stirne bis hinter die Aufhängung   [nach Vorgabe]
+    l_u = 2 \cdot e_h - c = 2 \cdot 295\,\mathrm{mm} - 35\,\mathrm{mm} = 555\,\mathrm{mm}
+
+Nötige Länge gegen Länge der Stäbe
+    l_{bd} = 449\,\mathrm{mm} \quad \le \quad l_u = 555\,\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{lu,\text{Volle Last}} = \frac{l_u}{l_{bd}} = \frac{555\,\mathrm{mm}}{449\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{erfüllt}
+
+Verankerung der Stäbe unten – Wind hebt ab
+------------------------------------------
+
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+Ausgeklinktes Auflager: Zu schwache Nase
+----------------------------------------
+
+Höhe des Trägers hinter der Ausklinkung
+    h_T = 650\,\mathrm{mm}
+
+Breite des Trägers und der Nase
+    b = 300\,\mathrm{mm}
+
+Höhe der Nase
+    h = 350\,\mathrm{mm}
+
+Länge der Nase
+    l_N = 160\,\mathrm{mm}
+
+Abstand des Lagers von der Ausklinkung
+    a_c = 100\,\mathrm{mm}
+
+Länge der Lagerplatte, längs des Trägers
+    l_P = 100\,\mathrm{mm}
+
+Breite der Lagerplatte, quer zum Träger
+    b_P = 100\,\mathrm{mm}
+
+Stäbe des Zugbands
+    n = 9
+
+Durchmesser der Stäbe des Zugbands
+    \varnothing = 10\,\mathrm{mm}
+
+Überdeckung aller Stäbe
+    c = 35\,\mathrm{mm}
+
+Länge der Stäbe im Träger, ab der Ausklinkung
+    l_S = 200\,\mathrm{mm}
+
+Bügel der Aufhängung
+    n_h = 2
+
+Durchmesser der Bügel
+    \varnothing_h = 8\,\mathrm{mm}
+
+Abstand des ersten Bügels von der Ausklinkung
+    e_1 = 40\,\mathrm{mm}
+
+Abstand der Bügel unter sich
+    s_h = 50\,\mathrm{mm}
+
+Stäbe unten im Träger, bis zur Stirne
+    n_u = 2
+
+Durchmesser der Stäbe unten im Träger
+    \varnothing_u = 12\,\mathrm{mm}
+
+Form
+----
+
+Ein Träger von 650 mm Höhe liegt mit einer Nase auf, 350 mm hoch und 160 mm lang. V ist die
+Auflagerkraft, positiv, wenn er aufliegt; N wirkt waagrecht am Lager.
+
+Höhe vom Zugband bis zur Oberfläche
+    d = h - c - \frac{\varnothing}{2} = 350\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{10\,\mathrm{mm}}{2} = 310\,\mathrm{mm}
+
+Von der Ausklinkung bis zur Mitte der Aufhängung
+    e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2} = 40\,\mathrm{mm} + \frac{\left(2 - 1\right) \cdot 50\,\mathrm{mm}}{2} = 65\,\mathrm{mm}
+[*] Annahme: Die Auflagerkraft geht in einer schrägen Strebe nach oben zur Aufhängung, unten in der
+Nase hält sie das Zugband.
+[*] Annahme: Die Bügel der Aufhängung tragen die ganze Auflagerkraft; hinter ihnen steht die Strebe
+im Träger unter 45°.
+[*] Annahme: N zählt in beiden Richtungen als Zug an der Nase.
+[*] Annahme: Das Zugband hat mässigen Verbund, die Stäbe unten im Träger guten.
+
+Nicht geprüft
+-------------
+
+Der Träger hinter der Aufhängung: Biegung und Querkraft, und ob seine Bügel eine Strebe unter 45°
+erlauben.
+
+Wie die Bügel oben und unten verankert sind: sie umfassen dort Stäbe.
+
+Die liegenden Bügel in der Nase, welche die Strebe zusammenhalten: üblich ist zusammen mindestens
+ein Viertel des Zugbands.
+
+Die Rissbreite in der Ecke der Ausklinkung. Schräge Stäbe dort helfen, zählen hier aber nicht.
+
+Das Abplatzen der Ecke hinter der Lagerplatte, das Lager selbst und eine Kraft quer zum Träger.
+
+Ermüdung, Erdbeben und Brand.
+[i] Hinweis: 9 Stäbe ⌀10 liegen dicht: zwischen ihnen sind 17 mm frei, es sollen mindestens 20 mm
+sein (SIA 262:2025, 5.2.3.2).
+
+Druck an der Lagerplatte
+------------------------
+
+Druck an der Lagerplatte – Volle Last
+-------------------------------------
+
+Festigkeit an der Lagerplatte: das Zugband quert den Druck rechtwinklig   [SIA 262:2025, 4.2.1.7]
+    f_{c,L} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+
+Was der Beton an der Lagerplatte trägt
+    F_{Rd} = l_P \cdot b_P \cdot f_{c,L} = 100\,\mathrm{mm} \cdot 100\,\mathrm{mm} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} = 160\,\mathrm{kN}
+
+Last gegen Widerstand
+    F_{Ed} = 200\,\mathrm{kN} \quad > \quad F_{Rd} = 160\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{N,\text{Volle Last}} = \frac{F_{Rd}}{F_{Ed}} = \frac{160\,\mathrm{kN}}{200\,\mathrm{kN}} = 0.80 \quad \Rightarrow \quad \text{NICHT erfüllt}
+
+Schräge Strebe
+--------------
+
+Schräge Strebe – Volle Last
+---------------------------
+
+Festigkeit der Strebe: Bewehrung quert sie schief   [SIA 262:2025, 4.2.1.7]
+    f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+
+Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung   [nach Vorgabe]
+    \begin{aligned}
+      a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+      &= 100\,\mathrm{mm} + 65\,\mathrm{mm} + \left(350\,\mathrm{mm} - 310\,\mathrm{mm}\right) \cdot \frac{60\,\mathrm{kN}}{200\,\mathrm{kN}} \\
+      &= 177\,\mathrm{mm}
+    \end{aligned}
+
+So hoch drückt sie am anderen Ende waagrecht   [nach Vorgabe]
+    \begin{aligned}
+      y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+      &= 310\,\mathrm{mm} - \sqrt{\left(310\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 200\,\mathrm{kN} \cdot 177\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+      &= 36.8\,\mathrm{mm}
+    \end{aligned}
+
+Hebelarm der inneren Kräfte   [nach Vorgabe]
+    z = d - \frac{y}{2} = 310\,\mathrm{mm} - \frac{36.8\,\mathrm{mm}}{2} = 291.6\,\mathrm{mm}
+
+Winkel der Strebe gegen die Waagrechte
+    \theta = \arctan\left[\frac{z}{a}\right] = \arctan\left[\frac{291.6\,\mathrm{mm}}{177\,\mathrm{mm}}\right] = 58.7{}^{\circ}
+
+Druck in der Strebe
+    D_{Ed} = \frac{F_{Ed}}{\sin \theta} = \frac{200\,\mathrm{kN}}{\sin 58.7{}^{\circ}} = 234\,\mathrm{kN}
+
+Dicke der Strebe an der Lagerplatte, das Zugband in der Mitte des Knotens   [nach Vorgabe]
+    \begin{aligned}
+      w_S &= l_P \cdot \sin \theta + 2 \cdot \left(h - d\right) \cdot \cos \theta \\
+      &= 100\,\mathrm{mm} \cdot \sin 58.7{}^{\circ} + 2 \cdot \left(350\,\mathrm{mm} - 310\,\mathrm{mm}\right) \cdot \cos 58.7{}^{\circ} \\
+      &= 127\,\mathrm{mm}
+    \end{aligned}
+
+Ihre Breite: im Knoten breitet sie sich 1 : 2 aus   [nach Vorgabe]
+    \begin{aligned}
+      b_S &= \min\left[b;\ b_P + 2 \cdot \left(h - d\right)\right] \\
+      &= \min\left[300\,\mathrm{mm};\ 100\,\mathrm{mm} + 2 \cdot \left(350\,\mathrm{mm} - 310\,\mathrm{mm}\right)\right] \\
+      &= 180\,\mathrm{mm}
+    \end{aligned}
+
+Was die Strebe trägt   [SIA 262:2025, 4.2.1.7]
+    D_{Rd} = w_S \cdot b_S \cdot f_{c,S} = 127\,\mathrm{mm} \cdot 180\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} = 251.5\,\mathrm{kN}
+
+Druck gegen Widerstand der Strebe
+    D_{Ed} = 234\,\mathrm{kN} \quad \le \quad D_{Rd} = 251.5\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{D,\text{Volle Last}} = \frac{D_{Rd}}{D_{Ed}} = \frac{251.5\,\mathrm{kN}}{234\,\mathrm{kN}} = 1.07 \quad \Rightarrow \quad \text{erfüllt}
+
+Zugband
+-------
+
+Zugband – Volle Last
+--------------------
+
+Festigkeit der Strebe: Bewehrung quert sie schief   [SIA 262:2025, 4.2.1.7]
+    f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+
+Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung   [nach Vorgabe]
+    \begin{aligned}
+      a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+      &= 100\,\mathrm{mm} + 65\,\mathrm{mm} + \left(350\,\mathrm{mm} - 310\,\mathrm{mm}\right) \cdot \frac{60\,\mathrm{kN}}{200\,\mathrm{kN}} \\
+      &= 177\,\mathrm{mm}
+    \end{aligned}
+
+So hoch drückt sie am anderen Ende waagrecht   [nach Vorgabe]
+    \begin{aligned}
+      y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+      &= 310\,\mathrm{mm} - \sqrt{\left(310\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 200\,\mathrm{kN} \cdot 177\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+      &= 36.8\,\mathrm{mm}
+    \end{aligned}
+
+Hebelarm der inneren Kräfte   [nach Vorgabe]
+    z = d - \frac{y}{2} = 310\,\mathrm{mm} - \frac{36.8\,\mathrm{mm}}{2} = 291.6\,\mathrm{mm}
+
+Zug im Zugband, dazu die Kraft längs   [nach Vorgabe]
+    \begin{aligned}
+      T_{Ed} &= F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed} \\
+      &= 200\,\mathrm{kN} \cdot \max\left[\frac{177\,\mathrm{mm}}{291.6\,\mathrm{mm}};\ 0.4\right] + 60\,\mathrm{kN} \\
+      &= 181.4\,\mathrm{kN}
+    \end{aligned}
+
+Querschnitt des Zugbands
+    A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4} = 9 \cdot \frac{\pi \cdot \left(10\,\mathrm{mm}\right)^{2}}{4} = 707\,\mathrm{mm}^{2}
+
+Was die Stäbe halten
+    T_{Rd} = A_s \cdot f_{yd} = 707\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 307.3\,\mathrm{kN}
+
+Zug gegen Widerstand der Stäbe
+    T_{Ed} = 181.4\,\mathrm{kN} \quad \le \quad T_{Rd} = 307.3\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{T,\text{Volle Last}} = \frac{T_{Rd}}{T_{Ed}} = \frac{307.3\,\mathrm{kN}}{181.4\,\mathrm{kN}} = 1.69 \quad \Rightarrow \quad \text{erfüllt}
+
+Verankerung des Zugbands
+------------------------
+
+Verankerung des Zugbands – Volle Last
+-------------------------------------
+
+Zug im Zugband, wie dort hergeleitet
+    T_{Ed} = 181.4\,\mathrm{kN}
+
+Stahlspannung im Zugband
+    \sigma_{sd} = \frac{T_{Ed}}{A_s} = \frac{181.4\,\mathrm{kN}}{707\,\mathrm{mm}^{2}} = 257\,\mathrm{N}/\mathrm{mm}^{2}
+
+Lichter Abstand der Stäbe
+    c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 9 \cdot 10\,\mathrm{mm}}{9 - 1} = 17.5\,\mathrm{mm}
+
+Rechnerische Überdeckung   [SIA 262:2025, 5.2.5.3, (105)]
+    \begin{aligned}
+      c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+      &= \min\left[0.5 \cdot 17.5\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 10\,\mathrm{mm}\right] \\
+      &= 8.7\,\mathrm{mm}
+    \end{aligned}
+
+Verankerungslänge eines geraden Stabs   [SIA 262:2025, 5.2.5.6, (108)]
+    \begin{aligned}
+      l_{bd} &= \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+      &= \max\left[50 \cdot 1.2 \cdot 10 \cdot \left(\frac{257}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{10}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 10}{8.7}\right)^{1/2};\ 10 \cdot 10\right] \\
+      &= 258\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+    \end{aligned}
+
+Mit Haken am Ende: 15 Durchmesser kürzer   [SIA 262:2025, 5.2.5.8]
+    \begin{aligned}
+      l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+      &= \max\left[258\,\mathrm{mm} - 15 \cdot 10\,\mathrm{mm};\ 10 \cdot 10\,\mathrm{mm}\right] \\
+      &= 108\,\mathrm{mm}
+    \end{aligned}
+
+In der Nase
+-----------
+
+Vom inneren Rand der Lagerplatte bis zum Ende der Stäbe   [nach Vorgabe]
+    l_{vorh} = l_N - a_c + \frac{l_P}{2} - c = 160\,\mathrm{mm} - 100\,\mathrm{mm} + \frac{100\,\mathrm{mm}}{2} - 35\,\mathrm{mm} = 75\,\mathrm{mm}
+
+Nötige Länge gegen Länge der Stäbe
+    l_{b,h} = 108\,\mathrm{mm} \quad > \quad l_{vorh} = 75\,\mathrm{mm}
+
+Im Träger
+---------
+
+Was hinter der Aufhängung bleibt   [nach Vorgabe]
+    l_T = l_S - 2 \cdot e_h = 200\,\mathrm{mm} - 2 \cdot 65\,\mathrm{mm} = 70\,\mathrm{mm}
+
+Nötige Länge gegen Länge der Stäbe
+    l_{bd} = 258\,\mathrm{mm} \quad > \quad l_T = 70\,\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{l,\text{Volle Last}} = \frac{l_T}{l_{bd}} = \frac{70\,\mathrm{mm}}{258\,\mathrm{mm}} = 0.27 \quad \Rightarrow \quad \text{NICHT erfüllt}
+
+Aufhängebewehrung
+-----------------
+
+Aufhängebewehrung – Volle Last
+------------------------------
+
+Querschnitt der Bügel, je zwei Schenkel
+    A_{s,h} = 2 \cdot n_h \cdot \frac{\pi \cdot \left(\varnothing_h\right)^{2}}{4} = 2 \cdot 2 \cdot \frac{\pi \cdot \left(8\,\mathrm{mm}\right)^{2}}{4} = 201\,\mathrm{mm}^{2}
+
+Was die Bügel aufhängen   [SIA 262:2025, 4.3.3.4.5]
+    F_{h,Rd} = A_{s,h} \cdot f_{yd} = 201\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 87.4\,\mathrm{kN}
+
+Auflagerkraft gegen Widerstand der Bügel
+    F_{Ed} = 200\,\mathrm{kN} \quad > \quad F_{h,Rd} = 87.4\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Fh,\text{Volle Last}} = \frac{F_{h,Rd}}{F_{Ed}} = \frac{87.4\,\mathrm{kN}}{200\,\mathrm{kN}} = 0.44 \quad \Rightarrow \quad \text{NICHT erfüllt}
+
+Stäbe unten im Träger
+---------------------
+
+Stäbe unten im Träger – Volle Last
+----------------------------------
+
+Zug in den Stäben unten, die Strebe im Träger unter 45°   [nach Vorgabe]
+    T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 200\,\mathrm{kN} \cdot \cot 45^{\circ} = 200\,\mathrm{kN}
+
+Querschnitt der Stäbe unten
+    A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 2 \cdot \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} = 226\,\mathrm{mm}^{2}
+
+Was die Stäbe halten
+    T_{u,Rd} = A_{s,u} \cdot f_{yd} = 226\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 98.3\,\mathrm{kN}
+
+Zug gegen Widerstand der Stäbe
+    T_{u,Ed} = 200\,\mathrm{kN} \quad > \quad T_{u,Rd} = 98.3\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Tu,\text{Volle Last}} = \frac{T_{u,Rd}}{T_{u,Ed}} = \frac{98.3\,\mathrm{kN}}{200\,\mathrm{kN}} = 0.49 \quad \Rightarrow \quad \text{NICHT erfüllt}
+
+Verankerung der Stäbe unten
+---------------------------
+
+Verankerung der Stäbe unten – Volle Last
+----------------------------------------
+
+Zug in den Stäben unten, die Strebe im Träger unter 45°   [nach Vorgabe]
+    T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 200\,\mathrm{kN} \cdot \cot 45^{\circ} = 200\,\mathrm{kN}
+
+Querschnitt der Stäbe unten
+    A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 2 \cdot \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} = 226\,\mathrm{mm}^{2}
+
+Stahlspannung in den Stäben unten
+    \sigma_{su} = \frac{T_{u,Ed}}{A_{s,u}} = \frac{200\,\mathrm{kN}}{226\,\mathrm{mm}^{2}} = 884\,\mathrm{N}/\mathrm{mm}^{2}
+
+Lichter Abstand der Stäbe
+    c_s = \frac{b - 2 \cdot c - n_u \cdot \varnothing_u}{n_u - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 2 \cdot 12\,\mathrm{mm}}{2 - 1} = 206\,\mathrm{mm}
+
+Rechnerische Überdeckung   [SIA 262:2025, 5.2.5.3, (105)]
+    \begin{aligned}
+      c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing_u\right] \\
+      &= \min\left[0.5 \cdot 206\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 12\,\mathrm{mm}\right] \\
+      &= 35\,\mathrm{mm}
+    \end{aligned}
+
+Verankerungslänge eines geraden Stabs   [SIA 262:2025, 5.2.5.6, (108)]
+    \begin{aligned}
+      l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing_u \cdot \left(\frac{\sigma_{su}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_u}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_u}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_u\right] \\
+      &= \max\left[50 \cdot 1.0 \cdot 12 \cdot \left(\frac{884}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{12}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 12}{35}\right)^{1/2};\ 10 \cdot 12\right] \\
+      &= 960\,\mathrm{mm} \quad \left(\varnothing_u\ \text{in}\ \mathrm{mm},\ \sigma_{su}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+    \end{aligned}
+
+Mit Haken am Ende: 15 Durchmesser kürzer   [SIA 262:2025, 5.2.5.8]
+    \begin{aligned}
+      l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing_u;\ 10 \cdot \varnothing_u\right] \\
+      &= \max\left[960\,\mathrm{mm} - 15 \cdot 12\,\mathrm{mm};\ 10 \cdot 12\,\mathrm{mm}\right] \\
+      &= 780\,\mathrm{mm}
+    \end{aligned}
+
+Von der Stirne bis hinter die Aufhängung   [nach Vorgabe]
+    l_u = 2 \cdot e_h - c = 2 \cdot 65\,\mathrm{mm} - 35\,\mathrm{mm} = 95\,\mathrm{mm}
+
+Nötige Länge gegen Länge der Stäbe
+    l_{b,h} = 780\,\mathrm{mm} \quad > \quad l_u = 95\,\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{lu,\text{Volle Last}} = \frac{l_u}{l_{b,h}} = \frac{95\,\mathrm{mm}}{780\,\mathrm{mm}} = 0.12 \quad \Rightarrow \quad \text{NICHT erfüllt}
+
+Ausgeklinktes Auflager: Zu lange Nase
+-------------------------------------
+
+Höhe des Trägers hinter der Ausklinkung
+    h_T = 650\,\mathrm{mm}
+
+Breite des Trägers und der Nase
+    b = 300\,\mathrm{mm}
+
+Höhe der Nase
+    h = 350\,\mathrm{mm}
+
+Länge der Nase
+    l_N = 500\,\mathrm{mm}
+
+Abstand des Lagers von der Ausklinkung
+    a_c = 400\,\mathrm{mm}
+
+Länge der Lagerplatte, längs des Trägers
+    l_P = 100\,\mathrm{mm}
+
+Breite der Lagerplatte, quer zum Träger
+    b_P = 200\,\mathrm{mm}
+
+Stäbe des Zugbands
+    n = 4
+
+Durchmesser der Stäbe des Zugbands
+    \varnothing = 14\,\mathrm{mm}
+
+Überdeckung aller Stäbe
+    c = 35\,\mathrm{mm}
+
+Länge der Stäbe im Träger, ab der Ausklinkung
+    l_S = 650\,\mathrm{mm}
+
+Bügel der Aufhängung
+    n_h = 4
+
+Durchmesser der Bügel
+    \varnothing_h = 10\,\mathrm{mm}
+
+Abstand des ersten Bügels von der Ausklinkung
+    e_1 = 40\,\mathrm{mm}
+
+Abstand der Bügel unter sich
+    s_h = 50\,\mathrm{mm}
+
+Stäbe unten im Träger, bis zur Stirne
+    n_u = 3
+
+Durchmesser der Stäbe unten im Träger
+    \varnothing_u = 16\,\mathrm{mm}
+
+Form
+----
+
+Ein Träger von 650 mm Höhe liegt mit einer Nase auf, 350 mm hoch und 500 mm lang. V ist die
+Auflagerkraft, positiv, wenn er aufliegt; N wirkt waagrecht am Lager.
+
+Höhe vom Zugband bis zur Oberfläche
+    d = h - c - \frac{\varnothing}{2} = 350\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 308\,\mathrm{mm}
+
+Von der Ausklinkung bis zur Mitte der Aufhängung
+    e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2} = 40\,\mathrm{mm} + \frac{\left(4 - 1\right) \cdot 50\,\mathrm{mm}}{2} = 115\,\mathrm{mm}
+[*] Annahme: Die Auflagerkraft geht in einer schrägen Strebe nach oben zur Aufhängung, unten in der
+Nase hält sie das Zugband.
+[*] Annahme: Die Bügel der Aufhängung tragen die ganze Auflagerkraft; hinter ihnen steht die Strebe
+im Träger unter 45°.
+[*] Annahme: N zählt in beiden Richtungen als Zug an der Nase.
+[*] Annahme: Das Zugband hat mässigen Verbund, die Stäbe unten im Träger guten.
+
+Nicht geprüft
+-------------
+
+Der Träger hinter der Aufhängung: Biegung und Querkraft, und ob seine Bügel eine Strebe unter 45°
+erlauben.
+
+Wie die Bügel oben und unten verankert sind: sie umfassen dort Stäbe.
+
+Die liegenden Bügel in der Nase, welche die Strebe zusammenhalten: üblich ist zusammen mindestens
+ein Viertel des Zugbands.
+
+Die Rissbreite in der Ecke der Ausklinkung. Schräge Stäbe dort helfen, zählen hier aber nicht.
+
+Das Abplatzen der Ecke hinter der Lagerplatte, das Lager selbst und eine Kraft quer zum Träger.
+
+Ermüdung, Erdbeben und Brand.
+
+Druck an der Lagerplatte
+------------------------
+
+Druck an der Lagerplatte – Volle Last
+-------------------------------------
+
+Festigkeit an der Lagerplatte: das Zugband quert den Druck rechtwinklig   [SIA 262:2025, 4.2.1.7]
+    f_{c,L} = 0.8 \cdot f_{cd} = 0.8 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+
+Was der Beton an der Lagerplatte trägt
+    F_{Rd} = l_P \cdot b_P \cdot f_{c,L} = 100\,\mathrm{mm} \cdot 200\,\mathrm{mm} \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} = 320\,\mathrm{kN}
+
+Last gegen Widerstand
+    F_{Ed} = 120\,\mathrm{kN} \quad \le \quad F_{Rd} = 320\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{N,\text{Volle Last}} = \frac{F_{Rd}}{F_{Ed}} = \frac{320\,\mathrm{kN}}{120\,\mathrm{kN}} = 2.67 \quad \Rightarrow \quad \text{erfüllt}
+
+Schräge Strebe
+--------------
+
+Schräge Strebe – Volle Last
+---------------------------
+
+Festigkeit der Strebe: Bewehrung quert sie schief   [SIA 262:2025, 4.2.1.7]
+    f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+
+Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung   [nach Vorgabe]
+    \begin{aligned}
+      a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+      &= 400\,\mathrm{mm} + 115\,\mathrm{mm} + \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \frac{0\,\mathrm{kN}}{120\,\mathrm{kN}} \\
+      &= 515\,\mathrm{mm}
+    \end{aligned}
+
+So hoch drückt sie am anderen Ende waagrecht   [nach Vorgabe]
+    \begin{aligned}
+      y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+      &= 308\,\mathrm{mm} - \sqrt{\left(308\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 120\,\mathrm{kN} \cdot 515\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+      &= 68.4\,\mathrm{mm}
+    \end{aligned}
+
+Hebelarm der inneren Kräfte   [nach Vorgabe]
+    z = d - \frac{y}{2} = 308\,\mathrm{mm} - \frac{68.4\,\mathrm{mm}}{2} = 273.8\,\mathrm{mm}
+
+Winkel der Strebe gegen die Waagrechte
+    \theta = \arctan\left[\frac{z}{a}\right] = \arctan\left[\frac{273.8\,\mathrm{mm}}{515\,\mathrm{mm}}\right] = 28{}^{\circ}
+[i] Hinweis: Die Strebe liegt flacher als 45°: das ist ein Kragarm, mit Biegung und Querkraft zu
+rechnen.
+
+Zugband
+-------
+
+Zugband – Volle Last
+--------------------
+
+Festigkeit der Strebe: Bewehrung quert sie schief   [SIA 262:2025, 4.2.1.7]
+    f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+
+Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung   [nach Vorgabe]
+    \begin{aligned}
+      a &= a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}} \\
+      &= 400\,\mathrm{mm} + 115\,\mathrm{mm} + \left(350\,\mathrm{mm} - 308\,\mathrm{mm}\right) \cdot \frac{0\,\mathrm{kN}}{120\,\mathrm{kN}} \\
+      &= 515\,\mathrm{mm}
+    \end{aligned}
+
+So hoch drückt sie am anderen Ende waagrecht   [nach Vorgabe]
+    \begin{aligned}
+      y &= d - \sqrt{\left(d\right)^{2} - \frac{2 \cdot F_{Ed} \cdot a}{b \cdot f_{c,S}}} \\
+      &= 308\,\mathrm{mm} - \sqrt{\left(308\,\mathrm{mm}\right)^{2} - \frac{2 \cdot 120\,\mathrm{kN} \cdot 515\,\mathrm{mm}}{300\,\mathrm{mm} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+      &= 68.4\,\mathrm{mm}
+    \end{aligned}
+
+Hebelarm der inneren Kräfte   [nach Vorgabe]
+    z = d - \frac{y}{2} = 308\,\mathrm{mm} - \frac{68.4\,\mathrm{mm}}{2} = 273.8\,\mathrm{mm}
+
+Zug im Zugband, dazu die Kraft längs   [nach Vorgabe]
+    \begin{aligned}
+      T_{Ed} &= F_{Ed} \cdot \max\left[\frac{a}{z};\ 0.4\right] + H_{Ed} \\
+      &= 120\,\mathrm{kN} \cdot \max\left[\frac{515\,\mathrm{mm}}{273.8\,\mathrm{mm}};\ 0.4\right] + 0\,\mathrm{kN} \\
+      &= 225.7\,\mathrm{kN}
+    \end{aligned}
+
+Querschnitt des Zugbands
+    A_s = n \cdot \frac{\pi \cdot \left(\varnothing\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+
+Was die Stäbe halten
+    T_{Rd} = A_s \cdot f_{yd} = 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 267.7\,\mathrm{kN}
+
+Zug gegen Widerstand der Stäbe
+    T_{Ed} = 225.7\,\mathrm{kN} \quad \le \quad T_{Rd} = 267.7\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{T,\text{Volle Last}} = \frac{T_{Rd}}{T_{Ed}} = \frac{267.7\,\mathrm{kN}}{225.7\,\mathrm{kN}} = 1.19 \quad \Rightarrow \quad \text{erfüllt}
+
+Verankerung des Zugbands
+------------------------
+
+Verankerung des Zugbands – Volle Last
+-------------------------------------
+
+Zug im Zugband, wie dort hergeleitet
+    T_{Ed} = 225.7\,\mathrm{kN}
+
+Stahlspannung im Zugband
+    \sigma_{sd} = \frac{T_{Ed}}{A_s} = \frac{225.7\,\mathrm{kN}}{616\,\mathrm{mm}^{2}} = 367\,\mathrm{N}/\mathrm{mm}^{2}
+
+Lichter Abstand der Stäbe
+    c_s = \frac{b - 2 \cdot c - n \cdot \varnothing}{n - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 4 \cdot 14\,\mathrm{mm}}{4 - 1} = 58\,\mathrm{mm}
+
+Rechnerische Überdeckung   [SIA 262:2025, 5.2.5.3, (105)]
+    \begin{aligned}
+      c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+      &= \min\left[0.5 \cdot 58\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 14\,\mathrm{mm}\right] \\
+      &= 29\,\mathrm{mm}
+    \end{aligned}
+
+Verankerungslänge eines geraden Stabs   [SIA 262:2025, 5.2.5.6, (108)]
+    \begin{aligned}
+      l_{bd} &= \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+      &= \max\left[50 \cdot 1.2 \cdot 14 \cdot \left(\frac{367}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{14}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 14}{29}\right)^{1/2};\ 10 \cdot 14\right] \\
+      &= 448\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+    \end{aligned}
+
+Mit Haken am Ende: 15 Durchmesser kürzer   [SIA 262:2025, 5.2.5.8]
+    \begin{aligned}
+      l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+      &= \max\left[448\,\mathrm{mm} - 15 \cdot 14\,\mathrm{mm};\ 10 \cdot 14\,\mathrm{mm}\right] \\
+      &= 238\,\mathrm{mm}
+    \end{aligned}
+
+In der Nase
+-----------
+
+Vom inneren Rand der Lagerplatte bis zum Ende der Stäbe   [nach Vorgabe]
+    l_{vorh} = l_N - a_c + \frac{l_P}{2} - c = 500\,\mathrm{mm} - 400\,\mathrm{mm} + \frac{100\,\mathrm{mm}}{2} - 35\,\mathrm{mm} = 115\,\mathrm{mm}
+
+Nötige Länge gegen Länge der Stäbe
+    l_{b,h} = 238\,\mathrm{mm} \quad > \quad l_{vorh} = 115\,\mathrm{mm}
+
+Im Träger
+---------
+
+Was hinter der Aufhängung bleibt   [nach Vorgabe]
+    l_T = l_S - 2 \cdot e_h = 650\,\mathrm{mm} - 2 \cdot 115\,\mathrm{mm} = 420\,\mathrm{mm}
+
+Nötige Länge gegen Länge der Stäbe
+    l_{bd} = 448\,\mathrm{mm} \quad > \quad l_T = 420\,\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{l,\text{Volle Last}} = \frac{l_{vorh}}{l_{b,h}} = \frac{115\,\mathrm{mm}}{238\,\mathrm{mm}} = 0.48 \quad \Rightarrow \quad \text{NICHT erfüllt}
+
+Aufhängebewehrung
+-----------------
+
+Aufhängebewehrung – Volle Last
+------------------------------
+
+Querschnitt der Bügel, je zwei Schenkel
+    A_{s,h} = 2 \cdot n_h \cdot \frac{\pi \cdot \left(\varnothing_h\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(10\,\mathrm{mm}\right)^{2}}{4} = 628\,\mathrm{mm}^{2}
+
+Was die Bügel aufhängen   [SIA 262:2025, 4.3.3.4.5]
+    F_{h,Rd} = A_{s,h} \cdot f_{yd} = 628\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 273.2\,\mathrm{kN}
+
+Auflagerkraft gegen Widerstand der Bügel
+    F_{Ed} = 120\,\mathrm{kN} \quad \le \quad F_{h,Rd} = 273.2\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Fh,\text{Volle Last}} = \frac{F_{h,Rd}}{F_{Ed}} = \frac{273.2\,\mathrm{kN}}{120\,\mathrm{kN}} = 2.28 \quad \Rightarrow \quad \text{erfüllt}
+
+Stäbe unten im Träger
+---------------------
+
+Stäbe unten im Träger – Volle Last
+----------------------------------
+
+Zug in den Stäben unten, die Strebe im Träger unter 45°   [nach Vorgabe]
+    T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 120\,\mathrm{kN} \cdot \cot 45^{\circ} = 120\,\mathrm{kN}
+
+Querschnitt der Stäbe unten
+    A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 3 \cdot \frac{\pi \cdot \left(16\,\mathrm{mm}\right)^{2}}{4} = 603\,\mathrm{mm}^{2}
+
+Was die Stäbe halten
+    T_{u,Rd} = A_{s,u} \cdot f_{yd} = 603\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 262.3\,\mathrm{kN}
+
+Zug gegen Widerstand der Stäbe
+    T_{u,Ed} = 120\,\mathrm{kN} \quad \le \quad T_{u,Rd} = 262.3\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Tu,\text{Volle Last}} = \frac{T_{u,Rd}}{T_{u,Ed}} = \frac{262.3\,\mathrm{kN}}{120\,\mathrm{kN}} = 2.19 \quad \Rightarrow \quad \text{erfüllt}
+
+Verankerung der Stäbe unten
+---------------------------
+
+Verankerung der Stäbe unten – Volle Last
+----------------------------------------
+
+Zug in den Stäben unten, die Strebe im Träger unter 45°   [nach Vorgabe]
+    T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ} = 120\,\mathrm{kN} \cdot \cot 45^{\circ} = 120\,\mathrm{kN}
+
+Querschnitt der Stäbe unten
+    A_{s,u} = n_u \cdot \frac{\pi \cdot \left(\varnothing_u\right)^{2}}{4} = 3 \cdot \frac{\pi \cdot \left(16\,\mathrm{mm}\right)^{2}}{4} = 603\,\mathrm{mm}^{2}
+
+Stahlspannung in den Stäben unten
+    \sigma_{su} = \frac{T_{u,Ed}}{A_{s,u}} = \frac{120\,\mathrm{kN}}{603\,\mathrm{mm}^{2}} = 199\,\mathrm{N}/\mathrm{mm}^{2}
+
+Lichter Abstand der Stäbe
+    c_s = \frac{b - 2 \cdot c - n_u \cdot \varnothing_u}{n_u - 1} = \frac{300\,\mathrm{mm} - 2 \cdot 35\,\mathrm{mm} - 3 \cdot 16\,\mathrm{mm}}{3 - 1} = 91\,\mathrm{mm}
+
+Rechnerische Überdeckung   [SIA 262:2025, 5.2.5.3, (105)]
+    \begin{aligned}
+      c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing_u\right] \\
+      &= \min\left[0.5 \cdot 91\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 16\,\mathrm{mm}\right] \\
+      &= 35\,\mathrm{mm}
+    \end{aligned}
+
+Verankerungslänge eines geraden Stabs   [SIA 262:2025, 5.2.5.6, (108)]
+    \begin{aligned}
+      l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing_u \cdot \left(\frac{\sigma_{su}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing_u}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing_u}{c_d}\right)^{1/2};\ 10 \cdot \varnothing_u\right] \\
+      &= \max\left[50 \cdot 1.0 \cdot 16 \cdot \left(\frac{199}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{16}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 16}{35}\right)^{1/2};\ 10 \cdot 16\right] \\
+      &= 174\,\mathrm{mm} \quad \left(\varnothing_u\ \text{in}\ \mathrm{mm},\ \sigma_{su}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+    \end{aligned}
+
+Mit Haken am Ende: 15 Durchmesser kürzer   [SIA 262:2025, 5.2.5.8]
+    \begin{aligned}
+      l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing_u;\ 10 \cdot \varnothing_u\right] \\
+      &= \max\left[174\,\mathrm{mm} - 15 \cdot 16\,\mathrm{mm};\ 10 \cdot 16\,\mathrm{mm}\right] \\
+      &= 160\,\mathrm{mm}
+    \end{aligned}
+
+Von der Stirne bis hinter die Aufhängung   [nach Vorgabe]
+    l_u = 2 \cdot e_h - c = 2 \cdot 115\,\mathrm{mm} - 35\,\mathrm{mm} = 195\,\mathrm{mm}
+
+Nötige Länge gegen Länge der Stäbe
+    l_{b,h} = 160\,\mathrm{mm} \quad \le \quad l_u = 195\,\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{lu,\text{Volle Last}} = \frac{l_u}{l_{b,h}} = \frac{195\,\mathrm{mm}}{160\,\mathrm{mm}} = 1.22 \quad \Rightarrow \quad \text{erfüllt}
+
 Mauerwerk: Wand aus Kalksandstein
 ---------------------------------
 
@@ -69534,6 +70599,9 @@ Widerstand der Anker im Streifen gegen Zug   [nach Vorgabe]
 Höhe vom Zugband bis unten
     d = h - c - \frac{\varnothing}{2}
 
+Von der Ausklinkung bis zur Mitte der Aufhängung
+    e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2}
+
 Abscheren der Schrauben
 -----------------------
 
@@ -70329,6 +71397,9 @@ Ihre Breite: im Knoten breitet sie sich 1 : 2 aus   [nach Vorgabe]
 Was die Strebe trägt   [SIA 262:2025, 4.2.1.7]
     D_{Rd} = w_S \cdot b_S \cdot f_{c,S}
 
+Hebelarm der Auflagerkraft bis zur Mitte der Aufhängung   [nach Vorgabe]
+    a = a_c + e_h + \left(h - d\right) \cdot \frac{H_{Ed}}{F_{Ed}}
+
 Zugband
 -------
 
@@ -70355,6 +71426,30 @@ Verankerungslänge eines geraden Stabs   [SIA 262:2025, 5.2.5.6, (108)]
 
 Vom inneren Rand der Lagerplatte bis zum Ende der Stäbe   [nach Vorgabe]
     l_{vorh} = l_K - a_c + \frac{l_P}{2} - c
+
+Was hinter der Aufhängung bleibt   [nach Vorgabe]
+    l_T = l_S - 2 \cdot e_h
+
+Aufhängebewehrung
+-----------------
+
+Querschnitt der Bügel, je zwei Schenkel
+    A_{s,h} = 2 \cdot n_h \cdot \frac{\pi \cdot \left(\varnothing_h\right)^{2}}{4}
+
+Was die Bügel aufhängen   [SIA 262:2025, 4.3.3.4.5]
+    F_{h,Rd} = A_{s,h} \cdot f_{yd}
+
+Stäbe unten im Träger
+---------------------
+
+Zug in den Stäben unten, die Strebe im Träger unter 45°   [nach Vorgabe]
+    T_{u,Ed} = F_{Ed} \cdot \cot 45^{\circ}
+
+Verankerung der Stäbe unten
+---------------------------
+
+Von der Stirne bis hinter die Aufhängung   [nach Vorgabe]
+    l_u = 2 \cdot e_h - c
 
 Mauerwerk
 ---------
@@ -74375,6 +75470,82 @@ Was wo wirkt
 [i] Hinweis: Schräge Strebe – Volle Last, Zugband – Volle Last, Verankerung des Zugbands – Volle
 Last: Zu niedrig oder zu schmal: die Strebe findet kein Gleichgewicht.
 
+Hoher Träger, gerade Stäbe
+--------------------------
+
+Angaben zur Verbindung
+    h_T = 1200\,\mathrm{mm} \qquad h = 600\,\mathrm{mm} \qquad b = 400\,\mathrm{mm} \qquad a_c = 150\,\mathrm{mm} \qquad n = 5 \qquad \varnothing = 16\,\mathrm{mm} \qquad n_h = 6 \qquad \varnothing_h = 12\,\mathrm{mm}
+
+Was wo wirkt
+    Kombination   F_{Ed}\ [\mathrm{kN}]  H_{Ed}\ [\mathrm{kN}]  T_{Ed}\ [\mathrm{kN}]
+    ------------  ---------------------  ---------------------  ---------------------
+    Volle Last                    420.0                   60.0                  427.8
+    Wind hebt ab                  -15.0                   20.0                    0.0
+
+    Nachweis                     Bezeichnung                      Widerstand                     Einwirkung  \alpha_{eff}
+    ---------------------------  ------------  -----------------------------  -----------------------------  ------------
+    Druck an der Lagerplatte     Wind hebt ab                              –                              –             –
+    Schräge Strebe               Volle Last      D_{Rd} = 879.4\,\mathrm{kN}    D_{Ed} = 558.3\,\mathrm{kN}          1.58
+    Zugband                      Volle Last      T_{Rd} = 437.1\,\mathrm{kN}    T_{Ed} = 427.8\,\mathrm{kN}          1.02
+    Verankerung des Zugbands     Volle Last           l_T = 610\,\mathrm{mm}      l_{bd} = 690\,\mathrm{mm}          0.88
+    Aufhängebewehrung            Volle Last    F_{h,Rd} = 590.1\,\mathrm{kN}    F_{Ed} = 420.0\,\mathrm{kN}          1.40
+    Stäbe unten im Träger        Volle Last    T_{u,Rd} = 683.0\,\mathrm{kN}  T_{u,Ed} = 420.0\,\mathrm{kN}          1.63
+    Verankerung der Stäbe unten  Volle Last           l_u = 555\,\mathrm{mm}      l_{bd} = 449\,\mathrm{mm}          1.24
+[i] Hinweis: Druck an der Lagerplatte – Wind hebt ab: Die Last hebt ab: das ist hier nicht geprüft.
+[!] Warnung: Verankerung des Zugbands – Volle Last: nicht erfüllt. Massgebend: im Träger.
+
+Zu schwache Nase
+----------------
+
+Angaben zur Verbindung
+    h_T = 650\,\mathrm{mm} \qquad h = 350\,\mathrm{mm} \qquad b = 300\,\mathrm{mm} \qquad a_c = 100\,\mathrm{mm} \qquad n = 9 \qquad \varnothing = 10\,\mathrm{mm} \qquad n_h = 2 \qquad \varnothing_h = 8\,\mathrm{mm}
+
+Was wo wirkt
+    Kombination  F_{Ed}\ [\mathrm{kN}]  H_{Ed}\ [\mathrm{kN}]  T_{Ed}\ [\mathrm{kN}]
+    -----------  ---------------------  ---------------------  ---------------------
+    Volle Last                   200.0                   60.0                  181.4
+
+    Nachweis                     Bezeichnung                    Widerstand                     Einwirkung  \alpha_{eff}
+    ---------------------------  -----------  ----------------------------  -----------------------------  ------------
+    Druck an der Lagerplatte     Volle Last    F_{Rd} = 160.0\,\mathrm{kN}    F_{Ed} = 200.0\,\mathrm{kN}          0.80
+    Schräge Strebe               Volle Last    D_{Rd} = 251.5\,\mathrm{kN}    D_{Ed} = 234.0\,\mathrm{kN}          1.07
+    Zugband                      Volle Last    T_{Rd} = 307.3\,\mathrm{kN}    T_{Ed} = 181.4\,\mathrm{kN}          1.69
+    Verankerung des Zugbands     Volle Last          l_T = 70\,\mathrm{mm}      l_{bd} = 258\,\mathrm{mm}          0.27
+    Aufhängebewehrung            Volle Last   F_{h,Rd} = 87.4\,\mathrm{kN}    F_{Ed} = 200.0\,\mathrm{kN}          0.44
+    Stäbe unten im Träger        Volle Last   T_{u,Rd} = 98.3\,\mathrm{kN}  T_{u,Ed} = 200.0\,\mathrm{kN}          0.49
+    Verankerung der Stäbe unten  Volle Last          l_u = 95\,\mathrm{mm}     l_{b,h} = 780\,\mathrm{mm}          0.12
+[i] Hinweis: 9 Stäbe ⌀10 liegen dicht: zwischen ihnen sind 17 mm frei, es sollen mindestens 20 mm
+sein (SIA 262:2025, 5.2.3.2).
+[!] Warnung: Druck an der Lagerplatte – Volle Last: nicht erfüllt.
+[!] Warnung: Verankerung des Zugbands – Volle Last: nicht erfüllt. Massgebend: im Träger.
+[!] Warnung: Aufhängebewehrung – Volle Last: nicht erfüllt.
+[!] Warnung: Stäbe unten im Träger – Volle Last: nicht erfüllt.
+[!] Warnung: Verankerung der Stäbe unten – Volle Last: nicht erfüllt.
+
+Zu lange Nase
+-------------
+
+Angaben zur Verbindung
+    h_T = 650\,\mathrm{mm} \qquad h = 350\,\mathrm{mm} \qquad b = 300\,\mathrm{mm} \qquad a_c = 400\,\mathrm{mm} \qquad n = 4 \qquad \varnothing = 14\,\mathrm{mm} \qquad n_h = 4 \qquad \varnothing_h = 10\,\mathrm{mm}
+
+Was wo wirkt
+    Kombination  F_{Ed}\ [\mathrm{kN}]  H_{Ed}\ [\mathrm{kN}]  T_{Ed}\ [\mathrm{kN}]
+    -----------  ---------------------  ---------------------  ---------------------
+    Volle Last                   120.0                    0.0                  225.7
+
+    Nachweis                     Bezeichnung                     Widerstand                     Einwirkung  \alpha_{eff}
+    ---------------------------  -----------  -----------------------------  -----------------------------  ------------
+    Druck an der Lagerplatte     Volle Last     F_{Rd} = 320.0\,\mathrm{kN}    F_{Ed} = 120.0\,\mathrm{kN}          2.67
+    Schräge Strebe               Volle Last                               –                              –             –
+    Zugband                      Volle Last     T_{Rd} = 267.7\,\mathrm{kN}    T_{Ed} = 225.7\,\mathrm{kN}          1.19
+    Verankerung des Zugbands     Volle Last     l_{vorh} = 115\,\mathrm{mm}     l_{b,h} = 238\,\mathrm{mm}          0.48
+    Aufhängebewehrung            Volle Last   F_{h,Rd} = 273.2\,\mathrm{kN}    F_{Ed} = 120.0\,\mathrm{kN}          2.28
+    Stäbe unten im Träger        Volle Last   T_{u,Rd} = 262.3\,\mathrm{kN}  T_{u,Ed} = 120.0\,\mathrm{kN}          2.19
+    Verankerung der Stäbe unten  Volle Last          l_u = 195\,\mathrm{mm}     l_{b,h} = 160\,\mathrm{mm}          1.22
+[i] Hinweis: Schräge Strebe – Volle Last: Die Strebe liegt flacher als 45°: das ist ein Kragarm, mit
+Biegung und Querkraft zu rechnen.
+[!] Warnung: Verankerung des Zugbands – Volle Last: nicht erfüllt. Massgebend: in der Nase.
+
 Wand aus Kalksandstein
 ----------------------
 
@@ -75865,6 +77036,8 @@ Fussplatte vor: b_p muss mindestens 140 mm sein → nichts zu rechnen.
 muss mehr als 94 mm sein → nichts zu rechnen.
 [!] Warnung: Verbindung 'Last vor der Konsole': Die Lagerplatte steht vorn über die Konsole vor: l_K
 muss mindestens 335 mm sein → nichts zu rechnen.
+[!] Warnung: Verbindung 'Zugband endet in den Bügeln': Das Zugband endet in der Aufhängung: l_S muss
+mehr als 230 mm sein → nichts zu rechnen.
 [!] Warnung: Setzung 'Ohne Schicht': noch keine Schicht – unter «Schichten» eine anlegen → kein
 Nachweis.
 [!] Warnung: Pfahl 'Mikropfahl, Versuch': die Schichten reichen nicht bis unter den Fuss → keine
@@ -78735,6 +79908,79 @@ Werte
     Erfüllungsgrad Schräge Strebe – Volle Last                                                \alpha_{D,\text{Volle Last}}                                                 0.00            berechnet
     Erfüllungsgrad Zugband – Volle Last                                                       \alpha_{T,\text{Volle Last}}                                                 0.00            berechnet
     Erfüllungsgrad Verankerung des Zugbands – Volle Last                                      \alpha_{l,\text{Volle Last}}                                                 0.00            berechnet
+    Durchmesser der Stäbe des Zugbands                                                        \varnothing                                                                    16  mm        Vorgabe
+    Durchmesser der Bügel                                                                     \varnothing_h                                                                  12  mm        Vorgabe
+    Durchmesser der Stäbe unten im Träger                                                     \varnothing_u                                                                  20  mm        Vorgabe
+    Abstand des Lagers von der Ausklinkung                                                    a_c                                                                           150  mm        Vorgabe
+    Breite des Trägers und der Nase                                                           b                                                                             400  mm        Vorgabe
+    Breite der Lagerplatte, quer zum Träger                                                   b_P                                                                           300  mm        Vorgabe
+    Überdeckung aller Stäbe                                                                   c                                                                              35  mm        Vorgabe
+    Abstand des ersten Bügels von der Ausklinkung                                             e_1                                                                            45  mm        Vorgabe
+    Höhe der Nase                                                                             h                                                                             600  mm        Vorgabe
+    Höhe des Trägers hinter der Ausklinkung                                                   h_T                                                                          1200  mm        Vorgabe
+    Länge der Nase                                                                            l_N                                                                           700  mm        Vorgabe
+    Länge der Lagerplatte, längs des Trägers                                                  l_P                                                                           200  mm        Vorgabe
+    Länge der Stäbe im Träger, ab der Ausklinkung                                             l_S                                                                          1200  mm        Vorgabe
+    Stäbe des Zugbands                                                                        n                                                                               5            Vorgabe
+    Bügel der Aufhängung                                                                      n_h                                                                             6            Vorgabe
+    Stäbe unten im Träger, bis zur Stirne                                                     n_u                                                                             5            Vorgabe
+    Erfüllungsgrad Aufhängebewehrung – Volle Last                                             \alpha_{Fh,\text{Volle Last}}                                                1.40            berechnet
+    Erfüllungsgrad Druck an der Lagerplatte – Volle Last                                      \alpha_{N,\text{Volle Last}}                                                 2.29            berechnet
+    Erfüllungsgrad Druck an der Lagerplatte – Wind hebt ab                                    \alpha_{N,\text{Wind hebt ab}}                                               0.00            berechnet
+    Erfüllungsgrad Stäbe unten im Träger – Volle Last                                         \alpha_{Tu,\text{Volle Last}}                                                1.63            berechnet
+    Erfüllungsgrad Verankerung der Stäbe unten – Volle Last                                   \alpha_{lu,\text{Volle Last}}                                                1.24            berechnet
+    Erfüllungsgrad Schräge Strebe – Volle Last                                                \alpha_{D,\text{Volle Last}}                                                 1.58            berechnet
+    Erfüllungsgrad Zugband – Volle Last                                                       \alpha_{T,\text{Volle Last}}                                                 1.02            berechnet
+    Erfüllungsgrad Verankerung des Zugbands – Volle Last                                      \alpha_{l,\text{Volle Last}}                                                 0.88            berechnet
+    Abstand der Bügel unter sich                                                              s_h                                                                           100  mm        Vorgabe
+    Durchmesser der Stäbe des Zugbands                                                        \varnothing                                                                    10  mm        Vorgabe
+    Durchmesser der Bügel                                                                     \varnothing_h                                                                   8  mm        Vorgabe
+    Durchmesser der Stäbe unten im Träger                                                     \varnothing_u                                                                  12  mm        Vorgabe
+    Abstand des Lagers von der Ausklinkung                                                    a_c                                                                           100  mm        Vorgabe
+    Breite des Trägers und der Nase                                                           b                                                                             300  mm        Vorgabe
+    Breite der Lagerplatte, quer zum Träger                                                   b_P                                                                           100  mm        Vorgabe
+    Überdeckung aller Stäbe                                                                   c                                                                              35  mm        Vorgabe
+    Abstand des ersten Bügels von der Ausklinkung                                             e_1                                                                            40  mm        Vorgabe
+    Höhe der Nase                                                                             h                                                                             350  mm        Vorgabe
+    Höhe des Trägers hinter der Ausklinkung                                                   h_T                                                                           650  mm        Vorgabe
+    Länge der Nase                                                                            l_N                                                                           160  mm        Vorgabe
+    Länge der Lagerplatte, längs des Trägers                                                  l_P                                                                           100  mm        Vorgabe
+    Länge der Stäbe im Träger, ab der Ausklinkung                                             l_S                                                                           200  mm        Vorgabe
+    Stäbe des Zugbands                                                                        n                                                                               9            Vorgabe
+    Bügel der Aufhängung                                                                      n_h                                                                             2            Vorgabe
+    Stäbe unten im Träger, bis zur Stirne                                                     n_u                                                                             2            Vorgabe
+    Erfüllungsgrad Aufhängebewehrung – Volle Last                                             \alpha_{Fh,\text{Volle Last}}                                                0.44            berechnet
+    Erfüllungsgrad Druck an der Lagerplatte – Volle Last                                      \alpha_{N,\text{Volle Last}}                                                 0.80            berechnet
+    Erfüllungsgrad Stäbe unten im Träger – Volle Last                                         \alpha_{Tu,\text{Volle Last}}                                                0.49            berechnet
+    Erfüllungsgrad Verankerung der Stäbe unten – Volle Last                                   \alpha_{lu,\text{Volle Last}}                                                0.12            berechnet
+    Erfüllungsgrad Schräge Strebe – Volle Last                                                \alpha_{D,\text{Volle Last}}                                                 1.07            berechnet
+    Erfüllungsgrad Zugband – Volle Last                                                       \alpha_{T,\text{Volle Last}}                                                 1.69            berechnet
+    Erfüllungsgrad Verankerung des Zugbands – Volle Last                                      \alpha_{l,\text{Volle Last}}                                                 0.27            berechnet
+    Abstand der Bügel unter sich                                                              s_h                                                                            50  mm        Vorgabe
+    Durchmesser der Stäbe des Zugbands                                                        \varnothing                                                                    14  mm        Vorgabe
+    Durchmesser der Bügel                                                                     \varnothing_h                                                                  10  mm        Vorgabe
+    Durchmesser der Stäbe unten im Träger                                                     \varnothing_u                                                                  16  mm        Vorgabe
+    Abstand des Lagers von der Ausklinkung                                                    a_c                                                                           400  mm        Vorgabe
+    Breite des Trägers und der Nase                                                           b                                                                             300  mm        Vorgabe
+    Breite der Lagerplatte, quer zum Träger                                                   b_P                                                                           200  mm        Vorgabe
+    Überdeckung aller Stäbe                                                                   c                                                                              35  mm        Vorgabe
+    Abstand des ersten Bügels von der Ausklinkung                                             e_1                                                                            40  mm        Vorgabe
+    Höhe der Nase                                                                             h                                                                             350  mm        Vorgabe
+    Höhe des Trägers hinter der Ausklinkung                                                   h_T                                                                           650  mm        Vorgabe
+    Länge der Nase                                                                            l_N                                                                           500  mm        Vorgabe
+    Länge der Lagerplatte, längs des Trägers                                                  l_P                                                                           100  mm        Vorgabe
+    Länge der Stäbe im Träger, ab der Ausklinkung                                             l_S                                                                           650  mm        Vorgabe
+    Stäbe des Zugbands                                                                        n                                                                               4            Vorgabe
+    Bügel der Aufhängung                                                                      n_h                                                                             4            Vorgabe
+    Stäbe unten im Träger, bis zur Stirne                                                     n_u                                                                             3            Vorgabe
+    Erfüllungsgrad Aufhängebewehrung – Volle Last                                             \alpha_{Fh,\text{Volle Last}}                                                2.28            berechnet
+    Erfüllungsgrad Druck an der Lagerplatte – Volle Last                                      \alpha_{N,\text{Volle Last}}                                                 2.67            berechnet
+    Erfüllungsgrad Stäbe unten im Träger – Volle Last                                         \alpha_{Tu,\text{Volle Last}}                                                2.19            berechnet
+    Erfüllungsgrad Verankerung der Stäbe unten – Volle Last                                   \alpha_{lu,\text{Volle Last}}                                                1.22            berechnet
+    Erfüllungsgrad Schräge Strebe – Volle Last                                                \alpha_{D,\text{Volle Last}}                                                 0.00            berechnet
+    Erfüllungsgrad Zugband – Volle Last                                                       \alpha_{T,\text{Volle Last}}                                                 1.19            berechnet
+    Erfüllungsgrad Verankerung des Zugbands – Volle Last                                      \alpha_{l,\text{Volle Last}}                                                 0.48            berechnet
+    Abstand der Bügel unter sich                                                              s_h                                                                            50  mm        Vorgabe
     Dicke der Kehlnaht, auf jeder Seite des Stegs                                             a                                                                               4  mm        Vorgabe
     Randabstand in der Platte oben und unten                                                  e_1                                                                            40  mm        Vorgabe
     Randabstand in der Platte zur Seite                                                       e_2                                                                            40  mm        Vorgabe
