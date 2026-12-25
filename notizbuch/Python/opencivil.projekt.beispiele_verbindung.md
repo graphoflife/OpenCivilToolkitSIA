@@ -1,5 +1,5 @@
 ---
-erzeugt: 3fb39313c116
+erzeugt: d0619a8c5074
 art: modul
 tags: [modul]
 ---
@@ -37,8 +37,9 @@ Stäbe an Knotenblechen ([[opencivil.projekt.beispiele_verbindung#_knotenbleche|
 ([[opencivil.projekt.beispiele_verbindung#_schlitzbleche|_schlitzbleche]]), die Bleche aussen ([[opencivil.projekt.beispiele_verbindung#_aussenbleche|_aussenbleche]]), die
 Laschenstösse ([[opencivil.projekt.beispiele_verbindung#_laschenstoesse|_laschenstoesse]]), die gekreuzten Hölzer
 ([[opencivil.projekt.beispiele_verbindung#_gekreuzte|_gekreuzte]]), die Druckstösse ([[opencivil.projekt.beispiele_verbindung#_druckstoesse|_druckstoesse]]), die Versätze
-([[opencivil.projekt.beispiele_verbindung#_versaetze|_versaetze]]), die schrägen Schrauben ([[opencivil.projekt.beispiele_verbindung#_vollgewinde|_vollgewinde]]), die Stützenfüsse ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]) und die
-eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]).
+([[opencivil.projekt.beispiele_verbindung#_versaetze|_versaetze]]), die schrägen Schrauben ([[opencivil.projekt.beispiele_verbindung#_vollgewinde|_vollgewinde]]), die
+genagelten Lochbleche ([[opencivil.projekt.beispiele_verbindung#_lochbleche|_lochbleche]]), die Stützenfüsse
+([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]) und die eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]).
 
 ### _stirnplatten
 
@@ -171,6 +172,16 @@ Gekreuzte Schrauben nur nach der Norm, auch mit Zug: Reissen und Knicken
 bleiben offen. Schrauben, die alle ziehen, unter einer Last, die auch
 abhebt. Kurze in einem hohen Träger, der verstärkt ist und reisst, wo er es
 nicht ist. Und zu flache, die zu nah am Hirnholz halten.
+
+### _lochbleche
+
+```python
+def _lochbleche(p: Projekt, eiche: str) -> None
+```
+
+Ein Balken zwischen Lochblechen, deren Nägel fast bis zum Rand reichen.
+Derselbe in Eiche: ohne Vorbohrung geht es nicht, vorgebohrt schon. Und
+kurze Nägel in einem dünnen Blech unter Zug, schräg belastet.
 
 ### _stuetzenfuesse
 

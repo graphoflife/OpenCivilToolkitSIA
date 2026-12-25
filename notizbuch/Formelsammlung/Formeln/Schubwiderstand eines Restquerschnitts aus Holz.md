@@ -1,5 +1,5 @@
 ---
-erzeugt: 089ade5a7fb9
+erzeugt: 77ab3422f96f
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 4.2.5.1, (23)"
@@ -19,7 +19,7 @@ $$
 | --- | --- | --- | --- |
 | $\eta_w$ | Beiwert der Holzfeuchte | – | Vorgabe |
 | $f_{v,d}$ | Bemessungswert der Schubfestigkeit | N/mm² | Vorgabe |
-| $A_{net}$ | – | mm² | [[Restquerschnitt eines Holzes mit Schlitzblechen]] |
+| $A_{net}$ | – | mm² | [[Restquerschnitt eines Holzes mit Schlitzblechen]], [[Querschnitt eines genagelten Holzes]] |
 
 ## Beispiel
 

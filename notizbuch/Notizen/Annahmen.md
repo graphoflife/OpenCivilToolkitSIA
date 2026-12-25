@@ -1884,6 +1884,22 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     vom beanspruchten Rand weg ist, in beiden Hölzern.
   - **V und N greifen in der Fuge an,** in der Mitte der Schrauben. Das Verdrehen
     des Hauptträgers prüft die App nicht, und sie sagt es.
+- Die genagelten Lochbleche, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Die Blöcke, die ausreissen:** SIA 265:2012 nennt den Nachweis nicht für
+    Nägel. Gerechnet ist wie im Anhang A der EN 1995-1-1, aus dem Gedächtnis und
+    ohne den Text: auf jeder Seite ein Block, der hinten auf Zug hält oder am
+    Boden und an den Flanken auf Abscheren; das Grössere zählt.
+  - **Wie tief der Block reicht,** ist höchstens 0.4 der Einschlagtiefe und
+    höchstens 1.16 · √(M_u / (f_h · d)). Das gilt für ein dünnes Blech und ist
+    für ein dickeres auf der sicheren Seite.
+  - **Die Lochleibung im Blech** gilt nach SIA 263 auch für Bleche unter 3 mm.
+    Die Norm für kaltgeformte Bleche fehlt.
+  - **Wirksame Dicke des Lochblechs:** t · (1 − d_0/a_L), also als wären die Löcher
+    gleichmässig verteilt. Der Riss durch die Löcher ist eigens gerechnet.
+  - **Die üblichen Abstände** sind die kleinsten der Norm, a_1 und a_2 auf 20 mm
+    aufgerundet, die übrigen auf 5 mm.
+  - **Beide Nägel einer Stelle** tragen gleich viel, und jedes Blech bekommt die
+    Hälfte.
 - Der Stützenfuss, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Welche Fläche drückt:** Flansche und Steg, ringsum um
     c = t · √(f_yd / (3 · f)) breiter, höchstens bis an den Rand der Platte.

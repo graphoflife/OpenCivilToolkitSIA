@@ -1106,7 +1106,8 @@ man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
 gibt es das Fahnenblech, die kurze Stirnplatte, den Winkelanschluss, den Stab
 an einem Knotenblech, den geschweissten Rahmenknoten, den Trägerstoss und den
 Stützenstoss mit Laschen (Stahl–Stahl), das
-Schlitzblech mit Stabdübeln und die Bleche aussen mit Bolzen (Stahl–Holz), den
+Schlitzblech mit Stabdübeln, die Bleche aussen mit Bolzen und die genagelten
+Lochbleche (Stahl–Holz), den
 Laschenstoss, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
 Trägerauflager, den Versatz und den Nebenträger mit schrägen Schrauben (Holz–Holz), den Stützenfuss, gelenkig und eingespannt
 (Stahl–Beton), die Holzstütze und die Schwelle auf Beton (Holz–Beton), die Betonierfuge und den Bewehrungsanschluss (Beton–Beton).
@@ -1172,6 +1173,12 @@ Die Bleche aussen nach SIA 265:2012 und SIA 263:2013: ein Holz zwischen zwei
 gleichen Blechen, mit Bolzen M12 bis M24 in 4.6, 8.8 oder 10.9. Kräfte, Abstände
 und Nachweise sind die des Schlitzblechs. Bolzen haben Spiel im Loch: die
 Herleitung sagt, um wie viel die Verschiebung dadurch grösser wird.
+
+Die Lochbleche nach SIA 265:2012 und SIA 263:2013: ein Holz zwischen zwei dünnen
+Blechen, von beiden Seiten mit Rillennägeln ⌀ 4 oder ⌀ 6 genagelt, mit oder ohne
+Vorbohrung. Nachgewiesen sind die Nägel, das Holz samt den Blöcken, die mit den
+Nägeln ausreissen, der Querzug und die Bleche mit allen ihren Löchern. Das Knicken
+der Bleche unter Druck bleibt offen.
 
 Der Laschenstoss nach SIA 265:2012: ein Stab, in der Länge gestossen, mit zwei
 Laschen aus Holz und Bolzen durch alle drei. V, N und M gelten in der Mitte des

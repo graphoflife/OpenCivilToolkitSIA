@@ -62,6 +62,22 @@ REFERENZ_SCHUB = "SIA 263:2013, 5.1.4.1"
 #: Unter dieser Kraft oder diesem Moment wirkt nichts, N und Nm.
 NICHTS = 1e-6
 
+#: Darunter steht eine Kraft je Verbindungsmittel oder ein Moment mit einer Stelle mehr da, N und Nm.
+KLEINE_KRAFT, KLEINES_MOMENT = 3e3, 1e3
+
+
+def kraftstellen(si: float) -> int:
+    """
+    Wie viele Stellen eine Kraft je Verbindungsmittel in kN braucht: ein Nagel
+    trägt 0.75 kN, und mit 0.8 ginge die nächste Formel nicht mehr auf.
+    """
+    return 2 if NICHTS < abs(si) < KLEINE_KRAFT else 1
+
+
+def momentstellen(si: float) -> int:
+    """Dasselbe für ein Moment in kNm."""
+    return 3 if NICHTS < abs(si) < KLEINES_MOMENT else 2
+
 
 class Ausnuetzung(NamedTuple):
     """Ein Ort und was dort gegeneinander steht."""
@@ -194,7 +210,7 @@ def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, bild: Schraubenbild
     n = w.zahl("n", "n", bild.anzahl, stellen=0)
     N = w.kraft("N_Ed", "N_{Ed}", abs(s.N))
     V = w.kraft("V_Ed", "V_{Ed}", abs(s.V))
-    M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=2)
+    M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=momentstellen(s.M))
     I_p = w.flaeche("I_p", r"\Sigma r^{2}", I)
     heraus = []
     for achse, kraft, arm, titel, wert in (
@@ -202,7 +218,7 @@ def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, bild: Schraubenbild
              T("Anteil längs des Stabs, aus N und M"), k.F_x),
             ("z", V, abs(k.x), T("Lotrechter Anteil, aus V und M") if quer else
              T("Anteil quer zum Stab, aus V und M"), k.F_z)):
-        F = w.kraft(f"F_{achse}", f"F_{{{achse},Ed}}", abs(wert))
+        F = w.kraft(f"F_{achse}", f"F_{{{achse},Ed}}", abs(wert), stellen=kraftstellen(wert))
         r = w.laenge(f"r_{achse}", "r_z" if achse == "x" else "r_x", arm)
         # In einer anderen Schraube als der am stärksten belasteten kann M entlasten.
         aus_M = M.groesse.si * arm / I if M.groesse.si > NICHTS else 0.0
@@ -355,11 +371,14 @@ class Lochriss(Verbindungsnachweis):
             p.formel(R, r"\frac{0.9 \cdot @f \cdot @A}{@g}", {"f": f_u, "A": A_t, "g": g},
                      titel=titel, referenz=REFERENZ_NETTOZUG, name="Zug im Nettoquerschnitt")
             return R
-        l_v = w.laenge(f"l_v_{i}", rf"l_{{v,{i}}}", r.schub.laenge)
-        A_v = w.flaeche(f"A_v_{i}", rf"A_{{v,{i}}}", r.schub.laenge * blech.t)
-        p.formel(A_v, r"@l \cdot @t", {"l": l_v, "t": t},
-                 titel=T("{blech}: Scherfläche, ohne Abzug der Löcher", blech=blech.name),
-                 name="Bruttofläche einer Scherlinie")
+        if r.schub.loecher:
+            A_v = netto(r.schub, "v")
+        else:
+            l_v = w.laenge(f"l_v_{i}", rf"l_{{v,{i}}}", r.schub.laenge)
+            A_v = w.flaeche(f"A_v_{i}", rf"A_{{v,{i}}}", r.schub.laenge * blech.t)
+            p.formel(A_v, r"@l \cdot @t", {"l": l_v, "t": t},
+                     titel=T("{blech}: Scherfläche, ohne Abzug der Löcher", blech=blech.name),
+                     name="Bruttofläche einer Scherlinie")
         R = w.kraft(f"R_{i}", rf"R_{{Rd,{i}}}",
                     (0.9 * f_u.groesse.si * A_t.groesse.si
                      + f_y.groesse.si / math.sqrt(3.0) * A_v.groesse.si) / g.groesse.si)
@@ -376,12 +395,12 @@ class Lochriss(Verbindungsnachweis):
         im Nettoquerschnitt -- von mehreren gleichen Blechen in allen zusammen.
         """
         bild, d_0 = gruppe.bild, gruppe.schraube.d_0
-        z_i = [bild.hoehe / 2.0 - j * bild.p_1 for j in range(bild.reihen)]
+        z_i = blech.lochhoehen(bild, d_0)
         t = blech.anzahl * blech.t
         I = t * (blech.hoehe ** 3 / 12.0 - sum(d_0 ** 3 / 12.0 + d_0 * z * z for z in z_i))
-        A = t * (blech.hoehe - bild.reihen * d_0)
+        A = t * (blech.hoehe - len(z_i) * d_0)
         f_u, g = e[f"f_u_{blech.stahl}"], e[f"gamma_M2_{blech.stahl}"]
-        M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=2)
+        M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=momentstellen(s.M))
         paare = []
         titel = T("{blech}: Zug in der Lochreihe", blech=blech.name)
         if N.groesse.si > NICHTS:
@@ -442,7 +461,9 @@ class Blechspannung(Verbindungsnachweis):
             if schnitt.ort:
                 p.titel(satzanfang(schnitt.ort), ebene=4)
             orte.append(Ausnuetzung(schnitt.ort, self._schnitt(e, p, w, schnitt, s)))
-        ausgang = massgebend(orte, T("Im vollen Querschnitt des Blechs."))
+        ausgang = massgebend(orte, T("Im Blech, mit allen seinen Löchern.")
+                             if any(schnitt.loecher for schnitt, _ in paare)
+                             else T("Im vollen Querschnitt des Blechs."))
         if ausgang.ausgang.erfuellt and any(
                 schnitt.knickt and s.N < -NICHTS for schnitt, s in paare):
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
@@ -453,11 +474,19 @@ class Blechspannung(Verbindungsnachweis):
     def _schnitt(e: Eingaben, p: Protokoll, w: Zwischenwerte, schnitt: Blechschnitt,
                  s: Schnittkraefte) -> Vergleich:
         """Die Vergleichsspannung in einem Schnitt."""
-        A_si, W_si = schnitt.t * schnitt.hoehe, schnitt.t * schnitt.hoehe ** 2 / 6.0
         t = w.laenge("t", "t", schnitt.t)
+        if schnitt.loecher:
+            d_0, raster = schnitt.loecher
+            t_ef = w.laenge("t_ef", "t_{ef}", schnitt.t * (1.0 - d_0 / raster), stellen=2)
+            p.formel(t_ef, r"@t \cdot \left(1 - \frac{@d}{@a}\right)",
+                     {"t": t, "d": w.laenge("d_0", "d_0", d_0), "a": w.laenge("a_L", "a_L", raster)},
+                     titel=T("Ein Lochblech trägt nur zwischen den Löchern"), referenz="nach Vorgabe",
+                     name="Wirksame Dicke eines Lochblechs")
+            t = t_ef
+        A_si, W_si = t.groesse.si * schnitt.hoehe, t.groesse.si * schnitt.hoehe ** 2 / 6.0
         h = w.laenge(schnitt.zeichen, schnitt.zeichen, schnitt.hoehe, stellen=0)
         N, V = w.kraft("N_Ed", "N_{Ed}", abs(s.N)), w.kraft("V_Ed", "V_{Ed}", abs(s.V))
-        M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=2)
+        M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=momentstellen(s.M))
         sigma = w.spannung("sigma", r"\sigma_{Ed}", abs(s.N) / A_si + abs(s.M) / W_si, stellen=1)
         p.formel(sigma, r"\frac{@N}{@t \cdot @h} + \frac{6 \cdot @M}{@t \cdot \left(@h\right)^{2}}",
                  {"N": N, "M": M, "t": t, "h": h}, titel=T("Grösste Normalspannung im Blech"),
@@ -494,7 +523,7 @@ class Kehlnaht(Verbindungsnachweis):
 
         l = w.laenge("l_w", "l_w", naht.laenge, stellen=0)
         N, V = w.kraft("N_Ed", "N_{Ed}", abs(s.N)), w.kraft("V_Ed", "V_{Ed}", abs(s.V))
-        M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=2)
+        M = w.moment("M_Ed", "M_{Ed}", abs(s.M), stellen=momentstellen(s.M))
         q_x = je_laenge("q_x", "q_{x,Ed}", abs(s.N) / (2.0 * naht.laenge)
                         + 3.0 * abs(s.M) / naht.laenge ** 2)
         p.formel(q_x, r"\frac{@N}{2 \cdot @l} + \frac{6 \cdot @M}{2 \cdot \left(@l\right)^{2}}",
@@ -614,7 +643,7 @@ class Ausklinkung(Verbindungsnachweis):
             M_si += abs(s.N) * versatz
             glieder.append(r"@N \cdot @a")
             werte.update(N=N, a=a)
-        M = w.moment("M_Ed", "M_{Ed}", M_si, stellen=2)
+        M = w.moment("M_Ed", "M_{Ed}", M_si, stellen=momentstellen(M_si))
         p.formel(M, " + ".join(glieder), werte, titel=T("Moment am Ende der Ausklinkung"),
                  name="Moment an der Ausklinkung")
         sigma = w.spannung("sigma", r"\sigma_{Ed}", abs(s.N) / A_si + M_si * z_si / I_si, stellen=1)

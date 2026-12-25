@@ -164,6 +164,12 @@ export const ZEICHEN = {
     pfade: ['M8 3.5h13.5v17H8z', 'M2 8h15v8H2z',
       'M11 10.5v.01 M14.5 10.5v.01 M11 13.5v.01 M14.5 13.5v.01'],
   },
+  // Das Holz von der Seite, davor das Lochblech, überall mit Löchern.
+  'vb-art-lochblech': {
+    pfade: ['M8 3.5h13.5v17H8z', 'M2 7h15v10H2z',
+      'M4.5 9.5v.01 M7.5 9.5v.01 M10.5 9.5v.01 M13.5 9.5v.01 M4.5 12v.01 M7.5 12v.01 M10.5 12v.01 M13.5 12v.01',
+      'M4.5 14.5v.01 M7.5 14.5v.01 M10.5 14.5v.01 M13.5 14.5v.01'],
+  },
   // Im waagrechten Schnitt: zwei Stäbe stossen aneinander, oben und unten eine Lasche.
   'vb-art-laschenstoss': {
     pfade: ['M2 8.5h20v7H2z M12 8.5v7', 'M5 4.5h14v4H5z M5 15.5h14v4H5z',
@@ -374,6 +380,15 @@ export const ZEICHEN = {
   'vb-aussenbleche': {
     pfade: ['M7 4h10v16H7z', 'M2.5 12h19'],
     flaechen: ['M4.6 6h2.4v12H4.6z', 'M17 6h2.4v12H17z'],
+  },
+  // Ein Nagel mit Kopf und Spitze, darunter einer von hinten gesehen.
+  'vb-naegel': {
+    pfade: ['M3 4.5v7 M3 7h14l3.5 1L17 9H3 M7 7v2 M10 7v2 M13 7v2', 'M12 13.5a3.5 3.5 0 1 0 .01 0z M12 17v.01'],
+  },
+  // Ein Lochblech von vorn.
+  'vb-lochblech': {
+    pfade: ['M3 5h18v14H3z',
+      'M7 8.5v.01 M12 8.5v.01 M17 8.5v.01 M7 12v.01 M12 12v.01 M17 12v.01 M7 15.5v.01 M12 15.5v.01 M17 15.5v.01'],
   },
   // Zwei Bleche in ihren Schlitzen, von der Stirn.
   'vb-schlitzbleche': {

@@ -3823,4 +3823,154 @@ SAETZE: Dict[str, str] = {
             "entered."),
     "Nur nach Norm": "According to the [Norm:sg] only",
     "Vollgewinde­schrauben": "[Vollgewindeschraube:Pl]",
+    (
+        "1.5 bis 3 mm dick, Löcher von 5 mm für Nägel ⌀4, im Raster von 20 mm. Ab 2 mm tragen die "
+        "Nägel mehr"):
+        (
+            "1.5 to 3 mm thick, holes of 5 mm for ⌀4 nails, in a grid of 20 mm. From 2 mm the "
+            "nails carry more"),
+    "Abstand der Löcher im Blech, in beiden Richtungen":
+        "Spacing of the holes in the [Blech:sg], in both directions",
+    "Abstände der Nägel": "Distances of the nails",
+    "Beide Blöcke halten hinten auf Zug": "Both blocks hold at the back in tension",
+    "Das Blech hat überall Löcher, auch wo kein Nagel steckt":
+        "The [Blech:sg] has holes everywhere, also where there is no nail",
+    "Das Loch im Blech ist kleiner als der Nagel: {loch:.1f} statt mindestens {d:.1f} mm.":
+        (
+            "The hole in the [Blech:sg] is smaller than the nail: {loch:.1f} instead of at least "
+            "{d:.1f} mm."),
+    "Das Lochraster muss grösser sein als ein Loch.":
+        "The hole spacing must be larger than a hole.",
+    "Der Abstand {zeichen} ist zu gross: höchstens {bis:.0f} mm ({stelle}).":
+        "The distance {zeichen} is too large: at most {bis:.0f} mm ({stelle}).",
+    "Der Abstand {zeichen} trifft das Lochraster von {raster:.0f} mm nicht.":
+        "The distance {zeichen} does not match the hole spacing of {raster:.0f} mm.",
+    (
+        "Die Nägel sind zu kurz: sie stecken {ist:.0f} mm im Holz, es braucht mindestens {ab:.0f} "
+        "mm ({stelle})."):
+        (
+            "The nails are too short: they go {ist:.0f} mm into the [Holz:sg], at least {ab:.0f} "
+            "mm is needed ({stelle})."),
+    "Die Nägel stecken tief genug für den vollen Widerstand.":
+        "The nails go deep enough for the full [Widerstand:sg].",
+    "Die Nägel stecken weniger als 9 Durchmesser tief und tragen darum weniger.":
+        "The nails go less than 9 diameters deep and therefore carry less.",
+    (
+        "Die Nägel von beiden Seiten kommen sich zu nahe: von der Spitze bis zur anderen Seite "
+        "braucht es mehr als {ab:.0f} mm, da sind {ist:.0f} mm ({stelle}). Kürzere Nägel oder ein "
+        "breiteres Holz helfen."):
+        (
+            "The nails from the two sides come too close to each other: from the tip to the other "
+            "side more than {ab:.0f} mm is needed, there are {ist:.0f} mm ({stelle}). Shorter "
+            "nails or a wider [Holz:sg] help."),
+    "Die kleinsten der SIA 265, aufgerundet auf ein Lochraster von 20 mm":
+        "The smallest of SIA 265, rounded up to a hole spacing of 20 mm",
+    "Direkt eingeschlagen: üblich, bis ρ_k = 420 kg/m³":
+        "Driven directly: usual, up to ρ_k = 420 kg/m³",
+    "Durchmesser der Löcher im Blech": "Diameter of the holes in the [Blech:sg]",
+    "Ein Lochblech trägt nur zwischen den Löchern":
+        "A perforated [Blech:sg] carries only between the holes",
+    "Frei, ab den Mindestabständen der SIA 265": "Free, from the minimum distances of SIA 265",
+    (
+        "Holz mit einer Rohdichte ρ_k von {rho:.0f} kg/m³ ist vorzubohren: ohne geht es nur bis "
+        "{bis:.0f} kg/m³ ({stelle})."):
+        (
+            "[Holz:Sg] with a density ρ_k of {rho:.0f} kg/m³ must be predrilled: without, it is "
+            "only possible up to {bis:.0f} kg/m³ ({stelle})."),
+    "Im Blech, mit allen seinen Löchern.": "In the [Blech:sg], with all its holes.",
+    "In schwererem Holz nötig: die Abstände dürfen kleiner sein":
+        "Needed in heavier [Holz:sg]: the distances may be smaller",
+    "Kraft an der am stärksten ausgenützten Stelle, für zwei Nägel":
+        "Force at the most utilised position, for two nails",
+    "Kraft gegen Widerstand einer Stelle": "Force against [Widerstand:sg] of one position",
+    (
+        "Lochbleche sind oft aus S250GD. Seine Zugfestigkeit von 330 N/mm² ist kleiner als die von"
+        " S235: beide Werte am Material eintragen"):
+        (
+            "Perforated [Blech:pl] are often made of S250GD. Its [Zugfestigkeit:sg] of 330 N/mm² "
+            "is smaller than that of S235: enter both values in the [Material:sg]"),
+    "Lochdurchmesser": "Hole diameter",
+    "Lochleibungsfestigkeit längs der Faser, nicht vorgebohrt":
+        "Embedment strength parallel to the grain, not predrilled",
+    "Länge eines Nagels": "Length of a nail",
+    "Längs der Faser: ab 12 Durchmessern Tiefe, mit dickem Blech":
+        "Parallel to the grain: from a depth of 12 diameters, with a thick [Blech:sg]",
+    "Längs der Faser: mit tiefen Nägeln und dickem Blech mehr":
+        "Parallel to the grain: more with deep nails and a thick [Blech:sg]",
+    "Nägel im Holz": "Nails in the [Holz:sg]",
+    "Oder auf Abscheren, am Boden und an beiden Flanken":
+        "Or in [Schub:sg], at the bottom and on both sides",
+    "Ohne Vorbohrung": "Without predrilling",
+    "Querschnitt: Nägel bis 5 mm ohne Vorbohrung schwächen ihn nicht":
+        "[Querschnitt:Sg]: nails up to 5 mm without predrilling do not weaken it",
+    (
+        "Rillennägel, auf jeder Seite gleich viele an denselben Stellen. Reihen und Spalten gelten"
+        " je Seite"):
+        (
+            "Ringed nails, the same number on each side at the same positions. The rows and the "
+            "nails one behind the other apply per side"),
+    "Schnitt durch die Nägel": "[Schnitt:Sg] through the nails",
+    "Seine Breite, neben den Nägeln": "Its width, beside the nails",
+    "Seine Länge bis zum Hirnholz, neben den Nägeln":
+        "Its length up to the [Hirnholz:sg], beside the nails",
+    "So tief reicht der Block, der auf jeder Seite ausreisst":
+        "This is how deep the block goes that tears out on each side",
+    "So tief steckt ein Nagel im Holz": "This is how deep a nail goes into the [Holz:sg]",
+    "Verschiebungsmodul je Nagel und Fuge, längs der Faser":
+        "Slip modulus per nail and joint, parallel to the grain",
+    "Vorgebohrt": "Predrilled",
+    "Weniger als 9 Durchmesser tief: im Verhältnis weniger":
+        "Less than 9 diameters deep: proportionally less",
+    "Widerstand einer Stelle: zwei Nägel, von jeder Seite einer":
+        "[Widerstand:Sg] of one position: two nails, one from each side",
+    "Zugfestigkeit der Nägel, mindestens": "[Zugfestigkeit:Sg] of the nails, at least",
+    (
+        "Zwei dünne Lochbleche aussen am Holz, von beiden Seiten genagelt: für Zug, Querkraft und "
+        "Moment"):
+        (
+            "Two thin perforated [Blech:pl] outside on the [Holz:sg], nailed from both sides: for "
+            "tension, [Querkraft:sg] and [Moment:sg]"),
+    "bis zum Hirnholz. Reissen die Blöcke mit den Nägeln aus, hilft hier am meisten":
+        (
+            "to the [Hirnholz:sg]. If the blocks with the nails tear out, more distance here helps"
+            " the most"),
+    "die Blöcke mit den Nägeln, die ausreissen": "the blocks with the nails that tear out",
+    "längs der Faser, von Nagel zu Nagel: ein Vielfaches des Lochrasters":
+        "parallel to the grain, from nail to nail: a multiple of the hole spacing",
+    (
+        "nötig in schwerem Holz, etwa Eiche oder Buche. Die Nägel dürfen dann näher beieinander "
+        "stehen"):
+        (
+            "needed in heavy [Holz:sg], for example oak or beech. The nails may then stand closer "
+            "together"),
+    "quer zur Faser, von Reihe zu Reihe: ebenso":
+        "perpendicular to the grain, from row to row: likewise",
+    (
+        "voll trägt ein Nagel ab 9 Durchmessern im Holz, längs der Faser steigt es bis 12. Zu "
+        "lange kommen denen der anderen Seite zu nahe"):
+        (
+            "a nail carries fully from 9 diameters in the [Holz:sg], parallel to the grain it "
+            "increases up to 12. Nails that are too long come too close to those of the other side"),
+    "zwei gleiche Lochbleche, je eines auf jeder Seite des Holzes. Jedes bekommt die Hälfte":
+        (
+            "two identical perforated [Blech:pl], one on each side of the [Holz:sg]. Each receives"
+            " half"),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zwei Lochblechen von {t:.1f} mm, auf jeder Seite "
+        "mit {n} Rillennägeln {nagel}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, between two perforated [Blech:pl] of {t:.1f} mm, with "
+            "{n} ringed nails {nagel} on each side."),
+    (
+        "Das Holz ist vorgebohrt. In den Fugen liegt der volle Schaft, und die Nägel haben "
+        "mindestens 600 N/mm² Zugfestigkeit und auf 8 Durchmessern Rillen ({stelle})."):
+        (
+            "The [Holz:sg] is predrilled. The full shank lies in the joints, and the nails have a "
+            "[Zugfestigkeit:sg] of at least 600 N/mm² and rings over 8 diameters ({stelle})."),
+    (
+        "Die Nägel sind ohne Vorbohrung eingeschlagen, rechtwinklig zur Faser. Sie haben "
+        "mindestens 600 N/mm² Zugfestigkeit und auf 8 Durchmessern Rillen ({stelle})."):
+        (
+            "The nails are driven without predrilling, at right angles to the grain. They have a "
+            "[Zugfestigkeit:sg] of at least 600 N/mm² and rings over 8 diameters ({stelle})."),
 }

@@ -652,4 +652,14 @@ SAETZE: Dict[str, str] = {
         (
             "The screws receive the most in “{name}”: {zug} of tension and {druck} of compression "
             "per screw."),
+    (
+        "Am meisten bekommen die zwei Nägel einer Stelle in «{name}»: {F}, mit {M} in allen "
+        "zusammen."):
+        (
+            "The two nails of one position receive most in “{name}”: {F}, with {M} in all of them "
+            "together."),
+    "Der Hebelarm vom Gelenk zu den Nägeln ist {z}. Ein Nagel steckt {s} tief im Holz.":
+        (
+            "The [Hebelarm:sg] from the [Gelenk:sg] to the nails is {z}. A nail goes {s} into the "
+            "[Holz:sg]."),
 }

@@ -31,8 +31,9 @@ def verbindungen(p: Projekt) -> None:
     (:func:`_schlitzbleche`), die Bleche aussen (:func:`_aussenbleche`), die
     Laschenstösse (:func:`_laschenstoesse`), die gekreuzten Hölzer
     (:func:`_gekreuzte`), die Druckstösse (:func:`_druckstoesse`), die Versätze
-    (:func:`_versaetze`), die schrägen Schrauben (:func:`_vollgewinde`), die Stützenfüsse (:func:`_stuetzenfuesse`) und die
-    eingespannten (:func:`_einspannungen`).
+    (:func:`_versaetze`), die schrägen Schrauben (:func:`_vollgewinde`), die
+    genagelten Lochbleche (:func:`_lochbleche`), die Stützenfüsse
+    (:func:`_stuetzenfuesse`) und die eingespannten (:func:`_einspannungen`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -78,6 +79,7 @@ def verbindungen(p: Projekt) -> None:
     _druckstoesse(p, fichte)
     _versaetze(p, fichte)
     _vollgewinde(p, fichte)
+    _lochbleche(p, p.holz("D30").kennung)
     _stuetzenfuesse(p)
     _einspannungen(p)
     _holz_auf_beton(p, fichte)
@@ -382,6 +384,28 @@ def _vollgewinde(p: Projekt, fichte: str) -> None:
         "datenblatt": T("angenommen, für das Beispiel")}).kombination(T("Anprall"), V=9.0, stossartig=True)
     p.verbindung(T("Gewinde zu nah am Hirnholz"), art="vollgewinde", holz=fichte, holz_2=fichte, vollgewinde={
         "alpha": 45.0, "l_1": 120.0, "l_2": 120.0}).kombination(T("Volle Last"), V=6.0)
+
+
+def _lochbleche(p: Projekt, eiche: str) -> None:
+    """
+    Ein Balken zwischen Lochblechen, deren Nägel fast bis zum Rand reichen.
+    Derselbe in Eiche: ohne Vorbohrung geht es nicht, vorgebohrt schon. Und
+    kurze Nägel in einem dünnen Blech unter Zug, schräg belastet.
+    """
+    p.verbindung(T("Balken mit Lochblechen"), art="lochblech", lochblech={
+        "h": 240.0, "naegel": {"reihen": 9, "spalten": 3},
+    }).kombination(T("Volle Last"), V=10.0)
+    p.verbindung(T("Eiche ohne Vorbohrung"), art="lochblech", holz=eiche).kombination(
+        T("Volle Last"), V=0.0, N=20.0)
+    p.verbindung(T("Eiche, vorgebohrt"), art="lochblech", holz=eiche, lochblech={
+        "h": 260.0, "t": 3.0, "d_0": 7.0, "e_x": 15.0, "e_z": 15.0,
+        "naegel": {"groesse": "6", "l": 80.0, "bohrung": "mit", "spalten": 3},
+    }).kombination(T("Volle Last"), V=4.0, N=10.0)
+    p.verbindung(T("Kurze Nägel"), art="lochblech", lochblech={
+        "t": 1.5, "feuchteklasse": "2",
+        "naegel": {"l": 35.0, "reihen": 4, "spalten": 3, "abstaende": "eigene", "a_1": 60.0,
+                   "a_2": 30.0, "a_3": 80.0},
+    }).kombination(T("Volle Last"), V=2.0, N=8.0)
 
 
 def _stuetzenfuesse(p: Projekt) -> None:

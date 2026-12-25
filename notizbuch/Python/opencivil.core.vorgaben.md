@@ -1,5 +1,5 @@
 ---
-erzeugt: be3e9fbd0394
+erzeugt: aaa44e0e24f9
 art: modul
 tags: [modul]
 ---
@@ -233,6 +233,7 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]

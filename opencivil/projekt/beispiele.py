@@ -274,6 +274,10 @@ def beispiel() -> Projekt:
         vollgewinde={"alpha": 45.0, "l_1": 120.0, "l_2": 120.0, "spalten": 2, "a_y": 56.0, "c": 12.0,
                      "produkt": "datenblatt", "datenblatt": T("angenommen, für das Beispiel")})
     neben.kombination("GZT", V=12.0)
+    # Der Zugstab zwischen zwei genagelten Lochblechen -- grün; am knappsten
+    # reissen die Blöcke mit den Nägeln aus.
+    lochblech = projekt.verbindung(T("Zugstab mit Lochblechen"), art="lochblech", holz=stab.holz)
+    lochblech.kombination("GZT", V=0.0, N=30.0)
 
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei

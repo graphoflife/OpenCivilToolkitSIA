@@ -1,5 +1,5 @@
 ---
-erzeugt: dd31ebcd9d84
+erzeugt: 36db3748f1bb
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.1.8"
@@ -38,7 +38,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise_holz#HolzImAnschluss.im_holz|HolzImAnschluss.im_holz]]
+- [[opencivil.verbindungen.nachweise_holz#HolzImAnschluss._querschnitt|HolzImAnschluss._querschnitt]]
 
 ## Themen
 

@@ -3724,4 +3724,155 @@ SAETZE: Dict[str, str] = {
             "[Träger:il] secondaria è appesa da un lato e fa ruotare [Träger:il] principale: l’app"
             " non lo controlla"),
     "Verdrehen": "[Torsion:Sg]",
+    "Abstände der Nägel": "Distanze dei chiodi",
+    "Beide Blöcke halten hinten auf Zug": "Entrambi i blocchi tengono sul retro in trazione",
+    "Der Abstand {zeichen} ist zu gross: höchstens {bis:.0f} mm ({stelle}).":
+        "La distanza {zeichen} è troppo grande: al massimo {bis:.0f} mm ({stelle}).",
+    (
+        "Die Nägel sind zu kurz: sie stecken {ist:.0f} mm im Holz, es braucht mindestens {ab:.0f} "
+        "mm ({stelle})."):
+        (
+            "I chiodi sono troppo corti: penetrano {ist:.0f} mm [Holz:nel], servono almeno "
+            "{ab:.0f} mm ({stelle})."),
+    "Die Nägel stecken tief genug für den vollen Widerstand.":
+        "I chiodi penetrano abbastanza per [Widerstand:il] piena.",
+    "Die Nägel stecken weniger als 9 Durchmesser tief und tragen darum weniger.":
+        "I chiodi penetrano meno di 9 diametri e perciò portano meno.",
+    (
+        "Die Nägel von beiden Seiten kommen sich zu nahe: von der Spitze bis zur anderen Seite "
+        "braucht es mehr als {ab:.0f} mm, da sind {ist:.0f} mm ({stelle}). Kürzere Nägel oder ein "
+        "breiteres Holz helfen."):
+        (
+            "I chiodi dei due lati si avvicinano troppo: dalla punta all’altro lato servono più di"
+            " {ab:.0f} mm, ce ne sono {ist:.0f} ({stelle}). Aiutano chiodi più corti o un "
+            "[Holz:sg] più largo."),
+    "Direkt eingeschlagen: üblich, bis ρ_k = 420 kg/m³":
+        "Infissi direttamente: usuale, fino a ρ_k = 420 kg/m³",
+    "Frei, ab den Mindestabständen der SIA 265":
+        "Libere, a partire dalle distanze minime della SIA 265",
+    (
+        "Holz mit einer Rohdichte ρ_k von {rho:.0f} kg/m³ ist vorzubohren: ohne geht es nur bis "
+        "{bis:.0f} kg/m³ ({stelle})."):
+        (
+            "Un [Holz:sg] con massa volumica ρ_k di {rho:.0f} kg/m³ va preforato: senza, si arriva"
+            " solo a {bis:.0f} kg/m³ ({stelle})."),
+    "In schwererem Holz nötig: die Abstände dürfen kleiner sein":
+        "Necessaria [Holz:nel] più pesante: le distanze possono essere minori",
+    "Kraft an der am stärksten ausgenützten Stelle, für zwei Nägel":
+        "Forza nel punto più sfruttato, per due chiodi",
+    "Kraft gegen Widerstand einer Stelle": "Forza contro [Widerstand:sg] di un punto",
+    (
+        "Lochbleche sind oft aus S250GD. Seine Zugfestigkeit von 330 N/mm² ist kleiner als die von"
+        " S235: beide Werte am Material eintragen"):
+        (
+            "Le [Blech:pl] forate sono spesso in S250GD. La sua [Zugfestigkeit:sg] di 330 N/mm² è "
+            "minore di quella dell’S235: inserire entrambi i valori [Material:nel]"),
+    "Lochleibungsfestigkeit längs der Faser, nicht vorgebohrt":
+        "[Widerstand:Sg] al [Lochleibung:sg] parallelamente alla fibratura, non preforato",
+    "Länge eines Nagels": "Lunghezza di un chiodo",
+    "Längs der Faser: ab 12 Durchmessern Tiefe, mit dickem Blech":
+        "Parallelamente alla fibratura: da 12 diametri di profondità, con [Blech:un] spessa",
+    "Längs der Faser: mit tiefen Nägeln und dickem Blech mehr":
+        "Parallelamente alla fibratura: di più con chiodi profondi e [Blech:un] spessa",
+    "Nägel im Holz": "Chiodi [Holz:nel]",
+    "Oder auf Abscheren, am Boden und an beiden Flanken":
+        "Oppure a [Schub:sg], sul fondo e sui due fianchi",
+    "Ohne Vorbohrung": "Senza preforatura",
+    "Querschnitt: Nägel bis 5 mm ohne Vorbohrung schwächen ihn nicht":
+        "[Querschnitt:Sg]: i chiodi fino a 5 mm senza preforatura non la indeboliscono",
+    "Schnitt durch die Nägel": "[Schnitt:Sg] attraverso i chiodi",
+    "Seine Breite, neben den Nägeln": "La sua larghezza, accanto ai chiodi",
+    "Seine Länge bis zum Hirnholz, neben den Nägeln":
+        "La sua lunghezza fino [Hirnholz:al], accanto ai chiodi",
+    "So tief reicht der Block, der auf jeder Seite ausreisst":
+        "Profondità del blocco che si strappa su ogni lato",
+    "So tief steckt ein Nagel im Holz": "Profondità di un chiodo [Holz:nel]",
+    "Verschiebungsmodul je Nagel und Fuge, längs der Faser":
+        "Modulo di [Gleiten:sg] per chiodo e giunto, parallelamente alla fibratura",
+    "Vorgebohrt": "Preforato",
+    "Weniger als 9 Durchmesser tief: im Verhältnis weniger":
+        "Meno di 9 diametri di profondità: proporzionalmente meno",
+    "Widerstand einer Stelle: zwei Nägel, von jeder Seite einer":
+        "[Widerstand:Sg] di un punto: due chiodi, uno per lato",
+    "Zugfestigkeit der Nägel, mindestens": "[Zugfestigkeit:Sg] dei chiodi, almeno",
+    (
+        "Zwei dünne Lochbleche aussen am Holz, von beiden Seiten genagelt: für Zug, Querkraft und "
+        "Moment"):
+        (
+            "Due [Blech:pl] forate sottili all’esterno [Holz:del], chiodate dai due lati: per "
+            "trazione, [Querkraft:sg] e [Moment:sg]"),
+    "bis zum Hirnholz. Reissen die Blöcke mit den Nägeln aus, hilft hier am meisten":
+        (
+            "fino [Hirnholz:al]. Se i blocchi con i chiodi si strappano, una distanza maggiore qui"
+            " aiuta di più"),
+    "die Blöcke mit den Nägeln, die ausreissen": "i blocchi con i chiodi che si strappano",
+    (
+        "nötig in schwerem Holz, etwa Eiche oder Buche. Die Nägel dürfen dann näher beieinander "
+        "stehen"):
+        (
+            "necessario in un [Holz:sg] pesante, ad esempio quercia o faggio. I chiodi possono "
+            "allora stare più vicini"),
+    "quer zur Faser, von Reihe zu Reihe: ebenso":
+        "perpendicolarmente alla fibratura, da fila a fila: altrettanto",
+    (
+        "voll trägt ein Nagel ab 9 Durchmessern im Holz, längs der Faser steigt es bis 12. Zu "
+        "lange kommen denen der anderen Seite zu nahe"):
+        (
+            "un chiodo porta pienamente da 9 diametri [Holz:nel], parallelamente alla fibratura "
+            "aumenta fino a 12. Chiodi troppo lunghi si avvicinano troppo a quelli dell’altro lato"),
+    "zwei gleiche Lochbleche, je eines auf jeder Seite des Holzes. Jedes bekommt die Hälfte":
+        "due [Blech:pl] forate uguali, una su ogni lato [Holz:del]. Ognuna riceve la metà",
+    (
+        "1.5 bis 3 mm dick, Löcher von 5 mm für Nägel ⌀4, im Raster von 20 mm. Ab 2 mm tragen die "
+        "Nägel mehr"):
+        (
+            "Spesse da 1.5 a 3 mm, [Aussparung:pl] di 5 mm per chiodi ⌀4, in una maglia di 20 mm. "
+            "Da 2 mm i chiodi portano di più"),
+    "Abstand der Löcher im Blech, in beiden Richtungen":
+        "Passo [Aussparung:dei] [Blech:nel], in entrambe le direzioni",
+    "Das Blech hat überall Löcher, auch wo kein Nagel steckt":
+        "[Blech:Il] ha [Aussparung:pl] ovunque, anche dove non c’è un chiodo",
+    "Das Loch im Blech ist kleiner als der Nagel: {loch:.1f} statt mindestens {d:.1f} mm.":
+        (
+            "[Aussparung:Il] [Blech:nel] è più piccolo del chiodo: {loch:.1f} invece di almeno "
+            "{d:.1f} mm."),
+    "Das Lochraster muss grösser sein als ein Loch.":
+        "Il passo [Aussparung:dei] deve essere maggiore di un [Aussparung:sg].",
+    "Der Abstand {zeichen} trifft das Lochraster von {raster:.0f} mm nicht.":
+        "La distanza {zeichen} non corrisponde al passo [Aussparung:dei] di {raster:.0f} mm.",
+    "Die kleinsten der SIA 265, aufgerundet auf ein Lochraster von 20 mm":
+        "Le più piccole della SIA 265, arrotondate a un passo [Aussparung:dei] di 20 mm",
+    "Durchmesser der Löcher im Blech": "Diametro [Aussparung:dei] [Blech:nel]",
+    "Ein Lochblech trägt nur zwischen den Löchern":
+        "[Blech:Un] forata porta solo tra [Aussparung:i]",
+    "Im Blech, mit allen seinen Löchern.": "[Blech:Nel], con tutti i suoi [Aussparung:pl].",
+    "Lochdurchmesser": "Diametro [Aussparung:dei]",
+    (
+        "Rillennägel, auf jeder Seite gleich viele an denselben Stellen. Reihen und Spalten gelten"
+        " je Seite"):
+        (
+            "Chiodi scanalati, lo stesso numero su ogni lato negli stessi punti. I chiodi uno "
+            "sopra l’altro e uno dietro l’altro valgono per lato"),
+    "längs der Faser, von Nagel zu Nagel: ein Vielfaches des Lochrasters":
+        (
+            "parallelamente alla fibratura, da chiodo a chiodo: un multiplo del passo "
+            "[Aussparung:dei]"),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zwei Lochblechen von {t:.1f} mm, auf jeder Seite "
+        "mit {n} Rillennägeln {nagel}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, tra due [Blech:pl] forate di {t:.1f} mm, con {n} chiodi"
+            " scanalati {nagel} su ogni lato."),
+    (
+        "Das Holz ist vorgebohrt. In den Fugen liegt der volle Schaft, und die Nägel haben "
+        "mindestens 600 N/mm² Zugfestigkeit und auf 8 Durchmessern Rillen ({stelle})."):
+        (
+            "[Holz:Il] è preforato. Nei giunti si trova il gambo pieno, e i chiodi hanno una "
+            "[Zugfestigkeit:sg] di almeno 600 N/mm² e scanalature su 8 diametri ({stelle})."),
+    (
+        "Die Nägel sind ohne Vorbohrung eingeschlagen, rechtwinklig zur Faser. Sie haben "
+        "mindestens 600 N/mm² Zugfestigkeit und auf 8 Durchmessern Rillen ({stelle})."):
+        (
+            "I chiodi sono infissi senza preforatura, perpendicolarmente alla fibratura. Hanno una"
+            " [Zugfestigkeit:sg] di almeno 600 N/mm² e scanalature su 8 diametri ({stelle})."),
 }

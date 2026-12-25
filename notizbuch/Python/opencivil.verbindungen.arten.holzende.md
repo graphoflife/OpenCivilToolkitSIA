@@ -1,5 +1,5 @@
 ---
-erzeugt: bfd28ee9fdcc
+erzeugt: 60dd3fe99d91
 art: modul
 tags: [modul]
 ---
@@ -84,6 +84,14 @@ def abstandsfelder(groesse: Stiftgroesse, abstaende: Abstandswahl) -> List[Feld]
 ```
 
 Die Abstände der Stifte im Holz, nach der Regel fest.
+
+### regelfelder
+
+```python
+def regelfelder(regel: Holzabstaende, fest: bool, tabelle: str) -> List[Feld]
+```
+
+Dasselbe mit den Abständen `regel` aus `tabelle` – `fest`: niemand gibt eigene ein.
 
 ### holzfelder
 
@@ -172,14 +180,31 @@ def rand_oben(self) -> float
 def rand_unten(self) -> float
 ```
 
+#### Holzende.mindest
+
+```python
+@property
+def mindest(self) -> Holzabstaende
+```
+
+Die Mindestabstände in mm: ein Rand, den keine Kombination beansprucht, darf kleiner sein.
+
+#### Holzende.abstandstabelle
+
+```python
+@property
+def abstandstabelle(self) -> str
+```
+
+Wo sie stehen.
+
 #### Holzende.zu_klein
 
 ```python
 def zu_klein(self) -> Dict[str, float]
 ```
 
-Je Abstand unter seinem Mindestwert diesen Mindestwert, m. Ein Rand,
-den keine Kombination beansprucht, darf kleiner sein (Tabelle 20).
+Je Abstand unter seinem Mindestwert diesen Mindestwert, m.
 
 #### Holzende.pruefen
 
@@ -304,10 +329,19 @@ Wie weit die Stifte von dort weg sind, wo V, N und M gelten.
 #### Holzverbindung.schraeg_schreiben
 
 ```python
-def schraeg_schreiben(self, K_1: Wert, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Tuple[Wert, float]
+def schraeg_schreiben(self, K_1: Wert, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Wert
 ```
 
-Das Verschiebungsmodul und was davon bleibt, wo ein Holz schräg liegt: hier alles.
+Was vom Verschiebungsmodul bleibt, wo ein Holz schräg liegt: hier alles.
+
+#### Holzverbindung.steifigkeitstabelle
+
+```python
+@property
+def steifigkeitstabelle(self) -> str
+```
+
+Wo es steht.
 
 #### Holzverbindung.lagen_schreiben
 
@@ -324,6 +358,14 @@ def annahme(self) -> str
 ```
 
 Wovon die Rechnung bei Stift und Loch ausgeht.
+
+#### Holzverbindung.je_fuge_schreiben
+
+```python
+def je_fuge_schreiben(self, f: Any, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Wert
+```
+
+Das Verschiebungsmodul je Stift und Fuge, längs der Faser.
 
 
 ## Konstanten
@@ -358,6 +400,7 @@ Wovon die Rechnung bei Stift und Loch ausgeht.
 - [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
@@ -367,5 +410,5 @@ Wovon die Rechnung bei Stift und Loch ausgeht.
 
 - [[Hebelarm am Schlitzblech]] · `Holzverbindung.hebelarm_schreiben`
 - [[Verschiebungsmodul eines Anschlusses mit Stabdübeln]] · `Holzverbindung._steifigkeit_schreiben`
-- [[Verschiebungsmodul eines Stabdübels, Stahl–Holz]] · `Holzverbindung._steifigkeit_schreiben`
-- [[Verschiebungsmodul eines Stifts, Holz–Holz]] · `Holzverbindung._steifigkeit_schreiben`
+- [[Verschiebungsmodul eines Stabdübels, Stahl–Holz]] · `Holzverbindung.je_fuge_schreiben`
+- [[Verschiebungsmodul eines Stifts, Holz–Holz]] · `Holzverbindung.je_fuge_schreiben`

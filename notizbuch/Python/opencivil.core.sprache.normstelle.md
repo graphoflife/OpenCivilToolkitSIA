@@ -1,5 +1,5 @@
 ---
-erzeugt: 51a5941503a7
+erzeugt: 5b0f99371807
 art: modul
 tags: [modul]
 ---
@@ -137,6 +137,7 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
@@ -155,6 +156,7 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_knoten]]
+- [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.nachweise_vollgewinde]]
 - [[opencivil.verbund.stuetze]]
 - [[opencivil.web.katalogdaten]]

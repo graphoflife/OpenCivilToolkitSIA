@@ -1,5 +1,5 @@
 ---
-erzeugt: fcbe8f164047
+erzeugt: a7becbfd4f0e
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.4.4, (87)"
@@ -34,16 +34,19 @@ $$
 
 ## Gebraucht von
 
+- [[Tiefe des Blocks an Nägeln]]
 - [[Widerstand eines Stabdübels im Holz]]
 
 ## Im Code
 
 - [[opencivil.verbindungen.mittel.stabduebel#stifttrag_schreiben|stifttrag_schreiben]]
+- [[opencivil.verbindungen.nachweise_nagel#GenageltesHolz._tiefe|GenageltesHolz._tiefe]]
 
 ## Themen
 
 - [[Stabdübel im Holz]]
 - [[Bolzen im Holz]]
+- [[Holz im Anschluss]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

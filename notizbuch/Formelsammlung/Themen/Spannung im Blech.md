@@ -1,10 +1,10 @@
 ---
-erzeugt: b078d74fd803
+erzeugt: 38773384e5fa
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 4 Formeln, in der Folge, in der gerechnet wird.
+> 5 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -12,6 +12,7 @@ tags: [thema]
 2. [[Schubspannung im Rechteck]]
 3. [[Vergleichsspannung im Blech]]
 4. [[Erfüllungsgrad]]
+5. [[Wirksame Dicke eines Lochblechs]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

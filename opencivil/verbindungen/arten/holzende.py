@@ -26,7 +26,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from types import SimpleNamespace
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import (
@@ -45,7 +45,7 @@ from opencivil.verbindungen.bauteil import (
 )
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild
 from opencivil.verbindungen.mittel.stabduebel import (
-    TABELLE_20, TABELLE_21, Stift, Stiftgroesse, verschiebungsmodul,
+    TABELLE_20, TABELLE_21, Holzabstaende, Stift, Stiftgroesse, verschiebungsmodul,
 )
 
 REFERENZ_AUSMITTE = "SIA 265:2012, 6.1.1.10"
@@ -95,10 +95,13 @@ def anzahlfelder() -> List[Feld]:
 
 def abstandsfelder(groesse: Stiftgroesse, abstaende: Abstandswahl) -> List[Feld]:
     """Die Abstände der Stifte im Holz, nach der Regel fest."""
-    regel, fest = groesse.regel, abstaende is Abstandswahl.REGEL
+    return regelfelder(groesse.regel, abstaende is Abstandswahl.REGEL, TABELLE_20)
 
+
+def regelfelder(regel: Holzabstaende, fest: bool, tabelle: str) -> List[Feld]:
+    """Dasselbe mit den Abständen ``regel`` aus ``tabelle`` -- ``fest``: niemand gibt eigene ein."""
     def feld(kurz: str, zahl: float, beschreibung: str, kurz_gesagt: str) -> Feld:
-        return Feld(kurz, kurz, MM, beschreibung, 0, TABELLE_20, beschriftung=kurz_gesagt,
+        return Feld(kurz, kurz, MM, beschreibung, 0, tabelle, beschriftung=kurz_gesagt,
                     schritt=5, bis=zahl if fest else None, fest=fest)
 
     return [feld("a_1", regel.a_1, T("Abstand untereinander, längs der Faser"),
@@ -194,15 +197,22 @@ class Holzende:
 
     # -- Ob sie geht --------------------------------------------------------
 
-    def zu_klein(self) -> Dict[str, float]:
-        """
-        Je Abstand unter seinem Mindestwert diesen Mindestwert, m. Ein Rand,
-        den keine Kombination beansprucht, darf kleiner sein (Tabelle 20).
-        """
+    @property
+    def mindest(self) -> Holzabstaende:
+        """Die Mindestabstände in mm: ein Rand, den keine Kombination beansprucht, darf kleiner sein."""
         d, m = self.stift.groesse.d, self.stift.groesse.mindest
-        rand = m.a_4 if self.quer else 3.0 * d
-        grenzen = {"a_3": (self.a_3, m.a_3 if self.zug else 5.0 * d),
-                   "a_o": (self.rand_oben, rand), "a_u": (self.rand_unten, rand)}
+        return m._replace(a_3=m.a_3 if self.zug else 5.0 * d, a_4=m.a_4 if self.quer else 3.0 * d)
+
+    @property
+    def abstandstabelle(self) -> str:
+        """Wo sie stehen."""
+        return TABELLE_20
+
+    def zu_klein(self) -> Dict[str, float]:
+        """Je Abstand unter seinem Mindestwert diesen Mindestwert, m."""
+        m = self.mindest
+        grenzen = {"a_3": (self.a_3, m.a_3),
+                   "a_o": (self.rand_oben, m.a_4), "a_u": (self.rand_unten, m.a_4)}
         if self.bild.spalten > 1:
             grenzen["a_1"] = (self.bild.p_2, m.a_1)
         if self.bild.reihen > 1:
@@ -217,7 +227,8 @@ class Holzende:
         for kurz, ab in Holzende.zu_klein(self).items():
             if kurz in ("a_o", "a_u"):
                 ist = self.rand_oben if kurz == "a_o" else self.rand_unten
-                vorlage = {"ist": ist * mm, "ab": ab * mm, "stelle": normstelle(TABELLE_20)}
+                vorlage = {"ist": ist * mm, "ab": ab * mm,
+                           "stelle": normstelle(self.abstandstabelle)}
                 saetze.append(
                     T("Die oberste Reihe ist zu nah am Rand des Holzes: {ist:.0f} mm, es braucht "
                       "mindestens {ab:.0f} mm ({stelle}).", **vorlage) if kurz == "a_o" else
@@ -226,7 +237,7 @@ class Holzende:
             else:
                 saetze.append(T("Der Abstand {zeichen} ist für {groesse} zu klein: mindestens "
                                 "{ab:.0f} mm ({stelle}).", zeichen=kurz, groesse=self.stift.name,
-                                ab=ab * mm, stelle=normstelle(TABELLE_20)))
+                                ab=ab * mm, stelle=normstelle(self.abstandstabelle)))
         if self.bild.anzahl < 2:
             saetze += self.nur_einer()
         return saetze
@@ -349,10 +360,14 @@ class Holzverbindung(Verbindung):
                  titel=self.HEBELARM, referenz=REFERENZ_AUSMITTE,
                  name="Hebelarm am Schlitzblech")
 
-    def schraeg_schreiben(self, K_1: Wert, e: Eingaben, p: Protokoll, w: Zwischenwerte
-                          ) -> Tuple[Wert, float]:
-        """Das Verschiebungsmodul und was davon bleibt, wo ein Holz schräg liegt: hier alles."""
-        return K_1, 1.0
+    def schraeg_schreiben(self, K_1: Wert, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Wert:
+        """Was vom Verschiebungsmodul bleibt, wo ein Holz schräg liegt: hier alles."""
+        return K_1
+
+    @property
+    def steifigkeitstabelle(self) -> str:
+        """Wo es steht."""
+        return TABELLE_21
 
     def lagen_schreiben(self, f: Any, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None:
         """Was verbunden ist, und die Dicken der Hölzer."""
@@ -365,6 +380,18 @@ class Holzverbindung(Verbindung):
     def _steifigkeit_schreiben(self, f: Holzende, e: Eingaben, p: Protokoll,
                                w: Zwischenwerte) -> None:
         eta = self.feuchteklasse.eta_w_steif
+        K_1 = self.schraeg_schreiben(self.je_fuge_schreiben(f, e, p, w), e, p, w)
+        n, fugen = w.zahl("n", "n", f.bild.anzahl, stellen=0), w.zahl("p", "p", f.lagen.fugen,
+                                                                      stellen=0)
+        K = w.wert("K_ser", "K_{ser}", Groesse.aus_si(
+            eta * f.bild.anzahl * f.lagen.fugen * K_1.groesse.si, MN_PRO_M), 1)
+        p.formel(K, r"@e \cdot @n \cdot @p \cdot @K",
+                 {"e": w.zahl("eta_K", r"\eta_{w}", eta, stellen=2), "n": n, "p": fugen, "K": K_1},
+                 titel=self.STEIFIGKEIT, referenz=self.steifigkeitstabelle,
+                 name="Verschiebungsmodul eines Anschlusses mit Stabdübeln")
+
+    def je_fuge_schreiben(self, f: Any, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Wert:
+        """Das Verschiebungsmodul je Stift und Fuge, längs der Faser."""
         rolle = min((h.rolle for h in f.bausteine(self.holzart).stifte.hoelzer),
                     key=lambda r: e.g(f"rho_k_{r}").si)
         beiwert = 3 if f.lagen.bleche == 0 else 6
@@ -377,13 +404,4 @@ class Holzverbindung(Verbindung):
                  referenz=TABELLE_21,
                  name=("Verschiebungsmodul eines Stifts, Holz–Holz" if beiwert == 3
                        else "Verschiebungsmodul eines Stabdübels, Stahl–Holz"))
-        K_1, schraeg = self.schraeg_schreiben(K_1, e, p, w)
-        je *= schraeg
-        n, fugen = w.zahl("n", "n", f.bild.anzahl, stellen=0), w.zahl("p", "p", f.lagen.fugen,
-                                                                      stellen=0)
-        K = w.wert("K_ser", "K_{ser}", Groesse.aus_si(eta * f.bild.anzahl * f.lagen.fugen * je * 1e3,
-                                                      MN_PRO_M), 1)
-        p.formel(K, r"@e \cdot @n \cdot @p \cdot @K",
-                 {"e": w.zahl("eta_K", r"\eta_{w}", eta, stellen=2), "n": n, "p": fugen, "K": K_1},
-                 titel=self.STEIFIGKEIT, referenz=TABELLE_21,
-                 name="Verschiebungsmodul eines Anschlusses mit Stabdübeln")
+        return K_1

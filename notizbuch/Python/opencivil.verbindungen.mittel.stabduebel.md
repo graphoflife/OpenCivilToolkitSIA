@@ -1,5 +1,5 @@
 ---
-erzeugt: 13eb9ae3b15b
+erzeugt: dce3baa4d42d
 art: modul
 tags: [modul]
 ---
@@ -572,6 +572,14 @@ def stifttrag_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, *, d: Wert
 Der Widerstand eines Stifts mit seiner Herleitung, mit dem Beiwert
 `eta` des Holzes – `werte` je Holz, wie [[opencivil.verbindungen.mittel.stabduebel#Stifttrag|Stifttrag.waende]].
 
+### reihe_schreiben
+
+```python
+def reihe_schreiben(p: Protokoll, w: Zwischenwerte, wert: float, n: int, x: Wandwerte, d: Wert) -> Wert
+```
+
+k_red von `n` Stiften hintereinander (6.1.4.2), mit seiner Herleitung: er gilt auch für Nägel.
+
 ### _lochleibung_schreiben
 
 ```python
@@ -609,16 +617,19 @@ f_h,α,k eines Holzes; `welches` ist im Index seine Nummer, etwa «1,».
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holzende]]
+- [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
+- [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul
 
-- [[Beiwert mehrerer Stabdübel hintereinander]] · `stifttrag_schreiben`
+- [[Beiwert mehrerer Stabdübel hintereinander]] · `reihe_schreiben`
 - [[Fliessmoment eines Stabdübels]] · `stifttrag_schreiben`
 - [[Hilfswert eines dünnen Seitenholzes]] · `Schlitztrag.hilfswerte_schreiben`
 - [[Hilfswert eines Holzes zwischen zwei Blechen]] · `Aussentrag.hilfswerte_schreiben`

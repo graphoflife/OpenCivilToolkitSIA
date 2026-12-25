@@ -176,4 +176,7 @@ SAETZE: Dict[str, str] = {
     "Wie die Schrauben zueinander stehen": "How the screws stand to each other",
     "Woher kommt, was die Norm nicht sagt":
         "Where the values come from that the [Norm:sg] does not give",
+    "Der Durchmesser der Nägel": "The diameter of the nails",
+    "Im Holz": "In the [Holz:sg]",
+    "Ob das Holz vorgebohrt ist": "Whether the [Holz:sg] is predrilled",
 }

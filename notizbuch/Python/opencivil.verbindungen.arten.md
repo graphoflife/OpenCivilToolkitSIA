@@ -1,5 +1,5 @@
 ---
-erzeugt: 073ae4197ac8
+erzeugt: 977858a3d48a
 art: modul
 tags: [modul]
 ---
@@ -42,6 +42,7 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
 - [[opencivil.verbindungen.arten.kreuz_bild]] – Ansicht und Schnitt zweier gekreuzter Hölzer.
 - [[opencivil.verbindungen.arten.laschenstoss]] – zwei Hölzer, mit Laschen aus Holz gestossen.
+- [[opencivil.verbindungen.arten.lochblech]] – ein Holz zwischen zwei Lochblechen, genagelt.
 - [[opencivil.verbindungen.arten.mit_bolzen]] – was die Verbindungen mit Bolzen im Holz teilen.
 - [[opencivil.verbindungen.arten.profilstoss]] – ein I-Profil, mit geschraubten Laschen gestossen.
 - [[opencivil.verbindungen.arten.profilstoss_bild]] – Ansicht, Blick von oben und Schnitt eines Stosses mit Laschen.
@@ -102,6 +103,7 @@ Womit verbunden wird.
 - `STUETZENSTOSS = ('stuetzenstoss', beschriftung(T('Stützenstoss')), T('Zwei Stücke der…`
 - `SCHLITZBLECH = ('schlitzblech', beschriftung(T('Schlitzblech')), T('Ein bis vier Ble…`
 - `AUSSENBLECHE = ('aussenbleche', beschriftung(T('Bleche aussen')), T('Zwei Bleche aus…`
+- `LOCHBLECH = ('lochblech', beschriftung(T('Lochbleche')), T('Zwei dünne Lochbleche…`
 - `LASCHENSTOSS = ('laschenstoss', beschriftung(T('Laschenstoss')), T('Ein Stab in der …`
 - `GEKREUZT = ('gekreuzt', beschriftung(T('Gekreuzte Hölzer')), T('Zwei Hölzer unte…`
 - `SCHWELLE = ('schwelle', beschriftung(T('Stütze auf Schwelle')), T('Eine Stütze a…`
@@ -141,6 +143,7 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.schlitzblech]]

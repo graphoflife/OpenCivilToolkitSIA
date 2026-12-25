@@ -1,6 +1,6 @@
 # Beispiel
 
-787 calcoli eseguiti, 961 valori determinati.
+811 calcoli eseguiti, 984 valori determinati.
 
 ## Sviluppo
 
@@ -13219,6 +13219,434 @@ $$
 \alpha_{Rt,\text{GZT}} = \frac{R_{k,d}}{F_{ax,c,Ed}} = \frac{7\,\mathrm{kN}}{4.24\,\mathrm{kN}} = 1.65 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+### Lamiere forate: Asta tesa con lamiere forate
+
+**Lunghezza di un chiodo**
+
+$$
+l = 50\,\mathrm{mm}
+$$
+
+**Spinotti sovrapposti**
+
+$$
+n_1 = 5
+$$
+
+**Uno dietro l’altro, parallelamente alla fibratura**
+
+$$
+n_2 = 4
+$$
+
+**Distanza tra loro, parallelamente alla fibratura** *(SIA 265:2012, 6.4.2.1.3, tabella 24)*
+
+$$
+a_1 = 40\,\mathrm{mm}
+$$
+
+**Distanza da una fila all’altra, perpendicolarmente alla fibratura** *(SIA 265:2012, 6.4.2.1.3, tabella 24)*
+
+$$
+a_2 = 20\,\mathrm{mm}
+$$
+
+**Dalla prima colonna di spinotti al legno di testa** *(SIA 265:2012, 6.4.2.1.3, tabella 24)*
+
+$$
+a_3 = 60\,\mathrm{mm}
+$$
+
+**Larghezza del legno**
+
+$$
+b = 120\,\mathrm{mm}
+$$
+
+**Altezza del legno**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Dalla cerniera al legno di testa**
+
+$$
+u = 5\,\mathrm{mm}
+$$
+
+**Spessore di una lamiera**
+
+$$
+t = 2\,\mathrm{mm}
+$$
+
+**Diametro dei fori nella lamiera**
+
+$$
+d_0 = 5\,\mathrm{mm}
+$$
+
+**Passo dei fori nella lamiera, in entrambe le direzioni**
+
+$$
+a_L = 20\,\mathrm{mm}
+$$
+
+**Distanza nella lamiera fino alla sua estremità**
+
+$$
+e_x = 10\,\mathrm{mm}
+$$
+
+**Distanza dal bordo nella lamiera in alto e in basso**
+
+$$
+e_z = 10\,\mathrm{mm}
+$$
+
+**Diametro dei mezzi di unione**
+
+$$
+d = 4\,\mathrm{mm}
+$$
+
+**Coefficiente di umidità del legno** *(SIA 265:2012, 3.2.1.3, tabella 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Resistenza alla trazione dei chiodi, almeno** *(SIA 265:2012, 6.4.1.1)*
+
+$$
+f_{u,k} = 600\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Forma
+
+GL24h, 120 × 200 mm, tra due lamiere forate di 2.0 mm, con 20 chiodi scanalati 4.0 × 50 su ogni lato.
+
+**Braccio di leva tra la cerniera e i mezzi di unione** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 5\,\mathrm{mm} + 60\,\mathrm{mm} + \frac{\left(4 - 1\right) \cdot 40\,\mathrm{mm}}{2} = 125\,\mathrm{mm}
+$$
+
+> **Ipotesi:** I chiodi sono infissi senza preforatura, perpendicolarmente alla fibratura. Hanno una resistenza alla trazione di almeno 600 N/mm² e scanalature su 8 diametri (SIA 265:2012, 6.4.1.1).
+
+**Modulo di scorrimento per chiodo e giunto, parallelamente alla fibratura** *(SIA 265:2012, 6.4.2.1.5, tabella 25)*
+
+$$
+K_{ser,1} = 120 \cdot \left(d\right)^{1.7} = 120 \cdot \left(4\right)^{1.7} = 1267\,\mathrm{N}/\mathrm{mm} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Dell’intero collegamento, con l’umidità del legno – per una molla nel sistema di travi** *(SIA 265:2012, 6.4.2.1.5, tabella 25)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 1 \cdot 20 \cdot 2 \cdot 1267\,\mathrm{N}/\mathrm{mm} = 50.7\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Non verificato
+
+Come le lamiere sono fissate dall’altro lato.
+
+L’instabilità flessionale delle lamiere in compressione.
+
+Il legno accanto al collegamento, comprese instabilità flessionale e svergolamento.
+
+In una travatura reticolare calcolata con cerniere, la riduzione per la flessione delle aste (SIA 265:2012, 5.3.6.2.2).
+
+Fatica, terremoto e incendio.
+
+### Chiodi nel legno
+
+#### Chiodi nel legno – GZT
+
+**Componente lungo l’asta, da N e M** *(per impostazione)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{30\,\mathrm{kN}}{20} + \frac{0\,\mathrm{kNm} \cdot 40\,\mathrm{mm}}{56000\,\mathrm{mm}^{2}} = 1.5\,\mathrm{kN}
+$$
+
+**Componente perpendicolare all’asta, da V e M** *(per impostazione)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{20} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{56000\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Forza nel punto più sfruttato, per due chiodi**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(1.5\,\mathrm{kN}\right)^{2} + \left(0\,\mathrm{kN}\right)^{2}} = 1.5\,\mathrm{kN}
+$$
+
+**Profondità di un chiodo nel legno**
+
+$$
+s = l - t = 50\,\mathrm{mm} - 2\,\mathrm{mm} = 48\,\mathrm{mm}
+$$
+
+**Parallelamente alla fibratura: da 12 diametri di profondità, con una lamiera spessa** *(SIA 265:2012, 6.4.2.1.1, tabella 22)*
+
+$$
+R_{0,d} = 161 \cdot \left(d\right)^{1.7} = 161 \cdot \left(4\right)^{1.7} = 1700\,\mathrm{N} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Più spinotti uno dietro l’altro portano ciascuno meno** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 4^{-0.1} \cdot \sqrt[4]{\frac{40\,\mathrm{mm}}{10 \cdot 4\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 0{}^{\circ}}{90^{\circ}} + \frac{0{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.871
+\end{aligned}
+$$
+
+**Resistenza di un punto: due chiodi, uno per lato** *(SIA 265:2012, 6.4.1.2, (98))*
+
+$$
+R_d = 2 \cdot \eta_w \cdot k_{red} \cdot R_{0,d} = 2 \cdot 1 \cdot 0.871 \cdot 1700\,\mathrm{N} = 2.96\,\mathrm{kN}
+$$
+
+**Forza contro resistenza di un punto**
+
+$$
+F_{Ed} = 1.5\,\mathrm{kN} \quad \le \quad R_d = 2.96\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fh,\text{GZT}} = \frac{R_d}{F_{Ed}} = \frac{2.96\,\mathrm{kN}}{1.5\,\mathrm{kN}} = 1.97 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Legno nel collegamento
+
+#### Legno nel collegamento – GZT
+
+**Sezione: i chiodi fino a 5 mm senza preforatura non la indeboliscono** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot h = 120\,\mathrm{mm} \cdot 200\,\mathrm{mm} = 24000\,\mathrm{mm}^{2}
+$$
+
+**Resistenza a trazione della sezione netta** *(SIA 265:2012, 4.2.1.1, (6))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 24000\,\mathrm{mm}^{2} = 288\,\mathrm{kN}
+$$
+
+**Resistenza al rifollamento parallelamente alla fibratura, non preforato** *(SIA 265:2012, 6.1.4.3, tabella 18)*
+
+$$
+\begin{aligned}
+  f_{h,k} &= 0.082 \cdot \left(d\right)^{-0.3} \cdot \rho_k \\
+  &= 0.082 \cdot \left(4\right)^{-0.3} \cdot 380 \\
+  &= 20.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Momento di snervamento del mezzo di unione** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 600 \cdot \left(4\right)^{2.6} \\
+  &= 6617\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Profondità del blocco che si strappa su ogni lato** *(per impostazione)*
+
+$$
+\begin{aligned}
+  t_{ef} &= \min\left(0.4 \cdot s;\ 1.16 \cdot \sqrt{\frac{M_{u,k}}{f_{h,k} \cdot d}}\right) \\
+  &= \min\left(0.4 \cdot 48\,\mathrm{mm};\ 1.16 \cdot \sqrt{\frac{6617\,\mathrm{Nmm}}{20.6\,\mathrm{N}/\mathrm{mm}^{2} \cdot 4\,\mathrm{mm}}}\right) \\
+  &= 10.4\,\mathrm{mm}
+\end{aligned}
+$$
+
+**La sua larghezza, accanto ai chiodi**
+
+$$
+b_n = \left(n_1 - 1\right) \cdot \left(a_2 - d\right) = \left(5 - 1\right) \cdot \left(20\,\mathrm{mm} - 4\,\mathrm{mm}\right) = 64\,\mathrm{mm}
+$$
+
+**Entrambi i blocchi tengono sul retro in trazione** *(per impostazione)*
+
+$$
+R_{t,d} = 2 \cdot \eta_w \cdot f_{t,0,d} \cdot b_n \cdot t_{ef} = 2 \cdot 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64\,\mathrm{mm} \cdot 10.4\,\mathrm{mm} = 16\,\mathrm{kN}
+$$
+
+**La sua lunghezza fino al legno di testa, accanto ai chiodi**
+
+$$
+\begin{aligned}
+  l_n &= a_3 + \left(n_2 - 1\right) \cdot a_1 - \left(n_2 - 0.5\right) \cdot d \\
+  &= 60\,\mathrm{mm} + \left(4 - 1\right) \cdot 40\,\mathrm{mm} - \left(4 - 0.5\right) \cdot 4\,\mathrm{mm} \\
+  &= 166\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Oppure a taglio, sul fondo e sui due fianchi** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= 2 \cdot \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right) \\
+  &= 2 \cdot 1 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 166\,\mathrm{mm} \cdot \left(64\,\mathrm{mm} + 2 \cdot 10.4\,\mathrm{mm}\right) \\
+  &= 40.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Hn,\text{GZT}} = \frac{R_{v,d}}{N_{Ed}} = \frac{40.5\,\mathrm{kN}}{30\,\mathrm{kN}} = 1.35 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Trazione perpendicolare alla fibratura nel legno
+
+#### Trazione perpendicolare alla fibratura nel legno – GZT
+
+Nessun’azione → nessuna verifica.
+
+### Rifollamento
+
+Tutte le forze qui valgono per la lamiera più sollecitata: riceve il 50 % del totale.
+
+#### Rifollamento – GZT
+
+**Componente lungo l’asta, da N e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{15\,\mathrm{kN}}{20} + \frac{0\,\mathrm{kNm} \cdot 40\,\mathrm{mm}}{56000\,\mathrm{mm}^{2}} = 0.75\,\mathrm{kN}
+$$
+
+**Componente perpendicolare all’asta, da V e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{20} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{56000\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Lamiera: rifollamento lungo l’asta** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{10\,\mathrm{mm}}{5\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 4\,\mathrm{mm} \cdot 2\,\mathrm{mm} \\
+  &= 5.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Lamiera: rifollamento perpendicolarmente all’asta** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,z} &= 0.85 \cdot \frac{e_{1,p,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{10\,\mathrm{mm}}{5\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 4\,\mathrm{mm} \cdot 2\,\mathrm{mm} \\
+  &= 5.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{F_{b,Rd,p,x}}{F_{x,Ed}} = \frac{5.5\,\mathrm{kN}}{0.75\,\mathrm{kN}} = 7.40 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Rottura attraverso i fori
+
+Tutte le forze qui valgono per la lamiera più sollecitata: riceve il 50 % del totale.
+
+#### Rottura attraverso i fori – GZT
+
+**Lamiera: un blocco si strappa, sotto trazione**
+
+$$
+A_{t,p,N} = \left(l_{t,p,N} - n_{t,p,N} \cdot d_0\right) \cdot t_p = \left(80\,\mathrm{mm} - 4 \cdot 5\,\mathrm{mm}\right) \cdot 2\,\mathrm{mm} = 120\,\mathrm{mm}^{2}
+$$
+
+**Lamiera: un blocco si strappa, sotto trazione**
+
+$$
+A_{v,p,N} = \left(l_{v,p,N} - n_{v,p,N} \cdot d_0\right) \cdot t_p = \left(260\,\mathrm{mm} - 13 \cdot 5\,\mathrm{mm}\right) \cdot 2\,\mathrm{mm} = 390\,\mathrm{mm}^{2}
+$$
+
+**Lamiera: un blocco si strappa, sotto trazione** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,p,N} &= \frac{0.9 \cdot f_u \cdot A_{t,p,N} + \frac{f_y}{\sqrt{3}} \cdot A_{v,p,N}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 120\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 390\,\mathrm{mm}^{2}}{1.25} \\
+  &= 108\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Lamiera: area senza i fori**
+
+$$
+A_{net} = 150\,\mathrm{mm}^{2}
+$$
+
+**Lamiera: trazione nella fila di fori** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,net} = \frac{0.9 \cdot f_u \cdot A_{net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 150\,\mathrm{mm}^{2}}{1.25} = 55.1\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{net,\text{GZT}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{55.1\,\mathrm{kN}}{15\,\mathrm{kN}} = 3.67 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Tensione nella lamiera
+
+Tutte le forze qui valgono per la lamiera più sollecitata: riceve il 50 % del totale.
+
+#### Tensione nella lamiera – GZT
+
+**Una lamiera forata porta solo tra i fori** *(per impostazione)*
+
+$$
+t_{ef} = t \cdot \left(1 - \frac{d_0}{a_L}\right) = 2\,\mathrm{mm} \cdot \left(1 - \frac{5\,\mathrm{mm}}{20\,\mathrm{mm}}\right) = 1.5\,\mathrm{mm}
+$$
+
+**Tensione normale massima nella lamiera**
+
+$$
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t_{ef} \cdot h_p} + \frac{6 \cdot M_{Ed}}{t_{ef} \cdot \left(h_p\right)^{2}} \\
+  &= \frac{15\,\mathrm{kN}}{1.5\,\mathrm{mm} \cdot 100\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{1.5\,\mathrm{mm} \cdot \left(100\,\mathrm{mm}\right)^{2}} \\
+  &= 100\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Tensione tangenziale nella lamiera, distribuita uniformemente**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t_{ef} \cdot h_p} = \frac{0\,\mathrm{kN}}{1.5\,\mathrm{mm} \cdot 100\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(100\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 100\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente contro limite di snervamento**
+
+$$
+\sigma_{v,Ed} = 100\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{100\,\mathrm{N}/\mathrm{mm}^{2}} = 3.38 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -21101,6 +21529,12 @@ $$
 e_S = e_1 + \frac{\left(m_w - 1\right) \cdot p_1}{2}
 $$
 
+**Modulo di scorrimento per chiodo e giunto, parallelamente alla fibratura** *(SIA 265:2012, 6.4.2.1.5, tabella 25)*
+
+$$
+K_{ser,1} = 120 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
 ### Taglio dei bulloni
 
 **Componente lungo l’asta, da N e M** *(SIA 263:2013, 6.6.3.1)*
@@ -21217,6 +21651,12 @@ $$
 \sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}}
 $$
 
+**Una lamiera forata porta solo tra i fori** *(per impostazione)*
+
+$$
+t_{ef} = t \cdot \left(1 - \frac{d_0}{a_L}\right)
+$$
+
 ### Saldatura d’angolo
 
 **Per saldatura nel punto estremo, da N e M**
@@ -21329,6 +21769,48 @@ $$
 
 $$
 \eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}}
+$$
+
+**Sezione: i chiodi fino a 5 mm senza preforatura non la indeboliscono** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot h
+$$
+
+**Resistenza al rifollamento parallelamente alla fibratura, non preforato** *(SIA 265:2012, 6.1.4.3, tabella 18)*
+
+$$
+f_{h,k} = 0.082 \cdot \left(d\right)^{-0.3} \cdot \rho_k \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+$$
+
+**Profondità del blocco che si strappa su ogni lato** *(per impostazione)*
+
+$$
+t_{ef} = \min\left(0.4 \cdot s;\ 1.16 \cdot \sqrt{\frac{M_{u,k}}{f_{h,k} \cdot d}}\right)
+$$
+
+**La sua larghezza, accanto ai chiodi**
+
+$$
+b_n = \left(n_1 - 1\right) \cdot \left(a_2 - d\right)
+$$
+
+**Entrambi i blocchi tengono sul retro in trazione** *(per impostazione)*
+
+$$
+R_{t,d} = 2 \cdot \eta_w \cdot f_{t,0,d} \cdot b_n \cdot t_{ef}
+$$
+
+**La sua lunghezza fino al legno di testa, accanto ai chiodi**
+
+$$
+l_n = a_3 + \left(n_2 - 1\right) \cdot a_1 - \left(n_2 - 0.5\right) \cdot d
+$$
+
+**Oppure a taglio, sul fondo e sui due fianchi** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+R_{v,d} = 2 \cdot \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right)
 $$
 
 ### Trazione perpendicolare alla fibratura nel legno
@@ -21901,6 +22383,26 @@ $$
 
 $$
 R_{ax,1,d} = \eta_w \cdot \left(n_{tot}\right)^{-0.1} \cdot \pi \cdot d \cdot l_1 \cdot f_{v,\alpha,d}
+$$
+
+### Chiodi nel legno
+
+**Profondità di un chiodo nel legno**
+
+$$
+s = l - t
+$$
+
+**Parallelamente alla fibratura: da 12 diametri di profondità, con una lamiera spessa** *(SIA 265:2012, 6.4.2.1.1, tabella 22)*
+
+$$
+R_{0,d} = 161 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Resistenza di un punto: due chiodi, uno per lato** *(SIA 265:2012, 6.4.1.2, (98))*
+
+$$
+R_d = 2 \cdot \eta_w \cdot k_{red} \cdot R_{0,d}
 $$
 
 ### Fondazione
@@ -23527,6 +24029,31 @@ $$
 
 > **Nota:** Trazione perpendicolare alla fibratura nel legno – GZT: Il collegamento si estende sul 71 % dell’altezza: dal 70 % in su non serve alcun rinforzo.
 
+### Asta tesa con lamiere forate
+
+**Dati del collegamento**
+
+$$
+b = 120\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad n_1 = 5 \qquad n_2 = 4 \qquad a_1 = 40\,\mathrm{mm} \qquad a_2 = 20\,\mathrm{mm} \qquad a_3 = 60\,\mathrm{mm} \qquad t = 2\,\mathrm{mm} \qquad l = 50\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M nei mezzi di unione [kNm] |
+| :--- | ---: | ---: | ---: |
+| GZT | $0.0$ | $30.0$ | $0.00$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Chiodi nel legno | GZT | $R_d = 2.96\,\mathrm{kN}$ | $F_{Ed} = 1.50\,\mathrm{kN}$ | $1.97$ |
+| Legno nel collegamento | GZT | $R_{v,d} = 40.5\,\mathrm{kN}$ | $N_{Ed} = 30.0\,\mathrm{kN}$ | $1.35$ |
+| Trazione perpendicolare alla fibratura nel legno | GZT | – | – | – |
+| Rifollamento | GZT | $F_{b,Rd,p,x} = 5.5\,\mathrm{kN}$ | $F_{x,Ed} = 0.75\,\mathrm{kN}$ | $7.40$ |
+| Rottura attraverso i fori | GZT | $N_{Rd,net} = 55.1\,\mathrm{kN}$ | $N_{Ed} = 15.0\,\mathrm{kN}$ | $3.67$ |
+| Tensione nella lamiera | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 100.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.38$ |
+
+> **Nota:** Trazione perpendicolare alla fibratura nel legno – GZT: Nessun’azione → nessuna verifica.
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -24632,6 +25159,28 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Dall’estradosso della trave principale a quello della trave secondaria | $o$ | $0$ | mm | Valore predefinito |
 | Coppie sovrapposte | $n_z$ | $1$ |  | Valore predefinito |
 | Coppie affiancate | $n_y$ | $2$ |  | Valore predefinito |
+| Distanza tra loro, parallelamente alla fibratura | $a_1$ | $40$ | mm | Valore predefinito |
+| Distanza da una fila all’altra, perpendicolarmente alla fibratura | $a_2$ | $20$ | mm | Valore predefinito |
+| Dalla prima colonna di spinotti al legno di testa | $a_3$ | $60$ | mm | Valore predefinito |
+| Larghezza del legno | $b$ | $120$ | mm | Valore predefinito |
+| Diametro dei mezzi di unione | $d$ | $4$ | mm | Valore predefinito |
+| Diametro dei fori nella lamiera | $d_0$ | $5$ | mm | Valore predefinito |
+| Distanza nella lamiera fino alla sua estremità | $e_x$ | $10$ | mm | Valore predefinito |
+| Distanza dal bordo nella lamiera in alto e in basso | $e_z$ | $10$ | mm | Valore predefinito |
+| Coefficiente di umidità del legno | $\eta_w$ | $1$ |  | Valore predefinito |
+| Resistenza alla trazione dei chiodi, almeno | $f_{u,k}$ | $600$ | N/mm² | Valore predefinito |
+| Altezza del legno | $h$ | $200$ | mm | Valore predefinito |
+| Lunghezza di un chiodo | $l$ | $50$ | mm | Valore predefinito |
+| Grado di conformità Tensione nella lamiera – GZT | $\alpha_{sig,\text{GZT}}$ | $3.38$ |  | calcolato |
+| Grado di conformità Legno nel collegamento – GZT | $\alpha_{Hn,\text{GZT}}$ | $1.35$ |  | calcolato |
+| Grado di conformità Rifollamento – GZT | $\alpha_{Fb,\text{GZT}}$ | $7.40$ |  | calcolato |
+| Grado di conformità Rottura attraverso i fori – GZT | $\alpha_{net,\text{GZT}}$ | $3.67$ |  | calcolato |
+| Grado di conformità Chiodi nel legno – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.97$ |  | calcolato |
+| Passo dei fori nella lamiera, in entrambe le direzioni | $a_L$ | $20$ | mm | Valore predefinito |
+| Spinotti sovrapposti | $n_1$ | $5$ |  | Valore predefinito |
+| Uno dietro l’altro, parallelamente alla fibratura | $n_2$ | $4$ |  | Valore predefinito |
+| Spessore di una lamiera | $t$ | $2$ | mm | Valore predefinito |
+| Dalla cerniera al legno di testa | $u$ | $5$ | mm | Valore predefinito |
 | Larghezza del calcestruzzo sotto il pilastro, nella direzione delle ali | $B$ | $1200$ | mm | Valore predefinito |
 | Altezza del calcestruzzo sotto il pilastro | $H$ | $500$ | mm | Valore predefinito |
 | Lunghezza del calcestruzzo sotto il pilastro, nella direzione dell’anima | $L$ | $1200$ | mm | Valore predefinito |

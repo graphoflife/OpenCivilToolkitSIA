@@ -173,4 +173,7 @@ SAETZE: Dict[str, str] = {
     "Stellung": "Posizione",
     "Wie die Schrauben zueinander stehen": "Come le viti stanno tra loro",
     "Woher kommt, was die Norm nicht sagt": "Da dove viene ciò che [Norm:il] non indica",
+    "Der Durchmesser der Nägel": "Il diametro dei chiodi",
+    "Im Holz": "[Holz:Nel]",
+    "Ob das Holz vorgebohrt ist": "Se [Holz:il] è preforato",
 }

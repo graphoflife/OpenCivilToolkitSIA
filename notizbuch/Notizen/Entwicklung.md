@@ -7,6 +7,34 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, achter Teil b) – Lochbleche mit Rillennägeln
+
+Neu unter «Stahl–Holz»: ein Holz zwischen zwei dünnen Lochblechen, von beiden Seiten
+genagelt. Beispiel: 120 × 200 aus GL24h, zwei Bleche von 2 mm, je Seite 20
+Rillennägel 4.0 × 50, N = 30 kN. Die Nägel hätten 1.97, am knappsten sind mit 1.35
+die Blöcke, die mit den Nägeln ausreissen.
+
+Warum so gebaut:
+
+- **Eine Stelle sind zwei Nägel,** von jeder Seite einer. So bleibt die Verteilung
+  dieselbe wie bei Stabdübeln.
+- **Ohne Vorbohrung nur bis ρ_k = 420 kg/m³** (6.4.1.3). Eiche verfehlt, bis man
+  «Vorgebohrt» wählt; dann dürfen die Nägel auch enger stehen.
+- **Der Block, der ausreisst,** steht nicht in der SIA 265:2012. Er ist trotzdem
+  gerechnet, weil er bei vielen kleinen Nägeln massgebend wird; woher die Formel
+  kommt, sagen die [[Annahmen]].
+- **Alle Löcher zählen,** auch die ohne Nagel: ein Lochblech ist überall gelocht. Im
+  Riss durch die Löcher zählt die ganze Reihe, in der Spannung eine kleinere Dicke.
+- **Die Abstände passen ins Raster** des Blechs. Eigene, die es nicht treffen, meldet
+  die App, sie rechnet aber weiter.
+- **Nägel, die zu kurz sind** oder sich in der Mitte treffen, stehen rot (6.4).
+- **Kleine Kräfte zeigt die Herleitung genauer:** unter 3 kN je Verbindungsmittel zwei
+  Stellen, unter 1 kNm drei. Ein Nagel mit 0.75 kN stand als 0.8 da, und wer die
+  nächste Formel nachrechnete, lag 7 % daneben. Das gilt für alle Verbindungen.
+- **Datenfassung 38:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen, achter Teil a) – schräge Vollgewindeschrauben
 
 Neu unter «Holz–Holz»: ein Nebenträger, stirnseitig mit schrägen Schrauben an einen

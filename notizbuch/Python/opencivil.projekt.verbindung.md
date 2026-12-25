@@ -1,5 +1,5 @@
 ---
-erzeugt: 9fad20b7b91e
+erzeugt: af067ff78d85
 art: modul
 tags: [modul]
 ---
@@ -382,7 +382,7 @@ Eine Verbindung – siehe Dateikopf.
 - `tragend: str = 'HEA 200'` – Das Profil, das ihn trägt: die Stütze oder der Hauptträger.
 - `stahl_tragend: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.FAHNENBLECH…`
 - `stahl_blech: str = materialfeld('baustahl', wirkt=Wenn(({'art': tuple((a for a in Verbin…`
-- `holz: str = materialfeld('holz', wirkt=wenn('art', Verbindungsart.SCHLITZBLECH, V…`
+- `holz: str = materialfeld('holz', wirkt=wenn('art', *Paarung.STAHL_HOLZ.arten, *Pa…`
 - `holz_2: str = materialfeld('holz', wirkt=wenn('art', *Paarung.HOLZ_HOLZ.arten))` – Das zweite Holz: das der Laschen, das, an dem der Stab endet, oder das, worauf er drückt.
 - `stahl_stuetze: str = materialfeld('baustahl', wirkt=wenn('art', *Paarung.STAHL_BETON.arten…`
 - `beton: str = materialfeld('beton', wirkt=wenn('art', *Paarung.STAHL_BETON.arten, *…`
@@ -397,6 +397,7 @@ Eine Verbindung – siehe Dateikopf.
 - `stuetzenstoss: StuetzenstossEintrag = teil(StuetzenstossEintrag, heisst=T('Stützenstoss'))`
 - `schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T('Schlitzblech'))`
 - `aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T('Bleche aussen'))`
+- `lochblech: LochblechEintrag = teil(LochblechEintrag, heisst=T('Lochbleche'))`
 - `laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T('Laschenstoss'))`
 - `gekreuzt: GekreuztEintrag = teil(GekreuztEintrag, heisst=T('Gekreuzte Hölzer'))`
 - `schwelle: SchwelleEintrag = teil(SchwelleEintrag, heisst=T('Stütze auf Schwelle'))`

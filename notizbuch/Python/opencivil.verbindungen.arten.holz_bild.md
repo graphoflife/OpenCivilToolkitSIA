@@ -1,5 +1,5 @@
 ---
-erzeugt: e2c226f072c2
+erzeugt: 3219d2beca4c
 art: modul
 tags: [modul]
 ---
@@ -13,7 +13,7 @@ Aus dem [[opencivil.verbindungen.arten.holzende#Holzende|Holzende]] das Bild in
 den Wörtern von [[opencivil.verbindungen.zeichnung]]: oben die Ansicht von
 der Seite, darunter der waagrechte Schnitt durch eine Reihe Stifte. Bleche in
 Schlitzen ([[opencivil.verbindungen.arten.holz_bild#bild|bild]]) sind in der Ansicht verdeckt, Bleche aussen
-([[opencivil.verbindungen.arten.holz_bild#bild_aussen|bild_aussen]]) und Laschen ([[opencivil.verbindungen.arten.holz_bild#bild_laschen|bild_laschen]]) verdecken das Holz.
+([[opencivil.verbindungen.arten.holz_bild#bild_aussen|bild_aussen]], [[opencivil.verbindungen.arten.holz_bild#bild_genagelt|bild_genagelt]]) und Laschen ([[opencivil.verbindungen.arten.holz_bild#bild_laschen|bild_laschen]]) verdecken das Holz.
 Gerechnet wird hier nichts.
 
 
@@ -62,6 +62,14 @@ def bild_laschen(f: 'Stossform') -> List[Sicht]
 
 Die eine Seite eines Stosses mit Laschen: so hoch wie das Holz, bis zu ihrem eigenen Hirnholz.
 
+### bild_genagelt
+
+```python
+def bild_genagelt(f: 'Nagelform') -> List[Sicht]
+```
+
+Mit Blechen aussen und Nägeln, die von jeder Seite her im Holz stecken bleiben.
+
 ### _lagen
 
 ```python
@@ -81,10 +89,11 @@ Von der Seite – `vorne`: der Beschlag liegt vor dem Holz.
 ### _schnitt_aussen
 
 ```python
-def _schnitt_aussen(f: 'Holzende', am: Beschlag, dicke: Mass) -> Sicht
+def _schnitt_aussen(f: 'Holzende', am: Beschlag, dicke: Mass, tief: Optional[float]=None) -> Sicht
 ```
 
-Mit dem Beschlag auf beiden Seiten; `dicke` ist sein Mass, ab null.
+Mit dem Beschlag auf beiden Seiten; `dicke` ist sein Mass, ab null. `tief`:
+so weit stecken Nägel von jeder Seite her im Holz, mm – sonst gehen Bolzen durch.
 
 
 ## Konstanten
@@ -98,6 +107,7 @@ Mit dem Beschlag auf beiden Seiten; `dicke` ist sein Mass, ab null.
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.zeichnung]]
 
@@ -105,4 +115,5 @@ Mit dem Beschlag auf beiden Seiten; `dicke` ist sein Mass, ab null.
 
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]

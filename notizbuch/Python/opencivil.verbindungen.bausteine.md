@@ -1,5 +1,5 @@
 ---
-erzeugt: b19ae4a10757
+erzeugt: 6dd7f985d8da
 art: modul
 tags: [modul]
 ---
@@ -81,17 +81,28 @@ Ein Blech, durch das die Schrauben gehen.
 - `hoehe: Optional[float] = None` – Die Höhe, wo das Blech in der Lochreihe auch das Moment der Schrauben trägt.
 - `anzahl: int = 1` – Wie viele gleiche nebeneinander liegen: jedes bekommt seinen Teil der Kraft.
 - `teil: str = ''` – Wie dieser Teil heisst, wo die anderen Bleche anders aussehen.
+- `raster: Optional[float] = None` – Der Abstand der Löcher in beiden Richtungen, wo es überall welche hat: ein Lochblech.
+
+#### Lochblech.lochhoehen
+
+```python
+def lochhoehen(self, bild: Schraubenbild, d_0: float) -> List[float]
+```
+
+Die Löcher in der Lochreihe, je über der Mitte des Blechs: die der
+Schrauben, in einem Lochblech auch alle ohne eine.
 
 ### risse_am_ende
 
 ```python
-def risse_am_ende(bild: Schraubenbild, e: float, hoehe: float, scherlinie: float) -> Tuple[Riss, ...]
+def risse_am_ende(bild: Schraubenbild, e: float, hoehe: float, scherlinie: float, raster: Optional[float]=None) -> Tuple[Riss, ...]
 ```
 
 Wie ein Blech am Ende reisst, durch das die Schrauben `bild` gehen:
 unter V durch die Lochreihe über seine `hoehe` oder als Block mit der
 `scherlinie`, unter N als Block. `e` ist der Rand hinter der letzten
-Spalte.
+Spalte. In einem Lochblech, mit einem `raster`, hat jede Linie überall
+Löcher, auch auf Abscheren.
 
 ### Schraubengruppe
 
@@ -124,6 +135,7 @@ Ein voller Schnitt durch ein Blech, unter N, V und M in seiner Ebene.
 - `ort: str = ''` – Wo er liegt – nur, wo eine Verbindung mehrere hat.
 - `zeichen: str = 'h_p'` – Wie seine Höhe in der Herleitung heisst.
 - `knickt: bool = True` – Ob das Blech hier unter Druck ausknicken kann – nicht im Steg gleich neben einer Naht.
+- `loecher: Optional[Tuple[float, float]] = None` – Ein Lochblech: Durchmesser und Abstand seiner Löcher.
 
 ### Nahtpaar
 
@@ -204,6 +216,7 @@ Schlitze gehen über die ganze Höhe.
 - `gegenueber: bool = False` – Ob es von der anderen Seite des Stosses her kommt.
 - `ausmitte: float = 0.0` – Wie weit neben seiner Achse, quer zur Ebene der Kräfte, sie angreifen, m.
 - `weiter: float = 0.0` – Wie weit es hinter der letzten Spalte noch zur Verbindung gehört, m: eine Lasche bis zur Mitte des Stosses.
+- `eindringung: Optional[float] = None` – Wie tief die Stifte von jeder Seite her darin stecken, m – `None`: sie gehen ganz durch.
 - `winkel: Optional[float] = None` – Läuft es durch: unter welchem Winkel zum Holz, das hier endet, Grad.
 - `hoehe: str = 'h'` – Das Feld seiner Höhe.
 
@@ -406,4 +419,5 @@ Wie die Stifte im Holz stehen, sonst die Schrauben der ersten Gruppe.
 - [[opencivil.verbindungen.knoten]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.stoss]]

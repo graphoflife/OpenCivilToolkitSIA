@@ -1,5 +1,5 @@
 ---
-erzeugt: c5bef6ef0fa9
+erzeugt: 66a9d3a36867
 art: modul
 tags: [modul]
 ---
@@ -487,6 +487,15 @@ def vollgewindeschrauben(roh: Any) -> Tuple[Any, List[str]]
 ```
 
 Der Uebergang zu den schraegen Vollgewindeschrauben (2026-12-25): eine
+Verbindung hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
+
+### lochbleche
+
+```python
+def lochbleche(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den genagelten Lochblechen (2026-12-25): eine
 Verbindung hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung

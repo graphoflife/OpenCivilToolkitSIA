@@ -531,6 +531,45 @@ HILFE: Dict[str, Dict[str, dict]] = {
         },
         "kombinationen": KOMBINATIONEN_AM_HOLZ,
     },
+    "lochblech": {
+        "holz": HOLZENDE,
+        "naegel": {
+            "zeilen": [
+                [T("Was"), T("Rillennägel, auf jeder Seite gleich viele an denselben Stellen. Reihen und "
+                             "Spalten gelten je Seite")],
+                [T("Länge"), T("voll trägt ein Nagel ab 9 Durchmessern im Holz, längs der Faser steigt es "
+                               "bis 12. Zu lange kommen denen der anderen Seite zu nahe")],
+                [T("Vorgebohrt"), T("nötig in schwerem Holz, etwa Eiche oder Buche. Die Nägel dürfen dann "
+                                    "näher beieinander stehen")],
+                [T("Hintereinander"), T("mehrere in einer Reihe tragen je weniger, darum hilft eine "
+                                        "Reihe mehr als eine Spalte mehr")],
+            ],
+        },
+        "abstaende": {
+            "zeilen": [
+                [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner "
+                                         "als die Mindestabstände: ein zu kleiner steht im Bild "
+                                         "rot")],
+                ["a_1", T("längs der Faser, von Nagel zu Nagel: ein Vielfaches des Lochrasters")],
+                ["a_2", T("quer zur Faser, von Reihe zu Reihe: ebenso")],
+                ["a_3", T("bis zum Hirnholz. Reissen die Blöcke mit den Nägeln aus, hilft hier am "
+                          "meisten")],
+                [T("Rand"), T("oben und unten ergibt er sich aus der Höhe des Holzes. Ohne "
+                              "Querkraft und Moment darf er kleiner sein")],
+            ],
+        },
+        "bleche": {
+            "zeilen": [
+                [T("Was"), T("zwei gleiche Lochbleche, je eines auf jeder Seite des Holzes. Jedes bekommt "
+                             "die Hälfte")],
+                [T("Üblich"), T("1.5 bis 3 mm dick, Löcher von 5 mm für Nägel ⌀4, im Raster von 20 mm. "
+                                "Ab 2 mm tragen die Nägel mehr")],
+                [T("Baustahl"), T("Lochbleche sind oft aus S250GD. Seine Zugfestigkeit von 330 N/mm² ist "
+                                  "kleiner als die von S235: beide Werte am Material eintragen")],
+            ],
+        },
+        "kombinationen": KOMBINATIONEN_AM_HOLZ,
+    },
     "laschenstoss": {
         "holz": {
             "zeilen": [

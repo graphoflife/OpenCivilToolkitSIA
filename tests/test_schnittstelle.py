@@ -388,14 +388,14 @@ class TestAngabengruppen(unittest.TestCase):
         # der Querschnitt des Kerns wie der des Unterzugs; sie stehen hier je
         # in einer Liste.
         self.assertEqual(sorted(gruppen),
-                         ["Abmessungen – Beton C30/37", "Abstände der Bolzen", "Abstände der Schrauben", "Abstände der Stabdübel", "Anker", "Anordnung", "Auflager", "Ausklinkung", "Baugrund", "Beiwerte",
+                         ["Abmessungen – Beton C30/37", "Abstände der Bolzen", "Abstände der Nägel", "Abstände der Schrauben", "Abstände der Stabdübel", "Anker", "Anordnung", "Auflager", "Ausklinkung", "Baugrund", "Beiwerte",
                           "Beiwerte und Durchmesser",
                           "Bemessung", "Bewehrung", "Blech und Naht", "Bleche aussen", "Boden", "Bolzen",
                           "Bruttoquerschnitt", "Dach", "Einschnitt", "Erddruck", "Form", "Fuge", "Fundament", "Fussplatte", "Gebäude", "Gelände und Auflast",
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
                           "Grundwasser", "Gurt", "Hauptträger", "Holz", "Kern «Kern aus vier Wänden»",
-                          "Knotenblech und Naht", "Laschen", "Laschen am Flansch", "Laschen am Steg", "Last am Kopf", "Mörtel und Beton", "Nachweis", "Nebenträger", "Nähte am Träger", "Ort", "Pfahl",
+                          "Knotenblech und Naht", "Laschen", "Laschen am Flansch", "Laschen am Steg", "Last am Kopf", "Lochbleche", "Mörtel und Beton", "Nachweis", "Nebenträger", "Nägel", "Nähte am Träger", "Ort", "Pfahl",
                           "Platte und Naht", "Pressung in der Sohle",
                           "Querkraft am Fuss", "Querkraft und Abheben", "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
@@ -687,6 +687,9 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"verbindung.j20.{n}" for n in (
                 "b", "h", "b_2", "h_2", "o", "d", "alpha", "l_1", "l_2", "R_t", "R_k", "a_x", "a_e", "spalten", "a_y",
                 "c", "reihen", "a_z", "eta_w")),
+            *(f"verbindung.j21.{n}" for n in (
+                "b", "h", "u", "t", "d_0", "raster", "e_x", "e_z", "d", "f_uk", "l", "reihen", "spalten", "a_1", "a_2", "a_3",
+                "eta_w")),
             *(f"verbindung.j13.{n}" for n in (
                 "b", "d", "beta", "b_2", "h", "a_v", "t_v", "eta_w")),
             *(f"verbindung.j10.{n}" for n in (

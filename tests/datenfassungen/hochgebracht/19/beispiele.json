@@ -1,5 +1,5 @@
 {
-  "datenfassung": 37,
+  "datenfassung": 38,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2610,6 +2610,33 @@
               "a_3": 115.0
             }
           },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "laschenstoss": {
             "b": 120.0,
             "h": 200.0,
@@ -3093,6 +3120,33 @@
               "a_3": 115.0
             }
           },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "laschenstoss": {
             "b": 120.0,
             "h": 200.0,
@@ -3574,6 +3628,33 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "laschenstoss": {
@@ -15309,6 +15390,33 @@
               "a_3": 115.0
             }
           },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "laschenstoss": {
             "b": 120.0,
             "h": 200.0,
@@ -15800,6 +15908,33 @@
               "a_3": 115.0
             }
           },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "laschenstoss": {
             "b": 120.0,
             "h": 200.0,
@@ -16281,6 +16416,33 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "laschenstoss": {
@@ -16766,6 +16928,33 @@
               "a_3": 115.0
             }
           },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "laschenstoss": {
             "b": 120.0,
             "h": 200.0,
@@ -17247,6 +17436,33 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "laschenstoss": {
@@ -17732,6 +17948,33 @@
               "a_3": 115.0
             }
           },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "laschenstoss": {
             "b": 120.0,
             "h": 200.0,
@@ -18213,6 +18456,33 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "laschenstoss": {
@@ -18698,6 +18968,33 @@
               "a_3": 115.0
             }
           },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "laschenstoss": {
             "b": 120.0,
             "h": 200.0,
@@ -19179,6 +19476,33 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "laschenstoss": {
@@ -19672,6 +19996,33 @@
               "a_3": 115.0
             }
           },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "laschenstoss": {
             "b": 120.0,
             "h": 200.0,
@@ -20155,6 +20506,33 @@
               "a_3": 115.0
             }
           },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "laschenstoss": {
             "b": 120.0,
             "h": 200.0,
@@ -20636,6 +21014,33 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "lochblech": {
+            "b": 120.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 5.0,
+            "t": 2.0,
+            "d_0": 5.0,
+            "raster": 20.0,
+            "e_x": 10.0,
+            "e_z": 10.0,
+            "lage": "mitte",
+            "a_o": 60.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "groesse": "4",
+              "l": 50.0,
+              "bohrung": "ohne",
+              "reihen": 5,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "laschenstoss": {

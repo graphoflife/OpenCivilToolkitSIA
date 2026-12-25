@@ -493,23 +493,28 @@ def stifttrag_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, *, d: Wert
              empirisch={"f": N_PRO_MM2, "d": MM}, titel=T("Fliessmoment des Stifts"),
              referenz=REFERENZ_FLIESSMOMENT, name="Fliessmoment eines Stabdübels")
     summe = s.hilfswerte_schreiben(p, w, d, f_uk, f_h)
-    k_red = w.zahl("k_red", "k_{red}", s.k_red)
     wand, x = min(zip(s.waende, werte), key=lambda paar: paar[0].k_red)
-    if wand.n == 1:
-        p.wert(k_red, titel=T("Nur ein Stift in Faserrichtung"), referenz=REFERENZ_EINS)
-    else:
-        p.formel(k_red, r"\min\left(1;\ @n^{-0.1} \cdot \sqrt[4]{\frac{@a1}{10 \cdot @d}} \cdot "
-                        r"\frac{90^{\circ} - @a}{90^{\circ}} + \frac{@a}{90^{\circ}}\right)",
-                 {"n": w.zahl("n_0", "n", wand.n, stellen=0), "a1": x.a_1, "d": d,
-                  "a": x.alpha},
-                 titel=T("Mehrere hintereinander tragen je weniger"), referenz=REFERENZ_REIHE,
-                 name="Beiwert mehrerer Stabdübel hintereinander")
+    k_red = reihe_schreiben(p, w, s.k_red, wand.n, x, d)
     R = w.kraft("R_d", "R_d", s.R * eta.groesse.si, stellen=2)
     p.formel(R, r"0.73 \cdot @e \cdot @r \cdot @k \cdot \sqrt{@M \cdot @f \cdot @d}",
              {"e": eta, "r": k_red, "k": summe, "M": M_u, "f": f_h[0], "d": d},
              titel=T("Widerstand eines Stifts, alle Fugen zusammen"),
              referenz=REFERENZ_WIDERSTAND, name="Widerstand eines Stabdübels im Holz")
     return R
+
+
+def reihe_schreiben(p: Protokoll, w: Zwischenwerte, wert: float, n: int, x: Wandwerte, d: Wert) -> Wert:
+    """k_red von ``n`` Stiften hintereinander (6.1.4.2), mit seiner Herleitung: er gilt auch für Nägel."""
+    k_red = w.zahl("k_red", "k_{red}", wert)
+    if n == 1:
+        p.wert(k_red, titel=T("Nur ein Stift in Faserrichtung"), referenz=REFERENZ_EINS)
+    else:
+        p.formel(k_red, r"\min\left(1;\ @n^{-0.1} \cdot \sqrt[4]{\frac{@a1}{10 \cdot @d}} \cdot "
+                        r"\frac{90^{\circ} - @a}{90^{\circ}} + \frac{@a}{90^{\circ}}\right)",
+                 {"n": w.zahl("n_0", "n", n, stellen=0), "a1": x.a_1, "d": d, "a": x.alpha},
+                 titel=T("Mehrere hintereinander tragen je weniger"), referenz=REFERENZ_REIHE,
+                 name="Beiwert mehrerer Stabdübel hintereinander")
+    return k_red
 
 
 def _lochleibung_schreiben(p: Protokoll, w: Zwischenwerte, s: Lochwand, x: Wandwerte, welches: str,

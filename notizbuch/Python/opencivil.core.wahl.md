@@ -1,5 +1,5 @@
 ---
-erzeugt: a3dcc8d8d71c
+erzeugt: 17c2ccc1d7fe
 art: modul
 tags: [modul]
 ---
@@ -141,6 +141,7 @@ einmal.
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
@@ -153,6 +154,7 @@ einmal.
 - [[opencivil.verbindungen.fuge]]
 - [[opencivil.verbindungen.holzfuss]]
 - [[opencivil.verbindungen.mittel.anker]]
+- [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]

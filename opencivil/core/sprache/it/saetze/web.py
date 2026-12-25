@@ -643,4 +643,10 @@ SAETZE: Dict[str, str] = {
         (
             "Le viti ricevono di più in «{name}»: {zug} di trazione e {druck} di compressione per "
             "vite."),
+    (
+        "Am meisten bekommen die zwei Nägel einer Stelle in «{name}»: {F}, mit {M} in allen "
+        "zusammen."):
+        "I due chiodi di un punto ricevono di più in «{name}»: {F}, con {M} in tutti insieme.",
+    "Der Hebelarm vom Gelenk zu den Nägeln ist {z}. Ein Nagel steckt {s} tief im Holz.":
+        "[Hebelarm:Il] tra [Gelenk:il] e i chiodi è {z}. Un chiodo penetra {s} [Holz:nel].",
 }

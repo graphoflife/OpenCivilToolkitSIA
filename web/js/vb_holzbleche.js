@@ -1,6 +1,7 @@
 /**
  * vb_holzbleche.js -- die Kacheln eines Holzes mit Stiften: an Blechen in
- * Schlitzen mit Stabdübeln, zwischen Blechen aussen oder Laschen mit Bolzen.
+ * Schlitzen mit Stabdübeln, zwischen Blechen aussen oder Laschen mit Bolzen,
+ * zwischen Lochblechen mit Nägeln.
  * Je das Holz mit Feuchteklasse, Lage und Verstärkung, die Stifte, ihre
  * Abstände und die Bleche oder Laschen.
  *
@@ -20,6 +21,10 @@ const kurztext = (s, stifte, groesse) => `${s.b} × ${s.h}, ${stifte.reihen * st
 
 export const schlitzblechKurztext = ({ schlitzblech: s }) => kurztext(s, s.stabduebel, `⌀${s.stabduebel.groesse}`);
 export const aussenblecheKurztext = ({ aussenbleche: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
+
+/** Beide Seiten zusammen: «120 × 200, 2 × 20 × ⌀4». */
+export const lochblechKurztext = ({ lochblech: s }) => (
+  `${s.b} × ${s.h}, 2 × ${s.naegel.reihen * s.naegel.spalten} × ⌀${s.naegel.groesse}`);
 
 export const laschenstossKurztext = ({ laschenstoss: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
 
@@ -126,6 +131,37 @@ export function aussenblecheKacheln(e, aendern) {
     }),
   ];
   anschluss.vollstaendig();
+  return kacheln;
+}
+
+/** Die Kacheln eines Holzes zwischen zwei genagelten Lochblechen. */
+export function lochblechKacheln(e, aendern) {
+  const { s, amAnschluss, anschluss, hilfe, stahl, holzkachel } = holzende('lochblech', e, aendern);
+  const n = s.naegel;
+  const anNaegeln = (veraenderer) => amAnschluss((x) => veraenderer(x.naegel));
+  const naegel = eingabegruppen('nagelbild', n, anNaegeln);
+  const setzen = (schluessel) => (w) => anNaegeln((x) => { x[schluessel] = w; });
+  const kacheln = [
+    holzkachel(),
+    gruppenkapitel(naegel, 'Nägel', {
+      zeichen: 'vb-naegel', hilfe: hilfe('naegel'), wort: `2 × ${n.reihen} × ${n.spalten} ⌀${n.groesse}`,
+      vor: [
+        wahlBlock(t('Durchmesser'), schalter('naegel', n.groesse, setzen('groesse'), t('Der Durchmesser der Nägel'))),
+        wahlBlock(t('Im Holz'), schalter('bohrungen', n.bohrung, setzen('bohrung'), t('Ob das Holz vorgebohrt ist'))),
+      ],
+    }),
+    gruppenkapitel(naegel, 'Abstände der Nägel', {
+      zeichen: 'vb-abstaende', name: t('Abstände'), hilfe: hilfe('abstaende'), werte: ['a_1', 'a_2'],
+      vor: [wahlBlock(t('Abstände'), schalter('nagelabstaende', n.abstaende, setzen('abstaende'),
+        t('Übliche oder eigene Abstände')))],
+    }),
+    gruppenkapitel(anschluss, 'Lochbleche', {
+      zeichen: 'vb-lochblech', hilfe: hilfe('bleche'), wort: '2 ×', werte: ['t'], fehlt: stahl.fehlt,
+      vor: [stahl.zeile],
+    }),
+  ];
+  anschluss.vollstaendig();
+  naegel.vollstaendig();
   return kacheln;
 }
 

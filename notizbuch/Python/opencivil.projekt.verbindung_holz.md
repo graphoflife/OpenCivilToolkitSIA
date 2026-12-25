@@ -1,5 +1,5 @@
 ---
-erzeugt: 8c3a406b0dd2
+erzeugt: 58ac04cc0ddb
 art: modul
 tags: [modul]
 ---
@@ -174,6 +174,65 @@ def stifte(self) -> BolzenbildEintrag
 ```
 
 #### AussenblecheEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+### NagelbildEintrag
+
+```python
+@dataclass
+class NagelbildEintrag(Beschreibung)
+```
+
+Die Nägel eines Anschlusses, auf jeder Seite dieselben: welche, wie viele und wie sie stehen.
+
+- `VORGABEN = genagelt.VORGABEN_NAEGEL`
+- `groesse: Nagelgroesse = Nagelgroesse.D4`
+- `l: float = bereich(50.0, heisst=T('Länge l'), einheit=MM, ueber=0.0, bis=300.0)`
+- `bohrung: Bohrung = Bohrung.OHNE`
+- `reihen: int = bereich(5, heisst=T('Reihen übereinander'), ab=1, bis=40)`
+- `spalten: int = bereich(4, heisst=T('Nägel hintereinander'), ab=1, bis=40)`
+- `abstaende: genagelt.Nagelabstand = genagelt.Nagelabstand.REGEL`
+- `a_1: float = bereich(40.0, heisst=T('Abstand a_1'), einheit=MM, ueber=0.0)`
+- `a_2: float = bereich(20.0, heisst=T('Abstand a_2'), einheit=MM, ueber=0.0)`
+- `a_3: float = bereich(60.0, heisst=T('Abstand a_3'), einheit=MM, ueber=0.0)`
+
+### LochblechEintrag
+
+```python
+@dataclass
+class LochblechEintrag(Holzteil)
+```
+
+Die Masse eines Holzes zwischen zwei Lochblechen, mit seinen Nägeln.
+
+- `VORGABEN = genagelt.VORGABEN_ANSCHLUSS`
+- `b: float = bereich(120.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `h: float = bereich(200.0, heisst=T('Höhe h'), einheit=MM, ueber=0.0)`
+- `feuchteklasse: Feuchteklasse = Feuchteklasse.EINS`
+- `u: float = bereich(5.0, heisst=T('Abstand u'), einheit=MM, ab=0.0)` – Vom Gelenk bis zum Hirnholz: bei einem Stoss die halbe Fuge.
+- `t: float = bereich(2.0, heisst=T('Dicke t'), einheit=MM, ueber=0.0, bis=6.0)`
+- `d_0: float = bereich(5.0, heisst=T('Loch d_0'), einheit=MM, ueber=0.0, bis=20.0)`
+- `raster: float = bereich(20.0, heisst=T('Lochraster'), einheit=MM, ueber=0.0)`
+- `e_x: float = bereich(10.0, heisst=T('Randabstand e_x'), einheit=MM, ueber=0.0)`
+- `e_z: float = bereich(10.0, heisst=T('Randabstand e_z'), einheit=MM, ueber=0.0)`
+- `lage: Stiftlage = Stiftlage.MITTE`
+- `a_o: float = bereich(60.0, heisst=T('Abstand a_o'), einheit=MM, ueber=0.0)` – Von der Oberkante des Holzes zur obersten Reihe – nur mit eigener Lage gebraucht.
+- `verstaerkung: Verstaerkung = Verstaerkung.KEINE`
+- `R_90: float = bereich(10.0, heisst=T('Widerstand R_90'), einheit=KN, ueber=0.0)`
+- `datenblatt: str = ''` – Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt.
+- `naegel: NagelbildEintrag = teil(NagelbildEintrag, heisst=T('Nägel'))`
+
+#### LochblechEintrag.stifte
+
+```python
+@property
+def stifte(self) -> NagelbildEintrag
+```
+
+#### LochblechEintrag.wahlen
 
 ```python
 def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
@@ -428,11 +487,13 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
+- [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: ad8506bb1b1a
+erzeugt: f1aceee403db
 art: modul
 tags: [modul]
 ---
@@ -15,6 +15,7 @@ tags: [modul]
 - [[opencivil.verbindungen.mittel.kehlnaht]] – was eine Kehlnaht trägt.
 - [[opencivil.verbindungen.mittel.kerbe]] – ein Träger aus Holz, am Auflager ausgeklinkt.
 - [[opencivil.verbindungen.mittel.krafteinleitung]] – eine Kraft, die durch einen Flansch in den Steg geht.
+- [[opencivil.verbindungen.mittel.nagel]] – Rillennägel im Holz, durch ein Blech geschlagen.
 - [[opencivil.verbindungen.mittel.querdruck]] – was Holz quer zur Faser und an seiner Stirn drücken darf.
 - [[opencivil.verbindungen.mittel.schraube]] – Schrauben im Stahlbau: Tabellen und Widerstände.
 - [[opencivil.verbindungen.mittel.stabduebel]] – Stabdübel und Bolzen im Holz.

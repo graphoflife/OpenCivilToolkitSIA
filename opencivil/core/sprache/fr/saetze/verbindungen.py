@@ -3766,4 +3766,156 @@ SAETZE: Dict[str, str] = {
             "{l:.0f} mm : {l_1:.0f} mm dans [Träger:le] secondaire et {l_2:.0f} mm dans "
             "[Träger:le] principale."),
     "Verdrehen": "[Torsion:Sg]",
+    (
+        "1.5 bis 3 mm dick, Löcher von 5 mm für Nägel ⌀4, im Raster von 20 mm. Ab 2 mm tragen die "
+        "Nägel mehr"):
+        (
+            "De 1.5 à 3 mm d’épaisseur, trous de 5 mm pour clous ⌀4, dans une trame de 20 mm. Dès "
+            "2 mm, les clous portent davantage"),
+    "Abstände der Nägel": "Distances des clous",
+    "Beide Blöcke halten hinten auf Zug": "Les deux blocs tiennent à l’arrière en traction",
+    "Das Blech hat überall Löcher, auch wo kein Nagel steckt":
+        "[Blech:Le] a des trous partout, même là où il n’y a pas de clou",
+    "Das Loch im Blech ist kleiner als der Nagel: {loch:.1f} statt mindestens {d:.1f} mm.":
+        (
+            "Le trou dans [Blech:le] est plus petit que le clou : {loch:.1f} au lieu d’au moins "
+            "{d:.1f} mm."),
+    "Das Lochraster muss grösser sein als ein Loch.":
+        "La trame des trous doit être plus grande qu’un trou.",
+    "Der Abstand {zeichen} ist zu gross: höchstens {bis:.0f} mm ({stelle}).":
+        "La distance {zeichen} est trop grande : au plus {bis:.0f} mm ({stelle}).",
+    "Der Abstand {zeichen} trifft das Lochraster von {raster:.0f} mm nicht.":
+        "La distance {zeichen} ne correspond pas à la trame des trous de {raster:.0f} mm.",
+    (
+        "Die Nägel sind zu kurz: sie stecken {ist:.0f} mm im Holz, es braucht mindestens {ab:.0f} "
+        "mm ({stelle})."):
+        (
+            "Les clous sont trop courts : ils pénètrent de {ist:.0f} mm dans [Holz:le], il faut au"
+            " moins {ab:.0f} mm ({stelle})."),
+    "Die Nägel stecken tief genug für den vollen Widerstand.":
+        "Les clous pénètrent assez pour [Widerstand:le] totale.",
+    "Die Nägel stecken weniger als 9 Durchmesser tief und tragen darum weniger.":
+        "Les clous pénètrent de moins de 9 diamètres et portent donc moins.",
+    (
+        "Die Nägel von beiden Seiten kommen sich zu nahe: von der Spitze bis zur anderen Seite "
+        "braucht es mehr als {ab:.0f} mm, da sind {ist:.0f} mm ({stelle}). Kürzere Nägel oder ein "
+        "breiteres Holz helfen."):
+        (
+            "Les clous des deux côtés se rapprochent trop : de la pointe à l’autre côté, il faut "
+            "plus de {ab:.0f} mm, il y a {ist:.0f} mm ({stelle}). Des clous plus courts ou un "
+            "[Holz:sg] plus large aident."),
+    "Die kleinsten der SIA 265, aufgerundet auf ein Lochraster von 20 mm":
+        "Les plus petites de la SIA 265, arrondies à une trame de trous de 20 mm",
+    "Direkt eingeschlagen: üblich, bis ρ_k = 420 kg/m³":
+        "Enfoncés directement : usuel, jusqu’à ρ_k = 420 kg/m³",
+    "Durchmesser der Löcher im Blech": "Diamètre des trous dans [Blech:le]",
+    "Ein Lochblech trägt nur zwischen den Löchern":
+        "[Blech:Un] perforée ne porte qu’entre les trous",
+    "Frei, ab den Mindestabständen der SIA 265":
+        "Libres, à partir des distances minimales de la SIA 265",
+    (
+        "Holz mit einer Rohdichte ρ_k von {rho:.0f} kg/m³ ist vorzubohren: ohne geht es nur bis "
+        "{bis:.0f} kg/m³ ({stelle})."):
+        (
+            "Un [Holz:sg] de masse volumique ρ_k de {rho:.0f} kg/m³ doit être prépercé : sans "
+            "cela, on ne va que jusqu’à {bis:.0f} kg/m³ ({stelle})."),
+    "Im Blech, mit allen seinen Löchern.": "Dans [Blech:le], avec tous ses trous.",
+    "In schwererem Holz nötig: die Abstände dürfen kleiner sein":
+        "Nécessaire dans [Holz:le] plus lourd : les distances peuvent être plus petites",
+    "Kraft an der am stärksten ausgenützten Stelle, für zwei Nägel":
+        "Force à l’endroit le plus sollicité, pour deux clous",
+    "Kraft gegen Widerstand einer Stelle": "Force contre [Widerstand:sg] d’un endroit",
+    (
+        "Lochbleche sind oft aus S250GD. Seine Zugfestigkeit von 330 N/mm² ist kleiner als die von"
+        " S235: beide Werte am Material eintragen"):
+        (
+            "Les [Blech:pl] perforées sont souvent en S250GD. Sa [Zugfestigkeit:sg] de 330 N/mm² "
+            "est inférieure à celle du S235 : saisir les deux valeurs dans [Material:le]"),
+    "Lochdurchmesser": "Diamètre des trous",
+    "Lochleibungsfestigkeit längs der Faser, nicht vorgebohrt":
+        "Portance locale parallèlement au fil, non prépercé",
+    "Länge eines Nagels": "Longueur d’un clou",
+    "Längs der Faser: ab 12 Durchmessern Tiefe, mit dickem Blech":
+        "Parallèlement au fil : dès 12 diamètres de profondeur, avec [Blech:un] épaisse",
+    "Längs der Faser: mit tiefen Nägeln und dickem Blech mehr":
+        "Parallèlement au fil : davantage avec des clous profonds et [Blech:un] épaisse",
+    "Nägel im Holz": "Clous dans [Holz:le]",
+    "Oder auf Abscheren, am Boden und an beiden Flanken":
+        "Ou en [Schub:sg], au fond et sur les deux flancs",
+    "Ohne Vorbohrung": "Sans préperçage",
+    "Querschnitt: Nägel bis 5 mm ohne Vorbohrung schwächen ihn nicht":
+        "[Querschnitt:Sg] : les clous jusqu’à 5 mm sans préperçage ne l’affaiblissent pas",
+    (
+        "Rillennägel, auf jeder Seite gleich viele an denselben Stellen. Reihen und Spalten gelten"
+        " je Seite"):
+        (
+            "Clous annelés, le même nombre de chaque côté aux mêmes endroits. Les rangées et les "
+            "clous l’un derrière l’autre valent par côté"),
+    "Schnitt durch die Nägel": "[Schnitt:Sg] à travers les clous",
+    "Seine Breite, neben den Nägeln": "Sa largeur, à côté des clous",
+    "Seine Länge bis zum Hirnholz, neben den Nägeln":
+        "Sa longueur jusqu’[Hirnholz:au], à côté des clous",
+    "So tief reicht der Block, der auf jeder Seite ausreisst":
+        "Profondeur du bloc qui s’arrache de chaque côté",
+    "So tief steckt ein Nagel im Holz": "Profondeur d’un clou dans [Holz:le]",
+    "Verschiebungsmodul je Nagel und Fuge, längs der Faser":
+        "Module de [Verschiebung:sg] par clou et par joint, parallèlement au fil",
+    "Vorgebohrt": "Prépercé",
+    "Weniger als 9 Durchmesser tief: im Verhältnis weniger":
+        "Moins de 9 diamètres de profondeur : proportionnellement moins",
+    "Widerstand einer Stelle: zwei Nägel, von jeder Seite einer":
+        "[Widerstand:Sg] d’un endroit : deux clous, un de chaque côté",
+    "Zugfestigkeit der Nägel, mindestens": "[Zugfestigkeit:Sg] des clous, au moins",
+    (
+        "Zwei dünne Lochbleche aussen am Holz, von beiden Seiten genagelt: für Zug, Querkraft und "
+        "Moment"):
+        (
+            "Deux [Blech:pl] perforées minces à l’extérieur [Holz:du], clouées des deux côtés : "
+            "pour traction, [Querkraft:sg] et [Moment:sg]"),
+    "bis zum Hirnholz. Reissen die Blöcke mit den Nägeln aus, hilft hier am meisten":
+        (
+            "jusqu’[Hirnholz:au]. Si les blocs avec les clous s’arrachent, c’est ici qu’une plus "
+            "grande distance aide le plus"),
+    "die Blöcke mit den Nägeln, die ausreissen": "les blocs avec les clous qui s’arrachent",
+    "längs der Faser, von Nagel zu Nagel: ein Vielfaches des Lochrasters":
+        "parallèlement au fil, de clou à clou : un multiple de la trame des trous",
+    (
+        "nötig in schwerem Holz, etwa Eiche oder Buche. Die Nägel dürfen dann näher beieinander "
+        "stehen"):
+        (
+            "nécessaire dans [Holz:un] lourd, par exemple chêne ou hêtre. Les clous peuvent alors "
+            "être plus rapprochés"),
+    "quer zur Faser, von Reihe zu Reihe: ebenso":
+        "perpendiculairement au fil, de rangée en rangée : de même",
+    (
+        "voll trägt ein Nagel ab 9 Durchmessern im Holz, längs der Faser steigt es bis 12. Zu "
+        "lange kommen denen der anderen Seite zu nahe"):
+        (
+            "un clou porte pleinement dès 9 diamètres dans [Holz:le], parallèlement au fil cela "
+            "augmente jusqu’à 12. Des clous trop longs s’approchent trop de ceux de l’autre côté"),
+    "zwei gleiche Lochbleche, je eines auf jeder Seite des Holzes. Jedes bekommt die Hälfte":
+        (
+            "deux [Blech:pl] perforées identiques, une de chaque côté [Holz:du]. Chacune reçoit la"
+            " moitié"),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zwei Lochblechen von {t:.1f} mm, auf jeder Seite "
+        "mit {n} Rillennägeln {nagel}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, entre deux [Blech:pl] perforées de {t:.1f} mm, avec {n}"
+            " clous annelés {nagel} de chaque côté."),
+    "Abstand der Löcher im Blech, in beiden Richtungen":
+        "Entraxe des trous dans [Blech:le], dans les deux directions",
+    (
+        "Das Holz ist vorgebohrt. In den Fugen liegt der volle Schaft, und die Nägel haben "
+        "mindestens 600 N/mm² Zugfestigkeit und auf 8 Durchmessern Rillen ({stelle})."):
+        (
+            "[Holz:Le] est prépercé. La tige pleine se trouve dans les joints, et les clous ont "
+            "une [Zugfestigkeit:sg] d’au moins 600 N/mm² et des anneaux sur 8 diamètres "
+            "({stelle})."),
+    (
+        "Die Nägel sind ohne Vorbohrung eingeschlagen, rechtwinklig zur Faser. Sie haben "
+        "mindestens 600 N/mm² Zugfestigkeit und auf 8 Durchmessern Rillen ({stelle})."):
+        (
+            "Les clous sont enfoncés sans préperçage, perpendiculairement au fil. Ils ont une "
+            "[Zugfestigkeit:sg] d’au moins 600 N/mm² et des anneaux sur 8 diamètres ({stelle})."),
 }

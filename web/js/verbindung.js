@@ -37,6 +37,7 @@ import {
 } from './vb_fuge.js';
 import {
   aussenblecheKacheln, aussenblecheKurztext, gekreuztKacheln, gekreuztKurztext, laschenstossKacheln, laschenstossKurztext,
+  lochblechKacheln, lochblechKurztext,
   schlitzblechKacheln, schlitzblechKurztext,
 } from './vb_holzbleche.js';
 import {
@@ -67,6 +68,7 @@ const ARTEN = {
   stuetzenstoss: { kurztext: stuetzenstossKurztext, kacheln: stuetzenstossKacheln },
   schlitzblech: { kurztext: schlitzblechKurztext, kacheln: schlitzblechKacheln },
   aussenbleche: { kurztext: aussenblecheKurztext, kacheln: aussenblecheKacheln },
+  lochblech: { kurztext: lochblechKurztext, kacheln: lochblechKacheln },
   laschenstoss: { kurztext: laschenstossKurztext, kacheln: laschenstossKacheln },
   gekreuzt: { kurztext: gekreuztKurztext, kacheln: gekreuztKacheln },
   schwelle: { kurztext: schwelleKurztext, kacheln: schwelleKacheln },

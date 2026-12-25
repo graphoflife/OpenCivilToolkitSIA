@@ -1,5 +1,5 @@
 ---
-erzeugt: 14d0bb8a2a91
+erzeugt: 871b840e05d6
 art: formel
 tags: [formel]
 ---
@@ -40,7 +40,7 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{Ed}}{M_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}} = \frac{10\,\mathrm{kN}}{274.9\,\mathrm{kN}} + \frac{0.27\,\mathrm{kNm}}{21.24\,\mathrm{kNm}} + \frac{0.4\,\mathrm{kNm}}{4.28\,\mathrm{kNm}} = 0.143
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{Ed}}{M_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}} = \frac{10\,\mathrm{kN}}{274.9\,\mathrm{kN}} + \frac{0.269\,\mathrm{kNm}}{21.24\,\mathrm{kNm}} + \frac{0.4\,\mathrm{kNm}}{4.28\,\mathrm{kNm}} = 0.143
 $$
 
 ## Im Code

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1a78a8204047
+erzeugt: 04809e2ad764
 art: formel
 tags: [formel]
 ---
@@ -30,6 +30,7 @@ $$
 ## Gebraucht von
 
 - [[Beiwert mehrerer Stabdübel hintereinander]]
+- [[Widerstand eines Nagels schräg zur Faser]]
 
 ## Im Code
 
@@ -39,6 +40,7 @@ $$
 
 - [[Stabdübel im Holz]]
 - [[Bolzen im Holz]]
+- [[Nägel im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

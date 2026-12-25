@@ -25,6 +25,7 @@ from opencivil.verbindungen.arten.holzauflager import Holzauflager
 from opencivil.verbindungen.arten.holzstuetze import Holzstuetze
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
+from opencivil.verbindungen.arten.lochblech import Genagelt
 from opencivil.verbindungen.arten.profilstoss import Traegerstoss
 from opencivil.verbindungen.arten.rahmenknoten import Rahmenknoten
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
@@ -84,6 +85,9 @@ class Verbindungsart(Wahl):
     AUSSENBLECHE = ("aussenbleche", beschriftung(T("Bleche aussen")),
                     T("Zwei Bleche aussen am Holz, mit Bolzen durch alles: für Zug, Druck, "
                       "Querkraft und Moment"))
+    LOCHBLECH = ("lochblech", beschriftung(T("Lochbleche")),
+                 T("Zwei dünne Lochbleche aussen am Holz, von beiden Seiten genagelt: für Zug, "
+                   "Querkraft und Moment"))
     LASCHENSTOSS = ("laschenstoss", beschriftung(T("Laschenstoss")),
                     T("Ein Stab in der Länge gestossen, mit zwei Laschen aus Holz und Bolzen durch "
                       "alle drei: für Zug, Druck, Querkraft und Moment"))
@@ -132,6 +136,7 @@ class Verbindungsart(Wahl):
                 Verbindungsart.STUETZENSTOSS: Paarung.STAHL_STAHL,
                 Verbindungsart.SCHLITZBLECH: Paarung.STAHL_HOLZ,
                 Verbindungsart.AUSSENBLECHE: Paarung.STAHL_HOLZ,
+                Verbindungsart.LOCHBLECH: Paarung.STAHL_HOLZ,
                 Verbindungsart.LASCHENSTOSS: Paarung.HOLZ_HOLZ,
                 Verbindungsart.GEKREUZT: Paarung.HOLZ_HOLZ,
                 Verbindungsart.SCHWELLE: Paarung.HOLZ_HOLZ,
@@ -156,6 +161,7 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.STUETZENSTOSS: Stuetzenstoss,
                                                  Verbindungsart.SCHLITZBLECH: Schlitzblech,
                                                  Verbindungsart.AUSSENBLECHE: Aussenbleche,
+                                                 Verbindungsart.LOCHBLECH: Genagelt,
                                                  Verbindungsart.LASCHENSTOSS: Laschenstoss,
                                                  Verbindungsart.GEKREUZT: Gekreuzt,
                                                  Verbindungsart.SCHWELLE: Schwelle,

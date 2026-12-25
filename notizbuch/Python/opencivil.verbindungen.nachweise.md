@@ -1,5 +1,5 @@
 ---
-erzeugt: 9823e1dafd61
+erzeugt: 741e104f34be
 art: modul
 tags: [modul]
 ---
@@ -40,6 +40,23 @@ dort aber ohne Biegespannung.
 SI-Basis.
 
 ## Inhalt
+
+### kraftstellen
+
+```python
+def kraftstellen(si: float) -> int
+```
+
+Wie viele Stellen eine Kraft je Verbindungsmittel in kN braucht: ein Nagel
+trägt 0.75 kN, und mit 0.8 ginge die nächste Formel nicht mehr auf.
+
+### momentstellen
+
+```python
+def momentstellen(si: float) -> int
+```
+
+Dasselbe für ein Moment in kNm.
 
 ### Ausnuetzung
 
@@ -397,6 +414,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
@@ -408,6 +426,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_holzfuss]]
 - [[opencivil.verbindungen.nachweise_knoten]]
+- [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.nachweise_stoss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.nachweise_vollgewinde]]
@@ -440,6 +459,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[Vergleichsspannung im Blech]] · `vergleichsspannung`
 - [[Widerstandsmoment an der Ausklinkung]] · `Ausklinkung.fall`
 - [[Widerstandsmoment eines Stegs]] · `Ausklinkung.fall`
+- [[Wirksame Dicke eines Lochblechs]] · `Blechspannung._schnitt`
 - [[Zug im Nettoquerschnitt]] · `Lochriss._lochreihe`
 - [[Zug im Nettoquerschnitt]] · `Lochriss._riss`
 - [[Zug im vollen Querschnitt]] · `Lochriss._riss`

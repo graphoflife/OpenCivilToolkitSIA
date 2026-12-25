@@ -1,10 +1,10 @@
 ---
-erzeugt: ae58e274c217
+erzeugt: f6fd6236b6a5
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 13 Formeln, in der Folge, in der gerechnet wird.
+> 23 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -16,11 +16,21 @@ tags: [thema]
 6. [[Quermoment in einer Lasche]]
 7. [[Biegewiderstand einer Lasche quer]]
 8. [[Ausnützung, linear zusammengezählt]]
-9. [[Biegewiderstand eines Restquerschnitts aus Holz]]
-10. [[Schubwiderstand eines Restquerschnitts aus Holz]]
-11. [[Beiwert der Bemessungswerte des Holzes]]
-12. [[Druck und Biegung im Restquerschnitt aus Holz]]
-13. [[Ausreissen aus Vollholz, auf Abscheren]]
+9. [[Querschnitt eines genagelten Holzes]]
+10. [[Lochleibungsfestigkeit ohne Vorbohrung]]
+11. [[Fliessmoment eines Stabdübels]]
+12. [[Tiefe des Blocks an Nägeln]]
+13. [[Breite des Blocks an Nägeln]]
+14. [[Ausreissen genagelter Blöcke, auf Zug]]
+15. [[Länge des Blocks an Nägeln]]
+16. [[Ausreissen genagelter Blöcke aus Brettschichtholz, auf Abscheren]]
+17. [[Biegewiderstand eines Restquerschnitts aus Holz]]
+18. [[Schubwiderstand eines Restquerschnitts aus Holz]]
+19. [[Beiwert der Bemessungswerte des Holzes]]
+20. [[Druck und Biegung im Restquerschnitt aus Holz]]
+21. [[Ausreissen aus Vollholz, auf Abscheren]]
+22. [[Ausreissen genagelter Blöcke aus Vollholz, auf Abscheren]]
+23. [[Lochleibungsfestigkeit längs der Faser]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

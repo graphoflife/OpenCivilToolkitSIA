@@ -1,5 +1,5 @@
 ---
-erzeugt: 37a41f23950b
+erzeugt: 9d90345b780c
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -62,14 +62,14 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Verbindungen**
 
-- [[Verbindungen]] · 76
+- [[Verbindungen]] · 77
 - [[Abscheren der Schrauben]] · 8
 - [[Lochleibung]] · 7
 - [[Riss durch die Löcher]] · 10
-- [[Spannung im Blech]] · 4
+- [[Spannung im Blech]] · 5
 - [[Kehlnaht]] · 6
 - [[Stabdübel im Holz]] · 18
-- [[Holz im Anschluss]] · 13
+- [[Holz im Anschluss]] · 23
 - [[Druck unter der Fussplatte]] · 5
 - [[Querkraft am Fuss]] · 6
 - [[Kehlnähte am Fuss]] · 9
@@ -95,6 +95,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druck in den Laschen]] · 6
 - [[Kontakt in der Fuge]] · 3
 - [[Gewinde im Holz]] · 7
+- [[Nägel im Holz]] · 13
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 - [[Nähte der Rippen]] · 6
@@ -225,6 +226,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ausreissen aus dem Holz, auf Zug]] · $R_{t,d}$
 - [[Ausreissen aus Vollholz, auf Abscheren]] · $R_{v,d}$
 - [[Ausreissen eines Blocks]] · $R_{Rd,w,b}$
+- [[Ausreissen genagelter Blöcke aus Brettschichtholz, auf Abscheren]] · $R_{v,d}$
+- [[Ausreissen genagelter Blöcke aus Vollholz, auf Abscheren]] · $R_{v,d}$
+- [[Ausreissen genagelter Blöcke, auf Zug]] · $R_{t,d}$
 - [[Äusserer Widerstand auf Druck]] · $R_{a,k}$
 - [[Äusserer Widerstand auf Zug]] · $R_{a,k,Z}$
 - [[Ausziehfestigkeit einer Holzschraube]] · $f_{ax,k}$
@@ -236,6 +240,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Beitrag der Durchstanzbewehrung]] · $V_{Rd,s}$
 - [[Beitrag von Stegblechen zum Schubfeld]] · $\Delta V_{st,Rd}$
 - [[Beiwert der Bemessungswerte des Holzes]] · $\eta$
+- [[Beiwert der Einschlagtiefe]] · $k_s$
 - [[Beiwert der Gesteinskörnung]] · $k_g$
 - [[Beiwert der Momentenübertragung]] · $k_e$
 - [[Beiwert der örtlichen Pressung]] · $k_c$
@@ -338,6 +343,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Bilineare Beziehung des Betonstahls]]
 - [[Breite der Sohle einer Schwergewichtsmauer]] · $B$
 - [[Breite der Sohle einer Winkelstützmauer]] · $B$
+- [[Breite des Blocks an Nägeln]] · $b_n$
 - [[Breite des Randstreifens an der Eckstütze]] · $b_{s,x}$
 - [[Breite des Streifens unter dem Steg]] · $b_s$
 - [[Breite des Stützstreifens]] · $b_s$
@@ -408,6 +414,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Einbindung in die tragende Schicht]] · $h$
 - [[Einflussfaktor der Rechtecklast]]
 - [[Einflussfaktor der Streifenlast]]
+- [[Einschlagtiefe eines Nagels]] · $s$
 - [[Einwirkung im normierten Diagramm]] · $\bar{E}_{d,x}$
 - [[Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend]] · $E_{xk}$
 - [[Erdbebenbeiwert einer Böschung]] · $k_h$
@@ -638,6 +645,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Lamelle einer unendlich langen Böschung]]
 - [[Länge der Laschen eines Stosses]] · $L_f$
 - [[Länge der Nähte an einem Flansch]] · $l_f$
+- [[Länge des Blocks an Nägeln]] · $l_n$
 - [[Länge des Dreiecks am Höhensprung]] · $l_s$
 - [[Länge des Streifens unter dem Steg]] · $l_s$
 - [[Länge des Streifens unter einem Flansch]] · $b_f$
@@ -660,6 +668,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Linearisierte Fliessbedingung]]
 - [[Lochleibung unter schräger Kraft]] · $\eta_w$
 - [[Lochleibungsfestigkeit längs der Faser]] · $f_{h,0,k}$
+- [[Lochleibungsfestigkeit ohne Vorbohrung]] · $f_{h,k}$
 - [[Lochleibungsfestigkeit quer zur Faser]] · $f_{h,2,90,k}$
 - [[Lochleibungsfestigkeit schräg zur Faser]] · $f_{h,2,\alpha,k}$
 - [[Lochleibungswiderstand]] · $F_{b,Rd,w,x}$
@@ -786,6 +795,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querschnitt der Wendel]] · $A_{sw}$
 - [[Querschnitt des Schafts]] · $A$
 - [[Querschnitt eines Bügelschenkels]] · $A_{\varnothing,V}$
+- [[Querschnitt eines genagelten Holzes]] · $A_{net}$
 - [[Querschnitt eines Spannglieds]] · $A_{p,1}$
 - [[Querschnittsfläche der Auflast]] · $A_A$
 - [[Querschnittsfläche des Fundaments]] · $A_F$
@@ -946,6 +956,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Streifen ohne Pressung unter einer Fussplatte]] · $\delta$
 - [[Teilung einer Stablinie – gleiche Felder, auf die Länge gerundet]]
 - [[Teilung in y aus der Stabzahl]] · $s_{V,y}$
+- [[Tiefe des Blocks an Nägeln]] · $t_{ef}$
 - [[Tiefe des Gleitkörpers]] · $H_{Gl}$
 - [[Tiefe des Spannungsblocks]] · $a$
 - [[Tiefe des Streifens unter einem Flansch]] · $d_f$
@@ -998,6 +1009,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Verhältnisse ohne Einheiten]]
 - [[Versatz – Moment der Querkraftanteile um den Schwerpunkt]] · $\Delta T$
 - [[Verschiebungsmodul eines Anschlusses mit Stabdübeln]] · $K_{ser}$
+- [[Verschiebungsmodul eines Nagels, Stahl–Holz]] · $K_{ser,1}$
 - [[Verschiebungsmodul eines Stabdübels, Stahl–Holz]] · $K_{ser,1}$
 - [[Verschiebungsmodul eines Stifts schräg zur Faser]] · $K_{ser,1,\gamma}$
 - [[Verschiebungsmodul eines Stifts, Holz–Holz]] · $K_{ser,1}$
@@ -1024,12 +1036,18 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstand einer Verbundstütze nach (25)]] · $M_{y,Rd}$
 - [[Widerstand einer Wand (Fachwerk, ihre Länge l als Hebelarm)]]
 - [[Widerstand einer Wand im Geländebruch]]
+- [[Widerstand eines Nagels längs der Faser]] · $R_{0,d}$
+- [[Widerstand eines Nagels quer zur Faser]] · $R_{90,d}$
+- [[Widerstand eines Nagels schräg zur Faser]] · $R_{\alpha,d}$
 - [[Widerstand eines Pfeilers gegen Gleiten]] · $V_{Rd}$
 - [[Widerstand eines Stabdübels im Holz]] · $R_d$
 - [[Widerstand eines Sturzauflagers]] · $R_{Rd}$
+- [[Widerstand eines vorgebohrten Nagels längs der Faser]] · $R_{0,d}$
+- [[Widerstand eines vorgebohrten Nagels quer zur Faser]] · $R_{90,d}$
 - [[Widerstand im normierten Diagramm]] · $\bar{R}_{d,x}$
 - [[Widerstand in der Richtung der Einwirkung]] · $M_{Rd}$
 - [[Widerstand unter der Strebe eines Versatzes]] · $R_{\beta,d}$
+- [[Widerstand zweier Nägel an einer Stelle]] · $R_d$
 - [[Widerstandsmoment an der Ausklinkung]] · $W_A$
 - [[Widerstandsmoment bis zur weitesten Faser]] · $W_{eff}$
 - [[Widerstandsmoment eines Stegs]] · $W_A$
@@ -1045,6 +1063,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Winkel zwischen Kraft und Faser im zweiten Holz]] · $\alpha_2$
 - [[Wirksame Breite der Sohle]] · $b'$
 - [[Wirksame Breite einer Knagge]] · $b_{eff}$
+- [[Wirksame Dicke eines Lochblechs]] · $t_{ef}$
 - [[Wirksame Durchbiegung]] · $w_{eff}$
 - [[Wirksame Fläche unter einer Fussplatte]] · $A_{eff}$
 - [[Wirksame Fläche unter einer Holzstütze]] · $A_{eff}$
@@ -1096,7 +1115,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-274 von 912 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+277 von 930 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]
@@ -1134,6 +1153,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Biegesteifigkeit um z]] · [[opencivil.stabwerk.rechnung#_modul_mal_kennwert|_modul_mal_kennwert]]
 - [[Breite der Sohle einer Schwergewichtsmauer]] · [[opencivil.stuetzmauer.herleitung#breite_schreiben|breite_schreiben]]
 - [[Breite der Sohle einer Winkelstützmauer]] · [[opencivil.stuetzmauer.herleitung#breite_schreiben|breite_schreiben]]
+- [[Breite des Blocks an Nägeln]] · [[opencivil.verbindungen.nachweise_nagel#GenageltesHolz._block|GenageltesHolz._block]]
 - [[Breite einer Stirnplatte]] · [[opencivil.verbindungen.arten.stirnplatte#Stirnplatte.form_schreiben|Stirnplatte.form_schreiben]]
 - [[Bruttofläche einer Scherlinie]] · [[opencivil.verbindungen.nachweise#Lochriss._riss|Lochriss._riss]]
 - [[Bügelquerschnitt je Länge einer Schubwand (n Schnitte)]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse|Querschnittsanalyse._waende_protokollieren]]
@@ -1153,6 +1173,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druckspannung in einer Lasche]] · [[opencivil.verbindungen.nachweise_stoss#Laschendruck._am_flansch|Laschendruck._am_flansch]]
 - [[Eigengewicht der Wand je m² Ansicht, aus der Dichte ihres Mauerwerks]] · [[opencivil.mauerwerk.herleitung#_lasten|_lasten]]
 - [[Eigengewicht eines Stabs]] · [[opencivil.stabwerk.rechnung#_gewicht_je_meter|_gewicht_je_meter]]
+- [[Einschlagtiefe eines Nagels]] · [[opencivil.verbindungen.mittel.nagel#nageltrag_schreiben|nageltrag_schreiben]]
 - [[Einwirkung im normierten Diagramm]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
 - [[Erfüllungsgrad]] · [[opencivil.core.nachweis#Vergleich.zeile|Vergleich.zeile]]
 - [[Erfüllungsgrad bei fester Normalkraft und fester Richtung]] · [[opencivil.nachweis.lastfallnachweis#ansatz_erfuellungsgrad|ansatz_erfuellungsgrad]]
@@ -1239,6 +1260,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kürzester Abstand zur Resistenzlinie]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
 - [[Lage eines Queranschlusses in der Höhe]] · [[opencivil.verbindungen.nachweise_holz#queranschluss|queranschluss]]
 - [[Länge der Laschen eines Stosses]] · [[opencivil.verbindungen.arten.profilstoss#Traegerstoss.form_schreiben|Traegerstoss.form_schreiben]]
+- [[Länge des Blocks an Nägeln]] · [[opencivil.verbindungen.nachweise_nagel#GenageltesHolz._block|GenageltesHolz._block]]
 - [[Länge eines Anschlusswinkels]] · [[opencivil.verbindungen.arten.winkelanschluss#Winkelanschluss.form_schreiben|Winkelanschluss.form_schreiben]]
 - [[Längere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
 - [[Lichter Abstand]] · [[opencivil.fundament.ausbildung#_stabende|_stabende]]

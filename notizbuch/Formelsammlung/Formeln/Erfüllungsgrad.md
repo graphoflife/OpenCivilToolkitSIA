@@ -1,5 +1,5 @@
 ---
-erzeugt: d9033ae7c815
+erzeugt: b327ca9a11bd
 art: formel
 tags: [formel]
 ---
@@ -120,6 +120,7 @@ $$
 - [[Kontakt in der Fuge]]
 - [[Gewinde im Holz]]
 - [[Zug und Knicken der Schrauben]]
+- [[Nägel im Holz]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

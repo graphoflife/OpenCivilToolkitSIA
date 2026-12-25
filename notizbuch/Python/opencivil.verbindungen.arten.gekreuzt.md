@@ -1,5 +1,5 @@
 ---
-erzeugt: 95d96c9f3eea
+erzeugt: bfdb8fef5d63
 art: modul
 tags: [modul]
 ---
@@ -201,7 +201,7 @@ def annahme(self) -> str
 #### Gekreuzt.schraeg_schreiben
 
 ```python
-def schraeg_schreiben(self, K_1: Wert, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Tuple[Wert, float]
+def schraeg_schreiben(self, K_1: Wert, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Wert
 ```
 
 Quer zur Faser ist ein Bolzen halb so steif, schräg geradlinig dazwischen (Tabelle 21).

@@ -6,7 +6,7 @@ Aus dem :class:`~opencivil.verbindungen.arten.holzende.Holzende` das Bild in
 den Wörtern von :mod:`opencivil.verbindungen.zeichnung`: oben die Ansicht von
 der Seite, darunter der waagrechte Schnitt durch eine Reihe Stifte. Bleche in
 Schlitzen (:func:`bild`) sind in der Ansicht verdeckt, Bleche aussen
-(:func:`bild_aussen`) und Laschen (:func:`bild_laschen`) verdecken das Holz.
+(:func:`bild_aussen`, :func:`bild_genagelt`) und Laschen (:func:`bild_laschen`) verdecken das Holz.
 Gerechnet wird hier nichts.
 
 ACHSEN:
@@ -17,7 +17,7 @@ Achse des Holzes, im Schnitt 0 in der Mitte seiner Breite.
 from __future__ import annotations
 
 from dataclasses import replace
-from typing import TYPE_CHECKING, List, NamedTuple
+from typing import TYPE_CHECKING, List, NamedTuple, Optional
 
 from opencivil.core.sprache import T
 from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht
@@ -27,6 +27,7 @@ if TYPE_CHECKING:
     from opencivil.verbindungen.arten.holz_an_blech import Blechende
     from opencivil.verbindungen.arten.holzende import Holzende
     from opencivil.verbindungen.arten.laschenstoss import Form as Stossform
+    from opencivil.verbindungen.arten.lochblech import Form as Nagelform
     from opencivil.verbindungen.arten.schlitzblech import Form
 
 #: Wie weit das Holz hinter dem Beschlag und der Beschlag vor dem Gelenk weitergehen, mm.
@@ -66,6 +67,12 @@ def bild_laschen(f: "Stossform") -> List[Sicht]:
     lasche = Beschlag(Rolle.LASCHE, f.h * 1e3, 0.0, f.a_3 * 1e3, "a_3")
     return [_ansicht(f, lasche, vorne=True),
             _schnitt_aussen(f, lasche, Mass("t_L", 0.0, f.lagen.t_1 * 1e3, True, 0))]
+
+
+def bild_genagelt(f: "Nagelform") -> List[Sicht]:
+    """Mit Blechen aussen und Nägeln, die von jeder Seite her im Holz stecken bleiben."""
+    return [_ansicht(f, _blech(f), vorne=True),
+            _schnitt_aussen(f, _blech(f), Mass("t", 0.0, f.t * 1e3, True, 0), f.eindringung * 1e3)]
 
 
 def _blech(f: "Blechende") -> Beschlag:
@@ -141,9 +148,12 @@ def _schnitt(f: "Form") -> Sicht:
     return s
 
 
-def _schnitt_aussen(f: "Holzende", am: Beschlag, dicke: Mass) -> Sicht:
-    """Mit dem Beschlag auf beiden Seiten; ``dicke`` ist sein Mass, ab null."""
-    s = Sicht(T("Schnitt durch die Bolzen"))
+def _schnitt_aussen(f: "Holzende", am: Beschlag, dicke: Mass, tief: Optional[float] = None) -> Sicht:
+    """
+    Mit dem Beschlag auf beiden Seiten; ``dicke`` ist sein Mass, ab null. ``tief``:
+    so weit stecken Nägel von jeder Seite her im Holz, mm -- sonst gehen Bolzen durch.
+    """
+    s = Sicht(T("Schnitt durch die Bolzen") if tief is None else T("Schnitt durch die Nägel"))
     u, spalten, ende, weit = _lagen(f, am.rand)
     b, t, d = f.b * 1e3 / 2.0, dicke.bis, f.stift.d * 1e3 / 2.0
     s.rechteck(Rolle.HOLZ, (u, weit), (-b, b))
@@ -151,7 +161,16 @@ def _schnitt_aussen(f: "Holzende", am: Beschlag, dicke: Mass) -> Sicht:
     s.rechteck(am.rolle, (-VORNE, ende), (-b - t, -b))
     lang = b + t + 2.0 * d * MUTTER
     for x in spalten:
-        s.rechteck(Rolle.SCHRAUBE, (x - d, x + d), (-lang, lang))
+        if tief is None:
+            s.rechteck(Rolle.SCHRAUBE, (x - d, x + d), (-lang, lang))
+            continue
+        for seite in (1.0, -1.0):
+            s.rechteck(Rolle.SCHRAUBE, (x - d, x + d), tuple(sorted((seite * (b - tief), seite * (b + t)))))
+            # Der Kopf liegt auf dem Blech.
+            s.rechteck(Rolle.SCHRAUBE, (x - 2.0 * d, x + 2.0 * d),
+                       tuple(sorted((seite * (b + t), seite * (b + t + d)))))
     s.linie(Rolle.ACHSE, (0.0, -b), (0.0, b))
     s.masse += [replace(dicke, von=b + t, bis=b), Mass("b", -b, b, True, 1)]
+    if tief is not None:
+        s.masse.append(Mass("s", b, b - tief, True, 0))
     return s

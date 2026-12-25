@@ -261,8 +261,7 @@ class Gekreuzt(MitBolzen):
                  "Fugen liegt der glatte Schaft, unter Kopf und Mutter je eine Unterlagsscheibe. Dass "
                  "die Hölzer aufeinander reiben, zählt nicht.", stelle=normstelle(REFERENZ_LOCHSPIEL))
 
-    def schraeg_schreiben(self, K_1: Wert, e: Eingaben, p: Protokoll, w: Zwischenwerte
-                          ) -> Tuple[Wert, float]:
+    def schraeg_schreiben(self, K_1: Wert, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Wert:
         """Quer zur Faser ist ein Bolzen halb so steif, schräg geradlinig dazwischen (Tabelle 21)."""
         gamma = math.degrees(e.g("gamma").si)
         spitz = min(gamma, 180.0 - gamma)
@@ -272,4 +271,4 @@ class Gekreuzt(MitBolzen):
         p.formel(K, r"@K \cdot \left(1 - 0.5 \cdot \frac{@g}{90^{\circ}}\right)",
                  {"K": K_1, "g": zahl}, titel=T("Im zweiten Holz liegt die Kraft schräg oder quer"),
                  referenz=TABELLE_21, name="Verschiebungsmodul eines Stifts schräg zur Faser")
-        return K, teil
+        return K

@@ -1,5 +1,5 @@
 ---
-erzeugt: eb92c543cb25
+erzeugt: 137832fce589
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.4.3, Tabelle 18"
@@ -39,17 +39,20 @@ $$
 - [[Lochleibungsfestigkeit schräg zur Faser]]
 - [[Mittelholz an Holz, volle Dicke]]
 - [[Seitenholz an Holz, volle Dicke]]
+- [[Tiefe des Blocks an Nägeln]]
 - [[Verhältnis der Lochleibungsfestigkeiten zweier Hölzer]]
 - [[Widerstand eines Stabdübels im Holz]]
 
 ## Im Code
 
 - [[opencivil.verbindungen.mittel.stabduebel#_lochleibung_schreiben|_lochleibung_schreiben]]
+- [[opencivil.verbindungen.nachweise_nagel#GenageltesHolz._tiefe|GenageltesHolz._tiefe]]
 
 ## Themen
 
 - [[Stabdübel im Holz]]
 - [[Bolzen im Holz]]
+- [[Holz im Anschluss]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

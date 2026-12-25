@@ -1,5 +1,5 @@
 ---
-erzeugt: e517f00702d9
+erzeugt: 6b967b6c4e2a
 art: modul
 tags: [modul]
 ---
@@ -126,6 +126,8 @@ Jeder Stift mit seiner Kraft und dem Widerstand unter ihrem Winkel.
 - `THEMA = T('Stabdübel im Holz')`
 - `ART = 'Fh'`
 - `FELD = 'stabduebel'`
+- `MEISTE = T('Kraft des am stärksten ausgenützten Stifts')`
+- `BEDINGUNG = T('Kraft gegen Widerstand eines Stifts')`
 
 #### Stabduebeltrag.in_allen
 
@@ -134,6 +136,24 @@ def in_allen(self, e, p, w, stifte, s, stossartig) -> Fallausgang
 ```
 
 Ein Stift geht durch alle Hölzer: sie zählen zusammen.
+
+#### Stabduebeltrag.widerstand
+
+```python
+@staticmethod
+def widerstand(e: Eingaben, p: Protokoll, w: Zwischenwerte, trag: Any, eta: Wert, werte: Sequence[Wandwerte]) -> Wert
+```
+
+Was der Stift trägt, mit seiner Herleitung.
+
+#### Stabduebeltrag.grund
+
+```python
+@staticmethod
+def grund(trag: Any) -> str
+```
+
+Wie er versagt, als Satz.
 
 #### Stabduebeltrag._winkel
 
@@ -180,6 +200,15 @@ Nur, was hier endet: ein durchlaufendes Holz hat eigene Kräfte, die niemand nen
 ```python
 def im_holz(self, e, p, w, holz, s, stossartig) -> Fallausgang
 ```
+
+#### HolzImAnschluss._querschnitt
+
+```python
+@staticmethod
+def _querschnitt(e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss) -> Wert
+```
+
+Was vom Querschnitt neben Schlitzen und Löchern bleibt.
 
 #### HolzImAnschluss._loch
 
@@ -291,6 +320,7 @@ beanspruchten Rand – `verstaerkung` der Widerstand quer zur Faser.
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.nachweise_vollgewinde]]
 
@@ -306,8 +336,9 @@ beanspruchten Rand – `verstaerkung` der Widerstand quer zur Faser.
 - [[Lage eines Queranschlusses in der Höhe]] · `queranschluss`
 - [[Normalkraftwiderstand eines Restquerschnitts aus Holz]] · `HolzImAnschluss._normalspannung`
 - [[Quermoment in einer Lasche]] · `HolzImAnschluss._ausmitte`
+- [[Querschnitt eines genagelten Holzes]] · `HolzImAnschluss._querschnitt`
 - [[Querzug an einem Queranschluss]] · `queranschluss`
-- [[Restquerschnitt eines Holzes mit Schlitzblechen]] · `HolzImAnschluss.im_holz`
+- [[Restquerschnitt eines Holzes mit Schlitzblechen]] · `HolzImAnschluss._querschnitt`
 - [[Schubwiderstand eines Restquerschnitts aus Holz]] · `HolzImAnschluss._schub`
 - [[Winkel zwischen Kraft und Faser]] · `Stabduebeltrag._winkel`
 - [[Winkel zwischen Kraft und Faser im zweiten Holz]] · `Stabduebeltrag._winkel`

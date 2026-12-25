@@ -161,6 +161,7 @@ class TestKatalog(unittest.TestCase):
             "rahmenknoten": ["bauteile", "naehte", "stuetze", "rippen", "schubfeld", "kombinationen"],
             "schlitzblech": ["holz", "stabduebel", "abstaende", "bleche", "kombinationen"],
             "aussenbleche": ["holz", "bolzen", "abstaende", "bleche", "kombinationen"],
+            "lochblech": ["holz", "naegel", "abstaende", "bleche", "kombinationen"],
             "laschenstoss": ["holz", "laschen", "bolzen", "abstaende", "kombinationen"],
             "gekreuzt": ["holz", "zweites", "bolzen", "abstaende", "kombinationen"],
             "schwelle": ["stuetze", "schwelle", "kombinationen"],
@@ -188,16 +189,16 @@ class TestKatalog(unittest.TestCase):
                          {"stahl_stahl": ["fahnenblech", "stirnplatte", "winkelanschluss",
                                           "knotenblech", "rahmenknoten", "traegerstoss",
                                           "stuetzenstoss"],
-                          "stahl_holz": ["schlitzblech", "aussenbleche"],
+                          "stahl_holz": ["schlitzblech", "aussenbleche", "lochblech"],
                           "holz_holz": ["laschenstoss", "gekreuzt", "schwelle", "holzauflager",
                                         "versatz", "vollgewinde"],
                           "stahl_beton": ["stuetzenfuss", "einspannung"],
                           "holz_beton": ["holzstuetze", "schwellebeton"],
                           "beton_beton": ["betonierfuge", "bewehrungsanschluss"]})
         self.assertEqual([a for a, nimmt in k["nimmt"].items() if "M" in nimmt],
-                         ["rahmenknoten", "traegerstoss", "stuetzenstoss", "schlitzblech", "aussenbleche", "laschenstoss",
+                         ["rahmenknoten", "traegerstoss", "stuetzenstoss", "schlitzblech", "aussenbleche", "lochblech", "laschenstoss",
                           "gekreuzt", "einspannung", "bewehrungsanschluss"])
-        self.assertEqual(k["stossartig"], ["schlitzblech", "aussenbleche", "laschenstoss",
+        self.assertEqual(k["stossartig"], ["schlitzblech", "aussenbleche", "lochblech", "laschenstoss",
                                            "gekreuzt", "schwelle", "holzauflager", "versatz", "vollgewinde",
                                            "holzstuetze", "schwellebeton"])
 
@@ -207,7 +208,7 @@ class TestBeispiele(unittest.TestCase):
     def test_das_beispiel_ist_erfuellt(self):
         p = Projekt.beispiel()
         (v, stab, fuss, rahmen, verband, platte, winkel, zange, stoss, kreuz, schwelle, ende,
-         strebe, mast, wand, pfosten, steif, gestossen, kontakt, neben) = p.verbindungen
+         strebe, mast, wand, pfosten, steif, gestossen, kontakt, neben, genagelt) = p.verbindungen
         daten = gerechnet(p)
         ist = urteile(daten, v)
         self.assertEqual(list(ist), ["Abscheren der Schrauben", "Lochleibung",
@@ -256,6 +257,10 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(staende(daten, neben)["Querzug im Holz"], "ohne")
         ist = {n: g for n, g in urteile(daten, neben).items() if g == g}
         self.assertEqual(min(ist, key=ist.get), "Gewinde im Holz")
+        self.assertGreaterEqual(min(ist.values()), 1.0)
+        # «am knappsten reissen die Blöcke mit den Nägeln aus»
+        ist = {n: g for n, g in urteile(daten, genagelt).items() if g == g}
+        self.assertEqual(min(ist, key=ist.get), "Holz im Anschluss")
         self.assertGreaterEqual(min(ist.values()), 1.0)
         # «der Druck geht durch die Fuge»
         self.assertEqual(set(staende(daten, kontakt).values()), {"erfuellt"})
@@ -326,6 +331,10 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(je["Kurze Schrauben im hohen Träger"], {"erfuellt", "offen"})
         self.assertEqual(je["Verstärkter hoher Träger"], {"erfuellt"})
         self.assertEqual(je["Gewinde zu nah am Hirnholz"], set())
+        self.assertEqual(je["Balken mit Lochblechen"], {"erfuellt", "ohne"})
+        self.assertEqual(je["Eiche ohne Vorbohrung"], {"erfuellt", "ohne", "verfehlt"})
+        self.assertEqual(je["Eiche, vorgebohrt"], {"erfuellt", "ohne"})
+        self.assertEqual(je["Kurze Nägel"], {"erfuellt", "ohne"})
         self.assertIn("offen", je["Stützenfuss mit Knagge"])
         self.assertEqual(je["Stützenfuss über Kontakt"], {"erfuellt"})
         self.assertEqual(je["Zu dünne Fussplatte"], {"verfehlt"})

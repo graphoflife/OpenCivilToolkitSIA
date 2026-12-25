@@ -1,5 +1,5 @@
 ---
-erzeugt: 20ae005f749f
+erzeugt: 17be2db76460
 art: modul
 tags: [modul]
 ---
@@ -448,6 +448,7 @@ mit `art="traegerstoss"` zwei Stücke von `traeger`, mit Laschen gestossen,
 mit `art="stuetzenstoss"` zwei einer Stütze, auf Wunsch durch Kontakt,
 mit `art="schlitzblech"` ein `holz` an Schlitzblechen, mit
 `art="aussenbleche"` eines zwischen zwei Blechen mit Bolzen, mit
+`art="lochblech"` eines zwischen zwei genagelten Lochblechen, mit
 `art="laschenstoss"` ein Stab zwischen zwei Laschen aus `holz_2`, mit
 `art="gekreuzt"` einer, der an einem durchlaufenden `holz_2` endet, mit
 `art="schwelle"` eine Stütze auf einer Schwelle aus `holz_2`, mit

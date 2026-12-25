@@ -149,6 +149,12 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       «intaglio». Ein Dübel in der Böschung heisst jetzt en “pin”, it
       «perno», damit “dowel” und «spinotto» dem Stabdübel gehören.
 
+- [ ] **Nägel und Lochbleche** (2026-12-25): Lochblech ist “perforated plate”,
+      «tôle perforée», «lamiera forata»; Rillennagel “ringed nail”, «clou
+      annelé», «chiodo scanalato» (möglich auch «chiodo ad aderenza migliorata»);
+      Lochraster “hole spacing”, «trame des trous», «passo dei fori»; vorgebohrt
+      “predrilled”, «prépercé», «preforato». Keiner ist nachgeschlagen.
+
 - [ ] **Zange** (2026-12-24): zwei Hölzer, die ein drittes fassen – “pair”,
       «moise», «coppia». Die Strebe heisst fr «contrefiche»; en und it nehmen
       das Wort der Druckstrebe, “strut”, «puntone».

@@ -1,5 +1,5 @@
 ---
-erzeugt: e62dbe61d803
+erzeugt: 2125293218b9
 art: modul
 tags: [modul]
 ---
@@ -79,6 +79,24 @@ def pruefen(self) -> List[str]
 def nicht_geprueft(self) -> Sequence[str]
 ```
 
+#### Blechende.lochraster
+
+```python
+@property
+def lochraster(self) -> Optional[float]
+```
+
+Wo die Bleche Lochbleche sind: der Abstand ihrer Löcher.
+
+#### Blechende.eindringung
+
+```python
+@property
+def eindringung(self) -> Optional[float]
+```
+
+Wie tief die Stifte von jeder Seite her im Holz stecken, wo sie nicht durchgehen.
+
 #### Blechende.bausteine
 
 ```python
@@ -134,4 +152,5 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.holz_bild]]
+- [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]

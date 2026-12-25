@@ -1,11 +1,11 @@
 ---
-erzeugt: e605d8269a96
+erzeugt: b34629b1b1de
 art: formel
 tags: [formel]
-normstelle: "SIA 265:2012, 6.2.1.4, Tabelle 21"
+normstelle: ["SIA 265:2012, 6.2.1.4, Tabelle 21", "SIA 265:2012, 6.4.2.1.5, Tabelle 25"]
 ---
-> [!info] Normstelle
-> SIA 265:2012, 6.2.1.4, Tabelle 21
+> [!info] Normstellen
+> SIA 265:2012, 6.2.1.4, Tabelle 21 · SIA 265:2012, 6.4.2.1.5, Tabelle 25
 
 *In der Herleitung: «Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im Balkensystem»*
 
@@ -20,7 +20,7 @@ $$
 | $\eta_{w}$ | – | – | Zwischenwert |
 | $n$ | – | – | Zwischenwert |
 | $p$ | – | – | Zwischenwert |
-| $K_{ser,1}$ | – | N/mm | [[Verschiebungsmodul eines Stabdübels, Stahl–Holz]], [[Verschiebungsmodul eines Stifts, Holz–Holz]] |
+| $K_{ser,1}$ | – | N/mm | [[Verschiebungsmodul eines Stabdübels, Stahl–Holz]], [[Verschiebungsmodul eines Stifts, Holz–Holz]], [[Verschiebungsmodul eines Nagels, Stahl–Holz]] |
 
 ## Beispiel
 

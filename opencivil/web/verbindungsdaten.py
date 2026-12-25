@@ -24,8 +24,8 @@ from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import PROFILREIHEN
 from opencivil.stahlprofile.winkel import WINKEL
 from opencivil.verbindungen.arten import (
-    ARTEN, Paarung, gekreuzt, holzende, knotenblech, profilstoss, rahmenknoten, schlitzblech, stuetzenfuss,
-    stuetzenstoss, vollgewinde, winkelanschluss,
+    ARTEN, Paarung, gekreuzt, holzende, knotenblech, lochblech, profilstoss, rahmenknoten, schlitzblech,
+    stuetzenfuss, stuetzenstoss, vollgewinde, winkelanschluss,
 )
 from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
@@ -40,6 +40,7 @@ from opencivil.verbindungen.arten.fahnenblech import (
 )
 from opencivil.verbindungen.arten.holzstuetze import Holzstuetze
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
+from opencivil.verbindungen.arten.lochblech import Genagelt
 from opencivil.verbindungen.arten.profilstoss import Traegerstoss
 from opencivil.verbindungen.arten.rahmenknoten import Rahmenknoten
 from opencivil.verbindungen.arten.stuetzenstoss import Stuetzenstoss
@@ -57,6 +58,7 @@ from opencivil.verbindungen.fuge import Fugenflaeche, Stabende, Stablage
 from opencivil.verbindungen.holzfuss import Halt
 from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.hilfe import HILFE
+from opencivil.verbindungen.mittel.nagel import Bohrung, Nagelgroesse
 from opencivil.verbindungen.mittel.querdruck import Eindrueckung, Verfahren
 from opencivil.verbindungen.mittel.anker import Verankerung
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
@@ -209,6 +211,18 @@ def _am_holz(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     return zeilen
 
 
+def _an_naegeln(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    f = befund.form
+    zeilen = [zeile(T("Der Hebelarm vom Gelenk zu den Nägeln ist {z}. Ein Nagel steckt {s} tief im "
+                      "Holz.", z=zahlformel("z", si(f.z * 1e3, MM), MM, f.z_stellen),
+                      s=zahlformel("s", si(f.eindringung * 1e3, MM), MM, 0)))]
+    werte = _am_meisten(verbindung, befund, lambda w: w.holz)
+    if werte:
+        zeilen.append(zeile(T("Am meisten bekommen die zwei Nägel einer Stelle in «{name}»: {F}, mit "
+                              "{M} in allen zusammen.", **werte)))
+    return zeilen
+
+
 def _am_stoss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     f = befund.form
     zeilen = [zeile(T("Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu "
@@ -311,7 +325,7 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Winkelanschluss: _an_winkeln, Knotenblech: _am_knoten, Rahmenknoten: _am_rahmen,
     Traegerstoss: _am_laschenstoss,
     Stuetzenstoss: _am_stuetzenstoss,
-    Schlitzblech: _am_holz, Aussenbleche: _am_holz, Laschenstoss: _am_stoss,
+    Schlitzblech: _am_holz, Aussenbleche: _am_holz, Genagelt: _an_naegeln, Laschenstoss: _am_stoss,
     Gekreuzt: _am_kreuz,
     Schwelle: _in_der_fuge, Holzauflager: _in_der_fuge,
     Strebenversatz: _am_versatz,
@@ -358,6 +372,9 @@ def katalog() -> Dict[str, Any]:
         "stabduebel": stellungen(Stabduebelgroesse),
         "bolzen": stellungen(Bolzengroesse),
         "holzabstaende": stellungen(holzende.Abstandswahl),
+        "naegel": stellungen(Nagelgroesse),
+        "bohrungen": stellungen(Bohrung),
+        "nagelabstaende": stellungen(lochblech.Nagelabstand),
         "kreuzabstaende": stellungen(gekreuzt.Kreuzabstand),
         "anordnungen": stellungen(gekreuzt.Anordnung, bild="vb-kreuz"),
         "blechzahlen": stellungen(schlitzblech.Blechzahl),

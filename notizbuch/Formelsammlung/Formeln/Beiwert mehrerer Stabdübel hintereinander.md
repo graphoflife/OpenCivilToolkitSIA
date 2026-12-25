@@ -1,5 +1,5 @@
 ---
-erzeugt: 6c4bc0b6db9b
+erzeugt: 628e7dde6543
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.1.4.2, (86)"
@@ -37,15 +37,17 @@ $$
 ## Gebraucht von
 
 - [[Widerstand eines Stabdübels im Holz]]
+- [[Widerstand zweier Nägel an einer Stelle]]
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.stabduebel#stifttrag_schreiben|stifttrag_schreiben]]
+- [[opencivil.verbindungen.mittel.stabduebel#reihe_schreiben|reihe_schreiben]]
 
 ## Themen
 
 - [[Stabdübel im Holz]]
 - [[Bolzen im Holz]]
+- [[Nägel im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

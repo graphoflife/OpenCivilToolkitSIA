@@ -46,8 +46,8 @@ from opencivil.verbindungen.mittel.stabduebel import (
     Lochwand, Stifttrag, Wandwerte, stifttrag_schreiben,
 )
 from opencivil.verbindungen.nachweise import (
-    NICHTS, OHNE, Ausnuetzung, Verbindungsnachweis, massgebend, schraubenkraft_schreiben, summe,
-    wirkt,
+    NICHTS, OHNE, Ausnuetzung, Verbindungsnachweis, massgebend, momentstellen,
+    schraubenkraft_schreiben, summe, wirkt,
 )
 
 REFERENZ_NETTO = "SIA 265:2012, 6.1.1.8"
@@ -135,6 +135,9 @@ class Stabduebeltrag(Holznachweis):
     ART = "Fh"
     FELD = "stabduebel"
 
+    MEISTE = T("Kraft des am stärksten ausgenützten Stifts")
+    BEDINGUNG = T("Kraft gegen Widerstand eines Stifts")
+
     def in_allen(self, e, p, w, stifte, s, stossartig) -> Fallausgang:
         """Ein Stift geht durch alle Hölzer: sie zählen zusammen."""
         belastet = [(k, stifttrag(stifte, rohdichte(e), k)) for k in stifte.bild.kraefte(s)
@@ -151,18 +154,28 @@ class Stabduebeltrag(Holznachweis):
         F_x, F_z = schraubenkraft_schreiben(p, w, stifte.bild, s, k, referenz="nach Vorgabe")
         F = w.kraft("F_Ed", "F_{Ed}", k.F, stellen=2)
         p.formel(F, r"\sqrt{\left(@x\right)^{2} + \left(@z\right)^{2}}", {"x": F_x, "z": F_z},
-                 titel=T("Kraft des am stärksten ausgenützten Stifts"),
+                 titel=self.MEISTE,
                  name="Kraft einer Schraube")
         winkel = self._winkel(e, p, w, stifte, k, F_x, F_z)
         eta = beiwert(p, w, e["eta_w"], stossartig)
-        R = stifttrag_schreiben(p, w, trag, d=e["d"], f_uk=e["f_uk"], eta=eta, werte=[
+        R = self.widerstand(e, p, w, trag, eta, [
             Wandwerte(e[f"rho_k_{h.rolle}"], e[h.reihe[2]] if wand.n > 1 else None, h.ort, alpha)
             for h, wand, alpha in zip(stifte.hoelzer, trag.waende, winkel)])
         v = Vergleich(F, R)
-        v.bedingung(p, T("Kraft gegen Widerstand eines Stifts"))
-        return Fallausgang(ausgang=v, begruendung=(
-            T("Der Stift biegt sich, bevor das Holz bricht.") if trag.duktil
-            else T("Das Holz ist dünn: es bricht, bevor sich der Stift biegt.")))
+        v.bedingung(p, self.BEDINGUNG)
+        return Fallausgang(ausgang=v, begruendung=self.grund(trag))
+
+    @staticmethod
+    def widerstand(e: Eingaben, p: Protokoll, w: Zwischenwerte, trag: Any, eta: Wert,
+                   werte: Sequence[Wandwerte]) -> Wert:
+        """Was der Stift trägt, mit seiner Herleitung."""
+        return stifttrag_schreiben(p, w, trag, d=e["d"], f_uk=e["f_uk"], eta=eta, werte=werte)
+
+    @staticmethod
+    def grund(trag: Any) -> str:
+        """Wie er versagt, als Satz."""
+        return (T("Der Stift biegt sich, bevor das Holz bricht.") if trag.duktil
+                else T("Das Holz ist dünn: es bricht, bevor sich der Stift biegt."))
 
     @staticmethod
     def _winkel(e: Eingaben, p: Protokoll, w: Zwischenwerte, stifte: Stiftanschluss,
@@ -213,13 +226,7 @@ class HolzImAnschluss(Holznachweis):
             p.warnung(verboten)
             return Fallausgang(ausgang=VERFEHLT, begruendung=verboten)
         eta = beiwert(p, w, e["eta_w"], stossartig)
-        A = w.flaeche("A_net", "A_{net}", holz.A_net)
-        p.formel(A, r"@t \cdot \left(@h - @n \cdot @d\right)",
-                 {"t": self._dicke(w, holz), "h": e["h"], "n": e["reihen"], "d": self._loch(e, w, holz)},
-                 titel=(T("Restquerschnitt, ohne Schlitze und Löcher")
-                        if holz.geschlitzt else
-                        T("Restquerschnitt, ohne die Löcher")), referenz=REFERENZ_NETTO,
-                 name="Restquerschnitt eines Holzes mit Schlitzblechen")
+        A = self._querschnitt(e, p, w, holz)
         orte = [self._normalspannung(e, p, w, holz, s, eta, A), self._schub(e, p, w, holz, s, eta, A)]
         if s.N > NICHTS:
             block = self._block(e, p, w, holz, s, eta)
@@ -231,6 +238,23 @@ class HolzImAnschluss(Holznachweis):
                     stelle=normstelle(REFERENZ_FLANKE[holz.brettschicht])))
             orte.append(block)
         return massgebend([o for o in orte if o is not None])
+
+    @staticmethod
+    def _querschnitt(e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss) -> Wert:
+        """Was vom Querschnitt neben Schlitzen und Löchern bleibt."""
+        A, t = w.flaeche("A_net", "A_{net}", holz.A_net), HolzImAnschluss._dicke(w, holz)
+        if not holz.stift.d_holz:
+            p.formel(A, r"@t \cdot @h", {"t": t, "h": e["h"]},
+                     titel=T("Querschnitt: Nägel bis 5 mm ohne Vorbohrung schwächen ihn nicht"),
+                     referenz=REFERENZ_NETTO, name="Querschnitt eines genagelten Holzes")
+            return A
+        p.formel(A, r"@t \cdot \left(@h - @n \cdot @d\right)",
+                 {"t": t, "h": e["h"], "n": e["reihen"], "d": HolzImAnschluss._loch(e, w, holz)},
+                 titel=(T("Restquerschnitt, ohne Schlitze und Löcher")
+                        if holz.geschlitzt else
+                        T("Restquerschnitt, ohne die Löcher")), referenz=REFERENZ_NETTO,
+                 name="Restquerschnitt eines Holzes mit Schlitzblechen")
+        return A
 
     @staticmethod
     def _dicke(w: Zwischenwerte, holz: Holzanschluss) -> Wert:
@@ -256,7 +280,8 @@ class HolzImAnschluss(Holznachweis):
 
         k = max(holz.schnitte(s), key=spannung)
         N = w.kraft("N_h", "N_{Ed}", abs(k.N))
-        M = w.moment("M_h", "M_{Ed}", abs(k.M + k.N * z_s), stellen=2)
+        M_si = abs(k.M + k.N * z_s)
+        M = w.moment("M_h", "M_{Ed}", M_si, stellen=momentstellen(M_si))
         biegt, zieht = M.groesse.si > 1e-3, N.groesse.si > NICHTS
         if not biegt and not zieht:
             return None

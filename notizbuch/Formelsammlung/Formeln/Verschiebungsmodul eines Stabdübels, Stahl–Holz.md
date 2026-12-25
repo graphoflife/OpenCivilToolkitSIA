@@ -1,5 +1,5 @@
 ---
-erzeugt: 302e04d3cc2b
+erzeugt: 1c1a7f82ad86
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.2.1.4, Tabelle 21"
@@ -38,7 +38,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.holzende#Holzverbindung|Holzverbindung._steifigkeit_schreiben]]
+- [[opencivil.verbindungen.arten.holzende#Holzverbindung.je_fuge_schreiben|Holzverbindung.je_fuge_schreiben]]
 
 ## Themen
 

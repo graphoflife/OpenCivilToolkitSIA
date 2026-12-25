@@ -1,5 +1,5 @@
 ---
-erzeugt: e3313ac0f25e
+erzeugt: f76cbacf01fc
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 6.6.3.1", "nach Vorgabe"]
@@ -59,6 +59,7 @@ $$
 - [[Lochleibung]]
 - [[Stabdübel im Holz]]
 - [[Bolzen im Holz]]
+- [[Nägel im Holz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

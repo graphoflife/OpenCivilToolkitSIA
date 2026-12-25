@@ -341,6 +341,12 @@
       "bereich": ""
     },
     {
+      "name": "Nägel im Holz",
+      "pfad": "Formelsammlung/Themen/Nägel im Holz.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -1159,6 +1165,39 @@
       ]
     },
     {
+      "name": "Ausreissen genagelter Blöcke aus Brettschichtholz, auf Abscheren",
+      "pfad": "Formelsammlung/Formeln/Ausreissen genagelter Blöcke aus Brettschichtholz, auf Abscheren.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{v,d}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
+      ]
+    },
+    {
+      "name": "Ausreissen genagelter Blöcke aus Vollholz, auf Abscheren",
+      "pfad": "Formelsammlung/Formeln/Ausreissen genagelter Blöcke aus Vollholz, auf Abscheren.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{v,d}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
+      ]
+    },
+    {
+      "name": "Ausreissen genagelter Blöcke, auf Zug",
+      "pfad": "Formelsammlung/Formeln/Ausreissen genagelter Blöcke, auf Zug.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{t,d}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
+      ]
+    },
+    {
       "name": "Äusserer Widerstand auf Druck",
       "pfad": "Formelsammlung/Formeln/Äusserer Widerstand auf Druck.md",
       "art": "formel",
@@ -1283,6 +1322,17 @@
         "Druck am Versatz",
         "Gurt am Versatz",
         "Gewinde im Holz"
+      ]
+    },
+    {
+      "name": "Beiwert der Einschlagtiefe",
+      "pfad": "Formelsammlung/Formeln/Beiwert der Einschlagtiefe.md",
+      "art": "formel",
+      "zeichen": [
+        "k_s"
+      ],
+      "themen": [
+        "Nägel im Holz"
       ]
     },
     {
@@ -1446,7 +1496,8 @@
       ],
       "themen": [
         "Stabdübel im Holz",
-        "Bolzen im Holz"
+        "Bolzen im Holz",
+        "Nägel im Holz"
       ]
     },
     {
@@ -2437,6 +2488,17 @@
       ]
     },
     {
+      "name": "Breite des Blocks an Nägeln",
+      "pfad": "Formelsammlung/Formeln/Breite des Blocks an Nägeln.md",
+      "art": "formel",
+      "zeichen": [
+        "b_n"
+      ],
+      "themen": [
+        "Holz im Anschluss"
+      ]
+    },
+    {
       "name": "Breite des Randstreifens an der Eckstütze",
       "pfad": "Formelsammlung/Formeln/Breite des Randstreifens an der Eckstütze.md",
       "art": "formel",
@@ -3206,6 +3268,17 @@
       ]
     },
     {
+      "name": "Einschlagtiefe eines Nagels",
+      "pfad": "Formelsammlung/Formeln/Einschlagtiefe eines Nagels.md",
+      "art": "formel",
+      "zeichen": [
+        "s"
+      ],
+      "themen": [
+        "Nägel im Holz"
+      ]
+    },
+    {
       "name": "Einwirkung im normierten Diagramm",
       "pfad": "Formelsammlung/Formeln/Einwirkung im normierten Diagramm.md",
       "art": "formel",
@@ -3353,6 +3426,7 @@
         "Kontakt in der Fuge",
         "Gewinde im Holz",
         "Zug und Knicken der Schrauben",
+        "Nägel im Holz",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -4122,7 +4196,8 @@
       ],
       "themen": [
         "Stabdübel im Holz",
-        "Bolzen im Holz"
+        "Bolzen im Holz",
+        "Holz im Anschluss"
       ]
     },
     {
@@ -5490,7 +5565,8 @@
       "themen": [
         "Abscheren der Schrauben",
         "Stabdübel im Holz",
-        "Bolzen im Holz"
+        "Bolzen im Holz",
+        "Nägel im Holz"
       ]
     },
     {
@@ -5823,6 +5899,17 @@
       ]
     },
     {
+      "name": "Länge des Blocks an Nägeln",
+      "pfad": "Formelsammlung/Formeln/Länge des Blocks an Nägeln.md",
+      "art": "formel",
+      "zeichen": [
+        "l_n"
+      ],
+      "themen": [
+        "Holz im Anschluss"
+      ]
+    },
+    {
       "name": "Länge des Dreiecks am Höhensprung",
       "pfad": "Formelsammlung/Formeln/Länge des Dreiecks am Höhensprung.md",
       "art": "formel",
@@ -6058,7 +6145,19 @@
       ],
       "themen": [
         "Stabdübel im Holz",
-        "Bolzen im Holz"
+        "Bolzen im Holz",
+        "Holz im Anschluss"
+      ]
+    },
+    {
+      "name": "Lochleibungsfestigkeit ohne Vorbohrung",
+      "pfad": "Formelsammlung/Formeln/Lochleibungsfestigkeit ohne Vorbohrung.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{h,k}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
       ]
     },
     {
@@ -7464,6 +7563,17 @@
       ]
     },
     {
+      "name": "Querschnitt eines genagelten Holzes",
+      "pfad": "Formelsammlung/Formeln/Querschnitt eines genagelten Holzes.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{net}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
+      ]
+    },
+    {
       "name": "Querschnitt eines Spannglieds",
       "pfad": "Formelsammlung/Formeln/Querschnitt eines Spannglieds.md",
       "art": "formel",
@@ -8292,7 +8402,8 @@
         "Abscheren der Schrauben",
         "Lochleibung",
         "Stabdübel im Holz",
-        "Bolzen im Holz"
+        "Bolzen im Holz",
+        "Nägel im Holz"
       ]
     },
     {
@@ -9240,6 +9351,17 @@
       ]
     },
     {
+      "name": "Tiefe des Blocks an Nägeln",
+      "pfad": "Formelsammlung/Formeln/Tiefe des Blocks an Nägeln.md",
+      "art": "formel",
+      "zeichen": [
+        "t_{ef}"
+      ],
+      "themen": [
+        "Holz im Anschluss"
+      ]
+    },
+    {
       "name": "Tiefe des Gleitkörpers",
       "pfad": "Formelsammlung/Formeln/Tiefe des Gleitkörpers.md",
       "art": "formel",
@@ -9798,6 +9920,17 @@
       ]
     },
     {
+      "name": "Verschiebungsmodul eines Nagels, Stahl–Holz",
+      "pfad": "Formelsammlung/Formeln/Verschiebungsmodul eines Nagels, Stahl–Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "K_{ser,1}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Verschiebungsmodul eines Stabdübels, Stahl–Holz",
       "pfad": "Formelsammlung/Formeln/Verschiebungsmodul eines Stabdübels, Stahl–Holz.md",
       "art": "formel",
@@ -10082,6 +10215,39 @@
       ]
     },
     {
+      "name": "Widerstand eines Nagels längs der Faser",
+      "pfad": "Formelsammlung/Formeln/Widerstand eines Nagels längs der Faser.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{0,d}"
+      ],
+      "themen": [
+        "Nägel im Holz"
+      ]
+    },
+    {
+      "name": "Widerstand eines Nagels quer zur Faser",
+      "pfad": "Formelsammlung/Formeln/Widerstand eines Nagels quer zur Faser.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{90,d}"
+      ],
+      "themen": [
+        "Nägel im Holz"
+      ]
+    },
+    {
+      "name": "Widerstand eines Nagels schräg zur Faser",
+      "pfad": "Formelsammlung/Formeln/Widerstand eines Nagels schräg zur Faser.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{\\alpha,d}"
+      ],
+      "themen": [
+        "Nägel im Holz"
+      ]
+    },
+    {
       "name": "Widerstand eines Pfeilers gegen Gleiten",
       "pfad": "Formelsammlung/Formeln/Widerstand eines Pfeilers gegen Gleiten.md",
       "art": "formel",
@@ -10113,6 +10279,28 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Widerstand eines vorgebohrten Nagels längs der Faser",
+      "pfad": "Formelsammlung/Formeln/Widerstand eines vorgebohrten Nagels längs der Faser.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{0,d}"
+      ],
+      "themen": [
+        "Nägel im Holz"
+      ]
+    },
+    {
+      "name": "Widerstand eines vorgebohrten Nagels quer zur Faser",
+      "pfad": "Formelsammlung/Formeln/Widerstand eines vorgebohrten Nagels quer zur Faser.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{90,d}"
+      ],
+      "themen": [
+        "Nägel im Holz"
       ]
     },
     {
@@ -10151,6 +10339,17 @@
       ],
       "themen": [
         "Druck am Versatz"
+      ]
+    },
+    {
+      "name": "Widerstand zweier Nägel an einer Stelle",
+      "pfad": "Formelsammlung/Formeln/Widerstand zweier Nägel an einer Stelle.md",
+      "art": "formel",
+      "zeichen": [
+        "R_d"
+      ],
+      "themen": [
+        "Nägel im Holz"
       ]
     },
     {
@@ -10287,7 +10486,8 @@
       ],
       "themen": [
         "Stabdübel im Holz",
-        "Bolzen im Holz"
+        "Bolzen im Holz",
+        "Nägel im Holz"
       ]
     },
     {
@@ -10322,6 +10522,17 @@
       ],
       "themen": [
         "Verbindungen"
+      ]
+    },
+    {
+      "name": "Wirksame Dicke eines Lochblechs",
+      "pfad": "Formelsammlung/Formeln/Wirksame Dicke eines Lochblechs.md",
+      "art": "formel",
+      "zeichen": [
+        "t_{ef}"
+      ],
+      "themen": [
+        "Spannung im Blech"
       ]
     },
     {
@@ -18319,6 +18530,7 @@
         "_druckstoesse",
         "_versaetze",
         "_vollgewinde",
+        "_lochbleche",
         "_stuetzenfuesse",
         "_einspannungen",
         "_holz_auf_beton",
@@ -18472,6 +18684,7 @@
         "traegerstoss",
         "stuetzenstoss",
         "vollgewindeschrauben",
+        "lochbleche",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -19388,6 +19601,10 @@
         "AussenblecheEintrag",
         "AussenblecheEintrag.stifte",
         "AussenblecheEintrag.wahlen",
+        "NagelbildEintrag",
+        "LochblechEintrag",
+        "LochblechEintrag.stifte",
+        "LochblechEintrag.wahlen",
         "LaschenstossEintrag",
         "LaschenstossEintrag.stifte",
         "LaschenstossEintrag.wahlen",
@@ -21830,6 +22047,8 @@
         "Blechende.zu_klein",
         "Blechende.pruefen",
         "Blechende.nicht_geprueft",
+        "Blechende.lochraster",
+        "Blechende.eindringung",
         "Blechende.bausteine",
         "Blechende.wirkung",
         "HolzAnBlech",
@@ -21868,6 +22087,7 @@
         "bild",
         "bild_aussen",
         "bild_laschen",
+        "bild_genagelt",
         "_lagen",
         "_ansicht",
         "_schnitt_aussen"
@@ -21907,6 +22127,7 @@
         "Verstaerkung",
         "anzahlfelder",
         "abstandsfelder",
+        "regelfelder",
         "holzfelder",
         "querschnitt_und",
         "Holzende",
@@ -21916,6 +22137,8 @@
         "Holzende.versatz",
         "Holzende.rand_oben",
         "Holzende.rand_unten",
+        "Holzende.mindest",
+        "Holzende.abstandstabelle",
         "Holzende.zu_klein",
         "Holzende.pruefen",
         "Holzende.nur_einer",
@@ -21932,8 +22155,10 @@
         "Holzverbindung.form_schreiben",
         "Holzverbindung.hebelarm_schreiben",
         "Holzverbindung.schraeg_schreiben",
+        "Holzverbindung.steifigkeitstabelle",
         "Holzverbindung.lagen_schreiben",
-        "Holzverbindung.annahme"
+        "Holzverbindung.annahme",
+        "Holzverbindung.je_fuge_schreiben"
       ]
     },
     {
@@ -22029,6 +22254,30 @@
         "Laschenstoss",
         "Laschenstoss.lagen_schreiben",
         "Laschenstoss.annahme"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.lochblech",
+      "pfad": "Python/opencivil.verbindungen.arten.lochblech.md",
+      "art": "modul",
+      "kurz": "ein Holz zwischen zwei Lochblechen, genagelt.",
+      "stichworte": [
+        "Nagelabstand",
+        "Form",
+        "Form.aus",
+        "Form.lochraster",
+        "Form.eindringung",
+        "Form.mindest",
+        "Form.abstandstabelle",
+        "Form.pruefen",
+        "Form.neben_dem_raster",
+        "Form.zeichnung",
+        "Genagelt",
+        "Genagelt.beiwerte_anmelden",
+        "Genagelt.lagen_schreiben",
+        "Genagelt.annahme",
+        "Genagelt.steifigkeitstabelle",
+        "Genagelt.je_fuge_schreiben"
       ]
     },
     {
@@ -22431,6 +22680,7 @@
         "Linie.netto",
         "Riss",
         "Lochblech",
+        "Lochblech.lochhoehen",
         "risse_am_ende",
         "Schraubengruppe",
         "Blechschnitt",
@@ -22716,6 +22966,47 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.mittel.nagel",
+      "pfad": "Python/opencivil.verbindungen.mittel.nagel.md",
+      "art": "modul",
+      "kurz": "Rillennägel im Holz, durch ein Blech geschlagen.",
+      "stichworte": [
+        "Nagelgroesse",
+        "Nagelgroesse.d",
+        "Bohrung",
+        "Bohrung.vorgebohrt",
+        "Bohrung.widerstand",
+        "Bohrung.abstandstabelle",
+        "mindestabstaende",
+        "regelabstaende",
+        "Nagel",
+        "Nagel.name",
+        "Nagel.d",
+        "Nagel.f_uk",
+        "Nagel.d_holz",
+        "Beiwerte",
+        "Nagellagen",
+        "Nagellagen.trag",
+        "Nageltrag",
+        "Nageltrag.d",
+        "Nageltrag.s",
+        "Nageltrag.tief",
+        "Nageltrag.mehr",
+        "Nageltrag.beiwert_laengs",
+        "Nageltrag.grundwert",
+        "Nageltrag.R_0",
+        "Nageltrag.R_90",
+        "Nageltrag.R_alpha",
+        "Nageltrag.k_tief",
+        "Nageltrag.k_red",
+        "Nageltrag.duktil",
+        "Nageltrag.R",
+        "nageltrag_schreiben",
+        "verschiebungsmodul",
+        "lochleibung"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.mittel.querdruck",
       "pfad": "Python/opencivil.verbindungen.mittel.querdruck.md",
       "art": "modul",
@@ -22829,6 +23120,7 @@
         "verschiebungsmodul",
         "Wandwerte",
         "stifttrag_schreiben",
+        "reihe_schreiben",
         "_lochleibung_schreiben"
       ]
     },
@@ -22898,6 +23190,8 @@
       "art": "modul",
       "kurz": "die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).",
       "stichworte": [
+        "kraftstellen",
+        "momentstellen",
         "Ausnuetzung",
         "massgebend",
         "summe",
@@ -23025,11 +23319,14 @@
         "_rang",
         "Stabduebeltrag",
         "Stabduebeltrag.in_allen",
+        "Stabduebeltrag.widerstand",
+        "Stabduebeltrag.grund",
         "Stabduebeltrag._winkel",
         "Bolzentrag",
         "HolzImAnschluss",
         "HolzImAnschluss.hoelzer",
         "HolzImAnschluss.im_holz",
+        "HolzImAnschluss._querschnitt",
         "HolzImAnschluss._loch",
         "HolzImAnschluss._normalspannung",
         "HolzImAnschluss._ausmitte",
@@ -23082,6 +23379,21 @@
         "Rippennaht.am_knoten",
         "Stegblechnaht",
         "Stegblechnaht.am_knoten"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise_nagel",
+      "pfad": "Python/opencivil.verbindungen.nachweise_nagel.md",
+      "art": "modul",
+      "kurz": "die Nachweise am genagelten Holz (SIA 265:2012, 6.4).",
+      "stichworte": [
+        "Nageltragfaehigkeit",
+        "Nageltragfaehigkeit.in_allen",
+        "Nageltragfaehigkeit.widerstand",
+        "Nageltragfaehigkeit.grund",
+        "GenageltesHolz",
+        "GenageltesHolz._block",
+        "GenageltesHolz._tiefe"
       ]
     },
     {

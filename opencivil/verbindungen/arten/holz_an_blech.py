@@ -15,7 +15,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from types import SimpleNamespace
-from typing import Any, Callable, ClassVar, Dict, List, Sequence
+from typing import Any, Callable, ClassVar, Dict, List, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import MM
@@ -84,13 +84,29 @@ class Blechende(Holzende):
         return (T("Wie die Bleche auf der anderen Seite befestigt sind."),
                 T("Das Knicken der Bleche unter Druck."), *super().nicht_geprueft())
 
+    @property
+    def lochraster(self) -> Optional[float]:
+        """Wo die Bleche Lochbleche sind: der Abstand ihrer Löcher."""
+        return None
+
+    @property
+    def eindringung(self) -> Optional[float]:
+        """Wie tief die Stifte von jeder Seite her im Holz stecken, wo sie nicht durchgehen."""
+        return None
+
     def bausteine(self, holzart: Callable[[str], Holzart]) -> Bausteine:
-        blech = Lochblech(self.BLECH, "p", "blech", self.t, self.e_x, self.e_z,
-                          risse_am_ende(self.bild, self.e_x, self.h_p, self.bild.hoehe + self.e_z),
-                          hoehe=self.h_p)
-        holz = self.holz(holzart("holz"), dicke=self.lagen.dicke, geschlitzt=self.GESCHLITZT)
+        raster, d_0 = self.lochraster, self.stift.d_0
+        # In einem Lochblech ist das nächste Loch näher als der nächste Nagel.
+        bis = math.inf if raster is None else raster - d_0 / 2.0
+        blech = Lochblech(self.BLECH, "p", "blech", self.t, min(self.e_x, bis), min(self.e_z, bis),
+                          risse_am_ende(self.bild, self.e_x, self.h_p, self.bild.hoehe + self.e_z,
+                                        raster), hoehe=self.h_p, raster=raster)
+        holz = self.holz(holzart("holz"), dicke=self.lagen.dicke, geschlitzt=self.GESCHLITZT,
+                         eindringung=self.eindringung)
+        schnitt = Blechschnitt("blech", self.t, self.h_p,
+                               loecher=None if raster is None else (d_0, raster))
         return Bausteine(gruppen=(Schraubengruppe(self.stift, self.bild, (blech,)),),
-                         schnitte=(Blechschnitt("blech", self.t, self.h_p),),
+                         schnitte=(schnitt,),
                          stifte=Stiftanschluss(self.stift, self.bild, self.lagen, (holz,)))
 
     GESCHLITZT: ClassVar[bool] = False
