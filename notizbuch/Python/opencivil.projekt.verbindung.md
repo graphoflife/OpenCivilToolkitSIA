@@ -1,5 +1,5 @@
 ---
-erzeugt: af067ff78d85
+erzeugt: 3e9d9e1f13c1
 art: modul
 tags: [modul]
 ---
@@ -399,6 +399,7 @@ Eine Verbindung – siehe Dateikopf.
 - `aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T('Bleche aussen'))`
 - `lochblech: LochblechEintrag = teil(LochblechEintrag, heisst=T('Lochbleche'))`
 - `laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T('Laschenstoss'))`
+- `nagelstoss: NagelstossEintrag = teil(NagelstossEintrag, heisst=T('Genagelte Laschen'))`
 - `gekreuzt: GekreuztEintrag = teil(GekreuztEintrag, heisst=T('Gekreuzte Hölzer'))`
 - `schwelle: SchwelleEintrag = teil(SchwelleEintrag, heisst=T('Stütze auf Schwelle'))`
 - `holzauflager: HolzauflagerEintrag = teil(HolzauflagerEintrag, heisst=T('Trägerauflager'))`

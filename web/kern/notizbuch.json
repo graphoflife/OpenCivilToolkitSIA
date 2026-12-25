@@ -9920,6 +9920,17 @@
       ]
     },
     {
+      "name": "Verschiebungsmodul eines Nagels, Holz–Holz",
+      "pfad": "Formelsammlung/Formeln/Verschiebungsmodul eines Nagels, Holz–Holz.md",
+      "art": "formel",
+      "zeichen": [
+        "K_{ser,1}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Verschiebungsmodul eines Nagels, Stahl–Holz",
       "pfad": "Formelsammlung/Formeln/Verschiebungsmodul eines Nagels, Stahl–Holz.md",
       "art": "formel",
@@ -18531,6 +18542,7 @@
         "_versaetze",
         "_vollgewinde",
         "_lochbleche",
+        "_nagelstoesse",
         "_stuetzenfuesse",
         "_einspannungen",
         "_holz_auf_beton",
@@ -18685,6 +18697,7 @@
         "stuetzenstoss",
         "vollgewindeschrauben",
         "lochbleche",
+        "genagelte_laschen",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -19608,6 +19621,10 @@
         "LaschenstossEintrag",
         "LaschenstossEintrag.stifte",
         "LaschenstossEintrag.wahlen",
+        "StossnagelEintrag",
+        "NagelstossEintrag",
+        "NagelstossEintrag.stifte",
+        "NagelstossEintrag.wahlen",
         "GekreuztEintrag",
         "GekreuztEintrag.stifte",
         "GekreuztEintrag.wahlen",
@@ -22026,6 +22043,25 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.genagelt",
+      "pfad": "Python/opencivil.verbindungen.arten.genagelt.md",
+      "art": "modul",
+      "kurz": "was genagelte Verbindungen gemeinsam haben.",
+      "stichworte": [
+        "nagelfelder",
+        "GenagelteForm",
+        "GenagelteForm.eindringung",
+        "GenagelteForm.duennstes",
+        "GenagelteForm.mindest",
+        "GenagelteForm.abstandstabelle",
+        "GenagelteForm.pruefen",
+        "MitNaegeln",
+        "MitNaegeln.beiwerte_anmelden",
+        "MitNaegeln.steifigkeitstabelle",
+        "MitNaegeln.je_fuge_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.gewinde_bild",
       "pfad": "Python/opencivil.verbindungen.arten.gewinde_bild.md",
       "art": "modul",
@@ -22267,17 +22303,12 @@
         "Form.aus",
         "Form.lochraster",
         "Form.eindringung",
-        "Form.mindest",
-        "Form.abstandstabelle",
         "Form.pruefen",
         "Form.neben_dem_raster",
         "Form.zeichnung",
         "Genagelt",
-        "Genagelt.beiwerte_anmelden",
         "Genagelt.lagen_schreiben",
-        "Genagelt.annahme",
-        "Genagelt.steifigkeitstabelle",
-        "Genagelt.je_fuge_schreiben"
+        "Genagelt.annahme"
       ]
     },
     {
@@ -22290,6 +22321,25 @@
         "MitBolzen",
         "MitBolzen.beiwerte_anmelden",
         "MitBolzen.schlupf_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.nagelstoss",
+      "pfad": "Python/opencivil.verbindungen.arten.nagelstoss.md",
+      "art": "modul",
+      "kurz": "zwei Hölzer, mit genagelten Laschen gestossen.",
+      "stichworte": [
+        "Nagelabstand",
+        "Form",
+        "Form.aus",
+        "Form.eindringung",
+        "Form.duennstes",
+        "Form.pruefen",
+        "Form.bausteine",
+        "Form.zeichnung",
+        "Nagelstoss",
+        "Nagelstoss.lagen_schreiben",
+        "Nagelstoss.annahme"
       ]
     },
     {
@@ -22969,14 +23019,19 @@
       "name": "opencivil.verbindungen.mittel.nagel",
       "pfad": "Python/opencivil.verbindungen.mittel.nagel.md",
       "art": "modul",
-      "kurz": "Rillennägel im Holz, durch ein Blech geschlagen.",
+      "kurz": "Nägel im Holz, durch ein Blech oder eine Lasche geschlagen.",
       "stichworte": [
         "Nagelgroesse",
         "Nagelgroesse.d",
+        "Drahtgroesse",
+        "Drahtgroesse.d",
+        "Nagelart",
         "Bohrung",
         "Bohrung.vorgebohrt",
         "Bohrung.widerstand",
         "Bohrung.abstandstabelle",
+        "Bohrung.dickentabelle",
+        "Bohrung.mindestdicke",
         "mindestabstaende",
         "regelabstaende",
         "Nagel",
@@ -22987,13 +23042,19 @@
         "Beiwerte",
         "Nagellagen",
         "Nagellagen.trag",
+        "Nagellagen.davor",
+        "Nagellaschen",
+        "Nagellaschen.trag",
+        "Nagellaschen.davor",
         "Nageltrag",
         "Nageltrag.d",
         "Nageltrag.s",
         "Nageltrag.tief",
+        "Nageltrag.beiwerte",
         "Nageltrag.mehr",
         "Nageltrag.beiwert_laengs",
         "Nageltrag.grundwert",
+        "Nageltrag.leichter",
         "Nageltrag.R_0",
         "Nageltrag.R_90",
         "Nageltrag.R_alpha",
@@ -23001,6 +23062,11 @@
         "Nageltrag.k_red",
         "Nageltrag.duktil",
         "Nageltrag.R",
+        "Laschennageltrag",
+        "Laschennageltrag.beiwerte",
+        "Laschennageltrag.mehr",
+        "Laschennageltrag.k_dicke",
+        "Laschennageltrag.k_tief",
         "nageltrag_schreiben",
         "verschiebungsmodul",
         "lochleibung"

@@ -1,5 +1,5 @@
 ---
-erzeugt: b34629b1b1de
+erzeugt: ecaefd63baaa
 art: formel
 tags: [formel]
 normstelle: ["SIA 265:2012, 6.2.1.4, Tabelle 21", "SIA 265:2012, 6.4.2.1.5, Tabelle 25"]
@@ -20,7 +20,7 @@ $$
 | $\eta_{w}$ | – | – | Zwischenwert |
 | $n$ | – | – | Zwischenwert |
 | $p$ | – | – | Zwischenwert |
-| $K_{ser,1}$ | – | N/mm | [[Verschiebungsmodul eines Stabdübels, Stahl–Holz]], [[Verschiebungsmodul eines Stifts, Holz–Holz]], [[Verschiebungsmodul eines Nagels, Stahl–Holz]] |
+| $K_{ser,1}$ | – | N/mm | [[Verschiebungsmodul eines Stabdübels, Stahl–Holz]], [[Verschiebungsmodul eines Stifts, Holz–Holz]], [[Verschiebungsmodul eines Nagels, Stahl–Holz]], [[Verschiebungsmodul eines Nagels, Holz–Holz]] |
 
 ## Beispiel
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: aaa44e0e24f9
+erzeugt: 33591f8c8a13
 art: modul
 tags: [modul]
 ---
@@ -226,6 +226,7 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.verbindungen.arten.feuchte]]
 - [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
+- [[opencivil.verbindungen.arten.genagelt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holz_beton]]
 - [[opencivil.verbindungen.arten.holzauflager]]
@@ -235,6 +236,7 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.schlitzblech]]

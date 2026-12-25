@@ -649,4 +649,16 @@ SAETZE: Dict[str, str] = {
         "I due chiodi di un punto ricevono di più in «{name}»: {F}, con {M} in tutti insieme.",
     "Der Hebelarm vom Gelenk zu den Nägeln ist {z}. Ein Nagel steckt {s} tief im Holz.":
         "[Hebelarm:Il] tra [Gelenk:il] e i chiodi è {z}. Un chiodo penetra {s} [Holz:nel].",
+    (
+        "Am meisten bekommen die zwei Nägel einer Stelle in «{name}»: {F}, mit {M} in allen auf "
+        "einer Seite."):
+        (
+            "I due chiodi di un punto ricevono di più in «{name}»: {F}, con {M} in tutti quelli di"
+            " un lato."),
+    (
+        "Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu den Nägeln "
+        "ist {z}. Ein Nagel steckt {s} tief im Stab."):
+        (
+            "È rappresentata la metà destra della giunzione. [Hebelarm:Il] dal suo centro ai "
+            "chiodi è {z}. Un chiodo penetra {s} [Stab:nel]."),
 }

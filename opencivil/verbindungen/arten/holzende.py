@@ -303,7 +303,8 @@ class Holzverbindung(Verbindung):
 
     def beiwerte_anmelden(self) -> None:
         for kurz, zeichen, einheit, beschreibung, stellen, zahl, stelle in (
-                ("d", "d", MM, T("Durchmesser der Stifte"), 0, self.groesse.d, ""),
+                ("d", "d", MM, T("Durchmesser der Stifte"), self.STELLEN_D,
+                 self.groesse.d, ""),
                 ("eta_w", r"\eta_w", EINHEITSLOS, T("Beiwert der Holzfeuchte"), 2,
                  self.feuchteklasse.eta_w, TABELLE_4)):
             self.beiwert_anmelden(Feld(kurz, zeichen, einheit, beschreibung, stellen, stelle), zahl)
@@ -312,6 +313,9 @@ class Holzverbindung(Verbindung):
         self.anmelden(feld.kurz, *feld.vorgabe(self.id, self.abschnitt,
                                                T("Beiwerte und Durchmesser"),
                                                Groesse(zahl, feld.einheit)))
+
+    #: Stellen des Durchmessers in mm.
+    STELLEN_D = 0
 
     HEBELARM = T("Hebelarm vom Gelenk zu den Stiften")
     STEIFIGKEIT = T("Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im "

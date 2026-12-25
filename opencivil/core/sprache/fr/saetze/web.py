@@ -671,4 +671,16 @@ SAETZE: Dict[str, str] = {
         (
             "[Hebelarm:Le] entre [Gelenk:le] et les clous est de {z}. Un clou pénètre de {s} dans "
             "[Holz:le]."),
+    (
+        "Am meisten bekommen die zwei Nägel einer Stelle in «{name}»: {F}, mit {M} in allen auf "
+        "einer Seite."):
+        (
+            "Les deux clous d’un endroit reçoivent le plus dans « {name} » : {F}, avec {M} dans "
+            "tous ceux d’un côté."),
+    (
+        "Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu den Nägeln "
+        "ist {z}. Ein Nagel steckt {s} tief im Stab."):
+        (
+            "La moitié droite de l’aboutage est représentée. [Hebelarm:Le] de son milieu aux clous"
+            " est de {z}. Un clou pénètre de {s} dans [Stab:le]."),
 }

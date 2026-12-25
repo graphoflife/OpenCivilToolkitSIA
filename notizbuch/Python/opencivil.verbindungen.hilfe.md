@@ -1,5 +1,5 @@
 ---
-erzeugt: c5b7b6c124a5
+erzeugt: 57cb6de893b1
 art: modul
 tags: [modul]
 ---
@@ -17,6 +17,7 @@ heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dor
 - `HOLZENDE = {'zeilen': [[T('Gelenk'), T('der Punkt auf der Achse des Holzes, an d…` – Das Holz an Blechen, in Schlitzen oder aussen.
 - `STIFTABSTAENDE = {'zeilen': [[T('Eigene Abstände'), T('dürfen kleiner sein als die übl…` – Die Abstände von Stabdübeln und Bolzen.
 - `BOLZEN = {'zeilen': [[T('Üblich'), T('M12 bis M20 in 4.6 oder 8.8. Ein Passbol…` – Bolzen im Holz.
+- `VORGEBOHRT = [T('Vorgebohrt'), T('nötig in schwerem Holz, etwa Eiche oder Buche. D…` – Wann das Holz für Nägel vorgebohrt ist.
 - `VORHOLZ = [T('Vorholz'), T('geht das Holz auf beiden Seiten mindestens 100 mm w…` – Was das Holz neben einer gedrückten Fläche hilft.
 - `QUERDRUCK = ([T('Verfahren'), T('beide stehen in der Norm. Mit dem Anhang C zählt…` – Wie der Querdruck gerechnet wird.
 - `KOMBINATIONEN_AM_HOLZ = {'zeilen': [[T('Was'), T('je Kombination die Bemessungswerte am Gelen…` – Was am Gelenk eines Holzes an Blechen wirkt.

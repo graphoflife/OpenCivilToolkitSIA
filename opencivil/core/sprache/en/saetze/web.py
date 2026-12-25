@@ -662,4 +662,16 @@ SAETZE: Dict[str, str] = {
         (
             "The [Hebelarm:sg] from the [Gelenk:sg] to the nails is {z}. A nail goes {s} into the "
             "[Holz:sg]."),
+    (
+        "Am meisten bekommen die zwei Nägel einer Stelle in «{name}»: {F}, mit {M} in allen auf "
+        "einer Seite."):
+        (
+            "The two nails of one position receive most in “{name}”: {F}, with {M} in all on one "
+            "side."),
+    (
+        "Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu den Nägeln "
+        "ist {z}. Ein Nagel steckt {s} tief im Stab."):
+        (
+            "The right half of the splice is shown. The [Hebelarm:sg] from its middle to the nails"
+            " is {z}. A nail goes {s} deep into the [Stab:sg]."),
 }

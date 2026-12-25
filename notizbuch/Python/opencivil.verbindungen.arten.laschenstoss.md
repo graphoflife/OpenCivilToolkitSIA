@@ -1,5 +1,5 @@
 ---
-erzeugt: f42f7cfe9bb4
+erzeugt: dd508ef048ce
 art: modul
 tags: [modul]
 ---
@@ -132,4 +132,5 @@ def annahme(self) -> str
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.holz_bild]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.web.verbindungsdaten]]

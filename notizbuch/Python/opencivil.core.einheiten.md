@@ -1,5 +1,5 @@
 ---
-erzeugt: 62ee55f7787a
+erzeugt: 9e615baa021b
 art: modul
 tags: [modul]
 ---
@@ -657,6 +657,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.feuchte]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
+- [[opencivil.verbindungen.arten.genagelt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holz_beton]]
 - [[opencivil.verbindungen.arten.holzauflager]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3219d2beca4c
+erzeugt: 162e7e6b09c6
 art: modul
 tags: [modul]
 ---
@@ -57,10 +57,11 @@ Dasselbe mit den Blechen aussen.
 ### bild_laschen
 
 ```python
-def bild_laschen(f: 'Stossform') -> List[Sicht]
+def bild_laschen(f: 'Stossform', tief: Optional[float]=None) -> List[Sicht]
 ```
 
-Die eine Seite eines Stosses mit Laschen: so hoch wie das Holz, bis zu ihrem eigenen Hirnholz.
+Die eine Seite eines Stosses mit Laschen: so hoch wie das Holz, bis zu ihrem
+eigenen Hirnholz – `tief`: so weit stecken Nägel im Holz, m.
 
 ### bild_genagelt
 
@@ -116,4 +117,5 @@ so weit stecken Nägel von jeder Seite her im Holz, mm – sonst gehen Bolzen du
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.lochblech]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: ce1802460ff9
+erzeugt: 65fe150841af
 art: modul
 tags: [modul]
 ---
@@ -43,7 +43,7 @@ Woher die Abstände der Nägel kommen.
 
 ```python
 @dataclass(frozen=True)
-class Form(Blechende)
+class Form(GenagelteForm, Blechende)
 ```
 
 Die Masse des Anschlusses in m.
@@ -76,27 +76,13 @@ def lochraster(self) -> Optional[float]
 def eindringung(self) -> Optional[float]
 ```
 
-#### Form.mindest
-
-```python
-@property
-def mindest(self) -> Holzabstaende
-```
-
-#### Form.abstandstabelle
-
-```python
-@property
-def abstandstabelle(self) -> str
-```
-
 #### Form.pruefen
 
 ```python
 def pruefen(self) -> List[str]
 ```
 
-Dazu, ob Nagel, Loch und Holz zusammenpassen, und die grössten Abstände.
+Dazu, ob die Nägel in das Lochblech passen.
 
 #### Form.neben_dem_raster
 
@@ -117,7 +103,7 @@ Ansicht und Schnitt.
 ### Genagelt
 
 ```python
-class Genagelt(HolzAnBlech)
+class Genagelt(MitNaegeln, HolzAnBlech)
 ```
 
 Ein Holz zwischen zwei Lochblechen.
@@ -128,14 +114,6 @@ Ein Holz zwischen zwei Lochblechen.
 - `FORM = Form`
 - `MASSE = (*HolzAnBlech.MASSE, 'l')`
 - `NACHWEISE = (*am_holz.NACHWEISE, am_blech.Lochleibung, am_blech.Lochriss, am_blec…`
-- `groesse: Nagelgroesse`
-- `bohrung: Bohrung`
-
-#### Genagelt.beiwerte_anmelden
-
-```python
-def beiwerte_anmelden(self) -> None
-```
 
 #### Genagelt.lagen_schreiben
 
@@ -149,25 +127,10 @@ def lagen_schreiben(self, f: Form, e: Eingaben, p: Protokoll, w: Zwischenwerte) 
 def annahme(self) -> str
 ```
 
-#### Genagelt.steifigkeitstabelle
-
-```python
-@property
-def steifigkeitstabelle(self) -> str
-```
-
-#### Genagelt.je_fuge_schreiben
-
-```python
-def je_fuge_schreiben(self, f: Form, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Wert
-```
-
-Vorgebohrt wie ein Stabdübel (6.4.3.1.4), sonst nach Tabelle 25.
-
 
 ## Konstanten
 
-- `VORGABEN_NAEGEL = (Gruppe(T('Nägel'), _naegel), Gruppe(T('Abstände der Nägel'), _abstae…` – Die Zahlen der Nägel.
+- `VORGABEN_NAEGEL = (Gruppe(T('Nägel'), nagelfelder), Gruppe(T('Abstände der Nägel'), _ab…` – Die Zahlen der Nägel.
 - `VORGABEN_ANSCHLUSS = (Gruppe(T('Holz'), holzfelder, nach=('lage', 'verstaerkung')), Gruppe…` – Die Zahlen des Holzes und der Bleche.
 
 ## Braucht
@@ -179,12 +142,11 @@ Vorgebohrt wie ein Stabdübel (6.4.3.1.4), sonst nach Tabelle 25.
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
-- [[opencivil.core.wert]]
+- [[opencivil.verbindungen.arten.genagelt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.mittel.nagel]]
-- [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.zeichnung]]
@@ -195,7 +157,3 @@ Vorgebohrt wie ein Stabdübel (6.4.3.1.4), sonst nach Tabelle 25.
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.web.verbindungsdaten]]
-
-## Formeln aus diesem Modul
-
-- [[Verschiebungsmodul eines Nagels, Stahl–Holz]] · `Genagelt.je_fuge_schreiben`

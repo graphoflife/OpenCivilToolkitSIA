@@ -1,5 +1,5 @@
 ---
-erzeugt: 33b2943aad7e
+erzeugt: f41f61628ef9
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.4.2.1.1, Tabelle 22"
@@ -11,6 +11,12 @@ normstelle: "SIA 265:2012, 6.4.2.1.1, Tabelle 22"
 
 $$
 R_{0,d} = 161 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+*In der Herleitung: «In jeder Richtung zur Faser gleich»*
+
+$$
+R_{0,d} = 92 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
 $$
 
 *In der Herleitung: «Längs der Faser»*
@@ -31,6 +37,12 @@ Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 R_{0,d} = 161 \cdot \left(d\right)^{1.7} = 161 \cdot \left(4\right)^{1.7} = 1700\,\mathrm{N} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+R_{0,d} = 92 \cdot \left(d\right)^{1.7} = 92 \cdot \left(4\right)^{1.7} = 971\,\mathrm{N} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
 $$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:

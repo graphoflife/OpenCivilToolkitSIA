@@ -2814,4 +2814,10 @@ SAETZE: Dict[str, str] = {
     "Zugstab mit Lochblechen": "[Stab:Sg] tesa con [Blech:pl] forate",
     "Loch d_0": "[Aussparung:Sg] d_0",
     "Lochraster": "Passo [Aussparung:dei]",
+    "Genagelte Laschen": "[Lasche:Pl] chiodati",
+    "Zugstab mit genagelten Laschen": "[Stab:Sg] tesa con [Lasche:pl] chiodati",
+    "Genagelter Balkenstoss": "Giunzione chiodata di una [Balken:sg]",
+    "Eiche mit Rillennägeln": "Quercia con chiodi scanalati",
+    "Dünne Laschen": "[Lasche:Pl] sottili",
+    "Laschen zu dünn für die Nägel": "[Lasche:Pl] troppo sottili per i chiodi",
 }

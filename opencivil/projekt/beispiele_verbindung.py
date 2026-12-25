@@ -79,7 +79,9 @@ def verbindungen(p: Projekt) -> None:
     _druckstoesse(p, fichte)
     _versaetze(p, fichte)
     _vollgewinde(p, fichte)
-    _lochbleche(p, p.holz("D30").kennung)
+    eiche = p.holz("D30").kennung
+    _lochbleche(p, eiche)
+    _nagelstoesse(p, fichte, eiche)
     _stuetzenfuesse(p)
     _einspannungen(p)
     _holz_auf_beton(p, fichte)
@@ -406,6 +408,28 @@ def _lochbleche(p: Projekt, eiche: str) -> None:
         "naegel": {"l": 35.0, "reihen": 4, "spalten": 3, "abstaende": "eigene", "a_1": 60.0,
                    "a_2": 30.0, "a_3": 80.0},
     }).kombination(T("Volle Last"), V=2.0, N=8.0)
+
+
+def _nagelstoesse(p: Projekt, fichte: str, eiche: str) -> None:
+    """
+    Ein gestossener Balken, dessen Nägel fast über die ganze Höhe reichen. Ein
+    Zugstab aus Eiche, vorgebohrt, mit Rillennägeln in feuchtem Holz. Laschen,
+    die dünner sind als 9 Durchmesser: die Nägel tragen weniger. Und eine
+    unter der Mindestdicke: so geht es nicht.
+    """
+    p.verbindung(T("Genagelter Balkenstoss"), art="nagelstoss", holz_2=fichte, nagelstoss={
+        "h": 240.0, "naegel": {"reihen": 9, "spalten": 4},
+    }).kombination(T("Volle Last"), V=4.0, M=1.5)
+    p.verbindung(T("Eiche mit Rillennägeln"), art="nagelstoss", holz=eiche, holz_2=eiche, nagelstoss={
+        "h": 180.0, "feuchteklasse": "2", "t_L": 50.0,
+        "naegel": {"art": "rillen", "groesse": "5.5", "l": 110.0, "bohrung": "mit", "reihen": 5},
+    }).kombination(T("Volle Last"), V=0.0, N=25.0)
+    p.verbindung(T("Dünne Laschen"), art="nagelstoss", holz_2=fichte, nagelstoss={
+        "t_L": 30.0, "naegel": {"l": 90.0, "abstaende": "eigene", "reihen": 5, "a_1": 50.0,
+                                "a_2": 25.0, "a_3": 80.0},
+    }).kombination(T("Volle Last"), V=1.0, N=-20.0)
+    p.verbindung(T("Laschen zu dünn für die Nägel"), art="nagelstoss", holz_2=fichte, nagelstoss={
+        "t_L": 24.0}).kombination(T("Volle Last"), V=0.0, N=20.0)
 
 
 def _stuetzenfuesse(p: Projekt) -> None:

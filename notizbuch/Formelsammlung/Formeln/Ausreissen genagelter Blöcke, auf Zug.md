@@ -1,5 +1,5 @@
 ---
-erzeugt: 509610684e63
+erzeugt: 648d4fb4adf4
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -11,6 +11,12 @@ normstelle: "nach Vorgabe"
 
 $$
 R_{t,d} = 2 \cdot \eta_w \cdot f_{t,0,d} \cdot b_n \cdot t_{ef}
+$$
+
+*In der Herleitung: «Der Block hält hinten auf Zug, zwischen den Reihen»*
+
+$$
+R_{t,d} = \eta_w \cdot f_{t,0,d} \cdot b_n \cdot t_{ef}
 $$
 
 ## Grössen
@@ -28,6 +34,12 @@ Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 R_{t,d} = 2 \cdot \eta_w \cdot f_{t,0,d} \cdot b_n \cdot t_{ef} = 2 \cdot 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 64\,\mathrm{mm} \cdot 10.4\,\mathrm{mm} = 16\,\mathrm{kN}
+$$
+
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+R_{t,d} = \eta_w \cdot f_{t,0,d} \cdot b_n \cdot t_{ef} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 80\,\mathrm{mm} \cdot 10.4\,\mathrm{mm} = 10\,\mathrm{kN}
 $$
 
 ## Im Code

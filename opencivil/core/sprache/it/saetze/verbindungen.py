@@ -3875,4 +3875,102 @@ SAETZE: Dict[str, str] = {
         (
             "I chiodi sono infissi senza preforatura, perpendicolarmente alla fibratura. Hanno una"
             " [Zugfestigkeit:sg] di almeno 600 N/mm² e scanalature su 8 diametri ({stelle})."),
+    "Der gewöhnliche Nagel": "Il chiodo comune",
+    "Die Laschen sind dünner als 9 Durchmesser, darum tragen die Nägel weniger.":
+        "[Lasche:I] sono più sottili di 9 diametri, perciò i chiodi portano meno.",
+    (
+        "Die Laschen sind zu dünn für diese Nägel: {ist:.0f} mm, es braucht mindestens {ab:.0f} mm"
+        " ({stelle})."):
+        (
+            "[Lasche:I] sono troppo sottili per questi chiodi: {ist:.0f} mm, servono almeno "
+            "{ab:.0f} mm ({stelle})."),
+    (
+        "Die Nägel sind ohne Vorbohrung eingeschlagen, rechtwinklig zur Faser, und haben "
+        "mindestens 600 N/mm² Zugfestigkeit ({stelle}). Dass die Stäbe aufeinander drücken, zählt "
+        "nicht."):
+        (
+            "I chiodi sono infissi senza preforatura, perpendicolarmente alla fibratura, e hanno "
+            "una [Zugfestigkeit:sg] di almeno 600 N/mm² ({stelle}). Che [Stab:i] premano l’una "
+            "contro l’altra non conta."),
+    (
+        "Stab und Laschen sind vorgebohrt. In den Fugen liegt der volle Schaft, und die Nägel "
+        "haben mindestens 600 N/mm² Zugfestigkeit ({stelle}). Dass die Stäbe aufeinander drücken, "
+        "zählt nicht."):
+        (
+            "[Stab:Sg] e [Lasche:pl] sono preforati. Nei giunti si trova il gambo pieno, e i "
+            "chiodi hanno una [Zugfestigkeit:sg] di almeno 600 N/mm² ({stelle}). Che [Stab:i] "
+            "premano l’una contro l’altra non conta."),
+    "Die kleinsten der SIA 265, aufgerundet auf 5 mm":
+        "Le più piccole della SIA 265, arrotondate a 5 mm",
+    (
+        "Ein Stab in der Länge gestossen, mit zwei Laschen aus Holz, von beiden Seiten genagelt: "
+        "für Zug, Druck, Querkraft und Moment"):
+        (
+            "[Stab:Un] giuntata in lunghezza, con due [Lasche:pl] di [Holz:sg], chiodati dai due "
+            "lati: per trazione, compressione, [Querkraft:sg] e [Moment:sg]"),
+    "Eine Lasche unter 9 Durchmessern Dicke: im Verhältnis weniger":
+        "[Lasche:Un] spesso meno di 9 diametri: proporzionalmente meno",
+    "Glatt": "Liscio",
+    "Hebelarm von der Mitte des Stosses zu den Nägeln":
+        "[Hebelarm:Sg] dal centro della giunzione ai chiodi",
+    "Hält besser: trägt längs der Faser etwas mehr":
+        "Tiene meglio: porta un po’ di più parallelamente alla fibratura",
+    "In jeder Richtung zur Faser gleich": "Uguale in ogni direzione rispetto alla fibratura",
+    "Mit Rillen": "Con scanalature",
+    "So tief reicht der Block, der ausreisst": "Profondità del blocco che si strappa",
+    "Zur Verschiebung kommt der Schlupf dazu, etwa 0.5 bis 1 mm ({stelle}).":
+        "[Verschiebung:Al] si aggiunge l’assestamento iniziale, circa da 0.5 a 1 mm ({stelle}).",
+    (
+        "auf jeder Seite gleich viele, an denselben Stellen. Reihen und Spalten gelten je Lasche "
+        "und je Seite des Stosses"):
+        (
+            "lo stesso numero su ogni lato, negli stessi punti. Righe e colonne valgono per "
+            "[Lasche:sg] e per lato della giunzione"),
+    "der Block mit den Nägeln, der ausreisst": "il blocco con i chiodi che si strappa",
+    (
+        "die Lasche und mindestens 9 Durchmesser im Stab. Zu lange kommen denen der anderen Seite "
+        "zu nahe"):
+        (
+            "[Lasche:il] e almeno 9 diametri [Stab:nel]. Se troppo lunghi, si avvicinano troppo a "
+            "quelli dell’altro lato"),
+    (
+        "die Normalkraft, Zug ist positiv. Auch ein Druck geht ganz über die Nägel, nicht von Stab"
+        " zu Stab"):
+        (
+            "[Normalkraft:il], la trazione è positiva. Anche una compressione passa interamente "
+            "per i chiodi, non da [Stab:sg] a [Stab:sg]"),
+    (
+        "dort gelten V, N und M. Bis zu den Nägeln kommt das Moment V · z dazu. Gerechnet ist eine"
+        " Seite, die andere ist gleich"):
+        (
+            "lì valgono V, N e M. Fino ai chiodi si aggiunge [Moment:il] V · z. È calcolato un "
+            "lato, l’altro è uguale"),
+    "längs der Faser, von Nagel zu Nagel": "parallelamente alla fibratura, da un chiodo all’altro",
+    (
+        "mindestens 9 Nageldurchmesser dick, sonst tragen die Nägel weniger. Unter Zug braucht es "
+        "oft mehr: die Nägel ziehen an der Innenseite der Lasche und biegen sie"):
+        (
+            "spessi almeno 9 diametri del chiodo, altrimenti i chiodi portano meno. In trazione "
+            "serve spesso di più: i chiodi tirano sulla faccia interna [Lasche:del] e lo "
+            "inflettono"),
+    (
+        "mit Rillen trägt ein Nagel ohne Vorbohrung längs der Faser etwas mehr, vorgebohrt etwas "
+        "weniger"):
+        (
+            "con scanalature un chiodo porta parallelamente alla fibratura un po’ di più senza "
+            "preforatura, un po’ di meno con preforatura"),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zwei Laschen aus {lasche} von {t:.0f} mm. Durch "
+        "jede Lasche gehen auf jeder Seite des Stosses {n} Rillennägel {nagel}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, tra due [Lasche:pl] di {lasche} da {t:.0f} mm. "
+            "Attraverso ogni [Lasche:sg] passano {n} chiodi scanalati {nagel} su ogni lato della "
+            "giunzione."),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zwei Laschen aus {lasche} von {t:.0f} mm. Durch "
+        "jede Lasche gehen auf jeder Seite des Stosses {n} glatte Nägel {nagel}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, tra due [Lasche:pl] di {lasche} da {t:.0f} mm. "
+            "Attraverso ogni [Lasche:sg] passano {n} chiodi lisci {nagel} su ogni lato della "
+            "giunzione."),
 }

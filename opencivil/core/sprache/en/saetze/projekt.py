@@ -2817,4 +2817,10 @@ SAETZE: Dict[str, str] = {
     "Nägel": "Nails",
     "Nägel hintereinander": "Nails one behind the other",
     "Zugstab mit Lochblechen": "Tension [Stab:sg] with perforated [Blech:pl]",
+    "Genagelte Laschen": "Nailed [Lasche:pl]",
+    "Zugstab mit genagelten Laschen": "Tension [Stab:sg] with nailed [Lasche:pl]",
+    "Eiche mit Rillennägeln": "Oak with ring shank nails",
+    "Dünne Laschen": "Thin [Lasche:pl]",
+    "Laschen zu dünn für die Nägel": "[Lasche:Pl] too thin for the nails",
+    "Genagelter Balkenstoss": "[Balken:Sg] with nailed splice",
 }

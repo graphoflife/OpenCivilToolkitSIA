@@ -1108,7 +1108,7 @@ an einem Knotenblech, den geschweissten Rahmenknoten, den Trägerstoss und den
 Stützenstoss mit Laschen (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln, die Bleche aussen mit Bolzen und die genagelten
 Lochbleche (Stahl–Holz), den
-Laschenstoss, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
+Laschenstoss, die genagelten Laschen, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
 Trägerauflager, den Versatz und den Nebenträger mit schrägen Schrauben (Holz–Holz), den Stützenfuss, gelenkig und eingespannt
 (Stahl–Beton), die Holzstütze und die Schwelle auf Beton (Holz–Beton), die Betonierfuge und den Bewehrungsanschluss (Beton–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
@@ -1185,6 +1185,11 @@ Laschen aus Holz und Bolzen durch alle drei. V, N und M gelten in der Mitte des
 Stosses. Stab und Laschen dürfen aus verschiedenem Holz sein; nachgewiesen sind
 beide, die Laschen auch auf die Biegung, weil die Bolzen nur an ihrer
 Innenseite ziehen.
+
+Die genagelten Laschen nach SIA 265:2012: derselbe Stoss, von beiden Seiten mit
+glatten Nägeln oder Rillennägeln ⌀ 2.8 bis ⌀ 6 genagelt, mit oder ohne Vorbohrung.
+Sind die Laschen dünner als 9 Durchmesser oder stecken die Nägel weniger tief,
+tragen sie im Verhältnis weniger; unter der Mindestdicke geht es nicht.
 
 Die gekreuzten Hölzer nach SIA 265:2012: ein Stab endet unter 30° bis 150° an
 einem zweiten Holz, daneben, als Zange darum oder dazwischen, mit Bolzen durch

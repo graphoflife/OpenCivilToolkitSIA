@@ -1,5 +1,5 @@
 ---
-erzeugt: 60dd3fe99d91
+erzeugt: e5c9cb50589d
 art: modul
 tags: [modul]
 ---
@@ -275,6 +275,7 @@ Ein Holz an Stabdübeln oder Bolzen – die Rolle seines Stoffs ist `holz`.
 - `datenblatt: str`
 - `quer: bool`
 - `zug: bool`
+- `STELLEN_D = 0` – Stellen des Durchmessers in mm.
 - `HEBELARM = T('Hebelarm vom Gelenk zu den Stiften')`
 - `STEIFIGKEIT = T('Des ganzen Anschlusses, mit der Holzfeuchte – für eine Feder im Ba…`
 
@@ -396,12 +397,14 @@ Das Verschiebungsmodul je Stift und Fuge, längs der Faser.
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
+- [[opencivil.verbindungen.arten.genagelt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.web.verbindungsdaten]]

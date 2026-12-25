@@ -1,5 +1,5 @@
 ---
-erzeugt: 94d3ed626d0f
+erzeugt: 65df6f1eff03
 art: modul
 tags: [modul]
 ---
@@ -415,8 +415,8 @@ def beschreibung(self) -> str
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.stuetzmauer.unbewehrt]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
+- [[opencivil.verbindungen.arten.genagelt]]
 - [[opencivil.verbindungen.arten.holzende]]
-- [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.anker]]

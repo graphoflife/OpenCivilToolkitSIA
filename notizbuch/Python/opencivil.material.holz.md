@@ -1,5 +1,5 @@
 ---
-erzeugt: 597ae6230ab0
+erzeugt: 8d1266a38a46
 art: modul
 tags: [modul]
 ---
@@ -267,6 +267,7 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.mittel.kerbe]]
 - [[opencivil.verbindungen.mittel.querdruck]]

@@ -1,7 +1,7 @@
 /**
  * vb_holzbleche.js -- die Kacheln eines Holzes mit Stiften: an Blechen in
  * Schlitzen mit Stabdübeln, zwischen Blechen aussen oder Laschen mit Bolzen,
- * zwischen Lochblechen mit Nägeln.
+ * zwischen Lochblechen oder Laschen mit Nägeln.
  * Je das Holz mit Feuchteklasse, Lage und Verstärkung, die Stifte, ihre
  * Abstände und die Bleche oder Laschen.
  *
@@ -23,8 +23,10 @@ export const schlitzblechKurztext = ({ schlitzblech: s }) => kurztext(s, s.stabd
 export const aussenblecheKurztext = ({ aussenbleche: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
 
 /** Beide Seiten zusammen: «120 × 200, 2 × 20 × ⌀4». */
-export const lochblechKurztext = ({ lochblech: s }) => (
-  `${s.b} × ${s.h}, 2 × ${s.naegel.reihen * s.naegel.spalten} × ⌀${s.naegel.groesse}`);
+const genagelt = (s) => `${s.b} × ${s.h}, 2 × ${s.naegel.reihen * s.naegel.spalten} × ⌀${s.naegel.groesse}`;
+
+export const lochblechKurztext = ({ lochblech: s }) => genagelt(s);
+export const nagelstossKurztext = ({ nagelstoss: s }) => genagelt(s);
 
 export const laschenstossKurztext = ({ laschenstoss: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
 
@@ -134,40 +136,53 @@ export function aussenblecheKacheln(e, aendern) {
   return kacheln;
 }
 
-/** Die Kacheln eines Holzes zwischen zwei genagelten Lochblechen. */
-export function lochblechKacheln(e, aendern) {
-  const { s, amAnschluss, anschluss, hilfe, stahl, holzkachel } = holzende('lochblech', e, aendern);
-  const n = s.naegel;
-  const anNaegeln = (veraenderer) => amAnschluss((x) => veraenderer(x.naegel));
-  const naegel = eingabegruppen('nagelbild', n, anNaegeln);
+/**
+ * Die Kacheln «Nägel» und «Abstände»: `n` sind die Nägel einer Seite,
+ * `beschreibung` ihr Name im Kern, `groessen` und `wahl` die Wahlen ihres
+ * Durchmessers und ihrer Abstände. Ihre Art wählt man, wo sie eine haben.
+ */
+function nagelkacheln(n, anNaegeln, hilfe, { beschreibung, groessen, wahl }) {
+  const gruppen = eingabegruppen(beschreibung, n, anNaegeln);
   const setzen = (schluessel) => (w) => anNaegeln((x) => { x[schluessel] = w; });
   const kacheln = [
-    holzkachel(),
-    gruppenkapitel(naegel, 'Nägel', {
+    gruppenkapitel(gruppen, 'Nägel', {
       zeichen: 'vb-naegel', hilfe: hilfe('naegel'), wort: `2 × ${n.reihen} × ${n.spalten} ⌀${n.groesse}`,
       vor: [
-        wahlBlock(t('Durchmesser'), schalter('naegel', n.groesse, setzen('groesse'), t('Der Durchmesser der Nägel'))),
+        n.art === undefined ? null
+          : wahlBlock(t('Schaft'), schalter('nagelarten', n.art, setzen('art'), t('Wie der Schaft der Nägel ist'))),
+        wahlBlock(t('Durchmesser'), schalter(groessen, n.groesse, setzen('groesse'), t('Der Durchmesser der Nägel'))),
         wahlBlock(t('Im Holz'), schalter('bohrungen', n.bohrung, setzen('bohrung'), t('Ob das Holz vorgebohrt ist'))),
       ],
     }),
-    gruppenkapitel(naegel, 'Abstände der Nägel', {
+    gruppenkapitel(gruppen, 'Abstände der Nägel', {
       zeichen: 'vb-abstaende', name: t('Abstände'), hilfe: hilfe('abstaende'), werte: ['a_1', 'a_2'],
-      vor: [wahlBlock(t('Abstände'), schalter('nagelabstaende', n.abstaende, setzen('abstaende'),
+      vor: [wahlBlock(t('Abstände'), schalter(wahl, n.abstaende, setzen('abstaende'),
         t('Übliche oder eigene Abstände')))],
     }),
+  ];
+  gruppen.vollstaendig();
+  return kacheln;
+}
+
+/** Die Kacheln eines Holzes zwischen zwei genagelten Lochblechen. */
+export function lochblechKacheln(e, aendern) {
+  const { s, amAnschluss, anschluss, hilfe, stahl, holzkachel } = holzende('lochblech', e, aendern);
+  const kacheln = [
+    holzkachel(),
+    ...nagelkacheln(s.naegel, (veraenderer) => amAnschluss((x) => veraenderer(x.naegel)), hilfe,
+      { beschreibung: 'nagelbild', groessen: 'naegel', wahl: 'nagelabstaende' }),
     gruppenkapitel(anschluss, 'Lochbleche', {
       zeichen: 'vb-lochblech', hilfe: hilfe('bleche'), wort: '2 ×', werte: ['t'], fehlt: stahl.fehlt,
       vor: [stahl.zeile],
     }),
   ];
   anschluss.vollstaendig();
-  naegel.vollstaendig();
   return kacheln;
 }
 
-/** Die Kacheln eines Stosses mit zwei Laschen aus Holz. */
-export function laschenstossKacheln(e, aendern) {
-  const { s, amAnschluss, anschluss, hilfe, holzkachel } = holzende('laschenstoss', e, aendern);
+/** Die Kacheln eines Stosses mit zwei Laschen aus Holz: der Stab, die Laschen und, was `stifte` dazu gibt. */
+function stosskacheln(art, e, aendern, stifte) {
+  const { s, amAnschluss, anschluss, hilfe, holzkachel } = holzende(art, e, aendern);
   const laschen = materialwahl('verbindung', e, 'holz_2', {
     text: t('Holz'), titel: t('Das Holz der Laschen'), setzen: (w) => aendern((x) => { x.holz_2 = w; }),
   });
@@ -177,11 +192,18 @@ export function laschenstossKacheln(e, aendern) {
       zeichen: 'vb-laschen', hilfe: hilfe('laschen'), wort: '2 ×', werte: ['t_L'], fehlt: laschen.fehlt,
       vor: [laschen.zeile],
     }),
-    ...bolzenkacheln(s.bolzen, (veraenderer) => amAnschluss((x) => veraenderer(x.bolzen)), hilfe),
+    ...stifte(s, amAnschluss, hilfe),
   ];
   anschluss.vollstaendig();
   return kacheln;
 }
+
+export const laschenstossKacheln = (e, aendern) => stosskacheln('laschenstoss', e, aendern,
+  (s, amAnschluss, hilfe) => bolzenkacheln(s.bolzen, (veraenderer) => amAnschluss((x) => veraenderer(x.bolzen)), hilfe));
+
+export const nagelstossKacheln = (e, aendern) => stosskacheln('nagelstoss', e, aendern,
+  (s, amAnschluss, hilfe) => nagelkacheln(s.naegel, (veraenderer) => amAnschluss((x) => veraenderer(x.naegel)), hilfe,
+    { beschreibung: 'stossnagel', groessen: 'stossnaegel', wahl: 'stossnagelabstaende' }));
 
 export const gekreuztKurztext = ({ gekreuzt: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
 

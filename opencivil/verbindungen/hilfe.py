@@ -51,6 +51,10 @@ BOLZEN = {
     ],
 }
 
+#: Wann das Holz für Nägel vorgebohrt ist.
+VORGEBOHRT = [T("Vorgebohrt"), T("nötig in schwerem Holz, etwa Eiche oder Buche. Die Nägel dürfen dann "
+                                 "näher beieinander stehen")]
+
 #: Was das Holz neben einer gedrückten Fläche hilft.
 VORHOLZ = [T("Vorholz"), T("geht das Holz auf beiden Seiten mindestens 100 mm weiter, helfen die Fasern "
                            "daneben mit, und es trägt mehr")]
@@ -539,8 +543,7 @@ HILFE: Dict[str, Dict[str, dict]] = {
                              "Spalten gelten je Seite")],
                 [T("Länge"), T("voll trägt ein Nagel ab 9 Durchmessern im Holz, längs der Faser steigt es "
                                "bis 12. Zu lange kommen denen der anderen Seite zu nahe")],
-                [T("Vorgebohrt"), T("nötig in schwerem Holz, etwa Eiche oder Buche. Die Nägel dürfen dann "
-                                    "näher beieinander stehen")],
+                VORGEBOHRT,
                 [T("Hintereinander"), T("mehrere in einer Reihe tragen je weniger, darum hilft eine "
                                         "Reihe mehr als eine Spalte mehr")],
             ],
@@ -594,6 +597,60 @@ HILFE: Dict[str, Dict[str, dict]] = {
                 [T("Was"), T("je Kombination die Bemessungswerte in der Mitte des Stosses")],
                 ["V", T("die Querkraft, positiv, wenn sie mit dem Hebelarm z Zug unten macht")],
                 ["N", T("die Normalkraft, Zug ist positiv. Auch ein Druck geht ganz über die Bolzen, "
+                        "nicht von Stab zu Stab")],
+                ["M", T("ein Moment, positiv mit Zug unten")],
+                KOMBINATIONEN_AM_HOLZ["zeilen"][-1],
+            ],
+        },
+    },
+    "nagelstoss": {
+        "holz": {
+            "zeilen": [
+                [T("Mitte des Stosses"), T("dort gelten V, N und M. Bis zu den Nägeln kommt das Moment "
+                                           "V · z dazu. Gerechnet ist eine Seite, die andere ist "
+                                           "gleich")],
+                *HOLZENDE["zeilen"][1:],
+            ],
+        },
+        "laschen": {
+            "zeilen": [
+                [T("Was"), T("zwei gleiche Laschen aus Holz, so hoch wie der Stab, je eine auf jeder "
+                             "Seite. Jede bekommt die Hälfte")],
+                [T("Üblich"), T("mindestens 9 Nageldurchmesser dick, sonst tragen die Nägel weniger. "
+                                "Unter Zug braucht es oft mehr: die Nägel ziehen an der Innenseite der "
+                                "Lasche und biegen sie")],
+            ],
+        },
+        "naegel": {
+            "zeilen": [
+                [T("Was"), T("auf jeder Seite gleich viele, an denselben Stellen. Reihen und Spalten "
+                             "gelten je Lasche und je Seite des Stosses")],
+                [T("Länge"), T("die Lasche und mindestens 9 Durchmesser im Stab. Zu lange kommen denen der "
+                               "anderen Seite zu nahe")],
+                [T("Schaft"), T("mit Rillen trägt ein Nagel ohne Vorbohrung längs der Faser etwas mehr, "
+                                "vorgebohrt etwas weniger")],
+                VORGEBOHRT,
+                [T("Hintereinander"), T("mehrere in einer Reihe tragen je weniger, darum hilft eine "
+                                        "Reihe mehr als eine Spalte mehr")],
+            ],
+        },
+        "abstaende": {
+            "zeilen": [
+                [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner "
+                                         "als die Mindestabstände: ein zu kleiner steht im Bild "
+                                         "rot")],
+                ["a_1", T("längs der Faser, von Nagel zu Nagel")],
+                ["a_2", T("quer zur Faser, von Reihe zu Reihe")],
+                ["a_3", T("bis zum Hirnholz. Reissen die Blöcke mit den Nägeln aus, hilft hier am "
+                          "meisten")],
+                STIFTABSTAENDE["zeilen"][-1],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte in der Mitte des Stosses")],
+                ["V", T("die Querkraft, positiv, wenn sie mit dem Hebelarm z Zug unten macht")],
+                ["N", T("die Normalkraft, Zug ist positiv. Auch ein Druck geht ganz über die Nägel, "
                         "nicht von Stab zu Stab")],
                 ["M", T("ein Moment, positiv mit Zug unten")],
                 KOMBINATIONEN_AM_HOLZ["zeilen"][-1],

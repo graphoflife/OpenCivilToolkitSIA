@@ -1,5 +1,5 @@
 ---
-erzeugt: 977858a3d48a
+erzeugt: 2f3119b559a2
 art: modul
 tags: [modul]
 ---
@@ -30,6 +30,7 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.fuge]] – was Verbindungen teilen, in denen Beton an Beton betoniert ist.
 - [[opencivil.verbindungen.arten.fuge_bild]] – Schnitt und Aufsicht einer Fuge zwischen zwei Betonen.
 - [[opencivil.verbindungen.arten.gekreuzt]] – zwei Hölzer kreuzen sich, mit Bolzen verbunden.
+- [[opencivil.verbindungen.arten.genagelt]] – was genagelte Verbindungen gemeinsam haben.
 - [[opencivil.verbindungen.arten.gewinde_bild]] – schräge Schrauben zwischen zwei Trägern.
 - [[opencivil.verbindungen.arten.holz_an_blech]] – ein Holz, das an Blechen hängt.
 - [[opencivil.verbindungen.arten.holz_beton]] – was eine Holzstütze und eine Schwelle auf Beton teilen.
@@ -44,6 +45,7 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.laschenstoss]] – zwei Hölzer, mit Laschen aus Holz gestossen.
 - [[opencivil.verbindungen.arten.lochblech]] – ein Holz zwischen zwei Lochblechen, genagelt.
 - [[opencivil.verbindungen.arten.mit_bolzen]] – was die Verbindungen mit Bolzen im Holz teilen.
+- [[opencivil.verbindungen.arten.nagelstoss]] – zwei Hölzer, mit genagelten Laschen gestossen.
 - [[opencivil.verbindungen.arten.profilstoss]] – ein I-Profil, mit geschraubten Laschen gestossen.
 - [[opencivil.verbindungen.arten.profilstoss_bild]] – Ansicht, Blick von oben und Schnitt eines Stosses mit Laschen.
 - [[opencivil.verbindungen.arten.rahmenknoten]] – ein Träger, biegesteif an den Flansch einer Stütze geschweisst.
@@ -105,6 +107,7 @@ Womit verbunden wird.
 - `AUSSENBLECHE = ('aussenbleche', beschriftung(T('Bleche aussen')), T('Zwei Bleche aus…`
 - `LOCHBLECH = ('lochblech', beschriftung(T('Lochbleche')), T('Zwei dünne Lochbleche…`
 - `LASCHENSTOSS = ('laschenstoss', beschriftung(T('Laschenstoss')), T('Ein Stab in der …`
+- `NAGELSTOSS = ('nagelstoss', beschriftung(T('Genagelte Laschen')), T('Ein Stab in d…`
 - `GEKREUZT = ('gekreuzt', beschriftung(T('Gekreuzte Hölzer')), T('Zwei Hölzer unte…`
 - `SCHWELLE = ('schwelle', beschriftung(T('Stütze auf Schwelle')), T('Eine Stütze a…`
 - `HOLZAUFLAGER = ('holzauflager', beschriftung(T('Trägerauflager')), T('Ein Träger aus…`
@@ -144,6 +147,7 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.lochblech]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.schlitzblech]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: dfd33e58011f
+erzeugt: ef8a671d095c
 art: modul
 tags: [modul]
 ---
@@ -157,6 +157,7 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.kreuz_bild]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.lochblech]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.profilstoss_bild]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]

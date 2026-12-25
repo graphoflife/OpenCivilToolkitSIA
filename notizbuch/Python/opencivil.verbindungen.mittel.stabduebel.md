@@ -1,5 +1,5 @@
 ---
-erzeugt: dce3baa4d42d
+erzeugt: 6f8b79ad1d33
 art: modul
 tags: [modul]
 ---
@@ -615,9 +615,9 @@ f_h,α,k eines Holzes; `welches` ist im Index seine Nummer, etwa «1,».
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
+- [[opencivil.verbindungen.arten.genagelt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holzende]]
-- [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.bausteine]]

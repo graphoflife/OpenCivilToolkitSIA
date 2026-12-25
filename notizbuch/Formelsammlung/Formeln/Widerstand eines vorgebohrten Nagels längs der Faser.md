@@ -1,5 +1,5 @@
 ---
-erzeugt: 894550a76eaa
+erzeugt: 659c8ce961ac
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.4.3.1.1, Tabelle 27"
@@ -11,6 +11,12 @@ normstelle: "SIA 265:2012, 6.4.3.1.1, Tabelle 27"
 
 $$
 R_{0,d} = 8.4 \cdot \sqrt{\rho_{k}} \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{D30}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+$$
+
+*In der Herleitung: «Längs der Faser»*
+
+$$
+R_{0,d} = 5.4 \cdot \sqrt{\rho_{k}} \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{D30}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
 $$
 
 ## Grössen
@@ -32,9 +38,20 @@ $$
 \end{aligned}
 $$
 
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+\begin{aligned}
+  R_{0,d} &= 5.4 \cdot \sqrt{\rho_{k,\text{D30}}} \cdot \left(d\right)^{1.7} \\
+  &= 5.4 \cdot \sqrt{530} \cdot \left(5.5\right)^{1.7} \\
+  &= 2255\,\mathrm{N} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{D30}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
 ## Gebraucht von
 
 - [[Widerstand eines Nagels schräg zur Faser]]
+- [[Widerstand zweier Nägel an einer Stelle]]
 
 ## Im Code
 

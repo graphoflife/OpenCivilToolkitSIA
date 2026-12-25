@@ -3918,4 +3918,102 @@ SAETZE: Dict[str, str] = {
         (
             "Les clous sont enfoncés sans préperçage, perpendiculairement au fil. Ils ont une "
             "[Zugfestigkeit:sg] d’au moins 600 N/mm² et des anneaux sur 8 diamètres ({stelle})."),
+    "Der gewöhnliche Nagel": "Le clou ordinaire",
+    "Die Laschen sind dünner als 9 Durchmesser, darum tragen die Nägel weniger.":
+        "[Lasche:Les] sont plus minces que 9 diamètres, les clous portent donc moins.",
+    (
+        "Die Laschen sind zu dünn für diese Nägel: {ist:.0f} mm, es braucht mindestens {ab:.0f} mm"
+        " ({stelle})."):
+        (
+            "[Lasche:Les] sont trop minces pour ces clous : {ist:.0f} mm, il faut au moins "
+            "{ab:.0f} mm ({stelle})."),
+    (
+        "Die Nägel sind ohne Vorbohrung eingeschlagen, rechtwinklig zur Faser, und haben "
+        "mindestens 600 N/mm² Zugfestigkeit ({stelle}). Dass die Stäbe aufeinander drücken, zählt "
+        "nicht."):
+        (
+            "Les clous sont enfoncés sans préperçage, perpendiculairement au fil, et ont une "
+            "[Zugfestigkeit:sg] d’au moins 600 N/mm² ({stelle}). Que [Stab:les] s’appuient l’une "
+            "contre l’autre ne compte pas."),
+    (
+        "Stab und Laschen sind vorgebohrt. In den Fugen liegt der volle Schaft, und die Nägel "
+        "haben mindestens 600 N/mm² Zugfestigkeit ({stelle}). Dass die Stäbe aufeinander drücken, "
+        "zählt nicht."):
+        (
+            "[Stab:Sg] et [Lasche:pl] sont prépercés. La tige pleine se trouve dans les joints, et"
+            " les clous ont une [Zugfestigkeit:sg] d’au moins 600 N/mm² ({stelle}). Que [Stab:les]"
+            " s’appuient l’une contre l’autre ne compte pas."),
+    "Die kleinsten der SIA 265, aufgerundet auf 5 mm":
+        "Les plus petites de la SIA 265, arrondies à 5 mm",
+    (
+        "Ein Stab in der Länge gestossen, mit zwei Laschen aus Holz, von beiden Seiten genagelt: "
+        "für Zug, Druck, Querkraft und Moment"):
+        (
+            "[Stab:Un] aboutée en longueur, avec deux [Lasche:pl] en [Holz:sg], cloués des deux "
+            "côtés : pour traction, compression, [Querkraft:sg] et [Moment:sg]"),
+    "Eine Lasche unter 9 Durchmessern Dicke: im Verhältnis weniger":
+        "[Lasche:Un] de moins de 9 diamètres d’épaisseur : proportionnellement moins",
+    "Glatt": "Lisse",
+    "Hebelarm von der Mitte des Stosses zu den Nägeln":
+        "[Hebelarm:Sg] du milieu de l’aboutage aux clous",
+    "Hält besser: trägt längs der Faser etwas mehr":
+        "Tient mieux : porte un peu plus parallèlement au fil",
+    "Mit Rillen": "Avec anneaux",
+    "So tief reicht der Block, der ausreisst": "Profondeur du bloc qui s’arrache",
+    "Zur Verschiebung kommt der Schlupf dazu, etwa 0.5 bis 1 mm ({stelle}).":
+        "[Verschiebung:Au] s’ajoute le jeu initial, environ 0.5 à 1 mm ({stelle}).",
+    "der Block mit den Nägeln, der ausreisst": "le bloc avec les clous qui s’arrache",
+    (
+        "die Lasche und mindestens 9 Durchmesser im Stab. Zu lange kommen denen der anderen Seite "
+        "zu nahe"):
+        (
+            "[Lasche:le] et au moins 9 diamètres dans [Stab:le]. Trop longs, ils se rapprochent "
+            "trop de ceux de l’autre côté"),
+    (
+        "die Normalkraft, Zug ist positiv. Auch ein Druck geht ganz über die Nägel, nicht von Stab"
+        " zu Stab"):
+        (
+            "[Normalkraft:le], la traction est positive. Même une compression passe entièrement "
+            "par les clous, pas de [Stab:sg] à [Stab:sg]"),
+    (
+        "dort gelten V, N und M. Bis zu den Nägeln kommt das Moment V · z dazu. Gerechnet ist eine"
+        " Seite, die andere ist gleich"):
+        (
+            "V, N et M y sont définis. Jusqu’aux clous s’ajoute [Moment:le] V · z. Un côté est "
+            "calculé, l’autre est identique"),
+    "längs der Faser, von Nagel zu Nagel": "parallèlement au fil, de clou à clou",
+    (
+        "mindestens 9 Nageldurchmesser dick, sonst tragen die Nägel weniger. Unter Zug braucht es "
+        "oft mehr: die Nägel ziehen an der Innenseite der Lasche und biegen sie"):
+        (
+            "au moins 9 diamètres de clou d’épaisseur, sinon les clous portent moins. En traction "
+            "il faut souvent davantage : les clous tirent sur la face intérieure [Lasche:du] et le"
+            " fléchissent"),
+    (
+        "mit Rillen trägt ein Nagel ohne Vorbohrung längs der Faser etwas mehr, vorgebohrt etwas "
+        "weniger"):
+        (
+            "avec anneaux, un clou porte un peu plus parallèlement au fil sans préperçage, un peu "
+            "moins avec préperçage"),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zwei Laschen aus {lasche} von {t:.0f} mm. Durch "
+        "jede Lasche gehen auf jeder Seite des Stosses {n} Rillennägel {nagel}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, entre deux [Lasche:pl] en {lasche} de {t:.0f} mm. À "
+            "travers chaque [Lasche:sg] passent {n} clous à anneaux {nagel} de chaque côté de "
+            "l’aboutage."),
+    (
+        "{holz}, {b:.0f} × {h:.0f} mm, zwischen zwei Laschen aus {lasche} von {t:.0f} mm. Durch "
+        "jede Lasche gehen auf jeder Seite des Stosses {n} glatte Nägel {nagel}."):
+        (
+            "{holz}, {b:.0f} × {h:.0f} mm, entre deux [Lasche:pl] en {lasche} de {t:.0f} mm. À "
+            "travers chaque [Lasche:sg] passent {n} clous lisses {nagel} de chaque côté de "
+            "l’aboutage."),
+    (
+        "auf jeder Seite gleich viele, an denselben Stellen. Reihen und Spalten gelten je Lasche "
+        "und je Seite des Stosses"):
+        (
+            "autant de chaque côté, aux mêmes endroits. Les nombres valent par [Lasche:sg] et par "
+            "côté de l’aboutage"),
+    "In jeder Richtung zur Faser gleich": "Identique, quel que soit l’angle avec le fil",
 }

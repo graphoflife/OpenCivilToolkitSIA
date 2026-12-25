@@ -26,6 +26,7 @@ from opencivil.verbindungen.arten.holzstuetze import Holzstuetze
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
 from opencivil.verbindungen.arten.lochblech import Genagelt
+from opencivil.verbindungen.arten.nagelstoss import Nagelstoss
 from opencivil.verbindungen.arten.profilstoss import Traegerstoss
 from opencivil.verbindungen.arten.rahmenknoten import Rahmenknoten
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
@@ -91,6 +92,9 @@ class Verbindungsart(Wahl):
     LASCHENSTOSS = ("laschenstoss", beschriftung(T("Laschenstoss")),
                     T("Ein Stab in der Länge gestossen, mit zwei Laschen aus Holz und Bolzen durch "
                       "alle drei: für Zug, Druck, Querkraft und Moment"))
+    NAGELSTOSS = ("nagelstoss", beschriftung(T("Genagelte Laschen")),
+                  T("Ein Stab in der Länge gestossen, mit zwei Laschen aus Holz, von beiden Seiten "
+                    "genagelt: für Zug, Druck, Querkraft und Moment"))
     GEKREUZT = ("gekreuzt", beschriftung(T("Gekreuzte Hölzer")),
                 T("Zwei Hölzer unter einem Winkel, nebeneinander oder eines als Zange um das "
                   "andere, mit Bolzen"))
@@ -138,6 +142,7 @@ class Verbindungsart(Wahl):
                 Verbindungsart.AUSSENBLECHE: Paarung.STAHL_HOLZ,
                 Verbindungsart.LOCHBLECH: Paarung.STAHL_HOLZ,
                 Verbindungsart.LASCHENSTOSS: Paarung.HOLZ_HOLZ,
+                Verbindungsart.NAGELSTOSS: Paarung.HOLZ_HOLZ,
                 Verbindungsart.GEKREUZT: Paarung.HOLZ_HOLZ,
                 Verbindungsart.SCHWELLE: Paarung.HOLZ_HOLZ,
                 Verbindungsart.HOLZAUFLAGER: Paarung.HOLZ_HOLZ,
@@ -163,6 +168,7 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.AUSSENBLECHE: Aussenbleche,
                                                  Verbindungsart.LOCHBLECH: Genagelt,
                                                  Verbindungsart.LASCHENSTOSS: Laschenstoss,
+                                                 Verbindungsart.NAGELSTOSS: Nagelstoss,
                                                  Verbindungsart.GEKREUZT: Gekreuzt,
                                                  Verbindungsart.SCHWELLE: Schwelle,
                                                  Verbindungsart.HOLZAUFLAGER: Holzauflager,

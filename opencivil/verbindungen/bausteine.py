@@ -243,7 +243,10 @@ class Holzanschluss:
     """Wie weit es hinter der letzten Spalte noch zur Verbindung gehört, m: eine Lasche bis zur Mitte des Stosses."""
 
     eindringung: Optional[float] = None
-    """Wie tief die Stifte von jeder Seite her darin stecken, m -- ``None``: sie gehen ganz durch."""
+    """Wie tief Nägel von jeder Seite her darin stecken, m -- ``None``: es sind Stifte, die durchgehen."""
+
+    seiten: int = 2
+    """Von wie vielen Seiten her Nägel darin stecken: in einer Lasche von einer."""
 
     winkel: Optional[float] = None
     """Läuft es durch: unter welchem Winkel zum Holz, das hier endet, Grad."""

@@ -1,5 +1,5 @@
 ---
-erzeugt: 634c61ae8095
+erzeugt: 2b308335fc54
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.4.1.2, (98)"
@@ -25,7 +25,7 @@ $$
 | --- | --- | --- | --- |
 | $\eta_w$ | Beiwert der Holzfeuchte | – | Vorgabe |
 | $k_{red}$ | – | – | [[Beiwert mehrerer Stabdübel hintereinander]] |
-| $R_{0,d}$ | – | N | [[Widerstand eines Nagels längs der Faser]] |
+| $R_{0,d}$ | – | N | [[Widerstand eines Nagels längs der Faser]], [[Widerstand eines vorgebohrten Nagels längs der Faser]] |
 | $k_s$ | – | – | [[Beiwert der Einschlagtiefe]] |
 | $R_{\alpha,d}$ | – | N | [[Widerstand eines Nagels schräg zur Faser]] |
 

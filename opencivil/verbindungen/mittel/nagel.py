@@ -1,22 +1,24 @@
 """
-opencivil/verbindungen/mittel/nagel.py -- Rillennägel im Holz, durch ein Blech geschlagen.
+opencivil/verbindungen/mittel/nagel.py -- Nägel im Holz, durch ein Blech oder eine Lasche geschlagen.
 
 VERANTWORTUNG:
-Durchmesser, Abstände und Widerstand eines Rillennagels rechtwinklig zu seiner
+Durchmesser, Abstände und Widerstand eines Nagels rechtwinklig zu seiner
 Achse, nach SIA 265:2012, 6.4: ohne Vorbohrung (Tabellen 22 bis 25) und mit
 (Tabellen 27 bis 29). :class:`Nageltrag` rechnet, :func:`nageltrag_schreiben`
 schreibt dasselbe in die Herleitung.
 
 EINE STELLE, ZWEI NÄGEL:
-Ein Holz zwischen zwei Blechen hat an jeder Stelle des Bilds von beiden Seiten
-je einen Nagel, der einmal abschert. Sie zählen zusammen, und jedes Blech
-bekommt die Hälfte. Das geht nur, wo sich die Nägel nicht nahe kommen: von der
+Ein Holz zwischen zwei Blechen oder Laschen hat an jeder Stelle des Bilds von
+beiden Seiten je einen Nagel, der einmal abschert. Sie zählen zusammen, und jedes
+Blech bekommt die Hälfte. Das geht nur, wo sich die Nägel nicht nahe kommen: von der
 Spitze bis zur anderen Seite mehr als fünf Durchmesser (6.4.2.1.3).
 
 DIE EINSCHLAGTIEFE:
 Voll trägt ein Nagel ab 9 Durchmessern, bis 6 hinunter im Verhältnis weniger,
 darunter nichts. Längs der Faser steigt der Widerstand bis 12 Durchmesser
-weiter, wenn das Blech dick genug ist (Fussnote 3 der Tabellen).
+weiter, wenn das Blech dick genug ist (Fussnote 3 der Tabellen). Auch eine Lasche
+trägt erst ab 9 Durchmessern Dicke voll (Tabellen 23 und 28); sind Tiefe und
+Dicke zu klein, zählt das kleinere Verhältnis.
 
 DAS LOCH IM HOLZ:
 Bis 5 mm und ohne Vorbohrung schwächt ein Nagel den Querschnitt nicht
@@ -31,7 +33,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import ClassVar, NamedTuple, Tuple
+from typing import ClassVar, NamedTuple, Sequence, Tuple
 
 from opencivil.core.einheiten import KG_PRO_M3, MM, N as NEWTON, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
@@ -46,6 +48,7 @@ REFERENZ_NAGEL = "SIA 265:2012, 6.4.1.1"
 REFERENZ_VERBINDUNG = "SIA 265:2012, 6.4.1.2, (98)"
 REFERENZ_VORBOHREN = "SIA 265:2012, 6.4.1.3"
 REFERENZ_UEBERGRIFF = "SIA 265:2012, 6.4.2.1.3"
+REFERENZ_SCHLUPF = "SIA 265:2012, 6.4.2.1.4"
 TABELLE_25 = "SIA 265:2012, 6.4.2.1.5, Tabelle 25"
 
 #: Zugfestigkeit eines Nagels, mindestens, N/mm² (6.4.1.1).
@@ -86,6 +89,31 @@ class Nagelgroesse(Wahl):
         return float(self.value)
 
 
+class Drahtgroesse(Wahl):
+    """Der Durchmesser eines Nagels von Holz zu Holz -- die üblichen (nach Vorgabe, nicht nachgeschlagen)."""
+
+    D28 = ("2.8", "⌀2.8")
+    D31 = ("3.1", "⌀3.1")
+    D35 = ("3.5", "⌀3.5")
+    D40 = ("4", "⌀4")
+    D45 = ("4.5", "⌀4.5")
+    D50 = ("5", "⌀5")
+    D55 = ("5.5", "⌀5.5")
+    D60 = ("6", "⌀6")
+
+    @property
+    def d(self) -> float:
+        """In mm."""
+        return float(self.value)
+
+
+class Nagelart(Wahl):
+    """Wie der Schaft eines Nagels ist."""
+
+    GLATT = ("glatt", T("Glatt"), T("Der gewöhnliche Nagel"))
+    RILLEN = ("rillen", T("Mit Rillen"), T("Hält besser: trägt längs der Faser etwas mehr"))
+
+
 class Bohrung(Wahl):
     """Ob das Holz vorgebohrt ist."""
 
@@ -107,6 +135,15 @@ class Bohrung(Wahl):
         return ("SIA 265:2012, 6.4.3.1.3, Tabelle 29" if self.vorgebohrt else
                 "SIA 265:2012, 6.4.2.1.3, Tabelle 24")
 
+    @property
+    def dickentabelle(self) -> str:
+        return ("SIA 265:2012, 6.4.3.1.2, Tabelle 28" if self.vorgebohrt else
+                "SIA 265:2012, 6.4.2.1.2, Tabelle 23")
+
+    def mindestdicke(self, d: float) -> float:
+        """Wie dick jedes der Hölzer mindestens ist, in mm."""
+        return max(4.0 * d, 24.0) if self.vorgebohrt else 7.0 * d
+
 
 def mindestabstaende(d: float, bohrung: Bohrung, *, ende: bool = True, rand: bool = True,
                      dicke: float = 0.0) -> Holzabstaende:
@@ -127,30 +164,31 @@ def mindestabstaende(d: float, bohrung: Bohrung, *, ende: bool = True, rand: boo
 RASTER = 20.0
 
 
-def regelabstaende(d: float, bohrung: Bohrung) -> Holzabstaende:
+def regelabstaende(d: float, bohrung: Bohrung, raster: float = RASTER) -> Holzabstaende:
     """
     Womit gerechnet wird, wo niemand eigene Abstände wählt, in mm: die
-    Mindestabstände, untereinander auf das übliche Lochraster und zum Rand auf
-    5 mm aufgerundet (nach Vorgabe, nicht nachgeschlagen).
+    Mindestabstände, untereinander auf das Lochraster und zum Rand auf 5 mm
+    aufgerundet (nach Vorgabe, nicht nachgeschlagen).
     """
     m = mindestabstaende(d, bohrung)
 
     def auf(a: float, stufe: float) -> float:
         return math.ceil(a / stufe - 1e-9) * stufe
 
-    return Holzabstaende(auf(m.a_1, RASTER), auf(m.a_2, RASTER), auf(m.a_3, 5.0), auf(m.a_4, 5.0))
+    return Holzabstaende(auf(m.a_1, raster), auf(m.a_2, raster), auf(m.a_3, 5.0), auf(m.a_4, 5.0))
 
 
 @dataclass(frozen=True)
 class Nagel:
-    """Ein Rillennagel, wie er gewählt ist, in m."""
+    """Ein Nagel, wie er gewählt ist, in m."""
 
-    groesse: Nagelgroesse
+    groesse: "Nagelgroesse | Drahtgroesse"
     l: float
     d_0: float
-    """Das Loch im Blech."""
+    """Das Loch im Blech -- ohne Blech sein eigener Durchmesser."""
 
     bohrung: Bohrung
+    art: Nagelart = Nagelart.RILLEN
 
     @property
     def name(self) -> str:
@@ -176,12 +214,20 @@ class Beiwerte(NamedTuple):
 
     laengs: float
     quer: float
-    mehr: float
-    """Längs der Faser bei 12 Durchmessern Einschlagtiefe."""
+    mehr: float = math.nan
+    """Längs der Faser bei 12 Durchmessern Einschlagtiefe -- nur mit einem Blech."""
 
 
 #: Ein Rillennagel, der ein Blech am Holz hält: ohne Vorbohrung, und mit -- dort noch mal √ρ_k.
 STAHL_HOLZ = {Bohrung.OHNE: Beiwerte(132.0, 109.0, 161.0), Bohrung.MIT: Beiwerte(6.9, 5.7, 8.4)}
+
+#: Dasselbe von Holz zu Holz.
+HOLZ_HOLZ = {
+    (Nagelart.GLATT, Bohrung.OHNE): Beiwerte(92.0, 92.0),
+    (Nagelart.RILLEN, Bohrung.OHNE): Beiwerte(104.0, 92.0),
+    (Nagelart.GLATT, Bohrung.MIT): Beiwerte(6.0, 4.8),
+    (Nagelart.RILLEN, Bohrung.MIT): Beiwerte(5.4, 4.8),
+}
 
 
 @dataclass(frozen=True)
@@ -198,13 +244,36 @@ class Nagellagen:
     def trag(self) -> "type[Nageltrag]":
         return Nageltrag
 
+    @property
+    def davor(self) -> float:
+        """Was ein Nagel durchquert, bis er im Holz steckt."""
+        return self.blech
+
+
+@dataclass(frozen=True)
+class Nagellaschen:
+    """Ein Holz der Dicke ``t_2`` zwischen zwei Laschen aus Holz von ``t_1``, von jeder Seite genagelt, m."""
+
+    t_1: float
+    t_2: float
+    bleche: ClassVar[int] = 0
+    fugen: ClassVar[int] = 2
+
+    @property
+    def trag(self) -> "type[Nageltrag]":
+        return Laschennageltrag
+
+    @property
+    def davor(self) -> float:
+        return self.t_1
+
 
 @dataclass(frozen=True)
 class Nageltrag:
     """Was die beiden Nägel einer Stelle zusammen tragen, für η_w = η_t = 1, in mm und N."""
 
     stift: Nagel
-    lagen: Nagellagen
+    lagen: "Nagellagen | Nagellaschen"
     waende: Tuple[Lochwand, ...]
     ohne_formel: ClassVar[bool] = False
 
@@ -215,12 +284,16 @@ class Nageltrag:
     @property
     def s(self) -> float:
         """Wie tief ein Nagel im Holz steckt."""
-        return (self.stift.l - self.lagen.blech) * 1e3
+        return (self.stift.l - self.lagen.davor) * 1e3
 
     @property
     def tief(self) -> float:
         """Dasselbe in Durchmessern."""
         return self.s / self.d
+
+    @property
+    def beiwerte(self) -> Beiwerte:
+        return STAHL_HOLZ[self.stift.bohrung]
 
     @property
     def mehr(self) -> bool:
@@ -230,7 +303,7 @@ class Nageltrag:
 
     @property
     def beiwert_laengs(self) -> float:
-        b = STAHL_HOLZ[self.stift.bohrung]
+        b = self.beiwerte
         if not self.mehr:
             return b.laengs
         anteil = (min(self.tief, TIEFE_MEHR) - TIEFE_VOLL) / (TIEFE_MEHR - TIEFE_VOLL)
@@ -239,8 +312,13 @@ class Nageltrag:
     @property
     def grundwert(self) -> float:
         """Was die Beiwerte zu Kräften macht: d^1.7, mit Vorbohrung mal √ρ_k."""
-        dichte = math.sqrt(self.waende[0].rho_k) if self.stift.bohrung.vorgebohrt else 1.0
+        dichte = math.sqrt(self.waende[self.leichter].rho_k) if self.stift.bohrung.vorgebohrt else 1.0
         return dichte * self.d ** 1.7
+
+    @property
+    def leichter(self) -> int:
+        """Welches der Hölzer die kleinere Rohdichte hat: sie zählt."""
+        return min(range(len(self.waende)), key=lambda i: self.waende[i].rho_k)
 
     @property
     def R_0(self) -> float:
@@ -248,7 +326,7 @@ class Nageltrag:
 
     @property
     def R_90(self) -> float:
-        return STAHL_HOLZ[self.stift.bohrung].quer * self.grundwert
+        return self.beiwerte.quer * self.grundwert
 
     @property
     def R_alpha(self) -> float:
@@ -268,8 +346,8 @@ class Nageltrag:
 
     @property
     def duktil(self) -> bool:
-        """Ob er tief genug steckt."""
-        return self.tief >= TIEFE_VOLL - 1e-9
+        """Ob er voll trägt."""
+        return self.k_tief >= 1.0 - 1e-9
 
     @property
     def R(self) -> float:
@@ -277,10 +355,35 @@ class Nageltrag:
         return self.lagen.fugen * self.k_red * self.k_tief * self.R_alpha
 
 
+@dataclass(frozen=True)
+class Laschennageltrag(Nageltrag):
+    """Dasselbe durch zwei Laschen aus Holz -- ``waende``: die Lasche und das Holz dazwischen."""
+
+    @property
+    def beiwerte(self) -> Beiwerte:
+        return HOLZ_HOLZ[self.stift.art, self.stift.bohrung]
+
+    @property
+    def mehr(self) -> bool:
+        return False
+
+    @property
+    def k_dicke(self) -> float:
+        """Was bei einer dünnen Lasche bleibt."""
+        return min(1.0, self.lagen.t_1 * 1e3 / (TIEFE_VOLL * self.d))
+
+    @property
+    def k_tief(self) -> float:
+        return min(super().k_tief, self.k_dicke)
+
+
 def nageltrag_schreiben(p: Protokoll, w: Zwischenwerte, n: Nageltrag, *, d: Wert, l: Wert, t: Wert,
-                        werte: Wandwerte, eta: Wert) -> Wert:
-    """Der Widerstand der Nägel einer Stelle mit seiner Herleitung, mit dem Beiwert ``eta`` des Holzes."""
-    bohrung, b = n.stift.bohrung, STAHL_HOLZ[n.stift.bohrung]
+                        waende: Sequence[Wandwerte], eta: Wert) -> Wert:
+    """
+    Der Widerstand der Nägel einer Stelle mit seiner Herleitung, mit dem Beiwert
+    ``eta`` des Holzes; ``t`` ist, was ein Nagel vorher durchquert.
+    """
+    bohrung, b, werte = n.stift.bohrung, n.beiwerte, waende[n.leichter]
     stelle = bohrung.widerstand
     s = w.laenge("s", "s", n.s * 1e-3)
     p.formel(s, r"@l - @t", {"l": l, "t": t}, titel=T("So tief steckt ein Nagel im Holz"),
@@ -300,7 +403,7 @@ def nageltrag_schreiben(p: Protokoll, w: Zwischenwerte, n: Nageltrag, *, d: Wert
     stellen = 1 if bohrung.vorgebohrt else 0
     alpha = n.waende[0].alpha
     R = None
-    if alpha < 90.0:
+    if alpha < 90.0 or b.quer == b.laengs:
         name = ("Widerstand eines vorgebohrten Nagels längs der Faser" if bohrung.vorgebohrt
                 else "Widerstand eines Nagels längs der Faser")
         if n.mehr and n.tief < TIEFE_MEHR:
@@ -313,8 +416,9 @@ def nageltrag_schreiben(p: Protokoll, w: Zwischenwerte, n: Nageltrag, *, d: Wert
         else:
             R = grundwert("R_0", "R_{0,d}", n.R_0, b.mehr if n.mehr else b.laengs, stellen,
                           T("Längs der Faser: ab 12 Durchmessern Tiefe, mit dickem Blech") if n.mehr
+                          else T("In jeder Richtung zur Faser gleich") if b.quer == b.laengs
                           else T("Längs der Faser"), name)
-    if alpha > 0.0:
+    if alpha > 0.0 and b.quer != b.laengs:
         quer = grundwert("R_90", "R_{90,d}", n.R_90, b.quer, stellen, T("Quer zur Faser"),
                          "Widerstand eines vorgebohrten Nagels quer zur Faser" if bohrung.vorgebohrt
                          else "Widerstand eines Nagels quer zur Faser")
@@ -332,8 +436,11 @@ def nageltrag_schreiben(p: Protokoll, w: Zwischenwerte, n: Nageltrag, *, d: Wert
     muster = r"2 \cdot @e \cdot @r \cdot "
     if n.k_tief < 1.0:
         k = w.zahl("k_s", "k_s", n.k_tief)
-        p.formel(k, r"\frac{@s}{9 \cdot @d}", {"s": s, "d": d},
-                 titel=T("Weniger als 9 Durchmesser tief: im Verhältnis weniger"), referenz=stelle,
+        lasche = n.k_tief < n.tief / TIEFE_VOLL - 1e-9
+        p.formel(k, r"\frac{@s}{9 \cdot @d}", {"s": t if lasche else s, "d": d},
+                 titel=(T("Eine Lasche unter 9 Durchmessern Dicke: im Verhältnis weniger") if lasche else
+                        T("Weniger als 9 Durchmesser tief: im Verhältnis weniger")),
+                 referenz=bohrung.dickentabelle if lasche else stelle,
                  name="Beiwert der Einschlagtiefe")
         zahlen["k"], muster = k, muster + r"@k \cdot "
     ganz = w.kraft("R_d", "R_d", n.R * eta.groesse.si, stellen=2)
@@ -343,9 +450,13 @@ def nageltrag_schreiben(p: Protokoll, w: Zwischenwerte, n: Nageltrag, *, d: Wert
     return ganz
 
 
-def verschiebungsmodul(d: float) -> float:
-    """K_ser längs der Faser je Nagel und Fuge, Stahl–Holz ohne Vorbohrung, N/mm (Tabelle 25); ``d`` in mm."""
-    return 120.0 * d ** 1.7
+#: Der Beiwert des Verschiebungsmoduls ohne Vorbohrung, je ob ein Blech dabei ist (Tabelle 25).
+VERSCHIEBUNG = {True: 120.0, False: 60.0}
+
+
+def verschiebungsmodul(d: float, blech: bool = True) -> float:
+    """K_ser längs der Faser je Nagel und Fuge, ohne Vorbohrung, N/mm; ``d`` in mm."""
+    return VERSCHIEBUNG[blech] * d ** 1.7
 
 
 def lochleibung(d: float, rho_k: float, bohrung: Bohrung) -> float:

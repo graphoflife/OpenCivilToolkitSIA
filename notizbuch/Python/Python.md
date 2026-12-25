@@ -1,5 +1,5 @@
 ---
-erzeugt: 9af5861d88df
+erzeugt: 2ce9deb133e9
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -515,6 +515,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.fuge]] – was Verbindungen teilen, in denen Beton an Beton betoniert ist.
       - [[opencivil.verbindungen.arten.fuge_bild]] – Schnitt und Aufsicht einer Fuge zwischen zwei Betonen.
       - [[opencivil.verbindungen.arten.gekreuzt]] – zwei Hölzer kreuzen sich, mit Bolzen verbunden.
+      - [[opencivil.verbindungen.arten.genagelt]] – was genagelte Verbindungen gemeinsam haben.
       - [[opencivil.verbindungen.arten.gewinde_bild]] – schräge Schrauben zwischen zwei Trägern.
       - [[opencivil.verbindungen.arten.holz_an_blech]] – ein Holz, das an Blechen hängt.
       - [[opencivil.verbindungen.arten.holz_beton]] – was eine Holzstütze und eine Schwelle auf Beton teilen.
@@ -529,6 +530,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.laschenstoss]] – zwei Hölzer, mit Laschen aus Holz gestossen.
       - [[opencivil.verbindungen.arten.lochblech]] – ein Holz zwischen zwei Lochblechen, genagelt.
       - [[opencivil.verbindungen.arten.mit_bolzen]] – was die Verbindungen mit Bolzen im Holz teilen.
+      - [[opencivil.verbindungen.arten.nagelstoss]] – zwei Hölzer, mit genagelten Laschen gestossen.
       - [[opencivil.verbindungen.arten.profilstoss]] – ein I-Profil, mit geschraubten Laschen gestossen.
       - [[opencivil.verbindungen.arten.profilstoss_bild]] – Ansicht, Blick von oben und Schnitt eines Stosses mit Laschen.
       - [[opencivil.verbindungen.arten.rahmenknoten]] – ein Träger, biegesteif an den Flansch einer Stütze geschweisst.
@@ -562,7 +564,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.mittel.kehlnaht]] – was eine Kehlnaht trägt.
       - [[opencivil.verbindungen.mittel.kerbe]] – ein Träger aus Holz, am Auflager ausgeklinkt.
       - [[opencivil.verbindungen.mittel.krafteinleitung]] – eine Kraft, die durch einen Flansch in den Steg geht.
-      - [[opencivil.verbindungen.mittel.nagel]] – Rillennägel im Holz, durch ein Blech geschlagen.
+      - [[opencivil.verbindungen.mittel.nagel]] – Nägel im Holz, durch ein Blech oder eine Lasche geschlagen.
       - [[opencivil.verbindungen.mittel.querdruck]] – was Holz quer zur Faser und an seiner Stirn drücken darf.
       - [[opencivil.verbindungen.mittel.schraube]] – Schrauben im Stahlbau: Tabellen und Widerstände.
       - [[opencivil.verbindungen.mittel.stabduebel]] – Stabdübel und Bolzen im Holz.

@@ -7,6 +7,30 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, achter Teil c) – genagelte Laschen
+
+Neu unter «Holz–Holz»: ein Stab, mit zwei Laschen aus Holz gestossen und von beiden
+Seiten genagelt. Beispiel: 100 × 200 aus C24, Laschen von 40 mm, je Lasche und Seite
+24 glatte Nägel 4.0 × 100, N = 30 kN. Die Nägel haben 1.35; am knappsten ist mit 1.01
+der Block, der mit den Nägeln aus der Lasche reisst.
+
+Warum so gebaut:
+
+- **Der Stoss ist der mit Bolzen:** dieselben Laschen, dieselben Kräfte, dieselbe
+  Biegung der Laschen. Nur die Stifte sind andere.
+- **Was genagelte Arten teilen, steht einmal** (`arten/genagelt.py`): ob die Nägel tief
+  genug stecken, sich in der Mitte nicht zu nahe kommen, die grössten Abstände und der
+  Verschiebungsmodul. Die Lochbleche benutzen es auch.
+- **Glatt oder mit Rillen** ist eine Wahl. Ohne Vorbohrung tragen Rillen längs der Faser
+  mehr (104 statt 92), vorgebohrt weniger (5.4 statt 6): so stehen die Tabellen 22
+  und 27.
+- **Dünne Laschen** tragen im Verhältnis weniger, und unter 7 Durchmessern (vorgebohrt
+  4, mindestens 24 mm) geht es nicht. Zählt schon die Tiefe weniger, gilt das kleinere
+  der beiden Verhältnisse, nicht beide.
+- **Datenfassung 39:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen, achter Teil b) – Lochbleche mit Rillennägeln
 
 Neu unter «Stahl–Holz»: ein Holz zwischen zwei dünnen Lochblechen, von beiden Seiten

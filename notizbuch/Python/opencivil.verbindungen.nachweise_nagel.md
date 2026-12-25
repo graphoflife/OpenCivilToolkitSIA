@@ -1,5 +1,5 @@
 ---
-erzeugt: a55fc1ee63c0
+erzeugt: c2d4f84ce27f
 art: modul
 tags: [modul]
 ---
@@ -115,6 +115,7 @@ Wie tief der Block reicht: nach Vorgabe, siehe Dateikopf.
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.lochblech]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
 
 ## Formeln aus diesem Modul
 

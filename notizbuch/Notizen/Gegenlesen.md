@@ -154,6 +154,7 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       annelé», «chiodo scanalato» (möglich auch «chiodo ad aderenza migliorata»);
       Lochraster “hole spacing”, «trame des trous», «passo dei fori»; vorgebohrt
       “predrilled”, «prépercé», «preforato». Keiner ist nachgeschlagen.
+      Glatte Nägel sind “smooth nails”, «clous lisses», «chiodi lisci».
 
 - [ ] **Zange** (2026-12-24): zwei Hölzer, die ein drittes fassen – “pair”,
       «moise», «coppia». Die Strebe heisst fr «contrefiche»; en und it nehmen

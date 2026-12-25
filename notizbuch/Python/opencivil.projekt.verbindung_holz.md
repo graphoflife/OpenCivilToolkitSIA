@@ -1,5 +1,5 @@
 ---
-erzeugt: 58ac04cc0ddb
+erzeugt: e6d2113e3be5
 art: modul
 tags: [modul]
 ---
@@ -273,6 +273,62 @@ def stifte(self) -> BolzenbildEintrag
 def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 ```
 
+### StossnagelEintrag
+
+```python
+@dataclass
+class StossnagelEintrag(Beschreibung)
+```
+
+Die Nägel einer Seite des Stosses, durch jede Lasche dieselben.
+
+- `VORGABEN = nagelstoss.VORGABEN_NAEGEL`
+- `art: Nagelart = Nagelart.GLATT`
+- `groesse: Drahtgroesse = Drahtgroesse.D40`
+- `l: float = bereich(100.0, heisst=T('Länge l'), einheit=MM, ueber=0.0, bis=300.0)`
+- `bohrung: Bohrung = Bohrung.OHNE`
+- `reihen: int = bereich(6, heisst=T('Reihen übereinander'), ab=1, bis=40)`
+- `spalten: int = bereich(4, heisst=T('Nägel hintereinander'), ab=1, bis=40)`
+- `abstaende: nagelstoss.Nagelabstand = nagelstoss.Nagelabstand.REGEL`
+- `a_1: float = bereich(40.0, heisst=T('Abstand a_1'), einheit=MM, ueber=0.0)`
+- `a_2: float = bereich(20.0, heisst=T('Abstand a_2'), einheit=MM, ueber=0.0)`
+- `a_3: float = bereich(60.0, heisst=T('Abstand a_3'), einheit=MM, ueber=0.0)`
+
+### NagelstossEintrag
+
+```python
+@dataclass
+class NagelstossEintrag(Holzteil)
+```
+
+Die Masse eines Stosses mit zwei genagelten Laschen, mit den Nägeln einer Seite.
+
+- `VORGABEN = nagelstoss.VORGABEN_ANSCHLUSS`
+- `b: float = bereich(100.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `h: float = bereich(200.0, heisst=T('Höhe h'), einheit=MM, ueber=0.0)`
+- `feuchteklasse: Feuchteklasse = Feuchteklasse.EINS`
+- `u: float = bereich(0.0, heisst=T('Abstand u'), einheit=MM, ab=0.0)` – Von der Mitte des Stosses bis zum Hirnholz.
+- `t_L: float = bereich(40.0, heisst=T('Dicke t_L'), einheit=MM, ueber=0.0)`
+- `lage: Stiftlage = Stiftlage.MITTE`
+- `a_o: float = bereich(65.0, heisst=T('Abstand a_o'), einheit=MM, ueber=0.0)` – Von der Oberkante des Holzes zur obersten Reihe – nur mit eigener Lage gebraucht.
+- `verstaerkung: Verstaerkung = Verstaerkung.KEINE`
+- `R_90: float = bereich(10.0, heisst=T('Widerstand R_90'), einheit=KN, ueber=0.0)` – In jedem der Hölzer.
+- `datenblatt: str = ''` – Woher der Widerstand der Verstärkung kommt, etwa Produkt und Datenblatt.
+- `naegel: StossnagelEintrag = teil(StossnagelEintrag, heisst=T('Nägel'))`
+
+#### NagelstossEintrag.stifte
+
+```python
+@property
+def stifte(self) -> StossnagelEintrag
+```
+
+#### NagelstossEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
 ### GekreuztEintrag
 
 ```python
@@ -489,6 +545,7 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.versatz]]

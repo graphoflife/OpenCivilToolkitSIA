@@ -1,6 +1,6 @@
 # Beispiel
 
-811 calculs effectués, 984 valeurs déterminées.
+828 calculs effectués, 1000 valeurs déterminées.
 
 ## Développement
 
@@ -13647,6 +13647,374 @@ $$
 \alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{100\,\mathrm{N}/\mathrm{mm}^{2}} = 3.38 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Couvre-joints cloués : Barre tendue avec couvre-joints cloués
+
+**Longueur d’un clou**
+
+$$
+l = 100\,\mathrm{mm}
+$$
+
+**Rangées superposées**
+
+$$
+n_1 = 6
+$$
+
+**L’une derrière l’autre, parallèlement au fil**
+
+$$
+n_2 = 4
+$$
+
+**Entraxe entre elles, parallèlement au fil** *(SIA 265:2012, 6.4.2.1.3, tableau 24)*
+
+$$
+a_1 = 40\,\mathrm{mm}
+$$
+
+**Entraxe des rangées perpendiculairement au fil** *(SIA 265:2012, 6.4.2.1.3, tableau 24)*
+
+$$
+a_2 = 20\,\mathrm{mm}
+$$
+
+**Des premières broches au bois de bout** *(SIA 265:2012, 6.4.2.1.3, tableau 24)*
+
+$$
+a_3 = 60\,\mathrm{mm}
+$$
+
+**Largeur du bois**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Hauteur du bois**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Du milieu de l’aboutage au bois de bout**
+
+$$
+u = 0\,\mathrm{mm}
+$$
+
+**Épaisseur d’un couvre-joint**
+
+$$
+t_L = 40\,\mathrm{mm}
+$$
+
+**Diamètre des tiges**
+
+$$
+d = 4\,\mathrm{mm}
+$$
+
+**Coefficient d’humidité du bois** *(SIA 265:2012, 3.2.1.3, tableau 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Résistance à la traction des clous, au moins** *(SIA 265:2012, 6.4.1.1)*
+
+$$
+f_{u,k} = 600\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Forme
+
+GL24h, 100 × 200 mm, entre deux couvre-joints en GL24h de 40 mm. À travers chaque couvre-joint passent 24 clous lisses 4.0 × 100 de chaque côté de l’aboutage.
+
+Au déplacement s’ajoute le jeu initial, environ 0.5 à 1 mm (SIA 265:2012, 6.4.2.1.4).
+
+**Bras de levier du milieu de l’aboutage aux clous** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 0\,\mathrm{mm} + 60\,\mathrm{mm} + \frac{\left(4 - 1\right) \cdot 40\,\mathrm{mm}}{2} = 120\,\mathrm{mm}
+$$
+
+> **Hypothèse:** Les clous sont enfoncés sans préperçage, perpendiculairement au fil, et ont une résistance à la traction d’au moins 600 N/mm² (SIA 265:2012, 6.4.1.1). Que les barres s’appuient l’une contre l’autre ne compte pas.
+
+**Module de déplacement par clou et par joint, parallèlement au fil** *(SIA 265:2012, 6.4.2.1.5, tableau 25)*
+
+$$
+K_{ser,1} = 60 \cdot \left(d\right)^{1.7} = 60 \cdot \left(4\right)^{1.7} = 633\,\mathrm{N}/\mathrm{mm} \quad \left(d\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**D’un côté, avec l’humidité du bois – l’aboutage entier est deux fois moins rigide** *(SIA 265:2012, 6.4.2.1.5, tableau 25)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 1 \cdot 24 \cdot 2 \cdot 633\,\mathrm{N}/\mathrm{mm} = 30.4\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Non vérifié
+
+Le flambage des couvre-joints en compression.
+
+Le bois à côté de l’assemblage, y compris son flambage et son déversement.
+
+Dans un treillis calculé avec des articulations, la réduction pour la flexion des barres (SIA 265:2012, 5.3.6.2.2).
+
+Fatigue, séisme et incendie.
+
+### Clous dans le bois
+
+#### Clous dans le bois – GZT
+
+**Part le long de la barre, due à N et M** *(par défaut)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{30\,\mathrm{kN}}{24} + \frac{0\,\mathrm{kNm} \cdot 50\,\mathrm{mm}}{76000\,\mathrm{mm}^{2}} = 1.25\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(par défaut)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{24} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{76000\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Force à l’endroit le plus sollicité, pour deux clous**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(1.25\,\mathrm{kN}\right)^{2} + \left(0\,\mathrm{kN}\right)^{2}} = 1.25\,\mathrm{kN}
+$$
+
+**Profondeur d’un clou dans le bois**
+
+$$
+s = l - t_L = 100\,\mathrm{mm} - 40\,\mathrm{mm} = 60\,\mathrm{mm}
+$$
+
+**Identique, quel que soit l’angle avec le fil** *(SIA 265:2012, 6.4.2.1.1, tableau 22)*
+
+$$
+R_{0,d} = 92 \cdot \left(d\right)^{1.7} = 92 \cdot \left(4\right)^{1.7} = 971\,\mathrm{N} \quad \left(d\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**Plusieurs l’une derrière l’autre portent chacune moins** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 4^{-0.1} \cdot \sqrt[4]{\frac{40\,\mathrm{mm}}{10 \cdot 4\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 0{}^{\circ}}{90^{\circ}} + \frac{0{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.871
+\end{aligned}
+$$
+
+**Résistance d’un endroit : deux clous, un de chaque côté** *(SIA 265:2012, 6.4.1.2, (98))*
+
+$$
+R_d = 2 \cdot \eta_w \cdot k_{red} \cdot R_{0,d} = 2 \cdot 1 \cdot 0.871 \cdot 971\,\mathrm{N} = 1.69\,\mathrm{kN}
+$$
+
+**Force contre résistance d’un endroit**
+
+$$
+F_{Ed} = 1.25\,\mathrm{kN} \quad \le \quad R_d = 1.69\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fh,\text{GZT}} = \frac{R_d}{F_{Ed}} = \frac{1.69\,\mathrm{kN}}{1.25\,\mathrm{kN}} = 1.35 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Bois dans l’assemblage
+
+#### Bois dans l’assemblage – GZT
+
+##### Un couvre-joint
+
+**Section : les clous jusqu’à 5 mm sans préperçage ne l’affaiblissent pas** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot h = 40\,\mathrm{mm} \cdot 200\,\mathrm{mm} = 8000\,\mathrm{mm}^{2}
+$$
+
+**Résistance à la traction de la section nette** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 8000\,\mathrm{mm}^{2} = 96\,\mathrm{kN}
+$$
+
+**La force agit à l’interface : cela fléchit le bois latéralement** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+M_{q,Ed} = N_{Ed} \cdot \frac{b}{2} = 15\,\mathrm{kN} \cdot \frac{40\,\mathrm{mm}}{2} = 0.3\,\mathrm{kNm}
+$$
+
+**Résistance à la flexion latérale de la section nette** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+M_{q,Rd} = \eta_w \cdot f_{m,d} \cdot \frac{b \cdot A_{net}}{6} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{40\,\mathrm{mm} \cdot 8000\,\mathrm{mm}^{2}}{6} = 0.85\,\mathrm{kNm}
+$$
+
+**Les deux ensemble, linéairement**
+
+$$
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}} = \frac{15\,\mathrm{kN}}{96\,\mathrm{kN}} + \frac{0.3\,\mathrm{kNm}}{0.85\,\mathrm{kNm}} = 0.508
+$$
+
+**Portance locale parallèlement au fil, non prépercé** *(SIA 265:2012, 6.1.4.3, tableau 18)*
+
+$$
+\begin{aligned}
+  f_{h,k} &= 0.082 \cdot \left(d\right)^{-0.3} \cdot \rho_k \\
+  &= 0.082 \cdot \left(4\right)^{-0.3} \cdot 380 \\
+  &= 20.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{en}\ \mathrm{mm},\ \rho_k\ \text{en}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Moment d’écoulement de la tige** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 600 \cdot \left(4\right)^{2.6} \\
+  &= 6617\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Profondeur du bloc qui s’arrache** *(par défaut)*
+
+$$
+\begin{aligned}
+  t_{ef} &= \min\left(0.4 \cdot t_L;\ 1.16 \cdot \sqrt{\frac{M_{u,k}}{f_{h,k} \cdot d}}\right) \\
+  &= \min\left(0.4 \cdot 40\,\mathrm{mm};\ 1.16 \cdot \sqrt{\frac{6617\,\mathrm{Nmm}}{20.6\,\mathrm{N}/\mathrm{mm}^{2} \cdot 4\,\mathrm{mm}}}\right) \\
+  &= 10.4\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Sa largeur, à côté des clous**
+
+$$
+b_n = \left(n_1 - 1\right) \cdot \left(a_2 - d\right) = \left(6 - 1\right) \cdot \left(20\,\mathrm{mm} - 4\,\mathrm{mm}\right) = 80\,\mathrm{mm}
+$$
+
+**Le bloc tient à l’arrière en traction, entre les rangées** *(par défaut)*
+
+$$
+R_{t,d} = \eta_w \cdot f_{t,0,d} \cdot b_n \cdot t_{ef} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 80\,\mathrm{mm} \cdot 10.4\,\mathrm{mm} = 10\,\mathrm{kN}
+$$
+
+**Sa longueur jusqu’au bois de bout, à côté des clous**
+
+$$
+\begin{aligned}
+  l_n &= a_3 + \left(n_2 - 1\right) \cdot a_1 - \left(n_2 - 0.5\right) \cdot d \\
+  &= 60\,\mathrm{mm} + \left(4 - 1\right) \cdot 40\,\mathrm{mm} - \left(4 - 0.5\right) \cdot 4\,\mathrm{mm} \\
+  &= 166\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Ou en cisaillement, au fond et sur les deux flancs** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right) \\
+  &= 1 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 166\,\mathrm{mm} \cdot \left(80\,\mathrm{mm} + 2 \cdot 10.4\,\mathrm{mm}\right) \\
+  &= 24.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### La barre
+
+**Section : les clous jusqu’à 5 mm sans préperçage ne l’affaiblissent pas** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot h = 100\,\mathrm{mm} \cdot 200\,\mathrm{mm} = 20000\,\mathrm{mm}^{2}
+$$
+
+**Résistance à la traction de la section nette** *(SIA 265:2012, 4.2.1.1, (6))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 20000\,\mathrm{mm}^{2} = 240\,\mathrm{kN}
+$$
+
+**Portance locale parallèlement au fil, non prépercé** *(SIA 265:2012, 6.1.4.3, tableau 18)*
+
+$$
+\begin{aligned}
+  f_{h,k} &= 0.082 \cdot \left(d\right)^{-0.3} \cdot \rho_k \\
+  &= 0.082 \cdot \left(4\right)^{-0.3} \cdot 380 \\
+  &= 20.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{en}\ \mathrm{mm},\ \rho_k\ \text{en}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Moment d’écoulement de la tige** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 600 \cdot \left(4\right)^{2.6} \\
+  &= 6617\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Profondeur du bloc qui s’arrache de chaque côté** *(par défaut)*
+
+$$
+\begin{aligned}
+  t_{ef} &= \min\left(0.4 \cdot s;\ 1.16 \cdot \sqrt{\frac{M_{u,k}}{f_{h,k} \cdot d}}\right) \\
+  &= \min\left(0.4 \cdot 60\,\mathrm{mm};\ 1.16 \cdot \sqrt{\frac{6617\,\mathrm{Nmm}}{20.6\,\mathrm{N}/\mathrm{mm}^{2} \cdot 4\,\mathrm{mm}}}\right) \\
+  &= 10.4\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Sa largeur, à côté des clous**
+
+$$
+b_n = \left(n_1 - 1\right) \cdot \left(a_2 - d\right) = \left(6 - 1\right) \cdot \left(20\,\mathrm{mm} - 4\,\mathrm{mm}\right) = 80\,\mathrm{mm}
+$$
+
+**Les deux blocs tiennent à l’arrière en traction** *(par défaut)*
+
+$$
+R_{t,d} = 2 \cdot \eta_w \cdot f_{t,0,d} \cdot b_n \cdot t_{ef} = 2 \cdot 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 80\,\mathrm{mm} \cdot 10.4\,\mathrm{mm} = 20\,\mathrm{kN}
+$$
+
+**Sa longueur jusqu’au bois de bout, à côté des clous**
+
+$$
+\begin{aligned}
+  l_n &= a_3 + \left(n_2 - 1\right) \cdot a_1 - \left(n_2 - 0.5\right) \cdot d \\
+  &= 60\,\mathrm{mm} + \left(4 - 1\right) \cdot 40\,\mathrm{mm} - \left(4 - 0.5\right) \cdot 4\,\mathrm{mm} \\
+  &= 166\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Ou en cisaillement, au fond et sur les deux flancs** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= 2 \cdot \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right) \\
+  &= 2 \cdot 1 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 166\,\mathrm{mm} \cdot \left(80\,\mathrm{mm} + 2 \cdot 10.4\,\mathrm{mm}\right) \\
+  &= 48.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Hn,\text{GZT}} = \frac{R_{v,d}}{N_{Ed}} = \frac{24.1\,\mathrm{kN}}{15\,\mathrm{kN}} = 1.61 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Traction perpendiculaire au fil dans le bois
+
+#### Traction perpendiculaire au fil dans le bois – GZT
+
+##### Un couvre-joint
+
+##### La barre
+
+Pas d’action → pas de vérification.
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -21535,6 +21903,12 @@ $$
 K_{ser,1} = 120 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{en}\ \mathrm{mm}\right)
 $$
 
+**Module de déplacement par clou et par joint, parallèlement au fil** *(SIA 265:2012, 6.4.2.1.5, tableau 25)*
+
+$$
+K_{ser,1} = 60 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{en}\ \mathrm{mm}\right)
+$$
+
 ### Cisaillement des boulons
 
 **Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
@@ -21811,6 +22185,18 @@ $$
 
 $$
 R_{v,d} = 2 \cdot \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right)
+$$
+
+**Le bloc tient à l’arrière en traction, entre les rangées** *(par défaut)*
+
+$$
+R_{t,d} = \eta_w \cdot f_{t,0,d} \cdot b_n \cdot t_{ef}
+$$
+
+**Ou en cisaillement, au fond et sur les deux flancs** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+R_{v,d} = \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right)
 $$
 
 ### Traction perpendiculaire au fil dans le bois
@@ -22403,6 +22789,12 @@ $$
 
 $$
 R_d = 2 \cdot \eta_w \cdot k_{red} \cdot R_{0,d}
+$$
+
+**Identique, quel que soit l’angle avec le fil** *(SIA 265:2012, 6.4.2.1.1, tableau 22)*
+
+$$
+R_{0,d} = 92 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{en}\ \mathrm{mm}\right)
 $$
 
 ### Fondation
@@ -24054,6 +24446,28 @@ $$
 
 > **Remarque:** Traction perpendiculaire au fil dans le bois – GZT : Pas d’action → pas de vérification.
 
+### Barre tendue avec couvre-joints cloués
+
+**Données de l’assemblage**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad n_1 = 6 \qquad n_2 = 4 \qquad a_1 = 40\,\mathrm{mm} \qquad a_2 = 20\,\mathrm{mm} \qquad a_3 = 60\,\mathrm{mm} \qquad t_L = 40\,\mathrm{mm} \qquad l = 100\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M dans les tiges [kNm] |
+| :--- | ---: | ---: | ---: |
+| GZT | $0.0$ | $30.0$ | $0.00$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Clous dans le bois | GZT | $R_d = 1.69\,\mathrm{kN}$ | $F_{Ed} = 1.25\,\mathrm{kN}$ | $1.35$ |
+| Bois dans l’assemblage | GZT | $R_{v,d} = 24.1\,\mathrm{kN}$ | $N_{Ed} = 15.0\,\mathrm{kN}$ | $1.61$ |
+| Traction perpendiculaire au fil dans le bois | GZT | – | – | – |
+
+> **Remarque:** Traction perpendiculaire au fil dans le bois – GZT : Pas d’action → pas de vérification.
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -25181,6 +25595,21 @@ Toutes les vérifications effectuées sont satisfaites.
 | L’une derrière l’autre, parallèlement au fil | $n_2$ | $4$ |  | Valeur par défaut |
 | Épaisseur d’une tôle | $t$ | $2$ | mm | Valeur par défaut |
 | De l’articulation au bois de bout | $u$ | $5$ | mm | Valeur par défaut |
+| Entraxe entre elles, parallèlement au fil | $a_1$ | $40$ | mm | Valeur par défaut |
+| Entraxe des rangées perpendiculairement au fil | $a_2$ | $20$ | mm | Valeur par défaut |
+| Des premières broches au bois de bout | $a_3$ | $60$ | mm | Valeur par défaut |
+| Largeur du bois | $b$ | $100$ | mm | Valeur par défaut |
+| Diamètre des tiges | $d$ | $4$ | mm | Valeur par défaut |
+| Coefficient d’humidité du bois | $\eta_w$ | $1$ |  | Valeur par défaut |
+| Résistance à la traction des clous, au moins | $f_{u,k}$ | $600$ | N/mm² | Valeur par défaut |
+| Hauteur du bois | $h$ | $200$ | mm | Valeur par défaut |
+| Longueur d’un clou | $l$ | $100$ | mm | Valeur par défaut |
+| Degré de conformité Bois dans l’assemblage – GZT | $\alpha_{Hn,\text{GZT}}$ | $1.61$ |  | calculé |
+| Degré de conformité Clous dans le bois – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.35$ |  | calculé |
+| Rangées superposées | $n_1$ | $6$ |  | Valeur par défaut |
+| L’une derrière l’autre, parallèlement au fil | $n_2$ | $4$ |  | Valeur par défaut |
+| Épaisseur d’un couvre-joint | $t_L$ | $40$ | mm | Valeur par défaut |
+| Du milieu de l’aboutage au bois de bout | $u$ | $0$ | mm | Valeur par défaut |
 | Largeur du béton sous la colonne, dans la direction des ailes | $B$ | $1200$ | mm | Valeur par défaut |
 | Hauteur du béton sous la colonne | $H$ | $500$ | mm | Valeur par défaut |
 | Longueur du béton sous la colonne, dans la direction de l’âme | $L$ | $1200$ | mm | Valeur par défaut |

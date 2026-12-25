@@ -1,5 +1,5 @@
 {
-  "datenfassung": 38,
+  "datenfassung": 39,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2906,6 +2906,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -3414,6 +3438,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -3926,6 +3974,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -4434,6 +4506,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -4946,6 +5042,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -5449,6 +5569,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -5961,6 +6105,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -6469,6 +6637,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -6981,6 +7173,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -7489,6 +7705,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -8001,6 +8241,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -8509,6 +8773,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -9021,6 +9309,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -9529,6 +9841,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -10041,6 +10377,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -10549,6 +10909,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -22320,6 +22704,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -22838,6 +23246,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -23346,6 +23778,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -23858,6 +24314,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -24368,6 +24848,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -24876,6 +25380,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -25396,6 +25924,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -25914,6 +26466,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -26422,6 +26998,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -26934,6 +27534,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -27442,6 +28066,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -27954,6 +28602,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -28462,6 +29134,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -28982,6 +29678,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -29492,6 +30212,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -30000,6 +30744,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -30520,6 +31288,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -31028,6 +31820,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -31540,6 +32356,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -32048,6 +32888,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -32560,6 +33424,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -33068,6 +33956,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -33580,6 +34492,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -34088,6 +35024,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -34608,6 +35568,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -35116,6 +36100,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -35628,6 +36636,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -36136,6 +37168,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -36648,6 +37704,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -37156,6 +38236,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -37668,6 +38772,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -38176,6 +39304,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -38688,6 +39840,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -39196,6 +40372,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -39708,6 +40908,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -40218,6 +41442,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "mitte",
             "b": 120.0,
@@ -40726,6 +41974,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -41246,6 +42518,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -41754,6 +43050,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -42266,6 +43586,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -42776,6 +44120,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -43284,6 +44652,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -43812,6 +45204,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -44322,6 +45738,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -44830,6 +46270,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -45350,6 +46814,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -45858,6 +47346,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -46370,6 +47882,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -46880,6 +48416,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -47388,6 +48948,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -47916,6 +49500,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -48424,6 +50032,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -48936,6 +50568,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -49444,6 +51100,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -49964,6 +51644,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -50480,6 +52184,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {
@@ -51008,6 +52736,30 @@
               "a_3": 115.0
             }
           },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
+            }
+          },
           "gekreuzt": {
             "anordnung": "zange",
             "b": 60.0,
@@ -51516,6 +53268,30 @@
               "a_1": 115.0,
               "a_2": 65.0,
               "a_3": 115.0
+            }
+          },
+          "nagelstoss": {
+            "b": 100.0,
+            "h": 200.0,
+            "feuchteklasse": "1",
+            "u": 0.0,
+            "t_L": 40.0,
+            "lage": "mitte",
+            "a_o": 65.0,
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "datenblatt": "",
+            "naegel": {
+              "art": "glatt",
+              "groesse": "4",
+              "l": 100.0,
+              "bohrung": "ohne",
+              "reihen": 6,
+              "spalten": 4,
+              "abstaende": "regel",
+              "a_1": 40.0,
+              "a_2": 20.0,
+              "a_3": 60.0
             }
           },
           "gekreuzt": {

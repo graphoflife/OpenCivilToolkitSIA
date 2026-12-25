@@ -176,4 +176,5 @@ SAETZE: Dict[str, str] = {
     "Der Durchmesser der Nägel": "Le diamètre des clous",
     "Im Holz": "Dans [Holz:le]",
     "Ob das Holz vorgebohrt ist": "Si [Holz:le] est prépercé",
+    "Wie der Schaft der Nägel ist": "Comment est la tige des clous",
 }

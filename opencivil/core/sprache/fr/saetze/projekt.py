@@ -2849,4 +2849,10 @@ SAETZE: Dict[str, str] = {
     "Nägel": "Clous",
     "Nägel hintereinander": "Clous l’un derrière l’autre",
     "Zugstab mit Lochblechen": "[Stab:Sg] tendue avec [Blech:pl] perforées",
+    "Genagelte Laschen": "[Lasche:Pl] cloués",
+    "Zugstab mit genagelten Laschen": "[Stab:Sg] tendue avec [Lasche:pl] cloués",
+    "Genagelter Balkenstoss": "Aboutage cloué d’une [Balken:sg]",
+    "Eiche mit Rillennägeln": "Chêne avec clous à anneaux",
+    "Dünne Laschen": "[Lasche:Pl] minces",
+    "Laschen zu dünn für die Nägel": "[Lasche:Pl] trop minces pour les clous",
 }

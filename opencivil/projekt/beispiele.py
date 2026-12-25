@@ -278,6 +278,11 @@ def beispiel() -> Projekt:
     # reissen die Blöcke mit den Nägeln aus.
     lochblech = projekt.verbindung(T("Zugstab mit Lochblechen"), art="lochblech", holz=stab.holz)
     lochblech.kombination("GZT", V=0.0, N=30.0)
+    # Und ein Zugstab 100 × 200, mit genagelten Laschen von 40 mm gestossen --
+    # grün; am knappsten reisst der Block mit den Nägeln aus.
+    genagelt = projekt.verbindung(T("Zugstab mit genagelten Laschen"), art="nagelstoss", holz=stab.holz,
+                                  holz_2=stab.holz)
+    genagelt.kombination("GZT", V=0.0, N=30.0)
 
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei

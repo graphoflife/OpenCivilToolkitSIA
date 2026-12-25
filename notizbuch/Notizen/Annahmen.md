@@ -1900,6 +1900,15 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     aufgerundet, die übrigen auf 5 mm.
   - **Beide Nägel einer Stelle** tragen gleich viel, und jedes Blech bekommt die
     Hälfte.
+- Die genagelten Laschen, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Der Block, der ausreisst,** ist gerechnet wie bei den Lochblechen, in der Lasche
+    einer, im Stab auf jeder Seite einer. Der Anhang A der EN 1995-1-1 gilt für Bleche;
+    zwischen gleichen Hölzern drückt ein Nagel aber gleich tief wie hinter einem
+    dünnen Blech.
+  - **Die Durchmesser** ⌀ 2.8 bis ⌀ 6 sind die üblichen; welche Längen es gibt, weiss die
+    App nicht.
+  - **Haben Stab und Laschen verschiedene Rohdichten,** zählt vorgebohrt die kleinere.
+  - **Die Laschen biegt der Zug** wie beim Laschenstoss: er greift an der Fuge an.
 - Der Stützenfuss, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Welche Fläche drückt:** Flansche und Steg, ringsum um
     c = t · √(f_yd / (3 · f)) breiter, höchstens bis an den Rand der Platte.

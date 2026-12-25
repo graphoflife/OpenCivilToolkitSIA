@@ -36,7 +36,7 @@ from opencivil.core.wert import Wert
 from opencivil.verbindungen.bausteine import Holzanschluss
 from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.mittel.nagel import (
-    F_UK, REFERENZ_VORBOHREN, ROHDICHTE_BIS, Nageltrag, lochleibung, nageltrag_schreiben,
+    F_UK, REFERENZ_VORBOHREN, ROHDICHTE_BIS, TIEFE_VOLL, Nageltrag, lochleibung, nageltrag_schreiben,
 )
 from opencivil.verbindungen.mittel.stabduebel import REFERENZ_FLIESSMOMENT, TABELLE_18, Wandwerte
 from opencivil.verbindungen.nachweise import Ausnuetzung
@@ -71,11 +71,14 @@ class Nageltragfaehigkeit(Stabduebeltrag):
     @staticmethod
     def widerstand(e: Eingaben, p: Protokoll, w: Zwischenwerte, trag: Nageltrag, eta: Wert,
                    werte: Sequence[Wandwerte]) -> Wert:
-        return nageltrag_schreiben(p, w, trag, d=e["d"], l=e["l"], t=e["t"], werte=werte[0], eta=eta)
+        return nageltrag_schreiben(p, w, trag, d=e["d"], l=e["l"], waende=werte, eta=eta,
+                                   t=e["t" if trag.lagen.bleche else "t_L"])
 
     @staticmethod
     def grund(trag: Any) -> str:
         return (T("Die Nägel stecken tief genug für den vollen Widerstand.") if trag.duktil else
+                T("Die Laschen sind dünner als 9 Durchmesser, darum tragen die Nägel weniger.")
+                if trag.k_tief < trag.tief / TIEFE_VOLL - 1e-9 else
                 T("Die Nägel stecken weniger als 9 Durchmesser tief und tragen darum weniger."))
 
 
@@ -86,6 +89,8 @@ class GenageltesHolz(HolzImAnschluss):
                s: Schnittkraefte, eta: Wert) -> Optional[Ausnuetzung]:
         """Je Seite ein Block, so tief, wie der Nagel drückt -- ``None``: nichts hält ihn."""
         bild, d = holz.bild, holz.stift.d
+        zwei = holz.seiten == 2
+        mal = r"2 \cdot " if zwei else ""
         t_ef = self._tiefe(e, p, w, holz)
         netto = (bild.reihen - 1) * (bild.p_1 - d)
         b_n = w.laenge("b_n", "b_n", netto)
@@ -97,9 +102,10 @@ class GenageltesHolz(HolzImAnschluss):
         if netto > 0.0:
             f = e[f"f_t_0_d_{holz.rolle}"]
             R = w.kraft("R_t", "R_{t,d}",
-                        2.0 * eta.groesse.si * f.groesse.si * netto * t_ef.groesse.si)
-            p.formel(R, r"2 \cdot @e \cdot @f \cdot @b \cdot @t", {"e": eta, "f": f, "b": b_n, "t": t_ef},
-                     titel=T("Beide Blöcke halten hinten auf Zug"), referenz="nach Vorgabe",
+                        holz.seiten * eta.groesse.si * f.groesse.si * netto * t_ef.groesse.si)
+            p.formel(R, mal + r"@e \cdot @f \cdot @b \cdot @t", {"e": eta, "f": f, "b": b_n, "t": t_ef},
+                     titel=(T("Beide Blöcke halten hinten auf Zug") if zwei else
+                            T("Der Block hält hinten auf Zug, zwischen den Reihen")), referenz="nach Vorgabe",
                      name="Ausreissen genagelter Blöcke, auf Zug")
             widerstaende.append(R)
         laenge = holz.a_3 + bild.breite
@@ -112,9 +118,9 @@ class GenageltesHolz(HolzImAnschluss):
                       **({"m": e["spalten"], "a": e["a_1"]} if bild.spalten > 1 else {})},
                      titel=T("Seine Länge bis zum Hirnholz, neben den Nägeln"),
                      name="Länge des Blocks an Nägeln")
-            R = w.kraft("R_v", "R_{v,d}", 2.0 * eta.groesse.si * k * f.groesse.si * l_n.groesse.si
+            R = w.kraft("R_v", "R_{v,d}", holz.seiten * eta.groesse.si * k * f.groesse.si * l_n.groesse.si
                         * (netto + 2.0 * t_ef.groesse.si))
-            p.formel(R, rf"2 \cdot @e \cdot {k} \cdot @f \cdot @l \cdot \left(@b + 2 \cdot @t\right)",
+            p.formel(R, mal + rf"@e \cdot {k} \cdot @f \cdot @l \cdot \left(@b + 2 \cdot @t\right)",
                      {"e": eta, "f": f, "l": l_n, "b": b_n, "t": t_ef},
                      titel=T("Oder auf Abscheren, am Boden und an beiden Flanken"),
                      referenz=REFERENZ_FLANKE[holz.brettschicht],
@@ -125,7 +131,8 @@ class GenageltesHolz(HolzImAnschluss):
         if not widerstaende:
             return None
         N = w.kraft("N_b", "N_{Ed}", s.N)
-        return Ausnuetzung(T("die Blöcke mit den Nägeln, die ausreissen"),
+        return Ausnuetzung(T("die Blöcke mit den Nägeln, die ausreissen") if zwei else
+                           T("der Block mit den Nägeln, der ausreisst"),
                            Vergleich(N, max(widerstaende, key=lambda r: r.groesse.si)))
 
     @staticmethod
@@ -148,12 +155,13 @@ class GenageltesHolz(HolzImAnschluss):
         p.formel(M_u, r"0.3 \cdot @f \cdot \left(@d\right)^{2.6}", {"f": e["f_uk"], "d": e["d"]},
                  empirisch={"f": N_PRO_MM2, "d": MM}, titel=T("Fliessmoment des Stifts"),
                  referenz=REFERENZ_FLIESSMOMENT, name="Fliessmoment eines Stabdübels")
-        s = w.laenge("s", "s", holz.eindringung)
+        s = w.laenge("s", "s", holz.eindringung) if holz.seiten == 2 else e["t_L"]
         t_ef = w.laenge("t_ef", "t_{ef}", min(TIEFE_TEIL * holz.eindringung,
                                               TIEFE_STAHL * math.sqrt(M_si / (f_si * d)) * 1e-3))
         p.formel(t_ef, r"\min\left(0.4 \cdot @s;\ 1.16 \cdot \sqrt{\frac{@M}{@f \cdot @d}}\right)",
                  {"s": s, "M": M_u, "f": f_h, "d": e["d"]},
-                 titel=T("So tief reicht der Block, der auf jeder Seite ausreisst"),
+                 titel=(T("So tief reicht der Block, der auf jeder Seite ausreisst") if holz.seiten == 2 else
+                        T("So tief reicht der Block, der ausreisst")),
                  referenz="nach Vorgabe", name="Tiefe des Blocks an Nägeln")
         return t_ef
 

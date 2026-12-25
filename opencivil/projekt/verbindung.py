@@ -51,7 +51,7 @@ from opencivil.projekt.verbindung_beton import BetonierfugeEintrag, Bewehrungsan
 from opencivil.projekt.verbindung_fuss import EinspannungEintrag, StuetzenfussEintrag
 from opencivil.projekt.verbindung_holz_beton import HolzstuetzeEintrag, SchwelleBetonEintrag
 from opencivil.projekt.verbindung_holz import (
-    AussenblecheEintrag, GekreuztEintrag, HolzauflagerEintrag, LaschenstossEintrag, LochblechEintrag, SchlitzblechEintrag,
+    AussenblecheEintrag, GekreuztEintrag, HolzauflagerEintrag, LaschenstossEintrag, LochblechEintrag, NagelstossEintrag, SchlitzblechEintrag,
     SchwelleEintrag, VersatzEintrag, VollgewindeEintrag,
 )
 from opencivil.projekt.verbindung_stahl import (
@@ -412,6 +412,7 @@ class VerbindungEintrag(BauteilEintrag):
     aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T("Bleche aussen"))
     lochblech: LochblechEintrag = teil(LochblechEintrag, heisst=T("Lochbleche"))
     laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T("Laschenstoss"))
+    nagelstoss: NagelstossEintrag = teil(NagelstossEintrag, heisst=T("Genagelte Laschen"))
     gekreuzt: GekreuztEintrag = teil(GekreuztEintrag, heisst=T("Gekreuzte Hölzer"))
     schwelle: SchwelleEintrag = teil(SchwelleEintrag, heisst=T("Stütze auf Schwelle"))
     holzauflager: HolzauflagerEintrag = teil(HolzauflagerEintrag, heisst=T("Trägerauflager"))

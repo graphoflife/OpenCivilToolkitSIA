@@ -175,6 +175,11 @@ export const ZEICHEN = {
     pfade: ['M2 8.5h20v7H2z M12 8.5v7', 'M5 4.5h14v4H5z M5 15.5h14v4H5z',
       'M8 2.5v19 M16 2.5v19'],
   },
+  // Dasselbe genagelt: von oben und unten Nägel, die im Stab stecken bleiben.
+  'vb-art-nagelstoss': {
+    pfade: ['M2 8.5h20v7H2z M12 8.5v7', 'M5 4.5h14v4H5z M5 15.5h14v4H5z',
+      'M7 4.5v6 M9.5 4.5v6 M14.5 4.5v6 M17 4.5v6 M7 19.5v-6 M9.5 19.5v-6 M14.5 19.5v-6 M17 19.5v-6'],
+  },
   // Das Holz von der Stirn zwischen zwei Laschen, der Bolzen durch alle drei.
   'vb-laschen': {
     pfade: ['M8.5 4h7v16h-7z', 'M4 4h4.5v16H4z M15.5 4H20v16h-4.5z', 'M1.5 12h21'],

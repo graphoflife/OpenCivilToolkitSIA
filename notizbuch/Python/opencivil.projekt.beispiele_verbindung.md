@@ -1,5 +1,5 @@
 ---
-erzeugt: d0619a8c5074
+erzeugt: 4c2b1c3b54c9
 art: modul
 tags: [modul]
 ---
@@ -182,6 +182,17 @@ def _lochbleche(p: Projekt, eiche: str) -> None
 Ein Balken zwischen Lochblechen, deren Nägel fast bis zum Rand reichen.
 Derselbe in Eiche: ohne Vorbohrung geht es nicht, vorgebohrt schon. Und
 kurze Nägel in einem dünnen Blech unter Zug, schräg belastet.
+
+### _nagelstoesse
+
+```python
+def _nagelstoesse(p: Projekt, fichte: str, eiche: str) -> None
+```
+
+Ein gestossener Balken, dessen Nägel fast über die ganze Höhe reichen. Ein
+Zugstab aus Eiche, vorgebohrt, mit Rillennägeln in feuchtem Holz. Laschen,
+die dünner sind als 9 Durchmesser: die Nägel tragen weniger. Und eine
+unter der Mindestdicke: so geht es nicht.
 
 ### _stuetzenfuesse
 

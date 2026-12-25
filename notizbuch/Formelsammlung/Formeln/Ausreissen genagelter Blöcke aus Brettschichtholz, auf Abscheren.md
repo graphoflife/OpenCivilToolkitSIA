@@ -1,5 +1,5 @@
 ---
-erzeugt: 64315bcc892d
+erzeugt: 2b052973e15f
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 4.2.6, (27)"
@@ -11,6 +11,12 @@ normstelle: "SIA 265:2012, 4.2.6, (27)"
 
 $$
 R_{v,d} = 2 \cdot \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right)
+$$
+
+*In der Herleitung: «Oder auf Abscheren, am Boden und an beiden Flanken»*
+
+$$
+R_{v,d} = \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right)
 $$
 
 ## Grössen
@@ -32,6 +38,16 @@ $$
   R_{v,d} &= 2 \cdot \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right) \\
   &= 2 \cdot 1 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 166\,\mathrm{mm} \cdot \left(64\,\mathrm{mm} + 2 \cdot 10.4\,\mathrm{mm}\right) \\
   &= 40.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+\begin{aligned}
+  R_{v,d} &= \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right) \\
+  &= 1 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 166\,\mathrm{mm} \cdot \left(80\,\mathrm{mm} + 2 \cdot 10.4\,\mathrm{mm}\right) \\
+  &= 24.1\,\mathrm{kN}
 \end{aligned}
 $$
 

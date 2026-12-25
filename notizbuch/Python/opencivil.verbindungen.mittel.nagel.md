@@ -1,15 +1,15 @@
 ---
-erzeugt: 5b0010ac1002
+erzeugt: 711294e7d881
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/verbindungen/mittel/nagel.py
-> Rillennägel im Holz, durch ein Blech geschlagen.
+> Nägel im Holz, durch ein Blech oder eine Lasche geschlagen.
 > Paket [[opencivil.verbindungen.mittel]] · [Quelltext](../../opencivil/verbindungen/mittel/nagel.py)
 
 ## VERANTWORTUNG
 
-Durchmesser, Abstände und Widerstand eines Rillennagels rechtwinklig zu seiner
+Durchmesser, Abstände und Widerstand eines Nagels rechtwinklig zu seiner
 Achse, nach SIA 265:2012, 6.4: ohne Vorbohrung (Tabellen 22 bis 25) und mit
 (Tabellen 27 bis 29). [[opencivil.verbindungen.mittel.nagel#Nageltrag|Nageltrag]] rechnet, [[opencivil.verbindungen.mittel.nagel#nageltrag_schreiben|nageltrag_schreiben]]
 schreibt dasselbe in die Herleitung.
@@ -17,9 +17,9 @@ schreibt dasselbe in die Herleitung.
 
 ## EINE STELLE, ZWEI NÄGEL
 
-Ein Holz zwischen zwei Blechen hat an jeder Stelle des Bilds von beiden Seiten
-je einen Nagel, der einmal abschert. Sie zählen zusammen, und jedes Blech
-bekommt die Hälfte. Das geht nur, wo sich die Nägel nicht nahe kommen: von der
+Ein Holz zwischen zwei Blechen oder Laschen hat an jeder Stelle des Bilds von
+beiden Seiten je einen Nagel, der einmal abschert. Sie zählen zusammen, und jedes
+Blech bekommt die Hälfte. Das geht nur, wo sich die Nägel nicht nahe kommen: von der
 Spitze bis zur anderen Seite mehr als fünf Durchmesser (6.4.2.1.3).
 
 
@@ -27,7 +27,9 @@ Spitze bis zur anderen Seite mehr als fünf Durchmesser (6.4.2.1.3).
 
 Voll trägt ein Nagel ab 9 Durchmessern, bis 6 hinunter im Verhältnis weniger,
 darunter nichts. Längs der Faser steigt der Widerstand bis 12 Durchmesser
-weiter, wenn das Blech dick genug ist (Fussnote 3 der Tabellen).
+weiter, wenn das Blech dick genug ist (Fussnote 3 der Tabellen). Auch eine Lasche
+trägt erst ab 9 Durchmessern Dicke voll (Tabellen 23 und 28); sind Tiefe und
+Dicke zu klein, zählt das kleinere Verhältnis.
 
 
 ## DAS LOCH IM HOLZ
@@ -63,6 +65,43 @@ def d(self) -> float
 
 In mm.
 
+### Drahtgroesse
+
+```python
+class Drahtgroesse(Wahl)
+```
+
+Der Durchmesser eines Nagels von Holz zu Holz – die üblichen (nach Vorgabe, nicht nachgeschlagen).
+
+- `D28 = ('2.8', '⌀2.8')`
+- `D31 = ('3.1', '⌀3.1')`
+- `D35 = ('3.5', '⌀3.5')`
+- `D40 = ('4', '⌀4')`
+- `D45 = ('4.5', '⌀4.5')`
+- `D50 = ('5', '⌀5')`
+- `D55 = ('5.5', '⌀5.5')`
+- `D60 = ('6', '⌀6')`
+
+#### Drahtgroesse.d
+
+```python
+@property
+def d(self) -> float
+```
+
+In mm.
+
+### Nagelart
+
+```python
+class Nagelart(Wahl)
+```
+
+Wie der Schaft eines Nagels ist.
+
+- `GLATT = ('glatt', T('Glatt'), T('Der gewöhnliche Nagel'))`
+- `RILLEN = ('rillen', T('Mit Rillen'), T('Hält besser: trägt längs der Faser etw…`
+
 ### Bohrung
 
 ```python
@@ -97,6 +136,21 @@ Wo der Widerstand eines Nagels steht.
 def abstandstabelle(self) -> str
 ```
 
+#### Bohrung.dickentabelle
+
+```python
+@property
+def dickentabelle(self) -> str
+```
+
+#### Bohrung.mindestdicke
+
+```python
+def mindestdicke(self, d: float) -> float
+```
+
+Wie dick jedes der Hölzer mindestens ist, in mm.
+
 ### mindestabstaende
 
 ```python
@@ -109,12 +163,12 @@ Die Mindestabstände in mm, für `d` und die `dicke` des Holzes in mm –
 ### regelabstaende
 
 ```python
-def regelabstaende(d: float, bohrung: Bohrung) -> Holzabstaende
+def regelabstaende(d: float, bohrung: Bohrung, raster: float=RASTER) -> Holzabstaende
 ```
 
 Womit gerechnet wird, wo niemand eigene Abstände wählt, in mm: die
-Mindestabstände, untereinander auf das übliche Lochraster und zum Rand auf
-5 mm aufgerundet (nach Vorgabe, nicht nachgeschlagen).
+Mindestabstände, untereinander auf das Lochraster und zum Rand auf 5 mm
+aufgerundet (nach Vorgabe, nicht nachgeschlagen).
 
 ### Nagel
 
@@ -123,12 +177,13 @@ Mindestabstände, untereinander auf das übliche Lochraster und zum Rand auf
 class Nagel
 ```
 
-Ein Rillennagel, wie er gewählt ist, in m.
+Ein Nagel, wie er gewählt ist, in m.
 
-- `groesse: Nagelgroesse`
+- `groesse: 'Nagelgroesse | Drahtgroesse'`
 - `l: float`
-- `d_0: float` – Das Loch im Blech.
+- `d_0: float` – Das Loch im Blech – ohne Blech sein eigener Durchmesser.
 - `bohrung: Bohrung`
+- `art: Nagelart = Nagelart.RILLEN`
 
 #### Nagel.name
 
@@ -170,7 +225,7 @@ Was eine Zeile der Tabellen 22 und 27 vor d^1.7 stellt.
 
 - `laengs: float`
 - `quer: float`
-- `mehr: float` – Längs der Faser bei 12 Durchmessern Einschlagtiefe.
+- `mehr: float = math.nan` – Längs der Faser bei 12 Durchmessern Einschlagtiefe – nur mit einem Blech.
 
 ### Nagellagen
 
@@ -193,6 +248,43 @@ Ein Holz der Dicke `dicke` zwischen zwei Blechen, von jeder Seite genagelt, m.
 def trag(self) -> 'type[Nageltrag]'
 ```
 
+#### Nagellagen.davor
+
+```python
+@property
+def davor(self) -> float
+```
+
+Was ein Nagel durchquert, bis er im Holz steckt.
+
+### Nagellaschen
+
+```python
+@dataclass(frozen=True)
+class Nagellaschen
+```
+
+Ein Holz der Dicke `t_2` zwischen zwei Laschen aus Holz von `t_1`, von jeder Seite genagelt, m.
+
+- `t_1: float`
+- `t_2: float`
+- `bleche: ClassVar[int] = 0`
+- `fugen: ClassVar[int] = 2`
+
+#### Nagellaschen.trag
+
+```python
+@property
+def trag(self) -> 'type[Nageltrag]'
+```
+
+#### Nagellaschen.davor
+
+```python
+@property
+def davor(self) -> float
+```
+
 ### Nageltrag
 
 ```python
@@ -203,7 +295,7 @@ class Nageltrag
 Was die beiden Nägel einer Stelle zusammen tragen, für η_w = η_t = 1, in mm und N.
 
 - `stift: Nagel`
-- `lagen: Nagellagen`
+- `lagen: 'Nagellagen | Nagellaschen'`
 - `waende: Tuple[Lochwand, ...]`
 - `ohne_formel: ClassVar[bool] = False`
 
@@ -232,6 +324,13 @@ def tief(self) -> float
 
 Dasselbe in Durchmessern.
 
+#### Nageltrag.beiwerte
+
+```python
+@property
+def beiwerte(self) -> Beiwerte
+```
+
 #### Nageltrag.mehr
 
 ```python
@@ -256,6 +355,15 @@ def grundwert(self) -> float
 ```
 
 Was die Beiwerte zu Kräften macht: d^1.7, mit Vorbohrung mal √ρ_k.
+
+#### Nageltrag.leichter
+
+```python
+@property
+def leichter(self) -> int
+```
+
+Welches der Hölzer die kleinere Rohdichte hat: sie zählt.
 
 #### Nageltrag.R_0
 
@@ -303,7 +411,7 @@ def k_red(self) -> float
 def duktil(self) -> bool
 ```
 
-Ob er tief genug steckt.
+Ob er voll trägt.
 
 #### Nageltrag.R
 
@@ -314,21 +422,61 @@ def R(self) -> float
 
 Der Widerstand beider Nägel einer Stelle, N.
 
+### Laschennageltrag
+
+```python
+@dataclass(frozen=True)
+class Laschennageltrag(Nageltrag)
+```
+
+Dasselbe durch zwei Laschen aus Holz – `waende`: die Lasche und das Holz dazwischen.
+
+#### Laschennageltrag.beiwerte
+
+```python
+@property
+def beiwerte(self) -> Beiwerte
+```
+
+#### Laschennageltrag.mehr
+
+```python
+@property
+def mehr(self) -> bool
+```
+
+#### Laschennageltrag.k_dicke
+
+```python
+@property
+def k_dicke(self) -> float
+```
+
+Was bei einer dünnen Lasche bleibt.
+
+#### Laschennageltrag.k_tief
+
+```python
+@property
+def k_tief(self) -> float
+```
+
 ### nageltrag_schreiben
 
 ```python
-def nageltrag_schreiben(p: Protokoll, w: Zwischenwerte, n: Nageltrag, *, d: Wert, l: Wert, t: Wert, werte: Wandwerte, eta: Wert) -> Wert
+def nageltrag_schreiben(p: Protokoll, w: Zwischenwerte, n: Nageltrag, *, d: Wert, l: Wert, t: Wert, waende: Sequence[Wandwerte], eta: Wert) -> Wert
 ```
 
-Der Widerstand der Nägel einer Stelle mit seiner Herleitung, mit dem Beiwert `eta` des Holzes.
+Der Widerstand der Nägel einer Stelle mit seiner Herleitung, mit dem Beiwert
+`eta` des Holzes; `t` ist, was ein Nagel vorher durchquert.
 
 ### verschiebungsmodul
 
 ```python
-def verschiebungsmodul(d: float) -> float
+def verschiebungsmodul(d: float, blech: bool=True) -> float
 ```
 
-K_ser längs der Faser je Nagel und Fuge, Stahl–Holz ohne Vorbohrung, N/mm (Tabelle 25); `d` in mm.
+K_ser längs der Faser je Nagel und Fuge, ohne Vorbohrung, N/mm; `d` in mm.
 
 ### lochleibung
 
@@ -345,6 +493,7 @@ f_h,k längs der Faser, N/mm² (Tabelle 18), `d` in mm.
 - `REFERENZ_VERBINDUNG = 'SIA 265:2012, 6.4.1.2, (98)'`
 - `REFERENZ_VORBOHREN = 'SIA 265:2012, 6.4.1.3'`
 - `REFERENZ_UEBERGRIFF = 'SIA 265:2012, 6.4.2.1.3'`
+- `REFERENZ_SCHLUPF = 'SIA 265:2012, 6.4.2.1.4'`
 - `TABELLE_25 = 'SIA 265:2012, 6.4.2.1.5, Tabelle 25'`
 - `F_UK = 600.0` – Zugfestigkeit eines Nagels, mindestens, N/mm² (6.4.1.1).
 - `ROHDICHTE_BIS = 420.0` – Schwereres Holz ist vorzubohren, kg/m³ (6.4.1.3).
@@ -355,6 +504,8 @@ f_h,k längs der Faser, N/mm² (Tabelle 18), `d` in mm.
 - `RAND_KLEIN_AB = 14.0` – Ab dieser Holzdicke darf ein Rand, den nichts beansprucht, 5 statt 10 Durchmesser haben, in Durchmessern (Tabelle 24, Fussnote 1).
 - `RASTER = 20.0` – Das übliche Lochraster eines Lochblechs, mm (nach Vorgabe, nicht nachgeschlagen).
 - `STAHL_HOLZ = {Bohrung.OHNE: Beiwerte(132.0, 109.0, 161.0), Bohrung.MIT: Beiwerte(6…` – Ein Rillennagel, der ein Blech am Holz hält: ohne Vorbohrung, und mit – dort noch mal √ρ_k.
+- `HOLZ_HOLZ = {(Nagelart.GLATT, Bohrung.OHNE): Beiwerte(92.0, 92.0), (Nagelart.RILL…` – Dasselbe von Holz zu Holz.
+- `VERSCHIEBUNG = {True: 120.0, False: 60.0}` – Der Beiwert des Verschiebungsmoduls ohne Vorbohrung, je ob ein Blech dabei ist (Tabelle 25).
 
 ## Braucht
 
@@ -368,7 +519,9 @@ f_h,k längs der Faser, N/mm² (Tabelle 18), `d` in mm.
 ## Gebraucht von
 
 - [[opencivil.projekt.verbindung_holz]]
+- [[opencivil.verbindungen.arten.genagelt]]
 - [[opencivil.verbindungen.arten.lochblech]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.web.verbindungsdaten]]
 

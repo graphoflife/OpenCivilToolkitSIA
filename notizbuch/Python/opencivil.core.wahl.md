@@ -1,5 +1,5 @@
 ---
-erzeugt: 17c2ccc1d7fe
+erzeugt: 4ad427fcea88
 art: modul
 tags: [modul]
 ---
@@ -142,6 +142,7 @@ einmal.
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.lochblech]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.schlitzblech]]

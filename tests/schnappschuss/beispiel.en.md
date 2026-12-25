@@ -1,6 +1,6 @@
 # Beispiel
 
-811 calculations carried out, 984 values determined.
+828 calculations carried out, 1000 values determined.
 
 ## Derivation
 
@@ -13647,6 +13647,374 @@ $$
 \alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{100\,\mathrm{N}/\mathrm{mm}^{2}} = 3.38 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Nailed splice plates: Tension member with nailed splice plates
+
+**Length of a nail**
+
+$$
+l = 100\,\mathrm{mm}
+$$
+
+**Rows one above the other**
+
+$$
+n_1 = 6
+$$
+
+**One behind the other, parallel to the grain**
+
+$$
+n_2 = 4
+$$
+
+**Spacing between them, parallel to the grain** *(SIA 265:2012, 6.4.2.1.3, table 24)*
+
+$$
+a_1 = 40\,\mathrm{mm}
+$$
+
+**Spacing of the rows perpendicular to the grain** *(SIA 265:2012, 6.4.2.1.3, table 24)*
+
+$$
+a_2 = 20\,\mathrm{mm}
+$$
+
+**From the foremost dowels to the end grain** *(SIA 265:2012, 6.4.2.1.3, table 24)*
+
+$$
+a_3 = 60\,\mathrm{mm}
+$$
+
+**Width of the timber**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Depth of the timber**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**From the middle of the splice to the end grain**
+
+$$
+u = 0\,\mathrm{mm}
+$$
+
+**Thickness of one splice plate**
+
+$$
+t_L = 40\,\mathrm{mm}
+$$
+
+**Diameter of the fasteners**
+
+$$
+d = 4\,\mathrm{mm}
+$$
+
+**Coefficient for the moisture content of timber** *(SIA 265:2012, 3.2.1.3, table 4)*
+
+$$
+\eta_w = 1
+$$
+
+**Tensile strength of the nails, at least** *(SIA 265:2012, 6.4.1.1)*
+
+$$
+f_{u,k} = 600\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Shape
+
+GL24h, 100 × 200 mm, between two splice plates of GL24h, 40 mm thick. Through each splice plate go 24 smooth nails 4.0 × 100 on each side of the splice.
+
+The displacement is increased by the slip, about 0.5 to 1 mm (SIA 265:2012, 6.4.2.1.4).
+
+**Lever arm from the middle of the splice to the nails** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+z = u + a_3 + \frac{\left(n_2 - 1\right) \cdot a_1}{2} = 0\,\mathrm{mm} + 60\,\mathrm{mm} + \frac{\left(4 - 1\right) \cdot 40\,\mathrm{mm}}{2} = 120\,\mathrm{mm}
+$$
+
+> **Assumption:** The nails are driven without predrilling, at right angles to the grain, and have a tensile strength of at least 600 N/mm² (SIA 265:2012, 6.4.1.1). That the members press against each other does not count.
+
+**Slip modulus per nail and joint, parallel to the grain** *(SIA 265:2012, 6.4.2.1.5, table 25)*
+
+$$
+K_{ser,1} = 60 \cdot \left(d\right)^{1.7} = 60 \cdot \left(4\right)^{1.7} = 633\,\mathrm{N}/\mathrm{mm} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Of one side, with the moisture of the timber – the whole splice is half as stiff** *(SIA 265:2012, 6.4.2.1.5, table 25)*
+
+$$
+K_{ser} = \eta_{w} \cdot n \cdot p \cdot K_{ser,1} = 1 \cdot 24 \cdot 2 \cdot 633\,\mathrm{N}/\mathrm{mm} = 30.4\,\mathrm{MN}/\mathrm{m}
+$$
+
+#### Not verified
+
+Flexural buckling of the splice plates in compression.
+
+The timber beside the connection, including its flexural buckling and lateral-torsional buckling.
+
+In a truss calculated with hinges, the reduction for the bending of the members (SIA 265:2012, 5.3.6.2.2).
+
+Fatigue, earthquake and fire.
+
+### Nails in the timber
+
+#### Nails in the timber – GZT
+
+**Component along the member, from N and M** *(by default)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{30\,\mathrm{kN}}{24} + \frac{0\,\mathrm{kNm} \cdot 50\,\mathrm{mm}}{76000\,\mathrm{mm}^{2}} = 1.25\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(by default)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{24} + \frac{0\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{76000\,\mathrm{mm}^{2}} = 0\,\mathrm{kN}
+$$
+
+**Force at the most utilised position, for two nails**
+
+$$
+F_{Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(1.25\,\mathrm{kN}\right)^{2} + \left(0\,\mathrm{kN}\right)^{2}} = 1.25\,\mathrm{kN}
+$$
+
+**This is how deep a nail goes into the timber**
+
+$$
+s = l - t_L = 100\,\mathrm{mm} - 40\,\mathrm{mm} = 60\,\mathrm{mm}
+$$
+
+**The same in every direction to the grain** *(SIA 265:2012, 6.4.2.1.1, table 22)*
+
+$$
+R_{0,d} = 92 \cdot \left(d\right)^{1.7} = 92 \cdot \left(4\right)^{1.7} = 971\,\mathrm{N} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Several one behind the other each carry less** *(SIA 265:2012, 6.1.4.2, (86))*
+
+$$
+\begin{aligned}
+  k_{red} &= \min\left(1;\ n^{-0.1} \cdot \sqrt[4]{\frac{a_1}{10 \cdot d}} \cdot \frac{90^{\circ} - \alpha}{90^{\circ}} + \frac{\alpha}{90^{\circ}}\right) \\
+  &= \min\left(1;\ 4^{-0.1} \cdot \sqrt[4]{\frac{40\,\mathrm{mm}}{10 \cdot 4\,\mathrm{mm}}} \cdot \frac{90^{\circ} - 0{}^{\circ}}{90^{\circ}} + \frac{0{}^{\circ}}{90^{\circ}}\right) \\
+  &= 0.871
+\end{aligned}
+$$
+
+**Resistance of one position: two nails, one from each side** *(SIA 265:2012, 6.4.1.2, (98))*
+
+$$
+R_d = 2 \cdot \eta_w \cdot k_{red} \cdot R_{0,d} = 2 \cdot 1 \cdot 0.871 \cdot 971\,\mathrm{N} = 1.69\,\mathrm{kN}
+$$
+
+**Force against resistance of one position**
+
+$$
+F_{Ed} = 1.25\,\mathrm{kN} \quad \le \quad R_d = 1.69\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fh,\text{GZT}} = \frac{R_d}{F_{Ed}} = \frac{1.69\,\mathrm{kN}}{1.25\,\mathrm{kN}} = 1.35 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Timber in the connection
+
+#### Timber in the connection – GZT
+
+##### One splice plate
+
+**Cross-section: nails up to 5 mm without predrilling do not weaken it** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot h = 40\,\mathrm{mm} \cdot 200\,\mathrm{mm} = 8000\,\mathrm{mm}^{2}
+$$
+
+**Tensile resistance of the net cross-section** *(SIA 265:2012, 4.2.4.1, (21))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 8000\,\mathrm{mm}^{2} = 96\,\mathrm{kN}
+$$
+
+**The force acts at the interface: that bends the timber sideways** *(SIA 265:2012, 6.1.1.10)*
+
+$$
+M_{q,Ed} = N_{Ed} \cdot \frac{b}{2} = 15\,\mathrm{kN} \cdot \frac{40\,\mathrm{mm}}{2} = 0.3\,\mathrm{kNm}
+$$
+
+**Bending resistance of the net cross-section, sideways** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+M_{q,Rd} = \eta_w \cdot f_{m,d} \cdot \frac{b \cdot A_{net}}{6} = 1 \cdot 16\,\mathrm{N}/\mathrm{mm}^{2} \cdot \frac{40\,\mathrm{mm} \cdot 8000\,\mathrm{mm}^{2}}{6} = 0.85\,\mathrm{kNm}
+$$
+
+**Both together, linearly**
+
+$$
+\eta_{net} = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{q,Ed}}{M_{q,Rd}} = \frac{15\,\mathrm{kN}}{96\,\mathrm{kN}} + \frac{0.3\,\mathrm{kNm}}{0.85\,\mathrm{kNm}} = 0.508
+$$
+
+**Embedment strength parallel to the grain, not predrilled** *(SIA 265:2012, 6.1.4.3, table 18)*
+
+$$
+\begin{aligned}
+  f_{h,k} &= 0.082 \cdot \left(d\right)^{-0.3} \cdot \rho_k \\
+  &= 0.082 \cdot \left(4\right)^{-0.3} \cdot 380 \\
+  &= 20.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Yield moment of the fastener** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 600 \cdot \left(4\right)^{2.6} \\
+  &= 6617\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**This is how deep the block goes that tears out** *(by default)*
+
+$$
+\begin{aligned}
+  t_{ef} &= \min\left(0.4 \cdot t_L;\ 1.16 \cdot \sqrt{\frac{M_{u,k}}{f_{h,k} \cdot d}}\right) \\
+  &= \min\left(0.4 \cdot 40\,\mathrm{mm};\ 1.16 \cdot \sqrt{\frac{6617\,\mathrm{Nmm}}{20.6\,\mathrm{N}/\mathrm{mm}^{2} \cdot 4\,\mathrm{mm}}}\right) \\
+  &= 10.4\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Its width, beside the nails**
+
+$$
+b_n = \left(n_1 - 1\right) \cdot \left(a_2 - d\right) = \left(6 - 1\right) \cdot \left(20\,\mathrm{mm} - 4\,\mathrm{mm}\right) = 80\,\mathrm{mm}
+$$
+
+**The block holds at the back in tension, between the rows** *(by default)*
+
+$$
+R_{t,d} = \eta_w \cdot f_{t,0,d} \cdot b_n \cdot t_{ef} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 80\,\mathrm{mm} \cdot 10.4\,\mathrm{mm} = 10\,\mathrm{kN}
+$$
+
+**Its length up to the end grain, beside the nails**
+
+$$
+\begin{aligned}
+  l_n &= a_3 + \left(n_2 - 1\right) \cdot a_1 - \left(n_2 - 0.5\right) \cdot d \\
+  &= 60\,\mathrm{mm} + \left(4 - 1\right) \cdot 40\,\mathrm{mm} - \left(4 - 0.5\right) \cdot 4\,\mathrm{mm} \\
+  &= 166\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Or in shear, at the bottom and on both sides** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right) \\
+  &= 1 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 166\,\mathrm{mm} \cdot \left(80\,\mathrm{mm} + 2 \cdot 10.4\,\mathrm{mm}\right) \\
+  &= 24.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### The member
+
+**Cross-section: nails up to 5 mm without predrilling do not weaken it** *(SIA 265:2012, 6.1.1.8)*
+
+$$
+A_{net} = b \cdot h = 100\,\mathrm{mm} \cdot 200\,\mathrm{mm} = 20000\,\mathrm{mm}^{2}
+$$
+
+**Tensile resistance of the net cross-section** *(SIA 265:2012, 4.2.1.1, (6))*
+
+$$
+N_{Rd} = \eta_w \cdot f_{t,0,d} \cdot A_{net} = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 20000\,\mathrm{mm}^{2} = 240\,\mathrm{kN}
+$$
+
+**Embedment strength parallel to the grain, not predrilled** *(SIA 265:2012, 6.1.4.3, table 18)*
+
+$$
+\begin{aligned}
+  f_{h,k} &= 0.082 \cdot \left(d\right)^{-0.3} \cdot \rho_k \\
+  &= 0.082 \cdot \left(4\right)^{-0.3} \cdot 380 \\
+  &= 20.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_k\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
+\end{aligned}
+$$
+
+**Yield moment of the fastener** *(SIA 265:2012, 6.1.4.4, (87))*
+
+$$
+\begin{aligned}
+  M_{u,k} &= 0.3 \cdot f_{u,k} \cdot \left(d\right)^{2.6} \\
+  &= 0.3 \cdot 600 \cdot \left(4\right)^{2.6} \\
+  &= 6617\,\mathrm{Nmm} \quad \left(f_{u,k}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**This is how deep the block goes that tears out on each side** *(by default)*
+
+$$
+\begin{aligned}
+  t_{ef} &= \min\left(0.4 \cdot s;\ 1.16 \cdot \sqrt{\frac{M_{u,k}}{f_{h,k} \cdot d}}\right) \\
+  &= \min\left(0.4 \cdot 60\,\mathrm{mm};\ 1.16 \cdot \sqrt{\frac{6617\,\mathrm{Nmm}}{20.6\,\mathrm{N}/\mathrm{mm}^{2} \cdot 4\,\mathrm{mm}}}\right) \\
+  &= 10.4\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Its width, beside the nails**
+
+$$
+b_n = \left(n_1 - 1\right) \cdot \left(a_2 - d\right) = \left(6 - 1\right) \cdot \left(20\,\mathrm{mm} - 4\,\mathrm{mm}\right) = 80\,\mathrm{mm}
+$$
+
+**Both blocks hold at the back in tension** *(by default)*
+
+$$
+R_{t,d} = 2 \cdot \eta_w \cdot f_{t,0,d} \cdot b_n \cdot t_{ef} = 2 \cdot 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 80\,\mathrm{mm} \cdot 10.4\,\mathrm{mm} = 20\,\mathrm{kN}
+$$
+
+**Its length up to the end grain, beside the nails**
+
+$$
+\begin{aligned}
+  l_n &= a_3 + \left(n_2 - 1\right) \cdot a_1 - \left(n_2 - 0.5\right) \cdot d \\
+  &= 60\,\mathrm{mm} + \left(4 - 1\right) \cdot 40\,\mathrm{mm} - \left(4 - 0.5\right) \cdot 4\,\mathrm{mm} \\
+  &= 166\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Or in shear, at the bottom and on both sides** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+\begin{aligned}
+  R_{v,d} &= 2 \cdot \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right) \\
+  &= 2 \cdot 1 \cdot 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 166\,\mathrm{mm} \cdot \left(80\,\mathrm{mm} + 2 \cdot 10.4\,\mathrm{mm}\right) \\
+  &= 48.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Hn,\text{GZT}} = \frac{R_{v,d}}{N_{Ed}} = \frac{24.1\,\mathrm{kN}}{15\,\mathrm{kN}} = 1.61 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Tension perpendicular to the grain in the timber
+
+#### Tension perpendicular to the grain in the timber – GZT
+
+##### One splice plate
+
+##### The member
+
+No action → no verification.
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -21535,6 +21903,12 @@ $$
 K_{ser,1} = 120 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
 $$
 
+**Slip modulus per nail and joint, parallel to the grain** *(SIA 265:2012, 6.4.2.1.5, table 25)*
+
+$$
+K_{ser,1} = 60 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+$$
+
 ### Shearing of the bolts
 
 **Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -21811,6 +22185,18 @@ $$
 
 $$
 R_{v,d} = 2 \cdot \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right)
+$$
+
+**The block holds at the back in tension, between the rows** *(by default)*
+
+$$
+R_{t,d} = \eta_w \cdot f_{t,0,d} \cdot b_n \cdot t_{ef}
+$$
+
+**Or in shear, at the bottom and on both sides** *(SIA 265:2012, 4.2.6, (27))*
+
+$$
+R_{v,d} = \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{ef}\right)
 $$
 
 ### Tension perpendicular to the grain in the timber
@@ -22403,6 +22789,12 @@ $$
 
 $$
 R_d = 2 \cdot \eta_w \cdot k_{red} \cdot R_{0,d}
+$$
+
+**The same in every direction to the grain** *(SIA 265:2012, 6.4.2.1.1, table 22)*
+
+$$
+R_{0,d} = 92 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
 $$
 
 ### Foundation
@@ -24054,6 +24446,28 @@ $$
 
 > **Note:** Tension perpendicular to the grain in the timber – GZT: No action → no verification.
 
+### Tension member with nailed splice plates
+
+**Data for the connection**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad n_1 = 6 \qquad n_2 = 4 \qquad a_1 = 40\,\mathrm{mm} \qquad a_2 = 20\,\mathrm{mm} \qquad a_3 = 60\,\mathrm{mm} \qquad t_L = 40\,\mathrm{mm} \qquad l = 100\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | M in the fasteners [kNm] |
+| :--- | ---: | ---: | ---: |
+| GZT | $0.0$ | $30.0$ | $0.00$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Nails in the timber | GZT | $R_d = 1.69\,\mathrm{kN}$ | $F_{Ed} = 1.25\,\mathrm{kN}$ | $1.35$ |
+| Timber in the connection | GZT | $R_{v,d} = 24.1\,\mathrm{kN}$ | $N_{Ed} = 15.0\,\mathrm{kN}$ | $1.61$ |
+| Tension perpendicular to the grain in the timber | GZT | – | – | – |
+
+> **Note:** Tension perpendicular to the grain in the timber – GZT: No action → no verification.
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -25181,6 +25595,21 @@ All verifications performed are satisfied.
 | One behind the other, parallel to the grain | $n_2$ | $4$ |  | Default |
 | Thickness of a plate | $t$ | $2$ | mm | Default |
 | From the hinge to the end grain | $u$ | $5$ | mm | Default |
+| Spacing between them, parallel to the grain | $a_1$ | $40$ | mm | Default |
+| Spacing of the rows perpendicular to the grain | $a_2$ | $20$ | mm | Default |
+| From the foremost dowels to the end grain | $a_3$ | $60$ | mm | Default |
+| Width of the timber | $b$ | $100$ | mm | Default |
+| Diameter of the fasteners | $d$ | $4$ | mm | Default |
+| Coefficient for the moisture content of timber | $\eta_w$ | $1$ |  | Default |
+| Tensile strength of the nails, at least | $f_{u,k}$ | $600$ | N/mm² | Default |
+| Depth of the timber | $h$ | $200$ | mm | Default |
+| Length of a nail | $l$ | $100$ | mm | Default |
+| Degree of compliance Timber in the connection – GZT | $\alpha_{Hn,\text{GZT}}$ | $1.61$ |  | calculated |
+| Degree of compliance Nails in the timber – GZT | $\alpha_{Fh,\text{GZT}}$ | $1.35$ |  | calculated |
+| Rows one above the other | $n_1$ | $6$ |  | Default |
+| One behind the other, parallel to the grain | $n_2$ | $4$ |  | Default |
+| Thickness of one splice plate | $t_L$ | $40$ | mm | Default |
+| From the middle of the splice to the end grain | $u$ | $0$ | mm | Default |
 | Width of the concrete under the column, in the direction of the flanges | $B$ | $1200$ | mm | Default |
 | Depth of the concrete under the column | $H$ | $500$ | mm | Default |
 | Length of the concrete under the column, in the direction of the web | $L$ | $1200$ | mm | Default |

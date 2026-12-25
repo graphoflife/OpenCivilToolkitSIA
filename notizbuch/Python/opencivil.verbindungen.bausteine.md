@@ -1,5 +1,5 @@
 ---
-erzeugt: 6dd7f985d8da
+erzeugt: 1e4f85ab2e19
 art: modul
 tags: [modul]
 ---
@@ -216,7 +216,8 @@ Schlitze gehen über die ganze Höhe.
 - `gegenueber: bool = False` – Ob es von der anderen Seite des Stosses her kommt.
 - `ausmitte: float = 0.0` – Wie weit neben seiner Achse, quer zur Ebene der Kräfte, sie angreifen, m.
 - `weiter: float = 0.0` – Wie weit es hinter der letzten Spalte noch zur Verbindung gehört, m: eine Lasche bis zur Mitte des Stosses.
-- `eindringung: Optional[float] = None` – Wie tief die Stifte von jeder Seite her darin stecken, m – `None`: sie gehen ganz durch.
+- `eindringung: Optional[float] = None` – Wie tief Nägel von jeder Seite her darin stecken, m – `None`: es sind Stifte, die durchgehen.
+- `seiten: int = 2` – Von wie vielen Seiten her Nägel darin stecken: in einer Lasche von einer.
 - `winkel: Optional[float] = None` – Läuft es durch: unter welchem Winkel zum Holz, das hier endet, Grad.
 - `hoehe: str = 'h'` – Das Feld seiner Höhe.
 
@@ -410,6 +411,7 @@ Wie die Stifte im Holz stehen, sonst die Schrauben der ersten Gruppe.
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.stirnplatte]]

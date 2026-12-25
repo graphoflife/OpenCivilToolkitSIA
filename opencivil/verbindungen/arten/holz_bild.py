@@ -62,11 +62,15 @@ def bild_aussen(f: "Aussenform") -> List[Sicht]:
             _schnitt_aussen(f, _blech(f), Mass("t", 0.0, f.t * 1e3, True, 0))]
 
 
-def bild_laschen(f: "Stossform") -> List[Sicht]:
-    """Die eine Seite eines Stosses mit Laschen: so hoch wie das Holz, bis zu ihrem eigenen Hirnholz."""
+def bild_laschen(f: "Stossform", tief: Optional[float] = None) -> List[Sicht]:
+    """
+    Die eine Seite eines Stosses mit Laschen: so hoch wie das Holz, bis zu ihrem
+    eigenen Hirnholz -- ``tief``: so weit stecken Nägel im Holz, m.
+    """
     lasche = Beschlag(Rolle.LASCHE, f.h * 1e3, 0.0, f.a_3 * 1e3, "a_3")
     return [_ansicht(f, lasche, vorne=True),
-            _schnitt_aussen(f, lasche, Mass("t_L", 0.0, f.lagen.t_1 * 1e3, True, 0))]
+            _schnitt_aussen(f, lasche, Mass("t_L", 0.0, f.lagen.t_1 * 1e3, True, 0),
+                            None if tief is None else tief * 1e3)]
 
 
 def bild_genagelt(f: "Nagelform") -> List[Sicht]:
@@ -166,7 +170,7 @@ def _schnitt_aussen(f: "Holzende", am: Beschlag, dicke: Mass, tief: Optional[flo
             continue
         for seite in (1.0, -1.0):
             s.rechteck(Rolle.SCHRAUBE, (x - d, x + d), tuple(sorted((seite * (b - tief), seite * (b + t)))))
-            # Der Kopf liegt auf dem Blech.
+            # Der Kopf liegt auf dem Blech oder der Lasche.
             s.rechteck(Rolle.SCHRAUBE, (x - 2.0 * d, x + 2.0 * d),
                        tuple(sorted((seite * (b + t), seite * (b + t + d)))))
     s.linie(Rolle.ACHSE, (0.0, -b), (0.0, b))

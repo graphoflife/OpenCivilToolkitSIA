@@ -1,11 +1,11 @@
 ---
-erzeugt: a9d4bdfd8864
+erzeugt: 042ec0f55cb1
 art: formel
 tags: [formel]
-normstelle: "SIA 265:2012, 6.4.2.1.1, Tabelle 22"
+normstelle: ["SIA 265:2012, 6.4.2.1.1, Tabelle 22", "SIA 265:2012, 6.4.2.1.2, Tabelle 23"]
 ---
-> [!info] Normstelle
-> SIA 265:2012, 6.4.2.1.1, Tabelle 22
+> [!info] Normstellen
+> SIA 265:2012, 6.4.2.1.1, Tabelle 22 · SIA 265:2012, 6.4.2.1.2, Tabelle 23
 
 *In der Herleitung: «Weniger als 9 Durchmesser tief: im Verhältnis weniger»*
 

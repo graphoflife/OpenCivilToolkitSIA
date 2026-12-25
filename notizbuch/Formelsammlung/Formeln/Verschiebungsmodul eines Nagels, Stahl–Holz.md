@@ -1,5 +1,5 @@
 ---
-erzeugt: 0818f3686af3
+erzeugt: 82060e06db89
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 6.4.2.1.5, Tabelle 25"
@@ -33,7 +33,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.lochblech#Genagelt.je_fuge_schreiben|Genagelt.je_fuge_schreiben]]
+- [[opencivil.verbindungen.arten.genagelt#MitNaegeln.je_fuge_schreiben|MitNaegeln.je_fuge_schreiben]]
 
 ## Themen
 

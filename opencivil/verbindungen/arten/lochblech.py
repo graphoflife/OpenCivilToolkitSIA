@@ -24,21 +24,18 @@ from types import SimpleNamespace
 from typing import Any, Callable, List, Mapping, Optional
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import MM, N_PRO_MM, N_PRO_MM2, Groesse
+from opencivil.core.einheiten import MM
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
-from opencivil.core.wert import Wert
 from opencivil.verbindungen import nachweise as am_blech, nachweise_nagel as am_holz
 from opencivil.verbindungen.arten import holz_bild
+from opencivil.verbindungen.arten.genagelt import GenagelteForm, MitNaegeln, nagelfelder
 from opencivil.verbindungen.arten.holz_an_blech import Blechende, HolzAnBlech, randfelder
-from opencivil.verbindungen.arten.holzende import (
-    TOLERANZ, anzahlfelder, holzfelder, regelfelder,
-)
+from opencivil.verbindungen.arten.holzende import TOLERANZ, holzfelder, regelfelder
 from opencivil.verbindungen.mittel import nagel
 from opencivil.verbindungen.mittel.nagel import Bohrung, Nagel, Nagelgroesse, Nagellagen
-from opencivil.verbindungen.mittel.stabduebel import Holzabstaende
 from opencivil.verbindungen.zeichnung import Sicht
 
 
@@ -49,11 +46,6 @@ class Nagelabstand(Wahl):
              T("Die kleinsten der SIA 265, aufgerundet auf ein Lochraster von 20 mm"))
     EIGENE = ("eigene", beschriftung(T("Eigene Abstände")),
               T("Frei, ab den Mindestabständen der SIA 265"))
-
-
-def _naegel() -> List[Feld]:
-    return [Feld("l", "l", MM, T("Länge eines Nagels"), 0, beschriftung=T("Länge"), schritt=10),
-            *anzahlfelder()]
 
 
 def _abstaende(groesse: Nagelgroesse, bohrung: Bohrung, abstaende: Nagelabstand) -> List[Feld]:
@@ -73,7 +65,7 @@ def _bleche() -> List[Feld]:
 
 #: Die Zahlen der Nägel.
 VORGABEN_NAEGEL = (
-    Gruppe(T("Nägel"), _naegel),
+    Gruppe(T("Nägel"), nagelfelder),
     Gruppe(T("Abstände der Nägel"), _abstaende, nach=("groesse", "bohrung", "abstaende")),
 )
 
@@ -85,7 +77,7 @@ VORGABEN_ANSCHLUSS = (
 
 
 @dataclass(frozen=True)
-class Form(Blechende):
+class Form(GenagelteForm, Blechende):
     """Die Masse des Anschlusses in m."""
 
     stift: Nagel
@@ -110,19 +102,10 @@ class Form(Blechende):
     def eindringung(self) -> Optional[float]:
         return self.stift.l - self.t
 
-    @property
-    def mindest(self) -> Holzabstaende:
-        return nagel.mindestabstaende(self.stift.groesse.d, self.stift.bohrung, ende=self.zug,
-                                      rand=self.quer, dicke=self.b * 1e3)
-
-    @property
-    def abstandstabelle(self) -> str:
-        return self.stift.bohrung.abstandstabelle
-
     # -- Ob sie geht --------------------------------------------------------
 
     def pruefen(self) -> List[str]:
-        """Dazu, ob Nagel, Loch und Holz zusammenpassen, und die grössten Abstände."""
+        """Dazu, ob die Nägel in das Lochblech passen."""
         mm, d = 1e3, self.stift.d
         saetze = []
         if self.stift.d_0 < d - TOLERANZ:
@@ -130,23 +113,6 @@ class Form(Blechende):
                             "mindestens {d:.1f} mm.", loch=self.stift.d_0 * mm, d=d * mm))
         if self.raster <= self.stift.d_0 + TOLERANZ:
             return [*saetze, T("Das Lochraster muss grösser sein als ein Loch.")]
-        tief, ab = self.eindringung, nagel.TIEFE_AB * d
-        if tief < ab - TOLERANZ:
-            saetze.append(T("Die Nägel sind zu kurz: sie stecken {ist:.0f} mm im Holz, es braucht "
-                            "mindestens {ab:.0f} mm ({stelle}).", ist=max(tief, 0.0) * mm, ab=ab * mm,
-                            stelle=normstelle(self.stift.bohrung.widerstand)))
-        elif self.b - tief <= nagel.UEBERGRIFF * d + TOLERANZ:
-            saetze.append(T("Die Nägel von beiden Seiten kommen sich zu nahe: von der Spitze bis zur "
-                            "anderen Seite braucht es mehr als {ab:.0f} mm, da sind {ist:.0f} mm "
-                            "({stelle}). Kürzere Nägel oder ein breiteres Holz helfen.",
-                            ab=nagel.UEBERGRIFF * d * mm, ist=(self.b - tief) * mm,
-                            stelle=normstelle(nagel.REFERENZ_UEBERGRIFF)))
-        for kurz, zahl, ist, bis in (("a_1", self.bild.spalten, self.bild.p_2, nagel.ABSTAND_BIS[0]),
-                                     ("a_2", self.bild.reihen, self.bild.p_1, nagel.ABSTAND_BIS[1])):
-            if zahl > 1 and ist > bis * d + TOLERANZ:
-                saetze.append(T("Der Abstand {zeichen} ist zu gross: höchstens {bis:.0f} mm "
-                                "({stelle}).", zeichen=kurz, bis=bis * d * mm,
-                                stelle=normstelle(nagel.REFERENZ_UEBERGRIFF)))
         return saetze + super().pruefen()
 
     def neben_dem_raster(self) -> List[str]:
@@ -164,7 +130,7 @@ class Form(Blechende):
         return holz_bild.bild_genagelt(self)
 
 
-class Genagelt(HolzAnBlech):
+class Genagelt(MitNaegeln, HolzAnBlech):
     """Ein Holz zwischen zwei Lochblechen."""
 
     WAS = T("Lochbleche")
@@ -173,14 +139,6 @@ class Genagelt(HolzAnBlech):
     FORM = Form
     MASSE = (*HolzAnBlech.MASSE, "l")
     NACHWEISE = (*am_holz.NACHWEISE, am_blech.Lochleibung, am_blech.Lochriss, am_blech.Blechspannung)
-
-    groesse: Nagelgroesse
-    bohrung: Bohrung
-
-    def beiwerte_anmelden(self) -> None:
-        super().beiwerte_anmelden()
-        self.beiwert_anmelden(Feld("f_uk", "f_{u,k}", N_PRO_MM2, T("Zugfestigkeit der Nägel, mindestens"),
-                                   0, nagel.REFERENZ_NAGEL), nagel.F_UK)
 
     def _hinweise(self, f: Form) -> List[str]:
         saetze = super()._hinweise(f)
@@ -202,17 +160,3 @@ class Genagelt(HolzAnBlech):
                 T("Die Nägel sind ohne Vorbohrung eingeschlagen, rechtwinklig zur Faser. Sie haben "
                   "mindestens 600 N/mm² Zugfestigkeit und auf 8 Durchmessern Rillen ({stelle}).",
                   stelle=stelle))
-
-    @property
-    def steifigkeitstabelle(self) -> str:
-        return super().steifigkeitstabelle if self.bohrung.vorgebohrt else nagel.TABELLE_25
-
-    def je_fuge_schreiben(self, f: Form, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Wert:
-        """Vorgebohrt wie ein Stabdübel (6.4.3.1.4), sonst nach Tabelle 25."""
-        if self.bohrung.vorgebohrt:
-            return super().je_fuge_schreiben(f, e, p, w)
-        K = w.wert("K_1", "K_{ser,1}", Groesse(nagel.verschiebungsmodul(self.groesse.d), N_PRO_MM), 0)
-        p.formel(K, r"120 \cdot \left(@d\right)^{1.7}", {"d": e["d"]}, empirisch={"d": MM},
-                 titel=T("Verschiebungsmodul je Nagel und Fuge, längs der Faser"),
-                 referenz=nagel.TABELLE_25, name="Verschiebungsmodul eines Nagels, Stahl–Holz")
-        return K
