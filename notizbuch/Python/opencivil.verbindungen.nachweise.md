@@ -1,5 +1,5 @@
 ---
-erzeugt: f06779844f81
+erzeugt: 490ea3f76b80
 art: modul
 tags: [modul]
 ---
@@ -408,6 +408,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_holzfuss]]
 - [[opencivil.verbindungen.nachweise_knoten]]
+- [[opencivil.verbindungen.nachweise_stoss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 
 ## Formeln aus diesem Modul

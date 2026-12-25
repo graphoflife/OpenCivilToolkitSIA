@@ -68,6 +68,7 @@ def verbindungen(p: Projekt) -> None:
     _winkelanschluesse(p)
     _knotenbleche(p)
     _rahmenknoten(p)
+    _traegerstoesse(p)
     _schlitzbleche(p)
     _aussenbleche(p)
     fichte = p.holz("C24").kennung
@@ -459,3 +460,25 @@ def _fugen(p: Projekt) -> None:
                                       "flaeche": "sehr_glatt"}).kombination(T("Volle Last"), N=-50.0, V=90.0, M=20.0)
     p.verbindung(T("Kein Platz für die Stäbe"), art="bewehrungsanschluss",
                  bewehrungsanschluss={"d": 80.0}).kombination(T("Volle Last"), N=-50.0, V=10.0, M=2.0)
+
+
+def _traegerstoesse(p: Projekt) -> None:
+    """
+    Ein HEB 300 mit Laschen aussen und innen: unter dem vollen Moment reissen die am Steg,
+    unter reiner Normalkraft hält er. Ein IPE 500, dessen Flansche das ganze Moment
+    tragen und an den Löchern reissen. Und einer, dessen Laschen nicht zwischen
+    die Ausrundungen passen.
+    """
+    beidseits = p.verbindung(T("Trägerstoss, Laschen aussen und innen"), art="traegerstoss", traeger="HEB 300",
+                             traegerstoss={"laschen": "beidseits", "n_f": 4, "p_z": 60.0, "w": 150.0, "t_L": 12.0,
+                                           "b_L": 300.0, "t_I": 14.0, "b_I": 110.0, "t_S": 10.0})
+    beidseits.kombination(T("Volle Last"), N=-100.0, V=240.0, M=330.0)
+    beidseits.kombination(T("Nur Normalkraft"), N=-1200.0, V=0.0)
+    beidseits.kombination(T("Mit Wind"), N=900.0, V=20.0, M=-30.0)
+
+    p.verbindung(T("Trägerstoss, nur die Flansche tragen M"), art="traegerstoss", traeger="IPE 500", traegerstoss={
+        "momentweg": "flansche", "groesse": "M20", "klasse": "10.9", "fuge": "schaft", "n_f": 8, "n_w": 5, "m_w": 1,
+        "abstaende": "eigene", "p_1": 65.0, "e_1": 45.0, "p_z": 80.0, "w": 110.0, "g": 5.0, "t_L": 20.0,
+        "b_L": 200.0}).kombination(T("Volle Last"), V=250.0, M=350.0)
+    p.verbindung(T("Trägerstoss, zu hohe Laschen"), art="traegerstoss", traegerstoss={
+        "n_w": 4}).kombination(T("Volle Last"), V=60.0, M=40.0)

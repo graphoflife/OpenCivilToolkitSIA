@@ -311,6 +311,18 @@
       "bereich": ""
     },
     {
+      "name": "Zug im Flansch am Stoss",
+      "pfad": "Formelsammlung/Themen/Zug im Flansch am Stoss.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Druck in den Laschen",
+      "pfad": "Formelsammlung/Themen/Druck in den Laschen.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -684,6 +696,17 @@
       ]
     },
     {
+      "name": "Abminderung eines langen Schraubenanschlusses",
+      "pfad": "Formelsammlung/Formeln/Abminderung eines langen Schraubenanschlusses.md",
+      "art": "formel",
+      "zeichen": [
+        "\\beta_{Lf}"
+      ],
+      "themen": [
+        "Abscheren der Schrauben"
+      ]
+    },
+    {
       "name": "Abminderungsbeiwert β nach Figur 1",
       "pfad": "Formelsammlung/Formeln/Abminderungsbeiwert β nach Figur 1.md",
       "art": "formel",
@@ -803,11 +826,33 @@
       ]
     },
     {
+      "name": "Anteil des Stegs am Moment",
+      "pfad": "Formelsammlung/Formeln/Anteil des Stegs am Moment.md",
+      "art": "formel",
+      "zeichen": [
+        "\\kappa_M"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Anteil des Stegs am Moment eines Rahmenknotens",
       "pfad": "Formelsammlung/Formeln/Anteil des Stegs am Moment eines Rahmenknotens.md",
       "art": "formel",
       "zeichen": [
         "M_{w,Rd}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Anteil des Stegs an der Normalkraft",
+      "pfad": "Formelsammlung/Formeln/Anteil des Stegs an der Normalkraft.md",
+      "art": "formel",
+      "zeichen": [
+        "\\kappa_N"
       ],
       "themen": [
         "Verbindungen"
@@ -1975,6 +2020,17 @@
       ]
     },
     {
+      "name": "Bezogene Schlankheit einer Lasche",
+      "pfad": "Formelsammlung/Formeln/Bezogene Schlankheit einer Lasche.md",
+      "art": "formel",
+      "zeichen": [
+        "\\bar\\lambda_{L}"
+      ],
+      "themen": [
+        "Druck in den Laschen"
+      ]
+    },
+    {
       "name": "Bezogene Schlankheit einer Verbundstütze",
       "pfad": "Formelsammlung/Formeln/Bezogene Schlankheit einer Verbundstütze.md",
       "art": "formel",
@@ -2832,6 +2888,28 @@
       ]
     },
     {
+      "name": "Druckspannung in den Laschen am Steg",
+      "pfad": "Formelsammlung/Formeln/Druckspannung in den Laschen am Steg.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{S,Ed}"
+      ],
+      "themen": [
+        "Druck in den Laschen"
+      ]
+    },
+    {
+      "name": "Druckspannung in einer Lasche",
+      "pfad": "Formelsammlung/Formeln/Druckspannung in einer Lasche.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{L,Ed}"
+      ],
+      "themen": [
+        "Druck in den Laschen"
+      ]
+    },
+    {
       "name": "Druckwiderstand einer Fuge",
       "pfad": "Formelsammlung/Formeln/Druckwiderstand einer Fuge.md",
       "art": "formel",
@@ -3218,6 +3296,8 @@
         "Schubfeld in der Stütze",
         "Kehlnaht am Flansch",
         "Kehlnaht am Steg",
+        "Zug im Flansch am Stoss",
+        "Druck in den Laschen",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -3933,6 +4013,18 @@
       ]
     },
     {
+      "name": "Flanschkraft in einem Stoss",
+      "pfad": "Formelsammlung/Formeln/Flanschkraft in einem Stoss.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{f,Ed}"
+      ],
+      "themen": [
+        "Zug im Flansch am Stoss",
+        "Druck in den Laschen"
+      ]
+    },
+    {
       "name": "Flanschkraft neben einer Normalkraft",
       "pfad": "Formelsammlung/Formeln/Flanschkraft neben einer Normalkraft.md",
       "art": "formel",
@@ -4642,6 +4734,17 @@
       ]
     },
     {
+      "name": "Hebelarm der Flansche",
+      "pfad": "Formelsammlung/Formeln/Hebelarm der Flansche.md",
+      "art": "formel",
+      "zeichen": [
+        "z"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Hebelarm der inneren Kräfte",
       "pfad": "Formelsammlung/Formeln/Hebelarm der inneren Kräfte.md",
       "art": "formel",
@@ -4650,6 +4753,17 @@
       ],
       "themen": [
         "Innerer Pfahlwiderstand quer"
+      ]
+    },
+    {
+      "name": "Hebelarm der Schrauben am Steg eines Stosses",
+      "pfad": "Formelsammlung/Formeln/Hebelarm der Schrauben am Steg eines Stosses.md",
+      "art": "formel",
+      "zeichen": [
+        "e_S"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -4849,6 +4963,17 @@
       ],
       "themen": [
         "Querschnitt"
+      ]
+    },
+    {
+      "name": "Höhe der Laschen am Steg",
+      "pfad": "Formelsammlung/Formeln/Höhe der Laschen am Steg.md",
+      "art": "formel",
+      "zeichen": [
+        "h_S"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -5207,6 +5332,17 @@
       ],
       "themen": [
         "Knicken und Kippen"
+      ]
+    },
+    {
+      "name": "Knickspannung einer Lasche",
+      "pfad": "Formelsammlung/Formeln/Knickspannung einer Lasche.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{L,Rd}"
+      ],
+      "themen": [
+        "Druck in den Laschen"
       ]
     },
     {
@@ -5573,6 +5709,17 @@
       "zeichen": [],
       "themen": [
         "Böschung"
+      ]
+    },
+    {
+      "name": "Länge der Laschen eines Stosses",
+      "pfad": "Formelsammlung/Formeln/Länge der Laschen eines Stosses.md",
+      "art": "formel",
+      "zeichen": [
+        "L_f"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -6224,6 +6371,17 @@
       ]
     },
     {
+      "name": "Moment am äussersten Loch eines Stosses",
+      "pfad": "Formelsammlung/Formeln/Moment am äussersten Loch eines Stosses.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{a,Ed}"
+      ],
+      "themen": [
+        "Zug im Flansch am Stoss"
+      ]
+    },
+    {
       "name": "Moment an der Ausklinkung",
       "pfad": "Formelsammlung/Formeln/Moment an der Ausklinkung.md",
       "art": "formel",
@@ -6490,6 +6648,17 @@
       ],
       "themen": [
         "Riss durch die Löcher"
+      ]
+    },
+    {
+      "name": "Nettofläche eines Flanschs",
+      "pfad": "Formelsammlung/Formeln/Nettofläche eines Flanschs.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{f,net}"
+      ],
+      "themen": [
+        "Zug im Flansch am Stoss"
       ]
     },
     {
@@ -7829,6 +7998,17 @@
       ],
       "themen": [
         "Böschung"
+      ]
+    },
+    {
+      "name": "Scherwiderstand, abgemindert",
+      "pfad": "Formelsammlung/Formeln/Scherwiderstand, abgemindert.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{v,Rd,red}"
+      ],
+      "themen": [
+        "Abscheren der Schrauben"
       ]
     },
     {
@@ -10338,7 +10518,8 @@
         "N_{Rd,net}"
       ],
       "themen": [
-        "Riss durch die Löcher"
+        "Riss durch die Löcher",
+        "Zug im Flansch am Stoss"
       ]
     },
     {
@@ -10350,6 +10531,17 @@
       ],
       "themen": [
         "Riss durch die Löcher"
+      ]
+    },
+    {
+      "name": "Zug in einem Flansch",
+      "pfad": "Formelsammlung/Formeln/Zug in einem Flansch.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{f,Rd}"
+      ],
+      "themen": [
+        "Zug im Flansch am Stoss"
       ]
     },
     {
@@ -18018,7 +18210,8 @@
         "_stuetzenfuesse",
         "_einspannungen",
         "_holz_auf_beton",
-        "_fugen"
+        "_fugen",
+        "_traegerstoesse"
       ]
     },
     {
@@ -18163,6 +18356,7 @@
         "betonfugen",
         "holz_auf_beton",
         "rahmenknoten",
+        "traegerstoss",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -19119,7 +19313,12 @@
         "RahmenknotenEintrag.traeger_der_vorgaben",
         "RahmenknotenEintrag.wahlen",
         "RahmenknotenEintrag.regeln_der_art",
-        "RahmenknotenEintrag.profil_des_stabs"
+        "RahmenknotenEintrag.profil_des_stabs",
+        "TraegerstossEintrag",
+        "TraegerstossEintrag.traeger_der_vorgaben",
+        "TraegerstossEintrag.wahlen",
+        "TraegerstossEintrag.regeln_der_art",
+        "TraegerstossEintrag.profil_des_stabs"
       ]
     },
     {
@@ -21705,6 +21904,55 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.profilstoss",
+      "pfad": "Python/opencivil.verbindungen.arten.profilstoss.md",
+      "art": "modul",
+      "kurz": "ein I-Profil, mit geschraubten Laschen gestossen.",
+      "stichworte": [
+        "Flanschlaschen",
+        "Momentweg",
+        "Form",
+        "Form.aus",
+        "Form.mass",
+        "Form.innen",
+        "Form.w",
+        "Form.z",
+        "Form.h_w",
+        "Form.h_S",
+        "Form.x_1",
+        "Form.L_K",
+        "Form.laenge",
+        "Form.rand_aussen",
+        "Form.rand_flansch",
+        "Form.w_mindestens",
+        "Form.zu_klein",
+        "Form.pruefen",
+        "Form._laschen_innen",
+        "Form._laschen_am_steg",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Form.stoss",
+        "Form._bleche_am_flansch",
+        "Traegerstoss",
+        "Traegerstoss.bezuege",
+        "Traegerstoss.fuellen",
+        "Traegerstoss.form_schreiben",
+        "hinweise"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.profilstoss_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.profilstoss_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht, Blick von oben und Schnitt eines Stosses mit Laschen.",
+      "stichworte": [
+        "bild",
+        "_spalten",
+        "_schraube_lotrecht",
+        "_flanschlagen"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.rahmenknoten",
       "pfad": "Python/opencivil.verbindungen.arten.rahmenknoten.md",
       "art": "modul",
@@ -22616,6 +22864,22 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.nachweise_stoss",
+      "pfad": "Python/opencivil.verbindungen.nachweise_stoss.md",
+      "art": "modul",
+      "kurz": "was ein Stoss mit Laschen neben Schrauben und Löchern braucht.",
+      "stichworte": [
+        "flanschkraft_schreiben",
+        "Flanschzug",
+        "Flanschzug.fall",
+        "Laschendruck",
+        "Laschendruck.fall",
+        "Laschendruck._am_flansch",
+        "Laschendruck._am_steg",
+        "Laschendruck._knicken"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.nachweise_versatz",
       "pfad": "Python/opencivil.verbindungen.nachweise_versatz.md",
       "art": "modul",
@@ -22626,6 +22890,22 @@
         "Versatzgurt",
         "Versatzgurt.unter_druck",
         "Versatzgurt._rest"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.stoss",
+      "pfad": "Python/opencivil.verbindungen.stoss.md",
+      "art": "modul",
+      "kurz": "woraus der Stoss eines I-Profils mit Laschen für seine Nachweise besteht.",
+      "stichworte": [
+        "Flansch",
+        "Flansch.A",
+        "Flansch.A_net",
+        "Druckblech",
+        "Stosskraefte",
+        "Stoss",
+        "Stoss.im_flansch",
+        "Stoss.wirkung"
       ]
     },
     {

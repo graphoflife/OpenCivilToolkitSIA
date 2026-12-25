@@ -1,5 +1,5 @@
 ---
-erzeugt: 01d71b9d7563
+erzeugt: d5378acd0196
 art: modul
 tags: [modul]
 ---
@@ -190,6 +190,7 @@ Ein Profil aus Vollstahl aus den Zahlen seines Namens, `teile` – siehe [[openc
 - [[opencivil.stahlprofile.lage]]
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]

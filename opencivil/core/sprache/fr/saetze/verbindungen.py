@@ -3113,4 +3113,263 @@ SAETZE: Dict[str, str] = {
             "Au-dessus [Träger:du], il n’y a pas de place pour [Naht:le] extérieure : c_o doit "
             "être d’au moins {ab:.0f} mm, ou [Flansch:les] doivent être soudées à pleine "
             "pénétration."),
+    "5 bis 10 mm sind üblich, damit sich die Stücke einpassen lassen":
+        "5 à 10 mm sont usuels, pour pouvoir ajuster les pièces",
+    "Abstand der Schrauben am Steg übereinander": "Entraxe vertical [Schraube:des] sur [Steg:le]",
+    "Abstand der beiden Reihen am Flansch, quer zum Steg":
+        "Distance entre les deux files sur [Flansch:le], perpendiculairement à [Steg:le]",
+    "Am Flansch hintereinander": "Sur [Flansch:le], en file",
+    "Am Steg hintereinander": "Sur [Steg:le], en file",
+    "Am Steg übereinander": "Sur [Steg:le], superposés",
+    "Auch Druck geht ganz durch die Laschen: in der Fuge berühren sich die Stücke nicht.":
+        (
+            "La compression passe elle aussi entièrement par [Lasche:les] : dans l’intervalle, les"
+            " pièces ne se touchent pas."),
+    "Auf jeder Seite des Stosses zwei Reihen, eine auf jeder Seite des Stegs":
+        "De chaque côté du joint deux files, une de chaque côté [Steg:du]",
+    (
+        "Aussen liegen {aussen:.0f} mm² Blech, innen {innen:.0f} mm²: bei so verschiedenen Flächen"
+        " teilt sich die Kraft nicht mehr hälftig, wie hier gerechnet."):
+        (
+            "Il y a {aussen:.0f} mm² de [Blech:sg] à l’extérieur et {innen:.0f} mm² à "
+            "l’intérieur : avec des aires si différentes, la force ne se partage plus par moitié, "
+            "comme calculé ici."),
+    "Aussen und innen": "Extérieur et intérieur",
+    "Beide Flansche sind gedrückt.": "Les deux [Flansch:pl] sont comprimées.",
+    "Bezogene Schlankheit zwischen den Schrauben": "[Schlankheit:Sg] réduit entre [Schraube:les]",
+    (
+        "Biegesteif: zwei Stücke desselben Trägers, mit Laschen an Flanschen und Steg "
+        "zusammengeschraubt, für Moment, Querkraft und Normalkraft"):
+        (
+            "Rigide : deux tronçons de la même [Träger:sg], boulonnés avec des [Lasche:pl] sur "
+            "[Flansch:les] et [Steg:le], pour [Moment:sg], [Querkraft:sg] et [Normalkraft:sg]"),
+    "Biegung quer zum Steg und Torsion.":
+        "La [Biegung:sg] perpendiculaire à [Steg:le] et la [Torsion:sg].",
+    "Breite aussen": "Largeur extérieure",
+    "Breite der Laschen aussen am Flansch": "Largeur [Lasche:des] extérieurs sur [Flansch:le]",
+    "Breite einer Lasche innen am Flansch, ab seinem Rand":
+        "Largeur d’un [Lasche:sg] intérieur sur [Flansch:le], à partir de son [Rand:sg]",
+    "Breite innen": "Largeur intérieure",
+    (
+        "Das Rutschen im Spiel der Löcher: der Träger knickt am Stoss etwas ab. Wo das stört, "
+        "braucht es vorgespannte Schrauben, die nicht gleiten."):
+        (
+            "Le jeu des trous : [Träger:le] fait un léger pli au joint. Là où cela gêne, il faut "
+            "des [Schraube:pl] précontraints, qui ne glissent pas."),
+    "Dazu innen zwei schmale, beidseits des Stegs: die Schrauben scheren in zwei Fugen ab":
+        (
+            "En plus deux étroits à l’intérieur, de part et d’autre [Steg:du] : [Schraube:les] "
+            "travaillent sur deux plans de [Schub:sg]"),
+    "Der Flansch reisst durch die Löcher": "[Flansch:Le] se déchire à travers les trous",
+    "der Flansch reisst durch die Löcher": "[Flansch:le] se déchire à travers les trous",
+    (
+        "Der Träger selbst, auch sein Kippen: der Stoss gehört dorthin, wo er seitlich gehalten "
+        "oder wenig beansprucht ist."):
+        (
+            "[Träger:Le] elle-même, y compris son [Kippen:sg] : le joint se place là où elle est "
+            "tenue latéralement ou peu sollicitée."),
+    "Der volle Flansch fliesst": "[Flansch:Le] entière plastifie",
+    "der volle Flansch fliesst": "[Flansch:le] entière plastifie",
+    "Dicke aussen": "Épaisseur extérieure",
+    "Dicke der Laschen aussen am Flansch": "Épaisseur [Lasche:des] extérieurs sur [Flansch:le]",
+    "Dicke der Laschen innen am Flansch": "Épaisseur [Lasche:des] intérieurs sur [Flansch:le]",
+    "Dicke einer Lasche am Steg": "Épaisseur d’un [Lasche:sg] sur [Steg:le]",
+    "Dicke innen": "Épaisseur intérieure",
+    "Die Flansche tragen das ganze Moment als Kräftepaar, der Steg die Querkraft.":
+        "[Flansch:Les] portent tout [Moment:le] sous forme de couple, [Steg:le] [Querkraft:le].",
+    "Die Lasche ist breiter als der Flansch: b_L darf höchstens {bis:.0f} mm sein.":
+        "[Lasche:Le] est plus large que [Flansch:le] : b_L doit valoir au plus {bis:.0f} mm.",
+    (
+        "Die Laschen am Steg passen nicht zwischen die Ausrundungen: sie sind {h:.0f} mm hoch, "
+        "Platz ist für {platz:.0f} mm."):
+        (
+            "[Lasche:Les] sur [Steg:le] ne tiennent pas entre les congés : ils ont {h:.0f} mm de "
+            "hauteur, il y a de la place pour {platz:.0f} mm."),
+    "Die Laschen an den Flanschen tragen das ganze Moment, die am Steg nur die Querkraft":
+        (
+            "[Lasche:Les] sur [Flansch:les] portent tout [Moment:le], ceux sur [Steg:le] seulement"
+            " [Querkraft:le]"),
+    (
+        "Die Laschen an einem Flansch sind schwächer als er selbst: sie fliessen bei {laschen:.0f}"
+        " kN, er bei {flansch:.0f} kN."):
+        (
+            "[Lasche:Les] sur une [Flansch:sg] sont plus faibles qu’elle : ils plastifient à "
+            "{laschen:.0f} kN, elle à {flansch:.0f} kN."),
+    "Die Laschen aussen und die beiden innen bekommen je die halbe Kraft eines Flanschs.":
+        (
+            "[Lasche:Les] extérieurs et les deux intérieurs reçoivent chacun la moitié de la force"
+            " d’une [Flansch:sg]."),
+    "Die Laschen innen stossen an die Ausrundung: b_I darf höchstens {bis:.0f} mm sein.":
+        "[Lasche:Les] intérieurs butent contre le congé : b_I doit valoir au plus {bis:.0f} mm.",
+    (
+        "Die Schrauben am Steg sitzen neben der Mitte des Stosses: die Querkraft bringt ihnen dazu"
+        " das Moment V · e_S."):
+        (
+            "[Schraube:Les] sur [Steg:le] se trouvent à côté du milieu du joint : [Querkraft:le] "
+            "leur ajoute [Moment:le] V · e_S."),
+    (
+        "Die obersten und untersten Schrauben am Steg sind den Schrauben am Flansch im Weg: es "
+        "braucht am Steg weniger übereinander oder ein grösseres w."):
+        (
+            "[Schraube:Les] supérieurs et inférieurs sur [Steg:le] gênent [Schraube:les] sur "
+            "[Flansch:le] : il en faut moins superposés sur [Steg:le], ou un w plus grand."),
+    "Druck im Flansch [kN]": "Compression dans [Flansch:le] [kN]",
+    "Druck in den Laschen": "Compression dans [Lasche:les]",
+    "Druckspannung gegen Knickspannung":
+        "[Spannung:Sg] de compression contre [Spannung:sg] de [Knicken:sg]",
+    "Druckspannung in der Lasche": "[Spannung:Sg] de compression dans [Lasche:le]",
+    "Druckspannung, bei der sie knickt": "[Spannung:Sg] de compression à laquelle il flambe",
+    "Druckspannung: aussen und innen je die halbe Kraft":
+        (
+            "[Spannung:Sg] de compression : la moitié de la force à l’extérieur, l’autre à "
+            "l’intérieur"),
+    "Eine auf jeder Seite des Stegs, bis vor die Ausrundung":
+        "Un de chaque côté [Steg:du], jusqu’au congé",
+    "Eine auf jeder Seite des Stegs; ihre Höhe folgt aus den Schrauben":
+        "Un de chaque côté [Steg:du] ; leur hauteur découle [Schraube:des]",
+    "Flansch des Trägers": "[Flansch:Sg] [Träger:du]",
+    "Flansch ohne die Löcher": "[Flansch:Sg] sans les trous",
+    "Flansche und Steg": "[Flansch:Pl] et [Steg:sg]",
+    "Fuge zwischen den beiden Trägern": "Intervalle entre les deux [Träger:pl]",
+    "Grösste Druckspannung in den beiden Laschen":
+        "Plus grande [Spannung:sg] de compression dans les deux [Lasche:pl]",
+    "Höchstens so breit wie der Flansch": "Au plus aussi large que [Flansch:le]",
+    "Höhe der Laschen am Steg": "Hauteur [Lasche:des] sur [Steg:le]",
+    "Je Flansch eine Lasche auf seiner Aussenseite: die Schrauben scheren in einer Fuge ab":
+        (
+            "Un [Lasche:sg] par [Flansch:sg], sur sa face extérieure : [Schraube:les] travaillent "
+            "sur un plan de [Schub:sg]"),
+    "Jeder Teil nimmt so viel vom Moment, wie seiner Steifigkeit entspricht":
+        "Chaque partie prend la part [Moment:du] qui correspond à sa [Steifigkeit:sg]",
+    "Keine Lasche ist gedrückt.": "[Lasche:Aucun] n’est comprimé.",
+    "Kraft im gedrückten Flansch": "Force dans [Flansch:le] comprimée",
+    "Kraft im gezogenen Flansch": "Force dans [Flansch:le] tendue",
+    "Lasche am Steg": "[Lasche:Sg] sur [Steg:le]",
+    "Lasche aussen": "[Lasche:Sg] extérieur",
+    "Lasche aussen: die halbe Kraft": "[Lasche:Sg] extérieur : la moitié de la force",
+    "Laschen am Flansch": "[Lasche:Pl] sur [Flansch:le]",
+    "Laschen am Steg": "[Lasche:Pl] sur [Steg:le]",
+    "Laschen innen": "[Lasche:Pl] intérieurs",
+    "Laschen innen: zusammen die halbe Kraft":
+        "[Lasche:Pl] intérieurs : ensemble la moitié de la force",
+    "Länge der Laschen am Flansch": "Longueur [Lasche:des] sur [Flansch:le]",
+    "Länge der Laschen am Steg": "Longueur [Lasche:des] sur [Steg:le]",
+    "M in den Schrauben am Steg [kNm]": "M dans [Schraube:les] sur [Steg:le] [kNm]",
+    "Moment am äussersten Loch, höchstens": "[Moment:Sg] au trou le plus éloigné, au plus",
+    (
+        "Moment und Normalkraft verteilen sich nach der Steifigkeit auf Flansche und Steg, die "
+        "Querkraft geht durch den Steg."):
+        (
+            "[Moment:Le] et [Normalkraft:le] se répartissent entre [Flansch:les] et [Steg:le] "
+            "selon la [Steifigkeit:sg], [Querkraft:le] passe par [Steg:le]."),
+    (
+        "Neben den Schrauben ist die Lasche am Flansch zu schmal: b_L muss mindestens {ab:.0f} mm "
+        "sein ({stelle})."):
+        (
+            "À côté [Schraube:des], [Lasche:le] sur [Flansch:le] est trop étroit : b_L doit valoir"
+            " au moins {ab:.0f} mm ({stelle})."),
+    (
+        "Neben den Schrauben sind die Laschen innen zu schmal: b_I muss mindestens {ab:.0f} mm "
+        "sein ({stelle})."):
+        (
+            "À côté [Schraube:des], [Lasche:les] intérieurs sont trop étroits : b_I doit valoir au"
+            " moins {ab:.0f} mm ({stelle})."),
+    "Nur aussen": "Extérieur seulement",
+    "Nur die Flansche": "Seulement [Flansch:les]",
+    "Riss durch die ersten beiden Schrauben": "Déchirure à travers les deux premiers [Schraube:pl]",
+    "Schrauben hintereinander am Flansch, in jeder der zwei Reihen einer Seite":
+        "[Schraube:Pl] en file sur [Flansch:le], dans chacune des deux files d’un côté",
+    "Schrauben hintereinander am Steg, auf einer Seite des Stosses":
+        "[Schraube:Pl] en file sur [Steg:le], d’un côté du joint",
+    "Schrauben im Stoss": "[Schraube:Pl] du joint",
+    "Schrauben übereinander am Steg": "[Schraube:Pl] superposés sur [Steg:le]",
+    "Teil der Normalkraft, der durch den Steg geht":
+        "Part [Normalkraft:du] qui passe par [Steg:le]",
+    "Teil des Moments, der durch den Steg geht": "Part [Moment:du] qui passe par [Steg:le]",
+    "Von der Mitte des Stosses zum Schwerpunkt der Schrauben am Steg":
+        "Du milieu du joint [Schwerpunkt:au] [Schraube:des] sur [Steg:le]",
+    "Wo stossen": "Où placer le joint",
+    "Zug im Flansch [kN]": "Traction dans [Flansch:le] [kN]",
+    "Zug im Flansch am Stoss": "Traction dans [Flansch:le] au joint",
+    "Zwischen den Achsen der Flansche": "Entre les lignes médianes [Flansch:des]",
+    "am Steg": "sur [Steg:le]",
+    "am Steg übereinander: je weiter auseinander, desto mehr Moment tragen sie":
+        "superposés sur [Steg:le] : plus ils sont écartés, plus ils portent de [Moment:sg]",
+    (
+        "am besten dort, wo das Moment klein ist: im Durchlaufträger etwa bei einem Fünftel der "
+        "Spannweite neben der Stütze"):
+        (
+            "de préférence là où [Moment:le] est petit : dans une [Durchlaufträger:sg], à environ "
+            "un cinquième de la [Spannweite:sg] à côté [Stütze:du]"),
+    "am gedrückten Flansch": "sur [Flansch:le] comprimée",
+    "am gezogenen Flansch": "sur [Flansch:le] tendue",
+    "das Moment; ob oben oder unten Zug ist, spielt keine Rolle":
+        "[Moment:le] ; que la traction soit en haut ou en bas n’a pas d’importance",
+    "das Stück zwischen den Schrauben reisst aus": "la partie entre [Schraube:les] s’arrache",
+    (
+        "der Steg trägt je nach Profil 5 bis 20 % davon. Tragen nur die Flansche, werden ihre "
+        "Laschen stärker und die Schrauben am Steg weniger"):
+        (
+            "[Steg:le] en porte 5 à 20 % selon [Profil:le]. Si seules [Flansch:les] le portent, "
+            "leurs [Lasche:pl] deviennent plus forts et [Schraube:les] sur [Steg:le] moins "
+            "nombreux"),
+    (
+        "die Laschen zusammen etwa so stark wie der Flansch, in gleichem Stahl also etwas mehr "
+        "Fläche als er: die Löcher schwächen auch sie"):
+        (
+            "[Lasche:les] ensemble à peu près aussi forts que [Flansch:le], donc dans la même "
+            "nuance un peu plus d’aire qu’elle : les trous les affaiblissent aussi"),
+    "die Streifen neben den Schrauben reissen aus": "les bandes à côté [Schraube:des] s’arrachent",
+    "die schmaleren Streifen neben den Schrauben reissen aus":
+        "les bandes les plus étroites à côté [Schraube:des] s’arrachent",
+    "ein I-Profil, auf beiden Seiten des Stosses dasselbe":
+        "un [Profil:sg] en I, le même des deux côtés du joint",
+    "in den Laschen am Steg": "dans [Lasche:les] sur [Steg:le]",
+    "in den Laschen innen": "dans [Lasche:les] intérieurs",
+    "in den beiden Laschen am Steg": "dans les deux [Lasche:pl] sur [Steg:le]",
+    "in der Lasche aussen": "dans [Lasche:le] extérieur",
+    (
+        "sie scheren immer in zwei Fugen ab. Zwei hintereinander helfen gegen das Moment, das die "
+        "Querkraft neben der Mitte des Stosses macht"):
+        (
+            "ils travaillent toujours sur deux plans de [Schub:sg]. Deux en file aident contre "
+            "[Moment:le] que [Querkraft:le] produit à côté du milieu du joint"),
+    "so gross, dass die Mutter neben der Ausrundung und den Laschen am Steg Platz hat":
+        (
+            "assez grand pour que l’écrou ait de la place à côté du congé et [Lasche:des] sur "
+            "[Steg:le]"),
+    (
+        "so scheren die Schrauben in zwei Fugen ab, und der Stoss wird kürzer. Aussen und innen "
+        "soll etwa gleich viel Blech liegen"):
+        (
+            "[Schraube:les] travaillent alors sur deux plans de [Schub:sg], et le joint devient "
+            "plus court. Il faut à peu près autant de [Blech:sg] à l’extérieur qu’à l’intérieur"),
+    (
+        "{profil}, gestossen mit Laschen an beiden Flanschen und am Steg. Je Seite des Stosses {n}"
+        " Schrauben {schraube} an jedem Flansch und {m} am Steg."):
+        (
+            "{profil}, assemblé bout à bout avec des [Lasche:pl] sur les deux [Flansch:pl] et sur "
+            "[Steg:le]. Par côté du joint {n} [Schraube:pl] {schraube} sur chaque [Flansch:sg] et "
+            "{m} sur [Steg:le]."),
+    "üblich ist jede etwas dicker als der halbe Steg, mindestens 6 mm":
+        "d’habitude, chacun est un peu plus épais que la moitié [Steg:du], au moins 6 mm",
+    "Blick auf den oberen Flansch": "[Ansicht:Sg] sur [Flansch:le] supérieure",
+    (
+        "je Seite des Stosses zwei Reihen, eine auf jeder Seite des Stegs. Sie übertragen die Zug-"
+        " und die Druckkraft aus dem Moment"):
+        (
+            "deux files par côté du joint, une de chaque côté [Steg:du]. Elles transmettent la "
+            "traction et la compression dues [Moment:au]"),
+    "Abstand der Schrauben hintereinander, am Flansch und am Steg":
+        "Entraxe [Schraube:des] en file, sur [Flansch:le] et sur [Steg:le]",
+    "Randabstand am Ende der Laschen und des Profils, am Steg auch oben und unten":
+        (
+            "Distance à l’extrémité [Lasche:des] et [Profil:du], sur [Steg:le] aussi en haut et en"
+            " bas"),
+    "hintereinander, am Flansch und am Steg gleich":
+        "en file, le même sur [Flansch:le] et sur [Steg:le]",
+    "vom Loch zum Ende der Laschen und des Profils, am Steg auch nach oben und unten":
+        (
+            "du trou à l’extrémité [Lasche:des] et [Profil:du], sur [Steg:le] aussi vers le haut "
+            "et le bas"),
 }

@@ -255,6 +255,11 @@ def beispiel() -> Projekt:
     # grün; am knappsten ist die Naht am Steg, die ihren Teil vom Moment trägt.
     rahmen = projekt.verbindung(T("Träger biegesteif an Stütze"), art="rahmenknoten")
     rahmen.kombination("GZT", V=80.0, M=-60.0)
+
+    # Und dasselbe Profil, neben der Stütze mit Laschen gestossen -- grün; am
+    # knappsten ist der gezogene Flansch an seinen Schraubenlöchern.
+    stoss = projekt.verbindung(T("Träger mit Laschen gestossen"), art="traegerstoss")
+    stoss.kombination("GZT", V=60.0, M=70.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

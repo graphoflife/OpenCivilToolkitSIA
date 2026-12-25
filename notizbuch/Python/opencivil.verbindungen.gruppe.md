@@ -1,5 +1,5 @@
 ---
-erzeugt: b0343ea6d93b
+erzeugt: 8435092b982b
 art: modul
 tags: [modul]
 ---
@@ -151,6 +151,8 @@ Die Schraube mit der grössten Kraft.
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.profilstoss]]
+- [[opencivil.verbindungen.arten.profilstoss_bild]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
@@ -158,4 +160,5 @@ Die Schraube mit der grössten Kraft.
 - [[opencivil.verbindungen.knoten]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.stoss]]
 - [[opencivil.web.verbindungsdaten]]

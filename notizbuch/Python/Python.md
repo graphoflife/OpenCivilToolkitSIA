@@ -1,5 +1,5 @@
 ---
-erzeugt: a2d5b0fc0e54
+erzeugt: 92e3c8ad481a
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -526,6 +526,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.kreuz_bild]] – Ansicht und Schnitt zweier gekreuzter Hölzer.
       - [[opencivil.verbindungen.arten.laschenstoss]] – zwei Hölzer, mit Laschen aus Holz gestossen.
       - [[opencivil.verbindungen.arten.mit_bolzen]] – was die Verbindungen mit Bolzen im Holz teilen.
+      - [[opencivil.verbindungen.arten.profilstoss]] – ein I-Profil, mit geschraubten Laschen gestossen.
+      - [[opencivil.verbindungen.arten.profilstoss_bild]] – Ansicht, Blick von oben und Schnitt eines Stosses mit Laschen.
       - [[opencivil.verbindungen.arten.rahmenknoten]] – ein Träger, biegesteif an den Flansch einer Stütze geschweisst.
       - [[opencivil.verbindungen.arten.rahmenknoten_bild]] – Ansicht und Schnitt eines geschweissten Rahmenknotens.
       - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
@@ -568,7 +570,9 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).
     - [[opencivil.verbindungen.nachweise_holzfuss]] – die Nachweise für ein Holz auf Beton (SIA 265:2012, SIA 262:2025).
     - [[opencivil.verbindungen.nachweise_knoten]] – die Nachweise eines geschweissten Rahmenknotens (SIA 263:2013, 6.6).
+    - [[opencivil.verbindungen.nachweise_stoss]] – was ein Stoss mit Laschen neben Schrauben und Löchern braucht.
     - [[opencivil.verbindungen.nachweise_versatz]] – die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).
+    - [[opencivil.verbindungen.stoss]] – woraus der Stoss eines I-Profils mit Laschen für seine Nachweise besteht.
     - [[opencivil.verbindungen.uebersicht]] – was über der Nachweistabelle einer Verbindung steht.
     - [[opencivil.verbindungen.zeichnung]] – woraus das Bild einer Verbindung besteht.
 - [[opencivil.verbund]] – Verbundbau nach SIA 264:2014.

@@ -24,7 +24,7 @@ from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import PROFILREIHEN
 from opencivil.stahlprofile.winkel import WINKEL
 from opencivil.verbindungen.arten import (
-    ARTEN, Paarung, gekreuzt, holzende, knotenblech, rahmenknoten, schlitzblech, stuetzenfuss,
+    ARTEN, Paarung, gekreuzt, holzende, knotenblech, profilstoss, rahmenknoten, schlitzblech, stuetzenfuss,
     winkelanschluss,
 )
 from opencivil.verbindungen.arten.auflage import Auflage
@@ -40,6 +40,7 @@ from opencivil.verbindungen.arten.fahnenblech import (
 )
 from opencivil.verbindungen.arten.holzstuetze import Holzstuetze
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
+from opencivil.verbindungen.arten.profilstoss import Traegerstoss
 from opencivil.verbindungen.arten.rahmenknoten import Rahmenknoten
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.schwelle import Schwelle
@@ -163,6 +164,17 @@ def _am_knoten(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     return zeilen
 
 
+def _am_laschenstoss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    k = max(verbindung.kombinationen, default=None,
+            key=lambda k: max(befund.wirkungen[k.kennung].zug, befund.wirkungen[k.kennung].druck))
+    if k is None:
+        return []
+    s = befund.wirkungen[k.kennung]
+    return [zeile(T("Am meisten bekommen die Laschen an einem Flansch in «{name}»: {F}. Den Schrauben am Steg "
+                    "bleiben {V} und {M}.", name=k.name, F=zahlformel("F_{Ed}", max(s.zug, s.druck), KN, 0),
+                    V=zahlformel("V_{Ed}", abs(s.V), KN, 0), M=zahlformel("M_{Ed}", s.steg.M, KNM, 1)))]
+
+
 def _am_rahmen(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     k = max(verbindung.kombinationen, key=lambda k: befund.wirkungen[k.kennung].H, default=None)
     if k is None:
@@ -269,6 +281,7 @@ def _an_der_betonfuge(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
 _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte,
     Winkelanschluss: _an_winkeln, Knotenblech: _am_knoten, Rahmenknoten: _am_rahmen,
+    Traegerstoss: _am_laschenstoss,
     Schlitzblech: _am_holz, Aussenbleche: _am_holz, Laschenstoss: _am_stoss,
     Gekreuzt: _am_kreuz,
     Schwelle: _in_der_fuge, Holzauflager: _in_der_fuge,
@@ -302,6 +315,8 @@ def katalog() -> Dict[str, Any]:
         "stabzahlen": stellungen(knotenblech.Stabzahl),
         "schenkel": stellungen(knotenblech.Schenkelwahl),
         "systemlinien": stellungen(knotenblech.Systemlinie),
+        "flanschlaschen": stellungen(profilstoss.Flanschlaschen, bild="vb-flanschlaschen"),
+        "momentwege": stellungen(profilstoss.Momentweg),
         "stuetzenenden": stellungen(rahmenknoten.Stuetzenende, bild="vb-stuetzenende"),
         "nahtarten": stellungen(rahmenknoten.Nahtart),
         "rippen": stellungen(rahmenknoten.Rippenwahl, bild="vb-rippen"),

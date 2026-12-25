@@ -1104,7 +1104,8 @@ man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
 
 **Verbindungen:** zuerst wählt man, was verbunden wird, dann wie. Bis jetzt
 gibt es das Fahnenblech, die kurze Stirnplatte, den Winkelanschluss, den Stab
-an einem Knotenblech und den geschweissten Rahmenknoten (Stahl–Stahl), das
+an einem Knotenblech, den geschweissten Rahmenknoten und den Trägerstoss mit
+Laschen (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln und die Bleche aussen mit Bolzen (Stahl–Holz), den
 Laschenstoss, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
 Trägerauflager und den Versatz (Holz–Holz), den Stützenfuss, gelenkig und eingespannt
@@ -1142,6 +1143,13 @@ Stütze läuft durch oder endet über dem Träger; Rippen und Stegbleche sind
 wählbar. Nachgewiesen sind die Kraft der Flansche in der Stütze, ihr Schubfeld
 und alle Nähte. Wie weit sich der Knoten verdreht, ist nicht gerechnet, und ein
 zweiter Träger auf der anderen Seite der Stütze fehlt noch.
+
+Der Trägerstoss nach SIA 263:2013: zwei Stücke desselben I-Profils, mit Laschen
+an beiden Flanschen und am Steg zusammengeschraubt. Moment und Normalkraft
+verteilen sich nach der Steifigkeit auf Flansche und Steg, oder die Flansche
+tragen das ganze Moment. Nachgewiesen sind die Schrauben, die Lochleibung, der
+Riss durch die Löcher, die Spannung und das Knicken der Laschen und der
+geschwächte Flansch des Trägers. Vorgespannte, gleitfeste Schrauben fehlen noch.
 
 Das Schlitzblech nach SIA 265:2012 und SIA 263:2013: ein bis vier Bleche in
 Schlitzen eines Holzes, mit Stabdübeln ⌀8 bis ⌀30, für Zug, Druck, Querkraft

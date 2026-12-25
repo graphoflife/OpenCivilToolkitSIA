@@ -101,3 +101,16 @@ export function bauteilkachel(art, liste, titel, e, aendern) {
     }, traeger.fehlt || tragend.fehlt),
   };
 }
+
+/** Die Kachel «Bauteile», wo auf beiden Seiten dasselbe Profil liegt. */
+export function profilkachel(art, e, aendern) {
+  const setzen = (schluessel) => (w) => aendern((x) => { x[schluessel] = w; });
+  const stahl = materialwahl('verbindung', e, 'stahl_traeger', {
+    text: t('Baustahl'), titel: t('Der Stahl des Trägers'), setzen: setzen('stahl_traeger'),
+  });
+  return {
+    schluessel: 'vb-bauteile', name: t('Bauteile'), titel: t('Bauteile'), hilfe: hilfeVon(art, 'bauteile'),
+    inhalt: () => [karte(t('Träger'), [...profilZeilen(e.traeger, setzen('traeger')), stahl.zeile])],
+    stand: () => standOhne({ an: true, text: e.traeger }, stahl.fehlt),
+  };
+}

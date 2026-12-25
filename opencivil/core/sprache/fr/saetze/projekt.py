@@ -2801,4 +2801,18 @@ SAETZE: Dict[str, str] = {
     "Zwei Stegbleche": "Deux [Stegblech:pl]",
     "Überstand c_o": "Dépassement c_o",
     "Rahmenecke mit Rippen": "[Ecke:Sg] [Rahmen:de] avec [Steife:pl]",
+    "Abstand p_z": "Distance p_z",
+    "Breite b_I": "Largeur b_I",
+    "Breite b_L": "Largeur b_L",
+    "Dicke t_I": "Épaisseur t_I",
+    "Fuge g": "Intervalle g",
+    "Schrauben am Flansch hintereinander": "[Schraube:Pl] en file sur [Flansch:le]",
+    "Schrauben am Steg hintereinander": "[Schraube:Pl] en file sur [Steg:le]",
+    "Schrauben am Steg übereinander": "[Schraube:Pl] superposés sur [Steg:le]",
+    "Trägerstoss": "[Trägerstoss:Sg]",
+    "Trägerstoss, Laschen aussen und innen":
+        "[Trägerstoss:Sg], [Lasche:pl] extérieurs et intérieurs",
+    "Trägerstoss, nur die Flansche tragen M": "[Trägerstoss:Sg], seules [Flansch:les] portent M",
+    "Trägerstoss, zu hohe Laschen": "[Trägerstoss:Sg], [Lasche:pl] trop hauts",
+    "Träger mit Laschen gestossen": "[Träger:Sg] assemblée bout à bout avec des [Lasche:pl]",
 }

@@ -249,7 +249,8 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       die Betonierfuge, der Bewehrungsanschluss, die Holzstütze und die
       Schwelle auf Beton. Von Teil 7 steht der geschweisste
       Rahmenknoten (2026-12-25); später noch schräge Rippen im Schubfeld, ein
-      Träger auf beiden Seiten und die Drehfeder. Es folgen: 7 Trägerstoss,
+      Träger auf beiden Seiten und die Drehfeder. Der Trägerstoss mit Laschen steht
+      auch; später noch gleitfeste, vorgespannte Schrauben. Es folgen: 7
       Stützenstoss, biegesteife Stirnplatte;
       8 Vollgewindeschrauben, Nägel, Balkenschuhe; 9 Ankerplatte, Konsole,
       Köcher; 10 Rohrknoten und Seltenes. Zum Stützenfuss gehören

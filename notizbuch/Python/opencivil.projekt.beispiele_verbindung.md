@@ -1,5 +1,5 @@
 ---
-erzeugt: 6bdff43803cc
+erzeugt: 37190a68f2ee
 art: modul
 tags: [modul]
 ---
@@ -206,6 +206,17 @@ Eine raue Betonierfuge mit Stäben, unter Druck und unter Zug. Eine ohne
 Stäbe: der Druck hilft, Zug öffnet sie. Eine Wand, deren Fuge in jedem
 Zustand ist: ganz gedrückt, zum Teil, offen. Eine mit den Stäben in der
 Mitte und zu kurzen Längen. Und eine, in der sie keinen Platz haben.
+
+### _traegerstoesse
+
+```python
+def _traegerstoesse(p: Projekt) -> None
+```
+
+Ein HEB 300 mit Laschen aussen und innen: unter dem vollen Moment reissen die am Steg,
+unter reiner Normalkraft hält er. Ein IPE 500, dessen Flansche das ganze Moment
+tragen und an den Löchern reissen. Und einer, dessen Laschen nicht zwischen
+die Ausrundungen passen.
 
 
 ## Braucht

@@ -1,10 +1,10 @@
 ---
-erzeugt: 8d19f0771873
+erzeugt: 9b5f417e7528
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 6 Formeln, in der Folge, in der gerechnet wird.
+> 8 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -14,6 +14,8 @@ tags: [thema]
 4. [[Erfüllungsgrad]]
 5. [[Kraft, auf mehrere gleiche Teile verteilt]]
 6. [[Querschnitt des Schafts]]
+7. [[Abminderung eines langen Schraubenanschlusses]]
+8. [[Scherwiderstand, abgemindert]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -54,7 +54,7 @@ from opencivil.projekt.verbindung_holz import (
     AussenblecheEintrag, GekreuztEintrag, HolzauflagerEintrag, LaschenstossEintrag, SchlitzblechEintrag,
     SchwelleEintrag, VersatzEintrag,
 )
-from opencivil.projekt.verbindung_stahl import RahmenknotenEintrag
+from opencivil.projekt.verbindung_stahl import RahmenknotenEintrag, TraegerstossEintrag
 from opencivil.stahlprofile.tabelle import profil
 from opencivil.stahlprofile.winkel import winkel
 from opencivil.verbindungen.arten import (
@@ -365,7 +365,7 @@ class VerbindungEintrag(BauteilEintrag):
 
     stahl_traeger: str = materialfeld("baustahl", wirkt=wenn(
         "art", Verbindungsart.FAHNENBLECH, Verbindungsart.STIRNPLATTE,
-        Verbindungsart.WINKELANSCHLUSS, Verbindungsart.RAHMENKNOTEN))
+        Verbindungsart.WINKELANSCHLUSS, Verbindungsart.RAHMENKNOTEN, Verbindungsart.TRAEGERSTOSS))
     stahl_stab: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.KNOTENBLECH))
     tragend: str = "HEA 200"
     """Das Profil, das ihn trägt: die Stütze oder der Hauptträger."""
@@ -403,6 +403,7 @@ class VerbindungEintrag(BauteilEintrag):
                                                    heisst=T("Winkelanschluss"))
     knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T("Stab an Knotenblech"))
     rahmenknoten: RahmenknotenEintrag = teil(RahmenknotenEintrag, heisst=T("Rahmenknoten"))
+    traegerstoss: TraegerstossEintrag = teil(TraegerstossEintrag, heisst=T("Trägerstoss"))
     schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T("Schlitzblech"))
     aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T("Bleche aussen"))
     laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T("Laschenstoss"))

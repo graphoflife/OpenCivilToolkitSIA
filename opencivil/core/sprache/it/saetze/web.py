@@ -623,4 +623,10 @@ SAETZE: Dict[str, str] = {
         (
             "[Flansch:Un] [Träger:del] riceve di più in «{name}»: {H}. [Schubfeld:Nel] "
             "[Stütze:del] agisce allora {V}."),
+    (
+        "Am meisten bekommen die Laschen an einem Flansch in «{name}»: {F}. Den Schrauben am Steg "
+        "bleiben {V} und {M}."):
+        (
+            "[Lasche:I] su [Flansch:un] ricevono di più in «{name}»: {F}. [Schraube:Ai] [Steg:sul]"
+            " restano {V} e {M}."),
 }

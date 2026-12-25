@@ -1,5 +1,5 @@
 ---
-erzeugt: e91d3ce51c3a
+erzeugt: 880d99d21455
 art: formel
 tags: [formel]
 ---
@@ -115,6 +115,8 @@ $$
 - [[Schubfeld in der Stütze]]
 - [[Kehlnaht am Flansch]]
 - [[Kehlnaht am Steg]]
+- [[Zug im Flansch am Stoss]]
+- [[Druck in den Laschen]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

@@ -176,8 +176,8 @@ def _je_blech(p: Protokoll, w: Zwischenwerte, F: Wert, blech: Lochblech) -> Wert
     # Von N und V heissen die Teile F_N und F_V: es ist immer dieselbe Formel.
     symbol = re.sub(r"^([NV])_\{", r"F_{\1,", F.definition.symbol).replace("Ed", f"Ed,{blech.index}")
     return _geteilt(p, w, F, blech.anzahl, symbol,
-                    T("{blech}: Kraft in einem von {anzahl}", blech=blech.name,
-                      anzahl=blech.anzahl))
+                    blech.teil or T("{blech}: Kraft in einem von {anzahl}", blech=blech.name,
+                                    anzahl=blech.anzahl))
 
 
 def schraubenkraft_schreiben(p: Protokoll, w: Zwischenwerte, bild: Schraubenbild,

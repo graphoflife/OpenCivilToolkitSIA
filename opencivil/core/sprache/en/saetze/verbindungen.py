@@ -3175,4 +3175,267 @@ SAETZE: Dict[str, str] = {
         (
             "Above the [Träger:sg] there is no room for the outer [Naht:sg]: c_o must be at least "
             "{ab:.0f} mm, or the [Flansch:pl] need full penetration."),
+    "5 bis 10 mm sind üblich, damit sich die Stücke einpassen lassen":
+        "5 to 10 mm are usual, so that the pieces can be fitted in",
+    "Abstand der Schrauben am Steg übereinander":
+        "Spacing of the [Schraube:pl] at the [Steg:sg], one above the other",
+    "Abstand der beiden Reihen am Flansch, quer zum Steg":
+        "Distance between the two rows at the [Flansch:sg], across the [Steg:sg]",
+    "Am Flansch hintereinander": "At the [Flansch:sg], in line",
+    "Am Steg hintereinander": "At the [Steg:sg], in line",
+    "Am Steg übereinander": "At the [Steg:sg], one above the other",
+    "Auch Druck geht ganz durch die Laschen: in der Fuge berühren sich die Stücke nicht.":
+        (
+            "Compression too passes entirely through the [Lasche:pl]: the pieces do not touch in "
+            "the gap."),
+    "Auf jeder Seite des Stosses zwei Reihen, eine auf jeder Seite des Stegs":
+        "On each side of the splice two rows, one on each side of the [Steg:sg]",
+    (
+        "Aussen liegen {aussen:.0f} mm² Blech, innen {innen:.0f} mm²: bei so verschiedenen Flächen"
+        " teilt sich die Kraft nicht mehr hälftig, wie hier gerechnet."):
+        (
+            "There are {aussen:.0f} mm² of [Blech:sg] outside and {innen:.0f} mm² inside: with "
+            "areas so different the force no longer splits in half, as calculated here."),
+    "Aussen und innen": "Outside and inside",
+    "Beide Flansche sind gedrückt.": "Both [Flansch:pl] are in compression.",
+    "Bezogene Schlankheit zwischen den Schrauben":
+        "Relative [Schlankheit:sg] between the [Schraube:pl]",
+    (
+        "Biegesteif: zwei Stücke desselben Trägers, mit Laschen an Flanschen und Steg "
+        "zusammengeschraubt, für Moment, Querkraft und Normalkraft"):
+        (
+            "Rigid: two pieces of the same [Träger:sg], bolted together with [Lasche:pl] at the "
+            "[Flansch:pl] and the [Steg:sg], for [Moment:sg], [Querkraft:sg] and [Normalkraft:sg]"),
+    "Biegung quer zum Steg und Torsion.": "[Biegung:Sg] across the [Steg:sg] and [Torsion:sg].",
+    "Breite aussen": "Width outside",
+    "Breite der Laschen aussen am Flansch": "Width of the [Lasche:pl] outside the [Flansch:sg]",
+    "Breite einer Lasche innen am Flansch, ab seinem Rand":
+        "Width of one [Lasche:sg] inside the [Flansch:sg], from its [Rand:sg]",
+    "Breite innen": "Width inside",
+    (
+        "Das Rutschen im Spiel der Löcher: der Träger knickt am Stoss etwas ab. Wo das stört, "
+        "braucht es vorgespannte Schrauben, die nicht gleiten."):
+        (
+            "Slip within the hole clearance: the [Träger:sg] gets a slight kink at the splice. "
+            "Where that matters, it takes preloaded [Schraube:pl] that do not slip."),
+    "Dazu innen zwei schmale, beidseits des Stegs: die Schrauben scheren in zwei Fugen ab":
+        (
+            "In addition two narrow ones inside, on both sides of the [Steg:sg]: the [Schraube:pl]"
+            " work in two [Schub:sg] planes"),
+    "Der Flansch reisst durch die Löcher": "The [Flansch:sg] tears through the holes",
+    "der Flansch reisst durch die Löcher": "the [Flansch:sg] tears through the holes",
+    (
+        "Der Träger selbst, auch sein Kippen: der Stoss gehört dorthin, wo er seitlich gehalten "
+        "oder wenig beansprucht ist."):
+        (
+            "The [Träger:sg] itself, including its [Kippen:sg]: the splice belongs where it is "
+            "held laterally or lightly loaded."),
+    "Der volle Flansch fliesst": "The full [Flansch:sg] yields",
+    "der volle Flansch fliesst": "the full [Flansch:sg] yields",
+    "Dicke aussen": "Thickness outside",
+    "Dicke der Laschen aussen am Flansch": "Thickness of the [Lasche:pl] outside the [Flansch:sg]",
+    "Dicke der Laschen innen am Flansch": "Thickness of the [Lasche:pl] inside the [Flansch:sg]",
+    "Dicke einer Lasche am Steg": "Thickness of one [Lasche:sg] at the [Steg:sg]",
+    "Dicke innen": "Thickness inside",
+    "Die Flansche tragen das ganze Moment als Kräftepaar, der Steg die Querkraft.":
+        (
+            "The [Flansch:pl] carry the whole [Moment:sg] as a force couple, the [Steg:sg] the "
+            "[Querkraft:sg]."),
+    "Die Lasche ist breiter als der Flansch: b_L darf höchstens {bis:.0f} mm sein.":
+        "The [Lasche:sg] is wider than the [Flansch:sg]: b_L may be at most {bis:.0f} mm.",
+    (
+        "Die Laschen am Steg passen nicht zwischen die Ausrundungen: sie sind {h:.0f} mm hoch, "
+        "Platz ist für {platz:.0f} mm."):
+        (
+            "The [Lasche:pl] at the [Steg:sg] do not fit between the root radii: they are {h:.0f} "
+            "mm high, there is room for {platz:.0f} mm."),
+    "Die Laschen an den Flanschen tragen das ganze Moment, die am Steg nur die Querkraft":
+        (
+            "The [Lasche:pl] at the [Flansch:pl] carry the whole [Moment:sg], those at the "
+            "[Steg:sg] only the [Querkraft:sg]"),
+    (
+        "Die Laschen an einem Flansch sind schwächer als er selbst: sie fliessen bei {laschen:.0f}"
+        " kN, er bei {flansch:.0f} kN."):
+        (
+            "The [Lasche:pl] at one [Flansch:sg] are weaker than the [Flansch:sg] itself: they "
+            "yield at {laschen:.0f} kN, it does at {flansch:.0f} kN."),
+    "Die Laschen aussen und die beiden innen bekommen je die halbe Kraft eines Flanschs.":
+        (
+            "The outer [Lasche:pl] and the two inner ones each take half the force of a "
+            "[Flansch:sg]."),
+    "Die Laschen innen stossen an die Ausrundung: b_I darf höchstens {bis:.0f} mm sein.":
+        "The inner [Lasche:pl] run into the root radius: b_I may be at most {bis:.0f} mm.",
+    (
+        "Die Schrauben am Steg sitzen neben der Mitte des Stosses: die Querkraft bringt ihnen dazu"
+        " das Moment V · e_S."):
+        (
+            "The [Schraube:pl] at the [Steg:sg] sit beside the middle of the splice: the "
+            "[Querkraft:sg] adds the [Moment:sg] V · e_S to them."),
+    (
+        "Die obersten und untersten Schrauben am Steg sind den Schrauben am Flansch im Weg: es "
+        "braucht am Steg weniger übereinander oder ein grösseres w."):
+        (
+            "The top and bottom [Schraube:pl] at the [Steg:sg] are in the way of the [Schraube:pl]"
+            " at the [Flansch:sg]: use fewer one above the other at the [Steg:sg] or a larger w."),
+    "Druck im Flansch [kN]": "Compression in the [Flansch:sg] [kN]",
+    "Druck in den Laschen": "Compression in the [Lasche:pl]",
+    "Druckspannung gegen Knickspannung":
+        "Compressive [Spannung:sg] against [Knicken:sg] [Spannung:sg]",
+    "Druckspannung in der Lasche": "Compressive [Spannung:sg] in the [Lasche:sg]",
+    "Druckspannung, bei der sie knickt": "Compressive [Spannung:sg] at which it buckles",
+    "Druckspannung: aussen und innen je die halbe Kraft":
+        "Compressive [Spannung:sg]: half the force outside, half inside",
+    "Eine auf jeder Seite des Stegs, bis vor die Ausrundung":
+        "One on each side of the [Steg:sg], up to the root radius",
+    "Eine auf jeder Seite des Stegs; ihre Höhe folgt aus den Schrauben":
+        "One on each side of the [Steg:sg]; their height follows from the [Schraube:pl]",
+    "Flansch des Trägers": "[Flansch:Sg] of the [Träger:sg]",
+    "Flansch ohne die Löcher": "[Flansch:Sg] without the holes",
+    "Flansche und Steg": "[Flansch:Pl] and [Steg:sg]",
+    "Fuge zwischen den beiden Trägern": "Gap between the two [Träger:pl]",
+    "Grösste Druckspannung in den beiden Laschen":
+        "Largest compressive [Spannung:sg] in the two [Lasche:pl]",
+    "Höchstens so breit wie der Flansch": "At most as wide as the [Flansch:sg]",
+    "Höhe der Laschen am Steg": "Height of the [Lasche:pl] at the [Steg:sg]",
+    "Je Flansch eine Lasche auf seiner Aussenseite: die Schrauben scheren in einer Fuge ab":
+        (
+            "One [Lasche:sg] per [Flansch:sg], on its outer face: the [Schraube:pl] work in one "
+            "[Schub:sg] plane"),
+    "Jeder Teil nimmt so viel vom Moment, wie seiner Steifigkeit entspricht":
+        "Each part takes as much of the [Moment:sg] as its [Steifigkeit:sg] calls for",
+    "Keine Lasche ist gedrückt.": "No [Lasche:sg] is in compression.",
+    "Kraft im gedrückten Flansch": "Force in the [Flansch:sg] in compression",
+    "Kraft im gezogenen Flansch": "Force in the [Flansch:sg] in tension",
+    "Lasche am Steg": "[Lasche:Sg] at the [Steg:sg]",
+    "Lasche aussen": "Outer [Lasche:sg]",
+    "Lasche aussen: die halbe Kraft": "Outer [Lasche:sg]: half the force",
+    "Laschen am Flansch": "[Lasche:Pl] at the [Flansch:sg]",
+    "Laschen am Steg": "[Lasche:Pl] at the [Steg:sg]",
+    "Laschen innen": "Inner [Lasche:pl]",
+    "Laschen innen: zusammen die halbe Kraft": "Inner [Lasche:pl]: half the force together",
+    "Länge der Laschen am Flansch": "Length of the [Lasche:pl] at the [Flansch:sg]",
+    "Länge der Laschen am Steg": "Length of the [Lasche:pl] at the [Steg:sg]",
+    "M in den Schrauben am Steg [kNm]": "M in the [Schraube:pl] at the [Steg:sg] [kNm]",
+    "Moment am äussersten Loch, höchstens": "[Moment:Sg] at the outermost hole, at most",
+    (
+        "Moment und Normalkraft verteilen sich nach der Steifigkeit auf Flansche und Steg, die "
+        "Querkraft geht durch den Steg."):
+        (
+            "[Moment:Sg] and [Normalkraft:sg] are shared between [Flansch:pl] and [Steg:sg] by "
+            "[Steifigkeit:sg], the [Querkraft:sg] goes through the [Steg:sg]."),
+    (
+        "Neben den Schrauben ist die Lasche am Flansch zu schmal: b_L muss mindestens {ab:.0f} mm "
+        "sein ({stelle})."):
+        (
+            "Beside the [Schraube:pl] the [Lasche:sg] at the [Flansch:sg] is too narrow: b_L must "
+            "be at least {ab:.0f} mm ({stelle})."),
+    (
+        "Neben den Schrauben sind die Laschen innen zu schmal: b_I muss mindestens {ab:.0f} mm "
+        "sein ({stelle})."):
+        (
+            "Beside the [Schraube:pl] the inner [Lasche:pl] are too narrow: b_I must be at least "
+            "{ab:.0f} mm ({stelle})."),
+    "Nur aussen": "Outside only",
+    "Nur die Flansche": "Only the [Flansch:pl]",
+    "Riss durch die ersten beiden Schrauben": "Tearing through the first two [Schraube:pl]",
+    "Schrauben hintereinander am Flansch, in jeder der zwei Reihen einer Seite":
+        "[Schraube:Pl] in line at the [Flansch:sg], in each of the two rows of one side",
+    "Schrauben hintereinander am Steg, auf einer Seite des Stosses":
+        "[Schraube:Pl] in line at the [Steg:sg], on one side of the splice",
+    "Schrauben im Stoss": "[Schraube:Pl] in the splice",
+    "Schrauben übereinander am Steg": "[Schraube:Pl] one above the other at the [Steg:sg]",
+    "Teil der Normalkraft, der durch den Steg geht":
+        "Part of the [Normalkraft:sg] that goes through the [Steg:sg]",
+    "Teil des Moments, der durch den Steg geht":
+        "Part of the [Moment:sg] that goes through the [Steg:sg]",
+    "Von der Mitte des Stosses zum Schwerpunkt der Schrauben am Steg":
+        (
+            "From the middle of the splice to the [Schwerpunkt:sg] of the [Schraube:pl] at the "
+            "[Steg:sg]"),
+    "Wo stossen": "Where to splice",
+    "Zug im Flansch [kN]": "Tension in the [Flansch:sg] [kN]",
+    "Zug im Flansch am Stoss": "Tension in the [Flansch:sg] at the splice",
+    "Zwischen den Achsen der Flansche": "Between the centre lines of the [Flansch:pl]",
+    "am Steg": "at the [Steg:sg]",
+    "am Steg übereinander: je weiter auseinander, desto mehr Moment tragen sie":
+        (
+            "one above the other at the [Steg:sg]: the further apart, the more [Moment:sg] they "
+            "carry"),
+    (
+        "am besten dort, wo das Moment klein ist: im Durchlaufträger etwa bei einem Fünftel der "
+        "Spannweite neben der Stütze"):
+        (
+            "best where the [Moment:sg] is small: in a [Durchlaufträger:sg] at about one fifth of "
+            "the [Spannweite:sg] beside the [Stütze:sg]"),
+    "am gedrückten Flansch": "at the [Flansch:sg] in compression",
+    "am gezogenen Flansch": "at the [Flansch:sg] in tension",
+    "das Moment; ob oben oder unten Zug ist, spielt keine Rolle":
+        "the [Moment:sg]; whether the tension is at top or bottom does not matter",
+    "das Stück zwischen den Schrauben reisst aus": "the piece between the [Schraube:pl] tears out",
+    (
+        "der Steg trägt je nach Profil 5 bis 20 % davon. Tragen nur die Flansche, werden ihre "
+        "Laschen stärker und die Schrauben am Steg weniger"):
+        (
+            "the [Steg:sg] carries 5 to 20 % of it, depending on the [Profil:sg]. If only the "
+            "[Flansch:pl] carry it, their [Lasche:pl] get stronger and the [Schraube:pl] at the "
+            "[Steg:sg] fewer"),
+    "die Streifen neben den Schrauben reissen aus": "the strips beside the [Schraube:pl] tear out",
+    "die schmaleren Streifen neben den Schrauben reissen aus":
+        "the narrower strips beside the [Schraube:pl] tear out",
+    "ein I-Profil, auf beiden Seiten des Stosses dasselbe":
+        "an I-[Profil:sg], the same on both sides of the splice",
+    "in den Laschen am Steg": "in the [Lasche:pl] at the [Steg:sg]",
+    "in den Laschen innen": "in the inner [Lasche:pl]",
+    "in den beiden Laschen am Steg": "in the two [Lasche:pl] at the [Steg:sg]",
+    "in der Lasche aussen": "in the outer [Lasche:sg]",
+    (
+        "sie scheren immer in zwei Fugen ab. Zwei hintereinander helfen gegen das Moment, das die "
+        "Querkraft neben der Mitte des Stosses macht"):
+        (
+            "they always work in two [Schub:sg] planes. Two in line help against the [Moment:sg] "
+            "that the [Querkraft:sg] causes beside the middle of the splice"),
+    "so gross, dass die Mutter neben der Ausrundung und den Laschen am Steg Platz hat":
+        (
+            "large enough for the nut to fit beside the root radius and the [Lasche:pl] at the "
+            "[Steg:sg]"),
+    (
+        "so scheren die Schrauben in zwei Fugen ab, und der Stoss wird kürzer. Aussen und innen "
+        "soll etwa gleich viel Blech liegen"):
+        (
+            "then the [Schraube:pl] work in two [Schub:sg] planes and the splice gets shorter. "
+            "There should be about as much [Blech:sg] inside as outside"),
+    (
+        "{profil}, gestossen mit Laschen an beiden Flanschen und am Steg. Je Seite des Stosses {n}"
+        " Schrauben {schraube} an jedem Flansch und {m} am Steg."):
+        (
+            "{profil}, spliced with [Lasche:pl] at both [Flansch:pl] and at the [Steg:sg]. Per "
+            "side of the splice {n} [Schraube:pl] {schraube} at each [Flansch:sg] and {m} at the "
+            "[Steg:sg]."),
+    "üblich ist jede etwas dicker als der halbe Steg, mindestens 6 mm":
+        "usually each is a little thicker than half the [Steg:sg], at least 6 mm",
+    "Blick auf den oberen Flansch": "[Ansicht:Sg] of the top [Flansch:sg]",
+    (
+        "die Laschen zusammen etwa so stark wie der Flansch, in gleichem Stahl also etwas mehr "
+        "Fläche als er: die Löcher schwächen auch sie"):
+        (
+            "the [Lasche:pl] together about as strong as the [Flansch:sg], so in the same steel "
+            "quality a little more area than it has: the holes weaken them too"),
+    (
+        "je Seite des Stosses zwei Reihen, eine auf jeder Seite des Stegs. Sie übertragen die Zug-"
+        " und die Druckkraft aus dem Moment"):
+        (
+            "two rows per side of the splice, one on each side of the [Steg:sg]. They transfer the"
+            " tension and the compression from the [Moment:sg]"),
+    "Abstand der Schrauben hintereinander, am Flansch und am Steg":
+        "Spacing of the [Schraube:pl] in line, at the [Flansch:sg] and at the [Steg:sg]",
+    "Randabstand am Ende der Laschen und des Profils, am Steg auch oben und unten":
+        (
+            "Distance to the end of the [Lasche:pl] and the [Profil:sg], at the [Steg:sg] also at "
+            "top and bottom"),
+    "hintereinander, am Flansch und am Steg gleich":
+        "in line, the same at the [Flansch:sg] and at the [Steg:sg]",
+    "vom Loch zum Ende der Laschen und des Profils, am Steg auch nach oben und unten":
+        (
+            "from the hole to the end of the [Lasche:pl] and the [Profil:sg], at the [Steg:sg] "
+            "also upwards and downwards"),
 }

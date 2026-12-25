@@ -39,6 +39,7 @@ from opencivil.verbindungen.einspannung import Einspannwirkung
 from opencivil.verbindungen.fuge import Fuge, Fugenwirkung
 from opencivil.verbindungen.fuss import Fuss, Fusswirkung
 from opencivil.verbindungen.nachweise import Verbindungsnachweis
+from opencivil.verbindungen.stoss import Stoss, Stosskraefte
 
 #: Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
 THEMA = T("Verbindungen", zusammenhang="stahlbau")
@@ -78,8 +79,8 @@ class Verbindungsbefund:
     """Warum sie nicht rechnet."""
 
     hinweise: List[str] = field(default_factory=list)
-    bausteine: Union[Bausteine, Fuss, Fuge, None] = None
-    wirkungen: Dict[str, Union[Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung]] = field(
+    bausteine: Union[Bausteine, Fuss, Fuge, Stoss, None] = None
+    wirkungen: Dict[str, Union[Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung, Stosskraefte]] = field(
         default_factory=dict)
     """Je Kennung einer Kombination, was sie bewirkt."""
 

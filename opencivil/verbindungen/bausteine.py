@@ -77,6 +77,9 @@ class Lochblech:
     anzahl: int = 1
     """Wie viele gleiche nebeneinander liegen: jedes bekommt seinen Teil der Kraft."""
 
+    teil: str = ""
+    """Wie dieser Teil heisst, wo die anderen Bleche anders aussehen."""
+
 
 def risse_am_ende(bild: Schraubenbild, e: float, hoehe: float,
                   scherlinie: float) -> Tuple[Riss, ...]:

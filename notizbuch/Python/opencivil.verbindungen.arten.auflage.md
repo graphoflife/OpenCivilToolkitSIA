@@ -1,5 +1,5 @@
 ---
-erzeugt: d10d5150d419
+erzeugt: b23937f3e1a8
 art: modul
 tags: [modul]
 ---
@@ -109,6 +109,7 @@ biegt, den Rest des Trägers nur, wo er ausgeklinkt ist.
 ## Gebraucht von
 
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]

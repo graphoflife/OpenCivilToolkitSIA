@@ -52,6 +52,30 @@ export const ZEICHEN = {
     pfade: ['M3 2v20 M9.5 2v20', 'M9.5 6h12 M9.5 18h12', 'M3 6h6.5 M3 18h6.5'],
     flaechen: ['M9.5 6V3.4L12.1 6z', 'M9.5 18v2.6l2.6-2.6z'],
   },
+  // Zwei Stücke eines Trägers, mit Laschen an Flanschen und Steg.
+  'vb-art-traegerstoss': {
+    pfade: ['M1.5 6h9.3v12H1.5 M22.5 6h-9.3v12h9.3', 'M7.5 9.5h9v5h-9z'],
+    flaechen: ['M5.5 3.4h13v2.6h-13z', 'M5.5 18h13v2.6h-13z'],
+  },
+  // Die Laschen am Flansch, von der Seite: Flansch, Lasche und die Schraube durch beide.
+  'vb-laschenflansch': {
+    pfade: ['M1.5 11h9.3v3.4H1.5 M22.5 11h-9.3v3.4h9.3', 'M7 5v12 M17 5v12'],
+    flaechen: ['M3.5 7.6h17V11h-17z'],
+  },
+  // Die Laschen am Steg, mit ihren Schrauben.
+  'vb-laschensteg': {
+    pfade: ['M1.5 3h9.3v18H1.5 M22.5 3h-9.3v18h9.3', 'M5 6.5h14v11H5z'],
+    voll: [[8, 9.5, 1], [8, 14.5, 1], [16, 9.5, 1], [16, 14.5, 1]],
+  },
+  // Ob innen am Flansch auch Laschen liegen, im Schnitt.
+  'vb-flanschlaschen-aussen': {
+    pfade: ['M4 9h16v3h-6.6v9 M10.6 21v-9H4V9'],
+    flaechen: ['M4 5.4h16V9H4z'],
+  },
+  'vb-flanschlaschen-beidseits': {
+    pfade: ['M4 9h16v3h-6.6v9 M10.6 21v-9H4V9'],
+    flaechen: ['M4 5.4h16V9H4z', 'M4 12h4.6v3H4z', 'M15.4 12H20v3h-4.6z'],
+  },
   // Die Nähte an Flansch und Steg.
   'vb-rahmennaht': {
     pfade: ['M4 2v20', 'M4 8h17.5 M4 12h17.5'],

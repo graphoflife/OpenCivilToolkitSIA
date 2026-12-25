@@ -1,5 +1,5 @@
 ---
-erzeugt: ce6f44f2575f
+erzeugt: 152e620bf7bb
 art: modul
 tags: [modul]
 ---
@@ -393,6 +393,7 @@ Eine Verbindung – siehe Dateikopf.
 - `winkelanschluss: WinkelanschlussEintrag = teil(WinkelanschlussEintrag, heisst=T('Winkelanschluss'))`
 - `knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T('Stab an Knotenblech'))`
 - `rahmenknoten: RahmenknotenEintrag = teil(RahmenknotenEintrag, heisst=T('Rahmenknoten'))`
+- `traegerstoss: TraegerstossEintrag = teil(TraegerstossEintrag, heisst=T('Trägerstoss'))`
 - `schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T('Schlitzblech'))`
 - `aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T('Bleche aussen'))`
 - `laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T('Laschenstoss'))`

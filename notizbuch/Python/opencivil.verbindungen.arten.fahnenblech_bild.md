@@ -1,5 +1,5 @@
 ---
-erzeugt: ce081964f05a
+erzeugt: 05b49b41c02c
 art: modul
 tags: [modul]
 ---
@@ -64,6 +64,7 @@ Der Träger ab `x` in der Ansicht, mit seinen Flanschen und seiner Ausklinkung, 
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech_bild]]
+- [[opencivil.verbindungen.arten.profilstoss_bild]]
 - [[opencivil.verbindungen.arten.rahmenknoten_bild]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.winkelanschluss_bild]]

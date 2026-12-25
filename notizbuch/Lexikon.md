@@ -1,5 +1,5 @@
 ---
-erzeugt: 0daf2b292c97
+erzeugt: 59180f48ccff
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-299 Begriffe.
+301 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -276,12 +276,14 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Sturz · die Stürze | lintel · lintels | le linteau · les linteaux | l’architrave · gli architravi |
 | die Stütze · die Stützen | column · columns ? | la colonne · les colonnes ? | il pilastro · i pilastri ? |
 | der Stützenfuss · die Stützenfüsse | column base · column bases ? | le pied de colonne · les pieds de colonne ? | il piede di pilastro · i piedi di pilastro ? |
+| der Stützenstoss · die Stützenstösse | column splice · column splices ? | le joint de colonne · les joints de colonne ? | il giunto di pilastro · i giunti di pilastro ? |
 | der Stützstreifen · die Stützstreifen | column strip · column strips ? | la bande d’appui · les bandes d’appui ? | la striscia di colonna · le strisce di colonna ? |
 | die Systemlinie · die Systemlinien | system line · system lines ? | la ligne de système · les lignes de système ? | la linea di sistema · le linee di sistema ? |
 | die Teilung · die Teilungen | bar spacing · bar spacings ? | l’espacement · les espacements | l’interasse · gli interassi ? |
 | die Torsion · die Torsionen | torsion ? | la torsion · les torsion ? | la torsione · le torsione ? |
 | das Torsionsmoment · die Torsionsmomente | torsional moment · torsional moments ? | le moment de torsion · les moments de torsion ? | il momento torcente · i momenti torcenti ? |
 | der Träger · die Träger | girder · girders ? | la poutre · les poutres ? | la trave · le travi ? |
+| der Trägerstoss · die Trägerstösse | beam splice · beam splices ? | le joint de poutre · les joints de poutre ? | il giunto di trave · i giunti di trave ? |
 | der Tragfähigkeitsfaktor · die Tragfähigkeitsfaktoren | bearing capacity factor · bearing capacity factors ? | le facteur de capacité portante · les facteurs de capacité portante ? | il fattore di capacità portante · i fattori di capacità portante ? |
 | das Trägheitsmoment · die Trägheitsmomente | second moment of area · second moments of area | le moment d’inertie · les moments d’inertie | il momento d’inerzia · i momenti d’inerzia |
 | die Tragsicherheit · die Tragsicherheiten | structural safety ? | la sécurité structurale · les sécurité structurale ? | la sicurezza strutturale · le sicurezza strutturale |
@@ -894,6 +896,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Stützenfuss**, English: nicht nachgeschlagen, aus dem Fachgebrauch (EN 1993-1-8: column bases)
 - **Stützenfuss**, Français: nicht nachgeschlagen; in Frankreich «pied de poteau»
 - **Stützenfuss**, Italiano: nicht nachgeschlagen; auch «base della colonna»
+- **Stützenstoss**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Stützenstoss**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; in Frankreich «joint de poteau»
+- **Stützenstoss**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Stützstreifen**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Stützstreifen**, Français: EN 1992 FR (Febelcem) «bande sur appuis»; keine Schweizer Quelle gelesen
 - **Stützstreifen**, Italiano: zur Wahl «pilastro» passend wäre «striscia sui pilastri»; keine Schweizer Quelle gelesen
@@ -911,6 +916,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Träger**, English: nicht nachgeschlagen, aus dem Fachgebrauch; oft auch einfach «beam»
 - **Träger**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; gleich wie Balken; zur Unterscheidung «poutre maîtresse» oder «sommier»
 - **Träger**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; gleich wie Balken; zur Unterscheidung «trave principale»
+- **Trägerstoss**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Trägerstoss**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «éclissage», «aboutage»
+- **Trägerstoss**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Tragfähigkeitsfaktor**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Tragfähigkeitsfaktor**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «facteur de portance»
 - **Tragfähigkeitsfaktor**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -1082,7 +1090,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
 - Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Giebel (en), Giebel (fr), Giebel (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)
-- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Ausklinkung (en), Ausklinkung (fr), Ausklinkung (it), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rahmenknoten (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubfeld (en), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stegblech (en), Steife (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it)
+- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Ausklinkung (en), Ausklinkung (fr), Ausklinkung (it), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rahmenknoten (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubfeld (en), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stegblech (en), Steife (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Stützenstoss (en), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Trägerstoss (en), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990 1.5.1.1): Bauwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990; SIA 260 en: Basis of structural design): Tragwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 5.6.4): Fachwerkmodell (en)
@@ -1203,7 +1211,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - https://www.lausanne.ch/prestations/urbanisme/demande-permis-de-construire.html («plans, coupes et façades»); Wikidata (wbgetentities, Labels/Sitelinks) Q18965: Grundriss (fr)
 - keine Fundstelle gelesen; allgemeiner Fachgebrauch: Annahme (en), Ansicht (en), Ansicht (fr), Ansicht (it), Formelsammlung (fr), Formelsammlung (it), Handrechnung (en), Handrechnung (fr), Handrechnung (it), Herleitung (en), Herleitung (fr), Herleitung (it)
 - keine Fundstelle; nach Eurocode 4 «profiled steel sheeting»: Profilblechstahl (en)
-- keine gelesene Quelle, gängiger Fachbegriff: Achse (fr), Achse (it), Auflager (it), Aussparung (en), Aussparung (fr), Aussparung (it), Bauteil (fr), Bauteil (it), Decke (en), Decke (fr), Durchlaufträger (fr), Durchlaufträger (it), Ecke (fr), Ecke (it), Einspannung (fr), Einspannung (it), Feld (fr), Feld (it), Flansch (fr), Flansch (it), Fundament (fr), Fundament (it), Gelenk (fr), Gelenk (it), Kante (fr), Kante (it), Kern (fr), Kern (it), Knoten (it), Kragarm (it), Öffnung (fr), Öffnung (it), Pfeiler (it), Plattenrand (fr), Plattenrand (it), Querschnitt (fr), Querschnitt (it), Rahmen (it), Rahmenknoten (fr), Rahmenknoten (it), Rand (fr), Rand (it), Rippe (fr), Rippe (it), Rohr (fr), Rohr (it), Scheibe (en), Scheibe (fr), Scheibe (it), Schubfeld (fr), Schubfeld (it), Schubwand (it), Stab (it), Steg (fr), Steg (it), Stegblech (fr), Stegblech (it), Steife (fr), Steife (it)
+- keine gelesene Quelle, gängiger Fachbegriff: Achse (fr), Achse (it), Auflager (it), Aussparung (en), Aussparung (fr), Aussparung (it), Bauteil (fr), Bauteil (it), Decke (en), Decke (fr), Durchlaufträger (fr), Durchlaufträger (it), Ecke (fr), Ecke (it), Einspannung (fr), Einspannung (it), Feld (fr), Feld (it), Flansch (fr), Flansch (it), Fundament (fr), Fundament (it), Gelenk (fr), Gelenk (it), Kante (fr), Kante (it), Kern (fr), Kern (it), Knoten (it), Kragarm (it), Öffnung (fr), Öffnung (it), Pfeiler (it), Plattenrand (fr), Plattenrand (it), Querschnitt (fr), Querschnitt (it), Rahmen (it), Rahmenknoten (fr), Rahmenknoten (it), Rand (fr), Rand (it), Rippe (fr), Rippe (it), Rohr (fr), Rohr (it), Scheibe (en), Scheibe (fr), Scheibe (it), Schubfeld (fr), Schubfeld (it), Schubwand (it), Stab (it), Steg (fr), Steg (it), Stegblech (fr), Stegblech (it), Steife (fr), Steife (it), Stützenstoss (fr), Stützenstoss (it), Trägerstoss (fr), Trägerstoss (it)
 - keine gelesene Quelle, gängiger Fachbegriff (classe d’opera, SIA 261): Bauwerk (it)
 - keine öffentliche Quelle gelesen, übliche Fachsprache: Biegesteifigkeit (it), Druckdiagonale (en), Druckdiagonale (it), Druckzone (fr), Druckzonenhöhe (fr), Druckzonenhöhe (it), Erfüllungsgrad (en), Erfüllungsgrad (it), Fliessdehnung (fr), Fliessdehnung (it), Kipplänge (en), Kipplänge (fr), Kipplänge (it), Mittelwert (fr), Normalkraftwiderstand (it), Querkraftwiderstand (it), Rissmoment (fr), Spannungsblock (fr), Verformungsvermögen (fr), Verformungsvermögen (it), Werkstoffgesetz (en), Werkstoffgesetz (fr), Widerstandsbeiwert (fr), Widerstandsbeiwert (it), Widerstandsmoment (it), Zugfestigkeit (it)
 - keine öffentliche Quelle gelesen, übliche Fachsprache (EN 1997 it): Gleiten (it)

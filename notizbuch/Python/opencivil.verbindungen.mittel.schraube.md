@@ -1,5 +1,5 @@
 ---
-erzeugt: 8c14847bb67d
+erzeugt: fefe66723bc8
 art: modul
 tags: [modul]
 ---
@@ -288,11 +288,13 @@ steht an ihren Zeichen, `titel` nennt Bauteil und Richtung.
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
+- [[opencivil.projekt.verbindung_stahl]]
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
+- [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bausteine]]
@@ -302,8 +304,10 @@ steht an ihren Zeichen, `titel` nennt Bauteil und Richtung.
 
 ## Formeln aus diesem Modul
 
+- [[Abminderung eines langen Schraubenanschlusses]] · `abscheren_schreiben`
 - [[Lochleibungswiderstand]] · `lochleibung_schreiben`
 - [[Lochleibungswiderstand bei kleinem Lochabstand]] · `lochleibung_schreiben`
 - [[Lochleibungswiderstand, obere Grenze]] · `lochleibung_schreiben`
 - [[Querschnitt des Schafts]] · `abscheren_schreiben`
 - [[Scherwiderstand einer Schraube]] · `abscheren_schreiben`
+- [[Scherwiderstand, abgemindert]] · `abscheren_schreiben`

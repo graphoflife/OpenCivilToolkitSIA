@@ -1,5 +1,5 @@
 ---
-erzeugt: 4a094562ef5e
+erzeugt: 0dd09ece1a97
 art: modul
 tags: [modul]
 ---
@@ -444,6 +444,7 @@ Startkombination: wer rechnet, gibt sie mit `kombination` selbst
 an. Ohne `art` ein Träger an einem Fahnenblech
 (`traeger="IPE 300"`, `tragend="HEA 200"`, `stahl_blech` ...), mit
 `art="rahmenknoten"` derselbe biegesteif an eine Stütze geschweisst,
+mit `art="traegerstoss"` zwei Stücke von `traeger`, mit Laschen gestossen,
 mit `art="schlitzblech"` ein `holz` an Schlitzblechen, mit
 `art="aussenbleche"` eines zwischen zwei Blechen mit Bolzen, mit
 `art="laschenstoss"` ein Stab zwischen zwei Laschen aus `holz_2`, mit

@@ -123,6 +123,11 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       nervurée», «barra nervata»; Hebelkräfte “prying forces”, «effet de
       levier», «effetto leva».
 
+- [ ] **Übersetzungen des Trägerstosses gegenlesen** (2026-12-25): Trägerstoss ist
+      “beam splice”, «joint de poutre» (auch «éclissage»), «giunto di trave»; der
+      Stützenstoss “column splice”, «joint de colonne», «giunto di pilastro».
+      Alle stehen im [[Lexikon]] als unsicher.
+
 - [ ] **Übersetzungen des Rahmenknotens gegenlesen** (2026-12-25): Rahmenknoten
       ist “frame joint”, «nœud de cadre», «nodo di telaio»; Schubfeld “web
       panel”, «panneau d’âme», «pannello d’anima»; Stegblech “supplementary web

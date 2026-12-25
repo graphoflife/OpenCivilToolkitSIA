@@ -652,6 +652,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder traegerstoss": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder verbindung": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -893,6 +897,7 @@
   "web/js/vb_holzbleche.js": 11,
   "web/js/vb_knotenblech.js": 4,
   "web/js/vb_maske.js": 1,
+  "web/js/vb_profilstoss.js": 4,
   "web/js/vb_rahmenknoten.js": 4,
   "web/js/vb_stirnplatte.js": 3,
   "web/js/vb_stuetzenfuss.js": 4,

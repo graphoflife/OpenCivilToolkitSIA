@@ -247,6 +247,14 @@ WOERTER: Dict[str, Wort] = {
         "nœud de cadre", "nœuds de cadre", "m",
         quelle="keine gelesene Quelle, gängiger Fachbegriff",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; in Frankreich «nœud de portique»"),
+    "Trägerstoss": Wort(
+        "joint de poutre", "joints de poutre", "m",
+        quelle="keine gelesene Quelle, gängiger Fachbegriff",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «éclissage», «aboutage»"),
+    "Stützenstoss": Wort(
+        "joint de colonne", "joints de colonne", "m",
+        quelle="keine gelesene Quelle, gängiger Fachbegriff",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; in Frankreich «joint de poteau»"),
     "Schubfeld": Wort(
         "panneau d’âme", "panneaux d’âme", "m",
         quelle="keine gelesene Quelle, gängiger Fachbegriff",

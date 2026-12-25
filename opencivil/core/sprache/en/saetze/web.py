@@ -632,4 +632,10 @@ SAETZE: Dict[str, str] = {
         (
             "[Flansch:A] of the [Träger:sg] gets the most in “{name}”: {H}. {V} then acts in the "
             "[Schubfeld:sg] of the [Stütze:sg]."),
+    (
+        "Am meisten bekommen die Laschen an einem Flansch in «{name}»: {F}. Den Schrauben am Steg "
+        "bleiben {V} und {M}."):
+        (
+            "The [Lasche:pl] at one [Flansch:sg] get the most in “{name}”: {F}. The [Schraube:pl] "
+            "at the [Steg:sg] are left with {V} and {M}."),
 }

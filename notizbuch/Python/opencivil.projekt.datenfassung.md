@@ -1,5 +1,5 @@
 ---
-erzeugt: a9e613f508f8
+erzeugt: 163f00ddbbc6
 art: modul
 tags: [modul]
 ---
@@ -460,6 +460,15 @@ def rahmenknoten(roh: Any) -> Tuple[Any, List[str]]
 ```
 
 Der Uebergang zum geschweissten Rahmenknoten (2026-12-25): eine Verbindung
+hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
+
+### traegerstoss
+
+```python
+def traegerstoss(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum Traegerstoss mit Laschen (2026-12-25): eine Verbindung
 hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung

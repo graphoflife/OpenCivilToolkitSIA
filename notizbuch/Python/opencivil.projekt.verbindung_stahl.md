@@ -1,5 +1,5 @@
 ---
-erzeugt: ca0ac97ee44d
+erzeugt: 3f70c230fbd8
 art: modul
 tags: [modul]
 ---
@@ -9,8 +9,8 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Die Masse des geschweissten Rahmenknotens als speicherbare Datenklasse
-([[opencivil.projekt.artteil#Artteil|Artteil]]). Träger, Stütze und ihre Stähle
+Die Masse des geschweissten Rahmenknotens und des Stosses mit Laschen, je als
+speicherbare Datenklasse ([[opencivil.projekt.artteil#Artteil|Artteil]]). Träger, Stütze und ihre Stähle
 stehen am Eintrag ([[opencivil.projekt.verbindung]]).
 
 ## Inhalt
@@ -67,6 +67,62 @@ def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[Proj
 def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
 ```
 
+### TraegerstossEintrag
+
+```python
+@dataclass
+class TraegerstossEintrag(Artteil)
+```
+
+Zwei Stücke desselben Trägers, mit Laschen an Flanschen und Steg verschraubt.
+
+- `VORGABEN = am_stoss.VORGABEN`
+- `groesse: Schraubengroesse = Schraubengroesse.M20`
+- `klasse: Festigkeitsklasse = Festigkeitsklasse.K8_8`
+- `fuge: Scherfuge = Scherfuge.GEWINDE`
+- `n_f: int = bereich(3, heisst=T('Schrauben am Flansch hintereinander'), ab=1, bis…`
+- `n_w: int = bereich(3, heisst=T('Schrauben am Steg übereinander'), ab=2, bis=12)`
+- `m_w: int = bereich(2, heisst=T('Schrauben am Steg hintereinander'), ab=1, bis=4)`
+- `abstaende: Abstandswahl = Abstandswahl.REGEL`
+- `w: float = bereich(90.0, heisst=T('Abstand w'), einheit=MM, ueber=0.0)`
+- `p_z: float = bereich(70.0, heisst=T('Abstand p_z'), einheit=MM, ueber=0.0)`
+- `p_1: float = bereich(60.0, heisst=T('Abstand p_1'), einheit=MM, ueber=0.0)`
+- `e_1: float = bereich(40.0, heisst=T('Randabstand e_1'), einheit=MM, ueber=0.0)`
+- `g: float = bereich(10.0, heisst=T('Fuge g'), einheit=MM, ab=0.0, bis=50.0)`
+- `laschen: am_stoss.Flanschlaschen = am_stoss.Flanschlaschen.AUSSEN`
+- `momentweg: am_stoss.Momentweg = am_stoss.Momentweg.ALLE`
+- `t_L: float = bereich(12.0, heisst=T('Dicke t_L'), einheit=MM, ueber=0.0, bis=40.0)`
+- `b_L: float = bereich(150.0, heisst=T('Breite b_L'), einheit=MM, ueber=0.0)`
+- `t_I: float = bereich(10.0, heisst=T('Dicke t_I'), einheit=MM, ueber=0.0, bis=40.0)` – Nur gebraucht, wo auch innen Laschen liegen, wie b_I.
+- `b_I: float = bereich(55.0, heisst=T('Breite b_I'), einheit=MM, ueber=0.0)`
+- `t_S: float = bereich(8.0, heisst=T('Dicke t_S'), einheit=MM, ueber=0.0, bis=40.0)`
+
+#### TraegerstossEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### TraegerstossEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+Mit einem Profil, das es gibt ([[opencivil.projekt.verbindung_stahl#TraegerstossEintrag.regeln_der_art|regeln_der_art]]).
+
+#### TraegerstossEintrag.regeln_der_art
+
+```python
+def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
+```
+
+#### TraegerstossEintrag.profil_des_stabs
+
+```python
+def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
+```
+
 
 ## Braucht
 
@@ -78,7 +134,10 @@ def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
 - [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.stahlprofile.tabelle]]
+- [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.mittel.schraube]]
 
 ## Gebraucht von
 

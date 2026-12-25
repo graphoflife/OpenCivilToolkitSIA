@@ -1,5 +1,5 @@
 ---
-erzeugt: 5a2a4349ab8a
+erzeugt: 65426005ea6c
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, Tabelle 16, (73)", "SIA 263:2013, Tabelle 16, (75)"]
@@ -28,6 +28,10 @@ Mit den Zahlen aus dem Beispielprojekt:
 $$
 F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
 $$
+
+## Gebraucht von
+
+- [[Scherwiderstand, abgemindert]]
 
 ## Im Code
 

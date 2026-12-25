@@ -161,4 +161,8 @@ SAETZE: Dict[str, str] = {
     "keine|rippen": "none",
     "keine|stegbleche": "none",
     "Über dem Träger": "Above the [Träger:sg]",
+    "Ob auch innen am Flansch Laschen liegen":
+        "Whether there are also [Lasche:pl] inside the [Flansch:sg]",
+    "Was das Moment über den Stoss trägt": "What carries the [Moment:sg] across the splice",
+    "Der Stahl der Laschen": "The steel quality of the [Lasche:pl]",
 }

@@ -259,6 +259,14 @@ WOERTER: Dict[str, Wort] = {
         "nodo di telaio", "nodi di telaio", "m",
         quelle="keine gelesene Quelle, gängiger Fachbegriff",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Trägerstoss": Wort(
+        "giunto di trave", "giunti di trave", "m",
+        quelle="keine gelesene Quelle, gängiger Fachbegriff",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Stützenstoss": Wort(
+        "giunto di pilastro", "giunti di pilastro", "m",
+        quelle="keine gelesene Quelle, gängiger Fachbegriff",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Schubfeld": Wort(
         "pannello d’anima", "pannelli d’anima", "m",
         quelle="keine gelesene Quelle, gängiger Fachbegriff",

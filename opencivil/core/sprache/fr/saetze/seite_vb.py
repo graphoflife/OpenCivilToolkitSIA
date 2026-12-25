@@ -159,4 +159,8 @@ SAETZE: Dict[str, str] = {
     "keine|rippen": "aucun",
     "keine|stegbleche": "aucune",
     "Über dem Träger": "Au-dessus [Träger:du]",
+    "Der Stahl der Laschen": "La nuance d’acier [Lasche:des]",
+    "Ob auch innen am Flansch Laschen liegen":
+        "S’il y a aussi des [Lasche:pl] à l’intérieur [Flansch:du]",
+    "Was das Moment über den Stoss trägt": "Ce qui porte [Moment:le] à travers le joint",
 }

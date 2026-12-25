@@ -7,6 +7,31 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, siebter Teil b) – der Trägerstoss mit Laschen
+
+Neu unter «Stahl–Stahl»: zwei Stücke desselben I-Profils, mit Laschen an beiden
+Flanschen und am Steg zusammengeschraubt. Beispiel: IPE 300 aus S235, je Seite
+sechs Schrauben M20 an jedem Flansch und sechs am Steg, M = 70 kNm und V = 60 kN.
+Massgebend ist nicht die Lasche, sondern der gezogene Flansch des Trägers an den
+Löchern, mit 1.27.
+
+Warum so gebaut:
+
+- **Der Steg macht beim Moment mit,** nach seiner Steifigkeit; bei einem IPE sind
+  das 15 bis 20 %. Wer es einfacher will, stellt um: dann tragen nur die Flansche.
+- **Die Querkraft bringt den Schrauben am Steg ein Moment,** weil sie neben der
+  Mitte des Stosses sitzen. Das wird von Hand gern vergessen; hier steht es immer da.
+- **Der Flansch wird am äussersten Loch geprüft.** Dort trägt er noch alles allein,
+  und das Moment kann bis dorthin um V · x_a gewachsen sein.
+- **Druck geht ganz durch die Laschen,** auch wenn die Fuge null ist. Kontakt lässt
+  die Norm nur für gedrückte Stäbe zu (6.5.2.1); er kommt mit dem Stützenstoss.
+- **Die Nachweise der Schrauben sind die vorhandenen.** Neu sind nur der Zug im
+  Flansch und der Druck in den Laschen. Ein Stoss ist für sie drei
+  Schraubengruppen, zwei am Flansch und eine am Steg.
+- **Datenfassung 35:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen, siebter Teil a) – der geschweisste Rahmenknoten
 
 Neu unter «Stahl–Stahl»: ein Träger, biegesteif an den Flansch einer Stütze

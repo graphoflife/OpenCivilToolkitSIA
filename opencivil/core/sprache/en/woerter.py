@@ -204,6 +204,14 @@ WOERTER: Dict[str, Wort] = {
         "frame joint", "frame joints", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «beam-to-column joint»"),
+    "Trägerstoss": Wort(
+        "beam splice", "beam splices", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Stützenstoss": Wort(
+        "column splice", "column splices", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Schubfeld": Wort(
         "web panel", "web panels", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

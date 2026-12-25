@@ -1,5 +1,5 @@
 ---
-erzeugt: d985488be398
+erzeugt: 3035133d594f
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, Tabelle 16, (76)"
@@ -29,6 +29,10 @@ Mit den Zahlen aus dem Beispielprojekt:
 $$
 F_{b,Rd,p,x} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 94\,\mathrm{kN}
 $$
+
+## Gebraucht von
+
+- [[Lochleibung unter schräger Kraft]]
 
 ## Im Code
 

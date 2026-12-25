@@ -345,6 +345,57 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "traegerstoss": {
+        "bauteile": {
+            "zeilen": [
+                [T("Träger"), T("ein I-Profil, auf beiden Seiten des Stosses dasselbe")],
+                [T("Wo stossen"), T("am besten dort, wo das Moment klein ist: im Durchlaufträger etwa bei einem "
+                                    "Fünftel der Spannweite neben der Stütze")],
+            ],
+        },
+        "schrauben": {
+            "zeilen": [
+                [T("Am Flansch"), T("je Seite des Stosses zwei Reihen, eine auf jeder Seite des Stegs. Sie "
+                                    "übertragen die Zug- und die Druckkraft aus dem Moment")],
+                [T("Am Steg"), T("sie scheren immer in zwei Fugen ab. Zwei hintereinander helfen gegen das Moment, "
+                                 "das die Querkraft neben der Mitte des Stosses macht")],
+            ],
+        },
+        "abstaende": {
+            "zeilen": [
+                [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner "
+                                         "als die Mindestabstände: ein zu kleiner steht im Bild "
+                                         "rot")],
+                ["w", T("so gross, dass die Mutter neben der Ausrundung und den Laschen am Steg Platz hat")],
+                ["p_1", T("hintereinander, am Flansch und am Steg gleich")],
+                ["p_z", T("am Steg übereinander: je weiter auseinander, desto mehr Moment tragen sie")],
+                ["e_1", T("vom Loch zum Ende der Laschen und des Profils, am Steg auch nach oben und unten")],
+            ],
+        },
+        "am_flansch": {
+            "zeilen": [
+                [T("Aussen und innen"), T("so scheren die Schrauben in zwei Fugen ab, und der Stoss wird kürzer. "
+                                          "Aussen und innen soll etwa gleich viel Blech liegen")],
+                [T("Dicke"), T("die Laschen zusammen etwa so stark wie der Flansch, in gleichem Stahl also etwas "
+                               "mehr Fläche als er: die Löcher schwächen auch sie")],
+            ],
+        },
+        "am_steg": {
+            "zeilen": [
+                [T("Moment"), T("der Steg trägt je nach Profil 5 bis 20 % davon. Tragen nur die Flansche, werden "
+                                "ihre Laschen stärker und die Schrauben am Steg weniger")],
+                [T("Dicke"), T("üblich ist jede etwas dicker als der halbe Steg, mindestens 6 mm")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte in der Mitte des Stosses")],
+                ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
+                ["N", T("die Normalkraft im Träger, Zug ist positiv")],
+                ["M", T("das Moment; ob oben oder unten Zug ist, spielt keine Rolle")],
+            ],
+        },
+    },
     "rahmenknoten": {
         "bauteile": {
             "zeilen": [

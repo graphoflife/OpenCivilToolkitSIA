@@ -76,6 +76,8 @@ WOERTER: Dict[str, Wort] = {
     "Stirnplatte": Wort("Stirnplatte", "Stirnplatten", "f"),
     "Ausklinkung": Wort("Ausklinkung", "Ausklinkungen", "f"),
     "Rahmenknoten": Wort("Rahmenknoten", "Rahmenknoten", "m"),
+    "Trägerstoss": Wort("Trägerstoss", "Trägerstösse", "m"),
+    "Stützenstoss": Wort("Stützenstoss", "Stützenstösse", "m"),
     "Schubfeld": Wort("Schubfeld", "Schubfelder", "n"),
     "Stegblech": Wort("Stegblech", "Stegbleche", "n"),
     "Steife": Wort("Steife", "Steifen", "f"),

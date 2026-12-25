@@ -1960,6 +1960,18 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     jeder seiner Ränder gibt τ·t weiter.
   - **η_S = 1.0** ist die Vorgabe für den Druck in der Stütze: sicher, unter 0.5
     ändert sich nichts mehr.
+- Der Trägerstoss mit Laschen, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Moment und Normalkraft** verteilen sich elastisch auf Flansche und Steg, nach
+    I und A ohne die Ausrundungen; die Querkraft geht ganz durch den Steg. Wählbar:
+    die Flansche tragen das ganze Moment. Die Normalkraft teilt sich auch dann.
+  - **Laschen aussen und innen** bekommen je die halbe Kraft des Flanschs. Sind ihre
+    Flächen um mehr als einen Viertel verschieden, sagt es ein Hinweis.
+  - **Eine einzelne Lasche aussen** liegt neben der Achse des Flanschs; die Biegung
+    daraus ist nicht gerechnet, wie üblich.
+  - **Die gedrückte Lasche** knickt nach der Kurve c zwischen den Schrauben, mit
+    deren ganzem Abstand als Knicklänge.
+  - **Der gezogene Flansch** wird am äussersten Loch mit |M| + |V| · x_a geprüft.
+  - **Platz für die Muttern:** sie stehen mit Scheibe 1.1 · d vor.
 - **Beim Rahmenknoten nicht gerechnet** sind seine Verdrehung, ein Träger auf der
   anderen Seite der Stütze und das Zusammenwirken von Schubfeld und
   Krafteinleitung im selben Steg; sind beide über die Hälfte ausgenützt, sagt es

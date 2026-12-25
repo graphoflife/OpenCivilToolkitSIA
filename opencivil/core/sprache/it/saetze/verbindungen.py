@@ -3094,4 +3094,253 @@ SAETZE: Dict[str, str] = {
         (
             "Sopra [Träger:il] non c’è posto per [Naht:il] esterna: c_o deve essere almeno "
             "{ab:.0f} mm, oppure [Flansch:i] vanno saldate a piena penetrazione."),
+    "5 bis 10 mm sind üblich, damit sich die Stücke einpassen lassen":
+        "5–10 mm sono usuali, per poter inserire i pezzi",
+    "Abstand der Schrauben am Steg übereinander": "Distanza verticale [Schraube:dei] [Steg:sul]",
+    "Am Flansch hintereinander": "[Flansch:Sul], in fila",
+    "Am Steg hintereinander": "[Steg:Sul], in fila",
+    "Am Steg übereinander": "[Steg:Sul], sovrapposti",
+    (
+        "Aussen liegen {aussen:.0f} mm² Blech, innen {innen:.0f} mm²: bei so verschiedenen Flächen"
+        " teilt sich die Kraft nicht mehr hälftig, wie hier gerechnet."):
+        (
+            "All’esterno ci sono {aussen:.0f} mm² di [Blech:sg], all’interno {innen:.0f} mm²: con "
+            "aree così diverse la forza non si divide più a metà, come calcolato qui."),
+    "Aussen und innen": "Esterno e interno",
+    "Beide Flansche sind gedrückt.": "Entrambe [Flansch:i] sono compresse.",
+    "Bezogene Schlankheit zwischen den Schrauben": "[Schlankheit:Sg] relativa tra [Schraube:i]",
+    (
+        "Biegesteif: zwei Stücke desselben Trägers, mit Laschen an Flanschen und Steg "
+        "zusammengeschraubt, für Moment, Querkraft und Normalkraft"):
+        (
+            "Rigido: due pezzi della stessa [Träger:sg], bullonati con [Lasche:pl] [Flansch:sui] e"
+            " [Steg:sul], per [Moment:sg], [Querkraft:sg] e [Normalkraft:sg]"),
+    "Biegung quer zum Steg und Torsion.": "La [Biegung:sg] ortogonale [Steg:al] e la [Torsion:sg].",
+    "Blick auf den oberen Flansch": "Veduta [Flansch:del] superiore",
+    "Breite aussen": "Larghezza esterna",
+    "Breite der Laschen aussen am Flansch": "Larghezza [Lasche:dei] esterni [Flansch:sul]",
+    "Breite einer Lasche innen am Flansch, ab seinem Rand":
+        "Larghezza di un [Lasche:sg] interno [Flansch:sul], dal suo [Rand:sg]",
+    "Breite innen": "Larghezza interna",
+    "Dazu innen zwei schmale, beidseits des Stegs: die Schrauben scheren in zwei Fugen ab":
+        (
+            "In più due stretti all’interno, ai due lati [Steg:del]: [Schraube:i] lavorano su due "
+            "superfici di [Schub:sg]"),
+    (
+        "Der Träger selbst, auch sein Kippen: der Stoss gehört dorthin, wo er seitlich gehalten "
+        "oder wenig beansprucht ist."):
+        (
+            "[Träger:Il] stessa, anche il suo [Kippen:sg]: il giunto va dove è trattenuta "
+            "lateralmente o poco sollecitata."),
+    "Der volle Flansch fliesst": "[Flansch:Il] intera si plasticizza",
+    "der volle Flansch fliesst": "[Flansch:il] intera si plasticizza",
+    "Dicke aussen": "Spessore esterno",
+    "Dicke der Laschen aussen am Flansch": "Spessore [Lasche:dei] esterni [Flansch:sul]",
+    "Dicke der Laschen innen am Flansch": "Spessore [Lasche:dei] interni [Flansch:sul]",
+    "Dicke einer Lasche am Steg": "Spessore di un [Lasche:sg] [Steg:sul]",
+    "Dicke innen": "Spessore interno",
+    "Die Flansche tragen das ganze Moment als Kräftepaar, der Steg die Querkraft.":
+        "[Flansch:I] portano tutto [Moment:il] come coppia di forze, [Steg:il] [Querkraft:il].",
+    "Die Lasche ist breiter als der Flansch: b_L darf höchstens {bis:.0f} mm sein.":
+        "[Lasche:Il] è più largo [Flansch:del]: b_L può essere al massimo {bis:.0f} mm.",
+    (
+        "Die Laschen am Steg passen nicht zwischen die Ausrundungen: sie sind {h:.0f} mm hoch, "
+        "Platz ist für {platz:.0f} mm."):
+        (
+            "[Lasche:I] [Steg:sul] non stanno tra i raccordi: sono alti {h:.0f} mm, c’è spazio per"
+            " {platz:.0f} mm."),
+    "Die Laschen an den Flanschen tragen das ganze Moment, die am Steg nur die Querkraft":
+        (
+            "[Lasche:I] [Flansch:sui] portano tutto [Moment:il], quelli [Steg:sul] solo "
+            "[Querkraft:il]"),
+    (
+        "Die Laschen an einem Flansch sind schwächer als er selbst: sie fliessen bei {laschen:.0f}"
+        " kN, er bei {flansch:.0f} kN."):
+        (
+            "[Lasche:I] su [Flansch:un] sono più deboli di essa: si plasticizzano a {laschen:.0f} "
+            "kN, essa a {flansch:.0f} kN."),
+    "Die Laschen aussen und die beiden innen bekommen je die halbe Kraft eines Flanschs.":
+        "[Lasche:I] esterni e i due interni ricevono ciascuno metà della forza di [Flansch:un].",
+    "Die Laschen innen stossen an die Ausrundung: b_I darf höchstens {bis:.0f} mm sein.":
+        "[Lasche:I] interni urtano contro il raccordo: b_I può essere al massimo {bis:.0f} mm.",
+    (
+        "Die Schrauben am Steg sitzen neben der Mitte des Stosses: die Querkraft bringt ihnen dazu"
+        " das Moment V · e_S."):
+        (
+            "[Schraube:I] [Steg:sul] stanno accanto al centro del giunto: [Querkraft:il] aggiunge "
+            "loro [Moment:il] V · e_S."),
+    (
+        "Die obersten und untersten Schrauben am Steg sind den Schrauben am Flansch im Weg: es "
+        "braucht am Steg weniger übereinander oder ein grösseres w."):
+        (
+            "[Schraube:I] più in alto e più in basso [Steg:sul] intralciano [Schraube:i] "
+            "[Flansch:sul]: [Steg:sul] ne servono meno sovrapposti, oppure un w maggiore."),
+    "Druck im Flansch [kN]": "Compressione [Flansch:nel] [kN]",
+    "Druck in den Laschen": "Compressione [Lasche:nei]",
+    "Druckspannung gegen Knickspannung":
+        "[Spannung:Sg] di compressione contro [Spannung:sg] di [Knicken:sg]",
+    "Druckspannung in der Lasche": "[Spannung:Sg] di compressione [Lasche:nel]",
+    "Druckspannung, bei der sie knickt": "[Spannung:Sg] di compressione alla quale si instabilizza",
+    "Druckspannung: aussen und innen je die halbe Kraft":
+        "[Spannung:Sg] di compressione: metà della forza all’esterno, metà all’interno",
+    "Eine auf jeder Seite des Stegs, bis vor die Ausrundung":
+        "Uno per ogni lato [Steg:del], fino al raccordo",
+    "Eine auf jeder Seite des Stegs; ihre Höhe folgt aus den Schrauben":
+        "Uno per ogni lato [Steg:del]; la loro altezza deriva [Schraube:dai]",
+    "Flansch des Trägers": "[Flansch:Sg] [Träger:del]",
+    "Flansche und Steg": "[Flansch:Pl] e [Steg:sg]",
+    "Fuge zwischen den beiden Trägern": "Spazio tra le due [Träger:pl]",
+    "Grösste Druckspannung in den beiden Laschen":
+        "Massima [Spannung:sg] di compressione nei due [Lasche:pl]",
+    "Höchstens so breit wie der Flansch": "Al massimo largo quanto [Flansch:il]",
+    "Höhe der Laschen am Steg": "Altezza [Lasche:dei] [Steg:sul]",
+    "Je Flansch eine Lasche auf seiner Aussenseite: die Schrauben scheren in einer Fuge ab":
+        (
+            "Un [Lasche:sg] per [Flansch:sg], sul suo lato esterno: [Schraube:i] lavorano su una "
+            "superficie di [Schub:sg]"),
+    "Jeder Teil nimmt so viel vom Moment, wie seiner Steifigkeit entspricht":
+        "Ogni parte prende la quota [Moment:del] che corrisponde alla sua [Steifigkeit:sg]",
+    "Keine Lasche ist gedrückt.": "[Lasche:Nessun] è compresso.",
+    "Kraft im gedrückten Flansch": "Forza [Flansch:nel] compressa",
+    "Kraft im gezogenen Flansch": "Forza [Flansch:nel] tesa",
+    "Lasche am Steg": "[Lasche:Sg] [Steg:sul]",
+    "Lasche aussen": "[Lasche:Sg] esterno",
+    "Lasche aussen: die halbe Kraft": "[Lasche:Sg] esterno: metà della forza",
+    "Laschen am Flansch": "[Lasche:Pl] [Flansch:sul]",
+    "Laschen am Steg": "[Lasche:Pl] [Steg:sul]",
+    "Laschen innen": "[Lasche:Pl] interni",
+    "Laschen innen: zusammen die halbe Kraft": "[Lasche:Pl] interni: insieme metà della forza",
+    "Länge der Laschen am Flansch": "Lunghezza [Lasche:dei] [Flansch:sul]",
+    "Länge der Laschen am Steg": "Lunghezza [Lasche:dei] [Steg:sul]",
+    "M in den Schrauben am Steg [kNm]": "M [Schraube:nei] [Steg:sul] [kNm]",
+    (
+        "Moment und Normalkraft verteilen sich nach der Steifigkeit auf Flansche und Steg, die "
+        "Querkraft geht durch den Steg."):
+        (
+            "[Moment:Il] e [Normalkraft:il] si ripartiscono tra [Flansch:i] e [Steg:il] secondo la"
+            " [Steifigkeit:sg], [Querkraft:il] passa [Steg:dal]."),
+    (
+        "Neben den Schrauben ist die Lasche am Flansch zu schmal: b_L muss mindestens {ab:.0f} mm "
+        "sein ({stelle})."):
+        (
+            "Accanto [Schraube:ai] [Lasche:il] [Flansch:sul] è troppo stretto: b_L deve essere "
+            "almeno {ab:.0f} mm ({stelle})."),
+    (
+        "Neben den Schrauben sind die Laschen innen zu schmal: b_I muss mindestens {ab:.0f} mm "
+        "sein ({stelle})."):
+        (
+            "Accanto [Schraube:ai] [Lasche:i] interni sono troppo stretti: b_I deve essere almeno "
+            "{ab:.0f} mm ({stelle})."),
+    "Nur aussen": "Solo esterno",
+    "Nur die Flansche": "Solo [Flansch:i]",
+    "Riss durch die ersten beiden Schrauben": "Strappo attraverso i primi due [Schraube:pl]",
+    "Schrauben hintereinander am Steg, auf einer Seite des Stosses":
+        "[Schraube:Pl] in fila [Steg:sul], su un lato del giunto",
+    "Schrauben im Stoss": "[Schraube:Pl] del giunto",
+    "Schrauben übereinander am Steg": "[Schraube:Pl] sovrapposti [Steg:sul]",
+    "Teil der Normalkraft, der durch den Steg geht": "Quota [Normalkraft:del] che passa [Steg:dal]",
+    "Teil des Moments, der durch den Steg geht": "Quota [Moment:del] che passa [Steg:dal]",
+    "Von der Mitte des Stosses zum Schwerpunkt der Schrauben am Steg":
+        "Dal centro del giunto [Schwerpunkt:al] [Schraube:dei] [Steg:sul]",
+    "Wo stossen": "Dove porre il giunto",
+    "Zug im Flansch [kN]": "Trazione [Flansch:nel] [kN]",
+    "Zug im Flansch am Stoss": "Trazione [Flansch:nel] al giunto",
+    "Zwischen den Achsen der Flansche": "Tra le linee medie [Flansch:dei]",
+    "am Steg": "[Steg:sul]",
+    "am Steg übereinander: je weiter auseinander, desto mehr Moment tragen sie":
+        "sovrapposti [Steg:sul]: più sono distanti, più [Moment:sg] portano",
+    (
+        "am besten dort, wo das Moment klein ist: im Durchlaufträger etwa bei einem Fünftel der "
+        "Spannweite neben der Stütze"):
+        (
+            "preferibilmente dove [Moment:il] è piccolo: in una [Durchlaufträger:sg] a circa un "
+            "quinto della [Spannweite:sg] accanto [Stütze:al]"),
+    "am gedrückten Flansch": "[Flansch:sul] compressa",
+    "am gezogenen Flansch": "[Flansch:sul] tesa",
+    "das Moment; ob oben oder unten Zug ist, spielt keine Rolle":
+        "[Moment:il]; non importa se la trazione è in alto o in basso",
+    "das Stück zwischen den Schrauben reisst aus": "il pezzo tra [Schraube:i] si strappa",
+    (
+        "der Steg trägt je nach Profil 5 bis 20 % davon. Tragen nur die Flansche, werden ihre "
+        "Laschen stärker und die Schrauben am Steg weniger"):
+        (
+            "[Steg:il] ne porta dal 5 al 20 % a seconda [Profil:del]. Se lo portano solo "
+            "[Flansch:i], i loro [Lasche:pl] diventano più forti e [Schraube:i] [Steg:sul] meno "
+            "numerosi"),
+    "die Streifen neben den Schrauben reissen aus": "le strisce accanto [Schraube:ai] si strappano",
+    "die schmaleren Streifen neben den Schrauben reissen aus":
+        "le strisce più strette accanto [Schraube:ai] si strappano",
+    "ein I-Profil, auf beiden Seiten des Stosses dasselbe":
+        "un [Profil:sg] a I, lo stesso sui due lati del giunto",
+    "in den Laschen am Steg": "[Lasche:nei] [Steg:sul]",
+    "in den Laschen innen": "[Lasche:nei] interni",
+    "in den beiden Laschen am Steg": "nei due [Lasche:pl] [Steg:sul]",
+    "in der Lasche aussen": "[Lasche:nel] esterno",
+    (
+        "sie scheren immer in zwei Fugen ab. Zwei hintereinander helfen gegen das Moment, das die "
+        "Querkraft neben der Mitte des Stosses macht"):
+        (
+            "lavorano sempre su due superfici di [Schub:sg]. Due in fila aiutano contro "
+            "[Moment:il] che [Querkraft:il] produce accanto al centro del giunto"),
+    "so gross, dass die Mutter neben der Ausrundung und den Laschen am Steg Platz hat":
+        (
+            "abbastanza grande perché il dado trovi spazio accanto al raccordo e [Lasche:ai] "
+            "[Steg:sul]"),
+    (
+        "so scheren die Schrauben in zwei Fugen ab, und der Stoss wird kürzer. Aussen und innen "
+        "soll etwa gleich viel Blech liegen"):
+        (
+            "così [Schraube:i] lavorano su due superfici di [Schub:sg] e il giunto diventa più "
+            "corto. All’esterno e all’interno serve circa la stessa quantità di [Blech:sg]"),
+    (
+        "{profil}, gestossen mit Laschen an beiden Flanschen und am Steg. Je Seite des Stosses {n}"
+        " Schrauben {schraube} an jedem Flansch und {m} am Steg."):
+        (
+            "{profil}, giuntato con [Lasche:pl] sulle due [Flansch:pl] e [Steg:sul]. Per lato del "
+            "giunto {n} [Schraube:pl] {schraube} su ogni [Flansch:sg] e {m} [Steg:sul]."),
+    "üblich ist jede etwas dicker als der halbe Steg, mindestens 6 mm":
+        "di solito ognuno è un po’ più spesso di metà [Steg:del], almeno 6 mm",
+    "Abstand der beiden Reihen am Flansch, quer zum Steg":
+        "Distanza tra le due righe [Flansch:sul], ortogonalmente [Steg:al]",
+    "Auch Druck geht ganz durch die Laschen: in der Fuge berühren sich die Stücke nicht.":
+        (
+            "Anche la compressione passa interamente attraverso [Lasche:i]: nello spazio tra i due"
+            " i pezzi non si toccano."),
+    "Auf jeder Seite des Stosses zwei Reihen, eine auf jeder Seite des Stegs":
+        "Su ogni lato del giunto due righe, una per ogni lato [Steg:del]",
+    (
+        "Das Rutschen im Spiel der Löcher: der Träger knickt am Stoss etwas ab. Wo das stört, "
+        "braucht es vorgespannte Schrauben, die nicht gleiten."):
+        (
+            "Il gioco dei [Aussparung:pl]: [Träger:il] fa una leggera piega nel giunto. Dove ciò "
+            "disturba servono [Schraube:pl] precaricati, che non slittano."),
+    "Der Flansch reisst durch die Löcher": "[Flansch:Il] si strappa attraverso i [Aussparung:pl]",
+    "der Flansch reisst durch die Löcher": "[Flansch:il] si strappa attraverso i [Aussparung:pl]",
+    "Flansch ohne die Löcher": "[Flansch:Sg] senza i [Aussparung:pl]",
+    "Moment am äussersten Loch, höchstens": "[Moment:Sg] [Aussparung:al] più esterno, al massimo",
+    "Schrauben hintereinander am Flansch, in jeder der zwei Reihen einer Seite":
+        "[Schraube:Pl] in fila [Flansch:sul], in ciascuna delle due righe di un lato",
+    (
+        "die Laschen zusammen etwa so stark wie der Flansch, in gleichem Stahl also etwas mehr "
+        "Fläche als er: die Löcher schwächen auch sie"):
+        (
+            "[Lasche:i] insieme forti circa quanto [Flansch:il], quindi nella stessa qualità un "
+            "po’ più di area: i [Aussparung:pl] indeboliscono anche loro"),
+    (
+        "je Seite des Stosses zwei Reihen, eine auf jeder Seite des Stegs. Sie übertragen die Zug-"
+        " und die Druckkraft aus dem Moment"):
+        (
+            "due righe per lato del giunto, una per ogni lato [Steg:del]. Trasmettono la trazione "
+            "e la compressione dovute [Moment:al]"),
+    "Abstand der Schrauben hintereinander, am Flansch und am Steg":
+        "Distanza [Schraube:dei] in fila, [Flansch:sul] e [Steg:sul]",
+    "Randabstand am Ende der Laschen und des Profils, am Steg auch oben und unten":
+        (
+            "Distanza dall’estremità [Lasche:dei] e [Profil:del], [Steg:sul] anche in alto e in "
+            "basso"),
+    "hintereinander, am Flansch und am Steg gleich": "in fila, uguale [Flansch:sul] e [Steg:sul]",
+    "vom Loch zum Ende der Laschen und des Profils, am Steg auch nach oben und unten":
+        (
+            "[Aussparung:dal] all’estremità [Lasche:dei] e [Profil:del], [Steg:sul] anche verso "
+            "l’alto e il basso"),
 }

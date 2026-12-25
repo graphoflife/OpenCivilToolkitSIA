@@ -1,5 +1,5 @@
 ---
-erzeugt: 54354a9dd04e
+erzeugt: 0c05f60c5236
 art: formel
 tags: [formel]
 ---
@@ -19,7 +19,7 @@ $$
 | $F_{x,Ed}$ | – | kN | [[Schraubenkraft, elastisch verteilt]] |
 | $F_{b,Rd,w,x}$ | – | kN | [[Lochleibungswiderstand]] |
 | $F_{z,Ed}$ | – | kN | [[Schraubenkraft, elastisch verteilt]] |
-| $F_{b,Rd,w,z}$ | – | kN | [[Lochleibungswiderstand bei kleinem Lochabstand]] |
+| $F_{b,Rd,w,z}$ | – | kN | [[Lochleibungswiderstand bei kleinem Lochabstand]], [[Lochleibungswiderstand, obere Grenze]] |
 
 ## Beispiel
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 148cf5df057e
+erzeugt: b19ae4a10757
 art: modul
 tags: [modul]
 ---
@@ -80,6 +80,7 @@ Ein Blech, durch das die Schrauben gehen.
 - `risse: Tuple[Riss, ...]`
 - `hoehe: Optional[float] = None` – Die Höhe, wo das Blech in der Lochreihe auch das Moment der Schrauben trägt.
 - `anzahl: int = 1` – Wie viele gleiche nebeneinander liegen: jedes bekommt seinen Teil der Kraft.
+- `teil: str = ''` – Wie dieser Teil heisst, wo die anderen Bleche anders aussehen.
 
 ### risse_am_ende
 
@@ -396,6 +397,7 @@ Wie die Stifte im Holz stehen, sonst die Schrauben der ersten Gruppe.
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.traegerende]]
@@ -404,3 +406,4 @@ Wie die Stifte im Holz stehen, sonst die Schrauben der ersten Gruppe.
 - [[opencivil.verbindungen.knoten]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.stoss]]
