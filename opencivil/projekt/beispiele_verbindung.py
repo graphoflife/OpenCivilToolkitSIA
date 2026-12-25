@@ -82,6 +82,7 @@ def verbindungen(p: Projekt) -> None:
     eiche = p.holz("D30").kennung
     _lochbleche(p, eiche)
     _nagelstoesse(p, fichte, eiche)
+    _balkenschuhe(p, fichte)
     _stuetzenfuesse(p)
     _einspannungen(p)
     _holz_auf_beton(p, fichte)
@@ -430,6 +431,30 @@ def _nagelstoesse(p: Projekt, fichte: str, eiche: str) -> None:
     }).kombination(T("Volle Last"), V=1.0, N=-20.0)
     p.verbindung(T("Laschen zu dünn für die Nägel"), art="nagelstoss", holz_2=fichte, nagelstoss={
         "t_L": 24.0}).kombination(T("Volle Last"), V=0.0, N=20.0)
+
+
+def _balkenschuhe(p: Projekt, fichte: str) -> None:
+    """
+    Ein Schuh unter einer Last, die einmal abhebt und einmal auch zieht. Ein
+    niedriger, dessen Nägel tief sitzen: der Hauptträger reisst auf, bis er
+    verstärkt ist. Einer ohne Datenblatt. Und ein Nebenträger, der unter den
+    Hauptträger reicht.
+    """
+    quelle = T("angenommen, für das Beispiel")
+    schuh = p.verbindung(T("Schuh mit Wind"), art="balkenschuh", holz=fichte, holz_2=fichte, balkenschuh={
+        "verstaerkung": "eigene", "R_90": 5.0, "R_auf": 9.0, "R_N": 6.0, "datenblatt": quelle})
+    schuh.kombination(T("Volle Last"), V=6.0, N=1.0)
+    schuh.kombination(T("Wind hebt ab"), V=-2.0)
+    schuh.kombination(T("Mit Druck"), V=5.0, N=-8.0)
+    niedrig = {"h_S": 100.0, "z_o": 80.0, "wert": "bemessung", "R_ab": 11.0, "datenblatt": quelle}
+    p.verbindung(T("Niedriger Schuh"), art="balkenschuh", holz=fichte, holz_2=fichte,
+                 balkenschuh=niedrig).kombination(T("Volle Last"), V=6.0)
+    p.verbindung(T("Niedriger Schuh, verstärkt"), art="balkenschuh", holz=fichte, holz_2=fichte, balkenschuh={
+        **niedrig, "verstaerkung": "eigene", "R_90": 5.0}).kombination(T("Volle Last"), V=6.0)
+    p.verbindung(T("Schuh ohne Datenblatt"), art="balkenschuh", holz=fichte, holz_2=fichte).kombination(
+        T("Volle Last"), V=6.0)
+    p.verbindung(T("Nebenträger zu tief"), art="balkenschuh", holz=fichte, holz_2=fichte, balkenschuh={
+        "o": 60.0}).kombination(T("Volle Last"), V=6.0)
 
 
 def _stuetzenfuesse(p: Projekt) -> None:

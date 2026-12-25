@@ -1,5 +1,5 @@
 ---
-erzeugt: e6d2113e3be5
+erzeugt: 8edc7e479790
 art: modul
 tags: [modul]
 ---
@@ -528,6 +528,45 @@ def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
 def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 ```
 
+### BalkenschuhEintrag
+
+```python
+@dataclass
+class BalkenschuhEintrag(Artteil)
+```
+
+Die Masse zweier Träger und des Balkenschuhs zwischen ihnen.
+
+- `VORGABEN = schuh.VORGABEN`
+- `b: float = bereich(100.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `h: float = bereich(200.0, heisst=T('Höhe h'), einheit=MM, ueber=0.0)`
+- `b_2: float = bereich(140.0, heisst=T('Breite b_2'), einheit=MM, ueber=0.0)`
+- `h_2: float = bereich(240.0, heisst=T('Höhe h_2'), einheit=MM, ueber=0.0)`
+- `o: float = bereich(0.0, heisst=T('Abstand o'), einheit=MM, ab=0.0)`
+- `h_S: float = bereich(150.0, heisst=T('Höhe h_S'), einheit=MM, ueber=0.0)`
+- `z_o: float = bereich(130.0, heisst=T('Abstand z_o'), einheit=MM, ueber=0.0)`
+- `z_u: float = bereich(20.0, heisst=T('Abstand z_u'), einheit=MM, ueber=0.0)`
+- `wert: Datenblattwert = Datenblattwert.KENNZEICHNEND`
+- `R_ab: float = bereich(20.0, heisst=T('Widerstand nach unten'), einheit=KN, ab=0.0)`
+- `R_auf: float = bereich(0.0, heisst=T('Widerstand nach oben'), einheit=KN, ab=0.0)`
+- `R_N: float = bereich(0.0, heisst=T('Widerstand längs'), einheit=KN, ab=0.0)`
+- `datenblatt: str = ''` – Woher die Widerstände des Schuhs und der Verstärkung kommen, etwa Produkt und Datenblatt.
+- `verstaerkung: Verstaerkung = Verstaerkung.KEINE`
+- `R_90: float = bereich(10.0, heisst=T('Widerstand R_90'), einheit=KN, ueber=0.0)` – Der der Verstärkung quer zur Faser, in jedem der beiden Hölzer.
+- `feuchteklasse: Feuchteklasse = Feuchteklasse.EINS`
+
+#### BalkenschuhEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### BalkenschuhEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
 
 ## Braucht
 
@@ -539,6 +578,7 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.balkenschuh]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
@@ -550,6 +590,7 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
+- [[opencivil.verbindungen.mittel.formteil]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]

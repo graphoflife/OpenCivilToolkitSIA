@@ -32,12 +32,12 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle, satzanfang
 from opencivil.core.wert import Wert
 from opencivil.nachweis.qa_holz_werte import beiwert
-from opencivil.verbindungen.mittel import querdruck, vollgewinde as regeln
+from opencivil.verbindungen.mittel import vollgewinde as regeln
 from opencivil.verbindungen.mittel.vollgewinde import Gewinde, Schraegkraefte, Schraubenanschluss
 from opencivil.verbindungen.nachweise import (
     NICHTS, OHNE, Ausnuetzung, Verbindungsnachweis, massgebend,
 )
-from opencivil.verbindungen.nachweise_holz import queranschluss, schlechtester
+from opencivil.verbindungen.nachweise_holz import kontaktfuge, queranschluss, schlechtester
 
 
 class Schraubennachweis(Verbindungsnachweis):
@@ -171,18 +171,7 @@ class Fugendruck(Schraubennachweis):
         p.formel(N_K, r"\frac{@V}{\tan @a} - @N", {"V": V, "a": e["alpha"], "N": N},
                  titel=T("Was die schrägen Schrauben in die Fuge drücken"),
                  name="Druck in der Fuge unter schrägen Schrauben")
-        eta = beiwert(p, w, e["eta_w"], stossartig)
-        b, h = s.kontakt
-        haupt = s.gewinde[1].rolle
-        R = w.kraft("R_90", "R_{c,90,d}", eta.groesse.si * e.g(f"f_c_90_d_{haupt}").si * b * h)
-        p.formel(R, r"@e \cdot @f \cdot @b \cdot @l",
-                 {"e": eta, "f": e[f"f_c_90_d_{haupt}"], "b": w.laenge("b_K", "b_K", b, stellen=0),
-                  "l": w.laenge("h_K", "h_K", h, stellen=0)},
-                 titel=T("Was die Kontaktfläche trägt, quer zur Faser gedrückt"),
-                 referenz=querdruck.REFERENZ_QUER, name="Querdruckwiderstand einer Kontaktfläche")
-        v = Vergleich(N_K, R)
-        v.bedingung(p, T("Druck gegen Widerstand"))
-        return Fallausgang(ausgang=v)
+        return kontaktfuge(e, p, w, N_K, s.kontakt, s.gewinde[1].rolle, stossartig)
 
 
 class SchraegQuerzug(Schraubennachweis):

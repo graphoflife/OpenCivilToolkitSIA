@@ -661,4 +661,10 @@ SAETZE: Dict[str, str] = {
         (
             "È rappresentata la metà destra della giunzione. [Hebelarm:Il] dal suo centro ai "
             "chiodi è {z}. Un chiodo penetra {s} [Stab:nel]."),
+    (
+        "Das Blechteil ist nur angedeutet: wie dick es ist und wo genau seine Nägel sitzen, steht "
+        "im Datenblatt."):
+        (
+            "Il pezzo di [Blech:sg] è solo accennato: lo spessore e la posizione esatta dei chiodi"
+            " sono nella scheda tecnica."),
 }

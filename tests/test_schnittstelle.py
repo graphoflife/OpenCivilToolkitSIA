@@ -388,7 +388,7 @@ class TestAngabengruppen(unittest.TestCase):
         # der Querschnitt des Kerns wie der des Unterzugs; sie stehen hier je
         # in einer Liste.
         self.assertEqual(sorted(gruppen),
-                         ["Abmessungen – Beton C30/37", "Abstände der Bolzen", "Abstände der Nägel", "Abstände der Schrauben", "Abstände der Stabdübel", "Anker", "Anordnung", "Auflager", "Ausklinkung", "Baugrund", "Beiwerte",
+                         ["Abmessungen – Beton C30/37", "Abstände der Bolzen", "Abstände der Nägel", "Abstände der Schrauben", "Abstände der Stabdübel", "Anker", "Anordnung", "Auflager", "Ausklinkung", "Balkenschuh", "Baugrund", "Beiwerte",
                           "Beiwerte und Durchmesser",
                           "Bemessung", "Bewehrung", "Blech und Naht", "Bleche aussen", "Boden", "Bolzen",
                           "Bruttoquerschnitt", "Dach", "Einschnitt", "Erddruck", "Form", "Fuge", "Fundament", "Fussplatte", "Gebäude", "Gelände und Auflast",
@@ -692,6 +692,8 @@ class TestAngabengruppen(unittest.TestCase):
                 "eta_w")),
             *(f"verbindung.j22.{n}" for n in (
                 "b", "h", "u", "t_L", "d", "f_uk", "l", "reihen", "spalten", "a_1", "a_2", "a_3", "eta_w")),
+            *(f"verbindung.j23.{n}" for n in (
+                "b", "h", "b_2", "h_2", "o", "h_S", "z_o", "z_u", "R_ab", "R_auf", "R_N", "eta_w")),
             *(f"verbindung.j13.{n}" for n in (
                 "b", "d", "beta", "b_2", "h", "a_v", "t_v", "eta_w")),
             *(f"verbindung.j10.{n}" for n in (

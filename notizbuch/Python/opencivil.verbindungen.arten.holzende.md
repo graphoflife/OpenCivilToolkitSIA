@@ -1,5 +1,5 @@
 ---
-erzeugt: e5c9cb50589d
+erzeugt: 8bf024a3e1ce
 art: modul
 tags: [modul]
 ---
@@ -396,6 +396,7 @@ Das Verschiebungsmodul je Stift und Fuge, längs der Faser.
 
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.balkenschuh]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.genagelt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
@@ -405,6 +406,7 @@ Das Verschiebungsmodul je Stift und Fuge, längs der Faser.
 - [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.nagelstoss]]
+- [[opencivil.verbindungen.arten.nebentraeger]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.web.verbindungsdaten]]

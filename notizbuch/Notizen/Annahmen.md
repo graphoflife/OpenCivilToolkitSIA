@@ -1909,6 +1909,18 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     App nicht.
   - **Haben Stab und Laschen verschiedene Rohdichten,** zählt vorgebohrt die kleinere.
   - **Die Laschen biegt der Zug** wie beim Laschenstoss: er greift an der Fuge an.
+- Der Balkenschuh, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Aus R_k wird R_d** mit γ_M/η_M = 1.7 (SIA 265:2012, Tabelle 1, Verbindungen
+    allgemein), η_w und η_t. Reisst im Schuh der Stahl, wäre der Beiwert ein
+    anderer; das Datenblatt sagt meist nicht, was zuerst versagt.
+  - **Querkraft und Zug zusammen** zählen linear. Manche Zulassung erlaubt mehr.
+  - **Der Querzug am Hauptträger** misst a von seiner Unterkante bis zum obersten Nagel
+    des Schuhs. Am Nebenträger reisst eine Last nach unten nichts: er liegt auf dem
+    Boden des Schuhs. Hebt sie ab, zählt auch dort der oberste Nagel.
+  - **Ein Druck längs** geht ganz über die Stirn, auf der Fläche, auf der beide Hölzer
+    liegen, mit dem allgemeinen Wert quer zur Faser.
+  - **Zwei Drittel der Höhe** soll der Schuh haben, damit der Nebenträger sich nicht
+    verdreht. Darunter sagt es die App nur, sie weist es nicht nach.
 - Der Stützenfuss, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Welche Fläche drückt:** Flansche und Steg, ringsum um
     c = t · √(f_yd / (3 · f)) breiter, höchstens bis an den Rand der Platte.

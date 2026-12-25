@@ -477,6 +477,7 @@ class Baukasten:
         ``art="holzauflager"`` ein Träger auf einem Unterzug oder einer Stütze, mit
         ``art="versatz"`` eine Strebe auf einem Gurt aus ``holz_2``, mit
         ``art="vollgewinde"`` ein Nebenträger, mit schrägen Schrauben an ``holz_2``, mit
+        ``art="balkenschuh"`` einer in einem Balkenschuh, mit
         ``art="stuetzenfuss"`` eine Stahlstütze auf ``beton``, mit
         ``art="einspannung"`` eine mit Ankern aus ``betonstahl``, mit
         ``art="holzstuetze"`` eine Holzstütze und mit ``art="schwellebeton"`` eine

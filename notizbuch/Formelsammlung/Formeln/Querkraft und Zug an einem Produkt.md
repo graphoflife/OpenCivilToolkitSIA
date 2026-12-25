@@ -1,5 +1,5 @@
 ---
-erzeugt: 72dc0ad296e8
+erzeugt: d32d705129ad
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -32,11 +32,13 @@ $$
 
 ## Im Code
 
+- [[opencivil.verbindungen.nachweise_formteil#Formteiltrag.am_formteil|Formteiltrag.am_formteil]]
 - [[opencivil.verbindungen.nachweise_holzfuss#Verankerung|Verankerung._produkt]]
 
 ## Themen
 
 - [[Querkraft und Abheben am Holz]]
+- [[Formteil nach Datenblatt]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

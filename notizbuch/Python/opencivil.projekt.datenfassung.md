@@ -1,5 +1,5 @@
 ---
-erzeugt: e4fec9fc749f
+erzeugt: a002adb7b5a8
 art: modul
 tags: [modul]
 ---
@@ -506,6 +506,15 @@ def genagelte_laschen(roh: Any) -> Tuple[Any, List[str]]
 
 Der Uebergang zu den genagelten Laschen (2026-12-25): eine Verbindung hat
 einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
+
+### balkenschuhe
+
+```python
+def balkenschuhe(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den Balkenschuhen (2026-12-25): eine Verbindung hat einen
+Teil fuer eine Art mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung
 

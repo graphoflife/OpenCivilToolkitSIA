@@ -1,5 +1,5 @@
 ---
-erzeugt: 4dc5dcd0a898
+erzeugt: b8d5ac053bd8
 art: modul
 tags: [modul]
 ---
@@ -97,6 +97,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.balkenschuh]]
 - [[opencivil.verbindungen.arten.betonierfuge]]
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.einspannung]]
@@ -127,6 +128,7 @@ die Hilfe.
 - [[opencivil.verbindungen.hilfe]]
 - [[opencivil.verbindungen.holzfuss]]
 - [[opencivil.verbindungen.mittel.anker]]
+- [[opencivil.verbindungen.mittel.formteil]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]

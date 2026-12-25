@@ -1,5 +1,5 @@
 ---
-erzeugt: 4d4c9e4cf3a8
+erzeugt: 002576747251
 art: modul
 tags: [modul]
 ---
@@ -55,7 +55,7 @@ Woher kommt, was die Norm nicht sagt.
 
 ```python
 @dataclass(frozen=True)
-class Form
+class Form(ZweiTraeger)
 ```
 
 Die Masse in m. Die Mitte der Schrauben in der Fuge ist null: x in den
@@ -122,14 +122,6 @@ def reicht(self, l: float) -> float
 ```
 
 Wie weit von der Fuge weg.
-
-#### Form.raender
-
-```python
-def raender(self, erstes: bool) -> Tuple[float, float]
-```
-
-Von der Mitte der Schrauben zur Ober- und Unterkante des Nebenträgers oder des Hauptträgers.
 
 #### Form.ausladung
 
@@ -257,7 +249,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 ## Konstanten
 
-- `VORGABEN = (Gruppe(T('Nebenträger'), _nebentraeger, nach=('verstaerkung',)), Gru…`
+- `VORGABEN = (Gruppe(T('Nebenträger'), nebentraegerfelder, nach=('verstaerkung',))…`
 
 ## Braucht
 
@@ -273,6 +265,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.arten.feuchte]]
 - [[opencivil.verbindungen.arten.gewinde_bild]]
 - [[opencivil.verbindungen.arten.holzende]]
+- [[opencivil.verbindungen.arten.nebentraeger]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.vollgewinde]]
 - [[opencivil.verbindungen.nachweise_vollgewinde]]

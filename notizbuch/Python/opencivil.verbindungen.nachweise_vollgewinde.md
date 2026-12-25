@@ -1,5 +1,5 @@
 ---
-erzeugt: 752cb681602a
+erzeugt: 6d1d5a5cc297
 art: modul
 tags: [modul]
 ---
@@ -147,7 +147,6 @@ def an_schrauben(self, e, p, w, s, k, stossartig) -> Fallausgang
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.qa_holz_werte]]
-- [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.vollgewinde]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]
@@ -164,5 +163,4 @@ def an_schrauben(self, e, p, w, s, k, stossartig) -> Fallausgang
 - [[Druck in der Fuge unter schrägen Schrauben]] · `Fugendruck.an_schrauben`
 - [[Kraft in einer schrägen Schraube auf Zug]] · `_schraubenkraft`
 - [[Kraft in gekreuzten Schrauben]] · `_schraubenkraft`
-- [[Querdruckwiderstand einer Kontaktfläche]] · `Fugendruck.an_schrauben`
 - [[Scherfestigkeit am Gewinde einer Holzschraube]] · `Gewindetrag._widerstand`

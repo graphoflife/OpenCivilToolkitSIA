@@ -1,6 +1,6 @@
 # Beispiel
 
-828 calcoli eseguiti, 1000 valori determinati.
+844 calcoli eseguiti, 1015 valori determinati.
 
 ## Sviluppo
 
@@ -14015,6 +14015,152 @@ $$
 
 Nessun’azione → nessuna verifica.
 
+### Scarpa metallica: Trave secondaria in una scarpa metallica
+
+**Larghezza della trave secondaria**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Altezza della trave secondaria**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Larghezza della trave principale**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Altezza della trave principale**
+
+$$
+h_2 = 240\,\mathrm{mm}
+$$
+
+**Dall’estradosso della trave principale a quello della trave secondaria**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Altezza della scarpa metallica, dal fondo**
+
+$$
+h_S = 150\,\mathrm{mm}
+$$
+
+**Dall’intradosso della trave secondaria al chiodo più alto**
+
+$$
+z_o = 130\,\mathrm{mm}
+$$
+
+**Dall’intradosso della trave secondaria al chiodo più basso**
+
+$$
+z_u = 20\,\mathrm{mm}
+$$
+
+**Resistenza a un carico verso il basso** *(per impostazione)*
+
+$$
+R_{ab,k} = 20\,\mathrm{kN}
+$$
+
+**Resistenza al sollevamento** *(per impostazione)*
+
+$$
+R_{auf,k} = 0\,\mathrm{kN}
+$$
+
+**Resistenza a trazione lungo la trave secondaria** *(per impostazione)*
+
+$$
+R_{N,k} = 0\,\mathrm{kN}
+$$
+
+**Coefficiente di umidità del legno** *(SIA 265:2012, 3.2.1.3, tabella 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Forma
+
+Trave secondaria 100 × 200 mm in GL24h, con l’estremità in una scarpa metallica contro una trave principale 140 × 240 mm in GL24h. V e N agiscono nel giunto.
+
+La scarpa è alta 150 mm, i suoi chiodi si trovano da 20 a 130 mm sopra l’intradosso della trave secondaria.
+
+> **Ipotesi:** Vale quanto prescrive il fornitore della scarpa (SIA 265:2012, 8.6): le sue resistenze comprendono la lamiera, i chiodi e la pressione sul fondo della scarpa.
+
+#### Non verificato
+
+Se chiodi, legni e posa corrispondono alla scheda tecnica della scarpa.
+
+La trave principale a torsione: la trave secondaria è appesa da un solo lato.
+
+Una forza trasversale alla trave secondaria.
+
+I legni accanto al collegamento, compresa la forza di taglio nella trave secondaria.
+
+Fatica, terremoto e incendio.
+
+### Ferramenta secondo scheda tecnica
+
+#### Ferramenta secondo scheda tecnica – GZT
+
+Resistenze secondo: angenommen, für das Beispiel.
+
+**Quanto porta la scarpa verso il basso** *(SIA 265:2012, 2.2.1, (1); tabella 1)*
+
+$$
+R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7} = \frac{1 \cdot 20\,\mathrm{kN}}{1.7} = 11.76\,\mathrm{kN}
+$$
+
+**Forza contro resistenza**
+
+$$
+V_{Ed} = 8\,\mathrm{kN} \quad \le \quad R_{ab,d} = 11.76\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Rp,\text{GZT}} = \frac{R_{ab,d}}{V_{Ed}} = \frac{11.76\,\mathrm{kN}}{8\,\mathrm{kN}} = 1.47 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Trazione perpendicolare alla fibratura nel legno
+
+#### Trazione perpendicolare alla fibratura nel legno – GZT
+
+##### La trave principale
+
+**Dal bordo sollecitato fino al mezzo di unione più lontano** *(SIA 265:2012, allegato D.2, (140))*
+
+$$
+a = 170\,\mathrm{mm}
+$$
+
+**Quota dell’altezza**
+
+$$
+a/h = \frac{a}{h_2} = \frac{170\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.708
+$$
+
+> **Ipotesi:** Da a/h = 0.7 non serve alcun rinforzo contro la trazione perpendicolare alla fibratura (secondo indicazione, dedotto dall’allegato D.2).
+
+Il collegamento si estende sul 71 % dell’altezza: dal 70 % in su non serve alcun rinforzo.
+
+### Compressione tra i legni
+
+#### Compressione tra i legni – GZT
+
+Nessun’azione → nessuna verifica.
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -22797,6 +22943,14 @@ $$
 R_{0,d} = 92 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
 $$
 
+### Ferramenta secondo scheda tecnica
+
+**Quanto porta la scarpa verso il basso** *(SIA 265:2012, 2.2.1, (1); tabella 1)*
+
+$$
+R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7}
+$$
+
 ### Fondazione
 
 **Angolo di attrito interno, valore di dimensionamento** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -24468,6 +24622,30 @@ $$
 
 > **Nota:** Trazione perpendicolare alla fibratura nel legno – GZT: Nessun’azione → nessuna verifica.
 
+### Trave secondaria in una scarpa metallica
+
+**Dati del collegamento**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 240\,\mathrm{mm} \qquad h_S = 150\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $V_{Ed}\ [\mathrm{kN}]$ | Trazione sulla scarpa [kN] |
+| :--- | ---: | ---: |
+| GZT | $8.0$ | $0.0$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Ferramenta secondo scheda tecnica | GZT | $R_{ab,d} = 11.76\,\mathrm{kN}$ | $V_{Ed} = 8.0\,\mathrm{kN}$ | $1.47$ |
+| Trazione perpendicolare alla fibratura nel legno | GZT | – | – | – |
+| Compressione tra i legni | GZT | – | – | – |
+
+> **Nota:** Trazione perpendicolare alla fibratura nel legno – GZT: Il collegamento si estende sul 71 % dell’altezza: dal 70 % in su non serve alcun rinforzo.
+
+> **Nota:** Compressione tra i legni – GZT: Nessun’azione → nessuna verifica.
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -25610,6 +25788,19 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Uno dietro l’altro, parallelamente alla fibratura | $n_2$ | $4$ |  | Valore predefinito |
 | Spessore di un coprigiunto | $t_L$ | $40$ | mm | Valore predefinito |
 | Dal centro della giunzione al legno di testa | $u$ | $0$ | mm | Valore predefinito |
+| Resistenza a trazione lungo la trave secondaria | $R_{N,k}$ | $0$ | kN | Valore predefinito |
+| Resistenza a un carico verso il basso | $R_{ab,k}$ | $20$ | kN | Valore predefinito |
+| Resistenza al sollevamento | $R_{auf,k}$ | $0$ | kN | Valore predefinito |
+| Larghezza della trave secondaria | $b$ | $100$ | mm | Valore predefinito |
+| Larghezza della trave principale | $b_2$ | $140$ | mm | Valore predefinito |
+| Coefficiente di umidità del legno | $\eta_w$ | $1$ |  | Valore predefinito |
+| Altezza della trave secondaria | $h$ | $200$ | mm | Valore predefinito |
+| Altezza della trave principale | $h_2$ | $240$ | mm | Valore predefinito |
+| Altezza della scarpa metallica, dal fondo | $h_S$ | $150$ | mm | Valore predefinito |
+| Grado di conformità Ferramenta secondo scheda tecnica – GZT | $\alpha_{Rp,\text{GZT}}$ | $1.47$ |  | calcolato |
+| Dall’estradosso della trave principale a quello della trave secondaria | $o$ | $0$ | mm | Valore predefinito |
+| Dall’intradosso della trave secondaria al chiodo più alto | $z_o$ | $130$ | mm | Valore predefinito |
+| Dall’intradosso della trave secondaria al chiodo più basso | $z_u$ | $20$ | mm | Valore predefinito |
 | Larghezza del calcestruzzo sotto il pilastro, nella direzione delle ali | $B$ | $1200$ | mm | Valore predefinito |
 | Altezza del calcestruzzo sotto il pilastro | $H$ | $500$ | mm | Valore predefinito |
 | Lunghezza del calcestruzzo sotto il pilastro, nella direzione dell’anima | $L$ | $1200$ | mm | Valore predefinito |

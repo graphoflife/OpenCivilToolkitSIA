@@ -19,10 +19,11 @@ from opencivil.projekt.artteil import Artteil
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich, teil
 from opencivil.verbindungen.arten import (
-    aussenbleche as aussen, gekreuzt as kreuz, holzauflager as auflager, laschenstoss as stoss,
+    aussenbleche as aussen, balkenschuh as schuh, gekreuzt as kreuz, holzauflager as auflager, laschenstoss as stoss,
     lochblech as genagelt, mit_bolzen, nagelstoss, schlitzblech as im_holz, schwelle as auf_schwelle, versatz as am_gurt, vollgewinde as schraeg,
 )
 from opencivil.verbindungen.arten.holzende import Abstandswahl, Stiftlage, Verstaerkung
+from opencivil.verbindungen.mittel.formteil import Datenblattwert
 from opencivil.verbindungen.mittel.nagel import Bohrung, Drahtgroesse, Nagelart, Nagelgroesse
 from opencivil.verbindungen.mittel.querdruck import Eindrueckung, Verfahren
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse
@@ -505,4 +506,39 @@ class VollgewindeEintrag(Artteil):
     def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
         return {"groesse": self.groesse, "stellung": self.stellung, "produkt": self.produkt,
                 "datenblatt": self.datenblatt, "verstaerkung": self.verstaerkung,
+                "feuchteklasse": self.feuchteklasse}
+
+
+@dataclass
+class BalkenschuhEintrag(Artteil):
+    """Die Masse zweier Träger und des Balkenschuhs zwischen ihnen."""
+
+    VORGABEN = schuh.VORGABEN
+
+    b: float = bereich(100.0, heisst=T("Breite b"), einheit=MM, ueber=0.0)
+    h: float = bereich(200.0, heisst=T("Höhe h"), einheit=MM, ueber=0.0)
+    b_2: float = bereich(140.0, heisst=T("Breite b_2"), einheit=MM, ueber=0.0)
+    h_2: float = bereich(240.0, heisst=T("Höhe h_2"), einheit=MM, ueber=0.0)
+    o: float = bereich(0.0, heisst=T("Abstand o"), einheit=MM, ab=0.0)
+    h_S: float = bereich(150.0, heisst=T("Höhe h_S"), einheit=MM, ueber=0.0)
+    z_o: float = bereich(130.0, heisst=T("Abstand z_o"), einheit=MM, ueber=0.0)
+    z_u: float = bereich(20.0, heisst=T("Abstand z_u"), einheit=MM, ueber=0.0)
+    wert: Datenblattwert = Datenblattwert.KENNZEICHNEND
+    R_ab: float = bereich(20.0, heisst=T("Widerstand nach unten"), einheit=KN, ab=0.0)
+    R_auf: float = bereich(0.0, heisst=T("Widerstand nach oben"), einheit=KN, ab=0.0)
+    R_N: float = bereich(0.0, heisst=T("Widerstand längs"), einheit=KN, ab=0.0)
+    datenblatt: str = ""
+    """Woher die Widerstände des Schuhs und der Verstärkung kommen, etwa Produkt und Datenblatt."""
+
+    verstaerkung: Verstaerkung = Verstaerkung.KEINE
+    R_90: float = bereich(10.0, heisst=T("Widerstand R_90"), einheit=KN, ueber=0.0)
+    """Der der Verstärkung quer zur Faser, in jedem der beiden Hölzer."""
+
+    feuchteklasse: Feuchteklasse = Feuchteklasse.EINS
+
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        return (self,)
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        return {"wert": self.wert, "datenblatt": self.datenblatt, "verstaerkung": self.verstaerkung,
                 "feuchteklasse": self.feuchteklasse}

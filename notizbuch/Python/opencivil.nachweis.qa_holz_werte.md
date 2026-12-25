@@ -1,5 +1,5 @@
 ---
-erzeugt: 0452fd60b5c4
+erzeugt: 35722f72906f
 art: modul
 tags: [modul]
 ---
@@ -146,6 +146,7 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]
 - [[opencivil.nachweis.qa_holz_stabilitaet]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 - [[opencivil.verbindungen.nachweise_druck]]
+- [[opencivil.verbindungen.nachweise_formteil]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_holzfuss]]
 - [[opencivil.verbindungen.nachweise_versatz]]

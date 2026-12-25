@@ -1,5 +1,5 @@
 ---
-erzeugt: 4ad427fcea88
+erzeugt: 45a5917541dd
 art: modul
 tags: [modul]
 ---
@@ -155,6 +155,7 @@ einmal.
 - [[opencivil.verbindungen.fuge]]
 - [[opencivil.verbindungen.holzfuss]]
 - [[opencivil.verbindungen.mittel.anker]]
+- [[opencivil.verbindungen.mittel.formteil]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]

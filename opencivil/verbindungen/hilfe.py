@@ -82,6 +82,25 @@ KOMBINATIONEN_AM_HOLZ = {
 }
 
 
+#: Was ein Nebenträger mit seinem Hauptträger macht, und wo er sitzt.
+VERDREHEN = [T("Verdrehen"), T("der Nebenträger hängt an einer Seite und dreht den Hauptträger: das prüft "
+                               "die App nicht")]
+BUENDIG = [T("Nebenträger tiefer um"), T("null, wo beide oben bündig sind")]
+
+#: Was für ein Wert im Datenblatt eines Formteils steht.
+WERT_IM_DATENBLATT = [T("Wert"), T("europäische Bewertungen (ETA) nennen R_k, Schweizer Tabellen oft schon R_d. "
+                                   "Aus R_k macht die App den Bemessungswert")]
+
+#: Je Kombination, was ein Nebenträger bringt.
+KOMBINATIONEN_IN_DER_FUGE = {
+    "zeilen": [
+        [T("Was"), T("je Kombination die Bemessungswerte in der Fuge")],
+        ["V", T("die Querkraft des Nebenträgers, nach unten positiv")],
+        ["N", T("die Normalkraft, Zug ist positiv")],
+    ],
+}
+
+
 #: Was ein Trägerstoss und ein Stützenstoss gleich haben.
 STOSS_ABSTAENDE = {
     "zeilen": [
@@ -759,9 +778,8 @@ HILFE: Dict[str, Dict[str, dict]] = {
         },
         "haupttraeger": {
             "zeilen": [
-                [T("Verdrehen"), T("der Nebenträger hängt an einer Seite und dreht den Hauptträger: das prüft "
-                                   "die App nicht")],
-                [T("Nebenträger tiefer um"), T("null, wo beide oben bündig sind")],
+                VERDREHEN,
+                BUENDIG,
             ],
         },
         "schrauben": {
@@ -785,13 +803,7 @@ HILFE: Dict[str, Dict[str, dict]] = {
                 [T("In der Höhe"), T("die Schrauben gehen in der Mitte des Nebenträgers durch die Fuge")],
             ],
         },
-        "kombinationen": {
-            "zeilen": [
-                [T("Was"), T("je Kombination die Bemessungswerte in der Fuge")],
-                ["V", T("die Querkraft des Nebenträgers, nach unten positiv")],
-                ["N", T("die Normalkraft, Zug ist positiv")],
-            ],
-        },
+        "kombinationen": KOMBINATIONEN_IN_DER_FUGE,
     },
     "versatz": {
         "strebe": {
@@ -826,6 +838,36 @@ HILFE: Dict[str, Dict[str, dict]] = {
                         "App nicht und sagt es")],
             ],
         },
+    },
+    "balkenschuh": {
+        "nebentraeger": {
+            "zeilen": [
+                [T("Lage"), T("er liegt auf dem Boden des Schuhs. Eine Last nach unten drückt ihn hinein, nur "
+                              "eine, die abhebt, zieht an den Nägeln")],
+                [T("Gegen Querzug"), T("eine Verstärkung gilt für beide Träger. Am Hauptträger braucht es sie, "
+                                       "wo die Nägel über weniger als 70 % seiner Höhe reichen")],
+            ],
+        },
+        "haupttraeger": {
+            "zeilen": [
+                VERDREHEN,
+                BUENDIG,
+                [T("Querzug"), T("die Nägel ziehen den Hauptträger nach unten. Je höher der oberste sitzt, "
+                                 "desto weniger reisst das Holz auf")],
+            ],
+        },
+        "schuh": {
+            "zeilen": [
+                [T("Höhe"), T("mindestens zwei Drittel des Nebenträgers, sonst kann er sich im Schuh "
+                              "verdrehen")],
+                WERT_IM_DATENBLATT,
+                [T("Nach oben und längs"), T("viele Schuhe tragen auch dort etwas. Ohne Angabe bleibt es "
+                                             "null, und eine solche Kraft bleibt offen")],
+                [T("Datenblatt"), T("Produkt, Grösse und Nagelung gehören dazu: voll oder nur zum Teil genagelt "
+                                    "macht einen grossen Unterschied")],
+            ],
+        },
+        "kombinationen": KOMBINATIONEN_IN_DER_FUGE,
     },
     "stuetzenfuss": {
         "platte": {

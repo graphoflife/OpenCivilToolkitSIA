@@ -1,5 +1,5 @@
 ---
-erzeugt: b327ca9a11bd
+erzeugt: f32b86b016aa
 art: formel
 tags: [formel]
 ---
@@ -121,6 +121,7 @@ $$
 - [[Gewinde im Holz]]
 - [[Zug und Knicken der Schrauben]]
 - [[Nägel im Holz]]
+- [[Formteil nach Datenblatt]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 57cb6de893b1
+erzeugt: 075db44315ce
 art: modul
 tags: [modul]
 ---
@@ -21,6 +21,10 @@ heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dor
 - `VORHOLZ = [T('Vorholz'), T('geht das Holz auf beiden Seiten mindestens 100 mm w…` – Was das Holz neben einer gedrückten Fläche hilft.
 - `QUERDRUCK = ([T('Verfahren'), T('beide stehen in der Norm. Mit dem Anhang C zählt…` – Wie der Querdruck gerechnet wird.
 - `KOMBINATIONEN_AM_HOLZ = {'zeilen': [[T('Was'), T('je Kombination die Bemessungswerte am Gelen…` – Was am Gelenk eines Holzes an Blechen wirkt.
+- `VERDREHEN = [T('Verdrehen'), T('der Nebenträger hängt an einer Seite und dreht de…` – Was ein Nebenträger mit seinem Hauptträger macht, und wo er sitzt.
+- `BUENDIG = [T('Nebenträger tiefer um'), T('null, wo beide oben bündig sind')]`
+- `WERT_IM_DATENBLATT = [T('Wert'), T('europäische Bewertungen (ETA) nennen R_k, Schweizer Ta…` – Was für ein Wert im Datenblatt eines Formteils steht.
+- `KOMBINATIONEN_IN_DER_FUGE = {'zeilen': [[T('Was'), T('je Kombination die Bemessungswerte in der F…` – Je Kombination, was ein Nebenträger bringt.
 - `STOSS_ABSTAENDE = {'zeilen': [[T('Eigene Abstände'), T('dürfen kleiner sein als die übl…` – Was ein Trägerstoss und ein Stützenstoss gleich haben.
 - `STOSS_AM_STEG = {'zeilen': [[T('Moment'), T('der Steg trägt je nach Profil 5 bis 20 %…`
 - `FUSS_BETON = {'zeilen': [[T('Mörtel'), T('er zählt mit 60 % seiner Festigkeit und …` – Was der gelenkige und der eingespannte Stützenfuss gleich haben: der Beton, und was V hält.

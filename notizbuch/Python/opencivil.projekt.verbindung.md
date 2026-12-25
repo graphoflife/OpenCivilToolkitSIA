@@ -1,5 +1,5 @@
 ---
-erzeugt: 3e9d9e1f13c1
+erzeugt: 83548e59602d
 art: modul
 tags: [modul]
 ---
@@ -405,6 +405,7 @@ Eine Verbindung – siehe Dateikopf.
 - `holzauflager: HolzauflagerEintrag = teil(HolzauflagerEintrag, heisst=T('Trägerauflager'))`
 - `versatz: VersatzEintrag = teil(VersatzEintrag, heisst=T('Versatz'))`
 - `vollgewinde: VollgewindeEintrag = teil(VollgewindeEintrag, heisst=T('Vollgewindeschrauben'))`
+- `balkenschuh: BalkenschuhEintrag = teil(BalkenschuhEintrag, heisst=T('Balkenschuh'))`
 - `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
 - `einspannung: EinspannungEintrag = teil(EinspannungEintrag, heisst=T('Eingespannter Stützenfuss'))`
 - `holzstuetze: HolzstuetzeEintrag = teil(HolzstuetzeEintrag, heisst=T('Holzstütze auf Beton'))`

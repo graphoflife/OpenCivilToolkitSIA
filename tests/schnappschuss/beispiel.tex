@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-828 Berechnungen ausgeführt, 1000 Werte bestimmt.
+844 Berechnungen ausgeführt, 1015 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -11079,6 +11079,106 @@ R_{t,d} = 2 \cdot \eta_w \cdot f_{t,0,d} \cdot b_n \cdot t_{ef} = 2 \cdot 1 \cdo
 \paragraph{Der Stab}
 Keine Einwirkung → kein Nachweis.
 
+\subsection{Balkenschuh: Nebenträger im Balkenschuh}
+\noindent\textbf{Breite des Nebenträgers}
+\begin{equation*}
+b = 100\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe des Nebenträgers}
+\begin{equation*}
+h = 200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Hauptträgers}
+\begin{equation*}
+b_2 = 140\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe des Hauptträgers}
+\begin{equation*}
+h_2 = 240\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers}
+\begin{equation*}
+o = 0\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe des Balkenschuhs, vom Boden aus}
+\begin{equation*}
+h_S = 150\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Von der Unterkante des Nebenträgers zum obersten Nagel}
+\begin{equation*}
+z_o = 130\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Von der Unterkante des Nebenträgers zum untersten Nagel}
+\begin{equation*}
+z_u = 20\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand gegen eine Last nach unten} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+R_{ab,k} = 20\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Widerstand gegen Abheben} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+R_{auf,k} = 0\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Widerstand gegen Zug längs des Nebenträgers} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+R_{N,k} = 0\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Beiwert der Holzfeuchte} \hfill \normref{SIA 265:2012, 3.2.1.3, Tabelle 4}
+\begin{equation*}
+\eta_w = 1
+\end{equation*}
+\subsubsection{Form}
+Nebenträger 100 × 200 mm aus GL24h, stirnseitig in einem Balkenschuh an einem Hauptträger 140 × 240 mm aus GL24h. V und N wirken in der Fuge.
+
+Der Schuh ist 150 mm hoch, seine Nägel sitzen 20 bis 130 mm über der Unterkante des Nebenträgers.
+
+\hinweis{Annahme}{Es gilt, was der Anbieter des Schuhs vorgibt (SIA 265:2012, 8.6): seine Widerstände schliessen Blech, Nägel und den Druck auf dem Boden des Schuhs ein.}
+\subsubsection{Nicht geprüft}
+Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Schuhs verlangt.
+
+Der Hauptträger auf Verdrehen: der Nebenträger hängt nur an einer Seite.
+
+Eine Kraft quer zum Nebenträger.
+
+Die Hölzer neben dem Anschluss, auch die Querkraft im Nebenträger.
+
+Ermüdung, Erdbeben und Brand.
+
+\subsection{Formteil nach Datenblatt}
+\subsubsection{Formteil nach Datenblatt – GZT}
+Widerstände nach: angenommen, für das Beispiel.
+
+\noindent\textbf{Was der Schuh nach unten trägt} \hfill \normref{SIA 265:2012, 2.2.1, (1); Tabelle 1}
+\begin{equation*}
+R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7} = \frac{1 \cdot 20\,\mathrm{kN}}{1.7} = 11.76\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Kraft gegen Widerstand}
+\begin{equation*}
+V_{Ed} = 8\,\mathrm{kN} \quad \le \quad R_{ab,d} = 11.76\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Rp,\text{GZT}} = \frac{R_{ab,d}}{V_{Ed}} = \frac{11.76\,\mathrm{kN}}{8\,\mathrm{kN}} = 1.47 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Querzug im Holz}
+\subsubsection{Querzug im Holz – GZT}
+\paragraph{Der Hauptträger}
+\noindent\textbf{Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel} \hfill \normref{SIA 265:2012, Anhang D.2, (140)}
+\begin{equation*}
+a = 170\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Anteil an der Höhe}
+\begin{equation*}
+a/h = \frac{a}{h_2} = \frac{170\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.708
+\end{equation*}
+\hinweis{Annahme}{Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).}
+Der Anschluss reicht über 71 \% der Höhe: ab 70 \% braucht es keine Verstärkung.
+
+\subsection{Druck zwischen den Hölzern}
+\subsubsection{Druck zwischen den Hölzern – GZT}
+Keine Einwirkung → kein Nachweis.
+
 \subsection{Grundbruch: Fundament Stütze}
 \noindent\textbf{Reibungswinkel, charakteristisch, «Kies, sandig»}
 \begin{equation*}
@@ -17460,6 +17560,11 @@ R_d = 2 \cdot \eta_w \cdot k_{red} \cdot R_{0,d}
 \begin{equation*}
 R_{0,d} = 92 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
 \end{equation*}
+\subsection{Formteil nach Datenblatt}
+\noindent\textbf{Was der Schuh nach unten trägt} \hfill \normref{SIA 265:2012, 2.2.1, (1); Tabelle 1}
+\begin{equation*}
+R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7}
+\end{equation*}
 \subsection{Fundament}
 \noindent\textbf{Reibungswinkel, Bemessungswert} \hfill \normref{SIA 267:2013, 5.3.2.1, (5)}
 \begin{equation*}
@@ -18873,6 +18978,32 @@ Querzug im Holz & GZT & – & – & – \\
 \hline
 \end{xltabular}
 \hinweis{Hinweis}{Querzug im Holz – GZT: Keine Einwirkung → kein Nachweis.}
+\subsection{Nebenträger im Balkenschuh}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 240\,\mathrm{mm} \qquad h_S = 150\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrr}
+\hline
+Kombination & $V_{Ed}\ [\mathrm{kN}]$ & Zug am Schuh [kN] \\
+\hline
+\endhead
+GZT & $8.0$ & $0.0$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Formteil nach Datenblatt & GZT & $R_{ab,d} = 11.76\,\mathrm{kN}$ & $V_{Ed} = 8.0\,\mathrm{kN}$ & $1.47$ \\
+Querzug im Holz & GZT & – & – & – \\
+Druck zwischen den Hölzern & GZT & – & – & – \\
+\hline
+\end{xltabular}
+\hinweis{Hinweis}{Querzug im Holz – GZT: Der Anschluss reicht über 71 \% der Höhe: ab 70 \% braucht es keine Verstärkung.}
+\hinweis{Hinweis}{Druck zwischen den Hölzern – GZT: Keine Einwirkung → kein Nachweis.}
 \subsection{Fundament Stütze}
 \noindent\textbf{Angaben zum Fundament}
 \begin{equation*}
@@ -20057,6 +20188,19 @@ Reihen übereinander & $n_1$ & $6$ &  & Vorgabe \\
 Hintereinander, längs der Faser & $n_2$ & $4$ &  & Vorgabe \\
 Dicke einer Lasche & $t_L$ & $40$ & mm & Vorgabe \\
 Von der Mitte des Stosses bis zum Hirnholz & $u$ & $0$ & mm & Vorgabe \\
+Widerstand gegen Zug längs des Nebenträgers & $R_{N,k}$ & $0$ & kN & Vorgabe \\
+Widerstand gegen eine Last nach unten & $R_{ab,k}$ & $20$ & kN & Vorgabe \\
+Widerstand gegen Abheben & $R_{auf,k}$ & $0$ & kN & Vorgabe \\
+Breite des Nebenträgers & $b$ & $100$ & mm & Vorgabe \\
+Breite des Hauptträgers & $b_2$ & $140$ & mm & Vorgabe \\
+Beiwert der Holzfeuchte & $\eta_w$ & $1$ &  & Vorgabe \\
+Höhe des Nebenträgers & $h$ & $200$ & mm & Vorgabe \\
+Höhe des Hauptträgers & $h_2$ & $240$ & mm & Vorgabe \\
+Höhe des Balkenschuhs, vom Boden aus & $h_S$ & $150$ & mm & Vorgabe \\
+Erfüllungsgrad Formteil nach Datenblatt – GZT & $\alpha_{Rp,\text{GZT}}$ & $1.47$ &  & berechnet \\
+Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers & $o$ & $0$ & mm & Vorgabe \\
+Von der Unterkante des Nebenträgers zum obersten Nagel & $z_o$ & $130$ & mm & Vorgabe \\
+Von der Unterkante des Nebenträgers zum untersten Nagel & $z_u$ & $20$ & mm & Vorgabe \\
 Breite des Betons unter der Stütze, in der Richtung der Flansche & $B$ & $1200$ & mm & Vorgabe \\
 Höhe des Betons unter der Stütze & $H$ & $500$ & mm & Vorgabe \\
 Länge des Betons unter der Stütze, in der Richtung des Stegs & $L$ & $1200$ & mm & Vorgabe \\

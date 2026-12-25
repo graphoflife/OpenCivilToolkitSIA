@@ -252,8 +252,8 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       Träger auf beiden Seiten und die Drehfeder. Der Trägerstoss mit Laschen steht
       auch, ebenso der Stützenstoss; später noch gleitfeste, vorgespannte
       Schrauben. Die biegesteife Stirnplatte wartet auf SN EN 1993-1-8. Von Teil 8
-      stehen die schrägen Vollgewindeschrauben, die genagelten Lochbleche und die
-      genagelten Laschen (2026-12-25). Es folgen: Balkenschuhe,
+      stehen die schrägen Vollgewindeschrauben, die genagelten Lochbleche, die
+      genagelten Laschen und der Balkenschuh (2026-12-25). Es folgen:
       Winkelverbinder; 9 Ankerplatte, Konsole,
       Köcher; 10 Rohrknoten und Seltenes. Zum Stützenfuss gehören
       später noch Rohre als Stütze und als Knagge.

@@ -16,6 +16,7 @@ from typing import Dict, List, Type
 from opencivil.core.sprache import T, beschriftung
 from opencivil.core.wahl import Wahl
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
+from opencivil.verbindungen.arten.balkenschuh import Balkenschuh
 from opencivil.verbindungen.arten.betonierfuge import Betonierfuge
 from opencivil.verbindungen.arten.bewehrungsanschluss import Bewehrungsanschluss
 from opencivil.verbindungen.arten.einspannung import Eingespannt
@@ -110,6 +111,9 @@ class Verbindungsart(Wahl):
     VOLLGEWINDE = ("vollgewinde", beschriftung(T("Vollgewinde­schrauben")),
                    T("Ein Nebenträger stirnseitig an einem Hauptträger, mit schrägen Schrauben durch die "
                      "Fuge: für Querkraft und Normalkraft"))
+    BALKENSCHUH = ("balkenschuh", beschriftung(T("Balkenschuh")),
+                   T("Ein Nebenträger liegt in einem genagelten Blechschuh am Hauptträger: für Querkraft, "
+                     "mit den Widerständen aus dem Datenblatt"))
     STUETZENFUSS = ("stuetzenfuss", beschriftung(T("Stützenfuss")),
                     T("Gelenkig: eine Fussplatte auf Mörtel, die Querkraft durch Reibung oder über "
                       "eine Knagge"))
@@ -148,6 +152,7 @@ class Verbindungsart(Wahl):
                 Verbindungsart.HOLZAUFLAGER: Paarung.HOLZ_HOLZ,
                 Verbindungsart.VERSATZ: Paarung.HOLZ_HOLZ,
                 Verbindungsart.VOLLGEWINDE: Paarung.HOLZ_HOLZ,
+                Verbindungsart.BALKENSCHUH: Paarung.HOLZ_HOLZ,
                 Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON,
                 Verbindungsart.EINSPANNUNG: Paarung.STAHL_BETON,
                 Verbindungsart.HOLZSTUETZE: Paarung.HOLZ_BETON,
@@ -174,6 +179,7 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.HOLZAUFLAGER: Holzauflager,
                                                  Verbindungsart.VERSATZ: Strebenversatz,
                                                  Verbindungsart.VOLLGEWINDE: Vollgewindeanschluss,
+                                                 Verbindungsart.BALKENSCHUH: Balkenschuh,
                                                  Verbindungsart.STUETZENFUSS: Stuetzenfuss,
                                                  Verbindungsart.EINSPANNUNG: Eingespannt,
                                                  Verbindungsart.HOLZSTUETZE: Holzstuetze,

@@ -29,6 +29,7 @@ from opencivil.verbindungen.arten import (
 )
 from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
+from opencivil.verbindungen.arten.balkenschuh import Balkenschuh
 from opencivil.verbindungen.arten.betonierfuge import Betonierfuge
 from opencivil.verbindungen.arten.bewehrungsanschluss import Bewehrungsanschluss
 from opencivil.verbindungen.arten.einspannung import Eingespannt
@@ -59,6 +60,7 @@ from opencivil.verbindungen.fuge import Fugenflaeche, Stabende, Stablage
 from opencivil.verbindungen.holzfuss import Halt
 from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.hilfe import HILFE
+from opencivil.verbindungen.mittel.formteil import Datenblattwert
 from opencivil.verbindungen.mittel.nagel import Bohrung, Drahtgroesse, Nagelart, Nagelgroesse
 from opencivil.verbindungen.mittel.querdruck import Eindrueckung, Verfahren
 from opencivil.verbindungen.mittel.anker import Verankerung
@@ -284,6 +286,11 @@ def _an_schraegen_schrauben(verbindung: Any, befund: Verbindungsbefund) -> List[
                     druck=druck))]
 
 
+def _am_formteil(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    return [zeile(T("Das Blechteil ist nur angedeutet: wie dick es ist und wo genau seine Nägel sitzen, steht "
+                    "im Datenblatt."))]
+
+
 def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     fuss = befund.bausteine
     c = zahlformel("c", si(befund.form.c * 1e3, MM), MM, 0)
@@ -343,7 +350,7 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Gekreuzt: _am_kreuz,
     Schwelle: _in_der_fuge, Holzauflager: _in_der_fuge,
     Strebenversatz: _am_versatz,
-    Vollgewindeanschluss: _an_schraegen_schrauben,
+    Vollgewindeanschluss: _an_schraegen_schrauben, Balkenschuh: _am_formteil,
     Stuetzenfuss: _am_fuss, Eingespannt: _an_den_ankern,
     Holzstuetze: _unter_der_holzstuetze, SchwelleAufBeton: _unter_der_schwelle,
     Betonierfuge: _an_der_betonfuge, Bewehrungsanschluss: _an_der_betonfuge}
@@ -406,6 +413,7 @@ def katalog() -> Dict[str, Any]:
         "gewindegroessen": stellungen(Gewindegroesse),
         "schraubenstellungen": stellungen(vollgewinde.Schraubenstellung, bild="vb-schraeg"),
         "schraubenprodukte": stellungen(vollgewinde.Schraubenprodukt),
+        "datenblattwerte": stellungen(Datenblattwert),
         "druckwege": stellungen(stuetzenfuss.Druckweg),
         "querrichtungen": stellungen(stuetzenfuss.Querrichtung, bild="vb-richtung"),
         "schubwege": stellungen(stuetzenfuss.Schubweg, bild="vb-schub"),

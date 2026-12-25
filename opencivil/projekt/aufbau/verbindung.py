@@ -24,7 +24,7 @@ from opencivil.projekt.meldung import ProjektFehler, ort_von
 from opencivil.projekt.verbindung import VerbindungEintrag
 from opencivil.verbindungen import (
     nachweise as am_blech, nachweise_druck as am_druck, nachweise_einspannung as am_anker,
-    nachweise_fuge as am_beton, nachweise_fuss as am_fuss, nachweise_holz as am_holz,
+    nachweise_formteil as am_formteil, nachweise_fuge as am_beton, nachweise_fuss as am_fuss, nachweise_holz as am_holz,
     nachweise_holzfuss as am_holzfuss, nachweise_knoten as am_knoten,
     nachweise_stoss as am_stoss, nachweise_versatz as am_versatz, nachweise_vollgewinde as am_gewinde,
 )
@@ -41,7 +41,7 @@ if TYPE_CHECKING:
 #: die Verbindungsmittel, dann das Holz, dann der Stahl, der Stoss, der Rahmenknoten, der Stützenfuss
 #: und die Fuge im Beton.
 FELDER = tuple(f"verbindung_{k.FELD}" for k in (
-    am_blech.Abscheren, *am_holz.NACHWEISE, *am_druck.NACHWEISE, *am_versatz.NACHWEISE,
+    am_blech.Abscheren, am_formteil.Formteiltrag, *am_holz.NACHWEISE, *am_druck.NACHWEISE, *am_versatz.NACHWEISE,
     *am_gewinde.NACHWEISE[:3], *am_holzfuss.NACHWEISE,
     *am_blech.NACHWEISE[1:], am_blech.Stirnkraft, *am_stoss.EIGENE, *am_knoten.NACHWEISE,
     am_fuss.Fussdruck, *am_anker.NACHWEISE[:3],

@@ -1,6 +1,6 @@
 # Beispiel
 
-828 calculs effectués, 1000 valeurs déterminées.
+844 calculs effectués, 1015 valeurs déterminées.
 
 ## Développement
 
@@ -14015,6 +14015,152 @@ $$
 
 Pas d’action → pas de vérification.
 
+### Sabot de charpente : Poutre secondaire dans un sabot de charpente
+
+**Largeur de la poutre secondaire**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Hauteur de la poutre secondaire**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Largeur de la poutre principale**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Hauteur de la poutre principale**
+
+$$
+h_2 = 240\,\mathrm{mm}
+$$
+
+**Du haut de la poutre principale au haut de la poutre secondaire**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Hauteur du sabot de charpente, depuis le fond**
+
+$$
+h_S = 150\,\mathrm{mm}
+$$
+
+**Du bas de la poutre secondaire au clou le plus haut**
+
+$$
+z_o = 130\,\mathrm{mm}
+$$
+
+**Du bas de la poutre secondaire au clou le plus bas**
+
+$$
+z_u = 20\,\mathrm{mm}
+$$
+
+**Résistance à une charge vers le bas** *(par défaut)*
+
+$$
+R_{ab,k} = 20\,\mathrm{kN}
+$$
+
+**Résistance au soulèvement** *(par défaut)*
+
+$$
+R_{auf,k} = 0\,\mathrm{kN}
+$$
+
+**Résistance à la traction le long de la poutre secondaire** *(par défaut)*
+
+$$
+R_{N,k} = 0\,\mathrm{kN}
+$$
+
+**Coefficient d’humidité du bois** *(SIA 265:2012, 3.2.1.3, tableau 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Forme
+
+Poutre secondaire 100 × 200 mm en GL24h, dont l’extrémité repose dans un sabot de charpente contre une poutre principale 140 × 240 mm en GL24h. V et N agissent dans le joint.
+
+Le sabot a 150 mm de hauteur, ses clous se trouvent de 20 à 130 mm au-dessus du bas de la poutre secondaire.
+
+> **Hypothèse:** Les indications du fournisseur du sabot font foi (SIA 265:2012, 8.6) : ses résistances comprennent la tôle, les clous et la pression sur le fond du sabot.
+
+#### Non vérifié
+
+Si les clous, les bois et la pose sont conformes à la fiche technique du sabot.
+
+La poutre principale en torsion : la poutre secondaire n’est fixée que d’un côté.
+
+Une force transversale à la poutre secondaire.
+
+Les bois à côté de l’assemblage, y compris l’effort tranchant dans la poutre secondaire.
+
+Fatigue, séisme et incendie.
+
+### Ferrure selon fiche technique
+
+#### Ferrure selon fiche technique – GZT
+
+Résistances selon : angenommen, für das Beispiel.
+
+**Ce que le sabot porte vers le bas** *(SIA 265:2012, 2.2.1, (1); tableau 1)*
+
+$$
+R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7} = \frac{1 \cdot 20\,\mathrm{kN}}{1.7} = 11.76\,\mathrm{kN}
+$$
+
+**Force contre résistance**
+
+$$
+V_{Ed} = 8\,\mathrm{kN} \quad \le \quad R_{ab,d} = 11.76\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Rp,\text{GZT}} = \frac{R_{ab,d}}{V_{Ed}} = \frac{11.76\,\mathrm{kN}}{8\,\mathrm{kN}} = 1.47 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Traction perpendiculaire au fil dans le bois
+
+#### Traction perpendiculaire au fil dans le bois – GZT
+
+##### La poutre principale
+
+**Du bord sollicité jusqu’à l’élément de fixation le plus éloigné** *(SIA 265:2012, annexe D.2, (140))*
+
+$$
+a = 170\,\mathrm{mm}
+$$
+
+**Part de la hauteur**
+
+$$
+a/h = \frac{a}{h_2} = \frac{170\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.708
+$$
+
+> **Hypothèse:** À partir de a/h = 0.7, aucun renforcement contre la traction perpendiculaire au fil n’est nécessaire (selon indication, déduit de l’annexe D.2).
+
+L’assemblage s’étend sur 71 % de la hauteur : dès 70 %, aucun renforcement n’est nécessaire.
+
+### Compression entre les bois
+
+#### Compression entre les bois – GZT
+
+Pas d’action → pas de vérification.
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -22797,6 +22943,14 @@ $$
 R_{0,d} = 92 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{en}\ \mathrm{mm}\right)
 $$
 
+### Ferrure selon fiche technique
+
+**Ce que le sabot porte vers le bas** *(SIA 265:2012, 2.2.1, (1); tableau 1)*
+
+$$
+R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7}
+$$
+
 ### Fondation
 
 **Angle de frottement interne, valeur de dimensionnement** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -24468,6 +24622,30 @@ $$
 
 > **Remarque:** Traction perpendiculaire au fil dans le bois – GZT : Pas d’action → pas de vérification.
 
+### Poutre secondaire dans un sabot de charpente
+
+**Données de l’assemblage**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 240\,\mathrm{mm} \qquad h_S = 150\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $V_{Ed}\ [\mathrm{kN}]$ | Traction sur le sabot [kN] |
+| :--- | ---: | ---: |
+| GZT | $8.0$ | $0.0$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Ferrure selon fiche technique | GZT | $R_{ab,d} = 11.76\,\mathrm{kN}$ | $V_{Ed} = 8.0\,\mathrm{kN}$ | $1.47$ |
+| Traction perpendiculaire au fil dans le bois | GZT | – | – | – |
+| Compression entre les bois | GZT | – | – | – |
+
+> **Remarque:** Traction perpendiculaire au fil dans le bois – GZT : L’assemblage s’étend sur 71 % de la hauteur : dès 70 %, aucun renforcement n’est nécessaire.
+
+> **Remarque:** Compression entre les bois – GZT : Pas d’action → pas de vérification.
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -25610,6 +25788,19 @@ Toutes les vérifications effectuées sont satisfaites.
 | L’une derrière l’autre, parallèlement au fil | $n_2$ | $4$ |  | Valeur par défaut |
 | Épaisseur d’un couvre-joint | $t_L$ | $40$ | mm | Valeur par défaut |
 | Du milieu de l’aboutage au bois de bout | $u$ | $0$ | mm | Valeur par défaut |
+| Résistance à la traction le long de la poutre secondaire | $R_{N,k}$ | $0$ | kN | Valeur par défaut |
+| Résistance à une charge vers le bas | $R_{ab,k}$ | $20$ | kN | Valeur par défaut |
+| Résistance au soulèvement | $R_{auf,k}$ | $0$ | kN | Valeur par défaut |
+| Largeur de la poutre secondaire | $b$ | $100$ | mm | Valeur par défaut |
+| Largeur de la poutre principale | $b_2$ | $140$ | mm | Valeur par défaut |
+| Coefficient d’humidité du bois | $\eta_w$ | $1$ |  | Valeur par défaut |
+| Hauteur de la poutre secondaire | $h$ | $200$ | mm | Valeur par défaut |
+| Hauteur de la poutre principale | $h_2$ | $240$ | mm | Valeur par défaut |
+| Hauteur du sabot de charpente, depuis le fond | $h_S$ | $150$ | mm | Valeur par défaut |
+| Degré de conformité Ferrure selon fiche technique – GZT | $\alpha_{Rp,\text{GZT}}$ | $1.47$ |  | calculé |
+| Du haut de la poutre principale au haut de la poutre secondaire | $o$ | $0$ | mm | Valeur par défaut |
+| Du bas de la poutre secondaire au clou le plus haut | $z_o$ | $130$ | mm | Valeur par défaut |
+| Du bas de la poutre secondaire au clou le plus bas | $z_u$ | $20$ | mm | Valeur par défaut |
 | Largeur du béton sous la colonne, dans la direction des ailes | $B$ | $1200$ | mm | Valeur par défaut |
 | Hauteur du béton sous la colonne | $H$ | $500$ | mm | Valeur par défaut |
 | Longueur du béton sous la colonne, dans la direction de l’âme | $L$ | $1200$ | mm | Valeur par défaut |

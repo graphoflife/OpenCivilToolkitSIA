@@ -683,4 +683,10 @@ SAETZE: Dict[str, str] = {
         (
             "La moitié droite de l’aboutage est représentée. [Hebelarm:Le] de son milieu aux clous"
             " est de {z}. Un clou pénètre de {s} dans [Stab:le]."),
+    (
+        "Das Blechteil ist nur angedeutet: wie dick es ist und wo genau seine Nägel sitzen, steht "
+        "im Datenblatt."):
+        (
+            "La pièce en [Blech:sg] n’est qu’esquissée : son épaisseur et la position exacte de "
+            "ses clous figurent dans la fiche technique."),
 }

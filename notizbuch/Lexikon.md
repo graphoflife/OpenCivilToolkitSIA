@@ -1,5 +1,5 @@
 ---
-erzeugt: 59180f48ccff
+erzeugt: 8b70c953a632
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-301 Begriffe.
+302 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -35,6 +35,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Ausmitte · die Ausmitten | eccentricity · eccentricities | l’excentricité · les excentricités | l’eccentricità · le eccentricità |
 | die Aussparung · die Aussparungen | recess · recesses ? | l’évidement · les évidements ? | il foro · i fori ? |
 | der Balken · die Balken | beam · beams ? | la poutre · les poutres ? | la trave · le travi ? |
+| der Balkenschuh · die Balkenschuhe | joist hanger · joist hangers ? | le sabot de charpente · les sabots de charpente ? | la scarpa metallica · le scarpe metalliche ? |
 | das Balkensystem · die Balkensysteme | beam system · beam systems ? | le système de poutres · les systèmes de poutres ? | il sistema di travi · i sistemi di travi ? |
 | der Baugrund · die Baugründe | ground ? | le terrain de fondation · les terrains de fondation ? | il terreno di fondazione · i terreni di fondazione |
 | die Baugrundklasse · die Baugrundklassen | subsoil class · subsoil classes ? | la classe de sol de fondation · les classes de sol de fondation ? | la classe del suolo di fondazione · le classi del suolo di fondazione ? |
@@ -362,6 +363,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Balken**, English: nicht nachgeschlagen, aus dem Fachgebrauch; Wikidata verlinkt «Girder»; «beam» ist die allgemeine Form
 - **Balken**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; Wikidata verlinkt «Poutrelle» (Walzträger), nicht gemeint
 - **Balken**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Balkenschuh**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Balkenschuh**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Balkenschuh**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Balkensystem**, English: Für die Rahmenberechnung auch «frame», «framework».
 - **Balkensystem**, Français: Zusammensetzung selbst nicht belegt; Alternativen «ossature», «structure à barres» (Stabwerk).
 - **Balkensystem**, Italiano: Zusammensetzung selbst nicht belegt; Alternativen «telaio», «struttura intelaiata» (Dlubal it: «strutture intelaiate»).
@@ -1098,7 +1102,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994 9): Blechverbunddecke (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994): Verbundstütze (en)
 - gängige Fachsprache im Betonbau, keine Online-Quelle gelesen: Anschlussbewehrung (en), Anschlussbewehrung (fr), Anschlussbewehrung (it), Betonierfuge (en), Betonierfuge (fr), Betonierfuge (it)
-- gängige Fachsprache im Holzbau, keine Online-Quelle gelesen: Hirnholz (en), Hirnholz (fr), Hirnholz (it), Querdruck (en), Querdruck (fr), Querdruck (it), Querzug (en), Querzug (fr), Querzug (it), Schlitzblech (en), Schlitzblech (fr), Schlitzblech (it), Schwelle (en), Schwelle (fr), Schwelle (it), Stabdübel (en), Stabdübel (fr), Stabdübel (it), Versatz (en), Versatz (fr), Versatz (it), Vollgewindeschraube (en), Vollgewindeschraube (fr), Vollgewindeschraube (it)
+- gängige Fachsprache im Holzbau, keine Online-Quelle gelesen: Balkenschuh (en), Balkenschuh (fr), Balkenschuh (it), Hirnholz (en), Hirnholz (fr), Hirnholz (it), Querdruck (en), Querdruck (fr), Querdruck (it), Querzug (en), Querzug (fr), Querzug (it), Schlitzblech (en), Schlitzblech (fr), Schlitzblech (it), Schwelle (en), Schwelle (fr), Schwelle (it), Stabdübel (en), Stabdübel (fr), Stabdübel (it), Versatz (en), Versatz (fr), Versatz (it), Vollgewindeschraube (en), Vollgewindeschraube (fr), Vollgewindeschraube (it)
 - gängige Fachsprache im Stahlbau, keine Online-Quelle gelesen: Ankerschraube (en), Ankerschraube (fr), Ankerschraube (it)
 - gängige Fachsprache, keine Online-Quelle gelesen: Lasche (en), Lasche (fr), Lasche (it)
 - Graitec FR, méthode des bandes: Stützstreifen (fr)

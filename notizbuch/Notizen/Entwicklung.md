@@ -7,6 +7,29 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, achter Teil d) – Balkenschuh
+
+Neu unter «Holz–Holz»: ein Nebenträger in einem genagelten Blechschuh am Hauptträger.
+Beispiel: 100 × 200 an 140 × 240 aus C24, ein Schuh von 150 mm mit R_k = 20 kN nach
+unten, V = 8 kN. Daraus werden 11.8 kN, der Schuh hat 1.47.
+
+Warum so gebaut:
+
+- **Die Widerstände gibt man ein.** Die SIA 265:2012 rechnet solche Teile nicht, sie
+  verweist auf den Anbieter (8.6). Fehlt die Quelle oder der Widerstand für eine
+  Kraft, die wirkt, bleibt der Nachweis offen.
+- **Kennzeichnend oder Bemessungswert** ist eine Wahl: europäische Bewertungen nennen
+  R_k, Schweizer Tabellen oft schon R_d. Nur aus R_k rechnet die App weiter.
+- **Den Querzug rechnet die App selbst.** Er steckt nicht im Wert des Datenblatts. Ein
+  niedriger Schuh an einem hohen Hauptträger reisst diesen auf; ab 70 % seiner Höhe
+  ist nichts nachzuweisen.
+- **Ein Formteil ist ein eigener Baustein** (`mittel/formteil.py`): der Winkelverbinder
+  benutzt ihn auch. Die Masse von Neben- und Hauptträger teilt der Schuh mit den
+  schrägen Schrauben (`arten/nebentraeger.py`).
+- **Datenfassung 40:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen, achter Teil c) – genagelte Laschen
 
 Neu unter «Holz–Holz»: ein Stab, mit zwei Laschen aus Holz gestossen und von beiden

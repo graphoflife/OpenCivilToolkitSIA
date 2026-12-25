@@ -331,6 +331,10 @@ WOERTER: Dict[str, Wort] = {
         "vite a tutto filetto", "viti a tutto filetto", "f",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Balkenschuh": Wort(
+        "scarpa metallica", "scarpe metalliche", "f",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Hirnholz": Wort(
         "legno di testa", "legni di testa", "m",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",

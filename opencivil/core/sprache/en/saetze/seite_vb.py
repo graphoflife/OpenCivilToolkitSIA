@@ -180,4 +180,5 @@ SAETZE: Dict[str, str] = {
     "Im Holz": "In the [Holz:sg]",
     "Ob das Holz vorgebohrt ist": "Whether the [Holz:sg] is predrilled",
     "Wie der Schaft der Nägel ist": "What the shank of the nails is like",
+    "Was für ein Wert im Datenblatt steht": "What kind of value the data sheet gives",
 }

@@ -283,6 +283,11 @@ def beispiel() -> Projekt:
     genagelt = projekt.verbindung(T("Zugstab mit genagelten Laschen"), art="nagelstoss", holz=stab.holz,
                                   holz_2=stab.holz)
     genagelt.kombination("GZT", V=0.0, N=30.0)
+    # Und derselbe Nebenträger, 100 × 200 im Balkenschuh -- grün; seine Widerstände sind angenommen.
+    schuh = projekt.verbindung(T("Nebenträger im Balkenschuh"), art="balkenschuh", holz=stab.holz,
+                               holz_2=stab.holz, balkenschuh={
+                                   "datenblatt": T("angenommen, für das Beispiel")})
+    schuh.kombination("GZT", V=8.0)
 
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei

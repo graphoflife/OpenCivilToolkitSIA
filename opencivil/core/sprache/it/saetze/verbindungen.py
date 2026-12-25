@@ -3973,4 +3973,137 @@ SAETZE: Dict[str, str] = {
             "{holz}, {b:.0f} × {h:.0f} mm, tra due [Lasche:pl] di {lasche} da {t:.0f} mm. "
             "Attraverso ogni [Lasche:sg] passano {n} chiodi lisci {nagel} su ogni lato della "
             "giunzione."),
+    "0, wenn das Datenblatt keinen nennt": "0 se la scheda tecnica non ne indica",
+    "Beide Richtungen zusammen": "Entrambi i versi insieme",
+    "Datenblatt": "Scheda tecnica",
+    "Der Nebenträger drückt nach unten, und der Widerstand dagegen ist null.":
+        "[Träger:Il] secondaria preme verso il basso, e [Widerstand:il] corrispondente è nulla.",
+    "Der Nebenträger zieht am Schuh, und der Schuh hat keinen Widerstand dagegen.":
+        (
+            "[Träger:Il] secondaria tira sulla scarpa, e la scarpa non ha una [Widerstand:sg] "
+            "corrispondente."),
+    "Der Schuh ist höher als der Nebenträger: höchstens {bis:.0f} mm.":
+        "La scarpa è più alta [Träger:del] secondaria: al massimo {bis:.0f} mm.",
+    (
+        "Der Schuh ist {h_S:.0f} mm hoch, seine Nägel sitzen {z_u:.0f} bis {z_o:.0f} mm über der "
+        "Unterkante des Nebenträgers."):
+        (
+            "La scarpa è alta {h_S:.0f} mm, i suoi chiodi si trovano da {z_u:.0f} a {z_o:.0f} mm "
+            "sopra l’intradosso [Träger:del] secondaria."),
+    (
+        "Der Schuh reicht über {anteil:.0f} % der Höhe: unter zwei Dritteln hält er den "
+        "Nebenträger nicht gegen Verdrehen, das braucht dann einen eigenen Halt."):
+        (
+            "La scarpa copre il {anteil:.0f} % dell’altezza: sotto i due terzi non impedisce "
+            "[Träger:al] secondaria di torcersi, serve allora un vincolo separato."),
+    "Der oberste Nagel sitzt über dem Schuh: höchstens {bis:.0f} mm.":
+        "Il chiodo più alto è sopra la scarpa: al massimo {bis:.0f} mm.",
+    "Der unterste Nagel sitzt über dem obersten.": "Il chiodo più basso è sopra il più alto.",
+    "Die Querkraft hebt den Nebenträger an, und der Schuh hat keinen Widerstand dagegen.":
+        (
+            "[Querkraft:Il] solleva [Träger:il] secondaria, e la scarpa non ha una [Widerstand:sg]"
+            " corrispondente."),
+    "Eine Kraft quer zum Nebenträger.": "Una forza trasversale [Träger:al] secondaria.",
+    (
+        "Es gilt, was der Anbieter des Schuhs vorgibt ({stelle}): seine Widerstände schliessen "
+        "Blech, Nägel und den Druck auf dem Boden des Schuhs ein."):
+        (
+            "Vale quanto prescrive il fornitore della scarpa ({stelle}): le sue [Widerstand:pl] "
+            "comprendono la [Blech:sg], i chiodi e la pressione sul fondo della scarpa."),
+    "Höhe des Balkenschuhs, vom Boden aus": "Altezza [Balkenschuh:del], dal fondo",
+    "Höhe des Schuhs": "Altezza della scarpa",
+    "Kennzeichnend": "Caratteristico",
+    "Kraft gegen Widerstand": "Forza contro [Widerstand:sg]",
+    "Nach oben": "Verso l’alto",
+    "Nach unten": "Verso il basso",
+    "Nach oben und längs": "Verso l’alto e in lungo",
+    (
+        "Nebenträger {b:.0f} × {h:.0f} mm aus {holz}, stirnseitig in einem Balkenschuh an einem "
+        "Hauptträger {b_2:.0f} × {h_2:.0f} mm aus {holz_2}. V und N wirken in der Fuge."):
+        (
+            "[Träger:Sg] secondaria {b:.0f} × {h:.0f} mm in {holz}, con l’estremità in "
+            "[Balkenschuh:un] contro [Träger:un] principale {b_2:.0f} × {h_2:.0f} mm in {holz_2}. "
+            "V e N agiscono nel giunto."),
+    "Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Schuhs verlangt.":
+        "Se chiodi, [Holz:pl] e posa corrispondono alla scheda tecnica della scarpa.",
+    "Oberster Nagel": "Chiodo più alto",
+    "Unterster Nagel": "Chiodo più basso",
+    (
+        "Produkt, Grösse und Nagelung gehören dazu: voll oder nur zum Teil genagelt macht einen "
+        "grossen Unterschied"):
+        (
+            "prodotto, dimensione e chiodatura ne fanno parte: chiodatura completa o parziale fa "
+            "una grande differenza"),
+    "R_d, mit allen Beiwerten: die App ändert ihn nicht mehr":
+        "R_d, con tutti i coefficienti: l’app non lo modifica più",
+    (
+        "R_k, wie in einer europäischen Bewertung: die App teilt durch 1.7 und rechnet Feuchte und"
+        " Dauer ein"):
+        (
+            "R_k, come in una valutazione europea: l’app divide per 1.7 e tiene conto di umidità e"
+            " durata"),
+    "Von der Unterkante des Nebenträgers zum obersten Nagel":
+        "Dall’intradosso [Träger:del] secondaria al chiodo più alto",
+    "Von der Unterkante des Nebenträgers zum untersten Nagel":
+        "Dall’intradosso [Träger:del] secondaria al chiodo più basso",
+    "Was der Schuh längs des Nebenträgers hält":
+        "Quanto trattiene la scarpa lungo [Träger:il] secondaria",
+    "Was der Schuh nach oben hält": "Quanto trattiene la scarpa contro il sollevamento",
+    "Was der Schuh nach unten trägt": "Quanto porta la scarpa verso il basso",
+    "Was die Hölzer aneinander drückt": "Quanto preme i [Holz:pl] l’uno contro l’altro",
+    "Widerstand gegen Abheben": "[Widerstand:Sg] al sollevamento",
+    "Widerstand gegen Zug längs des Nebenträgers":
+        "[Widerstand:Sg] a trazione lungo [Träger:il] secondaria",
+    "Widerstände nach: {quelle}.": "[Widerstand:Pl] secondo: {quelle}.",
+    "Wie viel vom Widerstand beide Richtungen zusammen brauchen":
+        "Quota [Widerstand:del] che entrambi i versi usano insieme",
+    "Zu den Widerständen fehlt noch, woher sie kommen: Produkt und Datenblatt.":
+        "Manca ancora l’origine delle [Widerstand:pl]: prodotto e scheda tecnica.",
+    "Zug am Schuh [kN]": "Trazione sulla scarpa [kN]",
+    (
+        "die Nägel ziehen den Hauptträger nach unten. Je höher der oberste sitzt, desto weniger "
+        "reisst das Holz auf"):
+        (
+            "i chiodi tirano [Träger:il] principale verso il basso. Più in alto sta quello "
+            "superiore, meno [Holz:il] si spacca"),
+    (
+        "eine Verstärkung gilt für beide Träger. Am Hauptträger braucht es sie, wo die Nägel über "
+        "weniger als 70 % seiner Höhe reichen"):
+        (
+            "un rinforzo vale per entrambe le [Träger:pl]. [Träger:Al] principale serve dove i "
+            "chiodi coprono meno del 70 % della sua altezza"),
+    (
+        "europäische Bewertungen (ETA) nennen R_k, Schweizer Tabellen oft schon R_d. Aus R_k macht"
+        " die App den Bemessungswert"):
+        (
+            "le valutazioni europee (ETA) danno R_k, le tabelle svizzere spesso già R_d. Da R_k "
+            "l’app ricava [Bemessungswert:il]"),
+    "mindestens zwei Drittel des Nebenträgers, sonst kann er sich im Schuh verdrehen":
+        "almeno due terzi [Träger:del] secondaria, altrimenti può torcersi nella scarpa",
+    (
+        "viele Schuhe tragen auch dort etwas. Ohne Angabe bleibt es null, und eine solche Kraft "
+        "bleibt offen"):
+        (
+            "molte scarpe portano qualcosa anche lì. Senza indicazione il valore resta zero, e una"
+            " tale forza resta aperta"),
+    "Widerstand gegen eine Last nach unten": "[Widerstand:Sg] a [Last:un] verso il basso",
+    (
+        "er liegt auf dem Boden des Schuhs. Eine Last nach unten drückt ihn hinein, nur eine, die "
+        "abhebt, zieht an den Nägeln"):
+        (
+            "appoggia sul fondo della scarpa. [Last:Un] verso il basso la preme dentro, i chiodi "
+            "tirano solo in caso di sollevamento"),
+    (
+        "Ein Nebenträger liegt in einem genagelten Blechschuh am Hauptträger: für Querkraft, mit "
+        "den Widerständen aus dem Datenblatt"):
+        (
+            "[Träger:Un] secondaria appoggia in [Balkenschuh:un] chiodata contro [Träger:il] "
+            "principale: per [Querkraft:sg], con le [Widerstand:pl] della scheda tecnica"),
+    "Formteil nach Datenblatt": "Ferramenta secondo scheda tecnica",
+    (
+        "Der Nebenträger reicht {ist:.0f} mm unter den Hauptträger: dort findet der Schuh keinen "
+        "Halt."):
+        (
+            "[Träger:Il] secondaria scende {ist:.0f} mm sotto [Träger:il] principale: lì la scarpa"
+            " non ha nulla a cui fissarsi."),
 }

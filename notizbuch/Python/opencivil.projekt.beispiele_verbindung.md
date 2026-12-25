@@ -1,5 +1,5 @@
 ---
-erzeugt: 4c2b1c3b54c9
+erzeugt: e03bee372455
 art: modul
 tags: [modul]
 ---
@@ -193,6 +193,17 @@ Ein gestossener Balken, dessen Nägel fast über die ganze Höhe reichen. Ein
 Zugstab aus Eiche, vorgebohrt, mit Rillennägeln in feuchtem Holz. Laschen,
 die dünner sind als 9 Durchmesser: die Nägel tragen weniger. Und eine
 unter der Mindestdicke: so geht es nicht.
+
+### _balkenschuhe
+
+```python
+def _balkenschuhe(p: Projekt, fichte: str) -> None
+```
+
+Ein Schuh unter einer Last, die einmal abhebt und einmal auch zieht. Ein
+niedriger, dessen Nägel tief sitzen: der Hauptträger reisst auf, bis er
+verstärkt ist. Einer ohne Datenblatt. Und ein Nebenträger, der unter den
+Hauptträger reicht.
 
 ### _stuetzenfuesse
 

@@ -674,4 +674,10 @@ SAETZE: Dict[str, str] = {
         (
             "The right half of the splice is shown. The [Hebelarm:sg] from its middle to the nails"
             " is {z}. A nail goes {s} deep into the [Stab:sg]."),
+    (
+        "Das Blechteil ist nur angedeutet: wie dick es ist und wo genau seine Nägel sitzen, steht "
+        "im Datenblatt."):
+        (
+            "The metal part is only indicated: how thick it is and where exactly its nails sit is "
+            "given in the data sheet."),
 }

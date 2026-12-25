@@ -1,5 +1,5 @@
 ---
-erzeugt: 9580f217288b
+erzeugt: da7b8a94b264
 art: modul
 tags: [modul]
 ---
@@ -183,6 +183,6 @@ Die Tabelle, aus der f_c,90,d einer Sorte kommt.
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.druckstoss]]
 - [[opencivil.verbindungen.nachweise_druck]]
+- [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_holzfuss]]
-- [[opencivil.verbindungen.nachweise_vollgewinde]]
 - [[opencivil.web.verbindungsdaten]]

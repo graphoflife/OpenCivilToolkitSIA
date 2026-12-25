@@ -1,5 +1,5 @@
 ---
-erzeugt: 6b967b6c4e2a
+erzeugt: 57952a6b9ffe
 art: modul
 tags: [modul]
 ---
@@ -282,6 +282,14 @@ Der Querzug in einem Holz der Höhe `h`: je Richtung die Kraft, die das
 Verbindungsmittel quer zur Faser bringt, und a, sein grösster Abstand vom
 beanspruchten Rand – `verstaerkung` der Widerstand quer zur Faser.
 
+### kontaktfuge
+
+```python
+def kontaktfuge(e: Eingaben, p: Protokoll, w: Zwischenwerte, N: Wert, flaeche: Tuple[float, float], rolle: str, stossartig: bool) -> Fallausgang
+```
+
+Der Druck `N` einer Stirn auf der `flaeche` b × h gegen ein Holz, quer zu dessen Faser.
+
 
 ## Konstanten
 
@@ -309,6 +317,7 @@ beanspruchten Rand – `verstaerkung` der Widerstand quer zur Faser.
 - [[opencivil.nachweis.qa_holz_werte]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.gruppe]]
+- [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise]]
 
@@ -320,6 +329,7 @@ beanspruchten Rand – `verstaerkung` der Widerstand quer zur Faser.
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.nachweise_formteil]]
 - [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.nachweise_vollgewinde]]
@@ -335,6 +345,7 @@ beanspruchten Rand – `verstaerkung` der Widerstand quer zur Faser.
 - [[Kraft einer Schraube]] · `Stabduebeltrag.in_allen`
 - [[Lage eines Queranschlusses in der Höhe]] · `queranschluss`
 - [[Normalkraftwiderstand eines Restquerschnitts aus Holz]] · `HolzImAnschluss._normalspannung`
+- [[Querdruckwiderstand einer Kontaktfläche]] · `kontaktfuge`
 - [[Quermoment in einer Lasche]] · `HolzImAnschluss._ausmitte`
 - [[Querschnitt eines genagelten Holzes]] · `HolzImAnschluss._querschnitt`
 - [[Querzug an einem Queranschluss]] · `queranschluss`

@@ -1,5 +1,5 @@
 ---
-erzeugt: 703b7a38fed3
+erzeugt: 8ddbc991abd7
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 4.2.2.2, (11)"
@@ -33,7 +33,7 @@ $$
 ## Im Code
 
 - [[opencivil.verbindungen.nachweise_druck#Querdruck|Querdruck._tabelle]]
-- [[opencivil.verbindungen.nachweise_vollgewinde#Fugendruck.an_schrauben|Fugendruck.an_schrauben]]
+- [[opencivil.verbindungen.nachweise_holz#kontaktfuge|kontaktfuge]]
 
 ## Themen
 

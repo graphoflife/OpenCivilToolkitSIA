@@ -1,6 +1,6 @@
 # Voll
 
-3263 Berechnungen ausgeführt, 4143 Werte bestimmt.
+3329 Berechnungen ausgeführt, 4211 Werte bestimmt.
 
 ## Herleitung
 
@@ -58324,6 +58324,786 @@ $$
 
 Der Anschluss reicht über 75 % der Höhe: ab 70 % braucht es keine Verstärkung.
 
+### Balkenschuh: Schuh mit Wind
+
+**Breite des Nebenträgers**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Höhe des Nebenträgers**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Widerstand der Verstärkung gegen Querzug, als Bemessungswert**
+
+$$
+R_{90,d} = 5\,\mathrm{kN}
+$$
+
+**Breite des Hauptträgers**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Höhe des Hauptträgers**
+
+$$
+h_2 = 240\,\mathrm{mm}
+$$
+
+**Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Höhe des Balkenschuhs, vom Boden aus**
+
+$$
+h_S = 150\,\mathrm{mm}
+$$
+
+**Von der Unterkante des Nebenträgers zum obersten Nagel**
+
+$$
+z_o = 130\,\mathrm{mm}
+$$
+
+**Von der Unterkante des Nebenträgers zum untersten Nagel**
+
+$$
+z_u = 20\,\mathrm{mm}
+$$
+
+**Widerstand gegen eine Last nach unten** *(nach Vorgabe)*
+
+$$
+R_{ab,k} = 20\,\mathrm{kN}
+$$
+
+**Widerstand gegen Abheben** *(nach Vorgabe)*
+
+$$
+R_{auf,k} = 9\,\mathrm{kN}
+$$
+
+**Widerstand gegen Zug längs des Nebenträgers** *(nach Vorgabe)*
+
+$$
+R_{N,k} = 6\,\mathrm{kN}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+Nebenträger 100 × 200 mm aus C24, stirnseitig in einem Balkenschuh an einem Hauptträger 140 × 240 mm aus C24. V und N wirken in der Fuge.
+
+Der Schuh ist 150 mm hoch, seine Nägel sitzen 20 bis 130 mm über der Unterkante des Nebenträgers.
+
+> **Annahme:** Es gilt, was der Anbieter des Schuhs vorgibt (SIA 265:2012, 8.6): seine Widerstände schliessen Blech, Nägel und den Druck auf dem Boden des Schuhs ein.
+
+#### Nicht geprüft
+
+Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Schuhs verlangt.
+
+Der Hauptträger auf Verdrehen: der Nebenträger hängt nur an einer Seite.
+
+Eine Kraft quer zum Nebenträger.
+
+Die Hölzer neben dem Anschluss, auch die Querkraft im Nebenträger.
+
+Ermüdung, Erdbeben und Brand.
+
+### Formteil nach Datenblatt
+
+#### Formteil nach Datenblatt – Volle Last
+
+Widerstände nach: angenommen, für das Beispiel.
+
+**Was der Schuh nach unten trägt** *(SIA 265:2012, 2.2.1, (1); Tabelle 1)*
+
+$$
+R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7} = \frac{1 \cdot 20\,\mathrm{kN}}{1.7} = 11.76\,\mathrm{kN}
+$$
+
+**Was der Schuh längs des Nebenträgers hält** *(SIA 265:2012, 2.2.1, (1); Tabelle 1)*
+
+$$
+R_{N,d} = \frac{\eta_w \cdot R_{N,k}}{1.7} = \frac{1 \cdot 6\,\mathrm{kN}}{1.7} = 3.53\,\mathrm{kN}
+$$
+
+**Wie viel vom Widerstand beide Richtungen zusammen brauchen** *(nach Vorgabe)*
+
+$$
+n = \frac{V_{Ed}}{R_{ab,d}} + \frac{N_{Ed}}{R_{N,d}} = \frac{6\,\mathrm{kN}}{11.76\,\mathrm{kN}} + \frac{1\,\mathrm{kN}}{3.53\,\mathrm{kN}} = 0.79
+$$
+
+**Beide Richtungen zusammen**
+
+$$
+n = 0.79 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rp,\text{Volle Last}} = \frac{1}{n} = \frac{1}{0.79} = 1.26 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Formteil nach Datenblatt – Wind hebt ab
+
+Widerstände nach: angenommen, für das Beispiel.
+
+**Was der Schuh nach oben hält** *(SIA 265:2012, 2.2.1, (1); Tabelle 1)*
+
+$$
+R_{auf,d} = \frac{\eta_w \cdot R_{auf,k}}{1.7} = \frac{1 \cdot 9\,\mathrm{kN}}{1.7} = 5.29\,\mathrm{kN}
+$$
+
+**Kraft gegen Widerstand**
+
+$$
+V_{Ed} = 2\,\mathrm{kN} \quad \le \quad R_{auf,d} = 5.29\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rp,\text{Wind hebt ab}} = \frac{R_{auf,d}}{V_{Ed}} = \frac{5.29\,\mathrm{kN}}{2\,\mathrm{kN}} = 2.65 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Formteil nach Datenblatt – Mit Druck
+
+Widerstände nach: angenommen, für das Beispiel.
+
+**Was der Schuh nach unten trägt** *(SIA 265:2012, 2.2.1, (1); Tabelle 1)*
+
+$$
+R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7} = \frac{1 \cdot 20\,\mathrm{kN}}{1.7} = 11.76\,\mathrm{kN}
+$$
+
+**Kraft gegen Widerstand**
+
+$$
+V_{Ed} = 5\,\mathrm{kN} \quad \le \quad R_{ab,d} = 11.76\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rp,\text{Mit Druck}} = \frac{R_{ab,d}}{V_{Ed}} = \frac{11.76\,\mathrm{kN}}{5\,\mathrm{kN}} = 2.35 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+##### Der Hauptträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 170\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{170\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.708
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+Der Anschluss reicht über 71 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+#### Querzug im Holz – Wind hebt ab
+
+##### Der Nebenträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 130\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{130\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.65
+$$
+
+**Was der Anschluss quer zur Faser bringt**
+
+$$
+F_{90,Ed} = 2\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.65\right)^{2} + 2 \cdot \left(0.65\right)^{3}\right) \cdot 2\,\mathrm{kN} \\
+  &= 0.56\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Querzug gegen die Verstärkung**
+
+$$
+F_{t,90,Ed} = 0.56\,\mathrm{kN} \quad \le \quad R_{90,d} = 5\,\mathrm{kN}
+$$
+
+##### Der Hauptträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 180\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{180\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.75
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ft90,\text{Wind hebt ab}} = \frac{R_{90,d}}{F_{t,90,Ed}} = \frac{5\,\mathrm{kN}}{0.56\,\mathrm{kN}} = 8.87 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Querzug im Holz – Mit Druck
+
+##### Der Hauptträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 170\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{170\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.708
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+Der Anschluss reicht über 71 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
+
+### Druck zwischen den Hölzern
+
+#### Druck zwischen den Hölzern – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+#### Druck zwischen den Hölzern – Wind hebt ab
+
+Keine Einwirkung → kein Nachweis.
+
+#### Druck zwischen den Hölzern – Mit Druck
+
+**Was die Hölzer aneinander drückt**
+
+$$
+N_{K,Ed} = 8\,\mathrm{kN}
+$$
+
+**Was die Kontaktfläche trägt, quer zur Faser gedrückt** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d,\text{C24}} \cdot b_K \cdot h_K = 1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 100\,\mathrm{mm} \cdot 200\,\mathrm{mm} = 36\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+N_{K,Ed} = 8\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 36\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Nc,\text{Mit Druck}} = \frac{R_{c,90,d}}{N_{K,Ed}} = \frac{36\,\mathrm{kN}}{8\,\mathrm{kN}} = 4.50 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Mit Druck (kleinster Erfüllungsgrad).
+
+### Balkenschuh: Niedriger Schuh
+
+**Breite des Nebenträgers**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Höhe des Nebenträgers**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Breite des Hauptträgers**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Höhe des Hauptträgers**
+
+$$
+h_2 = 240\,\mathrm{mm}
+$$
+
+**Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Höhe des Balkenschuhs, vom Boden aus**
+
+$$
+h_S = 100\,\mathrm{mm}
+$$
+
+**Von der Unterkante des Nebenträgers zum obersten Nagel**
+
+$$
+z_o = 80\,\mathrm{mm}
+$$
+
+**Von der Unterkante des Nebenträgers zum untersten Nagel**
+
+$$
+z_u = 20\,\mathrm{mm}
+$$
+
+**Widerstand gegen eine Last nach unten** *(nach Vorgabe)*
+
+$$
+R_{ab,d} = 11\,\mathrm{kN}
+$$
+
+**Widerstand gegen Abheben** *(nach Vorgabe)*
+
+$$
+R_{auf,d} = 0\,\mathrm{kN}
+$$
+
+**Widerstand gegen Zug längs des Nebenträgers** *(nach Vorgabe)*
+
+$$
+R_{N,d} = 0\,\mathrm{kN}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+Nebenträger 100 × 200 mm aus C24, stirnseitig in einem Balkenschuh an einem Hauptträger 140 × 240 mm aus C24. V und N wirken in der Fuge.
+
+Der Schuh ist 100 mm hoch, seine Nägel sitzen 20 bis 80 mm über der Unterkante des Nebenträgers.
+
+> **Annahme:** Es gilt, was der Anbieter des Schuhs vorgibt (SIA 265:2012, 8.6): seine Widerstände schliessen Blech, Nägel und den Druck auf dem Boden des Schuhs ein.
+
+#### Nicht geprüft
+
+Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Schuhs verlangt.
+
+Der Hauptträger auf Verdrehen: der Nebenträger hängt nur an einer Seite.
+
+Eine Kraft quer zum Nebenträger.
+
+Die Hölzer neben dem Anschluss, auch die Querkraft im Nebenträger.
+
+Ermüdung, Erdbeben und Brand.
+
+> **Hinweis:** Der Schuh reicht über 50 % der Höhe: unter zwei Dritteln hält er den Nebenträger nicht gegen Verdrehen, das braucht dann einen eigenen Halt.
+
+### Formteil nach Datenblatt
+
+#### Formteil nach Datenblatt – Volle Last
+
+Widerstände nach: angenommen, für das Beispiel.
+
+**Kraft gegen Widerstand**
+
+$$
+V_{Ed} = 6\,\mathrm{kN} \quad \le \quad R_{ab,d} = 11\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rp,\text{Volle Last}} = \frac{R_{ab,d}}{V_{Ed}} = \frac{11\,\mathrm{kN}}{6\,\mathrm{kN}} = 1.83 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+##### Der Hauptträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 120\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{120\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.5
+$$
+
+**Was der Anschluss quer zur Faser bringt**
+
+$$
+F_{90,Ed} = 6\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.5\right)^{2} + 2 \cdot \left(0.5\right)^{3}\right) \cdot 6\,\mathrm{kN} \\
+  &= 3\,\mathrm{kN}
+\end{aligned}
+$$
+
+> **Hinweis:** Der Hauptträger: Der Anschluss reisst das Holz mit 3.0 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+
+### Druck zwischen den Hölzern
+
+#### Druck zwischen den Hölzern – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+### Balkenschuh: Niedriger Schuh, verstärkt
+
+**Breite des Nebenträgers**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Höhe des Nebenträgers**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Widerstand der Verstärkung gegen Querzug, als Bemessungswert**
+
+$$
+R_{90,d} = 5\,\mathrm{kN}
+$$
+
+**Breite des Hauptträgers**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Höhe des Hauptträgers**
+
+$$
+h_2 = 240\,\mathrm{mm}
+$$
+
+**Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Höhe des Balkenschuhs, vom Boden aus**
+
+$$
+h_S = 100\,\mathrm{mm}
+$$
+
+**Von der Unterkante des Nebenträgers zum obersten Nagel**
+
+$$
+z_o = 80\,\mathrm{mm}
+$$
+
+**Von der Unterkante des Nebenträgers zum untersten Nagel**
+
+$$
+z_u = 20\,\mathrm{mm}
+$$
+
+**Widerstand gegen eine Last nach unten** *(nach Vorgabe)*
+
+$$
+R_{ab,d} = 11\,\mathrm{kN}
+$$
+
+**Widerstand gegen Abheben** *(nach Vorgabe)*
+
+$$
+R_{auf,d} = 0\,\mathrm{kN}
+$$
+
+**Widerstand gegen Zug längs des Nebenträgers** *(nach Vorgabe)*
+
+$$
+R_{N,d} = 0\,\mathrm{kN}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+Nebenträger 100 × 200 mm aus C24, stirnseitig in einem Balkenschuh an einem Hauptträger 140 × 240 mm aus C24. V und N wirken in der Fuge.
+
+Der Schuh ist 100 mm hoch, seine Nägel sitzen 20 bis 80 mm über der Unterkante des Nebenträgers.
+
+> **Annahme:** Es gilt, was der Anbieter des Schuhs vorgibt (SIA 265:2012, 8.6): seine Widerstände schliessen Blech, Nägel und den Druck auf dem Boden des Schuhs ein.
+
+#### Nicht geprüft
+
+Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Schuhs verlangt.
+
+Der Hauptträger auf Verdrehen: der Nebenträger hängt nur an einer Seite.
+
+Eine Kraft quer zum Nebenträger.
+
+Die Hölzer neben dem Anschluss, auch die Querkraft im Nebenträger.
+
+Ermüdung, Erdbeben und Brand.
+
+> **Hinweis:** Der Schuh reicht über 50 % der Höhe: unter zwei Dritteln hält er den Nebenträger nicht gegen Verdrehen, das braucht dann einen eigenen Halt.
+
+### Formteil nach Datenblatt
+
+#### Formteil nach Datenblatt – Volle Last
+
+Widerstände nach: angenommen, für das Beispiel.
+
+**Kraft gegen Widerstand**
+
+$$
+V_{Ed} = 6\,\mathrm{kN} \quad \le \quad R_{ab,d} = 11\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rp,\text{Volle Last}} = \frac{R_{ab,d}}{V_{Ed}} = \frac{11\,\mathrm{kN}}{6\,\mathrm{kN}} = 1.83 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+##### Der Hauptträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 120\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{120\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.5
+$$
+
+**Was der Anschluss quer zur Faser bringt**
+
+$$
+F_{90,Ed} = 6\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.5\right)^{2} + 2 \cdot \left(0.5\right)^{3}\right) \cdot 6\,\mathrm{kN} \\
+  &= 3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Querzug gegen die Verstärkung**
+
+$$
+F_{t,90,Ed} = 3\,\mathrm{kN} \quad \le \quad R_{90,d} = 5\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ft90,\text{Volle Last}} = \frac{R_{90,d}}{F_{t,90,Ed}} = \frac{5\,\mathrm{kN}}{3\,\mathrm{kN}} = 1.67 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Druck zwischen den Hölzern
+
+#### Druck zwischen den Hölzern – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+### Balkenschuh: Schuh ohne Datenblatt
+
+**Breite des Nebenträgers**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Höhe des Nebenträgers**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Breite des Hauptträgers**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Höhe des Hauptträgers**
+
+$$
+h_2 = 240\,\mathrm{mm}
+$$
+
+**Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Höhe des Balkenschuhs, vom Boden aus**
+
+$$
+h_S = 150\,\mathrm{mm}
+$$
+
+**Von der Unterkante des Nebenträgers zum obersten Nagel**
+
+$$
+z_o = 130\,\mathrm{mm}
+$$
+
+**Von der Unterkante des Nebenträgers zum untersten Nagel**
+
+$$
+z_u = 20\,\mathrm{mm}
+$$
+
+**Widerstand gegen eine Last nach unten** *(nach Vorgabe)*
+
+$$
+R_{ab,k} = 20\,\mathrm{kN}
+$$
+
+**Widerstand gegen Abheben** *(nach Vorgabe)*
+
+$$
+R_{auf,k} = 0\,\mathrm{kN}
+$$
+
+**Widerstand gegen Zug längs des Nebenträgers** *(nach Vorgabe)*
+
+$$
+R_{N,k} = 0\,\mathrm{kN}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+Nebenträger 100 × 200 mm aus C24, stirnseitig in einem Balkenschuh an einem Hauptträger 140 × 240 mm aus C24. V und N wirken in der Fuge.
+
+Der Schuh ist 150 mm hoch, seine Nägel sitzen 20 bis 130 mm über der Unterkante des Nebenträgers.
+
+> **Annahme:** Es gilt, was der Anbieter des Schuhs vorgibt (SIA 265:2012, 8.6): seine Widerstände schliessen Blech, Nägel und den Druck auf dem Boden des Schuhs ein.
+
+#### Nicht geprüft
+
+Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Schuhs verlangt.
+
+Der Hauptträger auf Verdrehen: der Nebenträger hängt nur an einer Seite.
+
+Eine Kraft quer zum Nebenträger.
+
+Die Hölzer neben dem Anschluss, auch die Querkraft im Nebenträger.
+
+Ermüdung, Erdbeben und Brand.
+
+### Formteil nach Datenblatt
+
+#### Formteil nach Datenblatt – Volle Last
+
+> **Hinweis:** Zu den Widerständen fehlt noch, woher sie kommen: Produkt und Datenblatt.
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+##### Der Hauptträger
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 170\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{170\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.708
+$$
+
+> **Annahme:** Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang D.2 geschlossen).
+
+Der Anschluss reicht über 71 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+### Druck zwischen den Hölzern
+
+#### Druck zwischen den Hölzern – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
 ### Stützenfuss: Stützenfuss mit Knagge
 
 **Länge der Fussplatte, in der Richtung des Stegs**
@@ -105180,6 +105960,20 @@ $$
 R_{0,d} = 5.4 \cdot \sqrt{\rho_{k}} \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm},\ \rho_{k,\text{D30}}\ \text{in}\ \mathrm{kg}/\mathrm{m}^{3}\right)
 $$
 
+### Formteil nach Datenblatt
+
+**Was der Schuh nach unten trägt** *(SIA 265:2012, 2.2.1, (1); Tabelle 1)*
+
+$$
+R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7}
+$$
+
+**Wie viel vom Widerstand beide Richtungen zusammen brauchen** *(nach Vorgabe)*
+
+$$
+n = \frac{V_{Ed}}{R_{ab,d}} + \frac{N_{Ed}}{R_{N,d}}
+$$
+
 ### Druck unter der Fussplatte
 
 **Wie weit der Druck neben die Mitte rückt** *(nach Vorgabe)*
@@ -105400,12 +106194,6 @@ $$
 
 $$
 V_{Rd} = \mu \cdot P_{Ed}
-$$
-
-**Wie viel vom Widerstand des Produkts Querkraft und Zug zusammen brauchen** *(nach Vorgabe)*
-
-$$
-n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}}
 $$
 
 ### Normalkraft und Moment in der Fuge
@@ -110062,6 +110850,104 @@ $$
 
 > **Hinweis:** Querzug im Holz – Volle Last: Der Anschluss reicht über 75 % der Höhe: ab 70 % braucht es keine Verstärkung.
 
+### Schuh mit Wind
+
+**Angaben zur Verbindung**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 240\,\mathrm{mm} \qquad h_S = 150\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | Zug am Schuh [kN] |
+| :--- | ---: | ---: |
+| Volle Last | $6.0$ | $1.0$ |
+| Wind hebt ab | $-2.0$ | $0.0$ |
+| Mit Druck | $5.0$ | $0.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Formteil nach Datenblatt | Volle Last | $1 = 1$ | $n = 0.79$ | $1.26$ |
+| Querzug im Holz | Wind hebt ab | $R_{90,d} = 5.0\,\mathrm{kN}$ | $F_{t,90,Ed} = 0.56\,\mathrm{kN}$ | $8.87$ |
+| Druck zwischen den Hölzern | Mit Druck | $R_{c,90,d} = 36.0\,\mathrm{kN}$ | $N_{K,Ed} = 8.0\,\mathrm{kN}$ | $4.50$ |
+
+### Niedriger Schuh
+
+**Angaben zur Verbindung**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 240\,\mathrm{mm} \qquad h_S = 100\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | Zug am Schuh [kN] |
+| :--- | ---: | ---: |
+| Volle Last | $6.0$ | $0.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Formteil nach Datenblatt | Volle Last | $R_{ab,d} = 11.0\,\mathrm{kN}$ | $V_{Ed} = 6.0\,\mathrm{kN}$ | $1.83$ |
+| Querzug im Holz | Volle Last | – | – | – |
+| Druck zwischen den Hölzern | Volle Last | – | – | – |
+
+> **Hinweis:** Querzug im Holz – Volle Last: Der Hauptträger: Der Anschluss reisst das Holz mit 3.0 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+
+> **Hinweis:** Druck zwischen den Hölzern – Volle Last: Keine Einwirkung → kein Nachweis.
+
+> **Hinweis:** Der Schuh reicht über 50 % der Höhe: unter zwei Dritteln hält er den Nebenträger nicht gegen Verdrehen, das braucht dann einen eigenen Halt.
+
+### Niedriger Schuh, verstärkt
+
+**Angaben zur Verbindung**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 240\,\mathrm{mm} \qquad h_S = 100\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | Zug am Schuh [kN] |
+| :--- | ---: | ---: |
+| Volle Last | $6.0$ | $0.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Formteil nach Datenblatt | Volle Last | $R_{ab,d} = 11.0\,\mathrm{kN}$ | $V_{Ed} = 6.0\,\mathrm{kN}$ | $1.83$ |
+| Querzug im Holz | Volle Last | $R_{90,d} = 5.0\,\mathrm{kN}$ | $F_{t,90,Ed} = 3.00\,\mathrm{kN}$ | $1.67$ |
+| Druck zwischen den Hölzern | Volle Last | – | – | – |
+
+> **Hinweis:** Druck zwischen den Hölzern – Volle Last: Keine Einwirkung → kein Nachweis.
+
+> **Hinweis:** Der Schuh reicht über 50 % der Höhe: unter zwei Dritteln hält er den Nebenträger nicht gegen Verdrehen, das braucht dann einen eigenen Halt.
+
+### Schuh ohne Datenblatt
+
+**Angaben zur Verbindung**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 240\,\mathrm{mm} \qquad h_S = 150\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | Zug am Schuh [kN] |
+| :--- | ---: | ---: |
+| Volle Last | $6.0$ | $0.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Formteil nach Datenblatt | Volle Last | – | – | – |
+| Querzug im Holz | Volle Last | – | – | – |
+| Druck zwischen den Hölzern | Volle Last | – | – | – |
+
+> **Hinweis:** Formteil nach Datenblatt – Volle Last: Zu den Widerständen fehlt noch, woher sie kommen: Produkt und Datenblatt.
+
+> **Hinweis:** Querzug im Holz – Volle Last: Der Anschluss reicht über 71 % der Höhe: ab 70 % braucht es keine Verstärkung.
+
+> **Hinweis:** Druck zwischen den Hölzern – Volle Last: Keine Einwirkung → kein Nachweis.
+
 ### Stützenfuss mit Knagge
 
 **Angaben zur Verbindung**
@@ -112066,6 +112952,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 > **Warnung:** Verbindung 'Gewinde zu nah am Hirnholz': Der Schwerpunkt des Gewindes liegt im Nebenträger nur 42 mm hinter dem Hirnholz, es braucht 80 mm: längere Schrauben oder ein flacherer Winkel helfen → nichts zu rechnen.
 
 > **Warnung:** Verbindung 'Laschen zu dünn für die Nägel': Die Laschen sind zu dünn für diese Nägel: 24 mm, es braucht mindestens 28 mm (SIA 265:2012, 6.4.2.1.2, Tabelle 23) → nichts zu rechnen.
+
+> **Warnung:** Verbindung 'Nebenträger zu tief': Der Nebenträger reicht 20 mm unter den Hauptträger: dort findet der Schuh keinen Halt → nichts zu rechnen.
 
 > **Warnung:** Verbindung 'Zu kleine Fussplatte': Die Fussplatte ist zu klein: b\_p muss für HEB 200 und ihre Naht mindestens 215 mm sein → nichts zu rechnen.
 
@@ -115834,6 +116722,85 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Hintereinander, längs der Faser | $n_2$ | $4$ |  | Vorgabe |
 | Dicke einer Lasche | $t_L$ | $30$ | mm | Vorgabe |
 | Von der Mitte des Stosses bis zum Hirnholz | $u$ | $0$ | mm | Vorgabe |
+| Widerstand der Verstärkung gegen Querzug, als Bemessungswert | $R_{90,d}$ | $5$ | kN | Vorgabe |
+| Widerstand gegen Zug längs des Nebenträgers | $R_{N,k}$ | $6$ | kN | Vorgabe |
+| Widerstand gegen eine Last nach unten | $R_{ab,k}$ | $20$ | kN | Vorgabe |
+| Widerstand gegen Abheben | $R_{auf,k}$ | $9$ | kN | Vorgabe |
+| Breite des Nebenträgers | $b$ | $100$ | mm | Vorgabe |
+| Breite des Hauptträgers | $b_2$ | $140$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Höhe des Nebenträgers | $h$ | $200$ | mm | Vorgabe |
+| Höhe des Hauptträgers | $h_2$ | $240$ | mm | Vorgabe |
+| Höhe des Balkenschuhs, vom Boden aus | $h_S$ | $150$ | mm | Vorgabe |
+| Erfüllungsgrad Formteil nach Datenblatt – Mit Druck | $\alpha_{Rp,\text{Mit Druck}}$ | $2.35$ |  | berechnet |
+| Erfüllungsgrad Formteil nach Datenblatt – Volle Last | $\alpha_{Rp,\text{Volle Last}}$ | $1.26$ |  | berechnet |
+| Erfüllungsgrad Formteil nach Datenblatt – Wind hebt ab | $\alpha_{Rp,\text{Wind hebt ab}}$ | $2.65$ |  | berechnet |
+| Erfüllungsgrad Druck zwischen den Hölzern – Mit Druck | $\alpha_{Nc,\text{Mit Druck}}$ | $4.50$ |  | berechnet |
+| Erfüllungsgrad Querzug im Holz – Wind hebt ab | $\alpha_{Ft90,\text{Wind hebt ab}}$ | $8.87$ |  | berechnet |
+| Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers | $o$ | $0$ | mm | Vorgabe |
+| Von der Unterkante des Nebenträgers zum obersten Nagel | $z_o$ | $130$ | mm | Vorgabe |
+| Von der Unterkante des Nebenträgers zum untersten Nagel | $z_u$ | $20$ | mm | Vorgabe |
+| Widerstand gegen Zug längs des Nebenträgers | $R_{N,d}$ | $0$ | kN | Vorgabe |
+| Widerstand gegen eine Last nach unten | $R_{ab,d}$ | $11$ | kN | Vorgabe |
+| Widerstand gegen Abheben | $R_{auf,d}$ | $0$ | kN | Vorgabe |
+| Breite des Nebenträgers | $b$ | $100$ | mm | Vorgabe |
+| Breite des Hauptträgers | $b_2$ | $140$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Höhe des Nebenträgers | $h$ | $200$ | mm | Vorgabe |
+| Höhe des Hauptträgers | $h_2$ | $240$ | mm | Vorgabe |
+| Höhe des Balkenschuhs, vom Boden aus | $h_S$ | $100$ | mm | Vorgabe |
+| Erfüllungsgrad Formteil nach Datenblatt – Volle Last | $\alpha_{Rp,\text{Volle Last}}$ | $1.83$ |  | berechnet |
+| Erfüllungsgrad Querzug im Holz – Volle Last | $\alpha_{Ft90,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers | $o$ | $0$ | mm | Vorgabe |
+| Von der Unterkante des Nebenträgers zum obersten Nagel | $z_o$ | $80$ | mm | Vorgabe |
+| Von der Unterkante des Nebenträgers zum untersten Nagel | $z_u$ | $20$ | mm | Vorgabe |
+| Widerstand der Verstärkung gegen Querzug, als Bemessungswert | $R_{90,d}$ | $5$ | kN | Vorgabe |
+| Widerstand gegen Zug längs des Nebenträgers | $R_{N,d}$ | $0$ | kN | Vorgabe |
+| Widerstand gegen eine Last nach unten | $R_{ab,d}$ | $11$ | kN | Vorgabe |
+| Widerstand gegen Abheben | $R_{auf,d}$ | $0$ | kN | Vorgabe |
+| Breite des Nebenträgers | $b$ | $100$ | mm | Vorgabe |
+| Breite des Hauptträgers | $b_2$ | $140$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Höhe des Nebenträgers | $h$ | $200$ | mm | Vorgabe |
+| Höhe des Hauptträgers | $h_2$ | $240$ | mm | Vorgabe |
+| Höhe des Balkenschuhs, vom Boden aus | $h_S$ | $100$ | mm | Vorgabe |
+| Erfüllungsgrad Formteil nach Datenblatt – Volle Last | $\alpha_{Rp,\text{Volle Last}}$ | $1.83$ |  | berechnet |
+| Erfüllungsgrad Querzug im Holz – Volle Last | $\alpha_{Ft90,\text{Volle Last}}$ | $1.67$ |  | berechnet |
+| Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers | $o$ | $0$ | mm | Vorgabe |
+| Von der Unterkante des Nebenträgers zum obersten Nagel | $z_o$ | $80$ | mm | Vorgabe |
+| Von der Unterkante des Nebenträgers zum untersten Nagel | $z_u$ | $20$ | mm | Vorgabe |
+| Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $4$ | mm | Vorgabe |
+| Randabstand in der Platte oben und unten | $e_1$ | $40$ | mm | Vorgabe |
+| Randabstand in der Platte zur Seite | $e_2$ | $40$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $6.27$ |  | berechnet |
+| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $5.13$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $3.02$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $2.49$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $4.13$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $3.44$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $8.41$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $6.88$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $6.31$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $5.17$ |  | berechnet |
+| Erfüllungsgrad Normalkraft am tragenden Bauteil – Mit Wind | $\alpha_{Ft,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Abstand der Schrauben übereinander | $p_1$ | $60$ | mm | Vorgabe |
+| Schrauben übereinander, je Seite des Stegs | $n_1$ | $3$ |  | Vorgabe |
+| Dicke der Stirnplatte | $t$ | $10$ | mm | Vorgabe |
+| Abstand der beiden Spalten, quer zum Steg | $w$ | $110$ | mm | Vorgabe |
+| Widerstand gegen Zug längs des Nebenträgers | $R_{N,k}$ | $0$ | kN | Vorgabe |
+| Widerstand gegen eine Last nach unten | $R_{ab,k}$ | $20$ | kN | Vorgabe |
+| Widerstand gegen Abheben | $R_{auf,k}$ | $0$ | kN | Vorgabe |
+| Breite des Nebenträgers | $b$ | $100$ | mm | Vorgabe |
+| Breite des Hauptträgers | $b_2$ | $140$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Höhe des Nebenträgers | $h$ | $200$ | mm | Vorgabe |
+| Höhe des Hauptträgers | $h_2$ | $240$ | mm | Vorgabe |
+| Höhe des Balkenschuhs, vom Boden aus | $h_S$ | $150$ | mm | Vorgabe |
+| Erfüllungsgrad Formteil nach Datenblatt – Volle Last | $\alpha_{Rp,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers | $o$ | $0$ | mm | Vorgabe |
+| Von der Unterkante des Nebenträgers zum obersten Nagel | $z_o$ | $130$ | mm | Vorgabe |
+| Von der Unterkante des Nebenträgers zum untersten Nagel | $z_u$ | $20$ | mm | Vorgabe |
 | Breite des Betons unter der Stütze, in der Richtung der Flansche | $B$ | $1200$ | mm | Vorgabe |
 | Höhe des Betons unter der Stütze | $H$ | $500$ | mm | Vorgabe |
 | Länge des Betons unter der Stütze, in der Richtung des Stegs | $L$ | $1200$ | mm | Vorgabe |
@@ -115881,25 +116848,6 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Querkraft am Fuss – Volle Last | $\alpha_{V,\text{Volle Last}}$ | $0.91$ |  | berechnet |
 | Dicke der Fussplatte | $t$ | $12$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |
-| Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $4$ | mm | Vorgabe |
-| Randabstand in der Platte oben und unten | $e_1$ | $40$ | mm | Vorgabe |
-| Randabstand in der Platte zur Seite | $e_2$ | $40$ | mm | Vorgabe |
-| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
-| Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $6.27$ |  | berechnet |
-| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $5.13$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $3.02$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $2.49$ |  | berechnet |
-| Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $4.13$ |  | berechnet |
-| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $3.44$ |  | berechnet |
-| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $8.41$ |  | berechnet |
-| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $6.88$ |  | berechnet |
-| Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $6.31$ |  | berechnet |
-| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $5.17$ |  | berechnet |
-| Erfüllungsgrad Normalkraft am tragenden Bauteil – Mit Wind | $\alpha_{Ft,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
-| Abstand der Schrauben übereinander | $p_1$ | $60$ | mm | Vorgabe |
-| Schrauben übereinander, je Seite des Stegs | $n_1$ | $3$ |  | Vorgabe |
-| Dicke der Stirnplatte | $t$ | $10$ | mm | Vorgabe |
-| Abstand der beiden Spalten, quer zum Steg | $w$ | $110$ | mm | Vorgabe |
 | Breite des Betons unter der Stütze, in der Richtung der Flansche | $B$ | $1200$ | mm | Vorgabe |
 | Höhe des Betons unter der Stütze | $H$ | $500$ | mm | Vorgabe |
 | Länge des Betons unter der Stütze, in der Richtung des Stegs | $L$ | $1200$ | mm | Vorgabe |
@@ -115984,6 +116932,19 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Lichter Abstand der Anker zu den Stäben im Fundament | $s_A$ | $60$ | mm | Vorgabe |
 | Dicke der Fussplatte | $t$ | $15$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |
+| Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $3$ | mm | Vorgabe |
+| Randabstand in der Platte oben und unten | $e_1$ | $25$ | mm | Vorgabe |
+| Randabstand in der Platte zur Seite | $e_2$ | $25$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $0.40$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $0.49$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $0.83$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $0.93$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $0.82$ |  | berechnet |
+| Abstand der Schrauben übereinander | $p_1$ | $40$ | mm | Vorgabe |
+| Schrauben übereinander, je Seite des Stegs | $n_1$ | $2$ |  | Vorgabe |
+| Dicke der Stirnplatte | $t$ | $5$ | mm | Vorgabe |
+| Abstand der beiden Spalten, quer zum Steg | $w$ | $110$ | mm | Vorgabe |
 | Breite des Betons unter der Stütze, längs b | $B$ | $500$ | mm | Vorgabe |
 | Höhe des Betons unter der Stütze | $H$ | $500$ | mm | Vorgabe |
 | Länge des Betons unter der Stütze, längs h | $L$ | $500$ | mm | Vorgabe |
@@ -116024,19 +116985,6 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Druck im Holz – Volle Last | $\alpha_{Fc,\text{Volle Last}}$ | $2.80$ |  | berechnet |
 | Erfüllungsgrad Querkraft und Abheben am Holz – Volle Last | $\alpha_{V,\text{Volle Last}}$ | $1.50$ |  | berechnet |
 | Dicke der Mörtelfuge | $t_m$ | $20$ | mm | Vorgabe |
-| Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $3$ | mm | Vorgabe |
-| Randabstand in der Platte oben und unten | $e_1$ | $25$ | mm | Vorgabe |
-| Randabstand in der Platte zur Seite | $e_2$ | $25$ | mm | Vorgabe |
-| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
-| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $0.40$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $0.49$ |  | berechnet |
-| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $0.83$ |  | berechnet |
-| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $0.93$ |  | berechnet |
-| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $0.82$ |  | berechnet |
-| Abstand der Schrauben übereinander | $p_1$ | $40$ | mm | Vorgabe |
-| Schrauben übereinander, je Seite des Stegs | $n_1$ | $2$ |  | Vorgabe |
-| Dicke der Stirnplatte | $t$ | $5$ | mm | Vorgabe |
-| Abstand der beiden Spalten, quer zum Steg | $w$ | $110$ | mm | Vorgabe |
 | Widerstand eines Ankers der Schwelle gegen die Querkraft | $V_{R,d}$ | $8$ | kN | Vorgabe |
 | Widerstand eines Ankers der Schwelle gegen Zug | $Z_{R,d}$ | $12$ | kN | Vorgabe |
 | Breite der Schwelle | $b$ | $140$ | mm | Vorgabe |

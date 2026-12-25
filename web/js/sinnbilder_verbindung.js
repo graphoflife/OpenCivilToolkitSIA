@@ -263,6 +263,15 @@ export const ZEICHEN = {
   'vb-haupttraeger': {
     pfade: ['M4 3h8v18H4z M12 7h9 M12 17h9', 'M6 7h4 M6 11h4 M6 15h4'],
   },
+  // Von vorn: der Nebenträger im Schuh, die Lappen links und rechts mit Nägeln.
+  'vb-art-balkenschuh': {
+    pfade: ['M8 3h8v15H8z', 'M3.5 7.5H8 M16 7.5h4.5 M3.5 7.5V18H8 M20.5 7.5V18H16 M7 19.5h10',
+      'M5.7 10v.01 M5.7 13v.01 M5.7 16v.01 M18.3 10v.01 M18.3 13v.01 M18.3 16v.01'],
+  },
+  // Der Schuh allein, von schräg vorn: Boden, zwei Wangen, zwei Lappen.
+  'vb-balkenschuh': {
+    pfade: ['M3 6h5v13H3z M16 6h5v13h-5z', 'M8 19h8 M8 6v13 M16 6v13', 'M5.5 9v.01 M5.5 12.5v.01 M5.5 16v.01 M18.5 9v.01 M18.5 12.5v.01 M18.5 16v.01'],
+  },
   // Eine Schraube mit Gewinde bis zum Kopf.
   'vb-vollgewinde': {
     pfade: ['M4 4l3-1.5 M4 4l-1.5 3 M4.5 4.5L20 20', 'M9.5 6l-3.5 3.5 M12.5 9L9 12.5 M15.5 12L12 15.5 M18.5 15L15 18.5'],

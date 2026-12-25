@@ -4016,4 +4016,138 @@ SAETZE: Dict[str, str] = {
             "autant de chaque côté, aux mêmes endroits. Les nombres valent par [Lasche:sg] et par "
             "côté de l’aboutage"),
     "In jeder Richtung zur Faser gleich": "Identique, quel que soit l’angle avec le fil",
+    "0, wenn das Datenblatt keinen nennt": "0 si la fiche technique n’en indique pas",
+    "Beide Richtungen zusammen": "Les deux sens ensemble",
+    "Datenblatt": "Fiche technique",
+    "Der Nebenträger drückt nach unten, und der Widerstand dagegen ist null.":
+        "[Träger:Le] secondaire appuie vers le bas, et [Widerstand:le] correspondante est nulle.",
+    (
+        "Der Nebenträger reicht {ist:.0f} mm unter den Hauptträger: dort findet der Schuh keinen "
+        "Halt."):
+        (
+            "[Träger:Le] secondaire descend {ist:.0f} mm plus bas que [Träger:le] principale : le "
+            "sabot n’y trouve pas d’appui."),
+    "Der Nebenträger zieht am Schuh, und der Schuh hat keinen Widerstand dagegen.":
+        (
+            "[Träger:Le] secondaire tire sur le sabot, et le sabot n’a pas de [Widerstand:sg] "
+            "correspondante."),
+    "Der Schuh ist höher als der Nebenträger: höchstens {bis:.0f} mm.":
+        "Le sabot est plus haut que [Träger:le] secondaire : au plus {bis:.0f} mm.",
+    (
+        "Der Schuh ist {h_S:.0f} mm hoch, seine Nägel sitzen {z_u:.0f} bis {z_o:.0f} mm über der "
+        "Unterkante des Nebenträgers."):
+        (
+            "Le sabot a {h_S:.0f} mm de hauteur, ses clous se trouvent de {z_u:.0f} à {z_o:.0f} mm"
+            " au-dessus du bas [Träger:du] secondaire."),
+    (
+        "Der Schuh reicht über {anteil:.0f} % der Höhe: unter zwei Dritteln hält er den "
+        "Nebenträger nicht gegen Verdrehen, das braucht dann einen eigenen Halt."):
+        (
+            "Le sabot couvre {anteil:.0f} % de la hauteur : en dessous de deux tiers, il n’empêche"
+            " pas [Träger:le] secondaire de se tordre, il faut alors un maintien séparé."),
+    "Der oberste Nagel sitzt über dem Schuh: höchstens {bis:.0f} mm.":
+        "Le clou le plus haut est au-dessus du sabot : au plus {bis:.0f} mm.",
+    "Der unterste Nagel sitzt über dem obersten.":
+        "Le clou le plus bas est au-dessus du plus haut.",
+    "Die Querkraft hebt den Nebenträger an, und der Schuh hat keinen Widerstand dagegen.":
+        (
+            "[Querkraft:Le] soulève [Träger:le] secondaire, et le sabot n’a pas de [Widerstand:sg]"
+            " correspondante."),
+    "Eine Kraft quer zum Nebenträger.": "Une force transversale [Träger:au] secondaire.",
+    (
+        "Es gilt, was der Anbieter des Schuhs vorgibt ({stelle}): seine Widerstände schliessen "
+        "Blech, Nägel und den Druck auf dem Boden des Schuhs ein."):
+        (
+            "Les indications du fournisseur du sabot font foi ({stelle}) : ses [Widerstand:pl] "
+            "comprennent la [Blech:sg], les clous et la pression sur le fond du sabot."),
+    "Höhe des Balkenschuhs, vom Boden aus": "Hauteur [Balkenschuh:du], depuis le fond",
+    "Höhe des Schuhs": "Hauteur du sabot",
+    "Kennzeichnend": "Caractéristique",
+    "Kraft gegen Widerstand": "Force contre [Widerstand:sg]",
+    "Nach oben": "Vers le haut",
+    "Nach unten": "Vers le bas",
+    "Nach oben und längs": "Vers le haut et en long",
+    (
+        "Nebenträger {b:.0f} × {h:.0f} mm aus {holz}, stirnseitig in einem Balkenschuh an einem "
+        "Hauptträger {b_2:.0f} × {h_2:.0f} mm aus {holz_2}. V und N wirken in der Fuge."):
+        (
+            "[Träger:Sg] secondaire {b:.0f} × {h:.0f} mm en {holz}, dont l’extrémité repose dans "
+            "[Balkenschuh:un] contre [Träger:un] principale {b_2:.0f} × {h_2:.0f} mm en {holz_2}. "
+            "V et N agissent dans le joint."),
+    "Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Schuhs verlangt.":
+        "Si les clous, les [Holz:pl] et la pose sont conformes à la fiche technique du sabot.",
+    "Oberster Nagel": "Clou le plus haut",
+    "Unterster Nagel": "Clou le plus bas",
+    (
+        "Produkt, Grösse und Nagelung gehören dazu: voll oder nur zum Teil genagelt macht einen "
+        "grossen Unterschied"):
+        (
+            "le produit, la taille et le clouage en font partie : un clouage complet ou partiel "
+            "fait une grande différence"),
+    "R_d, mit allen Beiwerten: die App ändert ihn nicht mehr":
+        "R_d, avec tous les coefficients : l’application ne le modifie plus",
+    (
+        "R_k, wie in einer europäischen Bewertung: die App teilt durch 1.7 und rechnet Feuchte und"
+        " Dauer ein"):
+        (
+            "R_k, comme dans une évaluation européenne : l’application divise par 1.7 et tient "
+            "compte de l’humidité et de la durée"),
+    "Von der Unterkante des Nebenträgers zum obersten Nagel":
+        "Du bas [Träger:du] secondaire au clou le plus haut",
+    "Von der Unterkante des Nebenträgers zum untersten Nagel":
+        "Du bas [Träger:du] secondaire au clou le plus bas",
+    "Was der Schuh längs des Nebenträgers hält":
+        "Ce que le sabot retient le long [Träger:du] secondaire",
+    "Was der Schuh nach oben hält": "Ce que le sabot retient contre le soulèvement",
+    "Was der Schuh nach unten trägt": "Ce que le sabot porte vers le bas",
+    "Was die Hölzer aneinander drückt": "Ce qui presse les [Holz:pl] l’un contre l’autre",
+    "Widerstand gegen Abheben": "[Widerstand:Sg] au soulèvement",
+    "Widerstand gegen Zug längs des Nebenträgers":
+        "[Widerstand:Sg] à la traction le long [Träger:du] secondaire",
+    "Widerstände nach: {quelle}.": "[Widerstand:Pl] selon : {quelle}.",
+    "Wie viel vom Widerstand beide Richtungen zusammen brauchen":
+        "Part [Widerstand:du] que les deux sens utilisent ensemble",
+    "Zu den Widerständen fehlt noch, woher sie kommen: Produkt und Datenblatt.":
+        "Il manque encore l’origine des [Widerstand:pl] : produit et fiche technique.",
+    "Zug am Schuh [kN]": "Traction sur le sabot [kN]",
+    (
+        "die Nägel ziehen den Hauptträger nach unten. Je höher der oberste sitzt, desto weniger "
+        "reisst das Holz auf"):
+        (
+            "les clous tirent [Träger:le] principale vers le bas. Plus le clou supérieur est haut,"
+            " moins [Holz:le] se fend"),
+    (
+        "eine Verstärkung gilt für beide Träger. Am Hauptträger braucht es sie, wo die Nägel über "
+        "weniger als 70 % seiner Höhe reichen"):
+        (
+            "un renfort vaut pour les deux [Träger:pl]. [Träger:Le] principale en a besoin lorsque"
+            " les clous couvrent moins de 70 % de sa hauteur"),
+    (
+        "europäische Bewertungen (ETA) nennen R_k, Schweizer Tabellen oft schon R_d. Aus R_k macht"
+        " die App den Bemessungswert"):
+        (
+            "les évaluations européennes (ETA) donnent R_k, les tableaux suisses souvent déjà R_d."
+            " À partir de R_k, l’application établit [Bemessungswert:le]"),
+    "mindestens zwei Drittel des Nebenträgers, sonst kann er sich im Schuh verdrehen":
+        "au moins deux tiers [Träger:du] secondaire, sinon elle peut se tordre dans le sabot",
+    (
+        "viele Schuhe tragen auch dort etwas. Ohne Angabe bleibt es null, und eine solche Kraft "
+        "bleibt offen"):
+        (
+            "beaucoup de sabots portent aussi un peu dans ces sens. Sans indication, la valeur "
+            "reste nulle et une telle force reste ouverte"),
+    "Widerstand gegen eine Last nach unten": "[Widerstand:Sg] à [Last:un] vers le bas",
+    (
+        "er liegt auf dem Boden des Schuhs. Eine Last nach unten drückt ihn hinein, nur eine, die "
+        "abhebt, zieht an den Nägeln"):
+        (
+            "elle repose sur le fond du sabot. [Last:Un] vers le bas l’y presse, les clous ne "
+            "tirent que lors d’un soulèvement"),
+    (
+        "Ein Nebenträger liegt in einem genagelten Blechschuh am Hauptträger: für Querkraft, mit "
+        "den Widerständen aus dem Datenblatt"):
+        (
+            "[Träger:Un] secondaire repose dans un sabot métallique cloué contre [Träger:le] "
+            "principale : pour [Querkraft:sg], avec les [Widerstand:pl] de la fiche technique"),
+    "Formteil nach Datenblatt": "Ferrure selon fiche technique",
 }

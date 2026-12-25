@@ -1,6 +1,6 @@
 # Beispiel
 
-828 calculations carried out, 1000 values determined.
+844 calculations carried out, 1015 values determined.
 
 ## Derivation
 
@@ -14015,6 +14015,152 @@ $$
 
 No action → no verification.
 
+### Joist hanger: Secondary girder in a joist hanger
+
+**Width of the secondary girder**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Height of the secondary girder**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Width of the main girder**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Height of the main girder**
+
+$$
+h_2 = 240\,\mathrm{mm}
+$$
+
+**From the top of the main girder to the top of the secondary girder**
+
+$$
+o = 0\,\mathrm{mm}
+$$
+
+**Height of the joist hanger, from its seat**
+
+$$
+h_S = 150\,\mathrm{mm}
+$$
+
+**From the bottom of the secondary girder to the highest nail**
+
+$$
+z_o = 130\,\mathrm{mm}
+$$
+
+**From the bottom of the secondary girder to the lowest nail**
+
+$$
+z_u = 20\,\mathrm{mm}
+$$
+
+**Resistance to a downward load** *(by default)*
+
+$$
+R_{ab,k} = 20\,\mathrm{kN}
+$$
+
+**Resistance to uplift** *(by default)*
+
+$$
+R_{auf,k} = 0\,\mathrm{kN}
+$$
+
+**Resistance to tension along the secondary girder** *(by default)*
+
+$$
+R_{N,k} = 0\,\mathrm{kN}
+$$
+
+**Coefficient for the moisture content of timber** *(SIA 265:2012, 3.2.1.3, table 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Shape
+
+Secondary girder 100 × 200 mm of GL24h, with its end in a joist hanger on a main girder 140 × 240 mm of GL24h. V and N act in the joint.
+
+The hanger is 150 mm high, its nails sit 20 to 130 mm above the bottom of the secondary girder.
+
+> **Assumption:** What the supplier of the hanger specifies applies (SIA 265:2012, 8.6): its resistances include the metal, the nails and the pressure on the seat of the hanger.
+
+#### Not verified
+
+Whether nails, timbers and installation are as the data sheet of the hanger requires.
+
+The main girder in torsion: the secondary girder hangs on one side only.
+
+A force sideways on the secondary girder.
+
+The timbers beside the connection, including the shear force in the secondary girder.
+
+Fatigue, earthquake and fire.
+
+### Metal connector per data sheet
+
+#### Metal connector per data sheet – GZT
+
+Resistances according to: angenommen, für das Beispiel.
+
+**What the hanger carries downwards** *(SIA 265:2012, 2.2.1, (1); table 1)*
+
+$$
+R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7} = \frac{1 \cdot 20\,\mathrm{kN}}{1.7} = 11.76\,\mathrm{kN}
+$$
+
+**Force against resistance**
+
+$$
+V_{Ed} = 8\,\mathrm{kN} \quad \le \quad R_{ab,d} = 11.76\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Rp,\text{GZT}} = \frac{R_{ab,d}}{V_{Ed}} = \frac{11.76\,\mathrm{kN}}{8\,\mathrm{kN}} = 1.47 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Tension perpendicular to the grain in the timber
+
+#### Tension perpendicular to the grain in the timber – GZT
+
+##### The main girder
+
+**From the loaded edge to the furthest fastener** *(SIA 265:2012, Annex D.2, (140))*
+
+$$
+a = 170\,\mathrm{mm}
+$$
+
+**Share of the depth**
+
+$$
+a/h = \frac{a}{h_2} = \frac{170\,\mathrm{mm}}{240\,\mathrm{mm}} = 0.708
+$$
+
+> **Assumption:** From a/h = 0.7 no strengthening against tension perpendicular to the grain is needed (as specified, inferred from Annex D.2).
+
+The connection extends over 71 % of the height: from 70 % on no strengthening is needed.
+
+### Compression between the timbers
+
+#### Compression between the timbers – GZT
+
+No action → no verification.
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -22797,6 +22943,14 @@ $$
 R_{0,d} = 92 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
 $$
 
+### Metal connector per data sheet
+
+**What the hanger carries downwards** *(SIA 265:2012, 2.2.1, (1); table 1)*
+
+$$
+R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7}
+$$
+
 ### Foundation
 
 **Angle of internal friction, design value** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -24468,6 +24622,30 @@ $$
 
 > **Note:** Tension perpendicular to the grain in the timber – GZT: No action → no verification.
 
+### Secondary girder in a joist hanger
+
+**Data for the connection**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 240\,\mathrm{mm} \qquad h_S = 150\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $V_{Ed}\ [\mathrm{kN}]$ | Tension on hanger [kN] |
+| :--- | ---: | ---: |
+| GZT | $8.0$ | $0.0$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Metal connector per data sheet | GZT | $R_{ab,d} = 11.76\,\mathrm{kN}$ | $V_{Ed} = 8.0\,\mathrm{kN}$ | $1.47$ |
+| Tension perpendicular to the grain in the timber | GZT | – | – | – |
+| Compression between the timbers | GZT | – | – | – |
+
+> **Note:** Tension perpendicular to the grain in the timber – GZT: The connection extends over 71 % of the height: from 70 % on no strengthening is needed.
+
+> **Note:** Compression between the timbers – GZT: No action → no verification.
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -25610,6 +25788,19 @@ All verifications performed are satisfied.
 | One behind the other, parallel to the grain | $n_2$ | $4$ |  | Default |
 | Thickness of one splice plate | $t_L$ | $40$ | mm | Default |
 | From the middle of the splice to the end grain | $u$ | $0$ | mm | Default |
+| Resistance to tension along the secondary girder | $R_{N,k}$ | $0$ | kN | Default |
+| Resistance to a downward load | $R_{ab,k}$ | $20$ | kN | Default |
+| Resistance to uplift | $R_{auf,k}$ | $0$ | kN | Default |
+| Width of the secondary girder | $b$ | $100$ | mm | Default |
+| Width of the main girder | $b_2$ | $140$ | mm | Default |
+| Coefficient for the moisture content of timber | $\eta_w$ | $1$ |  | Default |
+| Height of the secondary girder | $h$ | $200$ | mm | Default |
+| Height of the main girder | $h_2$ | $240$ | mm | Default |
+| Height of the joist hanger, from its seat | $h_S$ | $150$ | mm | Default |
+| Degree of compliance Metal connector per data sheet – GZT | $\alpha_{Rp,\text{GZT}}$ | $1.47$ |  | calculated |
+| From the top of the main girder to the top of the secondary girder | $o$ | $0$ | mm | Default |
+| From the bottom of the secondary girder to the highest nail | $z_o$ | $130$ | mm | Default |
+| From the bottom of the secondary girder to the lowest nail | $z_u$ | $20$ | mm | Default |
 | Width of the concrete under the column, in the direction of the flanges | $B$ | $1200$ | mm | Default |
 | Depth of the concrete under the column | $H$ | $500$ | mm | Default |
 | Length of the concrete under the column, in the direction of the web | $L$ | $1200$ | mm | Default |

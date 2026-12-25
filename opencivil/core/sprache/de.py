@@ -94,6 +94,7 @@ WOERTER: Dict[str, Wort] = {
     "Stabdübel": Wort("Stabdübel", "Stabdübel", "m"),
     "Schlitzblech": Wort("Schlitzblech", "Schlitzbleche", "n"),
     "Vollgewindeschraube": Wort("Vollgewindeschraube", "Vollgewindeschrauben", "f"),
+    "Balkenschuh": Wort("Balkenschuh", "Balkenschuhe", "m"),
     "Hirnholz": Wort("Hirnholz", "Hirnhölzer", "n"),
     "Querzug": Wort("Querzug", "Querzüge", "m"),
     "Querdruck": Wort("Querdruck", "Querdrücke", "m"),

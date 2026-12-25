@@ -4068,4 +4068,137 @@ SAETZE: Dict[str, str] = {
         (
             "the same number on each side, at the same positions. The numbers apply per "
             "[Lasche:sg] and per side of the splice"),
+    "0, wenn das Datenblatt keinen nennt": "0 if the data sheet gives none",
+    "Beide Richtungen zusammen": "Both directions together",
+    "Datenblatt": "Data sheet",
+    "Der Nebenträger drückt nach unten, und der Widerstand dagegen ist null.":
+        "The secondary [Träger:sg] presses down, and the [Widerstand:sg] to that is zero.",
+    (
+        "Der Nebenträger reicht {ist:.0f} mm unter den Hauptträger: dort findet der Schuh keinen "
+        "Halt."):
+        (
+            "The secondary [Träger:sg] reaches {ist:.0f} mm below the main [Träger:sg]: the hanger"
+            " has nothing to be fixed to there."),
+    "Der Nebenträger zieht am Schuh, und der Schuh hat keinen Widerstand dagegen.":
+        (
+            "The secondary [Träger:sg] pulls on the hanger, and the hanger has no [Widerstand:sg] "
+            "to that."),
+    "Der Schuh ist höher als der Nebenträger: höchstens {bis:.0f} mm.":
+        "The hanger is higher than the secondary [Träger:sg]: at most {bis:.0f} mm.",
+    (
+        "Der Schuh ist {h_S:.0f} mm hoch, seine Nägel sitzen {z_u:.0f} bis {z_o:.0f} mm über der "
+        "Unterkante des Nebenträgers."):
+        (
+            "The hanger is {h_S:.0f} mm high, its nails sit {z_u:.0f} to {z_o:.0f} mm above the "
+            "bottom of the secondary [Träger:sg]."),
+    "Der oberste Nagel sitzt über dem Schuh: höchstens {bis:.0f} mm.":
+        "The highest nail sits above the hanger: at most {bis:.0f} mm.",
+    "Der unterste Nagel sitzt über dem obersten.": "The lowest nail sits above the highest.",
+    "Die Querkraft hebt den Nebenträger an, und der Schuh hat keinen Widerstand dagegen.":
+        (
+            "The [Querkraft:sg] lifts the secondary [Träger:sg], and the hanger has no "
+            "[Widerstand:sg] to that."),
+    (
+        "Ein Nebenträger liegt in einem genagelten Blechschuh am Hauptträger: für Querkraft, mit "
+        "den Widerständen aus dem Datenblatt"):
+        (
+            "A secondary [Träger:sg] sits in a nailed metal hanger on the main [Träger:sg]: for "
+            "[Querkraft:sg], with the [Widerstand:pl] from the data sheet"),
+    "Eine Kraft quer zum Nebenträger.": "A force sideways on the secondary [Träger:sg].",
+    (
+        "Es gilt, was der Anbieter des Schuhs vorgibt ({stelle}): seine Widerstände schliessen "
+        "Blech, Nägel und den Druck auf dem Boden des Schuhs ein."):
+        (
+            "What the supplier of the hanger specifies applies ({stelle}): its [Widerstand:pl] "
+            "include the metal, the nails and the pressure on the seat of the hanger."),
+    "Formteil nach Datenblatt": "Metal connector per data sheet",
+    "Höhe des Balkenschuhs, vom Boden aus": "Height of the [Balkenschuh:sg], from its seat",
+    "Höhe des Schuhs": "Height of hanger",
+    "Kennzeichnend": "Characteristic",
+    "Kraft gegen Widerstand": "Force against [Widerstand:sg]",
+    "Nach oben": "Upwards",
+    "Nach unten": "Downwards",
+    "Nach oben und längs": "Upwards and lengthwise",
+    (
+        "Nebenträger {b:.0f} × {h:.0f} mm aus {holz}, stirnseitig in einem Balkenschuh an einem "
+        "Hauptträger {b_2:.0f} × {h_2:.0f} mm aus {holz_2}. V und N wirken in der Fuge."):
+        (
+            "Secondary [Träger:sg] {b:.0f} × {h:.0f} mm of {holz}, with its end in [Balkenschuh:a]"
+            " on a main [Träger:sg] {b_2:.0f} × {h_2:.0f} mm of {holz_2}. V and N act in the "
+            "joint."),
+    "Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Schuhs verlangt.":
+        "Whether nails, [Holz:pl] and installation are as the data sheet of the hanger requires.",
+    "Oberster Nagel": "Highest nail",
+    "Unterster Nagel": "Lowest nail",
+    (
+        "Produkt, Grösse und Nagelung gehören dazu: voll oder nur zum Teil genagelt macht einen "
+        "grossen Unterschied"):
+        (
+            "product, size and nailing belong here: fully or only partly nailed makes a big "
+            "difference"),
+    "R_d, mit allen Beiwerten: die App ändert ihn nicht mehr":
+        "R_d, with all coefficients: the app no longer changes it",
+    (
+        "R_k, wie in einer europäischen Bewertung: die App teilt durch 1.7 und rechnet Feuchte und"
+        " Dauer ein"):
+        (
+            "R_k, as in a European assessment: the app divides by 1.7 and includes moisture and "
+            "duration"),
+    "Von der Unterkante des Nebenträgers zum obersten Nagel":
+        "From the bottom of the secondary [Träger:sg] to the highest nail",
+    "Von der Unterkante des Nebenträgers zum untersten Nagel":
+        "From the bottom of the secondary [Träger:sg] to the lowest nail",
+    "Was der Schuh längs des Nebenträgers hält":
+        "What the hanger holds along the secondary [Träger:sg]",
+    "Was der Schuh nach oben hält": "What the hanger holds against uplift",
+    "Was der Schuh nach unten trägt": "What the hanger carries downwards",
+    "Was die Hölzer aneinander drückt": "What presses the [Holz:pl] together",
+    "Widerstand gegen Abheben": "[Widerstand:Sg] to uplift",
+    "Widerstand gegen Zug längs des Nebenträgers":
+        "[Widerstand:Sg] to tension along the secondary [Träger:sg]",
+    "Widerstände nach: {quelle}.": "[Widerstand:Pl] according to: {quelle}.",
+    "Wie viel vom Widerstand beide Richtungen zusammen brauchen":
+        "How much of the [Widerstand:sg] both directions use together",
+    "Zu den Widerständen fehlt noch, woher sie kommen: Produkt und Datenblatt.":
+        "The source of the [Widerstand:pl] is still missing: product and data sheet.",
+    "Zug am Schuh [kN]": "Tension on hanger [kN]",
+    (
+        "die Nägel ziehen den Hauptträger nach unten. Je höher der oberste sitzt, desto weniger "
+        "reisst das Holz auf"):
+        (
+            "the nails pull the main [Träger:sg] down. The higher the highest one sits, the less "
+            "the [Holz:sg] splits"),
+    (
+        "europäische Bewertungen (ETA) nennen R_k, Schweizer Tabellen oft schon R_d. Aus R_k macht"
+        " die App den Bemessungswert"):
+        (
+            "European assessments (ETA) give R_k, Swiss tables often already R_d. From R_k the app"
+            " derives the [Bemessungswert:sg]"),
+    "mindestens zwei Drittel des Nebenträgers, sonst kann er sich im Schuh verdrehen":
+        "at least two thirds of the secondary [Träger:sg], otherwise it can twist in the hanger",
+    (
+        "viele Schuhe tragen auch dort etwas. Ohne Angabe bleibt es null, und eine solche Kraft "
+        "bleibt offen"):
+        (
+            "many hangers carry something there too. Without a value it stays zero, and such a "
+            "force remains open"),
+    (
+        "Der Schuh reicht über {anteil:.0f} % der Höhe: unter zwei Dritteln hält er den "
+        "Nebenträger nicht gegen Verdrehen, das braucht dann einen eigenen Halt."):
+        (
+            "The hanger covers {anteil:.0f} % of the height: below two thirds it does not hold the"
+            " secondary [Träger:sg] against twisting, which must then be prevented separately."),
+    "Widerstand gegen eine Last nach unten": "[Widerstand:Sg] to a downward [Last:sg]",
+    (
+        "eine Verstärkung gilt für beide Träger. Am Hauptträger braucht es sie, wo die Nägel über "
+        "weniger als 70 % seiner Höhe reichen"):
+        (
+            "a strengthening applies to both [Träger:pl]. The main [Träger:sg] needs it where the "
+            "nails reach over less than 70 % of its height"),
+    (
+        "er liegt auf dem Boden des Schuhs. Eine Last nach unten drückt ihn hinein, nur eine, die "
+        "abhebt, zieht an den Nägeln"):
+        (
+            "it rests on the seat of the hanger. A downward [Last:sg] presses it in, only an "
+            "uplifting one pulls on the nails"),
 }

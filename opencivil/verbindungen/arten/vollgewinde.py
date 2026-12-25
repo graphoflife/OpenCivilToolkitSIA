@@ -35,6 +35,7 @@ from opencivil.verbindungen.arten import gewinde_bild
 from opencivil.verbindungen.arten.druck import TOLERANZ, Wahlen, Zahl, feld_mm
 from opencivil.verbindungen.arten.feuchte import ImHolz
 from opencivil.verbindungen.arten.holzende import Verstaerkung
+from opencivil.verbindungen.arten.nebentraeger import ZweiTraeger, haupttraegerfelder, nebentraegerfelder
 from opencivil.verbindungen.bauteil import Kraftspalte, Verbindungsbefund
 from opencivil.verbindungen.mittel import vollgewinde as regeln
 from opencivil.verbindungen.mittel.vollgewinde import (
@@ -66,23 +67,6 @@ class Schraubenprodukt(Wahl):
 # ===========================================================================
 # Die Zahlen
 # ===========================================================================
-
-
-def _nebentraeger(verstaerkung: Verstaerkung) -> List[Feld]:
-    felder = [feld_mm("b", "b", T("Breite des Nebenträgers"), T("Breite")),
-              feld_mm("h", "h", T("Höhe des Nebenträgers"), T("Höhe"))]
-    if verstaerkung is Verstaerkung.EIGENE:
-        felder.append(Feld("R_90", "R_{90,d}", KN,
-                           T("Widerstand der Verstärkung gegen Querzug, als Bemessungswert"), 1,
-                           beschriftung=T("Widerstand quer"), schritt=1))
-    return felder
-
-
-def _haupttraeger() -> List[Feld]:
-    return [feld_mm("b_2", "b_2", T("Breite des Hauptträgers"), T("Breite")),
-            feld_mm("h_2", "h_2", T("Höhe des Hauptträgers"), T("Höhe")),
-            feld_mm("o", "o", T("Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers"),
-                    T("Nebenträger tiefer um"), 10)]
 
 
 def _schrauben(produkt: Schraubenprodukt) -> List[Feld]:
@@ -123,8 +107,8 @@ def _anordnung(stellung: Schraubenstellung) -> List[Feld]:
                     T("Übereinander"), 5)]
 
 
-VORGABEN = (Gruppe(T("Nebenträger"), _nebentraeger, nach=("verstaerkung",)),
-            Gruppe(T("Hauptträger"), _haupttraeger),
+VORGABEN = (Gruppe(T("Nebenträger"), nebentraegerfelder, nach=("verstaerkung",)),
+            Gruppe(T("Hauptträger"), haupttraegerfelder),
             Gruppe(T("Schräge Schrauben"), _schrauben, nach=("produkt",)),
             Gruppe(T("Anordnung"), _anordnung, nach=("stellung",)))
 
@@ -135,7 +119,7 @@ VORGABEN = (Gruppe(T("Nebenträger"), _nebentraeger, nach=("verstaerkung",)),
 
 
 @dataclass(frozen=True)
-class Form:
+class Form(ZweiTraeger):
     """
     Die Masse in m. Die Mitte der Schrauben in der Fuge ist null: x in den
     Nebenträger hinein, z nach oben, y quer zu ihm.
@@ -203,11 +187,6 @@ class Form:
     def reicht(self, l: float) -> float:
         """Wie weit von der Fuge weg."""
         return l * math.cos(self.alpha)
-
-    def raender(self, erstes: bool) -> Tuple[float, float]:
-        """Von der Mitte der Schrauben zur Ober- und Unterkante des Nebenträgers oder des Hauptträgers."""
-        oben = self.h / 2.0
-        return (oben, oben) if erstes else (oben + self.o, self.h_2 - oben - self.o)
 
     def ausladung(self, erstes: bool, l: float) -> Tuple[float, float]:
         """

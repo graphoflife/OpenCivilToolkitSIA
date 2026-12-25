@@ -347,6 +347,12 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Formteil nach Datenblatt",
+      "pfad": "Formelsammlung/Themen/Formteil nach Datenblatt.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -1924,6 +1930,17 @@
       ]
     },
     {
+      "name": "Bemessungswert eines Widerstands aus dem Datenblatt",
+      "pfad": "Formelsammlung/Formeln/Bemessungswert eines Widerstands aus dem Datenblatt.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{ab,d}"
+      ],
+      "themen": [
+        "Formteil nach Datenblatt"
+      ]
+    },
+    {
       "name": "Bemessungswerte des Holzes",
       "pfad": "Formelsammlung/Formeln/Bemessungswerte des Holzes.md",
       "art": "formel",
@@ -3427,6 +3444,7 @@
         "Gewinde im Holz",
         "Zug und Knicken der Schrauben",
         "Nägel im Holz",
+        "Formteil nach Datenblatt",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -7362,7 +7380,8 @@
         "n"
       ],
       "themen": [
-        "Querkraft und Abheben am Holz"
+        "Querkraft und Abheben am Holz",
+        "Formteil nach Datenblatt"
       ]
     },
     {
@@ -18543,6 +18562,7 @@
         "_vollgewinde",
         "_lochbleche",
         "_nagelstoesse",
+        "_balkenschuhe",
         "_stuetzenfuesse",
         "_einspannungen",
         "_holz_auf_beton",
@@ -18698,6 +18718,7 @@
         "vollgewindeschrauben",
         "lochbleche",
         "genagelte_laschen",
+        "balkenschuhe",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -19639,7 +19660,10 @@
         "VersatzEintrag.wahlen",
         "VollgewindeEintrag",
         "VollgewindeEintrag.traeger_der_vorgaben",
-        "VollgewindeEintrag.wahlen"
+        "VollgewindeEintrag.wahlen",
+        "BalkenschuhEintrag",
+        "BalkenschuhEintrag.traeger_der_vorgaben",
+        "BalkenschuhEintrag.wahlen"
       ]
     },
     {
@@ -21826,6 +21850,27 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.balkenschuh",
+      "pfad": "Python/opencivil.verbindungen.arten.balkenschuh.md",
+      "art": "modul",
+      "kurz": "ein Nebenträger in einem Balkenschuh.",
+      "stichworte": [
+        "widerstandsfeld",
+        "Form",
+        "Form.aus",
+        "Form.unten",
+        "Form.pruefen",
+        "Form.hinweise",
+        "Form.nicht_geprueft",
+        "Form.bausteine",
+        "Form.zeichnung",
+        "Balkenschuh",
+        "Balkenschuh.kraefte",
+        "Balkenschuh.fuellen",
+        "Balkenschuh.form_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.betonierfuge",
       "pfad": "Python/opencivil.verbindungen.arten.betonierfuge.md",
       "art": "modul",
@@ -21982,6 +22027,16 @@
         "ImHolz",
         "ImHolz.beiwerte_anmelden",
         "ImHolz.bezuege"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.formteil_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.formteil_bild.md",
+      "art": "modul",
+      "kurz": "Formteile zwischen zwei Hölzern.",
+      "stichworte": [
+        "reihen",
+        "balkenschuh"
       ]
     },
     {
@@ -22343,6 +22398,18 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.nebentraeger",
+      "pfad": "Python/opencivil.verbindungen.arten.nebentraeger.md",
+      "art": "modul",
+      "kurz": "ein Nebenträger, der stirnseitig an einem Hauptträger hängt.",
+      "stichworte": [
+        "nebentraegerfelder",
+        "haupttraegerfelder",
+        "ZweiTraeger",
+        "ZweiTraeger.raender"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.profilstoss",
       "pfad": "Python/opencivil.verbindungen.arten.profilstoss.md",
       "art": "modul",
@@ -22656,7 +22723,6 @@
         "Form.breit",
         "Form.steigt",
         "Form.reicht",
-        "Form.raender",
         "Form.ausladung",
         "Form.zu_klein",
         "Form.pruefen",
@@ -22933,6 +22999,19 @@
         "lichter_abstand_schreiben",
         "stosslaenge_schreiben",
         "stoss_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.mittel.formteil",
+      "pfad": "Python/opencivil.verbindungen.mittel.formteil.md",
+      "art": "modul",
+      "kurz": "ein Blechformteil, dessen Widerstände im Datenblatt stehen.",
+      "stichworte": [
+        "Datenblattwert",
+        "Richtung",
+        "Formteilkraefte",
+        "Queranschluss",
+        "Formteilanschluss"
       ]
     },
     {
@@ -23330,6 +23409,23 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.nachweise_formteil",
+      "pfad": "Python/opencivil.verbindungen.nachweise_formteil.md",
+      "art": "modul",
+      "kurz": "die Nachweise an einem Formteil nach Datenblatt.",
+      "stichworte": [
+        "Formteilnachweis",
+        "Formteilnachweis.ein_teil",
+        "Formteilnachweis.am_formteil",
+        "Formteiltrag",
+        "Formteiltrag.am_formteil",
+        "Kontaktdruck",
+        "Kontaktdruck.am_formteil",
+        "Formteilquerzug",
+        "Formteilquerzug.am_formteil"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.nachweise_fuge",
       "pfad": "Python/opencivil.verbindungen.nachweise_fuge.md",
       "art": "modul",
@@ -23400,7 +23496,8 @@
         "HolzImAnschluss._block",
         "Querzug",
         "Querzug.im_holz",
-        "queranschluss"
+        "queranschluss",
+        "kontaktfuge"
       ]
     },
     {

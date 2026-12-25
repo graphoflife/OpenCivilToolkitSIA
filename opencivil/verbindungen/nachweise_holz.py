@@ -42,6 +42,7 @@ from opencivil.material.holz import zugglied_grund
 from opencivil.nachweis.qa_holz_werte import beiwert
 from opencivil.verbindungen.bausteine import Holzanschluss, Stiftanschluss, kraftrichtung
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenkraft
+from opencivil.verbindungen.mittel import querdruck
 from opencivil.verbindungen.mittel.stabduebel import (
     Lochwand, Stifttrag, Wandwerte, stifttrag_schreiben,
 )
@@ -449,6 +450,22 @@ def queranschluss(p: Protokoll, w: Zwischenwerte, h: Wert, richtungen: Sequence[
     vergleich.bedingung(p, T("Querzug gegen die Verstärkung"))
     return Fallausgang(ausgang=vergleich, begruendung=T(
         "Die Verstärkung nimmt den Querzug allein auf."))
+
+
+def kontaktfuge(e: Eingaben, p: Protokoll, w: Zwischenwerte, N: Wert, flaeche: Tuple[float, float],
+                rolle: str, stossartig: bool) -> Fallausgang:
+    """Der Druck ``N`` einer Stirn auf der ``flaeche`` b × h gegen ein Holz, quer zu dessen Faser."""
+    eta = beiwert(p, w, e["eta_w"], stossartig)
+    b, h = flaeche
+    R = w.kraft("R_90", "R_{c,90,d}", eta.groesse.si * e.g(f"f_c_90_d_{rolle}").si * b * h)
+    p.formel(R, r"@e \cdot @f \cdot @b \cdot @l",
+             {"e": eta, "f": e[f"f_c_90_d_{rolle}"], "b": w.laenge("b_K", "b_K", b, stellen=0),
+              "l": w.laenge("h_K", "h_K", h, stellen=0)},
+             titel=T("Was die Kontaktfläche trägt, quer zur Faser gedrückt"),
+             referenz=querdruck.REFERENZ_QUER, name="Querdruckwiderstand einer Kontaktfläche")
+    v = Vergleich(N, R)
+    v.bedingung(p, T("Druck gegen Widerstand"))
+    return Fallausgang(ausgang=v)
 
 
 #: Die Nachweise am Holz mit Stabdübeln, in der Folge ihrer Herleitung.

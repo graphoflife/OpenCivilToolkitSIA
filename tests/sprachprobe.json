@@ -100,6 +100,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder balkenschuh": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder balkensystem": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -917,6 +921,7 @@
   "web/js/spannungsbild.js": 2,
   "web/js/vb_druck.js": 8,
   "web/js/vb_fahnenblech.js": 3,
+  "web/js/vb_formteil.js": 3,
   "web/js/vb_fuge.js": 2,
   "web/js/vb_holz_beton.js": 5,
   "web/js/vb_holzbleche.js": 14,
