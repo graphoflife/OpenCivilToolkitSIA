@@ -52,7 +52,7 @@ BROWSER = frozenset("""
     window self document location history navigator console performance localStorage caches
     addEventListener fetch setTimeout clearTimeout setInterval requestAnimationFrame
     structuredClone getComputedStyle
-    AbortController Blob Event HTMLInputElement Node ResizeObserver Response TextEncoder
+    AbortController Blob Event HTMLInputElement MutationObserver Node ResizeObserver Response TextEncoder
     URL URLSearchParams Worker
 """.split())
 

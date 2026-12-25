@@ -33,6 +33,7 @@ from opencivil.verbindungen.arten.holzende import TOLERANZ, Holzverbindung, rege
 from opencivil.verbindungen.bausteine import Bausteine
 from opencivil.verbindungen.mittel import nagel
 from opencivil.verbindungen.mittel.nagel import Bohrung, Drahtgroesse, Nagel, Nagelart, Nagellaschen
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 #: Worauf die üblichen Abstände der Nägel untereinander aufgerundet sind, mm (nach Vorgabe).
@@ -100,6 +101,9 @@ class Form(GenagelteForm, laschenstoss.Form):
     def zeichnung(self) -> List[Sicht]:
         """Ansicht und Schnitt der einen Seite."""
         return holz_bild.bild_laschen(self, tief=self.eindringung)
+
+    def raumbild(self) -> Raumbild:
+        return holz_bild.raum_laschen(self, tief=self.eindringung)
 
 
 class Nagelstoss(MitNaegeln, Holzverbindung):

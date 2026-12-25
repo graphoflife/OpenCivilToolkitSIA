@@ -29,6 +29,7 @@ from opencivil.verbindungen.arten.druck import (
 from opencivil.verbindungen.bauteil import Kraftspalte, Verbindungskombination
 from opencivil.verbindungen.mittel import versatz as regeln
 from opencivil.verbindungen.nachweise_versatz import NACHWEISE
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 
@@ -125,6 +126,9 @@ class Form(Fugenform):
 
     def zeichnung(self) -> List[Sicht]:
         return druck_bild.versatz(self)
+
+    def raumbild(self) -> Raumbild:
+        return druck_bild.versatz_im_raum(self)
 
 
 class Strebenversatz(Fugenverbindung):

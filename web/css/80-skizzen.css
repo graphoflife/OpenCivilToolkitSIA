@@ -769,6 +769,17 @@
 .vb-nicht { margin-top: 8px; font-size: 12px; color: var(--schrift-matt); }
 .vb-nicht ul { margin: 2px 0 0; padding-left: 18px; }
 
+/* Dieselbe Verbindung im Raum (vb_raum.js), in den Farben ihrer Rollen. */
+.vb-raum .vb-schraube { fill: color-mix(in srgb, var(--schrift) 28%, var(--flaeche)); }
+.vb-raum-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 8px; }
+.vb-raum-hinweis { font-size: 12px; color: var(--schrift-matt); }
+.vb-raum-bild { height: clamp(260px, 56vh, 560px); }
+.vb-raum-bild > * { display: block; width: 100%; height: 100%; }
+.vb-raum-bild canvas {
+  background: var(--flaeche); border-radius: 6px; cursor: grab; touch-action: none;
+}
+.vb-raum-bild canvas:active { cursor: grabbing; }
+
 /* Das Bild eines Balkensystems, in dem man die Enden seiner Stäbe wählt, und
    darunter je Stab eine Zeile mit den Schaltern für Anfang und Ende. */
 .endenbild { display: block; width: 100%; max-width: 480px; margin: 8px 0 4px; }

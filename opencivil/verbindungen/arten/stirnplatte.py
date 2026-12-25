@@ -54,6 +54,7 @@ from opencivil.verbindungen.mittel import kehlnaht
 from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse,
 )
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 #: Das halbe Eckmass einer Mutter, als Teil des Schraubendurchmessers.
@@ -253,6 +254,9 @@ class Form:
     def zeichnung(self) -> List[Sicht]:
         """Ansicht und Blick auf die Platte."""
         return stirnplatte_bild.bild(self)
+
+    def raumbild(self) -> Raumbild:
+        return stirnplatte_bild.raum(self)
 
     # -- Für die Nachweise --------------------------------------------------
 

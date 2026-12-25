@@ -46,6 +46,7 @@ from opencivil.verbindungen.bausteine import Nahtpaar
 from opencivil.verbindungen.bauteil import Kraftspalte, Verbindung, Verbindungsbefund
 from opencivil.verbindungen.knoten import Flanschnaht, Knoten, Rippe, Stegbleche, Stelle
 from opencivil.verbindungen.mittel import kehlnaht, krafteinleitung
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 #: Wie schlank ein Stegblech höchstens ist: so beult es unter Schub in keiner Sorte
@@ -259,6 +260,9 @@ class Form:
     def zeichnung(self) -> List[Sicht]:
         """Ansicht und waagrechter Schnitt."""
         return rahmenknoten_bild.bild(self)
+
+    def raumbild(self) -> Raumbild:
+        return rahmenknoten_bild.raum(self)
 
 
 # ===========================================================================

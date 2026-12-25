@@ -35,6 +35,7 @@ from opencivil.verbindungen.arten.holzende import (
     TOLERANZ, abstandsfelder, anzahlfelder, holzfelder,
 )
 from opencivil.verbindungen.mittel.stabduebel import REFERENZ_FLIESSMOMENT, Holzlagen, Stift
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 REFERENZ_LOCH = "SIA 265:2012, 8.5.4"
@@ -144,6 +145,9 @@ class Form(Blechende):
     def zeichnung(self) -> List[Sicht]:
         """Ansicht und Schnitt."""
         return holz_bild.bild(self)
+
+    def raumbild(self) -> Raumbild:
+        return holz_bild.raum(self)
 
 
 # ===========================================================================

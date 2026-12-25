@@ -21860,6 +21860,7 @@
         "Form",
         "Form.aus",
         "Form.zeichnung",
+        "Form.raumbild",
         "Aussenbleche",
         "Aussenbleche.lagen_schreiben",
         "Aussenbleche.annahme"
@@ -21879,6 +21880,7 @@
         "Form.nicht_geprueft",
         "Form.bausteine",
         "Form.zeichnung",
+        "Form.raumbild",
         "Balkenschuh",
         "Balkenschuh.kraefte",
         "Balkenschuh.fuellen",
@@ -21924,6 +21926,7 @@
         "Fugenform.zu_klein",
         "Fugenform.nicht_geprueft",
         "Fugenform.zeichnung",
+        "Fugenform.raumbild",
         "Druckform",
         "Druckform.gemeinsam",
         "Druckform.kerbe",
@@ -21947,9 +21950,15 @@
       "kurz": "Ansicht und Schnitt, wo Holz auf Holz drückt.",
       "stichworte": [
         "schwelle",
+        "_traeger",
         "auflager",
         "_stirn",
-        "versatz"
+        "_einschnitt",
+        "versatz",
+        "_druckt",
+        "schwelle_im_raum",
+        "auflager_im_raum",
+        "versatz_im_raum"
       ]
     },
     {
@@ -21969,6 +21978,7 @@
         "Form.pruefen",
         "Form.nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "Eingespannt",
         "Eingespannt.bausteine",
         "Eingespannt.lage",
@@ -21982,7 +21992,8 @@
       "kurz": "Ansicht und Grundriss eines eingespannten Stützenfusses.",
       "stichworte": [
         "bild",
-        "_streifen"
+        "_streifen",
+        "raum"
       ]
     },
     {
@@ -22013,6 +22024,7 @@
         "Form.pruefen",
         "Form.nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "Form.bausteine",
         "Form.wirkung",
         "Fahnenblech",
@@ -22030,7 +22042,10 @@
       "stichworte": [
         "bild",
         "_ende",
-        "traeger_von_der_seite"
+        "traeger_von_der_seite",
+        "traeger_im_raum",
+        "tragendes_im_raum",
+        "raum"
       ]
     },
     {
@@ -22051,8 +22066,11 @@
       "kurz": "Formteile zwischen zwei Hölzern.",
       "stichworte": [
         "reihen",
+        "_winkel",
         "winkelverbinder",
-        "balkenschuh"
+        "balkenschuh",
+        "winkel_im_raum",
+        "schuh_im_raum"
       ]
     },
     {
@@ -22071,6 +22089,7 @@
         "Form.nicht_geprueft",
         "Form.auch_nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "Betonverbindung",
         "Betonverbindung.bezuege",
         "Betonverbindung.fuellen",
@@ -22084,7 +22103,10 @@
       "kurz": "Schnitt und Aufsicht einer Fuge zwischen zwei Betonen.",
       "stichworte": [
         "bild",
-        "_achsen"
+        "_achsen",
+        "_koerper",
+        "_reihe",
+        "raum"
       ]
     },
     {
@@ -22106,6 +22128,7 @@
         "Form.nicht_geprueft",
         "Form.bausteine",
         "Form.zeichnung",
+        "Form.raumbild",
         "Gekreuzt",
         "Gekreuzt.lagen_schreiben",
         "Gekreuzt.hebelarm_schreiben",
@@ -22138,7 +22161,9 @@
       "art": "modul",
       "kurz": "schräge Schrauben zwischen zwei Trägern.",
       "stichworte": [
-        "bild"
+        "bild",
+        "_haupt",
+        "raum"
       ]
     },
     {
@@ -22181,7 +22206,10 @@
       "kurz": "Ansicht und Grundriss eines Holzes auf Beton.",
       "stichworte": [
         "stuetze",
-        "schwelle"
+        "_anker",
+        "schwelle",
+        "stuetze_im_raum",
+        "schwelle_im_raum"
       ]
     },
     {
@@ -22195,9 +22223,15 @@
         "bild_aussen",
         "bild_laschen",
         "bild_genagelt",
+        "_reihen",
         "_lagen",
         "_ansicht",
-        "_schnitt_aussen"
+        "_schnitt_aussen",
+        "raum",
+        "_raum_aussen",
+        "raum_aussen",
+        "raum_laschen",
+        "raum_genagelt"
       ]
     },
     {
@@ -22216,6 +22250,7 @@
         "Form.pruefen",
         "Form.nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "Holzauflager",
         "Holzauflager.kraft",
         "Holzauflager.nachweise",
@@ -22282,6 +22317,7 @@
         "Form.pruefen",
         "Form.nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "Holzstuetze",
         "Holzstuetze.pressung",
         "Holzstuetze.fuellen",
@@ -22319,6 +22355,7 @@
         "Form.pruefen",
         "Form.nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "Form.bausteine",
         "Form.wirkung",
         "_abstand",
@@ -22333,7 +22370,8 @@
       "art": "modul",
       "kurz": "Ansicht und Schnitt eines Stabs am Knotenblech.",
       "stichworte": [
-        "bild"
+        "bild",
+        "raum"
       ]
     },
     {
@@ -22344,7 +22382,10 @@
       "stichworte": [
         "_Masse",
         "_Masse.rand",
-        "bild"
+        "_Masse.zweites",
+        "bild",
+        "_lagen",
+        "raum"
       ]
     },
     {
@@ -22358,6 +22399,7 @@
         "Form.nicht_geprueft",
         "Form.bausteine",
         "Form.zeichnung",
+        "Form.raumbild",
         "Laschenstoss",
         "Laschenstoss.lagen_schreiben",
         "Laschenstoss.annahme"
@@ -22377,6 +22419,7 @@
         "Form.pruefen",
         "Form.neben_dem_raster",
         "Form.zeichnung",
+        "Form.raumbild",
         "Genagelt",
         "Genagelt.lagen_schreiben",
         "Genagelt.annahme"
@@ -22408,6 +22451,7 @@
         "Form.pruefen",
         "Form.bausteine",
         "Form.zeichnung",
+        "Form.raumbild",
         "Nagelstoss",
         "Nagelstoss.lagen_schreiben",
         "Nagelstoss.annahme"
@@ -22456,6 +22500,7 @@
         "Form._laschen_am_steg",
         "Form.nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "Form.stoss",
         "Form._bleche_am_flansch",
         "Form._quer",
@@ -22477,7 +22522,8 @@
         "aufrecht",
         "_spalten",
         "_schraube_lotrecht",
-        "_flanschlagen"
+        "_flanschlagen",
+        "raum"
       ]
     },
     {
@@ -22501,6 +22547,7 @@
         "Form.pruefen",
         "Form.nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "Rahmenknoten",
         "Rahmenknoten.bezuege",
         "Rahmenknoten.fuellen",
@@ -22521,7 +22568,9 @@
       "kurz": "Ansicht und Schnitt eines geschweissten Rahmenknotens.",
       "stichworte": [
         "bild",
-        "_dreieck"
+        "_dreieck",
+        "_rippe",
+        "raum"
       ]
     },
     {
@@ -22538,6 +22587,7 @@
         "Form.blech_x",
         "Form.pruefen",
         "Form.zeichnung",
+        "Form.raumbild",
         "Schlitzblech",
         "Schlitzblech.lagen_schreiben",
         "Schlitzblech.annahme"
@@ -22555,6 +22605,7 @@
         "Form.flaechen",
         "Form.nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "Schwelle",
         "Schwelle.kraft",
         "Schwelle.lage_schreiben"
@@ -22571,6 +22622,7 @@
         "Form.fugenbreite",
         "Form.nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "SchwelleAufBeton",
         "SchwelleAufBeton.fuss",
         "SchwelleAufBeton.form_schreiben"
@@ -22600,6 +22652,7 @@
         "Form._am_tragenden",
         "Form.nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "Form.bausteine",
         "Form.wirkung",
         "Stirnplatte",
@@ -22617,7 +22670,9 @@
       "stichworte": [
         "bild",
         "_reihen_z",
-        "tragendes_von_der_seite"
+        "tragendes_von_der_seite",
+        "auflage_im_raum",
+        "raum"
       ]
     },
     {
@@ -22640,6 +22695,7 @@
         "Form.nicht_geprueft",
         "Form.auch_nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "Stuetzenfuss",
         "Stuetzenfuss.pressung",
         "Stuetzenfuss.fuellen",
@@ -22659,11 +22715,13 @@
         "bild",
         "_in_v",
         "_beton_x",
+        "_tief",
         "ansicht",
         "_naehte",
         "_moertel",
         "grundriss",
-        "_wirksam"
+        "_wirksam",
+        "raum"
       ]
     },
     {
@@ -22675,6 +22733,7 @@
         "Druckweg",
         "Form",
         "Form.zeichnung",
+        "Form.raumbild",
         "Form.nicht_geprueft",
         "Stuetzenstoss",
         "Stuetzenstoss.nachweise",
@@ -22720,6 +22779,7 @@
         "Form.pruefen",
         "Form.nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "Strebenversatz",
         "Strebenversatz.kraft",
         "Strebenversatz.lage_schreiben"
@@ -22749,6 +22809,7 @@
         "Form.schwerpunkte",
         "Form.bausteine",
         "Form.zeichnung",
+        "Form.raumbild",
         "Vollgewindeanschluss",
         "Vollgewindeanschluss.beiwerte_anmelden",
         "Vollgewindeanschluss.nachweise",
@@ -22784,6 +22845,7 @@
         "Form._am_tragenden",
         "Form.nicht_geprueft",
         "Form.zeichnung",
+        "Form.raumbild",
         "Form.bausteine",
         "Form.wirkung",
         "Winkelanschluss",
@@ -22799,7 +22861,8 @@
       "kurz": "Ansicht und Schnitt eines Winkelanschlusses.",
       "stichworte": [
         "bild",
-        "_ende"
+        "_ende",
+        "raum"
       ]
     },
     {
@@ -22817,6 +22880,7 @@
         "Form.nicht_geprueft",
         "Form.bausteine",
         "Form.zeichnung",
+        "Form.raumbild",
         "Winkelverbinder",
         "Winkelverbinder.kraefte",
         "Winkelverbinder.fuellen",
@@ -23646,6 +23710,27 @@
         "Fugendruck.an_schrauben",
         "SchraegQuerzug",
         "SchraegQuerzug.an_schrauben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.raumbild",
+      "pfad": "Python/opencivil.verbindungen.raumbild.md",
+      "art": "modul",
+      "kurz": "woraus die drehbare Ansicht einer Verbindung besteht.",
+      "stichworte": [
+        "rechteck",
+        "zwischen",
+        "Raumbild",
+        "Raumbild.quer",
+        "Raumbild.laengs",
+        "Raumbild.hoch",
+        "Raumbild.quader",
+        "Raumbild.stift",
+        "Raumbild.schraube",
+        "Raumbild.nagel",
+        "Raumbild.naht",
+        "Raumbild.als_liste",
+        "Raumbild.aufrecht"
       ]
     },
     {

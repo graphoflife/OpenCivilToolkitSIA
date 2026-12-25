@@ -1,5 +1,5 @@
 ---
-erzeugt: a1fba254addc
+erzeugt: 27f03ac31283
 art: modul
 tags: [modul]
 ---
@@ -47,6 +47,14 @@ def _beton_x(f: 'Form') -> float
 
 Wie weit der Beton im Bild neben die Achse reicht, in der Richtung von V.
 
+### _tief
+
+```python
+def _tief(f: 'Form') -> float
+```
+
+Wie tief der Beton im Bild unter die Fuge reicht.
+
 ### ansicht
 
 ```python
@@ -83,11 +91,18 @@ def _wirksam(f: 'Form') -> List[List[Punkt]]
 
 Der Umriss der wirksamen Fläche, ein breites I.
 
+### raum
+
+```python
+def raum(f: 'Form') -> Raumbild
+```
+
 
 ## Braucht
 
 - [[opencivil.core.sprache]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

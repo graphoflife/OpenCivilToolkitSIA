@@ -1,5 +1,5 @@
 ---
-erzeugt: afd84dae8e48
+erzeugt: 9cbe59cb86da
 art: modul
 tags: [modul]
 ---
@@ -31,6 +31,14 @@ def reihen(von: float, bis: float) -> List[float]
 
 Nagelreihen dazwischen, die äusserste an beiden Enden.
 
+### _winkel
+
+```python
+def _winkel(f: 'Winkelform') -> Tuple[float, float, List[float]]
+```
+
+Wie weit die Schenkel eines Winkels reichen, seine halbe Breite und die Höhe der Nagelreihen, mm.
+
 ### winkelverbinder
 
 ```python
@@ -47,9 +55,22 @@ def balkenschuh(f: 'Form') -> List[Sicht]
 
 Die Ansicht und darunter die Fuge.
 
+### winkel_im_raum
+
+```python
+def winkel_im_raum(f: 'Winkelform') -> Raumbild
+```
+
+### schuh_im_raum
+
+```python
+def schuh_im_raum(f: 'Form') -> Raumbild
+```
+
 
 ## Konstanten
 
+- `NAGELLAENGE = 40.0` – So lang sind die Nägel eines Schuhs im räumlichen Bild, mm.
 - `UEBERSTAND = 80.0` – So weit ist ein Holz neben dem Teil weitergezeichnet, mm.
 
 ## Braucht
@@ -57,6 +78,7 @@ Die Ansicht und darunter die Fuge.
 - [[opencivil.core.sprache]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
 - [[opencivil.verbindungen.arten.winkelverbinder]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

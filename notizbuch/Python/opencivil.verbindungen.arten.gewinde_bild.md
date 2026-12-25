@@ -1,5 +1,5 @@
 ---
-erzeugt: b8e79f9767f0
+erzeugt: e6066ebb2882
 art: modul
 tags: [modul]
 ---
@@ -30,6 +30,20 @@ def bild(f: 'Form') -> List[Sicht]
 
 Die Ansicht und darunter die Fuge.
 
+### _haupt
+
+```python
+def _haupt(f: 'Form') -> Tuple[float, float]
+```
+
+Die Unter- und die Oberkante des Hauptträgers.
+
+### raum
+
+```python
+def raum(f: 'Form') -> Raumbild
+```
+
 
 ## Konstanten
 
@@ -39,6 +53,7 @@ Die Ansicht und darunter die Fuge.
 
 - [[opencivil.core.sprache]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

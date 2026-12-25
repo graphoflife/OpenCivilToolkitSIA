@@ -1,5 +1,5 @@
 ---
-erzeugt: 6784c8d39157
+erzeugt: d4c1196383db
 art: modul
 tags: [modul]
 ---
@@ -47,6 +47,20 @@ def tragendes_von_der_seite(s: Sicht, anschluss: Auflage, tragend: Profil, traeg
 
 Das tragende Bauteil in der Ansicht: der Hauptträger geschnitten, die Stütze von der Seite.
 
+### auflage_im_raum
+
+```python
+def auflage_im_raum(r: Raumbild, anschluss: Auflage, tragend: Profil, traeger: Traegerende) -> None
+```
+
+Dasselbe tragende Bauteil im Raum.
+
+### raum
+
+```python
+def raum(f: 'Form') -> Raumbild
+```
+
 
 ## Konstanten
 
@@ -60,6 +74,7 @@ Das tragende Bauteil in der Ansicht: der Hauptträger geschnitten, die Stütze v
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

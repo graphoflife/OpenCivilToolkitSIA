@@ -182,4 +182,18 @@ SAETZE: Dict[str, str] = {
     "Das Holz, das oben liegt": "[Holz:Il] posato sopra",
     "Wie viele Winkel das obere Holz halten":
         "Quanti [Winkelverbinder:pl] trattengono [Holz:il] superiore",
+    "3D-Ansicht": "[Ansicht:Sg] 3D",
+    "Schräg": "Obliqua",
+    "Von oben": "Dall’alto",
+    "Von vorn": "Di fronte",
+    "Von der Seite": "Di lato",
+    "Deckend": "Opaco",
+    "Durchsichtig": "Trasparente",
+    "Durch die verbundenen Teile hindurch sehen": "Vedere attraverso le parti collegate",
+    "Aus welcher Richtung man blickt": "Da dove si guarda",
+    "Dieser Browser kann das Bild nicht drehen: ihm fehlt WebGL.":
+        "Questo browser non può girare l’immagine: gli manca WebGL.",
+    "3D-Ansicht der Verbindung {name}": "[Ansicht:Sg] 3D del collegamento {name}",
+    "Im Bild ziehen dreht, auch mit den Pfeiltasten.":
+        "Trascinare l’immagine per girarla, anche con la tastiera.",
 }

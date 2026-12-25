@@ -1,5 +1,5 @@
 ---
-erzeugt: 0f2b15488806
+erzeugt: dcb7a36e6972
 art: modul
 tags: [modul]
 ---
@@ -35,6 +35,28 @@ def _achsen(f: 'Form') -> List[float]
 
 Wo in der Dicke eine Lage steht, mm.
 
+### _koerper
+
+```python
+def _koerper(f: 'Form') -> Tuple[float, float, float]
+```
+
+Wie hoch der Beton über der Fuge gezeichnet ist, wie tief darunter und wie weit unten neben der Mitte, mm.
+
+### _reihe
+
+```python
+def _reihe(f: 'Form') -> List[float]
+```
+
+Wo im Streifen b die Stäbe einer Lage stehen, mm.
+
+### raum
+
+```python
+def raum(f: 'Form') -> Raumbild
+```
+
 
 ## Konstanten
 
@@ -46,6 +68,7 @@ Wo in der Dicke eine Lage steht, mm.
 - [[opencivil.core.sprache]]
 - [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.fuge]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

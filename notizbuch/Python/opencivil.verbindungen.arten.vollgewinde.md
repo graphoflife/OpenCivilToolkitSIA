@@ -1,5 +1,5 @@
 ---
-erzeugt: 002576747251
+erzeugt: cacf2d6f0166
 art: modul
 tags: [modul]
 ---
@@ -199,6 +199,12 @@ def bausteine(self) -> Schraubenanschluss
 def zeichnung(self) -> List[Sicht]
 ```
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### Vollgewindeanschluss
 
 ```python
@@ -269,6 +275,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.vollgewinde]]
 - [[opencivil.verbindungen.nachweise_vollgewinde]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

@@ -43,6 +43,7 @@ from opencivil.verbindungen.einspannung import Einspannung, Einspannwirkung, dru
 from opencivil.verbindungen.mittel import anker
 from opencivil.verbindungen.mittel.anker import Ankerreihe, Verankerung
 from opencivil.verbindungen.mittel.schraube import TABELLE_17, Festigkeitsklasse, Schraubengroesse
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 
@@ -189,6 +190,9 @@ class Form(stuetzenfuss.Form):
 
     def zeichnung(self) -> List[Sicht]:
         return einspannung_bild.bild(self)
+
+    def raumbild(self) -> Raumbild:
+        return einspannung_bild.raum(self)
 
 
 # ===========================================================================

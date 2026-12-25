@@ -16,12 +16,14 @@ Mitte seines Stegs.
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING, List
+from typing import TYPE_CHECKING, List, Tuple
 
 from opencivil.core.sprache import T
+from opencivil.verbindungen.raumbild import KOPF, KOPFDICKE, Raumbild, zwischen
 from opencivil.verbindungen.zeichnung import Mass, Punkt, Rolle, Sicht, umriss
 
 if TYPE_CHECKING:
+    from opencivil.stahlprofile.tabelle import Profil
     from opencivil.verbindungen.arten.fahnenblech import Form
     from opencivil.verbindungen.arten.traegerende import Traegerende
 
@@ -30,9 +32,6 @@ ECKRADIUS = 10.0
 
 #: Wie weit der Träger über das Blech hinaus und das tragende Bauteil über den Träger steht, mm.
 UEBERSTAND = 70.0
-
-#: Kopf und Mutter einer Schraube, als Teile ihres Durchmessers: Breite und Dicke, nur fürs Bild.
-KOPF, KOPFDICKE = 1.6, 0.7
 
 
 def bild(f: "Form") -> List[Sicht]:
@@ -157,3 +156,56 @@ def _schnitt(f: "Form") -> Sicht:
             s.rechteck(Rolle.SCHRAUBE, (x - KOPF * d / 2.0, x + KOPF * d / 2.0),
                        (y, y + KOPFDICKE * d))
     return s
+
+
+def traeger_im_raum(r: Raumbild, traeger: "Traegerende", x: float, ende: float) -> None:
+    """Der Träger ab ``x``, mit seiner Ausklinkung, mm."""
+    mm = 1e3
+    form, halb = umriss(traeger.profil.name, 0.0, 0.0), traeger.h * mm / 2.0
+    if traeger.ausgeklinkt:
+        bis = x + traeger.laenge * mm
+        r.laengs(Rolle.TRAEGER, zwischen(form, -halb + (traeger.unten or 0.0) * mm,
+                                         halb - (traeger.oben or 0.0) * mm), (x, bis))
+        x = bis
+    r.laengs(Rolle.TRAEGER, form, (x, ende))
+
+
+def tragendes_im_raum(r: Raumbild, tragend: "Profil", lage: Tuple[bool, bool], hoch: float, breit: float,
+                      mitte: float) -> None:
+    """
+    Woran der Träger hängt, mit seiner Fläche bei null. ``lage``: ob es eine
+    Stütze ist und ob ihr Flansch zum Träger zeigt. Ein Hauptträger hat seine
+    Achse auf der Höhe ``mitte``.
+    """
+    stuetze, flansch = lage
+    m = tragend.masse
+    if not stuetze:
+        r.quer(Rolle.TRAGEND, umriss(tragend.name, -m["t_w"] / 2.0, mitte), (-breit, breit))
+    elif flansch:
+        r.hoch(Rolle.TRAGEND, umriss(tragend.name, -m["h"] / 2.0, 0.0, 90), (-hoch, hoch))
+    else:
+        r.hoch(Rolle.TRAGEND, umriss(tragend.name, -m["t_w"] / 2.0, 0.0), (-hoch, hoch))
+
+
+def raum(f: "Form") -> Raumbild:
+    from opencivil.verbindungen.arten.fahnenblech import Anschluss
+
+    mm, r = 1e3, Raumbild()
+    h, g, ende, w = f.h * mm, f.g * mm, _ende(f), f.t_w * mm / 2.0
+    oben = h / 2.0 - f.oben * mm
+    unten = oben - f.h_p * mm
+    mitte = (oben + unten) / 2.0
+    tragendes_im_raum(r, f.tragend, (f.anschluss is not Anschluss.TRAEGERSTEG,
+                                     f.anschluss is Anschluss.STUETZENFLANSCH),
+                      h / 2.0 + UEBERSTAND, f.traeger.masse["b"] / 2.0 + UEBERSTAND,
+                      (h - f.tragend.masse["h"]) / 2.0 if f.ende.ausgeklinkt else mitte)
+    traeger_im_raum(r, f.ende, g, ende)
+    vorn, hinten = -w - f.t * mm, -w
+    r.quader(Rolle.BLECH, (0.0, f.b_p * mm), (vorn, hinten), (unten, oben))
+    schenkel = f.a * mm * math.sqrt(2.0)
+    for y, dy in ((vorn, -schenkel), (hinten, schenkel)):
+        r.naht((0.0, y, unten), (0.0, 0.0, oben - unten), (schenkel, 0.0, 0.0), (0.0, dy, 0.0))
+    for x, z in f.bild.punkte():
+        ort = ((f.z + x) * mm, mitte + z * mm)
+        r.schraube((ort[0], vorn, ort[1]), (ort[0], w, ort[1]), f.schraube.d * mm)
+    return r

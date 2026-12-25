@@ -1,5 +1,5 @@
 ---
-erzeugt: 314093db4aac
+erzeugt: 16ce651a98e9
 art: modul
 tags: [modul]
 ---
@@ -100,6 +100,12 @@ def bausteine(self, wert: Datenblattwert, quelle: str) -> Formteilanschluss
 def zeichnung(self) -> List[Sicht]
 ```
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### Balkenschuh
 
 ```python
@@ -166,6 +172,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.mittel.formteil]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_formteil]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

@@ -31,6 +31,7 @@ from opencivil.verbindungen.fuss import ueberstand
 from opencivil.verbindungen.holzfuss import Halt, Holzfuss
 from opencivil.verbindungen.mittel import unterlage
 from opencivil.verbindungen.mittel.unterlage import TOLERANZ
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 
@@ -121,6 +122,9 @@ class Form(Fugenform):
 
     def zeichnung(self) -> List[Sicht]:
         return holz_beton_bild.stuetze(self)
+
+    def raumbild(self) -> Raumbild:
+        return holz_beton_bild.stuetze_im_raum(self)
 
 
 class Holzstuetze(Holzfussverbindung):

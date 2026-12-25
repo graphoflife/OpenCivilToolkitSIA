@@ -42,6 +42,7 @@ from opencivil.verbindungen.mittel.formteil import (
 )
 from opencivil.verbindungen.nachweise import NICHTS
 from opencivil.verbindungen.nachweise_formteil import NACHWEISE
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 AUF = Richtung("R_auf", ("V_Ed", "V_{Ed}"), T("Was ein Winkel gegen Abheben hält"),
@@ -146,6 +147,9 @@ class Form:
 
     def zeichnung(self) -> List[Sicht]:
         return formteil_bild.winkelverbinder(self)
+
+    def raumbild(self) -> Raumbild:
+        return formteil_bild.winkel_im_raum(self)
 
 
 class Winkelverbinder(ImHolz):

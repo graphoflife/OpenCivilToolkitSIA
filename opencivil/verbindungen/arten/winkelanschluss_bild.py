@@ -18,10 +18,11 @@ from typing import TYPE_CHECKING, List
 
 from opencivil.core.sprache import T
 from opencivil.verbindungen.arten.fahnenblech_bild import (
-    KOPF, KOPFDICKE, UEBERSTAND, traeger_von_der_seite,
+    KOPF, KOPFDICKE, UEBERSTAND, traeger_im_raum, traeger_von_der_seite,
 )
-from opencivil.verbindungen.arten.stirnplatte_bild import tragendes_von_der_seite
+from opencivil.verbindungen.arten.stirnplatte_bild import auflage_im_raum, tragendes_von_der_seite
 from opencivil.verbindungen.arten.auflage import Auflage
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht, umriss
 
 if TYPE_CHECKING:
@@ -111,3 +112,22 @@ def _schnitt(f: "Form") -> Sicht:
     s.masse += [Mass("w_2", -w - f.w_2 * mm, -w, True, 0, klein.get("w_2")),
                 Mass("e_A", aussen, -w - f.w_2 * mm, True, 0, klein.get("e_A"))]
     return s
+
+
+def raum(f: "Form") -> Raumbild:
+    mm, r = 1e3, Raumbild()
+    w, dicke, d = f.ende.t_w * mm / 2.0, f.t * mm, f.schraube.d * mm
+    oben = (f.ende.h / 2.0 - f.oben) * mm
+    unten, hinten = oben - f.h_W * mm, -f.anschluss.dicke(f.tragend) * mm
+    auflage_im_raum(r, f.anschluss, f.tragend, f.ende)
+    traeger_im_raum(r, f.ende, f.g * mm, _ende(f))
+    seiten = (-1.0, 1.0)[:f.anzahl]
+    for seite in seiten:
+        r.hoch(Rolle.BLECH, [(y if f.lang else x, seite * (w + (x if f.lang else y)))
+                             for x, y in f.winkel.umriss()], (unten, oben))
+    for z in (oben - (f.e_1 + i * f.bild.p_1) * mm for i in range(f.bild.reihen)):
+        r.schraube((f.w_1 * mm, -w - dicke, z), (f.w_1 * mm, w + (dicke if f.anzahl == 2 else 0.0), z), d)
+        for seite in seiten:
+            y = seite * (w + f.w_2 * mm)
+            r.schraube((hinten, y, z), (dicke, y, z), d)
+    return r

@@ -32,6 +32,7 @@ from opencivil.verbindungen.arten import fuge_bild
 from opencivil.verbindungen.arten.druck import TOLERANZ, feld_mm
 from opencivil.verbindungen.bauteil import Verbindung, Verbindungsbefund
 from opencivil.verbindungen.fuge import K_F, Fuge, Stabende, Stablage, Staebe, gleichgewicht
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 REFERENZ_FLAECHE = "SIA 262:2025, 4.3.4.2"
@@ -108,6 +109,9 @@ class Form:
 
     def zeichnung(self) -> List[Sicht]:
         return fuge_bild.bild(self)
+
+    def raumbild(self) -> Raumbild:
+        return fuge_bild.raum(self)
 
 
 class Betonverbindung(Verbindung):

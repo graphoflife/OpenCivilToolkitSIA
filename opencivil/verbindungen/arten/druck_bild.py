@@ -16,7 +16,8 @@ import math
 from typing import TYPE_CHECKING, List, Tuple
 
 from opencivil.core.sprache import T
-from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht
+from opencivil.verbindungen.raumbild import Raumbild, Spanne
+from opencivil.verbindungen.zeichnung import Mass, Punkt, Rolle, Sicht
 
 if TYPE_CHECKING:
     from opencivil.verbindungen.arten import holzauflager, schwelle as _schwelle, versatz as _versatz
@@ -52,10 +53,21 @@ def schwelle(f: "_schwelle.Form") -> List[Sicht]:
     return [ansicht, schnitt]
 
 
+def _traeger(f: "holzauflager.Form") -> List[Punkt]:
+    """Der Träger von der Seite, mit seiner Ausklinkung."""
+    h, l, ue, dh, s = (x * 1e3 for x in (f.h, f.l, f.ue, f.dh, f.s))
+    ende, ecke = l + s + WEITER * h, l + s
+    if f.kerbe is None:
+        return [(-ue, 0.0), (ende, 0.0), (ende, h), (-ue, h)]
+    if f.kerbe.unten:
+        return [(-ue, 0.0), (ecke, 0.0), (ecke, -dh), (ende, -dh), (ende, h - dh), (-ue, h - dh)]
+    return [(-ue, 0.0), (ende, 0.0), (ende, h), (ecke, h), (ecke, h - dh), (-ue, h - dh)]
+
+
 def auflager(f: "holzauflager.Form") -> List[Sicht]:
     mm = 1e3
     b, h, l, ue, dh, s = (x * mm for x in (f.b, f.h, f.l, f.ue, f.dh, f.s))
-    ende, ecke, kerbe = l + s + WEITER * h, l + s, f.kerbe
+    ecke, kerbe = l + s, f.kerbe
     unterzug = f.b_S is None
     tief = f.h_2 * mm if unterzug else WEITER * h
     # Mit einer Ausklinkung unten hängt der Rest des Trägers unter die Fuge.
@@ -66,13 +78,7 @@ def auflager(f: "holzauflager.Form") -> List[Sicht]:
     # Der Unterzug darf breiter sein als das Auflager: der Rest steht unter dem Überstand vor.
     breit = f.b_2 * mm if unterzug else l
     ansicht.rechteck(Rolle.LASCHE, (l - breit, l), (-tief, 0.0))
-    if kerbe is None:
-        umriss = [(-ue, 0.0), (ende, 0.0), (ende, h), (-ue, h)]
-    elif kerbe.unten:
-        umriss = [(-ue, 0.0), (ecke, 0.0), (ecke, unten), (ende, unten), (ende, oben), (-ue, oben)]
-    else:
-        umriss = [(-ue, 0.0), (ende, 0.0), (ende, h), (ecke, h), (ecke, h - dh), (-ue, h - dh)]
-    ansicht.flaeche(Rolle.HOLZ, umriss)
+    ansicht.flaeche(Rolle.HOLZ, _traeger(f))
     _fuge(ansicht, 0.0, l)
     # ü und s sind kurz: eine Reihe tiefer liegen ihre Zahlen nicht auf der von l.
     ansicht.masse = [Mass("h", unten, oben, True, 1 if kerbe else 0),
@@ -109,21 +115,29 @@ def _stirn(s: Sicht, von: Tuple[float, float], bis: Tuple[float, float]) -> None
                               for (x, y), v in ((von, 1), (bis, 1), (bis, -1), (von, -1))])
 
 
+def _einschnitt(f: "_versatz.Form") -> Tuple[List[Punkt], List[Punkt]]:
+    """Der Rand des Einschnitts von vorn nach hinten, und die ganze Strebe von der Seite."""
+    mm, v, beta = 1e3, f.bausteine(), f.beta
+    e = v.e * mm
+    unten = [(0.0, 0.0), (v.t_1 * math.tan(beta / 2.0) * mm, -v.t_1 * mm)]
+    if v.t_2 is not None:
+        unten += [(e / 2.0, 0.0), (v.hinten * mm, -v.t_2 * mm)]
+    unten.append((e, 0.0))
+    dy = WEITER * f.h * mm
+    dx = dy / math.tan(beta)
+    return unten, [*unten, (e + dx, dy), (dx, dy)]
+
+
 def versatz(f: "_versatz.Form") -> List[Sicht]:
     """Der Einschnitt beginnt bei null, die Oberkante des Gurts liegt auf null."""
     mm, v = 1e3, f.bausteine()
     b, b_2, h, a_v, e, beta = f.b * mm, f.b_2 * mm, f.h * mm, f.a_v * mm, v.e * mm, f.beta
-    vorn = (v.t_1 * math.tan(beta / 2.0) * mm, -v.t_1 * mm)
-    unten = [(0.0, 0.0), vorn]
-    if v.t_2 is not None:
-        unten += [(e / 2.0, 0.0), (v.hinten * mm, -v.t_2 * mm)]
-    unten.append((e, 0.0))
-    lang = WEITER * h / math.sin(beta)
-    dx, dy = lang * math.cos(beta), lang * math.sin(beta)
+    unten, strebe = _einschnitt(f)
+    dx, dy = strebe[-1]
 
     ansicht = Sicht(T("Ansicht"))
     ansicht.rechteck(Rolle.LASCHE, (-a_v, e + WEITER * h), (-h, 0.0))
-    ansicht.flaeche(Rolle.HOLZ, [*unten, (e + dx, dy), (dx, dy)])
+    ansicht.flaeche(Rolle.HOLZ, strebe)
     for i in range(0, len(unten) - 1, 2):
         _stirn(ansicht, unten[i], unten[i + 1])
     ansicht.linie(Rolle.ACHSE, (-a_v, -h / 2.0), (e + WEITER * h, -h / 2.0))
@@ -141,3 +155,44 @@ def versatz(f: "_versatz.Form") -> List[Sicht]:
     schnitt.rechteck(Rolle.HOLZ, (-b / 2.0, b / 2.0), (-v.tiefst * mm, dy))
     schnitt.masse = [Mass("b_2", -b_2 / 2.0, b_2 / 2.0, False), Mass("b", -b / 2.0, b / 2.0, False, 1)]
     return [ansicht, schnitt]
+
+
+def _druckt(r: Raumbild, x: Spanne, y: Spanne) -> None:
+    """Die Fläche, die drückt, so weit vor dem Holz, dass man sie sieht."""
+    r.quader(Rolle.WIRKSAM, (x[0] - 1.0, x[1] + 1.0), (y[0] - 1.0, y[1] + 1.0), (-FUGE / 2.0, FUGE / 2.0))
+
+
+def schwelle_im_raum(f: "_schwelle.Form") -> Raumbild:
+    mm, r = 1e3, Raumbild()
+    b, h, b_2, b_K = (x * mm / 2.0 for x in (f.b, f.h, f.b_2, f.b_K))
+    r.quader(Rolle.LASCHE, (-h - f.v_l * mm, h + f.v_r * mm), (-b_2, b_2), (-f.h_2 * mm, 0.0))
+    r.quader(Rolle.HOLZ, (-h, h), (-b, b), (0.0, WEITER * f.h * mm))
+    _druckt(r, (-h, h), (-b_K, b_K))
+    return r
+
+
+def auflager_im_raum(f: "holzauflager.Form") -> Raumbild:
+    mm, r = 1e3, Raumbild()
+    b, l, b_K = f.b * mm / 2.0, f.l * mm, f.b_K * mm / 2.0
+    r.quer(Rolle.HOLZ, _traeger(f), (-b, b))
+    if f.b_S is None:
+        r.quader(Rolle.LASCHE, (l - f.b_2 * mm, l), (-b - f.v_l * mm, b + f.v_r * mm), (-f.h_2 * mm, 0.0))
+    else:
+        r.quader(Rolle.LASCHE, (0.0, l), (-f.b_S * mm / 2.0, f.b_S * mm / 2.0), (-WEITER * f.h * mm, 0.0))
+    _druckt(r, (0.0, l), (-b_K, b_K))
+    return r
+
+
+def versatz_im_raum(f: "_versatz.Form") -> Raumbild:
+    mm, r = 1e3, Raumbild()
+    b, b_2, h, e = f.b * mm / 2.0, f.b_2 * mm / 2.0, f.h * mm, f.bausteine().e * mm
+    unten, strebe = _einschnitt(f)
+    von, bis = -f.a_v * mm, e + WEITER * h
+    r.quer(Rolle.HOLZ, strebe, (-b, b))
+    innen = min(b, b_2)
+    r.quer(Rolle.LASCHE, [(von, -h), (bis, -h), (bis, 0.0), *reversed(unten), (von, 0.0)], (-innen, innen))
+    if b_2 > b:
+        # Neben der Strebe ist der Gurt nicht eingeschnitten.
+        for seite in (-1.0, 1.0):
+            r.quader(Rolle.LASCHE, (von, bis), (seite * b, seite * b_2), (-h, 0.0))
+    return r

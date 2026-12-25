@@ -19,6 +19,7 @@ import math
 from typing import TYPE_CHECKING, Callable, List, Sequence
 
 from opencivil.core.sprache import T
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Mass, Punkt, Rolle, Sicht, umriss
 
 if TYPE_CHECKING:
@@ -45,6 +46,11 @@ def _beton_x(f: "Form") -> float:
     return min(beton / 2.0, platte / 2.0 + DANEBEN)
 
 
+def _tief(f: "Form") -> float:
+    """Wie tief der Beton im Bild unter die Fuge reicht."""
+    return min(f.H * 1e3, max(DARUNTER * 2.0, (f.h_n if f.knagge else 0.0) * 1e3 + DARUNTER))
+
+
 def ansicht(f: "Form") -> Sicht:
     mm = 1e3
     s = Sicht(T("Ansicht, in der Richtung von V"))
@@ -52,7 +58,7 @@ def ansicht(f: "Form") -> Sicht:
     x_b, x_p = _beton_x(f), _in_v(f, f.h_p, f.b_p)[0] * mm / 2.0
     x_s = _in_v(f, m["h"], m["b"])[0] / 2.0
     unten, oben = f.t_m * mm, (f.t_m + f.t) * mm
-    tief = min(f.H * mm, max(DARUNTER * 2.0, (f.h_n if f.knagge else 0.0) * mm + DARUNTER))
+    tief = _tief(f)
     s.rechteck(Rolle.BETON, (-x_b, x_b), (-tief, 0.0))
     if f.knagge is not None:
         k = f.knagge.masse
@@ -126,3 +132,26 @@ def _wirksam(f: "Form") -> List[List[Punkt]]:
     punkte = [*viertel, *((-x, y) for x, y in reversed(viertel[1:])),
               (-u, -v), (-u_s, -v), (-u_s, -v_s), (u_s, -v_s), (u_s, -v)]
     return [punkte if f.laengs else [(y, x) for x, y in punkte]]
+
+
+def raum(f: "Form") -> Raumbild:
+    mm, r = 1e3, Raumbild()
+    x_b, (x_p, y_p) = _beton_x(f), (v * mm / 2.0 for v in _in_v(f, f.h_p, f.b_p))
+    y_b = min(_in_v(f, f.L, f.B)[1] * mm / 2.0, y_p + DANEBEN)
+    unten, oben = f.t_m * mm, (f.t_m + f.t) * mm
+    r.quader(Rolle.BETON, (-x_b, x_b), (-y_b, y_b), (-_tief(f), 0.0))
+    r.quader(Rolle.MOERTEL, (-x_p, x_p), (-y_p, y_p), (0.0, unten))
+    r.quader(Rolle.BLECH, (-x_p, x_p), (-y_p, y_p), (unten, oben))
+    r.hoch(Rolle.TRAEGER, umriss(f.stuetze.name, 0.0, 0.0, 90 if f.laengs else 0), (oben, oben + HOCH))
+    profile = [(f.stuetze.masse, f.laengs, oben, f.a * mm)]
+    if f.knagge is not None:
+        r.hoch(Rolle.TRAGEND, umriss(f.knagge.name, 0.0, 0.0, 90), (-f.h_n * mm, unten))
+        profile.append((f.knagge.masse, True, unten, -f.a_K * mm))
+    for m, laengs, z, a in profile:
+        # Gezeichnet sind die Nähte aussen an den Flanschen.
+        schenkel, halb, breit = abs(a) * math.sqrt(2.0), m["h"] / 2.0, m["b"] / 2.0
+        for seite in (-1.0, 1.0):
+            naht = [(seite * halb, -breit), (0.0, 2.0 * breit), (seite * schenkel, 0.0)]
+            (x, y), (dx, dy), (sx, sy) = naht if laengs else [(q, p) for p, q in naht]
+            r.naht((x, y, z), (dx, dy, 0.0), (sx, sy, 0.0), (0.0, 0.0, math.copysign(schenkel, a)))
+    return r

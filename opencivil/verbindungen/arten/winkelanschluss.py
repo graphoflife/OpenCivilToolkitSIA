@@ -65,6 +65,7 @@ from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild
 from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse, klemmhinweis,
 )
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 
@@ -300,6 +301,9 @@ class Form:
     def zeichnung(self) -> List[Sicht]:
         """Ansicht und Schnitt."""
         return winkelanschluss_bild.bild(self)
+
+    def raumbild(self) -> Raumbild:
+        return winkelanschluss_bild.raum(self)
 
     # -- Für die Nachweise --------------------------------------------------
 

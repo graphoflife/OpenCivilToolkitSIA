@@ -1,5 +1,5 @@
 ---
-erzeugt: 1b0f6afd8e57
+erzeugt: 9caad6efc5cf
 art: modul
 tags: [modul]
 ---
@@ -281,6 +281,12 @@ def zeichnung(self) -> List[Sicht]
 
 Ansicht und Schnitt.
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 #### Form.bausteine
 
 ```python
@@ -369,6 +375,7 @@ Wo die Kraft liegt, wie breit das Blech trägt, und was an der Naht ankommt.
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

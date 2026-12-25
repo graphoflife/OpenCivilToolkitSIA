@@ -1,5 +1,5 @@
 ---
-erzeugt: d11f133af95f
+erzeugt: fef7866770dc
 art: modul
 tags: [modul]
 ---
@@ -88,6 +88,12 @@ def nicht_geprueft(self) -> Sequence[str]
 def zeichnung(self) -> List[Sicht]
 ```
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### Holzstuetze
 
 ```python
@@ -147,6 +153,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.fuss]]
 - [[opencivil.verbindungen.holzfuss]]
 - [[opencivil.verbindungen.mittel.unterlage]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

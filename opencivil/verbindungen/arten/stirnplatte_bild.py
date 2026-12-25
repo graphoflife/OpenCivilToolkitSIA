@@ -21,10 +21,11 @@ from typing import TYPE_CHECKING, List
 from opencivil.core.sprache import T
 from opencivil.stahlprofile.tabelle import Profil
 from opencivil.verbindungen.arten.fahnenblech_bild import (
-    KOPF, KOPFDICKE, UEBERSTAND, traeger_von_der_seite,
+    KOPF, KOPFDICKE, UEBERSTAND, traeger_im_raum, traeger_von_der_seite, tragendes_im_raum,
 )
 from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.traegerende import Traegerende
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht, umriss
 
 if TYPE_CHECKING:
@@ -112,3 +113,28 @@ def _platte(f: "Form") -> Sicht:
                 Mass("p_1", reihen[0], reihen[1], True, 0, klein.get("p_1")),
                 Mass("h_p", unten, oben, True, 1)]
     return s
+
+
+def auflage_im_raum(r: Raumbild, anschluss: Auflage, tragend: Profil, traeger: Traegerende) -> None:
+    """Dasselbe tragende Bauteil im Raum."""
+    h = traeger.h * 1e3
+    tragendes_im_raum(r, tragend, (anschluss is not Auflage.TRAEGERSTEG, anschluss is Auflage.STUETZENFLANSCH),
+                      h / 2.0 + UEBERSTAND, traeger.profil.masse["b"] / 2.0 + UEBERSTAND,
+                      (h - tragend.masse["h"]) / 2.0 if traeger.ausgeklinkt else 0.0)
+
+
+def raum(f: "Form") -> Raumbild:
+    mm, r = 1e3, Raumbild()
+    t, w = f.t * mm, f.t_w * mm / 2.0
+    oben = (f.h / 2.0 - f.oben) * mm
+    unten, halb = oben - f.h_p * mm, f.b_p * mm / 2.0
+    auflage_im_raum(r, f.anschluss, f.tragend, f.ende)
+    traeger_im_raum(r, f.ende, t, max(TRAEGERSTUECK, t + f.ende.laenge * mm + UEBERSTAND))
+    r.quader(Rolle.BLECH, (0.0, t), (-halb, halb), (unten, oben))
+    schenkel = f.a * mm * math.sqrt(2.0)
+    for seite in (-1.0, 1.0):
+        r.naht((t, seite * w, unten), (0.0, 0.0, oben - unten), (schenkel, 0.0, 0.0), (0.0, seite * schenkel, 0.0))
+        for z in _reihen_z(f):
+            y = seite * f.w * mm / 2.0
+            r.schraube((-f.t_an * mm, y, z), (t, y, z), f.schraube.d * mm)
+    return r

@@ -1,5 +1,5 @@
 ---
-erzeugt: 25b97e12cf24
+erzeugt: 2ad3dcb37085
 art: modul
 tags: [modul]
 ---
@@ -91,6 +91,12 @@ def zeichnung(self) -> List[Sicht]
 
 Ansicht und Schnitt der einen Seite.
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### Nagelstoss
 
 ```python
@@ -145,6 +151,7 @@ def annahme(self) -> str
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.nachweise_nagel]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

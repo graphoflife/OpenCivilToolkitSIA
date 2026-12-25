@@ -1,5 +1,5 @@
 ---
-erzeugt: acbebcb6e9a3
+erzeugt: 3af9b9bc6102
 art: modul
 tags: [modul]
 ---
@@ -72,6 +72,12 @@ def nicht_geprueft(self) -> Sequence[str]
 def zeichnung(self) -> List[Sicht]
 ```
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### Schwelle
 
 ```python
@@ -116,6 +122,7 @@ def lage_schreiben(self, f: Form, p: Protokoll) -> None
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.nachweise_druck]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

@@ -37,6 +37,7 @@ from opencivil.verbindungen.mittel.kerbe import Kerbe
 from opencivil.verbindungen.mittel.querdruck import Druckflaeche, Stirnflaeche, Verfahren
 from opencivil.verbindungen.nachweise import Verbindungsnachweis
 from opencivil.verbindungen.nachweise_druck import NACHWEISE, Kerbschub
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 
@@ -191,6 +192,9 @@ class Form(Druckform):
 
     def zeichnung(self) -> List[Sicht]:
         return druck_bild.auflager(self)
+
+    def raumbild(self) -> Raumbild:
+        return druck_bild.auflager_im_raum(self)
 
 
 class Holzauflager(Druckverbindung):

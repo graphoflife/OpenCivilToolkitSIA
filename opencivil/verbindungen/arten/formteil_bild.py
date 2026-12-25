@@ -15,9 +15,10 @@ Nebenträgers, an den Winkeln in der Mitte des oberen Holzes.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, List
+from typing import TYPE_CHECKING, List, Tuple
 
 from opencivil.core.sprache import T
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht
 
 if TYPE_CHECKING:
@@ -26,6 +27,9 @@ if TYPE_CHECKING:
 
 #: Angedeutet: Dicke und Tiefe des Schuhs, die Breite seiner Lappen, ein Nagel und der Abstand der Reihen, mm.
 BLECH, TIEFE, LAPPEN, NAGEL, REIHEN = 3.0, 80.0, 40.0, 4.0, 30.0
+
+#: So lang sind die Nägel eines Schuhs im räumlichen Bild, mm.
+NAGELLAENGE = 40.0
 
 #: So weit ist ein Holz neben dem Teil weitergezeichnet, mm.
 UEBERSTAND = 80.0
@@ -37,12 +41,18 @@ def reihen(von: float, bis: float) -> List[float]:
     return [von + (bis - von) * i / n for i in range(n + 1)] if n else [von]
 
 
+def _winkel(f: "Winkelform") -> Tuple[float, float, List[float]]:
+    """Wie weit die Schenkel eines Winkels reichen, seine halbe Breite und die Höhe der Nagelreihen, mm."""
+    z_o = f.z_o * 1e3
+    return (min(z_o + LAPPEN / 4.0, f.h * 1e3), min(LAPPEN, f.b_2 * 500.0),
+            reihen(min(LAPPEN / 2.0, z_o), z_o))
+
+
 def winkelverbinder(f: "Winkelform") -> List[Sicht]:
     """Die Ansicht des oberen Holzes, das untere im Schnitt, und darunter umgekehrt."""
     mm = 1e3
     b, b_2, h, unten = f.b * mm / 2.0, f.b_2 * mm / 2.0, f.h * mm, -f.h_2 * mm
-    hoch, breit = min(f.z_o * mm + LAPPEN / 4.0, h), min(LAPPEN, b_2)
-    naegel = reihen(min(LAPPEN / 2.0, f.z_o * mm), f.z_o * mm)
+    hoch, breit, naegel = _winkel(f)
 
     a = Sicht(T("Ansicht"))
     a.rechteck(Rolle.LASCHE, (-b_2, b_2), (unten, 0.0))
@@ -95,3 +105,40 @@ def balkenschuh(f: "Form") -> List[Sicht]:
             s.kreis(Rolle.SCHRAUBE, (y, z), NAGEL / 2.0)
     s.masse = [Mass("b", -b, b, False), Mass("z_u", 0.0, f.z_u * mm, True), Mass("z_o", 0.0, f.z_o * mm, True, 1)]
     return [a, s]
+
+
+def winkel_im_raum(f: "Winkelform") -> Raumbild:
+    mm, r = 1e3, Raumbild()
+    b, b_2, h, z_u = f.b * mm / 2.0, f.b_2 * mm / 2.0, f.h * mm, f.z_u * mm
+    hoch, breit, naegel = _winkel(f)
+    weit = b + hoch + UEBERSTAND
+    r.quader(Rolle.LASCHE, (-b_2, b_2), (-weit, weit), (-f.h_2 * mm, 0.0))
+    r.quader(Rolle.HOLZ, (-b_2 - UEBERSTAND, b_2 + UEBERSTAND), (-b, b), (0.0, h))
+    # Der einzelne Winkel sitzt vorn, wo ihn die Ansicht zeigt.
+    for seite in (-1.0, 1.0)[:f.n]:
+        r.quader(Rolle.BLECH, (-breit, breit), (seite * b, seite * (b + BLECH)), (0.0, hoch))
+        r.quader(Rolle.BLECH, (-breit, breit), (seite * (b + BLECH), seite * (b + hoch)), (0.0, BLECH))
+        for x in (-breit / 2.0, breit / 2.0):
+            for z in naegel:
+                r.nagel((x, seite * max(b - z_u, 0.0), z), (x, seite * (b + BLECH), z), NAGEL)
+            for y in (b + hoch * 0.4, b + hoch * 0.75):
+                r.nagel((x, seite * y, -z_u), (x, seite * y, BLECH), NAGEL)
+    return r
+
+
+def schuh_im_raum(f: "Form") -> Raumbild:
+    mm, r = 1e3, Raumbild()
+    b, h_S = f.b * mm / 2.0, f.h_S * mm
+    weit, lang = b + LAPPEN + UEBERSTAND, min(b, f.b_2 * mm, NAGELLAENGE)
+    r.quader(Rolle.LASCHE, (-f.b_2 * mm, 0.0), (-weit, weit), (-f.unten * mm, (f.h + f.o) * mm))
+    r.quader(Rolle.HOLZ, (0.0, TIEFE + UEBERSTAND), (-b, b), (0.0, f.h * mm))
+    r.quader(Rolle.BLECH, (0.0, TIEFE), (-b - BLECH, b + BLECH), (-BLECH, 0.0))
+    for seite in (-1.0, 1.0):
+        r.quader(Rolle.BLECH, (0.0, TIEFE), (seite * b, seite * (b + BLECH)), (0.0, h_S))
+        r.quader(Rolle.BLECH, (0.0, BLECH), (seite * (b + BLECH), seite * (b + LAPPEN)), (0.0, h_S))
+        for z in reihen(f.z_u * mm, f.z_o * mm):
+            for x in (TIEFE * 0.4, TIEFE * 0.75):
+                r.nagel((x, seite * (b - lang), z), (x, seite * (b + BLECH), z), NAGEL)
+            y = seite * (b + LAPPEN / 2.0)
+            r.nagel((-lang, y, z), (BLECH, y, z), NAGEL)
+    return r

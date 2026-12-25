@@ -51,6 +51,7 @@ from opencivil.verbindungen.fuss import (
 )
 from opencivil.verbindungen.mittel import kehlnaht, unterlage
 from opencivil.verbindungen.mittel.unterlage import TOLERANZ
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 REFERENZ_EINLEITUNG = "SIA 263:2013, 6.8.1.3"
@@ -256,6 +257,9 @@ class Form:
     def zeichnung(self) -> List[Sicht]:
         """Ansicht und Grundriss."""
         return stuetzenfuss_bild.bild(self)
+
+    def raumbild(self) -> Raumbild:
+        return stuetzenfuss_bild.raum(self)
 
 
 # ===========================================================================

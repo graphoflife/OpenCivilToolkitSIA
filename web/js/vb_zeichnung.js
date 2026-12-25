@@ -1,5 +1,5 @@
 /**
- * vb_zeichnung.js -- das Bild einer Verbindung: Ansicht und Schnitt.
+ * vb_zeichnung.js -- die Bilder einer Verbindung: Ansicht und Schnitt, und räumlich (vb_raum.js).
  *
  * Der Kern beschreibt jede Sicht mit Flächen, Kreisen und Linien, je mit
  * ihrer Rolle, und mit Massen, alles in mm
@@ -16,6 +16,7 @@ import {
   BREITE, bildflaeche, legende, linie, mass, text, vieleck, zahl, zeichenteile,
 } from './gb_skizze.js';
 import { t } from './sprache.js';
+import { raumansicht } from './vb_raum.js';
 import { eintragVon, zustand } from './zustand.js';
 
 const RAND = 16;
@@ -102,6 +103,7 @@ export function verbindungKarten(kennung) {
   if (!e || !d) return [];
   if (!d.sichten.length) return [karte(t('Ansicht und Schnitt'), meldungshinweise(d.meldungen))];
   const svg = bild(e.name, d.sichten);
+  const raum = raumansicht(e.name, d.koerper);
   return [
     karte(t('Ansicht und Schnitt'), [
       ...meldungshinweise(d.meldungen),
@@ -112,5 +114,7 @@ export function verbindungKarten(kennung) {
         el('ul', {}, d.nicht_geprueft.map((satz) => el('li', { text: satz }))),
       ]),
     ], { bild: svg, klasse: 'ist-breit' }),
+    karte(t('3D-Ansicht'), [...meldungshinweise(d.meldungen), raum, legende(d.legende)],
+      { bild: raum, klasse: 'ist-breit' }),
   ];
 }

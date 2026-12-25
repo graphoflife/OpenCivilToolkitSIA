@@ -12,7 +12,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, List
 
+from opencivil.verbindungen.arten import stuetzenfuss_bild
 from opencivil.verbindungen.arten.stuetzenfuss_bild import ansicht, grundriss
+from opencivil.verbindungen.raumbild import UEBER_ECK, Raumbild
 from opencivil.verbindungen.zeichnung import Mass, Punkt, Rolle, Sicht
 
 if TYPE_CHECKING:
@@ -49,3 +51,14 @@ def _streifen(f: "Form") -> List[List[Punkt]]:
     a, mm = f.aufstand(f.c), 1e3
     innen, aussen, v = a.l_s / 2.0 * mm, (a.l_s / 2.0 + a.d_f) * mm, a.b_f / 2.0 * mm
     return [[(s * innen, -v), (s * aussen, -v), (s * aussen, v), (s * innen, v)] for s in (-1.0, 1.0)]
+
+
+def raum(f: "Form") -> Raumbild:
+    a, mm = f.anker, 1e3
+    d, oben, r = a.d * mm, (f.t_m + f.t) * mm, stuetzenfuss_bild.raum(f)
+    tief = min(p[2] for k in r.koerper for p in k.get("grund", []))
+    for x in (-f.z_t * mm, f.z_t * mm):
+        for y in ((i * a.p - a.breite / 2.0) * mm for i in range(a.n)):
+            r.stift((x, y, tief), (x, y, oben + 1.5 * d), d)
+            r.stift((x, y, oben), (x, y, oben + MUTTERHOEHE * d), MUTTER * d * UEBER_ECK, 6)
+    return r

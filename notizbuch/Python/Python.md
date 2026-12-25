@@ -1,5 +1,5 @@
 ---
-erzeugt: 7f1c421df56d
+erzeugt: e119c056ee78
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -589,6 +589,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.nachweise_stoss]] – was ein Stoss mit Laschen neben Schrauben und Löchern braucht.
     - [[opencivil.verbindungen.nachweise_versatz]] – die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).
     - [[opencivil.verbindungen.nachweise_vollgewinde]] – die Nachweise an schrägen Vollgewindeschrauben.
+    - [[opencivil.verbindungen.raumbild]] – woraus die drehbare Ansicht einer Verbindung besteht.
     - [[opencivil.verbindungen.stoss]] – woraus der Stoss eines I-Profils mit Laschen für seine Nachweise besteht.
     - [[opencivil.verbindungen.uebersicht]] – was über der Nachweistabelle einer Verbindung steht.
     - [[opencivil.verbindungen.zeichnung]] – woraus das Bild einer Verbindung besteht.

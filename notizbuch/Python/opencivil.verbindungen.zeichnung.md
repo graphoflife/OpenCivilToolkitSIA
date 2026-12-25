@@ -1,5 +1,5 @@
 ---
-erzeugt: 3b45c16da5ee
+erzeugt: 7911f77f461b
 art: modul
 tags: [modul]
 ---
@@ -177,3 +177,4 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.arten.winkelanschluss_bild]]
 - [[opencivil.verbindungen.arten.winkelverbinder]]
+- [[opencivil.verbindungen.raumbild]]

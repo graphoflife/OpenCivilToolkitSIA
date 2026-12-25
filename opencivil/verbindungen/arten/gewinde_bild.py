@@ -18,6 +18,7 @@ import math
 from typing import TYPE_CHECKING, List, Tuple
 
 from opencivil.core.sprache import T
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht
 
 if TYPE_CHECKING:
@@ -31,8 +32,17 @@ def bild(f: "Form") -> List[Sicht]:
     """Die Ansicht und darunter die Fuge."""
     mm = 1e3
     oben = f.h * mm / 2.0
-    haupt = (oben + f.o * mm - f.h_2 * mm, oben + f.o * mm)
-    return [_ansicht(f, oben, haupt), _fuge(f, oben, haupt)]
+    return [_ansicht(f, oben, _haupt(f)), _fuge(f, oben, _haupt(f))]
+
+
+def _haupt(f: "Form") -> Tuple[float, float]:
+    """Die Unter- und die Oberkante des Hauptträgers."""
+    oben = (f.h / 2.0 + f.o) * 1e3
+    return oben - f.h_2 * 1e3, oben
+
+
+def _spalten(f: "Form") -> List[float]:
+    return [(i * f.a_y - f.breit / 2.0) * 1e3 for i in range(f.spalten)]
 
 
 def _reihen(f: "Form") -> List[float]:
@@ -64,7 +74,7 @@ def _fuge(f: "Form", oben: float, haupt: Tuple[float, float]) -> Sicht:
     s.rechteck(Rolle.LASCHE, (-halb - UEBERSTAND, halb + UEBERSTAND), haupt)
     s.rechteck(Rolle.HOLZ, (-halb, halb), (-oben, oben))
     reihen = _reihen(f)
-    spalten = [(i * f.a_y - f.breit / 2.0) * mm for i in range(f.spalten)]
+    spalten = _spalten(f)
     c = f.c * mm
     for z in reihen:
         for y in spalten:
@@ -79,3 +89,15 @@ def _fuge(f: "Form", oben: float, haupt: Tuple[float, float]) -> Sicht:
     if len(reihen) > 1:
         s.masse.append(Mass("a_z", reihen[0], reihen[1], True, 0, klein.get("a_z")))
     return s
+
+
+def raum(f: "Form") -> Raumbild:
+    mm, r, oben, halb = 1e3, Raumbild(), f.h * 500.0, f.b * 500.0
+    r.quader(Rolle.LASCHE, (-f.b_2 * mm, 0.0), (-halb - UEBERSTAND, halb + UEBERSTAND), _haupt(f))
+    r.quader(Rolle.HOLZ, (0.0, f.reicht(f.l_1) * mm + UEBERSTAND), (-halb, halb), (-oben, oben))
+    x_1, x_2, z_1, z_2 = (g(l) * mm for g in (f.reicht, f.steigt) for l in (f.l_1, f.l_2))
+    for z in _reihen(f):
+        for y in _spalten(f):
+            for quer, fall in ((0.0, -1.0), (f.c * mm, 1.0)) if f.gekreuzt else ((0.0, -1.0),):
+                r.stift((-x_2, y + quer, z - fall * z_2), (x_1, y + quer, z + fall * z_1), f.groesse.d)
+    return r

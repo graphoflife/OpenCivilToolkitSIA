@@ -37,6 +37,7 @@ from opencivil.verbindungen.mittel.querdruck import (
     Druckflaeche, Eindrueckung, Stirnflaeche, Verfahren,
 )
 from opencivil.verbindungen.mittel.versatz import Versatz
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 #: Unter diesem Abstand gelten zwei Masse als gleich, m.
@@ -71,6 +72,9 @@ class Fugenform:
         raise NotImplementedError
 
     def zeichnung(self) -> List[Sicht]:
+        raise NotImplementedError
+
+    def raumbild(self) -> Raumbild:
         raise NotImplementedError
 
 

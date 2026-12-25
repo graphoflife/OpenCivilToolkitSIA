@@ -1,5 +1,5 @@
 ---
-erzeugt: 8ee3bae895ec
+erzeugt: 07d67c8c0e47
 art: modul
 tags: [modul]
 ---
@@ -39,6 +39,14 @@ def rand(self, z: float, seite: int) -> float
 
 Wo der linke (-1) oder rechte Rand des zweiten Holzes auf der Höhe z liegt.
 
+#### _Masse.zweites
+
+```python
+def zweites(self) -> List[Punkt]
+```
+
+Der Umriss des zweiten Holzes.
+
 ### bild
 
 ```python
@@ -46,6 +54,20 @@ def bild(f: 'Form') -> List[Sicht]
 ```
 
 Die Ansicht und darunter der Schnitt.
+
+### _lagen
+
+```python
+def _lagen(f: 'Form') -> Tuple[List[Spanne], List[Spanne]]
+```
+
+Wo quer durch die Verbindung der Stab liegt und wo das zweite Holz, mm.
+
+### raum
+
+```python
+def raum(f: 'Form') -> Raumbild
+```
 
 
 ## Konstanten
@@ -57,6 +79,7 @@ Die Ansicht und darunter der Schnitt.
 
 - [[opencivil.core.sprache]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

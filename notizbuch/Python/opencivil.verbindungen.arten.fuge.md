@@ -1,5 +1,5 @@
 ---
-erzeugt: a0f45266adcf
+erzeugt: a9e2850d00fd
 art: modul
 tags: [modul]
 ---
@@ -103,6 +103,12 @@ def auch_nicht_geprueft(self) -> Sequence[str]
 def zeichnung(self) -> List[Sicht]
 ```
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### Betonverbindung
 
 ```python
@@ -160,6 +166,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.fuge]]
 - [[opencivil.verbindungen.nachweise_fuge]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

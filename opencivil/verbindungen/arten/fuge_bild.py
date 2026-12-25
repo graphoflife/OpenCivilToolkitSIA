@@ -13,10 +13,11 @@ x in der Richtung von V, 0 in der Mitte der Dicke. Im Schnitt 0 in der Fuge.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, List
+from typing import TYPE_CHECKING, List, Tuple
 
 from opencivil.core.sprache import T
 from opencivil.verbindungen.fuge import Stabende
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht
 
 if TYPE_CHECKING:
@@ -45,12 +46,26 @@ def _achsen(f: "Form") -> List[float]:
     return [-aussen, aussen] if s.lagen > 1 else [0.0]
 
 
+def _koerper(f: "Form") -> Tuple[float, float, float]:
+    """Wie hoch der Beton über der Fuge gezeichnet ist, wie tief darunter und wie weit unten neben der Mitte, mm."""
+    s, mm, H = f.staebe, 1e3, getattr(f, "H", 0.0) * 1e3
+    return (OHNE_STAEBE if s is None else s.l_o * mm + DARUEBER,
+            H or (OHNE_STAEBE if s is None else s.l_u * mm + DARUEBER),
+            f.d * mm / 2.0 + (DANEBEN if H else 0.0))
+
+
+def _reihe(f: "Form") -> List[float]:
+    """Wo im Streifen b die Stäbe einer Lage stehen, mm."""
+    if f.staebe is None:
+        return []
+    n = max(1, int(f.b / f.staebe.s + 1e-6))
+    return [(i - (n - 1) / 2.0) * f.staebe.s * 1e3 for i in range(n)]
+
+
 def _schnitt(f: "Form") -> Sicht:
     bild, x_w, s, mm = Sicht(T("Schnitt durch die Fuge")), f.d * 500.0, f.staebe, 1e3
     H = getattr(f, "H", 0.0) * mm
-    oben = OHNE_STAEBE if s is None else s.l_o * mm + DARUEBER
-    unten = H or (OHNE_STAEBE if s is None else s.l_u * mm + DARUEBER)
-    x_u = x_w + DANEBEN if H else x_w
+    oben, unten, x_u = _koerper(f)
     bild.rechteck(Rolle.BETON, (-x_u, x_u), (-unten, 0.0))
     bild.rechteck(Rolle.BETON, (-x_w, x_w), (0.0, oben))
     for x in _achsen(f):
@@ -80,13 +95,26 @@ def _aufsicht(f: "Form") -> Sicht:
     bild.masse.append(Mass("b", -y_b, y_b, True, 0))
     if s is None:
         return bild
-    n = max(1, int(f.b / s.s + 1e-6))
-    reihe = [(i - (n - 1) / 2.0) * s.s * mm for i in range(n)]
+    reihe = _reihe(f)
     for x in _achsen(f):
         for y in reihe:
             bild.kreis(Rolle.SCHRAUBE, (x, y), s.D * mm / 2.0)
-    if n > 1:
+    if len(reihe) > 1:
         bild.masse.append(Mass("s", reihe[0], reihe[1], True, 1))
     if s.lagen > 1:
         bild.masse.append(Mass("c", x_w - s.c * mm, x_w, False, 0))
     return bild
+
+
+def raum(f: "Form") -> Raumbild:
+    r, x_w, y_b, s, mm = Raumbild(), f.d * 500.0, f.b * 500.0, f.staebe, 1e3
+    oben, unten, x_u = _koerper(f)
+    r.quader(Rolle.BETON, (-x_u, x_u), (-y_b, y_b), (-unten, 0.0))
+    r.quader(Rolle.BETON, (-x_w, x_w), (-y_b, y_b), (0.0, oben))
+    for x in _achsen(f):
+        for y in _reihe(f):
+            D, tief = s.D * mm, -s.l_u * mm
+            r.stift((x, y, tief), (x, y, s.l_o * mm), D)
+            if s.ende is Stabende.HAKEN:
+                r.stift((x, y, tief + D / 2.0), (x + (-1.0 if x < 0.0 else 1.0) * HAKEN * D, y, tief + D / 2.0), D)
+    return r

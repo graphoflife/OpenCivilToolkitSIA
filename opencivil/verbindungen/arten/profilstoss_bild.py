@@ -17,8 +17,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, List, Tuple
 
 from opencivil.core.sprache import T
-from opencivil.verbindungen.arten.fahnenblech_bild import KOPF, KOPFDICKE
 from opencivil.verbindungen.gruppe import Schraubenbild
+from opencivil.verbindungen.raumbild import KOPF, KOPFDICKE, Raumbild
 from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht, umriss
 
 if TYPE_CHECKING:
@@ -153,3 +153,31 @@ def _schnitt(f: "Form") -> Sicht:
             s.rechteck(Rolle.SCHRAUBE, (y, y + KOPFDICKE * d), (z - KOPF * d / 2.0, z + KOPF * d / 2.0))
     s.masse.append(Mass("z", -halb + t_f / 2.0, halb - t_f / 2.0, True, 0))
     return s
+
+
+def raum(f: "Form", stehend: bool = False) -> Raumbild:
+    """Der Stoss eines Trägers -- ``stehend``: einer Stütze, x wird zur Höhe."""
+    mm, r = 1e3, Raumbild()
+    lang, kurz = f.laenge(f.am_flansch) * mm / 2.0, f.laenge(f.am_steg) * mm / 2.0
+    ende, fuge, d = max(lang, kurz) + WEITER, f.g * mm / 2.0, f.schraube.d * mm
+    halb, t_f, b, steg = (f.mass("h") * mm / 2.0, f.mass("t_f") * mm, f.mass("b") * mm / 2.0,
+                          f.mass("t_w") * mm / 2.0)
+    b_L, t_S, h_S, w = f.b_L * mm / 2.0, f.t_S * mm, f.h_S * mm / 2.0, f.w * mm / 2.0
+    for seite in SEITEN:
+        r.laengs(Rolle.TRAEGER, umriss(f.profil.name, 0.0, 0.0), (seite * fuge, seite * ende))
+        r.quader(Rolle.BLECH, (-lang, lang), (-b_L, b_L), (seite * halb, seite * (halb + f.t_L * mm)))
+        r.quader(Rolle.BLECH, (-kurz, kurz), (seite * steg, seite * (steg + t_S)), (-h_S, h_S))
+        if f.innen:
+            for y in SEITEN:
+                r.quader(Rolle.BLECH, (-lang, lang), (y * b, y * (b - f.b_I * mm)),
+                         (seite * (halb - t_f), seite * (halb - t_f - f.t_I * mm)))
+        for x in _spalten(f, f.am_flansch):
+            for oben in SEITEN:
+                unten_z, oben_z = _flanschlagen(f, oben)
+                for y in (-w, w):
+                    r.schraube((seite * x, y, unten_z), (seite * x, y, oben_z), d)
+        for x in _spalten(f, f.am_steg):
+            for j in range(f.am_steg.reihen):
+                z = (f.am_steg.hoehe / 2.0 - j * f.am_steg.p_1) * mm
+                r.schraube((seite * x, -steg - t_S, z), (seite * x, steg + t_S, z), d)
+    return r.aufrecht() if stehend else r

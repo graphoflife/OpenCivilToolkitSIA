@@ -1,5 +1,5 @@
 ---
-erzeugt: 3a4549e26f02
+erzeugt: 208f4c50f35f
 art: modul
 tags: [modul]
 ---
@@ -38,6 +38,20 @@ def _dreieck(s: Sicht, x: float, y: float, schenkel: float, seite: float) -> Non
 
 Eine Kehlnaht in der Ecke (x, y), nach rechts und zur `seite` hin.
 
+### _rippe
+
+```python
+def _rippe(f: 'Form', seite: float) -> List[Punkt]
+```
+
+Der Grundriss einer Rippe, an den Ecken zum Steg gebrochen.
+
+### raum
+
+```python
+def raum(f: 'Form') -> Raumbild
+```
+
 
 ## Konstanten
 
@@ -49,6 +63,7 @@ Eine Kehlnaht in der Ecke (x, y), nach rechts und zur `seite` hin.
 - [[opencivil.core.sprache]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

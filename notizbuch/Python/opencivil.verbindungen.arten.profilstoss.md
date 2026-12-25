@@ -1,5 +1,5 @@
 ---
-erzeugt: 4b8bacdf05a8
+erzeugt: b88739012e4e
 art: modul
 tags: [modul]
 ---
@@ -266,6 +266,12 @@ def zeichnung(self) -> List[Sicht]
 
 Ansicht, Blick von oben und Schnitt.
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 #### Form.stoss
 
 ```python
@@ -382,6 +388,7 @@ Was auffällt, ohne ein Nachweis zu sein.
 - [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise_stoss]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.stoss]]
 - [[opencivil.verbindungen.zeichnung]]
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: bfdb8fef5d63
+erzeugt: eedd6fbdcb30
 art: modul
 tags: [modul]
 ---
@@ -162,6 +162,12 @@ def zeichnung(self) -> List[Sicht]
 
 Die Kreuzung von der Seite und der Schnitt längs des Stabs.
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### Gekreuzt
 
 ```python
@@ -230,6 +236,7 @@ Quer zur Faser ist ein Bolzen halb so steif, schräg geradlinig dazwischen (Tabe
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

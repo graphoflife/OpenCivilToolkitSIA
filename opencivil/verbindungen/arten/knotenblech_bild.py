@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING, List, Tuple
 
 from opencivil.core.sprache import T
 from opencivil.verbindungen.arten.fahnenblech_bild import KOPF, KOPFDICKE, UEBERSTAND
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Mass, Punkt, Rolle, Sicht
 
 if TYPE_CHECKING:
@@ -103,3 +104,35 @@ def _schnitt(f: "Form") -> Sicht:
             s.rechteck(Rolle.SCHRAUBE, (x - KOPF * d / 2.0, x + KOPF * d / 2.0),
                        band(seite, y, y + KOPFDICKE * d))
     return s
+
+
+def raum(f: "Form") -> Raumbild:
+    mm, r = 1e3, Raumbild()
+    laengs, quer = (math.cos(f.alpha), math.sin(f.alpha)), (math.sin(f.alpha), -math.cos(f.alpha))
+    anfang, schluss = (f.e_N - f.l_K / 2.0) * mm, (f.e_N + f.l_K / 2.0) * mm
+    halb, rechts, breit = f.t * mm / 2.0, f.ende * mm + UEBERSTAND, f.t * mm / 2.0 + UEBERSTAND
+
+    def ort(l: float, d: float) -> Punkt:
+        return l * laengs[0] + d * quer[0], l * laengs[1] + d * quer[1]
+
+    r.quer(Rolle.TRAGEND, [ort(anfang - GURT_NEBEN, 0.0), ort(schluss + GURT_NEBEN, 0.0),
+                           ort(schluss + GURT_NEBEN, -GURT), ort(anfang - GURT_NEBEN, -GURT)], (-breit, breit))
+    r.quer(Rolle.BLECH, [(x * mm, z * mm) for x, z in f.umriss], (-halb, halb))
+    schenkel, (x_0, z_0) = f.a * mm * math.sqrt(2.0), ort(anfang, 0.0)
+    lang = schluss - anfang
+    # Vorn, wo die Ansicht hinschaut, liegt der erste Stab.
+    for seite in (-1.0, 1.0):
+        r.naht((x_0, seite * halb, z_0), (lang * laengs[0], 0.0, lang * laengs[1]),
+               (schenkel * quer[0], 0.0, schenkel * quer[1]), (0.0, seite * schenkel, 0.0))
+    t_s, (unten, oben) = f.t_s * mm, (z * mm for z in f.stab_z)
+    for seite in (-1.0, 1.0)[:f.stabzahl]:
+        innen, aussen = seite * halb, seite * (halb + t_s)
+        form = [(innen, unten), (innen, oben), (aussen, oben), (aussen, unten)]
+        if f.winkel:
+            weit = seite * (halb + (f.winkel.b if f.lang else f.winkel.h))
+            form[3:] = [(aussen, unten + t_s), (weit, unten + t_s), (weit, unten)]
+        r.laengs(Rolle.TRAEGER, form, (f.g * mm, rechts))
+    for x in f.schrauben_x:
+        r.schraube((x * mm, -halb - t_s, f.z_r * mm), (x * mm, halb + (t_s if f.stabzahl == 2 else 0.0), f.z_r * mm),
+                   f.schraube.d * mm)
+    return r

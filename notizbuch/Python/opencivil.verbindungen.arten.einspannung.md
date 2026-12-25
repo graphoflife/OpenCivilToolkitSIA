@@ -1,5 +1,5 @@
 ---
-erzeugt: 89568723f0f2
+erzeugt: 6ab85068df97
 art: modul
 tags: [modul]
 ---
@@ -117,6 +117,12 @@ def nicht_geprueft(self) -> Sequence[str]
 def zeichnung(self) -> List[Sicht]
 ```
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### Eingespannt
 
 ```python
@@ -181,6 +187,7 @@ Der Streifen unter einem Flansch, die Hebelarme und wie die Platte die Anker hä
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise_einspannung]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

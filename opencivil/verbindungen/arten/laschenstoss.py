@@ -45,6 +45,7 @@ from opencivil.verbindungen.arten.mit_bolzen import (
 )
 from opencivil.verbindungen.bausteine import Bausteine, Stiftanschluss
 from opencivil.verbindungen.mittel.holz_an_holz import Laschenlagen
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 
@@ -95,6 +96,9 @@ class Form(Holzende):
     def zeichnung(self) -> List[Sicht]:
         """Ansicht und Schnitt der einen Seite."""
         return holz_bild.bild_laschen(self)
+
+    def raumbild(self) -> Raumbild:
+        return holz_bild.raum_laschen(self)
 
 
 class Laschenstoss(MitBolzen):

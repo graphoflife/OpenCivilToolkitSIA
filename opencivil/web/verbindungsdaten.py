@@ -73,7 +73,7 @@ from opencivil.web.anzeige import si, zahlformel, zeile
 
 def leer(meldungen: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Eine Verbindung, die nicht rechnet: nur die Meldungen, warum."""
-    return {"sichten": [], "legende": [], "nicht_geprueft": [], "meldungen": meldungen,
+    return {"sichten": [], "koerper": [], "legende": [], "nicht_geprueft": [], "meldungen": meldungen,
             "aus_system": None}
 
 
@@ -83,7 +83,7 @@ def trotzdem(eintrag: VerbindungEintrag) -> Dict[str, Any]:
 
 
 def _bild(form: Any) -> Dict[str, Any]:
-    return {"sichten": [s.als_dict() for s in form.zeichnung()],
+    return {"sichten": [s.als_dict() for s in form.zeichnung()], "koerper": form.raumbild().als_liste(),
             "nicht_geprueft": list(form.nicht_geprueft())}
 
 

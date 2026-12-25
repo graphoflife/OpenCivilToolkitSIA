@@ -1,5 +1,5 @@
 ---
-erzeugt: 48ae9985bd94
+erzeugt: 241f7fdbf782
 art: modul
 tags: [modul]
 ---
@@ -187,6 +187,12 @@ def zeichnung(self) -> List[Sicht]
 
 Ansicht und waagrechter Schnitt.
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### Rahmenknoten
 
 ```python
@@ -315,6 +321,7 @@ Die Fläche eines I-Profils mit seinen Ausrundungen, mm².
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.krafteinleitung]]
 - [[opencivil.verbindungen.nachweise_knoten]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

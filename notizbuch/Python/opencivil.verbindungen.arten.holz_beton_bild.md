@@ -1,5 +1,5 @@
 ---
-erzeugt: 651ca28ddefc
+erzeugt: c1fed70c4e5d
 art: modul
 tags: [modul]
 ---
@@ -28,11 +28,33 @@ In mm. Die Oberfläche des Betons liegt auf der Höhe null.
 def stuetze(f: 'holzstuetze.Form') -> List[Sicht]
 ```
 
+### _anker
+
+```python
+def _anker(f: 'schwellebeton.Form') -> List[float]
+```
+
+Wo im Streifen l die Anker sitzen, mm – keiner, wo Reibung hält.
+
 ### schwelle
 
 ```python
 def schwelle(f: 'schwellebeton.Form') -> List[Sicht]
 ```
+
+### stuetze_im_raum
+
+```python
+def stuetze_im_raum(f: 'holzstuetze.Form') -> Raumbild
+```
+
+### schwelle_im_raum
+
+```python
+def schwelle_im_raum(f: 'schwellebeton.Form') -> Raumbild
+```
+
+Wie die Ansicht: x längs der Schwelle.
 
 
 ## Konstanten
@@ -44,6 +66,7 @@ def schwelle(f: 'schwellebeton.Form') -> List[Sicht]
 - [[opencivil.core.sprache]]
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

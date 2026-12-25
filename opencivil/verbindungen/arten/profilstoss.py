@@ -47,6 +47,7 @@ from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse, klemmhinweis,
 )
 from opencivil.verbindungen.stoss import Druckblech, Flansch, Stoss
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 #: Wie weit eine Mutter mit Scheibe und dem Ende der Schraube vorsteht, als Teil des Durchmessers.
@@ -328,6 +329,9 @@ class Form:
     def zeichnung(self) -> List[Sicht]:
         """Ansicht, Blick von oben und Schnitt."""
         return profilstoss_bild.bild(self)
+
+    def raumbild(self) -> Raumbild:
+        return profilstoss_bild.raum(self)
 
     # -- Für die Nachweise --------------------------------------------------
 

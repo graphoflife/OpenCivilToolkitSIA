@@ -17,9 +17,10 @@ Achse des Holzes, im Schnitt 0 in der Mitte seiner Breite.
 from __future__ import annotations
 
 from dataclasses import replace
-from typing import TYPE_CHECKING, List, NamedTuple, Optional
+from typing import TYPE_CHECKING, List, NamedTuple, Optional, Tuple
 
 from opencivil.core.sprache import T
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht
 
 if TYPE_CHECKING:
@@ -35,6 +36,9 @@ UEBERSTAND, VORNE = 70.0, 30.0
 
 #: Wie weit ein Bolzen im Schnitt über Blech und Mutter hinausreicht, mal seinem Durchmesser.
 MUTTER = 1.4
+
+#: So weit steht ein bündiger Stabdübel im räumlichen Bild vor, mm.
+VOR = 1.0
 
 
 class Beschlag(NamedTuple):
@@ -67,9 +71,8 @@ def bild_laschen(f: "Stossform", tief: Optional[float] = None) -> List[Sicht]:
     Die eine Seite eines Stosses mit Laschen: so hoch wie das Holz, bis zu ihrem
     eigenen Hirnholz -- ``tief``: so weit stecken Nägel im Holz, m.
     """
-    lasche = Beschlag(Rolle.LASCHE, f.h * 1e3, 0.0, f.a_3 * 1e3, "a_3")
-    return [_ansicht(f, lasche, vorne=True),
-            _schnitt_aussen(f, lasche, Mass("t_L", 0.0, f.lagen.t_1 * 1e3, True, 0),
+    return [_ansicht(f, _lasche(f), vorne=True),
+            _schnitt_aussen(f, _lasche(f), Mass("t_L", 0.0, f.lagen.t_1 * 1e3, True, 0),
                             None if tief is None else tief * 1e3)]
 
 
@@ -81,6 +84,15 @@ def bild_genagelt(f: "Nagelform") -> List[Sicht]:
 
 def _blech(f: "Blechende") -> Beschlag:
     return Beschlag(Rolle.BLECH, f.h_p * 1e3, f.versatz * 1e3, f.e_x * 1e3, "e_x")
+
+
+def _lasche(f: "Stossform") -> Beschlag:
+    return Beschlag(Rolle.LASCHE, f.h * 1e3, 0.0, f.a_3 * 1e3, "a_3")
+
+
+def _reihen(f: "Holzende") -> List[float]:
+    """Die Höhe jeder Reihe über der Achse des Holzes, mm, von oben."""
+    return [(f.versatz + f.bild.hoehe / 2.0 - j * f.bild.p_1) * 1e3 for j in range(f.bild.reihen)]
 
 
 def _lagen(f: "Holzende", rand: float):
@@ -111,7 +123,7 @@ def _ansicht(f: "Holzende", am: Beschlag, vorne: bool) -> Sicht:
         s.linie(Rolle.VERDECKT, (u, mitte + halb), (ende, mitte + halb), (ende, mitte - halb),
                 (u, mitte - halb))
     r = f.stift.d * mm / 2.0
-    reihen = [f.versatz * mm + f.bild.hoehe * mm / 2.0 - j * f.bild.p_1 * mm for j in range(f.bild.reihen)]
+    reihen = _reihen(f)
     for x in spalten:
         for z in reihen:
             s.kreis(Rolle.SCHRAUBE, (x, z), r)
@@ -178,3 +190,59 @@ def _schnitt_aussen(f: "Holzende", am: Beschlag, dicke: Mass, tief: Optional[flo
     if tief is not None:
         s.masse.append(Mass("s", b, b - tief, True, 0))
     return s
+
+
+def raum(f: "Form") -> Raumbild:
+    """Das Holz in Scheiben, zwischen ihnen die Schlitze mit den Blechen."""
+    mm, r, am = 1e3, Raumbild(), _blech(f)
+    u, spalten, ende, weit = _lagen(f, am.rand)
+    b, h, d = f.b * mm / 2.0, f.h * mm / 2.0, f.stift.d * mm
+    raender = [-b, *(y * mm + seite * f.s * mm / 2.0 for y in sorted(f.blech_x) for seite in (-1.0, 1.0)), b]
+    for von, bis in zip(raender[::2], raender[1::2]):
+        r.quader(Rolle.HOLZ, (u, weit), (von, bis), (-h, h))
+    for y in (y * mm for y in f.blech_x):
+        r.quader(am.rolle, (-VORNE, ende), (y - f.t * mm / 2.0, y + f.t * mm / 2.0),
+                 (am.mitte - am.hoehe / 2.0, am.mitte + am.hoehe / 2.0))
+    for x in spalten:
+        for z in _reihen(f):
+            # Ein Stabdübel ist bündig: er steht nur so weit vor, dass man ihn sieht.
+            r.stift((x, -b - VOR, z), (x, b + VOR, z), d)
+    return r
+
+
+def _raum_aussen(f: "Holzende", am: Beschlag, dicke: float, seiten: Tuple[float, ...] = (1.0,),
+                 tief: Optional[float] = None) -> Raumbild:
+    """
+    Der Beschlag auf beiden Seiten, ``dicke`` und ``tief`` wie im Schnitt, mm.
+    ``seiten``: das eine Holz, oder beide eines Stosses.
+    """
+    r = Raumbild()
+    u, spalten, ende, weit = _lagen(f, am.rand)
+    b, h, d = f.b * 1e3 / 2.0, f.h * 1e3 / 2.0, f.stift.d * 1e3
+    anfang = -ende if len(seiten) == 2 else -VORNE
+    for y in (-1.0, 1.0):
+        r.quader(am.rolle, (anfang, ende), (y * b, y * (b + dicke)),
+                 (am.mitte - am.hoehe / 2.0, am.mitte + am.hoehe / 2.0))
+    for seite in seiten:
+        r.quader(Rolle.HOLZ, (seite * u, seite * weit), (-b, b), (-h, h))
+        for x in (seite * x for x in spalten):
+            for z in _reihen(f):
+                if tief is None:
+                    r.schraube((x, -b - dicke, z), (x, b + dicke, z), d)
+                    continue
+                for y in (-1.0, 1.0):
+                    r.nagel((x, y * (b - tief), z), (x, y * (b + dicke), z), d)
+    return r
+
+
+def raum_aussen(f: "Aussenform") -> Raumbild:
+    return _raum_aussen(f, _blech(f), f.t * 1e3)
+
+
+def raum_laschen(f: "Stossform", tief: Optional[float] = None) -> Raumbild:
+    """Der ganze Stoss, mit beiden Hölzern."""
+    return _raum_aussen(f, _lasche(f), f.lagen.t_1 * 1e3, (-1.0, 1.0), None if tief is None else tief * 1e3)
+
+
+def raum_genagelt(f: "Nagelform") -> Raumbild:
+    return _raum_aussen(f, _blech(f), f.t * 1e3, tief=f.eindringung * 1e3)

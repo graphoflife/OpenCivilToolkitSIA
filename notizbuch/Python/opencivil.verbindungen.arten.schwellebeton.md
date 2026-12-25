@@ -1,5 +1,5 @@
 ---
-erzeugt: ebc73e896a99
+erzeugt: 106844afef94
 art: modul
 tags: [modul]
 ---
@@ -62,6 +62,12 @@ def nicht_geprueft(self) -> Sequence[str]
 def zeichnung(self) -> List[Sicht]
 ```
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### SchwelleAufBeton
 
 ```python
@@ -105,6 +111,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.holzfuss]]
 - [[opencivil.verbindungen.mittel.unterlage]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

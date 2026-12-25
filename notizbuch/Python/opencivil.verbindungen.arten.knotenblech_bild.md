@@ -1,5 +1,5 @@
 ---
-erzeugt: 57d0672a68ab
+erzeugt: 894b0300a439
 art: modul
 tags: [modul]
 ---
@@ -30,12 +30,19 @@ def bild(f: 'Form') -> List[Sicht]
 
 Die Ansicht und darunter der Schnitt.
 
+### raum
+
+```python
+def raum(f: 'Form') -> Raumbild
+```
+
 
 ## Braucht
 
 - [[opencivil.core.sprache]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

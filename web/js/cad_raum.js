@@ -84,6 +84,17 @@ export function ebeneDurch(a, p) {
   ebeneSetzen(a, a.v.ebene.achse, p[a.v.ebene.achse]);
 }
 
+/**
+ * Eine Blickrichtung, um `dx` und `dy` Bildpunkte Ziehen gedreht. Die Höhe
+ * hält bei ±90°: über den Scheitel hinaus stünde die Zeichnung auf dem Kopf.
+ */
+export function gedreht({ azimut, hoehe }, dx, dy) {
+  return {
+    azimut: (azimut - dx * GRAD_JE_PUNKT) % 360,
+    hoehe: Math.max(-90, Math.min(90, hoehe + dy * GRAD_JE_PUNKT)),
+  };
+}
+
 /** Die Mitte dessen, was «Alles zeigen» ins Bild nimmt -- um sie dreht die Ansicht. */
 export function drehpunkt(a) {
   const [klein, gross] = a.adapter.umriss(a);
@@ -92,15 +103,12 @@ export function drehpunkt(a) {
 
 /**
  * Dreht die Ansicht um `dx` und `dy` Bildpunkte Ziehen -- um den Punkt
- * `um`, der dabei im Bild bleibt, wo er war. Die Höhe hält bei ±90°: über
- * den Scheitel hinaus stünde die Zeichnung auf dem Kopf.
+ * `um`, der dabei im Bild bleibt, wo er war.
  */
 export function drehen(a, dx, dy, um) {
-  const d = a.raum.drehung;
   const vorher = nachBild(a.v, um);
-  d.azimut = (d.azimut - dx * GRAD_JE_PUNKT) % 360;
-  d.hoehe = Math.max(-90, Math.min(90, d.hoehe + dy * GRAD_JE_PUNKT));
-  a.v.basis = basisAus(d);
+  a.raum.drehung = gedreht(a.raum.drehung, dx, dy);
+  a.v.basis = basisAus(a.raum.drehung);
   const nachher = nachBild(a.v, um);
   a.v.ursprung = [a.v.ursprung[0] + vorher[0] - nachher[0], a.v.ursprung[1] + vorher[1] - nachher[1]];
 }
@@ -115,8 +123,7 @@ export function ansichtSetzen(a, name, allesZeigen) {
 }
 
 /** Welche der Ansichten gerade gilt -- oder null, wenn gedreht wurde. */
-function ansichtJetzt(a) {
-  const d = a.raum.drehung;
+export function ansichtVon(d) {
   const gleich = (x) => Math.abs(x.azimut - d.azimut) < 1e-6 && Math.abs(x.hoehe - d.hoehe) < 1e-6;
   return ANSICHTEN.find(gleich)?.name ?? null;
 }
@@ -131,7 +138,7 @@ export function ansichtsleiste(a, allesZeigen) {
   const knoten = el('span.cad-ansichten');
   let gezeigt;
   const zeichnen = () => {
-    const jetzt = ansichtJetzt(a);
+    const jetzt = ansichtVon(a.raum.drehung);
     if (knoten.firstChild && jetzt === gezeigt) return;
     gezeigt = jetzt;
     knoten.replaceChildren(wahlSchalter({

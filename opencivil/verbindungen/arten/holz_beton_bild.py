@@ -17,6 +17,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, List
 
 from opencivil.core.sprache import T
+from opencivil.verbindungen.raumbild import KOPF, KOPFDICKE, UEBER_ECK, Raumbild
 from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht
 
 if TYPE_CHECKING:
@@ -60,12 +61,17 @@ def stuetze(f: "holzstuetze.Form") -> List[Sicht]:
     return [ansicht, grundriss]
 
 
+def _anker(f: "schwellebeton.Form") -> List[float]:
+    """Wo im Streifen l die Anker sitzen, mm -- keiner, wo Reibung hält."""
+    n = max(1, int(f.l / f.s_A + 1e-6)) if f.s_A else 0
+    return [(i - (n - 1) / 2.0) * f.s_A * 1e3 for i in range(n)]
+
+
 def schwelle(f: "schwellebeton.Form") -> List[Sicht]:
     mm = 1e3
-    l, b, h, t_m, s_A = (x * mm for x in (f.l, f.b, f.h, f.t_m, f.s_A))
+    l, b, h, t_m = (x * mm for x in (f.l, f.b, f.h, f.t_m))
     oben, x_b = t_m + h, b / 2.0 + DANEBEN
-    n = max(1, int(f.l / f.s_A + 1e-6)) if s_A else 0
-    reihe = [(i - (n - 1) / 2.0) * s_A for i in range(n)]
+    reihe = _anker(f)
 
     schnitt = Sicht(T("Schnitt quer zur Schwelle"))
     schnitt.rechteck(Rolle.BETON, (-x_b, x_b), (-DARUNTER, 0.0))
@@ -73,8 +79,8 @@ def schwelle(f: "schwellebeton.Form") -> List[Sicht]:
                      Mass("h", t_m, oben, True)]
     ansicht = Sicht(T("Ansicht, ein Streifen l"))
     ansicht.rechteck(Rolle.BETON, (-l / 2.0, l / 2.0), (-DARUNTER, 0.0))
-    ansicht.masse = [Mass("l", -l / 2.0, l / 2.0, False, 1 if n > 1 else 0)]
-    if n > 1:
+    ansicht.masse = [Mass("l", -l / 2.0, l / 2.0, False, 1 if len(reihe) > 1 else 0)]
+    if len(reihe) > 1:
         ansicht.masse.append(Mass("s_A", reihe[0], reihe[1], False))
     for sicht, halb, anker in ((schnitt, b / 2.0, reihe[:1] and [0.0]), (ansicht, l / 2.0, reihe)):
         sicht.rechteck(Rolle.MOERTEL, (-halb, halb), (0.0, t_m))
@@ -82,3 +88,29 @@ def schwelle(f: "schwellebeton.Form") -> List[Sicht]:
         for x in anker:
             sicht.rechteck(Rolle.SCHRAUBE, (x - ANKER / 2.0, x + ANKER / 2.0), (-TIEF, oben + ANKER))
     return [schnitt, ansicht]
+
+
+def stuetze_im_raum(f: "holzstuetze.Form") -> Raumbild:
+    mm, r = 1e3, Raumbild()
+    b, h, b_p, h_p = (x * mm / 2.0 for x in (f.b, f.h, f.b_p, f.h_p))
+    t_m, fuss = f.t_m * mm, (f.t_m + f.t) * mm
+    x_b, y_b = min(f.L * mm / 2.0, h_p + DANEBEN), min(f.B * mm / 2.0, b_p + DANEBEN)
+    r.quader(Rolle.BETON, (-x_b, x_b), (-y_b, y_b), (-min(f.H * mm, DARUNTER), 0.0))
+    r.quader(Rolle.MOERTEL, (-h_p, h_p), (-b_p, b_p), (0.0, t_m))
+    r.quader(Rolle.BLECH, (-h_p, h_p), (-b_p, b_p), (t_m, fuss))
+    r.quader(Rolle.HOLZ, (-h, h), (-b, b), (fuss, fuss + WEITER * f.h * mm))
+    return r
+
+
+def schwelle_im_raum(f: "schwellebeton.Form") -> Raumbild:
+    """Wie die Ansicht: x längs der Schwelle."""
+    mm, r = 1e3, Raumbild()
+    l, b, t_m = f.l * mm / 2.0, f.b * mm / 2.0, f.t_m * mm
+    oben = t_m + f.h * mm
+    r.quader(Rolle.BETON, (-l, l), (-b - DANEBEN, b + DANEBEN), (-DARUNTER, 0.0))
+    r.quader(Rolle.MOERTEL, (-l, l), (-b, b), (0.0, t_m))
+    r.quader(Rolle.HOLZ, (-l, l), (-b, b), (t_m, oben))
+    for x in _anker(f):
+        r.stift((x, 0.0, -TIEF), (x, 0.0, oben + ANKER), ANKER)
+        r.stift((x, 0.0, oben), (x, 0.0, oben + ANKER * KOPFDICKE), ANKER * KOPF * UEBER_ECK, 6)
+    return r

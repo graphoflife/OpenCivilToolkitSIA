@@ -57,6 +57,7 @@ from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse, beta_lang,
     lochleibung,
 )
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 REFERENZ_HEBEL = "SIA 263:2013, 6.6.3.1"
@@ -310,6 +311,9 @@ class Form:
     def zeichnung(self) -> List[Sicht]:
         """Ansicht und Schnitt."""
         return fahnenblech_bild.bild(self)
+
+    def raumbild(self) -> Raumbild:
+        return fahnenblech_bild.raum(self)
 
     # -- Für die Nachweise --------------------------------------------------
 

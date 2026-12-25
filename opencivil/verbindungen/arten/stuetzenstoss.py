@@ -31,6 +31,7 @@ from opencivil.verbindungen.arten.profilstoss import (
 )
 from opencivil.verbindungen.bauteil import Kraftspalte
 from opencivil.verbindungen.mittel.schraube import Schraubengroesse
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 
@@ -68,6 +69,9 @@ class Form(Stossform):
 
     def zeichnung(self) -> List[Sicht]:
         return profilstoss_bild.aufrecht(self)
+
+    def raumbild(self) -> Raumbild:
+        return profilstoss_bild.raum(self, stehend=True)
 
     def nicht_geprueft(self) -> Sequence[str]:
         saetze = [T("Die Stütze selbst, auch ihr Knicken: M und N im Stoss sind die Werte aus der Rechnung, die "

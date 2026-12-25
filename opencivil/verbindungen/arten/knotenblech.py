@@ -61,6 +61,7 @@ from opencivil.verbindungen.mittel import kehlnaht
 from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse, klemmhinweis,
 )
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Punkt, Sicht
 
 #: Unter diesem Winkel breitet sich die Kraft im Knotenblech aus -- siehe Dateikopf.
@@ -357,6 +358,9 @@ class Form:
     def zeichnung(self) -> List[Sicht]:
         """Ansicht und Schnitt."""
         return knotenblech_bild.bild(self)
+
+    def raumbild(self) -> Raumbild:
+        return knotenblech_bild.raum(self)
 
     # -- Für die Nachweise --------------------------------------------------
 

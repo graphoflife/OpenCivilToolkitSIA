@@ -1,5 +1,5 @@
 ---
-erzeugt: 3149bee65fcb
+erzeugt: 21bf52438e9c
 art: modul
 tags: [modul]
 ---
@@ -258,6 +258,12 @@ def zeichnung(self) -> List[Sicht]
 
 Ansicht und Schnitt.
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 #### Form.bausteine
 
 ```python
@@ -349,6 +355,7 @@ Wie lang die Winkel sind, ihre Randabstände und die Hebelarme der Schrauben.
 - [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

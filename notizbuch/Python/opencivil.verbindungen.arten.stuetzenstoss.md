@@ -1,5 +1,5 @@
 ---
-erzeugt: 9e2adb1faf10
+erzeugt: afa5729f5a9c
 art: modul
 tags: [modul]
 ---
@@ -50,6 +50,12 @@ Dieselben Masse, von einer Stütze.
 
 ```python
 def zeichnung(self) -> List[Sicht]
+```
+
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
 ```
 
 #### Form.nicht_geprueft
@@ -108,6 +114,7 @@ def zum_druck(f: Form) -> Sequence[str]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise_stoss]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

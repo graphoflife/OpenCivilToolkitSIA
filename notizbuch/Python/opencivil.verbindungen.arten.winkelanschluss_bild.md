@@ -1,5 +1,5 @@
 ---
-erzeugt: 7e26e9901e04
+erzeugt: f2619f098b1b
 art: modul
 tags: [modul]
 ---
@@ -38,6 +38,12 @@ def _ende(f: 'Form') -> float
 
 Wo der Träger im Bild abbricht.
 
+### raum
+
+```python
+def raum(f: 'Form') -> Raumbild
+```
+
 
 ## Braucht
 
@@ -46,6 +52,7 @@ Wo der Träger im Bild abbricht.
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

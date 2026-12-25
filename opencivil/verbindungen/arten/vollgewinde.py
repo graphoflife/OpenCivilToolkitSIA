@@ -42,6 +42,7 @@ from opencivil.verbindungen.mittel.vollgewinde import (
     Eigenwiderstand, Gewinde, Gewindegroesse, Schraubenanschluss,
 )
 from opencivil.verbindungen.nachweise_vollgewinde import NACHWEISE, Fugendruck
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 
@@ -329,6 +330,9 @@ class Form(ZweiTraeger):
 
     def zeichnung(self) -> List[Sicht]:
         return gewinde_bild.bild(self)
+
+    def raumbild(self) -> Raumbild:
+        return gewinde_bild.raum(self)
 
 
 # ===========================================================================

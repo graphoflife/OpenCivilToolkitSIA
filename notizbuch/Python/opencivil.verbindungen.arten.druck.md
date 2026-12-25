@@ -1,5 +1,5 @@
 ---
-erzeugt: 8593e5d46619
+erzeugt: 2cfdc6d80e22
 art: modul
 tags: [modul]
 ---
@@ -79,6 +79,12 @@ def nicht_geprueft(self) -> Sequence[str]
 
 ```python
 def zeichnung(self) -> List[Sicht]
+```
+
+#### Fugenform.raumbild
+
+```python
+def raumbild(self) -> Raumbild
 ```
 
 ### Druckform
@@ -208,6 +214,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.mittel.kerbe]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.versatz]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

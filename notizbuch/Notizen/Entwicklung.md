@@ -7,6 +7,31 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen in 3D
+
+Jede Verbindung steht unter «Diagramme» auch räumlich (Wunsch des Benutzers). Ziehen
+dreht sie, vier Knöpfe stellen sie schräg, von oben, von vorn oder von der Seite. Mit
+«Durchsichtig» sieht man etwa im Schlitzblech das Blech und die zwölf Stabdübel im Holz.
+
+Warum so gebaut:
+
+- **Der Kern beschreibt die Körper,** die Seite zeichnet sie nur. Jede Art sagt in ihrem
+  `raumbild()`, aus welchen Prismen und Stiften sie besteht, mit denselben Rollen und
+  Farben wie im ebenen Bild. Eine neue Art braucht darum kein JavaScript.
+- **WebGL statt geordneter Flächen:** Schrauben gehen durch Bleche. Nach der Tiefe
+  geordnet, läge immer eines davon falsch. Es braucht dafür kein fremdes Paket.
+- **Ein einziges WebGL-Bild,** das in die sichtbare Karte umzieht: Browser halten nur
+  wenige zugleich, und die Seite baut ihre Karten bei jeder Änderung neu. Die Vorschau in
+  der Leiste ist SVG und steht auch da, wo WebGL fehlt.
+- **Löcher haben die Körper keine,** auch die Lochbleche nicht: eine Schraube im Blech
+  sieht gleich aus.
+- **Die Blickrichtung bleibt,** wenn man rechnet oder die Verbindung wechselt; ziehen
+  dreht wie im 3D-Balkensystem, die Regel steht nur dort (`gedreht` in `cad_raum.js`).
+- **Ein Stoss steht ganz da,** mit beiden Hölzern; das ebene Bild zeigt nur eine Seite.
+- **Keine neue Datenfassung:** gespeichert wird nichts davon.
+
+---
+
 ## 2026-12-25 · Verbindungen, achter Teil e) – Winkelverbinder
 
 Neu unter «Holz–Holz»: ein Holz liegt quer auf einem anderen, mit einem oder zwei

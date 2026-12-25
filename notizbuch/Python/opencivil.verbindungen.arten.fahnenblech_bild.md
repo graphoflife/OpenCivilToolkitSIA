@@ -1,5 +1,5 @@
 ---
-erzeugt: 05b49b41c02c
+erzeugt: 120798013488
 art: modul
 tags: [modul]
 ---
@@ -47,6 +47,30 @@ def traeger_von_der_seite(s: Sicht, traeger: 'Traegerende', x: float, ende: floa
 
 Der Träger ab `x` in der Ansicht, mit seinen Flanschen und seiner Ausklinkung, mm.
 
+### traeger_im_raum
+
+```python
+def traeger_im_raum(r: Raumbild, traeger: 'Traegerende', x: float, ende: float) -> None
+```
+
+Der Träger ab `x`, mit seiner Ausklinkung, mm.
+
+### tragendes_im_raum
+
+```python
+def tragendes_im_raum(r: Raumbild, tragend: 'Profil', lage: Tuple[bool, bool], hoch: float, breit: float, mitte: float) -> None
+```
+
+Woran der Träger hängt, mit seiner Fläche bei null. `lage`: ob es eine
+Stütze ist und ob ihr Flansch zum Träger zeigt. Ein Hauptträger hat seine
+Achse auf der Höhe `mitte`.
+
+### raum
+
+```python
+def raum(f: 'Form') -> Raumbild
+```
+
 
 ## Konstanten
 
@@ -56,15 +80,16 @@ Der Träger ab `x` in der Ansicht, mit seinen Flanschen und seiner Ausklinkung, 
 ## Braucht
 
 - [[opencivil.core.sprache]]
+- [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.traegerende]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von
 
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech_bild]]
-- [[opencivil.verbindungen.arten.profilstoss_bild]]
 - [[opencivil.verbindungen.arten.rahmenknoten_bild]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.winkelanschluss_bild]]

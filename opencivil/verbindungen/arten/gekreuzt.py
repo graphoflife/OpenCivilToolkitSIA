@@ -51,6 +51,7 @@ from opencivil.verbindungen.arten.mit_bolzen import REFERENZ_LOCHSPIEL, MitBolze
 from opencivil.verbindungen.bausteine import Bausteine, Holzanschluss, Stiftanschluss
 from opencivil.verbindungen.mittel.holz_an_holz import Einzellagen, Laschenlagen
 from opencivil.verbindungen.mittel.stabduebel import TABELLE_20, TABELLE_21, Stiftgroesse
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 #: Zwischen diesen Winkeln kreuzen sich die Hölzer, Grad: flacher ist es kein Kreuzen mehr.
@@ -221,6 +222,9 @@ class Form(Holzende):
     def zeichnung(self) -> List[Sicht]:
         """Die Kreuzung von der Seite und der Schnitt längs des Stabs."""
         return kreuz_bild.bild(self)
+
+    def raumbild(self) -> Raumbild:
+        return kreuz_bild.raum(self)
 
 
 class Gekreuzt(MitBolzen):

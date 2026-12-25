@@ -1,5 +1,5 @@
 ---
-erzeugt: 0b8398238a60
+erzeugt: a7ba30c48a02
 art: modul
 tags: [modul]
 ---
@@ -180,6 +180,12 @@ def zeichnung(self) -> List[Sicht]
 
 Ansicht und Grundriss.
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### Stuetzenfuss
 
 ```python
@@ -279,6 +285,7 @@ Der Streifen unter einem Flansch. Zurück kommen seine Masse und die der Stütze
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.unterlage]]
 - [[opencivil.verbindungen.nachweise_fuss]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

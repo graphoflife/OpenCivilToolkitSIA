@@ -1,5 +1,5 @@
 ---
-erzeugt: bb24424ec21a
+erzeugt: 000e89c2d71a
 art: modul
 tags: [modul]
 ---
@@ -62,6 +62,14 @@ def _flanschlagen(f: 'Form', seite: float) -> Tuple[float, float]
 
 Wo die Schrauben eines Flanschs beginnen und enden, mm, von unten nach oben.
 
+### raum
+
+```python
+def raum(f: 'Form', stehend: bool=False) -> Raumbild
+```
+
+Der Stoss eines Trägers – `stehend`: einer Stütze, x wird zur Höhe.
+
 
 ## Konstanten
 
@@ -71,9 +79,9 @@ Wo die Schrauben eines Flanschs beginnen und enden, mm, von unten nach oben.
 ## Braucht
 
 - [[opencivil.core.sprache]]
-- [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.gruppe]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

@@ -42,6 +42,7 @@ from opencivil.verbindungen.mittel.formteil import (
 )
 from opencivil.verbindungen.nachweise import NICHTS
 from opencivil.verbindungen.nachweise_formteil import NACHWEISE
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 #: Ab diesem Teil der Höhe hält der Schuh den Nebenträger gegen Verdrehen.
@@ -136,6 +137,9 @@ class Form:
 
     def zeichnung(self) -> List[Sicht]:
         return formteil_bild.balkenschuh(self)
+
+    def raumbild(self) -> Raumbild:
+        return formteil_bild.schuh_im_raum(self)
 
 
 class Balkenschuh(ImHolz):

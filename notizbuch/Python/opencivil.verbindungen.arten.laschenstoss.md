@@ -1,5 +1,5 @@
 ---
-erzeugt: dd508ef048ce
+erzeugt: 96f02dc5ff88
 art: modul
 tags: [modul]
 ---
@@ -77,6 +77,12 @@ def zeichnung(self) -> List[Sicht]
 
 Ansicht und Schnitt der einen Seite.
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### Laschenstoss
 
 ```python
@@ -125,6 +131,7 @@ def annahme(self) -> str
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

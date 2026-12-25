@@ -1,5 +1,5 @@
 ---
-erzeugt: b467790c8139
+erzeugt: 3a8529d70ca8
 art: modul
 tags: [modul]
 ---
@@ -202,6 +202,12 @@ def zeichnung(self) -> List[Sicht]
 
 Ansicht und Blick auf die Platte.
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 #### Form.bausteine
 
 ```python
@@ -299,6 +305,7 @@ Was auffällt, ohne ein Nachweis zu sein: ob der Anschluss weich ist, und die Na
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

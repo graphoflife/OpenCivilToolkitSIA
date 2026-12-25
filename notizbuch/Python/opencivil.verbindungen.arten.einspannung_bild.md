@@ -1,5 +1,5 @@
 ---
-erzeugt: 189dcfb98403
+erzeugt: 25bfa11ca66f
 art: modul
 tags: [modul]
 ---
@@ -32,11 +32,18 @@ def _streifen(f: 'Form') -> List[List[Punkt]]
 
 Die Streifen unter den zwei Flanschen.
 
+### raum
+
+```python
+def raum(f: 'Form') -> Raumbild
+```
+
 
 ## Braucht
 
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.stuetzenfuss_bild]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

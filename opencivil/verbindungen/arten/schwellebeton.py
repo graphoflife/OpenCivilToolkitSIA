@@ -26,6 +26,7 @@ from opencivil.verbindungen.arten.holz_beton import Holzfussverbindung, haltfeld
 from opencivil.verbindungen.bauteil import Verbindungsbefund
 from opencivil.verbindungen.holzfuss import Halt, Holzfuss
 from opencivil.verbindungen.mittel import unterlage
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 
@@ -84,6 +85,9 @@ class Form(Fugenform):
 
     def zeichnung(self) -> List[Sicht]:
         return holz_beton_bild.schwelle(self)
+
+    def raumbild(self) -> Raumbild:
+        return holz_beton_bild.schwelle_im_raum(self)
 
 
 class SchwelleAufBeton(Holzfussverbindung):

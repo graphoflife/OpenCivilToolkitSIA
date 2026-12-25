@@ -1,5 +1,5 @@
 ---
-erzeugt: ef5f225538aa
+erzeugt: ac40d23f9e3a
 art: modul
 tags: [modul]
 ---
@@ -122,6 +122,12 @@ def nicht_geprueft(self) -> Sequence[str]
 def zeichnung(self) -> List[Sicht]
 ```
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### Holzauflager
 
 ```python
@@ -191,6 +197,7 @@ def lage_schreiben(self, f: Form, p: Protokoll) -> None
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_druck]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

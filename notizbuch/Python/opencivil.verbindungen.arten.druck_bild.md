@@ -1,5 +1,5 @@
 ---
-erzeugt: 95e2c5e1c09b
+erzeugt: 8b32191c3f96
 art: modul
 tags: [modul]
 ---
@@ -26,6 +26,14 @@ In mm. Die Fuge liegt auf der Höhe null.
 def schwelle(f: '_schwelle.Form') -> List[Sicht]
 ```
 
+### _traeger
+
+```python
+def _traeger(f: 'holzauflager.Form') -> List[Punkt]
+```
+
+Der Träger von der Seite, mit seiner Ausklinkung.
+
 ### auflager
 
 ```python
@@ -40,6 +48,14 @@ def _stirn(s: Sicht, von: Tuple[float, float], bis: Tuple[float, float]) -> None
 
 Eine schräge Fläche, die drückt, als Streifen.
 
+### _einschnitt
+
+```python
+def _einschnitt(f: '_versatz.Form') -> Tuple[List[Punkt], List[Punkt]]
+```
+
+Der Rand des Einschnitts von vorn nach hinten, und die ganze Strebe von der Seite.
+
 ### versatz
 
 ```python
@@ -47,6 +63,32 @@ def versatz(f: '_versatz.Form') -> List[Sicht]
 ```
 
 Der Einschnitt beginnt bei null, die Oberkante des Gurts liegt auf null.
+
+### _druckt
+
+```python
+def _druckt(r: Raumbild, x: Spanne, y: Spanne) -> None
+```
+
+Die Fläche, die drückt, so weit vor dem Holz, dass man sie sieht.
+
+### schwelle_im_raum
+
+```python
+def schwelle_im_raum(f: '_schwelle.Form') -> Raumbild
+```
+
+### auflager_im_raum
+
+```python
+def auflager_im_raum(f: 'holzauflager.Form') -> Raumbild
+```
+
+### versatz_im_raum
+
+```python
+def versatz_im_raum(f: '_versatz.Form') -> Raumbild
+```
 
 
 ## Konstanten
@@ -60,6 +102,7 @@ Der Einschnitt beginnt bei null, die Oberkante des Gurts liegt auf null.
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.versatz]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

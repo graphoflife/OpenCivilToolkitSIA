@@ -36,6 +36,7 @@ from opencivil.verbindungen.arten.holz_an_blech import Blechende, HolzAnBlech, r
 from opencivil.verbindungen.arten.holzende import TOLERANZ, holzfelder, regelfelder
 from opencivil.verbindungen.mittel import nagel
 from opencivil.verbindungen.mittel.nagel import Bohrung, Nagel, Nagelgroesse, Nagellagen
+from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
 
 
@@ -128,6 +129,9 @@ class Form(GenagelteForm, Blechende):
     def zeichnung(self) -> List[Sicht]:
         """Ansicht und Schnitt."""
         return holz_bild.bild_genagelt(self)
+
+    def raumbild(self) -> Raumbild:
+        return holz_bild.raum_genagelt(self)
 
 
 class Genagelt(MitNaegeln, HolzAnBlech):

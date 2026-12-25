@@ -16,10 +16,11 @@ durch die Hölzer.
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING, List
+from typing import TYPE_CHECKING, List, Tuple
 
 from opencivil.core.sprache import T
-from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht
+from opencivil.verbindungen.raumbild import Raumbild, Spanne
+from opencivil.verbindungen.zeichnung import Mass, Punkt, Rolle, Sicht
 
 if TYPE_CHECKING:
     from opencivil.verbindungen.arten.gekreuzt import Form
@@ -41,6 +42,9 @@ class _Masse:
         self.breit = self.halb / self.q
         """Vom Schnittpunkt längs des Stabs bis zum Rand des zweiten Holzes."""
 
+        self.lang = (self.h + self.halb * abs(self.c)) / self.q + UEBERSTAND
+        """Vom Schnittpunkt bis dahin, wo das zweite Holz im Bild abbricht."""
+
         self.ende = self.rand(self.h, 1) if self.c >= 0.0 else self.rand(-self.h, 1)
         self.ende += UEBERSTAND
         self.orte = [(x * mm, (z + f.versatz) * mm) for x, z in f.bild.punkte()]
@@ -49,6 +53,11 @@ class _Masse:
     def rand(self, z: float, seite: int) -> float:
         """Wo der linke (-1) oder rechte Rand des zweiten Holzes auf der Höhe z liegt."""
         return z * self.c / self.q + seite * self.breit
+
+    def zweites(self) -> List[Punkt]:
+        """Der Umriss des zweiten Holzes."""
+        return [(a * self.c - b * self.q, a * self.q + b * self.c) for a, b in (
+            (-self.lang, -self.halb), (self.lang, -self.halb), (self.lang, self.halb), (-self.lang, self.halb))]
 
 
 def bild(f: "Form") -> List[Sicht]:
@@ -60,15 +69,13 @@ def bild(f: "Form") -> List[Sicht]:
 def _ansicht(f: "Form", m: _Masse) -> Sicht:
     s = Sicht(T("Ansicht"))
     vorne = not f.zweites_doppelt
-    lang = (m.h + m.halb * abs(m.c)) / m.q + UEBERSTAND
 
     def stab() -> None:
         s.rechteck(Rolle.HOLZ, (m.u, m.ende), (-m.h, m.h))
 
     if not vorne:
         stab()
-    s.flaeche(Rolle.LASCHE, [(a * m.c - b * m.q, a * m.q + b * m.c) for a, b in (
-        (-lang, -m.halb), (lang, -m.halb), (lang, m.halb), (-lang, m.halb))])
+    s.flaeche(Rolle.LASCHE, m.zweites())
     if vorne:
         stab()
         for seite in (-1, 1):
@@ -80,7 +87,7 @@ def _ansicht(f: "Form", m: _Masse) -> Sicht:
         if set(links.values()) == {m.u}:
             s.linie(Rolle.VERDECKT, (m.u, -m.h), (m.u, m.h))
     s.linie(Rolle.ACHSE, (m.u, 0.0), (m.ende, 0.0))
-    s.linie(Rolle.ACHSE, (-lang * m.c, -lang * m.q), (lang * m.c, lang * m.q))
+    s.linie(Rolle.ACHSE, (-m.lang * m.c, -m.lang * m.q), (m.lang * m.c, m.lang * m.q))
     for ort in m.orte:
         s.kreis(Rolle.SCHRAUBE, ort, m.r)
 
@@ -101,16 +108,20 @@ def _ansicht(f: "Form", m: _Masse) -> Sicht:
     return s
 
 
-def _schnitt(f: "Form", m: _Masse) -> Sicht:
-    s = Sicht(T("Schnitt durch die Bolzen"))
+def _lagen(f: "Form") -> Tuple[List[Spanne], List[Spanne]]:
+    """Wo quer durch die Verbindung der Stab liegt und wo das zweite Holz, mm."""
     b, b_2 = f.b * 1e3, f.b_2 * 1e3
     if f.lagen.fugen == 1:
-        stab, zweites = [(0.0, b)], [(-b_2, 0.0)]
-    else:
-        innen, aussen = (b, b_2) if f.zweites_doppelt else (b_2, b)
-        mitte = [(-innen / 2.0, innen / 2.0)]
-        seiten = [(innen / 2.0, innen / 2.0 + aussen), (-innen / 2.0 - aussen, -innen / 2.0)]
-        stab, zweites = (mitte, seiten) if f.zweites_doppelt else (seiten, mitte)
+        return [(0.0, b)], [(-b_2, 0.0)]
+    innen, aussen = (b, b_2) if f.zweites_doppelt else (b_2, b)
+    mitte = [(-innen / 2.0, innen / 2.0)]
+    seiten = [(innen / 2.0, innen / 2.0 + aussen), (-innen / 2.0 - aussen, -innen / 2.0)]
+    return (mitte, seiten) if f.zweites_doppelt else (seiten, mitte)
+
+
+def _schnitt(f: "Form", m: _Masse) -> Sicht:
+    s = Sicht(T("Schnitt durch die Bolzen"))
+    stab, zweites = _lagen(f)
     for y in stab:
         s.rechteck(Rolle.HOLZ, (m.u, m.ende), y)
     for y in zweites:
@@ -122,3 +133,17 @@ def _schnitt(f: "Form", m: _Masse) -> Sicht:
     s.masse += [Mass("b", stab[0][1], stab[0][0], True, 0), Mass("b_2", zweites[0][1], zweites[0][0],
                                                                   True, 0)]
     return s
+
+
+def raum(f: "Form") -> Raumbild:
+    m, r = _Masse(f), Raumbild()
+    stab, zweites = _lagen(f)
+    # Im Schnitt zeigt die zweite Achse zum Betrachter der Ansicht, im Raum von ihm weg.
+    for y in stab:
+        r.quader(Rolle.HOLZ, (m.u, m.ende), (-y[1], -y[0]), (-m.h, m.h))
+    for y in zweites:
+        r.quer(Rolle.LASCHE, m.zweites(), (-y[1], -y[0]))
+    alle = [-y for paar in (*stab, *zweites) for y in paar]
+    for x, z in m.orte:
+        r.schraube((x, min(alle), z), (x, max(alle), z), 2.0 * m.r)
+    return r

@@ -1,5 +1,5 @@
 ---
-erzeugt: 761abe18943b
+erzeugt: f2bc726400ec
 art: modul
 tags: [modul]
 ---
@@ -106,6 +106,12 @@ def zeichnung(self) -> List[Sicht]
 
 Ansicht und Schnitt.
 
+#### Form.raumbild
+
+```python
+def raumbild(self) -> Raumbild
+```
+
 ### Schlitzblech
 
 ```python
@@ -156,6 +162,7 @@ def annahme(self) -> str
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von
