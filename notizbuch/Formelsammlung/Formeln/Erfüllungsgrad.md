@@ -1,5 +1,5 @@
 ---
-erzeugt: 2354f99f6fb7
+erzeugt: a7bf58c453ab
 art: formel
 tags: [formel]
 ---
@@ -123,6 +123,9 @@ $$
 - [[Nägel im Holz]]
 - [[Formteil nach Datenblatt]]
 - [[Querzug im Holz]]
+- [[Druck unter der Lagerplatte]]
+- [[Steg über dem Auflager]]
+- [[Kraft längs des Trägers]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

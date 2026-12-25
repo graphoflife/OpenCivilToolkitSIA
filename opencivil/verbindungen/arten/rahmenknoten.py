@@ -505,32 +505,13 @@ class Rahmenknoten(Verbindung):
                      referenz="SIA 263:2013, 4.6.5.1; 4.5.1.3, (7)", name="Knicken eines Rippenpaars")
             return N
         s_s, b_S = w.laenge("t_fT", "t_{f,T}", f.am_traeger("t_f")), w.laenge("b_Sf", "b_{St}", f.an_stuetze("b"))
-        beta = []
-        for nummer, vorlage, werte, titel, name in (
-                (1, r"\min\left[\sqrt[4]{\frac{@b / 2}{5 \cdot @t}};\ 1.25\right]", {"b": b_S, "t": t_f},
-                 T("Beiwert für die Schlankheit des Flanschs"), "Beiwert β₁ einer Krafteinleitung"),
-                (2, r"\max\left[\sqrt{\frac{60 \cdot @w}{@h - @t}};\ 1\right]", {"w": t_w, "h": h, "t": t_f},
-                 T("Beiwert für die Schlankheit des Stegs"), "Beiwert β₂ einer Krafteinleitung"),
-                (3, r"\min\left[1 + \frac{@s}{@h - @t};\ 1.5\right]", {"s": s_s, "h": h, "t": t_f},
-                 T("Beiwert für die Länge, auf der die Kraft angreift"), "Beiwert β₃ einer Krafteinleitung"),
-                (4, r"\min\left[1.5 - @e;\ 1\right]", {"e": e["eta_S"]},
-                 T("Beiwert für die Druckspannung in der Stütze"), "Beiwert β₄ einer Krafteinleitung")):
-            wert = w.zahl(f"beta_{nummer}", rf"\beta_{nummer}", frei[nummer - 1])
-            p.formel(wert, vorlage, werte, titel=titel, referenz=krafteinleitung.REFERENZ_BEIWERTE, name=name)
-            beta.append(wert)
         F = w.kraft(f"F_D{s.kurz}", f"F_{{{mit('D')},Rd}}", frei.F)
-        werte = {"w": t_w, "f": e["f_y_tragend"], "E": E_a, "t": t_f, "g": g,
-                 **{f"b{i}": x for i, x in enumerate(beta, 1)}}
-        vorlage = (r"\frac{0.5 \cdot \left(@w\right)^{2} \cdot @f}{@g} \cdot \sqrt{\frac{@E}{@f} \cdot "
-                   r"\frac{@t}{@w}} \cdot @b1 \cdot @b2 \cdot @b3 \cdot @b4")
-        titel, name = T("Der Steg der Stütze, bis er ausweicht"), "Krafteinleitung, bis der Steg ausweicht"
-        referenz = krafteinleitung.REFERENZ_STABILITAET
-        if frei.ende < 1.0:
-            werte["k"] = w.zahl(f"k_E{s.kurz}", f"k_{{{mit('E')}}}", frei.ende)
-            p.wert(werte["k"], titel=T("Am Ende der Stütze gilt ein Teil: halb am Rand, ganz ab ihrer halben Höhe"),
-                   referenz=krafteinleitung.REFERENZ_ENDE)
-            vorlage, name = vorlage + r" \cdot @k", "Krafteinleitung am Ende eines Profils"
-        p.formel(F, vorlage, werte, titel=titel, referenz=referenz, name=name)
+        krafteinleitung.ausweichen_schreiben(
+            p, w, frei, F=F, ende=(f"k_E{s.kurz}", f"k_{{{mit('E')}}}"), s_s=s_s, t_w=t_w, t_f=t_f, h=h, b=b_S,
+            f_y=e["f_y_tragend"], E=E_a, gamma_M1=g, eta=e["eta_S"],
+            titel=T("Der Steg der Stütze, bis er ausweicht"),
+            titel_eta=T("Beiwert für die Druckspannung in der Stütze"),
+            titel_ende=T("Am Ende der Stütze gilt ein Teil: halb am Rand, ganz ab ihrer halben Höhe"))
         return F
 
     @staticmethod

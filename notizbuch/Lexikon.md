@@ -1,5 +1,5 @@
 ---
-erzeugt: 5c67dcef0a12
+erzeugt: bf75ac0c4683
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-303 Begriffe.
+304 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -171,6 +171,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Krümmung · die Krümmungen | curvature · curvatures | la courbure · les courbures | la curvatura · le curvature |
 | das Lager · die Lager | bearing · bearings ? | l’appareil d’appui · les appareils d’appui | l’apparecchio d’appoggio · gli apparecchi d’appoggio ? |
 | die Lagerfuge · die Lagerfugen | bed joint · bed joints ? | le joint d’assise · les joints d’assise ? | il giunto orizzontale · i giunti orizzontali ? |
+| die Lagerplatte · die Lagerplatten | bearing plate · bearing plates ? | la plaque d’appui · les plaques d’appui ? | la piastra d’appoggio · le piastre d’appoggio ? |
 | die Lamelle · die Lamellen | slice · slices ? | la tranche · les tranches ? | il concio · i conci ? |
 | die Längsbewehrung · die Längsbewehrungen | longitudinal reinforcement ? | l’armature longitudinale · les armatures longitudinales ? | l’armatura longitudinale · le armature longitudinali ? |
 | der Längsschub · die Längsschübe | longitudinal shear ? | le cisaillement longitudinal · les cisaillement longitudinal ? | il taglio longitudinale · i taglio longitudinale ? |
@@ -660,6 +661,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Lagerfuge**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Lagerfuge**, Français: nur aus Auszügen einer Suche belegt
 - **Lagerfuge**, Italiano: nur aus Auszügen einer Suche belegt; auch «giunto di letto»
+- **Lagerplatte**, English: nicht nachgeschlagen
+- **Lagerplatte**, Français: nicht nachgeschlagen
+- **Lagerplatte**, Italiano: nicht nachgeschlagen
 - **Lamelle**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Lamelle**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Lamelle**, Italiano: nur aus Auszügen einer Suche belegt; auch «striscia» («metodo delle strisce»)
@@ -1098,7 +1102,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
 - Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Giebel (en), Giebel (fr), Giebel (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)
-- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Ausklinkung (en), Ausklinkung (fr), Ausklinkung (it), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rahmenknoten (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubfeld (en), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stegblech (en), Steife (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Stützenstoss (en), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Trägerstoss (en), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it)
+- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Ausklinkung (en), Ausklinkung (fr), Ausklinkung (it), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Lagerplatte (en), Lagerplatte (fr), Lagerplatte (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rahmenknoten (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubfeld (en), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stegblech (en), Steife (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Stützenstoss (en), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Trägerstoss (en), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990 1.5.1.1): Bauwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990; SIA 260 en: Basis of structural design): Tragwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 5.6.4): Fachwerkmodell (en)

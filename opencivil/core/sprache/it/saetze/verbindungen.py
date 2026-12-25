@@ -4221,4 +4221,164 @@ SAETZE: Dict[str, str] = {
         (
             "l’area è b per b_2, senza supplemento per [Holz:il] accanto. Il tipo per "
             "[Auflager:il] [Träger:del] è più preciso"),
+    "Auflagerkraft gegen Widerstand": "[Auflagerkraft:Sg] contro [Widerstand:sg]",
+    "Bis der Steg ausweicht": "Finché [Steg:il] sbanda",
+    "Bis der Steg fliesst": "Finché [Steg:il] snerva",
+    "Breite der Lagerplatte, quer zum Träger":
+        "Larghezza [Lagerplatte:del], perpendicolare [Träger:al]",
+    "Breite des Betons, quer zum Träger": "Larghezza [Beton:del], perpendicolare [Träger:al]",
+    "Breite, auf der der Steg mitträgt, bis zum Ende des Trägers":
+        "Larghezza su cui [Steg:il] collabora, fino all’estremità [Träger:del]",
+    "Der Beton ist schmaler als die Lagerplatte: B muss mindestens {ab:.0f} mm sein.":
+        "[Beton:Il] è più stretto [Lagerplatte:del]: B deve essere almeno {ab:.0f} mm.",
+    "Der Steg, bis er ausweicht": "[Steg:Il], finché sbanda",
+    "Der Steg, bis er fliesst": "[Steg:Il], finché snerva",
+    (
+        "Der Träger endet hier: sein Flansch hat über dem Auflager keine Längsspannung. Rippen hat"
+        " er keine."):
+        (
+            "[Träger:Il] finisce qui: la sua [Flansch:sg] non ha [Spannung:sg] longitudinale sopra"
+            " [Auflager:il]. Non ha [Steife:pl]."),
+    (
+        "Der Träger selbst: Biegung, Querkraft und Kippen. Am Auflager muss ihn etwas gegen "
+        "Verdrehen halten."):
+        (
+            "[Träger:Il] stessa: [Biegung:sg], [Querkraft:sg] e [Kippen:sg]. [Auflager:Al] "
+            "qualcosa deve impedirle di ruotare."),
+    "Dicke der Lagerplatte|stahl": "Spessore [Lagerplatte:del]",
+    "Die Lagerplatte steht hinten über den Beton vor: d muss mindestens {ab:.0f} mm sein.":
+        "[Lagerplatte:Il] sporge dietro oltre [Beton:il]: d deve essere almeno {ab:.0f} mm.",
+    (
+        "Die Querzugkräfte unter der Lagerplatte nehmen Querdruck oder Bewehrung auf, wie 4.2.1.11"
+        " es verlangt."):
+        (
+            "Le forze di spacco sotto [Lagerplatte:il] sono assorbite da una compressione "
+            "trasversale o [Bewehrung:dal], come richiede 4.2.1.11."),
+    "Druck unter der Lagerplatte": "Pressione sotto [Lagerplatte:il]",
+    (
+        "Ein Träger liegt mit seinem Ende auf einer Lagerplatte und Mörtel, etwa auf einer Wand: "
+        "für die Auflagerkraft"):
+        (
+            "[Träger:Un] poggia con la sua estremità su [Lagerplatte:un] e [Mörtel:sg], ad esempio"
+            " su [Wand:un]: per [Auflagerkraft:il]"),
+    "Eine Kraft quer zum Träger.": "Una forza perpendicolare [Träger:al].",
+    "Fläche der Lagerplatte": "Area [Lagerplatte:del]",
+    "Höhe des Betons unter der Lagerplatte": "Altezza [Beton:del] sotto [Lagerplatte:il]",
+    "Je dicker, desto breiter drückt sie neben dem Steg":
+        "Più è spessa, più preme in larghezza accanto [Steg:al]",
+    "Kraft längs des Trägers": "Forza lungo [Träger:il]",
+    "Kraft längs gegen Reibung": "Forza longitudinale contro attrito",
+    "Lagerplatte|stahl": "[Lagerplatte:Sg]",
+    "Länge der Lagerplatte, längs des Trägers": "Lunghezza [Lagerplatte:del], lungo [Träger:il]",
+    "Länge, auf der sie drückt: der Träger verdreht sich und drückt vorn mehr":
+        "Lunghezza su cui preme: [Träger:il] ruota e preme di più davanti",
+    "Längs des Trägers": "Lungo [Träger:il]",
+    "Längs des Trägers, etwa die Dicke der Wand":
+        "Lungo [Träger:il], ad esempio lo spessore [Wand:del]",
+    "Ohne Druck gibt es keine Reibung.": "Senza pressione non c’è attrito.",
+    "Quer zum Träger": "Perpendicolare [Träger:al]",
+    "Reibbeiwert zwischen Lagerplatte und Mörtel":
+        "Coefficiente d’attrito tra [Lagerplatte:il] e [Mörtel:il]",
+    "Reibung unter der Lagerplatte, mit der Auflagerkraft dieser Kombination":
+        "Attrito sotto [Lagerplatte:il], con [Auflagerkraft:il] di questa combinazione",
+    "Steg über dem Auflager": "[Steg:Sg] sopra [Auflager:il]",
+    "Tiefe des Betons": "Profondità [Beton:del]",
+    "Tiefe des Betons, längs des Trägers": "Profondità [Beton:del], lungo [Träger:il]",
+    (
+        "Wie der Träger an der Lagerplatte hält, etwa mit zwei Nähten. Auch eine Kraft längs muss "
+        "dort durch."):
+        (
+            "Come [Träger:il] è fissata [Lagerplatte:al], ad esempio con due [Naht:pl]. Anche una "
+            "forza longitudinale deve passare di lì."),
+    "Wie weit der Träger hinter der Lagerplatte weitergeht":
+        "Di quanto [Träger:il] prosegue dietro [Lagerplatte:il]",
+    "der Steg fliesst": "[Steg:il] snerva",
+    "der Steg weicht aus": "[Steg:il] sbanda",
+    (
+        "die Kraft längs des Trägers. Sie hält nur die Reibung, mit der Auflagerkraft derselben "
+        "Kombination"):
+        (
+            "la forza lungo [Träger:il]. La trattiene solo l’attrito, con [Auflagerkraft:il] della"
+            " stessa combinazione"),
+    "ein I-Profil, ohne Rippen über dem Auflager":
+        "un profilo a I, senza [Steife:pl] sopra [Auflager:il]",
+    "je Kombination die Bemessungswerte am Auflager":
+        "per ogni combinazione, i [Bemessungswert:pl] [Auflager:al]",
+    (
+        "{traeger} auf einer Lagerplatte {l_p:.0f} × {b_p:.0f} × {t:.0f} mm, auf {t_m:.0f} mm "
+        "Mörtel. V ist die Auflagerkraft, nach unten positiv; N wirkt längs des Trägers."):
+        (
+            "{traeger} su [Lagerplatte:un] {l_p:.0f} × {b_p:.0f} × {t:.0f} mm, su {t_m:.0f} mm di "
+            "[Mörtel:sg]. V è [Auflagerkraft:il], positiva verso il basso; N agisce lungo "
+            "[Träger:il]."),
+    "Abstand der Lagerplatte vom vorderen Rand des Betons":
+        "Distanza tra [Lagerplatte:il] e [Rand:il] anteriore [Beton:del]",
+    "Am Ende des Trägers gilt ein Teil: halb am Rand, ganz ab seiner halben Höhe":
+        (
+            "All’estremità [Träger:del] vale una parte: metà [Rand:al], tutto da metà della sua "
+            "altezza"),
+    "Bis zum Ende des Trägers; 0, wo er mit der Platte aufhört":
+        "Fino all’estremità [Träger:del]; 0 dove finisce con [Lagerplatte:il]",
+    "Breite, auf der die Platte drückt": "Larghezza su cui preme [Lagerplatte:il]",
+    (
+        "Der Beton selbst: die Last neben der Mitte der Wand, die Bewehrung gegen den Querzug und "
+        "das Abplatzen der Kante vor der Platte."):
+        (
+            "[Beton:Il] stesso: [Last:il] accanto al centro [Wand:del], [Bewehrung:il] contro lo "
+            "spacco e il distacco [Rand:del] davanti [Lagerplatte:al]."),
+    "Der Träger hebt ab: das braucht Anker im Beton, und die sind hier nicht geprüft.":
+        (
+            "[Träger:Il] si solleva: servono [Ankerschraube:pl] [Beton:nel], e qui non sono "
+            "verificati."),
+    "Quer zum Träger, die Platte in der Mitte":
+        "Perpendicolare [Träger:al], [Lagerplatte:il] al centro",
+    "Randabstand": "Distanza [Rand:dal]",
+    "So weit neben dem Flansch drückt die Platte allein, elastisch":
+        "Fin qui accanto [Flansch:al] [Lagerplatte:il] preme da sola, elastica",
+    "So weit neben dem Steg drücken Flansch und Platte zusammen, elastisch":
+        "Fin qui accanto [Steg:al] [Flansch:il] e [Lagerplatte:il] premono insieme, elastiche",
+    "Tiefe des Betons, in dessen Mitte die Platte liegt":
+        "Profondità [Beton:del] al centro del quale si trova [Lagerplatte:il]",
+    "Vom vorderen Rand des Betons bis zur Platte":
+        "[Rand:Dal] anteriore [Beton:del] fino [Lagerplatte:al]",
+    "Was die Fläche trägt, die unter der Platte drückt":
+        "Quanto porta l’area che preme sotto [Lagerplatte:il]",
+    (
+        "der Träger verdreht sich und drückt vorn mehr als hinten. Gerechnet ist mit den vorderen "
+        "zwei Dritteln"):
+        "[Träger:il] ruota e preme di più davanti che dietro. Si conta con i due terzi anteriori",
+    "die Auflagerkraft, nach unten positiv. Hebt der Träger ab, braucht es Anker im Beton":
+        (
+            "[Auflagerkraft:il], positiva verso il basso. Se [Träger:il] si solleva, servono "
+            "[Ankerschraube:pl] [Beton:nel]"),
+    (
+        "er leitet die Auflagerkraft ein. Reicht er nicht, hilft eine längere Platte oder ein "
+        "Träger mit dickerem Steg"):
+        (
+            "introduce [Auflagerkraft:il]. Se non basta, aiuta una [Lagerplatte:sg] più lunga o "
+            "[Träger:un] con [Steg:sg] più spessa"),
+    (
+        "geht der Träger hinter der Platte weiter, trägt sein Steg mehr: am Ende weicht er früher "
+        "aus"):
+        (
+            "se [Träger:il] prosegue dietro [Lagerplatte:il], la sua [Steg:sg] porta di più: "
+            "all’estremità sbanda prima"),
+    (
+        "liegt die Platte nahe an der Kante, trägt der Beton unter ihr kaum mehr als f_cd, und die"
+        " Kante kann abplatzen"):
+        (
+            "se [Lagerplatte:il] è vicina [Rand:al], [Beton:il] sotto di essa porta poco più di "
+            "f_cd, e [Rand:il] può staccarsi"),
+    (
+        "liegt die Platte quer zum Träger nicht in der Mitte, zählt für B der doppelte Abstand von"
+        " ihrer Achse zum näheren Rand"):
+        (
+            "se [Lagerplatte:il] non è al centro perpendicolarmente [Träger:al], per B vale il "
+            "doppio della distanza dal suo [Achse:sg] [Rand:al] più vicino"),
+    (
+        "neben dem Steg biegen sich Flansch und Platte weg: je dicker die Platte, desto breiter "
+        "drückt sie"):
+        (
+            "accanto [Steg:al] [Flansch:il] e [Lagerplatte:il] si piegano via: più "
+            "[Lagerplatte:il] è spessa, più preme in larghezza"),
 }

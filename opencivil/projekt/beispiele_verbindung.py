@@ -33,7 +33,8 @@ def verbindungen(p: Projekt) -> None:
     (:func:`_gekreuzte`), die Druckstösse (:func:`_druckstoesse`), die Versätze
     (:func:`_versaetze`), die schrägen Schrauben (:func:`_vollgewinde`), die
     genagelten Lochbleche (:func:`_lochbleche`), die Stützenfüsse
-    (:func:`_stuetzenfuesse`) und die eingespannten (:func:`_einspannungen`).
+    (:func:`_stuetzenfuesse`), die eingespannten (:func:`_einspannungen`) und die
+    Träger auf Beton (:func:`_stahlauflager`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -86,6 +87,7 @@ def verbindungen(p: Projekt) -> None:
     _winkelverbinder(p, fichte, eiche)
     _stuetzenfuesse(p)
     _einspannungen(p)
+    _stahlauflager(p)
     _holz_auf_beton(p, fichte)
     _fugen(p)
 
@@ -551,6 +553,22 @@ def _holz_auf_beton(p: Projekt, fichte: str) -> None:
         "halt": "produkt", "V_R": 8.0, "Z_R": 12.0, "datenblatt": T("angenommen, für das Beispiel")})
     anker.kombination(T("Volle Last"), N=-60.0, V=9.0)
     anker.kombination(T("Wind hebt ab"), N=8.0, V=4.0)
+
+
+def _stahlauflager(p: Projekt) -> None:
+    """
+    Ein HEB 300, den der Wind anhebt und längs schiebt. Ein hoher Träger auf
+    einer kleinen Platte am Rand: weder Mörtel noch Steg genügen, und die Fuge
+    ist zu dick. Und eine Platte, die hinten über die Wand vorsteht.
+    """
+    wind = p.verbindung(T("Schwerer Träger auf der Wand"), art="stahlauflager", traeger="HEB 300",
+                        stahlauflager={"l_p": 200.0, "b_p": 300.0, "t": 40.0, "a_R": 25.0, "ue": 20.0, "d": 300.0})
+    wind.kombination(T("Volle Last"), V=400.0, N=-30.0)
+    wind.kombination(T("Wind hebt ab"), V=-10.0, N=20.0)
+    p.verbindung(T("Kleine Lagerplatte am Rand"), art="stahlauflager", traeger="IPE 500", stahlauflager={
+        "l_p": 100.0, "t": 15.0, "a_R": 0.0}).kombination(T("Volle Last"), V=500.0)
+    p.verbindung(T("Lagerplatte über der Wand"), art="stahlauflager",
+                 stahlauflager={"a_R": 120.0}).kombination(T("Volle Last"), V=80.0)
 
 
 def _fugen(p: Projekt) -> None:

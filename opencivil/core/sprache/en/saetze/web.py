@@ -680,4 +680,8 @@ SAETZE: Dict[str, str] = {
         (
             "The metal part is only indicated: how thick it is and where exactly its nails sit is "
             "given in the data sheet."),
+    "Hervorgehoben ist die Fläche, die drückt: sie trägt {N}. Der Steg darüber leitet {F} ein.":
+        (
+            "Highlighted is the area that presses: it carries {N}. The [Steg:sg] above introduces "
+            "{F}."),
 }

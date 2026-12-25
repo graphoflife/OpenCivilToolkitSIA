@@ -1,5 +1,5 @@
 ---
-erzeugt: b89aba22b5ac
+erzeugt: 0aa58cff8a81
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.6.3.1, (15)"
@@ -11,6 +11,12 @@ normstelle: "SIA 263:2013, 4.6.3.1, (15)"
 
 $$
 F_{D,Rd} = \frac{0.5 \cdot \left(t_{w,S}\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_{f,S}}{t_{w,S}}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4
+$$
+
+*In der Herleitung: «Der Steg, bis er ausweicht»*
+
+$$
+F_{D,Rd} = \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_{y}}{\gamma_{M1}} \cdot \sqrt{\frac{E_{a}}{f_{y}} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3
 $$
 
 ## Grössen
@@ -26,6 +32,10 @@ $$
 | $\beta_2$ | – | – | [[Beiwert β₂ einer Krafteinleitung]] |
 | $\beta_3$ | – | – | [[Beiwert β₃ einer Krafteinleitung]] |
 | $\beta_4$ | – | – | [[Beiwert β₄ einer Krafteinleitung]] |
+| $t_w$ | – | mm | Zwischenwert |
+| $f_{y}$ | Streckgrenze | N/mm² | Vorgabe |
+| $E_{a}$ | Elastizitätsmodul des Baustahls | N/mm² | Vorgabe |
+| $t_f$ | – | mm | Zwischenwert |
 
 ## Beispiel
 
@@ -39,13 +49,23 @@ $$
 \end{aligned}
 $$
 
+Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+
+$$
+\begin{aligned}
+  F_{D,Rd} &= \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} \cdot \sqrt{\frac{E_{a,\text{S355}}}{f_{y,\text{S355}}} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \\
+  &= \frac{0.5 \cdot \left(11\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{19\,\mathrm{mm}}{11\,\mathrm{mm}}} \cdot 1.121 \cdot 1.533 \cdot 1.474 \\
+  &= 1656.2\,\mathrm{kN}
+\end{aligned}
+$$
+
 ## Gebraucht von
 
 - [[Flanschkraft auf Druck]]
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.rahmenknoten#Rahmenknoten._druck_schreiben|Rahmenknoten._druck_schreiben]]
+- [[opencivil.verbindungen.mittel.krafteinleitung#ausweichen_schreiben|ausweichen_schreiben]]
 
 ## Themen
 

@@ -620,6 +620,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder stahlauflager": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder statikdiagramm": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -895,10 +899,10 @@
   "opencivil/stabwerk/art.py": 10,
   "opencivil/stabwerk/querschnitte.py": 24,
   "opencivil/stahlprofile/formen.py": 11,
-  "opencivil/verbindungen/arten/rahmenknoten.py": 6,
   "opencivil/verbindungen/arten/schwellebeton.py": 2,
   "opencivil/verbindungen/mittel/anker.py": 2,
   "opencivil/verbindungen/mittel/holz_an_holz.py": 4,
+  "opencivil/verbindungen/mittel/krafteinleitung.py": 6,
   "opencivil/verbindungen/mittel/nagel.py": 4,
   "opencivil/verbindungen/nachweise.py": 2,
   "opencivil/web/anfrage.py": 2,
@@ -934,7 +938,7 @@
   "web/js/vb_profilstoss.js": 4,
   "web/js/vb_rahmenknoten.js": 4,
   "web/js/vb_stirnplatte.js": 3,
-  "web/js/vb_stuetzenfuss.js": 4,
+  "web/js/vb_stuetzenfuss.js": 6,
   "web/js/vb_vollgewinde.js": 4,
   "web/js/vb_winkelanschluss.js": 3
  }

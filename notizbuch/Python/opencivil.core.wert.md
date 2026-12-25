@@ -1,5 +1,5 @@
 ---
-erzeugt: 59908c6f9c5c
+erzeugt: 5f27f5a415da
 art: modul
 tags: [modul]
 ---
@@ -422,6 +422,7 @@ def beschreibung(self) -> str
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
+- [[opencivil.verbindungen.mittel.krafteinleitung]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]

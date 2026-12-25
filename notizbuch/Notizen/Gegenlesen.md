@@ -441,3 +441,7 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       strength, tenue à l’arrachement, tenuta all’estrazione, weil résistance
       im Lexikon der Widerstand ist; «Fuge» joint, joint,
       giunto; «Zulassung» approval, agrément, omologazione
+
+- [ ] Fürs Gegenlesen, aus dem Träger auf Beton: «Lagerplatte» en bearing plate,
+      fr plaque d’appui, it piastra d’appoggio; «ausweichen» buckle, se dérober,
+      sbandare; «Abplatzen» spalling, éclatement, distacco

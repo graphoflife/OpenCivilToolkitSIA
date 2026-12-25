@@ -1,5 +1,5 @@
 ---
-erzeugt: 702b5db7c5ed
+erzeugt: fbdbade0bc16
 art: modul
 tags: [modul]
 ---
@@ -502,6 +502,8 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
+- [[opencivil.verbindungen.arten.stahlauflager]]
+- [[opencivil.verbindungen.arten.stahlauflager_bild]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
@@ -522,6 +524,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.mittel.formteil]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
+- [[opencivil.verbindungen.mittel.krafteinleitung]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]
@@ -529,6 +532,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.mittel.unterlage]]
 - [[opencivil.verbindungen.mittel.vollgewinde]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_auflager]]
 - [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.nachweise_einspannung]]
 - [[opencivil.verbindungen.nachweise_formteil]]

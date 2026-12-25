@@ -7,6 +7,24 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, neunter Teil a) – Träger auf Beton
+
+Neu unter «Stahl–Beton»: ein I-Profil liegt mit seinem Ende auf einer Lagerplatte, etwa
+auf einer Wand. Beispiel: IPE 300 auf 150 × 200 × 20 mm, 40 mm hinter der Kante, Beton
+C25/30, V = 100 kN. Unter der Platte drückt nur ein Streifen von 100 × 98 mm; er trägt
+182 kN, also 1.82. Der Steg darüber hätte 3.07.
+
+Warum so gebaut:
+
+- **Nur zwei Drittel der Länge zählen.** Der Träger verdreht sich und drückt vorn mehr.
+- **Flansch und Platte halten zusammen,** aber jeder für sich: sie liegen nur aufeinander.
+- **Was unter der Platte drücken darf,** rechnet dieselbe Regel wie beim Stützenfuss, und
+  das Ausweichen des Stegs dieselbe wie im Rahmenknoten – neu mit dem Ende des Profils.
+- **Abheben bleibt offen,** und eine Kraft längs ohne Auflagerkraft ist nicht gehalten.
+- **Datenfassung 42:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen in 3D
 
 Jede Verbindung steht unter «Diagramme» auch räumlich (Wunsch des Benutzers). Ziehen

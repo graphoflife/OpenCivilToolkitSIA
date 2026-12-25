@@ -1,5 +1,5 @@
 ---
-erzeugt: 7911f77f461b
+erzeugt: cdf30029aa06
 art: modul
 tags: [modul]
 ---
@@ -167,6 +167,8 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
+- [[opencivil.verbindungen.arten.stahlauflager]]
+- [[opencivil.verbindungen.arten.stahlauflager_bild]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]

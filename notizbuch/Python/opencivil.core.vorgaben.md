@@ -1,5 +1,5 @@
 ---
-erzeugt: b6c7cab47469
+erzeugt: 2272dbc13403
 art: modul
 tags: [modul]
 ---
@@ -244,6 +244,7 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
+- [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]

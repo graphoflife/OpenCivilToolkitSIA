@@ -353,6 +353,24 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Druck unter der Lagerplatte",
+      "pfad": "Formelsammlung/Themen/Druck unter der Lagerplatte.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Steg über dem Auflager",
+      "pfad": "Formelsammlung/Themen/Steg über dem Auflager.md",
+      "art": "thema",
+      "bereich": ""
+    },
+    {
+      "name": "Kraft längs des Trägers",
+      "pfad": "Formelsammlung/Themen/Kraft längs des Trägers.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -3119,6 +3137,17 @@
       ]
     },
     {
+      "name": "Druckwiderstand unter einer Lagerplatte",
+      "pfad": "Formelsammlung/Formeln/Druckwiderstand unter einer Lagerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{P,Rd}"
+      ],
+      "themen": [
+        "Druck unter der Lagerplatte"
+      ]
+    },
+    {
       "name": "Druckzonenhöhe aus dem Kräftegleichgewicht",
       "pfad": "Formelsammlung/Formeln/Druckzonenhöhe aus dem Kräftegleichgewicht.md",
       "art": "formel",
@@ -3446,6 +3475,9 @@
         "Nägel im Holz",
         "Formteil nach Datenblatt",
         "Querzug im Holz",
+        "Druck unter der Lagerplatte",
+        "Steg über dem Auflager",
+        "Kraft längs des Trägers",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -5724,6 +5756,7 @@
       "pfad": "Formelsammlung/Formeln/Krafteinleitung am Ende eines Profils.md",
       "art": "formel",
       "zeichen": [
+        "F_{D,Rd}",
         "F_{D,o,Rd}"
       ],
       "themen": [
@@ -6494,6 +6527,17 @@
       "art": "formel",
       "zeichen": [
         "b_{w,o}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Mittragende Breite des Stegs an einem Auflager",
+      "pfad": "Formelsammlung/Formeln/Mittragende Breite des Stegs an einem Auflager.md",
+      "art": "formel",
+      "zeichen": [
+        "b_w"
       ],
       "themen": [
         "Verbindungen"
@@ -7851,6 +7895,17 @@
       ],
       "themen": [
         "Querkraft am Fuss"
+      ]
+    },
+    {
+      "name": "Reibung unter einer Lagerplatte",
+      "pfad": "Formelsammlung/Formeln/Reibung unter einer Lagerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "H_{Rd}"
+      ],
+      "themen": [
+        "Kraft längs des Trägers"
       ]
     },
     {
@@ -9370,6 +9425,17 @@
       ]
     },
     {
+      "name": "Tiefe des Betons um eine Lagerplatte",
+      "pfad": "Formelsammlung/Formeln/Tiefe des Betons um eine Lagerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "d_c"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Tiefe des Blocks an Nägeln",
       "pfad": "Formelsammlung/Formeln/Tiefe des Blocks an Nägeln.md",
       "art": "formel",
@@ -10566,6 +10632,17 @@
       ]
     },
     {
+      "name": "Wirksame Breite einer Lagerplatte",
+      "pfad": "Formelsammlung/Formeln/Wirksame Breite einer Lagerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "b_{eff}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Wirksame Dicke eines Lochblechs",
       "pfad": "Formelsammlung/Formeln/Wirksame Dicke eines Lochblechs.md",
       "art": "formel",
@@ -10643,6 +10720,17 @@
       ],
       "themen": [
         "Grundbruch"
+      ]
+    },
+    {
+      "name": "Wirksame Länge einer Lagerplatte",
+      "pfad": "Formelsammlung/Formeln/Wirksame Länge einer Lagerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "l_{eff}"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -10759,6 +10847,17 @@
       "art": "formel",
       "zeichen": [
         "c"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Wirksamer Überstand von Flansch und Lagerplatte",
+      "pfad": "Formelsammlung/Formeln/Wirksamer Überstand von Flansch und Lagerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "c_w"
       ],
       "themen": [
         "Verbindungen"
@@ -18578,6 +18677,7 @@
         "_stuetzenfuesse",
         "_einspannungen",
         "_holz_auf_beton",
+        "_stahlauflager",
         "_fugen",
         "_traegerstoesse",
         "_stuetzenstoesse"
@@ -18732,6 +18832,7 @@
         "genagelte_laschen",
         "balkenschuhe",
         "winkelverbinder",
+        "stahlauflager",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -19614,7 +19715,7 @@
       "name": "opencivil.projekt.verbindung_fuss",
       "pfad": "Python/opencivil.projekt.verbindung_fuss.md",
       "art": "modul",
-      "kurz": "der Fuss einer Stahlstütze auf Beton, wie die Oberfläche ihn beschreibt.",
+      "kurz": "der Fuss einer Stahlstütze und ein Stahlträger auf Beton, wie die Oberfläche ihn beschreibt.",
       "stichworte": [
         "Fussteil",
         "Fussteil.mit_knagge",
@@ -19626,7 +19727,12 @@
         "StuetzenfussEintrag.wahlen",
         "StuetzenfussEintrag.laengs_des_stegs",
         "EinspannungEintrag",
-        "EinspannungEintrag.wahlen"
+        "EinspannungEintrag.wahlen",
+        "StahlauflagerEintrag",
+        "StahlauflagerEintrag.traeger_der_vorgaben",
+        "StahlauflagerEintrag.wahlen",
+        "StahlauflagerEintrag.regeln_der_art",
+        "StahlauflagerEintrag.profil_des_stabs"
       ]
     },
     {
@@ -22629,6 +22735,42 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.stahlauflager",
+      "pfad": "Python/opencivil.verbindungen.arten.stahlauflager.md",
+      "art": "modul",
+      "kurz": "ein Stahlträger liegt mit seinem Ende auf Beton.",
+      "stichworte": [
+        "Form",
+        "Form.aus",
+        "Form.mm",
+        "Form.l_eff",
+        "Form.dahinter",
+        "Form.d_c",
+        "Form.pruefen",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Form.raumbild",
+        "Stahlauflager",
+        "Stahlauflager.bezuege",
+        "Stahlauflager.pressung",
+        "Stahlauflager._ueberstaende",
+        "Stahlauflager.fuellen",
+        "Stahlauflager.form_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.stahlauflager_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.stahlauflager_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Grundriss eines Stahlträgers auf Beton.",
+      "stichworte": [
+        "_beton",
+        "_traeger",
+        "bild",
+        "raum"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.stirnplatte",
       "pfad": "Python/opencivil.verbindungen.arten.stirnplatte.md",
       "art": "modul",
@@ -22885,6 +23027,17 @@
         "Winkelverbinder.kraefte",
         "Winkelverbinder.fuellen",
         "Winkelverbinder.form_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.auflager",
+      "pfad": "Python/opencivil.verbindungen.auflager.md",
+      "art": "modul",
+      "kurz": "woraus das Auflager eines Stahlträgers auf Beton für seine Nachweise besteht.",
+      "stichworte": [
+        "mit_flansch",
+        "Auflager",
+        "Auflagerkraefte"
       ]
     },
     {
@@ -23192,6 +23345,7 @@
         "breite",
         "Ausweichen",
         "ausweichen",
+        "ausweichen_schreiben",
         "Rippenknicken",
         "rippenknicken"
       ]
@@ -23475,6 +23629,20 @@
         "Ausklinkung.fall",
         "Stirnkraft",
         "Stirnkraft.fall"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise_auflager",
+      "pfad": "Python/opencivil.verbindungen.nachweise_auflager.md",
+      "art": "modul",
+      "kurz": "die Nachweise am Auflager eines Stahlträgers auf Beton.",
+      "stichworte": [
+        "Auflagerdruck",
+        "Auflagerdruck.fall",
+        "Stegeinleitung",
+        "Stegeinleitung.fall",
+        "Auflagerreibung",
+        "Auflagerreibung.fall"
       ]
     },
     {

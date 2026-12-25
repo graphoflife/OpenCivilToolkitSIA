@@ -1,5 +1,5 @@
 ---
-erzeugt: 98232565c8ff
+erzeugt: 43db2fbec6b1
 art: modul
 tags: [modul]
 ---
@@ -584,6 +584,7 @@ nimmt sie die Zeilenbreite ein, und nur diese Spalten brechen um
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.schwelle]]
+- [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]

@@ -4,7 +4,7 @@ opencivil/verbindungen/mittel/krafteinleitung.py -- eine Kraft, die durch einen 
 VERANTWORTUNG:
 Was Steg und Anschlussteil ohne Rippe tragen (SIA 263:2013, 4.6.2 und 4.6.3):
 die Breite, auf die sich die Kraft im Flansch verteilt, (14), und wann der
-Steg unter Druck ausweicht, (15). Dazu ein Rippenpaar mit dem Stück Steg, das
+Steg unter Druck ausweicht, (15), mit der Herleitung davon. Dazu ein Rippenpaar mit dem Stück Steg, das
 mit ihm knickt (4.6.5).
 
 AM ENDE DES PROFILS:
@@ -21,8 +21,11 @@ SI-Basis.
 from __future__ import annotations
 
 import math
-from typing import NamedTuple
+from typing import NamedTuple, Optional, Tuple
 
+from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
+from opencivil.core.wert import Wert
 from opencivil.stahlbau.stabilitaet import ALPHA_K, LAMBDA_0_KNICKEN, abminderung
 
 REFERENZ_BREITE = "SIA 263:2013, 4.6.2.1, Figur 10"
@@ -73,6 +76,39 @@ def ausweichen(*, s_s: float, t_w: float, t_f: float, h: float, b: float, f_y: f
     ende = min(1.0, 0.5 + vom_ende / h)
     F = 0.5 * t_w ** 2 * f_y * math.sqrt(E / f_y * t_f / t_w) * math.prod(beta) * ende / gamma_M1
     return Ausweichen(*beta, ende, F)
+
+
+def ausweichen_schreiben(p: Protokoll, w: Zwischenwerte, frei: Ausweichen, *, F: Wert, ende: Tuple[str, str],
+                         s_s: Wert, t_w: Wert, t_f: Wert, h: Wert, b: Wert, f_y: Wert, E: Wert, gamma_M1: Wert,
+                         titel: str, titel_ende: str, eta: Optional[Wert] = None, titel_eta: str = "") -> None:
+    """
+    Die Herleitung von :func:`ausweichen`: ``F`` ist ihr Ergebnis, ``ende``
+    Name und Zeichen des Teils, der am Ende des Profils gilt. Ohne ``eta`` hat
+    das Profil keine Längsspannung, und β₄ entfällt.
+    """
+    masse = {"b": b, "t": t_f, "w": t_w, "h": h, "s": s_s}
+    zeilen = [(r"\min\left[\sqrt[4]{\frac{@b / 2}{5 \cdot @t}};\ 1.25\right]", "bt",
+               T("Beiwert für die Schlankheit des Flanschs"), "Beiwert β₁ einer Krafteinleitung"),
+              (r"\max\left[\sqrt{\frac{60 \cdot @w}{@h - @t}};\ 1\right]", "wht",
+               T("Beiwert für die Schlankheit des Stegs"), "Beiwert β₂ einer Krafteinleitung"),
+              (r"\min\left[1 + \frac{@s}{@h - @t};\ 1.5\right]", "sht",
+               T("Beiwert für die Länge, auf der die Kraft angreift"), "Beiwert β₃ einer Krafteinleitung")]
+    if eta is not None:
+        masse["e"] = eta
+        zeilen.append((r"\min\left[1.5 - @e;\ 1\right]", "e", titel_eta, "Beiwert β₄ einer Krafteinleitung"))
+    werte = {"w": t_w, "f": f_y, "E": E, "t": t_f, "g": gamma_M1}
+    vorlage = (r"\frac{0.5 \cdot \left(@w\right)^{2} \cdot @f}{@g} \cdot \sqrt{\frac{@E}{@f} \cdot "
+               r"\frac{@t}{@w}}")
+    for nummer, (formel, zeichen, was, name) in enumerate(zeilen, 1):
+        wert = werte[f"b{nummer}"] = w.zahl(f"beta_{nummer}", rf"\beta_{nummer}", frei[nummer - 1])
+        p.formel(wert, formel, {z: masse[z] for z in zeichen}, titel=was, referenz=REFERENZ_BEIWERTE, name=name)
+        vorlage += rf" \cdot @b{nummer}"
+    name = "Krafteinleitung, bis der Steg ausweicht"
+    if frei.ende < 1.0:
+        werte["k"] = w.zahl(*ende, frei.ende)
+        p.wert(werte["k"], titel=titel_ende, referenz=REFERENZ_ENDE)
+        vorlage, name = vorlage + r" \cdot @k", "Krafteinleitung am Ende eines Profils"
+    p.formel(F, vorlage, werte, titel=titel, referenz=REFERENZ_STABILITAET, name=name)
 
 
 class Rippenknicken(NamedTuple):

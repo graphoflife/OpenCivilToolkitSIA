@@ -1,5 +1,5 @@
 ---
-erzeugt: 1e2da9c513c2
+erzeugt: fd2262bec850
 art: modul
 tags: [modul]
 ---
@@ -811,6 +811,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
+- [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
@@ -822,6 +823,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
+- [[opencivil.verbindungen.mittel.krafteinleitung]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]

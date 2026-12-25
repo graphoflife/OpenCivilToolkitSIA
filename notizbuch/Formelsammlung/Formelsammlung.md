@@ -1,5 +1,5 @@
 ---
-erzeugt: 2b0c1ffbfc67
+erzeugt: 4bd78d2faaff
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -62,7 +62,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Verbindungen**
 
-- [[Verbindungen]] · 78
+- [[Verbindungen]] · 83
 - [[Abscheren der Schrauben]] · 8
 - [[Lochleibung]] · 7
 - [[Riss durch die Löcher]] · 10
@@ -97,6 +97,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Gewinde im Holz]] · 7
 - [[Nägel im Holz]] · 13
 - [[Formteil nach Datenblatt]] · 4
+- [[Druck unter der Lagerplatte]] · 2
+- [[Kraft längs des Trägers]] · 2
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 - [[Nähte der Rippen]] · 6
@@ -106,6 +108,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 - [[Kehlnaht am Steg]] · 6
 - [[Zug und Knicken der Schrauben]] · 1
+- [[Steg über dem Auflager]] · 1
 - [[Pfahl]] · 1
 
 **Grundbruch**
@@ -401,6 +404,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druckwiderstand eines Holzquerschnitts]] · $N_{Rd}^{-}$
 - [[Druckwiderstand unter einem Flansch]] · $C_{Rd}$
 - [[Druckwiderstand unter einem Holz auf Beton]] · $R_{B,d}$
+- [[Druckwiderstand unter einer Lagerplatte]] · $R_{P,Rd}$
 - [[Druckzonenhöhe aus dem Kräftegleichgewicht]] · $x^{+}$
 - [[Druckzonenhöhe aus dem Spannungsblock]] · $x$
 - [[Druckzonenhöhe im Stützstreifen]] · $x_x$
@@ -629,7 +633,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kräfte mal Hebelarm um die halbe Höhe]] · $M_{Rd}(N_{Rd}^{+})$
 - [[Kräftegleichgewicht]] · $N_{Rd}^{+}$
 - [[Kräftegleichgewicht bei M_Ed = 0]]
-- [[Krafteinleitung am Ende eines Profils]] · $F_{D,o,Rd}$
+- [[Krafteinleitung am Ende eines Profils]] · $F_{D,Rd}$
 - [[Krafteinleitung im Flansch eines Trägers]] · $F_{f,Rd}$
 - [[Krafteinleitung mit Rippen]] · $F_{w,o,Rd}$
 - [[Krafteinleitung ohne Rippen]] · $F_{w,Rd}$
@@ -700,6 +704,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Mittlere statische Höhe der beiden Lagen der Zugbewehrung]] · $d$
 - [[Mittleres Moment im Stützstreifen]] · $m_{sd,x}$
 - [[Mittragende Breite am Ende eines Stegs]] · $b_{w,o}$
+- [[Mittragende Breite des Stegs an einem Auflager]] · $b_w$
 - [[Mittragende Breite einer Fussplatte neben Ankern]] · $b_t$
 - [[Mittragende Breite eines Flanschs]] · $b_{f}$
 - [[Mittragende Breite eines Flanschs an Rippen]] · $b_{f,o}$
@@ -821,6 +826,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Reduzierte Kipplänge]] · $L_{K}$
 - [[Reibung unter einem Holz auf Beton]] · $V_{Rd}$
 - [[Reibung unter einer Fussplatte]] · $V_{Rd}$
+- [[Reibung unter einer Lagerplatte]] · $H_{Rd}$
 - [[Reibungswinkel der Sohlfuge]] · $\delta_k$
 - [[Reibungswinkel des Gleitkörpers]] · $\varphi_{Gl}$
 - [[Reibungswinkel für örtliches Abscheren]] · $\varphi^{*}$
@@ -958,6 +964,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Streifen ohne Pressung unter einer Fussplatte]] · $\delta$
 - [[Teilung einer Stablinie – gleiche Felder, auf die Länge gerundet]]
 - [[Teilung in y aus der Stabzahl]] · $s_{V,y}$
+- [[Tiefe des Betons um eine Lagerplatte]] · $d_c$
 - [[Tiefe des Blocks an Nägeln]] · $t_{ef}$
 - [[Tiefe des Gleitkörpers]] · $H_{Gl}$
 - [[Tiefe des Spannungsblocks]] · $a$
@@ -1067,6 +1074,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Winkel zwischen Kraft und Faser im zweiten Holz]] · $\alpha_2$
 - [[Wirksame Breite der Sohle]] · $b'$
 - [[Wirksame Breite einer Knagge]] · $b_{eff}$
+- [[Wirksame Breite einer Lagerplatte]] · $b_{eff}$
 - [[Wirksame Dicke eines Lochblechs]] · $t_{ef}$
 - [[Wirksame Durchbiegung]] · $w_{eff}$
 - [[Wirksame Fläche unter einer Fussplatte]] · $A_{eff}$
@@ -1074,6 +1082,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Wirksame Höhe ohne Abzug]] · $d_v^{+}$
 - [[Wirksame Höhe, um die Einlage vermindert]] · $d_v$
 - [[Wirksame Länge der Sohle]] · $L'$
+- [[Wirksame Länge einer Lagerplatte]] · $l_{eff}$
 - [[Wirksame Länge unter Querdruck]] · $l_{ef}$
 - [[Wirksame Schubfläche eines Kreisquerschnitts]] · $A_v$
 - [[Wirksame Spannung am Pfahlfuss]] · $\sigma'_{v,F}$
@@ -1084,6 +1093,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Wirksamer Elastizitätsmodul]] · $E_{c,eff}$
 - [[Wirksamer Elastizitätsmodul des Betons einer Verbundstütze]] · $E_{c,eff}$
 - [[Wirksamer Überstand eines Blechs]] · $c$
+- [[Wirksamer Überstand von Flansch und Lagerplatte]] · $c_w$
 - [[Wirksamer Umfang des Nachweisschnitts]] · $u$
 - [[Wölbanteil der Kippspannung]] · $\sigma_{Dw}$
 - [[Zerlegung eines Stabs im Raum]]
@@ -1119,7 +1129,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-277 von 933 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+277 von 940 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]

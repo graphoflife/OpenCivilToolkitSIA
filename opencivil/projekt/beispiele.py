@@ -296,6 +296,10 @@ def beispiel() -> Projekt:
                                     "datenblatt": T("angenommen, für das Beispiel")})
     winkel.kombination(T("Volle Last"), V=12.0)
     winkel.kombination(T("Wind hebt ab"), V=-4.0, N=1.0)
+    # Und derselbe IPE 300 mit seinem anderen Ende auf einer Wand -- grün; am knappsten ist der
+    # Druck unter der Lagerplatte.
+    auf_wand = projekt.verbindung(T("Träger auf der Wand"), art="stahlauflager")
+    auf_wand.kombination("GZT", V=100.0, N=5.0)
 
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei

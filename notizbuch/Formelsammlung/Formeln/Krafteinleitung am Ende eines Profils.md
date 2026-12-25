@@ -1,11 +1,17 @@
 ---
-erzeugt: 931385bf8a4a
+erzeugt: 0157bd771c72
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.6.3.1, (15)"
 ---
 > [!info] Normstelle
 > SIA 263:2013, 4.6.3.1, (15)
+
+*In der Herleitung: «Der Steg, bis er ausweicht»*
+
+$$
+F_{D,Rd} = \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot k_E
+$$
 
 *In der Herleitung: «Der Steg der Stütze, bis er ausweicht»*
 
@@ -17,18 +23,33 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $t_{w,S}$ | – | mm | Zwischenwert |
-| $f_{y}$ | Streckgrenze | N/mm² | Vorgabe |
+| $t_w$ | – | mm | Zwischenwert |
+| $f_y$ | Streckgrenze | N/mm² | Vorgabe |
 | $\gamma_{M1}$ | Widerstandsbeiwert für Festigkeits- und Stabilitätsnachweise | – | Vorgabe |
-| $E_{a}$ | Elastizitätsmodul des Baustahls | N/mm² | Vorgabe |
-| $t_{f,S}$ | – | mm | Zwischenwert |
+| $E_a$ | Elastizitätsmodul des Baustahls | N/mm² | Vorgabe |
+| $t_f$ | – | mm | Zwischenwert |
 | $\beta_1$ | – | – | [[Beiwert β₁ einer Krafteinleitung]] |
 | $\beta_2$ | – | – | [[Beiwert β₂ einer Krafteinleitung]] |
 | $\beta_3$ | – | – | [[Beiwert β₃ einer Krafteinleitung]] |
+| $k_E$ | – | – | Zwischenwert |
+| $t_{w,S}$ | – | mm | Zwischenwert |
+| $f_{y}$ | Streckgrenze | N/mm² | Vorgabe |
+| $E_{a}$ | Elastizitätsmodul des Baustahls | N/mm² | Vorgabe |
+| $t_{f,S}$ | – | mm | Zwischenwert |
 | $\beta_4$ | – | – | [[Beiwert β₄ einer Krafteinleitung]] |
 | $k_{E,o}$ | – | – | Zwischenwert |
 
 ## Beispiel
+
+Mit den Zahlen aus dem Beispielprojekt:
+
+$$
+\begin{aligned}
+  F_{D,Rd} &= \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot k_E \\
+  &= \frac{0.5 \cdot \left(7.1\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10.7\,\mathrm{mm}}{7.1\,\mathrm{mm}}} \cdot 1.088 \cdot 1.213 \cdot 1.346 \cdot 0.833 \\
+  &= 376.7\,\mathrm{kN}
+\end{aligned}
+$$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
@@ -42,7 +63,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.rahmenknoten#Rahmenknoten._druck_schreiben|Rahmenknoten._druck_schreiben]]
+- [[opencivil.verbindungen.mittel.krafteinleitung#ausweichen_schreiben|ausweichen_schreiben]]
 
 ## Themen
 

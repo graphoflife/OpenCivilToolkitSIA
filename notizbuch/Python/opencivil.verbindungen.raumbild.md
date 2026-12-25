@@ -1,5 +1,5 @@
 ---
-erzeugt: abf6175476ef
+erzeugt: 8fcfa159c95c
 art: modul
 tags: [modul]
 ---
@@ -166,6 +166,8 @@ Dasselbe, gekippt: was längs x lag, steht.
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
+- [[opencivil.verbindungen.arten.stahlauflager]]
+- [[opencivil.verbindungen.arten.stahlauflager_bild]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]

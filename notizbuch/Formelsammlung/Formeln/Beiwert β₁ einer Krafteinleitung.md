@@ -1,5 +1,5 @@
 ---
-erzeugt: 0f9e00cc3fd6
+erzeugt: 41db85daedbe
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.6.3.1"
@@ -35,7 +35,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.rahmenknoten#Rahmenknoten._druck_schreiben|Rahmenknoten._druck_schreiben]]
+- [[opencivil.verbindungen.mittel.krafteinleitung#ausweichen_schreiben|ausweichen_schreiben]]
 
 ## Themen
 

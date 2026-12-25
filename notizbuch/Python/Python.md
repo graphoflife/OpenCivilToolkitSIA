@@ -1,5 +1,5 @@
 ---
-erzeugt: e119c056ee78
+erzeugt: df85b169a17d
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -415,7 +415,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
     - [[opencivil.projekt.verbindung]] – Verbindungen, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.verbindung_beton]] – eine Fuge zwischen zwei Betonen, wie die Oberfläche sie beschreibt.
-    - [[opencivil.projekt.verbindung_fuss]] – der Fuss einer Stahlstütze auf Beton, wie die Oberfläche ihn beschreibt.
+    - [[opencivil.projekt.verbindung_fuss]] – der Fuss einer Stahlstütze und ein Stahlträger auf Beton, wie die Oberfläche ihn beschreibt.
     - [[opencivil.projekt.verbindung_holz]] – die Verbindungen im Holz, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.verbindung_holz_beton]] – ein Holz auf Beton, wie die Oberfläche es beschreibt.
     - [[opencivil.projekt.verbindung_stahl]] – biegesteife Stahlverbindungen, wie die Oberfläche sie beschreibt.
@@ -541,6 +541,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
       - [[opencivil.verbindungen.arten.schwelle]] – eine Stütze aus Holz steht auf einer Schwelle.
       - [[opencivil.verbindungen.arten.schwellebeton]] – eine Schwelle aus Holz auf Beton.
+      - [[opencivil.verbindungen.arten.stahlauflager]] – ein Stahlträger liegt mit seinem Ende auf Beton.
+      - [[opencivil.verbindungen.arten.stahlauflager_bild]] – Ansicht und Grundriss eines Stahlträgers auf Beton.
       - [[opencivil.verbindungen.arten.stirnplatte]] – ein Träger mit einer kurzen Stirnplatte.
       - [[opencivil.verbindungen.arten.stirnplatte_bild]] – Ansicht und Schnitt einer kurzen Stirnplatte.
       - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
@@ -552,6 +554,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.winkelanschluss]] – der Winkelanschluss: ein Träger an ein oder zwei Winkeln.
       - [[opencivil.verbindungen.arten.winkelanschluss_bild]] – Ansicht und Schnitt eines Winkelanschlusses.
       - [[opencivil.verbindungen.arten.winkelverbinder]] – ein Holz auf einem anderen, mit Winkeln gehalten.
+    - [[opencivil.verbindungen.auflager]] – woraus das Auflager eines Stahlträgers auf Beton für seine Nachweise besteht.
     - [[opencivil.verbindungen.bausteine]] – woraus eine Verbindung für ihre Nachweise besteht.
     - [[opencivil.verbindungen.bauteil]] – eine Verbindung im Rechenwerk.
     - [[opencivil.verbindungen.druckstoss]] – woraus ein Druckstoss zweier Hölzer für seine Nachweise besteht.
@@ -577,6 +580,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.mittel.versatz]] – eine Strebe, die in einem Einschnitt auf einen Gurt drückt.
       - [[opencivil.verbindungen.mittel.vollgewinde]] – schräge Vollgewindeschrauben, in ihrer Achse belastet.
     - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
+    - [[opencivil.verbindungen.nachweise_auflager]] – die Nachweise am Auflager eines Stahlträgers auf Beton.
     - [[opencivil.verbindungen.nachweise_druck]] – die Nachweise, wo Holz auf Holz drückt (SIA 265:2012).
     - [[opencivil.verbindungen.nachweise_einspannung]] – die Nachweise am eingespannten Fuss einer Stahlstütze.
     - [[opencivil.verbindungen.nachweise_formteil]] – die Nachweise an einem Formteil nach Datenblatt.

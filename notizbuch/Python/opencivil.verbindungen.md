@@ -1,5 +1,5 @@
 ---
-erzeugt: 1cda1aa50acb
+erzeugt: 940113103ef1
 art: modul
 tags: [modul]
 ---
@@ -20,6 +20,7 @@ Baustein, nie die Art.
 ## Module
 
 - [[opencivil.verbindungen.arten]] – je Art einer Verbindung ein Modul.
+- [[opencivil.verbindungen.auflager]] – woraus das Auflager eines Stahlträgers auf Beton für seine Nachweise besteht.
 - [[opencivil.verbindungen.bausteine]] – woraus eine Verbindung für ihre Nachweise besteht.
 - [[opencivil.verbindungen.bauteil]] – eine Verbindung im Rechenwerk.
 - [[opencivil.verbindungen.druckstoss]] – woraus ein Druckstoss zweier Hölzer für seine Nachweise besteht.
@@ -32,6 +33,7 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.knoten]] – woraus ein geschweisster Rahmenknoten für seine Nachweise besteht.
 - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
 - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
+- [[opencivil.verbindungen.nachweise_auflager]] – die Nachweise am Auflager eines Stahlträgers auf Beton.
 - [[opencivil.verbindungen.nachweise_druck]] – die Nachweise, wo Holz auf Holz drückt (SIA 265:2012).
 - [[opencivil.verbindungen.nachweise_einspannung]] – die Nachweise am eingespannten Fuss einer Stahlstütze.
 - [[opencivil.verbindungen.nachweise_formteil]] – die Nachweise an einem Formteil nach Datenblatt.

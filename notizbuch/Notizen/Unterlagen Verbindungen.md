@@ -1099,3 +1099,95 @@ Wand 250 mm, C25/30, Fuge glatt, ⌀12 alle 150 mm beidseits (1508 mm²/m), N = 
 - 262, 5.2.5.8 (S. 84) verweist für l_bd auf (107); gemeint ist wohl (108).
 - SN EN 1993-1-8, SN EN 1992-4 und SIA 179 wurden nicht gelesen. Reibwert 0.20 und der Überstand c stehen so in einer Vorlesungsunterlage der TU Prag (Wald, «Column Bases», auf Basis des Entwurfs prEN 1993-1-8:2003). Eine Arbeit der OST (2018) beschreibt, dass die Empfehlung SIA 179 von 1998 in eine Norm überführt wird; die heute gültige Ausgabe habe ich nicht belegt gefunden.
 - Übliche Masse in Kapitel 1 sind Fachwissen, nicht mit einer Schweizer Quelle belegt (Suche nach SZS- und Lignum-Unterlagen ohne Treffer).
+
+---
+
+## Aus dem Netz
+
+Gelesen am 2026-12-25, nachdem der Benutzer die Suche online freigegeben hat. Alles in
+eigenen Worten. Keine dieser Quellen ist die Norm selbst: Ziffern der SN EN stehen so,
+wie die Quelle sie nennt. Im Code heisst es darum «nach …, aus zweiter Hand», und in
+[[Annahmen]] steht es auch.
+
+### Anker und Kopfbolzen im Beton (SN EN 1992-4)
+
+Quelle A: IDEA StatiCa, «Normnachweis der Anker (EN)». Quelle B: Rybinski, Universität
+Stuttgart 2014 (Mitteilung 2014-1), Kap. 2.3.4, nach dem Vorläufer CEN/TS 1992-4-2 und
+der CEB-Methode. Beide stimmen überein, ausser beim Beiwert k₁: B rechnet mit der
+Würfelfestigkeit, das gäbe umgerechnet 9.5 statt 8.9. Es gilt A, kleiner und neuer.
+
+| Was | Formel und Zahlen | Ziffer laut A |
+|---|---|---|
+| Stahl auf Zug | N_Rk,s = A_s·f_uk; γ_Ms = 1.2·f_uk/f_yk, mindestens 1.4 | 7.2.1.3 |
+| Betonausbruch | N_Rk,c = N⁰·(A_c,N/A⁰_c,N)·ψ_s·ψ_re·ψ_ec·ψ_M; N⁰ = k₁·√f_ck·h_ef^1.5 (N, mm); Kopfbolzen k₁ = 8.9 gerissen, 12.7 ungerissen | 7.2.1.4 |
+| – Abstände | s_cr = 3·h_ef, c_cr = 1.5·h_ef, A⁰ = s_cr² | |
+| – Rand | ψ_s = 0.7 + 0.3·c/c_cr ≤ 1; bei drei und mehr nahen Rändern ein kleineres h_ef | |
+| – Schale | ψ_re = 0.5 + h_ef/200 ≤ 1 | |
+| – ausmittig | ψ_ec = 1/(1 + 2·e_N/s_cr), je Richtung, multipliziert | |
+| – Druck daneben | ψ_M = 2 − z/(1.5·h_ef) ≥ 1; 1, wo ein Rand nahe ist oder der Druck unter 80 % des Zugs bleibt | |
+| Herausziehen | N_Rk,p = k₂·A_h·f_ck, k₂ = 7.5 gerissen, 10.5 ungerissen; A_h Fläche des Kopfs ohne Schaft | 7.2.1.5 |
+| Seitlicher Ausbruch | nur wo c ≤ 0.5·h_ef: N⁰ = k₅·c₁·√A_h·√f_ck, k₅ = 8.7 / 12.2 | 7.2.1.8 |
+| Stahl auf Schub | V_Rk,s = 0.6·A_s·f_uk (f_uk ≤ 500, sonst 0.5); γ_Ms = f_uk/f_yk, mindestens 1.25 | 7.2.2.3 |
+| Rückwärtiger Ausbruch | V_Rk,cp = k₈·N_Rk,c; k₈ = 1 unter h_ef = 60 mm, sonst 2; mit Rückhängebewehrung 0.75-fach | 7.2.2.4 |
+| Kantenbruch | V⁰ = k₉·d^α·l_f^β·√f_ck·c₁^1.5, k₉ = 1.7 / 2.4; α = 0.1·√(l_f/c₁), β = 0.1·(d/c₁)^0.2; l_f = min(h_ef; 12·d) bis d = 24; A⁰ = 4.5·c₁² | 7.2.2.5 |
+| – Beiwerte | ψ_s = 0.7 + 0.3·c₂/(1.5·c₁) ≤ 1; ψ_h = √(1.5·c₁/h) ≥ 1; ψ_ec = 1/(1 + 2·e_V/(3·c₁)); ψ_α nach dem Winkel | |
+| Zug und Schub | Stahl: Quadrate, Summe ≤ 1; Beton: Hochzahl 1.5; mit Bewehrung nur für eines von beiden: 2/3 | Gl. 7.54, 7.55 |
+| Beton | γ_Mc = γ_c = 1.5 | Tab. 4.1 |
+
+Rückhängebewehrung zählt nur bis 0.75·h_ef neben dem Bolzen (Hilti, Webinar 2021; auch B).
+Nicht gelesen: das Spalten.
+
+### Biegesteife Stirnplatte (SN EN 1993-1-8, Ersatz-T-Stummel)
+
+Quellen: Weynand, Oerder und Demonceau (Lüttich); Weynand und Jaspart, Eurocode-Kurs
+Brüssel, Oktober 2014; Dlubal, Artikel 001497.
+
+- **Drei Arten zu versagen**, mit M_pl = 0.25·l_eff·t_f²·f_y/γ_M0 und n = min(e; 1.25·m):
+  die Platte fliesst, F₁ = 4·M_pl,1/m; Platte und Schrauben, F₂ = (2·M_pl,2 +
+  n·ΣF_t)/(m + n); die Schrauben, F₃ = ΣF_t.
+- **Wirksame Länge** der äusseren Reihe ohne Rippen, kreisförmig: das Kleinste aus 2π·m_x,
+  π·m_x + w, π·m_x + 2e; sonst: 4·m_x + 1.25·e_x, e + 2·m_x + 0.625·e_x, 0.5·b_p,
+  0.5·w + 2·m_x + 0.625·e_x. Stützenflansch ohne Rippen: 2π·m und 4·m + 1.25·e. Neben
+  einer Rippe oder unter dem Zugflansch: α·m.
+- **α** kommt aus einem Diagramm mit λ₁ = m/(m + e) und λ₂ = m₂/(m + e). Eine Formel dafür
+  stand in keiner gelesenen Quelle; abgelesen: λ₁ = 0.53, λ₂ = 0.55 gibt 5.5; λ₁ = 0.45,
+  λ₂ = 0.30 gibt 6.65.
+- **Gegenprobe:** IPE 220 an HEB 140, S235, Platte 15 mm, 4 M16 8.8, w = 80, p = 60, u = 10:
+  Stützenflansch 182.5 / 138.5 / 180.9 kN, Stirnplatte 291 / 162.1 kN, Stützensteg Schub
+  159.7, Druck 189.1, Zug 178.7 kN, Trägerflansch 318.2 kN. Massgebend 138.5 kN mal
+  z = 165.4 mm: M_Rd = 22.9 kNm.
+- **Fehlt noch:** die α-Kurven, die Regel für mehrere Zugreihen und die Gruppen.
+
+### Köcher
+
+Quelle: FRILO, Handbuch FD+, S. 5 und 43–47, nach Leonhardt und Mönnig, Teil 3, 16.3.3.
+
+- **Glatte Schalung**, Tiefe t: H_o = 1.5·M/t + 1.25·H, H_u = 1.5·M/t + 0.25·H, Hebelarm
+  z = 2/3·t. Beide Kräfte brauchen waagrechte Bügel.
+- **Raue Schalung:** H_o = 1.2·M/t + 1.2·H, H_u = 1.2·M/t + 0.2·H, z = 5/6·t. Nur oben
+  braucht es Bügel.
+- **Senkrechte Bügel:** Z_v = H_o·tan α mit tan α = z/(0.85·a₀ − d_w/2), a₀ die äussere
+  Breite des Köchers, d_w seine Wand.
+- **Tiefe** mindestens 1.5·h der Stütze bis M/(N·h) = 0.15, 2·h ab 2, dazwischen geradlinig;
+  bei glatter Schalung 40 % mehr; mindestens 500 mm.
+- **Durchstanzen:** bei glatter Schalung vom Fuss der Stütze aus, bei rauer vom Köcher.
+- Die Wände biegen sich auch waagrecht (Dlubal, Artikel 001972, mit Zahlen für 300 × 400).
+
+### Ausgeklinktes Auflager und Konsole
+
+Quelle: FRILO, Handbuch TB-BAD, S. 2–4. Zwei Stabwerke, eines für V, eines für H, die
+Stabkräfte zusammengezählt; senkrechte Aufhängebewehrung; Zugband F·a_v/z plus H. Unter
+der Lagerplatte und am Knoten 0.75·(1.1 − f_ck/500)·f_cd. Das stützt den Ansatz mit den
+Feldern der SIA 262; deren Beiwerte gelten.
+
+### Links
+
+- https://www.ideastatica.com/de/support-center/support-center-knowledge-base/check-of-anchors-according-to-eurocode
+- https://elib.uni-stuttgart.de/server/api/core/bitstreams/1b493672-9f4c-4b03-aee3-c6194e3c1be3/content
+- https://www.hilti.ch/content/dam/documents/pdf/e3/2021_05_18_Zusatzbewehrung%20für%20Zug_Interkation_DE_PDF.pdf
+- https://orbi.uliege.be/bitstream/2268/126293/1/Paper_Weynand_et_al.pdf
+- https://www.slideshare.net/YOGESHGOPAL7/07eurocodessteelworkshopweynandpdf
+- https://www.dlubal.com/en/support-and-learning/support/knowledge-base/001497
+- https://www.dlubal.com/de/support-und-schulungen/support/knowledge-base/001972
+- https://www.frilo.eu/wp-content/uploads/DE/Manuals/fl_fd.pdf
+- https://www.frilo.eu/wp-content/uploads/DE/Manuals/tb-bad.pdf

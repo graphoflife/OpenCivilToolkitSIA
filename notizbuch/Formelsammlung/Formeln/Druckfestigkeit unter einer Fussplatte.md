@@ -1,5 +1,5 @@
 ---
-erzeugt: e9fdf91dae5a
+erzeugt: 7e2be93dcaad
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.4.3.2"
@@ -36,6 +36,7 @@ $$
 ## Gebraucht von
 
 - [[Wirksamer Überstand eines Blechs]]
+- [[Wirksamer Überstand von Flansch und Lagerplatte]]
 
 ## Im Code
 

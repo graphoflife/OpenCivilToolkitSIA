@@ -667,4 +667,6 @@ SAETZE: Dict[str, str] = {
         (
             "Il pezzo di [Blech:sg] è solo accennato: lo spessore e la posizione esatta dei chiodi"
             " sono nella scheda tecnica."),
+    "Hervorgehoben ist die Fläche, die drückt: sie trägt {N}. Der Steg darüber leitet {F} ein.":
+        "È evidenziata l’area che preme: porta {N}. [Steg:Il] sopra introduce {F}.",
 }

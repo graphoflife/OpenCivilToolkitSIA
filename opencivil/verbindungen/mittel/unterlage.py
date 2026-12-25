@@ -4,7 +4,7 @@ opencivil/verbindungen/mittel/unterlage.py -- worauf ein Fuss steht: Mörtel, de
 VERANTWORTUNG:
 Was unter einer gedrückten Fläche drücken darf (:func:`tragfaehig`), und wie
 weit eine Platte neben ihrer Stütze noch drückt, je mit ihrer Herleitung: für
-Stützen aus Stahl und für Hölzer auf Beton.
+Stützen und Träger aus Stahl und für Hölzer auf Beton.
 
 WAS SIE TRÄGT:
 Das Kleinere von k_c · f_cd des Betons (SIA 262:2025, 4.2.1.11) und
@@ -72,19 +72,22 @@ def fugenhinweis(t_m: float, breite: float) -> List[str]:
 
 
 def tragfaehig_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, f: float,
-                         fl: Optional[Teilflaeche] = None, L: float = 0.0, belastet: str = "") -> None:
+                         fl: Optional[Teilflaeche] = None, L: float = 0.0, belastet: str = "",
+                         laenge: Optional[Wert] = None, querzug: str = T(
+                             "Die Querzugkräfte unter der Stütze nehmen Querdruck oder Bewehrung auf, "
+                             "wie 4.2.1.11 es verlangt.")) -> None:
     """
     Die Herleitung von :func:`tragfaehig`, ``f`` -- mit k_c, wo eine
-    Teilfläche ``fl`` drückt, ``L`` die Seite des Betons längs ihrer ersten.
+    Teilfläche ``fl`` drückt, ``L`` die Seite des Betons längs ihrer ersten,
+    ``laenge`` ihr Wert, wo er nicht die Vorgabe L ist.
     """
     zahlen, vorlage = {"f": e["f_cd_beton"]}, r"\min\left[@f;\ 0.6 \cdot @m\right]"
     if fl is not None:
         _, zahlen["k"] = oertliche_pressung.beiwert_schreiben(
-            p, w, fl, seite=e["L"] if abs(fl.a - L) <= TOLERANZ else e["B"], h=e["H"], belastet=belastet)
+            p, w, fl, seite=(laenge or e["L"]) if abs(fl.a - L) <= TOLERANZ else e["B"], h=e["H"], belastet=belastet)
         vorlage = r"\min\left[@k \cdot @f;\ 0.6 \cdot @m\right]"
         if fl.k_c > 1.0:
-            p.annahme(T("Die Querzugkräfte unter der Stütze nehmen Querdruck oder Bewehrung auf, "
-                        "wie 4.2.1.11 es verlangt."))
+            p.annahme(querzug)
     zahlen["m"] = _moertel_schreiben(p, w, e)
     p.formel(w.spannung("f_Rd", "f_{Rd}", f, stellen=2), vorlage, zahlen,
              titel=(T("Was unter der Platte drücken darf: Beton oder Mörtel") if fl is not None else

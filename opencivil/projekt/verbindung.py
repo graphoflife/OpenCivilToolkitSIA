@@ -23,6 +23,8 @@ hält V, sonst eine Knagge HEB 100 von 130 mm. Ein L 80 × 80 × 8 mit drei M20
 10 mm mit 2 × 3 M20 8.8, 110 mm über den Steg, und Kehlnähten von 4 mm.
 Dieselbe HEB 200 eingespannt: eine Platte 400 × 300 × 30 mm auf einem Beton von
 1.5 × 1.5 × 1.0 m und je Seite zwei gerippte Stäbe ⌀20 mit M20, 900 mm im Beton.
+Derselbe IPE 300 auf einer Lagerplatte 150 × 200 × 20 mm, 40 mm hinter der Kante einer
+Wand von 250 mm.
 Eine Holzstütze 140 × 140 auf einer Platte 180 × 180 × 15 mm und eine Schwelle
 140 × 100 auf 20 mm Mörtel, beide durch Reibung mit μ = 0.20 gehalten.
 Derselbe IPE 300, biegesteif an die HEA 200 geschweisst: Kehlnähte von 6 mm an den
@@ -48,7 +50,7 @@ from opencivil.projekt.materialfelder import Wenn, materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name, naechster_name
 from opencivil.projekt.verbindung_beton import BetonierfugeEintrag, BewehrungsanschlussEintrag
-from opencivil.projekt.verbindung_fuss import EinspannungEintrag, StuetzenfussEintrag
+from opencivil.projekt.verbindung_fuss import EinspannungEintrag, StahlauflagerEintrag, StuetzenfussEintrag
 from opencivil.projekt.verbindung_holz_beton import HolzstuetzeEintrag, SchwelleBetonEintrag
 from opencivil.projekt.verbindung_holz import (
     AussenblecheEintrag, BalkenschuhEintrag, GekreuztEintrag, HolzauflagerEintrag, LaschenstossEintrag, LochblechEintrag, NagelstossEintrag, SchlitzblechEintrag,
@@ -367,7 +369,8 @@ class VerbindungEintrag(BauteilEintrag):
 
     stahl_traeger: str = materialfeld("baustahl", wirkt=wenn(
         "art", Verbindungsart.FAHNENBLECH, Verbindungsart.STIRNPLATTE,
-        Verbindungsart.WINKELANSCHLUSS, Verbindungsart.RAHMENKNOTEN, Verbindungsart.TRAEGERSTOSS))
+        Verbindungsart.WINKELANSCHLUSS, Verbindungsart.RAHMENKNOTEN, Verbindungsart.TRAEGERSTOSS,
+        Verbindungsart.STAHLAUFLAGER))
     stahl_stab: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.KNOTENBLECH))
     tragend: str = "HEA 200"
     """Das Profil, das ihn trägt: die Stütze oder der Hauptträger."""
@@ -388,7 +391,7 @@ class VerbindungEintrag(BauteilEintrag):
     """Das zweite Holz: das der Laschen, das, an dem der Stab endet, oder das, worauf er drückt."""
 
     stahl_stuetze: str = materialfeld("baustahl", wirkt=wenn(
-        "art", *Paarung.STAHL_BETON.arten, Verbindungsart.STUETZENSTOSS))
+        "art", Verbindungsart.STUETZENFUSS, Verbindungsart.EINSPANNUNG, Verbindungsart.STUETZENSTOSS))
     beton: str = materialfeld("beton", wirkt=wenn(
         "art", *Paarung.STAHL_BETON.arten, *Paarung.HOLZ_BETON.arten, *Paarung.BETON_BETON.arten))
     beton_2: str = materialfeld("beton", wirkt=wenn("art", *Paarung.BETON_BETON.arten))
@@ -422,6 +425,7 @@ class VerbindungEintrag(BauteilEintrag):
     winkelverbinder: WinkelverbinderEintrag = teil(WinkelverbinderEintrag, heisst=T("Winkelverbinder"))
     stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T("Stützenfuss"))
     einspannung: EinspannungEintrag = teil(EinspannungEintrag, heisst=T("Eingespannter Stützenfuss"))
+    stahlauflager: StahlauflagerEintrag = teil(StahlauflagerEintrag, heisst=T("Träger auf Beton"))
     holzstuetze: HolzstuetzeEintrag = teil(HolzstuetzeEintrag, heisst=T("Holzstütze auf Beton"))
     schwellebeton: SchwelleBetonEintrag = teil(SchwelleBetonEintrag, heisst=T("Schwelle auf Beton"))
     betonierfuge: BetonierfugeEintrag = teil(BetonierfugeEintrag, heisst=T("Betonierfuge"))

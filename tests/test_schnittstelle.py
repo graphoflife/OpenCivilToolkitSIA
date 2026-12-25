@@ -395,7 +395,7 @@ class TestAngabengruppen(unittest.TestCase):
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
                           "Grundwasser", "Gurt", "Hauptträger", "Holz", "Kern «Kern aus vier Wänden»",
-                          "Knotenblech und Naht", "Laschen", "Laschen am Flansch", "Laschen am Steg", "Last am Kopf", "Lochbleche", "Mörtel und Beton", "Nachweis", "Nebenträger", "Nägel", "Nähte am Träger", "Oberes Holz", "Ort", "Pfahl",
+                          "Knotenblech und Naht", "Lagerplatte", "Laschen", "Laschen am Flansch", "Laschen am Steg", "Last am Kopf", "Lochbleche", "Mörtel und Beton", "Nachweis", "Nebenträger", "Nägel", "Nähte am Träger", "Oberes Holz", "Ort", "Pfahl",
                           "Platte und Naht", "Pressung in der Sohle",
                           "Querkraft am Fuss", "Querkraft und Abheben", "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
@@ -696,6 +696,8 @@ class TestAngabengruppen(unittest.TestCase):
                 "b", "h", "b_2", "h_2", "o", "h_S", "z_o", "z_u", "R_ab", "R_auf", "R_N", "eta_w")),
             *(f"verbindung.j24.{n}" for n in (
                 "b", "h", "R_90", "b_2", "h_2", "z_o", "z_u", "R_auf", "R_H", "eta_w")),
+            *(f"verbindung.j25.{n}" for n in (
+                "l_p", "b_p", "t", "ue", "t_m", "f_ckm", "a_R", "d", "B", "H", "mu")),
             *(f"verbindung.j13.{n}" for n in (
                 "b", "d", "beta", "b_2", "h", "a_v", "t_v", "eta_w")),
             *(f"verbindung.j10.{n}" for n in (

@@ -1,10 +1,10 @@
 """
-opencivil/projekt/verbindung_fuss.py -- der Fuss einer Stahlstütze auf Beton, wie die Oberfläche ihn beschreibt.
+opencivil/projekt/verbindung_fuss.py -- der Fuss einer Stahlstütze und ein Stahlträger auf Beton, wie die Oberfläche ihn beschreibt.
 
 VERANTWORTUNG:
 Die Masse des gelenkigen und des eingespannten Stützenfusses als speicherbare
 Datenklassen (:class:`~opencivil.projekt.artteil.Artteil`): was beide haben
-(:class:`Fussteil`), und je was nur einer hat. Die Vorgaben nennt
+(:class:`Fussteil`), und je was nur einer hat. Dazu die eines Trägers auf Beton. Die Vorgaben nennt
 :mod:`opencivil.projekt.verbindung`.
 """
 
@@ -20,7 +20,7 @@ from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.stahlprofile.tabelle import profil
-from opencivil.verbindungen.arten import einspannung as mit_ankern, stuetzenfuss as am_fuss
+from opencivil.verbindungen.arten import einspannung as mit_ankern, stahlauflager as auflager, stuetzenfuss as am_fuss
 from opencivil.verbindungen.mittel.anker import Verankerung
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Schraubengroesse
 
@@ -116,3 +116,37 @@ class EinspannungEintrag(Fussteil):
     def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
         return {**super().wahlen(eintrag), "verankerung": self.verankerung,
                 "groesse": self.groesse, "klasse": self.klasse, "datenblatt": self.datenblatt}
+
+
+@dataclass
+class StahlauflagerEintrag(Artteil):
+    """Ein Träger auf seiner Lagerplatte, mit Mörtel und Beton."""
+
+    VORGABEN = auflager.VORGABEN
+
+    l_p: float = bereich(150.0, heisst=T("Länge l_p"), einheit=MM, ueber=0.0)
+    b_p: float = bereich(200.0, heisst=T("Breite b_p"), einheit=MM, ueber=0.0)
+    t: float = bereich(20.0, heisst=T("Dicke t"), einheit=MM, ueber=0.0)
+    ue: float = bereich(0.0, heisst=T("Überstand ü"), einheit=MM, ab=0.0)
+    t_m: float = bereich(20.0, heisst=T("Mörtelfuge t_m"), einheit=MM, ueber=0.0)
+    f_ckm: float = bereich(50.0, heisst=T("Mörtelfestigkeit f_ck,m"), einheit=N_PRO_MM2, ab=20.0)
+    """Mindestens 20 N/mm² (SIA 262:2025, 5.5.5.5)."""
+
+    a_R: float = bereich(40.0, heisst=T("Randabstand a_R"), einheit=MM, ab=0.0)
+    d: float = bereich(250.0, heisst=T("Tiefe d"), einheit=MM, ueber=0.0)
+    B: float = bereich(1000.0, heisst=T("Breite B"), einheit=MM, ueber=0.0)
+    H: float = bereich(1000.0, heisst=T("Höhe H"), einheit=MM, ueber=0.0)
+    mu: float = bereich(0.2, heisst=T("Reibbeiwert μ"), einheit=EINHEITSLOS, ab=0.0, bis=1.0)
+
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        return (self,)
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        """Mit einem Profil, das es gibt (:meth:`regeln_der_art`)."""
+        return {"traeger": profil(eintrag.traeger)}
+
+    def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
+        return nur_i_profile((eintrag.traeger,), wo)
+
+    def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
+        return eintrag.traeger

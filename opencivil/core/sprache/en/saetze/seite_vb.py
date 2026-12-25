@@ -199,4 +199,6 @@ SAETZE: Dict[str, str] = {
     "Dieser Browser kann das Bild nicht drehen: ihm fehlt WebGL.":
         "This browser cannot turn the picture: it lacks WebGL.",
     "3D-Ansicht der Verbindung {name}": "3D [Ansicht:sg] of the connection {name}",
+    "Der Beton unter der Lagerplatte": "The [Beton:sg] under the [Lagerplatte:sg]",
+    "Der Stahl der Lagerplatte": "The steel of the [Lagerplatte:sg]",
 }

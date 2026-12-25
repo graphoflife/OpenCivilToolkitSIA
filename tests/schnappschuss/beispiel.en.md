@@ -1,6 +1,6 @@
 # Beispiel
 
-858 calculations carried out, 1031 values determined.
+873 calculations carried out, 1045 values determined.
 
 ## Derivation
 
@@ -14417,6 +14417,296 @@ No action → no verification.
 
 Governing: Full load (smallest degree of compliance).
 
+### Girder on concrete: Girder on the wall
+
+**Length of the bearing plate, along the girder**
+
+$$
+l_p = 150\,\mathrm{mm}
+$$
+
+**Width of the bearing plate, across the girder**
+
+$$
+b_p = 200\,\mathrm{mm}
+$$
+
+**Thickness of the bearing plate**
+
+$$
+t = 20\,\mathrm{mm}
+$$
+
+**How far the girder continues behind the bearing plate**
+
+$$
+ü = 0\,\mathrm{mm}
+$$
+
+**Thickness of the mortar joint** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 20\,\mathrm{mm}
+$$
+
+**Compressive strength of the mortar, characteristic** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Distance of the bearing plate from the front edge of the concrete**
+
+$$
+a_R = 40\,\mathrm{mm}
+$$
+
+**Depth of the concrete, along the girder**
+
+$$
+d = 250\,\mathrm{mm}
+$$
+
+**Width of the concrete, across the girder**
+
+$$
+B = 1000\,\mathrm{mm}
+$$
+
+**Height of the concrete below the bearing plate**
+
+$$
+H = 1000\,\mathrm{mm}
+$$
+
+**Friction coefficient between bearing plate and mortar** *(by default)*
+
+$$
+\mu = 0.2
+$$
+
+#### Shape
+
+IPE 300 on a bearing plate 150 × 200 × 20 mm, on 20 mm of mortar. V is the support reaction, positive downwards; N acts along the girder.
+
+**Depth of the concrete with the bearing plate in its middle** *(by default)*
+
+$$
+\begin{aligned}
+  d_c &= l_p + 2 \cdot \min\left[a_R;\ d - a_R - l_p\right] \\
+  &= 150\,\mathrm{mm} + 2 \cdot \min\left[40\,\mathrm{mm};\ 250\,\mathrm{mm} - 40\,\mathrm{mm} - 150\,\mathrm{mm}\right] \\
+  &= 230\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Side of the distribution area** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+a_1 = \min\left[d_c;\ H\right] = \min\left[230\,\mathrm{mm};\ 1000\,\mathrm{mm}\right] = 0.23\,\mathrm{m}
+$$
+
+**Area of the bearing plate**
+
+$$
+A_{c0} = 0.03\,\mathrm{m}^{2}
+$$
+
+**Distribution area, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+A_{c1} = 0.064\,\mathrm{m}^{2}
+$$
+
+**Local pressure coefficient** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.064\,\mathrm{m}^{2}}{0.03\,\mathrm{m}^{2}}}\right]\right] = 1.465
+$$
+
+> **Assumption:** The splitting forces below the bearing plate are taken by transverse compression or reinforcement, as 4.2.1.11 requires.
+
+**Compressive strength of the mortar, calculated like concrete** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Permitted pressure under the base plate: concrete or mortar** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[1.465 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**This far beside the web the flange and the bearing plate press together, elastic** *(by default)*
+
+$$
+\begin{aligned}
+  c_w &= \sqrt{\frac{\left(t_f\right)^{2} \cdot f_{yd} + \left(t\right)^{2} \cdot f_{yd}}{3 \cdot f_{Rd}}} \\
+  &= \sqrt{\frac{\left(10.7\,\mathrm{mm}\right)^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} + \left(20\,\mathrm{mm}\right)^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 55.9\,\mathrm{mm}
+\end{aligned}
+$$
+
+**This far beside the flange the bearing plate presses alone, elastic** *(by default)*
+
+$$
+c_p = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 20\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 49.3\,\mathrm{mm}
+$$
+
+**Width over which the bearing plate presses** *(by default)*
+
+$$
+\begin{aligned}
+  b_{eff} &= \min\left[b_p;\ t_w + 2 \cdot c_w;\ b + 2 \cdot c_p\right] \\
+  &= \min\left[200\,\mathrm{mm};\ 7.1\,\mathrm{mm} + 2 \cdot 55.9\,\mathrm{mm};\ 150\,\mathrm{mm} + 2 \cdot 49.3\,\mathrm{mm}\right] \\
+  &= 118.9\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Length over which it presses: the girder rotates and presses more at the front** *(by default)*
+
+$$
+l_{eff} = \frac{2}{3} \cdot l_p = \frac{2}{3} \cdot 150\,\mathrm{mm} = 100\,\mathrm{mm}
+$$
+
+**Width over which the web helps carry, up to the end of the girder** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+\begin{aligned}
+  b_w &= l_{eff} + 5 \cdot t_f + \min\left[5 \cdot t_f;\ l_p - l_{eff} + ü\right] \\
+  &= 100\,\mathrm{mm} + 5 \cdot 10.7\,\mathrm{mm} + \min\left[5 \cdot 10.7\,\mathrm{mm};\ 150\,\mathrm{mm} - 100\,\mathrm{mm} + 0\,\mathrm{mm}\right] \\
+  &= 203.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**The web, until it yields** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{w,Rd} = b_w \cdot t_w \cdot f_{yd} = 203.5\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 488.5\,\mathrm{kN}
+$$
+
+**Factor for the slenderness of the flange** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b / 2}{5 \cdot t_f}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{150\,\mathrm{mm} / 2}{5 \cdot 10.7\,\mathrm{mm}}};\ 1.25\right] = 1.088
+$$
+
+**Factor for the slenderness of the web** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_w}{h - t_f}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 7.1\,\mathrm{mm}}{300\,\mathrm{mm} - 10.7\,\mathrm{mm}}};\ 1\right] = 1.213
+$$
+
+**Factor for the length over which the force acts** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{l_{eff}}{h - t_f};\ 1.5\right] = \min\left[1 + \frac{100\,\mathrm{mm}}{300\,\mathrm{mm} - 10.7\,\mathrm{mm}};\ 1.5\right] = 1.346
+$$
+
+**At the end of the girder a part applies: half at the edge, all of it from half its height on** *(SIA 263:2013, 4.6.3.2)*
+
+$$
+k_E = 0.833
+$$
+
+**The web, until it buckles** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+\begin{aligned}
+  F_{D,Rd} &= \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot k_E \\
+  &= \frac{0.5 \cdot \left(7.1\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10.7\,\mathrm{mm}}{7.1\,\mathrm{mm}}} \cdot 1.088 \cdot 1.213 \cdot 1.346 \cdot 0.833 \\
+  &= 376.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+> **Assumption:** The girder ends here: its flange has no longitudinal stress above the support. It has no stiffeners.
+
+#### Not verified
+
+The girder itself: bending, shear force and lateral-torsional buckling. At the support, something must keep it from twisting.
+
+How the girder is fixed to the bearing plate, for example with two welds. A force along it must pass there too.
+
+The concrete itself: the load beside the middle of the wall, the reinforcement against splitting, and the spalling of the edge in front of the bearing plate.
+
+A force across the girder.
+
+Fatigue, earthquake and fire.
+
+### Pressure under the bearing plate
+
+#### Pressure under the bearing plate – GZT
+
+**What the area pressing under the bearing plate carries** *(by default)*
+
+$$
+R_{P,Rd} = l_{eff} \cdot b_{eff} \cdot f_{Rd} = 100\,\mathrm{mm} \cdot 118.9\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 220.7\,\mathrm{kN}
+$$
+
+**Support reaction against resistance**
+
+$$
+A_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{P,Rd} = 220.7\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{R_{P,Rd}}{A_{Ed}} = \frac{220.7\,\mathrm{kN}}{100\,\mathrm{kN}} = 2.21 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Web above the support
+
+#### Web above the support – GZT
+
+**Until the web yields**
+
+$$
+A_{Ed} = 100\,\mathrm{kN} \quad \le \quad F_{w,Rd} = 488.5\,\mathrm{kN}
+$$
+
+**Until the web buckles**
+
+$$
+A_{Ed} = 100\,\mathrm{kN} \quad \le \quad F_{D,Rd} = 376.7\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fcw,\text{GZT}} = \frac{F_{D,Rd}}{A_{Ed}} = \frac{376.7\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.77 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Force along the girder
+
+#### Force along the girder – GZT
+
+**Friction under the bearing plate, with the support reaction of this combination** *(by default)*
+
+$$
+H_{Rd} = \mu \cdot A_{Ed} = 0.2 \cdot 100\,\mathrm{kN} = 20\,\mathrm{kN}
+$$
+
+**Force along against friction**
+
+$$
+H_{Ed} = 5\,\mathrm{kN} \quad \le \quad H_{Rd} = 20\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{H_{Rd}}{H_{Ed}} = \frac{20\,\mathrm{kN}}{5\,\mathrm{kN}} = 4.00 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -22311,6 +22601,42 @@ $$
 K_{ser,1} = 60 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
 $$
 
+**Depth of the concrete with the bearing plate in its middle** *(by default)*
+
+$$
+d_c = l_p + 2 \cdot \min\left[a_R;\ d - a_R - l_p\right]
+$$
+
+**This far beside the web the flange and the bearing plate press together, elastic** *(by default)*
+
+$$
+c_w = \sqrt{\frac{\left(t_f\right)^{2} \cdot f_{yd} + \left(t\right)^{2} \cdot f_{yd}}{3 \cdot f_{Rd}}}
+$$
+
+**Width over which the bearing plate presses** *(by default)*
+
+$$
+b_{eff} = \min\left[b_p;\ t_w + 2 \cdot c_w;\ b + 2 \cdot c_p\right]
+$$
+
+**Length over which it presses: the girder rotates and presses more at the front** *(by default)*
+
+$$
+l_{eff} = \frac{2}{3} \cdot l_p
+$$
+
+**Width over which the web helps carry, up to the end of the girder** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+b_w = l_{eff} + 5 \cdot t_f + \min\left[5 \cdot t_f;\ l_p - l_{eff} + ü\right]
+$$
+
+**The web, until it buckles** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+F_{D,Rd} = \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot k_E
+$$
+
 ### Shearing of the bolts
 
 **Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -23217,6 +23543,22 @@ $$
 
 $$
 R_{auf,d,ges} = 2 \cdot R_{auf,d}
+$$
+
+### Pressure under the bearing plate
+
+**What the area pressing under the bearing plate carries** *(by default)*
+
+$$
+R_{P,Rd} = l_{eff} \cdot b_{eff} \cdot f_{Rd}
+$$
+
+### Force along the girder
+
+**Friction under the bearing plate, with the support reaction of this combination** *(by default)*
+
+$$
+H_{Rd} = \mu \cdot A_{Ed}
 $$
 
 ### Foundation
@@ -24935,6 +25277,26 @@ $$
 | Tension perpendicular to the grain in the timber | Wind uplift | $R_{90,d} = 5.0\,\mathrm{kN}$ | $F_{t,90,Ed} = 3.14\,\mathrm{kN}$ | $1.59$ |
 | Compression between the timbers | Full load | $R_{c,90,d} = 26.6\,\mathrm{kN}$ | $N_{K,Ed} = 12.0\,\mathrm{kN}$ | $2.22$ |
 
+### Girder on the wall
+
+**Data for the connection**
+
+$$
+l_p = 150\,\mathrm{mm} \qquad b_p = 200\,\mathrm{mm} \qquad t = 20\,\mathrm{mm} \qquad t_m = 20\,\mathrm{mm} \qquad a_R = 40\,\mathrm{mm} \qquad \mu = 0.2
+$$
+
+**What acts where**
+
+| Combination | $A_{Ed}\ [\mathrm{kN}]$ | $H_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| GZT | $100.0$ | $5.0$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Pressure under the bearing plate | GZT | $R_{P,Rd} = 220.7\,\mathrm{kN}$ | $A_{Ed} = 100.0\,\mathrm{kN}$ | $2.21$ |
+| Web above the support | GZT | $F_{D,Rd} = 376.7\,\mathrm{kN}$ | $A_{Ed} = 100.0\,\mathrm{kN}$ | $3.77$ |
+| Force along the girder | GZT | $H_{Rd} = 20.0\,\mathrm{kN}$ | $H_{Ed} = 5.0\,\mathrm{kN}$ | $4.00$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -26103,6 +26465,20 @@ All verifications performed are satisfied.
 | Degree of compliance Tension perpendicular to the grain in the timber – Wind uplift | $\alpha_{Ft90,\text{Wind hebt ab}}$ | $1.59$ |  | calculated |
 | From the joint between the timbers to the highest nail | $z_o$ | $80$ | mm | Default |
 | How deep the nails reach into the lower timber from above | $z_u$ | $60$ | mm | Default |
+| Width of the concrete, across the girder | $B$ | $1000$ | mm | Default |
+| Height of the concrete below the bearing plate | $H$ | $1000$ | mm | Default |
+| Distance of the bearing plate from the front edge of the concrete | $a_R$ | $40$ | mm | Default |
+| Width of the bearing plate, across the girder | $b_p$ | $200$ | mm | Default |
+| Depth of the concrete, along the girder | $d$ | $250$ | mm | Default |
+| Compressive strength of the mortar, characteristic | $f_{ck,m}$ | $50$ | N/mm² | Default |
+| Length of the bearing plate, along the girder | $l_p$ | $150$ | mm | Default |
+| Friction coefficient between bearing plate and mortar | $\mu$ | $0.2$ |  | Default |
+| Degree of compliance Pressure under the bearing plate – GZT | $\alpha_{N,\text{GZT}}$ | $2.21$ |  | calculated |
+| Degree of compliance Force along the girder – GZT | $\alpha_{V,\text{GZT}}$ | $4.00$ |  | calculated |
+| Degree of compliance Web above the support – GZT | $\alpha_{Fcw,\text{GZT}}$ | $3.77$ |  | calculated |
+| Thickness of the bearing plate | $t$ | $20$ | mm | Default |
+| Thickness of the mortar joint | $t_m$ | $20$ | mm | Default |
+| How far the girder continues behind the bearing plate | $ü$ | $0$ | mm | Default |
 | Width of the concrete under the column, in the direction of the flanges | $B$ | $1200$ | mm | Default |
 | Depth of the concrete under the column | $H$ | $500$ | mm | Default |
 | Length of the concrete under the column, in the direction of the web | $L$ | $1200$ | mm | Default |

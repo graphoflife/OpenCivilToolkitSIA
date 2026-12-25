@@ -481,6 +481,7 @@ class Baukasten:
         ``art="winkelverbinder"`` ein Holz auf einem anderen mit Winkeln, mit
         ``art="stuetzenfuss"`` eine Stahlstütze auf ``beton``, mit
         ``art="einspannung"`` eine mit Ankern aus ``betonstahl``, mit
+        ``art="stahlauflager"`` ein ``traeger`` auf einer Lagerplatte auf ``beton``, mit
         ``art="holzstuetze"`` eine Holzstütze und mit ``art="schwellebeton"`` eine
         Schwelle auf ``beton``, mit ``art="betonierfuge"`` oder ``art="bewehrungsanschluss"`` ein ``beton_2`` auf
         ``beton``, mit Stäben aus ``betonstahl``. Die Masse einer Art gehen unter

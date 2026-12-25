@@ -1,5 +1,5 @@
 ---
-erzeugt: 241f7fdbf782
+erzeugt: cc5e65bee073
 art: modul
 tags: [modul]
 ---
@@ -336,10 +336,6 @@ Die Fläche eines I-Profils mit seinen Ausrundungen, mm².
 
 - [[Anteil des Stegs am Moment eines Rahmenknotens]] · `Rahmenknoten.form_schreiben`
 - [[Beitrag von Stegblechen zum Schubfeld]] · `Rahmenknoten._schubfeld_schreiben`
-- [[Beiwert β₁ einer Krafteinleitung]] · `Rahmenknoten._druck_schreiben`
-- [[Beiwert β₂ einer Krafteinleitung]] · `Rahmenknoten._druck_schreiben`
-- [[Beiwert β₃ einer Krafteinleitung]] · `Rahmenknoten._druck_schreiben`
-- [[Beiwert β₄ einer Krafteinleitung]] · `Rahmenknoten._druck_schreiben`
 - [[Bezogene Schlankheit eines Rippenpaars]] · `Rahmenknoten._druck_schreiben`
 - [[Fläche eines Rippenpaars mit Steg]] · `Rahmenknoten._druck_schreiben`
 - [[Flanschkraft auf Druck]] · `Rahmenknoten._stelle_schreiben`
@@ -347,11 +343,9 @@ Die Fläche eines I-Profils mit seinen Ausrundungen, mm².
 - [[Hebelarm eines Rahmenknotens]] · `Rahmenknoten.form_schreiben`
 - [[Knicken eines Rippenpaars]] · `Rahmenknoten._druck_schreiben`
 - [[Knicklänge einer Rippe]] · `Rahmenknoten._druck_schreiben`
-- [[Krafteinleitung am Ende eines Profils]] · `Rahmenknoten._druck_schreiben`
 - [[Krafteinleitung im Flansch eines Trägers]] · `Rahmenknoten._stelle_schreiben`
 - [[Krafteinleitung mit Rippen]] · `Rahmenknoten._stelle_schreiben`
 - [[Krafteinleitung ohne Rippen]] · `Rahmenknoten._stelle_schreiben`
-- [[Krafteinleitung, bis der Steg ausweicht]] · `Rahmenknoten._druck_schreiben`
 - [[Mittragende Breite am Ende eines Stegs]] · `Rahmenknoten._stelle_schreiben`
 - [[Mittragende Breite eines Flanschs]] · `Rahmenknoten._stelle_schreiben`
 - [[Mittragende Breite eines Flanschs an Rippen]] · `Rahmenknoten._stelle_schreiben`

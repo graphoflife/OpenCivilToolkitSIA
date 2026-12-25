@@ -1,5 +1,5 @@
 ---
-erzeugt: 6032fc5adc36
+erzeugt: 475550df1e43
 art: modul
 tags: [modul]
 ---
@@ -115,6 +115,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
+- [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]

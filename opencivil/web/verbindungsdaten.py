@@ -52,6 +52,7 @@ from opencivil.verbindungen.arten.versatz import Strebenversatz, Versatzform
 from opencivil.verbindungen.arten.vollgewinde import Vollgewindeanschluss
 from opencivil.verbindungen.arten.winkelverbinder import Winkelverbinder, Winkelzahl
 from opencivil.verbindungen.arten.schwellebeton import SchwelleAufBeton
+from opencivil.verbindungen.arten.stahlauflager import Stahlauflager
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.arten.traegerende import Ausklinkung
@@ -314,6 +315,13 @@ def _an_den_ankern(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     return zeilen
 
 
+def _unter_dem_traeger(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    a = befund.bausteine
+    return [zeile(T("Hervorgehoben ist die Fläche, die drückt: sie trägt {N}. Der Steg darüber leitet {F} ein.",
+                    N=zahlformel("R_{P,Rd}", a.l_eff * a.b_eff * a.f, KN, 0),
+                    F=zahlformel("F_{Rd}", min(a.F_w, a.druck.F), KN, 0)))]
+
+
 def _unter_der_holzstuetze(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     fuss = befund.bausteine
     zeilen = [zeile(T("Hervorgehoben ist die Fläche, die drückt: neben der Stütze reicht sie höchstens {c} "
@@ -354,6 +362,7 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Vollgewindeanschluss: _an_schraegen_schrauben, Balkenschuh: _am_formteil,
     Winkelverbinder: _am_formteil,
     Stuetzenfuss: _am_fuss, Eingespannt: _an_den_ankern,
+    Stahlauflager: _unter_dem_traeger,
     Holzstuetze: _unter_der_holzstuetze, SchwelleAufBeton: _unter_der_schwelle,
     Betonierfuge: _an_der_betonfuge, Bewehrungsanschluss: _an_der_betonfuge}
 

@@ -1975,6 +1975,18 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
   Beton reisst (SN EN 1992-4 fehlt). **Nicht gerechnet** sind ein Moment um die
   schwache Achse, die Querbewehrung am Stoss der Anker, das Fundament und wie
   weit sich der Fuss verdreht.
+- Der Träger auf Beton, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Die Länge, die drückt:** die vorderen zwei Drittel der Platte. Der Träger
+    verdreht sich und drückt vorn mehr; das Rechteck hat denselben Schwerpunkt wie
+    ein Dreieck über die ganze Länge.
+  - **Die Breite:** neben dem Steg kragen Flansch und Platte aus, elastisch, je
+    mit ihrem eigenen Moment, weil sie nicht miteinander verschweisst sind.
+    Neben dem Flansch hält die Platte allein.
+  - **Der Steg am Ende:** das Ausweichen gilt nach SIA 263 mit dem Teil, den sie am
+    Ende eines Profils verlangt, gemessen ab der Mitte der Fläche, die drückt.
+  - **Reibbeiwert 0.20**, frei änderbar, mit der Auflagerkraft derselben Kombination.
+  - **k_c** misst den Beton nach vorn und hinten gleich weit; nahe an der Kante
+    bleibt davon wenig.
 - Betonierfuge und Bewehrungsanschluss, nach Vorgabe, nicht nachgeschlagen – je
   prüfen:
   - **Haftung nur, wo die Fuge drückt.** Zieht es, zählt sie nicht. Die Norm

@@ -351,6 +351,10 @@ WOERTER: Dict[str, Wort] = {
         "pied de colonne", "pieds de colonne", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen; in Frankreich «pied de poteau»"),
+    "Lagerplatte": Wort(
+        "plaque d’appui", "plaques d’appui", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen"),
     "Fussplatte": Wort(
         "plaque d’assise", "plaques d’assise", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

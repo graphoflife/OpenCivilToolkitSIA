@@ -1,5 +1,5 @@
 ---
-erzeugt: eb9ccbb0c057
+erzeugt: 61fa79301a73
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.6.2.1, (14)"
@@ -37,6 +37,7 @@ $$
 ## Im Code
 
 - [[opencivil.verbindungen.arten.rahmenknoten#Rahmenknoten._stelle_schreiben|Rahmenknoten._stelle_schreiben]]
+- [[opencivil.verbindungen.arten.stahlauflager#Stahlauflager|Stahlauflager._steg_schreiben]]
 
 ## Themen
 

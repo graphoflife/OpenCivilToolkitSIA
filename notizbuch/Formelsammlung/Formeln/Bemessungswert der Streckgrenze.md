@@ -1,5 +1,5 @@
 ---
-erzeugt: a0fff1324dc7
+erzeugt: 5594cfe4ae9a
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 4.1.1, (1); 4.1.3", "SIA 264:2014, 4.1.3, (1); 4.1.5"]
@@ -53,6 +53,7 @@ $$
 - [[Krafteinleitung ohne Rippen]]
 - [[Plastischer Biegewiderstand eines Blechs]]
 - [[Wirksamer Überstand eines Blechs]]
+- [[Wirksamer Überstand von Flansch und Lagerplatte]]
 
 ## Im Code
 

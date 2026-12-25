@@ -1,5 +1,5 @@
 ---
-erzeugt: 8deab169e9b1
+erzeugt: c01d93c32d37
 art: modul
 tags: [modul]
 ---
@@ -523,6 +523,15 @@ def winkelverbinder(roh: Any) -> Tuple[Any, List[str]]
 ```
 
 Der Uebergang zu den Winkelverbindern (2026-12-25): eine Verbindung hat
+einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
+
+### stahlauflager
+
+```python
+def stahlauflager(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den Traegern auf Beton (2026-12-25): eine Verbindung hat
 einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung

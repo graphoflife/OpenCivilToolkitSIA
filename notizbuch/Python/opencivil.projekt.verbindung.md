@@ -1,5 +1,5 @@
 ---
-erzeugt: 5af78106d911
+erzeugt: 61667568159d
 art: modul
 tags: [modul]
 ---
@@ -32,6 +32,8 @@ hält V, sonst eine Knagge HEB 100 von 130 mm. Ein L 80 × 80 × 8 mit drei M20
 10 mm mit 2 × 3 M20 8.8, 110 mm über den Steg, und Kehlnähten von 4 mm.
 Dieselbe HEB 200 eingespannt: eine Platte 400 × 300 × 30 mm auf einem Beton von
 1.5 × 1.5 × 1.0 m und je Seite zwei gerippte Stäbe ⌀20 mit M20, 900 mm im Beton.
+Derselbe IPE 300 auf einer Lagerplatte 150 × 200 × 20 mm, 40 mm hinter der Kante einer
+Wand von 250 mm.
 Eine Holzstütze 140 × 140 auf einer Platte 180 × 180 × 15 mm und eine Schwelle
 140 × 100 auf 20 mm Mörtel, beide durch Reibung mit μ = 0.20 gehalten.
 Derselbe IPE 300, biegesteif an die HEA 200 geschweisst: Kehlnähte von 6 mm an den
@@ -384,7 +386,7 @@ Eine Verbindung – siehe Dateikopf.
 - `stahl_blech: str = materialfeld('baustahl', wirkt=Wenn(({'art': tuple((a for a in Verbin…`
 - `holz: str = materialfeld('holz', wirkt=wenn('art', *Paarung.STAHL_HOLZ.arten, *Pa…`
 - `holz_2: str = materialfeld('holz', wirkt=wenn('art', *Paarung.HOLZ_HOLZ.arten))` – Das zweite Holz: das der Laschen, das, an dem der Stab endet, oder das, worauf er drückt.
-- `stahl_stuetze: str = materialfeld('baustahl', wirkt=wenn('art', *Paarung.STAHL_BETON.arten…`
+- `stahl_stuetze: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.STUETZENFUS…`
 - `beton: str = materialfeld('beton', wirkt=wenn('art', *Paarung.STAHL_BETON.arten, *…`
 - `beton_2: str = materialfeld('beton', wirkt=wenn('art', *Paarung.BETON_BETON.arten))` – Der zweite Beton: der neuere, über der Fuge.
 - `betonstahl: str = materialfeld('betonstahl', wirkt=Wenn(({'art': (Verbindungsart.EINSPA…` – Der Betonstahl der Stäbe: der Anker, wo sie gerippt sind, oder der durch eine Fuge.
@@ -409,6 +411,7 @@ Eine Verbindung – siehe Dateikopf.
 - `winkelverbinder: WinkelverbinderEintrag = teil(WinkelverbinderEintrag, heisst=T('Winkelverbinder'))`
 - `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
 - `einspannung: EinspannungEintrag = teil(EinspannungEintrag, heisst=T('Eingespannter Stützenfuss'))`
+- `stahlauflager: StahlauflagerEintrag = teil(StahlauflagerEintrag, heisst=T('Träger auf Beton'))`
 - `holzstuetze: HolzstuetzeEintrag = teil(HolzstuetzeEintrag, heisst=T('Holzstütze auf Beton'))`
 - `schwellebeton: SchwelleBetonEintrag = teil(SchwelleBetonEintrag, heisst=T('Schwelle auf Beton'))`
 - `betonierfuge: BetonierfugeEintrag = teil(BetonierfugeEintrag, heisst=T('Betonierfuge'))`

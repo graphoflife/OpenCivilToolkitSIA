@@ -1,18 +1,18 @@
 /**
- * vb_stuetzenfuss.js -- die Kacheln eines Stützenfusses, gelenkig oder
- * eingespannt: die Stütze, die Fussplatte mit ihrer Naht, am eingespannten die
+ * vb_stuetzenfuss.js -- die Kacheln von Stahl auf Beton: ein Träger auf seiner
+ * Lagerplatte, und ein Stützenfuss, gelenkig oder eingespannt: die Stütze, die Fussplatte mit ihrer Naht, am eingespannten die
  * Anker, Mörtel und Beton, und was die Querkraft hält -- die Reibung oder eine
  * Knagge mit ihrem Profil.
  *
  * Felder, Gruppen und Zeichen kommen aus dem Kern (`katalog.vorgaben`,
- * opencivil/verbindungen/arten/stuetzenfuss.py und einspannung.py).
+ * opencivil/verbindungen/arten/stuetzenfuss.py, einspannung.py und stahlauflager.py).
  */
 
 import { materialwahl, wahlBlock } from './bausteine.js';
 import { gruppenkapitel } from './kapitel.js';
 import { eingabegruppen } from './maske.js';
 import { t } from './sprache.js';
-import { datenblatt, hilfeVon, profilZeilen, schalter, stuetzenkachel } from './vb_maske.js';
+import { datenblatt, hilfeVon, profilZeilen, schalter, stuetzenkachel, traegerkachel } from './vb_maske.js';
 
 const kurztext = (s) => `${s.stuetze}, ${s.h_p} × ${s.b_p} × ${s.t}`;
 
@@ -91,6 +91,32 @@ export function einspannungKacheln(e, aendern) {
     }),
     beton(),
     schub(),
+  ];
+  gruppen.vollstaendig();
+  return kacheln;
+}
+
+/** Der Träger und seine Lagerplatte in der Liste links: «IPE 300, 150 × 200 × 20». */
+export const stahlauflagerKurztext = ({ traeger, stahlauflager: s }) => `${traeger}, ${s.l_p} × ${s.b_p} × ${s.t}`;
+
+/** Ein Träger auf Beton: das Profil, seine Lagerplatte, Mörtel und Beton. */
+export function stahlauflagerKacheln(e, aendern) {
+  const art = 'stahlauflager';
+  const gruppen = eingabegruppen(art, e[art], (veraenderer) => aendern((x) => veraenderer(x[art])));
+  const material = (schluessel, text, titel) => materialwahl('verbindung', e, schluessel, {
+    text, titel, setzen: (w) => aendern((x) => { x[schluessel] = w; }),
+  });
+  const platte = material('stahl_blech', t('Baustahl'), t('Der Stahl der Lagerplatte'));
+  const beton = material('beton', t('Beton'), t('Der Beton unter der Lagerplatte'));
+  const kacheln = [
+    traegerkachel(art, e, aendern),
+    gruppenkapitel(gruppen, 'Lagerplatte', {
+      zeichen: 'vb-lagerplatte', hilfe: hilfeVon(art, 'platte'), werte: ['l_p', 'b_p', 't'], fehlt: platte.fehlt,
+      vor: [platte.zeile],
+    }),
+    gruppenkapitel(gruppen, 'Mörtel und Beton', {
+      zeichen: 'vb-beton', hilfe: hilfeVon(art, 'beton'), werte: ['t_m', 'a_R', 'd'], fehlt: beton.fehlt, vor: [beton.zeile],
+    }),
   ];
   gruppen.vollstaendig();
   return kacheln;

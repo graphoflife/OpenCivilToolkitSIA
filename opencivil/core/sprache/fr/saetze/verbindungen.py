@@ -4265,4 +4265,165 @@ SAETZE: Dict[str, str] = {
         (
             "la surface est b fois b_2, sans supplément pour [Holz:le] à côté. Le type pour "
             "[Auflager:le] [Träger:du] est plus précis"),
+    "Auflagerkraft gegen Widerstand": "[Auflagerkraft:Sg] contre [Widerstand:sg]",
+    "Bis der Steg ausweicht": "Jusqu’à ce que [Steg:le] se dérobe",
+    "Bis der Steg fliesst": "Jusqu’à ce que [Steg:le] se plastifie",
+    "Bis zum Ende des Trägers; 0, wo er mit der Platte aufhört":
+        "Jusqu’à l’extrémité [Träger:du] ; 0 si elle s’arrête avec la plaque",
+    "Breite der Lagerplatte, quer zum Träger":
+        "Largeur [Lagerplatte:du], perpendiculairement [Träger:au]",
+    "Breite des Betons, quer zum Träger": "Largeur [Beton:du], perpendiculairement [Träger:au]",
+    "Breite, auf der der Steg mitträgt, bis zum Ende des Trägers":
+        "Largeur sur laquelle [Steg:le] participe, jusqu’à l’extrémité [Träger:du]",
+    "Breite, auf der die Platte drückt": "Largeur sur laquelle la plaque appuie",
+    "Der Beton ist schmaler als die Lagerplatte: B muss mindestens {ab:.0f} mm sein.":
+        "[Beton:Le] est plus étroit que [Lagerplatte:le] : B doit être d’au moins {ab:.0f} mm.",
+    "Der Steg, bis er ausweicht": "[Steg:Le], jusqu’à ce qu’elle se dérobe",
+    "Der Steg, bis er fliesst": "[Steg:Le], jusqu’à ce qu’elle se plastifie",
+    (
+        "Der Träger endet hier: sein Flansch hat über dem Auflager keine Längsspannung. Rippen hat"
+        " er keine."):
+        (
+            "[Träger:Le] s’arrête ici : son [Flansch:sg] n’a pas de [Spannung:sg] longitudinale "
+            "au-dessus [Auflager:du]. Elle n’a pas de [Steife:pl]."),
+    (
+        "Der Träger selbst: Biegung, Querkraft und Kippen. Am Auflager muss ihn etwas gegen "
+        "Verdrehen halten."):
+        (
+            "[Träger:Le] elle-même : [Biegung:sg], [Querkraft:sg] et [Kippen:sg]. [Auflager:Au], "
+            "quelque chose doit l’empêcher de se tordre."),
+    "Dicke der Lagerplatte|stahl": "Épaisseur [Lagerplatte:du]",
+    "Die Lagerplatte steht hinten über den Beton vor: d muss mindestens {ab:.0f} mm sein.":
+        "[Lagerplatte:Le] dépasse [Beton:du] à l’arrière : d doit être d’au moins {ab:.0f} mm.",
+    (
+        "Die Querzugkräfte unter der Lagerplatte nehmen Querdruck oder Bewehrung auf, wie 4.2.1.11"
+        " es verlangt."):
+        (
+            "Les forces de fendage sous [Lagerplatte:le] sont reprises par une compression "
+            "transversale ou par [Bewehrung:le], comme l’exige 4.2.1.11."),
+    "Druck unter der Lagerplatte": "Pression sous [Lagerplatte:le]",
+    (
+        "Ein Träger liegt mit seinem Ende auf einer Lagerplatte und Mörtel, etwa auf einer Wand: "
+        "für die Auflagerkraft"):
+        (
+            "[Träger:Un] repose par son extrémité sur [Lagerplatte:un] et [Mörtel:sg], par exemple"
+            " sur [Wand:un] : pour [Auflagerkraft:le]"),
+    "Eine Kraft quer zum Träger.": "Une force perpendiculaire [Träger:au].",
+    "Fläche der Lagerplatte": "Aire [Lagerplatte:du]",
+    "Höhe des Betons unter der Lagerplatte": "Hauteur [Beton:du] sous [Lagerplatte:le]",
+    "Je dicker, desto breiter drückt sie neben dem Steg":
+        "Plus elle est épaisse, plus elle appuie largement à côté [Steg:du]",
+    "Kraft längs des Trägers": "Force le long [Träger:du]",
+    "Kraft längs gegen Reibung": "Force longitudinale contre frottement",
+    "Lagerplatte|stahl": "[Lagerplatte:Sg]",
+    "Länge der Lagerplatte, längs des Trägers": "Longueur [Lagerplatte:du], le long [Träger:du]",
+    "Länge, auf der sie drückt: der Träger verdreht sich und drückt vorn mehr":
+        "Longueur sur laquelle elle appuie : [Träger:le] tourne et appuie davantage à l’avant",
+    "Längs des Trägers": "Le long [Träger:du]",
+    "Längs des Trägers, etwa die Dicke der Wand":
+        "Le long [Träger:du], par exemple l’épaisseur [Wand:du]",
+    "Ohne Druck gibt es keine Reibung.": "Sans pression, il n’y a pas de frottement.",
+    "Quer zum Träger": "Perpendiculairement [Träger:au]",
+    "Quer zum Träger, die Platte in der Mitte":
+        "Perpendiculairement [Träger:au], la plaque au milieu",
+    "Reibbeiwert zwischen Lagerplatte und Mörtel":
+        "Coefficient de frottement entre [Lagerplatte:le] et [Mörtel:le]",
+    "Reibung unter der Lagerplatte, mit der Auflagerkraft dieser Kombination":
+        "Frottement sous [Lagerplatte:le], avec [Auflagerkraft:le] de cette combinaison",
+    "So weit neben dem Flansch drückt die Platte allein, elastisch":
+        "Jusqu’ici à côté [Flansch:du], la plaque appuie seule, élastique",
+    "So weit neben dem Steg drücken Flansch und Platte zusammen, elastisch":
+        "Jusqu’ici à côté [Steg:du], [Flansch:le] et la plaque appuient ensemble, élastiques",
+    "Steg über dem Auflager": "[Steg:Sg] au-dessus [Auflager:du]",
+    "Tiefe des Betons": "Profondeur [Beton:du]",
+    "Tiefe des Betons, in dessen Mitte die Platte liegt":
+        "Profondeur [Beton:du] au milieu duquel se trouve la plaque",
+    "Tiefe des Betons, längs des Trägers": "Profondeur [Beton:du], le long [Träger:du]",
+    "Was die Fläche trägt, die unter der Platte drückt":
+        "Ce que porte l’aire qui appuie sous la plaque",
+    (
+        "Wie der Träger an der Lagerplatte hält, etwa mit zwei Nähten. Auch eine Kraft längs muss "
+        "dort durch."):
+        (
+            "Comment [Träger:le] tient sur [Lagerplatte:le], par exemple avec deux [Naht:pl]. Une "
+            "force longitudinale doit aussi passer par là."),
+    "Wie weit der Träger hinter der Lagerplatte weitergeht":
+        "De combien [Träger:le] se prolonge derrière [Lagerplatte:le]",
+    "der Steg fliesst": "[Steg:le] se plastifie",
+    "der Steg weicht aus": "[Steg:le] se dérobe",
+    (
+        "die Kraft längs des Trägers. Sie hält nur die Reibung, mit der Auflagerkraft derselben "
+        "Kombination"):
+        (
+            "la force le long [Träger:du]. Seul le frottement la retient, avec [Auflagerkraft:le] "
+            "de la même combinaison"),
+    (
+        "er leitet die Auflagerkraft ein. Reicht er nicht, hilft eine längere Platte oder ein "
+        "Träger mit dickerem Steg"):
+        (
+            "elle introduit [Auflagerkraft:le]. Si elle ne suffit pas, une plaque plus longue ou "
+            "[Träger:un] à [Steg:sg] plus épaisse aide"),
+    (
+        "geht der Träger hinter der Platte weiter, trägt sein Steg mehr: am Ende weicht er früher "
+        "aus"):
+        (
+            "si [Träger:le] se prolonge derrière la plaque, son [Steg:sg] porte davantage : à "
+            "l’extrémité, elle se dérobe plus tôt"),
+    "je Kombination die Bemessungswerte am Auflager":
+        "par combinaison, les [Bemessungswert:pl] [Auflager:au]",
+    (
+        "neben dem Steg biegen sich Flansch und Platte weg: je dicker die Platte, desto breiter "
+        "drückt sie"):
+        (
+            "à côté [Steg:du], [Flansch:le] et la plaque se dérobent : plus la plaque est épaisse,"
+            " plus elle appuie largement"),
+    (
+        "{traeger} auf einer Lagerplatte {l_p:.0f} × {b_p:.0f} × {t:.0f} mm, auf {t_m:.0f} mm "
+        "Mörtel. V ist die Auflagerkraft, nach unten positiv; N wirkt längs des Trägers."):
+        (
+            "{traeger} sur [Lagerplatte:un] {l_p:.0f} × {b_p:.0f} × {t:.0f} mm, sur {t_m:.0f} mm "
+            "[Mörtel:de]. V est [Auflagerkraft:le], positive vers le bas ; N agit le long "
+            "[Träger:du]."),
+    "Abstand der Lagerplatte vom vorderen Rand des Betons":
+        "Distance entre [Lagerplatte:le] et [Rand:le] avant [Beton:du]",
+    "Am Ende des Trägers gilt ein Teil: halb am Rand, ganz ab seiner halben Höhe":
+        (
+            "À l’extrémité [Träger:du], une part vaut : la moitié [Rand:au], tout à partir de la "
+            "moitié de sa hauteur"),
+    (
+        "Der Beton selbst: die Last neben der Mitte der Wand, die Bewehrung gegen den Querzug und "
+        "das Abplatzen der Kante vor der Platte."):
+        (
+            "[Beton:Le] lui-même : [Last:le] à côté du milieu [Wand:du], [Bewehrung:le] contre le "
+            "fendage et l’éclatement [Rand:du] devant la plaque."),
+    "Der Träger hebt ab: das braucht Anker im Beton, und die sind hier nicht geprüft.":
+        (
+            "[Träger:Le] se soulève : il faut des [Ankerschraube:pl] dans [Beton:le], et ils ne "
+            "sont pas vérifiés ici."),
+    "Randabstand": "Distance [Rand:au]",
+    "Vom vorderen Rand des Betons bis zur Platte": "[Rand:Du] avant [Beton:du] jusqu’à la plaque",
+    (
+        "der Träger verdreht sich und drückt vorn mehr als hinten. Gerechnet ist mit den vorderen "
+        "zwei Dritteln"):
+        (
+            "[Träger:le] tourne et appuie davantage à l’avant qu’à l’arrière. On compte avec les "
+            "deux tiers avant"),
+    "die Auflagerkraft, nach unten positiv. Hebt der Träger ab, braucht es Anker im Beton":
+        (
+            "[Auflagerkraft:le], positive vers le bas. Si [Träger:le] se soulève, il faut des "
+            "[Ankerschraube:pl] dans [Beton:le]"),
+    (
+        "liegt die Platte nahe an der Kante, trägt der Beton unter ihr kaum mehr als f_cd, und die"
+        " Kante kann abplatzen"):
+        (
+            "si la plaque est proche [Rand:du], [Beton:le] dessous ne porte guère plus que f_cd, "
+            "et [Rand:le] peut éclater"),
+    (
+        "liegt die Platte quer zum Träger nicht in der Mitte, zählt für B der doppelte Abstand von"
+        " ihrer Achse zum näheren Rand"):
+        (
+            "si la plaque n’est pas au milieu perpendiculairement [Träger:au], B vaut deux fois la"
+            " distance de son [Achse:sg] [Rand:au] le plus proche"),
+    "ein I-Profil, ohne Rippen über dem Auflager":
+        "un [Profil:sg] en I, sans [Steife:pl] au-dessus [Auflager:du]",
 }

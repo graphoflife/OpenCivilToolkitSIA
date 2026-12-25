@@ -1,5 +1,5 @@
 ---
-erzeugt: c23ff6878236
+erzeugt: 1ab1417f5d4f
 art: modul
 tags: [modul]
 ---
@@ -39,7 +39,8 @@ Laschenstösse ([[opencivil.projekt.beispiele_verbindung#_laschenstoesse|_lasche
 ([[opencivil.projekt.beispiele_verbindung#_gekreuzte|_gekreuzte]]), die Druckstösse ([[opencivil.projekt.beispiele_verbindung#_druckstoesse|_druckstoesse]]), die Versätze
 ([[opencivil.projekt.beispiele_verbindung#_versaetze|_versaetze]]), die schrägen Schrauben ([[opencivil.projekt.beispiele_verbindung#_vollgewinde|_vollgewinde]]), die
 genagelten Lochbleche ([[opencivil.projekt.beispiele_verbindung#_lochbleche|_lochbleche]]), die Stützenfüsse
-([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]) und die eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]).
+([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]), die eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]) und die
+Träger auf Beton ([[opencivil.projekt.beispiele_verbindung#_stahlauflager|_stahlauflager]]).
 
 ### _stirnplatten
 
@@ -249,6 +250,16 @@ Eine Holzstütze durch Reibung, die ein Wind abhebt: der Zug bleibt offen.
 Eine schwere auf dünner Platte und schwachem Mörtel: zu schwach. Eine, deren
 Platte zu klein ist. Eine Schwelle durch Reibung; und eine mit Ankern, die
 auch Zug halten.
+
+### _stahlauflager
+
+```python
+def _stahlauflager(p: Projekt) -> None
+```
+
+Ein HEB 300, den der Wind anhebt und längs schiebt. Ein hoher Träger auf
+einer kleinen Platte am Rand: weder Mörtel noch Steg genügen, und die Fuge
+ist zu dick. Und eine Platte, die hinten über die Wand vorsteht.
 
 ### _fugen
 

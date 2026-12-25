@@ -1,5 +1,5 @@
 ---
-erzeugt: 0e37fc9100f7
+erzeugt: 65fd4a952ae2
 art: modul
 tags: [modul]
 ---
@@ -121,6 +121,7 @@ kommen A_c0 und k_c.
 
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.verbindungen.arten.holzstuetze]]
+- [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.mittel.unterlage]]
 

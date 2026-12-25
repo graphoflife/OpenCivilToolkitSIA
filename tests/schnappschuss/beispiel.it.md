@@ -1,6 +1,6 @@
 # Beispiel
 
-858 calcoli eseguiti, 1031 valori determinati.
+873 calcoli eseguiti, 1045 valori determinati.
 
 ## Sviluppo
 
@@ -14417,6 +14417,296 @@ Nessun’azione → nessuna verifica.
 
 Determinante: Carico pieno (il grado di conformità minimo).
 
+### Trave su calcestruzzo: Trave sulla parete
+
+**Lunghezza della piastra d’appoggio, lungo la trave**
+
+$$
+l_p = 150\,\mathrm{mm}
+$$
+
+**Larghezza della piastra d’appoggio, perpendicolare alla trave**
+
+$$
+b_p = 200\,\mathrm{mm}
+$$
+
+**Spessore della piastra d’appoggio**
+
+$$
+t = 20\,\mathrm{mm}
+$$
+
+**Di quanto la trave prosegue dietro la piastra d’appoggio**
+
+$$
+ü = 0\,\mathrm{mm}
+$$
+
+**Spessore del giunto di malta** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 20\,\mathrm{mm}
+$$
+
+**Resistenza alla compressione della malta, caratteristica** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Distanza tra la piastra d’appoggio e il bordo anteriore del calcestruzzo**
+
+$$
+a_R = 40\,\mathrm{mm}
+$$
+
+**Profondità del calcestruzzo, lungo la trave**
+
+$$
+d = 250\,\mathrm{mm}
+$$
+
+**Larghezza del calcestruzzo, perpendicolare alla trave**
+
+$$
+B = 1000\,\mathrm{mm}
+$$
+
+**Altezza del calcestruzzo sotto la piastra d’appoggio**
+
+$$
+H = 1000\,\mathrm{mm}
+$$
+
+**Coefficiente d’attrito tra la piastra d’appoggio e la malta** *(per impostazione)*
+
+$$
+\mu = 0.2
+$$
+
+#### Forma
+
+IPE 300 su una piastra d’appoggio 150 × 200 × 20 mm, su 20 mm di malta. V è la reazione vincolare, positiva verso il basso; N agisce lungo la trave.
+
+**Profondità del calcestruzzo al centro del quale si trova la piastra d’appoggio** *(per impostazione)*
+
+$$
+\begin{aligned}
+  d_c &= l_p + 2 \cdot \min\left[a_R;\ d - a_R - l_p\right] \\
+  &= 150\,\mathrm{mm} + 2 \cdot \min\left[40\,\mathrm{mm};\ 250\,\mathrm{mm} - 40\,\mathrm{mm} - 150\,\mathrm{mm}\right] \\
+  &= 230\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Lato della superficie di ripartizione** *(SIA 262:2025, 4.2.1.11, figura 15)*
+
+$$
+a_1 = \min\left[d_c;\ H\right] = \min\left[230\,\mathrm{mm};\ 1000\,\mathrm{mm}\right] = 0.23\,\mathrm{m}
+$$
+
+**Area della piastra d’appoggio**
+
+$$
+A_{c0} = 0.03\,\mathrm{m}^{2}
+$$
+
+**Superficie di ripartizione, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, figura 15)*
+
+$$
+A_{c1} = 0.064\,\mathrm{m}^{2}
+$$
+
+**Coefficiente di pressione localizzata** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.064\,\mathrm{m}^{2}}{0.03\,\mathrm{m}^{2}}}\right]\right] = 1.465
+$$
+
+> **Ipotesi:** Le forze di spacco sotto la piastra d’appoggio sono assorbite da una compressione trasversale o dall’armatura, come richiede 4.2.1.11.
+
+**Resistenza alla compressione della malta, calcolata come per il calcestruzzo** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Pressione ammessa sotto la piastra di base: calcestruzzo o malta** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[1.465 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Fin qui accanto all’anima l’ala e la piastra d’appoggio premono insieme, elastiche** *(per impostazione)*
+
+$$
+\begin{aligned}
+  c_w &= \sqrt{\frac{\left(t_f\right)^{2} \cdot f_{yd} + \left(t\right)^{2} \cdot f_{yd}}{3 \cdot f_{Rd}}} \\
+  &= \sqrt{\frac{\left(10.7\,\mathrm{mm}\right)^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} + \left(20\,\mathrm{mm}\right)^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 55.9\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Fin qui accanto all’ala la piastra d’appoggio preme da sola, elastica** *(per impostazione)*
+
+$$
+c_p = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 20\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 49.3\,\mathrm{mm}
+$$
+
+**Larghezza su cui preme la piastra d’appoggio** *(per impostazione)*
+
+$$
+\begin{aligned}
+  b_{eff} &= \min\left[b_p;\ t_w + 2 \cdot c_w;\ b + 2 \cdot c_p\right] \\
+  &= \min\left[200\,\mathrm{mm};\ 7.1\,\mathrm{mm} + 2 \cdot 55.9\,\mathrm{mm};\ 150\,\mathrm{mm} + 2 \cdot 49.3\,\mathrm{mm}\right] \\
+  &= 118.9\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Lunghezza su cui preme: la trave ruota e preme di più davanti** *(per impostazione)*
+
+$$
+l_{eff} = \frac{2}{3} \cdot l_p = \frac{2}{3} \cdot 150\,\mathrm{mm} = 100\,\mathrm{mm}
+$$
+
+**Larghezza su cui l’anima collabora, fino all’estremità della trave** *(SIA 263:2013, 4.6.2.1, figura 10)*
+
+$$
+\begin{aligned}
+  b_w &= l_{eff} + 5 \cdot t_f + \min\left[5 \cdot t_f;\ l_p - l_{eff} + ü\right] \\
+  &= 100\,\mathrm{mm} + 5 \cdot 10.7\,\mathrm{mm} + \min\left[5 \cdot 10.7\,\mathrm{mm};\ 150\,\mathrm{mm} - 100\,\mathrm{mm} + 0\,\mathrm{mm}\right] \\
+  &= 203.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**L’anima, finché snerva** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{w,Rd} = b_w \cdot t_w \cdot f_{yd} = 203.5\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 488.5\,\mathrm{kN}
+$$
+
+**Coefficiente per la snellezza dell’ala** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b / 2}{5 \cdot t_f}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{150\,\mathrm{mm} / 2}{5 \cdot 10.7\,\mathrm{mm}}};\ 1.25\right] = 1.088
+$$
+
+**Coefficiente per la snellezza dell’anima** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_w}{h - t_f}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 7.1\,\mathrm{mm}}{300\,\mathrm{mm} - 10.7\,\mathrm{mm}}};\ 1\right] = 1.213
+$$
+
+**Coefficiente per la lunghezza su cui agisce la forza** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{l_{eff}}{h - t_f};\ 1.5\right] = \min\left[1 + \frac{100\,\mathrm{mm}}{300\,\mathrm{mm} - 10.7\,\mathrm{mm}};\ 1.5\right] = 1.346
+$$
+
+**All’estremità della trave vale una parte: metà al bordo, tutto da metà della sua altezza** *(SIA 263:2013, 4.6.3.2)*
+
+$$
+k_E = 0.833
+$$
+
+**L’anima, finché sbanda** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+\begin{aligned}
+  F_{D,Rd} &= \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot k_E \\
+  &= \frac{0.5 \cdot \left(7.1\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10.7\,\mathrm{mm}}{7.1\,\mathrm{mm}}} \cdot 1.088 \cdot 1.213 \cdot 1.346 \cdot 0.833 \\
+  &= 376.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+> **Ipotesi:** La trave finisce qui: la sua ala non ha tensione longitudinale sopra l’appoggio. Non ha irrigidimenti.
+
+#### Non verificato
+
+La trave stessa: flessione, forza di taglio e svergolamento. All’appoggio qualcosa deve impedirle di ruotare.
+
+Come la trave è fissata alla piastra d’appoggio, ad esempio con due saldature. Anche una forza longitudinale deve passare di lì.
+
+Il calcestruzzo stesso: il carico accanto al centro della parete, l’armatura contro lo spacco e il distacco del bordo davanti alla piastra d’appoggio.
+
+Una forza perpendicolare alla trave.
+
+Fatica, terremoto e incendio.
+
+### Pressione sotto la piastra d’appoggio
+
+#### Pressione sotto la piastra d’appoggio – GZT
+
+**Quanto porta l’area che preme sotto la piastra d’appoggio** *(per impostazione)*
+
+$$
+R_{P,Rd} = l_{eff} \cdot b_{eff} \cdot f_{Rd} = 100\,\mathrm{mm} \cdot 118.9\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 220.7\,\mathrm{kN}
+$$
+
+**Reazione vincolare contro resistenza**
+
+$$
+A_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{P,Rd} = 220.7\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{R_{P,Rd}}{A_{Ed}} = \frac{220.7\,\mathrm{kN}}{100\,\mathrm{kN}} = 2.21 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Anima sopra l’appoggio
+
+#### Anima sopra l’appoggio – GZT
+
+**Finché l’anima snerva**
+
+$$
+A_{Ed} = 100\,\mathrm{kN} \quad \le \quad F_{w,Rd} = 488.5\,\mathrm{kN}
+$$
+
+**Finché l’anima sbanda**
+
+$$
+A_{Ed} = 100\,\mathrm{kN} \quad \le \quad F_{D,Rd} = 376.7\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fcw,\text{GZT}} = \frac{F_{D,Rd}}{A_{Ed}} = \frac{376.7\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.77 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Forza lungo la trave
+
+#### Forza lungo la trave – GZT
+
+**Attrito sotto la piastra d’appoggio, con la reazione vincolare di questa combinazione** *(per impostazione)*
+
+$$
+H_{Rd} = \mu \cdot A_{Ed} = 0.2 \cdot 100\,\mathrm{kN} = 20\,\mathrm{kN}
+$$
+
+**Forza longitudinale contro attrito**
+
+$$
+H_{Ed} = 5\,\mathrm{kN} \quad \le \quad H_{Rd} = 20\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{H_{Rd}}{H_{Ed}} = \frac{20\,\mathrm{kN}}{5\,\mathrm{kN}} = 4.00 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -22311,6 +22601,42 @@ $$
 K_{ser,1} = 60 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm}\right)
 $$
 
+**Profondità del calcestruzzo al centro del quale si trova la piastra d’appoggio** *(per impostazione)*
+
+$$
+d_c = l_p + 2 \cdot \min\left[a_R;\ d - a_R - l_p\right]
+$$
+
+**Fin qui accanto all’anima l’ala e la piastra d’appoggio premono insieme, elastiche** *(per impostazione)*
+
+$$
+c_w = \sqrt{\frac{\left(t_f\right)^{2} \cdot f_{yd} + \left(t\right)^{2} \cdot f_{yd}}{3 \cdot f_{Rd}}}
+$$
+
+**Larghezza su cui preme la piastra d’appoggio** *(per impostazione)*
+
+$$
+b_{eff} = \min\left[b_p;\ t_w + 2 \cdot c_w;\ b + 2 \cdot c_p\right]
+$$
+
+**Lunghezza su cui preme: la trave ruota e preme di più davanti** *(per impostazione)*
+
+$$
+l_{eff} = \frac{2}{3} \cdot l_p
+$$
+
+**Larghezza su cui l’anima collabora, fino all’estremità della trave** *(SIA 263:2013, 4.6.2.1, figura 10)*
+
+$$
+b_w = l_{eff} + 5 \cdot t_f + \min\left[5 \cdot t_f;\ l_p - l_{eff} + ü\right]
+$$
+
+**L’anima, finché sbanda** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+F_{D,Rd} = \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot k_E
+$$
+
 ### Taglio dei bulloni
 
 **Componente lungo l’asta, da N e M** *(SIA 263:2013, 6.6.3.1)*
@@ -23217,6 +23543,22 @@ $$
 
 $$
 R_{auf,d,ges} = 2 \cdot R_{auf,d}
+$$
+
+### Pressione sotto la piastra d’appoggio
+
+**Quanto porta l’area che preme sotto la piastra d’appoggio** *(per impostazione)*
+
+$$
+R_{P,Rd} = l_{eff} \cdot b_{eff} \cdot f_{Rd}
+$$
+
+### Forza lungo la trave
+
+**Attrito sotto la piastra d’appoggio, con la reazione vincolare di questa combinazione** *(per impostazione)*
+
+$$
+H_{Rd} = \mu \cdot A_{Ed}
 $$
 
 ### Fondazione
@@ -24935,6 +25277,26 @@ $$
 | Trazione perpendicolare alla fibratura nel legno | Sollevamento da vento | $R_{90,d} = 5.0\,\mathrm{kN}$ | $F_{t,90,Ed} = 3.14\,\mathrm{kN}$ | $1.59$ |
 | Compressione tra i legni | Carico pieno | $R_{c,90,d} = 26.6\,\mathrm{kN}$ | $N_{K,Ed} = 12.0\,\mathrm{kN}$ | $2.22$ |
 
+### Trave sulla parete
+
+**Dati del collegamento**
+
+$$
+l_p = 150\,\mathrm{mm} \qquad b_p = 200\,\mathrm{mm} \qquad t = 20\,\mathrm{mm} \qquad t_m = 20\,\mathrm{mm} \qquad a_R = 40\,\mathrm{mm} \qquad \mu = 0.2
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $A_{Ed}\ [\mathrm{kN}]$ | $H_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| GZT | $100.0$ | $5.0$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Pressione sotto la piastra d’appoggio | GZT | $R_{P,Rd} = 220.7\,\mathrm{kN}$ | $A_{Ed} = 100.0\,\mathrm{kN}$ | $2.21$ |
+| Anima sopra l’appoggio | GZT | $F_{D,Rd} = 376.7\,\mathrm{kN}$ | $A_{Ed} = 100.0\,\mathrm{kN}$ | $3.77$ |
+| Forza lungo la trave | GZT | $H_{Rd} = 20.0\,\mathrm{kN}$ | $H_{Ed} = 5.0\,\mathrm{kN}$ | $4.00$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -26103,6 +26465,20 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità Trazione perpendicolare alla fibratura nel legno – Sollevamento da vento | $\alpha_{Ft90,\text{Wind hebt ab}}$ | $1.59$ |  | calcolato |
 | Dal giunto tra i legni al chiodo più alto | $z_o$ | $80$ | mm | Valore predefinito |
 | Quanto a fondo i chiodi penetrano dall’alto nel legno inferiore | $z_u$ | $60$ | mm | Valore predefinito |
+| Larghezza del calcestruzzo, perpendicolare alla trave | $B$ | $1000$ | mm | Valore predefinito |
+| Altezza del calcestruzzo sotto la piastra d’appoggio | $H$ | $1000$ | mm | Valore predefinito |
+| Distanza tra la piastra d’appoggio e il bordo anteriore del calcestruzzo | $a_R$ | $40$ | mm | Valore predefinito |
+| Larghezza della piastra d’appoggio, perpendicolare alla trave | $b_p$ | $200$ | mm | Valore predefinito |
+| Profondità del calcestruzzo, lungo la trave | $d$ | $250$ | mm | Valore predefinito |
+| Resistenza alla compressione della malta, caratteristica | $f_{ck,m}$ | $50$ | N/mm² | Valore predefinito |
+| Lunghezza della piastra d’appoggio, lungo la trave | $l_p$ | $150$ | mm | Valore predefinito |
+| Coefficiente d’attrito tra la piastra d’appoggio e la malta | $\mu$ | $0.2$ |  | Valore predefinito |
+| Grado di conformità Pressione sotto la piastra d’appoggio – GZT | $\alpha_{N,\text{GZT}}$ | $2.21$ |  | calcolato |
+| Grado di conformità Forza lungo la trave – GZT | $\alpha_{V,\text{GZT}}$ | $4.00$ |  | calcolato |
+| Grado di conformità Anima sopra l’appoggio – GZT | $\alpha_{Fcw,\text{GZT}}$ | $3.77$ |  | calcolato |
+| Spessore della piastra d’appoggio | $t$ | $20$ | mm | Valore predefinito |
+| Spessore del giunto di malta | $t_m$ | $20$ | mm | Valore predefinito |
+| Di quanto la trave prosegue dietro la piastra d’appoggio | $ü$ | $0$ | mm | Valore predefinito |
 | Larghezza del calcestruzzo sotto il pilastro, nella direzione delle ali | $B$ | $1200$ | mm | Valore predefinito |
 | Altezza del calcestruzzo sotto il pilastro | $H$ | $500$ | mm | Valore predefinito |
 | Lunghezza del calcestruzzo sotto il pilastro, nella direzione dell’anima | $L$ | $1200$ | mm | Valore predefinito |

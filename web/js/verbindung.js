@@ -51,7 +51,7 @@ import {
 import { rahmenknotenKacheln, rahmenknotenKurztext } from './vb_rahmenknoten.js';
 import { stirnplatteKacheln, stirnplatteKurztext } from './vb_stirnplatte.js';
 import {
-  einspannungKacheln, einspannungKurztext, stuetzenfussKacheln, stuetzenfussKurztext,
+  einspannungKacheln, einspannungKurztext, stahlauflagerKacheln, stahlauflagerKurztext, stuetzenfussKacheln, stuetzenfussKurztext,
 } from './vb_stuetzenfuss.js';
 import {
   balkenschuhKacheln, balkenschuhKurztext, winkelverbinderKacheln, winkelverbinderKurztext,
@@ -83,6 +83,7 @@ const ARTEN = {
   winkelverbinder: { kurztext: winkelverbinderKurztext, kacheln: winkelverbinderKacheln },
   stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },
   einspannung: { kurztext: einspannungKurztext, kacheln: einspannungKacheln },
+  stahlauflager: { kurztext: stahlauflagerKurztext, kacheln: stahlauflagerKacheln },
   holzstuetze: { kurztext: holzstuetzeKurztext, kacheln: holzstuetzeKacheln },
   schwellebeton: { kurztext: schwelleBetonKurztext, kacheln: schwelleBetonKacheln },
   betonierfuge: { kurztext: betonierfugeKurztext, kacheln: betonierfugeKacheln },

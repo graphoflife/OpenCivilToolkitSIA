@@ -1,17 +1,17 @@
 ---
-erzeugt: d7a781b08b73
+erzeugt: 8d27999b19b0
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/projekt/verbindung_fuss.py
-> der Fuss einer Stahlstütze auf Beton, wie die Oberfläche ihn beschreibt.
+> der Fuss einer Stahlstütze und ein Stahlträger auf Beton, wie die Oberfläche ihn beschreibt.
 > Paket [[opencivil.projekt]] · [Quelltext](../../opencivil/projekt/verbindung_fuss.py)
 
 ## VERANTWORTUNG
 
 Die Masse des gelenkigen und des eingespannten Stützenfusses als speicherbare
 Datenklassen ([[opencivil.projekt.artteil#Artteil|Artteil]]): was beide haben
-([[opencivil.projekt.verbindung_fuss#Fussteil|Fussteil]]), und je was nur einer hat. Die Vorgaben nennt
+([[opencivil.projekt.verbindung_fuss#Fussteil|Fussteil]]), und je was nur einer hat. Dazu die eines Trägers auf Beton. Die Vorgaben nennt
 [[opencivil.projekt.verbindung]].
 
 ## Inhalt
@@ -134,6 +134,54 @@ Der eingespannte Fuss: grösser, und mit Ankern beidseits der Stütze.
 def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 ```
 
+### StahlauflagerEintrag
+
+```python
+@dataclass
+class StahlauflagerEintrag(Artteil)
+```
+
+Ein Träger auf seiner Lagerplatte, mit Mörtel und Beton.
+
+- `VORGABEN = auflager.VORGABEN`
+- `l_p: float = bereich(150.0, heisst=T('Länge l_p'), einheit=MM, ueber=0.0)`
+- `b_p: float = bereich(200.0, heisst=T('Breite b_p'), einheit=MM, ueber=0.0)`
+- `t: float = bereich(20.0, heisst=T('Dicke t'), einheit=MM, ueber=0.0)`
+- `ue: float = bereich(0.0, heisst=T('Überstand ü'), einheit=MM, ab=0.0)`
+- `t_m: float = bereich(20.0, heisst=T('Mörtelfuge t_m'), einheit=MM, ueber=0.0)`
+- `f_ckm: float = bereich(50.0, heisst=T('Mörtelfestigkeit f_ck,m'), einheit=N_PRO_MM2,…` – Mindestens 20 N/mm² (SIA 262:2025, 5.5.5.5).
+- `a_R: float = bereich(40.0, heisst=T('Randabstand a_R'), einheit=MM, ab=0.0)`
+- `d: float = bereich(250.0, heisst=T('Tiefe d'), einheit=MM, ueber=0.0)`
+- `B: float = bereich(1000.0, heisst=T('Breite B'), einheit=MM, ueber=0.0)`
+- `H: float = bereich(1000.0, heisst=T('Höhe H'), einheit=MM, ueber=0.0)`
+- `mu: float = bereich(0.2, heisst=T('Reibbeiwert μ'), einheit=EINHEITSLOS, ab=0.0, …`
+
+#### StahlauflagerEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### StahlauflagerEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+Mit einem Profil, das es gibt ([[opencivil.projekt.verbindung_fuss#StahlauflagerEintrag.regeln_der_art|regeln_der_art]]).
+
+#### StahlauflagerEintrag.regeln_der_art
+
+```python
+def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
+```
+
+#### StahlauflagerEintrag.profil_des_stabs
+
+```python
+def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
+```
+
 
 ## Braucht
 
@@ -146,6 +194,7 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.verbindungen.arten.einspannung]]
+- [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.schraube]]

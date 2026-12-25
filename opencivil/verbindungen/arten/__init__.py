@@ -33,6 +33,7 @@ from opencivil.verbindungen.arten.rahmenknoten import Rahmenknoten
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.schwelle import Schwelle
 from opencivil.verbindungen.arten.schwellebeton import SchwelleAufBeton
+from opencivil.verbindungen.arten.stahlauflager import Stahlauflager
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.arten.stuetzenstoss import Stuetzenstoss
@@ -124,6 +125,9 @@ class Verbindungsart(Wahl):
     EINSPANNUNG = ("einspannung", beschriftung(T("Eingespannter Stützenfuss")),
                    T("Biegesteif: eine Fussplatte auf Mörtel, mit Ankern auf beiden Seiten der Stütze, "
                      "für Druck, Zug, Querkraft und Moment"))
+    STAHLAUFLAGER = ("stahlauflager", beschriftung(T("Träger auf Beton")),
+                     T("Ein Träger liegt mit seinem Ende auf einer Lagerplatte und Mörtel, etwa auf einer Wand: "
+                       "für die Auflagerkraft"))
     HOLZSTUETZE = ("holzstuetze", beschriftung(T("Holzstütze auf Beton")),
                    T("Gelenkig: eine Fussplatte auf Mörtel, gegen Querkraft und Abheben Reibung oder ein "
                      "Stützenschuh nach Datenblatt"))
@@ -160,6 +164,7 @@ class Verbindungsart(Wahl):
                 Verbindungsart.WINKELVERBINDER: Paarung.HOLZ_HOLZ,
                 Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON,
                 Verbindungsart.EINSPANNUNG: Paarung.STAHL_BETON,
+                Verbindungsart.STAHLAUFLAGER: Paarung.STAHL_BETON,
                 Verbindungsart.HOLZSTUETZE: Paarung.HOLZ_BETON,
                 Verbindungsart.SCHWELLE_BETON: Paarung.HOLZ_BETON,
                 Verbindungsart.BETONIERFUGE: Paarung.BETON_BETON,
@@ -188,6 +193,7 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.WINKELVERBINDER: Winkelverbinder,
                                                  Verbindungsart.STUETZENFUSS: Stuetzenfuss,
                                                  Verbindungsart.EINSPANNUNG: Eingespannt,
+                                                 Verbindungsart.STAHLAUFLAGER: Stahlauflager,
                                                  Verbindungsart.HOLZSTUETZE: Holzstuetze,
                                                  Verbindungsart.SCHWELLE_BETON: SchwelleAufBeton,
                                                  Verbindungsart.BETONIERFUGE: Betonierfuge,

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3c7ada6da1f0
+erzeugt: a9e20d5f4ae0
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -37,10 +37,12 @@ $$
 - [[Länge des Streifens unter einem Flansch]]
 - [[Tiefe des Streifens unter einem Flansch]]
 - [[Wirksame Breite einer Knagge]]
+- [[Wirksame Breite einer Lagerplatte]]
 - [[Wirksame Fläche unter einer Holzstütze]]
 
 ## Im Code
 
+- [[opencivil.verbindungen.arten.stahlauflager#Stahlauflager|Stahlauflager._flaeche_schreiben]]
 - [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss|Stuetzenfuss._knagge_schreiben]]
 - [[opencivil.verbindungen.mittel.unterlage#ueberstand_schreiben|ueberstand_schreiben]]
 

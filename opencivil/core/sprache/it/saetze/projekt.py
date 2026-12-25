@@ -2840,4 +2840,11 @@ SAETZE: Dict[str, str] = {
     "Ein einzelner Winkel": "Un solo [Winkelverbinder:sg]",
     "Winkel ohne Halt längs": "[Winkelverbinder:Pl] senza tenuta in lungo",
     "Zu lange Nägel": "Chiodi troppo lunghi",
+    "Lagerplatte über der Wand": "[Lagerplatte:Sg] oltre [Wand:il]",
+    "Länge l_p": "Lunghezza l_p",
+    "Schwerer Träger auf der Wand": "[Träger:Sg] pesante [Wand:sul]",
+    "Träger auf Beton": "[Träger:Sg] su [Beton:sg]",
+    "Träger auf der Wand": "[Träger:Sg] [Wand:sul]",
+    "Kleine Lagerplatte am Rand": "Piccola [Lagerplatte:sg] [Rand:al]",
+    "Randabstand a_R": "Distanza [Rand:dal] a_R",
 }

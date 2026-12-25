@@ -1,5 +1,5 @@
 ---
-erzeugt: 8de3a9a2019f
+erzeugt: 9973dd7156e0
 art: modul
 tags: [modul]
 ---
@@ -56,6 +56,8 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
 - [[opencivil.verbindungen.arten.schwelle]] – eine Stütze aus Holz steht auf einer Schwelle.
 - [[opencivil.verbindungen.arten.schwellebeton]] – eine Schwelle aus Holz auf Beton.
+- [[opencivil.verbindungen.arten.stahlauflager]] – ein Stahlträger liegt mit seinem Ende auf Beton.
+- [[opencivil.verbindungen.arten.stahlauflager_bild]] – Ansicht und Grundriss eines Stahlträgers auf Beton.
 - [[opencivil.verbindungen.arten.stirnplatte]] – ein Träger mit einer kurzen Stirnplatte.
 - [[opencivil.verbindungen.arten.stirnplatte_bild]] – Ansicht und Schnitt einer kurzen Stirnplatte.
 - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
@@ -121,6 +123,7 @@ Womit verbunden wird.
 - `WINKELVERBINDER = ('winkelverbinder', beschriftung(T('Winkel\xadverbinder')), T('Ein Ho…`
 - `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
 - `EINSPANNUNG = ('einspannung', beschriftung(T('Eingespannter Stützenfuss')), T('Bieg…`
+- `STAHLAUFLAGER = ('stahlauflager', beschriftung(T('Träger auf Beton')), T('Ein Träger …`
 - `HOLZSTUETZE = ('holzstuetze', beschriftung(T('Holzstütze auf Beton')), T('Gelenkig:…`
 - `SCHWELLE_BETON = ('schwellebeton', beschriftung(T('Schwelle auf Beton')), T('Ein liege…`
 - `BETONIERFUGE = ('betonierfuge', beschriftung(T('Betonierfuge')), T('Eine Fuge unter …`
@@ -160,6 +163,7 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
+- [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]

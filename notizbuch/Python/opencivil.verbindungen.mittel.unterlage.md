@@ -1,5 +1,5 @@
 ---
-erzeugt: 04ab78df1482
+erzeugt: 3625ac369487
 art: modul
 tags: [modul]
 ---
@@ -11,7 +11,7 @@ tags: [modul]
 
 Was unter einer gedrückten Fläche drücken darf ([[opencivil.verbindungen.mittel.unterlage#tragfaehig|tragfaehig]]), und wie
 weit eine Platte neben ihrer Stütze noch drückt, je mit ihrer Herleitung: für
-Stützen aus Stahl und für Hölzer auf Beton.
+Stützen und Träger aus Stahl und für Hölzer auf Beton.
 
 
 ## WAS SIE TRÄGT
@@ -62,11 +62,12 @@ Eine Fuge, die dicker ist, als die Norm empfiehlt.
 ### tragfaehig_schreiben
 
 ```python
-def tragfaehig_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, f: float, fl: Optional[Teilflaeche]=None, L: float=0.0, belastet: str='') -> None
+def tragfaehig_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, f: float, fl: Optional[Teilflaeche]=None, L: float=0.0, belastet: str='', laenge: Optional[Wert]=None, querzug: str=T('Die Querzugkräfte unter der Stütze nehmen Querdruck oder Bewehrung auf, wie 4.2.1.11 es verlangt.')) -> None
 ```
 
 Die Herleitung von [[opencivil.verbindungen.mittel.unterlage#tragfaehig|tragfaehig]], `f` – mit k_c, wo eine
-Teilfläche `fl` drückt, `L` die Seite des Betons längs ihrer ersten.
+Teilfläche `fl` drückt, `L` die Seite des Betons längs ihrer ersten,
+`laenge` ihr Wert, wo er nicht die Vorgabe L ist.
 
 ### ueberstand_schreiben
 
@@ -101,6 +102,7 @@ Wie weit die Platte neben ihrer Stütze drückt ([[opencivil.verbindungen.fuss#u
 - [[opencivil.verbindungen.arten.holz_beton]]
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
+- [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 
 ## Formeln aus diesem Modul

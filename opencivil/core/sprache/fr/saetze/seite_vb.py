@@ -196,4 +196,6 @@ SAETZE: Dict[str, str] = {
     "3D-Ansicht der Verbindung {name}": "[Ansicht:Sg] 3D de l’assemblage {name}",
     "Im Bild ziehen dreht, auch mit den Pfeiltasten.":
         "Faites glisser l’image pour la tourner, aussi avec le clavier.",
+    "Der Beton unter der Lagerplatte": "[Beton:Le] sous [Lagerplatte:le]",
+    "Der Stahl der Lagerplatte": "L’acier [Lagerplatte:du]",
 }

@@ -4312,4 +4312,172 @@ SAETZE: Dict[str, str] = {
         (
             "the area is b times b_2, without an allowance for the [Holz:sg] beside it. The type "
             "for the [Auflager:sg] of [Träger:a] is more precise"),
+    "Auflagerkraft gegen Widerstand": "[Auflagerkraft:Sg] against [Widerstand:sg]",
+    "Bis der Steg ausweicht": "Until the [Steg:sg] buckles",
+    "Bis der Steg fliesst": "Until the [Steg:sg] yields",
+    "Breite der Lagerplatte, quer zum Träger":
+        "Width of the [Lagerplatte:sg], across the [Träger:sg]",
+    "Breite des Betons, quer zum Träger": "Width of the [Beton:sg], across the [Träger:sg]",
+    "Breite, auf der der Steg mitträgt, bis zum Ende des Trägers":
+        "Width over which the [Steg:sg] helps carry, up to the end of the [Träger:sg]",
+    "Der Beton ist schmaler als die Lagerplatte: B muss mindestens {ab:.0f} mm sein.":
+        "The [Beton:sg] is narrower than the [Lagerplatte:sg]: B must be at least {ab:.0f} mm.",
+    "Der Steg, bis er ausweicht": "The [Steg:sg], until it buckles",
+    "Der Steg, bis er fliesst": "The [Steg:sg], until it yields",
+    (
+        "Der Träger endet hier: sein Flansch hat über dem Auflager keine Längsspannung. Rippen hat"
+        " er keine."):
+        (
+            "The [Träger:sg] ends here: its [Flansch:sg] has no longitudinal [Spannung:sg] above "
+            "the [Auflager:sg]. It has no [Steife:pl]."),
+    (
+        "Der Träger selbst: Biegung, Querkraft und Kippen. Am Auflager muss ihn etwas gegen "
+        "Verdrehen halten."):
+        (
+            "The [Träger:sg] itself: [Biegung:sg], [Querkraft:sg] and [Kippen:sg]. At the "
+            "[Auflager:sg], something must keep it from twisting."),
+    "Dicke der Lagerplatte|stahl": "Thickness of the [Lagerplatte:sg]",
+    "Die Lagerplatte steht hinten über den Beton vor: d muss mindestens {ab:.0f} mm sein.":
+        (
+            "The [Lagerplatte:sg] sticks out beyond the [Beton:sg] at the back: d must be at least"
+            " {ab:.0f} mm."),
+    (
+        "Die Querzugkräfte unter der Lagerplatte nehmen Querdruck oder Bewehrung auf, wie 4.2.1.11"
+        " es verlangt."):
+        (
+            "The splitting forces below the [Lagerplatte:sg] are taken by transverse compression "
+            "or [Bewehrung:sg], as 4.2.1.11 requires."),
+    "Druck unter der Lagerplatte": "Pressure under the [Lagerplatte:sg]",
+    (
+        "Ein Träger liegt mit seinem Ende auf einer Lagerplatte und Mörtel, etwa auf einer Wand: "
+        "für die Auflagerkraft"):
+        (
+            "[Träger:A] rests with its end on [Lagerplatte:a] and [Mörtel:sg], for example on "
+            "[Wand:a]: for the [Auflagerkraft:sg]"),
+    "Eine Kraft quer zum Träger.": "A force across the [Träger:sg].",
+    "Fläche der Lagerplatte": "Area of the [Lagerplatte:sg]",
+    "Höhe des Betons unter der Lagerplatte": "Height of the [Beton:sg] below the [Lagerplatte:sg]",
+    "Je dicker, desto breiter drückt sie neben dem Steg":
+        "The thicker it is, the wider it presses beside the [Steg:sg]",
+    "Kraft längs des Trägers": "Force along the [Träger:sg]",
+    "Kraft längs gegen Reibung": "Force along against friction",
+    "Lagerplatte|stahl": "[Lagerplatte:Sg]",
+    "Länge der Lagerplatte, längs des Trägers":
+        "Length of the [Lagerplatte:sg], along the [Träger:sg]",
+    "Länge, auf der sie drückt: der Träger verdreht sich und drückt vorn mehr":
+        "Length over which it presses: the [Träger:sg] rotates and presses more at the front",
+    "Längs des Trägers": "Along the [Träger:sg]",
+    "Längs des Trägers, etwa die Dicke der Wand":
+        "Along the [Träger:sg], for example the thickness of the [Wand:sg]",
+    "Ohne Druck gibt es keine Reibung.": "Without pressure there is no friction.",
+    "Quer zum Träger": "Across the [Träger:sg]",
+    "Reibbeiwert zwischen Lagerplatte und Mörtel":
+        "Friction coefficient between [Lagerplatte:sg] and [Mörtel:sg]",
+    "Reibung unter der Lagerplatte, mit der Auflagerkraft dieser Kombination":
+        "Friction under the [Lagerplatte:sg], with the [Auflagerkraft:sg] of this combination",
+    "Steg über dem Auflager": "[Steg:Sg] above the [Auflager:sg]",
+    "Tiefe des Betons": "Depth of the [Beton:sg]",
+    "Tiefe des Betons, längs des Trägers": "Depth of the [Beton:sg], along the [Träger:sg]",
+    (
+        "Wie der Träger an der Lagerplatte hält, etwa mit zwei Nähten. Auch eine Kraft längs muss "
+        "dort durch."):
+        (
+            "How the [Träger:sg] is fixed to the [Lagerplatte:sg], for example with two [Naht:pl]."
+            " A force along it must pass there too."),
+    "Wie weit der Träger hinter der Lagerplatte weitergeht":
+        "How far the [Träger:sg] continues behind the [Lagerplatte:sg]",
+    "der Steg fliesst": "the [Steg:sg] yields",
+    "der Steg weicht aus": "the [Steg:sg] buckles",
+    (
+        "die Kraft längs des Trägers. Sie hält nur die Reibung, mit der Auflagerkraft derselben "
+        "Kombination"):
+        (
+            "the force along the [Träger:sg]. Only friction resists it, with the "
+            "[Auflagerkraft:sg] of the same combination"),
+    "je Kombination die Bemessungswerte am Auflager":
+        "for each combination, the [Bemessungswert:pl] at the [Auflager:sg]",
+    (
+        "{traeger} auf einer Lagerplatte {l_p:.0f} × {b_p:.0f} × {t:.0f} mm, auf {t_m:.0f} mm "
+        "Mörtel. V ist die Auflagerkraft, nach unten positiv; N wirkt längs des Trägers."):
+        (
+            "{traeger} on [Lagerplatte:a] {l_p:.0f} × {b_p:.0f} × {t:.0f} mm, on {t_m:.0f} mm of "
+            "[Mörtel:sg]. V is the [Auflagerkraft:sg], positive downwards; N acts along the "
+            "[Träger:sg]."),
+    "Abstand der Lagerplatte vom vorderen Rand des Betons":
+        "Distance of the [Lagerplatte:sg] from the front [Rand:sg] of the [Beton:sg]",
+    "Am Ende des Trägers gilt ein Teil: halb am Rand, ganz ab seiner halben Höhe":
+        (
+            "At the end of the [Träger:sg] a part applies: half at the [Rand:sg], all of it from "
+            "half its height on"),
+    "Bis zum Ende des Trägers; 0, wo er mit der Platte aufhört":
+        "Up to the end of the [Träger:sg]; 0 where it stops with the [Lagerplatte:sg]",
+    "Breite, auf der die Platte drückt": "Width over which the [Lagerplatte:sg] presses",
+    (
+        "Der Beton selbst: die Last neben der Mitte der Wand, die Bewehrung gegen den Querzug und "
+        "das Abplatzen der Kante vor der Platte."):
+        (
+            "The [Beton:sg] itself: the [Last:sg] beside the middle of the [Wand:sg], the "
+            "[Bewehrung:sg] against splitting, and the spalling of the [Rand:sg] in front of the "
+            "[Lagerplatte:sg]."),
+    "Der Träger hebt ab: das braucht Anker im Beton, und die sind hier nicht geprüft.":
+        (
+            "The [Träger:sg] lifts off: this needs [Ankerschraube:pl] in the [Beton:sg], and these"
+            " are not checked here."),
+    "Quer zum Träger, die Platte in der Mitte":
+        "Across the [Träger:sg], the [Lagerplatte:sg] in the middle",
+    "Randabstand": "Distance from the [Rand:sg]",
+    "So weit neben dem Flansch drückt die Platte allein, elastisch":
+        "This far beside the [Flansch:sg] the [Lagerplatte:sg] presses alone, elastic",
+    "So weit neben dem Steg drücken Flansch und Platte zusammen, elastisch":
+        (
+            "This far beside the [Steg:sg] the [Flansch:sg] and the [Lagerplatte:sg] press "
+            "together, elastic"),
+    "Tiefe des Betons, in dessen Mitte die Platte liegt":
+        "Depth of the [Beton:sg] with the [Lagerplatte:sg] in its middle",
+    "Vom vorderen Rand des Betons bis zur Platte":
+        "From the front [Rand:sg] of the [Beton:sg] to the [Lagerplatte:sg]",
+    "Was die Fläche trägt, die unter der Platte drückt":
+        "What the area pressing under the [Lagerplatte:sg] carries",
+    "die Auflagerkraft, nach unten positiv. Hebt der Träger ab, braucht es Anker im Beton":
+        (
+            "the [Auflagerkraft:sg], positive downwards. If the [Träger:sg] lifts off, "
+            "[Ankerschraube:pl] in the [Beton:sg] are needed"),
+    (
+        "er leitet die Auflagerkraft ein. Reicht er nicht, hilft eine längere Platte oder ein "
+        "Träger mit dickerem Steg"):
+        (
+            "it introduces the [Auflagerkraft:sg]. If it is not enough, a longer [Lagerplatte:sg] "
+            "or [Träger:a] with a thicker [Steg:sg] helps"),
+    (
+        "geht der Träger hinter der Platte weiter, trägt sein Steg mehr: am Ende weicht er früher "
+        "aus"):
+        (
+            "if the [Träger:sg] continues behind the [Lagerplatte:sg], its [Steg:sg] carries more:"
+            " at the end it buckles earlier"),
+    (
+        "liegt die Platte nahe an der Kante, trägt der Beton unter ihr kaum mehr als f_cd, und die"
+        " Kante kann abplatzen"):
+        (
+            "if the [Lagerplatte:sg] lies close to the [Rand:sg], the [Beton:sg] below it carries "
+            "hardly more than f_cd, and the [Rand:sg] can spall"),
+    (
+        "liegt die Platte quer zum Träger nicht in der Mitte, zählt für B der doppelte Abstand von"
+        " ihrer Achse zum näheren Rand"):
+        (
+            "if the [Lagerplatte:sg] is not in the middle across the [Träger:sg], B counts as "
+            "twice the distance from its [Achse:sg] to the nearer [Rand:sg]"),
+    (
+        "neben dem Steg biegen sich Flansch und Platte weg: je dicker die Platte, desto breiter "
+        "drückt sie"):
+        (
+            "beside the [Steg:sg], [Flansch:sg] and [Lagerplatte:sg] bend away: the thicker the "
+            "[Lagerplatte:sg], the wider it presses"),
+    (
+        "der Träger verdreht sich und drückt vorn mehr als hinten. Gerechnet ist mit den vorderen "
+        "zwei Dritteln"):
+        (
+            "the [Träger:sg] rotates and presses more at the front than at the back. Only the "
+            "front two thirds count"),
+    "ein I-Profil, ohne Rippen über dem Auflager":
+        "an I-[Profil:sg], without [Steife:pl] above the [Auflager:sg]",
 }

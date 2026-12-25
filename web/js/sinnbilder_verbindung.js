@@ -300,6 +300,15 @@ export const ZEICHEN = {
     pfade: ['M9 2v9 M15 2v9', 'M2 15h20v7H2z', 'M5 8.5V20 M19 8.5V20', 'M3.4 20h3.2 M17.4 20h3.2'],
     flaechen: ['M3 11h18v2.4H3z'],
   },
+  // Ein Träger auf seiner Lagerplatte, die Wand darunter.
+  'vb-art-stahlauflager': {
+    pfade: ['M3 3h19v8H3z', 'M3 5h19 M3 9h19', 'M2 15h11v7H2z'],
+    flaechen: ['M4 12h7v2H4z'],
+  },
+  'vb-lagerplatte': {
+    pfade: ['M12 3v9 M5 12h14', 'M4 17h16v5H4z'],
+    flaechen: ['M6 13.5h12v2.4H6z'],
+  },
   // Eine Holzstütze auf ihrer Platte.
   'vb-art-holzstuetze': {
     pfade: ['M7.5 2h9v11h-9z', 'M10.5 4.5v6 M13.5 4v7', 'M2.5 17h19v5h-19z'],

@@ -689,4 +689,8 @@ SAETZE: Dict[str, str] = {
         (
             "La pièce en [Blech:sg] n’est qu’esquissée : son épaisseur et la position exacte de "
             "ses clous figurent dans la fiche technique."),
+    "Hervorgehoben ist die Fläche, die drückt: sie trägt {N}. Der Steg darüber leitet {F} ein.":
+        (
+            "L’aire qui appuie est mise en évidence : elle porte {N}. [Steg:Le] au-dessus "
+            "introduit {F}."),
 }

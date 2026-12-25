@@ -973,6 +973,43 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "stahlauflager": {
+        "bauteile": {
+            "zeilen": [
+                [T("Träger"), T("ein I-Profil, ohne Rippen über dem Auflager")],
+                [T("Steg"), T("er leitet die Auflagerkraft ein. Reicht er nicht, hilft eine längere Platte oder "
+                              "ein Träger mit dickerem Steg")],
+            ],
+        },
+        "platte": {
+            "zeilen": [
+                [T("Dicke"), T("neben dem Steg biegen sich Flansch und Platte weg: je dicker die Platte, desto "
+                               "breiter drückt sie")],
+                [T("Länge"), T("der Träger verdreht sich und drückt vorn mehr als hinten. Gerechnet ist mit den "
+                               "vorderen zwei Dritteln")],
+                [T("Überstand"), T("geht der Träger hinter der Platte weiter, trägt sein Steg mehr: am Ende weicht "
+                                   "er früher aus")],
+            ],
+        },
+        "beton": {
+            "zeilen": [
+                [T("Mörtel"), T("er zählt mit 60 % seiner Festigkeit und ist oft schwächer als der "
+                                "Beton darunter")],
+                [T("Randabstand"), T("liegt die Platte nahe an der Kante, trägt der Beton unter ihr kaum mehr als "
+                                     "f_cd, und die Kante kann abplatzen")],
+                [T("Am Rand"), T("liegt die Platte quer zum Träger nicht in der Mitte, zählt für B der doppelte "
+                                 "Abstand von ihrer Achse zum näheren Rand")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte am Auflager")],
+                ["V", T("die Auflagerkraft, nach unten positiv. Hebt der Träger ab, braucht es Anker im Beton")],
+                ["N", T("die Kraft längs des Trägers. Sie hält nur die Reibung, mit der Auflagerkraft derselben "
+                        "Kombination")],
+            ],
+        },
+    },
     "holzstuetze": {
         "stuetze": {"zeilen": [FEUCHTE_AM_FUSS]},
         "platte": {

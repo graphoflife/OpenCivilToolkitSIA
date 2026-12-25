@@ -1109,8 +1109,8 @@ Stützenstoss mit Laschen (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln, die Bleche aussen mit Bolzen und die genagelten
 Lochbleche (Stahl–Holz), den
 Laschenstoss, die genagelten Laschen, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
-Trägerauflager, den Versatz, den Nebenträger mit schrägen Schrauben, den Balkenschuh und die Winkelverbinder (Holz–Holz), den Stützenfuss, gelenkig und eingespannt
-(Stahl–Beton), die Holzstütze und die Schwelle auf Beton (Holz–Beton), die Betonierfuge und den Bewehrungsanschluss (Beton–Beton).
+Trägerauflager, den Versatz, den Nebenträger mit schrägen Schrauben, den Balkenschuh und die Winkelverbinder (Holz–Holz), den Stützenfuss, gelenkig und eingespannt,
+und den Träger auf Beton (Stahl–Beton), die Holzstütze und die Schwelle auf Beton (Holz–Beton), die Betonierfuge und den Bewehrungsanschluss (Beton–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Unter «Diagramme» steht jede auch in 3D: ziehen dreht
 sie, und «Durchsichtig» zeigt, was im Holz oder Beton steckt. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
@@ -1243,6 +1243,12 @@ sind gerippte Stäbe mit Gewinde, die mit der Bewehrung des Fundaments
 Ankerschrauben – bei diesen ist das Gewinde geprüft, ihr Halt im Beton bleibt
 offen. Nachgewiesen sind der Druck unter dem Flansch, die Anker mit ihrer Länge
 im Beton, die Biegung der Fussplatte, die Querkraft und die Kehlnähte.
+
+Der Träger auf Beton nach SIA 262:2025 und SIA 263:2013: ein I-Profil liegt mit
+seinem Ende auf einer Lagerplatte und Mörtel, etwa auf einer Wand. Nachgewiesen
+sind der Druck auf Mörtel und Beton unter der Fläche, die wirklich drückt, der
+Steg darüber – er kann fliessen oder ausweichen – und eine Kraft längs, die nur
+die Reibung hält. Hebt der Träger ab, bleibt das offen: dafür braucht es Anker.
 
 Die Betonierfuge und der Bewehrungsanschluss nach SIA 262:2025: Beton, der an
 älteren Beton betoniert ist. Die Betonierfuge trägt Querkraft, Druck und mit

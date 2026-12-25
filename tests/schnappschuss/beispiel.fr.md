@@ -1,6 +1,6 @@
 # Beispiel
 
-858 calculs effectués, 1031 valeurs déterminées.
+873 calculs effectués, 1045 valeurs déterminées.
 
 ## Développement
 
@@ -14417,6 +14417,296 @@ Pas d’action → pas de vérification.
 
 Déterminant : Pleine charge (le degré de conformité le plus faible).
 
+### Poutre sur béton : Poutre sur la paroi
+
+**Longueur de la plaque d’appui, le long de la poutre**
+
+$$
+l_p = 150\,\mathrm{mm}
+$$
+
+**Largeur de la plaque d’appui, perpendiculairement à la poutre**
+
+$$
+b_p = 200\,\mathrm{mm}
+$$
+
+**Épaisseur de la plaque d’appui**
+
+$$
+t = 20\,\mathrm{mm}
+$$
+
+**De combien la poutre se prolonge derrière la plaque d’appui**
+
+$$
+ü = 0\,\mathrm{mm}
+$$
+
+**Épaisseur du joint de mortier** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 20\,\mathrm{mm}
+$$
+
+**Résistance à la compression du mortier, caractéristique** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Distance entre la plaque d’appui et le bord avant du béton**
+
+$$
+a_R = 40\,\mathrm{mm}
+$$
+
+**Profondeur du béton, le long de la poutre**
+
+$$
+d = 250\,\mathrm{mm}
+$$
+
+**Largeur du béton, perpendiculairement à la poutre**
+
+$$
+B = 1000\,\mathrm{mm}
+$$
+
+**Hauteur du béton sous la plaque d’appui**
+
+$$
+H = 1000\,\mathrm{mm}
+$$
+
+**Coefficient de frottement entre la plaque d’appui et le mortier** *(par défaut)*
+
+$$
+\mu = 0.2
+$$
+
+#### Forme
+
+IPE 300 sur une plaque d’appui 150 × 200 × 20 mm, sur 20 mm de mortier. V est la réaction d’appui, positive vers le bas ; N agit le long de la poutre.
+
+**Profondeur du béton au milieu duquel se trouve la plaque** *(par défaut)*
+
+$$
+\begin{aligned}
+  d_c &= l_p + 2 \cdot \min\left[a_R;\ d - a_R - l_p\right] \\
+  &= 150\,\mathrm{mm} + 2 \cdot \min\left[40\,\mathrm{mm};\ 250\,\mathrm{mm} - 40\,\mathrm{mm} - 150\,\mathrm{mm}\right] \\
+  &= 230\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Côté de la surface de répartition** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+a_1 = \min\left[d_c;\ H\right] = \min\left[230\,\mathrm{mm};\ 1000\,\mathrm{mm}\right] = 0.23\,\mathrm{m}
+$$
+
+**Aire de la plaque d’appui**
+
+$$
+A_{c0} = 0.03\,\mathrm{m}^{2}
+$$
+
+**Surface de répartition, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+A_{c1} = 0.064\,\mathrm{m}^{2}
+$$
+
+**Coefficient de pression localisée** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.064\,\mathrm{m}^{2}}{0.03\,\mathrm{m}^{2}}}\right]\right] = 1.465
+$$
+
+> **Hypothèse:** Les forces de fendage sous la plaque d’appui sont reprises par une compression transversale ou par l’armature, comme l’exige 4.2.1.11.
+
+**Résistance à la compression du mortier, calculée comme pour le béton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Pression admise sous la plaque d’assise : béton ou mortier** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[1.465 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Jusqu’ici à côté de l’âme, l’aile et la plaque appuient ensemble, élastiques** *(par défaut)*
+
+$$
+\begin{aligned}
+  c_w &= \sqrt{\frac{\left(t_f\right)^{2} \cdot f_{yd} + \left(t\right)^{2} \cdot f_{yd}}{3 \cdot f_{Rd}}} \\
+  &= \sqrt{\frac{\left(10.7\,\mathrm{mm}\right)^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} + \left(20\,\mathrm{mm}\right)^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 55.9\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Jusqu’ici à côté de l’aile, la plaque appuie seule, élastique** *(par défaut)*
+
+$$
+c_p = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 20\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 49.3\,\mathrm{mm}
+$$
+
+**Largeur sur laquelle la plaque appuie** *(par défaut)*
+
+$$
+\begin{aligned}
+  b_{eff} &= \min\left[b_p;\ t_w + 2 \cdot c_w;\ b + 2 \cdot c_p\right] \\
+  &= \min\left[200\,\mathrm{mm};\ 7.1\,\mathrm{mm} + 2 \cdot 55.9\,\mathrm{mm};\ 150\,\mathrm{mm} + 2 \cdot 49.3\,\mathrm{mm}\right] \\
+  &= 118.9\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Longueur sur laquelle elle appuie : la poutre tourne et appuie davantage à l’avant** *(par défaut)*
+
+$$
+l_{eff} = \frac{2}{3} \cdot l_p = \frac{2}{3} \cdot 150\,\mathrm{mm} = 100\,\mathrm{mm}
+$$
+
+**Largeur sur laquelle l’âme participe, jusqu’à l’extrémité de la poutre** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+\begin{aligned}
+  b_w &= l_{eff} + 5 \cdot t_f + \min\left[5 \cdot t_f;\ l_p - l_{eff} + ü\right] \\
+  &= 100\,\mathrm{mm} + 5 \cdot 10.7\,\mathrm{mm} + \min\left[5 \cdot 10.7\,\mathrm{mm};\ 150\,\mathrm{mm} - 100\,\mathrm{mm} + 0\,\mathrm{mm}\right] \\
+  &= 203.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**L’âme, jusqu’à ce qu’elle se plastifie** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{w,Rd} = b_w \cdot t_w \cdot f_{yd} = 203.5\,\mathrm{mm} \cdot 7.1\,\mathrm{mm} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 488.5\,\mathrm{kN}
+$$
+
+**Coefficient pour l’élancement de l’aile** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b / 2}{5 \cdot t_f}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{150\,\mathrm{mm} / 2}{5 \cdot 10.7\,\mathrm{mm}}};\ 1.25\right] = 1.088
+$$
+
+**Coefficient pour l’élancement de l’âme** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_w}{h - t_f}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 7.1\,\mathrm{mm}}{300\,\mathrm{mm} - 10.7\,\mathrm{mm}}};\ 1\right] = 1.213
+$$
+
+**Coefficient pour la longueur sur laquelle la force agit** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{l_{eff}}{h - t_f};\ 1.5\right] = \min\left[1 + \frac{100\,\mathrm{mm}}{300\,\mathrm{mm} - 10.7\,\mathrm{mm}};\ 1.5\right] = 1.346
+$$
+
+**À l’extrémité de la poutre, une part vaut : la moitié au bord, tout à partir de la moitié de sa hauteur** *(SIA 263:2013, 4.6.3.2)*
+
+$$
+k_E = 0.833
+$$
+
+**L’âme, jusqu’à ce qu’elle se dérobe** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+\begin{aligned}
+  F_{D,Rd} &= \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot k_E \\
+  &= \frac{0.5 \cdot \left(7.1\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10.7\,\mathrm{mm}}{7.1\,\mathrm{mm}}} \cdot 1.088 \cdot 1.213 \cdot 1.346 \cdot 0.833 \\
+  &= 376.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+> **Hypothèse:** La poutre s’arrête ici : son aile n’a pas de contrainte longitudinale au-dessus de l’appui. Elle n’a pas de raidisseurs.
+
+#### Non vérifié
+
+La poutre elle-même : flexion, effort tranchant et déversement. À l’appui, quelque chose doit l’empêcher de se tordre.
+
+Comment la poutre tient sur la plaque d’appui, par exemple avec deux soudures. Une force longitudinale doit aussi passer par là.
+
+Le béton lui-même : la charge à côté du milieu de la paroi, l’armature contre le fendage et l’éclatement du bord devant la plaque.
+
+Une force perpendiculaire à la poutre.
+
+Fatigue, séisme et incendie.
+
+### Pression sous la plaque d’appui
+
+#### Pression sous la plaque d’appui – GZT
+
+**Ce que porte l’aire qui appuie sous la plaque** *(par défaut)*
+
+$$
+R_{P,Rd} = l_{eff} \cdot b_{eff} \cdot f_{Rd} = 100\,\mathrm{mm} \cdot 118.9\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 220.7\,\mathrm{kN}
+$$
+
+**Réaction d’appui contre résistance**
+
+$$
+A_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{P,Rd} = 220.7\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{R_{P,Rd}}{A_{Ed}} = \frac{220.7\,\mathrm{kN}}{100\,\mathrm{kN}} = 2.21 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Âme au-dessus de l’appui
+
+#### Âme au-dessus de l’appui – GZT
+
+**Jusqu’à ce que l’âme se plastifie**
+
+$$
+A_{Ed} = 100\,\mathrm{kN} \quad \le \quad F_{w,Rd} = 488.5\,\mathrm{kN}
+$$
+
+**Jusqu’à ce que l’âme se dérobe**
+
+$$
+A_{Ed} = 100\,\mathrm{kN} \quad \le \quad F_{D,Rd} = 376.7\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fcw,\text{GZT}} = \frac{F_{D,Rd}}{A_{Ed}} = \frac{376.7\,\mathrm{kN}}{100\,\mathrm{kN}} = 3.77 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Force le long de la poutre
+
+#### Force le long de la poutre – GZT
+
+**Frottement sous la plaque d’appui, avec la réaction d’appui de cette combinaison** *(par défaut)*
+
+$$
+H_{Rd} = \mu \cdot A_{Ed} = 0.2 \cdot 100\,\mathrm{kN} = 20\,\mathrm{kN}
+$$
+
+**Force longitudinale contre frottement**
+
+$$
+H_{Ed} = 5\,\mathrm{kN} \quad \le \quad H_{Rd} = 20\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{H_{Rd}}{H_{Ed}} = \frac{20\,\mathrm{kN}}{5\,\mathrm{kN}} = 4.00 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -22311,6 +22601,42 @@ $$
 K_{ser,1} = 60 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{en}\ \mathrm{mm}\right)
 $$
 
+**Profondeur du béton au milieu duquel se trouve la plaque** *(par défaut)*
+
+$$
+d_c = l_p + 2 \cdot \min\left[a_R;\ d - a_R - l_p\right]
+$$
+
+**Jusqu’ici à côté de l’âme, l’aile et la plaque appuient ensemble, élastiques** *(par défaut)*
+
+$$
+c_w = \sqrt{\frac{\left(t_f\right)^{2} \cdot f_{yd} + \left(t\right)^{2} \cdot f_{yd}}{3 \cdot f_{Rd}}}
+$$
+
+**Largeur sur laquelle la plaque appuie** *(par défaut)*
+
+$$
+b_{eff} = \min\left[b_p;\ t_w + 2 \cdot c_w;\ b + 2 \cdot c_p\right]
+$$
+
+**Longueur sur laquelle elle appuie : la poutre tourne et appuie davantage à l’avant** *(par défaut)*
+
+$$
+l_{eff} = \frac{2}{3} \cdot l_p
+$$
+
+**Largeur sur laquelle l’âme participe, jusqu’à l’extrémité de la poutre** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+b_w = l_{eff} + 5 \cdot t_f + \min\left[5 \cdot t_f;\ l_p - l_{eff} + ü\right]
+$$
+
+**L’âme, jusqu’à ce qu’elle se dérobe** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+F_{D,Rd} = \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot k_E
+$$
+
 ### Cisaillement des boulons
 
 **Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
@@ -23217,6 +23543,22 @@ $$
 
 $$
 R_{auf,d,ges} = 2 \cdot R_{auf,d}
+$$
+
+### Pression sous la plaque d’appui
+
+**Ce que porte l’aire qui appuie sous la plaque** *(par défaut)*
+
+$$
+R_{P,Rd} = l_{eff} \cdot b_{eff} \cdot f_{Rd}
+$$
+
+### Force le long de la poutre
+
+**Frottement sous la plaque d’appui, avec la réaction d’appui de cette combinaison** *(par défaut)*
+
+$$
+H_{Rd} = \mu \cdot A_{Ed}
 $$
 
 ### Fondation
@@ -24935,6 +25277,26 @@ $$
 | Traction perpendiculaire au fil dans le bois | Soulèvement par le vent | $R_{90,d} = 5.0\,\mathrm{kN}$ | $F_{t,90,Ed} = 3.14\,\mathrm{kN}$ | $1.59$ |
 | Compression entre les bois | Pleine charge | $R_{c,90,d} = 26.6\,\mathrm{kN}$ | $N_{K,Ed} = 12.0\,\mathrm{kN}$ | $2.22$ |
 
+### Poutre sur la paroi
+
+**Données de l’assemblage**
+
+$$
+l_p = 150\,\mathrm{mm} \qquad b_p = 200\,\mathrm{mm} \qquad t = 20\,\mathrm{mm} \qquad t_m = 20\,\mathrm{mm} \qquad a_R = 40\,\mathrm{mm} \qquad \mu = 0.2
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $A_{Ed}\ [\mathrm{kN}]$ | $H_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| GZT | $100.0$ | $5.0$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Pression sous la plaque d’appui | GZT | $R_{P,Rd} = 220.7\,\mathrm{kN}$ | $A_{Ed} = 100.0\,\mathrm{kN}$ | $2.21$ |
+| Âme au-dessus de l’appui | GZT | $F_{D,Rd} = 376.7\,\mathrm{kN}$ | $A_{Ed} = 100.0\,\mathrm{kN}$ | $3.77$ |
+| Force le long de la poutre | GZT | $H_{Rd} = 20.0\,\mathrm{kN}$ | $H_{Ed} = 5.0\,\mathrm{kN}$ | $4.00$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -26103,6 +26465,20 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité Traction perpendiculaire au fil dans le bois – Soulèvement par le vent | $\alpha_{Ft90,\text{Wind hebt ab}}$ | $1.59$ |  | calculé |
 | Du joint entre les bois au clou le plus haut | $z_o$ | $80$ | mm | Valeur par défaut |
 | Profondeur à laquelle les clous pénètrent d’en haut dans le bois inférieur | $z_u$ | $60$ | mm | Valeur par défaut |
+| Largeur du béton, perpendiculairement à la poutre | $B$ | $1000$ | mm | Valeur par défaut |
+| Hauteur du béton sous la plaque d’appui | $H$ | $1000$ | mm | Valeur par défaut |
+| Distance entre la plaque d’appui et le bord avant du béton | $a_R$ | $40$ | mm | Valeur par défaut |
+| Largeur de la plaque d’appui, perpendiculairement à la poutre | $b_p$ | $200$ | mm | Valeur par défaut |
+| Profondeur du béton, le long de la poutre | $d$ | $250$ | mm | Valeur par défaut |
+| Résistance à la compression du mortier, caractéristique | $f_{ck,m}$ | $50$ | N/mm² | Valeur par défaut |
+| Longueur de la plaque d’appui, le long de la poutre | $l_p$ | $150$ | mm | Valeur par défaut |
+| Coefficient de frottement entre la plaque d’appui et le mortier | $\mu$ | $0.2$ |  | Valeur par défaut |
+| Degré de conformité Pression sous la plaque d’appui – GZT | $\alpha_{N,\text{GZT}}$ | $2.21$ |  | calculé |
+| Degré de conformité Force le long de la poutre – GZT | $\alpha_{V,\text{GZT}}$ | $4.00$ |  | calculé |
+| Degré de conformité Âme au-dessus de l’appui – GZT | $\alpha_{Fcw,\text{GZT}}$ | $3.77$ |  | calculé |
+| Épaisseur de la plaque d’appui | $t$ | $20$ | mm | Valeur par défaut |
+| Épaisseur du joint de mortier | $t_m$ | $20$ | mm | Valeur par défaut |
+| De combien la poutre se prolonge derrière la plaque d’appui | $ü$ | $0$ | mm | Valeur par défaut |
 | Largeur du béton sous la colonne, dans la direction des ailes | $B$ | $1200$ | mm | Valeur par défaut |
 | Hauteur du béton sous la colonne | $H$ | $500$ | mm | Valeur par défaut |
 | Longueur du béton sous la colonne, dans la direction de l’âme | $L$ | $1200$ | mm | Valeur par défaut |
