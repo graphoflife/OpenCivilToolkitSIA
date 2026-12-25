@@ -530,8 +530,8 @@ SAETZE: Dict[str, str] = {
     "Ausladung vorn": "Sporgenza anteriore",
     "Ausmitte in der Fuge": "[Ausmitte:Sg] nel giunto",
     "Beiwert der Reibung, Betonierfuge {flaeche}":
-        "Coefficiente di attrito, giunto di ripresa {flaeche}",
-    "Betonierfugen": "Giunti di ripresa",
+        "Coefficiente di attrito, [Betonierfuge:sg] {flaeche}",
+    "Betonierfugen": "[Betonierfuge:Pl]",
     "Boden auf der Vorderseite": "[Boden:Sg] sulla faccia anteriore",
     "Breite der Mauer oben": "Larghezza del muro in alto",
     "Der Beton ist nicht nachbehandelt": "La superficie [Beton:del] resta senza trattamento",
@@ -686,7 +686,7 @@ SAETZE: Dict[str, str] = {
             "[Beton:Il] non porta trazione: [Druckzone:il] è centrata sulla risultante ed è larga "
             "d − 2·|e|. Con la sua piena [Druckfestigkeit:sg] ne segue la massima [Ausmitte:sg]."),
     "Beiwert der Haftung, Betonierfuge {flaeche}":
-        "Coefficiente di adesione, giunto di ripresa {flaeche}",
+        "Coefficiente di adesione, [Betonierfuge:sg] {flaeche}",
     (
         "Geschnitten in {n} waagrechten Fugen gleichen Abstands, die unterste an der Sohle; hier "
         "die massgebende."):

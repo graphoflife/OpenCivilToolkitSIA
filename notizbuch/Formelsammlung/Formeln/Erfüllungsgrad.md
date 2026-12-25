@@ -1,5 +1,5 @@
 ---
-erzeugt: 64e2111f75b3
+erzeugt: 7d262d0fbbc3
 art: formel
 tags: [formel]
 ---
@@ -40,7 +40,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $M_{Rd}$ | Biegewiderstand dort | kNm | [[Widerstand bei festgehaltenem N_Ed]], [[Widerstand in der Richtung der Einwirkung]], Zwischenwert, [[Biegewiderstand]], [[Plastischer Biegewiderstand mit β]] |
+| $M_{Rd}$ | Biegewiderstand dort | kNm | [[Widerstand bei festgehaltenem N_Ed]], [[Widerstand in der Richtung der Einwirkung]], [[Biegewiderstand einer Fuge]], Zwischenwert, [[Biegewiderstand]], [[Plastischer Biegewiderstand mit β]] |
 | $M_{Ed}$ | – | kNm | Zwischenwert, [[Moment oben am Anschnitt]] |
 
 ## Beispiel
@@ -105,6 +105,9 @@ $$
 - [[Druck unter dem Flansch]]
 - [[Anker auf Zug]]
 - [[Biegung der Fussplatte]]
+- [[Normalkraft und Moment in der Fuge]]
+- [[Schub in der Fuge]]
+- [[Länge der Stäbe]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

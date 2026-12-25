@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import Any, Callable, Dict, List, Optional
 
-from opencivil.core.einheiten import KN, KNM, MM
+from opencivil.core.einheiten import KN, KNM, MM, MM2
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T
 from opencivil.core.wahl import stellungen
@@ -28,6 +28,8 @@ from opencivil.verbindungen.arten import (
 )
 from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
+from opencivil.verbindungen.arten.betonierfuge import Betonierfuge
+from opencivil.verbindungen.arten.bewehrungsanschluss import Bewehrungsanschluss
 from opencivil.verbindungen.arten.einspannung import Eingespannt
 from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
 from opencivil.verbindungen.arten.holzauflager import Holzauflager, Kerblage, Unterlage
@@ -44,6 +46,7 @@ from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.arten.traegerende import Ausklinkung
 from opencivil.verbindungen.arten.winkelanschluss import Winkelanschluss
 from opencivil.verbindungen.bauteil import Verbindungsbefund
+from opencivil.verbindungen.fuge import Fugenflaeche, Stabende, Stablage
 from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.hilfe import HILFE
 from opencivil.verbindungen.mittel.querdruck import Eindrueckung, Verfahren
@@ -220,6 +223,14 @@ def _an_den_ankern(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     return zeilen
 
 
+def _an_der_betonfuge(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    fuge = befund.bausteine
+    if fuge.staebe is None:
+        return [zeile(T("Durch die Fuge gehen keine Stäbe."))]
+    return [zeile(T("Durch die Fuge gehen im Streifen {A}, auf alle Lagen zusammen.",
+                    A=zahlformel("A_s", fuge.A_s, MM2, 0)))]
+
+
 #: Je Art, was unter ihrem Bild steht.
 _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte,
@@ -228,7 +239,8 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Gekreuzt: _am_kreuz,
     Schwelle: _in_der_fuge, Holzauflager: _in_der_fuge,
     Strebenversatz: _am_versatz,
-    Stuetzenfuss: _am_fuss, Eingespannt: _an_den_ankern}
+    Stuetzenfuss: _am_fuss, Eingespannt: _an_den_ankern,
+    Betonierfuge: _an_der_betonfuge, Bewehrungsanschluss: _an_der_betonfuge}
 
 
 def katalog() -> Dict[str, Any]:
@@ -276,6 +288,9 @@ def katalog() -> Dict[str, Any]:
         "querrichtungen": stellungen(stuetzenfuss.Querrichtung, bild="vb-richtung"),
         "schubwege": stellungen(stuetzenfuss.Schubweg, bild="vb-schub"),
         "verankerungen": stellungen(Verankerung, bild="vb-anker"),
+        "fugenflaechen": stellungen(Fugenflaeche),
+        "stablagen": stellungen(Stablage, bild="vb-lage"),
+        "stabenden": stellungen(Stabende, bild="vb-stabende"),
         "nimmt": {a.value: list(klasse.NIMMT) for a, klasse in ARTEN.items()},
         "stossartig": [a.value for a, klasse in ARTEN.items() if klasse.STOSSARTIG],
         "hilfe": HILFE,

@@ -141,25 +141,35 @@ def gewinde_schreiben(p: Protokoll, w: Zwischenwerte, a: Ankerreihe, e: Eingaben
     return F
 
 
+def lichter_abstand_schreiben(p: Protokoll, w: Zwischenwerte, teilung: Wert, D: Wert) -> Wert:
+    """Der lichte Abstand zweier Stösse nebeneinander, die gestossenen Stäbe gleich dick."""
+    c_s = w.laenge("c_s", "c_s", teilung.groesse.si - 2.0 * D.groesse.si)
+    p.formel(c_s, r"@p - 2 \cdot @D", {"p": teilung, "D": D},
+             titel=T("Lichter Abstand der Stösse, beide Stäbe gleich dick"),
+             referenz="SIA 262:2025, 5.2.6.4, Figur 39", name="Lichter Abstand zweier Stösse")
+    return c_s
+
+
+def stosslaenge_schreiben(p: Protokoll, w: Zwischenwerte, l_bd: Wert, D: Wert, titel: str) -> Wert:
+    """Wie lang ein gerader Stab übergreift, der allein die Länge ``l_bd`` braucht."""
+    l_sd = w.laenge("l_sd", "l_{sd}", max(STOSS * l_bd.groesse.si, STOSS_AB * D.groesse.si), stellen=0)
+    p.formel(l_sd, r"\max\left[1.2 \cdot @l;\ 15 \cdot @D\right]", {"l": l_bd, "D": D}, titel=titel,
+             referenz=REFERENZ_STOSS, name="Stosslänge nach Näherungsstufe 2")
+    return l_sd
+
+
 def stoss_schreiben(p: Protokoll, w: Zwischenwerte, a: Ankerreihe, e: Eingaben, *, c_x: float,
                     c_y: float) -> Wert:
     """Wie lang ein gerippter Stab mit der Bewehrung übergreifen muss, damit er vorher fliesst."""
     D = e["D_A"]
-    c_s = w.laenge("c_s", "c_s", a.p - 2.0 * a.D)
-    p.formel(c_s, r"@p - 2 \cdot @D", {"p": e["p_A"], "D": D},
-             titel=T("Lichter Abstand der Stösse, der Stab des Fundaments gleich dick"),
-             referenz="SIA 262:2025, 5.2.6.4, Figur 39", name="Lichter Abstand zweier Stösse")
     l_bd = verankerung.schreiben(
-        p, w, durchmesser=D, sigma_sd=e["f_yd_betonstahl"], f_ck=e["f_ck_beton"], c_s=c_s,
+        p, w, durchmesser=D, sigma_sd=e["f_yd_betonstahl"], f_ck=e["f_ck_beton"],
+        c_s=lichter_abstand_schreiben(p, w, e["p_A"], D),
         c_x=w.laenge("c_x", "c_x", c_x), c_y=w.laenge("c_y", "c_y", c_y))
-    noetig = max(STOSS * l_bd.groesse.si, STOSS_AB * a.D)
-    l_sd = w.laenge("l_sd", "l_{sd}", noetig, stellen=0)
-    p.formel(l_sd, r"\max\left[1.2 \cdot @l;\ 15 \cdot @D\right]", {"l": l_bd, "D": D},
-             titel=T("Stosslänge mit der Bewehrung des Fundaments"), referenz=REFERENZ_STOSS,
-             name="Stosslänge nach Näherungsstufe 2")
+    l_sd = stosslaenge_schreiben(p, w, l_bd, D, T("Stosslänge mit der Bewehrung des Fundaments"))
     if not a.liegt_auseinander:
         return l_sd
-    weit = w.laenge("l_sd_s", "l_{sd,s}", noetig + a.s + a.D, stellen=0)
+    weit = w.laenge("l_sd_s", "l_{sd,s}", l_sd.groesse.si + a.s + a.D, stellen=0)
     p.formel(weit, r"@l + @s + @D", {"l": l_sd, "s": e["s_A"], "D": D},
              titel=T("Die Stäbe liegen auseinander: um ihren Achsabstand länger"),
              referenz=REFERENZ_AUSEINANDER, name="Stosslänge weit auseinander liegender Stäbe")

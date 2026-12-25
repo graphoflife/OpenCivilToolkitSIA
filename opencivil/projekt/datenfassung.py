@@ -611,6 +611,15 @@ def einspannung(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def betonfugen(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zu Betonierfuge und Bewehrungsanschluss (2026-12-25): eine
+    Verbindung hat einen Teil fuer jede mehr und den Beton ueber der Fuge, die
+    einer alten Datei fehlen.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -644,6 +653,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(druckstoesse),
     Uebergang(versaetze),
     Uebergang(einspannung),
+    Uebergang(betonfugen),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

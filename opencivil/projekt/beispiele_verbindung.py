@@ -76,6 +76,7 @@ def verbindungen(p: Projekt) -> None:
     _versaetze(p, fichte)
     _stuetzenfuesse(p)
     _einspannungen(p)
+    _fugen(p)
 
 
 def _stirnplatten(p: Projekt) -> None:
@@ -376,3 +377,33 @@ def _einspannungen(p: Projekt) -> None:
         "t": 15.0, "l_v": 600.0, "s_A": 60.0}).kombination(T("Mit Wind"), N=-100.0, V=15.0, M=35.0)
     p.verbindung(T("Kein Platz für die Anker"), art="einspannung", einspannung={
         "h_p": 300.0}).kombination(T("Mit Wind"), N=-200.0, V=20.0, M=30.0)
+
+
+def _fugen(p: Projekt) -> None:
+    """
+    Eine raue Betonierfuge mit Stäben, unter Druck und unter Zug. Eine ohne
+    Stäbe: der Druck hilft, Zug öffnet sie. Eine Wand, deren Fuge in jedem
+    Zustand ist: ganz gedrückt, zum Teil, offen. Eine mit den Stäben in der
+    Mitte und zu kurzen Längen. Und eine, in der sie keinen Platz haben.
+    """
+    rau = p.verbindung(T("Raue Betonierfuge"), art="betonierfuge",
+                       betonierfuge={"flaeche": "rau", "d": 400.0, "D": 16.0, "l_u": 600.0, "l_o": 600.0})
+    rau.kombination(T("Volle Last"), N=-300.0, V=600.0)
+    rau.kombination(T("Wind hebt ab"), N=100.0, V=250.0)
+
+    ohne = p.verbindung(T("Fuge ohne Stäbe"), art="betonierfuge", betonierfuge={"bewehrt": False})
+    ohne.kombination(T("Volle Last"), N=-200.0, V=120.0)
+    ohne.kombination(T("Wind hebt ab"), N=10.0, V=20.0)
+
+    wand = p.verbindung(T("Wand mit Erddruck"), art="bewehrungsanschluss",
+                        bewehrungsanschluss={"d": 300.0, "D": 16.0, "l_u": 400.0, "l_o": 900.0, "H": 600.0,
+                                             "flaeche": "rau"})
+    wand.kombination(T("Volle Last"), N=-400.0, V=60.0, M=20.0)
+    wand.kombination(T("Mit Erddruck"), N=-120.0, V=110.0, M=85.0)
+    wand.kombination(T("Wind hebt ab"), N=150.0, V=20.0, M=5.0)
+
+    p.verbindung(T("Zu kurze Anschlussstäbe"), art="bewehrungsanschluss",
+                 bewehrungsanschluss={"lage": "mitte", "ende": "gerade", "l_u": 250.0, "l_o": 300.0, "plastisch": False,
+                                      "flaeche": "sehr_glatt"}).kombination(T("Volle Last"), N=-50.0, V=90.0, M=20.0)
+    p.verbindung(T("Kein Platz für die Stäbe"), art="bewehrungsanschluss",
+                 bewehrungsanschluss={"d": 80.0}).kombination(T("Volle Last"), N=-50.0, V=10.0, M=2.0)

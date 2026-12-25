@@ -540,7 +540,7 @@ SAETZE: Dict[str, str] = {
             "Alla faccia posteriore [Erddruck:il] orizzontale, caratteristica, in kN/m²; più "
             "chiara, la parte dovuta [Auflast:al] variabile."),
     "Unbewehrter Beton, die Betonierfugen: {flaeche}.":
-        "[Beton:Sg] non armato, giunto di ripresa {flaeche}.",
+        "[Beton:Sg] non armato, [Betonierfuge:sg] {flaeche}.",
     "γ {gamma:.2f} · ψ₀ {psi_0:.2f} · ψ₁ {psi_1:.2f} · ψ₂ {psi_2:.2f}":
         "γ {gamma:.2f} · ψ₀ {psi_0:.2f} · ψ₁ {psi_1:.2f} · ψ₂ {psi_2:.2f}",
     "γ {sup:.2f} oder {inf:.2f}": "γ {sup:.2f} o {inf:.2f}",
@@ -603,4 +603,6 @@ SAETZE: Dict[str, str] = {
             "per [Ankerschraube:sg]."),
     "Hervorgehoben sind die Streifen, die unter den Flanschen drücken: jeder trägt {C}.":
         "In evidenza le strisce che premono sotto [Flansch:i]: ciascuna porta {C}.",
+    "Durch die Fuge gehen im Streifen {A}, auf alle Lagen zusammen.":
+        "Nella striscia attraversano il giunto {A}, tutti gli strati insieme.",
 }

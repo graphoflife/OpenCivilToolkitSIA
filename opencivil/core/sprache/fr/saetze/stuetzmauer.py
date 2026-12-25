@@ -531,10 +531,10 @@ SAETZE: Dict[str, str] = {
     "Ausladung vorn": "Saillie avant",
     "Ausmitte in der Fuge": "[Ausmitte:Sg] dans le joint",
     "Beiwert der Haftung, Betonierfuge {flaeche}":
-        "Coefficient d’adhérence, joint de bétonnage {flaeche}",
+        "Coefficient d’adhérence, [Betonierfuge:sg] {flaeche}",
     "Beiwert der Reibung, Betonierfuge {flaeche}":
-        "Coefficient de frottement, joint de bétonnage {flaeche}",
-    "Betonierfugen": "Joints de bétonnage",
+        "Coefficient de frottement, [Betonierfuge:sg] {flaeche}",
+    "Betonierfugen": "[Betonierfuge:Pl]",
     "Boden auf der Vorderseite": "[Boden:Sg] sur la face avant",
     "Breite der Mauer oben": "Largeur du mur en haut",
     "Der Beton ist nicht nachbehandelt": "La surface [Beton:du] reste sans traitement",

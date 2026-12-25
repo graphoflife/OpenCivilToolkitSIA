@@ -36,6 +36,7 @@ from opencivil.core.wert import kennung_aus
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.verbindungen.bausteine import Bausteine, Wirkung
 from opencivil.verbindungen.einspannung import Einspannwirkung
+from opencivil.verbindungen.fuge import Fuge, Fugenwirkung
 from opencivil.verbindungen.fuss import Fuss, Fusswirkung
 from opencivil.verbindungen.nachweise import Verbindungsnachweis
 
@@ -77,8 +78,9 @@ class Verbindungsbefund:
     """Warum sie nicht rechnet."""
 
     hinweise: List[str] = field(default_factory=list)
-    bausteine: Union[Bausteine, Fuss, None] = None
-    wirkungen: Dict[str, Union[Wirkung, Fusswirkung, Einspannwirkung]] = field(default_factory=dict)
+    bausteine: Union[Bausteine, Fuss, Fuge, None] = None
+    wirkungen: Dict[str, Union[Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung]] = field(
+        default_factory=dict)
     """Je Kennung einer Kombination, was sie bewirkt."""
 
     je_blech: float = 1.0

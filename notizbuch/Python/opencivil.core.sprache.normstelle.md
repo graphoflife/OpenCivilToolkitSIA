@@ -1,5 +1,5 @@
 ---
-erzeugt: ce039141de12
+erzeugt: 246f510bc4ac
 art: modul
 tags: [modul]
 ---
@@ -129,8 +129,10 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.stuetzmauer.unbewehrt]]
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]

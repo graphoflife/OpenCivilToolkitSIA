@@ -1,5 +1,5 @@
 ---
-erzeugt: de4daa3115c2
+erzeugt: 763d41ffb653
 art: modul
 tags: [modul]
 ---
@@ -18,12 +18,16 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 
 - [[opencivil.verbindungen.arten.auflage]] – woran ein Träger geschraubt ist, und ob dort Platz ist.
 - [[opencivil.verbindungen.arten.aussenbleche]] – ein Holz zwischen zwei Blechen, mit Bolzen.
+- [[opencivil.verbindungen.arten.betonierfuge]] – eine Betonierfuge unter Schub, mit oder ohne Stäbe.
+- [[opencivil.verbindungen.arten.bewehrungsanschluss]] – eine Wand auf ihrem Fundament, mit Anschlussbewehrung.
 - [[opencivil.verbindungen.arten.druck]] – was Verbindungen teilen, in denen Holz auf Holz drückt.
 - [[opencivil.verbindungen.arten.druck_bild]] – Ansicht und Schnitt, wo Holz auf Holz drückt.
 - [[opencivil.verbindungen.arten.einspannung]] – eine Stahlstütze, im Beton eingespannt.
 - [[opencivil.verbindungen.arten.einspannung_bild]] – Ansicht und Grundriss eines eingespannten Stützenfusses.
 - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
 - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
+- [[opencivil.verbindungen.arten.fuge]] – was Verbindungen teilen, in denen Beton an Beton betoniert ist.
+- [[opencivil.verbindungen.arten.fuge_bild]] – Schnitt und Aufsicht einer Fuge zwischen zwei Betonen.
 - [[opencivil.verbindungen.arten.gekreuzt]] – zwei Hölzer kreuzen sich, mit Bolzen verbunden.
 - [[opencivil.verbindungen.arten.holz_an_blech]] – ein Holz, das an Blechen hängt.
 - [[opencivil.verbindungen.arten.holz_bild]] – Ansicht und Schnitt eines Holzes mit Stiften.
@@ -59,6 +63,7 @@ Was verbunden wird – jede hat mindestens eine Art.
 - `STAHL_HOLZ = ('stahl_holz', T('Stahl–Holz'), T('Ein Holz an Blechen aus Stahl'))`
 - `HOLZ_HOLZ = ('holz_holz', T('Holz–Holz'), T('Zwei Hölzer, ohne Bleche dazwischen'…`
 - `STAHL_BETON = ('stahl_beton', T('Stahl–Beton'), T('Ein Bauteil aus Stahl auf oder a…`
+- `BETON_BETON = ('beton_beton', T('Beton–Beton'), T('Beton, der an älteren Beton beto…`
 
 #### Paarung.arten
 
@@ -88,6 +93,8 @@ Womit verbunden wird.
 - `VERSATZ = ('versatz', beschriftung(T('Versatz')), T('Eine Strebe aus Holz drück…`
 - `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
 - `EINSPANNUNG = ('einspannung', beschriftung(T('Eingespannter Stützenfuss')), T('Bieg…`
+- `BETONIERFUGE = ('betonierfuge', beschriftung(T('Betonierfuge')), T('Eine Fuge unter …`
+- `BEWEHRUNGSANSCHLUSS = ('bewehrungsanschluss', beschriftung(T('Bewehrungs\xadanschluss')), T…`
 
 #### Verbindungsart.paarung
 
@@ -106,6 +113,8 @@ def paarung(self) -> Paarung
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.betonierfuge]]
+- [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.gekreuzt]]

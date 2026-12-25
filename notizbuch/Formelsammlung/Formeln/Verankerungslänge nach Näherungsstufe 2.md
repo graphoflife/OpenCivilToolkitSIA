@@ -1,5 +1,5 @@
 ---
-erzeugt: 5b22c6ce6dae
+erzeugt: 86b6aeb2694b
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 5.2.5.6, (108)"
@@ -38,6 +38,7 @@ $$
 
 - [[Aufgebogener Schenkel]]
 - [[Stosslänge nach Näherungsstufe 2]]
+- [[Verankerungslänge mit Endhaken]]
 
 ## Im Code
 
@@ -46,6 +47,7 @@ $$
 ## Themen
 
 - [[Anker auf Zug]]
+- [[Länge der Stäbe]]
 - [[Fundament]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

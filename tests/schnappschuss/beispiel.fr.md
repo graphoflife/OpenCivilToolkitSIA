@@ -1,6 +1,6 @@
 # Beispiel
 
-690 calculs effectués, 860 valeurs déterminées.
+702 calculs effectués, 871 valeurs déterminées.
 
 ## Développement
 
@@ -9635,7 +9635,7 @@ $$
 F_{t,Ed} = 25.3\,\mathrm{kN} \quad \le \quad F_{t,Rd} = 59\,\mathrm{kN}
 $$
 
-**Distance libre entre les recouvrements, la barre de la fondation de même diamètre** *(SIA 262:2025, 5.2.6.4, figure 39)*
+**Distance libre entre les recouvrements, les deux barres de même diamètre** *(SIA 262:2025, 5.2.6.4, figure 39)*
 
 $$
 c_s = p_A - 2 \cdot \varnothing_A = 150\,\mathrm{mm} - 2 \cdot 20\,\mathrm{mm} = 110\,\mathrm{mm}
@@ -9797,6 +9797,336 @@ $$
 
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{870\,\mathrm{N}/\mathrm{mm}} = 1.69 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Liaison par armature en attente : Paroi sur fondation
+
+**Largeur de la bande pour laquelle valent les forces**
+
+$$
+b = 1000\,\mathrm{mm}
+$$
+
+**Épaisseur du joint, dans la direction de V**
+
+$$
+d = 250\,\mathrm{mm}
+$$
+
+**Hauteur du béton sous le joint**
+
+$$
+H = 500\,\mathrm{mm}
+$$
+
+**Diamètre des barres à travers le joint**
+
+$$
+\varnothing = 12\,\mathrm{mm}
+$$
+
+**Distance entre les barres, de centre à centre**
+
+$$
+s = 150\,\mathrm{mm}
+$$
+
+**Enrobage latéral des barres**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Longueur des barres sous le joint**
+
+$$
+l_u = 300\,\mathrm{mm}
+$$
+
+**Longueur des barres au-dessus du joint**
+
+$$
+l_o = 650\,\mathrm{mm}
+$$
+
+#### Forme
+
+Béton C30/37 sur C30/37, joint épais de 250 mm. N, V et M valent pour une bande de 1000 mm, N au milieu de l’épaisseur.
+
+> **Hypothèse:** La surface du béton plus ancien est lisse, de plus propre et humide (SIA 262:2025, 4.3.4.2).
+
+> **Hypothèse:** Les barres sont perpendiculaires au joint et ont une bonne adhérence. On ancre leur limite d’écoulement, pas seulement la force qui agit.
+
+> **Hypothèse:** L’armature au-dessus du joint a le même diamètre, la même répartition et touche les barres.
+
+#### Non vérifié
+
+L’armature transversale au recouvrement (SIA 262:2025, 5.2.6.2), et comment le béton du bas transmet la traction des barres.
+
+Les éléments à côté du joint, y compris leur effort tranchant.
+
+Retrait et température, l’ouverture des fissures et l’étanchéité du joint.
+
+Fatigue, séisme et incendie.
+
+### Effort normal et moment dans le joint
+
+#### Effort normal et moment dans le joint – GZT
+
+**Résistance à la compression dans le joint, avec le béton le plus faible** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{c,F} = 0.5 \cdot f_{cd} = 0.5 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 10\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Résistance à la traction des barres dans le joint** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{s,F} = 0.8 \cdot f_{yd} = 0.8 \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 348\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Compression dans le joint, ici positive**
+
+$$
+P_{Ed} = -N_{Ed} = -\left(-150\,\mathrm{kN}\right) = 150\,\mathrm{kN}
+$$
+
+**Barres d’une nappe dans la bande**
+
+$$
+A_{s,1} = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s} = \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} \cdot \frac{1000\,\mathrm{mm}}{150\,\mathrm{mm}} = 754\,\mathrm{mm}^{2}
+$$
+
+**Traction d’une nappe : la compression va au plus jusqu’à d\_s/2** *(par défaut)*
+
+$$
+\begin{aligned}
+  Z_{Rd} &= \min\left[A_{s,1} \cdot f_{s,F};\ \max\left[0;\ 0.5 \cdot d_s \cdot b \cdot f_{c,F} - P_{Ed}\right]\right] \\
+  &= \min\left[754\,\mathrm{mm}^{2} \cdot 348\,\mathrm{N}/\mathrm{mm}^{2};\ \max\left[0;\ 0.5 \cdot 209\,\mathrm{mm} \cdot 1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2} - 150\,\mathrm{kN}\right]\right] \\
+  &= 262.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Hauteur de la zone comprimée quand tout est pleinement utilisé** *(par défaut)*
+
+$$
+x_R = \frac{Z_{Rd} + P_{Ed}}{b \cdot f_{c,F}} = \frac{262.3\,\mathrm{kN} + 150\,\mathrm{kN}}{1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2}} = 41.2\,\mathrm{mm}
+$$
+
+**Moment que porte le joint avec cet effort normal, autour de son milieu** *(par défaut)*
+
+$$
+\begin{aligned}
+  M_{Rd} &= \left(Z_{Rd} + P_{Ed}\right) \cdot \frac{d - x_R}{2} + Z_{Rd} \cdot z_s \\
+  &= \left(262.3\,\mathrm{kN} + 150\,\mathrm{kN}\right) \cdot \frac{250\,\mathrm{mm} - 41.2\,\mathrm{mm}}{2} + 262.3\,\mathrm{kN} \cdot 84\,\mathrm{mm} \\
+  &= 65.1\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Moment contre résistance du joint**
+
+$$
+M_{Ed} = 35\,\mathrm{kNm} \quad \le \quad M_{Rd} = 65.1\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{MN,\text{GZT}} = \frac{M_{Rd}}{M_{Ed}} = \frac{65.1\,\mathrm{kNm}}{35\,\mathrm{kNm}} = 1.86 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Cisaillement dans le joint
+
+#### Cisaillement dans le joint – GZT
+
+**Résistance à la compression dans le joint, avec le béton le plus faible** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{c,F} = 0.5 \cdot f_{cd} = 0.5 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 10\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Résistance à la traction des barres dans le joint** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{s,F} = 0.8 \cdot f_{yd} = 0.8 \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 348\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Compression dans le joint, ici positive**
+
+$$
+P_{Ed} = -N_{Ed} = -\left(-150\,\mathrm{kN}\right) = 150\,\mathrm{kN}
+$$
+
+**Barres d’une nappe dans la bande**
+
+$$
+A_{s,1} = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s} = \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} \cdot \frac{1000\,\mathrm{mm}}{150\,\mathrm{mm}} = 754\,\mathrm{mm}^{2}
+$$
+
+**Barres des deux nappes**
+
+$$
+A_s = 2 \cdot A_{s,1} = 2 \cdot 754\,\mathrm{mm}^{2} = 1508\,\mathrm{mm}^{2}
+$$
+
+**Ce que les barres doivent déjà à moment et effort normal** *(par défaut)*
+
+$$
+\begin{aligned}
+  Z_{Ed} &= b \cdot f_{c,F} \cdot \left[d_s - \sqrt{d_s^{2} - \frac{2 \cdot \left(M_{Ed} + P_{Ed} \cdot z_s\right)}{b \cdot f_{c,F}}}\right] - P_{Ed} \\
+  &= 1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left[209\,\mathrm{mm} - \sqrt{\left(209\,\mathrm{mm}\right)^{2} - \frac{2 \cdot \left(35\,\mathrm{kNm} + 150\,\mathrm{kN} \cdot 84\,\mathrm{mm}\right)}{1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2}}}\right] - 150\,\mathrm{kN} \\
+  &= 91.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Ce qui serre le joint : la compression, et ce qu’il reste aux barres** *(SIA 262:2025, 4.3.4.3.2, (54), tableau 11)*
+
+$$
+\begin{aligned}
+  F_c &= \max\left[0;\ P_{Ed}\right] + A_s \cdot f_{s,F} - Z_{Ed} \\
+  &= \max\left[0;\ 150\,\mathrm{kN}\right] + 1508\,\mathrm{mm}^{2} \cdot 348\,\mathrm{N}/\mathrm{mm}^{2} - 91.7\,\mathrm{kN} \\
+  &= 582.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Largeur comprimée : le joint n’adhère que là** *(par défaut)*
+
+$$
+x = \frac{Z_{Ed} + P_{Ed}}{b \cdot f_{c,F}} = \frac{91.7\,\mathrm{kN} + 150\,\mathrm{kN}}{1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2}} = 24.2\,\mathrm{mm}
+$$
+
+**Coefficient d’adhérence, joint de bétonnage lisse** *(SIA 262:2025, 4.3.4.3.2, (54), tableau 11)*
+
+$$
+k_{c\tau} = 0.27
+$$
+
+**Coefficient de frottement, joint de bétonnage lisse** *(SIA 262:2025, 4.3.4.3.2, (54), tableau 11)*
+
+$$
+k_{c\sigma} = 0.6
+$$
+
+**Adhésion et frottement ensemble, au plus ce que porte le béton à côté du joint** *(SIA 262:2025, 4.3.4.3.2, (54), tableau 11)*
+
+$$
+\begin{aligned}
+  V_{Rd} &= \min\left[k_{c\tau} \cdot \tau_{cd} \cdot b \cdot x + k_{c\sigma} \cdot F_c;\ 0.30 \cdot f_{c,F} \cdot b \cdot d_v\right] \\
+  &= \min\left[0.27 \cdot 1.1\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 24.2\,\mathrm{mm} + 0.6 \cdot 582.8\,\mathrm{kN};\ 0.30 \cdot 10\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 209\,\mathrm{mm}\right] \\
+  &= 356.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Cisaillement contre la résistance du joint**
+
+$$
+V_{Ed} = 60\,\mathrm{kN} \quad \le \quad V_{Rd} = 356.8\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{356.8\,\mathrm{kN}}{60\,\mathrm{kN}} = 5.95 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Longueur des barres
+
+#### Longueur des barres – GZT
+
+##### Sous le joint
+
+**Distance libre entre les barres**
+
+$$
+c_s = s - \varnothing = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Enrobage de calcul** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 138\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 12\,\mathrm{mm}\right] \\
+  &= 35\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Longueur d’ancrage d’une barre droite** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 12 \cdot \left(\frac{435}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{12}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 12}{35}\right)^{1/2};\ 10 \cdot 12\right] \\
+  &= 331\,\mathrm{mm} \quad \left(\varnothing\ \text{en}\ \mathrm{mm},\ f_{yd}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Avec un crochet au bout : 15 diamètres de moins** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+  &= \max\left[331\,\mathrm{mm} - 15 \cdot 12\,\mathrm{mm};\ 10 \cdot 12\,\mathrm{mm}\right] \\
+  &= 151\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Longueur nécessaire contre longueur des barres**
+
+$$
+l_{b,h} = 151\,\mathrm{mm} \quad \le \quad l_u = 300\,\mathrm{mm}
+$$
+
+##### Au-dessus du joint
+
+**L’acier pourrait plastifier ici : le recouvrement tient plus que sa limite d’écoulement** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+\sigma_{sd} = 1.2 \cdot f_{yd} = 1.2 \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 522\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Distance libre entre les recouvrements, les deux barres de même diamètre** *(SIA 262:2025, 5.2.6.4, figure 39)*
+
+$$
+c_s = s - 2 \cdot \varnothing = 150\,\mathrm{mm} - 2 \cdot 12\,\mathrm{mm} = 126\,\mathrm{mm}
+$$
+
+**Enrobage de calcul** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 126\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 12\,\mathrm{mm}\right] \\
+  &= 35\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Longueur d’ancrage d’une barre droite** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 12 \cdot \left(\frac{522}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{12}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 12}{35}\right)^{1/2};\ 10 \cdot 12\right] \\
+  &= 435\,\mathrm{mm} \quad \left(\varnothing\ \text{en}\ \mathrm{mm},\ \sigma_{sd}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Longueur de recouvrement avec l’armature au-dessus du joint** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_{sd} = \max\left[1.2 \cdot l_{bd};\ 15 \cdot \varnothing\right] = \max\left[1.2 \cdot 435\,\mathrm{mm};\ 15 \cdot 12\,\mathrm{mm}\right] = 522\,\mathrm{mm}
+$$
+
+**Longueur nécessaire contre longueur des barres**
+
+$$
+l_{sd} = 522\,\mathrm{mm} \quad \le \quad l_o = 650\,\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{l,\text{GZT}} = \frac{l_o}{l_{sd}} = \frac{650\,\mathrm{mm}}{522\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{satisfait}
 $$
 
 ### Rupture du sol de fondation : Fundament Stütze
@@ -18041,7 +18371,7 @@ $$
 F_{t,Rd} = 0.85 \cdot 0.75 \cdot 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
 $$
 
-**Distance libre entre les recouvrements, la barre de la fondation de même diamètre** *(SIA 262:2025, 5.2.6.4, figure 39)*
+**Distance libre entre les recouvrements, les deux barres de même diamètre** *(SIA 262:2025, 5.2.6.4, figure 39)*
 
 $$
 c_s = p_A - 2 \cdot \varnothing_A
@@ -18077,6 +18407,96 @@ $$
 
 $$
 M_{p,Rd} = \frac{b_t \cdot t^{2}}{4} \cdot f_{yd}
+$$
+
+### Effort normal et moment dans le joint
+
+**Résistance à la compression dans le joint, avec le béton le plus faible** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{c,F} = 0.5 \cdot f_{cd}
+$$
+
+**Résistance à la traction des barres dans le joint** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{s,F} = 0.8 \cdot f_{yd}
+$$
+
+**Compression dans le joint, ici positive**
+
+$$
+P_{Ed} = -N_{Ed}
+$$
+
+**Barres d’une nappe dans la bande**
+
+$$
+A_{s,1} = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s}
+$$
+
+**Traction d’une nappe : la compression va au plus jusqu’à d\_s/2** *(par défaut)*
+
+$$
+Z_{Rd} = \min\left[A_{s,1} \cdot f_{s,F};\ \max\left[0;\ 0.5 \cdot d_s \cdot b \cdot f_{c,F} - P_{Ed}\right]\right]
+$$
+
+**Hauteur de la zone comprimée quand tout est pleinement utilisé** *(par défaut)*
+
+$$
+x_R = \frac{Z_{Rd} + P_{Ed}}{b \cdot f_{c,F}}
+$$
+
+**Moment que porte le joint avec cet effort normal, autour de son milieu** *(par défaut)*
+
+$$
+M_{Rd} = \left(Z_{Rd} + P_{Ed}\right) \cdot \frac{d - x_R}{2} + Z_{Rd} \cdot z_s
+$$
+
+### Cisaillement dans le joint
+
+**Barres des deux nappes**
+
+$$
+A_s = 2 \cdot A_{s,1}
+$$
+
+**Ce que les barres doivent déjà à moment et effort normal** *(par défaut)*
+
+$$
+Z_{Ed} = b \cdot f_{c,F} \cdot \left[d_s - \sqrt{d_s^{2} - \frac{2 \cdot \left(M_{Ed} + P_{Ed} \cdot z_s\right)}{b \cdot f_{c,F}}}\right] - P_{Ed}
+$$
+
+**Ce qui serre le joint : la compression, et ce qu’il reste aux barres** *(SIA 262:2025, 4.3.4.3.2, (54), tableau 11)*
+
+$$
+F_c = \max\left[0;\ P_{Ed}\right] + A_s \cdot f_{s,F} - Z_{Ed}
+$$
+
+**Adhésion et frottement ensemble, au plus ce que porte le béton à côté du joint** *(SIA 262:2025, 4.3.4.3.2, (54), tableau 11)*
+
+$$
+V_{Rd} = \min\left[k_{c\tau} \cdot \tau_{cd} \cdot b \cdot x + k_{c\sigma} \cdot F_c;\ 0.30 \cdot f_{c,F} \cdot b \cdot d_v\right]
+$$
+
+### Longueur des barres
+
+**Distance libre entre les barres**
+
+$$
+c_s = s - \varnothing
+$$
+
+**Avec un crochet au bout : 15 diamètres de moins** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+l_{b,h} = \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right]
+$$
+
+**L’acier pourrait plastifier ici : le recouvrement tient plus que sa limite d’écoulement** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+\sigma_{sd} = 1.2 \cdot f_{yd}
 $$
 
 ### Fondation
@@ -19569,6 +19989,26 @@ $$
 | Effort tranchant au pied | GZT | $V_{Rd} = 60.0\,\mathrm{kN}$ | $V_{Ed} = 30.0\,\mathrm{kN}$ | $2.00$ |
 | Soudures d’angle au pied | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 870\,\mathrm{N}/\mathrm{mm}$ | $1.69$ |
 
+### Paroi sur fondation
+
+**Données de l’assemblage**
+
+$$
+b = 1000\,\mathrm{mm} \qquad d = 250\,\mathrm{mm} \qquad H = 500\,\mathrm{mm} \qquad \varnothing = 12\,\mathrm{mm} \qquad s = 150\,\mathrm{mm} \qquad l_u = 300\,\mathrm{mm} \qquad l_o = 650\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $-150.0$ | $60.0$ | $35.00$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Effort normal et moment dans le joint | GZT | $M_{Rd} = 65.1\,\mathrm{kNm}$ | $M_{Ed} = 35.0\,\mathrm{kNm}$ | $1.86$ |
+| Cisaillement dans le joint | GZT | $V_{Rd} = 356.8\,\mathrm{kN}$ | $V_{Ed} = 60.0\,\mathrm{kN}$ | $5.95$ |
+| Longueur des barres | GZT | $l_o = 650\,\mathrm{mm}$ | $l_{sd} = 522\,\mathrm{mm}$ | $1.24$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -20557,6 +20997,17 @@ Toutes les vérifications effectuées sont satisfaites.
 | Distance libre des tiges d’ancrage aux barres dans la fondation | $s_A$ | $0$ | mm | Valeur par défaut |
 | Épaisseur de la plaque d’assise | $t$ | $30$ | mm | Valeur par défaut |
 | Épaisseur du joint de mortier | $t_m$ | $30$ | mm | Valeur par défaut |
+| Diamètre des barres à travers le joint | $\varnothing$ | $12$ | mm | Valeur par défaut |
+| Hauteur du béton sous le joint | $H$ | $500$ | mm | Valeur par défaut |
+| Largeur de la bande pour laquelle valent les forces | $b$ | $1000$ | mm | Valeur par défaut |
+| Enrobage latéral des barres | $c$ | $35$ | mm | Valeur par défaut |
+| Épaisseur du joint, dans la direction de V | $d$ | $250$ | mm | Valeur par défaut |
+| Longueur des barres au-dessus du joint | $l_o$ | $650$ | mm | Valeur par défaut |
+| Longueur des barres sous le joint | $l_u$ | $300$ | mm | Valeur par défaut |
+| Degré de conformité Effort normal et moment dans le joint – GZT | $\alpha_{MN,\text{GZT}}$ | $1.86$ |  | calculé |
+| Degré de conformité Cisaillement dans le joint – GZT | $\alpha_{V,\text{GZT}}$ | $5.95$ |  | calculé |
+| Degré de conformité Longueur des barres – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | calculé |
+| Distance entre les barres, de centre à centre | $s$ | $150$ | mm | Valeur par défaut |
 | Entraxe entre elles, parallèlement au fil | $a_1$ | $85$ | mm | Valeur par défaut |
 | Entraxe des rangées perpendiculairement au fil | $a_2$ | $50$ | mm | Valeur par défaut |
 | Des premières broches au bois de bout | $a_3$ | $85$ | mm | Valeur par défaut |

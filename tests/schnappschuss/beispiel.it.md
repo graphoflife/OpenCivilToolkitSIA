@@ -1,6 +1,6 @@
 # Beispiel
 
-690 calcoli eseguiti, 860 valori determinati.
+702 calcoli eseguiti, 871 valori determinati.
 
 ## Sviluppo
 
@@ -9635,7 +9635,7 @@ $$
 F_{t,Ed} = 25.3\,\mathrm{kN} \quad \le \quad F_{t,Rd} = 59\,\mathrm{kN}
 $$
 
-**Distanza libera tra le sovrapposizioni, la barra della fondazione dello stesso diametro** *(SIA 262:2025, 5.2.6.4, figura 39)*
+**Distanza libera tra le sovrapposizioni, le due barre dello stesso diametro** *(SIA 262:2025, 5.2.6.4, figura 39)*
 
 $$
 c_s = p_A - 2 \cdot \varnothing_A = 150\,\mathrm{mm} - 2 \cdot 20\,\mathrm{mm} = 110\,\mathrm{mm}
@@ -9797,6 +9797,336 @@ $$
 
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{870\,\mathrm{N}/\mathrm{mm}} = 1.69 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Collegamento con armatura di ripresa: Parete su fondazione
+
+**Larghezza della striscia per cui valgono le forze**
+
+$$
+b = 1000\,\mathrm{mm}
+$$
+
+**Spessore del giunto, nella direzione di V**
+
+$$
+d = 250\,\mathrm{mm}
+$$
+
+**Altezza del calcestruzzo sotto il giunto**
+
+$$
+H = 500\,\mathrm{mm}
+$$
+
+**Diametro delle barre attraverso il giunto**
+
+$$
+\varnothing = 12\,\mathrm{mm}
+$$
+
+**Distanza tra le barre, da centro a centro**
+
+$$
+s = 150\,\mathrm{mm}
+$$
+
+**Copriferro laterale delle barre**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Lunghezza delle barre sotto il giunto**
+
+$$
+l_u = 300\,\mathrm{mm}
+$$
+
+**Lunghezza delle barre sopra il giunto**
+
+$$
+l_o = 650\,\mathrm{mm}
+$$
+
+#### Forma
+
+Calcestruzzo C30/37 su C30/37, giunto spesso 250 mm. N, V e M valgono per una striscia di 1000 mm, N a metà dello spessore.
+
+> **Ipotesi:** La superficie del calcestruzzo più vecchio è liscio, inoltre pulita e umida (SIA 262:2025, 4.3.4.2).
+
+> **Ipotesi:** Le barre sono perpendicolari al giunto e hanno una buona aderenza. Si ancora il loro limite di snervamento, non solo la forza che agisce.
+
+> **Ipotesi:** L’armatura sopra il giunto ha lo stesso diametro, la stessa distribuzione e tocca le barre.
+
+#### Non verificato
+
+L’armatura trasversale alla sovrapposizione (SIA 262:2025, 5.2.6.2), e come il calcestruzzo inferiore trasmette la trazione delle barre.
+
+Gli elementi accanto al giunto, compresa la loro forza di taglio.
+
+Ritiro e temperatura, l’ampiezza delle fessure e la tenuta stagna del giunto.
+
+Fatica, terremoto e incendio.
+
+### Sforzo normale e momento nel giunto
+
+#### Sforzo normale e momento nel giunto – GZT
+
+**Resistenza alla compressione nel giunto, con il calcestruzzo più debole** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{c,F} = 0.5 \cdot f_{cd} = 0.5 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 10\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Resistenza alla trazione delle barre nel giunto** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{s,F} = 0.8 \cdot f_{yd} = 0.8 \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 348\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Compressione nel giunto, qui positiva**
+
+$$
+P_{Ed} = -N_{Ed} = -\left(-150\,\mathrm{kN}\right) = 150\,\mathrm{kN}
+$$
+
+**Barre di uno strato nella striscia**
+
+$$
+A_{s,1} = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s} = \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} \cdot \frac{1000\,\mathrm{mm}}{150\,\mathrm{mm}} = 754\,\mathrm{mm}^{2}
+$$
+
+**Trazione di uno strato: la compressione arriva al massimo a d\_s/2** *(per impostazione)*
+
+$$
+\begin{aligned}
+  Z_{Rd} &= \min\left[A_{s,1} \cdot f_{s,F};\ \max\left[0;\ 0.5 \cdot d_s \cdot b \cdot f_{c,F} - P_{Ed}\right]\right] \\
+  &= \min\left[754\,\mathrm{mm}^{2} \cdot 348\,\mathrm{N}/\mathrm{mm}^{2};\ \max\left[0;\ 0.5 \cdot 209\,\mathrm{mm} \cdot 1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2} - 150\,\mathrm{kN}\right]\right] \\
+  &= 262.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Altezza della zona compressa quando tutto è sfruttato** *(per impostazione)*
+
+$$
+x_R = \frac{Z_{Rd} + P_{Ed}}{b \cdot f_{c,F}} = \frac{262.3\,\mathrm{kN} + 150\,\mathrm{kN}}{1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2}} = 41.2\,\mathrm{mm}
+$$
+
+**Momento che il giunto porta con questo sforzo normale, attorno al suo centro** *(per impostazione)*
+
+$$
+\begin{aligned}
+  M_{Rd} &= \left(Z_{Rd} + P_{Ed}\right) \cdot \frac{d - x_R}{2} + Z_{Rd} \cdot z_s \\
+  &= \left(262.3\,\mathrm{kN} + 150\,\mathrm{kN}\right) \cdot \frac{250\,\mathrm{mm} - 41.2\,\mathrm{mm}}{2} + 262.3\,\mathrm{kN} \cdot 84\,\mathrm{mm} \\
+  &= 65.1\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Momento contro resistenza del giunto**
+
+$$
+M_{Ed} = 35\,\mathrm{kNm} \quad \le \quad M_{Rd} = 65.1\,\mathrm{kNm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{MN,\text{GZT}} = \frac{M_{Rd}}{M_{Ed}} = \frac{65.1\,\mathrm{kNm}}{35\,\mathrm{kNm}} = 1.86 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Taglio nel giunto
+
+#### Taglio nel giunto – GZT
+
+**Resistenza alla compressione nel giunto, con il calcestruzzo più debole** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{c,F} = 0.5 \cdot f_{cd} = 0.5 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 10\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Resistenza alla trazione delle barre nel giunto** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{s,F} = 0.8 \cdot f_{yd} = 0.8 \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 348\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Compressione nel giunto, qui positiva**
+
+$$
+P_{Ed} = -N_{Ed} = -\left(-150\,\mathrm{kN}\right) = 150\,\mathrm{kN}
+$$
+
+**Barre di uno strato nella striscia**
+
+$$
+A_{s,1} = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s} = \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} \cdot \frac{1000\,\mathrm{mm}}{150\,\mathrm{mm}} = 754\,\mathrm{mm}^{2}
+$$
+
+**Barre dei due strati**
+
+$$
+A_s = 2 \cdot A_{s,1} = 2 \cdot 754\,\mathrm{mm}^{2} = 1508\,\mathrm{mm}^{2}
+$$
+
+**Quanto serve già alle barre per momento e sforzo normale** *(per impostazione)*
+
+$$
+\begin{aligned}
+  Z_{Ed} &= b \cdot f_{c,F} \cdot \left[d_s - \sqrt{d_s^{2} - \frac{2 \cdot \left(M_{Ed} + P_{Ed} \cdot z_s\right)}{b \cdot f_{c,F}}}\right] - P_{Ed} \\
+  &= 1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left[209\,\mathrm{mm} - \sqrt{\left(209\,\mathrm{mm}\right)^{2} - \frac{2 \cdot \left(35\,\mathrm{kNm} + 150\,\mathrm{kN} \cdot 84\,\mathrm{mm}\right)}{1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2}}}\right] - 150\,\mathrm{kN} \\
+  &= 91.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Ciò che comprime il giunto: la compressione, e quanto resta alle barre** *(SIA 262:2025, 4.3.4.3.2, (54), tabella 11)*
+
+$$
+\begin{aligned}
+  F_c &= \max\left[0;\ P_{Ed}\right] + A_s \cdot f_{s,F} - Z_{Ed} \\
+  &= \max\left[0;\ 150\,\mathrm{kN}\right] + 1508\,\mathrm{mm}^{2} \cdot 348\,\mathrm{N}/\mathrm{mm}^{2} - 91.7\,\mathrm{kN} \\
+  &= 582.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Larghezza compressa: il giunto aderisce solo lì** *(per impostazione)*
+
+$$
+x = \frac{Z_{Ed} + P_{Ed}}{b \cdot f_{c,F}} = \frac{91.7\,\mathrm{kN} + 150\,\mathrm{kN}}{1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2}} = 24.2\,\mathrm{mm}
+$$
+
+**Coefficiente di adesione, giunto di ripresa liscio** *(SIA 262:2025, 4.3.4.3.2, (54), tabella 11)*
+
+$$
+k_{c\tau} = 0.27
+$$
+
+**Coefficiente di attrito, giunto di ripresa liscio** *(SIA 262:2025, 4.3.4.3.2, (54), tabella 11)*
+
+$$
+k_{c\sigma} = 0.6
+$$
+
+**Adesione e attrito insieme, al massimo quanto porta il calcestruzzo accanto al giunto** *(SIA 262:2025, 4.3.4.3.2, (54), tabella 11)*
+
+$$
+\begin{aligned}
+  V_{Rd} &= \min\left[k_{c\tau} \cdot \tau_{cd} \cdot b \cdot x + k_{c\sigma} \cdot F_c;\ 0.30 \cdot f_{c,F} \cdot b \cdot d_v\right] \\
+  &= \min\left[0.27 \cdot 1.1\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 24.2\,\mathrm{mm} + 0.6 \cdot 582.8\,\mathrm{kN};\ 0.30 \cdot 10\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 209\,\mathrm{mm}\right] \\
+  &= 356.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Taglio contro la resistenza del giunto**
+
+$$
+V_{Ed} = 60\,\mathrm{kN} \quad \le \quad V_{Rd} = 356.8\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{356.8\,\mathrm{kN}}{60\,\mathrm{kN}} = 5.95 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Lunghezza delle barre
+
+#### Lunghezza delle barre – GZT
+
+##### Sotto il giunto
+
+**Distanza libera tra le barre**
+
+$$
+c_s = s - \varnothing = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Copriferro di calcolo** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 138\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 12\,\mathrm{mm}\right] \\
+  &= 35\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Lunghezza di ancoraggio di una barra diritta** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 12 \cdot \left(\frac{435}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{12}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 12}{35}\right)^{1/2};\ 10 \cdot 12\right] \\
+  &= 331\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ f_{yd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Con un uncino all’estremità: 15 diametri in meno** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+  &= \max\left[331\,\mathrm{mm} - 15 \cdot 12\,\mathrm{mm};\ 10 \cdot 12\,\mathrm{mm}\right] \\
+  &= 151\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Lunghezza necessaria contro lunghezza delle barre**
+
+$$
+l_{b,h} = 151\,\mathrm{mm} \quad \le \quad l_u = 300\,\mathrm{mm}
+$$
+
+##### Sopra il giunto
+
+**Qui l’acciaio potrebbe snervarsi: la sovrapposizione regge più del suo limite di snervamento** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+\sigma_{sd} = 1.2 \cdot f_{yd} = 1.2 \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 522\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Distanza libera tra le sovrapposizioni, le due barre dello stesso diametro** *(SIA 262:2025, 5.2.6.4, figura 39)*
+
+$$
+c_s = s - 2 \cdot \varnothing = 150\,\mathrm{mm} - 2 \cdot 12\,\mathrm{mm} = 126\,\mathrm{mm}
+$$
+
+**Copriferro di calcolo** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 126\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 12\,\mathrm{mm}\right] \\
+  &= 35\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Lunghezza di ancoraggio di una barra diritta** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 12 \cdot \left(\frac{522}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{12}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 12}{35}\right)^{1/2};\ 10 \cdot 12\right] \\
+  &= 435\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Lunghezza di sovrapposizione con l’armatura sopra il giunto** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_{sd} = \max\left[1.2 \cdot l_{bd};\ 15 \cdot \varnothing\right] = \max\left[1.2 \cdot 435\,\mathrm{mm};\ 15 \cdot 12\,\mathrm{mm}\right] = 522\,\mathrm{mm}
+$$
+
+**Lunghezza necessaria contro lunghezza delle barre**
+
+$$
+l_{sd} = 522\,\mathrm{mm} \quad \le \quad l_o = 650\,\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{l,\text{GZT}} = \frac{l_o}{l_{sd}} = \frac{650\,\mathrm{mm}}{522\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
 ### Rottura del terreno di fondazione: Fundament Stütze
@@ -18041,7 +18371,7 @@ $$
 F_{t,Rd} = 0.85 \cdot 0.75 \cdot 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
 $$
 
-**Distanza libera tra le sovrapposizioni, la barra della fondazione dello stesso diametro** *(SIA 262:2025, 5.2.6.4, figura 39)*
+**Distanza libera tra le sovrapposizioni, le due barre dello stesso diametro** *(SIA 262:2025, 5.2.6.4, figura 39)*
 
 $$
 c_s = p_A - 2 \cdot \varnothing_A
@@ -18077,6 +18407,96 @@ $$
 
 $$
 M_{p,Rd} = \frac{b_t \cdot t^{2}}{4} \cdot f_{yd}
+$$
+
+### Sforzo normale e momento nel giunto
+
+**Resistenza alla compressione nel giunto, con il calcestruzzo più debole** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{c,F} = 0.5 \cdot f_{cd}
+$$
+
+**Resistenza alla trazione delle barre nel giunto** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{s,F} = 0.8 \cdot f_{yd}
+$$
+
+**Compressione nel giunto, qui positiva**
+
+$$
+P_{Ed} = -N_{Ed}
+$$
+
+**Barre di uno strato nella striscia**
+
+$$
+A_{s,1} = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s}
+$$
+
+**Trazione di uno strato: la compressione arriva al massimo a d\_s/2** *(per impostazione)*
+
+$$
+Z_{Rd} = \min\left[A_{s,1} \cdot f_{s,F};\ \max\left[0;\ 0.5 \cdot d_s \cdot b \cdot f_{c,F} - P_{Ed}\right]\right]
+$$
+
+**Altezza della zona compressa quando tutto è sfruttato** *(per impostazione)*
+
+$$
+x_R = \frac{Z_{Rd} + P_{Ed}}{b \cdot f_{c,F}}
+$$
+
+**Momento che il giunto porta con questo sforzo normale, attorno al suo centro** *(per impostazione)*
+
+$$
+M_{Rd} = \left(Z_{Rd} + P_{Ed}\right) \cdot \frac{d - x_R}{2} + Z_{Rd} \cdot z_s
+$$
+
+### Taglio nel giunto
+
+**Barre dei due strati**
+
+$$
+A_s = 2 \cdot A_{s,1}
+$$
+
+**Quanto serve già alle barre per momento e sforzo normale** *(per impostazione)*
+
+$$
+Z_{Ed} = b \cdot f_{c,F} \cdot \left[d_s - \sqrt{d_s^{2} - \frac{2 \cdot \left(M_{Ed} + P_{Ed} \cdot z_s\right)}{b \cdot f_{c,F}}}\right] - P_{Ed}
+$$
+
+**Ciò che comprime il giunto: la compressione, e quanto resta alle barre** *(SIA 262:2025, 4.3.4.3.2, (54), tabella 11)*
+
+$$
+F_c = \max\left[0;\ P_{Ed}\right] + A_s \cdot f_{s,F} - Z_{Ed}
+$$
+
+**Adesione e attrito insieme, al massimo quanto porta il calcestruzzo accanto al giunto** *(SIA 262:2025, 4.3.4.3.2, (54), tabella 11)*
+
+$$
+V_{Rd} = \min\left[k_{c\tau} \cdot \tau_{cd} \cdot b \cdot x + k_{c\sigma} \cdot F_c;\ 0.30 \cdot f_{c,F} \cdot b \cdot d_v\right]
+$$
+
+### Lunghezza delle barre
+
+**Distanza libera tra le barre**
+
+$$
+c_s = s - \varnothing
+$$
+
+**Con un uncino all’estremità: 15 diametri in meno** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+l_{b,h} = \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right]
+$$
+
+**Qui l’acciaio potrebbe snervarsi: la sovrapposizione regge più del suo limite di snervamento** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+\sigma_{sd} = 1.2 \cdot f_{yd}
 $$
 
 ### Fondazione
@@ -19569,6 +19989,26 @@ $$
 | Forza di taglio al piede | GZT | $V_{Rd} = 60.0\,\mathrm{kN}$ | $V_{Ed} = 30.0\,\mathrm{kN}$ | $2.00$ |
 | Saldature d’angolo al piede | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 870\,\mathrm{N}/\mathrm{mm}$ | $1.69$ |
 
+### Parete su fondazione
+
+**Dati del collegamento**
+
+$$
+b = 1000\,\mathrm{mm} \qquad d = 250\,\mathrm{mm} \qquad H = 500\,\mathrm{mm} \qquad \varnothing = 12\,\mathrm{mm} \qquad s = 150\,\mathrm{mm} \qquad l_u = 300\,\mathrm{mm} \qquad l_o = 650\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $-150.0$ | $60.0$ | $35.00$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Sforzo normale e momento nel giunto | GZT | $M_{Rd} = 65.1\,\mathrm{kNm}$ | $M_{Ed} = 35.0\,\mathrm{kNm}$ | $1.86$ |
+| Taglio nel giunto | GZT | $V_{Rd} = 356.8\,\mathrm{kN}$ | $V_{Ed} = 60.0\,\mathrm{kN}$ | $5.95$ |
+| Lunghezza delle barre | GZT | $l_o = 650\,\mathrm{mm}$ | $l_{sd} = 522\,\mathrm{mm}$ | $1.24$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -20557,6 +20997,17 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Distanza libera dei tirafondi dalle barre nella fondazione | $s_A$ | $0$ | mm | Valore predefinito |
 | Spessore della piastra di base | $t$ | $30$ | mm | Valore predefinito |
 | Spessore del giunto di malta | $t_m$ | $30$ | mm | Valore predefinito |
+| Diametro delle barre attraverso il giunto | $\varnothing$ | $12$ | mm | Valore predefinito |
+| Altezza del calcestruzzo sotto il giunto | $H$ | $500$ | mm | Valore predefinito |
+| Larghezza della striscia per cui valgono le forze | $b$ | $1000$ | mm | Valore predefinito |
+| Copriferro laterale delle barre | $c$ | $35$ | mm | Valore predefinito |
+| Spessore del giunto, nella direzione di V | $d$ | $250$ | mm | Valore predefinito |
+| Lunghezza delle barre sopra il giunto | $l_o$ | $650$ | mm | Valore predefinito |
+| Lunghezza delle barre sotto il giunto | $l_u$ | $300$ | mm | Valore predefinito |
+| Grado di conformità Sforzo normale e momento nel giunto – GZT | $\alpha_{MN,\text{GZT}}$ | $1.86$ |  | calcolato |
+| Grado di conformità Taglio nel giunto – GZT | $\alpha_{V,\text{GZT}}$ | $5.95$ |  | calcolato |
+| Grado di conformità Lunghezza delle barre – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | calcolato |
+| Distanza tra le barre, da centro a centro | $s$ | $150$ | mm | Valore predefinito |
 | Distanza tra loro, parallelamente alla fibratura | $a_1$ | $85$ | mm | Valore predefinito |
 | Distanza da una fila all’altra, perpendicolarmente alla fibratura | $a_2$ | $50$ | mm | Valore predefinito |
 | Dalla prima colonna di spinotti al legno di testa | $a_3$ | $85$ | mm | Valore predefinito |

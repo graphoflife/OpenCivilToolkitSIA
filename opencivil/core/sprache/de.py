@@ -95,6 +95,8 @@ WOERTER: Dict[str, Wort] = {
     "Versatz": Wort("Versatz", "Versätze", "m"),
     "Stützenfuss": Wort("Stützenfuss", "Stützenfüsse", "m"),
     "Fussplatte": Wort("Fussplatte", "Fussplatten", "f"),
+    "Betonierfuge": Wort("Betonierfuge", "Betonierfugen", "f"),
+    "Anschlussbewehrung": Wort("Anschlussbewehrung", "Anschlussbewehrungen", "f"),
     "Ankerschraube": Wort("Ankerschraube", "Ankerschrauben", "f"),
     "Knagge": Wort("Knagge", "Knaggen", "f"),
     "Rippe": Wort("Rippe", "Rippen", "f"),

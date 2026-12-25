@@ -1,5 +1,5 @@
 ---
-erzeugt: a307cc3de766
+erzeugt: 358e9fce2fee
 art: modul
 tags: [modul]
 ---
@@ -107,6 +107,22 @@ def gewinde_schreiben(p: Protokoll, w: Zwischenwerte, a: Ankerreihe, e: Eingaben
 
 Was das Gewinde eines Ankers auf Zug trägt.
 
+### lichter_abstand_schreiben
+
+```python
+def lichter_abstand_schreiben(p: Protokoll, w: Zwischenwerte, teilung: Wert, D: Wert) -> Wert
+```
+
+Der lichte Abstand zweier Stösse nebeneinander, die gestossenen Stäbe gleich dick.
+
+### stosslaenge_schreiben
+
+```python
+def stosslaenge_schreiben(p: Protokoll, w: Zwischenwerte, l_bd: Wert, D: Wert, titel: str) -> Wert
+```
+
+Wie lang ein gerader Stab übergreift, der allein die Länge `l_bd` braucht.
+
 ### stoss_schreiben
 
 ```python
@@ -143,15 +159,17 @@ Wie lang ein gerippter Stab mit der Bewehrung übergreifen muss, damit er vorher
 
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.projekt.verbindung_fuss]]
+- [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.einspannung]]
 - [[opencivil.verbindungen.nachweise_einspannung]]
+- [[opencivil.verbindungen.nachweise_fuge]]
 - [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul
 
-- [[Lichter Abstand zweier Stösse]] · `stoss_schreiben`
-- [[Stosslänge nach Näherungsstufe 2]] · `stoss_schreiben`
+- [[Lichter Abstand zweier Stösse]] · `lichter_abstand_schreiben`
+- [[Stosslänge nach Näherungsstufe 2]] · `stosslaenge_schreiben`
 - [[Stosslänge weit auseinander liegender Stäbe]] · `stoss_schreiben`
 - [[Zugfestigkeit eines Betonstahls]] · `gewinde_schreiben`
 - [[Zugwiderstand einer Ankerschraube]] · `gewinde_schreiben`

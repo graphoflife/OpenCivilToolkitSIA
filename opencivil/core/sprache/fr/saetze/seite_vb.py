@@ -126,4 +126,18 @@ SAETZE: Dict[str, str] = {
     "Im Beton": "Dans [Beton:le]",
     "Wie die Anker ihren Zug an den Beton abgeben":
         "Comment [Ankerschraube:les] transmettent leur traction [Beton:au]",
+    "Beton oben": "[Beton:Sg] du haut",
+    "Beton unten": "[Beton:Sg] du bas",
+    "Der Betonstahl der Stäbe durch die Fuge": "[Betonstahl:Le] [Stab:des] à travers le joint",
+    "Der neuere Beton, über der Fuge": "Le [Beton:sg] plus récent, au-dessus du joint",
+    "Der ältere Beton, unter der Fuge": "Le [Beton:sg] plus ancien, sous le joint",
+    "Ob Stäbe quer durch die Fuge gehen": "Si des [Stab:pl] traversent le joint",
+    "Ob sich an der Fuge ein Fliessgelenk bilden kann: dann muss der Stoss mehr halten":
+        "Si une rotule plastique peut se former au joint : le recouvrement doit alors tenir plus",
+    "Wie die Stäbe unter der Fuge enden": "Comment [Stab:les] se terminent sous le joint",
+    "Wie rau der ältere Beton ist, wenn der neuere dazukommt":
+        "La rugosité du [Beton:sg] plus ancien quand on coule le nouveau",
+    "Wo die Stäbe in der Dicke stehen": "Où [Stab:les] se trouvent dans l’épaisseur",
+    "Wo in der Dicke": "Où dans l’épaisseur",
+    "keine|fugenstaebe": "aucune",
 }

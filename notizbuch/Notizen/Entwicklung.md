@@ -7,6 +7,30 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, sechster Teil b) – Betonierfuge und Bewehrungsanschluss
+
+Beton an älteren Beton, neu unter «Beton–Beton»: eine Fuge unter Schub mit oder
+ohne Stäbe, und eine Wand auf ihrem Fundament mit Anschlussbewehrung. Beispiel:
+ein Meter Wand, 250 mm dick, ⌀12 alle 150 mm an beiden Seiten, glatte Fuge,
+N = −150 kN, V = 60 kN, M = 35 kNm. Die Fuge trägt 65 kNm und 357 kN; gerade
+verankert bräuchte ein Stab unten 331 mm, mit Haken 151 mm.
+
+Warum so gebaut:
+
+- **Zwei Arten, eine Rechnung.** Wer nur Schub hat, soll keine Stäbe verankern
+  müssen; wer eine Wand anschliesst, braucht das Moment und die Längen. Beide
+  nehmen dieselben Bausteine und Nachweise.
+- **Die Fuge zählt schwächer als der Beton daneben:** halbe Druckfestigkeit,
+  vier Fünftel des Stahls. So verlangt es SIA 262, und so trägt eine Fuge im
+  Wandfuss weniger Moment, als die Wand selbst trüge.
+- **Haftung nur auf der gedrückten Breite, Stäbe nur einmal.** Beides ist
+  strenger als die Gleichung allein; steht in [[Annahmen]].
+- **Zwei Hinweise, die man auf der Baustelle braucht:** die Oberfläche muss sauber
+  und feucht sein, und herausragende Stäbe brauchen einen Schutz.
+- **Datenfassung 32:** dazu kommen die zwei Arten. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Die Knöpfe der Apps sind immer quadratisch
 
 Vorher teilten sich immer vier Knöpfe die linke Tafel: zog man sie breiter,

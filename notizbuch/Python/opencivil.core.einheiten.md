@@ -1,5 +1,5 @@
 ---
-erzeugt: dc1964fed834
+erzeugt: 799ba9ac814a
 art: modul
 tags: [modul]
 ---
@@ -625,6 +625,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.projekt.staebe]]
 - [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_beton]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.querschnitt.analyse]]

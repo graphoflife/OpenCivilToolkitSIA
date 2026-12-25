@@ -1,5 +1,5 @@
 ---
-erzeugt: 8a8109867aa0
+erzeugt: 79d8d03b01ee
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -414,6 +414,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.stuetzmauer]] – eine Stützmauer, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
     - [[opencivil.projekt.verbindung]] – Verbindungen, wie die Oberflaeche sie beschreibt.
+    - [[opencivil.projekt.verbindung_beton]] – eine Fuge zwischen zwei Betonen, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.verbindung_fuss]] – der Fuss einer Stahlstütze auf Beton, wie die Oberfläche ihn beschreibt.
     - [[opencivil.projekt.verbindung_holz]] – die Verbindungen im Holz, wie die Oberfläche sie beschreibt.
 - [[opencivil.querschnitt]] – die Querschnitte: die Platte und der gezeichnete.
@@ -500,12 +501,16 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
   - [[opencivil.verbindungen.arten]] – je Art einer Verbindung ein Modul.
       - [[opencivil.verbindungen.arten.auflage]] – woran ein Träger geschraubt ist, und ob dort Platz ist.
       - [[opencivil.verbindungen.arten.aussenbleche]] – ein Holz zwischen zwei Blechen, mit Bolzen.
+      - [[opencivil.verbindungen.arten.betonierfuge]] – eine Betonierfuge unter Schub, mit oder ohne Stäbe.
+      - [[opencivil.verbindungen.arten.bewehrungsanschluss]] – eine Wand auf ihrem Fundament, mit Anschlussbewehrung.
       - [[opencivil.verbindungen.arten.druck]] – was Verbindungen teilen, in denen Holz auf Holz drückt.
       - [[opencivil.verbindungen.arten.druck_bild]] – Ansicht und Schnitt, wo Holz auf Holz drückt.
       - [[opencivil.verbindungen.arten.einspannung]] – eine Stahlstütze, im Beton eingespannt.
       - [[opencivil.verbindungen.arten.einspannung_bild]] – Ansicht und Grundriss eines eingespannten Stützenfusses.
       - [[opencivil.verbindungen.arten.fahnenblech]] – ein Träger an einem Fahnenblech.
       - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
+      - [[opencivil.verbindungen.arten.fuge]] – was Verbindungen teilen, in denen Beton an Beton betoniert ist.
+      - [[opencivil.verbindungen.arten.fuge_bild]] – Schnitt und Aufsicht einer Fuge zwischen zwei Betonen.
       - [[opencivil.verbindungen.arten.gekreuzt]] – zwei Hölzer kreuzen sich, mit Bolzen verbunden.
       - [[opencivil.verbindungen.arten.holz_an_blech]] – ein Holz, das an Blechen hängt.
       - [[opencivil.verbindungen.arten.holz_bild]] – Ansicht und Schnitt eines Holzes mit Stiften.
@@ -530,6 +535,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.bauteil]] – eine Verbindung im Rechenwerk.
     - [[opencivil.verbindungen.druckstoss]] – woraus ein Druckstoss zweier Hölzer für seine Nachweise besteht.
     - [[opencivil.verbindungen.einspannung]] – woraus ein eingespannter Stützenfuss für seine Nachweise besteht.
+    - [[opencivil.verbindungen.fuge]] – woraus eine Fuge zwischen zwei Betonen für ihre Nachweise besteht.
     - [[opencivil.verbindungen.fuss]] – woraus der Fuss einer Stahlstütze auf Beton für seine Nachweise besteht.
     - [[opencivil.verbindungen.gruppe]] – ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.
     - [[opencivil.verbindungen.hilfe]] – die Hilfe je Kapitel der Maske einer Verbindung.
@@ -545,6 +551,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
     - [[opencivil.verbindungen.nachweise_druck]] – die Nachweise, wo Holz auf Holz drückt (SIA 265:2012).
     - [[opencivil.verbindungen.nachweise_einspannung]] – die Nachweise am eingespannten Fuss einer Stahlstütze.
+    - [[opencivil.verbindungen.nachweise_fuge]] – die Nachweise in einer Fuge zwischen zwei Betonen (SIA 262:2025).
     - [[opencivil.verbindungen.nachweise_fuss]] – die Nachweise am Fuss einer Stahlstütze auf Beton.
     - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).
     - [[opencivil.verbindungen.nachweise_versatz]] – die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).

@@ -1,5 +1,5 @@
 ---
-erzeugt: 18943c2524e4
+erzeugt: a73fdc9e16d1
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-293 Begriffe.
+295 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -26,6 +26,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Anker · die Anker | ground anchor · ground anchors ? | le tirant d’ancrage · les tirants d’ancrage ? | il tirante d’ancoraggio · i tiranti d’ancoraggio ? |
 | die Ankerschraube · die Ankerschrauben | anchor bolt · anchor bolts ? | la tige d’ancrage · les tiges d’ancrage ? | il tirafondo · i tirafondi ? |
 | die Annahme · die Annahmen | assumption · assumptions ? | l’hypothèse · les hypothèses ? | l’ipotesi · le ipotesi ? |
+| die Anschlussbewehrung · die Anschlussbewehrungen | starter bar · starter bars ? | l’armature en attente · les armatures en attente ? | l’armatura di ripresa · le armature di ripresa ? |
 | die Ansicht · die Ansichten | view · views ? | la vue · les vues ? | la vista · le viste ? |
 | das Auflager · die Auflager | support · supports | l’appui · les appuis | l’appoggio · gli appoggi ? |
 | die Auflagerkraft · die Auflagerkräfte | support reaction · support reactions ? | la réaction d’appui · les réactions d’appui ? | la reazione vincolare · le reazioni vincolari ? |
@@ -47,6 +48,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Berechnung · die Berechnungen | calculation · calculations | le calcul · les calculs | il calcolo · i calcoli |
 | der Bericht · die Berichte | report · reports | le rapport · les rapports ? | la relazione · le relazioni ? |
 | der Beton · die Betone | concrete · concretes | le béton · les bétons | il calcestruzzo · i calcestruzzi |
+| die Betonierfuge · die Betonierfugen | construction joint · construction joints ? | le joint de bétonnage · les joints de bétonnage ? | il giunto di ripresa · i giunti di ripresa ? |
 | der Betonstahl · die Betonstähle | reinforcing steel · reinforcing steels | l’acier d’armature · les aciers d’armature ? | l’acciaio d’armatura · gli acciai d’armatura ? |
 | die Betonüberdeckung · die Betonüberdeckungen | concrete cover ? | l’enrobage · les enrobages ? | il copriferro · i copriferri ? |
 | die Bettung · die Bettungen | elastic foundation · elastic foundations ? | l’appui élastique · les appuis élastiques ? | la fondazione elastica · le fondazioni elastiche ? |
@@ -332,6 +334,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Annahme**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Annahme**, Français: Quelle belegt «Hypothese», nicht «Annahme»; im Ingenieurgebrauch («hypothèses de calcul») passt es. Alternative «supposition».
 - **Annahme**, Italiano: Quelle belegt «Hypothese»; im Ingenieurgebrauch «ipotesi di calcolo». Alternative «assunzione» (f).
+- **Anschlussbewehrung**, English: nicht nachgeschlagen, aus dem Fachgebrauch; meist in der Mehrzahl
+- **Anschlussbewehrung**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «fers en attente»
+- **Anschlussbewehrung**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «ferri di ripresa»
 - **Ansicht**, English: nicht nachgeschlagen, aus dem Fachgebrauch; Für die Gebäudeansicht «elevation».
 - **Ansicht**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; Keine Quelle gelesen. «vue» für die Bildschirmansicht; für die Ansicht im Plan «élévation» oder «façade» (Lausanne: «plans, coupes et façades»).
 - **Ansicht**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; Keine Quelle gelesen; für die Ansicht im Plan «prospetto» (m) oder «facciata» (f).
@@ -375,6 +380,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Bemessungswert**, Italiano: nur aus Auszügen einer Suche belegt; Schweizer Form aus Suchauszügen; Eurocode/Italien: «valore di progetto» (IATE 1712110).
 - **Bericht**, Français: Für den Rechenbericht ist in der Westschweiz «note de calcul» (f, pl. notes de calcul) üblich; «rapport» ist allgemeiner und in Software gebräuchlich.
 - **Bericht**, Italiano: Vollform «relazione di calcolo» (Dlubal); in der Schweizer Verwaltung ist «rapporto» (m) für Bericht häufig, für den Rechenbericht aber «relazione».
+- **Betonierfuge**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Betonierfuge**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «reprise de bétonnage»
+- **Betonierfuge**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «ripresa di getto»
 - **Betonstahl**, Français: Die Wendung «acier d’armature» nur in Suchauszügen (EPFL, PDF nicht geöffnet) gesehen; die gelesene Dlubal-Seite schreibt nur «armatures».
 - **Betonstahl**, Italiano: Dlubal schreibt «acciaio di armatura»; «acciai d’armatura» nur im Suchauszug eines Tessiner Dokuments (ti.ch, PDF nicht geöffnet). Beides geht; die Schweizer Form ist «d’armatura».
 - **Betonüberdeckung**, English: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -1065,6 +1073,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 Anhang I): Stützstreifen (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994 9): Blechverbunddecke (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994): Verbundstütze (en)
+- gängige Fachsprache im Betonbau, keine Online-Quelle gelesen: Anschlussbewehrung (en), Anschlussbewehrung (fr), Anschlussbewehrung (it), Betonierfuge (en), Betonierfuge (fr), Betonierfuge (it)
 - gängige Fachsprache im Holzbau, keine Online-Quelle gelesen: Hirnholz (en), Hirnholz (fr), Hirnholz (it), Querdruck (en), Querdruck (fr), Querdruck (it), Querzug (en), Querzug (fr), Querzug (it), Schlitzblech (en), Schlitzblech (fr), Schlitzblech (it), Schwelle (en), Schwelle (fr), Schwelle (it), Stabdübel (en), Stabdübel (fr), Stabdübel (it), Versatz (en), Versatz (fr), Versatz (it), Vollgewindeschraube (en), Vollgewindeschraube (fr), Vollgewindeschraube (it)
 - gängige Fachsprache im Stahlbau, keine Online-Quelle gelesen: Ankerschraube (en), Ankerschraube (fr), Ankerschraube (it)
 - gängige Fachsprache, keine Online-Quelle gelesen: Lasche (en), Lasche (fr), Lasche (it)

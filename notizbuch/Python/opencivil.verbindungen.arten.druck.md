@@ -1,5 +1,5 @@
 ---
-erzeugt: 37bf5cc18fe8
+erzeugt: 4ef86400b3a5
 art: modul
 tags: [modul]
 ---
@@ -228,6 +228,8 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 ## Gebraucht von
 
+- [[opencivil.verbindungen.arten.bewehrungsanschluss]]
+- [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.versatz]]

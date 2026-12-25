@@ -1107,8 +1107,8 @@ gibt es das Fahnenblech, die kurze Stirnplatte, den Winkelanschluss und den Stab
 an einem Knotenblech (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln und die Bleche aussen mit Bolzen (Stahl–Holz), den
 Laschenstoss, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
-Trägerauflager und den Versatz (Holz–Holz) und den Stützenfuss, gelenkig und eingespannt
-(Stahl–Beton).
+Trägerauflager und den Versatz (Holz–Holz), den Stützenfuss, gelenkig und eingespannt
+(Stahl–Beton), die Betonierfuge und den Bewehrungsanschluss (Beton–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
 ein oder nimmt sie, je Kombination der Tragsicherheit, von den Stabenden eines
@@ -1192,6 +1192,15 @@ sind gerippte Stäbe mit Gewinde, die mit der Bewehrung des Fundaments
 Ankerschrauben – bei diesen ist das Gewinde geprüft, ihr Halt im Beton bleibt
 offen. Nachgewiesen sind der Druck unter dem Flansch, die Anker mit ihrer Länge
 im Beton, die Biegung der Fussplatte, die Querkraft und die Kehlnähte.
+
+Die Betonierfuge und der Bewehrungsanschluss nach SIA 262:2025: Beton, der an
+älteren Beton betoniert ist. Die Betonierfuge trägt Querkraft, Druck und mit
+Stäben auch Zug; der Bewehrungsanschluss ist eine Wand auf ihrem Fundament und
+trägt auch ein Moment. Man wählt, wie rau der ältere Beton ist, und wo die Stäbe
+stehen: an beiden Seiten oder in der Mitte, unten gerade oder mit Haken. Die
+Kräfte gelten für einen Streifen, 1000 mm breit, wenn man nichts ändert.
+Nachgewiesen sind Normalkraft und Moment in der Fuge, der Schub in ihr und die
+Länge der Stäbe, unten verankert und oben mit der Bewehrung übergreifend.
 
 Das Fahnenblech nach SIA 263:2013: ein Blech, an
 den Flansch oder den Steg einer Stütze oder an einen Hauptträger geschweisst,

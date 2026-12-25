@@ -1,5 +1,5 @@
 ---
-erzeugt: 000bcf16bf86
+erzeugt: 70691cc88d40
 art: modul
 tags: [modul]
 ---
@@ -172,6 +172,17 @@ beide Flansche drücken, einer drückt, die ganze Platte hebt ab. Eine mit
 Ankerschrauben, deren Halt im Beton offen bleibt. Eine mit zu dünner Platte
 und zu kurzen Stäben, die weit neben der Bewehrung liegen. Und eine, deren
 Anker am Flansch keinen Platz haben.
+
+### _fugen
+
+```python
+def _fugen(p: Projekt) -> None
+```
+
+Eine raue Betonierfuge mit Stäben, unter Druck und unter Zug. Eine ohne
+Stäbe: der Druck hilft, Zug öffnet sie. Eine Wand, deren Fuge in jedem
+Zustand ist: ganz gedrückt, zum Teil, offen. Eine mit den Stäben in der
+Mitte und zu kurzen Längen. Und eine, in der sie keinen Platz haben.
 
 
 ## Braucht

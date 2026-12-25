@@ -33,6 +33,11 @@ export const ZEICHEN = {
     pfade: ['M9 2v10 M15 2v10 M12 2v10', 'M5.5 12h13v2.5h-13z', 'M2.5 14.5h19v7h-19z',
       'M6 18.4v.01 M11 17.6v.01 M14.5 19.4v.01 M18.5 17.8v.01'],
   },
+  // Beton auf Beton, die Fuge dazwischen rau.
+  'vb-paarung-beton_beton': {
+    pfade: ['M6 2.5h12v9H6z', 'M2.5 11.5h19v10h-19z',
+      'M9 6v.01 M13 8.5v.01 M15.5 5v.01 M6 15.4v.01 M11 18.6v.01 M14.5 15.4v.01 M18.5 18.8v.01'],
+  },
   'vb-art-fahnenblech': {
     pfade: ['M3 2v20 M6.5 2v20', 'M9 5h12.5 M9 19h12.5 M9 5v14', 'M6.5 7.5h8v9h-8',
       'M11.3 9.4v.01 M11.3 12v.01 M11.3 14.6v.01'],
@@ -161,6 +166,34 @@ export const ZEICHEN = {
   'vb-art-einspannung': {
     pfade: ['M9 2v9 M15 2v9', 'M2 15h20v7H2z', 'M5 8.5V20 M19 8.5V20', 'M3.4 20h3.2 M17.4 20h3.2'],
     flaechen: ['M3 11h18v2.4H3z'],
+  },
+  // Eine Fuge, in der sich zwei Betone gegeneinander schieben.
+  'vb-art-betonierfuge': {
+    pfade: ['M3 3h18v7H3z', 'M3 14h18v7H3z', 'M3 12l2-1 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-1', 'M8 6.5h8 M13.8 4.8l2.2 1.7-2.2 1.7',
+      'M16 17.5H8 M10.2 15.8 8 17.5l2.2 1.7'],
+  },
+  // Eine Wand auf dem Fundament, die Stäbe unten mit Haken.
+  'vb-art-bewehrungsanschluss': {
+    pfade: ['M7 2v12 M17 2v12', 'M2 14h20v8H2z', 'M9.5 5v14.5H5 M14.5 5v14.5H19'],
+  },
+  'vb-fuge': {
+    pfade: ['M5 3h14v7H5z', 'M5 14h14v7H5z', 'M5 12l2-1 2 2 2-2 2 2 2-2 2 2 2-1'],
+  },
+  'vb-fugenstaebe': {
+    pfade: ['M3 12h18', 'M8 3v18 M16 3v18', 'M6.6 6.5l2.8-1 M6.6 17l2.8-1 M14.6 6.5l2.8-1 M14.6 17l2.8-1'],
+  },
+  // Die Dicke von oben: je Seite eine Lage, oder eine in der Mitte.
+  'vb-lage-beidseits': {
+    pfade: ['M5 3h14v18H5z', 'M8 7v.01 M8 12v.01 M8 17v.01 M16 7v.01 M16 12v.01 M16 17v.01'],
+  },
+  'vb-lage-mitte': {
+    pfade: ['M5 3h14v18H5z', 'M12 7v.01 M12 12v.01 M12 17v.01'],
+  },
+  'vb-stabende-haken': {
+    pfade: ['M3 6h18', 'M10 2.5V19h7'],
+  },
+  'vb-stabende-gerade': {
+    pfade: ['M3 6h18', 'M12 2.5V20'],
   },
   // Die Anker: Mutter, Platte und Schaft; dann, was sie im Beton hält.
   'vb-anker': {

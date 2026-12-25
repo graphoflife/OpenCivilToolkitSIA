@@ -1,5 +1,5 @@
 ---
-erzeugt: 0ad2f049ec82
+erzeugt: c9acf4046a6e
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 5.2.6.4, Figur 39"
@@ -7,7 +7,7 @@ normstelle: "SIA 262:2025, 5.2.6.4, Figur 39"
 > [!info] Normstelle
 > SIA 262:2025, 5.2.6.4, Figur 39
 
-*In der Herleitung: «Lichter Abstand der Stösse, der Stab des Fundaments gleich dick»*
+*In der Herleitung: «Lichter Abstand der Stösse, beide Stäbe gleich dick»*
 
 $$
 c_s = p_A - 2 \cdot \varnothing_A
@@ -34,11 +34,12 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.anker#stoss_schreiben|stoss_schreiben]]
+- [[opencivil.verbindungen.mittel.anker#lichter_abstand_schreiben|lichter_abstand_schreiben]]
 
 ## Themen
 
 - [[Anker auf Zug]]
+- [[Länge der Stäbe]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

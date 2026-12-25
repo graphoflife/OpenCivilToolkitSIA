@@ -1,5 +1,5 @@
 ---
-erzeugt: 70821503cf7b
+erzeugt: c0379e3e4875
 art: modul
 tags: [modul]
 ---
@@ -382,6 +382,7 @@ jede Art diesen Rahmen selbst.
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stahlbau.querschnitt]]
 - [[opencivil.stuetzmauer.bauteil]]
+- [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.verbund.querschnitt]]

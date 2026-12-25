@@ -2309,8 +2309,6 @@ SAETZE: Dict[str, str] = {
         "Force per length at one [Flansch:sg], from the [Moment:sg]",
     "Lichter Abstand der Anker zu den Stäben im Fundament":
         "Clear distance of the [Ankerschraube:pl] to the bars in the [Fundament:sg]",
-    "Lichter Abstand der Stösse, der Stab des Fundaments gleich dick":
-        "Clear distance between the splices, the bar of the [Fundament:sg] equally thick",
     "Länge der Anker im Beton": "Length of the [Ankerschraube:pl] in the [Beton:sg]",
     "Länge der Anker im Beton, gerade":
         "Length of the [Ankerschraube:pl] in the [Beton:sg], straight",
@@ -2470,4 +2468,202 @@ SAETZE: Dict[str, str] = {
             "the [Knagge:sg] passes V on lower down than it arrives: the effect of this is added "
             "to M"),
     "Anker|fuss": "[Ankerschraube:Pl]",
+    "1000 mm: dann sind N, V und M Werte je Meter": "1000 mm: N, V and M are then values per metre",
+    "Abstand der Stäbe von Achse zu Achse": "Distance between the bars, centre to centre",
+    "Am Ende abgebogen: das spart 15 Durchmesser Länge":
+        "Bent at the end: this saves a length of 15 diameters",
+    "An beiden Seiten": "On both sides",
+    (
+        "Beton {oben} auf {unten}, die Fuge {d:.0f} mm dick. N, V und M gelten für einen Streifen "
+        "von {b:.0f} mm, N in der Mitte der Dicke."):
+        (
+            "[Beton:Sg] {oben} on {unten}, the joint {d:.0f} mm thick. N, V and M apply to a strip"
+            " of {b:.0f} mm, N at mid-thickness."),
+    "Beton, der an älteren Beton betoniert ist": "[Beton:Sg] cast against older [Beton:sg]",
+    "Beton–Beton": "[Beton:Sg]–[Beton:sg]",
+    "Breite des Streifens, für den die Kräfte gelten":
+        "Width of the strip to which the forces apply",
+    "Der Stahl könnte hier fliessen: der Stoss hält mehr als seine Fliessgrenze":
+        "The steel could yield here: the lap holds more than its [Fliessgrenze:sg]",
+    "Der Zug ist grösser, als die Stäbe tragen.": "The tension is greater than the bars can carry.",
+    "Der Zug öffnet die Fuge: keine Haftung": "Tension opens the joint: no adhesion",
+    "Dicke der Fuge, in der Richtung von V": "Thickness of the joint, in the direction of V",
+    "Die Bauteile neben der Fuge, auch ihre Querkraft.":
+        "The parts next to the joint, including their [Querkraft:sg].",
+    "Die Bewehrung über der Fuge ist gleich dick, gleich verteilt und liegt an den Stäben an.":
+        (
+            "The [Bewehrung:sg] above the joint has the same diameter and spacing and touches the "
+            "bars."),
+    "Die Fuge haftet auf der ganzen Dicke": "The joint adheres over the full thickness",
+    "Die Fuge ist offen: Nur die Stäbe halten.": "The joint is open: only the bars hold.",
+    "Die Fuge trägt schon Normalkraft und Moment nicht: für V bleibt nichts.":
+        "The joint already fails under [Normalkraft:sg] and [Moment:sg]: nothing is left for V.",
+    "Die Fuge von oben, ein Streifen b": "The joint from above, a strip b",
+    "Die Oberfläche des älteren Betons ist {flaeche}, dazu sauber und feucht ({stelle}).":
+        "The surface of the older [Beton:sg] is {flaeche}, and also clean and moist ({stelle}).",
+    (
+        "Die Querbewehrung am Stoss ({stelle}), und wie der untere Beton den Zug der Stäbe "
+        "weiterträgt."):
+        (
+            "The transverse [Bewehrung:sg] at the lap ({stelle}), and how the lower [Beton:sg] "
+            "carries the tension of the bars onwards."),
+    "Die Stäbe gehen durch den ganzen unteren Beton: l_u muss weniger als {bis:.0f} mm sein.":
+        "The bars go through the whole lower [Beton:sg]: l_u must be less than {bis:.0f} mm.",
+    "Die Stäbe haben in der Dicke keinen Platz: d muss mehr als {ab:.0f} mm sein.":
+        "The bars do not fit into the thickness: d must be more than {ab:.0f} mm.",
+    (
+        "Die Stäbe stehen quer zur Fuge und haben guten Verbund. Verankert wird ihre Fliessgrenze,"
+        " nicht nur die Kraft, die wirkt."):
+        (
+            "The bars are perpendicular to the joint and have good [Verbund:sg]. What is anchored "
+            "is their [Fliessgrenze:sg], not only the force that acts."),
+    "Die Stäbe stehen zu dicht: s muss mehr als {ab:.0f} mm sein.":
+        "The bars are too close together: s must be more than {ab:.0f} mm.",
+    "Die ganze Fuge drückt.": "The whole joint is in compression.",
+    "Druck gegen Widerstand der Fuge": "Compression against [Widerstand:sg] of the joint",
+    "Druckfestigkeit in der Fuge, mit dem schwächeren Beton":
+        "[Druckfestigkeit:Sg] in the joint, with the weaker [Beton:sg]",
+    "Durch die Fuge gehen keine Stäbe.": "No bars go through the joint.",
+    "Durchmesser der Stäbe durch die Fuge": "Diameter of the bars through the joint",
+    "Ein Moment in der Fuge: dafür gibt es den Bewehrungsanschluss.":
+        (
+            "A [Moment:sg] in the joint: for this there is the connection with "
+            "[Anschlussbewehrung:pl]."),
+    (
+        "Eine Fuge unter Schub, durch Haftung und Reibung, mit Stäben quer durch sie oder ohne: "
+        "für Querkraft, Druck und Zug"):
+        (
+            "A joint in [Schub:sg], by adhesion and friction, with or without bars across it: for "
+            "[Querkraft:sg], compression and tension"),
+    "Eine Lage in der Mitte der Dicke": "One layer at mid-thickness",
+    (
+        "Eine Wand auf ihrem Fundament: Stäbe, die unten verankert sind und oben mit der Bewehrung"
+        " übergreifen, für Druck, Zug, Querkraft und Moment"):
+        (
+            "A [Wand:sg] on its [Fundament:sg]: bars that are anchored below and lap with the "
+            "[Bewehrung:sg] above, for compression, tension, [Querkraft:sg] and [Moment:sg]"),
+    "Ende unten": "Lower end",
+    "Etwa die Dicke des Fundaments": "For example the thickness of the [Fundament:sg]",
+    "Fuge": "Joint",
+    "Gedrückte Breite: nur dort haftet die Fuge":
+        "Compressed width: only there does the joint adhere",
+    "Gerade": "Straight",
+    "Haftung und Reibung zusammen, höchstens was der Beton neben der Fuge trägt":
+        "Adhesion and friction together, at most what the [Beton:sg] next to the joint carries",
+    "Höhe des Betons unter der Fuge": "Depth of the [Beton:sg] below the joint",
+    "Höhe des unteren Betons": "Depth of the lower [Beton:sg]",
+    "Lichter Abstand der Stösse, beide Stäbe gleich dick":
+        "Clear distance between the laps, both bars equally thick",
+    "Länge der Stäbe": "Length of the bars",
+    "Länge der Stäbe unter der Fuge": "Length of the bars below the joint",
+    "Länge der Stäbe über der Fuge": "Length of the bars above the joint",
+    "Länge oben": "Length above",
+    "Länge unten": "Length below",
+    "Mit Haken": "With hook",
+    "Mit Haken am Ende: 15 Durchmesser kürzer": "With a hook at the end: 15 diameters shorter",
+    "Moment gegen Widerstand der Fuge": "[Moment:Sg] against [Widerstand:sg] of the joint",
+    "Moment, das die Fuge mit dieser Normalkraft trägt, um ihre Mitte":
+        "[Moment:Sg] the joint carries with this [Normalkraft:sg], about its middle",
+    "Nichts drückt die Fuge zusammen: weder Haftung noch Reibung.":
+        "Nothing presses the joint together: neither adhesion nor friction.",
+    "Normalkraft und Moment in der Fuge": "[Normalkraft:Sg] and [Moment:sg] in the joint",
+    "Nötige Länge gegen Länge der Stäbe": "Required length against length of the bars",
+    "Oberfläche": "Surface",
+    "Ohne": "Without",
+    "Ohne Haken: die ganze Länge muss gerade Platz haben":
+        "Without hook: the full length must fit in straight",
+    "Sauber und feucht": "Clean and moist",
+    "Schnitt durch die Fuge": "[Schnitt:Sg] through the joint",
+    "Schon der Druck allein ist zu gross für die Fuge.":
+        "The compression alone is already too great for the joint.",
+    "Schwinden und Temperatur, die Rissbreite und ob die Fuge dicht ist.":
+        (
+            "[Schwinden:Sg] and temperature, the [Rissbreite:sg] and whether the joint is "
+            "watertight."),
+    "Senkrecht ab der Fuge, ohne das abgebogene Stück":
+        "Perpendicular from the joint, without the bent part",
+    "Stahl könnte fliessen": "Steel could yield",
+    "Stosslänge mit der Bewehrung über der Fuge":
+        "Lap length with the [Bewehrung:sg] above the joint",
+    "Stäbe beider Lagen": "Bars of both layers",
+    "Stäbe durch die Fuge": "Bars through the joint",
+    "Stäbe einer Lage im Streifen": "Bars of one layer in the strip",
+    "Tiefe der gedrückten Zone, wenn alles ausgenützt ist":
+        "Depth of the compressed zone when everything is fully used",
+    "Unfallgefahr": "Risk of accident",
+    "Was die Fuge auf Druck trägt": "What the joint carries in compression",
+    "Was die Fuge zusammendrückt: der Druck, und was die Stäbe noch übrig haben":
+        "What presses the joint together: the compression, and what the bars have left",
+    "Was die Stäbe für Moment und Normalkraft schon brauchen":
+        "What the bars already need for [Moment:sg] and [Normalkraft:sg]",
+    "Was die Stäbe für den Zug schon brauchen": "What the bars already need for the tension",
+    "Was eine Lage zieht": "What one layer can pull",
+    "Zug der stärker belasteten Lage: in der Fuge drückt nichts mehr":
+        (
+            "Tension of the more heavily loaded layer: nothing in the joint is in compression any "
+            "more"),
+    "Zug einer Lage: die gedrückte Zone reicht höchstens bis d_s/2":
+        "Tension of one layer: the compressed zone reaches at most to d_s/2",
+    "Zug gegen Widerstand der Stäbe": "Tension against [Widerstand:sg] of the bars",
+    "Zug öffnet die Fuge: ohne Stäbe hält ihn nichts.":
+        "Tension opens the joint: without bars nothing holds it.",
+    "Zugfestigkeit der Stäbe in der Fuge": "[Zugfestigkeit:Sg] of the bars in the joint",
+    "Zwei Lagen, je eine an jeder Seite, beide gleich":
+        "Two layers, one on each side, both the same",
+    (
+        "aus dem Fundament ragende Stäbe brauchen auf der Baustelle einen Schutz, etwa Haken oder "
+        "Kappen"):
+        "bars sticking out of the [Fundament:sg] need protection on site, such as hooks or caps",
+    (
+        "das Moment um die Mitte der Dicke; sein Vorzeichen spielt keine Rolle, weil beide Lagen "
+        "gleich sind"):
+        (
+            "the [Moment:sg] about mid-thickness; its sign does not matter, because both layers "
+            "are the same"),
+    "davon geht jede Stufe aus. Schlämme oder Staub in der Fuge, und sie hält weniger":
+        "every level assumes this. With laitance or dust in the joint, it holds less",
+    "die Kraft in der Fuge; ihr Vorzeichen spielt keine Rolle":
+        "the force along the joint; its sign does not matter",
+    (
+        "die Kraft quer zur Fuge, Druck ist negativ. Druck hilft der Reibung: es braucht auch die "
+        "Kombination mit dem kleinsten"):
+        (
+            "the force perpendicular to the joint, compression is negative. Compression helps "
+            "friction: the combination with the smallest one is needed too"),
+    "die Kräfte gelten für diese Breite. Mit 1000 mm sind es Kräfte je Meter":
+        "the forces apply to this width. With 1000 mm they are forces per metre",
+    "dort übergreifen sie mit der Bewehrung der Wand: gerade, gleich dick und gleich verteilt":
+        (
+            "there they lap with the [Bewehrung:sg] of the [Wand:sg]: straight, with the same "
+            "diameter and spacing"),
+    "ein Haken spart 15 Durchmesser Länge, kürzer als 10 wird es nie":
+        "a hook saves a length of 15 diameters, but it never gets shorter than 10",
+    "in der Fuge zählt der schwächere, und nur mit der Hälfte seiner Druckfestigkeit":
+        "in the joint the weaker one counts, and only with half its [Druckfestigkeit:sg]",
+    "je Kombination die Bemessungswerte für einen Streifen":
+        "per combination the [Bemessungswert:pl] for one strip",
+    (
+        "sie halten die Fuge zusammen: je mehr sie drücken, desto mehr Reibung. Sie zählen mit dem"
+        " 0.8-Fachen ihrer Fliessgrenze"):
+        (
+            "they hold the joint together: the more they press, the more friction. They count with"
+            " 0.8 times their [Fliessgrenze:sg]"),
+    "unter der Fuge": "below the joint",
+    "Überdeckung der Stäbe zur Seite": "Cover of the bars to the side",
+    "über der Fuge": "above the joint",
+    "dann halten nur Haftung und Druck. Das bricht ohne Vorwarnung: nur für kleine Kräfte":
+        "then only adhesion and compression hold. That fails suddenly: only for small forces",
+    (
+        "glatt heisst: abgezogen und nicht weiter behandelt. Als rau zählt sie erst mit Erhebungen"
+        " von mindestens 6 mm auf höchstens 40 mm Länge"):
+        (
+            "smooth means: levelled off and not treated further. It only counts as rough with "
+            "bumps of at least 6 mm over a length of at most 40 mm"),
+    (
+        "ja, wo sich im Tragwerk ein Fliessgelenk bilden darf oder man es nicht ausschliessen "
+        "kann: der Stoss muss dann das 1.2-Fache halten"):
+        (
+            "yes, where the [Tragwerk:sg] may deform plastically here or this cannot be ruled out:"
+            " the lap must then hold 1.2 times as much"),
+    "Bewehrungs­anschluss": "Connection with [Anschlussbewehrung:pl]",
 }

@@ -251,6 +251,24 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Normalkraft und Moment in der Fuge",
+      "pfad": "Formelsammlung/Themen/Normalkraft und Moment in der Fuge.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Schub in der Fuge",
+      "pfad": "Formelsammlung/Themen/Schub in der Fuge.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Länge der Stäbe",
+      "pfad": "Formelsammlung/Themen/Länge der Stäbe.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -2045,6 +2063,17 @@
       ]
     },
     {
+      "name": "Biegewiderstand einer Fuge",
+      "pfad": "Formelsammlung/Formeln/Biegewiderstand einer Fuge.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{Rd}"
+      ],
+      "themen": [
+        "Normalkraft und Moment in der Fuge"
+      ]
+    },
+    {
       "name": "Biegewiderstand einer Lasche quer",
       "pfad": "Formelsammlung/Formeln/Biegewiderstand einer Lasche quer.md",
       "art": "formel",
@@ -2469,6 +2498,18 @@
       ]
     },
     {
+      "name": "Druck aus der Normalkraft",
+      "pfad": "Formelsammlung/Formeln/Druck aus der Normalkraft.md",
+      "art": "formel",
+      "zeichen": [
+        "P_{Ed}"
+      ],
+      "themen": [
+        "Normalkraft und Moment in der Fuge",
+        "Schub in der Fuge"
+      ]
+    },
+    {
       "name": "Druck im Holz, ohne Knicken",
       "pfad": "Formelsammlung/Formeln/Druck im Holz, ohne Knicken.md",
       "art": "formel",
@@ -2486,6 +2527,17 @@
       ],
       "themen": [
         "Abscheren in der Mauer"
+      ]
+    },
+    {
+      "name": "Druck in einer Fuge mit Stäben",
+      "pfad": "Formelsammlung/Formeln/Druck in einer Fuge mit Stäben.md",
+      "art": "formel",
+      "zeichen": [
+        "F_c"
+      ],
+      "themen": [
+        "Schub in der Fuge"
       ]
     },
     {
@@ -2593,6 +2645,18 @@
       ]
     },
     {
+      "name": "Druckfestigkeit in einer Fuge",
+      "pfad": "Formelsammlung/Formeln/Druckfestigkeit in einer Fuge.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{c,F}"
+      ],
+      "themen": [
+        "Normalkraft und Moment in der Fuge",
+        "Schub in der Fuge"
+      ]
+    },
+    {
       "name": "Druckfestigkeit unter einer Fussplatte",
       "pfad": "Formelsammlung/Formeln/Druckfestigkeit unter einer Fussplatte.md",
       "art": "formel",
@@ -2612,6 +2676,17 @@
       ],
       "themen": [
         "Verbindungen"
+      ]
+    },
+    {
+      "name": "Druckwiderstand einer Fuge",
+      "pfad": "Formelsammlung/Formeln/Druckwiderstand einer Fuge.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd}"
+      ],
+      "themen": [
+        "Normalkraft und Moment in der Fuge"
       ]
     },
     {
@@ -2958,6 +3033,9 @@
         "Druck unter dem Flansch",
         "Anker auf Zug",
         "Biegung der Fussplatte",
+        "Normalkraft und Moment in der Fuge",
+        "Schub in der Fuge",
+        "Länge der Stäbe",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -3701,6 +3779,17 @@
       ]
     },
     {
+      "name": "Gedrückte Breite einer Fuge unter Moment und Druck",
+      "pfad": "Formelsammlung/Formeln/Gedrückte Breite einer Fuge unter Moment und Druck.md",
+      "art": "formel",
+      "zeichen": [
+        "x"
+      ],
+      "themen": [
+        "Schub in der Fuge"
+      ]
+    },
+    {
       "name": "Gedrückte Fläche",
       "pfad": "Formelsammlung/Formeln/Gedrückte Fläche.md",
       "art": "formel",
@@ -3732,6 +3821,18 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Gedrückte Zone einer Fuge",
+      "pfad": "Formelsammlung/Formeln/Gedrückte Zone einer Fuge.md",
+      "art": "formel",
+      "zeichen": [
+        "x_R"
+      ],
+      "themen": [
+        "Normalkraft und Moment in der Fuge",
+        "Schub in der Fuge"
       ]
     },
     {
@@ -5254,6 +5355,17 @@
       ]
     },
     {
+      "name": "Lichter Abstand der Stäbe einer Lage",
+      "pfad": "Formelsammlung/Formeln/Lichter Abstand der Stäbe einer Lage.md",
+      "art": "formel",
+      "zeichen": [
+        "c_s"
+      ],
+      "themen": [
+        "Länge der Stäbe"
+      ]
+    },
+    {
       "name": "Lichter Abstand einer Lage",
       "pfad": "Formelsammlung/Formeln/Lichter Abstand einer Lage.md",
       "art": "formel",
@@ -5273,7 +5385,8 @@
         "c_s"
       ],
       "themen": [
-        "Anker auf Zug"
+        "Anker auf Zug",
+        "Länge der Stäbe"
       ]
     },
     {
@@ -6808,6 +6921,7 @@
       ],
       "themen": [
         "Anker auf Zug",
+        "Länge der Stäbe",
         "Fundament"
       ]
     },
@@ -7606,6 +7720,17 @@
       ]
     },
     {
+      "name": "Schubwiderstand einer Fuge mit Stäben",
+      "pfad": "Formelsammlung/Formeln/Schubwiderstand einer Fuge mit Stäben.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd}"
+      ],
+      "themen": [
+        "Schub in der Fuge"
+      ]
+    },
+    {
       "name": "Schubwiderstand eines Kopfbolzendübels",
       "pfad": "Formelsammlung/Formeln/Schubwiderstand eines Kopfbolzendübels.md",
       "art": "formel",
@@ -8011,6 +8136,40 @@
       ]
     },
     {
+      "name": "Stahlquerschnitt einer Lage",
+      "pfad": "Formelsammlung/Formeln/Stahlquerschnitt einer Lage.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{s,1}"
+      ],
+      "themen": [
+        "Normalkraft und Moment in der Fuge",
+        "Schub in der Fuge"
+      ]
+    },
+    {
+      "name": "Stahlquerschnitt zweier Lagen",
+      "pfad": "Formelsammlung/Formeln/Stahlquerschnitt zweier Lagen.md",
+      "art": "formel",
+      "zeichen": [
+        "A_s"
+      ],
+      "themen": [
+        "Schub in der Fuge"
+      ]
+    },
+    {
+      "name": "Stahlspannung am Stoss, wo der Stahl fliessen kann",
+      "pfad": "Formelsammlung/Formeln/Stahlspannung am Stoss, wo der Stahl fliessen kann.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{sd}"
+      ],
+      "themen": [
+        "Länge der Stäbe"
+      ]
+    },
+    {
       "name": "Stahlspannung, höchstens die Fliessgrenze",
       "pfad": "Formelsammlung/Formeln/Stahlspannung, höchstens die Fliessgrenze.md",
       "art": "formel",
@@ -8201,7 +8360,8 @@
         "l_{sd}"
       ],
       "themen": [
-        "Anker auf Zug"
+        "Anker auf Zug",
+        "Länge der Stäbe"
       ]
     },
     {
@@ -8651,6 +8811,17 @@
       ]
     },
     {
+      "name": "Verankerungslänge mit Endhaken",
+      "pfad": "Formelsammlung/Formeln/Verankerungslänge mit Endhaken.md",
+      "art": "formel",
+      "zeichen": [
+        "l_{b,h}"
+      ],
+      "themen": [
+        "Länge der Stäbe"
+      ]
+    },
+    {
       "name": "Verankerungslänge nach Näherungsstufe 2",
       "pfad": "Formelsammlung/Formeln/Verankerungslänge nach Näherungsstufe 2.md",
       "art": "formel",
@@ -8659,6 +8830,7 @@
       ],
       "themen": [
         "Anker auf Zug",
+        "Länge der Stäbe",
         "Fundament"
       ]
     },
@@ -9543,6 +9715,39 @@
       ]
     },
     {
+      "name": "Zug der Stäbe aus Moment und Normalkraft in einer Fuge",
+      "pfad": "Formelsammlung/Formeln/Zug der Stäbe aus Moment und Normalkraft in einer Fuge.md",
+      "art": "formel",
+      "zeichen": [
+        "Z_{Ed}"
+      ],
+      "themen": [
+        "Schub in der Fuge"
+      ]
+    },
+    {
+      "name": "Zug einer Lage in einer offenen Fuge",
+      "pfad": "Formelsammlung/Formeln/Zug einer Lage in einer offenen Fuge.md",
+      "art": "formel",
+      "zeichen": [
+        "Z_{Ed}"
+      ],
+      "themen": [
+        "Normalkraft und Moment in der Fuge"
+      ]
+    },
+    {
+      "name": "Zug einer Lage neben der gedrückten Zone",
+      "pfad": "Formelsammlung/Formeln/Zug einer Lage neben der gedrückten Zone.md",
+      "art": "formel",
+      "zeichen": [
+        "Z_{Rd}"
+      ],
+      "themen": [
+        "Normalkraft und Moment in der Fuge"
+      ]
+    },
+    {
       "name": "Zug im Gurt eines Versatzes",
       "pfad": "Formelsammlung/Formeln/Zug im Gurt eines Versatzes.md",
       "art": "formel",
@@ -9593,6 +9798,18 @@
       ],
       "themen": [
         "Anker auf Zug"
+      ]
+    },
+    {
+      "name": "Zugfestigkeit der Stäbe in einer Fuge",
+      "pfad": "Formelsammlung/Formeln/Zugfestigkeit der Stäbe in einer Fuge.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{s,F}"
+      ],
+      "themen": [
+        "Normalkraft und Moment in der Fuge",
+        "Schub in der Fuge"
       ]
     },
     {
@@ -9650,6 +9867,17 @@
       ],
       "themen": [
         "Anker auf Zug"
+      ]
+    },
+    {
+      "name": "Zugwiderstand einer Lage in einer Fuge",
+      "pfad": "Formelsammlung/Formeln/Zugwiderstand einer Lage in einer Fuge.md",
+      "art": "formel",
+      "zeichen": [
+        "Z_{Rd}"
+      ],
+      "themen": [
+        "Normalkraft und Moment in der Fuge"
       ]
     },
     {
@@ -17213,7 +17441,8 @@
         "_druckstoesse",
         "_versaetze",
         "_stuetzenfuesse",
-        "_einspannungen"
+        "_einspannungen",
+        "_fugen"
       ]
     },
     {
@@ -17355,6 +17584,7 @@
         "druckstoesse",
         "versaetze",
         "einspannung",
+        "betonfugen",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -18216,6 +18446,21 @@
         "VerbindungEintrag.kombination_anlegen",
         "VerbindungEintrag.fallnamen",
         "VerbindungEintrag.kombination"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.verbindung_beton",
+      "pfad": "Python/opencivil.projekt.verbindung_beton.md",
+      "art": "modul",
+      "kurz": "eine Fuge zwischen zwei Betonen, wie die Oberfläche sie beschreibt.",
+      "stichworte": [
+        "Fugenteil",
+        "Fugenteil.traeger_der_vorgaben",
+        "Fugenteil.wahlen",
+        "BetonierfugeEintrag",
+        "BetonierfugeEintrag.wahlen",
+        "BewehrungsanschlussEintrag",
+        "BewehrungsanschlussEintrag.wahlen"
       ]
     },
     {
@@ -20422,6 +20667,32 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.betonierfuge",
+      "pfad": "Python/opencivil.verbindungen.arten.betonierfuge.md",
+      "art": "modul",
+      "kurz": "eine Betonierfuge unter Schub, mit oder ohne Stäbe.",
+      "stichworte": [
+        "Form",
+        "Form.nicht_geprueft",
+        "Betonierfuge"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.bewehrungsanschluss",
+      "pfad": "Python/opencivil.verbindungen.arten.bewehrungsanschluss.md",
+      "art": "modul",
+      "kurz": "eine Wand auf ihrem Fundament, mit Anschlussbewehrung.",
+      "stichworte": [
+        "Form",
+        "Form.eigene",
+        "Form.teilung_ab",
+        "Form.pruefen",
+        "Form.nicht_geprueft",
+        "Bewehrungsanschluss",
+        "Bewehrungsanschluss.form_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.druck",
       "pfad": "Python/opencivil.verbindungen.arten.druck.md",
       "art": "modul",
@@ -20543,6 +20814,38 @@
         "bild",
         "_ende",
         "traeger_von_der_seite"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.fuge",
+      "pfad": "Python/opencivil.verbindungen.arten.fuge.md",
+      "art": "modul",
+      "kurz": "was Verbindungen teilen, in denen Beton an Beton betoniert ist.",
+      "stichworte": [
+        "masse_der_fuge",
+        "masse_der_staebe",
+        "Form",
+        "Form.aus",
+        "Form.eigene",
+        "Form.pruefen",
+        "Form.teilung_ab",
+        "Form.nicht_geprueft",
+        "Form.auch_nicht_geprueft",
+        "Form.zeichnung",
+        "Betonverbindung",
+        "Betonverbindung.bezuege",
+        "Betonverbindung.fuellen",
+        "Betonverbindung.form_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.fuge_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.fuge_bild.md",
+      "art": "modul",
+      "kurz": "Schnitt und Aufsicht einer Fuge zwischen zwei Betonen.",
+      "stichworte": [
+        "bild",
+        "_achsen"
       ]
     },
     {
@@ -21056,6 +21359,27 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.fuge",
+      "pfad": "Python/opencivil.verbindungen.fuge.md",
+      "art": "modul",
+      "kurz": "woraus eine Fuge zwischen zwei Betonen für ihre Nachweise besteht.",
+      "stichworte": [
+        "Stablage",
+        "Stabende",
+        "Staebe",
+        "Staebe.lagen",
+        "Fuge",
+        "Fuge.A_1",
+        "Fuge.A_s",
+        "Fuge.z_s",
+        "Fuge.d_s",
+        "Fugenwirkung",
+        "Fugenwirkung.P",
+        "Fugenwirkung.offen",
+        "gleichgewicht"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.fuss",
       "pfad": "Python/opencivil.verbindungen.fuss.md",
       "art": "modul",
@@ -21122,6 +21446,8 @@
         "Ankerreihe.breite",
         "Ankerreihe.liegt_auseinander",
         "gewinde_schreiben",
+        "lichter_abstand_schreiben",
+        "stosslaenge_schreiben",
         "stoss_schreiben"
       ]
     },
@@ -21404,6 +21730,26 @@
         "Plattenbiegung",
         "Plattenbiegung.fall",
         "Einspannnaht"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise_fuge",
+      "pfad": "Python/opencivil.verbindungen.nachweise_fuge.md",
+      "art": "modul",
+      "kurz": "die Nachweise in einer Fuge zwischen zwei Betonen (SIA 262:2025).",
+      "stichworte": [
+        "schwaecher",
+        "festigkeiten_schreiben",
+        "druck_schreiben",
+        "lage_schreiben",
+        "Fugenmoment",
+        "Fugenmoment.fall",
+        "Fugenschub",
+        "Fugenschub.fall",
+        "Fugenschub._druck",
+        "Fugenschub._breite",
+        "Stabverankerung",
+        "Stabverankerung.fall"
       ]
     },
     {

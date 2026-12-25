@@ -391,7 +391,7 @@ class TestAngabengruppen(unittest.TestCase):
                          ["Abmessungen – Beton C30/37", "Abstände der Bolzen", "Abstände der Schrauben", "Abstände der Stabdübel", "Anker", "Auflager", "Ausklinkung", "Baugrund", "Beiwerte",
                           "Beiwerte und Durchmesser",
                           "Bemessung", "Bewehrung", "Blech und Naht", "Bleche aussen", "Boden", "Bolzen",
-                          "Bruttoquerschnitt", "Dach", "Einschnitt", "Erddruck", "Form", "Fundament", "Fussplatte", "Gebäude", "Gelände und Auflast",
+                          "Bruttoquerschnitt", "Dach", "Einschnitt", "Erddruck", "Form", "Fuge", "Fundament", "Fussplatte", "Gebäude", "Gelände und Auflast",
                           "Gelände und Grundwasser", "Geschoss 1: EG",
                           "Geschoss 2: 1. OG", "Geschoss 3: 2. OG", "Geschoss 4: Dach",
                           "Grundwasser", "Gurt", "Holz", "Kern «Kern aus vier Wänden»",
@@ -402,7 +402,7 @@ class TestAngabengruppen(unittest.TestCase):
                           "Schicht 2: Kies, sandig", "Schicht 2: Moräne",
                           "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Schlitzbleche", "Schraubenbild",
                           "Schraubenreihe", "Schwelle", "Sohlreibung", "Stab",
-                          "Stabdübel", "Strebe", "Stütze", "Träger", "Verhaltensbeiwert", "Wand", "Wind", "Winkel", "Zweites Holz",
+                          "Stabdübel", "Strebe", "Stäbe durch die Fuge", "Stütze", "Träger", "Verhaltensbeiwert", "Wand", "Wind", "Winkel", "Zweites Holz",
                           "Äusserer Widerstand", "Überdeckungen"])
         self.assertEqual(gruppen["Fundament"],
                          ["Breite des Fundaments", "Länge des Fundaments",
@@ -678,6 +678,7 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"verbindung.j14.{n}" for n in (
                 "h_p", "b_p", "t", "a", "f_uE", "n_A", "p_A", "e_A", "D_A", "l_v", "s_A", "t_m",
                 "f_ckm", "L", "B", "H", "mu")),
+            *(f"verbindung.j15.{n}" for n in ("b", "d", "D", "s", "c", "l_u", "l_o", "H")),
             *(f"verbindung.j13.{n}" for n in (
                 "b", "d", "beta", "b_2", "h", "a_v", "t_v", "eta_w")),
             *(f"verbindung.j10.{n}" for n in (

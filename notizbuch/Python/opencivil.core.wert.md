@@ -1,5 +1,5 @@
 ---
-erzeugt: da0dc1633c56
+erzeugt: d52ec964d405
 art: modul
 tags: [modul]
 ---
@@ -426,6 +426,7 @@ def beschreibung(self) -> str
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.nachweise_einspannung]]
+- [[opencivil.verbindungen.nachweise_fuge]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_versatz]]

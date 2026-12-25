@@ -323,6 +323,14 @@ WOERTER: Dict[str, Wort] = {
         "plaque d’assise", "plaques d’assise", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen; auch «platine»; aus Stahl, die einer Stützmauer heisst «semelle»"),
+    "Betonierfuge": Wort(
+        "joint de bétonnage", "joints de bétonnage", "m",
+        quelle="gängige Fachsprache im Betonbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «reprise de bétonnage»"),
+    "Anschlussbewehrung": Wort(
+        "armature en attente", "armatures en attente", "f",
+        quelle="gängige Fachsprache im Betonbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «fers en attente»"),
     "Ankerschraube": Wort(
         "tige d’ancrage", "tiges d’ancrage", "f",
         quelle="gängige Fachsprache im Stahlbau, keine Online-Quelle gelesen",

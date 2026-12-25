@@ -1,5 +1,5 @@
 ---
-erzeugt: 0fae31e9cbda
+erzeugt: 87a724cb4c8f
 art: formel
 tags: [formel]
 normstelle: ["SIA 262:2025, 2.4.2.5, (4)", "SIA 262:2025, 2.4.2.5, (5); 4.2.3.1, Tabelle 10"]
@@ -56,9 +56,11 @@ $$
 - [[Querkraftwiderstand des Tragglieds]]
 - [[Rotation des Fundaments]]
 - [[Spannung in der Durchstanzbewehrung]]
+- [[Stahlspannung am Stoss, wo der Stahl fliessen kann]]
 - [[Verankerungslänge nach Näherungsstufe 2]]
 - [[Widerstand der Bügel]]
 - [[Widerstand der Wendel]]
+- [[Zugfestigkeit der Stäbe in einer Fuge]]
 - [[Zugkraft der Bewehrung]]
 - [[Zugwiderstand der Bewehrung]]
 - [[Zugwiderstand der Lage]]

@@ -1,6 +1,6 @@
 # Beispiel
 
-690 Berechnungen ausgeführt, 860 Werte bestimmt.
+702 Berechnungen ausgeführt, 871 Werte bestimmt.
 
 ## Herleitung
 
@@ -9635,7 +9635,7 @@ $$
 F_{t,Ed} = 25.3\,\mathrm{kN} \quad \le \quad F_{t,Rd} = 59\,\mathrm{kN}
 $$
 
-**Lichter Abstand der Stösse, der Stab des Fundaments gleich dick** *(SIA 262:2025, 5.2.6.4, Figur 39)*
+**Lichter Abstand der Stösse, beide Stäbe gleich dick** *(SIA 262:2025, 5.2.6.4, Figur 39)*
 
 $$
 c_s = p_A - 2 \cdot \varnothing_A = 150\,\mathrm{mm} - 2 \cdot 20\,\mathrm{mm} = 110\,\mathrm{mm}
@@ -9797,6 +9797,336 @@ $$
 
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{870\,\mathrm{N}/\mathrm{mm}} = 1.69 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Bewehrungsanschluss: Wand auf Fundament
+
+**Breite des Streifens, für den die Kräfte gelten**
+
+$$
+b = 1000\,\mathrm{mm}
+$$
+
+**Dicke der Fuge, in der Richtung von V**
+
+$$
+d = 250\,\mathrm{mm}
+$$
+
+**Höhe des Betons unter der Fuge**
+
+$$
+H = 500\,\mathrm{mm}
+$$
+
+**Durchmesser der Stäbe durch die Fuge**
+
+$$
+\varnothing = 12\,\mathrm{mm}
+$$
+
+**Abstand der Stäbe von Achse zu Achse**
+
+$$
+s = 150\,\mathrm{mm}
+$$
+
+**Überdeckung der Stäbe zur Seite**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Länge der Stäbe unter der Fuge**
+
+$$
+l_u = 300\,\mathrm{mm}
+$$
+
+**Länge der Stäbe über der Fuge**
+
+$$
+l_o = 650\,\mathrm{mm}
+$$
+
+#### Form
+
+Beton C30/37 auf C30/37, die Fuge 250 mm dick. N, V und M gelten für einen Streifen von 1000 mm, N in der Mitte der Dicke.
+
+> **Annahme:** Die Oberfläche des älteren Betons ist glatt, dazu sauber und feucht (SIA 262:2025, 4.3.4.2).
+
+> **Annahme:** Die Stäbe stehen quer zur Fuge und haben guten Verbund. Verankert wird ihre Fliessgrenze, nicht nur die Kraft, die wirkt.
+
+> **Annahme:** Die Bewehrung über der Fuge ist gleich dick, gleich verteilt und liegt an den Stäben an.
+
+#### Nicht geprüft
+
+Die Querbewehrung am Stoss (SIA 262:2025, 5.2.6.2), und wie der untere Beton den Zug der Stäbe weiterträgt.
+
+Die Bauteile neben der Fuge, auch ihre Querkraft.
+
+Schwinden und Temperatur, die Rissbreite und ob die Fuge dicht ist.
+
+Ermüdung, Erdbeben und Brand.
+
+### Normalkraft und Moment in der Fuge
+
+#### Normalkraft und Moment in der Fuge – GZT
+
+**Druckfestigkeit in der Fuge, mit dem schwächeren Beton** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{c,F} = 0.5 \cdot f_{cd} = 0.5 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 10\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Zugfestigkeit der Stäbe in der Fuge** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{s,F} = 0.8 \cdot f_{yd} = 0.8 \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 348\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druck in der Fuge, hier positiv**
+
+$$
+P_{Ed} = -N_{Ed} = -\left(-150\,\mathrm{kN}\right) = 150\,\mathrm{kN}
+$$
+
+**Stäbe einer Lage im Streifen**
+
+$$
+A_{s,1} = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s} = \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} \cdot \frac{1000\,\mathrm{mm}}{150\,\mathrm{mm}} = 754\,\mathrm{mm}^{2}
+$$
+
+**Zug einer Lage: die gedrückte Zone reicht höchstens bis d\_s/2** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  Z_{Rd} &= \min\left[A_{s,1} \cdot f_{s,F};\ \max\left[0;\ 0.5 \cdot d_s \cdot b \cdot f_{c,F} - P_{Ed}\right]\right] \\
+  &= \min\left[754\,\mathrm{mm}^{2} \cdot 348\,\mathrm{N}/\mathrm{mm}^{2};\ \max\left[0;\ 0.5 \cdot 209\,\mathrm{mm} \cdot 1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2} - 150\,\mathrm{kN}\right]\right] \\
+  &= 262.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Tiefe der gedrückten Zone, wenn alles ausgenützt ist** *(nach Vorgabe)*
+
+$$
+x_R = \frac{Z_{Rd} + P_{Ed}}{b \cdot f_{c,F}} = \frac{262.3\,\mathrm{kN} + 150\,\mathrm{kN}}{1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2}} = 41.2\,\mathrm{mm}
+$$
+
+**Moment, das die Fuge mit dieser Normalkraft trägt, um ihre Mitte** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  M_{Rd} &= \left(Z_{Rd} + P_{Ed}\right) \cdot \frac{d - x_R}{2} + Z_{Rd} \cdot z_s \\
+  &= \left(262.3\,\mathrm{kN} + 150\,\mathrm{kN}\right) \cdot \frac{250\,\mathrm{mm} - 41.2\,\mathrm{mm}}{2} + 262.3\,\mathrm{kN} \cdot 84\,\mathrm{mm} \\
+  &= 65.1\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Moment gegen Widerstand der Fuge**
+
+$$
+M_{Ed} = 35\,\mathrm{kNm} \quad \le \quad M_{Rd} = 65.1\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{MN,\text{GZT}} = \frac{M_{Rd}}{M_{Ed}} = \frac{65.1\,\mathrm{kNm}}{35\,\mathrm{kNm}} = 1.86 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Schub in der Fuge
+
+#### Schub in der Fuge – GZT
+
+**Druckfestigkeit in der Fuge, mit dem schwächeren Beton** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{c,F} = 0.5 \cdot f_{cd} = 0.5 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 10\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Zugfestigkeit der Stäbe in der Fuge** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{s,F} = 0.8 \cdot f_{yd} = 0.8 \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 348\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druck in der Fuge, hier positiv**
+
+$$
+P_{Ed} = -N_{Ed} = -\left(-150\,\mathrm{kN}\right) = 150\,\mathrm{kN}
+$$
+
+**Stäbe einer Lage im Streifen**
+
+$$
+A_{s,1} = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s} = \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} \cdot \frac{1000\,\mathrm{mm}}{150\,\mathrm{mm}} = 754\,\mathrm{mm}^{2}
+$$
+
+**Stäbe beider Lagen**
+
+$$
+A_s = 2 \cdot A_{s,1} = 2 \cdot 754\,\mathrm{mm}^{2} = 1508\,\mathrm{mm}^{2}
+$$
+
+**Was die Stäbe für Moment und Normalkraft schon brauchen** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  Z_{Ed} &= b \cdot f_{c,F} \cdot \left[d_s - \sqrt{d_s^{2} - \frac{2 \cdot \left(M_{Ed} + P_{Ed} \cdot z_s\right)}{b \cdot f_{c,F}}}\right] - P_{Ed} \\
+  &= 1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left[209\,\mathrm{mm} - \sqrt{\left(209\,\mathrm{mm}\right)^{2} - \frac{2 \cdot \left(35\,\mathrm{kNm} + 150\,\mathrm{kN} \cdot 84\,\mathrm{mm}\right)}{1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2}}}\right] - 150\,\mathrm{kN} \\
+  &= 91.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Was die Fuge zusammendrückt: der Druck, und was die Stäbe noch übrig haben** *(SIA 262:2025, 4.3.4.3.2, (54), Tabelle 11)*
+
+$$
+\begin{aligned}
+  F_c &= \max\left[0;\ P_{Ed}\right] + A_s \cdot f_{s,F} - Z_{Ed} \\
+  &= \max\left[0;\ 150\,\mathrm{kN}\right] + 1508\,\mathrm{mm}^{2} \cdot 348\,\mathrm{N}/\mathrm{mm}^{2} - 91.7\,\mathrm{kN} \\
+  &= 582.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Gedrückte Breite: nur dort haftet die Fuge** *(nach Vorgabe)*
+
+$$
+x = \frac{Z_{Ed} + P_{Ed}}{b \cdot f_{c,F}} = \frac{91.7\,\mathrm{kN} + 150\,\mathrm{kN}}{1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2}} = 24.2\,\mathrm{mm}
+$$
+
+**Beiwert der Haftung, Betonierfuge glatt** *(SIA 262:2025, 4.3.4.3.2, (54), Tabelle 11)*
+
+$$
+k_{c\tau} = 0.27
+$$
+
+**Beiwert der Reibung, Betonierfuge glatt** *(SIA 262:2025, 4.3.4.3.2, (54), Tabelle 11)*
+
+$$
+k_{c\sigma} = 0.6
+$$
+
+**Haftung und Reibung zusammen, höchstens was der Beton neben der Fuge trägt** *(SIA 262:2025, 4.3.4.3.2, (54), Tabelle 11)*
+
+$$
+\begin{aligned}
+  V_{Rd} &= \min\left[k_{c\tau} \cdot \tau_{cd} \cdot b \cdot x + k_{c\sigma} \cdot F_c;\ 0.30 \cdot f_{c,F} \cdot b \cdot d_v\right] \\
+  &= \min\left[0.27 \cdot 1.1\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 24.2\,\mathrm{mm} + 0.6 \cdot 582.8\,\mathrm{kN};\ 0.30 \cdot 10\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 209\,\mathrm{mm}\right] \\
+  &= 356.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Schub gegen Widerstand der Fuge**
+
+$$
+V_{Ed} = 60\,\mathrm{kN} \quad \le \quad V_{Rd} = 356.8\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{356.8\,\mathrm{kN}}{60\,\mathrm{kN}} = 5.95 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Länge der Stäbe
+
+#### Länge der Stäbe – GZT
+
+##### Unter der Fuge
+
+**Lichter Abstand der Stäbe**
+
+$$
+c_s = s - \varnothing = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Rechnerische Überdeckung** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 138\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 12\,\mathrm{mm}\right] \\
+  &= 35\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Verankerungslänge eines geraden Stabs** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 12 \cdot \left(\frac{435}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{12}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 12}{35}\right)^{1/2};\ 10 \cdot 12\right] \\
+  &= 331\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ f_{yd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Mit Haken am Ende: 15 Durchmesser kürzer** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+  &= \max\left[331\,\mathrm{mm} - 15 \cdot 12\,\mathrm{mm};\ 10 \cdot 12\,\mathrm{mm}\right] \\
+  &= 151\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Nötige Länge gegen Länge der Stäbe**
+
+$$
+l_{b,h} = 151\,\mathrm{mm} \quad \le \quad l_u = 300\,\mathrm{mm}
+$$
+
+##### Über der Fuge
+
+**Der Stahl könnte hier fliessen: der Stoss hält mehr als seine Fliessgrenze** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+\sigma_{sd} = 1.2 \cdot f_{yd} = 1.2 \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 522\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Lichter Abstand der Stösse, beide Stäbe gleich dick** *(SIA 262:2025, 5.2.6.4, Figur 39)*
+
+$$
+c_s = s - 2 \cdot \varnothing = 150\,\mathrm{mm} - 2 \cdot 12\,\mathrm{mm} = 126\,\mathrm{mm}
+$$
+
+**Rechnerische Überdeckung** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 126\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 12\,\mathrm{mm}\right] \\
+  &= 35\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Verankerungslänge eines geraden Stabs** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 12 \cdot \left(\frac{522}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{12}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 12}{35}\right)^{1/2};\ 10 \cdot 12\right] \\
+  &= 435\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Stosslänge mit der Bewehrung über der Fuge** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_{sd} = \max\left[1.2 \cdot l_{bd};\ 15 \cdot \varnothing\right] = \max\left[1.2 \cdot 435\,\mathrm{mm};\ 15 \cdot 12\,\mathrm{mm}\right] = 522\,\mathrm{mm}
+$$
+
+**Nötige Länge gegen Länge der Stäbe**
+
+$$
+l_{sd} = 522\,\mathrm{mm} \quad \le \quad l_o = 650\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{l,\text{GZT}} = \frac{l_o}{l_{sd}} = \frac{650\,\mathrm{mm}}{522\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Grundbruch: Fundament Stütze
@@ -18041,7 +18371,7 @@ $$
 F_{t,Rd} = 0.85 \cdot 0.75 \cdot 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
 $$
 
-**Lichter Abstand der Stösse, der Stab des Fundaments gleich dick** *(SIA 262:2025, 5.2.6.4, Figur 39)*
+**Lichter Abstand der Stösse, beide Stäbe gleich dick** *(SIA 262:2025, 5.2.6.4, Figur 39)*
 
 $$
 c_s = p_A - 2 \cdot \varnothing_A
@@ -18077,6 +18407,96 @@ $$
 
 $$
 M_{p,Rd} = \frac{b_t \cdot t^{2}}{4} \cdot f_{yd}
+$$
+
+### Normalkraft und Moment in der Fuge
+
+**Druckfestigkeit in der Fuge, mit dem schwächeren Beton** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{c,F} = 0.5 \cdot f_{cd}
+$$
+
+**Zugfestigkeit der Stäbe in der Fuge** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{s,F} = 0.8 \cdot f_{yd}
+$$
+
+**Druck in der Fuge, hier positiv**
+
+$$
+P_{Ed} = -N_{Ed}
+$$
+
+**Stäbe einer Lage im Streifen**
+
+$$
+A_{s,1} = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s}
+$$
+
+**Zug einer Lage: die gedrückte Zone reicht höchstens bis d\_s/2** *(nach Vorgabe)*
+
+$$
+Z_{Rd} = \min\left[A_{s,1} \cdot f_{s,F};\ \max\left[0;\ 0.5 \cdot d_s \cdot b \cdot f_{c,F} - P_{Ed}\right]\right]
+$$
+
+**Tiefe der gedrückten Zone, wenn alles ausgenützt ist** *(nach Vorgabe)*
+
+$$
+x_R = \frac{Z_{Rd} + P_{Ed}}{b \cdot f_{c,F}}
+$$
+
+**Moment, das die Fuge mit dieser Normalkraft trägt, um ihre Mitte** *(nach Vorgabe)*
+
+$$
+M_{Rd} = \left(Z_{Rd} + P_{Ed}\right) \cdot \frac{d - x_R}{2} + Z_{Rd} \cdot z_s
+$$
+
+### Schub in der Fuge
+
+**Stäbe beider Lagen**
+
+$$
+A_s = 2 \cdot A_{s,1}
+$$
+
+**Was die Stäbe für Moment und Normalkraft schon brauchen** *(nach Vorgabe)*
+
+$$
+Z_{Ed} = b \cdot f_{c,F} \cdot \left[d_s - \sqrt{d_s^{2} - \frac{2 \cdot \left(M_{Ed} + P_{Ed} \cdot z_s\right)}{b \cdot f_{c,F}}}\right] - P_{Ed}
+$$
+
+**Was die Fuge zusammendrückt: der Druck, und was die Stäbe noch übrig haben** *(SIA 262:2025, 4.3.4.3.2, (54), Tabelle 11)*
+
+$$
+F_c = \max\left[0;\ P_{Ed}\right] + A_s \cdot f_{s,F} - Z_{Ed}
+$$
+
+**Haftung und Reibung zusammen, höchstens was der Beton neben der Fuge trägt** *(SIA 262:2025, 4.3.4.3.2, (54), Tabelle 11)*
+
+$$
+V_{Rd} = \min\left[k_{c\tau} \cdot \tau_{cd} \cdot b \cdot x + k_{c\sigma} \cdot F_c;\ 0.30 \cdot f_{c,F} \cdot b \cdot d_v\right]
+$$
+
+### Länge der Stäbe
+
+**Lichter Abstand der Stäbe**
+
+$$
+c_s = s - \varnothing
+$$
+
+**Mit Haken am Ende: 15 Durchmesser kürzer** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+l_{b,h} = \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right]
+$$
+
+**Der Stahl könnte hier fliessen: der Stoss hält mehr als seine Fliessgrenze** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+\sigma_{sd} = 1.2 \cdot f_{yd}
 $$
 
 ### Fundament
@@ -19569,6 +19989,26 @@ $$
 | Querkraft am Fuss | GZT | $V_{Rd} = 60.0\,\mathrm{kN}$ | $V_{Ed} = 30.0\,\mathrm{kN}$ | $2.00$ |
 | Kehlnähte am Fuss | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 870\,\mathrm{N}/\mathrm{mm}$ | $1.69$ |
 
+### Wand auf Fundament
+
+**Angaben zur Verbindung**
+
+$$
+b = 1000\,\mathrm{mm} \qquad d = 250\,\mathrm{mm} \qquad H = 500\,\mathrm{mm} \qquad \varnothing = 12\,\mathrm{mm} \qquad s = 150\,\mathrm{mm} \qquad l_u = 300\,\mathrm{mm} \qquad l_o = 650\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $-150.0$ | $60.0$ | $35.00$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Normalkraft und Moment in der Fuge | GZT | $M_{Rd} = 65.1\,\mathrm{kNm}$ | $M_{Ed} = 35.0\,\mathrm{kNm}$ | $1.86$ |
+| Schub in der Fuge | GZT | $V_{Rd} = 356.8\,\mathrm{kN}$ | $V_{Ed} = 60.0\,\mathrm{kN}$ | $5.95$ |
+| Länge der Stäbe | GZT | $l_o = 650\,\mathrm{mm}$ | $l_{sd} = 522\,\mathrm{mm}$ | $1.24$ |
+
 ### Fundament Stütze
 
 **Angaben zum Fundament**
@@ -20557,6 +20997,17 @@ Alle geführten Nachweise sind erfüllt.
 | Lichter Abstand der Anker zu den Stäben im Fundament | $s_A$ | $0$ | mm | Vorgabe |
 | Dicke der Fussplatte | $t$ | $30$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |
+| Durchmesser der Stäbe durch die Fuge | $\varnothing$ | $12$ | mm | Vorgabe |
+| Höhe des Betons unter der Fuge | $H$ | $500$ | mm | Vorgabe |
+| Breite des Streifens, für den die Kräfte gelten | $b$ | $1000$ | mm | Vorgabe |
+| Überdeckung der Stäbe zur Seite | $c$ | $35$ | mm | Vorgabe |
+| Dicke der Fuge, in der Richtung von V | $d$ | $250$ | mm | Vorgabe |
+| Länge der Stäbe über der Fuge | $l_o$ | $650$ | mm | Vorgabe |
+| Länge der Stäbe unter der Fuge | $l_u$ | $300$ | mm | Vorgabe |
+| Erfüllungsgrad Normalkraft und Moment in der Fuge – GZT | $\alpha_{MN,\text{GZT}}$ | $1.86$ |  | berechnet |
+| Erfüllungsgrad Schub in der Fuge – GZT | $\alpha_{V,\text{GZT}}$ | $5.95$ |  | berechnet |
+| Erfüllungsgrad Länge der Stäbe – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | berechnet |
+| Abstand der Stäbe von Achse zu Achse | $s$ | $150$ | mm | Vorgabe |
 | Abstand untereinander, längs der Faser | $a_1$ | $85$ | mm | Vorgabe |
 | Abstand der Reihen quer zur Faser | $a_2$ | $50$ | mm | Vorgabe |
 | Von der vordersten Spalte bis zum Hirnholz | $a_3$ | $85$ | mm | Vorgabe |

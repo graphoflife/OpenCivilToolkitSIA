@@ -240,6 +240,10 @@ def beispiel() -> Projekt:
     # Seite -- grün; am knappsten ist die Länge der Anker im Beton.
     mast = projekt.verbindung(T("Eingespannte Stütze"), art="einspannung")
     mast.kombination("GZT", N=-300.0, V=30.0, M=40.0)
+    # Und eine Wand auf ihrem Fundament: ein Meter der Fuge mit Anschlussbewehrung -- grün;
+    # am knappsten ist die Länge der Stäbe.
+    wand = projekt.verbindung(T("Wand auf Fundament"), art="bewehrungsanschluss")
+    wand.kombination("GZT", N=-150.0, V=60.0, M=35.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

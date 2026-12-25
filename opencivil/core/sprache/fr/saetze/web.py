@@ -552,7 +552,7 @@ SAETZE: Dict[str, str] = {
             "À la face arrière, [Erddruck:le] horizontale, caractéristique, en kN/m² ; plus "
             "claire, la part due à [Auflast:le] variable."),
     "Unbewehrter Beton, die Betonierfugen: {flaeche}.":
-        "[Beton:Sg] non armé, joint de bétonnage {flaeche}.",
+        "[Beton:Sg] non armé, [Betonierfuge:sg] {flaeche}.",
     "γ {gamma:.2f} · ψ₀ {psi_0:.2f} · ψ₁ {psi_1:.2f} · ψ₂ {psi_2:.2f}":
         "γ {gamma:.2f} · ψ₀ {psi_0:.2f} · ψ₁ {psi_1:.2f} · ψ₂ {psi_2:.2f}",
     "γ {sup:.2f} oder {inf:.2f}": "γ {sup:.2f} ou {inf:.2f}",
@@ -621,4 +621,6 @@ SAETZE: Dict[str, str] = {
             " {F} par [Ankerschraube:sg]."),
     "Hervorgehoben sind die Streifen, die unter den Flanschen drücken: jeder trägt {C}.":
         "En évidence, les bandes qui appuient sous [Flansch:les] : chacune porte {C}.",
+    "Durch die Fuge gehen im Streifen {A}, auf alle Lagen zusammen.":
+        "Dans la bande, {A} traversent le joint, toutes nappes confondues.",
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: ae6d6274d128
+erzeugt: 92171ca1bc12
 art: modul
 tags: [modul]
 ---
@@ -73,6 +73,7 @@ c_d (105) und l_bd (108), je mit ihrer Zeile. Zurück kommt l_bd.
 
 - [[opencivil.fundament.ausbildung]]
 - [[opencivil.verbindungen.mittel.anker]]
+- [[opencivil.verbindungen.nachweise_fuge]]
 
 ## Formeln aus diesem Modul
 

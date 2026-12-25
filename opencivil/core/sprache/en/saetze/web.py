@@ -545,7 +545,7 @@ SAETZE: Dict[str, str] = {
             "At the rear face the horizontal [Erddruck:sg], characteristic, in kN/m²; lighter, the"
             " part from the variable [Auflast:sg]."),
     "Unbewehrter Beton, die Betonierfugen: {flaeche}.":
-        "Unreinforced [Beton:sg], construction joints: {flaeche}.",
+        "Unreinforced [Beton:sg], [Betonierfuge:pl]: {flaeche}.",
     "γ {gamma:.2f} · ψ₀ {psi_0:.2f} · ψ₁ {psi_1:.2f} · ψ₂ {psi_2:.2f}":
         "γ {gamma:.2f} · ψ₀ {psi_0:.2f} · ψ₁ {psi_1:.2f} · ψ₂ {psi_2:.2f}",
     "γ {sup:.2f} oder {inf:.2f}": "γ {sup:.2f} or {inf:.2f}",
@@ -612,4 +612,6 @@ SAETZE: Dict[str, str] = {
             "[Ankerschraube:sg]."),
     "Hervorgehoben sind die Streifen, die unter den Flanschen drücken: jeder trägt {C}.":
         "Highlighted are the strips that press under the [Flansch:pl]: each carries {C}.",
+    "Durch die Fuge gehen im Streifen {A}, auf alle Lagen zusammen.":
+        "Through the joint go {A} in the strip, all layers together.",
 }

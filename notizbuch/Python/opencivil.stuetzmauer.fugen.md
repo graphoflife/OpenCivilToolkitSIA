@@ -1,5 +1,5 @@
 ---
-erzeugt: db37b23f8972
+erzeugt: 2497a77cf57e
 art: modul
 tags: [modul]
 ---
@@ -178,4 +178,7 @@ Wo der Schub seinem Widerstand am nächsten kommt, auf der gedrückten Breite d 
 - [[opencivil.stuetzmauer.hilfe]]
 - [[opencivil.stuetzmauer.kraefte]]
 - [[opencivil.stuetzmauer.unbewehrt]]
+- [[opencivil.verbindungen.arten.fuge]]
+- [[opencivil.verbindungen.fuge]]
+- [[opencivil.verbindungen.nachweise_fuge]]
 - [[opencivil.web.stuetzmauerdaten]]

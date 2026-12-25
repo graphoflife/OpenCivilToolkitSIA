@@ -2243,8 +2243,6 @@ SAETZE: Dict[str, str] = {
         "Forza per lunghezza su [Flansch:un], dovuta [Moment:al]",
     "Lichter Abstand der Anker zu den Stäben im Fundament":
         "Distanza libera [Ankerschraube:dei] dalle barre [Fundament:nel]",
-    "Lichter Abstand der Stösse, der Stab des Fundaments gleich dick":
-        "Distanza libera tra le sovrapposizioni, la barra [Fundament:del] dello stesso diametro",
     "Länge der Anker im Beton": "Lunghezza [Ankerschraube:dei] [Beton:nel]",
     "Länge der Anker im Beton, gerade": "Lunghezza [Ankerschraube:dei] [Beton:nel], diritta",
     "Länge im Beton": "Lunghezza [Beton:nel]",
@@ -2401,4 +2399,204 @@ SAETZE: Dict[str, str] = {
             "per un prodotto. La sua [Widerstand:sg] vale per acciaio e [Beton:sg] insieme e "
             "dipende da distanze e [Rand:pl]"),
     "Anker|fuss": "[Ankerschraube:Pl]",
+    "1000 mm: dann sind N, V und M Werte je Meter": "1000 mm: N, V e M sono allora valori al metro",
+    "Abstand der Stäbe von Achse zu Achse": "Distanza tra le barre, da centro a centro",
+    "Am Ende abgebogen: das spart 15 Durchmesser Länge":
+        "Piegate all’estremità: si risparmia una lunghezza di 15 diametri",
+    "An beiden Seiten": "Sui due lati",
+    (
+        "Beton {oben} auf {unten}, die Fuge {d:.0f} mm dick. N, V und M gelten für einen Streifen "
+        "von {b:.0f} mm, N in der Mitte der Dicke."):
+        (
+            "[Beton:Sg] {oben} su {unten}, giunto spesso {d:.0f} mm. N, V e M valgono per una "
+            "striscia di {b:.0f} mm, N a metà dello spessore."),
+    "Beton, der an älteren Beton betoniert ist": "[Beton:Sg] gettato contro [Beton:sg] più vecchio",
+    "Beton–Beton": "[Beton:Sg]–[Beton:sg]",
+    "Breite des Streifens, für den die Kräfte gelten":
+        "Larghezza della striscia per cui valgono le forze",
+    "Der Stahl könnte hier fliessen: der Stoss hält mehr als seine Fliessgrenze":
+        (
+            "Qui l’acciaio potrebbe snervarsi: la sovrapposizione regge più del suo "
+            "[Fliessgrenze:sg]"),
+    "Der Zug ist grösser, als die Stäbe tragen.": "La trazione supera quanto portano le barre.",
+    "Der Zug öffnet die Fuge: keine Haftung": "La trazione apre il giunto: nessuna adesione",
+    "Dicke der Fuge, in der Richtung von V": "Spessore del giunto, nella direzione di V",
+    "Die Bauteile neben der Fuge, auch ihre Querkraft.":
+        "Gli elementi accanto al giunto, compresa la loro [Querkraft:sg].",
+    "Die Bewehrung über der Fuge ist gleich dick, gleich verteilt und liegt an den Stäben an.":
+        (
+            "[Bewehrung:Il] sopra il giunto ha lo stesso diametro, la stessa distribuzione e tocca"
+            " le barre."),
+    "Die Fuge haftet auf der ganzen Dicke": "Il giunto aderisce su tutto lo spessore",
+    "Die Fuge ist offen: Nur die Stäbe halten.": "Il giunto è aperto: reggono solo le barre.",
+    "Die Fuge trägt schon Normalkraft und Moment nicht: für V bleibt nichts.":
+        "Il giunto non porta già [Normalkraft:il] e [Moment:il]: per V non resta nulla.",
+    "Die Fuge von oben, ein Streifen b": "Il giunto dall’alto, una striscia b",
+    "Die Oberfläche des älteren Betons ist {flaeche}, dazu sauber und feucht ({stelle}).":
+        (
+            "La superficie del [Beton:sg] più vecchio è {flaeche}, inoltre pulita e umida "
+            "({stelle})."),
+    (
+        "Die Querbewehrung am Stoss ({stelle}), und wie der untere Beton den Zug der Stäbe "
+        "weiterträgt."):
+        (
+            "[Bewehrung:Il] trasversale alla sovrapposizione ({stelle}), e come il [Beton:sg] "
+            "inferiore trasmette la trazione delle barre."),
+    "Die Stäbe gehen durch den ganzen unteren Beton: l_u muss weniger als {bis:.0f} mm sein.":
+        (
+            "Le barre attraversano tutto il [Beton:sg] inferiore: l_u deve essere inferiore a "
+            "{bis:.0f} mm."),
+    "Die Stäbe haben in der Dicke keinen Platz: d muss mehr als {ab:.0f} mm sein.":
+        "Le barre non trovano posto nello spessore: d deve superare {ab:.0f} mm.",
+    (
+        "Die Stäbe stehen quer zur Fuge und haben guten Verbund. Verankert wird ihre Fliessgrenze,"
+        " nicht nur die Kraft, die wirkt."):
+        (
+            "Le barre sono perpendicolari al giunto e hanno una buona [Verbund:sg]. Si ancora il "
+            "loro [Fliessgrenze:sg], non solo la forza che agisce."),
+    "Die Stäbe stehen zu dicht: s muss mehr als {ab:.0f} mm sein.":
+        "Le barre sono troppo fitte: s deve superare {ab:.0f} mm.",
+    "Die ganze Fuge drückt.": "Tutto il giunto è compresso.",
+    "Druck gegen Widerstand der Fuge": "Compressione contro [Widerstand:sg] del giunto",
+    "Druckfestigkeit in der Fuge, mit dem schwächeren Beton":
+        "[Druckfestigkeit:Sg] nel giunto, con il [Beton:sg] più debole",
+    "Durch die Fuge gehen keine Stäbe.": "Nessuna barra attraversa il giunto.",
+    "Durchmesser der Stäbe durch die Fuge": "Diametro delle barre attraverso il giunto",
+    "Ein Moment in der Fuge: dafür gibt es den Bewehrungsanschluss.":
+        "Un [Moment:sg] nel giunto: per questo c’è il collegamento con [Anschlussbewehrung:sg].",
+    (
+        "Eine Fuge unter Schub, durch Haftung und Reibung, mit Stäben quer durch sie oder ohne: "
+        "für Querkraft, Druck und Zug"):
+        (
+            "Un giunto soggetto a [Schub:sg], per adesione e attrito, con o senza barre "
+            "trasversali: per [Querkraft:sg], compressione e trazione"),
+    "Eine Lage in der Mitte der Dicke": "Uno strato a metà dello spessore",
+    (
+        "Eine Wand auf ihrem Fundament: Stäbe, die unten verankert sind und oben mit der Bewehrung"
+        " übergreifen, für Druck, Zug, Querkraft und Moment"):
+        (
+            "Una [Wand:sg] sulla sua [Fundament:sg]: barre ancorate in basso e sovrapposte in alto"
+            " [Bewehrung:al], per compressione, trazione, [Querkraft:sg] e [Moment:sg]"),
+    "Ende unten": "Estremità inferiore",
+    "Etwa die Dicke des Fundaments": "Per esempio lo spessore [Fundament:del]",
+    "Fuge": "Giunto",
+    "Gedrückte Breite: nur dort haftet die Fuge": "Larghezza compressa: il giunto aderisce solo lì",
+    "Gerade": "Diritta",
+    "Haftung und Reibung zusammen, höchstens was der Beton neben der Fuge trägt":
+        "Adesione e attrito insieme, al massimo quanto porta [Beton:il] accanto al giunto",
+    "Höhe des Betons unter der Fuge": "Altezza [Beton:del] sotto il giunto",
+    "Höhe des unteren Betons": "Altezza del [Beton:sg] inferiore",
+    "Lichter Abstand der Stösse, beide Stäbe gleich dick":
+        "Distanza libera tra le sovrapposizioni, le due barre dello stesso diametro",
+    "Länge der Stäbe": "Lunghezza delle barre",
+    "Länge der Stäbe unter der Fuge": "Lunghezza delle barre sotto il giunto",
+    "Länge der Stäbe über der Fuge": "Lunghezza delle barre sopra il giunto",
+    "Länge oben": "Lunghezza in alto",
+    "Länge unten": "Lunghezza in basso",
+    "Mit Haken": "Con uncino",
+    "Mit Haken am Ende: 15 Durchmesser kürzer": "Con un uncino all’estremità: 15 diametri in meno",
+    "Moment gegen Widerstand der Fuge": "[Moment:Sg] contro [Widerstand:sg] del giunto",
+    "Moment, das die Fuge mit dieser Normalkraft trägt, um ihre Mitte":
+        "[Moment:Sg] che il giunto porta con questo [Normalkraft:sg], attorno al suo centro",
+    "Nichts drückt die Fuge zusammen: weder Haftung noch Reibung.":
+        "Nulla comprime il giunto: né adesione né attrito.",
+    "Normalkraft und Moment in der Fuge": "[Normalkraft:Sg] e [Moment:sg] nel giunto",
+    "Nötige Länge gegen Länge der Stäbe": "Lunghezza necessaria contro lunghezza delle barre",
+    "Oberfläche": "Superficie",
+    "Ohne": "Senza",
+    "Ohne Haken: die ganze Länge muss gerade Platz haben":
+        "Senza uncino: tutta la lunghezza deve starci diritta",
+    "Sauber und feucht": "Pulita e umida",
+    "Schnitt durch die Fuge": "[Schnitt:Sg] attraverso il giunto",
+    "Schon der Druck allein ist zu gross für die Fuge.":
+        "Già la sola compressione è troppo grande per il giunto.",
+    "Schwinden und Temperatur, die Rissbreite und ob die Fuge dicht ist.":
+        "[Schwinden:Sg] e temperatura, [Rissbreite:il] e la tenuta stagna del giunto.",
+    "Senkrecht ab der Fuge, ohne das abgebogene Stück":
+        "Perpendicolarmente dal giunto, senza la parte piegata",
+    "Stahl könnte fliessen": "L’acciaio potrebbe snervarsi",
+    "Stosslänge mit der Bewehrung über der Fuge":
+        "Lunghezza di sovrapposizione con [Bewehrung:il] sopra il giunto",
+    "Stäbe beider Lagen": "Barre dei due strati",
+    "Stäbe durch die Fuge": "Barre attraverso il giunto",
+    "Stäbe einer Lage im Streifen": "Barre di uno strato nella striscia",
+    "Unfallgefahr": "Pericolo di infortunio",
+    "Was die Fuge auf Druck trägt": "Quanto porta il giunto a compressione",
+    "Was die Fuge zusammendrückt: der Druck, und was die Stäbe noch übrig haben":
+        "Ciò che comprime il giunto: la compressione, e quanto resta alle barre",
+    "Was die Stäbe für Moment und Normalkraft schon brauchen":
+        "Quanto serve già alle barre per [Moment:sg] e [Normalkraft:sg]",
+    "Was die Stäbe für den Zug schon brauchen": "Quanto serve già alle barre per la trazione",
+    "Was eine Lage zieht": "Quanto può tirare uno strato",
+    "Zug der stärker belasteten Lage: in der Fuge drückt nichts mehr":
+        "Trazione dello strato più sollecitato: nel giunto non c’è più nulla di compresso",
+    "Zug gegen Widerstand der Stäbe": "Trazione contro [Widerstand:sg] delle barre",
+    "Zug öffnet die Fuge: ohne Stäbe hält ihn nichts.":
+        "La trazione apre il giunto: senza barre nulla la regge.",
+    "Zugfestigkeit der Stäbe in der Fuge": "[Zugfestigkeit:Sg] delle barre nel giunto",
+    "Zwei Lagen, je eine an jeder Seite, beide gleich": "Due strati, uno per lato, uguali",
+    (
+        "aus dem Fundament ragende Stäbe brauchen auf der Baustelle einen Schutz, etwa Haken oder "
+        "Kappen"):
+        (
+            "le barre che sporgono [Fundament:dal] vanno protette in cantiere, per esempio con "
+            "uncini o cappucci"),
+    "dann halten nur Haftung und Druck. Das bricht ohne Vorwarnung: nur für kleine Kräfte":
+        (
+            "allora reggono solo l’adesione e la compressione. Cede senza preavviso: solo per "
+            "forze piccole"),
+    (
+        "das Moment um die Mitte der Dicke; sein Vorzeichen spielt keine Rolle, weil beide Lagen "
+        "gleich sind"):
+        (
+            "[Moment:il] attorno a metà dello spessore; il suo segno non conta, perché i due "
+            "strati sono uguali"),
+    "davon geht jede Stufe aus. Schlämme oder Staub in der Fuge, und sie hält weniger":
+        "ogni livello lo presuppone. Con lattime o polvere nel giunto, regge meno",
+    (
+        "die Kraft quer zur Fuge, Druck ist negativ. Druck hilft der Reibung: es braucht auch die "
+        "Kombination mit dem kleinsten"):
+        (
+            "la forza perpendicolare al giunto, la compressione è negativa. La compressione aiuta "
+            "l’attrito: serve anche la combinazione con la più piccola"),
+    "die Kräfte gelten für diese Breite. Mit 1000 mm sind es Kräfte je Meter":
+        "le forze valgono per questa larghezza. Con 1000 mm sono forze al metro",
+    "dort übergreifen sie mit der Bewehrung der Wand: gerade, gleich dick und gleich verteilt":
+        (
+            "lì si sovrappongono [Bewehrung:al] [Wand:del]: diritte, con lo stesso diametro e la "
+            "stessa distribuzione"),
+    "ein Haken spart 15 Durchmesser Länge, kürzer als 10 wird es nie":
+        "un uncino fa risparmiare una lunghezza di 15 diametri, ma non si scende mai sotto 10",
+    (
+        "glatt heisst: abgezogen und nicht weiter behandelt. Als rau zählt sie erst mit Erhebungen"
+        " von mindestens 6 mm auf höchstens 40 mm Länge"):
+        (
+            "liscia significa: staggiata e non trattata. Conta come ruvida solo con asperità di "
+            "almeno 6 mm su una lunghezza di al massimo 40 mm"),
+    "in der Fuge zählt der schwächere, und nur mit der Hälfte seiner Druckfestigkeit":
+        "nel giunto conta il più debole, e solo con metà della sua [Druckfestigkeit:sg]",
+    "je Kombination die Bemessungswerte für einen Streifen":
+        "per ogni combinazione [Bemessungswert:i] per una striscia",
+    "unter der Fuge": "sotto il giunto",
+    "über der Fuge": "sopra il giunto",
+    (
+        "ja, wo sich im Tragwerk ein Fliessgelenk bilden darf oder man es nicht ausschliessen "
+        "kann: der Stoss muss dann das 1.2-Fache halten"):
+        (
+            "sì, dove la [Tragwerk:sg] può deformarsi plasticamente o non lo si può escludere: la "
+            "sovrapposizione deve allora reggere il 20 % in più"),
+    "Tiefe der gedrückten Zone, wenn alles ausgenützt ist":
+        "[Druckzonenhöhe:Sg] quando tutto è sfruttato",
+    "Zug einer Lage: die gedrückte Zone reicht höchstens bis d_s/2":
+        "Trazione di uno strato: la compressione arriva al massimo a d_s/2",
+    "Überdeckung der Stäbe zur Seite": "[Betonüberdeckung:Sg] laterale delle barre",
+    "die Kraft in der Fuge; ihr Vorzeichen spielt keine Rolle":
+        "la forza lungo il giunto; il suo segno non conta",
+    (
+        "sie halten die Fuge zusammen: je mehr sie drücken, desto mehr Reibung. Sie zählen mit dem"
+        " 0.8-Fachen ihrer Fliessgrenze"):
+        (
+            "tengono insieme il giunto: più premono, più c’è attrito. Contano con l’80 % del loro "
+            "[Fliessgrenze:sg]"),
+    "Bewehrungs­anschluss": "Collegamento con [Anschlussbewehrung:sg]",
 }

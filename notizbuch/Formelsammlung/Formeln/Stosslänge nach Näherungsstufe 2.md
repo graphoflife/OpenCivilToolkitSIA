@@ -1,5 +1,5 @@
 ---
-erzeugt: 66d3fa1cb133
+erzeugt: 0cada31b395a
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 5.2.6.6"
@@ -34,11 +34,12 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.anker#stoss_schreiben|stoss_schreiben]]
+- [[opencivil.verbindungen.mittel.anker#stosslaenge_schreiben|stosslaenge_schreiben]]
 
 ## Themen
 
 - [[Anker auf Zug]]
+- [[Länge der Stäbe]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

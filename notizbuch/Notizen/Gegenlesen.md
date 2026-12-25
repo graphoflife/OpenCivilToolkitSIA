@@ -397,3 +397,10 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       enfoncement, schiacciamento. «Ausklinkung» ist im Lexikon die des
       Stahlträgers (grugeage, scantonatura): im Holzbau sagt man eher
       entaille und intaglio
+
+- [ ] Fürs Gegenlesen, aus der Betonierfuge: «Betonierfuge» en construction
+      joint, fr joint de bétonnage (auch reprise de bétonnage), it giunto di
+      ripresa (auch ripresa di getto); «Anschlussbewehrung» starter bars,
+      armature en attente, armatura di ripresa; «Fliessgelenk» ist umschrieben,
+      weil hinge und cerniera im Lexikon das Gelenk eines Trägers sind;
+      «Haftung» adhesion, adhésion, adesione, neben dem Verbund der Stäbe

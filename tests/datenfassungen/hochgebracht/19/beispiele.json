@@ -1,5 +1,5 @@
 {
-  "datenfassung": 31,
+  "datenfassung": 32,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2387,6 +2387,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
@@ -2691,6 +2692,33 @@
             "N_A": 50.0,
             "datenblatt": ""
           },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -2723,6 +2751,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
@@ -3027,6 +3056,33 @@
             "N_A": 50.0,
             "datenblatt": ""
           },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -3059,6 +3115,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
@@ -3362,6 +3419,33 @@
             "s_A": 0.0,
             "N_A": 50.0,
             "datenblatt": ""
+          },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
           },
           "beschreibung": "",
           "kombinationen": [
@@ -14645,6 +14729,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "traegersteg",
@@ -14949,6 +15034,33 @@
             "N_A": 50.0,
             "datenblatt": ""
           },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -14989,6 +15101,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
@@ -15293,6 +15406,33 @@
             "N_A": 50.0,
             "datenblatt": ""
           },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -15325,6 +15465,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzensteg",
@@ -15629,6 +15770,33 @@
             "N_A": 50.0,
             "datenblatt": ""
           },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -15661,6 +15829,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
@@ -15965,6 +16134,33 @@
             "N_A": 50.0,
             "datenblatt": ""
           },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -15997,6 +16193,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
@@ -16301,6 +16498,33 @@
             "N_A": 50.0,
             "datenblatt": ""
           },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -16333,6 +16557,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
@@ -16637,6 +16862,33 @@
             "N_A": 50.0,
             "datenblatt": ""
           },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -16669,6 +16921,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
@@ -16973,6 +17226,33 @@
             "N_A": 50.0,
             "datenblatt": ""
           },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -17005,6 +17285,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
@@ -17309,6 +17590,33 @@
             "N_A": 50.0,
             "datenblatt": ""
           },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -17341,6 +17649,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
@@ -17645,6 +17954,33 @@
             "N_A": 50.0,
             "datenblatt": ""
           },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -17685,6 +18021,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
@@ -17989,6 +18326,33 @@
             "N_A": 50.0,
             "datenblatt": ""
           },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -18021,6 +18385,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
@@ -18325,6 +18690,33 @@
             "N_A": 50.0,
             "datenblatt": ""
           },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -18357,6 +18749,7 @@
           "holz_2": "",
           "stahl_stuetze": "",
           "beton": "",
+          "beton_2": "",
           "betonstahl": "",
           "fahnenblech": {
             "anschluss": "stuetzenflansch",
@@ -18660,6 +19053,33 @@
             "s_A": 0.0,
             "N_A": 50.0,
             "datenblatt": ""
+          },
+          "betonierfuge": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 450.0,
+            "l_o": 450.0,
+            "ende": "gerade",
+            "bewehrt": true
+          },
+          "bewehrungsanschluss": {
+            "b": 1000.0,
+            "d": 250.0,
+            "flaeche": "glatt",
+            "lage": "beidseits",
+            "D": 12.0,
+            "s": 150.0,
+            "c": 35.0,
+            "l_u": 300.0,
+            "l_o": 650.0,
+            "ende": "haken",
+            "H": 500.0,
+            "plastisch": true
           },
           "beschreibung": "",
           "kombinationen": [

@@ -109,6 +109,23 @@ AUSKLINKUNG = {
     ],
 }
 
+#: Die beiden Betone und die Fläche dazwischen.
+FUGE = [
+    [T("Oberfläche"), T("glatt heisst: abgezogen und nicht weiter behandelt. Als rau zählt sie erst mit "
+                        "Erhebungen von mindestens 6 mm auf höchstens 40 mm Länge")],
+    [T("Sauber und feucht"), T("davon geht jede Stufe aus. Schlämme oder Staub in der Fuge, und sie "
+                               "hält weniger")],
+    [T("Streifen"), T("die Kräfte gelten für diese Breite. Mit 1000 mm sind es Kräfte je Meter")],
+    [T("Beton"), T("in der Fuge zählt der schwächere, und nur mit der Hälfte seiner Druckfestigkeit")],
+]
+
+#: Was für die Stäbe in jeder Fuge gilt.
+FUGENSTAEBE = [
+    [T("Wozu"), T("sie halten die Fuge zusammen: je mehr sie drücken, desto mehr Reibung. Sie zählen mit "
+                  "dem 0.8-Fachen ihrer Fliessgrenze")],
+    [T("Ende unten"), T("ein Haken spart 15 Durchmesser Länge, kürzer als 10 wird es nie")],
+]
+
 HILFE: Dict[str, Dict[str, dict]] = {
     "fahnenblech": {
         "bauteile": {
@@ -566,6 +583,48 @@ HILFE: Dict[str, Dict[str, dict]] = {
                         "Zug in den Ankern: es braucht auch diese Kombination")],
                 ["M", T("das Moment um die starke Achse; sein Vorzeichen spielt keine Rolle, weil auf "
                         "beiden Seiten gleich viele Anker stehen")],
+            ],
+        },
+    },
+    "betonierfuge": {
+        "fuge": {"zeilen": FUGE},
+        "staebe": {
+            "zeilen": [
+                *FUGENSTAEBE,
+                [T("Ohne"), T("dann halten nur Haftung und Druck. Das bricht ohne Vorwarnung: nur für kleine "
+                              "Kräfte")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte für einen Streifen")],
+                ["V", T("die Kraft in der Fuge; ihr Vorzeichen spielt keine Rolle")],
+                ["N", T("die Kraft quer zur Fuge, Druck ist negativ. Druck hilft der Reibung: es braucht auch die "
+                        "Kombination mit dem kleinsten")],
+            ],
+        },
+    },
+    "bewehrungsanschluss": {
+        "fuge": {"zeilen": FUGE},
+        "staebe": {
+            "zeilen": [
+                *FUGENSTAEBE,
+                [T("Länge oben"), T("dort übergreifen sie mit der Bewehrung der Wand: gerade, gleich dick und "
+                                    "gleich verteilt")],
+                [T("Stahl könnte fliessen"), T("ja, wo sich im Tragwerk ein Fliessgelenk bilden darf oder man es "
+                                               "nicht ausschliessen kann: der Stoss muss dann das 1.2-Fache halten")],
+                [T("Unfallgefahr"), T("aus dem Fundament ragende Stäbe brauchen auf der Baustelle einen Schutz, etwa "
+                                      "Haken oder Kappen")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte für einen Streifen")],
+                ["V", T("die Kraft in der Fuge; ihr Vorzeichen spielt keine Rolle")],
+                ["N", T("die Kraft quer zur Fuge, Druck ist negativ. Druck hilft der Reibung: es braucht auch die "
+                        "Kombination mit dem kleinsten")],
+                ["M", T("das Moment um die Mitte der Dicke; sein Vorzeichen spielt keine Rolle, weil beide Lagen "
+                        "gleich sind")],
             ],
         },
     },

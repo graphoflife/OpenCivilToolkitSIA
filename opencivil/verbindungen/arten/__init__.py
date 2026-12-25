@@ -16,6 +16,8 @@ from typing import Dict, List, Type
 from opencivil.core.sprache import T, beschriftung
 from opencivil.core.wahl import Wahl
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
+from opencivil.verbindungen.arten.betonierfuge import Betonierfuge
+from opencivil.verbindungen.arten.bewehrungsanschluss import Bewehrungsanschluss
 from opencivil.verbindungen.arten.einspannung import Eingespannt
 from opencivil.verbindungen.arten.fahnenblech import Fahnenblech
 from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
@@ -38,6 +40,7 @@ class Paarung(Wahl):
     STAHL_HOLZ = ("stahl_holz", T("Stahl–Holz"), T("Ein Holz an Blechen aus Stahl"))
     HOLZ_HOLZ = ("holz_holz", T("Holz–Holz"), T("Zwei Hölzer, ohne Bleche dazwischen"))
     STAHL_BETON = ("stahl_beton", T("Stahl–Beton"), T("Ein Bauteil aus Stahl auf oder an Beton"))
+    BETON_BETON = ("beton_beton", T("Beton–Beton"), T("Beton, der an älteren Beton betoniert ist"))
 
     @property
     def arten(self) -> "List[Verbindungsart]":
@@ -86,6 +89,12 @@ class Verbindungsart(Wahl):
     EINSPANNUNG = ("einspannung", beschriftung(T("Eingespannter Stützenfuss")),
                    T("Biegesteif: eine Fussplatte auf Mörtel, mit Ankern auf beiden Seiten der Stütze, "
                      "für Druck, Zug, Querkraft und Moment"))
+    BETONIERFUGE = ("betonierfuge", beschriftung(T("Betonierfuge")),
+                    T("Eine Fuge unter Schub, durch Haftung und Reibung, mit Stäben quer durch sie oder "
+                      "ohne: für Querkraft, Druck und Zug"))
+    BEWEHRUNGSANSCHLUSS = ("bewehrungsanschluss", beschriftung(T("Bewehrungs­anschluss")),
+                           T("Eine Wand auf ihrem Fundament: Stäbe, die unten verankert sind und oben mit der "
+                             "Bewehrung übergreifen, für Druck, Zug, Querkraft und Moment"))
 
     @property
     def paarung(self) -> Paarung:
@@ -101,7 +110,9 @@ class Verbindungsart(Wahl):
                 Verbindungsart.HOLZAUFLAGER: Paarung.HOLZ_HOLZ,
                 Verbindungsart.VERSATZ: Paarung.HOLZ_HOLZ,
                 Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON,
-                Verbindungsart.EINSPANNUNG: Paarung.STAHL_BETON}[self]
+                Verbindungsart.EINSPANNUNG: Paarung.STAHL_BETON,
+                Verbindungsart.BETONIERFUGE: Paarung.BETON_BETON,
+                Verbindungsart.BEWEHRUNGSANSCHLUSS: Paarung.BETON_BETON}[self]
 
 
 #: Je Art ihre Klasse im Rechenwerk.
@@ -117,4 +128,6 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.HOLZAUFLAGER: Holzauflager,
                                                  Verbindungsart.VERSATZ: Strebenversatz,
                                                  Verbindungsart.STUETZENFUSS: Stuetzenfuss,
-                                                 Verbindungsart.EINSPANNUNG: Eingespannt}
+                                                 Verbindungsart.EINSPANNUNG: Eingespannt,
+                                                 Verbindungsart.BETONIERFUGE: Betonierfuge,
+                                                 Verbindungsart.BEWEHRUNGSANSCHLUSS: Bewehrungsanschluss}

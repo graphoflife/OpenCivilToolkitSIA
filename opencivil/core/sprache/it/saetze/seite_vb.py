@@ -125,4 +125,20 @@ SAETZE: Dict[str, str] = {
     "Im Beton": "[Beton:Nel]",
     "Wie die Anker ihren Zug an den Beton abgeben":
         "Come [Ankerschraube:i] trasmettono la loro trazione [Beton:al]",
+    "Beton oben": "[Beton:Sg] superiore",
+    "Beton unten": "[Beton:Sg] inferiore",
+    "Der Betonstahl der Stäbe durch die Fuge": "[Betonstahl:Il] delle barre attraverso il giunto",
+    "Der neuere Beton, über der Fuge": "Il [Beton:sg] più recente, sopra il giunto",
+    "Der ältere Beton, unter der Fuge": "Il [Beton:sg] più vecchio, sotto il giunto",
+    "Ob Stäbe quer durch die Fuge gehen": "Se delle barre attraversano il giunto",
+    "Wie die Stäbe unter der Fuge enden": "Come terminano le barre sotto il giunto",
+    "Wie rau der ältere Beton ist, wenn der neuere dazukommt":
+        "Quanto è ruvido il [Beton:sg] più vecchio quando si getta il nuovo",
+    "Wo die Stäbe in der Dicke stehen": "Dove si trovano le barre nello spessore",
+    "Wo in der Dicke": "Dove nello spessore",
+    "keine|fugenstaebe": "nessuna",
+    "Ob sich an der Fuge ein Fliessgelenk bilden kann: dann muss der Stoss mehr halten":
+        (
+            "Se al giunto l’acciaio può deformarsi plasticamente: la sovrapposizione deve allora "
+            "reggere di più"),
 }

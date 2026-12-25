@@ -1,5 +1,5 @@
 ---
-erzeugt: 4492537d8cc6
+erzeugt: 3beb1d299a61
 art: modul
 tags: [modul]
 ---
@@ -433,6 +433,16 @@ def einspannung(roh: Any) -> Tuple[Any, List[str]]
 Der Uebergang zum eingespannten Stuetzenfuss (2026-12-24): eine Verbindung
 hat einen Teil fuer ihn mehr und den Betonstahl der Anker, die einer alten
 Datei fehlen.
+
+### betonfugen
+
+```python
+def betonfugen(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu Betonierfuge und Bewehrungsanschluss (2026-12-25): eine
+Verbindung hat einen Teil fuer jede mehr und den Beton ueber der Fuge, die
+einer alten Datei fehlen.
 
 ### angegebene_datenfassung
 

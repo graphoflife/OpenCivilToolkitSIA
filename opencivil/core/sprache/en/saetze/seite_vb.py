@@ -127,4 +127,18 @@ SAETZE: Dict[str, str] = {
     "Im Beton": "In the [Beton:sg]",
     "Wie die Anker ihren Zug an den Beton abgeben":
         "How the [Ankerschraube:pl] pass their tension on to the [Beton:sg]",
+    "Beton oben": "Upper [Beton:sg]",
+    "Beton unten": "Lower [Beton:sg]",
+    "Der Betonstahl der Stäbe durch die Fuge": "The [Betonstahl:sg] of the bars through the joint",
+    "Der neuere Beton, über der Fuge": "The newer [Beton:sg], above the joint",
+    "Der ältere Beton, unter der Fuge": "The older [Beton:sg], below the joint",
+    "Ob Stäbe quer durch die Fuge gehen": "Whether bars go across the joint",
+    "Wie die Stäbe unter der Fuge enden": "How the bars end below the joint",
+    "Wie rau der ältere Beton ist, wenn der neuere dazukommt":
+        "How rough the older [Beton:sg] is when the newer one is cast",
+    "Wo die Stäbe in der Dicke stehen": "Where the bars stand in the thickness",
+    "Wo in der Dicke": "Where in the thickness",
+    "keine|fugenstaebe": "none",
+    "Ob sich an der Fuge ein Fliessgelenk bilden kann: dann muss der Stoss mehr halten":
+        "Whether the steel at the joint can deform plastically: the lap must then hold more",
 }

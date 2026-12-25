@@ -1,6 +1,6 @@
 # Beispiel
 
-690 calculations carried out, 860 values determined.
+702 calculations carried out, 871 values determined.
 
 ## Derivation
 
@@ -9635,7 +9635,7 @@ $$
 F_{t,Ed} = 25.3\,\mathrm{kN} \quad \le \quad F_{t,Rd} = 59\,\mathrm{kN}
 $$
 
-**Clear distance between the splices, the bar of the foundation equally thick** *(SIA 262:2025, 5.2.6.4, figure 39)*
+**Clear distance between the laps, both bars equally thick** *(SIA 262:2025, 5.2.6.4, figure 39)*
 
 $$
 c_s = p_A - 2 \cdot \varnothing_A = 150\,\mathrm{mm} - 2 \cdot 20\,\mathrm{mm} = 110\,\mathrm{mm}
@@ -9797,6 +9797,336 @@ $$
 
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{870\,\mathrm{N}/\mathrm{mm}} = 1.69 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Connection with starter bars: Wall on foundation
+
+**Width of the strip to which the forces apply**
+
+$$
+b = 1000\,\mathrm{mm}
+$$
+
+**Thickness of the joint, in the direction of V**
+
+$$
+d = 250\,\mathrm{mm}
+$$
+
+**Depth of the concrete below the joint**
+
+$$
+H = 500\,\mathrm{mm}
+$$
+
+**Diameter of the bars through the joint**
+
+$$
+\varnothing = 12\,\mathrm{mm}
+$$
+
+**Distance between the bars, centre to centre**
+
+$$
+s = 150\,\mathrm{mm}
+$$
+
+**Cover of the bars to the side**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Length of the bars below the joint**
+
+$$
+l_u = 300\,\mathrm{mm}
+$$
+
+**Length of the bars above the joint**
+
+$$
+l_o = 650\,\mathrm{mm}
+$$
+
+#### Shape
+
+Concrete C30/37 on C30/37, the joint 250 mm thick. N, V and M apply to a strip of 1000 mm, N at mid-thickness.
+
+> **Assumption:** The surface of the older concrete is smooth, and also clean and moist (SIA 262:2025, 4.3.4.2).
+
+> **Assumption:** The bars are perpendicular to the joint and have good bond. What is anchored is their yield strength, not only the force that acts.
+
+> **Assumption:** The reinforcement above the joint has the same diameter and spacing and touches the bars.
+
+#### Not verified
+
+The transverse reinforcement at the lap (SIA 262:2025, 5.2.6.2), and how the lower concrete carries the tension of the bars onwards.
+
+The parts next to the joint, including their shear force.
+
+Shrinkage and temperature, the crack width and whether the joint is watertight.
+
+Fatigue, earthquake and fire.
+
+### Axial force and moment in the joint
+
+#### Axial force and moment in the joint – GZT
+
+**Compressive strength in the joint, with the weaker concrete** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{c,F} = 0.5 \cdot f_{cd} = 0.5 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 10\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensile strength of the bars in the joint** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{s,F} = 0.8 \cdot f_{yd} = 0.8 \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 348\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Compression in the joint, positive here**
+
+$$
+P_{Ed} = -N_{Ed} = -\left(-150\,\mathrm{kN}\right) = 150\,\mathrm{kN}
+$$
+
+**Bars of one layer in the strip**
+
+$$
+A_{s,1} = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s} = \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} \cdot \frac{1000\,\mathrm{mm}}{150\,\mathrm{mm}} = 754\,\mathrm{mm}^{2}
+$$
+
+**Tension of one layer: the compressed zone reaches at most to d\_s/2** *(by default)*
+
+$$
+\begin{aligned}
+  Z_{Rd} &= \min\left[A_{s,1} \cdot f_{s,F};\ \max\left[0;\ 0.5 \cdot d_s \cdot b \cdot f_{c,F} - P_{Ed}\right]\right] \\
+  &= \min\left[754\,\mathrm{mm}^{2} \cdot 348\,\mathrm{N}/\mathrm{mm}^{2};\ \max\left[0;\ 0.5 \cdot 209\,\mathrm{mm} \cdot 1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2} - 150\,\mathrm{kN}\right]\right] \\
+  &= 262.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Depth of the compressed zone when everything is fully used** *(by default)*
+
+$$
+x_R = \frac{Z_{Rd} + P_{Ed}}{b \cdot f_{c,F}} = \frac{262.3\,\mathrm{kN} + 150\,\mathrm{kN}}{1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2}} = 41.2\,\mathrm{mm}
+$$
+
+**Moment the joint carries with this axial force, about its middle** *(by default)*
+
+$$
+\begin{aligned}
+  M_{Rd} &= \left(Z_{Rd} + P_{Ed}\right) \cdot \frac{d - x_R}{2} + Z_{Rd} \cdot z_s \\
+  &= \left(262.3\,\mathrm{kN} + 150\,\mathrm{kN}\right) \cdot \frac{250\,\mathrm{mm} - 41.2\,\mathrm{mm}}{2} + 262.3\,\mathrm{kN} \cdot 84\,\mathrm{mm} \\
+  &= 65.1\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Moment against resistance of the joint**
+
+$$
+M_{Ed} = 35\,\mathrm{kNm} \quad \le \quad M_{Rd} = 65.1\,\mathrm{kNm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{MN,\text{GZT}} = \frac{M_{Rd}}{M_{Ed}} = \frac{65.1\,\mathrm{kNm}}{35\,\mathrm{kNm}} = 1.86 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Shear in the joint
+
+#### Shear in the joint – GZT
+
+**Compressive strength in the joint, with the weaker concrete** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{c,F} = 0.5 \cdot f_{cd} = 0.5 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 10\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensile strength of the bars in the joint** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{s,F} = 0.8 \cdot f_{yd} = 0.8 \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 348\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Compression in the joint, positive here**
+
+$$
+P_{Ed} = -N_{Ed} = -\left(-150\,\mathrm{kN}\right) = 150\,\mathrm{kN}
+$$
+
+**Bars of one layer in the strip**
+
+$$
+A_{s,1} = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s} = \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} \cdot \frac{1000\,\mathrm{mm}}{150\,\mathrm{mm}} = 754\,\mathrm{mm}^{2}
+$$
+
+**Bars of both layers**
+
+$$
+A_s = 2 \cdot A_{s,1} = 2 \cdot 754\,\mathrm{mm}^{2} = 1508\,\mathrm{mm}^{2}
+$$
+
+**What the bars already need for moment and axial force** *(by default)*
+
+$$
+\begin{aligned}
+  Z_{Ed} &= b \cdot f_{c,F} \cdot \left[d_s - \sqrt{d_s^{2} - \frac{2 \cdot \left(M_{Ed} + P_{Ed} \cdot z_s\right)}{b \cdot f_{c,F}}}\right] - P_{Ed} \\
+  &= 1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left[209\,\mathrm{mm} - \sqrt{\left(209\,\mathrm{mm}\right)^{2} - \frac{2 \cdot \left(35\,\mathrm{kNm} + 150\,\mathrm{kN} \cdot 84\,\mathrm{mm}\right)}{1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2}}}\right] - 150\,\mathrm{kN} \\
+  &= 91.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**What presses the joint together: the compression, and what the bars have left** *(SIA 262:2025, 4.3.4.3.2, (54), table 11)*
+
+$$
+\begin{aligned}
+  F_c &= \max\left[0;\ P_{Ed}\right] + A_s \cdot f_{s,F} - Z_{Ed} \\
+  &= \max\left[0;\ 150\,\mathrm{kN}\right] + 1508\,\mathrm{mm}^{2} \cdot 348\,\mathrm{N}/\mathrm{mm}^{2} - 91.7\,\mathrm{kN} \\
+  &= 582.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Compressed width: only there does the joint adhere** *(by default)*
+
+$$
+x = \frac{Z_{Ed} + P_{Ed}}{b \cdot f_{c,F}} = \frac{91.7\,\mathrm{kN} + 150\,\mathrm{kN}}{1000\,\mathrm{mm} \cdot 10\,\mathrm{N}/\mathrm{mm}^{2}} = 24.2\,\mathrm{mm}
+$$
+
+**Adhesion factor, construction joint: smooth** *(SIA 262:2025, 4.3.4.3.2, (54), table 11)*
+
+$$
+k_{c\tau} = 0.27
+$$
+
+**Friction factor, construction joint: smooth** *(SIA 262:2025, 4.3.4.3.2, (54), table 11)*
+
+$$
+k_{c\sigma} = 0.6
+$$
+
+**Adhesion and friction together, at most what the concrete next to the joint carries** *(SIA 262:2025, 4.3.4.3.2, (54), table 11)*
+
+$$
+\begin{aligned}
+  V_{Rd} &= \min\left[k_{c\tau} \cdot \tau_{cd} \cdot b \cdot x + k_{c\sigma} \cdot F_c;\ 0.30 \cdot f_{c,F} \cdot b \cdot d_v\right] \\
+  &= \min\left[0.27 \cdot 1.1\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 24.2\,\mathrm{mm} + 0.6 \cdot 582.8\,\mathrm{kN};\ 0.30 \cdot 10\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1000\,\mathrm{mm} \cdot 209\,\mathrm{mm}\right] \\
+  &= 356.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Shear against the resistance of the joint**
+
+$$
+V_{Ed} = 60\,\mathrm{kN} \quad \le \quad V_{Rd} = 356.8\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{356.8\,\mathrm{kN}}{60\,\mathrm{kN}} = 5.95 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Length of the bars
+
+#### Length of the bars – GZT
+
+##### Below the joint
+
+**Clear spacing of the bars**
+
+$$
+c_s = s - \varnothing = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Calculated concrete cover** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 138\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 12\,\mathrm{mm}\right] \\
+  &= 35\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Anchorage length of a straight bar** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing \cdot \left(\frac{f_{yd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 12 \cdot \left(\frac{435}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{12}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 12}{35}\right)^{1/2};\ 10 \cdot 12\right] \\
+  &= 331\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ f_{yd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**With a hook at the end: 15 diameters shorter** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+\begin{aligned}
+  l_{b,h} &= \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right] \\
+  &= \max\left[331\,\mathrm{mm} - 15 \cdot 12\,\mathrm{mm};\ 10 \cdot 12\,\mathrm{mm}\right] \\
+  &= 151\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Required length against length of the bars**
+
+$$
+l_{b,h} = 151\,\mathrm{mm} \quad \le \quad l_u = 300\,\mathrm{mm}
+$$
+
+##### Above the joint
+
+**The steel could yield here: the lap holds more than its yield strength** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+\sigma_{sd} = 1.2 \cdot f_{yd} = 1.2 \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 522\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Clear distance between the laps, both bars equally thick** *(SIA 262:2025, 5.2.6.4, figure 39)*
+
+$$
+c_s = s - 2 \cdot \varnothing = 150\,\mathrm{mm} - 2 \cdot 12\,\mathrm{mm} = 126\,\mathrm{mm}
+$$
+
+**Calculated concrete cover** *(SIA 262:2025, 5.2.5.3, (105))*
+
+$$
+\begin{aligned}
+  c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
+  &= \min\left[0.5 \cdot 126\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 12\,\mathrm{mm}\right] \\
+  &= 35\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Anchorage length of a straight bar** *(SIA 262:2025, 5.2.5.6, (108))*
+
+$$
+\begin{aligned}
+  l_{bd} &= \max\left[50 \cdot 1.0 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
+  &= \max\left[50 \cdot 1.0 \cdot 12 \cdot \left(\frac{522}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{12}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 12}{35}\right)^{1/2};\ 10 \cdot 12\right] \\
+  &= 435\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Lap length with the reinforcement above the joint** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_{sd} = \max\left[1.2 \cdot l_{bd};\ 15 \cdot \varnothing\right] = \max\left[1.2 \cdot 435\,\mathrm{mm};\ 15 \cdot 12\,\mathrm{mm}\right] = 522\,\mathrm{mm}
+$$
+
+**Required length against length of the bars**
+
+$$
+l_{sd} = 522\,\mathrm{mm} \quad \le \quad l_o = 650\,\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{l,\text{GZT}} = \frac{l_o}{l_{sd}} = \frac{650\,\mathrm{mm}}{522\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{satisfied}
 $$
 
 ### Bearing capacity failure: Fundament Stütze
@@ -18041,7 +18371,7 @@ $$
 F_{t,Rd} = 0.85 \cdot 0.75 \cdot 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
 $$
 
-**Clear distance between the splices, the bar of the foundation equally thick** *(SIA 262:2025, 5.2.6.4, figure 39)*
+**Clear distance between the laps, both bars equally thick** *(SIA 262:2025, 5.2.6.4, figure 39)*
 
 $$
 c_s = p_A - 2 \cdot \varnothing_A
@@ -18077,6 +18407,96 @@ $$
 
 $$
 M_{p,Rd} = \frac{b_t \cdot t^{2}}{4} \cdot f_{yd}
+$$
+
+### Axial force and moment in the joint
+
+**Compressive strength in the joint, with the weaker concrete** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{c,F} = 0.5 \cdot f_{cd}
+$$
+
+**Tensile strength of the bars in the joint** *(SIA 262:2025, 4.3.4.3.1)*
+
+$$
+f_{s,F} = 0.8 \cdot f_{yd}
+$$
+
+**Compression in the joint, positive here**
+
+$$
+P_{Ed} = -N_{Ed}
+$$
+
+**Bars of one layer in the strip**
+
+$$
+A_{s,1} = \frac{\pi \cdot \varnothing^{2}}{4} \cdot \frac{b}{s}
+$$
+
+**Tension of one layer: the compressed zone reaches at most to d\_s/2** *(by default)*
+
+$$
+Z_{Rd} = \min\left[A_{s,1} \cdot f_{s,F};\ \max\left[0;\ 0.5 \cdot d_s \cdot b \cdot f_{c,F} - P_{Ed}\right]\right]
+$$
+
+**Depth of the compressed zone when everything is fully used** *(by default)*
+
+$$
+x_R = \frac{Z_{Rd} + P_{Ed}}{b \cdot f_{c,F}}
+$$
+
+**Moment the joint carries with this axial force, about its middle** *(by default)*
+
+$$
+M_{Rd} = \left(Z_{Rd} + P_{Ed}\right) \cdot \frac{d - x_R}{2} + Z_{Rd} \cdot z_s
+$$
+
+### Shear in the joint
+
+**Bars of both layers**
+
+$$
+A_s = 2 \cdot A_{s,1}
+$$
+
+**What the bars already need for moment and axial force** *(by default)*
+
+$$
+Z_{Ed} = b \cdot f_{c,F} \cdot \left[d_s - \sqrt{d_s^{2} - \frac{2 \cdot \left(M_{Ed} + P_{Ed} \cdot z_s\right)}{b \cdot f_{c,F}}}\right] - P_{Ed}
+$$
+
+**What presses the joint together: the compression, and what the bars have left** *(SIA 262:2025, 4.3.4.3.2, (54), table 11)*
+
+$$
+F_c = \max\left[0;\ P_{Ed}\right] + A_s \cdot f_{s,F} - Z_{Ed}
+$$
+
+**Adhesion and friction together, at most what the concrete next to the joint carries** *(SIA 262:2025, 4.3.4.3.2, (54), table 11)*
+
+$$
+V_{Rd} = \min\left[k_{c\tau} \cdot \tau_{cd} \cdot b \cdot x + k_{c\sigma} \cdot F_c;\ 0.30 \cdot f_{c,F} \cdot b \cdot d_v\right]
+$$
+
+### Length of the bars
+
+**Clear spacing of the bars**
+
+$$
+c_s = s - \varnothing
+$$
+
+**With a hook at the end: 15 diameters shorter** *(SIA 262:2025, 5.2.5.8)*
+
+$$
+l_{b,h} = \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right]
+$$
+
+**The steel could yield here: the lap holds more than its yield strength** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+\sigma_{sd} = 1.2 \cdot f_{yd}
 $$
 
 ### Foundation
@@ -19569,6 +19989,26 @@ $$
 | Shear force at the base | GZT | $V_{Rd} = 60.0\,\mathrm{kN}$ | $V_{Ed} = 30.0\,\mathrm{kN}$ | $2.00$ |
 | Fillet welds at the base | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 870\,\mathrm{N}/\mathrm{mm}$ | $1.69$ |
 
+### Wall on foundation
+
+**Data for the connection**
+
+$$
+b = 1000\,\mathrm{mm} \qquad d = 250\,\mathrm{mm} \qquad H = 500\,\mathrm{mm} \qquad \varnothing = 12\,\mathrm{mm} \qquad s = 150\,\mathrm{mm} \qquad l_u = 300\,\mathrm{mm} \qquad l_o = 650\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $-150.0$ | $60.0$ | $35.00$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Axial force and moment in the joint | GZT | $M_{Rd} = 65.1\,\mathrm{kNm}$ | $M_{Ed} = 35.0\,\mathrm{kNm}$ | $1.86$ |
+| Shear in the joint | GZT | $V_{Rd} = 356.8\,\mathrm{kN}$ | $V_{Ed} = 60.0\,\mathrm{kN}$ | $5.95$ |
+| Length of the bars | GZT | $l_o = 650\,\mathrm{mm}$ | $l_{sd} = 522\,\mathrm{mm}$ | $1.24$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -20557,6 +20997,17 @@ All verifications performed are satisfied.
 | Clear distance of the anchor bolts to the bars in the foundation | $s_A$ | $0$ | mm | Default |
 | Thickness of the base plate | $t$ | $30$ | mm | Default |
 | Thickness of the mortar joint | $t_m$ | $30$ | mm | Default |
+| Diameter of the bars through the joint | $\varnothing$ | $12$ | mm | Default |
+| Depth of the concrete below the joint | $H$ | $500$ | mm | Default |
+| Width of the strip to which the forces apply | $b$ | $1000$ | mm | Default |
+| Cover of the bars to the side | $c$ | $35$ | mm | Default |
+| Thickness of the joint, in the direction of V | $d$ | $250$ | mm | Default |
+| Length of the bars above the joint | $l_o$ | $650$ | mm | Default |
+| Length of the bars below the joint | $l_u$ | $300$ | mm | Default |
+| Degree of compliance Axial force and moment in the joint – GZT | $\alpha_{MN,\text{GZT}}$ | $1.86$ |  | calculated |
+| Degree of compliance Shear in the joint – GZT | $\alpha_{V,\text{GZT}}$ | $5.95$ |  | calculated |
+| Degree of compliance Length of the bars – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | calculated |
+| Distance between the bars, centre to centre | $s$ | $150$ | mm | Default |
 | Spacing between them, parallel to the grain | $a_1$ | $85$ | mm | Default |
 | Spacing of the rows perpendicular to the grain | $a_2$ | $50$ | mm | Default |
 | From the foremost dowels to the end grain | $a_3$ | $85$ | mm | Default |

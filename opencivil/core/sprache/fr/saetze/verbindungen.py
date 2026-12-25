@@ -2385,8 +2385,6 @@ SAETZE: Dict[str, str] = {
     "Gerippter Stab": "[Stab:Sg] nervurée",
     "Lichter Abstand der Anker zu den Stäben im Fundament":
         "Distance libre [Ankerschraube:des] [Stab:aux] dans [Fundament:le]",
-    "Lichter Abstand der Stösse, der Stab des Fundaments gleich dick":
-        "Distance libre entre les recouvrements, [Stab:le] [Fundament:du] de même diamètre",
     (
         "Neben den Ankern bleibt kein Platz für die Stäbe des Fundaments: p_A muss mehr als "
         "{ab:.0f} mm sein."):
@@ -2412,4 +2410,211 @@ SAETZE: Dict[str, str] = {
             "pour un produit. Sa [Widerstand:sg] vaut pour l’acier et [Beton:le] ensemble et "
             "dépend des écartements et [Rand:des]"),
     "Anker|fuss": "[Ankerschraube:Pl]",
+    "1000 mm: dann sind N, V und M Werte je Meter":
+        "1000 mm : N, V et M sont alors des valeurs par mètre",
+    "Am Ende abgebogen: das spart 15 Durchmesser Länge":
+        "Pliées au bout : cela économise une longueur de 15 diamètres",
+    "An beiden Seiten": "Des deux côtés",
+    (
+        "Beton {oben} auf {unten}, die Fuge {d:.0f} mm dick. N, V und M gelten für einen Streifen "
+        "von {b:.0f} mm, N in der Mitte der Dicke."):
+        (
+            "[Beton:Sg] {oben} sur {unten}, joint épais de {d:.0f} mm. N, V et M valent pour une "
+            "bande de {b:.0f} mm, N au milieu de l’épaisseur."),
+    "Beton, der an älteren Beton betoniert ist":
+        "[Beton:Sg] coulé contre un [Beton:sg] plus ancien",
+    "Beton–Beton": "[Beton:Sg]–[Beton:sg]",
+    "Breite des Streifens, für den die Kräfte gelten":
+        "Largeur de la bande pour laquelle valent les forces",
+    "Der Stahl könnte hier fliessen: der Stoss hält mehr als seine Fliessgrenze":
+        "L’acier pourrait plastifier ici : le recouvrement tient plus que sa [Fliessgrenze:sg]",
+    "Der Zug ist grösser, als die Stäbe tragen.": "La traction dépasse ce que portent [Stab:les].",
+    "Der Zug öffnet die Fuge: keine Haftung": "La traction ouvre le joint : pas d’adhésion",
+    "Dicke der Fuge, in der Richtung von V": "Épaisseur du joint, dans la direction de V",
+    "Die Bauteile neben der Fuge, auch ihre Querkraft.":
+        "Les éléments à côté du joint, y compris leur [Querkraft:sg].",
+    "Die Bewehrung über der Fuge ist gleich dick, gleich verteilt und liegt an den Stäben an.":
+        (
+            "[Bewehrung:Le] au-dessus du joint a le même diamètre, la même répartition et touche "
+            "[Stab:les]."),
+    "Die Fuge haftet auf der ganzen Dicke": "Le joint adhère sur toute l’épaisseur",
+    "Die Fuge ist offen: Nur die Stäbe halten.":
+        "Le joint est ouvert : seules [Stab:les] tiennent.",
+    "Die Fuge trägt schon Normalkraft und Moment nicht: für V bleibt nichts.":
+        "Le joint ne porte déjà pas [Normalkraft:le] et [Moment:le] : il ne reste rien pour V.",
+    "Die Fuge von oben, ein Streifen b": "Le joint vu d’en haut, une bande b",
+    "Die Oberfläche des älteren Betons ist {flaeche}, dazu sauber und feucht ({stelle}).":
+        (
+            "La surface du [Beton:sg] plus ancien est {flaeche}, de plus propre et humide "
+            "({stelle})."),
+    (
+        "Die Querbewehrung am Stoss ({stelle}), und wie der untere Beton den Zug der Stäbe "
+        "weiterträgt."):
+        (
+            "[Bewehrung:Le] transversale au recouvrement ({stelle}), et comment le [Beton:sg] du "
+            "bas transmet la traction [Stab:des]."),
+    "Die Stäbe gehen durch den ganzen unteren Beton: l_u muss weniger als {bis:.0f} mm sein.":
+        (
+            "[Stab:Les] traversent tout le [Beton:sg] du bas : l_u doit être inférieur à {bis:.0f}"
+            " mm."),
+    "Die Stäbe haben in der Dicke keinen Platz: d muss mehr als {ab:.0f} mm sein.":
+        "[Stab:Les] n’ont pas de place dans l’épaisseur : d doit dépasser {ab:.0f} mm.",
+    (
+        "Die Stäbe stehen quer zur Fuge und haben guten Verbund. Verankert wird ihre Fliessgrenze,"
+        " nicht nur die Kraft, die wirkt."):
+        (
+            "[Stab:Les] sont perpendiculaires au joint et ont une bonne [Verbund:sg]. On ancre "
+            "leur [Fliessgrenze:sg], pas seulement la force qui agit."),
+    "Die Stäbe stehen zu dicht: s muss mehr als {ab:.0f} mm sein.":
+        "[Stab:Les] sont trop serrées : s doit dépasser {ab:.0f} mm.",
+    "Die ganze Fuge drückt.": "Tout le joint est comprimé.",
+    "Druck gegen Widerstand der Fuge": "Compression contre [Widerstand:sg] du joint",
+    "Druckfestigkeit in der Fuge, mit dem schwächeren Beton":
+        "[Druckfestigkeit:Sg] dans le joint, avec le [Beton:sg] le plus faible",
+    "Durchmesser der Stäbe durch die Fuge": "Diamètre [Stab:des] à travers le joint",
+    "Ein Moment in der Fuge: dafür gibt es den Bewehrungsanschluss.":
+        "Un [Moment:sg] dans le joint : pour cela il y a la liaison par [Anschlussbewehrung:sg].",
+    (
+        "Eine Fuge unter Schub, durch Haftung und Reibung, mit Stäben quer durch sie oder ohne: "
+        "für Querkraft, Druck und Zug"):
+        (
+            "Un joint soumis au [Schub:sg], par adhésion et frottement, avec ou sans [Stab:pl] en "
+            "travers : pour [Querkraft:sg], compression et traction"),
+    "Eine Lage in der Mitte der Dicke": "Une nappe au milieu de l’épaisseur",
+    (
+        "Eine Wand auf ihrem Fundament: Stäbe, die unten verankert sind und oben mit der Bewehrung"
+        " übergreifen, für Druck, Zug, Querkraft und Moment"):
+        (
+            "Une [Wand:sg] sur sa [Fundament:sg] : des [Stab:pl] ancrées en bas et en recouvrement"
+            " avec [Bewehrung:le] en haut, pour compression, traction, [Querkraft:sg] et "
+            "[Moment:sg]"),
+    "Ende unten": "Bout inférieur",
+    "Etwa die Dicke des Fundaments": "Par exemple l’épaisseur [Fundament:du]",
+    "Fuge": "Joint",
+    "Gedrückte Breite: nur dort haftet die Fuge": "Largeur comprimée : le joint n’adhère que là",
+    "Gerade": "Droit",
+    "Haftung und Reibung zusammen, höchstens was der Beton neben der Fuge trägt":
+        "Adhésion et frottement ensemble, au plus ce que porte [Beton:le] à côté du joint",
+    "Höhe des Betons unter der Fuge": "Hauteur [Beton:du] sous le joint",
+    "Höhe des unteren Betons": "Hauteur du [Beton:sg] du bas",
+    "Lichter Abstand der Stösse, beide Stäbe gleich dick":
+        "Distance libre entre les recouvrements, les deux [Stab:pl] de même diamètre",
+    "Länge der Stäbe": "Longueur [Stab:des]",
+    "Länge der Stäbe unter der Fuge": "Longueur [Stab:des] sous le joint",
+    "Länge der Stäbe über der Fuge": "Longueur [Stab:des] au-dessus du joint",
+    "Länge oben": "Longueur en haut",
+    "Länge unten": "Longueur en bas",
+    "Mit Haken": "Avec crochet",
+    "Mit Haken am Ende: 15 Durchmesser kürzer": "Avec un crochet au bout : 15 diamètres de moins",
+    "Moment gegen Widerstand der Fuge": "[Moment:Sg] contre [Widerstand:sg] du joint",
+    "Moment, das die Fuge mit dieser Normalkraft trägt, um ihre Mitte":
+        "[Moment:Sg] que porte le joint avec cet [Normalkraft:sg], autour de son milieu",
+    "Nichts drückt die Fuge zusammen: weder Haftung noch Reibung.":
+        "Rien ne serre le joint : ni adhésion ni frottement.",
+    "Normalkraft und Moment in der Fuge": "[Normalkraft:Sg] et [Moment:sg] dans le joint",
+    "Nötige Länge gegen Länge der Stäbe": "Longueur nécessaire contre longueur [Stab:des]",
+    "Oberfläche": "Surface",
+    "Ohne": "Sans",
+    "Ohne Haken: die ganze Länge muss gerade Platz haben":
+        "Sans crochet : toute la longueur doit tenir en ligne droite",
+    "Sauber und feucht": "Propre et humide",
+    "Schnitt durch die Fuge": "[Schnitt:Sg] à travers le joint",
+    "Schon der Druck allein ist zu gross für die Fuge.":
+        "La compression à elle seule est déjà trop grande pour le joint.",
+    "Schwinden und Temperatur, die Rissbreite und ob die Fuge dicht ist.":
+        "[Schwinden:Sg] et température, [Rissbreite:le] et l’étanchéité du joint.",
+    "Senkrecht ab der Fuge, ohne das abgebogene Stück":
+        "Perpendiculairement à partir du joint, sans la partie pliée",
+    "Stahl könnte fliessen": "L’acier pourrait plastifier",
+    "Stosslänge mit der Bewehrung über der Fuge":
+        "Longueur de recouvrement avec [Bewehrung:le] au-dessus du joint",
+    "Stäbe beider Lagen": "[Stab:Pl] des deux nappes",
+    "Stäbe durch die Fuge": "[Stab:Pl] à travers le joint",
+    "Stäbe einer Lage im Streifen": "[Stab:Pl] d’une nappe dans la bande",
+    "Unfallgefahr": "Risque d’accident",
+    "Was die Fuge auf Druck trägt": "Ce que le joint porte en compression",
+    "Was die Fuge zusammendrückt: der Druck, und was die Stäbe noch übrig haben":
+        "Ce qui serre le joint : la compression, et ce qu’il reste [Stab:aux]",
+    "Was die Stäbe für Moment und Normalkraft schon brauchen":
+        "Ce que [Stab:les] doivent déjà à [Moment:sg] et [Normalkraft:sg]",
+    "Was die Stäbe für den Zug schon brauchen": "Ce que [Stab:les] doivent déjà à la traction",
+    "Was eine Lage zieht": "Ce qu’une nappe peut tirer",
+    "Zug der stärker belasteten Lage: in der Fuge drückt nichts mehr":
+        "Traction de la nappe la plus sollicitée : plus rien n’est comprimé dans le joint",
+    "Zug gegen Widerstand der Stäbe": "Traction contre [Widerstand:sg] [Stab:des]",
+    "Zug öffnet die Fuge: ohne Stäbe hält ihn nichts.":
+        "La traction ouvre le joint : sans [Stab:pl], rien ne la reprend.",
+    "Zugfestigkeit der Stäbe in der Fuge": "[Zugfestigkeit:Sg] [Stab:des] dans le joint",
+    "Zwei Lagen, je eine an jeder Seite, beide gleich":
+        "Deux nappes, une de chaque côté, identiques",
+    (
+        "aus dem Fundament ragende Stäbe brauchen auf der Baustelle einen Schutz, etwa Haken oder "
+        "Kappen"):
+        (
+            "des [Stab:pl] qui dépassent [Fundament:du] doivent être protégées sur le chantier, "
+            "par exemple par des crochets ou des capuchons"),
+    "dann halten nur Haftung und Druck. Das bricht ohne Vorwarnung: nur für kleine Kräfte":
+        (
+            "alors seules l’adhésion et la compression tiennent. Cela cède sans prévenir : "
+            "seulement pour de petites forces"),
+    (
+        "das Moment um die Mitte der Dicke; sein Vorzeichen spielt keine Rolle, weil beide Lagen "
+        "gleich sind"):
+        (
+            "[Moment:le] autour du milieu de l’épaisseur ; son signe est sans importance, car les "
+            "deux nappes sont identiques"),
+    "davon geht jede Stufe aus. Schlämme oder Staub in der Fuge, und sie hält weniger":
+        (
+            "chaque niveau le suppose. Avec de la laitance ou de la poussière dans le joint, il "
+            "tient moins"),
+    "die Kraft in der Fuge; ihr Vorzeichen spielt keine Rolle":
+        "la force dans le plan du joint ; son signe est sans importance",
+    (
+        "die Kraft quer zur Fuge, Druck ist negativ. Druck hilft der Reibung: es braucht auch die "
+        "Kombination mit dem kleinsten"):
+        (
+            "la force perpendiculaire au joint, la compression est négative. La compression aide "
+            "le frottement : il faut aussi la combinaison avec la plus petite"),
+    "die Kräfte gelten für diese Breite. Mit 1000 mm sind es Kräfte je Meter":
+        "les forces valent pour cette largeur. Avec 1000 mm, ce sont des forces par mètre",
+    "dort übergreifen sie mit der Bewehrung der Wand: gerade, gleich dick und gleich verteilt":
+        (
+            "elles y sont en recouvrement avec [Bewehrung:le] [Wand:du] : droites, de même "
+            "diamètre et de même répartition"),
+    "ein Haken spart 15 Durchmesser Länge, kürzer als 10 wird es nie":
+        "un crochet économise une longueur de 15 diamètres, mais jamais moins de 10 ne suffit",
+    (
+        "glatt heisst: abgezogen und nicht weiter behandelt. Als rau zählt sie erst mit Erhebungen"
+        " von mindestens 6 mm auf höchstens 40 mm Länge"):
+        (
+            "lisse signifie : tirée à la règle et non traitée. Elle ne compte comme rugueuse "
+            "qu’avec des aspérités d’au moins 6 mm sur une longueur d’au plus 40 mm"),
+    "in der Fuge zählt der schwächere, und nur mit der Hälfte seiner Druckfestigkeit":
+        (
+            "dans le joint compte le plus faible, et seulement avec la moitié de sa "
+            "[Druckfestigkeit:sg]"),
+    (
+        "ja, wo sich im Tragwerk ein Fliessgelenk bilden darf oder man es nicht ausschliessen "
+        "kann: der Stoss muss dann das 1.2-Fache halten"):
+        (
+            "oui, là où une rotule plastique peut se former dans [Tragwerk:le] ou ne peut être "
+            "exclue : le recouvrement doit alors tenir 1.2 fois plus"),
+    "je Kombination die Bemessungswerte für einen Streifen":
+        "par combinaison, [Bemessungswert:les] pour une bande",
+    (
+        "sie halten die Fuge zusammen: je mehr sie drücken, desto mehr Reibung. Sie zählen mit dem"
+        " 0.8-Fachen ihrer Fliessgrenze"):
+        (
+            "elles serrent le joint : plus elles pressent, plus il y a de frottement. Elles "
+            "comptent avec 0.8 fois leur [Fliessgrenze:sg]"),
+    "unter der Fuge": "sous le joint",
+    "über der Fuge": "au-dessus du joint",
+    "Abstand der Stäbe von Achse zu Achse": "Distance entre [Stab:les], de centre à centre",
+    "Durch die Fuge gehen keine Stäbe.": "Le joint n’est traversé par [Stab:aucun].",
+    "Tiefe der gedrückten Zone, wenn alles ausgenützt ist":
+        "[Druckzonenhöhe:Sg] quand tout est pleinement utilisé",
+    "Zug einer Lage: die gedrückte Zone reicht höchstens bis d_s/2":
+        "Traction d’une nappe : la compression va au plus jusqu’à d_s/2",
+    "Überdeckung der Stäbe zur Seite": "[Betonüberdeckung:Sg] latéral [Stab:des]",
+    "Bewehrungs­anschluss": "Liaison par [Anschlussbewehrung:sg]",
 }

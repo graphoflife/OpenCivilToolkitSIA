@@ -1913,6 +1913,26 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
   Beton reisst (SN EN 1992-4 fehlt). **Nicht gerechnet** sind ein Moment um die
   schwache Achse, die Querbewehrung am Stoss der Anker, das Fundament und wie
   weit sich der Fuss verdreht.
+- Betonierfuge und Bewehrungsanschluss, nach Vorgabe, nicht nachgeschlagen – je
+  prüfen:
+  - **Haftung nur, wo die Fuge drückt.** Zieht es, zählt sie nicht. Die Norm
+    sagt nicht, welche Fläche gilt, wenn ein Moment einen Teil öffnet.
+  - **Die Stäbe zählen nur einmal.** Was sie für Moment und Zug brauchen, drückt
+    die Fuge nicht mehr zusammen. Das ist strenger als (54) wörtlich genommen.
+  - **Mit Moment** gilt die obere Grenze von (54) auf der statischen Höhe, sonst
+    auf der ganzen Dicke.
+  - **Die gedrückte Zone** reicht höchstens bis zur Hälfte der statischen Höhe,
+    damit der Stahl fliesst, bevor der Beton bricht. Der Druck ist über sie
+    gleich verteilt.
+  - **Druck in den Stäben** zählt nicht, das Vorzeichen von M spielt keine Rolle.
+  - **Verankert wird die Fliessgrenze,** nicht der Zug, der wirkt. Oben gilt der
+    Stoss mit einem gleich dicken Stab, unten die Verankerung, mit Haken um 15 ⌀
+    kürzer.
+  - **Der ältere Beton ist sauber und feucht,** wie es die Norm verlangt: das
+    sagt die App, prüfen kann sie es nicht.
+- **An der Betonierfuge nicht gerechnet** sind die Rissbreite, Schwinden und
+  Temperatur, die Dichtigkeit, die Querbewehrung am Stoss und wie das Fundament
+  den Zug der Stäbe weiterträgt.
 - **Beim gelenkigen Stützenfuss offen** bleiben Zug und ein Moment, das der Druck nicht
   hält. **Nicht gerechnet** sind die Anker, der Ausbruch der Betonkante vor der
   Knagge, die Biegung der Platte durch die Knagge, die Stütze und das

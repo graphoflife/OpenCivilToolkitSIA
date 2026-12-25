@@ -7,7 +7,8 @@
  *     Eingaben   je eine Kachel: was verbunden wird und wie, die Kacheln der
  *                gewählten Art (vb_fahnenblech.js, vb_stirnplatte.js,
  *                vb_knotenblech.js, vb_holzbleche.js, vb_druck.js,
- *                vb_stuetzenfuss.js), die Kombinationen von Hand und die aus einem Balkensystem (vb_aus_system.js)
+ *                vb_stuetzenfuss.js, vb_fuge.js), die Kombinationen von Hand und
+ *                die aus einem Balkensystem (vb_aus_system.js)
  *
  * Die Stellungen der Schalter und die Hilfe kommen aus dem Kern
  * (`katalog.verbindung`). Die Masse einer Art stehen im Eintrag unter ihrem
@@ -30,6 +31,9 @@ import {
   versatzKacheln, versatzKurztext,
 } from './vb_druck.js';
 import { fahnenblechKacheln, fahnenblechKurztext } from './vb_fahnenblech.js';
+import {
+  betonierfugeKacheln, betonierfugeKurztext, bewehrungsanschlussKacheln, bewehrungsanschlussKurztext,
+} from './vb_fuge.js';
 import {
   aussenblecheKacheln, aussenblecheKurztext, gekreuztKacheln, gekreuztKurztext, laschenstossKacheln, laschenstossKurztext,
   schlitzblechKacheln, schlitzblechKurztext,
@@ -58,6 +62,8 @@ const ARTEN = {
   versatz: { kurztext: versatzKurztext, kacheln: versatzKacheln },
   stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },
   einspannung: { kurztext: einspannungKurztext, kacheln: einspannungKacheln },
+  betonierfuge: { kurztext: betonierfugeKurztext, kacheln: betonierfugeKacheln },
+  bewehrungsanschluss: { kurztext: bewehrungsanschlussKurztext, kacheln: bewehrungsanschlussKacheln },
 };
 
 export const verbindungKurztext = (e) => ARTEN[e.art].kurztext(e);
