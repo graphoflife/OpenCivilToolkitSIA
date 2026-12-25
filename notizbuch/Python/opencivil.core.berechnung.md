@@ -1,5 +1,5 @@
 ---
-erzeugt: 32de9e0b5733
+erzeugt: e393ab226726
 art: modul
 tags: [modul]
 ---
@@ -538,23 +538,28 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
+- [[opencivil.verbindungen.arten.holz_beton]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
+- [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
+- [[opencivil.verbindungen.mittel.unterlage]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.nachweise_einspannung]]
 - [[opencivil.verbindungen.nachweise_fuge]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.nachweise_holzfuss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.speicher]]

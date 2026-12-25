@@ -605,4 +605,16 @@ SAETZE: Dict[str, str] = {
         "In evidenza le strisce che premono sotto [Flansch:i]: ciascuna porta {C}.",
     "Durch die Fuge gehen im Streifen {A}, auf alle Lagen zusammen.":
         "Nella striscia attraversano il giunto {A}, tutti gli strati insieme.",
+    "Der Stützenschuh ist nicht gezeichnet: seine Form steht im Datenblatt.":
+        "Il portapilastro non è disegnato: la sua forma è nella scheda tecnica.",
+    (
+        "Hervorgehoben ist die Fläche, die drückt: neben der Stütze reicht sie höchstens {c} weit."
+        " Sie trägt {N}."):
+        (
+            "In evidenza la superficie che preme: accanto [Stütze:al] si estende al massimo per "
+            "{c}. Porta {N}."),
+    "Unter der Schwelle tragen Mörtel und Beton {N} im Streifen.":
+        "Sotto [Schwelle:il], [Mörtel:sg] e [Beton:sg] portano {N} nella striscia.",
+    "Die Anker sind nur angedeutet: ihre Form steht im Datenblatt.":
+        "[Verankerung:I] sono solo accennati: la loro forma è nella scheda tecnica.",
 }

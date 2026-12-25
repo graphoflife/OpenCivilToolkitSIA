@@ -1,5 +1,5 @@
 ---
-erzeugt: 799ba9ac814a
+erzeugt: 25ce990c1340
 art: modul
 tags: [modul]
 ---
@@ -628,6 +628,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.projekt.verbindung_beton]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
+- [[opencivil.projekt.verbindung_holz_beton]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.platte]]
@@ -655,8 +656,10 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
+- [[opencivil.verbindungen.arten.holz_beton]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
+- [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
@@ -670,6 +673,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
+- [[opencivil.verbindungen.mittel.unterlage]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]

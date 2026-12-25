@@ -1,5 +1,5 @@
 ---
-erzeugt: 4cd59e61d6f5
+erzeugt: 20aeb9a7dbc5
 art: modul
 tags: [modul]
 ---
@@ -798,3 +798,4 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.projekt.verbindung_beton]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
+- [[opencivil.projekt.verbindung_holz_beton]]

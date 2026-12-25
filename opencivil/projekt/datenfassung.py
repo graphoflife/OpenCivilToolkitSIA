@@ -620,6 +620,14 @@ def betonfugen(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def holz_auf_beton(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zu Holzstuetze und Schwelle auf Beton (2026-12-25): eine
+    Verbindung hat einen Teil fuer jede mehr, die einer alten Datei fehlen.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -654,6 +662,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(versaetze),
     Uebergang(einspannung),
     Uebergang(betonfugen),
+    Uebergang(holz_auf_beton),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

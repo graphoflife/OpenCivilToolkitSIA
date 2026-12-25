@@ -1,5 +1,5 @@
 ---
-erzeugt: 0af3f2491bf2
+erzeugt: 5a3a79385dc0
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 2.4.2.3, (2)"
@@ -36,11 +36,12 @@ $$
 ## Gebraucht von
 
 - [[Druckfestigkeit unter einer Fussplatte]]
+- [[Druckfestigkeit unter einer Schwelle]]
 - [[Druckfestigkeit vor einer Knagge]]
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss|Stuetzenfuss._moertel_schreiben]]
+- [[opencivil.verbindungen.mittel.unterlage|_moertel_schreiben]]
 
 ## Themen
 

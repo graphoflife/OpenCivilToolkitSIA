@@ -1,6 +1,6 @@
 # Beispiel
 
-702 calculs effectués, 871 valeurs déterminées.
+719 calculs effectués, 890 valeurs déterminées.
 
 ## Développement
 
@@ -10129,6 +10129,266 @@ $$
 \alpha_{l,\text{GZT}} = \frac{l_o}{l_{sd}} = \frac{650\,\mathrm{mm}}{522\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Colonne en bois sur béton : Colonne en bois sur béton
+
+**Largeur de la colonne**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Profondeur de la colonne**
+
+$$
+h = 140\,\mathrm{mm}
+$$
+
+**Largeur de la plaque d’assise, le long de b**
+
+$$
+b_p = 180\,\mathrm{mm}
+$$
+
+**Longueur de la plaque d’assise, le long de h**
+
+$$
+h_p = 180\,\mathrm{mm}
+$$
+
+**Épaisseur de la plaque d’assise**
+
+$$
+t = 15\,\mathrm{mm}
+$$
+
+**Épaisseur du joint de mortier** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 20\,\mathrm{mm}
+$$
+
+**Résistance à la compression du mortier, caractéristique** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Largeur du béton sous la colonne, le long de b**
+
+$$
+B = 500\,\mathrm{mm}
+$$
+
+**Longueur du béton sous la colonne, le long de h**
+
+$$
+L = 500\,\mathrm{mm}
+$$
+
+**Hauteur du béton sous la colonne**
+
+$$
+H = 500\,\mathrm{mm}
+$$
+
+**Résistance du pied de poteau contre l’effort tranchant** *(par défaut)*
+
+$$
+V_{R,d} = 12\,\mathrm{kN}
+$$
+
+**Résistance du pied de poteau à la traction** *(par défaut)*
+
+$$
+Z_{R,d} = 20\,\mathrm{kN}
+$$
+
+**Coefficient d’humidité du bois** *(SIA 265:2012, 3.2.1.3, tableau 4)*
+
+$$
+\eta_w = 0.8
+$$
+
+#### Forme
+
+Colonne 140 × 140 mm en GL24h sur une plaque d’assise 180 × 180 × 15 mm, sur 20 mm de mortier. N et V sont valables à la face inférieure de la plaque d’assise, N dans l’axe de la colonne.
+
+**Bois de bout de la colonne**
+
+$$
+A_H = b \cdot h = 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 19600\,\mathrm{mm}^{2}
+$$
+
+**Côté de la surface de répartition** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[500\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 0.5\,\mathrm{m}
+$$
+
+**Aire de la plaque d’assise**
+
+$$
+A_{c0} = 0.032\,\mathrm{m}^{2}
+$$
+
+**Surface de répartition, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+A_{c1} = 0.25\,\mathrm{m}^{2}
+$$
+
+**Coefficient de pression localisée** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.25\,\mathrm{m}^{2}}{0.032\,\mathrm{m}^{2}}}\right]\right] = 2.778
+$$
+
+> **Hypothèse:** Une compression transversale ou une armature reprend les efforts de traction transversaux sous la colonne, comme l’exige 4.2.1.11.
+
+**Résistance à la compression du mortier, calculée comme pour le béton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Pression admise sous la plaque d’assise : béton ou mortier** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[2.778 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Distance sur laquelle la plaque d’assise appuie à côté de la colonne, élastiquement** *(par défaut)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 15\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 37\,\mathrm{mm}
+$$
+
+**Surface qui appuie sous la plaque d’assise** *(par défaut)*
+
+$$
+\begin{aligned}
+  A_{eff} &= \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right] \\
+  &= \min\left[140\,\mathrm{mm} + 2 \cdot 37\,\mathrm{mm};\ 180\,\mathrm{mm}\right] \cdot \min\left[140\,\mathrm{mm} + 2 \cdot 37\,\mathrm{mm};\ 180\,\mathrm{mm}\right] \\
+  &= 32400\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+> **Hypothèse:** Le bois de bout de la colonne est scié plan et repose entièrement.
+
+#### Non vérifié
+
+La colonne elle-même, y compris son flambage.
+
+Comment la colonne est fixée au pied de poteau : cela est compris dans la résistance de la fiche technique. Le type «  Tôle insérée  » calcule une tôle dans le bois avec broches.
+
+Un pied de poteau qui surélève la plaque d’assise au-dessus du béton : sa tige en compression.
+
+La fondation elle-même : flexion, poinçonnement et l’armature contre la traction transversale sous la plaque d’assise.
+
+Fatigue, séisme et incendie.
+
+### Compression dans le bois
+
+#### Compression dans le bois – GZT
+
+**Ce que le bois de bout porte sur acier, comprimé le long du fil** *(SIA 265:2012, 6.9.1.3)*
+
+$$
+R_{H,d} = \eta_w \cdot f_{c,0,d} \cdot A_H = 0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 19600\,\mathrm{mm}^{2} = 227.4\,\mathrm{kN}
+$$
+
+**Compression contre résistance**
+
+$$
+P_{Ed} = 120\,\mathrm{kN} \quad \le \quad R_{H,d} = 227.4\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fc,\text{GZT}} = \frac{R_{H,d}}{P_{Ed}} = \frac{227.4\,\mathrm{kN}}{120\,\mathrm{kN}} = 1.89 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Compression dans le bois – Soulèvement par le vent
+
+Pas d’action → pas de vérification.
+
+Déterminant : GZT (le degré de conformité le plus faible).
+
+### Compression sur mortier et béton
+
+#### Compression sur mortier et béton – GZT
+
+**Ce que mortier et béton portent sous cette surface** *(par défaut)*
+
+$$
+R_{B,d} = f_{Rd} \cdot A_{eff} = 18.57\,\mathrm{N}/\mathrm{mm}^{2} \cdot 32400\,\mathrm{mm}^{2} = 601.5\,\mathrm{kN}
+$$
+
+**Compression contre résistance**
+
+$$
+P_{Ed} = 120\,\mathrm{kN} \quad \le \quad R_{B,d} = 601.5\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{R_{B,d}}{P_{Ed}} = \frac{601.5\,\mathrm{kN}}{120\,\mathrm{kN}} = 5.01 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Compression sur mortier et béton – Soulèvement par le vent
+
+Pas d’action → pas de vérification.
+
+Déterminant : GZT (le degré de conformité le plus faible).
+
+### Effort tranchant et soulèvement au bois
+
+#### Effort tranchant et soulèvement au bois – GZT
+
+**Effort tranchant face à la résistance**
+
+$$
+V_{Ed} = 5\,\mathrm{kN} \quad \le \quad V_{Rd} = 12\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{12\,\mathrm{kN}}{5\,\mathrm{kN}} = 2.40 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Effort tranchant et soulèvement au bois – Soulèvement par le vent
+
+**Part de la résistance du produit que demandent ensemble l’effort tranchant et la traction** *(par défaut)*
+
+$$
+n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}} = \frac{6\,\mathrm{kN}}{12\,\mathrm{kN}} + \frac{8\,\mathrm{kN}}{20\,\mathrm{kN}} = 0.9
+$$
+
+**Effort tranchant et traction ensemble**
+
+$$
+n = 0.9 \quad \le \quad 1 = 1
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{V,\text{Wind hebt ab}} = \frac{1}{n} = \frac{1}{0.9} = 1.11 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : Soulèvement par le vent (le degré de conformité le plus faible).
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -17867,6 +18127,18 @@ $$
 b_t = \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right]
 $$
 
+**Bois de bout de la colonne**
+
+$$
+A_H = b \cdot h
+$$
+
+**Surface qui appuie sous la plaque d’assise** *(par défaut)*
+
+$$
+A_{eff} = \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right]
+$$
+
 ### Cisaillement des boulons
 
 **Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
@@ -18497,6 +18769,30 @@ $$
 
 $$
 \sigma_{sd} = 1.2 \cdot f_{yd}
+$$
+
+### Compression dans le bois
+
+**Ce que le bois de bout porte sur acier, comprimé le long du fil** *(SIA 265:2012, 6.9.1.3)*
+
+$$
+R_{H,d} = \eta_w \cdot f_{c,0,d} \cdot A_H
+$$
+
+### Compression sur mortier et béton
+
+**Ce que mortier et béton portent sous cette surface** *(par défaut)*
+
+$$
+R_{B,d} = f_{Rd} \cdot A_{eff}
+$$
+
+### Effort tranchant et soulèvement au bois
+
+**Part de la résistance du produit que demandent ensemble l’effort tranchant et la traction** *(par défaut)*
+
+$$
+n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}}
 $$
 
 ### Fondation
@@ -20009,6 +20305,27 @@ $$
 | Cisaillement dans le joint | GZT | $V_{Rd} = 356.8\,\mathrm{kN}$ | $V_{Ed} = 60.0\,\mathrm{kN}$ | $5.95$ |
 | Longueur des barres | GZT | $l_o = 650\,\mathrm{mm}$ | $l_{sd} = 522\,\mathrm{mm}$ | $1.24$ |
 
+### Colonne en bois sur béton
+
+**Données de l’assemblage**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 140\,\mathrm{mm} \qquad b_p = 180\,\mathrm{mm} \qquad h_p = 180\,\mathrm{mm} \qquad t = 15\,\mathrm{mm} \qquad t_m = 20\,\mathrm{mm} \qquad V_{R,d} = 12\,\mathrm{kN} \qquad Z_{R,d} = 20\,\mathrm{kN}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| GZT | $-120.0$ | $5.0$ |
+| Soulèvement par le vent | $8.0$ | $6.0$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compression dans le bois | GZT | $R_{H,d} = 227.4\,\mathrm{kN}$ | $P_{Ed} = 120.0\,\mathrm{kN}$ | $1.89$ |
+| Compression sur mortier et béton | GZT | $R_{B,d} = 601.5\,\mathrm{kN}$ | $P_{Ed} = 120.0\,\mathrm{kN}$ | $5.01$ |
+| Effort tranchant et soulèvement au bois | Soulèvement par le vent | $1 = 1$ | $n = 0.90$ | $1.11$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -21008,6 +21325,23 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité Cisaillement dans le joint – GZT | $\alpha_{V,\text{GZT}}$ | $5.95$ |  | calculé |
 | Degré de conformité Longueur des barres – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | calculé |
 | Distance entre les barres, de centre à centre | $s$ | $150$ | mm | Valeur par défaut |
+| Largeur du béton sous la colonne, le long de b | $B$ | $500$ | mm | Valeur par défaut |
+| Hauteur du béton sous la colonne | $H$ | $500$ | mm | Valeur par défaut |
+| Longueur du béton sous la colonne, le long de h | $L$ | $500$ | mm | Valeur par défaut |
+| Résistance du pied de poteau contre l’effort tranchant | $V_{R,d}$ | $12$ | kN | Valeur par défaut |
+| Résistance du pied de poteau à la traction | $Z_{R,d}$ | $20$ | kN | Valeur par défaut |
+| Largeur de la colonne | $b$ | $140$ | mm | Valeur par défaut |
+| Largeur de la plaque d’assise, le long de b | $b_p$ | $180$ | mm | Valeur par défaut |
+| Coefficient d’humidité du bois | $\eta_w$ | $0.8$ |  | Valeur par défaut |
+| Résistance à la compression du mortier, caractéristique | $f_{ck,m}$ | $50$ | N/mm² | Valeur par défaut |
+| Profondeur de la colonne | $h$ | $140$ | mm | Valeur par défaut |
+| Longueur de la plaque d’assise, le long de h | $h_p$ | $180$ | mm | Valeur par défaut |
+| Degré de conformité Compression sur mortier et béton – GZT | $\alpha_{N,\text{GZT}}$ | $5.01$ |  | calculé |
+| Degré de conformité Compression dans le bois – GZT | $\alpha_{Fc,\text{GZT}}$ | $1.89$ |  | calculé |
+| Degré de conformité Effort tranchant et soulèvement au bois – GZT | $\alpha_{V,\text{GZT}}$ | $2.40$ |  | calculé |
+| Degré de conformité Effort tranchant et soulèvement au bois – Soulèvement par le vent | $\alpha_{V,\text{Wind hebt ab}}$ | $1.11$ |  | calculé |
+| Épaisseur de la plaque d’assise | $t$ | $15$ | mm | Valeur par défaut |
+| Épaisseur du joint de mortier | $t_m$ | $20$ | mm | Valeur par défaut |
 | Entraxe entre elles, parallèlement au fil | $a_1$ | $85$ | mm | Valeur par défaut |
 | Entraxe des rangées perpendiculairement au fil | $a_2$ | $50$ | mm | Valeur par défaut |
 | Des premières broches au bois de bout | $a_3$ | $85$ | mm | Valeur par défaut |

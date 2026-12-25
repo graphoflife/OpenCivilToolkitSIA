@@ -1,5 +1,5 @@
 ---
-erzeugt: 0d0f74477b8f
+erzeugt: 97eec3eac49e
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -62,7 +62,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Verbindungen**
 
-- [[Verbindungen]] · 39
+- [[Verbindungen]] · 45
 - [[Abscheren der Schrauben]] · 6
 - [[Lochleibung]] · 7
 - [[Riss durch die Löcher]] · 10
@@ -85,6 +85,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Normalkraft und Moment in der Fuge]] · 11
 - [[Schub in der Fuge]] · 11
 - [[Länge der Stäbe]] · 8
+- [[Druck im Holz]] · 2
+- [[Druck auf Mörtel und Beton]] · 2
+- [[Querkraft und Abheben am Holz]] · 3
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 
@@ -353,12 +356,15 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druckfestigkeit eines schiefen Stosses aus Holz]] · $f_{c,\alpha,d}$
 - [[Druckfestigkeit in einer Fuge]] · $f_{c,F}$
 - [[Druckfestigkeit unter einer Fussplatte]] · $f_{Rd}$
+- [[Druckfestigkeit unter einer Schwelle]] · $f_{Rd}$
 - [[Druckfestigkeit vor einer Knagge]] · $f_{K,Rd}$
 - [[Druckwiderstand einer Fuge]] · $N_{Rd}$
 - [[Druckwiderstand einer Fussplatte]] · $N_{Rd}$
 - [[Druckwiderstand einer Stirn auf Holz]] · $R_{c,0,d}$
+- [[Druckwiderstand eines Holzes auf Beton]] · $R_{H,d}$
 - [[Druckwiderstand eines Holzquerschnitts]] · $N_{Rd}^{-}$
 - [[Druckwiderstand unter einem Flansch]] · $C_{Rd}$
+- [[Druckwiderstand unter einem Holz auf Beton]] · $R_{B,d}$
 - [[Druckzonenhöhe aus dem Kräftegleichgewicht]] · $x^{+}$
 - [[Druckzonenhöhe aus dem Spannungsblock]] · $x$
 - [[Druckzonenhöhe im Stützstreifen]] · $x_x$
@@ -408,6 +414,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Fläche des Pfahlquerschnitts]] · $A_b$
 - [[Fläche des Tragrohrs nach Abrostung]] · $A_s$
 - [[Fläche des Tragstabs nach Abrostung]] · $A_s$
+- [[Fläche einer Stirn]] · $A_H$
 - [[Fläche eines Doppel-T-Querschnitts]] · $A_{\text{Q6}}$
 - [[Fläche eines I-Profils]] · $A$
 - [[Fläche eines Kreises]] · $A_{\text{Q2}}$
@@ -422,6 +429,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Fläche eines U-Profils mit geneigten Flanschen]] · $A_{\text{Q16}}$
 - [[Fläche eines U-Profils mit parallelen Flanschen]] · $A_{\text{Q14}}$
 - [[Fläche und Schwerpunkt eines Polygons (Satz von Gauss)]]
+- [[Fläche unter einer Schwelle]] · $A_{eff}$
 - [[Flächenlast innerhalb des Nachweisschnitts]] · $\Delta V_d$
 - [[Flächenträgheitsmoment eines Doppel-T-Querschnitts]] · $I_{y}$
 - [[Flächenträgheitsmoment eines I-Profils um y]] · $I_y$
@@ -697,8 +705,10 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querkraft für die Durchstanzbewehrung]] · $V_{d,s}$
 - [[Querkraft je Länge einer Naht]] · $q_{V,Ed}$
 - [[Querkraft über die Federn der Wände]]
+- [[Querkraft und Zug an einem Produkt]] · $n$
 - [[Querkraftbewehrungsgehalt einer Platte]] · $\rho_w$
 - [[Querkräfte aus den Momenten der Platte]]
+- [[Querkraftwiderstand der Anker in einem Streifen]] · $V_{Rd}$
 - [[Querkraftwiderstand des Pfahls]] · $V_{Rd}$
 - [[Querkraftwiderstand des Tragglieds]] · $V_{Rd}$
 - [[Querkraftwiderstand einer Blechverbunddecke]] · $V_{Rd}$
@@ -735,6 +745,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Rechnerische Überdeckung für die Verankerung]] · $c_d$
 - [[Reduktionsbeiwerte des Schnees]] · $\psi_0$
 - [[Reduzierte Kipplänge]] · $L_{K}$
+- [[Reibung unter einem Holz auf Beton]] · $V_{Rd}$
 - [[Reibung unter einer Fussplatte]] · $V_{Rd}$
 - [[Reibungswinkel der Sohlfuge]] · $\delta_k$
 - [[Reibungswinkel des Gleitkörpers]] · $\varphi_{Gl}$
@@ -967,6 +978,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Wirksame Breite einer Knagge]] · $b_{eff}$
 - [[Wirksame Durchbiegung]] · $w_{eff}$
 - [[Wirksame Fläche unter einer Fussplatte]] · $A_{eff}$
+- [[Wirksame Fläche unter einer Holzstütze]] · $A_{eff}$
 - [[Wirksame Höhe ohne Abzug]] · $d_v^{+}$
 - [[Wirksame Höhe, um die Einlage vermindert]] · $d_v$
 - [[Wirksame Länge der Sohle]] · $L'$
@@ -996,6 +1008,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zugfestigkeit der Stäbe in einer Fuge]] · $f_{s,F}$
 - [[Zugfestigkeit eines Betonstahls]] · $f_{ub}$
 - [[Zugkraft der Bewehrung]] · $F_s$
+- [[Zugwiderstand der Anker in einem Streifen]] · $Z_{Rd}$
 - [[Zugwiderstand der Bewehrung]] · $N_{Rd}$
 - [[Zugwiderstand der Lage]] · $N_{Rd,2,x}$
 - [[Zugwiderstand einer Ankerschraube]] · $F_{t,Rd}$
@@ -1013,7 +1026,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-256 von 843 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+258 von 853 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]
@@ -1075,6 +1088,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Fläche der Längsbewehrung]] · [[opencivil.pfahl.innen#InnererWiderstand|InnererWiderstand._bohrpfahl]]
 - [[Fläche der Sohle]] · [[opencivil.fundament.herleitung#gewicht_schreiben|gewicht_schreiben]]
 - [[Fläche des Auflagers]] · [[opencivil.mauerwerk.nachweise#Teilflaechen.stelle|Teilflaechen.stelle]]
+- [[Fläche einer Stirn]] · [[opencivil.verbindungen.arten.holzstuetze#Holzstuetze.form_schreiben|Holzstuetze.form_schreiben]]
 - [[Fläche eines Doppel-T-Querschnitts]] · [[opencivil.stabwerk.querschnitte]]
 - [[Fläche eines I-Profils]] · [[opencivil.stahlprofile.formen]]
 - [[Fläche eines Kreises]] · [[opencivil.stabwerk.querschnitte]]
@@ -1088,6 +1102,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Fläche eines U-Profils mit geneigten Flanschen]] · [[opencivil.stahlprofile.formen]]
 - [[Fläche eines U-Profils mit parallelen Flanschen]] · [[opencivil.stahlprofile.formen]]
 - [[Fläche und Schwerpunkt eines Polygons (Satz von Gauss)]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse.aufbau_protokollieren|Querschnittsanalyse.aufbau_protokollieren]]
+- [[Fläche unter einer Schwelle]] · [[opencivil.verbindungen.arten.schwellebeton#SchwelleAufBeton.form_schreiben|SchwelleAufBeton.form_schreiben]]
 - [[Flächenträgheitsmoment eines Doppel-T-Querschnitts]] · [[opencivil.stabwerk.querschnitte]]
 - [[Flächenträgheitsmoment eines I-Profils um y]] · [[opencivil.stahlprofile.formen]]
 - [[Flächenträgheitsmoment eines I-Profils um z]] · [[opencivil.stahlprofile.formen]]

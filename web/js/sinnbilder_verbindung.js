@@ -33,6 +33,11 @@ export const ZEICHEN = {
     pfade: ['M9 2v10 M15 2v10 M12 2v10', 'M5.5 12h13v2.5h-13z', 'M2.5 14.5h19v7h-19z',
       'M6 18.4v.01 M11 17.6v.01 M14.5 19.4v.01 M18.5 17.8v.01'],
   },
+  // Ein Holz mit Maserung, darunter der Beton.
+  'vb-paarung-holz_beton': {
+    pfade: ['M8 2h8v10H8z', 'M10.7 4v6 M13.3 5v7', 'M2.5 12h19v9.5h-19z',
+      'M6 16v.01 M11 18.6v.01 M14.5 15.4v.01 M18.5 18.8v.01'],
+  },
   // Beton auf Beton, die Fuge dazwischen rau.
   'vb-paarung-beton_beton': {
     pfade: ['M6 2.5h12v9H6z', 'M2.5 11.5h19v10h-19z',
@@ -167,6 +172,15 @@ export const ZEICHEN = {
     pfade: ['M9 2v9 M15 2v9', 'M2 15h20v7H2z', 'M5 8.5V20 M19 8.5V20', 'M3.4 20h3.2 M17.4 20h3.2'],
     flaechen: ['M3 11h18v2.4H3z'],
   },
+  // Eine Holzstütze auf ihrer Platte.
+  'vb-art-holzstuetze': {
+    pfade: ['M7.5 2h9v11h-9z', 'M10.5 4.5v6 M13.5 4v7', 'M2.5 17h19v5h-19z'],
+    flaechen: ['M5 13h14v2.4H5z'],
+  },
+  // Eine Schwelle mit zwei Ankern.
+  'vb-art-schwellebeton': {
+    pfade: ['M2 7h20v6H2z', 'M9 10h6', 'M2 15.5h20V22H2z', 'M6 4v15 M18 4v15', 'M4.6 4h2.8 M16.6 4h2.8'],
+  },
   // Eine Fuge, in der sich zwei Betone gegeneinander schieben.
   'vb-art-betonierfuge': {
     pfade: ['M3 3h18v7H3z', 'M3 14h18v7H3z', 'M3 12l2-1 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-1', 'M8 6.5h8 M13.8 4.8l2.2 1.7-2.2 1.7',
@@ -230,6 +244,12 @@ export const ZEICHEN = {
   },
   'vb-schub-knagge': {
     pfade: ['M4 4h16v4H4z', 'M9 8v9h6V8', 'M2.5 11H9 M15 11h6.5'],
+  },
+  'vb-halt-reibung': {
+    pfade: ['M4 7h16v4H4z', 'M3 14h18', 'M5 17l-2 3 M10 17l-2 3 M15 17l-2 3 M20 17l-2 3'],
+  },
+  'vb-halt-produkt': {
+    pfade: ['M8 2h8v9H8z', 'M8 5H5v8H2 M16 5h3v8h3', 'M2 13h20', 'M3.5 11v8 M20.5 11v8'],
   },
   // Die Richtung von V am Grundriss der Stütze: längs des Stegs, längs der Flansche.
   'vb-richtung-steg': {

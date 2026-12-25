@@ -1,5 +1,5 @@
 ---
-erzeugt: 4446137dda7a
+erzeugt: 7b3194083498
 art: modul
 tags: [modul]
 ---
@@ -576,6 +576,7 @@ nimmt sie die Zeilenbreite ein, und nur diese Spalten brechen um
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.holz_beton]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]

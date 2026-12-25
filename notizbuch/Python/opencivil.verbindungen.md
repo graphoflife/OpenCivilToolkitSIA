@@ -1,5 +1,5 @@
 ---
-erzeugt: 0cb979bd485d
+erzeugt: 052d6b3b066d
 art: modul
 tags: [modul]
 ---
@@ -28,6 +28,7 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.fuss]] – woraus der Fuss einer Stahlstütze auf Beton für seine Nachweise besteht.
 - [[opencivil.verbindungen.gruppe]] – ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.
 - [[opencivil.verbindungen.hilfe]] – die Hilfe je Kapitel der Maske einer Verbindung.
+- [[opencivil.verbindungen.holzfuss]] – woraus ein Holz auf Beton für seine Nachweise besteht.
 - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
 - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
 - [[opencivil.verbindungen.nachweise_druck]] – die Nachweise, wo Holz auf Holz drückt (SIA 265:2012).
@@ -35,6 +36,7 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.nachweise_fuge]] – die Nachweise in einer Fuge zwischen zwei Betonen (SIA 262:2025).
 - [[opencivil.verbindungen.nachweise_fuss]] – die Nachweise am Fuss einer Stahlstütze auf Beton.
 - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).
+- [[opencivil.verbindungen.nachweise_holzfuss]] – die Nachweise für ein Holz auf Beton (SIA 265:2012, SIA 262:2025).
 - [[opencivil.verbindungen.nachweise_versatz]] – die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).
 - [[opencivil.verbindungen.uebersicht]] – was über der Nachweistabelle einer Verbindung steht.
 - [[opencivil.verbindungen.zeichnung]] – woraus das Bild einer Verbindung besteht.

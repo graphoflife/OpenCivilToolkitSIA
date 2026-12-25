@@ -1,5 +1,5 @@
 ---
-erzeugt: 24061230fd81
+erzeugt: 7dfeafabfe51
 art: modul
 tags: [modul]
 ---
@@ -32,6 +32,8 @@ hält V, sonst eine Knagge HEB 100 von 130 mm. Ein L 80 × 80 × 8 mit drei M20
 10 mm mit 2 × 3 M20 8.8, 110 mm über den Steg, und Kehlnähten von 4 mm.
 Dieselbe HEB 200 eingespannt: eine Platte 400 × 300 × 30 mm auf einem Beton von
 1.5 × 1.5 × 1.0 m und je Seite zwei gerippte Stäbe ⌀20 mit M20, 900 mm im Beton.
+Eine Holzstütze 140 × 140 auf einer Platte 180 × 180 × 15 mm und eine Schwelle
+140 × 100 auf 20 mm Mörtel, beide durch Reibung mit μ = 0.20 gehalten.
 Ein Meter einer glatten Fuge von 250 mm Dicke mit ⌀12 alle 150 mm an beiden
 Seiten; als Anschluss einer Wand unten mit Haken, oben gestossen.
 
@@ -396,6 +398,8 @@ Eine Verbindung – siehe Dateikopf.
 - `versatz: VersatzEintrag = teil(VersatzEintrag, heisst=T('Versatz'))`
 - `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
 - `einspannung: EinspannungEintrag = teil(EinspannungEintrag, heisst=T('Eingespannter Stützenfuss'))`
+- `holzstuetze: HolzstuetzeEintrag = teil(HolzstuetzeEintrag, heisst=T('Holzstütze auf Beton'))`
+- `schwellebeton: SchwelleBetonEintrag = teil(SchwelleBetonEintrag, heisst=T('Schwelle auf Beton'))`
 - `betonierfuge: BetonierfugeEintrag = teil(BetonierfugeEintrag, heisst=T('Betonierfuge'))`
 - `bewehrungsanschluss: BewehrungsanschlussEintrag = teil(BewehrungsanschlussEintrag, heisst=T('Bewehrungsanschluss'))`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
@@ -499,6 +503,7 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.projekt.verbindung_beton]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
+- [[opencivil.projekt.verbindung_holz_beton]]
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.stahlprofile.winkel]]
 - [[opencivil.verbindungen.arten]]
@@ -524,4 +529,5 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.projekt.verbindung_beton]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
+- [[opencivil.projekt.verbindung_holz_beton]]
 - [[opencivil.web.verbindungsdaten]]

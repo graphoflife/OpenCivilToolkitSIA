@@ -1,5 +1,5 @@
 ---
-erzeugt: e7d2301e9cd5
+erzeugt: 9b7c9e028d7d
 art: modul
 tags: [modul]
 ---
@@ -17,4 +17,5 @@ tags: [modul]
 - [[opencivil.verbindungen.mittel.querdruck]] – was Holz quer zur Faser und an seiner Stirn drücken darf.
 - [[opencivil.verbindungen.mittel.schraube]] – Schrauben im Stahlbau: Tabellen und Widerstände.
 - [[opencivil.verbindungen.mittel.stabduebel]] – Stabdübel und Bolzen im Holz.
+- [[opencivil.verbindungen.mittel.unterlage]] – worauf ein Fuss steht: Mörtel, der Beton darunter und die Platte darüber.
 - [[opencivil.verbindungen.mittel.versatz]] – eine Strebe, die in einem Einschnitt auf einen Gurt drückt.

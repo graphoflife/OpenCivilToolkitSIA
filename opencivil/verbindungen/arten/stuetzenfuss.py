@@ -8,11 +8,9 @@ hält die Reibung oder eine Knagge: ein Stück I-Profil unter der Platte, in
 einer Aussparung vergossen.
 
 WAS DER BETON TRÄGT:
-Das Kleinere von k_c · f_cd des Betons (SIA 262:2025, 4.2.1.11), k_c für die
-ganze Platte als Teilfläche -- mit einer kleineren wäre er grösser --, und
-0.6 · f_cd des Mörtels (4.3.4.3.2; Benutzer, 2026-12-22). Der Mörtel hat
-dieselben Beiwerte wie der Beton. Welche Fläche drückt, sagt
-:mod:`opencivil.verbindungen.fuss`.
+Beton und Mörtel nach :mod:`~opencivil.verbindungen.mittel.unterlage`, k_c für
+die ganze Platte als Teilfläche -- mit einer kleineren wäre er grösser. Welche
+Fläche drückt, sagt :mod:`opencivil.verbindungen.fuss`.
 
 DIE KRÄFTE:
 N und V gelten an der Unterkante der Fussplatte. Eine Knagge gibt V um z_K
@@ -51,21 +49,11 @@ from opencivil.verbindungen.bauteil import (
 from opencivil.verbindungen.fuss import (
     Aufstand, Fuss, Fusswirkung, Knagge, Naht, ueberstand,
 )
-from opencivil.verbindungen.mittel import kehlnaht
+from opencivil.verbindungen.mittel import kehlnaht, unterlage
+from opencivil.verbindungen.mittel.unterlage import TOLERANZ
 from opencivil.verbindungen.zeichnung import Sicht
 
-REFERENZ_MOERTEL = "SIA 262:2025, 4.3.4.3.2"
-REFERENZ_FUGE = "SIA 262:2025, 5.5.5.5"
 REFERENZ_EINLEITUNG = "SIA 263:2013, 6.8.1.3"
-
-#: Wie viel seiner Druckfestigkeit der Mörtel in einer Fuge trägt (4.3.4.3.2).
-K_MOERTEL = 0.6
-
-#: Wie dick eine Mörtelfuge höchstens sein soll, bezogen auf ihre Breite (5.5.5.5).
-FUGE_BIS = 0.15
-
-#: Unter diesem Abstand gelten zwei Masse als gleich, m.
-TOLERANZ = 1e-9
 
 
 # ===========================================================================
@@ -121,12 +109,7 @@ def _platte() -> List[Feld]:
 
 def _beton() -> List[Feld]:
     return [
-        Feld("t_m", "t_m", MM, T("Dicke der Mörtelfuge"), 0, REFERENZ_FUGE,
-             beschriftung=T("Mörtelfuge"), schritt=5,
-             hinweis=T("Höchstens 15 % der kleineren Seite der Platte")),
-        Feld("f_ckm", "f_{ck,m}", N_PRO_MM2, T("Druckfestigkeit des Mörtels, charakteristisch"), 0,
-             REFERENZ_FUGE, beschriftung=T("Mörtelfestigkeit"), schritt=5,
-             hinweis=T("Am Zylinder, aus dem Datenblatt; mindestens 20 N/mm²")),
+        *unterlage.moertelfelder(T("Höchstens 15 % der kleineren Seite der Platte")),
         Feld("L", "L", MM, T("Länge des Betons unter der Stütze, in der Richtung des Stegs"), 0,
              beschriftung=T("Länge des Betons"), schritt=50,
              hinweis=T("In der Richtung des Stegs, die Stütze in der Mitte")),
@@ -280,11 +263,6 @@ class Form:
 # ===========================================================================
 
 
-def moertelfestigkeit(f_ck: float, eta_t: float, gamma_c: float) -> float:
-    """f_cd des Mörtels in N/m², wie beim Beton (SIA 262:2025, 2.4.2.3, 4.2.1.2)."""
-    return min(1.0, (40e6 / f_ck) ** (1.0 / 3.0)) * eta_t * f_ck / gamma_c
-
-
 class Stuetzenfuss(Verbindung):
     """Eine Stütze auf Beton -- ``stoffe`` je Rolle: ``stuetze``, ``blech`` und ``beton``."""
 
@@ -312,14 +290,12 @@ class Stuetzenfuss(Verbindung):
 
     def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None:
         f: Form = b.form
-        f_cd, f_yd = e.g("f_cd_beton").si, e.g("f_yd_blech").si
-        moertel = K_MOERTEL * moertelfestigkeit(e.g("f_ckm").si, e.g("eta_t_beton").si,
-                                                e.g("gamma_c_beton").si)
-        unten = min(self.pressung(f).k_c * f_cd, moertel)
+        f_yd = e.g("f_yd_blech").si
+        unten = unterlage.tragfaehig(e, self.pressung(f).k_c)
         c = ueberstand(f.t, f_yd, unten)
         knagge = None
         if f.knagge is not None:
-            vorn = min(f_cd, moertel)
+            vorn = unterlage.tragfaehig(e)
             m = {k: v * 1e-3 for k, v in f.knagge.masse.items()}
             knagge = Knagge(f.knagge, f.h_n, f.z_K, min(m["b"], m["t_w"] + 2.0 * ueberstand(
                 m["t_f"], f_yd, vorn)), vorn)
@@ -340,12 +316,7 @@ class Stuetzenfuss(Verbindung):
 
     def _hinweise(self, f: Form) -> List[str]:
         """Was auffällt, ohne ein Nachweis zu sein: die Dicke der Fuge und der Nähte."""
-        saetze = []
-        bis = FUGE_BIS * min(f.h_p, f.b_p)
-        if f.t_m > bis + TOLERANZ:
-            saetze.append(T("Eine Mörtelfuge soll höchstens 15 % ihrer Breite dick sein, hier "
-                            "{bis:.0f} mm ({stelle}).", bis=bis * 1e3,
-                            stelle=normstelle(REFERENZ_FUGE)))
+        saetze = unterlage.fugenhinweis(f.t_m, min(f.h_p, f.b_p))
         saetze += kehlnaht.hinweise(f.a, min(f.mm("t_w"), f.mm("t_f")), f.t)
         if f.knagge is not None:
             duenn = min(f.knagge.masse["t_w"], f.knagge.masse["t_f"]) * 1e-3
@@ -361,7 +332,7 @@ class Stuetzenfuss(Verbindung):
         fuss: Fuss = b.bausteine
         p.text(self.lage(f, dict(stuetze=f.stuetze.name, h_p=f.h_p * 1e3, b_p=f.b_p * 1e3,
                                  t=f.t * 1e3, t_m=f.t_m * 1e3)))
-        self._festigkeit_schreiben(f, fuss, e, p, w)
+        unterlage.tragfaehig_schreiben(p, w, e, fuss.f, self.pressung(f), f.L, T("Fläche der Fussplatte"))
         self._flaeche_schreiben(f, fuss, e, p, w)
         self._naht_schreiben(f, fuss, p, w)
         if fuss.knagge is not None:
@@ -372,45 +343,14 @@ class Stuetzenfuss(Verbindung):
         return T("{stuetze} auf einer Fussplatte {h_p:.0f} × {b_p:.0f} × {t:.0f} mm, auf {t_m:.0f} "
                  "mm Mörtel. N und V gelten an der Unterkante der Platte.", **masse)
 
-    def _festigkeit_schreiben(self, f: Form, fuss: Fuss, e: Eingaben, p: Protokoll,
-                              w: Zwischenwerte) -> None:
-        fl = self.pressung(f)
-        _, k_c = oertliche_pressung.beiwert_schreiben(
-            p, w, fl, seite=e["L"] if abs(fl.a - f.L) <= TOLERANZ else e["B"], h=e["H"],
-            belastet=T("Fläche der Fussplatte"))
-        if fl.k_c > 1.0:
-            p.annahme(T("Die Querzugkräfte unter der Stütze nehmen Querdruck oder Bewehrung auf, "
-                        "wie 4.2.1.11 es verlangt."))
-        f_cdm = self._moertel_schreiben(e, p, w)
-        p.formel(w.spannung("f_Rd", "f_{Rd}", fuss.f, stellen=2),
-                 r"\min\left[@k \cdot @f;\ 0.6 \cdot @m\right]",
-                 {"k": k_c, "f": e["f_cd_beton"], "m": f_cdm},
-                 titel=T("Was unter der Platte drücken darf: Beton oder Mörtel"),
-                 referenz=REFERENZ_MOERTEL, name="Druckfestigkeit unter einer Fussplatte")
-
-    @staticmethod
-    def _moertel_schreiben(e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Wert:
-        zahlen = {k: e[n] for k, n in (("f", "f_ckm"), ("t", "eta_t_beton"), ("g", "gamma_c_beton"))}
-        f_cdm = w.spannung("f_cdm", "f_{cd,m}", moertelfestigkeit(
-            *(zahlen[k].groesse.si for k in "ftg")), stellen=2)
-        p.formel(f_cdm, r"\min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{@f}\right)^{1/3};\ "
-                        r"1.0\right] \cdot \frac{@t \cdot @f}{@g}", zahlen,
-                 titel=T("Druckfestigkeit des Mörtels, gerechnet wie Beton"),
-                 referenz="SIA 262:2025, 2.4.2.3, (2)", name="Druckfestigkeit eines Fugenmörtels")
-        return f_cdm
-
     @staticmethod
     def _flansch_schreiben(f: Form, fuss: Fuss, e: Eingaben, p: Protokoll,
                            w: Zwischenwerte) -> Dict[str, Wert]:
         """Der Streifen unter einem Flansch. Zurück kommen seine Masse und die der Stütze."""
         a = fuss.aufstand
         h, b, t_w, t_f = (w.laenge(k, k, f.mm(k)) for k in ("h", "b", "t_w", "t_f"))
-        c = w.laenge("c", "c", f.c)
-        p.formel(c, r"@t \cdot \sqrt{\frac{@y}{3 \cdot @f}}",
-                 {"t": e["t"], "y": e["f_yd_blech"],
-                  "f": w.spannung("f_Rd", "f_{Rd}", fuss.f, stellen=2)},
-                 titel=T("So weit neben Flansch und Steg drückt die Platte, elastisch"),
-                 referenz="nach Vorgabe", name="Wirksamer Überstand eines Blechs")
+        c = unterlage.ueberstand_schreiben(
+            p, w, e, f.c, fuss.f, T("So weit neben Flansch und Steg drückt die Platte, elastisch"))
         b_f = w.laenge("b_f", "b_f", a.b_f)
         p.formel(b_f, r"\min\left[@p;\ @b + 2 \cdot @c\right]", {"p": e["b_p"], "b": b, "c": c},
                  titel=T("Streifen unter einem Flansch, Länge"), referenz="nach Vorgabe",
@@ -475,10 +415,10 @@ class Stuetzenfuss(Verbindung):
                  referenz="nach Vorgabe", name="Hebelarm einer Knagge")
         f_K = w.spannung("f_K", "f_{K,Rd}", k.f, stellen=2)
         p.formel(f_K, r"\min\left[@f;\ 0.6 \cdot @m\right]",
-                 {"f": e["f_cd_beton"], "m": w.spannung("f_cdm", "f_{cd,m}", moertelfestigkeit(
-                     e.g("f_ckm").si, e.g("eta_t_beton").si, e.g("gamma_c_beton").si), stellen=2)},
+                 {"f": e["f_cd_beton"], "m": w.spannung(
+                     "f_cdm", "f_{cd,m}", unterlage.moertelfestigkeit(e), stellen=2)},
                  titel=T("Was vor der Knagge drücken darf: Beton oder Verguss, ohne Erhöhung"),
-                 referenz=REFERENZ_MOERTEL, name="Druckfestigkeit vor einer Knagge")
+                 referenz=unterlage.REFERENZ_MOERTEL, name="Druckfestigkeit vor einer Knagge")
         masse = {n: w.laenge(f"{n}_K", zeichen, k.profil.masse[n] * 1e-3)
                  for n, zeichen in (("b", "b_{K}"), ("t_w", "t_{w,K}"), ("t_f", "t_{f,K}"))}
         c_K = w.laenge("c_K", "c_K", ueberstand(masse["t_f"].groesse.si, e.g("f_yd_blech").si, k.f))

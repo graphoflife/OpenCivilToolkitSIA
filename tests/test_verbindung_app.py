@@ -164,8 +164,18 @@ class TestKatalog(unittest.TestCase):
             "versatz": ["strebe", "gurt", "einschnitt", "kombinationen"],
             "stuetzenfuss": ["platte", "beton", "schub", "kombinationen"],
             "einspannung": ["platte", "anker", "beton", "schub", "kombinationen"],
+            "holzstuetze": ["stuetze", "platte", "beton", "halt", "kombinationen"],
+            "schwellebeton": ["schwelle", "beton", "halt", "kombinationen"],
             "betonierfuge": ["fuge", "staebe", "kombinationen"],
             "bewehrungsanschluss": ["fuge", "staebe", "kombinationen"]})
+
+    def test_jede_art_bringt_die_felder_ihrer_maske_mit(self):
+        """Die Seite sucht sie unter dem Schlüssel der Art; fehlt er, bricht sie beim Wechsel ab."""
+        k = katalogdaten.katalog()
+        arten = [a["wert"] for p in k["verbindung"]["paarungen"] for a in p["arten"]]
+        for teil in ("vorgaben", "felder", "vorlagen"):
+            with self.subTest(teil=teil):
+                self.assertEqual([a for a in arten if a not in k[teil]], [])
 
     def test_jede_art_steht_unter_einer_paarung(self):
         k = katalogdaten.katalog()["verbindung"]
@@ -176,12 +186,14 @@ class TestKatalog(unittest.TestCase):
                           "holz_holz": ["laschenstoss", "gekreuzt", "schwelle", "holzauflager",
                                         "versatz"],
                           "stahl_beton": ["stuetzenfuss", "einspannung"],
+                          "holz_beton": ["holzstuetze", "schwellebeton"],
                           "beton_beton": ["betonierfuge", "bewehrungsanschluss"]})
         self.assertEqual([a for a, nimmt in k["nimmt"].items() if "M" in nimmt],
                          ["schlitzblech", "aussenbleche", "laschenstoss", "gekreuzt", "einspannung",
                           "bewehrungsanschluss"])
         self.assertEqual(k["stossartig"], ["schlitzblech", "aussenbleche", "laschenstoss",
-                                           "gekreuzt", "schwelle", "holzauflager", "versatz"])
+                                           "gekreuzt", "schwelle", "holzauflager", "versatz",
+                                           "holzstuetze", "schwellebeton"])
 
 
 class TestBeispiele(unittest.TestCase):
@@ -189,7 +201,7 @@ class TestBeispiele(unittest.TestCase):
     def test_das_beispiel_ist_erfuellt(self):
         p = Projekt.beispiel()
         (v, stab, fuss, rahmen, verband, platte, winkel, zange, stoss, kreuz, schwelle, ende,
-         strebe, mast, wand) = p.verbindungen
+         strebe, mast, wand, pfosten) = p.verbindungen
         daten = gerechnet(p)
         ist = urteile(daten, v)
         self.assertEqual(list(ist), ["Abscheren der Schrauben", "Lochleibung",
@@ -242,6 +254,10 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(set(staende(daten, wand).values()), {"erfuellt"})
         ist = urteile(daten, wand)
         self.assertEqual(min(ist, key=ist.get), "Länge der Stäbe")
+        # «am knappsten ist der Schuh, wenn der Wind abhebt»
+        self.assertEqual(set(staende(daten, pfosten).values()), {"erfuellt"})
+        ist = urteile(daten, pfosten)
+        self.assertEqual(min(ist, key=ist.get), "Querkraft und Abheben am Holz")
         # «Am knappsten ist der Druck unter der Platte»
         self.assertEqual(set(staende(daten, fuss).values()), {"erfuellt"})
         ist = urteile(daten, fuss)
@@ -302,7 +318,7 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(je["Flachstahl am Knotenblech"], {"erfuellt"})
         self.assertIn("verfehlt", je["Zu wenige Schrauben"])
         self.assertEqual(je["Stab stösst an die Naht"], set())
-        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True] * 10)
+        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True] * 11)
 
 
 if __name__ == "__main__":

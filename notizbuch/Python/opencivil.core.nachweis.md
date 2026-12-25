@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a835f8b64cb
+erzeugt: 74fa921651ec
 art: modul
 tags: [modul]
 ---
@@ -746,6 +746,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.verbindungen.nachweise_fuge]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.nachweise_holzfuss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.boeschungsdaten]]

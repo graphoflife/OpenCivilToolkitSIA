@@ -1,6 +1,6 @@
 # Beispiel
 
-702 calcoli eseguiti, 871 valori determinati.
+719 calcoli eseguiti, 890 valori determinati.
 
 ## Sviluppo
 
@@ -10129,6 +10129,266 @@ $$
 \alpha_{l,\text{GZT}} = \frac{l_o}{l_{sd}} = \frac{650\,\mathrm{mm}}{522\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+### Pilastro in legno su calcestruzzo: Pilastro in legno su calcestruzzo
+
+**Larghezza del pilastro**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Profondità del pilastro**
+
+$$
+h = 140\,\mathrm{mm}
+$$
+
+**Larghezza della piastra di base, lungo b**
+
+$$
+b_p = 180\,\mathrm{mm}
+$$
+
+**Lunghezza della piastra di base, lungo h**
+
+$$
+h_p = 180\,\mathrm{mm}
+$$
+
+**Spessore della piastra di base**
+
+$$
+t = 15\,\mathrm{mm}
+$$
+
+**Spessore del giunto di malta** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 20\,\mathrm{mm}
+$$
+
+**Resistenza alla compressione della malta, caratteristica** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Larghezza del calcestruzzo sotto il pilastro, lungo b**
+
+$$
+B = 500\,\mathrm{mm}
+$$
+
+**Lunghezza del calcestruzzo sotto il pilastro, lungo h**
+
+$$
+L = 500\,\mathrm{mm}
+$$
+
+**Altezza del calcestruzzo sotto il pilastro**
+
+$$
+H = 500\,\mathrm{mm}
+$$
+
+**Resistenza del portapilastro contro la forza di taglio** *(per impostazione)*
+
+$$
+V_{R,d} = 12\,\mathrm{kN}
+$$
+
+**Resistenza del portapilastro a trazione** *(per impostazione)*
+
+$$
+Z_{R,d} = 20\,\mathrm{kN}
+$$
+
+**Coefficiente di umidità del legno** *(SIA 265:2012, 3.2.1.3, tabella 4)*
+
+$$
+\eta_w = 0.8
+$$
+
+#### Forma
+
+Pilastro 140 × 140 mm in GL24h su una piastra di base 180 × 180 × 15 mm, su 20 mm di malta. N e V valgono alla faccia inferiore della piastra di base, N sull’asse del pilastro.
+
+**Testa del pilastro**
+
+$$
+A_H = b \cdot h = 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 19600\,\mathrm{mm}^{2}
+$$
+
+**Lato della superficie di ripartizione** *(SIA 262:2025, 4.2.1.11, figura 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[500\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 0.5\,\mathrm{m}
+$$
+
+**Area della piastra di base**
+
+$$
+A_{c0} = 0.032\,\mathrm{m}^{2}
+$$
+
+**Superficie di ripartizione, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, figura 15)*
+
+$$
+A_{c1} = 0.25\,\mathrm{m}^{2}
+$$
+
+**Coefficiente di pressione localizzata** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.25\,\mathrm{m}^{2}}{0.032\,\mathrm{m}^{2}}}\right]\right] = 2.778
+$$
+
+> **Ipotesi:** Una compressione trasversale o un’armatura assorbe le trazioni trasversali sotto il pilastro, come richiede 4.2.1.11.
+
+**Resistenza alla compressione della malta, calcolata come per il calcestruzzo** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Pressione ammessa sotto la piastra di base: calcestruzzo o malta** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[2.778 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Fin dove la piastra di base preme accanto al pilastro, elasticamente** *(per impostazione)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 15\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 37\,\mathrm{mm}
+$$
+
+**Superficie che preme sotto la piastra di base** *(per impostazione)*
+
+$$
+\begin{aligned}
+  A_{eff} &= \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right] \\
+  &= \min\left[140\,\mathrm{mm} + 2 \cdot 37\,\mathrm{mm};\ 180\,\mathrm{mm}\right] \cdot \min\left[140\,\mathrm{mm} + 2 \cdot 37\,\mathrm{mm};\ 180\,\mathrm{mm}\right] \\
+  &= 32400\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+> **Ipotesi:** La testa del pilastro è segata piana e appoggia per intero.
+
+#### Non verificato
+
+Il pilastro stesso, compresa la sua instabilità flessionale.
+
+Come il pilastro è fissato al portapilastro: è compreso nella resistenza della scheda tecnica. Il tipo «Lamiera interna» calcola una lamiera nel legno con spinotti.
+
+Un portapilastro che solleva la piastra di base dal calcestruzzo: la sua barra filettata in compressione.
+
+La fondazione stessa: flessione, punzonamento e l’armatura contro la trazione trasversale sotto la piastra di base.
+
+Fatica, terremoto e incendio.
+
+### Compressione nel legno
+
+#### Compressione nel legno – GZT
+
+**Quanto porta la testa su acciaio, compressa lungo la fibratura** *(SIA 265:2012, 6.9.1.3)*
+
+$$
+R_{H,d} = \eta_w \cdot f_{c,0,d} \cdot A_H = 0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 19600\,\mathrm{mm}^{2} = 227.4\,\mathrm{kN}
+$$
+
+**Compressione contro resistenza**
+
+$$
+P_{Ed} = 120\,\mathrm{kN} \quad \le \quad R_{H,d} = 227.4\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fc,\text{GZT}} = \frac{R_{H,d}}{P_{Ed}} = \frac{227.4\,\mathrm{kN}}{120\,\mathrm{kN}} = 1.89 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Compressione nel legno – Sollevamento da vento
+
+Nessun’azione → nessuna verifica.
+
+Determinante: GZT (il grado di conformità minimo).
+
+### Compressione su malta e calcestruzzo
+
+#### Compressione su malta e calcestruzzo – GZT
+
+**Quanto portano malta e calcestruzzo sotto questa superficie** *(per impostazione)*
+
+$$
+R_{B,d} = f_{Rd} \cdot A_{eff} = 18.57\,\mathrm{N}/\mathrm{mm}^{2} \cdot 32400\,\mathrm{mm}^{2} = 601.5\,\mathrm{kN}
+$$
+
+**Compressione contro resistenza**
+
+$$
+P_{Ed} = 120\,\mathrm{kN} \quad \le \quad R_{B,d} = 601.5\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{R_{B,d}}{P_{Ed}} = \frac{601.5\,\mathrm{kN}}{120\,\mathrm{kN}} = 5.01 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Compressione su malta e calcestruzzo – Sollevamento da vento
+
+Nessun’azione → nessuna verifica.
+
+Determinante: GZT (il grado di conformità minimo).
+
+### Forza di taglio e sollevamento al legno
+
+#### Forza di taglio e sollevamento al legno – GZT
+
+**Forza di taglio rispetto alla resistenza**
+
+$$
+V_{Ed} = 5\,\mathrm{kN} \quad \le \quad V_{Rd} = 12\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{12\,\mathrm{kN}}{5\,\mathrm{kN}} = 2.40 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Forza di taglio e sollevamento al legno – Sollevamento da vento
+
+**Quanta parte della resistenza del prodotto richiedono insieme la forza di taglio e la trazione** *(per impostazione)*
+
+$$
+n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}} = \frac{6\,\mathrm{kN}}{12\,\mathrm{kN}} + \frac{8\,\mathrm{kN}}{20\,\mathrm{kN}} = 0.9
+$$
+
+**Forza di taglio e trazione insieme**
+
+$$
+n = 0.9 \quad \le \quad 1 = 1
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{V,\text{Wind hebt ab}} = \frac{1}{n} = \frac{1}{0.9} = 1.11 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: Sollevamento da vento (il grado di conformità minimo).
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -17867,6 +18127,18 @@ $$
 b_t = \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right]
 $$
 
+**Testa del pilastro**
+
+$$
+A_H = b \cdot h
+$$
+
+**Superficie che preme sotto la piastra di base** *(per impostazione)*
+
+$$
+A_{eff} = \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right]
+$$
+
 ### Taglio dei bulloni
 
 **Componente lungo l’asta, da N e M** *(SIA 263:2013, 6.6.3.1)*
@@ -18497,6 +18769,30 @@ $$
 
 $$
 \sigma_{sd} = 1.2 \cdot f_{yd}
+$$
+
+### Compressione nel legno
+
+**Quanto porta la testa su acciaio, compressa lungo la fibratura** *(SIA 265:2012, 6.9.1.3)*
+
+$$
+R_{H,d} = \eta_w \cdot f_{c,0,d} \cdot A_H
+$$
+
+### Compressione su malta e calcestruzzo
+
+**Quanto portano malta e calcestruzzo sotto questa superficie** *(per impostazione)*
+
+$$
+R_{B,d} = f_{Rd} \cdot A_{eff}
+$$
+
+### Forza di taglio e sollevamento al legno
+
+**Quanta parte della resistenza del prodotto richiedono insieme la forza di taglio e la trazione** *(per impostazione)*
+
+$$
+n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}}
 $$
 
 ### Fondazione
@@ -20009,6 +20305,27 @@ $$
 | Taglio nel giunto | GZT | $V_{Rd} = 356.8\,\mathrm{kN}$ | $V_{Ed} = 60.0\,\mathrm{kN}$ | $5.95$ |
 | Lunghezza delle barre | GZT | $l_o = 650\,\mathrm{mm}$ | $l_{sd} = 522\,\mathrm{mm}$ | $1.24$ |
 
+### Pilastro in legno su calcestruzzo
+
+**Dati del collegamento**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 140\,\mathrm{mm} \qquad b_p = 180\,\mathrm{mm} \qquad h_p = 180\,\mathrm{mm} \qquad t = 15\,\mathrm{mm} \qquad t_m = 20\,\mathrm{mm} \qquad V_{R,d} = 12\,\mathrm{kN} \qquad Z_{R,d} = 20\,\mathrm{kN}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| GZT | $-120.0$ | $5.0$ |
+| Sollevamento da vento | $8.0$ | $6.0$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compressione nel legno | GZT | $R_{H,d} = 227.4\,\mathrm{kN}$ | $P_{Ed} = 120.0\,\mathrm{kN}$ | $1.89$ |
+| Compressione su malta e calcestruzzo | GZT | $R_{B,d} = 601.5\,\mathrm{kN}$ | $P_{Ed} = 120.0\,\mathrm{kN}$ | $5.01$ |
+| Forza di taglio e sollevamento al legno | Sollevamento da vento | $1 = 1$ | $n = 0.90$ | $1.11$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -21008,6 +21325,23 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità Taglio nel giunto – GZT | $\alpha_{V,\text{GZT}}$ | $5.95$ |  | calcolato |
 | Grado di conformità Lunghezza delle barre – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | calcolato |
 | Distanza tra le barre, da centro a centro | $s$ | $150$ | mm | Valore predefinito |
+| Larghezza del calcestruzzo sotto il pilastro, lungo b | $B$ | $500$ | mm | Valore predefinito |
+| Altezza del calcestruzzo sotto il pilastro | $H$ | $500$ | mm | Valore predefinito |
+| Lunghezza del calcestruzzo sotto il pilastro, lungo h | $L$ | $500$ | mm | Valore predefinito |
+| Resistenza del portapilastro contro la forza di taglio | $V_{R,d}$ | $12$ | kN | Valore predefinito |
+| Resistenza del portapilastro a trazione | $Z_{R,d}$ | $20$ | kN | Valore predefinito |
+| Larghezza del pilastro | $b$ | $140$ | mm | Valore predefinito |
+| Larghezza della piastra di base, lungo b | $b_p$ | $180$ | mm | Valore predefinito |
+| Coefficiente di umidità del legno | $\eta_w$ | $0.8$ |  | Valore predefinito |
+| Resistenza alla compressione della malta, caratteristica | $f_{ck,m}$ | $50$ | N/mm² | Valore predefinito |
+| Profondità del pilastro | $h$ | $140$ | mm | Valore predefinito |
+| Lunghezza della piastra di base, lungo h | $h_p$ | $180$ | mm | Valore predefinito |
+| Grado di conformità Compressione su malta e calcestruzzo – GZT | $\alpha_{N,\text{GZT}}$ | $5.01$ |  | calcolato |
+| Grado di conformità Compressione nel legno – GZT | $\alpha_{Fc,\text{GZT}}$ | $1.89$ |  | calcolato |
+| Grado di conformità Forza di taglio e sollevamento al legno – GZT | $\alpha_{V,\text{GZT}}$ | $2.40$ |  | calcolato |
+| Grado di conformità Forza di taglio e sollevamento al legno – Sollevamento da vento | $\alpha_{V,\text{Wind hebt ab}}$ | $1.11$ |  | calcolato |
+| Spessore della piastra di base | $t$ | $15$ | mm | Valore predefinito |
+| Spessore del giunto di malta | $t_m$ | $20$ | mm | Valore predefinito |
 | Distanza tra loro, parallelamente alla fibratura | $a_1$ | $85$ | mm | Valore predefinito |
 | Distanza da una fila all’altra, perpendicolarmente alla fibratura | $a_2$ | $50$ | mm | Valore predefinito |
 | Dalla prima colonna di spinotti al legno di testa | $a_3$ | $85$ | mm | Valore predefinito |

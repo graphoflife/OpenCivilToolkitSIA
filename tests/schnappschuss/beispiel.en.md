@@ -1,6 +1,6 @@
 # Beispiel
 
-702 calculations carried out, 871 values determined.
+719 calculations carried out, 890 values determined.
 
 ## Derivation
 
@@ -10129,6 +10129,266 @@ $$
 \alpha_{l,\text{GZT}} = \frac{l_o}{l_{sd}} = \frac{650\,\mathrm{mm}}{522\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Timber column on concrete: Timber column on concrete
+
+**Width of the column**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Depth of the column**
+
+$$
+h = 140\,\mathrm{mm}
+$$
+
+**Width of the base plate, along b**
+
+$$
+b_p = 180\,\mathrm{mm}
+$$
+
+**Length of the base plate, along h**
+
+$$
+h_p = 180\,\mathrm{mm}
+$$
+
+**Thickness of the base plate**
+
+$$
+t = 15\,\mathrm{mm}
+$$
+
+**Thickness of the mortar joint** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 20\,\mathrm{mm}
+$$
+
+**Compressive strength of the mortar, characteristic** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Width of the concrete under the column, along b**
+
+$$
+B = 500\,\mathrm{mm}
+$$
+
+**Length of the concrete under the column, along h**
+
+$$
+L = 500\,\mathrm{mm}
+$$
+
+**Depth of the concrete under the column**
+
+$$
+H = 500\,\mathrm{mm}
+$$
+
+**Resistance of the post base to the shear force** *(by default)*
+
+$$
+V_{R,d} = 12\,\mathrm{kN}
+$$
+
+**Resistance of the post base to tension** *(by default)*
+
+$$
+Z_{R,d} = 20\,\mathrm{kN}
+$$
+
+**Coefficient for the moisture content of timber** *(SIA 265:2012, 3.2.1.3, table 4)*
+
+$$
+\eta_w = 0.8
+$$
+
+#### Shape
+
+Column 140 × 140 mm of GL24h on a base plate 180 × 180 × 15 mm, on 20 mm of mortar. N and V apply at the underside of the base plate, N on the axis of the column.
+
+**End grain of the column**
+
+$$
+A_H = b \cdot h = 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 19600\,\mathrm{mm}^{2}
+$$
+
+**Side of the distribution area** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[500\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 0.5\,\mathrm{m}
+$$
+
+**Area of the base plate**
+
+$$
+A_{c0} = 0.032\,\mathrm{m}^{2}
+$$
+
+**Distribution area, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+A_{c1} = 0.25\,\mathrm{m}^{2}
+$$
+
+**Local pressure coefficient** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.25\,\mathrm{m}^{2}}{0.032\,\mathrm{m}^{2}}}\right]\right] = 2.778
+$$
+
+> **Assumption:** Transverse compression or reinforcement takes up the transverse tension below the column, as 4.2.1.11 requires.
+
+**Compressive strength of the mortar, calculated like concrete** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Permitted pressure under the base plate: concrete or mortar** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[2.778 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**How far beside the column the base plate bears, elastically** *(by default)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 15\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 37\,\mathrm{mm}
+$$
+
+**Area in compression under the base plate** *(by default)*
+
+$$
+\begin{aligned}
+  A_{eff} &= \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right] \\
+  &= \min\left[140\,\mathrm{mm} + 2 \cdot 37\,\mathrm{mm};\ 180\,\mathrm{mm}\right] \cdot \min\left[140\,\mathrm{mm} + 2 \cdot 37\,\mathrm{mm};\ 180\,\mathrm{mm}\right] \\
+  &= 32400\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+> **Assumption:** The end grain of the column is sawn flat and bears fully.
+
+#### Not verified
+
+The column itself, including its flexural buckling.
+
+How the column is fixed to the post base: that is part of the resistance from the data sheet. The type “Slotted-in plate” calculates a plate in the timber with dowels.
+
+A post base that raises the base plate off the concrete: its rod in compression.
+
+The foundation itself: bending, punching shear and the reinforcement against the transverse tension under the base plate.
+
+Fatigue, earthquake and fire.
+
+### Compression in the timber
+
+#### Compression in the timber – GZT
+
+**What the end grain carries on steel, compressed along the grain** *(SIA 265:2012, 6.9.1.3)*
+
+$$
+R_{H,d} = \eta_w \cdot f_{c,0,d} \cdot A_H = 0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 19600\,\mathrm{mm}^{2} = 227.4\,\mathrm{kN}
+$$
+
+**Compression against resistance**
+
+$$
+P_{Ed} = 120\,\mathrm{kN} \quad \le \quad R_{H,d} = 227.4\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fc,\text{GZT}} = \frac{R_{H,d}}{P_{Ed}} = \frac{227.4\,\mathrm{kN}}{120\,\mathrm{kN}} = 1.89 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Compression in the timber – Wind uplift
+
+No action → no verification.
+
+Governing: GZT (smallest degree of compliance).
+
+### Compression on mortar and concrete
+
+#### Compression on mortar and concrete – GZT
+
+**What mortar and concrete carry under this area** *(by default)*
+
+$$
+R_{B,d} = f_{Rd} \cdot A_{eff} = 18.57\,\mathrm{N}/\mathrm{mm}^{2} \cdot 32400\,\mathrm{mm}^{2} = 601.5\,\mathrm{kN}
+$$
+
+**Compression against resistance**
+
+$$
+P_{Ed} = 120\,\mathrm{kN} \quad \le \quad R_{B,d} = 601.5\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{N,\text{GZT}} = \frac{R_{B,d}}{P_{Ed}} = \frac{601.5\,\mathrm{kN}}{120\,\mathrm{kN}} = 5.01 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Compression on mortar and concrete – Wind uplift
+
+No action → no verification.
+
+Governing: GZT (smallest degree of compliance).
+
+### Shear force and uplift at the timber
+
+#### Shear force and uplift at the timber – GZT
+
+**Shear force against resistance**
+
+$$
+V_{Ed} = 5\,\mathrm{kN} \quad \le \quad V_{Rd} = 12\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{12\,\mathrm{kN}}{5\,\mathrm{kN}} = 2.40 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Shear force and uplift at the timber – Wind uplift
+
+**How much of the resistance of the product shear force and tension need together** *(by default)*
+
+$$
+n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}} = \frac{6\,\mathrm{kN}}{12\,\mathrm{kN}} + \frac{8\,\mathrm{kN}}{20\,\mathrm{kN}} = 0.9
+$$
+
+**Shear force and tension together**
+
+$$
+n = 0.9 \quad \le \quad 1 = 1
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{V,\text{Wind hebt ab}} = \frac{1}{n} = \frac{1}{0.9} = 1.11 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: Wind uplift (smallest degree of compliance).
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -17867,6 +18127,18 @@ $$
 b_t = \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right]
 $$
 
+**End grain of the column**
+
+$$
+A_H = b \cdot h
+$$
+
+**Area in compression under the base plate** *(by default)*
+
+$$
+A_{eff} = \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right]
+$$
+
 ### Shearing of the bolts
 
 **Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -18497,6 +18769,30 @@ $$
 
 $$
 \sigma_{sd} = 1.2 \cdot f_{yd}
+$$
+
+### Compression in the timber
+
+**What the end grain carries on steel, compressed along the grain** *(SIA 265:2012, 6.9.1.3)*
+
+$$
+R_{H,d} = \eta_w \cdot f_{c,0,d} \cdot A_H
+$$
+
+### Compression on mortar and concrete
+
+**What mortar and concrete carry under this area** *(by default)*
+
+$$
+R_{B,d} = f_{Rd} \cdot A_{eff}
+$$
+
+### Shear force and uplift at the timber
+
+**How much of the resistance of the product shear force and tension need together** *(by default)*
+
+$$
+n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}}
 $$
 
 ### Foundation
@@ -20009,6 +20305,27 @@ $$
 | Shear in the joint | GZT | $V_{Rd} = 356.8\,\mathrm{kN}$ | $V_{Ed} = 60.0\,\mathrm{kN}$ | $5.95$ |
 | Length of the bars | GZT | $l_o = 650\,\mathrm{mm}$ | $l_{sd} = 522\,\mathrm{mm}$ | $1.24$ |
 
+### Timber column on concrete
+
+**Data for the connection**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 140\,\mathrm{mm} \qquad b_p = 180\,\mathrm{mm} \qquad h_p = 180\,\mathrm{mm} \qquad t = 15\,\mathrm{mm} \qquad t_m = 20\,\mathrm{mm} \qquad V_{R,d} = 12\,\mathrm{kN} \qquad Z_{R,d} = 20\,\mathrm{kN}
+$$
+
+**What acts where**
+
+| Combination | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| GZT | $-120.0$ | $5.0$ |
+| Wind uplift | $8.0$ | $6.0$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compression in the timber | GZT | $R_{H,d} = 227.4\,\mathrm{kN}$ | $P_{Ed} = 120.0\,\mathrm{kN}$ | $1.89$ |
+| Compression on mortar and concrete | GZT | $R_{B,d} = 601.5\,\mathrm{kN}$ | $P_{Ed} = 120.0\,\mathrm{kN}$ | $5.01$ |
+| Shear force and uplift at the timber | Wind uplift | $1 = 1$ | $n = 0.90$ | $1.11$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -21008,6 +21325,23 @@ All verifications performed are satisfied.
 | Degree of compliance Shear in the joint – GZT | $\alpha_{V,\text{GZT}}$ | $5.95$ |  | calculated |
 | Degree of compliance Length of the bars – GZT | $\alpha_{l,\text{GZT}}$ | $1.24$ |  | calculated |
 | Distance between the bars, centre to centre | $s$ | $150$ | mm | Default |
+| Width of the concrete under the column, along b | $B$ | $500$ | mm | Default |
+| Depth of the concrete under the column | $H$ | $500$ | mm | Default |
+| Length of the concrete under the column, along h | $L$ | $500$ | mm | Default |
+| Resistance of the post base to the shear force | $V_{R,d}$ | $12$ | kN | Default |
+| Resistance of the post base to tension | $Z_{R,d}$ | $20$ | kN | Default |
+| Width of the column | $b$ | $140$ | mm | Default |
+| Width of the base plate, along b | $b_p$ | $180$ | mm | Default |
+| Coefficient for the moisture content of timber | $\eta_w$ | $0.8$ |  | Default |
+| Compressive strength of the mortar, characteristic | $f_{ck,m}$ | $50$ | N/mm² | Default |
+| Depth of the column | $h$ | $140$ | mm | Default |
+| Length of the base plate, along h | $h_p$ | $180$ | mm | Default |
+| Degree of compliance Compression on mortar and concrete – GZT | $\alpha_{N,\text{GZT}}$ | $5.01$ |  | calculated |
+| Degree of compliance Compression in the timber – GZT | $\alpha_{Fc,\text{GZT}}$ | $1.89$ |  | calculated |
+| Degree of compliance Shear force and uplift at the timber – GZT | $\alpha_{V,\text{GZT}}$ | $2.40$ |  | calculated |
+| Degree of compliance Shear force and uplift at the timber – Wind uplift | $\alpha_{V,\text{Wind hebt ab}}$ | $1.11$ |  | calculated |
+| Thickness of the base plate | $t$ | $15$ | mm | Default |
+| Thickness of the mortar joint | $t_m$ | $20$ | mm | Default |
 | Spacing between them, parallel to the grain | $a_1$ | $85$ | mm | Default |
 | Spacing of the rows perpendicular to the grain | $a_2$ | $50$ | mm | Default |
 | From the foremost dowels to the end grain | $a_3$ | $85$ | mm | Default |

@@ -1,5 +1,5 @@
 ---
-erzeugt: 923a90fbd24a
+erzeugt: 89afae223de8
 art: modul
 tags: [modul]
 ---
@@ -221,10 +221,13 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
+- [[opencivil.verbindungen.arten.holz_beton]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
+- [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
+- [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.versatz]]

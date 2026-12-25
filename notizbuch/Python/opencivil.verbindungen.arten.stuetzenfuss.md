@@ -1,5 +1,5 @@
 ---
-erzeugt: 4cb7c00ee4bf
+erzeugt: 0b8398238a60
 art: modul
 tags: [modul]
 ---
@@ -17,11 +17,9 @@ einer Aussparung vergossen.
 
 ## WAS DER BETON TRÄGT
 
-Das Kleinere von k_c · f_cd des Betons (SIA 262:2025, 4.2.1.11), k_c für die
-ganze Platte als Teilfläche – mit einer kleineren wäre er grösser –, und
-0.6 · f_cd des Mörtels (4.3.4.3.2; Benutzer, 2026-12-22). Der Mörtel hat
-dieselben Beiwerte wie der Beton. Welche Fläche drückt, sagt
-[[opencivil.verbindungen.fuss]].
+Beton und Mörtel nach [[opencivil.verbindungen.mittel.unterlage|unterlage]], k_c für
+die ganze Platte als Teilfläche – mit einer kleineren wäre er grösser. Welche
+Fläche drückt, sagt [[opencivil.verbindungen.fuss]].
 
 
 ## DIE KRÄFTE
@@ -182,14 +180,6 @@ def zeichnung(self) -> List[Sicht]
 
 Ansicht und Grundriss.
 
-### moertelfestigkeit
-
-```python
-def moertelfestigkeit(f_ck: float, eta_t: float, gamma_c: float) -> float
-```
-
-f_cd des Mörtels in N/m², wie beim Beton (SIA 262:2025, 2.4.2.3, 4.2.1.2).
-
 ### Stuetzenfuss
 
 ```python
@@ -267,12 +257,7 @@ Der Streifen unter einem Flansch. Zurück kommen seine Masse und die der Stütze
 
 ## Konstanten
 
-- `REFERENZ_MOERTEL = 'SIA 262:2025, 4.3.4.3.2'`
-- `REFERENZ_FUGE = 'SIA 262:2025, 5.5.5.5'`
 - `REFERENZ_EINLEITUNG = 'SIA 263:2013, 6.8.1.3'`
-- `K_MOERTEL = 0.6` – Wie viel seiner Druckfestigkeit der Mörtel in einer Fuge trägt (4.3.4.3.2).
-- `FUGE_BIS = 0.15` – Wie dick eine Mörtelfuge höchstens sein soll, bezogen auf ihre Breite (5.5.5.5).
-- `TOLERANZ = 1e-09` – Unter diesem Abstand gelten zwei Masse als gleich, m.
 - `VORGABEN = (Gruppe(T('Fussplatte', zusammenhang='stahl'), _platte), Gruppe(T('Mö…`
 
 ## Braucht
@@ -292,6 +277,7 @@ Der Streifen unter einem Flansch. Zurück kommen seine Masse und die der Stütze
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.fuss]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
+- [[opencivil.verbindungen.mittel.unterlage]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.zeichnung]]
 
@@ -306,8 +292,6 @@ Der Streifen unter einem Flansch. Zurück kommen seine Masse und die der Stütze
 ## Formeln aus diesem Modul
 
 - [[Breite des Streifens unter dem Steg]] · `Stuetzenfuss._flaeche_schreiben`
-- [[Druckfestigkeit eines Fugenmörtels]] · `Stuetzenfuss._moertel_schreiben`
-- [[Druckfestigkeit unter einer Fussplatte]] · `Stuetzenfuss._festigkeit_schreiben`
 - [[Druckfestigkeit vor einer Knagge]] · `Stuetzenfuss._knagge_schreiben`
 - [[Hebelarm einer Knagge]] · `Stuetzenfuss._knagge_schreiben`
 - [[Länge des Streifens unter dem Steg]] · `Stuetzenfuss._flaeche_schreiben`
@@ -319,5 +303,4 @@ Der Streifen unter einem Flansch. Zurück kommen seine Masse und die der Stütze
 - [[Umfang eines I-Profils]] · `Stuetzenfuss._naht_schreiben`
 - [[Wirksame Breite einer Knagge]] · `Stuetzenfuss._knagge_schreiben`
 - [[Wirksame Fläche unter einer Fussplatte]] · `Stuetzenfuss._flaeche_schreiben`
-- [[Wirksamer Überstand eines Blechs]] · `Stuetzenfuss._flansch_schreiben`
 - [[Wirksamer Überstand eines Blechs]] · `Stuetzenfuss._knagge_schreiben`

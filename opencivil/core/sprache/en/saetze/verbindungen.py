@@ -2665,5 +2665,189 @@ SAETZE: Dict[str, str] = {
         (
             "yes, where the [Tragwerk:sg] may deform plastically here or this cannot be ruled out:"
             " the lap must then hold 1.2 times as much"),
+    "Abstand der Anker längs der Schwelle": "Distance between the anchors along the [Schwelle:sg]",
+    "Ansicht, ein Streifen l": "Elevation, a strip l",
+    "Bemessungswert aus dem Datenblatt, für Holz und Beton":
+        "[Bemessungswert:Sg] from the data sheet, for [Holz:sg] and [Beton:sg]",
+    "Bemessungswert aus dem Datenblatt; 0, wenn es keinen nennt":
+        "[Bemessungswert:Sg] from the data sheet; 0 if it gives none",
+    "Breite der Fussplatte, längs b": "Width of the [Fussplatte:sg], along b",
+    "Breite der Stütze": "Width of the [Stütze:sg]",
+    "Breite des Betons unter der Stütze, längs b":
+        "Width of the [Beton:sg] under the [Stütze:sg], along b",
+    "Das Kippen der Schwelle, wenn V quer zu ihr wirkt.":
+        "Overturning of the [Schwelle:sg] when V acts across it.",
+    "Der Rand des Betons neben der Schwelle, und das Fundament selbst.":
+        (
+            "The [Beton:sg] beside the [Schwelle:sg] near its end face, and the [Fundament:sg] "
+            "itself."),
+    "Die Schwelle zwischen den Ankern und unter ihren Unterlagsscheiben, wenn sie abhebt.":
+        "The [Schwelle:sg] between the anchors and under their washers when it lifts off.",
+    "Druck auf Mörtel und Beton": "Compression on [Mörtel:sg] and [Beton:sg]",
+    "Druck im Holz": "Compression in the [Holz:sg]",
+    "Ein Holz, das auf Beton steht oder liegt":
+        "A piece of [Holz:sg] standing or lying on [Beton:sg]",
+    "Ein Stützenschuh, ein Winkel oder ein Anker, mit seinem Widerstand vom Hersteller":
+        "A post base, a bracket or an anchor, with its [Widerstand:sg] from the manufacturer",
+    (
+        "Ein liegendes Holz auf Mörtel, etwa unter einer Holzwand, gehalten durch Reibung oder "
+        "durch Anker nach Datenblatt"):
+        (
+            "A horizontal piece of [Holz:sg] on [Mörtel:sg], for example under a [Holz:sg] "
+            "[Wand:sg], held by friction or by anchors from a data sheet"),
+    (
+        "Gelenkig: eine Fussplatte auf Mörtel, gegen Querkraft und Abheben Reibung oder ein "
+        "Stützenschuh nach Datenblatt"):
+        (
+            "Pinned: [Fussplatte:a] on [Mörtel:sg], held against [Querkraft:sg] and uplift by "
+            "friction or by a post base from a data sheet"),
+    "Holz–Beton": "[Holz:Sg]–[Beton:sg]",
+    "Höchstens 15 % der Breite der Schwelle": "At most 15 % of the width of the [Schwelle:sg]",
+    "In der Richtung von b": "In the direction of b",
+    "In der Richtung von b, die Stütze in der Mitte":
+        "In the direction of b, the [Stütze:sg] in the middle",
+    "In der Richtung von h": "In the direction of h",
+    "In der Richtung von h, die Stütze in der Mitte":
+        "In the direction of h, the [Stütze:sg] in the middle",
+    "Je dicker, desto weiter drückt sie neben der Stütze":
+        "The thicker it is, the further it bears beside the [Stütze:sg]",
+    "Länge der Fussplatte, längs h": "Length of the [Fussplatte:sg], along h",
+    "Länge des Betons unter der Stütze, längs h":
+        "Length of the [Beton:sg] under the [Stütze:sg], along h",
+    "Länge des Streifens, für den die Kräfte gelten":
+        "Length of the strip for which the forces apply",
+    "Mit 1000 mm sind es Kräfte je Meter": "With 1000 mm they are forces per metre",
+    "Nach dem Datenblatt des Produkts.": "From the data sheet of the product.",
+    "Nur der Druck, der gleichzeitig wirkt: für kleine Querkräfte, und nie gegen Abheben":
+        (
+            "Only the compression acting at the same time: for small [Querkraft:pl], and never "
+            "against uplift"),
+    "Ohne Druck gibt es keine Reibung: V braucht ein Produkt.":
+        "Without compression there is no friction: V needs a product.",
+    "Querkraft und Abheben": "[Querkraft:Sg] and uplift",
+    "Querkraft und Abheben am Holz": "[Querkraft:Sg] and uplift at the [Holz:sg]",
+    "Querkraft und Zug zusammen": "[Querkraft:Sg] and tension together",
+    "Querkraft und Zug zählen am selben Produkt zusammen. Manches Datenblatt lässt mehr zu":
+        (
+            "[Querkraft:Sg] and tension on the same product are added up. Some data sheets allow "
+            "more"),
+    "Reibbeiwert zwischen Holz oder Stahl und Mörtel":
+        "Friction coefficient between [Holz:sg] or steel and [Mörtel:sg]",
+    "Reibung mit dem Druck dieser Kombination": "Friction with the compression of this combination",
+    "einen Wert dafür nennen weder SIA 262 noch SIA 265": "SIA 262 and SIA 265 give no value for this",
+    (
+        "Schwelle {b:.0f} × {h:.0f} mm aus {holz} auf {t_m:.0f} mm Mörtel. N und V gelten für "
+        "einen Streifen von {l:.0f} mm, an der Unterkante der Schwelle, N in ihrer Mitte."):
+        (
+            "[Schwelle:Sg] {b:.0f} × {h:.0f} mm of {holz} on {t_m:.0f} mm of [Mörtel:sg]. N and V "
+            "apply to a strip of {l:.0f} mm, at the underside of the [Schwelle:sg], N at its "
+            "middle."),
+    "So weit neben der Stütze drückt die Platte, elastisch":
+        "How far beside the [Stütze:sg] the [Fussplatte:sg] bears, elastically",
+    (
+        "Stütze {b:.0f} × {h:.0f} mm aus {holz} auf einer Fussplatte {b_p:.0f} × {h_p:.0f} × "
+        "{t:.0f} mm, auf {t_m:.0f} mm Mörtel. N und V gelten an der Unterkante der Platte, N in "
+        "der Achse der Stütze."):
+        (
+            "[Stütze:Sg] {b:.0f} × {h:.0f} mm of {holz} on [Fussplatte:a] {b_p:.0f} × {h_p:.0f} × "
+            "{t:.0f} mm, on {t_m:.0f} mm of [Mörtel:sg]. N and V apply at the underside of the "
+            "[Fussplatte:sg], N on the [Achse:sg] of the [Stütze:sg]."),
+    "Tiefe der Stütze": "Depth of the [Stütze:sg]",
+    "Von Anker zu Anker": "From anchor to anchor",
+    "Was Mörtel und Beton unter dieser Fläche tragen":
+        "What [Mörtel:sg] and [Beton:sg] carry under this area",
+    "Was die Schwelle trägt, auf ganzer Länge quer zur Faser gedrückt":
+        "What the [Schwelle:sg] carries, compressed across the grain over its full length",
+    "Was unter dem Holz drücken darf: Beton oder Mörtel":
+        "Permitted pressure under the [Holz:sg]: [Beton:sg] or [Mörtel:sg]",
+    (
+        "Was von oben auf die Schwelle drückt: eine einzelne Stütze braucht dort weniger Fläche. "
+        "Das rechnet die Art «Stütze auf Schwelle»."):
+        (
+            "What presses on the [Schwelle:sg] from above: a single [Stütze:sg] uses less area "
+            "there. The type “[Stütze:Sg] on [Schwelle:sg]” calculates that."),
+    "Widerstand der Anker im Streifen gegen Zug":
+        "[Widerstand:Sg] of the anchors in the strip to tension",
+    "Widerstand der Anker im Streifen gegen die Querkraft":
+        "[Widerstand:Sg] of the anchors in the strip to the [Querkraft:sg]",
+    "Widerstand des Stützenschuhs gegen Zug": "[Widerstand:Sg] of the post base to tension",
+    "Widerstand des Stützenschuhs gegen die Querkraft":
+        "[Widerstand:Sg] of the post base to the [Querkraft:sg]",
+    "Widerstand eines Ankers der Schwelle gegen Zug":
+        "[Widerstand:Sg] of one anchor of the [Schwelle:sg] to tension",
+    "Widerstand eines Ankers der Schwelle gegen die Querkraft":
+        "[Widerstand:Sg] of one anchor of the [Schwelle:sg] to the [Querkraft:sg]",
+    "Widerstand gegen V": "[Widerstand:Sg] to V",
+    "Widerstand gegen Zug": "[Widerstand:Sg] to tension",
+    (
+        "Wie die Stütze am Stützenschuh hängt: das steckt im Widerstand aus dem Datenblatt. Ein "
+        "Blech im Holz mit Stabdübeln rechnet die Art «Schlitzblech»."):
+        (
+            "How the [Stütze:sg] is fixed to the post base: that is part of the [Widerstand:sg] "
+            "from the data sheet. The type “[Schlitzblech:Sg]” calculates [Blech:a] in the "
+            "[Holz:sg] with [Stabdübel:pl]."),
+    "Wie viel vom Widerstand des Produkts Querkraft und Zug zusammen brauchen":
+        "How much of the [Widerstand:sg] of the product [Querkraft:sg] and tension need together",
+    (
+        "Zug hebt das Holz ab, und Reibung hält ihn nicht: es braucht ein Produkt mit einem "
+        "Widerstand aus dem Datenblatt."):
+        (
+            "Tension lifts the [Holz:sg] off, and friction does not hold it: a product with "
+            "[Widerstand:a] from the data sheet is needed."),
+    "Zug hebt das Holz ab, und das Produkt hat keinen Widerstand dagegen.":
+        "Tension lifts the [Holz:sg] off, and the product has no [Widerstand:sg] to it.",
+    "Zum Widerstand des Produkts fehlt noch, woher er kommt.":
+        "The source of the [Widerstand:sg] of the product is still missing.",
+    "die Kräfte gelten für diese Länge. Mit 1000 mm sind es Kräfte je Meter":
+        "the forces apply to this length. With 1000 mm they are forces per metre",
+    "die Normalkraft, Druck ist negativ. Zug hebt das Holz ab und braucht ein Produkt":
+        (
+            "the [Normalkraft:sg], compression is negative. Tension lifts the [Holz:sg] off and "
+            "needs a product"),
+    (
+        "er zählt mit 60 % seiner Festigkeit. Meist ist trotzdem das Holz schwächer: quer zur "
+        "Faser trägt es wenig"):
+        (
+            "it counts with 60 % of its strength. The [Holz:sg] is still usually weaker: across "
+            "the grain it carries little"),
+    (
+        "für ein Produkt. Sein Widerstand muss das Holz, den Stahl und den Beton umfassen: was "
+        "einen Anker aus dem Beton reisst, rechnet die App nicht"):
+        (
+            "for a product. Its [Widerstand:sg] must cover the [Holz:sg], the steel and the "
+            "[Beton:sg]: the app does not calculate what tears an anchor out of the [Beton:sg]"),
+    "im Streifen zählen so viele Anker, wie ihr Abstand hineinpasst, auch Bruchteile":
+        "in the strip, as many anchors count as their distance fits into it, fractions included",
+    "je Kombination die Bemessungswerte in der Fuge über dem Mörtel":
+        "for each combination, the [Bemessungswert:pl] in the joint above the [Mörtel:sg]",
+    (
+        "je dicker, desto weiter drückt sie neben der Stütze. Eine dünne biegt sich, und nur die "
+        "Mitte trägt"):
+        (
+            "the thicker it is, the further it bears beside the [Stütze:sg]. A thin one bends, and"
+            " only the middle carries"),
+    "Die Stirn der Stütze ist eben gesägt und liegt ganz auf.":
+        "The [Hirnholz:sg] of the [Stütze:sg] is sawn flat and bears fully.",
+    "Die Stütze steht über die Fussplatte vor: {zeichen} muss mindestens {ab:.0f} mm sein.":
+        (
+            "The [Stütze:sg] extends beyond the [Fussplatte:sg]: {zeichen} must be at least "
+            "{ab:.0f} mm."),
+    "Ein Stützenschuh, der die Platte vom Beton abhebt: sein Rohr oder Stab unter Druck.":
+        "A post base that raises the [Fussplatte:sg] off the [Beton:sg]: its rod in compression.",
+    "Fläche, die unter der Platte drückt": "Area in compression under the [Fussplatte:sg]",
+    "Fläche, die unter der Schwelle drückt": "Area in compression under the [Schwelle:sg]",
+    "Stirn der Stütze": "[Hirnholz:Sg] of the [Stütze:sg]",
+    "Was die Stirn auf Stahl trägt, längs der Faser gedrückt":
+        "What the [Hirnholz:sg] carries on steel, compressed along the grain",
+    "die Stirn des Holzes trägt mehr als der Mörtel: die Platte verteilt den Druck":
+        (
+            "the [Hirnholz:sg] of the [Holz:sg] carries more than the [Mörtel:sg]: the "
+            "[Fussplatte:sg] spreads the compression"),
+    (
+        "am Boden wird Holz leicht nass: feucht trägt es weniger. Eine Lage, die das Wasser vom "
+        "Beton abhält, gehört immer dazu"):
+        (
+            "low down, [Holz:sg] easily gets wet: when damp it carries less. A layer that keeps "
+            "the water from the [Beton:sg] out always belongs there"),
     "Bewehrungs­anschluss": "Connection with [Anschlussbewehrung:pl]",
 }

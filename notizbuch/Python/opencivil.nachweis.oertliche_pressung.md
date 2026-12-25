@@ -1,5 +1,5 @@
 ---
-erzeugt: 81b2c1f9e3e8
+erzeugt: 0e37fc9100f7
 art: modul
 tags: [modul]
 ---
@@ -120,7 +120,9 @@ kommen A_c0 und k_c.
 ## Gebraucht von
 
 - [[opencivil.fundament.konstruktiv]]
+- [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.mittel.unterlage]]
 
 ## Formeln aus diesem Modul
 

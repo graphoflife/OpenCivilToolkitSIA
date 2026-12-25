@@ -2736,4 +2736,17 @@ SAETZE: Dict[str, str] = {
     "Wand auf Fundament": "[Wand:Sg] su [Fundament:sg]",
     "Wand mit Erddruck": "[Wand:Sg] con [Erddruck:sg]",
     "Zu kurze Anschlussstäbe": "[Anschlussbewehrung:Sg] troppo corta",
+    "Abstand s_A": "Distanza s_A",
+    "Dünne Platte unter der Holzstütze": "[Fussplatte:Sg] sottile sotto [Stütze:il] in [Holz:sg]",
+    "Holzstütze auf Beton": "[Stütze:Sg] in [Holz:sg] su [Beton:sg]",
+    "Holzstütze durch Reibung": "[Stütze:Sg] in [Holz:sg] per attrito",
+    "Schwelle auf Beton": "[Schwelle:Sg] su [Beton:sg]",
+    "Schwelle durch Reibung": "[Schwelle:Sg] per attrito",
+    "Streifen l": "Striscia l",
+    "Widerstand V_R": "[Widerstand:Sg] V_R",
+    "Widerstand Z_R": "[Widerstand:Sg] Z_R",
+    "Zu kleine Platte unter der Holzstütze":
+        "[Fussplatte:Sg] troppo piccola sotto [Stütze:il] in [Holz:sg]",
+    "angenommen, für das Beispiel": "ipotizzato, per l’esempio",
+    "Schwelle mit Ankern": "[Schwelle:Sg] con [Verankerung:pl]",
 }

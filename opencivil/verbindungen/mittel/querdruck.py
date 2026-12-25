@@ -10,8 +10,9 @@ sie trägt, nach einem der beiden Verfahren der SIA 265:2012:
 - ``ANHANG_C``: (137) bis (139) mit den Werten der Tabellen 45 und 46, einer
   Fläche, die in der Faser bis 30 mm weiter reicht, und dem Beiwert k_c,90.
 
-Dazu die Stirn einer Stütze (:class:`Stirnflaeche`), die gegen Holz stösst: sie
-trägt das 0.8-Fache ihrer Druckfestigkeit (6.9.1.1).
+Dazu die Stirn einer Stütze (:class:`Stirnflaeche`): gegen Holz trägt sie das
+0.8-Fache ihrer Druckfestigkeit (6.9.1.1), gegen Stahl oder Beton die ganze
+(6.9.1.3).
 
 NACH VORGABE, NICHT NACHGESCHLAGEN:
 Eine Schwelle, die an ihrem Ende gedrückt wird, bekommt den allgemeinen Wert:
@@ -40,6 +41,7 @@ REFERENZ_FLAECHE = "SIA 265:2012, Anhang C, (138)"
 REFERENZ_LAENGE = "SIA 265:2012, Anhang C, (139)"
 REFERENZ_BEIWERT = "SIA 265:2012, Anhang C"
 REFERENZ_STIRN = "SIA 265:2012, 6.9.1.1"
+REFERENZ_STIRN_STEIF = "SIA 265:2012, 6.9.1.3"
 
 #: So viel Vorholz braucht es beidseits für den höheren Wert der Tabellen 6 und 7, m.
 VORHOLZ_AB = 0.100

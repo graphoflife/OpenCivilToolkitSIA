@@ -2616,5 +2616,194 @@ SAETZE: Dict[str, str] = {
     "Zug einer Lage: die gedrückte Zone reicht höchstens bis d_s/2":
         "Traction d’une nappe : la compression va au plus jusqu’à d_s/2",
     "Überdeckung der Stäbe zur Seite": "[Betonüberdeckung:Sg] latéral [Stab:des]",
+    "Ansicht, ein Streifen l": "Élévation, une bande l",
+    "Bemessungswert aus dem Datenblatt, für Holz und Beton":
+        "[Bemessungswert:Sg] de la fiche technique, pour [Holz:sg] et [Beton:sg]",
+    "Bemessungswert aus dem Datenblatt; 0, wenn es keinen nennt":
+        "[Bemessungswert:Sg] de la fiche technique ; 0 si elle n’en donne pas",
+    "Breite der Fussplatte, längs b": "Largeur [Fussplatte:du], le long de b",
+    "Breite der Stütze": "Largeur [Stütze:du]",
+    "Breite des Betons unter der Stütze, längs b":
+        "Largeur [Beton:du] sous [Stütze:le], le long de b",
+    "Das Kippen der Schwelle, wenn V quer zu ihr wirkt.":
+        "Le renversement [Schwelle:du] lorsque V agit en travers.",
+    "Der Rand des Betons neben der Schwelle, und das Fundament selbst.":
+        "[Beton:Le] à côté [Schwelle:du], près de son parement, et [Fundament:le] elle-même.",
+    "Die Stütze steht über die Fussplatte vor: {zeichen} muss mindestens {ab:.0f} mm sein.":
+        "[Stütze:Le] dépasse [Fussplatte:le] : {zeichen} doit être d’au moins {ab:.0f} mm.",
+    "Druck auf Mörtel und Beton": "Compression sur [Mörtel:sg] et [Beton:sg]",
+    "Druck im Holz": "Compression dans [Holz:le]",
+    "Ein Holz, das auf Beton steht oder liegt":
+        "Une pièce de [Holz:sg] debout ou couchée sur [Beton:sg]",
+    "Fläche, die unter der Platte drückt": "Surface qui appuie sous [Fussplatte:le]",
+    "Fläche, die unter der Schwelle drückt": "Surface qui appuie sous [Schwelle:le]",
+    (
+        "Gelenkig: eine Fussplatte auf Mörtel, gegen Querkraft und Abheben Reibung oder ein "
+        "Stützenschuh nach Datenblatt"):
+        (
+            "Articulé : [Fussplatte:un] sur [Mörtel:sg], tenue contre [Querkraft:le] et le "
+            "soulèvement par frottement ou par un pied de poteau selon fiche technique"),
+    "Holz–Beton": "[Holz:Sg]–[Beton:sg]",
+    "Höchstens 15 % der Breite der Schwelle": "Au plus 15 % de la largeur [Schwelle:du]",
+    "In der Richtung von b": "Dans la direction de b",
+    "In der Richtung von b, die Stütze in der Mitte":
+        "Dans la direction de b, [Stütze:le] au milieu",
+    "In der Richtung von h": "Dans la direction de h",
+    "In der Richtung von h, die Stütze in der Mitte":
+        "Dans la direction de h, [Stütze:le] au milieu",
+    "Je dicker, desto weiter drückt sie neben der Stütze":
+        "Plus elle est épaisse, plus elle appuie loin à côté [Stütze:du]",
+    "Länge der Fussplatte, längs h": "Longueur [Fussplatte:du], le long de h",
+    "Länge des Betons unter der Stütze, längs h":
+        "Longueur [Beton:du] sous [Stütze:le], le long de h",
+    "Länge des Streifens, für den die Kräfte gelten":
+        "Longueur de la bande pour laquelle les forces sont valables",
+    "Mit 1000 mm sind es Kräfte je Meter": "Avec 1000 mm, ce sont des forces par mètre",
+    "Nach dem Datenblatt des Produkts.": "Selon la fiche technique du produit.",
+    "Nur der Druck, der gleichzeitig wirkt: für kleine Querkräfte, und nie gegen Abheben":
+        (
+            "Seulement la compression qui agit en même temps : pour de petits [Querkraft:pl], et "
+            "jamais contre le soulèvement"),
+    "Ohne Druck gibt es keine Reibung: V braucht ein Produkt.":
+        "Sans compression, il n’y a pas de frottement : V nécessite un produit.",
+    "Querkraft und Abheben": "[Querkraft:Sg] et soulèvement",
+    "Querkraft und Abheben am Holz": "[Querkraft:Sg] et soulèvement au [Holz:sg]",
+    "Querkraft und Zug zusammen": "[Querkraft:Sg] et traction ensemble",
+    "Querkraft und Zug zählen am selben Produkt zusammen. Manches Datenblatt lässt mehr zu":
+        (
+            "[Querkraft:Sg] et traction s’additionnent sur le même produit. Certaines fiches "
+            "techniques permettent plus"),
+    "Reibbeiwert zwischen Holz oder Stahl und Mörtel":
+        "Coefficient de frottement entre [Holz:sg] ou acier et [Mörtel:sg]",
+    "Reibung mit dem Druck dieser Kombination":
+        "Frottement avec la compression de cette combinaison",
+    "einen Wert dafür nennen weder SIA 262 noch SIA 265":
+        "SIA 262 et SIA 265 ne donnent pas de valeur pour cela",
+    (
+        "Schwelle {b:.0f} × {h:.0f} mm aus {holz} auf {t_m:.0f} mm Mörtel. N und V gelten für "
+        "einen Streifen von {l:.0f} mm, an der Unterkante der Schwelle, N in ihrer Mitte."):
+        (
+            "[Schwelle:Sg] {b:.0f} × {h:.0f} mm en {holz} sur {t_m:.0f} mm de [Mörtel:sg]. N et V "
+            "sont valables pour une bande de {l:.0f} mm, à la face inférieure [Schwelle:du], N en "
+            "son milieu."),
+    "So weit neben der Stütze drückt die Platte, elastisch":
+        "Distance sur laquelle [Fussplatte:le] appuie à côté [Stütze:du], élastiquement",
+    (
+        "Stütze {b:.0f} × {h:.0f} mm aus {holz} auf einer Fussplatte {b_p:.0f} × {h_p:.0f} × "
+        "{t:.0f} mm, auf {t_m:.0f} mm Mörtel. N und V gelten an der Unterkante der Platte, N in "
+        "der Achse der Stütze."):
+        (
+            "[Stütze:Sg] {b:.0f} × {h:.0f} mm en {holz} sur [Fussplatte:un] {b_p:.0f} × {h_p:.0f} "
+            "× {t:.0f} mm, sur {t_m:.0f} mm de [Mörtel:sg]. N et V sont valables à la face "
+            "inférieure [Fussplatte:du], N dans [Achse:le] [Stütze:du]."),
+    "Tiefe der Stütze": "Profondeur [Stütze:du]",
+    "Was Mörtel und Beton unter dieser Fläche tragen":
+        "Ce que [Mörtel:sg] et [Beton:sg] portent sous cette surface",
+    "Was die Schwelle trägt, auf ganzer Länge quer zur Faser gedrückt":
+        "Ce que [Schwelle:le] porte, comprimée perpendiculairement au fil sur toute sa longueur",
+    "Was unter dem Holz drücken darf: Beton oder Mörtel":
+        "Pression admise sous [Holz:le] : [Beton:sg] ou [Mörtel:sg]",
+    (
+        "Was von oben auf die Schwelle drückt: eine einzelne Stütze braucht dort weniger Fläche. "
+        "Das rechnet die Art «Stütze auf Schwelle»."):
+        (
+            "Ce qui appuie d’en haut sur [Schwelle:le] : [Stütze:un] isolée y occupe moins de "
+            "surface. Le type «  [Stütze:Sg] sur [Schwelle:sg]  » le calcule."),
+    "Widerstand des Stützenschuhs gegen Zug": "[Widerstand:Sg] du pied de poteau à la traction",
+    "Widerstand des Stützenschuhs gegen die Querkraft":
+        "[Widerstand:Sg] du pied de poteau contre [Querkraft:le]",
+    "Widerstand gegen V": "[Widerstand:Sg] contre V",
+    "Widerstand gegen Zug": "[Widerstand:Sg] contre la traction",
+    (
+        "Wie die Stütze am Stützenschuh hängt: das steckt im Widerstand aus dem Datenblatt. Ein "
+        "Blech im Holz mit Stabdübeln rechnet die Art «Schlitzblech»."):
+        (
+            "Comment [Stütze:le] est fixée au pied de poteau : cela est compris dans "
+            "[Widerstand:le] de la fiche technique. Le type «  [Schlitzblech:Sg]  » calcule "
+            "[Blech:un] dans [Holz:le] avec [Stabdübel:pl]."),
+    "Wie viel vom Widerstand des Produkts Querkraft und Zug zusammen brauchen":
+        "Part de [Widerstand:le] du produit que demandent ensemble [Querkraft:le] et la traction",
+    (
+        "Zug hebt das Holz ab, und Reibung hält ihn nicht: es braucht ein Produkt mit einem "
+        "Widerstand aus dem Datenblatt."):
+        (
+            "La traction soulève [Holz:le], et le frottement ne la retient pas : il faut un "
+            "produit avec [Widerstand:un] selon la fiche technique."),
+    "Zug hebt das Holz ab, und das Produkt hat keinen Widerstand dagegen.":
+        "La traction soulève [Holz:le], et le produit n’a [Widerstand:aucun] contre elle.",
+    "Zum Widerstand des Produkts fehlt noch, woher er kommt.":
+        "Il manque encore la source de [Widerstand:le] du produit.",
+    "die Kräfte gelten für diese Länge. Mit 1000 mm sind es Kräfte je Meter":
+        (
+            "les forces sont valables pour cette longueur. Avec 1000 mm, ce sont des forces par "
+            "mètre"),
+    "die Normalkraft, Druck ist negativ. Zug hebt das Holz ab und braucht ein Produkt":
+        (
+            "[Normalkraft:le], la compression est négative. La traction soulève [Holz:le] et "
+            "nécessite un produit"),
+    "im Streifen zählen so viele Anker, wie ihr Abstand hineinpasst, auch Bruchteile":
+        (
+            "dans la bande comptent autant d’ancrages que leur distance y entre de fois, fractions"
+            " comprises"),
+    "je Kombination die Bemessungswerte in der Fuge über dem Mörtel":
+        "par combinaison, [Bemessungswert:les] dans le joint au-dessus [Mörtel:du]",
+    (
+        "je dicker, desto weiter drückt sie neben der Stütze. Eine dünne biegt sich, und nur die "
+        "Mitte trägt"):
+        (
+            "plus elle est épaisse, plus elle appuie loin à côté [Stütze:du]. Mince, elle fléchit,"
+            " et seul le milieu porte"),
+    "Abstand der Anker längs der Schwelle":
+        "Distance entre [Verankerung:les] le long [Schwelle:du]",
+    "Die Schwelle zwischen den Ankern und unter ihren Unterlagsscheiben, wenn sie abhebt.":
+        "[Schwelle:Le] entre [Verankerung:les] et sous leurs rondelles lorsqu’elle se soulève.",
+    "Die Stirn der Stütze ist eben gesägt und liegt ganz auf.":
+        "[Hirnholz:Le] [Stütze:du] est scié plan et repose entièrement.",
+    "Ein Stützenschuh, der die Platte vom Beton abhebt: sein Rohr oder Stab unter Druck.":
+        (
+            "Un pied de poteau qui surélève [Fussplatte:le] au-dessus [Beton:du] : sa tige en "
+            "compression."),
+    "Ein Stützenschuh, ein Winkel oder ein Anker, mit seinem Widerstand vom Hersteller":
+        (
+            "Un pied de poteau, une équerre ou [Verankerung:un], avec sa [Widerstand:sg] donnée "
+            "par le fabricant"),
+    (
+        "Ein liegendes Holz auf Mörtel, etwa unter einer Holzwand, gehalten durch Reibung oder "
+        "durch Anker nach Datenblatt"):
+        (
+            "Une pièce de [Holz:sg] couchée sur [Mörtel:sg], par exemple sous [Wand:un] en "
+            "[Holz:sg], tenue par frottement ou par des [Verankerung:pl] selon fiche technique"),
+    "Stirn der Stütze": "[Hirnholz:Sg] [Stütze:du]",
+    "Von Anker zu Anker": "De [Verankerung:un] à l’autre",
+    "Was die Stirn auf Stahl trägt, längs der Faser gedrückt":
+        "Ce que [Hirnholz:le] porte sur acier, comprimé le long du fil",
+    "Widerstand der Anker im Streifen gegen Zug":
+        "[Widerstand:Sg] [Verankerung:des] de la bande à la traction",
+    "Widerstand der Anker im Streifen gegen die Querkraft":
+        "[Widerstand:Sg] [Verankerung:des] de la bande contre [Querkraft:le]",
+    "Widerstand eines Ankers der Schwelle gegen Zug":
+        "[Widerstand:Sg] de [Verankerung:un] [Schwelle:du] à la traction",
+    "Widerstand eines Ankers der Schwelle gegen die Querkraft":
+        "[Widerstand:Sg] de [Verankerung:un] [Schwelle:du] contre [Querkraft:le]",
+    "die Stirn des Holzes trägt mehr als der Mörtel: die Platte verteilt den Druck":
+        "[Hirnholz:le] porte plus que [Mörtel:le] : [Fussplatte:le] répartit la compression",
+    (
+        "er zählt mit 60 % seiner Festigkeit. Meist ist trotzdem das Holz schwächer: quer zur "
+        "Faser trägt es wenig"):
+        (
+            "il compte avec 60 % de ce qu’il porterait. [Holz:Le] reste pourtant souvent plus "
+            "faible : perpendiculairement au fil, il porte peu"),
+    (
+        "für ein Produkt. Sein Widerstand muss das Holz, den Stahl und den Beton umfassen: was "
+        "einen Anker aus dem Beton reisst, rechnet die App nicht"):
+        (
+            "pour un produit. Sa [Widerstand:sg] doit couvrir [Holz:le], l’acier et [Beton:le] : "
+            "l’app ne calcule pas ce qui arrache [Verankerung:un] [Beton:du]"),
+    (
+        "am Boden wird Holz leicht nass: feucht trägt es weniger. Eine Lage, die das Wasser vom "
+        "Beton abhält, gehört immer dazu"):
+        (
+            "tout en bas, [Holz:le] se mouille facilement : humide, il porte moins. Une couche qui"
+            " arrête l’eau venant [Beton:du] en fait toujours partie"),
     "Bewehrungs­anschluss": "Liaison par [Anschlussbewehrung:sg]",
 }

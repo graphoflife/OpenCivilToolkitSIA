@@ -23,6 +23,8 @@ hält V, sonst eine Knagge HEB 100 von 130 mm. Ein L 80 × 80 × 8 mit drei M20
 10 mm mit 2 × 3 M20 8.8, 110 mm über den Steg, und Kehlnähten von 4 mm.
 Dieselbe HEB 200 eingespannt: eine Platte 400 × 300 × 30 mm auf einem Beton von
 1.5 × 1.5 × 1.0 m und je Seite zwei gerippte Stäbe ⌀20 mit M20, 900 mm im Beton.
+Eine Holzstütze 140 × 140 auf einer Platte 180 × 180 × 15 mm und eine Schwelle
+140 × 100 auf 20 mm Mörtel, beide durch Reibung mit μ = 0.20 gehalten.
 Ein Meter einer glatten Fuge von 250 mm Dicke mit ⌀12 alle 150 mm an beiden
 Seiten; als Anschluss einer Wand unten mit Haken, oben gestossen.
 """
@@ -44,6 +46,7 @@ from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name, naechster_name
 from opencivil.projekt.verbindung_beton import BetonierfugeEintrag, BewehrungsanschlussEintrag
 from opencivil.projekt.verbindung_fuss import EinspannungEintrag, StuetzenfussEintrag
+from opencivil.projekt.verbindung_holz_beton import HolzstuetzeEintrag, SchwelleBetonEintrag
 from opencivil.projekt.verbindung_holz import (
     AussenblecheEintrag, GekreuztEintrag, HolzauflagerEintrag, LaschenstossEintrag, SchlitzblechEintrag,
     SchwelleEintrag, VersatzEintrag,
@@ -366,16 +369,17 @@ class VerbindungEintrag(BauteilEintrag):
         "art", Verbindungsart.FAHNENBLECH, Verbindungsart.STIRNPLATTE,
         Verbindungsart.WINKELANSCHLUSS, Verbindungsart.KNOTENBLECH))
     stahl_blech: str = materialfeld("baustahl", wirkt=wenn(
-        "art", *(a for a in Verbindungsart if a.paarung not in (Paarung.HOLZ_HOLZ, Paarung.BETON_BETON))))
+        "art", *(a for a in Verbindungsart if a.paarung not in (Paarung.HOLZ_HOLZ, Paarung.BETON_BETON)
+                 and a is not Verbindungsart.SCHWELLE_BETON)))
     holz: str = materialfeld("holz", wirkt=wenn(
         "art", Verbindungsart.SCHLITZBLECH, Verbindungsart.AUSSENBLECHE,
-        *Paarung.HOLZ_HOLZ.arten))
+        *Paarung.HOLZ_HOLZ.arten, *Paarung.HOLZ_BETON.arten))
     holz_2: str = materialfeld("holz", wirkt=wenn("art", *Paarung.HOLZ_HOLZ.arten))
     """Das zweite Holz: das der Laschen, das, an dem der Stab endet, oder das, worauf er drückt."""
 
     stahl_stuetze: str = materialfeld("baustahl", wirkt=wenn("art", *Paarung.STAHL_BETON.arten))
     beton: str = materialfeld("beton", wirkt=wenn(
-        "art", *Paarung.STAHL_BETON.arten, *Paarung.BETON_BETON.arten))
+        "art", *Paarung.STAHL_BETON.arten, *Paarung.HOLZ_BETON.arten, *Paarung.BETON_BETON.arten))
     beton_2: str = materialfeld("beton", wirkt=wenn("art", *Paarung.BETON_BETON.arten))
     """Der zweite Beton: der neuere, über der Fuge."""
 
@@ -399,6 +403,8 @@ class VerbindungEintrag(BauteilEintrag):
     versatz: VersatzEintrag = teil(VersatzEintrag, heisst=T("Versatz"))
     stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T("Stützenfuss"))
     einspannung: EinspannungEintrag = teil(EinspannungEintrag, heisst=T("Eingespannter Stützenfuss"))
+    holzstuetze: HolzstuetzeEintrag = teil(HolzstuetzeEintrag, heisst=T("Holzstütze auf Beton"))
+    schwellebeton: SchwelleBetonEintrag = teil(SchwelleBetonEintrag, heisst=T("Schwelle auf Beton"))
     betonierfuge: BetonierfugeEintrag = teil(BetonierfugeEintrag, heisst=T("Betonierfuge"))
     bewehrungsanschluss: BewehrungsanschlussEintrag = teil(BewehrungsanschlussEintrag,
                                                            heisst=T("Bewehrungsanschluss"))

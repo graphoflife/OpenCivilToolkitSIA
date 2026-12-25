@@ -244,6 +244,13 @@ def beispiel() -> Projekt:
     # am knappsten ist die Länge der Stäbe.
     wand = projekt.verbindung(T("Wand auf Fundament"), art="bewehrungsanschluss")
     wand.kombination("GZT", N=-150.0, V=60.0, M=35.0)
+    # Und eine Holzstütze auf Beton, am Boden feucht, gegen Wind im Stützenschuh
+    # gehalten -- grün; am knappsten ist der Schuh, wenn der Wind abhebt.
+    pfosten = projekt.verbindung(T("Holzstütze auf Beton"), art="holzstuetze", holz=stab.holz, holzstuetze={
+        "feuchteklasse": "2", "halt": "produkt", "V_R": 12.0, "Z_R": 20.0,
+        "datenblatt": T("angenommen, für das Beispiel")})
+    pfosten.kombination("GZT", V=5.0, N=-120.0)
+    pfosten.kombination(T("Wind hebt ab"), V=6.0, N=8.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

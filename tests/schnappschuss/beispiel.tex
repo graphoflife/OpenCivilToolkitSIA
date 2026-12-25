@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-702 Berechnungen ausgeführt, 871 Werte bestimmt.
+719 Berechnungen ausgeführt, 890 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -8380,6 +8380,186 @@ l_{sd} = 522\,\mathrm{mm} \quad \le \quad l_o = 650\,\mathrm{mm}
 \begin{equation*}
 \alpha_{l,\text{GZT}} = \frac{l_o}{l_{sd}} = \frac{650\,\mathrm{mm}}{522\,\mathrm{mm}} = 1.24 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
+\subsection{Holzstütze auf Beton: Holzstütze auf Beton}
+\noindent\textbf{Breite der Stütze}
+\begin{equation*}
+b = 140\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Tiefe der Stütze}
+\begin{equation*}
+h = 140\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite der Fussplatte, längs b}
+\begin{equation*}
+b_p = 180\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge der Fussplatte, längs h}
+\begin{equation*}
+h_p = 180\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Fussplatte}
+\begin{equation*}
+t = 15\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Mörtelfuge} \hfill \normref{SIA 262:2025, 5.5.5.5}
+\begin{equation*}
+t_m = 20\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Druckfestigkeit des Mörtels, charakteristisch} \hfill \normref{SIA 262:2025, 5.5.5.5}
+\begin{equation*}
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Breite des Betons unter der Stütze, längs b}
+\begin{equation*}
+B = 500\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge des Betons unter der Stütze, längs h}
+\begin{equation*}
+L = 500\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe des Betons unter der Stütze}
+\begin{equation*}
+H = 500\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand des Stützenschuhs gegen die Querkraft} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+V_{R,d} = 12\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Widerstand des Stützenschuhs gegen Zug} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+Z_{R,d} = 20\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Beiwert der Holzfeuchte} \hfill \normref{SIA 265:2012, 3.2.1.3, Tabelle 4}
+\begin{equation*}
+\eta_w = 0.8
+\end{equation*}
+\subsubsection{Form}
+Stütze 140 × 140 mm aus GL24h auf einer Fussplatte 180 × 180 × 15 mm, auf 20 mm Mörtel. N und V gelten an der Unterkante der Platte, N in der Achse der Stütze.
+
+\noindent\textbf{Stirn der Stütze}
+\begin{equation*}
+A_H = b \cdot h = 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 19600\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Seite der Verteilfläche} \hfill \normref{SIA 262:2025, 4.2.1.11, Figur 15}
+\begin{equation*}
+a_1 = \min\left[L;\ H\right] = \min\left[500\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 0.5\,\mathrm{m}
+\end{equation*}
+\noindent\textbf{Fläche der Fussplatte}
+\begin{equation*}
+A_{c0} = 0.032\,\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Verteilfläche, b\_1 = b\_0 + a\_1 − a\_0} \hfill \normref{SIA 262:2025, 4.2.1.11, Figur 15}
+\begin{equation*}
+A_{c1} = 0.25\,\mathrm{m}^{2}
+\end{equation*}
+\noindent\textbf{Beiwert der örtlichen Pressung} \hfill \normref{SIA 262:2025, 4.2.1.11, (32)}
+\begin{equation*}
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.25\,\mathrm{m}^{2}}{0.032\,\mathrm{m}^{2}}}\right]\right] = 2.778
+\end{equation*}
+\hinweis{Annahme}{Die Querzugkräfte unter der Stütze nehmen Querdruck oder Bewehrung auf, wie 4.2.1.11 es verlangt.}
+\noindent\textbf{Druckfestigkeit des Mörtels, gerechnet wie Beton} \hfill \normref{SIA 262:2025, 2.4.2.3, (2)}
+\begin{equation*}
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Was unter der Platte drücken darf: Beton oder Mörtel} \hfill \normref{SIA 262:2025, 4.3.4.3.2}
+\begin{equation*}
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[2.778 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{So weit neben der Stütze drückt die Platte, elastisch} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 15\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 37\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Fläche, die unter der Platte drückt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  A_{eff} &= \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right] \\
+  &= \min\left[140\,\mathrm{mm} + 2 \cdot 37\,\mathrm{mm};\ 180\,\mathrm{mm}\right] \cdot \min\left[140\,\mathrm{mm} + 2 \cdot 37\,\mathrm{mm};\ 180\,\mathrm{mm}\right] \\
+  &= 32400\,\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\hinweis{Annahme}{Die Stirn der Stütze ist eben gesägt und liegt ganz auf.}
+\subsubsection{Nicht geprüft}
+Die Stütze selbst, auch ihr Knicken.
+
+Wie die Stütze am Stützenschuh hängt: das steckt im Widerstand aus dem Datenblatt. Ein Blech im Holz mit Stabdübeln rechnet die Art «Schlitzblech».
+
+Ein Stützenschuh, der die Platte vom Beton abhebt: sein Rohr oder Stab unter Druck.
+
+Das Fundament selbst: Biegung, Durchstanzen und die Bewehrung gegen den Querzug unter der Platte.
+
+Ermüdung, Erdbeben und Brand.
+
+\subsection{Druck im Holz}
+\subsubsection{Druck im Holz – GZT}
+\noindent\textbf{Was die Stirn auf Stahl trägt, längs der Faser gedrückt} \hfill \normref{SIA 265:2012, 6.9.1.3}
+\begin{equation*}
+R_{H,d} = \eta_w \cdot f_{c,0,d} \cdot A_H = 0.8 \cdot 14.5\,\mathrm{N}/\mathrm{mm}^{2} \cdot 19600\,\mathrm{mm}^{2} = 227.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Druck gegen Widerstand}
+\begin{equation*}
+P_{Ed} = 120\,\mathrm{kN} \quad \le \quad R_{H,d} = 227.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fc,\text{GZT}} = \frac{R_{H,d}}{P_{Ed}} = \frac{227.4\,\mathrm{kN}}{120\,\mathrm{kN}} = 1.89 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Druck im Holz – Wind hebt ab}
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: GZT (kleinster Erfüllungsgrad).
+
+\subsection{Druck auf Mörtel und Beton}
+\subsubsection{Druck auf Mörtel und Beton – GZT}
+\noindent\textbf{Was Mörtel und Beton unter dieser Fläche tragen} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+R_{B,d} = f_{Rd} \cdot A_{eff} = 18.57\,\mathrm{N}/\mathrm{mm}^{2} \cdot 32400\,\mathrm{mm}^{2} = 601.5\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Druck gegen Widerstand}
+\begin{equation*}
+P_{Ed} = 120\,\mathrm{kN} \quad \le \quad R_{B,d} = 601.5\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{N,\text{GZT}} = \frac{R_{B,d}}{P_{Ed}} = \frac{601.5\,\mathrm{kN}}{120\,\mathrm{kN}} = 5.01 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Druck auf Mörtel und Beton – Wind hebt ab}
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: GZT (kleinster Erfüllungsgrad).
+
+\subsection{Querkraft und Abheben am Holz}
+\subsubsection{Querkraft und Abheben am Holz – GZT}
+\noindent\textbf{Querkraft gegen Widerstand}
+\begin{equation*}
+V_{Ed} = 5\,\mathrm{kN} \quad \le \quad V_{Rd} = 12\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{V,\text{GZT}} = \frac{V_{Rd}}{V_{Ed}} = \frac{12\,\mathrm{kN}}{5\,\mathrm{kN}} = 2.40 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Querkraft und Abheben am Holz – Wind hebt ab}
+\noindent\textbf{Wie viel vom Widerstand des Produkts Querkraft und Zug zusammen brauchen} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}} = \frac{6\,\mathrm{kN}}{12\,\mathrm{kN}} + \frac{8\,\mathrm{kN}}{20\,\mathrm{kN}} = 0.9
+\end{equation*}
+\noindent\textbf{Querkraft und Zug zusammen}
+\begin{equation*}
+n = 0.9 \quad \le \quad 1 = 1
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{V,\text{Wind hebt ab}} = \frac{1}{n} = \frac{1}{0.9} = 1.11 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
+
 \subsection{Grundbruch: Fundament Stütze}
 \noindent\textbf{Reibungswinkel, charakteristisch, «Kies, sandig»}
 \begin{equation*}
@@ -14076,6 +14256,14 @@ m = z_t - \frac{h}{2}
 \begin{equation*}
 b_t = \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right]
 \end{equation*}
+\noindent\textbf{Stirn der Stütze}
+\begin{equation*}
+A_H = b \cdot h
+\end{equation*}
+\noindent\textbf{Fläche, die unter der Platte drückt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+A_{eff} = \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right]
+\end{equation*}
 \subsection{Abscheren der Schrauben}
 \noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
 \begin{equation*}
@@ -14489,6 +14677,21 @@ l_{b,h} = \max\left[l_{bd} - 15 \cdot \varnothing;\ 10 \cdot \varnothing\right]
 \noindent\textbf{Der Stahl könnte hier fliessen: der Stoss hält mehr als seine Fliessgrenze} \hfill \normref{SIA 262:2025, 5.2.6.6}
 \begin{equation*}
 \sigma_{sd} = 1.2 \cdot f_{yd}
+\end{equation*}
+\subsection{Druck im Holz}
+\noindent\textbf{Was die Stirn auf Stahl trägt, längs der Faser gedrückt} \hfill \normref{SIA 265:2012, 6.9.1.3}
+\begin{equation*}
+R_{H,d} = \eta_w \cdot f_{c,0,d} \cdot A_H
+\end{equation*}
+\subsection{Druck auf Mörtel und Beton}
+\noindent\textbf{Was Mörtel und Beton unter dieser Fläche tragen} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+R_{B,d} = f_{Rd} \cdot A_{eff}
+\end{equation*}
+\subsection{Querkraft und Abheben am Holz}
+\noindent\textbf{Wie viel vom Widerstand des Produkts Querkraft und Zug zusammen brauchen} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}}
 \end{equation*}
 \subsection{Fundament}
 \noindent\textbf{Reibungswinkel, Bemessungswert} \hfill \normref{SIA 267:2013, 5.3.2.1, (5)}
@@ -15718,6 +15921,31 @@ Schub in der Fuge & GZT & $V_{Rd} = 356.8\,\mathrm{kN}$ & $V_{Ed} = 60.0\,\mathr
 Länge der Stäbe & GZT & $l_o = 650\,\mathrm{mm}$ & $l_{sd} = 522\,\mathrm{mm}$ & $1.24$ \\
 \hline
 \end{xltabular}
+\subsection{Holzstütze auf Beton}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+b = 140\,\mathrm{mm} \qquad h = 140\,\mathrm{mm} \qquad b_p = 180\,\mathrm{mm} \qquad h_p = 180\,\mathrm{mm} \qquad t = 15\,\mathrm{mm} \qquad t_m = 20\,\mathrm{mm} \qquad V_{R,d} = 12\,\mathrm{kN} \qquad Z_{R,d} = 20\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrr}
+\hline
+Kombination & $N_{Ed}\ [\mathrm{kN}]$ & $V_{Ed}\ [\mathrm{kN}]$ \\
+\hline
+\endhead
+GZT & $-120.0$ & $5.0$ \\
+Wind hebt ab & $8.0$ & $6.0$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Druck im Holz & GZT & $R_{H,d} = 227.4\,\mathrm{kN}$ & $P_{Ed} = 120.0\,\mathrm{kN}$ & $1.89$ \\
+Druck auf Mörtel und Beton & GZT & $R_{B,d} = 601.5\,\mathrm{kN}$ & $P_{Ed} = 120.0\,\mathrm{kN}$ & $5.01$ \\
+Querkraft und Abheben am Holz & Wind hebt ab & $1 = 1$ & $n = 0.90$ & $1.11$ \\
+\hline
+\end{xltabular}
 \subsection{Fundament Stütze}
 \noindent\textbf{Angaben zum Fundament}
 \begin{equation*}
@@ -16759,6 +16987,23 @@ Erfüllungsgrad Normalkraft und Moment in der Fuge – GZT & $\alpha_{MN,\text{G
 Erfüllungsgrad Schub in der Fuge – GZT & $\alpha_{V,\text{GZT}}$ & $5.95$ &  & berechnet \\
 Erfüllungsgrad Länge der Stäbe – GZT & $\alpha_{l,\text{GZT}}$ & $1.24$ &  & berechnet \\
 Abstand der Stäbe von Achse zu Achse & $s$ & $150$ & mm & Vorgabe \\
+Breite des Betons unter der Stütze, längs b & $B$ & $500$ & mm & Vorgabe \\
+Höhe des Betons unter der Stütze & $H$ & $500$ & mm & Vorgabe \\
+Länge des Betons unter der Stütze, längs h & $L$ & $500$ & mm & Vorgabe \\
+Widerstand des Stützenschuhs gegen die Querkraft & $V_{R,d}$ & $12$ & kN & Vorgabe \\
+Widerstand des Stützenschuhs gegen Zug & $Z_{R,d}$ & $20$ & kN & Vorgabe \\
+Breite der Stütze & $b$ & $140$ & mm & Vorgabe \\
+Breite der Fussplatte, längs b & $b_p$ & $180$ & mm & Vorgabe \\
+Beiwert der Holzfeuchte & $\eta_w$ & $0.8$ &  & Vorgabe \\
+Druckfestigkeit des Mörtels, charakteristisch & $f_{ck,m}$ & $50$ & N/mm² & Vorgabe \\
+Tiefe der Stütze & $h$ & $140$ & mm & Vorgabe \\
+Länge der Fussplatte, längs h & $h_p$ & $180$ & mm & Vorgabe \\
+Erfüllungsgrad Druck auf Mörtel und Beton – GZT & $\alpha_{N,\text{GZT}}$ & $5.01$ &  & berechnet \\
+Erfüllungsgrad Druck im Holz – GZT & $\alpha_{Fc,\text{GZT}}$ & $1.89$ &  & berechnet \\
+Erfüllungsgrad Querkraft und Abheben am Holz – GZT & $\alpha_{V,\text{GZT}}$ & $2.40$ &  & berechnet \\
+Erfüllungsgrad Querkraft und Abheben am Holz – Wind hebt ab & $\alpha_{V,\text{Wind hebt ab}}$ & $1.11$ &  & berechnet \\
+Dicke der Fussplatte & $t$ & $15$ & mm & Vorgabe \\
+Dicke der Mörtelfuge & $t_m$ & $20$ & mm & Vorgabe \\
 Abstand untereinander, längs der Faser & $a_1$ & $85$ & mm & Vorgabe \\
 Abstand der Reihen quer zur Faser & $a_2$ & $50$ & mm & Vorgabe \\
 Von der vordersten Spalte bis zum Hirnholz & $a_3$ & $85$ & mm & Vorgabe \\

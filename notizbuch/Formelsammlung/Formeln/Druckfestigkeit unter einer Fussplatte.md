@@ -1,5 +1,5 @@
 ---
-erzeugt: 44c012fff847
+erzeugt: e9fdf91dae5a
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.4.3.2"
@@ -39,7 +39,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss|Stuetzenfuss._festigkeit_schreiben]]
+- [[opencivil.verbindungen.mittel.unterlage#tragfaehig_schreiben|tragfaehig_schreiben]]
 
 ## Themen
 

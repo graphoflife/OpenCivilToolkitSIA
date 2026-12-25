@@ -3,10 +3,10 @@ opencivil/verbindungen/arten/druck.py -- was Verbindungen teilen, in denen Holz 
 
 VERANTWORTUNG:
 Eine Stütze auf einer Schwelle (:mod:`.schwelle`), ein Träger auf seinem
-Auflager (:mod:`.holzauflager`) und eine Strebe in ihrem Versatz
-(:mod:`.versatz`) übertragen eine Kraft über eine Fuge, ohne Stifte:
-:class:`Fugenform` und :class:`Fugenverbindung`. Die ersten beiden drücken quer
-zur Faser; wie das gerechnet wird, steht in :class:`Druckform` und
+Auflager (:mod:`.holzauflager`), eine Strebe in ihrem Versatz (:mod:`.versatz`)
+und ein Holz auf Beton (:mod:`.holz_beton`) übertragen eine Kraft über eine Fuge,
+ohne Stifte: :class:`Fugenform` und :class:`Fugenverbindung`. Die ersten beiden
+drücken quer zur Faser; wie das gerechnet wird, steht in :class:`Druckform` und
 :class:`Druckverbindung`.
 
 DIE KONTAKTFLÄCHE:
@@ -28,6 +28,7 @@ from opencivil.core.einheiten import EINHEITSLOS, MM, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld
+from opencivil.material.basis import Baustoffart
 from opencivil.material.holz import HOLZSORTEN, TABELLE_4, Feuchteklasse
 from opencivil.verbindungen.bauteil import Verbindung, Verbindungsbefund, Verbindungskombination
 from opencivil.verbindungen.druckstoss import Druckstoss, Druckwirkung
@@ -98,7 +99,7 @@ class Druckform(Fugenform):
 
 
 class Fugenverbindung(Verbindung):
-    """Holz auf Holz, ohne Stifte -- ``stoffe`` je Rolle: ``holz`` und ``holz_2``."""
+    """Ein Holz, das drückt, ohne Stifte -- ``stoffe`` je Rolle: ``holz`` und, was darunter liegt."""
 
     STOSSARTIG = True
 
@@ -110,9 +111,10 @@ class Fugenverbindung(Verbindung):
                                                Groesse(self.feuchteklasse.eta_w, feld.einheit)))
 
     def bezuege(self) -> List[Eingabebezug]:
-        """Dazu die Festigkeit quer zur Faser: nur hier zählt sie."""
+        """Dazu die Festigkeit der Hölzer quer zur Faser: nur hier zählt sie."""
         return [*super().bezuege(), *(Eingabebezug(f"f_c_90_d_{rolle}", stoff.id_von("f_c_90_d"))
-                                      for rolle, stoff in self.stoffe.items())]
+                                      for rolle, stoff in self.stoffe.items()
+                                      if stoff.art is Baustoffart.HOLZ)]
 
     def kraft(self, k: Verbindungskombination) -> float:
         """Was eine Kombination auf die Fuge drückt, N -- negativ, wo sie abhebt."""

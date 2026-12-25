@@ -1,5 +1,5 @@
 ---
-erzeugt: 4ef86400b3a5
+erzeugt: 5b7d43d1336a
 art: modul
 tags: [modul]
 ---
@@ -10,10 +10,10 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Eine Stütze auf einer Schwelle ([[opencivil.verbindungen.arten.schwelle|.schwelle]]), ein Träger auf seinem
-Auflager ([[opencivil.verbindungen.arten.holzauflager|.holzauflager]]) und eine Strebe in ihrem Versatz
-([[opencivil.verbindungen.arten.versatz|.versatz]]) übertragen eine Kraft über eine Fuge, ohne Stifte:
-[[opencivil.verbindungen.arten.druck#Fugenform|Fugenform]] und [[opencivil.verbindungen.arten.druck#Fugenverbindung|Fugenverbindung]]. Die ersten beiden drücken quer
-zur Faser; wie das gerechnet wird, steht in [[opencivil.verbindungen.arten.druck#Druckform|Druckform]] und
+Auflager ([[opencivil.verbindungen.arten.holzauflager|.holzauflager]]), eine Strebe in ihrem Versatz ([[opencivil.verbindungen.arten.versatz|.versatz]])
+und ein Holz auf Beton ([[opencivil.verbindungen.arten.holz_beton|.holz_beton]]) übertragen eine Kraft über eine Fuge,
+ohne Stifte: [[opencivil.verbindungen.arten.druck#Fugenform|Fugenform]] und [[opencivil.verbindungen.arten.druck#Fugenverbindung|Fugenverbindung]]. Die ersten beiden
+drücken quer zur Faser; wie das gerechnet wird, steht in [[opencivil.verbindungen.arten.druck#Druckform|Druckform]] und
 [[opencivil.verbindungen.arten.druck#Druckverbindung|Druckverbindung]].
 
 
@@ -127,7 +127,7 @@ def bausteine(self) -> Druckstoss
 class Fugenverbindung(Verbindung)
 ```
 
-Holz auf Holz, ohne Stifte – `stoffe` je Rolle: `holz` und `holz_2`.
+Ein Holz, das drückt, ohne Stifte – `stoffe` je Rolle: `holz` und, was darunter liegt.
 
 - `STOSSARTIG = True`
 - `feuchteklasse: Feuchteklasse`
@@ -144,7 +144,7 @@ def beiwerte_anmelden(self) -> None
 def bezuege(self) -> List[Eingabebezug]
 ```
 
-Dazu die Festigkeit quer zur Faser: nur hier zählt sie.
+Dazu die Festigkeit der Hölzer quer zur Faser: nur hier zählt sie.
 
 #### Fugenverbindung.kraft
 
@@ -218,6 +218,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
+- [[opencivil.material.basis]]
 - [[opencivil.material.holz]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.druckstoss]]
@@ -230,6 +231,9 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.fuge]]
+- [[opencivil.verbindungen.arten.holz_beton]]
 - [[opencivil.verbindungen.arten.holzauflager]]
+- [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.schwelle]]
+- [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.versatz]]

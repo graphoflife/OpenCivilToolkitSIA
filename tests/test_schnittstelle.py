@@ -397,7 +397,7 @@ class TestAngabengruppen(unittest.TestCase):
                           "Grundwasser", "Gurt", "Holz", "Kern «Kern aus vier Wänden»",
                           "Knotenblech und Naht", "Laschen", "Last am Kopf", "Mörtel und Beton", "Nachweis", "Ort", "Pfahl",
                           "Platte und Naht", "Pressung in der Sohle",
-                          "Querkraft am Fuss", "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
+                          "Querkraft am Fuss", "Querkraft und Abheben", "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne",
                           "Schicht 2: Kies, sandig", "Schicht 2: Moräne",
                           "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Schlitzbleche", "Schraubenbild",
@@ -679,6 +679,8 @@ class TestAngabengruppen(unittest.TestCase):
                 "h_p", "b_p", "t", "a", "f_uE", "n_A", "p_A", "e_A", "D_A", "l_v", "s_A", "t_m",
                 "f_ckm", "L", "B", "H", "mu")),
             *(f"verbindung.j15.{n}" for n in ("b", "d", "D", "s", "c", "l_u", "l_o", "H")),
+            *(f"verbindung.j16.{n}" for n in ("b", "h", "b_p", "h_p", "t", "t_m", "f_ckm", "B", "L", "H", "V_R",
+                                              "Z_R", "eta_w")),
             *(f"verbindung.j13.{n}" for n in (
                 "b", "d", "beta", "b_2", "h", "a_v", "t_v", "eta_w")),
             *(f"verbindung.j10.{n}" for n in (

@@ -614,4 +614,16 @@ SAETZE: Dict[str, str] = {
         "Highlighted are the strips that press under the [Flansch:pl]: each carries {C}.",
     "Durch die Fuge gehen im Streifen {A}, auf alle Lagen zusammen.":
         "Through the joint go {A} in the strip, all layers together.",
+    "Der Stützenschuh ist nicht gezeichnet: seine Form steht im Datenblatt.":
+        "The post base is not drawn: its shape is in the data sheet.",
+    "Die Anker sind nur angedeutet: ihre Form steht im Datenblatt.":
+        "The anchors are only indicated: their shape is in the data sheet.",
+    "Unter der Schwelle tragen Mörtel und Beton {N} im Streifen.":
+        "Under the [Schwelle:sg], [Mörtel:sg] and [Beton:sg] carry {N} in the strip.",
+    (
+        "Hervorgehoben ist die Fläche, die drückt: neben der Stütze reicht sie höchstens {c} weit."
+        " Sie trägt {N}."):
+        (
+            "Highlighted is the area in compression: beside the [Stütze:sg] it extends at most "
+            "{c}. It carries {N}."),
 }

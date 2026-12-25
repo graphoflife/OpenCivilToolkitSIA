@@ -623,4 +623,16 @@ SAETZE: Dict[str, str] = {
         "En évidence, les bandes qui appuient sous [Flansch:les] : chacune porte {C}.",
     "Durch die Fuge gehen im Streifen {A}, auf alle Lagen zusammen.":
         "Dans la bande, {A} traversent le joint, toutes nappes confondues.",
+    "Der Stützenschuh ist nicht gezeichnet: seine Form steht im Datenblatt.":
+        "Le pied de poteau n’est pas dessiné : sa forme figure dans la fiche technique.",
+    (
+        "Hervorgehoben ist die Fläche, die drückt: neben der Stütze reicht sie höchstens {c} weit."
+        " Sie trägt {N}."):
+        (
+            "En évidence, la surface qui appuie : à côté [Stütze:du], elle s’étend sur {c} au "
+            "plus. Elle porte {N}."),
+    "Unter der Schwelle tragen Mörtel und Beton {N} im Streifen.":
+        "Sous [Schwelle:le], [Mörtel:sg] et [Beton:sg] portent {N} dans la bande.",
+    "Die Anker sind nur angedeutet: ihre Form steht im Datenblatt.":
+        "[Verankerung:Les] ne sont qu’indiqués : leur forme figure dans la fiche technique.",
 }

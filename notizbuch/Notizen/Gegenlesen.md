@@ -404,3 +404,7 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       armature en attente, armatura di ripresa; «Fliessgelenk» ist umschrieben,
       weil hinge und cerniera im Lexikon das Gelenk eines Trägers sind;
       «Haftung» adhesion, adhésion, adesione, neben dem Verbund der Stäbe
+- [ ] Fürs Gegenlesen, aus Holz auf Beton: «Stützenschuh» post base, pied de
+      poteau, portapilastro; «Abheben» uplift, soulèvement, sollevamento;
+      «Datenblatt» data sheet, fiche technique, scheda tecnica; die Anker der
+      Schwelle anchors, ancrages, ancoraggi

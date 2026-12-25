@@ -140,4 +140,9 @@ SAETZE: Dict[str, str] = {
     "Wo die Stäbe in der Dicke stehen": "Où [Stab:les] se trouvent dans l’épaisseur",
     "Wo in der Dicke": "Où dans l’épaisseur",
     "keine|fugenstaebe": "aucune",
+    "Der Beton unter dem Holz": "[Beton:Le] sous [Holz:le]",
+    "Der Stahl der Fussplatte": "L’acier [Fussplatte:du]",
+    "Was das Holz hält": "Ce qui retient [Holz:le]",
+    "Was das Holz gegen Schieben und Abheben hält":
+        "Ce qui retient [Holz:le] contre [Gleiten:le] et le soulèvement",
 }

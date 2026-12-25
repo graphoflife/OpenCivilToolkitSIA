@@ -2598,5 +2598,195 @@ SAETZE: Dict[str, str] = {
         (
             "tengono insieme il giunto: più premono, più c’è attrito. Contano con l’80 % del loro "
             "[Fliessgrenze:sg]"),
+    "Bemessungswert aus dem Datenblatt, für Holz und Beton":
+        "[Bemessungswert:Sg] dalla scheda tecnica, per [Holz:sg] e [Beton:sg]",
+    "Bemessungswert aus dem Datenblatt; 0, wenn es keinen nennt":
+        "[Bemessungswert:Sg] dalla scheda tecnica; 0 se non ne indica",
+    "Breite der Fussplatte, längs b": "Larghezza [Fussplatte:del], lungo b",
+    "Breite der Stütze": "Larghezza [Stütze:del]",
+    "Breite des Betons unter der Stütze, längs b":
+        "Larghezza [Beton:del] sotto [Stütze:il], lungo b",
+    "Das Kippen der Schwelle, wenn V quer zu ihr wirkt.":
+        "Il ribaltamento [Schwelle:del] quando V agisce di traverso.",
+    "Der Rand des Betons neben der Schwelle, und das Fundament selbst.":
+        "[Beton:Il] accanto [Schwelle:al], vicino al suo paramento, e [Fundament:il] stessa.",
+    "Die Stirn der Stütze ist eben gesägt und liegt ganz auf.":
+        "La testa [Stütze:del] è segata piana e appoggia per intero.",
+    "Die Stütze steht über die Fussplatte vor: {zeichen} muss mindestens {ab:.0f} mm sein.":
+        "[Stütze:Il] sporge oltre [Fussplatte:il]: {zeichen} deve essere almeno {ab:.0f} mm.",
+    "Druck auf Mörtel und Beton": "Compressione su [Mörtel:sg] e [Beton:sg]",
+    "Druck im Holz": "Compressione nel [Holz:sg]",
+    "Ein Holz, das auf Beton steht oder liegt":
+        "Un pezzo di [Holz:sg] in piedi o disteso su [Beton:sg]",
+    "Fläche, die unter der Platte drückt": "Superficie che preme sotto [Fussplatte:il]",
+    "Fläche, die unter der Schwelle drückt": "Superficie che preme sotto [Schwelle:il]",
+    (
+        "Gelenkig: eine Fussplatte auf Mörtel, gegen Querkraft und Abheben Reibung oder ein "
+        "Stützenschuh nach Datenblatt"):
+        (
+            "Articolato: [Fussplatte:un] su [Mörtel:sg], tenuta contro [Querkraft:il] e il "
+            "sollevamento dall’attrito o da un portapilastro secondo scheda tecnica"),
+    "Holz–Beton": "[Holz:Sg]–[Beton:sg]",
+    "Höchstens 15 % der Breite der Schwelle": "Al massimo il 15 % della larghezza [Schwelle:del]",
+    "In der Richtung von b": "Nella direzione di b",
+    "In der Richtung von b, die Stütze in der Mitte": "Nella direzione di b, [Stütze:il] al centro",
+    "In der Richtung von h": "Nella direzione di h",
+    "In der Richtung von h, die Stütze in der Mitte": "Nella direzione di h, [Stütze:il] al centro",
+    "Je dicker, desto weiter drückt sie neben der Stütze":
+        "Più è spessa, più lontano preme accanto [Stütze:al]",
+    "Länge der Fussplatte, längs h": "Lunghezza [Fussplatte:del], lungo h",
+    "Länge des Betons unter der Stütze, längs h":
+        "Lunghezza [Beton:del] sotto [Stütze:il], lungo h",
+    "Länge des Streifens, für den die Kräfte gelten":
+        "Lunghezza della striscia per cui valgono le forze",
+    "Mit 1000 mm sind es Kräfte je Meter": "Con 1000 mm sono forze al metro",
+    "Nach dem Datenblatt des Produkts.": "Secondo la scheda tecnica del prodotto.",
+    "Nur der Druck, der gleichzeitig wirkt: für kleine Querkräfte, und nie gegen Abheben":
+        (
+            "Solo la compressione che agisce allo stesso tempo: per piccole [Querkraft:pl], e mai "
+            "contro il sollevamento"),
+    "Ohne Druck gibt es keine Reibung: V braucht ein Produkt.":
+        "Senza compressione non c’è attrito: V richiede un prodotto.",
+    "Querkraft und Abheben": "[Querkraft:Sg] e sollevamento",
+    "Querkraft und Abheben am Holz": "[Querkraft:Sg] e sollevamento al [Holz:sg]",
+    "Querkraft und Zug zusammen": "[Querkraft:Sg] e trazione insieme",
+    "Querkraft und Zug zählen am selben Produkt zusammen. Manches Datenblatt lässt mehr zu":
+        (
+            "[Querkraft:Sg] e trazione si sommano sullo stesso prodotto. Alcune schede tecniche "
+            "permettono di più"),
+    "Reibbeiwert zwischen Holz oder Stahl und Mörtel":
+        "Coefficiente di attrito tra [Holz:sg] o acciaio e [Mörtel:sg]",
+    "Reibung mit dem Druck dieser Kombination":
+        "Attrito con la compressione di questa combinazione",
+    "einen Wert dafür nennen weder SIA 262 noch SIA 265":
+        "SIA 262 e SIA 265 non danno un valore per questo",
+    (
+        "Schwelle {b:.0f} × {h:.0f} mm aus {holz} auf {t_m:.0f} mm Mörtel. N und V gelten für "
+        "einen Streifen von {l:.0f} mm, an der Unterkante der Schwelle, N in ihrer Mitte."):
+        (
+            "[Schwelle:Sg] {b:.0f} × {h:.0f} mm in {holz} su {t_m:.0f} mm di [Mörtel:sg]. N e V "
+            "valgono per una striscia di {l:.0f} mm, alla faccia inferiore [Schwelle:del], N nel "
+            "suo centro."),
+    "So weit neben der Stütze drückt die Platte, elastisch":
+        "Fin dove [Fussplatte:il] preme accanto [Stütze:al], elasticamente",
+    "Stirn der Stütze": "Testa [Stütze:del]",
+    (
+        "Stütze {b:.0f} × {h:.0f} mm aus {holz} auf einer Fussplatte {b_p:.0f} × {h_p:.0f} × "
+        "{t:.0f} mm, auf {t_m:.0f} mm Mörtel. N und V gelten an der Unterkante der Platte, N in "
+        "der Achse der Stütze."):
+        (
+            "[Stütze:Sg] {b:.0f} × {h:.0f} mm in {holz} su [Fussplatte:un] {b_p:.0f} × {h_p:.0f} ×"
+            " {t:.0f} mm, su {t_m:.0f} mm di [Mörtel:sg]. N e V valgono alla faccia inferiore "
+            "[Fussplatte:del], N sull’[Achse:sg] [Stütze:del]."),
+    "Tiefe der Stütze": "Profondità [Stütze:del]",
+    "Was Mörtel und Beton unter dieser Fläche tragen":
+        "Quanto portano [Mörtel:sg] e [Beton:sg] sotto questa superficie",
+    "Was die Schwelle trägt, auf ganzer Länge quer zur Faser gedrückt":
+        (
+            "Quanto porta [Schwelle:il], compresso perpendicolarmente alla fibratura su tutta la "
+            "lunghezza"),
+    "Was die Stirn auf Stahl trägt, längs der Faser gedrückt":
+        "Quanto porta la testa su acciaio, compressa lungo la fibratura",
+    "Was unter dem Holz drücken darf: Beton oder Mörtel":
+        "Pressione ammessa sotto [Holz:il]: [Beton:sg] o [Mörtel:sg]",
+    (
+        "Was von oben auf die Schwelle drückt: eine einzelne Stütze braucht dort weniger Fläche. "
+        "Das rechnet die Art «Stütze auf Schwelle»."):
+        (
+            "Ciò che preme dall’alto [Schwelle:sul]: [Stütze:un] singolo vi occupa meno "
+            "superficie. Lo calcola il tipo «[Stütze:Sg] su [Schwelle:sg]»."),
+    "Widerstand des Stützenschuhs gegen Zug": "[Widerstand:Sg] del portapilastro a trazione",
+    "Widerstand des Stützenschuhs gegen die Querkraft":
+        "[Widerstand:Sg] del portapilastro contro [Querkraft:il]",
+    "Widerstand gegen V": "[Widerstand:Sg] contro V",
+    "Widerstand gegen Zug": "[Widerstand:Sg] contro la trazione",
+    (
+        "Wie die Stütze am Stützenschuh hängt: das steckt im Widerstand aus dem Datenblatt. Ein "
+        "Blech im Holz mit Stabdübeln rechnet die Art «Schlitzblech»."):
+        (
+            "Come [Stütze:il] è fissato al portapilastro: è compreso nella [Widerstand:sg] della "
+            "scheda tecnica. Il tipo «[Schlitzblech:Sg]» calcola [Blech:un] nel [Holz:sg] con "
+            "[Stabdübel:pl]."),
+    "Wie viel vom Widerstand des Produkts Querkraft und Zug zusammen brauchen":
+        (
+            "Quanta parte della [Widerstand:sg] del prodotto richiedono insieme [Querkraft:il] e "
+            "la trazione"),
+    (
+        "Zug hebt das Holz ab, und Reibung hält ihn nicht: es braucht ein Produkt mit einem "
+        "Widerstand aus dem Datenblatt."):
+        (
+            "La trazione solleva [Holz:il], e l’attrito non la trattiene: serve un prodotto con "
+            "[Widerstand:un] dalla scheda tecnica."),
+    "Zug hebt das Holz ab, und das Produkt hat keinen Widerstand dagegen.":
+        "La trazione solleva [Holz:il], e il prodotto non ha [Widerstand:nessun] contro di essa.",
+    "Zum Widerstand des Produkts fehlt noch, woher er kommt.":
+        "Manca ancora la fonte della [Widerstand:sg] del prodotto.",
+    (
+        "am Boden wird Holz leicht nass: feucht trägt es weniger. Eine Lage, die das Wasser vom "
+        "Beton abhält, gehört immer dazu"):
+        (
+            "vicino al suolo [Holz:il] si bagna facilmente: umido porta meno. Uno strato che ferma"
+            " l’acqua proveniente dal [Beton:sg] ne fa sempre parte"),
+    "die Kräfte gelten für diese Länge. Mit 1000 mm sind es Kräfte je Meter":
+        "le forze valgono per questa lunghezza. Con 1000 mm sono forze al metro",
+    "die Normalkraft, Druck ist negativ. Zug hebt das Holz ab und braucht ein Produkt":
+        (
+            "[Normalkraft:il], la compressione è negativa. La trazione solleva [Holz:il] e "
+            "richiede un prodotto"),
+    "die Stirn des Holzes trägt mehr als der Mörtel: die Platte verteilt den Druck":
+        (
+            "la testa del [Holz:sg] porta più [Mörtel:del]: [Fussplatte:il] ripartisce la "
+            "compressione"),
+    "je Kombination die Bemessungswerte in der Fuge über dem Mörtel":
+        "per combinazione, [Bemessungswert:i] nel giunto sopra [Mörtel:il]",
+    (
+        "je dicker, desto weiter drückt sie neben der Stütze. Eine dünne biegt sich, und nur die "
+        "Mitte trägt"):
+        (
+            "più è spessa, più lontano preme accanto [Stütze:al]. Se è sottile si inflette, e "
+            "porta solo il centro"),
+    "Abstand der Anker längs der Schwelle": "Distanza tra [Verankerung:i] lungo [Schwelle:il]",
+    "Ansicht, ein Streifen l": "Prospetto, una striscia l",
+    "Die Schwelle zwischen den Ankern und unter ihren Unterlagsscheiben, wenn sie abhebt.":
+        "[Schwelle:Il] tra [Verankerung:i] e sotto le loro rondelle quando si solleva.",
+    "Ein Stützenschuh, der die Platte vom Beton abhebt: sein Rohr oder Stab unter Druck.":
+        (
+            "Un portapilastro che solleva [Fussplatte:il] dal [Beton:sg]: la sua barra filettata "
+            "in compressione."),
+    "Ein Stützenschuh, ein Winkel oder ein Anker, mit seinem Widerstand vom Hersteller":
+        (
+            "Un portapilastro, una squadretta o [Verankerung:un], con la sua [Widerstand:sg] data "
+            "dal produttore"),
+    (
+        "Ein liegendes Holz auf Mörtel, etwa unter einer Holzwand, gehalten durch Reibung oder "
+        "durch Anker nach Datenblatt"):
+        (
+            "Un pezzo di [Holz:sg] disteso su [Mörtel:sg], per esempio sotto [Wand:un] in "
+            "[Holz:sg], tenuto dall’attrito o da [Verankerung:pl] secondo scheda tecnica"),
+    "Von Anker zu Anker": "Da [Verankerung:un] all’altro",
+    "Widerstand der Anker im Streifen gegen Zug":
+        "[Widerstand:Sg] de[Verankerung:i] nella striscia a trazione",
+    "Widerstand der Anker im Streifen gegen die Querkraft":
+        "[Widerstand:Sg] de[Verankerung:i] nella striscia contro [Querkraft:il]",
+    "Widerstand eines Ankers der Schwelle gegen Zug":
+        "[Widerstand:Sg] di [Verankerung:un] [Schwelle:del] a trazione",
+    "Widerstand eines Ankers der Schwelle gegen die Querkraft":
+        "[Widerstand:Sg] di [Verankerung:un] [Schwelle:del] contro [Querkraft:il]",
+    (
+        "er zählt mit 60 % seiner Festigkeit. Meist ist trotzdem das Holz schwächer: quer zur "
+        "Faser trägt es wenig"):
+        (
+            "conta con il 60 % di quanto porterebbe. Di solito [Holz:il] è comunque più debole: "
+            "perpendicolarmente alla fibratura porta poco"),
+    (
+        "für ein Produkt. Sein Widerstand muss das Holz, den Stahl und den Beton umfassen: was "
+        "einen Anker aus dem Beton reisst, rechnet die App nicht"):
+        (
+            "per un prodotto. La sua [Widerstand:sg] deve comprendere [Holz:il], l’acciaio e "
+            "[Beton:il]: l’app non calcola che cosa strappa [Verankerung:un] dal [Beton:sg]"),
+    "im Streifen zählen so viele Anker, wie ihr Abstand hineinpasst, auch Bruchteile":
+        (
+            "nella striscia contano tanti [Verankerung:pl] quanti ne permette la loro distanza, "
+            "frazioni comprese"),
     "Bewehrungs­anschluss": "Collegamento con [Anschlussbewehrung:sg]",
 }

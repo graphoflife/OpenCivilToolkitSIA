@@ -1,10 +1,10 @@
 ---
-erzeugt: 49e007d9e4c0
+erzeugt: aa00ea576b5c
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 39 Formeln, in der Folge, in der gerechnet wird.
+> 45 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -40,13 +40,19 @@ tags: [thema]
 30. [[Hebelarm der Anker]]
 31. [[Auskragung einer Fussplatte bis zu den Ankern]]
 32. [[Mittragende Breite einer Fussplatte neben Ankern]]
-33. [[Hebelarm an einem einzelnen Winkel]]
-34. [[Mittelholz zwischen Schlitzblechen]]
-35. [[Tiefe einer Knagge im Beton]]
-36. [[Hebelarm einer Knagge]]
-37. [[Druckfestigkeit vor einer Knagge]]
-38. [[Wirksame Breite einer Knagge]]
-39. [[Nähte an beiden Flanschen eines I-Profils]]
+33. [[Fläche einer Stirn]]
+34. [[Wirksame Fläche unter einer Holzstütze]]
+35. [[Hebelarm an einem einzelnen Winkel]]
+36. [[Mittelholz zwischen Schlitzblechen]]
+37. [[Tiefe einer Knagge im Beton]]
+38. [[Hebelarm einer Knagge]]
+39. [[Druckfestigkeit vor einer Knagge]]
+40. [[Wirksame Breite einer Knagge]]
+41. [[Nähte an beiden Flanschen eines I-Profils]]
+42. [[Fläche unter einer Schwelle]]
+43. [[Druckfestigkeit unter einer Schwelle]]
+44. [[Querkraftwiderstand der Anker in einem Streifen]]
+45. [[Zugwiderstand der Anker in einem Streifen]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

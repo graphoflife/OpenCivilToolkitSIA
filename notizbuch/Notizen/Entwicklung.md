@@ -7,6 +7,29 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, sechster Teil c) – Holz auf Beton
+
+Neu unter «Holz–Beton»: eine Holzstütze auf einer Stahlplatte und eine Schwelle,
+beide auf Mörtel. Beispiel: eine Stütze 140 × 140 mm aus C24 auf einer Platte
+180 × 180 × 15 mm, N = −100 kN, V = 8 kN. Ihre Stirn trägt 235 kN, der Mörtel
+darunter 602 kN, die Reibung hält 20 kN. Hebt der Wind sie mit 5 kN ab, bleibt der
+Nachweis offen, bis ein Stützenschuh mit seinem Widerstand eingegeben ist.
+
+Warum so gebaut:
+
+- **Reibung oder ein Produkt.** Einen Winkel, einen Schuh oder einen Anker im
+  Beton rechnet keine Norm im Ordner. Sein Widerstand kommt aus dem Datenblatt,
+  mit der Quelle; Zug ohne Produkt ist offen, nie erfüllt.
+- **Die Stirn zählt ganz,** nicht mit 0.8 wie Holz auf Holz: Stahl gibt nicht
+  nach (SIA 265, 6.9.1.3).
+- **Die Schwelle als Streifen,** wie die Betonierfuge: Kräfte je Meter, die Anker
+  mit ihrem Abstand.
+- **Ein Baustein weniger doppelt:** Mörtel, Beton und Überstand der Platte stehen
+  jetzt in `mittel/unterlage.py`, für Stützen aus Stahl und aus Holz.
+- **Datenfassung 33:** dazu kommen die zwei Arten. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen, sechster Teil b) – Betonierfuge und Bewehrungsanschluss
 
 Beton an älteren Beton, neu unter «Beton–Beton»: eine Fuge unter Schub mit oder

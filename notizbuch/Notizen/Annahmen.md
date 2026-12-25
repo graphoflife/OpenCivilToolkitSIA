@@ -1933,6 +1933,20 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
 - **An der Betonierfuge nicht gerechnet** sind die Rissbreite, Schwinden und
   Temperatur, die Dichtigkeit, die Querbewehrung am Stoss und wie das Fundament
   den Zug der Stäbe weiterträgt.
+- Holzstütze und Schwelle auf Beton, nach Vorgabe, nicht nachgeschlagen – je
+  prüfen:
+  - **Reibung μ = 0.20,** für Stahl oder Holz auf Mörtel, nur mit dem Druck
+    derselben Kombination.
+  - **Die Platte** drückt unter einer Holzstütze so weit wie unter einer aus
+    Stahl: c = t · √(f_yd/(3·f)) neben ihr.
+  - **Die Schwelle** drückt auf ganzer Länge mit dem allgemeinen f_c,90,d, ohne
+    die höheren Werte der Tabellen 6 und 7; der Beton darunter ohne k_c.
+  - **V und Zug am selben Produkt** zählen linear zusammen. Der Widerstand der
+    Anker im Streifen ist l/s_A mal der eines Ankers, auch mit Bruchteilen.
+- **Bei Holz auf Beton nicht gerechnet** sind der Stützenschuh und die Anker
+  selbst: ihr Widerstand kommt aus dem Datenblatt, und ohne ihn bleibt Zug
+  offen. Auch das Kippen einer Schwelle unter V quer zu ihr und ihre Biegung
+  zwischen den Ankern sind nicht gerechnet.
 - **Beim gelenkigen Stützenfuss offen** bleiben Zug und ein Moment, das der Druck nicht
   hält. **Nicht gerechnet** sind die Anker, der Ausbruch der Betonkante vor der
   Knagge, die Biegung der Platte durch die Knagge, die Stütze und das

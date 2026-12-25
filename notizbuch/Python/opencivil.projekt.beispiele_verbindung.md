@@ -1,5 +1,5 @@
 ---
-erzeugt: 70691cc88d40
+erzeugt: c7c1283b5abd
 art: modul
 tags: [modul]
 ---
@@ -172,6 +172,17 @@ beide Flansche drücken, einer drückt, die ganze Platte hebt ab. Eine mit
 Ankerschrauben, deren Halt im Beton offen bleibt. Eine mit zu dünner Platte
 und zu kurzen Stäben, die weit neben der Bewehrung liegen. Und eine, deren
 Anker am Flansch keinen Platz haben.
+
+### _holz_auf_beton
+
+```python
+def _holz_auf_beton(p: Projekt, fichte: str) -> None
+```
+
+Eine Holzstütze durch Reibung, die ein Wind abhebt: der Zug bleibt offen.
+Eine schwere auf dünner Platte und schwachem Mörtel: zu schwach. Eine, deren
+Platte zu klein ist. Eine Schwelle durch Reibung; und eine mit Ankern, die
+auch Zug halten.
 
 ### _fugen
 

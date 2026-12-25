@@ -97,6 +97,26 @@ FUSS_SCHUB = [
                     "der Richtung von V")],
 ]
 
+#: Holz auf Beton: wie nass es wird, was es hält, und was in der Fuge wirkt.
+FEUCHTE_AM_FUSS = [T("Feuchteklasse"), T("am Boden wird Holz leicht nass: feucht trägt es weniger. Eine Lage, die das "
+                                         "Wasser vom Beton abhält, gehört immer dazu")]
+
+HOLZFUSS_HALT = [
+    [T("Reibung"), T("sie zählt nur mit dem Druck derselben Kombination: es braucht auch "
+                     "eine mit dem kleinsten N, das mit V zusammen wirkt")],
+    [T("Nach Datenblatt"), T("für ein Produkt. Sein Widerstand muss das Holz, den Stahl und den Beton umfassen: "
+                             "was einen Anker aus dem Beton reisst, rechnet die App nicht")],
+]
+
+KOMBINATIONEN_AUF_BETON = {
+    "zeilen": [
+        [T("Was"), T("je Kombination die Bemessungswerte in der Fuge über dem Mörtel")],
+        ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
+        ["N", T("die Normalkraft, Druck ist negativ. Zug hebt das Holz ab und braucht ein Produkt")],
+        [T("stossartig"), T("etwa Anprall oder Erdbeben: das Holz trägt mehr, η_t = 1.4")],
+    ],
+}
+
 #: Bei jeder Art mit einem Träger dieselbe.
 AUSKLINKUNG = {
     "zeilen": [
@@ -585,6 +605,39 @@ HILFE: Dict[str, Dict[str, dict]] = {
                         "beiden Seiten gleich viele Anker stehen")],
             ],
         },
+    },
+    "holzstuetze": {
+        "stuetze": {"zeilen": [FEUCHTE_AM_FUSS]},
+        "platte": {
+            "zeilen": [
+                [T("Wozu"), T("die Stirn des Holzes trägt mehr als der Mörtel: die Platte verteilt den Druck")],
+                [T("Dicke"), T("je dicker, desto weiter drückt sie neben der Stütze. Eine dünne biegt sich, und "
+                               "nur die Mitte trägt")],
+            ],
+        },
+        "beton": FUSS_BETON,
+        "halt": {"zeilen": [*HOLZFUSS_HALT,
+                            [T("Zusammen"), T("Querkraft und Zug zählen am selben Produkt zusammen. Manches "
+                                              "Datenblatt lässt mehr zu")]]},
+        "kombinationen": KOMBINATIONEN_AUF_BETON,
+    },
+    "schwellebeton": {
+        "schwelle": {
+            "zeilen": [
+                [T("Streifen"), T("die Kräfte gelten für diese Länge. Mit 1000 mm sind es Kräfte je Meter")],
+                FEUCHTE_AM_FUSS,
+            ],
+        },
+        "beton": {
+            "zeilen": [
+                [T("Mörtel"), T("er zählt mit 60 % seiner Festigkeit. Meist ist trotzdem das Holz schwächer: quer "
+                                "zur Faser trägt es wenig")],
+            ],
+        },
+        "halt": {"zeilen": [*HOLZFUSS_HALT,
+                            [T("Abstand der Anker"), T("im Streifen zählen so viele Anker, wie ihr Abstand "
+                                                       "hineinpasst, auch Bruchteile")]]},
+        "kombinationen": KOMBINATIONEN_AUF_BETON,
     },
     "betonierfuge": {
         "fuge": {"zeilen": FUGE},

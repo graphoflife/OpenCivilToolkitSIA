@@ -1,5 +1,5 @@
 ---
-erzeugt: 82cb0fc95dff
+erzeugt: 11259f7a81ac
 art: modul
 tags: [modul]
 ---
@@ -22,6 +22,9 @@ heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dor
 - `KOMBINATIONEN_AM_HOLZ = {'zeilen': [[T('Was'), T('je Kombination die Bemessungswerte am Gelen…` – Was am Gelenk eines Holzes an Blechen wirkt.
 - `FUSS_BETON = {'zeilen': [[T('Mörtel'), T('er zählt mit 60 % seiner Festigkeit und …` – Was der gelenkige und der eingespannte Stützenfuss gleich haben: der Beton, und was V hält.
 - `FUSS_SCHUB = [[T('Reibung'), T('sie zählt nur mit dem Druck derselben Kombination:…`
+- `FEUCHTE_AM_FUSS = [T('Feuchteklasse'), T('am Boden wird Holz leicht nass: feucht trägt …` – Holz auf Beton: wie nass es wird, was es hält, und was in der Fuge wirkt.
+- `HOLZFUSS_HALT = [[T('Reibung'), T('sie zählt nur mit dem Druck derselben Kombination:…`
+- `KOMBINATIONEN_AUF_BETON = {'zeilen': [[T('Was'), T('je Kombination die Bemessungswerte in der F…`
 - `AUSKLINKUNG = {'zeilen': [[T('Wozu'), T('liegen Neben- und Hauptträger oben bündig,…` – Bei jeder Art mit einem Träger dieselbe.
 - `FUGE = [[T('Oberfläche'), T('glatt heisst: abgezogen und nicht weiter behand…` – Die beiden Betone und die Fläche dazwischen.
 - `FUGENSTAEBE = [[T('Wozu'), T('sie halten die Fuge zusammen: je mehr sie drücken, de…` – Was für die Stäbe in jeder Fuge gilt.

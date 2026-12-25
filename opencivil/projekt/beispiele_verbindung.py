@@ -76,6 +76,7 @@ def verbindungen(p: Projekt) -> None:
     _versaetze(p, fichte)
     _stuetzenfuesse(p)
     _einspannungen(p)
+    _holz_auf_beton(p, fichte)
     _fugen(p)
 
 
@@ -377,6 +378,29 @@ def _einspannungen(p: Projekt) -> None:
         "t": 15.0, "l_v": 600.0, "s_A": 60.0}).kombination(T("Mit Wind"), N=-100.0, V=15.0, M=35.0)
     p.verbindung(T("Kein Platz für die Anker"), art="einspannung", einspannung={
         "h_p": 300.0}).kombination(T("Mit Wind"), N=-200.0, V=20.0, M=30.0)
+
+
+def _holz_auf_beton(p: Projekt, fichte: str) -> None:
+    """
+    Eine Holzstütze durch Reibung, die ein Wind abhebt: der Zug bleibt offen.
+    Eine schwere auf dünner Platte und schwachem Mörtel: zu schwach. Eine, deren
+    Platte zu klein ist. Eine Schwelle durch Reibung; und eine mit Ankern, die
+    auch Zug halten.
+    """
+    pfosten = p.verbindung(T("Holzstütze durch Reibung"), art="holzstuetze", holz=fichte)
+    pfosten.kombination(T("Volle Last"), N=-100.0, V=8.0)
+    pfosten.kombination(T("Wind hebt ab"), N=5.0, V=3.0)
+    p.verbindung(T("Dünne Platte unter der Holzstütze"), art="holzstuetze", holz=fichte, holzstuetze={
+        "b_p": 260.0, "h_p": 260.0, "t": 5.0, "f_ckm": 20.0, "B": 260.0, "L": 260.0,
+    }).kombination(T("Volle Last"), N=-260.0, V=0.0)
+    p.verbindung(T("Zu kleine Platte unter der Holzstütze"), art="holzstuetze", holz=fichte,
+                 holzstuetze={"b_p": 120.0}).kombination(T("Volle Last"), N=-50.0)
+    p.verbindung(T("Schwelle durch Reibung"), art="schwellebeton", holz=fichte).kombination(
+        T("Volle Last"), N=-90.0, V=12.0)
+    anker = p.verbindung(T("Schwelle mit Ankern"), art="schwellebeton", holz=fichte, schwellebeton={
+        "halt": "produkt", "V_R": 8.0, "Z_R": 12.0, "datenblatt": T("angenommen, für das Beispiel")})
+    anker.kombination(T("Volle Last"), N=-60.0, V=9.0)
+    anker.kombination(T("Wind hebt ab"), N=8.0, V=4.0)
 
 
 def _fugen(p: Projekt) -> None:

@@ -22,10 +22,12 @@ from opencivil.verbindungen.arten.einspannung import Eingespannt
 from opencivil.verbindungen.arten.fahnenblech import Fahnenblech
 from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
 from opencivil.verbindungen.arten.holzauflager import Holzauflager
+from opencivil.verbindungen.arten.holzstuetze import Holzstuetze
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.schwelle import Schwelle
+from opencivil.verbindungen.arten.schwellebeton import SchwelleAufBeton
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.arten.versatz import Strebenversatz
@@ -40,6 +42,7 @@ class Paarung(Wahl):
     STAHL_HOLZ = ("stahl_holz", T("Stahl–Holz"), T("Ein Holz an Blechen aus Stahl"))
     HOLZ_HOLZ = ("holz_holz", T("Holz–Holz"), T("Zwei Hölzer, ohne Bleche dazwischen"))
     STAHL_BETON = ("stahl_beton", T("Stahl–Beton"), T("Ein Bauteil aus Stahl auf oder an Beton"))
+    HOLZ_BETON = ("holz_beton", T("Holz–Beton"), T("Ein Holz, das auf Beton steht oder liegt"))
     BETON_BETON = ("beton_beton", T("Beton–Beton"), T("Beton, der an älteren Beton betoniert ist"))
 
     @property
@@ -89,6 +92,12 @@ class Verbindungsart(Wahl):
     EINSPANNUNG = ("einspannung", beschriftung(T("Eingespannter Stützenfuss")),
                    T("Biegesteif: eine Fussplatte auf Mörtel, mit Ankern auf beiden Seiten der Stütze, "
                      "für Druck, Zug, Querkraft und Moment"))
+    HOLZSTUETZE = ("holzstuetze", beschriftung(T("Holzstütze auf Beton")),
+                   T("Gelenkig: eine Fussplatte auf Mörtel, gegen Querkraft und Abheben Reibung oder ein "
+                     "Stützenschuh nach Datenblatt"))
+    SCHWELLE_BETON = ("schwellebeton", beschriftung(T("Schwelle auf Beton")),
+                      T("Ein liegendes Holz auf Mörtel, etwa unter einer Holzwand, gehalten durch Reibung "
+                        "oder durch Anker nach Datenblatt"))
     BETONIERFUGE = ("betonierfuge", beschriftung(T("Betonierfuge")),
                     T("Eine Fuge unter Schub, durch Haftung und Reibung, mit Stäben quer durch sie oder "
                       "ohne: für Querkraft, Druck und Zug"))
@@ -111,6 +120,8 @@ class Verbindungsart(Wahl):
                 Verbindungsart.VERSATZ: Paarung.HOLZ_HOLZ,
                 Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON,
                 Verbindungsart.EINSPANNUNG: Paarung.STAHL_BETON,
+                Verbindungsart.HOLZSTUETZE: Paarung.HOLZ_BETON,
+                Verbindungsart.SCHWELLE_BETON: Paarung.HOLZ_BETON,
                 Verbindungsart.BETONIERFUGE: Paarung.BETON_BETON,
                 Verbindungsart.BEWEHRUNGSANSCHLUSS: Paarung.BETON_BETON}[self]
 
@@ -129,5 +140,7 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.VERSATZ: Strebenversatz,
                                                  Verbindungsart.STUETZENFUSS: Stuetzenfuss,
                                                  Verbindungsart.EINSPANNUNG: Eingespannt,
+                                                 Verbindungsart.HOLZSTUETZE: Holzstuetze,
+                                                 Verbindungsart.SCHWELLE_BETON: SchwelleAufBeton,
                                                  Verbindungsart.BETONIERFUGE: Betonierfuge,
                                                  Verbindungsart.BEWEHRUNGSANSCHLUSS: Bewehrungsanschluss}

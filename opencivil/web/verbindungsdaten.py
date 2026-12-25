@@ -37,16 +37,19 @@ from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
 from opencivil.verbindungen.arten.fahnenblech import (
     Abstandswahl, Anschluss, Blechlage, Fahnenblech, Gelenk, Spalten,
 )
+from opencivil.verbindungen.arten.holzstuetze import Holzstuetze
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.schwelle import Schwelle
 from opencivil.verbindungen.arten.versatz import Strebenversatz, Versatzform
+from opencivil.verbindungen.arten.schwellebeton import SchwelleAufBeton
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.arten.traegerende import Ausklinkung
 from opencivil.verbindungen.arten.winkelanschluss import Winkelanschluss
 from opencivil.verbindungen.bauteil import Verbindungsbefund
 from opencivil.verbindungen.fuge import Fugenflaeche, Stabende, Stablage
+from opencivil.verbindungen.holzfuss import Halt
 from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.hilfe import HILFE
 from opencivil.verbindungen.mittel.querdruck import Eindrueckung, Verfahren
@@ -223,6 +226,25 @@ def _an_den_ankern(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     return zeilen
 
 
+def _unter_der_holzstuetze(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    fuss = befund.bausteine
+    zeilen = [zeile(T("Hervorgehoben ist die Fläche, die drückt: neben der Stütze reicht sie höchstens {c} "
+                      "weit. Sie trägt {N}.", c=zahlformel("c", si(befund.form.c * 1e3, MM), MM, 0),
+                      N=zahlformel("R_{B,d}", fuss.f_B * fuss.A_B, KN, 0)))]
+    if fuss.halt is Halt.PRODUKT:
+        zeilen.append(zeile(T("Der Stützenschuh ist nicht gezeichnet: seine Form steht im Datenblatt.")))
+    return zeilen
+
+
+def _unter_der_schwelle(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    fuss = befund.bausteine
+    zeilen = [zeile(T("Unter der Schwelle tragen Mörtel und Beton {N} im Streifen.",
+                      N=zahlformel("R_{B,d}", fuss.f_B * fuss.A_B, KN, 0)))]
+    if fuss.halt is Halt.PRODUKT:
+        zeilen.append(zeile(T("Die Anker sind nur angedeutet: ihre Form steht im Datenblatt.")))
+    return zeilen
+
+
 def _an_der_betonfuge(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     fuge = befund.bausteine
     if fuge.staebe is None:
@@ -240,6 +262,7 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Schwelle: _in_der_fuge, Holzauflager: _in_der_fuge,
     Strebenversatz: _am_versatz,
     Stuetzenfuss: _am_fuss, Eingespannt: _an_den_ankern,
+    Holzstuetze: _unter_der_holzstuetze, SchwelleAufBeton: _unter_der_schwelle,
     Betonierfuge: _an_der_betonfuge, Bewehrungsanschluss: _an_der_betonfuge}
 
 
@@ -288,6 +311,7 @@ def katalog() -> Dict[str, Any]:
         "querrichtungen": stellungen(stuetzenfuss.Querrichtung, bild="vb-richtung"),
         "schubwege": stellungen(stuetzenfuss.Schubweg, bild="vb-schub"),
         "verankerungen": stellungen(Verankerung, bild="vb-anker"),
+        "halte": stellungen(Halt, bild="vb-halt"),
         "fugenflaechen": stellungen(Fugenflaeche),
         "stablagen": stellungen(Stablage, bild="vb-lage"),
         "stabenden": stellungen(Stabende, bild="vb-stabende"),

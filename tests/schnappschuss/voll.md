@@ -1,6 +1,6 @@
 # Voll
 
-2849 Berechnungen ausgeführt, 3712 Werte bestimmt.
+2905 Berechnungen ausgeführt, 3770 Werte bestimmt.
 
 ## Herleitung
 
@@ -51038,6 +51038,812 @@ $$
 \alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{620\,\mathrm{N}/\mathrm{mm}} = 2.37 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+### Holzstütze auf Beton: Holzstütze durch Reibung
+
+**Breite der Stütze**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Tiefe der Stütze**
+
+$$
+h = 140\,\mathrm{mm}
+$$
+
+**Breite der Fussplatte, längs b**
+
+$$
+b_p = 180\,\mathrm{mm}
+$$
+
+**Länge der Fussplatte, längs h**
+
+$$
+h_p = 180\,\mathrm{mm}
+$$
+
+**Dicke der Fussplatte**
+
+$$
+t = 15\,\mathrm{mm}
+$$
+
+**Dicke der Mörtelfuge** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 20\,\mathrm{mm}
+$$
+
+**Druckfestigkeit des Mörtels, charakteristisch** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Breite des Betons unter der Stütze, längs b**
+
+$$
+B = 500\,\mathrm{mm}
+$$
+
+**Länge des Betons unter der Stütze, längs h**
+
+$$
+L = 500\,\mathrm{mm}
+$$
+
+**Höhe des Betons unter der Stütze**
+
+$$
+H = 500\,\mathrm{mm}
+$$
+
+**Reibbeiwert zwischen Holz oder Stahl und Mörtel** *(nach Vorgabe)*
+
+$$
+\mu = 0.2
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+Stütze 140 × 140 mm aus C24 auf einer Fussplatte 180 × 180 × 15 mm, auf 20 mm Mörtel. N und V gelten an der Unterkante der Platte, N in der Achse der Stütze.
+
+**Stirn der Stütze**
+
+$$
+A_H = b \cdot h = 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 19600\,\mathrm{mm}^{2}
+$$
+
+**Seite der Verteilfläche** *(SIA 262:2025, 4.2.1.11, Figur 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[500\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 0.5\,\mathrm{m}
+$$
+
+**Fläche der Fussplatte**
+
+$$
+A_{c0} = 0.032\,\mathrm{m}^{2}
+$$
+
+**Verteilfläche, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, Figur 15)*
+
+$$
+A_{c1} = 0.25\,\mathrm{m}^{2}
+$$
+
+**Beiwert der örtlichen Pressung** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.25\,\mathrm{m}^{2}}{0.032\,\mathrm{m}^{2}}}\right]\right] = 2.778
+$$
+
+> **Annahme:** Die Querzugkräfte unter der Stütze nehmen Querdruck oder Bewehrung auf, wie 4.2.1.11 es verlangt.
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was unter der Platte drücken darf: Beton oder Mörtel** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[2.778 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**So weit neben der Stütze drückt die Platte, elastisch** *(nach Vorgabe)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd,\text{S355}}}{3 \cdot f_{Rd}}} = 15\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 37\,\mathrm{mm}
+$$
+
+**Fläche, die unter der Platte drückt** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  A_{eff} &= \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right] \\
+  &= \min\left[140\,\mathrm{mm} + 2 \cdot 37\,\mathrm{mm};\ 180\,\mathrm{mm}\right] \cdot \min\left[140\,\mathrm{mm} + 2 \cdot 37\,\mathrm{mm};\ 180\,\mathrm{mm}\right] \\
+  &= 32400\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+> **Annahme:** Die Stirn der Stütze ist eben gesägt und liegt ganz auf.
+
+#### Nicht geprüft
+
+Die Stütze selbst, auch ihr Knicken.
+
+Wie die Stütze am Stützenschuh hängt: das steckt im Widerstand aus dem Datenblatt. Ein Blech im Holz mit Stabdübeln rechnet die Art «Schlitzblech».
+
+Ein Stützenschuh, der die Platte vom Beton abhebt: sein Rohr oder Stab unter Druck.
+
+Das Fundament selbst: Biegung, Durchstanzen und die Bewehrung gegen den Querzug unter der Platte.
+
+Ermüdung, Erdbeben und Brand.
+
+### Druck im Holz
+
+#### Druck im Holz – Volle Last
+
+**Was die Stirn auf Stahl trägt, längs der Faser gedrückt** *(SIA 265:2012, 6.9.1.3)*
+
+$$
+R_{H,d} = \eta_w \cdot f_{c,0,d,\text{C24}} \cdot A_H = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 19600\,\mathrm{mm}^{2} = 235.2\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+P_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{H,d} = 235.2\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fc,\text{Volle Last}} = \frac{R_{H,d}}{P_{Ed}} = \frac{235.2\,\mathrm{kN}}{100\,\mathrm{kN}} = 2.35 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druck im Holz – Wind hebt ab
+
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Druck auf Mörtel und Beton
+
+#### Druck auf Mörtel und Beton – Volle Last
+
+**Was Mörtel und Beton unter dieser Fläche tragen** *(nach Vorgabe)*
+
+$$
+R_{B,d} = f_{Rd} \cdot A_{eff} = 18.57\,\mathrm{N}/\mathrm{mm}^{2} \cdot 32400\,\mathrm{mm}^{2} = 601.5\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+P_{Ed} = 100\,\mathrm{kN} \quad \le \quad R_{B,d} = 601.5\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{N,\text{Volle Last}} = \frac{R_{B,d}}{P_{Ed}} = \frac{601.5\,\mathrm{kN}}{100\,\mathrm{kN}} = 6.02 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druck auf Mörtel und Beton – Wind hebt ab
+
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Querkraft und Abheben am Holz
+
+#### Querkraft und Abheben am Holz – Volle Last
+
+**Reibung mit dem Druck dieser Kombination** *(nach Vorgabe)*
+
+$$
+V_{Rd} = \mu \cdot P_{Ed} = 0.2 \cdot 100\,\mathrm{kN} = 20\,\mathrm{kN}
+$$
+
+**Querkraft gegen Reibung**
+
+$$
+V_{Ed} = 8\,\mathrm{kN} \quad \le \quad V_{Rd} = 20\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{Volle Last}} = \frac{V_{Rd}}{V_{Ed}} = \frac{20\,\mathrm{kN}}{8\,\mathrm{kN}} = 2.50 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Querkraft und Abheben am Holz – Wind hebt ab
+
+> **Hinweis:** Zug hebt das Holz ab, und Reibung hält ihn nicht: es braucht ein Produkt mit einem Widerstand aus dem Datenblatt.
+
+Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
+
+### Holzstütze auf Beton: Dünne Platte unter der Holzstütze
+
+**Breite der Stütze**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Tiefe der Stütze**
+
+$$
+h = 140\,\mathrm{mm}
+$$
+
+**Breite der Fussplatte, längs b**
+
+$$
+b_p = 260\,\mathrm{mm}
+$$
+
+**Länge der Fussplatte, längs h**
+
+$$
+h_p = 260\,\mathrm{mm}
+$$
+
+**Dicke der Fussplatte**
+
+$$
+t = 5\,\mathrm{mm}
+$$
+
+**Dicke der Mörtelfuge** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 20\,\mathrm{mm}
+$$
+
+**Druckfestigkeit des Mörtels, charakteristisch** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 20\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Breite des Betons unter der Stütze, längs b**
+
+$$
+B = 260\,\mathrm{mm}
+$$
+
+**Länge des Betons unter der Stütze, längs h**
+
+$$
+L = 260\,\mathrm{mm}
+$$
+
+**Höhe des Betons unter der Stütze**
+
+$$
+H = 500\,\mathrm{mm}
+$$
+
+**Reibbeiwert zwischen Holz oder Stahl und Mörtel** *(nach Vorgabe)*
+
+$$
+\mu = 0.2
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+Stütze 140 × 140 mm aus C24 auf einer Fussplatte 260 × 260 × 5 mm, auf 20 mm Mörtel. N und V gelten an der Unterkante der Platte, N in der Achse der Stütze.
+
+**Stirn der Stütze**
+
+$$
+A_H = b \cdot h = 140\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 19600\,\mathrm{mm}^{2}
+$$
+
+**Seite der Verteilfläche** *(SIA 262:2025, 4.2.1.11, Figur 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[260\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 0.26\,\mathrm{m}
+$$
+
+**Fläche der Fussplatte**
+
+$$
+A_{c0} = 0.068\,\mathrm{m}^{2}
+$$
+
+**Verteilfläche, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, Figur 15)*
+
+$$
+A_{c1} = 0.068\,\mathrm{m}^{2}
+$$
+
+**Beiwert der örtlichen Pressung** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.068\,\mathrm{m}^{2}}{0.068\,\mathrm{m}^{2}}}\right]\right] = 1
+$$
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{20\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 13.33\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was unter der Platte drücken darf: Beton oder Mörtel** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[1 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 13.33\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 8\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**So weit neben der Stütze drückt die Platte, elastisch** *(nach Vorgabe)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd,\text{S355}}}{3 \cdot f_{Rd}}} = 5\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 8\,\mathrm{N}/\mathrm{mm}^{2}}} = 18.8\,\mathrm{mm}
+$$
+
+**Fläche, die unter der Platte drückt** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  A_{eff} &= \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right] \\
+  &= \min\left[140\,\mathrm{mm} + 2 \cdot 18.8\,\mathrm{mm};\ 260\,\mathrm{mm}\right] \cdot \min\left[140\,\mathrm{mm} + 2 \cdot 18.8\,\mathrm{mm};\ 260\,\mathrm{mm}\right] \\
+  &= 31518\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+> **Annahme:** Die Stirn der Stütze ist eben gesägt und liegt ganz auf.
+
+#### Nicht geprüft
+
+Die Stütze selbst, auch ihr Knicken.
+
+Wie die Stütze am Stützenschuh hängt: das steckt im Widerstand aus dem Datenblatt. Ein Blech im Holz mit Stabdübeln rechnet die Art «Schlitzblech».
+
+Ein Stützenschuh, der die Platte vom Beton abhebt: sein Rohr oder Stab unter Druck.
+
+Das Fundament selbst: Biegung, Durchstanzen und die Bewehrung gegen den Querzug unter der Platte.
+
+Ermüdung, Erdbeben und Brand.
+
+### Druck im Holz
+
+#### Druck im Holz – Volle Last
+
+**Was die Stirn auf Stahl trägt, längs der Faser gedrückt** *(SIA 265:2012, 6.9.1.3)*
+
+$$
+R_{H,d} = \eta_w \cdot f_{c,0,d,\text{C24}} \cdot A_H = 1 \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} \cdot 19600\,\mathrm{mm}^{2} = 235.2\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+P_{Ed} = 260\,\mathrm{kN} \quad > \quad R_{H,d} = 235.2\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fc,\text{Volle Last}} = \frac{R_{H,d}}{P_{Ed}} = \frac{235.2\,\mathrm{kN}}{260\,\mathrm{kN}} = 0.90 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Druck auf Mörtel und Beton
+
+#### Druck auf Mörtel und Beton – Volle Last
+
+**Was Mörtel und Beton unter dieser Fläche tragen** *(nach Vorgabe)*
+
+$$
+R_{B,d} = f_{Rd} \cdot A_{eff} = 8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 31518\,\mathrm{mm}^{2} = 252.1\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+P_{Ed} = 260\,\mathrm{kN} \quad > \quad R_{B,d} = 252.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{N,\text{Volle Last}} = \frac{R_{B,d}}{P_{Ed}} = \frac{252.1\,\mathrm{kN}}{260\,\mathrm{kN}} = 0.97 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Querkraft und Abheben am Holz
+
+#### Querkraft und Abheben am Holz – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+### Schwelle auf Beton: Schwelle durch Reibung
+
+**Länge des Streifens, für den die Kräfte gelten**
+
+$$
+l = 1000\,\mathrm{mm}
+$$
+
+**Breite der Schwelle**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Höhe der Schwelle**
+
+$$
+h = 100\,\mathrm{mm}
+$$
+
+**Dicke der Mörtelfuge** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 20\,\mathrm{mm}
+$$
+
+**Druckfestigkeit des Mörtels, charakteristisch** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Reibbeiwert zwischen Holz oder Stahl und Mörtel** *(nach Vorgabe)*
+
+$$
+\mu = 0.2
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+Schwelle 140 × 100 mm aus C24 auf 20 mm Mörtel. N und V gelten für einen Streifen von 1000 mm, an der Unterkante der Schwelle, N in ihrer Mitte.
+
+**Fläche, die unter der Schwelle drückt**
+
+$$
+A_{eff} = b \cdot l = 140\,\mathrm{mm} \cdot 1000\,\mathrm{mm} = 140000\,\mathrm{mm}^{2}
+$$
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was unter dem Holz drücken darf: Beton oder Mörtel** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+#### Nicht geprüft
+
+Was von oben auf die Schwelle drückt: eine einzelne Stütze braucht dort weniger Fläche. Das rechnet die Art «Stütze auf Schwelle».
+
+Das Kippen der Schwelle, wenn V quer zu ihr wirkt.
+
+Der Rand des Betons neben der Schwelle, und das Fundament selbst.
+
+Ermüdung, Erdbeben und Brand.
+
+### Druck im Holz
+
+#### Druck im Holz – Volle Last
+
+**Was die Schwelle trägt, auf ganzer Länge quer zur Faser gedrückt** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{H,d} = \eta_w \cdot f_{c,90,d,\text{C24}} \cdot A_H = 1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140000\,\mathrm{mm}^{2} = 252\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+P_{Ed} = 90\,\mathrm{kN} \quad \le \quad R_{H,d} = 252\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fc,\text{Volle Last}} = \frac{R_{H,d}}{P_{Ed}} = \frac{252\,\mathrm{kN}}{90\,\mathrm{kN}} = 2.80 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Druck auf Mörtel und Beton
+
+#### Druck auf Mörtel und Beton – Volle Last
+
+**Was Mörtel und Beton unter dieser Fläche tragen** *(nach Vorgabe)*
+
+$$
+R_{B,d} = f_{Rd} \cdot A_{eff} = 18.57\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140000\,\mathrm{mm}^{2} = 2599.3\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+P_{Ed} = 90\,\mathrm{kN} \quad \le \quad R_{B,d} = 2599.3\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{N,\text{Volle Last}} = \frac{R_{B,d}}{P_{Ed}} = \frac{2599.3\,\mathrm{kN}}{90\,\mathrm{kN}} = 28.88 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Querkraft und Abheben am Holz
+
+#### Querkraft und Abheben am Holz – Volle Last
+
+**Reibung mit dem Druck dieser Kombination** *(nach Vorgabe)*
+
+$$
+V_{Rd} = \mu \cdot P_{Ed} = 0.2 \cdot 90\,\mathrm{kN} = 18\,\mathrm{kN}
+$$
+
+**Querkraft gegen Reibung**
+
+$$
+V_{Ed} = 12\,\mathrm{kN} \quad \le \quad V_{Rd} = 18\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{Volle Last}} = \frac{V_{Rd}}{V_{Ed}} = \frac{18\,\mathrm{kN}}{12\,\mathrm{kN}} = 1.50 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Schwelle auf Beton: Schwelle mit Ankern
+
+**Länge des Streifens, für den die Kräfte gelten**
+
+$$
+l = 1000\,\mathrm{mm}
+$$
+
+**Breite der Schwelle**
+
+$$
+b = 140\,\mathrm{mm}
+$$
+
+**Höhe der Schwelle**
+
+$$
+h = 100\,\mathrm{mm}
+$$
+
+**Dicke der Mörtelfuge** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 20\,\mathrm{mm}
+$$
+
+**Druckfestigkeit des Mörtels, charakteristisch** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Widerstand eines Ankers der Schwelle gegen die Querkraft** *(nach Vorgabe)*
+
+$$
+V_{R,d} = 8\,\mathrm{kN}
+$$
+
+**Widerstand eines Ankers der Schwelle gegen Zug** *(nach Vorgabe)*
+
+$$
+Z_{R,d} = 12\,\mathrm{kN}
+$$
+
+**Abstand der Anker längs der Schwelle**
+
+$$
+s_A = 600\,\mathrm{mm}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+Schwelle 140 × 100 mm aus C24 auf 20 mm Mörtel. N und V gelten für einen Streifen von 1000 mm, an der Unterkante der Schwelle, N in ihrer Mitte.
+
+**Fläche, die unter der Schwelle drückt**
+
+$$
+A_{eff} = b \cdot l = 140\,\mathrm{mm} \cdot 1000\,\mathrm{mm} = 140000\,\mathrm{mm}^{2}
+$$
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was unter dem Holz drücken darf: Beton oder Mörtel** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Widerstand der Anker im Streifen gegen die Querkraft** *(nach Vorgabe)*
+
+$$
+V_{Rd} = V_{R,d} \cdot \frac{l}{s_A} = 8\,\mathrm{kN} \cdot \frac{1000\,\mathrm{mm}}{600\,\mathrm{mm}} = 13.3\,\mathrm{kN}
+$$
+
+**Widerstand der Anker im Streifen gegen Zug** *(nach Vorgabe)*
+
+$$
+Z_{Rd} = Z_{R,d} \cdot \frac{l}{s_A} = 12\,\mathrm{kN} \cdot \frac{1000\,\mathrm{mm}}{600\,\mathrm{mm}} = 20\,\mathrm{kN}
+$$
+
+#### Nicht geprüft
+
+Was von oben auf die Schwelle drückt: eine einzelne Stütze braucht dort weniger Fläche. Das rechnet die Art «Stütze auf Schwelle».
+
+Das Kippen der Schwelle, wenn V quer zu ihr wirkt.
+
+Die Schwelle zwischen den Ankern und unter ihren Unterlagsscheiben, wenn sie abhebt.
+
+Der Rand des Betons neben der Schwelle, und das Fundament selbst.
+
+Ermüdung, Erdbeben und Brand.
+
+### Druck im Holz
+
+#### Druck im Holz – Volle Last
+
+**Was die Schwelle trägt, auf ganzer Länge quer zur Faser gedrückt** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{H,d} = \eta_w \cdot f_{c,90,d,\text{C24}} \cdot A_H = 1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140000\,\mathrm{mm}^{2} = 252\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+P_{Ed} = 60\,\mathrm{kN} \quad \le \quad R_{H,d} = 252\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fc,\text{Volle Last}} = \frac{R_{H,d}}{P_{Ed}} = \frac{252\,\mathrm{kN}}{60\,\mathrm{kN}} = 4.20 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druck im Holz – Wind hebt ab
+
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Druck auf Mörtel und Beton
+
+#### Druck auf Mörtel und Beton – Volle Last
+
+**Was Mörtel und Beton unter dieser Fläche tragen** *(nach Vorgabe)*
+
+$$
+R_{B,d} = f_{Rd} \cdot A_{eff} = 18.57\,\mathrm{N}/\mathrm{mm}^{2} \cdot 140000\,\mathrm{mm}^{2} = 2599.3\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+P_{Ed} = 60\,\mathrm{kN} \quad \le \quad R_{B,d} = 2599.3\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{N,\text{Volle Last}} = \frac{R_{B,d}}{P_{Ed}} = \frac{2599.3\,\mathrm{kN}}{60\,\mathrm{kN}} = 43.32 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druck auf Mörtel und Beton – Wind hebt ab
+
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Querkraft und Abheben am Holz
+
+#### Querkraft und Abheben am Holz – Volle Last
+
+**Querkraft gegen Widerstand**
+
+$$
+V_{Ed} = 9\,\mathrm{kN} \quad \le \quad V_{Rd} = 13.3\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{Volle Last}} = \frac{V_{Rd}}{V_{Ed}} = \frac{13.3\,\mathrm{kN}}{9\,\mathrm{kN}} = 1.48 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Querkraft und Abheben am Holz – Wind hebt ab
+
+**Wie viel vom Widerstand des Produkts Querkraft und Zug zusammen brauchen** *(nach Vorgabe)*
+
+$$
+n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}} = \frac{4\,\mathrm{kN}}{13.3\,\mathrm{kN}} + \frac{8\,\mathrm{kN}}{20\,\mathrm{kN}} = 0.7
+$$
+
+**Querkraft und Zug zusammen**
+
+$$
+n = 0.7 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{Wind hebt ab}} = \frac{1}{n} = \frac{1}{0.7} = 1.43 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
+
 ### Betonierfuge: Raue Betonierfuge
 
 **Breite des Streifens, für den die Kräfte gelten**
@@ -92296,6 +93102,42 @@ $$
 b_t = \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right]
 $$
 
+**Stirn der Stütze**
+
+$$
+A_H = b \cdot h
+$$
+
+**Fläche, die unter der Platte drückt** *(nach Vorgabe)*
+
+$$
+A_{eff} = \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right]
+$$
+
+**Fläche, die unter der Schwelle drückt**
+
+$$
+A_{eff} = b \cdot l
+$$
+
+**Was unter dem Holz drücken darf: Beton oder Mörtel** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right]
+$$
+
+**Widerstand der Anker im Streifen gegen die Querkraft** *(nach Vorgabe)*
+
+$$
+V_{Rd} = V_{R,d} \cdot \frac{l}{s_A}
+$$
+
+**Widerstand der Anker im Streifen gegen Zug** *(nach Vorgabe)*
+
+$$
+Z_{Rd} = Z_{R,d} \cdot \frac{l}{s_A}
+$$
+
 ### Abscheren der Schrauben
 
 **Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
@@ -93110,6 +93952,36 @@ $$
 
 $$
 M_{p,Rd} = \frac{b_t \cdot t^{2}}{4} \cdot f_{yd}
+$$
+
+### Druck im Holz
+
+**Was die Stirn auf Stahl trägt, längs der Faser gedrückt** *(SIA 265:2012, 6.9.1.3)*
+
+$$
+R_{H,d} = \eta_w \cdot f_{c,0,d} \cdot A_H
+$$
+
+### Druck auf Mörtel und Beton
+
+**Was Mörtel und Beton unter dieser Fläche tragen** *(nach Vorgabe)*
+
+$$
+R_{B,d} = f_{Rd} \cdot A_{eff}
+$$
+
+### Querkraft und Abheben am Holz
+
+**Reibung mit dem Druck dieser Kombination** *(nach Vorgabe)*
+
+$$
+V_{Rd} = \mu \cdot P_{Ed}
+$$
+
+**Wie viel vom Widerstand des Produkts Querkraft und Zug zusammen brauchen** *(nach Vorgabe)*
+
+$$
+n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}}
 $$
 
 ### Normalkraft und Moment in der Fuge
@@ -97494,6 +98366,96 @@ $$
 
 > **Warnung:** Biegung der Fussplatte – Mit Wind: nicht erfüllt. Am Flansch, auf der Seite der Anker.
 
+### Holzstütze durch Reibung
+
+**Angaben zur Verbindung**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 140\,\mathrm{mm} \qquad b_p = 180\,\mathrm{mm} \qquad h_p = 180\,\mathrm{mm} \qquad t = 15\,\mathrm{mm} \qquad t_m = 20\,\mathrm{mm} \qquad \mu = 0.2
+$$
+
+**Was wo wirkt**
+
+| Kombination | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| Volle Last | $-100.0$ | $8.0$ |
+| Wind hebt ab | $5.0$ | $3.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Druck im Holz | Volle Last | $R_{H,d} = 235.2\,\mathrm{kN}$ | $P_{Ed} = 100.0\,\mathrm{kN}$ | $2.35$ |
+| Druck auf Mörtel und Beton | Volle Last | $R_{B,d} = 601.5\,\mathrm{kN}$ | $P_{Ed} = 100.0\,\mathrm{kN}$ | $6.02$ |
+| Querkraft und Abheben am Holz | Wind hebt ab | – | – | – |
+
+> **Hinweis:** Querkraft und Abheben am Holz – Wind hebt ab: Zug hebt das Holz ab, und Reibung hält ihn nicht: es braucht ein Produkt mit einem Widerstand aus dem Datenblatt.
+
+### Dünne Platte unter der Holzstütze
+
+**Angaben zur Verbindung**
+
+$$
+b = 140\,\mathrm{mm} \qquad h = 140\,\mathrm{mm} \qquad b_p = 260\,\mathrm{mm} \qquad h_p = 260\,\mathrm{mm} \qquad t = 5\,\mathrm{mm} \qquad t_m = 20\,\mathrm{mm} \qquad \mu = 0.2
+$$
+
+**Was wo wirkt**
+
+| Kombination | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| Volle Last | $-260.0$ | $0.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Druck im Holz | Volle Last | $R_{H,d} = 235.2\,\mathrm{kN}$ | $P_{Ed} = 260.0\,\mathrm{kN}$ | $0.90$ |
+| Druck auf Mörtel und Beton | Volle Last | $R_{B,d} = 252.1\,\mathrm{kN}$ | $P_{Ed} = 260.0\,\mathrm{kN}$ | $0.97$ |
+| Querkraft und Abheben am Holz | Volle Last | – | – | – |
+
+> **Hinweis:** Querkraft und Abheben am Holz – Volle Last: Keine Einwirkung → kein Nachweis.
+
+> **Warnung:** Druck im Holz – Volle Last: nicht erfüllt.
+
+> **Warnung:** Druck auf Mörtel und Beton – Volle Last: nicht erfüllt.
+
+### Schwelle durch Reibung
+
+**Angaben zur Verbindung**
+
+$$
+l = 1000\,\mathrm{mm} \qquad b = 140\,\mathrm{mm} \qquad h = 100\,\mathrm{mm} \qquad t_m = 20\,\mathrm{mm} \qquad \mu = 0.2
+$$
+
+**Was wo wirkt**
+
+| Kombination | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| Volle Last | $-90.0$ | $12.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Druck im Holz | Volle Last | $R_{H,d} = 252.0\,\mathrm{kN}$ | $P_{Ed} = 90.0\,\mathrm{kN}$ | $2.80$ |
+| Druck auf Mörtel und Beton | Volle Last | $R_{B,d} = 2599.3\,\mathrm{kN}$ | $P_{Ed} = 90.0\,\mathrm{kN}$ | $28.88$ |
+| Querkraft und Abheben am Holz | Volle Last | $V_{Rd} = 18.0\,\mathrm{kN}$ | $V_{Ed} = 12.0\,\mathrm{kN}$ | $1.50$ |
+
+### Schwelle mit Ankern
+
+**Angaben zur Verbindung**
+
+$$
+l = 1000\,\mathrm{mm} \qquad b = 140\,\mathrm{mm} \qquad h = 100\,\mathrm{mm} \qquad t_m = 20\,\mathrm{mm} \qquad V_{R,d} = 8\,\mathrm{kN} \qquad Z_{R,d} = 12\,\mathrm{kN} \qquad s_A = 600\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: |
+| Volle Last | $-60.0$ | $9.0$ |
+| Wind hebt ab | $8.0$ | $4.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Druck im Holz | Volle Last | $R_{H,d} = 252.0\,\mathrm{kN}$ | $P_{Ed} = 60.0\,\mathrm{kN}$ | $4.20$ |
+| Druck auf Mörtel und Beton | Volle Last | $R_{B,d} = 2599.3\,\mathrm{kN}$ | $P_{Ed} = 60.0\,\mathrm{kN}$ | $43.32$ |
+| Querkraft und Abheben am Holz | Wind hebt ab | $1 = 1$ | $n = 0.70$ | $1.43$ |
+
 ### Raue Betonierfuge
 
 **Angaben zur Verbindung**
@@ -99223,6 +100185,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 > **Warnung:** Verbindung 'Zu kleine Fussplatte': Die Fussplatte ist zu klein: b\_p muss für HEB 200 und ihre Naht mindestens 215 mm sein → nichts zu rechnen.
 
 > **Warnung:** Verbindung 'Kein Platz für die Anker': Zwischen Flansch und Ankern ist zu wenig Platz: e\_A darf höchstens 21 mm sein, oder die Platte wird länger → nichts zu rechnen.
+
+> **Warnung:** Verbindung 'Zu kleine Platte unter der Holzstütze': Die Stütze steht über die Fussplatte vor: b\_p muss mindestens 140 mm sein → nichts zu rechnen.
 
 > **Warnung:** Verbindung 'Kein Platz für die Stäbe': Die Stäbe haben in der Dicke keinen Platz: d muss mehr als 94 mm sein → nichts zu rechnen.
 
@@ -102738,6 +103702,59 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Lichter Abstand der Anker zu den Stäben im Fundament | $s_A$ | $60$ | mm | Vorgabe |
 | Dicke der Fussplatte | $t$ | $15$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |
+| Breite des Betons unter der Stütze, längs b | $B$ | $500$ | mm | Vorgabe |
+| Höhe des Betons unter der Stütze | $H$ | $500$ | mm | Vorgabe |
+| Länge des Betons unter der Stütze, längs h | $L$ | $500$ | mm | Vorgabe |
+| Breite der Stütze | $b$ | $140$ | mm | Vorgabe |
+| Breite der Fussplatte, längs b | $b_p$ | $180$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Druckfestigkeit des Mörtels, charakteristisch | $f_{ck,m}$ | $50$ | N/mm² | Vorgabe |
+| Tiefe der Stütze | $h$ | $140$ | mm | Vorgabe |
+| Länge der Fussplatte, längs h | $h_p$ | $180$ | mm | Vorgabe |
+| Reibbeiwert zwischen Holz oder Stahl und Mörtel | $\mu$ | $0.2$ |  | Vorgabe |
+| Erfüllungsgrad Druck auf Mörtel und Beton – Volle Last | $\alpha_{N,\text{Volle Last}}$ | $6.02$ |  | berechnet |
+| Erfüllungsgrad Druck im Holz – Volle Last | $\alpha_{Fc,\text{Volle Last}}$ | $2.35$ |  | berechnet |
+| Erfüllungsgrad Querkraft und Abheben am Holz – Volle Last | $\alpha_{V,\text{Volle Last}}$ | $2.50$ |  | berechnet |
+| Erfüllungsgrad Querkraft und Abheben am Holz – Wind hebt ab | $\alpha_{V,\text{Wind hebt ab}}$ | $0.00$ |  | berechnet |
+| Dicke der Fussplatte | $t$ | $15$ | mm | Vorgabe |
+| Dicke der Mörtelfuge | $t_m$ | $20$ | mm | Vorgabe |
+| Breite des Betons unter der Stütze, längs b | $B$ | $260$ | mm | Vorgabe |
+| Höhe des Betons unter der Stütze | $H$ | $500$ | mm | Vorgabe |
+| Länge des Betons unter der Stütze, längs h | $L$ | $260$ | mm | Vorgabe |
+| Breite der Stütze | $b$ | $140$ | mm | Vorgabe |
+| Breite der Fussplatte, längs b | $b_p$ | $260$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Druckfestigkeit des Mörtels, charakteristisch | $f_{ck,m}$ | $20$ | N/mm² | Vorgabe |
+| Tiefe der Stütze | $h$ | $140$ | mm | Vorgabe |
+| Länge der Fussplatte, längs h | $h_p$ | $260$ | mm | Vorgabe |
+| Reibbeiwert zwischen Holz oder Stahl und Mörtel | $\mu$ | $0.2$ |  | Vorgabe |
+| Erfüllungsgrad Druck auf Mörtel und Beton – Volle Last | $\alpha_{N,\text{Volle Last}}$ | $0.97$ |  | berechnet |
+| Erfüllungsgrad Druck im Holz – Volle Last | $\alpha_{Fc,\text{Volle Last}}$ | $0.90$ |  | berechnet |
+| Dicke der Fussplatte | $t$ | $5$ | mm | Vorgabe |
+| Dicke der Mörtelfuge | $t_m$ | $20$ | mm | Vorgabe |
+| Breite der Schwelle | $b$ | $140$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Druckfestigkeit des Mörtels, charakteristisch | $f_{ck,m}$ | $50$ | N/mm² | Vorgabe |
+| Höhe der Schwelle | $h$ | $100$ | mm | Vorgabe |
+| Länge des Streifens, für den die Kräfte gelten | $l$ | $1000$ | mm | Vorgabe |
+| Reibbeiwert zwischen Holz oder Stahl und Mörtel | $\mu$ | $0.2$ |  | Vorgabe |
+| Erfüllungsgrad Druck auf Mörtel und Beton – Volle Last | $\alpha_{N,\text{Volle Last}}$ | $28.88$ |  | berechnet |
+| Erfüllungsgrad Druck im Holz – Volle Last | $\alpha_{Fc,\text{Volle Last}}$ | $2.80$ |  | berechnet |
+| Erfüllungsgrad Querkraft und Abheben am Holz – Volle Last | $\alpha_{V,\text{Volle Last}}$ | $1.50$ |  | berechnet |
+| Dicke der Mörtelfuge | $t_m$ | $20$ | mm | Vorgabe |
+| Widerstand eines Ankers der Schwelle gegen die Querkraft | $V_{R,d}$ | $8$ | kN | Vorgabe |
+| Widerstand eines Ankers der Schwelle gegen Zug | $Z_{R,d}$ | $12$ | kN | Vorgabe |
+| Breite der Schwelle | $b$ | $140$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Druckfestigkeit des Mörtels, charakteristisch | $f_{ck,m}$ | $50$ | N/mm² | Vorgabe |
+| Höhe der Schwelle | $h$ | $100$ | mm | Vorgabe |
+| Länge des Streifens, für den die Kräfte gelten | $l$ | $1000$ | mm | Vorgabe |
+| Erfüllungsgrad Druck auf Mörtel und Beton – Volle Last | $\alpha_{N,\text{Volle Last}}$ | $43.32$ |  | berechnet |
+| Erfüllungsgrad Druck im Holz – Volle Last | $\alpha_{Fc,\text{Volle Last}}$ | $4.20$ |  | berechnet |
+| Erfüllungsgrad Querkraft und Abheben am Holz – Volle Last | $\alpha_{V,\text{Volle Last}}$ | $1.48$ |  | berechnet |
+| Erfüllungsgrad Querkraft und Abheben am Holz – Wind hebt ab | $\alpha_{V,\text{Wind hebt ab}}$ | $1.43$ |  | berechnet |
+| Abstand der Anker längs der Schwelle | $s_A$ | $600$ | mm | Vorgabe |
+| Dicke der Mörtelfuge | $t_m$ | $20$ | mm | Vorgabe |
 | Durchmesser der Stäbe durch die Fuge | $\varnothing$ | $16$ | mm | Vorgabe |
 | Breite des Streifens, für den die Kräfte gelten | $b$ | $1000$ | mm | Vorgabe |
 | Überdeckung der Stäbe zur Seite | $c$ | $35$ | mm | Vorgabe |
@@ -102751,6 +103768,26 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Länge der Stäbe – Volle Last | $\alpha_{l,\text{Volle Last}}$ | $1.07$ |  | berechnet |
 | Erfüllungsgrad Länge der Stäbe – Wind hebt ab | $\alpha_{l,\text{Wind hebt ab}}$ | $1.07$ |  | berechnet |
 | Abstand der Stäbe von Achse zu Achse | $s$ | $150$ | mm | Vorgabe |
+| Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $3$ | mm | Vorgabe |
+| Von der Oberkante des Trägers zur Platte | $a_o$ | $35$ | mm | Vorgabe |
+| Randabstand in der Platte oben und unten | $e_1$ | $35$ | mm | Vorgabe |
+| Randabstand in der Platte zur Seite | $e_2$ | $35$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $9.05$ |  | berechnet |
+| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $6.58$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $2.96$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $2.27$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $2.87$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $2.40$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $10.61$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $7.72$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $6.16$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $4.48$ |  | berechnet |
+| Erfüllungsgrad Normalkraft am tragenden Bauteil – Mit Wind | $\alpha_{Ft,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Abstand der Schrauben übereinander | $p_1$ | $55$ | mm | Vorgabe |
+| Schrauben übereinander, je Seite des Stegs | $n_1$ | $3$ |  | Vorgabe |
+| Dicke der Stirnplatte | $t$ | $15$ | mm | Vorgabe |
+| Abstand der beiden Spalten, quer zum Steg | $w$ | $100$ | mm | Vorgabe |
 | Breite des Streifens, für den die Kräfte gelten | $b$ | $1000$ | mm | Vorgabe |
 | Dicke der Fuge, in der Richtung von V | $d$ | $250$ | mm | Vorgabe |
 | Erfüllungsgrad Normalkraft und Moment in der Fuge – Volle Last | $\alpha_{MN,\text{Volle Last}}$ | $12.50$ |  | berechnet |
@@ -102784,26 +103821,6 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Schub in der Fuge – Volle Last | $\alpha_{V,\text{Volle Last}}$ | $1.06$ |  | berechnet |
 | Erfüllungsgrad Länge der Stäbe – Volle Last | $\alpha_{l,\text{Volle Last}}$ | $0.86$ |  | berechnet |
 | Abstand der Stäbe von Achse zu Achse | $s$ | $150$ | mm | Vorgabe |
-| Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $3$ | mm | Vorgabe |
-| Von der Oberkante des Trägers zur Platte | $a_o$ | $35$ | mm | Vorgabe |
-| Randabstand in der Platte oben und unten | $e_1$ | $35$ | mm | Vorgabe |
-| Randabstand in der Platte zur Seite | $e_2$ | $35$ | mm | Vorgabe |
-| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
-| Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $9.05$ |  | berechnet |
-| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $6.58$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $2.96$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $2.27$ |  | berechnet |
-| Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $2.87$ |  | berechnet |
-| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $2.40$ |  | berechnet |
-| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $10.61$ |  | berechnet |
-| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $7.72$ |  | berechnet |
-| Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $6.16$ |  | berechnet |
-| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $4.48$ |  | berechnet |
-| Erfüllungsgrad Normalkraft am tragenden Bauteil – Mit Wind | $\alpha_{Ft,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
-| Abstand der Schrauben übereinander | $p_1$ | $55$ | mm | Vorgabe |
-| Schrauben übereinander, je Seite des Stegs | $n_1$ | $3$ |  | Vorgabe |
-| Dicke der Stirnplatte | $t$ | $15$ | mm | Vorgabe |
-| Abstand der beiden Spalten, quer zum Steg | $w$ | $100$ | mm | Vorgabe |
 | Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $4$ | mm | Vorgabe |
 | Randabstand in der Platte oben und unten | $e_1$ | $40$ | mm | Vorgabe |
 | Randabstand in der Platte zur Seite | $e_2$ | $40$ | mm | Vorgabe |

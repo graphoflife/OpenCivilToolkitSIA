@@ -141,4 +141,9 @@ SAETZE: Dict[str, str] = {
         (
             "Se al giunto l’acciaio può deformarsi plasticamente: la sovrapposizione deve allora "
             "reggere di più"),
+    "Der Beton unter dem Holz": "[Beton:Il] sotto [Holz:il]",
+    "Der Stahl der Fussplatte": "L’acciaio [Fussplatte:del]",
+    "Was das Holz hält": "Che cosa trattiene [Holz:il]",
+    "Was das Holz gegen Schieben und Abheben hält":
+        "Che cosa trattiene [Holz:il] contro [Gleiten:il] e il sollevamento",
 }

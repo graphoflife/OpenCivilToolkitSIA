@@ -141,4 +141,9 @@ SAETZE: Dict[str, str] = {
     "keine|fugenstaebe": "none",
     "Ob sich an der Fuge ein Fliessgelenk bilden kann: dann muss der Stoss mehr halten":
         "Whether the steel at the joint can deform plastically: the lap must then hold more",
+    "Der Beton unter dem Holz": "The [Beton:sg] under the [Holz:sg]",
+    "Der Stahl der Fussplatte": "The steel of the [Fussplatte:sg]",
+    "Was das Holz hält": "What holds the [Holz:sg]",
+    "Was das Holz gegen Schieben und Abheben hält":
+        "What holds the [Holz:sg] against [Gleiten:sg] and uplift",
 }

@@ -269,6 +269,24 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Druck im Holz",
+      "pfad": "Formelsammlung/Themen/Druck im Holz.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Druck auf Mörtel und Beton",
+      "pfad": "Formelsammlung/Themen/Druck auf Mörtel und Beton.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Querkraft und Abheben am Holz",
+      "pfad": "Formelsammlung/Themen/Querkraft und Abheben am Holz.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -2668,6 +2686,17 @@
       ]
     },
     {
+      "name": "Druckfestigkeit unter einer Schwelle",
+      "pfad": "Formelsammlung/Formeln/Druckfestigkeit unter einer Schwelle.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{Rd}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Druckfestigkeit vor einer Knagge",
       "pfad": "Formelsammlung/Formeln/Druckfestigkeit vor einer Knagge.md",
       "art": "formel",
@@ -2712,6 +2741,17 @@
       ]
     },
     {
+      "name": "Druckwiderstand eines Holzes auf Beton",
+      "pfad": "Formelsammlung/Formeln/Druckwiderstand eines Holzes auf Beton.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{H,d}"
+      ],
+      "themen": [
+        "Druck im Holz"
+      ]
+    },
+    {
       "name": "Druckwiderstand eines Holzquerschnitts",
       "pfad": "Formelsammlung/Formeln/Druckwiderstand eines Holzquerschnitts.md",
       "art": "formel",
@@ -2732,6 +2772,17 @@
       ],
       "themen": [
         "Druck unter dem Flansch"
+      ]
+    },
+    {
+      "name": "Druckwiderstand unter einem Holz auf Beton",
+      "pfad": "Formelsammlung/Formeln/Druckwiderstand unter einem Holz auf Beton.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{B,d}"
+      ],
+      "themen": [
+        "Druck auf Mörtel und Beton"
       ]
     },
     {
@@ -3036,6 +3087,9 @@
         "Normalkraft und Moment in der Fuge",
         "Schub in der Fuge",
         "Länge der Stäbe",
+        "Druck im Holz",
+        "Druck auf Mörtel und Beton",
+        "Querkraft und Abheben am Holz",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -3330,6 +3384,17 @@
       ]
     },
     {
+      "name": "Fläche einer Stirn",
+      "pfad": "Formelsammlung/Formeln/Fläche einer Stirn.md",
+      "art": "formel",
+      "zeichen": [
+        "A_H"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Fläche eines Doppel-T-Querschnitts",
       "pfad": "Formelsammlung/Formeln/Fläche eines Doppel-T-Querschnitts.md",
       "art": "formel",
@@ -3480,6 +3545,17 @@
       "zeichen": [],
       "themen": [
         "Querschnittsanalyse"
+      ]
+    },
+    {
+      "name": "Fläche unter einer Schwelle",
+      "pfad": "Formelsammlung/Formeln/Fläche unter einer Schwelle.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{eff}"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -6525,6 +6601,17 @@
       ]
     },
     {
+      "name": "Querkraft und Zug an einem Produkt",
+      "pfad": "Formelsammlung/Formeln/Querkraft und Zug an einem Produkt.md",
+      "art": "formel",
+      "zeichen": [
+        "n"
+      ],
+      "themen": [
+        "Querkraft und Abheben am Holz"
+      ]
+    },
+    {
       "name": "Querkraftbewehrungsgehalt einer Platte",
       "pfad": "Formelsammlung/Formeln/Querkraftbewehrungsgehalt einer Platte.md",
       "art": "formel",
@@ -6542,6 +6629,17 @@
       "zeichen": [],
       "themen": [
         "FEM der Decke"
+      ]
+    },
+    {
+      "name": "Querkraftwiderstand der Anker in einem Streifen",
+      "pfad": "Formelsammlung/Formeln/Querkraftwiderstand der Anker in einem Streifen.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd}"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -6947,6 +7045,17 @@
       ],
       "themen": [
         "Knicken und Kippen"
+      ]
+    },
+    {
+      "name": "Reibung unter einem Holz auf Beton",
+      "pfad": "Formelsammlung/Formeln/Reibung unter einem Holz auf Beton.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd}"
+      ],
+      "themen": [
+        "Querkraft und Abheben am Holz"
       ]
     },
     {
@@ -9504,6 +9613,17 @@
       ]
     },
     {
+      "name": "Wirksame Fläche unter einer Holzstütze",
+      "pfad": "Formelsammlung/Formeln/Wirksame Fläche unter einer Holzstütze.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{eff}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Wirksame Höhe ohne Abzug",
       "pfad": "Formelsammlung/Formeln/Wirksame Höhe ohne Abzug.md",
       "art": "formel",
@@ -9834,6 +9954,17 @@
         "Biegung",
         "Sprödes Versagen",
         "Obere Bewehrung"
+      ]
+    },
+    {
+      "name": "Zugwiderstand der Anker in einem Streifen",
+      "pfad": "Formelsammlung/Formeln/Zugwiderstand der Anker in einem Streifen.md",
+      "art": "formel",
+      "zeichen": [
+        "Z_{Rd}"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -17442,6 +17573,7 @@
         "_versaetze",
         "_stuetzenfuesse",
         "_einspannungen",
+        "_holz_auf_beton",
         "_fugen"
       ]
     },
@@ -17585,6 +17717,7 @@
         "versaetze",
         "einspannung",
         "betonfugen",
+        "holz_auf_beton",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -18516,6 +18649,19 @@
         "VersatzEintrag",
         "VersatzEintrag.traeger_der_vorgaben",
         "VersatzEintrag.wahlen"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.verbindung_holz_beton",
+      "pfad": "Python/opencivil.projekt.verbindung_holz_beton.md",
+      "art": "modul",
+      "kurz": "ein Holz auf Beton, wie die Oberfläche es beschreibt.",
+      "stichworte": [
+        "Holzfussteil",
+        "Holzfussteil.traeger_der_vorgaben",
+        "Holzfussteil.wahlen",
+        "HolzstuetzeEintrag",
+        "SchwelleBetonEintrag"
       ]
     },
     {
@@ -20894,6 +21040,28 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.holz_beton",
+      "pfad": "Python/opencivil.verbindungen.arten.holz_beton.md",
+      "art": "modul",
+      "kurz": "was eine Holzstütze und eine Schwelle auf Beton teilen.",
+      "stichworte": [
+        "haltfelder",
+        "Holzfussverbindung",
+        "Holzfussverbindung.fuss",
+        "Holzfussverbindung.fuellen"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.holz_beton_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.holz_beton_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Grundriss eines Holzes auf Beton.",
+      "stichworte": [
+        "stuetze",
+        "schwelle"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.holz_bild",
       "pfad": "Python/opencivil.verbindungen.arten.holz_bild.md",
       "art": "modul",
@@ -20969,6 +21137,27 @@
         "Holzverbindung.schraeg_schreiben",
         "Holzverbindung.lagen_schreiben",
         "Holzverbindung.annahme"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.holzstuetze",
+      "pfad": "Python/opencivil.verbindungen.arten.holzstuetze.md",
+      "art": "modul",
+      "kurz": "eine Stütze aus Holz auf Beton.",
+      "stichworte": [
+        "Form",
+        "Form.aus",
+        "Form.fugenbreite",
+        "Form.wirksam",
+        "Form.zu_klein",
+        "Form.pruefen",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Holzstuetze",
+        "Holzstuetze.pressung",
+        "Holzstuetze.fuellen",
+        "Holzstuetze.fuss",
+        "Holzstuetze.form_schreiben"
       ]
     },
     {
@@ -21094,6 +21283,22 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.schwellebeton",
+      "pfad": "Python/opencivil.verbindungen.arten.schwellebeton.md",
+      "art": "modul",
+      "kurz": "eine Schwelle aus Holz auf Beton.",
+      "stichworte": [
+        "Form",
+        "Form.aus",
+        "Form.fugenbreite",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "SchwelleAufBeton",
+        "SchwelleAufBeton.fuss",
+        "SchwelleAufBeton.form_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.stirnplatte",
       "pfad": "Python/opencivil.verbindungen.arten.stirnplatte.md",
       "art": "modul",
@@ -21157,7 +21362,6 @@
         "Form.nicht_geprueft",
         "Form.auch_nicht_geprueft",
         "Form.zeichnung",
-        "moertelfestigkeit",
         "Stuetzenfuss",
         "Stuetzenfuss.pressung",
         "Stuetzenfuss.fuellen",
@@ -21428,6 +21632,18 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.verbindungen.holzfuss",
+      "pfad": "Python/opencivil.verbindungen.holzfuss.md",
+      "art": "modul",
+      "kurz": "woraus ein Holz auf Beton für seine Nachweise besteht.",
+      "stichworte": [
+        "Halt",
+        "Holzfuss",
+        "Fusskraefte",
+        "Fusskraefte.Z"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.mittel",
       "pfad": "Python/opencivil.verbindungen.mittel.md",
       "art": "modul",
@@ -21636,6 +21852,20 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.mittel.unterlage",
+      "pfad": "Python/opencivil.verbindungen.mittel.unterlage.md",
+      "art": "modul",
+      "kurz": "worauf ein Fuss steht: Mörtel, der Beton darunter und die Platte darüber.",
+      "stichworte": [
+        "moertelfelder",
+        "moertelfestigkeit",
+        "tragfaehig",
+        "fugenhinweis",
+        "tragfaehig_schreiben",
+        "ueberstand_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.mittel.versatz",
       "pfad": "Python/opencivil.verbindungen.mittel.versatz.md",
       "art": "modul",
@@ -21799,6 +22029,23 @@
         "HolzImAnschluss._block",
         "Querzug",
         "Querzug.im_holz"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise_holzfuss",
+      "pfad": "Python/opencivil.verbindungen.nachweise_holzfuss.md",
+      "art": "modul",
+      "kurz": "die Nachweise für ein Holz auf Beton (SIA 265:2012, SIA 262:2025).",
+      "stichworte": [
+        "Holzfussnachweis",
+        "Holzfussnachweis.ein_teil",
+        "Holzfussnachweis.am_fuss",
+        "Holzpressung",
+        "Holzpressung.am_fuss",
+        "Betonpressung",
+        "Betonpressung.am_fuss",
+        "Verankerung",
+        "Verankerung.am_fuss"
       ]
     },
     {

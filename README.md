@@ -1108,7 +1108,7 @@ an einem Knotenblech (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln und die Bleche aussen mit Bolzen (Stahl–Holz), den
 Laschenstoss, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
 Trägerauflager und den Versatz (Holz–Holz), den Stützenfuss, gelenkig und eingespannt
-(Stahl–Beton), die Betonierfuge und den Bewehrungsanschluss (Beton–Beton).
+(Stahl–Beton), die Holzstütze und die Schwelle auf Beton (Holz–Beton), die Betonierfuge und den Bewehrungsanschluss (Beton–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
 ein oder nimmt sie, je Kombination der Tragsicherheit, von den Stabenden eines
@@ -1201,6 +1201,13 @@ stehen: an beiden Seiten oder in der Mitte, unten gerade oder mit Haken. Die
 Kräfte gelten für einen Streifen, 1000 mm breit, wenn man nichts ändert.
 Nachgewiesen sind Normalkraft und Moment in der Fuge, der Schub in ihr und die
 Länge der Stäbe, unten verankert und oben mit der Bewehrung übergreifend.
+
+Holz auf Beton nach SIA 265:2012 und SIA 262:2025: eine Holzstütze steht mit
+ihrer Stirn auf einer Stahlplatte, eine Schwelle liegt als Streifen auf dem
+Mörtel. Querkraft hält die Reibung, mit dem Druck derselben Kombination, oder
+ein Produkt; Zug nur ein Produkt. Dessen Widerstände gibt man aus dem
+Datenblatt ein, mit seiner Quelle. Nachgewiesen sind der Druck im Holz, der auf
+Mörtel und Beton, und Querkraft und Abheben.
 
 Das Fahnenblech nach SIA 263:2013: ein Blech, an
 den Flansch oder den Steg einer Stütze oder an einen Hauptträger geschweisst,

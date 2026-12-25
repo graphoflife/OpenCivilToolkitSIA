@@ -1,5 +1,5 @@
 ---
-erzeugt: 3bb1f2898ed3
+erzeugt: 57f3aa1c22f6
 art: modul
 tags: [modul]
 ---
@@ -17,8 +17,9 @@ sie trägt, nach einem der beiden Verfahren der SIA 265:2012:
 - `ANHANG_C`: (137) bis (139) mit den Werten der Tabellen 45 und 46, einer
   Fläche, die in der Faser bis 30 mm weiter reicht, und dem Beiwert k_c,90.
 
-Dazu die Stirn einer Stütze ([[opencivil.verbindungen.mittel.querdruck#Stirnflaeche|Stirnflaeche]]), die gegen Holz stösst: sie
-trägt das 0.8-Fache ihrer Druckfestigkeit (6.9.1.1).
+Dazu die Stirn einer Stütze ([[opencivil.verbindungen.mittel.querdruck#Stirnflaeche|Stirnflaeche]]): gegen Holz trägt sie das
+0.8-Fache ihrer Druckfestigkeit (6.9.1.1), gegen Stahl oder Beton die ganze
+(6.9.1.3).
 
 
 ## NACH VORGABE, NICHT NACHGESCHLAGEN
@@ -162,6 +163,7 @@ Die Tabelle, aus der f_c,90,d einer Sorte kommt.
 - `REFERENZ_LAENGE = 'SIA 265:2012, Anhang C, (139)'`
 - `REFERENZ_BEIWERT = 'SIA 265:2012, Anhang C'`
 - `REFERENZ_STIRN = 'SIA 265:2012, 6.9.1.1'`
+- `REFERENZ_STIRN_STEIF = 'SIA 265:2012, 6.9.1.3'`
 - `VORHOLZ_AB = 0.1` – So viel Vorholz braucht es beidseits für den höheren Wert der Tabellen 6 und 7, m.
 - `UEBERSTAND = 0.03` – So weit reicht die wirksame Fläche in der Faser höchstens über die Kontaktfläche hinaus, m.
 - `STIRN = 0.8` – Was die Stirn eines Holzes trägt, das gegen Holz stösst, bezogen auf f_c,0,d.
@@ -181,4 +183,5 @@ Die Tabelle, aus der f_c,90,d einer Sorte kommt.
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.druckstoss]]
 - [[opencivil.verbindungen.nachweise_druck]]
+- [[opencivil.verbindungen.nachweise_holzfuss]]
 - [[opencivil.web.verbindungsdaten]]

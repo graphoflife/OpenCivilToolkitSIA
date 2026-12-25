@@ -1,5 +1,5 @@
 ---
-erzeugt: dbcbcd7839be
+erzeugt: 5fdebfae21a0
 art: modul
 tags: [modul]
 ---
@@ -147,6 +147,7 @@ einmal.
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.fuge]]
+- [[opencivil.verbindungen.holzfuss]]
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]

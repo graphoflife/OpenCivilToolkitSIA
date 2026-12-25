@@ -1,5 +1,5 @@
 ---
-erzeugt: 7d262d0fbbc3
+erzeugt: 7e675ae657a5
 art: formel
 tags: [formel]
 ---
@@ -108,6 +108,9 @@ $$
 - [[Normalkraft und Moment in der Fuge]]
 - [[Schub in der Fuge]]
 - [[Länge der Stäbe]]
+- [[Druck im Holz]]
+- [[Druck auf Mörtel und Beton]]
+- [[Querkraft und Abheben am Holz]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

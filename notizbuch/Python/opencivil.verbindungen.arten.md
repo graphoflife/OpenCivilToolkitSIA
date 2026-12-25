@@ -1,5 +1,5 @@
 ---
-erzeugt: 763d41ffb653
+erzeugt: 1cfbc10e39b9
 art: modul
 tags: [modul]
 ---
@@ -30,9 +30,12 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.fuge_bild]] – Schnitt und Aufsicht einer Fuge zwischen zwei Betonen.
 - [[opencivil.verbindungen.arten.gekreuzt]] – zwei Hölzer kreuzen sich, mit Bolzen verbunden.
 - [[opencivil.verbindungen.arten.holz_an_blech]] – ein Holz, das an Blechen hängt.
+- [[opencivil.verbindungen.arten.holz_beton]] – was eine Holzstütze und eine Schwelle auf Beton teilen.
+- [[opencivil.verbindungen.arten.holz_beton_bild]] – Ansicht und Grundriss eines Holzes auf Beton.
 - [[opencivil.verbindungen.arten.holz_bild]] – Ansicht und Schnitt eines Holzes mit Stiften.
 - [[opencivil.verbindungen.arten.holzauflager]] – ein Träger aus Holz liegt auf einem Unterzug oder einer Stütze.
 - [[opencivil.verbindungen.arten.holzende]] – was das Ende eines Holzes mit Stiften gemeinsam hat.
+- [[opencivil.verbindungen.arten.holzstuetze]] – eine Stütze aus Holz auf Beton.
 - [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
 - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
 - [[opencivil.verbindungen.arten.kreuz_bild]] – Ansicht und Schnitt zweier gekreuzter Hölzer.
@@ -40,6 +43,7 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.mit_bolzen]] – was die Verbindungen mit Bolzen im Holz teilen.
 - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
 - [[opencivil.verbindungen.arten.schwelle]] – eine Stütze aus Holz steht auf einer Schwelle.
+- [[opencivil.verbindungen.arten.schwellebeton]] – eine Schwelle aus Holz auf Beton.
 - [[opencivil.verbindungen.arten.stirnplatte]] – ein Träger mit einer kurzen Stirnplatte.
 - [[opencivil.verbindungen.arten.stirnplatte_bild]] – Ansicht und Schnitt einer kurzen Stirnplatte.
 - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
@@ -63,6 +67,7 @@ Was verbunden wird – jede hat mindestens eine Art.
 - `STAHL_HOLZ = ('stahl_holz', T('Stahl–Holz'), T('Ein Holz an Blechen aus Stahl'))`
 - `HOLZ_HOLZ = ('holz_holz', T('Holz–Holz'), T('Zwei Hölzer, ohne Bleche dazwischen'…`
 - `STAHL_BETON = ('stahl_beton', T('Stahl–Beton'), T('Ein Bauteil aus Stahl auf oder a…`
+- `HOLZ_BETON = ('holz_beton', T('Holz–Beton'), T('Ein Holz, das auf Beton steht oder…`
 - `BETON_BETON = ('beton_beton', T('Beton–Beton'), T('Beton, der an älteren Beton beto…`
 
 #### Paarung.arten
@@ -93,6 +98,8 @@ Womit verbunden wird.
 - `VERSATZ = ('versatz', beschriftung(T('Versatz')), T('Eine Strebe aus Holz drück…`
 - `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
 - `EINSPANNUNG = ('einspannung', beschriftung(T('Eingespannter Stützenfuss')), T('Bieg…`
+- `HOLZSTUETZE = ('holzstuetze', beschriftung(T('Holzstütze auf Beton')), T('Gelenkig:…`
+- `SCHWELLE_BETON = ('schwellebeton', beschriftung(T('Schwelle auf Beton')), T('Ein liege…`
 - `BETONIERFUGE = ('betonierfuge', beschriftung(T('Betonierfuge')), T('Eine Fuge unter …`
 - `BEWEHRUNGSANSCHLUSS = ('bewehrungsanschluss', beschriftung(T('Bewehrungs\xadanschluss')), T…`
 
@@ -119,10 +126,12 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holzauflager]]
+- [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
+- [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.versatz]]

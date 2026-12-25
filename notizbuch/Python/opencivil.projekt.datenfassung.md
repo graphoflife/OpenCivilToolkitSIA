@@ -1,5 +1,5 @@
 ---
-erzeugt: 3beb1d299a61
+erzeugt: ce24a278a4b2
 art: modul
 tags: [modul]
 ---
@@ -443,6 +443,15 @@ def betonfugen(roh: Any) -> Tuple[Any, List[str]]
 Der Uebergang zu Betonierfuge und Bewehrungsanschluss (2026-12-25): eine
 Verbindung hat einen Teil fuer jede mehr und den Beton ueber der Fuge, die
 einer alten Datei fehlen.
+
+### holz_auf_beton
+
+```python
+def holz_auf_beton(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu Holzstuetze und Schwelle auf Beton (2026-12-25): eine
+Verbindung hat einen Teil fuer jede mehr, die einer alten Datei fehlen.
 
 ### angegebene_datenfassung
 

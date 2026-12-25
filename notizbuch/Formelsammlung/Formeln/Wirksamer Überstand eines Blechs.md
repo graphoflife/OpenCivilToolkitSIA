@@ -1,5 +1,5 @@
 ---
-erzeugt: aa62a771ac6a
+erzeugt: 3c7ada6da1f0
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -37,11 +37,12 @@ $$
 - [[Länge des Streifens unter einem Flansch]]
 - [[Tiefe des Streifens unter einem Flansch]]
 - [[Wirksame Breite einer Knagge]]
+- [[Wirksame Fläche unter einer Holzstütze]]
 
 ## Im Code
 
-- [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss._flansch_schreiben|Stuetzenfuss._flansch_schreiben]]
 - [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss|Stuetzenfuss._knagge_schreiben]]
+- [[opencivil.verbindungen.mittel.unterlage#ueberstand_schreiben|ueberstand_schreiben]]
 
 ## Themen
 

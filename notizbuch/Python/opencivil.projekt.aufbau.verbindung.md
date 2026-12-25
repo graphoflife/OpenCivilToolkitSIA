@@ -1,5 +1,5 @@
 ---
-erzeugt: 360452fd4bc0
+erzeugt: 193e0b2e5669
 art: modul
 tags: [modul]
 ---
@@ -53,6 +53,7 @@ Die Verbindung des Kerns und ihre Nachweise – siehe Dateikopf.
 - [[opencivil.verbindungen.nachweise_fuge]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.nachweise_holzfuss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 
 ## Gebraucht von
