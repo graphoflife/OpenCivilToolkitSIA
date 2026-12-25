@@ -1,5 +1,5 @@
 ---
-erzeugt: 4883255bf131
+erzeugt: 5d0149976787
 art: modul
 tags: [modul]
 ---
@@ -89,3 +89,4 @@ Das Stahlprofil des angeschlossenen Bauteils – leer, wo es keines ist.
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.projekt.verbindung_holz_beton]]
+- [[opencivil.projekt.verbindung_stahl]]

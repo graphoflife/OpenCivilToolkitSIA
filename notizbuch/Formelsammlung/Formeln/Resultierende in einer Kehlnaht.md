@@ -1,5 +1,5 @@
 ---
-erzeugt: 3a1457e525ec
+erzeugt: 240d215c1e8c
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 6.3.2.1"
@@ -38,6 +38,7 @@ $$
 
 - [[Kehlnaht]]
 - [[Kehlnähte am Fuss]]
+- [[Kehlnaht am Steg]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

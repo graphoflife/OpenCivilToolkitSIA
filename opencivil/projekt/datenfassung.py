@@ -628,6 +628,14 @@ def holz_auf_beton(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def rahmenknoten(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zum geschweissten Rahmenknoten (2026-12-25): eine Verbindung
+    hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -663,6 +671,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(einspannung),
     Uebergang(betonfugen),
     Uebergang(holz_auf_beton),
+    Uebergang(rahmenknoten),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

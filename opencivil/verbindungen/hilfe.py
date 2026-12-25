@@ -345,6 +345,59 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "rahmenknoten": {
+        "bauteile": {
+            "zeilen": [
+                [T("Träger"), T("was angeschlossen wird, ein I-Profil")],
+                [T("Stütze"), T("ein I-Profil mit eigenem Stahl. Der Träger ist an ihren Flansch geschweisst, "
+                                "nicht an ihren Steg")],
+            ],
+        },
+        "naehte": {
+            "zeilen": [
+                [T("Am Flansch"), T("die Kraft geht nur auf der Breite durch, auf der die Stütze gegenhält: vor "
+                                    "ihrem Steg und vor den Rippen")],
+                [T("Durchgeschweisst"), T("so stark wie der Flansch selbst, aber teurer. In S235 sind es auch zwei "
+                                          "Kehlnähte ab etwa der halben Dicke des Flanschs, in festerem Stahl "
+                                          "müssen sie dicker sein")],
+                [T("Am Steg"), T("diese Naht trägt die Querkraft und den Teil des Moments, der durch den Steg "
+                                 "geht")],
+            ],
+        },
+        "stuetze": {
+            "zeilen": [
+                [T("Stütze endet"), T("dort trägt ihr Steg am oberen Flansch weniger: ein Überstand hilft")],
+                ["η_S", T("wie stark der Flansch der Stütze am Knoten gedrückt ist, von 0 bis 1. Viel Druck lässt "
+                          "ihren Steg früher ausweichen. Mit Rippen spielt die Zahl keine Rolle")],
+            ],
+        },
+        "rippen": {
+            "zeilen": [
+                [T("Wozu"), T("sie bringen die Kraft der Flansche in den Steg der Stütze. Ohne sie ist oft er "
+                              "die Schwachstelle, vor allem bei einer HEA")],
+                [T("Masse"), T("üblich etwa so breit wie der Träger und so dick wie sein Flansch")],
+                [T("Was sie nicht tun"), T("das Schubfeld verstärken sie nicht")],
+            ],
+        },
+        "schubfeld": {
+            "zeilen": [
+                [T("Was"), T("der Steg der Stütze zwischen den Flanschen des Trägers. Das ganze Moment geht dort "
+                             "als Schub durch, auf nur einer Trägerhöhe")],
+                [T("Stegblech"), T("auf den Steg geschweisst, etwas höher als der Träger. Es macht das Schubfeld "
+                                   "stärker; gegen das Ausweichen des Stegs zählt es hier nicht")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte an der Fläche der Stütze, nicht in ihrer "
+                             "Achse")],
+                ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
+                ["N", T("die Normalkraft im Träger, Zug ist positiv")],
+                ["M", T("das Moment, positiv mit Zug unten. In einem Rahmen ist es unter Eigengewicht meist "
+                        "negativ")],
+            ],
+        },
+    },
     "schlitzblech": {
         "holz": HOLZENDE,
         "stabduebel": {

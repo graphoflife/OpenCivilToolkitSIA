@@ -1,5 +1,5 @@
 ---
-erzeugt: 4bd1f0c8faaa
+erzeugt: 4ad381cc1be7
 art: formel
 tags: [formel]
 ---
@@ -38,6 +38,7 @@ $$
 ## Themen
 
 - [[Kehlnaht]]
+- [[Kehlnaht am Steg]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

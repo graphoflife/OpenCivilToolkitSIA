@@ -243,6 +243,22 @@ WOERTER: Dict[str, Wort] = {
         "grugeage", "grugeages", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «entaille»"),
+    "Rahmenknoten": Wort(
+        "nœud de cadre", "nœuds de cadre", "m",
+        quelle="keine gelesene Quelle, gängiger Fachbegriff",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; in Frankreich «nœud de portique»"),
+    "Schubfeld": Wort(
+        "panneau d’âme", "panneaux d’âme", "m",
+        quelle="keine gelesene Quelle, gängiger Fachbegriff",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «panneau de cisaillement»"),
+    "Stegblech": Wort(
+        "doublure d’âme", "doublures d’âme", "f",
+        quelle="keine gelesene Quelle, gängiger Fachbegriff",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «plat de renfort d’âme»"),
+    "Steife": Wort(
+        "raidisseur", "raidisseurs", "m",
+        quelle="keine gelesene Quelle, gängiger Fachbegriff",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; die Rippe im Stahlbau"),
     "Knotenblech": Wort(
         "gousset", "goussets", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

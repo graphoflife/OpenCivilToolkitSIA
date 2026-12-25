@@ -67,6 +67,7 @@ def verbindungen(p: Projekt) -> None:
     _ausgeklinkte(p)
     _winkelanschluesse(p)
     _knotenbleche(p)
+    _rahmenknoten(p)
     _schlitzbleche(p)
     _aussenbleche(p)
     fichte = p.holz("C24").kennung
@@ -181,6 +182,33 @@ def _knotenbleche(p: Projekt) -> None:
     }).kombination(T("Volle Last"), V=0.0, N=150.0)
     p.verbindung(T("Stab stösst an die Naht"), art="knotenblech",
                  knotenblech={"g": 20.0}).kombination(T("Volle Last"), V=0.0, N=80.0)
+
+
+def _rahmenknoten(p: Projekt) -> None:
+    """
+    Eine Rahmenecke, die Stütze 20 mm über dem Träger zu Ende, mit Rippen und
+    einem Stegblech, die Flansche durchgeschweisst. Ein hoher Träger, unter dem der Steg der
+    Stütze ausweicht, einmal mit so viel Normalkraft, dass für das Moment nichts
+    bleibt. Einer mit zwei Stegblechen und dünnen Rippen, mit Zug unten. Und
+    einer, dessen Rippen zu breit sind.
+    """
+    ecke = p.verbindung(T("Rahmenecke mit Rippen"), art="rahmenknoten", rahmenknoten={
+        "stuetzenende": "endet", "c_o": 20.0, "flanschnaht": "voll", "rippen": "beide",
+        "verstaerkung": "ein_blech"})
+    ecke.kombination(T("Volle Last"), N=-30.0, V=120.0, M=-90.0)
+    ecke.kombination(T("Mit Wind"), N=20.0, V=40.0, M=35.0)
+    ecke.kombination(T("Nur Normalkraft"), N=-50.0, V=0.0)
+
+    hoch = p.verbindung(T("Hoher Träger ohne Rippen"), art="rahmenknoten", traeger="IPE 550", tragend="HEA 500",
+                        rahmenknoten={"stuetzenende": "endet", "c_o": 10.0, "a": 6.0})
+    hoch.kombination(T("Volle Last"), N=0.0, V=250.0, M=-220.0)
+    hoch.kombination(T("Zu viel Zug"), N=1500.0, V=0.0, M=-20.0)
+
+    p.verbindung(T("Zwei Stegbleche"), art="rahmenknoten", rahmenknoten={
+        "rippen": "beide", "b_R": 60.0, "t_R": 6.0, "a_R": 3.0, "verstaerkung": "zwei_bleche", "t_S": 6.0,
+        "a_S": 3.0}).kombination(T("Volle Last"), N=40.0, V=60.0, M=85.0)
+    p.verbindung(T("Zu breite Rippen"), art="rahmenknoten", rahmenknoten={
+        "rippen": "beide", "b_R": 110.0}).kombination(T("Volle Last"), V=60.0, M=-40.0)
 
 
 def _schlitzbleche(p: Projekt) -> None:

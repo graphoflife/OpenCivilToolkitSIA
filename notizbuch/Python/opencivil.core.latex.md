@@ -1,5 +1,5 @@
 ---
-erzeugt: 7b3194083498
+erzeugt: 247ae9966e0d
 art: modul
 tags: [modul]
 ---
@@ -580,6 +580,7 @@ nimmt sie die Zeilenbreite ein, und nur diese Spalten brechen um
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]

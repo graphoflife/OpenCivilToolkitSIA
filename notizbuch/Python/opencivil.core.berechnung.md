@@ -1,5 +1,5 @@
 ---
-erzeugt: e393ab226726
+erzeugt: 8314f8d02642
 art: modul
 tags: [modul]
 ---
@@ -544,6 +544,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
@@ -560,6 +561,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_holzfuss]]
+- [[opencivil.verbindungen.nachweise_knoten]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.speicher]]

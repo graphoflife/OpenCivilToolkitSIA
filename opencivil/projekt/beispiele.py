@@ -251,6 +251,10 @@ def beispiel() -> Projekt:
         "datenblatt": T("angenommen, für das Beispiel")})
     pfosten.kombination("GZT", V=5.0, N=-120.0)
     pfosten.kombination(T("Wind hebt ab"), V=6.0, N=8.0)
+    # Und derselbe IPE 300, biegesteif an die HEA 200 geschweisst, ohne Rippen --
+    # grün; am knappsten ist die Naht am Steg, die ihren Teil vom Moment trägt.
+    rahmen = projekt.verbindung(T("Träger biegesteif an Stütze"), art="rahmenknoten")
+    rahmen.kombination("GZT", V=80.0, M=-60.0)
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

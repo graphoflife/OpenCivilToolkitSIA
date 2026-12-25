@@ -146,4 +146,19 @@ SAETZE: Dict[str, str] = {
     "Was das Holz hält": "What holds the [Holz:sg]",
     "Was das Holz gegen Schieben und Abheben hält":
         "What holds the [Holz:sg] against [Gleiten:sg] and uplift",
+    "Am Schubfeld": "At the [Schubfeld:sg]",
+    "An den Flanschen": "At the [Flansch:pl]",
+    "Der Stahl der Rippen und Stegbleche": "The steel of the [Steife:pl] and [Stegblech:pl]",
+    "In der Stütze": "In the [Stütze:sg]",
+    "Nähte": "[Naht:Pl]",
+    "Ob die Stütze auf der Höhe der Flansche Rippen hat":
+        "Whether the [Stütze:sg] has [Steife:pl] level with the [Flansch:pl]",
+    "Ob die Stütze über dem Träger weitergeht":
+        "Whether the [Stütze:sg] continues above the [Träger:sg]",
+    "Wie die Flansche des Trägers angeschweisst sind":
+        "How the [Flansch:pl] of the [Träger:sg] are welded on",
+    "Womit das Schubfeld verstärkt ist": "What strengthens the [Schubfeld:sg]",
+    "keine|rippen": "none",
+    "keine|stegbleche": "none",
+    "Über dem Träger": "Above the [Träger:sg]",
 }

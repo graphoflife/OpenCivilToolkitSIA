@@ -635,4 +635,10 @@ SAETZE: Dict[str, str] = {
         "Sous [Schwelle:le], [Mörtel:sg] et [Beton:sg] portent {N} dans la bande.",
     "Die Anker sind nur angedeutet: ihre Form steht im Datenblatt.":
         "[Verankerung:Les] ne sont qu’indiqués : leur forme figure dans la fiche technique.",
+    (
+        "Am meisten bekommt ein Flansch des Trägers in «{name}»: {H}. Im Schubfeld der Stütze "
+        "wirkt dann {V}."):
+        (
+            "C’est dans « {name} » qu’[Flansch:un] [Träger:du] reçoit le plus : {H}. Dans "
+            "[Schubfeld:le] [Stütze:du] agit alors {V}."),
 }

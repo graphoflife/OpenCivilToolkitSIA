@@ -510,7 +510,7 @@ class Kehlnaht(Verbindungsnachweis):
                  name="Resultierende in einer Kehlnaht")
         R = kehlnaht.widerstand_schreiben(p, w, a=e["a"], f_uE=e["f_uE"],
                                           f_y=kehlnaht.schwaechster(e, naht.staehle),
-                                          gamma_M2=e["gamma_M2_blech"])
+                                          gamma_M2=e[f"gamma_M2_{naht.staehle[0]}"])
         v = Vergleich(F, R)
         v.bedingung(p, T("Kraft je Länge gegen Widerstand der Naht"))
         return Fallausgang(ausgang=v, begruendung=T("Am äussersten Punkt der Naht."))

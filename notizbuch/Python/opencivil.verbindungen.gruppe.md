@@ -1,5 +1,5 @@
 ---
-erzeugt: e1b5ff6783f6
+erzeugt: b0343ea6d93b
 art: modul
 tags: [modul]
 ---
@@ -155,6 +155,7 @@ Die Schraube mit der grössten Kraft.
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bausteine]]
+- [[opencivil.verbindungen.knoten]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.web.verbindungsdaten]]

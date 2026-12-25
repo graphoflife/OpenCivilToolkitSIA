@@ -452,6 +452,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder rahmenknoten": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder raumdiagramm": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -855,6 +859,7 @@
   "opencivil/stabwerk/art.py": 10,
   "opencivil/stabwerk/querschnitte.py": 24,
   "opencivil/stahlprofile/formen.py": 11,
+  "opencivil/verbindungen/arten/rahmenknoten.py": 6,
   "opencivil/verbindungen/arten/schwellebeton.py": 2,
   "opencivil/verbindungen/mittel/anker.py": 2,
   "opencivil/verbindungen/mittel/holz_an_holz.py": 4,
@@ -888,6 +893,7 @@
   "web/js/vb_holzbleche.js": 11,
   "web/js/vb_knotenblech.js": 4,
   "web/js/vb_maske.js": 1,
+  "web/js/vb_rahmenknoten.js": 4,
   "web/js/vb_stirnplatte.js": 3,
   "web/js/vb_stuetzenfuss.js": 4,
   "web/js/vb_winkelanschluss.js": 3

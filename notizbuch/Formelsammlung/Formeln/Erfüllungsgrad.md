@@ -1,5 +1,5 @@
 ---
-erzeugt: 7e675ae657a5
+erzeugt: e91d3ce51c3a
 art: formel
 tags: [formel]
 ---
@@ -40,7 +40,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $M_{Rd}$ | Biegewiderstand dort | kNm | [[Widerstand bei festgehaltenem N_Ed]], [[Widerstand in der Richtung der Einwirkung]], [[Biegewiderstand einer Fuge]], Zwischenwert, [[Biegewiderstand]], [[Plastischer Biegewiderstand mit β]] |
+| $M_{Rd}$ | Biegewiderstand dort | kNm | [[Widerstand bei festgehaltenem N_Ed]], [[Widerstand in der Richtung der Einwirkung]], [[Biegewiderstand einer Fuge]], [[Biegewiderstand eines Rahmenknotens]], Zwischenwert, [[Biegewiderstand]], [[Plastischer Biegewiderstand mit β]] |
 | $M_{Ed}$ | – | kNm | Zwischenwert, [[Moment oben am Anschnitt]] |
 
 ## Beispiel
@@ -111,6 +111,10 @@ $$
 - [[Druck im Holz]]
 - [[Druck auf Mörtel und Beton]]
 - [[Querkraft und Abheben am Holz]]
+- [[Biegung im Knoten]]
+- [[Schubfeld in der Stütze]]
+- [[Kehlnaht am Flansch]]
+- [[Kehlnaht am Steg]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]
@@ -147,6 +151,8 @@ $$
 - [[Durchstanzen]]
 - [[Steg am Blech]]
 - [[Träger an der Ausklinkung]]
+- [[Nähte der Rippen]]
+- [[Naht der Stegbleche]]
 - [[Querzug im Holz]]
 - [[Mauerwerk]]
 - [[Obere Bewehrung]]

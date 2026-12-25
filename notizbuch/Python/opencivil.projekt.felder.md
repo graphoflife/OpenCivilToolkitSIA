@@ -1,5 +1,5 @@
 ---
-erzeugt: ad4f8ef14311
+erzeugt: a7d8deed22d5
 art: modul
 tags: [modul]
 ---
@@ -332,6 +332,7 @@ Was fuer ein Feld es ist: `optional`, `liste`, `zuordnung`,
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.projekt.verbindung_holz_beton]]
+- [[opencivil.projekt.verbindung_stahl]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.katalogdaten]]

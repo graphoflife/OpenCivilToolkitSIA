@@ -2789,4 +2789,309 @@ SAETZE: Dict[str, str] = {
             "nella striscia contano tanti [Verankerung:pl] quanti ne permette la loro distanza, "
             "frazioni comprese"),
     "Bewehrungs­anschluss": "Collegamento con [Anschlussbewehrung:sg]",
+    "Abminderung nach der Knickspannungskurve c": "Riduzione secondo la curva di [Knicken:sg] c",
+    "Am Flansch": "[Flansch:Al]",
+    "Am Flansch der Stütze, je Länge in vier Nähten":
+        "[Flansch:Sul] [Stütze:del], per lunghezza in quattro [Naht:pl]",
+    (
+        "Am Flansch zum Träger hin, aus N und M der Stütze; 1 liegt immer auf der sicheren Seite, "
+        "unter 0.5 ändert sich nichts mehr"):
+        (
+            "[Flansch:Nel] verso [Träger:il], da N e M [Stütze:del]; 1 è sempre dalla parte della "
+            "sicurezza, sotto 0.5 non cambia più nulla"),
+    "Am Steg": "[Steg:Al]",
+    "Am Steg der Stütze, je Länge in vier Nähten":
+        "[Steg:Sul] [Stütze:del], per lunghezza in quattro [Naht:pl]",
+    "Am oberen Flansch des Trägers": "[Flansch:Al] superiore [Träger:del]",
+    "Am unteren Flansch des Trägers": "[Flansch:Al] inferiore [Träger:del]",
+    "An jedem Flansch des Trägers": "A ogni [Flansch:sg] [Träger:del]",
+    "Auf Druck überträgt der Flansch": "In compressione [Flansch:il] trasmette",
+    "Auf Zug überträgt der Flansch": "In trazione [Flansch:il] trasmette",
+    "Auf beiden Seiten des Stegs": "Su entrambi i lati [Steg:del]",
+    "Auf beiden Seiten jeder Rippe, an den Flanschen und am Steg":
+        "Su entrambi i lati di ogni [Steife:sg], [Flansch:sui] e [Steg:sul]",
+    "Aussen und innen am Flansch, je eine Kehlnaht":
+        "[Kehlnaht:Un] all’esterno e una all’interno [Flansch:del]",
+    "Aussen und innen an jedem Flansch": "All’esterno e all’interno di ogni [Flansch:sg]",
+    "Beide Flansche tragen gleich viel.": "Le due [Flansch:pl] portano lo stesso.",
+    "Beidseits des Stegs, auf der Höhe beider Flansche des Trägers":
+        "Su entrambi i lati [Steg:del], all’altezza delle due [Flansch:pl] [Träger:del]",
+    "Beiwert für die Druckspannung in der Stütze":
+        "Coefficiente per [Spannung:il] di compressione [Stütze:nel]",
+    "Beiwert für die Länge, auf der die Kraft angreift":
+        "Coefficiente per la lunghezza su cui agisce la forza",
+    "Beiwert für die Schlankheit des Flanschs": "Coefficiente per [Schlankheit:il] [Flansch:del]",
+    "Beiwert für die Schlankheit des Stegs": "Coefficiente per [Schlankheit:il] [Steg:del]",
+    (
+        "Biegesteif: Flansche und Steg des Trägers an den Flansch einer Stütze geschweisst, mit "
+        "oder ohne Rippen, für Moment, Querkraft und Normalkraft"):
+        (
+            "Rigido: [Flansch:pl] e [Steg:sg] [Träger:del] saldate [Flansch:al] di [Stütze:un], "
+            "con o senza [Steife:pl], per [Moment:sg], [Querkraft:sg] e [Normalkraft:sg]"),
+    "Biegewiderstand des Knotens": "[Biegewiderstand:Sg] [Knoten:del]",
+    "Breite einer Rippe, ab dem Steg der Stütze":
+        "Larghezza di [Steife:un], a partire [Steg:dal] [Stütze:del]",
+    "Breite eines Stegblechs, quer zur Stütze":
+        "Larghezza di [Stegblech:un], di traverso [Stütze:al]",
+    "Breite, auf der der Flansch des Trägers mitträgt":
+        "Larghezza su cui collabora [Flansch:il] [Träger:del]",
+    "Breite, auf der der Flansch des Trägers mitträgt, von den Rippen gehalten":
+        "Larghezza su cui collabora [Flansch:il] [Träger:del], tenuta [Steife:dai]",
+    "Breite, auf der der Steg der Stütze mitträgt":
+        "Larghezza su cui collabora [Steg:il] [Stütze:del]",
+    "Breite, auf der der Steg der Stütze mitträgt, bis zu ihrem Ende":
+        "Larghezza su cui collabora [Steg:il] [Stütze:del], fino alla sua estremità",
+    (
+        "Das Moment geht als Kräftepaar durch die Flansche, dazu trägt der Steg elastisch mit. "
+        "Eine Normalkraft geht je zur Hälfte durch die Flansche, die Querkraft durch den Steg."):
+        (
+            "[Moment:Il] passa per [Flansch:i] come coppia di forze, e [Steg:il] vi contribuisce "
+            "elasticamente. Metà di [Normalkraft:un] passa per ogni [Flansch:sg], [Querkraft:il] "
+            "per [Steg:il]."),
+    (
+        "Das Stegblech ist so dünn, dass es unter Schub beulen kann: t_S muss mindestens {ab:.1f} "
+        "mm sein."):
+        (
+            "[Stegblech:Il] è così sottile che può imbozzarsi sotto [Schub:sg]: t_S deve essere "
+            "almeno {ab:.1f} mm."),
+    (
+        "Das Stegblech passt nicht zwischen die Ausrundungen der {profil}: b_S darf höchstens "
+        "{bis:.0f} mm sein."):
+        (
+            "[Stegblech:Il] non sta tra i raccordi del {profil}: b_S può essere al massimo "
+            "{bis:.0f} mm."),
+    "Der Flansch des Trägers, bis er fliesst": "[Flansch:Il] [Träger:del], fino allo snervamento",
+    "Der Steg der Stütze nimmt die Kräfte der Flansche allein":
+        "[Steg:Il] [Stütze:del] riprende da sola le forze [Flansch:dei]",
+    "Der Steg der Stütze trägt den Schub allein": "[Steg:Il] [Stütze:del] porta da sola [Schub:il]",
+    "Der Steg der Stütze und die beiden Rippen, bis sie fliessen":
+        "[Steg:Il] [Stütze:del] e i due [Steife:pl], fino allo snervamento",
+    "Der Steg der Stütze, bis er ausweicht": "[Steg:Il] [Stütze:del], finché non sbanda",
+    "Der Steg der Stütze, bis er fliesst": "[Steg:Il] [Stütze:del], fino allo snervamento",
+    "Der schwächere der beiden Flansche": "La più debole delle due [Flansch:pl]",
+    "Dicke der Kehlnaht um ein Stegblech": "Spessore [Kehlnaht:del] attorno a [Stegblech:un]",
+    "Dicke der Kehlnähte am Steg des Trägers": "Spessore [Kehlnaht:dei] [Steg:sul] [Träger:del]",
+    "Dicke der Kehlnähte an den Flanschen des Trägers":
+        "Spessore [Kehlnaht:dei] [Flansch:sui] [Träger:del]",
+    "Dicke der Kehlnähte an den Rippen": "Spessore [Kehlnaht:dei] [Steife:sui]",
+    "Dicke der Rippen": "Spessore [Steife:dei]",
+    "Dicke eines Stegblechs": "Spessore di [Stegblech:un]",
+    (
+        "Die Flansche sind durchgeschweisst: die Naht trägt so viel wie der schwächere Teil und "
+        "braucht keinen eigenen Nachweis."):
+        (
+            "[Flansch:I] sono saldate a piena penetrazione: [Naht:il] porta quanto la parte più "
+            "debole e non richiede [Nachweis:nessun] propria."),
+    "Die Hälfte der Normalkraft in jedem Flansch": "Metà [Normalkraft:del] in ogni [Flansch:sg]",
+    (
+        "Die Naht trägt V und den Teil des Moments, der durch den Steg geht: {M_w:.1f} kNm von "
+        "{M:.1f} kNm."):
+        (
+            "[Naht:Il] porta V e la parte [Moment:del] che passa per [Steg:il]: {M_w:.1f} kNm su "
+            "{M:.1f} kNm."),
+    (
+        "Die Querkraft der Stütze entlastet das Schubfeld in der Regel. Sie ist hier nicht "
+        "abgezogen."):
+        "[Querkraft:Il] [Stütze:del] di regola alleggerisce [Schubfeld:il]. Qui non è dedotta.",
+    "Die Rippen mit dem Streifen, bis sie knicken":
+        "[Steife:I] con la striscia, finché non sbandano",
+    (
+        "Die Rippen sind schmaler als die Ausrundung der {profil}: b_R muss mehr als {ab:.0f} mm "
+        "sein."):
+        (
+            "[Steife:I] sono più stretti del raccordo del {profil}: b_R deve essere più di "
+            "{ab:.0f} mm."),
+    "Die Rippen sind so schlank, dass sie örtlich beulen: t_R muss mindestens {ab:.1f} mm sein.":
+        (
+            "[Steife:I] sono così snelli che si imbozzano localmente: t_R deve essere almeno "
+            "{ab:.1f} mm."),
+    (
+        "Die Rippen stehen über den Flansch der {profil} hinaus: b_R darf höchstens {bis:.0f} mm "
+        "sein."):
+        "[Steife:I] sporgono [Flansch:dal] del {profil}: b_R può essere al massimo {bis:.0f} mm.",
+    "Die Stütze geht über und unter dem Träger weiter":
+        "[Stütze:Il] continua sopra e sotto [Träger:il]",
+    "Druckspannung in der Stütze": "[Spannung:Sg] di compressione [Stütze:nel]",
+    "Durchgeschweisst": "Piena penetrazione",
+    "Ein Blech auf einer Seite des Stegs": "Una [Blech:sg] su un lato [Steg:del]",
+    "Ein Stegblech": "Un [Stegblech:sg]",
+    (
+        "Ein zweiter Träger auf der anderen Seite der Stütze: das Schubfeld bekommt dann beide "
+        "Momente, je nach ihrer Richtung zusammen oder gegeneinander."):
+        (
+            "Una seconda [Träger:sg] sull’altro lato [Stütze:del]: [Schubfeld:il] riceve allora i "
+            "due [Moment:pl], che si sommano o si compensano secondo il loro verso."),
+    "Fläche der Rippen mit diesem Streifen": "Area [Steife:dei] con questa striscia",
+    "Je ein Blech auf beiden Seiten des Stegs": "Una [Blech:sg] su ogni lato [Steg:del]",
+    "Kehlnaht am Flansch": "[Kehlnaht:Sg] [Flansch:sul]",
+    "Kehlnaht am Steg": "[Kehlnaht:Sg] [Steg:sul]",
+    "Kehlnähte": "[Kehlnaht:Pl]",
+    "Knicklänge der Rippen": "[Knicklänge:Sg] [Steife:dei]",
+    "Kraft im Flansch [kN]": "Forza [Flansch:nel] [kN]",
+    "Kraft im Flansch gegen Widerstand": "Forza [Flansch:nel] contro [Widerstand:sg]",
+    "Kraft im stärker belasteten Flansch": "Forza [Flansch:nel] più sollecitata",
+    "Kraft je Länge in den Nähten": "Forza per lunghezza [Naht:nei]",
+    "Länge der beiden Nähte, aussen und innen am Flansch":
+        "Lunghezza delle due [Naht:pl], all’esterno e all’interno [Flansch:del]",
+    "Längsdruckspannung in der Stütze am Knoten, bezogen auf f_y/γ_M1":
+        (
+            "[Spannung:Sg] longitudinale di compressione [Stütze:nel] [Knoten:al], riferita a "
+            "f_y/γ_M1"),
+    "Massgebend ist der gedrückte Flansch.": "È determinante [Flansch:il] compressa.",
+    "Massgebend ist der gezogene Flansch.": "È determinante [Flansch:il] tesa.",
+    "Mit Rippen": "Con [Steife:pl]",
+    "Naht der Stegbleche": "[Naht:Sg] [Stegblech:dei]",
+    "Nähte am Träger": "[Naht:Pl] [Träger:sul]",
+    "Nähte der Rippen": "[Naht:Pl] [Steife:dei]",
+    "Ob die Flansche von Träger und Stütze seitlich gehalten sind.":
+        "Se [Flansch:i] [Träger:del] e [Stütze:del] sono trattenute lateralmente.",
+    "Ohne Rippen": "Senza [Steife:pl]",
+    "Ohne Stegblech": "Senza [Stegblech:sg]",
+    "Rings um das Blech": "Tutt’attorno [Blech:al]",
+    "Rippen|knoten": "[Steife:Pl]",
+    "Schon die Normalkraft allein ist zu viel.": "Già [Normalkraft:il] da solo è troppo grande.",
+    "Schub gegen Schubwiderstand": "[Schub:Sg] contro [Widerstand:sg]",
+    "Schub im Schubfeld [kN]": "[Schub:Sg] [Schubfeld:nel] [kN]",
+    "Schub im Schubfeld, ohne die Querkraft der Stütze":
+        "[Schub:Sg] [Schubfeld:nel], senza [Querkraft:il] [Stütze:del]",
+    "Schub in einem Stegblech": "[Schub:Sg] in [Stegblech:un]",
+    "Schubfeld in der Stütze": "[Schubfeld:Sg] [Stütze:del]",
+    "Schubfeld mit Verstärkung": "[Schubfeld:Sg] con rinforzo",
+    (
+        "Schubfeld und Steg der Stütze sind zugleich über die Hälfte ausgenützt. Wie sich beides "
+        "am selben Ort beeinflusst, ist nicht gerechnet: Rippen oder ein Stegblech schaffen "
+        "Abstand."):
+        (
+            "[Schubfeld:Il] e [Steg:il] [Stütze:del] sono entrambi sfruttati per più della metà. "
+            "La loro influenza reciproca nello stesso punto non è calcolata: [Steife:pl] o "
+            "[Stegblech:un] danno margine."),
+    "Schubfläche der Stütze": "Area di [Schub:sg] [Stütze:del]",
+    "So stark wie der Flansch selbst: die Naht braucht keinen eigenen Nachweis":
+        "Forte quanto [Flansch:il] stessa: [Naht:il] non richiede [Nachweis:nessun] propria",
+    "Stegblech": "[Stegblech:Sg]",
+    "Stegbleche": "[Stegblech:Pl]",
+    "Streifen des Stegs, der mit den Rippen knickt":
+        "Striscia [Steg:del] che sbanda con [Steife:i]",
+    "Stütze am Knoten": "[Stütze:Sg] [Knoten:al]",
+    "Stütze endet": "[Stütze:Sg] interrotto",
+    "Stütze läuft durch": "[Stütze:Sg] continuo",
+    "Träger und Stütze selbst, auch das Moment, das die Stütze aus dem Träger bekommt.":
+        (
+            "[Träger:Il] e [Stütze:il] stessi, compreso [Moment:il] che [Stütze:il] riceve "
+            "[Träger:dal]."),
+    "Trägheitsradius quer zum Steg": "Raggio d’inerzia perpendicolarmente [Steg:al]",
+    "Unter der Normalkraft allein.": "Sotto [Normalkraft:il] da solo.",
+    "Was der Steg der Stütze im Schubfeld trägt":
+        "Quanto porta [Steg:il] [Stütze:del] [Schubfeld:nel]",
+    "Was der Steg des Trägers vom Moment trägt": "Quanto porta [Steg:il] [Träger:del] [Moment:del]",
+    "Was der gedrückte Flansch für das Moment behält":
+        "Quanto resta [Flansch:al] compressa per [Moment:il]",
+    "Was der gezogene Flansch für das Moment behält":
+        "Quanto resta [Flansch:al] tesa per [Moment:il]",
+    "Was die Stegbleche dazu tragen": "Quanto aggiungono [Stegblech:i]",
+    "Was die beiden Rippen davon nehmen": "Quanto ne riprendono i due [Steife:pl]",
+    "Was sie nicht tun": "Che cosa non fanno",
+    "Wie weit sich der Knoten verdreht: ganz starr ist er nur mit Rippen und starkem Schubfeld.":
+        (
+            "Di quanto ruota [Knoten:il]: è del tutto rigido solo con [Steife:pl] e un "
+            "[Schubfeld:sg] robusto."),
+    "Zwischen den Achsen der Flansche des Trägers": "Tra [Achse:i] [Flansch:dei] [Träger:del]",
+    "Zwischen den Ausrundungen der Stütze; hoch geht es bis über beide Flansche des Trägers":
+        "Tra i raccordi [Stütze:del]; in altezza supera entrambe le [Flansch:pl] [Träger:del]",
+    "am Flansch der Stütze": "[Flansch:sul] [Stütze:del]",
+    "am Steg der Stütze": "[Steg:sul] [Stütze:del]",
+    (
+        "auf den Steg geschweisst, etwas höher als der Träger. Es macht das Schubfeld stärker; "
+        "gegen das Ausweichen des Stegs zählt es hier nicht"):
+        (
+            "saldato [Steg:sul], un po’ più alto [Träger:del]. Rinforza [Schubfeld:il]; contro lo "
+            "sbandamento [Steg:del] qui non conta"),
+    "das Moment, positiv mit Zug unten. In einem Rahmen ist es unter Eigengewicht meist negativ":
+        (
+            "[Moment:il], positivo con trazione in basso. In [Rahmen:un] sotto [Eigengewicht:sg] è"
+            " per lo più negativo"),
+    "das Schubfeld verstärken sie nicht": "non rinforzano [Schubfeld:il]",
+    (
+        "der Steg der Stütze zwischen den Flanschen des Trägers. Das ganze Moment geht dort als "
+        "Schub durch, auf nur einer Trägerhöhe"):
+        (
+            "[Steg:il] [Stütze:del] tra [Flansch:i] [Träger:del]. Tutto [Moment:il] vi passa come "
+            "[Schub:sg], sulla sola altezza [Träger:del]"),
+    (
+        "die Kraft geht nur auf der Breite durch, auf der die Stütze gegenhält: vor ihrem Steg und"
+        " vor den Rippen"):
+        (
+            "la forza passa solo sulla larghezza in cui [Stütze:il] fa contrasto: davanti alla sua"
+            " [Steg:sg] e davanti [Steife:ai]"),
+    "die Normalkraft im Träger, Zug ist positiv":
+        "[Normalkraft:il] [Träger:nel], la trazione è positiva",
+    "diese Naht trägt die Querkraft und den Teil des Moments, der durch den Steg geht":
+        "questa [Naht:sg] porta [Querkraft:il] e la parte [Moment:del] che passa per [Steg:il]",
+    "dort trägt ihr Steg am oberen Flansch weniger: ein Überstand hilft":
+        "lì la sua [Steg:sg] porta meno [Flansch:al] superiore: una sporgenza aiuta",
+    (
+        "ein I-Profil mit eigenem Stahl. Der Träger ist an ihren Flansch geschweisst, nicht an "
+        "ihren Steg"):
+        (
+            "un [Profil:sg] a I con il proprio acciaio. [Träger:Il] è saldata alla sua "
+            "[Flansch:sg], non alla sua [Steg:sg]"),
+    "je Kombination die Bemessungswerte an der Fläche der Stütze, nicht in ihrer Achse":
+        (
+            "per ogni combinazione, [Bemessungswert:i] alla faccia [Stütze:del], non nel suo "
+            "[Achse:sg]"),
+    (
+        "sie bringen die Kraft der Flansche in den Steg der Stütze. Ohne sie ist oft er die "
+        "Schwachstelle, vor allem bei einer HEA"):
+        (
+            "portano la forza [Flansch:dei] [Steg:nel] [Stütze:del]. Senza di essi è spesso lei il"
+            " punto debole, soprattutto in un HEA"),
+    (
+        "so stark wie der Flansch selbst, aber teurer. In S235 sind es auch zwei Kehlnähte ab etwa"
+        " der halben Dicke des Flanschs, in festerem Stahl müssen sie dicker sein"):
+        (
+            "forte quanto [Flansch:il] stessa, ma più cara. In S235 bastano anche due "
+            "[Kehlnaht:pl] di circa metà dello spessore [Flansch:del]; in un acciaio più "
+            "resistente devono essere più spesse"),
+    (
+        "wie stark der Flansch der Stütze am Knoten gedrückt ist, von 0 bis 1. Viel Druck lässt "
+        "ihren Steg früher ausweichen. Mit Rippen spielt die Zahl keine Rolle"):
+        (
+            "quanto [Flansch:il] [Stütze:del] è compressa [Knoten:al], da 0 a 1. Molta "
+            "compressione fa sbandare prima la sua [Steg:sg]. Con [Steife:pl] il numero non conta"),
+    (
+        "{traeger}, biegesteif an den Flansch einer Stütze {stuetze} geschweisst. N, V und M "
+        "gelten an der Fläche der Stütze."):
+        (
+            "{traeger}, saldata rigidamente [Flansch:al] di [Stütze:un] {stuetze}. N, V e M "
+            "valgono alla faccia [Stütze:del]."),
+    "Überstand oben": "Sporgenza in alto",
+    "Üblich etwa so dick wie der Flansch des Trägers":
+        "Di solito spessi all’incirca quanto [Flansch:il] [Träger:del]",
+    "üblich etwa so breit wie der Träger und so dick wie sein Flansch":
+        "di solito larghi all’incirca quanto [Träger:il] e spessi quanto la sua [Flansch:sg]",
+    "Am Ende der Stütze gilt ein Teil: halb am Rand, ganz ab ihrer halben Höhe":
+        (
+            "All’estremità [Stütze:del] ne conta solo una parte: metà in punta, tutto a partire da"
+            " metà della sua altezza"),
+    "Biegung im Knoten": "[Biegung:Sg] [Knoten:nel]",
+    (
+        "Die Rippen gehen von Flansch zu Flansch, und ihre Ecken sind bei der Ausrundung der "
+        "Stütze ausgespart."):
+        (
+            "[Steife:I] vanno da un’[Flansch:sg] all’altra, e sono smussati al raccordo "
+            "[Stütze:del]."),
+    "Eine Rahmenecke: die Stütze hört über dem Träger auf":
+        "[Ecke:Un] [Rahmen:del]: [Stütze:il] finisce sopra [Träger:il]",
+    "Eine auf jeder Seite des Stegs; ihre Ecken sind bei der Ausrundung ausgespart":
+        "Uno su ogni lato [Steg:del]; sono smussati al raccordo",
+    "Kraft je Länge auf jedem Rand des Blechs": "Forza per lunghezza su ogni lato [Blech:del]",
+    "Schnitt über dem Träger": "[Schnitt:Sg] sopra [Träger:il]",
+    "Von der Oberkante des Trägers zum Ende der Stütze":
+        "Dalla sommità [Träger:del] all’estremità [Stütze:del]",
+    (
+        "Über dem Träger hat die äussere Naht keinen Platz: c_o muss mindestens {ab:.0f} mm sein, "
+        "oder die Flansche sind durchgeschweisst."):
+        (
+            "Sopra [Träger:il] non c’è posto per [Naht:il] esterna: c_o deve essere almeno "
+            "{ab:.0f} mm, oppure [Flansch:i] vanno saldate a piena penetrazione."),
 }

@@ -145,4 +145,18 @@ SAETZE: Dict[str, str] = {
     "Was das Holz hält": "Ce qui retient [Holz:le]",
     "Was das Holz gegen Schieben und Abheben hält":
         "Ce qui retient [Holz:le] contre [Gleiten:le] et le soulèvement",
+    "Am Schubfeld": "[Schubfeld:Au]",
+    "An den Flanschen": "[Flansch:Aux]",
+    "Der Stahl der Rippen und Stegbleche": "L’acier [Steife:des] et [Stegblech:des]",
+    "In der Stütze": "Dans [Stütze:le]",
+    "Nähte": "[Naht:Pl]",
+    "Ob die Stütze auf der Höhe der Flansche Rippen hat":
+        "Si [Stütze:le] a des [Steife:pl] à la hauteur [Flansch:des]",
+    "Ob die Stütze über dem Träger weitergeht": "Si [Stütze:le] continue au-dessus [Träger:du]",
+    "Wie die Flansche des Trägers angeschweisst sind":
+        "Comment [Flansch:les] [Träger:du] sont soudées",
+    "Womit das Schubfeld verstärkt ist": "Avec quoi [Schubfeld:le] est renforcé",
+    "keine|rippen": "aucun",
+    "keine|stegbleche": "aucune",
+    "Über dem Träger": "Au-dessus [Träger:du]",
 }

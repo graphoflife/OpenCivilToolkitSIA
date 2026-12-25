@@ -47,6 +47,53 @@ export const ZEICHEN = {
     pfade: ['M3 2v20 M6.5 2v20', 'M9 5h12.5 M9 19h12.5 M9 5v14', 'M6.5 7.5h8v9h-8',
       'M11.3 9.4v.01 M11.3 12v.01 M11.3 14.6v.01'],
   },
+  // Der Träger biegesteif an der Stütze, in ihr die beiden Rippen.
+  'vb-art-rahmenknoten': {
+    pfade: ['M3 2v20 M9.5 2v20', 'M9.5 6h12 M9.5 18h12', 'M3 6h6.5 M3 18h6.5'],
+    flaechen: ['M9.5 6V3.4L12.1 6z', 'M9.5 18v2.6l2.6-2.6z'],
+  },
+  // Die Nähte an Flansch und Steg.
+  'vb-rahmennaht': {
+    pfade: ['M4 2v20', 'M4 8h17.5 M4 12h17.5'],
+    flaechen: ['M4 8V3.5L8.5 8z', 'M4 12v4.5L8.5 12z'],
+  },
+  // Ob die Stütze über dem Träger weitergeht.
+  'vb-stuetzenende': {
+    pfade: ['M4 6v16 M11 6v16 M4 6h7', 'M11 10h10.5 M11 18h10.5', 'M7.5 4V1.5 M6.2 2.8l1.3-1.3 1.3 1.3'],
+  },
+  'vb-stuetzenende-durch': {
+    pfade: ['M4 2v20 M11 2v20', 'M11 8h10.5 M11 16h10.5'],
+  },
+  'vb-stuetzenende-endet': {
+    pfade: ['M4 5v17 M11 5v17 M4 5h7', 'M11 8h10.5 M11 16h10.5'],
+  },
+  // Die Rippen in der Stütze.
+  'vb-rippen': {
+    pfade: ['M5 2v20 M19 2v20'],
+    flaechen: ['M5 6h14v2.4H5z', 'M5 15.6h14V18H5z'],
+  },
+  'vb-rippen-keine': {
+    pfade: ['M4 2v20 M11 2v20', 'M11 8h10.5 M11 16h10.5'],
+  },
+  'vb-rippen-beide': {
+    pfade: ['M4 2v20 M11 2v20', 'M11 8h10.5 M11 16h10.5'],
+    flaechen: ['M4 7h7v2H4z', 'M4 15h7v2H4z'],
+  },
+  // Das Schubfeld, von der Seite; seine Verstärkung im waagrechten Schnitt.
+  'vb-schubfeld': {
+    pfade: ['M5 2v20 M19 2v20', 'M5 6h14v12H5z', 'M8.5 14.5l7-5 M12.6 9.2l2.9.3-.7 2.8'],
+  },
+  'vb-schubfeld-keine': {
+    pfade: ['M4 5v14 M20 5v14 M4 12h16'],
+  },
+  'vb-schubfeld-ein_blech': {
+    pfade: ['M4 5v14 M20 5v14 M4 12h16'],
+    flaechen: ['M7 8.6h10v2H7z'],
+  },
+  'vb-schubfeld-zwei_bleche': {
+    pfade: ['M4 5v14 M20 5v14 M4 12h16'],
+    flaechen: ['M7 8.6h10v2H7z', 'M7 13.4h10v2H7z'],
+  },
   // Ein schräger Stab an seinem Blech in der Ecke von Gurt und Pfosten.
   'vb-art-knotenblech': {
     pfade: ['M2.5 17.5h19 M2.5 21.5h19', 'M4 17.5V9l6-4.5 8 8v5', 'M8.2 13.2 18 3.4 M11.8 16.8 21.6 7',

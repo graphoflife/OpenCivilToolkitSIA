@@ -1,5 +1,5 @@
 ---
-erzeugt: db62c7725be9
+erzeugt: 877c6b3da54c
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 4.1.1, (1); 4.1.3", "SIA 264:2014, 4.1.3, (1); 4.1.5"]
@@ -44,7 +44,11 @@ $$
 
 ## Gebraucht von
 
+- [[Anteil des Stegs am Moment eines Rahmenknotens]]
 - [[Biegewiderstand der Flansche eines I-Profils]]
+- [[Krafteinleitung im Flansch eines Trägers]]
+- [[Krafteinleitung mit Rippen]]
+- [[Krafteinleitung ohne Rippen]]
 - [[Plastischer Biegewiderstand eines Blechs]]
 - [[Wirksamer Überstand eines Blechs]]
 

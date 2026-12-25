@@ -1,5 +1,5 @@
 ---
-erzeugt: 6ce36770559f
+erzeugt: 8b3e596521a6
 art: modul
 tags: [modul]
 ---
@@ -206,6 +206,7 @@ Was am Ende der Ausklinkung trägt, `spalt` neben der Auflagerkraft – sonst ni
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
+- [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]

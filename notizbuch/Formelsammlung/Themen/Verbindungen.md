@@ -1,10 +1,10 @@
 ---
-erzeugt: aa00ea576b5c
+erzeugt: 166e31298eb3
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 45 Formeln, in der Folge, in der gerechnet wird.
+> 70 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -42,17 +42,42 @@ tags: [thema]
 32. [[Mittragende Breite einer Fussplatte neben Ankern]]
 33. [[Fläche einer Stirn]]
 34. [[Wirksame Fläche unter einer Holzstütze]]
-35. [[Hebelarm an einem einzelnen Winkel]]
-36. [[Mittelholz zwischen Schlitzblechen]]
-37. [[Tiefe einer Knagge im Beton]]
-38. [[Hebelarm einer Knagge]]
-39. [[Druckfestigkeit vor einer Knagge]]
-40. [[Wirksame Breite einer Knagge]]
-41. [[Nähte an beiden Flanschen eines I-Profils]]
-42. [[Fläche unter einer Schwelle]]
-43. [[Druckfestigkeit unter einer Schwelle]]
-44. [[Querkraftwiderstand der Anker in einem Streifen]]
-45. [[Zugwiderstand der Anker in einem Streifen]]
+35. [[Hebelarm eines Rahmenknotens]]
+36. [[Anteil des Stegs am Moment eines Rahmenknotens]]
+37. [[Mittragende Breite unter einem Flansch]]
+38. [[Krafteinleitung ohne Rippen]]
+39. [[Mittragende Breite eines Flanschs]]
+40. [[Krafteinleitung im Flansch eines Trägers]]
+41. [[Beiwert β₁ einer Krafteinleitung]]
+42. [[Beiwert β₂ einer Krafteinleitung]]
+43. [[Beiwert β₃ einer Krafteinleitung]]
+44. [[Beiwert β₄ einer Krafteinleitung]]
+45. [[Krafteinleitung, bis der Steg ausweicht]]
+46. [[Flanschkraft auf Zug]]
+47. [[Flanschkraft auf Druck]]
+48. [[Schubwiderstand eines Schubfelds]]
+49. [[Hebelarm an einem einzelnen Winkel]]
+50. [[Mittragende Breite am Ende eines Stegs]]
+51. [[Krafteinleitung mit Rippen]]
+52. [[Mittragende Breite eines Flanschs an Rippen]]
+53. [[Fläche eines Rippenpaars mit Steg]]
+54. [[Trägheitsradius eines Rippenpaars mit Steg]]
+55. [[Knicklänge einer Rippe]]
+56. [[Bezogene Schlankheit eines Rippenpaars]]
+57. [[Knicken eines Rippenpaars]]
+58. [[Beitrag von Stegblechen zum Schubfeld]]
+59. [[Schubfeld mit Stegblechen]]
+60. [[Krafteinleitung am Ende eines Profils]]
+61. [[Mittelholz zwischen Schlitzblechen]]
+62. [[Tiefe einer Knagge im Beton]]
+63. [[Hebelarm einer Knagge]]
+64. [[Druckfestigkeit vor einer Knagge]]
+65. [[Wirksame Breite einer Knagge]]
+66. [[Nähte an beiden Flanschen eines I-Profils]]
+67. [[Fläche unter einer Schwelle]]
+68. [[Druckfestigkeit unter einer Schwelle]]
+69. [[Querkraftwiderstand der Anker in einem Streifen]]
+70. [[Zugwiderstand der Anker in einem Streifen]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

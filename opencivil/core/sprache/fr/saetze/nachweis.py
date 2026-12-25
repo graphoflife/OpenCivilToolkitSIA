@@ -1233,7 +1233,7 @@ SAETZE: Dict[str, str] = {
         " und Ausrundungen zählen nicht (nach Vorgabe, nicht nachgeschlagen)."):
         (
             "[Blech:Le] est d’épaisseur constante, son aire répartie uniformément sur la longueur "
-            "développée ; les raidisseurs emboutis et les arrondis ne comptent pas (par défaut, "
+            "développée ; [Steife:les] emboutis et les arrondis ne comptent pas (par défaut, "
             "non vérifié dans [Norm:le])."),
     "Das Blech je Rippe: Steg, Abwicklung, Dicke und Schwerpunkt":
         (
@@ -2706,7 +2706,7 @@ SAETZE: Dict[str, str] = {
             "[Normalkraft:Le] seul n’est déjà pas repris : il devrait être plus petit de cette "
             "valeur."),
     "Schubbeulen des Blechs, ohne Quersteifen":
-        "[Beulen:Sg] par [Schub:sg] [Blech:du], sans raidisseurs transversaux",
+        "[Beulen:Sg] par [Schub:sg] [Blech:du], sans [Steife:pl] transversaux",
     "Schubfestigkeit, mit η": "[Scherfestigkeit:Sg], avec η",
     "Schubfluss aus der Kraft im abgetrennten Teil":
         "[Schubfluss:Sg] à partir de la force dans la partie séparée",

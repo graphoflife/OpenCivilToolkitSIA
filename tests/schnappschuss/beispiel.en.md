@@ -1,6 +1,6 @@
 # Beispiel
 
-719 calculations carried out, 890 values determined.
+728 calculations carried out, 898 values determined.
 
 ## Derivation
 
@@ -10389,6 +10389,304 @@ $$
 
 Governing: Wind uplift (smallest degree of compliance).
 
+### Frame joint: Girder rigidly joined to column
+
+**Throat thickness of the fillet welds at the flanges of the girder**
+
+$$
+a_f = 6\,\mathrm{mm}
+$$
+
+**Throat thickness of the fillet welds at the web of the girder**
+
+$$
+a_w = 4\,\mathrm{mm}
+$$
+
+**Tensile strength of the weld metal** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Longitudinal compressive stress in the column at the joint, relative to f\_y/γ\_M1** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\eta_S = 1
+$$
+
+#### Shape
+
+IPE 300, rigidly welded to the flange of a column HEA 200. N, V and M apply at the face of the column.
+
+**Between the axes of the flanges of the girder**
+
+$$
+z = h_T - t_{f,T} = 300\,\mathrm{mm} - 10.7\,\mathrm{mm} = 289.3\,\mathrm{mm}
+$$
+
+**What the web of the girder carries of the moment** *(SIA 263:2013, 6.6.2.3)*
+
+$$
+M_{w,Rd} = \frac{t_{w,T} \cdot \left(z\right)^{2}}{6} \cdot f_{yd} = \frac{7.1\,\mathrm{mm} \cdot \left(289.3\,\mathrm{mm}\right)^{2}}{6} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 33.5\,\mathrm{kNm}
+$$
+
+##### At each flange of the girder
+
+**Width over which the web of the column is effective** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+b_{w} = t_{f,T} + 10 \cdot t_{f,S} = 10.7\,\mathrm{mm} + 10 \cdot 10\,\mathrm{mm} = 110.7\,\mathrm{mm}
+$$
+
+**The web of the column, until it yields** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{w,Rd} = b_{w} \cdot t_{w,S} \cdot f_{yd} = 110.7\,\mathrm{mm} \cdot 6.5\,\mathrm{mm} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 243.3\,\mathrm{kN}
+$$
+
+**Width over which the flange of the girder is effective** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+\begin{aligned}
+  b_{f} &= \min\left[t_{w,S} + 10 \cdot t_{f,S};\ b_T;\ b_{St}\right] \\
+  &= \min\left[6.5\,\mathrm{mm} + 10 \cdot 10\,\mathrm{mm};\ 150\,\mathrm{mm};\ 200\,\mathrm{mm}\right] \\
+  &= 106.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**The flange of the girder, until it yields** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{f,Rd} = b_{f} \cdot t_{f,T} \cdot f_{yd} = 106.5\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 385.3\,\mathrm{kN}
+$$
+
+**Factor for the slenderness of the flange** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_{f,S}}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{200\,\mathrm{mm} / 2}{5 \cdot 10\,\mathrm{mm}}};\ 1.25\right] = 1.189
+$$
+
+**Factor for the slenderness of the web** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_{w,S}}{h_{St} - t_{f,S}}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 6.5\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}}};\ 1\right] = 1.472
+$$
+
+**Factor for the length over which the force acts** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{t_{f,T}}{h_{St} - t_{f,S}};\ 1.5\right] = \min\left[1 + \frac{10.7\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}};\ 1.5\right] = 1.059
+$$
+
+**Factor for the compressive stress in the column** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_4 = \min\left[1.5 - \eta_S;\ 1\right] = \min\left[1.5 - 1;\ 1\right] = 0.5
+$$
+
+**The web of the column, until it buckles** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+\begin{aligned}
+  F_{D,Rd} &= \frac{0.5 \cdot \left(t_{w,S}\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_{f,S}}{t_{w,S}}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{0.5 \cdot \left(6.5\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10\,\mathrm{mm}}{6.5\,\mathrm{mm}}} \cdot 1.189 \cdot 1.472 \cdot 1.059 \cdot 0.5 \\
+  &= 199.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**In tension the flange transfers** *(SIA 263:2013, 6.6.2.4)*
+
+$$
+H_{Z,Rd} = \min\left[F_{w,Rd};\ F_{f,Rd}\right] = \min\left[243.3\,\mathrm{kN};\ 385.3\,\mathrm{kN}\right] = 243.3\,\mathrm{kN}
+$$
+
+**In compression the flange transfers** *(SIA 263:2013, 6.6.2.4)*
+
+$$
+\begin{aligned}
+  H_{D,Rd} &= \min\left[F_{w,Rd};\ F_{f,Rd};\ F_{D,Rd}\right] \\
+  &= \min\left[243.3\,\mathrm{kN};\ 385.3\,\mathrm{kN};\ 199.8\,\mathrm{kN}\right] \\
+  &= 199.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Web panel in the column
+
+**Shear area of the column** *(SIA 263:2013, 5.1.4.1, (41a))*
+
+$$
+A_v = 1808\,\mathrm{mm}^{2}
+$$
+
+**What the web of the column carries in the web panel** *(SIA 263:2013, 6.6.3.3, (89))*
+
+$$
+V_{S,Rd} = \frac{\tau_S \cdot A_v}{\gamma_{M1}} = \frac{205\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1808\,\mathrm{mm}^{2}}{1.05} = 353\,\mathrm{kN}
+$$
+
+> **Assumption:** The moment passes through the flanges as a couple, and the web contributes elastically. Half of an axial force passes through each flange, the shear force through the web.
+
+> **Assumption:** The shear force of the column usually relieves the web panel. It is not deducted here.
+
+#### Not verified
+
+Girder and column themselves, including the moment the column gets from the girder.
+
+A second girder on the other side of the column: the web panel then gets both moments, adding up or cancelling out depending on their direction.
+
+Whether the flanges of girder and column are held laterally.
+
+How far the joint rotates: it is fully rigid only with stiffeners and a strong web panel.
+
+Fatigue, earthquake and fire.
+
+> **Note:** Web panel and web of the column are both used to more than half. How the two affect each other at the same place is not calculated: stiffeners or a supplementary web plate give some margin.
+
+### Bending in the joint
+
+#### Bending in the joint – GZT
+
+**The weaker of the two flanges**
+
+$$
+H_{Rd} = \min\left[H_{Z,Rd};\ H_{D,Rd}\right] = \min\left[243.3\,\mathrm{kN};\ 199.8\,\mathrm{kN}\right] = 199.8\,\mathrm{kN}
+$$
+
+**Bending resistance of the joint** *(SIA 263:2013, 6.6.2.3)*
+
+$$
+M_{Rd} = H_{Rd} \cdot z + M_{w,Rd} = 199.8\,\mathrm{kN} \cdot 289.3\,\mathrm{mm} + 33.5\,\mathrm{kNm} = 91.3\,\mathrm{kNm}
+$$
+
+**Moment against bending resistance**
+
+$$
+M_{Ed} = 60\,\mathrm{kNm} \quad \le \quad M_{Rd} = 91.3\,\mathrm{kNm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{M,\text{GZT}} = \frac{M_{Rd}}{M_{Ed}} = \frac{91.3\,\mathrm{kNm}}{60\,\mathrm{kNm}} = 1.52 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Web panel in the column
+
+#### Web panel in the column – GZT
+
+**Shear in the web panel, without the shear force of the column** *(by default)*
+
+$$
+V_{Kn,Ed} = \frac{M_{Ed}}{z} + \frac{N_{Ed}}{2} = \frac{60\,\mathrm{kNm}}{289.3\,\mathrm{mm}} + \frac{0\,\mathrm{kN}}{2} = 207.4\,\mathrm{kN}
+$$
+
+**Shear against resistance**
+
+$$
+V_{Kn,Ed} = 207.4\,\mathrm{kN} \quad \le \quad V_{Rd} = 353\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{VKn,\text{GZT}} = \frac{V_{Rd}}{V_{Kn,Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Fillet weld at the flange
+
+#### Fillet weld at the flange – GZT
+
+**Force in the more heavily loaded flange** *(SIA 263:2013, 6.6.2.5)*
+
+$$
+H_{Ed} = \frac{M_{Ed} - M_{w,Ed}}{z} + \frac{N_{Ed}}{2} = \frac{60\,\mathrm{kNm} - 22\,\mathrm{kNm}}{289.3\,\mathrm{mm}} + \frac{0\,\mathrm{kN}}{2} = 131.3\,\mathrm{kN}
+$$
+
+**Length of the two welds, on the outside and inside of the flange** *(SIA 263:2013, 6.3.4)*
+
+$$
+l_f = 2 \cdot b_f - t_w - 2 \cdot r = 2 \cdot 106.5\,\mathrm{mm} - 7.1\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} = 176\,\mathrm{mm}
+$$
+
+**Force per length in the welds**
+
+$$
+q_{f,Ed} = \frac{H_{Ed}}{n \cdot l_f} = \frac{131.3\,\mathrm{kN}}{1 \cdot 176\,\mathrm{mm}} = 747\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured through the throat** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a_f \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured along the leg** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a_f \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length against resistance of the weld**
+
+$$
+q_{f,Ed} = 747\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Ff,\text{GZT}} = \frac{F_{w,Rd}}{q_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{747\,\mathrm{N}/\mathrm{mm}} = 1.97 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Fillet weld at the web
+
+#### Fillet weld at the web – GZT
+
+The weld carries V and the part of the moment that passes through the web: 22.0 kNm of 60.0 kNm.
+
+**Per weld at the outermost point, from N and M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{0\,\mathrm{kN}}{2 \cdot 279\,\mathrm{mm}} + \frac{6 \cdot 22.01\,\mathrm{kNm}}{2 \cdot \left(279\,\mathrm{mm}\right)^{2}} = 851\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Per weld from V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{80\,\mathrm{kN}}{2 \cdot 279\,\mathrm{mm}} = 144\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultant per length** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(851\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(144\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 863\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured through the throat** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a_w \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured along the leg** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a_w \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length against resistance of the weld**
+
+$$
+F_{Ed} = 863\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{863\,\mathrm{N}/\mathrm{mm}} = 1.14 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -18139,6 +18437,90 @@ $$
 A_{eff} = \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right]
 $$
 
+**Between the axes of the flanges of the girder**
+
+$$
+z = h_T - t_{f,T}
+$$
+
+**What the web of the girder carries of the moment** *(SIA 263:2013, 6.6.2.3)*
+
+$$
+M_{w,Rd} = \frac{t_{w,T} \cdot \left(z\right)^{2}}{6} \cdot f_{yd}
+$$
+
+**Width over which the web of the column is effective** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+b_{w} = t_{f,T} + 10 \cdot t_{f,S}
+$$
+
+**The web of the column, until it yields** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{w,Rd} = b_{w} \cdot t_{w,S} \cdot f_{yd}
+$$
+
+**Width over which the flange of the girder is effective** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+b_{f} = \min\left[t_{w,S} + 10 \cdot t_{f,S};\ b_T;\ b_{St}\right]
+$$
+
+**The flange of the girder, until it yields** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{f,Rd} = b_{f} \cdot t_{f,T} \cdot f_{yd}
+$$
+
+**Factor for the slenderness of the flange** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_{f,S}}};\ 1.25\right]
+$$
+
+**Factor for the slenderness of the web** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_{w,S}}{h_{St} - t_{f,S}}};\ 1\right]
+$$
+
+**Factor for the length over which the force acts** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{t_{f,T}}{h_{St} - t_{f,S}};\ 1.5\right]
+$$
+
+**Factor for the compressive stress in the column** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_4 = \min\left[1.5 - \eta_S;\ 1\right]
+$$
+
+**The web of the column, until it buckles** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+F_{D,Rd} = \frac{0.5 \cdot \left(t_{w,S}\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_{f,S}}{t_{w,S}}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4
+$$
+
+**In tension the flange transfers** *(SIA 263:2013, 6.6.2.4)*
+
+$$
+H_{Z,Rd} = \min\left[F_{w,Rd};\ F_{f,Rd}\right]
+$$
+
+**In compression the flange transfers** *(SIA 263:2013, 6.6.2.4)*
+
+$$
+H_{D,Rd} = \min\left[F_{w,Rd};\ F_{f,Rd};\ F_{D,Rd}\right]
+$$
+
+**What the web of the column carries in the web panel** *(SIA 263:2013, 6.6.3.3, (89))*
+
+$$
+V_{S,Rd} = \frac{\tau_S \cdot A_v}{\gamma_{M1}}
+$$
+
 ### Shearing of the bolts
 
 **Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -18793,6 +19175,48 @@ $$
 
 $$
 n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}}
+$$
+
+### Bending in the joint
+
+**The weaker of the two flanges**
+
+$$
+H_{Rd} = \min\left[H_{Z,Rd};\ H_{D,Rd}\right]
+$$
+
+**Bending resistance of the joint** *(SIA 263:2013, 6.6.2.3)*
+
+$$
+M_{Rd} = H_{Rd} \cdot z + M_{w,Rd}
+$$
+
+### Web panel in the column
+
+**Shear in the web panel, without the shear force of the column** *(by default)*
+
+$$
+V_{Kn,Ed} = \frac{M_{Ed}}{z} + \frac{N_{Ed}}{2}
+$$
+
+### Fillet weld at the flange
+
+**Force in the more heavily loaded flange** *(SIA 263:2013, 6.6.2.5)*
+
+$$
+H_{Ed} = \frac{M_{Ed} - M_{w,Ed}}{z} + \frac{N_{Ed}}{2}
+$$
+
+**Length of the two welds, on the outside and inside of the flange** *(SIA 263:2013, 6.3.4)*
+
+$$
+l_f = 2 \cdot b_f - t_w - 2 \cdot r
+$$
+
+**Force per length in the welds**
+
+$$
+q_{f,Ed} = \frac{H_{Ed}}{n \cdot l_f}
 $$
 
 ### Foundation
@@ -20326,6 +20750,29 @@ $$
 | Compression on mortar and concrete | GZT | $R_{B,d} = 601.5\,\mathrm{kN}$ | $P_{Ed} = 120.0\,\mathrm{kN}$ | $5.01$ |
 | Shear force and uplift at the timber | Wind uplift | $1 = 1$ | $n = 0.90$ | $1.11$ |
 
+### Girder rigidly joined to column
+
+**Data for the connection**
+
+$$
+a_f = 6\,\mathrm{mm} \qquad a_w = 4\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ | Force in the flange [kN] | Shear in the web panel [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $80.0$ | $0.0$ | $-60.0$ | $131.3$ | $207.4$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Bending in the joint | GZT | $M_{Rd} = 91.3\,\mathrm{kNm}$ | $M_{Ed} = 60.0\,\mathrm{kNm}$ | $1.52$ |
+| Web panel in the column | GZT | $V_{Rd} = 353.0\,\mathrm{kN}$ | $V_{Kn,Ed} = 207.4\,\mathrm{kN}$ | $1.70$ |
+| Fillet weld at the flange | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $q_{f,Ed} = 747\,\mathrm{N}/\mathrm{mm}$ | $1.97$ |
+| Fillet weld at the web | GZT | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 863\,\mathrm{N}/\mathrm{mm}$ | $1.14$ |
+
+> **Note:** Web panel and web of the column are both used to more than half. How the two affect each other at the same place is not calculated: stiffeners or a supplementary web plate give some margin.
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -21342,6 +21789,14 @@ All verifications performed are satisfied.
 | Degree of compliance Shear force and uplift at the timber – Wind uplift | $\alpha_{V,\text{Wind hebt ab}}$ | $1.11$ |  | calculated |
 | Thickness of the base plate | $t$ | $15$ | mm | Default |
 | Thickness of the mortar joint | $t_m$ | $20$ | mm | Default |
+| Throat thickness of the fillet welds at the web of the girder | $a_w$ | $4$ | mm | Default |
+| Throat thickness of the fillet welds at the flanges of the girder | $a_f$ | $6$ | mm | Default |
+| Longitudinal compressive stress in the column at the joint, relative to f\_y/γ\_M1 | $\eta_S$ | $1$ |  | Default |
+| Tensile strength of the weld metal | $f_{uE}$ | $510$ | N/mm² | Default |
+| Degree of compliance Fillet weld at the flange – GZT | $\alpha_{Ff,\text{GZT}}$ | $1.97$ |  | calculated |
+| Degree of compliance Bending in the joint – GZT | $\alpha_{M,\text{GZT}}$ | $1.52$ |  | calculated |
+| Degree of compliance Web panel in the column – GZT | $\alpha_{VKn,\text{GZT}}$ | $1.70$ |  | calculated |
+| Degree of compliance Fillet weld at the web – GZT | $\alpha_{Fw,\text{GZT}}$ | $1.14$ |  | calculated |
 | Spacing between them, parallel to the grain | $a_1$ | $85$ | mm | Default |
 | Spacing of the rows perpendicular to the grain | $a_2$ | $50$ | mm | Default |
 | From the foremost dowels to the end grain | $a_3$ | $85$ | mm | Default |

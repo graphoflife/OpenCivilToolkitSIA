@@ -6,7 +6,7 @@
  *     Verbindung Bezeichnung und Beschreibung
  *     Eingaben   je eine Kachel: was verbunden wird und wie, die Kacheln der
  *                gewählten Art (vb_fahnenblech.js, vb_stirnplatte.js,
- *                vb_knotenblech.js, vb_holzbleche.js, vb_druck.js,
+ *                vb_knotenblech.js, vb_rahmenknoten.js, vb_holzbleche.js, vb_druck.js,
  *                vb_stuetzenfuss.js, vb_holz_beton.js, vb_fuge.js), die Kombinationen von Hand und
  *                die aus einem Balkensystem (vb_aus_system.js)
  *
@@ -43,6 +43,7 @@ import {
 } from './vb_holz_beton.js';
 import { knotenblechKacheln, knotenblechKurztext } from './vb_knotenblech.js';
 import { hilfeVon } from './vb_maske.js';
+import { rahmenknotenKacheln, rahmenknotenKurztext } from './vb_rahmenknoten.js';
 import { stirnplatteKacheln, stirnplatteKurztext } from './vb_stirnplatte.js';
 import {
   einspannungKacheln, einspannungKurztext, stuetzenfussKacheln, stuetzenfussKurztext,
@@ -56,6 +57,7 @@ const ARTEN = {
   stirnplatte: { kurztext: stirnplatteKurztext, kacheln: stirnplatteKacheln },
   winkelanschluss: { kurztext: winkelanschlussKurztext, kacheln: winkelanschlussKacheln },
   knotenblech: { kurztext: knotenblechKurztext, kacheln: knotenblechKacheln },
+  rahmenknoten: { kurztext: rahmenknotenKurztext, kacheln: rahmenknotenKacheln },
   schlitzblech: { kurztext: schlitzblechKurztext, kacheln: schlitzblechKacheln },
   aussenbleche: { kurztext: aussenblecheKurztext, kacheln: aussenblecheKacheln },
   laschenstoss: { kurztext: laschenstossKurztext, kacheln: laschenstossKacheln },

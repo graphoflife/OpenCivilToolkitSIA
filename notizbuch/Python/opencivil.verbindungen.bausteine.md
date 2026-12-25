@@ -1,5 +1,5 @@
 ---
-erzeugt: ef5cde0e3c7f
+erzeugt: 148cf5df057e
 art: modul
 tags: [modul]
 ---
@@ -396,9 +396,11 @@ Wie die Stifte im Holz stehen, sonst die Schrauben der ersten Gruppe.
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.knoten]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]

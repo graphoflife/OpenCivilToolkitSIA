@@ -617,4 +617,10 @@ SAETZE: Dict[str, str] = {
         "Sotto [Schwelle:il], [Mörtel:sg] e [Beton:sg] portano {N} nella striscia.",
     "Die Anker sind nur angedeutet: ihre Form steht im Datenblatt.":
         "[Verankerung:I] sono solo accennati: la loro forma è nella scheda tecnica.",
+    (
+        "Am meisten bekommt ein Flansch des Trägers in «{name}»: {H}. Im Schubfeld der Stütze "
+        "wirkt dann {V}."):
+        (
+            "[Flansch:Un] [Träger:del] riceve di più in «{name}»: {H}. [Schubfeld:Nel] "
+            "[Stütze:del] agisce allora {V}."),
 }

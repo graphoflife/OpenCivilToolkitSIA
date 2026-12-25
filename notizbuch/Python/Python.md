@@ -1,5 +1,5 @@
 ---
-erzeugt: c6553c373bbc
+erzeugt: a2d5b0fc0e54
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -418,6 +418,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.verbindung_fuss]] – der Fuss einer Stahlstütze auf Beton, wie die Oberfläche ihn beschreibt.
     - [[opencivil.projekt.verbindung_holz]] – die Verbindungen im Holz, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.verbindung_holz_beton]] – ein Holz auf Beton, wie die Oberfläche es beschreibt.
+    - [[opencivil.projekt.verbindung_stahl]] – biegesteife Stahlverbindungen, wie die Oberfläche sie beschreibt.
 - [[opencivil.querschnitt]] – die Querschnitte: die Platte und der gezeichnete.
     - [[opencivil.querschnitt.abtrennen]] – was ein Schnitt vom Querschnitt abtrennt.
     - [[opencivil.querschnitt.analyse]] – der gezeichnete Querschnitt als Bauteil im Rechenwerk.
@@ -525,6 +526,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.kreuz_bild]] – Ansicht und Schnitt zweier gekreuzter Hölzer.
       - [[opencivil.verbindungen.arten.laschenstoss]] – zwei Hölzer, mit Laschen aus Holz gestossen.
       - [[opencivil.verbindungen.arten.mit_bolzen]] – was die Verbindungen mit Bolzen im Holz teilen.
+      - [[opencivil.verbindungen.arten.rahmenknoten]] – ein Träger, biegesteif an den Flansch einer Stütze geschweisst.
+      - [[opencivil.verbindungen.arten.rahmenknoten_bild]] – Ansicht und Schnitt eines geschweissten Rahmenknotens.
       - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
       - [[opencivil.verbindungen.arten.schwelle]] – eine Stütze aus Holz steht auf einer Schwelle.
       - [[opencivil.verbindungen.arten.schwellebeton]] – eine Schwelle aus Holz auf Beton.
@@ -545,11 +548,13 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.gruppe]] – ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.
     - [[opencivil.verbindungen.hilfe]] – die Hilfe je Kapitel der Maske einer Verbindung.
     - [[opencivil.verbindungen.holzfuss]] – woraus ein Holz auf Beton für seine Nachweise besteht.
+    - [[opencivil.verbindungen.knoten]] – woraus ein geschweisster Rahmenknoten für seine Nachweise besteht.
   - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
       - [[opencivil.verbindungen.mittel.anker]] – Anker im Beton, die eine Fussplatte auf Zug halten.
       - [[opencivil.verbindungen.mittel.holz_an_holz]] – Stifte, die nur durch Holz gehen (SIA 265:2012).
       - [[opencivil.verbindungen.mittel.kehlnaht]] – was eine Kehlnaht trägt.
       - [[opencivil.verbindungen.mittel.kerbe]] – ein Träger aus Holz, am Auflager ausgeklinkt.
+      - [[opencivil.verbindungen.mittel.krafteinleitung]] – eine Kraft, die durch einen Flansch in den Steg geht.
       - [[opencivil.verbindungen.mittel.querdruck]] – was Holz quer zur Faser und an seiner Stirn drücken darf.
       - [[opencivil.verbindungen.mittel.schraube]] – Schrauben im Stahlbau: Tabellen und Widerstände.
       - [[opencivil.verbindungen.mittel.stabduebel]] – Stabdübel und Bolzen im Holz.
@@ -562,6 +567,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.nachweise_fuss]] – die Nachweise am Fuss einer Stahlstütze auf Beton.
     - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).
     - [[opencivil.verbindungen.nachweise_holzfuss]] – die Nachweise für ein Holz auf Beton (SIA 265:2012, SIA 262:2025).
+    - [[opencivil.verbindungen.nachweise_knoten]] – die Nachweise eines geschweissten Rahmenknotens (SIA 263:2013, 6.6).
     - [[opencivil.verbindungen.nachweise_versatz]] – die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).
     - [[opencivil.verbindungen.uebersicht]] – was über der Nachweistabelle einer Verbindung steht.
     - [[opencivil.verbindungen.zeichnung]] – woraus das Bild einer Verbindung besteht.

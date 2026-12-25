@@ -123,6 +123,14 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       nervurée», «barra nervata»; Hebelkräfte “prying forces”, «effet de
       levier», «effetto leva».
 
+- [ ] **Übersetzungen des Rahmenknotens gegenlesen** (2026-12-25): Rahmenknoten
+      ist “frame joint”, «nœud de cadre», «nodo di telaio»; Schubfeld “web
+      panel”, «panneau d’âme», «pannello d’anima»; Stegblech “supplementary web
+      plate” (amerikanisch “doubler plate”), «doublure d’âme», «piatto di
+      rinforzo dell’anima». Die Rippe einer Stütze heisst hier “stiffener”,
+      «raidisseur», «irrigidimento», damit sie nicht mit der Rippe einer Decke
+      verwechselt wird. Alle stehen im [[Lexikon]] als unsicher.
+
 - [ ] **Übersetzungen des Schlitzblechs gegenlesen** (2026-12-23): Stabdübel
       ist “dowel”, «broche», «spinotto»; Schlitzblech “slotted-in plate”,
       «tôle insérée», «lamiera interna» (möglich auch «plaque en âme» und

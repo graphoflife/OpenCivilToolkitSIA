@@ -1,5 +1,5 @@
 {
-  "datenfassung": 33,
+  "datenfassung": 34,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2744,6 +2744,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -3139,6 +3156,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -3536,6 +3570,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -3931,6 +3982,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -4328,6 +4396,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -4718,6 +4803,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -5115,6 +5217,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -5510,6 +5629,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -5907,6 +6043,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -6302,6 +6455,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -6699,6 +6869,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -7095,6 +7282,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -7490,6 +7694,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -19146,6 +19367,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -19550,6 +19788,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -19945,6 +20200,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -20342,6 +20614,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -20738,6 +21027,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -21133,6 +21439,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -21538,6 +21861,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -21942,6 +22282,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -22337,6 +22694,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -22734,6 +23108,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -23129,6 +23520,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -23526,6 +23934,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -23921,6 +24346,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -24326,6 +24768,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -24722,6 +25181,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -25117,6 +25593,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -25522,6 +26015,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -25917,6 +26427,23 @@
               "e_1": 30.0,
               "e_K": 30.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -26314,6 +26841,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -26709,6 +27253,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -27106,6 +27667,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 140.0,
             "h": 260.0,
@@ -27501,6 +28079,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 140.0,
@@ -27898,6 +28493,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 140.0,
             "h": 400.0,
@@ -28293,6 +28905,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 240.0,
@@ -28698,6 +29327,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 200.0,
             "h": 240.0,
@@ -29093,6 +29739,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -29490,6 +30153,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -29885,6 +30565,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -30282,6 +30979,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -30677,6 +31391,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -31074,6 +31805,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -31469,6 +32217,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -31866,6 +32631,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -32261,6 +33043,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -32658,6 +33457,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -33054,6 +33870,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -33449,6 +34282,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -33854,6 +34704,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -34249,6 +35116,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -34646,6 +35530,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -35042,6 +35943,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -35437,6 +36355,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -35842,6 +36777,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -36237,6 +37189,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,
@@ -36634,6 +37603,23 @@
               "e_K": 40.0
             }
           },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -37029,6 +38015,23 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rahmenknoten": {
+            "stuetzenende": "durch",
+            "flanschnaht": "kehlnaht",
+            "rippen": "keine",
+            "verstaerkung": "keine",
+            "a_f": 6.0,
+            "a": 4.0,
+            "f_uE": 510.0,
+            "c_o": 20.0,
+            "eta_S": 1.0,
+            "t_R": 10.0,
+            "b_R": 90.0,
+            "a_R": 5.0,
+            "t_S": 8.0,
+            "b_S": 130.0,
+            "a_S": 5.0
           },
           "schlitzblech": {
             "b": 160.0,

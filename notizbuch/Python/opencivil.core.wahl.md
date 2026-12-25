@@ -1,5 +1,5 @@
 ---
-erzeugt: 5fdebfae21a0
+erzeugt: 213cc605ef31
 art: modul
 tags: [modul]
 ---
@@ -141,6 +141,7 @@ einmal.
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]

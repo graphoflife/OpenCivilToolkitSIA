@@ -13,7 +13,7 @@ SAETZE: Dict[str, str] = {
     "Querschnitt: ungerissen bis zum Riss, darüber gerissen (ohne Zugversteifung)":
         (
             "[Querschnitt:Sg]: non fessurata fino alla [Riss:sg], fessurata oltre (senza "
-            "irrigidimento a trazione)"),
+            "[Steife:sg] a trazione)"),
     "Spannung σ [N/mm²]": "[Spannung:Sg] σ [N/mm²]",
     "Zug im {werkstoff}": "Trazione in {werkstoff}",
     "immer gerissen, ohne f_ct (II)": "sempre fessurata, senza f_ct (II)",

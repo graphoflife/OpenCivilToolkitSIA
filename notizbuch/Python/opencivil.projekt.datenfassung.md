@@ -1,5 +1,5 @@
 ---
-erzeugt: ce24a278a4b2
+erzeugt: a9e613f508f8
 art: modul
 tags: [modul]
 ---
@@ -452,6 +452,15 @@ def holz_auf_beton(roh: Any) -> Tuple[Any, List[str]]
 
 Der Uebergang zu Holzstuetze und Schwelle auf Beton (2026-12-25): eine
 Verbindung hat einen Teil fuer jede mehr, die einer alten Datei fehlen.
+
+### rahmenknoten
+
+```python
+def rahmenknoten(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum geschweissten Rahmenknoten (2026-12-25): eine Verbindung
+hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung
 

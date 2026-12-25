@@ -2806,4 +2806,311 @@ SAETZE: Dict[str, str] = {
             "tout en bas, [Holz:le] se mouille facilement : humide, il porte moins. Une couche qui"
             " arrête l’eau venant [Beton:du] en fait toujours partie"),
     "Bewehrungs­anschluss": "Liaison par [Anschlussbewehrung:sg]",
+    "Abminderung nach der Knickspannungskurve c": "Réduction selon la courbe de [Knicken:sg] c",
+    "Am Flansch": "À [Flansch:le]",
+    "Am Flansch der Stütze, je Länge in vier Nähten":
+        "Sur [Flansch:le] [Stütze:du], par longueur dans quatre [Naht:pl]",
+    "Am Steg": "À [Steg:le]",
+    "Am Steg der Stütze, je Länge in vier Nähten":
+        "Sur [Steg:le] [Stütze:du], par longueur dans quatre [Naht:pl]",
+    "Am oberen Flansch des Trägers": "À [Flansch:le] supérieure [Träger:du]",
+    "Am unteren Flansch des Trägers": "À [Flansch:le] inférieure [Träger:du]",
+    "An jedem Flansch des Trägers": "À chaque [Flansch:sg] [Träger:du]",
+    "Auf Druck überträgt der Flansch": "En compression, [Flansch:le] transmet",
+    "Auf Zug überträgt der Flansch": "En traction, [Flansch:le] transmet",
+    "Auf beiden Seiten des Stegs": "Des deux côtés [Steg:du]",
+    "Auf beiden Seiten jeder Rippe, an den Flanschen und am Steg":
+        "Des deux côtés de chaque [Steife:sg], sur [Flansch:les] et sur [Steg:le]",
+    "Aussen und innen am Flansch, je eine Kehlnaht":
+        "[Kehlnaht:Un] à l’extérieur et une à l’intérieur [Flansch:du]",
+    "Aussen und innen an jedem Flansch": "À l’extérieur et à l’intérieur de chaque [Flansch:sg]",
+    "Beide Flansche tragen gleich viel.": "Les deux [Flansch:pl] portent autant l’une que l’autre.",
+    "Beidseits des Stegs, auf der Höhe beider Flansche des Trägers":
+        "Des deux côtés [Steg:du], à la hauteur des deux [Flansch:pl] [Träger:du]",
+    "Beiwert für die Druckspannung in der Stütze":
+        "Coefficient pour [Spannung:le] de compression dans [Stütze:le]",
+    "Beiwert für die Länge, auf der die Kraft angreift":
+        "Coefficient pour la longueur sur laquelle la force agit",
+    "Beiwert für die Schlankheit des Flanschs": "Coefficient pour [Schlankheit:le] [Flansch:du]",
+    "Beiwert für die Schlankheit des Stegs": "Coefficient pour [Schlankheit:le] [Steg:du]",
+    "Biegewiderstand des Knotens": "[Biegewiderstand:Sg] [Knoten:du]",
+    "Breite einer Rippe, ab dem Steg der Stütze":
+        "Largeur d’[Steife:un], à partir [Steg:du] [Stütze:du]",
+    "Breite eines Stegblechs, quer zur Stütze": "Largeur d’[Stegblech:un], en travers [Stütze:du]",
+    "Breite, auf der der Flansch des Trägers mitträgt":
+        "Largeur sur laquelle [Flansch:le] [Träger:du] participe",
+    "Breite, auf der der Flansch des Trägers mitträgt, von den Rippen gehalten":
+        "Largeur sur laquelle [Flansch:le] [Träger:du] participe, tenue par [Steife:les]",
+    "Breite, auf der der Steg der Stütze mitträgt":
+        "Largeur sur laquelle [Steg:le] [Stütze:du] participe",
+    "Breite, auf der der Steg der Stütze mitträgt, bis zu ihrem Ende":
+        "Largeur sur laquelle [Steg:le] [Stütze:du] participe, jusqu’à son extrémité",
+    (
+        "Das Moment geht als Kräftepaar durch die Flansche, dazu trägt der Steg elastisch mit. "
+        "Eine Normalkraft geht je zur Hälfte durch die Flansche, die Querkraft durch den Steg."):
+        (
+            "[Moment:Le] passe par [Flansch:les] sous forme de couple, et [Steg:le] y contribue "
+            "élastiquement. La moitié d’[Normalkraft:un] passe par chaque [Flansch:sg], "
+            "[Querkraft:le] par [Steg:le]."),
+    "Der Flansch des Trägers, bis er fliesst":
+        "[Flansch:Le] [Träger:du], jusqu’à ce qu’elle plastifie",
+    "Der Steg der Stütze nimmt die Kräfte der Flansche allein":
+        "[Steg:Le] [Stütze:du] reprend seule les forces [Flansch:des]",
+    "Der Steg der Stütze trägt den Schub allein": "[Steg:Le] [Stütze:du] porte seule [Schub:le]",
+    "Der Steg der Stütze und die beiden Rippen, bis sie fliessen":
+        "[Steg:Le] [Stütze:du] et les deux [Steife:pl], jusqu’à ce qu’ils plastifient",
+    "Der Steg der Stütze, bis er ausweicht": "[Steg:Le] [Stütze:du], jusqu’à ce qu’elle se dérobe",
+    "Der Steg der Stütze, bis er fliesst": "[Steg:Le] [Stütze:du], jusqu’à ce qu’elle plastifie",
+    "Der schwächere der beiden Flansche": "La plus faible des deux [Flansch:pl]",
+    "Dicke der Kehlnaht um ein Stegblech": "Épaisseur [Kehlnaht:du] autour d’[Stegblech:un]",
+    "Dicke der Kehlnähte am Steg des Trägers": "Épaisseur [Kehlnaht:des] sur [Steg:le] [Träger:du]",
+    "Dicke der Kehlnähte an den Flanschen des Trägers":
+        "Épaisseur [Kehlnaht:des] sur [Flansch:les] [Träger:du]",
+    "Dicke der Kehlnähte an den Rippen": "Épaisseur [Kehlnaht:des] sur [Steife:les]",
+    "Dicke der Rippen": "Épaisseur [Steife:des]",
+    "Dicke eines Stegblechs": "Épaisseur d’[Stegblech:un]",
+    "Die Hälfte der Normalkraft in jedem Flansch":
+        "La moitié [Normalkraft:du] dans chaque [Flansch:sg]",
+    (
+        "Die Querkraft der Stütze entlastet das Schubfeld in der Regel. Sie ist hier nicht "
+        "abgezogen."):
+        "[Querkraft:Le] [Stütze:du] soulage en général [Schubfeld:le]. Il n’est pas déduit ici.",
+    (
+        "Die Rippen gehen von Flansch zu Flansch, und ihre Ecken sind bei der Ausrundung der "
+        "Stütze ausgespart."):
+        (
+            "[Steife:Les] vont d’une [Flansch:sg] à l’autre, et leurs coins sont grugés au congé "
+            "[Stütze:du]."),
+    "Die Rippen mit dem Streifen, bis sie knicken":
+        "[Steife:Les] avec la bande, jusqu’à ce qu’ils flambent",
+    "Die Stütze geht über und unter dem Träger weiter":
+        "[Stütze:Le] continue au-dessus et au-dessous [Träger:du]",
+    "Druckspannung in der Stütze": "[Spannung:Sg] de compression dans [Stütze:le]",
+    "Durchgeschweisst": "Pleine pénétration",
+    "Ein Blech auf einer Seite des Stegs": "Une [Blech:sg] d’un côté [Steg:du]",
+    "Ein Stegblech": "Une [Stegblech:sg]",
+    "Fläche der Rippen mit diesem Streifen": "Aire [Steife:des] avec cette bande",
+    "Je ein Blech auf beiden Seiten des Stegs": "Une [Blech:sg] de chaque côté [Steg:du]",
+    "Kehlnaht am Flansch": "[Kehlnaht:Sg] sur [Flansch:le]",
+    "Kehlnaht am Steg": "[Kehlnaht:Sg] sur [Steg:le]",
+    "Kehlnähte": "[Kehlnaht:Pl]",
+    "Knicklänge der Rippen": "[Knicklänge:Sg] [Steife:des]",
+    "Kraft im Flansch [kN]": "Force dans [Flansch:le] [kN]",
+    "Kraft im Flansch gegen Widerstand": "Force dans [Flansch:le] contre [Widerstand:sg]",
+    "Kraft im stärker belasteten Flansch": "Force dans [Flansch:le] la plus sollicitée",
+    "Kraft je Länge in den Nähten": "Force par longueur dans [Naht:les]",
+    "Länge der beiden Nähte, aussen und innen am Flansch":
+        "Longueur des deux [Naht:pl], à l’extérieur et à l’intérieur [Flansch:du]",
+    "Längsdruckspannung in der Stütze am Knoten, bezogen auf f_y/γ_M1":
+        (
+            "[Spannung:Sg] longitudinale de compression dans [Stütze:le] [Knoten:au], rapportée à "
+            "f_y/γ_M1"),
+    "Massgebend ist der gedrückte Flansch.": "[Flansch:Le] comprimée est déterminante.",
+    "Massgebend ist der gezogene Flansch.": "[Flansch:Le] tendue est déterminante.",
+    "Mit Rippen": "Avec [Steife:pl]",
+    "Naht der Stegbleche": "[Naht:Sg] [Stegblech:des]",
+    "Nähte am Träger": "[Naht:Pl] sur [Träger:le]",
+    "Nähte der Rippen": "[Naht:Pl] [Steife:des]",
+    "Ob die Flansche von Träger und Stütze seitlich gehalten sind.":
+        "Si [Flansch:les] [Träger:du] et [Stütze:du] sont tenues latéralement.",
+    "Ohne Rippen": "Sans [Steife:pl]",
+    "Ohne Stegblech": "Sans [Stegblech:sg]",
+    "Rings um das Blech": "Tout autour [Blech:du]",
+    "Rippen|knoten": "[Steife:Pl]",
+    "Schon die Normalkraft allein ist zu viel.": "[Normalkraft:Le] seul est déjà trop grand.",
+    "Schub gegen Schubwiderstand": "[Schub:Sg] contre [Widerstand:sg]",
+    "Schub im Schubfeld [kN]": "[Schub:Sg] dans [Schubfeld:le] [kN]",
+    "Schub im Schubfeld, ohne die Querkraft der Stütze":
+        "[Schub:Sg] dans [Schubfeld:le], sans [Querkraft:le] [Stütze:du]",
+    "Schub in einem Stegblech": "[Schub:Sg] dans [Stegblech:un]",
+    "Schubfeld in der Stütze": "[Schubfeld:Sg] [Stütze:du]",
+    "Schubfeld mit Verstärkung": "[Schubfeld:Sg] avec renfort",
+    "Schubfläche der Stütze": "Aire de [Schub:sg] [Stütze:du]",
+    "Stegblech": "[Stegblech:Sg]",
+    "Stegbleche": "[Stegblech:Pl]",
+    "Streifen des Stegs, der mit den Rippen knickt": "Bande [Steg:du] qui flambe avec [Steife:les]",
+    "Stütze am Knoten": "[Stütze:Sg] [Knoten:au]",
+    "Stütze endet": "[Stütze:Sg] arrêtée",
+    "Stütze läuft durch": "[Stütze:Sg] continue",
+    "Träger und Stütze selbst, auch das Moment, das die Stütze aus dem Träger bekommt.":
+        (
+            "[Träger:Le] et [Stütze:le] elles-mêmes, y compris [Moment:le] que [Stütze:le] reçoit "
+            "[Träger:du]."),
+    "Trägheitsradius quer zum Steg": "Rayon de giration perpendiculairement à [Steg:le]",
+    "Unter der Normalkraft allein.": "Sous [Normalkraft:le] seul.",
+    "Was der Steg der Stütze im Schubfeld trägt":
+        "Ce que [Steg:le] [Stütze:du] porte dans [Schubfeld:le]",
+    "Was der Steg des Trägers vom Moment trägt": "Ce que [Steg:le] [Träger:du] porte [Moment:du]",
+    "Was der gedrückte Flansch für das Moment behält":
+        "Ce qui reste à [Flansch:le] comprimée pour [Moment:le]",
+    "Was der gezogene Flansch für das Moment behält":
+        "Ce qui reste à [Flansch:le] tendue pour [Moment:le]",
+    "Was die Stegbleche dazu tragen": "Ce que [Stegblech:les] ajoutent",
+    "Was die beiden Rippen davon nehmen": "Ce que les deux [Steife:pl] en reprennent",
+    "Was sie nicht tun": "Ce qu’ils ne font pas",
+    "Zwischen den Achsen der Flansche des Trägers": "Entre [Achse:les] [Flansch:des] [Träger:du]",
+    "am Flansch der Stütze": "sur [Flansch:le] [Stütze:du]",
+    "am Steg der Stütze": "sur [Steg:le] [Stütze:du]",
+    "das Moment, positiv mit Zug unten. In einem Rahmen ist es unter Eigengewicht meist negativ":
+        (
+            "[Moment:le], positif avec traction en bas. Dans [Rahmen:un], il est le plus souvent "
+            "négatif sous [Eigengewicht:sg]"),
+    "das Schubfeld verstärken sie nicht": "ils ne renforcent pas [Schubfeld:le]",
+    (
+        "der Steg der Stütze zwischen den Flanschen des Trägers. Das ganze Moment geht dort als "
+        "Schub durch, auf nur einer Trägerhöhe"):
+        (
+            "[Steg:le] [Stütze:du] entre [Flansch:les] [Träger:du]. [Moment:Le] entier y passe "
+            "sous forme de [Schub:sg], sur la seule hauteur [Träger:du]"),
+    "die Normalkraft im Träger, Zug ist positiv":
+        "[Normalkraft:le] dans [Träger:le], la traction est positive",
+    "diese Naht trägt die Querkraft und den Teil des Moments, der durch den Steg geht":
+        "cette [Naht:sg] porte [Querkraft:le] et la part [Moment:du] qui passe par [Steg:le]",
+    (
+        "ein I-Profil mit eigenem Stahl. Der Träger ist an ihren Flansch geschweisst, nicht an "
+        "ihren Steg"):
+        (
+            "un [Profil:sg] en I avec son propre acier. [Träger:Le] est soudée à son [Flansch:sg],"
+            " non à son [Steg:sg]"),
+    "je Kombination die Bemessungswerte an der Fläche der Stütze, nicht in ihrer Achse":
+        "par combinaison, [Bemessungswert:les] à la face [Stütze:du], non dans son [Achse:sg]",
+    (
+        "sie bringen die Kraft der Flansche in den Steg der Stütze. Ohne sie ist oft er die "
+        "Schwachstelle, vor allem bei einer HEA"):
+        (
+            "ils conduisent la force [Flansch:des] dans [Steg:le] [Stütze:du]. Sans eux, c’est "
+            "souvent elle le point faible, surtout pour un HEA"),
+    (
+        "wie stark der Flansch der Stütze am Knoten gedrückt ist, von 0 bis 1. Viel Druck lässt "
+        "ihren Steg früher ausweichen. Mit Rippen spielt die Zahl keine Rolle"):
+        (
+            "à quel point [Flansch:le] [Stütze:du] est comprimée [Knoten:au], de 0 à 1. Une forte "
+            "compression fait céder son [Steg:sg] plus tôt. Avec des [Steife:pl], ce nombre ne "
+            "joue aucun rôle"),
+    (
+        "{traeger}, biegesteif an den Flansch einer Stütze {stuetze} geschweisst. N, V und M "
+        "gelten an der Fläche der Stütze."):
+        (
+            "{traeger}, soudée rigidement à [Flansch:le] d’[Stütze:un] {stuetze}. N, V et M valent"
+            " à la face [Stütze:du]."),
+    "Überstand oben": "Dépassement en haut",
+    "Üblich etwa so dick wie der Flansch des Trägers":
+        "D’usage environ aussi épais que [Flansch:le] [Träger:du]",
+    "üblich etwa so breit wie der Träger und so dick wie sein Flansch":
+        "d’usage environ aussi larges que [Träger:le] et aussi épais que son [Flansch:sg]",
+    "Am Ende der Stütze gilt ein Teil: halb am Rand, ganz ab ihrer halben Höhe":
+        (
+            "À l’extrémité [Stütze:du], seule une partie compte : la moitié tout au bout, le tout "
+            "à partir de la moitié de sa hauteur"),
+    (
+        "Am Flansch zum Träger hin, aus N und M der Stütze; 1 liegt immer auf der sicheren Seite, "
+        "unter 0.5 ändert sich nichts mehr"):
+        (
+            "Dans [Flansch:le] du côté [Träger:du], due à N et M [Stütze:du] ; 1 est toujours du "
+            "côté de la sécurité, au-dessous de 0.5 rien ne change plus"),
+    (
+        "Biegesteif: Flansche und Steg des Trägers an den Flansch einer Stütze geschweisst, mit "
+        "oder ohne Rippen, für Moment, Querkraft und Normalkraft"):
+        (
+            "Rigide : [Flansch:pl] et [Steg:sg] [Träger:du] soudées à [Flansch:le] d’[Stütze:un], "
+            "avec ou sans [Steife:pl], pour [Moment:sg], [Querkraft:sg] et [Normalkraft:sg]"),
+    "Biegung im Knoten": "[Biegung:Sg] dans [Knoten:le]",
+    (
+        "Das Stegblech ist so dünn, dass es unter Schub beulen kann: t_S muss mindestens {ab:.1f} "
+        "mm sein."):
+        (
+            "[Stegblech:Le] est si mince qu’elle peut voiler sous [Schub:sg] : t_S doit être d’au "
+            "moins {ab:.1f} mm."),
+    (
+        "Das Stegblech passt nicht zwischen die Ausrundungen der {profil}: b_S darf höchstens "
+        "{bis:.0f} mm sein."):
+        (
+            "[Stegblech:Le] ne tient pas entre les congés du {profil} : b_S peut être d’au plus "
+            "{bis:.0f} mm."),
+    (
+        "Die Flansche sind durchgeschweisst: die Naht trägt so viel wie der schwächere Teil und "
+        "braucht keinen eigenen Nachweis."):
+        (
+            "[Flansch:Les] sont soudées à pleine pénétration : [Naht:le] porte autant que la "
+            "partie la plus faible et ne demande [Nachweis:aucun] propre."),
+    (
+        "Die Naht trägt V und den Teil des Moments, der durch den Steg geht: {M_w:.1f} kNm von "
+        "{M:.1f} kNm."):
+        (
+            "[Naht:Le] porte V et la part [Moment:du] qui passe par [Steg:le] : {M_w:.1f} kNm sur "
+            "{M:.1f} kNm."),
+    (
+        "Die Rippen sind schmaler als die Ausrundung der {profil}: b_R muss mehr als {ab:.0f} mm "
+        "sein."):
+        (
+            "[Steife:Les] sont plus étroits que le congé du {profil} : b_R doit être supérieur à "
+            "{ab:.0f} mm."),
+    "Die Rippen sind so schlank, dass sie örtlich beulen: t_R muss mindestens {ab:.1f} mm sein.":
+        (
+            "[Steife:Les] sont si élancés qu’ils voilent localement : t_R doit être d’au moins "
+            "{ab:.1f} mm."),
+    (
+        "Die Rippen stehen über den Flansch der {profil} hinaus: b_R darf höchstens {bis:.0f} mm "
+        "sein."):
+        "[Steife:Les] dépassent [Flansch:le] du {profil} : b_R peut être d’au plus {bis:.0f} mm.",
+    (
+        "Ein zweiter Träger auf der anderen Seite der Stütze: das Schubfeld bekommt dann beide "
+        "Momente, je nach ihrer Richtung zusammen oder gegeneinander."):
+        (
+            "Une seconde [Träger:sg] de l’autre côté [Stütze:du] : [Schubfeld:le] reçoit alors les"
+            " deux [Moment:pl], qui s’ajoutent ou se compensent selon leur sens."),
+    "Eine Rahmenecke: die Stütze hört über dem Träger auf":
+        "[Ecke:Un] [Rahmen:de] : [Stütze:le] s’arrête au-dessus [Träger:du]",
+    "Eine auf jeder Seite des Stegs; ihre Ecken sind bei der Ausrundung ausgespart":
+        "Un de chaque côté [Steg:du] ; leurs coins sont grugés au congé",
+    "Kraft je Länge auf jedem Rand des Blechs": "Force par longueur sur chaque côté [Blech:du]",
+    "Schnitt über dem Träger": "[Schnitt:Sg] au-dessus [Träger:du]",
+    (
+        "Schubfeld und Steg der Stütze sind zugleich über die Hälfte ausgenützt. Wie sich beides "
+        "am selben Ort beeinflusst, ist nicht gerechnet: Rippen oder ein Stegblech schaffen "
+        "Abstand."):
+        (
+            "[Schubfeld:Le] et [Steg:le] [Stütze:du] sont tous deux sollicités à plus de la "
+            "moitié. Leur influence mutuelle au même endroit n’est pas calculée : des [Steife:pl] "
+            "ou [Stegblech:un] donnent de la marge."),
+    "So stark wie der Flansch selbst: die Naht braucht keinen eigenen Nachweis":
+        "Aussi forte que [Flansch:le] elle-même : [Naht:le] ne demande [Nachweis:aucun] propre",
+    "Von der Oberkante des Trägers zum Ende der Stütze":
+        "Du dessus [Träger:du] à l’extrémité [Stütze:du]",
+    "Wie weit sich der Knoten verdreht: ganz starr ist er nur mit Rippen und starkem Schubfeld.":
+        (
+            "De combien [Knoten:le] tourne : il n’est tout à fait rigide qu’avec des [Steife:pl] "
+            "et un [Schubfeld:sg] fort."),
+    "Zwischen den Ausrundungen der Stütze; hoch geht es bis über beide Flansche des Trägers":
+        (
+            "Entre les congés [Stütze:du] ; en hauteur, elle dépasse les deux [Flansch:pl] "
+            "[Träger:du]"),
+    (
+        "auf den Steg geschweisst, etwas höher als der Träger. Es macht das Schubfeld stärker; "
+        "gegen das Ausweichen des Stegs zählt es hier nicht"):
+        (
+            "soudée sur [Steg:le], un peu plus haute que [Träger:le]. Elle renforce "
+            "[Schubfeld:le] ; contre l’instabilité [Steg:du], elle ne compte pas ici"),
+    (
+        "die Kraft geht nur auf der Breite durch, auf der die Stütze gegenhält: vor ihrem Steg und"
+        " vor den Rippen"):
+        (
+            "la force ne passe que sur la largeur où [Stütze:le] retient : devant son [Steg:sg] et"
+            " devant [Steife:les]"),
+    "dort trägt ihr Steg am oberen Flansch weniger: ein Überstand hilft":
+        "là, son [Steg:sg] porte moins à [Flansch:le] supérieure : un dépassement aide",
+    (
+        "so stark wie der Flansch selbst, aber teurer. In S235 sind es auch zwei Kehlnähte ab etwa"
+        " der halben Dicke des Flanschs, in festerem Stahl müssen sie dicker sein"):
+        (
+            "aussi forte que [Flansch:le] elle-même, mais plus chère. En S235, deux [Kehlnaht:pl] "
+            "d’environ la moitié de l’épaisseur [Flansch:du] suffisent aussi ; dans un acier plus "
+            "résistant, elles doivent être plus épaisses"),
+    (
+        "Über dem Träger hat die äussere Naht keinen Platz: c_o muss mindestens {ab:.0f} mm sein, "
+        "oder die Flansche sind durchgeschweisst."):
+        (
+            "Au-dessus [Träger:du], il n’y a pas de place pour [Naht:le] extérieure : c_o doit "
+            "être d’au moins {ab:.0f} mm, ou [Flansch:les] doivent être soudées à pleine "
+            "pénétration."),
 }

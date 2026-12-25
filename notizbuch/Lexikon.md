@@ -1,5 +1,5 @@
 ---
-erzeugt: a73fdc9e16d1
+erzeugt: 0daf2b292c97
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-295 Begriffe.
+299 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -221,6 +221,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Querschnittskern · die Querschnittskerne | kern · kerns ? | le noyau central · les noyaux centraux ? | il nocciolo centrale d’inerzia · i noccioli centrali d’inerzia ? |
 | der Querzug · die Querzüge | tension perpendicular to the grain · tensions perpendicular to the grain ? | la traction perpendiculaire au fil · les tractions perpendiculaires au fil ? | la trazione perpendicolare alla fibratura · le trazioni perpendicolari alla fibratura ? |
 | der Rahmen · die Rahmen | frame · frames ? | le cadre · les cadres ? | il telaio · i telai ? |
+| der Rahmenknoten · die Rahmenknoten | frame joint · frame joints ? | le nœud de cadre · les nœuds de cadre ? | il nodo di telaio · i nodi di telaio ? |
 | der Rand · die Ränder | edge · edges ? | le bord · les bords ? | il bordo · i bordi ? |
 | die Raumlast · die Raumlasten | volume load · volume loads ? | la charge volumique · les charges volumiques ? | il carico volumico · i carichi volumici ? |
 | der Reibungswinkel · die Reibungswinkel | angle of internal friction · angles of internal friction ? | l’angle de frottement interne · les angles de frottement interne ? | l’angolo di attrito interno · gli angoli di attrito interno ? |
@@ -242,6 +243,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Schraube · die Schrauben | bolt · bolts ? | le boulon · les boulons ? | il bullone · i bulloni ? |
 | das Schraubenbild · die Schraubenbilder | bolt group · bolt groups ? | le groupe de boulons · les groupes de boulons ? | il gruppo di bulloni · i gruppi di bulloni ? |
 | der Schub · die Schübe | shear ? | le cisaillement · les cisaillement ? | il taglio · i taglio ? |
+| das Schubfeld · die Schubfelder | web panel · web panels ? | le panneau d’âme · les panneaux d’âme ? | il pannello d’anima · i pannelli d’anima ? |
 | der Schubfluss · die Schubflüsse | shear flow · shear flows | le flux de cisaillement · les flux de cisaillement ? | il flusso di taglio · i flussi di taglio ? |
 | die Schubspannung · die Schubspannungen | shear stress · shear stresses ? | la contrainte de cisaillement · les contraintes de cisaillement ? | la tensione tangenziale · le tensioni tangenziali ? |
 | die Schubwand · die Schubwände | shear wall · shear walls ? | la paroi de contreventement · les parois de contreventement ? | la parete di taglio · le pareti di taglio ? |
@@ -266,6 +268,8 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die statische Höhe · die statische Höhen | effective depth · effective depths | la hauteur statique · les hauteurs statiques ? | l’altezza statica · le altezze statiche ? |
 | der Staudruck · die Staudrücke | velocity pressure · velocity pressures ? | la pression dynamique · les pressions dynamiques ? | la pressione dinamica · le pressioni dinamiche ? |
 | der Steg · die Stege | web · webs ? | l’âme · les âmes ? | l’anima · le anime ? |
+| das Stegblech · die Stegbleche | supplementary web plate · supplementary web plates ? | la doublure d’âme · les doublures d’âme ? | il piatto di rinforzo dell’anima · i piatti di rinforzo dell’anima ? |
+| die Steife · die Steifen | stiffener · stiffeners ? | le raidisseur · les raidisseurs ? | l’irrigidimento · gli irrigidimenti ? |
 | die Steifigkeit · die Steifigkeiten | stiffness · stiffnesses | la rigidité · les rigidités | la rigidezza · le rigidezze |
 | die Stirnplatte · die Stirnplatten | end plate · end plates ? | la platine d’about · les platines d’about ? | la piastra di testa · le piastre di testa ? |
 | die Stossfuge · die Stossfugen | perpend joint · perpend joints ? | le joint vertical · les joints verticaux ? | il giunto verticale · i giunti verticali ? |
@@ -768,6 +772,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Rahmen**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Rahmen**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; in Frankreich üblich «portique» (m); Schweizer Quelle nicht gelesen
 - **Rahmen**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
+- **Rahmenknoten**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «beam-to-column joint»
+- **Rahmenknoten**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; in Frankreich «nœud de portique»
+- **Rahmenknoten**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Rand**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Rand**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
 - **Rand**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
@@ -815,6 +822,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Schub**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Schub**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Schub**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Schubfeld**, English: nicht nachgeschlagen, aus dem Fachgebrauch; amerikanisch «panel zone»
+- **Schubfeld**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «panneau de cisaillement»
+- **Schubfeld**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «pannello nodale»
 - **Schubfluss**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Schubfluss**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Schubspannung**, English: nicht nachgeschlagen, aus dem Fachgebrauch
@@ -866,6 +876,12 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Steg**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Steg**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
 - **Steg**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; keine gelesene Quelle, gängiger Fachbegriff
+- **Stegblech**, English: nicht nachgeschlagen, aus dem Fachgebrauch; amerikanisch «doubler plate»
+- **Stegblech**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «plat de renfort d’âme»
+- **Stegblech**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Steife**, English: nicht nachgeschlagen, aus dem Fachgebrauch; die Rippe im Stahlbau
+- **Steife**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; die Rippe im Stahlbau
+- **Steife**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; die Rippe im Stahlbau
 - **Stirnplatte**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Stirnplatte**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «plaque d’about»
 - **Stirnplatte**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «flangia»
@@ -1066,7 +1082,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
 - Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Giebel (en), Giebel (fr), Giebel (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)
-- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Ausklinkung (en), Ausklinkung (fr), Ausklinkung (it), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it)
+- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Ausklinkung (en), Ausklinkung (fr), Ausklinkung (it), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rahmenknoten (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubfeld (en), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stegblech (en), Steife (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990 1.5.1.1): Bauwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990; SIA 260 en: Basis of structural design): Tragwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 5.6.4): Fachwerkmodell (en)
@@ -1187,7 +1203,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - https://www.lausanne.ch/prestations/urbanisme/demande-permis-de-construire.html («plans, coupes et façades»); Wikidata (wbgetentities, Labels/Sitelinks) Q18965: Grundriss (fr)
 - keine Fundstelle gelesen; allgemeiner Fachgebrauch: Annahme (en), Ansicht (en), Ansicht (fr), Ansicht (it), Formelsammlung (fr), Formelsammlung (it), Handrechnung (en), Handrechnung (fr), Handrechnung (it), Herleitung (en), Herleitung (fr), Herleitung (it)
 - keine Fundstelle; nach Eurocode 4 «profiled steel sheeting»: Profilblechstahl (en)
-- keine gelesene Quelle, gängiger Fachbegriff: Achse (fr), Achse (it), Auflager (it), Aussparung (en), Aussparung (fr), Aussparung (it), Bauteil (fr), Bauteil (it), Decke (en), Decke (fr), Durchlaufträger (fr), Durchlaufträger (it), Ecke (fr), Ecke (it), Einspannung (fr), Einspannung (it), Feld (fr), Feld (it), Flansch (fr), Flansch (it), Fundament (fr), Fundament (it), Gelenk (fr), Gelenk (it), Kante (fr), Kante (it), Kern (fr), Kern (it), Knoten (it), Kragarm (it), Öffnung (fr), Öffnung (it), Pfeiler (it), Plattenrand (fr), Plattenrand (it), Querschnitt (fr), Querschnitt (it), Rahmen (it), Rand (fr), Rand (it), Rippe (fr), Rippe (it), Rohr (fr), Rohr (it), Scheibe (en), Scheibe (fr), Scheibe (it), Schubwand (it), Stab (it), Steg (fr), Steg (it)
+- keine gelesene Quelle, gängiger Fachbegriff: Achse (fr), Achse (it), Auflager (it), Aussparung (en), Aussparung (fr), Aussparung (it), Bauteil (fr), Bauteil (it), Decke (en), Decke (fr), Durchlaufträger (fr), Durchlaufträger (it), Ecke (fr), Ecke (it), Einspannung (fr), Einspannung (it), Feld (fr), Feld (it), Flansch (fr), Flansch (it), Fundament (fr), Fundament (it), Gelenk (fr), Gelenk (it), Kante (fr), Kante (it), Kern (fr), Kern (it), Knoten (it), Kragarm (it), Öffnung (fr), Öffnung (it), Pfeiler (it), Plattenrand (fr), Plattenrand (it), Querschnitt (fr), Querschnitt (it), Rahmen (it), Rahmenknoten (fr), Rahmenknoten (it), Rand (fr), Rand (it), Rippe (fr), Rippe (it), Rohr (fr), Rohr (it), Scheibe (en), Scheibe (fr), Scheibe (it), Schubfeld (fr), Schubfeld (it), Schubwand (it), Stab (it), Steg (fr), Steg (it), Stegblech (fr), Stegblech (it), Steife (fr), Steife (it)
 - keine gelesene Quelle, gängiger Fachbegriff (classe d’opera, SIA 261): Bauwerk (it)
 - keine öffentliche Quelle gelesen, übliche Fachsprache: Biegesteifigkeit (it), Druckdiagonale (en), Druckdiagonale (it), Druckzone (fr), Druckzonenhöhe (fr), Druckzonenhöhe (it), Erfüllungsgrad (en), Erfüllungsgrad (it), Fliessdehnung (fr), Fliessdehnung (it), Kipplänge (en), Kipplänge (fr), Kipplänge (it), Mittelwert (fr), Normalkraftwiderstand (it), Querkraftwiderstand (it), Rissmoment (fr), Spannungsblock (fr), Verformungsvermögen (fr), Verformungsvermögen (it), Werkstoffgesetz (en), Werkstoffgesetz (fr), Widerstandsbeiwert (fr), Widerstandsbeiwert (it), Widerstandsmoment (it), Zugfestigkeit (it)
 - keine öffentliche Quelle gelesen, übliche Fachsprache (EN 1997 it): Gleiten (it)

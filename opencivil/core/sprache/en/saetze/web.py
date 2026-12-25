@@ -626,4 +626,10 @@ SAETZE: Dict[str, str] = {
         (
             "Highlighted is the area in compression: beside the [Stütze:sg] it extends at most "
             "{c}. It carries {N}."),
+    (
+        "Am meisten bekommt ein Flansch des Trägers in «{name}»: {H}. Im Schubfeld der Stütze "
+        "wirkt dann {V}."):
+        (
+            "[Flansch:A] of the [Träger:sg] gets the most in “{name}”: {H}. {V} then acts in the "
+            "[Schubfeld:sg] of the [Stütze:sg]."),
 }

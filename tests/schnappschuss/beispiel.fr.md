@@ -1,6 +1,6 @@
 # Beispiel
 
-719 calculs effectués, 890 valeurs déterminées.
+728 calculs effectués, 898 valeurs déterminées.
 
 ## Développement
 
@@ -10389,6 +10389,304 @@ $$
 
 Déterminant : Soulèvement par le vent (le degré de conformité le plus faible).
 
+### Nœud de cadre : Poutre rigidement assemblée à la colonne
+
+**Épaisseur des soudures d’angle sur les ailes de la poutre**
+
+$$
+a_f = 6\,\mathrm{mm}
+$$
+
+**Épaisseur des soudures d’angle sur l’âme de la poutre**
+
+$$
+a_w = 4\,\mathrm{mm}
+$$
+
+**Résistance à la traction du métal d’apport** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte longitudinale de compression dans la colonne au nœud, rapportée à f\_y/γ\_M1** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\eta_S = 1
+$$
+
+#### Forme
+
+IPE 300, soudée rigidement à l’aile d’une colonne HEA 200. N, V et M valent à la face de la colonne.
+
+**Entre les axes des ailes de la poutre**
+
+$$
+z = h_T - t_{f,T} = 300\,\mathrm{mm} - 10.7\,\mathrm{mm} = 289.3\,\mathrm{mm}
+$$
+
+**Ce que l’âme de la poutre porte du moment** *(SIA 263:2013, 6.6.2.3)*
+
+$$
+M_{w,Rd} = \frac{t_{w,T} \cdot \left(z\right)^{2}}{6} \cdot f_{yd} = \frac{7.1\,\mathrm{mm} \cdot \left(289.3\,\mathrm{mm}\right)^{2}}{6} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 33.5\,\mathrm{kNm}
+$$
+
+##### À chaque aile de la poutre
+
+**Largeur sur laquelle l’âme de la colonne participe** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+b_{w} = t_{f,T} + 10 \cdot t_{f,S} = 10.7\,\mathrm{mm} + 10 \cdot 10\,\mathrm{mm} = 110.7\,\mathrm{mm}
+$$
+
+**L’âme de la colonne, jusqu’à ce qu’elle plastifie** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{w,Rd} = b_{w} \cdot t_{w,S} \cdot f_{yd} = 110.7\,\mathrm{mm} \cdot 6.5\,\mathrm{mm} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 243.3\,\mathrm{kN}
+$$
+
+**Largeur sur laquelle l’aile de la poutre participe** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+\begin{aligned}
+  b_{f} &= \min\left[t_{w,S} + 10 \cdot t_{f,S};\ b_T;\ b_{St}\right] \\
+  &= \min\left[6.5\,\mathrm{mm} + 10 \cdot 10\,\mathrm{mm};\ 150\,\mathrm{mm};\ 200\,\mathrm{mm}\right] \\
+  &= 106.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**L’aile de la poutre, jusqu’à ce qu’elle plastifie** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{f,Rd} = b_{f} \cdot t_{f,T} \cdot f_{yd} = 106.5\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 385.3\,\mathrm{kN}
+$$
+
+**Coefficient pour l’élancement de l’aile** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_{f,S}}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{200\,\mathrm{mm} / 2}{5 \cdot 10\,\mathrm{mm}}};\ 1.25\right] = 1.189
+$$
+
+**Coefficient pour l’élancement de l’âme** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_{w,S}}{h_{St} - t_{f,S}}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 6.5\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}}};\ 1\right] = 1.472
+$$
+
+**Coefficient pour la longueur sur laquelle la force agit** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{t_{f,T}}{h_{St} - t_{f,S}};\ 1.5\right] = \min\left[1 + \frac{10.7\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}};\ 1.5\right] = 1.059
+$$
+
+**Coefficient pour la contrainte de compression dans la colonne** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_4 = \min\left[1.5 - \eta_S;\ 1\right] = \min\left[1.5 - 1;\ 1\right] = 0.5
+$$
+
+**L’âme de la colonne, jusqu’à ce qu’elle se dérobe** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+\begin{aligned}
+  F_{D,Rd} &= \frac{0.5 \cdot \left(t_{w,S}\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_{f,S}}{t_{w,S}}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{0.5 \cdot \left(6.5\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10\,\mathrm{mm}}{6.5\,\mathrm{mm}}} \cdot 1.189 \cdot 1.472 \cdot 1.059 \cdot 0.5 \\
+  &= 199.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**En traction, l’aile transmet** *(SIA 263:2013, 6.6.2.4)*
+
+$$
+H_{Z,Rd} = \min\left[F_{w,Rd};\ F_{f,Rd}\right] = \min\left[243.3\,\mathrm{kN};\ 385.3\,\mathrm{kN}\right] = 243.3\,\mathrm{kN}
+$$
+
+**En compression, l’aile transmet** *(SIA 263:2013, 6.6.2.4)*
+
+$$
+\begin{aligned}
+  H_{D,Rd} &= \min\left[F_{w,Rd};\ F_{f,Rd};\ F_{D,Rd}\right] \\
+  &= \min\left[243.3\,\mathrm{kN};\ 385.3\,\mathrm{kN};\ 199.8\,\mathrm{kN}\right] \\
+  &= 199.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Panneau d’âme de la colonne
+
+**Aire de cisaillement de la colonne** *(SIA 263:2013, 5.1.4.1, (41a))*
+
+$$
+A_v = 1808\,\mathrm{mm}^{2}
+$$
+
+**Ce que l’âme de la colonne porte dans le panneau d’âme** *(SIA 263:2013, 6.6.3.3, (89))*
+
+$$
+V_{S,Rd} = \frac{\tau_S \cdot A_v}{\gamma_{M1}} = \frac{205\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1808\,\mathrm{mm}^{2}}{1.05} = 353\,\mathrm{kN}
+$$
+
+> **Hypothèse:** Le moment passe par les ailes sous forme de couple, et l’âme y contribue élastiquement. La moitié d’un effort normal passe par chaque aile, l’effort tranchant par l’âme.
+
+> **Hypothèse:** L’effort tranchant de la colonne soulage en général le panneau d’âme. Il n’est pas déduit ici.
+
+#### Non vérifié
+
+La poutre et la colonne elles-mêmes, y compris le moment que la colonne reçoit de la poutre.
+
+Une seconde poutre de l’autre côté de la colonne : le panneau d’âme reçoit alors les deux moments, qui s’ajoutent ou se compensent selon leur sens.
+
+Si les ailes de la poutre et de la colonne sont tenues latéralement.
+
+De combien le nœud tourne : il n’est tout à fait rigide qu’avec des raidisseurs et un panneau d’âme fort.
+
+Fatigue, séisme et incendie.
+
+> **Remarque:** Le panneau d’âme et l’âme de la colonne sont tous deux sollicités à plus de la moitié. Leur influence mutuelle au même endroit n’est pas calculée : des raidisseurs ou une doublure d’âme donnent de la marge.
+
+### Flexion dans le nœud
+
+#### Flexion dans le nœud – GZT
+
+**La plus faible des deux ailes**
+
+$$
+H_{Rd} = \min\left[H_{Z,Rd};\ H_{D,Rd}\right] = \min\left[243.3\,\mathrm{kN};\ 199.8\,\mathrm{kN}\right] = 199.8\,\mathrm{kN}
+$$
+
+**Résistance à la flexion du nœud** *(SIA 263:2013, 6.6.2.3)*
+
+$$
+M_{Rd} = H_{Rd} \cdot z + M_{w,Rd} = 199.8\,\mathrm{kN} \cdot 289.3\,\mathrm{mm} + 33.5\,\mathrm{kNm} = 91.3\,\mathrm{kNm}
+$$
+
+**Moment face à la résistance à la flexion**
+
+$$
+M_{Ed} = 60\,\mathrm{kNm} \quad \le \quad M_{Rd} = 91.3\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{M,\text{GZT}} = \frac{M_{Rd}}{M_{Ed}} = \frac{91.3\,\mathrm{kNm}}{60\,\mathrm{kNm}} = 1.52 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Panneau d’âme de la colonne
+
+#### Panneau d’âme de la colonne – GZT
+
+**Cisaillement dans le panneau d’âme, sans l’effort tranchant de la colonne** *(par défaut)*
+
+$$
+V_{Kn,Ed} = \frac{M_{Ed}}{z} + \frac{N_{Ed}}{2} = \frac{60\,\mathrm{kNm}}{289.3\,\mathrm{mm}} + \frac{0\,\mathrm{kN}}{2} = 207.4\,\mathrm{kN}
+$$
+
+**Cisaillement contre résistance**
+
+$$
+V_{Kn,Ed} = 207.4\,\mathrm{kN} \quad \le \quad V_{Rd} = 353\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{VKn,\text{GZT}} = \frac{V_{Rd}}{V_{Kn,Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Soudure d’angle sur l’aile
+
+#### Soudure d’angle sur l’aile – GZT
+
+**Force dans l’aile la plus sollicitée** *(SIA 263:2013, 6.6.2.5)*
+
+$$
+H_{Ed} = \frac{M_{Ed} - M_{w,Ed}}{z} + \frac{N_{Ed}}{2} = \frac{60\,\mathrm{kNm} - 22\,\mathrm{kNm}}{289.3\,\mathrm{mm}} + \frac{0\,\mathrm{kN}}{2} = 131.3\,\mathrm{kN}
+$$
+
+**Longueur des deux soudures, à l’extérieur et à l’intérieur de l’aile** *(SIA 263:2013, 6.3.4)*
+
+$$
+l_f = 2 \cdot b_f - t_w - 2 \cdot r = 2 \cdot 106.5\,\mathrm{mm} - 7.1\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} = 176\,\mathrm{mm}
+$$
+
+**Force par longueur dans les soudures**
+
+$$
+q_{f,Ed} = \frac{H_{Ed}}{n \cdot l_f} = \frac{131.3\,\mathrm{kN}}{1 \cdot 176\,\mathrm{mm}} = 747\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée par la gorge** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a_f \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée le long du côté** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a_f \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force par longueur contre résistance de la soudure**
+
+$$
+q_{f,Ed} = 747\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Ff,\text{GZT}} = \frac{F_{w,Rd}}{q_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{747\,\mathrm{N}/\mathrm{mm}} = 1.97 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Soudure d’angle sur l’âme
+
+#### Soudure d’angle sur l’âme – GZT
+
+La soudure porte V et la part du moment qui passe par l’âme : 22.0 kNm sur 60.0 kNm.
+
+**Par soudure au point extrême, due à N et M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{0\,\mathrm{kN}}{2 \cdot 279\,\mathrm{mm}} + \frac{6 \cdot 22.01\,\mathrm{kNm}}{2 \cdot \left(279\,\mathrm{mm}\right)^{2}} = 851\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Par soudure, due à V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{80\,\mathrm{kN}}{2 \cdot 279\,\mathrm{mm}} = 144\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résultante par longueur** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(851\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(144\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 863\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée par la gorge** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a_w \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée le long du côté** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a_w \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force par longueur contre résistance de la soudure**
+
+$$
+F_{Ed} = 863\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{863\,\mathrm{N}/\mathrm{mm}} = 1.14 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -18139,6 +18437,90 @@ $$
 A_{eff} = \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right]
 $$
 
+**Entre les axes des ailes de la poutre**
+
+$$
+z = h_T - t_{f,T}
+$$
+
+**Ce que l’âme de la poutre porte du moment** *(SIA 263:2013, 6.6.2.3)*
+
+$$
+M_{w,Rd} = \frac{t_{w,T} \cdot \left(z\right)^{2}}{6} \cdot f_{yd}
+$$
+
+**Largeur sur laquelle l’âme de la colonne participe** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+b_{w} = t_{f,T} + 10 \cdot t_{f,S}
+$$
+
+**L’âme de la colonne, jusqu’à ce qu’elle plastifie** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{w,Rd} = b_{w} \cdot t_{w,S} \cdot f_{yd}
+$$
+
+**Largeur sur laquelle l’aile de la poutre participe** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+b_{f} = \min\left[t_{w,S} + 10 \cdot t_{f,S};\ b_T;\ b_{St}\right]
+$$
+
+**L’aile de la poutre, jusqu’à ce qu’elle plastifie** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{f,Rd} = b_{f} \cdot t_{f,T} \cdot f_{yd}
+$$
+
+**Coefficient pour l’élancement de l’aile** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_{f,S}}};\ 1.25\right]
+$$
+
+**Coefficient pour l’élancement de l’âme** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_{w,S}}{h_{St} - t_{f,S}}};\ 1\right]
+$$
+
+**Coefficient pour la longueur sur laquelle la force agit** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{t_{f,T}}{h_{St} - t_{f,S}};\ 1.5\right]
+$$
+
+**Coefficient pour la contrainte de compression dans la colonne** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_4 = \min\left[1.5 - \eta_S;\ 1\right]
+$$
+
+**L’âme de la colonne, jusqu’à ce qu’elle se dérobe** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+F_{D,Rd} = \frac{0.5 \cdot \left(t_{w,S}\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_{f,S}}{t_{w,S}}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4
+$$
+
+**En traction, l’aile transmet** *(SIA 263:2013, 6.6.2.4)*
+
+$$
+H_{Z,Rd} = \min\left[F_{w,Rd};\ F_{f,Rd}\right]
+$$
+
+**En compression, l’aile transmet** *(SIA 263:2013, 6.6.2.4)*
+
+$$
+H_{D,Rd} = \min\left[F_{w,Rd};\ F_{f,Rd};\ F_{D,Rd}\right]
+$$
+
+**Ce que l’âme de la colonne porte dans le panneau d’âme** *(SIA 263:2013, 6.6.3.3, (89))*
+
+$$
+V_{S,Rd} = \frac{\tau_S \cdot A_v}{\gamma_{M1}}
+$$
+
 ### Cisaillement des boulons
 
 **Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
@@ -18793,6 +19175,48 @@ $$
 
 $$
 n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}}
+$$
+
+### Flexion dans le nœud
+
+**La plus faible des deux ailes**
+
+$$
+H_{Rd} = \min\left[H_{Z,Rd};\ H_{D,Rd}\right]
+$$
+
+**Résistance à la flexion du nœud** *(SIA 263:2013, 6.6.2.3)*
+
+$$
+M_{Rd} = H_{Rd} \cdot z + M_{w,Rd}
+$$
+
+### Panneau d’âme de la colonne
+
+**Cisaillement dans le panneau d’âme, sans l’effort tranchant de la colonne** *(par défaut)*
+
+$$
+V_{Kn,Ed} = \frac{M_{Ed}}{z} + \frac{N_{Ed}}{2}
+$$
+
+### Soudure d’angle sur l’aile
+
+**Force dans l’aile la plus sollicitée** *(SIA 263:2013, 6.6.2.5)*
+
+$$
+H_{Ed} = \frac{M_{Ed} - M_{w,Ed}}{z} + \frac{N_{Ed}}{2}
+$$
+
+**Longueur des deux soudures, à l’extérieur et à l’intérieur de l’aile** *(SIA 263:2013, 6.3.4)*
+
+$$
+l_f = 2 \cdot b_f - t_w - 2 \cdot r
+$$
+
+**Force par longueur dans les soudures**
+
+$$
+q_{f,Ed} = \frac{H_{Ed}}{n \cdot l_f}
 $$
 
 ### Fondation
@@ -20326,6 +20750,29 @@ $$
 | Compression sur mortier et béton | GZT | $R_{B,d} = 601.5\,\mathrm{kN}$ | $P_{Ed} = 120.0\,\mathrm{kN}$ | $5.01$ |
 | Effort tranchant et soulèvement au bois | Soulèvement par le vent | $1 = 1$ | $n = 0.90$ | $1.11$ |
 
+### Poutre rigidement assemblée à la colonne
+
+**Données de l’assemblage**
+
+$$
+a_f = 6\,\mathrm{mm} \qquad a_w = 4\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ | Force dans l’aile [kN] | Cisaillement dans le panneau d’âme [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $80.0$ | $0.0$ | $-60.0$ | $131.3$ | $207.4$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Flexion dans le nœud | GZT | $M_{Rd} = 91.3\,\mathrm{kNm}$ | $M_{Ed} = 60.0\,\mathrm{kNm}$ | $1.52$ |
+| Panneau d’âme de la colonne | GZT | $V_{Rd} = 353.0\,\mathrm{kN}$ | $V_{Kn,Ed} = 207.4\,\mathrm{kN}$ | $1.70$ |
+| Soudure d’angle sur l’aile | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $q_{f,Ed} = 747\,\mathrm{N}/\mathrm{mm}$ | $1.97$ |
+| Soudure d’angle sur l’âme | GZT | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 863\,\mathrm{N}/\mathrm{mm}$ | $1.14$ |
+
+> **Remarque:** Le panneau d’âme et l’âme de la colonne sont tous deux sollicités à plus de la moitié. Leur influence mutuelle au même endroit n’est pas calculée : des raidisseurs ou une doublure d’âme donnent de la marge.
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -21342,6 +21789,14 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité Effort tranchant et soulèvement au bois – Soulèvement par le vent | $\alpha_{V,\text{Wind hebt ab}}$ | $1.11$ |  | calculé |
 | Épaisseur de la plaque d’assise | $t$ | $15$ | mm | Valeur par défaut |
 | Épaisseur du joint de mortier | $t_m$ | $20$ | mm | Valeur par défaut |
+| Épaisseur des soudures d’angle sur l’âme de la poutre | $a_w$ | $4$ | mm | Valeur par défaut |
+| Épaisseur des soudures d’angle sur les ailes de la poutre | $a_f$ | $6$ | mm | Valeur par défaut |
+| Contrainte longitudinale de compression dans la colonne au nœud, rapportée à f\_y/γ\_M1 | $\eta_S$ | $1$ |  | Valeur par défaut |
+| Résistance à la traction du métal d’apport | $f_{uE}$ | $510$ | N/mm² | Valeur par défaut |
+| Degré de conformité Soudure d’angle sur l’aile – GZT | $\alpha_{Ff,\text{GZT}}$ | $1.97$ |  | calculé |
+| Degré de conformité Flexion dans le nœud – GZT | $\alpha_{M,\text{GZT}}$ | $1.52$ |  | calculé |
+| Degré de conformité Panneau d’âme de la colonne – GZT | $\alpha_{VKn,\text{GZT}}$ | $1.70$ |  | calculé |
+| Degré de conformité Soudure d’angle sur l’âme – GZT | $\alpha_{Fw,\text{GZT}}$ | $1.14$ |  | calculé |
 | Entraxe entre elles, parallèlement au fil | $a_1$ | $85$ | mm | Valeur par défaut |
 | Entraxe des rangées perpendiculairement au fil | $a_2$ | $50$ | mm | Valeur par défaut |
 | Des premières broches au bois de bout | $a_3$ | $85$ | mm | Valeur par défaut |

@@ -247,7 +247,10 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       Versatz.
       Teil 6, Beton, ist fertig (2026-12-25): der eingespannte Stützenfuss,
       die Betonierfuge, der Bewehrungsanschluss, die Holzstütze und die
-      Schwelle auf Beton. Es folgen: 7 Rahmenknoten, Stösse, biegesteife Stirnplatte;
+      Schwelle auf Beton. Von Teil 7 steht der geschweisste
+      Rahmenknoten (2026-12-25); später noch schräge Rippen im Schubfeld, ein
+      Träger auf beiden Seiten und die Drehfeder. Es folgen: 7 Trägerstoss,
+      Stützenstoss, biegesteife Stirnplatte;
       8 Vollgewindeschrauben, Nägel, Balkenschuhe; 9 Ankerplatte, Konsole,
       Köcher; 10 Rohrknoten und Seltenes. Zum Stützenfuss gehören
       später noch Rohre als Stütze und als Knagge.

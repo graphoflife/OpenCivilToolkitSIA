@@ -1,0 +1,111 @@
+---
+erzeugt: 8fabd3970f91
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/verbindungen/mittel/krafteinleitung.py
+> eine Kraft, die durch einen Flansch in den Steg geht.
+> Paket [[opencivil.verbindungen.mittel]] · [Quelltext](../../opencivil/verbindungen/mittel/krafteinleitung.py)
+
+## VERANTWORTUNG
+
+Was Steg und Anschlussteil ohne Rippe tragen (SIA 263:2013, 4.6.2 und 4.6.3):
+die Breite, auf die sich die Kraft im Flansch verteilt, (14), und wann der
+Steg unter Druck ausweicht, (15). Dazu ein Rippenpaar mit dem Stück Steg, das
+mit ihm knickt (4.6.5).
+
+
+## AM ENDE DES PROFILS
+
+Die Breite endet dort, wo das Profil endet, und (15) gilt am Ende halb, ab der
+halben Profilhöhe ganz, dazwischen linear (4.6.3.2).
+
+
+## NACH VORGABE, NICHT NACHGESCHLAGEN
+
+Das Rippenpaar knickt nach der Kurve c, wie ein Vollquerschnitt.
+
+
+## EINHEITEN
+
+SI-Basis.
+
+## Inhalt
+
+### breite
+
+```python
+def breite(s_s: float, t_f: float, frei: float=math.inf) -> float
+```
+
+Auf welche Breite sich eine Kraft unter dem Flansch verteilt, 1:5 nach
+beiden Seiten – `frei` ist, wie weit das Profil auf einer Seite noch geht.
+
+### Ausweichen
+
+```python
+class Ausweichen(NamedTuple)
+```
+
+Wann der Steg unter einer einseitigen Druckkraft ausweicht, (15), mit seinen Beiwerten.
+
+- `beta_1: float`
+- `beta_2: float`
+- `beta_3: float`
+- `beta_4: float`
+- `ende: float` – Eins, am Ende des Profils ein halb.
+- `F: float` – Der Bemessungswert, N.
+
+### ausweichen
+
+```python
+def ausweichen(*, s_s: float, t_w: float, t_f: float, h: float, b: float, f_y: float, E: float, gamma_M1: float, eta: float, vom_ende: float=math.inf) -> Ausweichen
+```
+
+(15) am Profil `h`, `b`, `t_w`, `t_f` – `eta` ist seine
+Längsdruckspannung am Flansch als Teil von f_y/γ_M1, `vom_ende`, wie weit
+die Kraft vor seinem Ende steht.
+
+### Rippenknicken
+
+```python
+class Rippenknicken(NamedTuple)
+```
+
+Ein Rippenpaar mit seinem Stück Steg, als Stab quer zum Steg.
+
+- `streifen: float`
+- `A: float`
+- `I: float`
+- `L_K: float`
+- `lam: float`
+- `chi: float`
+- `N: float` – Der Bemessungswert, N.
+
+### rippenknicken
+
+```python
+def rippenknicken(*, b_R: float, t_R: float, t_w: float, streifen: float, hoehe: float, f_y: float, E: float, gamma_M1: float) -> Rippenknicken
+```
+
+Zwei Rippen `b_R` × `t_R` beidseits eines Stegs, über `hoehe` = h − t_f.
+
+
+## Konstanten
+
+- `REFERENZ_BREITE = 'SIA 263:2013, 4.6.2.1, Figur 10'`
+- `REFERENZ_FESTIGKEIT = 'SIA 263:2013, 4.6.2.1, (14)'`
+- `REFERENZ_STABILITAET = 'SIA 263:2013, 4.6.3.1, (15)'`
+- `REFERENZ_BEIWERTE = 'SIA 263:2013, 4.6.3.1'`
+- `REFERENZ_ENDE = 'SIA 263:2013, 4.6.3.2'`
+- `REFERENZ_RIPPE = 'SIA 263:2013, 4.6.5.2'`
+- `KNICKLAENGE = 0.75` – Die kleinste Knicklänge einer Rippe, bezogen auf h − t_f (4.6.5.2).
+
+## Braucht
+
+- [[opencivil.stahlbau.stabilitaet]]
+
+## Gebraucht von
+
+- [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.knoten]]

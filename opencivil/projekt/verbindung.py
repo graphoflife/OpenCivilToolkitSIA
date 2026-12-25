@@ -25,6 +25,9 @@ Dieselbe HEB 200 eingespannt: eine Platte 400 × 300 × 30 mm auf einem Beton vo
 1.5 × 1.5 × 1.0 m und je Seite zwei gerippte Stäbe ⌀20 mit M20, 900 mm im Beton.
 Eine Holzstütze 140 × 140 auf einer Platte 180 × 180 × 15 mm und eine Schwelle
 140 × 100 auf 20 mm Mörtel, beide durch Reibung mit μ = 0.20 gehalten.
+Derselbe IPE 300, biegesteif an die HEA 200 geschweisst: Kehlnähte von 6 mm an den
+Flanschen und 4 mm am Steg, ohne Rippen und Stegbleche; sonst Rippen 90 × 10 und
+ein Blech von 130 × 8 mm.
 Ein Meter einer glatten Fuge von 250 mm Dicke mit ⌀12 alle 150 mm an beiden
 Seiten; als Anschluss einer Wand unten mit Haken, oben gestossen.
 """
@@ -51,6 +54,7 @@ from opencivil.projekt.verbindung_holz import (
     AussenblecheEintrag, GekreuztEintrag, HolzauflagerEintrag, LaschenstossEintrag, SchlitzblechEintrag,
     SchwelleEintrag, VersatzEintrag,
 )
+from opencivil.projekt.verbindung_stahl import RahmenknotenEintrag
 from opencivil.stahlprofile.tabelle import profil
 from opencivil.stahlprofile.winkel import winkel
 from opencivil.verbindungen.arten import (
@@ -61,6 +65,7 @@ from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.fahnenblech import (
     VORGABEN_BLECH, VORGABEN_SCHRAUBEN, Abstandswahl, Anschluss, Blechlage, Gelenk, Spalten,
 )
+from opencivil.verbindungen.arten.rahmenknoten import Rippenwahl, Verstaerkung
 from opencivil.verbindungen.arten.traegerende import Ausklinkung
 from opencivil.verbindungen.bauteil import Verbindungskombination
 from opencivil.verbindungen.mittel.anker import Verankerung
@@ -360,17 +365,20 @@ class VerbindungEintrag(BauteilEintrag):
 
     stahl_traeger: str = materialfeld("baustahl", wirkt=wenn(
         "art", Verbindungsart.FAHNENBLECH, Verbindungsart.STIRNPLATTE,
-        Verbindungsart.WINKELANSCHLUSS))
+        Verbindungsart.WINKELANSCHLUSS, Verbindungsart.RAHMENKNOTEN))
     stahl_stab: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.KNOTENBLECH))
     tragend: str = "HEA 200"
     """Das Profil, das ihn trägt: die Stütze oder der Hauptträger."""
 
     stahl_tragend: str = materialfeld("baustahl", wirkt=wenn(
         "art", Verbindungsart.FAHNENBLECH, Verbindungsart.STIRNPLATTE,
-        Verbindungsart.WINKELANSCHLUSS, Verbindungsart.KNOTENBLECH))
-    stahl_blech: str = materialfeld("baustahl", wirkt=wenn(
-        "art", *(a for a in Verbindungsart if a.paarung not in (Paarung.HOLZ_HOLZ, Paarung.BETON_BETON)
-                 and a is not Verbindungsart.SCHWELLE_BETON)))
+        Verbindungsart.WINKELANSCHLUSS, Verbindungsart.KNOTENBLECH, Verbindungsart.RAHMENKNOTEN))
+    stahl_blech: str = materialfeld("baustahl", wirkt=Wenn((
+        {"art": tuple(a for a in Verbindungsart if a.paarung not in (Paarung.HOLZ_HOLZ, Paarung.BETON_BETON)
+                      and a not in (Verbindungsart.SCHWELLE_BETON, Verbindungsart.RAHMENKNOTEN))},
+        {"art": (Verbindungsart.RAHMENKNOTEN,), "rahmenknoten/rippen": (Rippenwahl.BEIDE,)},
+        {"art": (Verbindungsart.RAHMENKNOTEN,),
+         "rahmenknoten/verstaerkung": (Verstaerkung.EIN_BLECH, Verstaerkung.ZWEI_BLECHE)})))
     holz: str = materialfeld("holz", wirkt=wenn(
         "art", Verbindungsart.SCHLITZBLECH, Verbindungsart.AUSSENBLECHE,
         *Paarung.HOLZ_HOLZ.arten, *Paarung.HOLZ_BETON.arten))
@@ -394,6 +402,7 @@ class VerbindungEintrag(BauteilEintrag):
     winkelanschluss: WinkelanschlussEintrag = teil(WinkelanschlussEintrag,
                                                    heisst=T("Winkelanschluss"))
     knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T("Stab an Knotenblech"))
+    rahmenknoten: RahmenknotenEintrag = teil(RahmenknotenEintrag, heisst=T("Rahmenknoten"))
     schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T("Schlitzblech"))
     aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T("Bleche aussen"))
     laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T("Laschenstoss"))

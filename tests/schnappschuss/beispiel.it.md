@@ -1,6 +1,6 @@
 # Beispiel
 
-719 calcoli eseguiti, 890 valori determinati.
+728 calcoli eseguiti, 898 valori determinati.
 
 ## Sviluppo
 
@@ -10389,6 +10389,304 @@ $$
 
 Determinante: Sollevamento da vento (il grado di conformità minimo).
 
+### Nodo di telaio: Trave collegata rigidamente al pilastro
+
+**Spessore delle saldature d’angolo sulle ali della trave**
+
+$$
+a_f = 6\,\mathrm{mm}
+$$
+
+**Spessore delle saldature d’angolo sull’anima della trave**
+
+$$
+a_w = 4\,\mathrm{mm}
+$$
+
+**Resistenza alla trazione del metallo d’apporto** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione longitudinale di compressione nel pilastro al nodo, riferita a f\_y/γ\_M1** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\eta_S = 1
+$$
+
+#### Forma
+
+IPE 300, saldata rigidamente all’ala di un pilastro HEA 200. N, V e M valgono alla faccia del pilastro.
+
+**Tra gli assi delle ali della trave**
+
+$$
+z = h_T - t_{f,T} = 300\,\mathrm{mm} - 10.7\,\mathrm{mm} = 289.3\,\mathrm{mm}
+$$
+
+**Quanto porta l’anima della trave del momento** *(SIA 263:2013, 6.6.2.3)*
+
+$$
+M_{w,Rd} = \frac{t_{w,T} \cdot \left(z\right)^{2}}{6} \cdot f_{yd} = \frac{7.1\,\mathrm{mm} \cdot \left(289.3\,\mathrm{mm}\right)^{2}}{6} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 33.5\,\mathrm{kNm}
+$$
+
+##### A ogni ala della trave
+
+**Larghezza su cui collabora l’anima del pilastro** *(SIA 263:2013, 4.6.2.1, figura 10)*
+
+$$
+b_{w} = t_{f,T} + 10 \cdot t_{f,S} = 10.7\,\mathrm{mm} + 10 \cdot 10\,\mathrm{mm} = 110.7\,\mathrm{mm}
+$$
+
+**L’anima del pilastro, fino allo snervamento** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{w,Rd} = b_{w} \cdot t_{w,S} \cdot f_{yd} = 110.7\,\mathrm{mm} \cdot 6.5\,\mathrm{mm} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 243.3\,\mathrm{kN}
+$$
+
+**Larghezza su cui collabora l’ala della trave** *(SIA 263:2013, 4.6.2.1, figura 10)*
+
+$$
+\begin{aligned}
+  b_{f} &= \min\left[t_{w,S} + 10 \cdot t_{f,S};\ b_T;\ b_{St}\right] \\
+  &= \min\left[6.5\,\mathrm{mm} + 10 \cdot 10\,\mathrm{mm};\ 150\,\mathrm{mm};\ 200\,\mathrm{mm}\right] \\
+  &= 106.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**L’ala della trave, fino allo snervamento** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{f,Rd} = b_{f} \cdot t_{f,T} \cdot f_{yd} = 106.5\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 385.3\,\mathrm{kN}
+$$
+
+**Coefficiente per la snellezza dell’ala** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_{f,S}}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{200\,\mathrm{mm} / 2}{5 \cdot 10\,\mathrm{mm}}};\ 1.25\right] = 1.189
+$$
+
+**Coefficiente per la snellezza dell’anima** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_{w,S}}{h_{St} - t_{f,S}}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 6.5\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}}};\ 1\right] = 1.472
+$$
+
+**Coefficiente per la lunghezza su cui agisce la forza** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{t_{f,T}}{h_{St} - t_{f,S}};\ 1.5\right] = \min\left[1 + \frac{10.7\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}};\ 1.5\right] = 1.059
+$$
+
+**Coefficiente per la tensione di compressione nel pilastro** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_4 = \min\left[1.5 - \eta_S;\ 1\right] = \min\left[1.5 - 1;\ 1\right] = 0.5
+$$
+
+**L’anima del pilastro, finché non sbanda** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+\begin{aligned}
+  F_{D,Rd} &= \frac{0.5 \cdot \left(t_{w,S}\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_{f,S}}{t_{w,S}}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{0.5 \cdot \left(6.5\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10\,\mathrm{mm}}{6.5\,\mathrm{mm}}} \cdot 1.189 \cdot 1.472 \cdot 1.059 \cdot 0.5 \\
+  &= 199.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**In trazione l’ala trasmette** *(SIA 263:2013, 6.6.2.4)*
+
+$$
+H_{Z,Rd} = \min\left[F_{w,Rd};\ F_{f,Rd}\right] = \min\left[243.3\,\mathrm{kN};\ 385.3\,\mathrm{kN}\right] = 243.3\,\mathrm{kN}
+$$
+
+**In compressione l’ala trasmette** *(SIA 263:2013, 6.6.2.4)*
+
+$$
+\begin{aligned}
+  H_{D,Rd} &= \min\left[F_{w,Rd};\ F_{f,Rd};\ F_{D,Rd}\right] \\
+  &= \min\left[243.3\,\mathrm{kN};\ 385.3\,\mathrm{kN};\ 199.8\,\mathrm{kN}\right] \\
+  &= 199.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Pannello d’anima del pilastro
+
+**Area di taglio del pilastro** *(SIA 263:2013, 5.1.4.1, (41a))*
+
+$$
+A_v = 1808\,\mathrm{mm}^{2}
+$$
+
+**Quanto porta l’anima del pilastro nel pannello d’anima** *(SIA 263:2013, 6.6.3.3, (89))*
+
+$$
+V_{S,Rd} = \frac{\tau_S \cdot A_v}{\gamma_{M1}} = \frac{205\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1808\,\mathrm{mm}^{2}}{1.05} = 353\,\mathrm{kN}
+$$
+
+> **Ipotesi:** Il momento passa per le ali come coppia di forze, e l’anima vi contribuisce elasticamente. Metà di uno sforzo normale passa per ogni ala, la forza di taglio per l’anima.
+
+> **Ipotesi:** La forza di taglio del pilastro di regola alleggerisce il pannello d’anima. Qui non è dedotta.
+
+#### Non verificato
+
+La trave e il pilastro stessi, compreso il momento che il pilastro riceve dalla trave.
+
+Una seconda trave sull’altro lato del pilastro: il pannello d’anima riceve allora i due momenti, che si sommano o si compensano secondo il loro verso.
+
+Se le ali della trave e del pilastro sono trattenute lateralmente.
+
+Di quanto ruota il nodo: è del tutto rigido solo con irrigidimenti e un pannello d’anima robusto.
+
+Fatica, terremoto e incendio.
+
+> **Nota:** Il pannello d’anima e l’anima del pilastro sono entrambi sfruttati per più della metà. La loro influenza reciproca nello stesso punto non è calcolata: irrigidimenti o un piatto di rinforzo dell’anima danno margine.
+
+### Flessione nel nodo
+
+#### Flessione nel nodo – GZT
+
+**La più debole delle due ali**
+
+$$
+H_{Rd} = \min\left[H_{Z,Rd};\ H_{D,Rd}\right] = \min\left[243.3\,\mathrm{kN};\ 199.8\,\mathrm{kN}\right] = 199.8\,\mathrm{kN}
+$$
+
+**Resistenza alla flessione del nodo** *(SIA 263:2013, 6.6.2.3)*
+
+$$
+M_{Rd} = H_{Rd} \cdot z + M_{w,Rd} = 199.8\,\mathrm{kN} \cdot 289.3\,\mathrm{mm} + 33.5\,\mathrm{kNm} = 91.3\,\mathrm{kNm}
+$$
+
+**Momento rispetto alla resistenza alla flessione**
+
+$$
+M_{Ed} = 60\,\mathrm{kNm} \quad \le \quad M_{Rd} = 91.3\,\mathrm{kNm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{M,\text{GZT}} = \frac{M_{Rd}}{M_{Ed}} = \frac{91.3\,\mathrm{kNm}}{60\,\mathrm{kNm}} = 1.52 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Pannello d’anima del pilastro
+
+#### Pannello d’anima del pilastro – GZT
+
+**Taglio nel pannello d’anima, senza la forza di taglio del pilastro** *(per impostazione)*
+
+$$
+V_{Kn,Ed} = \frac{M_{Ed}}{z} + \frac{N_{Ed}}{2} = \frac{60\,\mathrm{kNm}}{289.3\,\mathrm{mm}} + \frac{0\,\mathrm{kN}}{2} = 207.4\,\mathrm{kN}
+$$
+
+**Taglio contro resistenza**
+
+$$
+V_{Kn,Ed} = 207.4\,\mathrm{kN} \quad \le \quad V_{Rd} = 353\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{VKn,\text{GZT}} = \frac{V_{Rd}}{V_{Kn,Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Saldatura d’angolo sull’ala
+
+#### Saldatura d’angolo sull’ala – GZT
+
+**Forza nell’ala più sollecitata** *(SIA 263:2013, 6.6.2.5)*
+
+$$
+H_{Ed} = \frac{M_{Ed} - M_{w,Ed}}{z} + \frac{N_{Ed}}{2} = \frac{60\,\mathrm{kNm} - 22\,\mathrm{kNm}}{289.3\,\mathrm{mm}} + \frac{0\,\mathrm{kN}}{2} = 131.3\,\mathrm{kN}
+$$
+
+**Lunghezza delle due saldature, all’esterno e all’interno dell’ala** *(SIA 263:2013, 6.3.4)*
+
+$$
+l_f = 2 \cdot b_f - t_w - 2 \cdot r = 2 \cdot 106.5\,\mathrm{mm} - 7.1\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} = 176\,\mathrm{mm}
+$$
+
+**Forza per lunghezza nelle saldature**
+
+$$
+q_{f,Ed} = \frac{H_{Ed}}{n \cdot l_f} = \frac{131.3\,\mathrm{kN}}{1 \cdot 176\,\mathrm{mm}} = 747\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata nella gola** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a_f \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata lungo il lato** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a_f \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza contro resistenza della saldatura**
+
+$$
+q_{f,Ed} = 747\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Ff,\text{GZT}} = \frac{F_{w,Rd}}{q_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{747\,\mathrm{N}/\mathrm{mm}} = 1.97 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Saldatura d’angolo sull’anima
+
+#### Saldatura d’angolo sull’anima – GZT
+
+La saldatura porta V e la parte del momento che passa per l’anima: 22.0 kNm su 60.0 kNm.
+
+**Per saldatura nel punto estremo, da N e M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{0\,\mathrm{kN}}{2 \cdot 279\,\mathrm{mm}} + \frac{6 \cdot 22.01\,\mathrm{kNm}}{2 \cdot \left(279\,\mathrm{mm}\right)^{2}} = 851\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Per saldatura, da V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{80\,\mathrm{kN}}{2 \cdot 279\,\mathrm{mm}} = 144\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Risultante per lunghezza** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(851\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(144\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 863\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata nella gola** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a_w \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata lungo il lato** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a_w \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza contro resistenza della saldatura**
+
+$$
+F_{Ed} = 863\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{863\,\mathrm{N}/\mathrm{mm}} = 1.14 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -18139,6 +18437,90 @@ $$
 A_{eff} = \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right]
 $$
 
+**Tra gli assi delle ali della trave**
+
+$$
+z = h_T - t_{f,T}
+$$
+
+**Quanto porta l’anima della trave del momento** *(SIA 263:2013, 6.6.2.3)*
+
+$$
+M_{w,Rd} = \frac{t_{w,T} \cdot \left(z\right)^{2}}{6} \cdot f_{yd}
+$$
+
+**Larghezza su cui collabora l’anima del pilastro** *(SIA 263:2013, 4.6.2.1, figura 10)*
+
+$$
+b_{w} = t_{f,T} + 10 \cdot t_{f,S}
+$$
+
+**L’anima del pilastro, fino allo snervamento** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{w,Rd} = b_{w} \cdot t_{w,S} \cdot f_{yd}
+$$
+
+**Larghezza su cui collabora l’ala della trave** *(SIA 263:2013, 4.6.2.1, figura 10)*
+
+$$
+b_{f} = \min\left[t_{w,S} + 10 \cdot t_{f,S};\ b_T;\ b_{St}\right]
+$$
+
+**L’ala della trave, fino allo snervamento** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+F_{f,Rd} = b_{f} \cdot t_{f,T} \cdot f_{yd}
+$$
+
+**Coefficiente per la snellezza dell’ala** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_{f,S}}};\ 1.25\right]
+$$
+
+**Coefficiente per la snellezza dell’anima** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_{w,S}}{h_{St} - t_{f,S}}};\ 1\right]
+$$
+
+**Coefficiente per la lunghezza su cui agisce la forza** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{t_{f,T}}{h_{St} - t_{f,S}};\ 1.5\right]
+$$
+
+**Coefficiente per la tensione di compressione nel pilastro** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_4 = \min\left[1.5 - \eta_S;\ 1\right]
+$$
+
+**L’anima del pilastro, finché non sbanda** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+F_{D,Rd} = \frac{0.5 \cdot \left(t_{w,S}\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_{f,S}}{t_{w,S}}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4
+$$
+
+**In trazione l’ala trasmette** *(SIA 263:2013, 6.6.2.4)*
+
+$$
+H_{Z,Rd} = \min\left[F_{w,Rd};\ F_{f,Rd}\right]
+$$
+
+**In compressione l’ala trasmette** *(SIA 263:2013, 6.6.2.4)*
+
+$$
+H_{D,Rd} = \min\left[F_{w,Rd};\ F_{f,Rd};\ F_{D,Rd}\right]
+$$
+
+**Quanto porta l’anima del pilastro nel pannello d’anima** *(SIA 263:2013, 6.6.3.3, (89))*
+
+$$
+V_{S,Rd} = \frac{\tau_S \cdot A_v}{\gamma_{M1}}
+$$
+
 ### Taglio dei bulloni
 
 **Componente lungo l’asta, da N e M** *(SIA 263:2013, 6.6.3.1)*
@@ -18793,6 +19175,48 @@ $$
 
 $$
 n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}}
+$$
+
+### Flessione nel nodo
+
+**La più debole delle due ali**
+
+$$
+H_{Rd} = \min\left[H_{Z,Rd};\ H_{D,Rd}\right]
+$$
+
+**Resistenza alla flessione del nodo** *(SIA 263:2013, 6.6.2.3)*
+
+$$
+M_{Rd} = H_{Rd} \cdot z + M_{w,Rd}
+$$
+
+### Pannello d’anima del pilastro
+
+**Taglio nel pannello d’anima, senza la forza di taglio del pilastro** *(per impostazione)*
+
+$$
+V_{Kn,Ed} = \frac{M_{Ed}}{z} + \frac{N_{Ed}}{2}
+$$
+
+### Saldatura d’angolo sull’ala
+
+**Forza nell’ala più sollecitata** *(SIA 263:2013, 6.6.2.5)*
+
+$$
+H_{Ed} = \frac{M_{Ed} - M_{w,Ed}}{z} + \frac{N_{Ed}}{2}
+$$
+
+**Lunghezza delle due saldature, all’esterno e all’interno dell’ala** *(SIA 263:2013, 6.3.4)*
+
+$$
+l_f = 2 \cdot b_f - t_w - 2 \cdot r
+$$
+
+**Forza per lunghezza nelle saldature**
+
+$$
+q_{f,Ed} = \frac{H_{Ed}}{n \cdot l_f}
 $$
 
 ### Fondazione
@@ -20326,6 +20750,29 @@ $$
 | Compressione su malta e calcestruzzo | GZT | $R_{B,d} = 601.5\,\mathrm{kN}$ | $P_{Ed} = 120.0\,\mathrm{kN}$ | $5.01$ |
 | Forza di taglio e sollevamento al legno | Sollevamento da vento | $1 = 1$ | $n = 0.90$ | $1.11$ |
 
+### Trave collegata rigidamente al pilastro
+
+**Dati del collegamento**
+
+$$
+a_f = 6\,\mathrm{mm} \qquad a_w = 4\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ | Forza nell’ala [kN] | Taglio nel pannello d’anima [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $80.0$ | $0.0$ | $-60.0$ | $131.3$ | $207.4$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Flessione nel nodo | GZT | $M_{Rd} = 91.3\,\mathrm{kNm}$ | $M_{Ed} = 60.0\,\mathrm{kNm}$ | $1.52$ |
+| Pannello d’anima del pilastro | GZT | $V_{Rd} = 353.0\,\mathrm{kN}$ | $V_{Kn,Ed} = 207.4\,\mathrm{kN}$ | $1.70$ |
+| Saldatura d’angolo sull’ala | GZT | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $q_{f,Ed} = 747\,\mathrm{N}/\mathrm{mm}$ | $1.97$ |
+| Saldatura d’angolo sull’anima | GZT | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 863\,\mathrm{N}/\mathrm{mm}$ | $1.14$ |
+
+> **Nota:** Il pannello d’anima e l’anima del pilastro sono entrambi sfruttati per più della metà. La loro influenza reciproca nello stesso punto non è calcolata: irrigidimenti o un piatto di rinforzo dell’anima danno margine.
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -21342,6 +21789,14 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità Forza di taglio e sollevamento al legno – Sollevamento da vento | $\alpha_{V,\text{Wind hebt ab}}$ | $1.11$ |  | calcolato |
 | Spessore della piastra di base | $t$ | $15$ | mm | Valore predefinito |
 | Spessore del giunto di malta | $t_m$ | $20$ | mm | Valore predefinito |
+| Spessore delle saldature d’angolo sull’anima della trave | $a_w$ | $4$ | mm | Valore predefinito |
+| Spessore delle saldature d’angolo sulle ali della trave | $a_f$ | $6$ | mm | Valore predefinito |
+| Tensione longitudinale di compressione nel pilastro al nodo, riferita a f\_y/γ\_M1 | $\eta_S$ | $1$ |  | Valore predefinito |
+| Resistenza alla trazione del metallo d’apporto | $f_{uE}$ | $510$ | N/mm² | Valore predefinito |
+| Grado di conformità Saldatura d’angolo sull’ala – GZT | $\alpha_{Ff,\text{GZT}}$ | $1.97$ |  | calcolato |
+| Grado di conformità Flessione nel nodo – GZT | $\alpha_{M,\text{GZT}}$ | $1.52$ |  | calcolato |
+| Grado di conformità Pannello d’anima del pilastro – GZT | $\alpha_{VKn,\text{GZT}}$ | $1.70$ |  | calcolato |
+| Grado di conformità Saldatura d’angolo sull’anima – GZT | $\alpha_{Fw,\text{GZT}}$ | $1.14$ |  | calcolato |
 | Distanza tra loro, parallelamente alla fibratura | $a_1$ | $85$ | mm | Valore predefinito |
 | Distanza da una fila all’altra, perpendicolarmente alla fibratura | $a_2$ | $50$ | mm | Valore predefinito |
 | Dalla prima colonna di spinotti al legno di testa | $a_3$ | $85$ | mm | Valore predefinito |

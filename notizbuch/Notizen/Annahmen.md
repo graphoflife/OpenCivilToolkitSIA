@@ -1947,6 +1947,23 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
   selbst: ihr Widerstand kommt aus dem Datenblatt, und ohne ihn bleibt Zug
   offen. Auch das Kippen einer Schwelle unter V quer zu ihr und ihre Biegung
   zwischen den Ankern sind nicht gerechnet.
+- Der geschweisste Rahmenknoten, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Die Normalkraft** geht je zur Hälfte durch die Flansche; was der Steg davon
+    trüge, ist weggelassen.
+  - **Der Steg des Trägers** trägt sein Moment elastisch, mit t·z²/6. Das Moment
+    teilt sich nach den Widerständen auf Flansche und Steg.
+  - **Die Querkraft der Stütze** ist vom Schubfeld nicht abgezogen. Sie entlastet
+    es in der Regel; wirkt sie im gleichen Sinn, rechnet die App zu günstig.
+  - **Ein Rippenpaar** knickt nach der Kurve c, und die Rippen tragen von der Kraft
+    den Teil, den sie am Widerstand haben.
+  - **Ein Stegblech** zählt nur im Schubfeld, nicht gegen das Ausweichen des Stegs;
+    jeder seiner Ränder gibt τ·t weiter.
+  - **η_S = 1.0** ist die Vorgabe für den Druck in der Stütze: sicher, unter 0.5
+    ändert sich nichts mehr.
+- **Beim Rahmenknoten nicht gerechnet** sind seine Verdrehung, ein Träger auf der
+  anderen Seite der Stütze und das Zusammenwirken von Schubfeld und
+  Krafteinleitung im selben Steg; sind beide über die Hälfte ausgenützt, sagt es
+  ein Hinweis.
 - **Beim gelenkigen Stützenfuss offen** bleiben Zug und ein Moment, das der Druck nicht
   hält. **Nicht gerechnet** sind die Anker, der Ausbruch der Betonkante vor der
   Knagge, die Biegung der Platte durch die Knagge, die Stütze und das

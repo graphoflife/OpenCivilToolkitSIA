@@ -1,5 +1,5 @@
 ---
-erzeugt: 2e035e70cf6e
+erzeugt: c2acc4e178c5
 art: modul
 tags: [modul]
 ---
@@ -107,6 +107,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]

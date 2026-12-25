@@ -1,5 +1,5 @@
 ---
-erzeugt: 14cbd809f026
+erzeugt: a98a05cf94cc
 art: modul
 tags: [modul]
 ---
@@ -430,6 +430,7 @@ def beschreibung(self) -> str
 - [[opencivil.verbindungen.nachweise_fuge]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
+- [[opencivil.verbindungen.nachweise_knoten]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.diagrammdaten]]

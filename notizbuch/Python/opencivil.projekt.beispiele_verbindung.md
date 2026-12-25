@@ -1,5 +1,5 @@
 ---
-erzeugt: c7c1283b5abd
+erzeugt: 6bdff43803cc
 art: modul
 tags: [modul]
 ---
@@ -84,6 +84,18 @@ ungleichschenkliger mit dem kürzeren Schenkel am Blech unter Druck, die
 Kraft auf den Schrauben: das Knicken des Blechs bleibt offen. Ein
 Flachstahl mit dicken Blechen zwischen dünnen Schrauben. Ein Winkel mit
 zu wenigen Schrauben, und einer, der an die Naht stösst.
+
+### _rahmenknoten
+
+```python
+def _rahmenknoten(p: Projekt) -> None
+```
+
+Eine Rahmenecke, die Stütze 20 mm über dem Träger zu Ende, mit Rippen und
+einem Stegblech, die Flansche durchgeschweisst. Ein hoher Träger, unter dem der Steg der
+Stütze ausweicht, einmal mit so viel Normalkraft, dass für das Moment nichts
+bleibt. Einer mit zwei Stegblechen und dünnen Rippen, mit Zug unten. Und
+einer, dessen Rippen zu breit sind.
 
 ### _schlitzbleche
 

@@ -2850,4 +2850,329 @@ SAETZE: Dict[str, str] = {
             "low down, [Holz:sg] easily gets wet: when damp it carries less. A layer that keeps "
             "the water from the [Beton:sg] out always belongs there"),
     "Bewehrungs­anschluss": "Connection with [Anschlussbewehrung:pl]",
+    "Abminderung nach der Knickspannungskurve c": "Reduction by buckling curve c",
+    "Am Ende der Stütze gilt ein Teil: halb am Rand, ganz ab ihrer halben Höhe":
+        (
+            "At the end of the [Stütze:sg] only part of it counts: half at the very end, all of it"
+            " from half its depth on"),
+    "Am Flansch": "At the [Flansch:sg]",
+    "Am Flansch der Stütze, je Länge in vier Nähten":
+        "At the [Flansch:sg] of the [Stütze:sg], per length in four [Naht:pl]",
+    (
+        "Am Flansch zum Träger hin, aus N und M der Stütze; 1 liegt immer auf der sicheren Seite, "
+        "unter 0.5 ändert sich nichts mehr"):
+        (
+            "In the [Flansch:sg] facing the [Träger:sg], from N and M of the [Stütze:sg]; 1 is "
+            "always on the safe side, below 0.5 nothing changes any more"),
+    "Am Steg": "At the [Steg:sg]",
+    "Am Steg der Stütze, je Länge in vier Nähten":
+        "At the [Steg:sg] of the [Stütze:sg], per length in four [Naht:pl]",
+    "Am oberen Flansch des Trägers": "At the top [Flansch:sg] of the [Träger:sg]",
+    "Am unteren Flansch des Trägers": "At the bottom [Flansch:sg] of the [Träger:sg]",
+    "An jedem Flansch des Trägers": "At each [Flansch:sg] of the [Träger:sg]",
+    "Auf Druck überträgt der Flansch": "In compression the [Flansch:sg] transfers",
+    "Auf Zug überträgt der Flansch": "In tension the [Flansch:sg] transfers",
+    "Auf beiden Seiten des Stegs": "On both sides of the [Steg:sg]",
+    "Auf beiden Seiten jeder Rippe, an den Flanschen und am Steg":
+        "On both sides of each [Steife:sg], at the [Flansch:pl] and at the [Steg:sg]",
+    "Aussen und innen am Flansch, je eine Kehlnaht":
+        "[Kehlnaht:A] on the outside and one on the inside of the [Flansch:sg]",
+    "Aussen und innen an jedem Flansch": "On the outside and inside of each [Flansch:sg]",
+    "Beide Flansche tragen gleich viel.": "Both [Flansch:pl] carry the same.",
+    "Beidseits des Stegs, auf der Höhe beider Flansche des Trägers":
+        "On both sides of the [Steg:sg], level with both [Flansch:pl] of the [Träger:sg]",
+    "Beiwert für die Druckspannung in der Stütze":
+        "Factor for the compressive [Spannung:sg] in the [Stütze:sg]",
+    "Beiwert für die Länge, auf der die Kraft angreift":
+        "Factor for the length over which the force acts",
+    "Beiwert für die Schlankheit des Flanschs":
+        "Factor for the [Schlankheit:sg] of the [Flansch:sg]",
+    "Beiwert für die Schlankheit des Stegs": "Factor for the [Schlankheit:sg] of the [Steg:sg]",
+    (
+        "Biegesteif: Flansche und Steg des Trägers an den Flansch einer Stütze geschweisst, mit "
+        "oder ohne Rippen, für Moment, Querkraft und Normalkraft"):
+        (
+            "Rigid: [Flansch:pl] and [Steg:sg] of the [Träger:sg] welded to the [Flansch:sg] of "
+            "[Stütze:a], with or without [Steife:pl], for [Moment:sg], [Querkraft:sg] and "
+            "[Normalkraft:sg]"),
+    "Biegewiderstand des Knotens": "[Biegewiderstand:Sg] of the joint",
+    "Breite einer Rippe, ab dem Steg der Stütze":
+        "Width of [Steife:a], from the [Steg:sg] of the [Stütze:sg]",
+    "Breite eines Stegblechs, quer zur Stütze": "Width of [Stegblech:a], across the [Stütze:sg]",
+    "Breite, auf der der Flansch des Trägers mitträgt":
+        "Width over which the [Flansch:sg] of the [Träger:sg] is effective",
+    "Breite, auf der der Flansch des Trägers mitträgt, von den Rippen gehalten":
+        (
+            "Width over which the [Flansch:sg] of the [Träger:sg] is effective, held by the "
+            "[Steife:pl]"),
+    "Breite, auf der der Steg der Stütze mitträgt":
+        "Width over which the [Steg:sg] of the [Stütze:sg] is effective",
+    "Breite, auf der der Steg der Stütze mitträgt, bis zu ihrem Ende":
+        "Width over which the [Steg:sg] of the [Stütze:sg] is effective, up to its end",
+    (
+        "Das Moment geht als Kräftepaar durch die Flansche, dazu trägt der Steg elastisch mit. "
+        "Eine Normalkraft geht je zur Hälfte durch die Flansche, die Querkraft durch den Steg."):
+        (
+            "The [Moment:sg] passes through the [Flansch:pl] as a couple, and the [Steg:sg] "
+            "contributes elastically. Half of [Normalkraft:a] passes through each [Flansch:sg], "
+            "the [Querkraft:sg] through the [Steg:sg]."),
+    (
+        "Das Stegblech ist so dünn, dass es unter Schub beulen kann: t_S muss mindestens {ab:.1f} "
+        "mm sein."):
+        (
+            "The [Stegblech:sg] is so thin that it may buckle in [Schub:sg]: t_S must be at least "
+            "{ab:.1f} mm."),
+    (
+        "Das Stegblech passt nicht zwischen die Ausrundungen der {profil}: b_S darf höchstens "
+        "{bis:.0f} mm sein."):
+        (
+            "The [Stegblech:sg] does not fit between the root radii of the {profil}: b_S may be at"
+            " most {bis:.0f} mm."),
+    "Der Flansch des Trägers, bis er fliesst":
+        "The [Flansch:sg] of the [Träger:sg], until it yields",
+    "Der Steg der Stütze nimmt die Kräfte der Flansche allein":
+        "The [Steg:sg] of the [Stütze:sg] takes the forces of the [Flansch:pl] alone",
+    "Der Steg der Stütze trägt den Schub allein":
+        "The [Steg:sg] of the [Stütze:sg] carries the [Schub:sg] alone",
+    "Der Steg der Stütze und die beiden Rippen, bis sie fliessen":
+        "The [Steg:sg] of the [Stütze:sg] and the two [Steife:pl], until they yield",
+    "Der Steg der Stütze, bis er ausweicht": "The [Steg:sg] of the [Stütze:sg], until it buckles",
+    "Der Steg der Stütze, bis er fliesst": "The [Steg:sg] of the [Stütze:sg], until it yields",
+    "Der schwächere der beiden Flansche": "The weaker of the two [Flansch:pl]",
+    "Dicke der Kehlnaht um ein Stegblech":
+        "Throat thickness of the [Kehlnaht:sg] around [Stegblech:a]",
+    "Dicke der Kehlnähte am Steg des Trägers":
+        "Throat thickness of the [Kehlnaht:pl] at the [Steg:sg] of the [Träger:sg]",
+    "Dicke der Kehlnähte an den Flanschen des Trägers":
+        "Throat thickness of the [Kehlnaht:pl] at the [Flansch:pl] of the [Träger:sg]",
+    "Dicke der Kehlnähte an den Rippen": "Throat thickness of the [Kehlnaht:pl] at the [Steife:pl]",
+    "Dicke der Rippen": "Thickness of the [Steife:pl]",
+    "Dicke eines Stegblechs": "Thickness of [Stegblech:a]",
+    (
+        "Die Flansche sind durchgeschweisst: die Naht trägt so viel wie der schwächere Teil und "
+        "braucht keinen eigenen Nachweis."):
+        (
+            "The [Flansch:pl] have full-penetration [Naht:pl]: they carry as much as the weaker "
+            "part and need no [Nachweis:sg] of their own."),
+    "Die Hälfte der Normalkraft in jedem Flansch":
+        "Half of the [Normalkraft:sg] in each [Flansch:sg]",
+    (
+        "Die Naht trägt V und den Teil des Moments, der durch den Steg geht: {M_w:.1f} kNm von "
+        "{M:.1f} kNm."):
+        (
+            "The [Naht:sg] carries V and the part of the [Moment:sg] that passes through the "
+            "[Steg:sg]: {M_w:.1f} kNm of {M:.1f} kNm."),
+    (
+        "Die Querkraft der Stütze entlastet das Schubfeld in der Regel. Sie ist hier nicht "
+        "abgezogen."):
+        (
+            "The [Querkraft:sg] of the [Stütze:sg] usually relieves the [Schubfeld:sg]. It is not "
+            "deducted here."),
+    "Die Rippen mit dem Streifen, bis sie knicken":
+        "The [Steife:pl] with the strip, until they buckle",
+    (
+        "Die Rippen sind schmaler als die Ausrundung der {profil}: b_R muss mehr als {ab:.0f} mm "
+        "sein."):
+        (
+            "The [Steife:pl] are narrower than the root radius of the {profil}: b_R must be more "
+            "than {ab:.0f} mm."),
+    "Die Rippen sind so schlank, dass sie örtlich beulen: t_R muss mindestens {ab:.1f} mm sein.":
+        (
+            "The [Steife:pl] are so slender that they buckle locally: t_R must be at least "
+            "{ab:.1f} mm."),
+    "Die Stütze geht über und unter dem Träger weiter":
+        "The [Stütze:sg] continues above and below the [Träger:sg]",
+    "Druckspannung in der Stütze": "Compressive [Spannung:sg] in the [Stütze:sg]",
+    "Durchgeschweisst": "Full penetration",
+    "Ein Blech auf einer Seite des Stegs": "One [Blech:sg] on one side of the [Steg:sg]",
+    "Ein Stegblech": "One [Stegblech:sg]",
+    (
+        "Ein zweiter Träger auf der anderen Seite der Stütze: das Schubfeld bekommt dann beide "
+        "Momente, je nach ihrer Richtung zusammen oder gegeneinander."):
+        (
+            "A second [Träger:sg] on the other side of the [Stütze:sg]: the [Schubfeld:sg] then "
+            "gets both [Moment:pl], adding up or cancelling out depending on their direction."),
+    "Fläche der Rippen mit diesem Streifen": "Area of the [Steife:pl] with this strip",
+    "Je ein Blech auf beiden Seiten des Stegs": "One [Blech:sg] on each side of the [Steg:sg]",
+    "Kehlnaht am Flansch": "[Kehlnaht:Sg] at the [Flansch:sg]",
+    "Kehlnaht am Steg": "[Kehlnaht:Sg] at the [Steg:sg]",
+    "Kehlnähte": "[Kehlnaht:Pl]",
+    "Knicklänge der Rippen": "[Knicklänge:Sg] of the [Steife:pl]",
+    "Kraft im Flansch [kN]": "Force in the [Flansch:sg] [kN]",
+    "Kraft im Flansch gegen Widerstand": "Force in the [Flansch:sg] against [Widerstand:sg]",
+    "Kraft im stärker belasteten Flansch": "Force in the more heavily loaded [Flansch:sg]",
+    "Kraft je Länge in den Nähten": "Force per length in the [Naht:pl]",
+    "Länge der beiden Nähte, aussen und innen am Flansch":
+        "Length of the two [Naht:pl], on the outside and inside of the [Flansch:sg]",
+    "Längsdruckspannung in der Stütze am Knoten, bezogen auf f_y/γ_M1":
+        (
+            "Longitudinal compressive [Spannung:sg] in the [Stütze:sg] at the joint, relative to "
+            "f_y/γ_M1"),
+    "Massgebend ist der gedrückte Flansch.": "The [Flansch:sg] in compression governs.",
+    "Massgebend ist der gezogene Flansch.": "The [Flansch:sg] in tension governs.",
+    "Mit Rippen": "With [Steife:pl]",
+    "Naht der Stegbleche": "[Naht:Sg] of the [Stegblech:pl]",
+    "Nähte am Träger": "[Naht:Pl] at the [Träger:sg]",
+    "Nähte der Rippen": "[Naht:Pl] of the [Steife:pl]",
+    "Ob die Flansche von Träger und Stütze seitlich gehalten sind.":
+        "Whether the [Flansch:pl] of [Träger:sg] and [Stütze:sg] are held laterally.",
+    "Ohne Rippen": "Without [Steife:pl]",
+    "Ohne Stegblech": "Without [Stegblech:sg]",
+    "Rings um das Blech": "All around the [Blech:sg]",
+    "Rippen|knoten": "[Steife:Pl]",
+    "Schon die Normalkraft allein ist zu viel.": "The [Normalkraft:sg] alone is already too much.",
+    "Schub gegen Schubwiderstand": "[Schub:Sg] against [Widerstand:sg]",
+    "Schub im Schubfeld [kN]": "[Schub:Sg] in the [Schubfeld:sg] [kN]",
+    "Schub im Schubfeld, ohne die Querkraft der Stütze":
+        "[Schub:Sg] in the [Schubfeld:sg], without the [Querkraft:sg] of the [Stütze:sg]",
+    "Schub in einem Stegblech": "[Schub:Sg] in [Stegblech:a]",
+    "Schubfeld in der Stütze": "[Schubfeld:Sg] in the [Stütze:sg]",
+    (
+        "Schubfeld und Steg der Stütze sind zugleich über die Hälfte ausgenützt. Wie sich beides "
+        "am selben Ort beeinflusst, ist nicht gerechnet: Rippen oder ein Stegblech schaffen "
+        "Abstand."):
+        (
+            "[Schubfeld:Sg] and [Steg:sg] of the [Stütze:sg] are both used to more than half. How "
+            "the two affect each other at the same place is not calculated: [Steife:pl] or "
+            "[Stegblech:a] give some margin."),
+    "Schubfläche der Stütze": "[Schub:Sg] area of the [Stütze:sg]",
+    "So stark wie der Flansch selbst: die Naht braucht keinen eigenen Nachweis":
+        "As strong as the [Flansch:sg] itself: the [Naht:sg] needs no [Nachweis:sg] of its own",
+    "Stegblech": "[Stegblech:Sg]",
+    "Stegbleche": "[Stegblech:Pl]",
+    "Streifen des Stegs, der mit den Rippen knickt":
+        "Strip of the [Steg:sg] that buckles with the [Steife:pl]",
+    "Stütze am Knoten": "[Stütze:Sg] at the joint",
+    "Stütze endet": "[Stütze:Sg] ends",
+    "Stütze läuft durch": "[Stütze:Sg] continues",
+    "Träger und Stütze selbst, auch das Moment, das die Stütze aus dem Träger bekommt.":
+        (
+            "[Träger:Sg] and [Stütze:sg] themselves, including the [Moment:sg] the [Stütze:sg] "
+            "gets from the [Träger:sg]."),
+    "Trägheitsradius quer zum Steg": "Radius of gyration across the [Steg:sg]",
+    "Unter der Normalkraft allein.": "Under the [Normalkraft:sg] alone.",
+    "Was der Steg der Stütze im Schubfeld trägt":
+        "What the [Steg:sg] of the [Stütze:sg] carries in the [Schubfeld:sg]",
+    "Was der Steg des Trägers vom Moment trägt":
+        "What the [Steg:sg] of the [Träger:sg] carries of the [Moment:sg]",
+    "Was der gedrückte Flansch für das Moment behält":
+        "What the [Flansch:sg] in compression has left for the [Moment:sg]",
+    "Was der gezogene Flansch für das Moment behält":
+        "What the [Flansch:sg] in tension has left for the [Moment:sg]",
+    "Was die Stegbleche dazu tragen": "What the [Stegblech:pl] add",
+    "Was die beiden Rippen davon nehmen": "What the two [Steife:pl] take of it",
+    "Was sie nicht tun": "What they do not do",
+    "Wie weit sich der Knoten verdreht: ganz starr ist er nur mit Rippen und starkem Schubfeld.":
+        (
+            "How far the joint rotates: it is fully rigid only with [Steife:pl] and a strong "
+            "[Schubfeld:sg]."),
+    "Zwischen den Achsen der Flansche des Trägers":
+        "Between the [Achse:pl] of the [Flansch:pl] of the [Träger:sg]",
+    "Zwischen den Ausrundungen der Stütze; hoch geht es bis über beide Flansche des Trägers":
+        (
+            "Between the root radii of the [Stütze:sg]; in height it extends beyond both "
+            "[Flansch:pl] of the [Träger:sg]"),
+    "am Flansch der Stütze": "at the [Flansch:sg] of the [Stütze:sg]",
+    "am Steg der Stütze": "at the [Steg:sg] of the [Stütze:sg]",
+    (
+        "auf den Steg geschweisst, etwas höher als der Träger. Es macht das Schubfeld stärker; "
+        "gegen das Ausweichen des Stegs zählt es hier nicht"):
+        (
+            "welded onto the [Steg:sg], a little taller than the [Träger:sg]. It makes the "
+            "[Schubfeld:sg] stronger; it does not count here against buckling of the [Steg:sg]"),
+    "das Moment, positiv mit Zug unten. In einem Rahmen ist es unter Eigengewicht meist negativ":
+        (
+            "the [Moment:sg], positive with tension at the bottom. In [Rahmen:a] it is mostly "
+            "negative under [Eigengewicht:sg]"),
+    "das Schubfeld verstärken sie nicht": "they do not strengthen the [Schubfeld:sg]",
+    (
+        "der Steg der Stütze zwischen den Flanschen des Trägers. Das ganze Moment geht dort als "
+        "Schub durch, auf nur einer Trägerhöhe"):
+        (
+            "the [Steg:sg] of the [Stütze:sg] between the [Flansch:pl] of the [Träger:sg]. The "
+            "whole [Moment:sg] passes through it as [Schub:sg], over just the depth of the "
+            "[Träger:sg]"),
+    (
+        "die Kraft geht nur auf der Breite durch, auf der die Stütze gegenhält: vor ihrem Steg und"
+        " vor den Rippen"):
+        (
+            "the force passes only over the width where the [Stütze:sg] holds against it: in front"
+            " of its [Steg:sg] and of the [Steife:pl]"),
+    "die Normalkraft im Träger, Zug ist positiv":
+        "the [Normalkraft:sg] in the [Träger:sg], tension is positive",
+    "diese Naht trägt die Querkraft und den Teil des Moments, der durch den Steg geht":
+        (
+            "this [Naht:sg] carries the [Querkraft:sg] and the part of the [Moment:sg] that passes"
+            " through the [Steg:sg]"),
+    "dort trägt ihr Steg am oberen Flansch weniger: ein Überstand hilft":
+        "there its [Steg:sg] carries less at the top [Flansch:sg]: a projection helps",
+    (
+        "ein I-Profil mit eigenem Stahl. Der Träger ist an ihren Flansch geschweisst, nicht an "
+        "ihren Steg"):
+        (
+            "an I-shape with its own steel. The [Träger:sg] is welded to its [Flansch:sg], not to "
+            "its [Steg:sg]"),
+    "je Kombination die Bemessungswerte an der Fläche der Stütze, nicht in ihrer Achse":
+        (
+            "for each combination the [Bemessungswert:pl] at the face of the [Stütze:sg], not in "
+            "its [Achse:sg]"),
+    (
+        "sie bringen die Kraft der Flansche in den Steg der Stütze. Ohne sie ist oft er die "
+        "Schwachstelle, vor allem bei einer HEA"):
+        (
+            "they bring the force of the [Flansch:pl] into the [Steg:sg] of the [Stütze:sg]. "
+            "Without them it is often the weak point, above all in an HEA"),
+    (
+        "so stark wie der Flansch selbst, aber teurer. In S235 sind es auch zwei Kehlnähte ab etwa"
+        " der halben Dicke des Flanschs, in festerem Stahl müssen sie dicker sein"):
+        (
+            "as strong as the [Flansch:sg] itself, but more expensive. In S235 two [Kehlnaht:pl] "
+            "of about half the [Flansch:sg] thickness are as strong too; in stronger steel they "
+            "must be thicker"),
+    (
+        "wie stark der Flansch der Stütze am Knoten gedrückt ist, von 0 bis 1. Viel Druck lässt "
+        "ihren Steg früher ausweichen. Mit Rippen spielt die Zahl keine Rolle"):
+        (
+            "how strongly the [Flansch:sg] of the [Stütze:sg] is compressed at the joint, from 0 "
+            "to 1. High compression makes its [Steg:sg] buckle earlier. With [Steife:pl] the "
+            "number plays no part"),
+    (
+        "{traeger}, biegesteif an den Flansch einer Stütze {stuetze} geschweisst. N, V und M "
+        "gelten an der Fläche der Stütze."):
+        (
+            "{traeger}, rigidly welded to the [Flansch:sg] of [Stütze:a] {stuetze}. N, V and M "
+            "apply at the face of the [Stütze:sg]."),
+    "Überstand oben": "Projection at the top",
+    "Üblich etwa so dick wie der Flansch des Trägers":
+        "Usually about as thick as the [Flansch:sg] of the [Träger:sg]",
+    "üblich etwa so breit wie der Träger und so dick wie sein Flansch":
+        "usually about as wide as the [Träger:sg] and as thick as its [Flansch:sg]",
+    "Biegung im Knoten": "[Biegung:Sg] in the joint",
+    (
+        "Die Rippen gehen von Flansch zu Flansch, und ihre Ecken sind bei der Ausrundung der "
+        "Stütze ausgespart."):
+        (
+            "The [Steife:pl] run from [Flansch:sg] to [Flansch:sg], and they are cut away at the "
+            "root radius of the [Stütze:sg]."),
+    (
+        "Die Rippen stehen über den Flansch der {profil} hinaus: b_R darf höchstens {bis:.0f} mm "
+        "sein."):
+        (
+            "The [Steife:pl] extend beyond the [Flansch:sg] of the {profil}: b_R may be at most "
+            "{bis:.0f} mm."),
+    "Eine Rahmenecke: die Stütze hört über dem Träger auf":
+        "[Ecke:A] of [Rahmen:a]: the [Stütze:sg] stops above the [Träger:sg]",
+    "Eine auf jeder Seite des Stegs; ihre Ecken sind bei der Ausrundung ausgespart":
+        "One on each side of the [Steg:sg]; they are cut away at the root radius",
+    "Kraft je Länge auf jedem Rand des Blechs": "Force per length on each side of the [Blech:sg]",
+    "Schnitt über dem Träger": "[Schnitt:Sg] above the [Träger:sg]",
+    "Schubfeld mit Verstärkung": "[Schubfeld:Sg] with strengthening",
+    "Von der Oberkante des Trägers zum Ende der Stütze":
+        "From the top of the [Träger:sg] to the end of the [Stütze:sg]",
+    (
+        "Über dem Träger hat die äussere Naht keinen Platz: c_o muss mindestens {ab:.0f} mm sein, "
+        "oder die Flansche sind durchgeschweisst."):
+        (
+            "Above the [Träger:sg] there is no room for the outer [Naht:sg]: c_o must be at least "
+            "{ab:.0f} mm, or the [Flansch:pl] need full penetration."),
 }

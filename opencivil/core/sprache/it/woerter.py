@@ -255,6 +255,22 @@ WOERTER: Dict[str, Wort] = {
         "scantonatura", "scantonature", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «intaglio», das heisst hier der Schlitz"),
+    "Rahmenknoten": Wort(
+        "nodo di telaio", "nodi di telaio", "m",
+        quelle="keine gelesene Quelle, gängiger Fachbegriff",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Schubfeld": Wort(
+        "pannello d’anima", "pannelli d’anima", "m",
+        quelle="keine gelesene Quelle, gängiger Fachbegriff",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «pannello nodale»"),
+    "Stegblech": Wort(
+        "piatto di rinforzo dell’anima", "piatti di rinforzo dell’anima", "m",
+        quelle="keine gelesene Quelle, gängiger Fachbegriff",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Steife": Wort(
+        "irrigidimento", "irrigidimenti", "m",
+        quelle="keine gelesene Quelle, gängiger Fachbegriff",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; die Rippe im Stahlbau"),
     "Knotenblech": Wort(
         "fazzoletto", "fazzoletti", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

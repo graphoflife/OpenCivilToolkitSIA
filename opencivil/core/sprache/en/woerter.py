@@ -200,6 +200,22 @@ WOERTER: Dict[str, Wort] = {
         "notch", "notches", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «cope»"),
+    "Rahmenknoten": Wort(
+        "frame joint", "frame joints", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; auch «beam-to-column joint»"),
+    "Schubfeld": Wort(
+        "web panel", "web panels", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; amerikanisch «panel zone»"),
+    "Stegblech": Wort(
+        "supplementary web plate", "supplementary web plates", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; amerikanisch «doubler plate»"),
+    "Steife": Wort(
+        "stiffener", "stiffeners", "",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch; die Rippe im Stahlbau"),
     "Knotenblech": Wort(
         "gusset plate", "gusset plates", "",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

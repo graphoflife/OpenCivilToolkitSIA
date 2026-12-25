@@ -7,6 +7,32 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, siebter Teil a) – der geschweisste Rahmenknoten
+
+Neu unter «Stahl–Stahl»: ein Träger, biegesteif an den Flansch einer Stütze
+geschweisst. Beispiel: IPE 300 an HEA 200 aus S235, ohne Rippen. Unter der Kraft
+der Flansche gibt der Steg der Stütze bei 69 kNm nach, obwohl der Träger allein
+mehr könnte. Mit Rippen wären es 126 kNm. Das Schubfeld der Stütze bleibt aber
+bei 67 kNm, bis ein Stegblech dazukommt.
+
+Warum so gebaut:
+
+- **Alles kommt aus SIA 263.** Krafteinleitung (4.6), Schubfeld (6.6.3) und Nähte
+  (6.3) stehen dort mit Formel; die Eurocode-Norm für die Stirnplatte braucht es
+  dafür nicht. Darum kam der geschweisste Knoten zuerst.
+- **Flansche und Steg teilen sich das Moment** im Verhältnis ihrer Widerstände,
+  der Steg nur elastisch. So bekommt auch die Naht am Steg ihren Teil vom Moment,
+  statt nur die Querkraft.
+- **Rippen helfen dem Schubfeld nicht,** und das sagt die Maske: es sind zwei
+  Wahlen, Rippen und Stegbleche.
+- **Durchgeschweisste Flansche** haben keinen Nachweis der Naht, sondern einen
+  Satz, warum es keinen braucht.
+- **Nähte mit dem γ_M2 ihres Stahls:** die Kehlnaht nahm bisher immer den des
+  Blechs; jetzt den des ersten Teils, den sie verbindet.
+- **Datenfassung 34:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen, sechster Teil c) – Holz auf Beton
 
 Neu unter «Holz–Beton»: eine Holzstütze auf einer Stahlplatte und eine Schwelle,

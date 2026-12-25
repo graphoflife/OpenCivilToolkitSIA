@@ -75,7 +75,8 @@ export function ausklinkungkachel(art, e, aendern) {
 
 /**
  * Die Kachel «Bauteile» eines Trägers: beide Profile mit ihrem Stahl und woran
- * er bei der Art `art` angeschlossen wird -- die Stellungen aus `liste`.
+ * er bei der Art `art` angeschlossen wird -- die Stellungen aus `liste`; ohne
+ * sie geht es nur an eine Stütze.
  */
 export function bauteilkachel(art, liste, titel, e, aendern) {
   const setzen = (schluessel) => (w) => aendern((x) => { x[schluessel] = w; });
@@ -88,8 +89,8 @@ export function bauteilkachel(art, liste, titel, e, aendern) {
     schluessel: 'vb-bauteile', name: t('Bauteile'), titel: t('Bauteile'), hilfe: hilfeVon(art, 'bauteile'),
     inhalt: () => [
       karte(t('Träger'), [...profilZeilen(e.traeger, setzen('traeger')), traeger.zeile]),
-      karte(t('Tragendes Bauteil'), [
-        wahlBlock(t('Angeschlossen an'), schalter(liste, e[art].anschluss,
+      karte(liste ? t('Tragendes Bauteil') : t('Stütze'), [
+        liste && wahlBlock(t('Angeschlossen an'), schalter(liste, e[art].anschluss,
           (w) => aendern((x) => { x[art].anschluss = w; }), titel)),
         ...profilZeilen(e.tragend, setzen('tragend')), tragend.zeile,
       ]),

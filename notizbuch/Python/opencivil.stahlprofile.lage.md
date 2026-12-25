@@ -1,5 +1,5 @@
 ---
-erzeugt: 31a803868309
+erzeugt: a629c66f818d
 art: modul
 tags: [modul]
 ---
@@ -198,6 +198,7 @@ einziges steht unten.
 - [[opencivil.stahlbau.schub]]
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlprofile.bleche]]
+- [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.zeichnung]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.katalogdaten]]

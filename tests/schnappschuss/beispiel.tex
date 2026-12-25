@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-719 Berechnungen ausgeführt, 890 Werte bestimmt.
+728 Berechnungen ausgeführt, 898 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -8560,6 +8560,208 @@ n = 0.9 \quad \le \quad 1 = 1
 \end{equation*}
 Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
 
+\subsection{Rahmenknoten: Träger biegesteif an Stütze}
+\noindent\textbf{Dicke der Kehlnähte an den Flanschen des Trägers}
+\begin{equation*}
+a_f = 6\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnähte am Steg des Trägers}
+\begin{equation*}
+a_w = 4\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit des Schweissguts} \hfill \normref{SIA 263:2013, 6.3.2.2}
+\begin{equation*}
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Längsdruckspannung in der Stütze am Knoten, bezogen auf f\_y/γ\_M1} \hfill \normref{SIA 263:2013, 4.6.3.1}
+\begin{equation*}
+\eta_S = 1
+\end{equation*}
+\subsubsection{Form}
+IPE 300, biegesteif an den Flansch einer Stütze HEA 200 geschweisst. N, V und M gelten an der Fläche der Stütze.
+
+\noindent\textbf{Zwischen den Achsen der Flansche des Trägers}
+\begin{equation*}
+z = h_T - t_{f,T} = 300\,\mathrm{mm} - 10.7\,\mathrm{mm} = 289.3\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Was der Steg des Trägers vom Moment trägt} \hfill \normref{SIA 263:2013, 6.6.2.3}
+\begin{equation*}
+M_{w,Rd} = \frac{t_{w,T} \cdot \left(z\right)^{2}}{6} \cdot f_{yd} = \frac{7.1\,\mathrm{mm} \cdot \left(289.3\,\mathrm{mm}\right)^{2}}{6} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 33.5\,\mathrm{kNm}
+\end{equation*}
+\paragraph{An jedem Flansch des Trägers}
+\noindent\textbf{Breite, auf der der Steg der Stütze mitträgt} \hfill \normref{SIA 263:2013, 4.6.2.1, Figur 10}
+\begin{equation*}
+b_{w} = t_{f,T} + 10 \cdot t_{f,S} = 10.7\,\mathrm{mm} + 10 \cdot 10\,\mathrm{mm} = 110.7\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Der Steg der Stütze, bis er fliesst} \hfill \normref{SIA 263:2013, 4.6.2.1, (14)}
+\begin{equation*}
+F_{w,Rd} = b_{w} \cdot t_{w,S} \cdot f_{yd} = 110.7\,\mathrm{mm} \cdot 6.5\,\mathrm{mm} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 243.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Breite, auf der der Flansch des Trägers mitträgt} \hfill \normref{SIA 263:2013, 4.6.2.1, Figur 10}
+\begin{equation*}
+\begin{aligned}
+  b_{f} &= \min\left[t_{w,S} + 10 \cdot t_{f,S};\ b_T;\ b_{St}\right] \\
+  &= \min\left[6.5\,\mathrm{mm} + 10 \cdot 10\,\mathrm{mm};\ 150\,\mathrm{mm};\ 200\,\mathrm{mm}\right] \\
+  &= 106.5\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Der Flansch des Trägers, bis er fliesst} \hfill \normref{SIA 263:2013, 4.6.2.1, (14)}
+\begin{equation*}
+F_{f,Rd} = b_{f} \cdot t_{f,T} \cdot f_{yd} = 106.5\,\mathrm{mm} \cdot 10.7\,\mathrm{mm} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 385.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Beiwert für die Schlankheit des Flanschs} \hfill \normref{SIA 263:2013, 4.6.3.1}
+\begin{equation*}
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_{f,S}}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{200\,\mathrm{mm} / 2}{5 \cdot 10\,\mathrm{mm}}};\ 1.25\right] = 1.189
+\end{equation*}
+\noindent\textbf{Beiwert für die Schlankheit des Stegs} \hfill \normref{SIA 263:2013, 4.6.3.1}
+\begin{equation*}
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_{w,S}}{h_{St} - t_{f,S}}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 6.5\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}}};\ 1\right] = 1.472
+\end{equation*}
+\noindent\textbf{Beiwert für die Länge, auf der die Kraft angreift} \hfill \normref{SIA 263:2013, 4.6.3.1}
+\begin{equation*}
+\beta_3 = \min\left[1 + \frac{t_{f,T}}{h_{St} - t_{f,S}};\ 1.5\right] = \min\left[1 + \frac{10.7\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}};\ 1.5\right] = 1.059
+\end{equation*}
+\noindent\textbf{Beiwert für die Druckspannung in der Stütze} \hfill \normref{SIA 263:2013, 4.6.3.1}
+\begin{equation*}
+\beta_4 = \min\left[1.5 - \eta_S;\ 1\right] = \min\left[1.5 - 1;\ 1\right] = 0.5
+\end{equation*}
+\noindent\textbf{Der Steg der Stütze, bis er ausweicht} \hfill \normref{SIA 263:2013, 4.6.3.1, (15)}
+\begin{equation*}
+\begin{aligned}
+  F_{D,Rd} &= \frac{0.5 \cdot \left(t_{w,S}\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_{f,S}}{t_{w,S}}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{0.5 \cdot \left(6.5\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10\,\mathrm{mm}}{6.5\,\mathrm{mm}}} \cdot 1.189 \cdot 1.472 \cdot 1.059 \cdot 0.5 \\
+  &= 199.8\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Auf Zug überträgt der Flansch} \hfill \normref{SIA 263:2013, 6.6.2.4}
+\begin{equation*}
+H_{Z,Rd} = \min\left[F_{w,Rd};\ F_{f,Rd}\right] = \min\left[243.3\,\mathrm{kN};\ 385.3\,\mathrm{kN}\right] = 243.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Auf Druck überträgt der Flansch} \hfill \normref{SIA 263:2013, 6.6.2.4}
+\begin{equation*}
+\begin{aligned}
+  H_{D,Rd} &= \min\left[F_{w,Rd};\ F_{f,Rd};\ F_{D,Rd}\right] \\
+  &= \min\left[243.3\,\mathrm{kN};\ 385.3\,\mathrm{kN};\ 199.8\,\mathrm{kN}\right] \\
+  &= 199.8\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\paragraph{Schubfeld in der Stütze}
+\noindent\textbf{Schubfläche der Stütze} \hfill \normref{SIA 263:2013, 5.1.4.1, (41a)}
+\begin{equation*}
+A_v = 1808\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Was der Steg der Stütze im Schubfeld trägt} \hfill \normref{SIA 263:2013, 6.6.3.3, (89)}
+\begin{equation*}
+V_{S,Rd} = \frac{\tau_S \cdot A_v}{\gamma_{M1}} = \frac{205\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1808\,\mathrm{mm}^{2}}{1.05} = 353\,\mathrm{kN}
+\end{equation*}
+\hinweis{Annahme}{Das Moment geht als Kräftepaar durch die Flansche, dazu trägt der Steg elastisch mit. Eine Normalkraft geht je zur Hälfte durch die Flansche, die Querkraft durch den Steg.}
+\hinweis{Annahme}{Die Querkraft der Stütze entlastet das Schubfeld in der Regel. Sie ist hier nicht abgezogen.}
+\subsubsection{Nicht geprüft}
+Träger und Stütze selbst, auch das Moment, das die Stütze aus dem Träger bekommt.
+
+Ein zweiter Träger auf der anderen Seite der Stütze: das Schubfeld bekommt dann beide Momente, je nach ihrer Richtung zusammen oder gegeneinander.
+
+Ob die Flansche von Träger und Stütze seitlich gehalten sind.
+
+Wie weit sich der Knoten verdreht: ganz starr ist er nur mit Rippen und starkem Schubfeld.
+
+Ermüdung, Erdbeben und Brand.
+
+\hinweis{Hinweis}{Schubfeld und Steg der Stütze sind zugleich über die Hälfte ausgenützt. Wie sich beides am selben Ort beeinflusst, ist nicht gerechnet: Rippen oder ein Stegblech schaffen Abstand.}
+\subsection{Biegung im Knoten}
+\subsubsection{Biegung im Knoten – GZT}
+\noindent\textbf{Der schwächere der beiden Flansche}
+\begin{equation*}
+H_{Rd} = \min\left[H_{Z,Rd};\ H_{D,Rd}\right] = \min\left[243.3\,\mathrm{kN};\ 199.8\,\mathrm{kN}\right] = 199.8\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Biegewiderstand des Knotens} \hfill \normref{SIA 263:2013, 6.6.2.3}
+\begin{equation*}
+M_{Rd} = H_{Rd} \cdot z + M_{w,Rd} = 199.8\,\mathrm{kN} \cdot 289.3\,\mathrm{mm} + 33.5\,\mathrm{kNm} = 91.3\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Moment gegen Biegewiderstand}
+\begin{equation*}
+M_{Ed} = 60\,\mathrm{kNm} \quad \le \quad M_{Rd} = 91.3\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{M,\text{GZT}} = \frac{M_{Rd}}{M_{Ed}} = \frac{91.3\,\mathrm{kNm}}{60\,\mathrm{kNm}} = 1.52 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Schubfeld in der Stütze}
+\subsubsection{Schubfeld in der Stütze – GZT}
+\noindent\textbf{Schub im Schubfeld, ohne die Querkraft der Stütze} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+V_{Kn,Ed} = \frac{M_{Ed}}{z} + \frac{N_{Ed}}{2} = \frac{60\,\mathrm{kNm}}{289.3\,\mathrm{mm}} + \frac{0\,\mathrm{kN}}{2} = 207.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Schub gegen Schubwiderstand}
+\begin{equation*}
+V_{Kn,Ed} = 207.4\,\mathrm{kN} \quad \le \quad V_{Rd} = 353\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{VKn,\text{GZT}} = \frac{V_{Rd}}{V_{Kn,Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Kehlnaht am Flansch}
+\subsubsection{Kehlnaht am Flansch – GZT}
+\noindent\textbf{Kraft im stärker belasteten Flansch} \hfill \normref{SIA 263:2013, 6.6.2.5}
+\begin{equation*}
+H_{Ed} = \frac{M_{Ed} - M_{w,Ed}}{z} + \frac{N_{Ed}}{2} = \frac{60\,\mathrm{kNm} - 22\,\mathrm{kNm}}{289.3\,\mathrm{mm}} + \frac{0\,\mathrm{kN}}{2} = 131.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Länge der beiden Nähte, aussen und innen am Flansch} \hfill \normref{SIA 263:2013, 6.3.4}
+\begin{equation*}
+l_f = 2 \cdot b_f - t_w - 2 \cdot r = 2 \cdot 106.5\,\mathrm{mm} - 7.1\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} = 176\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge in den Nähten}
+\begin{equation*}
+q_{f,Ed} = \frac{H_{Ed}}{n \cdot l_f} = \frac{131.3\,\mathrm{kN}}{1 \cdot 176\,\mathrm{mm}} = 747\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a_f \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a_f \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+q_{f,Ed} = 747\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Ff,\text{GZT}} = \frac{F_{w,Rd}}{q_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{747\,\mathrm{N}/\mathrm{mm}} = 1.97 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Kehlnaht am Steg}
+\subsubsection{Kehlnaht am Steg – GZT}
+Die Naht trägt V und den Teil des Moments, der durch den Steg geht: 22.0 kNm von 60.0 kNm.
+
+\noindent\textbf{Je Naht am äussersten Punkt, aus N und M}
+\begin{equation*}
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{0\,\mathrm{kN}}{2 \cdot 279\,\mathrm{mm}} + \frac{6 \cdot 22.01\,\mathrm{kNm}}{2 \cdot \left(279\,\mathrm{mm}\right)^{2}} = 851\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Je Naht aus V}
+\begin{equation*}
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{80\,\mathrm{kN}}{2 \cdot 279\,\mathrm{mm}} = 144\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Resultierende je Länge} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(851\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(144\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 863\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a_w \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a_w \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 863\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{863\,\mathrm{N}/\mathrm{mm}} = 1.14 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
 \subsection{Grundbruch: Fundament Stütze}
 \noindent\textbf{Reibungswinkel, charakteristisch, «Kies, sandig»}
 \begin{equation*}
@@ -14264,6 +14466,62 @@ A_H = b \cdot h
 \begin{equation*}
 A_{eff} = \min\left[b + 2 \cdot c;\ b_p\right] \cdot \min\left[h + 2 \cdot c;\ h_p\right]
 \end{equation*}
+\noindent\textbf{Zwischen den Achsen der Flansche des Trägers}
+\begin{equation*}
+z = h_T - t_{f,T}
+\end{equation*}
+\noindent\textbf{Was der Steg des Trägers vom Moment trägt} \hfill \normref{SIA 263:2013, 6.6.2.3}
+\begin{equation*}
+M_{w,Rd} = \frac{t_{w,T} \cdot \left(z\right)^{2}}{6} \cdot f_{yd}
+\end{equation*}
+\noindent\textbf{Breite, auf der der Steg der Stütze mitträgt} \hfill \normref{SIA 263:2013, 4.6.2.1, Figur 10}
+\begin{equation*}
+b_{w} = t_{f,T} + 10 \cdot t_{f,S}
+\end{equation*}
+\noindent\textbf{Der Steg der Stütze, bis er fliesst} \hfill \normref{SIA 263:2013, 4.6.2.1, (14)}
+\begin{equation*}
+F_{w,Rd} = b_{w} \cdot t_{w,S} \cdot f_{yd}
+\end{equation*}
+\noindent\textbf{Breite, auf der der Flansch des Trägers mitträgt} \hfill \normref{SIA 263:2013, 4.6.2.1, Figur 10}
+\begin{equation*}
+b_{f} = \min\left[t_{w,S} + 10 \cdot t_{f,S};\ b_T;\ b_{St}\right]
+\end{equation*}
+\noindent\textbf{Der Flansch des Trägers, bis er fliesst} \hfill \normref{SIA 263:2013, 4.6.2.1, (14)}
+\begin{equation*}
+F_{f,Rd} = b_{f} \cdot t_{f,T} \cdot f_{yd}
+\end{equation*}
+\noindent\textbf{Beiwert für die Schlankheit des Flanschs} \hfill \normref{SIA 263:2013, 4.6.3.1}
+\begin{equation*}
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_{f,S}}};\ 1.25\right]
+\end{equation*}
+\noindent\textbf{Beiwert für die Schlankheit des Stegs} \hfill \normref{SIA 263:2013, 4.6.3.1}
+\begin{equation*}
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_{w,S}}{h_{St} - t_{f,S}}};\ 1\right]
+\end{equation*}
+\noindent\textbf{Beiwert für die Länge, auf der die Kraft angreift} \hfill \normref{SIA 263:2013, 4.6.3.1}
+\begin{equation*}
+\beta_3 = \min\left[1 + \frac{t_{f,T}}{h_{St} - t_{f,S}};\ 1.5\right]
+\end{equation*}
+\noindent\textbf{Beiwert für die Druckspannung in der Stütze} \hfill \normref{SIA 263:2013, 4.6.3.1}
+\begin{equation*}
+\beta_4 = \min\left[1.5 - \eta_S;\ 1\right]
+\end{equation*}
+\noindent\textbf{Der Steg der Stütze, bis er ausweicht} \hfill \normref{SIA 263:2013, 4.6.3.1, (15)}
+\begin{equation*}
+F_{D,Rd} = \frac{0.5 \cdot \left(t_{w,S}\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_{f,S}}{t_{w,S}}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4
+\end{equation*}
+\noindent\textbf{Auf Zug überträgt der Flansch} \hfill \normref{SIA 263:2013, 6.6.2.4}
+\begin{equation*}
+H_{Z,Rd} = \min\left[F_{w,Rd};\ F_{f,Rd}\right]
+\end{equation*}
+\noindent\textbf{Auf Druck überträgt der Flansch} \hfill \normref{SIA 263:2013, 6.6.2.4}
+\begin{equation*}
+H_{D,Rd} = \min\left[F_{w,Rd};\ F_{f,Rd};\ F_{D,Rd}\right]
+\end{equation*}
+\noindent\textbf{Was der Steg der Stütze im Schubfeld trägt} \hfill \normref{SIA 263:2013, 6.6.3.3, (89)}
+\begin{equation*}
+V_{S,Rd} = \frac{\tau_S \cdot A_v}{\gamma_{M1}}
+\end{equation*}
 \subsection{Abscheren der Schrauben}
 \noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
 \begin{equation*}
@@ -14692,6 +14950,33 @@ R_{B,d} = f_{Rd} \cdot A_{eff}
 \noindent\textbf{Wie viel vom Widerstand des Produkts Querkraft und Zug zusammen brauchen} \hfill \normref{nach Vorgabe}
 \begin{equation*}
 n = \frac{V_{Ed}}{V_{Rd}} + \frac{Z_{Ed}}{Z_{Rd}}
+\end{equation*}
+\subsection{Biegung im Knoten}
+\noindent\textbf{Der schwächere der beiden Flansche}
+\begin{equation*}
+H_{Rd} = \min\left[H_{Z,Rd};\ H_{D,Rd}\right]
+\end{equation*}
+\noindent\textbf{Biegewiderstand des Knotens} \hfill \normref{SIA 263:2013, 6.6.2.3}
+\begin{equation*}
+M_{Rd} = H_{Rd} \cdot z + M_{w,Rd}
+\end{equation*}
+\subsection{Schubfeld in der Stütze}
+\noindent\textbf{Schub im Schubfeld, ohne die Querkraft der Stütze} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+V_{Kn,Ed} = \frac{M_{Ed}}{z} + \frac{N_{Ed}}{2}
+\end{equation*}
+\subsection{Kehlnaht am Flansch}
+\noindent\textbf{Kraft im stärker belasteten Flansch} \hfill \normref{SIA 263:2013, 6.6.2.5}
+\begin{equation*}
+H_{Ed} = \frac{M_{Ed} - M_{w,Ed}}{z} + \frac{N_{Ed}}{2}
+\end{equation*}
+\noindent\textbf{Länge der beiden Nähte, aussen und innen am Flansch} \hfill \normref{SIA 263:2013, 6.3.4}
+\begin{equation*}
+l_f = 2 \cdot b_f - t_w - 2 \cdot r
+\end{equation*}
+\noindent\textbf{Kraft je Länge in den Nähten}
+\begin{equation*}
+q_{f,Ed} = \frac{H_{Ed}}{n \cdot l_f}
 \end{equation*}
 \subsection{Fundament}
 \noindent\textbf{Reibungswinkel, Bemessungswert} \hfill \normref{SIA 267:2013, 5.3.2.1, (5)}
@@ -15946,6 +16231,32 @@ Druck auf Mörtel und Beton & GZT & $R_{B,d} = 601.5\,\mathrm{kN}$ & $P_{Ed} = 1
 Querkraft und Abheben am Holz & Wind hebt ab & $1 = 1$ & $n = 0.90$ & $1.11$ \\
 \hline
 \end{xltabular}
+\subsection{Träger biegesteif an Stütze}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+a_f = 6\,\mathrm{mm} \qquad a_w = 4\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrrrrr}
+\hline
+Kombination & $V_{Ed}\ [\mathrm{kN}]$ & $N_{Ed}\ [\mathrm{kN}]$ & $M_{Ed}\ [\mathrm{kNm}]$ & Kraft im Flansch [kN] & Schub im Schubfeld [kN] \\
+\hline
+\endhead
+GZT & $80.0$ & $0.0$ & $-60.0$ & $131.3$ & $207.4$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Biegung im Knoten & GZT & $M_{Rd} = 91.3\,\mathrm{kNm}$ & $M_{Ed} = 60.0\,\mathrm{kNm}$ & $1.52$ \\
+Schubfeld in der Stütze & GZT & $V_{Rd} = 353.0\,\mathrm{kN}$ & $V_{Kn,Ed} = 207.4\,\mathrm{kN}$ & $1.70$ \\
+Kehlnaht am Flansch & GZT & $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ & $q_{f,Ed} = 747\,\mathrm{N}/\mathrm{mm}$ & $1.97$ \\
+Kehlnaht am Steg & GZT & $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ & $F_{Ed} = 863\,\mathrm{N}/\mathrm{mm}$ & $1.14$ \\
+\hline
+\end{xltabular}
+\hinweis{Hinweis}{Schubfeld und Steg der Stütze sind zugleich über die Hälfte ausgenützt. Wie sich beides am selben Ort beeinflusst, ist nicht gerechnet: Rippen oder ein Stegblech schaffen Abstand.}
 \subsection{Fundament Stütze}
 \noindent\textbf{Angaben zum Fundament}
 \begin{equation*}
@@ -17004,6 +17315,14 @@ Erfüllungsgrad Querkraft und Abheben am Holz – GZT & $\alpha_{V,\text{GZT}}$ 
 Erfüllungsgrad Querkraft und Abheben am Holz – Wind hebt ab & $\alpha_{V,\text{Wind hebt ab}}$ & $1.11$ &  & berechnet \\
 Dicke der Fussplatte & $t$ & $15$ & mm & Vorgabe \\
 Dicke der Mörtelfuge & $t_m$ & $20$ & mm & Vorgabe \\
+Dicke der Kehlnähte am Steg des Trägers & $a_w$ & $4$ & mm & Vorgabe \\
+Dicke der Kehlnähte an den Flanschen des Trägers & $a_f$ & $6$ & mm & Vorgabe \\
+Längsdruckspannung in der Stütze am Knoten, bezogen auf f\_y/γ\_M1 & $\eta_S$ & $1$ &  & Vorgabe \\
+Zugfestigkeit des Schweissguts & $f_{uE}$ & $510$ & N/mm² & Vorgabe \\
+Erfüllungsgrad Kehlnaht am Flansch – GZT & $\alpha_{Ff,\text{GZT}}$ & $1.97$ &  & berechnet \\
+Erfüllungsgrad Biegung im Knoten – GZT & $\alpha_{M,\text{GZT}}$ & $1.52$ &  & berechnet \\
+Erfüllungsgrad Schubfeld in der Stütze – GZT & $\alpha_{VKn,\text{GZT}}$ & $1.70$ &  & berechnet \\
+Erfüllungsgrad Kehlnaht am Steg – GZT & $\alpha_{Fw,\text{GZT}}$ & $1.14$ &  & berechnet \\
 Abstand untereinander, längs der Faser & $a_1$ & $85$ & mm & Vorgabe \\
 Abstand der Reihen quer zur Faser & $a_2$ & $50$ & mm & Vorgabe \\
 Von der vordersten Spalte bis zum Hirnholz & $a_3$ & $85$ & mm & Vorgabe \\

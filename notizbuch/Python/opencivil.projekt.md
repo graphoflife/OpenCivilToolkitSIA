@@ -1,5 +1,5 @@
 ---
-erzeugt: f83e9d2fd46e
+erzeugt: 8e537572768a
 art: modul
 tags: [modul]
 ---
@@ -162,6 +162,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.verbindung_fuss]] – der Fuss einer Stahlstütze auf Beton, wie die Oberfläche ihn beschreibt.
 - [[opencivil.projekt.verbindung_holz]] – die Verbindungen im Holz, wie die Oberfläche sie beschreibt.
 - [[opencivil.projekt.verbindung_holz_beton]] – ein Holz auf Beton, wie die Oberfläche es beschreibt.
+- [[opencivil.projekt.verbindung_stahl]] – biegesteife Stahlverbindungen, wie die Oberfläche sie beschreibt.
 
 ## Braucht
 

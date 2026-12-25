@@ -2685,7 +2685,7 @@ SAETZE: Dict[str, str] = {
             "The [Normalkraft:sg] alone already cannot be resisted: it would have to be this much "
             "smaller."),
     "Schubbeulen des Blechs, ohne Quersteifen":
-        "[Schub:Sg] buckling of the [Blech:sg], without transverse stiffeners",
+        "[Schub:Sg] buckling of the [Blech:sg], without transverse [Steife:pl]",
     "Schubfestigkeit, mit η": "[Scherfestigkeit:Sg], with η",
     "Schubfluss aus der Kraft im abgetrennten Teil":
         "[Schubfluss:Sg] from the force in the separated part",

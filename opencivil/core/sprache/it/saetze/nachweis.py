@@ -1233,7 +1233,7 @@ SAETZE: Dict[str, str] = {
         " und Ausrundungen zählen nicht (nach Vorgabe, nicht nachgeschlagen)."):
         (
             "[Blech:Il] ha spessore costante, la sua area è distribuita uniformemente sulla "
-            "lunghezza sviluppata; gli irrigidimenti stampati e i raccordi non contano (per "
+            "lunghezza sviluppata; [Steife:i] stampati e i raccordi non contano (per "
             "impostazione, non verificato [Norm:nel])."),
     "Das Blech je Rippe: Steg, Abwicklung, Dicke und Schwerpunkt":
         "[Blech:Il] per [Rippe:sg]: [Steg:sg], lunghezza sviluppata, spessore e [Schwerpunkt:sg]",
@@ -2684,7 +2684,7 @@ SAETZE: Dict[str, str] = {
             "Già [Normalkraft:il] da solo non è sopportato: dovrebbe essere minore di questa "
             "quantità."),
     "Schubbeulen des Blechs, ohne Quersteifen":
-        "[Beulen:Sg] per [Schub:sg] [Blech:del], senza irrigidimenti trasversali",
+        "[Beulen:Sg] per [Schub:sg] [Blech:del], senza [Steife:pl] trasversali",
     "Schubfestigkeit, mit η": "[Scherfestigkeit:Sg], con η",
     "Schubfluss aus der Kraft im abgetrennten Teil":
         "[Schubfluss:Sg] dalla forza nella parte separata",
