@@ -1,5 +1,5 @@
 ---
-erzeugt: a52c538daa9d
+erzeugt: 7f1c421df56d
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -551,6 +551,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.vollgewinde]] – ein Nebenträger, mit schrägen Schrauben am Hauptträger.
       - [[opencivil.verbindungen.arten.winkelanschluss]] – der Winkelanschluss: ein Träger an ein oder zwei Winkeln.
       - [[opencivil.verbindungen.arten.winkelanschluss_bild]] – Ansicht und Schnitt eines Winkelanschlusses.
+      - [[opencivil.verbindungen.arten.winkelverbinder]] – ein Holz auf einem anderen, mit Winkeln gehalten.
     - [[opencivil.verbindungen.bausteine]] – woraus eine Verbindung für ihre Nachweise besteht.
     - [[opencivil.verbindungen.bauteil]] – eine Verbindung im Rechenwerk.
     - [[opencivil.verbindungen.druckstoss]] – woraus ein Druckstoss zweier Hölzer für seine Nachweise besteht.

@@ -272,6 +272,14 @@ export const ZEICHEN = {
   'vb-balkenschuh': {
     pfade: ['M3 6h5v13H3z M16 6h5v13h-5z', 'M8 19h8 M8 6v13 M16 6v13', 'M5.5 9v.01 M5.5 12.5v.01 M5.5 16v.01 M18.5 9v.01 M18.5 12.5v.01 M18.5 16v.01'],
   },
+  // Oben ein Holz, darunter das andere, in beiden Ecken ein Winkel.
+  'vb-art-winkelverbinder': {
+    pfade: ['M8.5 2.5h7V13h-7z M2 13h20v8.5H2z', 'M6.5 6.5V11H3 M17.5 6.5V11H21'],
+  },
+  // Ein Winkel allein, mit seinen Löchern.
+  'vb-winkelverbinder': {
+    pfade: ['M5 3h4v12h12v4H5z', 'M7 6v.01 M7 10v.01 M13 17v.01 M17.5 17v.01'],
+  },
   // Eine Schraube mit Gewinde bis zum Kopf.
   'vb-vollgewinde': {
     pfade: ['M4 4l3-1.5 M4 4l-1.5 3 M4.5 4.5L20 20', 'M9.5 6l-3.5 3.5 M12.5 9L9 12.5 M15.5 12L12 15.5 M18.5 15L15 18.5'],

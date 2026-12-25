@@ -1,5 +1,5 @@
 ---
-erzeugt: 069f337837b2
+erzeugt: b6c7cab47469
 art: modul
 tags: [modul]
 ---
@@ -251,5 +251,7 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
+- [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.mittel.formteil]]
 - [[opencivil.verbindungen.mittel.unterlage]]

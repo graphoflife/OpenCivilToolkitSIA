@@ -1,5 +1,5 @@
 ---
-erzeugt: b979d5a373f4
+erzeugt: 4efb20651499
 art: modul
 tags: [modul]
 ---
@@ -239,5 +239,6 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
+- [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.verbindungsdaten]]

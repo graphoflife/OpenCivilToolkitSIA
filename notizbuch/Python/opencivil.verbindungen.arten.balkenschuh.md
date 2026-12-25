@@ -1,5 +1,5 @@
 ---
-erzeugt: 24e68664e000
+erzeugt: 314093db4aac
 art: modul
 tags: [modul]
 ---
@@ -32,14 +32,6 @@ gegen Verdrehen: die App sagt es.
 SI-Basis.
 
 ## Inhalt
-
-### widerstandsfeld
-
-```python
-def widerstandsfeld(kurz: str, index: str, beschreibung: str, text: str, wert: Datenblattwert, hinweis: str='') -> Feld
-```
-
-Ein Widerstand aus dem Datenblatt, kennzeichnend oder als Bemessungswert.
 
 ### Form
 
@@ -160,7 +152,6 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 ## Braucht
 
 - [[opencivil.core.berechnung]]
-- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]

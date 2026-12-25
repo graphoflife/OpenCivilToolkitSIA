@@ -1,5 +1,5 @@
 ---
-erzeugt: 8217eebe5a12
+erzeugt: 2984cb459684
 art: modul
 tags: [modul]
 ---
@@ -150,6 +150,7 @@ Wortschatzes) noch in [[opencivil.core.sprache.normstelle#Konstanten|BLEIBT]] st
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
+- [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.unterlage]]

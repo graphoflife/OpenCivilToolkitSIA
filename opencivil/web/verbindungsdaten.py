@@ -50,6 +50,7 @@ from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.schwelle import Schwelle
 from opencivil.verbindungen.arten.versatz import Strebenversatz, Versatzform
 from opencivil.verbindungen.arten.vollgewinde import Vollgewindeanschluss
+from opencivil.verbindungen.arten.winkelverbinder import Winkelverbinder, Winkelzahl
 from opencivil.verbindungen.arten.schwellebeton import SchwelleAufBeton
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
@@ -351,6 +352,7 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Schwelle: _in_der_fuge, Holzauflager: _in_der_fuge,
     Strebenversatz: _am_versatz,
     Vollgewindeanschluss: _an_schraegen_schrauben, Balkenschuh: _am_formteil,
+    Winkelverbinder: _am_formteil,
     Stuetzenfuss: _am_fuss, Eingespannt: _an_den_ankern,
     Holzstuetze: _unter_der_holzstuetze, SchwelleAufBeton: _unter_der_schwelle,
     Betonierfuge: _an_der_betonfuge, Bewehrungsanschluss: _an_der_betonfuge}
@@ -414,6 +416,7 @@ def katalog() -> Dict[str, Any]:
         "schraubenstellungen": stellungen(vollgewinde.Schraubenstellung, bild="vb-schraeg"),
         "schraubenprodukte": stellungen(vollgewinde.Schraubenprodukt),
         "datenblattwerte": stellungen(Datenblattwert),
+        "verbinderzahlen": stellungen(Winkelzahl),
         "druckwege": stellungen(stuetzenfuss.Druckweg),
         "querrichtungen": stellungen(stuetzenfuss.Querrichtung, bild="vb-richtung"),
         "schubwege": stellungen(stuetzenfuss.Schubweg, bild="vb-schub"),

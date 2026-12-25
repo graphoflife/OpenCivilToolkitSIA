@@ -26,7 +26,6 @@ from types import SimpleNamespace
 from typing import List, Sequence
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import KN
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
@@ -39,7 +38,7 @@ from opencivil.verbindungen.arten.nebentraeger import haupttraegerfelder, nebent
 from opencivil.verbindungen.bauteil import Kraftspalte, Verbindungsbefund
 from opencivil.verbindungen.mittel import formteil as regeln
 from opencivil.verbindungen.mittel.formteil import (
-    Datenblattwert, Formteilanschluss, Formteilkraefte, Queranschluss, Richtung,
+    Datenblattwert, Formteilanschluss, Formteilkraefte, Queranschluss, Richtung, widerstandsfeld,
 )
 from opencivil.verbindungen.nachweise import NICHTS
 from opencivil.verbindungen.nachweise_formteil import NACHWEISE
@@ -54,14 +53,6 @@ AUF = Richtung("R_auf", ("V_Ed", "V_{Ed}"), T("Was der Schuh nach oben hält"),
                T("Die Querkraft hebt den Nebenträger an, und der Schuh hat keinen Widerstand dagegen."))
 ZUG = Richtung("R_N", ("N_Ed", "N_{Ed}"), T("Was der Schuh längs des Nebenträgers hält"),
                T("Der Nebenträger zieht am Schuh, und der Schuh hat keinen Widerstand dagegen."))
-
-
-def widerstandsfeld(kurz: str, index: str, beschreibung: str, text: str, wert: Datenblattwert,
-                    hinweis: str = "") -> Feld:
-    """Ein Widerstand aus dem Datenblatt, kennzeichnend oder als Bemessungswert."""
-    k = "k" if wert is Datenblattwert.KENNZEICHNEND else "d"
-    return Feld(kurz, f"R_{{{index},{k}}}", KN, beschreibung, 1, "nach Vorgabe", beschriftung=text,
-                schritt=1, hinweis=hinweis)
 
 
 def _schuh(wert: Datenblattwert) -> List[Feld]:
@@ -141,7 +132,7 @@ class Form:
             wert is Datenblattwert.KENNZEICHNEND, quelle, (self.b, self.h),
             (Queranschluss("holz", T("der Nebenträger"), "h", None, self.z_o),
              Queranschluss("holz_2", T("der Hauptträger"), "h_2", self.o + self.h - self.z_u,
-                           self.unten + self.z_o)), self.verstaerkt)
+                           self.unten + self.z_o)), self.verstaerkt, gedrueckt=("holz_2",))
 
     def zeichnung(self) -> List[Sicht]:
         return formteil_bild.balkenschuh(self)

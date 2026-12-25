@@ -1,6 +1,6 @@
 # Voll
 
-3329 Berechnungen ausgeführt, 4211 Werte bestimmt.
+3370 Berechnungen ausgeführt, 4252 Werte bestimmt.
 
 ## Herleitung
 
@@ -440,6 +440,12 @@ $$
 
 $$
 f_{v,d,\text{D30}} = 2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Druckfestigkeit quer zur Faser** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
+
+$$
+f_{c,90,d,\text{D30}} = 5.3\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 ### Profilblechstahl: SE 350 G
@@ -59104,6 +59110,536 @@ Der Anschluss reicht über 71 % der Höhe: ab 70 % braucht es keine Verstärkung
 
 Keine Einwirkung → kein Nachweis.
 
+### Winkelverbinder: Balken auf Eiche
+
+**Breite des oberen Holzes**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Höhe des oberen Holzes**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Widerstand der Verstärkung gegen Querzug, als Bemessungswert**
+
+$$
+R_{90,d} = 6\,\mathrm{kN}
+$$
+
+**Breite des unteren Holzes**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Höhe des unteren Holzes**
+
+$$
+h_2 = 200\,\mathrm{mm}
+$$
+
+**Von der Fuge zwischen den Hölzern zum obersten Nagel**
+
+$$
+z_o = 80\,\mathrm{mm}
+$$
+
+**Wie tief die Nägel von oben ins untere Holz reichen**
+
+$$
+z_u = 60\,\mathrm{mm}
+$$
+
+**Widerstand eines Winkels gegen Abheben** *(nach Vorgabe)*
+
+$$
+R_{auf,d} = 4\,\mathrm{kN}
+$$
+
+**Widerstand eines Winkels längs des oberen Holzes** *(nach Vorgabe)*
+
+$$
+R_{H,d} = 3\,\mathrm{kN}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+Oben 100 × 200 mm aus C24, quer auf 140 × 200 mm aus D30, gehalten mit 2 Winkeln. V und N wirken in der Fuge.
+
+> **Annahme:** Es gilt, was der Anbieter des Winkels vorgibt (SIA 265:2012, 8.6): seine Widerstände schliessen Blech und Nägel ein. Drückt das obere Holz nach unten, geht das von Holz zu Holz.
+
+#### Nicht geprüft
+
+Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Winkels verlangt.
+
+Eine Kraft quer zum oberen Holz.
+
+Der Querzug im unteren Holz aus der Kraft längs des oberen.
+
+Die Hölzer neben dem Anschluss.
+
+Ermüdung, Erdbeben und Brand.
+
+### Formteil nach Datenblatt
+
+#### Formteil nach Datenblatt – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+#### Formteil nach Datenblatt – Wind hebt ab
+
+Widerstände nach: angenommen, für das Beispiel.
+
+**Alle Teile zusammen** *(nach Vorgabe)*
+
+$$
+R_{auf,d,ges} = 2 \cdot R_{auf,d} = 2 \cdot 4\,\mathrm{kN} = 8\,\mathrm{kN}
+$$
+
+**Alle Teile zusammen** *(nach Vorgabe)*
+
+$$
+R_{H,d,ges} = 2 \cdot R_{H,d} = 2 \cdot 3\,\mathrm{kN} = 6\,\mathrm{kN}
+$$
+
+**Wie viel vom Widerstand beide Richtungen zusammen brauchen** *(nach Vorgabe)*
+
+$$
+n = \frac{V_{Ed}}{R_{auf,d,ges}} + \frac{N_{Ed}}{R_{H,d,ges}} = \frac{5\,\mathrm{kN}}{8\,\mathrm{kN}} + \frac{1.5\,\mathrm{kN}}{6\,\mathrm{kN}} = 0.88
+$$
+
+**Beide Richtungen zusammen**
+
+$$
+n = 0.88 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rp,\text{Wind hebt ab}} = \frac{1}{n} = \frac{1}{0.88} = 1.14 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
+
+### Querzug im Holz
+
+#### Querzug im Holz – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+#### Querzug im Holz – Wind hebt ab
+
+##### Das obere Holz
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 80\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{80\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.4
+$$
+
+**Was der Anschluss quer zur Faser bringt**
+
+$$
+F_{90,Ed} = 5\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.4\right)^{2} + 2 \cdot \left(0.4\right)^{3}\right) \cdot 5\,\mathrm{kN} \\
+  &= 3.24\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Querzug gegen die Verstärkung**
+
+$$
+F_{t,90,Ed} = 3.24\,\mathrm{kN} \quad \le \quad R_{90,d} = 6\,\mathrm{kN}
+$$
+
+##### Das untere Holz
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 60\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{60\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.3
+$$
+
+**Was der Anschluss quer zur Faser bringt**
+
+$$
+F_{90,Ed} = 5\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.3\right)^{2} + 2 \cdot \left(0.3\right)^{3}\right) \cdot 5\,\mathrm{kN} \\
+  &= 3.92\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Querzug gegen die Verstärkung**
+
+$$
+F_{t,90,Ed} = 3.92\,\mathrm{kN} \quad \le \quad R_{90,d} = 6\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ft90,\text{Wind hebt ab}} = \frac{R_{90,d}}{F_{t,90,Ed}} = \frac{6\,\mathrm{kN}}{3.92\,\mathrm{kN}} = 1.53 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
+
+### Druck zwischen den Hölzern
+
+#### Druck zwischen den Hölzern – Volle Last
+
+**Was die Hölzer aneinander drückt**
+
+$$
+N_{K,Ed} = 20\,\mathrm{kN}
+$$
+
+**Was die Kontaktfläche trägt, quer zur Faser gedrückt** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d,\text{C24}} \cdot b_K \cdot h_K = 1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 100\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 25.2\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+N_{K,Ed} = 20\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 25.2\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Nc,\text{Volle Last}} = \frac{R_{c,90,d}}{N_{K,Ed}} = \frac{25.2\,\mathrm{kN}}{20\,\mathrm{kN}} = 1.26 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druck zwischen den Hölzern – Wind hebt ab
+
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Winkelverbinder: Ein einzelner Winkel
+
+**Breite des oberen Holzes**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Höhe des oberen Holzes**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Breite des unteren Holzes**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Höhe des unteren Holzes**
+
+$$
+h_2 = 200\,\mathrm{mm}
+$$
+
+**Von der Fuge zwischen den Hölzern zum obersten Nagel**
+
+$$
+z_o = 80\,\mathrm{mm}
+$$
+
+**Wie tief die Nägel von oben ins untere Holz reichen**
+
+$$
+z_u = 60\,\mathrm{mm}
+$$
+
+**Widerstand eines Winkels gegen Abheben** *(nach Vorgabe)*
+
+$$
+R_{auf,k} = 6\,\mathrm{kN}
+$$
+
+**Widerstand eines Winkels längs des oberen Holzes** *(nach Vorgabe)*
+
+$$
+R_{H,k} = 4\,\mathrm{kN}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+Oben 100 × 200 mm aus C24, quer auf 140 × 200 mm aus C24, gehalten mit 1 Winkel. V und N wirken in der Fuge.
+
+> **Annahme:** Es gilt, was der Anbieter des Winkels vorgibt (SIA 265:2012, 8.6): seine Widerstände schliessen Blech und Nägel ein. Drückt das obere Holz nach unten, geht das von Holz zu Holz.
+
+#### Nicht geprüft
+
+Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Winkels verlangt.
+
+Eine Kraft quer zum oberen Holz.
+
+Der Querzug im unteren Holz aus der Kraft längs des oberen.
+
+Die Hölzer neben dem Anschluss.
+
+Ermüdung, Erdbeben und Brand.
+
+> **Hinweis:** Ein einzelner Winkel zieht neben der Mitte: das obere Holz darf sich dabei nicht drehen können.
+
+### Formteil nach Datenblatt
+
+#### Formteil nach Datenblatt – Wind hebt ab
+
+Widerstände nach: angenommen, für das Beispiel.
+
+**Was ein Winkel gegen Abheben hält** *(SIA 265:2012, 2.2.1, (1); Tabelle 1)*
+
+$$
+R_{auf,d} = \frac{\eta_w \cdot R_{auf,k}}{1.7} = \frac{1 \cdot 6\,\mathrm{kN}}{1.7} = 3.53\,\mathrm{kN}
+$$
+
+**Kraft gegen Widerstand**
+
+$$
+V_{Ed} = 3\,\mathrm{kN} \quad \le \quad R_{auf,d} = 3.53\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Rp,\text{Wind hebt ab}} = \frac{R_{auf,d}}{V_{Ed}} = \frac{3.53\,\mathrm{kN}}{3\,\mathrm{kN}} = 1.18 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Querzug im Holz
+
+#### Querzug im Holz – Wind hebt ab
+
+##### Das obere Holz
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 80\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h} = \frac{80\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.4
+$$
+
+**Was der Anschluss quer zur Faser bringt**
+
+$$
+F_{90,Ed} = 3\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.4\right)^{2} + 2 \cdot \left(0.4\right)^{3}\right) \cdot 3\,\mathrm{kN} \\
+  &= 1.94\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Das untere Holz
+
+**Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+a = 60\,\mathrm{mm}
+$$
+
+**Anteil an der Höhe**
+
+$$
+a/h = \frac{a}{h_2} = \frac{60\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.3
+$$
+
+**Was der Anschluss quer zur Faser bringt**
+
+$$
+F_{90,Ed} = 3\,\mathrm{kN}
+$$
+
+**Davon reisst das Holz auf** *(SIA 265:2012, Anhang D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.3\right)^{2} + 2 \cdot \left(0.3\right)^{3}\right) \cdot 3\,\mathrm{kN} \\
+  &= 2.35\,\mathrm{kN}
+\end{aligned}
+$$
+
+> **Hinweis:** Das obere Holz: Der Anschluss reisst das Holz mit 1.9 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+
+### Druck zwischen den Hölzern
+
+#### Druck zwischen den Hölzern – Wind hebt ab
+
+Keine Einwirkung → kein Nachweis.
+
+### Winkelverbinder: Winkel ohne Halt längs
+
+**Breite des oberen Holzes**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Höhe des oberen Holzes**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Breite des unteren Holzes**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Höhe des unteren Holzes**
+
+$$
+h_2 = 200\,\mathrm{mm}
+$$
+
+**Von der Fuge zwischen den Hölzern zum obersten Nagel**
+
+$$
+z_o = 80\,\mathrm{mm}
+$$
+
+**Wie tief die Nägel von oben ins untere Holz reichen**
+
+$$
+z_u = 60\,\mathrm{mm}
+$$
+
+**Widerstand eines Winkels gegen Abheben** *(nach Vorgabe)*
+
+$$
+R_{auf,k} = 6\,\mathrm{kN}
+$$
+
+**Widerstand eines Winkels längs des oberen Holzes** *(nach Vorgabe)*
+
+$$
+R_{H,k} = 0\,\mathrm{kN}
+$$
+
+**Beiwert der Holzfeuchte** *(SIA 265:2012, 3.2.1.3, Tabelle 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Form
+
+Oben 100 × 200 mm aus C24, quer auf 140 × 200 mm aus C24, gehalten mit 2 Winkeln. V und N wirken in der Fuge.
+
+> **Annahme:** Es gilt, was der Anbieter des Winkels vorgibt (SIA 265:2012, 8.6): seine Widerstände schliessen Blech und Nägel ein. Drückt das obere Holz nach unten, geht das von Holz zu Holz.
+
+#### Nicht geprüft
+
+Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Winkels verlangt.
+
+Eine Kraft quer zum oberen Holz.
+
+Der Querzug im unteren Holz aus der Kraft längs des oberen.
+
+Die Hölzer neben dem Anschluss.
+
+Ermüdung, Erdbeben und Brand.
+
+### Formteil nach Datenblatt
+
+#### Formteil nach Datenblatt – Mit Wind
+
+> **Hinweis:** Das obere Holz schiebt längs, und die Winkel haben keinen Widerstand dagegen.
+
+### Querzug im Holz
+
+#### Querzug im Holz – Mit Wind
+
+Keine Einwirkung → kein Nachweis.
+
+### Druck zwischen den Hölzern
+
+#### Druck zwischen den Hölzern – Mit Wind
+
+**Was die Hölzer aneinander drückt**
+
+$$
+N_{K,Ed} = 6\,\mathrm{kN}
+$$
+
+**Was die Kontaktfläche trägt, quer zur Faser gedrückt** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d,\text{C24}} \cdot b_K \cdot h_K = 1 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 100\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 25.2\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+N_{K,Ed} = 6\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 25.2\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Nc,\text{Mit Wind}} = \frac{R_{c,90,d}}{N_{K,Ed}} = \frac{25.2\,\mathrm{kN}}{6\,\mathrm{kN}} = 4.20 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
 ### Stützenfuss: Stützenfuss mit Knagge
 
 **Länge der Fussplatte, in der Richtung des Stegs**
@@ -105974,6 +106510,12 @@ $$
 n = \frac{V_{Ed}}{R_{ab,d}} + \frac{N_{Ed}}{R_{N,d}}
 $$
 
+**Alle Teile zusammen** *(nach Vorgabe)*
+
+$$
+R_{auf,d,ges} = 2 \cdot R_{auf,d}
+$$
+
 ### Druck unter der Fussplatte
 
 **Wie weit der Druck neben die Mitte rückt** *(nach Vorgabe)*
@@ -110948,6 +111490,77 @@ $$
 
 > **Hinweis:** Druck zwischen den Hölzern – Volle Last: Keine Einwirkung → kein Nachweis.
 
+### Balken auf Eiche
+
+**Angaben zur Verbindung**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 200\,\mathrm{mm} \qquad z_o = 80\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | Längs an den Winkeln [kN] |
+| :--- | ---: | ---: |
+| Volle Last | $20.0$ | $0.0$ |
+| Wind hebt ab | $-5.0$ | $1.5$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Formteil nach Datenblatt | Wind hebt ab | $1 = 1$ | $n = 0.88$ | $1.14$ |
+| Querzug im Holz | Wind hebt ab | $R_{90,d} = 6.0\,\mathrm{kN}$ | $F_{t,90,Ed} = 3.92\,\mathrm{kN}$ | $1.53$ |
+| Druck zwischen den Hölzern | Volle Last | $R_{c,90,d} = 25.2\,\mathrm{kN}$ | $N_{K,Ed} = 20.0\,\mathrm{kN}$ | $1.26$ |
+
+### Ein einzelner Winkel
+
+**Angaben zur Verbindung**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 200\,\mathrm{mm} \qquad z_o = 80\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | Längs an den Winkeln [kN] |
+| :--- | ---: | ---: |
+| Wind hebt ab | $-3.0$ | $0.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Formteil nach Datenblatt | Wind hebt ab | $R_{auf,d} = 3.53\,\mathrm{kN}$ | $V_{Ed} = 3.0\,\mathrm{kN}$ | $1.18$ |
+| Querzug im Holz | Wind hebt ab | – | – | – |
+| Druck zwischen den Hölzern | Wind hebt ab | – | – | – |
+
+> **Hinweis:** Querzug im Holz – Wind hebt ab: Das obere Holz: Der Anschluss reisst das Holz mit 1.9 kN quer zur Faser auf. Die SIA 265 von 2012 verlangt hier eine Verstärkung, etwa mit Vollgewindeschrauben.
+
+> **Hinweis:** Druck zwischen den Hölzern – Wind hebt ab: Keine Einwirkung → kein Nachweis.
+
+> **Hinweis:** Ein einzelner Winkel zieht neben der Mitte: das obere Holz darf sich dabei nicht drehen können.
+
+### Winkel ohne Halt längs
+
+**Angaben zur Verbindung**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 200\,\mathrm{mm} \qquad z_o = 80\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | Längs an den Winkeln [kN] |
+| :--- | ---: | ---: |
+| Mit Wind | $6.0$ | $1.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Formteil nach Datenblatt | Mit Wind | – | – | – |
+| Querzug im Holz | Mit Wind | – | – | – |
+| Druck zwischen den Hölzern | Mit Wind | $R_{c,90,d} = 25.2\,\mathrm{kN}$ | $N_{K,Ed} = 6.0\,\mathrm{kN}$ | $4.20$ |
+
+> **Hinweis:** Formteil nach Datenblatt – Mit Wind: Das obere Holz schiebt längs, und die Winkel haben keinen Widerstand dagegen.
+
+> **Hinweis:** Querzug im Holz – Mit Wind: Keine Einwirkung → kein Nachweis.
+
 ### Stützenfuss mit Knagge
 
 **Angaben zur Verbindung**
@@ -112955,6 +113568,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 
 > **Warnung:** Verbindung 'Nebenträger zu tief': Der Nebenträger reicht 20 mm unter den Hauptträger: dort findet der Schuh keinen Halt → nichts zu rechnen.
 
+> **Warnung:** Verbindung 'Zu lange Nägel': Die Nägel schauen unten aus dem unteren Holz: höchstens 50 mm → nichts zu rechnen.
+
 > **Warnung:** Verbindung 'Zu kleine Fussplatte': Die Fussplatte ist zu klein: b\_p muss für HEB 200 und ihre Naht mindestens 215 mm sein → nichts zu rechnen.
 
 > **Warnung:** Verbindung 'Kein Platz für die Anker': Zwischen Flansch und Ankern ist zu wenig Platz: e\_A darf höchstens 21 mm sein, oder die Platte wird länger → nichts zu rechnen.
@@ -114157,6 +114772,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Bemessungswert der Schubfestigkeit | $f_{v,d,\text{C24}}$ | $1.5$ | N/mm² | Vorgabe |
 | Rohdichte, 5%-Fraktil | $\rho_{k,\text{C24}}$ | $350$ | kg/m³ | Vorgabe |
 | Bemessungswert der Druckfestigkeit in Faserrichtung | $f_{c,0,d,\text{D30}}$ | $13$ | N/mm² | Vorgabe |
+| Bemessungswert der Druckfestigkeit quer zur Faser | $f_{c,90,d,\text{D30}}$ | $5.3$ | N/mm² | Vorgabe |
 | Bemessungswert der Biegefestigkeit | $f_{m,d,\text{D30}}$ | $17$ | N/mm² | Vorgabe |
 | Bemessungswert der Zugfestigkeit in Faserrichtung | $f_{t,0,d,\text{D30}}$ | $10$ | N/mm² | Vorgabe |
 | Bemessungswert der Schubfestigkeit | $f_{v,d,\text{D30}}$ | $2$ | N/mm² | Vorgabe |
@@ -116801,6 +117417,41 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers | $o$ | $0$ | mm | Vorgabe |
 | Von der Unterkante des Nebenträgers zum obersten Nagel | $z_o$ | $130$ | mm | Vorgabe |
 | Von der Unterkante des Nebenträgers zum untersten Nagel | $z_u$ | $20$ | mm | Vorgabe |
+| Widerstand der Verstärkung gegen Querzug, als Bemessungswert | $R_{90,d}$ | $6$ | kN | Vorgabe |
+| Widerstand eines Winkels längs des oberen Holzes | $R_{H,d}$ | $3$ | kN | Vorgabe |
+| Widerstand eines Winkels gegen Abheben | $R_{auf,d}$ | $4$ | kN | Vorgabe |
+| Breite des oberen Holzes | $b$ | $100$ | mm | Vorgabe |
+| Breite des unteren Holzes | $b_2$ | $140$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Höhe des oberen Holzes | $h$ | $200$ | mm | Vorgabe |
+| Höhe des unteren Holzes | $h_2$ | $200$ | mm | Vorgabe |
+| Erfüllungsgrad Formteil nach Datenblatt – Wind hebt ab | $\alpha_{Rp,\text{Wind hebt ab}}$ | $1.14$ |  | berechnet |
+| Erfüllungsgrad Druck zwischen den Hölzern – Volle Last | $\alpha_{Nc,\text{Volle Last}}$ | $1.26$ |  | berechnet |
+| Erfüllungsgrad Querzug im Holz – Wind hebt ab | $\alpha_{Ft90,\text{Wind hebt ab}}$ | $1.53$ |  | berechnet |
+| Von der Fuge zwischen den Hölzern zum obersten Nagel | $z_o$ | $80$ | mm | Vorgabe |
+| Wie tief die Nägel von oben ins untere Holz reichen | $z_u$ | $60$ | mm | Vorgabe |
+| Widerstand eines Winkels längs des oberen Holzes | $R_{H,k}$ | $4$ | kN | Vorgabe |
+| Widerstand eines Winkels gegen Abheben | $R_{auf,k}$ | $6$ | kN | Vorgabe |
+| Breite des oberen Holzes | $b$ | $100$ | mm | Vorgabe |
+| Breite des unteren Holzes | $b_2$ | $140$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Höhe des oberen Holzes | $h$ | $200$ | mm | Vorgabe |
+| Höhe des unteren Holzes | $h_2$ | $200$ | mm | Vorgabe |
+| Erfüllungsgrad Formteil nach Datenblatt – Wind hebt ab | $\alpha_{Rp,\text{Wind hebt ab}}$ | $1.18$ |  | berechnet |
+| Erfüllungsgrad Querzug im Holz – Wind hebt ab | $\alpha_{Ft90,\text{Wind hebt ab}}$ | $0.00$ |  | berechnet |
+| Von der Fuge zwischen den Hölzern zum obersten Nagel | $z_o$ | $80$ | mm | Vorgabe |
+| Wie tief die Nägel von oben ins untere Holz reichen | $z_u$ | $60$ | mm | Vorgabe |
+| Widerstand eines Winkels längs des oberen Holzes | $R_{H,k}$ | $0$ | kN | Vorgabe |
+| Widerstand eines Winkels gegen Abheben | $R_{auf,k}$ | $6$ | kN | Vorgabe |
+| Breite des oberen Holzes | $b$ | $100$ | mm | Vorgabe |
+| Breite des unteren Holzes | $b_2$ | $140$ | mm | Vorgabe |
+| Beiwert der Holzfeuchte | $\eta_w$ | $1$ |  | Vorgabe |
+| Höhe des oberen Holzes | $h$ | $200$ | mm | Vorgabe |
+| Höhe des unteren Holzes | $h_2$ | $200$ | mm | Vorgabe |
+| Erfüllungsgrad Formteil nach Datenblatt – Mit Wind | $\alpha_{Rp,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Druck zwischen den Hölzern – Mit Wind | $\alpha_{Nc,\text{Mit Wind}}$ | $4.20$ |  | berechnet |
+| Von der Fuge zwischen den Hölzern zum obersten Nagel | $z_o$ | $80$ | mm | Vorgabe |
+| Wie tief die Nägel von oben ins untere Holz reichen | $z_u$ | $60$ | mm | Vorgabe |
 | Breite des Betons unter der Stütze, in der Richtung der Flansche | $B$ | $1200$ | mm | Vorgabe |
 | Höhe des Betons unter der Stütze | $H$ | $500$ | mm | Vorgabe |
 | Länge des Betons unter der Stütze, in der Richtung des Stegs | $L$ | $1200$ | mm | Vorgabe |
@@ -116863,6 +117514,19 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Querkraft am Fuss – Wind hebt ab | $\alpha_{V,\text{Wind hebt ab}}$ | $3.12$ |  | berechnet |
 | Dicke der Fussplatte | $t$ | $25$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |
+| Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $3$ | mm | Vorgabe |
+| Randabstand in der Platte oben und unten | $e_1$ | $25$ | mm | Vorgabe |
+| Randabstand in der Platte zur Seite | $e_2$ | $25$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $0.40$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $0.49$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $0.83$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $0.93$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $0.82$ |  | berechnet |
+| Abstand der Schrauben übereinander | $p_1$ | $40$ | mm | Vorgabe |
+| Schrauben übereinander, je Seite des Stegs | $n_1$ | $2$ |  | Vorgabe |
+| Dicke der Stirnplatte | $t$ | $5$ | mm | Vorgabe |
+| Abstand der beiden Spalten, quer zum Steg | $w$ | $110$ | mm | Vorgabe |
 | Breite des Betons unter der Stütze, in der Richtung der Flansche | $B$ | $1500$ | mm | Vorgabe |
 | Höhe des Betons unter der Stütze | $H$ | $1000$ | mm | Vorgabe |
 | Länge des Betons unter der Stütze, in der Richtung des Stegs | $L$ | $1500$ | mm | Vorgabe |
@@ -116932,19 +117596,6 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Lichter Abstand der Anker zu den Stäben im Fundament | $s_A$ | $60$ | mm | Vorgabe |
 | Dicke der Fussplatte | $t$ | $15$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |
-| Dicke der Kehlnaht, auf jeder Seite des Stegs | $a$ | $3$ | mm | Vorgabe |
-| Randabstand in der Platte oben und unten | $e_1$ | $25$ | mm | Vorgabe |
-| Randabstand in der Platte zur Seite | $e_2$ | $25$ | mm | Vorgabe |
-| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
-| Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $0.40$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $0.49$ |  | berechnet |
-| Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $0.83$ |  | berechnet |
-| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $0.93$ |  | berechnet |
-| Erfüllungsgrad Riss durch die Löcher – Volle Last | $\alpha_{net,\text{Volle Last}}$ | $0.82$ |  | berechnet |
-| Abstand der Schrauben übereinander | $p_1$ | $40$ | mm | Vorgabe |
-| Schrauben übereinander, je Seite des Stegs | $n_1$ | $2$ |  | Vorgabe |
-| Dicke der Stirnplatte | $t$ | $5$ | mm | Vorgabe |
-| Abstand der beiden Spalten, quer zum Steg | $w$ | $110$ | mm | Vorgabe |
 | Breite des Betons unter der Stütze, längs b | $B$ | $500$ | mm | Vorgabe |
 | Höhe des Betons unter der Stütze | $H$ | $500$ | mm | Vorgabe |
 | Länge des Betons unter der Stütze, längs h | $L$ | $500$ | mm | Vorgabe |

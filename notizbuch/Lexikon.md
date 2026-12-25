@@ -1,5 +1,5 @@
 ---
-erzeugt: 8b70c953a632
+erzeugt: 5c67dcef0a12
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-302 Begriffe.
+303 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -317,6 +317,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | der Wind · die Winde | wind · winds ? | le vent · les vents ? | il vento · i venti ? |
 | die Windlast · die Windlasten | wind load · wind loads ? | la charge de vent · les charges de vent ? | il carico del vento · i carichi del vento ? |
 | das Winkelprofil · die Winkelprofile | angle section · angle sections ? | la cornière · les cornières ? | il profilo angolare · i profili angolari ? |
+| der Winkelverbinder · die Winkelverbinder | angle bracket · angle brackets ? | l’équerre · les équerres ? | l’angolare · gli angolari ? |
 | die Zeichnung · die Zeichnungen | drawing · drawings | le dessin · les dessins ? | il disegno · i disegni ? |
 | die Zugbewehrung · die Zugbewehrungen | tension reinforcement ? | l’armature tendue · les armatures tendues ? | l’armatura tesa · le armature tese ? |
 | die Zugfestigkeit · die Zugfestigkeiten | tensile strength · tensile strengths | la résistance à la traction · les résistances à la traction ? | la resistenza alla trazione · le resistenze alla trazione ? |
@@ -1000,6 +1001,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Winkelprofil**, English: nicht nachgeschlagen, aus dem Fachgebrauch; oft kurz «angle»
 - **Winkelprofil**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Winkelprofil**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Winkelverbinder**, English: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Winkelverbinder**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
+- **Winkelverbinder**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Zeichnung**, Français: Für das Planblatt im Bau sagt man «plan» (m).
 - **Zeichnung**, Italiano: Im Tessin heisst das Planblatt «piano» (m) oder «tavola» (f).
 - **Zugbewehrung**, English: nicht nachgeschlagen, aus dem Fachgebrauch; EC2 sagt «tension reinforcement»; «tensile reinforcement» ebenfalls üblich
@@ -1102,7 +1106,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994 9): Blechverbunddecke (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1994): Verbundstütze (en)
 - gängige Fachsprache im Betonbau, keine Online-Quelle gelesen: Anschlussbewehrung (en), Anschlussbewehrung (fr), Anschlussbewehrung (it), Betonierfuge (en), Betonierfuge (fr), Betonierfuge (it)
-- gängige Fachsprache im Holzbau, keine Online-Quelle gelesen: Balkenschuh (en), Balkenschuh (fr), Balkenschuh (it), Hirnholz (en), Hirnholz (fr), Hirnholz (it), Querdruck (en), Querdruck (fr), Querdruck (it), Querzug (en), Querzug (fr), Querzug (it), Schlitzblech (en), Schlitzblech (fr), Schlitzblech (it), Schwelle (en), Schwelle (fr), Schwelle (it), Stabdübel (en), Stabdübel (fr), Stabdübel (it), Versatz (en), Versatz (fr), Versatz (it), Vollgewindeschraube (en), Vollgewindeschraube (fr), Vollgewindeschraube (it)
+- gängige Fachsprache im Holzbau, keine Online-Quelle gelesen: Balkenschuh (en), Balkenschuh (fr), Balkenschuh (it), Hirnholz (en), Hirnholz (fr), Hirnholz (it), Querdruck (en), Querdruck (fr), Querdruck (it), Querzug (en), Querzug (fr), Querzug (it), Schlitzblech (en), Schlitzblech (fr), Schlitzblech (it), Schwelle (en), Schwelle (fr), Schwelle (it), Stabdübel (en), Stabdübel (fr), Stabdübel (it), Versatz (en), Versatz (fr), Versatz (it), Vollgewindeschraube (en), Vollgewindeschraube (fr), Vollgewindeschraube (it), Winkelverbinder (en), Winkelverbinder (fr), Winkelverbinder (it)
 - gängige Fachsprache im Stahlbau, keine Online-Quelle gelesen: Ankerschraube (en), Ankerschraube (fr), Ankerschraube (it)
 - gängige Fachsprache, keine Online-Quelle gelesen: Lasche (en), Lasche (fr), Lasche (it)
 - Graitec FR, méthode des bandes: Stützstreifen (fr)

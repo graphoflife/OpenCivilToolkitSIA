@@ -1,6 +1,6 @@
 # Beispiel
 
-844 calculs effectués, 1015 valeurs déterminées.
+858 calculs effectués, 1031 valeurs déterminées.
 
 ## Développement
 
@@ -14161,6 +14161,262 @@ L’assemblage s’étend sur 71 % de la hauteur : dès 70 %, aucun renforceme
 
 Pas d’action → pas de vérification.
 
+### Équerres : Poutre avec deux équerres
+
+**Largeur du bois supérieur**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Hauteur du bois supérieur**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Résistance du renforcement contre la traction perpendiculaire au fil, en valeur de dimensionnement**
+
+$$
+R_{90,d} = 5\,\mathrm{kN}
+$$
+
+**Largeur du bois inférieur**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Hauteur du bois inférieur**
+
+$$
+h_2 = 200\,\mathrm{mm}
+$$
+
+**Du joint entre les bois au clou le plus haut**
+
+$$
+z_o = 80\,\mathrm{mm}
+$$
+
+**Profondeur à laquelle les clous pénètrent d’en haut dans le bois inférieur**
+
+$$
+z_u = 60\,\mathrm{mm}
+$$
+
+**Résistance d’une équerre au soulèvement** *(par défaut)*
+
+$$
+R_{auf,k} = 6\,\mathrm{kN}
+$$
+
+**Résistance d’une équerre le long du bois supérieur** *(par défaut)*
+
+$$
+R_{H,k} = 4\,\mathrm{kN}
+$$
+
+**Coefficient d’humidité du bois** *(SIA 265:2012, 3.2.1.3, tableau 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Forme
+
+En haut 100 × 200 mm en GL24h, en travers de 140 × 200 mm en GL24h, tenu par 2 équerres. V et N agissent dans le joint.
+
+> **Hypothèse:** Les indications du fournisseur de l’équerre font foi (SIA 265:2012, 8.6) : ses résistances comprennent la tôle et les clous. Lorsque le bois supérieur appuie vers le bas, cela passe de bois à bois.
+
+#### Non vérifié
+
+Si les clous, les bois et la pose sont conformes à la fiche technique de l’équerre.
+
+Une force transversale au bois supérieur.
+
+La traction perpendiculaire au fil dans le bois inférieur due à la force le long de l’autre.
+
+Les bois à côté de l’assemblage.
+
+Fatigue, séisme et incendie.
+
+### Ferrure selon fiche technique
+
+#### Ferrure selon fiche technique – Pleine charge
+
+Pas d’action → pas de vérification.
+
+#### Ferrure selon fiche technique – Soulèvement par le vent
+
+Résistances selon : angenommen, für das Beispiel.
+
+**Ce qu’une équerre retient contre le soulèvement** *(SIA 265:2012, 2.2.1, (1); tableau 1)*
+
+$$
+R_{auf,d} = \frac{\eta_w \cdot R_{auf,k}}{1.7} = \frac{1 \cdot 6\,\mathrm{kN}}{1.7} = 3.53\,\mathrm{kN}
+$$
+
+**Toutes les pièces ensemble** *(par défaut)*
+
+$$
+R_{auf,d,ges} = 2 \cdot R_{auf,d} = 2 \cdot 3.53\,\mathrm{kN} = 7.06\,\mathrm{kN}
+$$
+
+**Ce qu’une équerre retient le long du bois supérieur** *(SIA 265:2012, 2.2.1, (1); tableau 1)*
+
+$$
+R_{H,d} = \frac{\eta_w \cdot R_{H,k}}{1.7} = \frac{1 \cdot 4\,\mathrm{kN}}{1.7} = 2.35\,\mathrm{kN}
+$$
+
+**Toutes les pièces ensemble** *(par défaut)*
+
+$$
+R_{H,d,ges} = 2 \cdot R_{H,d} = 2 \cdot 2.35\,\mathrm{kN} = 4.71\,\mathrm{kN}
+$$
+
+**Part de la résistance que les deux sens utilisent ensemble** *(par défaut)*
+
+$$
+n = \frac{V_{Ed}}{R_{auf,d,ges}} + \frac{N_{Ed}}{R_{H,d,ges}} = \frac{4\,\mathrm{kN}}{7.06\,\mathrm{kN}} + \frac{1\,\mathrm{kN}}{4.71\,\mathrm{kN}} = 0.78
+$$
+
+**Les deux sens ensemble**
+
+$$
+n = 0.78 \quad \le \quad 1 = 1
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Rp,\text{Wind hebt ab}} = \frac{1}{n} = \frac{1}{0.78} = 1.28 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : Soulèvement par le vent (le degré de conformité le plus faible).
+
+### Traction perpendiculaire au fil dans le bois
+
+#### Traction perpendiculaire au fil dans le bois – Pleine charge
+
+Pas d’action → pas de vérification.
+
+#### Traction perpendiculaire au fil dans le bois – Soulèvement par le vent
+
+##### Le bois supérieur
+
+**Du bord sollicité jusqu’à l’élément de fixation le plus éloigné** *(SIA 265:2012, annexe D.2, (140))*
+
+$$
+a = 80\,\mathrm{mm}
+$$
+
+**Part de la hauteur**
+
+$$
+a/h = \frac{a}{h} = \frac{80\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.4
+$$
+
+**Ce que l’assemblage introduit perpendiculairement au fil**
+
+$$
+F_{90,Ed} = 4\,\mathrm{kN}
+$$
+
+**Dont la part qui fend le bois** *(SIA 265:2012, annexe D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.4\right)^{2} + 2 \cdot \left(0.4\right)^{3}\right) \cdot 4\,\mathrm{kN} \\
+  &= 2.59\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Traction perpendiculaire au fil contre le renforcement**
+
+$$
+F_{t,90,Ed} = 2.59\,\mathrm{kN} \quad \le \quad R_{90,d} = 5\,\mathrm{kN}
+$$
+
+##### Le bois inférieur
+
+**Du bord sollicité jusqu’à l’élément de fixation le plus éloigné** *(SIA 265:2012, annexe D.2, (140))*
+
+$$
+a = 60\,\mathrm{mm}
+$$
+
+**Part de la hauteur**
+
+$$
+a/h = \frac{a}{h_2} = \frac{60\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.3
+$$
+
+**Ce que l’assemblage introduit perpendiculairement au fil**
+
+$$
+F_{90,Ed} = 4\,\mathrm{kN}
+$$
+
+**Dont la part qui fend le bois** *(SIA 265:2012, annexe D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.3\right)^{2} + 2 \cdot \left(0.3\right)^{3}\right) \cdot 4\,\mathrm{kN} \\
+  &= 3.14\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Traction perpendiculaire au fil contre le renforcement**
+
+$$
+F_{t,90,Ed} = 3.14\,\mathrm{kN} \quad \le \quad R_{90,d} = 5\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Ft90,\text{Wind hebt ab}} = \frac{R_{90,d}}{F_{t,90,Ed}} = \frac{5\,\mathrm{kN}}{3.14\,\mathrm{kN}} = 1.59 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+Déterminant : Soulèvement par le vent (le degré de conformité le plus faible).
+
+### Compression entre les bois
+
+#### Compression entre les bois – Pleine charge
+
+**Ce qui presse les bois l’un contre l’autre**
+
+$$
+N_{K,Ed} = 12\,\mathrm{kN}
+$$
+
+**Ce que porte la surface de contact, comprimée perpendiculairement au fil** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot h_K = 1 \cdot 1.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot 100\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 26.6\,\mathrm{kN}
+$$
+
+**Compression contre résistance**
+
+$$
+N_{K,Ed} = 12\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 26.6\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Nc,\text{Volle Last}} = \frac{R_{c,90,d}}{N_{K,Ed}} = \frac{26.6\,\mathrm{kN}}{12\,\mathrm{kN}} = 2.22 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+#### Compression entre les bois – Soulèvement par le vent
+
+Pas d’action → pas de vérification.
+
+Déterminant : Pleine charge (le degré de conformité le plus faible).
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -22353,6 +22609,12 @@ $$
 a/h = \frac{a}{h_2}
 $$
 
+**Dont la part qui fend le bois** *(SIA 265:2012, annexe D.2, (140))*
+
+$$
+F_{t,90,Ed} = \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed}
+$$
+
 ### Compression sous la plaque d’assise
 
 **Ce que porte l’aire efficace** *(par défaut)*
@@ -22949,6 +23211,12 @@ $$
 
 $$
 R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7}
+$$
+
+**Toutes les pièces ensemble** *(par défaut)*
+
+$$
+R_{auf,d,ges} = 2 \cdot R_{auf,d}
 $$
 
 ### Fondation
@@ -24646,6 +24914,27 @@ $$
 
 > **Remarque:** Compression entre les bois – GZT : Pas d’action → pas de vérification.
 
+### Poutre avec deux équerres
+
+**Données de l’assemblage**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 200\,\mathrm{mm} \qquad z_o = 80\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $V_{Ed}\ [\mathrm{kN}]$ | En long sur les équerres [kN] |
+| :--- | ---: | ---: |
+| Pleine charge | $12.0$ | $0.0$ |
+| Soulèvement par le vent | $-4.0$ | $1.0$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Ferrure selon fiche technique | Soulèvement par le vent | $1 = 1$ | $n = 0.78$ | $1.28$ |
+| Traction perpendiculaire au fil dans le bois | Soulèvement par le vent | $R_{90,d} = 5.0\,\mathrm{kN}$ | $F_{t,90,Ed} = 3.14\,\mathrm{kN}$ | $1.59$ |
+| Compression entre les bois | Pleine charge | $R_{c,90,d} = 26.6\,\mathrm{kN}$ | $N_{K,Ed} = 12.0\,\mathrm{kN}$ | $2.22$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -25801,6 +26090,19 @@ Toutes les vérifications effectuées sont satisfaites.
 | Du haut de la poutre principale au haut de la poutre secondaire | $o$ | $0$ | mm | Valeur par défaut |
 | Du bas de la poutre secondaire au clou le plus haut | $z_o$ | $130$ | mm | Valeur par défaut |
 | Du bas de la poutre secondaire au clou le plus bas | $z_u$ | $20$ | mm | Valeur par défaut |
+| Résistance du renforcement contre la traction perpendiculaire au fil, en valeur de dimensionnement | $R_{90,d}$ | $5$ | kN | Valeur par défaut |
+| Résistance d’une équerre le long du bois supérieur | $R_{H,k}$ | $4$ | kN | Valeur par défaut |
+| Résistance d’une équerre au soulèvement | $R_{auf,k}$ | $6$ | kN | Valeur par défaut |
+| Largeur du bois supérieur | $b$ | $100$ | mm | Valeur par défaut |
+| Largeur du bois inférieur | $b_2$ | $140$ | mm | Valeur par défaut |
+| Coefficient d’humidité du bois | $\eta_w$ | $1$ |  | Valeur par défaut |
+| Hauteur du bois supérieur | $h$ | $200$ | mm | Valeur par défaut |
+| Hauteur du bois inférieur | $h_2$ | $200$ | mm | Valeur par défaut |
+| Degré de conformité Ferrure selon fiche technique – Soulèvement par le vent | $\alpha_{Rp,\text{Wind hebt ab}}$ | $1.28$ |  | calculé |
+| Degré de conformité Compression entre les bois – Pleine charge | $\alpha_{Nc,\text{Volle Last}}$ | $2.22$ |  | calculé |
+| Degré de conformité Traction perpendiculaire au fil dans le bois – Soulèvement par le vent | $\alpha_{Ft90,\text{Wind hebt ab}}$ | $1.59$ |  | calculé |
+| Du joint entre les bois au clou le plus haut | $z_o$ | $80$ | mm | Valeur par défaut |
+| Profondeur à laquelle les clous pénètrent d’en haut dans le bois inférieur | $z_u$ | $60$ | mm | Valeur par défaut |
 | Largeur du béton sous la colonne, dans la direction des ailes | $B$ | $1200$ | mm | Valeur par défaut |
 | Hauteur du béton sous la colonne | $H$ | $500$ | mm | Valeur par défaut |
 | Longueur du béton sous la colonne, dans la direction de l’âme | $L$ | $1200$ | mm | Valeur par défaut |

@@ -2,14 +2,15 @@
 opencivil/verbindungen/arten/formteil_bild.py -- Formteile zwischen zwei Hölzern.
 
 VERANTWORTUNG:
-Aus der Form eines Balkenschuhs das Bild in den Wörtern von
-:mod:`opencivil.verbindungen.zeichnung`: die Ansicht, der Hauptträger im
-Schnitt, und der Blick auf die Fuge. Das Teil ist nur angedeutet: seine
+Aus der Form eines Balkenschuhs oder der Winkel zwischen zwei Hölzern das Bild
+in den Wörtern von :mod:`opencivil.verbindungen.zeichnung`: die Ansicht, das
+tragende Holz im Schnitt, und der Blick quer dazu. Das Teil ist nur angedeutet: seine
 Blechdicke und die genaue Lage der Nägel stehen im Datenblatt. Gerechnet wird
 hier nichts.
 
 ACHSEN:
-In mm. Null ist die Fuge auf der Höhe der Unterkante des Nebenträgers.
+In mm. Null ist die Fuge: am Schuh auf der Höhe der Unterkante des
+Nebenträgers, an den Winkeln in der Mitte des oberen Holzes.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht
 
 if TYPE_CHECKING:
     from opencivil.verbindungen.arten.balkenschuh import Form
+    from opencivil.verbindungen.arten.winkelverbinder import Form as Winkelform
 
 #: Angedeutet: Dicke und Tiefe des Schuhs, die Breite seiner Lappen, ein Nagel und der Abstand der Reihen, mm.
 BLECH, TIEFE, LAPPEN, NAGEL, REIHEN = 3.0, 80.0, 40.0, 4.0, 30.0
@@ -33,6 +35,35 @@ def reihen(von: float, bis: float) -> List[float]:
     """Nagelreihen dazwischen, die äusserste an beiden Enden."""
     n = max(round((bis - von) / REIHEN), 1) if bis > von else 0
     return [von + (bis - von) * i / n for i in range(n + 1)] if n else [von]
+
+
+def winkelverbinder(f: "Winkelform") -> List[Sicht]:
+    """Die Ansicht des oberen Holzes, das untere im Schnitt, und darunter umgekehrt."""
+    mm = 1e3
+    b, b_2, h, unten = f.b * mm / 2.0, f.b_2 * mm / 2.0, f.h * mm, -f.h_2 * mm
+    hoch, breit = min(f.z_o * mm + LAPPEN / 4.0, h), min(LAPPEN, b_2)
+    naegel = reihen(min(LAPPEN / 2.0, f.z_o * mm), f.z_o * mm)
+
+    a = Sicht(T("Ansicht"))
+    a.rechteck(Rolle.LASCHE, (-b_2, b_2), (unten, 0.0))
+    a.rechteck(Rolle.HOLZ, (-b_2 - UEBERSTAND, b_2 + UEBERSTAND), (0.0, h))
+    a.rechteck(Rolle.BLECH, (-breit, breit), (0.0, hoch))
+    for z in naegel:
+        for x in (-breit / 2.0, breit / 2.0):
+            a.kreis(Rolle.SCHRAUBE, (x, z), NAGEL / 2.0)
+    a.masse = [Mass("z_o", 0.0, f.z_o * mm, True), Mass("h", 0.0, h, True, 1), Mass("b_2", -b_2, b_2, False)]
+
+    s = Sicht(T("Schnitt durch das obere Holz"))
+    weit = b + hoch + UEBERSTAND
+    s.rechteck(Rolle.LASCHE, (-weit, weit), (unten, 0.0))
+    s.rechteck(Rolle.HOLZ, (-b, b), (0.0, h))
+    for seite in ((1.0, -1.0) if f.n > 1 else (1.0,)):
+        s.rechteck(Rolle.BLECH, tuple(sorted((seite * b, seite * (b + BLECH)))), (0.0, hoch))
+        s.rechteck(Rolle.BLECH, tuple(sorted((seite * b, seite * (b + hoch)))), (0.0, BLECH))
+        for y in (b + hoch * 0.4, b + hoch * 0.75):
+            s.linie(Rolle.SCHRAUBE, (seite * y, BLECH), (seite * y, -f.z_u * mm))
+    s.masse = [Mass("b", -b, b, False), Mass("z_u", -f.z_u * mm, 0.0, True), Mass("h_2", unten, 0.0, True, 1)]
+    return [a, s]
 
 
 def balkenschuh(f: "Form") -> List[Sicht]:

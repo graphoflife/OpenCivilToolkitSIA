@@ -1,5 +1,5 @@
 ---
-erzeugt: e03bee372455
+erzeugt: c23ff6878236
 art: modul
 tags: [modul]
 ---
@@ -204,6 +204,16 @@ Ein Schuh unter einer Last, die einmal abhebt und einmal auch zieht. Ein
 niedriger, dessen Nägel tief sitzen: der Hauptträger reisst auf, bis er
 verstärkt ist. Einer ohne Datenblatt. Und ein Nebenträger, der unter den
 Hauptträger reicht.
+
+### _winkelverbinder
+
+```python
+def _winkelverbinder(p: Projekt, fichte: str, eiche: str) -> None
+```
+
+Zwei Winkel, die Abheben und Schub zugleich halten. Einer allein, ohne
+Verstärkung. Zwei, die längs nichts halten. Und Nägel, die unten aus dem
+Holz schauen.
 
 ### _stuetzenfuesse
 

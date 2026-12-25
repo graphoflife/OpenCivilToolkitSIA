@@ -1,5 +1,5 @@
 {
-  "datenfassung": 40,
+  "datenfassung": 41,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2790,6 +2790,22 @@
             "R_90": 10.0,
             "feuchteklasse": "1"
           },
+          "winkelverbinder": {
+            "b": 100.0,
+            "h": 200.0,
+            "b_2": 140.0,
+            "h_2": 200.0,
+            "anzahl": "2",
+            "z_o": 80.0,
+            "z_u": 60.0,
+            "wert": "kennzeichnend",
+            "R_auf": 6.0,
+            "R_H": 4.0,
+            "datenblatt": "",
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "h_p": 300.0,
@@ -3337,6 +3353,22 @@
             "R_ab": 20.0,
             "R_auf": 0.0,
             "R_N": 0.0,
+            "datenblatt": "",
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "feuchteklasse": "1"
+          },
+          "winkelverbinder": {
+            "b": 100.0,
+            "h": 200.0,
+            "b_2": 140.0,
+            "h_2": 200.0,
+            "anzahl": "2",
+            "z_o": 80.0,
+            "z_u": 60.0,
+            "wert": "kennzeichnend",
+            "R_auf": 6.0,
+            "R_H": 4.0,
             "datenblatt": "",
             "verstaerkung": "keine",
             "R_90": 10.0,
@@ -15144,6 +15176,22 @@
             "R_90": 10.0,
             "feuchteklasse": "1"
           },
+          "winkelverbinder": {
+            "b": 100.0,
+            "h": 200.0,
+            "b_2": 140.0,
+            "h_2": 200.0,
+            "anzahl": "2",
+            "z_o": 80.0,
+            "z_u": 60.0,
+            "wert": "kennzeichnend",
+            "R_auf": 6.0,
+            "R_H": 4.0,
+            "datenblatt": "",
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "h_p": 300.0,
@@ -15704,6 +15752,22 @@
             "R_90": 10.0,
             "feuchteklasse": "1"
           },
+          "winkelverbinder": {
+            "b": 100.0,
+            "h": 200.0,
+            "b_2": 140.0,
+            "h_2": 200.0,
+            "anzahl": "2",
+            "z_o": 80.0,
+            "z_u": 60.0,
+            "wert": "kennzeichnend",
+            "R_auf": 6.0,
+            "R_H": 4.0,
+            "datenblatt": "",
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "h_p": 300.0,
@@ -16251,6 +16315,22 @@
             "R_ab": 20.0,
             "R_auf": 0.0,
             "R_N": 0.0,
+            "datenblatt": "",
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "feuchteklasse": "1"
+          },
+          "winkelverbinder": {
+            "b": 100.0,
+            "h": 200.0,
+            "b_2": 140.0,
+            "h_2": 200.0,
+            "anzahl": "2",
+            "z_o": 80.0,
+            "z_u": 60.0,
+            "wert": "kennzeichnend",
+            "R_auf": 6.0,
+            "R_H": 4.0,
             "datenblatt": "",
             "verstaerkung": "keine",
             "R_90": 10.0,
@@ -16808,6 +16888,22 @@
             "R_90": 10.0,
             "feuchteklasse": "1"
           },
+          "winkelverbinder": {
+            "b": 100.0,
+            "h": 200.0,
+            "b_2": 140.0,
+            "h_2": 200.0,
+            "anzahl": "2",
+            "z_o": 80.0,
+            "z_u": 60.0,
+            "wert": "kennzeichnend",
+            "R_auf": 6.0,
+            "R_H": 4.0,
+            "datenblatt": "",
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "feuchteklasse": "1"
+          },
           "stuetzenfuss": {
             "stuetze": "HEB 200",
             "h_p": 300.0,
@@ -17355,6 +17451,22 @@
             "R_ab": 20.0,
             "R_auf": 0.0,
             "R_N": 0.0,
+            "datenblatt": "",
+            "verstaerkung": "keine",
+            "R_90": 10.0,
+            "feuchteklasse": "1"
+          },
+          "winkelverbinder": {
+            "b": 100.0,
+            "h": 200.0,
+            "b_2": 140.0,
+            "h_2": 200.0,
+            "anzahl": "2",
+            "z_o": 80.0,
+            "z_u": 60.0,
+            "wert": "kennzeichnend",
+            "R_auf": 6.0,
+            "R_H": 4.0,
             "datenblatt": "",
             "verstaerkung": "keine",
             "R_90": 10.0,

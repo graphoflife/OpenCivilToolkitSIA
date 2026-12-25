@@ -4106,4 +4106,119 @@ SAETZE: Dict[str, str] = {
         (
             "[Träger:Il] secondaria scende {ist:.0f} mm sotto [Träger:il] principale: lì la scarpa"
             " non ha nulla a cui fissarsi."),
+    "Alle Teile zusammen": "Tutti i pezzi insieme",
+    "Auf beiden Seiten des oberen Holzes, einander gegenüber":
+        "Sui due lati [Holz:del] superiore, uno di fronte all’altro",
+    "Breite des oberen Holzes": "Larghezza [Holz:del] superiore",
+    "Breite des unteren Holzes": "Larghezza [Holz:del] inferiore",
+    "Höhe des oberen Holzes": "Altezza [Holz:del] superiore",
+    "Höhe des unteren Holzes": "Altezza [Holz:del] inferiore",
+    "Das obere Holz hebt ab, und die Winkel haben keinen Widerstand dagegen.":
+        (
+            "[Holz:Il] superiore si solleva, e gli [Winkelverbinder:pl] non hanno una "
+            "[Widerstand:sg] corrispondente."),
+    "Das obere Holz schiebt längs, und die Winkel haben keinen Widerstand dagegen.":
+        (
+            "[Holz:Il] superiore spinge in lungo, e gli [Winkelverbinder:pl] non hanno una "
+            "[Widerstand:sg] corrispondente."),
+    "Der Querzug im unteren Holz aus der Kraft längs des oberen.":
+        "La [Querzug:sg] [Holz:nel] inferiore dovuta alla forza lungo quello superiore.",
+    "Der oberste Nagel sitzt über dem oberen Holz: höchstens {bis:.0f} mm.":
+        "Il chiodo più alto è oltre [Holz:il] superiore: al massimo {bis:.0f} mm.",
+    "Die Hölzer neben dem Anschluss.": "I [Holz:pl] accanto al collegamento.",
+    "Die Nägel schauen unten aus dem unteren Holz: höchstens {bis:.0f} mm.":
+        "I chiodi sporgono sotto [Holz:il] inferiore: al massimo {bis:.0f} mm.",
+    (
+        "Ein Holz liegt quer auf einem anderen, mit einem oder zwei Winkeln gehalten: gegen "
+        "Abheben und eine Kraft längs, mit den Widerständen aus dem Datenblatt"):
+        (
+            "[Holz:Un] posato di traverso su un altro, trattenuto da uno o due "
+            "[Winkelverbinder:pl]: contro il sollevamento e una forza in lungo, con le "
+            "[Widerstand:pl] della scheda tecnica"),
+    (
+        "Ein einzelner Winkel zieht neben der Mitte: das obere Holz darf sich dabei nicht drehen "
+        "können."):
+        (
+            "Un solo [Winkelverbinder:sg] tira fuori dal centro: [Holz:il] superiore non deve "
+            "poter ruotare."),
+    "Eine Kraft quer zum oberen Holz.": "Una forza trasversale [Holz:al] superiore.",
+    (
+        "Es gilt, was der Anbieter des Winkels vorgibt ({stelle}): seine Widerstände schliessen "
+        "Blech und Nägel ein. Drückt das obere Holz nach unten, geht das von Holz zu Holz."):
+        (
+            "Vale quanto prescrive il fornitore dell’[Winkelverbinder:sg] ({stelle}): le sue "
+            "[Widerstand:pl] comprendono la [Blech:sg] e i chiodi. Se [Holz:il] superiore preme "
+            "verso il basso, ciò passa da [Holz:sg] a [Holz:sg]."),
+    "Je Winkel": "Per [Winkelverbinder:sg]",
+    "Längs an den Winkeln [kN]": "In lungo sugli [Winkelverbinder:pl] [kN]",
+    "Nur auf einer Seite des oberen Holzes": "Solo su un lato [Holz:del] superiore",
+    "Nägel nach unten": "Chiodi verso il basso",
+    "Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Winkels verlangt.":
+        (
+            "Se chiodi, [Holz:pl] e posa corrispondono alla scheda tecnica "
+            "dell’[Winkelverbinder:sg]."),
+    (
+        "Oben {b:.0f} × {h:.0f} mm aus {holz}, quer auf {b_2:.0f} × {h_2:.0f} mm aus {holz_2}, "
+        "gehalten mit {n} {n:Winkel|Winkeln}. V und N wirken in der Fuge."):
+        (
+            "Sopra {b:.0f} × {h:.0f} mm in {holz}, di traverso su {b_2:.0f} × {h_2:.0f} mm in "
+            "{holz_2}, trattenuto da {n} {n:[Winkelverbinder:sg]|[Winkelverbinder:pl]}. V e N "
+            "agiscono nel giunto."),
+    "Oberes Holz": "[Holz:Sg] superiore",
+    "Unteres Holz": "[Holz:Sg] inferiore",
+    "das obere Holz": "[Holz:il] superiore",
+    "das untere Holz": "[Holz:il] inferiore",
+    "Von der Fuge zwischen den Hölzern zum obersten Nagel":
+        "Dal giunto tra i [Holz:pl] al chiodo più alto",
+    "Was ein Winkel gegen Abheben hält":
+        "Quanto trattiene un [Winkelverbinder:sg] contro il sollevamento",
+    "Was ein Winkel längs des oberen Holzes hält":
+        "Quanto trattiene un [Winkelverbinder:sg] lungo [Holz:il] superiore",
+    "Widerstand eines Winkels gegen Abheben":
+        "[Widerstand:Sg] di un [Winkelverbinder:sg] al sollevamento",
+    "Widerstand eines Winkels längs des oberen Holzes":
+        "[Widerstand:Sg] di un [Winkelverbinder:sg] lungo [Holz:il] superiore",
+    "Wie tief die Nägel von oben ins untere Holz reichen":
+        "Quanto a fondo i chiodi penetrano dall’alto [Holz:nel] inferiore",
+    "Winkel­verbinder": "[Winkelverbinder:Pl]",
+    "Einer|winkel": "Uno",
+    "Zwei|winkel": "Due",
+    (
+        "einander gegenüber halten sie das Holz in der Mitte. Ein einzelner zieht daneben: dann "
+        "muss etwas anderes das Verdrehen halten"):
+        (
+            "uno di fronte all’altro tengono [Holz:il] al centro. Uno solo tira di lato: "
+            "qualcos’altro deve allora impedire di ruotare"),
+    (
+        "es liegt quer auf dem unteren. Eine Last nach unten geht direkt ins untere Holz, die "
+        "Winkel halten nur, was abhebt oder schiebt"):
+        (
+            "è posato di traverso su quello inferiore. [Last:Un] verso il basso passa direttamente"
+            " [Holz:nel] inferiore, gli [Winkelverbinder:pl] trattengono solo ciò che solleva o "
+            "spinge"),
+    (
+        "hebt das Holz ab, ziehen die Nägel beide Hölzer quer zur Faser auseinander. Die "
+        "Verstärkung gilt für beide"):
+        (
+            "se [Holz:il] si solleva, i chiodi spaccano entrambi i [Holz:pl] perpendicolarmente "
+            "alla fibratura. Il rinforzo vale per entrambi"),
+    "nennt das Datenblatt den Wert für ein Paar, gibt man die Hälfte ein":
+        "se la scheda tecnica dà il valore per una coppia, si inserisce la metà",
+    (
+        "sie stecken von oben im unteren Holz. Reichen sie über weniger als 70 % seiner Höhe, "
+        "braucht es beim Abheben eine Verstärkung"):
+        (
+            "sono infissi dall’alto [Holz:nel] inferiore. Se coprono meno del 70 % della sua "
+            "altezza, il sollevamento richiede un rinforzo"),
+    "was das obere Holz nach unten drückt; negativ, wo es abhebt":
+        "quanto preme [Holz:il] superiore verso il basso; negativo dove si solleva",
+    "was es längs seiner Achse schiebt, in beiden Richtungen gleich":
+        "quanto lo spinge lungo il suo [Achse:sg], uguale nei due versi",
+    "Schnitt durch das obere Holz": "[Schnitt:Sg] attraverso [Holz:il] superiore",
+    (
+        "die Fläche ist b mal b_2, ohne Zuschlag für das Holz daneben. Genauer rechnet es das "
+        "Trägerauflager"):
+        (
+            "l’area è b per b_2, senza supplemento per [Holz:il] accanto. Il tipo per "
+            "[Auflager:il] [Träger:del] è più preciso"),
 }

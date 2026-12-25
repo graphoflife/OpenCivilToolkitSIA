@@ -280,6 +280,10 @@ WOERTER: Dict[str, Wort] = {
         "joist hanger", "joist hangers", "",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Winkelverbinder": Wort(
+        "angle bracket", "angle brackets", "",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Hirnholz": Wort(
         "end grain", "end grains", "",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",

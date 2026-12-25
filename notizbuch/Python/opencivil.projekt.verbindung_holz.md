@@ -1,5 +1,5 @@
 ---
-erzeugt: 8edc7e479790
+erzeugt: c994d7f25b97
 art: modul
 tags: [modul]
 ---
@@ -567,6 +567,43 @@ def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
 def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 ```
 
+### WinkelverbinderEintrag
+
+```python
+@dataclass
+class WinkelverbinderEintrag(Artteil)
+```
+
+Die Masse zweier Hölzer, die sich kreuzen, und der Winkel in der Ecke zwischen ihnen.
+
+- `VORGABEN = halter.VORGABEN`
+- `b: float = bereich(100.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `h: float = bereich(200.0, heisst=T('Höhe h'), einheit=MM, ueber=0.0)`
+- `b_2: float = bereich(140.0, heisst=T('Breite b_2'), einheit=MM, ueber=0.0)`
+- `h_2: float = bereich(200.0, heisst=T('Höhe h_2'), einheit=MM, ueber=0.0)`
+- `anzahl: halter.Winkelzahl = halter.Winkelzahl.ZWEI`
+- `z_o: float = bereich(80.0, heisst=T('Abstand z_o'), einheit=MM, ueber=0.0)`
+- `z_u: float = bereich(60.0, heisst=T('Abstand z_u'), einheit=MM, ueber=0.0)`
+- `wert: Datenblattwert = Datenblattwert.KENNZEICHNEND`
+- `R_auf: float = bereich(6.0, heisst=T('Widerstand nach oben'), einheit=KN, ab=0.0)`
+- `R_H: float = bereich(4.0, heisst=T('Widerstand längs'), einheit=KN, ab=0.0)` – Beide je Winkel.
+- `datenblatt: str = ''` – Woher die Widerstände der Winkel und der Verstärkung kommen, etwa Produkt und Datenblatt.
+- `verstaerkung: Verstaerkung = Verstaerkung.KEINE`
+- `R_90: float = bereich(10.0, heisst=T('Widerstand R_90'), einheit=KN, ueber=0.0)` – Der der Verstärkung quer zur Faser, in jedem der beiden Hölzer.
+- `feuchteklasse: Feuchteklasse = Feuchteklasse.EINS`
+
+#### WinkelverbinderEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### WinkelverbinderEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
 
 ## Braucht
 
@@ -590,6 +627,7 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
+- [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.verbindungen.mittel.formteil]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.mittel.querdruck]]

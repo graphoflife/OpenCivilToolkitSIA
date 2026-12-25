@@ -1,5 +1,5 @@
 ---
-erzeugt: 907ceeea5375
+erzeugt: 3efc0b3a3931
 art: modul
 tags: [modul]
 ---
@@ -37,6 +37,14 @@ Was das Datenblatt nennt.
 
 - `KENNZEICHNEND = ('kennzeichnend', beschriftung(T('Kennzeichnend')), T('R_k, wie in ei…`
 - `BEMESSUNG = ('bemessung', beschriftung(T('Bemessungswert')), T('R_d, mit allen Be…`
+
+### widerstandsfeld
+
+```python
+def widerstandsfeld(kurz: str, index: str, beschreibung: str, text: str, wert: Datenblattwert, hinweis: str='') -> Feld
+```
+
+Ein Widerstand aus dem Datenblatt, kennzeichnend oder als Bemessungswert.
 
 ### Richtung
 
@@ -92,6 +100,8 @@ Zwei Hölzer, die ein Formteil verbindet.
 - `kontakt: Tuple[float, float]` – Die Fläche, auf der die Hölzer aneinander drücken: b und h, m.
 - `hoelzer: Tuple[Queranschluss, Queranschluss]`
 - `verstaerkt: bool`
+- `gedrueckt: Tuple[str, ...]` – Die Rollen der Hölzer, die auf dieser Fläche quer zur Faser gedrückt sind.
+- `anzahl: int = 1` – Wie viele gleiche Teile; die Widerstände gelten für eines.
 
 
 ## Konstanten
@@ -102,12 +112,15 @@ Zwei Hölzer, die ein Formteil verbindet.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
+- [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
 
 ## Gebraucht von
 
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
+- [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.verbindungen.nachweise_formteil]]
 - [[opencivil.web.verbindungsdaten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9079a95e1c03
+erzeugt: 17183fd98faf
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, 2.2.1, (1); Tabelle 1"
@@ -27,6 +27,10 @@ Mit den Zahlen aus dem Beispielprojekt:
 $$
 R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7} = \frac{1 \cdot 20\,\mathrm{kN}}{1.7} = 11.76\,\mathrm{kN}
 $$
+
+## Gebraucht von
+
+- [[Widerstand gleicher Formteile]]
 
 ## Im Code
 

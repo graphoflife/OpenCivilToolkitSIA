@@ -7,6 +7,25 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, achter Teil e) – Winkelverbinder
+
+Neu unter «Holz–Holz»: ein Holz liegt quer auf einem anderen, mit einem oder zwei
+Winkeln gehalten. Beispiel: 100 × 200 auf 140 × 200 aus C24, zwei Winkel mit je
+R_k = 6 kN gegen Abheben und 4 kN längs. Hebt der Wind mit 4 kN ab und schiebt mit
+1 kN, haben sie 1.28; die Last von 12 kN nach unten geht von Holz zu Holz, mit 2.10.
+
+Warum so gebaut:
+
+- **Dieselben Nachweise wie am Balkenschuh.** Neu ist nur, dass mehrere gleiche Teile
+  zusammenzählen und dass beide Hölzer quer zur Faser gedrückt sein können.
+- **Die Widerstände gelten je Winkel.** So bleibt die Zahl dieselbe, wenn man von
+  zweien auf einen wechselt.
+- **Ein einzelner Winkel** zieht neben der Mitte. Die App rechnet ihn, sagt aber, dass
+  das obere Holz sich nicht drehen können darf.
+- **Datenfassung 41:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen, achter Teil d) – Balkenschuh
 
 Neu unter «Holz–Holz»: ein Nebenträger in einem genagelten Blechschuh am Hauptträger.

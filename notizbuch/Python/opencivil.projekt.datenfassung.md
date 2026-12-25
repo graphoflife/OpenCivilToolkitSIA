@@ -1,5 +1,5 @@
 ---
-erzeugt: a002adb7b5a8
+erzeugt: 8deab169e9b1
 art: modul
 tags: [modul]
 ---
@@ -515,6 +515,15 @@ def balkenschuhe(roh: Any) -> Tuple[Any, List[str]]
 
 Der Uebergang zu den Balkenschuhen (2026-12-25): eine Verbindung hat einen
 Teil fuer eine Art mehr, der einer alten Datei fehlt.
+
+### winkelverbinder
+
+```python
+def winkelverbinder(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zu den Winkelverbindern (2026-12-25): eine Verbindung hat
+einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung
 

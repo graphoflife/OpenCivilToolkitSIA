@@ -1,5 +1,5 @@
 ---
-erzeugt: d508a59be96e
+erzeugt: 1e2da9c513c2
 art: modul
 tags: [modul]
 ---
@@ -817,6 +817,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
+- [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: f32b86b016aa
+erzeugt: 2354f99f6fb7
 art: formel
 tags: [formel]
 ---
@@ -122,6 +122,7 @@ $$
 - [[Zug und Knicken der Schrauben]]
 - [[Nägel im Holz]]
 - [[Formteil nach Datenblatt]]
+- [[Querzug im Holz]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]
@@ -160,7 +161,6 @@ $$
 - [[Träger an der Ausklinkung]]
 - [[Nähte der Rippen]]
 - [[Naht der Stegbleche]]
-- [[Querzug im Holz]]
 - [[Mauerwerk]]
 - [[Obere Bewehrung]]
 - [[Örtliche Pressung]]

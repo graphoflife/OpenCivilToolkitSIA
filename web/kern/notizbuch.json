@@ -3445,6 +3445,7 @@
         "Zug und Knicken der Schrauben",
         "Nägel im Holz",
         "Formteil nach Datenblatt",
+        "Querzug im Holz",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -3483,7 +3484,6 @@
         "Träger an der Ausklinkung",
         "Nähte der Rippen",
         "Naht der Stegbleche",
-        "Querzug im Holz",
         "Mauerwerk",
         "Obere Bewehrung",
         "Örtliche Pressung",
@@ -10331,6 +10331,17 @@
       ],
       "themen": [
         "Nägel im Holz"
+      ]
+    },
+    {
+      "name": "Widerstand gleicher Formteile",
+      "pfad": "Formelsammlung/Formeln/Widerstand gleicher Formteile.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{auf,d,ges}"
+      ],
+      "themen": [
+        "Formteil nach Datenblatt"
       ]
     },
     {
@@ -18563,6 +18574,7 @@
         "_lochbleche",
         "_nagelstoesse",
         "_balkenschuhe",
+        "_winkelverbinder",
         "_stuetzenfuesse",
         "_einspannungen",
         "_holz_auf_beton",
@@ -18719,6 +18731,7 @@
         "lochbleche",
         "genagelte_laschen",
         "balkenschuhe",
+        "winkelverbinder",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -19663,7 +19676,10 @@
         "VollgewindeEintrag.wahlen",
         "BalkenschuhEintrag",
         "BalkenschuhEintrag.traeger_der_vorgaben",
-        "BalkenschuhEintrag.wahlen"
+        "BalkenschuhEintrag.wahlen",
+        "WinkelverbinderEintrag",
+        "WinkelverbinderEintrag.traeger_der_vorgaben",
+        "WinkelverbinderEintrag.wahlen"
       ]
     },
     {
@@ -21855,7 +21871,6 @@
       "art": "modul",
       "kurz": "ein Nebenträger in einem Balkenschuh.",
       "stichworte": [
-        "widerstandsfeld",
         "Form",
         "Form.aus",
         "Form.unten",
@@ -22036,6 +22051,7 @@
       "kurz": "Formteile zwischen zwei Hölzern.",
       "stichworte": [
         "reihen",
+        "winkelverbinder",
         "balkenschuh"
       ]
     },
@@ -22787,6 +22803,27 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.winkelverbinder",
+      "pfad": "Python/opencivil.verbindungen.arten.winkelverbinder.md",
+      "art": "modul",
+      "kurz": "ein Holz auf einem anderen, mit Winkeln gehalten.",
+      "stichworte": [
+        "Winkelzahl",
+        "Winkelzahl.n",
+        "Form",
+        "Form.aus",
+        "Form.pruefen",
+        "Form.hinweise",
+        "Form.nicht_geprueft",
+        "Form.bausteine",
+        "Form.zeichnung",
+        "Winkelverbinder",
+        "Winkelverbinder.kraefte",
+        "Winkelverbinder.fuellen",
+        "Winkelverbinder.form_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.bausteine",
       "pfad": "Python/opencivil.verbindungen.bausteine.md",
       "art": "modul",
@@ -23008,6 +23045,7 @@
       "kurz": "ein Blechformteil, dessen Widerstände im Datenblatt stehen.",
       "stichworte": [
         "Datenblattwert",
+        "widerstandsfeld",
         "Richtung",
         "Formteilkraefte",
         "Queranschluss",

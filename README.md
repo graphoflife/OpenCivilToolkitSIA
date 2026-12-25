@@ -1109,7 +1109,7 @@ Stützenstoss mit Laschen (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln, die Bleche aussen mit Bolzen und die genagelten
 Lochbleche (Stahl–Holz), den
 Laschenstoss, die genagelten Laschen, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
-Trägerauflager, den Versatz, den Nebenträger mit schrägen Schrauben und den Balkenschuh (Holz–Holz), den Stützenfuss, gelenkig und eingespannt
+Trägerauflager, den Versatz, den Nebenträger mit schrägen Schrauben, den Balkenschuh und die Winkelverbinder (Holz–Holz), den Stützenfuss, gelenkig und eingespannt
 (Stahl–Beton), die Holzstütze und die Schwelle auf Beton (Holz–Beton), die Betonierfuge und den Bewehrungsanschluss (Beton–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
@@ -1221,6 +1221,11 @@ Datenblatt, kennzeichnend oder als Bemessungswert; aus einem kennzeichnenden mac
 die App den Bemessungswert nach SIA 265:2012. Dazu rechnet sie den Druck zwischen
 den Hölzern und den Querzug, den die Nägel in beiden Trägern machen. Ohne Quelle
 oder ohne Widerstand für eine Kraft, die wirkt, bleibt der Nachweis offen.
+
+Die Winkelverbinder: ein Holz liegt quer auf einem anderen, ein oder zwei Winkel
+halten es gegen Abheben und gegen eine Kraft längs, mit den Widerständen aus dem
+Datenblatt. Eine Last nach unten geht von Holz zu Holz; nachgewiesen ist dort der
+Druck quer zur Faser, beim Abheben der Querzug in beiden Hölzern.
 
 Der Stützenfuss nach SIA 262:2025 und SIA 263:2013: ein I-Profil auf einer
 Fussplatte, darunter Mörtel und Beton, für Druck und eine Querkraft. Die

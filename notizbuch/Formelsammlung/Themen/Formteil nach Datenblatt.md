@@ -1,16 +1,17 @@
 ---
-erzeugt: 7274bcd3ef49
+erzeugt: 7dcf6981fb3b
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 3 Formeln, in der Folge, in der gerechnet wird.
+> 4 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
 1. [[Bemessungswert eines Widerstands aus dem Datenblatt]]
 2. [[Erfüllungsgrad]]
-3. [[Querkraft und Zug an einem Produkt]]
+3. [[Widerstand gleicher Formteile]]
+4. [[Querkraft und Zug an einem Produkt]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

@@ -2837,4 +2837,10 @@ SAETZE: Dict[str, str] = {
     "Widerstand nach oben": "[Widerstand:Sg] upwards",
     "Widerstand nach unten": "[Widerstand:Sg] downwards",
     "Schuh mit Wind": "Hanger with [Wind:sg]",
+    "Winkelverbinder": "[Winkelverbinder:Pl]",
+    "Balken auf Eiche": "[Balken:Sg] on oak",
+    "Balken mit zwei Winkeln": "[Balken:Sg] with two [Winkelverbinder:pl]",
+    "Ein einzelner Winkel": "A single [Winkelverbinder:sg]",
+    "Winkel ohne Halt längs": "[Winkelverbinder:Pl] without hold lengthwise",
+    "Zu lange Nägel": "Nails too long",
 }

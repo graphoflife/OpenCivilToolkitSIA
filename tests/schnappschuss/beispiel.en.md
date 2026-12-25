@@ -1,6 +1,6 @@
 # Beispiel
 
-844 calculations carried out, 1015 values determined.
+858 calculations carried out, 1031 values determined.
 
 ## Derivation
 
@@ -14161,6 +14161,262 @@ The connection extends over 71 % of the height: from 70 % on no strengthening is
 
 No action → no verification.
 
+### Angle brackets: Beam with two angle brackets
+
+**Width of the upper timber**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Height of the upper timber**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Resistance of the strengthening against tension perpendicular to the grain, as a design value**
+
+$$
+R_{90,d} = 5\,\mathrm{kN}
+$$
+
+**Width of the lower timber**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Height of the lower timber**
+
+$$
+h_2 = 200\,\mathrm{mm}
+$$
+
+**From the joint between the timbers to the highest nail**
+
+$$
+z_o = 80\,\mathrm{mm}
+$$
+
+**How deep the nails reach into the lower timber from above**
+
+$$
+z_u = 60\,\mathrm{mm}
+$$
+
+**Resistance of one angle bracket to uplift** *(by default)*
+
+$$
+R_{auf,k} = 6\,\mathrm{kN}
+$$
+
+**Resistance of one angle bracket along the upper timber** *(by default)*
+
+$$
+R_{H,k} = 4\,\mathrm{kN}
+$$
+
+**Coefficient for the moisture content of timber** *(SIA 265:2012, 3.2.1.3, table 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Shape
+
+On top 100 × 200 mm of GL24h, across 140 × 200 mm of GL24h, held by 2 angle brackets. V and N act in the joint.
+
+> **Assumption:** What the supplier of the angle bracket specifies applies (SIA 265:2012, 8.6): its resistances include the metal and the nails. Where the upper timber presses down, this goes from timber to timber.
+
+#### Not verified
+
+Whether nails, timbers and installation are as the data sheet of the angle bracket requires.
+
+A force sideways on the upper timber.
+
+The tension perpendicular to the grain in the lower timber due to the force along the upper one.
+
+The timbers beside the connection.
+
+Fatigue, earthquake and fire.
+
+### Metal connector per data sheet
+
+#### Metal connector per data sheet – Full load
+
+No action → no verification.
+
+#### Metal connector per data sheet – Wind uplift
+
+Resistances according to: angenommen, für das Beispiel.
+
+**What one angle bracket holds against uplift** *(SIA 265:2012, 2.2.1, (1); table 1)*
+
+$$
+R_{auf,d} = \frac{\eta_w \cdot R_{auf,k}}{1.7} = \frac{1 \cdot 6\,\mathrm{kN}}{1.7} = 3.53\,\mathrm{kN}
+$$
+
+**All parts together** *(by default)*
+
+$$
+R_{auf,d,ges} = 2 \cdot R_{auf,d} = 2 \cdot 3.53\,\mathrm{kN} = 7.06\,\mathrm{kN}
+$$
+
+**What one angle bracket holds along the upper timber** *(SIA 265:2012, 2.2.1, (1); table 1)*
+
+$$
+R_{H,d} = \frac{\eta_w \cdot R_{H,k}}{1.7} = \frac{1 \cdot 4\,\mathrm{kN}}{1.7} = 2.35\,\mathrm{kN}
+$$
+
+**All parts together** *(by default)*
+
+$$
+R_{H,d,ges} = 2 \cdot R_{H,d} = 2 \cdot 2.35\,\mathrm{kN} = 4.71\,\mathrm{kN}
+$$
+
+**How much of the resistance both directions use together** *(by default)*
+
+$$
+n = \frac{V_{Ed}}{R_{auf,d,ges}} + \frac{N_{Ed}}{R_{H,d,ges}} = \frac{4\,\mathrm{kN}}{7.06\,\mathrm{kN}} + \frac{1\,\mathrm{kN}}{4.71\,\mathrm{kN}} = 0.78
+$$
+
+**Both directions together**
+
+$$
+n = 0.78 \quad \le \quad 1 = 1
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Rp,\text{Wind hebt ab}} = \frac{1}{n} = \frac{1}{0.78} = 1.28 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: Wind uplift (smallest degree of compliance).
+
+### Tension perpendicular to the grain in the timber
+
+#### Tension perpendicular to the grain in the timber – Full load
+
+No action → no verification.
+
+#### Tension perpendicular to the grain in the timber – Wind uplift
+
+##### The upper timber
+
+**From the loaded edge to the furthest fastener** *(SIA 265:2012, Annex D.2, (140))*
+
+$$
+a = 80\,\mathrm{mm}
+$$
+
+**Share of the depth**
+
+$$
+a/h = \frac{a}{h} = \frac{80\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.4
+$$
+
+**What the connection brings perpendicular to the grain**
+
+$$
+F_{90,Ed} = 4\,\mathrm{kN}
+$$
+
+**Of this, the part that splits the timber** *(SIA 265:2012, Annex D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.4\right)^{2} + 2 \cdot \left(0.4\right)^{3}\right) \cdot 4\,\mathrm{kN} \\
+  &= 2.59\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Tension perpendicular to the grain against the strengthening**
+
+$$
+F_{t,90,Ed} = 2.59\,\mathrm{kN} \quad \le \quad R_{90,d} = 5\,\mathrm{kN}
+$$
+
+##### The lower timber
+
+**From the loaded edge to the furthest fastener** *(SIA 265:2012, Annex D.2, (140))*
+
+$$
+a = 60\,\mathrm{mm}
+$$
+
+**Share of the depth**
+
+$$
+a/h = \frac{a}{h_2} = \frac{60\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.3
+$$
+
+**What the connection brings perpendicular to the grain**
+
+$$
+F_{90,Ed} = 4\,\mathrm{kN}
+$$
+
+**Of this, the part that splits the timber** *(SIA 265:2012, Annex D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.3\right)^{2} + 2 \cdot \left(0.3\right)^{3}\right) \cdot 4\,\mathrm{kN} \\
+  &= 3.14\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Tension perpendicular to the grain against the strengthening**
+
+$$
+F_{t,90,Ed} = 3.14\,\mathrm{kN} \quad \le \quad R_{90,d} = 5\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Ft90,\text{Wind hebt ab}} = \frac{R_{90,d}}{F_{t,90,Ed}} = \frac{5\,\mathrm{kN}}{3.14\,\mathrm{kN}} = 1.59 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+Governing: Wind uplift (smallest degree of compliance).
+
+### Compression between the timbers
+
+#### Compression between the timbers – Full load
+
+**What presses the timbers together**
+
+$$
+N_{K,Ed} = 12\,\mathrm{kN}
+$$
+
+**What the contact area carries, compressed perpendicular to the grain** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot h_K = 1 \cdot 1.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot 100\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 26.6\,\mathrm{kN}
+$$
+
+**Compression against resistance**
+
+$$
+N_{K,Ed} = 12\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 26.6\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Nc,\text{Volle Last}} = \frac{R_{c,90,d}}{N_{K,Ed}} = \frac{26.6\,\mathrm{kN}}{12\,\mathrm{kN}} = 2.22 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+#### Compression between the timbers – Wind uplift
+
+No action → no verification.
+
+Governing: Full load (smallest degree of compliance).
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -22353,6 +22609,12 @@ $$
 a/h = \frac{a}{h_2}
 $$
 
+**Of this, the part that splits the timber** *(SIA 265:2012, Annex D.2, (140))*
+
+$$
+F_{t,90,Ed} = \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed}
+$$
+
 ### Compression under the base plate
 
 **What the effective area carries** *(by default)*
@@ -22949,6 +23211,12 @@ $$
 
 $$
 R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7}
+$$
+
+**All parts together** *(by default)*
+
+$$
+R_{auf,d,ges} = 2 \cdot R_{auf,d}
 $$
 
 ### Foundation
@@ -24646,6 +24914,27 @@ $$
 
 > **Note:** Compression between the timbers – GZT: No action → no verification.
 
+### Beam with two angle brackets
+
+**Data for the connection**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 200\,\mathrm{mm} \qquad z_o = 80\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $V_{Ed}\ [\mathrm{kN}]$ | Lengthwise on angle brackets [kN] |
+| :--- | ---: | ---: |
+| Full load | $12.0$ | $0.0$ |
+| Wind uplift | $-4.0$ | $1.0$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Metal connector per data sheet | Wind uplift | $1 = 1$ | $n = 0.78$ | $1.28$ |
+| Tension perpendicular to the grain in the timber | Wind uplift | $R_{90,d} = 5.0\,\mathrm{kN}$ | $F_{t,90,Ed} = 3.14\,\mathrm{kN}$ | $1.59$ |
+| Compression between the timbers | Full load | $R_{c,90,d} = 26.6\,\mathrm{kN}$ | $N_{K,Ed} = 12.0\,\mathrm{kN}$ | $2.22$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -25801,6 +26090,19 @@ All verifications performed are satisfied.
 | From the top of the main girder to the top of the secondary girder | $o$ | $0$ | mm | Default |
 | From the bottom of the secondary girder to the highest nail | $z_o$ | $130$ | mm | Default |
 | From the bottom of the secondary girder to the lowest nail | $z_u$ | $20$ | mm | Default |
+| Resistance of the strengthening against tension perpendicular to the grain, as a design value | $R_{90,d}$ | $5$ | kN | Default |
+| Resistance of one angle bracket along the upper timber | $R_{H,k}$ | $4$ | kN | Default |
+| Resistance of one angle bracket to uplift | $R_{auf,k}$ | $6$ | kN | Default |
+| Width of the upper timber | $b$ | $100$ | mm | Default |
+| Width of the lower timber | $b_2$ | $140$ | mm | Default |
+| Coefficient for the moisture content of timber | $\eta_w$ | $1$ |  | Default |
+| Height of the upper timber | $h$ | $200$ | mm | Default |
+| Height of the lower timber | $h_2$ | $200$ | mm | Default |
+| Degree of compliance Metal connector per data sheet – Wind uplift | $\alpha_{Rp,\text{Wind hebt ab}}$ | $1.28$ |  | calculated |
+| Degree of compliance Compression between the timbers – Full load | $\alpha_{Nc,\text{Volle Last}}$ | $2.22$ |  | calculated |
+| Degree of compliance Tension perpendicular to the grain in the timber – Wind uplift | $\alpha_{Ft90,\text{Wind hebt ab}}$ | $1.59$ |  | calculated |
+| From the joint between the timbers to the highest nail | $z_o$ | $80$ | mm | Default |
+| How deep the nails reach into the lower timber from above | $z_u$ | $60$ | mm | Default |
 | Width of the concrete under the column, in the direction of the flanges | $B$ | $1200$ | mm | Default |
 | Depth of the concrete under the column | $H$ | $500$ | mm | Default |
 | Length of the concrete under the column, in the direction of the web | $L$ | $1200$ | mm | Default |

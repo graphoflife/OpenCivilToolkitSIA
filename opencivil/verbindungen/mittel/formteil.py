@@ -20,7 +20,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import NamedTuple, Optional, Tuple
 
+from opencivil.core.einheiten import KN
 from opencivil.core.sprache import T, beschriftung
+from opencivil.core.vorgaben import Feld
 from opencivil.core.wahl import Wahl
 
 #: γ_M/η_M einer Verbindung im Holz.
@@ -38,6 +40,14 @@ class Datenblattwert(Wahl):
                        "Feuchte und Dauer ein"))
     BEMESSUNG = ("bemessung", beschriftung(T("Bemessungswert")),
                  T("R_d, mit allen Beiwerten: die App ändert ihn nicht mehr"))
+
+
+def widerstandsfeld(kurz: str, index: str, beschreibung: str, text: str, wert: Datenblattwert,
+                    hinweis: str = "") -> Feld:
+    """Ein Widerstand aus dem Datenblatt, kennzeichnend oder als Bemessungswert."""
+    k = "k" if wert is Datenblattwert.KENNZEICHNEND else "d"
+    return Feld(kurz, f"R_{{{index},{k}}}", KN, beschreibung, 1, "nach Vorgabe", beschriftung=text,
+                schritt=1, hinweis=hinweis)
 
 
 @dataclass(frozen=True)
@@ -94,3 +104,8 @@ class Formteilanschluss:
 
     hoelzer: Tuple[Queranschluss, Queranschluss]
     verstaerkt: bool
+    gedrueckt: Tuple[str, ...]
+    """Die Rollen der Hölzer, die auf dieser Fläche quer zur Faser gedrückt sind."""
+
+    anzahl: int = 1
+    """Wie viele gleiche Teile; die Widerstände gelten für eines."""

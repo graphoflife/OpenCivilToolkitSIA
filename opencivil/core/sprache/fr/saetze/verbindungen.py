@@ -2751,7 +2751,7 @@ SAETZE: Dict[str, str] = {
             "compression."),
     "Ein Stützenschuh, ein Winkel oder ein Anker, mit seinem Widerstand vom Hersteller":
         (
-            "Un pied de poteau, une équerre ou [Verankerung:un], avec sa [Widerstand:sg] donnée "
+            "Un pied de poteau, [Winkelverbinder:un] ou [Verankerung:un], avec sa [Widerstand:sg] donnée "
             "par le fabricant"),
     (
         "Ein liegendes Holz auf Mörtel, etwa unter einer Holzwand, gehalten durch Reibung oder "
@@ -4150,4 +4150,119 @@ SAETZE: Dict[str, str] = {
             "[Träger:Un] secondaire repose dans un sabot métallique cloué contre [Träger:le] "
             "principale : pour [Querkraft:sg], avec les [Widerstand:pl] de la fiche technique"),
     "Formteil nach Datenblatt": "Ferrure selon fiche technique",
+    "Alle Teile zusammen": "Toutes les pièces ensemble",
+    "Auf beiden Seiten des oberen Holzes, einander gegenüber":
+        "Des deux côtés [Holz:du] supérieur, face à face",
+    "Breite des oberen Holzes": "Largeur [Holz:du] supérieur",
+    "Breite des unteren Holzes": "Largeur [Holz:du] inférieur",
+    "Höhe des oberen Holzes": "Hauteur [Holz:du] supérieur",
+    "Höhe des unteren Holzes": "Hauteur [Holz:du] inférieur",
+    "Das obere Holz hebt ab, und die Winkel haben keinen Widerstand dagegen.":
+        (
+            "[Holz:Le] supérieur se soulève, et les [Winkelverbinder:pl] n’ont pas de "
+            "[Widerstand:sg] correspondante."),
+    "Das obere Holz schiebt längs, und die Winkel haben keinen Widerstand dagegen.":
+        (
+            "[Holz:Le] supérieur pousse en long, et les [Winkelverbinder:pl] n’ont pas de "
+            "[Widerstand:sg] correspondante."),
+    "Der oberste Nagel sitzt über dem oberen Holz: höchstens {bis:.0f} mm.":
+        "Le clou le plus haut dépasse [Holz:le] supérieur : au plus {bis:.0f} mm.",
+    "Die Hölzer neben dem Anschluss.": "Les [Holz:pl] à côté de l’assemblage.",
+    "Die Nägel schauen unten aus dem unteren Holz: höchstens {bis:.0f} mm.":
+        "Les clous dépassent en bas [Holz:du] inférieur : au plus {bis:.0f} mm.",
+    (
+        "Ein Holz liegt quer auf einem anderen, mit einem oder zwei Winkeln gehalten: gegen "
+        "Abheben und eine Kraft längs, mit den Widerständen aus dem Datenblatt"):
+        (
+            "[Holz:Un] posé en travers d’un autre, tenu par une ou deux [Winkelverbinder:pl] : "
+            "contre le soulèvement et une force en long, avec les [Widerstand:pl] de la fiche "
+            "technique"),
+    (
+        "Ein einzelner Winkel zieht neben der Mitte: das obere Holz darf sich dabei nicht drehen "
+        "können."):
+        (
+            "Une seule [Winkelverbinder:sg] tire à côté du milieu : [Holz:le] supérieur ne doit "
+            "pas pouvoir tourner."),
+    "Eine Kraft quer zum oberen Holz.": "Une force transversale [Holz:au] supérieur.",
+    (
+        "Es gilt, was der Anbieter des Winkels vorgibt ({stelle}): seine Widerstände schliessen "
+        "Blech und Nägel ein. Drückt das obere Holz nach unten, geht das von Holz zu Holz."):
+        (
+            "Les indications du fournisseur de l’[Winkelverbinder:sg] font foi ({stelle}) : ses "
+            "[Widerstand:pl] comprennent la [Blech:sg] et les clous. Lorsque [Holz:le] supérieur "
+            "appuie vers le bas, cela passe de [Holz:sg] à [Holz:sg]."),
+    "Je Winkel": "Par [Winkelverbinder:sg]",
+    "Längs an den Winkeln [kN]": "En long sur les [Winkelverbinder:pl] [kN]",
+    "Nur auf einer Seite des oberen Holzes": "Seulement d’un côté [Holz:du] supérieur",
+    "Nägel nach unten": "Clous vers le bas",
+    "Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Winkels verlangt.":
+        (
+            "Si les clous, les [Holz:pl] et la pose sont conformes à la fiche technique de "
+            "l’[Winkelverbinder:sg]."),
+    (
+        "Oben {b:.0f} × {h:.0f} mm aus {holz}, quer auf {b_2:.0f} × {h_2:.0f} mm aus {holz_2}, "
+        "gehalten mit {n} {n:Winkel|Winkeln}. V und N wirken in der Fuge."):
+        (
+            "En haut {b:.0f} × {h:.0f} mm en {holz}, en travers de {b_2:.0f} × {h_2:.0f} mm en "
+            "{holz_2}, tenu par {n} {n:[Winkelverbinder:sg]|[Winkelverbinder:pl]}. V et N agissent"
+            " dans le joint."),
+    "Oberes Holz": "[Holz:Sg] supérieur",
+    "Unteres Holz": "[Holz:Sg] inférieur",
+    "das obere Holz": "[Holz:le] supérieur",
+    "das untere Holz": "[Holz:le] inférieur",
+    "Von der Fuge zwischen den Hölzern zum obersten Nagel":
+        "Du joint entre les [Holz:pl] au clou le plus haut",
+    "Was ein Winkel gegen Abheben hält":
+        "Ce qu’une [Winkelverbinder:sg] retient contre le soulèvement",
+    "Was ein Winkel längs des oberen Holzes hält":
+        "Ce qu’une [Winkelverbinder:sg] retient le long [Holz:du] supérieur",
+    "Widerstand eines Winkels gegen Abheben":
+        "[Widerstand:Sg] d’une [Winkelverbinder:sg] au soulèvement",
+    "Widerstand eines Winkels längs des oberen Holzes":
+        "[Widerstand:Sg] d’une [Winkelverbinder:sg] le long [Holz:du] supérieur",
+    "Wie tief die Nägel von oben ins untere Holz reichen":
+        "Profondeur à laquelle les clous pénètrent d’en haut dans [Holz:le] inférieur",
+    "Winkel­verbinder": "[Winkelverbinder:Pl]",
+    "Einer|winkel": "Une",
+    "Zwei|winkel": "Deux",
+    (
+        "einander gegenüber halten sie das Holz in der Mitte. Ein einzelner zieht daneben: dann "
+        "muss etwas anderes das Verdrehen halten"):
+        (
+            "face à face, elles tiennent [Holz:le] au milieu. Une seule tire à côté : autre chose "
+            "doit alors empêcher de tourner"),
+    (
+        "es liegt quer auf dem unteren. Eine Last nach unten geht direkt ins untere Holz, die "
+        "Winkel halten nur, was abhebt oder schiebt"):
+        (
+            "il est posé en travers de l’inférieur. [Last:Un] vers le bas passe directement dans "
+            "[Holz:le] inférieur, les [Winkelverbinder:pl] ne retiennent que ce qui soulève ou "
+            "pousse"),
+    (
+        "hebt das Holz ab, ziehen die Nägel beide Hölzer quer zur Faser auseinander. Die "
+        "Verstärkung gilt für beide"):
+        (
+            "si [Holz:le] se soulève, les clous fendent les deux [Holz:pl] perpendiculairement au "
+            "fil. Le renfort vaut pour les deux"),
+    "nennt das Datenblatt den Wert für ein Paar, gibt man die Hälfte ein":
+        "si la fiche technique donne la valeur pour une paire, on saisit la moitié",
+    (
+        "sie stecken von oben im unteren Holz. Reichen sie über weniger als 70 % seiner Höhe, "
+        "braucht es beim Abheben eine Verstärkung"):
+        (
+            "ils sont plantés d’en haut dans [Holz:le] inférieur. S’ils couvrent moins de 70 % de "
+            "sa hauteur, le soulèvement exige un renfort"),
+    "was das obere Holz nach unten drückt; negativ, wo es abhebt":
+        "ce qui presse [Holz:le] supérieur vers le bas ; négatif lorsqu’il se soulève",
+    "was es längs seiner Achse schiebt, in beiden Richtungen gleich":
+        "ce qui le pousse le long de son [Achse:sg], identique dans les deux sens",
+    "Der Querzug im unteren Holz aus der Kraft längs des oberen.":
+        "La [Querzug:sg] dans [Holz:le] inférieur due à la force le long de l’autre.",
+    "Schnitt durch das obere Holz": "[Schnitt:Sg] à travers [Holz:le] supérieur",
+    (
+        "die Fläche ist b mal b_2, ohne Zuschlag für das Holz daneben. Genauer rechnet es das "
+        "Trägerauflager"):
+        (
+            "la surface est b fois b_2, sans supplément pour [Holz:le] à côté. Le type pour "
+            "[Auflager:le] [Träger:du] est plus précis"),
 }

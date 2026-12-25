@@ -1,5 +1,5 @@
 ---
-erzeugt: b8d5ac053bd8
+erzeugt: 6032fc5adc36
 art: modul
 tags: [modul]
 ---
@@ -122,6 +122,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
+- [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.fuge]]
 - [[opencivil.verbindungen.gruppe]]

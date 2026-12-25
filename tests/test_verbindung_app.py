@@ -4,6 +4,7 @@ Die App «Verbindungen»: der Eintrag mit seinen Vorgaben, wie er gebaut wird
 Beispiele. Die Rechnung selbst prüft tests/test_verbindungen.py.
 """
 
+import ast
 import json
 import unittest
 
@@ -11,7 +12,7 @@ from opencivil.projekt import Projekt
 from opencivil.projekt.beispiele import pruefprojekt
 from opencivil.projekt.lesen import widersprueche
 from opencivil.projekt.verbindung import VerbindungEintrag
-from opencivil.web import dienst, katalogdaten
+from opencivil.web import dienst, katalogdaten, verbindungsdaten
 
 
 def anschluss(V=100.0, N=0.0, stahl="S235", **felder):
@@ -170,12 +171,22 @@ class TestKatalog(unittest.TestCase):
             "versatz": ["strebe", "gurt", "einschnitt", "kombinationen"],
             "vollgewinde": ["nebentraeger", "haupttraeger", "schrauben", "anordnung", "kombinationen"],
             "balkenschuh": ["nebentraeger", "haupttraeger", "schuh", "kombinationen"],
+            "winkelverbinder": ["oben", "unten", "winkel", "kombinationen"],
             "stuetzenfuss": ["platte", "beton", "schub", "kombinationen"],
             "einspannung": ["platte", "anker", "beton", "schub", "kombinationen"],
             "holzstuetze": ["stuetze", "platte", "beton", "halt", "kombinationen"],
             "schwellebeton": ["schwelle", "beton", "halt", "kombinationen"],
             "betonierfuge": ["fuge", "staebe", "kombinationen"],
             "bewehrungsanschluss": ["fuge", "staebe", "kombinationen"]})
+
+    def test_kein_schluessel_steht_zweimal(self):
+        """Der zweite überschriebe den ersten still: ein Schalter zeigte die Stellungen eines anderen."""
+        with open(verbindungsdaten.__file__, encoding="utf-8") as datei:
+            baum = ast.parse(datei.read())
+        for knoten in ast.walk(baum):
+            if isinstance(knoten, ast.Dict):
+                namen = [k.value for k in knoten.keys if isinstance(k, ast.Constant)]
+                self.assertEqual(sorted(namen), sorted(set(namen)))
 
     def test_jede_art_bringt_die_felder_ihrer_maske_mit(self):
         """Die Seite sucht sie unter dem Schlüssel der Art; fehlt er, bricht sie beim Wechsel ab."""
@@ -193,7 +204,7 @@ class TestKatalog(unittest.TestCase):
                                           "stuetzenstoss"],
                           "stahl_holz": ["schlitzblech", "aussenbleche", "lochblech"],
                           "holz_holz": ["laschenstoss", "nagelstoss", "gekreuzt", "schwelle", "holzauflager",
-                                        "versatz", "vollgewinde", "balkenschuh"],
+                                        "versatz", "vollgewinde", "balkenschuh", "winkelverbinder"],
                           "stahl_beton": ["stuetzenfuss", "einspannung"],
                           "holz_beton": ["holzstuetze", "schwellebeton"],
                           "beton_beton": ["betonierfuge", "bewehrungsanschluss"]})
@@ -202,7 +213,7 @@ class TestKatalog(unittest.TestCase):
                           "nagelstoss", "gekreuzt", "einspannung", "bewehrungsanschluss"])
         self.assertEqual(k["stossartig"], ["schlitzblech", "aussenbleche", "lochblech", "laschenstoss",
                                            "nagelstoss", "gekreuzt", "schwelle", "holzauflager", "versatz", "vollgewinde",
-                                           "balkenschuh", "holzstuetze", "schwellebeton"])
+                                           "balkenschuh", "winkelverbinder", "holzstuetze", "schwellebeton"])
 
 
 class TestBeispiele(unittest.TestCase):
@@ -211,7 +222,7 @@ class TestBeispiele(unittest.TestCase):
         p = Projekt.beispiel()
         (v, stab, fuss, rahmen, verband, platte, winkel, zange, stoss, kreuz, schwelle, ende,
          strebe, mast, wand, pfosten, steif, gestossen, kontakt, neben, genagelt,
-         laschen, schuh) = p.verbindungen
+         laschen, schuh, dach) = p.verbindungen
         daten = gerechnet(p)
         ist = urteile(daten, v)
         self.assertEqual(list(ist), ["Abscheren der Schrauben", "Lochleibung",
@@ -304,6 +315,10 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual({n for n, s in staende(daten, schuh).items() if s != "ohne"},
                          {"Formteil nach Datenblatt"})
         self.assertGreaterEqual(urteile(daten, schuh)["Formteil nach Datenblatt"], 1.0)
+        # «Am knappsten sind die Winkel»
+        ist = urteile(daten, dach)
+        self.assertEqual(set(staende(daten, dach).values()), {"erfuellt"})
+        self.assertEqual(min(ist, key=ist.get), "Formteil nach Datenblatt")
 
     def test_das_pruefprojekt(self):
         """Erfüllt, erfüllt mit Zug, offen unter Druck, zu schwach -- und eines, das nicht rechnet."""
@@ -354,6 +369,10 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(je["Niedriger Schuh, verstärkt"], {"erfuellt", "ohne"})
         self.assertEqual(je["Schuh ohne Datenblatt"], {"offen", "ohne"})
         self.assertEqual(je["Nebenträger zu tief"], set())
+        self.assertEqual(je["Balken auf Eiche"], {"erfuellt"})
+        self.assertEqual(je["Ein einzelner Winkel"], {"erfuellt", "offen", "ohne"})
+        self.assertEqual(je["Winkel ohne Halt längs"], {"erfuellt", "offen", "ohne"})
+        self.assertEqual(je["Zu lange Nägel"], set())
         self.assertIn("offen", je["Stützenfuss mit Knagge"])
         self.assertEqual(je["Stützenfuss über Kontakt"], {"erfuellt"})
         self.assertEqual(je["Zu dünne Fussplatte"], {"verfehlt"})
@@ -378,7 +397,7 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(je["Flachstahl am Knotenblech"], {"erfuellt"})
         self.assertIn("verfehlt", je["Zu wenige Schrauben"])
         self.assertEqual(je["Stab stösst an die Naht"], set())
-        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True] * 16)
+        self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True] * 17)
 
 
 if __name__ == "__main__":

@@ -83,6 +83,8 @@ class TestProjektBeschreibung(unittest.TestCase):
         self.assertEqual(sorted(u.art for u in nagelstoss), ["Fh", "Ft90", "Hn"])
         schuh = [u for u in laut if u.raum.startswith("verbindung.j23.")]
         self.assertEqual(sorted(u.art for u in schuh), ["Ft90", "Nc", "Rp"])
+        dach = [u for u in laut if u.raum.startswith("verbindung.j24.")]
+        self.assertEqual(sorted(u.art for u in dach), sorted(["Ft90", "Nc", "Rp"] * 2))
         fuss = [u for u in laut if u.raum.startswith("verbindung.j3.")]
         self.assertEqual(sorted(u.art for u in fuss), ["Fw", "N", "V"])
         # Je Nachweis eine Zeile je Kombination, die aus dem Stahlrahmen kommt.
@@ -129,7 +131,7 @@ class TestProjektBeschreibung(unittest.TestCase):
                          + len(zange) + len(stoss) + len(kreuz) + len(schwelle) + len(ende)
                          + len(strebe) + len(mast) + len(wand) + len(pfosten) + len(knick)
                          + len(gestossen) + len(kontakt) + len(neben) + len(genagelt) + len(nagelstoss)
-                         + len(schuh))
+                         + len(schuh) + len(dach))
         self.assertTrue(all(u.erfuellt for u in laut))
         self.assertTrue([u for u in loesung.urteile if u.still])
 

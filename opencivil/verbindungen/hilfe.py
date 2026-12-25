@@ -869,6 +869,39 @@ HILFE: Dict[str, Dict[str, dict]] = {
         },
         "kombinationen": KOMBINATIONEN_IN_DER_FUGE,
     },
+    "winkelverbinder": {
+        "oben": {
+            "zeilen": [
+                [T("Lage"), T("es liegt quer auf dem unteren. Eine Last nach unten geht direkt ins untere Holz, "
+                              "die Winkel halten nur, was abhebt oder schiebt")],
+                [T("Gegen Querzug"), T("hebt das Holz ab, ziehen die Nägel beide Hölzer quer zur Faser "
+                                       "auseinander. Die Verstärkung gilt für beide")],
+            ],
+        },
+        "unten": {
+            "zeilen": [
+                [T("Druck"), T("die Fläche ist b mal b_2, ohne Zuschlag für das Holz daneben. Genauer rechnet es "
+                               "das Trägerauflager")],
+            ],
+        },
+        "winkel": {
+            "zeilen": [
+                [T("Zwei"), T("einander gegenüber halten sie das Holz in der Mitte. Ein einzelner zieht daneben: "
+                              "dann muss etwas anderes das Verdrehen halten")],
+                WERT_IM_DATENBLATT,
+                [T("Je Winkel"), T("nennt das Datenblatt den Wert für ein Paar, gibt man die Hälfte ein")],
+                [T("Nägel nach unten"), T("sie stecken von oben im unteren Holz. Reichen sie über weniger als "
+                                          "70 % seiner Höhe, braucht es beim Abheben eine Verstärkung")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte in der Fuge")],
+                ["V", T("was das obere Holz nach unten drückt; negativ, wo es abhebt")],
+                ["N", T("was es längs seiner Achse schiebt, in beiden Richtungen gleich")],
+            ],
+        },
+    },
     "stuetzenfuss": {
         "platte": {
             "zeilen": [

@@ -1,9 +1,10 @@
 /**
- * vb_formteil.js -- die Kacheln eines Nebenträgers in einem Balkenschuh: die
- * beiden Hölzer und der Schuh mit seinen Widerständen aus dem Datenblatt.
+ * vb_formteil.js -- die Kacheln zweier Hölzer, die ein Blechformteil verbindet:
+ * ein Balkenschuh oder Winkel. Je die beiden Hölzer und das Teil mit seinen
+ * Widerständen aus dem Datenblatt.
  *
  * Felder, Gruppen und Zeichen kommen aus dem Kern (`katalog.vorgaben`,
- * opencivil/verbindungen/arten/balkenschuh.py).
+ * opencivil/verbindungen/arten/balkenschuh.py und winkelverbinder.py).
  */
 
 import { wahlBlock } from './bausteine.js';
@@ -12,32 +13,60 @@ import { t } from './sprache.js';
 import { druck } from './vb_druck.js';
 import { datenblatt, schalter } from './vb_maske.js';
 
-export const balkenschuhKurztext = ({ balkenschuh: s }) => `${s.b} × ${s.h}, ${s.b_2} × ${s.h_2}`;
+const kurztext = (art) => ({ [art]: s }) => `${s.b} × ${s.h}, ${s.b_2} × ${s.h_2}`;
 
-export function balkenschuhKacheln(e, aendern) {
-  const { s, setzen, gruppen, hilfe, holz, feuchte } = druck('balkenschuh', e, aendern);
-  const neben = holz('holz', t('Das Holz des Nebenträgers'));
-  const haupt = holz('holz_2', t('Das Holz des Hauptträgers'));
-  const kacheln = [
-    gruppenkapitel(gruppen, 'Nebenträger', {
-      zeichen: 'vb-holz', hilfe: hilfe('nebentraeger'), werte: ['b', 'h'], fehlt: neben.fehlt,
+/**
+ * Drei Kacheln: das erste Holz, das zweite, das Teil. Je seine Gruppe, der
+ * Schlüssel seiner Hilfe und sein Zeichen; `wahlen` gibt, was über den
+ * Widerständen noch zu wählen ist.
+ */
+function kacheln(art, e, aendern, { erstes, zweites, teil, wahlen = () => [] }) {
+  const { s, setzen, gruppen, hilfe, holz, feuchte } = druck(art, e, aendern);
+  const oben = holz('holz', erstes.titel);
+  const unten = holz('holz_2', zweites.titel);
+  const liste = [
+    gruppenkapitel(gruppen, erstes.gruppe, {
+      zeichen: 'vb-holz', hilfe: hilfe(erstes.hilfe), werte: ['b', 'h'], fehlt: oben.fehlt,
       vor: [
-        neben.zeile, feuchte(),
+        oben.zeile, feuchte(),
         wahlBlock(t('Gegen Querzug'), schalter('verstaerkungen', s.verstaerkung, setzen('verstaerkung'),
           t('Was das Holz gegen Aufreissen quer zur Faser hält'))),
       ],
     }),
-    gruppenkapitel(gruppen, 'Hauptträger', {
-      zeichen: 'vb-haupttraeger', hilfe: hilfe('haupttraeger'), werte: ['b_2', 'h_2'], fehlt: haupt.fehlt,
-      vor: [haupt.zeile],
+    gruppenkapitel(gruppen, zweites.gruppe, {
+      zeichen: zweites.zeichen, hilfe: hilfe(zweites.hilfe), werte: ['b_2', 'h_2'], fehlt: unten.fehlt,
+      vor: [unten.zeile],
     }),
-    gruppenkapitel(gruppen, 'Balkenschuh', {
-      zeichen: 'vb-balkenschuh', hilfe: hilfe('schuh'), werte: ['h_S', 'R_ab'],
-      vor: [wahlBlock(t('Widerstände'), schalter('datenblattwerte', s.wert, setzen('wert'),
+    gruppenkapitel(gruppen, teil.gruppe, {
+      zeichen: teil.zeichen, name: teil.name, hilfe: hilfe(teil.hilfe), werte: teil.werte,
+      vor: [...wahlen(s, setzen), wahlBlock(t('Widerstände'), schalter('datenblattwerte', s.wert, setzen('wert'),
         t('Was für ein Wert im Datenblatt steht')))],
       nach: [datenblatt(s, setzen('datenblatt'))],
     }),
   ];
   gruppen.vollstaendig();
-  return kacheln;
+  return liste;
 }
+
+export const balkenschuhKurztext = kurztext('balkenschuh');
+
+export const balkenschuhKacheln = (e, aendern) => kacheln('balkenschuh', e, aendern, {
+  erstes: { gruppe: 'Nebenträger', hilfe: 'nebentraeger', titel: t('Das Holz des Nebenträgers') },
+  zweites: {
+    gruppe: 'Hauptträger', hilfe: 'haupttraeger', titel: t('Das Holz des Hauptträgers'), zeichen: 'vb-haupttraeger',
+  },
+  teil: { gruppe: 'Balkenschuh', hilfe: 'schuh', zeichen: 'vb-balkenschuh', werte: ['h_S', 'R_ab'] },
+});
+
+export const winkelverbinderKurztext = kurztext('winkelverbinder');
+
+export const winkelverbinderKacheln = (e, aendern) => kacheln('winkelverbinder', e, aendern, {
+  erstes: { gruppe: 'Oberes Holz', hilfe: 'oben', titel: t('Das Holz, das oben liegt') },
+  zweites: { gruppe: 'Unteres Holz', hilfe: 'unten', titel: t('Das Holz darunter'), zeichen: 'vb-schwelle' },
+  teil: {
+    gruppe: 'Winkelverbinder', name: t('Winkel­verbinder'), hilfe: 'winkel', zeichen: 'vb-winkelverbinder',
+    werte: ['R_auf', 'R_H'],
+  },
+  wahlen: (s, setzen) => [wahlBlock(t('Anzahl'), schalter('verbinderzahlen', s.anzahl, setzen('anzahl'),
+    t('Wie viele Winkel das obere Holz halten')))],
+});

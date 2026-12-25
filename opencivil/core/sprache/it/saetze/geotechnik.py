@@ -313,8 +313,8 @@ SAETZE: Dict[str, str] = {
             "[Kohäsion:Il] non conta nel giunto alla base: SIA 267:2013, 8.4.1.2, la ammette solo "
             "dove è certo che permanga stabilmente."),
     "Sohlreibungswinkel, Bemessungswert": "Attrito alla base, [Bemessungswert:sg]",
-    "Winkel der Einbindetiefe": "Misura angolare [Einbindetiefe:del]",
-    "Winkel der Einbindetiefe, in Grad": "Misura angolare [Einbindetiefe:del], in gradi",
+    "Winkel der Einbindetiefe": "Misura in gradi [Einbindetiefe:del]",
+    "Winkel der Einbindetiefe, in Grad": "Misura [Einbindetiefe:del], in gradi",
     "Sohlreibungswinkel, charakteristisch": "Attrito alla base, [charakteristischer Wert:sg]",
     "Schicht {nummer}: {name}": "Strato {nummer}: {name}",
     (

@@ -178,4 +178,8 @@ SAETZE: Dict[str, str] = {
     "Ob das Holz vorgebohrt ist": "Se [Holz:il] è preforato",
     "Wie der Schaft der Nägel ist": "Com’è il gambo dei chiodi",
     "Was für ein Wert im Datenblatt steht": "Che tipo di valore indica la scheda tecnica",
+    "Das Holz darunter": "[Holz:Il] sottostante",
+    "Das Holz, das oben liegt": "[Holz:Il] posato sopra",
+    "Wie viele Winkel das obere Holz halten":
+        "Quanti [Winkelverbinder:pl] trattengono [Holz:il] superiore",
 }

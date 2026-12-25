@@ -1,5 +1,5 @@
 ---
-erzeugt: 3de23e089269
+erzeugt: 8593e5d46619
 art: modul
 tags: [modul]
 ---
@@ -223,3 +223,4 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
+- [[opencivil.verbindungen.arten.winkelverbinder]]

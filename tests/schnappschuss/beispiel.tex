@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-844 Berechnungen ausgeführt, 1015 Werte bestimmt.
+858 Berechnungen ausgeführt, 1031 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -11179,6 +11179,183 @@ Der Anschluss reicht über 71 \% der Höhe: ab 70 \% braucht es keine Verstärku
 \subsubsection{Druck zwischen den Hölzern – GZT}
 Keine Einwirkung → kein Nachweis.
 
+\subsection{Winkelverbinder: Balken mit zwei Winkeln}
+\noindent\textbf{Breite des oberen Holzes}
+\begin{equation*}
+b = 100\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe des oberen Holzes}
+\begin{equation*}
+h = 200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand der Verstärkung gegen Querzug, als Bemessungswert}
+\begin{equation*}
+R_{90,d} = 5\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Breite des unteren Holzes}
+\begin{equation*}
+b_2 = 140\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Höhe des unteren Holzes}
+\begin{equation*}
+h_2 = 200\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Von der Fuge zwischen den Hölzern zum obersten Nagel}
+\begin{equation*}
+z_o = 80\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Wie tief die Nägel von oben ins untere Holz reichen}
+\begin{equation*}
+z_u = 60\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand eines Winkels gegen Abheben} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+R_{auf,k} = 6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Widerstand eines Winkels längs des oberen Holzes} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+R_{H,k} = 4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Beiwert der Holzfeuchte} \hfill \normref{SIA 265:2012, 3.2.1.3, Tabelle 4}
+\begin{equation*}
+\eta_w = 1
+\end{equation*}
+\subsubsection{Form}
+Oben 100 × 200 mm aus GL24h, quer auf 140 × 200 mm aus GL24h, gehalten mit 2 Winkeln. V und N wirken in der Fuge.
+
+\hinweis{Annahme}{Es gilt, was der Anbieter des Winkels vorgibt (SIA 265:2012, 8.6): seine Widerstände schliessen Blech und Nägel ein. Drückt das obere Holz nach unten, geht das von Holz zu Holz.}
+\subsubsection{Nicht geprüft}
+Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Winkels verlangt.
+
+Eine Kraft quer zum oberen Holz.
+
+Der Querzug im unteren Holz aus der Kraft längs des oberen.
+
+Die Hölzer neben dem Anschluss.
+
+Ermüdung, Erdbeben und Brand.
+
+\subsection{Formteil nach Datenblatt}
+\subsubsection{Formteil nach Datenblatt – Volle Last}
+Keine Einwirkung → kein Nachweis.
+
+\subsubsection{Formteil nach Datenblatt – Wind hebt ab}
+Widerstände nach: angenommen, für das Beispiel.
+
+\noindent\textbf{Was ein Winkel gegen Abheben hält} \hfill \normref{SIA 265:2012, 2.2.1, (1); Tabelle 1}
+\begin{equation*}
+R_{auf,d} = \frac{\eta_w \cdot R_{auf,k}}{1.7} = \frac{1 \cdot 6\,\mathrm{kN}}{1.7} = 3.53\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Alle Teile zusammen} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+R_{auf,d,ges} = 2 \cdot R_{auf,d} = 2 \cdot 3.53\,\mathrm{kN} = 7.06\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Was ein Winkel längs des oberen Holzes hält} \hfill \normref{SIA 265:2012, 2.2.1, (1); Tabelle 1}
+\begin{equation*}
+R_{H,d} = \frac{\eta_w \cdot R_{H,k}}{1.7} = \frac{1 \cdot 4\,\mathrm{kN}}{1.7} = 2.35\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Alle Teile zusammen} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+R_{H,d,ges} = 2 \cdot R_{H,d} = 2 \cdot 2.35\,\mathrm{kN} = 4.71\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Wie viel vom Widerstand beide Richtungen zusammen brauchen} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+n = \frac{V_{Ed}}{R_{auf,d,ges}} + \frac{N_{Ed}}{R_{H,d,ges}} = \frac{4\,\mathrm{kN}}{7.06\,\mathrm{kN}} + \frac{1\,\mathrm{kN}}{4.71\,\mathrm{kN}} = 0.78
+\end{equation*}
+\noindent\textbf{Beide Richtungen zusammen}
+\begin{equation*}
+n = 0.78 \quad \le \quad 1 = 1
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Rp,\text{Wind hebt ab}} = \frac{1}{n} = \frac{1}{0.78} = 1.28 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
+
+\subsection{Querzug im Holz}
+\subsubsection{Querzug im Holz – Volle Last}
+Keine Einwirkung → kein Nachweis.
+
+\subsubsection{Querzug im Holz – Wind hebt ab}
+\paragraph{Das obere Holz}
+\noindent\textbf{Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel} \hfill \normref{SIA 265:2012, Anhang D.2, (140)}
+\begin{equation*}
+a = 80\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Anteil an der Höhe}
+\begin{equation*}
+a/h = \frac{a}{h} = \frac{80\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.4
+\end{equation*}
+\noindent\textbf{Was der Anschluss quer zur Faser bringt}
+\begin{equation*}
+F_{90,Ed} = 4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Davon reisst das Holz auf} \hfill \normref{SIA 265:2012, Anhang D.2, (140)}
+\begin{equation*}
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.4\right)^{2} + 2 \cdot \left(0.4\right)^{3}\right) \cdot 4\,\mathrm{kN} \\
+  &= 2.59\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Querzug gegen die Verstärkung}
+\begin{equation*}
+F_{t,90,Ed} = 2.59\,\mathrm{kN} \quad \le \quad R_{90,d} = 5\,\mathrm{kN}
+\end{equation*}
+\paragraph{Das untere Holz}
+\noindent\textbf{Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel} \hfill \normref{SIA 265:2012, Anhang D.2, (140)}
+\begin{equation*}
+a = 60\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Anteil an der Höhe}
+\begin{equation*}
+a/h = \frac{a}{h_2} = \frac{60\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.3
+\end{equation*}
+\noindent\textbf{Was der Anschluss quer zur Faser bringt}
+\begin{equation*}
+F_{90,Ed} = 4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Davon reisst das Holz auf} \hfill \normref{SIA 265:2012, Anhang D.2, (140)}
+\begin{equation*}
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.3\right)^{2} + 2 \cdot \left(0.3\right)^{3}\right) \cdot 4\,\mathrm{kN} \\
+  &= 3.14\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Querzug gegen die Verstärkung}
+\begin{equation*}
+F_{t,90,Ed} = 3.14\,\mathrm{kN} \quad \le \quad R_{90,d} = 5\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Ft90,\text{Wind hebt ab}} = \frac{R_{90,d}}{F_{t,90,Ed}} = \frac{5\,\mathrm{kN}}{3.14\,\mathrm{kN}} = 1.59 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
+
+\subsection{Druck zwischen den Hölzern}
+\subsubsection{Druck zwischen den Hölzern – Volle Last}
+\noindent\textbf{Was die Hölzer aneinander drückt}
+\begin{equation*}
+N_{K,Ed} = 12\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Was die Kontaktfläche trägt, quer zur Faser gedrückt} \hfill \normref{SIA 265:2012, 4.2.2.2, (11)}
+\begin{equation*}
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot h_K = 1 \cdot 1.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot 100\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 26.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Druck gegen Widerstand}
+\begin{equation*}
+N_{K,Ed} = 12\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 26.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Nc,\text{Volle Last}} = \frac{R_{c,90,d}}{N_{K,Ed}} = \frac{26.6\,\mathrm{kN}}{12\,\mathrm{kN}} = 2.22 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Druck zwischen den Hölzern – Wind hebt ab}
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
 \subsection{Grundbruch: Fundament Stütze}
 \noindent\textbf{Reibungswinkel, charakteristisch, «Kies, sandig»}
 \begin{equation*}
@@ -17175,6 +17352,10 @@ R_{v,d} = \eta_w \cdot 0.8 \cdot f_{v,d} \cdot l_n \cdot \left(b_n + 2 \cdot t_{
 \begin{equation*}
 a/h = \frac{a}{h_2}
 \end{equation*}
+\noindent\textbf{Davon reisst das Holz auf} \hfill \normref{SIA 265:2012, Anhang D.2, (140)}
+\begin{equation*}
+F_{t,90,Ed} = \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed}
+\end{equation*}
 \subsection{Druck unter der Fussplatte}
 \noindent\textbf{Was die wirksame Fläche trägt} \hfill \normref{nach Vorgabe}
 \begin{equation*}
@@ -17564,6 +17745,10 @@ R_{0,d} = 92 \cdot \left(d\right)^{1.7} \quad \left(d\ \text{in}\ \mathrm{mm}\ri
 \noindent\textbf{Was der Schuh nach unten trägt} \hfill \normref{SIA 265:2012, 2.2.1, (1); Tabelle 1}
 \begin{equation*}
 R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7}
+\end{equation*}
+\noindent\textbf{Alle Teile zusammen} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+R_{auf,d,ges} = 2 \cdot R_{auf,d}
 \end{equation*}
 \subsection{Fundament}
 \noindent\textbf{Reibungswinkel, Bemessungswert} \hfill \normref{SIA 267:2013, 5.3.2.1, (5)}
@@ -19004,6 +19189,31 @@ Druck zwischen den Hölzern & GZT & – & – & – \\
 \end{xltabular}
 \hinweis{Hinweis}{Querzug im Holz – GZT: Der Anschluss reicht über 71 \% der Höhe: ab 70 \% braucht es keine Verstärkung.}
 \hinweis{Hinweis}{Druck zwischen den Hölzern – GZT: Keine Einwirkung → kein Nachweis.}
+\subsection{Balken mit zwei Winkeln}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 200\,\mathrm{mm} \qquad z_o = 80\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrr}
+\hline
+Kombination & $V_{Ed}\ [\mathrm{kN}]$ & Längs an den Winkeln [kN] \\
+\hline
+\endhead
+Volle Last & $12.0$ & $0.0$ \\
+Wind hebt ab & $-4.0$ & $1.0$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Formteil nach Datenblatt & Wind hebt ab & $1 = 1$ & $n = 0.78$ & $1.28$ \\
+Querzug im Holz & Wind hebt ab & $R_{90,d} = 5.0\,\mathrm{kN}$ & $F_{t,90,Ed} = 3.14\,\mathrm{kN}$ & $1.59$ \\
+Druck zwischen den Hölzern & Volle Last & $R_{c,90,d} = 26.6\,\mathrm{kN}$ & $N_{K,Ed} = 12.0\,\mathrm{kN}$ & $2.22$ \\
+\hline
+\end{xltabular}
 \subsection{Fundament Stütze}
 \noindent\textbf{Angaben zum Fundament}
 \begin{equation*}
@@ -20201,6 +20411,19 @@ Erfüllungsgrad Formteil nach Datenblatt – GZT & $\alpha_{Rp,\text{GZT}}$ & $1
 Von der Oberkante des Hauptträgers bis zur Oberkante des Nebenträgers & $o$ & $0$ & mm & Vorgabe \\
 Von der Unterkante des Nebenträgers zum obersten Nagel & $z_o$ & $130$ & mm & Vorgabe \\
 Von der Unterkante des Nebenträgers zum untersten Nagel & $z_u$ & $20$ & mm & Vorgabe \\
+Widerstand der Verstärkung gegen Querzug, als Bemessungswert & $R_{90,d}$ & $5$ & kN & Vorgabe \\
+Widerstand eines Winkels längs des oberen Holzes & $R_{H,k}$ & $4$ & kN & Vorgabe \\
+Widerstand eines Winkels gegen Abheben & $R_{auf,k}$ & $6$ & kN & Vorgabe \\
+Breite des oberen Holzes & $b$ & $100$ & mm & Vorgabe \\
+Breite des unteren Holzes & $b_2$ & $140$ & mm & Vorgabe \\
+Beiwert der Holzfeuchte & $\eta_w$ & $1$ &  & Vorgabe \\
+Höhe des oberen Holzes & $h$ & $200$ & mm & Vorgabe \\
+Höhe des unteren Holzes & $h_2$ & $200$ & mm & Vorgabe \\
+Erfüllungsgrad Formteil nach Datenblatt – Wind hebt ab & $\alpha_{Rp,\text{Wind hebt ab}}$ & $1.28$ &  & berechnet \\
+Erfüllungsgrad Druck zwischen den Hölzern – Volle Last & $\alpha_{Nc,\text{Volle Last}}$ & $2.22$ &  & berechnet \\
+Erfüllungsgrad Querzug im Holz – Wind hebt ab & $\alpha_{Ft90,\text{Wind hebt ab}}$ & $1.59$ &  & berechnet \\
+Von der Fuge zwischen den Hölzern zum obersten Nagel & $z_o$ & $80$ & mm & Vorgabe \\
+Wie tief die Nägel von oben ins untere Holz reichen & $z_u$ & $60$ & mm & Vorgabe \\
 Breite des Betons unter der Stütze, in der Richtung der Flansche & $B$ & $1200$ & mm & Vorgabe \\
 Höhe des Betons unter der Stütze & $H$ & $500$ & mm & Vorgabe \\
 Länge des Betons unter der Stütze, in der Richtung des Stegs & $L$ & $1200$ & mm & Vorgabe \\

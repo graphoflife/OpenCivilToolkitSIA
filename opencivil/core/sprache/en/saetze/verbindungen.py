@@ -4201,4 +4201,115 @@ SAETZE: Dict[str, str] = {
         (
             "it rests on the seat of the hanger. A downward [Last:sg] presses it in, only an "
             "uplifting one pulls on the nails"),
+    "Alle Teile zusammen": "All parts together",
+    "Auf beiden Seiten des oberen Holzes, einander gegenüber":
+        "On both sides of the upper [Holz:sg], facing each other",
+    "Breite des oberen Holzes": "Width of the upper [Holz:sg]",
+    "Breite des unteren Holzes": "Width of the lower [Holz:sg]",
+    "Höhe des oberen Holzes": "Height of the upper [Holz:sg]",
+    "Höhe des unteren Holzes": "Height of the lower [Holz:sg]",
+    "Das obere Holz hebt ab, und die Winkel haben keinen Widerstand dagegen.":
+        (
+            "The upper [Holz:sg] lifts off, and the [Winkelverbinder:pl] have no [Widerstand:sg] "
+            "to that."),
+    "Das obere Holz schiebt längs, und die Winkel haben keinen Widerstand dagegen.":
+        (
+            "The upper [Holz:sg] pushes lengthwise, and the [Winkelverbinder:pl] have no "
+            "[Widerstand:sg] to that."),
+    "Der Querzug im unteren Holz aus der Kraft längs des oberen.":
+        "The [Querzug:sg] in the lower [Holz:sg] due to the force along the upper one.",
+    "Der oberste Nagel sitzt über dem oberen Holz: höchstens {bis:.0f} mm.":
+        "The highest nail sits above the upper [Holz:sg]: at most {bis:.0f} mm.",
+    "Die Hölzer neben dem Anschluss.": "The [Holz:pl] beside the connection.",
+    "Die Nägel schauen unten aus dem unteren Holz: höchstens {bis:.0f} mm.":
+        "The nails stick out at the bottom of the lower [Holz:sg]: at most {bis:.0f} mm.",
+    (
+        "Ein Holz liegt quer auf einem anderen, mit einem oder zwei Winkeln gehalten: gegen "
+        "Abheben und eine Kraft längs, mit den Widerständen aus dem Datenblatt"):
+        (
+            "One [Holz:sg] lies across another, held by one or two [Winkelverbinder:pl]: against "
+            "uplift and a lengthwise force, with the [Widerstand:pl] from the data sheet"),
+    (
+        "Ein einzelner Winkel zieht neben der Mitte: das obere Holz darf sich dabei nicht drehen "
+        "können."):
+        (
+            "A single [Winkelverbinder:sg] pulls off-centre: the upper [Holz:sg] must not be able "
+            "to turn."),
+    "Eine Kraft quer zum oberen Holz.": "A force sideways on the upper [Holz:sg].",
+    (
+        "Es gilt, was der Anbieter des Winkels vorgibt ({stelle}): seine Widerstände schliessen "
+        "Blech und Nägel ein. Drückt das obere Holz nach unten, geht das von Holz zu Holz."):
+        (
+            "What the supplier of the [Winkelverbinder:sg] specifies applies ({stelle}): its "
+            "[Widerstand:pl] include the metal and the nails. Where the upper [Holz:sg] presses "
+            "down, this goes from [Holz:sg] to [Holz:sg]."),
+    "Je Winkel": "Per [Winkelverbinder:sg]",
+    "Längs an den Winkeln [kN]": "Lengthwise on [Winkelverbinder:pl] [kN]",
+    "Nur auf einer Seite des oberen Holzes": "Only on one side of the upper [Holz:sg]",
+    "Nägel nach unten": "Nails downwards",
+    "Ob Nägel, Hölzer und Einbau so sind, wie es das Datenblatt des Winkels verlangt.":
+        (
+            "Whether nails, [Holz:pl] and installation are as the data sheet of the "
+            "[Winkelverbinder:sg] requires."),
+    (
+        "Oben {b:.0f} × {h:.0f} mm aus {holz}, quer auf {b_2:.0f} × {h_2:.0f} mm aus {holz_2}, "
+        "gehalten mit {n} {n:Winkel|Winkeln}. V und N wirken in der Fuge."):
+        (
+            "On top {b:.0f} × {h:.0f} mm of {holz}, across {b_2:.0f} × {h_2:.0f} mm of {holz_2}, "
+            "held by {n} {n:[Winkelverbinder:sg]|[Winkelverbinder:pl]}. V and N act in the joint."),
+    "Oberes Holz": "Upper [Holz:sg]",
+    "Unteres Holz": "Lower [Holz:sg]",
+    "das obere Holz": "the upper [Holz:sg]",
+    "das untere Holz": "the lower [Holz:sg]",
+    "Von der Fuge zwischen den Hölzern zum obersten Nagel":
+        "From the joint between the [Holz:pl] to the highest nail",
+    "Was ein Winkel gegen Abheben hält": "What one [Winkelverbinder:sg] holds against uplift",
+    "Was ein Winkel längs des oberen Holzes hält":
+        "What one [Winkelverbinder:sg] holds along the upper [Holz:sg]",
+    "Widerstand eines Winkels gegen Abheben":
+        "[Widerstand:Sg] of one [Winkelverbinder:sg] to uplift",
+    "Widerstand eines Winkels längs des oberen Holzes":
+        "[Widerstand:Sg] of one [Winkelverbinder:sg] along the upper [Holz:sg]",
+    "Wie tief die Nägel von oben ins untere Holz reichen":
+        "How deep the nails reach into the lower [Holz:sg] from above",
+    "Winkel­verbinder": "[Winkelverbinder:Pl]",
+    "Einer|winkel": "One",
+    "Zwei|winkel": "Two",
+    (
+        "einander gegenüber halten sie das Holz in der Mitte. Ein einzelner zieht daneben: dann "
+        "muss etwas anderes das Verdrehen halten"):
+        (
+            "facing each other they hold the [Holz:sg] in the middle. A single one pulls beside "
+            "it: something else must then prevent turning"),
+    (
+        "es liegt quer auf dem unteren. Eine Last nach unten geht direkt ins untere Holz, die "
+        "Winkel halten nur, was abhebt oder schiebt"):
+        (
+            "it lies across the lower one. A downward [Last:sg] goes straight into the lower "
+            "[Holz:sg], the [Winkelverbinder:pl] only hold what lifts or pushes"),
+    (
+        "hebt das Holz ab, ziehen die Nägel beide Hölzer quer zur Faser auseinander. Die "
+        "Verstärkung gilt für beide"):
+        (
+            "where the [Holz:sg] lifts off, the nails pull both [Holz:pl] apart across the grain. "
+            "The strengthening applies to both"),
+    "nennt das Datenblatt den Wert für ein Paar, gibt man die Hälfte ein":
+        "if the data sheet gives the value for a pair, enter half of it",
+    (
+        "sie stecken von oben im unteren Holz. Reichen sie über weniger als 70 % seiner Höhe, "
+        "braucht es beim Abheben eine Verstärkung"):
+        (
+            "they sit in the lower [Holz:sg] from above. Where they reach over less than 70 % of "
+            "its height, uplift requires a strengthening"),
+    "was das obere Holz nach unten drückt; negativ, wo es abhebt":
+        "what presses the upper [Holz:sg] down; negative where it lifts off",
+    "was es längs seiner Achse schiebt, in beiden Richtungen gleich":
+        "what pushes it along its [Achse:sg], the same both ways",
+    "Schnitt durch das obere Holz": "[Schnitt:Sg] through the upper [Holz:sg]",
+    (
+        "die Fläche ist b mal b_2, ohne Zuschlag für das Holz daneben. Genauer rechnet es das "
+        "Trägerauflager"):
+        (
+            "the area is b times b_2, without an allowance for the [Holz:sg] beside it. The type "
+            "for the [Auflager:sg] of [Träger:a] is more precise"),
 }

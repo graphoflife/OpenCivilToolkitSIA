@@ -1921,6 +1921,17 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     liegen, mit dem allgemeinen Wert quer zur Faser.
   - **Zwei Drittel der Höhe** soll der Schuh haben, damit der Nebenträger sich nicht
     verdreht. Darunter sagt es die App nur, sie weist es nicht nach.
+- Die Winkelverbinder, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Zwei Winkel tragen doppelt so viel** wie einer. Manche Zulassung nennt für ein
+    Paar weniger oder mehr; dann gibt man die Hälfte des Paars ein.
+  - **Längs hält ein Winkel in beiden Richtungen gleich viel.** Zulassungen
+    unterscheiden zum Teil, ob er zum Holz hin oder von ihm weg gezogen wird; dann
+    zählt der kleinere Wert.
+  - **Der Querzug beim Abheben** misst oben bis zum obersten Nagel, unten so tief, wie
+    die Nägel von oben im Holz stecken. Aus der Kraft längs ist er unten nicht
+    gerechnet, und die App sagt es.
+  - **Der Druck nach unten** zählt auf b × b_2, mit dem allgemeinen Wert quer zur
+    Faser des schwächeren Holzes, ohne Zuschlag für das Vorholz.
 - Der Stützenfuss, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **Welche Fläche drückt:** Flansche und Steg, ringsum um
     c = t · √(f_yd / (3 · f)) breiter, höchstens bis an den Rand der Platte.

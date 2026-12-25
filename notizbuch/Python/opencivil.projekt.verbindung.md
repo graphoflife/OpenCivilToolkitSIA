@@ -1,5 +1,5 @@
 ---
-erzeugt: 83548e59602d
+erzeugt: 5af78106d911
 art: modul
 tags: [modul]
 ---
@@ -406,6 +406,7 @@ Eine Verbindung – siehe Dateikopf.
 - `versatz: VersatzEintrag = teil(VersatzEintrag, heisst=T('Versatz'))`
 - `vollgewinde: VollgewindeEintrag = teil(VollgewindeEintrag, heisst=T('Vollgewindeschrauben'))`
 - `balkenschuh: BalkenschuhEintrag = teil(BalkenschuhEintrag, heisst=T('Balkenschuh'))`
+- `winkelverbinder: WinkelverbinderEintrag = teil(WinkelverbinderEintrag, heisst=T('Winkelverbinder'))`
 - `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
 - `einspannung: EinspannungEintrag = teil(EinspannungEintrag, heisst=T('Eingespannter Stützenfuss'))`
 - `holzstuetze: HolzstuetzeEintrag = teil(HolzstuetzeEintrag, heisst=T('Holzstütze auf Beton'))`

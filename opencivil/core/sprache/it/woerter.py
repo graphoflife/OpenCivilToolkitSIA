@@ -335,6 +335,10 @@ WOERTER: Dict[str, Wort] = {
         "scarpa metallica", "scarpe metalliche", "f",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
+    "Winkelverbinder": Wort(
+        "angolare", "angolari", "m",
+        quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen, aus dem Fachgebrauch"),
     "Hirnholz": Wort(
         "legno di testa", "legni di testa", "m",
         quelle="gängige Fachsprache im Holzbau, keine Online-Quelle gelesen",

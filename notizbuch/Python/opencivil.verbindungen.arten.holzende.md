@@ -1,5 +1,5 @@
 ---
-erzeugt: 8bf024a3e1ce
+erzeugt: d00540487f74
 art: modul
 tags: [modul]
 ---
@@ -409,6 +409,7 @@ Das Verschiebungsmodul je Stift und Fuge, längs der Faser.
 - [[opencivil.verbindungen.arten.nebentraeger]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
+- [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1964b2f4f3e1
+erzeugt: 22d6c9b12a8f
 art: modul
 tags: [modul]
 ---
@@ -116,8 +116,10 @@ def am_formteil(self, e, p, w, f, k, stossartig) -> Fallausgang
 
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
+- [[opencivil.verbindungen.arten.winkelverbinder]]
 
 ## Formeln aus diesem Modul
 
 - [[Bemessungswert eines Widerstands aus dem Datenblatt]] · `Formteiltrag.am_formteil`
 - [[Querkraft und Zug an einem Produkt]] · `Formteiltrag.am_formteil`
+- [[Widerstand gleicher Formteile]] · `Formteiltrag.am_formteil`

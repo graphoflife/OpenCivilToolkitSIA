@@ -1,5 +1,5 @@
 ---
-erzeugt: 36a87d1d9be3
+erzeugt: a1a7f19b9ab7
 art: formel
 tags: [formel]
 normstelle: "SIA 265:2012, Anhang D.2, (140)"
@@ -22,13 +22,13 @@ $$
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
 \begin{aligned}
   F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
-  &= \left(1 - 3 \cdot \left(0.4\right)^{2} + 2 \cdot \left(0.4\right)^{3}\right) \cdot 21\,\mathrm{kN} \\
-  &= 13.63\,\mathrm{kN}
+  &= \left(1 - 3 \cdot \left(0.4\right)^{2} + 2 \cdot \left(0.4\right)^{3}\right) \cdot 4\,\mathrm{kN} \\
+  &= 2.59\,\mathrm{kN}
 \end{aligned}
 $$
 

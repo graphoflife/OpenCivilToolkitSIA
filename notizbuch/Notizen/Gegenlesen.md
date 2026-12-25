@@ -158,7 +158,8 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
 
 - [ ] **Balkenschuh** (2026-12-25): “joist hanger”, «sabot de charpente», «scarpa
       metallica»; im Satz kurz “hanger”, «sabot», «scarpa». Formteil ist “metal
-      connector”, «ferrure», «ferramenta». Keiner ist nachgeschlagen.
+      connector”, «ferrure», «ferramenta». Der Winkelverbinder ist “angle
+      bracket”, «équerre», «angolare». Keiner ist nachgeschlagen.
 
 - [ ] **Zange** (2026-12-24): zwei Hölzer, die ein drittes fassen – “pair”,
       «moise», «coppia». Die Strebe heisst fr «contrefiche»; en und it nehmen

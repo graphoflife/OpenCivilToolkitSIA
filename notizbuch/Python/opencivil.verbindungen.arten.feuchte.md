@@ -1,5 +1,5 @@
 ---
-erzeugt: 35e91809ca54
+erzeugt: 2f147f4706c3
 art: modul
 tags: [modul]
 ---
@@ -56,3 +56,4 @@ Dazu die Festigkeit der Hölzer quer zur Faser: nur hier zählt sie.
 - [[opencivil.verbindungen.arten.balkenschuh]]
 - [[opencivil.verbindungen.arten.druck]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
+- [[opencivil.verbindungen.arten.winkelverbinder]]

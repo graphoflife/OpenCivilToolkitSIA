@@ -52,7 +52,7 @@ from opencivil.projekt.verbindung_fuss import EinspannungEintrag, StuetzenfussEi
 from opencivil.projekt.verbindung_holz_beton import HolzstuetzeEintrag, SchwelleBetonEintrag
 from opencivil.projekt.verbindung_holz import (
     AussenblecheEintrag, BalkenschuhEintrag, GekreuztEintrag, HolzauflagerEintrag, LaschenstossEintrag, LochblechEintrag, NagelstossEintrag, SchlitzblechEintrag,
-    SchwelleEintrag, VersatzEintrag, VollgewindeEintrag,
+    SchwelleEintrag, VersatzEintrag, VollgewindeEintrag, WinkelverbinderEintrag,
 )
 from opencivil.projekt.verbindung_stahl import (
     RahmenknotenEintrag, StuetzenstossEintrag, TraegerstossEintrag,
@@ -419,6 +419,7 @@ class VerbindungEintrag(BauteilEintrag):
     versatz: VersatzEintrag = teil(VersatzEintrag, heisst=T("Versatz"))
     vollgewinde: VollgewindeEintrag = teil(VollgewindeEintrag, heisst=T("Vollgewindeschrauben"))
     balkenschuh: BalkenschuhEintrag = teil(BalkenschuhEintrag, heisst=T("Balkenschuh"))
+    winkelverbinder: WinkelverbinderEintrag = teil(WinkelverbinderEintrag, heisst=T("Winkelverbinder"))
     stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T("Stützenfuss"))
     einspannung: EinspannungEintrag = teil(EinspannungEintrag, heisst=T("Eingespannter Stützenfuss"))
     holzstuetze: HolzstuetzeEintrag = teil(HolzstuetzeEintrag, heisst=T("Holzstütze auf Beton"))

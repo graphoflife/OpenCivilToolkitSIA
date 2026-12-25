@@ -1,5 +1,5 @@
 ---
-erzeugt: a61291023185
+erzeugt: 8de3a9a2019f
 art: modul
 tags: [modul]
 ---
@@ -66,6 +66,7 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.vollgewinde]] – ein Nebenträger, mit schrägen Schrauben am Hauptträger.
 - [[opencivil.verbindungen.arten.winkelanschluss]] – der Winkelanschluss: ein Träger an ein oder zwei Winkeln.
 - [[opencivil.verbindungen.arten.winkelanschluss_bild]] – Ansicht und Schnitt eines Winkelanschlusses.
+- [[opencivil.verbindungen.arten.winkelverbinder]] – ein Holz auf einem anderen, mit Winkeln gehalten.
 
 ## Inhalt
 
@@ -117,6 +118,7 @@ Womit verbunden wird.
 - `VERSATZ = ('versatz', beschriftung(T('Versatz')), T('Eine Strebe aus Holz drück…`
 - `VOLLGEWINDE = ('vollgewinde', beschriftung(T('Vollgewinde\xadschrauben')), T('Ein N…`
 - `BALKENSCHUH = ('balkenschuh', beschriftung(T('Balkenschuh')), T('Ein Nebenträger li…`
+- `WINKELVERBINDER = ('winkelverbinder', beschriftung(T('Winkel\xadverbinder')), T('Ein Ho…`
 - `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
 - `EINSPANNUNG = ('einspannung', beschriftung(T('Eingespannter Stützenfuss')), T('Bieg…`
 - `HOLZSTUETZE = ('holzstuetze', beschriftung(T('Holzstütze auf Beton')), T('Gelenkig:…`
@@ -164,6 +166,7 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.versatz]]
 - [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
+- [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.verbindungen.bauteil]]
 
 ## Gebraucht von

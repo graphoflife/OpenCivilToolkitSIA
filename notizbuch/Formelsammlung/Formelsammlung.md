@@ -1,5 +1,5 @@
 ---
-erzeugt: 25d553a3a21d
+erzeugt: 2b0c1ffbfc67
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -96,7 +96,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kontakt in der Fuge]] · 3
 - [[Gewinde im Holz]] · 7
 - [[Nägel im Holz]] · 13
-- [[Formteil nach Datenblatt]] · 3
+- [[Formteil nach Datenblatt]] · 4
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 - [[Nähte der Rippen]] · 6
@@ -1047,6 +1047,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstand eines Sturzauflagers]] · $R_{Rd}$
 - [[Widerstand eines vorgebohrten Nagels längs der Faser]] · $R_{0,d}$
 - [[Widerstand eines vorgebohrten Nagels quer zur Faser]] · $R_{90,d}$
+- [[Widerstand gleicher Formteile]] · $R_{auf,d,ges}$
 - [[Widerstand im normierten Diagramm]] · $\bar{R}_{d,x}$
 - [[Widerstand in der Richtung der Einwirkung]] · $M_{Rd}$
 - [[Widerstand unter der Strebe eines Versatzes]] · $R_{\beta,d}$
@@ -1118,7 +1119,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-277 von 932 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+277 von 933 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]

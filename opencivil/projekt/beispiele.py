@@ -288,6 +288,14 @@ def beispiel() -> Projekt:
                                holz_2=stab.holz, balkenschuh={
                                    "datenblatt": T("angenommen, für das Beispiel")})
     schuh.kombination("GZT", V=8.0)
+    # Ein Balken 100 × 200 quer auf 140 × 200, zwei Winkel gegen den Wind -- grün; ihre Widerstände
+    # und die der Verstärkung sind angenommen.
+    winkel = projekt.verbindung(T("Balken mit zwei Winkeln"), art="winkelverbinder", holz=stab.holz,
+                                holz_2=stab.holz, winkelverbinder={
+                                    "verstaerkung": "eigene", "R_90": 5.0,
+                                    "datenblatt": T("angenommen, für das Beispiel")})
+    winkel.kombination(T("Volle Last"), V=12.0)
+    winkel.kombination(T("Wind hebt ab"), V=-4.0, N=1.0)
 
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei

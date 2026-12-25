@@ -53,7 +53,9 @@ import { stirnplatteKacheln, stirnplatteKurztext } from './vb_stirnplatte.js';
 import {
   einspannungKacheln, einspannungKurztext, stuetzenfussKacheln, stuetzenfussKurztext,
 } from './vb_stuetzenfuss.js';
-import { balkenschuhKacheln, balkenschuhKurztext } from './vb_formteil.js';
+import {
+  balkenschuhKacheln, balkenschuhKurztext, winkelverbinderKacheln, winkelverbinderKurztext,
+} from './vb_formteil.js';
 import { vollgewindeKacheln, vollgewindeKurztext } from './vb_vollgewinde.js';
 import { winkelanschlussKacheln, winkelanschlussKurztext } from './vb_winkelanschluss.js';
 import { eintragAendern, feldangabe, katalog, kernTat } from './zustand.js';
@@ -78,6 +80,7 @@ const ARTEN = {
   versatz: { kurztext: versatzKurztext, kacheln: versatzKacheln },
   vollgewinde: { kurztext: vollgewindeKurztext, kacheln: vollgewindeKacheln },
   balkenschuh: { kurztext: balkenschuhKurztext, kacheln: balkenschuhKacheln },
+  winkelverbinder: { kurztext: winkelverbinderKurztext, kacheln: winkelverbinderKacheln },
   stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },
   einspannung: { kurztext: einspannungKurztext, kacheln: einspannungKacheln },
   holzstuetze: { kurztext: holzstuetzeKurztext, kacheln: holzstuetzeKacheln },

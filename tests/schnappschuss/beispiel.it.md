@@ -1,6 +1,6 @@
 # Beispiel
 
-844 calcoli eseguiti, 1015 valori determinati.
+858 calcoli eseguiti, 1031 valori determinati.
 
 ## Sviluppo
 
@@ -14161,6 +14161,262 @@ Il collegamento si estende sul 71 % dell’altezza: dal 70 % in su non serve alc
 
 Nessun’azione → nessuna verifica.
 
+### Angolari: Trave con due angolari
+
+**Larghezza del legno superiore**
+
+$$
+b = 100\,\mathrm{mm}
+$$
+
+**Altezza del legno superiore**
+
+$$
+h = 200\,\mathrm{mm}
+$$
+
+**Resistenza del rinforzo contro la trazione perpendicolare alla fibratura, come valore di dimensionamento**
+
+$$
+R_{90,d} = 5\,\mathrm{kN}
+$$
+
+**Larghezza del legno inferiore**
+
+$$
+b_2 = 140\,\mathrm{mm}
+$$
+
+**Altezza del legno inferiore**
+
+$$
+h_2 = 200\,\mathrm{mm}
+$$
+
+**Dal giunto tra i legni al chiodo più alto**
+
+$$
+z_o = 80\,\mathrm{mm}
+$$
+
+**Quanto a fondo i chiodi penetrano dall’alto nel legno inferiore**
+
+$$
+z_u = 60\,\mathrm{mm}
+$$
+
+**Resistenza di un angolare al sollevamento** *(per impostazione)*
+
+$$
+R_{auf,k} = 6\,\mathrm{kN}
+$$
+
+**Resistenza di un angolare lungo il legno superiore** *(per impostazione)*
+
+$$
+R_{H,k} = 4\,\mathrm{kN}
+$$
+
+**Coefficiente di umidità del legno** *(SIA 265:2012, 3.2.1.3, tabella 4)*
+
+$$
+\eta_w = 1
+$$
+
+#### Forma
+
+Sopra 100 × 200 mm in GL24h, di traverso su 140 × 200 mm in GL24h, trattenuto da 2 angolari. V e N agiscono nel giunto.
+
+> **Ipotesi:** Vale quanto prescrive il fornitore dell’angolare (SIA 265:2012, 8.6): le sue resistenze comprendono la lamiera e i chiodi. Se il legno superiore preme verso il basso, ciò passa da legno a legno.
+
+#### Non verificato
+
+Se chiodi, legni e posa corrispondono alla scheda tecnica dell’angolare.
+
+Una forza trasversale al legno superiore.
+
+La trazione perpendicolare alla fibratura nel legno inferiore dovuta alla forza lungo quello superiore.
+
+I legni accanto al collegamento.
+
+Fatica, terremoto e incendio.
+
+### Ferramenta secondo scheda tecnica
+
+#### Ferramenta secondo scheda tecnica – Carico pieno
+
+Nessun’azione → nessuna verifica.
+
+#### Ferramenta secondo scheda tecnica – Sollevamento da vento
+
+Resistenze secondo: angenommen, für das Beispiel.
+
+**Quanto trattiene un angolare contro il sollevamento** *(SIA 265:2012, 2.2.1, (1); tabella 1)*
+
+$$
+R_{auf,d} = \frac{\eta_w \cdot R_{auf,k}}{1.7} = \frac{1 \cdot 6\,\mathrm{kN}}{1.7} = 3.53\,\mathrm{kN}
+$$
+
+**Tutti i pezzi insieme** *(per impostazione)*
+
+$$
+R_{auf,d,ges} = 2 \cdot R_{auf,d} = 2 \cdot 3.53\,\mathrm{kN} = 7.06\,\mathrm{kN}
+$$
+
+**Quanto trattiene un angolare lungo il legno superiore** *(SIA 265:2012, 2.2.1, (1); tabella 1)*
+
+$$
+R_{H,d} = \frac{\eta_w \cdot R_{H,k}}{1.7} = \frac{1 \cdot 4\,\mathrm{kN}}{1.7} = 2.35\,\mathrm{kN}
+$$
+
+**Tutti i pezzi insieme** *(per impostazione)*
+
+$$
+R_{H,d,ges} = 2 \cdot R_{H,d} = 2 \cdot 2.35\,\mathrm{kN} = 4.71\,\mathrm{kN}
+$$
+
+**Quota della resistenza che entrambi i versi usano insieme** *(per impostazione)*
+
+$$
+n = \frac{V_{Ed}}{R_{auf,d,ges}} + \frac{N_{Ed}}{R_{H,d,ges}} = \frac{4\,\mathrm{kN}}{7.06\,\mathrm{kN}} + \frac{1\,\mathrm{kN}}{4.71\,\mathrm{kN}} = 0.78
+$$
+
+**Entrambi i versi insieme**
+
+$$
+n = 0.78 \quad \le \quad 1 = 1
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Rp,\text{Wind hebt ab}} = \frac{1}{n} = \frac{1}{0.78} = 1.28 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: Sollevamento da vento (il grado di conformità minimo).
+
+### Trazione perpendicolare alla fibratura nel legno
+
+#### Trazione perpendicolare alla fibratura nel legno – Carico pieno
+
+Nessun’azione → nessuna verifica.
+
+#### Trazione perpendicolare alla fibratura nel legno – Sollevamento da vento
+
+##### Il legno superiore
+
+**Dal bordo sollecitato fino al mezzo di unione più lontano** *(SIA 265:2012, allegato D.2, (140))*
+
+$$
+a = 80\,\mathrm{mm}
+$$
+
+**Quota dell’altezza**
+
+$$
+a/h = \frac{a}{h} = \frac{80\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.4
+$$
+
+**Ciò che il collegamento introduce perpendicolarmente alla fibratura**
+
+$$
+F_{90,Ed} = 4\,\mathrm{kN}
+$$
+
+**Di cui la parte che fende il legno** *(SIA 265:2012, allegato D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.4\right)^{2} + 2 \cdot \left(0.4\right)^{3}\right) \cdot 4\,\mathrm{kN} \\
+  &= 2.59\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Trazione perpendicolare alla fibratura contro il rinforzo**
+
+$$
+F_{t,90,Ed} = 2.59\,\mathrm{kN} \quad \le \quad R_{90,d} = 5\,\mathrm{kN}
+$$
+
+##### Il legno inferiore
+
+**Dal bordo sollecitato fino al mezzo di unione più lontano** *(SIA 265:2012, allegato D.2, (140))*
+
+$$
+a = 60\,\mathrm{mm}
+$$
+
+**Quota dell’altezza**
+
+$$
+a/h = \frac{a}{h_2} = \frac{60\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.3
+$$
+
+**Ciò che il collegamento introduce perpendicolarmente alla fibratura**
+
+$$
+F_{90,Ed} = 4\,\mathrm{kN}
+$$
+
+**Di cui la parte che fende il legno** *(SIA 265:2012, allegato D.2, (140))*
+
+$$
+\begin{aligned}
+  F_{t,90,Ed} &= \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed} \\
+  &= \left(1 - 3 \cdot \left(0.3\right)^{2} + 2 \cdot \left(0.3\right)^{3}\right) \cdot 4\,\mathrm{kN} \\
+  &= 3.14\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Trazione perpendicolare alla fibratura contro il rinforzo**
+
+$$
+F_{t,90,Ed} = 3.14\,\mathrm{kN} \quad \le \quad R_{90,d} = 5\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Ft90,\text{Wind hebt ab}} = \frac{R_{90,d}}{F_{t,90,Ed}} = \frac{5\,\mathrm{kN}}{3.14\,\mathrm{kN}} = 1.59 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+Determinante: Sollevamento da vento (il grado di conformità minimo).
+
+### Compressione tra i legni
+
+#### Compressione tra i legni – Carico pieno
+
+**Quanto preme i legni l’uno contro l’altro**
+
+$$
+N_{K,Ed} = 12\,\mathrm{kN}
+$$
+
+**Ciò che porta la superficie di contatto, compressa perpendicolarmente alla fibratura** *(SIA 265:2012, 4.2.2.2, (11))*
+
+$$
+R_{c,90,d} = \eta_w \cdot f_{c,90,d} \cdot b_K \cdot h_K = 1 \cdot 1.9\,\mathrm{N}/\mathrm{mm}^{2} \cdot 100\,\mathrm{mm} \cdot 140\,\mathrm{mm} = 26.6\,\mathrm{kN}
+$$
+
+**Compressione contro resistenza**
+
+$$
+N_{K,Ed} = 12\,\mathrm{kN} \quad \le \quad R_{c,90,d} = 26.6\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Nc,\text{Volle Last}} = \frac{R_{c,90,d}}{N_{K,Ed}} = \frac{26.6\,\mathrm{kN}}{12\,\mathrm{kN}} = 2.22 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+#### Compressione tra i legni – Sollevamento da vento
+
+Nessun’azione → nessuna verifica.
+
+Determinante: Carico pieno (il grado di conformità minimo).
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -14369,7 +14625,7 @@ $$
 s_{\gamma} = 1 - 0.4 \cdot \frac{b}{L} = 1 - 0.4 \cdot \frac{2\,\mathrm{m}}{2.5\,\mathrm{m}} = 0.68
 $$
 
-**Misura angolare della profondità di incastro, in gradi** *(cap. 9.2.13)*
+**Misura della profondità di incastro, in gradi** *(cap. 9.2.13)*
 
 $$
 \vartheta_t = \arctan\frac{t}{b} = \arctan\frac{1.2\,\mathrm{m}}{2\,\mathrm{m}} = 31{}^{\circ}
@@ -18470,7 +18726,7 @@ $$
 s_{\gamma} = 1
 $$
 
-**Misura angolare della profondità di incastro, in gradi** *(cap. 9.2.13)*
+**Misura della profondità di incastro, in gradi** *(cap. 9.2.13)*
 
 $$
 \vartheta_t = \arctan\frac{t}{b} = \arctan\frac{1\,\mathrm{m}}{3.1\,\mathrm{m}} = 17.9{}^{\circ}
@@ -20111,7 +20367,7 @@ $$
 s_{\gamma} = 1
 $$
 
-**Misura angolare della profondità di incastro, in gradi** *(cap. 9.2.13)*
+**Misura della profondità di incastro, in gradi** *(cap. 9.2.13)*
 
 $$
 \vartheta_t = \arctan\frac{t}{b} = \arctan\frac{1\,\mathrm{m}}{2\,\mathrm{m}} = 26.6{}^{\circ}
@@ -22353,6 +22609,12 @@ $$
 a/h = \frac{a}{h_2}
 $$
 
+**Di cui la parte che fende il legno** *(SIA 265:2012, allegato D.2, (140))*
+
+$$
+F_{t,90,Ed} = \left(1 - 3 \cdot \left(a/h\right)^{2} + 2 \cdot \left(a/h\right)^{3}\right) \cdot F_{90,Ed}
+$$
+
 ### Compressione sotto la piastra di base
 
 **Quanto porta l’area efficace** *(per impostazione)*
@@ -22951,6 +23213,12 @@ $$
 R_{ab,d} = \frac{\eta_w \cdot R_{ab,k}}{1.7}
 $$
 
+**Tutti i pezzi insieme** *(per impostazione)*
+
+$$
+R_{auf,d,ges} = 2 \cdot R_{auf,d}
+$$
+
 ### Fondazione
 
 **Angolo di attrito interno, valore di dimensionamento** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -23061,7 +23329,7 @@ $$
 s_{\gamma} = 1 - 0.4 \cdot \frac{b}{L}
 $$
 
-**Misura angolare della profondità di incastro, in gradi** *(cap. 9.2.13)*
+**Misura della profondità di incastro, in gradi** *(cap. 9.2.13)*
 
 $$
 \vartheta_t = \arctan\frac{t}{b}
@@ -24646,6 +24914,27 @@ $$
 
 > **Nota:** Compressione tra i legni – GZT: Nessun’azione → nessuna verifica.
 
+### Trave con due angolari
+
+**Dati del collegamento**
+
+$$
+b = 100\,\mathrm{mm} \qquad h = 200\,\mathrm{mm} \qquad b_2 = 140\,\mathrm{mm} \qquad h_2 = 200\,\mathrm{mm} \qquad z_o = 80\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $V_{Ed}\ [\mathrm{kN}]$ | In lungo sugli angolari [kN] |
+| :--- | ---: | ---: |
+| Carico pieno | $12.0$ | $0.0$ |
+| Sollevamento da vento | $-4.0$ | $1.0$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Ferramenta secondo scheda tecnica | Sollevamento da vento | $1 = 1$ | $n = 0.78$ | $1.28$ |
+| Trazione perpendicolare alla fibratura nel legno | Sollevamento da vento | $R_{90,d} = 5.0\,\mathrm{kN}$ | $F_{t,90,Ed} = 3.14\,\mathrm{kN}$ | $1.59$ |
+| Compressione tra i legni | Carico pieno | $R_{c,90,d} = 26.6\,\mathrm{kN}$ | $N_{K,Ed} = 12.0\,\mathrm{kN}$ | $2.22$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -25801,6 +26090,19 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Dall’estradosso della trave principale a quello della trave secondaria | $o$ | $0$ | mm | Valore predefinito |
 | Dall’intradosso della trave secondaria al chiodo più alto | $z_o$ | $130$ | mm | Valore predefinito |
 | Dall’intradosso della trave secondaria al chiodo più basso | $z_u$ | $20$ | mm | Valore predefinito |
+| Resistenza del rinforzo contro la trazione perpendicolare alla fibratura, come valore di dimensionamento | $R_{90,d}$ | $5$ | kN | Valore predefinito |
+| Resistenza di un angolare lungo il legno superiore | $R_{H,k}$ | $4$ | kN | Valore predefinito |
+| Resistenza di un angolare al sollevamento | $R_{auf,k}$ | $6$ | kN | Valore predefinito |
+| Larghezza del legno superiore | $b$ | $100$ | mm | Valore predefinito |
+| Larghezza del legno inferiore | $b_2$ | $140$ | mm | Valore predefinito |
+| Coefficiente di umidità del legno | $\eta_w$ | $1$ |  | Valore predefinito |
+| Altezza del legno superiore | $h$ | $200$ | mm | Valore predefinito |
+| Altezza del legno inferiore | $h_2$ | $200$ | mm | Valore predefinito |
+| Grado di conformità Ferramenta secondo scheda tecnica – Sollevamento da vento | $\alpha_{Rp,\text{Wind hebt ab}}$ | $1.28$ |  | calcolato |
+| Grado di conformità Compressione tra i legni – Carico pieno | $\alpha_{Nc,\text{Volle Last}}$ | $2.22$ |  | calcolato |
+| Grado di conformità Trazione perpendicolare alla fibratura nel legno – Sollevamento da vento | $\alpha_{Ft90,\text{Wind hebt ab}}$ | $1.59$ |  | calcolato |
+| Dal giunto tra i legni al chiodo più alto | $z_o$ | $80$ | mm | Valore predefinito |
+| Quanto a fondo i chiodi penetrano dall’alto nel legno inferiore | $z_u$ | $60$ | mm | Valore predefinito |
 | Larghezza del calcestruzzo sotto il pilastro, nella direzione delle ali | $B$ | $1200$ | mm | Valore predefinito |
 | Altezza del calcestruzzo sotto il pilastro | $H$ | $500$ | mm | Valore predefinito |
 | Lunghezza del calcestruzzo sotto il pilastro, nella direzione dell’anima | $L$ | $1200$ | mm | Valore predefinito |

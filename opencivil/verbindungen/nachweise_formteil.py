@@ -66,6 +66,11 @@ class Formteiltrag(Formteilnachweis):
                          titel=r.titel, referenz=regeln.REFERENZ,
                          name="Bemessungswert eines Widerstands aus dem Datenblatt")
                 R = R_d
+            if f.anzahl > 1:
+                alle = w.kraft(f"{r.feld}_ges", R.symbol.replace("d}", "d,ges}"), f.anzahl * R.groesse.si, stellen=2)
+                p.formel(alle, rf"{f.anzahl} \cdot @R", {"R": R}, titel=T("Alle Teile zusammen"),
+                         referenz="nach Vorgabe", name="Widerstand gleicher Formteile")
+                R = alle
             paare.append((w.kraft(*r.kraft, F), R))
         if len(paare) == 1:
             v = Vergleich(*paare[0])
@@ -93,7 +98,8 @@ class Kontaktdruck(Formteilnachweis):
             return OHNE
         N = w.kraft("N_K", "N_{K,Ed}", k.druck)
         p.wert(N, titel=T("Was die Hölzer aneinander drückt"))
-        return kontaktfuge(e, p, w, N, f.kontakt, f.hoelzer[1].rolle, stossartig)
+        schwaecher = min(f.gedrueckt, key=lambda rolle: e.g(f"f_c_90_d_{rolle}").si)
+        return kontaktfuge(e, p, w, N, f.kontakt, schwaecher, stossartig)
 
 
 class Formteilquerzug(Formteilnachweis):

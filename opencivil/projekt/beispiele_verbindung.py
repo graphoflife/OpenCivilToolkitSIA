@@ -83,6 +83,7 @@ def verbindungen(p: Projekt) -> None:
     _lochbleche(p, eiche)
     _nagelstoesse(p, fichte, eiche)
     _balkenschuhe(p, fichte)
+    _winkelverbinder(p, fichte, eiche)
     _stuetzenfuesse(p)
     _einspannungen(p)
     _holz_auf_beton(p, fichte)
@@ -455,6 +456,26 @@ def _balkenschuhe(p: Projekt, fichte: str) -> None:
         T("Volle Last"), V=6.0)
     p.verbindung(T("Nebenträger zu tief"), art="balkenschuh", holz=fichte, holz_2=fichte, balkenschuh={
         "o": 60.0}).kombination(T("Volle Last"), V=6.0)
+
+
+def _winkelverbinder(p: Projekt, fichte: str, eiche: str) -> None:
+    """
+    Zwei Winkel, die Abheben und Schub zugleich halten. Einer allein, ohne
+    Verstärkung. Zwei, die längs nichts halten. Und Nägel, die unten aus dem
+    Holz schauen.
+    """
+    quelle = T("angenommen, für das Beispiel")
+    dach = p.verbindung(T("Balken auf Eiche"), art="winkelverbinder", holz=fichte, holz_2=eiche, winkelverbinder={
+        "wert": "bemessung", "R_auf": 4.0, "R_H": 3.0, "verstaerkung": "eigene", "R_90": 6.0,
+        "datenblatt": quelle})
+    dach.kombination(T("Volle Last"), V=20.0)
+    dach.kombination(T("Wind hebt ab"), V=-5.0, N=-1.5)
+    p.verbindung(T("Ein einzelner Winkel"), art="winkelverbinder", holz=fichte, holz_2=fichte, winkelverbinder={
+        "anzahl": "1", "datenblatt": quelle}).kombination(T("Wind hebt ab"), V=-3.0)
+    p.verbindung(T("Winkel ohne Halt längs"), art="winkelverbinder", holz=fichte, holz_2=fichte, winkelverbinder={
+        "R_H": 0.0, "datenblatt": quelle}).kombination(T("Mit Wind"), V=6.0, N=1.0)
+    p.verbindung(T("Zu lange Nägel"), art="winkelverbinder", holz=fichte, holz_2=fichte, winkelverbinder={
+        "h_2": 50.0}).kombination(T("Volle Last"), V=6.0)
 
 
 def _stuetzenfuesse(p: Projekt) -> None:
