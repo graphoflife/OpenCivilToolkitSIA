@@ -311,6 +311,9 @@ def beispiel() -> Projekt:
     # Ein Träger an der Wand, über eine Ankerplatte: grün; am knappsten ist der Beton, mit Zug und Schub zusammen.
     projekt.verbindung(T("Träger an der Wand"), art="ankerplatte").kombination("GZT", V=80.0, N=20.0)
 
+    # Eine Hallenstütze im Köcher: grün; am knappsten ist, wie tief sie steckt.
+    projekt.verbindung(T("Stütze im Köcher"), art="koecher").kombination("GZT", V=30.0, N=-600.0, M=150.0)
+
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

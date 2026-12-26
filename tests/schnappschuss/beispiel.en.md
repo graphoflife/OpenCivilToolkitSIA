@@ -1,6 +1,6 @@
 # Beispiel
 
-945 calculations carried out, 1114 values determined.
+966 calculations carried out, 1134 values determined.
 
 ## Derivation
 
@@ -16307,6 +16307,476 @@ $$
 \alpha_{NV,\text{GZT}} = \frac{1}{\eta_{c}} = \frac{1}{0.741} = 1.35 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Socket: Column in the socket
+
+**Depth of the column, in the direction of the shear force**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Width of the column, across the shear force**
+
+$$
+b = 400\,\mathrm{mm}
+$$
+
+**How deep the column sits in the socket**
+
+$$
+t = 950\,\mathrm{mm}
+$$
+
+**Thickness of the walls of the socket**
+
+$$
+d_w = 250\,\mathrm{mm}
+$$
+
+**Thickness of the mortar joint** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 75\,\mathrm{mm}
+$$
+
+**Compressive strength of the mortar, characteristic** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 30\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Horizontal hoops in the top third**
+
+$$
+n_o = 4
+$$
+
+**Horizontal hoops in the bottom third**
+
+$$
+n_u = 4
+$$
+
+**Diameter of the hoops**
+
+$$
+\varnothing_r = 14\,\mathrm{mm}
+$$
+
+**Concrete cover of the hoops, outside and at the top**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Vertical bars of the socket on the tension side**
+
+$$
+n_v = 6
+$$
+
+**Diameter of the vertical bars**
+
+$$
+\varnothing_v = 14\,\mathrm{mm}
+$$
+
+#### Shape
+
+A column 400 × 400 mm sits 950 mm deep in a socket with smooth faces and walls of 250 mm. N, V and M apply at its top edge.
+
+> **Assumption:** M and V turn the column the same way, even where their signs say otherwise.
+
+> **Assumption:** The whole axial force goes through the foot of the column. That it presses the socket down does not count for its bars.
+
+> **Assumption:** The concrete of the column is at least as strong as that of the socket.
+
+#### Not verified
+
+The column itself. Inside the socket its shear force is much larger than above: as large as the force with which it presses against the wall at the bottom.
+
+Punching shear of the foundation slab: with smooth faces, starting from the foot of the column.
+
+The anchorage of the hoops and of the vertical bars, and where bars are bent, the concrete inside the bend.
+
+A moment in the other direction at the same time.
+
+The time before grouting, when the column stands on wedges only.
+
+The crack width, the foundation and the ground.
+
+Fatigue, earthquake and fire.
+
+### Depth of the column in the socket
+
+#### Depth of the column in the socket – GZT
+
+**Eccentricity of the load, relative to the depth of the column** *(by default)*
+
+$$
+\epsilon = \frac{M_{Ed}}{N_{Ed} \cdot h} = \frac{150\,\mathrm{kNm}}{600\,\mathrm{kN} \cdot 400\,\mathrm{mm}} = 0.625
+$$
+
+**How many times the depth of the column, 40 % more with smooth faces** *(by default)*
+
+$$
+\begin{aligned}
+  k_t &= 1.4 \cdot \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{\epsilon - 0.15}{2 - 0.15}\right];\ 2\right] \\
+  &= 1.4 \cdot \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{0.625 - 0.15}{2 - 0.15}\right];\ 2\right] \\
+  &= 2.28
+\end{aligned}
+$$
+
+**How deep it should sit at least** *(by default)*
+
+$$
+t_{min} = \max\left[k_t \cdot h;\ 500\,\mathrm{mm}\right] = \max\left[2.28 \cdot 400\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 912\,\mathrm{mm}
+$$
+
+**Required depth against depth of the socket**
+
+$$
+t_{min} = 912\,\mathrm{mm} \quad \le \quad t = 950\,\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{t,\text{GZT}} = \frac{t}{t_{min}} = \frac{950\,\mathrm{mm}}{912\,\mathrm{mm}} = 1.04 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Pressure under the foot of the column
+
+#### Pressure under the foot of the column – GZT
+
+**Compressive strength of the mortar, calculated like concrete** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**What may press in the grout: the concrete of the socket or the grout** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the grout carries under the column** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+N_{Rd} = h \cdot b \cdot f_{Rd} = 400\,\mathrm{mm} \cdot 400\,\mathrm{mm} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 1920\,\mathrm{kN}
+$$
+
+**Axial force against resistance**
+
+$$
+N_{Ed} = 600\,\mathrm{kN} \quad \le \quad N_{Rd} = 1920\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Nk,\text{GZT}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1920\,\mathrm{kN}}{600\,\mathrm{kN}} = 3.20 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Pressure of the column against the socket
+
+#### Pressure of the column against the socket – GZT
+
+**How hard the column presses against the socket at the top** *(by default)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Compressive strength of the mortar, calculated like concrete** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**What may press in the grout: the concrete of the socket or the grout** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What the grout carries in the top third** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+H_{Rd} = b \cdot \frac{t}{3} \cdot f_{Rd} = 400\,\mathrm{mm} \cdot \frac{950\,\mathrm{mm}}{3} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 1520\,\mathrm{kN}
+$$
+
+**Upper force against resistance of the grout**
+
+$$
+H_o = 274.3\,\mathrm{kN} \quad \le \quad H_{Rd} = 1520\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Ho,\text{GZT}} = \frac{H_{Rd}}{H_o} = \frac{1520\,\mathrm{kN}}{274.3\,\mathrm{kN}} = 5.54 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Hoops at the top of the socket
+
+#### Hoops at the top of the socket – GZT
+
+**How hard the column presses against the socket at the top** *(by default)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Area of the hoops, one leg in each longitudinal wall**
+
+$$
+A_s = 2 \cdot n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 1232\,\mathrm{mm}^{2}
+$$
+
+**What the hoops hold**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd} = 1232\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 535.4\,\mathrm{kN}
+$$
+
+**Force against resistance of the hoops**
+
+$$
+H_o = 274.3\,\mathrm{kN} \quad \le \quad H_{s,Rd} = 535.4\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Ro,\text{GZT}} = \frac{H_{s,Rd}}{H_o} = \frac{535.4\,\mathrm{kN}}{274.3\,\mathrm{kN}} = 1.95 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Hoops at the bottom of the socket
+
+#### Hoops at the bottom of the socket – GZT
+
+**How hard the column presses against the socket at the top** *(by default)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**How hard the column presses at the bottom on the other side** *(by default)*
+
+$$
+H_u = H_o - V_{Ed} = 274.3\,\mathrm{kN} - 30\,\mathrm{kN} = 244.3\,\mathrm{kN}
+$$
+
+**Area of the hoops, one leg in each longitudinal wall**
+
+$$
+A_s = 2 \cdot n_u \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 1232\,\mathrm{mm}^{2}
+$$
+
+**What the hoops hold**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd} = 1232\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 535.4\,\mathrm{kN}
+$$
+
+**Force against resistance of the hoops**
+
+$$
+H_u = 244.3\,\mathrm{kN} \quad \le \quad H_{s,Rd} = 535.4\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Ru,\text{GZT}} = \frac{H_{s,Rd}}{H_u} = \frac{535.4\,\mathrm{kN}}{244.3\,\mathrm{kN}} = 2.19 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Bending of the transverse wall
+
+#### Bending of the transverse wall – GZT
+
+**How hard the column presses against the socket at the top** *(by default)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Outer width of the socket across the shear force**
+
+$$
+b_0 = b + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**Moment at the middle of the transverse wall; the load spreads over the width of the opening** *(by default)*
+
+$$
+M_{w,Ed} = \frac{H_o \cdot b_0}{8} = \frac{274.3\,\mathrm{kN} \cdot 1050\,\mathrm{mm}}{8} = 36\,\mathrm{kNm}
+$$
+
+**Area of the hoops near the outer face of the transverse wall**
+
+$$
+A_s = n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**From the inner face to the hoops**
+
+$$
+d = d_w - c - \frac{\varnothing_r}{2} = 250\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 208\,\mathrm{mm}
+$$
+
+**Compressed thickness on the inside of the transverse wall**
+
+$$
+x = \frac{A_s \cdot f_{yd}}{\frac{t}{3} \cdot f_{cd}} = \frac{616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{\frac{950\,\mathrm{mm}}{3} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 42.3\,\mathrm{mm}
+$$
+
+**What the transverse wall holds**
+
+$$
+\begin{aligned}
+  M_{w,Rd} &= A_s \cdot f_{yd} \cdot \left(d - \frac{x}{2}\right) \\
+  &= 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(208\,\mathrm{mm} - \frac{42.3\,\mathrm{mm}}{2}\right) \\
+  &= 50\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Moment against resistance of the transverse wall**
+
+$$
+M_{w,Ed} = 36\,\mathrm{kNm} \quad \le \quad M_{w,Rd} = 50\,\mathrm{kNm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Mw,\text{GZT}} = \frac{M_{w,Rd}}{M_{w,Ed}} = \frac{50\,\mathrm{kNm}}{36\,\mathrm{kNm}} = 1.39 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Strut in the longitudinal walls
+
+#### Strut in the longitudinal walls – GZT
+
+**How hard the column presses against the socket at the top** *(by default)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Outer length of the socket in the direction of the shear force**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**How steep the strut is in the longitudinal walls** *(by default)*
+
+$$
+\tan\alpha = \frac{\frac{2}{3} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{2}{3} \cdot 950\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.825
+$$
+
+**Inclination of the strut to the horizontal**
+
+$$
+\alpha = \arctan\left[\tan\alpha\right] = \arctan\left[0.825\right] = 39.5{}^{\circ}
+$$
+
+**Compression in the strut**
+
+$$
+D_{Ed} = \frac{H_o}{\cos \alpha} = \frac{274.3\,\mathrm{kN}}{\cos 39.5{}^{\circ}} = 355.7\,\mathrm{kN}
+$$
+
+**Strength of the strut: reinforcement crosses it obliquely** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**What it carries in both walls together** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+\begin{aligned}
+  D_{Rd} &= 2 \cdot d_w \cdot \frac{t}{3} \cdot \cos \alpha \cdot f_{c,S} \\
+  &= 2 \cdot 250\,\mathrm{mm} \cdot \frac{950\,\mathrm{mm}}{3} \cdot \cos 39.5{}^{\circ} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 1343.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Compression against resistance of the strut**
+
+$$
+D_{Ed} = 355.7\,\mathrm{kN} \quad \le \quad D_{Rd} = 1343.3\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Dk,\text{GZT}} = \frac{D_{Rd}}{D_{Ed}} = \frac{1343.3\,\mathrm{kN}}{355.7\,\mathrm{kN}} = 3.78 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Vertical bars of the socket
+
+#### Vertical bars of the socket – GZT
+
+**How hard the column presses against the socket at the top** *(by default)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Outer length of the socket in the direction of the shear force**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**How steep the strut is in the longitudinal walls** *(by default)*
+
+$$
+\tan\alpha = \frac{\frac{2}{3} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{2}{3} \cdot 950\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.825
+$$
+
+**Tension in the vertical bars** *(by default)*
+
+$$
+Z_v = H_o \cdot \tan\alpha = 274.3\,\mathrm{kN} \cdot 0.825 = 226.4\,\mathrm{kN}
+$$
+
+**Area of the vertical bars on one side**
+
+$$
+A_s = n_v \cdot \frac{\pi \cdot \left(\varnothing_v\right)^{2}}{4} = 6 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 924\,\mathrm{mm}^{2}
+$$
+
+**What the bars hold**
+
+$$
+Z_{Rd} = A_s \cdot f_{yd} = 924\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 401.6\,\mathrm{kN}
+$$
+
+**Tension against resistance of the bars**
+
+$$
+Z_v = 226.4\,\mathrm{kN} \quad \le \quad Z_{Rd} = 401.6\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Zv,\text{GZT}} = \frac{Z_{Rd}}{Z_v} = \frac{401.6\,\mathrm{kN}}{226.4\,\mathrm{kN}} = 1.77 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -25535,6 +26005,154 @@ $$
 \eta_{c} = \left(\left(\beta_N\right)^{1.5} + \left(\beta_V\right)^{1.5}\right)^{2/3}
 $$
 
+### Depth of the column in the socket
+
+**Eccentricity of the load, relative to the depth of the column** *(by default)*
+
+$$
+\epsilon = \frac{M_{Ed}}{N_{Ed} \cdot h}
+$$
+
+**How many times the depth of the column, 40 % more with smooth faces** *(by default)*
+
+$$
+k_t = 1.4 \cdot \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{\epsilon - 0.15}{2 - 0.15}\right];\ 2\right]
+$$
+
+**How deep it should sit at least** *(by default)*
+
+$$
+t_{min} = \max\left[k_t \cdot h;\ 500\,\mathrm{mm}\right]
+$$
+
+### Pressure under the foot of the column
+
+**What may press in the grout: the concrete of the socket or the grout** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right]
+$$
+
+**What the grout carries under the column** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+N_{Rd} = h \cdot b \cdot f_{Rd}
+$$
+
+### Pressure of the column against the socket
+
+**How hard the column presses against the socket at the top** *(by default)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed}
+$$
+
+**What the grout carries in the top third** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+H_{Rd} = b \cdot \frac{t}{3} \cdot f_{Rd}
+$$
+
+### Hoops at the top of the socket
+
+**Area of the hoops, one leg in each longitudinal wall**
+
+$$
+A_s = 2 \cdot n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4}
+$$
+
+**What the hoops hold**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd}
+$$
+
+### Hoops at the bottom of the socket
+
+**How hard the column presses at the bottom on the other side** *(by default)*
+
+$$
+H_u = H_o - V_{Ed}
+$$
+
+### Bending of the transverse wall
+
+**Outer width of the socket across the shear force**
+
+$$
+b_0 = b + 2 \cdot \left(t_m + d_w\right)
+$$
+
+**Moment at the middle of the transverse wall; the load spreads over the width of the opening** *(by default)*
+
+$$
+M_{w,Ed} = \frac{H_o \cdot b_0}{8}
+$$
+
+**From the inner face to the hoops**
+
+$$
+d = d_w - c - \frac{\varnothing_r}{2}
+$$
+
+**Compressed thickness on the inside of the transverse wall**
+
+$$
+x = \frac{A_s \cdot f_{yd}}{\frac{t}{3} \cdot f_{cd}}
+$$
+
+**What the transverse wall holds**
+
+$$
+M_{w,Rd} = A_s \cdot f_{yd} \cdot \left(d - \frac{x}{2}\right)
+$$
+
+### Strut in the longitudinal walls
+
+**Outer length of the socket in the direction of the shear force**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right)
+$$
+
+**How steep the strut is in the longitudinal walls** *(by default)*
+
+$$
+\tan\alpha = \frac{\frac{2}{3} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}}
+$$
+
+**Inclination of the strut to the horizontal**
+
+$$
+\alpha = \arctan\left[\tan\alpha\right]
+$$
+
+**Compression in the strut**
+
+$$
+D_{Ed} = \frac{H_o}{\cos \alpha}
+$$
+
+**What it carries in both walls together** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = 2 \cdot d_w \cdot \frac{t}{3} \cdot \cos \alpha \cdot f_{c,S}
+$$
+
+### Vertical bars of the socket
+
+**Tension in the vertical bars** *(by default)*
+
+$$
+Z_v = H_o \cdot \tan\alpha
+$$
+
+**What the bars hold**
+
+$$
+Z_{Rd} = A_s \cdot f_{yd}
+$$
+
 ### Foundation
 
 **Angle of internal friction, design value** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -27341,6 +27959,31 @@ $$
 | Concrete in shear | GZT | $V_{Rd,cp} = 191.2\,\mathrm{kN}$ | $V_{Ed} = 80.0\,\mathrm{kN}$ | $2.39$ |
 | Concrete in tension and shear | GZT | $1 = 1$ | $\eta_{c} = 0.741$ | $1.35$ |
 
+### Column in the socket
+
+**Data for the connection**
+
+$$
+h = 400\,\mathrm{mm} \qquad b = 400\,\mathrm{mm} \qquad t = 950\,\mathrm{mm} \qquad d_w = 250\,\mathrm{mm} \qquad t_m = 75\,\mathrm{mm} \qquad n_o = 4 \qquad \varnothing_r = 14\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $V_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ | $H_o\ [\mathrm{kN}]$ | $H_u\ [\mathrm{kN}]$ | $Z_v\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $30.0$ | $150.0$ | $274.3$ | $244.3$ | $226.4$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Depth of the column in the socket | GZT | $t = 950\,\mathrm{mm}$ | $t_{min} = 912\,\mathrm{mm}$ | $1.04$ |
+| Pressure under the foot of the column | GZT | $N_{Rd} = 1920.0\,\mathrm{kN}$ | $N_{Ed} = 600.0\,\mathrm{kN}$ | $3.20$ |
+| Pressure of the column against the socket | GZT | $H_{Rd} = 1520.0\,\mathrm{kN}$ | $H_o = 274.3\,\mathrm{kN}$ | $5.54$ |
+| Hoops at the top of the socket | GZT | $H_{s,Rd} = 535.4\,\mathrm{kN}$ | $H_o = 274.3\,\mathrm{kN}$ | $1.95$ |
+| Hoops at the bottom of the socket | GZT | $H_{s,Rd} = 535.4\,\mathrm{kN}$ | $H_u = 244.3\,\mathrm{kN}$ | $2.19$ |
+| Bending of the transverse wall | GZT | $M_{w,Rd} = 50.0\,\mathrm{kNm}$ | $M_{w,Ed} = 36.0\,\mathrm{kNm}$ | $1.39$ |
+| Strut in the longitudinal walls | GZT | $D_{Rd} = 1343.3\,\mathrm{kN}$ | $D_{Ed} = 355.7\,\mathrm{kN}$ | $3.78$ |
+| Vertical bars of the socket | GZT | $Z_{Rd} = 401.6\,\mathrm{kN}$ | $Z_v = 226.4\,\mathrm{kN}$ | $1.77$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -28592,6 +29235,26 @@ All verifications performed are satisfied.
 | Distance between the two rows | $p$ | $160$ | mm | Default |
 | Thickness of the plate | $t_B$ | $12$ | mm | Default |
 | Thickness of the anchor plate | $t_P$ | $20$ | mm | Default |
+| Diameter of the hoops | $\varnothing_r$ | $14$ | mm | Default |
+| Diameter of the vertical bars | $\varnothing_v$ | $14$ | mm | Default |
+| Width of the column, across the shear force | $b$ | $400$ | mm | Default |
+| Concrete cover of the hoops, outside and at the top | $c$ | $35$ | mm | Default |
+| Thickness of the walls of the socket | $d_w$ | $250$ | mm | Default |
+| Compressive strength of the mortar, characteristic | $f_{ck,m}$ | $30$ | N/mm² | Default |
+| Depth of the column, in the direction of the shear force | $h$ | $400$ | mm | Default |
+| Horizontal hoops in the top third | $n_o$ | $4$ |  | Default |
+| Horizontal hoops in the bottom third | $n_u$ | $4$ |  | Default |
+| Vertical bars of the socket on the tension side | $n_v$ | $6$ |  | Default |
+| Degree of compliance Pressure under the foot of the column – GZT | $\alpha_{Nk,\text{GZT}}$ | $3.20$ |  | calculated |
+| Degree of compliance Bending of the transverse wall – GZT | $\alpha_{Mw,\text{GZT}}$ | $1.39$ |  | calculated |
+| Degree of compliance Hoops at the top of the socket – GZT | $\alpha_{Ro,\text{GZT}}$ | $1.95$ |  | calculated |
+| Degree of compliance Hoops at the bottom of the socket – GZT | $\alpha_{Ru,\text{GZT}}$ | $2.19$ |  | calculated |
+| Degree of compliance Vertical bars of the socket – GZT | $\alpha_{Zv,\text{GZT}}$ | $1.77$ |  | calculated |
+| Degree of compliance Strut in the longitudinal walls – GZT | $\alpha_{Dk,\text{GZT}}$ | $3.78$ |  | calculated |
+| Degree of compliance Depth of the column in the socket – GZT | $\alpha_{t,\text{GZT}}$ | $1.04$ |  | calculated |
+| Degree of compliance Pressure of the column against the socket – GZT | $\alpha_{Ho,\text{GZT}}$ | $5.54$ |  | calculated |
+| How deep the column sits in the socket | $t$ | $950$ | mm | Default |
+| Thickness of the mortar joint | $t_m$ | $75$ | mm | Default |
 | Width of the concrete under the column, in the direction of the flanges | $B$ | $1200$ | mm | Default |
 | Depth of the concrete under the column | $H$ | $500$ | mm | Default |
 | Length of the concrete under the column, in the direction of the web | $L$ | $1200$ | mm | Default |

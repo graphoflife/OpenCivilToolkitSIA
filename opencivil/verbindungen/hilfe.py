@@ -1208,4 +1208,42 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "koecher": {
+        "stuetze": {
+            "zeilen": [
+                [T("Stütze"), T("vorgefertigt, rechteckig. Die Höhe liegt in der Richtung, in der sie sich neigt")],
+                [T("Beton"), T("der des Köchers. Der Beton der Stütze ist mindestens so fest")],
+            ],
+        },
+        "koecher": {
+            "zeilen": [
+                [T("Schalung"), T("rau heisst verzahnt, an der Stütze und am Köcher. Dann reicht eine kleinere Tiefe, "
+                                  "und unten braucht es keine Ringe")],
+                [T("Tiefe"), T("sie zählt am meisten: doppelt so tief, und die Kräfte im Köcher sind halb so gross")],
+                [T("Mörtelfuge"), T("der Verguss, Beton oder Mörtel, rund um die Stütze und unter ihr. Er trägt hier "
+                                    "nur 60 % seiner Festigkeit")],
+            ],
+        },
+        "ringe": {
+            "zeilen": [
+                [T("Ringe"), T("sie bringen die Kraft der Stütze in die Längswände, und in der Querwand halten sie "
+                               "deren Biegung")],
+                [T("Lage"), T("oben und unten je in einem Drittel der Tiefe, gleichmässig verteilt")],
+            ],
+        },
+        "senkrecht": {
+            "zeilen": [
+                [T("Stäbe"), T("sie halten den Köcher auf der Fundamentplatte. Gezählt sind die auf einer Seite: in "
+                               "der Querwand und ihren Ecken")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte am oberen Rand des Köchers")],
+                ["V", T("die Querkraft der Stütze")],
+                ["N", T("Druck negativ. Je weniger Druck, desto tiefer muss sie stecken")],
+                ["M", T("das Moment der Stütze; auf welche Seite, ist gleich")],
+            ],
+        },
+    },
 }

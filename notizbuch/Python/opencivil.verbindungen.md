@@ -1,5 +1,5 @@
 ---
-erzeugt: 417799b01302
+erzeugt: 5851d75b353e
 art: modul
 tags: [modul]
 ---
@@ -32,6 +32,7 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.hilfe]] – die Hilfe je Kapitel der Maske einer Verbindung.
 - [[opencivil.verbindungen.holzfuss]] – woraus ein Holz auf Beton für seine Nachweise besteht.
 - [[opencivil.verbindungen.knoten]] – woraus ein geschweisster Rahmenknoten für seine Nachweise besteht.
+- [[opencivil.verbindungen.koecher]] – eine Stütze, die in einem Köcher aus Beton steckt.
 - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
 - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
 - [[opencivil.verbindungen.nachweise_ankerplatte]] – die Nachweise an einer Ankerplatte im Beton.
@@ -45,6 +46,7 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).
 - [[opencivil.verbindungen.nachweise_holzfuss]] – die Nachweise für ein Holz auf Beton (SIA 265:2012, SIA 262:2025).
 - [[opencivil.verbindungen.nachweise_knoten]] – die Nachweise eines geschweissten Rahmenknotens (SIA 263:2013, 6.6).
+- [[opencivil.verbindungen.nachweise_koecher]] – die Nachweise eines Köchers (SIA 262:2025).
 - [[opencivil.verbindungen.nachweise_nagel]] – die Nachweise am genagelten Holz (SIA 265:2012, 6.4).
 - [[opencivil.verbindungen.nachweise_stabwerk]] – die Nachweise einer kurzen Konsole aus Beton (SIA 262:2025).
 - [[opencivil.verbindungen.nachweise_stoss]] – was ein Stoss mit Laschen neben Schrauben und Löchern braucht.

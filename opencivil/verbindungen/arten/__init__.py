@@ -27,6 +27,7 @@ from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
 from opencivil.verbindungen.arten.holzauflager import Holzauflager
 from opencivil.verbindungen.arten.holzstuetze import Holzstuetze
 from opencivil.verbindungen.arten.knotenblech import Knotenblech
+from opencivil.verbindungen.arten.koecher import Koecherfuss
 from opencivil.verbindungen.arten.konsole import Konsole
 from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
 from opencivil.verbindungen.arten.lochblech import Genagelt
@@ -152,6 +153,9 @@ class Verbindungsart(Wahl):
     BETONAUFLAGER = ("betonauflager", beschriftung(T("Ausgeklinktes Auflager")),
                      T("Ein Träger liegt mit einer Nase auf, mit weniger Höhe als er selbst hat: Bügel hängen die "
                        "Auflagerkraft dahinter auf"))
+    KOECHER = ("koecher", beschriftung(T("Köcher")),
+               T("Eine vorgefertigte Stütze steckt in einem Becher aus Beton auf dem Fundament und ist darin "
+                 "vergossen: eingespannt"))
 
     @property
     def paarung(self) -> Paarung:
@@ -183,7 +187,8 @@ class Verbindungsart(Wahl):
                 Verbindungsart.BETONIERFUGE: Paarung.BETON_BETON,
                 Verbindungsart.BEWEHRUNGSANSCHLUSS: Paarung.BETON_BETON,
                 Verbindungsart.KONSOLE: Paarung.BETON_BETON,
-                Verbindungsart.BETONAUFLAGER: Paarung.BETON_BETON}[self]
+                Verbindungsart.BETONAUFLAGER: Paarung.BETON_BETON,
+                Verbindungsart.KOECHER: Paarung.BETON_BETON}[self]
 
 
 #: Je Art ihre Klasse im Rechenwerk.
@@ -215,4 +220,5 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.BETONIERFUGE: Betonierfuge,
                                                  Verbindungsart.BEWEHRUNGSANSCHLUSS: Bewehrungsanschluss,
                                                  Verbindungsart.KONSOLE: Konsole,
-                                                 Verbindungsart.BETONAUFLAGER: Betonauflager}
+                                                 Verbindungsart.BETONAUFLAGER: Betonauflager,
+                                                 Verbindungsart.KOECHER: Koecherfuss}

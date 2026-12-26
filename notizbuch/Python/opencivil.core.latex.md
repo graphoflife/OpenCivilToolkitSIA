@@ -1,5 +1,5 @@
 ---
-erzeugt: 46ca61cdfd82
+erzeugt: 9a2f5b63d5ef
 art: modul
 tags: [modul]
 ---
@@ -583,6 +583,7 @@ nimmt sie die Zeilenbreite ein, und nur diese Spalten brechen um
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.koecher]]
 - [[opencivil.verbindungen.arten.konsole]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]

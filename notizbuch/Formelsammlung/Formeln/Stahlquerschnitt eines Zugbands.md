@@ -1,5 +1,5 @@
 ---
-erzeugt: 0cfb48bc5a2c
+erzeugt: 1fca3cd81d59
 art: formel
 tags: [formel]
 ---
@@ -29,11 +29,15 @@ $$
 
 ## Gebraucht von
 
+- [[Biegewiderstand der Querwand eines Köchers]]
+- [[Druckzone der Querwand eines Köchers]]
+- [[Zugwiderstand der senkrechten Stäbe eines Köchers]]
 - [[Zugwiderstand eines Zugbands]]
 
 ## Im Code
 
 - [[opencivil.verbindungen.nachweise_ausklinkung|_StaebeUnten.flaeche_schreiben]]
+- [[opencivil.verbindungen.nachweise_koecher#staebe_schreiben|staebe_schreiben]]
 - [[opencivil.verbindungen.nachweise_stabwerk#Zugbandzug.im_stabwerk|Zugbandzug.im_stabwerk]]
 
 ## Themen
@@ -41,6 +45,8 @@ $$
 - [[Zugband]]
 - [[Stäbe unten im Träger]]
 - [[Verankerung der Stäbe unten]]
+- [[Biegung der Querwand]]
+- [[Senkrechte Stäbe des Köchers]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

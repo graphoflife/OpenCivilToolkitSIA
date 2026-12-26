@@ -37,6 +37,7 @@ from opencivil.verbindungen.arten.bewehrungsanschluss import Bewehrungsanschluss
 from opencivil.verbindungen.arten.einspannung import Eingespannt
 from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
 from opencivil.verbindungen.arten.holzauflager import Holzauflager, Kerblage, Unterlage
+from opencivil.verbindungen.arten.koecher import Koecherfuss
 from opencivil.verbindungen.arten.konsole import Konsole
 from opencivil.verbindungen.arten.laschenstoss import Laschenstoss
 from opencivil.verbindungen.arten.fahnenblech import (
@@ -65,6 +66,7 @@ from opencivil.verbindungen.fuge import Fugenflaeche, Stabende, Stablage
 from opencivil.verbindungen.holzfuss import Halt
 from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.hilfe import HILFE
+from opencivil.verbindungen.koecher import Schalung
 from opencivil.verbindungen.mittel.formteil import Datenblattwert
 from opencivil.verbindungen.mittel.nagel import Bohrung, Drahtgroesse, Nagelart, Nagelgroesse
 from opencivil.verbindungen.mittel.querdruck import Eindrueckung, Verfahren
@@ -361,6 +363,15 @@ def _an_der_ankerplatte(verbindung: Any, befund: Verbindungsbefund) -> List[list
                     c=zahlformel(r"1.5 \cdot h_{ef}", si(b.bolzen.bolzen.h_ef * 1.5e3, MM), MM, 0)))]
 
 
+def _am_koecher(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    k = befund.bausteine
+    masse = dict(h=zahlformel("t/3", si(k.h_o * 1e3, MM), MM, 0), z=zahlformel("z", si(k.z * 1e3, MM), MM, 0))
+    return [zeile(T("Oben drückt die Stütze auf {h} Höhe gegen die Wand, unten ebenso auf der anderen Seite: "
+                    "die zwei Kräfte liegen {z} auseinander.", **masse) if k.glatt else
+                  T("Oben drückt die Stütze auf {h} Höhe gegen die Wand, unten geht die Kraft am Fuss in die "
+                    "Platte: die zwei liegen {z} auseinander.", **masse))]
+
+
 def _an_der_konsole(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     s = befund.bausteine
     return [zeile(T("In der Ansicht zeigt die Linie, wie die Last in die Stütze geht; oben hält sie das Zugband mit "
@@ -390,6 +401,7 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Stahlauflager: _unter_dem_traeger, Ankerplatte: _an_der_ankerplatte,
     Holzstuetze: _unter_der_holzstuetze, SchwelleAufBeton: _unter_der_schwelle,
     Betonierfuge: _an_der_betonfuge, Bewehrungsanschluss: _an_der_betonfuge, Konsole: _an_der_konsole,
+    Koecherfuss: _am_koecher,
     Betonauflager: _am_ausgeklinkten_ende}
 
 
@@ -457,6 +469,7 @@ def katalog() -> Dict[str, Any]:
         "schubwege": stellungen(stuetzenfuss.Schubweg, bild="vb-schub"),
         "verankerungen": stellungen(Verankerung, bild="vb-anker"),
         "betonzustaende": stellungen(Betonzustand, bild="vb-zustand"),
+        "schalungen": stellungen(Schalung, bild="vb-schalung"),
         "halte": stellungen(Halt, bild="vb-halt"),
         "fugenflaechen": stellungen(Fugenflaeche),
         "stablagen": stellungen(Stablage, bild="vb-lage"),

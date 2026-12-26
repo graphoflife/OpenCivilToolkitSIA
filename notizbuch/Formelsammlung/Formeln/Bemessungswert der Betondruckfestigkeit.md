@@ -1,5 +1,5 @@
 ---
-erzeugt: 61e64df7559f
+erzeugt: df7a81e0d444
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 2.4.2.3, (2)"
@@ -35,11 +35,13 @@ $$
 - [[Druckfestigkeit an der Lagerplatte eines Stabwerks]]
 - [[Druckfestigkeit des unbewehrten Betons]]
 - [[Druckfestigkeit einer Strebe]]
+- [[Druckfestigkeit eines Vergusses]]
 - [[Druckfestigkeit in einer Fuge]]
 - [[Druckfestigkeit unter einer Fussplatte]]
 - [[Druckfestigkeit unter einer Schwelle]]
 - [[Druckfestigkeit vor einer Knagge]]
 - [[Druckwiderstand unter einer Ankerplatte]]
+- [[Druckzone der Querwand eines Köchers]]
 - [[Druckzonenhöhe aus dem Kräftegleichgewicht]]
 - [[Druckzonenhöhe im Stützstreifen]]
 - [[Erhöhte Druckfestigkeit]]

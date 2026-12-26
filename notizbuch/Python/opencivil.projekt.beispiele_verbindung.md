@@ -1,5 +1,5 @@
 ---
-erzeugt: 6d4cbb7c4be4
+erzeugt: e96791286361
 art: modul
 tags: [modul]
 ---
@@ -41,7 +41,8 @@ Laschenstösse ([[opencivil.projekt.beispiele_verbindung#_laschenstoesse|_lasche
 genagelten Lochbleche ([[opencivil.projekt.beispiele_verbindung#_lochbleche|_lochbleche]]), die Stützenfüsse
 ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]), die eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]), die
 Träger auf Beton ([[opencivil.projekt.beispiele_verbindung#_stahlauflager|_stahlauflager]]), die Konsolen ([[opencivil.projekt.beispiele_verbindung#_konsolen|_konsolen]]), die
-ausgeklinkten Auflager ([[opencivil.projekt.beispiele_verbindung#_betonauflager|_betonauflager]]) und die Ankerplatten ([[opencivil.projekt.beispiele_verbindung#_ankerplatten|_ankerplatten]]).
+ausgeklinkten Auflager ([[opencivil.projekt.beispiele_verbindung#_betonauflager|_betonauflager]]), die Ankerplatten ([[opencivil.projekt.beispiele_verbindung#_ankerplatten|_ankerplatten]])
+und die Köcher ([[opencivil.projekt.beispiele_verbindung#_koecher|_koecher]]).
 
 ### _stirnplatten
 
@@ -320,6 +321,16 @@ def _ankerplatten(p: Projekt) -> None
 Eine grosse mit drei Bolzen nebeneinander, unter allem, was vorkommt. Eine in einer schmalen
 Stütze, wo die Kanten zu nahe sind. Eine mit Köpfen dicht am Rand. Eine, unter der der
 Druck keinen Platz hat. Und eine, deren Bolzen durch die Wand reichen.
+
+### _koecher
+
+```python
+def _koecher(p: Projekt) -> None
+```
+
+Einer mit rauer Schalung, unter allem, was vorkommt, auch einer Stütze, die nach oben
+zieht. Einer, in dem die Stütze zu wenig tief steckt und die Wände zu schwach sind. Und
+einer, in dessen Wänden die Stäbe keinen Platz haben.
 
 
 ## Braucht

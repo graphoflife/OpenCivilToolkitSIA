@@ -1,5 +1,5 @@
 ---
-erzeugt: 3e9c6dc1ff5c
+erzeugt: c279d5ed3600
 art: modul
 tags: [modul]
 ---
@@ -11,8 +11,8 @@ tags: [modul]
 
 Die Masse einer Betonierfuge und eines Bewehrungsanschlusses als speicherbare
 Datenklassen ([[opencivil.projekt.artteil#Artteil|Artteil]]): was beide haben
-([[opencivil.projekt.verbindung_beton#Fugenteil|Fugenteil]]), und je was nur einer hat. Dazu die einer Konsole und eines
-ausgeklinkten Auflagers. Die Vorgaben nennt
+([[opencivil.projekt.verbindung_beton#Fugenteil|Fugenteil]]), und je was nur einer hat. Dazu die einer Konsole, eines
+ausgeklinkten Auflagers und eines Köchers. Die Vorgaben nennt
 [[opencivil.projekt.verbindung]].
 
 ## Inhalt
@@ -167,6 +167,42 @@ def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
 def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 ```
 
+### KoecherEintrag
+
+```python
+@dataclass
+class KoecherEintrag(Artteil)
+```
+
+Eine Stütze 400 × 400 mm, 950 mm tief in einem Köcher mit glatten Flächen.
+
+- `VORGABEN = koecher.VORGABEN`
+- `h: float = bereich(400.0, heisst=T('Höhe der Stütze h'), einheit=MM, ueber=0.0)`
+- `b: float = bereich(400.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `schalung: Schalung = Schalung.GLATT`
+- `t: float = bereich(950.0, heisst=T('Tiefe t'), einheit=MM, ueber=0.0)`
+- `d_w: float = bereich(250.0, heisst=T('Wanddicke d_w'), einheit=MM, ueber=0.0)`
+- `t_m: float = bereich(75.0, heisst=T('Verguss t_m'), einheit=MM, ueber=0.0)`
+- `f_ckm: float = bereich(30.0, heisst=T('Festigkeit des Vergusses f_ck,m'), einheit=N_…`
+- `n_o: int = bereich(4, heisst=T('Ringe oben n_o'), einheit=EINHEITSLOS, ab=1, bis…`
+- `n_u: int = bereich(4, heisst=T('Ringe unten n_u'), einheit=EINHEITSLOS, ab=1, bi…` – Nur bei glatter Schalung gebraucht.
+- `D_r: float = bereich(14.0, heisst=T('Durchmesser ⌀_r'), einheit=MM, ab=6.0, bis=40…`
+- `c: float = bereich(35.0, heisst=T('Überdeckung c'), einheit=MM, ueber=0.0)`
+- `n_v: int = bereich(6, heisst=T('Senkrechte Stäbe n_v'), einheit=EINHEITSLOS, ab=…`
+- `D_v: float = bereich(14.0, heisst=T('Durchmesser ⌀_v'), einheit=MM, ab=6.0, bis=40…`
+
+#### KoecherEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### KoecherEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
 
 ## Braucht
 
@@ -179,8 +215,10 @@ def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
 - [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.betonierfuge]]
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
+- [[opencivil.verbindungen.arten.koecher]]
 - [[opencivil.verbindungen.arten.konsole]]
 - [[opencivil.verbindungen.fuge]]
+- [[opencivil.verbindungen.koecher]]
 
 ## Gebraucht von
 

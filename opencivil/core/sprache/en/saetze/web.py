@@ -703,4 +703,16 @@ SAETZE: Dict[str, str] = {
         (
             "In the [Schnitt:sg], the line shows where the [Querkraft:sg] acts. The studs hold {h}"
             " deep, and the [Beton:sg] breaks out with them up to {c} beside them."),
+    (
+        "Oben drückt die Stütze auf {h} Höhe gegen die Wand, unten ebenso auf der anderen Seite: "
+        "die zwei Kräfte liegen {z} auseinander."):
+        (
+            "At the top, the [Stütze:sg] presses against the [Wand:sg] over a height of {h}, and "
+            "likewise at the bottom on the other side: the two forces are {z} apart."),
+    (
+        "Oben drückt die Stütze auf {h} Höhe gegen die Wand, unten geht die Kraft am Fuss in die "
+        "Platte: die zwei liegen {z} auseinander."):
+        (
+            "At the top, the [Stütze:sg] presses against the [Wand:sg] over a height of {h}; at "
+            "the bottom, the force goes into the [Platte:sg] at its foot: the two are {z} apart."),
 }

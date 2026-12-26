@@ -41,6 +41,7 @@ from opencivil.verbindungen.einspannung import Einspannwirkung
 from opencivil.verbindungen.fuge import Fuge, Fugenwirkung
 from opencivil.verbindungen.fuss import Fuss, Fusswirkung
 from opencivil.verbindungen.nachweise import Verbindungsnachweis
+from opencivil.verbindungen.koecher import Koecher, Koecherkraefte
 from opencivil.verbindungen.stabwerk import Stabkraefte, Stabwerk
 from opencivil.verbindungen.stoss import Stoss, Stosskraefte
 
@@ -82,9 +83,9 @@ class Verbindungsbefund:
     """Warum sie nicht rechnet."""
 
     hinweise: List[str] = field(default_factory=list)
-    bausteine: Union[Auflager, Bausteine, Fuss, Fuge, Stabwerk, Stoss, None] = None
+    bausteine: Union[Auflager, Bausteine, Fuss, Fuge, Koecher, Stabwerk, Stoss, None] = None
     wirkungen: Dict[str, Union[Auflagerkraefte, Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung,
-                               Stabkraefte, Stosskraefte, Plattenkraefte]] = field(default_factory=dict)
+                               Stabkraefte, Stosskraefte, Plattenkraefte, Koecherkraefte]] = field(default_factory=dict)
     """Je Kennung einer Kombination, was sie bewirkt."""
 
     je_blech: float = 1.0

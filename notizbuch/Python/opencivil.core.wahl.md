@@ -1,5 +1,5 @@
 ---
-erzeugt: f46c20c1b954
+erzeugt: cb5ea177aafd
 art: modul
 tags: [modul]
 ---
@@ -155,6 +155,7 @@ einmal.
 - [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.verbindungen.fuge]]
 - [[opencivil.verbindungen.holzfuss]]
+- [[opencivil.verbindungen.koecher]]
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.formteil]]
 - [[opencivil.verbindungen.mittel.kopfbolzen]]

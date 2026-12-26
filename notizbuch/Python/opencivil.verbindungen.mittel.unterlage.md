@@ -1,5 +1,5 @@
 ---
-erzeugt: 3625ac369487
+erzeugt: 09acbc3572ff
 art: modul
 tags: [modul]
 ---
@@ -69,6 +69,12 @@ Die Herleitung von [[opencivil.verbindungen.mittel.unterlage#tragfaehig|tragfaeh
 Teilfläche `fl` drückt, `L` die Seite des Betons längs ihrer ersten,
 `laenge` ihr Wert, wo er nicht die Vorgabe L ist.
 
+### moertel_schreiben
+
+```python
+def moertel_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben) -> Wert
+```
+
 ### ueberstand_schreiben
 
 ```python
@@ -101,13 +107,15 @@ Wie weit die Platte neben ihrer Stütze drückt ([[opencivil.verbindungen.fuss#u
 
 - [[opencivil.verbindungen.arten.holz_beton]]
 - [[opencivil.verbindungen.arten.holzstuetze]]
+- [[opencivil.verbindungen.arten.koecher]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.nachweise_koecher]]
 
 ## Formeln aus diesem Modul
 
-- [[Druckfestigkeit eines Fugenmörtels]] · `_moertel_schreiben`
+- [[Druckfestigkeit eines Fugenmörtels]] · `moertel_schreiben`
 - [[Druckfestigkeit unter einer Fussplatte]] · `tragfaehig_schreiben`
 - [[Druckfestigkeit unter einer Schwelle]] · `tragfaehig_schreiben`
 - [[Wirksamer Überstand eines Blechs]] · `ueberstand_schreiben`

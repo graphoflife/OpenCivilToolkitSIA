@@ -210,4 +210,8 @@ SAETZE: Dict[str, str] = {
     "Der Stahl des Blechs und der Ankerplatte": "L’acciaio [Blech:del] e [Ankerplatte:del]",
     "Ob ein Riss durch die Bolzen gehen kann": "Se [Riss:un] può passare per i pioli",
     "Zustand des Betons": "Stato [Beton:del]",
+    "Der Beton des Köchers": "[Beton:Il] [Köcher:del]",
+    "Wie die Flächen der Stütze und des Köchers sind":
+        "Come sono le facce [Stütze:del] e [Köcher:del]",
+    "{h} × {b}, {t} tief": "{h} × {b}, profondo {t}",
 }

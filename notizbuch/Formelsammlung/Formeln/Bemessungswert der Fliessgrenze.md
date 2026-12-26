@@ -1,5 +1,5 @@
 ---
-erzeugt: 4dfe249aca0c
+erzeugt: 667e9500c8a2
 art: formel
 tags: [formel]
 normstelle: ["SIA 262:2025, 2.4.2.5, (4)", "SIA 262:2025, 2.4.2.5, (5); 4.2.3.1, Tabelle 10"]
@@ -43,8 +43,10 @@ $$
 
 ## Gebraucht von
 
+- [[Biegewiderstand der Querwand eines Köchers]]
 - [[Biegewiderstand im Stützstreifen]]
 - [[Dehnung der Bewehrung]]
+- [[Druckzone der Querwand eines Köchers]]
 - [[Druckzonenhöhe aus dem Kräftegleichgewicht]]
 - [[Druckzonenhöhe im Stützstreifen]]
 - [[Durchstanzbewehrung an der Fliessgrenze]]
@@ -65,6 +67,8 @@ $$
 - [[Zugkraft der Bewehrung]]
 - [[Zugwiderstand der Bewehrung]]
 - [[Zugwiderstand der Lage]]
+- [[Zugwiderstand der Ringe eines Köchers]]
+- [[Zugwiderstand der senkrechten Stäbe eines Köchers]]
 - [[Zugwiderstand eines Zugbands]]
 - [[Zulässige Stahlspannung]]
 

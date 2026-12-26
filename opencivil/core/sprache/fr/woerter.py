@@ -351,6 +351,10 @@ WOERTER: Dict[str, Wort] = {
         "pied de colonne", "pieds de colonne", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen; in Frankreich «pied de poteau»"),
+    "Köcher": Wort(
+        "encuvement", "encuvements", "m",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen"),
     "Konsole": Wort(
         "console courte", "consoles courtes", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",

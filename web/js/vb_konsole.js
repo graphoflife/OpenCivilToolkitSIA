@@ -1,9 +1,9 @@
 /**
- * vb_konsole.js -- die Kacheln einer Konsole aus Beton und eines ausgeklinkten
- * Trägerendes: ihre Masse, das Lager und die Stäbe des Stabwerks.
+ * vb_konsole.js -- die Kacheln einer Konsole aus Beton, eines ausgeklinkten
+ * Trägerendes und eines Köchers: ihre Masse, das Lager und die Stäbe.
  *
  * Felder, Gruppen und Zeichen kommen aus dem Kern (`katalog.vorgaben`,
- * opencivil/verbindungen/arten/konsole.py und betonauflager.py).
+ * opencivil/verbindungen/arten/konsole.py, betonauflager.py und koecher.py).
  */
 
 import { materialwahl, wahlBlock } from './bausteine.js';
@@ -18,7 +18,10 @@ export const konsoleKurztext = ({ konsole: s }) => `${s.h} × ${s.b}, ${s.n} ⌀
 /** Der Träger und die Höhe seiner Nase: «650 × 300, 350». */
 export const betonauflagerKurztext = ({ betonauflager: s }) => `${s.h_T} × ${s.b}, ${s.h}`;
 
-/** Was beide brauchen: die Gruppen, die zwei Materialien und die Schalter ihrer Stabenden. */
+/** Die Stütze und wie tief sie steckt: «400 × 400, 950 tief». */
+export const koecherKurztext = ({ koecher: s }) => t('{h} × {b}, {t} tief', { h: s.h, b: s.b, t: s.t });
+
+/** Was alle brauchen: die Gruppen, die zwei Materialien und die Schalter ihrer Stabenden. */
 function werkzeug(e, aendern, art, betonTitel) {
   const s = e[art];
   const amTeil = (veraenderer) => aendern((x) => veraenderer(x[art]));
@@ -28,6 +31,8 @@ function werkzeug(e, aendern, art, betonTitel) {
   });
   return {
     gruppen,
+    s,
+    amTeil,
     beton: material('beton', t('Beton'), betonTitel),
     stab: material('betonstahl', t('Betonstahl'), t('Der Betonstahl der Stäbe und Bügel')),
     kapitel: (name, zeichen, hilfe, werte, rest = {}) => gruppenkapitel(gruppen, name, {
@@ -65,6 +70,21 @@ export function betonauflagerKacheln(e, aendern) {
     kapitel('Stäbe unten', 'vb-staebe-unten', 'unten', ['n_u', 'D_u'], {
       vor: [ende('ende_unten', t('Wie die Stäbe an der Stirne des Trägers enden'))],
     }),
+  ];
+  gruppen.vollstaendig();
+  return kacheln;
+}
+
+export function koecherKacheln(e, aendern) {
+  const { gruppen, s, amTeil, beton, stab, kapitel } = werkzeug(e, aendern, 'koecher', t('Der Beton des Köchers'));
+  const kacheln = [
+    kapitel('Stütze im Köcher', 'vb-art-koecher', 'stuetze', ['h', 'b'], { fehlt: beton.fehlt, vor: [beton.zeile] }),
+    kapitel('Köcher und Verguss', 'vb-koecher', 'koecher', ['t', 'd_w', 't_m'], {
+      vor: [wahlBlock(t('Schalung'), schalter('schalungen', s.schalung,
+        (w) => amTeil((x) => { x.schalung = w; }), t('Wie die Flächen der Stütze und des Köchers sind')))],
+    }),
+    kapitel('Liegende Ringe', 'vb-ringe', 'ringe', ['n_o', 'D_r'], { fehlt: stab.fehlt, vor: [stab.zeile] }),
+    kapitel('Senkrechte Stäbe', 'vb-senkrecht', 'senkrecht', ['n_v', 'D_v']),
   ];
   gruppen.vollstaendig();
   return kacheln;

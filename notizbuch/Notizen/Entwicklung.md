@@ -7,6 +7,27 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, neunter Teil e) – Köcher
+
+Neu unter «Beton–Beton»: eine vorgefertigte Stütze, in einem Köcher vergossen.
+Beispiel: Stütze 400 × 400, 950 mm tief, glatte Flächen, N = −600 kN, V = 30 kN und
+M = 150 kNm. Oben drückt sie mit 274 kN gegen die Wand, unten mit 244 kN. Am knappsten
+ist die Tiefe: 912 mm braucht sie (1.04). Mit rauen Flächen reichten 651 mm.
+
+Warum so gebaut:
+
+- **Glatt ist die Vorgabe.** Rau braucht weniger Tiefe und unten keine Ringe; das soll
+  man wählen, nicht geschenkt bekommen.
+- **Die Biegung der Querwand** steht nicht in der Quelle der Kräfte, bestimmt aber oft
+  die Ringe: im Beispiel 1.39 gegen 1.95 auf Zug. Ohne sie wären dünne Wände grün.
+- **Die Stütze selbst ist nicht geprüft,** und die Liste sagt warum das zählt: im Köcher
+  ist ihre Querkraft so gross wie die Kraft unten, hier 244 statt 30 kN.
+- **Datenfassung 46:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+Damit ist Teil 9 fertig.
+
+---
+
 ## 2026-12-25 · Verbindungen, neunter Teil d) – Ankerplatte
 
 Neu unter «Stahl–Beton»: eine Platte mit Kopfbolzen in der Wand, daran ein Blech.

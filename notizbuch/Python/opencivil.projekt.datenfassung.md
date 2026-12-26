@@ -1,5 +1,5 @@
 ---
-erzeugt: 500a878bb967
+erzeugt: 5fb3cdc720a3
 art: modul
 tags: [modul]
 ---
@@ -560,6 +560,15 @@ def ankerplatte(roh: Any) -> Tuple[Any, List[str]]
 
 Der Uebergang zur Ankerplatte mit Kopfbolzen (2026-12-25): eine
 Verbindung hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
+
+### koecher
+
+```python
+def koecher(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum Koecher fuer eine vorgefertigte Stuetze (2026-12-25):
+eine Verbindung hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung
 

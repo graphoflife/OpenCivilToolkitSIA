@@ -1,6 +1,6 @@
 # Voll
 
-3646 Berechnungen ausgeführt, 4566 Werte bestimmt.
+3687 Berechnungen ausgeführt, 4629 Werte bestimmt.
 
 ## Herleitung
 
@@ -73288,6 +73288,1804 @@ $$
 
 > **Hinweis:** Der Druck hat unter der Platte keinen Platz: sie muss höher oder dicker sein.
 
+### Köcher: Köcher mit rauen Flächen
+
+**Höhe der Stütze, in der Richtung der Querkraft**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Breite der Stütze, quer zur Querkraft**
+
+$$
+b = 400\,\mathrm{mm}
+$$
+
+**Wie tief die Stütze im Köcher steckt**
+
+$$
+t = 750\,\mathrm{mm}
+$$
+
+**Dicke der Wände des Köchers**
+
+$$
+d_w = 250\,\mathrm{mm}
+$$
+
+**Dicke der Mörtelfuge** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 75\,\mathrm{mm}
+$$
+
+**Druckfestigkeit des Mörtels, charakteristisch** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 30\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Liegende Ringe im oberen Drittel**
+
+$$
+n_o = 4
+$$
+
+**Durchmesser der Ringe**
+
+$$
+\varnothing_r = 14\,\mathrm{mm}
+$$
+
+**Überdeckung der Ringe, aussen und oben**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Senkrechte Stäbe des Köchers auf der gezogenen Seite**
+
+$$
+n_v = 6
+$$
+
+**Durchmesser der senkrechten Stäbe**
+
+$$
+\varnothing_v = 14\,\mathrm{mm}
+$$
+
+#### Form
+
+Eine Stütze 400 × 400 mm steckt 750 mm tief in einem Köcher mit rauen Flächen und Wänden von 250 mm. N, V und M gelten an seinem oberen Rand.
+
+> **Annahme:** M und V drehen die Stütze im gleichen Sinn, auch wo ihre Vorzeichen es anders sagen.
+
+> **Annahme:** Die Normalkraft geht ganz durch den Fuss der Stütze. Dass sie den Köcher niederdrückt, zählt bei seinen Stäben nicht.
+
+> **Annahme:** Der Beton der Stütze ist mindestens so fest wie der des Köchers.
+
+#### Nicht geprüft
+
+Die Stütze selbst. Im Köcher ist ihre Querkraft viel grösser als darüber: so gross wie die Kraft, mit der sie unten gegen die Wand drückt.
+
+Das Durchstanzen der Fundamentplatte: bei rauer Schalung vom Köcher aus. Und wie die Stäbe der Stütze ihren Zug über den Verguss an die senkrechten Stäbe des Köchers geben.
+
+Die Verankerung der Ringe und der senkrechten Stäbe, und wo Stäbe abgebogen sind, der Beton in der Biegung.
+
+Ein Moment quer dazu zur gleichen Zeit.
+
+Die Zeit vor dem Verguss, wenn die Stütze nur auf Keilen steht.
+
+Die Rissbreite, das Fundament und der Baugrund.
+
+Ermüdung, Erdbeben und Brand.
+
+### Tiefe der Stütze im Köcher
+
+#### Tiefe der Stütze im Köcher – Volle Last
+
+**Ausmitte der Last, bezogen auf die Höhe der Stütze** *(nach Vorgabe)*
+
+$$
+\epsilon = \frac{M_{Ed}}{N_{Ed} \cdot h} = \frac{150\,\mathrm{kNm}}{600\,\mathrm{kN} \cdot 400\,\mathrm{mm}} = 0.625
+$$
+
+**So vielmal die Höhe der Stütze** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  k_t &= \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{\epsilon - 0.15}{2 - 0.15}\right];\ 2\right] \\
+  &= \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{0.625 - 0.15}{2 - 0.15}\right];\ 2\right] \\
+  &= 1.628
+\end{aligned}
+$$
+
+**So tief soll sie mindestens stecken** *(nach Vorgabe)*
+
+$$
+t_{min} = \max\left[k_t \cdot h;\ 500\,\mathrm{mm}\right] = \max\left[1.628 \cdot 400\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 651\,\mathrm{mm}
+$$
+
+**Nötige Tiefe gegen Tiefe des Köchers**
+
+$$
+t_{min} = 651\,\mathrm{mm} \quad \le \quad t = 750\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{t,\text{Volle Last}} = \frac{t}{t_{min}} = \frac{750\,\mathrm{mm}}{651\,\mathrm{mm}} = 1.15 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Tiefe der Stütze im Köcher – Nur Druck
+
+**Ausmitte der Last, bezogen auf die Höhe der Stütze** *(nach Vorgabe)*
+
+$$
+\epsilon = 0
+$$
+
+**So vielmal die Höhe der Stütze** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  k_t &= \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{\epsilon - 0.15}{2 - 0.15}\right];\ 2\right] \\
+  &= \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{0 - 0.15}{2 - 0.15}\right];\ 2\right] \\
+  &= 1.5
+\end{aligned}
+$$
+
+**So tief soll sie mindestens stecken** *(nach Vorgabe)*
+
+$$
+t_{min} = \max\left[k_t \cdot h;\ 500\,\mathrm{mm}\right] = \max\left[1.5 \cdot 400\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 600\,\mathrm{mm}
+$$
+
+**Nötige Tiefe gegen Tiefe des Köchers**
+
+$$
+t_{min} = 600\,\mathrm{mm} \quad \le \quad t = 750\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{t,\text{Nur Druck}} = \frac{t}{t_{min}} = \frac{750\,\mathrm{mm}}{600\,\mathrm{mm}} = 1.25 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Tiefe der Stütze im Köcher – Wind ohne Last
+
+Keine Normalkraft drückt die Stütze in den Köcher: es braucht die grösste Tiefe.
+
+**So vielmal die Höhe der Stütze** *(nach Vorgabe)*
+
+$$
+k_t = 2
+$$
+
+**So tief soll sie mindestens stecken** *(nach Vorgabe)*
+
+$$
+t_{min} = \max\left[k_t \cdot h;\ 500\,\mathrm{mm}\right] = \max\left[2 \cdot 400\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 800\,\mathrm{mm}
+$$
+
+**Nötige Tiefe gegen Tiefe des Köchers**
+
+$$
+t_{min} = 800\,\mathrm{mm} \quad > \quad t = 750\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{t,\text{Wind ohne Last}} = \frac{t}{t_{min}} = \frac{750\,\mathrm{mm}}{800\,\mathrm{mm}} = 0.94 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+#### Tiefe der Stütze im Köcher – Wind hebt ab
+
+Keine Normalkraft drückt die Stütze in den Köcher: es braucht die grösste Tiefe.
+
+**So vielmal die Höhe der Stütze** *(nach Vorgabe)*
+
+$$
+k_t = 2
+$$
+
+**So tief soll sie mindestens stecken** *(nach Vorgabe)*
+
+$$
+t_{min} = \max\left[k_t \cdot h;\ 500\,\mathrm{mm}\right] = \max\left[2 \cdot 400\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 800\,\mathrm{mm}
+$$
+
+**Nötige Tiefe gegen Tiefe des Köchers**
+
+$$
+t_{min} = 800\,\mathrm{mm} \quad > \quad t = 750\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{t,\text{Wind hebt ab}} = \frac{t}{t_{min}} = \frac{750\,\mathrm{mm}}{800\,\mathrm{mm}} = 0.94 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+Massgebend: Wind ohne Last (kleinster Erfüllungsgrad).
+
+### Druck unter dem Fuss der Stütze
+
+#### Druck unter dem Fuss der Stütze – Volle Last
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was im Verguss drücken darf: der Beton des Köchers oder der Verguss** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was der Verguss unter der Stütze trägt** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+N_{Rd} = h \cdot b \cdot f_{Rd} = 400\,\mathrm{mm} \cdot 400\,\mathrm{mm} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 1920\,\mathrm{kN}
+$$
+
+**Normalkraft gegen Widerstand**
+
+$$
+N_{Ed} = 600\,\mathrm{kN} \quad \le \quad N_{Rd} = 1920\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Nk,\text{Volle Last}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1920\,\mathrm{kN}}{600\,\mathrm{kN}} = 3.20 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druck unter dem Fuss der Stütze – Nur Druck
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was im Verguss drücken darf: der Beton des Köchers oder der Verguss** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was der Verguss unter der Stütze trägt** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+N_{Rd} = h \cdot b \cdot f_{Rd} = 400\,\mathrm{mm} \cdot 400\,\mathrm{mm} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 1920\,\mathrm{kN}
+$$
+
+**Normalkraft gegen Widerstand**
+
+$$
+N_{Ed} = 1200\,\mathrm{kN} \quad \le \quad N_{Rd} = 1920\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Nk,\text{Nur Druck}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1920\,\mathrm{kN}}{1200\,\mathrm{kN}} = 1.60 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druck unter dem Fuss der Stütze – Wind ohne Last
+
+Keine Einwirkung → kein Nachweis.
+
+#### Druck unter dem Fuss der Stütze – Wind hebt ab
+
+> **Hinweis:** Die Stütze zieht nach oben: wie der Verguss sie hält, ist hier nicht geprüft.
+
+Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
+
+### Druck der Stütze gegen den Köcher
+
+#### Druck der Stütze gegen den Köcher – Volle Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{150\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 30\,\mathrm{kN} = 276\,\mathrm{kN}
+$$
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was im Verguss drücken darf: der Beton des Köchers oder der Verguss** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was der Verguss im oberen Drittel trägt** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+H_{Rd} = b \cdot \frac{t}{3} \cdot f_{Rd} = 400\,\mathrm{mm} \cdot \frac{750\,\mathrm{mm}}{3} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 1200\,\mathrm{kN}
+$$
+
+**Obere Kraft gegen Widerstand des Vergusses**
+
+$$
+H_o = 276\,\mathrm{kN} \quad \le \quad H_{Rd} = 1200\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ho,\text{Volle Last}} = \frac{H_{Rd}}{H_o} = \frac{1200\,\mathrm{kN}}{276\,\mathrm{kN}} = 4.35 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druck der Stütze gegen den Köcher – Nur Druck
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{0\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 100\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was im Verguss drücken darf: der Beton des Köchers oder der Verguss** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was der Verguss im oberen Drittel trägt** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+H_{Rd} = b \cdot \frac{t}{3} \cdot f_{Rd} = 400\,\mathrm{mm} \cdot \frac{750\,\mathrm{mm}}{3} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 1200\,\mathrm{kN}
+$$
+
+**Obere Kraft gegen Widerstand des Vergusses**
+
+$$
+H_o = 120\,\mathrm{kN} \quad \le \quad H_{Rd} = 1200\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ho,\text{Nur Druck}} = \frac{H_{Rd}}{H_o} = \frac{1200\,\mathrm{kN}}{120\,\mathrm{kN}} = 10.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druck der Stütze gegen den Köcher – Wind ohne Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{60\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 20\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was im Verguss drücken darf: der Beton des Köchers oder der Verguss** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was der Verguss im oberen Drittel trägt** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+H_{Rd} = b \cdot \frac{t}{3} \cdot f_{Rd} = 400\,\mathrm{mm} \cdot \frac{750\,\mathrm{mm}}{3} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 1200\,\mathrm{kN}
+$$
+
+**Obere Kraft gegen Widerstand des Vergusses**
+
+$$
+H_o = 120\,\mathrm{kN} \quad \le \quad H_{Rd} = 1200\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ho,\text{Wind ohne Last}} = \frac{H_{Rd}}{H_o} = \frac{1200\,\mathrm{kN}}{120\,\mathrm{kN}} = 10.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Druck der Stütze gegen den Köcher – Wind hebt ab
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{60\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 20\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was im Verguss drücken darf: der Beton des Köchers oder der Verguss** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was der Verguss im oberen Drittel trägt** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+H_{Rd} = b \cdot \frac{t}{3} \cdot f_{Rd} = 400\,\mathrm{mm} \cdot \frac{750\,\mathrm{mm}}{3} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 1200\,\mathrm{kN}
+$$
+
+**Obere Kraft gegen Widerstand des Vergusses**
+
+$$
+H_o = 120\,\mathrm{kN} \quad \le \quad H_{Rd} = 1200\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ho,\text{Wind hebt ab}} = \frac{H_{Rd}}{H_o} = \frac{1200\,\mathrm{kN}}{120\,\mathrm{kN}} = 10.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Ringe oben im Köcher
+
+#### Ringe oben im Köcher – Volle Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{150\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 30\,\mathrm{kN} = 276\,\mathrm{kN}
+$$
+
+**Querschnitt der Ringe, je ein Schenkel in jeder Längswand**
+
+$$
+A_s = 2 \cdot n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 1232\,\mathrm{mm}^{2}
+$$
+
+**Was die Ringe halten**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd} = 1232\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 535.4\,\mathrm{kN}
+$$
+
+**Kraft gegen Widerstand der Ringe**
+
+$$
+H_o = 276\,\mathrm{kN} \quad \le \quad H_{s,Rd} = 535.4\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ro,\text{Volle Last}} = \frac{H_{s,Rd}}{H_o} = \frac{535.4\,\mathrm{kN}}{276\,\mathrm{kN}} = 1.94 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Ringe oben im Köcher – Nur Druck
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{0\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 100\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Querschnitt der Ringe, je ein Schenkel in jeder Längswand**
+
+$$
+A_s = 2 \cdot n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 1232\,\mathrm{mm}^{2}
+$$
+
+**Was die Ringe halten**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd} = 1232\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 535.4\,\mathrm{kN}
+$$
+
+**Kraft gegen Widerstand der Ringe**
+
+$$
+H_o = 120\,\mathrm{kN} \quad \le \quad H_{s,Rd} = 535.4\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ro,\text{Nur Druck}} = \frac{H_{s,Rd}}{H_o} = \frac{535.4\,\mathrm{kN}}{120\,\mathrm{kN}} = 4.46 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Ringe oben im Köcher – Wind ohne Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{60\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 20\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Querschnitt der Ringe, je ein Schenkel in jeder Längswand**
+
+$$
+A_s = 2 \cdot n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 1232\,\mathrm{mm}^{2}
+$$
+
+**Was die Ringe halten**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd} = 1232\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 535.4\,\mathrm{kN}
+$$
+
+**Kraft gegen Widerstand der Ringe**
+
+$$
+H_o = 120\,\mathrm{kN} \quad \le \quad H_{s,Rd} = 535.4\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ro,\text{Wind ohne Last}} = \frac{H_{s,Rd}}{H_o} = \frac{535.4\,\mathrm{kN}}{120\,\mathrm{kN}} = 4.46 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Ringe oben im Köcher – Wind hebt ab
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{60\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 20\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Querschnitt der Ringe, je ein Schenkel in jeder Längswand**
+
+$$
+A_s = 2 \cdot n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 1232\,\mathrm{mm}^{2}
+$$
+
+**Was die Ringe halten**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd} = 1232\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 535.4\,\mathrm{kN}
+$$
+
+**Kraft gegen Widerstand der Ringe**
+
+$$
+H_o = 120\,\mathrm{kN} \quad \le \quad H_{s,Rd} = 535.4\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ro,\text{Wind hebt ab}} = \frac{H_{s,Rd}}{H_o} = \frac{535.4\,\mathrm{kN}}{120\,\mathrm{kN}} = 4.46 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Ringe unten im Köcher
+
+#### Ringe unten im Köcher – Volle Last
+
+Bei rauer Schalung geht die untere Kraft in die Fundamentplatte: hier braucht es keine Ringe.
+
+#### Ringe unten im Köcher – Nur Druck
+
+Bei rauer Schalung geht die untere Kraft in die Fundamentplatte: hier braucht es keine Ringe.
+
+#### Ringe unten im Köcher – Wind ohne Last
+
+Bei rauer Schalung geht die untere Kraft in die Fundamentplatte: hier braucht es keine Ringe.
+
+#### Ringe unten im Köcher – Wind hebt ab
+
+Bei rauer Schalung geht die untere Kraft in die Fundamentplatte: hier braucht es keine Ringe.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Biegung der Querwand
+
+#### Biegung der Querwand – Volle Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{150\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 30\,\mathrm{kN} = 276\,\mathrm{kN}
+$$
+
+**Breite des Köchers quer zur Querkraft, aussen**
+
+$$
+b_0 = b + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**Moment in der Mitte der Querwand; die Last verteilt sich auf die Breite des Lochs** *(nach Vorgabe)*
+
+$$
+M_{w,Ed} = \frac{H_o \cdot b_0}{8} = \frac{276\,\mathrm{kN} \cdot 1050\,\mathrm{mm}}{8} = 36.2\,\mathrm{kNm}
+$$
+
+**Querschnitt der Ringe aussen in der Querwand**
+
+$$
+A_s = n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**Von innen bis zu den Ringen**
+
+$$
+d = d_w - c - \frac{\varnothing_r}{2} = 250\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 208\,\mathrm{mm}
+$$
+
+**Gedrückte Dicke der Querwand innen**
+
+$$
+x = \frac{A_s \cdot f_{yd}}{\frac{t}{3} \cdot f_{cd}} = \frac{616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{\frac{750\,\mathrm{mm}}{3} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 53.5\,\mathrm{mm}
+$$
+
+**Was die Querwand hält**
+
+$$
+\begin{aligned}
+  M_{w,Rd} &= A_s \cdot f_{yd} \cdot \left(d - \frac{x}{2}\right) \\
+  &= 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(208\,\mathrm{mm} - \frac{53.5\,\mathrm{mm}}{2}\right) \\
+  &= 48.5\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Moment gegen Widerstand der Querwand**
+
+$$
+M_{w,Ed} = 36.2\,\mathrm{kNm} \quad \le \quad M_{w,Rd} = 48.5\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Mw,\text{Volle Last}} = \frac{M_{w,Rd}}{M_{w,Ed}} = \frac{48.5\,\mathrm{kNm}}{36.2\,\mathrm{kNm}} = 1.34 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Biegung der Querwand – Nur Druck
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{0\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 100\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Breite des Köchers quer zur Querkraft, aussen**
+
+$$
+b_0 = b + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**Moment in der Mitte der Querwand; die Last verteilt sich auf die Breite des Lochs** *(nach Vorgabe)*
+
+$$
+M_{w,Ed} = \frac{H_o \cdot b_0}{8} = \frac{120\,\mathrm{kN} \cdot 1050\,\mathrm{mm}}{8} = 15.8\,\mathrm{kNm}
+$$
+
+**Querschnitt der Ringe aussen in der Querwand**
+
+$$
+A_s = n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**Von innen bis zu den Ringen**
+
+$$
+d = d_w - c - \frac{\varnothing_r}{2} = 250\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 208\,\mathrm{mm}
+$$
+
+**Gedrückte Dicke der Querwand innen**
+
+$$
+x = \frac{A_s \cdot f_{yd}}{\frac{t}{3} \cdot f_{cd}} = \frac{616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{\frac{750\,\mathrm{mm}}{3} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 53.5\,\mathrm{mm}
+$$
+
+**Was die Querwand hält**
+
+$$
+\begin{aligned}
+  M_{w,Rd} &= A_s \cdot f_{yd} \cdot \left(d - \frac{x}{2}\right) \\
+  &= 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(208\,\mathrm{mm} - \frac{53.5\,\mathrm{mm}}{2}\right) \\
+  &= 48.5\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Moment gegen Widerstand der Querwand**
+
+$$
+M_{w,Ed} = 15.8\,\mathrm{kNm} \quad \le \quad M_{w,Rd} = 48.5\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Mw,\text{Nur Druck}} = \frac{M_{w,Rd}}{M_{w,Ed}} = \frac{48.5\,\mathrm{kNm}}{15.8\,\mathrm{kNm}} = 3.08 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Biegung der Querwand – Wind ohne Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{60\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 20\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Breite des Köchers quer zur Querkraft, aussen**
+
+$$
+b_0 = b + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**Moment in der Mitte der Querwand; die Last verteilt sich auf die Breite des Lochs** *(nach Vorgabe)*
+
+$$
+M_{w,Ed} = \frac{H_o \cdot b_0}{8} = \frac{120\,\mathrm{kN} \cdot 1050\,\mathrm{mm}}{8} = 15.8\,\mathrm{kNm}
+$$
+
+**Querschnitt der Ringe aussen in der Querwand**
+
+$$
+A_s = n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**Von innen bis zu den Ringen**
+
+$$
+d = d_w - c - \frac{\varnothing_r}{2} = 250\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 208\,\mathrm{mm}
+$$
+
+**Gedrückte Dicke der Querwand innen**
+
+$$
+x = \frac{A_s \cdot f_{yd}}{\frac{t}{3} \cdot f_{cd}} = \frac{616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{\frac{750\,\mathrm{mm}}{3} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 53.5\,\mathrm{mm}
+$$
+
+**Was die Querwand hält**
+
+$$
+\begin{aligned}
+  M_{w,Rd} &= A_s \cdot f_{yd} \cdot \left(d - \frac{x}{2}\right) \\
+  &= 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(208\,\mathrm{mm} - \frac{53.5\,\mathrm{mm}}{2}\right) \\
+  &= 48.5\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Moment gegen Widerstand der Querwand**
+
+$$
+M_{w,Ed} = 15.8\,\mathrm{kNm} \quad \le \quad M_{w,Rd} = 48.5\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Mw,\text{Wind ohne Last}} = \frac{M_{w,Rd}}{M_{w,Ed}} = \frac{48.5\,\mathrm{kNm}}{15.8\,\mathrm{kNm}} = 3.08 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Biegung der Querwand – Wind hebt ab
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{60\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 20\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Breite des Köchers quer zur Querkraft, aussen**
+
+$$
+b_0 = b + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**Moment in der Mitte der Querwand; die Last verteilt sich auf die Breite des Lochs** *(nach Vorgabe)*
+
+$$
+M_{w,Ed} = \frac{H_o \cdot b_0}{8} = \frac{120\,\mathrm{kN} \cdot 1050\,\mathrm{mm}}{8} = 15.8\,\mathrm{kNm}
+$$
+
+**Querschnitt der Ringe aussen in der Querwand**
+
+$$
+A_s = n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**Von innen bis zu den Ringen**
+
+$$
+d = d_w - c - \frac{\varnothing_r}{2} = 250\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 208\,\mathrm{mm}
+$$
+
+**Gedrückte Dicke der Querwand innen**
+
+$$
+x = \frac{A_s \cdot f_{yd}}{\frac{t}{3} \cdot f_{cd}} = \frac{616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{\frac{750\,\mathrm{mm}}{3} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 53.5\,\mathrm{mm}
+$$
+
+**Was die Querwand hält**
+
+$$
+\begin{aligned}
+  M_{w,Rd} &= A_s \cdot f_{yd} \cdot \left(d - \frac{x}{2}\right) \\
+  &= 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(208\,\mathrm{mm} - \frac{53.5\,\mathrm{mm}}{2}\right) \\
+  &= 48.5\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Moment gegen Widerstand der Querwand**
+
+$$
+M_{w,Ed} = 15.8\,\mathrm{kNm} \quad \le \quad M_{w,Rd} = 48.5\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Mw,\text{Wind hebt ab}} = \frac{M_{w,Rd}}{M_{w,Ed}} = \frac{48.5\,\mathrm{kNm}}{15.8\,\mathrm{kNm}} = 3.08 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Strebe in den Längswänden
+
+#### Strebe in den Längswänden – Volle Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{150\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 30\,\mathrm{kN} = 276\,\mathrm{kN}
+$$
+
+**Länge des Köchers in der Richtung der Querkraft, aussen**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**So steil steht die Strebe in den Längswänden** *(nach Vorgabe)*
+
+$$
+\tan\alpha = \frac{\frac{5}{6} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{5}{6} \cdot 750\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.814
+$$
+
+**Winkel der Strebe gegen die Waagrechte**
+
+$$
+\alpha = \arctan\left[\tan\alpha\right] = \arctan\left[0.814\right] = 39.2{}^{\circ}
+$$
+
+**Druck in der Strebe**
+
+$$
+D_{Ed} = \frac{H_o}{\cos \alpha} = \frac{276\,\mathrm{kN}}{\cos 39.2{}^{\circ}} = 355.9\,\mathrm{kN}
+$$
+
+**Festigkeit der Strebe: Bewehrung quert sie schief** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was sie in beiden Wänden zusammen trägt** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+\begin{aligned}
+  D_{Rd} &= 2 \cdot d_w \cdot \frac{t}{3} \cdot \cos \alpha \cdot f_{c,S} \\
+  &= 2 \cdot 250\,\mathrm{mm} \cdot \frac{750\,\mathrm{mm}}{3} \cdot \cos 39.2{}^{\circ} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 1066.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Druck gegen Widerstand der Strebe**
+
+$$
+D_{Ed} = 355.9\,\mathrm{kN} \quad \le \quad D_{Rd} = 1066.2\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Dk,\text{Volle Last}} = \frac{D_{Rd}}{D_{Ed}} = \frac{1066.2\,\mathrm{kN}}{355.9\,\mathrm{kN}} = 3.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Strebe in den Längswänden – Nur Druck
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{0\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 100\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Länge des Köchers in der Richtung der Querkraft, aussen**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**So steil steht die Strebe in den Längswänden** *(nach Vorgabe)*
+
+$$
+\tan\alpha = \frac{\frac{5}{6} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{5}{6} \cdot 750\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.814
+$$
+
+**Winkel der Strebe gegen die Waagrechte**
+
+$$
+\alpha = \arctan\left[\tan\alpha\right] = \arctan\left[0.814\right] = 39.2{}^{\circ}
+$$
+
+**Druck in der Strebe**
+
+$$
+D_{Ed} = \frac{H_o}{\cos \alpha} = \frac{120\,\mathrm{kN}}{\cos 39.2{}^{\circ}} = 154.8\,\mathrm{kN}
+$$
+
+**Festigkeit der Strebe: Bewehrung quert sie schief** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was sie in beiden Wänden zusammen trägt** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+\begin{aligned}
+  D_{Rd} &= 2 \cdot d_w \cdot \frac{t}{3} \cdot \cos \alpha \cdot f_{c,S} \\
+  &= 2 \cdot 250\,\mathrm{mm} \cdot \frac{750\,\mathrm{mm}}{3} \cdot \cos 39.2{}^{\circ} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 1066.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Druck gegen Widerstand der Strebe**
+
+$$
+D_{Ed} = 154.8\,\mathrm{kN} \quad \le \quad D_{Rd} = 1066.2\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Dk,\text{Nur Druck}} = \frac{D_{Rd}}{D_{Ed}} = \frac{1066.2\,\mathrm{kN}}{154.8\,\mathrm{kN}} = 6.89 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Strebe in den Längswänden – Wind ohne Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{60\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 20\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Länge des Köchers in der Richtung der Querkraft, aussen**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**So steil steht die Strebe in den Längswänden** *(nach Vorgabe)*
+
+$$
+\tan\alpha = \frac{\frac{5}{6} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{5}{6} \cdot 750\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.814
+$$
+
+**Winkel der Strebe gegen die Waagrechte**
+
+$$
+\alpha = \arctan\left[\tan\alpha\right] = \arctan\left[0.814\right] = 39.2{}^{\circ}
+$$
+
+**Druck in der Strebe**
+
+$$
+D_{Ed} = \frac{H_o}{\cos \alpha} = \frac{120\,\mathrm{kN}}{\cos 39.2{}^{\circ}} = 154.8\,\mathrm{kN}
+$$
+
+**Festigkeit der Strebe: Bewehrung quert sie schief** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was sie in beiden Wänden zusammen trägt** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+\begin{aligned}
+  D_{Rd} &= 2 \cdot d_w \cdot \frac{t}{3} \cdot \cos \alpha \cdot f_{c,S} \\
+  &= 2 \cdot 250\,\mathrm{mm} \cdot \frac{750\,\mathrm{mm}}{3} \cdot \cos 39.2{}^{\circ} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 1066.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Druck gegen Widerstand der Strebe**
+
+$$
+D_{Ed} = 154.8\,\mathrm{kN} \quad \le \quad D_{Rd} = 1066.2\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Dk,\text{Wind ohne Last}} = \frac{D_{Rd}}{D_{Ed}} = \frac{1066.2\,\mathrm{kN}}{154.8\,\mathrm{kN}} = 6.89 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Strebe in den Längswänden – Wind hebt ab
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{60\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 20\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Länge des Köchers in der Richtung der Querkraft, aussen**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**So steil steht die Strebe in den Längswänden** *(nach Vorgabe)*
+
+$$
+\tan\alpha = \frac{\frac{5}{6} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{5}{6} \cdot 750\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.814
+$$
+
+**Winkel der Strebe gegen die Waagrechte**
+
+$$
+\alpha = \arctan\left[\tan\alpha\right] = \arctan\left[0.814\right] = 39.2{}^{\circ}
+$$
+
+**Druck in der Strebe**
+
+$$
+D_{Ed} = \frac{H_o}{\cos \alpha} = \frac{120\,\mathrm{kN}}{\cos 39.2{}^{\circ}} = 154.8\,\mathrm{kN}
+$$
+
+**Festigkeit der Strebe: Bewehrung quert sie schief** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was sie in beiden Wänden zusammen trägt** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+\begin{aligned}
+  D_{Rd} &= 2 \cdot d_w \cdot \frac{t}{3} \cdot \cos \alpha \cdot f_{c,S} \\
+  &= 2 \cdot 250\,\mathrm{mm} \cdot \frac{750\,\mathrm{mm}}{3} \cdot \cos 39.2{}^{\circ} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 1066.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Druck gegen Widerstand der Strebe**
+
+$$
+D_{Ed} = 154.8\,\mathrm{kN} \quad \le \quad D_{Rd} = 1066.2\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Dk,\text{Wind hebt ab}} = \frac{D_{Rd}}{D_{Ed}} = \frac{1066.2\,\mathrm{kN}}{154.8\,\mathrm{kN}} = 6.89 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Senkrechte Stäbe des Köchers
+
+#### Senkrechte Stäbe des Köchers – Volle Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{150\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 30\,\mathrm{kN} = 276\,\mathrm{kN}
+$$
+
+**Länge des Köchers in der Richtung der Querkraft, aussen**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**So steil steht die Strebe in den Längswänden** *(nach Vorgabe)*
+
+$$
+\tan\alpha = \frac{\frac{5}{6} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{5}{6} \cdot 750\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.814
+$$
+
+**Zug in den senkrechten Stäben** *(nach Vorgabe)*
+
+$$
+Z_v = H_o \cdot \tan\alpha = 276\,\mathrm{kN} \cdot 0.814 = 224.8\,\mathrm{kN}
+$$
+
+**Querschnitt der senkrechten Stäbe auf einer Seite**
+
+$$
+A_s = n_v \cdot \frac{\pi \cdot \left(\varnothing_v\right)^{2}}{4} = 6 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 924\,\mathrm{mm}^{2}
+$$
+
+**Was die Stäbe halten**
+
+$$
+Z_{Rd} = A_s \cdot f_{yd} = 924\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 401.6\,\mathrm{kN}
+$$
+
+**Zug gegen Widerstand der Stäbe**
+
+$$
+Z_v = 224.8\,\mathrm{kN} \quad \le \quad Z_{Rd} = 401.6\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Zv,\text{Volle Last}} = \frac{Z_{Rd}}{Z_v} = \frac{401.6\,\mathrm{kN}}{224.8\,\mathrm{kN}} = 1.79 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Senkrechte Stäbe des Köchers – Nur Druck
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{0\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 100\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Länge des Köchers in der Richtung der Querkraft, aussen**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**So steil steht die Strebe in den Längswänden** *(nach Vorgabe)*
+
+$$
+\tan\alpha = \frac{\frac{5}{6} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{5}{6} \cdot 750\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.814
+$$
+
+**Zug in den senkrechten Stäben** *(nach Vorgabe)*
+
+$$
+Z_v = H_o \cdot \tan\alpha = 120\,\mathrm{kN} \cdot 0.814 = 97.7\,\mathrm{kN}
+$$
+
+**Querschnitt der senkrechten Stäbe auf einer Seite**
+
+$$
+A_s = n_v \cdot \frac{\pi \cdot \left(\varnothing_v\right)^{2}}{4} = 6 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 924\,\mathrm{mm}^{2}
+$$
+
+**Was die Stäbe halten**
+
+$$
+Z_{Rd} = A_s \cdot f_{yd} = 924\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 401.6\,\mathrm{kN}
+$$
+
+**Zug gegen Widerstand der Stäbe**
+
+$$
+Z_v = 97.7\,\mathrm{kN} \quad \le \quad Z_{Rd} = 401.6\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Zv,\text{Nur Druck}} = \frac{Z_{Rd}}{Z_v} = \frac{401.6\,\mathrm{kN}}{97.7\,\mathrm{kN}} = 4.11 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Senkrechte Stäbe des Köchers – Wind ohne Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{60\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 20\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Länge des Köchers in der Richtung der Querkraft, aussen**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**So steil steht die Strebe in den Längswänden** *(nach Vorgabe)*
+
+$$
+\tan\alpha = \frac{\frac{5}{6} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{5}{6} \cdot 750\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.814
+$$
+
+**Zug in den senkrechten Stäben** *(nach Vorgabe)*
+
+$$
+Z_v = H_o \cdot \tan\alpha = 120\,\mathrm{kN} \cdot 0.814 = 97.7\,\mathrm{kN}
+$$
+
+**Querschnitt der senkrechten Stäbe auf einer Seite**
+
+$$
+A_s = n_v \cdot \frac{\pi \cdot \left(\varnothing_v\right)^{2}}{4} = 6 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 924\,\mathrm{mm}^{2}
+$$
+
+**Was die Stäbe halten**
+
+$$
+Z_{Rd} = A_s \cdot f_{yd} = 924\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 401.6\,\mathrm{kN}
+$$
+
+**Zug gegen Widerstand der Stäbe**
+
+$$
+Z_v = 97.7\,\mathrm{kN} \quad \le \quad Z_{Rd} = 401.6\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Zv,\text{Wind ohne Last}} = \frac{Z_{Rd}}{Z_v} = \frac{401.6\,\mathrm{kN}}{97.7\,\mathrm{kN}} = 4.11 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Senkrechte Stäbe des Köchers – Wind hebt ab
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed} = \frac{6}{5} \cdot \frac{60\,\mathrm{kNm}}{750\,\mathrm{mm}} + \frac{6}{5} \cdot 20\,\mathrm{kN} = 120\,\mathrm{kN}
+$$
+
+**Länge des Köchers in der Richtung der Querkraft, aussen**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**So steil steht die Strebe in den Längswänden** *(nach Vorgabe)*
+
+$$
+\tan\alpha = \frac{\frac{5}{6} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{5}{6} \cdot 750\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.814
+$$
+
+**Zug in den senkrechten Stäben** *(nach Vorgabe)*
+
+$$
+Z_v = H_o \cdot \tan\alpha = 120\,\mathrm{kN} \cdot 0.814 = 97.7\,\mathrm{kN}
+$$
+
+**Querschnitt der senkrechten Stäbe auf einer Seite**
+
+$$
+A_s = n_v \cdot \frac{\pi \cdot \left(\varnothing_v\right)^{2}}{4} = 6 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 924\,\mathrm{mm}^{2}
+$$
+
+**Was die Stäbe halten**
+
+$$
+Z_{Rd} = A_s \cdot f_{yd} = 924\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 401.6\,\mathrm{kN}
+$$
+
+**Zug gegen Widerstand der Stäbe**
+
+$$
+Z_v = 97.7\,\mathrm{kN} \quad \le \quad Z_{Rd} = 401.6\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Zv,\text{Wind hebt ab}} = \frac{Z_{Rd}}{Z_v} = \frac{401.6\,\mathrm{kN}}{97.7\,\mathrm{kN}} = 4.11 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Köcher: Zu knapper Köcher
+
+**Höhe der Stütze, in der Richtung der Querkraft**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Breite der Stütze, quer zur Querkraft**
+
+$$
+b = 400\,\mathrm{mm}
+$$
+
+**Wie tief die Stütze im Köcher steckt**
+
+$$
+t = 500\,\mathrm{mm}
+$$
+
+**Dicke der Wände des Köchers**
+
+$$
+d_w = 150\,\mathrm{mm}
+$$
+
+**Dicke der Mörtelfuge** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 75\,\mathrm{mm}
+$$
+
+**Druckfestigkeit des Mörtels, charakteristisch** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 30\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Liegende Ringe im oberen Drittel**
+
+$$
+n_o = 5
+$$
+
+**Liegende Ringe im unteren Drittel**
+
+$$
+n_u = 2
+$$
+
+**Durchmesser der Ringe**
+
+$$
+\varnothing_r = 12\,\mathrm{mm}
+$$
+
+**Überdeckung der Ringe, aussen und oben**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Senkrechte Stäbe des Köchers auf der gezogenen Seite**
+
+$$
+n_v = 4
+$$
+
+**Durchmesser der senkrechten Stäbe**
+
+$$
+\varnothing_v = 12\,\mathrm{mm}
+$$
+
+#### Form
+
+Eine Stütze 400 × 400 mm steckt 500 mm tief in einem Köcher mit glatten Flächen und Wänden von 150 mm. N, V und M gelten an seinem oberen Rand.
+
+> **Annahme:** M und V drehen die Stütze im gleichen Sinn, auch wo ihre Vorzeichen es anders sagen.
+
+> **Annahme:** Die Normalkraft geht ganz durch den Fuss der Stütze. Dass sie den Köcher niederdrückt, zählt bei seinen Stäben nicht.
+
+> **Annahme:** Der Beton der Stütze ist mindestens so fest wie der des Köchers.
+
+#### Nicht geprüft
+
+Die Stütze selbst. Im Köcher ist ihre Querkraft viel grösser als darüber: so gross wie die Kraft, mit der sie unten gegen die Wand drückt.
+
+Das Durchstanzen der Fundamentplatte: bei glatter Schalung vom Fuss der Stütze aus.
+
+Die Verankerung der Ringe und der senkrechten Stäbe, und wo Stäbe abgebogen sind, der Beton in der Biegung.
+
+Ein Moment quer dazu zur gleichen Zeit.
+
+Die Zeit vor dem Verguss, wenn die Stütze nur auf Keilen steht.
+
+Die Rissbreite, das Fundament und der Baugrund.
+
+Ermüdung, Erdbeben und Brand.
+
+> **Hinweis:** Die Ringe liegen dicht: zwischen ihnen sind 14 mm frei, es sollen mindestens 20 mm sein (SIA 262:2025, 5.2.3.2).
+
+### Tiefe der Stütze im Köcher
+
+#### Tiefe der Stütze im Köcher – Volle Last
+
+**Ausmitte der Last, bezogen auf die Höhe der Stütze** *(nach Vorgabe)*
+
+$$
+\epsilon = \frac{M_{Ed}}{N_{Ed} \cdot h} = \frac{180\,\mathrm{kNm}}{300\,\mathrm{kN} \cdot 400\,\mathrm{mm}} = 1.5
+$$
+
+**So vielmal die Höhe der Stütze, bei glatter Schalung 40 % mehr** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  k_t &= 1.4 \cdot \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{\epsilon - 0.15}{2 - 0.15}\right];\ 2\right] \\
+  &= 1.4 \cdot \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{1.5 - 0.15}{2 - 0.15}\right];\ 2\right] \\
+  &= 2.611
+\end{aligned}
+$$
+
+**So tief soll sie mindestens stecken** *(nach Vorgabe)*
+
+$$
+t_{min} = \max\left[k_t \cdot h;\ 500\,\mathrm{mm}\right] = \max\left[2.611 \cdot 400\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 1044\,\mathrm{mm}
+$$
+
+**Nötige Tiefe gegen Tiefe des Köchers**
+
+$$
+t_{min} = 1044\,\mathrm{mm} \quad > \quad t = 500\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{t,\text{Volle Last}} = \frac{t}{t_{min}} = \frac{500\,\mathrm{mm}}{1044\,\mathrm{mm}} = 0.48 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Druck unter dem Fuss der Stütze
+
+#### Druck unter dem Fuss der Stütze – Volle Last
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was im Verguss drücken darf: der Beton des Köchers oder der Verguss** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was der Verguss unter der Stütze trägt** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+N_{Rd} = h \cdot b \cdot f_{Rd} = 400\,\mathrm{mm} \cdot 400\,\mathrm{mm} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 1920\,\mathrm{kN}
+$$
+
+**Normalkraft gegen Widerstand**
+
+$$
+N_{Ed} = 300\,\mathrm{kN} \quad \le \quad N_{Rd} = 1920\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Nk,\text{Volle Last}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1920\,\mathrm{kN}}{300\,\mathrm{kN}} = 6.40 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Druck der Stütze gegen den Köcher
+
+#### Druck der Stütze gegen den Köcher – Volle Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{180\,\mathrm{kNm}}{500\,\mathrm{mm}} + \frac{5}{4} \cdot 60\,\mathrm{kN} = 615\,\mathrm{kN}
+$$
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was im Verguss drücken darf: der Beton des Köchers oder der Verguss** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was der Verguss im oberen Drittel trägt** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+H_{Rd} = b \cdot \frac{t}{3} \cdot f_{Rd} = 400\,\mathrm{mm} \cdot \frac{500\,\mathrm{mm}}{3} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 800\,\mathrm{kN}
+$$
+
+**Obere Kraft gegen Widerstand des Vergusses**
+
+$$
+H_o = 615\,\mathrm{kN} \quad \le \quad H_{Rd} = 800\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ho,\text{Volle Last}} = \frac{H_{Rd}}{H_o} = \frac{800\,\mathrm{kN}}{615\,\mathrm{kN}} = 1.30 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Ringe oben im Köcher
+
+#### Ringe oben im Köcher – Volle Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{180\,\mathrm{kNm}}{500\,\mathrm{mm}} + \frac{5}{4} \cdot 60\,\mathrm{kN} = 615\,\mathrm{kN}
+$$
+
+**Querschnitt der Ringe, je ein Schenkel in jeder Längswand**
+
+$$
+A_s = 2 \cdot n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 2 \cdot 5 \cdot \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} = 1131\,\mathrm{mm}^{2}
+$$
+
+**Was die Ringe halten**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd} = 1131\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 491.7\,\mathrm{kN}
+$$
+
+**Kraft gegen Widerstand der Ringe**
+
+$$
+H_o = 615\,\mathrm{kN} \quad > \quad H_{s,Rd} = 491.7\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ro,\text{Volle Last}} = \frac{H_{s,Rd}}{H_o} = \frac{491.7\,\mathrm{kN}}{615\,\mathrm{kN}} = 0.80 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Ringe unten im Köcher
+
+#### Ringe unten im Köcher – Volle Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{180\,\mathrm{kNm}}{500\,\mathrm{mm}} + \frac{5}{4} \cdot 60\,\mathrm{kN} = 615\,\mathrm{kN}
+$$
+
+**So stark drückt die Stütze unten auf der anderen Seite** *(nach Vorgabe)*
+
+$$
+H_u = H_o - V_{Ed} = 615\,\mathrm{kN} - 60\,\mathrm{kN} = 555\,\mathrm{kN}
+$$
+
+**Querschnitt der Ringe, je ein Schenkel in jeder Längswand**
+
+$$
+A_s = 2 \cdot n_u \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 2 \cdot 2 \cdot \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} = 452\,\mathrm{mm}^{2}
+$$
+
+**Was die Ringe halten**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd} = 452\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 196.7\,\mathrm{kN}
+$$
+
+**Kraft gegen Widerstand der Ringe**
+
+$$
+H_u = 555\,\mathrm{kN} \quad > \quad H_{s,Rd} = 196.7\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Ru,\text{Volle Last}} = \frac{H_{s,Rd}}{H_u} = \frac{196.7\,\mathrm{kN}}{555\,\mathrm{kN}} = 0.35 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Biegung der Querwand
+
+#### Biegung der Querwand – Volle Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{180\,\mathrm{kNm}}{500\,\mathrm{mm}} + \frac{5}{4} \cdot 60\,\mathrm{kN} = 615\,\mathrm{kN}
+$$
+
+**Breite des Köchers quer zur Querkraft, aussen**
+
+$$
+b_0 = b + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 150\,\mathrm{mm}\right) = 850\,\mathrm{mm}
+$$
+
+**Moment in der Mitte der Querwand; die Last verteilt sich auf die Breite des Lochs** *(nach Vorgabe)*
+
+$$
+M_{w,Ed} = \frac{H_o \cdot b_0}{8} = \frac{615\,\mathrm{kN} \cdot 850\,\mathrm{mm}}{8} = 65.3\,\mathrm{kNm}
+$$
+
+**Querschnitt der Ringe aussen in der Querwand**
+
+$$
+A_s = n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 5 \cdot \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} = 565\,\mathrm{mm}^{2}
+$$
+
+**Von innen bis zu den Ringen**
+
+$$
+d = d_w - c - \frac{\varnothing_r}{2} = 150\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{12\,\mathrm{mm}}{2} = 109\,\mathrm{mm}
+$$
+
+**Gedrückte Dicke der Querwand innen**
+
+$$
+x = \frac{A_s \cdot f_{yd}}{\frac{t}{3} \cdot f_{cd}} = \frac{565\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{\frac{500\,\mathrm{mm}}{3} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 73.8\,\mathrm{mm}
+$$
+
+**Was die Querwand hält**
+
+$$
+\begin{aligned}
+  M_{w,Rd} &= A_s \cdot f_{yd} \cdot \left(d - \frac{x}{2}\right) \\
+  &= 565\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(109\,\mathrm{mm} - \frac{73.8\,\mathrm{mm}}{2}\right) \\
+  &= 17.7\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Moment gegen Widerstand der Querwand**
+
+$$
+M_{w,Ed} = 65.3\,\mathrm{kNm} \quad > \quad M_{w,Rd} = 17.7\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Mw,\text{Volle Last}} = \frac{M_{w,Rd}}{M_{w,Ed}} = \frac{17.7\,\mathrm{kNm}}{65.3\,\mathrm{kNm}} = 0.27 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Strebe in den Längswänden
+
+#### Strebe in den Längswänden – Volle Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{180\,\mathrm{kNm}}{500\,\mathrm{mm}} + \frac{5}{4} \cdot 60\,\mathrm{kN} = 615\,\mathrm{kN}
+$$
+
+**Länge des Köchers in der Richtung der Querkraft, aussen**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 150\,\mathrm{mm}\right) = 850\,\mathrm{mm}
+$$
+
+**So steil steht die Strebe in den Längswänden** *(nach Vorgabe)*
+
+$$
+\tan\alpha = \frac{\frac{2}{3} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{2}{3} \cdot 500\,\mathrm{mm}}{0.85 \cdot 850\,\mathrm{mm} - \frac{150\,\mathrm{mm}}{2}} = 0.515
+$$
+
+**Winkel der Strebe gegen die Waagrechte**
+
+$$
+\alpha = \arctan\left[\tan\alpha\right] = \arctan\left[0.515\right] = 27.2{}^{\circ}
+$$
+
+**Druck in der Strebe**
+
+$$
+D_{Ed} = \frac{H_o}{\cos \alpha} = \frac{615\,\mathrm{kN}}{\cos 27.2{}^{\circ}} = 691.7\,\mathrm{kN}
+$$
+
+**Festigkeit der Strebe: Bewehrung quert sie schief** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Was sie in beiden Wänden zusammen trägt** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+\begin{aligned}
+  D_{Rd} &= 2 \cdot d_w \cdot \frac{t}{3} \cdot \cos \alpha \cdot f_{c,S} \\
+  &= 2 \cdot 150\,\mathrm{mm} \cdot \frac{500\,\mathrm{mm}}{3} \cdot \cos 27.2{}^{\circ} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 489\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Druck gegen Widerstand der Strebe**
+
+$$
+D_{Ed} = 691.7\,\mathrm{kN} \quad > \quad D_{Rd} = 489\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Dk,\text{Volle Last}} = \frac{D_{Rd}}{D_{Ed}} = \frac{489\,\mathrm{kN}}{691.7\,\mathrm{kN}} = 0.71 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
+### Senkrechte Stäbe des Köchers
+
+#### Senkrechte Stäbe des Köchers – Volle Last
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{180\,\mathrm{kNm}}{500\,\mathrm{mm}} + \frac{5}{4} \cdot 60\,\mathrm{kN} = 615\,\mathrm{kN}
+$$
+
+**Länge des Köchers in der Richtung der Querkraft, aussen**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 150\,\mathrm{mm}\right) = 850\,\mathrm{mm}
+$$
+
+**So steil steht die Strebe in den Längswänden** *(nach Vorgabe)*
+
+$$
+\tan\alpha = \frac{\frac{2}{3} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{2}{3} \cdot 500\,\mathrm{mm}}{0.85 \cdot 850\,\mathrm{mm} - \frac{150\,\mathrm{mm}}{2}} = 0.515
+$$
+
+**Zug in den senkrechten Stäben** *(nach Vorgabe)*
+
+$$
+Z_v = H_o \cdot \tan\alpha = 615\,\mathrm{kN} \cdot 0.515 = 316.6\,\mathrm{kN}
+$$
+
+**Querschnitt der senkrechten Stäbe auf einer Seite**
+
+$$
+A_s = n_v \cdot \frac{\pi \cdot \left(\varnothing_v\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(12\,\mathrm{mm}\right)^{2}}{4} = 452\,\mathrm{mm}^{2}
+$$
+
+**Was die Stäbe halten**
+
+$$
+Z_{Rd} = A_s \cdot f_{yd} = 452\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 196.7\,\mathrm{kN}
+$$
+
+**Zug gegen Widerstand der Stäbe**
+
+$$
+Z_v = 316.6\,\mathrm{kN} \quad > \quad Z_{Rd} = 196.7\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Zv,\text{Volle Last}} = \frac{Z_{Rd}}{Z_v} = \frac{196.7\,\mathrm{kN}}{316.6\,\mathrm{kN}} = 0.62 \quad \Rightarrow \quad \text{NICHT erfüllt}
+$$
+
 ### Mauerwerk: Wand aus Kalksandstein
 
 **Dicke der Wand**
@@ -114898,6 +116696,178 @@ $$
 \eta_{c} = \left(\left(\beta_N\right)^{1.5} + \left(\beta_V\right)^{1.5}\right)^{2/3}
 $$
 
+### Tiefe der Stütze im Köcher
+
+**Ausmitte der Last, bezogen auf die Höhe der Stütze** *(nach Vorgabe)*
+
+$$
+\epsilon = \frac{M_{Ed}}{N_{Ed} \cdot h}
+$$
+
+**So vielmal die Höhe der Stütze** *(nach Vorgabe)*
+
+$$
+k_t = \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{\epsilon - 0.15}{2 - 0.15}\right];\ 2\right]
+$$
+
+**So tief soll sie mindestens stecken** *(nach Vorgabe)*
+
+$$
+t_{min} = \max\left[k_t \cdot h;\ 500\,\mathrm{mm}\right]
+$$
+
+**Ausmitte der Last, bezogen auf die Höhe der Stütze** *(nach Vorgabe)*
+
+$$
+\epsilon = 0
+$$
+
+**So vielmal die Höhe der Stütze** *(nach Vorgabe)*
+
+$$
+k_t = 2
+$$
+
+**So vielmal die Höhe der Stütze, bei glatter Schalung 40 % mehr** *(nach Vorgabe)*
+
+$$
+k_t = 1.4 \cdot \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{\epsilon - 0.15}{2 - 0.15}\right];\ 2\right]
+$$
+
+### Druck unter dem Fuss der Stütze
+
+**Was der Verguss unter der Stütze trägt** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+N_{Rd} = h \cdot b \cdot f_{Rd}
+$$
+
+### Druck der Stütze gegen den Köcher
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{6}{5} \cdot \frac{M_{Ed}}{t} + \frac{6}{5} \cdot V_{Ed}
+$$
+
+**Was der Verguss im oberen Drittel trägt** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+H_{Rd} = b \cdot \frac{t}{3} \cdot f_{Rd}
+$$
+
+**So stark drückt die Stütze oben gegen den Köcher** *(nach Vorgabe)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed}
+$$
+
+### Ringe oben im Köcher
+
+**Querschnitt der Ringe, je ein Schenkel in jeder Längswand**
+
+$$
+A_s = 2 \cdot n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4}
+$$
+
+**Was die Ringe halten**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd}
+$$
+
+### Ringe unten im Köcher
+
+**So stark drückt die Stütze unten auf der anderen Seite** *(nach Vorgabe)*
+
+$$
+H_u = H_o - V_{Ed}
+$$
+
+### Biegung der Querwand
+
+**Breite des Köchers quer zur Querkraft, aussen**
+
+$$
+b_0 = b + 2 \cdot \left(t_m + d_w\right)
+$$
+
+**Moment in der Mitte der Querwand; die Last verteilt sich auf die Breite des Lochs** *(nach Vorgabe)*
+
+$$
+M_{w,Ed} = \frac{H_o \cdot b_0}{8}
+$$
+
+**Von innen bis zu den Ringen**
+
+$$
+d = d_w - c - \frac{\varnothing_r}{2}
+$$
+
+**Gedrückte Dicke der Querwand innen**
+
+$$
+x = \frac{A_s \cdot f_{yd}}{\frac{t}{3} \cdot f_{cd}}
+$$
+
+**Was die Querwand hält**
+
+$$
+M_{w,Rd} = A_s \cdot f_{yd} \cdot \left(d - \frac{x}{2}\right)
+$$
+
+### Strebe in den Längswänden
+
+**Länge des Köchers in der Richtung der Querkraft, aussen**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right)
+$$
+
+**So steil steht die Strebe in den Längswänden** *(nach Vorgabe)*
+
+$$
+\tan\alpha = \frac{\frac{5}{6} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}}
+$$
+
+**Winkel der Strebe gegen die Waagrechte**
+
+$$
+\alpha = \arctan\left[\tan\alpha\right]
+$$
+
+**Druck in der Strebe**
+
+$$
+D_{Ed} = \frac{H_o}{\cos \alpha}
+$$
+
+**Was sie in beiden Wänden zusammen trägt** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = 2 \cdot d_w \cdot \frac{t}{3} \cdot \cos \alpha \cdot f_{c,S}
+$$
+
+**So steil steht die Strebe in den Längswänden** *(nach Vorgabe)*
+
+$$
+\tan\alpha = \frac{\frac{2}{3} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}}
+$$
+
+### Senkrechte Stäbe des Köchers
+
+**Zug in den senkrechten Stäben** *(nach Vorgabe)*
+
+$$
+Z_v = H_o \cdot \tan\alpha
+$$
+
+**Was die Stäbe halten**
+
+$$
+Z_{Rd} = A_s \cdot f_{yd}
+$$
+
 ### Mauerwerk
 
 Unter der Normalkraft biegt sich eine Wand aus, und die Ausmitte wächst. Der Pfeiler hält, solange er sich im Gleichgewicht verformen kann, ohne dass die Ausmitte irgendwo die Grenze der Figur 4 überschreitet. Die grösste Normalkraft, bei der das gerade noch gilt, ist k\_N · l\_w · t\_w · f\_xd.
@@ -120319,6 +122289,79 @@ $$
 
 > **Warnung:** Kehlnaht – Volle Last: nicht erfüllt. Am äussersten Punkt der Naht.
 
+### Köcher mit rauen Flächen
+
+**Angaben zur Verbindung**
+
+$$
+h = 400\,\mathrm{mm} \qquad b = 400\,\mathrm{mm} \qquad t = 750\,\mathrm{mm} \qquad d_w = 250\,\mathrm{mm} \qquad t_m = 75\,\mathrm{mm} \qquad n_o = 4 \qquad \varnothing_r = 14\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ | $H_o\ [\mathrm{kN}]$ | $H_u\ [\mathrm{kN}]$ | $Z_v\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | $30.0$ | $150.0$ | $276.0$ | $246.0$ | $224.8$ |
+| Nur Druck | $100.0$ | $0.0$ | $120.0$ | $20.0$ | $97.7$ |
+| Wind ohne Last | $20.0$ | $60.0$ | $120.0$ | $100.0$ | $97.7$ |
+| Wind hebt ab | $20.0$ | $60.0$ | $120.0$ | $100.0$ | $97.7$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Tiefe der Stütze im Köcher | Wind ohne Last | $t = 750\,\mathrm{mm}$ | $t_{min} = 800\,\mathrm{mm}$ | $0.94$ |
+| Druck unter dem Fuss der Stütze | Wind hebt ab | – | – | – |
+| Druck der Stütze gegen den Köcher | Volle Last | $H_{Rd} = 1200.0\,\mathrm{kN}$ | $H_o = 276.0\,\mathrm{kN}$ | $4.35$ |
+| Ringe oben im Köcher | Volle Last | $H_{s,Rd} = 535.4\,\mathrm{kN}$ | $H_o = 276.0\,\mathrm{kN}$ | $1.94$ |
+| Ringe unten im Köcher | Volle Last | – | – | – |
+| Biegung der Querwand | Volle Last | $M_{w,Rd} = 48.5\,\mathrm{kNm}$ | $M_{w,Ed} = 36.2\,\mathrm{kNm}$ | $1.34$ |
+| Strebe in den Längswänden | Volle Last | $D_{Rd} = 1066.2\,\mathrm{kN}$ | $D_{Ed} = 355.9\,\mathrm{kN}$ | $3.00$ |
+| Senkrechte Stäbe des Köchers | Volle Last | $Z_{Rd} = 401.6\,\mathrm{kN}$ | $Z_v = 224.8\,\mathrm{kN}$ | $1.79$ |
+
+> **Hinweis:** Druck unter dem Fuss der Stütze – Wind hebt ab: Die Stütze zieht nach oben: wie der Verguss sie hält, ist hier nicht geprüft.
+
+> **Hinweis:** Ringe unten im Köcher – Volle Last: Bei rauer Schalung geht die untere Kraft in die Fundamentplatte: hier braucht es keine Ringe.
+
+> **Warnung:** Tiefe der Stütze im Köcher – Wind ohne Last: nicht erfüllt.
+
+### Zu knapper Köcher
+
+**Angaben zur Verbindung**
+
+$$
+h = 400\,\mathrm{mm} \qquad b = 400\,\mathrm{mm} \qquad t = 500\,\mathrm{mm} \qquad d_w = 150\,\mathrm{mm} \qquad t_m = 75\,\mathrm{mm} \qquad n_o = 5 \qquad \varnothing_r = 12\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ | $H_o\ [\mathrm{kN}]$ | $H_u\ [\mathrm{kN}]$ | $Z_v\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | $60.0$ | $180.0$ | $615.0$ | $555.0$ | $316.6$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Tiefe der Stütze im Köcher | Volle Last | $t = 500\,\mathrm{mm}$ | $t_{min} = 1044\,\mathrm{mm}$ | $0.48$ |
+| Druck unter dem Fuss der Stütze | Volle Last | $N_{Rd} = 1920.0\,\mathrm{kN}$ | $N_{Ed} = 300.0\,\mathrm{kN}$ | $6.40$ |
+| Druck der Stütze gegen den Köcher | Volle Last | $H_{Rd} = 800.0\,\mathrm{kN}$ | $H_o = 615.0\,\mathrm{kN}$ | $1.30$ |
+| Ringe oben im Köcher | Volle Last | $H_{s,Rd} = 491.7\,\mathrm{kN}$ | $H_o = 615.0\,\mathrm{kN}$ | $0.80$ |
+| Ringe unten im Köcher | Volle Last | $H_{s,Rd} = 196.7\,\mathrm{kN}$ | $H_u = 555.0\,\mathrm{kN}$ | $0.35$ |
+| Biegung der Querwand | Volle Last | $M_{w,Rd} = 17.7\,\mathrm{kNm}$ | $M_{w,Ed} = 65.3\,\mathrm{kNm}$ | $0.27$ |
+| Strebe in den Längswänden | Volle Last | $D_{Rd} = 489.0\,\mathrm{kN}$ | $D_{Ed} = 691.7\,\mathrm{kN}$ | $0.71$ |
+| Senkrechte Stäbe des Köchers | Volle Last | $Z_{Rd} = 196.7\,\mathrm{kN}$ | $Z_v = 316.6\,\mathrm{kN}$ | $0.62$ |
+
+> **Hinweis:** Die Ringe liegen dicht: zwischen ihnen sind 14 mm frei, es sollen mindestens 20 mm sein (SIA 262:2025, 5.2.3.2).
+
+> **Warnung:** Tiefe der Stütze im Köcher – Volle Last: nicht erfüllt.
+
+> **Warnung:** Ringe oben im Köcher – Volle Last: nicht erfüllt.
+
+> **Warnung:** Ringe unten im Köcher – Volle Last: nicht erfüllt.
+
+> **Warnung:** Biegung der Querwand – Volle Last: nicht erfüllt.
+
+> **Warnung:** Strebe in den Längswänden – Volle Last: nicht erfüllt.
+
+> **Warnung:** Senkrechte Stäbe des Köchers – Volle Last: nicht erfüllt.
+
 ### Wand aus Kalksandstein
 
 **Angaben zur Wand**
@@ -121980,6 +124023,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 > **Warnung:** Verbindung 'Zugband endet in den Bügeln': Das Zugband endet in der Aufhängung: l\_S muss mehr als 230 mm sein → nichts zu rechnen.
 
 > **Warnung:** Verbindung 'Bolzen durch die Wand': Die Bolzen reichen durch den Beton: d\_W muss mehr als 170 mm sein → nichts zu rechnen.
+
+> **Warnung:** Verbindung 'Zu dünne Wände': Die Wand ist zu dünn für ihre Stäbe: d\_w muss mindestens 112 mm sein → nichts zu rechnen.
 
 > **Warnung:** Setzung 'Ohne Schicht': noch keine Schicht – unter «Schichten» eine anlegen → kein Nachweis.
 
@@ -125079,6 +127124,64 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Schrauben übereinander, je Seite des Stegs | $n_1$ | $3$ |  | Vorgabe |
 | Dicke der Stirnplatte | $t$ | $10$ | mm | Vorgabe |
 | Abstand der beiden Spalten, quer zum Steg | $w$ | $110$ | mm | Vorgabe |
+| Durchmesser der Ringe | $\varnothing_r$ | $14$ | mm | Vorgabe |
+| Durchmesser der senkrechten Stäbe | $\varnothing_v$ | $14$ | mm | Vorgabe |
+| Breite der Stütze, quer zur Querkraft | $b$ | $400$ | mm | Vorgabe |
+| Überdeckung der Ringe, aussen und oben | $c$ | $35$ | mm | Vorgabe |
+| Dicke der Wände des Köchers | $d_w$ | $250$ | mm | Vorgabe |
+| Druckfestigkeit des Mörtels, charakteristisch | $f_{ck,m}$ | $30$ | N/mm² | Vorgabe |
+| Höhe der Stütze, in der Richtung der Querkraft | $h$ | $400$ | mm | Vorgabe |
+| Liegende Ringe im oberen Drittel | $n_o$ | $4$ |  | Vorgabe |
+| Senkrechte Stäbe des Köchers auf der gezogenen Seite | $n_v$ | $6$ |  | Vorgabe |
+| Erfüllungsgrad Druck unter dem Fuss der Stütze – Nur Druck | $\alpha_{Nk,\text{Nur Druck}}$ | $1.60$ |  | berechnet |
+| Erfüllungsgrad Druck unter dem Fuss der Stütze – Volle Last | $\alpha_{Nk,\text{Volle Last}}$ | $3.20$ |  | berechnet |
+| Erfüllungsgrad Druck unter dem Fuss der Stütze – Wind hebt ab | $\alpha_{Nk,\text{Wind hebt ab}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Biegung der Querwand – Nur Druck | $\alpha_{Mw,\text{Nur Druck}}$ | $3.08$ |  | berechnet |
+| Erfüllungsgrad Biegung der Querwand – Volle Last | $\alpha_{Mw,\text{Volle Last}}$ | $1.34$ |  | berechnet |
+| Erfüllungsgrad Biegung der Querwand – Wind hebt ab | $\alpha_{Mw,\text{Wind hebt ab}}$ | $3.08$ |  | berechnet |
+| Erfüllungsgrad Biegung der Querwand – Wind ohne Last | $\alpha_{Mw,\text{Wind ohne Last}}$ | $3.08$ |  | berechnet |
+| Erfüllungsgrad Ringe oben im Köcher – Nur Druck | $\alpha_{Ro,\text{Nur Druck}}$ | $4.46$ |  | berechnet |
+| Erfüllungsgrad Ringe oben im Köcher – Volle Last | $\alpha_{Ro,\text{Volle Last}}$ | $1.94$ |  | berechnet |
+| Erfüllungsgrad Ringe oben im Köcher – Wind hebt ab | $\alpha_{Ro,\text{Wind hebt ab}}$ | $4.46$ |  | berechnet |
+| Erfüllungsgrad Ringe oben im Köcher – Wind ohne Last | $\alpha_{Ro,\text{Wind ohne Last}}$ | $4.46$ |  | berechnet |
+| Erfüllungsgrad Senkrechte Stäbe des Köchers – Nur Druck | $\alpha_{Zv,\text{Nur Druck}}$ | $4.11$ |  | berechnet |
+| Erfüllungsgrad Senkrechte Stäbe des Köchers – Volle Last | $\alpha_{Zv,\text{Volle Last}}$ | $1.79$ |  | berechnet |
+| Erfüllungsgrad Senkrechte Stäbe des Köchers – Wind hebt ab | $\alpha_{Zv,\text{Wind hebt ab}}$ | $4.11$ |  | berechnet |
+| Erfüllungsgrad Senkrechte Stäbe des Köchers – Wind ohne Last | $\alpha_{Zv,\text{Wind ohne Last}}$ | $4.11$ |  | berechnet |
+| Erfüllungsgrad Strebe in den Längswänden – Nur Druck | $\alpha_{Dk,\text{Nur Druck}}$ | $6.89$ |  | berechnet |
+| Erfüllungsgrad Strebe in den Längswänden – Volle Last | $\alpha_{Dk,\text{Volle Last}}$ | $3.00$ |  | berechnet |
+| Erfüllungsgrad Strebe in den Längswänden – Wind hebt ab | $\alpha_{Dk,\text{Wind hebt ab}}$ | $6.89$ |  | berechnet |
+| Erfüllungsgrad Strebe in den Längswänden – Wind ohne Last | $\alpha_{Dk,\text{Wind ohne Last}}$ | $6.89$ |  | berechnet |
+| Erfüllungsgrad Tiefe der Stütze im Köcher – Nur Druck | $\alpha_{t,\text{Nur Druck}}$ | $1.25$ |  | berechnet |
+| Erfüllungsgrad Tiefe der Stütze im Köcher – Volle Last | $\alpha_{t,\text{Volle Last}}$ | $1.15$ |  | berechnet |
+| Erfüllungsgrad Tiefe der Stütze im Köcher – Wind hebt ab | $\alpha_{t,\text{Wind hebt ab}}$ | $0.94$ |  | berechnet |
+| Erfüllungsgrad Tiefe der Stütze im Köcher – Wind ohne Last | $\alpha_{t,\text{Wind ohne Last}}$ | $0.94$ |  | berechnet |
+| Erfüllungsgrad Druck der Stütze gegen den Köcher – Nur Druck | $\alpha_{Ho,\text{Nur Druck}}$ | $10.00$ |  | berechnet |
+| Erfüllungsgrad Druck der Stütze gegen den Köcher – Volle Last | $\alpha_{Ho,\text{Volle Last}}$ | $4.35$ |  | berechnet |
+| Erfüllungsgrad Druck der Stütze gegen den Köcher – Wind hebt ab | $\alpha_{Ho,\text{Wind hebt ab}}$ | $10.00$ |  | berechnet |
+| Erfüllungsgrad Druck der Stütze gegen den Köcher – Wind ohne Last | $\alpha_{Ho,\text{Wind ohne Last}}$ | $10.00$ |  | berechnet |
+| Wie tief die Stütze im Köcher steckt | $t$ | $750$ | mm | Vorgabe |
+| Dicke der Mörtelfuge | $t_m$ | $75$ | mm | Vorgabe |
+| Durchmesser der Ringe | $\varnothing_r$ | $12$ | mm | Vorgabe |
+| Durchmesser der senkrechten Stäbe | $\varnothing_v$ | $12$ | mm | Vorgabe |
+| Breite der Stütze, quer zur Querkraft | $b$ | $400$ | mm | Vorgabe |
+| Überdeckung der Ringe, aussen und oben | $c$ | $35$ | mm | Vorgabe |
+| Dicke der Wände des Köchers | $d_w$ | $150$ | mm | Vorgabe |
+| Druckfestigkeit des Mörtels, charakteristisch | $f_{ck,m}$ | $30$ | N/mm² | Vorgabe |
+| Höhe der Stütze, in der Richtung der Querkraft | $h$ | $400$ | mm | Vorgabe |
+| Liegende Ringe im oberen Drittel | $n_o$ | $5$ |  | Vorgabe |
+| Liegende Ringe im unteren Drittel | $n_u$ | $2$ |  | Vorgabe |
+| Senkrechte Stäbe des Köchers auf der gezogenen Seite | $n_v$ | $4$ |  | Vorgabe |
+| Erfüllungsgrad Druck unter dem Fuss der Stütze – Volle Last | $\alpha_{Nk,\text{Volle Last}}$ | $6.40$ |  | berechnet |
+| Erfüllungsgrad Biegung der Querwand – Volle Last | $\alpha_{Mw,\text{Volle Last}}$ | $0.27$ |  | berechnet |
+| Erfüllungsgrad Ringe oben im Köcher – Volle Last | $\alpha_{Ro,\text{Volle Last}}$ | $0.80$ |  | berechnet |
+| Erfüllungsgrad Ringe unten im Köcher – Volle Last | $\alpha_{Ru,\text{Volle Last}}$ | $0.35$ |  | berechnet |
+| Erfüllungsgrad Senkrechte Stäbe des Köchers – Volle Last | $\alpha_{Zv,\text{Volle Last}}$ | $0.62$ |  | berechnet |
+| Erfüllungsgrad Strebe in den Längswänden – Volle Last | $\alpha_{Dk,\text{Volle Last}}$ | $0.71$ |  | berechnet |
+| Erfüllungsgrad Tiefe der Stütze im Köcher – Volle Last | $\alpha_{t,\text{Volle Last}}$ | $0.48$ |  | berechnet |
+| Erfüllungsgrad Druck der Stütze gegen den Köcher – Volle Last | $\alpha_{Ho,\text{Volle Last}}$ | $1.30$ |  | berechnet |
+| Wie tief die Stütze im Köcher steckt | $t$ | $500$ | mm | Vorgabe |
+| Dicke der Mörtelfuge | $t_m$ | $75$ | mm | Vorgabe |
 | Randabstand im Winkel oben und unten | $e_1$ | $40$ | mm | Vorgabe |
 | Spalt zwischen dem Träger und dem tragenden Bauteil | $g$ | $10$ | mm | Vorgabe |
 | Tiefe der Ausklinkung oben, ab der Oberkante des Trägers | $h_o$ | $40$ | mm | Vorgabe |

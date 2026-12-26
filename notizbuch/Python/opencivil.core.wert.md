@@ -1,5 +1,5 @@
 ---
-erzeugt: f8f96ce943c1
+erzeugt: 5f8077492fd0
 art: modul
 tags: [modul]
 ---
@@ -437,6 +437,7 @@ def beschreibung(self) -> str
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_knoten]]
+- [[opencivil.verbindungen.nachweise_koecher]]
 - [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.nachweise_stabwerk]]
 - [[opencivil.verbindungen.nachweise_stoss]]

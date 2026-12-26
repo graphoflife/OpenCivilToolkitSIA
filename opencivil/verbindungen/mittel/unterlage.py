@@ -88,7 +88,7 @@ def tragfaehig_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, f: float,
         vorlage = r"\min\left[@k \cdot @f;\ 0.6 \cdot @m\right]"
         if fl.k_c > 1.0:
             p.annahme(querzug)
-    zahlen["m"] = _moertel_schreiben(p, w, e)
+    zahlen["m"] = moertel_schreiben(p, w, e)
     p.formel(w.spannung("f_Rd", "f_{Rd}", f, stellen=2), vorlage, zahlen,
              titel=(T("Was unter der Platte drücken darf: Beton oder Mörtel") if fl is not None else
                     T("Was unter dem Holz drücken darf: Beton oder Mörtel")),
@@ -96,7 +96,7 @@ def tragfaehig_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, f: float,
                                               "Druckfestigkeit unter einer Schwelle"))
 
 
-def _moertel_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben) -> Wert:
+def moertel_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben) -> Wert:
     zahlen = {k: e[n] for k, n in (("f", "f_ckm"), ("t", "eta_t_beton"), ("g", "gamma_c_beton"))}
     f_cdm = w.spannung("f_cdm", "f_{cd,m}", moertelfestigkeit(e), stellen=2)
     p.formel(f_cdm, r"\min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{@f}\right)^{1/3};\ "

@@ -35,7 +35,8 @@ def verbindungen(p: Projekt) -> None:
     genagelten Lochbleche (:func:`_lochbleche`), die Stützenfüsse
     (:func:`_stuetzenfuesse`), die eingespannten (:func:`_einspannungen`), die
     Träger auf Beton (:func:`_stahlauflager`), die Konsolen (:func:`_konsolen`), die
-    ausgeklinkten Auflager (:func:`_betonauflager`) und die Ankerplatten (:func:`_ankerplatten`).
+    ausgeklinkten Auflager (:func:`_betonauflager`), die Ankerplatten (:func:`_ankerplatten`)
+    und die Köcher (:func:`_koecher`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -94,6 +95,7 @@ def verbindungen(p: Projekt) -> None:
     _konsolen(p)
     _betonauflager(p)
     _ankerplatten(p)
+    _koecher(p)
 
 
 def _stirnplatten(p: Projekt) -> None:
@@ -698,3 +700,21 @@ def _ankerplatten(p: Projekt) -> None:
         "e": 500.0, "t_P": 10.0}).kombination(T("Volle Last"), V=150.0)
     p.verbindung(T("Bolzen durch die Wand"), art="ankerplatte", ankerplatte={
         "d_W": 160.0}).kombination(T("Volle Last"), V=40.0)
+
+
+def _koecher(p: Projekt) -> None:
+    """
+    Einer mit rauer Schalung, unter allem, was vorkommt, auch einer Stütze, die nach oben
+    zieht. Einer, in dem die Stütze zu wenig tief steckt und die Wände zu schwach sind. Und
+    einer, in dessen Wänden die Stäbe keinen Platz haben.
+    """
+    rau = p.verbindung(T("Köcher mit rauen Flächen"), art="koecher", koecher={"schalung": "rau", "t": 750.0})
+    rau.kombination(T("Volle Last"), V=30.0, N=-600.0, M=150.0)
+    rau.kombination(T("Nur Druck"), N=-1200.0)
+    rau.kombination(T("Wind ohne Last"), V=-20.0, M=-60.0)
+    rau.kombination(T("Wind hebt ab"), V=20.0, N=40.0, M=60.0)
+    p.verbindung(T("Zu knapper Köcher"), art="koecher", koecher={
+        "t": 500.0, "d_w": 150.0, "n_o": 5, "n_u": 2, "D_r": 12.0, "n_v": 4, "D_v": 12.0}).kombination(
+        T("Volle Last"), V=60.0, N=-300.0, M=180.0)
+    p.verbindung(T("Zu dünne Wände"), art="koecher", koecher={"d_w": 100.0}).kombination(
+        T("Volle Last"), V=30.0, N=-600.0, M=150.0)

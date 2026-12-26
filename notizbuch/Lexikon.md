@@ -1,5 +1,5 @@
 ---
-erzeugt: 08e8eb92d34c
+erzeugt: 768296672a07
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,7 +17,7 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-307 Begriffe.
+308 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
@@ -165,6 +165,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 | die Knicklänge · die Knicklängen | buckling length · buckling lengths ? | la longueur de flambage · les longueurs de flambage ? | la lunghezza di libera inflessione · le lunghezze di libera inflessione |
 | der Knoten · die Knoten | node · nodes ? | le nœud · les nœuds | il nodo · i nodi ? |
 | das Knotenblech · die Knotenbleche | gusset plate · gusset plates ? | le gousset · les goussets ? | il fazzoletto · i fazzoletti ? |
+| der Köcher · die Köcher | socket · sockets ? | l’encuvement · les encuvements ? | il bicchiere · i bicchieri ? |
 | die Kohäsion · die Kohäsionen | cohesion ? | la cohésion · les cohésion ? | la coesione · le coesione ? |
 | die Konsole · die Konsolen | corbel · corbels ? | la console courte · les consoles courtes ? | la mensola · le mensole ? |
 | der Kragarm · die Kragarme | cantilever · cantilevers | le porte-à-faux · les porte-à-faux ? | lo sbalzo · gli sbalzi ? |
@@ -651,6 +652,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Knotenblech**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Knotenblech**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Knotenblech**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «piastra di nodo»
+- **Köcher**, English: nicht nachgeschlagen; auch «pocket foundation»
+- **Köcher**, Français: nicht nachgeschlagen
+- **Köcher**, Italiano: nicht nachgeschlagen; das ganze Fundament heisst «plinto a bicchiere»
 - **Kohäsion**, English: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Kohäsion**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Kohäsion**, Italiano: nur aus Auszügen einer Suche belegt
@@ -1114,7 +1118,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
 - Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Giebel (en), Giebel (fr), Giebel (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)
-- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Ankerplatte (en), Ankerplatte (fr), Ankerplatte (it), Ausklinkung (en), Ausklinkung (fr), Ausklinkung (it), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Konsole (en), Konsole (fr), Konsole (it), Lagerplatte (en), Lagerplatte (fr), Lagerplatte (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rahmenknoten (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubfeld (en), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stegblech (en), Steife (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Stützenstoss (en), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Trägerstoss (en), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it), Zugband (en), Zugband (fr), Zugband (it)
+- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Ankerplatte (en), Ankerplatte (fr), Ankerplatte (it), Ausklinkung (en), Ausklinkung (fr), Ausklinkung (it), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Köcher (en), Köcher (fr), Köcher (it), Konsole (en), Konsole (fr), Konsole (it), Lagerplatte (en), Lagerplatte (fr), Lagerplatte (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rahmenknoten (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubfeld (en), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stegblech (en), Steife (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Stützenstoss (en), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Trägerstoss (en), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it), Zugband (en), Zugband (fr), Zugband (it)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990 1.5.1.1): Bauwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990; SIA 260 en: Basis of structural design): Tragwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 5.6.4): Fachwerkmodell (en)

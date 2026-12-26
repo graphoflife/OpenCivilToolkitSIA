@@ -1110,7 +1110,7 @@ Schlitzblech mit Stabdübeln, die Bleche aussen mit Bolzen und die genagelten
 Lochbleche (Stahl–Holz), den
 Laschenstoss, die genagelten Laschen, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
 Trägerauflager, den Versatz, den Nebenträger mit schrägen Schrauben, den Balkenschuh und die Winkelverbinder (Holz–Holz), den Stützenfuss, gelenkig und eingespannt,
-den Träger auf Beton und die Ankerplatte (Stahl–Beton), die Holzstütze und die Schwelle auf Beton (Holz–Beton), die Betonierfuge, den Bewehrungsanschluss, die kurze Konsole und das ausgeklinkte Auflager (Beton–Beton).
+den Träger auf Beton und die Ankerplatte (Stahl–Beton), die Holzstütze und die Schwelle auf Beton (Holz–Beton), die Betonierfuge, den Bewehrungsanschluss, die kurze Konsole, das ausgeklinkte Auflager und den Köcher (Beton–Beton).
 Beim Wechsel behält jede Art ihre eigenen Masse. Unter «Diagramme» steht jede auch in 3D: ziehen dreht
 sie, und «Durchsichtig» zeigt, was im Holz oder Beton steckt. Was eine Verbindung nicht prüft, steht unter dem Bild; wofür die Norm keine Formel
 gibt, bleibt offen und zählt nicht als erfüllt. Die Kräfte gibt man von Hand
@@ -1274,6 +1274,13 @@ SIA 263:2013 und SIA 264:2014; dazu der Beton: der Kegel, den die Bolzen
 herausreissen, der Kopf, der sich durchzieht, der Ausbruch nach hinten und an den
 Kanten. Für diese vier gibt keine Norm des SIA eine Formel; sie folgen der
 SN EN 1992-4, aus zweiter Hand, und die Herleitung sagt es.
+
+Der Köcher: eine vorgefertigte Stütze steckt in einem Becher aus Beton und ist darin
+vergossen. Aus N, V und M folgt, wie stark sie oben und unten gegen die Wände drückt,
+je für glatte und für raue Flächen. Nachgewiesen sind die Tiefe, der Verguss, die
+liegenden Ringe, die Biegung der Wand davor, die Strebe in den Längswänden und die
+senkrechten Stäbe. Die Kräfte sind nach Leonhardt und Mönnig; was der Beton und der
+Stahl tragen, nach SIA 262:2025.
 
 Das ausgeklinkte Auflager nach SIA 262:2025: ein Träger liegt nur mit einer Nase
 auf, dem Stück über seiner Ausklinkung. In ihr trägt eine schräge Strebe die

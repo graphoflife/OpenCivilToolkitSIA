@@ -1,5 +1,5 @@
 ---
-erzeugt: f9e82786682f
+erzeugt: beb67996ef9f
 art: modul
 tags: [modul]
 ---
@@ -160,6 +160,8 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.knotenblech_bild]]
+- [[opencivil.verbindungen.arten.koecher]]
+- [[opencivil.verbindungen.arten.koecher_bild]]
 - [[opencivil.verbindungen.arten.konsole]]
 - [[opencivil.verbindungen.arten.konsole_bild]]
 - [[opencivil.verbindungen.arten.kreuz_bild]]

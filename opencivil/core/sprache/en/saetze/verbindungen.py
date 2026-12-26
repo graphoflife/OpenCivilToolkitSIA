@@ -5169,4 +5169,226 @@ SAETZE: Dict[str, str] = {
             "[Beton:sg] sideways there ({stelle}), and that is not checked here."),
     "Je mit dem Knappsten aus den zwei Nachweisen davor.":
         "Each with the tightest case of the two [Nachweis:pl] before.",
+    "Auf allen vier Seiten gleich; üblich sind mindestens 200 mm":
+        "The same on all four sides; at least 200 mm is usual",
+    "Ausmitte der Last, bezogen auf die Höhe der Stütze":
+        "[Ausmitte:Sg] of the [Last:sg], relative to the depth of the [Stütze:sg]",
+    (
+        "Beide Flächen sind verzahnt, etwa mit einem Wellblech geschalt: Stütze und Köcher wirken "
+        "zusammen"):
+        (
+            "Both faces are keyed, for example cast against corrugated sheet: [Stütze:sg] and "
+            "[Köcher:sg] act together"),
+    "Biegung der Querwand": "[Biegung:Sg] of the transverse [Wand:sg]",
+    "Breite der Stütze, quer zur Querkraft": "Width of the [Stütze:sg], across the [Querkraft:sg]",
+    "Breite des Köchers quer zur Querkraft, aussen":
+        "Outer width of the [Köcher:sg] across the [Querkraft:sg]",
+    "Der Beton der Stütze ist mindestens so fest wie der des Köchers.":
+        "The [Beton:sg] of the [Stütze:sg] is at least as strong as that of the [Köcher:sg].",
+    "Der Köcher von oben": "The [Köcher:sg] from above",
+    "Dicke der Wände des Köchers": "Thickness of the [Wand:pl] of the [Köcher:sg]",
+    (
+        "Die Normalkraft geht ganz durch den Fuss der Stütze. Dass sie den Köcher niederdrückt, "
+        "zählt bei seinen Stäben nicht."):
+        (
+            "The whole [Normalkraft:sg] goes through the foot of the [Stütze:sg]. That it presses "
+            "the [Köcher:sg] down does not count for its bars."),
+    "Die Querwand ist zu dünn für so viele Ringe: der Beton findet kein Gleichgewicht.":
+        (
+            "The transverse [Wand:sg] is too thin for so many hoops: the [Beton:sg] finds no "
+            "[Gleichgewicht:sg]."),
+    "Die Ringe haben in einem Drittel der Tiefe keinen Platz: t muss mehr als {ab:.0f} mm sein.":
+        "The hoops do not fit within a third of the depth: t must be more than {ab:.0f} mm.",
+    (
+        "Die Ringe liegen dicht: zwischen ihnen sind {ist:.0f} mm frei, es sollen mindestens "
+        "{ab:.0f} mm sein ({stelle})."):
+        (
+            "The hoops are close together: {ist:.0f} mm is clear between them, it should be at "
+            "least {ab:.0f} mm ({stelle})."),
+    "Die Rissbreite, das Fundament und der Baugrund.":
+        "The [Rissbreite:sg], the [Fundament:sg] and the [Baugrund:sg].",
+    (
+        "Die Stütze selbst. Im Köcher ist ihre Querkraft viel grösser als darüber: so gross wie "
+        "die Kraft, mit der sie unten gegen die Wand drückt."):
+        (
+            "The [Stütze:sg] itself. Inside the [Köcher:sg] its [Querkraft:sg] is much larger than"
+            " above: as large as the force with which it presses against the [Wand:sg] at the "
+            "bottom."),
+    "Die Stütze zieht nach oben: wie der Verguss sie hält, ist hier nicht geprüft.":
+        "The [Stütze:sg] pulls upwards: how the grout holds it is not checked here.",
+    (
+        "Die Verankerung der Ringe und der senkrechten Stäbe, und wo Stäbe abgebogen sind, der "
+        "Beton in der Biegung."):
+        (
+            "The [Verankerung:sg] of the hoops and of the vertical bars, and where bars are bent, "
+            "the [Beton:sg] inside the bend."),
+    "Die Wand ist zu dünn für ihre Stäbe: d_w muss mindestens {ab:.0f} mm sein.":
+        "The [Wand:sg] is too thin for its bars: d_w must be at least {ab:.0f} mm.",
+    "Die Zeit vor dem Verguss, wenn die Stütze nur auf Keilen steht.":
+        "The time before grouting, when the [Stütze:sg] stands on wedges only.",
+    "Druck der Stütze gegen den Köcher": "Pressure of the [Stütze:sg] against the [Köcher:sg]",
+    "Druck negativ. Je weniger Druck, desto tiefer muss sie stecken":
+        "compression negative. The less compression, the deeper it has to sit",
+    "Druck unter dem Fuss der Stütze": "Pressure under the foot of the [Stütze:sg]",
+    "Durchmesser der Ringe": "Diameter of the hoops",
+    "Durchmesser der senkrechten Stäbe": "Diameter of the vertical bars",
+    "Ein Moment quer dazu zur gleichen Zeit.":
+        "A [Moment:sg] in the other direction at the same time.",
+    (
+        "Eine Stütze {h:.0f} × {b:.0f} mm steckt {t:.0f} mm tief in einem Köcher mit glatten "
+        "Flächen und Wänden von {d_w:.0f} mm. N, V und M gelten an seinem oberen Rand."):
+        (
+            "A [Stütze:sg] {h:.0f} × {b:.0f} mm sits {t:.0f} mm deep in a [Köcher:sg] with smooth "
+            "faces and [Wand:pl] of {d_w:.0f} mm. N, V and M apply at its top [Rand:sg]."),
+    (
+        "Eine Stütze {h:.0f} × {b:.0f} mm steckt {t:.0f} mm tief in einem Köcher mit rauen Flächen"
+        " und Wänden von {d_w:.0f} mm. N, V und M gelten an seinem oberen Rand."):
+        (
+            "A [Stütze:sg] {h:.0f} × {b:.0f} mm sits {t:.0f} mm deep in a [Köcher:sg] with keyed "
+            "faces and [Wand:pl] of {d_w:.0f} mm. N, V and M apply at its top [Rand:sg]."),
+    (
+        "Eine vorgefertigte Stütze steckt in einem Becher aus Beton auf dem Fundament und ist "
+        "darin vergossen: eingespannt"):
+        (
+            "A precast [Stütze:sg] sits in a cup of [Beton:sg] on the [Fundament:sg] and is "
+            "grouted into it: fixed at its base"),
+    "Gedrückte Dicke der Querwand innen":
+        "Compressed thickness on the inside of the transverse [Wand:sg]",
+    "Geschlossen, aussen in den Wänden; innere zählen nicht":
+        "Closed, near the outer faces of the [Wand:pl]; inner ones do not count",
+    "Höhe der Stütze": "Depth of the [Stütze:sg]",
+    "Höhe der Stütze, in der Richtung der Querkraft":
+        "Depth of the [Stütze:sg], in the direction of the [Querkraft:sg]",
+    "Im Zweifel: der Verguss gibt nur Druck weiter, oben und unten braucht es Ringe":
+        (
+            "If in doubt: the grout passes on compression only, and hoops are needed at the top "
+            "and at the bottom"),
+    "In der Richtung von V": "In the direction of V",
+    "Quer zu V": "Across V",
+    "Keine Normalkraft drückt die Stütze in den Köcher: es braucht die grösste Tiefe.":
+        (
+            "No [Normalkraft:sg] presses the [Stütze:sg] into the [Köcher:sg]: the largest depth "
+            "is needed."),
+    "Kraft gegen Widerstand der Ringe": "Force against [Widerstand:sg] of the hoops",
+    "Köcher und Verguss": "[Köcher:Sg] and grout",
+    "Liegende Ringe": "Horizontal hoops",
+    "Liegende Ringe im oberen Drittel": "Horizontal hoops in the top third",
+    "Liegende Ringe im unteren Drittel": "Horizontal hoops in the bottom third",
+    "Länge des Köchers in der Richtung der Querkraft, aussen":
+        "Outer length of the [Köcher:sg] in the direction of the [Querkraft:sg]",
+    "M und V drehen die Stütze im gleichen Sinn, auch wo ihre Vorzeichen es anders sagen.":
+        "M and V turn the [Stütze:sg] the same way, even where their signs say otherwise.",
+    "Moment gegen Widerstand der Querwand":
+        "[Moment:Sg] against [Widerstand:sg] of the transverse [Wand:sg]",
+    "Normalkraft gegen Widerstand": "[Normalkraft:Sg] against [Widerstand:sg]",
+    "Nur bei glatter Schalung nötig": "Only needed with smooth faces",
+    "Nötige Tiefe gegen Tiefe des Köchers": "Required depth against depth of the [Köcher:sg]",
+    "Obere Kraft gegen Widerstand des Vergusses":
+        "Upper force against [Widerstand:sg] of the grout",
+    "Querschnitt der Ringe aussen in der Querwand":
+        "Area of the hoops near the outer face of the transverse [Wand:sg]",
+    "Querschnitt der Ringe, je ein Schenkel in jeder Längswand":
+        "Area of the hoops, one leg in each longitudinal [Wand:sg]",
+    "Querschnitt der senkrechten Stäbe auf einer Seite": "Area of the vertical bars on one side",
+    "Rau": "Keyed",
+    "Ringe": "Hoops",
+    "Ringe oben": "Hoops at the top",
+    "Ringe oben im Köcher": "Hoops at the top of the [Köcher:sg]",
+    "Ringe unten": "Hoops at the bottom",
+    "Ringe unten im Köcher": "Hoops at the bottom of the [Köcher:sg]",
+    "Rund um die Stütze gleich, üblich sind 50 bis 100 mm":
+        "The same all round the [Stütze:sg]; 50 to 100 mm is usual",
+    "Schalung": "Formwork",
+    "Schnitt in der Richtung der Querkraft": "[Schnitt:Sg] in the direction of the [Querkraft:sg]",
+    "Senkrechte Stäbe": "Vertical bars",
+    "Senkrechte Stäbe des Köchers": "Vertical bars of the [Köcher:sg]",
+    "Senkrechte Stäbe des Köchers auf der gezogenen Seite":
+        "Vertical bars of the [Köcher:sg] on the tension side",
+    "So stark drückt die Stütze oben gegen den Köcher":
+        "How hard the [Stütze:sg] presses against the [Köcher:sg] at the top",
+    "So stark drückt die Stütze unten auf der anderen Seite":
+        "How hard the [Stütze:sg] presses at the bottom on the other side",
+    "So steil steht die Strebe in den Längswänden":
+        "How steep the [Druckstrebe:sg] is in the longitudinal [Wand:pl]",
+    "So tief soll sie mindestens stecken": "How deep it should sit at least",
+    "So vielmal die Höhe der Stütze": "How many times the depth of the [Stütze:sg]",
+    "So vielmal die Höhe der Stütze, bei glatter Schalung 40 % mehr":
+        "How many times the depth of the [Stütze:sg], 40 % more with smooth faces",
+    "Strebe in den Längswänden": "[Druckstrebe:Sg] in the longitudinal [Wand:pl]",
+    "Stäbe je Seite": "Bars per side",
+    "Tiefe der Stütze im Köcher": "Depth of the [Stütze:sg] in the [Köcher:sg]",
+    "Vom oberen Rand bis zum Fuss der Stütze":
+        "From the top [Rand:sg] to the foot of the [Stütze:sg]",
+    "Von innen bis zu den Ringen": "From the inner face to the hoops",
+    "Was der Verguss im oberen Drittel trägt": "What the grout carries in the top third",
+    "Was der Verguss unter der Stütze trägt": "What the grout carries under the [Stütze:sg]",
+    "Was die Querwand hält": "What the transverse [Wand:sg] holds",
+    "Was die Ringe halten": "What the hoops hold",
+    "Was im Verguss drücken darf: der Beton des Köchers oder der Verguss":
+        "What may press in the grout: the [Beton:sg] of the [Köcher:sg] or the grout",
+    "Was sie in beiden Wänden zusammen trägt": "What it carries in both [Wand:pl] together",
+    "Wie tief die Stütze im Köcher steckt": "How deep the [Stütze:sg] sits in the [Köcher:sg]",
+    "Zug in den senkrechten Stäben": "Tension in the vertical bars",
+    "das Moment der Stütze; auf welche Seite, ist gleich":
+        "the [Moment:sg] of the [Stütze:sg]; which way it turns does not matter",
+    (
+        "der Verguss, Beton oder Mörtel, rund um die Stütze und unter ihr. Er trägt hier nur 60 % "
+        "seiner Festigkeit"):
+        (
+            "the grout, [Beton:sg] or [Mörtel:sg], all round the [Stütze:sg] and under it. It "
+            "carries only 60 % of its strength here"),
+    "der des Köchers. Der Beton der Stütze ist mindestens so fest":
+        "that of the [Köcher:sg]. The [Beton:sg] of the [Stütze:sg] is at least as strong",
+    "die Querkraft der Stütze": "the [Querkraft:sg] of the [Stütze:sg]",
+    "je Kombination die Bemessungswerte am oberen Rand des Köchers":
+        "for each combination, the [Bemessungswert:pl] at the top [Rand:sg] of the [Köcher:sg]",
+    "oben und unten je in einem Drittel der Tiefe, gleichmässig verteilt":
+        "at the top and at the bottom, each within a third of the depth, evenly spread",
+    (
+        "rau heisst verzahnt, an der Stütze und am Köcher. Dann reicht eine kleinere Tiefe, und "
+        "unten braucht es keine Ringe"):
+        (
+            "keyed means ribbed, on the [Stütze:sg] and on the [Köcher:sg]. Then a smaller depth "
+            "is enough, and no hoops are needed at the bottom"),
+    (
+        "sie bringen die Kraft der Stütze in die Längswände, und in der Querwand halten sie deren "
+        "Biegung"):
+        (
+            "they bring the force of the [Stütze:sg] into the longitudinal [Wand:pl], and in the "
+            "transverse [Wand:sg] they take its [Biegung:sg]"),
+    "sie zählt am meisten: doppelt so tief, und die Kräfte im Köcher sind halb so gross":
+        "it counts the most: twice as deep, and the forces in the [Köcher:sg] are half as large",
+    "vorgefertigt, rechteckig. Die Höhe liegt in der Richtung, in der sie sich neigt":
+        "precast, rectangular. The depth lies in the direction in which it leans",
+    (
+        "Bei rauer Schalung geht die untere Kraft in die Fundamentplatte: hier braucht es keine "
+        "Ringe."):
+        (
+            "With keyed faces, the lower force goes into the [Fundament:sg] [Platte:sg]: no hoops "
+            "are needed here."),
+    "Das Durchstanzen der Fundamentplatte: bei glatter Schalung vom Fuss der Stütze aus.":
+        (
+            "[Durchstanzen:Sg] of the [Fundament:sg] [Platte:sg]: with smooth faces, starting from"
+            " the foot of the [Stütze:sg]."),
+    (
+        "Das Durchstanzen der Fundamentplatte: bei rauer Schalung vom Köcher aus. Und wie die "
+        "Stäbe der Stütze ihren Zug über den Verguss an die senkrechten Stäbe des Köchers geben."):
+        (
+            "[Durchstanzen:Sg] of the [Fundament:sg] [Platte:sg]: with keyed faces, starting from "
+            "the [Köcher:sg]. And how the bars of the [Stütze:sg] pass their tension through the "
+            "grout to the vertical bars of the [Köcher:sg]."),
+    "In der Querwand und ihren Ecken; auf der anderen Seite stehen gleich viele":
+        "In the transverse [Wand:sg] and its [Ecke:pl]; there are as many on the other side",
+    "Moment in der Mitte der Querwand; die Last verteilt sich auf die Breite des Lochs":
+        (
+            "[Moment:Sg] at the middle of the transverse [Wand:sg]; the [Last:sg] spreads over the"
+            " width of the [Öffnung:sg]"),
+    (
+        "sie halten den Köcher auf der Fundamentplatte. Gezählt sind die auf einer Seite: in der "
+        "Querwand und ihren Ecken"):
+        (
+            "they hold the [Köcher:sg] down on the [Fundament:sg] [Platte:sg]. Those on one side "
+            "are counted: in the transverse [Wand:sg] and its [Ecke:pl]"),
+    "Überdeckung der Ringe, aussen und oben":
+        "[Betonüberdeckung:Sg] of the hoops, outside and at the top",
 }

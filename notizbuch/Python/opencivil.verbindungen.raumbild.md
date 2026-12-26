@@ -1,5 +1,5 @@
 ---
-erzeugt: b1e0d242b61e
+erzeugt: f9c103c8c26b
 art: modul
 tags: [modul]
 ---
@@ -159,6 +159,8 @@ Dasselbe, gekippt: was längs x lag, steht.
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.knotenblech_bild]]
+- [[opencivil.verbindungen.arten.koecher]]
+- [[opencivil.verbindungen.arten.koecher_bild]]
 - [[opencivil.verbindungen.arten.konsole]]
 - [[opencivil.verbindungen.arten.konsole_bild]]
 - [[opencivil.verbindungen.arten.kreuz_bild]]

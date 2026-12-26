@@ -1,5 +1,5 @@
 ---
-erzeugt: 5a3a79385dc0
+erzeugt: 0d605237101a
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 2.4.2.3, (2)"
@@ -35,17 +35,20 @@ $$
 
 ## Gebraucht von
 
+- [[Druckfestigkeit eines Vergusses]]
 - [[Druckfestigkeit unter einer Fussplatte]]
 - [[Druckfestigkeit unter einer Schwelle]]
 - [[Druckfestigkeit vor einer Knagge]]
 
 ## Im Code
 
-- [[opencivil.verbindungen.mittel.unterlage|_moertel_schreiben]]
+- [[opencivil.verbindungen.mittel.unterlage#moertel_schreiben|moertel_schreiben]]
 
 ## Themen
 
 - [[Verbindungen]]
+- [[Druck unter dem Fuss der Stütze]]
+- [[Druck der Stütze gegen den Köcher]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

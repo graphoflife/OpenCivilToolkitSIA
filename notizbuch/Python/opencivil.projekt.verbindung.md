@@ -1,5 +1,5 @@
 ---
-erzeugt: 0b246a548a0a
+erzeugt: ab009b4b409a
 art: modul
 tags: [modul]
 ---
@@ -46,6 +46,9 @@ Ein Träger 300 × 650 mit einer Nase von 350 mm Höhe, darin vier ⌀14, dahint
 Bügel ⌀10 alle 50 mm und unten drei ⌀16.
 Eine Ankerplatte 260 × 200 × 20 mit zwei mal zwei Kopfbolzen 22 × 150, daran ein Blech
 von 220 × 12 mm, V in 60 mm Abstand, weit weg von jedem Rand.
+Eine Stütze 400 × 400, 950 mm tief in einem Köcher mit glatten Flächen, Wänden von
+250 mm und 75 mm Verguss mit f_ck = 30 N/mm²; oben und unten je vier Ringe ⌀14, auf jeder
+Seite sechs senkrechte ⌀14.
 
 ## Inhalt
 
@@ -394,7 +397,7 @@ Eine Verbindung – siehe Dateikopf.
 - `stahl_stuetze: str = materialfeld('baustahl', wirkt=wenn('art', Verbindungsart.STUETZENFUS…`
 - `beton: str = materialfeld('beton', wirkt=wenn('art', *Paarung.STAHL_BETON.arten, *…`
 - `beton_2: str = materialfeld('beton', wirkt=wenn('art', Verbindungsart.BETONIERFUGE, …` – Der zweite Beton: der neuere, über der Fuge.
-- `betonstahl: str = materialfeld('betonstahl', wirkt=Wenn(({'art': (Verbindungsart.EINSPA…` – Der Betonstahl der Stäbe: der Anker, wo sie gerippt sind, der durch eine Fuge, oder eines Zugbands.
+- `betonstahl: str = materialfeld('betonstahl', wirkt=Wenn(({'art': (Verbindungsart.EINSPA…` – Der Betonstahl der Stäbe: der Anker, wo sie gerippt sind, der durch eine Fuge, eines Zugbands oder Köchers.
 - `fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T('Fahnenblech'))`
 - `stirnplatte: StirnplatteEintrag = teil(StirnplatteEintrag, heisst=T('Kurze Stirnplatte'))`
 - `winkelanschluss: WinkelanschlussEintrag = teil(WinkelanschlussEintrag, heisst=T('Winkelanschluss'))`
@@ -424,6 +427,7 @@ Eine Verbindung – siehe Dateikopf.
 - `bewehrungsanschluss: BewehrungsanschlussEintrag = teil(BewehrungsanschlussEintrag, heisst=T('Bewehrungsanschluss'))`
 - `konsole: KonsoleEintrag = teil(KonsoleEintrag, heisst=T('Konsole'))`
 - `betonauflager: BetonauflagerEintrag = teil(BetonauflagerEintrag, heisst=T('Ausgeklinktes Auflager'))`
+- `koecher: KoecherEintrag = teil(KoecherEintrag, heisst=T('Köcher'))`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)` – Die von Hand – die aus einem Balkensystem kommen im Aufbau dazu.
 - `von_stabenden: VonStabendenEintrag = teil(VonStabendenEintrag, heisst=T('Aus dem Balkensystem'))`

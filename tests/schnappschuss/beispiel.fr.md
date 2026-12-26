@@ -1,6 +1,6 @@
 # Beispiel
 
-945 calculs effectués, 1114 valeurs déterminées.
+966 calculs effectués, 1134 valeurs déterminées.
 
 ## Développement
 
@@ -16307,6 +16307,476 @@ $$
 \alpha_{NV,\text{GZT}} = \frac{1}{\eta_{c}} = \frac{1}{0.741} = 1.35 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Encuvement : Colonne dans l’encuvement
+
+**Hauteur de la colonne, dans la direction de l’effort tranchant**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Largeur de la colonne, perpendiculaire à l’effort tranchant**
+
+$$
+b = 400\,\mathrm{mm}
+$$
+
+**Profondeur à laquelle la colonne est enfoncée dans l’encuvement**
+
+$$
+t = 950\,\mathrm{mm}
+$$
+
+**Épaisseur des parois de l’encuvement**
+
+$$
+d_w = 250\,\mathrm{mm}
+$$
+
+**Épaisseur du joint de mortier** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 75\,\mathrm{mm}
+$$
+
+**Résistance à la compression du mortier, caractéristique** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 30\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Anneaux horizontaux dans le tiers supérieur**
+
+$$
+n_o = 4
+$$
+
+**Anneaux horizontaux dans le tiers inférieur**
+
+$$
+n_u = 4
+$$
+
+**Diamètre des anneaux**
+
+$$
+\varnothing_r = 14\,\mathrm{mm}
+$$
+
+**Enrobage des anneaux, à l’extérieur et en haut**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Barres verticales de l’encuvement du côté tendu**
+
+$$
+n_v = 6
+$$
+
+**Diamètre des barres verticales**
+
+$$
+\varnothing_v = 14\,\mathrm{mm}
+$$
+
+#### Forme
+
+Une colonne de 400 × 400 mm est enfoncée de 950 mm dans un encuvement à faces lisses et à parois de 250 mm. N, V et M s’appliquent à son bord supérieur.
+
+> **Hypothèse:** M et V font tourner la colonne dans le même sens, même si leurs signes disent le contraire.
+
+> **Hypothèse:** Tout l’effort normal passe par le pied de la colonne. Qu’il appuie sur l’encuvement ne compte pas pour ses barres.
+
+> **Hypothèse:** Le béton de la colonne est au moins aussi résistant que celui de l’encuvement.
+
+#### Non vérifié
+
+La colonne elle-même. Dans l’encuvement, son effort tranchant est bien plus grand qu’au-dessus : aussi grand que la force avec laquelle elle appuie en bas contre la paroi.
+
+Le poinçonnement de la dalle de la fondation : avec des faces lisses, à partir du pied de la colonne.
+
+L’ancrage des anneaux et des barres verticales et, là où des barres sont pliées, le béton à l’intérieur du pli.
+
+Un moment dans l’autre direction en même temps.
+
+La période avant le scellement, quand la colonne ne tient que sur des cales.
+
+L’ouverture des fissures, la fondation et le terrain de fondation.
+
+Fatigue, séisme et incendie.
+
+### Profondeur de la colonne dans l’encuvement
+
+#### Profondeur de la colonne dans l’encuvement – GZT
+
+**Excentricité de la charge, rapportée à la hauteur de la colonne** *(par défaut)*
+
+$$
+\epsilon = \frac{M_{Ed}}{N_{Ed} \cdot h} = \frac{150\,\mathrm{kNm}}{600\,\mathrm{kN} \cdot 400\,\mathrm{mm}} = 0.625
+$$
+
+**Multiple de la hauteur de la colonne, 40 % de plus avec des faces lisses** *(par défaut)*
+
+$$
+\begin{aligned}
+  k_t &= 1.4 \cdot \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{\epsilon - 0.15}{2 - 0.15}\right];\ 2\right] \\
+  &= 1.4 \cdot \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{0.625 - 0.15}{2 - 0.15}\right];\ 2\right] \\
+  &= 2.28
+\end{aligned}
+$$
+
+**Profondeur minimale à laquelle elle doit être enfoncée** *(par défaut)*
+
+$$
+t_{min} = \max\left[k_t \cdot h;\ 500\,\mathrm{mm}\right] = \max\left[2.28 \cdot 400\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 912\,\mathrm{mm}
+$$
+
+**Profondeur nécessaire contre profondeur de l’encuvement**
+
+$$
+t_{min} = 912\,\mathrm{mm} \quad \le \quad t = 950\,\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{t,\text{GZT}} = \frac{t}{t_{min}} = \frac{950\,\mathrm{mm}}{912\,\mathrm{mm}} = 1.04 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Pression sous le pied de la colonne
+
+#### Pression sous le pied de la colonne – GZT
+
+**Résistance à la compression du mortier, calculée comme pour le béton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Pression admise dans le scellement : le béton de l’encuvement ou le scellement** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que porte le scellement sous la colonne** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+N_{Rd} = h \cdot b \cdot f_{Rd} = 400\,\mathrm{mm} \cdot 400\,\mathrm{mm} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 1920\,\mathrm{kN}
+$$
+
+**Effort normal contre résistance**
+
+$$
+N_{Ed} = 600\,\mathrm{kN} \quad \le \quad N_{Rd} = 1920\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Nk,\text{GZT}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1920\,\mathrm{kN}}{600\,\mathrm{kN}} = 3.20 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Pression de la colonne contre l’encuvement
+
+#### Pression de la colonne contre l’encuvement – GZT
+
+**Force avec laquelle la colonne appuie en haut contre l’encuvement** *(par défaut)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Résistance à la compression du mortier, calculée comme pour le béton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Pression admise dans le scellement : le béton de l’encuvement ou le scellement** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce que porte le scellement dans le tiers supérieur** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+H_{Rd} = b \cdot \frac{t}{3} \cdot f_{Rd} = 400\,\mathrm{mm} \cdot \frac{950\,\mathrm{mm}}{3} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 1520\,\mathrm{kN}
+$$
+
+**Force supérieure contre résistance du scellement**
+
+$$
+H_o = 274.3\,\mathrm{kN} \quad \le \quad H_{Rd} = 1520\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Ho,\text{GZT}} = \frac{H_{Rd}}{H_o} = \frac{1520\,\mathrm{kN}}{274.3\,\mathrm{kN}} = 5.54 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Anneaux en haut de l’encuvement
+
+#### Anneaux en haut de l’encuvement – GZT
+
+**Force avec laquelle la colonne appuie en haut contre l’encuvement** *(par défaut)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Aire des anneaux, un brin dans chaque paroi longitudinale**
+
+$$
+A_s = 2 \cdot n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 1232\,\mathrm{mm}^{2}
+$$
+
+**Ce que retiennent les anneaux**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd} = 1232\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 535.4\,\mathrm{kN}
+$$
+
+**Force contre résistance des anneaux**
+
+$$
+H_o = 274.3\,\mathrm{kN} \quad \le \quad H_{s,Rd} = 535.4\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Ro,\text{GZT}} = \frac{H_{s,Rd}}{H_o} = \frac{535.4\,\mathrm{kN}}{274.3\,\mathrm{kN}} = 1.95 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Anneaux en bas de l’encuvement
+
+#### Anneaux en bas de l’encuvement – GZT
+
+**Force avec laquelle la colonne appuie en haut contre l’encuvement** *(par défaut)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Force avec laquelle la colonne appuie en bas de l’autre côté** *(par défaut)*
+
+$$
+H_u = H_o - V_{Ed} = 274.3\,\mathrm{kN} - 30\,\mathrm{kN} = 244.3\,\mathrm{kN}
+$$
+
+**Aire des anneaux, un brin dans chaque paroi longitudinale**
+
+$$
+A_s = 2 \cdot n_u \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 1232\,\mathrm{mm}^{2}
+$$
+
+**Ce que retiennent les anneaux**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd} = 1232\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 535.4\,\mathrm{kN}
+$$
+
+**Force contre résistance des anneaux**
+
+$$
+H_u = 244.3\,\mathrm{kN} \quad \le \quad H_{s,Rd} = 535.4\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Ru,\text{GZT}} = \frac{H_{s,Rd}}{H_u} = \frac{535.4\,\mathrm{kN}}{244.3\,\mathrm{kN}} = 2.19 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Flexion de la paroi transversale
+
+#### Flexion de la paroi transversale – GZT
+
+**Force avec laquelle la colonne appuie en haut contre l’encuvement** *(par défaut)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Largeur extérieure de l’encuvement, perpendiculaire à l’effort tranchant**
+
+$$
+b_0 = b + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**Moment au milieu de la paroi transversale ; la charge se répartit sur la largeur du trou** *(par défaut)*
+
+$$
+M_{w,Ed} = \frac{H_o \cdot b_0}{8} = \frac{274.3\,\mathrm{kN} \cdot 1050\,\mathrm{mm}}{8} = 36\,\mathrm{kNm}
+$$
+
+**Aire des anneaux du côté extérieur de la paroi transversale**
+
+$$
+A_s = n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**De la face intérieure aux anneaux**
+
+$$
+d = d_w - c - \frac{\varnothing_r}{2} = 250\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 208\,\mathrm{mm}
+$$
+
+**Épaisseur comprimée du côté intérieur de la paroi transversale**
+
+$$
+x = \frac{A_s \cdot f_{yd}}{\frac{t}{3} \cdot f_{cd}} = \frac{616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{\frac{950\,\mathrm{mm}}{3} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 42.3\,\mathrm{mm}
+$$
+
+**Ce que retient la paroi transversale**
+
+$$
+\begin{aligned}
+  M_{w,Rd} &= A_s \cdot f_{yd} \cdot \left(d - \frac{x}{2}\right) \\
+  &= 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(208\,\mathrm{mm} - \frac{42.3\,\mathrm{mm}}{2}\right) \\
+  &= 50\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Moment contre résistance de la paroi transversale**
+
+$$
+M_{w,Ed} = 36\,\mathrm{kNm} \quad \le \quad M_{w,Rd} = 50\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Mw,\text{GZT}} = \frac{M_{w,Rd}}{M_{w,Ed}} = \frac{50\,\mathrm{kNm}}{36\,\mathrm{kNm}} = 1.39 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Bielle dans les parois longitudinales
+
+#### Bielle dans les parois longitudinales – GZT
+
+**Force avec laquelle la colonne appuie en haut contre l’encuvement** *(par défaut)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Longueur extérieure de l’encuvement dans la direction de l’effort tranchant**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**Inclinaison de la bielle dans les parois longitudinales** *(par défaut)*
+
+$$
+\tan\alpha = \frac{\frac{2}{3} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{2}{3} \cdot 950\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.825
+$$
+
+**Inclinaison de la bielle sur l’horizontale**
+
+$$
+\alpha = \arctan\left[\tan\alpha\right] = \arctan\left[0.825\right] = 39.5{}^{\circ}
+$$
+
+**Compression dans la bielle**
+
+$$
+D_{Ed} = \frac{H_o}{\cos \alpha} = \frac{274.3\,\mathrm{kN}}{\cos 39.5{}^{\circ}} = 355.7\,\mathrm{kN}
+$$
+
+**Résistance à la compression dans la bielle : une armature la traverse en biais** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Ce qu’elle porte dans les deux parois ensemble** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+\begin{aligned}
+  D_{Rd} &= 2 \cdot d_w \cdot \frac{t}{3} \cdot \cos \alpha \cdot f_{c,S} \\
+  &= 2 \cdot 250\,\mathrm{mm} \cdot \frac{950\,\mathrm{mm}}{3} \cdot \cos 39.5{}^{\circ} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 1343.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Compression contre résistance de la bielle**
+
+$$
+D_{Ed} = 355.7\,\mathrm{kN} \quad \le \quad D_{Rd} = 1343.3\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Dk,\text{GZT}} = \frac{D_{Rd}}{D_{Ed}} = \frac{1343.3\,\mathrm{kN}}{355.7\,\mathrm{kN}} = 3.78 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Barres verticales de l’encuvement
+
+#### Barres verticales de l’encuvement – GZT
+
+**Force avec laquelle la colonne appuie en haut contre l’encuvement** *(par défaut)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Longueur extérieure de l’encuvement dans la direction de l’effort tranchant**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**Inclinaison de la bielle dans les parois longitudinales** *(par défaut)*
+
+$$
+\tan\alpha = \frac{\frac{2}{3} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{2}{3} \cdot 950\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.825
+$$
+
+**Traction dans les barres verticales** *(par défaut)*
+
+$$
+Z_v = H_o \cdot \tan\alpha = 274.3\,\mathrm{kN} \cdot 0.825 = 226.4\,\mathrm{kN}
+$$
+
+**Aire des barres verticales d’un côté**
+
+$$
+A_s = n_v \cdot \frac{\pi \cdot \left(\varnothing_v\right)^{2}}{4} = 6 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 924\,\mathrm{mm}^{2}
+$$
+
+**Ce que retiennent les barres**
+
+$$
+Z_{Rd} = A_s \cdot f_{yd} = 924\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 401.6\,\mathrm{kN}
+$$
+
+**Traction contre résistance des barres**
+
+$$
+Z_v = 226.4\,\mathrm{kN} \quad \le \quad Z_{Rd} = 401.6\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Zv,\text{GZT}} = \frac{Z_{Rd}}{Z_v} = \frac{401.6\,\mathrm{kN}}{226.4\,\mathrm{kN}} = 1.77 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -25535,6 +26005,154 @@ $$
 \eta_{c} = \left(\left(\beta_N\right)^{1.5} + \left(\beta_V\right)^{1.5}\right)^{2/3}
 $$
 
+### Profondeur de la colonne dans l’encuvement
+
+**Excentricité de la charge, rapportée à la hauteur de la colonne** *(par défaut)*
+
+$$
+\epsilon = \frac{M_{Ed}}{N_{Ed} \cdot h}
+$$
+
+**Multiple de la hauteur de la colonne, 40 % de plus avec des faces lisses** *(par défaut)*
+
+$$
+k_t = 1.4 \cdot \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{\epsilon - 0.15}{2 - 0.15}\right];\ 2\right]
+$$
+
+**Profondeur minimale à laquelle elle doit être enfoncée** *(par défaut)*
+
+$$
+t_{min} = \max\left[k_t \cdot h;\ 500\,\mathrm{mm}\right]
+$$
+
+### Pression sous le pied de la colonne
+
+**Pression admise dans le scellement : le béton de l’encuvement ou le scellement** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right]
+$$
+
+**Ce que porte le scellement sous la colonne** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+N_{Rd} = h \cdot b \cdot f_{Rd}
+$$
+
+### Pression de la colonne contre l’encuvement
+
+**Force avec laquelle la colonne appuie en haut contre l’encuvement** *(par défaut)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed}
+$$
+
+**Ce que porte le scellement dans le tiers supérieur** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+H_{Rd} = b \cdot \frac{t}{3} \cdot f_{Rd}
+$$
+
+### Anneaux en haut de l’encuvement
+
+**Aire des anneaux, un brin dans chaque paroi longitudinale**
+
+$$
+A_s = 2 \cdot n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4}
+$$
+
+**Ce que retiennent les anneaux**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd}
+$$
+
+### Anneaux en bas de l’encuvement
+
+**Force avec laquelle la colonne appuie en bas de l’autre côté** *(par défaut)*
+
+$$
+H_u = H_o - V_{Ed}
+$$
+
+### Flexion de la paroi transversale
+
+**Largeur extérieure de l’encuvement, perpendiculaire à l’effort tranchant**
+
+$$
+b_0 = b + 2 \cdot \left(t_m + d_w\right)
+$$
+
+**Moment au milieu de la paroi transversale ; la charge se répartit sur la largeur du trou** *(par défaut)*
+
+$$
+M_{w,Ed} = \frac{H_o \cdot b_0}{8}
+$$
+
+**De la face intérieure aux anneaux**
+
+$$
+d = d_w - c - \frac{\varnothing_r}{2}
+$$
+
+**Épaisseur comprimée du côté intérieur de la paroi transversale**
+
+$$
+x = \frac{A_s \cdot f_{yd}}{\frac{t}{3} \cdot f_{cd}}
+$$
+
+**Ce que retient la paroi transversale**
+
+$$
+M_{w,Rd} = A_s \cdot f_{yd} \cdot \left(d - \frac{x}{2}\right)
+$$
+
+### Bielle dans les parois longitudinales
+
+**Longueur extérieure de l’encuvement dans la direction de l’effort tranchant**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right)
+$$
+
+**Inclinaison de la bielle dans les parois longitudinales** *(par défaut)*
+
+$$
+\tan\alpha = \frac{\frac{2}{3} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}}
+$$
+
+**Inclinaison de la bielle sur l’horizontale**
+
+$$
+\alpha = \arctan\left[\tan\alpha\right]
+$$
+
+**Compression dans la bielle**
+
+$$
+D_{Ed} = \frac{H_o}{\cos \alpha}
+$$
+
+**Ce qu’elle porte dans les deux parois ensemble** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = 2 \cdot d_w \cdot \frac{t}{3} \cdot \cos \alpha \cdot f_{c,S}
+$$
+
+### Barres verticales de l’encuvement
+
+**Traction dans les barres verticales** *(par défaut)*
+
+$$
+Z_v = H_o \cdot \tan\alpha
+$$
+
+**Ce que retiennent les barres**
+
+$$
+Z_{Rd} = A_s \cdot f_{yd}
+$$
+
 ### Fondation
 
 **Angle de frottement interne, valeur de dimensionnement** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -27341,6 +27959,31 @@ $$
 | Béton au cisaillement | GZT | $V_{Rd,cp} = 191.2\,\mathrm{kN}$ | $V_{Ed} = 80.0\,\mathrm{kN}$ | $2.39$ |
 | Béton en traction et au cisaillement | GZT | $1 = 1$ | $\eta_{c} = 0.741$ | $1.35$ |
 
+### Colonne dans l’encuvement
+
+**Données de l’assemblage**
+
+$$
+h = 400\,\mathrm{mm} \qquad b = 400\,\mathrm{mm} \qquad t = 950\,\mathrm{mm} \qquad d_w = 250\,\mathrm{mm} \qquad t_m = 75\,\mathrm{mm} \qquad n_o = 4 \qquad \varnothing_r = 14\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $V_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ | $H_o\ [\mathrm{kN}]$ | $H_u\ [\mathrm{kN}]$ | $Z_v\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $30.0$ | $150.0$ | $274.3$ | $244.3$ | $226.4$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Profondeur de la colonne dans l’encuvement | GZT | $t = 950\,\mathrm{mm}$ | $t_{min} = 912\,\mathrm{mm}$ | $1.04$ |
+| Pression sous le pied de la colonne | GZT | $N_{Rd} = 1920.0\,\mathrm{kN}$ | $N_{Ed} = 600.0\,\mathrm{kN}$ | $3.20$ |
+| Pression de la colonne contre l’encuvement | GZT | $H_{Rd} = 1520.0\,\mathrm{kN}$ | $H_o = 274.3\,\mathrm{kN}$ | $5.54$ |
+| Anneaux en haut de l’encuvement | GZT | $H_{s,Rd} = 535.4\,\mathrm{kN}$ | $H_o = 274.3\,\mathrm{kN}$ | $1.95$ |
+| Anneaux en bas de l’encuvement | GZT | $H_{s,Rd} = 535.4\,\mathrm{kN}$ | $H_u = 244.3\,\mathrm{kN}$ | $2.19$ |
+| Flexion de la paroi transversale | GZT | $M_{w,Rd} = 50.0\,\mathrm{kNm}$ | $M_{w,Ed} = 36.0\,\mathrm{kNm}$ | $1.39$ |
+| Bielle dans les parois longitudinales | GZT | $D_{Rd} = 1343.3\,\mathrm{kN}$ | $D_{Ed} = 355.7\,\mathrm{kN}$ | $3.78$ |
+| Barres verticales de l’encuvement | GZT | $Z_{Rd} = 401.6\,\mathrm{kN}$ | $Z_v = 226.4\,\mathrm{kN}$ | $1.77$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -28592,6 +29235,26 @@ Toutes les vérifications effectuées sont satisfaites.
 | Distance entre les deux rangées | $p$ | $160$ | mm | Valeur par défaut |
 | Épaisseur de la tôle | $t_B$ | $12$ | mm | Valeur par défaut |
 | Épaisseur de la plaque d’ancrage | $t_P$ | $20$ | mm | Valeur par défaut |
+| Diamètre des anneaux | $\varnothing_r$ | $14$ | mm | Valeur par défaut |
+| Diamètre des barres verticales | $\varnothing_v$ | $14$ | mm | Valeur par défaut |
+| Largeur de la colonne, perpendiculaire à l’effort tranchant | $b$ | $400$ | mm | Valeur par défaut |
+| Enrobage des anneaux, à l’extérieur et en haut | $c$ | $35$ | mm | Valeur par défaut |
+| Épaisseur des parois de l’encuvement | $d_w$ | $250$ | mm | Valeur par défaut |
+| Résistance à la compression du mortier, caractéristique | $f_{ck,m}$ | $30$ | N/mm² | Valeur par défaut |
+| Hauteur de la colonne, dans la direction de l’effort tranchant | $h$ | $400$ | mm | Valeur par défaut |
+| Anneaux horizontaux dans le tiers supérieur | $n_o$ | $4$ |  | Valeur par défaut |
+| Anneaux horizontaux dans le tiers inférieur | $n_u$ | $4$ |  | Valeur par défaut |
+| Barres verticales de l’encuvement du côté tendu | $n_v$ | $6$ |  | Valeur par défaut |
+| Degré de conformité Pression sous le pied de la colonne – GZT | $\alpha_{Nk,\text{GZT}}$ | $3.20$ |  | calculé |
+| Degré de conformité Flexion de la paroi transversale – GZT | $\alpha_{Mw,\text{GZT}}$ | $1.39$ |  | calculé |
+| Degré de conformité Anneaux en haut de l’encuvement – GZT | $\alpha_{Ro,\text{GZT}}$ | $1.95$ |  | calculé |
+| Degré de conformité Anneaux en bas de l’encuvement – GZT | $\alpha_{Ru,\text{GZT}}$ | $2.19$ |  | calculé |
+| Degré de conformité Barres verticales de l’encuvement – GZT | $\alpha_{Zv,\text{GZT}}$ | $1.77$ |  | calculé |
+| Degré de conformité Bielle dans les parois longitudinales – GZT | $\alpha_{Dk,\text{GZT}}$ | $3.78$ |  | calculé |
+| Degré de conformité Profondeur de la colonne dans l’encuvement – GZT | $\alpha_{t,\text{GZT}}$ | $1.04$ |  | calculé |
+| Degré de conformité Pression de la colonne contre l’encuvement – GZT | $\alpha_{Ho,\text{GZT}}$ | $5.54$ |  | calculé |
+| Profondeur à laquelle la colonne est enfoncée dans l’encuvement | $t$ | $950$ | mm | Valeur par défaut |
+| Épaisseur du joint de mortier | $t_m$ | $75$ | mm | Valeur par défaut |
 | Largeur du béton sous la colonne, dans la direction des ailes | $B$ | $1200$ | mm | Valeur par défaut |
 | Hauteur du béton sous la colonne | $H$ | $500$ | mm | Valeur par défaut |
 | Longueur du béton sous la colonne, dans la direction de l’âme | $L$ | $1200$ | mm | Valeur par défaut |

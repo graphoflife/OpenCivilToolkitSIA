@@ -215,4 +215,8 @@ SAETZE: Dict[str, str] = {
         "The steel of the [Blech:sg] and of the [Ankerplatte:sg]",
     "Ob ein Riss durch die Bolzen gehen kann": "Whether a [Riss:sg] can run through the studs",
     "Zustand des Betons": "Condition of the [Beton:sg]",
+    "Der Beton des Köchers": "The [Beton:sg] of the [Köcher:sg]",
+    "Wie die Flächen der Stütze und des Köchers sind":
+        "What the faces of the [Stütze:sg] and of the [Köcher:sg] are like",
+    "{h} × {b}, {t} tief": "{h} × {b}, {t} deep",
 }

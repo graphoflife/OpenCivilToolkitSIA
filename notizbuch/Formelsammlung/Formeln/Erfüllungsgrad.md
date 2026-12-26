@@ -1,5 +1,5 @@
 ---
-erzeugt: b5a66498a4b7
+erzeugt: ffee3f9d5e2b
 art: formel
 tags: [formel]
 ---
@@ -139,6 +139,14 @@ $$
 - [[Beton auf Zug]]
 - [[Beton auf Schub]]
 - [[Beton auf Zug und Schub]]
+- [[Tiefe der Stütze im Köcher]]
+- [[Druck unter dem Fuss der Stütze]]
+- [[Druck der Stütze gegen den Köcher]]
+- [[Ringe oben im Köcher]]
+- [[Ringe unten im Köcher]]
+- [[Biegung der Querwand]]
+- [[Strebe in den Längswänden]]
+- [[Senkrechte Stäbe des Köchers]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

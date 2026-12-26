@@ -1,5 +1,5 @@
 ---
-erzeugt: 629b48730af0
+erzeugt: 29f211fb8ca3
 art: modul
 tags: [modul]
 ---
@@ -47,6 +47,8 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.holzstuetze]] – eine Stütze aus Holz auf Beton.
 - [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
 - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
+- [[opencivil.verbindungen.arten.koecher]] – eine Stütze aus Beton, eingespannt in einem Köcher.
+- [[opencivil.verbindungen.arten.koecher_bild]] – Schnitt und Grundriss einer Stütze im Köcher.
 - [[opencivil.verbindungen.arten.konsole]] – eine kurze Konsole aus Beton an einer Stütze.
 - [[opencivil.verbindungen.arten.konsole_bild]] – Ansicht und Grundriss einer Konsole aus Beton.
 - [[opencivil.verbindungen.arten.kreuz_bild]] – Ansicht und Schnitt zweier gekreuzter Hölzer.
@@ -137,6 +139,7 @@ Womit verbunden wird.
 - `BEWEHRUNGSANSCHLUSS = ('bewehrungsanschluss', beschriftung(T('Bewehrungs\xadanschluss')), T…`
 - `KONSOLE = ('konsole', beschriftung(T('Konsole')), T('Eine kurze Konsole an eine…`
 - `BETONAUFLAGER = ('betonauflager', beschriftung(T('Ausgeklinktes Auflager')), T('Ein T…`
+- `KOECHER = ('koecher', beschriftung(T('Köcher')), T('Eine vorgefertigte Stütze s…`
 
 #### Verbindungsart.paarung
 
@@ -166,6 +169,7 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.koecher]]
 - [[opencivil.verbindungen.arten.konsole]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.lochblech]]

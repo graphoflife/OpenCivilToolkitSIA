@@ -447,6 +447,10 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       con testa; «Ausbruch» breakout, arrachement, distacco; «ausgenützt» utilised,
       utilisé, sfruttato; zwei Reihen it due serie
 
+- [ ] Fürs Gegenlesen, aus dem Köcher: «Köcher» socket, encuvement, bicchiere;
+      «Verguss» grout, mortier de scellement, getto di sigillatura; «Ringe» hoops,
+      cadres horizontaux, staffe orizzontali; «rau» keyed, à clés, scabro
+
 - [ ] Fürs Gegenlesen, aus dem ausgeklinkten Auflager: «Nase» en nib, fr nez, it dente;
       «ausgeklinktes Auflager» dapped end, about entaillé, estremità a dente;
       «Aufhängung» hangers, suspension, sospensione; «Aufhängebewehrung» hanger

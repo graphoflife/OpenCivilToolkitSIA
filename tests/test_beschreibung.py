@@ -133,13 +133,16 @@ class TestProjektBeschreibung(unittest.TestCase):
         self.assertEqual(sorted(u.art for u in nase), ["D", "Fh", "N", "T", "Tu", "l", "lu"])
         an_wand = [u for u in laut if u.raum.startswith("verbindung.j28.")]
         self.assertEqual(sorted(u.art for u in an_wand), ["B", "C", "Fw", "Mp", "NV", "Nc", "Vc", "sig"])
+        im_koecher = [u for u in laut if u.raum.startswith("verbindung.j29.")]
+        self.assertEqual(sorted(u.art for u in im_koecher), ["Dk", "Ho", "Mw", "Nk", "Ro", "Ru", "Zv", "t"])
         self.assertEqual(len(laut), len(platte) + len(unterzug) + len(fundament) + len(setzung)
                          + len(pfahl) + len(haus) + len(mauer) + len(schwer) + len(knoten)
                          + len(zugstab) + len(fuss) + len(rahmen) + len(verband) + len(kopf) + len(winkel)
                          + len(zange) + len(stoss) + len(kreuz) + len(schwelle) + len(ende)
                          + len(strebe) + len(mast) + len(wand) + len(pfosten) + len(knick)
                          + len(gestossen) + len(kontakt) + len(neben) + len(genagelt) + len(nagelstoss)
-                         + len(schuh) + len(dach) + len(auf_wand) + len(konsole) + len(nase) + len(an_wand))
+                         + len(schuh) + len(dach) + len(auf_wand) + len(konsole) + len(nase) + len(an_wand)
+                         + len(im_koecher))
         self.assertTrue(all(u.erfuellt for u in laut))
         self.assertTrue([u for u in loesung.urteile if u.still])
 

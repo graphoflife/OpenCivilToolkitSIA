@@ -1,6 +1,6 @@
 # Beispiel
 
-945 calcoli eseguiti, 1114 valori determinati.
+966 calcoli eseguiti, 1134 valori determinati.
 
 ## Sviluppo
 
@@ -16307,6 +16307,476 @@ $$
 \alpha_{NV,\text{GZT}} = \frac{1}{\eta_{c}} = \frac{1}{0.741} = 1.35 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+### Bicchiere: Pilastro nel bicchiere
+
+**Altezza del pilastro, nella direzione della forza di taglio**
+
+$$
+h = 400\,\mathrm{mm}
+$$
+
+**Larghezza del pilastro, perpendicolare alla forza di taglio**
+
+$$
+b = 400\,\mathrm{mm}
+$$
+
+**Quanto il pilastro è infilato in profondità nel bicchiere**
+
+$$
+t = 950\,\mathrm{mm}
+$$
+
+**Spessore delle pareti del bicchiere**
+
+$$
+d_w = 250\,\mathrm{mm}
+$$
+
+**Spessore del giunto di malta** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 75\,\mathrm{mm}
+$$
+
+**Resistenza alla compressione della malta, caratteristica** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 30\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Anelli orizzontali nel terzo superiore**
+
+$$
+n_o = 4
+$$
+
+**Anelli orizzontali nel terzo inferiore**
+
+$$
+n_u = 4
+$$
+
+**Diametro degli anelli**
+
+$$
+\varnothing_r = 14\,\mathrm{mm}
+$$
+
+**Copriferro degli anelli, all’esterno e in alto**
+
+$$
+c = 35\,\mathrm{mm}
+$$
+
+**Barre verticali del bicchiere sul lato teso**
+
+$$
+n_v = 6
+$$
+
+**Diametro delle barre verticali**
+
+$$
+\varnothing_v = 14\,\mathrm{mm}
+$$
+
+#### Forma
+
+Un pilastro di 400 × 400 mm è infilato per 950 mm in un bicchiere con facce lisce e pareti di 250 mm. N, V e M valgono al suo bordo superiore.
+
+> **Ipotesi:** M e V fanno ruotare il pilastro nello stesso senso, anche se i loro segni dicono altro.
+
+> **Ipotesi:** Tutto lo sforzo normale passa per il piede del pilastro. Che prema sul bicchiere non conta per le sue barre.
+
+> **Ipotesi:** Il calcestruzzo del pilastro è resistente almeno quanto quello del bicchiere.
+
+#### Non verificato
+
+Il pilastro stesso. Nel bicchiere la sua forza di taglio è molto maggiore che sopra: grande quanto la forza con cui preme in basso contro la parete.
+
+Il punzonamento della platea: con facce lisce, a partire dal piede del pilastro.
+
+L’ancoraggio degli anelli e delle barre verticali e, dove le barre sono piegate, il calcestruzzo nella piega.
+
+Un momento nell’altra direzione allo stesso tempo.
+
+Il periodo prima della sigillatura, quando il pilastro sta solo su cunei.
+
+L’ampiezza delle fessure, la fondazione e il terreno di fondazione.
+
+Fatica, terremoto e incendio.
+
+### Profondità del pilastro nel bicchiere
+
+#### Profondità del pilastro nel bicchiere – GZT
+
+**Eccentricità del carico, riferita all’altezza del pilastro** *(per impostazione)*
+
+$$
+\epsilon = \frac{M_{Ed}}{N_{Ed} \cdot h} = \frac{150\,\mathrm{kNm}}{600\,\mathrm{kN} \cdot 400\,\mathrm{mm}} = 0.625
+$$
+
+**Multiplo dell’altezza del pilastro, 40 % in più con facce lisce** *(per impostazione)*
+
+$$
+\begin{aligned}
+  k_t &= 1.4 \cdot \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{\epsilon - 0.15}{2 - 0.15}\right];\ 2\right] \\
+  &= 1.4 \cdot \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{0.625 - 0.15}{2 - 0.15}\right];\ 2\right] \\
+  &= 2.28
+\end{aligned}
+$$
+
+**Profondità minima a cui deve essere infilato** *(per impostazione)*
+
+$$
+t_{min} = \max\left[k_t \cdot h;\ 500\,\mathrm{mm}\right] = \max\left[2.28 \cdot 400\,\mathrm{mm};\ 500\,\mathrm{mm}\right] = 912\,\mathrm{mm}
+$$
+
+**Profondità necessaria contro profondità del bicchiere**
+
+$$
+t_{min} = 912\,\mathrm{mm} \quad \le \quad t = 950\,\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{t,\text{GZT}} = \frac{t}{t_{min}} = \frac{950\,\mathrm{mm}}{912\,\mathrm{mm}} = 1.04 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Pressione sotto il piede del pilastro
+
+#### Pressione sotto il piede del pilastro – GZT
+
+**Resistenza alla compressione della malta, calcolata come per il calcestruzzo** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Pressione ammessa nella sigillatura: il calcestruzzo del bicchiere o la sigillatura** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Quanto porta la sigillatura sotto il pilastro** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+N_{Rd} = h \cdot b \cdot f_{Rd} = 400\,\mathrm{mm} \cdot 400\,\mathrm{mm} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 1920\,\mathrm{kN}
+$$
+
+**Sforzo normale contro resistenza**
+
+$$
+N_{Ed} = 600\,\mathrm{kN} \quad \le \quad N_{Rd} = 1920\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Nk,\text{GZT}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1920\,\mathrm{kN}}{600\,\mathrm{kN}} = 3.20 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Pressione del pilastro contro il bicchiere
+
+#### Pressione del pilastro contro il bicchiere – GZT
+
+**Forza con cui il pilastro preme in alto contro il bicchiere** *(per impostazione)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Resistenza alla compressione della malta, calcolata come per il calcestruzzo** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Pressione ammessa nella sigillatura: il calcestruzzo del bicchiere o la sigillatura** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right] = \min\left[20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}\right] = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Quanto porta la sigillatura nel terzo superiore** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+H_{Rd} = b \cdot \frac{t}{3} \cdot f_{Rd} = 400\,\mathrm{mm} \cdot \frac{950\,\mathrm{mm}}{3} \cdot 12\,\mathrm{N}/\mathrm{mm}^{2} = 1520\,\mathrm{kN}
+$$
+
+**Forza superiore contro resistenza della sigillatura**
+
+$$
+H_o = 274.3\,\mathrm{kN} \quad \le \quad H_{Rd} = 1520\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Ho,\text{GZT}} = \frac{H_{Rd}}{H_o} = \frac{1520\,\mathrm{kN}}{274.3\,\mathrm{kN}} = 5.54 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Anelli in alto nel bicchiere
+
+#### Anelli in alto nel bicchiere – GZT
+
+**Forza con cui il pilastro preme in alto contro il bicchiere** *(per impostazione)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Area degli anelli, un braccio in ogni parete longitudinale**
+
+$$
+A_s = 2 \cdot n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 1232\,\mathrm{mm}^{2}
+$$
+
+**Quanto trattengono gli anelli**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd} = 1232\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 535.4\,\mathrm{kN}
+$$
+
+**Forza contro resistenza degli anelli**
+
+$$
+H_o = 274.3\,\mathrm{kN} \quad \le \quad H_{s,Rd} = 535.4\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Ro,\text{GZT}} = \frac{H_{s,Rd}}{H_o} = \frac{535.4\,\mathrm{kN}}{274.3\,\mathrm{kN}} = 1.95 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Anelli in basso nel bicchiere
+
+#### Anelli in basso nel bicchiere – GZT
+
+**Forza con cui il pilastro preme in alto contro il bicchiere** *(per impostazione)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Forza con cui il pilastro preme in basso dall’altro lato** *(per impostazione)*
+
+$$
+H_u = H_o - V_{Ed} = 274.3\,\mathrm{kN} - 30\,\mathrm{kN} = 244.3\,\mathrm{kN}
+$$
+
+**Area degli anelli, un braccio in ogni parete longitudinale**
+
+$$
+A_s = 2 \cdot n_u \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 2 \cdot 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 1232\,\mathrm{mm}^{2}
+$$
+
+**Quanto trattengono gli anelli**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd} = 1232\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 535.4\,\mathrm{kN}
+$$
+
+**Forza contro resistenza degli anelli**
+
+$$
+H_u = 244.3\,\mathrm{kN} \quad \le \quad H_{s,Rd} = 535.4\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Ru,\text{GZT}} = \frac{H_{s,Rd}}{H_u} = \frac{535.4\,\mathrm{kN}}{244.3\,\mathrm{kN}} = 2.19 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Flessione della parete trasversale
+
+#### Flessione della parete trasversale – GZT
+
+**Forza con cui il pilastro preme in alto contro il bicchiere** *(per impostazione)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Larghezza esterna del bicchiere, perpendicolare alla forza di taglio**
+
+$$
+b_0 = b + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**Momento a metà della parete trasversale; il carico si distribuisce sulla larghezza dell’apertura** *(per impostazione)*
+
+$$
+M_{w,Ed} = \frac{H_o \cdot b_0}{8} = \frac{274.3\,\mathrm{kN} \cdot 1050\,\mathrm{mm}}{8} = 36\,\mathrm{kNm}
+$$
+
+**Area degli anelli sul lato esterno della parete trasversale**
+
+$$
+A_s = n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4} = 4 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 616\,\mathrm{mm}^{2}
+$$
+
+**Dalla faccia interna agli anelli**
+
+$$
+d = d_w - c - \frac{\varnothing_r}{2} = 250\,\mathrm{mm} - 35\,\mathrm{mm} - \frac{14\,\mathrm{mm}}{2} = 208\,\mathrm{mm}
+$$
+
+**Spessore compresso sul lato interno della parete trasversale**
+
+$$
+x = \frac{A_s \cdot f_{yd}}{\frac{t}{3} \cdot f_{cd}} = \frac{616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2}}{\frac{950\,\mathrm{mm}}{3} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}} = 42.3\,\mathrm{mm}
+$$
+
+**Quanto trattiene la parete trasversale**
+
+$$
+\begin{aligned}
+  M_{w,Rd} &= A_s \cdot f_{yd} \cdot \left(d - \frac{x}{2}\right) \\
+  &= 616\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(208\,\mathrm{mm} - \frac{42.3\,\mathrm{mm}}{2}\right) \\
+  &= 50\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Momento contro resistenza della parete trasversale**
+
+$$
+M_{w,Ed} = 36\,\mathrm{kNm} \quad \le \quad M_{w,Rd} = 50\,\mathrm{kNm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Mw,\text{GZT}} = \frac{M_{w,Rd}}{M_{w,Ed}} = \frac{50\,\mathrm{kNm}}{36\,\mathrm{kNm}} = 1.39 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Puntone nelle pareti longitudinali
+
+#### Puntone nelle pareti longitudinali – GZT
+
+**Forza con cui il pilastro preme in alto contro il bicchiere** *(per impostazione)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Lunghezza esterna del bicchiere nella direzione della forza di taglio**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**Inclinazione del puntone nelle pareti longitudinali** *(per impostazione)*
+
+$$
+\tan\alpha = \frac{\frac{2}{3} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{2}{3} \cdot 950\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.825
+$$
+
+**Inclinazione del puntone sull’orizzontale**
+
+$$
+\alpha = \arctan\left[\tan\alpha\right] = \arctan\left[0.825\right] = 39.5{}^{\circ}
+$$
+
+**Compressione nel puntone**
+
+$$
+D_{Ed} = \frac{H_o}{\cos \alpha} = \frac{274.3\,\mathrm{kN}}{\cos 39.5{}^{\circ}} = 355.7\,\mathrm{kN}
+$$
+
+**Resistenza alla compressione nel puntone: un’armatura lo attraversa in obliquo** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+f_{c,S} = 0.55 \cdot f_{cd} = 0.55 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 11\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Quanto porta nelle due pareti insieme** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+\begin{aligned}
+  D_{Rd} &= 2 \cdot d_w \cdot \frac{t}{3} \cdot \cos \alpha \cdot f_{c,S} \\
+  &= 2 \cdot 250\,\mathrm{mm} \cdot \frac{950\,\mathrm{mm}}{3} \cdot \cos 39.5{}^{\circ} \cdot 11\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 1343.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Compressione contro resistenza del puntone**
+
+$$
+D_{Ed} = 355.7\,\mathrm{kN} \quad \le \quad D_{Rd} = 1343.3\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Dk,\text{GZT}} = \frac{D_{Rd}}{D_{Ed}} = \frac{1343.3\,\mathrm{kN}}{355.7\,\mathrm{kN}} = 3.78 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Barre verticali del bicchiere
+
+#### Barre verticali del bicchiere – GZT
+
+**Forza con cui il pilastro preme in alto contro il bicchiere** *(per impostazione)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed} = \frac{3}{2} \cdot \frac{150\,\mathrm{kNm}}{950\,\mathrm{mm}} + \frac{5}{4} \cdot 30\,\mathrm{kN} = 274.3\,\mathrm{kN}
+$$
+
+**Lunghezza esterna del bicchiere nella direzione della forza di taglio**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right) = 400\,\mathrm{mm} + 2 \cdot \left(75\,\mathrm{mm} + 250\,\mathrm{mm}\right) = 1050\,\mathrm{mm}
+$$
+
+**Inclinazione del puntone nelle pareti longitudinali** *(per impostazione)*
+
+$$
+\tan\alpha = \frac{\frac{2}{3} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}} = \frac{\frac{2}{3} \cdot 950\,\mathrm{mm}}{0.85 \cdot 1050\,\mathrm{mm} - \frac{250\,\mathrm{mm}}{2}} = 0.825
+$$
+
+**Trazione nelle barre verticali** *(per impostazione)*
+
+$$
+Z_v = H_o \cdot \tan\alpha = 274.3\,\mathrm{kN} \cdot 0.825 = 226.4\,\mathrm{kN}
+$$
+
+**Area delle barre verticali su un lato**
+
+$$
+A_s = n_v \cdot \frac{\pi \cdot \left(\varnothing_v\right)^{2}}{4} = 6 \cdot \frac{\pi \cdot \left(14\,\mathrm{mm}\right)^{2}}{4} = 924\,\mathrm{mm}^{2}
+$$
+
+**Quanto trattengono le barre**
+
+$$
+Z_{Rd} = A_s \cdot f_{yd} = 924\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 401.6\,\mathrm{kN}
+$$
+
+**Trazione contro resistenza delle barre**
+
+$$
+Z_v = 226.4\,\mathrm{kN} \quad \le \quad Z_{Rd} = 401.6\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Zv,\text{GZT}} = \frac{Z_{Rd}}{Z_v} = \frac{401.6\,\mathrm{kN}}{226.4\,\mathrm{kN}} = 1.77 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -25535,6 +26005,154 @@ $$
 \eta_{c} = \left(\left(\beta_N\right)^{1.5} + \left(\beta_V\right)^{1.5}\right)^{2/3}
 $$
 
+### Profondità del pilastro nel bicchiere
+
+**Eccentricità del carico, riferita all’altezza del pilastro** *(per impostazione)*
+
+$$
+\epsilon = \frac{M_{Ed}}{N_{Ed} \cdot h}
+$$
+
+**Multiplo dell’altezza del pilastro, 40 % in più con facce lisce** *(per impostazione)*
+
+$$
+k_t = 1.4 \cdot \min\left[\max\left[1.5;\ 1.5 + 0.5 \cdot \frac{\epsilon - 0.15}{2 - 0.15}\right];\ 2\right]
+$$
+
+**Profondità minima a cui deve essere infilato** *(per impostazione)*
+
+$$
+t_{min} = \max\left[k_t \cdot h;\ 500\,\mathrm{mm}\right]
+$$
+
+### Pressione sotto il piede del pilastro
+
+**Pressione ammessa nella sigillatura: il calcestruzzo del bicchiere o la sigillatura** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+f_{Rd} = \min\left[f_{cd};\ 0.6 \cdot f_{cd,m}\right]
+$$
+
+**Quanto porta la sigillatura sotto il pilastro** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+N_{Rd} = h \cdot b \cdot f_{Rd}
+$$
+
+### Pressione del pilastro contro il bicchiere
+
+**Forza con cui il pilastro preme in alto contro il bicchiere** *(per impostazione)*
+
+$$
+H_o = \frac{3}{2} \cdot \frac{M_{Ed}}{t} + \frac{5}{4} \cdot V_{Ed}
+$$
+
+**Quanto porta la sigillatura nel terzo superiore** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+H_{Rd} = b \cdot \frac{t}{3} \cdot f_{Rd}
+$$
+
+### Anelli in alto nel bicchiere
+
+**Area degli anelli, un braccio in ogni parete longitudinale**
+
+$$
+A_s = 2 \cdot n_o \cdot \frac{\pi \cdot \left(\varnothing_r\right)^{2}}{4}
+$$
+
+**Quanto trattengono gli anelli**
+
+$$
+H_{s,Rd} = A_s \cdot f_{yd}
+$$
+
+### Anelli in basso nel bicchiere
+
+**Forza con cui il pilastro preme in basso dall’altro lato** *(per impostazione)*
+
+$$
+H_u = H_o - V_{Ed}
+$$
+
+### Flessione della parete trasversale
+
+**Larghezza esterna del bicchiere, perpendicolare alla forza di taglio**
+
+$$
+b_0 = b + 2 \cdot \left(t_m + d_w\right)
+$$
+
+**Momento a metà della parete trasversale; il carico si distribuisce sulla larghezza dell’apertura** *(per impostazione)*
+
+$$
+M_{w,Ed} = \frac{H_o \cdot b_0}{8}
+$$
+
+**Dalla faccia interna agli anelli**
+
+$$
+d = d_w - c - \frac{\varnothing_r}{2}
+$$
+
+**Spessore compresso sul lato interno della parete trasversale**
+
+$$
+x = \frac{A_s \cdot f_{yd}}{\frac{t}{3} \cdot f_{cd}}
+$$
+
+**Quanto trattiene la parete trasversale**
+
+$$
+M_{w,Rd} = A_s \cdot f_{yd} \cdot \left(d - \frac{x}{2}\right)
+$$
+
+### Puntone nelle pareti longitudinali
+
+**Lunghezza esterna del bicchiere nella direzione della forza di taglio**
+
+$$
+a_0 = h + 2 \cdot \left(t_m + d_w\right)
+$$
+
+**Inclinazione del puntone nelle pareti longitudinali** *(per impostazione)*
+
+$$
+\tan\alpha = \frac{\frac{2}{3} \cdot t}{0.85 \cdot a_0 - \frac{d_w}{2}}
+$$
+
+**Inclinazione del puntone sull’orizzontale**
+
+$$
+\alpha = \arctan\left[\tan\alpha\right]
+$$
+
+**Compressione nel puntone**
+
+$$
+D_{Ed} = \frac{H_o}{\cos \alpha}
+$$
+
+**Quanto porta nelle due pareti insieme** *(SIA 262:2025, 4.2.1.7)*
+
+$$
+D_{Rd} = 2 \cdot d_w \cdot \frac{t}{3} \cdot \cos \alpha \cdot f_{c,S}
+$$
+
+### Barre verticali del bicchiere
+
+**Trazione nelle barre verticali** *(per impostazione)*
+
+$$
+Z_v = H_o \cdot \tan\alpha
+$$
+
+**Quanto trattengono le barre**
+
+$$
+Z_{Rd} = A_s \cdot f_{yd}
+$$
+
 ### Fondazione
 
 **Angolo di attrito interno, valore di dimensionamento** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -27341,6 +27959,31 @@ $$
 | Calcestruzzo al taglio | GZT | $V_{Rd,cp} = 191.2\,\mathrm{kN}$ | $V_{Ed} = 80.0\,\mathrm{kN}$ | $2.39$ |
 | Calcestruzzo a trazione e al taglio | GZT | $1 = 1$ | $\eta_{c} = 0.741$ | $1.35$ |
 
+### Pilastro nel bicchiere
+
+**Dati del collegamento**
+
+$$
+h = 400\,\mathrm{mm} \qquad b = 400\,\mathrm{mm} \qquad t = 950\,\mathrm{mm} \qquad d_w = 250\,\mathrm{mm} \qquad t_m = 75\,\mathrm{mm} \qquad n_o = 4 \qquad \varnothing_r = 14\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $V_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ | $H_o\ [\mathrm{kN}]$ | $H_u\ [\mathrm{kN}]$ | $Z_v\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $30.0$ | $150.0$ | $274.3$ | $244.3$ | $226.4$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Profondità del pilastro nel bicchiere | GZT | $t = 950\,\mathrm{mm}$ | $t_{min} = 912\,\mathrm{mm}$ | $1.04$ |
+| Pressione sotto il piede del pilastro | GZT | $N_{Rd} = 1920.0\,\mathrm{kN}$ | $N_{Ed} = 600.0\,\mathrm{kN}$ | $3.20$ |
+| Pressione del pilastro contro il bicchiere | GZT | $H_{Rd} = 1520.0\,\mathrm{kN}$ | $H_o = 274.3\,\mathrm{kN}$ | $5.54$ |
+| Anelli in alto nel bicchiere | GZT | $H_{s,Rd} = 535.4\,\mathrm{kN}$ | $H_o = 274.3\,\mathrm{kN}$ | $1.95$ |
+| Anelli in basso nel bicchiere | GZT | $H_{s,Rd} = 535.4\,\mathrm{kN}$ | $H_u = 244.3\,\mathrm{kN}$ | $2.19$ |
+| Flessione della parete trasversale | GZT | $M_{w,Rd} = 50.0\,\mathrm{kNm}$ | $M_{w,Ed} = 36.0\,\mathrm{kNm}$ | $1.39$ |
+| Puntone nelle pareti longitudinali | GZT | $D_{Rd} = 1343.3\,\mathrm{kN}$ | $D_{Ed} = 355.7\,\mathrm{kN}$ | $3.78$ |
+| Barre verticali del bicchiere | GZT | $Z_{Rd} = 401.6\,\mathrm{kN}$ | $Z_v = 226.4\,\mathrm{kN}$ | $1.77$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -28592,6 +29235,26 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Distanza tra le due serie | $p$ | $160$ | mm | Valore predefinito |
 | Spessore della lamiera | $t_B$ | $12$ | mm | Valore predefinito |
 | Spessore della piastra d’ancoraggio | $t_P$ | $20$ | mm | Valore predefinito |
+| Diametro degli anelli | $\varnothing_r$ | $14$ | mm | Valore predefinito |
+| Diametro delle barre verticali | $\varnothing_v$ | $14$ | mm | Valore predefinito |
+| Larghezza del pilastro, perpendicolare alla forza di taglio | $b$ | $400$ | mm | Valore predefinito |
+| Copriferro degli anelli, all’esterno e in alto | $c$ | $35$ | mm | Valore predefinito |
+| Spessore delle pareti del bicchiere | $d_w$ | $250$ | mm | Valore predefinito |
+| Resistenza alla compressione della malta, caratteristica | $f_{ck,m}$ | $30$ | N/mm² | Valore predefinito |
+| Altezza del pilastro, nella direzione della forza di taglio | $h$ | $400$ | mm | Valore predefinito |
+| Anelli orizzontali nel terzo superiore | $n_o$ | $4$ |  | Valore predefinito |
+| Anelli orizzontali nel terzo inferiore | $n_u$ | $4$ |  | Valore predefinito |
+| Barre verticali del bicchiere sul lato teso | $n_v$ | $6$ |  | Valore predefinito |
+| Grado di conformità Pressione sotto il piede del pilastro – GZT | $\alpha_{Nk,\text{GZT}}$ | $3.20$ |  | calcolato |
+| Grado di conformità Flessione della parete trasversale – GZT | $\alpha_{Mw,\text{GZT}}$ | $1.39$ |  | calcolato |
+| Grado di conformità Anelli in alto nel bicchiere – GZT | $\alpha_{Ro,\text{GZT}}$ | $1.95$ |  | calcolato |
+| Grado di conformità Anelli in basso nel bicchiere – GZT | $\alpha_{Ru,\text{GZT}}$ | $2.19$ |  | calcolato |
+| Grado di conformità Barre verticali del bicchiere – GZT | $\alpha_{Zv,\text{GZT}}$ | $1.77$ |  | calcolato |
+| Grado di conformità Puntone nelle pareti longitudinali – GZT | $\alpha_{Dk,\text{GZT}}$ | $3.78$ |  | calcolato |
+| Grado di conformità Profondità del pilastro nel bicchiere – GZT | $\alpha_{t,\text{GZT}}$ | $1.04$ |  | calcolato |
+| Grado di conformità Pressione del pilastro contro il bicchiere – GZT | $\alpha_{Ho,\text{GZT}}$ | $5.54$ |  | calcolato |
+| Quanto il pilastro è infilato in profondità nel bicchiere | $t$ | $950$ | mm | Valore predefinito |
+| Spessore del giunto di malta | $t_m$ | $75$ | mm | Valore predefinito |
 | Larghezza del calcestruzzo sotto il pilastro, nella direzione delle ali | $B$ | $1200$ | mm | Valore predefinito |
 | Altezza del calcestruzzo sotto il pilastro | $H$ | $500$ | mm | Valore predefinito |
 | Lunghezza del calcestruzzo sotto il pilastro, nella direzione dell’anima | $L$ | $1200$ | mm | Valore predefinito |

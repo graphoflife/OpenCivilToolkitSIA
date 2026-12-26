@@ -4,8 +4,8 @@ opencivil/projekt/verbindung_beton.py -- Beton an Beton, wie die Oberfläche ihn
 VERANTWORTUNG:
 Die Masse einer Betonierfuge und eines Bewehrungsanschlusses als speicherbare
 Datenklassen (:class:`~opencivil.projekt.artteil.Artteil`): was beide haben
-(:class:`Fugenteil`), und je was nur einer hat. Dazu die einer Konsole und eines
-ausgeklinkten Auflagers. Die Vorgaben nennt
+(:class:`Fugenteil`), und je was nur einer hat. Dazu die einer Konsole, eines
+ausgeklinkten Auflagers und eines Köchers. Die Vorgaben nennt
 :mod:`opencivil.projekt.verbindung`.
 """
 
@@ -14,15 +14,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Dict, Tuple
 
-from opencivil.core.einheiten import EINHEITSLOS, MM
+from opencivil.core.einheiten import EINHEITSLOS, MM, N_PRO_MM2
 from opencivil.core.sprache import T
 from opencivil.projekt.artteil import Artteil
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich
 from opencivil.verbindungen.arten import (
-    betonauflager, betonierfuge as unter_schub, bewehrungsanschluss as mit_moment, konsole,
+    betonauflager, betonierfuge as unter_schub, bewehrungsanschluss as mit_moment, koecher, konsole,
 )
 from opencivil.verbindungen.fuge import Fugenflaeche, Stabende, Stablage
+from opencivil.verbindungen.koecher import Schalung
 
 if TYPE_CHECKING:
     from opencivil.projekt.verbindung import VerbindungEintrag
@@ -141,3 +142,32 @@ class BetonauflagerEintrag(Artteil):
 
     def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
         return {"ende": self.ende, "ende_unten": self.ende_unten}
+
+
+@dataclass
+class KoecherEintrag(Artteil):
+    """Eine Stütze 400 × 400 mm, 950 mm tief in einem Köcher mit glatten Flächen."""
+
+    VORGABEN = koecher.VORGABEN
+
+    h: float = bereich(400.0, heisst=T("Höhe der Stütze h"), einheit=MM, ueber=0.0)
+    b: float = bereich(400.0, heisst=T("Breite b"), einheit=MM, ueber=0.0)
+    schalung: Schalung = Schalung.GLATT
+    t: float = bereich(950.0, heisst=T("Tiefe t"), einheit=MM, ueber=0.0)
+    d_w: float = bereich(250.0, heisst=T("Wanddicke d_w"), einheit=MM, ueber=0.0)
+    t_m: float = bereich(75.0, heisst=T("Verguss t_m"), einheit=MM, ueber=0.0)
+    f_ckm: float = bereich(30.0, heisst=T("Festigkeit des Vergusses f_ck,m"), einheit=N_PRO_MM2, ab=20.0)
+    n_o: int = bereich(4, heisst=T("Ringe oben n_o"), einheit=EINHEITSLOS, ab=1, bis=20)
+    n_u: int = bereich(4, heisst=T("Ringe unten n_u"), einheit=EINHEITSLOS, ab=1, bis=20)
+    """Nur bei glatter Schalung gebraucht."""
+
+    D_r: float = bereich(14.0, heisst=T("Durchmesser ⌀_r"), einheit=MM, ab=6.0, bis=40.0)
+    c: float = bereich(35.0, heisst=T("Überdeckung c"), einheit=MM, ueber=0.0)
+    n_v: int = bereich(6, heisst=T("Senkrechte Stäbe n_v"), einheit=EINHEITSLOS, ab=2, bis=40)
+    D_v: float = bereich(14.0, heisst=T("Durchmesser ⌀_v"), einheit=MM, ab=6.0, bis=40.0)
+
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        return (self,)
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        return {"schalung": self.schalung}

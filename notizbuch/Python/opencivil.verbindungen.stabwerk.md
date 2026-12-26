@@ -1,5 +1,5 @@
 ---
-erzeugt: 3f2ef425c738
+erzeugt: 1a4d3be45e5a
 art: modul
 tags: [modul]
 ---
@@ -267,7 +267,9 @@ Wie dick die Strebe unter der Last ist, quer zu ihrer Richtung.
 
 - [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.betonauflager_bild]]
+- [[opencivil.verbindungen.arten.koecher]]
 - [[opencivil.verbindungen.arten.konsole]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.nachweise_ausklinkung]]
+- [[opencivil.verbindungen.nachweise_koecher]]
 - [[opencivil.verbindungen.nachweise_stabwerk]]

@@ -5117,4 +5117,235 @@ SAETZE: Dict[str, str] = {
             "EN 1992-4, de seconde main"),
     "Zum näheren Rand; die Rechnung nimmt ihn auf beiden Seiten an":
         "Jusqu’[Rand:au] le plus proche ; [Nachweis:le] le suppose des deux côtés",
+    "Auf allen vier Seiten gleich; üblich sind mindestens 200 mm":
+        "La même sur les quatre côtés ; au moins 200 mm est usuel",
+    "Ausmitte der Last, bezogen auf die Höhe der Stütze":
+        "[Ausmitte:Sg] [Last:du], rapportée à la hauteur [Stütze:du]",
+    "Biegung der Querwand": "[Biegung:Sg] de la [Wand:sg] transversale",
+    "Breite der Stütze, quer zur Querkraft": "Largeur [Stütze:du], perpendiculaire [Querkraft:au]",
+    "Breite des Köchers quer zur Querkraft, aussen":
+        "Largeur extérieure [Köcher:du], perpendiculaire [Querkraft:au]",
+    "Der Beton der Stütze ist mindestens so fest wie der des Köchers.":
+        "[Beton:Le] [Stütze:du] est au moins aussi résistant que celui [Köcher:du].",
+    "Der Köcher von oben": "[Köcher:Le] vu d’en haut",
+    "Dicke der Wände des Köchers": "Épaisseur [Wand:des] [Köcher:du]",
+    (
+        "Die Normalkraft geht ganz durch den Fuss der Stütze. Dass sie den Köcher niederdrückt, "
+        "zählt bei seinen Stäben nicht."):
+        (
+            "Tout [Normalkraft:le] passe par le pied [Stütze:du]. Qu’il appuie sur [Köcher:le] ne "
+            "compte pas pour ses [Stab:pl]."),
+    "Die Querwand ist zu dünn für so viele Ringe: der Beton findet kein Gleichgewicht.":
+        (
+            "La [Wand:sg] transversale est trop mince pour autant d’anneaux : [Beton:le] ne trouve"
+            " pas d’[Gleichgewicht:sg]."),
+    "Die Ringe haben in einem Drittel der Tiefe keinen Platz: t muss mehr als {ab:.0f} mm sein.":
+        (
+            "Les anneaux n’ont pas la place dans un tiers de la profondeur : t doit dépasser "
+            "{ab:.0f} mm."),
+    (
+        "Die Ringe liegen dicht: zwischen ihnen sind {ist:.0f} mm frei, es sollen mindestens "
+        "{ab:.0f} mm sein ({stelle})."):
+        (
+            "Les anneaux sont serrés : il reste {ist:.0f} mm libres entre eux, il en faudrait au "
+            "moins {ab:.0f} mm ({stelle})."),
+    "Die Rissbreite, das Fundament und der Baugrund.":
+        "[Rissbreite:Le], [Fundament:le] et [Baugrund:le].",
+    (
+        "Die Stütze selbst. Im Köcher ist ihre Querkraft viel grösser als darüber: so gross wie "
+        "die Kraft, mit der sie unten gegen die Wand drückt."):
+        (
+            "[Stütze:Le] elle-même. Dans [Köcher:le], son [Querkraft:sg] est bien plus grand "
+            "qu’au-dessus : aussi grand que la force avec laquelle elle appuie en bas contre "
+            "[Wand:le]."),
+    "Die Stütze zieht nach oben: wie der Verguss sie hält, ist hier nicht geprüft.":
+        (
+            "[Stütze:Le] tire vers le haut : la manière dont le scellement la retient n’est pas "
+            "vérifiée ici."),
+    "Die Wand ist zu dünn für ihre Stäbe: d_w muss mindestens {ab:.0f} mm sein.":
+        "[Wand:Le] est trop mince pour ses [Stab:pl] : d_w doit être d’au moins {ab:.0f} mm.",
+    "Die Zeit vor dem Verguss, wenn die Stütze nur auf Keilen steht.":
+        "La période avant le scellement, quand [Stütze:le] ne tient que sur des cales.",
+    "Druck der Stütze gegen den Köcher": "Pression [Stütze:du] contre [Köcher:le]",
+    "Druck negativ. Je weniger Druck, desto tiefer muss sie stecken":
+        "compression négative. Moins il y a de compression, plus elle doit être enfoncée",
+    "Druck unter dem Fuss der Stütze": "Pression sous le pied [Stütze:du]",
+    "Durchmesser der Ringe": "Diamètre des anneaux",
+    "Durchmesser der senkrechten Stäbe": "Diamètre des [Stab:pl] verticales",
+    "Ein Moment quer dazu zur gleichen Zeit.": "[Moment:Un] dans l’autre direction en même temps.",
+    (
+        "Eine Stütze {h:.0f} × {b:.0f} mm steckt {t:.0f} mm tief in einem Köcher mit glatten "
+        "Flächen und Wänden von {d_w:.0f} mm. N, V und M gelten an seinem oberen Rand."):
+        (
+            "[Stütze:Un] de {h:.0f} × {b:.0f} mm est enfoncée de {t:.0f} mm dans [Köcher:un] à "
+            "faces lisses et à [Wand:pl] de {d_w:.0f} mm. N, V et M s’appliquent à son [Rand:sg] "
+            "supérieur."),
+    (
+        "Eine Stütze {h:.0f} × {b:.0f} mm steckt {t:.0f} mm tief in einem Köcher mit rauen Flächen"
+        " und Wänden von {d_w:.0f} mm. N, V und M gelten an seinem oberen Rand."):
+        (
+            "[Stütze:Un] de {h:.0f} × {b:.0f} mm est enfoncée de {t:.0f} mm dans [Köcher:un] à "
+            "faces rugueuses et à [Wand:pl] de {d_w:.0f} mm. N, V et M s’appliquent à son "
+            "[Rand:sg] supérieur."),
+    (
+        "Eine vorgefertigte Stütze steckt in einem Becher aus Beton auf dem Fundament und ist "
+        "darin vergossen: eingespannt"):
+        (
+            "[Stütze:Un] préfabriquée est enfoncée dans un pot en [Beton:sg] sur [Fundament:le] et"
+            " y est scellée : encastrée"),
+    "Gedrückte Dicke der Querwand innen":
+        "Épaisseur comprimée du côté intérieur de la [Wand:sg] transversale",
+    "Geschlossen, aussen in den Wänden; innere zählen nicht":
+        "Fermés, du côté extérieur [Wand:des] ; les anneaux intérieurs ne comptent pas",
+    "Höhe der Stütze": "Hauteur [Stütze:du]",
+    "Höhe der Stütze, in der Richtung der Querkraft":
+        "Hauteur [Stütze:du], dans la direction [Querkraft:du]",
+    "Im Zweifel: der Verguss gibt nur Druck weiter, oben und unten braucht es Ringe":
+        (
+            "Dans le doute : le scellement ne transmet que la compression, et il faut des anneaux "
+            "en haut et en bas"),
+    "In der Querwand und ihren Ecken; auf der anderen Seite stehen gleich viele":
+        "Dans la [Wand:sg] transversale et ses coins ; il y en a autant de l’autre côté",
+    "In der Richtung von V": "Dans la direction de V",
+    "Quer zu V": "Perpendiculaire à V",
+    "Keine Normalkraft drückt die Stütze in den Köcher: es braucht die grösste Tiefe.":
+        (
+            "Aucun [Normalkraft:sg] n’appuie [Stütze:le] dans [Köcher:le] : il faut la plus grande"
+            " profondeur."),
+    "Kraft gegen Widerstand der Ringe": "Force contre [Widerstand:sg] des anneaux",
+    "Köcher und Verguss": "[Köcher:Sg] et scellement",
+    "Liegende Ringe": "Anneaux horizontaux",
+    "Liegende Ringe im oberen Drittel": "Anneaux horizontaux dans le tiers supérieur",
+    "Liegende Ringe im unteren Drittel": "Anneaux horizontaux dans le tiers inférieur",
+    "Länge des Köchers in der Richtung der Querkraft, aussen":
+        "Longueur extérieure [Köcher:du] dans la direction [Querkraft:du]",
+    "M und V drehen die Stütze im gleichen Sinn, auch wo ihre Vorzeichen es anders sagen.":
+        (
+            "M et V font tourner [Stütze:le] dans le même sens, même si leurs signes disent le "
+            "contraire."),
+    "Moment gegen Widerstand der Querwand":
+        "[Moment:Sg] contre [Widerstand:sg] de la [Wand:sg] transversale",
+    "Moment in der Mitte der Querwand; die Last verteilt sich auf die Breite des Lochs":
+        (
+            "[Moment:Sg] au milieu de la [Wand:sg] transversale ; [Last:le] se répartit sur la "
+            "largeur du trou"),
+    "Normalkraft gegen Widerstand": "[Normalkraft:Sg] contre [Widerstand:sg]",
+    "Nur bei glatter Schalung nötig": "Nécessaires seulement avec des faces lisses",
+    "Nötige Tiefe gegen Tiefe des Köchers": "Profondeur nécessaire contre profondeur [Köcher:du]",
+    "Obere Kraft gegen Widerstand des Vergusses":
+        "Force supérieure contre [Widerstand:sg] du scellement",
+    "Querschnitt der Ringe aussen in der Querwand":
+        "Aire des anneaux du côté extérieur de la [Wand:sg] transversale",
+    "Querschnitt der Ringe, je ein Schenkel in jeder Längswand":
+        "Aire des anneaux, un brin dans chaque [Wand:sg] longitudinale",
+    "Querschnitt der senkrechten Stäbe auf einer Seite": "Aire des [Stab:pl] verticales d’un côté",
+    "Rau": "Rugueux",
+    "Ringe": "Anneaux",
+    "Ringe oben": "Anneaux du haut",
+    "Ringe oben im Köcher": "Anneaux en haut [Köcher:du]",
+    "Ringe unten": "Anneaux du bas",
+    "Ringe unten im Köcher": "Anneaux en bas [Köcher:du]",
+    "Rund um die Stütze gleich, üblich sind 50 bis 100 mm":
+        "La même tout autour [Stütze:du] ; 50 à 100 mm est usuel",
+    "Schalung": "Coffrage",
+    "Schnitt in der Richtung der Querkraft": "[Schnitt:Sg] dans la direction [Querkraft:du]",
+    "Senkrechte Stäbe": "[Stab:Pl] verticales",
+    "Senkrechte Stäbe des Köchers": "[Stab:Pl] verticales [Köcher:du]",
+    "Senkrechte Stäbe des Köchers auf der gezogenen Seite":
+        "[Stab:Pl] verticales [Köcher:du] du côté tendu",
+    "So stark drückt die Stütze oben gegen den Köcher":
+        "Force avec laquelle [Stütze:le] appuie en haut contre [Köcher:le]",
+    "So stark drückt die Stütze unten auf der anderen Seite":
+        "Force avec laquelle [Stütze:le] appuie en bas de l’autre côté",
+    "So steil steht die Strebe in den Längswänden":
+        "Inclinaison [Druckstrebe:du] dans les [Wand:pl] longitudinales",
+    "So tief soll sie mindestens stecken": "Profondeur minimale à laquelle elle doit être enfoncée",
+    "So vielmal die Höhe der Stütze": "Multiple de la hauteur [Stütze:du]",
+    "So vielmal die Höhe der Stütze, bei glatter Schalung 40 % mehr":
+        "Multiple de la hauteur [Stütze:du], 40 % de plus avec des faces lisses",
+    "Strebe in den Längswänden": "[Druckstrebe:Sg] dans les [Wand:pl] longitudinales",
+    "Stäbe je Seite": "[Stab:Pl] par côté",
+    "Tiefe der Stütze im Köcher": "Profondeur [Stütze:du] dans [Köcher:le]",
+    "Vom oberen Rand bis zum Fuss der Stütze": "Du [Rand:sg] supérieur au pied [Stütze:du]",
+    "Von innen bis zu den Ringen": "De la face intérieure aux anneaux",
+    "Was der Verguss im oberen Drittel trägt": "Ce que porte le scellement dans le tiers supérieur",
+    "Was der Verguss unter der Stütze trägt": "Ce que porte le scellement sous [Stütze:le]",
+    "Was die Querwand hält": "Ce que retient la [Wand:sg] transversale",
+    "Was die Ringe halten": "Ce que retiennent les anneaux",
+    "Was im Verguss drücken darf: der Beton des Köchers oder der Verguss":
+        "Pression admise dans le scellement : [Beton:le] [Köcher:du] ou le scellement",
+    "Was sie in beiden Wänden zusammen trägt": "Ce qu’elle porte dans les deux [Wand:pl] ensemble",
+    "Wie tief die Stütze im Köcher steckt":
+        "Profondeur à laquelle [Stütze:le] est enfoncée dans [Köcher:le]",
+    "Zug in den senkrechten Stäben": "Traction dans les [Stab:pl] verticales",
+    "das Moment der Stütze; auf welche Seite, ist gleich":
+        "[Moment:le] [Stütze:du] ; le sens n’a pas d’importance",
+    (
+        "der Verguss, Beton oder Mörtel, rund um die Stütze und unter ihr. Er trägt hier nur 60 % "
+        "seiner Festigkeit"):
+        (
+            "le scellement, en [Beton:sg] ou en [Mörtel:sg], tout autour [Stütze:du] et dessous. "
+            "Il ne porte ici que 60 % de sa force"),
+    "der des Köchers. Der Beton der Stütze ist mindestens so fest":
+        "celui [Köcher:du]. [Beton:Le] [Stütze:du] est au moins aussi résistant",
+    "die Querkraft der Stütze": "[Querkraft:le] [Stütze:du]",
+    "je Kombination die Bemessungswerte am oberen Rand des Köchers":
+        "par combinaison, [Bemessungswert:les] au [Rand:sg] supérieur [Köcher:du]",
+    "oben und unten je in einem Drittel der Tiefe, gleichmässig verteilt":
+        "en haut et en bas, chaque fois dans un tiers de la profondeur, répartis régulièrement",
+    (
+        "rau heisst verzahnt, an der Stütze und am Köcher. Dann reicht eine kleinere Tiefe, und "
+        "unten braucht es keine Ringe"):
+        (
+            "rugueux veut dire cranté, sur [Stütze:le] et sur [Köcher:le]. Une profondeur moindre "
+            "suffit alors, et aucun anneau n’est nécessaire en bas"),
+    (
+        "sie bringen die Kraft der Stütze in die Längswände, und in der Querwand halten sie deren "
+        "Biegung"):
+        (
+            "ils amènent la force [Stütze:du] dans les [Wand:pl] longitudinales et, dans la "
+            "[Wand:sg] transversale, ils en reprennent [Biegung:le]"),
+    "sie zählt am meisten: doppelt so tief, und die Kräfte im Köcher sind halb so gross":
+        (
+            "elle compte le plus : deux fois plus profond, et les forces dans [Köcher:le] sont "
+            "deux fois plus petites"),
+    "vorgefertigt, rechteckig. Die Höhe liegt in der Richtung, in der sie sich neigt":
+        "préfabriquée, rectangulaire. La hauteur est dans la direction où elle s’incline",
+    (
+        "Bei rauer Schalung geht die untere Kraft in die Fundamentplatte: hier braucht es keine "
+        "Ringe."):
+        (
+            "Avec des faces rugueuses, la force inférieure passe dans la [Platte:sg] "
+            "[Fundament:du] : aucun anneau n’est nécessaire ici."),
+    (
+        "Beide Flächen sind verzahnt, etwa mit einem Wellblech geschalt: Stütze und Köcher wirken "
+        "zusammen"):
+        (
+            "Les deux faces sont crantées, coffrées par exemple avec [Blech:un] ondulée : "
+            "[Stütze:le] et [Köcher:le] agissent ensemble"),
+    "Das Durchstanzen der Fundamentplatte: bei glatter Schalung vom Fuss der Stütze aus.":
+        (
+            "[Durchstanzen:Le] de la [Platte:sg] [Fundament:du] : avec des faces lisses, à partir "
+            "du pied [Stütze:du]."),
+    (
+        "Das Durchstanzen der Fundamentplatte: bei rauer Schalung vom Köcher aus. Und wie die "
+        "Stäbe der Stütze ihren Zug über den Verguss an die senkrechten Stäbe des Köchers geben."):
+        (
+            "[Durchstanzen:Le] de la [Platte:sg] [Fundament:du] : avec des faces rugueuses, à "
+            "partir [Köcher:du]. Et la manière dont [Stab:les] [Stütze:du] transmettent leur "
+            "traction, à travers le scellement, aux [Stab:pl] verticales [Köcher:du]."),
+    (
+        "Die Verankerung der Ringe und der senkrechten Stäbe, und wo Stäbe abgebogen sind, der "
+        "Beton in der Biegung."):
+        (
+            "[Verankerung:Le] des anneaux et des [Stab:pl] verticales et, là où des [Stab:pl] sont"
+            " pliées, [Beton:le] à l’intérieur du pli."),
+    (
+        "sie halten den Köcher auf der Fundamentplatte. Gezählt sind die auf einer Seite: in der "
+        "Querwand und ihren Ecken"):
+        (
+            "elles retiennent [Köcher:le] sur la [Platte:sg] [Fundament:du]. On compte celles d’un"
+            " côté : dans la [Wand:sg] transversale et ses coins"),
+    "Überdeckung der Ringe, aussen und oben":
+        "[Betonüberdeckung:Sg] des anneaux, à l’extérieur et en haut",
 }

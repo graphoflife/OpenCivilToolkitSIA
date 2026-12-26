@@ -37,6 +37,9 @@ Ein Träger 300 × 650 mit einer Nase von 350 mm Höhe, darin vier ⌀14, dahint
 Bügel ⌀10 alle 50 mm und unten drei ⌀16.
 Eine Ankerplatte 260 × 200 × 20 mit zwei mal zwei Kopfbolzen 22 × 150, daran ein Blech
 von 220 × 12 mm, V in 60 mm Abstand, weit weg von jedem Rand.
+Eine Stütze 400 × 400, 950 mm tief in einem Köcher mit glatten Flächen, Wänden von
+250 mm und 75 mm Verguss mit f_ck = 30 N/mm²; oben und unten je vier Ringe ⌀14, auf jeder
+Seite sechs senkrechte ⌀14.
 """
 
 from __future__ import annotations
@@ -55,7 +58,7 @@ from opencivil.projekt.materialfelder import Wenn, materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.namen import erster_name, naechster_name
 from opencivil.projekt.verbindung_beton import (
-    BetonauflagerEintrag, BetonierfugeEintrag, BewehrungsanschlussEintrag, KonsoleEintrag,
+    BetonauflagerEintrag, BetonierfugeEintrag, BewehrungsanschlussEintrag, KoecherEintrag, KonsoleEintrag,
 )
 from opencivil.projekt.verbindung_fuss import (
     AnkerplatteEintrag, EinspannungEintrag, StahlauflagerEintrag, StuetzenfussEintrag,
@@ -410,8 +413,9 @@ class VerbindungEintrag(BauteilEintrag):
     betonstahl: str = materialfeld("betonstahl", wirkt=Wenn((
         {"art": (Verbindungsart.EINSPANNUNG,), "einspannung/verankerung": (Verankerung.STOSS,)},
         {"art": (Verbindungsart.BETONIERFUGE,), "betonierfuge/bewehrt": (True,)},
-        {"art": (Verbindungsart.BEWEHRUNGSANSCHLUSS, Verbindungsart.KONSOLE, Verbindungsart.BETONAUFLAGER)})))
-    """Der Betonstahl der Stäbe: der Anker, wo sie gerippt sind, der durch eine Fuge, oder eines Zugbands."""
+        {"art": (Verbindungsart.BEWEHRUNGSANSCHLUSS, Verbindungsart.KONSOLE, Verbindungsart.BETONAUFLAGER,
+                 Verbindungsart.KOECHER)})))
+    """Der Betonstahl der Stäbe: der Anker, wo sie gerippt sind, der durch eine Fuge, eines Zugbands oder Köchers."""
 
     fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T("Fahnenblech"))
     stirnplatte: StirnplatteEintrag = teil(StirnplatteEintrag, heisst=T("Kurze Stirnplatte"))
@@ -444,6 +448,7 @@ class VerbindungEintrag(BauteilEintrag):
                                                            heisst=T("Bewehrungsanschluss"))
     konsole: KonsoleEintrag = teil(KonsoleEintrag, heisst=T("Konsole"))
     betonauflager: BetonauflagerEintrag = teil(BetonauflagerEintrag, heisst=T("Ausgeklinktes Auflager"))
+    koecher: KoecherEintrag = teil(KoecherEintrag, heisst=T("Köcher"))
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 

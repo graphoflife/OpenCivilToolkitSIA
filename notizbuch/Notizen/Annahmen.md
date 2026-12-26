@@ -2018,6 +2018,18 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     fehlt, «Beton auf Zug» bleibt offen. Das Spalten steht unter «Nicht geprüft».
   - **Zug und Schub:** im Stahl quadratisch, im Beton mit der Hochzahl 1.5.
   - **Die Masse der Köpfe** kommen aus dem Datenblatt; Vorgabe für ⌀22 ist 35 × 10 mm.
+- Der Köcher, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Die Kräfte und die Tiefe** nach Leonhardt und Mönnig, Teil 3, gelesen im Handbuch
+    von FRILO. Keine Norm des SIA regelt den Köcher.
+  - **Die Querwand** ist hier dazugekommen: ein Balken zwischen den Längswänden, die Last
+    im Verguss unter 45° auf die Breite des Lochs verteilt, also M = H_o · b_0/8. Es zählt
+    der Schenkel der Ringe aussen, auf der Höhe t/3.
+  - **Die Strebe** in den Längswänden: so hoch wie der Druck oben (t/3), mit 0.55 · f_cd.
+  - **Der Verguss** trägt höchstens 0.6 · f_cd, wie eine Mörtelfuge (4.3.4.3.2), und nie
+    mehr als der Beton des Köchers.
+  - **Vorsichtig gerechnet:** M und V drehen im gleichen Sinn; N geht ganz durch den Fuss
+    und hilft den senkrechten Stäben nicht, auch bei rauer Schalung.
+  - **Zieht die Stütze nach oben,** bleibt der Nachweis am Fuss offen.
 - Das ausgeklinkte Auflager, nach Vorgabe, nicht nachgeschlagen – je prüfen. Für die
   Nase gilt, was bei der Konsole steht; dazu:
   - **Ein Stabwerk allein:** Strebe, Zugband in der Nase, Bügel dahinter, Stäbe unten.

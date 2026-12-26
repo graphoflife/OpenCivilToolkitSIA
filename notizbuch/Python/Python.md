@@ -1,5 +1,5 @@
 ---
-erzeugt: 2af92ec69c0f
+erzeugt: c5456285529f
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -533,6 +533,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.holzstuetze]] – eine Stütze aus Holz auf Beton.
       - [[opencivil.verbindungen.arten.knotenblech]] – ein Stab an einem Knotenblech.
       - [[opencivil.verbindungen.arten.knotenblech_bild]] – Ansicht und Schnitt eines Stabs am Knotenblech.
+      - [[opencivil.verbindungen.arten.koecher]] – eine Stütze aus Beton, eingespannt in einem Köcher.
+      - [[opencivil.verbindungen.arten.koecher_bild]] – Schnitt und Grundriss einer Stütze im Köcher.
       - [[opencivil.verbindungen.arten.konsole]] – eine kurze Konsole aus Beton an einer Stütze.
       - [[opencivil.verbindungen.arten.konsole_bild]] – Ansicht und Grundriss einer Konsole aus Beton.
       - [[opencivil.verbindungen.arten.kreuz_bild]] – Ansicht und Schnitt zweier gekreuzter Hölzer.
@@ -572,6 +574,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.hilfe]] – die Hilfe je Kapitel der Maske einer Verbindung.
     - [[opencivil.verbindungen.holzfuss]] – woraus ein Holz auf Beton für seine Nachweise besteht.
     - [[opencivil.verbindungen.knoten]] – woraus ein geschweisster Rahmenknoten für seine Nachweise besteht.
+    - [[opencivil.verbindungen.koecher]] – eine Stütze, die in einem Köcher aus Beton steckt.
   - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
       - [[opencivil.verbindungen.mittel.anker]] – Anker im Beton, die eine Fussplatte auf Zug halten.
       - [[opencivil.verbindungen.mittel.formteil]] – ein Blechformteil, dessen Widerstände im Datenblatt stehen.
@@ -599,6 +602,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).
     - [[opencivil.verbindungen.nachweise_holzfuss]] – die Nachweise für ein Holz auf Beton (SIA 265:2012, SIA 262:2025).
     - [[opencivil.verbindungen.nachweise_knoten]] – die Nachweise eines geschweissten Rahmenknotens (SIA 263:2013, 6.6).
+    - [[opencivil.verbindungen.nachweise_koecher]] – die Nachweise eines Köchers (SIA 262:2025).
     - [[opencivil.verbindungen.nachweise_nagel]] – die Nachweise am genagelten Holz (SIA 265:2012, 6.4).
     - [[opencivil.verbindungen.nachweise_stabwerk]] – die Nachweise einer kurzen Konsole aus Beton (SIA 262:2025).
     - [[opencivil.verbindungen.nachweise_stoss]] – was ein Stoss mit Laschen neben Schrauben und Löchern braucht.

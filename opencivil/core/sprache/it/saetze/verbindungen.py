@@ -5048,4 +5048,223 @@ SAETZE: Dict[str, str] = {
     "Zug beider Reihen zusammen": "Trazione delle due serie insieme",
     "Länge der Bolzen mit Kopf, nach dem Schweissen":
         "Lunghezza dei pioli con testa, dopo averli saldati",
+    "Auf allen vier Seiten gleich; üblich sind mindestens 200 mm":
+        "Uguale sui quattro lati; di solito almeno 200 mm",
+    "Ausmitte der Last, bezogen auf die Höhe der Stütze":
+        "[Ausmitte:Sg] [Last:del], riferita all’altezza [Stütze:del]",
+    (
+        "Bei rauer Schalung geht die untere Kraft in die Fundamentplatte: hier braucht es keine "
+        "Ringe."):
+        "Con facce scabre la forza inferiore va nella platea: qui non servono anelli.",
+    "Biegung der Querwand": "[Biegung:Sg] della [Wand:sg] trasversale",
+    "Breite der Stütze, quer zur Querkraft":
+        "Larghezza [Stütze:del], perpendicolare [Querkraft:al]",
+    "Breite des Köchers quer zur Querkraft, aussen":
+        "Larghezza esterna [Köcher:del], perpendicolare [Querkraft:al]",
+    "Das Durchstanzen der Fundamentplatte: bei glatter Schalung vom Fuss der Stütze aus.":
+        "[Durchstanzen:Il] della platea: con facce lisce, a partire dal piede [Stütze:del].",
+    (
+        "Das Durchstanzen der Fundamentplatte: bei rauer Schalung vom Köcher aus. Und wie die "
+        "Stäbe der Stütze ihren Zug über den Verguss an die senkrechten Stäbe des Köchers geben."):
+        (
+            "[Durchstanzen:Il] della platea: con facce scabre, a partire [Köcher:dal]. E come le "
+            "barre [Stütze:del] trasmettono la loro trazione, attraverso la sigillatura, alle "
+            "barre verticali [Köcher:del]."),
+    "Der Beton der Stütze ist mindestens so fest wie der des Köchers.":
+        "[Beton:Il] [Stütze:del] è resistente almeno quanto quello [Köcher:del].",
+    "Der Köcher von oben": "[Köcher:Il] dall’alto",
+    "Dicke der Wände des Köchers": "Spessore [Wand:dei] [Köcher:del]",
+    (
+        "Die Normalkraft geht ganz durch den Fuss der Stütze. Dass sie den Köcher niederdrückt, "
+        "zählt bei seinen Stäben nicht."):
+        (
+            "Tutto [Normalkraft:il] passa per il piede [Stütze:del]. Che prema sul [Köcher:sg] non"
+            " conta per le sue barre."),
+    "Die Querwand ist zu dünn für so viele Ringe: der Beton findet kein Gleichgewicht.":
+        (
+            "La [Wand:sg] trasversale è troppo sottile per così tanti anelli: [Beton:il] non trova"
+            " [Gleichgewicht:sg]."),
+    "Die Ringe haben in einem Drittel der Tiefe keinen Platz: t muss mehr als {ab:.0f} mm sein.":
+        "Gli anelli non trovano posto in un terzo della profondità: t deve superare {ab:.0f} mm.",
+    (
+        "Die Ringe liegen dicht: zwischen ihnen sind {ist:.0f} mm frei, es sollen mindestens "
+        "{ab:.0f} mm sein ({stelle})."):
+        (
+            "Gli anelli sono fitti: tra loro restano liberi {ist:.0f} mm, dovrebbero essere almeno"
+            " {ab:.0f} mm ({stelle})."),
+    "Die Rissbreite, das Fundament und der Baugrund.":
+        "[Rissbreite:Il], [Fundament:il] e [Baugrund:il].",
+    (
+        "Die Stütze selbst. Im Köcher ist ihre Querkraft viel grösser als darüber: so gross wie "
+        "die Kraft, mit der sie unten gegen die Wand drückt."):
+        (
+            "[Stütze:Il] stesso. [Köcher:Nel] la sua [Querkraft:sg] è molto maggiore che sopra: "
+            "grande quanto la forza con cui preme in basso contro [Wand:il]."),
+    "Die Stütze zieht nach oben: wie der Verguss sie hält, ist hier nicht geprüft.":
+        "[Stütze:Il] tira verso l’alto: come lo trattiene la sigillatura non è verificato qui.",
+    (
+        "Die Verankerung der Ringe und der senkrechten Stäbe, und wo Stäbe abgebogen sind, der "
+        "Beton in der Biegung."):
+        (
+            "[Verankerung:Il] degli anelli e delle barre verticali e, dove le barre sono piegate, "
+            "[Beton:il] nella piega."),
+    "Die Wand ist zu dünn für ihre Stäbe: d_w muss mindestens {ab:.0f} mm sein.":
+        "[Wand:Il] è troppo sottile per le sue barre: d_w deve essere almeno {ab:.0f} mm.",
+    "Die Zeit vor dem Verguss, wenn die Stütze nur auf Keilen steht.":
+        "Il periodo prima della sigillatura, quando [Stütze:il] sta solo su cunei.",
+    "Druck der Stütze gegen den Köcher": "Pressione [Stütze:del] contro [Köcher:il]",
+    "Druck negativ. Je weniger Druck, desto tiefer muss sie stecken":
+        "compressione negativa. Meno compressione c’è, più deve essere infilato in profondità",
+    "Druck unter dem Fuss der Stütze": "Pressione sotto il piede [Stütze:del]",
+    "Durchmesser der Ringe": "Diametro degli anelli",
+    "Durchmesser der senkrechten Stäbe": "Diametro delle barre verticali",
+    "Ein Moment quer dazu zur gleichen Zeit.":
+        "[Moment:Un] nell’altra direzione allo stesso tempo.",
+    (
+        "Eine Stütze {h:.0f} × {b:.0f} mm steckt {t:.0f} mm tief in einem Köcher mit glatten "
+        "Flächen und Wänden von {d_w:.0f} mm. N, V und M gelten an seinem oberen Rand."):
+        (
+            "[Stütze:Un] di {h:.0f} × {b:.0f} mm è infilato per {t:.0f} mm in [Köcher:un] con "
+            "facce lisce e [Wand:pl] di {d_w:.0f} mm. N, V e M valgono al suo [Rand:sg] superiore."),
+    (
+        "Eine Stütze {h:.0f} × {b:.0f} mm steckt {t:.0f} mm tief in einem Köcher mit rauen Flächen"
+        " und Wänden von {d_w:.0f} mm. N, V und M gelten an seinem oberen Rand."):
+        (
+            "[Stütze:Un] di {h:.0f} × {b:.0f} mm è infilato per {t:.0f} mm in [Köcher:un] con "
+            "facce scabre e [Wand:pl] di {d_w:.0f} mm. N, V e M valgono al suo [Rand:sg] "
+            "superiore."),
+    (
+        "Eine vorgefertigte Stütze steckt in einem Becher aus Beton auf dem Fundament und ist "
+        "darin vergossen: eingespannt"):
+        (
+            "[Stütze:Un] prefabbricato è infilato in un pozzetto di [Beton:sg] sulla "
+            "[Fundament:sg] e vi è sigillato: incastrato"),
+    "Gedrückte Dicke der Querwand innen":
+        "Spessore compresso sul lato interno della [Wand:sg] trasversale",
+    "Geschlossen, aussen in den Wänden; innere zählen nicht":
+        "Chiusi, sul lato esterno delle [Wand:pl]; quelli interni non contano",
+    "Höhe der Stütze": "Altezza [Stütze:del]",
+    "Höhe der Stütze, in der Richtung der Querkraft":
+        "Altezza [Stütze:del], nella direzione [Querkraft:del]",
+    "Im Zweifel: der Verguss gibt nur Druck weiter, oben und unten braucht es Ringe":
+        (
+            "Nel dubbio: la sigillatura trasmette solo compressione, e servono anelli in alto e in"
+            " basso"),
+    "In der Richtung von V": "Nella direzione di V",
+    "Quer zu V": "Perpendicolare a V",
+    "Keine Normalkraft drückt die Stütze in den Köcher: es braucht die grösste Tiefe.":
+        "Nessuno [Normalkraft:sg] preme [Stütze:il] [Köcher:nel]: serve la profondità massima.",
+    "Kraft gegen Widerstand der Ringe": "Forza contro [Widerstand:sg] degli anelli",
+    "Köcher und Verguss": "[Köcher:Sg] e sigillatura",
+    "Liegende Ringe": "Anelli orizzontali",
+    "Liegende Ringe im oberen Drittel": "Anelli orizzontali nel terzo superiore",
+    "Liegende Ringe im unteren Drittel": "Anelli orizzontali nel terzo inferiore",
+    "Länge des Köchers in der Richtung der Querkraft, aussen":
+        "Lunghezza esterna [Köcher:del] nella direzione [Querkraft:del]",
+    "M und V drehen die Stütze im gleichen Sinn, auch wo ihre Vorzeichen es anders sagen.":
+        "M e V fanno ruotare [Stütze:il] nello stesso senso, anche se i loro segni dicono altro.",
+    "Moment gegen Widerstand der Querwand":
+        "[Moment:Sg] contro [Widerstand:sg] della [Wand:sg] trasversale",
+    "Normalkraft gegen Widerstand": "[Normalkraft:Sg] contro [Widerstand:sg]",
+    "Nur bei glatter Schalung nötig": "Necessari solo con facce lisce",
+    "Nötige Tiefe gegen Tiefe des Köchers": "Profondità necessaria contro profondità [Köcher:del]",
+    "Obere Kraft gegen Widerstand des Vergusses":
+        "Forza superiore contro [Widerstand:sg] della sigillatura",
+    "Querschnitt der Ringe aussen in der Querwand":
+        "Area degli anelli sul lato esterno della [Wand:sg] trasversale",
+    "Querschnitt der Ringe, je ein Schenkel in jeder Längswand":
+        "Area degli anelli, un braccio in ogni [Wand:sg] longitudinale",
+    "Querschnitt der senkrechten Stäbe auf einer Seite": "Area delle barre verticali su un lato",
+    "Rau": "Scabro",
+    "Ringe": "Anelli",
+    "Ringe oben": "Anelli in alto",
+    "Ringe oben im Köcher": "Anelli in alto [Köcher:nel]",
+    "Ringe unten": "Anelli in basso",
+    "Ringe unten im Köcher": "Anelli in basso [Köcher:nel]",
+    "Rund um die Stütze gleich, üblich sind 50 bis 100 mm":
+        "Uguale tutt’attorno [Stütze:al]; di solito da 50 a 100 mm",
+    "Schalung": "Cassero",
+    "Schnitt in der Richtung der Querkraft": "[Schnitt:Sg] nella direzione [Querkraft:del]",
+    "Senkrechte Stäbe": "Barre verticali",
+    "Senkrechte Stäbe des Köchers": "Barre verticali [Köcher:del]",
+    "Senkrechte Stäbe des Köchers auf der gezogenen Seite":
+        "Barre verticali [Köcher:del] sul lato teso",
+    "So stark drückt die Stütze oben gegen den Köcher":
+        "Forza con cui [Stütze:il] preme in alto contro [Köcher:il]",
+    "So stark drückt die Stütze unten auf der anderen Seite":
+        "Forza con cui [Stütze:il] preme in basso dall’altro lato",
+    "So steil steht die Strebe in den Längswänden":
+        "Inclinazione [Druckstrebe:del] nelle [Wand:pl] longitudinali",
+    "So tief soll sie mindestens stecken": "Profondità minima a cui deve essere infilato",
+    "So vielmal die Höhe der Stütze": "Multiplo dell’altezza [Stütze:del]",
+    "So vielmal die Höhe der Stütze, bei glatter Schalung 40 % mehr":
+        "Multiplo dell’altezza [Stütze:del], 40 % in più con facce lisce",
+    "Strebe in den Längswänden": "[Druckstrebe:Sg] nelle [Wand:pl] longitudinali",
+    "Stäbe je Seite": "Barre per lato",
+    "Tiefe der Stütze im Köcher": "Profondità [Stütze:del] [Köcher:nel]",
+    "Vom oberen Rand bis zum Fuss der Stütze": "Dal [Rand:sg] superiore al piede [Stütze:del]",
+    "Von innen bis zu den Ringen": "Dalla faccia interna agli anelli",
+    "Was der Verguss im oberen Drittel trägt": "Quanto porta la sigillatura nel terzo superiore",
+    "Was der Verguss unter der Stütze trägt": "Quanto porta la sigillatura sotto [Stütze:il]",
+    "Was die Querwand hält": "Quanto trattiene la [Wand:sg] trasversale",
+    "Was die Ringe halten": "Quanto trattengono gli anelli",
+    "Was im Verguss drücken darf: der Beton des Köchers oder der Verguss":
+        "Pressione ammessa nella sigillatura: [Beton:il] [Köcher:del] o la sigillatura",
+    "Was sie in beiden Wänden zusammen trägt": "Quanto porta nelle due [Wand:pl] insieme",
+    "Wie tief die Stütze im Köcher steckt":
+        "Quanto [Stütze:il] è infilato in profondità [Köcher:nel]",
+    "Zug in den senkrechten Stäben": "Trazione nelle barre verticali",
+    "das Moment der Stütze; auf welche Seite, ist gleich":
+        "[Moment:il] [Stütze:del]; il verso non importa",
+    (
+        "der Verguss, Beton oder Mörtel, rund um die Stütze und unter ihr. Er trägt hier nur 60 % "
+        "seiner Festigkeit"):
+        (
+            "la sigillatura, di [Beton:sg] o di [Mörtel:sg], tutt’attorno [Stütze:al] e sotto. Qui"
+            " porta solo il 60 % della sua capacità"),
+    "der des Köchers. Der Beton der Stütze ist mindestens so fest":
+        "quello [Köcher:del]. [Beton:Il] [Stütze:del] è almeno altrettanto resistente",
+    "die Querkraft der Stütze": "[Querkraft:il] [Stütze:del]",
+    "je Kombination die Bemessungswerte am oberen Rand des Köchers":
+        "per ogni combinazione, [Bemessungswert:i] al [Rand:sg] superiore [Köcher:del]",
+    "oben und unten je in einem Drittel der Tiefe, gleichmässig verteilt":
+        "in alto e in basso, ognuno in un terzo della profondità, distribuiti in modo uniforme",
+    (
+        "rau heisst verzahnt, an der Stütze und am Köcher. Dann reicht eine kleinere Tiefe, und "
+        "unten braucht es keine Ringe"):
+        (
+            "scabro vuol dire dentato, sul [Stütze:sg] e sul [Köcher:sg]. Allora basta una "
+            "profondità minore, e in basso non servono anelli"),
+    (
+        "sie bringen die Kraft der Stütze in die Längswände, und in der Querwand halten sie deren "
+        "Biegung"):
+        (
+            "portano la forza [Stütze:del] nelle [Wand:pl] longitudinali e, nella [Wand:sg] "
+            "trasversale, ne assorbono [Biegung:il]"),
+    "sie zählt am meisten: doppelt so tief, und die Kräfte im Köcher sind halb so gross":
+        "conta più di tutto: profondità doppia, e le forze [Köcher:nel] si dimezzano",
+    "vorgefertigt, rechteckig. Die Höhe liegt in der Richtung, in der sie sich neigt":
+        "prefabbricato, rettangolare. L’altezza sta nella direzione in cui si inclina",
+    (
+        "Beide Flächen sind verzahnt, etwa mit einem Wellblech geschalt: Stütze und Köcher wirken "
+        "zusammen"):
+        (
+            "Entrambe le facce sono dentate, per esempio casserate con [Blech:sg] ondulata: "
+            "[Stütze:il] e [Köcher:il] lavorano insieme"),
+    "In der Querwand und ihren Ecken; auf der anderen Seite stehen gleich viele":
+        (
+            "Nella [Wand:sg] trasversale e nei suoi [Ecke:pl]; dall’altro lato ce ne sono "
+            "altrettante"),
+    "Moment in der Mitte der Querwand; die Last verteilt sich auf die Breite des Lochs":
+        (
+            "[Moment:Sg] a metà della [Wand:sg] trasversale; [Last:il] si distribuisce sulla "
+            "larghezza [Öffnung:del]"),
+    (
+        "sie halten den Köcher auf der Fundamentplatte. Gezählt sind die auf einer Seite: in der "
+        "Querwand und ihren Ecken"):
+        (
+            "trattengono [Köcher:il] sulla platea. Si contano quelle di un lato: nella [Wand:sg] "
+            "trasversale e nei suoi [Ecke:pl]"),
+    "Überdeckung der Ringe, aussen und oben":
+        "[Betonüberdeckung:Sg] degli anelli, all’esterno e in alto",
 }

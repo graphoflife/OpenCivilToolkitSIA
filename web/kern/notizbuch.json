@@ -449,6 +449,54 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Tiefe der Stütze im Köcher",
+      "pfad": "Formelsammlung/Themen/Tiefe der Stütze im Köcher.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Druck unter dem Fuss der Stütze",
+      "pfad": "Formelsammlung/Themen/Druck unter dem Fuss der Stütze.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Druck der Stütze gegen den Köcher",
+      "pfad": "Formelsammlung/Themen/Druck der Stütze gegen den Köcher.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Ringe oben im Köcher",
+      "pfad": "Formelsammlung/Themen/Ringe oben im Köcher.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Ringe unten im Köcher",
+      "pfad": "Formelsammlung/Themen/Ringe unten im Köcher.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Biegung der Querwand",
+      "pfad": "Formelsammlung/Themen/Biegung der Querwand.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Strebe in den Längswänden",
+      "pfad": "Formelsammlung/Themen/Strebe in den Längswänden.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Senkrechte Stäbe des Köchers",
+      "pfad": "Formelsammlung/Themen/Senkrechte Stäbe des Köchers.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -1311,6 +1359,29 @@
       ]
     },
     {
+      "name": "Äussere Breite eines Köchers",
+      "pfad": "Formelsammlung/Formeln/Äussere Breite eines Köchers.md",
+      "art": "formel",
+      "zeichen": [
+        "b_0"
+      ],
+      "themen": [
+        "Biegung der Querwand"
+      ]
+    },
+    {
+      "name": "Äussere Länge eines Köchers",
+      "pfad": "Formelsammlung/Formeln/Äussere Länge eines Köchers.md",
+      "art": "formel",
+      "zeichen": [
+        "a_0"
+      ],
+      "themen": [
+        "Strebe in den Längswänden",
+        "Senkrechte Stäbe des Köchers"
+      ]
+    },
+    {
       "name": "Äusserer Widerstand auf Druck",
       "pfad": "Formelsammlung/Formeln/Äusserer Widerstand auf Druck.md",
       "art": "formel",
@@ -1524,6 +1595,17 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Beiwert der Tiefe einer Stütze im Köcher",
+      "pfad": "Formelsammlung/Formeln/Beiwert der Tiefe einer Stütze im Köcher.md",
+      "art": "formel",
+      "zeichen": [
+        "k_t"
+      ],
+      "themen": [
+        "Tiefe der Stütze im Köcher"
       ]
     },
     {
@@ -2292,6 +2374,17 @@
       ]
     },
     {
+      "name": "Bezogene Ausmitte einer Stütze im Köcher",
+      "pfad": "Formelsammlung/Formeln/Bezogene Ausmitte einer Stütze im Köcher.md",
+      "art": "formel",
+      "zeichen": [
+        "\\epsilon"
+      ],
+      "themen": [
+        "Tiefe der Stütze im Köcher"
+      ]
+    },
+    {
       "name": "Bezogene Druckzonenhöhe",
       "pfad": "Formelsammlung/Formeln/Bezogene Druckzonenhöhe.md",
       "art": "formel",
@@ -2532,6 +2625,17 @@
       ],
       "themen": [
         "Querkraft am Fuss"
+      ]
+    },
+    {
+      "name": "Biegewiderstand der Querwand eines Köchers",
+      "pfad": "Formelsammlung/Formeln/Biegewiderstand der Querwand eines Köchers.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{w,Rd}"
+      ],
+      "themen": [
+        "Biegung der Querwand"
       ]
     },
     {
@@ -3091,6 +3195,17 @@
       ]
     },
     {
+      "name": "Druck in der Strebe eines Köchers",
+      "pfad": "Formelsammlung/Formeln/Druck in der Strebe eines Köchers.md",
+      "art": "formel",
+      "zeichen": [
+        "D_{Ed}"
+      ],
+      "themen": [
+        "Strebe in den Längswänden"
+      ]
+    },
+    {
       "name": "Druck in der Strebe eines Stabwerks",
       "pfad": "Formelsammlung/Formeln/Druck in der Strebe eines Stabwerks.md",
       "art": "formel",
@@ -3225,7 +3340,8 @@
       ],
       "themen": [
         "Schräge Strebe",
-        "Zugband"
+        "Zugband",
+        "Strebe in den Längswänden"
       ]
     },
     {
@@ -3236,7 +3352,9 @@
         "f_{cd,m}"
       ],
       "themen": [
-        "Verbindungen"
+        "Verbindungen",
+        "Druck unter dem Fuss der Stütze",
+        "Druck der Stütze gegen den Köcher"
       ]
     },
     {
@@ -3248,6 +3366,18 @@
       ],
       "themen": [
         "Druck am Versatz"
+      ]
+    },
+    {
+      "name": "Druckfestigkeit eines Vergusses",
+      "pfad": "Formelsammlung/Formeln/Druckfestigkeit eines Vergusses.md",
+      "art": "formel",
+      "zeichen": [
+        "f_{Rd}"
+      ],
+      "themen": [
+        "Druck unter dem Fuss der Stütze",
+        "Druck der Stütze gegen den Köcher"
       ]
     },
     {
@@ -3340,6 +3470,17 @@
       ]
     },
     {
+      "name": "Druckwiderstand der Strebe eines Köchers",
+      "pfad": "Formelsammlung/Formeln/Druckwiderstand der Strebe eines Köchers.md",
+      "art": "formel",
+      "zeichen": [
+        "D_{Rd}"
+      ],
+      "themen": [
+        "Strebe in den Längswänden"
+      ]
+    },
+    {
       "name": "Druckwiderstand der Strebe eines Stabwerks",
       "pfad": "Formelsammlung/Formeln/Druckwiderstand der Strebe eines Stabwerks.md",
       "art": "formel",
@@ -3348,6 +3489,17 @@
       ],
       "themen": [
         "Schräge Strebe"
+      ]
+    },
+    {
+      "name": "Druckwiderstand des Vergusses oben im Köcher",
+      "pfad": "Formelsammlung/Formeln/Druckwiderstand des Vergusses oben im Köcher.md",
+      "art": "formel",
+      "zeichen": [
+        "H_{Rd}"
+      ],
+      "themen": [
+        "Druck der Stütze gegen den Köcher"
       ]
     },
     {
@@ -3407,6 +3559,17 @@
       ]
     },
     {
+      "name": "Druckwiderstand unter dem Fuss einer Stütze im Köcher",
+      "pfad": "Formelsammlung/Formeln/Druckwiderstand unter dem Fuss einer Stütze im Köcher.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd}"
+      ],
+      "themen": [
+        "Druck unter dem Fuss der Stütze"
+      ]
+    },
+    {
       "name": "Druckwiderstand unter einem Flansch",
       "pfad": "Formelsammlung/Formeln/Druckwiderstand unter einem Flansch.md",
       "art": "formel",
@@ -3448,6 +3611,17 @@
       ],
       "themen": [
         "Druck unter der Lagerplatte"
+      ]
+    },
+    {
+      "name": "Druckzone der Querwand eines Köchers",
+      "pfad": "Formelsammlung/Formeln/Druckzone der Querwand eines Köchers.md",
+      "art": "formel",
+      "zeichen": [
+        "x"
+      ],
+      "themen": [
+        "Biegung der Querwand"
       ]
     },
     {
@@ -3805,6 +3979,14 @@
         "Beton auf Zug",
         "Beton auf Schub",
         "Beton auf Zug und Schub",
+        "Tiefe der Stütze im Köcher",
+        "Druck unter dem Fuss der Stütze",
+        "Druck der Stütze gegen den Köcher",
+        "Ringe oben im Köcher",
+        "Ringe unten im Köcher",
+        "Biegung der Querwand",
+        "Strebe in den Längswänden",
+        "Senkrechte Stäbe des Köchers",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -6953,6 +7135,17 @@
       ]
     },
     {
+      "name": "Mindesttiefe einer Stütze im Köcher",
+      "pfad": "Formelsammlung/Formeln/Mindesttiefe einer Stütze im Köcher.md",
+      "art": "formel",
+      "zeichen": [
+        "t_{min}"
+      ],
+      "themen": [
+        "Tiefe der Stütze im Köcher"
+      ]
+    },
+    {
       "name": "Mitte einer Aufhängung",
       "pfad": "Formelsammlung/Formeln/Mitte einer Aufhängung.md",
       "art": "formel",
@@ -7274,6 +7467,17 @@
       ]
     },
     {
+      "name": "Moment in der Querwand eines Köchers",
+      "pfad": "Formelsammlung/Formeln/Moment in der Querwand eines Köchers.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{w,Ed}"
+      ],
+      "themen": [
+        "Biegung der Querwand"
+      ]
+    },
+    {
       "name": "Moment in einer Ankerplatte am Blech",
       "pfad": "Formelsammlung/Formeln/Moment in einer Ankerplatte am Blech.md",
       "art": "formel",
@@ -7463,6 +7667,18 @@
       ],
       "themen": [
         "Grundbruch"
+      ]
+    },
+    {
+      "name": "Neigung der Strebe in einem Köcher",
+      "pfad": "Formelsammlung/Formeln/Neigung der Strebe in einem Köcher.md",
+      "art": "formel",
+      "zeichen": [
+        "\\tan\\alpha"
+      ],
+      "themen": [
+        "Strebe in den Längswänden",
+        "Senkrechte Stäbe des Köchers"
       ]
     },
     {
@@ -7677,6 +7893,22 @@
       ],
       "themen": [
         "Zwängung auf Biegung"
+      ]
+    },
+    {
+      "name": "Obere Kraft in einem Köcher",
+      "pfad": "Formelsammlung/Formeln/Obere Kraft in einem Köcher.md",
+      "art": "formel",
+      "zeichen": [
+        "H_o"
+      ],
+      "themen": [
+        "Druck der Stütze gegen den Köcher",
+        "Ringe oben im Köcher",
+        "Ringe unten im Köcher",
+        "Biegung der Querwand",
+        "Strebe in den Längswänden",
+        "Senkrechte Stäbe des Köchers"
       ]
     },
     {
@@ -9565,6 +9797,17 @@
       ]
     },
     {
+      "name": "Senkrechter Zug in einem Köcher",
+      "pfad": "Formelsammlung/Formeln/Senkrechter Zug in einem Köcher.md",
+      "art": "formel",
+      "zeichen": [
+        "Z_v"
+      ],
+      "themen": [
+        "Senkrechte Stäbe des Köchers"
+      ]
+    },
+    {
       "name": "Setzung aus Erstbelastung",
       "pfad": "Formelsammlung/Formeln/Setzung aus Erstbelastung.md",
       "art": "formel",
@@ -9810,6 +10053,18 @@
       ]
     },
     {
+      "name": "Stahlquerschnitt der Ringe eines Köchers",
+      "pfad": "Formelsammlung/Formeln/Stahlquerschnitt der Ringe eines Köchers.md",
+      "art": "formel",
+      "zeichen": [
+        "A_s"
+      ],
+      "themen": [
+        "Ringe oben im Köcher",
+        "Ringe unten im Köcher"
+      ]
+    },
+    {
       "name": "Stahlquerschnitt einer Aufhängung",
       "pfad": "Formelsammlung/Formeln/Stahlquerschnitt einer Aufhängung.md",
       "art": "formel",
@@ -9842,7 +10097,9 @@
       "themen": [
         "Zugband",
         "Stäbe unten im Träger",
-        "Verankerung der Stäbe unten"
+        "Verankerung der Stäbe unten",
+        "Biegung der Querwand",
+        "Senkrechte Stäbe des Köchers"
       ]
     },
     {
@@ -9947,6 +10204,17 @@
       ],
       "themen": [
         "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Statische Höhe der Querwand eines Köchers",
+      "pfad": "Formelsammlung/Formeln/Statische Höhe der Querwand eines Köchers.md",
+      "art": "formel",
+      "zeichen": [
+        "d"
+      ],
+      "themen": [
+        "Biegung der Querwand"
       ]
     },
     {
@@ -10562,6 +10830,17 @@
       "zeichen": [],
       "themen": [
         "Knicken"
+      ]
+    },
+    {
+      "name": "Untere Kraft in einem Köcher",
+      "pfad": "Formelsammlung/Formeln/Untere Kraft in einem Köcher.md",
+      "art": "formel",
+      "zeichen": [
+        "H_u"
+      ],
+      "themen": [
+        "Ringe unten im Köcher"
       ]
     },
     {
@@ -11326,6 +11605,17 @@
       ]
     },
     {
+      "name": "Winkel der Strebe in einem Köcher",
+      "pfad": "Formelsammlung/Formeln/Winkel der Strebe in einem Köcher.md",
+      "art": "formel",
+      "zeichen": [
+        "\\alpha"
+      ],
+      "themen": [
+        "Strebe in den Längswänden"
+      ]
+    },
+    {
       "name": "Winkel zwischen Kraft und Faser",
       "pfad": "Formelsammlung/Formeln/Winkel zwischen Kraft und Faser.md",
       "art": "formel",
@@ -11917,6 +12207,29 @@
       ],
       "themen": [
         "Sprödes Versagen unter Zug"
+      ]
+    },
+    {
+      "name": "Zugwiderstand der Ringe eines Köchers",
+      "pfad": "Formelsammlung/Formeln/Zugwiderstand der Ringe eines Köchers.md",
+      "art": "formel",
+      "zeichen": [
+        "H_{s,Rd}"
+      ],
+      "themen": [
+        "Ringe oben im Köcher",
+        "Ringe unten im Köcher"
+      ]
+    },
+    {
+      "name": "Zugwiderstand der senkrechten Stäbe eines Köchers",
+      "pfad": "Formelsammlung/Formeln/Zugwiderstand der senkrechten Stäbe eines Köchers.md",
+      "art": "formel",
+      "zeichen": [
+        "Z_{Rd}"
+      ],
+      "themen": [
+        "Senkrechte Stäbe des Köchers"
       ]
     },
     {
@@ -19540,7 +19853,8 @@
         "_stuetzenstoesse",
         "_konsolen",
         "_betonauflager",
-        "_ankerplatten"
+        "_ankerplatten",
+        "_koecher"
       ]
     },
     {
@@ -19696,6 +20010,7 @@
         "konsole",
         "betonauflager",
         "ankerplatte",
+        "koecher",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -20577,7 +20892,10 @@
         "KonsoleEintrag.wahlen",
         "BetonauflagerEintrag",
         "BetonauflagerEintrag.traeger_der_vorgaben",
-        "BetonauflagerEintrag.wahlen"
+        "BetonauflagerEintrag.wahlen",
+        "KoecherEintrag",
+        "KoecherEintrag.traeger_der_vorgaben",
+        "KoecherEintrag.wahlen"
       ]
     },
     {
@@ -23437,6 +23755,37 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.koecher",
+      "pfad": "Python/opencivil.verbindungen.arten.koecher.md",
+      "art": "modul",
+      "kurz": "eine Stütze aus Beton, eingespannt in einem Köcher.",
+      "stichworte": [
+        "Form",
+        "Form.aus",
+        "Form.pruefen",
+        "Form.hinweise",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Form.raumbild",
+        "Koecherfuss",
+        "Koecherfuss.fuellen",
+        "Koecherfuss.form_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.koecher_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.koecher_bild.md",
+      "art": "modul",
+      "kurz": "Schnitt und Grundriss einer Stütze im Köcher.",
+      "stichworte": [
+        "_ringhoehen",
+        "_ring",
+        "_senkrechte",
+        "bild",
+        "raum"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.konsole",
       "pfad": "Python/opencivil.verbindungen.arten.konsole.md",
       "art": "modul",
@@ -24220,6 +24569,30 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.koecher",
+      "pfad": "Python/opencivil.verbindungen.koecher.md",
+      "art": "modul",
+      "kurz": "eine Stütze, die in einem Köcher aus Beton steckt.",
+      "stichworte": [
+        "Schalung",
+        "Koecher",
+        "Koecher.glatt",
+        "Koecher.a_0",
+        "Koecher.b_0",
+        "Koecher.h_o",
+        "Koecher.z",
+        "Koecher.z_h",
+        "Koecher.tan_alpha",
+        "Koecher.flaeche",
+        "Koecher.d_r",
+        "Koecher.ringabstand",
+        "Koecherkraefte",
+        "gleichgewicht",
+        "ausmitte",
+        "tiefenbeiwert"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.mittel",
       "pfad": "Python/opencivil.verbindungen.mittel.md",
       "art": "modul",
@@ -24556,6 +24929,7 @@
         "tragfaehig",
         "fugenhinweis",
         "tragfaehig_schreiben",
+        "moertel_schreiben",
         "ueberstand_schreiben"
       ]
     },
@@ -24883,6 +25257,39 @@
         "Rippennaht.am_knoten",
         "Stegblechnaht",
         "Stegblechnaht.am_knoten"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise_koecher",
+      "pfad": "Python/opencivil.verbindungen.nachweise_koecher.md",
+      "art": "modul",
+      "kurz": "die Nachweise eines Köchers (SIA 262:2025).",
+      "stichworte": [
+        "kraft_oben_schreiben",
+        "verguss_schreiben",
+        "staebe_schreiben",
+        "_ImKoecher",
+        "_ImKoecher.fall",
+        "_ImKoecher.im_koecher",
+        "Einbindetiefe",
+        "Einbindetiefe.fall",
+        "Fussdruck",
+        "Fussdruck.fall",
+        "Wanddruck",
+        "Wanddruck.im_koecher",
+        "_Ringe",
+        "_Ringe.halten",
+        "RingeOben",
+        "RingeOben.im_koecher",
+        "RingeUnten",
+        "RingeUnten.im_koecher",
+        "Querwand",
+        "Querwand.im_koecher",
+        "neigung_schreiben",
+        "Laengswand",
+        "Laengswand.im_koecher",
+        "Senkrecht",
+        "Senkrecht.im_koecher"
       ]
     },
     {

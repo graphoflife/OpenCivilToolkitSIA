@@ -350,6 +350,26 @@ export const ZEICHEN = {
     pfade: ['M2 3h19v8h-7v9H2z', 'M7.5 5.5v12 M10.5 5.5v12', 'M14 16h8v6h-8z'],
     flaechen: ['M15.8 12h4v3h-4z'],
   },
+  // Eine Stütze, die in ihrem Köcher steckt.
+  'vb-art-koecher': {
+    pfade: ['M9 2h6v14H9z', 'M3 8h4v10h10V8h4v14H3z'],
+  },
+  'vb-koecher': {
+    pfade: ['M3 5h5v12h8V5h5v16H3z', 'M8 8.5h8'],
+  },
+  'vb-ringe': {
+    pfade: ['M3 3h18v18H3z', 'M8.5 8.5h7v7h-7z', 'M5.6 5.6h12.8v12.8H5.6z'],
+  },
+  'vb-senkrecht': {
+    pfade: ['M3 3h18v18H3z', 'M8.5 8.5h7v7h-7z', 'M5.7 5.7v.01 M5.7 10v.01 M5.7 14v.01 M5.7 18.3v.01',
+      'M18.3 5.7v.01 M18.3 10v.01 M18.3 14v.01 M18.3 18.3v.01'],
+  },
+  'vb-schalung-glatt': {
+    pfade: ['M4 3h6v18H4z', 'M14 3h6v18h-6z'],
+  },
+  'vb-schalung-rau': {
+    pfade: ['M4 3h6l-2 3 2 3-2 3 2 3-2 3 2 3H4z', 'M20 3h-6l2 3-2 3 2 3-2 3 2 3-2 3h6z'],
+  },
   'vb-nase': {
     pfade: ['M2 3h19v8h-7v9H2z', 'M5 8.5h13.5v-3'],
   },

@@ -254,9 +254,9 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       Schrauben. Die biegesteife Stirnplatte wartet auf SN EN 1993-1-8. Von Teil 8
       stehen die schrägen Vollgewindeschrauben, die genagelten Lochbleche, die
       genagelten Laschen, der Balkenschuh und die Winkelverbinder: Teil 8 ist
-      fertig (2026-12-25), nach der SIA 265 von 2012. Von Teil 9 steht der
-      Träger auf Beton, die Konsole, das ausgeklinkte Auflager und die Ankerplatte;
-      es folgt der Köcher; 10 Rohrknoten und Seltenes. Zum Stützenfuss gehören
+      fertig (2026-12-25), nach der SIA 265 von 2012. Teil 9 ist auch
+      fertig: der Träger auf Beton, die Konsole, das ausgeklinkte Auflager, die
+      Ankerplatte und der Köcher. Es bleibt 10, Rohrknoten und Seltenes. Zum Stützenfuss gehören
       später noch Rohre als Stütze und als Knagge.
 
 - [ ] **Normen, die nur der Benutzer beschaffen kann:** SIA 265:2021 (auch

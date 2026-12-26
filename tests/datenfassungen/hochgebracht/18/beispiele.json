@@ -1,5 +1,5 @@
 {
-  "datenfassung": 45,
+  "datenfassung": 46,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2987,6 +2987,21 @@
             "D_u": 16.0,
             "ende_unten": "haken"
           },
+          "koecher": {
+            "h": 400.0,
+            "b": 400.0,
+            "schalung": "glatt",
+            "t": 950.0,
+            "d_w": 250.0,
+            "t_m": 75.0,
+            "f_ckm": 30.0,
+            "n_o": 4,
+            "n_u": 4,
+            "D_r": 14.0,
+            "c": 35.0,
+            "n_v": 6,
+            "D_v": 14.0
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -3627,6 +3642,21 @@
             "n_u": 3,
             "D_u": 16.0,
             "ende_unten": "haken"
+          },
+          "koecher": {
+            "h": 400.0,
+            "b": 400.0,
+            "schalung": "glatt",
+            "t": 950.0,
+            "d_w": 250.0,
+            "t_m": 75.0,
+            "f_ckm": 30.0,
+            "n_o": 4,
+            "n_u": 4,
+            "D_r": 14.0,
+            "c": 35.0,
+            "n_v": 6,
+            "D_v": 14.0
           },
           "beschreibung": "",
           "kombinationen": [
@@ -15519,6 +15549,21 @@
             "D_u": 16.0,
             "ende_unten": "haken"
           },
+          "koecher": {
+            "h": 400.0,
+            "b": 400.0,
+            "schalung": "glatt",
+            "t": 950.0,
+            "d_w": 250.0,
+            "t_m": 75.0,
+            "f_ckm": 30.0,
+            "n_o": 4,
+            "n_u": 4,
+            "D_r": 14.0,
+            "c": 35.0,
+            "n_v": 6,
+            "D_v": 14.0
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -16168,6 +16213,21 @@
             "D_u": 16.0,
             "ende_unten": "haken"
           },
+          "koecher": {
+            "h": 400.0,
+            "b": 400.0,
+            "schalung": "glatt",
+            "t": 950.0,
+            "d_w": 250.0,
+            "t_m": 75.0,
+            "f_ckm": 30.0,
+            "n_o": 4,
+            "n_u": 4,
+            "D_r": 14.0,
+            "c": 35.0,
+            "n_v": 6,
+            "D_v": 14.0
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -16808,6 +16868,21 @@
             "n_u": 3,
             "D_u": 16.0,
             "ende_unten": "haken"
+          },
+          "koecher": {
+            "h": 400.0,
+            "b": 400.0,
+            "schalung": "glatt",
+            "t": 950.0,
+            "d_w": 250.0,
+            "t_m": 75.0,
+            "f_ckm": 30.0,
+            "n_o": 4,
+            "n_u": 4,
+            "D_r": 14.0,
+            "c": 35.0,
+            "n_v": 6,
+            "D_v": 14.0
           },
           "beschreibung": "",
           "kombinationen": [
@@ -17450,6 +17525,21 @@
             "D_u": 16.0,
             "ende_unten": "haken"
           },
+          "koecher": {
+            "h": 400.0,
+            "b": 400.0,
+            "schalung": "glatt",
+            "t": 950.0,
+            "d_w": 250.0,
+            "t_m": 75.0,
+            "f_ckm": 30.0,
+            "n_o": 4,
+            "n_u": 4,
+            "D_r": 14.0,
+            "c": 35.0,
+            "n_v": 6,
+            "D_v": 14.0
+          },
           "beschreibung": "",
           "kombinationen": [
             {
@@ -18090,6 +18180,21 @@
             "n_u": 3,
             "D_u": 16.0,
             "ende_unten": "haken"
+          },
+          "koecher": {
+            "h": 400.0,
+            "b": 400.0,
+            "schalung": "glatt",
+            "t": 950.0,
+            "d_w": 250.0,
+            "t_m": 75.0,
+            "f_ckm": 30.0,
+            "n_o": 4,
+            "n_u": 4,
+            "D_r": 14.0,
+            "c": 35.0,
+            "n_v": 6,
+            "D_v": 14.0
           },
           "beschreibung": "",
           "kombinationen": [
