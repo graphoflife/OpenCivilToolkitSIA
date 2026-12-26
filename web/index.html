@@ -201,7 +201,7 @@
       "./js/zeichnen.js": "./js/zeichnen.js?v=d91a92918ea8",
       "./js/zustand.js": "./js/zustand.js?v=576f897ee775",
       "./kern/notizbuch.json": "./kern/notizbuch.json?v=a9b760215071",
-      "./kern/quellen.json": "./kern/quellen.json?v=c4715326ea47",
+      "./kern/quellen.json": "./kern/quellen.json?v=5482e9b1eeda",
       "./sprachen/en.json": "./sprachen/en.json?v=c3c0dc2f1999",
       "./sprachen/fr.json": "./sprachen/fr.json?v=f586aff210ec",
       "./sprachen/it.json": "./sprachen/it.json?v=ceddfb3ccc1a"
@@ -289,51 +289,59 @@
      in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
      was neu ist. -->
 <!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-<template id="fassung" data-fassung="1.5" data-datenfassung="50">
+<template id="fassung" data-fassung="1.6" data-datenfassung="50">
   <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a>
   <ul lang="de">
-    <li>Neue App «Schnee und Wind»: Aus Ort, Grundriss und Dach rechnet sie die Schneelast und die Windlast nach SIA 261 auf jede Fläche des Gebäudes, mit Bild für jede Windrichtung.</li>
-    <li>Balkensysteme in 2D und 3D und Decken nehmen ihre Last auf Wunsch direkt aus «Schnee und Wind»: 1.26 kN/m² Schnee mal 5 m Einflussbreite gibt 6.3 kN/m. Ändert sich das Gebäude, ändern sich die Schnittgrössen mit.</li>
-    <li>Neue App «Stützmauern»: Winkelstützmauer oder Schwergewichtsmauer in einem einzigen Eintrag, mit mehreren Schichten, Grundwasser, Auflast und geneigtem Gelände. Geprüft werden Kippen, die Resultierende im Kern, Grundbruch, Gleiten und Setzung.</li>
-    <li>Bei der Winkelstützmauer prüft die App auch die Bewehrung von Wand und Fussplatte, bei der Schwergewichtsmauer aus unbewehrtem Beton zehn Fugen in der Mauer.</li>
-    <li>Korrektur bei Rissen: Bei Plattenbalken, Hohlkasten und Gebäudekernen zählt jetzt die dünnste gezogene Wand. Bisher waren Rissmoment und Mindestbewehrung dort zu klein. Ein älteres Projekt kann darum einen Nachweis neu nicht erfüllen; bitte nachsehen.</li>
-    <li>Korrektur bei der Querkraft: Eine neue Querschnittsanalyse zählt den Zug, den die Querkraft in der Längsbewehrung erzeugt, von selbst mit. Gespeicherte behalten ihre Wahl. Die Platte mit Bügeln nennt diese Kraft, weist sie aber noch nicht nach.</li>
-    <li>Die Druckdiagonalen lassen sich nur noch zwischen 25° und 45° neigen, und der Beiwert k_c ist höchstens 1. Ein älterer Eintrag mit anderen Werten öffnet wie bisher und steht dann rot.</li>
-    <li>Holz C16 unter Zug gilt jetzt als nicht erfüllt, weil SIA 265 dafür kein C16 zulässt. Bisher stand dort nur ein Hinweis.</li>
-    <li>Was falsch ist, steht jetzt auch direkt bei der Eingabe rot, etwa ein zu kleiner Abstand der Stäbe. Grau bleibt, was nur fehlt.</li>
+    <li>Neue App «Verbindungen»: 33 Arten für Stahl, Holz und Beton und ihre Übergänge, vom Fahnenblech über Schlitzblech, Versatz und Balkenschuh bis zu Stützenfuss, Konsole und Köcher.</li>
+    <li>Ein Beispiel: Ein IPE 300 hängt mit einem Fahnenblech und drei Schrauben M20 an einer Stütze HEA 200. Bei 100 kN ist das Loch im Steg des Trägers massgebend, zu 79 % ausgenützt; mehr als 127 kN trägt der Anschluss nicht.</li>
+    <li>Jede Verbindung lässt sich in 3D drehen und von allen Seiten ansehen. Ihre Kräfte gibt man ein, oder sie kommen vom Stabende eines Balkensystems.</li>
+    <li>Auch grössere Stahlknoten gehen: mehrere Träger und Streben an einer Stütze, oder ein freier Knoten, den man aus Stäben, Blechen, Nähten und Schrauben selbst zusammensetzt.</li>
+    <li>Gibt die Norm für einen Nachweis keine Formel, bleibt er offen und nennt den Grund, statt als erfüllt zu gelten. Die biegesteife Stirnplatte fehlt noch.</li>
+    <li>Lastkombinationen bilden sich auf Wunsch selbst nach SIA 260, in Balkensystemen, Decken und Mauerwerk: Man sagt je Lastfall nur, was er ist, etwa Nutzlast oder Schnee. Eigene von Hand gehen weiterhin.</li>
+    <li>Umhüllende in den Balkensystemen 2D und 3D: das Grösste und das Kleinste aus allen Kombinationen der Tragsicherheit, der Gebrauchstauglichkeit oder einer eigenen Auswahl, mit Stelle und Kombination.</li>
+    <li>Die Querschnittsanalyse nimmt aus einem Balkensystem jede Kombination für den Nachweis, zu dem sie gehört: die quasi-ständige zum Beispiel für die Stahlspannung. Bisher zählten alle zur Tragsicherheit, darum können ältere Projekte andere Ergebnisse zeigen.</li>
+    <li>Korrektur bei Platten mit Bügeln: Der Zug, den die Querkraft in der Längsbewehrung erzeugt, zählt jetzt mit. Im Beispiel fällt der Erfüllungsgrad von 1.57 auf 1.13. Ein älteres Projekt kann darum einen Nachweis neu nicht erfüllen; bitte nachsehen.</li>
+    <li>Korrektur bei der Durchbiegung: Im Balkensystem zählt sie jetzt gegenüber den Auflagern. Mit einem Knoten in der Mitte zeigte ein Balken bisher 1.60 mm statt 7.44 mm. Bei stark bewehrten Platten war sie ebenfalls zu klein.</li>
+    <li>Korrektur bei charakteristischen Werten: Sprödes Versagen, Querkraft ohne Bügel und Schubwände rechnen jetzt immer mit Bemessungswerten. Wer schon mit Bemessungswerten rechnet, sieht keine andere Zahl.</li>
   </ul>
   <ul lang="en">
-    <li>New app “Snow and wind”: from the location, the plan and the roof, it calculates the snow load and the wind load to SIA 261 on every surface of the building, with a drawing for each wind direction.</li>
-    <li>Beam systems in 2D and 3D and floor slabs can take their load directly from “Snow and wind”: 1.26 kN/m² of snow times a tributary width of 5 m gives 6.3 kN/m. If the building changes, the internal forces change with it.</li>
-    <li>New app “Retaining walls”: an L-shaped retaining wall or a gravity wall in a single entry, with several layers, groundwater, surcharge and sloping terrain. It checks overturning, the resultant within the kern, bearing capacity failure, sliding and settlement.</li>
-    <li>For the L-shaped retaining wall, the app also checks the reinforcement of the stem and the base slab; for the gravity wall in unreinforced concrete, it checks ten joints in the wall.</li>
-    <li>Correction for cracking: for T-beams, box sections and building cores, the thinnest wall in tension now counts. Until now, the cracking moment and the minimum reinforcement were too small there. An older project may therefore no longer satisfy a verification; please check.</li>
-    <li>Correction for shear: a new cross-section analysis now automatically includes the tension that the shear force causes in the longitudinal reinforcement. Saved ones keep their setting. The slab with stirrups states this force but does not verify it yet.</li>
-    <li>The compression diagonals can now only be inclined between 25° and 45°, and the factor k_c is at most 1. An older entry with other values opens as before and is then shown in red.</li>
-    <li>Timber C16 in tension now counts as not satisfied, because SIA 265 does not allow C16 for this. Until now there was only a note.</li>
-    <li>What is wrong is now also shown in red right next to the input, for example a bar spacing that is too small. What is only missing stays grey.</li>
+    <li>New app “Connections”: 33 types for steel, timber and concrete and the transitions between them, from the fin plate, slotted-in plate, step joint and joist hanger to the column base, corbel and socket.</li>
+    <li>An example: an IPE 300 is connected to an HEA 200 column with a fin plate and three M20 bolts. At 100 kN, the hole in the beam web governs, with 79 % utilisation; the connection carries no more than 127 kN.</li>
+    <li>Every connection can be rotated in 3D and viewed from all sides. You enter its forces, or they come from the member end of a beam system.</li>
+    <li>Larger steel joints work too: several beams and braces on one column, or a free-form joint that you assemble yourself from members, plates, welds and bolts.</li>
+    <li>If the standard gives no formula for a verification, it stays open and states the reason instead of counting as satisfied. The moment-resisting end plate is still missing.</li>
+    <li>Load combinations can now form themselves to SIA 260, in beam systems, floor slabs and masonry: for each load case you only state what it is, for example imposed load or snow. Your own combinations by hand still work.</li>
+    <li>Envelopes in the 2D and 3D beam systems: the largest and the smallest value from all combinations for structural safety, for serviceability or from your own selection, with position and combination.</li>
+    <li>The cross-section analysis now takes each combination of a beam system for the verification it belongs to: the quasi-permanent one, for example, for the steel stress. Until now all of them counted towards structural safety, so older projects may show different results.</li>
+    <li>Correction for slabs with stirrups: the tension that the shear force causes in the longitudinal reinforcement now counts. In the example, the degree of compliance drops from 1.57 to 1.13. An older project may therefore no longer satisfy a verification; please check.</li>
+    <li>Correction for deflection: in the beam system it is now measured relative to the supports. With a node at midspan, a beam used to show 1.60 mm instead of 7.44 mm. For heavily reinforced slabs it was also too small.</li>
+    <li>Correction for characteristic values: brittle failure, shear without stirrups and shear walls now always use design values. If you already calculate with design values, no number changes.</li>
   </ul>
   <ul lang="fr">
-    <li>Nouvelle application « Neige et vent » : à partir du lieu, du plan et du toit, elle calcule la charge de neige et la charge de vent selon SIA 261 sur chaque surface du bâtiment, avec un dessin pour chaque direction du vent.</li>
-    <li>Les systèmes de poutres 2D et 3D et les planchers peuvent reprendre leur charge directement de « Neige et vent » : 1.26 kN/m² de neige fois 5 m de largeur d’influence donnent 6.3 kN/m. Si le bâtiment change, les efforts intérieurs changent aussi.</li>
-    <li>Nouvelle application « Murs de soutènement » : mur en L ou mur-poids en une seule entrée, avec plusieurs couches, l’eau souterraine, une surcharge et un terrain en pente. Elle vérifie le basculement, la résultante dans le noyau central, la rupture du sol de fondation, le glissement et le tassement.</li>
-    <li>Pour le mur en L, l’application vérifie aussi l’armature du voile et de la semelle ; pour le mur-poids en béton non armé, elle vérifie dix joints dans le mur.</li>
-    <li>Correction pour la fissuration : pour les poutres en T, les caissons et les noyaux de bâtiment, c’est désormais la paroi tendue la plus mince qui compte. Jusqu’ici, le moment de fissuration et l’armature minimale y étaient trop petits. Un projet plus ancien peut donc ne plus satisfaire une vérification ; à contrôler.</li>
-    <li>Correction pour l’effort tranchant : une nouvelle analyse de section tient compte d’elle-même de la traction que l’effort tranchant crée dans l’armature longitudinale. Les analyses enregistrées gardent leur réglage. La dalle avec étriers indique cette force, mais ne la vérifie pas encore.</li>
-    <li>Les bielles de compression ne peuvent plus être inclinées qu’entre 25° et 45°, et le coefficient k_c vaut au plus 1. Une entrée plus ancienne avec d’autres valeurs s’ouvre comme avant et apparaît alors en rouge.</li>
-    <li>Le bois C16 en traction est désormais considéré comme non satisfait, car SIA 265 n’y admet pas le C16. Jusqu’ici, il n’y avait qu’une remarque.</li>
-    <li>Ce qui est faux apparaît désormais en rouge aussi à côté de la saisie, par exemple un espacement des barres trop petit. Ce qui manque seulement reste gris.</li>
+    <li>Nouvelle application « Assemblages » : 33 types pour l’acier, le bois et le béton et leurs transitions, du plat d’attache, de la tôle insérée, de l’embrèvement et du sabot de charpente au pied de colonne, à la console courte et à l’encuvement.</li>
+    <li>Un exemple : un IPE 300 est fixé à une colonne HEA 200 par un plat d’attache et trois boulons M20. À 100 kN, le trou dans l’âme de la poutre est déterminant, utilisé à 79 % ; l’assemblage ne porte pas plus de 127 kN.</li>
+    <li>Chaque assemblage peut être tourné en 3D et regardé de tous les côtés. On saisit ses efforts, ou ils viennent de l’extrémité d’une barre d’un système de poutres.</li>
+    <li>Des nœuds métalliques plus grands sont aussi possibles : plusieurs poutres et diagonales sur une colonne, ou un nœud libre que l’on compose soi-même de barres, de tôles, de soudures et de boulons.</li>
+    <li>Si la norme ne donne pas de formule pour une vérification, celle-ci reste ouverte et indique la raison, au lieu de passer pour satisfaite. La platine d’about rigide en flexion manque encore.</li>
+    <li>Les combinaisons de charges peuvent se former d’elles-mêmes selon SIA 260, dans les systèmes de poutres, les planchers et la maçonnerie : pour chaque cas de charge, on indique seulement ce qu’il est, par exemple charge utile ou neige. Les combinaisons à la main restent possibles.</li>
+    <li>Enveloppes dans les systèmes de poutres 2D et 3D : la plus grande et la plus petite valeur de toutes les combinaisons de la sécurité structurale, de l’aptitude au service ou d’un choix personnel, avec l’endroit et la combinaison.</li>
+    <li>L’analyse de section prend chaque combinaison d’un système de poutres pour la vérification à laquelle elle appartient : la quasi permanente, par exemple, pour la contrainte de l’acier. Jusqu’ici, toutes comptaient pour la sécurité structurale ; des projets plus anciens peuvent donc montrer d’autres résultats.</li>
+    <li>Correction pour les dalles avec étriers : la traction que l’effort tranchant crée dans l’armature longitudinale compte désormais. Dans l’exemple, le degré de conformité passe de 1.57 à 1.13. Un projet plus ancien peut donc ne plus satisfaire une vérification ; à contrôler.</li>
+    <li>Correction pour la flèche : dans le système de poutres, elle se mesure désormais par rapport aux appuis. Avec un nœud à mi-portée, une poutre montrait jusqu’ici 1.60 mm au lieu de 7.44 mm. Pour les dalles fortement armées, elle était aussi trop petite.</li>
+    <li>Correction pour les valeurs caractéristiques : la rupture fragile, l’effort tranchant sans étriers et les parois de contreventement se calculent désormais toujours avec les valeurs de dimensionnement. Si vous calculez déjà avec celles-ci, aucun chiffre ne change.</li>
   </ul>
   <ul lang="it">
-    <li>Nuova app «Neve e vento»: da luogo, pianta e tetto calcola il carico da neve e il carico del vento secondo SIA 261 su ogni superficie dell’edificio, con un disegno per ogni direzione del vento.</li>
-    <li>I sistemi di travi 2D e 3D e i solai possono prendere il loro carico direttamente da «Neve e vento»: 1.26 kN/m² di neve per 5 m di larghezza d’influenza danno 6.3 kN/m. Se l’edificio cambia, cambiano anche le sollecitazioni.</li>
-    <li>Nuova app «Muri di sostegno»: muro a L o muro a gravità in una sola voce, con più strati, acqua sotterranea, sovraccarico e terreno in pendenza. Verifica il ribaltamento, la risultante nel nocciolo centrale d’inerzia, la rottura del terreno di fondazione, lo scorrimento e il cedimento.</li>
-    <li>Per il muro a L l’app verifica anche l’armatura della parete e della soletta di base; per il muro a gravità in calcestruzzo non armato verifica dieci giunti nel muro.</li>
-    <li>Correzione per la fessurazione: per travi a T, cassoni e nuclei di edifici conta ora la parete tesa più sottile. Finora il momento di fessurazione e l’armatura minima erano lì troppo piccoli. Un progetto più vecchio può quindi non soddisfare più una verifica; da controllare.</li>
-    <li>Correzione per la forza di taglio: una nuova analisi della sezione considera da sé la trazione che la forza di taglio provoca nell’armatura longitudinale. Quelle salvate mantengono la loro scelta. La piastra con staffe indica questa forza, ma non la verifica ancora.</li>
-    <li>Le diagonali compresse si possono inclinare solo tra 25° e 45°, e il coefficiente k_c è al massimo 1. Una voce più vecchia con altri valori si apre come prima e appare poi in rosso.</li>
-    <li>Il legno C16 in trazione è ora considerato non soddisfatto, perché SIA 265 non vi ammette il C16. Finora c’era solo un’avvertenza.</li>
-    <li>Ciò che è sbagliato appare ora in rosso anche accanto all’immissione, per esempio una distanza tra le barre troppo piccola. Ciò che manca soltanto resta grigio.</li>
+    <li>Nuova app «Collegamenti»: 33 tipi per acciaio, legno e calcestruzzo e i loro passaggi, dal piatto d’attacco, dalla lamiera interna, dal giunto a dente e dalla scarpa metallica fino al piede di pilastro, alla mensola e al bicchiere.</li>
+    <li>Un esempio: un IPE 300 è fissato a un pilastro HEA 200 con un piatto d’attacco e tre bulloni M20. Con 100 kN è determinante il foro nell’anima della trave, sfruttato al 79 %; il collegamento non porta più di 127 kN.</li>
+    <li>Ogni collegamento si può ruotare in 3D e guardare da tutti i lati. Le sue forze si immettono a mano, oppure vengono dall’estremità di un’asta di un sistema di travi.</li>
+    <li>Sono possibili anche nodi in acciaio più grandi: più travi e diagonali su un pilastro, oppure un nodo libero che si compone da sé con aste, lamiere, saldature e bulloni.</li>
+    <li>Se la norma non dà una formula per una verifica, questa resta aperta e indica il motivo, invece di valere come soddisfatta. La piastra di testa rigida a flessione manca ancora.</li>
+    <li>Le combinazioni di carico si possono formare da sé secondo SIA 260, nei sistemi di travi, nei solai e nella muratura: per ogni caso di carico si indica solo che cosa è, per esempio carico utile o neve. Le combinazioni a mano restano possibili.</li>
+    <li>Inviluppi nei sistemi di travi 2D e 3D: il valore più grande e il più piccolo di tutte le combinazioni della sicurezza strutturale, dell’efficienza funzionale o di una scelta propria, con posizione e combinazione.</li>
+    <li>L’analisi della sezione prende ogni combinazione di un sistema di travi per la verifica a cui appartiene: quella quasi permanente, per esempio, per la tensione dell’acciaio. Finora contavano tutte per la sicurezza strutturale; progetti più vecchi possono quindi mostrare altri risultati.</li>
+    <li>Correzione per le piastre con staffe: la trazione che la forza di taglio provoca nell’armatura longitudinale ora conta. Nell’esempio il grado di conformità scende da 1.57 a 1.13. Un progetto più vecchio può quindi non soddisfare più una verifica; da controllare.</li>
+    <li>Correzione per la freccia: nel sistema di travi si misura ora rispetto agli appoggi. Con un nodo a metà campata una trave mostrava finora 1.60 mm invece di 7.44 mm. Anche per le piastre fortemente armate era troppo piccola.</li>
+    <li>Correzione per i valori caratteristici: la rottura fragile, la forza di taglio senza staffe e le pareti di taglio si calcolano ora sempre con i valori di dimensionamento. Chi calcola già con questi non vede cambiare alcun numero.</li>
   </ul>
 </template>
 <!-- Ende der Fassung -->
