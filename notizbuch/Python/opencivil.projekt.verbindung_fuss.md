@@ -1,5 +1,5 @@
 ---
-erzeugt: 8d27999b19b0
+erzeugt: 81895bdd3dd9
 art: modul
 tags: [modul]
 ---
@@ -182,6 +182,51 @@ def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[Proj
 def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
 ```
 
+### AnkerplatteEintrag
+
+```python
+@dataclass
+class AnkerplatteEintrag(Artteil)
+```
+
+Ein Blech an einer Platte mit zwei Reihen zu zwei Kopfbolzen, mitten in einer Wand.
+
+- `VORGABEN = ankerplatte.VORGABEN`
+- `h_B: float = bereich(220.0, heisst=T('Höhe des Blechs h_B'), einheit=MM, ab=40.0)`
+- `t_B: float = bereich(12.0, heisst=T('Blechdicke t_B'), einheit=MM, ueber=0.0)`
+- `e: float = bereich(60.0, heisst=T('Abstand der Querkraft e'), einheit=MM, ab=0.0)`
+- `a: float = bereich(5.0, heisst=T('Kehlnaht a'), einheit=MM, ab=3.0)`
+- `f_uE: float = bereich(510.0, heisst=T('Schweissgut f_uE'), einheit=N_PRO_MM2, ueber…`
+- `h_P: float = bereich(260.0, heisst=T('Höhe der Platte h_P'), einheit=MM, ueber=0.0)`
+- `b_P: float = bereich(200.0, heisst=T('Breite b_P'), einheit=MM, ueber=0.0)`
+- `t_P: float = bereich(20.0, heisst=T('Dicke der Platte t_P'), einheit=MM, ueber=0.0)`
+- `n: int = bereich(2, heisst=T('Bolzen nebeneinander n'), einheit=EINHEITSLOS, a…`
+- `g: float = bereich(120.0, heisst=T('Nebeneinander g'), einheit=MM, ueber=0.0)`
+- `p: float = bereich(160.0, heisst=T('Übereinander p'), einheit=MM, ueber=0.0)`
+- `d_B: float = bereich(22.0, heisst=T('Schaft ⌀ d'), einheit=MM, ab=16.0, bis=25.0)`
+- `h_D: float = bereich(150.0, heisst=T('Länge h'), einheit=MM, ueber=0.0)`
+- `d_K: float = bereich(35.0, heisst=T('Kopf ⌀ d_K'), einheit=MM, ueber=0.0)`
+- `k_K: float = bereich(10.0, heisst=T('Kopfhöhe k'), einheit=MM, ueber=0.0)`
+- `f_uB: float = bereich(450.0, heisst=T('Zugfestigkeit f_u,B'), einheit=N_PRO_MM2, ab…`
+- `f_yB: float = bereich(350.0, heisst=T('Streckgrenze f_y,B'), einheit=N_PRO_MM2, ab=…`
+- `c_o: float = bereich(1500.0, heisst=T('Rand oben c_o'), einheit=MM, ueber=0.0)`
+- `c_u: float = bereich(1500.0, heisst=T('Rand unten c_u'), einheit=MM, ueber=0.0)`
+- `c_s: float = bereich(1500.0, heisst=T('Rand seitlich c_s'), einheit=MM, ueber=0.0)`
+- `d_W: float = bereich(250.0, heisst=T('Dicke des Betons d_W'), einheit=MM, ueber=0.…`
+- `zustand: Betonzustand = Betonzustand.GERISSEN`
+
+#### AnkerplatteEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### AnkerplatteEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
 
 ## Braucht
 
@@ -193,10 +238,12 @@ def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
 - [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.stahlprofile.tabelle]]
+- [[opencivil.verbindungen.arten.ankerplatte]]
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.mittel.anker]]
+- [[opencivil.verbindungen.mittel.kopfbolzen]]
 - [[opencivil.verbindungen.mittel.schraube]]
 
 ## Gebraucht von

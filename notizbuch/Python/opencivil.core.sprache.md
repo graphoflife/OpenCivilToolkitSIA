@@ -1,5 +1,5 @@
 ---
-erzeugt: 33e73095f98e
+erzeugt: 7b7c4d3187da
 art: modul
 tags: [modul]
 ---
@@ -463,6 +463,8 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.stuetzmauer.unbewehrt]]
 - [[opencivil.verbindungen.arten]]
+- [[opencivil.verbindungen.arten.ankerplatte]]
+- [[opencivil.verbindungen.arten.ankerplatte_bild]]
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
@@ -528,6 +530,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.mittel.formteil]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
+- [[opencivil.verbindungen.mittel.kopfbolzen]]
 - [[opencivil.verbindungen.mittel.krafteinleitung]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.mittel.querdruck]]
@@ -536,6 +539,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.mittel.unterlage]]
 - [[opencivil.verbindungen.mittel.vollgewinde]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_ankerplatte]]
 - [[opencivil.verbindungen.nachweise_auflager]]
 - [[opencivil.verbindungen.nachweise_ausklinkung]]
 - [[opencivil.verbindungen.nachweise_druck]]

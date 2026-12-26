@@ -1,11 +1,12 @@
 /**
  * vb_stuetzenfuss.js -- die Kacheln von Stahl auf Beton: ein Träger auf seiner
- * Lagerplatte, und ein Stützenfuss, gelenkig oder eingespannt: die Stütze, die Fussplatte mit ihrer Naht, am eingespannten die
- * Anker, Mörtel und Beton, und was die Querkraft hält -- die Reibung oder eine
- * Knagge mit ihrem Profil.
+ * Lagerplatte, eine Ankerplatte mit Kopfbolzen und ein Stützenfuss, gelenkig oder
+ * eingespannt: die Stütze, die Fussplatte mit ihrer Naht, am eingespannten die Anker,
+ * Mörtel und Beton, und was die Querkraft hält -- die Reibung oder eine Knagge mit
+ * ihrem Profil.
  *
  * Felder, Gruppen und Zeichen kommen aus dem Kern (`katalog.vorgaben`,
- * opencivil/verbindungen/arten/stuetzenfuss.py, einspannung.py und stahlauflager.py).
+ * opencivil/verbindungen/arten/stuetzenfuss.py, einspannung.py, stahlauflager.py und ankerplatte.py).
  */
 
 import { materialwahl, wahlBlock } from './bausteine.js';
@@ -116,6 +117,41 @@ export function stahlauflagerKacheln(e, aendern) {
     }),
     gruppenkapitel(gruppen, 'Mörtel und Beton', {
       zeichen: 'vb-beton', hilfe: hilfeVon(art, 'beton'), werte: ['t_m', 'a_R', 'd'], fehlt: beton.fehlt, vor: [beton.zeile],
+    }),
+  ];
+  gruppen.vollstaendig();
+  return kacheln;
+}
+
+/** Die Platte und ihre Bolzen in der Liste links: «260 × 200 × 20, 4 ⌀22». */
+export const ankerplatteKurztext = ({ ankerplatte: s }) => `${s.h_P} × ${s.b_P} × ${s.t_P}, ${2 * s.n} ⌀${s.d_B}`;
+
+/** Ein Blech an einer Ankerplatte: Blech und Naht, die Platte, ihre Bolzen, der Beton. */
+export function ankerplatteKacheln(e, aendern) {
+  const art = 'ankerplatte';
+  const s = e[art];
+  const amTeil = (veraenderer) => aendern((x) => veraenderer(x[art]));
+  const gruppen = eingabegruppen(art, s, amTeil);
+  const material = (schluessel, text, titel) => materialwahl('verbindung', e, schluessel, {
+    text, titel, setzen: (w) => aendern((x) => { x[schluessel] = w; }),
+  });
+  const blech = material('stahl_blech', t('Baustahl'), t('Der Stahl des Blechs und der Ankerplatte'));
+  const beton = material('beton', t('Beton'), t('Der Beton um die Bolzen'));
+  const kacheln = [
+    gruppenkapitel(gruppen, 'Blech und Naht', {
+      zeichen: 'vb-knotenblech', hilfe: hilfeVon(art, 'blech'), werte: ['h_B', 't_B', 'e'], fehlt: blech.fehlt,
+      vor: [blech.zeile],
+    }),
+    gruppenkapitel(gruppen, 'Ankerplatte', {
+      zeichen: 'vb-ankerplatte', hilfe: hilfeVon(art, 'platte'), werte: ['h_P', 'b_P', 't_P'],
+    }),
+    gruppenkapitel(gruppen, 'Kopfbolzen', {
+      zeichen: 'vb-anker-kopf', hilfe: hilfeVon(art, 'bolzen'), werte: ['n', 'd_B', 'h_D'],
+    }),
+    gruppenkapitel(gruppen, 'Beton um die Platte', {
+      zeichen: 'vb-beton', hilfe: hilfeVon(art, 'beton'), werte: ['c_u', 'c_s', 'd_W'], fehlt: beton.fehlt,
+      vor: [beton.zeile, wahlBlock(t('Zustand des Betons'), schalter('betonzustaende', s.zustand,
+        (w) => amTeil((x) => { x.zustand = w; }), t('Ob ein Riss durch die Bolzen gehen kann')))],
     }),
   ];
   gruppen.vollstaendig();

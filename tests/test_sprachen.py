@@ -189,7 +189,7 @@ class TestNormstellen(unittest.TestCase):
         stellen = normstellen_im_code()
         self.assertGreater(len(stellen), 300)
         for wo, text in stellen:
-            if re.match(r"(SIA \d{3}|Kap\. |Buch, |nach Vorgabe)", text.strip(" ;,")):
+            if re.match(r"(SIA \d{3}|SN EN |AISC |Kap\. |Buch, |nach Vorgabe)", text.strip(" ;,")):
                 with self.subTest(wo=wo, text=text):
                     self.assertEqual(unbekannte_woerter(text, deutsch), [])
 

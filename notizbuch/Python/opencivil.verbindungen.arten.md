@@ -1,5 +1,5 @@
 ---
-erzeugt: ee13db92f4cb
+erzeugt: 629b48730af0
 art: modul
 tags: [modul]
 ---
@@ -16,6 +16,8 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 
 ## Module
 
+- [[opencivil.verbindungen.arten.ankerplatte]] – ein Blech an einer Ankerplatte im Beton.
+- [[opencivil.verbindungen.arten.ankerplatte_bild]] – Schnitt und Ansicht einer Ankerplatte.
 - [[opencivil.verbindungen.arten.auflage]] – woran ein Träger geschraubt ist, und ob dort Platz ist.
 - [[opencivil.verbindungen.arten.aussenbleche]] – ein Holz zwischen zwei Blechen, mit Bolzen.
 - [[opencivil.verbindungen.arten.balkenschuh]] – ein Nebenträger in einem Balkenschuh.
@@ -128,6 +130,7 @@ Womit verbunden wird.
 - `STUETZENFUSS = ('stuetzenfuss', beschriftung(T('Stützenfuss')), T('Gelenkig: eine Fu…`
 - `EINSPANNUNG = ('einspannung', beschriftung(T('Eingespannter Stützenfuss')), T('Bieg…`
 - `STAHLAUFLAGER = ('stahlauflager', beschriftung(T('Träger auf Beton')), T('Ein Träger …`
+- `ANKERPLATTE = ('ankerplatte', beschriftung(T('Ankerplatte')), T('Eine Platte mit Ko…`
 - `HOLZSTUETZE = ('holzstuetze', beschriftung(T('Holzstütze auf Beton')), T('Gelenkig:…`
 - `SCHWELLE_BETON = ('schwellebeton', beschriftung(T('Schwelle auf Beton')), T('Ein liege…`
 - `BETONIERFUGE = ('betonierfuge', beschriftung(T('Betonierfuge')), T('Eine Fuge unter …`
@@ -151,6 +154,7 @@ def paarung(self) -> Paarung
 
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
+- [[opencivil.verbindungen.arten.ankerplatte]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
 - [[opencivil.verbindungen.arten.betonauflager]]

@@ -35,6 +35,8 @@ Seiten; als Anschluss einer Wand unten mit Haken, oben gestossen. Eine Konsole v
 300 × 400 mm Höhe, 300 mm vor der Stütze, die Last 150 mm vor ihr, mit vier ⌀14.
 Ein Träger 300 × 650 mit einer Nase von 350 mm Höhe, darin vier ⌀14, dahinter vier
 Bügel ⌀10 alle 50 mm und unten drei ⌀16.
+Eine Ankerplatte 260 × 200 × 20 mit zwei mal zwei Kopfbolzen 22 × 150, daran ein Blech
+von 220 × 12 mm, V in 60 mm Abstand, weit weg von jedem Rand.
 """
 
 from __future__ import annotations
@@ -55,7 +57,9 @@ from opencivil.projekt.namen import erster_name, naechster_name
 from opencivil.projekt.verbindung_beton import (
     BetonauflagerEintrag, BetonierfugeEintrag, BewehrungsanschlussEintrag, KonsoleEintrag,
 )
-from opencivil.projekt.verbindung_fuss import EinspannungEintrag, StahlauflagerEintrag, StuetzenfussEintrag
+from opencivil.projekt.verbindung_fuss import (
+    AnkerplatteEintrag, EinspannungEintrag, StahlauflagerEintrag, StuetzenfussEintrag,
+)
 from opencivil.projekt.verbindung_holz_beton import HolzstuetzeEintrag, SchwelleBetonEintrag
 from opencivil.projekt.verbindung_holz import (
     AussenblecheEintrag, BalkenschuhEintrag, GekreuztEintrag, HolzauflagerEintrag, LaschenstossEintrag, LochblechEintrag, NagelstossEintrag, SchlitzblechEintrag,
@@ -432,6 +436,7 @@ class VerbindungEintrag(BauteilEintrag):
     stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T("Stützenfuss"))
     einspannung: EinspannungEintrag = teil(EinspannungEintrag, heisst=T("Eingespannter Stützenfuss"))
     stahlauflager: StahlauflagerEintrag = teil(StahlauflagerEintrag, heisst=T("Träger auf Beton"))
+    ankerplatte: AnkerplatteEintrag = teil(AnkerplatteEintrag, heisst=T("Ankerplatte"))
     holzstuetze: HolzstuetzeEintrag = teil(HolzstuetzeEintrag, heisst=T("Holzstütze auf Beton"))
     schwellebeton: SchwelleBetonEintrag = teil(SchwelleBetonEintrag, heisst=T("Schwelle auf Beton"))
     betonierfuge: BetonierfugeEintrag = teil(BetonierfugeEintrag, heisst=T("Betonierfuge"))

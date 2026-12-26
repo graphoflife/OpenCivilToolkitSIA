@@ -1166,4 +1166,46 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "ankerplatte": {
+        "blech": {
+            "zeilen": [
+                [T("Blech"), T("steht senkrecht auf der Platte, in ihrer Mitte. Daran hängt der Träger, etwa mit "
+                               "Schrauben: die prüft ein Fahnenblech")],
+                [T("Abstand der Querkraft"), T("je weiter vor der Platte sie angreift, desto mehr ziehen die oberen "
+                                               "Bolzen")],
+            ],
+        },
+        "platte": {
+            "zeilen": [
+                [T("Dicke"), T("sie bringt den Zug der Bolzen zum Blech und drückt an dessen Ende auf den Beton: "
+                               "beides will eine dicke Platte")],
+                [T("Lage"), T("bündig mit der Oberfläche des Betons, einbetoniert")],
+            ],
+        },
+        "bolzen": {
+            "zeilen": [
+                [T("Bolzen"), T("mit Kopf, auf die Rückseite geschweisst: zwei Reihen, in jeder gleich viele")],
+                [T("Länge"), T("sie zählt am meisten: der Beton bricht als Kegel aus, und doppelt so tief trägt er "
+                               "fast dreimal so viel")],
+                [T("Kopf"), T("Durchmesser und Höhe aus dem Datenblatt")],
+            ],
+        },
+        "beton": {
+            "zeilen": [
+                [T("Ränder"), T("nahe an einer Kante bricht der Beton viel früher aus. Weit weg heisst: über zehnmal "
+                                "so weit, wie die Bolzen tief sind")],
+                [T("Gerissen"), T("ein Riss durch die Bolzen nimmt dem Beton rund ein Drittel. Ungerissen gilt nur, wo "
+                                  "er immer gedrückt ist")],
+                [T("Quelle"), T("für den Beton nennt keine Norm des SIA eine Formel. Gerechnet ist nach der "
+                                "SN EN 1992-4, aus zweiter Hand")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination die Bemessungswerte am Blech")],
+                ["V", T("die Querkraft längs der Platte, nach unten positiv")],
+                ["N", T("Zug von der Wand weg positiv, auf der Höhe der Mitte der Platte")],
+            ],
+        },
+    },
 }

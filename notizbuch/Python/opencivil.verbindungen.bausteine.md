@@ -1,5 +1,5 @@
 ---
-erzeugt: 1e4f85ab2e19
+erzeugt: fef7782e8406
 art: modul
 tags: [modul]
 ---
@@ -405,6 +405,8 @@ Wie die Stifte im Holz stehen, sonst die Schrauben der ersten Gruppe.
 
 ## Gebraucht von
 
+- [[opencivil.verbindungen.ankerplatte]]
+- [[opencivil.verbindungen.arten.ankerplatte]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]

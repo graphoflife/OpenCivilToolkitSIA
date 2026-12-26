@@ -308,6 +308,9 @@ def beispiel() -> Projekt:
     # Der Träger darauf, am Ende ausgeklinkt: grün; am knappsten sind wieder die Stäbe der Nase, vorn am Lager.
     projekt.verbindung(T("Ausgeklinkter Träger"), art="betonauflager").kombination("GZT", V=200.0, N=40.0)
 
+    # Ein Träger an der Wand, über eine Ankerplatte: grün; am knappsten ist der Beton, mit Zug und Schub zusammen.
+    projekt.verbindung(T("Träger an der Wand"), art="ankerplatte").kombination("GZT", V=80.0, N=20.0)
+
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

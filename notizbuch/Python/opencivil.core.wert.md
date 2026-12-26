@@ -1,5 +1,5 @@
 ---
-erzeugt: dfb35e363225
+erzeugt: f8f96ce943c1
 art: modul
 tags: [modul]
 ---
@@ -422,12 +422,14 @@ def beschreibung(self) -> str
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
+- [[opencivil.verbindungen.mittel.kopfbolzen]]
 - [[opencivil.verbindungen.mittel.krafteinleitung]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.mittel.unterlage]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_ankerplatte]]
 - [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.nachweise_einspannung]]
 - [[opencivil.verbindungen.nachweise_formteil]]

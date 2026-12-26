@@ -1,6 +1,6 @@
 # Beispiel
 
-915 calculs effectués, 1085 valeurs déterminées.
+945 calculs effectués, 1114 valeurs déterminées.
 
 ## Développement
 
@@ -15635,6 +15635,678 @@ $$
 \alpha_{lu,\text{GZT}} = \frac{l_u}{l_{b,h}} = \frac{195\,\mathrm{mm}}{160\,\mathrm{mm}} = 1.22 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Plaque d’ancrage : Poutre contre la paroi
+
+**Hauteur de la tôle, le long de la plaque d’ancrage**
+
+$$
+h_B = 220\,\mathrm{mm}
+$$
+
+**Épaisseur de la tôle**
+
+$$
+t_B = 12\,\mathrm{mm}
+$$
+
+**Distance entre l’effort tranchant et la plaque d’ancrage**
+
+$$
+e = 60\,\mathrm{mm}
+$$
+
+**Épaisseur de la soudure d’angle, de chaque côté de la tôle**
+
+$$
+a = 5\,\mathrm{mm}
+$$
+
+**Résistance à la traction du métal d’apport** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Hauteur de la plaque d’ancrage**
+
+$$
+h_P = 260\,\mathrm{mm}
+$$
+
+**Largeur de la plaque d’ancrage**
+
+$$
+b_P = 200\,\mathrm{mm}
+$$
+
+**Épaisseur de la plaque d’ancrage**
+
+$$
+t_P = 20\,\mathrm{mm}
+$$
+
+**Goujons à tête côte à côte, dans chacune des deux rangées**
+
+$$
+n = 2
+$$
+
+**Distance entre goujons côte à côte**
+
+$$
+g = 120\,\mathrm{mm}
+$$
+
+**Distance entre les deux rangées**
+
+$$
+p = 160\,\mathrm{mm}
+$$
+
+**Diamètre de la tige**
+
+$$
+d = 22\,\mathrm{mm}
+$$
+
+**Longueur des goujons avec tête, après soudage**
+
+$$
+h = 150\,\mathrm{mm}
+$$
+
+**Diamètre de la tête**
+
+$$
+d_K = 35\,\mathrm{mm}
+$$
+
+**Hauteur de la tête**
+
+$$
+k = 10\,\mathrm{mm}
+$$
+
+**Résistance à la traction des boulons** *(SIA 263:2013, 3.4.3, tableau 3)*
+
+$$
+f_{u,B} = 450\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Limite d’écoulement des goujons** *(SIA 263:2013, 3.4.3, tableau 3)*
+
+$$
+f_{y,B} = 350\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Des goujons du haut au bord supérieur du béton**
+
+$$
+c_o = 1500\,\mathrm{mm}
+$$
+
+**Des goujons du bas au bord inférieur du béton**
+
+$$
+c_u = 1500\,\mathrm{mm}
+$$
+
+**Des goujons extérieurs au bord latéral du béton**
+
+$$
+c_s = 1500\,\mathrm{mm}
+$$
+
+**Épaisseur du béton derrière la plaque d’ancrage**
+
+$$
+d_W = 250\,\mathrm{mm}
+$$
+
+#### Forme
+
+Une plaque d’ancrage de 260 × 200 × 20 mm avec deux rangées de 2 goujons à tête ⌀22, et dessus une tôle de 220 × 12 mm. V agit à 60 mm devant la plaque d’ancrage, positif vers le bas ; N tire à mi-hauteur.
+
+**Jusqu’où la plaque d’ancrage appuie encore à côté de la tôle, élastiquement** *(par défaut)*
+
+$$
+c = t_P \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{cd}}} = 20\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}} = 47.5\,\mathrm{mm}
+$$
+
+**Largeur de la bande qui appuie** *(par défaut)*
+
+$$
+b_c = \min\left[b_P;\ t_B + 2 \cdot c\right] = \min\left[200\,\mathrm{mm};\ 12\,\mathrm{mm} + 2 \cdot 47.5\,\mathrm{mm}\right] = 107\,\mathrm{mm}
+$$
+
+**Du milieu de la plaque d’ancrage jusqu’à la fin de la compression, côté extérieur** *(par défaut)*
+
+$$
+r_c = \min\left[\frac{h_P}{2};\ \frac{h_B}{2} + c\right] = \min\left[\frac{260\,\mathrm{mm}}{2};\ \frac{220\,\mathrm{mm}}{2} + 47.5\,\mathrm{mm}\right] = 130\,\mathrm{mm}
+$$
+
+**Largeur sur laquelle la plaque d’ancrage porte la traction des goujons jusqu’à la tôle** *(par défaut)*
+
+$$
+\begin{aligned}
+  b_t &= \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\right] \\
+  &= \min\left[54\,\mathrm{mm};\ \frac{160\,\mathrm{mm}}{2}\right] + \min\left[54\,\mathrm{mm};\ \frac{220\,\mathrm{mm} - 160\,\mathrm{mm}}{2}\right] \\
+  &= 84\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Hypothèse:** D’un côté les goujons tirent ; de l’autre, la plaque d’ancrage appuie sur le béton avec f\_cd au bout de la tôle.
+
+> **Hypothèse:** Tous les goujons se partagent également l’effort tranchant ; le frottement ne compte pas.
+
+> **Hypothèse:** Une fissure dans le béton peut passer par les goujons.
+
+> **Hypothèse:** Ce que le béton tient en traction et sur ses bords suit la SN EN 1992-4 de seconde main : la norme elle-même n’était pas disponible.
+
+#### Non vérifié
+
+L’assemblage sur la tôle elle-même, par exemple ses boulons : c’est un plat d’attache qui le dit.
+
+La paroi ou la colonne : comment elle transmet V, N et le moment, et son armature.
+
+Le fendage du béton. Des étriers tout près des goujons aident contre tout ce qui s’arrache ; ils ne comptent pas ici.
+
+Le soudage des goujons sur la plaque d’ancrage.
+
+Une force perpendiculaire à la tôle et un moment venant de la poutre.
+
+Fatigue, séisme et incendie.
+
+### Contrainte dans la tôle
+
+#### Contrainte dans la tôle – GZT
+
+**Contrainte normale maximale dans la tôle**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_B} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_B\right)^{2}} = \frac{20\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 220\,\mathrm{mm}} + \frac{6 \cdot 4.8\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(220\,\mathrm{mm}\right)^{2}} = 57.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de cisaillement dans la tôle, uniformément répartie**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_B} = \frac{80\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 220\,\mathrm{mm}} = 30.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(57.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(30.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 77.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 77.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{77.6\,\mathrm{N}/\mathrm{mm}^{2}} = 4.36 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Soudure d’angle
+
+#### Soudure d’angle – GZT
+
+**Par soudure au point extrême, due à N et M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{20\,\mathrm{kN}}{2 \cdot 220\,\mathrm{mm}} + \frac{6 \cdot 4.8\,\mathrm{kNm}}{2 \cdot \left(220\,\mathrm{mm}\right)^{2}} = 343\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Par soudure, due à V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{80\,\mathrm{kN}}{2 \cdot 220\,\mathrm{mm}} = 182\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résultante par longueur** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(343\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(182\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 388\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée par la gorge** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée le long du côté** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force par longueur contre résistance de la soudure**
+
+$$
+F_{Ed} = 388\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{388\,\mathrm{N}/\mathrm{mm}} = 3.15 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Compression sous la plaque d’ancrage
+
+#### Compression sous la plaque d’ancrage – GZT
+
+**V agit à côté de la plaque d’ancrage et la fait tourner**
+
+$$
+M_{Ed} = V_{Ed} \cdot e = 80\,\mathrm{kN} \cdot 60\,\mathrm{mm} = 4.8\,\mathrm{kNm}
+$$
+
+**Des goujons tirés jusqu’à la fin de la compression, côté extérieur** *(par défaut)*
+
+$$
+D = \frac{p}{2} + r_c = \frac{160\,\mathrm{mm}}{2} + 130\,\mathrm{mm} = 210\,\mathrm{mm}
+$$
+
+**Hauteur de la bande comprimée** *(par défaut)*
+
+$$
+\begin{aligned}
+  y &= D - \sqrt{\left(D\right)^{2} - \frac{2 \cdot \left(M_{Ed} - N_{Ed} \cdot p / 2\right)}{b_c \cdot f_{cd}}} \\
+  &= 210\,\mathrm{mm} - \sqrt{\left(210\,\mathrm{mm}\right)^{2} - \frac{2 \cdot \left(4.8\,\mathrm{kNm} - 20\,\mathrm{kN} \cdot 160\,\mathrm{mm} / 2\right)}{107\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 7.2\,\mathrm{mm}
+\end{aligned}
+$$
+
+**La compression dans cette bande** *(par défaut)*
+
+$$
+C_{Ed} = b_c \cdot y \cdot f_{cd} = 107\,\mathrm{mm} \cdot 7.2\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 15.5\,\mathrm{kN}
+$$
+
+**Traction de la seule rangée tirée** *(par défaut)*
+
+$$
+T_{Ed} = C_{Ed} + N_{Ed} = 15.5\,\mathrm{kN} + 20\,\mathrm{kN} = 35.5\,\mathrm{kN}
+$$
+
+**Hauteur maximale : jusqu’au milieu de la plaque d’ancrage** *(par défaut)*
+
+$$
+y_{max} = r_c = 130\,\mathrm{mm}
+$$
+
+**Ce que le béton y supporte** *(par défaut)*
+
+$$
+C_{Rd} = b_c \cdot y_{max} \cdot f_{cd} = 107\,\mathrm{mm} \cdot 130\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 278.1\,\mathrm{kN}
+$$
+
+**Compression contre résistance**
+
+$$
+C_{Ed} = 15.5\,\mathrm{kN} \quad \le \quad C_{Rd} = 278.1\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{C,\text{GZT}} = \frac{C_{Rd}}{C_{Ed}} = \frac{278.1\,\mathrm{kN}}{15.5\,\mathrm{kN}} = 17.93 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Flexion de la plaque d’ancrage
+
+#### Flexion de la plaque d’ancrage – GZT
+
+**Traction de la rangée, comme sous « Compression sous la plaque d’ancrage »**
+
+$$
+T_{Ed} = 35.5\,\mathrm{kN}
+$$
+
+**Traction par goujon**
+
+$$
+N_{Ed,1} = \frac{T_{Ed}}{n} = \frac{35.5\,\mathrm{kN}}{2} = 17.8\,\mathrm{kN}
+$$
+
+**Moment dans la plaque d’ancrage contre la tôle, des goujons d’un côté** *(par défaut)*
+
+$$
+M_{p,Ed} = N_{Ed,1} \cdot \Sigma m = 17.8\,\mathrm{kN} \cdot 54\,\mathrm{mm} = 0.96\,\mathrm{kNm}
+$$
+
+**Moment que la plaque d’assise porte plastiquement** *(SIA 263:2013, 5.1.1.2; 5.1.3.1)*
+
+$$
+M_{p,Rd} = \frac{b_t \cdot t_P^{2}}{4} \cdot f_{yd} = \frac{84\,\mathrm{mm} \cdot \left(20\,\mathrm{mm}\right)^{2}}{4} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 2.84\,\mathrm{kNm}
+$$
+
+**Moment face à la résistance à la flexion**
+
+$$
+M_{p,Ed} = 0.96\,\mathrm{kNm} \quad \le \quad M_{p,Rd} = 2.84\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Mp,\text{GZT}} = \frac{M_{p,Rd}}{M_{p,Ed}} = \frac{2.84\,\mathrm{kNm}}{0.96\,\mathrm{kNm}} = 2.96 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Acier des goujons à tête
+
+#### Acier des goujons à tête – GZT
+
+**Section d’un goujon**
+
+$$
+A_s = \frac{\pi \cdot \left(d\right)^{2}}{4} = \frac{\pi \cdot \left(22\,\mathrm{mm}\right)^{2}}{4} = 380\,\mathrm{mm}^{2}
+$$
+
+**Coefficient de résistance du goujon en traction** *(SN EN 1992-4, 7.2.1.3, de seconde main)*
+
+$$
+\gamma_{Ms} = \max\left[1.2 \cdot \frac{f_{u,B}}{f_{y,B}};\ 1.4\right] = \max\left[1.2 \cdot \frac{450\,\mathrm{N}/\mathrm{mm}^{2}}{350\,\mathrm{N}/\mathrm{mm}^{2}};\ 1.4\right] = 1.54
+$$
+
+**Ce que le fût supporte en traction** *(SN EN 1992-4, 7.2.1.3, de seconde main)*
+
+$$
+N_{Rd,s} = \frac{A_s \cdot f_{u,B}}{\gamma_{Ms}} = \frac{380\,\mathrm{mm}^{2} \cdot 450\,\mathrm{N}/\mathrm{mm}^{2}}{1.54} = 110.9\,\mathrm{kN}
+$$
+
+**Ce que le fût supporte au cisaillement** *(SIA 264:2014, 6.1.2.1, (30) et (31))*
+
+$$
+V_{Rd,s} = \frac{0.8 \cdot f_{u} \cdot A_s}{1.25} = \frac{0.8 \cdot 450\,\mathrm{N}/\mathrm{mm}^{2} \cdot 380\,\mathrm{mm}^{2}}{1.25} = 109.5\,\mathrm{kN}
+$$
+
+**Traction de la rangée, comme sous « Compression sous la plaque d’ancrage »**
+
+$$
+T_{Ed} = 35.5\,\mathrm{kN}
+$$
+
+**Traction par goujon**
+
+$$
+N_{Ed,1} = \frac{T_{Ed}}{n} = \frac{35.5\,\mathrm{kN}}{2} = 17.8\,\mathrm{kN}
+$$
+
+**Cisaillement par goujon, réparti sur tous** *(par défaut)*
+
+$$
+V_{Ed,1} = \frac{V_{Ed}}{2 \cdot n} = \frac{80\,\mathrm{kN}}{2 \cdot 2} = 20\,\mathrm{kN}
+$$
+
+**Traction et cisaillement ensemble, au carré** *(SN EN 1992-4, 7.2.3, de seconde main)*
+
+$$
+\eta_{B} = \sqrt{\left(\frac{N_{Ed,1}}{N_{Rd,s}}\right)^{2} + \left(\frac{V_{Ed,1}}{V_{Rd,s}}\right)^{2}} = \sqrt{\left(\frac{17.8\,\mathrm{kN}}{110.9\,\mathrm{kN}}\right)^{2} + \left(\frac{20\,\mathrm{kN}}{109.5\,\mathrm{kN}}\right)^{2}} = 0.243
+$$
+
+**Les deux ensemble contre un**
+
+$$
+\eta_{B} = 0.243 \quad \le \quad 1 = 1
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{B,\text{GZT}} = \frac{1}{\eta_{B}} = \frac{1}{0.243} = 4.12 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Béton en traction
+
+#### Béton en traction – GZT
+
+##### À la tête d’un goujon
+
+**Traction de la rangée, comme sous « Compression sous la plaque d’ancrage »**
+
+$$
+T_{Ed} = 35.5\,\mathrm{kN}
+$$
+
+**Traction par goujon**
+
+$$
+N_{Ed,1} = \frac{T_{Ed}}{n} = \frac{35.5\,\mathrm{kN}}{2} = 17.8\,\mathrm{kN}
+$$
+
+**Surface par laquelle la tête appuie sur le béton** *(SN EN 1992-4, 7.2.1.5, de seconde main)*
+
+$$
+A_h = \frac{\pi}{4} \cdot \left(\left(d_K\right)^{2} - \left(d\right)^{2}\right) = \frac{\pi}{4} \cdot \left(\left(35\,\mathrm{mm}\right)^{2} - \left(22\,\mathrm{mm}\right)^{2}\right) = 582\,\mathrm{mm}^{2}
+$$
+
+**Jusqu’à ce que la tête traverse le béton** *(SN EN 1992-4, 7.2.1.5, de seconde main)*
+
+$$
+N_{Rd,p} = \frac{k_2 \cdot A_h \cdot f_{ck}}{\gamma_c} = \frac{7.5 \cdot 582\,\mathrm{mm}^{2} \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} = 87.3\,\mathrm{kN}
+$$
+
+**Force contre résistance**
+
+$$
+N_{Ed,1} = 17.8\,\mathrm{kN} \quad \le \quad N_{Rd,p} = 87.3\,\mathrm{kN}
+$$
+
+##### Arrachement du béton
+
+**Traction de la seule rangée tirée**
+
+$$
+N_{Ed,g} = 35.5\,\mathrm{kN}
+$$
+
+**Profondeur des goujons, jusque sous la tête** *(par défaut)*
+
+$$
+h_{ef} = h - k = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Le cône d’un goujon seul, en N et mm** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+\begin{aligned}
+  N^{0}_{Rk,c} &= k_1 \cdot \sqrt{f_{ck}} \cdot \left(h_{ef}\right)^{1.5} \\
+  &= 8.9 \cdot \sqrt{30} \cdot \left(140\right)^{1.5} \\
+  &= 80.8\,\mathrm{kN} \quad \left(f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ h_{ef}\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Sa surface au parement** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+A^{0}_{c,N} = \left(3 \cdot h_{ef}\right)^{2} = \left(3 \cdot 140\,\mathrm{mm}\right)^{2} = 176400\,\mathrm{mm}^{2}
+$$
+
+**La surface de tous ensemble, jusqu’aux bords du béton** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+A_{c,N} = h_A \cdot b_A = 420\,\mathrm{mm} \cdot 540\,\mathrm{mm} = 226800\,\mathrm{mm}^{2}
+$$
+
+**Coefficient pour un bord proche** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+\psi_s = \min\left[0.7 + 0.3 \cdot \frac{c}{1.5 \cdot h_{ef}};\ 1\right] = \min\left[0.7 + 0.3 \cdot \frac{1500\,\mathrm{mm}}{1.5 \cdot 140\,\mathrm{mm}};\ 1\right] = 1
+$$
+
+**Coefficient pour des goujons courts dans une armature dense** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+\psi_{re} = \min\left[0.5 + \frac{h_{ef}}{200\,\mathrm{mm}};\ 1\right] = \min\left[0.5 + \frac{140\,\mathrm{mm}}{200\,\mathrm{mm}};\ 1\right] = 1
+$$
+
+**Jusqu’à ce que le béton s’arrache avec les goujons** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+\begin{aligned}
+  N_{Rd,c} &= \frac{1}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re} \\
+  &= \frac{1}{1.5} \cdot 80.8\,\mathrm{kN} \cdot \frac{226800\,\mathrm{mm}^{2}}{176400\,\mathrm{mm}^{2}} \cdot 1 \cdot 1 \\
+  &= 69.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force contre résistance**
+
+$$
+N_{Ed,g} = 35.5\,\mathrm{kN} \quad \le \quad N_{Rd,c} = 69.2\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Nc,\text{GZT}} = \frac{N_{Rd,c}}{N_{Ed,g}} = \frac{69.2\,\mathrm{kN}}{35.5\,\mathrm{kN}} = 1.95 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Béton au cisaillement
+
+#### Béton au cisaillement – GZT
+
+##### Devant un goujon
+
+**Cisaillement par goujon, réparti sur tous** *(par défaut)*
+
+$$
+V_{Ed,1} = \frac{V_{Ed}}{2 \cdot n} = \frac{80\,\mathrm{kN}}{2 \cdot 2} = 20\,\mathrm{kN}
+$$
+
+**Ce que le béton devant un goujon supporte au cisaillement** *(SIA 264:2014, 6.1.2.1, (30) et (31))*
+
+$$
+\begin{aligned}
+  P_{Rd,c} &= \frac{0.29 \cdot \left(d\right)^{2} \cdot \sqrt{f_{ck} \cdot E_{cm}}}{1.25} \\
+  &= \frac{0.29 \cdot \left(22\,\mathrm{mm}\right)^{2} \cdot \sqrt{30\,\mathrm{N}/\mathrm{mm}^{2} \cdot 33620\,\mathrm{N}/\mathrm{mm}^{2}}}{1.25} \\
+  &= 112.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force contre résistance**
+
+$$
+V_{Ed,1} = 20\,\mathrm{kN} \quad \le \quad P_{Rd,c} = 112.8\,\mathrm{kN}
+$$
+
+##### Arrachement vers l’arrière
+
+**Profondeur des goujons, jusque sous la tête** *(par défaut)*
+
+$$
+h_{ef} = h - k = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Le cône d’un goujon seul, en N et mm** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+\begin{aligned}
+  N^{0}_{Rk,c} &= k_1 \cdot \sqrt{f_{ck}} \cdot \left(h_{ef}\right)^{1.5} \\
+  &= 8.9 \cdot \sqrt{30} \cdot \left(140\right)^{1.5} \\
+  &= 80.8\,\mathrm{kN} \quad \left(f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ h_{ef}\ \text{en}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Sa surface au parement** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+A^{0}_{c,N} = \left(3 \cdot h_{ef}\right)^{2} = \left(3 \cdot 140\,\mathrm{mm}\right)^{2} = 176400\,\mathrm{mm}^{2}
+$$
+
+**La surface de tous ensemble, jusqu’aux bords du béton** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+A_{c,N} = h_A \cdot b_A = 580\,\mathrm{mm} \cdot 540\,\mathrm{mm} = 313200\,\mathrm{mm}^{2}
+$$
+
+**Coefficient pour un bord proche** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+\psi_s = \min\left[0.7 + 0.3 \cdot \frac{c}{1.5 \cdot h_{ef}};\ 1\right] = \min\left[0.7 + 0.3 \cdot \frac{1500\,\mathrm{mm}}{1.5 \cdot 140\,\mathrm{mm}};\ 1\right] = 1
+$$
+
+**Coefficient pour des goujons courts dans une armature dense** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+\psi_{re} = \min\left[0.5 + \frac{h_{ef}}{200\,\mathrm{mm}};\ 1\right] = \min\left[0.5 + \frac{140\,\mathrm{mm}}{200\,\mathrm{mm}};\ 1\right] = 1
+$$
+
+**Jusqu’à ce que les goujons arrachent le béton vers l’arrière** *(SN EN 1992-4, 7.2.2.4, de seconde main)*
+
+$$
+\begin{aligned}
+  V_{Rd,cp} &= \frac{k_8}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re} \\
+  &= \frac{2}{1.5} \cdot 80.8\,\mathrm{kN} \cdot \frac{313200\,\mathrm{mm}^{2}}{176400\,\mathrm{mm}^{2}} \cdot 1 \cdot 1 \\
+  &= 191.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force contre résistance**
+
+$$
+V_{Ed} = 80\,\mathrm{kN} \quad \le \quad V_{Rd,cp} = 191.2\,\mathrm{kN}
+$$
+
+##### Bord vers lequel pousse l’effort tranchant
+
+Il est plus loin que 10 · h\_ef et 60 · d et ne compte pas (SN EN 1992-4, 7.2.2.5, de seconde main).
+
+##### Bord latéral
+
+Il est plus loin que 10 · h\_ef et 60 · d et ne compte pas (SN EN 1992-4, 7.2.2.5, de seconde main).
+
+**Degré de conformité**
+
+$$
+\alpha_{Vc,\text{GZT}} = \frac{V_{Rd,cp}}{V_{Ed}} = \frac{191.2\,\mathrm{kN}}{80\,\mathrm{kN}} = 2.39 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Béton en traction et au cisaillement
+
+#### Béton en traction et au cisaillement – GZT
+
+**Traction dans le béton, utilisée**
+
+$$
+\beta_N = \frac{N_{Ed,g}}{N_{Rd,c}} = \frac{35.5\,\mathrm{kN}}{69.2\,\mathrm{kN}} = 0.513
+$$
+
+**Cisaillement dans le béton, utilisé**
+
+$$
+\beta_V = \frac{V_{Ed}}{V_{Rd,cp}} = \frac{80\,\mathrm{kN}}{191.2\,\mathrm{kN}} = 0.418
+$$
+
+**Les deux ensemble, en part de la charge que le béton supporte** *(SN EN 1992-4, 7.2.3, de seconde main)*
+
+$$
+\eta_{c} = \left(\left(\beta_N\right)^{1.5} + \left(\beta_V\right)^{1.5}\right)^{2/3} = \left(\left(0.513\right)^{1.5} + \left(0.418\right)^{1.5}\right)^{2/3} = 0.741
+$$
+
+**Les deux ensemble contre un**
+
+$$
+\eta_{c} = 0.741 \quad \le \quad 1 = 1
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{NV,\text{GZT}} = \frac{1}{\eta_{c}} = \frac{1}{0.741} = 1.35 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -23577,6 +24249,24 @@ $$
 e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2}
 $$
 
+**Largeur de la bande qui appuie** *(par défaut)*
+
+$$
+b_c = \min\left[b_P;\ t_B + 2 \cdot c\right]
+$$
+
+**Du milieu de la plaque d’ancrage jusqu’à la fin de la compression, côté extérieur** *(par défaut)*
+
+$$
+r_c = \min\left[\frac{h_P}{2};\ \frac{h_B}{2} + c\right]
+$$
+
+**Largeur sur laquelle la plaque d’ancrage porte la traction des goujons jusqu’à la tôle** *(par défaut)*
+
+$$
+b_t = \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\right]
+$$
+
 ### Cisaillement des boulons
 
 **Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
@@ -24663,6 +25353,186 @@ $$
 
 $$
 l_u = 2 \cdot e_h - c
+$$
+
+### Compression sous la plaque d’ancrage
+
+**V agit à côté de la plaque d’ancrage et la fait tourner**
+
+$$
+M_{Ed} = V_{Ed} \cdot e
+$$
+
+**Des goujons tirés jusqu’à la fin de la compression, côté extérieur** *(par défaut)*
+
+$$
+D = \frac{p}{2} + r_c
+$$
+
+**Hauteur de la bande comprimée** *(par défaut)*
+
+$$
+y = D - \sqrt{\left(D\right)^{2} - \frac{2 \cdot \left(M_{Ed} - N_{Ed} \cdot p / 2\right)}{b_c \cdot f_{cd}}}
+$$
+
+**La compression dans cette bande** *(par défaut)*
+
+$$
+C_{Ed} = b_c \cdot y \cdot f_{cd}
+$$
+
+**Traction de la seule rangée tirée** *(par défaut)*
+
+$$
+T_{Ed} = C_{Ed} + N_{Ed}
+$$
+
+**Hauteur maximale : jusqu’au milieu de la plaque d’ancrage** *(par défaut)*
+
+$$
+y_{max} = r_c
+$$
+
+**Ce que le béton y supporte** *(par défaut)*
+
+$$
+C_{Rd} = b_c \cdot y_{max} \cdot f_{cd}
+$$
+
+### Flexion de la plaque d’ancrage
+
+**Traction par goujon**
+
+$$
+N_{Ed,1} = \frac{T_{Ed}}{n}
+$$
+
+**Moment dans la plaque d’ancrage contre la tôle, des goujons d’un côté** *(par défaut)*
+
+$$
+M_{p,Ed} = N_{Ed,1} \cdot \Sigma m
+$$
+
+### Acier des goujons à tête
+
+**Section d’un goujon**
+
+$$
+A_s = \frac{\pi \cdot \left(d\right)^{2}}{4}
+$$
+
+**Coefficient de résistance du goujon en traction** *(SN EN 1992-4, 7.2.1.3, de seconde main)*
+
+$$
+\gamma_{Ms} = \max\left[1.2 \cdot \frac{f_{u,B}}{f_{y,B}};\ 1.4\right]
+$$
+
+**Ce que le fût supporte en traction** *(SN EN 1992-4, 7.2.1.3, de seconde main)*
+
+$$
+N_{Rd,s} = \frac{A_s \cdot f_{u,B}}{\gamma_{Ms}}
+$$
+
+**Ce que le fût supporte au cisaillement** *(SIA 264:2014, 6.1.2.1, (30) et (31))*
+
+$$
+V_{Rd,s} = \frac{0.8 \cdot f_{u} \cdot A_s}{1.25}
+$$
+
+**Cisaillement par goujon, réparti sur tous** *(par défaut)*
+
+$$
+V_{Ed,1} = \frac{V_{Ed}}{2 \cdot n}
+$$
+
+**Traction et cisaillement ensemble, au carré** *(SN EN 1992-4, 7.2.3, de seconde main)*
+
+$$
+\eta_{B} = \sqrt{\left(\frac{N_{Ed,1}}{N_{Rd,s}}\right)^{2} + \left(\frac{V_{Ed,1}}{V_{Rd,s}}\right)^{2}}
+$$
+
+### Béton en traction
+
+**Surface par laquelle la tête appuie sur le béton** *(SN EN 1992-4, 7.2.1.5, de seconde main)*
+
+$$
+A_h = \frac{\pi}{4} \cdot \left(\left(d_K\right)^{2} - \left(d\right)^{2}\right)
+$$
+
+**Jusqu’à ce que la tête traverse le béton** *(SN EN 1992-4, 7.2.1.5, de seconde main)*
+
+$$
+N_{Rd,p} = \frac{k_2 \cdot A_h \cdot f_{ck}}{\gamma_c}
+$$
+
+**Profondeur des goujons, jusque sous la tête** *(par défaut)*
+
+$$
+h_{ef} = h - k
+$$
+
+**Le cône d’un goujon seul, en N et mm** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+N^{0}_{Rk,c} = k_1 \cdot \sqrt{f_{ck}} \cdot \left(h_{ef}\right)^{1.5} \quad \left(f_{ck}\ \text{en}\ \mathrm{N}/\mathrm{mm}^{2},\ h_{ef}\ \text{en}\ \mathrm{mm}\right)
+$$
+
+**Sa surface au parement** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+A^{0}_{c,N} = \left(3 \cdot h_{ef}\right)^{2}
+$$
+
+**La surface de tous ensemble, jusqu’aux bords du béton** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+A_{c,N} = h_A \cdot b_A
+$$
+
+**Coefficient pour un bord proche** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+\psi_s = \min\left[0.7 + 0.3 \cdot \frac{c}{1.5 \cdot h_{ef}};\ 1\right]
+$$
+
+**Coefficient pour des goujons courts dans une armature dense** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+\psi_{re} = \min\left[0.5 + \frac{h_{ef}}{200\,\mathrm{mm}};\ 1\right]
+$$
+
+**Jusqu’à ce que le béton s’arrache avec les goujons** *(SN EN 1992-4, 7.2.1.4, de seconde main)*
+
+$$
+N_{Rd,c} = \frac{1}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re}
+$$
+
+### Béton au cisaillement
+
+**Ce que le béton devant un goujon supporte au cisaillement** *(SIA 264:2014, 6.1.2.1, (30) et (31))*
+
+$$
+P_{Rd,c} = \frac{0.29 \cdot \left(d\right)^{2} \cdot \sqrt{f_{ck} \cdot E_{cm}}}{1.25}
+$$
+
+**Jusqu’à ce que les goujons arrachent le béton vers l’arrière** *(SN EN 1992-4, 7.2.2.4, de seconde main)*
+
+$$
+V_{Rd,cp} = \frac{k_8}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re}
+$$
+
+### Béton en traction et au cisaillement
+
+**Traction dans le béton, utilisée**
+
+$$
+\beta_N = \frac{N_{Ed,g}}{N_{Rd,c}}
+$$
+
+**Les deux ensemble, en part de la charge que le béton supporte** *(SN EN 1992-4, 7.2.3, de seconde main)*
+
+$$
+\eta_{c} = \left(\left(\beta_N\right)^{1.5} + \left(\beta_V\right)^{1.5}\right)^{2/3}
 $$
 
 ### Fondation
@@ -26446,6 +27316,31 @@ $$
 | Barres en bas de la poutre | GZT | $T_{u,Rd} = 262.3\,\mathrm{kN}$ | $T_{u,Ed} = 200.0\,\mathrm{kN}$ | $1.31$ |
 | Ancrage des barres du bas | GZT | $l_u = 195\,\mathrm{mm}$ | $l_{b,h} = 160\,\mathrm{mm}$ | $1.22$ |
 
+### Poutre contre la paroi
+
+**Données de l’assemblage**
+
+$$
+h_P = 260\,\mathrm{mm} \qquad b_P = 200\,\mathrm{mm} \qquad t_P = 20\,\mathrm{mm} \qquad n = 2 \qquad d = 22\,\mathrm{mm} \qquad h = 150\,\mathrm{mm} \qquad e = 60\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $M_{Ed}\ [\mathrm{kNm}]$ | $T_{Ed}\ [\mathrm{kN}]$ | $C_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $4.80$ | $35.5$ | $15.5$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Contrainte dans la tôle | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 77.6\,\mathrm{N}/\mathrm{mm}^{2}$ | $4.36$ |
+| Soudure d’angle | GZT | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 388\,\mathrm{N}/\mathrm{mm}$ | $3.15$ |
+| Compression sous la plaque d’ancrage | GZT | $C_{Rd} = 278.1\,\mathrm{kN}$ | $C_{Ed} = 15.5\,\mathrm{kN}$ | $17.93$ |
+| Flexion de la plaque d’ancrage | GZT | $M_{p,Rd} = 2.84\,\mathrm{kNm}$ | $M_{p,Ed} = 0.96\,\mathrm{kNm}$ | $2.96$ |
+| Acier des goujons à tête | GZT | $1 = 1$ | $\eta_{B} = 0.243$ | $4.12$ |
+| Béton en traction | GZT | $N_{Rd,c} = 69.2\,\mathrm{kN}$ | $N_{Ed,g} = 35.5\,\mathrm{kN}$ | $1.95$ |
+| Béton au cisaillement | GZT | $V_{Rd,cp} = 191.2\,\mathrm{kN}$ | $V_{Ed} = 80.0\,\mathrm{kN}$ | $2.39$ |
+| Béton en traction et au cisaillement | GZT | $1 = 1$ | $\eta_{c} = 0.741$ | $1.35$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -27668,6 +28563,35 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité Tirant – GZT | $\alpha_{T,\text{GZT}}$ | $1.36$ |  | calculé |
 | Degré de conformité Ancrage du tirant – GZT | $\alpha_{l,\text{GZT}}$ | $1.12$ |  | calculé |
 | Entraxe des étriers entre eux | $s_h$ | $50$ | mm | Valeur par défaut |
+| Épaisseur de la soudure d’angle, de chaque côté de la tôle | $a$ | $5$ | mm | Valeur par défaut |
+| Largeur de la plaque d’ancrage | $b_P$ | $200$ | mm | Valeur par défaut |
+| Des goujons du haut au bord supérieur du béton | $c_o$ | $1500$ | mm | Valeur par défaut |
+| Des goujons extérieurs au bord latéral du béton | $c_s$ | $1500$ | mm | Valeur par défaut |
+| Des goujons du bas au bord inférieur du béton | $c_u$ | $1500$ | mm | Valeur par défaut |
+| Diamètre de la tige | $d$ | $22$ | mm | Valeur par défaut |
+| Diamètre de la tête | $d_K$ | $35$ | mm | Valeur par défaut |
+| Épaisseur du béton derrière la plaque d’ancrage | $d_W$ | $250$ | mm | Valeur par défaut |
+| Distance entre l’effort tranchant et la plaque d’ancrage | $e$ | $60$ | mm | Valeur par défaut |
+| Résistance à la traction des boulons | $f_{u,B}$ | $450$ | N/mm² | Valeur par défaut |
+| Résistance à la traction du métal d’apport | $f_{uE}$ | $510$ | N/mm² | Valeur par défaut |
+| Limite d’écoulement des goujons | $f_{y,B}$ | $350$ | N/mm² | Valeur par défaut |
+| Distance entre goujons côte à côte | $g$ | $120$ | mm | Valeur par défaut |
+| Hauteur de la tôle, le long de la plaque d’ancrage | $h_B$ | $220$ | mm | Valeur par défaut |
+| Longueur des goujons avec tête, après soudage | $h$ | $150$ | mm | Valeur par défaut |
+| Hauteur de la plaque d’ancrage | $h_P$ | $260$ | mm | Valeur par défaut |
+| Hauteur de la tête | $k$ | $10$ | mm | Valeur par défaut |
+| Goujons à tête côte à côte, dans chacune des deux rangées | $n$ | $2$ |  | Valeur par défaut |
+| Degré de conformité Flexion de la plaque d’ancrage – GZT | $\alpha_{Mp,\text{GZT}}$ | $2.96$ |  | calculé |
+| Degré de conformité Compression sous la plaque d’ancrage – GZT | $\alpha_{C,\text{GZT}}$ | $17.93$ |  | calculé |
+| Degré de conformité Béton en traction et au cisaillement – GZT | $\alpha_{NV,\text{GZT}}$ | $1.35$ |  | calculé |
+| Degré de conformité Béton au cisaillement – GZT | $\alpha_{Vc,\text{GZT}}$ | $2.39$ |  | calculé |
+| Degré de conformité Béton en traction – GZT | $\alpha_{Nc,\text{GZT}}$ | $1.95$ |  | calculé |
+| Degré de conformité Contrainte dans la tôle – GZT | $\alpha_{sig,\text{GZT}}$ | $4.36$ |  | calculé |
+| Degré de conformité Acier des goujons à tête – GZT | $\alpha_{B,\text{GZT}}$ | $4.12$ |  | calculé |
+| Degré de conformité Soudure d’angle – GZT | $\alpha_{Fw,\text{GZT}}$ | $3.15$ |  | calculé |
+| Distance entre les deux rangées | $p$ | $160$ | mm | Valeur par défaut |
+| Épaisseur de la tôle | $t_B$ | $12$ | mm | Valeur par défaut |
+| Épaisseur de la plaque d’ancrage | $t_P$ | $20$ | mm | Valeur par défaut |
 | Largeur du béton sous la colonne, dans la direction des ailes | $B$ | $1200$ | mm | Valeur par défaut |
 | Hauteur du béton sous la colonne | $H$ | $500$ | mm | Valeur par défaut |
 | Longueur du béton sous la colonne, dans la direction de l’âme | $L$ | $1200$ | mm | Valeur par défaut |

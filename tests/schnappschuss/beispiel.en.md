@@ -1,6 +1,6 @@
 # Beispiel
 
-915 calculations carried out, 1085 values determined.
+945 calculations carried out, 1114 values determined.
 
 ## Derivation
 
@@ -15635,6 +15635,678 @@ $$
 \alpha_{lu,\text{GZT}} = \frac{l_u}{l_{b,h}} = \frac{195\,\mathrm{mm}}{160\,\mathrm{mm}} = 1.22 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Anchor plate: Girder on the wall
+
+**Height of the plate, along the anchor plate**
+
+$$
+h_B = 220\,\mathrm{mm}
+$$
+
+**Thickness of the plate**
+
+$$
+t_B = 12\,\mathrm{mm}
+$$
+
+**Distance of the shear force from the anchor plate**
+
+$$
+e = 60\,\mathrm{mm}
+$$
+
+**Throat thickness of the fillet weld, on each side of the plate**
+
+$$
+a = 5\,\mathrm{mm}
+$$
+
+**Tensile strength of the weld metal** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Height of the anchor plate**
+
+$$
+h_P = 260\,\mathrm{mm}
+$$
+
+**Width of the anchor plate**
+
+$$
+b_P = 200\,\mathrm{mm}
+$$
+
+**Thickness of the anchor plate**
+
+$$
+t_P = 20\,\mathrm{mm}
+$$
+
+**Headed studs side by side, in each of the two rows**
+
+$$
+n = 2
+$$
+
+**Distance between studs side by side**
+
+$$
+g = 120\,\mathrm{mm}
+$$
+
+**Distance between the two rows**
+
+$$
+p = 160\,\mathrm{mm}
+$$
+
+**Diameter of the shank**
+
+$$
+d = 22\,\mathrm{mm}
+$$
+
+**Length of the studs with head, after welding**
+
+$$
+h = 150\,\mathrm{mm}
+$$
+
+**Diameter of the head**
+
+$$
+d_K = 35\,\mathrm{mm}
+$$
+
+**Height of the head**
+
+$$
+k = 10\,\mathrm{mm}
+$$
+
+**Tensile strength of the bolts** *(SIA 263:2013, 3.4.3, table 3)*
+
+$$
+f_{u,B} = 450\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Yield strength of the studs** *(SIA 263:2013, 3.4.3, table 3)*
+
+$$
+f_{y,B} = 350\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**From the upper studs to the top edge of the concrete**
+
+$$
+c_o = 1500\,\mathrm{mm}
+$$
+
+**From the lower studs to the bottom edge of the concrete**
+
+$$
+c_u = 1500\,\mathrm{mm}
+$$
+
+**From the outermost studs to the side edge of the concrete**
+
+$$
+c_s = 1500\,\mathrm{mm}
+$$
+
+**Thickness of the concrete behind the anchor plate**
+
+$$
+d_W = 250\,\mathrm{mm}
+$$
+
+#### Shape
+
+An anchor plate of 260 × 200 × 20 mm with two rows of 2 headed studs ⌀22, and on it a plate of 220 × 12 mm. V acts 60 mm in front of the anchor plate, positive downwards; N pulls at mid-height.
+
+**How far beside the plate the anchor plate still presses, elastically** *(by default)*
+
+$$
+c = t_P \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{cd}}} = 20\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}} = 47.5\,\mathrm{mm}
+$$
+
+**Width of the strip that presses** *(by default)*
+
+$$
+b_c = \min\left[b_P;\ t_B + 2 \cdot c\right] = \min\left[200\,\mathrm{mm};\ 12\,\mathrm{mm} + 2 \cdot 47.5\,\mathrm{mm}\right] = 107\,\mathrm{mm}
+$$
+
+**From the middle of the anchor plate to the outer end of the compression** *(by default)*
+
+$$
+r_c = \min\left[\frac{h_P}{2};\ \frac{h_B}{2} + c\right] = \min\left[\frac{260\,\mathrm{mm}}{2};\ \frac{220\,\mathrm{mm}}{2} + 47.5\,\mathrm{mm}\right] = 130\,\mathrm{mm}
+$$
+
+**Width over which the anchor plate carries the pull of the studs to the plate** *(by default)*
+
+$$
+\begin{aligned}
+  b_t &= \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\right] \\
+  &= \min\left[54\,\mathrm{mm};\ \frac{160\,\mathrm{mm}}{2}\right] + \min\left[54\,\mathrm{mm};\ \frac{220\,\mathrm{mm} - 160\,\mathrm{mm}}{2}\right] \\
+  &= 84\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Assumption:** On one side the studs pull; on the other, the anchor plate presses on the concrete with f\_cd at the end of the plate.
+
+> **Assumption:** All studs share the shear force equally; friction does not count.
+
+> **Assumption:** A crack in the concrete can run through the studs.
+
+> **Assumption:** What the concrete holds in tension and at its edges follows SN EN 1992-4 from a secondary source: the standard itself was not available.
+
+#### Not verified
+
+The connection at the plate itself, for instance its bolts: a fin plate tells that.
+
+The wall or column: how it carries V, N and the moment on, and its reinforcement.
+
+The splitting of the concrete. Stirrups close to the studs help against everything that breaks out; they do not count here.
+
+The welding of the studs to the anchor plate.
+
+A force across the plate and a moment from the girder.
+
+Fatigue, earthquake and fire.
+
+### Stress in the plate
+
+#### Stress in the plate – GZT
+
+**Largest normal stress in the plate**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_B} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_B\right)^{2}} = \frac{20\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 220\,\mathrm{mm}} + \frac{6 \cdot 4.8\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(220\,\mathrm{mm}\right)^{2}} = 57.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Shear stress in the plate, uniformly distributed**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_B} = \frac{80\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 220\,\mathrm{mm}} = 30.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(57.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(30.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 77.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 77.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{77.6\,\mathrm{N}/\mathrm{mm}^{2}} = 4.36 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Fillet weld
+
+#### Fillet weld – GZT
+
+**Per weld at the outermost point, from N and M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{20\,\mathrm{kN}}{2 \cdot 220\,\mathrm{mm}} + \frac{6 \cdot 4.8\,\mathrm{kNm}}{2 \cdot \left(220\,\mathrm{mm}\right)^{2}} = 343\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Per weld from V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{80\,\mathrm{kN}}{2 \cdot 220\,\mathrm{mm}} = 182\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultant per length** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(343\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(182\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 388\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured through the throat** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured along the leg** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length against resistance of the weld**
+
+$$
+F_{Ed} = 388\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{388\,\mathrm{N}/\mathrm{mm}} = 3.15 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Compression under the anchor plate
+
+#### Compression under the anchor plate – GZT
+
+**V acts beside the anchor plate and turns it**
+
+$$
+M_{Ed} = V_{Ed} \cdot e = 80\,\mathrm{kN} \cdot 60\,\mathrm{mm} = 4.8\,\mathrm{kNm}
+$$
+
+**From the pulled studs to the outer end of the compression** *(by default)*
+
+$$
+D = \frac{p}{2} + r_c = \frac{160\,\mathrm{mm}}{2} + 130\,\mathrm{mm} = 210\,\mathrm{mm}
+$$
+
+**How high the compressed strip is** *(by default)*
+
+$$
+\begin{aligned}
+  y &= D - \sqrt{\left(D\right)^{2} - \frac{2 \cdot \left(M_{Ed} - N_{Ed} \cdot p / 2\right)}{b_c \cdot f_{cd}}} \\
+  &= 210\,\mathrm{mm} - \sqrt{\left(210\,\mathrm{mm}\right)^{2} - \frac{2 \cdot \left(4.8\,\mathrm{kNm} - 20\,\mathrm{kN} \cdot 160\,\mathrm{mm} / 2\right)}{107\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 7.2\,\mathrm{mm}
+\end{aligned}
+$$
+
+**The compression in it** *(by default)*
+
+$$
+C_{Ed} = b_c \cdot y \cdot f_{cd} = 107\,\mathrm{mm} \cdot 7.2\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 15.5\,\mathrm{kN}
+$$
+
+**Tension of the one row** *(by default)*
+
+$$
+T_{Ed} = C_{Ed} + N_{Ed} = 15.5\,\mathrm{kN} + 20\,\mathrm{kN} = 35.5\,\mathrm{kN}
+$$
+
+**How high it may be at most: up to the middle of the anchor plate** *(by default)*
+
+$$
+y_{max} = r_c = 130\,\mathrm{mm}
+$$
+
+**What the concrete carries there** *(by default)*
+
+$$
+C_{Rd} = b_c \cdot y_{max} \cdot f_{cd} = 107\,\mathrm{mm} \cdot 130\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 278.1\,\mathrm{kN}
+$$
+
+**Compression against resistance**
+
+$$
+C_{Ed} = 15.5\,\mathrm{kN} \quad \le \quad C_{Rd} = 278.1\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{C,\text{GZT}} = \frac{C_{Rd}}{C_{Ed}} = \frac{278.1\,\mathrm{kN}}{15.5\,\mathrm{kN}} = 17.93 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Bending of the anchor plate
+
+#### Bending of the anchor plate – GZT
+
+**Tension of the one row, as under “Compression under the anchor plate”**
+
+$$
+T_{Ed} = 35.5\,\mathrm{kN}
+$$
+
+**Tension per stud**
+
+$$
+N_{Ed,1} = \frac{T_{Ed}}{n} = \frac{35.5\,\mathrm{kN}}{2} = 17.8\,\mathrm{kN}
+$$
+
+**Moment in the anchor plate at the plate, from the studs of one side** *(by default)*
+
+$$
+M_{p,Ed} = N_{Ed,1} \cdot \Sigma m = 17.8\,\mathrm{kN} \cdot 54\,\mathrm{mm} = 0.96\,\mathrm{kNm}
+$$
+
+**Moment that the base plate carries plastically** *(SIA 263:2013, 5.1.1.2; 5.1.3.1)*
+
+$$
+M_{p,Rd} = \frac{b_t \cdot t_P^{2}}{4} \cdot f_{yd} = \frac{84\,\mathrm{mm} \cdot \left(20\,\mathrm{mm}\right)^{2}}{4} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 2.84\,\mathrm{kNm}
+$$
+
+**Moment against bending resistance**
+
+$$
+M_{p,Ed} = 0.96\,\mathrm{kNm} \quad \le \quad M_{p,Rd} = 2.84\,\mathrm{kNm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Mp,\text{GZT}} = \frac{M_{p,Rd}}{M_{p,Ed}} = \frac{2.84\,\mathrm{kNm}}{0.96\,\mathrm{kNm}} = 2.96 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Steel of the headed studs
+
+#### Steel of the headed studs – GZT
+
+**Cross-section of a stud**
+
+$$
+A_s = \frac{\pi \cdot \left(d\right)^{2}}{4} = \frac{\pi \cdot \left(22\,\mathrm{mm}\right)^{2}}{4} = 380\,\mathrm{mm}^{2}
+$$
+
+**Resistance factor of the stud in tension** *(SN EN 1992-4, 7.2.1.3, at second hand)*
+
+$$
+\gamma_{Ms} = \max\left[1.2 \cdot \frac{f_{u,B}}{f_{y,B}};\ 1.4\right] = \max\left[1.2 \cdot \frac{450\,\mathrm{N}/\mathrm{mm}^{2}}{350\,\mathrm{N}/\mathrm{mm}^{2}};\ 1.4\right] = 1.54
+$$
+
+**What the shank carries in tension** *(SN EN 1992-4, 7.2.1.3, at second hand)*
+
+$$
+N_{Rd,s} = \frac{A_s \cdot f_{u,B}}{\gamma_{Ms}} = \frac{380\,\mathrm{mm}^{2} \cdot 450\,\mathrm{N}/\mathrm{mm}^{2}}{1.54} = 110.9\,\mathrm{kN}
+$$
+
+**What the shank carries in shear** *(SIA 264:2014, 6.1.2.1, (30) and (31))*
+
+$$
+V_{Rd,s} = \frac{0.8 \cdot f_{u} \cdot A_s}{1.25} = \frac{0.8 \cdot 450\,\mathrm{N}/\mathrm{mm}^{2} \cdot 380\,\mathrm{mm}^{2}}{1.25} = 109.5\,\mathrm{kN}
+$$
+
+**Tension of the one row, as under “Compression under the anchor plate”**
+
+$$
+T_{Ed} = 35.5\,\mathrm{kN}
+$$
+
+**Tension per stud**
+
+$$
+N_{Ed,1} = \frac{T_{Ed}}{n} = \frac{35.5\,\mathrm{kN}}{2} = 17.8\,\mathrm{kN}
+$$
+
+**Shear per stud, spread over all** *(by default)*
+
+$$
+V_{Ed,1} = \frac{V_{Ed}}{2 \cdot n} = \frac{80\,\mathrm{kN}}{2 \cdot 2} = 20\,\mathrm{kN}
+$$
+
+**Tension and shear together, quadratic** *(SN EN 1992-4, 7.2.3, at second hand)*
+
+$$
+\eta_{B} = \sqrt{\left(\frac{N_{Ed,1}}{N_{Rd,s}}\right)^{2} + \left(\frac{V_{Ed,1}}{V_{Rd,s}}\right)^{2}} = \sqrt{\left(\frac{17.8\,\mathrm{kN}}{110.9\,\mathrm{kN}}\right)^{2} + \left(\frac{20\,\mathrm{kN}}{109.5\,\mathrm{kN}}\right)^{2}} = 0.243
+$$
+
+**Both together against one**
+
+$$
+\eta_{B} = 0.243 \quad \le \quad 1 = 1
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{B,\text{GZT}} = \frac{1}{\eta_{B}} = \frac{1}{0.243} = 4.12 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Concrete in tension
+
+#### Concrete in tension – GZT
+
+##### At the head of a stud
+
+**Tension of the one row, as under “Compression under the anchor plate”**
+
+$$
+T_{Ed} = 35.5\,\mathrm{kN}
+$$
+
+**Tension per stud**
+
+$$
+N_{Ed,1} = \frac{T_{Ed}}{n} = \frac{35.5\,\mathrm{kN}}{2} = 17.8\,\mathrm{kN}
+$$
+
+**Area with which the head presses on the concrete** *(SN EN 1992-4, 7.2.1.5, at second hand)*
+
+$$
+A_h = \frac{\pi}{4} \cdot \left(\left(d_K\right)^{2} - \left(d\right)^{2}\right) = \frac{\pi}{4} \cdot \left(\left(35\,\mathrm{mm}\right)^{2} - \left(22\,\mathrm{mm}\right)^{2}\right) = 582\,\mathrm{mm}^{2}
+$$
+
+**Until the head pulls through the concrete** *(SN EN 1992-4, 7.2.1.5, at second hand)*
+
+$$
+N_{Rd,p} = \frac{k_2 \cdot A_h \cdot f_{ck}}{\gamma_c} = \frac{7.5 \cdot 582\,\mathrm{mm}^{2} \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} = 87.3\,\mathrm{kN}
+$$
+
+**Force against resistance**
+
+$$
+N_{Ed,1} = 17.8\,\mathrm{kN} \quad \le \quad N_{Rd,p} = 87.3\,\mathrm{kN}
+$$
+
+##### Breakout of the concrete
+
+**Tension of the one row**
+
+$$
+N_{Ed,g} = 35.5\,\mathrm{kN}
+$$
+
+**Depth of the studs, to the underside of the head** *(by default)*
+
+$$
+h_{ef} = h - k = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**The cone of a single stud, in N and mm** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+\begin{aligned}
+  N^{0}_{Rk,c} &= k_1 \cdot \sqrt{f_{ck}} \cdot \left(h_{ef}\right)^{1.5} \\
+  &= 8.9 \cdot \sqrt{30} \cdot \left(140\right)^{1.5} \\
+  &= 80.8\,\mathrm{kN} \quad \left(f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ h_{ef}\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Its area at the surface** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+A^{0}_{c,N} = \left(3 \cdot h_{ef}\right)^{2} = \left(3 \cdot 140\,\mathrm{mm}\right)^{2} = 176400\,\mathrm{mm}^{2}
+$$
+
+**The area of all together, up to the edges of the concrete** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+A_{c,N} = h_A \cdot b_A = 420\,\mathrm{mm} \cdot 540\,\mathrm{mm} = 226800\,\mathrm{mm}^{2}
+$$
+
+**Factor for a close edge** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+\psi_s = \min\left[0.7 + 0.3 \cdot \frac{c}{1.5 \cdot h_{ef}};\ 1\right] = \min\left[0.7 + 0.3 \cdot \frac{1500\,\mathrm{mm}}{1.5 \cdot 140\,\mathrm{mm}};\ 1\right] = 1
+$$
+
+**Factor for short studs in dense reinforcement** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+\psi_{re} = \min\left[0.5 + \frac{h_{ef}}{200\,\mathrm{mm}};\ 1\right] = \min\left[0.5 + \frac{140\,\mathrm{mm}}{200\,\mathrm{mm}};\ 1\right] = 1
+$$
+
+**Until the concrete breaks out with the studs** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+\begin{aligned}
+  N_{Rd,c} &= \frac{1}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re} \\
+  &= \frac{1}{1.5} \cdot 80.8\,\mathrm{kN} \cdot \frac{226800\,\mathrm{mm}^{2}}{176400\,\mathrm{mm}^{2}} \cdot 1 \cdot 1 \\
+  &= 69.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force against resistance**
+
+$$
+N_{Ed,g} = 35.5\,\mathrm{kN} \quad \le \quad N_{Rd,c} = 69.2\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Nc,\text{GZT}} = \frac{N_{Rd,c}}{N_{Ed,g}} = \frac{69.2\,\mathrm{kN}}{35.5\,\mathrm{kN}} = 1.95 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Concrete in shear
+
+#### Concrete in shear – GZT
+
+##### In front of a stud
+
+**Shear per stud, spread over all** *(by default)*
+
+$$
+V_{Ed,1} = \frac{V_{Ed}}{2 \cdot n} = \frac{80\,\mathrm{kN}}{2 \cdot 2} = 20\,\mathrm{kN}
+$$
+
+**What the concrete in front of a stud carries in shear** *(SIA 264:2014, 6.1.2.1, (30) and (31))*
+
+$$
+\begin{aligned}
+  P_{Rd,c} &= \frac{0.29 \cdot \left(d\right)^{2} \cdot \sqrt{f_{ck} \cdot E_{cm}}}{1.25} \\
+  &= \frac{0.29 \cdot \left(22\,\mathrm{mm}\right)^{2} \cdot \sqrt{30\,\mathrm{N}/\mathrm{mm}^{2} \cdot 33620\,\mathrm{N}/\mathrm{mm}^{2}}}{1.25} \\
+  &= 112.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force against resistance**
+
+$$
+V_{Ed,1} = 20\,\mathrm{kN} \quad \le \quad P_{Rd,c} = 112.8\,\mathrm{kN}
+$$
+
+##### Breakout to the rear
+
+**Depth of the studs, to the underside of the head** *(by default)*
+
+$$
+h_{ef} = h - k = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**The cone of a single stud, in N and mm** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+\begin{aligned}
+  N^{0}_{Rk,c} &= k_1 \cdot \sqrt{f_{ck}} \cdot \left(h_{ef}\right)^{1.5} \\
+  &= 8.9 \cdot \sqrt{30} \cdot \left(140\right)^{1.5} \\
+  &= 80.8\,\mathrm{kN} \quad \left(f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ h_{ef}\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**Its area at the surface** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+A^{0}_{c,N} = \left(3 \cdot h_{ef}\right)^{2} = \left(3 \cdot 140\,\mathrm{mm}\right)^{2} = 176400\,\mathrm{mm}^{2}
+$$
+
+**The area of all together, up to the edges of the concrete** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+A_{c,N} = h_A \cdot b_A = 580\,\mathrm{mm} \cdot 540\,\mathrm{mm} = 313200\,\mathrm{mm}^{2}
+$$
+
+**Factor for a close edge** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+\psi_s = \min\left[0.7 + 0.3 \cdot \frac{c}{1.5 \cdot h_{ef}};\ 1\right] = \min\left[0.7 + 0.3 \cdot \frac{1500\,\mathrm{mm}}{1.5 \cdot 140\,\mathrm{mm}};\ 1\right] = 1
+$$
+
+**Factor for short studs in dense reinforcement** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+\psi_{re} = \min\left[0.5 + \frac{h_{ef}}{200\,\mathrm{mm}};\ 1\right] = \min\left[0.5 + \frac{140\,\mathrm{mm}}{200\,\mathrm{mm}};\ 1\right] = 1
+$$
+
+**Until the studs pry out the concrete to the rear** *(SN EN 1992-4, 7.2.2.4, at second hand)*
+
+$$
+\begin{aligned}
+  V_{Rd,cp} &= \frac{k_8}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re} \\
+  &= \frac{2}{1.5} \cdot 80.8\,\mathrm{kN} \cdot \frac{313200\,\mathrm{mm}^{2}}{176400\,\mathrm{mm}^{2}} \cdot 1 \cdot 1 \\
+  &= 191.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force against resistance**
+
+$$
+V_{Ed} = 80\,\mathrm{kN} \quad \le \quad V_{Rd,cp} = 191.2\,\mathrm{kN}
+$$
+
+##### Edge towards which the shear force presses
+
+It is further away than 10 · h\_ef and 60 · d and does not count (SN EN 1992-4, 7.2.2.5, at second hand).
+
+##### Side edge
+
+It is further away than 10 · h\_ef and 60 · d and does not count (SN EN 1992-4, 7.2.2.5, at second hand).
+
+**Degree of compliance**
+
+$$
+\alpha_{Vc,\text{GZT}} = \frac{V_{Rd,cp}}{V_{Ed}} = \frac{191.2\,\mathrm{kN}}{80\,\mathrm{kN}} = 2.39 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Concrete in tension and shear
+
+#### Concrete in tension and shear – GZT
+
+**Tension in the concrete, utilised**
+
+$$
+\beta_N = \frac{N_{Ed,g}}{N_{Rd,c}} = \frac{35.5\,\mathrm{kN}}{69.2\,\mathrm{kN}} = 0.513
+$$
+
+**Shear in the concrete, utilised**
+
+$$
+\beta_V = \frac{V_{Ed}}{V_{Rd,cp}} = \frac{80\,\mathrm{kN}}{191.2\,\mathrm{kN}} = 0.418
+$$
+
+**Both together, as a share of the load that the concrete carries** *(SN EN 1992-4, 7.2.3, at second hand)*
+
+$$
+\eta_{c} = \left(\left(\beta_N\right)^{1.5} + \left(\beta_V\right)^{1.5}\right)^{2/3} = \left(\left(0.513\right)^{1.5} + \left(0.418\right)^{1.5}\right)^{2/3} = 0.741
+$$
+
+**Both together against one**
+
+$$
+\eta_{c} = 0.741 \quad \le \quad 1 = 1
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{NV,\text{GZT}} = \frac{1}{\eta_{c}} = \frac{1}{0.741} = 1.35 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -23577,6 +24249,24 @@ $$
 e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2}
 $$
 
+**Width of the strip that presses** *(by default)*
+
+$$
+b_c = \min\left[b_P;\ t_B + 2 \cdot c\right]
+$$
+
+**From the middle of the anchor plate to the outer end of the compression** *(by default)*
+
+$$
+r_c = \min\left[\frac{h_P}{2};\ \frac{h_B}{2} + c\right]
+$$
+
+**Width over which the anchor plate carries the pull of the studs to the plate** *(by default)*
+
+$$
+b_t = \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\right]
+$$
+
 ### Shearing of the bolts
 
 **Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -24663,6 +25353,186 @@ $$
 
 $$
 l_u = 2 \cdot e_h - c
+$$
+
+### Compression under the anchor plate
+
+**V acts beside the anchor plate and turns it**
+
+$$
+M_{Ed} = V_{Ed} \cdot e
+$$
+
+**From the pulled studs to the outer end of the compression** *(by default)*
+
+$$
+D = \frac{p}{2} + r_c
+$$
+
+**How high the compressed strip is** *(by default)*
+
+$$
+y = D - \sqrt{\left(D\right)^{2} - \frac{2 \cdot \left(M_{Ed} - N_{Ed} \cdot p / 2\right)}{b_c \cdot f_{cd}}}
+$$
+
+**The compression in it** *(by default)*
+
+$$
+C_{Ed} = b_c \cdot y \cdot f_{cd}
+$$
+
+**Tension of the one row** *(by default)*
+
+$$
+T_{Ed} = C_{Ed} + N_{Ed}
+$$
+
+**How high it may be at most: up to the middle of the anchor plate** *(by default)*
+
+$$
+y_{max} = r_c
+$$
+
+**What the concrete carries there** *(by default)*
+
+$$
+C_{Rd} = b_c \cdot y_{max} \cdot f_{cd}
+$$
+
+### Bending of the anchor plate
+
+**Tension per stud**
+
+$$
+N_{Ed,1} = \frac{T_{Ed}}{n}
+$$
+
+**Moment in the anchor plate at the plate, from the studs of one side** *(by default)*
+
+$$
+M_{p,Ed} = N_{Ed,1} \cdot \Sigma m
+$$
+
+### Steel of the headed studs
+
+**Cross-section of a stud**
+
+$$
+A_s = \frac{\pi \cdot \left(d\right)^{2}}{4}
+$$
+
+**Resistance factor of the stud in tension** *(SN EN 1992-4, 7.2.1.3, at second hand)*
+
+$$
+\gamma_{Ms} = \max\left[1.2 \cdot \frac{f_{u,B}}{f_{y,B}};\ 1.4\right]
+$$
+
+**What the shank carries in tension** *(SN EN 1992-4, 7.2.1.3, at second hand)*
+
+$$
+N_{Rd,s} = \frac{A_s \cdot f_{u,B}}{\gamma_{Ms}}
+$$
+
+**What the shank carries in shear** *(SIA 264:2014, 6.1.2.1, (30) and (31))*
+
+$$
+V_{Rd,s} = \frac{0.8 \cdot f_{u} \cdot A_s}{1.25}
+$$
+
+**Shear per stud, spread over all** *(by default)*
+
+$$
+V_{Ed,1} = \frac{V_{Ed}}{2 \cdot n}
+$$
+
+**Tension and shear together, quadratic** *(SN EN 1992-4, 7.2.3, at second hand)*
+
+$$
+\eta_{B} = \sqrt{\left(\frac{N_{Ed,1}}{N_{Rd,s}}\right)^{2} + \left(\frac{V_{Ed,1}}{V_{Rd,s}}\right)^{2}}
+$$
+
+### Concrete in tension
+
+**Area with which the head presses on the concrete** *(SN EN 1992-4, 7.2.1.5, at second hand)*
+
+$$
+A_h = \frac{\pi}{4} \cdot \left(\left(d_K\right)^{2} - \left(d\right)^{2}\right)
+$$
+
+**Until the head pulls through the concrete** *(SN EN 1992-4, 7.2.1.5, at second hand)*
+
+$$
+N_{Rd,p} = \frac{k_2 \cdot A_h \cdot f_{ck}}{\gamma_c}
+$$
+
+**Depth of the studs, to the underside of the head** *(by default)*
+
+$$
+h_{ef} = h - k
+$$
+
+**The cone of a single stud, in N and mm** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+N^{0}_{Rk,c} = k_1 \cdot \sqrt{f_{ck}} \cdot \left(h_{ef}\right)^{1.5} \quad \left(f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ h_{ef}\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**Its area at the surface** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+A^{0}_{c,N} = \left(3 \cdot h_{ef}\right)^{2}
+$$
+
+**The area of all together, up to the edges of the concrete** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+A_{c,N} = h_A \cdot b_A
+$$
+
+**Factor for a close edge** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+\psi_s = \min\left[0.7 + 0.3 \cdot \frac{c}{1.5 \cdot h_{ef}};\ 1\right]
+$$
+
+**Factor for short studs in dense reinforcement** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+\psi_{re} = \min\left[0.5 + \frac{h_{ef}}{200\,\mathrm{mm}};\ 1\right]
+$$
+
+**Until the concrete breaks out with the studs** *(SN EN 1992-4, 7.2.1.4, at second hand)*
+
+$$
+N_{Rd,c} = \frac{1}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re}
+$$
+
+### Concrete in shear
+
+**What the concrete in front of a stud carries in shear** *(SIA 264:2014, 6.1.2.1, (30) and (31))*
+
+$$
+P_{Rd,c} = \frac{0.29 \cdot \left(d\right)^{2} \cdot \sqrt{f_{ck} \cdot E_{cm}}}{1.25}
+$$
+
+**Until the studs pry out the concrete to the rear** *(SN EN 1992-4, 7.2.2.4, at second hand)*
+
+$$
+V_{Rd,cp} = \frac{k_8}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re}
+$$
+
+### Concrete in tension and shear
+
+**Tension in the concrete, utilised**
+
+$$
+\beta_N = \frac{N_{Ed,g}}{N_{Rd,c}}
+$$
+
+**Both together, as a share of the load that the concrete carries** *(SN EN 1992-4, 7.2.3, at second hand)*
+
+$$
+\eta_{c} = \left(\left(\beta_N\right)^{1.5} + \left(\beta_V\right)^{1.5}\right)^{2/3}
 $$
 
 ### Foundation
@@ -26446,6 +27316,31 @@ $$
 | Bars at the bottom of the girder | GZT | $T_{u,Rd} = 262.3\,\mathrm{kN}$ | $T_{u,Ed} = 200.0\,\mathrm{kN}$ | $1.31$ |
 | Anchorage of the bars at the bottom | GZT | $l_u = 195\,\mathrm{mm}$ | $l_{b,h} = 160\,\mathrm{mm}$ | $1.22$ |
 
+### Girder on the wall
+
+**Data for the connection**
+
+$$
+h_P = 260\,\mathrm{mm} \qquad b_P = 200\,\mathrm{mm} \qquad t_P = 20\,\mathrm{mm} \qquad n = 2 \qquad d = 22\,\mathrm{mm} \qquad h = 150\,\mathrm{mm} \qquad e = 60\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $M_{Ed}\ [\mathrm{kNm}]$ | $T_{Ed}\ [\mathrm{kN}]$ | $C_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $4.80$ | $35.5$ | $15.5$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Stress in the plate | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 77.6\,\mathrm{N}/\mathrm{mm}^{2}$ | $4.36$ |
+| Fillet weld | GZT | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 388\,\mathrm{N}/\mathrm{mm}$ | $3.15$ |
+| Compression under the anchor plate | GZT | $C_{Rd} = 278.1\,\mathrm{kN}$ | $C_{Ed} = 15.5\,\mathrm{kN}$ | $17.93$ |
+| Bending of the anchor plate | GZT | $M_{p,Rd} = 2.84\,\mathrm{kNm}$ | $M_{p,Ed} = 0.96\,\mathrm{kNm}$ | $2.96$ |
+| Steel of the headed studs | GZT | $1 = 1$ | $\eta_{B} = 0.243$ | $4.12$ |
+| Concrete in tension | GZT | $N_{Rd,c} = 69.2\,\mathrm{kN}$ | $N_{Ed,g} = 35.5\,\mathrm{kN}$ | $1.95$ |
+| Concrete in shear | GZT | $V_{Rd,cp} = 191.2\,\mathrm{kN}$ | $V_{Ed} = 80.0\,\mathrm{kN}$ | $2.39$ |
+| Concrete in tension and shear | GZT | $1 = 1$ | $\eta_{c} = 0.741$ | $1.35$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -27668,6 +28563,35 @@ All verifications performed are satisfied.
 | Degree of compliance Tie – GZT | $\alpha_{T,\text{GZT}}$ | $1.36$ |  | calculated |
 | Degree of compliance Anchorage of the tie – GZT | $\alpha_{l,\text{GZT}}$ | $1.12$ |  | calculated |
 | Spacing of the stirrups between each other | $s_h$ | $50$ | mm | Default |
+| Throat thickness of the fillet weld, on each side of the plate | $a$ | $5$ | mm | Default |
+| Width of the anchor plate | $b_P$ | $200$ | mm | Default |
+| From the upper studs to the top edge of the concrete | $c_o$ | $1500$ | mm | Default |
+| From the outermost studs to the side edge of the concrete | $c_s$ | $1500$ | mm | Default |
+| From the lower studs to the bottom edge of the concrete | $c_u$ | $1500$ | mm | Default |
+| Diameter of the shank | $d$ | $22$ | mm | Default |
+| Diameter of the head | $d_K$ | $35$ | mm | Default |
+| Thickness of the concrete behind the anchor plate | $d_W$ | $250$ | mm | Default |
+| Distance of the shear force from the anchor plate | $e$ | $60$ | mm | Default |
+| Tensile strength of the bolts | $f_{u,B}$ | $450$ | N/mm² | Default |
+| Tensile strength of the weld metal | $f_{uE}$ | $510$ | N/mm² | Default |
+| Yield strength of the studs | $f_{y,B}$ | $350$ | N/mm² | Default |
+| Distance between studs side by side | $g$ | $120$ | mm | Default |
+| Height of the plate, along the anchor plate | $h_B$ | $220$ | mm | Default |
+| Length of the studs with head, after welding | $h$ | $150$ | mm | Default |
+| Height of the anchor plate | $h_P$ | $260$ | mm | Default |
+| Height of the head | $k$ | $10$ | mm | Default |
+| Headed studs side by side, in each of the two rows | $n$ | $2$ |  | Default |
+| Degree of compliance Bending of the anchor plate – GZT | $\alpha_{Mp,\text{GZT}}$ | $2.96$ |  | calculated |
+| Degree of compliance Compression under the anchor plate – GZT | $\alpha_{C,\text{GZT}}$ | $17.93$ |  | calculated |
+| Degree of compliance Concrete in tension and shear – GZT | $\alpha_{NV,\text{GZT}}$ | $1.35$ |  | calculated |
+| Degree of compliance Concrete in shear – GZT | $\alpha_{Vc,\text{GZT}}$ | $2.39$ |  | calculated |
+| Degree of compliance Concrete in tension – GZT | $\alpha_{Nc,\text{GZT}}$ | $1.95$ |  | calculated |
+| Degree of compliance Stress in the plate – GZT | $\alpha_{sig,\text{GZT}}$ | $4.36$ |  | calculated |
+| Degree of compliance Steel of the headed studs – GZT | $\alpha_{B,\text{GZT}}$ | $4.12$ |  | calculated |
+| Degree of compliance Fillet weld – GZT | $\alpha_{Fw,\text{GZT}}$ | $3.15$ |  | calculated |
+| Distance between the two rows | $p$ | $160$ | mm | Default |
+| Thickness of the plate | $t_B$ | $12$ | mm | Default |
+| Thickness of the anchor plate | $t_P$ | $20$ | mm | Default |
 | Width of the concrete under the column, in the direction of the flanges | $B$ | $1200$ | mm | Default |
 | Depth of the concrete under the column | $H$ | $500$ | mm | Default |
 | Length of the concrete under the column, in the direction of the web | $L$ | $1200$ | mm | Default |

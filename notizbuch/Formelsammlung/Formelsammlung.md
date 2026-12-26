@@ -1,5 +1,5 @@
 ---
-erzeugt: 357e0fcd7c93
+erzeugt: 34199d0a2498
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -62,7 +62,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Verbindungen**
 
-- [[Verbindungen]] · 85
+- [[Verbindungen]] · 88
 - [[Abscheren der Schrauben]] · 8
 - [[Lochleibung]] · 7
 - [[Riss durch die Löcher]] · 10
@@ -106,6 +106,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Aufhängebewehrung]] · 3
 - [[Stäbe unten im Träger]] · 4
 - [[Verankerung der Stäbe unten]] · 9
+- [[Druck unter der Ankerplatte]] · 10
+- [[Biegung der Ankerplatte]] · 4
+- [[Stahl der Kopfbolzen]] · 8
+- [[Beton auf Zug]] · 12
+- [[Beton auf Schub]] · 17
+- [[Beton auf Zug und Schub]] · 3
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 - [[Nähte der Rippen]] · 6
@@ -231,6 +237,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ausmitte einer Wand unter Querlast]]
 - [[Ausmitte in der Fuge einer Schwergewichtsmauer]] · $e$
 - [[Ausmitte, bezogen auf den Kern des Rechtecks]] · $\eta_K$
+- [[Ausnützung des Betons an einer Ankerplatte]] · $\beta_N$
 - [[Ausnützung, linear zusammengezählt]] · $\eta_{net}$
 - [[Ausnutzungsgrad einer Wand aus Mauerwerk im Brand]] · $\eta_{fi}$
 - [[Ausreissen aus Brettschichtholz, auf Abscheren]] · $R_{v,d}$
@@ -275,6 +282,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Beiwert μ_d einer Verbundstütze]] · $\mu_{d,y}$
 - [[Beiwert Φ beim Kippen]] · $\Phi_{D}$
 - [[Beiwert Φ beim Knicken]] · $\Phi_{K,y}$
+- [[Beiwert ψ_ec des Betonausbruchs]] · $\psi_{ec}$
+- [[Beiwert ψ_h des Kantenbruchs]] · $\psi_{h,V}$
+- [[Beiwert ψ_re des Betonausbruchs]] · $\psi_{re}$
+- [[Beiwert ψ_s des Betonausbruchs]] · $\psi_s$
+- [[Beiwert ψ_s des Kantenbruchs]] · $\psi_{s,V}$
 - [[Beiwert ω der Momentenverteilung]] · $\omega_{y}$
 - [[Bemessungsspektrum (31)]] · $S_{d,x}$
 - [[Bemessungsspektrum (32)]] · $S_{d,x}$
@@ -306,6 +318,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Bemessungswert eines Widerstands aus dem Datenblatt]] · $R_{ab,d}$
 - [[Bemessungswerte des Holzes]]
 - [[Beton ungerissen, in Druck und Zug]]
+- [[Betonausbruch eines Kopfbolzens]] · $N^{0}_{Rk,c}$
+- [[Betonausbruch mehrerer Kopfbolzen]] · $N_{Rd,c}$
 - [[Betonstahl nur auf Zug]]
 - [[Bettung eines Stabs]]
 - [[Bettungsmodul quer zum Pfahl]]
@@ -357,6 +371,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Breite der Sohle einer Winkelstützmauer]] · $B$
 - [[Breite der Strebe an der Lagerplatte]] · $b_S$
 - [[Breite des Blocks an Nägeln]] · $b_n$
+- [[Breite des gedrückten Streifens an einer Ankerplatte]] · $b_c$
 - [[Breite des Randstreifens an der Eckstütze]] · $b_{s,x}$
 - [[Breite des Streifens unter dem Steg]] · $b_s$
 - [[Breite des Stützstreifens]] · $b_s$
@@ -398,6 +413,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druck und zweiachsige Biegung im Stab]]
 - [[Druck unter einem Flansch neben Ankern]] · $C_{Ed}$
 - [[Druck unter einem Flansch, wenn beide drücken]] · $C_{Ed}$
+- [[Druck unter einer Ankerplatte]] · $C_{Ed}$
 - [[Druck vor einer Knagge]] · $F_{c,Rd}$
 - [[Druckfestigkeit an der Lagerplatte eines Stabwerks]] · $f_{c,L}$
 - [[Druckfestigkeit des unbewehrten Betons]] · $f_{cd,red}$
@@ -408,6 +424,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druckfestigkeit unter einer Fussplatte]] · $f_{Rd}$
 - [[Druckfestigkeit unter einer Schwelle]] · $f_{Rd}$
 - [[Druckfestigkeit vor einer Knagge]] · $f_{K,Rd}$
+- [[Druckfläche unter dem Kopf eines Bolzens]] · $A_h$
 - [[Druckspannung in den Laschen am Steg]] · $\sigma_{S,Ed}$
 - [[Druckspannung in einer Lasche]] · $\sigma_{L,Ed}$
 - [[Druckwiderstand an der Lagerplatte eines Stabwerks]] · $F_{Rd}$
@@ -419,6 +436,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druckwiderstand eines Holzquerschnitts]] · $N_{Rd}^{-}$
 - [[Druckwiderstand unter einem Flansch]] · $C_{Rd}$
 - [[Druckwiderstand unter einem Holz auf Beton]] · $R_{B,d}$
+- [[Druckwiderstand unter einer Ankerplatte]] · $C_{Rd}$
 - [[Druckwiderstand unter einer Lagerplatte]] · $R_{P,Rd}$
 - [[Druckzonenhöhe aus dem Kräftegleichgewicht]] · $x^{+}$
 - [[Druckzonenhöhe aus dem Spannungsblock]] · $x$
@@ -438,6 +456,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Einschlagtiefe eines Nagels]] · $s$
 - [[Einwirkung im normierten Diagramm]] · $\bar{E}_{d,x}$
 - [[Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend]] · $E_{xk}$
+- [[Ende des Drucks an einer Ankerplatte]] · $r_c$
 - [[Erdbebenbeiwert einer Böschung]] · $k_h$
 - [[Erddruck am Pfahl drainiert]]
 - [[Erddruck am Pfahl undrainiert]]
@@ -464,9 +483,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Festigkeiten im Verbundquerschnitt]]
 - [[Fiktiver Durchmesser einer verschmierten Linie]] · $\varnothing_{fikt}$
 - [[Fläche an der Ausklinkung]] · $A_A$
+- [[Fläche der Kegel mehrerer Kopfbolzen]] · $A_{c,N}$
 - [[Fläche der Längsbewehrung]] · $A_s$
 - [[Fläche der Sohle]] · $A$
 - [[Fläche des Auflagers]] · $A_0$
+- [[Fläche des Kantenbruchs mehrerer Kopfbolzen]] · $A_{c,V}$
+- [[Fläche des Kegels eines Kopfbolzens]] · $A^{0}_{c,N}$
 - [[Fläche des Pfahlquerschnitts]] · $A_b$
 - [[Fläche des Tragrohrs nach Abrostung]] · $A_s$
 - [[Fläche des Tragstabs nach Abrostung]] · $A_s$
@@ -564,6 +586,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Grösste Pressung im Kern]] · $\sigma_{max}$
 - [[Grösste Teilung der Hauptbewehrung]] · $s_{max}$
 - [[Grösster Achsabstand einer Lage]] · $s_{2,x}$
+- [[Grösster Hebelarm an einer Ankerplatte]] · $D$
 - [[Grösster Stababstand]] · $s_{max}$
 - [[Grundbruchwiderstand]] · $N_{Rd}$
 - [[Grundschwingzeit]] · $T_{1,x}$
@@ -583,6 +606,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Hebelarm einer Knagge]] · $z_K$
 - [[Hebelarm eines Rahmenknotens]] · $z$
 - [[Hebelarm in der Stirnplatte]] · $b_a$
+- [[Herausziehen eines Kopfbolzens]] · $N_{Rd,p}$
 - [[Hilfsgrösse der Nulllinie]] · $\rho$
 - [[Hilfswert beim Knicken von Holz]] · $k_y$
 - [[Hilfswert der Scherfuge zweier Hölzer]] · $\Sigma k_\beta$
@@ -596,9 +620,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Hilfswerte aller Scherfugen, ein Blech]] · $\Sigma k_\beta$
 - [[Hilfswerte aller Scherfugen, Holz an Holz]] · $\Sigma k_\beta$
 - [[Hilfswerte aller Scherfugen, mehrere Bleche]] · $\Sigma k_\beta$
+- [[Hochzahl α des Kantenbruchs]] · $\alpha$
+- [[Hochzahl β des Kantenbruchs]] · $\beta$
 - [[Höhe der Distanzhalter]] · $h_{Dist}$
 - [[Höhe der Laschen am Steg]] · $h_S$
 - [[Höhe des Druckknotens eines Stabwerks]] · $y$
+- [[Höhe des gedrückten Streifens an einer Ankerplatte]] · $y$
 - [[Höhe einer Stirnplatte]] · $h_p$
 - [[Höhe eines Fahnenblechs]] · $h_p$
 - [[Höhenbeiwert des Brettschichtholzes]] · $k_h$
@@ -609,6 +636,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Innerer Hebelarm]] · $z$
 - [[Innerer Widerstand des Pfahls]] · $R_{i,d}$
 - [[Iteration der Ausmitte 2. Ordnung]]
+- [[Kantenbruch vor einem Kopfbolzen]] · $V^{0}_{Rk,c}$
+- [[Kantenbruch vor mehreren Kopfbolzen]] · $V_{Rd,c}$
 - [[Kehlnaht im Schenkelschnitt]] · $F_{s,Rd}$
 - [[Kehlnaht im Wurzelschnitt]] · $F_{w,Rd}$
 - [[Keil mit ebener Gleitfläche]]
@@ -729,6 +758,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Mittleres Moment im Stützstreifen]] · $m_{sd,x}$
 - [[Mittragende Breite am Ende eines Stegs]] · $b_{w,o}$
 - [[Mittragende Breite des Stegs an einem Auflager]] · $b_w$
+- [[Mittragende Breite einer Ankerplatte]] · $b_t$
 - [[Mittragende Breite einer Fussplatte neben Ankern]] · $b_t$
 - [[Mittragende Breite eines Flanschs]] · $b_{f}$
 - [[Mittragende Breite eines Flanschs an Rippen]] · $b_{f,o}$
@@ -739,11 +769,13 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Moment am äussersten Loch eines Stosses]] · $M_{a,Ed}$
 - [[Moment an der Ausklinkung]] · $M_{Ed}$
 - [[Moment an der Sohle]] · $M_{x,S}$
+- [[Moment an einer Ankerplatte]] · $M_{Ed}$
 - [[Moment aus der Vorspannung]] · $M_{p,y}$
 - [[Moment der Bewehrung bei zulässiger Stahlspannung]]
 - [[Moment einer Knagge]] · $M_{K,Ed}$
 - [[Moment im Rest eines Gurts]] · $M_{x,Ed}$
 - [[Moment in den Nähten der Flansche]] · $q_{M,Ed}$
+- [[Moment in einer Ankerplatte am Blech]] · $M_{p,Ed}$
 - [[Moment in einer Fussplatte am Flansch]] · $M_{p,Ed}$
 - [[Moment oben am Anschnitt]] · $M_{Ed}$
 - [[Moment unter einer Fussplatte mit Knagge]] · $M_{ges}$
@@ -786,6 +818,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Plastischer Normalkraftwiderstand eines gefüllten Rohrs]]
 - [[Plastischer Normalkraftwiderstand im Verbund]]
 - [[Plattenrotation]] · $\psi_x$
+- [[Platz für den Druck unter einer Ankerplatte]] · $y_{max}$
+- [[Platz für den Druck unter einer Ankerplatte ohne Zug]] · $y_{max}$
 - [[Platz für die Durchstanzbewehrung]] · $h_{frei}$
 - [[Pressung eines Flächenlagers]]
 - [[Pressung unter der Stütze]] · $\sigma_c$
@@ -827,6 +861,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querschnitt des Schafts]] · $A$
 - [[Querschnitt eines Bügelschenkels]] · $A_{\varnothing,V}$
 - [[Querschnitt eines genagelten Holzes]] · $A_{net}$
+- [[Querschnitt eines Kopfbolzens]] · $A_s$
 - [[Querschnitt eines Spannglieds]] · $A_{p,1}$
 - [[Querschnittsfläche der Auflast]] · $A_A$
 - [[Querschnittsfläche des Fundaments]] · $A_F$
@@ -877,6 +912,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Rissmoment des ungerissenen, vorgespannten Querschnitts]] · $M_{Riss}$
 - [[Rissnormalkraft beim Moment]] · $N_{Riss}(M)$
 - [[Rotation des Fundaments]] · $\psi_x$
+- [[Rückwärtiger Betonausbruch von Kopfbolzen]] · $V_{Rd,cp}$
 - [[Ruhedruck über die Tiefe]]
 - [[Ruhedruckbeiwert]]
 - [[Saint-Venant-Anteil der Kippspannung]] · $\sigma_{Dv}$
@@ -909,6 +945,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schub im Schubfeld eines Rahmenknotens]] · $V_{Kn,Ed}$
 - [[Schub im Steg am Blech]] · $V_{Rd}$
 - [[Schub in einem Stegblech]] · $V_{S,1}$
+- [[Schub je Kopfbolzen]] · $V_{Ed,1}$
 - [[Schubbeulen des Blechs, ohne Quersteifen]]
 - [[Schubfeld mit Stegblechen]] · $V_{Rd}$
 - [[Schubfestigkeit des Holzes im Lastfall]] · $\eta f_{v,d}$
@@ -929,6 +966,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schubwiderstand eines Kopfbolzendübels]] · $P_{Rd}$
 - [[Schubwiderstand eines Kopfbolzendübels – Betonstauchung]] · $P_{Rd,c}$
 - [[Schubwiderstand eines Kopfbolzendübels – Versagen des Dübels]] · $P_{Rd,s}$
+- [[Schubwiderstand eines Kopfbolzens, Beton]] · $P_{Rd,c}$
+- [[Schubwiderstand eines Kopfbolzens, Schaft]] · $V_{Rd,s}$
 - [[Schubwiderstand eines Restquerschnitts aus Holz]] · $V_{Rd}$
 - [[Schubwiderstand eines Schubfelds]] · $V_{S,Rd}$
 - [[Schubwiderstand neben Torsion im Holz]] · $\tau_{Rd}$
@@ -1088,6 +1127,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstand in der Richtung der Einwirkung]] · $M_{Rd}$
 - [[Widerstand unter der Strebe eines Versatzes]] · $R_{\beta,d}$
 - [[Widerstand zweier Nägel an einer Stelle]] · $R_d$
+- [[Widerstandsbeiwert eines Kopfbolzens auf Zug]] · $\gamma_{Ms}$
 - [[Widerstandsmoment an der Ausklinkung]] · $W_A$
 - [[Widerstandsmoment bis zur weitesten Faser]] · $W_{eff}$
 - [[Widerstandsmoment eines Stegs]] · $W_A$
@@ -1118,6 +1158,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Wirksame Spannung am Pfahlfuss]] · $\sigma'_{v,F}$
 - [[Wirksame statische Höhe im äusseren Nachweisschnitt]] · $d_{v,out}$
 - [[Wirksame statische Höhe um den Stahlpilz]] · $d_{v,P}$
+- [[Wirksame Tiefe eines Kopfbolzens]] · $h_{ef}$
 - [[Wirksame Überlagerungsspannung]]
 - [[Wirksame Zugfestigkeit]] · $f_{ct,eff}$
 - [[Wirksamer Elastizitätsmodul]] · $E_{c,eff}$
@@ -1129,6 +1170,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zerlegung eines Stabs im Raum]]
 - [[Zug der Anker unter Moment und Druck]] · $T_{Ed}$
 - [[Zug der Anker, wenn die ganze Platte abhebt]] · $T_{Ed}$
+- [[Zug der Kopfbolzen neben Druck]] · $T_{Ed}$
+- [[Zug der Kopfbolzen, wenn beide Reihen ziehen]] · $T_{Ed}$
 - [[Zug der Stäbe aus Moment und Normalkraft in einer Fuge]] · $Z_{Ed}$
 - [[Zug einer Lage in einer offenen Fuge]] · $Z_{Ed}$
 - [[Zug einer Lage neben der gedrückten Zone]] · $Z_{Rd}$
@@ -1139,6 +1182,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zug im Zugband eines Stabwerks]] · $T_{Ed}$
 - [[Zug in einem Flansch]] · $N_{f,Rd}$
 - [[Zug je Anker einer Reihe]] · $F_{t,Ed}$
+- [[Zug je Kopfbolzen einer Reihe]] · $N_{Ed,1}$
+- [[Zug und Schub im Beton an einer Ankerplatte]] · $\eta_{c}$
+- [[Zug und Schub im Schaft eines Kopfbolzens]] · $\eta_{B}$
 - [[Zug unten an einem ausgeklinkten Auflager]] · $T_{u,Ed}$
 - [[Zugfestigkeit der Stäbe in einer Fuge]] · $f_{s,F}$
 - [[Zugfestigkeit eines Betonstahls]] · $f_{ub}$
@@ -1150,6 +1196,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zugwiderstand einer Lage in einer Fuge]] · $Z_{Rd}$
 - [[Zugwiderstand eines Ankers aus Betonstahl]] · $F_{t,Rd}$
 - [[Zugwiderstand eines Holzquerschnitts]] · $N_{Rd}^{+}$
+- [[Zugwiderstand eines Kopfbolzens]] · $N_{Rd,s}$
 - [[Zugwiderstand eines Zugbands]] · $T_{Rd}$
 - [[Zugwiderstand im Rest eines Gurts]] · $N_{Rd}$
 - [[Zulässige Dehnung]] · $\varepsilon_{s,adm}$
@@ -1162,7 +1209,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-287 von 966 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+291 von 1007 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]
@@ -1178,6 +1225,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen]] · [[opencivil.mauerwerk.nachweise#_kopf|_kopf]]
 - [[Ausmitte an der Sohle]] · [[opencivil.fundament.herleitung|_fall_schreiben]], [[opencivil.geotechnik.ausmitte#ausmitte_schreiben|ausmitte_schreiben]]
 - [[Ausmitte in der Fuge einer Schwergewichtsmauer]] · [[opencivil.stuetzmauer.unbewehrt#_ausmitte_schreiben|_ausmitte_schreiben]]
+- [[Ausnützung des Betons an einer Ankerplatte]] · [[opencivil.verbindungen.nachweise_ankerplatte#BetonBeides.an_der_platte|BetonBeides.an_der_platte]]
 - [[Ausnützung, linear zusammengezählt]] · [[opencivil.verbindungen.nachweise#summe|summe]]
 - [[Betonstahl nur auf Zug]] · [[opencivil.querschnitt.werkstoffgesetz#Gesetz.protokoll|Gesetz.protokoll]]
 - [[Bettung eines Stabs]] · [[opencivil.stabwerk.herleitung|_ansaetze]]
@@ -1325,6 +1373,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Moment am äussersten Loch eines Stosses]] · [[opencivil.verbindungen.nachweise_stoss#Flanschzug.fall|Flanschzug.fall]]
 - [[Moment an der Ausklinkung]] · [[opencivil.verbindungen.nachweise#Ausklinkung.fall|Ausklinkung.fall]]
 - [[Moment an der Sohle]] · [[opencivil.fundament.herleitung#_sohlmoment|_sohlmoment]]
+- [[Moment an einer Ankerplatte]] · [[opencivil.verbindungen.nachweise_ankerplatte#moment_schreiben|moment_schreiben]]
 - [[Moment im Rest eines Gurts]] · [[opencivil.verbindungen.nachweise_versatz#Versatzgurt._rest|Versatzgurt._rest]]
 - [[Moment oben am Anschnitt]] · [[opencivil.fundament.biegung#ObereBewehrung.ein_teil|ObereBewehrung.ein_teil]]
 - [[Momente der Platte nach Kirchhoff]] · [[opencivil.decke.fem.herleitung#_ansaetze|_ansaetze]]
@@ -1357,6 +1406,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querlastwiderstand einer Wand aus Mauerwerk]] · [[opencivil.mauerwerk.querlast#Querlastnachweis.stelle|Querlastnachweis.stelle]]
 - [[Querschnitt der Wendel]] · [[opencivil.pfahl.innen_quer#InnererQuerwiderstand._fachwerk|InnererQuerwiderstand._fachwerk]]
 - [[Querschnitt des Schafts]] · [[opencivil.verbindungen.mittel.schraube#abscheren_schreiben|abscheren_schreiben]]
+- [[Querschnitt eines Kopfbolzens]] · [[opencivil.verbindungen.mittel.kopfbolzen#stahl_schreiben|stahl_schreiben]]
 - [[Querschnittsfläche der Auflast]] · [[opencivil.fundament.herleitung#gewicht_schreiben|gewicht_schreiben]]
 - [[Querschnittsfläche des Fundaments]] · [[opencivil.fundament.herleitung#volumen_schreiben|volumen_schreiben]]
 - [[Radius des Bewehrungskreises]] · [[opencivil.pfahl.innen#InnererWiderstand|InnererWiderstand._bohrpfahl]]
@@ -1447,6 +1497,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zerlegung eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Zug im Gurt eines Versatzes]] · [[opencivil.verbindungen.nachweise_versatz#Versatzgurt._rest|Versatzgurt._rest]]
 - [[Zug je Anker einer Reihe]] · [[opencivil.verbindungen.nachweise_einspannung#Ankerzug.fall|Ankerzug.fall]]
+- [[Zug je Kopfbolzen einer Reihe]] · [[opencivil.verbindungen.nachweise_ankerplatte#je_bolzen_schreiben|je_bolzen_schreiben]]
 - [[Zugkraft der Bewehrung]] · [[opencivil.fundament.gemeinsam#biegewiderstand_schreiben|biegewiderstand_schreiben]]
 - [[Zugwiderstand einer Lage in einer Fuge]] · [[opencivil.verbindungen.nachweise_fuge#Fugenmoment|Fugenmoment._zug]]
 - [[Zugwiderstand eines Zugbands]] · [[opencivil.verbindungen.nachweise_ausklinkung#Laengszug.vergleich|Laengszug.vergleich]], [[opencivil.verbindungen.nachweise_stabwerk#Zugbandzug.im_stabwerk|Zugbandzug.im_stabwerk]]

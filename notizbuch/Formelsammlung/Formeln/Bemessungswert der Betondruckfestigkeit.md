@@ -1,5 +1,5 @@
 ---
-erzeugt: 0a3a9dec8255
+erzeugt: 61e64df7559f
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 2.4.2.3, (2)"
@@ -31,6 +31,7 @@ $$
 ## Gebraucht von
 
 - [[Beiwert der Parabel]]
+- [[Druck unter einer Ankerplatte]]
 - [[Druckfestigkeit an der Lagerplatte eines Stabwerks]]
 - [[Druckfestigkeit des unbewehrten Betons]]
 - [[Druckfestigkeit einer Strebe]]
@@ -38,10 +39,12 @@ $$
 - [[Druckfestigkeit unter einer Fussplatte]]
 - [[Druckfestigkeit unter einer Schwelle]]
 - [[Druckfestigkeit vor einer Knagge]]
+- [[Druckwiderstand unter einer Ankerplatte]]
 - [[Druckzonenhöhe aus dem Kräftegleichgewicht]]
 - [[Druckzonenhöhe im Stützstreifen]]
 - [[Erhöhte Druckfestigkeit]]
 - [[Gedrückte Fläche]]
+- [[Höhe des gedrückten Streifens an einer Ankerplatte]]
 - [[Krümmungsbeiwert der Spannungs-Dehnungs-Beziehung]]
 - [[Schubfestigkeit einer Betonierfuge]]
 - [[Tiefe des Spannungsblocks]]

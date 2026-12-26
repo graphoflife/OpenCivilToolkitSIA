@@ -1,5 +1,5 @@
 ---
-erzeugt: 937aa5bf9ee1
+erzeugt: f86fe038dc56
 art: modul
 tags: [modul]
 ---
@@ -66,7 +66,7 @@ Was die Prozedur einer Verbindung findet – ohne `bausteine`, wo die Masse nich
 - `meldungen: List[str] = field(default_factory=list)` – Warum sie nicht rechnet.
 - `hinweise: List[str] = field(default_factory=list)`
 - `bausteine: Union[Auflager, Bausteine, Fuss, Fuge, Stabwerk, Stoss, None] = None`
-- `wirkungen: Dict[str, Union[Auflagerkraefte, Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung, Stabkraefte, Stosskraefte]] = field(default_factory=dict)` – Je Kennung einer Kombination, was sie bewirkt.
+- `wirkungen: Dict[str, Union[Auflagerkraefte, Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung, Stabkraefte, Stosskraefte, Plattenkraefte]] = field(default_factory=dict)` – Je Kennung einer Kombination, was sie bewirkt.
 - `je_blech: float = 1.0` – Welcher Teil der Kräfte im am stärksten belasteten Blech wirkt – eins, wo es nur eines gibt.
 - `biegt_den_steg: bool = False` – Ob das Gelenk so liegt, dass die Naht ein Moment in den Steg bringen muss.
 
@@ -203,6 +203,7 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
+- [[opencivil.verbindungen.ankerplatte]]
 - [[opencivil.verbindungen.auflager]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.einspannung]]
@@ -217,6 +218,7 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten]]
+- [[opencivil.verbindungen.arten.ankerplatte]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
 - [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.betonierfuge]]

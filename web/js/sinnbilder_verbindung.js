@@ -300,6 +300,19 @@ export const ZEICHEN = {
     pfade: ['M9 2v9 M15 2v9', 'M2 15h20v7H2z', 'M5 8.5V20 M19 8.5V20', 'M3.4 20h3.2 M17.4 20h3.2'],
     flaechen: ['M3 11h18v2.4H3z'],
   },
+  // Eine Platte mit zwei Kopfbolzen in der Wand, daran ein Blech.
+  'vb-art-ankerplatte': {
+    pfade: ['M2 2h10v20H2z', 'M12 5h2v14h-2z', 'M14 8h8v8h-8z', 'M12 8H6 M12 16H6', 'M6 6v4 M6 14v4'],
+  },
+  'vb-ankerplatte': {
+    pfade: ['M6 3h12v18H6z', 'M11 6h2v12h-2z', 'M8.5 7v.01 M15.5 7v.01 M8.5 17v.01 M15.5 17v.01'],
+  },
+  'vb-zustand-gerissen': {
+    pfade: ['M3 3h18v18H3z', 'M13 3l-3 6l4 5l-3 7'],
+  },
+  'vb-zustand-ungerissen': {
+    pfade: ['M3 3h18v18H3z'],
+  },
   // Ein Träger auf seiner Lagerplatte, die Wand darunter.
   'vb-art-stahlauflager': {
     pfade: ['M3 3h19v8H3z', 'M3 5h19 M3 9h19', 'M2 15h11v7H2z'],

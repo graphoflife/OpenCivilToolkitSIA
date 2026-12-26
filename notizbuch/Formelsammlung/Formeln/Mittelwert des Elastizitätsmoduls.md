@@ -1,5 +1,5 @@
 ---
-erzeugt: ef5d4325d51a
+erzeugt: 080e267e3b2c
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 3.1.2.3.3, (10)"
@@ -39,6 +39,7 @@ $$
 - [[Mittelwert des Schubmoduls]]
 - [[Relative Steifigkeit]]
 - [[Schubwiderstand eines Kopfbolzendübels – Betonstauchung]]
+- [[Schubwiderstand eines Kopfbolzens, Beton]]
 - [[Wertigkeit im gerissenen Zustand]]
 - [[Wirksamer Elastizitätsmodul]]
 - [[Wirksamer Elastizitätsmodul des Betons einer Verbundstütze]]

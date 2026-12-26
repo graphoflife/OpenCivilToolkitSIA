@@ -1,5 +1,5 @@
 ---
-erzeugt: 14bfd8645064
+erzeugt: 0c0d397341c9
 art: modul
 tags: [modul]
 ---
@@ -741,6 +741,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.stuetzmauer.unbewehrt]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_ankerplatte]]
 - [[opencivil.verbindungen.nachweise_auflager]]
 - [[opencivil.verbindungen.nachweise_ausklinkung]]
 - [[opencivil.verbindungen.nachweise_druck]]

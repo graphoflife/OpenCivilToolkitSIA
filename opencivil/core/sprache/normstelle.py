@@ -34,6 +34,9 @@ BLEIBT: Tuple[str, ...] = (
     "Andreassen et al.",
     "Xia, Langelaar & Hendriks",
     "SIA",
+    "SN EN",
+    "ISO",
+    "AISC",
 )
 
 #: Ein Wort einer Normstelle: zwei Buchstaben und mehr, mit einem Punkt

@@ -1,5 +1,5 @@
 ---
-erzeugt: 88d0d1b46c65
+erzeugt: 7ed670536a60
 art: modul
 tags: [modul]
 ---
@@ -191,6 +191,7 @@ Was eine Kombination an der Unterkante der Fussplatte bewirkt, N als Zug positiv
 
 ## Gebraucht von
 
+- [[opencivil.verbindungen.arten.ankerplatte]]
 - [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]

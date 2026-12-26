@@ -1,5 +1,5 @@
 ---
-erzeugt: e8fde1cdd59a
+erzeugt: f46c20c1b954
 art: modul
 tags: [modul]
 ---
@@ -157,6 +157,7 @@ einmal.
 - [[opencivil.verbindungen.holzfuss]]
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.formteil]]
+- [[opencivil.verbindungen.mittel.kopfbolzen]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]

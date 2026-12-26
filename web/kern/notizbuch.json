@@ -413,6 +413,42 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Druck unter der Ankerplatte",
+      "pfad": "Formelsammlung/Themen/Druck unter der Ankerplatte.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Biegung der Ankerplatte",
+      "pfad": "Formelsammlung/Themen/Biegung der Ankerplatte.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Stahl der Kopfbolzen",
+      "pfad": "Formelsammlung/Themen/Stahl der Kopfbolzen.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Beton auf Zug",
+      "pfad": "Formelsammlung/Themen/Beton auf Zug.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Beton auf Schub",
+      "pfad": "Formelsammlung/Themen/Beton auf Schub.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Beton auf Zug und Schub",
+      "pfad": "Formelsammlung/Themen/Beton auf Zug und Schub.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -1163,6 +1199,17 @@
       ]
     },
     {
+      "name": "Ausnützung des Betons an einer Ankerplatte",
+      "pfad": "Formelsammlung/Formeln/Ausnützung des Betons an einer Ankerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "\\beta_N"
+      ],
+      "themen": [
+        "Beton auf Zug und Schub"
+      ]
+    },
+    {
       "name": "Ausnützung, linear zusammengezählt",
       "pfad": "Formelsammlung/Formeln/Ausnützung, linear zusammengezählt.md",
       "art": "formel",
@@ -1676,6 +1723,63 @@
       ]
     },
     {
+      "name": "Beiwert ψ_ec des Betonausbruchs",
+      "pfad": "Formelsammlung/Formeln/Beiwert ψ_ec des Betonausbruchs.md",
+      "art": "formel",
+      "zeichen": [
+        "\\psi_{ec}"
+      ],
+      "themen": [
+        "Beton auf Zug"
+      ]
+    },
+    {
+      "name": "Beiwert ψ_h des Kantenbruchs",
+      "pfad": "Formelsammlung/Formeln/Beiwert ψ_h des Kantenbruchs.md",
+      "art": "formel",
+      "zeichen": [
+        "\\psi_{h,V}"
+      ],
+      "themen": [
+        "Beton auf Schub"
+      ]
+    },
+    {
+      "name": "Beiwert ψ_re des Betonausbruchs",
+      "pfad": "Formelsammlung/Formeln/Beiwert ψ_re des Betonausbruchs.md",
+      "art": "formel",
+      "zeichen": [
+        "\\psi_{re}"
+      ],
+      "themen": [
+        "Beton auf Zug",
+        "Beton auf Schub"
+      ]
+    },
+    {
+      "name": "Beiwert ψ_s des Betonausbruchs",
+      "pfad": "Formelsammlung/Formeln/Beiwert ψ_s des Betonausbruchs.md",
+      "art": "formel",
+      "zeichen": [
+        "\\psi_s"
+      ],
+      "themen": [
+        "Beton auf Zug",
+        "Beton auf Schub"
+      ]
+    },
+    {
+      "name": "Beiwert ψ_s des Kantenbruchs",
+      "pfad": "Formelsammlung/Formeln/Beiwert ψ_s des Kantenbruchs.md",
+      "art": "formel",
+      "zeichen": [
+        "\\psi_{s,V}"
+      ],
+      "themen": [
+        "Beton auf Schub"
+      ]
+    },
+    {
       "name": "Beiwert ω der Momentenverteilung",
       "pfad": "Formelsammlung/Formeln/Beiwert ω der Momentenverteilung.md",
       "art": "formel",
@@ -2017,6 +2121,29 @@
       "zeichen": [],
       "themen": [
         "Spannung-Dehnung-Analyse"
+      ]
+    },
+    {
+      "name": "Betonausbruch eines Kopfbolzens",
+      "pfad": "Formelsammlung/Formeln/Betonausbruch eines Kopfbolzens.md",
+      "art": "formel",
+      "zeichen": [
+        "N^{0}_{Rk,c}"
+      ],
+      "themen": [
+        "Beton auf Zug",
+        "Beton auf Schub"
+      ]
+    },
+    {
+      "name": "Betonausbruch mehrerer Kopfbolzen",
+      "pfad": "Formelsammlung/Formeln/Betonausbruch mehrerer Kopfbolzen.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd,c}"
+      ],
+      "themen": [
+        "Beton auf Zug"
       ]
     },
     {
@@ -2587,6 +2714,17 @@
       ]
     },
     {
+      "name": "Breite des gedrückten Streifens an einer Ankerplatte",
+      "pfad": "Formelsammlung/Formeln/Breite des gedrückten Streifens an einer Ankerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "b_c"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Breite des Randstreifens an der Eckstütze",
       "pfad": "Formelsammlung/Formeln/Breite des Randstreifens an der Eckstütze.md",
       "art": "formel",
@@ -3035,6 +3173,17 @@
       ]
     },
     {
+      "name": "Druck unter einer Ankerplatte",
+      "pfad": "Formelsammlung/Formeln/Druck unter einer Ankerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "C_{Ed}"
+      ],
+      "themen": [
+        "Druck unter der Ankerplatte"
+      ]
+    },
+    {
       "name": "Druck vor einer Knagge",
       "pfad": "Formelsammlung/Formeln/Druck vor einer Knagge.md",
       "art": "formel",
@@ -3144,6 +3293,17 @@
       ],
       "themen": [
         "Verbindungen"
+      ]
+    },
+    {
+      "name": "Druckfläche unter dem Kopf eines Bolzens",
+      "pfad": "Formelsammlung/Formeln/Druckfläche unter dem Kopf eines Bolzens.md",
+      "art": "formel",
+      "zeichen": [
+        "A_h"
+      ],
+      "themen": [
+        "Beton auf Zug"
       ]
     },
     {
@@ -3266,6 +3426,17 @@
       ],
       "themen": [
         "Druck auf Mörtel und Beton"
+      ]
+    },
+    {
+      "name": "Druckwiderstand unter einer Ankerplatte",
+      "pfad": "Formelsammlung/Formeln/Druckwiderstand unter einer Ankerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "C_{Rd}"
+      ],
+      "themen": [
+        "Druck unter der Ankerplatte"
       ]
     },
     {
@@ -3479,6 +3650,17 @@
       ]
     },
     {
+      "name": "Ende des Drucks an einer Ankerplatte",
+      "pfad": "Formelsammlung/Formeln/Ende des Drucks an einer Ankerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "r_c"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Erdbebenbeiwert einer Böschung",
       "pfad": "Formelsammlung/Formeln/Erdbebenbeiwert einer Böschung.md",
       "art": "formel",
@@ -3617,6 +3799,12 @@
         "Aufhängebewehrung",
         "Stäbe unten im Träger",
         "Verankerung der Stäbe unten",
+        "Druck unter der Ankerplatte",
+        "Biegung der Ankerplatte",
+        "Stahl der Kopfbolzen",
+        "Beton auf Zug",
+        "Beton auf Schub",
+        "Beton auf Zug und Schub",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -3845,6 +4033,18 @@
       ]
     },
     {
+      "name": "Fläche der Kegel mehrerer Kopfbolzen",
+      "pfad": "Formelsammlung/Formeln/Fläche der Kegel mehrerer Kopfbolzen.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{c,N}"
+      ],
+      "themen": [
+        "Beton auf Zug",
+        "Beton auf Schub"
+      ]
+    },
+    {
       "name": "Fläche der Längsbewehrung",
       "pfad": "Formelsammlung/Formeln/Fläche der Längsbewehrung.md",
       "art": "formel",
@@ -3875,6 +4075,29 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Fläche des Kantenbruchs mehrerer Kopfbolzen",
+      "pfad": "Formelsammlung/Formeln/Fläche des Kantenbruchs mehrerer Kopfbolzen.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{c,V}"
+      ],
+      "themen": [
+        "Beton auf Schub"
+      ]
+    },
+    {
+      "name": "Fläche des Kegels eines Kopfbolzens",
+      "pfad": "Formelsammlung/Formeln/Fläche des Kegels eines Kopfbolzens.md",
+      "art": "formel",
+      "zeichen": [
+        "A^{0}_{c,N}"
+      ],
+      "themen": [
+        "Beton auf Zug",
+        "Beton auf Schub"
       ]
     },
     {
@@ -4955,6 +5178,17 @@
       ]
     },
     {
+      "name": "Grösster Hebelarm an einer Ankerplatte",
+      "pfad": "Formelsammlung/Formeln/Grösster Hebelarm an einer Ankerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "D"
+      ],
+      "themen": [
+        "Druck unter der Ankerplatte"
+      ]
+    },
+    {
       "name": "Grösster Stababstand",
       "pfad": "Formelsammlung/Formeln/Grösster Stababstand.md",
       "art": "formel",
@@ -5167,6 +5401,17 @@
       ]
     },
     {
+      "name": "Herausziehen eines Kopfbolzens",
+      "pfad": "Formelsammlung/Formeln/Herausziehen eines Kopfbolzens.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd,p}"
+      ],
+      "themen": [
+        "Beton auf Zug"
+      ]
+    },
+    {
       "name": "Hilfsgrösse der Nulllinie",
       "pfad": "Formelsammlung/Formeln/Hilfsgrösse der Nulllinie.md",
       "art": "formel",
@@ -5311,6 +5556,28 @@
       ]
     },
     {
+      "name": "Hochzahl α des Kantenbruchs",
+      "pfad": "Formelsammlung/Formeln/Hochzahl α des Kantenbruchs.md",
+      "art": "formel",
+      "zeichen": [
+        "\\alpha"
+      ],
+      "themen": [
+        "Beton auf Schub"
+      ]
+    },
+    {
+      "name": "Hochzahl β des Kantenbruchs",
+      "pfad": "Formelsammlung/Formeln/Hochzahl β des Kantenbruchs.md",
+      "art": "formel",
+      "zeichen": [
+        "\\beta"
+      ],
+      "themen": [
+        "Beton auf Schub"
+      ]
+    },
+    {
       "name": "Höhe der Distanzhalter",
       "pfad": "Formelsammlung/Formeln/Höhe der Distanzhalter.md",
       "art": "formel",
@@ -5342,6 +5609,17 @@
       "themen": [
         "Schräge Strebe",
         "Zugband"
+      ]
+    },
+    {
+      "name": "Höhe des gedrückten Streifens an einer Ankerplatte",
+      "pfad": "Formelsammlung/Formeln/Höhe des gedrückten Streifens an einer Ankerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "y"
+      ],
+      "themen": [
+        "Druck unter der Ankerplatte"
       ]
     },
     {
@@ -5455,6 +5733,28 @@
       "zeichen": [],
       "themen": [
         "Knicken"
+      ]
+    },
+    {
+      "name": "Kantenbruch vor einem Kopfbolzen",
+      "pfad": "Formelsammlung/Formeln/Kantenbruch vor einem Kopfbolzen.md",
+      "art": "formel",
+      "zeichen": [
+        "V^{0}_{Rk,c}"
+      ],
+      "themen": [
+        "Beton auf Schub"
+      ]
+    },
+    {
+      "name": "Kantenbruch vor mehreren Kopfbolzen",
+      "pfad": "Formelsammlung/Formeln/Kantenbruch vor mehreren Kopfbolzen.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd,c}"
+      ],
+      "themen": [
+        "Beton auf Schub"
       ]
     },
     {
@@ -6787,6 +7087,17 @@
       ]
     },
     {
+      "name": "Mittragende Breite einer Ankerplatte",
+      "pfad": "Formelsammlung/Formeln/Mittragende Breite einer Ankerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "b_t"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
       "name": "Mittragende Breite einer Fussplatte neben Ankern",
       "pfad": "Formelsammlung/Formeln/Mittragende Breite einer Fussplatte neben Ankern.md",
       "art": "formel",
@@ -6897,6 +7208,17 @@
       ]
     },
     {
+      "name": "Moment an einer Ankerplatte",
+      "pfad": "Formelsammlung/Formeln/Moment an einer Ankerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{Ed}"
+      ],
+      "themen": [
+        "Druck unter der Ankerplatte"
+      ]
+    },
+    {
       "name": "Moment aus der Vorspannung",
       "pfad": "Formelsammlung/Formeln/Moment aus der Vorspannung.md",
       "art": "formel",
@@ -6949,6 +7271,17 @@
       ],
       "themen": [
         "Kehlnähte am Fuss"
+      ]
+    },
+    {
+      "name": "Moment in einer Ankerplatte am Blech",
+      "pfad": "Formelsammlung/Formeln/Moment in einer Ankerplatte am Blech.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{p,Ed}"
+      ],
+      "themen": [
+        "Biegung der Ankerplatte"
       ]
     },
     {
@@ -7370,7 +7703,8 @@
         "M_{p,Rd}"
       ],
       "themen": [
-        "Biegung der Fussplatte"
+        "Biegung der Fussplatte",
+        "Biegung der Ankerplatte"
       ]
     },
     {
@@ -7425,6 +7759,28 @@
       ],
       "themen": [
         "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Platz für den Druck unter einer Ankerplatte",
+      "pfad": "Formelsammlung/Formeln/Platz für den Druck unter einer Ankerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "y_{max}"
+      ],
+      "themen": [
+        "Druck unter der Ankerplatte"
+      ]
+    },
+    {
+      "name": "Platz für den Druck unter einer Ankerplatte ohne Zug",
+      "pfad": "Formelsammlung/Formeln/Platz für den Druck unter einer Ankerplatte ohne Zug.md",
+      "art": "formel",
+      "zeichen": [
+        "y_{max}"
+      ],
+      "themen": [
+        "Druck unter der Ankerplatte"
       ]
     },
     {
@@ -7877,6 +8233,17 @@
       ],
       "themen": [
         "Holz im Anschluss"
+      ]
+    },
+    {
+      "name": "Querschnitt eines Kopfbolzens",
+      "pfad": "Formelsammlung/Formeln/Querschnitt eines Kopfbolzens.md",
+      "art": "formel",
+      "zeichen": [
+        "A_s"
+      ],
+      "themen": [
+        "Stahl der Kopfbolzen"
       ]
     },
     {
@@ -8455,6 +8822,17 @@
       ]
     },
     {
+      "name": "Rückwärtiger Betonausbruch von Kopfbolzen",
+      "pfad": "Formelsammlung/Formeln/Rückwärtiger Betonausbruch von Kopfbolzen.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd,cp}"
+      ],
+      "themen": [
+        "Beton auf Schub"
+      ]
+    },
+    {
       "name": "Ruhedruck über die Tiefe",
       "pfad": "Formelsammlung/Formeln/Ruhedruck über die Tiefe.md",
       "art": "formel",
@@ -8798,6 +9176,18 @@
       ]
     },
     {
+      "name": "Schub je Kopfbolzen",
+      "pfad": "Formelsammlung/Formeln/Schub je Kopfbolzen.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Ed,1}"
+      ],
+      "themen": [
+        "Stahl der Kopfbolzen",
+        "Beton auf Schub"
+      ]
+    },
+    {
       "name": "Schubbeulen des Blechs, ohne Quersteifen",
       "pfad": "Formelsammlung/Formeln/Schubbeulen des Blechs, ohne Quersteifen.md",
       "art": "formel",
@@ -9012,6 +9402,28 @@
       ],
       "themen": [
         "Kennzahlen"
+      ]
+    },
+    {
+      "name": "Schubwiderstand eines Kopfbolzens, Beton",
+      "pfad": "Formelsammlung/Formeln/Schubwiderstand eines Kopfbolzens, Beton.md",
+      "art": "formel",
+      "zeichen": [
+        "P_{Rd,c}"
+      ],
+      "themen": [
+        "Beton auf Schub"
+      ]
+    },
+    {
+      "name": "Schubwiderstand eines Kopfbolzens, Schaft",
+      "pfad": "Formelsammlung/Formeln/Schubwiderstand eines Kopfbolzens, Schaft.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd,s}"
+      ],
+      "themen": [
+        "Stahl der Kopfbolzen"
       ]
     },
     {
@@ -10767,6 +11179,17 @@
       ]
     },
     {
+      "name": "Widerstandsbeiwert eines Kopfbolzens auf Zug",
+      "pfad": "Formelsammlung/Formeln/Widerstandsbeiwert eines Kopfbolzens auf Zug.md",
+      "art": "formel",
+      "zeichen": [
+        "\\gamma_{Ms}"
+      ],
+      "themen": [
+        "Stahl der Kopfbolzen"
+      ]
+    },
+    {
       "name": "Widerstandsmoment an der Ausklinkung",
       "pfad": "Formelsammlung/Formeln/Widerstandsmoment an der Ausklinkung.md",
       "art": "formel",
@@ -11107,6 +11530,18 @@
       ]
     },
     {
+      "name": "Wirksame Tiefe eines Kopfbolzens",
+      "pfad": "Formelsammlung/Formeln/Wirksame Tiefe eines Kopfbolzens.md",
+      "art": "formel",
+      "zeichen": [
+        "h_{ef}"
+      ],
+      "themen": [
+        "Beton auf Zug",
+        "Beton auf Schub"
+      ]
+    },
+    {
       "name": "Wirksame Überlagerungsspannung",
       "pfad": "Formelsammlung/Formeln/Wirksame Überlagerungsspannung.md",
       "art": "formel",
@@ -11238,6 +11673,28 @@
       ]
     },
     {
+      "name": "Zug der Kopfbolzen neben Druck",
+      "pfad": "Formelsammlung/Formeln/Zug der Kopfbolzen neben Druck.md",
+      "art": "formel",
+      "zeichen": [
+        "T_{Ed}"
+      ],
+      "themen": [
+        "Druck unter der Ankerplatte"
+      ]
+    },
+    {
+      "name": "Zug der Kopfbolzen, wenn beide Reihen ziehen",
+      "pfad": "Formelsammlung/Formeln/Zug der Kopfbolzen, wenn beide Reihen ziehen.md",
+      "art": "formel",
+      "zeichen": [
+        "T_{Ed}"
+      ],
+      "themen": [
+        "Druck unter der Ankerplatte"
+      ]
+    },
+    {
       "name": "Zug der Stäbe aus Moment und Normalkraft in einer Fuge",
       "pfad": "Formelsammlung/Formeln/Zug der Stäbe aus Moment und Normalkraft in einer Fuge.md",
       "art": "formel",
@@ -11344,6 +11801,41 @@
       ],
       "themen": [
         "Anker auf Zug"
+      ]
+    },
+    {
+      "name": "Zug je Kopfbolzen einer Reihe",
+      "pfad": "Formelsammlung/Formeln/Zug je Kopfbolzen einer Reihe.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Ed,1}"
+      ],
+      "themen": [
+        "Biegung der Ankerplatte",
+        "Stahl der Kopfbolzen",
+        "Beton auf Zug"
+      ]
+    },
+    {
+      "name": "Zug und Schub im Beton an einer Ankerplatte",
+      "pfad": "Formelsammlung/Formeln/Zug und Schub im Beton an einer Ankerplatte.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta_{c}"
+      ],
+      "themen": [
+        "Beton auf Zug und Schub"
+      ]
+    },
+    {
+      "name": "Zug und Schub im Schaft eines Kopfbolzens",
+      "pfad": "Formelsammlung/Formeln/Zug und Schub im Schaft eines Kopfbolzens.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta_{B}"
+      ],
+      "themen": [
+        "Stahl der Kopfbolzen"
       ]
     },
     {
@@ -11470,6 +11962,17 @@
       "themen": [
         "Holzquerschnitt",
         "Kennzahlen"
+      ]
+    },
+    {
+      "name": "Zugwiderstand eines Kopfbolzens",
+      "pfad": "Formelsammlung/Formeln/Zugwiderstand eines Kopfbolzens.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd,s}"
+      ],
+      "themen": [
+        "Stahl der Kopfbolzen"
       ]
     },
     {
@@ -19036,7 +19539,8 @@
         "_traegerstoesse",
         "_stuetzenstoesse",
         "_konsolen",
-        "_betonauflager"
+        "_betonauflager",
+        "_ankerplatten"
       ]
     },
     {
@@ -19191,6 +19695,7 @@
         "stahlauflager",
         "konsole",
         "betonauflager",
+        "ankerplatte",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -20096,7 +20601,10 @@
         "StahlauflagerEintrag.traeger_der_vorgaben",
         "StahlauflagerEintrag.wahlen",
         "StahlauflagerEintrag.regeln_der_art",
-        "StahlauflagerEintrag.profil_des_stabs"
+        "StahlauflagerEintrag.profil_des_stabs",
+        "AnkerplatteEintrag",
+        "AnkerplatteEintrag.traeger_der_vorgaben",
+        "AnkerplatteEintrag.wahlen"
       ]
     },
     {
@@ -22294,6 +22802,23 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.verbindungen.ankerplatte",
+      "pfad": "Python/opencivil.verbindungen.ankerplatte.md",
+      "art": "modul",
+      "kurz": "woraus eine Ankerplatte für ihre Nachweise besteht.",
+      "stichworte": [
+        "Ankerplatte",
+        "Plattenkraefte",
+        "Plattenkraefte.geht_auf",
+        "Plattenkraefte.naht",
+        "Plattenkraefte.schnitte",
+        "Plattenkraefte.zug",
+        "Plattenkraefte.e_N",
+        "_druckhoehe",
+        "gleichgewicht"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten",
       "pfad": "Python/opencivil.verbindungen.arten.md",
       "art": "modul",
@@ -22303,6 +22828,40 @@
         "Paarung.arten",
         "Verbindungsart",
         "Verbindungsart.paarung"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.ankerplatte",
+      "pfad": "Python/opencivil.verbindungen.arten.ankerplatte.md",
+      "art": "modul",
+      "kurz": "ein Blech an einer Ankerplatte im Beton.",
+      "stichworte": [
+        "Form",
+        "Form.aus",
+        "Form.seitlich",
+        "Form.neben_dem_blech",
+        "Form.b_t",
+        "Form.bausteine",
+        "Form.pruefen",
+        "Form.hinweise",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Form.raumbild",
+        "Ankerplatte",
+        "Ankerplatte.bezuege",
+        "Ankerplatte.fuellen",
+        "Ankerplatte.form_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.ankerplatte_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.ankerplatte_bild.md",
+      "art": "modul",
+      "kurz": "Schnitt und Ansicht einer Ankerplatte.",
+      "stichworte": [
+        "_beton",
+        "bild",
+        "raum"
       ]
     },
     {
@@ -23766,6 +24325,38 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.mittel.kopfbolzen",
+      "pfad": "Python/opencivil.verbindungen.mittel.kopfbolzen.md",
+      "art": "modul",
+      "kurz": "Kopfbolzen im Beton, auf Zug und auf Schub.",
+      "stichworte": [
+        "Betonzustand",
+        "Betonzustand.beiwerte",
+        "Bolzen",
+        "Bolzen.h_ef",
+        "Bolzen.A_s",
+        "Bolzen.A_h",
+        "Bolzen.gamma_Ms",
+        "Bolzenbild",
+        "Bolzenbild.anzahl",
+        "Betonrand",
+        "Betonrand.kleinster",
+        "Kegel",
+        "Kegel.N_Rk",
+        "kegel",
+        "Kante",
+        "Kante.A_0",
+        "Kante.V_Rk",
+        "kante",
+        "stahl_schreiben",
+        "stauchung_schreiben",
+        "kopf_schreiben",
+        "kegel_schreiben",
+        "rueckwaerts_beiwert",
+        "kante_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.mittel.krafteinleitung",
       "pfad": "Python/opencivil.verbindungen.mittel.krafteinleitung.md",
       "art": "modul",
@@ -24058,6 +24649,38 @@
         "Ausklinkung.fall",
         "Stirnkraft",
         "Stirnkraft.fall"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise_ankerplatte",
+      "pfad": "Python/opencivil.verbindungen.nachweise_ankerplatte.md",
+      "art": "modul",
+      "kurz": "die Nachweise an einer Ankerplatte im Beton.",
+      "stichworte": [
+        "moment_schreiben",
+        "druck_schreiben",
+        "zug_ohne_druck_schreiben",
+        "je_bolzen_schreiben",
+        "schub_schreiben",
+        "_AnDerPlatte",
+        "_AnDerPlatte.fall",
+        "_AnDerPlatte.an_der_platte",
+        "Ankerplattendruck",
+        "Ankerplattendruck.an_der_platte",
+        "Ankerplattenbiegung",
+        "Ankerplattenbiegung.an_der_platte",
+        "Bolzenstahl",
+        "Bolzenstahl.an_der_platte",
+        "_ImBeton",
+        "_ImBeton.am_rand",
+        "_ImBeton.zug",
+        "_ImBeton.schub",
+        "Betonzug",
+        "Betonzug.an_der_platte",
+        "Betonschub",
+        "Betonschub.an_der_platte",
+        "BetonBeides",
+        "BetonBeides.an_der_platte"
       ]
     },
     {

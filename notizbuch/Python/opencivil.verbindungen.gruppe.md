@@ -1,5 +1,5 @@
 ---
-erzeugt: 3bf4ecb690d9
+erzeugt: e894161eb965
 art: modul
 tags: [modul]
 ---
@@ -147,6 +147,7 @@ Die Schraube mit der grössten Kraft.
 
 ## Gebraucht von
 
+- [[opencivil.verbindungen.ankerplatte]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.genagelt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]

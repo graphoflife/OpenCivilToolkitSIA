@@ -1,5 +1,5 @@
 ---
-erzeugt: e29c683c7e2e
+erzeugt: b1e0d242b61e
 art: modul
 tags: [modul]
 ---
@@ -136,6 +136,8 @@ Dasselbe, gekippt: was längs x lag, steht.
 
 ## Gebraucht von
 
+- [[opencivil.verbindungen.arten.ankerplatte]]
+- [[opencivil.verbindungen.arten.ankerplatte_bild]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
 - [[opencivil.verbindungen.arten.betonauflager]]

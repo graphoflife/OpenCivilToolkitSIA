@@ -1,5 +1,5 @@
 ---
-erzeugt: cf1669a8a773
+erzeugt: a96b4fcf9e0e
 art: modul
 tags: [modul]
 ---
@@ -16,7 +16,7 @@ im Notizbuch zeigt sie.
 ## Konstanten
 
 - `WOERTER = {'Beton': Wort('béton', 'bétons', 'm', quelle='https://www.dlubal.com…` – Die Begriffe des Lexikons, je nach ihrer deutschen Einzahl.
-- `NORMSTELLE = {'nach Vorgabe, nicht nachgeschlagen': 'par défaut, non vérifié dans …` – Die Wörter und Wendungen einer Normstelle ([[opencivil.core.sprache.normstelle]]), je nach dem deutschen.
+- `NORMSTELLE = {'aus zweiter Hand': 'de seconde main', 'nach Vorgabe, nicht nachgesc…` – Die Wörter und Wendungen einer Normstelle ([[opencivil.core.sprache.normstelle]]), je nach dem deutschen.
 
 ## Braucht
 

@@ -2001,6 +2001,23 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     inneren Rand der Lagerplatte, hinten ab dem Anschnitt. Den Druck der
     Lagerplatte auf die Stäbe lässt die Rechnung ungenutzt.
   - **Liegende Bügel von einem Viertel des Zugbands** sind ein Rat, kein Nachweis.
+- Die Ankerplatte mit Kopfbolzen, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Der Beton nach SN EN 1992-4 aus zweiter Hand:** Kegel, Kopf, Ausbruch nach hinten
+    und an der Kante, mit ihren Beiwerten (gerissen 8.9, 7.5 und 1.7; ungerissen 12.7,
+    10.5 und 2.4). Gelesen in Lehrunterlagen und einem Aufsatz, nicht in der Norm.
+    γ_c = 1.5 wie im Betonbau.
+  - **Die Verteilung:** eine Reihe zieht, am anderen Ende des Blechs drückt ein Streifen
+    mit f_cd, so breit wie das Blech und beidseits c. Die Norm verlangt dafür eine
+    steife Platte; geprüft ist nur, dass sie ihr Moment plastisch trägt. Dann braucht
+    es keine Hebelkräfte.
+  - **Vorsichtig gerechnet:** h_ef ab der Unterseite der Platte; der nähere seitliche
+    Rand auf beiden Seiten; an der Kante hält nur die nächste Reihe, und sie alles; in
+    schmalen, dünnen Bauteilen ist c_1 nicht verkleinert; der Druck unter der Platte
+    hilft dem Kegel nicht; Bügel und Reibung zählen nicht.
+  - **Köpfe näher am Rand als 0.5 · h_ef** sprengen den Beton zur Seite: der Nachweis
+    fehlt, «Beton auf Zug» bleibt offen. Das Spalten steht unter «Nicht geprüft».
+  - **Zug und Schub:** im Stahl quadratisch, im Beton mit der Hochzahl 1.5.
+  - **Die Masse der Köpfe** kommen aus dem Datenblatt; Vorgabe für ⌀22 ist 35 × 10 mm.
 - Das ausgeklinkte Auflager, nach Vorgabe, nicht nachgeschlagen – je prüfen. Für die
   Nase gilt, was bei der Konsole steht; dazu:
   - **Ein Stabwerk allein:** Strebe, Zugband in der Nase, Bügel dahinter, Stäbe unten.

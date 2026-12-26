@@ -4887,4 +4887,286 @@ SAETZE: Dict[str, str] = {
         (
             "what remains of the [Träger:sg] at its end above the [Ausklinkung:sg]. The deeper it "
             "is, the smaller the tension in it"),
+    "Abstand der Bolzen nebeneinander": "Distance between studs side by side",
+    "Abstand der Querkraft": "Distance of the [Querkraft:sg]",
+    "Abstand der Querkraft von der Platte":
+        "Distance of the [Querkraft:sg] from the [Ankerplatte:sg]",
+    "Abstand der zwei Reihen": "Distance between the two rows",
+    "Alle Bolzen teilen sich die Querkraft gleich; Reibung zählt nicht.":
+        "All studs share the [Querkraft:sg] equally; friction does not count.",
+    "Am Blech, auf der Seite, auf der die Bolzen mehr ziehen.":
+        "At the [Blech:sg], on the side where the studs pull more.",
+    "Am Ende des Blechs, auf der gedrückten Seite.":
+        "At the end of the [Blech:sg], on the compressed side.",
+    "am Kopf eines Bolzens": "at the head of a stud",
+    "Ansicht von vorn": "Elevation from the front",
+    (
+        "Auf der einen Seite ziehen die Bolzen, auf der anderen drückt die Platte am Ende des "
+        "Blechs mit f_cd auf den Beton."):
+        (
+            "On one side the studs pull; on the other, the [Ankerplatte:sg] presses on the "
+            "[Beton:sg] with f_cd at the end of the [Blech:sg]."),
+    "Ausbruch des Betons": "Breakout of the [Beton:sg]",
+    "Ausbruch nach hinten": "Breakout to the rear",
+    "Aus dem Datenblatt": "From the data sheet",
+    "Beides zusammen gegen eins": "Both together against one",
+    "Beide zusammen, als Teil der Last, die der Beton trägt":
+        "Both together, as a share of the [Last:sg] that the [Beton:sg] carries",
+    "Beiwert für die Richtung von V zur Kante":
+        "Factor for the direction of V relative to the [Rand:sg]",
+    "Beiwert für dünnen Beton": "Factor for thin [Beton:sg]",
+    "Beiwert für einen nahen Rand": "Factor for a close [Rand:sg]",
+    "Beiwert für einen zweiten nahen Rand": "Factor for a second close [Rand:sg]",
+    "Beiwert für kurze Bolzen in dichter Bewehrung":
+        "Factor for short studs in dense [Bewehrung:sg]",
+    "Beiwert, weil eine Reihe mehr zieht als die andere":
+        "Factor because one row pulls more than the other",
+    "Beton auf Schub": "[Beton:Sg] in [Schub:sg]",
+    "Beton auf Zug": "[Beton:Sg] in tension",
+    "Beton auf Zug und Schub": "[Beton:Sg] in tension and [Schub:sg]",
+    "Beton um die Platte": "[Beton:Sg] around the [Ankerplatte:sg]",
+    "Biegung der Ankerplatte": "[Biegung:Sg] of the [Ankerplatte:sg]",
+    "Bis der Beton mit den Bolzen ausbricht": "Until the [Beton:sg] breaks out with the studs",
+    "Bis der Kopf durch den Beton zieht": "Until the head pulls through the [Beton:sg]",
+    "Bis die Bolzen den Beton nach hinten ausbrechen":
+        "Until the studs pry out the [Beton:sg] to the rear",
+    "Bis die Kante des Betons ausbricht": "Until the [Rand:sg] of the [Beton:sg] breaks out",
+    "Bis dorthin, wo sie angreift, etwa bis zu den Schrauben":
+        "To where it acts, for instance to the [Schraube:pl]",
+    "Bolzen nebeneinander": "Studs side by side",
+    "Breite, auf der die Platte den Zug der Bolzen zum Blech trägt":
+        "Width over which the [Ankerplatte:sg] carries the pull of the studs to the [Blech:sg]",
+    "Breite der Ankerplatte": "Width of the [Ankerplatte:sg]",
+    "Breite des Streifens, der drückt": "Width of the strip that presses",
+    "bündig mit der Oberfläche des Betons, einbetoniert":
+        "flush with the surface of the [Beton:sg], cast in",
+    "Das Blech ist höher als die Ankerplatte: h_P muss mindestens {ab:.0f} mm sein.":
+        "The [Blech:sg] is higher than the [Ankerplatte:sg]: h_P must be at least {ab:.0f} mm.",
+    (
+        "Das Spalten des Betons. Bügel dicht neben den Bolzen helfen gegen alles, was ausbricht; "
+        "sie zählen hier nicht."):
+        (
+            "The splitting of the [Beton:sg]. [Bügel:Pl] close to the studs help against "
+            "everything that breaks out; they do not count here."),
+    "Der Anschluss am Blech selbst, etwa seine Schrauben: das sagt ein Fahnenblech.":
+        (
+            "The connection at the [Blech:sg] itself, for instance its [Schraube:pl]: a "
+            "[Fahnenblech:sg] tells that."),
+    "Der Ausbruch der Kante vor einem Bolzen allein, in N und mm":
+        "The breakout of the [Rand:sg] in front of a single stud, in N and mm",
+    "Der Beton um die Bolzen bleibt ungerissen.":
+        "The [Beton:sg] around the studs stays uncracked.",
+    "Der Druck hat unter der Platte keinen Platz: sie muss höher oder dicker sein.":
+        (
+            "There is no room for the compression under the [Ankerplatte:sg]: it must be higher or"
+            " thicker."),
+    "Der Druck in ihm": "The compression in it",
+    "Der Kegel eines Bolzens allein, in N und mm": "The cone of a single stud, in N and mm",
+    "Der Kopf ist nicht breiter als der Schaft: d_K muss mehr als {ab:.0f} mm sein.":
+        "The head is no wider than the shank: d_K must be more than {ab:.0f} mm.",
+    "Dicke der Ankerplatte": "Thickness of the [Ankerplatte:sg]",
+    "Dicke des Betons": "Thickness of the [Beton:sg]",
+    "Dicke des Betons hinter der Platte": "Thickness of the [Beton:sg] behind the [Ankerplatte:sg]",
+    (
+        "Die Bolzen liegen neben dem Ende des Blechs, dort hält die Platte sie nicht: h_B muss "
+        "mehr als {ab:.0f} mm sein."):
+        (
+            "The studs lie beyond the end of the [Blech:sg], where the [Ankerplatte:sg] does not "
+            "hold them: h_B must be more than {ab:.0f} mm."),
+    "Die Bolzen reichen durch den Beton: d_W muss mehr als {ab:.0f} mm sein.":
+        "The studs reach through the [Beton:sg]: d_W must be more than {ab:.0f} mm.",
+    "Die Bolzen sind zu kurz: h muss mindestens {ab:.0f} mm sein ({stelle}).":
+        "The studs are too short: h must be at least {ab:.0f} mm ({stelle}).",
+    "Die Bolzen sitzen hinter dem Blech: g muss grösser sein.":
+        "The studs sit behind the [Blech:sg]: g must be larger.",
+    "Die Bolzen stehen dicht: {zeichen} soll mindestens {ab:.0f} mm sein ({stelle}).":
+        "The studs are close together: {zeichen} should be at least {ab:.0f} mm ({stelle}).",
+    "Die Fläche aller zusammen, bis zu den Rändern des Betons":
+        "The area of all together, up to the [Rand:pl] of the [Beton:sg]",
+    "Die Köpfe stossen aneinander: g und p müssen mehr als {ab:.0f} mm sein.":
+        "The heads touch each other: g and p must be more than {ab:.0f} mm.",
+    "Die Platte drückt: die Bolzen ziehen nicht.":
+        "The [Ankerplatte:sg] presses: the studs do not pull.",
+    "Die Platte drückt mit der ganzen Normalkraft":
+        "The [Ankerplatte:sg] presses with the whole [Normalkraft:sg]",
+    "die Querkraft längs der Platte, nach unten positiv":
+        "the [Querkraft:sg] along the [Ankerplatte:sg], positive downwards",
+    "Die Schweissung der Bolzen auf der Platte.":
+        "The welding of the studs to the [Ankerplatte:sg].",
+    "Die Streckgrenze der Bolzen ist grösser als ihre Zugfestigkeit.":
+        "The [Fliessgrenze:sg] of the studs is greater than their [Zugfestigkeit:sg].",
+    "Die Wand oder Stütze: wie sie V, N und das Moment weiterträgt, und ihre Bewehrung.":
+        (
+            "The [Wand:sg] or [Stütze:sg]: how it carries V, N and the [Moment:sg] on, and its "
+            "[Bewehrung:sg]."),
+    "Dorthin drückt eine Querkraft nach unten": "A downward [Querkraft:sg] presses towards it",
+    "Druck unter der Ankerplatte": "Compression under the [Ankerplatte:sg]",
+    "Durch die Bolzen kann ein Riss im Beton gehen.":
+        "A [Riss:sg] in the [Beton:sg] can run through the studs.",
+    "Durchmesser des Kopfs": "Diameter of the head",
+    "Durchmesser und Höhe aus dem Datenblatt": "diameter and height from the data sheet",
+    "Eine Kraft quer zum Blech und ein Moment aus dem Träger.":
+        "A force across the [Blech:sg] and a [Moment:sg] from the [Träger:sg].",
+    (
+        "ein Riss durch die Bolzen nimmt dem Beton rund ein Drittel. Ungerissen gilt nur, wo er "
+        "immer gedrückt ist"):
+        (
+            "a [Riss:sg] through the studs takes about a third from the [Beton:sg]. Uncracked "
+            "applies only where it is always compressed"),
+    "Etwa die Dicke der Wand": "For instance the thickness of the [Wand:sg]",
+    (
+        "für den Beton nennt keine Norm des SIA eine Formel. Gerechnet ist nach der SN EN 1992-4, "
+        "aus zweiter Hand"):
+        (
+            "for the [Beton:sg], no SIA [Norm:sg] gives a formula. The check follows SN EN 1992-4,"
+            " from a secondary source"),
+    "Gerissen": "Cracked",
+    "Hochzahl zum Durchmesser": "Exponent of the diameter",
+    "Hochzahl zur Länge": "Exponent of the length",
+    "Höhe der Ankerplatte": "Height of the [Ankerplatte:sg]",
+    "Höhe des Blechs, längs der Platte": "Height of the [Blech:sg], along the [Ankerplatte:sg]",
+    "Höhe des Kopfs": "Height of the head",
+    "Im Schaft eines Bolzens.": "In the shank of a stud.",
+    "Im Zweifel: der Beton kann dort, wo die Bolzen sitzen, einen Riss haben":
+        "If in doubt: the [Beton:sg] can have a [Riss:sg] where the studs sit",
+    "je Kombination die Bemessungswerte am Blech":
+        "for each combination, the [Bemessungswert:pl] at the [Blech:sg]",
+    "je weiter vor der Platte sie angreift, desto mehr ziehen die oberen Bolzen":
+        "the further in front of the [Ankerplatte:sg] it acts, the more the upper studs pull",
+    "Kante, zu der die Querkraft drückt": "[Rand:sg] towards which the [Querkraft:sg] presses",
+    "Kopf ⌀": "Head ⌀",
+    "Kopfbolzen": "Headed studs",
+    "Kopfbolzen nebeneinander, in jeder der zwei Reihen":
+        "Headed studs side by side, in each of the two rows",
+    "Kopfhöhe": "Head height",
+    "Kraft je Bolzen gegen Widerstand": "Force per stud against [Widerstand:sg]",
+    "Länge der Bolzen mit Kopf, nach dem Schweissen":
+        "Length of the studs with head, after welding",
+    "Mindestens 350 N/mm² ist üblich": "At least 350 N/mm² is usual",
+    "Mindestens 450 N/mm² ist üblich": "At least 450 N/mm² is usual",
+    "mit Kopf, auf die Rückseite geschweisst: zwei Reihen, in jeder gleich viele":
+        "with a head, welded to the back: two rows, the same number in each",
+    "Moment in der Platte am Blech, aus den Bolzen einer Seite":
+        "[Moment:Sg] in the [Ankerplatte:sg] at the [Blech:sg], from the studs of one side",
+    (
+        "nahe an einer Kante bricht der Beton viel früher aus. Weit weg heisst: über zehnmal so "
+        "weit, wie die Bolzen tief sind"):
+        (
+            "close to an [Rand:sg] the [Beton:sg] breaks out much earlier. Far away means: more "
+            "than ten times as far as the studs are deep"),
+    "Nur, wo der Beton in jedem Zustand gedrückt bleibt":
+        "Only where the [Beton:sg] stays compressed in every state",
+    "Oben und unten je eine Reihe": "One row at the top and one at the bottom",
+    "Ohne Querkraft zählt nur der Zug.": "Without [Querkraft:sg], only the tension counts.",
+    "Querschnitt eines Bolzens": "[Querschnitt:Sg] of a stud",
+    "Rand oben": "[Rand:Sg] at top",
+    "Rand unten": "[Rand:Sg] at bottom",
+    "Schaft ⌀": "Shank ⌀",
+    "Schnitt längs des Blechs": "[Schnitt:Sg] along the [Blech:sg]",
+    "Schub im Beton, ausgenützt": "[Schub:Sg] in the [Beton:sg], utilised",
+    "Schub je Bolzen, auf alle verteilt": "[Schub:Sg] per stud, spread over all",
+    "Seine Fläche an der Oberfläche": "Its area at the surface",
+    "Seine Fläche in der Kante, bis zu den Rändern des Betons":
+        "Its area at the [Rand:sg], up to the ends of the [Beton:sg]",
+    "seitliche Kante": "side [Rand:sg]",
+    (
+        "sie bringt den Zug der Bolzen zum Blech und drückt an dessen Ende auf den Beton: beides "
+        "will eine dicke Platte"):
+        (
+            "it brings the pull of the studs to the [Blech:sg] and presses on the [Beton:sg] at "
+            "its end: both call for a thick [Ankerplatte:sg]"),
+    "Sie ist weiter weg als 10 · h_ef und 60 · d und zählt nicht ({stelle}).":
+        "It is further away than 10 · h_ef and 60 · d and does not count ({stelle}).",
+    (
+        "sie zählt am meisten: der Beton bricht als Kegel aus, und doppelt so tief trägt er fast "
+        "dreimal so viel"):
+        (
+            "it matters most: the [Beton:sg] breaks out as a cone, and twice as deep it carries "
+            "almost three times as much"),
+    "So hoch darf der gedrückte Streifen sein, um die Last herum":
+        "How high the compressed strip may be, around the [Last:sg]",
+    "So hoch darf er höchstens sein: bis zur Mitte der Platte":
+        "How high it may be at most: up to the middle of the [Ankerplatte:sg]",
+    "So weit neben dem Blech drückt die Platte noch, elastisch":
+        "How far beside the [Blech:sg] the [Ankerplatte:sg] still presses, elastically",
+    "Stahl der Kopfbolzen": "Steel of the headed studs",
+    (
+        "steht senkrecht auf der Platte, in ihrer Mitte. Daran hängt der Träger, etwa mit "
+        "Schrauben: die prüft ein Fahnenblech"):
+        (
+            "stands at right angles on the [Ankerplatte:sg], in its middle. The [Träger:sg] hangs "
+            "on it, for instance with [Schraube:pl]: a [Fahnenblech:sg] checks those"),
+    "Streckgrenze der Bolzen": "[Fliessgrenze:Sg] of the studs",
+    "Tiefe der Bolzen, bis unter den Kopf": "Depth of the studs, to the underside of the head",
+    "Ungerissen": "Uncracked",
+    "Unter der Platte drückt nichts.": "Nothing presses under the [Ankerplatte:sg].",
+    "V greift neben der Platte an und dreht an ihr":
+        "V acts beside the [Ankerplatte:sg] and turns it",
+    "Von den äussersten Bolzen zum seitlichen Rand des Betons":
+        "From the outermost studs to the side [Rand:sg] of the [Beton:sg]",
+    "Von den gezogenen Bolzen bis zum äusseren Ende des Drucks":
+        "From the pulled studs to the outer end of the compression",
+    "Von den oberen Bolzen zum oberen Rand des Betons":
+        "From the upper studs to the top [Rand:sg] of the [Beton:sg]",
+    "Von den unteren Bolzen zum unteren Rand des Betons":
+        "From the lower studs to the bottom [Rand:sg] of the [Beton:sg]",
+    "Von der Achse der Bolzen; wo es keinen gibt, eine grosse Zahl":
+        "From the [Achse:sg] of the studs; where there is none, a large number",
+    "Von der Mitte der Platte bis zum äusseren Ende des Drucks":
+        "From the middle of the [Ankerplatte:sg] to the outer end of the compression",
+    "vor einem Bolzen": "in front of a stud",
+    (
+        "Was der Beton auf Zug und an seinen Kanten hält, folgt der SN EN 1992-4 aus zweiter Hand:"
+        " die Norm selbst lag nicht vor."):
+        (
+            "What the [Beton:sg] holds in tension and at its [Rand:pl] follows SN EN 1992-4 from a"
+            " secondary source: the [Norm:sg] itself was not available."),
+    "Was der Beton dort trägt": "What the [Beton:sg] carries there",
+    "Was der Beton vor einem Bolzen auf Schub trägt":
+        "What the [Beton:sg] in front of a stud carries in [Schub:sg]",
+    "Was der Schaft auf Schub trägt": "What the shank carries in [Schub:sg]",
+    "Was der Schaft auf Zug trägt": "What the shank carries in tension",
+    "Widerstandsbeiwert des Bolzens auf Zug": "[Widerstandsbeiwert:Sg] of the stud in tension",
+    "Wie hoch der gedrückte Streifen ist": "How high the compressed strip is",
+    "Womit der Kopf auf den Beton drückt": "Area with which the head presses on the [Beton:sg]",
+    "Zug beider Reihen zusammen": "Tension of both rows together",
+    "Zug der einen Reihe": "Tension of the one row",
+    "Zug der einen Reihe, wie unter «{nachweis}»": "Tension of the one row, as under “{nachweis}”",
+    "Zug der stärker gezogenen Reihe: unter der Platte drückt nichts":
+        "Tension of the more heavily pulled row: nothing presses under the [Ankerplatte:sg]",
+    "Zug im Beton, ausgenützt": "Tension in the [Beton:sg], utilised",
+    "Zug je Bolzen": "Tension per stud",
+    "Zug und Schub zusammen, quadratisch": "Tension and [Schub:sg] together, quadratic",
+    "Zug von der Wand weg positiv, auf der Höhe der Mitte der Platte":
+        "tension away from the [Wand:sg] positive, at mid-height of the [Ankerplatte:sg]",
+    "Zum näheren Rand; die Rechnung nimmt ihn auf beiden Seiten an":
+        "To the closer [Rand:sg]; the check assumes it on both sides",
+    "Der Zug im Beton ist nicht geprüft: ein Rand ist zu nahe.":
+        "The tension in the [Beton:sg] is not checked: an [Rand:sg] is too close.",
+    "Die Bolzen stehen seitlich über die Platte vor: b_P muss mindestens {ab:.0f} mm sein.":
+        (
+            "The studs stick out sideways beyond the [Ankerplatte:sg]: b_P must be at least "
+            "{ab:.0f} mm."),
+    (
+        "Eine Platte {h:.0f} × {b:.0f} × {t:.0f} mm mit zwei Reihen zu {n} Kopfbolzen ⌀{d:.0f}, "
+        "daran ein Blech von {h_B:.0f} × {t_B:.0f} mm. V wirkt {e:.0f} mm vor der Platte, nach "
+        "unten positiv; N zieht auf der Höhe ihrer Mitte."):
+        (
+            "An [Ankerplatte:sg] of {h:.0f} × {b:.0f} × {t:.0f} mm with two rows of {n} headed "
+            "studs ⌀{d:.0f}, and on it a [Blech:sg] of {h_B:.0f} × {t_B:.0f} mm. V acts {e:.0f} mm"
+            " in front of the [Ankerplatte:sg], positive downwards; N pulls at mid-height."),
+    (
+        "Eine Platte mit Kopfbolzen, bündig in die Wand einbetoniert, daran ein geschweisstes "
+        "Blech: für Querkraft und Zug"):
+        (
+            "An [Ankerplatte:sg] with headed studs, cast flush into the [Wand:sg], with a "
+            "[Blech:sg] welded to it: for [Querkraft:sg] and tension"),
+    (
+        "Ein Rand ist näher als die halbe Tiefe der Bolzen: ihre Köpfe können den Beton dort zur "
+        "Seite sprengen ({stelle}), und das ist hier nicht geprüft."):
+        (
+            "An [Rand:sg] is closer than half the depth of the studs: their heads can burst the "
+            "[Beton:sg] sideways there ({stelle}), and that is not checked here."),
+    "Je mit dem Knappsten aus den zwei Nachweisen davor.":
+        "Each with the tightest case of the two [Nachweis:pl] before.",
 }

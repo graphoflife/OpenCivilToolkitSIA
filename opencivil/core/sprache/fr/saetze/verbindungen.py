@@ -4835,4 +4835,286 @@ SAETZE: Dict[str, str] = {
             "plus la traction y est faible"),
     "Abstand der Bügel": "Entraxe [Bügel:des]",
     "Abstand der Bügel unter sich": "Entraxe [Bügel:des] entre eux",
+    "Abstand der Bolzen nebeneinander": "Distance entre goujons côte à côte",
+    "Abstand der Querkraft": "Distance [Querkraft:du]",
+    "Abstand der Querkraft von der Platte": "Distance entre [Querkraft:le] et [Ankerplatte:le]",
+    "Abstand der zwei Reihen": "Distance entre les deux rangées",
+    "Alle Bolzen teilen sich die Querkraft gleich; Reibung zählt nicht.":
+        "Tous les goujons se partagent également [Querkraft:le] ; le frottement ne compte pas.",
+    "Am Blech, auf der Seite, auf der die Bolzen mehr ziehen.":
+        "Contre [Blech:le], du côté où les goujons tirent le plus.",
+    "Am Ende des Blechs, auf der gedrückten Seite.": "Au bout [Blech:du], du côté comprimé.",
+    "am Kopf eines Bolzens": "à la tête d’un goujon",
+    "Ansicht von vorn": "Élévation de face",
+    (
+        "Auf der einen Seite ziehen die Bolzen, auf der anderen drückt die Platte am Ende des "
+        "Blechs mit f_cd auf den Beton."):
+        (
+            "D’un côté les goujons tirent ; de l’autre, [Ankerplatte:le] appuie sur [Beton:le] "
+            "avec f_cd au bout [Blech:du]."),
+    "Ausbruch des Betons": "Arrachement [Beton:du]",
+    "Ausbruch nach hinten": "Arrachement vers l’arrière",
+    "Aus dem Datenblatt": "D’après la fiche technique",
+    "Beides zusammen gegen eins": "Les deux ensemble contre un",
+    "Beide zusammen, als Teil der Last, die der Beton trägt":
+        "Les deux ensemble, en part [Last:du] que [Beton:le] supporte",
+    "Beiwert für dünnen Beton": "Coefficient pour [Beton:un] mince",
+    "Beiwert für einen nahen Rand": "Coefficient pour [Rand:un] proche",
+    "Beiwert für einen zweiten nahen Rand": "Coefficient pour un deuxième [Rand:sg] proche",
+    "Beiwert für kurze Bolzen in dichter Bewehrung":
+        "Coefficient pour des goujons courts dans [Bewehrung:un] dense",
+    "Beiwert, weil eine Reihe mehr zieht als die andere":
+        "Coefficient, car une rangée tire plus que l’autre",
+    "Beton auf Schub": "[Beton:Sg] [Schub:au]",
+    "Beton auf Zug": "[Beton:Sg] en traction",
+    "Beton auf Zug und Schub": "[Beton:Sg] en traction et [Schub:au]",
+    "Beton um die Platte": "[Beton:Sg] autour [Ankerplatte:du]",
+    "Biegung der Ankerplatte": "[Biegung:Sg] [Ankerplatte:du]",
+    "Bis der Beton mit den Bolzen ausbricht":
+        "Jusqu’à ce que [Beton:le] s’arrache avec les goujons",
+    "Bis der Kopf durch den Beton zieht": "Jusqu’à ce que la tête traverse [Beton:le]",
+    "Bis die Bolzen den Beton nach hinten ausbrechen":
+        "Jusqu’à ce que les goujons arrachent [Beton:le] vers l’arrière",
+    "Bis die Kante des Betons ausbricht": "Jusqu’à ce que [Rand:le] [Beton:du] s’arrache",
+    "Bis dorthin, wo sie angreift, etwa bis zu den Schrauben":
+        "Jusqu’où il agit, par exemple jusqu’[Schraube:aux]",
+    "Bolzen nebeneinander": "Goujons côte à côte",
+    "Breite, auf der die Platte den Zug der Bolzen zum Blech trägt":
+        "Largeur sur laquelle [Ankerplatte:le] porte la traction des goujons jusqu’[Blech:au]",
+    "Breite der Ankerplatte": "Largeur [Ankerplatte:du]",
+    "Breite des Streifens, der drückt": "Largeur de la bande qui appuie",
+    "bündig mit der Oberfläche des Betons, einbetoniert":
+        "à fleur de la surface [Beton:du], noyée dans la masse",
+    "Das Blech ist höher als die Ankerplatte: h_P muss mindestens {ab:.0f} mm sein.":
+        "[Blech:Le] est plus haute que [Ankerplatte:le] : h_P doit valoir au moins {ab:.0f} mm.",
+    (
+        "Das Spalten des Betons. Bügel dicht neben den Bolzen helfen gegen alles, was ausbricht; "
+        "sie zählen hier nicht."):
+        (
+            "Le fendage [Beton:du]. Des [Bügel:pl] tout près des goujons aident contre tout ce qui"
+            " s’arrache ; ils ne comptent pas ici."),
+    "Der Anschluss am Blech selbst, etwa seine Schrauben: das sagt ein Fahnenblech.":
+        (
+            "L’assemblage sur [Blech:le] elle-même, par exemple ses [Schraube:pl] : c’est "
+            "[Fahnenblech:un] qui le dit."),
+    "Der Ausbruch der Kante vor einem Bolzen allein, in N und mm":
+        "L’arrachement [Rand:du] devant un goujon seul, en N et mm",
+    "Der Beton um die Bolzen bleibt ungerissen.":
+        "[Beton:Le] autour des goujons reste non fissuré.",
+    "Der Druck hat unter der Platte keinen Platz: sie muss höher oder dicker sein.":
+        (
+            "La compression n’a pas de place sous [Ankerplatte:le] : elle doit être plus haute ou "
+            "plus épaisse."),
+    "Der Druck in ihm": "La compression dans cette bande",
+    "Der Kegel eines Bolzens allein, in N und mm": "Le cône d’un goujon seul, en N et mm",
+    "Der Kopf ist nicht breiter als der Schaft: d_K muss mehr als {ab:.0f} mm sein.":
+        "La tête n’est pas plus large que le fût : d_K doit dépasser {ab:.0f} mm.",
+    "Der Zug im Beton ist nicht geprüft: ein Rand ist zu nahe.":
+        "La traction dans [Beton:le] n’est pas vérifiée : [Rand:un] est trop proche.",
+    "Dicke der Ankerplatte": "Épaisseur [Ankerplatte:du]",
+    "Dicke des Betons": "Épaisseur [Beton:du]",
+    "Dicke des Betons hinter der Platte": "Épaisseur [Beton:du] derrière [Ankerplatte:le]",
+    (
+        "Die Bolzen liegen neben dem Ende des Blechs, dort hält die Platte sie nicht: h_B muss "
+        "mehr als {ab:.0f} mm sein."):
+        (
+            "Les goujons sont au-delà du bout [Blech:du], là où [Ankerplatte:le] ne les tient "
+            "pas : h_B doit dépasser {ab:.0f} mm."),
+    "Die Bolzen reichen durch den Beton: d_W muss mehr als {ab:.0f} mm sein.":
+        "Les goujons traversent [Beton:le] : d_W doit dépasser {ab:.0f} mm.",
+    "Die Bolzen sind zu kurz: h muss mindestens {ab:.0f} mm sein ({stelle}).":
+        "Les goujons sont trop courts : h doit valoir au moins {ab:.0f} mm ({stelle}).",
+    "Die Bolzen sitzen hinter dem Blech: g muss grösser sein.":
+        "Les goujons sont derrière [Blech:le] : g doit être plus grand.",
+    "Die Bolzen stehen dicht: {zeichen} soll mindestens {ab:.0f} mm sein ({stelle}).":
+        "Les goujons sont serrés : {zeichen} devrait valoir au moins {ab:.0f} mm ({stelle}).",
+    "Die Bolzen stehen seitlich über die Platte vor: b_P muss mindestens {ab:.0f} mm sein.":
+        (
+            "Les goujons dépassent [Ankerplatte:le] sur le côté : b_P doit valoir au moins "
+            "{ab:.0f} mm."),
+    "Die Fläche aller zusammen, bis zu den Rändern des Betons":
+        "La surface de tous ensemble, jusqu’[Rand:aux] [Beton:du]",
+    "Die Köpfe stossen aneinander: g und p müssen mehr als {ab:.0f} mm sein.":
+        "Les têtes se touchent : g et p doivent dépasser {ab:.0f} mm.",
+    "Die Platte drückt: die Bolzen ziehen nicht.":
+        "[Ankerplatte:Le] appuie : les goujons ne tirent pas.",
+    "Die Platte drückt mit der ganzen Normalkraft":
+        "[Ankerplatte:Le] appuie avec tout [Normalkraft:le]",
+    "die Querkraft längs der Platte, nach unten positiv":
+        "[Querkraft:le] le long [Ankerplatte:du], positif vers le bas",
+    "Die Schweissung der Bolzen auf der Platte.": "Le soudage des goujons sur [Ankerplatte:le].",
+    "Die Streckgrenze der Bolzen ist grösser als ihre Zugfestigkeit.":
+        "[Fliessgrenze:Le] des goujons est plus grande que leur [Zugfestigkeit:sg].",
+    "Die Wand oder Stütze: wie sie V, N und das Moment weiterträgt, und ihre Bewehrung.":
+        (
+            "[Wand:Le] ou [Stütze:le] : comment elle transmet V, N et [Moment:le], et son "
+            "[Bewehrung:sg]."),
+    "Dorthin drückt eine Querkraft nach unten":
+        "C’est vers là que pousse [Querkraft:un] vers le bas",
+    "Druck unter der Ankerplatte": "Compression sous [Ankerplatte:le]",
+    "Durch die Bolzen kann ein Riss im Beton gehen.":
+        "[Riss:Un] dans [Beton:le] peut passer par les goujons.",
+    "Durchmesser des Kopfs": "Diamètre de la tête",
+    "Durchmesser und Höhe aus dem Datenblatt": "diamètre et hauteur d’après la fiche technique",
+    "Eine Kraft quer zum Blech und ein Moment aus dem Träger.":
+        "Une force perpendiculaire [Blech:au] et [Moment:un] venant [Träger:du].",
+    (
+        "Eine Platte {h:.0f} × {b:.0f} × {t:.0f} mm mit zwei Reihen zu {n} Kopfbolzen ⌀{d:.0f}, "
+        "daran ein Blech von {h_B:.0f} × {t_B:.0f} mm. V wirkt {e:.0f} mm vor der Platte, nach "
+        "unten positiv; N zieht auf der Höhe ihrer Mitte."):
+        (
+            "[Ankerplatte:Un] de {h:.0f} × {b:.0f} × {t:.0f} mm avec deux rangées de {n} goujons à"
+            " tête ⌀{d:.0f}, et dessus [Blech:un] de {h_B:.0f} × {t_B:.0f} mm. V agit à {e:.0f} mm"
+            " devant [Ankerplatte:le], positif vers le bas ; N tire à mi-hauteur."),
+    (
+        "Eine Platte mit Kopfbolzen, bündig in die Wand einbetoniert, daran ein geschweisstes "
+        "Blech: für Querkraft und Zug"):
+        (
+            "[Ankerplatte:Un] avec des goujons à tête, noyée à fleur dans [Wand:le], et [Blech:un]"
+            " soudée dessus : pour [Querkraft:le] et la traction"),
+    (
+        "Ein Rand ist näher als die halbe Tiefe der Bolzen: ihre Köpfe können den Beton dort zur "
+        "Seite sprengen ({stelle}), und das ist hier nicht geprüft."):
+        (
+            "[Rand:Un] est plus proche que la moitié de la profondeur des goujons : leurs têtes "
+            "peuvent y faire éclater [Beton:le] sur le côté ({stelle}), et cela n’est pas vérifié "
+            "ici."),
+    (
+        "ein Riss durch die Bolzen nimmt dem Beton rund ein Drittel. Ungerissen gilt nur, wo er "
+        "immer gedrückt ist"):
+        (
+            "[Riss:un] par les goujons enlève environ un tiers [Beton:au]. Non fissuré ne vaut que"
+            " là où il est toujours comprimé"),
+    "Etwa die Dicke der Wand": "Par exemple l’épaisseur [Wand:du]",
+    "Gerissen": "Fissuré",
+    "Hochzahl zum Durchmesser": "Exposant du diamètre",
+    "Hochzahl zur Länge": "Exposant de la longueur",
+    "Höhe der Ankerplatte": "Hauteur [Ankerplatte:du]",
+    "Höhe des Blechs, längs der Platte": "Hauteur [Blech:du], le long [Ankerplatte:du]",
+    "Höhe des Kopfs": "Hauteur de la tête",
+    "Im Schaft eines Bolzens.": "Dans le fût d’un goujon.",
+    "Im Zweifel: der Beton kann dort, wo die Bolzen sitzen, einen Riss haben":
+        "Dans le doute : [Beton:le] peut avoir [Riss:un] là où sont les goujons",
+    "je Kombination die Bemessungswerte am Blech":
+        "par combinaison, [Bemessungswert:les] sur [Blech:le]",
+    "Je mit dem Knappsten aus den zwei Nachweisen davor.":
+        "Chacun avec le cas le plus serré des deux [Nachweis:pl] précédentes.",
+    "je weiter vor der Platte sie angreift, desto mehr ziehen die oberen Bolzen":
+        "plus il agit loin devant [Ankerplatte:le], plus les goujons du haut tirent",
+    "Kante, zu der die Querkraft drückt": "[Rand:sg] vers lequel pousse [Querkraft:le]",
+    "Kopf ⌀": "Tête ⌀",
+    "Kopfbolzen": "Goujons à tête",
+    "Kopfbolzen nebeneinander, in jeder der zwei Reihen":
+        "Goujons à tête côte à côte, dans chacune des deux rangées",
+    "Kopfhöhe": "Hauteur de la tête",
+    "Kraft je Bolzen gegen Widerstand": "Force par goujon contre [Widerstand:sg]",
+    "Länge der Bolzen mit Kopf, nach dem Schweissen":
+        "Longueur des goujons avec tête, après soudage",
+    "Mindestens 350 N/mm² ist üblich": "Au moins 350 N/mm² est usuel",
+    "Mindestens 450 N/mm² ist üblich": "Au moins 450 N/mm² est usuel",
+    "mit Kopf, auf die Rückseite geschweisst: zwei Reihen, in jeder gleich viele":
+        "à tête, soudés au dos : deux rangées, autant dans chacune",
+    "Moment in der Platte am Blech, aus den Bolzen einer Seite":
+        "[Moment:Sg] dans [Ankerplatte:le] contre [Blech:le], des goujons d’un côté",
+    (
+        "nahe an einer Kante bricht der Beton viel früher aus. Weit weg heisst: über zehnmal so "
+        "weit, wie die Bolzen tief sind"):
+        (
+            "près d’[Rand:un], [Beton:le] s’arrache bien plus tôt. Loin veut dire : plus de dix "
+            "fois la profondeur des goujons"),
+    "Nur, wo der Beton in jedem Zustand gedrückt bleibt":
+        "Seulement là où [Beton:le] reste comprimé dans tous les états",
+    "Oben und unten je eine Reihe": "Une rangée en haut et une en bas",
+    "Ohne Querkraft zählt nur der Zug.": "Sans [Querkraft:sg], seule la traction compte.",
+    "Querschnitt eines Bolzens": "[Querschnitt:Sg] d’un goujon",
+    "Rand oben": "[Rand:Sg] en haut",
+    "Rand unten": "[Rand:Sg] en bas",
+    "Schaft ⌀": "Fût ⌀",
+    "Schnitt längs des Blechs": "[Schnitt:Sg] le long [Blech:du]",
+    "Schub im Beton, ausgenützt": "[Schub:Sg] dans [Beton:le], utilisé",
+    "Schub je Bolzen, auf alle verteilt": "[Schub:Sg] par goujon, réparti sur tous",
+    "Seine Fläche an der Oberfläche": "Sa surface au parement",
+    "Seine Fläche in der Kante, bis zu den Rändern des Betons":
+        "Sa surface [Rand:au], jusqu’aux extrémités [Beton:du]",
+    "seitliche Kante": "[Rand:sg] latéral",
+    (
+        "sie bringt den Zug der Bolzen zum Blech und drückt an dessen Ende auf den Beton: beides "
+        "will eine dicke Platte"):
+        (
+            "elle amène la traction des goujons [Blech:au] et appuie sur [Beton:le] à son bout : "
+            "les deux demandent [Ankerplatte:un] épaisse"),
+    "Sie ist weiter weg als 10 · h_ef und 60 · d und zählt nicht ({stelle}).":
+        "Il est plus loin que 10 · h_ef et 60 · d et ne compte pas ({stelle}).",
+    (
+        "sie zählt am meisten: der Beton bricht als Kegel aus, und doppelt so tief trägt er fast "
+        "dreimal so viel"):
+        (
+            "elle compte le plus : [Beton:le] s’arrache en cône, et deux fois plus profond il "
+            "porte presque trois fois plus"),
+    "So hoch darf der gedrückte Streifen sein, um die Last herum":
+        "Hauteur que peut avoir la bande comprimée, autour [Last:du]",
+    "So hoch darf er höchstens sein: bis zur Mitte der Platte":
+        "Hauteur maximale : jusqu’au milieu [Ankerplatte:du]",
+    "So weit neben dem Blech drückt die Platte noch, elastisch":
+        "Jusqu’où [Ankerplatte:le] appuie encore à côté [Blech:du], élastiquement",
+    "Stahl der Kopfbolzen": "Acier des goujons à tête",
+    (
+        "steht senkrecht auf der Platte, in ihrer Mitte. Daran hängt der Träger, etwa mit "
+        "Schrauben: die prüft ein Fahnenblech"):
+        (
+            "se dresse perpendiculairement sur [Ankerplatte:le], en son milieu. [Träger:Le] y est "
+            "attachée, par exemple avec des [Schraube:pl] : [Fahnenblech:un] les vérifie"),
+    "Streckgrenze der Bolzen": "[Fliessgrenze:Sg] des goujons",
+    "Tiefe der Bolzen, bis unter den Kopf": "Profondeur des goujons, jusque sous la tête",
+    "Ungerissen": "Non fissuré",
+    "Unter der Platte drückt nichts.": "Rien n’appuie sous [Ankerplatte:le].",
+    "V greift neben der Platte an und dreht an ihr":
+        "V agit à côté [Ankerplatte:du] et la fait tourner",
+    "Von den äussersten Bolzen zum seitlichen Rand des Betons":
+        "Des goujons extérieurs [Rand:au] latéral [Beton:du]",
+    "Von den gezogenen Bolzen bis zum äusseren Ende des Drucks":
+        "Des goujons tirés jusqu’à la fin de la compression, côté extérieur",
+    "Von den oberen Bolzen zum oberen Rand des Betons":
+        "Des goujons du haut [Rand:au] supérieur [Beton:du]",
+    "Von den unteren Bolzen zum unteren Rand des Betons":
+        "Des goujons du bas [Rand:au] inférieur [Beton:du]",
+    "Von der Achse der Bolzen; wo es keinen gibt, eine grosse Zahl":
+        "Depuis [Achse:le] des goujons ; là où il n’y en a pas, un grand nombre",
+    "Von der Mitte der Platte bis zum äusseren Ende des Drucks":
+        "Du milieu [Ankerplatte:du] jusqu’à la fin de la compression, côté extérieur",
+    "vor einem Bolzen": "devant un goujon",
+    (
+        "Was der Beton auf Zug und an seinen Kanten hält, folgt der SN EN 1992-4 aus zweiter Hand:"
+        " die Norm selbst lag nicht vor."):
+        (
+            "Ce que [Beton:le] tient en traction et sur ses [Rand:pl] suit la SN EN 1992-4 de "
+            "seconde main : [Norm:le] elle-même n’était pas disponible."),
+    "Was der Beton dort trägt": "Ce que [Beton:le] y supporte",
+    "Was der Beton vor einem Bolzen auf Schub trägt":
+        "Ce que [Beton:le] devant un goujon supporte [Schub:au]",
+    "Was der Schaft auf Schub trägt": "Ce que le fût supporte [Schub:au]",
+    "Was der Schaft auf Zug trägt": "Ce que le fût supporte en traction",
+    "Widerstandsbeiwert des Bolzens auf Zug": "[Widerstandsbeiwert:Sg] du goujon en traction",
+    "Wie hoch der gedrückte Streifen ist": "Hauteur de la bande comprimée",
+    "Womit der Kopf auf den Beton drückt": "Surface par laquelle la tête appuie sur [Beton:le]",
+    "Zug beider Reihen zusammen": "Traction des deux rangées ensemble",
+    "Zug der einen Reihe": "Traction de la seule rangée tirée",
+    "Zug der einen Reihe, wie unter «{nachweis}»":
+        "Traction de la rangée, comme sous « {nachweis} »",
+    "Zug der stärker gezogenen Reihe: unter der Platte drückt nichts":
+        "Traction de la rangée la plus tirée : rien n’appuie sous [Ankerplatte:le]",
+    "Zug im Beton, ausgenützt": "Traction dans [Beton:le], utilisée",
+    "Zug je Bolzen": "Traction par goujon",
+    "Zug und Schub zusammen, quadratisch": "Traction et [Schub:sg] ensemble, au carré",
+    "Zug von der Wand weg positiv, auf der Höhe der Mitte der Platte":
+        "traction depuis [Wand:le] vers l’extérieur positive, à mi-hauteur [Ankerplatte:du]",
+    "Beiwert für die Richtung von V zur Kante": "Coefficient pour la direction de V vers [Rand:le]",
+    (
+        "für den Beton nennt keine Norm des SIA eine Formel. Gerechnet ist nach der SN EN 1992-4, "
+        "aus zweiter Hand"):
+        (
+            "pour [Beton:le], aucune [Norm:sg] SIA ne donne de formule. [Nachweis:Le] suit la SN "
+            "EN 1992-4, de seconde main"),
+    "Zum näheren Rand; die Rechnung nimmt ihn auf beiden Seiten an":
+        "Jusqu’[Rand:au] le plus proche ; [Nachweis:le] le suppose des deux côtés",
 }

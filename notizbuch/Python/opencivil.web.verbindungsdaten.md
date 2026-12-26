@@ -1,5 +1,5 @@
 ---
-erzeugt: c8dd66a9677f
+erzeugt: ef46df0ad34c
 art: modul
 tags: [modul]
 ---
@@ -95,6 +95,7 @@ die Hilfe.
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.stahlprofile.winkel]]
 - [[opencivil.verbindungen.arten]]
+- [[opencivil.verbindungen.arten.ankerplatte]]
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
@@ -133,6 +134,7 @@ die Hilfe.
 - [[opencivil.verbindungen.holzfuss]]
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.formteil]]
+- [[opencivil.verbindungen.mittel.kopfbolzen]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.mittel.schraube]]

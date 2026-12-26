@@ -1134,6 +1134,8 @@ Würfelfestigkeit, das gäbe umgerechnet 9.5 statt 8.9. Es gilt A, kleiner und n
 | Zug und Schub | Stahl: Quadrate, Summe ≤ 1; Beton: Hochzahl 1.5; mit Bewehrung nur für eines von beiden: 2/3 | Gl. 7.54, 7.55 |
 | Beton | γ_Mc = γ_c = 1.5 | Tab. 4.1 |
 
+Reisst eine Kante, zählt nur die Reihe, die ihr am nächsten ist, und sie bekommt die
+ganze Querkraft (nach einem Aufsatz von 2026, der 6.2.2.2 und 7.2.2.5 nennt).
 Rückhängebewehrung zählt nur bis 0.75·h_ef neben dem Bolzen (Hilti, Webinar 2021; auch B).
 Nicht gelesen: das Spalten.
 
@@ -1183,6 +1185,7 @@ Feldern der SIA 262; deren Beiwerte gelten.
 ### Links
 
 - https://www.ideastatica.com/de/support-center/support-center-knowledge-base/check-of-anchors-according-to-eurocode
+- https://www.preprints.org/manuscript/202609.2638
 - https://elib.uni-stuttgart.de/server/api/core/bitstreams/1b493672-9f4c-4b03-aee3-c6194e3c1be3/content
 - https://www.hilti.ch/content/dam/documents/pdf/e3/2021_05_18_Zusatzbewehrung%20für%20Zug_Interkation_DE_PDF.pdf
 - https://orbi.uliege.be/bitstream/2268/126293/1/Paper_Weynand_et_al.pdf

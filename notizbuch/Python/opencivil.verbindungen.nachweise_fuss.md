@@ -1,5 +1,5 @@
 ---
-erzeugt: e5527a286cf1
+erzeugt: 47351c841083
 art: modul
 tags: [modul]
 ---
@@ -155,6 +155,7 @@ Das Moment als Kräftepaar in den Nähten der Flansche, V in denen des Stegs.
 
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.nachweise_ankerplatte]]
 - [[opencivil.verbindungen.nachweise_einspannung]]
 
 ## Formeln aus diesem Modul

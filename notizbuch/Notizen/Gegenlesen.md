@@ -442,6 +442,11 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       im Lexikon der Widerstand ist; «Fuge» joint, joint,
       giunto; «Zulassung» approval, agrément, omologazione
 
+- [ ] Fürs Gegenlesen, aus der Ankerplatte: «Ankerplatte» anchor plate, plaque
+      d’ancrage, piastra d’ancoraggio; «Kopfbolzen» headed stud, goujon à tête, piolo
+      con testa; «Ausbruch» breakout, arrachement, distacco; «ausgenützt» utilised,
+      utilisé, sfruttato; zwei Reihen it due serie
+
 - [ ] Fürs Gegenlesen, aus dem ausgeklinkten Auflager: «Nase» en nib, fr nez, it dente;
       «ausgeklinktes Auflager» dapped end, about entaillé, estremità a dente;
       «Aufhängung» hangers, suspension, sospensione; «Aufhängebewehrung» hanger

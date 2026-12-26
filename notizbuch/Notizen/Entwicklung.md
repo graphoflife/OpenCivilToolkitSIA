@@ -7,6 +7,28 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen, neunter Teil d) – Ankerplatte
+
+Neu unter «Stahl–Beton»: eine Platte mit Kopfbolzen in der Wand, daran ein Blech.
+Beispiel: Platte 260 × 200 × 20 mit 2 × 2 Bolzen 22 × 150, C30/37, V = 80 kN in 60 mm
+Abstand und N = 20 kN. Die oberen Bolzen ziehen mit 36 kN; der Kegel hält 69 kN, also
+1.95. Auf Schub sind es 2.39, beides zusammen 1.35: das ist massgebend, nicht der
+Stahl mit 4.1. Mit einer Kante 200 mm unter den Bolzen reicht es nicht mehr.
+
+Warum so gebaut:
+
+- **Der Beton nach SN EN 1992-4, aus zweiter Hand.** Ohne ihn wäre die Ankerplatte
+  leer: gerade der Beton bestimmt. Jede dieser Formeln trägt in ihrer Normstelle den
+  Zusatz «aus zweiter Hand», und die Herleitung sagt es noch einmal als Annahme.
+- **Das Gleichgewicht steht einmal,** beim Druck unter der Platte; die anderen
+  Nachweise nehmen den Zug von dort. Fünfmal dieselben vier Zeilen las niemand.
+- **Zug und Schub zusammen** geben einen Anteil an der Last, nicht die Summe der
+  Potenzen: sonst sagte der Erfüllungsgrad zu viel.
+- **Blech und Naht** sind die Nachweise des Fahnenblechs, unverändert.
+- **Datenfassung 45:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen, neunter Teil c) – ausgeklinktes Auflager
 
 Neu unter «Beton–Beton»: ein Träger, der mit einer Nase aufliegt. Beispiel: Träger

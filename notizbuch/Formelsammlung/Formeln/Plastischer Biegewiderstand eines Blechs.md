@@ -1,5 +1,5 @@
 ---
-erzeugt: d78c6237bbe9
+erzeugt: 4d89951f4253
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 5.1.1.2; 5.1.3.1"
@@ -31,11 +31,13 @@ $$
 
 ## Im Code
 
+- [[opencivil.verbindungen.nachweise_ankerplatte#Ankerplattenbiegung.an_der_platte|Ankerplattenbiegung.an_der_platte]]
 - [[opencivil.verbindungen.nachweise_einspannung#Plattenbiegung.fall|Plattenbiegung.fall]]
 
 ## Themen
 
 - [[Biegung der Fussplatte]]
+- [[Biegung der Ankerplatte]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

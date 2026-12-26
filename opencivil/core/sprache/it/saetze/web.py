@@ -681,4 +681,10 @@ SAETZE: Dict[str, str] = {
         (
             "Di fianco, la linea mostra come [Auflagerkraft:il] sale alle [Bügel:pl]. Queste hanno"
             " in totale {A}, [Zugband:il] del dente {B}. Le altre [Bügel:pl] non sono disegnate."),
+    (
+        "Im Schnitt zeigt die Linie, wo die Querkraft angreift. Die Bolzen halten {h} tief, und "
+        "der Beton bricht mit ihnen bis {c} daneben aus."):
+        (
+            "[Schnitt:Nel] la linea mostra dove agisce [Querkraft:il]. I pioli tengono a {h} di "
+            "profondità, e [Beton:il] si stacca con loro fino a {c} di lato."),
 }

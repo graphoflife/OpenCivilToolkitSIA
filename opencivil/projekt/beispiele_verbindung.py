@@ -34,8 +34,8 @@ def verbindungen(p: Projekt) -> None:
     (:func:`_versaetze`), die schrägen Schrauben (:func:`_vollgewinde`), die
     genagelten Lochbleche (:func:`_lochbleche`), die Stützenfüsse
     (:func:`_stuetzenfuesse`), die eingespannten (:func:`_einspannungen`), die
-    Träger auf Beton (:func:`_stahlauflager`), die Konsolen (:func:`_konsolen`) und die
-    ausgeklinkten Auflager (:func:`_betonauflager`).
+    Träger auf Beton (:func:`_stahlauflager`), die Konsolen (:func:`_konsolen`), die
+    ausgeklinkten Auflager (:func:`_betonauflager`) und die Ankerplatten (:func:`_ankerplatten`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -93,6 +93,7 @@ def verbindungen(p: Projekt) -> None:
     _fugen(p)
     _konsolen(p)
     _betonauflager(p)
+    _ankerplatten(p)
 
 
 def _stirnplatten(p: Projekt) -> None:
@@ -672,3 +673,28 @@ def _betonauflager(p: Projekt) -> None:
         "l_K": 500.0, "a_c": 400.0}).kombination(T("Volle Last"), V=120.0)
     p.verbindung(T("Zugband endet in den Bügeln"), art="betonauflager", betonauflager={
         "l_S": 200.0}).kombination(T("Volle Last"), V=100.0)
+
+
+def _ankerplatten(p: Projekt) -> None:
+    """
+    Eine grosse mit drei Bolzen nebeneinander, unter allem, was vorkommt. Eine in einer schmalen
+    Stütze, wo die Kanten zu nahe sind. Eine mit Köpfen dicht am Rand. Eine, unter der der
+    Druck keinen Platz hat. Und eine, deren Bolzen durch die Wand reichen.
+    """
+    gross = p.verbindung(T("Grosse Ankerplatte"), art="ankerplatte", ankerplatte={
+        "h_B": 360.0, "t_B": 15.0, "a": 6.0, "h_P": 420.0, "b_P": 320.0, "t_P": 30.0, "n": 3, "g": 110.0, "p": 300.0,
+        "h_D": 200.0, "d_W": 300.0, "zustand": "ungerissen"})
+    gross.kombination(T("Volle Last"), V=130.0, N=40.0)
+    gross.kombination(T("Nur Zug"), V=0.0, N=120.0)
+    gross.kombination(T("Viel Zug"), V=20.0, N=120.0)
+    gross.kombination(T("Druck"), V=60.0, N=-200.0)
+    gross.kombination(T("Nach oben"), V=-60.0)
+    p.verbindung(T("Ankerplatte in der Stütze"), art="ankerplatte", ankerplatte={
+        "c_s": 90.0, "c_u": 400.0, "d_W": 300.0, "d_B": 16.0, "d_K": 32.0, "k_K": 8.0, "h_D": 100.0}).kombination(
+        T("Volle Last"), V=60.0, N=15.0)
+    p.verbindung(T("Köpfe am Rand"), art="ankerplatte", ankerplatte={
+        "c_s": 60.0}).kombination(T("Volle Last"), V=40.0, N=10.0)
+    p.verbindung(T("Zu weit vor der Platte"), art="ankerplatte", ankerplatte={
+        "e": 500.0, "t_P": 10.0}).kombination(T("Volle Last"), V=150.0)
+    p.verbindung(T("Bolzen durch die Wand"), art="ankerplatte", ankerplatte={
+        "d_W": 160.0}).kombination(T("Volle Last"), V=40.0)

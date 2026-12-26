@@ -210,4 +210,9 @@ SAETZE: Dict[str, str] = {
     "Wie die Stäbe an der Stirne des Trägers enden":
         "How the bars end at the end face of the [Träger:sg]",
     "Wie die Stäbe vorn in der Nase enden": "How the bars end at the front of the nib",
+    "Der Beton um die Bolzen": "The [Beton:sg] around the studs",
+    "Der Stahl des Blechs und der Ankerplatte":
+        "The steel of the [Blech:sg] and of the [Ankerplatte:sg]",
+    "Ob ein Riss durch die Bolzen gehen kann": "Whether a [Riss:sg] can run through the studs",
+    "Zustand des Betons": "Condition of the [Beton:sg]",
 }

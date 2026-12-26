@@ -1,5 +1,5 @@
 ---
-erzeugt: b8eee42e5903
+erzeugt: 417799b01302
 art: modul
 tags: [modul]
 ---
@@ -19,6 +19,7 @@ Baustein, nie die Art.
 
 ## Module
 
+- [[opencivil.verbindungen.ankerplatte]] – woraus eine Ankerplatte für ihre Nachweise besteht.
 - [[opencivil.verbindungen.arten]] – je Art einer Verbindung ein Modul.
 - [[opencivil.verbindungen.auflager]] – woraus das Auflager eines Stahlträgers auf Beton für seine Nachweise besteht.
 - [[opencivil.verbindungen.bausteine]] – woraus eine Verbindung für ihre Nachweise besteht.
@@ -33,6 +34,7 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.knoten]] – woraus ein geschweisster Rahmenknoten für seine Nachweise besteht.
 - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
 - [[opencivil.verbindungen.nachweise]] – die Nachweise einer Verbindung im Stahlbau (SIA 263:2013).
+- [[opencivil.verbindungen.nachweise_ankerplatte]] – die Nachweise an einer Ankerplatte im Beton.
 - [[opencivil.verbindungen.nachweise_auflager]] – die Nachweise am Auflager eines Stahlträgers auf Beton.
 - [[opencivil.verbindungen.nachweise_ausklinkung]] – die Nachweise eines ausgeklinkten Trägerendes aus Beton.
 - [[opencivil.verbindungen.nachweise_druck]] – die Nachweise, wo Holz auf Holz drückt (SIA 265:2012).

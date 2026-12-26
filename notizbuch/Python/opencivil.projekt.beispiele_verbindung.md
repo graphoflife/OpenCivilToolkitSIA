@@ -1,5 +1,5 @@
 ---
-erzeugt: 67be317f4693
+erzeugt: 6d4cbb7c4be4
 art: modul
 tags: [modul]
 ---
@@ -40,8 +40,8 @@ Laschenstösse ([[opencivil.projekt.beispiele_verbindung#_laschenstoesse|_lasche
 ([[opencivil.projekt.beispiele_verbindung#_versaetze|_versaetze]]), die schrägen Schrauben ([[opencivil.projekt.beispiele_verbindung#_vollgewinde|_vollgewinde]]), die
 genagelten Lochbleche ([[opencivil.projekt.beispiele_verbindung#_lochbleche|_lochbleche]]), die Stützenfüsse
 ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]), die eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]), die
-Träger auf Beton ([[opencivil.projekt.beispiele_verbindung#_stahlauflager|_stahlauflager]]), die Konsolen ([[opencivil.projekt.beispiele_verbindung#_konsolen|_konsolen]]) und die
-ausgeklinkten Auflager ([[opencivil.projekt.beispiele_verbindung#_betonauflager|_betonauflager]]).
+Träger auf Beton ([[opencivil.projekt.beispiele_verbindung#_stahlauflager|_stahlauflager]]), die Konsolen ([[opencivil.projekt.beispiele_verbindung#_konsolen|_konsolen]]), die
+ausgeklinkten Auflager ([[opencivil.projekt.beispiele_verbindung#_betonauflager|_betonauflager]]) und die Ankerplatten ([[opencivil.projekt.beispiele_verbindung#_ankerplatten|_ankerplatten]]).
 
 ### _stirnplatten
 
@@ -310,6 +310,16 @@ def _betonauflager(p: Projekt) -> None
 
 Ein hoher Träger, den der Wind auch anhebt; seine geraden Stäbe reichen unten nicht. Einer, an dem alles
 zu schwach ist. Eine Nase, die für ihre Strebe zu lang ist. Und eine, deren Zugband schon in den Bügeln endet.
+
+### _ankerplatten
+
+```python
+def _ankerplatten(p: Projekt) -> None
+```
+
+Eine grosse mit drei Bolzen nebeneinander, unter allem, was vorkommt. Eine in einer schmalen
+Stütze, wo die Kanten zu nahe sind. Eine mit Köpfen dicht am Rand. Eine, unter der der
+Druck keinen Platz hat. Und eine, deren Bolzen durch die Wand reichen.
 
 
 ## Braucht

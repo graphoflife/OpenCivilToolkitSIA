@@ -4774,4 +4774,278 @@ SAETZE: Dict[str, str] = {
         (
             "Il distacco del [Beton:sg] oltre [Lagerplatte:il], [Lager:il] stesso e una forza "
             "perpendicolare [Träger:al]."),
+    "Abstand der Bolzen nebeneinander": "Distanza tra i pioli affiancati",
+    "Abstand der Querkraft": "Distanza [Querkraft:del]",
+    "Abstand der Querkraft von der Platte": "Distanza tra [Querkraft:il] e [Ankerplatte:il]",
+    "Alle Bolzen teilen sich die Querkraft gleich; Reibung zählt nicht.":
+        "Tutti i pioli si dividono in parti uguali [Querkraft:il]; l’attrito non conta.",
+    "Am Blech, auf der Seite, auf der die Bolzen mehr ziehen.":
+        "Presso [Blech:il], dal lato dove i pioli tirano di più.",
+    "Am Ende des Blechs, auf der gedrückten Seite.":
+        "All’estremità [Blech:del], dal lato compresso.",
+    "am Kopf eines Bolzens": "alla testa di un piolo",
+    "Ansicht von vorn": "Prospetto frontale",
+    (
+        "Auf der einen Seite ziehen die Bolzen, auf der anderen drückt die Platte am Ende des "
+        "Blechs mit f_cd auf den Beton."):
+        (
+            "Da un lato i pioli tirano; dall’altro [Ankerplatte:il] preme [Beton:sul] con f_cd "
+            "all’estremità [Blech:del]."),
+    "Ausbruch des Betons": "Distacco [Beton:del]",
+    "Ausbruch nach hinten": "Distacco verso il retro",
+    "Aus dem Datenblatt": "Dalla scheda tecnica",
+    "Beides zusammen gegen eins": "Entrambi insieme contro uno",
+    "Beide zusammen, als Teil der Last, die der Beton trägt":
+        "Entrambi insieme, come parte [Last:del] che [Beton:il] sopporta",
+    "Beiwert für die Richtung von V zur Kante":
+        "Coefficiente per la direzione di V rispetto [Rand:al]",
+    "Beiwert für dünnen Beton": "Coefficiente per [Beton:un] sottile",
+    "Beiwert für einen nahen Rand": "Coefficiente per [Rand:un] vicino",
+    "Beiwert für einen zweiten nahen Rand": "Coefficiente per un secondo [Rand:sg] vicino",
+    "Beiwert für kurze Bolzen in dichter Bewehrung":
+        "Coefficiente per pioli corti in [Bewehrung:un] fitta",
+    "Beiwert, weil eine Reihe mehr zieht als die andere":
+        "Coefficiente, perché una fila tira più dell’altra",
+    "Beton auf Schub": "[Beton:Sg] [Schub:al]",
+    "Beton auf Zug": "[Beton:Sg] a trazione",
+    "Beton auf Zug und Schub": "[Beton:Sg] a trazione e [Schub:al]",
+    "Beton um die Platte": "[Beton:Sg] attorno [Ankerplatte:al]",
+    "Biegung der Ankerplatte": "[Biegung:Sg] [Ankerplatte:del]",
+    "Bis der Beton mit den Bolzen ausbricht": "Finché [Beton:il] si stacca con i pioli",
+    "Bis der Kopf durch den Beton zieht": "Finché la testa si sfila attraverso [Beton:il]",
+    "Bis die Bolzen den Beton nach hinten ausbrechen":
+        "Finché i pioli staccano [Beton:il] verso il retro",
+    "Bis die Kante des Betons ausbricht": "Finché [Rand:il] [Beton:del] si stacca",
+    "Bis dorthin, wo sie angreift, etwa bis zu den Schrauben":
+        "Fin dove agisce, per esempio fino [Schraube:ai]",
+    "Bolzen nebeneinander": "Pioli affiancati",
+    "Breite, auf der die Platte den Zug der Bolzen zum Blech trägt":
+        "Larghezza sulla quale [Ankerplatte:il] porta la trazione dei pioli [Blech:al]",
+    "Breite der Ankerplatte": "Larghezza [Ankerplatte:del]",
+    "Breite des Streifens, der drückt": "Larghezza della striscia che preme",
+    "bündig mit der Oberfläche des Betons, einbetoniert":
+        "a filo della superficie [Beton:del], annegata nel getto",
+    "Das Blech ist höher als die Ankerplatte: h_P muss mindestens {ab:.0f} mm sein.":
+        "[Blech:Il] è più alta [Ankerplatte:del]: h_P deve essere almeno {ab:.0f} mm.",
+    (
+        "Das Spalten des Betons. Bügel dicht neben den Bolzen helfen gegen alles, was ausbricht; "
+        "sie zählen hier nicht."):
+        (
+            "Lo spacco [Beton:del]. Delle [Bügel:pl] vicinissime ai pioli aiutano contro tutto ciò"
+            " che si stacca; qui non contano."),
+    "Der Anschluss am Blech selbst, etwa seine Schrauben: das sagt ein Fahnenblech.":
+        (
+            "Il collegamento [Blech:al] stessa, per esempio i suoi [Schraube:pl]: lo dice "
+            "[Fahnenblech:un]."),
+    "Der Ausbruch der Kante vor einem Bolzen allein, in N und mm":
+        "Il distacco [Rand:del] davanti a un solo piolo, in N e mm",
+    "Der Beton um die Bolzen bleibt ungerissen.":
+        "[Beton:Il] attorno ai pioli resta non fessurato.",
+    "Der Druck hat unter der Platte keinen Platz: sie muss höher oder dicker sein.":
+        "La compressione non ha posto sotto [Ankerplatte:il]: deve essere più alta o più spessa.",
+    "Der Druck in ihm": "La compressione in essa",
+    "Der Kegel eines Bolzens allein, in N und mm": "Il cono di un solo piolo, in N e mm",
+    "Der Kopf ist nicht breiter als der Schaft: d_K muss mehr als {ab:.0f} mm sein.":
+        "La testa non è più larga del gambo: d_K deve superare {ab:.0f} mm.",
+    "Der Zug im Beton ist nicht geprüft: ein Rand ist zu nahe.":
+        "La trazione [Beton:nel] non è verificata: [Rand:un] è troppo vicino.",
+    "Dicke der Ankerplatte": "Spessore [Ankerplatte:del]",
+    "Dicke des Betons": "Spessore [Beton:del]",
+    "Dicke des Betons hinter der Platte": "Spessore [Beton:del] dietro [Ankerplatte:il]",
+    (
+        "Die Bolzen liegen neben dem Ende des Blechs, dort hält die Platte sie nicht: h_B muss "
+        "mehr als {ab:.0f} mm sein."):
+        (
+            "I pioli sono oltre l’estremità [Blech:del], dove [Ankerplatte:il] non li tiene: h_B "
+            "deve superare {ab:.0f} mm."),
+    "Die Bolzen reichen durch den Beton: d_W muss mehr als {ab:.0f} mm sein.":
+        "I pioli attraversano [Beton:il]: d_W deve superare {ab:.0f} mm.",
+    "Die Bolzen sind zu kurz: h muss mindestens {ab:.0f} mm sein ({stelle}).":
+        "I pioli sono troppo corti: h deve essere almeno {ab:.0f} mm ({stelle}).",
+    "Die Bolzen sitzen hinter dem Blech: g muss grösser sein.":
+        "I pioli stanno dietro [Blech:il]: g deve essere più grande.",
+    "Die Bolzen stehen dicht: {zeichen} soll mindestens {ab:.0f} mm sein ({stelle}).":
+        "I pioli sono fitti: {zeichen} dovrebbe essere almeno {ab:.0f} mm ({stelle}).",
+    "Die Bolzen stehen seitlich über die Platte vor: b_P muss mindestens {ab:.0f} mm sein.":
+        "I pioli sporgono di lato [Ankerplatte:dal]: b_P deve essere almeno {ab:.0f} mm.",
+    "Die Fläche aller zusammen, bis zu den Rändern des Betons":
+        "L’area di tutti insieme, fino [Rand:ai] [Beton:del]",
+    "Die Köpfe stossen aneinander: g und p müssen mehr als {ab:.0f} mm sein.":
+        "Le teste si toccano: g e p devono superare {ab:.0f} mm.",
+    "Die Platte drückt: die Bolzen ziehen nicht.": "[Ankerplatte:Il] preme: i pioli non tirano.",
+    "Die Platte drückt mit der ganzen Normalkraft":
+        "[Ankerplatte:Il] preme con l’intero [Normalkraft:sg]",
+    "die Querkraft längs der Platte, nach unten positiv":
+        "[Querkraft:il] lungo [Ankerplatte:il], positiva verso il basso",
+    "Die Streckgrenze der Bolzen ist grösser als ihre Zugfestigkeit.":
+        "[Fliessgrenze:Il] dei pioli è maggiore della loro [Zugfestigkeit:sg].",
+    "Die Wand oder Stütze: wie sie V, N und das Moment weiterträgt, und ihre Bewehrung.":
+        "[Wand:Il] o [Stütze:il]: come trasmette V, N e [Moment:il], e la sua [Bewehrung:sg].",
+    "Dorthin drückt eine Querkraft nach unten": "È là che spinge [Querkraft:un] verso il basso",
+    "Druck unter der Ankerplatte": "Compressione sotto [Ankerplatte:il]",
+    "Durch die Bolzen kann ein Riss im Beton gehen.":
+        "[Riss:Un] [Beton:nel] può passare per i pioli.",
+    "Durchmesser des Kopfs": "Diametro della testa",
+    "Durchmesser und Höhe aus dem Datenblatt": "diametro e altezza dalla scheda tecnica",
+    "Eine Kraft quer zum Blech und ein Moment aus dem Träger.":
+        "Una forza perpendicolare [Blech:al] e [Moment:un] [Träger:dal].",
+    (
+        "Eine Platte mit Kopfbolzen, bündig in die Wand einbetoniert, daran ein geschweisstes "
+        "Blech: für Querkraft und Zug"):
+        (
+            "[Ankerplatte:Un] con pioli con testa, annegata a filo [Wand:nel], con [Blech:un] "
+            "saldata sopra: per [Querkraft:il] e la trazione"),
+    (
+        "Ein Rand ist näher als die halbe Tiefe der Bolzen: ihre Köpfe können den Beton dort zur "
+        "Seite sprengen ({stelle}), und das ist hier nicht geprüft."):
+        (
+            "[Rand:Un] è più vicino di metà della profondità dei pioli: lì le loro teste possono "
+            "far scoppiare [Beton:il] di lato ({stelle}), e qui questo non è verificato."),
+    (
+        "ein Riss durch die Bolzen nimmt dem Beton rund ein Drittel. Ungerissen gilt nur, wo er "
+        "immer gedrückt ist"):
+        (
+            "[Riss:un] attraverso i pioli toglie circa un terzo [Beton:al]. Non fessurato vale "
+            "solo dove è sempre compresso"),
+    "Etwa die Dicke der Wand": "Per esempio lo spessore [Wand:del]",
+    (
+        "für den Beton nennt keine Norm des SIA eine Formel. Gerechnet ist nach der SN EN 1992-4, "
+        "aus zweiter Hand"):
+        (
+            "per [Beton:il] nessuna [Norm:sg] SIA dà una formula. Si segue la SN EN 1992-4, di "
+            "seconda mano"),
+    "Gerissen": "Fessurato",
+    "Hochzahl zum Durchmesser": "Esponente del diametro",
+    "Hochzahl zur Länge": "Esponente della lunghezza",
+    "Höhe der Ankerplatte": "Altezza [Ankerplatte:del]",
+    "Höhe des Blechs, längs der Platte": "Altezza [Blech:del], lungo [Ankerplatte:il]",
+    "Höhe des Kopfs": "Altezza della testa",
+    "Im Schaft eines Bolzens.": "Nel gambo di un piolo.",
+    "Im Zweifel: der Beton kann dort, wo die Bolzen sitzen, einen Riss haben":
+        "Nel dubbio: [Beton:il] può avere [Riss:un] dove stanno i pioli",
+    "je Kombination die Bemessungswerte am Blech":
+        "per ogni combinazione, [Bemessungswert:i] [Blech:sul]",
+    "Je mit dem Knappsten aus den zwei Nachweisen davor.":
+        "Ciascuno con il caso più critico delle due [Nachweis:pl] precedenti.",
+    "je weiter vor der Platte sie angreift, desto mehr ziehen die oberen Bolzen":
+        "più agisce lontano davanti [Ankerplatte:al], più tirano i pioli in alto",
+    "Kante, zu der die Querkraft drückt": "[Rand:sg] verso il quale spinge [Querkraft:il]",
+    "Kopf ⌀": "Testa ⌀",
+    "Kopfbolzen": "Pioli con testa",
+    "Kopfhöhe": "Altezza della testa",
+    "Kraft je Bolzen gegen Widerstand": "Forza per piolo contro [Widerstand:sg]",
+    "Mindestens 350 N/mm² ist üblich": "Almeno 350 N/mm² è usuale",
+    "Mindestens 450 N/mm² ist üblich": "Almeno 450 N/mm² è usuale",
+    "Moment in der Platte am Blech, aus den Bolzen einer Seite":
+        "[Moment:Sg] [Ankerplatte:nel] presso [Blech:il], dai pioli di un lato",
+    "Nur, wo der Beton in jedem Zustand gedrückt bleibt":
+        "Solo dove [Beton:il] resta compresso in ogni stato",
+    "Oben und unten je eine Reihe": "Una fila in alto e una in basso",
+    "Ohne Querkraft zählt nur der Zug.": "Senza [Querkraft:sg] conta solo la trazione.",
+    "Querschnitt eines Bolzens": "[Querschnitt:Sg] di un piolo",
+    "Rand oben": "[Rand:Sg] in alto",
+    "Rand unten": "[Rand:Sg] in basso",
+    "Schaft ⌀": "Gambo ⌀",
+    "Schnitt längs des Blechs": "[Schnitt:Sg] lungo [Blech:il]",
+    "Schub im Beton, ausgenützt": "[Schub:Sg] [Beton:nel], sfruttato",
+    "Schub je Bolzen, auf alle verteilt": "[Schub:Sg] per piolo, distribuito su tutti",
+    "Seine Fläche an der Oberfläche": "La sua area in superficie",
+    "Seine Fläche in der Kante, bis zu den Rändern des Betons":
+        "La sua area [Rand:al], fino alle estremità [Beton:del]",
+    "seitliche Kante": "[Rand:sg] laterale",
+    (
+        "sie bringt den Zug der Bolzen zum Blech und drückt an dessen Ende auf den Beton: beides "
+        "will eine dicke Platte"):
+        (
+            "porta la trazione dei pioli [Blech:al] e preme [Beton:sul] alla sua estremità: "
+            "entrambe le cose chiedono [Ankerplatte:un] spessa"),
+    "Sie ist weiter weg als 10 · h_ef und 60 · d und zählt nicht ({stelle}).":
+        "È più lontano di 10 · h_ef e 60 · d e non conta ({stelle}).",
+    "So hoch darf der gedrückte Streifen sein, um die Last herum":
+        "Altezza che può avere la striscia compressa, attorno [Last:al]",
+    "So hoch darf er höchstens sein: bis zur Mitte der Platte":
+        "Altezza massima: fino a metà [Ankerplatte:del]",
+    "So weit neben dem Blech drückt die Platte noch, elastisch":
+        "Fin dove [Ankerplatte:il] preme ancora accanto [Blech:al], elasticamente",
+    "Stahl der Kopfbolzen": "Acciaio dei pioli con testa",
+    "Streckgrenze der Bolzen": "[Fliessgrenze:Sg] dei pioli",
+    "Tiefe der Bolzen, bis unter den Kopf": "Profondità dei pioli, fin sotto la testa",
+    "Ungerissen": "Non fessurato",
+    "Unter der Platte drückt nichts.": "Niente preme sotto [Ankerplatte:il].",
+    "V greift neben der Platte an und dreht an ihr":
+        "V agisce accanto [Ankerplatte:al] e la fa ruotare",
+    "Von den äussersten Bolzen zum seitlichen Rand des Betons":
+        "Dai pioli più esterni [Rand:al] laterale [Beton:del]",
+    "Von den gezogenen Bolzen bis zum äusseren Ende des Drucks":
+        "Dai pioli tesi fino alla fine della compressione, verso l’esterno",
+    "Von den oberen Bolzen zum oberen Rand des Betons":
+        "Dai pioli in alto [Rand:al] superiore [Beton:del]",
+    "Von den unteren Bolzen zum unteren Rand des Betons":
+        "Dai pioli in basso [Rand:al] inferiore [Beton:del]",
+    "Von der Achse der Bolzen; wo es keinen gibt, eine grosse Zahl":
+        "[Achse:Dal] dei pioli; dove non c’è, un numero grande",
+    "Von der Mitte der Platte bis zum äusseren Ende des Drucks":
+        "Dalla metà [Ankerplatte:del] fino alla fine della compressione, verso l’esterno",
+    "vor einem Bolzen": "davanti a un piolo",
+    (
+        "Was der Beton auf Zug und an seinen Kanten hält, folgt der SN EN 1992-4 aus zweiter Hand:"
+        " die Norm selbst lag nicht vor."):
+        (
+            "Ciò che [Beton:il] tiene a trazione e ai suoi [Rand:pl] segue la SN EN 1992-4 di "
+            "seconda mano: [Norm:il] stessa non era disponibile."),
+    "Was der Beton dort trägt": "Quanto [Beton:il] vi sopporta",
+    "Was der Beton vor einem Bolzen auf Schub trägt":
+        "Quanto [Beton:il] davanti a un piolo sopporta [Schub:al]",
+    "Was der Schaft auf Schub trägt": "Quanto il gambo sopporta [Schub:al]",
+    "Was der Schaft auf Zug trägt": "Quanto il gambo sopporta a trazione",
+    "Widerstandsbeiwert des Bolzens auf Zug": "[Widerstandsbeiwert:Sg] del piolo a trazione",
+    "Wie hoch der gedrückte Streifen ist": "Altezza della striscia compressa",
+    "Womit der Kopf auf den Beton drückt": "Area con cui la testa preme [Beton:sul]",
+    "Zug der einen Reihe": "Trazione della sola fila tesa",
+    "Zug der einen Reihe, wie unter «{nachweis}»": "Trazione della fila, come sotto «{nachweis}»",
+    "Zug der stärker gezogenen Reihe: unter der Platte drückt nichts":
+        "Trazione della fila più tesa: niente preme sotto [Ankerplatte:il]",
+    "Zug im Beton, ausgenützt": "Trazione [Beton:nel], sfruttata",
+    "Zug je Bolzen": "Trazione per piolo",
+    "Zug und Schub zusammen, quadratisch": "Trazione e [Schub:sg] insieme, al quadrato",
+    "Zug von der Wand weg positiv, auf der Höhe der Mitte der Platte":
+        "trazione in allontanamento [Wand:dal] positiva, a metà altezza [Ankerplatte:del]",
+    (
+        "Eine Platte {h:.0f} × {b:.0f} × {t:.0f} mm mit zwei Reihen zu {n} Kopfbolzen ⌀{d:.0f}, "
+        "daran ein Blech von {h_B:.0f} × {t_B:.0f} mm. V wirkt {e:.0f} mm vor der Platte, nach "
+        "unten positiv; N zieht auf der Höhe ihrer Mitte."):
+        (
+            "[Ankerplatte:Un] di {h:.0f} × {b:.0f} × {t:.0f} mm con due serie di {n} pioli con "
+            "testa ⌀{d:.0f}, e su di essa [Blech:un] di {h_B:.0f} × {t_B:.0f} mm. V agisce a "
+            "{e:.0f} mm davanti [Ankerplatte:al], positivo verso il basso; N tira a metà altezza."),
+    "Zum näheren Rand; die Rechnung nimmt ihn auf beiden Seiten an":
+        "[Rand:Al] più vicino; [Nachweis:il] lo suppone su entrambi i lati",
+    "Abstand der zwei Reihen": "Distanza tra le due serie",
+    "Die Schweissung der Bolzen auf der Platte.":
+        "Il modo in cui i pioli sono saldati [Ankerplatte:sul].",
+    "Kopfbolzen nebeneinander, in jeder der zwei Reihen":
+        "Pioli con testa affiancati, in ognuna delle due serie",
+    "mit Kopf, auf die Rückseite geschweisst: zwei Reihen, in jeder gleich viele":
+        "con testa, saldati sul retro: due serie, lo stesso numero in ognuna",
+    (
+        "nahe an einer Kante bricht der Beton viel früher aus. Weit weg heisst: über zehnmal so "
+        "weit, wie die Bolzen tief sind"):
+        (
+            "vicino a [Rand:un] [Beton:il] si stacca molto prima. Lontano vuol dire: oltre il "
+            "decuplo della profondità dei pioli"),
+    (
+        "sie zählt am meisten: der Beton bricht als Kegel aus, und doppelt so tief trägt er fast "
+        "dreimal so viel"):
+        (
+            "conta più di tutto: [Beton:il] si stacca a cono, e a profondità doppia porta quasi il"
+            " triplo"),
+    (
+        "steht senkrecht auf der Platte, in ihrer Mitte. Daran hängt der Träger, etwa mit "
+        "Schrauben: die prüft ein Fahnenblech"):
+        (
+            "sta perpendicolare [Ankerplatte:sul], a metà. [Träger:Il] vi è appesa, per esempio "
+            "con [Schraube:pl]: li controlla [Fahnenblech:un]"),
+    "Zug beider Reihen zusammen": "Trazione delle due serie insieme",
+    "Länge der Bolzen mit Kopf, nach dem Schweissen":
+        "Lunghezza dei pioli con testa, dopo averli saldati",
 }

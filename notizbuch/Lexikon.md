@@ -1,5 +1,5 @@
 ---
-erzeugt: 39f725cd4a05
+erzeugt: 08e8eb92d34c
 art: lexikon
 tags: [lexikon]
 ---
@@ -17,13 +17,14 @@ heisst darum: unsicher – die Quellen sind sich nicht einig, der Begriff
 stand nur in den Auszügen einer Suche, oder er ist nicht nachgeschlagen,
 sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 
-306 Begriffe.
+307 Begriffe.
 
 | Deutsch | English | Français | Italiano |
 |---|---|---|---|
 | die Abrostung · die Abrostungen | corrosion loss · corrosion losses ? | la perte d’épaisseur par corrosion · les pertes d’épaisseur par corrosion ? | la perdita di spessore per corrosione · le perdite di spessore per corrosione ? |
 | die Achse · die Achsen | axis · axes ? | l’axe · les axes ? | l’asse · gli assi ? |
 | der Anker · die Anker | ground anchor · ground anchors ? | le tirant d’ancrage · les tirants d’ancrage ? | il tirante d’ancoraggio · i tiranti d’ancoraggio ? |
+| die Ankerplatte · die Ankerplatten | anchor plate · anchor plates ? | la plaque d’ancrage · les plaques d’ancrage ? | la piastra d’ancoraggio · le piastre d’ancoraggio ? |
 | die Ankerschraube · die Ankerschrauben | anchor bolt · anchor bolts ? | la tige d’ancrage · les tiges d’ancrage ? | il tirafondo · i tirafondi ? |
 | die Annahme · die Annahmen | assumption · assumptions ? | l’hypothèse · les hypothèses ? | l’ipotesi · le ipotesi ? |
 | die Anschlussbewehrung · die Anschlussbewehrungen | starter bar · starter bars ? | l’armature en attente · les armatures en attente ? | l’armatura di ripresa · le armature di ripresa ? |
@@ -339,6 +340,9 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - **Anker**, English: nur aus Auszügen einer Suche belegt
 - **Anker**, Français: nicht nachgeschlagen, aus dem Fachgebrauch
 - **Anker**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; oft kurz «tirante»
+- **Ankerplatte**, English: nicht nachgeschlagen; auch «embedded plate»
+- **Ankerplatte**, Français: nicht nachgeschlagen
+- **Ankerplatte**, Italiano: nicht nachgeschlagen
 - **Ankerschraube**, English: nicht nachgeschlagen, aus dem Fachgebrauch; auch «holding-down bolt»
 - **Ankerschraube**, Français: nicht nachgeschlagen, aus dem Fachgebrauch; auch «boulon d’ancrage»
 - **Ankerschraube**, Italiano: nicht nachgeschlagen, aus dem Fachgebrauch; auch «barra di ancoraggio», «bullone di ancoraggio»
@@ -1110,7 +1114,7 @@ sondern aus dem Fachgebrauch gewählt. Warum, steht unter der Tafel.
 - Fachgebrauch Geotecnica (it.); nicht online eingesehen: Wichte (it)
 - Fachgebrauch Hochbau (nicht online gelesen): First (en), First (fr), First (it), Giebel (en), Giebel (fr), Giebel (it), Schneefang (en), Schneefang (fr), Schneefang (it)
 - FOEN/llv.li (Suchergebnis «structure classes (I to III)»): Bauwerksklasse (en)
-- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Ausklinkung (en), Ausklinkung (fr), Ausklinkung (it), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Konsole (en), Konsole (fr), Konsole (it), Lagerplatte (en), Lagerplatte (fr), Lagerplatte (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rahmenknoten (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubfeld (en), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stegblech (en), Steife (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Stützenstoss (en), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Trägerstoss (en), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it), Zugband (en), Zugband (fr), Zugband (it)
+- gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen: Achse (en), Ankerplatte (en), Ankerplatte (fr), Ankerplatte (it), Ausklinkung (en), Ausklinkung (fr), Ausklinkung (it), Balken (en), Balken (fr), Balken (it), Bauteil (en), Blech (en), Ecke (en), Einspannung (en), Fahnenblech (en), Fahnenblech (fr), Fahnenblech (it), Feld (en), Fussplatte (en), Fussplatte (fr), Fussplatte (it), Gelenk (en), Kante (en), Kehlnaht (en), Kehlnaht (fr), Kehlnaht (it), Kern (en), Knagge (en), Knagge (fr), Knagge (it), Knoten (en), Knotenblech (en), Knotenblech (fr), Knotenblech (it), Konsole (en), Konsole (fr), Konsole (it), Lagerplatte (en), Lagerplatte (fr), Lagerplatte (it), Lochleibung (en), Lochleibung (fr), Lochleibung (it), Naht (en), Naht (fr), Naht (it), Öffnung (en), Plattenrand (en), Profil (en), Rahmen (en), Rahmenknoten (en), Rand (en), Rohr (en), Schraube (en), Schraube (fr), Schraube (it), Schraubenbild (en), Schraubenbild (fr), Schraubenbild (it), Schubfeld (en), Schubwand (en), Schwerachse (en), Schwerachse (fr), Schwerachse (it), Stab (en), Steg (en), Stegblech (en), Steife (en), Stirnplatte (en), Stirnplatte (fr), Stirnplatte (it), Stütze (en), Stützenfuss (en), Stützenfuss (fr), Stützenfuss (it), Stützenstoss (en), Systemlinie (en), Systemlinie (fr), Systemlinie (it), Träger (en), Träger (fr), Träger (it), Trägerstoss (en), Winkelprofil (en), Winkelprofil (fr), Winkelprofil (it), Zugband (en), Zugband (fr), Zugband (it)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990 1.5.1.1): Bauwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1990; SIA 260 en: Basis of structural design): Tragwerk (en)
 - gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen (EN 1992 5.6.4): Fachwerkmodell (en)

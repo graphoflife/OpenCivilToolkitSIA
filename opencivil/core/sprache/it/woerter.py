@@ -371,6 +371,10 @@ WOERTER: Dict[str, Wort] = {
         "tirante", "tiranti", "m",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
         unsicher="nicht nachgeschlagen"),
+    "Ankerplatte": Wort(
+        "piastra d’ancoraggio", "piastre d’ancoraggio", "f",
+        quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
+        unsicher="nicht nachgeschlagen"),
     "Lagerplatte": Wort(
         "piastra d’appoggio", "piastre d’appoggio", "f",
         quelle="gängige Fachsprache (Eurocode-Terminologie), keine Online-Quelle gelesen",
@@ -1520,6 +1524,7 @@ WOERTER: Dict[str, Wort] = {
 #: Die Wörter und Wendungen einer Normstelle
 #: (:mod:`opencivil.core.sprache.normstelle`), je nach dem deutschen.
 NORMSTELLE: Dict[str, str] = {
+    "aus zweiter Hand": "di seconda mano",
     "nach Vorgabe, nicht nachgeschlagen": "per impostazione, non verificato nella norma",
     "nach Vorgabe": "per impostazione",
     "die Grenzdehnung nach Vorgabe": "la deformazione limite per impostazione",

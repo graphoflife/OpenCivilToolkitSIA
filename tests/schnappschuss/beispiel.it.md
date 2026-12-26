@@ -1,6 +1,6 @@
 # Beispiel
 
-915 calcoli eseguiti, 1085 valori determinati.
+945 calcoli eseguiti, 1114 valori determinati.
 
 ## Sviluppo
 
@@ -15635,6 +15635,678 @@ $$
 \alpha_{lu,\text{GZT}} = \frac{l_u}{l_{b,h}} = \frac{195\,\mathrm{mm}}{160\,\mathrm{mm}} = 1.22 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+### Piastra d’ancoraggio: Trave alla parete
+
+**Altezza della lamiera, lungo la piastra d’ancoraggio**
+
+$$
+h_B = 220\,\mathrm{mm}
+$$
+
+**Spessore della lamiera**
+
+$$
+t_B = 12\,\mathrm{mm}
+$$
+
+**Distanza tra la forza di taglio e la piastra d’ancoraggio**
+
+$$
+e = 60\,\mathrm{mm}
+$$
+
+**Spessore della saldatura d’angolo, su ogni lato della lamiera**
+
+$$
+a = 5\,\mathrm{mm}
+$$
+
+**Resistenza alla trazione del metallo d’apporto** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Altezza della piastra d’ancoraggio**
+
+$$
+h_P = 260\,\mathrm{mm}
+$$
+
+**Larghezza della piastra d’ancoraggio**
+
+$$
+b_P = 200\,\mathrm{mm}
+$$
+
+**Spessore della piastra d’ancoraggio**
+
+$$
+t_P = 20\,\mathrm{mm}
+$$
+
+**Pioli con testa affiancati, in ognuna delle due serie**
+
+$$
+n = 2
+$$
+
+**Distanza tra i pioli affiancati**
+
+$$
+g = 120\,\mathrm{mm}
+$$
+
+**Distanza tra le due serie**
+
+$$
+p = 160\,\mathrm{mm}
+$$
+
+**Diametro del gambo**
+
+$$
+d = 22\,\mathrm{mm}
+$$
+
+**Lunghezza dei pioli con testa, dopo averli saldati**
+
+$$
+h = 150\,\mathrm{mm}
+$$
+
+**Diametro della testa**
+
+$$
+d_K = 35\,\mathrm{mm}
+$$
+
+**Altezza della testa**
+
+$$
+k = 10\,\mathrm{mm}
+$$
+
+**Resistenza alla trazione dei bulloni** *(SIA 263:2013, 3.4.3, tabella 3)*
+
+$$
+f_{u,B} = 450\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Limite di snervamento dei pioli** *(SIA 263:2013, 3.4.3, tabella 3)*
+
+$$
+f_{y,B} = 350\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Dai pioli in alto al bordo superiore del calcestruzzo**
+
+$$
+c_o = 1500\,\mathrm{mm}
+$$
+
+**Dai pioli in basso al bordo inferiore del calcestruzzo**
+
+$$
+c_u = 1500\,\mathrm{mm}
+$$
+
+**Dai pioli più esterni al bordo laterale del calcestruzzo**
+
+$$
+c_s = 1500\,\mathrm{mm}
+$$
+
+**Spessore del calcestruzzo dietro la piastra d’ancoraggio**
+
+$$
+d_W = 250\,\mathrm{mm}
+$$
+
+#### Forma
+
+Una piastra d’ancoraggio di 260 × 200 × 20 mm con due serie di 2 pioli con testa ⌀22, e su di essa una lamiera di 220 × 12 mm. V agisce a 60 mm davanti alla piastra d’ancoraggio, positivo verso il basso; N tira a metà altezza.
+
+**Fin dove la piastra d’ancoraggio preme ancora accanto alla lamiera, elasticamente** *(per impostazione)*
+
+$$
+c = t_P \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{cd}}} = 20\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}} = 47.5\,\mathrm{mm}
+$$
+
+**Larghezza della striscia che preme** *(per impostazione)*
+
+$$
+b_c = \min\left[b_P;\ t_B + 2 \cdot c\right] = \min\left[200\,\mathrm{mm};\ 12\,\mathrm{mm} + 2 \cdot 47.5\,\mathrm{mm}\right] = 107\,\mathrm{mm}
+$$
+
+**Dalla metà della piastra d’ancoraggio fino alla fine della compressione, verso l’esterno** *(per impostazione)*
+
+$$
+r_c = \min\left[\frac{h_P}{2};\ \frac{h_B}{2} + c\right] = \min\left[\frac{260\,\mathrm{mm}}{2};\ \frac{220\,\mathrm{mm}}{2} + 47.5\,\mathrm{mm}\right] = 130\,\mathrm{mm}
+$$
+
+**Larghezza sulla quale la piastra d’ancoraggio porta la trazione dei pioli alla lamiera** *(per impostazione)*
+
+$$
+\begin{aligned}
+  b_t &= \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\right] \\
+  &= \min\left[54\,\mathrm{mm};\ \frac{160\,\mathrm{mm}}{2}\right] + \min\left[54\,\mathrm{mm};\ \frac{220\,\mathrm{mm} - 160\,\mathrm{mm}}{2}\right] \\
+  &= 84\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Ipotesi:** Da un lato i pioli tirano; dall’altro la piastra d’ancoraggio preme sul calcestruzzo con f\_cd all’estremità della lamiera.
+
+> **Ipotesi:** Tutti i pioli si dividono in parti uguali la forza di taglio; l’attrito non conta.
+
+> **Ipotesi:** Una fessura nel calcestruzzo può passare per i pioli.
+
+> **Ipotesi:** Ciò che il calcestruzzo tiene a trazione e ai suoi bordi segue la SN EN 1992-4 di seconda mano: la norma stessa non era disponibile.
+
+#### Non verificato
+
+Il collegamento alla lamiera stessa, per esempio i suoi bulloni: lo dice un piatto d’attacco.
+
+La parete o il pilastro: come trasmette V, N e il momento, e la sua armatura.
+
+Lo spacco del calcestruzzo. Delle staffe vicinissime ai pioli aiutano contro tutto ciò che si stacca; qui non contano.
+
+Il modo in cui i pioli sono saldati sulla piastra d’ancoraggio.
+
+Una forza perpendicolare alla lamiera e un momento dalla trave.
+
+Fatica, terremoto e incendio.
+
+### Tensione nella lamiera
+
+#### Tensione nella lamiera – GZT
+
+**Tensione normale massima nella lamiera**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_B} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_B\right)^{2}} = \frac{20\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 220\,\mathrm{mm}} + \frac{6 \cdot 4.8\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(220\,\mathrm{mm}\right)^{2}} = 57.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione tangenziale nella lamiera, distribuita uniformemente**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot h_B} = \frac{80\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 220\,\mathrm{mm}} = 30.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(57.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(30.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 77.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Tensione equivalente contro limite di snervamento**
+
+$$
+\sigma_{v,Ed} = 77.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{77.6\,\mathrm{N}/\mathrm{mm}^{2}} = 4.36 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Saldatura d’angolo
+
+#### Saldatura d’angolo – GZT
+
+**Per saldatura nel punto estremo, da N e M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{20\,\mathrm{kN}}{2 \cdot 220\,\mathrm{mm}} + \frac{6 \cdot 4.8\,\mathrm{kNm}}{2 \cdot \left(220\,\mathrm{mm}\right)^{2}} = 343\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Per saldatura, da V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{80\,\mathrm{kN}}{2 \cdot 220\,\mathrm{mm}} = 182\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Risultante per lunghezza** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(343\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(182\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 388\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata nella gola** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata lungo il lato** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza contro resistenza della saldatura**
+
+$$
+F_{Ed} = 388\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{388\,\mathrm{N}/\mathrm{mm}} = 3.15 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Compressione sotto la piastra d’ancoraggio
+
+#### Compressione sotto la piastra d’ancoraggio – GZT
+
+**V agisce accanto alla piastra d’ancoraggio e la fa ruotare**
+
+$$
+M_{Ed} = V_{Ed} \cdot e = 80\,\mathrm{kN} \cdot 60\,\mathrm{mm} = 4.8\,\mathrm{kNm}
+$$
+
+**Dai pioli tesi fino alla fine della compressione, verso l’esterno** *(per impostazione)*
+
+$$
+D = \frac{p}{2} + r_c = \frac{160\,\mathrm{mm}}{2} + 130\,\mathrm{mm} = 210\,\mathrm{mm}
+$$
+
+**Altezza della striscia compressa** *(per impostazione)*
+
+$$
+\begin{aligned}
+  y &= D - \sqrt{\left(D\right)^{2} - \frac{2 \cdot \left(M_{Ed} - N_{Ed} \cdot p / 2\right)}{b_c \cdot f_{cd}}} \\
+  &= 210\,\mathrm{mm} - \sqrt{\left(210\,\mathrm{mm}\right)^{2} - \frac{2 \cdot \left(4.8\,\mathrm{kNm} - 20\,\mathrm{kN} \cdot 160\,\mathrm{mm} / 2\right)}{107\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+  &= 7.2\,\mathrm{mm}
+\end{aligned}
+$$
+
+**La compressione in essa** *(per impostazione)*
+
+$$
+C_{Ed} = b_c \cdot y \cdot f_{cd} = 107\,\mathrm{mm} \cdot 7.2\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 15.5\,\mathrm{kN}
+$$
+
+**Trazione della sola fila tesa** *(per impostazione)*
+
+$$
+T_{Ed} = C_{Ed} + N_{Ed} = 15.5\,\mathrm{kN} + 20\,\mathrm{kN} = 35.5\,\mathrm{kN}
+$$
+
+**Altezza massima: fino a metà della piastra d’ancoraggio** *(per impostazione)*
+
+$$
+y_{max} = r_c = 130\,\mathrm{mm}
+$$
+
+**Quanto il calcestruzzo vi sopporta** *(per impostazione)*
+
+$$
+C_{Rd} = b_c \cdot y_{max} \cdot f_{cd} = 107\,\mathrm{mm} \cdot 130\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 278.1\,\mathrm{kN}
+$$
+
+**Compressione contro resistenza**
+
+$$
+C_{Ed} = 15.5\,\mathrm{kN} \quad \le \quad C_{Rd} = 278.1\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{C,\text{GZT}} = \frac{C_{Rd}}{C_{Ed}} = \frac{278.1\,\mathrm{kN}}{15.5\,\mathrm{kN}} = 17.93 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Flessione della piastra d’ancoraggio
+
+#### Flessione della piastra d’ancoraggio – GZT
+
+**Trazione della fila, come sotto «Compressione sotto la piastra d’ancoraggio»**
+
+$$
+T_{Ed} = 35.5\,\mathrm{kN}
+$$
+
+**Trazione per piolo**
+
+$$
+N_{Ed,1} = \frac{T_{Ed}}{n} = \frac{35.5\,\mathrm{kN}}{2} = 17.8\,\mathrm{kN}
+$$
+
+**Momento nella piastra d’ancoraggio presso la lamiera, dai pioli di un lato** *(per impostazione)*
+
+$$
+M_{p,Ed} = N_{Ed,1} \cdot \Sigma m = 17.8\,\mathrm{kN} \cdot 54\,\mathrm{mm} = 0.96\,\mathrm{kNm}
+$$
+
+**Momento che la piastra di base porta plasticamente** *(SIA 263:2013, 5.1.1.2; 5.1.3.1)*
+
+$$
+M_{p,Rd} = \frac{b_t \cdot t_P^{2}}{4} \cdot f_{yd} = \frac{84\,\mathrm{mm} \cdot \left(20\,\mathrm{mm}\right)^{2}}{4} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 2.84\,\mathrm{kNm}
+$$
+
+**Momento rispetto alla resistenza alla flessione**
+
+$$
+M_{p,Ed} = 0.96\,\mathrm{kNm} \quad \le \quad M_{p,Rd} = 2.84\,\mathrm{kNm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Mp,\text{GZT}} = \frac{M_{p,Rd}}{M_{p,Ed}} = \frac{2.84\,\mathrm{kNm}}{0.96\,\mathrm{kNm}} = 2.96 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Acciaio dei pioli con testa
+
+#### Acciaio dei pioli con testa – GZT
+
+**Sezione di un piolo**
+
+$$
+A_s = \frac{\pi \cdot \left(d\right)^{2}}{4} = \frac{\pi \cdot \left(22\,\mathrm{mm}\right)^{2}}{4} = 380\,\mathrm{mm}^{2}
+$$
+
+**Coefficiente di resistenza del piolo a trazione** *(SN EN 1992-4, 7.2.1.3, di seconda mano)*
+
+$$
+\gamma_{Ms} = \max\left[1.2 \cdot \frac{f_{u,B}}{f_{y,B}};\ 1.4\right] = \max\left[1.2 \cdot \frac{450\,\mathrm{N}/\mathrm{mm}^{2}}{350\,\mathrm{N}/\mathrm{mm}^{2}};\ 1.4\right] = 1.54
+$$
+
+**Quanto il gambo sopporta a trazione** *(SN EN 1992-4, 7.2.1.3, di seconda mano)*
+
+$$
+N_{Rd,s} = \frac{A_s \cdot f_{u,B}}{\gamma_{Ms}} = \frac{380\,\mathrm{mm}^{2} \cdot 450\,\mathrm{N}/\mathrm{mm}^{2}}{1.54} = 110.9\,\mathrm{kN}
+$$
+
+**Quanto il gambo sopporta al taglio** *(SIA 264:2014, 6.1.2.1, (30) e (31))*
+
+$$
+V_{Rd,s} = \frac{0.8 \cdot f_{u} \cdot A_s}{1.25} = \frac{0.8 \cdot 450\,\mathrm{N}/\mathrm{mm}^{2} \cdot 380\,\mathrm{mm}^{2}}{1.25} = 109.5\,\mathrm{kN}
+$$
+
+**Trazione della fila, come sotto «Compressione sotto la piastra d’ancoraggio»**
+
+$$
+T_{Ed} = 35.5\,\mathrm{kN}
+$$
+
+**Trazione per piolo**
+
+$$
+N_{Ed,1} = \frac{T_{Ed}}{n} = \frac{35.5\,\mathrm{kN}}{2} = 17.8\,\mathrm{kN}
+$$
+
+**Taglio per piolo, distribuito su tutti** *(per impostazione)*
+
+$$
+V_{Ed,1} = \frac{V_{Ed}}{2 \cdot n} = \frac{80\,\mathrm{kN}}{2 \cdot 2} = 20\,\mathrm{kN}
+$$
+
+**Trazione e taglio insieme, al quadrato** *(SN EN 1992-4, 7.2.3, di seconda mano)*
+
+$$
+\eta_{B} = \sqrt{\left(\frac{N_{Ed,1}}{N_{Rd,s}}\right)^{2} + \left(\frac{V_{Ed,1}}{V_{Rd,s}}\right)^{2}} = \sqrt{\left(\frac{17.8\,\mathrm{kN}}{110.9\,\mathrm{kN}}\right)^{2} + \left(\frac{20\,\mathrm{kN}}{109.5\,\mathrm{kN}}\right)^{2}} = 0.243
+$$
+
+**Entrambi insieme contro uno**
+
+$$
+\eta_{B} = 0.243 \quad \le \quad 1 = 1
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{B,\text{GZT}} = \frac{1}{\eta_{B}} = \frac{1}{0.243} = 4.12 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Calcestruzzo a trazione
+
+#### Calcestruzzo a trazione – GZT
+
+##### Alla testa di un piolo
+
+**Trazione della fila, come sotto «Compressione sotto la piastra d’ancoraggio»**
+
+$$
+T_{Ed} = 35.5\,\mathrm{kN}
+$$
+
+**Trazione per piolo**
+
+$$
+N_{Ed,1} = \frac{T_{Ed}}{n} = \frac{35.5\,\mathrm{kN}}{2} = 17.8\,\mathrm{kN}
+$$
+
+**Area con cui la testa preme sul calcestruzzo** *(SN EN 1992-4, 7.2.1.5, di seconda mano)*
+
+$$
+A_h = \frac{\pi}{4} \cdot \left(\left(d_K\right)^{2} - \left(d\right)^{2}\right) = \frac{\pi}{4} \cdot \left(\left(35\,\mathrm{mm}\right)^{2} - \left(22\,\mathrm{mm}\right)^{2}\right) = 582\,\mathrm{mm}^{2}
+$$
+
+**Finché la testa si sfila attraverso il calcestruzzo** *(SN EN 1992-4, 7.2.1.5, di seconda mano)*
+
+$$
+N_{Rd,p} = \frac{k_2 \cdot A_h \cdot f_{ck}}{\gamma_c} = \frac{7.5 \cdot 582\,\mathrm{mm}^{2} \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} = 87.3\,\mathrm{kN}
+$$
+
+**Forza contro resistenza**
+
+$$
+N_{Ed,1} = 17.8\,\mathrm{kN} \quad \le \quad N_{Rd,p} = 87.3\,\mathrm{kN}
+$$
+
+##### Distacco del calcestruzzo
+
+**Trazione della sola fila tesa**
+
+$$
+N_{Ed,g} = 35.5\,\mathrm{kN}
+$$
+
+**Profondità dei pioli, fin sotto la testa** *(per impostazione)*
+
+$$
+h_{ef} = h - k = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Il cono di un solo piolo, in N e mm** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+\begin{aligned}
+  N^{0}_{Rk,c} &= k_1 \cdot \sqrt{f_{ck}} \cdot \left(h_{ef}\right)^{1.5} \\
+  &= 8.9 \cdot \sqrt{30} \cdot \left(140\right)^{1.5} \\
+  &= 80.8\,\mathrm{kN} \quad \left(f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ h_{ef}\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**La sua area in superficie** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+A^{0}_{c,N} = \left(3 \cdot h_{ef}\right)^{2} = \left(3 \cdot 140\,\mathrm{mm}\right)^{2} = 176400\,\mathrm{mm}^{2}
+$$
+
+**L’area di tutti insieme, fino ai bordi del calcestruzzo** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+A_{c,N} = h_A \cdot b_A = 420\,\mathrm{mm} \cdot 540\,\mathrm{mm} = 226800\,\mathrm{mm}^{2}
+$$
+
+**Coefficiente per un bordo vicino** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+\psi_s = \min\left[0.7 + 0.3 \cdot \frac{c}{1.5 \cdot h_{ef}};\ 1\right] = \min\left[0.7 + 0.3 \cdot \frac{1500\,\mathrm{mm}}{1.5 \cdot 140\,\mathrm{mm}};\ 1\right] = 1
+$$
+
+**Coefficiente per pioli corti in un’armatura fitta** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+\psi_{re} = \min\left[0.5 + \frac{h_{ef}}{200\,\mathrm{mm}};\ 1\right] = \min\left[0.5 + \frac{140\,\mathrm{mm}}{200\,\mathrm{mm}};\ 1\right] = 1
+$$
+
+**Finché il calcestruzzo si stacca con i pioli** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+\begin{aligned}
+  N_{Rd,c} &= \frac{1}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re} \\
+  &= \frac{1}{1.5} \cdot 80.8\,\mathrm{kN} \cdot \frac{226800\,\mathrm{mm}^{2}}{176400\,\mathrm{mm}^{2}} \cdot 1 \cdot 1 \\
+  &= 69.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Forza contro resistenza**
+
+$$
+N_{Ed,g} = 35.5\,\mathrm{kN} \quad \le \quad N_{Rd,c} = 69.2\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Nc,\text{GZT}} = \frac{N_{Rd,c}}{N_{Ed,g}} = \frac{69.2\,\mathrm{kN}}{35.5\,\mathrm{kN}} = 1.95 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Calcestruzzo al taglio
+
+#### Calcestruzzo al taglio – GZT
+
+##### Davanti a un piolo
+
+**Taglio per piolo, distribuito su tutti** *(per impostazione)*
+
+$$
+V_{Ed,1} = \frac{V_{Ed}}{2 \cdot n} = \frac{80\,\mathrm{kN}}{2 \cdot 2} = 20\,\mathrm{kN}
+$$
+
+**Quanto il calcestruzzo davanti a un piolo sopporta al taglio** *(SIA 264:2014, 6.1.2.1, (30) e (31))*
+
+$$
+\begin{aligned}
+  P_{Rd,c} &= \frac{0.29 \cdot \left(d\right)^{2} \cdot \sqrt{f_{ck} \cdot E_{cm}}}{1.25} \\
+  &= \frac{0.29 \cdot \left(22\,\mathrm{mm}\right)^{2} \cdot \sqrt{30\,\mathrm{N}/\mathrm{mm}^{2} \cdot 33620\,\mathrm{N}/\mathrm{mm}^{2}}}{1.25} \\
+  &= 112.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Forza contro resistenza**
+
+$$
+V_{Ed,1} = 20\,\mathrm{kN} \quad \le \quad P_{Rd,c} = 112.8\,\mathrm{kN}
+$$
+
+##### Distacco verso il retro
+
+**Profondità dei pioli, fin sotto la testa** *(per impostazione)*
+
+$$
+h_{ef} = h - k = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Il cono di un solo piolo, in N e mm** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+\begin{aligned}
+  N^{0}_{Rk,c} &= k_1 \cdot \sqrt{f_{ck}} \cdot \left(h_{ef}\right)^{1.5} \\
+  &= 8.9 \cdot \sqrt{30} \cdot \left(140\right)^{1.5} \\
+  &= 80.8\,\mathrm{kN} \quad \left(f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ h_{ef}\ \text{in}\ \mathrm{mm}\right)
+\end{aligned}
+$$
+
+**La sua area in superficie** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+A^{0}_{c,N} = \left(3 \cdot h_{ef}\right)^{2} = \left(3 \cdot 140\,\mathrm{mm}\right)^{2} = 176400\,\mathrm{mm}^{2}
+$$
+
+**L’area di tutti insieme, fino ai bordi del calcestruzzo** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+A_{c,N} = h_A \cdot b_A = 580\,\mathrm{mm} \cdot 540\,\mathrm{mm} = 313200\,\mathrm{mm}^{2}
+$$
+
+**Coefficiente per un bordo vicino** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+\psi_s = \min\left[0.7 + 0.3 \cdot \frac{c}{1.5 \cdot h_{ef}};\ 1\right] = \min\left[0.7 + 0.3 \cdot \frac{1500\,\mathrm{mm}}{1.5 \cdot 140\,\mathrm{mm}};\ 1\right] = 1
+$$
+
+**Coefficiente per pioli corti in un’armatura fitta** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+\psi_{re} = \min\left[0.5 + \frac{h_{ef}}{200\,\mathrm{mm}};\ 1\right] = \min\left[0.5 + \frac{140\,\mathrm{mm}}{200\,\mathrm{mm}};\ 1\right] = 1
+$$
+
+**Finché i pioli staccano il calcestruzzo verso il retro** *(SN EN 1992-4, 7.2.2.4, di seconda mano)*
+
+$$
+\begin{aligned}
+  V_{Rd,cp} &= \frac{k_8}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re} \\
+  &= \frac{2}{1.5} \cdot 80.8\,\mathrm{kN} \cdot \frac{313200\,\mathrm{mm}^{2}}{176400\,\mathrm{mm}^{2}} \cdot 1 \cdot 1 \\
+  &= 191.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Forza contro resistenza**
+
+$$
+V_{Ed} = 80\,\mathrm{kN} \quad \le \quad V_{Rd,cp} = 191.2\,\mathrm{kN}
+$$
+
+##### Bordo verso il quale spinge la forza di taglio
+
+È più lontano di 10 · h\_ef e 60 · d e non conta (SN EN 1992-4, 7.2.2.5, di seconda mano).
+
+##### Bordo laterale
+
+È più lontano di 10 · h\_ef e 60 · d e non conta (SN EN 1992-4, 7.2.2.5, di seconda mano).
+
+**Grado di conformità**
+
+$$
+\alpha_{Vc,\text{GZT}} = \frac{V_{Rd,cp}}{V_{Ed}} = \frac{191.2\,\mathrm{kN}}{80\,\mathrm{kN}} = 2.39 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Calcestruzzo a trazione e al taglio
+
+#### Calcestruzzo a trazione e al taglio – GZT
+
+**Trazione nel calcestruzzo, sfruttata**
+
+$$
+\beta_N = \frac{N_{Ed,g}}{N_{Rd,c}} = \frac{35.5\,\mathrm{kN}}{69.2\,\mathrm{kN}} = 0.513
+$$
+
+**Taglio nel calcestruzzo, sfruttato**
+
+$$
+\beta_V = \frac{V_{Ed}}{V_{Rd,cp}} = \frac{80\,\mathrm{kN}}{191.2\,\mathrm{kN}} = 0.418
+$$
+
+**Entrambi insieme, come parte del carico che il calcestruzzo sopporta** *(SN EN 1992-4, 7.2.3, di seconda mano)*
+
+$$
+\eta_{c} = \left(\left(\beta_N\right)^{1.5} + \left(\beta_V\right)^{1.5}\right)^{2/3} = \left(\left(0.513\right)^{1.5} + \left(0.418\right)^{1.5}\right)^{2/3} = 0.741
+$$
+
+**Entrambi insieme contro uno**
+
+$$
+\eta_{c} = 0.741 \quad \le \quad 1 = 1
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{NV,\text{GZT}} = \frac{1}{\eta_{c}} = \frac{1}{0.741} = 1.35 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -23577,6 +24249,24 @@ $$
 e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2}
 $$
 
+**Larghezza della striscia che preme** *(per impostazione)*
+
+$$
+b_c = \min\left[b_P;\ t_B + 2 \cdot c\right]
+$$
+
+**Dalla metà della piastra d’ancoraggio fino alla fine della compressione, verso l’esterno** *(per impostazione)*
+
+$$
+r_c = \min\left[\frac{h_P}{2};\ \frac{h_B}{2} + c\right]
+$$
+
+**Larghezza sulla quale la piastra d’ancoraggio porta la trazione dei pioli alla lamiera** *(per impostazione)*
+
+$$
+b_t = \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\right]
+$$
+
 ### Taglio dei bulloni
 
 **Componente lungo l’asta, da N e M** *(SIA 263:2013, 6.6.3.1)*
@@ -24663,6 +25353,186 @@ $$
 
 $$
 l_u = 2 \cdot e_h - c
+$$
+
+### Compressione sotto la piastra d’ancoraggio
+
+**V agisce accanto alla piastra d’ancoraggio e la fa ruotare**
+
+$$
+M_{Ed} = V_{Ed} \cdot e
+$$
+
+**Dai pioli tesi fino alla fine della compressione, verso l’esterno** *(per impostazione)*
+
+$$
+D = \frac{p}{2} + r_c
+$$
+
+**Altezza della striscia compressa** *(per impostazione)*
+
+$$
+y = D - \sqrt{\left(D\right)^{2} - \frac{2 \cdot \left(M_{Ed} - N_{Ed} \cdot p / 2\right)}{b_c \cdot f_{cd}}}
+$$
+
+**La compressione in essa** *(per impostazione)*
+
+$$
+C_{Ed} = b_c \cdot y \cdot f_{cd}
+$$
+
+**Trazione della sola fila tesa** *(per impostazione)*
+
+$$
+T_{Ed} = C_{Ed} + N_{Ed}
+$$
+
+**Altezza massima: fino a metà della piastra d’ancoraggio** *(per impostazione)*
+
+$$
+y_{max} = r_c
+$$
+
+**Quanto il calcestruzzo vi sopporta** *(per impostazione)*
+
+$$
+C_{Rd} = b_c \cdot y_{max} \cdot f_{cd}
+$$
+
+### Flessione della piastra d’ancoraggio
+
+**Trazione per piolo**
+
+$$
+N_{Ed,1} = \frac{T_{Ed}}{n}
+$$
+
+**Momento nella piastra d’ancoraggio presso la lamiera, dai pioli di un lato** *(per impostazione)*
+
+$$
+M_{p,Ed} = N_{Ed,1} \cdot \Sigma m
+$$
+
+### Acciaio dei pioli con testa
+
+**Sezione di un piolo**
+
+$$
+A_s = \frac{\pi \cdot \left(d\right)^{2}}{4}
+$$
+
+**Coefficiente di resistenza del piolo a trazione** *(SN EN 1992-4, 7.2.1.3, di seconda mano)*
+
+$$
+\gamma_{Ms} = \max\left[1.2 \cdot \frac{f_{u,B}}{f_{y,B}};\ 1.4\right]
+$$
+
+**Quanto il gambo sopporta a trazione** *(SN EN 1992-4, 7.2.1.3, di seconda mano)*
+
+$$
+N_{Rd,s} = \frac{A_s \cdot f_{u,B}}{\gamma_{Ms}}
+$$
+
+**Quanto il gambo sopporta al taglio** *(SIA 264:2014, 6.1.2.1, (30) e (31))*
+
+$$
+V_{Rd,s} = \frac{0.8 \cdot f_{u} \cdot A_s}{1.25}
+$$
+
+**Taglio per piolo, distribuito su tutti** *(per impostazione)*
+
+$$
+V_{Ed,1} = \frac{V_{Ed}}{2 \cdot n}
+$$
+
+**Trazione e taglio insieme, al quadrato** *(SN EN 1992-4, 7.2.3, di seconda mano)*
+
+$$
+\eta_{B} = \sqrt{\left(\frac{N_{Ed,1}}{N_{Rd,s}}\right)^{2} + \left(\frac{V_{Ed,1}}{V_{Rd,s}}\right)^{2}}
+$$
+
+### Calcestruzzo a trazione
+
+**Area con cui la testa preme sul calcestruzzo** *(SN EN 1992-4, 7.2.1.5, di seconda mano)*
+
+$$
+A_h = \frac{\pi}{4} \cdot \left(\left(d_K\right)^{2} - \left(d\right)^{2}\right)
+$$
+
+**Finché la testa si sfila attraverso il calcestruzzo** *(SN EN 1992-4, 7.2.1.5, di seconda mano)*
+
+$$
+N_{Rd,p} = \frac{k_2 \cdot A_h \cdot f_{ck}}{\gamma_c}
+$$
+
+**Profondità dei pioli, fin sotto la testa** *(per impostazione)*
+
+$$
+h_{ef} = h - k
+$$
+
+**Il cono di un solo piolo, in N e mm** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+N^{0}_{Rk,c} = k_1 \cdot \sqrt{f_{ck}} \cdot \left(h_{ef}\right)^{1.5} \quad \left(f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ h_{ef}\ \text{in}\ \mathrm{mm}\right)
+$$
+
+**La sua area in superficie** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+A^{0}_{c,N} = \left(3 \cdot h_{ef}\right)^{2}
+$$
+
+**L’area di tutti insieme, fino ai bordi del calcestruzzo** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+A_{c,N} = h_A \cdot b_A
+$$
+
+**Coefficiente per un bordo vicino** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+\psi_s = \min\left[0.7 + 0.3 \cdot \frac{c}{1.5 \cdot h_{ef}};\ 1\right]
+$$
+
+**Coefficiente per pioli corti in un’armatura fitta** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+\psi_{re} = \min\left[0.5 + \frac{h_{ef}}{200\,\mathrm{mm}};\ 1\right]
+$$
+
+**Finché il calcestruzzo si stacca con i pioli** *(SN EN 1992-4, 7.2.1.4, di seconda mano)*
+
+$$
+N_{Rd,c} = \frac{1}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re}
+$$
+
+### Calcestruzzo al taglio
+
+**Quanto il calcestruzzo davanti a un piolo sopporta al taglio** *(SIA 264:2014, 6.1.2.1, (30) e (31))*
+
+$$
+P_{Rd,c} = \frac{0.29 \cdot \left(d\right)^{2} \cdot \sqrt{f_{ck} \cdot E_{cm}}}{1.25}
+$$
+
+**Finché i pioli staccano il calcestruzzo verso il retro** *(SN EN 1992-4, 7.2.2.4, di seconda mano)*
+
+$$
+V_{Rd,cp} = \frac{k_8}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re}
+$$
+
+### Calcestruzzo a trazione e al taglio
+
+**Trazione nel calcestruzzo, sfruttata**
+
+$$
+\beta_N = \frac{N_{Ed,g}}{N_{Rd,c}}
+$$
+
+**Entrambi insieme, come parte del carico che il calcestruzzo sopporta** *(SN EN 1992-4, 7.2.3, di seconda mano)*
+
+$$
+\eta_{c} = \left(\left(\beta_N\right)^{1.5} + \left(\beta_V\right)^{1.5}\right)^{2/3}
 $$
 
 ### Fondazione
@@ -26446,6 +27316,31 @@ $$
 | Barre in basso nella trave | GZT | $T_{u,Rd} = 262.3\,\mathrm{kN}$ | $T_{u,Ed} = 200.0\,\mathrm{kN}$ | $1.31$ |
 | Ancoraggio delle barre in basso | GZT | $l_u = 195\,\mathrm{mm}$ | $l_{b,h} = 160\,\mathrm{mm}$ | $1.22$ |
 
+### Trave alla parete
+
+**Dati del collegamento**
+
+$$
+h_P = 260\,\mathrm{mm} \qquad b_P = 200\,\mathrm{mm} \qquad t_P = 20\,\mathrm{mm} \qquad n = 2 \qquad d = 22\,\mathrm{mm} \qquad h = 150\,\mathrm{mm} \qquad e = 60\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $M_{Ed}\ [\mathrm{kNm}]$ | $T_{Ed}\ [\mathrm{kN}]$ | $C_{Ed}\ [\mathrm{kN}]$ |
+| :--- | ---: | ---: | ---: |
+| GZT | $4.80$ | $35.5$ | $15.5$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Tensione nella lamiera | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 77.6\,\mathrm{N}/\mathrm{mm}^{2}$ | $4.36$ |
+| Saldatura d’angolo | GZT | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 388\,\mathrm{N}/\mathrm{mm}$ | $3.15$ |
+| Compressione sotto la piastra d’ancoraggio | GZT | $C_{Rd} = 278.1\,\mathrm{kN}$ | $C_{Ed} = 15.5\,\mathrm{kN}$ | $17.93$ |
+| Flessione della piastra d’ancoraggio | GZT | $M_{p,Rd} = 2.84\,\mathrm{kNm}$ | $M_{p,Ed} = 0.96\,\mathrm{kNm}$ | $2.96$ |
+| Acciaio dei pioli con testa | GZT | $1 = 1$ | $\eta_{B} = 0.243$ | $4.12$ |
+| Calcestruzzo a trazione | GZT | $N_{Rd,c} = 69.2\,\mathrm{kN}$ | $N_{Ed,g} = 35.5\,\mathrm{kN}$ | $1.95$ |
+| Calcestruzzo al taglio | GZT | $V_{Rd,cp} = 191.2\,\mathrm{kN}$ | $V_{Ed} = 80.0\,\mathrm{kN}$ | $2.39$ |
+| Calcestruzzo a trazione e al taglio | GZT | $1 = 1$ | $\eta_{c} = 0.741$ | $1.35$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -27668,6 +28563,35 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità Tirante – GZT | $\alpha_{T,\text{GZT}}$ | $1.36$ |  | calcolato |
 | Grado di conformità Ancoraggio del tirante – GZT | $\alpha_{l,\text{GZT}}$ | $1.12$ |  | calcolato |
 | Distanza delle staffe tra loro | $s_h$ | $50$ | mm | Valore predefinito |
+| Spessore della saldatura d’angolo, su ogni lato della lamiera | $a$ | $5$ | mm | Valore predefinito |
+| Larghezza della piastra d’ancoraggio | $b_P$ | $200$ | mm | Valore predefinito |
+| Dai pioli in alto al bordo superiore del calcestruzzo | $c_o$ | $1500$ | mm | Valore predefinito |
+| Dai pioli più esterni al bordo laterale del calcestruzzo | $c_s$ | $1500$ | mm | Valore predefinito |
+| Dai pioli in basso al bordo inferiore del calcestruzzo | $c_u$ | $1500$ | mm | Valore predefinito |
+| Diametro del gambo | $d$ | $22$ | mm | Valore predefinito |
+| Diametro della testa | $d_K$ | $35$ | mm | Valore predefinito |
+| Spessore del calcestruzzo dietro la piastra d’ancoraggio | $d_W$ | $250$ | mm | Valore predefinito |
+| Distanza tra la forza di taglio e la piastra d’ancoraggio | $e$ | $60$ | mm | Valore predefinito |
+| Resistenza alla trazione dei bulloni | $f_{u,B}$ | $450$ | N/mm² | Valore predefinito |
+| Resistenza alla trazione del metallo d’apporto | $f_{uE}$ | $510$ | N/mm² | Valore predefinito |
+| Limite di snervamento dei pioli | $f_{y,B}$ | $350$ | N/mm² | Valore predefinito |
+| Distanza tra i pioli affiancati | $g$ | $120$ | mm | Valore predefinito |
+| Altezza della lamiera, lungo la piastra d’ancoraggio | $h_B$ | $220$ | mm | Valore predefinito |
+| Lunghezza dei pioli con testa, dopo averli saldati | $h$ | $150$ | mm | Valore predefinito |
+| Altezza della piastra d’ancoraggio | $h_P$ | $260$ | mm | Valore predefinito |
+| Altezza della testa | $k$ | $10$ | mm | Valore predefinito |
+| Pioli con testa affiancati, in ognuna delle due serie | $n$ | $2$ |  | Valore predefinito |
+| Grado di conformità Flessione della piastra d’ancoraggio – GZT | $\alpha_{Mp,\text{GZT}}$ | $2.96$ |  | calcolato |
+| Grado di conformità Compressione sotto la piastra d’ancoraggio – GZT | $\alpha_{C,\text{GZT}}$ | $17.93$ |  | calcolato |
+| Grado di conformità Calcestruzzo a trazione e al taglio – GZT | $\alpha_{NV,\text{GZT}}$ | $1.35$ |  | calcolato |
+| Grado di conformità Calcestruzzo al taglio – GZT | $\alpha_{Vc,\text{GZT}}$ | $2.39$ |  | calcolato |
+| Grado di conformità Calcestruzzo a trazione – GZT | $\alpha_{Nc,\text{GZT}}$ | $1.95$ |  | calcolato |
+| Grado di conformità Tensione nella lamiera – GZT | $\alpha_{sig,\text{GZT}}$ | $4.36$ |  | calcolato |
+| Grado di conformità Acciaio dei pioli con testa – GZT | $\alpha_{B,\text{GZT}}$ | $4.12$ |  | calcolato |
+| Grado di conformità Saldatura d’angolo – GZT | $\alpha_{Fw,\text{GZT}}$ | $3.15$ |  | calcolato |
+| Distanza tra le due serie | $p$ | $160$ | mm | Valore predefinito |
+| Spessore della lamiera | $t_B$ | $12$ | mm | Valore predefinito |
+| Spessore della piastra d’ancoraggio | $t_P$ | $20$ | mm | Valore predefinito |
 | Larghezza del calcestruzzo sotto il pilastro, nella direzione delle ali | $B$ | $1200$ | mm | Valore predefinito |
 | Altezza del calcestruzzo sotto il pilastro | $H$ | $500$ | mm | Valore predefinito |
 | Lunghezza del calcestruzzo sotto il pilastro, nella direzione dell’anima | $L$ | $1200$ | mm | Valore predefinito |

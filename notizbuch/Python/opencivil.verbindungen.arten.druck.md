@@ -1,5 +1,5 @@
 ---
-erzeugt: 435dddb668ed
+erzeugt: 9dd580074326
 art: modul
 tags: [modul]
 ---
@@ -219,6 +219,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 ## Gebraucht von
 
+- [[opencivil.verbindungen.arten.ankerplatte]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
 - [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]

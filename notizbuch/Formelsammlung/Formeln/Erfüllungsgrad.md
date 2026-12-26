@@ -1,5 +1,5 @@
 ---
-erzeugt: bcbe23644a86
+erzeugt: b5a66498a4b7
 art: formel
 tags: [formel]
 ---
@@ -133,6 +133,12 @@ $$
 - [[Aufhängebewehrung]]
 - [[Stäbe unten im Träger]]
 - [[Verankerung der Stäbe unten]]
+- [[Druck unter der Ankerplatte]]
+- [[Biegung der Ankerplatte]]
+- [[Stahl der Kopfbolzen]]
+- [[Beton auf Zug]]
+- [[Beton auf Schub]]
+- [[Beton auf Zug und Schub]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

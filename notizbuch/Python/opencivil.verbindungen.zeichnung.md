@@ -1,5 +1,5 @@
 ---
-erzeugt: fb90d2b38643
+erzeugt: f9e82786682f
 art: modul
 tags: [modul]
 ---
@@ -137,6 +137,8 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 
 ## Gebraucht von
 
+- [[opencivil.verbindungen.arten.ankerplatte]]
+- [[opencivil.verbindungen.arten.ankerplatte_bild]]
 - [[opencivil.verbindungen.arten.aussenbleche]]
 - [[opencivil.verbindungen.arten.balkenschuh]]
 - [[opencivil.verbindungen.arten.betonauflager]]

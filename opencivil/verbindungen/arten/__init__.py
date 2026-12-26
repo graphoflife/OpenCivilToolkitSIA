@@ -15,6 +15,7 @@ from typing import Dict, List, Type
 
 from opencivil.core.sprache import T, beschriftung
 from opencivil.core.wahl import Wahl
+from opencivil.verbindungen.arten.ankerplatte import Ankerplatte
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
 from opencivil.verbindungen.arten.balkenschuh import Balkenschuh
 from opencivil.verbindungen.arten.betonauflager import Betonauflager
@@ -130,6 +131,9 @@ class Verbindungsart(Wahl):
     STAHLAUFLAGER = ("stahlauflager", beschriftung(T("Träger auf Beton")),
                      T("Ein Träger liegt mit seinem Ende auf einer Lagerplatte und Mörtel, etwa auf einer Wand: "
                        "für die Auflagerkraft"))
+    ANKERPLATTE = ("ankerplatte", beschriftung(T("Ankerplatte")),
+                   T("Eine Platte mit Kopfbolzen, bündig in die Wand einbetoniert, daran ein geschweisstes Blech: für "
+                     "Querkraft und Zug"))
     HOLZSTUETZE = ("holzstuetze", beschriftung(T("Holzstütze auf Beton")),
                    T("Gelenkig: eine Fussplatte auf Mörtel, gegen Querkraft und Abheben Reibung oder ein "
                      "Stützenschuh nach Datenblatt"))
@@ -173,6 +177,7 @@ class Verbindungsart(Wahl):
                 Verbindungsart.STUETZENFUSS: Paarung.STAHL_BETON,
                 Verbindungsart.EINSPANNUNG: Paarung.STAHL_BETON,
                 Verbindungsart.STAHLAUFLAGER: Paarung.STAHL_BETON,
+                Verbindungsart.ANKERPLATTE: Paarung.STAHL_BETON,
                 Verbindungsart.HOLZSTUETZE: Paarung.HOLZ_BETON,
                 Verbindungsart.SCHWELLE_BETON: Paarung.HOLZ_BETON,
                 Verbindungsart.BETONIERFUGE: Paarung.BETON_BETON,
@@ -204,6 +209,7 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.STUETZENFUSS: Stuetzenfuss,
                                                  Verbindungsart.EINSPANNUNG: Eingespannt,
                                                  Verbindungsart.STAHLAUFLAGER: Stahlauflager,
+                                                 Verbindungsart.ANKERPLATTE: Ankerplatte,
                                                  Verbindungsart.HOLZSTUETZE: Holzstuetze,
                                                  Verbindungsart.SCHWELLE_BETON: SchwelleAufBeton,
                                                  Verbindungsart.BETONIERFUGE: Betonierfuge,

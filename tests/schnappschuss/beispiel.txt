@@ -2,7 +2,7 @@
 Beispiel
 ====================================================================================================
 
-915 Berechnungen ausgeführt, 1085 Werte bestimmt.
+945 Berechnungen ausgeführt, 1114 Werte bestimmt.
 
 ====================================================================================================
 Herleitung
@@ -10650,6 +10650,423 @@ Nötige Länge gegen Länge der Stäbe
 Erfüllungsgrad
     \alpha_{lu,\text{GZT}} = \frac{l_u}{l_{b,h}} = \frac{195\,\mathrm{mm}}{160\,\mathrm{mm}} = 1.22 \quad \Rightarrow \quad \text{erfüllt}
 
+Ankerplatte: Träger an der Wand
+-------------------------------
+
+Höhe des Blechs, längs der Platte
+    h_B = 220\,\mathrm{mm}
+
+Dicke des Blechs
+    t_B = 12\,\mathrm{mm}
+
+Abstand der Querkraft von der Platte
+    e = 60\,\mathrm{mm}
+
+Dicke der Kehlnaht, auf jeder Seite des Blechs
+    a = 5\,\mathrm{mm}
+
+Zugfestigkeit des Schweissguts   [SIA 263:2013, 6.3.2.2]
+    f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+
+Höhe der Ankerplatte
+    h_P = 260\,\mathrm{mm}
+
+Breite der Ankerplatte
+    b_P = 200\,\mathrm{mm}
+
+Dicke der Ankerplatte
+    t_P = 20\,\mathrm{mm}
+
+Kopfbolzen nebeneinander, in jeder der zwei Reihen
+    n = 2
+
+Abstand der Bolzen nebeneinander
+    g = 120\,\mathrm{mm}
+
+Abstand der zwei Reihen
+    p = 160\,\mathrm{mm}
+
+Durchmesser des Schafts
+    d = 22\,\mathrm{mm}
+
+Länge der Bolzen mit Kopf, nach dem Schweissen
+    h = 150\,\mathrm{mm}
+
+Durchmesser des Kopfs
+    d_K = 35\,\mathrm{mm}
+
+Höhe des Kopfs
+    k = 10\,\mathrm{mm}
+
+Zugfestigkeit der Bolzen   [SIA 263:2013, 3.4.3, Tabelle 3]
+    f_{u,B} = 450\,\mathrm{N}/\mathrm{mm}^{2}
+
+Streckgrenze der Bolzen   [SIA 263:2013, 3.4.3, Tabelle 3]
+    f_{y,B} = 350\,\mathrm{N}/\mathrm{mm}^{2}
+
+Von den oberen Bolzen zum oberen Rand des Betons
+    c_o = 1500\,\mathrm{mm}
+
+Von den unteren Bolzen zum unteren Rand des Betons
+    c_u = 1500\,\mathrm{mm}
+
+Von den äussersten Bolzen zum seitlichen Rand des Betons
+    c_s = 1500\,\mathrm{mm}
+
+Dicke des Betons hinter der Platte
+    d_W = 250\,\mathrm{mm}
+
+Form
+----
+
+Eine Platte 260 × 200 × 20 mm mit zwei Reihen zu 2 Kopfbolzen ⌀22, daran ein Blech von 220 × 12 mm.
+V wirkt 60 mm vor der Platte, nach unten positiv; N zieht auf der Höhe ihrer Mitte.
+
+So weit neben dem Blech drückt die Platte noch, elastisch   [nach Vorgabe]
+    c = t_P \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{cd}}} = 20\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}} = 47.5\,\mathrm{mm}
+
+Breite des Streifens, der drückt   [nach Vorgabe]
+    b_c = \min\left[b_P;\ t_B + 2 \cdot c\right] = \min\left[200\,\mathrm{mm};\ 12\,\mathrm{mm} + 2 \cdot 47.5\,\mathrm{mm}\right] = 107\,\mathrm{mm}
+
+Von der Mitte der Platte bis zum äusseren Ende des Drucks   [nach Vorgabe]
+    r_c = \min\left[\frac{h_P}{2};\ \frac{h_B}{2} + c\right] = \min\left[\frac{260\,\mathrm{mm}}{2};\ \frac{220\,\mathrm{mm}}{2} + 47.5\,\mathrm{mm}\right] = 130\,\mathrm{mm}
+
+Breite, auf der die Platte den Zug der Bolzen zum Blech trägt   [nach Vorgabe]
+    \begin{aligned}
+      b_t &= \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\right] \\
+      &= \min\left[54\,\mathrm{mm};\ \frac{160\,\mathrm{mm}}{2}\right] + \min\left[54\,\mathrm{mm};\ \frac{220\,\mathrm{mm} - 160\,\mathrm{mm}}{2}\right] \\
+      &= 84\,\mathrm{mm}
+    \end{aligned}
+[*] Annahme: Auf der einen Seite ziehen die Bolzen, auf der anderen drückt die Platte am Ende des
+Blechs mit f_cd auf den Beton.
+[*] Annahme: Alle Bolzen teilen sich die Querkraft gleich; Reibung zählt nicht.
+[*] Annahme: Durch die Bolzen kann ein Riss im Beton gehen.
+[*] Annahme: Was der Beton auf Zug und an seinen Kanten hält, folgt der SN EN 1992-4 aus zweiter
+Hand: die Norm selbst lag nicht vor.
+
+Nicht geprüft
+-------------
+
+Der Anschluss am Blech selbst, etwa seine Schrauben: das sagt ein Fahnenblech.
+
+Die Wand oder Stütze: wie sie V, N und das Moment weiterträgt, und ihre Bewehrung.
+
+Das Spalten des Betons. Bügel dicht neben den Bolzen helfen gegen alles, was ausbricht; sie zählen
+hier nicht.
+
+Die Schweissung der Bolzen auf der Platte.
+
+Eine Kraft quer zum Blech und ein Moment aus dem Träger.
+
+Ermüdung, Erdbeben und Brand.
+
+Spannung im Blech
+-----------------
+
+Spannung im Blech – GZT
+-----------------------
+
+Grösste Normalspannung im Blech
+    \sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_B} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_B\right)^{2}} = \frac{20\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 220\,\mathrm{mm}} + \frac{6 \cdot 4.8\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(220\,\mathrm{mm}\right)^{2}} = 57.2\,\mathrm{N}/\mathrm{mm}^{2}
+
+Schubspannung im Blech, gleichmässig verteilt
+    \tau_{Ed} = \frac{V_{Ed}}{t \cdot h_B} = \frac{80\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 220\,\mathrm{mm}} = 30.3\,\mathrm{N}/\mathrm{mm}^{2}
+
+Vergleichsspannung   [SIA 263:2013, 4.3.5.4, (6)]
+    \begin{aligned}
+      \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+      &= \sqrt{\left(57.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(30.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+      &= 77.6\,\mathrm{N}/\mathrm{mm}^{2}
+    \end{aligned}
+
+Vergleichsspannung gegen Streckgrenze
+    \sigma_{v,Ed} = 77.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+
+Erfüllungsgrad
+    \alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{77.6\,\mathrm{N}/\mathrm{mm}^{2}} = 4.36 \quad \Rightarrow \quad \text{erfüllt}
+
+Kehlnaht
+--------
+
+Kehlnaht – GZT
+--------------
+
+Je Naht am äussersten Punkt, aus N und M
+    q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{20\,\mathrm{kN}}{2 \cdot 220\,\mathrm{mm}} + \frac{6 \cdot 4.8\,\mathrm{kNm}}{2 \cdot \left(220\,\mathrm{mm}\right)^{2}} = 343\,\mathrm{N}/\mathrm{mm}
+
+Je Naht aus V
+    q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{80\,\mathrm{kN}}{2 \cdot 220\,\mathrm{mm}} = 182\,\mathrm{N}/\mathrm{mm}
+
+Resultierende je Länge   [SIA 263:2013, 6.3.2.1]
+    F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(343\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(182\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 388\,\mathrm{N}/\mathrm{mm}
+
+Widerstand einer Kehlnaht je Länge, Wurzelschnitt   [SIA 263:2013, 6.3.2.2, (87)]
+    F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+
+Widerstand einer Kehlnaht je Länge, Schenkelschnitt   [SIA 263:2013, 6.3.2.2, (88)]
+    F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+
+Kraft je Länge gegen Widerstand der Naht
+    F_{Ed} = 388\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{388\,\mathrm{N}/\mathrm{mm}} = 3.15 \quad \Rightarrow \quad \text{erfüllt}
+
+Druck unter der Ankerplatte
+---------------------------
+
+Druck unter der Ankerplatte – GZT
+---------------------------------
+
+V greift neben der Platte an und dreht an ihr
+    M_{Ed} = V_{Ed} \cdot e = 80\,\mathrm{kN} \cdot 60\,\mathrm{mm} = 4.8\,\mathrm{kNm}
+
+Von den gezogenen Bolzen bis zum äusseren Ende des Drucks   [nach Vorgabe]
+    D = \frac{p}{2} + r_c = \frac{160\,\mathrm{mm}}{2} + 130\,\mathrm{mm} = 210\,\mathrm{mm}
+
+Wie hoch der gedrückte Streifen ist   [nach Vorgabe]
+    \begin{aligned}
+      y &= D - \sqrt{\left(D\right)^{2} - \frac{2 \cdot \left(M_{Ed} - N_{Ed} \cdot p / 2\right)}{b_c \cdot f_{cd}}} \\
+      &= 210\,\mathrm{mm} - \sqrt{\left(210\,\mathrm{mm}\right)^{2} - \frac{2 \cdot \left(4.8\,\mathrm{kNm} - 20\,\mathrm{kN} \cdot 160\,\mathrm{mm} / 2\right)}{107\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}} \\
+      &= 7.2\,\mathrm{mm}
+    \end{aligned}
+
+Der Druck in ihm   [nach Vorgabe]
+    C_{Ed} = b_c \cdot y \cdot f_{cd} = 107\,\mathrm{mm} \cdot 7.2\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 15.5\,\mathrm{kN}
+
+Zug der einen Reihe   [nach Vorgabe]
+    T_{Ed} = C_{Ed} + N_{Ed} = 15.5\,\mathrm{kN} + 20\,\mathrm{kN} = 35.5\,\mathrm{kN}
+
+So hoch darf er höchstens sein: bis zur Mitte der Platte   [nach Vorgabe]
+    y_{max} = r_c = 130\,\mathrm{mm}
+
+Was der Beton dort trägt   [nach Vorgabe]
+    C_{Rd} = b_c \cdot y_{max} \cdot f_{cd} = 107\,\mathrm{mm} \cdot 130\,\mathrm{mm} \cdot 20\,\mathrm{N}/\mathrm{mm}^{2} = 278.1\,\mathrm{kN}
+
+Druck gegen Widerstand
+    C_{Ed} = 15.5\,\mathrm{kN} \quad \le \quad C_{Rd} = 278.1\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{C,\text{GZT}} = \frac{C_{Rd}}{C_{Ed}} = \frac{278.1\,\mathrm{kN}}{15.5\,\mathrm{kN}} = 17.93 \quad \Rightarrow \quad \text{erfüllt}
+
+Biegung der Ankerplatte
+-----------------------
+
+Biegung der Ankerplatte – GZT
+-----------------------------
+
+Zug der einen Reihe, wie unter «Druck unter der Ankerplatte»
+    T_{Ed} = 35.5\,\mathrm{kN}
+
+Zug je Bolzen
+    N_{Ed,1} = \frac{T_{Ed}}{n} = \frac{35.5\,\mathrm{kN}}{2} = 17.8\,\mathrm{kN}
+
+Moment in der Platte am Blech, aus den Bolzen einer Seite   [nach Vorgabe]
+    M_{p,Ed} = N_{Ed,1} \cdot \Sigma m = 17.8\,\mathrm{kN} \cdot 54\,\mathrm{mm} = 0.96\,\mathrm{kNm}
+
+Moment, das die Platte plastisch trägt   [SIA 263:2013, 5.1.1.2; 5.1.3.1]
+    M_{p,Rd} = \frac{b_t \cdot t_P^{2}}{4} \cdot f_{yd} = \frac{84\,\mathrm{mm} \cdot \left(20\,\mathrm{mm}\right)^{2}}{4} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 2.84\,\mathrm{kNm}
+
+Moment gegen Biegewiderstand
+    M_{p,Ed} = 0.96\,\mathrm{kNm} \quad \le \quad M_{p,Rd} = 2.84\,\mathrm{kNm}
+
+Erfüllungsgrad
+    \alpha_{Mp,\text{GZT}} = \frac{M_{p,Rd}}{M_{p,Ed}} = \frac{2.84\,\mathrm{kNm}}{0.96\,\mathrm{kNm}} = 2.96 \quad \Rightarrow \quad \text{erfüllt}
+
+Stahl der Kopfbolzen
+--------------------
+
+Stahl der Kopfbolzen – GZT
+--------------------------
+
+Querschnitt eines Bolzens
+    A_s = \frac{\pi \cdot \left(d\right)^{2}}{4} = \frac{\pi \cdot \left(22\,\mathrm{mm}\right)^{2}}{4} = 380\,\mathrm{mm}^{2}
+
+Widerstandsbeiwert des Bolzens auf Zug   [SN EN 1992-4, 7.2.1.3, aus zweiter Hand]
+    \gamma_{Ms} = \max\left[1.2 \cdot \frac{f_{u,B}}{f_{y,B}};\ 1.4\right] = \max\left[1.2 \cdot \frac{450\,\mathrm{N}/\mathrm{mm}^{2}}{350\,\mathrm{N}/\mathrm{mm}^{2}};\ 1.4\right] = 1.54
+
+Was der Schaft auf Zug trägt   [SN EN 1992-4, 7.2.1.3, aus zweiter Hand]
+    N_{Rd,s} = \frac{A_s \cdot f_{u,B}}{\gamma_{Ms}} = \frac{380\,\mathrm{mm}^{2} \cdot 450\,\mathrm{N}/\mathrm{mm}^{2}}{1.54} = 110.9\,\mathrm{kN}
+
+Was der Schaft auf Schub trägt   [SIA 264:2014, 6.1.2.1, (30) und (31)]
+    V_{Rd,s} = \frac{0.8 \cdot f_{u} \cdot A_s}{1.25} = \frac{0.8 \cdot 450\,\mathrm{N}/\mathrm{mm}^{2} \cdot 380\,\mathrm{mm}^{2}}{1.25} = 109.5\,\mathrm{kN}
+
+Zug der einen Reihe, wie unter «Druck unter der Ankerplatte»
+    T_{Ed} = 35.5\,\mathrm{kN}
+
+Zug je Bolzen
+    N_{Ed,1} = \frac{T_{Ed}}{n} = \frac{35.5\,\mathrm{kN}}{2} = 17.8\,\mathrm{kN}
+
+Schub je Bolzen, auf alle verteilt   [nach Vorgabe]
+    V_{Ed,1} = \frac{V_{Ed}}{2 \cdot n} = \frac{80\,\mathrm{kN}}{2 \cdot 2} = 20\,\mathrm{kN}
+
+Zug und Schub zusammen, quadratisch   [SN EN 1992-4, 7.2.3, aus zweiter Hand]
+    \eta_{B} = \sqrt{\left(\frac{N_{Ed,1}}{N_{Rd,s}}\right)^{2} + \left(\frac{V_{Ed,1}}{V_{Rd,s}}\right)^{2}} = \sqrt{\left(\frac{17.8\,\mathrm{kN}}{110.9\,\mathrm{kN}}\right)^{2} + \left(\frac{20\,\mathrm{kN}}{109.5\,\mathrm{kN}}\right)^{2}} = 0.243
+
+Beides zusammen gegen eins
+    \eta_{B} = 0.243 \quad \le \quad 1 = 1
+
+Erfüllungsgrad
+    \alpha_{B,\text{GZT}} = \frac{1}{\eta_{B}} = \frac{1}{0.243} = 4.12 \quad \Rightarrow \quad \text{erfüllt}
+
+Beton auf Zug
+-------------
+
+Beton auf Zug – GZT
+-------------------
+
+Am Kopf eines Bolzens
+---------------------
+
+Zug der einen Reihe, wie unter «Druck unter der Ankerplatte»
+    T_{Ed} = 35.5\,\mathrm{kN}
+
+Zug je Bolzen
+    N_{Ed,1} = \frac{T_{Ed}}{n} = \frac{35.5\,\mathrm{kN}}{2} = 17.8\,\mathrm{kN}
+
+Womit der Kopf auf den Beton drückt   [SN EN 1992-4, 7.2.1.5, aus zweiter Hand]
+    A_h = \frac{\pi}{4} \cdot \left(\left(d_K\right)^{2} - \left(d\right)^{2}\right) = \frac{\pi}{4} \cdot \left(\left(35\,\mathrm{mm}\right)^{2} - \left(22\,\mathrm{mm}\right)^{2}\right) = 582\,\mathrm{mm}^{2}
+
+Bis der Kopf durch den Beton zieht   [SN EN 1992-4, 7.2.1.5, aus zweiter Hand]
+    N_{Rd,p} = \frac{k_2 \cdot A_h \cdot f_{ck}}{\gamma_c} = \frac{7.5 \cdot 582\,\mathrm{mm}^{2} \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} = 87.3\,\mathrm{kN}
+
+Kraft gegen Widerstand
+    N_{Ed,1} = 17.8\,\mathrm{kN} \quad \le \quad N_{Rd,p} = 87.3\,\mathrm{kN}
+
+Ausbruch des Betons
+-------------------
+
+Zug der einen Reihe
+    N_{Ed,g} = 35.5\,\mathrm{kN}
+
+Tiefe der Bolzen, bis unter den Kopf   [nach Vorgabe]
+    h_{ef} = h - k = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+
+Der Kegel eines Bolzens allein, in N und mm   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    \begin{aligned}
+      N^{0}_{Rk,c} &= k_1 \cdot \sqrt{f_{ck}} \cdot \left(h_{ef}\right)^{1.5} \\
+      &= 8.9 \cdot \sqrt{30} \cdot \left(140\right)^{1.5} \\
+      &= 80.8\,\mathrm{kN} \quad \left(f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ h_{ef}\ \text{in}\ \mathrm{mm}\right)
+    \end{aligned}
+
+Seine Fläche an der Oberfläche   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    A^{0}_{c,N} = \left(3 \cdot h_{ef}\right)^{2} = \left(3 \cdot 140\,\mathrm{mm}\right)^{2} = 176400\,\mathrm{mm}^{2}
+
+Die Fläche aller zusammen, bis zu den Rändern des Betons   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    A_{c,N} = h_A \cdot b_A = 420\,\mathrm{mm} \cdot 540\,\mathrm{mm} = 226800\,\mathrm{mm}^{2}
+
+Beiwert für einen nahen Rand   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    \psi_s = \min\left[0.7 + 0.3 \cdot \frac{c}{1.5 \cdot h_{ef}};\ 1\right] = \min\left[0.7 + 0.3 \cdot \frac{1500\,\mathrm{mm}}{1.5 \cdot 140\,\mathrm{mm}};\ 1\right] = 1
+
+Beiwert für kurze Bolzen in dichter Bewehrung   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    \psi_{re} = \min\left[0.5 + \frac{h_{ef}}{200\,\mathrm{mm}};\ 1\right] = \min\left[0.5 + \frac{140\,\mathrm{mm}}{200\,\mathrm{mm}};\ 1\right] = 1
+
+Bis der Beton mit den Bolzen ausbricht   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    \begin{aligned}
+      N_{Rd,c} &= \frac{1}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re} \\
+      &= \frac{1}{1.5} \cdot 80.8\,\mathrm{kN} \cdot \frac{226800\,\mathrm{mm}^{2}}{176400\,\mathrm{mm}^{2}} \cdot 1 \cdot 1 \\
+      &= 69.2\,\mathrm{kN}
+    \end{aligned}
+
+Kraft gegen Widerstand
+    N_{Ed,g} = 35.5\,\mathrm{kN} \quad \le \quad N_{Rd,c} = 69.2\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{Nc,\text{GZT}} = \frac{N_{Rd,c}}{N_{Ed,g}} = \frac{69.2\,\mathrm{kN}}{35.5\,\mathrm{kN}} = 1.95 \quad \Rightarrow \quad \text{erfüllt}
+
+Beton auf Schub
+---------------
+
+Beton auf Schub – GZT
+---------------------
+
+Vor einem Bolzen
+----------------
+
+Schub je Bolzen, auf alle verteilt   [nach Vorgabe]
+    V_{Ed,1} = \frac{V_{Ed}}{2 \cdot n} = \frac{80\,\mathrm{kN}}{2 \cdot 2} = 20\,\mathrm{kN}
+
+Was der Beton vor einem Bolzen auf Schub trägt   [SIA 264:2014, 6.1.2.1, (30) und (31)]
+    \begin{aligned}
+      P_{Rd,c} &= \frac{0.29 \cdot \left(d\right)^{2} \cdot \sqrt{f_{ck} \cdot E_{cm}}}{1.25} \\
+      &= \frac{0.29 \cdot \left(22\,\mathrm{mm}\right)^{2} \cdot \sqrt{30\,\mathrm{N}/\mathrm{mm}^{2} \cdot 33620\,\mathrm{N}/\mathrm{mm}^{2}}}{1.25} \\
+      &= 112.8\,\mathrm{kN}
+    \end{aligned}
+
+Kraft gegen Widerstand
+    V_{Ed,1} = 20\,\mathrm{kN} \quad \le \quad P_{Rd,c} = 112.8\,\mathrm{kN}
+
+Ausbruch nach hinten
+--------------------
+
+Tiefe der Bolzen, bis unter den Kopf   [nach Vorgabe]
+    h_{ef} = h - k = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+
+Der Kegel eines Bolzens allein, in N und mm   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    \begin{aligned}
+      N^{0}_{Rk,c} &= k_1 \cdot \sqrt{f_{ck}} \cdot \left(h_{ef}\right)^{1.5} \\
+      &= 8.9 \cdot \sqrt{30} \cdot \left(140\right)^{1.5} \\
+      &= 80.8\,\mathrm{kN} \quad \left(f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ h_{ef}\ \text{in}\ \mathrm{mm}\right)
+    \end{aligned}
+
+Seine Fläche an der Oberfläche   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    A^{0}_{c,N} = \left(3 \cdot h_{ef}\right)^{2} = \left(3 \cdot 140\,\mathrm{mm}\right)^{2} = 176400\,\mathrm{mm}^{2}
+
+Die Fläche aller zusammen, bis zu den Rändern des Betons   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    A_{c,N} = h_A \cdot b_A = 580\,\mathrm{mm} \cdot 540\,\mathrm{mm} = 313200\,\mathrm{mm}^{2}
+
+Beiwert für einen nahen Rand   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    \psi_s = \min\left[0.7 + 0.3 \cdot \frac{c}{1.5 \cdot h_{ef}};\ 1\right] = \min\left[0.7 + 0.3 \cdot \frac{1500\,\mathrm{mm}}{1.5 \cdot 140\,\mathrm{mm}};\ 1\right] = 1
+
+Beiwert für kurze Bolzen in dichter Bewehrung   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    \psi_{re} = \min\left[0.5 + \frac{h_{ef}}{200\,\mathrm{mm}};\ 1\right] = \min\left[0.5 + \frac{140\,\mathrm{mm}}{200\,\mathrm{mm}};\ 1\right] = 1
+
+Bis die Bolzen den Beton nach hinten ausbrechen   [SN EN 1992-4, 7.2.2.4, aus zweiter Hand]
+    \begin{aligned}
+      V_{Rd,cp} &= \frac{k_8}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re} \\
+      &= \frac{2}{1.5} \cdot 80.8\,\mathrm{kN} \cdot \frac{313200\,\mathrm{mm}^{2}}{176400\,\mathrm{mm}^{2}} \cdot 1 \cdot 1 \\
+      &= 191.2\,\mathrm{kN}
+    \end{aligned}
+
+Kraft gegen Widerstand
+    V_{Ed} = 80\,\mathrm{kN} \quad \le \quad V_{Rd,cp} = 191.2\,\mathrm{kN}
+
+Kante, zu der die Querkraft drückt
+----------------------------------
+
+Sie ist weiter weg als 10 · h_ef und 60 · d und zählt nicht (SN EN 1992-4, 7.2.2.5, aus zweiter
+Hand).
+
+Seitliche Kante
+---------------
+
+Sie ist weiter weg als 10 · h_ef und 60 · d und zählt nicht (SN EN 1992-4, 7.2.2.5, aus zweiter
+Hand).
+
+Erfüllungsgrad
+    \alpha_{Vc,\text{GZT}} = \frac{V_{Rd,cp}}{V_{Ed}} = \frac{191.2\,\mathrm{kN}}{80\,\mathrm{kN}} = 2.39 \quad \Rightarrow \quad \text{erfüllt}
+
+Beton auf Zug und Schub
+-----------------------
+
+Beton auf Zug und Schub – GZT
+-----------------------------
+
+Zug im Beton, ausgenützt
+    \beta_N = \frac{N_{Ed,g}}{N_{Rd,c}} = \frac{35.5\,\mathrm{kN}}{69.2\,\mathrm{kN}} = 0.513
+
+Schub im Beton, ausgenützt
+    \beta_V = \frac{V_{Ed}}{V_{Rd,cp}} = \frac{80\,\mathrm{kN}}{191.2\,\mathrm{kN}} = 0.418
+
+Beide zusammen, als Teil der Last, die der Beton trägt   [SN EN 1992-4, 7.2.3, aus zweiter Hand]
+    \eta_{c} = \left(\left(\beta_N\right)^{1.5} + \left(\beta_V\right)^{1.5}\right)^{2/3} = \left(\left(0.513\right)^{1.5} + \left(0.418\right)^{1.5}\right)^{2/3} = 0.741
+
+Beides zusammen gegen eins
+    \eta_{c} = 0.741 \quad \le \quad 1 = 1
+
+Erfüllungsgrad
+    \alpha_{NV,\text{GZT}} = \frac{1}{\eta_{c}} = \frac{1}{0.741} = 1.35 \quad \Rightarrow \quad \text{erfüllt}
+
 Grundbruch: Fundament Stütze
 ----------------------------
 
@@ -15768,6 +16185,15 @@ Höhe vom Zugband bis unten
 Von der Ausklinkung bis zur Mitte der Aufhängung
     e_h = e_1 + \frac{\left(n_h - 1\right) \cdot s_h}{2}
 
+Breite des Streifens, der drückt   [nach Vorgabe]
+    b_c = \min\left[b_P;\ t_B + 2 \cdot c\right]
+
+Von der Mitte der Platte bis zum äusseren Ende des Drucks   [nach Vorgabe]
+    r_c = \min\left[\frac{h_P}{2};\ \frac{h_B}{2} + c\right]
+
+Breite, auf der die Platte den Zug der Bolzen zum Blech trägt   [nach Vorgabe]
+    b_t = \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\right]
+
 Abscheren der Schrauben
 -----------------------
 
@@ -16397,6 +16823,108 @@ Verankerung der Stäbe unten
 
 Von der Stirne bis hinter die Aufhängung   [nach Vorgabe]
     l_u = 2 \cdot e_h - c
+
+Druck unter der Ankerplatte
+---------------------------
+
+V greift neben der Platte an und dreht an ihr
+    M_{Ed} = V_{Ed} \cdot e
+
+Von den gezogenen Bolzen bis zum äusseren Ende des Drucks   [nach Vorgabe]
+    D = \frac{p}{2} + r_c
+
+Wie hoch der gedrückte Streifen ist   [nach Vorgabe]
+    y = D - \sqrt{\left(D\right)^{2} - \frac{2 \cdot \left(M_{Ed} - N_{Ed} \cdot p / 2\right)}{b_c \cdot f_{cd}}}
+
+Der Druck in ihm   [nach Vorgabe]
+    C_{Ed} = b_c \cdot y \cdot f_{cd}
+
+Zug der einen Reihe   [nach Vorgabe]
+    T_{Ed} = C_{Ed} + N_{Ed}
+
+So hoch darf er höchstens sein: bis zur Mitte der Platte   [nach Vorgabe]
+    y_{max} = r_c
+
+Was der Beton dort trägt   [nach Vorgabe]
+    C_{Rd} = b_c \cdot y_{max} \cdot f_{cd}
+
+Biegung der Ankerplatte
+-----------------------
+
+Zug je Bolzen
+    N_{Ed,1} = \frac{T_{Ed}}{n}
+
+Moment in der Platte am Blech, aus den Bolzen einer Seite   [nach Vorgabe]
+    M_{p,Ed} = N_{Ed,1} \cdot \Sigma m
+
+Stahl der Kopfbolzen
+--------------------
+
+Querschnitt eines Bolzens
+    A_s = \frac{\pi \cdot \left(d\right)^{2}}{4}
+
+Widerstandsbeiwert des Bolzens auf Zug   [SN EN 1992-4, 7.2.1.3, aus zweiter Hand]
+    \gamma_{Ms} = \max\left[1.2 \cdot \frac{f_{u,B}}{f_{y,B}};\ 1.4\right]
+
+Was der Schaft auf Zug trägt   [SN EN 1992-4, 7.2.1.3, aus zweiter Hand]
+    N_{Rd,s} = \frac{A_s \cdot f_{u,B}}{\gamma_{Ms}}
+
+Was der Schaft auf Schub trägt   [SIA 264:2014, 6.1.2.1, (30) und (31)]
+    V_{Rd,s} = \frac{0.8 \cdot f_{u} \cdot A_s}{1.25}
+
+Schub je Bolzen, auf alle verteilt   [nach Vorgabe]
+    V_{Ed,1} = \frac{V_{Ed}}{2 \cdot n}
+
+Zug und Schub zusammen, quadratisch   [SN EN 1992-4, 7.2.3, aus zweiter Hand]
+    \eta_{B} = \sqrt{\left(\frac{N_{Ed,1}}{N_{Rd,s}}\right)^{2} + \left(\frac{V_{Ed,1}}{V_{Rd,s}}\right)^{2}}
+
+Beton auf Zug
+-------------
+
+Womit der Kopf auf den Beton drückt   [SN EN 1992-4, 7.2.1.5, aus zweiter Hand]
+    A_h = \frac{\pi}{4} \cdot \left(\left(d_K\right)^{2} - \left(d\right)^{2}\right)
+
+Bis der Kopf durch den Beton zieht   [SN EN 1992-4, 7.2.1.5, aus zweiter Hand]
+    N_{Rd,p} = \frac{k_2 \cdot A_h \cdot f_{ck}}{\gamma_c}
+
+Tiefe der Bolzen, bis unter den Kopf   [nach Vorgabe]
+    h_{ef} = h - k
+
+Der Kegel eines Bolzens allein, in N und mm   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    N^{0}_{Rk,c} = k_1 \cdot \sqrt{f_{ck}} \cdot \left(h_{ef}\right)^{1.5} \quad \left(f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ h_{ef}\ \text{in}\ \mathrm{mm}\right)
+
+Seine Fläche an der Oberfläche   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    A^{0}_{c,N} = \left(3 \cdot h_{ef}\right)^{2}
+
+Die Fläche aller zusammen, bis zu den Rändern des Betons   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    A_{c,N} = h_A \cdot b_A
+
+Beiwert für einen nahen Rand   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    \psi_s = \min\left[0.7 + 0.3 \cdot \frac{c}{1.5 \cdot h_{ef}};\ 1\right]
+
+Beiwert für kurze Bolzen in dichter Bewehrung   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    \psi_{re} = \min\left[0.5 + \frac{h_{ef}}{200\,\mathrm{mm}};\ 1\right]
+
+Bis der Beton mit den Bolzen ausbricht   [SN EN 1992-4, 7.2.1.4, aus zweiter Hand]
+    N_{Rd,c} = \frac{1}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re}
+
+Beton auf Schub
+---------------
+
+Was der Beton vor einem Bolzen auf Schub trägt   [SIA 264:2014, 6.1.2.1, (30) und (31)]
+    P_{Rd,c} = \frac{0.29 \cdot \left(d\right)^{2} \cdot \sqrt{f_{ck} \cdot E_{cm}}}{1.25}
+
+Bis die Bolzen den Beton nach hinten ausbrechen   [SN EN 1992-4, 7.2.2.4, aus zweiter Hand]
+    V_{Rd,cp} = \frac{k_8}{\gamma_c} \cdot N^{0}_{Rk,c} \cdot \frac{A_{c,N}}{A^{0}_{c,N}} \cdot \psi_s \cdot \psi_{re}
+
+Beton auf Zug und Schub
+-----------------------
+
+Zug im Beton, ausgenützt
+    \beta_N = \frac{N_{Ed,g}}{N_{Rd,c}}
+
+Beide zusammen, als Teil der Last, die der Beton trägt   [SN EN 1992-4, 7.2.3, aus zweiter Hand]
+    \eta_{c} = \left(\left(\beta_N\right)^{1.5} + \left(\beta_V\right)^{1.5}\right)^{2/3}
 
 Fundament
 ---------
@@ -17655,6 +18183,28 @@ Was wo wirkt
     Stäbe unten im Träger        GZT          T_{u,Rd} = 262.3\,\mathrm{kN}  T_{u,Ed} = 200.0\,\mathrm{kN}          1.31
     Verankerung der Stäbe unten  GZT                 l_u = 195\,\mathrm{mm}     l_{b,h} = 160\,\mathrm{mm}          1.22
 
+Träger an der Wand
+------------------
+
+Angaben zur Verbindung
+    h_P = 260\,\mathrm{mm} \qquad b_P = 200\,\mathrm{mm} \qquad t_P = 20\,\mathrm{mm} \qquad n = 2 \qquad d = 22\,\mathrm{mm} \qquad h = 150\,\mathrm{mm} \qquad e = 60\,\mathrm{mm}
+
+Was wo wirkt
+    Kombination  M_{Ed}\ [\mathrm{kNm}]  T_{Ed}\ [\mathrm{kN}]  C_{Ed}\ [\mathrm{kN}]
+    -----------  ----------------------  ---------------------  ---------------------
+    GZT                            4.80                   35.5                   15.5
+
+    Nachweis                     Bezeichnung                                Widerstand                                        Einwirkung  \alpha_{eff}
+    ---------------------------  -----------  ----------------------------------------  ------------------------------------------------  ------------
+    Spannung im Blech            GZT          f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}  \sigma_{v,Ed} = 77.6\,\mathrm{N}/\mathrm{mm}^{2}          4.36
+    Kehlnaht                     GZT           F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}              F_{Ed} = 388\,\mathrm{N}/\mathrm{mm}          3.15
+    Druck unter der Ankerplatte  GZT                       C_{Rd} = 278.1\,\mathrm{kN}                        C_{Ed} = 15.5\,\mathrm{kN}         17.93
+    Biegung der Ankerplatte      GZT                     M_{p,Rd} = 2.84\,\mathrm{kNm}                     M_{p,Ed} = 0.96\,\mathrm{kNm}          2.96
+    Stahl der Kopfbolzen         GZT                                             1 = 1                                  \eta_{B} = 0.243          4.12
+    Beton auf Zug                GZT                      N_{Rd,c} = 69.2\,\mathrm{kN}                      N_{Ed,g} = 35.5\,\mathrm{kN}          1.95
+    Beton auf Schub              GZT                    V_{Rd,cp} = 191.2\,\mathrm{kN}                        V_{Ed} = 80.0\,\mathrm{kN}          2.39
+    Beton auf Zug und Schub      GZT                                             1 = 1                                  \eta_{c} = 0.741          1.35
+
 Fundament Stütze
 ----------------
 
@@ -18848,6 +19398,35 @@ Werte
     Erfüllungsgrad Zugband – GZT                                                              \alpha_{T,\text{GZT}}                                                     1.36            berechnet
     Erfüllungsgrad Verankerung des Zugbands – GZT                                             \alpha_{l,\text{GZT}}                                                     1.12            berechnet
     Abstand der Bügel unter sich                                                              s_h                                                                         50  mm        Vorgabe
+    Dicke der Kehlnaht, auf jeder Seite des Blechs                                            a                                                                            5  mm        Vorgabe
+    Breite der Ankerplatte                                                                    b_P                                                                        200  mm        Vorgabe
+    Von den oberen Bolzen zum oberen Rand des Betons                                          c_o                                                                       1500  mm        Vorgabe
+    Von den äussersten Bolzen zum seitlichen Rand des Betons                                  c_s                                                                       1500  mm        Vorgabe
+    Von den unteren Bolzen zum unteren Rand des Betons                                        c_u                                                                       1500  mm        Vorgabe
+    Durchmesser des Schafts                                                                   d                                                                           22  mm        Vorgabe
+    Durchmesser des Kopfs                                                                     d_K                                                                         35  mm        Vorgabe
+    Dicke des Betons hinter der Platte                                                        d_W                                                                        250  mm        Vorgabe
+    Abstand der Querkraft von der Platte                                                      e                                                                           60  mm        Vorgabe
+    Zugfestigkeit der Bolzen                                                                  f_{u,B}                                                                    450  N/mm²     Vorgabe
+    Zugfestigkeit des Schweissguts                                                            f_{uE}                                                                     510  N/mm²     Vorgabe
+    Streckgrenze der Bolzen                                                                   f_{y,B}                                                                    350  N/mm²     Vorgabe
+    Abstand der Bolzen nebeneinander                                                          g                                                                          120  mm        Vorgabe
+    Höhe des Blechs, längs der Platte                                                         h_B                                                                        220  mm        Vorgabe
+    Länge der Bolzen mit Kopf, nach dem Schweissen                                            h                                                                          150  mm        Vorgabe
+    Höhe der Ankerplatte                                                                      h_P                                                                        260  mm        Vorgabe
+    Höhe des Kopfs                                                                            k                                                                           10  mm        Vorgabe
+    Kopfbolzen nebeneinander, in jeder der zwei Reihen                                        n                                                                            2            Vorgabe
+    Erfüllungsgrad Biegung der Ankerplatte – GZT                                              \alpha_{Mp,\text{GZT}}                                                    2.96            berechnet
+    Erfüllungsgrad Druck unter der Ankerplatte – GZT                                          \alpha_{C,\text{GZT}}                                                    17.93            berechnet
+    Erfüllungsgrad Beton auf Zug und Schub – GZT                                              \alpha_{NV,\text{GZT}}                                                    1.35            berechnet
+    Erfüllungsgrad Beton auf Schub – GZT                                                      \alpha_{Vc,\text{GZT}}                                                    2.39            berechnet
+    Erfüllungsgrad Beton auf Zug – GZT                                                        \alpha_{Nc,\text{GZT}}                                                    1.95            berechnet
+    Erfüllungsgrad Spannung im Blech – GZT                                                    \alpha_{sig,\text{GZT}}                                                   4.36            berechnet
+    Erfüllungsgrad Stahl der Kopfbolzen – GZT                                                 \alpha_{B,\text{GZT}}                                                     4.12            berechnet
+    Erfüllungsgrad Kehlnaht – GZT                                                             \alpha_{Fw,\text{GZT}}                                                    3.15            berechnet
+    Abstand der zwei Reihen                                                                   p                                                                          160  mm        Vorgabe
+    Dicke des Blechs                                                                          t_B                                                                         12  mm        Vorgabe
+    Dicke der Ankerplatte                                                                     t_P                                                                         20  mm        Vorgabe
     Breite des Betons unter der Stütze, in der Richtung der Flansche                          B                                                                         1200  mm        Vorgabe
     Höhe des Betons unter der Stütze                                                          H                                                                          500  mm        Vorgabe
     Länge des Betons unter der Stütze, in der Richtung des Stegs                              L                                                                         1200  mm        Vorgabe

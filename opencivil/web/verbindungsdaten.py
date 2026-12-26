@@ -28,6 +28,7 @@ from opencivil.verbindungen.arten import (
     stuetzenfuss, stuetzenstoss, vollgewinde, winkelanschluss,
 )
 from opencivil.verbindungen.arten.auflage import Auflage
+from opencivil.verbindungen.arten.ankerplatte import Ankerplatte
 from opencivil.verbindungen.arten.aussenbleche import Aussenbleche
 from opencivil.verbindungen.arten.balkenschuh import Balkenschuh
 from opencivil.verbindungen.arten.betonauflager import Betonauflager
@@ -68,6 +69,7 @@ from opencivil.verbindungen.mittel.formteil import Datenblattwert
 from opencivil.verbindungen.mittel.nagel import Bohrung, Drahtgroesse, Nagelart, Nagelgroesse
 from opencivil.verbindungen.mittel.querdruck import Eindrueckung, Verfahren
 from opencivil.verbindungen.mittel.anker import Verankerung
+from opencivil.verbindungen.mittel.kopfbolzen import Betonzustand
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
 from opencivil.verbindungen.mittel.stabduebel import Bolzengroesse, Stabduebelgroesse
 from opencivil.verbindungen.mittel.vollgewinde import Gewindegroesse
@@ -351,6 +353,14 @@ def _an_der_betonfuge(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
                     A=zahlformel("A_s", fuge.A_s, MM2, 0)))]
 
 
+def _an_der_ankerplatte(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    b = befund.bausteine
+    return [zeile(T("Im Schnitt zeigt die Linie, wo die Querkraft angreift. Die Bolzen halten {h} tief, und der "
+                    "Beton bricht mit ihnen bis {c} daneben aus.",
+                    h=zahlformel("h_{ef}", si(b.bolzen.bolzen.h_ef * 1e3, MM), MM, 0),
+                    c=zahlformel(r"1.5 \cdot h_{ef}", si(b.bolzen.bolzen.h_ef * 1.5e3, MM), MM, 0)))]
+
+
 def _an_der_konsole(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     s = befund.bausteine
     return [zeile(T("In der Ansicht zeigt die Linie, wie die Last in die Stütze geht; oben hält sie das Zugband mit "
@@ -377,7 +387,7 @@ _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Vollgewindeanschluss: _an_schraegen_schrauben, Balkenschuh: _am_formteil,
     Winkelverbinder: _am_formteil,
     Stuetzenfuss: _am_fuss, Eingespannt: _an_den_ankern,
-    Stahlauflager: _unter_dem_traeger,
+    Stahlauflager: _unter_dem_traeger, Ankerplatte: _an_der_ankerplatte,
     Holzstuetze: _unter_der_holzstuetze, SchwelleAufBeton: _unter_der_schwelle,
     Betonierfuge: _an_der_betonfuge, Bewehrungsanschluss: _an_der_betonfuge, Konsole: _an_der_konsole,
     Betonauflager: _am_ausgeklinkten_ende}
@@ -446,6 +456,7 @@ def katalog() -> Dict[str, Any]:
         "querrichtungen": stellungen(stuetzenfuss.Querrichtung, bild="vb-richtung"),
         "schubwege": stellungen(stuetzenfuss.Schubweg, bild="vb-schub"),
         "verankerungen": stellungen(Verankerung, bild="vb-anker"),
+        "betonzustaende": stellungen(Betonzustand, bild="vb-zustand"),
         "halte": stellungen(Halt, bild="vb-halt"),
         "fugenflaechen": stellungen(Fugenflaeche),
         "stablagen": stellungen(Stablage, bild="vb-lage"),

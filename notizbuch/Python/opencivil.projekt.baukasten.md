@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a46656afadc
+erzeugt: a4a2803b0ec9
 art: modul
 tags: [modul]
 ---
@@ -461,6 +461,7 @@ mit `art="schlitzblech"` ein `holz` an Schlitzblechen, mit
 `art="stuetzenfuss"` eine Stahlstütze auf `beton`, mit
 `art="einspannung"` eine mit Ankern aus `betonstahl`, mit
 `art="stahlauflager"` ein `traeger` auf einer Lagerplatte auf `beton`, mit
+`art="ankerplatte"` ein Blech an einer Platte mit Kopfbolzen in `beton`, mit
 `art="holzstuetze"` eine Holzstütze und mit `art="schwellebeton"` eine
 Schwelle auf `beton`, mit `art="betonierfuge"` oder `art="bewehrungsanschluss"` ein `beton_2` auf
 `beton`, mit Stäben aus `betonstahl`, und mit `art="konsole"` eine Konsole oder mit

@@ -255,15 +255,15 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       stehen die schrägen Vollgewindeschrauben, die genagelten Lochbleche, die
       genagelten Laschen, der Balkenschuh und die Winkelverbinder: Teil 8 ist
       fertig (2026-12-25), nach der SIA 265 von 2012. Von Teil 9 steht der
-      Träger auf Beton, die Konsole und das ausgeklinkte Auflager; es folgen die
-      Ankerplatte und der Köcher; 10 Rohrknoten und Seltenes. Zum Stützenfuss gehören
+      Träger auf Beton, die Konsole, das ausgeklinkte Auflager und die Ankerplatte;
+      es folgt der Köcher; 10 Rohrknoten und Seltenes. Zum Stützenfuss gehören
       später noch Rohre als Stütze und als Knagge.
 
 - [ ] **Normen, die nur der Benutzer beschaffen kann:** SIA 265:2021 (auch
       für die heutigen Holzwerte), SN EN 1993-1-8 (biegesteife
       Stirnplatte), SN EN 1992-4 und SIA 179 (Anker auf Zug im Beton).
       Für die beiden SN EN gibt es Ersatz aus dem Netz, siehe [[Unterlagen Verbindungen]],
-      «Aus dem Netz»: damit gehen Anker und Kopfbolzen; an der Norm prüfen, sobald sie da ist.
+      «Aus dem Netz»: die Ankerplatte rechnet damit; an der Norm prüfen, sobald sie da ist.
 
 - [ ] **Untergeschoss im Grundwasser.** Die Auftriebssicherheit und die
       Bodenplatte unter Wasserdruck. Klein. SIA 260 und SIA 267.
