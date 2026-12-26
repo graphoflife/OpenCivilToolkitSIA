@@ -241,4 +241,7 @@ SAETZE: Dict[str, str] = {
     "Wo sie an der Stütze sitzt": "Where it sits on the [Stütze:sg]",
     "{n} {n:Anschluss|Anschlüsse}": "{n} {n:attachment|attachments}",
     "{stuetze}, {n} {n:Anschluss|Anschlüsse}": "{stuetze}, {n} {n:attachment|attachments}",
+    "Welche Seite des Rohrs in der Ebene des Blechs liegt":
+        "Which side of the [Rohr:sg] lies in the plane of the [Blech:sg]",
+    "Der Stahl des Rohrs": "The steel of the [Rohr:sg]",
 }

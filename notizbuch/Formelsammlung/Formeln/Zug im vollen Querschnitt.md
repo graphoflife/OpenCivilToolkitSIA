@@ -1,5 +1,5 @@
 ---
-erzeugt: cd00cd0846b4
+erzeugt: f249088a17e7
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 5.1.2.1, (38)"
@@ -32,10 +32,12 @@ $$
 ## Im Code
 
 - [[opencivil.verbindungen.nachweise#Lochriss.riss|Lochriss.riss]]
+- [[opencivil.verbindungen.nachweise_rohr#RohrAmSchlitz|RohrAmSchlitz._voll]]
 
 ## Themen
 
 - [[Riss durch die Löcher]]
+- [[Rohr am Schlitz]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

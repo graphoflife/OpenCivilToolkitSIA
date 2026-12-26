@@ -1,5 +1,5 @@
 ---
-erzeugt: f640807267b3
+erzeugt: 5d9f3cde4faa
 art: modul
 tags: [modul]
 ---
@@ -755,6 +755,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.verbindungen.nachweise_knoten]]
 - [[opencivil.verbindungen.nachweise_koecher]]
 - [[opencivil.verbindungen.nachweise_nagel]]
+- [[opencivil.verbindungen.nachweise_rohr]]
 - [[opencivil.verbindungen.nachweise_stabwerk]]
 - [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.verbindungen.nachweise_stoss]]

@@ -701,4 +701,10 @@ SAETZE: Dict[str, str] = {
             " nella platea al piede: le due distano {z}."),
     "Unter dem Knoten wirkt in der Stütze {N}, zwischen den Anschlüssen höchstens {V}.":
         "Sotto [Knoten:il] agisce {N} [Stütze:nel]; tra gli attacchi al massimo {V}.",
+    (
+        "Die strichpunktierte Linie ist die Systemlinie. Am Anfang des Rohrs trägt das Knotenblech"
+        " auf der Breite {b}."):
+        (
+            "La linea a tratto e punto è [Systemlinie:il]. All’inizio [Rohr:del], [Knotenblech:il]"
+            " porta sulla larghezza {b}."),
 }

@@ -2985,4 +2985,15 @@ SAETZE: Dict[str, str] = {
         (
             "il collegamento «{name}» prende «{kombination}» da più estremità – per [Knoten:il] ne"
             " serve esattamente una"),
+    "Flaches Rohr am Knotenblech": "[Rohr:Sg] piatto su [Knotenblech:un]",
+    "Länge l_S": "Lunghezza l_S",
+    "Rohr an Knotenblech": "[Rohr:Sg] su [Knotenblech:un]",
+    "Rohr unter Druck": "[Rohr:Sg] in compressione",
+    "Rohr zu nah an der Naht": "[Rohr:Sg] troppo vicino [Naht:al]",
+    "Rundrohr am Knotenblech": "[Rohr:Sg] tondo su [Knotenblech:un]",
+    "Schlitz s_R": "Intaglio s_R",
+    "Strebe aus einem Rohr": "Diagonale in [Rohr:sg]",
+    "Zu kurze Nähte am Rohr": "[Naht:Pl] troppo corte [Rohr:sul]",
+    "{profil} ist kein Rohr": "{profil} non è [Rohr:un]",
+    "Rundrohr mit kürzeren Nähten": "[Rohr:Sg] tondo con [Naht:pl] più corte",
 }

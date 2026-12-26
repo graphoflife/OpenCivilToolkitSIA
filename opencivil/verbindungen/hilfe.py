@@ -191,6 +191,29 @@ FUGENSTAEBE = [
     [T("Ende unten"), T("ein Haken spart 15 Durchmesser Länge, kürzer als 10 wird es nie")],
 ]
 
+#: Was am Knotenblech und an seiner Naht gleich ist, welcher Stab auch daran sitzt.
+_KNOTENBLECH = {
+    "zeilen": [
+        [T("Stahl an der Naht"), T("der Gurt oder die Stütze, an die das Blech geschweisst "
+                                   "ist. Das Bauteil selbst prüft die App nicht")],
+        ["α, g", T("der Winkel zwischen Stab und Naht, und auf der Systemlinie der Abstand "
+                   "von der Naht bis zum Stab")],
+        ["b_K, l_K", T("so breit ist das Blech an seinem Ende, und so lang die Naht; "
+                       "dazwischen sind die Ränder gerade")],
+        ["e_N", T("liegt die Mitte der Naht neben der Systemlinie, bekommt die Naht ein "
+                  "Moment")],
+    ],
+}
+
+#: Die Kraft in einem Stab an einem Knotenblech.
+_KNOTENBLECH_KRAFT = {
+    "zeilen": [
+        [T("Was"), T("je Kombination die Bemessungswerte der Kraft im Stab")],
+        ["N", T("die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken von "
+                "Stab und Blech nicht und sagt es")],
+    ],
+}
+
 HILFE: Dict[str, Dict[str, dict]] = {
     "fahnenblech": {
         "bauteile": {
@@ -370,25 +393,28 @@ HILFE: Dict[str, Dict[str, dict]] = {
                 ["e_K", T("von der letzten Schraube zum Ende des Blechs")],
             ],
         },
-        "blech": {
+        "blech": _KNOTENBLECH,
+        "kombinationen": _KNOTENBLECH_KRAFT,
+    },
+    "rohranschluss": {
+        "rohr": {
             "zeilen": [
-                [T("Stahl an der Naht"), T("der Gurt oder die Stütze, an die das Blech geschweisst "
-                                           "ist. Das Bauteil selbst prüft die App nicht")],
-                ["α, g", T("der Winkel zwischen Stab und Naht, und auf der Systemlinie der Abstand "
-                           "von der Naht bis zum Stab")],
-                ["b_K, l_K", T("so breit ist das Blech an seinem Ende, und so lang die Naht; "
-                               "dazwischen sind die Ränder gerade")],
-                ["e_N", T("liegt die Mitte der Naht neben der Systemlinie, bekommt die Naht ein "
-                          "Moment")],
+                [T("Reihe"), T("Rechteckrohre warm- oder kaltgefertigt, oder Rundrohre")],
+                [T("Seite am Blech"), T("nur bei ungleichen Seiten: welche in der Ebene des Blechs liegt. So weit "
+                                        "liegen die Nähte auseinander")],
             ],
         },
-        "kombinationen": {
+        "schlitz": {
             "zeilen": [
-                [T("Was"), T("je Kombination die Bemessungswerte der Kraft im Stab")],
-                ["N", T("die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken von "
-                        "Stab und Blech nicht und sagt es")],
+                ["l_S", T("so lang ist jede der vier Nähte. Kurze Nähte schwächen auch das Rohr: seine Wände neben dem "
+                          "Blech müssen dann allein tragen")],
+                ["s_R", T("der Schlitz, 1 bis 2 mm breiter als das Blech. Um ihn ist das Rohr am Ende der Nähte "
+                          "schwächer")],
+                ["a_R", T("die Nähte zwischen Rohr und Blech, zwei auf jeder Seite")],
             ],
         },
+        "blech": _KNOTENBLECH,
+        "kombinationen": _KNOTENBLECH_KRAFT,
     },
     "traegerstoss": {
         "bauteile": {

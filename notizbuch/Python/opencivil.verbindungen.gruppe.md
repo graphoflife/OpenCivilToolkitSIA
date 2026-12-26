@@ -1,5 +1,5 @@
 ---
-erzeugt: dbf072948aa5
+erzeugt: a608a5ad2d7f
 art: modul
 tags: [modul]
 ---
@@ -148,6 +148,7 @@ Die Schraube mit der grössten Kraft.
 ## Gebraucht von
 
 - [[opencivil.verbindungen.ankerplatte]]
+- [[opencivil.verbindungen.arten.blechform]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.genagelt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
@@ -155,6 +156,7 @@ Die Schraube mit der grössten Kraft.
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.profilstoss_bild]]
+- [[opencivil.verbindungen.arten.rohr]]
 - [[opencivil.verbindungen.arten.stahlknoten]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.traegerende]]

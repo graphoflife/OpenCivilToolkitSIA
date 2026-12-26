@@ -1,5 +1,5 @@
 ---
-erzeugt: 4c365e0e1a59
+erzeugt: 359bcf55c100
 art: modul
 tags: [modul]
 ---
@@ -142,6 +142,7 @@ Dasselbe, gekippt: was längs x lag, steht.
 - [[opencivil.verbindungen.arten.balkenschuh]]
 - [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.betonauflager_bild]]
+- [[opencivil.verbindungen.arten.blechform_bild]]
 - [[opencivil.verbindungen.arten.druck]]
 - [[opencivil.verbindungen.arten.druck_bild]]
 - [[opencivil.verbindungen.arten.einspannung]]
@@ -171,6 +172,8 @@ Dasselbe, gekippt: was längs x lag, steht.
 - [[opencivil.verbindungen.arten.profilstoss_bild]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.rahmenknoten_bild]]
+- [[opencivil.verbindungen.arten.rohr]]
+- [[opencivil.verbindungen.arten.rohr_bild]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]

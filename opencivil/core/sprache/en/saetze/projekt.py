@@ -2987,4 +2987,15 @@ SAETZE: Dict[str, str] = {
         (
             "“{name}” does not sit on a steel [Stütze:sg] – a joint takes [Fahnenblech:a], a short"
             " [Stirnplatte:sg], angle cleats, [Stab:a] on [Knotenblech:a] or [Rahmenknoten:a]"),
+    "Flaches Rohr am Knotenblech": "Flat [Rohr:sg] on [Knotenblech:a]",
+    "Länge l_S": "Length l_S",
+    "Rohr an Knotenblech": "[Rohr:Sg] on [Knotenblech:a]",
+    "Rohr unter Druck": "[Rohr:Sg] in compression",
+    "Rohr zu nah an der Naht": "[Rohr:Sg] too close to the [Naht:sg]",
+    "Rundrohr am Knotenblech": "Round [Rohr:sg] on [Knotenblech:a]",
+    "Schlitz s_R": "Slot s_R",
+    "Strebe aus einem Rohr": "Brace made of [Rohr:a]",
+    "Zu kurze Nähte am Rohr": "[Naht:Pl] at the [Rohr:sg] too short",
+    "{profil} ist kein Rohr": "{profil} is not [Rohr:a]",
+    "Rundrohr mit kürzeren Nähten": "Round [Rohr:sg] with shorter [Naht:pl]",
 }

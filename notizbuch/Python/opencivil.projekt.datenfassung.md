@@ -1,5 +1,5 @@
 ---
-erzeugt: 005a5c62c3f5
+erzeugt: 6ccf8b338807
 art: modul
 tags: [modul]
 ---
@@ -577,6 +577,15 @@ def stahlknoten(roh: Any) -> Tuple[Any, List[str]]
 ```
 
 Der Uebergang zum Stahlknoten, der mehrere Verbindungen zusammenfasst (2026-12-25):
+eine Verbindung hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
+
+### rohranschluss
+
+```python
+def rohranschluss(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum geschlitzten Rohr an einem Knotenblech (2026-12-25):
 eine Verbindung hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung

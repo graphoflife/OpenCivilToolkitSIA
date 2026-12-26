@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c960eac655f
+erzeugt: ef6e5ccdef45
 art: modul
 tags: [modul]
 ---
@@ -812,6 +812,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.arten.rohr]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
@@ -846,6 +847,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.verbindungen.nachweise_knoten]]
 - [[opencivil.verbindungen.nachweise_koecher]]
 - [[opencivil.verbindungen.nachweise_nagel]]
+- [[opencivil.verbindungen.nachweise_rohr]]
 - [[opencivil.verbindungen.nachweise_stabwerk]]
 - [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.verbindungen.nachweise_stoss]]

@@ -3017,4 +3017,15 @@ SAETZE: Dict[str, str] = {
             "« {name} » ne se trouve pas sur une [Stütze:sg] en acier – [Knoten:un] accepte "
             "[Fahnenblech:un], une [Stirnplatte:sg] courte, des [Winkelprofil:pl], [Stab:un] sur "
             "[Knotenblech:sg] ou [Rahmenknoten:un]"),
+    "Flaches Rohr am Knotenblech": "[Rohr:Sg] plat sur [Knotenblech:un]",
+    "Länge l_S": "Longueur l_S",
+    "Rohr an Knotenblech": "[Rohr:Sg] sur [Knotenblech:un]",
+    "Rohr unter Druck": "[Rohr:Sg] en compression",
+    "Rohr zu nah an der Naht": "[Rohr:Sg] trop près [Naht:du]",
+    "Rundrohr am Knotenblech": "[Rohr:Sg] rond sur [Knotenblech:un]",
+    "Schlitz s_R": "Fente s_R",
+    "Strebe aus einem Rohr": "Diagonale en [Rohr:sg]",
+    "Zu kurze Nähte am Rohr": "[Naht:Pl] trop courtes sur [Rohr:le]",
+    "{profil} ist kein Rohr": "{profil} n’est pas [Rohr:un]",
+    "Rundrohr mit kürzeren Nähten": "[Rohr:Sg] rond à [Naht:pl] plus courtes",
 }

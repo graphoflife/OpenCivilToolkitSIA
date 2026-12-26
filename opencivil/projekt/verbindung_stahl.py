@@ -2,9 +2,9 @@
 opencivil/projekt/verbindung_stahl.py -- biegesteife Stahlverbindungen, wie die Oberfläche sie beschreibt.
 
 VERANTWORTUNG:
-Die Masse des geschweissten Rahmenknotens und des Stosses mit Laschen, je als
-speicherbare Datenklasse (:class:`~opencivil.projekt.artteil.Artteil`), und die Anschlüsse
-eines Knotens. Träger, Stütze und ihre Stähle
+Die Masse des geschweissten Rahmenknotens, des Rohrs an seinem Knotenblech und des Stosses mit
+Laschen, je als speicherbare Datenklasse (:class:`~opencivil.projekt.artteil.Artteil`), und die
+Anschlüsse eines Knotens. Träger, Stütze und ihre Stähle
 stehen am Eintrag (:mod:`opencivil.projekt.verbindung`).
 """
 
@@ -13,15 +13,15 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Dict, Iterator, List, Tuple
 
-from opencivil.core.einheiten import EINHEITSLOS, MM, N_PRO_MM2
+from opencivil.core.einheiten import EINHEITSLOS, GRAD, MM, N_PRO_MM2
 from opencivil.core.sprache import T
-from opencivil.projekt.artteil import Artteil, nur_i_profile
+from opencivil.projekt.artteil import Artteil, nur_i_profile, nur_rohre
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.stahlprofile.tabelle import profil
 from opencivil.verbindungen.arten import (
-    profilstoss as am_stoss, rahmenknoten as am_knoten, stuetzenstoss as an_der_stuetze,
+    profilstoss as am_stoss, rahmenknoten as am_knoten, rohr as am_blech, stuetzenstoss as an_der_stuetze,
 )
 from opencivil.verbindungen.arten.fahnenblech import Abstandswahl
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
@@ -71,6 +71,41 @@ class RahmenknotenEintrag(Artteil):
 
     def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
         return eintrag.traeger
+
+
+@dataclass
+class RohranschlussEintrag(Artteil):
+    """Eine Strebe aus einem Rohr, geschlitzt an ihrem Knotenblech."""
+
+    VORGABEN = am_blech.VORGABEN
+
+    rohr: str = "RRW 100 x 100 x 5"
+    seite: am_blech.Rohrseite = am_blech.Rohrseite.LANG
+    """Nur gebraucht, wo das Rohr zwei verschiedene Seiten hat."""
+
+    l_S: float = bereich(160.0, heisst=T("Länge l_S"), einheit=MM, ab=40.0)
+    s_R: float = bereich(14.0, heisst=T("Schlitz s_R"), einheit=MM, ueber=0.0)
+    a_R: float = bereich(3.0, heisst=T("Kehlnaht a_R"), einheit=MM, ueber=0.0)
+    t: float = bereich(12.0, heisst=T("Dicke t"), einheit=MM, ueber=0.0, bis=40.0)
+    b_K: float = bereich(180.0, heisst=T("Breite b_K"), einheit=MM, ueber=0.0)
+    alpha: float = bereich(45.0, heisst=T("Winkel α"), einheit=GRAD, ab=20.0, bis=160.0)
+    g: float = bereich(80.0, heisst=T("Abstand g"), einheit=MM, ueber=0.0)
+    l_K: float = bereich(340.0, heisst=T("Länge l_K"), einheit=MM, ueber=0.0)
+    e_N: float = bereich(0.0, heisst=T("Versatz e_N"), einheit=MM)
+    a: float = bereich(5.0, heisst=T("Kehlnaht a"), einheit=MM, ueber=0.0)
+    f_uE: float = bereich(510.0, heisst=T("Schweissgut f_uE"), einheit=N_PRO_MM2, ueber=0.0)
+
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        return (self,)
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        return {"rohr": profil(self.rohr), "seite": self.seite}
+
+    def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
+        return nur_rohre(self.rohr, wo)
+
+    def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
+        return self.rohr
 
 
 @dataclass

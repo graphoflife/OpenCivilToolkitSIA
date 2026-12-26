@@ -1,5 +1,5 @@
 ---
-erzeugt: ea778e96bb25
+erzeugt: 1a0de91a6c79
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 6.3.2.2, (87)"
@@ -39,6 +39,7 @@ $$
 - [[Kehlnähte am Fuss]]
 - [[Kehlnaht am Flansch]]
 - [[Kehlnaht am Steg]]
+- [[Nähte am Rohr]]
 - [[Nähte der Rippen]]
 - [[Naht der Stegbleche]]
 

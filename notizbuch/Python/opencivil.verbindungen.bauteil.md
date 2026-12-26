@@ -1,5 +1,5 @@
 ---
-erzeugt: 8c5698d687e4
+erzeugt: 1896f5491dfa
 art: modul
 tags: [modul]
 ---
@@ -250,6 +250,7 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.verbindungen.arten.konsole]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.arten.rohr]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.stahlauflager]]

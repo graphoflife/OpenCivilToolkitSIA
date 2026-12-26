@@ -1,5 +1,5 @@
 ---
-erzeugt: 894b0300a439
+erzeugt: d4ce67ef4150
 art: modul
 tags: [modul]
 ---
@@ -40,6 +40,7 @@ def raum(f: 'Form') -> Raumbild
 ## Braucht
 
 - [[opencivil.core.sprache]]
+- [[opencivil.verbindungen.arten.blechform_bild]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.raumbild]]

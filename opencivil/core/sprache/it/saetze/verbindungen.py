@@ -5442,4 +5442,107 @@ SAETZE: Dict[str, str] = {
     "Massgebend ist der Schnitt {ort}.": "È determinante la posizione {ort}.",
     "{name}: was eine Schraube von beiden Seiten auf den Steg drückt":
         "{name}: quanto [Schraube:un] preme [Steg:sul] da entrambi i lati",
+    "Am Rohr: {hinweis}": "[Rohr:Sul]: {hinweis}",
+    "Block im Knotenblech": "Blocco [Knotenblech:nel]",
+    "Breite des Schlitzes im Rohr": "Larghezza dell’intaglio [Rohr:nel]",
+    "Breite, die im Knotenblech am Anfang des Rohrs trägt":
+        "Larghezza che porta [Knotenblech:nel] all’inizio [Rohr:del]",
+    (
+        "Das Blech steht neben dem Rohr zu wenig vor: von der Achse des Stabs zu seinem Rand sind "
+        "es {ist:.0f} mm, mit der Naht braucht es {ab:.0f} mm."):
+        (
+            "[Blech:Il] sporge troppo poco accanto [Rohr:al]: [Achse:dal] [Stab:del] [Rand:al] ci "
+            "sono {ist:.0f} mm; con [Naht:il] ne servono {ab:.0f}."),
+    "Das Rohr kommt der Naht des Blechs zu nah: g muss mindestens {ab:.0f} mm sein.":
+        "[Rohr:Il] è troppo vicino [Naht:al] [Blech:del]: g deve essere almeno {ab:.0f} mm.",
+    "Das volle Rohr fliesst": "[Rohr:Il] intero snerva",
+    "Der Block zwischen den Nähten.": "Il blocco tra [Naht:i].",
+    "Der Schlitz ist mehr als halb so breit wie das Rohr.":
+        "L’intaglio supera la metà della larghezza [Rohr:del].",
+    "Dicke der Kehlnähte am Rohr": "Spessore [Kehlnaht:dei] [Rohr:sul]",
+    (
+        "Die Nähte sind kürzer, als das Rohr in der Ebene des Blechs breit ist, {ab:.0f} mm: für "
+        "das Ende des Schlitzes gibt es dann keinen Beiwert. Längere Nähte helfen."):
+        (
+            "[Naht:I] sono più corte della larghezza [Rohr:del] parallela [Blech:al], {ab:.0f} mm:"
+            " per la fine dell’intaglio non c’è allora un coefficiente. Aiutano [Naht:pl] più "
+            "lunghe."),
+    "Die kürzere Seite liegt in der Ebene des Blechs: das Rohr steht weiter vor":
+        "Il lato più corto è parallelo [Blech:al]: [Rohr:il] sporge di più",
+    "Die kürzere|seite": "Il più corto",
+    "Die längere Seite liegt in der Ebene des Blechs: die Nähte liegen weiter auseinander":
+        "Il lato più lungo è parallelo [Blech:al]: [Naht:i] sono più distanti",
+    "Die längere|seite": "Il più lungo",
+    "Druck am Ende des Schlitzes": "Compressione alla fine dell’intaglio",
+    (
+        "Eine Strebe aus einem Rohr, am Ende geschlitzt und mit vier Nähten an ein Blech "
+        "geschweisst: für Zug und Druck"):
+        (
+            "Una diagonale in [Rohr:sg], con un intaglio all’estremità, saldata [Blech:al] con "
+            "quattro [Naht:pl]: per trazione e compressione"),
+    "Etwas mehr als die Dicke des Blechs": "Poco più dello spessore [Blech:del]",
+    "Fläche des Rohrs ohne die beiden Schlitze": "Area [Rohr:del] senza i due intagli",
+    (
+        "Im Knotenblech breitet sich die Kraft vom Ende des Blechs bis zum Anfang des Rohrs unter "
+        "30° aus, höchstens bis zum näheren Rand; c ist der Abstand bis dorthin."):
+        (
+            "[Knotenblech:Nel] la forza si diffonde a 30° dalla fine [Blech:del] all’inizio "
+            "[Rohr:del], al massimo fino [Rand:al] più vicino; c è la distanza fin lì."),
+    "In allen vier Nähten gleich.": "Uguale in tutte e quattro le [Naht:pl].",
+    "Je Naht, auf ihrer ganzen Länge gleich": "Per [Naht:sg], uniforme su tutta la lunghezza",
+    "Kehlnaht am Rohr": "[Kehlnaht:Sg] [Rohr:sul]",
+    "Länge der Nähte": "Lunghezza [Naht:dei]",
+    "Länge jeder der vier Nähte am Rohr": "Lunghezza di ognuna delle quattro [Naht:pl] [Rohr:sul]",
+    "Mindestens so lang, wie das Rohr in der Ebene des Blechs breit ist":
+        "Almeno pari alla larghezza [Rohr:del] parallela [Blech:al]",
+    "Nähte am Rohr": "[Naht:Pl] [Rohr:sul]",
+    "Rechteckrohre warm- oder kaltgefertigt, oder Rundrohre":
+        "[Rohr:pl] rettangolari, finiti a caldo o formati a freddo, oppure [Rohr:pl] tondi",
+    "Rohr am Schlitz": "[Rohr:Sg] all’intaglio",
+    "Schlitz und Nähte": "Intaglio e [Naht:pl]",
+    "Schub in der Wand des Rohrs neben den vier Nähten":
+        "[Schub:Sg] [Wand:nel] [Rohr:del] accanto alle quattro [Naht:pl]",
+    "Schubverzug: ab {ab:.0f} mm Naht trägt ein Rundrohr am Schlitz voll":
+        (
+            "Ritardo a [Schub:sg]: da {ab:.0f} mm di [Naht:sg], un [Rohr:sg] tondo porta per "
+            "intero all’intaglio"),
+    "Schubverzug: welcher Teil des Rohrs am Ende des Schlitzes trägt":
+        "Ritardo a [Schub:sg]: quale parte [Rohr:del] porta alla fine dell’intaglio",
+    "Seite am Blech": "Lato [Blech:sul]",
+    "Unter Druck reisst nichts aus.": "In compressione non si strappa nulla.",
+    "Von der Mitte des Blechs zum Schwerpunkt des halben Rohrs":
+        "Dalla metà [Blech:del] [Schwerpunkt:al] del mezzo [Rohr:sg]",
+    "Zug am Ende des Schlitzes": "Trazione alla fine dell’intaglio",
+    "Zug gegen Widerstand des Blocks": "Trazione contro [Widerstand:sg] del blocco",
+    "Zug quer zwischen den Nähten, Schub längs neben ihnen":
+        "Trazione di traverso tra [Naht:i], [Schub:sg] lungo di esse",
+    "am Ende des Schlitzes": "alla fine dell’intaglio",
+    "das volle Rohr": "[Rohr:il] intero",
+    "die Nähte zwischen Rohr und Blech, zwei auf jeder Seite":
+        "[Naht:i] tra [Rohr:sg] e [Blech:sg], due per lato",
+    "die Wand des Rohrs neben den Nähten": "[Wand:il] [Rohr:del] accanto [Naht:ai]",
+    "im Streifen am Anfang des Rohrs": "nella striscia all’inizio [Rohr:del]",
+    (
+        "nur bei ungleichen Seiten: welche in der Ebene des Blechs liegt. So weit liegen die Nähte"
+        " auseinander"):
+        "solo con lati diversi: quale è parallelo [Blech:al]. È la distanza tra [Naht:i]",
+    (
+        "so lang ist jede der vier Nähte. Kurze Nähte schwächen auch das Rohr: seine Wände neben "
+        "dem Blech müssen dann allein tragen"):
+        (
+            "la lunghezza di ognuna delle quattro [Naht:pl]. [Naht:Pl] corte indeboliscono anche "
+            "[Rohr:il]: le sue [Wand:pl] accanto [Blech:al] devono allora portare da sole"),
+    (
+        "{rohr} mit einem Schlitz über einem Knotenblech von {t:.0f} mm, mit vier Kehlnähten von "
+        "je {l:.0f} mm."):
+        (
+            "{rohr} con un intaglio su [Knotenblech:un] di {t:.0f} mm, con quattro [Kehlnaht:pl] "
+            "di {l:.0f} mm ciascuna."),
+    "Schnitt längs, von oben": "[Schnitt:Sg] in lungo, dall’alto",
+    (
+        "der Schlitz, 1 bis 2 mm breiter als das Blech. Um ihn ist das Rohr am Ende der Nähte "
+        "schwächer"):
+        (
+            "l’intaglio, da 1 a 2 mm più largo [Blech:del]. Indebolisce [Rohr:il] alla fine "
+            "[Naht:dei]"),
 }

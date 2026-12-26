@@ -36,7 +36,8 @@ def verbindungen(p: Projekt) -> None:
     (:func:`_stuetzenfuesse`), die eingespannten (:func:`_einspannungen`), die
     Träger auf Beton (:func:`_stahlauflager`), die Konsolen (:func:`_konsolen`), die
     ausgeklinkten Auflager (:func:`_betonauflager`), die Ankerplatten (:func:`_ankerplatten`), die
-    Köcher (:func:`_koecher`) und die Stahlknoten (:func:`_stahlknoten`).
+    Köcher (:func:`_koecher`), die Stahlknoten (:func:`_stahlknoten`) und die geschlitzten Rohre
+    (:func:`_rohre`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -97,6 +98,7 @@ def verbindungen(p: Projekt) -> None:
     _ankerplatten(p)
     _koecher(p)
     _stahlknoten(p)
+    _rohre(p)
 
 
 def _stirnplatten(p: Projekt) -> None:
@@ -765,3 +767,26 @@ def _stahlknoten(p: Projekt) -> None:
         T("Volle Last"), V=0.0, N=-100.0)
     p.verbindung(T("Noch ohne Verbindung"), art="stahlknoten", stahlknoten={
         "anschluesse": [*einer, {"seite": "links"}]}).kombination(T("Volle Last"), V=0.0, N=-100.0)
+
+
+def _rohre(p: Projekt) -> None:
+    """
+    Ein Rundrohr mit langen Nähten: am Schlitz trägt es voll; mit kürzeren nicht mehr. Ein Rechteckrohr
+    mit der kürzeren Seite am Blech. Eines unter Druck: das Knicken des Blechs bleibt offen. Eines mit zu
+    kurzen Nähten, das auch am Schlitz keinen Nachweis hat. Eines, das der Naht des Blechs zu nah kommt.
+    """
+    rund = p.verbindung(T("Rundrohr am Knotenblech"), art="rohranschluss", rohranschluss={
+        "rohr": "ROR 114.3 x 5", "g": 90.0, "l_K": 360.0})
+    rund.kombination(T("Volle Last"), V=0.0, N=300.0)
+    rund.kombination(T("Bauzustand"), V=0.0, N=40.0)
+    p.verbindung(T("Rundrohr mit kürzeren Nähten"), art="rohranschluss", rohranschluss={
+        "rohr": "ROR 88.9 x 5", "l_S": 100.0}).kombination(T("Volle Last"), V=0.0, N=200.0)
+    p.verbindung(T("Flaches Rohr am Knotenblech"), art="rohranschluss", rohranschluss={
+        "rohr": "RRW 120 x 80 x 5", "seite": "kurz", "alpha": 60.0, "e_N": 20.0}).kombination(
+        T("Volle Last"), V=0.0, N=220.0)
+    p.verbindung(T("Rohr unter Druck"), art="rohranschluss", rohranschluss={
+        "alpha": 90.0, "g": 20.0, "l_K": 240.0}).kombination(T("Mit Wind"), V=0.0, N=-150.0)
+    p.verbindung(T("Zu kurze Nähte am Rohr"), art="rohranschluss", rohranschluss={"l_S": 80.0}).kombination(
+        T("Volle Last"), V=0.0, N=300.0)
+    p.verbindung(T("Rohr zu nah an der Naht"), art="rohranschluss", rohranschluss={"g": 50.0}).kombination(
+        T("Volle Last"), V=0.0, N=80.0)

@@ -20,12 +20,13 @@ from opencivil.core.sprache import T
 from opencivil.core.wahl import stellungen
 from opencivil.projekt import Aufbau
 from opencivil.projekt.verbindung import VerbindungEintrag
+from opencivil.projekt.artteil import ROHRE
 from opencivil.stahlprofile.formen import I_PROFIL
 from opencivil.stahlprofile.tabelle import PROFILREIHEN
 from opencivil.stahlprofile.winkel import WINKEL
 from opencivil.verbindungen.arten import (
-    ARTEN, Paarung, gekreuzt, holzende, knotenblech, lochblech, nagelstoss, profilstoss, rahmenknoten, schlitzblech,
-    stuetzenfuss, stuetzenstoss, vollgewinde, winkelanschluss,
+    ARTEN, Paarung, gekreuzt, holzende, knotenblech, lochblech, nagelstoss, profilstoss, rahmenknoten, rohr,
+    schlitzblech, stuetzenfuss, stuetzenstoss, vollgewinde, winkelanschluss,
 )
 from opencivil.verbindungen.arten.auflage import Auflage
 from opencivil.verbindungen.arten.ankerplatte import Ankerplatte
@@ -57,6 +58,7 @@ from opencivil.verbindungen.arten.vollgewinde import Vollgewindeanschluss
 from opencivil.verbindungen.arten.winkelverbinder import Winkelverbinder, Winkelzahl
 from opencivil.verbindungen.arten.schwellebeton import SchwelleAufBeton
 from opencivil.verbindungen.arten.stahlauflager import Stahlauflager
+from opencivil.verbindungen.arten.rohr import Rohranschluss
 from opencivil.verbindungen.arten.stahlknoten import Stahlknoten
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
@@ -180,6 +182,11 @@ def _am_knoten(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
         zeilen.append(zeile(T("Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den "
                               "Schrauben.", **werte)))
     return zeilen
+
+
+def _am_rohr(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    return [zeile(T("Die strichpunktierte Linie ist die Systemlinie. Am Anfang des Rohrs trägt das Knotenblech auf der "
+                    "Breite {b}.", b=zahlformel("b_{eff}", si(befund.form.b_eff * 1e3, MM), MM, 0)))]
 
 
 def _am_laschenstoss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
@@ -399,7 +406,7 @@ def _am_ausgeklinkten_ende(verbindung: Any, befund: Verbindungsbefund) -> List[l
 #: Je Art, was unter ihrem Bild steht.
 _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte,
-    Winkelanschluss: _an_winkeln, Knotenblech: _am_knoten, Rahmenknoten: _am_rahmen,
+    Winkelanschluss: _an_winkeln, Knotenblech: _am_knoten, Rohranschluss: _am_rohr, Rahmenknoten: _am_rahmen,
     Stahlknoten: _an_der_stuetze,
     Traegerstoss: _am_laschenstoss,
     Stuetzenstoss: _am_stuetzenstoss,
@@ -441,6 +448,8 @@ def katalog() -> Dict[str, Any]:
         "stabzahlen": stellungen(knotenblech.Stabzahl),
         "schenkel": stellungen(knotenblech.Schenkelwahl),
         "systemlinien": stellungen(knotenblech.Systemlinie),
+        "rohrreihen": [r.kurz for r in PROFILREIHEN if r.form.bauart in ROHRE],
+        "rohrseiten": stellungen(rohr.Rohrseite),
         "flanschlaschen": stellungen(profilstoss.Flanschlaschen, bild="vb-flanschlaschen"),
         "momentwege": stellungen(profilstoss.Momentweg),
         "stossdruckwege": stellungen(stuetzenstoss.Druckweg, bild="vb-stossdruck"),

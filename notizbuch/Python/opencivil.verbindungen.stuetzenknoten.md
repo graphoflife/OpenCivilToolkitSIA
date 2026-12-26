@@ -1,5 +1,5 @@
 ---
-erzeugt: cbd656ec5c17
+erzeugt: 6052468cb8cb
 art: modul
 tags: [modul]
 ---
@@ -413,9 +413,11 @@ Das grösste Moment um die starke Achse, ausserhalb der Schubfelder.
 
 - [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.projekt.verbindung_stahl]]
+- [[opencivil.verbindungen.arten.blechform]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.arten.rohr]]
 - [[opencivil.verbindungen.arten.stahlknoten]]
 - [[opencivil.verbindungen.arten.stahlknoten_bild]]
 - [[opencivil.verbindungen.arten.stirnplatte]]

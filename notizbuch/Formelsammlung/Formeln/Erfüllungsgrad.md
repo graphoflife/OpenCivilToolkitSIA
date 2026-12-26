@@ -1,5 +1,5 @@
 ---
-erzeugt: f24ceb3fa0ed
+erzeugt: f35dbf1e04b1
 art: formel
 tags: [formel]
 ---
@@ -149,6 +149,9 @@ $$
 - [[Senkrechte Stäbe des Köchers]]
 - [[Stütze am Knoten]]
 - [[Schub in der Stütze]]
+- [[Nähte am Rohr]]
+- [[Rohr am Schlitz]]
+- [[Block im Knotenblech]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

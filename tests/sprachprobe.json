@@ -532,6 +532,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder rohranschluss": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder scheibe": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -962,6 +966,7 @@
   "web/js/vb_maske.js": 1,
   "web/js/vb_profilstoss.js": 4,
   "web/js/vb_rahmenknoten.js": 4,
+  "web/js/vb_rohr.js": 2,
   "web/js/vb_stirnplatte.js": 3,
   "web/js/vb_stuetzenfuss.js": 10,
   "web/js/vb_vollgewinde.js": 4,

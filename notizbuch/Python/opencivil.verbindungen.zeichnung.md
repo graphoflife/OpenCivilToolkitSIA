@@ -1,5 +1,5 @@
 ---
-erzeugt: 41479b75df97
+erzeugt: 05b3234f71d8
 art: modul
 tags: [modul]
 ---
@@ -144,6 +144,8 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.balkenschuh]]
 - [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.betonauflager_bild]]
+- [[opencivil.verbindungen.arten.blechform]]
+- [[opencivil.verbindungen.arten.blechform_bild]]
 - [[opencivil.verbindungen.arten.druck]]
 - [[opencivil.verbindungen.arten.druck_bild]]
 - [[opencivil.verbindungen.arten.einspannung]]
@@ -173,6 +175,8 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.profilstoss_bild]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.rahmenknoten_bild]]
+- [[opencivil.verbindungen.arten.rohr]]
+- [[opencivil.verbindungen.arten.rohr_bild]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]

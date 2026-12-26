@@ -2106,6 +2106,21 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     Kontakt nur N, mittig und auf der ganzen Fläche mit f_y/γ_M1.
   - **Quer zum Steg** halten die Laschen der Flansche die 2.5 %, je zur Hälfte;
     in der Ebene des Stegs die am Steg, zusammen mit V gilt der grössere Wert.
+- Das geschlitzte Rohr am Knotenblech, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Der Schubverzug am Ende des Schlitzes.** Die SIA 263 verlangt, ihn zu
+    berücksichtigen (4.3.5.3), und gibt keine Formel. Gerechnet ist U = 1 − x/l wie
+    in der AISC 360, gelesen in Dowswell, Engineering Journal 3/2021, nicht in der
+    Norm selbst. x gilt vom Blech zum Schwerpunkt der Rohrhälfte, aus den
+    Aussenmassen: das ist etwas zu vorsichtig.
+  - **Ein Rundrohr trägt ab l = 1.3 · D voll,** nach den Versuchen von Cheng und
+    Kulak, Engineering Journal 4/2000.
+  - **Sind die Nähte kürzer als das Rohr breit,** gilt der Beiwert nicht: der Nachweis
+    bleibt offen, ausser etwas anderes am Rohr reicht schon nicht.
+  - **Unter Druck** gilt am Schlitz die Fläche ohne ihn mit f_y, ohne Schubverzug.
+  - **Der Block im Blech** ist gerechnet wie an Schrauben (6.2.4), mit den Nähten als
+    Scherlinien. Vom Blech trägt am Anfang des Rohrs ein Streifen unter 30°.
+  - **Das Blech** steht neben Rohr und Naht mindestens 5 mm vor. Die Stirn des Blechs
+    im Schlitz ist nicht angeschweisst.
 - Der Stahlknoten, mehrere Anschlüsse an einer Stütze, nach Vorgabe, nicht
   nachgeschlagen – je prüfen:
   - **Reines Gleichgewicht:** N, V und M gelten gleich über dem obersten Anschluss,

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0f99f150a5a9
+erzeugt: 3436a221358f
 art: modul
 tags: [modul]
 ---
@@ -25,6 +25,8 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.betonauflager_bild]] – Ansicht und Schnitt eines ausgeklinkten Trägerendes.
 - [[opencivil.verbindungen.arten.betonierfuge]] – eine Betonierfuge unter Schub, mit oder ohne Stäbe.
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]] – eine Wand auf ihrem Fundament, mit Anschlussbewehrung.
+- [[opencivil.verbindungen.arten.blechform]] – das Knotenblech, an dem ein Stab sitzt.
+- [[opencivil.verbindungen.arten.blechform_bild]] – das Knotenblech im Bild, mit seiner Naht und dem Gurt.
 - [[opencivil.verbindungen.arten.druck]] – was Verbindungen teilen, in denen Holz auf Holz drückt.
 - [[opencivil.verbindungen.arten.druck_bild]] – Ansicht und Schnitt, wo Holz auf Holz drückt.
 - [[opencivil.verbindungen.arten.einspannung]] – eine Stahlstütze, im Beton eingespannt.
@@ -61,6 +63,8 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.profilstoss_bild]] – Ansicht, Blick von oben und Schnitt eines Stosses mit Laschen.
 - [[opencivil.verbindungen.arten.rahmenknoten]] – ein Träger, biegesteif an den Flansch einer Stütze geschweisst.
 - [[opencivil.verbindungen.arten.rahmenknoten_bild]] – Ansicht und Schnitt eines geschweissten Rahmenknotens.
+- [[opencivil.verbindungen.arten.rohr]] – ein geschlitztes Rohr an einem Knotenblech.
+- [[opencivil.verbindungen.arten.rohr_bild]] – Ansicht und Schnitt eines geschlitzten Rohrs am Knotenblech.
 - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
 - [[opencivil.verbindungen.arten.schwelle]] – eine Stütze aus Holz steht auf einer Schwelle.
 - [[opencivil.verbindungen.arten.schwellebeton]] – eine Schwelle aus Holz auf Beton.
@@ -116,6 +120,7 @@ Womit verbunden wird.
 - `STIRNPLATTE = ('stirnplatte', beschriftung(T('Kurze Stirnplatte')), T('Gelenkig: ei…`
 - `WINKELANSCHLUSS = ('winkelanschluss', beschriftung(T('Winkelanschluss')), T('Gelenkig: …`
 - `KNOTENBLECH = ('knotenblech', beschriftung(T('Stab an Knotenblech')), T('Ein Winkel…`
+- `ROHRANSCHLUSS = ('rohranschluss', beschriftung(T('Rohr an Knotenblech')), T('Eine Str…`
 - `RAHMENKNOTEN = ('rahmenknoten', beschriftung(T('Rahmenknoten')), T('Biegesteif: Flan…`
 - `TRAEGERSTOSS = ('traegerstoss', beschriftung(T('Trägerstoss')), T('Biegesteif: zwei …`
 - `STUETZENSTOSS = ('stuetzenstoss', beschriftung(T('Stützenstoss')), T('Zwei Stücke der…`
@@ -179,6 +184,7 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.arten.rohr]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]

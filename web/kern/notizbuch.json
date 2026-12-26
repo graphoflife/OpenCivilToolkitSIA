@@ -509,6 +509,24 @@
       "bereich": ""
     },
     {
+      "name": "Nähte am Rohr",
+      "pfad": "Formelsammlung/Themen/Nähte am Rohr.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Rohr am Schlitz",
+      "pfad": "Formelsammlung/Themen/Rohr am Schlitz.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Block im Knotenblech",
+      "pfad": "Formelsammlung/Themen/Block im Knotenblech.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -1330,6 +1348,17 @@
       ],
       "themen": [
         "Holz im Anschluss"
+      ]
+    },
+    {
+      "name": "Ausreissen des Blechs zwischen zwei Nähten",
+      "pfad": "Formelsammlung/Formeln/Ausreissen des Blechs zwischen zwei Nähten.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{Rd,b}"
+      ],
+      "themen": [
+        "Block im Knotenblech"
       ]
     },
     {
@@ -3226,6 +3255,17 @@
       ]
     },
     {
+      "name": "Druck im geschlitzten Rohr",
+      "pfad": "Formelsammlung/Formeln/Druck im geschlitzten Rohr.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd,net}"
+      ],
+      "themen": [
+        "Rohr am Schlitz"
+      ]
+    },
+    {
       "name": "Druck im Holz, ohne Knicken",
       "pfad": "Formelsammlung/Formeln/Druck im Holz, ohne Knicken.md",
       "art": "formel",
@@ -4051,6 +4091,9 @@
         "Senkrechte Stäbe des Köchers",
         "Stütze am Knoten",
         "Schub in der Stütze",
+        "Nähte am Rohr",
+        "Rohr am Schlitz",
+        "Block im Knotenblech",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -4401,6 +4444,17 @@
       ],
       "themen": [
         "Stabquerschnitte"
+      ]
+    },
+    {
+      "name": "Fläche eines geschlitzten Rohrs",
+      "pfad": "Formelsammlung/Formeln/Fläche eines geschlitzten Rohrs.md",
+      "art": "formel",
+      "zeichen": [
+        "A_{net}"
+      ],
+      "themen": [
+        "Rohr am Schlitz"
       ]
     },
     {
@@ -6026,6 +6080,7 @@
         "Kehlnähte am Fuss",
         "Kehlnaht am Flansch",
         "Kehlnaht am Steg",
+        "Nähte am Rohr",
         "Nähte der Rippen",
         "Naht der Stegbleche"
       ]
@@ -6042,6 +6097,7 @@
         "Kehlnähte am Fuss",
         "Kehlnaht am Flansch",
         "Kehlnaht am Steg",
+        "Nähte am Rohr",
         "Nähte der Rippen",
         "Naht der Stegbleche"
       ]
@@ -7413,6 +7469,17 @@
     {
       "name": "Mittragende Breite eines Knotenblechs",
       "pfad": "Formelsammlung/Formeln/Mittragende Breite eines Knotenblechs.md",
+      "art": "formel",
+      "zeichen": [
+        "b_{eff}"
+      ],
+      "themen": [
+        "Verbindungen"
+      ]
+    },
+    {
+      "name": "Mittragende Breite eines Knotenblechs an einem Rohr",
+      "pfad": "Formelsammlung/Formeln/Mittragende Breite eines Knotenblechs an einem Rohr.md",
       "art": "formel",
       "zeichen": [
         "b_{eff}"
@@ -9519,6 +9586,17 @@
       ]
     },
     {
+      "name": "Schub in der Rohrwand neben den Nähten",
+      "pfad": "Formelsammlung/Formeln/Schub in der Rohrwand neben den Nähten.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd,R}"
+      ],
+      "themen": [
+        "Rohr am Schlitz"
+      ]
+    },
+    {
       "name": "Schub in einem Stegblech",
       "pfad": "Formelsammlung/Formeln/Schub in einem Stegblech.md",
       "art": "formel",
@@ -9693,6 +9771,17 @@
       ]
     },
     {
+      "name": "Schubverzug an einem geschlitzten Rohr",
+      "pfad": "Formelsammlung/Formeln/Schubverzug an einem geschlitzten Rohr.md",
+      "art": "formel",
+      "zeichen": [
+        "U"
+      ],
+      "themen": [
+        "Rohr am Schlitz"
+      ]
+    },
+    {
       "name": "Schubwiderstand an einer Ausklinkung",
       "pfad": "Formelsammlung/Formeln/Schubwiderstand an einer Ausklinkung.md",
       "art": "formel",
@@ -9849,6 +9938,28 @@
         "Querkraft",
         "Duktilität",
         "Zwängung auf Biegung"
+      ]
+    },
+    {
+      "name": "Schwerpunkt eines halben Rechteckrohrs",
+      "pfad": "Formelsammlung/Formeln/Schwerpunkt eines halben Rechteckrohrs.md",
+      "art": "formel",
+      "zeichen": [
+        "x_S"
+      ],
+      "themen": [
+        "Rohr am Schlitz"
+      ]
+    },
+    {
+      "name": "Schwerpunkt eines halben Rundrohrs",
+      "pfad": "Formelsammlung/Formeln/Schwerpunkt eines halben Rundrohrs.md",
+      "art": "formel",
+      "zeichen": [
+        "x_S"
+      ],
+      "themen": [
+        "Rohr am Schlitz"
       ]
     },
     {
@@ -11189,6 +11300,17 @@
       ]
     },
     {
+      "name": "Vier Nähte längs unter N, je Länge",
+      "pfad": "Formelsammlung/Formeln/Vier Nähte längs unter N, je Länge.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{Ed}"
+      ],
+      "themen": [
+        "Nähte am Rohr"
+      ]
+    },
+    {
       "name": "Volumen",
       "pfad": "Formelsammlung/Formeln/Volumen.md",
       "art": "formel",
@@ -12151,6 +12273,17 @@
       ]
     },
     {
+      "name": "Zug im geschlitzten Rohr",
+      "pfad": "Formelsammlung/Formeln/Zug im geschlitzten Rohr.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd,net}"
+      ],
+      "themen": [
+        "Rohr am Schlitz"
+      ]
+    },
+    {
       "name": "Zug im Gurt eines Versatzes",
       "pfad": "Formelsammlung/Formeln/Zug im Gurt eines Versatzes.md",
       "art": "formel",
@@ -12190,7 +12323,8 @@
         "N_{Rd,s,pl}"
       ],
       "themen": [
-        "Riss durch die Löcher"
+        "Riss durch die Löcher",
+        "Rohr am Schlitz"
       ]
     },
     {
@@ -19248,6 +19382,7 @@
       "kurz": "was die Masse jeder Art einer Verbindung gemeinsam haben.",
       "stichworte": [
         "nur_i_profile",
+        "nur_rohre",
         "Artteil",
         "Artteil.traeger_der_vorgaben",
         "Artteil.wahlen",
@@ -20008,7 +20143,8 @@
         "_betonauflager",
         "_ankerplatten",
         "_koecher",
-        "_stahlknoten"
+        "_stahlknoten",
+        "_rohre"
       ]
     },
     {
@@ -20166,6 +20302,7 @@
         "ankerplatte",
         "koecher",
         "stahlknoten",
+        "rohranschluss",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -21157,6 +21294,11 @@
         "RahmenknotenEintrag.wahlen",
         "RahmenknotenEintrag.regeln_der_art",
         "RahmenknotenEintrag.profil_des_stabs",
+        "RohranschlussEintrag",
+        "RohranschlussEintrag.traeger_der_vorgaben",
+        "RohranschlussEintrag.wahlen",
+        "RohranschlussEintrag.regeln_der_art",
+        "RohranschlussEintrag.profil_des_stabs",
         "TraegerstossEintrag",
         "TraegerstossEintrag.traeger_der_vorgaben",
         "TraegerstossEintrag.wahlen",
@@ -23456,6 +23598,39 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.blechform",
+      "pfad": "Python/opencivil.verbindungen.arten.blechform.md",
+      "art": "modul",
+      "kurz": "das Knotenblech, an dem ein Stab sitzt.",
+      "stichworte": [
+        "blechfelder",
+        "Blechform",
+        "Blechform.ende",
+        "Blechform.mitte",
+        "Blechform.auf_der_naht",
+        "Blechform.umriss",
+        "Blechform.passt",
+        "Blechform.raender",
+        "Blechform.nahtpaar",
+        "Blechform.in_der_naht",
+        "Blechform.an_der_stuetze"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.blechform_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.blechform_bild.md",
+      "art": "modul",
+      "kurz": "das Knotenblech im Bild, mit seiner Naht und dem Gurt.",
+      "stichworte": [
+        "_Naht",
+        "_Naht.ort",
+        "_Naht.streifen",
+        "in_der_ansicht",
+        "im_schnitt",
+        "im_raum"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.druck",
       "pfad": "Python/opencivil.verbindungen.arten.druck.md",
       "art": "modul",
@@ -23889,9 +24064,7 @@
         "Form.stab_z",
         "Form.schrauben_x",
         "Form.ende",
-        "Form.auf_der_naht",
-        "Form.umriss",
-        "Form.raender_hinten",
+        "Form.mitte",
         "Form.rand_K",
         "Form.b_eff",
         "Form.zu_klein",
@@ -24178,6 +24351,45 @@
         "bild",
         "_dreieck",
         "_rippe",
+        "raum"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.rohr",
+      "pfad": "Python/opencivil.verbindungen.arten.rohr.md",
+      "art": "modul",
+      "kurz": "ein geschlitztes Rohr an einem Knotenblech.",
+      "stichworte": [
+        "Rohrseite",
+        "Form",
+        "Form.aus",
+        "Form.rund",
+        "Form.H",
+        "Form.B",
+        "Form.t_R",
+        "Form.ende",
+        "Form.b_eff",
+        "Form.schlitz",
+        "Form.pruefen",
+        "Form.nicht_geprueft",
+        "Form.zeichnung",
+        "Form.raumbild",
+        "Form.bausteine",
+        "Form.wirkung",
+        "Rohranschluss",
+        "Rohranschluss.fuellen",
+        "Rohranschluss.am_knoten",
+        "Rohranschluss.form_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.rohr_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.rohr_bild.md",
+      "art": "modul",
+      "kurz": "Ansicht und Schnitt eines geschlitzten Rohrs am Knotenblech.",
+      "stichworte": [
+        "bild",
+        "_haelfte",
         "raum"
       ]
     },
@@ -25518,6 +25730,21 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.nachweise_rohr",
+      "pfad": "Python/opencivil.verbindungen.nachweise_rohr.md",
+      "art": "modul",
+      "kurz": "was ein geschlitztes Rohr an seinem Blech trägt.",
+      "stichworte": [
+        "Rohrnaht",
+        "Rohrnaht.fall",
+        "RohrAmSchlitz",
+        "RohrAmSchlitz.fall",
+        "RohrAmSchlitz._schubverzug",
+        "Blechblock",
+        "Blechblock.fall"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.nachweise_stabwerk",
       "pfad": "Python/opencivil.verbindungen.nachweise_stabwerk.md",
       "art": "modul",
@@ -25633,6 +25860,19 @@
         "Raumbild.naht",
         "Raumbild.als_liste",
         "Raumbild.aufrecht"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.rohrschlitz",
+      "pfad": "Python/opencivil.verbindungen.rohrschlitz.md",
+      "art": "modul",
+      "kurz": "das geschlitzte Ende eines Rohrs an einem Blech.",
+      "stichworte": [
+        "Rohrschlitz",
+        "Rohrschlitz.A_net",
+        "Rohrschlitz.x",
+        "Rohrschlitz.voll",
+        "Rohrschlitz.U"
       ]
     },
     {

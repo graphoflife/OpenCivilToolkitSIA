@@ -717,4 +717,10 @@ SAETZE: Dict[str, str] = {
             "the bottom, the force goes into the [Platte:sg] at its foot: the two are {z} apart."),
     "Unter dem Knoten wirkt in der Stütze {N}, zwischen den Anschlüssen höchstens {V}.":
         "Below the joint, {N} acts in the [Stütze:sg]; between the attachments at most {V}.",
+    (
+        "Die strichpunktierte Linie ist die Systemlinie. Am Anfang des Rohrs trägt das Knotenblech"
+        " auf der Breite {b}."):
+        (
+            "The dash-dotted line is the [Systemlinie:sg]. At the start of the [Rohr:sg] the "
+            "[Knotenblech:sg] carries over the width {b}."),
 }

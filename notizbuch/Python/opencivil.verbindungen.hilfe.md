@@ -1,5 +1,5 @@
 ---
-erzeugt: 075db44315ce
+erzeugt: e461afde466b
 art: modul
 tags: [modul]
 ---
@@ -35,6 +35,8 @@ heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dor
 - `AUSKLINKUNG = {'zeilen': [[T('Wozu'), T('liegen Neben- und Hauptträger oben bündig,…` – Bei jeder Art mit einem Träger dieselbe.
 - `FUGE = [[T('Oberfläche'), T('glatt heisst: abgezogen und nicht weiter behand…` – Die beiden Betone und die Fläche dazwischen.
 - `FUGENSTAEBE = [[T('Wozu'), T('sie halten die Fuge zusammen: je mehr sie drücken, de…` – Was für die Stäbe in jeder Fuge gilt.
+- `_KNOTENBLECH = {'zeilen': [[T('Stahl an der Naht'), T('der Gurt oder die Stütze, an …` – Was am Knotenblech und an seiner Naht gleich ist, welcher Stab auch daran sitzt.
+- `_KNOTENBLECH_KRAFT = {'zeilen': [[T('Was'), T('je Kombination die Bemessungswerte der Kraf…` – Die Kraft in einem Stab an einem Knotenblech.
 - `HILFE = {'fahnenblech': {'bauteile': {'zeilen': [[T('Träger'), T('was angesch…`
 
 ## Braucht

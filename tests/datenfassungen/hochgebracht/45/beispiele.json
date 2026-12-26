@@ -1,5 +1,5 @@
 {
-  "datenfassung": 47,
+  "datenfassung": 48,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2744,6 +2744,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -3403,6 +3418,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -4064,6 +4094,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -4723,6 +4768,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -5384,6 +5444,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -6038,6 +6113,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -6699,6 +6789,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -7358,6 +7463,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -8019,6 +8139,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -8678,6 +8813,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -9339,6 +9489,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -9998,6 +10163,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -10659,6 +10839,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -11318,6 +11513,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -11979,6 +12189,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -12639,6 +12864,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -13298,6 +13538,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -13967,6 +14222,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -14627,6 +14897,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -15286,6 +15571,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -15955,6 +16255,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -16614,6 +16929,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -17275,6 +17605,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -17935,6 +18280,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -18594,6 +18954,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -19263,6 +19638,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -19922,6 +20312,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -20583,6 +20988,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -21242,6 +21662,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -33171,6 +33606,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -33839,6 +34289,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -34498,6 +34963,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -35159,6 +35639,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -35819,6 +36314,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -36478,6 +36988,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -37147,6 +37672,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -37815,6 +38355,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -38474,6 +39029,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -39135,6 +39705,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -39794,6 +40379,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -40455,6 +41055,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -41114,6 +41729,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -41783,6 +42413,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -42443,6 +43088,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -43102,6 +43762,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -43771,6 +44446,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -44430,6 +45120,21 @@
               "e_1": 30.0,
               "e_K": 30.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -45091,6 +45796,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -45751,6 +46471,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -46410,6 +47145,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "endet",
@@ -47087,6 +47837,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "endet",
             "flanschnaht": "kehlnaht",
@@ -47755,6 +48520,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -48415,6 +49195,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -49074,6 +49869,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -49751,6 +50561,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -50410,6 +51235,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -51071,6 +51911,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -51730,6 +52585,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -52391,6 +53261,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -53050,6 +53935,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -53711,6 +54611,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -54370,6 +55285,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -55039,6 +55969,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -55698,6 +56643,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -56359,6 +57319,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -57018,6 +57993,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -57679,6 +58669,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -58338,6 +59343,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -58999,6 +60019,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -59658,6 +60693,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -60319,6 +61369,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -60978,6 +62043,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -61639,6 +62719,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -62299,6 +63394,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -62958,6 +64068,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -63627,6 +64752,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -64286,6 +65426,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -64947,6 +66102,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -65607,6 +66777,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -66266,6 +67451,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -66943,6 +68143,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -67603,6 +68818,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -68262,6 +69492,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -68931,6 +70176,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -69599,6 +70859,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -70258,6 +71533,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -70919,6 +72209,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -71578,6 +72883,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -72239,6 +73559,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -72898,6 +74233,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -73559,6 +74909,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -74218,6 +75583,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -74879,6 +76259,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -75538,6 +76933,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -76199,6 +77609,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -76858,6 +78283,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -77535,6 +78975,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -78194,6 +79649,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -78855,6 +80325,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -79515,6 +81000,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -80174,6 +81674,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -80843,6 +82358,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -81502,6 +83032,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -82163,6 +83708,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -82822,6 +84382,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -83491,6 +85066,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -84150,6 +85740,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -84811,6 +86416,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -85471,6 +87091,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -86130,6 +87765,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -86807,6 +88457,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -87466,6 +89131,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -88127,6 +89807,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -88786,6 +90481,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -89455,6 +91165,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -90115,6 +91840,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -90774,6 +92514,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -91443,6 +93198,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -92102,6 +93872,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -92763,6 +94548,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -93422,6 +95222,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -94091,6 +95906,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -94759,6 +96589,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -95426,6 +97271,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -96103,6 +97963,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -96763,6 +98638,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -97422,6 +99312,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -98099,6 +100004,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -98758,6 +100678,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -99419,6 +101354,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -100078,6 +102028,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -100747,6 +102712,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -101406,6 +103386,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -102067,6 +104062,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -102726,6 +104736,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -103419,6 +105444,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -104078,6 +106118,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",
@@ -104739,6 +106794,21 @@
               "e_K": 40.0
             }
           },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
+          },
           "rahmenknoten": {
             "stuetzenende": "durch",
             "flanschnaht": "kehlnaht",
@@ -105398,6 +107468,21 @@
               "e_1": 40.0,
               "e_K": 40.0
             }
+          },
+          "rohranschluss": {
+            "rohr": "RRW 100 x 100 x 5",
+            "seite": "lang",
+            "l_S": 160.0,
+            "s_R": 14.0,
+            "a_R": 3.0,
+            "t": 12.0,
+            "b_K": 180.0,
+            "alpha": 45.0,
+            "g": 80.0,
+            "l_K": 340.0,
+            "e_N": 0.0,
+            "a": 5.0,
+            "f_uE": 510.0
           },
           "rahmenknoten": {
             "stuetzenende": "durch",

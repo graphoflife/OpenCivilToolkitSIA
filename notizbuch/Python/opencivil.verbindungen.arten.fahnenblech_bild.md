@@ -1,5 +1,5 @@
 ---
-erzeugt: c9a76285e6aa
+erzeugt: 1e823eb25f32
 art: modul
 tags: [modul]
 ---
@@ -88,9 +88,11 @@ def raum(f: 'Form') -> Raumbild
 
 ## Gebraucht von
 
+- [[opencivil.verbindungen.arten.blechform_bild]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech_bild]]
 - [[opencivil.verbindungen.arten.rahmenknoten_bild]]
+- [[opencivil.verbindungen.arten.rohr_bild]]
 - [[opencivil.verbindungen.arten.stahlknoten_bild]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.winkelanschluss_bild]]

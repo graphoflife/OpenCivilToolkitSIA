@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c466f08e8ac
+erzeugt: 96eeff27b48a
 art: modul
 tags: [modul]
 ---
@@ -145,6 +145,7 @@ einmal.
 - [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.arten.rohr]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]

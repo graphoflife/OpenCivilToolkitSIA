@@ -135,6 +135,12 @@ export const ZEICHEN = {
     pfade: ['M2.5 17.5h19 M2.5 21.5h19', 'M4 17.5V9l6-4.5 8 8v5', 'M8.2 13.2 18 3.4 M11.8 16.8 21.6 7',
       'M8.2 13.2l3.6 3.6', 'M12.4 12.6v.01 M15 10v.01'],
   },
+  // Ein schräges Rohr, über das Blech in der Ecke geschoben, mit seinen Nähten.
+  'vb-art-rohranschluss': {
+    pfade: ['M2.5 17.5h19 M2.5 21.5h19', 'M4 17.5V9.5l6-5 8.5 8.5v4.5', 'M9.2 11.2 17.4 3 M13.8 15.8 22 7.6',
+      'M9.2 11.2l4.6 4.6'],
+    strich: ['M11.5 13.5 21 4'],
+  },
   // Der Träger mit der Platte an seinem Ende, zwei Schrauben in den Flansch.
   'vb-art-stirnplatte': {
     pfade: ['M2.5 2v20 M7 2v20', 'M10 6.5h11.5 M10 17.5h11.5', 'M4.5 9.5h7 M4.5 14.5h7'],
@@ -521,6 +527,18 @@ export const ZEICHEN = {
   'vb-knotenblech': {
     pfade: ['M2.5 18.5h19 M2.5 22h19', 'M5 18.5V10l7-6.5L19 10v8.5'],
     flaechen: ['M5 18.5l-2.6 0L5 15.6z', 'M19 18.5l2.6 0L19 15.6z'],
+  },
+  // Das Rohr von seiner Stirn, der Schlitz in der Mitte und das Blech darin.
+  'vb-rohr': {
+    pfade: ['M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+      'M8.5 7h7v10h-7z'],
+    flaechen: ['M11 1.5h2v21h-2z'],
+  },
+  // Der Schlitz im Rohr von der Seite, mit den Nähten längs.
+  'vb-rohrschlitz': {
+    pfade: ['M4 6h17.5 M4 18h17.5 M4 6v12'],
+    flaechen: ['M4 4.4h10V6H4z', 'M4 18h10v1.6H4z'],
+    strich: ['M14 2v20'],
   },
   // Die Bauteile: Stütze und Träger allein.
   'vb-bauteile': {

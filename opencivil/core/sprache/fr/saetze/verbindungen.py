@@ -5523,4 +5523,109 @@ SAETZE: Dict[str, str] = {
     "Massgebend ist der Schnitt {ort}.": "Position déterminante : {ort}.",
     "{name}: was eine Schraube von beiden Seiten auf den Steg drückt":
         "{name} : force d’[Schraube:un] sur [Steg:le], des deux côtés",
+    "Block im Knotenblech": "Bloc dans [Knotenblech:le]",
+    "Breite des Schlitzes im Rohr": "Largeur de la fente dans [Rohr:le]",
+    "Breite, die im Knotenblech am Anfang des Rohrs trägt":
+        "Largeur qui porte dans [Knotenblech:le] au début [Rohr:du]",
+    "Das volle Rohr fliesst": "[Rohr:Le] entier se plastifie",
+    "Der Block zwischen den Nähten.": "Le bloc entre [Naht:les].",
+    "Der Schlitz ist mehr als halb so breit wie das Rohr.":
+        "La fente dépasse la moitié de la largeur [Rohr:du].",
+    "Dicke der Kehlnähte am Rohr": "Épaisseur [Kehlnaht:des] sur [Rohr:le]",
+    "Die kürzere|seite": "Le plus petit",
+    "Die längere|seite": "Le plus grand",
+    "Druck am Ende des Schlitzes": "Compression à la fin de la fente",
+    "Etwas mehr als die Dicke des Blechs": "Un peu plus que l’épaisseur [Blech:du]",
+    "Fläche des Rohrs ohne die beiden Schlitze": "Aire [Rohr:du] sans les deux fentes",
+    "In allen vier Nähten gleich.": "Égale dans les quatre [Naht:pl].",
+    "Je Naht, auf ihrer ganzen Länge gleich": "Par [Naht:sg], uniforme sur toute sa longueur",
+    "Kehlnaht am Rohr": "[Kehlnaht:Sg] sur [Rohr:le]",
+    "Länge der Nähte": "Longueur [Naht:des]",
+    "Länge jeder der vier Nähte am Rohr": "Longueur de chacune des quatre [Naht:pl] sur [Rohr:le]",
+    "Mindestens so lang, wie das Rohr in der Ebene des Blechs breit ist":
+        "Au moins égale à la largeur [Rohr:du] dans le plan [Blech:du]",
+    "Nähte am Rohr": "[Naht:Pl] sur [Rohr:le]",
+    "Rechteckrohre warm- oder kaltgefertigt, oder Rundrohre":
+        "des [Rohr:pl] rectangulaires, finis à chaud ou formés à froid, ou des [Rohr:pl] ronds",
+    "Rohr am Schlitz": "[Rohr:Sg] à la fente",
+    "Schlitz und Nähte": "Fente et [Naht:pl]",
+    "Schub in der Wand des Rohrs neben den vier Nähten":
+        "[Schub:Sg] dans [Wand:le] [Rohr:du] à côté des quatre [Naht:pl]",
+    "Seite am Blech": "Côté sur [Blech:le]",
+    "Unter Druck reisst nichts aus.": "En compression, rien ne s’arrache.",
+    "Von der Mitte des Blechs zum Schwerpunkt des halben Rohrs":
+        "Du milieu [Blech:du] [Schwerpunkt:au] du demi-[Rohr:sg]",
+    "Zug am Ende des Schlitzes": "Traction à la fin de la fente",
+    "Zug gegen Widerstand des Blocks": "Traction contre [Widerstand:sg] du bloc",
+    "Zug quer zwischen den Nähten, Schub längs neben ihnen":
+        "Traction en travers entre [Naht:les], [Schub:sg] le long de celles-ci",
+    "am Ende des Schlitzes": "à la fin de la fente",
+    "das volle Rohr": "[Rohr:le] entier",
+    "die Nähte zwischen Rohr und Blech, zwei auf jeder Seite":
+        "[Naht:les] entre [Rohr:sg] et [Blech:sg], deux de chaque côté",
+    "die Wand des Rohrs neben den Nähten": "[Wand:le] [Rohr:du] à côté [Naht:des]",
+    "im Streifen am Anfang des Rohrs": "dans la bande au début [Rohr:du]",
+    (
+        "{rohr} mit einem Schlitz über einem Knotenblech von {t:.0f} mm, mit vier Kehlnähten von "
+        "je {l:.0f} mm."):
+        (
+            "{rohr} avec une fente sur [Knotenblech:un] de {t:.0f} mm, avec quatre [Kehlnaht:pl] "
+            "de {l:.0f} mm chacune."),
+    "Am Rohr: {hinweis}": "Sur [Rohr:le] : {hinweis}",
+    (
+        "Das Blech steht neben dem Rohr zu wenig vor: von der Achse des Stabs zu seinem Rand sind "
+        "es {ist:.0f} mm, mit der Naht braucht es {ab:.0f} mm."):
+        (
+            "[Blech:Le] dépasse trop peu à côté [Rohr:du] : il y a {ist:.0f} mm entre [Achse:le] "
+            "[Stab:du] et [Rand:le] ; avec [Naht:le], il faut {ab:.0f} mm."),
+    "Das Rohr kommt der Naht des Blechs zu nah: g muss mindestens {ab:.0f} mm sein.":
+        "[Rohr:Le] est trop près [Naht:du] [Blech:du] : g doit valoir au moins {ab:.0f} mm.",
+    (
+        "Die Nähte sind kürzer, als das Rohr in der Ebene des Blechs breit ist, {ab:.0f} mm: für "
+        "das Ende des Schlitzes gibt es dann keinen Beiwert. Längere Nähte helfen."):
+        (
+            "[Naht:Les] sont plus courtes que la largeur [Rohr:du] dans le plan [Blech:du], "
+            "{ab:.0f} mm : il n’y a alors pas de coefficient pour la fin de la fente. Des "
+            "[Naht:pl] plus longues aident."),
+    "Die kürzere Seite liegt in der Ebene des Blechs: das Rohr steht weiter vor":
+        "Le petit côté est dans le plan [Blech:du] : [Rohr:le] dépasse davantage",
+    "Die längere Seite liegt in der Ebene des Blechs: die Nähte liegen weiter auseinander":
+        "Le grand côté est dans le plan [Blech:du] : [Naht:les] sont plus écartées",
+    (
+        "Eine Strebe aus einem Rohr, am Ende geschlitzt und mit vier Nähten an ein Blech "
+        "geschweisst: für Zug und Druck"):
+        (
+            "Une diagonale en [Rohr:sg], fendue à son extrémité et soudée sur [Blech:un] par "
+            "quatre [Naht:pl] : pour la traction et la compression"),
+    (
+        "Im Knotenblech breitet sich die Kraft vom Ende des Blechs bis zum Anfang des Rohrs unter "
+        "30° aus, höchstens bis zum näheren Rand; c ist der Abstand bis dorthin."):
+        (
+            "Dans [Knotenblech:le], la force se diffuse à 30° de la fin [Blech:du] au début "
+            "[Rohr:du], au plus jusqu’[Rand:au] le plus proche ; c est la distance jusque-là."),
+    "Schnitt längs, von oben": "[Schnitt:Sg] en long, d’en haut",
+    "Schubverzug: ab {ab:.0f} mm Naht trägt ein Rundrohr am Schlitz voll":
+        (
+            "Traînage de [Schub:sg] : dès {ab:.0f} mm de [Naht:sg], un [Rohr:sg] rond porte "
+            "entièrement à la fente"),
+    "Schubverzug: welcher Teil des Rohrs am Ende des Schlitzes trägt":
+        "Traînage de [Schub:sg] : quelle part [Rohr:du] porte à la fin de la fente",
+    (
+        "nur bei ungleichen Seiten: welche in der Ebene des Blechs liegt. So weit liegen die Nähte"
+        " auseinander"):
+        (
+            "seulement pour des côtés inégaux : lequel est dans le plan [Blech:du]. C’est l’écart "
+            "entre [Naht:les]"),
+    (
+        "so lang ist jede der vier Nähte. Kurze Nähte schwächen auch das Rohr: seine Wände neben "
+        "dem Blech müssen dann allein tragen"):
+        (
+            "la longueur de chacune des quatre [Naht:pl]. Des [Naht:pl] courtes affaiblissent "
+            "aussi [Rohr:le] : ses [Wand:pl] à côté [Blech:du] doivent alors porter seules"),
+    (
+        "der Schlitz, 1 bis 2 mm breiter als das Blech. Um ihn ist das Rohr am Ende der Nähte "
+        "schwächer"):
+        (
+            "la fente, 1 à 2 mm plus large que [Blech:le]. Elle affaiblit [Rohr:le] à la fin "
+            "[Naht:des]"),
 }

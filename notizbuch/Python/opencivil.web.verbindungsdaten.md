@@ -1,5 +1,5 @@
 ---
-erzeugt: 1f5618cb2ffd
+erzeugt: 3077a5625468
 art: modul
 tags: [modul]
 ---
@@ -90,6 +90,7 @@ die Hilfe.
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.projekt]]
+- [[opencivil.projekt.artteil]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.stahlprofile.formen]]
 - [[opencivil.stahlprofile.tabelle]]
@@ -116,6 +117,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.arten.rohr]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]

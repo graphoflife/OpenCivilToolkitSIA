@@ -5569,4 +5569,112 @@ SAETZE: Dict[str, str] = {
     "Massgebend ist der Schnitt {ort}.": "The cut at {ort} governs.",
     "{name}: was eine Schraube von beiden Seiten auf den Steg drückt":
         "{name}: what [Schraube:a] presses on the [Steg:sg] from both sides",
+    "Am Rohr: {hinweis}": "At the [Rohr:sg]: {hinweis}",
+    "Block im Knotenblech": "Block in the [Knotenblech:sg]",
+    "Breite des Schlitzes im Rohr": "Width of the slot in the [Rohr:sg]",
+    "Breite, die im Knotenblech am Anfang des Rohrs trägt":
+        "Width that carries in the [Knotenblech:sg] at the start of the [Rohr:sg]",
+    "Das Rohr kommt der Naht des Blechs zu nah: g muss mindestens {ab:.0f} mm sein.":
+        (
+            "The [Rohr:sg] comes too close to the [Naht:sg] of the [Blech:sg]: g must be at least "
+            "{ab:.0f} mm."),
+    "Das volle Rohr fliesst": "The full [Rohr:sg] yields",
+    "Der Block zwischen den Nähten.": "The block between the [Naht:pl].",
+    "Der Schlitz ist mehr als halb so breit wie das Rohr.":
+        "The slot is more than half as wide as the [Rohr:sg].",
+    "Dicke der Kehlnähte am Rohr": "Throat thickness of the [Kehlnaht:pl] at the [Rohr:sg]",
+    (
+        "Die Nähte sind kürzer, als das Rohr in der Ebene des Blechs breit ist, {ab:.0f} mm: für "
+        "das Ende des Schlitzes gibt es dann keinen Beiwert. Längere Nähte helfen."):
+        (
+            "The [Naht:pl] are shorter than the width of the [Rohr:sg] in the plane of the "
+            "[Blech:sg], {ab:.0f} mm: there is then no coefficient for the end of the slot. Longer"
+            " [Naht:pl] help."),
+    "Die kürzere|seite": "The shorter",
+    "Die längere Seite liegt in der Ebene des Blechs: die Nähte liegen weiter auseinander":
+        "The longer side lies in the plane of the [Blech:sg]: the [Naht:pl] are further apart",
+    "Die längere|seite": "The longer",
+    "Druck am Ende des Schlitzes": "Compression at the end of the slot",
+    (
+        "Eine Strebe aus einem Rohr, am Ende geschlitzt und mit vier Nähten an ein Blech "
+        "geschweisst: für Zug und Druck"):
+        (
+            "A brace made of [Rohr:a], slotted at its end and welded to [Blech:a] with four "
+            "[Naht:pl]: for tension and compression"),
+    "Etwas mehr als die Dicke des Blechs": "Slightly more than the thickness of the [Blech:sg]",
+    "Fläche des Rohrs ohne die beiden Schlitze": "Area of the [Rohr:sg] without the two slots",
+    (
+        "Im Knotenblech breitet sich die Kraft vom Ende des Blechs bis zum Anfang des Rohrs unter "
+        "30° aus, höchstens bis zum näheren Rand; c ist der Abstand bis dorthin."):
+        (
+            "In the [Knotenblech:sg], the force spreads at 30° from the end of the [Blech:sg] to "
+            "the start of the [Rohr:sg], at most to the nearer [Rand:sg]; c is the distance to it."),
+    "In allen vier Nähten gleich.": "The same in all four [Naht:pl].",
+    "Je Naht, auf ihrer ganzen Länge gleich": "Per [Naht:sg], uniform along its whole length",
+    "Kehlnaht am Rohr": "[Kehlnaht:Sg] at the [Rohr:sg]",
+    "Länge der Nähte": "Length of the [Naht:pl]",
+    "Länge jeder der vier Nähte am Rohr": "Length of each of the four [Naht:pl] at the [Rohr:sg]",
+    "Mindestens so lang, wie das Rohr in der Ebene des Blechs breit ist":
+        "At least as long as the [Rohr:sg] is wide in the plane of the [Blech:sg]",
+    "Nähte am Rohr": "[Naht:Pl] at the [Rohr:sg]",
+    "Rechteckrohre warm- oder kaltgefertigt, oder Rundrohre":
+        "rectangular [Rohr:pl], hot-finished or cold-formed, or round [Rohr:pl]",
+    "Rohr am Schlitz": "[Rohr:Sg] at the slot",
+    "Schlitz und Nähte": "Slot and [Naht:pl]",
+    "Schub in der Wand des Rohrs neben den vier Nähten":
+        "[Schub:Sg] in the [Wand:sg] of the [Rohr:sg] beside the four [Naht:pl]",
+    "Schubverzug: ab {ab:.0f} mm Naht trägt ein Rundrohr am Schlitz voll":
+        (
+            "[Schub:Sg] lag: from {ab:.0f} mm of [Naht:sg], a round [Rohr:sg] carries fully at the"
+            " slot"),
+    "Schubverzug: welcher Teil des Rohrs am Ende des Schlitzes trägt":
+        "[Schub:Sg] lag: which part of the [Rohr:sg] carries at the end of the slot",
+    "Seite am Blech": "Side at the [Blech:sg]",
+    "Unter Druck reisst nichts aus.": "In compression nothing tears out.",
+    "Von der Mitte des Blechs zum Schwerpunkt des halben Rohrs":
+        "From the middle of the [Blech:sg] to the [Schwerpunkt:sg] of half the [Rohr:sg]",
+    "Zug am Ende des Schlitzes": "Tension at the end of the slot",
+    "Zug gegen Widerstand des Blocks": "Tension against [Widerstand:sg] of the block",
+    "Zug quer zwischen den Nähten, Schub längs neben ihnen":
+        "Tension across, between the [Naht:pl], [Schub:sg] along them",
+    "am Ende des Schlitzes": "at the end of the slot",
+    "das volle Rohr": "the full [Rohr:sg]",
+    "die Nähte zwischen Rohr und Blech, zwei auf jeder Seite":
+        "the [Naht:pl] between [Rohr:sg] and [Blech:sg], two on each side",
+    "die Wand des Rohrs neben den Nähten": "the [Wand:sg] of the [Rohr:sg] beside the [Naht:pl]",
+    "im Streifen am Anfang des Rohrs": "in the strip at the start of the [Rohr:sg]",
+    (
+        "nur bei ungleichen Seiten: welche in der Ebene des Blechs liegt. So weit liegen die Nähte"
+        " auseinander"):
+        (
+            "only for unequal sides: which one lies in the plane of the [Blech:sg]. That is how "
+            "far apart the [Naht:pl] are"),
+    (
+        "so lang ist jede der vier Nähte. Kurze Nähte schwächen auch das Rohr: seine Wände neben "
+        "dem Blech müssen dann allein tragen"):
+        (
+            "the length of each of the four [Naht:pl]. Short [Naht:pl] also weaken the [Rohr:sg]: "
+            "its [Wand:pl] next to the [Blech:sg] must then carry alone"),
+    (
+        "{rohr} mit einem Schlitz über einem Knotenblech von {t:.0f} mm, mit vier Kehlnähten von "
+        "je {l:.0f} mm."):
+        (
+            "{rohr} with a slot over [Knotenblech:a] of {t:.0f} mm, with four [Kehlnaht:pl] of "
+            "{l:.0f} mm each."),
+    (
+        "Das Blech steht neben dem Rohr zu wenig vor: von der Achse des Stabs zu seinem Rand sind "
+        "es {ist:.0f} mm, mit der Naht braucht es {ab:.0f} mm."):
+        (
+            "The [Blech:sg] extends too little beside the [Rohr:sg]: it is {ist:.0f} mm from the "
+            "[Achse:sg] of the [Stab:sg] to its [Rand:sg]; with the [Naht:sg], {ab:.0f} mm are "
+            "needed."),
+    "Die kürzere Seite liegt in der Ebene des Blechs: das Rohr steht weiter vor":
+        "The shorter side lies in the plane of the [Blech:sg]: the [Rohr:sg] stands out further",
+    "Schnitt längs, von oben": "[Schnitt:Sg] lengthwise, from above",
+    (
+        "der Schlitz, 1 bis 2 mm breiter als das Blech. Um ihn ist das Rohr am Ende der Nähte "
+        "schwächer"):
+        (
+            "the slot, 1 to 2 mm wider than the [Blech:sg]. It makes the [Rohr:sg] weaker at the "
+            "end of the [Naht:pl]"),
 }

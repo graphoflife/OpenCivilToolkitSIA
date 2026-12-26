@@ -320,6 +320,9 @@ def beispiel() -> Projekt:
         {"verbindung": rahmen.kennung, "seite": "rechts"}, {"verbindung": knoten.kennung, "seite": "links"},
     ]}).kombination("GZT", V=0.0, N=-250.0)
 
+    # Eine Strebe aus einem Rohr, geschlitzt an ihrem Blech: grün; am knappsten sind die Nähte am Rohr.
+    projekt.verbindung(T("Strebe aus einem Rohr"), art="rohranschluss").kombination("GZT", V=0.0, N=320.0)
+
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

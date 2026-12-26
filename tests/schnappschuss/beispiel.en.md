@@ -1,6 +1,6 @@
 # Beispiel
 
-969 calculations carried out, 1136 values determined.
+986 calculations carried out, 1152 values determined.
 
 ## Derivation
 
@@ -16962,6 +16962,332 @@ $$
 \alpha_{V,\text{GZT}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Tube on a gusset plate: Brace made of a tube
+
+**Length of each of the four welds at the tube**
+
+$$
+l_S = 160\,\mathrm{mm}
+$$
+
+**Width of the slot in the tube**
+
+$$
+s_R = 14\,\mathrm{mm}
+$$
+
+**Throat thickness of the fillet welds at the tube**
+
+$$
+a_R = 3\,\mathrm{mm}
+$$
+
+**Thickness of the gusset plate**
+
+$$
+t = 12\,\mathrm{mm}
+$$
+
+**Width of the plate at its end, across the member**
+
+$$
+b_K = 180\,\mathrm{mm}
+$$
+
+**Angle between member and weld**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**From the weld to the end of the member, on the system line**
+
+$$
+g = 80\,\mathrm{mm}
+$$
+
+**Length of the weld**
+
+$$
+l_K = 340\,\mathrm{mm}
+$$
+
+**From the system line to the middle of the weld, along the weld**
+
+$$
+e_N = 0\,\mathrm{mm}
+$$
+
+**Throat thickness of the fillet weld, on each side of the plate**
+
+$$
+a = 5\,\mathrm{mm}
+$$
+
+**Tensile strength of the weld metal** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Shape
+
+RRW 100 x 100 x 5 with a slot over a gusset plate of 12 mm, with four fillet welds of 160 mm each.
+
+**Width that carries in the gusset plate at the start of the tube** *(by default)*
+
+$$
+\begin{aligned}
+  b_{eff} &= 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right) \\
+  &= 2 \cdot \min\left(\frac{100\,\mathrm{mm}}{2} + 160\,\mathrm{mm} \cdot \tan 30^{\circ};\ 80\,\mathrm{mm}\right) \\
+  &= 160\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Assumption:** In the gusset plate, the force spreads at 30° from the end of the plate to the start of the tube, at most to the nearer edge; c is the distance to it.
+
+> **Assumption:** At the weld, N splits according to the angle α: N · sin α across it, N · cos α along it. If its centre lies beside the system line, the moment N · sin α · e\_N is added.
+
+#### Not verified
+
+The chord or the column at the weld.
+
+The flexural buckling of the member.
+
+Flexural buckling of the plate in compression.
+
+Fatigue, earthquake and fire.
+
+### Welds at the tube
+
+#### Welds at the tube – GZT
+
+**Per weld, uniform along its whole length** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S} = \frac{320\,\mathrm{kN}}{4 \cdot 160\,\mathrm{mm}} = 500\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured through the throat** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a_R \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 3\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 734\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured along the leg** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a_R \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 3\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 964\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length against resistance of the weld**
+
+$$
+F_{Ed} = 500\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{FwR,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{734\,\mathrm{N}/\mathrm{mm}}{500\,\mathrm{N}/\mathrm{mm}} = 1.47 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Tube at the slot
+
+#### Tube at the slot – GZT
+
+**The full tube yields** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd,pl} = \frac{A_R \cdot f_y}{\gamma_{M1}} = \frac{1873\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 633.3\,\mathrm{kN}
+$$
+
+**Shear in the wall of the tube beside the four welds** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_y}{\gamma_{M1}} = 4 \cdot 160\,\mathrm{mm} \cdot 5\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 624.8\,\mathrm{kN}
+$$
+
+**Area of the tube without the two slots**
+
+$$
+A_{net} = A_R - 2 \cdot s_R \cdot t_R = 1873\,\mathrm{mm}^{2} - 2 \cdot 14\,\mathrm{mm} \cdot 5\,\mathrm{mm} = 1733\,\mathrm{mm}^{2}
+$$
+
+**From the middle of the plate to the centroid of half the tube**
+
+$$
+x_S = \frac{\left(B\right)^{2} + 2 \cdot B \cdot H}{4 \cdot \left(B + H\right)} = \frac{\left(100\,\mathrm{mm}\right)^{2} + 2 \cdot 100\,\mathrm{mm} \cdot 100\,\mathrm{mm}}{4 \cdot \left(100\,\mathrm{mm} + 100\,\mathrm{mm}\right)} = 37.5\,\mathrm{mm}
+$$
+
+**Shear lag: which part of the tube carries at the end of the slot** *(by default)*
+
+$$
+U = 1 - \frac{x_S}{l_S} = 1 - \frac{37.5\,\mathrm{mm}}{160\,\mathrm{mm}} = 0.766
+$$
+
+**Tension at the end of the slot** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+\begin{aligned}
+  N_{Rd,net} &= \frac{0.9 \cdot f_u \cdot U \cdot A_{net}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 0.766 \cdot 1733\,\mathrm{mm}^{2}}{1.25} \\
+  &= 487.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{NR,\text{GZT}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{487.3\,\mathrm{kN}}{320\,\mathrm{kN}} = 1.52 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Block in the gusset plate
+
+#### Block in the gusset plate – GZT
+
+**Tension across, between the welds, shear along them** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,b} &= \frac{t \cdot \left(0.9 \cdot f_u \cdot H + \frac{f_y}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2}} \\
+  &= \frac{12\,\mathrm{mm} \cdot \left(0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 100\,\mathrm{mm} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 2 \cdot 160\,\mathrm{mm}\right)}{1.25} \\
+  &= 1070.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Tension against resistance of the block**
+
+$$
+N_{Ed} = 320\,\mathrm{kN} \quad \le \quad R_{Rd,b} = 1070.3\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{bl,\text{GZT}} = \frac{R_{Rd,b}}{N_{Ed}} = \frac{1070.3\,\mathrm{kN}}{320\,\mathrm{kN}} = 3.34 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Stress in the plate
+
+#### Stress in the plate – GZT
+
+##### In the strip at the start of the tube
+
+**Largest normal stress in the plate**
+
+$$
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{320\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 160\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(160\,\mathrm{mm}\right)^{2}} \\
+  &= 166.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Shear stress in the plate, uniformly distributed**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 160\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(166.7\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 166.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 166.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### At the weld
+
+**Largest normal stress in the plate**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{226.3\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(340\,\mathrm{mm}\right)^{2}} = 55.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Shear stress in the plate, uniformly distributed**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{226.3\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} = 55.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(55.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(55.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 110.9\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 110.9\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{166.7\,\mathrm{N}/\mathrm{mm}^{2}} = 2.03 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Fillet weld
+
+#### Fillet weld – GZT
+
+**Per weld at the outermost point, from N and M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{226.3\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(340\,\mathrm{mm}\right)^{2}} = 333\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Per weld from V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{226.3\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} = 333\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultant per length** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(333\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(333\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 471\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured through the throat** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured along the leg** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length against resistance of the weld**
+
+$$
+F_{Ed} = 471\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{471\,\mathrm{N}/\mathrm{mm}} = 2.60 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -24928,6 +25254,12 @@ $$
 V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}}
 $$
 
+**Width that carries in the gusset plate at the start of the tube** *(by default)*
+
+$$
+b_{eff} = 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right)
+$$
+
 ### Shearing of the bolts
 
 **Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -26380,6 +26712,54 @@ $$
 
 $$
 M_{y,N,Rd} = \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right]
+$$
+
+### Welds at the tube
+
+**Per weld, uniform along its whole length** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S}
+$$
+
+### Tube at the slot
+
+**Shear in the wall of the tube beside the four welds** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_y}{\gamma_{M1}}
+$$
+
+**Area of the tube without the two slots**
+
+$$
+A_{net} = A_R - 2 \cdot s_R \cdot t_R
+$$
+
+**From the middle of the plate to the centroid of half the tube**
+
+$$
+x_S = \frac{\left(B\right)^{2} + 2 \cdot B \cdot H}{4 \cdot \left(B + H\right)}
+$$
+
+**Shear lag: which part of the tube carries at the end of the slot** *(by default)*
+
+$$
+U = 1 - \frac{x_S}{l_S}
+$$
+
+**Tension at the end of the slot** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,net} = \frac{0.9 \cdot f_u \cdot U \cdot A_{net}}{\gamma_{M2}}
+$$
+
+### Block in the gusset plate
+
+**Tension across, between the welds, shear along them** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+R_{Rd,b} = \frac{t \cdot \left(0.9 \cdot f_u \cdot H + \frac{f_y}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2}}
 $$
 
 ### Foundation
@@ -28232,6 +28612,28 @@ $$
 | Column at the joint | GZT | $M_{y,N,Rd} = 127.4\,\mathrm{kNm}$ | $M_{y,Ed} = 53.1\,\mathrm{kNm}$ | $2.40$ |
 | Shear in the column | GZT | $V_{S,Rd} = 353.0\,\mathrm{kN}$ | $V_{Ed} = 207.4\,\mathrm{kN}$ | $1.70$ |
 
+### Brace made of a tube
+
+**Data for the connection**
+
+$$
+l_S = 160\,\mathrm{mm} \qquad a_R = 3\,\mathrm{mm} \qquad t = 12\,\mathrm{mm} \qquad a = 5\,\mathrm{mm} \qquad l_K = 340\,\mathrm{mm} \qquad \alpha = 45{}^{\circ}
+$$
+
+**What acts where**
+
+| Combination | $N_{Ed}\ [\mathrm{kN}]$ | Across the weld [kN] | Along the weld [kN] | M at the weld [kNm] |
+| :--- | ---: | ---: | ---: | ---: |
+| GZT | $320.0$ | $226.3$ | $226.3$ | $0.00$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Welds at the tube | GZT | $F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 500\,\mathrm{N}/\mathrm{mm}$ | $1.47$ |
+| Tube at the slot | GZT | $N_{Rd,net} = 487.3\,\mathrm{kN}$ | $N_{Ed} = 320.0\,\mathrm{kN}$ | $1.52$ |
+| Block in the gusset plate | GZT | $R_{Rd,b} = 1070.3\,\mathrm{kN}$ | $N_{Ed} = 320.0\,\mathrm{kN}$ | $3.34$ |
+| Stress in the plate | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 166.7\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.03$ |
+| Fillet weld | GZT | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 471\,\mathrm{N}/\mathrm{mm}$ | $2.60$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -29519,6 +29921,22 @@ All verifications performed are satisfied.
 | Thickness of the mortar joint | $t_m$ | $30$ | mm | Default |
 | Degree of compliance Column at the joint – GZT | $\alpha_{M-N,\text{GZT}}$ | $2.40$ |  | calculated |
 | Degree of compliance Shear in the column – GZT | $\alpha_{V,\text{GZT}}$ | $1.70$ |  | calculated |
+| Throat thickness of the fillet weld, on each side of the plate | $a$ | $5$ | mm | Default |
+| Throat thickness of the fillet welds at the tube | $a_R$ | $3$ | mm | Default |
+| Angle between member and weld | $\alpha$ | $45$ | ° | Default |
+| Width of the plate at its end, across the member | $b_K$ | $180$ | mm | Default |
+| From the system line to the middle of the weld, along the weld | $e_N$ | $0$ | mm | Default |
+| Tensile strength of the weld metal | $f_{uE}$ | $510$ | N/mm² | Default |
+| From the weld to the end of the member, on the system line | $g$ | $80$ | mm | Default |
+| Length of the weld | $l_K$ | $340$ | mm | Default |
+| Length of each of the four welds at the tube | $l_S$ | $160$ | mm | Default |
+| Degree of compliance Stress in the plate – GZT | $\alpha_{sig,\text{GZT}}$ | $2.03$ |  | calculated |
+| Degree of compliance Block in the gusset plate – GZT | $\alpha_{bl,\text{GZT}}$ | $3.34$ |  | calculated |
+| Degree of compliance Fillet weld – GZT | $\alpha_{Fw,\text{GZT}}$ | $2.60$ |  | calculated |
+| Degree of compliance Tube at the slot – GZT | $\alpha_{NR,\text{GZT}}$ | $1.52$ |  | calculated |
+| Degree of compliance Welds at the tube – GZT | $\alpha_{FwR,\text{GZT}}$ | $1.47$ |  | calculated |
+| Width of the slot in the tube | $s_R$ | $14$ | mm | Default |
+| Thickness of the gusset plate | $t$ | $12$ | mm | Default |
 | Throat thickness of the fillet weld, on each side of the plate | $a$ | $6$ | mm | Default |
 | Edge distance in the plate at top and bottom | $e_1$ | $40$ | mm | Default |
 | Edge distance in the plate to its end | $e_2$ | $40$ | mm | Default |

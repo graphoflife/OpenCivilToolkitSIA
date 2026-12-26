@@ -2,7 +2,7 @@
 Beispiel
 ====================================================================================================
 
-969 Berechnungen ausgeführt, 1136 Werte bestimmt.
+986 Berechnungen ausgeführt, 1152 Werte bestimmt.
 
 ====================================================================================================
 Herleitung
@@ -11503,6 +11503,219 @@ Schub gegen Schubwiderstand
 Erfüllungsgrad
     \alpha_{V,\text{GZT}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{erfüllt}
 
+Rohr an Knotenblech: Strebe aus einem Rohr
+------------------------------------------
+
+Länge jeder der vier Nähte am Rohr
+    l_S = 160\,\mathrm{mm}
+
+Breite des Schlitzes im Rohr
+    s_R = 14\,\mathrm{mm}
+
+Dicke der Kehlnähte am Rohr
+    a_R = 3\,\mathrm{mm}
+
+Dicke des Knotenblechs
+    t = 12\,\mathrm{mm}
+
+Breite des Blechs an seinem Ende, quer zum Stab
+    b_K = 180\,\mathrm{mm}
+
+Winkel zwischen Stab und Naht
+    \alpha = 45{}^{\circ}
+
+Von der Naht zum Ende des Stabs, auf der Systemlinie
+    g = 80\,\mathrm{mm}
+
+Länge der Naht
+    l_K = 340\,\mathrm{mm}
+
+Von der Systemlinie zur Mitte der Naht, längs der Naht
+    e_N = 0\,\mathrm{mm}
+
+Dicke der Kehlnaht, auf jeder Seite des Blechs
+    a = 5\,\mathrm{mm}
+
+Zugfestigkeit des Schweissguts   [SIA 263:2013, 6.3.2.2]
+    f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+
+Form
+----
+
+RRW 100 x 100 x 5 mit einem Schlitz über einem Knotenblech von 12 mm, mit vier Kehlnähten von je 160
+mm.
+
+Breite, die im Knotenblech am Anfang des Rohrs trägt   [nach Vorgabe]
+    \begin{aligned}
+      b_{eff} &= 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right) \\
+      &= 2 \cdot \min\left(\frac{100\,\mathrm{mm}}{2} + 160\,\mathrm{mm} \cdot \tan 30^{\circ};\ 80\,\mathrm{mm}\right) \\
+      &= 160\,\mathrm{mm}
+    \end{aligned}
+[*] Annahme: Im Knotenblech breitet sich die Kraft vom Ende des Blechs bis zum Anfang des Rohrs
+unter 30° aus, höchstens bis zum näheren Rand; c ist der Abstand bis dorthin.
+[*] Annahme: An der Naht teilt sich N nach dem Winkel α: N · sin α quer zu ihr, N · cos α längs.
+Liegt ihre Mitte neben der Systemlinie, kommt das Moment N · sin α · e_N dazu.
+
+Nicht geprüft
+-------------
+
+Der Gurt oder die Stütze an der Naht.
+
+Das Knicken des Stabs.
+
+Das Knicken des Blechs unter Druck.
+
+Ermüdung, Erdbeben und Brand.
+
+Nähte am Rohr
+-------------
+
+Nähte am Rohr – GZT
+-------------------
+
+Je Naht, auf ihrer ganzen Länge gleich   [SIA 263:2013, 6.3.2.1]
+    F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S} = \frac{320\,\mathrm{kN}}{4 \cdot 160\,\mathrm{mm}} = 500\,\mathrm{N}/\mathrm{mm}
+
+Widerstand einer Kehlnaht je Länge, Wurzelschnitt   [SIA 263:2013, 6.3.2.2, (87)]
+    F_{w,Rd} = a_R \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 3\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 734\,\mathrm{N}/\mathrm{mm}
+
+Widerstand einer Kehlnaht je Länge, Schenkelschnitt   [SIA 263:2013, 6.3.2.2, (88)]
+    F_{s,Rd} = a_R \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 3\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 964\,\mathrm{N}/\mathrm{mm}
+
+Kraft je Länge gegen Widerstand der Naht
+    F_{Ed} = 500\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{FwR,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{734\,\mathrm{N}/\mathrm{mm}}{500\,\mathrm{N}/\mathrm{mm}} = 1.47 \quad \Rightarrow \quad \text{erfüllt}
+
+Rohr am Schlitz
+---------------
+
+Rohr am Schlitz – GZT
+---------------------
+
+Das volle Rohr fliesst   [SIA 263:2013, 5.1.2.1, (38)]
+    N_{Rd,pl} = \frac{A_R \cdot f_y}{\gamma_{M1}} = \frac{1873\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 633.3\,\mathrm{kN}
+
+Schub in der Wand des Rohrs neben den vier Nähten   [SIA 263:2013, 5.1.4.1]
+    V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_y}{\gamma_{M1}} = 4 \cdot 160\,\mathrm{mm} \cdot 5\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 624.8\,\mathrm{kN}
+
+Fläche des Rohrs ohne die beiden Schlitze
+    A_{net} = A_R - 2 \cdot s_R \cdot t_R = 1873\,\mathrm{mm}^{2} - 2 \cdot 14\,\mathrm{mm} \cdot 5\,\mathrm{mm} = 1733\,\mathrm{mm}^{2}
+
+Von der Mitte des Blechs zum Schwerpunkt des halben Rohrs
+    x_S = \frac{\left(B\right)^{2} + 2 \cdot B \cdot H}{4 \cdot \left(B + H\right)} = \frac{\left(100\,\mathrm{mm}\right)^{2} + 2 \cdot 100\,\mathrm{mm} \cdot 100\,\mathrm{mm}}{4 \cdot \left(100\,\mathrm{mm} + 100\,\mathrm{mm}\right)} = 37.5\,\mathrm{mm}
+
+Schubverzug: welcher Teil des Rohrs am Ende des Schlitzes trägt   [nach Vorgabe]
+    U = 1 - \frac{x_S}{l_S} = 1 - \frac{37.5\,\mathrm{mm}}{160\,\mathrm{mm}} = 0.766
+
+Zug am Ende des Schlitzes   [SIA 263:2013, 5.1.2.1, (39)]
+    \begin{aligned}
+      N_{Rd,net} &= \frac{0.9 \cdot f_u \cdot U \cdot A_{net}}{\gamma_{M2}} \\
+      &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 0.766 \cdot 1733\,\mathrm{mm}^{2}}{1.25} \\
+      &= 487.3\,\mathrm{kN}
+    \end{aligned}
+
+Erfüllungsgrad
+    \alpha_{NR,\text{GZT}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{487.3\,\mathrm{kN}}{320\,\mathrm{kN}} = 1.52 \quad \Rightarrow \quad \text{erfüllt}
+
+Block im Knotenblech
+--------------------
+
+Block im Knotenblech – GZT
+--------------------------
+
+Zug quer zwischen den Nähten, Schub längs neben ihnen   [SIA 263:2013, 6.2.4.3, (83)]
+    \begin{aligned}
+      R_{Rd,b} &= \frac{t \cdot \left(0.9 \cdot f_u \cdot H + \frac{f_y}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2}} \\
+      &= \frac{12\,\mathrm{mm} \cdot \left(0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 100\,\mathrm{mm} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 2 \cdot 160\,\mathrm{mm}\right)}{1.25} \\
+      &= 1070.3\,\mathrm{kN}
+    \end{aligned}
+
+Zug gegen Widerstand des Blocks
+    N_{Ed} = 320\,\mathrm{kN} \quad \le \quad R_{Rd,b} = 1070.3\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{bl,\text{GZT}} = \frac{R_{Rd,b}}{N_{Ed}} = \frac{1070.3\,\mathrm{kN}}{320\,\mathrm{kN}} = 3.34 \quad \Rightarrow \quad \text{erfüllt}
+
+Spannung im Blech
+-----------------
+
+Spannung im Blech – GZT
+-----------------------
+
+Im Streifen am Anfang des Rohrs
+-------------------------------
+
+Grösste Normalspannung im Blech
+    \begin{aligned}
+      \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+      &= \frac{320\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 160\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(160\,\mathrm{mm}\right)^{2}} \\
+      &= 166.7\,\mathrm{N}/\mathrm{mm}^{2}
+    \end{aligned}
+
+Schubspannung im Blech, gleichmässig verteilt
+    \tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 160\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+
+Vergleichsspannung   [SIA 263:2013, 4.3.5.4, (6)]
+    \begin{aligned}
+      \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+      &= \sqrt{\left(166.7\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+      &= 166.7\,\mathrm{N}/\mathrm{mm}^{2}
+    \end{aligned}
+
+Vergleichsspannung gegen Streckgrenze
+    \sigma_{v,Ed} = 166.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+
+An der Naht
+-----------
+
+Grösste Normalspannung im Blech
+    \sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{226.3\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(340\,\mathrm{mm}\right)^{2}} = 55.5\,\mathrm{N}/\mathrm{mm}^{2}
+
+Schubspannung im Blech, gleichmässig verteilt
+    \tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{226.3\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} = 55.5\,\mathrm{N}/\mathrm{mm}^{2}
+
+Vergleichsspannung   [SIA 263:2013, 4.3.5.4, (6)]
+    \begin{aligned}
+      \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+      &= \sqrt{\left(55.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(55.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+      &= 110.9\,\mathrm{N}/\mathrm{mm}^{2}
+    \end{aligned}
+
+Vergleichsspannung gegen Streckgrenze
+    \sigma_{v,Ed} = 110.9\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+
+Erfüllungsgrad
+    \alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{166.7\,\mathrm{N}/\mathrm{mm}^{2}} = 2.03 \quad \Rightarrow \quad \text{erfüllt}
+
+Kehlnaht
+--------
+
+Kehlnaht – GZT
+--------------
+
+Je Naht am äussersten Punkt, aus N und M
+    q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{226.3\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(340\,\mathrm{mm}\right)^{2}} = 333\,\mathrm{N}/\mathrm{mm}
+
+Je Naht aus V
+    q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{226.3\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} = 333\,\mathrm{N}/\mathrm{mm}
+
+Resultierende je Länge   [SIA 263:2013, 6.3.2.1]
+    F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(333\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(333\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 471\,\mathrm{N}/\mathrm{mm}
+
+Widerstand einer Kehlnaht je Länge, Wurzelschnitt   [SIA 263:2013, 6.3.2.2, (87)]
+    F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+
+Widerstand einer Kehlnaht je Länge, Schenkelschnitt   [SIA 263:2013, 6.3.2.2, (88)]
+    F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+
+Kraft je Länge gegen Widerstand der Naht
+    F_{Ed} = 471\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{471\,\mathrm{N}/\mathrm{mm}} = 2.60 \quad \Rightarrow \quad \text{erfüllt}
+
 Grundbruch: Fundament Stütze
 ----------------------------
 
@@ -16633,6 +16846,9 @@ Breite, auf der die Platte den Zug der Bolzen zum Blech trägt   [nach Vorgabe]
 Was der Steg der Stütze auf Schub trägt   [SIA 263:2013, 5.1.4.1]
     V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}}
 
+Breite, die im Knotenblech am Anfang des Rohrs trägt   [nach Vorgabe]
+    b_{eff} = 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right)
+
 Abscheren der Schrauben
 -----------------------
 
@@ -17475,6 +17691,36 @@ Beiwert aus a, dem Anteil des Stegs an der Fläche   [SIA 263:2013, 5.1.6.2, (45
 
 Biegewiderstand neben N   [SIA 263:2013, 5.1.6.2, (45)]
     M_{y,N,Rd} = \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right]
+
+Nähte am Rohr
+-------------
+
+Je Naht, auf ihrer ganzen Länge gleich   [SIA 263:2013, 6.3.2.1]
+    F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S}
+
+Rohr am Schlitz
+---------------
+
+Schub in der Wand des Rohrs neben den vier Nähten   [SIA 263:2013, 5.1.4.1]
+    V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_y}{\gamma_{M1}}
+
+Fläche des Rohrs ohne die beiden Schlitze
+    A_{net} = A_R - 2 \cdot s_R \cdot t_R
+
+Von der Mitte des Blechs zum Schwerpunkt des halben Rohrs
+    x_S = \frac{\left(B\right)^{2} + 2 \cdot B \cdot H}{4 \cdot \left(B + H\right)}
+
+Schubverzug: welcher Teil des Rohrs am Ende des Schlitzes trägt   [nach Vorgabe]
+    U = 1 - \frac{x_S}{l_S}
+
+Zug am Ende des Schlitzes   [SIA 263:2013, 5.1.2.1, (39)]
+    N_{Rd,net} = \frac{0.9 \cdot f_u \cdot U \cdot A_{net}}{\gamma_{M2}}
+
+Block im Knotenblech
+--------------------
+
+Zug quer zwischen den Nähten, Schub längs neben ihnen   [SIA 263:2013, 6.2.4.3, (83)]
+    R_{Rd,b} = \frac{t \cdot \left(0.9 \cdot f_u \cdot H + \frac{f_y}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2}}
 
 Fundament
 ---------
@@ -18792,6 +19038,25 @@ Was wo wirkt
     Stütze am Knoten     GZT          M_{y,N,Rd} = 127.4\,\mathrm{kNm}  M_{y,Ed} = 53.1\,\mathrm{kNm}          2.40
     Schub in der Stütze  GZT             V_{S,Rd} = 353.0\,\mathrm{kN}    V_{Ed} = 207.4\,\mathrm{kN}          1.70
 
+Strebe aus einem Rohr
+---------------------
+
+Angaben zur Verbindung
+    l_S = 160\,\mathrm{mm} \qquad a_R = 3\,\mathrm{mm} \qquad t = 12\,\mathrm{mm} \qquad a = 5\,\mathrm{mm} \qquad l_K = 340\,\mathrm{mm} \qquad \alpha = 45{}^{\circ}
+
+Was wo wirkt
+    Kombination  N_{Ed}\ [\mathrm{kN}]  Quer zur Naht [kN]  Längs der Naht [kN]  M an der Naht [kNm]
+    -----------  ---------------------  ------------------  -------------------  -------------------
+    GZT                          320.0               226.3                226.3                 0.00
+
+    Nachweis              Bezeichnung                                Widerstand                                         Einwirkung  \alpha_{eff}
+    --------------------  -----------  ----------------------------------------  -------------------------------------------------  ------------
+    Nähte am Rohr         GZT            F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}               F_{Ed} = 500\,\mathrm{N}/\mathrm{mm}          1.47
+    Rohr am Schlitz       GZT                   N_{Rd,net} = 487.3\,\mathrm{kN}                        N_{Ed} = 320.0\,\mathrm{kN}          1.52
+    Block im Knotenblech  GZT                    R_{Rd,b} = 1070.3\,\mathrm{kN}                        N_{Ed} = 320.0\,\mathrm{kN}          3.34
+    Spannung im Blech     GZT          f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}  \sigma_{v,Ed} = 166.7\,\mathrm{N}/\mathrm{mm}^{2}          2.03
+    Kehlnaht              GZT           F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}               F_{Ed} = 471\,\mathrm{N}/\mathrm{mm}          2.60
+
 Fundament Stütze
 ----------------
 
@@ -20050,6 +20315,22 @@ Werte
     Dicke der Mörtelfuge                                                                      t_m                                                                         30  mm        Vorgabe
     Erfüllungsgrad Stütze am Knoten – GZT                                                     \alpha_{M-N,\text{GZT}}                                                   2.40            berechnet
     Erfüllungsgrad Schub in der Stütze – GZT                                                  \alpha_{V,\text{GZT}}                                                     1.70            berechnet
+    Dicke der Kehlnaht, auf jeder Seite des Blechs                                            a                                                                            5  mm        Vorgabe
+    Dicke der Kehlnähte am Rohr                                                               a_R                                                                          3  mm        Vorgabe
+    Winkel zwischen Stab und Naht                                                             \alpha                                                                      45  °         Vorgabe
+    Breite des Blechs an seinem Ende, quer zum Stab                                           b_K                                                                        180  mm        Vorgabe
+    Von der Systemlinie zur Mitte der Naht, längs der Naht                                    e_N                                                                          0  mm        Vorgabe
+    Zugfestigkeit des Schweissguts                                                            f_{uE}                                                                     510  N/mm²     Vorgabe
+    Von der Naht zum Ende des Stabs, auf der Systemlinie                                      g                                                                           80  mm        Vorgabe
+    Länge der Naht                                                                            l_K                                                                        340  mm        Vorgabe
+    Länge jeder der vier Nähte am Rohr                                                        l_S                                                                        160  mm        Vorgabe
+    Erfüllungsgrad Spannung im Blech – GZT                                                    \alpha_{sig,\text{GZT}}                                                   2.03            berechnet
+    Erfüllungsgrad Block im Knotenblech – GZT                                                 \alpha_{bl,\text{GZT}}                                                    3.34            berechnet
+    Erfüllungsgrad Kehlnaht – GZT                                                             \alpha_{Fw,\text{GZT}}                                                    2.60            berechnet
+    Erfüllungsgrad Rohr am Schlitz – GZT                                                      \alpha_{NR,\text{GZT}}                                                    1.52            berechnet
+    Erfüllungsgrad Nähte am Rohr – GZT                                                        \alpha_{FwR,\text{GZT}}                                                   1.47            berechnet
+    Breite des Schlitzes im Rohr                                                              s_R                                                                         14  mm        Vorgabe
+    Dicke des Knotenblechs                                                                    t                                                                           12  mm        Vorgabe
     Dicke der Kehlnaht, auf jeder Seite des Blechs                                            a                                                                            6  mm        Vorgabe
     Randabstand im Blech oben und unten                                                       e_1                                                                         40  mm        Vorgabe
     Randabstand im Blech zu seinem Ende                                                       e_2                                                                         40  mm        Vorgabe

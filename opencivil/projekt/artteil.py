@@ -15,11 +15,14 @@ from typing import TYPE_CHECKING, Any, Dict, Iterable, Iterator, List, Tuple
 from opencivil.core.sprache import T, ohne_punkt
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.meldung import ProjektFehler
-from opencivil.stahlprofile.formen import I_PROFIL
+from opencivil.stahlprofile.formen import I_PROFIL, Bauart
 from opencivil.stahlprofile.tabelle import profil
 
 if TYPE_CHECKING:
     from opencivil.projekt.verbindung import VerbindungEintrag
+
+#: Woran man ein Rohr erkennt.
+ROHRE = (Bauart.KASTEN, Bauart.RUNDROHR)
 
 
 def nur_i_profile(namen: Iterable[str], wo: str) -> Iterator[ProjektFehler]:
@@ -34,6 +37,17 @@ def nur_i_profile(namen: Iterable[str], wo: str) -> Iterator[ProjektFehler]:
             yield ProjektFehler(T("{profil} ist kein I-Profil – dieser Anschluss braucht einen "
                                   "Steg zwischen zwei Flanschen", profil=name), wo=wo,
                                 falsch=True)
+
+
+def nur_rohre(name: str, wo: str) -> Iterator[ProjektFehler]:
+    """Das Profil gibt es, und es ist ein Rohr."""
+    try:
+        form = profil(name).form
+    except KeyError as grund:
+        yield ProjektFehler(ohne_punkt(grund.args[0]), wo=wo, falsch=True)
+        return
+    if form.bauart not in ROHRE:
+        yield ProjektFehler(T("{profil} ist kein Rohr", profil=name), wo=wo, falsch=True)
 
 
 class Artteil(Beschreibung):

@@ -1,5 +1,5 @@
 ---
-erzeugt: 50a853acdd25
+erzeugt: 93c7db68f626
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -62,7 +62,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Verbindungen**
 
-- [[Verbindungen]] · 89
+- [[Verbindungen]] · 90
 - [[Abscheren der Schrauben]] · 8
 - [[Lochleibung]] · 7
 - [[Riss durch die Löcher]] · 10
@@ -121,6 +121,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Strebe in den Längswänden]] · 8
 - [[Senkrechte Stäbe des Köchers]] · 7
 - [[Stütze am Knoten]] · 8
+- [[Nähte am Rohr]] · 4
+- [[Rohr am Schlitz]] · 9
+- [[Block im Knotenblech]] · 2
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 - [[Nähte der Rippen]] · 6
@@ -254,6 +257,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ausreissen aus Brettschichtholz, auf Abscheren]] · $R_{v,d}$
 - [[Ausreissen aus dem Holz, auf Zug]] · $R_{t,d}$
 - [[Ausreissen aus Vollholz, auf Abscheren]] · $R_{v,d}$
+- [[Ausreissen des Blechs zwischen zwei Nähten]] · $R_{Rd,b}$
 - [[Ausreissen eines Blocks]] · $R_{Rd,w,b}$
 - [[Ausreissen genagelter Blöcke aus Brettschichtholz, auf Abscheren]] · $R_{v,d}$
 - [[Ausreissen genagelter Blöcke aus Vollholz, auf Abscheren]] · $R_{v,d}$
@@ -422,6 +426,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Drehfeder des Pfahlkopfs]] · $K_{MM}$
 - [[Drehung in die Achsen des Stabs]]
 - [[Druck aus der Normalkraft]] · $P_{Ed}$
+- [[Druck im geschlitzten Rohr]] · $N_{Rd,net}$
 - [[Druck im Holz, ohne Knicken]]
 - [[Druck in der Fuge]] · $\sigma_d$
 - [[Druck in der Fuge unter schrägen Schrauben]] · $N_{K,Ed}$
@@ -520,6 +525,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Fläche des Tragstabs nach Abrostung]] · $A_s$
 - [[Fläche einer Stirn]] · $A_H$
 - [[Fläche eines Doppel-T-Querschnitts]] · $A_{\text{Q6}}$
+- [[Fläche eines geschlitzten Rohrs]] · $A_{net}$
 - [[Fläche eines I-Profils]] · $A$
 - [[Fläche eines Kreises]] · $A_{\text{Q2}}$
 - [[Fläche eines Kreisrings]] · $A_{\text{Q3}}$
@@ -792,6 +798,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Mittragende Breite eines Flanschs]] · $b_{f}$
 - [[Mittragende Breite eines Flanschs an Rippen]] · $b_{f,o}$
 - [[Mittragende Breite eines Knotenblechs]] · $b_{eff}$
+- [[Mittragende Breite eines Knotenblechs an einem Rohr]] · $b_{eff}$
 - [[Mittragende Breite unter einem Flansch]] · $b_{w}$
 - [[Mitwirkende Breite eines Blechs]]
 - [[Moment 2. Ordnung einer Verbundstütze]] · $M_{y,Ed,II}$
@@ -979,6 +986,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schub im Nettoquerschnitt]] · $V_{Rd,w,v}$
 - [[Schub im Schubfeld eines Rahmenknotens]] · $V_{Kn,Ed}$
 - [[Schub im Steg am Blech]] · $V_{Rd}$
+- [[Schub in der Rohrwand neben den Nähten]] · $V_{Rd,R}$
 - [[Schub in einem Stegblech]] · $V_{S,1}$
 - [[Schub je Kopfbolzen]] · $V_{Ed,1}$
 - [[Schubbeulen des Blechs, ohne Quersteifen]]
@@ -995,6 +1003,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schubspannung aus zwei Querkräften]] · $\tau_d$
 - [[Schubspannung im Rechteck]] · $\tau_{Ed}$
 - [[Schubspannung im Schnitt]] · $\tau$
+- [[Schubverzug an einem geschlitzten Rohr]] · $U$
 - [[Schubwiderstand an einer Ausklinkung]] · $V_{Rd}$
 - [[Schubwiderstand des Stegs eines I-Profils]] · $V_{K,Rd}$
 - [[Schubwiderstand einer Fuge mit Stäben]] · $V_{Rd}$
@@ -1009,6 +1018,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schubwiderstand neben Torsion im Holz]] · $\tau_{Rd}$
 - [[Schwerpunkt an der Ausklinkung]] · $z_s$
 - [[Schwerpunkt der zusammengefassten Lage]] · $z_{2,x}$
+- [[Schwerpunkt eines halben Rechteckrohrs]] · $x_S$
+- [[Schwerpunkt eines halben Rundrohrs]] · $x_S$
 - [[Schwerpunkt eines T-Querschnitts]] · $z_{S}$
 - [[Schwerpunkt eines U-Profils mit geneigten Flanschen]] · $e_{y}$
 - [[Schwerpunkt eines U-Profils mit parallelen Flanschen]] · $e_{y}$
@@ -1131,6 +1142,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Verschiebungsmodul eines Stifts schräg zur Faser]] · $K_{ser,1,\gamma}$
 - [[Verschiebungsmodul eines Stifts, Holz–Holz]] · $K_{ser,1}$
 - [[Verschmierte Stahlfläche aus Stäben]]
+- [[Vier Nähte längs unter N, je Länge]] · $F_{Ed}$
 - [[Volumen]] · $V_F$
 - [[Volumen der Auflast]] · $V_A$
 - [[Vordehnung eines Spannglieds]] · $\varepsilon_{p,1}$
@@ -1216,6 +1228,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zug der Stäbe aus Moment und Normalkraft in einer Fuge]] · $Z_{Ed}$
 - [[Zug einer Lage in einer offenen Fuge]] · $Z_{Ed}$
 - [[Zug einer Lage neben der gedrückten Zone]] · $Z_{Rd}$
+- [[Zug im geschlitzten Rohr]] · $N_{Rd,net}$
 - [[Zug im Gurt eines Versatzes]] · $N_{x,Ed}$
 - [[Zug im Holz]]
 - [[Zug im Nettoquerschnitt]] · $N_{Rd,net}$
@@ -1252,7 +1265,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-301 von 1039 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+304 von 1049 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]
@@ -1329,6 +1342,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Fläche des Auflagers]] · [[opencivil.mauerwerk.nachweise#Teilflaechen.stelle|Teilflaechen.stelle]]
 - [[Fläche einer Stirn]] · [[opencivil.verbindungen.arten.holzstuetze#Holzstuetze.form_schreiben|Holzstuetze.form_schreiben]]
 - [[Fläche eines Doppel-T-Querschnitts]] · [[opencivil.stabwerk.querschnitte]]
+- [[Fläche eines geschlitzten Rohrs]] · [[opencivil.verbindungen.nachweise_rohr#RohrAmSchlitz.fall|RohrAmSchlitz.fall]]
 - [[Fläche eines I-Profils]] · [[opencivil.stahlprofile.formen]]
 - [[Fläche eines Kreises]] · [[opencivil.stabwerk.querschnitte]]
 - [[Fläche eines Kreisrings]] · [[opencivil.stabwerk.querschnitte]]
@@ -1482,6 +1496,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schubwiderstand neben Torsion im Holz]] · [[opencivil.nachweis.qa_holz#HolzSchubQA|HolzSchubQA._ein_fall]]
 - [[Schwerpunkt an der Ausklinkung]] · [[opencivil.verbindungen.nachweise#Ausklinkung.fall|Ausklinkung.fall]]
 - [[Schwerpunkt der zusammengefassten Lage]] · [[opencivil.nachweis.handrechnung#Handrechnung._schwerpunkt|Handrechnung._schwerpunkt]], [[opencivil.querschnitt.lagenaufbau#protokoll_schwerpunkt|protokoll_schwerpunkt]]
+- [[Schwerpunkt eines halben Rechteckrohrs]] · [[opencivil.verbindungen.nachweise_rohr#RohrAmSchlitz._schubverzug|RohrAmSchlitz._schubverzug]]
+- [[Schwerpunkt eines halben Rundrohrs]] · [[opencivil.verbindungen.nachweise_rohr#RohrAmSchlitz._schubverzug|RohrAmSchlitz._schubverzug]]
 - [[Schwerpunkt eines T-Querschnitts]] · [[opencivil.stabwerk.querschnitte]]
 - [[Schwerpunkt eines U-Profils mit geneigten Flanschen]] · [[opencivil.stahlprofile.formen]]
 - [[Schwerpunkt eines U-Profils mit parallelen Flanschen]] · [[opencivil.stahlprofile.formen]]

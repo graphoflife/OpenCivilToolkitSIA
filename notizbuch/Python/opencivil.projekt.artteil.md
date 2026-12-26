@@ -1,5 +1,5 @@
 ---
-erzeugt: 2510a1b77da0
+erzeugt: 9fa4e76eb6e6
 art: modul
 tags: [modul]
 ---
@@ -23,6 +23,14 @@ def nur_i_profile(namen: Iterable[str], wo: str) -> Iterator[ProjektFehler]
 ```
 
 Jedes Profil gibt es, und es hat einen Steg zwischen zwei Flanschen.
+
+### nur_rohre
+
+```python
+def nur_rohre(name: str, wo: str) -> Iterator[ProjektFehler]
+```
+
+Das Profil gibt es, und es ist ein Rohr.
 
 ### Artteil
 
@@ -81,6 +89,10 @@ def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
 Das Stahlprofil des angeschlossenen Bauteils – leer, wo es keines ist.
 
 
+## Konstanten
+
+- `ROHRE = (Bauart.KASTEN, Bauart.RUNDROHR)` – Woran man ein Rohr erkennt.
+
 ## Braucht
 
 - [[opencivil.core.sprache]]
@@ -98,3 +110,4 @@ Das Stahlprofil des angeschlossenen Bauteils – leer, wo es keines ist.
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.projekt.verbindung_holz_beton]]
 - [[opencivil.projekt.verbindung_stahl]]
+- [[opencivil.web.verbindungsdaten]]

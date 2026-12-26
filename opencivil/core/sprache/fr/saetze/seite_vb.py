@@ -238,4 +238,7 @@ SAETZE: Dict[str, str] = {
     "Wo sie an der Stütze sitzt": "Où il se trouve sur [Stütze:le]",
     "{n} {n:Anschluss|Anschlüsse}": "{n} {n:raccord|raccords}",
     "{stuetze}, {n} {n:Anschluss|Anschlüsse}": "{stuetze}, {n} {n:raccord|raccords}",
+    "Welche Seite des Rohrs in der Ebene des Blechs liegt":
+        "Quel côté [Rohr:du] est dans le plan [Blech:du]",
+    "Der Stahl des Rohrs": "L’acier [Rohr:du]",
 }

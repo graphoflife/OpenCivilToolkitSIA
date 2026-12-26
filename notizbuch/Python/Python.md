@@ -1,5 +1,5 @@
 ---
-erzeugt: 9fc391ef41b4
+erzeugt: f428dea924ed
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -512,6 +512,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.betonauflager_bild]] – Ansicht und Schnitt eines ausgeklinkten Trägerendes.
       - [[opencivil.verbindungen.arten.betonierfuge]] – eine Betonierfuge unter Schub, mit oder ohne Stäbe.
       - [[opencivil.verbindungen.arten.bewehrungsanschluss]] – eine Wand auf ihrem Fundament, mit Anschlussbewehrung.
+      - [[opencivil.verbindungen.arten.blechform]] – das Knotenblech, an dem ein Stab sitzt.
+      - [[opencivil.verbindungen.arten.blechform_bild]] – das Knotenblech im Bild, mit seiner Naht und dem Gurt.
       - [[opencivil.verbindungen.arten.druck]] – was Verbindungen teilen, in denen Holz auf Holz drückt.
       - [[opencivil.verbindungen.arten.druck_bild]] – Ansicht und Schnitt, wo Holz auf Holz drückt.
       - [[opencivil.verbindungen.arten.einspannung]] – eine Stahlstütze, im Beton eingespannt.
@@ -548,6 +550,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.profilstoss_bild]] – Ansicht, Blick von oben und Schnitt eines Stosses mit Laschen.
       - [[opencivil.verbindungen.arten.rahmenknoten]] – ein Träger, biegesteif an den Flansch einer Stütze geschweisst.
       - [[opencivil.verbindungen.arten.rahmenknoten_bild]] – Ansicht und Schnitt eines geschweissten Rahmenknotens.
+      - [[opencivil.verbindungen.arten.rohr]] – ein geschlitztes Rohr an einem Knotenblech.
+      - [[opencivil.verbindungen.arten.rohr_bild]] – Ansicht und Schnitt eines geschlitzten Rohrs am Knotenblech.
       - [[opencivil.verbindungen.arten.schlitzblech]] – ein Holz an Schlitzblechen mit Stabdübeln.
       - [[opencivil.verbindungen.arten.schwelle]] – eine Stütze aus Holz steht auf einer Schwelle.
       - [[opencivil.verbindungen.arten.schwellebeton]] – eine Schwelle aus Holz auf Beton.
@@ -607,12 +611,14 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.nachweise_knoten]] – die Nachweise eines geschweissten Rahmenknotens (SIA 263:2013, 6.6).
     - [[opencivil.verbindungen.nachweise_koecher]] – die Nachweise eines Köchers (SIA 262:2025).
     - [[opencivil.verbindungen.nachweise_nagel]] – die Nachweise am genagelten Holz (SIA 265:2012, 6.4).
+    - [[opencivil.verbindungen.nachweise_rohr]] – was ein geschlitztes Rohr an seinem Blech trägt.
     - [[opencivil.verbindungen.nachweise_stabwerk]] – die Nachweise einer kurzen Konsole aus Beton (SIA 262:2025).
     - [[opencivil.verbindungen.nachweise_stahlknoten]] – die Nachweise einer Stütze an einem Knoten (SIA 263:2013).
     - [[opencivil.verbindungen.nachweise_stoss]] – was ein Stoss mit Laschen neben Schrauben und Löchern braucht.
     - [[opencivil.verbindungen.nachweise_versatz]] – die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).
     - [[opencivil.verbindungen.nachweise_vollgewinde]] – die Nachweise an schrägen Vollgewindeschrauben.
     - [[opencivil.verbindungen.raumbild]] – woraus die drehbare Ansicht einer Verbindung besteht.
+    - [[opencivil.verbindungen.rohrschlitz]] – das geschlitzte Ende eines Rohrs an einem Blech.
     - [[opencivil.verbindungen.stabwerk]] – eine Last nahe an einem Rand: eine schräge Strebe und ein Zugband.
     - [[opencivil.verbindungen.stoss]] – woraus der Stoss eines I-Profils mit Laschen für seine Nachweise besteht.
     - [[opencivil.verbindungen.stuetzenknoten]] – eine Stütze aus Stahl unter allem, was an einem Knoten an ihr hängt.

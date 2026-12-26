@@ -29,7 +29,7 @@ from opencivil.verbindungen import (
     nachweise as am_blech, nachweise_auflager as am_auflager, nachweise_druck as am_druck,
     nachweise_einspannung as am_anker, nachweise_formteil as am_formteil, nachweise_fuge as am_beton,
     nachweise_fuss as am_fuss, nachweise_holz as am_holz, nachweise_holzfuss as am_holzfuss,
-    nachweise_knoten as am_knoten, nachweise_ankerplatte as an_ankerplatte,
+    nachweise_knoten as am_knoten, nachweise_ankerplatte as an_ankerplatte, nachweise_rohr as am_rohr,
     nachweise_ausklinkung as an_ausklinkung, nachweise_koecher as am_koecher, nachweise_stabwerk as am_stabwerk,
     nachweise_stahlknoten as an_der_stuetze,
     nachweise_stoss as am_stoss, nachweise_versatz as am_versatz, nachweise_vollgewinde as am_gewinde,
@@ -45,12 +45,12 @@ if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
 #: Die Felder der Nachweise aller Arten, in der Folge der Herleitung: zuerst
-#: die Verbindungsmittel, dann das Holz, dann der Stahl, der Stoss, der Rahmenknoten, der Stützenfuss,
+#: die Verbindungsmittel, dann das Holz, das Rohr, dann der Stahl, der Stoss, der Rahmenknoten, der Stützenfuss,
 #: der Träger auf Beton, die Ankerplatte, die Fuge im Beton, die Konsole, das ausgeklinkte Auflager, der Köcher
 #: und die Stütze an einem Knoten mit mehreren Anschlüssen.
 FELDER = tuple(f"verbindung_{k.FELD}" for k in (
     am_blech.Abscheren, am_formteil.Formteiltrag, *am_holz.NACHWEISE, *am_druck.NACHWEISE, *am_versatz.NACHWEISE,
-    *am_gewinde.NACHWEISE[:3], *am_holzfuss.NACHWEISE,
+    *am_gewinde.NACHWEISE[:3], *am_holzfuss.NACHWEISE, *am_rohr.NACHWEISE,
     *am_blech.NACHWEISE[1:], am_blech.Stirnkraft, *am_stoss.EIGENE, *am_knoten.NACHWEISE,
     am_fuss.Fussdruck, *am_anker.NACHWEISE[:3],
     *am_fuss.NACHWEISE[1:], *am_auflager.NACHWEISE, *an_ankerplatte.EIGENE, *am_beton.NACHWEISE,

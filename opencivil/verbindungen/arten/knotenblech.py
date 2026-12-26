@@ -8,12 +8,9 @@ Blech, das an einen Gurt oder eine Stütze geschweisst ist. Der Anschluss
 trägt eine Normalkraft, keine Querkraft und kein Moment.
 
 DIE FORM:
-x längs des Stabs, null, wo seine Systemlinie die Naht trifft, zum Stab hin;
-z quer dazu nach oben, null auf der Systemlinie. Der Rücken des Winkels liegt
-unten. In x folgen der Abstand g bis zum Ende des Stabs, e_1 zur ersten
-Schraube, p_1 von Schraube zu Schraube und e_K bis zum Ende des Blechs. Die
-Naht läuft unter dem Winkel α durch den Nullpunkt; ihre Mitte liegt e_N
-daneben.
+Die Achsen und das Blech beschreibt :mod:`.blechform`. Der Rücken des Winkels
+liegt unten. In x folgen der Abstand g bis zum Ende des Stabs, e_1 zur ersten
+Schraube, p_1 von Schraube zu Schraube und e_K bis zum Ende des Blechs.
 
 WO DIE KRAFT LIEGT (nach Vorgabe, nicht nachgeschlagen):
 Die Schrauben eines Winkels sitzen neben seiner Schwerachse. Liegt die
@@ -22,11 +19,9 @@ das ist die Vorgabe, auf der sicheren Seite. Liegt sie auf den Schrauben,
 tragen sie nur N, und der Stab trägt N · e als Biegung -- die gehört zu
 seinem eigenen Nachweis (SIA 263:2013, 5.4.1.2).
 
-DAS KNOTENBLECH (nach Vorgabe, nicht nachgeschlagen):
-Die Kraft breitet sich ab der vordersten Schraube unter 30° aus. An der
-hintersten trägt der Streifen, der so entsteht, soweit das Blech dort reicht.
-Die SIA 263 verlangt ein Tragmodell im Gleichgewicht (5.4.1.8), nennt aber
-keine Breite.
+DAS KNOTENBLECH:
+Die Kraft breitet sich ab der vordersten Schraube aus (:mod:`.blechform`). An der
+hintersten trägt der Streifen, der so entsteht.
 
 EINHEITEN:
 SI-Basis; die Masse der Winkel kommen in mm.
@@ -40,7 +35,7 @@ from types import SimpleNamespace
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import EINHEITSLOS, GRAD, MM, N_PRO_MM2
+from opencivil.core.einheiten import EINHEITSLOS, MM
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung, normstelle
@@ -49,9 +44,10 @@ from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile.winkel import Winkelprofil
 from opencivil.verbindungen import nachweise as pruefungen
 from opencivil.verbindungen.arten import knotenblech_bild
+from opencivil.verbindungen.arten.blechform import AUSBREITUNG, Blechform, blechfelder
 from opencivil.verbindungen.arten.fahnenblech import TOLERANZ, Abstandswahl
 from opencivil.verbindungen.bausteine import (
-    Bausteine, Blechschnitt, Linie, Lochblech, Nahtpaar, Riss, Schraubengruppe, Wirkung,
+    Bausteine, Blechschnitt, Linie, Lochblech, Riss, Schraubengruppe, Wirkung,
 )
 from opencivil.verbindungen.bauteil import (
     Kraftspalte, Verbindung, Verbindungsbefund, Verbindungskombination,
@@ -64,9 +60,6 @@ from opencivil.verbindungen.mittel.schraube import (
 from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.stuetzenknoten import Knotenanschluss
 from opencivil.verbindungen.zeichnung import Punkt, Sicht
-
-#: Unter diesem Winkel breitet sich die Kraft im Knotenblech aus -- siehe Dateikopf.
-AUSBREITUNG = math.radians(30.0)
 
 
 # ===========================================================================
@@ -148,27 +141,6 @@ def _abstaende(groesse: Schraubengroesse, abstaende: Abstandswahl) -> List[Feld]
                  T("Ende des Blechs"))]
 
 
-def _blech() -> List[Feld]:
-    return [
-        Feld("t", "t", MM, T("Dicke des Knotenblechs"), 0, beschriftung=T("Blechdicke"), schritt=1),
-        Feld("b_K", "b_K", MM, T("Breite des Blechs an seinem Ende, quer zum Stab"), 0,
-             beschriftung=T("Breite am Ende"), schritt=10),
-        Feld("alpha", r"\alpha", GRAD, T("Winkel zwischen Stab und Naht"), 0,
-             beschriftung=T("Winkel zur Naht"), schritt=5),
-        Feld("g", "g", MM, T("Von der Naht zum Ende des Stabs, auf der Systemlinie"), 0,
-             beschriftung=T("Naht bis Stab"), schritt=5),
-        Feld("l_K", "l_K", MM, T("Länge der Naht"), 0, beschriftung=T("Länge der Naht"),
-             schritt=10),
-        Feld("e_N", "e_N", MM, T("Von der Systemlinie zur Mitte der Naht, längs der Naht"), 0,
-             beschriftung=T("Versatz der Naht"), schritt=5,
-             hinweis=T("Null, wo die Systemlinie die Mitte der Naht trifft; positiv zum Stab hin")),
-        Feld("a", "a", MM, T("Dicke der Kehlnaht, auf jeder Seite des Blechs"), 0,
-             beschriftung=T("Kehlnaht"), schritt=1),
-        Feld("f_uE", "f_{uE}", N_PRO_MM2, T("Zugfestigkeit des Schweissguts"), 0,
-             "SIA 263:2013, 6.3.2.2", beschriftung=T("Schweissgut"), schritt=10,
-             hinweis=T("In der Regel 510 N/mm²; für S460 mindestens so viel wie der Stahl"))]
-
-
 #: Die Zahlen der Schrauben.
 VORGABEN_SCHRAUBEN = (
     Gruppe(T("Schraubenreihe"), _anzahl),
@@ -177,7 +149,7 @@ VORGABEN_SCHRAUBEN = (
 
 #: Die Zahlen des Stabs und des Blechs.
 VORGABEN_BLECH = (Gruppe(T("Stab"), _stab, nach=("stabform",)),
-                  Gruppe(T("Knotenblech und Naht"), _blech))
+                  Gruppe(T("Knotenblech und Naht"), blechfelder))
 
 
 # ===========================================================================
@@ -186,7 +158,7 @@ VORGABEN_BLECH = (Gruppe(T("Stab"), _stab, nach=("stabform",)),
 
 
 @dataclass(frozen=True)
-class Form:
+class Form(Blechform):
     """Die Masse des Anschlusses in m -- siehe Dateikopf."""
 
     winkel: Optional[Winkelprofil]
@@ -270,25 +242,9 @@ class Form:
         """Wo das Blech endet."""
         return self.schrauben_x[-1] + self.e_K
 
-    def auf_der_naht(self, s: float) -> Punkt:
-        """Der Punkt der Naht, ``s`` vom Nullpunkt."""
-        return s * math.cos(self.alpha), s * math.sin(self.alpha)
-
     @property
-    def umriss(self) -> List[Punkt]:
-        """Das Knotenblech: unten an der Naht, unten und oben am Ende, oben an der Naht."""
-        halb = self.b_K / 2.0
-        return [self.auf_der_naht(self.e_N - self.l_K / 2.0), (self.ende, self.z_r - halb),
-                (self.ende, self.z_r + halb), self.auf_der_naht(self.e_N + self.l_K / 2.0)]
-
-    @property
-    def raender_hinten(self) -> Tuple[float, float]:
-        """Von der hintersten Schraube, der an der Naht, quer zum Stab zu den Rändern des Blechs."""
-        x, ecken, schnitte = self.schrauben_x[0], self.umriss, []
-        for (x_0, z_0), (x_1, z_1) in zip(ecken, ecken[1:] + ecken[:1]):
-            if min(x_0, x_1) - TOLERANZ <= x <= max(x_0, x_1) + TOLERANZ and x_0 != x_1:
-                schnitte.append(z_0 + (z_1 - z_0) * (x - x_0) / (x_1 - x_0))
-        return (self.z_r - min(schnitte), max(schnitte) - self.z_r) if schnitte else (0.0, 0.0)
+    def mitte(self) -> float:
+        return self.z_r
 
     @property
     def rand_K(self) -> float:
@@ -300,7 +256,7 @@ class Form:
     @property
     def b_eff(self) -> float:
         """Wie breit der Streifen an der hintersten Schraube ist -- siehe Dateikopf."""
-        return 2.0 * min(self.bild.breite * math.tan(AUSBREITUNG), *self.raender_hinten)
+        return 2.0 * min(self.bild.breite * math.tan(AUSBREITUNG), *self.raender(self.schrauben_x[0]))
 
     # -- Ob sie geht --------------------------------------------------------
 
@@ -328,8 +284,7 @@ class Form:
         if self.g < anstoss - TOLERANZ:
             saetze.append(T("Der Stab stösst mit einer Ecke an die Naht: g muss mindestens "
                             "{ab:.0f} mm sein.", ab=math.ceil(anstoss * mm - 1e-6)))
-        a, _, _, d = self.umriss
-        if max(a[0], d[0]) > self.ende - TOLERANZ or not a[1] < self.z_r < d[1]:
+        if not self.passt:
             saetze.append(T("Naht und Blech passen so nicht zusammen: das Blech muss neben dem Stab "
                             "von der Naht bis zu seinem Ende reichen."))
             return saetze
@@ -384,13 +339,11 @@ class Form:
             schnitte=(Blechschnitt("blech", self.t, self.b_eff,
                                    T("im Streifen hinter den Schrauben"), "b_{eff}"),
                       Blechschnitt("blech", self.t, self.l_K, T("an der Naht"), "l_K")),
-            naht=Nahtpaar(self.a, self.l_K, ("blech", "tragend")))
+            naht=self.nahtpaar)
 
     def wirkung(self, k: Verbindungskombination) -> Wirkung:
         """Was N in den Schrauben, im Streifen und an der Naht bewirkt."""
-        N = k.N.si
-        quer = N * math.sin(self.alpha)
-        naht = Schnittkraefte(quer, N * math.cos(self.alpha), quer * self.e_N)
+        N, naht = k.N.si, self.in_der_naht(k.N.si)
         return Wirkung((Schnittkraefte(N, 0.0, N * self.z_r),), naht,
                        (Schnittkraefte(N, 0.0, 0.0), naht))
 
@@ -447,10 +400,7 @@ class Knotenblech(Verbindung):
         b.hinweise += klemmhinweis(f.schraube, f.t + f.stabzahl * f.t_s)
 
     def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]:
-        """N wirkt längs des Stabs durch den Punkt, wo seine Systemlinie die Naht trifft."""
-        f: Form = b.form
-        blech = (f.e_N - f.l_K / 2.0, f.e_N + f.l_K / 2.0)
-        return Knotenanschluss(None, *blech, richtung=(math.sin(f.alpha), math.cos(f.alpha)), blech=blech)
+        return b.form.an_der_stuetze()
 
     def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll,
                        w: Zwischenwerte) -> None:
@@ -472,7 +422,7 @@ class Knotenblech(Verbindung):
         p.formel(w.laenge("b_eff", "b_{eff}", f.b_eff),
                  r"2 \cdot \min\left(\left(@n - 1\right) \cdot @p \cdot \tan 30^{\circ};\ @c\right)",
                  {"n": e["anzahl"], "p": e["p_1"],
-                  "c": w.laenge("c", "c", min(f.raender_hinten))},
+                  "c": w.laenge("c", "c", min(f.raender(f.schrauben_x[0])))},
                  titel=T("Breite, die im Knotenblech an der hintersten Schraube trägt"),
                  referenz="nach Vorgabe", name="Mittragende Breite eines Knotenblechs")
         if f.winkel:

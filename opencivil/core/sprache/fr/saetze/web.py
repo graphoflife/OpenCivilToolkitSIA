@@ -726,4 +726,10 @@ SAETZE: Dict[str, str] = {
             "force passe dans la [Platte:sg] au pied : les deux sont distantes de {z}."),
     "Unter dem Knoten wirkt in der Stütze {N}, zwischen den Anschlüssen höchstens {V}.":
         "Sous [Knoten:le], {N} agit dans [Stütze:le] ; entre les raccords, au plus {V}.",
+    (
+        "Die strichpunktierte Linie ist die Systemlinie. Am Anfang des Rohrs trägt das Knotenblech"
+        " auf der Breite {b}."):
+        (
+            "La ligne en trait mixte est [Systemlinie:le]. Au début [Rohr:du], [Knotenblech:le] "
+            "porte sur la largeur {b}."),
 }

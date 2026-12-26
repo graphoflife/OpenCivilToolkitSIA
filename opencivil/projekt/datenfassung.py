@@ -740,6 +740,14 @@ def stahlknoten(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def rohranschluss(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zum geschlitzten Rohr an einem Knotenblech (2026-12-25):
+    eine Verbindung hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -789,6 +797,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ankerplatte),
     Uebergang(koecher),
     Uebergang(stahlknoten),
+    Uebergang(rohranschluss),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

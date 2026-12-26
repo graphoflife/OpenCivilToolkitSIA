@@ -1,5 +1,5 @@
 ---
-erzeugt: aaafe82cc840
+erzeugt: f8c1e12df0cc
 art: modul
 tags: [modul]
 ---
@@ -17,12 +17,9 @@ trägt eine Normalkraft, keine Querkraft und kein Moment.
 
 ## DIE FORM
 
-x längs des Stabs, null, wo seine Systemlinie die Naht trifft, zum Stab hin;
-z quer dazu nach oben, null auf der Systemlinie. Der Rücken des Winkels liegt
-unten. In x folgen der Abstand g bis zum Ende des Stabs, e_1 zur ersten
-Schraube, p_1 von Schraube zu Schraube und e_K bis zum Ende des Blechs. Die
-Naht läuft unter dem Winkel α durch den Nullpunkt; ihre Mitte liegt e_N
-daneben.
+Die Achsen und das Blech beschreibt [[opencivil.verbindungen.arten.blechform|.blechform]]. Der Rücken des Winkels
+liegt unten. In x folgen der Abstand g bis zum Ende des Stabs, e_1 zur ersten
+Schraube, p_1 von Schraube zu Schraube und e_K bis zum Ende des Blechs.
 
 
 ## WO DIE KRAFT LIEGT (nach Vorgabe, nicht nachgeschlagen)
@@ -34,12 +31,10 @@ tragen sie nur N, und der Stab trägt N · e als Biegung – die gehört zu
 seinem eigenen Nachweis (SIA 263:2013, 5.4.1.2).
 
 
-## DAS KNOTENBLECH (nach Vorgabe, nicht nachgeschlagen)
+## DAS KNOTENBLECH
 
-Die Kraft breitet sich ab der vordersten Schraube unter 30° aus. An der
-hintersten trägt der Streifen, der so entsteht, soweit das Blech dort reicht.
-Die SIA 263 verlangt ein Tragmodell im Gleichgewicht (5.4.1.8), nennt aber
-keine Breite.
+Die Kraft breitet sich ab der vordersten Schraube aus ([[opencivil.verbindungen.arten.blechform|.blechform]]). An der
+hintersten trägt der Streifen, der so entsteht.
 
 
 ## EINHEITEN
@@ -103,7 +98,7 @@ Worauf die Kraft des Stabs liegt – siehe Dateikopf.
 
 ```python
 @dataclass(frozen=True)
-class Form
+class Form(Blechform)
 ```
 
 Die Masse des Anschlusses in m – siehe Dateikopf.
@@ -205,31 +200,12 @@ def ende(self) -> float
 
 Wo das Blech endet.
 
-#### Form.auf_der_naht
-
-```python
-def auf_der_naht(self, s: float) -> Punkt
-```
-
-Der Punkt der Naht, `s` vom Nullpunkt.
-
-#### Form.umriss
+#### Form.mitte
 
 ```python
 @property
-def umriss(self) -> List[Punkt]
+def mitte(self) -> float
 ```
-
-Das Knotenblech: unten an der Naht, unten und oben am Ende, oben an der Naht.
-
-#### Form.raender_hinten
-
-```python
-@property
-def raender_hinten(self) -> Tuple[float, float]
-```
-
-Von der hintersten Schraube, der an der Naht, quer zum Stab zu den Rändern des Blechs.
 
 #### Form.rand_K
 
@@ -348,8 +324,6 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]
 ```
 
-N wirkt längs des Stabs durch den Punkt, wo seine Systemlinie die Naht trifft.
-
 #### Knotenblech.form_schreiben
 
 ```python
@@ -361,7 +335,6 @@ Wo die Kraft liegt, wie breit das Blech trägt, und was an der Naht ankommt.
 
 ## Konstanten
 
-- `AUSBREITUNG = math.radians(30.0)` – Unter diesem Winkel breitet sich die Kraft im Knotenblech aus – siehe Dateikopf.
 - `VORGABEN_SCHRAUBEN = (Gruppe(T('Schraubenreihe'), _anzahl), Gruppe(T('Abstände der Schraub…` – Die Zahlen der Schrauben.
 - `VORGABEN_BLECH = (Gruppe(T('Stab'), _stab, nach=('stabform',)), Gruppe(T('Knotenblech …` – Die Zahlen des Stabs und des Blechs.
 
@@ -376,6 +349,7 @@ Wo die Kraft liegt, wie breit das Blech trägt, und was an der Naht ankommt.
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
 - [[opencivil.stahlprofile.winkel]]
+- [[opencivil.verbindungen.arten.blechform]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.knotenblech_bild]]
 - [[opencivil.verbindungen.bausteine]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7ddfe8c311f4
+erzeugt: 7ba34a7c2c47
 art: modul
 tags: [modul]
 ---
@@ -403,6 +403,7 @@ Eine Verbindung – siehe Dateikopf.
 - `stirnplatte: StirnplatteEintrag = teil(StirnplatteEintrag, heisst=T('Kurze Stirnplatte'))`
 - `winkelanschluss: WinkelanschlussEintrag = teil(WinkelanschlussEintrag, heisst=T('Winkelanschluss'))`
 - `knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T('Stab an Knotenblech'))`
+- `rohranschluss: RohranschlussEintrag = teil(RohranschlussEintrag, heisst=T('Rohr an Knotenblech'))`
 - `rahmenknoten: RahmenknotenEintrag = teil(RahmenknotenEintrag, heisst=T('Rahmenknoten'))`
 - `traegerstoss: TraegerstossEintrag = teil(TraegerstossEintrag, heisst=T('Trägerstoss'))`
 - `stuetzenstoss: StuetzenstossEintrag = teil(StuetzenstossEintrag, heisst=T('Stützenstoss'))`

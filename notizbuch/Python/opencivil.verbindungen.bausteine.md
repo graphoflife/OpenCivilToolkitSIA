@@ -1,5 +1,5 @@
 ---
-erzeugt: 4a36d28cdca0
+erzeugt: 89ae0693ecb9
 art: modul
 tags: [modul]
 ---
@@ -357,7 +357,7 @@ Träger ohne Naht weitergeht, und in jedem Schnitt der Bleche – von mehreren
 gleichen Blechen im am stärksten belasteten –, und, wo Stifte in einem
 Holz stecken, in ihnen allen zusammen.
 
-- `schrauben: Tuple[Schnittkraefte, ...]` – Je [[opencivil.verbindungen.bausteine#Bausteine|Bausteine.gruppen]], in derselben Folge.
+- `schrauben: Tuple[Schnittkraefte, ...]` – Je [[opencivil.verbindungen.bausteine#Bausteine|Bausteine.gruppen]], in derselben Folge – wo keine sind, am Ende des Stabs.
 - `naht: Schnittkraefte`
 - `schnitte: Tuple[Schnittkraefte, ...]` – Je [[opencivil.verbindungen.bausteine#Bausteine|Bausteine.schnitte]], in derselben Folge.
 - `holz: Optional[Schnittkraefte] = None`
@@ -385,6 +385,7 @@ Die Bausteine einer Verbindung – was es an ihr nicht gibt, ist `None`.
 - `steg: Optional[Steg] = None`
 - `stifte: Optional[Stiftanschluss] = None`
 - `rest: Optional[Restquerschnitt] = None`
+- `rohr: Optional[Rohrschlitz] = None`
 
 #### Bausteine.bild
 
@@ -402,11 +403,13 @@ Wie die Stifte im Holz stehen, sonst die Schrauben der ersten Gruppe.
 - [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
+- [[opencivil.verbindungen.rohrschlitz]]
 
 ## Gebraucht von
 
 - [[opencivil.verbindungen.ankerplatte]]
 - [[opencivil.verbindungen.arten.ankerplatte]]
+- [[opencivil.verbindungen.arten.blechform]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
@@ -416,6 +419,7 @@ Wie die Stifte im Holz stehen, sonst die Schrauben der ersten Gruppe.
 - [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.arten.rohr]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]

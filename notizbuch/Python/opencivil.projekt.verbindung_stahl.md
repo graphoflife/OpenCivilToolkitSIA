@@ -1,5 +1,5 @@
 ---
-erzeugt: 471c768f7537
+erzeugt: 6864d3dcb090
 art: modul
 tags: [modul]
 ---
@@ -9,9 +9,9 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Die Masse des geschweissten Rahmenknotens und des Stosses mit Laschen, je als
-speicherbare Datenklasse ([[opencivil.projekt.artteil#Artteil|Artteil]]), und die Anschlüsse
-eines Knotens. Träger, Stütze und ihre Stähle
+Die Masse des geschweissten Rahmenknotens, des Rohrs an seinem Knotenblech und des Stosses mit
+Laschen, je als speicherbare Datenklasse ([[opencivil.projekt.artteil#Artteil|Artteil]]), und die
+Anschlüsse eines Knotens. Träger, Stütze und ihre Stähle
 stehen am Eintrag ([[opencivil.projekt.verbindung]]).
 
 ## Inhalt
@@ -63,6 +63,54 @@ def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[Proj
 ```
 
 #### RahmenknotenEintrag.profil_des_stabs
+
+```python
+def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
+```
+
+### RohranschlussEintrag
+
+```python
+@dataclass
+class RohranschlussEintrag(Artteil)
+```
+
+Eine Strebe aus einem Rohr, geschlitzt an ihrem Knotenblech.
+
+- `VORGABEN = am_blech.VORGABEN`
+- `rohr: str = 'RRW 100 x 100 x 5'`
+- `seite: am_blech.Rohrseite = am_blech.Rohrseite.LANG` – Nur gebraucht, wo das Rohr zwei verschiedene Seiten hat.
+- `l_S: float = bereich(160.0, heisst=T('Länge l_S'), einheit=MM, ab=40.0)`
+- `s_R: float = bereich(14.0, heisst=T('Schlitz s_R'), einheit=MM, ueber=0.0)`
+- `a_R: float = bereich(3.0, heisst=T('Kehlnaht a_R'), einheit=MM, ueber=0.0)`
+- `t: float = bereich(12.0, heisst=T('Dicke t'), einheit=MM, ueber=0.0, bis=40.0)`
+- `b_K: float = bereich(180.0, heisst=T('Breite b_K'), einheit=MM, ueber=0.0)`
+- `alpha: float = bereich(45.0, heisst=T('Winkel α'), einheit=GRAD, ab=20.0, bis=160.0)`
+- `g: float = bereich(80.0, heisst=T('Abstand g'), einheit=MM, ueber=0.0)`
+- `l_K: float = bereich(340.0, heisst=T('Länge l_K'), einheit=MM, ueber=0.0)`
+- `e_N: float = bereich(0.0, heisst=T('Versatz e_N'), einheit=MM)`
+- `a: float = bereich(5.0, heisst=T('Kehlnaht a'), einheit=MM, ueber=0.0)`
+- `f_uE: float = bereich(510.0, heisst=T('Schweissgut f_uE'), einheit=N_PRO_MM2, ueber…`
+
+#### RohranschlussEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### RohranschlussEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+#### RohranschlussEintrag.regeln_der_art
+
+```python
+def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
+```
+
+#### RohranschlussEintrag.profil_des_stabs
 
 ```python
 def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
@@ -234,6 +282,7 @@ def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.arten.rohr]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.stuetzenknoten]]

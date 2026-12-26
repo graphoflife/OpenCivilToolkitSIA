@@ -70,7 +70,7 @@ from opencivil.projekt.verbindung_holz import (
     SchwelleEintrag, VersatzEintrag, VollgewindeEintrag, WinkelverbinderEintrag,
 )
 from opencivil.projekt.verbindung_stahl import (
-    RahmenknotenEintrag, StahlknotenEintrag, StuetzenstossEintrag, TraegerstossEintrag,
+    RahmenknotenEintrag, RohranschlussEintrag, StahlknotenEintrag, StuetzenstossEintrag, TraegerstossEintrag,
 )
 from opencivil.stahlprofile.tabelle import profil
 from opencivil.stahlprofile.winkel import winkel
@@ -384,13 +384,15 @@ class VerbindungEintrag(BauteilEintrag):
         "art", Verbindungsart.FAHNENBLECH, Verbindungsart.STIRNPLATTE,
         Verbindungsart.WINKELANSCHLUSS, Verbindungsart.RAHMENKNOTEN, Verbindungsart.TRAEGERSTOSS,
         Verbindungsart.STAHLAUFLAGER))
-    stahl_stab: str = materialfeld("baustahl", wirkt=wenn("art", Verbindungsart.KNOTENBLECH))
+    stahl_stab: str = materialfeld("baustahl", wirkt=wenn(
+        "art", Verbindungsart.KNOTENBLECH, Verbindungsart.ROHRANSCHLUSS))
     tragend: str = "HEA 200"
     """Das Profil, das ihn trägt: die Stütze oder der Hauptträger."""
 
     stahl_tragend: str = materialfeld("baustahl", wirkt=wenn(
         "art", Verbindungsart.FAHNENBLECH, Verbindungsart.STIRNPLATTE,
-        Verbindungsart.WINKELANSCHLUSS, Verbindungsart.KNOTENBLECH, Verbindungsart.RAHMENKNOTEN,
+        Verbindungsart.WINKELANSCHLUSS, Verbindungsart.KNOTENBLECH, Verbindungsart.ROHRANSCHLUSS,
+        Verbindungsart.RAHMENKNOTEN,
         Verbindungsart.STAHLKNOTEN))
     stahl_blech: str = materialfeld("baustahl", wirkt=Wenn((
         {"art": tuple(a for a in Verbindungsart if a.paarung not in (Paarung.HOLZ_HOLZ, Paarung.BETON_BETON)
@@ -425,6 +427,7 @@ class VerbindungEintrag(BauteilEintrag):
     winkelanschluss: WinkelanschlussEintrag = teil(WinkelanschlussEintrag,
                                                    heisst=T("Winkelanschluss"))
     knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T("Stab an Knotenblech"))
+    rohranschluss: RohranschlussEintrag = teil(RohranschlussEintrag, heisst=T("Rohr an Knotenblech"))
     rahmenknoten: RahmenknotenEintrag = teil(RahmenknotenEintrag, heisst=T("Rahmenknoten"))
     traegerstoss: TraegerstossEintrag = teil(TraegerstossEintrag, heisst=T("Trägerstoss"))
     stuetzenstoss: StuetzenstossEintrag = teil(StuetzenstossEintrag, heisst=T("Stützenstoss"))

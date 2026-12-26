@@ -27,9 +27,9 @@ export const datenblatt = (s, setzen) => feld(t('Quelle'), el('input', {
   on: { change: (ereignis) => setzen(ereignis.target.value) },
 }), '');
 
-/** Ein Profil: seine Reihe als Schalter, seine Grösse als Liste -- nur I-Profile. */
-export const profilZeilen = (profil, setzen) => [
-  wahlBlock(t('Reihe'), reihenSchalter(profil, setzen, '', katalog('verbindung', 'reihen'))),
+/** Ein Profil: seine Reihe als Schalter, seine Grösse als Liste -- nur I-Profile, oder nur Rohre. */
+export const profilZeilen = (profil, setzen, liste = 'reihen') => [
+  wahlBlock(t('Reihe'), reihenSchalter(profil, setzen, '', katalog('verbindung', liste))),
   ...groessenZeilen(profil, setzen, feld),
 ];
 
@@ -102,14 +102,17 @@ export function bauteilkachel(art, liste, titel, e, aendern) {
   };
 }
 
-/** Die Kachel eines einzelnen Profils mit seinem Stahl: `stahl` ist das Feld seines Materials. */
-function profilkachel(kachel, profil, setzen, { stahl, titel }, e, aendern) {
+/**
+ * Die Kachel eines einzelnen Profils mit seinem Stahl: `stahl` ist das Feld seines Materials, `liste`
+ * sagt, welche Reihen es gibt, und `dazu` sind weitere Zeilen unter dem Profil.
+ */
+export function profilkachel(kachel, profil, setzen, { stahl, titel }, e, aendern, liste = 'reihen', dazu = []) {
   const wahl = materialwahl('verbindung', e, stahl, {
     text: t('Baustahl'), titel, setzen: (w) => aendern((x) => { x[stahl] = w; }),
   });
   return {
     ...kachel,
-    inhalt: () => [karte('', [...profilZeilen(profil, setzen), wahl.zeile])],
+    inhalt: () => [karte('', [...profilZeilen(profil, setzen, liste), ...dazu, wahl.zeile])],
     stand: () => standOhne({ an: true, text: profil }, wahl.fehlt),
   };
 }

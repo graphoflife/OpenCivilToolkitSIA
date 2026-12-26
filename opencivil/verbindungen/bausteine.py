@@ -27,6 +27,7 @@ from opencivil.core.sprache import T
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild, Schraubenkraft
 from opencivil.verbindungen.mittel.schraube import Schraube
 from opencivil.verbindungen.mittel.stabduebel import Stift
+from opencivil.verbindungen.rohrschlitz import Rohrschlitz
 
 
 class Linie(NamedTuple):
@@ -374,7 +375,7 @@ class Wirkung(NamedTuple):
     """
 
     schrauben: Tuple[Schnittkraefte, ...]
-    """Je :attr:`Bausteine.gruppen`, in derselben Folge."""
+    """Je :attr:`Bausteine.gruppen`, in derselben Folge -- wo keine sind, am Ende des Stabs."""
 
     naht: Schnittkraefte
     schnitte: Tuple[Schnittkraefte, ...]
@@ -400,6 +401,7 @@ class Bausteine:
     steg: Optional[Steg] = None
     stifte: Optional[Stiftanschluss] = None
     rest: Optional[Restquerschnitt] = None
+    rohr: Optional[Rohrschlitz] = None
 
     @property
     def bild(self) -> Schraubenbild:

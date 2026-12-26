@@ -7,6 +7,25 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-26 · Verbindungen – das geschlitzte Rohr
+
+Neu unter «Stahl–Stahl»: eine Strebe aus einem Rohr, über ein Knotenblech geschoben
+und mit vier Nähten daran geschweisst. Beispiel: RRW 100 × 100 × 5 an einem Blech von
+12 mm, Nähte 3 × 160 mm, N = 320 kN. Am knappsten sind die Nähte (1.47), gleich danach
+das Rohr am Ende des Schlitzes (1.52): von seinem Querschnitt zählen dort nur 77 %.
+
+Warum so gebaut:
+
+- **Die Norm sagt, dass der Schubverzug zählt, aber nicht wie viel.** Der Beiwert
+  kommt aus zwei Aufsätzen, die ich gelesen habe; was sie nicht abdecken, bleibt offen.
+- **Ein Knotenblech ist ein Knotenblech.** Umriss, Naht, Bild und der Zug an der Stütze
+  stehen jetzt in `arten/blechform.py`, für den Winkel und das Rohr. Der Winkel rechnet
+  und zeichnet wie vorher.
+- **Am Stahlknoten** geht das Rohr von selbst: dort zählt nur, wie ein Anschluss zieht.
+- **Datenfassung 48:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen – der Stahlknoten, erste Stufe
 
 Neu unter «Stahl–Stahl»: mehrere Anschlüsse an derselben Stütze. Beispiel: eine HEB 240

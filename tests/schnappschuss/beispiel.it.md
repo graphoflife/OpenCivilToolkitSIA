@@ -1,6 +1,6 @@
 # Beispiel
 
-969 calcoli eseguiti, 1136 valori determinati.
+986 calcoli eseguiti, 1152 valori determinati.
 
 ## Sviluppo
 
@@ -16962,6 +16962,332 @@ $$
 \alpha_{V,\text{GZT}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+### Tubo su un fazzoletto: Diagonale in tubo
+
+**Lunghezza di ognuna delle quattro saldature sul tubo**
+
+$$
+l_S = 160\,\mathrm{mm}
+$$
+
+**Larghezza dell’intaglio nel tubo**
+
+$$
+s_R = 14\,\mathrm{mm}
+$$
+
+**Spessore delle saldature d’angolo sul tubo**
+
+$$
+a_R = 3\,\mathrm{mm}
+$$
+
+**Spessore del fazzoletto**
+
+$$
+t = 12\,\mathrm{mm}
+$$
+
+**Larghezza della lamiera alla sua estremità, perpendicolarmente all’asta**
+
+$$
+b_K = 180\,\mathrm{mm}
+$$
+
+**Inclinazione tra l’asta e la saldatura**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**Dalla saldatura all’estremità dell’asta, sulla linea di sistema**
+
+$$
+g = 80\,\mathrm{mm}
+$$
+
+**Lunghezza della saldatura**
+
+$$
+l_K = 340\,\mathrm{mm}
+$$
+
+**Dalla linea di sistema al centro della saldatura, lungo la saldatura**
+
+$$
+e_N = 0\,\mathrm{mm}
+$$
+
+**Spessore della saldatura d’angolo, su ogni lato della lamiera**
+
+$$
+a = 5\,\mathrm{mm}
+$$
+
+**Resistenza alla trazione del metallo d’apporto** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Forma
+
+RRW 100 x 100 x 5 con un intaglio su un fazzoletto di 12 mm, con quattro saldature d’angolo di 160 mm ciascuna.
+
+**Larghezza che porta nel fazzoletto all’inizio del tubo** *(per impostazione)*
+
+$$
+\begin{aligned}
+  b_{eff} &= 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right) \\
+  &= 2 \cdot \min\left(\frac{100\,\mathrm{mm}}{2} + 160\,\mathrm{mm} \cdot \tan 30^{\circ};\ 80\,\mathrm{mm}\right) \\
+  &= 160\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Ipotesi:** Nel fazzoletto la forza si diffonde a 30° dalla fine della lamiera all’inizio del tubo, al massimo fino al bordo più vicino; c è la distanza fin lì.
+
+> **Ipotesi:** Presso la saldatura, N si scompone secondo l’angolo α: N · sin α perpendicolarmente, N · cos α lungo di essa. Se il suo centro è accanto alla linea di sistema, si aggiunge il momento N · sin α · e\_N.
+
+#### Non verificato
+
+Il corrente o il pilastro presso la saldatura.
+
+L’instabilità flessionale dell’asta.
+
+L’instabilità flessionale della lamiera in compressione.
+
+Fatica, terremoto e incendio.
+
+### Saldature sul tubo
+
+#### Saldature sul tubo – GZT
+
+**Per saldatura, uniforme su tutta la lunghezza** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S} = \frac{320\,\mathrm{kN}}{4 \cdot 160\,\mathrm{mm}} = 500\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata nella gola** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a_R \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 3\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 734\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata lungo il lato** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a_R \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 3\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 964\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza contro resistenza della saldatura**
+
+$$
+F_{Ed} = 500\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{FwR,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{734\,\mathrm{N}/\mathrm{mm}}{500\,\mathrm{N}/\mathrm{mm}} = 1.47 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Tubo all’intaglio
+
+#### Tubo all’intaglio – GZT
+
+**Il tubo intero snerva** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd,pl} = \frac{A_R \cdot f_y}{\gamma_{M1}} = \frac{1873\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 633.3\,\mathrm{kN}
+$$
+
+**Taglio nella parete del tubo accanto alle quattro saldature** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_y}{\gamma_{M1}} = 4 \cdot 160\,\mathrm{mm} \cdot 5\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 624.8\,\mathrm{kN}
+$$
+
+**Area del tubo senza i due intagli**
+
+$$
+A_{net} = A_R - 2 \cdot s_R \cdot t_R = 1873\,\mathrm{mm}^{2} - 2 \cdot 14\,\mathrm{mm} \cdot 5\,\mathrm{mm} = 1733\,\mathrm{mm}^{2}
+$$
+
+**Dalla metà della lamiera al baricentro del mezzo tubo**
+
+$$
+x_S = \frac{\left(B\right)^{2} + 2 \cdot B \cdot H}{4 \cdot \left(B + H\right)} = \frac{\left(100\,\mathrm{mm}\right)^{2} + 2 \cdot 100\,\mathrm{mm} \cdot 100\,\mathrm{mm}}{4 \cdot \left(100\,\mathrm{mm} + 100\,\mathrm{mm}\right)} = 37.5\,\mathrm{mm}
+$$
+
+**Ritardo a taglio: quale parte del tubo porta alla fine dell’intaglio** *(per impostazione)*
+
+$$
+U = 1 - \frac{x_S}{l_S} = 1 - \frac{37.5\,\mathrm{mm}}{160\,\mathrm{mm}} = 0.766
+$$
+
+**Trazione alla fine dell’intaglio** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+\begin{aligned}
+  N_{Rd,net} &= \frac{0.9 \cdot f_u \cdot U \cdot A_{net}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 0.766 \cdot 1733\,\mathrm{mm}^{2}}{1.25} \\
+  &= 487.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{NR,\text{GZT}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{487.3\,\mathrm{kN}}{320\,\mathrm{kN}} = 1.52 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Blocco nel fazzoletto
+
+#### Blocco nel fazzoletto – GZT
+
+**Trazione di traverso tra le saldature, taglio lungo di esse** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,b} &= \frac{t \cdot \left(0.9 \cdot f_u \cdot H + \frac{f_y}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2}} \\
+  &= \frac{12\,\mathrm{mm} \cdot \left(0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 100\,\mathrm{mm} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 2 \cdot 160\,\mathrm{mm}\right)}{1.25} \\
+  &= 1070.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Trazione contro resistenza del blocco**
+
+$$
+N_{Ed} = 320\,\mathrm{kN} \quad \le \quad R_{Rd,b} = 1070.3\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{bl,\text{GZT}} = \frac{R_{Rd,b}}{N_{Ed}} = \frac{1070.3\,\mathrm{kN}}{320\,\mathrm{kN}} = 3.34 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Tensione nella lamiera
+
+#### Tensione nella lamiera – GZT
+
+##### Nella striscia all’inizio del tubo
+
+**Tensione normale massima nella lamiera**
+
+$$
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{320\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 160\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(160\,\mathrm{mm}\right)^{2}} \\
+  &= 166.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Tensione tangenziale nella lamiera, distribuita uniformemente**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 160\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(166.7\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 166.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Tensione equivalente contro limite di snervamento**
+
+$$
+\sigma_{v,Ed} = 166.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### Presso la saldatura
+
+**Tensione normale massima nella lamiera**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{226.3\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(340\,\mathrm{mm}\right)^{2}} = 55.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione tangenziale nella lamiera, distribuita uniformemente**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{226.3\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} = 55.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(55.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(55.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 110.9\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Tensione equivalente contro limite di snervamento**
+
+$$
+\sigma_{v,Ed} = 110.9\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{166.7\,\mathrm{N}/\mathrm{mm}^{2}} = 2.03 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Saldatura d’angolo
+
+#### Saldatura d’angolo – GZT
+
+**Per saldatura nel punto estremo, da N e M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{226.3\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(340\,\mathrm{mm}\right)^{2}} = 333\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Per saldatura, da V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{226.3\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} = 333\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Risultante per lunghezza** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(333\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(333\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 471\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata nella gola** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata lungo il lato** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza contro resistenza della saldatura**
+
+$$
+F_{Ed} = 471\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{471\,\mathrm{N}/\mathrm{mm}} = 2.60 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -24928,6 +25254,12 @@ $$
 V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}}
 $$
 
+**Larghezza che porta nel fazzoletto all’inizio del tubo** *(per impostazione)*
+
+$$
+b_{eff} = 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right)
+$$
+
 ### Taglio dei bulloni
 
 **Componente lungo l’asta, da N e M** *(SIA 263:2013, 6.6.3.1)*
@@ -26380,6 +26712,54 @@ $$
 
 $$
 M_{y,N,Rd} = \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right]
+$$
+
+### Saldature sul tubo
+
+**Per saldatura, uniforme su tutta la lunghezza** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S}
+$$
+
+### Tubo all’intaglio
+
+**Taglio nella parete del tubo accanto alle quattro saldature** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_y}{\gamma_{M1}}
+$$
+
+**Area del tubo senza i due intagli**
+
+$$
+A_{net} = A_R - 2 \cdot s_R \cdot t_R
+$$
+
+**Dalla metà della lamiera al baricentro del mezzo tubo**
+
+$$
+x_S = \frac{\left(B\right)^{2} + 2 \cdot B \cdot H}{4 \cdot \left(B + H\right)}
+$$
+
+**Ritardo a taglio: quale parte del tubo porta alla fine dell’intaglio** *(per impostazione)*
+
+$$
+U = 1 - \frac{x_S}{l_S}
+$$
+
+**Trazione alla fine dell’intaglio** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,net} = \frac{0.9 \cdot f_u \cdot U \cdot A_{net}}{\gamma_{M2}}
+$$
+
+### Blocco nel fazzoletto
+
+**Trazione di traverso tra le saldature, taglio lungo di esse** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+R_{Rd,b} = \frac{t \cdot \left(0.9 \cdot f_u \cdot H + \frac{f_y}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2}}
 $$
 
 ### Fondazione
@@ -28232,6 +28612,28 @@ $$
 | Pilastro al nodo | GZT | $M_{y,N,Rd} = 127.4\,\mathrm{kNm}$ | $M_{y,Ed} = 53.1\,\mathrm{kNm}$ | $2.40$ |
 | Taglio nel pilastro | GZT | $V_{S,Rd} = 353.0\,\mathrm{kN}$ | $V_{Ed} = 207.4\,\mathrm{kN}$ | $1.70$ |
 
+### Diagonale in tubo
+
+**Dati del collegamento**
+
+$$
+l_S = 160\,\mathrm{mm} \qquad a_R = 3\,\mathrm{mm} \qquad t = 12\,\mathrm{mm} \qquad a = 5\,\mathrm{mm} \qquad l_K = 340\,\mathrm{mm} \qquad \alpha = 45{}^{\circ}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $N_{Ed}\ [\mathrm{kN}]$ | Perpendicolare alla saldatura [kN] | Lungo la saldatura [kN] | M presso la saldatura [kNm] |
+| :--- | ---: | ---: | ---: | ---: |
+| GZT | $320.0$ | $226.3$ | $226.3$ | $0.00$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Saldature sul tubo | GZT | $F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 500\,\mathrm{N}/\mathrm{mm}$ | $1.47$ |
+| Tubo all’intaglio | GZT | $N_{Rd,net} = 487.3\,\mathrm{kN}$ | $N_{Ed} = 320.0\,\mathrm{kN}$ | $1.52$ |
+| Blocco nel fazzoletto | GZT | $R_{Rd,b} = 1070.3\,\mathrm{kN}$ | $N_{Ed} = 320.0\,\mathrm{kN}$ | $3.34$ |
+| Tensione nella lamiera | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 166.7\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.03$ |
+| Saldatura d’angolo | GZT | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 471\,\mathrm{N}/\mathrm{mm}$ | $2.60$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -29519,6 +29921,22 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Spessore del giunto di malta | $t_m$ | $30$ | mm | Valore predefinito |
 | Grado di conformità Pilastro al nodo – GZT | $\alpha_{M-N,\text{GZT}}$ | $2.40$ |  | calcolato |
 | Grado di conformità Taglio nel pilastro – GZT | $\alpha_{V,\text{GZT}}$ | $1.70$ |  | calcolato |
+| Spessore della saldatura d’angolo, su ogni lato della lamiera | $a$ | $5$ | mm | Valore predefinito |
+| Spessore delle saldature d’angolo sul tubo | $a_R$ | $3$ | mm | Valore predefinito |
+| Inclinazione tra l’asta e la saldatura | $\alpha$ | $45$ | ° | Valore predefinito |
+| Larghezza della lamiera alla sua estremità, perpendicolarmente all’asta | $b_K$ | $180$ | mm | Valore predefinito |
+| Dalla linea di sistema al centro della saldatura, lungo la saldatura | $e_N$ | $0$ | mm | Valore predefinito |
+| Resistenza alla trazione del metallo d’apporto | $f_{uE}$ | $510$ | N/mm² | Valore predefinito |
+| Dalla saldatura all’estremità dell’asta, sulla linea di sistema | $g$ | $80$ | mm | Valore predefinito |
+| Lunghezza della saldatura | $l_K$ | $340$ | mm | Valore predefinito |
+| Lunghezza di ognuna delle quattro saldature sul tubo | $l_S$ | $160$ | mm | Valore predefinito |
+| Grado di conformità Tensione nella lamiera – GZT | $\alpha_{sig,\text{GZT}}$ | $2.03$ |  | calcolato |
+| Grado di conformità Blocco nel fazzoletto – GZT | $\alpha_{bl,\text{GZT}}$ | $3.34$ |  | calcolato |
+| Grado di conformità Saldatura d’angolo – GZT | $\alpha_{Fw,\text{GZT}}$ | $2.60$ |  | calcolato |
+| Grado di conformità Tubo all’intaglio – GZT | $\alpha_{NR,\text{GZT}}$ | $1.52$ |  | calcolato |
+| Grado di conformità Saldature sul tubo – GZT | $\alpha_{FwR,\text{GZT}}$ | $1.47$ |  | calcolato |
+| Larghezza dell’intaglio nel tubo | $s_R$ | $14$ | mm | Valore predefinito |
+| Spessore del fazzoletto | $t$ | $12$ | mm | Valore predefinito |
 | Spessore della saldatura d’angolo, su ogni lato della lamiera | $a$ | $6$ | mm | Valore predefinito |
 | Distanza dal bordo nella lamiera in alto e in basso | $e_1$ | $40$ | mm | Valore predefinito |
 | Distanza nella lamiera fino alla sua estremità | $e_2$ | $40$ | mm | Valore predefinito |

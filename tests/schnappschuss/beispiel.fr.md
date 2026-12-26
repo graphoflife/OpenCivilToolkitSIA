@@ -1,6 +1,6 @@
 # Beispiel
 
-969 calculs effectués, 1136 valeurs déterminées.
+986 calculs effectués, 1152 valeurs déterminées.
 
 ## Développement
 
@@ -16962,6 +16962,332 @@ $$
 \alpha_{V,\text{GZT}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Tube sur un gousset : Diagonale en tube
+
+**Longueur de chacune des quatre soudures sur le tube**
+
+$$
+l_S = 160\,\mathrm{mm}
+$$
+
+**Largeur de la fente dans le tube**
+
+$$
+s_R = 14\,\mathrm{mm}
+$$
+
+**Épaisseur des soudures d’angle sur le tube**
+
+$$
+a_R = 3\,\mathrm{mm}
+$$
+
+**Épaisseur du gousset**
+
+$$
+t = 12\,\mathrm{mm}
+$$
+
+**Largeur de la tôle à son extrémité, perpendiculairement à la barre**
+
+$$
+b_K = 180\,\mathrm{mm}
+$$
+
+**Inclinaison entre la barre et la soudure**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**De la soudure à l’extrémité de la barre, sur la ligne de système**
+
+$$
+g = 80\,\mathrm{mm}
+$$
+
+**Longueur de la soudure**
+
+$$
+l_K = 340\,\mathrm{mm}
+$$
+
+**De la ligne de système au milieu de la soudure, le long de la soudure**
+
+$$
+e_N = 0\,\mathrm{mm}
+$$
+
+**Épaisseur de la soudure d’angle, de chaque côté de la tôle**
+
+$$
+a = 5\,\mathrm{mm}
+$$
+
+**Résistance à la traction du métal d’apport** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Forme
+
+RRW 100 x 100 x 5 avec une fente sur un gousset de 12 mm, avec quatre soudures d’angle de 160 mm chacune.
+
+**Largeur qui porte dans le gousset au début du tube** *(par défaut)*
+
+$$
+\begin{aligned}
+  b_{eff} &= 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right) \\
+  &= 2 \cdot \min\left(\frac{100\,\mathrm{mm}}{2} + 160\,\mathrm{mm} \cdot \tan 30^{\circ};\ 80\,\mathrm{mm}\right) \\
+  &= 160\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Hypothèse:** Dans le gousset, la force se diffuse à 30° de la fin de la tôle au début du tube, au plus jusqu’au bord le plus proche ; c est la distance jusque-là.
+
+> **Hypothèse:** À la soudure, N se décompose selon l’angle α : N · sin α perpendiculairement, N · cos α le long. Si son milieu est à côté de la ligne de système, le moment N · sin α · e\_N s’y ajoute.
+
+#### Non vérifié
+
+La membrure ou la colonne à la soudure.
+
+Le flambage de la barre.
+
+Le flambage de la tôle en compression.
+
+Fatigue, séisme et incendie.
+
+### Soudures sur le tube
+
+#### Soudures sur le tube – GZT
+
+**Par soudure, uniforme sur toute sa longueur** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S} = \frac{320\,\mathrm{kN}}{4 \cdot 160\,\mathrm{mm}} = 500\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée par la gorge** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a_R \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 3\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 734\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée le long du côté** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a_R \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 3\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 964\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force par longueur contre résistance de la soudure**
+
+$$
+F_{Ed} = 500\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{FwR,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{734\,\mathrm{N}/\mathrm{mm}}{500\,\mathrm{N}/\mathrm{mm}} = 1.47 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Tube à la fente
+
+#### Tube à la fente – GZT
+
+**Le tube entier se plastifie** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd,pl} = \frac{A_R \cdot f_y}{\gamma_{M1}} = \frac{1873\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 633.3\,\mathrm{kN}
+$$
+
+**Cisaillement dans la paroi du tube à côté des quatre soudures** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_y}{\gamma_{M1}} = 4 \cdot 160\,\mathrm{mm} \cdot 5\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 624.8\,\mathrm{kN}
+$$
+
+**Aire du tube sans les deux fentes**
+
+$$
+A_{net} = A_R - 2 \cdot s_R \cdot t_R = 1873\,\mathrm{mm}^{2} - 2 \cdot 14\,\mathrm{mm} \cdot 5\,\mathrm{mm} = 1733\,\mathrm{mm}^{2}
+$$
+
+**Du milieu de la tôle au centre de gravité du demi-tube**
+
+$$
+x_S = \frac{\left(B\right)^{2} + 2 \cdot B \cdot H}{4 \cdot \left(B + H\right)} = \frac{\left(100\,\mathrm{mm}\right)^{2} + 2 \cdot 100\,\mathrm{mm} \cdot 100\,\mathrm{mm}}{4 \cdot \left(100\,\mathrm{mm} + 100\,\mathrm{mm}\right)} = 37.5\,\mathrm{mm}
+$$
+
+**Traînage de cisaillement : quelle part du tube porte à la fin de la fente** *(par défaut)*
+
+$$
+U = 1 - \frac{x_S}{l_S} = 1 - \frac{37.5\,\mathrm{mm}}{160\,\mathrm{mm}} = 0.766
+$$
+
+**Traction à la fin de la fente** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+\begin{aligned}
+  N_{Rd,net} &= \frac{0.9 \cdot f_u \cdot U \cdot A_{net}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 0.766 \cdot 1733\,\mathrm{mm}^{2}}{1.25} \\
+  &= 487.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{NR,\text{GZT}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{487.3\,\mathrm{kN}}{320\,\mathrm{kN}} = 1.52 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Bloc dans le gousset
+
+#### Bloc dans le gousset – GZT
+
+**Traction en travers entre les soudures, cisaillement le long de celles-ci** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,b} &= \frac{t \cdot \left(0.9 \cdot f_u \cdot H + \frac{f_y}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2}} \\
+  &= \frac{12\,\mathrm{mm} \cdot \left(0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 100\,\mathrm{mm} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 2 \cdot 160\,\mathrm{mm}\right)}{1.25} \\
+  &= 1070.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Traction contre résistance du bloc**
+
+$$
+N_{Ed} = 320\,\mathrm{kN} \quad \le \quad R_{Rd,b} = 1070.3\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{bl,\text{GZT}} = \frac{R_{Rd,b}}{N_{Ed}} = \frac{1070.3\,\mathrm{kN}}{320\,\mathrm{kN}} = 3.34 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Contrainte dans la tôle
+
+#### Contrainte dans la tôle – GZT
+
+##### Dans la bande au début du tube
+
+**Contrainte normale maximale dans la tôle**
+
+$$
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{320\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 160\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(160\,\mathrm{mm}\right)^{2}} \\
+  &= 166.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Contrainte de cisaillement dans la tôle, uniformément répartie**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 160\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(166.7\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 166.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 166.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### À la soudure
+
+**Contrainte normale maximale dans la tôle**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{226.3\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(340\,\mathrm{mm}\right)^{2}} = 55.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de cisaillement dans la tôle, uniformément répartie**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{226.3\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} = 55.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(55.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(55.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 110.9\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 110.9\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{166.7\,\mathrm{N}/\mathrm{mm}^{2}} = 2.03 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Soudure d’angle
+
+#### Soudure d’angle – GZT
+
+**Par soudure au point extrême, due à N et M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{226.3\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(340\,\mathrm{mm}\right)^{2}} = 333\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Par soudure, due à V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{226.3\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} = 333\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résultante par longueur** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(333\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(333\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 471\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée par la gorge** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée le long du côté** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force par longueur contre résistance de la soudure**
+
+$$
+F_{Ed} = 471\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{471\,\mathrm{N}/\mathrm{mm}} = 2.60 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -24928,6 +25254,12 @@ $$
 V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}}
 $$
 
+**Largeur qui porte dans le gousset au début du tube** *(par défaut)*
+
+$$
+b_{eff} = 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right)
+$$
+
 ### Cisaillement des boulons
 
 **Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
@@ -26380,6 +26712,54 @@ $$
 
 $$
 M_{y,N,Rd} = \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right]
+$$
+
+### Soudures sur le tube
+
+**Par soudure, uniforme sur toute sa longueur** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S}
+$$
+
+### Tube à la fente
+
+**Cisaillement dans la paroi du tube à côté des quatre soudures** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_y}{\gamma_{M1}}
+$$
+
+**Aire du tube sans les deux fentes**
+
+$$
+A_{net} = A_R - 2 \cdot s_R \cdot t_R
+$$
+
+**Du milieu de la tôle au centre de gravité du demi-tube**
+
+$$
+x_S = \frac{\left(B\right)^{2} + 2 \cdot B \cdot H}{4 \cdot \left(B + H\right)}
+$$
+
+**Traînage de cisaillement : quelle part du tube porte à la fin de la fente** *(par défaut)*
+
+$$
+U = 1 - \frac{x_S}{l_S}
+$$
+
+**Traction à la fin de la fente** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,net} = \frac{0.9 \cdot f_u \cdot U \cdot A_{net}}{\gamma_{M2}}
+$$
+
+### Bloc dans le gousset
+
+**Traction en travers entre les soudures, cisaillement le long de celles-ci** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+R_{Rd,b} = \frac{t \cdot \left(0.9 \cdot f_u \cdot H + \frac{f_y}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2}}
 $$
 
 ### Fondation
@@ -28232,6 +28612,28 @@ $$
 | Colonne au nœud | GZT | $M_{y,N,Rd} = 127.4\,\mathrm{kNm}$ | $M_{y,Ed} = 53.1\,\mathrm{kNm}$ | $2.40$ |
 | Cisaillement dans la colonne | GZT | $V_{S,Rd} = 353.0\,\mathrm{kN}$ | $V_{Ed} = 207.4\,\mathrm{kN}$ | $1.70$ |
 
+### Diagonale en tube
+
+**Données de l’assemblage**
+
+$$
+l_S = 160\,\mathrm{mm} \qquad a_R = 3\,\mathrm{mm} \qquad t = 12\,\mathrm{mm} \qquad a = 5\,\mathrm{mm} \qquad l_K = 340\,\mathrm{mm} \qquad \alpha = 45{}^{\circ}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $N_{Ed}\ [\mathrm{kN}]$ | Perpendiculaire à la soudure [kN] | Le long de la soudure [kN] | M à la soudure [kNm] |
+| :--- | ---: | ---: | ---: | ---: |
+| GZT | $320.0$ | $226.3$ | $226.3$ | $0.00$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Soudures sur le tube | GZT | $F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 500\,\mathrm{N}/\mathrm{mm}$ | $1.47$ |
+| Tube à la fente | GZT | $N_{Rd,net} = 487.3\,\mathrm{kN}$ | $N_{Ed} = 320.0\,\mathrm{kN}$ | $1.52$ |
+| Bloc dans le gousset | GZT | $R_{Rd,b} = 1070.3\,\mathrm{kN}$ | $N_{Ed} = 320.0\,\mathrm{kN}$ | $3.34$ |
+| Contrainte dans la tôle | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 166.7\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.03$ |
+| Soudure d’angle | GZT | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 471\,\mathrm{N}/\mathrm{mm}$ | $2.60$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -29519,6 +29921,22 @@ Toutes les vérifications effectuées sont satisfaites.
 | Épaisseur du joint de mortier | $t_m$ | $30$ | mm | Valeur par défaut |
 | Degré de conformité Colonne au nœud – GZT | $\alpha_{M-N,\text{GZT}}$ | $2.40$ |  | calculé |
 | Degré de conformité Cisaillement dans la colonne – GZT | $\alpha_{V,\text{GZT}}$ | $1.70$ |  | calculé |
+| Épaisseur de la soudure d’angle, de chaque côté de la tôle | $a$ | $5$ | mm | Valeur par défaut |
+| Épaisseur des soudures d’angle sur le tube | $a_R$ | $3$ | mm | Valeur par défaut |
+| Inclinaison entre la barre et la soudure | $\alpha$ | $45$ | ° | Valeur par défaut |
+| Largeur de la tôle à son extrémité, perpendiculairement à la barre | $b_K$ | $180$ | mm | Valeur par défaut |
+| De la ligne de système au milieu de la soudure, le long de la soudure | $e_N$ | $0$ | mm | Valeur par défaut |
+| Résistance à la traction du métal d’apport | $f_{uE}$ | $510$ | N/mm² | Valeur par défaut |
+| De la soudure à l’extrémité de la barre, sur la ligne de système | $g$ | $80$ | mm | Valeur par défaut |
+| Longueur de la soudure | $l_K$ | $340$ | mm | Valeur par défaut |
+| Longueur de chacune des quatre soudures sur le tube | $l_S$ | $160$ | mm | Valeur par défaut |
+| Degré de conformité Contrainte dans la tôle – GZT | $\alpha_{sig,\text{GZT}}$ | $2.03$ |  | calculé |
+| Degré de conformité Bloc dans le gousset – GZT | $\alpha_{bl,\text{GZT}}$ | $3.34$ |  | calculé |
+| Degré de conformité Soudure d’angle – GZT | $\alpha_{Fw,\text{GZT}}$ | $2.60$ |  | calculé |
+| Degré de conformité Tube à la fente – GZT | $\alpha_{NR,\text{GZT}}$ | $1.52$ |  | calculé |
+| Degré de conformité Soudures sur le tube – GZT | $\alpha_{FwR,\text{GZT}}$ | $1.47$ |  | calculé |
+| Largeur de la fente dans le tube | $s_R$ | $14$ | mm | Valeur par défaut |
+| Épaisseur du gousset | $t$ | $12$ | mm | Valeur par défaut |
 | Épaisseur de la soudure d’angle, de chaque côté de la tôle | $a$ | $6$ | mm | Valeur par défaut |
 | Distance au bord dans la tôle, en haut et en bas | $e_1$ | $40$ | mm | Valeur par défaut |
 | Distance dans la tôle jusqu’à son extrémité | $e_2$ | $40$ | mm | Valeur par défaut |

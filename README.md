@@ -1104,7 +1104,7 @@ man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
 
 **Verbindungen:** zuerst wählt man, was verbunden wird, dann wie. Bis jetzt
 gibt es das Fahnenblech, die kurze Stirnplatte, den Winkelanschluss, den Stab
-an einem Knotenblech, den geschweissten Rahmenknoten, den Trägerstoss und den
+an einem Knotenblech, das geschlitzte Rohr daran, den geschweissten Rahmenknoten, den Trägerstoss und den
 Stützenstoss mit Laschen, dazu den Stahlknoten mit mehreren Anschlüssen an einer Stütze (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln, die Bleche aussen mit Bolzen und die genagelten
 Lochbleche (Stahl–Holz), den
@@ -1138,6 +1138,13 @@ Flachstähle eines Verbands, mit einer Reihe Schrauben, für Zug und Druck. Die
 Winkelprofile, 46 aus dem Programm von ArcelorMittal, gibt es nur hier: im
 Balkensystem und in der Querschnittsanalyse knickten sie zu günstig, weil ihre
 schwächste Achse schräg liegt.
+
+Das Rohr an einem Knotenblech nach SIA 263:2013: ein Rechteck- oder Rundrohr, am
+Ende geschlitzt und mit vier Nähten an das Blech geschweisst, für Zug und Druck.
+Nachgewiesen sind die Nähte, das Rohr neben ihnen und am Ende des Schlitzes, das
+Blech und seine Naht. Wie viel vom Rohr am Schlitz trägt, regelt die Norm ohne
+Formel; der Beiwert kommt aus der amerikanischen Praxis. Sind die Nähte kürzer als
+das Rohr breit, gilt er nicht, und der Nachweis bleibt offen.
 
 Der Rahmenknoten nach SIA 263:2013: ein Träger, mit Flanschen und Steg an den
 Flansch einer Stütze geschweisst, für Moment, Querkraft und Normalkraft. Die

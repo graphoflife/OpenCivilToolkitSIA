@@ -34,6 +34,7 @@ from opencivil.verbindungen.arten.lochblech import Genagelt
 from opencivil.verbindungen.arten.nagelstoss import Nagelstoss
 from opencivil.verbindungen.arten.profilstoss import Traegerstoss
 from opencivil.verbindungen.arten.rahmenknoten import Rahmenknoten
+from opencivil.verbindungen.arten.rohr import Rohranschluss
 from opencivil.verbindungen.arten.schlitzblech import Schlitzblech
 from opencivil.verbindungen.arten.schwelle import Schwelle
 from opencivil.verbindungen.arten.schwellebeton import SchwelleAufBeton
@@ -79,6 +80,9 @@ class Verbindungsart(Wahl):
     KNOTENBLECH = ("knotenblech", beschriftung(T("Stab an Knotenblech")),
                    T("Ein Winkel oder Flachstahl eines Verbands, mit einer Reihe Schrauben an "
                      "einem angeschweissten Blech: für Zug und Druck"))
+    ROHRANSCHLUSS = ("rohranschluss", beschriftung(T("Rohr an Knotenblech")),
+                     T("Eine Strebe aus einem Rohr, am Ende geschlitzt und mit vier Nähten an ein Blech geschweisst: "
+                       "für Zug und Druck"))
     RAHMENKNOTEN = ("rahmenknoten", beschriftung(T("Rahmenknoten")),
                     T("Biegesteif: Flansche und Steg des Trägers an den Flansch einer Stütze geschweisst, mit "
                       "oder ohne Rippen, für Moment, Querkraft und Normalkraft"))
@@ -167,6 +171,7 @@ class Verbindungsart(Wahl):
                 Verbindungsart.STIRNPLATTE: Paarung.STAHL_STAHL,
                 Verbindungsart.WINKELANSCHLUSS: Paarung.STAHL_STAHL,
                 Verbindungsart.KNOTENBLECH: Paarung.STAHL_STAHL,
+                Verbindungsart.ROHRANSCHLUSS: Paarung.STAHL_STAHL,
                 Verbindungsart.RAHMENKNOTEN: Paarung.STAHL_STAHL,
                 Verbindungsart.TRAEGERSTOSS: Paarung.STAHL_STAHL,
                 Verbindungsart.STUETZENSTOSS: Paarung.STAHL_STAHL,
@@ -201,6 +206,7 @@ ARTEN: Dict[Verbindungsart, Type[Verbindung]] = {Verbindungsart.FAHNENBLECH: Fah
                                                  Verbindungsart.STIRNPLATTE: Stirnplatte,
                                                  Verbindungsart.WINKELANSCHLUSS: Winkelanschluss,
                                                  Verbindungsart.KNOTENBLECH: Knotenblech,
+                                                 Verbindungsart.ROHRANSCHLUSS: Rohranschluss,
                                                  Verbindungsart.RAHMENKNOTEN: Rahmenknoten,
                                                  Verbindungsart.TRAEGERSTOSS: Traegerstoss,
                                                  Verbindungsart.STUETZENSTOSS: Stuetzenstoss,

@@ -404,13 +404,13 @@ class TestAngabengruppen(unittest.TestCase):
                           "Platte und Naht", "Pressung in der Sohle", "Querkraft am Fuss",
                           "Querkraft und Abheben", "Querlast", "Querschnitt", "Schicht 1: Auffüllung",
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne", "Schicht 2: Kies, sandig",
-                          "Schicht 2: Moräne", "Schicht 2: Silt, tonig", "Schicht 3: Moräne", "Schlitzbleche",
-                          "Schrauben im Stoss", "Schraubenbild", "Schraubenreihe", "Schräge Schrauben",
-                          "Schwelle", "Senkrechte Stäbe", "Sohlreibung", "Stab", "Stabdübel", "Strebe",
-                          "Stäbe durch die Fuge", "Stäbe unten", "Stütze", "Stütze am Knoten",
-                          "Stütze im Köcher", "Träger", "Träger und Nase", "Unteres Holz", "Verhaltensbeiwert",
-                          "Wand", "Wind", "Winkel", "Winkelverbinder", "Zugband", "Zugband der Nase",
-                          "Zweites Holz", "Äusserer Widerstand", "Überdeckungen"])
+                          "Schicht 2: Moräne", "Schicht 2: Silt, tonig", "Schicht 3: Moräne",
+                          "Schlitz und Nähte", "Schlitzbleche", "Schrauben im Stoss", "Schraubenbild",
+                          "Schraubenreihe", "Schräge Schrauben", "Schwelle", "Senkrechte Stäbe", "Sohlreibung",
+                          "Stab", "Stabdübel", "Strebe", "Stäbe durch die Fuge", "Stäbe unten", "Stütze",
+                          "Stütze am Knoten", "Stütze im Köcher", "Träger", "Träger und Nase", "Unteres Holz",
+                          "Verhaltensbeiwert", "Wand", "Wind", "Winkel", "Winkelverbinder", "Zugband",
+                          "Zugband der Nase", "Zweites Holz", "Äusserer Widerstand", "Überdeckungen"])
         self.assertEqual(gruppen["Fundament"],
                          ["Breite des Fundaments", "Länge des Fundaments",
                           "Tiefe der Sohle unter Terrain", "Neigung der Sohle",
@@ -717,6 +717,8 @@ class TestAngabengruppen(unittest.TestCase):
                 "c_o", "c_u", "c_s", "d_W")),
             *(f"verbindung.j29.{n}" for n in (
                 "h", "b", "t", "d_w", "t_m", "f_ckm", "n_o", "n_u", "D_r", "c", "n_v", "D_v")),
+            *(f"verbindung.j31.{n}" for n in (
+                "l_S", "s_R", "a_R", "t", "b_K", "alpha", "g", "l_K", "e_N", "a", "f_uE")),
             *(f"verbindung.j13.{n}" for n in (
                 "b", "d", "beta", "b_2", "h", "a_v", "t_v", "eta_w")),
             *(f"verbindung.j10.{n}" for n in (

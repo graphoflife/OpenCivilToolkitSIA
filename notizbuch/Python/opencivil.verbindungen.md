@@ -1,5 +1,5 @@
 ---
-erzeugt: d918a221312f
+erzeugt: 7f804fc25ba6
 art: modul
 tags: [modul]
 ---
@@ -48,12 +48,14 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.nachweise_knoten]] – die Nachweise eines geschweissten Rahmenknotens (SIA 263:2013, 6.6).
 - [[opencivil.verbindungen.nachweise_koecher]] – die Nachweise eines Köchers (SIA 262:2025).
 - [[opencivil.verbindungen.nachweise_nagel]] – die Nachweise am genagelten Holz (SIA 265:2012, 6.4).
+- [[opencivil.verbindungen.nachweise_rohr]] – was ein geschlitztes Rohr an seinem Blech trägt.
 - [[opencivil.verbindungen.nachweise_stabwerk]] – die Nachweise einer kurzen Konsole aus Beton (SIA 262:2025).
 - [[opencivil.verbindungen.nachweise_stahlknoten]] – die Nachweise einer Stütze an einem Knoten (SIA 263:2013).
 - [[opencivil.verbindungen.nachweise_stoss]] – was ein Stoss mit Laschen neben Schrauben und Löchern braucht.
 - [[opencivil.verbindungen.nachweise_versatz]] – die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).
 - [[opencivil.verbindungen.nachweise_vollgewinde]] – die Nachweise an schrägen Vollgewindeschrauben.
 - [[opencivil.verbindungen.raumbild]] – woraus die drehbare Ansicht einer Verbindung besteht.
+- [[opencivil.verbindungen.rohrschlitz]] – das geschlitzte Ende eines Rohrs an einem Blech.
 - [[opencivil.verbindungen.stabwerk]] – eine Last nahe an einem Rand: eine schräge Strebe und ein Zugband.
 - [[opencivil.verbindungen.stoss]] – woraus der Stoss eines I-Profils mit Laschen für seine Nachweise besteht.
 - [[opencivil.verbindungen.stuetzenknoten]] – eine Stütze aus Stahl unter allem, was an einem Knoten an ihr hängt.

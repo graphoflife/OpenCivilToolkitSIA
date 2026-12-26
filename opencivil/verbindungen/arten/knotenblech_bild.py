@@ -14,19 +14,16 @@ Schnitt 0 in der Mitte des Blechs.
 
 from __future__ import annotations
 
-import math
 from typing import TYPE_CHECKING, List, Tuple
 
 from opencivil.core.sprache import T
+from opencivil.verbindungen.arten import blechform_bild
 from opencivil.verbindungen.arten.fahnenblech_bild import KOPF, KOPFDICKE, UEBERSTAND
 from opencivil.verbindungen.raumbild import Raumbild
-from opencivil.verbindungen.zeichnung import Mass, Punkt, Rolle, Sicht
+from opencivil.verbindungen.zeichnung import Mass, Rolle, Sicht
 
 if TYPE_CHECKING:
     from opencivil.verbindungen.arten.knotenblech import Form
-
-#: Wie dick der Gurt und wie weit er neben der Naht im Bild ist, mm.
-GURT, GURT_NEBEN = 50.0, 40.0
 
 
 def bild(f: "Form") -> List[Sicht]:
@@ -37,18 +34,7 @@ def bild(f: "Form") -> List[Sicht]:
 def _ansicht(f: "Form") -> Sicht:
     mm = 1e3
     s = Sicht(T("Ansicht"))
-    laengs, quer = (math.cos(f.alpha), math.sin(f.alpha)), (math.sin(f.alpha), -math.cos(f.alpha))
-
-    def an_der_naht(von: float, bis: float, dicke: float) -> List[Punkt]:
-        """Ein Streifen längs der Naht, ``dicke`` zum Blech hin."""
-        return [(l * laengs[0] + d * quer[0], l * laengs[1] + d * quer[1])
-                for l, d in ((von, 0.0), (bis, 0.0), (bis, dicke), (von, dicke))]
-
-    anfang, schluss = (f.e_N - f.l_K / 2.0) * mm, (f.e_N + f.l_K / 2.0) * mm
-    s.flaeche(Rolle.TRAGEND, an_der_naht(anfang - GURT_NEBEN, schluss + GURT_NEBEN, -GURT))
-    s.vom_tragenden = len(s.teile)
-    s.flaeche(Rolle.BLECH, [(x * mm, z * mm) for x, z in f.umriss])
-    s.flaeche(Rolle.NAHT, an_der_naht(anfang, schluss, f.a * mm * math.sqrt(2.0)))
+    blechform_bild.in_der_ansicht(s, f)
 
     g, rechts = f.g * mm, f.ende * mm + UEBERSTAND
     unten, oben = (z * mm for z in f.stab_z)
@@ -75,15 +61,7 @@ def _schnitt(f: "Form") -> Sicht:
     mm = 1e3
     s = Sicht(T("Schnitt durch die Schrauben"))
     halb, rechts = f.t * mm / 2.0, f.ende * mm + UEBERSTAND
-    naht = f.z_r * mm / math.tan(f.alpha)
-    schraeg = 1.0 / math.sin(f.alpha)
-    breit = halb + UEBERSTAND
-    s.rechteck(Rolle.TRAGEND, (naht - GURT * schraeg, naht), (-breit, breit))
-    s.rechteck(Rolle.BLECH, (naht, f.ende * mm), (-halb, halb))
-    schenkel = f.a * mm * math.sqrt(2.0)
-    for seite in (-1.0, 1.0):
-        s.flaeche(Rolle.NAHT, [(naht, seite * halb), (naht + schenkel * schraeg, seite * halb),
-                               (naht, seite * (halb + schenkel))])
+    blechform_bild.im_schnitt(s, f, halb)
     seiten = (1.0,) if f.stabzahl == 1 else (1.0, -1.0)
     t_s, d = f.t_s * mm, f.schraube.d * mm
 
@@ -109,22 +87,9 @@ def _schnitt(f: "Form") -> Sicht:
 
 def raum(f: "Form") -> Raumbild:
     mm, r = 1e3, Raumbild()
-    laengs, quer = (math.cos(f.alpha), math.sin(f.alpha)), (math.sin(f.alpha), -math.cos(f.alpha))
-    anfang, schluss = (f.e_N - f.l_K / 2.0) * mm, (f.e_N + f.l_K / 2.0) * mm
-    halb, rechts, breit = f.t * mm / 2.0, f.ende * mm + UEBERSTAND, f.t * mm / 2.0 + UEBERSTAND
-
-    def ort(l: float, d: float) -> Punkt:
-        return l * laengs[0] + d * quer[0], l * laengs[1] + d * quer[1]
-
-    r.quer(Rolle.TRAGEND, [ort(anfang - GURT_NEBEN, 0.0), ort(schluss + GURT_NEBEN, 0.0),
-                           ort(schluss + GURT_NEBEN, -GURT), ort(anfang - GURT_NEBEN, -GURT)], (-breit, breit))
-    r.quer(Rolle.BLECH, [(x * mm, z * mm) for x, z in f.umriss], (-halb, halb))
-    schenkel, (x_0, z_0) = f.a * mm * math.sqrt(2.0), ort(anfang, 0.0)
-    lang = schluss - anfang
+    halb, rechts = f.t * mm / 2.0, f.ende * mm + UEBERSTAND
+    blechform_bild.im_raum(r, f, halb)
     # Vorn, wo die Ansicht hinschaut, liegt der erste Stab.
-    for seite in (-1.0, 1.0):
-        r.naht((x_0, seite * halb, z_0), (lang * laengs[0], 0.0, lang * laengs[1]),
-               (schenkel * quer[0], 0.0, schenkel * quer[1]), (0.0, seite * schenkel, 0.0))
     t_s, (unten, oben) = f.t_s * mm, (z * mm for z in f.stab_z)
     for seite in (-1.0, 1.0)[:f.stabzahl]:
         innen, aussen = seite * halb, seite * (halb + t_s)

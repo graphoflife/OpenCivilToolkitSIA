@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c422c55bce0
+erzeugt: 8a59e0c4dd77
 art: modul
 tags: [modul]
 ---
@@ -446,6 +446,7 @@ an. Ohne `art` ein Träger an einem Fahnenblech
 `art="rahmenknoten"` derselbe biegesteif an eine Stütze geschweisst,
 mit `art="stahlknoten"` mehrere solche Anschlüsse an einer Stütze
 (`stahlknoten={"anschluesse": [{"verbindung": rahmen.kennung, "seite": "rechts"}]}`),
+mit `art="rohranschluss"` ein geschlitztes Rohr an einem Knotenblech,
 mit `art="traegerstoss"` zwei Stücke von `traeger`, mit Laschen gestossen,
 mit `art="stuetzenstoss"` zwei einer Stütze, auf Wunsch durch Kontakt,
 mit `art="schlitzblech"` ein `holz` an Schlitzblechen, mit

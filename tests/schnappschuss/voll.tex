@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-3772 Berechnungen ausgeführt, 4724 Werte bestimmt.
+3857 Berechnungen ausgeführt, 4809 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -57570,6 +57570,1198 @@ V_{Ed} = 215.5\,\mathrm{kN} \quad \le \quad V_{S,Rd} = 353\,\mathrm{kN}
 \begin{equation*}
 \alpha_{V,\text{Volle Last}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{215.5\,\mathrm{kN}} = 1.64 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
+\subsection{Rohr an Knotenblech: Rundrohr am Knotenblech}
+\noindent\textbf{Länge jeder der vier Nähte am Rohr}
+\begin{equation*}
+l_S = 160\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Schlitzes im Rohr}
+\begin{equation*}
+s_R = 14\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnähte am Rohr}
+\begin{equation*}
+a_R = 3\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke des Knotenblechs}
+\begin{equation*}
+t = 12\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Blechs an seinem Ende, quer zum Stab}
+\begin{equation*}
+b_K = 180\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Winkel zwischen Stab und Naht}
+\begin{equation*}
+\alpha = 45{}^{\circ}
+\end{equation*}
+\noindent\textbf{Von der Naht zum Ende des Stabs, auf der Systemlinie}
+\begin{equation*}
+g = 90\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge der Naht}
+\begin{equation*}
+l_K = 360\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Von der Systemlinie zur Mitte der Naht, längs der Naht}
+\begin{equation*}
+e_N = 0\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnaht, auf jeder Seite des Blechs}
+\begin{equation*}
+a = 5\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit des Schweissguts} \hfill \normref{SIA 263:2013, 6.3.2.2}
+\begin{equation*}
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\subsubsection{Form}
+ROR 114.3 x 5 mit einem Schlitz über einem Knotenblech von 12 mm, mit vier Kehlnähten von je 160 mm.
+
+\noindent\textbf{Breite, die im Knotenblech am Anfang des Rohrs trägt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  b_{eff} &= 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right) \\
+  &= 2 \cdot \min\left(\frac{114.3\,\mathrm{mm}}{2} + 160\,\mathrm{mm} \cdot \tan 30^{\circ};\ 90\,\mathrm{mm}\right) \\
+  &= 180\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\hinweis{Annahme}{Im Knotenblech breitet sich die Kraft vom Ende des Blechs bis zum Anfang des Rohrs unter 30° aus, höchstens bis zum näheren Rand; c ist der Abstand bis dorthin.}
+\hinweis{Annahme}{An der Naht teilt sich N nach dem Winkel α: N · sin α quer zu ihr, N · cos α längs. Liegt ihre Mitte neben der Systemlinie, kommt das Moment N · sin α · e\_N dazu.}
+\subsubsection{Nicht geprüft}
+Der Gurt oder die Stütze an der Naht.
+
+Das Knicken des Stabs.
+
+Das Knicken des Blechs unter Druck.
+
+Ermüdung, Erdbeben und Brand.
+
+\subsection{Nähte am Rohr}
+\subsubsection{Nähte am Rohr – Volle Last}
+\noindent\textbf{Je Naht, auf ihrer ganzen Länge gleich} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S} = \frac{300\,\mathrm{kN}}{4 \cdot 160\,\mathrm{mm}} = 469\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a_R \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 3\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 734\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a_R \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 3\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 964\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 469\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{FwR,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{734\,\mathrm{N}/\mathrm{mm}}{469\,\mathrm{N}/\mathrm{mm}} = 1.57 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Nähte am Rohr – Bauzustand}
+\noindent\textbf{Je Naht, auf ihrer ganzen Länge gleich} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S} = \frac{40\,\mathrm{kN}}{4 \cdot 160\,\mathrm{mm}} = 62\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a_R \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 3\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 734\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a_R \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 3\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 964\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 62\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{FwR,\text{Bauzustand}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{734\,\mathrm{N}/\mathrm{mm}}{62\,\mathrm{N}/\mathrm{mm}} = 11.75 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+\subsection{Rohr am Schlitz}
+\subsubsection{Rohr am Schlitz – Volle Last}
+\noindent\textbf{Das volle Rohr fliesst} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{Rd,pl} = \frac{A_R \cdot f_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = \frac{1717\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 580.5\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Schub in der Wand des Rohrs neben den vier Nähten} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = 4 \cdot 160\,\mathrm{mm} \cdot 5\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 624.8\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Fläche des Rohrs ohne die beiden Schlitze}
+\begin{equation*}
+A_{net} = A_R - 2 \cdot s_R \cdot t_R = 1717\,\mathrm{mm}^{2} - 2 \cdot 14\,\mathrm{mm} \cdot 5\,\mathrm{mm} = 1577\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Schubverzug: ab 149 mm Naht trägt ein Rundrohr am Schlitz voll}
+\begin{equation*}
+U = 1
+\end{equation*}
+\noindent\textbf{Zug am Ende des Schlitzes} \hfill \normref{SIA 263:2013, 5.1.2.1, (39)}
+\begin{equation*}
+N_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot U \cdot A_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1 \cdot 1577\,\mathrm{mm}^{2}}{1.25} = 579\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{NR,\text{Volle Last}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{579\,\mathrm{kN}}{300\,\mathrm{kN}} = 1.93 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Rohr am Schlitz – Bauzustand}
+\noindent\textbf{Das volle Rohr fliesst} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{Rd,pl} = \frac{A_R \cdot f_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = \frac{1717\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 580.5\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Schub in der Wand des Rohrs neben den vier Nähten} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = 4 \cdot 160\,\mathrm{mm} \cdot 5\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 624.8\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Fläche des Rohrs ohne die beiden Schlitze}
+\begin{equation*}
+A_{net} = A_R - 2 \cdot s_R \cdot t_R = 1717\,\mathrm{mm}^{2} - 2 \cdot 14\,\mathrm{mm} \cdot 5\,\mathrm{mm} = 1577\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Schubverzug: ab 149 mm Naht trägt ein Rundrohr am Schlitz voll}
+\begin{equation*}
+U = 1
+\end{equation*}
+\noindent\textbf{Zug am Ende des Schlitzes} \hfill \normref{SIA 263:2013, 5.1.2.1, (39)}
+\begin{equation*}
+N_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot U \cdot A_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1 \cdot 1577\,\mathrm{mm}^{2}}{1.25} = 579\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{NR,\text{Bauzustand}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{579\,\mathrm{kN}}{40\,\mathrm{kN}} = 14.48 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+\subsection{Block im Knotenblech}
+\subsubsection{Block im Knotenblech – Volle Last}
+\noindent\textbf{Zug quer zwischen den Nähten, Schub längs neben ihnen} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,b} &= \frac{t \cdot \left(0.9 \cdot f_{u,\text{S355}} \cdot H + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{12\,\mathrm{mm} \cdot \left(0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 114.3\,\mathrm{mm} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 2 \cdot 160\,\mathrm{mm}\right)}{1.25} \\
+  &= 1133.3\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Zug gegen Widerstand des Blocks}
+\begin{equation*}
+N_{Ed} = 300\,\mathrm{kN} \quad \le \quad R_{Rd,b} = 1133.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{bl,\text{Volle Last}} = \frac{R_{Rd,b}}{N_{Ed}} = \frac{1133.3\,\mathrm{kN}}{300\,\mathrm{kN}} = 3.78 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Block im Knotenblech – Bauzustand}
+\noindent\textbf{Zug quer zwischen den Nähten, Schub längs neben ihnen} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,b} &= \frac{t \cdot \left(0.9 \cdot f_{u,\text{S355}} \cdot H + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{12\,\mathrm{mm} \cdot \left(0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 114.3\,\mathrm{mm} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 2 \cdot 160\,\mathrm{mm}\right)}{1.25} \\
+  &= 1133.3\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Zug gegen Widerstand des Blocks}
+\begin{equation*}
+N_{Ed} = 40\,\mathrm{kN} \quad \le \quad R_{Rd,b} = 1133.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{bl,\text{Bauzustand}} = \frac{R_{Rd,b}}{N_{Ed}} = \frac{1133.3\,\mathrm{kN}}{40\,\mathrm{kN}} = 28.33 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+\subsection{Spannung im Blech}
+\subsubsection{Spannung im Blech – Volle Last}
+\paragraph{Im Streifen am Anfang des Rohrs}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{300\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 180\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(180\,\mathrm{mm}\right)^{2}} \\
+  &= 138.9\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 180\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(138.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 138.9\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 138.9\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\paragraph{An der Naht}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{212.1\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 360\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(360\,\mathrm{mm}\right)^{2}} = 49.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{212.1\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 360\,\mathrm{mm}} = 49.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(49.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(49.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 98.2\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 98.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{138.9\,\mathrm{N}/\mathrm{mm}^{2}} = 2.43 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Spannung im Blech – Bauzustand}
+\paragraph{Im Streifen am Anfang des Rohrs}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{40\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 180\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(180\,\mathrm{mm}\right)^{2}} \\
+  &= 18.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 180\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(18.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 18.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 18.5\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\paragraph{An der Naht}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{28.3\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 360\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(360\,\mathrm{mm}\right)^{2}} = 6.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{28.3\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 360\,\mathrm{mm}} = 6.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(6.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(6.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 13.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 13.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{sig,\text{Bauzustand}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{18.5\,\mathrm{N}/\mathrm{mm}^{2}} = 18.26 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+\subsection{Kehlnaht}
+\subsubsection{Kehlnaht – Volle Last}
+\noindent\textbf{Je Naht am äussersten Punkt, aus N und M}
+\begin{equation*}
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{212.1\,\mathrm{kN}}{2 \cdot 360\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(360\,\mathrm{mm}\right)^{2}} = 295\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Je Naht aus V}
+\begin{equation*}
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{212.1\,\mathrm{kN}}{2 \cdot 360\,\mathrm{mm}} = 295\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Resultierende je Länge} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(295\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(295\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 417\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 417\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fw,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{417\,\mathrm{N}/\mathrm{mm}} = 2.94 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsubsection{Kehlnaht – Bauzustand}
+\noindent\textbf{Je Naht am äussersten Punkt, aus N und M}
+\begin{equation*}
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{28.3\,\mathrm{kN}}{2 \cdot 360\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(360\,\mathrm{mm}\right)^{2}} = 39\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Je Naht aus V}
+\begin{equation*}
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{28.3\,\mathrm{kN}}{2 \cdot 360\,\mathrm{mm}} = 39\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Resultierende je Länge} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(39\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(39\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 56\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 56\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fw,\text{Bauzustand}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{56\,\mathrm{N}/\mathrm{mm}} = 22.03 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+\subsection{Rohr an Knotenblech: Rundrohr mit kürzeren Nähten}
+\noindent\textbf{Länge jeder der vier Nähte am Rohr}
+\begin{equation*}
+l_S = 100\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Schlitzes im Rohr}
+\begin{equation*}
+s_R = 14\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnähte am Rohr}
+\begin{equation*}
+a_R = 3\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke des Knotenblechs}
+\begin{equation*}
+t = 12\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Blechs an seinem Ende, quer zum Stab}
+\begin{equation*}
+b_K = 180\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Winkel zwischen Stab und Naht}
+\begin{equation*}
+\alpha = 45{}^{\circ}
+\end{equation*}
+\noindent\textbf{Von der Naht zum Ende des Stabs, auf der Systemlinie}
+\begin{equation*}
+g = 80\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge der Naht}
+\begin{equation*}
+l_K = 340\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Von der Systemlinie zur Mitte der Naht, längs der Naht}
+\begin{equation*}
+e_N = 0\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnaht, auf jeder Seite des Blechs}
+\begin{equation*}
+a = 5\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit des Schweissguts} \hfill \normref{SIA 263:2013, 6.3.2.2}
+\begin{equation*}
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\subsubsection{Form}
+ROR 88.9 x 5 mit einem Schlitz über einem Knotenblech von 12 mm, mit vier Kehlnähten von je 100 mm.
+
+\noindent\textbf{Breite, die im Knotenblech am Anfang des Rohrs trägt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  b_{eff} &= 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right) \\
+  &= 2 \cdot \min\left(\frac{88.9\,\mathrm{mm}}{2} + 100\,\mathrm{mm} \cdot \tan 30^{\circ};\ 80\,\mathrm{mm}\right) \\
+  &= 160\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\hinweis{Annahme}{Im Knotenblech breitet sich die Kraft vom Ende des Blechs bis zum Anfang des Rohrs unter 30° aus, höchstens bis zum näheren Rand; c ist der Abstand bis dorthin.}
+\hinweis{Annahme}{An der Naht teilt sich N nach dem Winkel α: N · sin α quer zu ihr, N · cos α längs. Liegt ihre Mitte neben der Systemlinie, kommt das Moment N · sin α · e\_N dazu.}
+\subsubsection{Nicht geprüft}
+Der Gurt oder die Stütze an der Naht.
+
+Das Knicken des Stabs.
+
+Das Knicken des Blechs unter Druck.
+
+Ermüdung, Erdbeben und Brand.
+
+\subsection{Nähte am Rohr}
+\subsubsection{Nähte am Rohr – Volle Last}
+\noindent\textbf{Je Naht, auf ihrer ganzen Länge gleich} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S} = \frac{200\,\mathrm{kN}}{4 \cdot 100\,\mathrm{mm}} = 500\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a_R \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 3\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 734\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a_R \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 3\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 964\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 500\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{FwR,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{734\,\mathrm{N}/\mathrm{mm}}{500\,\mathrm{N}/\mathrm{mm}} = 1.47 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Rohr am Schlitz}
+\subsubsection{Rohr am Schlitz – Volle Last}
+\noindent\textbf{Das volle Rohr fliesst} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{Rd,pl} = \frac{A_R \cdot f_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = \frac{1318\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 445.6\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Schub in der Wand des Rohrs neben den vier Nähten} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = 4 \cdot 100\,\mathrm{mm} \cdot 5\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 390.5\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Fläche des Rohrs ohne die beiden Schlitze}
+\begin{equation*}
+A_{net} = A_R - 2 \cdot s_R \cdot t_R = 1318\,\mathrm{mm}^{2} - 2 \cdot 14\,\mathrm{mm} \cdot 5\,\mathrm{mm} = 1178\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Von der Mitte des Blechs zum Schwerpunkt des halben Rohrs}
+\begin{equation*}
+x_S = \frac{H}{\pi} = \frac{88.9\,\mathrm{mm}}{\pi} = 28.3\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Schubverzug: welcher Teil des Rohrs am Ende des Schlitzes trägt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+U = 1 - \frac{x_S}{l_S} = 1 - \frac{28.3\,\mathrm{mm}}{100\,\mathrm{mm}} = 0.717
+\end{equation*}
+\noindent\textbf{Zug am Ende des Schlitzes} \hfill \normref{SIA 263:2013, 5.1.2.1, (39)}
+\begin{equation*}
+\begin{aligned}
+  N_{Rd,net} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot U \cdot A_{net}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 0.717 \cdot 1178\,\mathrm{mm}^{2}}{1.25} \\
+  &= 310.1\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{NR,\text{Volle Last}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{310.1\,\mathrm{kN}}{200\,\mathrm{kN}} = 1.55 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Block im Knotenblech}
+\subsubsection{Block im Knotenblech – Volle Last}
+\noindent\textbf{Zug quer zwischen den Nähten, Schub längs neben ihnen} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,b} &= \frac{t \cdot \left(0.9 \cdot f_{u,\text{S355}} \cdot H + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{12\,\mathrm{mm} \cdot \left(0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 88.9\,\mathrm{mm} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 2 \cdot 100\,\mathrm{mm}\right)}{1.25} \\
+  &= 785.3\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Zug gegen Widerstand des Blocks}
+\begin{equation*}
+N_{Ed} = 200\,\mathrm{kN} \quad \le \quad R_{Rd,b} = 785.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{bl,\text{Volle Last}} = \frac{R_{Rd,b}}{N_{Ed}} = \frac{785.3\,\mathrm{kN}}{200\,\mathrm{kN}} = 3.93 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Spannung im Blech}
+\subsubsection{Spannung im Blech – Volle Last}
+\paragraph{Im Streifen am Anfang des Rohrs}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{200\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 160\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(160\,\mathrm{mm}\right)^{2}} \\
+  &= 104.2\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 160\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(104.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 104.2\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 104.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\paragraph{An der Naht}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{141.4\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(340\,\mathrm{mm}\right)^{2}} = 34.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{141.4\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} = 34.7\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(34.7\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(34.7\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 69.3\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 69.3\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{104.2\,\mathrm{N}/\mathrm{mm}^{2}} = 3.25 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Kehlnaht}
+\subsubsection{Kehlnaht – Volle Last}
+\noindent\textbf{Je Naht am äussersten Punkt, aus N und M}
+\begin{equation*}
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{141.4\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(340\,\mathrm{mm}\right)^{2}} = 208\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Je Naht aus V}
+\begin{equation*}
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{141.4\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} = 208\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Resultierende je Länge} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(208\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(208\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 294\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 294\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fw,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{294\,\mathrm{N}/\mathrm{mm}} = 4.16 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Rohr an Knotenblech: Flaches Rohr am Knotenblech}
+\noindent\textbf{Länge jeder der vier Nähte am Rohr}
+\begin{equation*}
+l_S = 160\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Schlitzes im Rohr}
+\begin{equation*}
+s_R = 14\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnähte am Rohr}
+\begin{equation*}
+a_R = 3\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke des Knotenblechs}
+\begin{equation*}
+t = 12\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Blechs an seinem Ende, quer zum Stab}
+\begin{equation*}
+b_K = 180\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Winkel zwischen Stab und Naht}
+\begin{equation*}
+\alpha = 60{}^{\circ}
+\end{equation*}
+\noindent\textbf{Von der Naht zum Ende des Stabs, auf der Systemlinie}
+\begin{equation*}
+g = 80\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge der Naht}
+\begin{equation*}
+l_K = 340\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Von der Systemlinie zur Mitte der Naht, längs der Naht}
+\begin{equation*}
+e_N = 20\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnaht, auf jeder Seite des Blechs}
+\begin{equation*}
+a = 5\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit des Schweissguts} \hfill \normref{SIA 263:2013, 6.3.2.2}
+\begin{equation*}
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\subsubsection{Form}
+RRW 120 x 80 x 5 mit einem Schlitz über einem Knotenblech von 12 mm, mit vier Kehlnähten von je 160 mm.
+
+\noindent\textbf{Breite, die im Knotenblech am Anfang des Rohrs trägt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  b_{eff} &= 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right) \\
+  &= 2 \cdot \min\left(\frac{80\,\mathrm{mm}}{2} + 160\,\mathrm{mm} \cdot \tan 30^{\circ};\ 110.3\,\mathrm{mm}\right) \\
+  &= 220.5\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\hinweis{Annahme}{Im Knotenblech breitet sich die Kraft vom Ende des Blechs bis zum Anfang des Rohrs unter 30° aus, höchstens bis zum näheren Rand; c ist der Abstand bis dorthin.}
+\hinweis{Annahme}{An der Naht teilt sich N nach dem Winkel α: N · sin α quer zu ihr, N · cos α längs. Liegt ihre Mitte neben der Systemlinie, kommt das Moment N · sin α · e\_N dazu.}
+\subsubsection{Nicht geprüft}
+Der Gurt oder die Stütze an der Naht.
+
+Das Knicken des Stabs.
+
+Das Knicken des Blechs unter Druck.
+
+Ermüdung, Erdbeben und Brand.
+
+\subsection{Nähte am Rohr}
+\subsubsection{Nähte am Rohr – Volle Last}
+\noindent\textbf{Je Naht, auf ihrer ganzen Länge gleich} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S} = \frac{220\,\mathrm{kN}}{4 \cdot 160\,\mathrm{mm}} = 344\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a_R \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 3\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 734\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a_R \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 3\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 964\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 344\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{FwR,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{734\,\mathrm{N}/\mathrm{mm}}{344\,\mathrm{N}/\mathrm{mm}} = 2.14 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Rohr am Schlitz}
+\subsubsection{Rohr am Schlitz – Volle Last}
+\noindent\textbf{Das volle Rohr fliesst} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{Rd,pl} = \frac{A_R \cdot f_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = \frac{1873\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 633.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Schub in der Wand des Rohrs neben den vier Nähten} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = 4 \cdot 160\,\mathrm{mm} \cdot 5\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 624.8\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Fläche des Rohrs ohne die beiden Schlitze}
+\begin{equation*}
+A_{net} = A_R - 2 \cdot s_R \cdot t_R = 1873\,\mathrm{mm}^{2} - 2 \cdot 14\,\mathrm{mm} \cdot 5\,\mathrm{mm} = 1733\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Von der Mitte des Blechs zum Schwerpunkt des halben Rohrs}
+\begin{equation*}
+x_S = \frac{\left(B\right)^{2} + 2 \cdot B \cdot H}{4 \cdot \left(B + H\right)} = \frac{\left(120\,\mathrm{mm}\right)^{2} + 2 \cdot 120\,\mathrm{mm} \cdot 80\,\mathrm{mm}}{4 \cdot \left(120\,\mathrm{mm} + 80\,\mathrm{mm}\right)} = 42\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Schubverzug: welcher Teil des Rohrs am Ende des Schlitzes trägt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+U = 1 - \frac{x_S}{l_S} = 1 - \frac{42\,\mathrm{mm}}{160\,\mathrm{mm}} = 0.738
+\end{equation*}
+\noindent\textbf{Zug am Ende des Schlitzes} \hfill \normref{SIA 263:2013, 5.1.2.1, (39)}
+\begin{equation*}
+\begin{aligned}
+  N_{Rd,net} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot U \cdot A_{net}}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 0.738 \cdot 1733\,\mathrm{mm}^{2}}{1.25} \\
+  &= 469.4\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{NR,\text{Volle Last}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{469.4\,\mathrm{kN}}{220\,\mathrm{kN}} = 2.13 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Block im Knotenblech}
+\subsubsection{Block im Knotenblech – Volle Last}
+\noindent\textbf{Zug quer zwischen den Nähten, Schub längs neben ihnen} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,b} &= \frac{t \cdot \left(0.9 \cdot f_{u,\text{S355}} \cdot H + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{12\,\mathrm{mm} \cdot \left(0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 80\,\mathrm{mm} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 2 \cdot 160\,\mathrm{mm}\right)}{1.25} \\
+  &= 982.1\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Zug gegen Widerstand des Blocks}
+\begin{equation*}
+N_{Ed} = 220\,\mathrm{kN} \quad \le \quad R_{Rd,b} = 982.1\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{bl,\text{Volle Last}} = \frac{R_{Rd,b}}{N_{Ed}} = \frac{982.1\,\mathrm{kN}}{220\,\mathrm{kN}} = 4.46 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Spannung im Blech}
+\subsubsection{Spannung im Blech – Volle Last}
+\paragraph{Im Streifen am Anfang des Rohrs}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{220\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 221\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(221\,\mathrm{mm}\right)^{2}} \\
+  &= 83.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 221\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(83.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 83.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 83.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\paragraph{An der Naht}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{190.5\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 3.81\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(340\,\mathrm{mm}\right)^{2}} = 63.2\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{110\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} = 27\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(63.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(27\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 78.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 78.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{83.1\,\mathrm{N}/\mathrm{mm}^{2}} = 4.07 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Kehlnaht}
+\subsubsection{Kehlnaht – Volle Last}
+\noindent\textbf{Je Naht am äussersten Punkt, aus N und M}
+\begin{equation*}
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{190.5\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 3.81\,\mathrm{kNm}}{2 \cdot \left(340\,\mathrm{mm}\right)^{2}} = 379\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Je Naht aus V}
+\begin{equation*}
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{110\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} = 162\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Resultierende je Länge} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(379\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(162\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 412\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 412\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fw,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{412\,\mathrm{N}/\mathrm{mm}} = 2.97 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Rohr an Knotenblech: Rohr unter Druck}
+\noindent\textbf{Länge jeder der vier Nähte am Rohr}
+\begin{equation*}
+l_S = 160\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Schlitzes im Rohr}
+\begin{equation*}
+s_R = 14\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnähte am Rohr}
+\begin{equation*}
+a_R = 3\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke des Knotenblechs}
+\begin{equation*}
+t = 12\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Blechs an seinem Ende, quer zum Stab}
+\begin{equation*}
+b_K = 180\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Winkel zwischen Stab und Naht}
+\begin{equation*}
+\alpha = 90{}^{\circ}
+\end{equation*}
+\noindent\textbf{Von der Naht zum Ende des Stabs, auf der Systemlinie}
+\begin{equation*}
+g = 20\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge der Naht}
+\begin{equation*}
+l_K = 240\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Von der Systemlinie zur Mitte der Naht, längs der Naht}
+\begin{equation*}
+e_N = 0\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnaht, auf jeder Seite des Blechs}
+\begin{equation*}
+a = 5\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit des Schweissguts} \hfill \normref{SIA 263:2013, 6.3.2.2}
+\begin{equation*}
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\subsubsection{Form}
+RRW 100 x 100 x 5 mit einem Schlitz über einem Knotenblech von 12 mm, mit vier Kehlnähten von je 160 mm.
+
+\noindent\textbf{Breite, die im Knotenblech am Anfang des Rohrs trägt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  b_{eff} &= 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right) \\
+  &= 2 \cdot \min\left(\frac{100\,\mathrm{mm}}{2} + 160\,\mathrm{mm} \cdot \tan 30^{\circ};\ 116.7\,\mathrm{mm}\right) \\
+  &= 233.3\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\hinweis{Annahme}{Im Knotenblech breitet sich die Kraft vom Ende des Blechs bis zum Anfang des Rohrs unter 30° aus, höchstens bis zum näheren Rand; c ist der Abstand bis dorthin.}
+\hinweis{Annahme}{An der Naht teilt sich N nach dem Winkel α: N · sin α quer zu ihr, N · cos α längs. Liegt ihre Mitte neben der Systemlinie, kommt das Moment N · sin α · e\_N dazu.}
+\subsubsection{Nicht geprüft}
+Der Gurt oder die Stütze an der Naht.
+
+Das Knicken des Stabs.
+
+Das Knicken des Blechs unter Druck.
+
+Ermüdung, Erdbeben und Brand.
+
+\subsection{Nähte am Rohr}
+\subsubsection{Nähte am Rohr – Mit Wind}
+\noindent\textbf{Je Naht, auf ihrer ganzen Länge gleich} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S} = \frac{150\,\mathrm{kN}}{4 \cdot 160\,\mathrm{mm}} = 234\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a_R \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 3\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 734\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a_R \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 3\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 964\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 234\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{FwR,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{734\,\mathrm{N}/\mathrm{mm}}{234\,\mathrm{N}/\mathrm{mm}} = 3.13 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Rohr am Schlitz}
+\subsubsection{Rohr am Schlitz – Mit Wind}
+\noindent\textbf{Das volle Rohr fliesst} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{Rd,pl} = \frac{A_R \cdot f_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = \frac{1873\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 633.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Schub in der Wand des Rohrs neben den vier Nähten} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = 4 \cdot 160\,\mathrm{mm} \cdot 5\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 624.8\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Fläche des Rohrs ohne die beiden Schlitze}
+\begin{equation*}
+A_{net} = A_R - 2 \cdot s_R \cdot t_R = 1873\,\mathrm{mm}^{2} - 2 \cdot 14\,\mathrm{mm} \cdot 5\,\mathrm{mm} = 1733\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Druck am Ende des Schlitzes} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{Rd,net} = \frac{A_{net} \cdot f_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = \frac{1733\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 586\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{NR,\text{Mit Wind}} = \frac{N_{Rd,net}}{N_{Ed}} = \frac{586\,\mathrm{kN}}{150\,\mathrm{kN}} = 3.91 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Block im Knotenblech}
+\subsubsection{Block im Knotenblech – Mit Wind}
+Unter Druck reisst nichts aus.
+
+\subsection{Spannung im Blech}
+\subsubsection{Spannung im Blech – Mit Wind}
+\paragraph{Im Streifen am Anfang des Rohrs}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{150\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 233\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(233\,\mathrm{mm}\right)^{2}} \\
+  &= 53.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 233\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(53.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 53.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 53.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\paragraph{An der Naht}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{150\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 240\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(240\,\mathrm{mm}\right)^{2}} = 52.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{0\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 240\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(52.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 52.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 52.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\hinweis{Hinweis}{Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft.}
+\subsection{Kehlnaht}
+\subsubsection{Kehlnaht – Mit Wind}
+\noindent\textbf{Je Naht am äussersten Punkt, aus N und M}
+\begin{equation*}
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{150\,\mathrm{kN}}{2 \cdot 240\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(240\,\mathrm{mm}\right)^{2}} = 312\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Je Naht aus V}
+\begin{equation*}
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{0\,\mathrm{kN}}{2 \cdot 240\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Resultierende je Länge} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(312\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(0\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 312\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 312\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{312\,\mathrm{N}/\mathrm{mm}} = 3.92 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Rohr an Knotenblech: Zu kurze Nähte am Rohr}
+\noindent\textbf{Länge jeder der vier Nähte am Rohr}
+\begin{equation*}
+l_S = 80\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Schlitzes im Rohr}
+\begin{equation*}
+s_R = 14\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnähte am Rohr}
+\begin{equation*}
+a_R = 3\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke des Knotenblechs}
+\begin{equation*}
+t = 12\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Breite des Blechs an seinem Ende, quer zum Stab}
+\begin{equation*}
+b_K = 180\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Winkel zwischen Stab und Naht}
+\begin{equation*}
+\alpha = 45{}^{\circ}
+\end{equation*}
+\noindent\textbf{Von der Naht zum Ende des Stabs, auf der Systemlinie}
+\begin{equation*}
+g = 80\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Länge der Naht}
+\begin{equation*}
+l_K = 340\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Von der Systemlinie zur Mitte der Naht, längs der Naht}
+\begin{equation*}
+e_N = 0\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Dicke der Kehlnaht, auf jeder Seite des Blechs}
+\begin{equation*}
+a = 5\,\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Zugfestigkeit des Schweissguts} \hfill \normref{SIA 263:2013, 6.3.2.2}
+\begin{equation*}
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\subsubsection{Form}
+RRW 100 x 100 x 5 mit einem Schlitz über einem Knotenblech von 12 mm, mit vier Kehlnähten von je 80 mm.
+
+\noindent\textbf{Breite, die im Knotenblech am Anfang des Rohrs trägt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+\begin{aligned}
+  b_{eff} &= 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right) \\
+  &= 2 \cdot \min\left(\frac{100\,\mathrm{mm}}{2} + 80\,\mathrm{mm} \cdot \tan 30^{\circ};\ 80\,\mathrm{mm}\right) \\
+  &= 160\,\mathrm{mm}
+\end{aligned}
+\end{equation*}
+\hinweis{Annahme}{Im Knotenblech breitet sich die Kraft vom Ende des Blechs bis zum Anfang des Rohrs unter 30° aus, höchstens bis zum näheren Rand; c ist der Abstand bis dorthin.}
+\hinweis{Annahme}{An der Naht teilt sich N nach dem Winkel α: N · sin α quer zu ihr, N · cos α längs. Liegt ihre Mitte neben der Systemlinie, kommt das Moment N · sin α · e\_N dazu.}
+\subsubsection{Nicht geprüft}
+Der Gurt oder die Stütze an der Naht.
+
+Das Knicken des Stabs.
+
+Das Knicken des Blechs unter Druck.
+
+Ermüdung, Erdbeben und Brand.
+
+\subsection{Nähte am Rohr}
+\subsubsection{Nähte am Rohr – Volle Last}
+\noindent\textbf{Je Naht, auf ihrer ganzen Länge gleich} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S} = \frac{300\,\mathrm{kN}}{4 \cdot 80\,\mathrm{mm}} = 938\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a_R \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 3\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 734\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a_R \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 3\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 964\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 938\,\mathrm{N}/\mathrm{mm} \quad > \quad F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{FwR,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{734\,\mathrm{N}/\mathrm{mm}}{938\,\mathrm{N}/\mathrm{mm}} = 0.78 \quad \Rightarrow \quad \text{NICHT erfüllt}
+\end{equation*}
+\subsection{Rohr am Schlitz}
+\subsubsection{Rohr am Schlitz – Volle Last}
+\noindent\textbf{Das volle Rohr fliesst} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{Rd,pl} = \frac{A_R \cdot f_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = \frac{1873\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 633.3\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Schub in der Wand des Rohrs neben den vier Nähten} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = 4 \cdot 80\,\mathrm{mm} \cdot 5\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 312.4\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Fläche des Rohrs ohne die beiden Schlitze}
+\begin{equation*}
+A_{net} = A_R - 2 \cdot s_R \cdot t_R = 1873\,\mathrm{mm}^{2} - 2 \cdot 14\,\mathrm{mm} \cdot 5\,\mathrm{mm} = 1733\,\mathrm{mm}^{2}
+\end{equation*}
+\hinweis{Hinweis}{Die Nähte sind kürzer, als das Rohr in der Ebene des Blechs breit ist, 100 mm: für das Ende des Schlitzes gibt es dann keinen Beiwert. Längere Nähte helfen.}
+\subsection{Block im Knotenblech}
+\subsubsection{Block im Knotenblech – Volle Last}
+\noindent\textbf{Zug quer zwischen den Nähten, Schub längs neben ihnen} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+\begin{aligned}
+  R_{Rd,b} &= \frac{t \cdot \left(0.9 \cdot f_{u,\text{S355}} \cdot H + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{12\,\mathrm{mm} \cdot \left(0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 100\,\mathrm{mm} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 2 \cdot 80\,\mathrm{mm}\right)}{1.25} \\
+  &= 755.5\,\mathrm{kN}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Zug gegen Widerstand des Blocks}
+\begin{equation*}
+N_{Ed} = 300\,\mathrm{kN} \quad \le \quad R_{Rd,b} = 755.5\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{bl,\text{Volle Last}} = \frac{R_{Rd,b}}{N_{Ed}} = \frac{755.5\,\mathrm{kN}}{300\,\mathrm{kN}} = 2.52 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Spannung im Blech}
+\subsubsection{Spannung im Blech – Volle Last}
+\paragraph{Im Streifen am Anfang des Rohrs}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{300\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 160\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(160\,\mathrm{mm}\right)^{2}} \\
+  &= 156.2\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 160\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(156.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 156.2\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 156.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\paragraph{An der Naht}
+\noindent\textbf{Grösste Normalspannung im Blech}
+\begin{equation*}
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{212.1\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(340\,\mathrm{mm}\right)^{2}} = 52\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Schubspannung im Blech, gleichmässig verteilt}
+\begin{equation*}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{212.1\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 340\,\mathrm{mm}} = 52\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung} \hfill \normref{SIA 263:2013, 4.3.5.4, (6)}
+\begin{equation*}
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(52\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(52\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 104\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Vergleichsspannung gegen Streckgrenze}
+\begin{equation*}
+\sigma_{v,Ed} = 104\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{156.2\,\mathrm{N}/\mathrm{mm}^{2}} = 2.16 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Kehlnaht}
+\subsubsection{Kehlnaht – Volle Last}
+\noindent\textbf{Je Naht am äussersten Punkt, aus N und M}
+\begin{equation*}
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{212.1\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(340\,\mathrm{mm}\right)^{2}} = 312\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Je Naht aus V}
+\begin{equation*}
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{212.1\,\mathrm{kN}}{2 \cdot 340\,\mathrm{mm}} = 312\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Resultierende je Länge} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(312\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(312\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 441\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Wurzelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (87)}
+\begin{equation*}
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Widerstand einer Kehlnaht je Länge, Schenkelschnitt} \hfill \normref{SIA 263:2013, 6.3.2.2, (88)}
+\begin{equation*}
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Kraft je Länge gegen Widerstand der Naht}
+\begin{equation*}
+F_{Ed} = 441\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{Fw,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{441\,\mathrm{N}/\mathrm{mm}} = 2.77 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
 \subsection{Mauerwerk: Wand aus Kalksandstein}
 \noindent\textbf{Dicke der Wand}
 \begin{equation*}
@@ -86073,6 +87265,10 @@ b_t = \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\rig
 \begin{equation*}
 V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}}
 \end{equation*}
+\noindent\textbf{Breite, die im Knotenblech am Anfang des Rohrs trägt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+b_{eff} = 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right)
+\end{equation*}
 \subsection{Abscheren der Schrauben}
 \noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
 \begin{equation*}
@@ -87375,6 +88571,45 @@ F_{1,Ed} = F_{1,a} + F_{1,b}
 \noindent\textbf{Querträger, vorn und hinten (Vorn) und Querträger, vorn und hinten (Hinten): was der Steg von beiden Seiten bekommt} \hfill \normref{nach Vorgabe}
 \begin{equation*}
 V_{1,Ed} = V_{1,a} + V_{1,b}
+\end{equation*}
+\subsection{Nähte am Rohr}
+\noindent\textbf{Je Naht, auf ihrer ganzen Länge gleich} \hfill \normref{SIA 263:2013, 6.3.2.1}
+\begin{equation*}
+F_{Ed} = \frac{N_{Ed}}{4 \cdot l_S}
+\end{equation*}
+\subsection{Rohr am Schlitz}
+\noindent\textbf{Schub in der Wand des Rohrs neben den vier Nähten} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+V_{Rd,R} = 4 \cdot l_S \cdot t_R \cdot \frac{\tau_{y}}{\gamma_{M1}}
+\end{equation*}
+\noindent\textbf{Fläche des Rohrs ohne die beiden Schlitze}
+\begin{equation*}
+A_{net} = A_R - 2 \cdot s_R \cdot t_R
+\end{equation*}
+\noindent\textbf{Zug am Ende des Schlitzes} \hfill \normref{SIA 263:2013, 5.1.2.1, (39)}
+\begin{equation*}
+N_{Rd,net} = \frac{0.9 \cdot f_{u} \cdot U \cdot A_{net}}{\gamma_{M2}}
+\end{equation*}
+\noindent\textbf{Von der Mitte des Blechs zum Schwerpunkt des halben Rohrs}
+\begin{equation*}
+x_S = \frac{H}{\pi}
+\end{equation*}
+\noindent\textbf{Schubverzug: welcher Teil des Rohrs am Ende des Schlitzes trägt} \hfill \normref{nach Vorgabe}
+\begin{equation*}
+U = 1 - \frac{x_S}{l_S}
+\end{equation*}
+\noindent\textbf{Von der Mitte des Blechs zum Schwerpunkt des halben Rohrs}
+\begin{equation*}
+x_S = \frac{\left(B\right)^{2} + 2 \cdot B \cdot H}{4 \cdot \left(B + H\right)}
+\end{equation*}
+\noindent\textbf{Druck am Ende des Schlitzes} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{Rd,net} = \frac{A_{net} \cdot f_{y}}{\gamma_{M1}}
+\end{equation*}
+\subsection{Block im Knotenblech}
+\noindent\textbf{Zug quer zwischen den Nähten, Schub längs neben ihnen} \hfill \normref{SIA 263:2013, 6.2.4.3, (83)}
+\begin{equation*}
+R_{Rd,b} = \frac{t \cdot \left(0.9 \cdot f_{u} \cdot H + \frac{f_{y}}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2}}
 \end{equation*}
 \subsection{Mauerwerk}
 Unter der Normalkraft biegt sich eine Wand aus, und die Ausmitte wächst. Der Pfeiler hält, solange er sich im Gleichgewicht verformen kann, ohne dass die Ausmitte irgendwo die Grenze der Figur 4 überschreitet. Die grösste Normalkraft, bei der das gerade noch gilt, ist k\_N · l\_w · t\_w · f\_xd.
@@ -92792,6 +94027,141 @@ Schub in der Stütze & Volle Last & $V_{S,Rd} = 353.0\,\mathrm{kN}$ & $V_{Ed} = 
 \subsection{Noch ohne Verbindung}
 Kein Nachweis: bei Anschluss 2 ist noch keine Verbindung gewählt.
 
+\subsection{Rundrohr am Knotenblech}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+l_S = 160\,\mathrm{mm} \qquad a_R = 3\,\mathrm{mm} \qquad t = 12\,\mathrm{mm} \qquad a = 5\,\mathrm{mm} \qquad l_K = 360\,\mathrm{mm} \qquad \alpha = 45{}^{\circ}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrrrr}
+\hline
+Kombination & $N_{Ed}\ [\mathrm{kN}]$ & Quer zur Naht [kN] & Längs der Naht [kN] & M an der Naht [kNm] \\
+\hline
+\endhead
+Volle Last & $300.0$ & $212.1$ & $212.1$ & $0.00$ \\
+Bauzustand & $40.0$ & $28.3$ & $28.3$ & $0.00$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Nähte am Rohr & Volle Last & $F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}$ & $F_{Ed} = 469\,\mathrm{N}/\mathrm{mm}$ & $1.57$ \\
+Rohr am Schlitz & Volle Last & $N_{Rd,net} = 579.0\,\mathrm{kN}$ & $N_{Ed} = 300.0\,\mathrm{kN}$ & $1.93$ \\
+Block im Knotenblech & Volle Last & $R_{Rd,b} = 1133.3\,\mathrm{kN}$ & $N_{Ed} = 300.0\,\mathrm{kN}$ & $3.78$ \\
+Spannung im Blech & Volle Last & $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ & $\sigma_{v,Ed} = 138.9\,\mathrm{N}/\mathrm{mm}^{2}$ & $2.43$ \\
+Kehlnaht & Volle Last & $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ & $F_{Ed} = 417\,\mathrm{N}/\mathrm{mm}$ & $2.94$ \\
+\hline
+\end{xltabular}
+\subsection{Rundrohr mit kürzeren Nähten}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+l_S = 100\,\mathrm{mm} \qquad a_R = 3\,\mathrm{mm} \qquad t = 12\,\mathrm{mm} \qquad a = 5\,\mathrm{mm} \qquad l_K = 340\,\mathrm{mm} \qquad \alpha = 45{}^{\circ}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrrrr}
+\hline
+Kombination & $N_{Ed}\ [\mathrm{kN}]$ & Quer zur Naht [kN] & Längs der Naht [kN] & M an der Naht [kNm] \\
+\hline
+\endhead
+Volle Last & $200.0$ & $141.4$ & $141.4$ & $0.00$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Nähte am Rohr & Volle Last & $F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}$ & $F_{Ed} = 500\,\mathrm{N}/\mathrm{mm}$ & $1.47$ \\
+Rohr am Schlitz & Volle Last & $N_{Rd,net} = 310.1\,\mathrm{kN}$ & $N_{Ed} = 200.0\,\mathrm{kN}$ & $1.55$ \\
+Block im Knotenblech & Volle Last & $R_{Rd,b} = 785.3\,\mathrm{kN}$ & $N_{Ed} = 200.0\,\mathrm{kN}$ & $3.93$ \\
+Spannung im Blech & Volle Last & $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ & $\sigma_{v,Ed} = 104.2\,\mathrm{N}/\mathrm{mm}^{2}$ & $3.25$ \\
+Kehlnaht & Volle Last & $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ & $F_{Ed} = 294\,\mathrm{N}/\mathrm{mm}$ & $4.16$ \\
+\hline
+\end{xltabular}
+\subsection{Flaches Rohr am Knotenblech}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+l_S = 160\,\mathrm{mm} \qquad a_R = 3\,\mathrm{mm} \qquad t = 12\,\mathrm{mm} \qquad a = 5\,\mathrm{mm} \qquad l_K = 340\,\mathrm{mm} \qquad \alpha = 60{}^{\circ}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrrrr}
+\hline
+Kombination & $N_{Ed}\ [\mathrm{kN}]$ & Quer zur Naht [kN] & Längs der Naht [kN] & M an der Naht [kNm] \\
+\hline
+\endhead
+Volle Last & $220.0$ & $190.5$ & $110.0$ & $3.81$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Nähte am Rohr & Volle Last & $F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}$ & $F_{Ed} = 344\,\mathrm{N}/\mathrm{mm}$ & $2.14$ \\
+Rohr am Schlitz & Volle Last & $N_{Rd,net} = 469.4\,\mathrm{kN}$ & $N_{Ed} = 220.0\,\mathrm{kN}$ & $2.13$ \\
+Block im Knotenblech & Volle Last & $R_{Rd,b} = 982.1\,\mathrm{kN}$ & $N_{Ed} = 220.0\,\mathrm{kN}$ & $4.46$ \\
+Spannung im Blech & Volle Last & $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ & $\sigma_{v,Ed} = 83.1\,\mathrm{N}/\mathrm{mm}^{2}$ & $4.07$ \\
+Kehlnaht & Volle Last & $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ & $F_{Ed} = 412\,\mathrm{N}/\mathrm{mm}$ & $2.97$ \\
+\hline
+\end{xltabular}
+\subsection{Rohr unter Druck}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+l_S = 160\,\mathrm{mm} \qquad a_R = 3\,\mathrm{mm} \qquad t = 12\,\mathrm{mm} \qquad a = 5\,\mathrm{mm} \qquad l_K = 240\,\mathrm{mm} \qquad \alpha = 90{}^{\circ}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrrrr}
+\hline
+Kombination & $N_{Ed}\ [\mathrm{kN}]$ & Quer zur Naht [kN] & Längs der Naht [kN] & M an der Naht [kNm] \\
+\hline
+\endhead
+Mit Wind & $-150.0$ & $-150.0$ & $0.0$ & $0.00$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Nähte am Rohr & Mit Wind & $F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}$ & $F_{Ed} = 234\,\mathrm{N}/\mathrm{mm}$ & $3.13$ \\
+Rohr am Schlitz & Mit Wind & $N_{Rd,net} = 586.0\,\mathrm{kN}$ & $N_{Ed} = 150.0\,\mathrm{kN}$ & $3.91$ \\
+Block im Knotenblech & Mit Wind & – & – & – \\
+Spannung im Blech & Mit Wind & – & – & – \\
+Kehlnaht & Mit Wind & $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ & $F_{Ed} = 312\,\mathrm{N}/\mathrm{mm}$ & $3.92$ \\
+\hline
+\end{xltabular}
+\hinweis{Hinweis}{Block im Knotenblech – Mit Wind: Unter Druck reisst nichts aus.}
+\hinweis{Hinweis}{Spannung im Blech – Mit Wind: Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft.}
+\subsection{Zu kurze Nähte am Rohr}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+l_S = 80\,\mathrm{mm} \qquad a_R = 3\,\mathrm{mm} \qquad t = 12\,\mathrm{mm} \qquad a = 5\,\mathrm{mm} \qquad l_K = 340\,\mathrm{mm} \qquad \alpha = 45{}^{\circ}
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrrrr}
+\hline
+Kombination & $N_{Ed}\ [\mathrm{kN}]$ & Quer zur Naht [kN] & Längs der Naht [kN] & M an der Naht [kNm] \\
+\hline
+\endhead
+Volle Last & $300.0$ & $212.1$ & $212.1$ & $0.00$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Nähte am Rohr & Volle Last & $F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}$ & $F_{Ed} = 938\,\mathrm{N}/\mathrm{mm}$ & $0.78$ \\
+Rohr am Schlitz & Volle Last & – & – & – \\
+Block im Knotenblech & Volle Last & $R_{Rd,b} = 755.5\,\mathrm{kN}$ & $N_{Ed} = 300.0\,\mathrm{kN}$ & $2.52$ \\
+Spannung im Blech & Volle Last & $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ & $\sigma_{v,Ed} = 156.2\,\mathrm{N}/\mathrm{mm}^{2}$ & $2.16$ \\
+Kehlnaht & Volle Last & $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ & $F_{Ed} = 441\,\mathrm{N}/\mathrm{mm}$ & $2.77$ \\
+\hline
+\end{xltabular}
+\hinweis{Hinweis}{Rohr am Schlitz – Volle Last: Die Nähte sind kürzer, als das Rohr in der Ebene des Blechs breit ist, 100 mm: für das Ende des Schlitzes gibt es dann keinen Beiwert. Längere Nähte helfen.}
+\hinweis{Warnung}{Nähte am Rohr – Volle Last: nicht erfüllt. In allen vier Nähten gleich.}
 \subsection{Wand aus Kalksandstein}
 \noindent\textbf{Angaben zur Wand}
 \begin{equation*}
@@ -94622,6 +95992,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 \hinweis{Warnung}{Verbindung 'Zu dünne Wände': Die Wand ist zu dünn für ihre Stäbe: d\_w muss mindestens 112 mm sein → nichts zu rechnen.}
 \hinweis{Warnung}{Verbindung 'Zwei am selben Ort': «Riegel am Stützenkopf» und «Zugstab am Stützenkopf» überdecken sich auf derselben Seite: sie brauchen mindestens 80 mm mehr Abstand in der Höhe → nichts zu rechnen.}
 \hinweis{Warnung}{Verbindung 'Noch ohne Verbindung': bei Anschluss 2 ist noch keine Verbindung gewählt → kein Nachweis.}
+\hinweis{Warnung}{Verbindung 'Rohr zu nah an der Naht': Das Rohr kommt der Naht des Blechs zu nah: g muss mindestens 60 mm sein → nichts zu rechnen.}
 \hinweis{Warnung}{Setzung 'Ohne Schicht': noch keine Schicht – unter «Schichten» eine anlegen → kein Nachweis.}
 \hinweis{Warnung}{Pfahl 'Mikropfahl, Versuch': die Schichten reichen nicht bis unter den Fuss → keine Steifigkeit.}
 \hinweis{Warnung}{Erddruck 'Wand ohne Schicht': Noch keine Schicht – die Schichten hinter der Wand von oben nach unten eingeben → nichts zu rechnen.}
@@ -97869,6 +99240,90 @@ Erfüllungsgrad Stütze am Knoten – Volle Last & $\alpha_{M-N,\text{Volle Last
 Erfüllungsgrad Schub in der Stütze – Volle Last & $\alpha_{V,\text{Volle Last}}$ & $2.27$ &  & berechnet \\
 Erfüllungsgrad Stütze am Knoten – Volle Last & $\alpha_{M-N,\text{Volle Last}}$ & $0.20$ &  & berechnet \\
 Erfüllungsgrad Schub in der Stütze – Volle Last & $\alpha_{V,\text{Volle Last}}$ & $1.64$ &  & berechnet \\
+Dicke der Kehlnaht, auf jeder Seite des Blechs & $a$ & $5$ & mm & Vorgabe \\
+Dicke der Kehlnähte am Rohr & $a_R$ & $3$ & mm & Vorgabe \\
+Winkel zwischen Stab und Naht & $\alpha$ & $45$ & ° & Vorgabe \\
+Breite des Blechs an seinem Ende, quer zum Stab & $b_K$ & $180$ & mm & Vorgabe \\
+Von der Systemlinie zur Mitte der Naht, längs der Naht & $e_N$ & $0$ & mm & Vorgabe \\
+Zugfestigkeit des Schweissguts & $f_{uE}$ & $510$ & N/mm² & Vorgabe \\
+Von der Naht zum Ende des Stabs, auf der Systemlinie & $g$ & $90$ & mm & Vorgabe \\
+Länge der Naht & $l_K$ & $360$ & mm & Vorgabe \\
+Länge jeder der vier Nähte am Rohr & $l_S$ & $160$ & mm & Vorgabe \\
+Erfüllungsgrad Spannung im Blech – Bauzustand & $\alpha_{sig,\text{Bauzustand}}$ & $18.26$ &  & berechnet \\
+Erfüllungsgrad Spannung im Blech – Volle Last & $\alpha_{sig,\text{Volle Last}}$ & $2.43$ &  & berechnet \\
+Erfüllungsgrad Block im Knotenblech – Bauzustand & $\alpha_{bl,\text{Bauzustand}}$ & $28.33$ &  & berechnet \\
+Erfüllungsgrad Block im Knotenblech – Volle Last & $\alpha_{bl,\text{Volle Last}}$ & $3.78$ &  & berechnet \\
+Erfüllungsgrad Kehlnaht – Bauzustand & $\alpha_{Fw,\text{Bauzustand}}$ & $22.03$ &  & berechnet \\
+Erfüllungsgrad Kehlnaht – Volle Last & $\alpha_{Fw,\text{Volle Last}}$ & $2.94$ &  & berechnet \\
+Erfüllungsgrad Rohr am Schlitz – Bauzustand & $\alpha_{NR,\text{Bauzustand}}$ & $14.48$ &  & berechnet \\
+Erfüllungsgrad Rohr am Schlitz – Volle Last & $\alpha_{NR,\text{Volle Last}}$ & $1.93$ &  & berechnet \\
+Erfüllungsgrad Nähte am Rohr – Bauzustand & $\alpha_{FwR,\text{Bauzustand}}$ & $11.75$ &  & berechnet \\
+Erfüllungsgrad Nähte am Rohr – Volle Last & $\alpha_{FwR,\text{Volle Last}}$ & $1.57$ &  & berechnet \\
+Breite des Schlitzes im Rohr & $s_R$ & $14$ & mm & Vorgabe \\
+Dicke des Knotenblechs & $t$ & $12$ & mm & Vorgabe \\
+Dicke der Kehlnaht, auf jeder Seite des Blechs & $a$ & $5$ & mm & Vorgabe \\
+Dicke der Kehlnähte am Rohr & $a_R$ & $3$ & mm & Vorgabe \\
+Winkel zwischen Stab und Naht & $\alpha$ & $45$ & ° & Vorgabe \\
+Breite des Blechs an seinem Ende, quer zum Stab & $b_K$ & $180$ & mm & Vorgabe \\
+Von der Systemlinie zur Mitte der Naht, längs der Naht & $e_N$ & $0$ & mm & Vorgabe \\
+Zugfestigkeit des Schweissguts & $f_{uE}$ & $510$ & N/mm² & Vorgabe \\
+Von der Naht zum Ende des Stabs, auf der Systemlinie & $g$ & $80$ & mm & Vorgabe \\
+Länge der Naht & $l_K$ & $340$ & mm & Vorgabe \\
+Länge jeder der vier Nähte am Rohr & $l_S$ & $100$ & mm & Vorgabe \\
+Erfüllungsgrad Spannung im Blech – Volle Last & $\alpha_{sig,\text{Volle Last}}$ & $3.25$ &  & berechnet \\
+Erfüllungsgrad Block im Knotenblech – Volle Last & $\alpha_{bl,\text{Volle Last}}$ & $3.93$ &  & berechnet \\
+Erfüllungsgrad Kehlnaht – Volle Last & $\alpha_{Fw,\text{Volle Last}}$ & $4.16$ &  & berechnet \\
+Erfüllungsgrad Rohr am Schlitz – Volle Last & $\alpha_{NR,\text{Volle Last}}$ & $1.55$ &  & berechnet \\
+Erfüllungsgrad Nähte am Rohr – Volle Last & $\alpha_{FwR,\text{Volle Last}}$ & $1.47$ &  & berechnet \\
+Breite des Schlitzes im Rohr & $s_R$ & $14$ & mm & Vorgabe \\
+Dicke des Knotenblechs & $t$ & $12$ & mm & Vorgabe \\
+Dicke der Kehlnaht, auf jeder Seite des Blechs & $a$ & $5$ & mm & Vorgabe \\
+Dicke der Kehlnähte am Rohr & $a_R$ & $3$ & mm & Vorgabe \\
+Winkel zwischen Stab und Naht & $\alpha$ & $60$ & ° & Vorgabe \\
+Breite des Blechs an seinem Ende, quer zum Stab & $b_K$ & $180$ & mm & Vorgabe \\
+Von der Systemlinie zur Mitte der Naht, längs der Naht & $e_N$ & $20$ & mm & Vorgabe \\
+Zugfestigkeit des Schweissguts & $f_{uE}$ & $510$ & N/mm² & Vorgabe \\
+Von der Naht zum Ende des Stabs, auf der Systemlinie & $g$ & $80$ & mm & Vorgabe \\
+Länge der Naht & $l_K$ & $340$ & mm & Vorgabe \\
+Länge jeder der vier Nähte am Rohr & $l_S$ & $160$ & mm & Vorgabe \\
+Erfüllungsgrad Spannung im Blech – Volle Last & $\alpha_{sig,\text{Volle Last}}$ & $4.07$ &  & berechnet \\
+Erfüllungsgrad Block im Knotenblech – Volle Last & $\alpha_{bl,\text{Volle Last}}$ & $4.46$ &  & berechnet \\
+Erfüllungsgrad Kehlnaht – Volle Last & $\alpha_{Fw,\text{Volle Last}}$ & $2.97$ &  & berechnet \\
+Erfüllungsgrad Rohr am Schlitz – Volle Last & $\alpha_{NR,\text{Volle Last}}$ & $2.13$ &  & berechnet \\
+Erfüllungsgrad Nähte am Rohr – Volle Last & $\alpha_{FwR,\text{Volle Last}}$ & $2.14$ &  & berechnet \\
+Breite des Schlitzes im Rohr & $s_R$ & $14$ & mm & Vorgabe \\
+Dicke des Knotenblechs & $t$ & $12$ & mm & Vorgabe \\
+Dicke der Kehlnaht, auf jeder Seite des Blechs & $a$ & $5$ & mm & Vorgabe \\
+Dicke der Kehlnähte am Rohr & $a_R$ & $3$ & mm & Vorgabe \\
+Winkel zwischen Stab und Naht & $\alpha$ & $90$ & ° & Vorgabe \\
+Breite des Blechs an seinem Ende, quer zum Stab & $b_K$ & $180$ & mm & Vorgabe \\
+Von der Systemlinie zur Mitte der Naht, längs der Naht & $e_N$ & $0$ & mm & Vorgabe \\
+Zugfestigkeit des Schweissguts & $f_{uE}$ & $510$ & N/mm² & Vorgabe \\
+Von der Naht zum Ende des Stabs, auf der Systemlinie & $g$ & $20$ & mm & Vorgabe \\
+Länge der Naht & $l_K$ & $240$ & mm & Vorgabe \\
+Länge jeder der vier Nähte am Rohr & $l_S$ & $160$ & mm & Vorgabe \\
+Erfüllungsgrad Spannung im Blech – Mit Wind & $\alpha_{sig,\text{Mit Wind}}$ & $0.00$ &  & berechnet \\
+Erfüllungsgrad Kehlnaht – Mit Wind & $\alpha_{Fw,\text{Mit Wind}}$ & $3.92$ &  & berechnet \\
+Erfüllungsgrad Rohr am Schlitz – Mit Wind & $\alpha_{NR,\text{Mit Wind}}$ & $3.91$ &  & berechnet \\
+Erfüllungsgrad Nähte am Rohr – Mit Wind & $\alpha_{FwR,\text{Mit Wind}}$ & $3.13$ &  & berechnet \\
+Breite des Schlitzes im Rohr & $s_R$ & $14$ & mm & Vorgabe \\
+Dicke des Knotenblechs & $t$ & $12$ & mm & Vorgabe \\
+Dicke der Kehlnaht, auf jeder Seite des Blechs & $a$ & $5$ & mm & Vorgabe \\
+Dicke der Kehlnähte am Rohr & $a_R$ & $3$ & mm & Vorgabe \\
+Winkel zwischen Stab und Naht & $\alpha$ & $45$ & ° & Vorgabe \\
+Breite des Blechs an seinem Ende, quer zum Stab & $b_K$ & $180$ & mm & Vorgabe \\
+Von der Systemlinie zur Mitte der Naht, längs der Naht & $e_N$ & $0$ & mm & Vorgabe \\
+Zugfestigkeit des Schweissguts & $f_{uE}$ & $510$ & N/mm² & Vorgabe \\
+Von der Naht zum Ende des Stabs, auf der Systemlinie & $g$ & $80$ & mm & Vorgabe \\
+Länge der Naht & $l_K$ & $340$ & mm & Vorgabe \\
+Länge jeder der vier Nähte am Rohr & $l_S$ & $80$ & mm & Vorgabe \\
+Erfüllungsgrad Spannung im Blech – Volle Last & $\alpha_{sig,\text{Volle Last}}$ & $2.16$ &  & berechnet \\
+Erfüllungsgrad Block im Knotenblech – Volle Last & $\alpha_{bl,\text{Volle Last}}$ & $2.52$ &  & berechnet \\
+Erfüllungsgrad Kehlnaht – Volle Last & $\alpha_{Fw,\text{Volle Last}}$ & $2.77$ &  & berechnet \\
+Erfüllungsgrad Rohr am Schlitz – Volle Last & $\alpha_{NR,\text{Volle Last}}$ & $0.00$ &  & berechnet \\
+Erfüllungsgrad Nähte am Rohr – Volle Last & $\alpha_{FwR,\text{Volle Last}}$ & $0.78$ &  & berechnet \\
+Breite des Schlitzes im Rohr & $s_R$ & $14$ & mm & Vorgabe \\
+Dicke des Knotenblechs & $t$ & $12$ & mm & Vorgabe \\
 Randabstand im Winkel oben und unten & $e_1$ & $40$ & mm & Vorgabe \\
 Spalt zwischen dem Träger und dem tragenden Bauteil & $g$ & $10$ & mm & Vorgabe \\
 Tiefe der Ausklinkung oben, ab der Oberkante des Trägers & $h_o$ & $40$ & mm & Vorgabe \\

@@ -1,5 +1,5 @@
 ---
-erzeugt: cfc450f3ba16
+erzeugt: b57cbaa08285
 art: modul
 tags: [modul]
 ---
@@ -42,7 +42,8 @@ genagelten Lochbleche ([[opencivil.projekt.beispiele_verbindung#_lochbleche|_loc
 ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]), die eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]), die
 Träger auf Beton ([[opencivil.projekt.beispiele_verbindung#_stahlauflager|_stahlauflager]]), die Konsolen ([[opencivil.projekt.beispiele_verbindung#_konsolen|_konsolen]]), die
 ausgeklinkten Auflager ([[opencivil.projekt.beispiele_verbindung#_betonauflager|_betonauflager]]), die Ankerplatten ([[opencivil.projekt.beispiele_verbindung#_ankerplatten|_ankerplatten]]), die
-Köcher ([[opencivil.projekt.beispiele_verbindung#_koecher|_koecher]]) und die Stahlknoten ([[opencivil.projekt.beispiele_verbindung#_stahlknoten|_stahlknoten]]).
+Köcher ([[opencivil.projekt.beispiele_verbindung#_koecher|_koecher]]), die Stahlknoten ([[opencivil.projekt.beispiele_verbindung#_stahlknoten|_stahlknoten]]) und die geschlitzten Rohre
+([[opencivil.projekt.beispiele_verbindung#_rohre|_rohre]]).
 
 ### _stirnplatten
 
@@ -342,6 +343,16 @@ Eine Stütze, die weitergeht: links und rechts derselbe biegesteife Träger, vor
 hinten derselbe an einer Stirnplatte, mit denselben Schrauben, und darunter vorn eine
 Strebe. Eine, die am Knoten endet, mit einem Träger und einer Strebe. Eine zu dünne. Einer, in dem
 sich zwei überdecken, und einer, dem ein Anschluss fehlt.
+
+### _rohre
+
+```python
+def _rohre(p: Projekt) -> None
+```
+
+Ein Rundrohr mit langen Nähten: am Schlitz trägt es voll; mit kürzeren nicht mehr. Ein Rechteckrohr
+mit der kürzeren Seite am Blech. Eines unter Druck: das Knicken des Blechs bleibt offen. Eines mit zu
+kurzen Nähten, das auch am Schlitz keinen Nachweis hat. Eines, das der Naht des Blechs zu nah kommt.
 
 
 ## Braucht

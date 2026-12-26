@@ -51,7 +51,7 @@ eine Stützmauer ihren Grundbruch und eine Setzung: sie stehen in deren Apps, nu
 
 Eine Verbindung hat ihre Kombinationen von Hand, unter kombinationen, und dazu die aus einem \
 Balkensystem: von_stabenden nennt das System und die Stäbe, an deren Anfang (anfaenge) oder Ende \
-(enden) sie sitzt. Ihre Masse stehen unter dem Namen ihrer art; ein Stab an einem Knotenblech \
+(enden) sie sitzt. Ihre Masse stehen unter dem Namen ihrer art; ein Stab oder ein Rohr an einem Knotenblech \
 trägt nur N. Was eine Verbindung nicht prüft, sagt ihre Herleitung unter «Nicht geprüft»; \
 ein Nachweis, für den die Norm keine Formel gibt, ist nicht erfüllt, sondern offen, mit seinem \
 Grund. Ein stahlknoten fasst Verbindungen an derselben Stütze zusammen: seine anschluesse nennen \

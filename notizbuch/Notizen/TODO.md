@@ -261,8 +261,8 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
 
 - [ ] **Komplexere Stahlknoten, ohne finite Elemente** (Benutzer, 2026-12-25: «Mache
       alles, was ohne FEM möglich ist»). Die erste Stufe steht: mehrere Anschlüsse an
-      einer Stütze. Es fehlen mehr Bauteile – Rohre mit Schlitz und Knotenblech,
-      Rippen, die Fussplatte mit Streben – und der freie Baukasten aus Stäben, Blechen,
+      einer Stütze. Dazu das geschlitzte Rohr am
+      Knotenblech. Es fehlen Rippen und die Fussplatte mit Streben – und der freie Baukasten aus Stäben, Blechen,
       Schnitten, Nähten und Schrauben. Nachgewiesen wird nur, wo der Weg der Kraft
       eindeutig ist; sonst steht «nicht geprüft».
 
