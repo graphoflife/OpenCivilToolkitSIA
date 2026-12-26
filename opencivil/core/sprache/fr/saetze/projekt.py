@@ -3029,4 +3029,64 @@ SAETZE: Dict[str, str] = {
             "Un L 120 × 80 × 10, le côté le plus court contre [Blech:le], 80 kN de compression. Il"
             " n’est que d’un côté et fléchit [Blech:le] hors de son plan : l’app ne calcule alors "
             "pas si elle flambe."),
+    "Andere Stütze als am Knoten": "Autre [Stütze:sg] qu’au [Knoten:sg]",
+    "Blech in der Fussplatte": "[Blech:Sg] dans [Fussplatte:le]",
+    "Fuss mit Strebe": "Pied avec diagonale",
+    "Fuss mit zwei Streben": "Pied avec deux diagonales",
+    "Fuss unter einem leeren Knoten": "Pied sous [Knoten:un] vide",
+    "Gelenkiger Fuss mit Streben": "Pied articulé avec diagonales",
+    "Knoten ohne Anschluss": "[Knoten:Sg] sans raccord",
+    "Strebe des Verbands": "Diagonale du contreventement",
+    "Strebe links am Fuss": "Diagonale à gauche du pied",
+    "Strebe rechts am Fuss": "Diagonale à droite du pied",
+    "Stütze über dem Fuss": "[Stütze:Sg] au-dessus du pied",
+    "Zwei Streben über dem Fuss": "Deux diagonales au-dessus du pied",
+    (
+        "in «{kombination}» bleibt am Fuss ein Moment von {wert} kNm – das nimmt nur der "
+        "eingespannte Stützenfuss auf"):
+        (
+            "dans « {kombination} », il reste au pied [Moment:un] de {wert} kNm – seul "
+            "[Stützenfuss:le] encastré le reprend"),
+    (
+        "in «{kombination}» bleibt am Fuss {groesse} = {wert} {einheit} – dieser Fuss nimmt das "
+        "nicht auf"):
+        (
+            "dans « {kombination} », il reste au pied {groesse} = {wert} {einheit} – ce pied ne le"
+            " reprend pas"),
+    (
+        "«{name}» reicht in die Fussplatte: ihre Unterkante muss bei z = {ab:.0f} mm oder tiefer "
+        "liegen"):
+        (
+            "« {name} » pénètre dans [Fussplatte:le] : sa face inférieure doit se trouver à z = "
+            "{ab:.0f} mm ou plus bas"),
+    "Aus dem Stahlknoten": "Depuis [Knoten:le] en acier",
+    "Den gewählten Stahlknoten gibt es nicht mehr – einen anderen wählen.":
+        "[Knoten:Le] en acier choisi n’existe plus – en choisir un autre.",
+    "Der Stahlknoten «{name}» rechnet noch nicht – warum, steht bei ihm.":
+        "[Knoten:Le] en acier « {name} » ne se calcule pas encore – la raison y est indiquée.",
+    (
+        "Massgebend von {n} Kombinationen aus dem Stahlknoten: gerechnet sind alle, hergeleitet "
+        "ist nur diese."):
+        (
+            "Déterminante parmi {n} combinaisons issues [Knoten:du] en acier : toutes sont "
+            "calculées, seule celle-ci est détaillée."),
+    (
+        "der Stahlknoten «{name}» rechnet mit einem anderen Stahl der Stütze als der Fuss – "
+        "denselben wählen"):
+        (
+            "[Knoten:le] en acier « {name} » calcule avec un autre acier [Stütze:du] que le pied –"
+            " choisir le même"),
+    (
+        "der Stahlknoten «{name}» rechnet mit einer Stütze {dort}, der Fuss mit einer {hier} – "
+        "dieselbe wählen"):
+        (
+            "[Knoten:le] en acier « {name} » calcule avec [Stütze:un] {dort}, le pied avec {hier} "
+            "– choisir la même"),
+    (
+        "die Kräfte kommen aus dem Stahlknoten und aus dem Balkensystem – eines davon abwählen, "
+        "sonst zählen sie doppelt"):
+        (
+            "les forces viennent [Knoten:du] en acier et [Balkensystem:du] – désélectionner l’un "
+            "des deux, sinon elles comptent double"),
+    "«{name}» ist kein Stahlknoten": "« {name} » n’est pas [Knoten:un] en acier",
 }

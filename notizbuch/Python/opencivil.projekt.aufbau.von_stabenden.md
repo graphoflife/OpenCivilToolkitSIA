@@ -1,5 +1,5 @@
 ---
-erzeugt: d5273db97b27
+erzeugt: 745bafe5edb2
 art: modul
 tags: [modul]
 ---
@@ -44,6 +44,7 @@ class VonStabenden
 
 Was eine Verbindung aus ihrem Balkensystem nahm – oder warum nichts.
 
+- `quelle: ClassVar[str] = 'aus_system'` – Unter welchem Namen die Seite es liest.
 - `system: str` – Sein Name; leer, wenn es das System nicht mehr gibt.
 - `nimmt: Tuple[str, ...]` – Ob die Verbindung ein Moment nimmt.
 - `kraefte: List[Tuple[str, Endkraefte]] = field(default_factory=list)` – Je Kombination und Ende die Kräfte, mit ihrem Namen – eindeutig in der Verbindung.
@@ -110,6 +111,14 @@ def _querkraft(eintrag: VerbindungEintrag, querschnitt: Any) -> str
 
 Welche Querkraft eines Stabs mit diesem Querschnitt die Verbindung nimmt – siehe Dateikopf.
 
+### querkraft_der
+
+```python
+def querkraft_der(eintrag: VerbindungEintrag) -> str
+```
+
+Welche Querkraft die Verbindung nimmt, wo z in ihrem Steg liegt.
+
 ### _alles_getragen
 
 ```python
@@ -129,7 +138,7 @@ Je Stab ein Satz, der im System ein anderes Stahlprofil hat als hier.
 
 ## Konstanten
 
-- `_EINHEIT = {'V_y': 'kN', 'V_z': 'kN', 'T': 'kNm', 'M_y': 'kNm', 'M_z': 'kNm'}` – Wie eine Schnittgrösse in der Meldung heisst: ihr Zeichen und ihre Einheit.
+- `EINHEIT = {'V_y': 'kN', 'V_z': 'kN', 'T': 'kNm', 'M_y': 'kNm', 'M_z': 'kNm'}` – Wie eine Schnittgrösse in der Meldung heisst: ihr Zeichen und ihre Einheit.
 
 ## Braucht
 
@@ -150,3 +159,4 @@ Je Stab ein Satz, der im System ein anderes Stahlprofil hat als hier.
 
 - [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.projekt.aufbau.verbindung]]
+- [[opencivil.projekt.aufbau.vom_knoten]]

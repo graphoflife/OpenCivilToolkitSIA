@@ -1244,6 +1244,9 @@ sind der Druck unter der Fläche, die wirklich drückt – das Bild zeigt sie �
 die Querkraft und die Kehlnähte an Stütze und Knagge. Zug braucht Anker: dafür
 gibt es den eingespannten Stützenfuss.
 
+Beide nehmen ihre Kräfte auf Wunsch vom Stahlknoten über ihnen, etwa mit den Streben
+eines Verbands: was unter ihm in der Stütze bleibt, kommt an der Fussplatte an.
+
 Der eingespannte Stützenfuss nimmt auch ein Moment um die starke Achse und Zug
 auf: ein Flansch drückt auf den Beton, auf der anderen Seite ziehen Anker. Sie
 sind gerippte Stäbe mit Gewinde, die mit der Bewehrung des Fundaments

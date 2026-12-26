@@ -1,5 +1,5 @@
 ---
-erzeugt: 53d783804cca
+erzeugt: a22af41aae24
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -10,7 +10,7 @@ normstelle: "nach Vorgabe"
 *In der Herleitung: «Druck unter dem stärker belasteten Flansch»*
 
 $$
-C_{Ed} = \frac{N_{Ed}}{2} + \frac{M_{ges}}{2 \cdot z_c}
+C_{Ed} = \frac{N_{Ed}}{2} + \frac{M_{Ed}}{2 \cdot z_c}
 $$
 
 ## Grössen
@@ -18,15 +18,15 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $N_{Ed}$ | – | kN | Zwischenwert |
-| $M_{ges}$ | – | kNm | [[Moment unter einer Fussplatte mit Knagge]] |
+| $M_{Ed}$ | – | kNm | Zwischenwert |
 | $z_c$ | – | mm | Zwischenwert |
 
 ## Beispiel
 
-Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
+Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-C_{Ed} = \frac{N_{Ed}}{2} + \frac{M_{ges}}{2 \cdot z_c} = \frac{700\,\mathrm{kN}}{2} + \frac{27.8\,\mathrm{kNm}}{2 \cdot 93.1\,\mathrm{mm}} = 499.3\,\mathrm{kN}
+C_{Ed} = \frac{N_{Ed}}{2} + \frac{M_{Ed}}{2 \cdot z_c} = \frac{357.6\,\mathrm{kN}}{2} + \frac{4.24\,\mathrm{kNm}}{2 \cdot 92.5\,\mathrm{mm}} = 201.7\,\mathrm{kN}
 $$
 
 ## Im Code

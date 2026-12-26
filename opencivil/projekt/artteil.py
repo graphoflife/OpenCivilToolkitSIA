@@ -65,8 +65,11 @@ class Artteil(Beschreibung):
         """Was am ganzen Eintrag nur für diese Art gilt -- ohne eigene Regel nichts."""
         return iter(())
 
+    vom_knoten = None
+    """Der Stahlknoten, dessen Kräfte sie nimmt -- nur an einem Stützenfuss ein Teil."""
+
     def bezuege(self) -> List[str]:
-        """Die anderen Verbindungen, auf die ihre Masse zeigen -- nur bei einem Knoten."""
+        """Die anderen Verbindungen, auf die ihre Masse zeigen -- ein Knoten oder ein Fuss unter ihm."""
         return []
 
     def laengs_des_stegs(self) -> bool:

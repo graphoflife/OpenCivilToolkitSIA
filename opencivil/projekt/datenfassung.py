@@ -748,6 +748,14 @@ def rohranschluss(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def fuss_unter_dem_knoten(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zum Stuetzenfuss, der seine Kraefte von einem Stahlknoten nimmt
+    (2026-12-26): er hat einen Teil mehr, der einer alten Datei fehlt.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -798,6 +806,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(koecher),
     Uebergang(stahlknoten),
     Uebergang(rohranschluss),
+    Uebergang(fuss_unter_dem_knoten),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

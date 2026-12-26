@@ -2997,4 +2997,64 @@ SAETZE: Dict[str, str] = {
             "Un L 120 × 80 × 10, il lato più corto contro [Blech:il], 80 kN di compressione. Sta "
             "su un solo lato e inflette [Blech:il] fuori dalla sua giacitura: l’app allora non "
             "calcola se si instabilizza."),
+    "Andere Stütze als am Knoten": "[Stütze:Sg] diverso da quello [Knoten:del]",
+    "Blech in der Fussplatte": "[Blech:Sg] [Fussplatte:nel]",
+    "Fuss mit Strebe": "Piede con diagonale",
+    "Fuss mit zwei Streben": "Piede con due diagonali",
+    "Fuss unter einem leeren Knoten": "Piede sotto [Knoten:un] vuoto",
+    "Gelenkiger Fuss mit Streben": "Piede articolato con diagonali",
+    "Knoten ohne Anschluss": "[Knoten:Sg] senza attacco",
+    "Strebe des Verbands": "Diagonale del controvento",
+    "Strebe links am Fuss": "Diagonale a sinistra del piede",
+    "Strebe rechts am Fuss": "Diagonale a destra del piede",
+    "Stütze über dem Fuss": "[Stütze:Sg] sopra il piede",
+    "Zwei Streben über dem Fuss": "Due diagonali sopra il piede",
+    (
+        "in «{kombination}» bleibt am Fuss ein Moment von {wert} kNm – das nimmt nur der "
+        "eingespannte Stützenfuss auf"):
+        (
+            "in «{kombination}» resta al piede [Moment:un] di {wert} kNm – lo assorbe solo "
+            "[Stützenfuss:il] incastrato"),
+    (
+        "in «{kombination}» bleibt am Fuss {groesse} = {wert} {einheit} – dieser Fuss nimmt das "
+        "nicht auf"):
+        (
+            "in «{kombination}» resta al piede {groesse} = {wert} {einheit} – questo piede non lo "
+            "assorbe"),
+    (
+        "«{name}» reicht in die Fussplatte: ihre Unterkante muss bei z = {ab:.0f} mm oder tiefer "
+        "liegen"):
+        (
+            "«{name}» entra [Fussplatte:nel]: la sua faccia inferiore deve trovarsi a z = {ab:.0f}"
+            " mm o più in basso"),
+    "Aus dem Stahlknoten": "[Knoten:Dal] in acciaio",
+    "Den gewählten Stahlknoten gibt es nicht mehr – einen anderen wählen.":
+        "[Knoten:Il] in acciaio scelto non esiste più – sceglierne un altro.",
+    "Der Stahlknoten «{name}» rechnet noch nicht – warum, steht bei ihm.":
+        "[Knoten:Il] in acciaio «{name}» non si calcola ancora – il motivo vi è indicato.",
+    (
+        "Massgebend von {n} Kombinationen aus dem Stahlknoten: gerechnet sind alle, hergeleitet "
+        "ist nur diese."):
+        (
+            "Determinante tra {n} combinazioni [Knoten:dal] in acciaio: sono calcolate tutte, solo"
+            " questa è sviluppata."),
+    (
+        "der Stahlknoten «{name}» rechnet mit einem anderen Stahl der Stütze als der Fuss – "
+        "denselben wählen"):
+        (
+            "[Knoten:il] in acciaio «{name}» calcola con un acciaio [Stütze:del] diverso da quello"
+            " del piede – scegliere lo stesso"),
+    (
+        "der Stahlknoten «{name}» rechnet mit einer Stütze {dort}, der Fuss mit einer {hier} – "
+        "dieselbe wählen"):
+        (
+            "[Knoten:il] in acciaio «{name}» calcola con [Stütze:un] {dort}, il piede con {hier} –"
+            " scegliere lo stesso"),
+    (
+        "die Kräfte kommen aus dem Stahlknoten und aus dem Balkensystem – eines davon abwählen, "
+        "sonst zählen sie doppelt"):
+        (
+            "le forze vengono [Knoten:dal] in acciaio e [Balkensystem:dal] – deselezionarne uno, "
+            "altrimenti contano doppio"),
+    "«{name}» ist kein Stahlknoten": "«{name}» non è [Knoten:un] in acciaio",
 }

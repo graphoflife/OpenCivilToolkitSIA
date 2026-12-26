@@ -1,5 +1,5 @@
 ---
-erzeugt: eee212b7faa9
+erzeugt: 2f2bdd1ceebb
 art: modul
 tags: [modul]
 ---
@@ -28,6 +28,7 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.einspannung]] – woraus ein eingespannter Stützenfuss für seine Nachweise besteht.
 - [[opencivil.verbindungen.fuge]] – woraus eine Fuge zwischen zwei Betonen für ihre Nachweise besteht.
 - [[opencivil.verbindungen.fuss]] – woraus der Fuss einer Stahlstütze auf Beton für seine Nachweise besteht.
+- [[opencivil.verbindungen.fusskraefte]] – was von einem Stahlknoten in den Stützenfuss darunter geht.
 - [[opencivil.verbindungen.gruppe]] – ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.
 - [[opencivil.verbindungen.hilfe]] – die Hilfe je Kapitel der Maske einer Verbindung.
 - [[opencivil.verbindungen.holzfuss]] – woraus ein Holz auf Beton für seine Nachweise besteht.

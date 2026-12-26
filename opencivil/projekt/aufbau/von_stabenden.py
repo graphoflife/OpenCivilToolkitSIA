@@ -26,7 +26,7 @@ stimmt (Plan vom 2026-12-22).
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import Any, FrozenSet, List, Optional, Sequence, Tuple
+from typing import Any, ClassVar, FrozenSet, List, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import fest
 from opencivil.core.nachweis import Sammlung
@@ -50,6 +50,9 @@ from opencivil.projekt.aufbau.systemkombinationen import (
 @dataclass
 class VonStabenden:
     """Was eine Verbindung aus ihrem Balkensystem nahm -- oder warum nichts."""
+
+    quelle: ClassVar[str] = "aus_system"
+    """Unter welchem Namen die Seite es liest."""
 
     system: str
     """Sein Name; leer, wenn es das System nicht mehr gibt."""
@@ -135,15 +138,19 @@ def _ohne(von: VonStabenden, grund: str) -> VonStabenden:
 
 def _querkraft(eintrag: VerbindungEintrag, querschnitt: Any) -> str:
     """Welche Querkraft eines Stabs mit diesem Querschnitt die Verbindung nimmt -- siehe Dateikopf."""
-    laengs = eintrag.artteil.laengs_des_stegs()
     if hasattr(querschnitt, "achse"):  # in der Ebene
         achse = querschnitt.biegeachse
-        return "V_z" if achse is None or laengs is (achse is Profilachse.Y) else "V_y"
-    return "V_z" if laengs else "V_y"
+        return "V_z" if achse is None or eintrag.artteil.laengs_des_stegs() is (achse is Profilachse.Y) else "V_y"
+    return querkraft_der(eintrag)
+
+
+def querkraft_der(eintrag: VerbindungEintrag) -> str:
+    """Welche Querkraft die Verbindung nimmt, wo z in ihrem Steg liegt."""
+    return "V_z" if eintrag.artteil.laengs_des_stegs() else "V_y"
 
 
 #: Wie eine Schnittgrösse in der Meldung heisst: ihr Zeichen und ihre Einheit.
-_EINHEIT = {"V_y": "kN", "V_z": "kN", "T": "kNm", "M_y": "kNm", "M_z": "kNm"}
+EINHEIT = {"V_y": "kN", "V_z": "kN", "T": "kNm", "M_y": "kNm", "M_z": "kNm"}
 
 
 def _alles_getragen(kraefte: List[Endkraefte], nimmt: Sequence[str], wo: str) -> None:
@@ -156,7 +163,7 @@ def _alles_getragen(kraefte: List[Endkraefte], nimmt: Sequence[str], wo: str) ->
         T("in «{kombination}» wirkt {groesse} = {wert} {einheit} ({ende}) – diese Verbindung nimmt "
           "das nicht auf. Im Balkensystem dort ein Gelenk setzen oder eine andere Verbindung "
           "wählen", ende=k.ende.name, kombination=k.kombination, groesse=groesse,
-          wert=fest(k.werte[groesse] / 1e3, 2), einheit=_EINHEIT[groesse]), wo=wo, falsch=True)
+          wert=fest(k.werte[groesse] / 1e3, 2), einheit=EINHEIT[groesse]), wo=wo, falsch=True)
 
 
 def _andere_profile(eintrag: VerbindungEintrag, staebe: dict) -> List[str]:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3077a5625468
+erzeugt: ca2baf027694
 art: modul
 tags: [modul]
 ---
@@ -42,14 +42,14 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]
 
 Was die Zeichnung einer Verbindung braucht.
 
-### _aus_system
+### _von_aussen
 
 ```python
-def _aus_system(teil: Any) -> Optional[Dict[str, Any]]
+def _von_aussen(teil: Any) -> Dict[str, Any]
 ```
 
-Was die Kachel «Aus dem Balkensystem» zeigt – `None` ohne System: zu
-welcher Wahl es gehört (nach einer anderen gilt es nicht mehr), die grauen
+Was die Kachel «Aus dem Balkensystem» oder «Aus dem Stahlknoten» zeigt – leer ohne
+beides: zu welcher Wahl es gehört (nach einer anderen gilt es nicht mehr), die grauen
 Sätze, wie viele Kombinationen gerechnet sind, und die äussersten in kN und kNm.
 
 ### _legende

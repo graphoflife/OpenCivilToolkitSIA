@@ -1,5 +1,5 @@
 ---
-erzeugt: bbe6074ef8cd
+erzeugt: 3c8158fcaf09
 art: modul
 tags: [modul]
 ---
@@ -214,4 +214,5 @@ Die aeussersten Stellen einer Art – und wie viele darueber hinaus gerechnet si
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.stabwerk.stabende]]
 - [[opencivil.stabwerk.umhuellende]]
+- [[opencivil.verbindungen.fusskraefte]]
 - [[opencivil.web.zeichendaten]]

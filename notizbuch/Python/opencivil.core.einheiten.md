@@ -1,5 +1,5 @@
 ---
-erzeugt: b1e1dbb40181
+erzeugt: 2391a3decf8d
 art: modul
 tags: [modul]
 ---
@@ -596,6 +596,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.platte]]
 - [[opencivil.projekt.aufbau.stahlknoten]]
+- [[opencivil.projekt.aufbau.vom_knoten]]
 - [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.aus_schnee_wind]]
 - [[opencivil.projekt.balkensystem]]

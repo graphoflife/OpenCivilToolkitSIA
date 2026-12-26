@@ -1,5 +1,5 @@
 ---
-erzeugt: 4104ba4e3360
+erzeugt: 1873f96d5fbd
 art: modul
 tags: [modul]
 ---
@@ -159,6 +159,30 @@ nichts: die Kräfte stehen fest, bevor die Verbindung gebaut wird.
 def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ```
 
+#### Stabendenherleitung.ohne_kombination
+
+```python
+def ohne_kombination(self) -> str
+```
+
+Der Satz, wenn nichts kommt.
+
+#### Stabendenherleitung.woher
+
+```python
+def woher(self, p: Protokoll) -> None
+```
+
+Aus welchem System, und was daraus genommen ist.
+
+#### Stabendenherleitung.annahmen
+
+```python
+def annahmen(self, p: Protokoll) -> None
+```
+
+Was dabei gilt.
+
 #### Stabendenherleitung._tabelle
 
 ```python
@@ -188,3 +212,4 @@ Die äussersten – und wie viele darüber hinaus gerechnet sind.
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.von_stabenden]]
+- [[opencivil.verbindungen.fusskraefte]]

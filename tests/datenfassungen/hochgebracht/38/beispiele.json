@@ -1,5 +1,5 @@
 {
-  "datenfassung": 48,
+  "datenfassung": 49,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -3098,6 +3098,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -3118,6 +3122,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -3773,6 +3781,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -3793,6 +3805,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -4448,6 +4464,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -4468,6 +4488,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -5123,6 +5147,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -5143,6 +5171,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -5798,6 +5830,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -5818,6 +5854,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -6468,6 +6508,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -6488,6 +6532,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -7143,6 +7191,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -7163,6 +7215,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -7818,6 +7874,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -7838,6 +7898,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -8493,6 +8557,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -8513,6 +8581,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -9168,6 +9240,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -9188,6 +9264,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -9843,6 +9923,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -9863,6 +9947,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -10518,6 +10606,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -10538,6 +10630,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -11193,6 +11289,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -11213,6 +11313,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -11868,6 +11972,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -11888,6 +11996,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -12543,6 +12655,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -12563,6 +12679,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -13218,6 +13338,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -13238,6 +13362,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -13893,6 +14021,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -13913,6 +14045,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -14576,6 +14712,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -14596,6 +14736,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -15251,6 +15395,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -15271,6 +15419,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -15926,6 +16078,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -15946,6 +16102,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -16609,6 +16769,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -16629,6 +16793,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -17284,6 +17452,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -17304,6 +17476,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -29227,6 +29403,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -29247,6 +29427,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -29910,6 +30094,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -29930,6 +30118,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -30585,6 +30777,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -30605,6 +30801,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -31260,6 +31460,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -31280,6 +31484,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -31935,6 +32143,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -31955,6 +32167,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -32610,6 +32826,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -32630,6 +32850,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -33293,6 +33517,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -33313,6 +33541,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -33976,6 +34208,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -33996,6 +34232,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -34651,6 +34891,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -34671,6 +34915,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -35326,6 +35574,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -35346,6 +35598,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -36001,6 +36257,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -36021,6 +36281,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -36676,6 +36940,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -36696,6 +36964,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -37351,6 +37623,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -37371,6 +37647,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -38034,6 +38314,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -38054,6 +38338,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -38709,6 +38997,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -38729,6 +39021,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -39384,6 +39680,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -39404,6 +39704,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -40067,6 +40371,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -40087,6 +40395,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -40742,6 +41054,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -40762,6 +41078,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -41417,6 +41737,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -41437,6 +41761,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -42092,6 +42420,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -42112,6 +42444,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -42767,6 +43103,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -42787,6 +43127,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -43458,6 +43802,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -43478,6 +43826,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -44141,6 +44493,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -44161,6 +44517,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -44816,6 +45176,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -44836,6 +45200,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -45491,6 +45859,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -45511,6 +45883,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -46182,6 +46558,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -46202,6 +46582,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -46857,6 +47241,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -46877,6 +47265,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -47532,6 +47924,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -47552,6 +47948,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -48207,6 +48607,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -48227,6 +48631,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -48882,6 +49290,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -48902,6 +49314,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -49557,6 +49973,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -49577,6 +49997,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -50232,6 +50656,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -50252,6 +50680,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -50907,6 +51339,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -50927,6 +51363,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -51590,6 +52030,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -51610,6 +52054,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -52265,6 +52713,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -52285,6 +52737,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -52940,6 +53396,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -52960,6 +53420,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -53615,6 +54079,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -53635,6 +54103,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -54290,6 +54762,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -54310,6 +54786,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -54965,6 +55445,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -54985,6 +55469,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -55640,6 +56128,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -55660,6 +56152,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -56315,6 +56811,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -56335,6 +56835,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -56990,6 +57494,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -57010,6 +57518,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -57665,6 +58177,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -57685,6 +58201,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -58340,6 +58860,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -58360,6 +58884,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -59015,6 +59543,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -59035,6 +59567,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -59690,6 +60226,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -59710,6 +60250,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -60373,6 +60917,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -60393,6 +60941,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -61048,6 +61600,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -61068,6 +61624,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -61723,6 +62283,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -61743,6 +62307,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -62398,6 +62966,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -62418,6 +62990,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -63073,6 +63649,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -63093,6 +63673,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -63764,6 +64348,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -63784,6 +64372,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -64439,6 +65031,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -64459,6 +65055,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -65114,6 +65714,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -65134,6 +65738,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -65797,6 +66405,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -65817,6 +66429,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -66480,6 +67096,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -66500,6 +67120,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -67155,6 +67779,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -67175,6 +67803,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -67830,6 +68462,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -67850,6 +68486,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -68505,6 +69145,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -68525,6 +69169,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -69180,6 +69828,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -69200,6 +69852,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -69855,6 +70511,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -69875,6 +70535,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -70530,6 +71194,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -70550,6 +71218,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -71205,6 +71877,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -71225,6 +71901,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -71888,6 +72568,10 @@
             "knagge": "HEB 120",
             "l_K": 170.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "kontakt",
             "richtung": "flansch"
           },
@@ -71908,6 +72592,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -72563,6 +73251,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -72583,6 +73275,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -73238,6 +73934,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -73258,6 +73958,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -73913,6 +74617,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -73933,6 +74641,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -74588,6 +75300,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -74608,6 +75324,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "produkt",
             "groesse": "M24",
             "klasse": "8.8",
@@ -75279,6 +75999,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -75299,6 +76023,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "kopf",
             "groesse": "M20",
             "klasse": "8.8",
@@ -75954,6 +76682,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -75974,6 +76706,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -76629,6 +77365,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -76649,6 +77389,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -77304,6 +78048,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -77324,6 +78072,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -77987,6 +78739,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -78007,6 +78763,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -78662,6 +79422,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -78682,6 +79446,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -79337,6 +80105,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -79357,6 +80129,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -80012,6 +80788,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -80032,6 +80812,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -80695,6 +81479,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -80715,6 +81503,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -81378,6 +82170,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -81398,6 +82194,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -82061,6 +82861,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -82081,6 +82885,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -82752,6 +83560,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -82772,6 +83584,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",
@@ -83427,6 +84243,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "druckweg": "naht",
             "richtung": "steg"
           },
@@ -83447,6 +84267,10 @@
             "knagge": "HEB 100",
             "l_K": 130.0,
             "a_K": 5.0,
+            "vom_knoten": {
+              "knoten": "",
+              "z": -500.0
+            },
             "verankerung": "stoss",
             "groesse": "M20",
             "klasse": "8.8",

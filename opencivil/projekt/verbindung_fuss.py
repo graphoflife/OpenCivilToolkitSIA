@@ -11,13 +11,13 @@ Datenklassen (:class:`~opencivil.projekt.artteil.Artteil`): was beide haben
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Dict, Iterator, Tuple
+from typing import TYPE_CHECKING, Any, Dict, Iterator, List, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, KN, MM, N_PRO_MM2
 from opencivil.core.sprache import T
 from opencivil.projekt.artteil import Artteil, nur_i_profile
 from opencivil.projekt.eintraege import Beschreibung
-from opencivil.projekt.felder import bereich
+from opencivil.projekt.felder import bereich, teil
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.stahlprofile.tabelle import profil
 from opencivil.verbindungen.arten import (
@@ -29,6 +29,17 @@ from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Schraubeng
 
 if TYPE_CHECKING:
     from opencivil.projekt.verbindung import VerbindungEintrag
+
+
+@dataclass
+class VomKnotenEintrag(Beschreibung):
+    """Der Stahlknoten über einem Stützenfuss -- ohne ihn nur die Kombinationen von Hand und aus einem System."""
+
+    knoten: str = ""
+    """Die Kennung einer Verbindung der Art «Stahlknoten»; leer: keiner."""
+
+    z: float = bereich(-500.0, heisst=T("Höhe z"), einheit=MM)
+    """Wo die Unterkante der Fussplatte liegt, im Mass der Höhen des Knotens."""
 
 
 @dataclass
@@ -53,6 +64,7 @@ class Fussteil(Artteil):
     knagge: str = "HEB 100"
     l_K: float = bereich(130.0, heisst=T("Länge l_K"), einheit=MM, ueber=0.0)
     a_K: float = bereich(5.0, heisst=T("Kehlnaht a_K"), einheit=MM, ueber=0.0)
+    vom_knoten: VomKnotenEintrag = teil(VomKnotenEintrag, heisst=T("Aus dem Stahlknoten"))
 
     @property
     def mit_knagge(self) -> bool:
@@ -60,6 +72,9 @@ class Fussteil(Artteil):
 
     def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
         return (self,)
+
+    def bezuege(self) -> List[str]:
+        return [self.vom_knoten.knoten] if self.vom_knoten.knoten else []
 
     def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
         """Mit Profilen, die es gibt (:meth:`regeln_der_art`) -- die Knagge nur, wo sie V hält."""

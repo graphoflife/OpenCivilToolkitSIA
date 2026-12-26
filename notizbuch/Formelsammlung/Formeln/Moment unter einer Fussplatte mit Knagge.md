@@ -1,5 +1,5 @@
 ---
-erzeugt: 8bd63d92bbb3
+erzeugt: 7353df951e5f
 art: formel
 tags: [formel]
 normstelle: "nach Vorgabe"
@@ -30,7 +30,6 @@ $$
 
 ## Gebraucht von
 
-- [[Druck unter einem Flansch, wenn beide drücken]]
 - [[Zug der Anker, wenn die ganze Platte abhebt]]
 
 ## Im Code

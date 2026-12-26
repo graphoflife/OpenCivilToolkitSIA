@@ -1,5 +1,5 @@
 ---
-erzeugt: fcecb0fc210d
+erzeugt: 30021c069221
 art: modul
 tags: [modul]
 ---
@@ -736,6 +736,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.stahlknoten]]
+- [[opencivil.projekt.aufbau.vom_knoten]]
 - [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.stuetzmauer.baugrund]]
 - [[opencivil.stuetzmauer.beton]]

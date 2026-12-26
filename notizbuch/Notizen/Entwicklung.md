@@ -7,6 +7,25 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-26 · Verbindungen – der Stützenfuss mit Streben
+
+Sitzt gleich über der Fussplatte ein Verband, war bisher von Hand zu rechnen, was unten
+ankommt. Jetzt wählt man beim Stützenfuss den Stahlknoten darüber und die Höhe der
+Platte. Beispiel: eine HEB 200 mit 300 kN Druck, links zieht eine Strebe mit 50 kN,
+rechts drückt eine mit 30 kN, beide unter 45°. Am Fuss, 200 mm tiefer, kommen
+N = −285.9 kN, V = −56.6 kN und M = 5.7 kNm an, und der Fuss weist sich damit nach.
+
+- **Je Kombination des Knotens eine am Fuss,** unter demselben Namen, neben denen von
+  Hand. Dieselbe Mechanik wie die Kräfte vom Stabende eines Balkensystems.
+- **Nichts fällt weg:** bleibt dem gelenkigen Fuss ein Moment, rechnet er nicht und
+  sagt, wie gross es ist und dass der eingespannte es aufnimmt.
+- **Rot** sind eine andere Stütze oder ein anderer Stahl als im Knoten, ein Blech, das in
+  die Platte reicht, und Kräfte aus Knoten und Balkensystem zugleich. Grau ist, was
+  fehlt: ein Knoten, der noch nicht rechnet, oder einer, den es nicht mehr gibt.
+- **Datenfassung 49;** alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-26 · Verbindungen – das Knotenblech unter Druck
 
 Drückt eine Strebe auf ihr Knotenblech, kann das Blech davor ausknicken. Bisher stand

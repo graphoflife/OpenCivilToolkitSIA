@@ -465,7 +465,7 @@ class VerbindungEintrag(BauteilEintrag):
     von_stabenden: VonStabendenEintrag = teil(VonStabendenEintrag, heisst=T("Aus dem Balkensystem"))
 
     def bezuege(self) -> List[str]:
-        """Das Balkensystem, dessen Kräfte sie nimmt, und die Verbindungen, die ein Knoten zusammenfasst."""
+        """Das System und der Knoten, deren Kräfte sie nimmt, und die Verbindungen, die ein Knoten zusammenfasst."""
         return [*self.von_stabenden.bezuege(), *self.artteil.bezuege()]
 
     @property

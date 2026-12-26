@@ -56,7 +56,9 @@ trägt nur N. Was eine Verbindung nicht prüft, sagt ihre Herleitung unter «Nic
 ein Nachweis, für den die Norm keine Formel gibt, ist nicht erfüllt, sondern offen, mit seinem \
 Grund. Ein stahlknoten fasst Verbindungen an derselben Stütze zusammen: seine anschluesse nennen \
 je die Kennung einer Verbindung, ihre seite und ihre Höhe z; seine Kombinationen gelten in der \
-Stütze über ihm und finden die der Anschlüsse am gleichen Namen.
+Stütze über ihm und finden die der Anschlüsse am gleichen Namen. Ein Stützenfuss nimmt mit \
+vom_knoten, unter dem Namen seiner art, was unter einem solchen Knoten in der Stütze bleibt: knoten \
+ist seine Kennung, z die Höhe der Unterkante der Fussplatte im Mass des Knotens.
 
 In Balkensystem, Decke und Mauerwerk sagt jeder Lastfall mit einwirkung, was er ist; mit \
 automatisch = true bilden sich daraus alle Kombinationen nach SIA 260. Sie stehen nicht unter \

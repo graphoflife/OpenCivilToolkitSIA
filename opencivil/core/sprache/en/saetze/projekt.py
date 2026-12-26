@@ -3000,4 +3000,62 @@ SAETZE: Dict[str, str] = {
             "An L 120 × 80 × 10, the shorter leg against the [Blech:sg], 80 kN of compression. It "
             "lies on one side only and bends the [Blech:sg] out of plane: the app then does not "
             "compute whether it buckles."),
+    "Andere Stütze als am Knoten": "Different [Stütze:sg] than at the [Knoten:sg]",
+    "Aus dem Stahlknoten": "From the steel joint",
+    "Blech in der Fussplatte": "[Blech:Sg] inside the [Fussplatte:sg]",
+    "Den gewählten Stahlknoten gibt es nicht mehr – einen anderen wählen.":
+        "The selected steel joint no longer exists – choose another one.",
+    "Der Stahlknoten «{name}» rechnet noch nicht – warum, steht bei ihm.":
+        "The steel joint “{name}” does not calculate yet – the reason is shown there.",
+    "Fuss mit Strebe": "Base with a brace",
+    "Fuss mit zwei Streben": "Base with two braces",
+    "Fuss unter einem leeren Knoten": "Base below an empty [Knoten:sg]",
+    "Gelenkiger Fuss mit Streben": "Pinned base with braces",
+    "Knoten ohne Anschluss": "[Knoten:Sg] without attachment",
+    (
+        "Massgebend von {n} Kombinationen aus dem Stahlknoten: gerechnet sind alle, hergeleitet "
+        "ist nur diese."):
+        (
+            "Governing of {n} combinations from the steel joint: all are computed, only this one "
+            "is derived."),
+    "Strebe des Verbands": "Brace of the bracing",
+    "Strebe links am Fuss": "Brace on the left of the base",
+    "Strebe rechts am Fuss": "Brace on the right of the base",
+    "Stütze über dem Fuss": "[Stütze:Sg] above its base",
+    "Zwei Streben über dem Fuss": "Two braces above the base",
+    (
+        "der Stahlknoten «{name}» rechnet mit einem anderen Stahl der Stütze als der Fuss – "
+        "denselben wählen"):
+        (
+            "the steel joint “{name}” uses a different steel for the [Stütze:sg] than the base – "
+            "choose the same one"),
+    (
+        "der Stahlknoten «{name}» rechnet mit einer Stütze {dort}, der Fuss mit einer {hier} – "
+        "dieselbe wählen"):
+        "the steel joint “{name}” uses [Stütze:a] {dort}, the base {hier} – choose the same one",
+    (
+        "die Kräfte kommen aus dem Stahlknoten und aus dem Balkensystem – eines davon abwählen, "
+        "sonst zählen sie doppelt"):
+        (
+            "the forces come from the steel joint and from the [Balkensystem:sg] – deselect one of"
+            " them, otherwise they count twice"),
+    (
+        "in «{kombination}» bleibt am Fuss ein Moment von {wert} kNm – das nimmt nur der "
+        "eingespannte Stützenfuss auf"):
+        (
+            "in “{kombination}”, [Moment:a] of {wert} kNm remains at the base – only the fixed "
+            "[Stützenfuss:sg] takes it"),
+    (
+        "in «{kombination}» bleibt am Fuss {groesse} = {wert} {einheit} – dieser Fuss nimmt das "
+        "nicht auf"):
+        (
+            "in “{kombination}”, {groesse} = {wert} {einheit} remains at the base – this base does"
+            " not take it"),
+    "«{name}» ist kein Stahlknoten": "“{name}” is not a steel joint",
+    (
+        "«{name}» reicht in die Fussplatte: ihre Unterkante muss bei z = {ab:.0f} mm oder tiefer "
+        "liegen"):
+        (
+            "“{name}” reaches into the [Fussplatte:sg]: its underside must lie at z = {ab:.0f} mm "
+            "or lower"),
 }

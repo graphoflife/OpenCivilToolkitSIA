@@ -1,6 +1,6 @@
 # Beispiel
 
-990 Berechnungen ausgeführt, 1156 Werte bestimmt.
+1038 Berechnungen ausgeführt, 1200 Werte bestimmt.
 
 ## Herleitung
 
@@ -17494,6 +17494,1020 @@ $$
 
 Das Blech ist nicht gedrückt.
 
+### Stab an Knotenblech: Strebe des Verbands
+
+**Schrauben hintereinander**
+
+$$
+n = 3
+$$
+
+**Abstand der Schrauben längs des Stabs** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Randabstand zum Ende des Stabs** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Randabstand im Blech zu seinem Ende** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+e_K = 40\,\mathrm{mm}
+$$
+
+**Vom Rücken des Winkels zu den Schrauben**
+
+$$
+w = 45\,\mathrm{mm}
+$$
+
+**Dicke des Knotenblechs**
+
+$$
+t = 10\,\mathrm{mm}
+$$
+
+**Breite des Blechs an seinem Ende, quer zum Stab**
+
+$$
+b_K = 120\,\mathrm{mm}
+$$
+
+**Winkel zwischen Stab und Naht**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**Von der Naht zum Ende des Stabs, auf der Systemlinie**
+
+$$
+g = 60\,\mathrm{mm}
+$$
+
+**Länge der Naht**
+
+$$
+l_K = 260\,\mathrm{mm}
+$$
+
+**Von der Systemlinie zur Mitte der Naht, längs der Naht**
+
+$$
+e_N = 0\,\mathrm{mm}
+$$
+
+**Dicke der Kehlnaht, auf jeder Seite des Blechs**
+
+$$
+a = 4\,\mathrm{mm}
+$$
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+L 80 x 80 x 8 an einem Knotenblech von 10 mm, mit 3 Schrauben M20 8.8 hintereinander, einschnittig.
+
+**Vom Rücken des Winkels zu seiner Schwerachse**
+
+$$
+e_s = 22.6\,\mathrm{mm}
+$$
+
+**Abstand der Schrauben von der Schwerachse**
+
+$$
+e_r = \left|w - e_s\right| = \left|45\,\mathrm{mm} - 22.6\,\mathrm{mm}\right| = 22.4\,\mathrm{mm}
+$$
+
+**Breite, die im Knotenblech an der hintersten Schraube trägt** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  b_{eff} &= 2 \cdot \min\left(\left(n - 1\right) \cdot p_1 \cdot \tan 30^{\circ};\ c\right) \\
+  &= 2 \cdot \min\left(\left(3 - 1\right) \cdot 60\,\mathrm{mm} \cdot \tan 30^{\circ};\ 69\,\mathrm{mm}\right) \\
+  &= 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Annahme:** Die Kraft des Stabs liegt auf seiner Schwerachse. Die Schrauben sitzen daneben und tragen dazu das Moment N · e\_r.
+
+> **Annahme:** Im Knotenblech breitet sich die Kraft ab der vordersten Schraube unter 30° aus, höchstens bis zum näheren Rand; c ist der Abstand bis dorthin.
+
+> **Annahme:** An der Naht teilt sich N nach dem Winkel α: N · sin α quer zu ihr, N · cos α längs. Liegt ihre Mitte neben der Systemlinie, kommt das Moment N · sin α · e\_N dazu.
+
+#### Nicht geprüft
+
+Der Gurt oder die Stütze an der Naht.
+
+Das Knicken des Stabs.
+
+Das Knicken des Blechs unter Druck.
+
+Ob neben der Ausrundung des Winkels Platz für den Schlüssel ist.
+
+Ermüdung, Erdbeben und Brand.
+
+### Abscheren der Schrauben
+
+#### Abscheren der Schrauben – Mit Wind
+
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{60\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 20\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 11.2\,\mathrm{kN}
+$$
+
+**Kraft der am stärksten belasteten Schraube**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(20\,\mathrm{kN}\right)^{2} + \left(11.2\,\mathrm{kN}\right)^{2}} = 22.9\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Schraubenkraft gegen Scherwiderstand**
+
+$$
+F_{v,Ed} = 22.9\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fv,\text{Mit Wind}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{22.9\,\mathrm{kN}} = 4.10 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Lochleibung
+
+#### Lochleibung – Mit Wind
+
+**Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{60\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 20\,\mathrm{kN}
+$$
+
+**Anteil quer zum Stab, aus V und M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 11.2\,\mathrm{kN}
+$$
+
+**Winkel: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,x} &= 0.85 \cdot \frac{e_{1,s,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 100.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,z} &= 0.85 \cdot \frac{e_{1,s,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{35\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 88.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Winkel: beide Richtungen zusammen**
+
+$$
+\eta_s = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,s,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,s,z}}\right)^{2}} = \sqrt{\left(\frac{20\,\mathrm{kN}}{100.9\,\mathrm{kN}}\right)^{2} + \left(\frac{11.2\,\mathrm{kN}}{88.3\,\mathrm{kN}}\right)^{2}} = 0.236
+$$
+
+**Knotenblech: Lochleibung längs des Stabs** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Knotenblech: Lochleibung quer zum Stab** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+F_{b,Rd,p,z} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 195.8\,\mathrm{kN}
+$$
+
+**Knotenblech: beide Richtungen zusammen**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{20\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2} + \left(\frac{11.2\,\mathrm{kN}}{195.8\,\mathrm{kN}}\right)^{2}} = 0.169
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Mit Wind}} = \frac{1}{\eta_s} = \frac{1}{0.236} = 4.25 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Riss durch die Löcher
+
+#### Riss durch die Löcher – Mit Wind
+
+**Winkel: der volle Querschnitt fliesst** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd,s,pl} = \frac{A_{s} \cdot f_y}{\gamma_{M1}} = \frac{1227\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 414.8\,\mathrm{kN}
+$$
+
+**Winkel: Riss durch die vorderste Schraube**
+
+$$
+\begin{aligned}
+  A_{t,s,net} &= \left(l_{t,s,net} - n_{t,s,net} \cdot d_0\right) \cdot t_s \\
+  &= \left(153.3\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} \\
+  &= 1051\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Winkel: Riss durch die vorderste Schraube** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,s,net} = \frac{0.9 \cdot f_u \cdot A_{t,s,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1051\,\mathrm{mm}^{2}}{1.25} = 385.8\,\mathrm{kN}
+$$
+
+**Winkel: ein Block reisst aus dem Schenkel**
+
+$$
+A_{t,s,b} = \left(l_{t,s,b} - n_{t,s,b} \cdot d_0\right) \cdot t_s = \left(35\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 192\,\mathrm{mm}^{2}
+$$
+
+**Winkel: Scherfläche, ohne Abzug der Löcher**
+
+$$
+A_{v,s,b} = l_{v,s,b} \cdot t_s = 160\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 1280\,\mathrm{mm}^{2}
+$$
+
+**Winkel: ein Block reisst aus dem Schenkel** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,s,b} &= \frac{0.9 \cdot f_u \cdot A_{t,s,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,s,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 192\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1280\,\mathrm{mm}^{2}}{1.25} \\
+  &= 280.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Knotenblech: Riss durch die hinterste Schraube**
+
+$$
+\begin{aligned}
+  A_{t,p,net} &= \left(l_{t,p,net} - n_{t,p,net} \cdot d_0\right) \cdot t_p \\
+  &= \left(138\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} \\
+  &= 1160\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Knotenblech: Riss durch die hinterste Schraube** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,p,net} = \frac{0.9 \cdot f_u \cdot A_{t,p,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1160\,\mathrm{mm}^{2}}{1.25} = 426.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{net,\text{Mit Wind}} = \frac{R_{Rd,s,b}}{N_{Ed}} = \frac{280.4\,\mathrm{kN}}{60\,\mathrm{kN}} = 4.67 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Spannung im Blech
+
+#### Spannung im Blech – Mit Wind
+
+##### Im Streifen hinter den Schrauben
+
+**Grösste Normalspannung im Blech**
+
+$$
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{60\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 138\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(138\,\mathrm{mm}\right)^{2}} \\
+  &= 43.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 138\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(43.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 43.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 43.5\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### An der Naht
+
+**Grösste Normalspannung im Blech**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{42.4\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 260\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(260\,\mathrm{mm}\right)^{2}} = 16.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung im Blech, gleichmässig verteilt**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{42.4\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 260\,\mathrm{mm}} = 16.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(16.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(16.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 32.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 32.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Mit Wind}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{43.5\,\mathrm{N}/\mathrm{mm}^{2}} = 7.78 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Kehlnaht
+
+#### Kehlnaht – Mit Wind
+
+**Je Naht am äussersten Punkt, aus N und M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{42.4\,\mathrm{kN}}{2 \cdot 260\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(260\,\mathrm{mm}\right)^{2}} = 82\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Je Naht aus V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{42.4\,\mathrm{kN}}{2 \cdot 260\,\mathrm{mm}} = 82\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultierende je Länge** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(82\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(82\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 115\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft je Länge gegen Widerstand der Naht**
+
+$$
+F_{Ed} = 115\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{115\,\mathrm{N}/\mathrm{mm}} = 8.49 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Knicken des Knotenblechs
+
+#### Knicken des Knotenblechs – Mit Wind
+
+Das Blech ist nicht gedrückt.
+
+### Stahlknoten: Stütze über dem Fuss
+
+#### Form
+
+Eine Stütze HEB 200 mit 1 Anschluss.
+
+**Was an der Stütze sitzt**
+
+| Anschluss | Seite | $z\ [\mathrm{mm}]$ |
+| :--- | :--- | ---: |
+| Strebe des Verbands | Rechts | $0$ |
+
+**Schubfläche der Stütze** *(SIA 263:2013, 5.1.4.1, (41a))*
+
+$$
+A_{v,z} = 2483\,\mathrm{mm}^{2}
+$$
+
+**Was der Steg der Stütze auf Schub trägt** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}} = \frac{205\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2483\,\mathrm{mm}^{2}}{1.05} = 484.8\,\mathrm{kN}
+$$
+
+> **Annahme:** N, V und M der Stütze gelten gleich über dem obersten Anschluss, und jeder Anschluss bringt die Kräfte seiner Kombination mit demselben Namen.
+
+> **Annahme:** Ein Träger ohne Moment drückt neben der Achse der Stütze auf sie: mit seiner Querkraft mal dem Abstand bis zu seinem Gelenk biegt er sie.
+
+> **Annahme:** Die Kräfte eines Trägers gelten an der Fläche der Stütze. Ein Balkensystem nennt sie in ihrer Achse: das Moment in der Stütze weicht dann um die Querkraft mal diesen Abstand vom System ab.
+
+#### Nicht geprüft
+
+Die Anschlüsse selbst: jeder weist sich bei sich nach.
+
+Das Knicken der Stütze: hier zählen nur ihre Querschnitte am Knoten.
+
+Ermüdung, Erdbeben und Brand.
+
+### Stütze am Knoten
+
+#### Stütze am Knoten – Mit Wind
+
+**Was die Anschlüsse in die Stütze bringen: H waagrecht, F lotrecht nach oben, dazu das Moment um ihre Achse**
+
+| Anschluss | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Strebe des Verbands | $0$ | $42.4$ | $42.4$ | $4.2$ |
+
+**Gleichgewicht von oben nach unten: F\_i lotrecht nach oben, H\_i waagrecht nach rechts, s\_i ab der Achse der Stütze** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**Die Stütze von oben nach unten**
+
+| Ort | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 0 mm, gleich darüber | $-400.0$ | $0.0$ | $0.0$ |
+| z = 0 mm, gleich darunter | $-357.6$ | $42.4$ | $4.2$ |
+
+Massgebend ist der Schnitt z = 0 mm, gleich darüber.
+
+**Bleche der Stütze**
+
+| Blech | Tabelle | $c/t$ | $\alpha$ | $\psi$ | $\text{Grenzen}\ 1 / 2 / 3$ | Klasse |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| HEB 200: Flansch oben, links | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200: Flansch oben, rechts | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200: Flansch unten, links | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200: Flansch unten, rechts | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200: Steg | 5a | $134.0/9.0 = 14.9$ | $1.00$ | $1.00$ | $26.8 / 30.9 / 34.2$ | $1$ |
+
+**Querschnittsklasse** *(SIA 263:2013, 4.3.1.3; Tabellen 5a und 5b)*
+
+$$
+\mathrm{QK} = 1
+$$
+
+**Normalkraftwiderstand** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd} = A \cdot f_{yd} = 7811\,\mathrm{mm}^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 2640.9\,\mathrm{kN}
+$$
+
+**Einwirkung gegen Widerstand der Stütze**
+
+$$
+N_{Ed} = 400\,\mathrm{kN} \quad \le \quad N_{Rd} = 2640.9\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{M-N,\text{Mit Wind}} = \frac{N_{Rd}}{N_{Ed}} = \frac{2640.9\,\mathrm{kN}}{400\,\mathrm{kN}} = 6.60 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Schub in der Stütze
+
+#### Schub in der Stütze – Mit Wind
+
+**Was die Anschlüsse in die Stütze bringen: H waagrecht, F lotrecht nach oben, dazu das Moment um ihre Achse**
+
+| Anschluss | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Strebe des Verbands | $0$ | $42.4$ | $42.4$ | $4.2$ |
+
+**Gleichgewicht von oben nach unten: F\_i lotrecht nach oben, H\_i waagrecht nach rechts, s\_i ab der Achse der Stütze** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**Die Stütze von oben nach unten**
+
+| Ort | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 0 mm, gleich darüber | $-400.0$ | $0.0$ | $0.0$ |
+| z = 0 mm, gleich darunter | $-357.6$ | $42.4$ | $4.2$ |
+
+Massgebend ist der Schnitt z = 0 mm, gleich darunter.
+
+**Was der Steg der Stütze auf Schub trägt** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = 484.8\,\mathrm{kN}
+$$
+
+**Schub gegen Schubwiderstand**
+
+$$
+V_{Ed} = 42.4\,\mathrm{kN} \quad \le \quad V_{S,Rd} = 484.8\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{Mit Wind}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{484.8\,\mathrm{kN}}{42.4\,\mathrm{kN}} = 11.43 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Steg hinter einem Blech
+
+#### Steg hinter einem Blech – Mit Wind
+
+##### Strebe des Verbands
+
+**So weit trägt der Steg über das Blech hinaus mit: 5 · t\_f, höchstens bis zum Ende der Stütze und bis zur halben Lücke zum nächsten Anschluss** *(SIA 263:2013, 4.6.2.1, Figur 10)*
+
+$$
+c_1 = 75\,\mathrm{mm}
+$$
+
+**Länge, auf der der Steg trägt** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_1 = l_1 + 2 \cdot c_1 = 260\,\mathrm{mm} + 2 \cdot 75\,\mathrm{mm} = 410\,\mathrm{mm}
+$$
+
+**Quer zum Flansch, am stärker belasteten Ende** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_1 \cdot t_w} \cdot \left(H_{Ed} + \frac{6 \cdot M_{Ed}}{b_1}\right) \\
+  &= \frac{1}{410\,\mathrm{mm} \cdot 9\,\mathrm{mm}} \cdot \left(42.4\,\mathrm{kN} + \frac{6 \cdot 0\,\mathrm{kNm}}{410\,\mathrm{mm}}\right) \\
+  &= 11.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Längs zum Flansch** *(nach Vorgabe)*
+
+$$
+\tau = \frac{V_{Ed}}{b_1 \cdot t_w} = \frac{42.4\,\mathrm{kN}}{410\,\mathrm{mm} \cdot 9\,\mathrm{mm}} = 11.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(11.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(11.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 23\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 23\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{F,\text{Mit Wind}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{23\,\mathrm{N}/\mathrm{mm}^{2}} = 14.70 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Eingespannter Stützenfuss: Fuss mit Strebe
+
+### Kräfte aus dem Stahlknoten
+
+Aus dem Stahlknoten «Stütze über dem Fuss»: je Kombination, was unter seinem untersten Anschluss in der Stütze bleibt, bis zur Unterkante der Fussplatte. Jede ist eine Kombination dieses Fusses.
+
+> **Annahme:** Zwischen dem untersten Anschluss und der Fussplatte wirkt nichts: N und V bleiben gleich, M ändert sich um V mal die Höhe. Ob die Stütze dort dieses Moment trägt, prüft der Fuss nicht.
+
+> **Annahme:** Alles geht durch die Stütze: ein Knotenblech, das auch an der Fussplatte angeschweisst ist, gibt ihr hier nichts direkt ab.
+
+**Die äussersten Kräfte**
+
+| Kombination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| Mit Wind | $42.43$ | $-357.57$ | $-4.24$ |
+
+**Länge der Fussplatte, in der Richtung des Stegs**
+
+$$
+h_p = 400\,\mathrm{mm}
+$$
+
+**Breite der Fussplatte, in der Richtung der Flansche**
+
+$$
+b_p = 300\,\mathrm{mm}
+$$
+
+**Dicke der Fussplatte**
+
+$$
+t = 30\,\mathrm{mm}
+$$
+
+**Dicke der Kehlnaht rings um die Stütze**
+
+$$
+a = 6\,\mathrm{mm}
+$$
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Anker je Seite der Stütze**
+
+$$
+n_A = 2
+$$
+
+**Abstand der Anker untereinander, längs des Flanschs** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+p_A = 150\,\mathrm{mm}
+$$
+
+**Abstand der Anker vom Rand der Platte, in der Richtung des Stegs** *(SIA 263:2013, 6.2.6.2, Tabelle 17)*
+
+$$
+e_A = 50\,\mathrm{mm}
+$$
+
+**Durchmesser des gerippten Stabs**
+
+$$
+\varnothing_A = 20\,\mathrm{mm}
+$$
+
+**Länge der Anker im Beton, gerade** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_v = 900\,\mathrm{mm}
+$$
+
+**Lichter Abstand der Anker zu den Stäben im Fundament** *(SIA 262:2025, 5.2.6.3)*
+
+$$
+s_A = 0\,\mathrm{mm}
+$$
+
+**Dicke der Mörtelfuge** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 30\,\mathrm{mm}
+$$
+
+**Druckfestigkeit des Mörtels, charakteristisch** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Länge des Betons unter der Stütze, in der Richtung des Stegs**
+
+$$
+L = 1500\,\mathrm{mm}
+$$
+
+**Breite des Betons unter der Stütze, in der Richtung der Flansche**
+
+$$
+B = 1500\,\mathrm{mm}
+$$
+
+**Höhe des Betons unter der Stütze**
+
+$$
+H = 1000\,\mathrm{mm}
+$$
+
+**Reibbeiwert zwischen Fussplatte und Mörtel** *(nach Vorgabe)*
+
+$$
+\mu = 0.2
+$$
+
+#### Form
+
+HEB 200 auf einer Fussplatte 400 × 300 × 30 mm, auf 30 mm Mörtel, mit 2 Ankern M20 auf jeder Seite. N, V und M gelten an der Unterkante der Platte, V längs des Stegs und M um die starke Achse.
+
+**Seite der Verteilfläche** *(SIA 262:2025, 4.2.1.11, Figur 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[1500\,\mathrm{mm};\ 1000\,\mathrm{mm}\right] = 1\,\mathrm{m}
+$$
+
+**Fläche der Fussplatte**
+
+$$
+A_{c0} = 0.12\,\mathrm{m}^{2}
+$$
+
+**Verteilfläche, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, Figur 15)*
+
+$$
+A_{c1} = 0.9\,\mathrm{m}^{2}
+$$
+
+**Beiwert der örtlichen Pressung** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.9\,\mathrm{m}^{2}}{0.12\,\mathrm{m}^{2}}}\right]\right] = 2.739
+$$
+
+> **Annahme:** Die Querzugkräfte unter der Stütze nehmen Querdruck oder Bewehrung auf, wie 4.2.1.11 es verlangt.
+
+**Druckfestigkeit des Mörtels, gerechnet wie Beton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Was unter der Platte drücken darf: Beton oder Mörtel** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[2.739 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**So weit neben Flansch und Steg drückt die Platte, elastisch** *(nach Vorgabe)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 30\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 73.9\,\mathrm{mm}
+$$
+
+**Streifen unter einem Flansch, Länge** *(nach Vorgabe)*
+
+$$
+b_f = \min\left[b_p;\ b + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot 73.9\,\mathrm{mm}\right] = 300\,\mathrm{mm}
+$$
+
+**Streifen unter einem Flansch, Tiefe** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  d_f &= t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 15\,\mathrm{mm} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] + \min\left[73.9\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 162.8\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Von der Achse der Stütze zur Mitte des Drucks** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  z_c &= \frac{h}{2} + \min\left[c;\ \frac{h_p - h}{2}\right] - \frac{d_f}{2} \\
+  &= \frac{200\,\mathrm{mm}}{2} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] - \frac{162.8\,\mathrm{mm}}{2} \\
+  &= 92.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Von der Achse der Stütze zu den Ankern**
+
+$$
+z_t = \frac{h_p}{2} - e_A = \frac{400\,\mathrm{mm}}{2} - 50\,\mathrm{mm} = 150\,\mathrm{mm}
+$$
+
+> **Annahme:** N und M gehen als Kräftepaar in den Beton: Druck unter einem Flansch, Zug in den Ankern der anderen Seite. Was unter dem Steg drückt, zählt nicht.
+
+**Vom Flansch zu den Ankern: so weit kragt die Platte aus**
+
+$$
+m = z_t - \frac{h}{2} = 150\,\mathrm{mm} - \frac{200\,\mathrm{mm}}{2} = 50\,\mathrm{mm}
+$$
+
+**Breite der Platte, die den Zug zum Flansch trägt: je Anker unter 45°** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  b_t &= \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right] \\
+  &= \min\left[200\,\mathrm{mm};\ \left(2 - 1\right) \cdot \min\left[150\,\mathrm{mm};\ 20\,\mathrm{mm} + 2 \cdot 50\,\mathrm{mm}\right] + 2 \cdot \min\left[\frac{20\,\mathrm{mm}}{2} + 50\,\mathrm{mm};\ \frac{300\,\mathrm{mm} - \left(2 - 1\right) \cdot 150\,\mathrm{mm}}{2}\right]\right] \\
+  &= 200\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Annahme:** Die Platte hält die Anker allein, als Kragarm ab dem Flansch. Ihr Rand muss sich dafür nicht abstützen: darum keine Hebelkräfte in den Ankern.
+
+> **Annahme:** Die Anker sind gerippte Stäbe aus B500B mit geschnittenem Gewinde. Verankert wird ihre Fliessgrenze, nicht nur der Zug, der wirkt: der Stahl gibt so vor dem Beton nach (SIA 263:2013, 6.8.2.1).
+
+**Naht rings um die Stütze**
+
+$$
+\begin{aligned}
+  U_w &= 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r \\
+  &= 4 \cdot 200\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} - 2 \cdot 9\,\mathrm{mm} - \left(8 - 2 \cdot \pi\right) \cdot 18\,\mathrm{mm} \\
+  &= 1151\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Naht in der Richtung von V: beidseits des Stegs**
+
+$$
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right) = 2 \cdot \left(200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) = 268\,\mathrm{mm}
+$$
+
+#### Nicht geprüft
+
+Ein Moment um die schwache Achse und eine Querkraft längs der Flansche.
+
+Die Querbewehrung am Stoss der Anker (SIA 262:2025, 5.2.6.2), und wie das Fundament ihren Zug weiterträgt.
+
+Wie weit sich der Fuss verdreht: ganz starr ist er nie.
+
+Die Stütze selbst, auch ihr Knicken.
+
+Das Fundament selbst: Biegung, Durchstanzen und die Bewehrung gegen den Querzug unter der Platte.
+
+Ermüdung, Erdbeben und Brand.
+
+### Druck unter dem Flansch
+
+#### Druck unter dem Flansch – Mit Wind
+
+**Druck unter dem stärker belasteten Flansch** *(nach Vorgabe)*
+
+$$
+C_{Ed} = \frac{N_{Ed}}{2} + \frac{M_{Ed}}{2 \cdot z_c} = \frac{357.6\,\mathrm{kN}}{2} + \frac{4.24\,\mathrm{kNm}}{2 \cdot 92.5\,\mathrm{mm}} = 201.7\,\mathrm{kN}
+$$
+
+**Was der Streifen unter einem Flansch trägt** *(nach Vorgabe)*
+
+$$
+C_{Rd} = b_f \cdot d_f \cdot f_{Rd} = 300\,\mathrm{mm} \cdot 162.8\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 906.9\,\mathrm{kN}
+$$
+
+**Druck gegen Widerstand**
+
+$$
+C_{Ed} = 201.7\,\mathrm{kN} \quad \le \quad C_{Rd} = 906.9\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{C,\text{Mit Wind}} = \frac{C_{Rd}}{C_{Ed}} = \frac{906.9\,\mathrm{kN}}{201.7\,\mathrm{kN}} = 4.50 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Anker auf Zug
+
+#### Anker auf Zug – Mit Wind
+
+Beide Flansche drücken: Die Anker bekommen keinen Zug.
+
+### Biegung der Fussplatte
+
+#### Biegung der Fussplatte – Mit Wind
+
+Beide Flansche drücken: Die Anker bekommen keinen Zug.
+
+### Querkraft am Fuss
+
+#### Querkraft am Fuss – Mit Wind
+
+**Reibung unter der Fussplatte, mit dem Druck dieser Kombination** *(nach Vorgabe)*
+
+$$
+V_{Rd} = \mu \cdot N_{Ed} = 0.2 \cdot 357.6\,\mathrm{kN} = 71.5\,\mathrm{kN}
+$$
+
+**Querkraft gegen Reibung**
+
+$$
+V_{Ed} = 42.4\,\mathrm{kN} \quad \le \quad V_{Rd} = 71.5\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{Mit Wind}} = \frac{V_{Rd}}{V_{Ed}} = \frac{71.5\,\mathrm{kN}}{42.4\,\mathrm{kN}} = 1.69 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Kehlnähte am Fuss
+
+#### Kehlnähte am Fuss – Mit Wind
+
+**Normalkraft je Länge, auf die Naht ringsum** *(nach Vorgabe)*
+
+$$
+q_{N,Ed} = \frac{N_{Ed}}{U_w} = \frac{357.6\,\mathrm{kN}}{1151\,\mathrm{mm}} = 311\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft je Länge an einem Flansch, aus dem Moment** *(nach Vorgabe)*
+
+$$
+q_{M,Ed} = \frac{M_{Ed}}{\left(h - t_f\right) \cdot l_f} = \frac{4.24\,\mathrm{kNm}}{\left(200\,\mathrm{mm} - 15\,\mathrm{mm}\right) \cdot 355\,\mathrm{mm}} = 65\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Am stärker belasteten Flansch zusammen** *(nach Vorgabe)*
+
+$$
+F_{f,Ed} = q_{N,Ed} + q_{M,Ed} = 311\,\mathrm{N}/\mathrm{mm} + 65\,\mathrm{N}/\mathrm{mm} = 375\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Querkraft je Länge, auf die Nähte in ihrer Richtung** *(nach Vorgabe)*
+
+$$
+q_{V,Ed} = \frac{V_{Ed}}{l_V} = \frac{42.4\,\mathrm{kN}}{268\,\mathrm{mm}} = 158\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultierende je Länge am Steg** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{w,Ed} = \sqrt{\left(q_{N,Ed}\right)^{2} + \left(q_{V,Ed}\right)^{2}} = \sqrt{\left(311\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(158\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 349\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft je Länge gegen Widerstand der Naht**
+
+$$
+F_{f,Ed} = 375\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft je Länge gegen Widerstand der Naht**
+
+$$
+F_{w,Ed} = 349\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{375\,\mathrm{N}/\mathrm{mm}} = 3.91 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
 ### Grundbruch: Fundament Stütze
 
 **Reibungswinkel, charakteristisch, «Kies, sandig»**
@@ -26016,6 +27030,12 @@ $$
 C_{Rd} = b_f \cdot d_f \cdot f_{Rd}
 $$
 
+**Druck unter dem stärker belasteten Flansch** *(nach Vorgabe)*
+
+$$
+C_{Ed} = \frac{N_{Ed}}{2} + \frac{M_{Ed}}{2 \cdot z_c}
+$$
+
 ### Anker auf Zug
 
 **Zug je Anker**
@@ -28900,6 +29920,75 @@ $$
 
 > **Hinweis:** Knicken des Knotenblechs – GZT: Das Blech ist nicht gedrückt.
 
+### Strebe des Verbands
+
+**Angaben zur Verbindung**
+
+$$
+n = 3 \qquad t = 10\,\mathrm{mm} \qquad a = 4\,\mathrm{mm} \qquad l_K = 260\,\mathrm{mm} \qquad \alpha = 45{}^{\circ} \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $N_{Ed}\ [\mathrm{kN}]$ | M in den Schrauben [kNm] | Quer zur Naht [kN] | Längs der Naht [kN] | M an der Naht [kNm] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Mit Wind | $60.0$ | $1.35$ | $42.4$ | $42.4$ | $0.00$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Abscheren der Schrauben | Mit Wind | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 22.9\,\mathrm{kN}$ | $4.10$ |
+| Lochleibung | Mit Wind | $1 = 1$ | $\eta_s = 0.236$ | $4.25$ |
+| Riss durch die Löcher | Mit Wind | $R_{Rd,s,b} = 280.4\,\mathrm{kN}$ | $N_{Ed} = 60.0\,\mathrm{kN}$ | $4.67$ |
+| Spannung im Blech | Mit Wind | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 43.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $7.78$ |
+| Kehlnaht | Mit Wind | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 115\,\mathrm{N}/\mathrm{mm}$ | $8.49$ |
+| Knicken des Knotenblechs | Mit Wind | – | – | – |
+
+> **Hinweis:** Knicken des Knotenblechs – Mit Wind: Das Blech ist nicht gedrückt.
+
+### Stütze über dem Fuss
+
+**Angaben zur Verbindung**
+
+$$
+
+$$
+
+**Was wo wirkt**
+
+| Kombination | N oben [kN] | N unten [kN] | V unten [kN] | M unten [kNm] | Grösster Schub im Steg [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Mit Wind | $-400.0$ | $-357.6$ | $42.4$ | $4.2$ | $42.4$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Stütze am Knoten | Mit Wind | $N_{Rd} = 2640.9\,\mathrm{kN}$ | $N_{Ed} = 400.0\,\mathrm{kN}$ | $6.60$ |
+| Schub in der Stütze | Mit Wind | $V_{S,Rd} = 484.8\,\mathrm{kN}$ | $V_{Ed} = 42.4\,\mathrm{kN}$ | $11.43$ |
+| Steg hinter einem Blech | Mit Wind | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 23.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $14.70$ |
+
+### Fuss mit Strebe
+
+**Angaben zur Verbindung**
+
+$$
+h_p = 400\,\mathrm{mm} \qquad b_p = 300\,\mathrm{mm} \qquad t = 30\,\mathrm{mm} \qquad a = 6\,\mathrm{mm} \qquad n_A = 2 \qquad e_A = 50\,\mathrm{mm} \qquad l_v = 900\,\mathrm{mm}
+$$
+
+**Was wo wirkt**
+
+| Kombination | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | M unter der Platte [kNm] | C am Flansch [kN] | T der Anker [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Mit Wind | $-357.6$ | $42.4$ | $4.24$ | $201.7$ | $0.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Druck unter dem Flansch | Mit Wind | $C_{Rd} = 906.9\,\mathrm{kN}$ | $C_{Ed} = 201.7\,\mathrm{kN}$ | $4.50$ |
+| Anker auf Zug | Mit Wind | – | – | – |
+| Biegung der Fussplatte | Mit Wind | – | – | – |
+| Querkraft am Fuss | Mit Wind | $V_{Rd} = 71.5\,\mathrm{kN}$ | $V_{Ed} = 42.4\,\mathrm{kN}$ | $1.69$ |
+| Kehlnähte am Fuss | Mit Wind | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 375\,\mathrm{N}/\mathrm{mm}$ | $3.91$ |
+
+> **Hinweis:** Anker auf Zug – Mit Wind, Biegung der Fussplatte – Mit Wind: Beide Flansche drücken: Die Anker bekommen keinen Zug.
+
 ### Fundament Stütze
 
 **Angaben zum Fundament**
@@ -30205,6 +31294,47 @@ Alle geführten Nachweise sind erfüllt.
 | Erfüllungsgrad Nähte am Rohr – GZT | $\alpha_{FwR,\text{GZT}}$ | $1.47$ |  | berechnet |
 | Breite des Schlitzes im Rohr | $s_R$ | $14$ | mm | Vorgabe |
 | Dicke des Knotenblechs | $t$ | $12$ | mm | Vorgabe |
+| Dicke der Kehlnaht, auf jeder Seite des Blechs | $a$ | $4$ | mm | Vorgabe |
+| Winkel zwischen Stab und Naht | $\alpha$ | $45$ | ° | Vorgabe |
+| Schrauben hintereinander | $n$ | $3$ |  | Vorgabe |
+| Breite des Blechs an seinem Ende, quer zum Stab | $b_K$ | $120$ | mm | Vorgabe |
+| Randabstand zum Ende des Stabs | $e_1$ | $40$ | mm | Vorgabe |
+| Randabstand im Blech zu seinem Ende | $e_K$ | $40$ | mm | Vorgabe |
+| Von der Systemlinie zur Mitte der Naht, längs der Naht | $e_N$ | $0$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Von der Naht zum Ende des Stabs, auf der Systemlinie | $g$ | $60$ | mm | Vorgabe |
+| Länge der Naht | $l_K$ | $260$ | mm | Vorgabe |
+| Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $4.10$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $7.78$ |  | berechnet |
+| Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $8.49$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $4.25$ |  | berechnet |
+| Erfüllungsgrad Riss durch die Löcher – Mit Wind | $\alpha_{net,\text{Mit Wind}}$ | $4.67$ |  | berechnet |
+| Abstand der Schrauben längs des Stabs | $p_1$ | $60$ | mm | Vorgabe |
+| Dicke des Knotenblechs | $t$ | $10$ | mm | Vorgabe |
+| Vom Rücken des Winkels zu den Schrauben | $w$ | $45$ | mm | Vorgabe |
+| Erfüllungsgrad Steg hinter einem Blech – Mit Wind | $\alpha_{F,\text{Mit Wind}}$ | $14.70$ |  | berechnet |
+| Erfüllungsgrad Stütze am Knoten – Mit Wind | $\alpha_{M-N,\text{Mit Wind}}$ | $6.60$ |  | berechnet |
+| Erfüllungsgrad Schub in der Stütze – Mit Wind | $\alpha_{V,\text{Mit Wind}}$ | $11.43$ |  | berechnet |
+| Breite des Betons unter der Stütze, in der Richtung der Flansche | $B$ | $1500$ | mm | Vorgabe |
+| Durchmesser des gerippten Stabs | $\varnothing_A$ | $20$ | mm | Vorgabe |
+| Höhe des Betons unter der Stütze | $H$ | $1000$ | mm | Vorgabe |
+| Länge des Betons unter der Stütze, in der Richtung des Stegs | $L$ | $1500$ | mm | Vorgabe |
+| Dicke der Kehlnaht rings um die Stütze | $a$ | $6$ | mm | Vorgabe |
+| Breite der Fussplatte, in der Richtung der Flansche | $b_p$ | $300$ | mm | Vorgabe |
+| Abstand der Anker vom Rand der Platte, in der Richtung des Stegs | $e_A$ | $50$ | mm | Vorgabe |
+| Druckfestigkeit des Mörtels, charakteristisch | $f_{ck,m}$ | $50$ | N/mm² | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Länge der Fussplatte, in der Richtung des Stegs | $h_p$ | $400$ | mm | Vorgabe |
+| Länge der Anker im Beton, gerade | $l_v$ | $900$ | mm | Vorgabe |
+| Reibbeiwert zwischen Fussplatte und Mörtel | $\mu$ | $0.2$ |  | Vorgabe |
+| Anker je Seite der Stütze | $n_A$ | $2$ |  | Vorgabe |
+| Erfüllungsgrad Druck unter dem Flansch – Mit Wind | $\alpha_{C,\text{Mit Wind}}$ | $4.50$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte am Fuss – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $3.91$ |  | berechnet |
+| Erfüllungsgrad Querkraft am Fuss – Mit Wind | $\alpha_{V,\text{Mit Wind}}$ | $1.69$ |  | berechnet |
+| Abstand der Anker untereinander, längs des Flanschs | $p_A$ | $150$ | mm | Vorgabe |
+| Lichter Abstand der Anker zu den Stäben im Fundament | $s_A$ | $0$ | mm | Vorgabe |
+| Dicke der Fussplatte | $t$ | $30$ | mm | Vorgabe |
+| Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |
 | Dicke der Kehlnaht, auf jeder Seite des Blechs | $a$ | $6$ | mm | Vorgabe |
 | Randabstand im Blech oben und unten | $e_1$ | $40$ | mm | Vorgabe |
 | Randabstand im Blech zu seinem Ende | $e_2$ | $40$ | mm | Vorgabe |

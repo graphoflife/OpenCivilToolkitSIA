@@ -13,7 +13,8 @@ Ein Stahlknoten fasst andere Verbindungen des Projekts zusammen: seine Teile und
 Kombinationen kommen aus ihnen (:mod:`.stahlknoten`).
 
 Neben den Kombinationen von Hand stehen die aus einem Balkensystem
-(:mod:`.von_stabenden`); ihre Herleitung steht vor den Nachweisen, und jeder
+(:mod:`.von_stabenden`) oder, an einem Stützenfuss, die aus dem Stahlknoten über ihm
+(:mod:`.vom_knoten`); ihre Herleitung steht vor den Nachweisen, und jeder
 Nachweis zeigt von ihnen die massgebende.
 """
 
@@ -40,6 +41,7 @@ from opencivil.verbindungen.bauteil import Verbindungsbefund
 
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material_von, ohne_kombination
 from opencivil.projekt.aufbau.stahlknoten import knotenteile
+from opencivil.projekt.aufbau.vom_knoten import vom_knoten
 from opencivil.projekt.aufbau.von_stabenden import von_stabenden
 
 if TYPE_CHECKING:
@@ -74,7 +76,7 @@ STOFFE = {"stahl_traeger": ("traeger", T("Stahl des Trägers")),
 def bauen(art: "Bauteilart", eintrag: VerbindungEintrag, aufbau: Aufbau) -> Bauteil:
     """Die Verbindung des Kerns und ihre Nachweise -- siehe Dateikopf."""
     selbst, wo = eintrag, ort_von(eintrag)
-    von = von_stabenden(eintrag, aufbau, wo)
+    von = vom_knoten(eintrag, aufbau, wo) or von_stabenden(eintrag, aufbau, wo)
     if von is not None:
         eintrag = von.eingesetzt(eintrag)
     kombinationen = [k.fuer_den_kern() for k in eintrag.kombinationen if k.aktiv]

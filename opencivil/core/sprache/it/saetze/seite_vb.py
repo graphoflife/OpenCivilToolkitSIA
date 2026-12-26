@@ -241,4 +241,24 @@ SAETZE: Dict[str, str] = {
     "Welche Seite des Rohrs in der Ebene des Blechs liegt":
         "Quale lato [Rohr:del] è parallelo [Blech:al]",
     "Der Stahl des Rohrs": "L’acciaio [Rohr:del]",
+    "Wo die Unterkante der Fussplatte liegt, im Mass der Höhen des Knotens":
+        (
+            "Dove si trova la faccia inferiore [Fussplatte:del], misurata come le altezze "
+            "[Knoten:del]"),
+    (
+        "Sitzen gleich über der Fussplatte Streben oder Träger? Ein Stahlknoten fasst sie "
+        "zusammen, und was unter ihm in der Stütze bleibt, geht in diesen Fuss: je Kombination des"
+        " Knotens eine hier."):
+        (
+            "Ci sono diagonali o [Träger:pl] subito sopra [Fussplatte:il]? [Knoten:Un] in acciaio "
+            "li riunisce, e ciò che sotto di esso resta [Stütze:nel] va in questo piede: una "
+            "combinazione qui per ognuna [Knoten:del]."),
+    "Der Stahlknoten, dessen Stütze in diesem Fuss steht – leer: keiner":
+        "[Knoten:Il] in acciaio il cui [Stütze:sg] poggia su questo piede – vuoto: nessuno",
+    "Kein Stahlknoten gewählt – der Fuss rechnet nur seine eigenen Kombinationen.":
+        "[Knoten:Nessun] in acciaio scelto – il piede calcola solo le proprie combinazioni.",
+    "Noch kein Stahlknoten im Projekt.": "Ancora [Knoten:nessun] in acciaio.",
+    "Aus dem Stahl­knoten": "[Knoten:Dal] in acciaio",
+    "Kombinationen aus dem Stahlknoten": "Combinazioni [Knoten:dal] in acciaio",
+    "kein Stahlknoten": "[Knoten:nessun] in acciaio",
 }

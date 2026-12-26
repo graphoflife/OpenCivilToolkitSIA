@@ -323,6 +323,16 @@ def beispiel() -> Projekt:
     # Eine Strebe aus einem Rohr, geschlitzt an ihrem Blech: grün; am knappsten sind die Nähte am Rohr.
     projekt.verbindung(T("Strebe aus einem Rohr"), art="rohranschluss").kombination("GZT", V=0.0, N=320.0)
 
+    # Dasselbe Haus unten: eine Strebe des Verbands zieht gleich über der Fussplatte an der Stütze. Der Knoten
+    # sagt, was in der Stütze bleibt, und der Fuss nimmt es von ihm -- beide grün.
+    verband = projekt.verbindung(T("Strebe des Verbands"), art="knotenblech", tragend="HEB 200")
+    verband.kombination(T("Mit Wind"), V=0.0, N=60.0)
+    ueber_dem_fuss = projekt.verbindung(T("Stütze über dem Fuss"), art="stahlknoten", tragend="HEB 200",
+                                        stahlknoten={"anschluesse": [{"verbindung": verband.kennung}]})
+    ueber_dem_fuss.kombination(T("Mit Wind"), V=0.0, N=-400.0)
+    projekt.verbindung(T("Fuss mit Strebe"), art="einspannung", einspannung={
+        "vom_knoten": {"knoten": ueber_dem_fuss.kennung, "z": -200.0}})
+
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

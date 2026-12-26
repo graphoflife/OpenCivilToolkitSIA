@@ -1,5 +1,5 @@
 ---
-erzeugt: db10dab2613e
+erzeugt: cd93c3d37b67
 art: modul
 tags: [modul]
 ---
@@ -20,7 +20,8 @@ Ein Stahlknoten fasst andere Verbindungen des Projekts zusammen: seine Teile und
 Kombinationen kommen aus ihnen ([[opencivil.projekt.aufbau.stahlknoten|.stahlknoten]]).
 
 Neben den Kombinationen von Hand stehen die aus einem Balkensystem
-([[opencivil.projekt.aufbau.von_stabenden|.von_stabenden]]); ihre Herleitung steht vor den Nachweisen, und jeder
+([[opencivil.projekt.aufbau.von_stabenden|.von_stabenden]]) oder, an einem Stützenfuss, die aus dem Stahlknoten über ihm
+([[opencivil.projekt.aufbau.vom_knoten|.vom_knoten]]); ihre Herleitung steht vor den Nachweisen, und jeder
 Nachweis zeigt von ihnen die massgebende.
 
 ## Inhalt
@@ -45,6 +46,7 @@ Die Verbindung des Kerns und ihre Nachweise – siehe Dateikopf.
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.stahlknoten]]
+- [[opencivil.projekt.aufbau.vom_knoten]]
 - [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.meldung]]

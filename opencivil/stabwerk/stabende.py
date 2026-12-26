@@ -161,21 +161,33 @@ class Stabendenherleitung(Prozedur):
     def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         p.titel(self.THEMA)
         if not self.kraefte:
-            p.text(verbunden([T("Aus dem Balkensystem kommt keine Kombination."), *self.hinweise]))
+            p.text(verbunden([self.ohne_kombination(), *self.hinweise]))
             return Ausfuehrung({})
+        self.woher(p)
+        for satz in self.hinweise:
+            p.hinweis(satz)
+        self.annahmen(p)
+        self._tabelle(p)
+        return Ausfuehrung({})
+
+    def ohne_kombination(self) -> str:
+        """Der Satz, wenn nichts kommt."""
+        return T("Aus dem Balkensystem kommt keine Kombination.")
+
+    def woher(self, p: Protokoll) -> None:
+        """Aus welchem System, und was daraus genommen ist."""
         p.text(T("Aus dem Balkensystem «{system}»: {enden}. Je Kombination der Tragsicherheit die "
                  "Schnittgrössen gleich neben dem Knoten; jede ist eine Kombination dieser "
                  "Verbindung.", system=self.system,
                  enden=aufgezaehlt(list(dict.fromkeys(k.ende.name for _, k in self.kraefte)))))
-        for satz in self.hinweise:
-            p.hinweis(satz)
+
+    def annahmen(self, p: Protokoll) -> None:
+        """Was dabei gilt."""
         p.annahme(T("Das Gelenk der Verbindung liegt im Knoten des Systems. Es zählen nur die "
                     "Kräfte dieses Stabs: was sonst noch am Knoten zieht oder drückt, eine Last, "
                     "ein Lager oder ein anderer Stab, geht nicht durch diese Verbindung."))
         p.annahme(T("V und M sind vom Knoten in den Stab hinein geschaut, unten ist die Seite der "
                     "gestrichelten Faser: am Ende des Stabs kehrt sich V um."))
-        self._tabelle(p)
-        return Ausfuehrung({})
 
     def _tabelle(self, p: Protokoll) -> None:
         """Die äussersten -- und wie viele darüber hinaus gerechnet sind."""

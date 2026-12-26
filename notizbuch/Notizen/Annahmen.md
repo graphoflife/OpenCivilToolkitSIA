@@ -2153,6 +2153,13 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     das Moment tragen die Schrauben.
   - **Drücken links und rechts zwei Anschlüsse** auf denselben Steg, gilt (16) für den
     gemeinsamen Teil und (15) für den Rest, linear zusammengezählt.
+- Der Stützenfuss unter einem Stahlknoten, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Alles geht durch die Stütze.** Ein Knotenblech, das auch an die Fussplatte
+    geschweisst ist, gibt ihr hier nichts direkt ab: V und M am Fuss sind dieselben, aber
+    die Nähte der Stütze und der Druck unter ihren Flanschen rechnen mit mehr, die Platte
+    unter dem Blech mit nichts.
+  - **Zwischen dem untersten Anschluss und der Platte** wirkt nichts. Ob die Stütze dort
+    ihr Moment trägt, prüft weder der Knoten noch der Fuss.
 - **Beim Stahlknoten nicht gerechnet** sind das Knicken der Stütze und wie ein
   geschraubter Anschluss ihren Flansch oder ihren Steg örtlich biegt.
 - **Beim Rahmenknoten nicht gerechnet** sind seine Verdrehung, ein Träger auf der

@@ -85,7 +85,7 @@ from opencivil.web.anzeige import si, zahlformel, zeile
 def leer(meldungen: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Eine Verbindung, die nicht rechnet: nur die Meldungen, warum."""
     return {"sichten": [], "koerper": [], "legende": [], "nicht_geprueft": [], "meldungen": meldungen,
-            "aus_system": None}
+            "aus_system": None, "vom_knoten": None}
 
 
 def trotzdem(eintrag: VerbindungEintrag, form: Any = None) -> Dict[str, Any]:
@@ -102,25 +102,26 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     """Was die Zeichnung einer Verbindung braucht."""
     teil = aufbau.bauteil(kennung)
     befund: Optional[Verbindungsbefund] = loesung.befunde.get(teil.objekt.rechnung.id)
-    aus = {"aus_system": _aus_system(teil)}
+    aus = {"aus_system": None, "vom_knoten": None, **_von_aussen(teil)}
     if befund is None:
         return {**leer([]), **trotzdem(teil.eintrag), **aus}
     return {**leer([]), **_bild(befund.form), "legende": _legende(teil.objekt, befund), **aus}
 
 
-def _aus_system(teil: Any) -> Optional[Dict[str, Any]]:
+def _von_aussen(teil: Any) -> Dict[str, Any]:
     """
-    Was die Kachel «Aus dem Balkensystem» zeigt -- ``None`` ohne System: zu
-    welcher Wahl es gehört (nach einer anderen gilt es nicht mehr), die grauen
+    Was die Kachel «Aus dem Balkensystem» oder «Aus dem Stahlknoten» zeigt -- leer ohne
+    beides: zu welcher Wahl es gehört (nach einer anderen gilt es nicht mehr), die grauen
     Sätze, wie viele Kombinationen gerechnet sind, und die äussersten in kN und kNm.
     """
     von = teil.aus_system
     if von is None:
-        return None
-    return {"wahl": teil.eintrag.von_stabenden.als_dict(), "hinweise": von.hinweise,
-            "anzahl": len(von.kraefte), "nimmt": list(von.nimmt),
-            "kraefte": [{"name": name, **{z: getattr(k, z) / 1e3 for z in ("V", "N", "M")}}
-                        for name, k in von.aeusserste()]}
+        return {}
+    wahl = teil.eintrag.artteil.vom_knoten if von.quelle == "vom_knoten" else teil.eintrag.von_stabenden
+    return {von.quelle: {"wahl": wahl.als_dict(), "hinweise": von.hinweise,
+                         "anzahl": len(von.kraefte), "nimmt": list(von.nimmt),
+                         "kraefte": [{"name": name, **{z: getattr(k, z) / 1e3 for z in ("V", "N", "M")}}
+                                     for name, k in von.aeusserste()]}}
 
 
 def _legende(verbindung: Any, befund: Verbindungsbefund) -> List[list]:

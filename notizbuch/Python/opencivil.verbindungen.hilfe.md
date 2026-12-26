@@ -1,5 +1,5 @@
 ---
-erzeugt: e461afde466b
+erzeugt: d4d376e882e7
 art: modul
 tags: [modul]
 ---
@@ -28,6 +28,7 @@ heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dor
 - `STOSS_ABSTAENDE = {'zeilen': [[T('Eigene Abstände'), T('dürfen kleiner sein als die übl…` – Was ein Trägerstoss und ein Stützenstoss gleich haben.
 - `STOSS_AM_STEG = {'zeilen': [[T('Moment'), T('der Steg trägt je nach Profil 5 bis 20 %…`
 - `FUSS_BETON = {'zeilen': [[T('Mörtel'), T('er zählt mit 60 % seiner Festigkeit und …` – Was der gelenkige und der eingespannte Stützenfuss gleich haben: der Beton, und was V hält.
+- `FUSS_VOM_KNOTEN = {'zeilen': [[T('Wozu'), T('Streben oder Träger gleich über der Fusspl…`
 - `FUSS_SCHUB = [[T('Reibung'), T('sie zählt nur mit dem Druck derselben Kombination:…`
 - `FEUCHTE_AM_FUSS = [T('Feuchteklasse'), T('am Boden wird Holz leicht nass: feucht trägt …` – Holz auf Beton: wie nass es wird, was es hält, und was in der Fuge wirkt.
 - `HOLZFUSS_HALT = [[T('Reibung'), T('sie zählt nur mit dem Druck derselben Kombination:…`

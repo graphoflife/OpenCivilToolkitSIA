@@ -139,6 +139,12 @@ class TestProjektBeschreibung(unittest.TestCase):
         self.assertEqual(sorted(u.art for u in beide), ["2F", "F", "M-N", "V"])
         rohr = [u for u in laut if u.raum.startswith("verbindung.j31.")]
         self.assertEqual(sorted(u.art for u in rohr), ["Fw", "FwR", "Kn", "NR", "bl", "sig"])
+        strebe_unten = [u for u in laut if u.raum.startswith("verbindung.j32.")]
+        self.assertEqual(sorted(u.art for u in strebe_unten), ["Fb", "Fv", "Fw", "Kn", "net", "sig"])
+        ueber_dem_fuss = [u for u in laut if u.raum.startswith("verbindung.j33.")]
+        self.assertEqual(sorted(u.art for u in ueber_dem_fuss), ["F", "M-N", "V"])
+        fuss_mit_strebe = [u for u in laut if u.raum.startswith("verbindung.j34.")]
+        self.assertEqual(sorted(u.art for u in fuss_mit_strebe), ["C", "Fw", "Mp", "T", "V"])
         self.assertEqual(len(laut), len(platte) + len(unterzug) + len(fundament) + len(setzung)
                          + len(pfahl) + len(haus) + len(mauer) + len(schwer) + len(knoten)
                          + len(zugstab) + len(fuss) + len(rahmen) + len(verband) + len(kopf) + len(winkel)
@@ -146,7 +152,8 @@ class TestProjektBeschreibung(unittest.TestCase):
                          + len(strebe) + len(mast) + len(wand) + len(pfosten) + len(knick)
                          + len(gestossen) + len(kontakt) + len(neben) + len(genagelt) + len(nagelstoss)
                          + len(schuh) + len(dach) + len(auf_wand) + len(konsole) + len(nase) + len(an_wand)
-                         + len(im_koecher) + len(beide) + len(rohr))
+                         + len(im_koecher) + len(beide) + len(rohr) + len(strebe_unten) + len(ueber_dem_fuss)
+                         + len(fuss_mit_strebe))
         self.assertTrue(all(u.erfuellt for u in laut))
         self.assertTrue([u for u in loesung.urteile if u.still])
 

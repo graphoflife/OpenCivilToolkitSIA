@@ -36,8 +36,8 @@ def verbindungen(p: Projekt) -> None:
     (:func:`_stuetzenfuesse`), die eingespannten (:func:`_einspannungen`), die
     Träger auf Beton (:func:`_stahlauflager`), die Konsolen (:func:`_konsolen`), die
     ausgeklinkten Auflager (:func:`_betonauflager`), die Ankerplatten (:func:`_ankerplatten`), die
-    Köcher (:func:`_koecher`), die Stahlknoten (:func:`_stahlknoten`) und die geschlitzten Rohre
-    (:func:`_rohre`).
+    Köcher (:func:`_koecher`), die Stahlknoten (:func:`_stahlknoten`), die geschlitzten Rohre
+    (:func:`_rohre`) und der Fuss unter einem Stahlknoten (:func:`_fuss_mit_streben`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -99,6 +99,7 @@ def verbindungen(p: Projekt) -> None:
     _koecher(p)
     _stahlknoten(p)
     _rohre(p)
+    _fuss_mit_streben(p)
 
 
 def _stirnplatten(p: Projekt) -> None:
@@ -790,3 +791,35 @@ def _rohre(p: Projekt) -> None:
         T("Volle Last"), V=0.0, N=300.0)
     p.verbindung(T("Rohr zu nah an der Naht"), art="rohranschluss", rohranschluss={"g": 50.0}).kombination(
         T("Volle Last"), V=0.0, N=80.0)
+
+
+def _fuss_mit_streben(p: Projekt) -> None:
+    """
+    Ein Fuss unter zwei Streben, dazu eine Kombination von Hand. Zieht und drückt derselbe Wind, hebt er in
+    der anderen Kombination ab. Ein gelenkiger Fuss, dem ein Moment bleibt. Einer mit einer anderen Stütze als
+    der Knoten, einer, in dessen Platte das Blech der Strebe reicht, und einer, dessen Knoten nicht rechnet.
+    """
+    links = p.verbindung(T("Strebe links am Fuss"), art="knotenblech", tragend="HEB 200")
+    rechts = p.verbindung(T("Strebe rechts am Fuss"), art="knotenblech", tragend="HEB 200")
+    for name, l, r in ((T("Mit Wind"), 50.0, -30.0), (T("Wind hebt ab"), -20.0, 60.0)):
+        links.kombination(name, V=0.0, N=l)
+        rechts.kombination(name, V=0.0, N=r)
+    knoten = p.verbindung(T("Zwei Streben über dem Fuss"), art="stahlknoten", tragend="HEB 200", stahlknoten={
+        "anschluesse": [{"verbindung": links.kennung, "seite": "links"},
+                        {"verbindung": rechts.kennung, "seite": "rechts"}]})
+    knoten.kombination(T("Mit Wind"), V=0.0, N=-300.0)
+    knoten.kombination(T("Wind hebt ab"), V=0.0, N=60.0)
+    unter = {"knoten": knoten.kennung, "z": -200.0}
+    p.verbindung(T("Fuss mit zwei Streben"), art="einspannung", einspannung={
+        "schub": "knagge", "verankerung": "produkt", "N_A": 90.0, "groesse": "M24", "t": 35.0,
+        "datenblatt": T("Ankerbolzen, Datenblatt des Herstellers"), "vom_knoten": unter}).kombination(
+        T("Bauzustand"), N=-50.0, V=10.0, M=15.0)
+    p.verbindung(T("Gelenkiger Fuss mit Streben"), art="stuetzenfuss", stuetzenfuss={"vom_knoten": unter})
+    p.verbindung(T("Andere Stütze als am Knoten"), art="einspannung", einspannung={
+        "stuetze": "HEB 220", "vom_knoten": unter})
+    p.verbindung(T("Blech in der Fussplatte"), art="einspannung", einspannung={
+        "vom_knoten": {**unter, "z": -120.0}})
+    offen = p.verbindung(T("Knoten ohne Anschluss"), art="stahlknoten", tragend="HEB 200")
+    offen.kombination(T("Mit Wind"), V=0.0, N=-300.0)
+    p.verbindung(T("Fuss unter einem leeren Knoten"), art="einspannung", einspannung={
+        "vom_knoten": {**unter, "knoten": offen.kennung}}).kombination(T("Mit Wind"), N=-300.0, V=10.0, M=10.0)

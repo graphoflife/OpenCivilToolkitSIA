@@ -135,6 +135,18 @@ FUSS_BETON = {
     ],
 }
 
+FUSS_VOM_KNOTEN = {
+    "zeilen": [
+        [T("Wozu"), T("Streben oder Träger gleich über der Fussplatte: der Stahlknoten zählt sie zusammen, und der "
+                      "Fuss bekommt, was in der Stütze bleibt")],
+        [T("Höhe z"), T("wo die Unterkante der Fussplatte liegt, im selben Mass wie die Höhen im Knoten. Tiefer als "
+                        "alles, was dort sitzt, und die Dicke der Platte dazu")],
+        [T("Moment"), T("die Querkraft unter dem Knoten gibt bis zur Fussplatte ein Moment: je höher er sitzt, desto "
+                        "grösser")],
+        [T("Stütze"), T("dasselbe Profil und derselbe Stahl wie im Knoten")],
+        [T("Name"), T("jede Kombination des Knotens gilt auch hier, unter demselben Namen")],
+    ],
+}
 FUSS_SCHUB = [
     [T("Reibung"), T("sie zählt nur mit dem Druck derselben Kombination: es braucht auch "
                      "eine mit dem kleinsten N, das mit V zusammen wirkt")],
@@ -939,6 +951,7 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
         "beton": FUSS_BETON,
+        "vom_knoten": FUSS_VOM_KNOTEN,
         "schub": {
             "zeilen": [
                 *FUSS_SCHUB,
@@ -980,6 +993,7 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
         "beton": FUSS_BETON,
+        "vom_knoten": FUSS_VOM_KNOTEN,
         "schub": {
             "zeilen": [
                 *FUSS_SCHUB,

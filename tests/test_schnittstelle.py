@@ -667,7 +667,7 @@ class TestAngabengruppen(unittest.TestCase):
                 "h_p", "b_p", "t", "a", "f_uE", "t_m", "f_ckm", "L", "B", "H", "mu")),
             *(f"verbindung.j4.{n}" for n in (
                 "reihen", "p_1", "e_1", "e_2", "e_T", "t", "g", "a", "f_uE")),
-            *(f"verbindung.j5.{n}" for n in (
+            *(f"verbindung.{v}.{n}" for v in ("j5", "j32") for n in (
                 "anzahl", "p_1", "e_1", "e_K", "w", "t", "b_K", "alpha", "g", "l_K", "e_N", "a",
                 "f_uE")),
             *(f"verbindung.j6.{n}" for n in (
@@ -682,7 +682,7 @@ class TestAngabengruppen(unittest.TestCase):
             *(f"verbindung.j11.{n}" for n in ("b", "h", "b_2", "h_2", "v_l", "v_r", "eta_w")),
             *(f"verbindung.j12.{n}" for n in (
                 "b", "h", "b_2", "h_2", "l", "ue", "v_l", "v_r", "dh", "s", "eta_w")),
-            *(f"verbindung.j14.{n}" for n in (
+            *(f"verbindung.{v}.{n}" for v in ("j14", "j34") for n in (
                 "h_p", "b_p", "t", "a", "f_uE", "n_A", "p_A", "e_A", "D_A", "l_v", "s_A", "t_m",
                 "f_ckm", "L", "B", "H", "mu")),
             *(f"verbindung.j15.{n}" for n in ("b", "d", "D", "s", "c", "l_u", "l_o", "H")),

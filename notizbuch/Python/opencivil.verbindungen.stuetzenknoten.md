@@ -1,5 +1,5 @@
 ---
-erzeugt: 16cf8685ec4f
+erzeugt: 3b7b062e5ef4
 art: modul
 tags: [modul]
 ---
@@ -575,6 +575,7 @@ Das grösste Moment um die starke Achse, ausserhalb der Schubfelder.
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.fusskraefte]]
 - [[opencivil.verbindungen.nachweise_einleitung]]
 - [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.web.verbindungsdaten]]

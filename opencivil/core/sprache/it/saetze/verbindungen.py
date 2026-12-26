@@ -5620,4 +5620,52 @@ SAETZE: Dict[str, str] = {
             "[Normalkraft:il], positivo in trazione. In compressione [Blech:il] può "
             "instabilizzarsi prima [Stab:del]: è calcolato dove [Stab:il] la tiene su entrambi i "
             "lati. L’app non controlla [Knicken:il] [Stab:del]"),
+    (
+        "Alles geht durch die Stütze: ein Knotenblech, das auch an der Fussplatte angeschweisst "
+        "ist, gibt ihr hier nichts direkt ab."):
+        (
+            "Tutto passa [Stütze:dal]: [Knotenblech:un] saldato anche [Fussplatte:al] qui non le "
+            "trasmette nulla direttamente."),
+    (
+        "Zwischen dem untersten Anschluss und der Fussplatte wirkt nichts: N und V bleiben gleich,"
+        " M ändert sich um V mal die Höhe. Ob die Stütze dort dieses Moment trägt, prüft der Fuss "
+        "nicht."):
+        (
+            "Tra l’attacco più basso e [Fussplatte:il] non agisce nulla: N e V restano uguali, M "
+            "varia di V per l’altezza. Il piede non controlla se [Stütze:il] porta lì questo "
+            "[Moment:sg]."),
+    "dasselbe Profil und derselbe Stahl wie im Knoten":
+        "lo stesso [Profil:sg] e lo stesso acciaio [Knoten:del]",
+    (
+        "die Querkraft unter dem Knoten gibt bis zur Fussplatte ein Moment: je höher er sitzt, "
+        "desto grösser"):
+        (
+            "[Querkraft:il] sotto [Knoten:il] dà [Moment:un] fino [Fussplatte:al]: più in alto si "
+            "trova, più è grande"),
+    "jede Kombination des Knotens gilt auch hier, unter demselben Namen":
+        "ogni combinazione [Knoten:del] vale anche qui, con lo stesso nome",
+    (
+        "wo die Unterkante der Fussplatte liegt, im selben Mass wie die Höhen im Knoten. Tiefer "
+        "als alles, was dort sitzt, und die Dicke der Platte dazu"):
+        (
+            "dove si trova la faccia inferiore [Fussplatte:del], misurata come le altezze "
+            "[Knoten:nel]. Più in basso di tutto ciò che vi si trova, più lo spessore "
+            "[Fussplatte:del]"),
+    "Aus dem Stahlknoten kommt keine Kombination.":
+        "[Knoten:Dal] in acciaio non viene nessuna combinazione.",
+    (
+        "Aus dem Stahlknoten «{system}»: je Kombination, was unter seinem untersten Anschluss in "
+        "der Stütze bleibt, bis zur Unterkante der Fussplatte. Jede ist eine Kombination dieses "
+        "Fusses."):
+        (
+            "[Knoten:Dal] in acciaio «{system}»: per ogni combinazione, ciò che resta [Stütze:nel]"
+            " sotto il suo attacco più basso, fino alla faccia inferiore [Fussplatte:del]. Ognuna "
+            "è una combinazione di questo piede."),
+    "Kräfte aus dem Stahlknoten": "Forze [Knoten:dal] in acciaio",
+    (
+        "Streben oder Träger gleich über der Fussplatte: der Stahlknoten zählt sie zusammen, und "
+        "der Fuss bekommt, was in der Stütze bleibt"):
+        (
+            "diagonali o [Träger:pl] subito sopra [Fussplatte:il]: [Knoten:il] in acciaio li "
+            "somma, e il piede riceve ciò che resta [Stütze:nel]"),
 }

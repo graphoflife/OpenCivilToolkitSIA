@@ -15,11 +15,13 @@ import { t } from './sprache.js';
 import { endenbild, staebeVon, systeme, systemVon } from './systemwahl.js';
 import { eintragAendern, istSandbox, zustand } from './zustand.js';
 
-/** Was der Kern dazu sagt -- nur zur jetzigen Wahl. */
-function befund(e) {
-  const d = zustand.loesung?.zeichendaten?.[e.kennung]?.aus_system;
-  return d && JSON.stringify(d.wahl) === JSON.stringify(e.von_stabenden) ? d : null;
+/** Was der Kern unter `quelle` dazu sagt -- nur zur jetzigen `wahl`. */
+export function befundVon(e, quelle, wahl) {
+  const d = zustand.loesung?.zeichendaten?.[e.kennung]?.[quelle];
+  return d && JSON.stringify(d.wahl) === JSON.stringify(wahl) ? d : null;
 }
+
+const befund = (e) => befundVon(e, 'aus_system', e.von_stabenden);
 
 /** Ob die Verbindung nicht rechnet -- dann sagt der Kern, warum, und nicht, was vom Stabende kommt. */
 const rechnetNicht = (e) => Boolean(zustand.loesung?.unfertige?.verbindungen?.[e.kennung]);
@@ -62,7 +64,7 @@ function endenwahl(e, system) {
 }
 
 /** Was der Kern sagt: die Sätze grau und die äussersten Kräfte. */
-function ergebnis(e, d) {
+export function ergebnis(e, d) {
   if (!d) {
     return rechnetNicht(e) ? [
       ...meldungshinweise(zustand.loesung.zeichendaten[e.kennung].meldungen),
@@ -104,9 +106,7 @@ function inhalt(e) {
 }
 
 /** Was auf der Kachel steht: wie viele Kombinationen kommen -- grau, was fehlt. */
-function stand(e) {
-  if (!e.von_stabenden.system) return { an: false, text: t('kein System') };
-  const d = befund(e);
+export function standVon(e, d) {
   if (!d) return { an: false, text: rechnetNicht(e) ? t('rechnet nicht') : t('wird gerechnet') };
   return d.anzahl ? { an: true, text: t('{n} {n:Kombination|Kombinationen}', { n: d.anzahl }) }
     : { an: false, text: t('keine Kombination') };
@@ -128,5 +128,5 @@ export const ausSystem = (e) => ({
     ],
   },
   inhalt: () => inhalt(e),
-  stand: () => stand(e),
+  stand: () => (e.von_stabenden.system ? standVon(e, befund(e)) : { an: false, text: t('kein System') }),
 });

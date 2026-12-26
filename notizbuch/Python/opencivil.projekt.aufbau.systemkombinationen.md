@@ -1,5 +1,5 @@
 ---
-erzeugt: 076e49061734
+erzeugt: 0234fdba9b64
 art: modul
 tags: [modul]
 ---
@@ -102,4 +102,5 @@ gäbe es die schon, bekommt er eine Nummer dazu.
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.aus_system]]
+- [[opencivil.projekt.aufbau.vom_knoten]]
 - [[opencivil.projekt.aufbau.von_stabenden]]

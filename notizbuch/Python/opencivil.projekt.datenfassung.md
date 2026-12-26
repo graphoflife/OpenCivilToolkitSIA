@@ -1,5 +1,5 @@
 ---
-erzeugt: 6ccf8b338807
+erzeugt: 6b68c89e1fd7
 art: modul
 tags: [modul]
 ---
@@ -587,6 +587,15 @@ def rohranschluss(roh: Any) -> Tuple[Any, List[str]]
 
 Der Uebergang zum geschlitzten Rohr an einem Knotenblech (2026-12-25):
 eine Verbindung hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
+
+### fuss_unter_dem_knoten
+
+```python
+def fuss_unter_dem_knoten(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum Stuetzenfuss, der seine Kraefte von einem Stahlknoten nimmt
+(2026-12-26): er hat einen Teil mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung
 

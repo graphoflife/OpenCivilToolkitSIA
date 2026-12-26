@@ -1,5 +1,5 @@
 ---
-erzeugt: 9a933fe2e1cf
+erzeugt: 29a3ce71b516
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -355,6 +355,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.stuetzmauer]] – eine Stützmauer wird Rechnung.
       - [[opencivil.projekt.aufbau.systemkombinationen]] – die Kombinationen eines Balkensystems für ein anderes Bauteil.
       - [[opencivil.projekt.aufbau.verbindung]] – eine Verbindung wird Rechnung.
+      - [[opencivil.projekt.aufbau.vom_knoten]] – die Kombinationen eines Stützenfusses aus dem Stahlknoten über ihm.
       - [[opencivil.projekt.aufbau.von_stabenden]] – die Kombinationen einer Verbindung aus einem Balkensystem.
       - [[opencivil.projekt.aufbau.zeichnung]] – was die Zeichnungen in der Ebene gleich lesen.
     - [[opencivil.projekt.aus_schnee_wind]] – eine Last, die aus der App «Schnee und Wind» oder aus der Nutzung kommt.
@@ -577,6 +578,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.einspannung]] – woraus ein eingespannter Stützenfuss für seine Nachweise besteht.
     - [[opencivil.verbindungen.fuge]] – woraus eine Fuge zwischen zwei Betonen für ihre Nachweise besteht.
     - [[opencivil.verbindungen.fuss]] – woraus der Fuss einer Stahlstütze auf Beton für seine Nachweise besteht.
+    - [[opencivil.verbindungen.fusskraefte]] – was von einem Stahlknoten in den Stützenfuss darunter geht.
     - [[opencivil.verbindungen.gruppe]] – ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.
     - [[opencivil.verbindungen.hilfe]] – die Hilfe je Kapitel der Maske einer Verbindung.
     - [[opencivil.verbindungen.holzfuss]] – woraus ein Holz auf Beton für seine Nachweise besteht.

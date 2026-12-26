@@ -1,5 +1,5 @@
 ---
-erzeugt: 9fa4e76eb6e6
+erzeugt: 169f1fc15639
 art: modul
 tags: [modul]
 ---
@@ -40,6 +40,8 @@ class Artteil(Beschreibung)
 
 Die Masse einer Art, mit ihren Schrauben oder Stabdübeln in einem Teil davon.
 
+- `vom_knoten = None` – Der Stahlknoten, dessen Kräfte sie nimmt – nur an einem Stützenfuss ein Teil.
+
 #### Artteil.traeger_der_vorgaben
 
 ```python
@@ -70,7 +72,7 @@ Was am ganzen Eintrag nur für diese Art gilt – ohne eigene Regel nichts.
 def bezuege(self) -> List[str]
 ```
 
-Die anderen Verbindungen, auf die ihre Masse zeigen – nur bei einem Knoten.
+Die anderen Verbindungen, auf die ihre Masse zeigen – ein Knoten oder ein Fuss unter ihm.
 
 #### Artteil.laengs_des_stegs
 

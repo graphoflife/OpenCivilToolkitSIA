@@ -1,6 +1,6 @@
 # Beispiel
 
-990 calcoli eseguiti, 1156 valori determinati.
+1038 calcoli eseguiti, 1200 valori determinati.
 
 ## Sviluppo
 
@@ -17494,6 +17494,1020 @@ $$
 
 La lamiera non è compressa.
 
+### Asta su un fazzoletto: Diagonale del controvento
+
+**Bulloni in fila**
+
+$$
+n = 3
+$$
+
+**Distanza tra i bulloni lungo l’asta** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Distanza dal bordo, all’estremità dell’asta** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Distanza nella lamiera fino alla sua estremità** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+e_K = 40\,\mathrm{mm}
+$$
+
+**Dal dorso del profilo angolare ai bulloni**
+
+$$
+w = 45\,\mathrm{mm}
+$$
+
+**Spessore del fazzoletto**
+
+$$
+t = 10\,\mathrm{mm}
+$$
+
+**Larghezza della lamiera alla sua estremità, perpendicolarmente all’asta**
+
+$$
+b_K = 120\,\mathrm{mm}
+$$
+
+**Inclinazione tra l’asta e la saldatura**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**Dalla saldatura all’estremità dell’asta, sulla linea di sistema**
+
+$$
+g = 60\,\mathrm{mm}
+$$
+
+**Lunghezza della saldatura**
+
+$$
+l_K = 260\,\mathrm{mm}
+$$
+
+**Dalla linea di sistema al centro della saldatura, lungo la saldatura**
+
+$$
+e_N = 0\,\mathrm{mm}
+$$
+
+**Spessore della saldatura d’angolo, su ogni lato della lamiera**
+
+$$
+a = 4\,\mathrm{mm}
+$$
+
+**Resistenza alla trazione del metallo d’apporto** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Forma
+
+L 80 x 80 x 8 su un fazzoletto di 10 mm, con 3 bulloni M20 8.8 in fila, con una sola superficie di taglio.
+
+**Dal dorso del profilo angolare al suo asse baricentrico**
+
+$$
+e_s = 22.6\,\mathrm{mm}
+$$
+
+**Distanza dei bulloni dall’asse baricentrico**
+
+$$
+e_r = \left|w - e_s\right| = \left|45\,\mathrm{mm} - 22.6\,\mathrm{mm}\right| = 22.4\,\mathrm{mm}
+$$
+
+**Larghezza che porta nel fazzoletto presso il bullone più arretrato** *(per impostazione)*
+
+$$
+\begin{aligned}
+  b_{eff} &= 2 \cdot \min\left(\left(n - 1\right) \cdot p_1 \cdot \tan 30^{\circ};\ c\right) \\
+  &= 2 \cdot \min\left(\left(3 - 1\right) \cdot 60\,\mathrm{mm} \cdot \tan 30^{\circ};\ 69\,\mathrm{mm}\right) \\
+  &= 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Ipotesi:** La forza dell’asta passa per il suo asse baricentrico. I bulloni sono accanto e portano in più il momento N · e\_r.
+
+> **Ipotesi:** Nel fazzoletto la forza si diffonde a 30° dal bullone più avanzato, al massimo fino al bordo più vicino; c è la distanza fin lì.
+
+> **Ipotesi:** Presso la saldatura, N si scompone secondo l’angolo α: N · sin α perpendicolarmente, N · cos α lungo di essa. Se il suo centro è accanto alla linea di sistema, si aggiunge il momento N · sin α · e\_N.
+
+#### Non verificato
+
+Il corrente o il pilastro presso la saldatura.
+
+L’instabilità flessionale dell’asta.
+
+L’instabilità flessionale della lamiera in compressione.
+
+Se accanto al raccordo del profilo angolare c’è spazio per la chiave.
+
+Fatica, terremoto e incendio.
+
+### Taglio dei bulloni
+
+#### Taglio dei bulloni – Con vento
+
+**Componente lungo l’asta, da N e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{60\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 20\,\mathrm{kN}
+$$
+
+**Componente perpendicolare all’asta, da V e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 11.2\,\mathrm{kN}
+$$
+
+**Forza del bullone più sollecitato**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(20\,\mathrm{kN}\right)^{2} + \left(11.2\,\mathrm{kN}\right)^{2}} = 22.9\,\mathrm{kN}
+$$
+
+**Resistenza alla trazione del bullone, classe di resistenza 8.8** *(SIA 263:2013, 3.4.2, tabella 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Sezione resistente M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Resistenza a taglio di un bullone, per superficie di taglio** *(SIA 263:2013, tabella 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Forza del bullone contro resistenza a taglio**
+
+$$
+F_{v,Ed} = 22.9\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fv,\text{Mit Wind}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{22.9\,\mathrm{kN}} = 4.10 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Rifollamento
+
+#### Rifollamento – Con vento
+
+**Componente lungo l’asta, da N e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{60\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 20\,\mathrm{kN}
+$$
+
+**Componente perpendicolare all’asta, da V e M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 11.2\,\mathrm{kN}
+$$
+
+**Profilo angolare: rifollamento lungo l’asta** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,x} &= 0.85 \cdot \frac{e_{1,s,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 100.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Profilo angolare: rifollamento perpendicolarmente all’asta** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,z} &= 0.85 \cdot \frac{e_{1,s,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{35\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 88.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Profilo angolare: le due direzioni insieme**
+
+$$
+\eta_s = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,s,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,s,z}}\right)^{2}} = \sqrt{\left(\frac{20\,\mathrm{kN}}{100.9\,\mathrm{kN}}\right)^{2} + \left(\frac{11.2\,\mathrm{kN}}{88.3\,\mathrm{kN}}\right)^{2}} = 0.236
+$$
+
+**Fazzoletto: rifollamento lungo l’asta** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Fazzoletto: rifollamento perpendicolarmente all’asta** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+F_{b,Rd,p,z} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 195.8\,\mathrm{kN}
+$$
+
+**Fazzoletto: le due direzioni insieme**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{20\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2} + \left(\frac{11.2\,\mathrm{kN}}{195.8\,\mathrm{kN}}\right)^{2}} = 0.169
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fb,\text{Mit Wind}} = \frac{1}{\eta_s} = \frac{1}{0.236} = 4.25 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Rottura attraverso i fori
+
+#### Rottura attraverso i fori – Con vento
+
+**Profilo angolare: la sezione piena si snerva** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd,s,pl} = \frac{A_{s} \cdot f_y}{\gamma_{M1}} = \frac{1227\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 414.8\,\mathrm{kN}
+$$
+
+**Profilo angolare: Rottura attraverso il bullone più avanzato**
+
+$$
+\begin{aligned}
+  A_{t,s,net} &= \left(l_{t,s,net} - n_{t,s,net} \cdot d_0\right) \cdot t_s \\
+  &= \left(153.3\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} \\
+  &= 1051\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Profilo angolare: Rottura attraverso il bullone più avanzato** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,s,net} = \frac{0.9 \cdot f_u \cdot A_{t,s,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1051\,\mathrm{mm}^{2}}{1.25} = 385.8\,\mathrm{kN}
+$$
+
+**Profilo angolare: un blocco si strappa dal lato**
+
+$$
+A_{t,s,b} = \left(l_{t,s,b} - n_{t,s,b} \cdot d_0\right) \cdot t_s = \left(35\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 192\,\mathrm{mm}^{2}
+$$
+
+**Profilo angolare: area di taglio, senza dedurre i fori**
+
+$$
+A_{v,s,b} = l_{v,s,b} \cdot t_s = 160\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 1280\,\mathrm{mm}^{2}
+$$
+
+**Profilo angolare: un blocco si strappa dal lato** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,s,b} &= \frac{0.9 \cdot f_u \cdot A_{t,s,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,s,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 192\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1280\,\mathrm{mm}^{2}}{1.25} \\
+  &= 280.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Fazzoletto: Rottura attraverso il bullone più arretrato**
+
+$$
+\begin{aligned}
+  A_{t,p,net} &= \left(l_{t,p,net} - n_{t,p,net} \cdot d_0\right) \cdot t_p \\
+  &= \left(138\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} \\
+  &= 1160\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Fazzoletto: Rottura attraverso il bullone più arretrato** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,p,net} = \frac{0.9 \cdot f_u \cdot A_{t,p,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1160\,\mathrm{mm}^{2}}{1.25} = 426.1\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{net,\text{Mit Wind}} = \frac{R_{Rd,s,b}}{N_{Ed}} = \frac{280.4\,\mathrm{kN}}{60\,\mathrm{kN}} = 4.67 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Tensione nella lamiera
+
+#### Tensione nella lamiera – Con vento
+
+##### Nella striscia dietro i bulloni
+
+**Tensione normale massima nella lamiera**
+
+$$
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{60\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 138\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(138\,\mathrm{mm}\right)^{2}} \\
+  &= 43.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Tensione tangenziale nella lamiera, distribuita uniformemente**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 138\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(43.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 43.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente contro limite di snervamento**
+
+$$
+\sigma_{v,Ed} = 43.5\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### Presso la saldatura
+
+**Tensione normale massima nella lamiera**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{42.4\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 260\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(260\,\mathrm{mm}\right)^{2}} = 16.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione tangenziale nella lamiera, distribuita uniformemente**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{42.4\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 260\,\mathrm{mm}} = 16.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(16.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(16.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 32.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Tensione equivalente contro limite di snervamento**
+
+$$
+\sigma_{v,Ed} = 32.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{sig,\text{Mit Wind}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{43.5\,\mathrm{N}/\mathrm{mm}^{2}} = 7.78 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Saldatura d’angolo
+
+#### Saldatura d’angolo – Con vento
+
+**Per saldatura nel punto estremo, da N e M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{42.4\,\mathrm{kN}}{2 \cdot 260\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(260\,\mathrm{mm}\right)^{2}} = 82\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Per saldatura, da V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{42.4\,\mathrm{kN}}{2 \cdot 260\,\mathrm{mm}} = 82\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Risultante per lunghezza** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(82\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(82\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 115\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata nella gola** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata lungo il lato** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza contro resistenza della saldatura**
+
+$$
+F_{Ed} = 115\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{115\,\mathrm{N}/\mathrm{mm}} = 8.49 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Instabilità flessionale del fazzoletto
+
+#### Instabilità flessionale del fazzoletto – Con vento
+
+La lamiera non è compressa.
+
+### Nodo in acciaio: Pilastro sopra il piede
+
+#### Forma
+
+Un pilastro HEB 200 con 1 attacco.
+
+**Che cosa si trova sul pilastro**
+
+| Attacco | Lato | $z\ [\mathrm{mm}]$ |
+| :--- | :--- | ---: |
+| Diagonale del controvento | Destra | $0$ |
+
+**Area di taglio del pilastro** *(SIA 263:2013, 5.1.4.1, (41a))*
+
+$$
+A_{v,z} = 2483\,\mathrm{mm}^{2}
+$$
+
+**Ciò che l’anima del pilastro porta a taglio** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}} = \frac{205\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2483\,\mathrm{mm}^{2}}{1.05} = 484.8\,\mathrm{kN}
+$$
+
+> **Ipotesi:** N, V e M del pilastro valgono subito sopra l’attacco più alto, e ogni attacco porta le forze della sua combinazione con lo stesso nome.
+
+> **Ipotesi:** Una trave senza momento preme sul pilastro accanto al suo asse: lo inflette con la sua forza di taglio per la distanza fino alla sua cerniera.
+
+> **Ipotesi:** Le forze di una trave valgono sulla faccia del pilastro. Un sistema di travi le indica nel suo asse: il momento nel pilastro si scosta allora da quello del sistema; la differenza è la forza di taglio per questa distanza.
+
+#### Non verificato
+
+Gli attacchi stessi: ognuno è verificato nel proprio collegamento.
+
+L’instabilità flessionale del pilastro: qui contano solo le sue sezioni al nodo.
+
+Fatica, terremoto e incendio.
+
+### Pilastro al nodo
+
+#### Pilastro al nodo – Con vento
+
+**Ciò che gli attacchi introducono nel pilastro: H orizzontale, F verticale verso l’alto, più il momento attorno al suo asse**
+
+| Attacco | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Diagonale del controvento | $0$ | $42.4$ | $42.4$ | $4.2$ |
+
+**Equilibrio dall’alto in basso: F\_i verticale verso l’alto, H\_i orizzontale verso destra, s\_i dall’asse del pilastro** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**Il pilastro dall’alto in basso**
+
+| Posizione | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 0 mm, subito sopra | $-400.0$ | $0.0$ | $0.0$ |
+| z = 0 mm, subito sotto | $-357.6$ | $42.4$ | $4.2$ |
+
+È determinante la posizione z = 0 mm, subito sopra.
+
+**Lamiere del pilastro**
+
+| Lamiera | Tabella | $c/t$ | $\alpha$ | $\psi$ | $\text{Limiti}\ 1 / 2 / 3$ | Classe |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| HEB 200: Ala superiore, a sinistra | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200: Ala superiore, a destra | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200: Ala inferiore, a sinistra | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200: Ala inferiore, a destra | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200: Anima | 5a | $134.0/9.0 = 14.9$ | $1.00$ | $1.00$ | $26.8 / 30.9 / 34.2$ | $1$ |
+
+**Classe della sezione** *(SIA 263:2013, 4.3.1.3; tabelle 5a e 5b)*
+
+$$
+\mathrm{QK} = 1
+$$
+
+**Resistenza allo sforzo normale** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd} = A \cdot f_{yd} = 7811\,\mathrm{mm}^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 2640.9\,\mathrm{kN}
+$$
+
+**Azione rispetto alla resistenza del pilastro**
+
+$$
+N_{Ed} = 400\,\mathrm{kN} \quad \le \quad N_{Rd} = 2640.9\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{M-N,\text{Mit Wind}} = \frac{N_{Rd}}{N_{Ed}} = \frac{2640.9\,\mathrm{kN}}{400\,\mathrm{kN}} = 6.60 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Taglio nel pilastro
+
+#### Taglio nel pilastro – Con vento
+
+**Ciò che gli attacchi introducono nel pilastro: H orizzontale, F verticale verso l’alto, più il momento attorno al suo asse**
+
+| Attacco | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Diagonale del controvento | $0$ | $42.4$ | $42.4$ | $4.2$ |
+
+**Equilibrio dall’alto in basso: F\_i verticale verso l’alto, H\_i orizzontale verso destra, s\_i dall’asse del pilastro** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**Il pilastro dall’alto in basso**
+
+| Posizione | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 0 mm, subito sopra | $-400.0$ | $0.0$ | $0.0$ |
+| z = 0 mm, subito sotto | $-357.6$ | $42.4$ | $4.2$ |
+
+È determinante la posizione z = 0 mm, subito sotto.
+
+**Ciò che l’anima del pilastro porta a taglio** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = 484.8\,\mathrm{kN}
+$$
+
+**Taglio contro resistenza**
+
+$$
+V_{Ed} = 42.4\,\mathrm{kN} \quad \le \quad V_{S,Rd} = 484.8\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{V,\text{Mit Wind}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{484.8\,\mathrm{kN}}{42.4\,\mathrm{kN}} = 11.43 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Anima dietro una lamiera
+
+#### Anima dietro una lamiera – Con vento
+
+##### Diagonale del controvento
+
+**Fin dove l’anima collabora oltre la lamiera: 5 · t\_f, al massimo fino all’estremità del pilastro e fino a metà del vuoto verso l’attacco successivo** *(SIA 263:2013, 4.6.2.1, figura 10)*
+
+$$
+c_1 = 75\,\mathrm{mm}
+$$
+
+**Lunghezza su cui l’anima porta** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_1 = l_1 + 2 \cdot c_1 = 260\,\mathrm{mm} + 2 \cdot 75\,\mathrm{mm} = 410\,\mathrm{mm}
+$$
+
+**Perpendicolarmente all’ala, all’estremità più caricata** *(per impostazione)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_1 \cdot t_w} \cdot \left(H_{Ed} + \frac{6 \cdot M_{Ed}}{b_1}\right) \\
+  &= \frac{1}{410\,\mathrm{mm} \cdot 9\,\mathrm{mm}} \cdot \left(42.4\,\mathrm{kN} + \frac{6 \cdot 0\,\mathrm{kNm}}{410\,\mathrm{mm}}\right) \\
+  &= 11.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Lungo l’ala** *(per impostazione)*
+
+$$
+\tau = \frac{V_{Ed}}{b_1 \cdot t_w} = \frac{42.4\,\mathrm{kN}}{410\,\mathrm{mm} \cdot 9\,\mathrm{mm}} = 11.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(11.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(11.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 23\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente contro limite di snervamento**
+
+$$
+\sigma_{v,Ed} = 23\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{F,\text{Mit Wind}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{23\,\mathrm{N}/\mathrm{mm}^{2}} = 14.70 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Piede di pilastro incastrato: Piede con diagonale
+
+### Forze dal nodo in acciaio
+
+Dal nodo in acciaio «Pilastro sopra il piede»: per ogni combinazione, ciò che resta nel pilastro sotto il suo attacco più basso, fino alla faccia inferiore della piastra di base. Ognuna è una combinazione di questo piede.
+
+> **Ipotesi:** Tra l’attacco più basso e la piastra di base non agisce nulla: N e V restano uguali, M varia di V per l’altezza. Il piede non controlla se il pilastro porta lì questo momento.
+
+> **Ipotesi:** Tutto passa dal pilastro: un fazzoletto saldato anche alla piastra di base qui non le trasmette nulla direttamente.
+
+**Le forze estreme**
+
+| Combinazione | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| Con vento | $42.43$ | $-357.57$ | $-4.24$ |
+
+**Lunghezza della piastra di base, nella direzione dell’anima**
+
+$$
+h_p = 400\,\mathrm{mm}
+$$
+
+**Larghezza della piastra di base, nella direzione delle ali**
+
+$$
+b_p = 300\,\mathrm{mm}
+$$
+
+**Spessore della piastra di base**
+
+$$
+t = 30\,\mathrm{mm}
+$$
+
+**Spessore della saldatura d’angolo tutt’attorno al pilastro**
+
+$$
+a = 6\,\mathrm{mm}
+$$
+
+**Resistenza alla trazione del metallo d’apporto** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tirafondi per lato del pilastro**
+
+$$
+n_A = 2
+$$
+
+**Distanza dei tirafondi tra loro, lungo l’ala** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+p_A = 150\,\mathrm{mm}
+$$
+
+**Distanza dei tirafondi dal bordo della piastra di base, nella direzione dell’anima** *(SIA 263:2013, 6.2.6.2, tabella 17)*
+
+$$
+e_A = 50\,\mathrm{mm}
+$$
+
+**Diametro del ferro nervato**
+
+$$
+\varnothing_A = 20\,\mathrm{mm}
+$$
+
+**Lunghezza dei tirafondi nel calcestruzzo, diritta** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_v = 900\,\mathrm{mm}
+$$
+
+**Distanza libera dei tirafondi dalle barre nella fondazione** *(SIA 262:2025, 5.2.6.3)*
+
+$$
+s_A = 0\,\mathrm{mm}
+$$
+
+**Spessore del giunto di malta** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 30\,\mathrm{mm}
+$$
+
+**Resistenza alla compressione della malta, caratteristica** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Lunghezza del calcestruzzo sotto il pilastro, nella direzione dell’anima**
+
+$$
+L = 1500\,\mathrm{mm}
+$$
+
+**Larghezza del calcestruzzo sotto il pilastro, nella direzione delle ali**
+
+$$
+B = 1500\,\mathrm{mm}
+$$
+
+**Altezza del calcestruzzo sotto il pilastro**
+
+$$
+H = 1000\,\mathrm{mm}
+$$
+
+**Coefficiente d’attrito tra la piastra di base e la malta** *(per impostazione)*
+
+$$
+\mu = 0.2
+$$
+
+#### Forma
+
+HEB 200 su una piastra di base di 400 × 300 × 30 mm, su 30 mm di malta, con 2 tirafondi M20 su ogni lato. N, V e M valgono sul lato inferiore della piastra di base, V lungo l’anima e M attorno all’asse forte.
+
+**Lato della superficie di ripartizione** *(SIA 262:2025, 4.2.1.11, figura 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[1500\,\mathrm{mm};\ 1000\,\mathrm{mm}\right] = 1\,\mathrm{m}
+$$
+
+**Area della piastra di base**
+
+$$
+A_{c0} = 0.12\,\mathrm{m}^{2}
+$$
+
+**Superficie di ripartizione, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, figura 15)*
+
+$$
+A_{c1} = 0.9\,\mathrm{m}^{2}
+$$
+
+**Coefficiente di pressione localizzata** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.9\,\mathrm{m}^{2}}{0.12\,\mathrm{m}^{2}}}\right]\right] = 2.739
+$$
+
+> **Ipotesi:** Una compressione trasversale o un’armatura assorbe le trazioni trasversali sotto il pilastro, come richiede 4.2.1.11.
+
+**Resistenza alla compressione della malta, calcolata come per il calcestruzzo** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Pressione ammessa sotto la piastra di base: calcestruzzo o malta** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[2.739 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Fin dove la piastra di base preme accanto all’ala e all’anima, elasticamente** *(per impostazione)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 30\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 73.9\,\mathrm{mm}
+$$
+
+**Striscia sotto un’ala, lunghezza** *(per impostazione)*
+
+$$
+b_f = \min\left[b_p;\ b + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot 73.9\,\mathrm{mm}\right] = 300\,\mathrm{mm}
+$$
+
+**Striscia sotto un’ala, profondità** *(per impostazione)*
+
+$$
+\begin{aligned}
+  d_f &= t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 15\,\mathrm{mm} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] + \min\left[73.9\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 162.8\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Dall’asse del pilastro al centro della compressione** *(per impostazione)*
+
+$$
+\begin{aligned}
+  z_c &= \frac{h}{2} + \min\left[c;\ \frac{h_p - h}{2}\right] - \frac{d_f}{2} \\
+  &= \frac{200\,\mathrm{mm}}{2} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] - \frac{162.8\,\mathrm{mm}}{2} \\
+  &= 92.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Dall’asse del pilastro ai tirafondi**
+
+$$
+z_t = \frac{h_p}{2} - e_A = \frac{400\,\mathrm{mm}}{2} - 50\,\mathrm{mm} = 150\,\mathrm{mm}
+$$
+
+> **Ipotesi:** N e M passano nel calcestruzzo come coppia: compressione sotto un’ala, trazione nei tirafondi dell’altro lato. Ciò che preme sotto l’anima non conta.
+
+**Dall’ala ai tirafondi: fin qui sporge la piastra di base**
+
+$$
+m = z_t - \frac{h}{2} = 150\,\mathrm{mm} - \frac{200\,\mathrm{mm}}{2} = 50\,\mathrm{mm}
+$$
+
+**Larghezza della piastra di base che porta la trazione fino all’ala: a 45° per ogni tirafondo** *(per impostazione)*
+
+$$
+\begin{aligned}
+  b_t &= \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right] \\
+  &= \min\left[200\,\mathrm{mm};\ \left(2 - 1\right) \cdot \min\left[150\,\mathrm{mm};\ 20\,\mathrm{mm} + 2 \cdot 50\,\mathrm{mm}\right] + 2 \cdot \min\left[\frac{20\,\mathrm{mm}}{2} + 50\,\mathrm{mm};\ \frac{300\,\mathrm{mm} - \left(2 - 1\right) \cdot 150\,\mathrm{mm}}{2}\right]\right] \\
+  &= 200\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Ipotesi:** La piastra di base tiene i tirafondi da sola, come sbalzo a partire dall’ala. Il suo bordo non deve appoggiarsi per questo: quindi nessun effetto leva nei tirafondi.
+
+> **Ipotesi:** I tirafondi sono barre nervate in B500B con filettatura tagliata. Si ancora il loro limite di snervamento, non solo la trazione che agisce: così l’acciaio cede prima del calcestruzzo (SIA 263:2013, 6.8.2.1).
+
+**Saldatura tutt’attorno al pilastro**
+
+$$
+\begin{aligned}
+  U_w &= 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r \\
+  &= 4 \cdot 200\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} - 2 \cdot 9\,\mathrm{mm} - \left(8 - 2 \cdot \pi\right) \cdot 18\,\mathrm{mm} \\
+  &= 1151\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Saldatura nella direzione di V: su entrambi i lati dell’anima**
+
+$$
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right) = 2 \cdot \left(200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) = 268\,\mathrm{mm}
+$$
+
+#### Non verificato
+
+Un momento attorno all’asse debole e una forza di taglio lungo le ali.
+
+L’armatura trasversale nella sovrapposizione dei tirafondi (SIA 262:2025, 5.2.6.2), e come la fondazione trasmette la loro trazione.
+
+Di quanto ruota il piede: non è mai del tutto rigido.
+
+Il pilastro stesso, compresa la sua instabilità flessionale.
+
+La fondazione stessa: flessione, punzonamento e l’armatura contro la trazione trasversale sotto la piastra di base.
+
+Fatica, terremoto e incendio.
+
+### Compressione sotto l’ala
+
+#### Compressione sotto l’ala – Con vento
+
+**Compressione sotto l’ala più caricata** *(per impostazione)*
+
+$$
+C_{Ed} = \frac{N_{Ed}}{2} + \frac{M_{Ed}}{2 \cdot z_c} = \frac{357.6\,\mathrm{kN}}{2} + \frac{4.24\,\mathrm{kNm}}{2 \cdot 92.5\,\mathrm{mm}} = 201.7\,\mathrm{kN}
+$$
+
+**Quanto porta la striscia sotto un’ala** *(per impostazione)*
+
+$$
+C_{Rd} = b_f \cdot d_f \cdot f_{Rd} = 300\,\mathrm{mm} \cdot 162.8\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 906.9\,\mathrm{kN}
+$$
+
+**Compressione contro resistenza**
+
+$$
+C_{Ed} = 201.7\,\mathrm{kN} \quad \le \quad C_{Rd} = 906.9\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{C,\text{Mit Wind}} = \frac{C_{Rd}}{C_{Ed}} = \frac{906.9\,\mathrm{kN}}{201.7\,\mathrm{kN}} = 4.50 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Tirafondi a trazione
+
+#### Tirafondi a trazione – Con vento
+
+Entrambe le ali premono: i tirafondi non ricevono trazione.
+
+### Flessione della piastra di base
+
+#### Flessione della piastra di base – Con vento
+
+Entrambe le ali premono: i tirafondi non ricevono trazione.
+
+### Forza di taglio al piede
+
+#### Forza di taglio al piede – Con vento
+
+**Attrito sotto la piastra di base, con la compressione di questa combinazione** *(per impostazione)*
+
+$$
+V_{Rd} = \mu \cdot N_{Ed} = 0.2 \cdot 357.6\,\mathrm{kN} = 71.5\,\mathrm{kN}
+$$
+
+**Forza di taglio contro attrito**
+
+$$
+V_{Ed} = 42.4\,\mathrm{kN} \quad \le \quad V_{Rd} = 71.5\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{V,\text{Mit Wind}} = \frac{V_{Rd}}{V_{Ed}} = \frac{71.5\,\mathrm{kN}}{42.4\,\mathrm{kN}} = 1.69 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Saldature d’angolo al piede
+
+#### Saldature d’angolo al piede – Con vento
+
+**Sforzo normale per lunghezza, sulla saldatura tutt’attorno** *(per impostazione)*
+
+$$
+q_{N,Ed} = \frac{N_{Ed}}{U_w} = \frac{357.6\,\mathrm{kN}}{1151\,\mathrm{mm}} = 311\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza su un’ala, dovuta al momento** *(per impostazione)*
+
+$$
+q_{M,Ed} = \frac{M_{Ed}}{\left(h - t_f\right) \cdot l_f} = \frac{4.24\,\mathrm{kNm}}{\left(200\,\mathrm{mm} - 15\,\mathrm{mm}\right) \cdot 355\,\mathrm{mm}} = 65\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Insieme all’attacco dell’ala più caricata** *(per impostazione)*
+
+$$
+F_{f,Ed} = q_{N,Ed} + q_{M,Ed} = 311\,\mathrm{N}/\mathrm{mm} + 65\,\mathrm{N}/\mathrm{mm} = 375\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza di taglio per lunghezza, sulle saldature nella sua direzione** *(per impostazione)*
+
+$$
+q_{V,Ed} = \frac{V_{Ed}}{l_V} = \frac{42.4\,\mathrm{kN}}{268\,\mathrm{mm}} = 158\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Risultante per lunghezza sull’anima** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{w,Ed} = \sqrt{\left(q_{N,Ed}\right)^{2} + \left(q_{V,Ed}\right)^{2}} = \sqrt{\left(311\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(158\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 349\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata nella gola** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata lungo il lato** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza contro resistenza della saldatura**
+
+$$
+F_{f,Ed} = 375\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza per lunghezza contro resistenza della saldatura**
+
+$$
+F_{w,Ed} = 349\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{375\,\mathrm{N}/\mathrm{mm}} = 3.91 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -26016,6 +27030,12 @@ $$
 C_{Rd} = b_f \cdot d_f \cdot f_{Rd}
 $$
 
+**Compressione sotto l’ala più caricata** *(per impostazione)*
+
+$$
+C_{Ed} = \frac{N_{Ed}}{2} + \frac{M_{Ed}}{2 \cdot z_c}
+$$
+
 ### Tirafondi a trazione
 
 **Trazione per tirafondo**
@@ -28900,6 +29920,75 @@ $$
 
 > **Nota:** Instabilità flessionale del fazzoletto – GZT: La lamiera non è compressa.
 
+### Diagonale del controvento
+
+**Dati del collegamento**
+
+$$
+n = 3 \qquad t = 10\,\mathrm{mm} \qquad a = 4\,\mathrm{mm} \qquad l_K = 260\,\mathrm{mm} \qquad \alpha = 45{}^{\circ} \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $N_{Ed}\ [\mathrm{kN}]$ | M nei bulloni [kNm] | Perpendicolare alla saldatura [kN] | Lungo la saldatura [kN] | M presso la saldatura [kNm] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Con vento | $60.0$ | $1.35$ | $42.4$ | $42.4$ | $0.00$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Taglio dei bulloni | Con vento | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 22.9\,\mathrm{kN}$ | $4.10$ |
+| Rifollamento | Con vento | $1 = 1$ | $\eta_s = 0.236$ | $4.25$ |
+| Rottura attraverso i fori | Con vento | $R_{Rd,s,b} = 280.4\,\mathrm{kN}$ | $N_{Ed} = 60.0\,\mathrm{kN}$ | $4.67$ |
+| Tensione nella lamiera | Con vento | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 43.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $7.78$ |
+| Saldatura d’angolo | Con vento | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 115\,\mathrm{N}/\mathrm{mm}$ | $8.49$ |
+| Instabilità flessionale del fazzoletto | Con vento | – | – | – |
+
+> **Nota:** Instabilità flessionale del fazzoletto – Con vento: La lamiera non è compressa.
+
+### Pilastro sopra il piede
+
+**Dati del collegamento**
+
+$$
+
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | N in alto [kN] | N in basso [kN] | V in basso [kN] | M in basso [kNm] | Taglio massimo nell’anima [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Con vento | $-400.0$ | $-357.6$ | $42.4$ | $4.2$ | $42.4$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Pilastro al nodo | Con vento | $N_{Rd} = 2640.9\,\mathrm{kN}$ | $N_{Ed} = 400.0\,\mathrm{kN}$ | $6.60$ |
+| Taglio nel pilastro | Con vento | $V_{S,Rd} = 484.8\,\mathrm{kN}$ | $V_{Ed} = 42.4\,\mathrm{kN}$ | $11.43$ |
+| Anima dietro una lamiera | Con vento | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 23.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $14.70$ |
+
+### Piede con diagonale
+
+**Dati del collegamento**
+
+$$
+h_p = 400\,\mathrm{mm} \qquad b_p = 300\,\mathrm{mm} \qquad t = 30\,\mathrm{mm} \qquad a = 6\,\mathrm{mm} \qquad n_A = 2 \qquad e_A = 50\,\mathrm{mm} \qquad l_v = 900\,\mathrm{mm}
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | M sotto la piastra di base [kNm] | C sull’ala [kN] | T dei tirafondi [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Con vento | $-357.6$ | $42.4$ | $4.24$ | $201.7$ | $0.0$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compressione sotto l’ala | Con vento | $C_{Rd} = 906.9\,\mathrm{kN}$ | $C_{Ed} = 201.7\,\mathrm{kN}$ | $4.50$ |
+| Tirafondi a trazione | Con vento | – | – | – |
+| Flessione della piastra di base | Con vento | – | – | – |
+| Forza di taglio al piede | Con vento | $V_{Rd} = 71.5\,\mathrm{kN}$ | $V_{Ed} = 42.4\,\mathrm{kN}$ | $1.69$ |
+| Saldature d’angolo al piede | Con vento | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 375\,\mathrm{N}/\mathrm{mm}$ | $3.91$ |
+
+> **Nota:** Tirafondi a trazione – Con vento, Flessione della piastra di base – Con vento: Entrambe le ali premono: i tirafondi non ricevono trazione.
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -30205,6 +31294,47 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità Saldature sul tubo – GZT | $\alpha_{FwR,\text{GZT}}$ | $1.47$ |  | calcolato |
 | Larghezza dell’intaglio nel tubo | $s_R$ | $14$ | mm | Valore predefinito |
 | Spessore del fazzoletto | $t$ | $12$ | mm | Valore predefinito |
+| Spessore della saldatura d’angolo, su ogni lato della lamiera | $a$ | $4$ | mm | Valore predefinito |
+| Inclinazione tra l’asta e la saldatura | $\alpha$ | $45$ | ° | Valore predefinito |
+| Bulloni in fila | $n$ | $3$ |  | Valore predefinito |
+| Larghezza della lamiera alla sua estremità, perpendicolarmente all’asta | $b_K$ | $120$ | mm | Valore predefinito |
+| Distanza dal bordo, all’estremità dell’asta | $e_1$ | $40$ | mm | Valore predefinito |
+| Distanza nella lamiera fino alla sua estremità | $e_K$ | $40$ | mm | Valore predefinito |
+| Dalla linea di sistema al centro della saldatura, lungo la saldatura | $e_N$ | $0$ | mm | Valore predefinito |
+| Resistenza alla trazione del metallo d’apporto | $f_{uE}$ | $510$ | N/mm² | Valore predefinito |
+| Dalla saldatura all’estremità dell’asta, sulla linea di sistema | $g$ | $60$ | mm | Valore predefinito |
+| Lunghezza della saldatura | $l_K$ | $260$ | mm | Valore predefinito |
+| Grado di conformità Taglio dei bulloni – Con vento | $\alpha_{Fv,\text{Mit Wind}}$ | $4.10$ |  | calcolato |
+| Grado di conformità Tensione nella lamiera – Con vento | $\alpha_{sig,\text{Mit Wind}}$ | $7.78$ |  | calcolato |
+| Grado di conformità Saldatura d’angolo – Con vento | $\alpha_{Fw,\text{Mit Wind}}$ | $8.49$ |  | calcolato |
+| Grado di conformità Rifollamento – Con vento | $\alpha_{Fb,\text{Mit Wind}}$ | $4.25$ |  | calcolato |
+| Grado di conformità Rottura attraverso i fori – Con vento | $\alpha_{net,\text{Mit Wind}}$ | $4.67$ |  | calcolato |
+| Distanza tra i bulloni lungo l’asta | $p_1$ | $60$ | mm | Valore predefinito |
+| Spessore del fazzoletto | $t$ | $10$ | mm | Valore predefinito |
+| Dal dorso del profilo angolare ai bulloni | $w$ | $45$ | mm | Valore predefinito |
+| Grado di conformità Anima dietro una lamiera – Con vento | $\alpha_{F,\text{Mit Wind}}$ | $14.70$ |  | calcolato |
+| Grado di conformità Pilastro al nodo – Con vento | $\alpha_{M-N,\text{Mit Wind}}$ | $6.60$ |  | calcolato |
+| Grado di conformità Taglio nel pilastro – Con vento | $\alpha_{V,\text{Mit Wind}}$ | $11.43$ |  | calcolato |
+| Larghezza del calcestruzzo sotto il pilastro, nella direzione delle ali | $B$ | $1500$ | mm | Valore predefinito |
+| Diametro del ferro nervato | $\varnothing_A$ | $20$ | mm | Valore predefinito |
+| Altezza del calcestruzzo sotto il pilastro | $H$ | $1000$ | mm | Valore predefinito |
+| Lunghezza del calcestruzzo sotto il pilastro, nella direzione dell’anima | $L$ | $1500$ | mm | Valore predefinito |
+| Spessore della saldatura d’angolo tutt’attorno al pilastro | $a$ | $6$ | mm | Valore predefinito |
+| Larghezza della piastra di base, nella direzione delle ali | $b_p$ | $300$ | mm | Valore predefinito |
+| Distanza dei tirafondi dal bordo della piastra di base, nella direzione dell’anima | $e_A$ | $50$ | mm | Valore predefinito |
+| Resistenza alla compressione della malta, caratteristica | $f_{ck,m}$ | $50$ | N/mm² | Valore predefinito |
+| Resistenza alla trazione del metallo d’apporto | $f_{uE}$ | $510$ | N/mm² | Valore predefinito |
+| Lunghezza della piastra di base, nella direzione dell’anima | $h_p$ | $400$ | mm | Valore predefinito |
+| Lunghezza dei tirafondi nel calcestruzzo, diritta | $l_v$ | $900$ | mm | Valore predefinito |
+| Coefficiente d’attrito tra la piastra di base e la malta | $\mu$ | $0.2$ |  | Valore predefinito |
+| Tirafondi per lato del pilastro | $n_A$ | $2$ |  | Valore predefinito |
+| Grado di conformità Compressione sotto l’ala – Con vento | $\alpha_{C,\text{Mit Wind}}$ | $4.50$ |  | calcolato |
+| Grado di conformità Saldature d’angolo al piede – Con vento | $\alpha_{Fw,\text{Mit Wind}}$ | $3.91$ |  | calcolato |
+| Grado di conformità Forza di taglio al piede – Con vento | $\alpha_{V,\text{Mit Wind}}$ | $1.69$ |  | calcolato |
+| Distanza dei tirafondi tra loro, lungo l’ala | $p_A$ | $150$ | mm | Valore predefinito |
+| Distanza libera dei tirafondi dalle barre nella fondazione | $s_A$ | $0$ | mm | Valore predefinito |
+| Spessore della piastra di base | $t$ | $30$ | mm | Valore predefinito |
+| Spessore del giunto di malta | $t_m$ | $30$ | mm | Valore predefinito |
 | Spessore della saldatura d’angolo, su ogni lato della lamiera | $a$ | $6$ | mm | Valore predefinito |
 | Distanza dal bordo nella lamiera in alto e in basso | $e_1$ | $40$ | mm | Valore predefinito |
 | Distanza nella lamiera fino alla sua estremità | $e_2$ | $40$ | mm | Valore predefinito |

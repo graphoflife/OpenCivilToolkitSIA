@@ -363,6 +363,10 @@ export const ZEICHEN = {
   'vb-anschluesse': {
     pfade: ['M9.5 1.5v21 M14.5 1.5v21', 'M1.5 9h8 M1.5 14h8', 'M14.5 9h8 M14.5 14h8'],
   },
+  // Zwei Streben an der Stütze, ein Pfeil nach unten in die Fussplatte.
+  'vb-vom-knoten': {
+    pfade: ['M12 1.5v14 M9.8 13.3l2.2 2.2 2.2-2.2', 'M12 8L4 2 M12 8l8-6', 'M4 19h16v2.5H4z'],
+  },
   // Von oben auf die Stütze geschaut, der Anschluss auf seiner Seite.
   'vb-seite-links': {
     pfade: ['M10 6v12 M18 6v12 M10 12h8', 'M2 12h8'],

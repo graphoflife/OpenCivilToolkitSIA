@@ -5752,4 +5752,51 @@ SAETZE: Dict[str, str] = {
             "the [Normalkraft:sg], tension is positive. In compression the [Blech:sg] may buckle "
             "before the [Stab:sg]: this is computed where the [Stab:sg] holds it on both sides. "
             "The app does not check [Knicken:sg] of the [Stab:sg]"),
+    (
+        "Alles geht durch die Stütze: ein Knotenblech, das auch an der Fussplatte angeschweisst "
+        "ist, gibt ihr hier nichts direkt ab."):
+        (
+            "Everything passes through the [Stütze:sg]: [Knotenblech:a] that is also welded to the"
+            " [Fussplatte:sg] passes nothing on to it directly here."),
+    "Aus dem Stahlknoten kommt keine Kombination.": "No combination comes from the steel joint.",
+    (
+        "Aus dem Stahlknoten «{system}»: je Kombination, was unter seinem untersten Anschluss in "
+        "der Stütze bleibt, bis zur Unterkante der Fussplatte. Jede ist eine Kombination dieses "
+        "Fusses."):
+        (
+            "From the steel joint “{system}”: for each combination, what remains in the "
+            "[Stütze:sg] below its lowest attachment, down to the underside of the "
+            "[Fussplatte:sg]. Each is a combination of this base."),
+    "Kräfte aus dem Stahlknoten": "Forces from the steel joint",
+    (
+        "Streben oder Träger gleich über der Fussplatte: der Stahlknoten zählt sie zusammen, und "
+        "der Fuss bekommt, was in der Stütze bleibt"):
+        (
+            "braces or [Träger:pl] just above the [Fussplatte:sg]: the steel joint adds them up, "
+            "and the base gets what remains in the [Stütze:sg]"),
+    (
+        "Zwischen dem untersten Anschluss und der Fussplatte wirkt nichts: N und V bleiben gleich,"
+        " M ändert sich um V mal die Höhe. Ob die Stütze dort dieses Moment trägt, prüft der Fuss "
+        "nicht."):
+        (
+            "Nothing acts between the lowest attachment and the [Fussplatte:sg]: N and V stay the "
+            "same, M changes by V times the height. Whether the [Stütze:sg] carries this "
+            "[Moment:sg] there is not checked by the base."),
+    "dasselbe Profil und derselbe Stahl wie im Knoten":
+        "the same [Profil:sg] and the same steel as in the [Knoten:sg]",
+    (
+        "die Querkraft unter dem Knoten gibt bis zur Fussplatte ein Moment: je höher er sitzt, "
+        "desto grösser"):
+        (
+            "the [Querkraft:sg] below the [Knoten:sg] gives [Moment:a] down to the "
+            "[Fussplatte:sg]: the higher it sits, the larger"),
+    "jede Kombination des Knotens gilt auch hier, unter demselben Namen":
+        "every combination of the [Knoten:sg] also applies here, under the same name",
+    (
+        "wo die Unterkante der Fussplatte liegt, im selben Mass wie die Höhen im Knoten. Tiefer "
+        "als alles, was dort sitzt, und die Dicke der Platte dazu"):
+        (
+            "where the underside of the [Fussplatte:sg] lies, measured like the heights in the "
+            "[Knoten:sg]. Lower than everything that sits there, plus the thickness of the "
+            "[Fussplatte:sg]"),
 }

@@ -244,4 +244,24 @@ SAETZE: Dict[str, str] = {
     "Welche Seite des Rohrs in der Ebene des Blechs liegt":
         "Which side of the [Rohr:sg] lies in the plane of the [Blech:sg]",
     "Der Stahl des Rohrs": "The steel of the [Rohr:sg]",
+    (
+        "Sitzen gleich über der Fussplatte Streben oder Träger? Ein Stahlknoten fasst sie "
+        "zusammen, und was unter ihm in der Stütze bleibt, geht in diesen Fuss: je Kombination des"
+        " Knotens eine hier."):
+        (
+            "Are there braces or [Träger:pl] just above the [Fussplatte:sg]? A steel joint groups "
+            "them, and what remains in the [Stütze:sg] below it goes into this base: one here for "
+            "each combination of the [Knoten:sg]."),
+    "Der Stahlknoten, dessen Stütze in diesem Fuss steht – leer: keiner":
+        "The steel joint whose [Stütze:sg] stands on this base – empty: none",
+    "Wo die Unterkante der Fussplatte liegt, im Mass der Höhen des Knotens":
+        (
+            "Where the underside of the [Fussplatte:sg] lies, measured like the heights of the "
+            "[Knoten:sg]"),
+    "Kein Stahlknoten gewählt – der Fuss rechnet nur seine eigenen Kombinationen.":
+        "No steel joint selected – the base only calculates its own combinations.",
+    "Noch kein Stahlknoten im Projekt.": "No steel joint yet.",
+    "Aus dem Stahl­knoten": "From the steel joint",
+    "Kombinationen aus dem Stahlknoten": "Combinations from the steel joint",
+    "kein Stahlknoten": "no steel joint",
 }

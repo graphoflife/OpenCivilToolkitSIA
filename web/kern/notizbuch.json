@@ -20034,6 +20034,22 @@
       ]
     },
     {
+      "name": "opencivil.projekt.aufbau.vom_knoten",
+      "pfad": "Python/opencivil.projekt.aufbau.vom_knoten.md",
+      "art": "modul",
+      "kurz": "die Kombinationen eines Stützenfusses aus dem Stahlknoten über ihm.",
+      "stichworte": [
+        "VomKnoten",
+        "VomKnoten.sammlung",
+        "VomKnoten.herleitung",
+        "vom_knoten",
+        "_rechnet_nicht",
+        "_dieselbe_stuetze",
+        "_darunter",
+        "_alles_getragen"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aufbau.von_stabenden",
       "pfad": "Python/opencivil.projekt.aufbau.von_stabenden.md",
       "art": "modul",
@@ -20048,6 +20064,7 @@
         "sammlung_aus",
         "von_stabenden",
         "_querkraft",
+        "querkraft_der",
         "_alles_getragen",
         "_andere_profile"
       ]
@@ -20351,7 +20368,8 @@
         "_ankerplatten",
         "_koecher",
         "_stahlknoten",
-        "_rohre"
+        "_rohre",
+        "_fuss_mit_streben"
       ]
     },
     {
@@ -20510,6 +20528,7 @@
         "koecher",
         "stahlknoten",
         "rohranschluss",
+        "fuss_unter_dem_knoten",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -21403,9 +21422,11 @@
       "art": "modul",
       "kurz": "der Fuss einer Stahlstütze und ein Stahlträger auf Beton, wie die Oberfläche ihn beschreibt.",
       "stichworte": [
+        "VomKnotenEintrag",
         "Fussteil",
         "Fussteil.mit_knagge",
         "Fussteil.traeger_der_vorgaben",
+        "Fussteil.bezuege",
         "Fussteil.wahlen",
         "Fussteil.regeln_der_art",
         "Fussteil.profil_des_stabs",
@@ -22895,6 +22916,9 @@
         "aeusserste",
         "Stabendenherleitung",
         "Stabendenherleitung.rechne",
+        "Stabendenherleitung.ohne_kombination",
+        "Stabendenherleitung.woher",
+        "Stabendenherleitung.annahmen",
         "Stabendenherleitung._tabelle"
       ]
     },
@@ -25143,6 +25167,21 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.fusskraefte",
+      "pfad": "Python/opencivil.verbindungen.fusskraefte.md",
+      "art": "modul",
+      "kurz": "was von einem Stahlknoten in den Stützenfuss darunter geht.",
+      "stichworte": [
+        "Fusskraefte",
+        "Fusskraefte.name",
+        "am_fuss",
+        "Fusskraefteherleitung",
+        "Fusskraefteherleitung.ohne_kombination",
+        "Fusskraefteherleitung.woher",
+        "Fusskraefteherleitung.annahmen"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.gruppe",
       "pfad": "Python/opencivil.verbindungen.gruppe.md",
       "art": "modul",
@@ -27029,7 +27068,7 @@
         "leer",
         "trotzdem",
         "situation",
-        "_aus_system",
+        "_von_aussen",
         "_legende",
         "_am_meisten",
         "katalog"

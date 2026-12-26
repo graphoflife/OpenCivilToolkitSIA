@@ -1,5 +1,5 @@
 ---
-erzeugt: d8619eeab4e1
+erzeugt: b33dee1be773
 art: modul
 tags: [modul]
 ---
@@ -96,6 +96,7 @@ in einer Datei von ueber tausend Zeilen.
 - [[opencivil.projekt.aufbau.stuetzmauer]] – eine Stützmauer wird Rechnung.
 - [[opencivil.projekt.aufbau.systemkombinationen]] – die Kombinationen eines Balkensystems für ein anderes Bauteil.
 - [[opencivil.projekt.aufbau.verbindung]] – eine Verbindung wird Rechnung.
+- [[opencivil.projekt.aufbau.vom_knoten]] – die Kombinationen eines Stützenfusses aus dem Stahlknoten über ihm.
 - [[opencivil.projekt.aufbau.von_stabenden]] – die Kombinationen einer Verbindung aus einem Balkensystem.
 - [[opencivil.projekt.aufbau.zeichnung]] – was die Zeichnungen in der Ebene gleich lesen.
 

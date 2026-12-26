@@ -241,4 +241,22 @@ SAETZE: Dict[str, str] = {
     "Welche Seite des Rohrs in der Ebene des Blechs liegt":
         "Quel côté [Rohr:du] est dans le plan [Blech:du]",
     "Der Stahl des Rohrs": "L’acier [Rohr:du]",
+    "Wo die Unterkante der Fussplatte liegt, im Mass der Höhen des Knotens":
+        "Où se trouve la face inférieure [Fussplatte:du], mesurée comme les hauteurs [Knoten:du]",
+    (
+        "Sitzen gleich über der Fussplatte Streben oder Träger? Ein Stahlknoten fasst sie "
+        "zusammen, und was unter ihm in der Stütze bleibt, geht in diesen Fuss: je Kombination des"
+        " Knotens eine hier."):
+        (
+            "Y a-t-il des diagonales ou [Träger:des] juste au-dessus [Fussplatte:du] ? [Knoten:Un]"
+            " en acier les réunit, et ce qui reste dessous dans [Stütze:le] va dans ce pied : une "
+            "combinaison ici pour chacune [Knoten:du]."),
+    "Der Stahlknoten, dessen Stütze in diesem Fuss steht – leer: keiner":
+        "[Knoten:Le] en acier dont [Stütze:le] repose sur ce pied – vide : aucun",
+    "Kein Stahlknoten gewählt – der Fuss rechnet nur seine eigenen Kombinationen.":
+        "[Knoten:Aucun] en acier choisi – le pied ne calcule que ses propres combinaisons.",
+    "Noch kein Stahlknoten im Projekt.": "Pas encore [Knoten:de] en acier.",
+    "Aus dem Stahl­knoten": "Depuis [Knoten:le] en acier",
+    "Kombinationen aus dem Stahlknoten": "Combinaisons issues [Knoten:du] en acier",
+    "kein Stahlknoten": "[Knoten:aucun] en acier",
 }

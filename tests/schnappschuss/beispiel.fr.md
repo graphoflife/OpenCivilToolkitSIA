@@ -1,6 +1,6 @@
 # Beispiel
 
-990 calculs effectués, 1156 valeurs déterminées.
+1038 calculs effectués, 1200 valeurs déterminées.
 
 ## Développement
 
@@ -17494,6 +17494,1020 @@ $$
 
 La tôle n’est pas comprimée.
 
+### Barre sur un gousset : Diagonale du contreventement
+
+**Boulons en file**
+
+$$
+n = 3
+$$
+
+**Entraxe des boulons le long de la barre** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Distance au bord, à l’extrémité de la barre** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Distance dans la tôle jusqu’à son extrémité** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+e_K = 40\,\mathrm{mm}
+$$
+
+**Du dos de la cornière aux boulons**
+
+$$
+w = 45\,\mathrm{mm}
+$$
+
+**Épaisseur du gousset**
+
+$$
+t = 10\,\mathrm{mm}
+$$
+
+**Largeur de la tôle à son extrémité, perpendiculairement à la barre**
+
+$$
+b_K = 120\,\mathrm{mm}
+$$
+
+**Inclinaison entre la barre et la soudure**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**De la soudure à l’extrémité de la barre, sur la ligne de système**
+
+$$
+g = 60\,\mathrm{mm}
+$$
+
+**Longueur de la soudure**
+
+$$
+l_K = 260\,\mathrm{mm}
+$$
+
+**De la ligne de système au milieu de la soudure, le long de la soudure**
+
+$$
+e_N = 0\,\mathrm{mm}
+$$
+
+**Épaisseur de la soudure d’angle, de chaque côté de la tôle**
+
+$$
+a = 4\,\mathrm{mm}
+$$
+
+**Résistance à la traction du métal d’apport** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Forme
+
+L 80 x 80 x 8 sur un gousset de 10 mm, avec 3 boulons M20 8.8 en file, en simple cisaillement.
+
+**Du dos de la cornière à son axe de gravité**
+
+$$
+e_s = 22.6\,\mathrm{mm}
+$$
+
+**Distance des boulons à l’axe de gravité**
+
+$$
+e_r = \left|w - e_s\right| = \left|45\,\mathrm{mm} - 22.6\,\mathrm{mm}\right| = 22.4\,\mathrm{mm}
+$$
+
+**Largeur qui porte dans le gousset au droit du boulon le plus en arrière** *(par défaut)*
+
+$$
+\begin{aligned}
+  b_{eff} &= 2 \cdot \min\left(\left(n - 1\right) \cdot p_1 \cdot \tan 30^{\circ};\ c\right) \\
+  &= 2 \cdot \min\left(\left(3 - 1\right) \cdot 60\,\mathrm{mm} \cdot \tan 30^{\circ};\ 69\,\mathrm{mm}\right) \\
+  &= 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Hypothèse:** La force de la barre passe par son axe de gravité. Les boulons sont à côté et portent en plus le moment N · e\_r.
+
+> **Hypothèse:** Dans le gousset, la force se diffuse à 30° depuis le boulon le plus en avant, au plus jusqu’au bord le plus proche ; c est la distance jusque-là.
+
+> **Hypothèse:** À la soudure, N se décompose selon l’angle α : N · sin α perpendiculairement, N · cos α le long. Si son milieu est à côté de la ligne de système, le moment N · sin α · e\_N s’y ajoute.
+
+#### Non vérifié
+
+La membrure ou la colonne à la soudure.
+
+Le flambage de la barre.
+
+Le flambage de la tôle en compression.
+
+S’il y a de la place pour la clé à côté du congé de la cornière.
+
+Fatigue, séisme et incendie.
+
+### Cisaillement des boulons
+
+#### Cisaillement des boulons – Avec vent
+
+**Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{60\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 20\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 11.2\,\mathrm{kN}
+$$
+
+**Force du boulon le plus sollicité**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(20\,\mathrm{kN}\right)^{2} + \left(11.2\,\mathrm{kN}\right)^{2}} = 22.9\,\mathrm{kN}
+$$
+
+**Résistance à la traction du boulon, classe de résistance 8.8** *(SIA 263:2013, 3.4.2, tableau 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Section résistante M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Résistance au cisaillement par boulon et par plan de cisaillement** *(SIA 263:2013, tableau 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Force du boulon contre résistance au cisaillement**
+
+$$
+F_{v,Ed} = 22.9\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fv,\text{Mit Wind}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{22.9\,\mathrm{kN}} = 4.10 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Pression latérale
+
+#### Pression latérale – Avec vent
+
+**Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{60\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 20\,\mathrm{kN}
+$$
+
+**Part perpendiculaire à la barre, due à V et M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 11.2\,\mathrm{kN}
+$$
+
+**Cornière : pression latérale le long de la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,x} &= 0.85 \cdot \frac{e_{1,s,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 100.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Cornière : pression latérale perpendiculairement à la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,z} &= 0.85 \cdot \frac{e_{1,s,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{35\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 88.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Cornière : les deux directions ensemble**
+
+$$
+\eta_s = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,s,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,s,z}}\right)^{2}} = \sqrt{\left(\frac{20\,\mathrm{kN}}{100.9\,\mathrm{kN}}\right)^{2} + \left(\frac{11.2\,\mathrm{kN}}{88.3\,\mathrm{kN}}\right)^{2}} = 0.236
+$$
+
+**Gousset : pression latérale le long de la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Gousset : pression latérale perpendiculairement à la barre** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+F_{b,Rd,p,z} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 195.8\,\mathrm{kN}
+$$
+
+**Gousset : les deux directions ensemble**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{20\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2} + \left(\frac{11.2\,\mathrm{kN}}{195.8\,\mathrm{kN}}\right)^{2}} = 0.169
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fb,\text{Mit Wind}} = \frac{1}{\eta_s} = \frac{1}{0.236} = 4.25 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Rupture à travers les trous
+
+#### Rupture à travers les trous – Avec vent
+
+**Cornière : la section entière plastifie** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd,s,pl} = \frac{A_{s} \cdot f_y}{\gamma_{M1}} = \frac{1227\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 414.8\,\mathrm{kN}
+$$
+
+**Cornière : Rupture à travers le boulon le plus en avant**
+
+$$
+\begin{aligned}
+  A_{t,s,net} &= \left(l_{t,s,net} - n_{t,s,net} \cdot d_0\right) \cdot t_s \\
+  &= \left(153.3\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} \\
+  &= 1051\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Cornière : Rupture à travers le boulon le plus en avant** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,s,net} = \frac{0.9 \cdot f_u \cdot A_{t,s,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1051\,\mathrm{mm}^{2}}{1.25} = 385.8\,\mathrm{kN}
+$$
+
+**Cornière : un bloc s’arrache du côté**
+
+$$
+A_{t,s,b} = \left(l_{t,s,b} - n_{t,s,b} \cdot d_0\right) \cdot t_s = \left(35\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 192\,\mathrm{mm}^{2}
+$$
+
+**Cornière : aire de cisaillement, sans déduction des trous**
+
+$$
+A_{v,s,b} = l_{v,s,b} \cdot t_s = 160\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 1280\,\mathrm{mm}^{2}
+$$
+
+**Cornière : un bloc s’arrache du côté** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,s,b} &= \frac{0.9 \cdot f_u \cdot A_{t,s,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,s,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 192\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1280\,\mathrm{mm}^{2}}{1.25} \\
+  &= 280.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Gousset : Rupture à travers le boulon le plus en arrière**
+
+$$
+\begin{aligned}
+  A_{t,p,net} &= \left(l_{t,p,net} - n_{t,p,net} \cdot d_0\right) \cdot t_p \\
+  &= \left(138\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} \\
+  &= 1160\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Gousset : Rupture à travers le boulon le plus en arrière** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,p,net} = \frac{0.9 \cdot f_u \cdot A_{t,p,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1160\,\mathrm{mm}^{2}}{1.25} = 426.1\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{net,\text{Mit Wind}} = \frac{R_{Rd,s,b}}{N_{Ed}} = \frac{280.4\,\mathrm{kN}}{60\,\mathrm{kN}} = 4.67 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Contrainte dans la tôle
+
+#### Contrainte dans la tôle – Avec vent
+
+##### Dans la bande derrière les boulons
+
+**Contrainte normale maximale dans la tôle**
+
+$$
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{60\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 138\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(138\,\mathrm{mm}\right)^{2}} \\
+  &= 43.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Contrainte de cisaillement dans la tôle, uniformément répartie**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 138\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(43.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 43.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 43.5\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### À la soudure
+
+**Contrainte normale maximale dans la tôle**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{42.4\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 260\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(260\,\mathrm{mm}\right)^{2}} = 16.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de cisaillement dans la tôle, uniformément répartie**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{42.4\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 260\,\mathrm{mm}} = 16.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(16.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(16.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 32.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 32.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{sig,\text{Mit Wind}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{43.5\,\mathrm{N}/\mathrm{mm}^{2}} = 7.78 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Soudure d’angle
+
+#### Soudure d’angle – Avec vent
+
+**Par soudure au point extrême, due à N et M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{42.4\,\mathrm{kN}}{2 \cdot 260\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(260\,\mathrm{mm}\right)^{2}} = 82\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Par soudure, due à V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{42.4\,\mathrm{kN}}{2 \cdot 260\,\mathrm{mm}} = 82\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résultante par longueur** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(82\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(82\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 115\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée par la gorge** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée le long du côté** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force par longueur contre résistance de la soudure**
+
+$$
+F_{Ed} = 115\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{115\,\mathrm{N}/\mathrm{mm}} = 8.49 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Flambage du gousset
+
+#### Flambage du gousset – Avec vent
+
+La tôle n’est pas comprimée.
+
+### Nœud en acier : Colonne au-dessus du pied
+
+#### Forme
+
+Une colonne HEB 200 avec 1 raccord.
+
+**Ce qui se trouve sur la colonne**
+
+| Raccord | Côté | $z\ [\mathrm{mm}]$ |
+| :--- | :--- | ---: |
+| Diagonale du contreventement | Droite | $0$ |
+
+**Aire de cisaillement de la colonne** *(SIA 263:2013, 5.1.4.1, (41a))*
+
+$$
+A_{v,z} = 2483\,\mathrm{mm}^{2}
+$$
+
+**Ce que l’âme de la colonne porte au cisaillement** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}} = \frac{205\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2483\,\mathrm{mm}^{2}}{1.05} = 484.8\,\mathrm{kN}
+$$
+
+> **Hypothèse:** N, V et M de la colonne s’appliquent juste au-dessus du raccord le plus haut, et chaque raccord apporte les forces de sa combinaison du même nom.
+
+> **Hypothèse:** Une poutre sans moment appuie sur la colonne à côté de son axe : elle la fléchit avec son effort tranchant multiplié par la distance jusqu’à son articulation.
+
+> **Hypothèse:** Les forces d’une poutre s’appliquent à la face de la colonne. Un système de poutres les donne dans son axe : le moment dans la colonne s’écarte alors de celui du système, l’écart valant l’effort tranchant multiplié par cette distance.
+
+#### Non vérifié
+
+Les raccords eux-mêmes : chacun est vérifié dans son propre assemblage.
+
+Le flambage de la colonne : seules comptent ici ses sections au nœud.
+
+Fatigue, séisme et incendie.
+
+### Colonne au nœud
+
+#### Colonne au nœud – Avec vent
+
+**Ce que les raccords introduisent dans la colonne : H horizontal, F vertical vers le haut, plus le moment autour de son axe**
+
+| Raccord | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Diagonale du contreventement | $0$ | $42.4$ | $42.4$ | $4.2$ |
+
+**Équilibre de haut en bas : F\_i vertical vers le haut, H\_i horizontal vers la droite, s\_i depuis l’axe de la colonne** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**La colonne de haut en bas**
+
+| Emplacement | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 0 mm, juste au-dessus | $-400.0$ | $0.0$ | $0.0$ |
+| z = 0 mm, juste au-dessous | $-357.6$ | $42.4$ | $4.2$ |
+
+Position déterminante : z = 0 mm, juste au-dessus.
+
+**Tôles de la colonne**
+
+| Tôle | Tableau | $c/t$ | $\alpha$ | $\psi$ | $\text{Limites}\ 1 / 2 / 3$ | Classe |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| HEB 200 : Aile supérieure, à gauche | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200 : Aile supérieure, à droite | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200 : Aile inférieure, à gauche | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200 : Aile inférieure, à droite | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200 : Âme | 5a | $134.0/9.0 = 14.9$ | $1.00$ | $1.00$ | $26.8 / 30.9 / 34.2$ | $1$ |
+
+**Classe de section** *(SIA 263:2013, 4.3.1.3; tableaux 5a et 5b)*
+
+$$
+\mathrm{QK} = 1
+$$
+
+**Résistance à l’effort normal** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd} = A \cdot f_{yd} = 7811\,\mathrm{mm}^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 2640.9\,\mathrm{kN}
+$$
+
+**Action face à la résistance de la colonne**
+
+$$
+N_{Ed} = 400\,\mathrm{kN} \quad \le \quad N_{Rd} = 2640.9\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{M-N,\text{Mit Wind}} = \frac{N_{Rd}}{N_{Ed}} = \frac{2640.9\,\mathrm{kN}}{400\,\mathrm{kN}} = 6.60 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Cisaillement dans la colonne
+
+#### Cisaillement dans la colonne – Avec vent
+
+**Ce que les raccords introduisent dans la colonne : H horizontal, F vertical vers le haut, plus le moment autour de son axe**
+
+| Raccord | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Diagonale du contreventement | $0$ | $42.4$ | $42.4$ | $4.2$ |
+
+**Équilibre de haut en bas : F\_i vertical vers le haut, H\_i horizontal vers la droite, s\_i depuis l’axe de la colonne** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**La colonne de haut en bas**
+
+| Emplacement | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 0 mm, juste au-dessus | $-400.0$ | $0.0$ | $0.0$ |
+| z = 0 mm, juste au-dessous | $-357.6$ | $42.4$ | $4.2$ |
+
+Position déterminante : z = 0 mm, juste au-dessous.
+
+**Ce que l’âme de la colonne porte au cisaillement** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = 484.8\,\mathrm{kN}
+$$
+
+**Cisaillement contre résistance**
+
+$$
+V_{Ed} = 42.4\,\mathrm{kN} \quad \le \quad V_{S,Rd} = 484.8\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{V,\text{Mit Wind}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{484.8\,\mathrm{kN}}{42.4\,\mathrm{kN}} = 11.43 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Âme derrière une tôle
+
+#### Âme derrière une tôle – Avec vent
+
+##### Diagonale du contreventement
+
+**Jusqu’où l’âme participe au-delà de la tôle : 5 · t\_f, au plus jusqu’à l’extrémité de la colonne et jusqu’à la moitié du vide vers le raccord suivant** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+c_1 = 75\,\mathrm{mm}
+$$
+
+**Longueur sur laquelle l’âme porte** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_1 = l_1 + 2 \cdot c_1 = 260\,\mathrm{mm} + 2 \cdot 75\,\mathrm{mm} = 410\,\mathrm{mm}
+$$
+
+**Perpendiculairement à l’aile, à l’extrémité la plus chargée** *(par défaut)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_1 \cdot t_w} \cdot \left(H_{Ed} + \frac{6 \cdot M_{Ed}}{b_1}\right) \\
+  &= \frac{1}{410\,\mathrm{mm} \cdot 9\,\mathrm{mm}} \cdot \left(42.4\,\mathrm{kN} + \frac{6 \cdot 0\,\mathrm{kNm}}{410\,\mathrm{mm}}\right) \\
+  &= 11.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Le long de l’aile** *(par défaut)*
+
+$$
+\tau = \frac{V_{Ed}}{b_1 \cdot t_w} = \frac{42.4\,\mathrm{kN}}{410\,\mathrm{mm} \cdot 9\,\mathrm{mm}} = 11.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(11.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(11.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 23\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 23\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{F,\text{Mit Wind}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{23\,\mathrm{N}/\mathrm{mm}^{2}} = 14.70 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Pied de colonne encastré : Pied avec diagonale
+
+### Forces issues du nœud en acier
+
+Depuis le nœud en acier « Colonne au-dessus du pied » : pour chaque combinaison, ce qui reste dans la colonne sous son raccord le plus bas, jusqu’à la face inférieure de la plaque d’assise. Chacune est une combinaison de ce pied.
+
+> **Hypothèse:** Rien n’agit entre le raccord le plus bas et la plaque d’assise : N et V restent les mêmes, M varie de V fois la hauteur. Le pied ne vérifie pas si la colonne y reprend le moment correspondant.
+
+> **Hypothèse:** Tout passe par la colonne : un gousset soudé aussi à la plaque d’assise ne lui transmet ici rien directement.
+
+**Les forces extrêmes**
+
+| Combinaison | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| Avec vent | $42.43$ | $-357.57$ | $-4.24$ |
+
+**Longueur de la plaque d’assise, dans la direction de l’âme**
+
+$$
+h_p = 400\,\mathrm{mm}
+$$
+
+**Largeur de la plaque d’assise, dans la direction des ailes**
+
+$$
+b_p = 300\,\mathrm{mm}
+$$
+
+**Épaisseur de la plaque d’assise**
+
+$$
+t = 30\,\mathrm{mm}
+$$
+
+**Épaisseur de la soudure d’angle tout autour de la colonne**
+
+$$
+a = 6\,\mathrm{mm}
+$$
+
+**Résistance à la traction du métal d’apport** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tiges d’ancrage par côté de la colonne**
+
+$$
+n_A = 2
+$$
+
+**Écartement des tiges d’ancrage entre elles, le long de l’aile** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+p_A = 150\,\mathrm{mm}
+$$
+
+**Distance des tiges d’ancrage au bord de la plaque d’assise, dans la direction de l’âme** *(SIA 263:2013, 6.2.6.2, tableau 17)*
+
+$$
+e_A = 50\,\mathrm{mm}
+$$
+
+**Diamètre de la barre nervurée**
+
+$$
+\varnothing_A = 20\,\mathrm{mm}
+$$
+
+**Longueur des tiges d’ancrage dans le béton, droite** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_v = 900\,\mathrm{mm}
+$$
+
+**Distance libre des tiges d’ancrage aux barres dans la fondation** *(SIA 262:2025, 5.2.6.3)*
+
+$$
+s_A = 0\,\mathrm{mm}
+$$
+
+**Épaisseur du joint de mortier** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 30\,\mathrm{mm}
+$$
+
+**Résistance à la compression du mortier, caractéristique** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Longueur du béton sous la colonne, dans la direction de l’âme**
+
+$$
+L = 1500\,\mathrm{mm}
+$$
+
+**Largeur du béton sous la colonne, dans la direction des ailes**
+
+$$
+B = 1500\,\mathrm{mm}
+$$
+
+**Hauteur du béton sous la colonne**
+
+$$
+H = 1000\,\mathrm{mm}
+$$
+
+**Coefficient de frottement entre la plaque d’assise et le mortier** *(par défaut)*
+
+$$
+\mu = 0.2
+$$
+
+#### Forme
+
+HEB 200 sur une plaque d’assise de 400 × 300 × 30 mm, sur 30 mm de mortier, avec 2 tiges d’ancrage M20 de chaque côté. N, V et M s’appliquent à la face inférieure de la plaque d’assise, V le long de l’âme et M autour de l’axe fort.
+
+**Côté de la surface de répartition** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[1500\,\mathrm{mm};\ 1000\,\mathrm{mm}\right] = 1\,\mathrm{m}
+$$
+
+**Aire de la plaque d’assise**
+
+$$
+A_{c0} = 0.12\,\mathrm{m}^{2}
+$$
+
+**Surface de répartition, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+A_{c1} = 0.9\,\mathrm{m}^{2}
+$$
+
+**Coefficient de pression localisée** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.9\,\mathrm{m}^{2}}{0.12\,\mathrm{m}^{2}}}\right]\right] = 2.739
+$$
+
+> **Hypothèse:** Une compression transversale ou une armature reprend les efforts de traction transversaux sous la colonne, comme l’exige 4.2.1.11.
+
+**Résistance à la compression du mortier, calculée comme pour le béton** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Pression admise sous la plaque d’assise : béton ou mortier** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[2.739 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Jusqu’où la plaque d’assise appuie à côté de l’aile et de l’âme, élastiquement** *(par défaut)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 30\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 73.9\,\mathrm{mm}
+$$
+
+**Bande sous une aile, longueur** *(par défaut)*
+
+$$
+b_f = \min\left[b_p;\ b + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot 73.9\,\mathrm{mm}\right] = 300\,\mathrm{mm}
+$$
+
+**Bande sous une aile, profondeur** *(par défaut)*
+
+$$
+\begin{aligned}
+  d_f &= t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 15\,\mathrm{mm} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] + \min\left[73.9\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 162.8\,\mathrm{mm}
+\end{aligned}
+$$
+
+**De l’axe de la colonne au centre de la compression** *(par défaut)*
+
+$$
+\begin{aligned}
+  z_c &= \frac{h}{2} + \min\left[c;\ \frac{h_p - h}{2}\right] - \frac{d_f}{2} \\
+  &= \frac{200\,\mathrm{mm}}{2} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] - \frac{162.8\,\mathrm{mm}}{2} \\
+  &= 92.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**De l’axe de la colonne aux tiges d’ancrage**
+
+$$
+z_t = \frac{h_p}{2} - e_A = \frac{400\,\mathrm{mm}}{2} - 50\,\mathrm{mm} = 150\,\mathrm{mm}
+$$
+
+> **Hypothèse:** N et M passent dans le béton sous forme de couple : compression sous une aile, traction dans les tiges d’ancrage de l’autre côté. Ce qui appuie sous l’âme ne compte pas.
+
+**De l’aile aux tiges d’ancrage : jusque-là la plaque d’assise est en saillie**
+
+$$
+m = z_t - \frac{h}{2} = 150\,\mathrm{mm} - \frac{200\,\mathrm{mm}}{2} = 50\,\mathrm{mm}
+$$
+
+**Largeur de la plaque d’assise qui porte la traction jusqu’à l’aile : à 45° pour chaque tige d’ancrage** *(par défaut)*
+
+$$
+\begin{aligned}
+  b_t &= \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right] \\
+  &= \min\left[200\,\mathrm{mm};\ \left(2 - 1\right) \cdot \min\left[150\,\mathrm{mm};\ 20\,\mathrm{mm} + 2 \cdot 50\,\mathrm{mm}\right] + 2 \cdot \min\left[\frac{20\,\mathrm{mm}}{2} + 50\,\mathrm{mm};\ \frac{300\,\mathrm{mm} - \left(2 - 1\right) \cdot 150\,\mathrm{mm}}{2}\right]\right] \\
+  &= 200\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Hypothèse:** La plaque d’assise tient les tiges d’ancrage à elle seule, en porte-à-faux depuis l’aile. Son bord n’a pas besoin de s’appuyer pour cela : donc pas d’effet de levier dans les tiges d’ancrage.
+
+> **Hypothèse:** Les tiges d’ancrage sont des barres nervurées en B500B à filetage taillé. On ancre leur limite d’écoulement, pas seulement la traction qui agit : l’acier cède ainsi avant le béton (SIA 263:2013, 6.8.2.1).
+
+**Soudure tout autour de la colonne**
+
+$$
+\begin{aligned}
+  U_w &= 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r \\
+  &= 4 \cdot 200\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} - 2 \cdot 9\,\mathrm{mm} - \left(8 - 2 \cdot \pi\right) \cdot 18\,\mathrm{mm} \\
+  &= 1151\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Soudure dans la direction de V : des deux côtés de l’âme**
+
+$$
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right) = 2 \cdot \left(200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) = 268\,\mathrm{mm}
+$$
+
+#### Non vérifié
+
+Un moment autour de l’axe faible et un effort tranchant le long des ailes.
+
+L’armature transversale au recouvrement des tiges d’ancrage (SIA 262:2025, 5.2.6.2), et comment la fondation transmet leur traction.
+
+De combien le pied tourne : il n’est jamais tout à fait rigide.
+
+La colonne elle-même, y compris son flambage.
+
+La fondation elle-même : flexion, poinçonnement et l’armature contre la traction transversale sous la plaque d’assise.
+
+Fatigue, séisme et incendie.
+
+### Compression sous l’aile
+
+#### Compression sous l’aile – Avec vent
+
+**Compression sous l’aile la plus chargée** *(par défaut)*
+
+$$
+C_{Ed} = \frac{N_{Ed}}{2} + \frac{M_{Ed}}{2 \cdot z_c} = \frac{357.6\,\mathrm{kN}}{2} + \frac{4.24\,\mathrm{kNm}}{2 \cdot 92.5\,\mathrm{mm}} = 201.7\,\mathrm{kN}
+$$
+
+**Ce que porte la bande sous une aile** *(par défaut)*
+
+$$
+C_{Rd} = b_f \cdot d_f \cdot f_{Rd} = 300\,\mathrm{mm} \cdot 162.8\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 906.9\,\mathrm{kN}
+$$
+
+**Compression contre résistance**
+
+$$
+C_{Ed} = 201.7\,\mathrm{kN} \quad \le \quad C_{Rd} = 906.9\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{C,\text{Mit Wind}} = \frac{C_{Rd}}{C_{Ed}} = \frac{906.9\,\mathrm{kN}}{201.7\,\mathrm{kN}} = 4.50 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Tiges d’ancrage en traction
+
+#### Tiges d’ancrage en traction – Avec vent
+
+Les deux ailes appuient : les tiges d’ancrage ne reçoivent pas de traction.
+
+### Flexion de la plaque d’assise
+
+#### Flexion de la plaque d’assise – Avec vent
+
+Les deux ailes appuient : les tiges d’ancrage ne reçoivent pas de traction.
+
+### Effort tranchant au pied
+
+#### Effort tranchant au pied – Avec vent
+
+**Frottement sous la plaque d’assise, avec la compression de cette combinaison** *(par défaut)*
+
+$$
+V_{Rd} = \mu \cdot N_{Ed} = 0.2 \cdot 357.6\,\mathrm{kN} = 71.5\,\mathrm{kN}
+$$
+
+**Effort tranchant contre frottement**
+
+$$
+V_{Ed} = 42.4\,\mathrm{kN} \quad \le \quad V_{Rd} = 71.5\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{V,\text{Mit Wind}} = \frac{V_{Rd}}{V_{Ed}} = \frac{71.5\,\mathrm{kN}}{42.4\,\mathrm{kN}} = 1.69 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Soudures d’angle au pied
+
+#### Soudures d’angle au pied – Avec vent
+
+**Effort normal par longueur, sur la soudure tout autour** *(par défaut)*
+
+$$
+q_{N,Ed} = \frac{N_{Ed}}{U_w} = \frac{357.6\,\mathrm{kN}}{1151\,\mathrm{mm}} = 311\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force par longueur sur une aile, due au moment** *(par défaut)*
+
+$$
+q_{M,Ed} = \frac{M_{Ed}}{\left(h - t_f\right) \cdot l_f} = \frac{4.24\,\mathrm{kNm}}{\left(200\,\mathrm{mm} - 15\,\mathrm{mm}\right) \cdot 355\,\mathrm{mm}} = 65\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Ensemble à l’aile la plus chargée** *(par défaut)*
+
+$$
+F_{f,Ed} = q_{N,Ed} + q_{M,Ed} = 311\,\mathrm{N}/\mathrm{mm} + 65\,\mathrm{N}/\mathrm{mm} = 375\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Effort tranchant par longueur, sur les soudures dans sa direction** *(par défaut)*
+
+$$
+q_{V,Ed} = \frac{V_{Ed}}{l_V} = \frac{42.4\,\mathrm{kN}}{268\,\mathrm{mm}} = 158\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résultante par longueur à l’âme** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{w,Ed} = \sqrt{\left(q_{N,Ed}\right)^{2} + \left(q_{V,Ed}\right)^{2}} = \sqrt{\left(311\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(158\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 349\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée par la gorge** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée le long du côté** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force par longueur contre résistance de la soudure**
+
+$$
+F_{f,Ed} = 375\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force par longueur contre résistance de la soudure**
+
+$$
+F_{w,Ed} = 349\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{375\,\mathrm{N}/\mathrm{mm}} = 3.91 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -26016,6 +27030,12 @@ $$
 C_{Rd} = b_f \cdot d_f \cdot f_{Rd}
 $$
 
+**Compression sous l’aile la plus chargée** *(par défaut)*
+
+$$
+C_{Ed} = \frac{N_{Ed}}{2} + \frac{M_{Ed}}{2 \cdot z_c}
+$$
+
 ### Tiges d’ancrage en traction
 
 **Traction par tige d’ancrage**
@@ -28900,6 +29920,75 @@ $$
 
 > **Remarque:** Flambage du gousset – GZT : La tôle n’est pas comprimée.
 
+### Diagonale du contreventement
+
+**Données de l’assemblage**
+
+$$
+n = 3 \qquad t = 10\,\mathrm{mm} \qquad a = 4\,\mathrm{mm} \qquad l_K = 260\,\mathrm{mm} \qquad \alpha = 45{}^{\circ} \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $N_{Ed}\ [\mathrm{kN}]$ | M dans les boulons [kNm] | Perpendiculaire à la soudure [kN] | Le long de la soudure [kN] | M à la soudure [kNm] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Avec vent | $60.0$ | $1.35$ | $42.4$ | $42.4$ | $0.00$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Cisaillement des boulons | Avec vent | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 22.9\,\mathrm{kN}$ | $4.10$ |
+| Pression latérale | Avec vent | $1 = 1$ | $\eta_s = 0.236$ | $4.25$ |
+| Rupture à travers les trous | Avec vent | $R_{Rd,s,b} = 280.4\,\mathrm{kN}$ | $N_{Ed} = 60.0\,\mathrm{kN}$ | $4.67$ |
+| Contrainte dans la tôle | Avec vent | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 43.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $7.78$ |
+| Soudure d’angle | Avec vent | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 115\,\mathrm{N}/\mathrm{mm}$ | $8.49$ |
+| Flambage du gousset | Avec vent | – | – | – |
+
+> **Remarque:** Flambage du gousset – Avec vent : La tôle n’est pas comprimée.
+
+### Colonne au-dessus du pied
+
+**Données de l’assemblage**
+
+$$
+
+$$
+
+**Ce qui agit où**
+
+| Combinaison | N en haut [kN] | N en bas [kN] | V en bas [kN] | M en bas [kNm] | Cisaillement maximal dans l’âme [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Avec vent | $-400.0$ | $-357.6$ | $42.4$ | $4.2$ | $42.4$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Colonne au nœud | Avec vent | $N_{Rd} = 2640.9\,\mathrm{kN}$ | $N_{Ed} = 400.0\,\mathrm{kN}$ | $6.60$ |
+| Cisaillement dans la colonne | Avec vent | $V_{S,Rd} = 484.8\,\mathrm{kN}$ | $V_{Ed} = 42.4\,\mathrm{kN}$ | $11.43$ |
+| Âme derrière une tôle | Avec vent | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 23.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $14.70$ |
+
+### Pied avec diagonale
+
+**Données de l’assemblage**
+
+$$
+h_p = 400\,\mathrm{mm} \qquad b_p = 300\,\mathrm{mm} \qquad t = 30\,\mathrm{mm} \qquad a = 6\,\mathrm{mm} \qquad n_A = 2 \qquad e_A = 50\,\mathrm{mm} \qquad l_v = 900\,\mathrm{mm}
+$$
+
+**Ce qui agit où**
+
+| Combinaison | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | M sous la plaque d’assise [kNm] | C à l’aile [kN] | T des tiges d’ancrage [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Avec vent | $-357.6$ | $42.4$ | $4.24$ | $201.7$ | $0.0$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compression sous l’aile | Avec vent | $C_{Rd} = 906.9\,\mathrm{kN}$ | $C_{Ed} = 201.7\,\mathrm{kN}$ | $4.50$ |
+| Tiges d’ancrage en traction | Avec vent | – | – | – |
+| Flexion de la plaque d’assise | Avec vent | – | – | – |
+| Effort tranchant au pied | Avec vent | $V_{Rd} = 71.5\,\mathrm{kN}$ | $V_{Ed} = 42.4\,\mathrm{kN}$ | $1.69$ |
+| Soudures d’angle au pied | Avec vent | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 375\,\mathrm{N}/\mathrm{mm}$ | $3.91$ |
+
+> **Remarque:** Tiges d’ancrage en traction – Avec vent, Flexion de la plaque d’assise – Avec vent : Les deux ailes appuient : les tiges d’ancrage ne reçoivent pas de traction.
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -30205,6 +31294,47 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité Soudures sur le tube – GZT | $\alpha_{FwR,\text{GZT}}$ | $1.47$ |  | calculé |
 | Largeur de la fente dans le tube | $s_R$ | $14$ | mm | Valeur par défaut |
 | Épaisseur du gousset | $t$ | $12$ | mm | Valeur par défaut |
+| Épaisseur de la soudure d’angle, de chaque côté de la tôle | $a$ | $4$ | mm | Valeur par défaut |
+| Inclinaison entre la barre et la soudure | $\alpha$ | $45$ | ° | Valeur par défaut |
+| Boulons en file | $n$ | $3$ |  | Valeur par défaut |
+| Largeur de la tôle à son extrémité, perpendiculairement à la barre | $b_K$ | $120$ | mm | Valeur par défaut |
+| Distance au bord, à l’extrémité de la barre | $e_1$ | $40$ | mm | Valeur par défaut |
+| Distance dans la tôle jusqu’à son extrémité | $e_K$ | $40$ | mm | Valeur par défaut |
+| De la ligne de système au milieu de la soudure, le long de la soudure | $e_N$ | $0$ | mm | Valeur par défaut |
+| Résistance à la traction du métal d’apport | $f_{uE}$ | $510$ | N/mm² | Valeur par défaut |
+| De la soudure à l’extrémité de la barre, sur la ligne de système | $g$ | $60$ | mm | Valeur par défaut |
+| Longueur de la soudure | $l_K$ | $260$ | mm | Valeur par défaut |
+| Degré de conformité Cisaillement des boulons – Avec vent | $\alpha_{Fv,\text{Mit Wind}}$ | $4.10$ |  | calculé |
+| Degré de conformité Contrainte dans la tôle – Avec vent | $\alpha_{sig,\text{Mit Wind}}$ | $7.78$ |  | calculé |
+| Degré de conformité Soudure d’angle – Avec vent | $\alpha_{Fw,\text{Mit Wind}}$ | $8.49$ |  | calculé |
+| Degré de conformité Pression latérale – Avec vent | $\alpha_{Fb,\text{Mit Wind}}$ | $4.25$ |  | calculé |
+| Degré de conformité Rupture à travers les trous – Avec vent | $\alpha_{net,\text{Mit Wind}}$ | $4.67$ |  | calculé |
+| Entraxe des boulons le long de la barre | $p_1$ | $60$ | mm | Valeur par défaut |
+| Épaisseur du gousset | $t$ | $10$ | mm | Valeur par défaut |
+| Du dos de la cornière aux boulons | $w$ | $45$ | mm | Valeur par défaut |
+| Degré de conformité Âme derrière une tôle – Avec vent | $\alpha_{F,\text{Mit Wind}}$ | $14.70$ |  | calculé |
+| Degré de conformité Colonne au nœud – Avec vent | $\alpha_{M-N,\text{Mit Wind}}$ | $6.60$ |  | calculé |
+| Degré de conformité Cisaillement dans la colonne – Avec vent | $\alpha_{V,\text{Mit Wind}}$ | $11.43$ |  | calculé |
+| Largeur du béton sous la colonne, dans la direction des ailes | $B$ | $1500$ | mm | Valeur par défaut |
+| Diamètre de la barre nervurée | $\varnothing_A$ | $20$ | mm | Valeur par défaut |
+| Hauteur du béton sous la colonne | $H$ | $1000$ | mm | Valeur par défaut |
+| Longueur du béton sous la colonne, dans la direction de l’âme | $L$ | $1500$ | mm | Valeur par défaut |
+| Épaisseur de la soudure d’angle tout autour de la colonne | $a$ | $6$ | mm | Valeur par défaut |
+| Largeur de la plaque d’assise, dans la direction des ailes | $b_p$ | $300$ | mm | Valeur par défaut |
+| Distance des tiges d’ancrage au bord de la plaque d’assise, dans la direction de l’âme | $e_A$ | $50$ | mm | Valeur par défaut |
+| Résistance à la compression du mortier, caractéristique | $f_{ck,m}$ | $50$ | N/mm² | Valeur par défaut |
+| Résistance à la traction du métal d’apport | $f_{uE}$ | $510$ | N/mm² | Valeur par défaut |
+| Longueur de la plaque d’assise, dans la direction de l’âme | $h_p$ | $400$ | mm | Valeur par défaut |
+| Longueur des tiges d’ancrage dans le béton, droite | $l_v$ | $900$ | mm | Valeur par défaut |
+| Coefficient de frottement entre la plaque d’assise et le mortier | $\mu$ | $0.2$ |  | Valeur par défaut |
+| Tiges d’ancrage par côté de la colonne | $n_A$ | $2$ |  | Valeur par défaut |
+| Degré de conformité Compression sous l’aile – Avec vent | $\alpha_{C,\text{Mit Wind}}$ | $4.50$ |  | calculé |
+| Degré de conformité Soudures d’angle au pied – Avec vent | $\alpha_{Fw,\text{Mit Wind}}$ | $3.91$ |  | calculé |
+| Degré de conformité Effort tranchant au pied – Avec vent | $\alpha_{V,\text{Mit Wind}}$ | $1.69$ |  | calculé |
+| Écartement des tiges d’ancrage entre elles, le long de l’aile | $p_A$ | $150$ | mm | Valeur par défaut |
+| Distance libre des tiges d’ancrage aux barres dans la fondation | $s_A$ | $0$ | mm | Valeur par défaut |
+| Épaisseur de la plaque d’assise | $t$ | $30$ | mm | Valeur par défaut |
+| Épaisseur du joint de mortier | $t_m$ | $30$ | mm | Valeur par défaut |
 | Épaisseur de la soudure d’angle, de chaque côté de la tôle | $a$ | $6$ | mm | Valeur par défaut |
 | Distance au bord dans la tôle, en haut et en bas | $e_1$ | $40$ | mm | Valeur par défaut |
 | Distance dans la tôle jusqu’à son extrémité | $e_2$ | $40$ | mm | Valeur par défaut |

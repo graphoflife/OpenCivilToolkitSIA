@@ -1,6 +1,6 @@
 # Beispiel
 
-990 calculations carried out, 1156 values determined.
+1038 calculations carried out, 1200 values determined.
 
 ## Derivation
 
@@ -17494,6 +17494,1020 @@ $$
 
 The plate is not in compression.
 
+### Member on a gusset plate: Brace of the bracing
+
+**Bolts in a row**
+
+$$
+n = 3
+$$
+
+**Spacing of the bolts along the member** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+p_1 = 60\,\mathrm{mm}
+$$
+
+**Edge distance to the end of the member** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+e_1 = 40\,\mathrm{mm}
+$$
+
+**Edge distance in the plate to its end** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+e_K = 40\,\mathrm{mm}
+$$
+
+**From the heel of the angle section to the bolts**
+
+$$
+w = 45\,\mathrm{mm}
+$$
+
+**Thickness of the gusset plate**
+
+$$
+t = 10\,\mathrm{mm}
+$$
+
+**Width of the plate at its end, across the member**
+
+$$
+b_K = 120\,\mathrm{mm}
+$$
+
+**Angle between member and weld**
+
+$$
+\alpha = 45{}^{\circ}
+$$
+
+**From the weld to the end of the member, on the system line**
+
+$$
+g = 60\,\mathrm{mm}
+$$
+
+**Length of the weld**
+
+$$
+l_K = 260\,\mathrm{mm}
+$$
+
+**From the system line to the middle of the weld, along the weld**
+
+$$
+e_N = 0\,\mathrm{mm}
+$$
+
+**Throat thickness of the fillet weld, on each side of the plate**
+
+$$
+a = 4\,\mathrm{mm}
+$$
+
+**Tensile strength of the weld metal** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Shape
+
+L 80 x 80 x 8 on a gusset plate of 10 mm, with 3 bolts M20 8.8 in a row, in single shear.
+
+**From the heel of the angle section to its centroidal axis**
+
+$$
+e_s = 22.6\,\mathrm{mm}
+$$
+
+**Distance of the bolts from the centroidal axis**
+
+$$
+e_r = \left|w - e_s\right| = \left|45\,\mathrm{mm} - 22.6\,\mathrm{mm}\right| = 22.4\,\mathrm{mm}
+$$
+
+**Width that carries in the gusset plate at the rearmost bolt** *(by default)*
+
+$$
+\begin{aligned}
+  b_{eff} &= 2 \cdot \min\left(\left(n - 1\right) \cdot p_1 \cdot \tan 30^{\circ};\ c\right) \\
+  &= 2 \cdot \min\left(\left(3 - 1\right) \cdot 60\,\mathrm{mm} \cdot \tan 30^{\circ};\ 69\,\mathrm{mm}\right) \\
+  &= 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Assumption:** The force of the member lies on its centroidal axis. The bolts sit beside it and also carry the moment N · e\_r.
+
+> **Assumption:** In the gusset plate, the force spreads at 30° from the foremost bolt, at most to the nearer edge; c is the distance to it.
+
+> **Assumption:** At the weld, N splits according to the angle α: N · sin α across it, N · cos α along it. If its centre lies beside the system line, the moment N · sin α · e\_N is added.
+
+#### Not verified
+
+The chord or the column at the weld.
+
+The flexural buckling of the member.
+
+Flexural buckling of the plate in compression.
+
+Whether there is room for the spanner beside the root radius of the angle section.
+
+Fatigue, earthquake and fire.
+
+### Shearing of the bolts
+
+#### Shearing of the bolts – With wind
+
+**Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{60\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 20\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 11.2\,\mathrm{kN}
+$$
+
+**Force of the most heavily loaded bolt**
+
+$$
+F_{v,Ed} = \sqrt{\left(F_{x,Ed}\right)^{2} + \left(F_{z,Ed}\right)^{2}} = \sqrt{\left(20\,\mathrm{kN}\right)^{2} + \left(11.2\,\mathrm{kN}\right)^{2}} = 22.9\,\mathrm{kN}
+$$
+
+**Tensile strength of the bolt, class 8.8** *(SIA 263:2013, 3.4.2, table 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Stress area M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Shear resistance of a bolt, per shear plane** *(SIA 263:2013, table 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Bolt force against shear resistance**
+
+$$
+F_{v,Ed} = 22.9\,\mathrm{kN} \quad \le \quad F_{v,Rd} = 94.1\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fv,\text{Mit Wind}} = \frac{F_{v,Rd}}{F_{v,Ed}} = \frac{94.1\,\mathrm{kN}}{22.9\,\mathrm{kN}} = 4.10 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Bearing at the holes
+
+#### Bearing at the holes – With wind
+
+**Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{x,Ed} = \frac{N_{Ed}}{n} + \frac{M_{Ed} \cdot r_z}{\Sigma r^{2}} = \frac{60\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 0\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 20\,\mathrm{kN}
+$$
+
+**Component across the member, from V and M** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+F_{z,Ed} = \frac{V_{Ed}}{n} + \frac{M_{Ed} \cdot r_x}{\Sigma r^{2}} = \frac{0\,\mathrm{kN}}{3} + \frac{1.35\,\mathrm{kNm} \cdot 60\,\mathrm{mm}}{7200\,\mathrm{mm}^{2}} = 11.2\,\mathrm{kN}
+$$
+
+**Angle section: bearing at the holes along the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,x} &= 0.85 \cdot \frac{e_{1,s,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 100.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Angle section: bearing at the holes across the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,s,z} &= 0.85 \cdot \frac{e_{1,s,z}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_s \\
+  &= 0.85 \cdot \frac{35\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 88.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Angle section: both directions together**
+
+$$
+\eta_s = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,s,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,s,z}}\right)^{2}} = \sqrt{\left(\frac{20\,\mathrm{kN}}{100.9\,\mathrm{kN}}\right)^{2} + \left(\frac{11.2\,\mathrm{kN}}{88.3\,\mathrm{kN}}\right)^{2}} = 0.236
+$$
+
+**Gusset plate: bearing at the holes along the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,p,x} &= 0.85 \cdot \frac{e_{1,p,x}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} \\
+  &= 126.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Gusset plate: bearing at the holes across the member** *(SIA 263:2013, table 16, (76))*
+
+$$
+F_{b,Rd,p,z} = 2.4 \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t_p = 2.4 \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 10\,\mathrm{mm} = 195.8\,\mathrm{kN}
+$$
+
+**Gusset plate: both directions together**
+
+$$
+\eta_p = \sqrt{\left(\frac{F_{x,Ed}}{F_{b,Rd,p,x}}\right)^{2} + \left(\frac{F_{z,Ed}}{F_{b,Rd,p,z}}\right)^{2}} = \sqrt{\left(\frac{20\,\mathrm{kN}}{126.1\,\mathrm{kN}}\right)^{2} + \left(\frac{11.2\,\mathrm{kN}}{195.8\,\mathrm{kN}}\right)^{2}} = 0.169
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fb,\text{Mit Wind}} = \frac{1}{\eta_s} = \frac{1}{0.236} = 4.25 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Tearing through the holes
+
+#### Tearing through the holes – With wind
+
+**Angle section: the full cross-section yields** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd,s,pl} = \frac{A_{s} \cdot f_y}{\gamma_{M1}} = \frac{1227\,\mathrm{mm}^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 414.8\,\mathrm{kN}
+$$
+
+**Angle section: Tear through the foremost bolt**
+
+$$
+\begin{aligned}
+  A_{t,s,net} &= \left(l_{t,s,net} - n_{t,s,net} \cdot d_0\right) \cdot t_s \\
+  &= \left(153.3\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} \\
+  &= 1051\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Angle section: Tear through the foremost bolt** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,s,net} = \frac{0.9 \cdot f_u \cdot A_{t,s,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1051\,\mathrm{mm}^{2}}{1.25} = 385.8\,\mathrm{kN}
+$$
+
+**Angle section: a block tears out of the leg**
+
+$$
+A_{t,s,b} = \left(l_{t,s,b} - n_{t,s,b} \cdot d_0\right) \cdot t_s = \left(35\,\mathrm{mm} - 0.5 \cdot 22\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} = 192\,\mathrm{mm}^{2}
+$$
+
+**Angle section: shear area, without deducting the holes**
+
+$$
+A_{v,s,b} = l_{v,s,b} \cdot t_s = 160\,\mathrm{mm} \cdot 8\,\mathrm{mm} = 1280\,\mathrm{mm}^{2}
+$$
+
+**Angle section: a block tears out of the leg** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{Rd,s,b} &= \frac{0.9 \cdot f_u \cdot A_{t,s,b} + \frac{f_y}{\sqrt{3}} \cdot A_{v,s,b}}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 192\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 1280\,\mathrm{mm}^{2}}{1.25} \\
+  &= 280.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Gusset plate: Tear through the rearmost bolt**
+
+$$
+\begin{aligned}
+  A_{t,p,net} &= \left(l_{t,p,net} - n_{t,p,net} \cdot d_0\right) \cdot t_p \\
+  &= \left(138\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 10\,\mathrm{mm} \\
+  &= 1160\,\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Gusset plate: Tear through the rearmost bolt** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+N_{Rd,p,net} = \frac{0.9 \cdot f_u \cdot A_{t,p,net}}{\gamma_{M2}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1160\,\mathrm{mm}^{2}}{1.25} = 426.1\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{net,\text{Mit Wind}} = \frac{R_{Rd,s,b}}{N_{Ed}} = \frac{280.4\,\mathrm{kN}}{60\,\mathrm{kN}} = 4.67 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Stress in the plate
+
+#### Stress in the plate – With wind
+
+##### In the strip behind the bolts
+
+**Largest normal stress in the plate**
+
+$$
+\begin{aligned}
+  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
+  &= \frac{60\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 138\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(138\,\mathrm{mm}\right)^{2}} \\
+  &= 43.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Shear stress in the plate, uniformly distributed**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 138\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(43.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 43.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 43.5\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+##### At the weld
+
+**Largest normal stress in the plate**
+
+$$
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{42.4\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 260\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(260\,\mathrm{mm}\right)^{2}} = 16.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Shear stress in the plate, uniformly distributed**
+
+$$
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{42.4\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 260\,\mathrm{mm}} = 16.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
+  &= \sqrt{\left(16.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(16.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 32.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 32.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{sig,\text{Mit Wind}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{43.5\,\mathrm{N}/\mathrm{mm}^{2}} = 7.78 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Fillet weld
+
+#### Fillet weld – With wind
+
+**Per weld at the outermost point, from N and M**
+
+$$
+q_{x,Ed} = \frac{N_{Ed}}{2 \cdot l_w} + \frac{6 \cdot M_{Ed}}{2 \cdot \left(l_w\right)^{2}} = \frac{42.4\,\mathrm{kN}}{2 \cdot 260\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{2 \cdot \left(260\,\mathrm{mm}\right)^{2}} = 82\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Per weld from V**
+
+$$
+q_{z,Ed} = \frac{V_{Ed}}{2 \cdot l_w} = \frac{42.4\,\mathrm{kN}}{2 \cdot 260\,\mathrm{mm}} = 82\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultant per length** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{Ed} = \sqrt{\left(q_{x,Ed}\right)^{2} + \left(q_{z,Ed}\right)^{2}} = \sqrt{\left(82\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(82\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 115\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured through the throat** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured along the leg** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length against resistance of the weld**
+
+$$
+F_{Ed} = 115\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{115\,\mathrm{N}/\mathrm{mm}} = 8.49 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Flexural buckling of the gusset plate
+
+#### Flexural buckling of the gusset plate – With wind
+
+The plate is not in compression.
+
+### Steel joint: Column above its base
+
+#### Shape
+
+A column HEB 200 with 1 attachment.
+
+**What sits on the column**
+
+| Attachment | Side | $z\ [\mathrm{mm}]$ |
+| :--- | :--- | ---: |
+| Brace of the bracing | Right | $0$ |
+
+**Shear area of the column** *(SIA 263:2013, 5.1.4.1, (41a))*
+
+$$
+A_{v,z} = 2483\,\mathrm{mm}^{2}
+$$
+
+**What the web of the column carries in shear** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}} = \frac{205\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2483\,\mathrm{mm}^{2}}{1.05} = 484.8\,\mathrm{kN}
+$$
+
+> **Assumption:** N, V and M of the column apply just above the topmost attachment, and each attachment brings the forces of its combination with the same name.
+
+> **Assumption:** A girder without moment presses on the column beside its axis: it bends it with its shear force times the distance to its hinge.
+
+> **Assumption:** The forces of a girder apply at the face of the column. A beam system gives them on its axis: the moment in the column then differs from the system by the shear force times this distance.
+
+#### Not verified
+
+The attachments themselves: each is checked at its own connection.
+
+The flexural buckling of the column: only its cross-sections at the joint count here.
+
+Fatigue, earthquake and fire.
+
+### Column at the joint
+
+#### Column at the joint – With wind
+
+**What the attachments bring into the column: H horizontal, F vertical upwards, plus the moment about its axis**
+
+| Attachment | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Brace of the bracing | $0$ | $42.4$ | $42.4$ | $4.2$ |
+
+**Equilibrium from top to bottom: F\_i vertical upwards, H\_i horizontal to the right, s\_i from the axis of the column** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**The column from top to bottom**
+
+| Location | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 0 mm, just above | $-400.0$ | $0.0$ | $0.0$ |
+| z = 0 mm, just below | $-357.6$ | $42.4$ | $4.2$ |
+
+The cut at z = 0 mm, just above governs.
+
+**Plates of the column**
+
+| Plate | Table | $c/t$ | $\alpha$ | $\psi$ | $\text{Limits}\ 1 / 2 / 3$ | Class |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| HEB 200: Top flange, left | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200: Top flange, right | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200: Bottom flange, left | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200: Bottom flange, right | 5b | $77.5/15.0 = 5.2$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $1$ |
+| HEB 200: Web | 5a | $134.0/9.0 = 14.9$ | $1.00$ | $1.00$ | $26.8 / 30.9 / 34.2$ | $1$ |
+
+**Cross-section class** *(SIA 263:2013, 4.3.1.3; tables 5a and 5b)*
+
+$$
+\mathrm{QK} = 1
+$$
+
+**Axial resistance** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd} = A \cdot f_{yd} = 7811\,\mathrm{mm}^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 2640.9\,\mathrm{kN}
+$$
+
+**Action against resistance of the column**
+
+$$
+N_{Ed} = 400\,\mathrm{kN} \quad \le \quad N_{Rd} = 2640.9\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{M-N,\text{Mit Wind}} = \frac{N_{Rd}}{N_{Ed}} = \frac{2640.9\,\mathrm{kN}}{400\,\mathrm{kN}} = 6.60 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Shear in the column
+
+#### Shear in the column – With wind
+
+**What the attachments bring into the column: H horizontal, F vertical upwards, plus the moment about its axis**
+
+| Attachment | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Brace of the bracing | $0$ | $42.4$ | $42.4$ | $4.2$ |
+
+**Equilibrium from top to bottom: F\_i vertical upwards, H\_i horizontal to the right, s\_i from the axis of the column** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**The column from top to bottom**
+
+| Location | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 0 mm, just above | $-400.0$ | $0.0$ | $0.0$ |
+| z = 0 mm, just below | $-357.6$ | $42.4$ | $4.2$ |
+
+The cut at z = 0 mm, just below governs.
+
+**What the web of the column carries in shear** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = 484.8\,\mathrm{kN}
+$$
+
+**Shear against resistance**
+
+$$
+V_{Ed} = 42.4\,\mathrm{kN} \quad \le \quad V_{S,Rd} = 484.8\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{V,\text{Mit Wind}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{484.8\,\mathrm{kN}}{42.4\,\mathrm{kN}} = 11.43 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Web behind a plate
+
+#### Web behind a plate – With wind
+
+##### Brace of the bracing
+
+**How far the web helps beyond the plate: 5 · t\_f, at most to the end of the column and to half the gap to the next attachment** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+c_1 = 75\,\mathrm{mm}
+$$
+
+**Length over which the web carries** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_1 = l_1 + 2 \cdot c_1 = 260\,\mathrm{mm} + 2 \cdot 75\,\mathrm{mm} = 410\,\mathrm{mm}
+$$
+
+**Across the flange, at the more heavily loaded end** *(by default)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_1 \cdot t_w} \cdot \left(H_{Ed} + \frac{6 \cdot M_{Ed}}{b_1}\right) \\
+  &= \frac{1}{410\,\mathrm{mm} \cdot 9\,\mathrm{mm}} \cdot \left(42.4\,\mathrm{kN} + \frac{6 \cdot 0\,\mathrm{kNm}}{410\,\mathrm{mm}}\right) \\
+  &= 11.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Along the flange** *(by default)*
+
+$$
+\tau = \frac{V_{Ed}}{b_1 \cdot t_w} = \frac{42.4\,\mathrm{kN}}{410\,\mathrm{mm} \cdot 9\,\mathrm{mm}} = 11.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(11.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(11.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 23\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 23\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{F,\text{Mit Wind}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{23\,\mathrm{N}/\mathrm{mm}^{2}} = 14.70 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Fixed column base: Base with a brace
+
+### Forces from the steel joint
+
+From the steel joint “Column above its base”: for each combination, what remains in the column below its lowest attachment, down to the underside of the base plate. Each is a combination of this base.
+
+> **Assumption:** Nothing acts between the lowest attachment and the base plate: N and V stay the same, M changes by V times the height. Whether the column carries this moment there is not checked by the base.
+
+> **Assumption:** Everything passes through the column: a gusset plate that is also welded to the base plate passes nothing on to it directly here.
+
+**The extreme forces**
+
+| Combination | $V_{Ed}\ [\mathrm{kN}]$ | $N_{Ed}\ [\mathrm{kN}]$ | $M_{Ed}\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| With wind | $42.43$ | $-357.57$ | $-4.24$ |
+
+**Length of the base plate, in the direction of the web**
+
+$$
+h_p = 400\,\mathrm{mm}
+$$
+
+**Width of the base plate, in the direction of the flanges**
+
+$$
+b_p = 300\,\mathrm{mm}
+$$
+
+**Thickness of the base plate**
+
+$$
+t = 30\,\mathrm{mm}
+$$
+
+**Throat thickness of the fillet weld all around the column**
+
+$$
+a = 6\,\mathrm{mm}
+$$
+
+**Tensile strength of the weld metal** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Anchor bolts per side of the column**
+
+$$
+n_A = 2
+$$
+
+**Spacing of the anchor bolts from each other, along the flange** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+p_A = 150\,\mathrm{mm}
+$$
+
+**Distance of the anchor bolts from the edge of the base plate, in the direction of the web** *(SIA 263:2013, 6.2.6.2, table 17)*
+
+$$
+e_A = 50\,\mathrm{mm}
+$$
+
+**Diameter of the ribbed bar**
+
+$$
+\varnothing_A = 20\,\mathrm{mm}
+$$
+
+**Length of the anchor bolts in the concrete, straight** *(SIA 262:2025, 5.2.6.6)*
+
+$$
+l_v = 900\,\mathrm{mm}
+$$
+
+**Clear distance of the anchor bolts to the bars in the foundation** *(SIA 262:2025, 5.2.6.3)*
+
+$$
+s_A = 0\,\mathrm{mm}
+$$
+
+**Thickness of the mortar joint** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+t_m = 30\,\mathrm{mm}
+$$
+
+**Compressive strength of the mortar, characteristic** *(SIA 262:2025, 5.5.5.5)*
+
+$$
+f_{ck,m} = 50\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Length of the concrete under the column, in the direction of the web**
+
+$$
+L = 1500\,\mathrm{mm}
+$$
+
+**Width of the concrete under the column, in the direction of the flanges**
+
+$$
+B = 1500\,\mathrm{mm}
+$$
+
+**Depth of the concrete under the column**
+
+$$
+H = 1000\,\mathrm{mm}
+$$
+
+**Friction coefficient between base plate and mortar** *(by default)*
+
+$$
+\mu = 0.2
+$$
+
+#### Shape
+
+HEB 200 on a base plate 400 × 300 × 30 mm, on 30 mm of mortar, with 2 anchor bolts M20 on each side. N, V and M apply at the underside of the base plate, V along the web and M about the strong axis.
+
+**Side of the distribution area** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+a_1 = \min\left[L;\ H\right] = \min\left[1500\,\mathrm{mm};\ 1000\,\mathrm{mm}\right] = 1\,\mathrm{m}
+$$
+
+**Area of the base plate**
+
+$$
+A_{c0} = 0.12\,\mathrm{m}^{2}
+$$
+
+**Distribution area, b\_1 = b\_0 + a\_1 − a\_0** *(SIA 262:2025, 4.2.1.11, figure 15)*
+
+$$
+A_{c1} = 0.9\,\mathrm{m}^{2}
+$$
+
+**Local pressure coefficient** *(SIA 262:2025, 4.2.1.11, (32))*
+
+$$
+k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.9\,\mathrm{m}^{2}}{0.12\,\mathrm{m}^{2}}}\right]\right] = 2.739
+$$
+
+> **Assumption:** Transverse compression or reinforcement takes up the transverse tension below the column, as 4.2.1.11 requires.
+
+**Compressive strength of the mortar, calculated like concrete** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+\begin{aligned}
+  f_{cd,m} &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck,m}}\right)^{1/3};\ 1.0\right] \cdot \frac{\eta_t \cdot f_{ck,m}}{\gamma_c} \\
+  &= \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{50\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] \cdot \frac{1 \cdot 50\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} \\
+  &= 30.94\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Permitted pressure under the base plate: concrete or mortar** *(SIA 262:2025, 4.3.4.3.2)*
+
+$$
+\begin{aligned}
+  f_{Rd} &= \min\left[k_c \cdot f_{cd};\ 0.6 \cdot f_{cd,m}\right] \\
+  &= \min\left[2.739 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2};\ 0.6 \cdot 30.94\,\mathrm{N}/\mathrm{mm}^{2}\right] \\
+  &= 18.57\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**How far beside flange and web the base plate presses, elastically** *(by default)*
+
+$$
+c = t \cdot \sqrt{\frac{f_{yd}}{3 \cdot f_{Rd}}} = 30\,\mathrm{mm} \cdot \sqrt{\frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{3 \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2}}} = 73.9\,\mathrm{mm}
+$$
+
+**Strip under one flange, length** *(by default)*
+
+$$
+b_f = \min\left[b_p;\ b + 2 \cdot c\right] = \min\left[300\,\mathrm{mm};\ 200\,\mathrm{mm} + 2 \cdot 73.9\,\mathrm{mm}\right] = 300\,\mathrm{mm}
+$$
+
+**Strip under one flange, depth** *(by default)*
+
+$$
+\begin{aligned}
+  d_f &= t_f + \min\left[c;\ \frac{h_p - h}{2}\right] + \min\left[c;\ \frac{h}{2} - t_f\right] \\
+  &= 15\,\mathrm{mm} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] + \min\left[73.9\,\mathrm{mm};\ \frac{200\,\mathrm{mm}}{2} - 15\,\mathrm{mm}\right] \\
+  &= 162.8\,\mathrm{mm}
+\end{aligned}
+$$
+
+**From the axis of the column to the centre of the compression** *(by default)*
+
+$$
+\begin{aligned}
+  z_c &= \frac{h}{2} + \min\left[c;\ \frac{h_p - h}{2}\right] - \frac{d_f}{2} \\
+  &= \frac{200\,\mathrm{mm}}{2} + \min\left[73.9\,\mathrm{mm};\ \frac{400\,\mathrm{mm} - 200\,\mathrm{mm}}{2}\right] - \frac{162.8\,\mathrm{mm}}{2} \\
+  &= 92.5\,\mathrm{mm}
+\end{aligned}
+$$
+
+**From the axis of the column to the anchor bolts**
+
+$$
+z_t = \frac{h_p}{2} - e_A = \frac{400\,\mathrm{mm}}{2} - 50\,\mathrm{mm} = 150\,\mathrm{mm}
+$$
+
+> **Assumption:** N and M go into the concrete as a couple: compression under one flange, tension in the anchor bolts on the other side. What presses under the web does not count.
+
+**From the flange to the anchor bolts: how far the base plate overhangs**
+
+$$
+m = z_t - \frac{h}{2} = 150\,\mathrm{mm} - \frac{200\,\mathrm{mm}}{2} = 50\,\mathrm{mm}
+$$
+
+**Width of the base plate that carries the tension to the flange: at 45° for each anchor bolt** *(by default)*
+
+$$
+\begin{aligned}
+  b_t &= \min\left[b;\ \left(n_A - 1\right) \cdot \min\left[p_A;\ d + 2 \cdot m\right] + 2 \cdot \min\left[\frac{d}{2} + m;\ \frac{b_p - \left(n_A - 1\right) \cdot p_A}{2}\right]\right] \\
+  &= \min\left[200\,\mathrm{mm};\ \left(2 - 1\right) \cdot \min\left[150\,\mathrm{mm};\ 20\,\mathrm{mm} + 2 \cdot 50\,\mathrm{mm}\right] + 2 \cdot \min\left[\frac{20\,\mathrm{mm}}{2} + 50\,\mathrm{mm};\ \frac{300\,\mathrm{mm} - \left(2 - 1\right) \cdot 150\,\mathrm{mm}}{2}\right]\right] \\
+  &= 200\,\mathrm{mm}
+\end{aligned}
+$$
+
+> **Assumption:** The base plate holds the anchor bolts on its own, as a cantilever from the flange. Its edge need not rest on anything for this: hence no prying forces in the anchor bolts.
+
+> **Assumption:** The anchor bolts are ribbed bars made of B500B with a cut thread. Their yield strength is anchored, not only the tension that acts: this way the steel yields before the concrete (SIA 263:2013, 6.8.2.1).
+
+**Weld all around the column**
+
+$$
+\begin{aligned}
+  U_w &= 4 \cdot b + 2 \cdot h - 2 \cdot t_w - \left(8 - 2 \cdot \pi\right) \cdot r \\
+  &= 4 \cdot 200\,\mathrm{mm} + 2 \cdot 200\,\mathrm{mm} - 2 \cdot 9\,\mathrm{mm} - \left(8 - 2 \cdot \pi\right) \cdot 18\,\mathrm{mm} \\
+  &= 1151\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Weld in the direction of V: on both sides of the web**
+
+$$
+l_V = 2 \cdot \left(h - 2 \cdot t_f - 2 \cdot r\right) = 2 \cdot \left(200\,\mathrm{mm} - 2 \cdot 15\,\mathrm{mm} - 2 \cdot 18\,\mathrm{mm}\right) = 268\,\mathrm{mm}
+$$
+
+#### Not verified
+
+A moment about the weak axis and a shear force along the flanges.
+
+The transverse reinforcement at the splice of the anchor bolts (SIA 262:2025, 5.2.6.2), and how the foundation carries their tension onwards.
+
+How far the base rotates: it is never perfectly rigid.
+
+The column itself, including its flexural buckling.
+
+The foundation itself: bending, punching shear and the reinforcement against the transverse tension under the base plate.
+
+Fatigue, earthquake and fire.
+
+### Compression under the flange
+
+#### Compression under the flange – With wind
+
+**Compression under the more heavily loaded flange** *(by default)*
+
+$$
+C_{Ed} = \frac{N_{Ed}}{2} + \frac{M_{Ed}}{2 \cdot z_c} = \frac{357.6\,\mathrm{kN}}{2} + \frac{4.24\,\mathrm{kNm}}{2 \cdot 92.5\,\mathrm{mm}} = 201.7\,\mathrm{kN}
+$$
+
+**What the strip under one flange carries** *(by default)*
+
+$$
+C_{Rd} = b_f \cdot d_f \cdot f_{Rd} = 300\,\mathrm{mm} \cdot 162.8\,\mathrm{mm} \cdot 18.57\,\mathrm{N}/\mathrm{mm}^{2} = 906.9\,\mathrm{kN}
+$$
+
+**Compression against resistance**
+
+$$
+C_{Ed} = 201.7\,\mathrm{kN} \quad \le \quad C_{Rd} = 906.9\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{C,\text{Mit Wind}} = \frac{C_{Rd}}{C_{Ed}} = \frac{906.9\,\mathrm{kN}}{201.7\,\mathrm{kN}} = 4.50 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Anchor bolts in tension
+
+#### Anchor bolts in tension – With wind
+
+Both flanges press: the anchor bolts get no tension.
+
+### Bending of the base plate
+
+#### Bending of the base plate – With wind
+
+Both flanges press: the anchor bolts get no tension.
+
+### Shear force at the base
+
+#### Shear force at the base – With wind
+
+**Friction under the base plate, with the compression of this combination** *(by default)*
+
+$$
+V_{Rd} = \mu \cdot N_{Ed} = 0.2 \cdot 357.6\,\mathrm{kN} = 71.5\,\mathrm{kN}
+$$
+
+**Shear force against friction**
+
+$$
+V_{Ed} = 42.4\,\mathrm{kN} \quad \le \quad V_{Rd} = 71.5\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{V,\text{Mit Wind}} = \frac{V_{Rd}}{V_{Ed}} = \frac{71.5\,\mathrm{kN}}{42.4\,\mathrm{kN}} = 1.69 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Fillet welds at the base
+
+#### Fillet welds at the base – With wind
+
+**Axial force per length, on the weld all around** *(by default)*
+
+$$
+q_{N,Ed} = \frac{N_{Ed}}{U_w} = \frac{357.6\,\mathrm{kN}}{1151\,\mathrm{mm}} = 311\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length at one flange, from the moment** *(by default)*
+
+$$
+q_{M,Ed} = \frac{M_{Ed}}{\left(h - t_f\right) \cdot l_f} = \frac{4.24\,\mathrm{kNm}}{\left(200\,\mathrm{mm} - 15\,\mathrm{mm}\right) \cdot 355\,\mathrm{mm}} = 65\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Together at the more heavily loaded flange** *(by default)*
+
+$$
+F_{f,Ed} = q_{N,Ed} + q_{M,Ed} = 311\,\mathrm{N}/\mathrm{mm} + 65\,\mathrm{N}/\mathrm{mm} = 375\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Shear force per length, on the welds in its direction** *(by default)*
+
+$$
+q_{V,Ed} = \frac{V_{Ed}}{l_V} = \frac{42.4\,\mathrm{kN}}{268\,\mathrm{mm}} = 158\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resultant per length at the web** *(SIA 263:2013, 6.3.2.1)*
+
+$$
+F_{w,Ed} = \sqrt{\left(q_{N,Ed}\right)^{2} + \left(q_{V,Ed}\right)^{2}} = \sqrt{\left(311\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(158\,\mathrm{N}/\mathrm{mm}\right)^{2}} = 349\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured through the throat** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured along the leg** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 6\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1928\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length against resistance of the weld**
+
+$$
+F_{f,Ed} = 375\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force per length against resistance of the weld**
+
+$$
+F_{w,Ed} = 349\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{375\,\mathrm{N}/\mathrm{mm}} = 3.91 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -26016,6 +27030,12 @@ $$
 C_{Rd} = b_f \cdot d_f \cdot f_{Rd}
 $$
 
+**Compression under the more heavily loaded flange** *(by default)*
+
+$$
+C_{Ed} = \frac{N_{Ed}}{2} + \frac{M_{Ed}}{2 \cdot z_c}
+$$
+
 ### Anchor bolts in tension
 
 **Tension per anchor bolt**
@@ -28900,6 +29920,75 @@ $$
 
 > **Note:** Flexural buckling of the gusset plate – GZT: The plate is not in compression.
 
+### Brace of the bracing
+
+**Data for the connection**
+
+$$
+n = 3 \qquad t = 10\,\mathrm{mm} \qquad a = 4\,\mathrm{mm} \qquad l_K = 260\,\mathrm{mm} \qquad \alpha = 45{}^{\circ} \qquad p_1 = 60\,\mathrm{mm} \qquad e_1 = 40\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $N_{Ed}\ [\mathrm{kN}]$ | M in the bolts [kNm] | Across the weld [kN] | Along the weld [kN] | M at the weld [kNm] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| With wind | $60.0$ | $1.35$ | $42.4$ | $42.4$ | $0.00$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Shearing of the bolts | With wind | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 22.9\,\mathrm{kN}$ | $4.10$ |
+| Bearing at the holes | With wind | $1 = 1$ | $\eta_s = 0.236$ | $4.25$ |
+| Tearing through the holes | With wind | $R_{Rd,s,b} = 280.4\,\mathrm{kN}$ | $N_{Ed} = 60.0\,\mathrm{kN}$ | $4.67$ |
+| Stress in the plate | With wind | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 43.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $7.78$ |
+| Fillet weld | With wind | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 115\,\mathrm{N}/\mathrm{mm}$ | $8.49$ |
+| Flexural buckling of the gusset plate | With wind | – | – | – |
+
+> **Note:** Flexural buckling of the gusset plate – With wind: The plate is not in compression.
+
+### Column above its base
+
+**Data for the connection**
+
+$$
+
+$$
+
+**What acts where**
+
+| Combination | N at the top [kN] | N at the bottom [kN] | V at the bottom [kN] | M at the bottom [kNm] | Largest shear in the web [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| With wind | $-400.0$ | $-357.6$ | $42.4$ | $4.2$ | $42.4$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Column at the joint | With wind | $N_{Rd} = 2640.9\,\mathrm{kN}$ | $N_{Ed} = 400.0\,\mathrm{kN}$ | $6.60$ |
+| Shear in the column | With wind | $V_{S,Rd} = 484.8\,\mathrm{kN}$ | $V_{Ed} = 42.4\,\mathrm{kN}$ | $11.43$ |
+| Web behind a plate | With wind | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 23.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $14.70$ |
+
+### Base with a brace
+
+**Data for the connection**
+
+$$
+h_p = 400\,\mathrm{mm} \qquad b_p = 300\,\mathrm{mm} \qquad t = 30\,\mathrm{mm} \qquad a = 6\,\mathrm{mm} \qquad n_A = 2 \qquad e_A = 50\,\mathrm{mm} \qquad l_v = 900\,\mathrm{mm}
+$$
+
+**What acts where**
+
+| Combination | $N_{Ed}\ [\mathrm{kN}]$ | $V_{Ed}\ [\mathrm{kN}]$ | M under the base plate [kNm] | C at the flange [kN] | T of the anchor bolts [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| With wind | $-357.6$ | $42.4$ | $4.24$ | $201.7$ | $0.0$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Compression under the flange | With wind | $C_{Rd} = 906.9\,\mathrm{kN}$ | $C_{Ed} = 201.7\,\mathrm{kN}$ | $4.50$ |
+| Anchor bolts in tension | With wind | – | – | – |
+| Bending of the base plate | With wind | – | – | – |
+| Shear force at the base | With wind | $V_{Rd} = 71.5\,\mathrm{kN}$ | $V_{Ed} = 42.4\,\mathrm{kN}$ | $1.69$ |
+| Fillet welds at the base | With wind | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 375\,\mathrm{N}/\mathrm{mm}$ | $3.91$ |
+
+> **Note:** Anchor bolts in tension – With wind, Bending of the base plate – With wind: Both flanges press: the anchor bolts get no tension.
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -30205,6 +31294,47 @@ All verifications performed are satisfied.
 | Degree of compliance Welds at the tube – GZT | $\alpha_{FwR,\text{GZT}}$ | $1.47$ |  | calculated |
 | Width of the slot in the tube | $s_R$ | $14$ | mm | Default |
 | Thickness of the gusset plate | $t$ | $12$ | mm | Default |
+| Throat thickness of the fillet weld, on each side of the plate | $a$ | $4$ | mm | Default |
+| Angle between member and weld | $\alpha$ | $45$ | ° | Default |
+| Bolts in a row | $n$ | $3$ |  | Default |
+| Width of the plate at its end, across the member | $b_K$ | $120$ | mm | Default |
+| Edge distance to the end of the member | $e_1$ | $40$ | mm | Default |
+| Edge distance in the plate to its end | $e_K$ | $40$ | mm | Default |
+| From the system line to the middle of the weld, along the weld | $e_N$ | $0$ | mm | Default |
+| Tensile strength of the weld metal | $f_{uE}$ | $510$ | N/mm² | Default |
+| From the weld to the end of the member, on the system line | $g$ | $60$ | mm | Default |
+| Length of the weld | $l_K$ | $260$ | mm | Default |
+| Degree of compliance Shearing of the bolts – With wind | $\alpha_{Fv,\text{Mit Wind}}$ | $4.10$ |  | calculated |
+| Degree of compliance Stress in the plate – With wind | $\alpha_{sig,\text{Mit Wind}}$ | $7.78$ |  | calculated |
+| Degree of compliance Fillet weld – With wind | $\alpha_{Fw,\text{Mit Wind}}$ | $8.49$ |  | calculated |
+| Degree of compliance Bearing at the holes – With wind | $\alpha_{Fb,\text{Mit Wind}}$ | $4.25$ |  | calculated |
+| Degree of compliance Tearing through the holes – With wind | $\alpha_{net,\text{Mit Wind}}$ | $4.67$ |  | calculated |
+| Spacing of the bolts along the member | $p_1$ | $60$ | mm | Default |
+| Thickness of the gusset plate | $t$ | $10$ | mm | Default |
+| From the heel of the angle section to the bolts | $w$ | $45$ | mm | Default |
+| Degree of compliance Web behind a plate – With wind | $\alpha_{F,\text{Mit Wind}}$ | $14.70$ |  | calculated |
+| Degree of compliance Column at the joint – With wind | $\alpha_{M-N,\text{Mit Wind}}$ | $6.60$ |  | calculated |
+| Degree of compliance Shear in the column – With wind | $\alpha_{V,\text{Mit Wind}}$ | $11.43$ |  | calculated |
+| Width of the concrete under the column, in the direction of the flanges | $B$ | $1500$ | mm | Default |
+| Diameter of the ribbed bar | $\varnothing_A$ | $20$ | mm | Default |
+| Depth of the concrete under the column | $H$ | $1000$ | mm | Default |
+| Length of the concrete under the column, in the direction of the web | $L$ | $1500$ | mm | Default |
+| Throat thickness of the fillet weld all around the column | $a$ | $6$ | mm | Default |
+| Width of the base plate, in the direction of the flanges | $b_p$ | $300$ | mm | Default |
+| Distance of the anchor bolts from the edge of the base plate, in the direction of the web | $e_A$ | $50$ | mm | Default |
+| Compressive strength of the mortar, characteristic | $f_{ck,m}$ | $50$ | N/mm² | Default |
+| Tensile strength of the weld metal | $f_{uE}$ | $510$ | N/mm² | Default |
+| Length of the base plate, in the direction of the web | $h_p$ | $400$ | mm | Default |
+| Length of the anchor bolts in the concrete, straight | $l_v$ | $900$ | mm | Default |
+| Friction coefficient between base plate and mortar | $\mu$ | $0.2$ |  | Default |
+| Anchor bolts per side of the column | $n_A$ | $2$ |  | Default |
+| Degree of compliance Compression under the flange – With wind | $\alpha_{C,\text{Mit Wind}}$ | $4.50$ |  | calculated |
+| Degree of compliance Fillet welds at the base – With wind | $\alpha_{Fw,\text{Mit Wind}}$ | $3.91$ |  | calculated |
+| Degree of compliance Shear force at the base – With wind | $\alpha_{V,\text{Mit Wind}}$ | $1.69$ |  | calculated |
+| Spacing of the anchor bolts from each other, along the flange | $p_A$ | $150$ | mm | Default |
+| Clear distance of the anchor bolts to the bars in the foundation | $s_A$ | $0$ | mm | Default |
+| Thickness of the base plate | $t$ | $30$ | mm | Default |
+| Thickness of the mortar joint | $t_m$ | $30$ | mm | Default |
 | Throat thickness of the fillet weld, on each side of the plate | $a$ | $6$ | mm | Default |
 | Edge distance in the plate at top and bottom | $e_1$ | $40$ | mm | Default |
 | Edge distance in the plate to its end | $e_2$ | $40$ | mm | Default |

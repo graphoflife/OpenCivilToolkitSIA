@@ -1,5 +1,5 @@
 ---
-erzeugt: 8c64a0cfdac5
+erzeugt: 0e00eba162e4
 art: thema
 tags: [thema]
 ---
@@ -12,8 +12,8 @@ tags: [thema]
 2. [[Druck unter einem Flansch neben Ankern]]
 3. [[Druckwiderstand unter einem Flansch]]
 4. [[Erfüllungsgrad]]
-5. [[Moment unter einer Fussplatte mit Knagge]]
-6. [[Druck unter einem Flansch, wenn beide drücken]]
+5. [[Druck unter einem Flansch, wenn beide drücken]]
+6. [[Moment unter einer Fussplatte mit Knagge]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

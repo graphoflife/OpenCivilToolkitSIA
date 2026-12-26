@@ -118,7 +118,7 @@ class TestSinnbilder(unittest.TestCase):
         vorhanden = self.vorhanden
         muster = (r"zeichen: '([a-z0-9_-]+)'", r"sinnbild\('([a-z0-9_-]+)'\)",
                   r"\bknopf\('([a-z0-9_-]+)'",
-                  r"schluessel: '([a-z0-9_]+)'(?:(?!schluessel:)[\s\S])*?\bstand:")
+                  r"schluessel: '([a-z0-9_-]+)'(?:(?!schluessel:)[\s\S])*?\bstand:")
         genannt = {(pfad.name, m.group(1))
                    for pfad in JS.glob("*.js")
                    for form in muster

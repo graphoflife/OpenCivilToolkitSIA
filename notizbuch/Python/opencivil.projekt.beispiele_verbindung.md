@@ -1,5 +1,5 @@
 ---
-erzeugt: a7a4a0f59c74
+erzeugt: ff3c52fdf9cc
 art: modul
 tags: [modul]
 ---
@@ -42,8 +42,8 @@ genagelten Lochbleche ([[opencivil.projekt.beispiele_verbindung#_lochbleche|_loc
 ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]), die eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]), die
 Träger auf Beton ([[opencivil.projekt.beispiele_verbindung#_stahlauflager|_stahlauflager]]), die Konsolen ([[opencivil.projekt.beispiele_verbindung#_konsolen|_konsolen]]), die
 ausgeklinkten Auflager ([[opencivil.projekt.beispiele_verbindung#_betonauflager|_betonauflager]]), die Ankerplatten ([[opencivil.projekt.beispiele_verbindung#_ankerplatten|_ankerplatten]]), die
-Köcher ([[opencivil.projekt.beispiele_verbindung#_koecher|_koecher]]), die Stahlknoten ([[opencivil.projekt.beispiele_verbindung#_stahlknoten|_stahlknoten]]) und die geschlitzten Rohre
-([[opencivil.projekt.beispiele_verbindung#_rohre|_rohre]]).
+Köcher ([[opencivil.projekt.beispiele_verbindung#_koecher|_koecher]]), die Stahlknoten ([[opencivil.projekt.beispiele_verbindung#_stahlknoten|_stahlknoten]]), die geschlitzten Rohre
+([[opencivil.projekt.beispiele_verbindung#_rohre|_rohre]]) und der Fuss unter einem Stahlknoten ([[opencivil.projekt.beispiele_verbindung#_fuss_mit_streben|_fuss_mit_streben]]).
 
 ### _stirnplatten
 
@@ -353,6 +353,16 @@ def _rohre(p: Projekt) -> None
 Ein Rundrohr mit langen Nähten: am Schlitz trägt es voll; mit kürzeren nicht mehr. Ein Rechteckrohr
 mit der kürzeren Seite am Blech. Eines unter Druck: auf 140 mm freiem Blech kann es knicken. Eines mit zu
 kurzen Nähten, das auch am Schlitz keinen Nachweis hat. Eines, das der Naht des Blechs zu nah kommt.
+
+### _fuss_mit_streben
+
+```python
+def _fuss_mit_streben(p: Projekt) -> None
+```
+
+Ein Fuss unter zwei Streben, dazu eine Kombination von Hand. Zieht und drückt derselbe Wind, hebt er in
+der anderen Kombination ab. Ein gelenkiger Fuss, dem ein Moment bleibt. Einer mit einer anderen Stütze als
+der Knoten, einer, in dessen Platte das Blech der Strebe reicht, und einer, dessen Knoten nicht rechnet.
 
 
 ## Braucht

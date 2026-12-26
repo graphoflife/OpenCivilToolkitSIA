@@ -1,5 +1,5 @@
 ---
-erzeugt: 7ba34a7c2c47
+erzeugt: ee5b2fdbbb00
 art: modul
 tags: [modul]
 ---
@@ -441,7 +441,7 @@ Eine Verbindung – siehe Dateikopf.
 def bezuege(self) -> List[str]
 ```
 
-Das Balkensystem, dessen Kräfte sie nimmt, und die Verbindungen, die ein Knoten zusammenfasst.
+Das System und der Knoten, deren Kräfte sie nimmt, und die Verbindungen, die ein Knoten zusammenfasst.
 
 #### VerbindungEintrag.artteil
 
@@ -557,6 +557,7 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.projekt.aufbau.verbindung]]
+- [[opencivil.projekt.aufbau.vom_knoten]]
 - [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]

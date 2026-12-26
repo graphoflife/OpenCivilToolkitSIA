@@ -1,5 +1,5 @@
 ---
-erzeugt: 81895bdd3dd9
+erzeugt: b410f3e4b713
 art: modul
 tags: [modul]
 ---
@@ -15,6 +15,18 @@ Datenklassen ([[opencivil.projekt.artteil#Artteil|Artteil]]): was beide haben
 [[opencivil.projekt.verbindung]].
 
 ## Inhalt
+
+### VomKnotenEintrag
+
+```python
+@dataclass
+class VomKnotenEintrag(Beschreibung)
+```
+
+Der Stahlknoten über einem Stützenfuss – ohne ihn nur die Kombinationen von Hand und aus einem System.
+
+- `knoten: str = ''` – Die Kennung einer Verbindung der Art «Stahlknoten»; leer: keiner.
+- `z: float = bereich(-500.0, heisst=T('Höhe z'), einheit=MM)` – Wo die Unterkante der Fussplatte liegt, im Mass der Höhen des Knotens.
 
 ### Fussteil
 
@@ -41,6 +53,7 @@ Eine Stütze auf ihrer Fussplatte, mit Mörtel, Beton und der Knagge.
 - `knagge: str = 'HEB 100'`
 - `l_K: float = bereich(130.0, heisst=T('Länge l_K'), einheit=MM, ueber=0.0)`
 - `a_K: float = bereich(5.0, heisst=T('Kehlnaht a_K'), einheit=MM, ueber=0.0)`
+- `vom_knoten: VomKnotenEintrag = teil(VomKnotenEintrag, heisst=T('Aus dem Stahlknoten'))`
 
 #### Fussteil.mit_knagge
 
@@ -53,6 +66,12 @@ def mit_knagge(self) -> bool
 
 ```python
 def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### Fussteil.bezuege
+
+```python
+def bezuege(self) -> List[str]
 ```
 
 #### Fussteil.wahlen

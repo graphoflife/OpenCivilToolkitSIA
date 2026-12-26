@@ -9,7 +9,7 @@
  *                vb_knotenblech.js, vb_rohr.js, vb_rahmenknoten.js, vb_profilstoss.js, vb_stahlknoten.js,
  *                vb_holzbleche.js, vb_druck.js,
  *                vb_stuetzenfuss.js, vb_holz_beton.js, vb_fuge.js), die Kombinationen von Hand und
- *                die aus einem Balkensystem (vb_aus_system.js)
+ *                die aus einem Balkensystem (vb_aus_system.js) und, am Fuss, aus dem Stahlknoten (vb_vom_knoten.js)
  *
  * Die Stellungen der Schalter und die Hilfe kommen aus dem Kern
  * (`katalog.verbindung`). Die Masse einer Art stehen im Eintrag unter ihrem
@@ -27,6 +27,7 @@ import { kopfPanel } from './maske.js';
 import { dauerSchalter } from './qa_fallteile.js';
 import { t } from './sprache.js';
 import { ausSystem } from './vb_aus_system.js';
+import { vomKnoten } from './vb_vom_knoten.js';
 import {
   holzauflagerKacheln, holzauflagerKurztext, schwelleKacheln, schwelleKurztext,
   versatzKacheln, versatzKurztext,
@@ -157,7 +158,10 @@ function kombinationen(e) {
     inhalt: () => [el('div.unterkapitel', {}, [
       e.kombinationen.length
         ? fallkopf(zahlen.map(([s]) => [`${s}_{Ed}`, feldangabe(klasse, s).einheit]))
-        : el('div.leer', { text: e.von_stabenden.system ? t('Keine von Hand.') : t('Ohne Kombination kein Nachweis.') }),
+        : el('div.leer', {
+          text: e.von_stabenden.system || e[e.art].vom_knoten?.knoten ? t('Keine von Hand.')
+            : t('Ohne Kombination kein Nachweis.'),
+        }),
       ...e.kombinationen.map(zeile),
       anfuegenKnopf(t('Kombination'), () => kernTat((p) => api.kombinationAnlegen(p, e.kennung))
         .catch((fehler) => melden(t('Nicht angelegt: {meldung}', { meldung: fehler.message }), true))),
@@ -172,7 +176,7 @@ function kapitel(e) {
   const aendern = (veraenderer) => eintragAendern(e.kennung, veraenderer);
   return [{
     titel: '', kapitel: [artwahl(e, aendern), ...ARTEN[e.art].kacheln(e, aendern), kombinationen(e),
-      ausSystem(e)],
+      ausSystem(e), ...vomKnoten(e)],
   }];
 }
 
