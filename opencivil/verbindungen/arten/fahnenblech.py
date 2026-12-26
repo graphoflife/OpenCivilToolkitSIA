@@ -391,7 +391,8 @@ class Fahnenblech(Verbindung):
             return None
         mitte, halb = f.versatz, f.h_p / 2.0
         return Knotenanschluss(self.anschluss.am_steg, min(-f.h / 2.0, mitte - halb), max(f.h / 2.0, mitte + halb),
-                               hebel=0.0 if self.gelenk is Gelenk.NAHT else f.z, blech=(mitte - halb, mitte + halb))
+                               hebel=0.0 if self.gelenk is Gelenk.NAHT else f.z, blech=(mitte - halb, mitte + halb),
+                               dicke=f.t)
 
     def nachweise(self) -> List[pruefungen.Verbindungsnachweis]:
         """Den Steg des tragenden Bauteils und den Rest des Trägers nur, wo es sie gibt."""

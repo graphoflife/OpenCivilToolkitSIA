@@ -2,7 +2,7 @@
 Voll
 ====================================================================================================
 
-3857 Berechnungen ausgeführt, 4809 Werte bestimmt.
+3860 Berechnungen ausgeführt, 4813 Werte bestimmt.
 
 ====================================================================================================
 Herleitung
@@ -50258,6 +50258,8 @@ bringt die Kräfte seiner Kombination mit demselben Namen.
 mal dem Abstand bis zu seinem Gelenk biegt er sie.
 [*] Annahme: Die Kräfte eines Trägers gelten an der Fläche der Stütze. Ein Balkensystem nennt sie in
 ihrer Achse: das Moment in der Stütze weicht dann um die Querkraft mal diesen Abstand vom System ab.
+[*] Annahme: Der Steg der Stütze ist weich und dreht mit: die Querkraft eines Fahnenblechs biegt ihn
+nicht. Ihr Moment tragen seine Schrauben, dafür liegt sein Gelenk «An der Naht» oder ist «Beides».
 [*] Annahme: Ein biegesteifer Träger gibt sein Moment als Kräftepaar in seinen Flanschen ab.
 Zwischen ihnen zählt nur der Schub im Steg; das Moment ist darüber und darunter geführt.
 
@@ -50268,7 +50270,7 @@ Die Anschlüsse selbst: jeder weist sich bei sich nach.
 
 Das Knicken der Stütze: hier zählen nur ihre Querschnitte am Knoten.
 
-Wie eine Strebe den Flansch oder den Steg der Stütze am Knotenblech örtlich biegt.
+Wie ein geschraubter Anschluss den Flansch oder den Steg der Stütze örtlich biegt.
 
 Ermüdung, Erdbeben und Brand.
 
@@ -50527,6 +50529,95 @@ Steg der Stütze: Schub durch beide Lochreihen   [SIA 263:2013, 6.2.4.3, (82)]
 
 Erfüllungsgrad
     \alpha_{2V,\text{Mit Wind}} = \frac{V_{Rd,s,v}}{V_{1,Ed}} = \frac{347.7\,\mathrm{kN}}{40\,\mathrm{kN}} = 8.69 \quad \Rightarrow \quad \text{erfüllt}
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+Biegung des Stegs
+-----------------
+
+Biegung des Stegs – Volle Last
+------------------------------
+
+Was quer am Steg zieht, das Moment als gleich grosse Kraft auf der ganzen Länge   [nach Vorgabe]
+    F_{Ed} = H_{1,Ed} + \frac{6 \cdot \left(M_{1,Ed}\right)}{l_1} = 42.4\,\mathrm{kN} + \frac{6 \cdot \left(0\,\mathrm{kNm}\right)}{260\,\mathrm{mm}} = 42.4\,\mathrm{kN}
+
+Der Steg zwischen den Flanschen
+    b_1 = h_{St} - 2 \cdot t_f = 240\,\mathrm{mm} - 2 \cdot 17\,\mathrm{mm} = 206\,\mathrm{mm}
+
+Vom Blech bis zum Flansch
+    a_1 = \frac{b_1 - t}{2} = \frac{206\,\mathrm{mm} - 10\,\mathrm{mm}}{2} = 98\,\mathrm{mm}
+
+Längsspannung der Stütze an dieser Stelle, bezogen auf f_yd
+    \begin{aligned}
+      \eta_{x,1} &= \min\left[\frac{1}{f_{yd,\text{S355}}} \cdot \left(\frac{N_{Ed}}{A} + \frac{M_{Ed}}{W_{el,y}}\right);\ 1\right] \\
+      &= \min\left[\frac{1}{338\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \left(\frac{1140\,\mathrm{kN}}{10603\,\mathrm{mm}^{2}} + \frac{0\,\mathrm{kNm}}{939\,\mathrm{cm}^{3}}\right);\ 1\right] \\
+      &= 0.318
+    \end{aligned}
+
+Fliessmoment des Stegs je Länge, neben der Längsspannung   [nach Vorgabe]
+    \begin{aligned}
+      m_{Rd} &= \frac{\left(t_w\right)^{2} \cdot f_{yd,\text{S355}}}{4} \cdot \left(1 - \left(\eta_{x,1}\right)^{2}\right) \\
+      &= \frac{\left(10\,\mathrm{mm}\right)^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2}}{4} \cdot \left(1 - \left(0.318\right)^{2}\right) \\
+      &= 7.6\,\mathrm{kN}
+    \end{aligned}
+
+Enden des Blechs, hinter denen der Steg weitergeht, bis die Fliesslinien schliessen
+    n_E = 2
+
+Fliesslinien um das Blech, an den Flanschen gelenkig   [nach Vorgabe]
+    \begin{aligned}
+      F_{Rd} &= 2 \cdot m_{Rd} \cdot \left(\frac{l_1}{a_1} + 2 \cdot n_E \cdot \sqrt{\frac{b_1}{a_1}}\right) \\
+      &= 2 \cdot 7.6\,\mathrm{kN} \cdot \left(\frac{260\,\mathrm{mm}}{98\,\mathrm{mm}} + 2 \cdot 2 \cdot \sqrt{\frac{206\,\mathrm{mm}}{98\,\mathrm{mm}}}\right) \\
+      &= 128.4\,\mathrm{kN}
+    \end{aligned}
+
+Zug am Steg gegen seine Biegung
+    F_{Ed} = 42.4\,\mathrm{kN} \quad \le \quad F_{Rd} = 128.4\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{m,\text{Volle Last}} = \frac{F_{Rd}}{F_{Ed}} = \frac{128.4\,\mathrm{kN}}{42.4\,\mathrm{kN}} = 3.03 \quad \Rightarrow \quad \text{erfüllt}
+
+Biegung des Stegs – Mit Wind
+----------------------------
+
+Was quer am Steg zieht, das Moment als gleich grosse Kraft auf der ganzen Länge   [nach Vorgabe]
+    F_{Ed} = H_{1,Ed} + \frac{6 \cdot \left(M_{1,Ed}\right)}{l_1} = 21.2\,\mathrm{kN} + \frac{6 \cdot \left(0\,\mathrm{kNm}\right)}{260\,\mathrm{mm}} = 21.2\,\mathrm{kN}
+
+Der Steg zwischen den Flanschen
+    b_1 = h_{St} - 2 \cdot t_f = 240\,\mathrm{mm} - 2 \cdot 17\,\mathrm{mm} = 206\,\mathrm{mm}
+
+Vom Blech bis zum Flansch
+    a_1 = \frac{b_1 - t}{2} = \frac{206\,\mathrm{mm} - 10\,\mathrm{mm}}{2} = 98\,\mathrm{mm}
+
+Längsspannung der Stütze an dieser Stelle, bezogen auf f_yd
+    \begin{aligned}
+      \eta_{x,1} &= \min\left[\frac{1}{f_{yd,\text{S355}}} \cdot \left(\frac{N_{Ed}}{A} + \frac{M_{Ed}}{W_{el,y}}\right);\ 1\right] \\
+      &= \min\left[\frac{1}{338\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \left(\frac{760\,\mathrm{kN}}{10603\,\mathrm{mm}^{2}} + \frac{22.8\,\mathrm{kNm}}{939\,\mathrm{cm}^{3}}\right);\ 1\right] \\
+      &= 0.284
+    \end{aligned}
+
+Fliessmoment des Stegs je Länge, neben der Längsspannung   [nach Vorgabe]
+    \begin{aligned}
+      m_{Rd} &= \frac{\left(t_w\right)^{2} \cdot f_{yd,\text{S355}}}{4} \cdot \left(1 - \left(\eta_{x,1}\right)^{2}\right) \\
+      &= \frac{\left(10\,\mathrm{mm}\right)^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2}}{4} \cdot \left(1 - \left(0.284\right)^{2}\right) \\
+      &= 7.77\,\mathrm{kN}
+    \end{aligned}
+
+Enden des Blechs, hinter denen der Steg weitergeht, bis die Fliesslinien schliessen
+    n_E = 2
+
+Fliesslinien um das Blech, an den Flanschen gelenkig   [nach Vorgabe]
+    \begin{aligned}
+      F_{Rd} &= 2 \cdot m_{Rd} \cdot \left(\frac{l_1}{a_1} + 2 \cdot n_E \cdot \sqrt{\frac{b_1}{a_1}}\right) \\
+      &= 2 \cdot 7.77\,\mathrm{kN} \cdot \left(\frac{260\,\mathrm{mm}}{98\,\mathrm{mm}} + 2 \cdot 2 \cdot \sqrt{\frac{206\,\mathrm{mm}}{98\,\mathrm{mm}}}\right) \\
+      &= 131.4\,\mathrm{kN}
+    \end{aligned}
+
+Zug am Steg gegen seine Biegung
+    F_{Ed} = 21.2\,\mathrm{kN} \quad \le \quad F_{Rd} = 131.4\,\mathrm{kN}
+
+Erfüllungsgrad
+    \alpha_{m,\text{Mit Wind}} = \frac{F_{Rd}}{F_{Ed}} = \frac{131.4\,\mathrm{kN}}{21.2\,\mathrm{kN}} = 6.19 \quad \Rightarrow \quad \text{erfüllt}
 
 Massgebend: Volle Last (kleinster Erfüllungsgrad).
 
@@ -51087,8 +51178,6 @@ Die Anschlüsse selbst: jeder weist sich bei sich nach.
 
 Das Knicken der Stütze: hier zählen nur ihre Querschnitte am Knoten.
 
-Wie eine Strebe den Flansch oder den Steg der Stütze am Knotenblech örtlich biegt.
-
 Ermüdung, Erdbeben und Brand.
 
 Stütze am Knoten
@@ -51198,6 +51287,48 @@ Schub gegen Schubwiderstand
 
 Erfüllungsgrad
     \alpha_{V,\text{Volle Last}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{155.5\,\mathrm{kN}} = 2.27 \quad \Rightarrow \quad \text{erfüllt}
+
+Steg hinter einem Blech
+-----------------------
+
+Steg hinter einem Blech – Volle Last
+------------------------------------
+
+Zugstab am Stützenkopf
+----------------------
+
+So weit trägt der Steg über das Blech hinaus mit: 5 · t_f, höchstens bis zum Ende der Stütze und bis zur halben Lücke zum nächsten Anschluss   [SIA 263:2013, 4.6.2.1, Figur 10]
+    c_1 = 50\,\mathrm{mm}
+
+Länge, auf der der Steg trägt   [SIA 263:2013, 4.6.2.1, (14)]
+    b_1 = l_1 + 2 \cdot c_1 = 260\,\mathrm{mm} + 2 \cdot 50\,\mathrm{mm} = 360\,\mathrm{mm}
+
+Quer zum Flansch, am stärker belasteten Ende   [nach Vorgabe]
+    \begin{aligned}
+      \sigma &= \frac{1}{b_1 \cdot t_w} \cdot \left(H_{Ed} + \frac{6 \cdot M_{Ed}}{b_1}\right) \\
+      &= \frac{1}{360\,\mathrm{mm} \cdot 6.5\,\mathrm{mm}} \cdot \left(56.6\,\mathrm{kN} + \frac{6 \cdot 0\,\mathrm{kNm}}{360\,\mathrm{mm}}\right) \\
+      &= 24.2\,\mathrm{N}/\mathrm{mm}^{2}
+    \end{aligned}
+
+Längs zum Flansch   [nach Vorgabe]
+    \tau = \frac{V_{Ed}}{b_1 \cdot t_w} = \frac{56.6\,\mathrm{kN}}{360\,\mathrm{mm} \cdot 6.5\,\mathrm{mm}} = 24.2\,\mathrm{N}/\mathrm{mm}^{2}
+
+Vergleichsspannung   [SIA 263:2013, 4.3.5.4, (6)]
+    \sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(24.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(24.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 48.3\,\mathrm{N}/\mathrm{mm}^{2}
+
+Vergleichsspannung gegen Streckgrenze
+    \sigma_{v,Ed} = 48.3\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+
+Erfüllungsgrad
+    \alpha_{F,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{48.3\,\mathrm{N}/\mathrm{mm}^{2}} = 6.99 \quad \Rightarrow \quad \text{erfüllt}
+
+Druck von beiden Seiten
+-----------------------
+
+Druck von beiden Seiten – Volle Last
+------------------------------------
+
+Keine Einwirkung → kein Nachweis.
 
 Stahlknoten: Zu dünne Stütze
 ----------------------------
@@ -78992,6 +79123,39 @@ Querträger, vorn und hinten (Vorn) und Querträger, vorn und hinten (Hinten): w
 Querträger, vorn und hinten (Vorn) und Querträger, vorn und hinten (Hinten): was der Steg von beiden Seiten bekommt   [nach Vorgabe]
     V_{1,Ed} = V_{1,a} + V_{1,b}
 
+Biegung des Stegs
+-----------------
+
+Was quer am Steg zieht, das Moment als gleich grosse Kraft auf der ganzen Länge   [nach Vorgabe]
+    F_{Ed} = H_{1,Ed} + \frac{6 \cdot \left(M_{1,Ed}\right)}{l_1}
+
+Der Steg zwischen den Flanschen
+    b_1 = h_{St} - 2 \cdot t_f
+
+Vom Blech bis zum Flansch
+    a_1 = \frac{b_1 - t}{2}
+
+Längsspannung der Stütze an dieser Stelle, bezogen auf f_yd
+    \eta_{x,1} = \min\left[\frac{1}{f_{yd}} \cdot \left(\frac{N_{Ed}}{A} + \frac{M_{Ed}}{W_{el,y}}\right);\ 1\right]
+
+Fliessmoment des Stegs je Länge, neben der Längsspannung   [nach Vorgabe]
+    m_{Rd} = \frac{\left(t_w\right)^{2} \cdot f_{yd}}{4} \cdot \left(1 - \left(\eta_{x,1}\right)^{2}\right)
+
+Fliesslinien um das Blech, an den Flanschen gelenkig   [nach Vorgabe]
+    F_{Rd} = 2 \cdot m_{Rd} \cdot \left(\frac{l_1}{a_1} + 2 \cdot n_E \cdot \sqrt{\frac{b_1}{a_1}}\right)
+
+Steg hinter einem Blech
+-----------------------
+
+Länge, auf der der Steg trägt   [SIA 263:2013, 4.6.2.1, (14)]
+    b_1 = l_1 + 2 \cdot c_1
+
+Quer zum Flansch, am stärker belasteten Ende   [nach Vorgabe]
+    \sigma = \frac{1}{b_1 \cdot t_w} \cdot \left(H_{Ed} + \frac{6 \cdot M_{Ed}}{b_1}\right)
+
+Längs zum Flansch   [nach Vorgabe]
+    \tau = \frac{V_{Ed}}{b_1 \cdot t_w}
+
 Nähte am Rohr
 -------------
 
@@ -83375,6 +83539,7 @@ Was wo wirkt
     Stütze am Knoten        Volle Last      N_{Rd} = 3584.7\,\mathrm{kN}  N_{Ed} = 1140.0\,\mathrm{kN}          3.14
     Schub in der Stütze     Mit Wind       V_{S,Rd} = 648.7\,\mathrm{kN}    V_{Ed} = 25.0\,\mathrm{kN}         25.95
     Steg von beiden Seiten  Volle Last   V_{Rd,s,v} = 347.7\,\mathrm{kN}  V_{1,Ed} = 60.0\,\mathrm{kN}          5.79
+    Biegung des Stegs       Volle Last       F_{Rd} = 128.4\,\mathrm{kN}    F_{Ed} = 42.4\,\mathrm{kN}          3.03
 
 Riegel am Stützenkopf
 ---------------------
@@ -83423,10 +83588,13 @@ Was wo wirkt
     -----------  -----------  ------------  ------------  -------------  ---------------------------
     Volle Last           0.0          -3.4         -56.6          -50.2                        155.5
 
-    Nachweis             Bezeichnung                        Widerstand                     Einwirkung  \alpha_{eff}
-    -------------------  -----------  --------------------------------  -----------------------------  ------------
-    Stütze am Knoten     Volle Last   M_{y,N,Rd} = 145.3\,\mathrm{kNm}  M_{y,Ed} = 50.2\,\mathrm{kNm}          2.90
-    Schub in der Stütze  Volle Last      V_{S,Rd} = 353.0\,\mathrm{kN}    V_{Ed} = 155.5\,\mathrm{kN}          2.27
+    Nachweis                 Bezeichnung                                            Widerstand                                        Einwirkung  \alpha_{eff}
+    -----------------------  -----------  ----------------------------------------------------  ------------------------------------------------  ------------
+    Stütze am Knoten         Volle Last                       M_{y,N,Rd} = 145.3\,\mathrm{kNm}                     M_{y,Ed} = 50.2\,\mathrm{kNm}          2.90
+    Schub in der Stütze      Volle Last                          V_{S,Rd} = 353.0\,\mathrm{kN}                       V_{Ed} = 155.5\,\mathrm{kN}          2.27
+    Steg hinter einem Blech  Volle Last   f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}  \sigma_{v,Ed} = 48.3\,\mathrm{N}/\mathrm{mm}^{2}          6.99
+    Druck von beiden Seiten  Volle Last                                                      –                                                 –             –
+[i] Hinweis: Druck von beiden Seiten – Volle Last: Keine Einwirkung → kein Nachweis.
 
 Zu dünne Stütze
 ---------------
@@ -88275,6 +88443,8 @@ Werte
     Erfüllungsgrad Stütze am Knoten – Volle Last                                              \alpha_{M-N,\text{Volle Last}}                                               3.14            berechnet
     Erfüllungsgrad Steg von beiden Seiten – Mit Wind                                          \alpha_{2V,\text{Mit Wind}}                                                  8.69            berechnet
     Erfüllungsgrad Steg von beiden Seiten – Volle Last                                        \alpha_{2V,\text{Volle Last}}                                                5.79            berechnet
+    Erfüllungsgrad Biegung des Stegs – Mit Wind                                               \alpha_{m,\text{Mit Wind}}                                                   6.19            berechnet
+    Erfüllungsgrad Biegung des Stegs – Volle Last                                             \alpha_{m,\text{Volle Last}}                                                 3.03            berechnet
     Erfüllungsgrad Schub in der Stütze – Mit Wind                                             \alpha_{V,\text{Mit Wind}}                                                  25.95            berechnet
     Erfüllungsgrad Schub in der Stütze – Volle Last                                           \alpha_{V,\text{Volle Last}}                                                37.55            berechnet
     Dicke der Kehlnähte am Steg des Trägers                                                   a_w                                                                             4  mm        Vorgabe
@@ -88304,6 +88474,7 @@ Werte
     Abstand der Schrauben längs des Stabs                                                     p_1                                                                            60  mm        Vorgabe
     Dicke des Knotenblechs                                                                    t                                                                              10  mm        Vorgabe
     Vom Rücken des Winkels zu den Schrauben                                                   w                                                                              45  mm        Vorgabe
+    Erfüllungsgrad Steg hinter einem Blech – Volle Last                                       \alpha_{F,\text{Volle Last}}                                                 6.99            berechnet
     Erfüllungsgrad Stütze am Knoten – Volle Last                                              \alpha_{M-N,\text{Volle Last}}                                               2.90            berechnet
     Erfüllungsgrad Schub in der Stütze – Volle Last                                           \alpha_{V,\text{Volle Last}}                                                 2.27            berechnet
     Erfüllungsgrad Stütze am Knoten – Volle Last                                              \alpha_{M-N,\text{Volle Last}}                                               0.20            berechnet

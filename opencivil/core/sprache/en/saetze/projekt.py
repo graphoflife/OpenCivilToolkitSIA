@@ -2981,12 +2981,6 @@ SAETZE: Dict[str, str] = {
             "same one"),
     "«{name}» rechnet mit einer Stütze {dort}, der Knoten mit einer {hier} – dieselbe wählen":
         "“{name}” assumes [Stütze:a] {dort}, the joint one {hier} – select the same one",
-    (
-        "«{name}» sitzt an keiner Stütze aus Stahl – an einen Knoten geht ein Fahnenblech, eine "
-        "kurze Stirnplatte, ein Winkelanschluss, ein Stab an Knotenblech oder ein Rahmenknoten"):
-        (
-            "“{name}” does not sit on a steel [Stütze:sg] – a joint takes [Fahnenblech:a], a short"
-            " [Stirnplatte:sg], angle cleats, [Stab:a] on [Knotenblech:a] or [Rahmenknoten:a]"),
     "Flaches Rohr am Knotenblech": "Flat [Rohr:sg] on [Knotenblech:a]",
     "Länge l_S": "Length l_S",
     "Rohr an Knotenblech": "[Rohr:Sg] on [Knotenblech:a]",
@@ -2998,4 +2992,12 @@ SAETZE: Dict[str, str] = {
     "Zu kurze Nähte am Rohr": "[Naht:Pl] at the [Rohr:sg] too short",
     "{profil} ist kein Rohr": "{profil} is not [Rohr:a]",
     "Rundrohr mit kürzeren Nähten": "Round [Rohr:sg] with shorter [Naht:pl]",
+    (
+        "«{name}» sitzt an keiner Stütze aus Stahl – an einen Knoten geht ein Fahnenblech, eine "
+        "kurze Stirnplatte, ein Winkelanschluss, ein Stab oder Rohr an Knotenblech oder ein "
+        "Rahmenknoten"):
+        (
+            "“{name}” does not sit on a steel [Stütze:sg] – a joint takes [Fahnenblech:a], a short"
+            " [Stirnplatte:sg], angle cleats, [Stab:a] or [Rohr:a] on [Knotenblech:a] or "
+            "[Rahmenknoten:a]"),
 }

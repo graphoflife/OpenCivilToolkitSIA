@@ -2973,13 +2973,6 @@ SAETZE: Dict[str, str] = {
     "«{name}» rechnet mit einer Stütze {dort}, der Knoten mit einer {hier} – dieselbe wählen":
         "«{name}» presuppone [Stütze:un] {dort}, [Knoten:il] uno {hier} – scegliere lo stesso",
     (
-        "«{name}» sitzt an keiner Stütze aus Stahl – an einen Knoten geht ein Fahnenblech, eine "
-        "kurze Stirnplatte, ein Winkelanschluss, ein Stab an Knotenblech oder ein Rahmenknoten"):
-        (
-            "«{name}» non si trova su [Stütze:un] in acciaio – [Knoten:un] accetta "
-            "[Fahnenblech:un], una [Stirnplatte:sg] corta, squadrette, [Stab:un] su "
-            "[Knotenblech:sg] o [Rahmenknoten:un]"),
-    (
         "die Verbindung «{name}» nimmt «{kombination}» von mehreren Stabenden – für den Knoten "
         "braucht sie genau eines"):
         (
@@ -2996,4 +2989,12 @@ SAETZE: Dict[str, str] = {
     "Zu kurze Nähte am Rohr": "[Naht:Pl] troppo corte [Rohr:sul]",
     "{profil} ist kein Rohr": "{profil} non è [Rohr:un]",
     "Rundrohr mit kürzeren Nähten": "[Rohr:Sg] tondo con [Naht:pl] più corte",
+    (
+        "«{name}» sitzt an keiner Stütze aus Stahl – an einen Knoten geht ein Fahnenblech, eine "
+        "kurze Stirnplatte, ein Winkelanschluss, ein Stab oder Rohr an Knotenblech oder ein "
+        "Rahmenknoten"):
+        (
+            "«{name}» non si trova su [Stütze:un] in acciaio – [Knoten:un] accetta "
+            "[Fahnenblech:un], una [Stirnplatte:sg] corta, squadrette, [Stab:un] o [Rohr:un] su "
+            "[Knotenblech:sg] o [Rahmenknoten:un]"),
 }

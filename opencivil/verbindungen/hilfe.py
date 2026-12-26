@@ -1283,11 +1283,13 @@ HILFE: Dict[str, Dict[str, dict]] = {
         "anschluesse": {
             "zeilen": [
                 [T("Was"), T("Verbindungen aus diesem Projekt: Fahnenblech, kurze Stirnplatte, Winkelanschluss, Stab "
-                             "an Knotenblech oder Rahmenknoten. Jede weist sich bei sich nach")],
+                             "oder Rohr an Knotenblech oder Rahmenknoten. Jede weist sich bei sich nach")],
                 [T("Seite"), T("wie in der Ansicht auf den Steg der Stütze: links und rechts sind ihre Flansche, vorn "
                                "und hinten ihr Steg")],
                 [T("Höhe z"), T("wo die Achse des Trägers sitzt, bei einer Strebe ihre Systemlinie an der Stütze. "
                                 "Null ist, wo man will")],
+                [T("Blech am Steg"), T("biegt ihn zwischen den Flanschen: eine Strebe gehört darum an den Flansch, wo "
+                                       "es geht")],
                 [T("Zweimal dieselbe"), T("geht: etwa derselbe Träger links und rechts")],
             ],
         },

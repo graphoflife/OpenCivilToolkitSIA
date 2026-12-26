@@ -111,7 +111,10 @@ class Knotenanschluss:
     """Die im Steg der Stütze -- sonst keine."""
 
     blech: Tuple[float, float] = (0.0, 0.0)
-    """Von wo bis wo ein Blech an den Steg geschweisst ist."""
+    """Von wo bis wo ein Blech an die Stütze geschweisst ist."""
+
+    dicke: float = 0.0
+    """Die des Blechs, oder die der Flansche eines Trägers, die ohne Rippen auf den Steg der Stütze drücken."""
 
     endet: bool = False
     """Ob er mit einer Stütze rechnet, die über ihm endet."""
@@ -131,6 +134,23 @@ class Knotenanschluss:
         oben, unten = (Angriff(r * flaeche, hoehe + z * self.z / 2.0, r * (N / 2.0 - z * M / self.z), 0.0, quer=quer)
                        for z in (1.0, -1.0))
         return oben, unten, lotrecht
+
+
+    def blechkraft(self, seite: "Seite", V: float, N: float, M: float) -> "Blechkraft":
+        """
+        Was sein Blech in die Mitte seiner Naht bringt. Am Steg ohne den Hebel der
+        Querkraft: er ist weich und dreht mit, das Gelenk liegt dort an der Naht.
+        """
+        weg, hoch = self.richtung
+        H, hebel = N * weg, 0.0 if seite.am_steg else self.hebel
+        return Blechkraft(H, V - N * hoch, M + V * hebel - H * sum(self.blech) / 2.0)
+
+    def druckstellen(self, name: str, seite: "Seite", hoehe: float, N: float, M: float) -> List["Druckstelle"]:
+        """Wo die Flansche eines biegesteifen Trägers ohne Rippen drücken."""
+        if not (self.z and self.dicke):
+            return []
+        kraefte = ((hoehe + r * self.z / 2.0, r * M / self.z - N / 2.0) for r in (1.0, -1.0))
+        return [Druckstelle(name, seite, z, self.dicke, F) for z, F in kraefte if F > GLEICH]
 
 
 class Seite(Wahl):
@@ -287,6 +307,20 @@ class Stuetze:
     def xi(self) -> float:
         return 1.0 / (1.0 - 0.5 * self.a)
 
+    @property
+    def W_y(self) -> float:
+        """Das elastische Widerstandsmoment um die starke Achse."""
+        return wd.elastische(self.stahl, [self.f_yd / 1e6]).M[Zugseite.UNTEN] / 1e3 / self.f_yd
+
+    def laengs(self, s: Schnitt, seite: Optional[Seite] = None) -> float:
+        """
+        Die Längsspannung aus N und M als Teil von f_yd, höchstens eins: der
+        Druck am Flansch ``seite``, ohne sie die grösste im Profil.
+        """
+        n, m = s.N / self.A, s.M / self.W_y
+        sigma = abs(n) + abs(m) if seite is None else -(n + seite.richtung * m)
+        return min(1.0, max(0.0, sigma / self.f_yd))
+
     def M_flansche(self) -> float:
         """Was die Flansche allein tragen, der erste Teil von (43)."""
         return self._mass("b") * self._mass("t_f") * (self._mass("h") - self._mass("t_f")) * self.f_yd
@@ -369,6 +403,98 @@ class Stegpaar:
     """Wo beide geschweisst sind, die Höhe des kürzeren Blechs -- sonst null."""
 
 
+# ===========================================================================
+# Wo ein Blech auf die Stütze trifft
+# ===========================================================================
+
+
+class Blechstelle(NamedTuple):
+    """Ein Blech, längs an die Stütze geschweisst."""
+
+    name: str
+    seite: Seite
+    unten: float
+    oben: float
+    t: float
+    ueber: float
+    """Wie weit der Steg hinter dem Flansch über seine beiden Enden hinaus mitträgt."""
+
+    vom_ende: float
+    """Wie weit seine Mitte unter dem Ende der Stütze liegt -- geht sie weiter, unendlich."""
+
+    @property
+    def l(self) -> float:
+        return self.oben - self.unten
+
+    @property
+    def b(self) -> float:
+        """Auf dieser Länge trägt der Steg hinter dem Flansch."""
+        return self.l + 2.0 * self.ueber
+
+
+class Blechkraft(NamedTuple):
+    """Was ein Blech an der Stütze zieht: ``H`` von ihr weg, ``V`` längs, ``M`` zieht oben."""
+
+    H: float
+    V: float
+    M: float
+
+    def druck(self, b: float) -> float:
+        """Der grösste Druck auf die Länge ``b``, als wäre er überall so gross."""
+        return max(0.0, 6.0 * abs(self.M) / b - self.H)
+
+
+class Druckstelle(NamedTuple):
+    """Wo ein Anschluss auf einen Flansch der Stütze drückt."""
+
+    name: str
+    seite: Seite
+    z: float
+    s: float
+    """Auf welcher Länge."""
+
+    F: float
+
+    def trifft(self, andere: "Druckstelle", t_f: float) -> bool:
+        """Ob beide denselben Steg drücken, von links und von rechts: ihre Breiten nach (14) überdecken sich."""
+        return (self.seite is not andere.seite
+                and abs(self.z - andere.z) < (self.s + andere.s) / 2.0 + 10.0 * t_f - GLEICH)
+
+
+@dataclass(frozen=True)
+class Stegzug:
+    """Bleche am Steg der Stütze, die ihn zusammen nach derselben Seite biegen."""
+
+    stellen: Tuple[Blechstelle, ...]
+    kraefte: Tuple[Blechkraft, ...]
+
+    @property
+    def l(self) -> float:
+        """Auf welcher Länge sie zusammen an ihm sitzen."""
+        laenge, bis = 0.0, -math.inf
+        for s in sorted(self.stellen, key=lambda s: s.unten):
+            laenge, bis = laenge + max(0.0, s.oben - max(bis, s.unten)), max(bis, s.oben)
+        return laenge
+
+
+def stegzuege(stellen: Sequence[Tuple[Blechstelle, Blechkraft]], breite: float) -> List[Stegzug]:
+    """
+    Was am Steg miteinander biegt: nach derselben Seite, und so nah, dass sich
+    ihre Fliesslinien berühren können. ``breite`` ist die des Stegs.
+    """
+    heraus: List[List[Tuple[Blechstelle, Blechkraft]]] = []
+    for nach_hinten in (True, False):
+        bis = -math.inf
+        for s, k in sorted(stellen, key=lambda x: x[0].unten):
+            if not (abs(k.H) > GLEICH and (k.H * s.seite.richtung > 0.0) is nach_hinten):
+                continue
+            if s.unten - bis > math.sqrt(2.0) * breite:
+                heraus.append([])
+            heraus[-1].append((s, k))
+            bis = max(bis, s.oben) if len(heraus[-1]) > 1 else s.oben
+    return [Stegzug(*zip(*gruppe)) for gruppe in heraus]
+
+
 @dataclass(frozen=True)
 class Knotenbausteine:
     """Woraus die Nachweise eines Knotens rechnen."""
@@ -376,6 +502,9 @@ class Knotenbausteine:
     stuetze: Stuetze
     felder: Tuple[Schubfeld, ...]
     paare: Tuple[Stegpaar, ...]
+    bleche: Tuple[Blechstelle, ...] = ()
+    ende: float = math.inf
+    """Wo die Stütze aufhört -- geht sie weiter, unendlich."""
 
 
 @dataclass(frozen=True)
@@ -388,6 +517,19 @@ class Knotenwirkung:
     schnitte: Tuple[Schnitt, ...]
     paare: Tuple[Tuple[Schnittkraefte, Schnittkraefte], ...]
     """Je Stegpaar, was die zwei Anschlüsse dort übertragen."""
+
+    bleche: Tuple[Blechkraft, ...] = ()
+    """Je Blechstelle."""
+
+    druck: Tuple[Druckstelle, ...] = ()
+    """Wo auf die Flansche der Stütze gedrückt wird."""
+
+    def neben(self, unten: float, oben: float) -> Tuple[Schnitt, ...]:
+        """Die Schnitte zwischen zwei Höhen, und der nächste darüber und darunter."""
+        drin = [s for s in self.schnitte if unten - GLEICH <= s.z <= oben + GLEICH]
+        darueber = [s for s in self.schnitte if s.z > oben + GLEICH][-1:]
+        darunter = [s for s in self.schnitte if s.z < unten - GLEICH][:1]
+        return (*darueber, *drin, *darunter)
 
     @property
     def ausserhalb(self) -> Tuple[Schnitt, ...]:

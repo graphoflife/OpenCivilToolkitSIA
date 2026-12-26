@@ -509,6 +509,18 @@
       "bereich": ""
     },
     {
+      "name": "Steg hinter einem Blech",
+      "pfad": "Formelsammlung/Themen/Steg hinter einem Blech.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Druck von beiden Seiten",
+      "pfad": "Formelsammlung/Themen/Druck von beiden Seiten.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Nähte am Rohr",
       "pfad": "Formelsammlung/Themen/Nähte am Rohr.md",
       "art": "thema",
@@ -839,6 +851,12 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Biegung des Stegs",
+      "pfad": "Formelsammlung/Themen/Biegung des Stegs.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Obere Bewehrung",
       "pfad": "Formelsammlung/Themen/Obere Bewehrung.md",
       "art": "thema",
@@ -972,6 +990,17 @@
       ],
       "themen": [
         "Grundbruch"
+      ]
+    },
+    {
+      "name": "Abstand eines Blechs am Steg zum Flansch",
+      "pfad": "Formelsammlung/Formeln/Abstand eines Blechs am Steg zum Flansch.md",
+      "art": "formel",
+      "zeichen": [
+        "a_1"
+      ],
+      "themen": [
+        "Biegung des Stegs"
       ]
     },
     {
@@ -1291,6 +1320,17 @@
       ],
       "themen": [
         "Beton auf Zug und Schub"
+      ]
+    },
+    {
+      "name": "Ausnützung unter Druck von beiden Seiten",
+      "pfad": "Formelsammlung/Formeln/Ausnützung unter Druck von beiden Seiten.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta"
+      ],
+      "themen": [
+        "Druck von beiden Seiten"
       ]
     },
     {
@@ -1772,7 +1812,9 @@
         "\\beta_1"
       ],
       "themen": [
-        "Verbindungen"
+        "Verbindungen",
+        "Steg hinter einem Blech",
+        "Druck von beiden Seiten"
       ]
     },
     {
@@ -1783,7 +1825,9 @@
         "\\beta_2"
       ],
       "themen": [
-        "Verbindungen"
+        "Verbindungen",
+        "Steg hinter einem Blech",
+        "Druck von beiden Seiten"
       ]
     },
     {
@@ -1794,7 +1838,9 @@
         "\\beta_3"
       ],
       "themen": [
-        "Verbindungen"
+        "Verbindungen",
+        "Steg hinter einem Blech",
+        "Druck von beiden Seiten"
       ]
     },
     {
@@ -1805,7 +1851,9 @@
         "\\beta_4"
       ],
       "themen": [
-        "Verbindungen"
+        "Verbindungen",
+        "Steg hinter einem Blech",
+        "Druck von beiden Seiten"
       ]
     },
     {
@@ -2443,6 +2491,18 @@
       ]
     },
     {
+      "name": "Bezogene Druckspannung einer Stütze am Flansch",
+      "pfad": "Formelsammlung/Formeln/Bezogene Druckspannung einer Stütze am Flansch.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta_{x,1}"
+      ],
+      "themen": [
+        "Steg hinter einem Blech",
+        "Druck von beiden Seiten"
+      ]
+    },
+    {
       "name": "Bezogene Druckzonenhöhe",
       "pfad": "Formelsammlung/Formeln/Bezogene Druckzonenhöhe.md",
       "art": "formel",
@@ -2464,6 +2524,17 @@
       ],
       "themen": [
         "Duktilität je Richtung"
+      ]
+    },
+    {
+      "name": "Bezogene Längsspannung einer Stütze",
+      "pfad": "Formelsammlung/Formeln/Bezogene Längsspannung einer Stütze.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta_{x,1}"
+      ],
+      "themen": [
+        "Biegung des Stegs"
       ]
     },
     {
@@ -2931,6 +3002,17 @@
       ]
     },
     {
+      "name": "Breite des Stegs zwischen den Flanschen",
+      "pfad": "Formelsammlung/Formeln/Breite des Stegs zwischen den Flanschen.md",
+      "art": "formel",
+      "zeichen": [
+        "b_1"
+      ],
+      "themen": [
+        "Biegung des Stegs"
+      ]
+    },
+    {
       "name": "Breite des Streifens unter dem Steg",
       "pfad": "Formelsammlung/Formeln/Breite des Streifens unter dem Steg.md",
       "art": "formel",
@@ -3252,6 +3334,17 @@
       "themen": [
         "Normalkraft und Moment in der Fuge",
         "Schub in der Fuge"
+      ]
+    },
+    {
+      "name": "Druck eines Blechs auf den Steg",
+      "pfad": "Formelsammlung/Formeln/Druck eines Blechs auf den Steg.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{Ed}"
+      ],
+      "themen": [
+        "Steg hinter einem Blech"
       ]
     },
     {
@@ -4091,6 +4184,8 @@
         "Senkrechte Stäbe des Köchers",
         "Stütze am Knoten",
         "Schub in der Stütze",
+        "Steg hinter einem Blech",
+        "Druck von beiden Seiten",
         "Nähte am Rohr",
         "Rohr am Schlitz",
         "Block im Knotenblech",
@@ -4133,6 +4228,7 @@
         "Nähte der Rippen",
         "Naht der Stegbleche",
         "Steg von beiden Seiten",
+        "Biegung des Stegs",
         "Mauerwerk",
         "Obere Bewehrung",
         "Örtliche Pressung",
@@ -4911,6 +5007,17 @@
         "Stabdübel im Holz",
         "Bolzen im Holz",
         "Holz im Anschluss"
+      ]
+    },
+    {
+      "name": "Fliessmoment eines Stegs",
+      "pfad": "Formelsammlung/Formeln/Fliessmoment eines Stegs.md",
+      "art": "formel",
+      "zeichen": [
+        "m_{Rd}"
+      ],
+      "themen": [
+        "Biegung des Stegs"
       ]
     },
     {
@@ -6597,6 +6704,17 @@
       ]
     },
     {
+      "name": "Krafteinleitung von beiden Seiten",
+      "pfad": "Formelsammlung/Formeln/Krafteinleitung von beiden Seiten.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{B1,Rd}"
+      ],
+      "themen": [
+        "Druck von beiden Seiten"
+      ]
+    },
+    {
       "name": "Krafteinleitung, bis der Steg ausweicht",
       "pfad": "Formelsammlung/Formeln/Krafteinleitung, bis der Steg ausweicht.md",
       "art": "formel",
@@ -6604,7 +6722,9 @@
         "F_{D,Rd}"
       ],
       "themen": [
-        "Verbindungen"
+        "Verbindungen",
+        "Steg hinter einem Blech",
+        "Druck von beiden Seiten"
       ]
     },
     {
@@ -6780,6 +6900,17 @@
       ],
       "themen": [
         "Schnee und Wind"
+      ]
+    },
+    {
+      "name": "Länge des Stegs hinter einem Blech",
+      "pfad": "Formelsammlung/Formeln/Länge des Stegs hinter einem Blech.md",
+      "art": "formel",
+      "zeichen": [
+        "b_1"
+      ],
+      "themen": [
+        "Steg hinter einem Blech"
       ]
     },
     {
@@ -9586,6 +9717,17 @@
       ]
     },
     {
+      "name": "Schub im Steg hinter einem Blech",
+      "pfad": "Formelsammlung/Formeln/Schub im Steg hinter einem Blech.md",
+      "art": "formel",
+      "zeichen": [
+        "\\tau"
+      ],
+      "themen": [
+        "Steg hinter einem Blech"
+      ]
+    },
+    {
       "name": "Schub in der Rohrwand neben den Nähten",
       "pfad": "Formelsammlung/Formeln/Schub in der Rohrwand neben den Nähten.md",
       "art": "formel",
@@ -10210,6 +10352,17 @@
       ]
     },
     {
+      "name": "Spannung im Steg hinter einem Blech",
+      "pfad": "Formelsammlung/Formeln/Spannung im Steg hinter einem Blech.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma"
+      ],
+      "themen": [
+        "Steg hinter einem Blech"
+      ]
+    },
+    {
       "name": "Spannung im ungerissenen Querschnitt",
       "pfad": "Formelsammlung/Formeln/Spannung im ungerissenen Querschnitt.md",
       "art": "formel",
@@ -10525,6 +10678,17 @@
       ],
       "themen": [
         "Schnee und Wind"
+      ]
+    },
+    {
+      "name": "Steg mit Fliesslinien um ein Blech",
+      "pfad": "Formelsammlung/Formeln/Steg mit Fliesslinien um ein Blech.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{Rd}"
+      ],
+      "themen": [
+        "Biegung des Stegs"
       ]
     },
     {
@@ -11135,6 +11299,7 @@
       ],
       "themen": [
         "Spannung im Blech",
+        "Steg hinter einem Blech",
         "Träger an der Ausklinkung"
       ]
     },
@@ -12270,6 +12435,17 @@
       ],
       "themen": [
         "Normalkraft und Moment in der Fuge"
+      ]
+    },
+    {
+      "name": "Zug eines Blechs am Steg",
+      "pfad": "Formelsammlung/Formeln/Zug eines Blechs am Steg.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{Ed}"
+      ],
+      "themen": [
+        "Biegung des Stegs"
       ]
     },
     {
@@ -24493,6 +24669,7 @@
         "Glied",
         "Glied.unten",
         "Glied.oben",
+        "Glied.hat_blech",
         "Glied.beruehrt",
         "Form",
         "Form.aus",
@@ -24501,6 +24678,10 @@
         "Form.flaeche",
         "Form.angriffe",
         "Form.felder",
+        "Form.ende",
+        "Form.mit_blech",
+        "Form.blechstelle",
+        "Form.druck",
         "Form.paare",
         "Form.stegpaar",
         "Form.zeichnung",
@@ -25160,7 +25341,9 @@
         "breite",
         "Ausweichen",
         "ausweichen",
+        "beidseitig",
         "ausweichen_schreiben",
+        "beidseitig_schreiben",
         "Rippenknicken",
         "rippenknicken"
       ]
@@ -25526,6 +25709,26 @@
         "Querdruck.unter_druck",
         "Kerbschub",
         "Kerbschub.unter_druck"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise_einleitung",
+      "pfad": "Python/opencivil.verbindungen.nachweise_einleitung.md",
+      "art": "modul",
+      "kurz": "wie ein Anschluss die Stütze eines Knotens örtlich beansprucht.",
+      "stichworte": [
+        "_masse",
+        "_laengs_schreiben",
+        "Einleitungsnachweis",
+        "Einleitungsnachweis._ausweichen",
+        "Blecheinleitung",
+        "Blecheinleitung.am_knoten",
+        "Stegbiegung",
+        "Stegbiegung.am_knoten",
+        "Stegbiegung._zug",
+        "Druckbeidseits",
+        "Druckbeidseits.am_knoten",
+        "Druckbeidseits._paar"
       ]
     },
     {
@@ -25930,6 +26133,8 @@
         "Schubfeld",
         "Knotenanschluss",
         "Knotenanschluss.angriffe",
+        "Knotenanschluss.blechkraft",
+        "Knotenanschluss.druckstellen",
         "Seite",
         "Seite.am_steg",
         "Seite.richtung",
@@ -25944,6 +26149,8 @@
         "Stuetze.A",
         "Stuetze.a",
         "Stuetze.xi",
+        "Stuetze.W_y",
+        "Stuetze.laengs",
         "Stuetze.M_flansche",
         "Stuetze.M_steg",
         "Stuetze.schub",
@@ -25951,8 +26158,19 @@
         "Lochreihe",
         "Lochreihe.passt_zu",
         "Stegpaar",
+        "Blechstelle",
+        "Blechstelle.l",
+        "Blechstelle.b",
+        "Blechkraft",
+        "Blechkraft.druck",
+        "Druckstelle",
+        "Druckstelle.trifft",
+        "Stegzug",
+        "Stegzug.l",
+        "stegzuege",
         "Knotenbausteine",
         "Knotenwirkung",
+        "Knotenwirkung.neben",
         "Knotenwirkung.ausserhalb",
         "Knotenwirkung.oben",
         "Knotenwirkung.unten",

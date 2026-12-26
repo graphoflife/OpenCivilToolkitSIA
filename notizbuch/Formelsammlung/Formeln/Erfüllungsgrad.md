@@ -1,5 +1,5 @@
 ---
-erzeugt: f35dbf1e04b1
+erzeugt: d8e7d4faaef0
 art: formel
 tags: [formel]
 ---
@@ -149,6 +149,8 @@ $$
 - [[Senkrechte Stäbe des Köchers]]
 - [[Stütze am Knoten]]
 - [[Schub in der Stütze]]
+- [[Steg hinter einem Blech]]
+- [[Druck von beiden Seiten]]
 - [[Nähte am Rohr]]
 - [[Rohr am Schlitz]]
 - [[Block im Knotenblech]]
@@ -191,6 +193,7 @@ $$
 - [[Nähte der Rippen]]
 - [[Naht der Stegbleche]]
 - [[Steg von beiden Seiten]]
+- [[Biegung des Stegs]]
 - [[Mauerwerk]]
 - [[Obere Bewehrung]]
 - [[Örtliche Pressung]]

@@ -348,10 +348,10 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(set(staende(daten, im_koecher).values()), {"erfuellt"})
         ist = urteile(daten, im_koecher)
         self.assertEqual(min(ist, key=ist.get), "Tiefe der Stütze im Köcher")
-        # «am knappsten ist der Schub in ihrem Steg»
+        # «am knappsten ist ihr Steg, auf den beide drücken»
         self.assertEqual(set(staende(daten, beide).values()), {"erfuellt"})
         ist = urteile(daten, beide)
-        self.assertEqual(min(ist, key=ist.get), "Schub in der Stütze")
+        self.assertEqual(min(ist, key=ist.get), "Druck von beiden Seiten")
         # «am knappsten sind die Nähte am Rohr»
         self.assertEqual(set(staende(daten, rohr).values()), {"erfuellt"})
         ist = urteile(daten, rohr)
@@ -370,7 +370,7 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(je["Stützenstoss mit viel Druck"], {"erfuellt", "verfehlt"})
         self.assertEqual(je["Träger mit Zug"], {"erfuellt"})
         self.assertEqual(je["Kreuzung mit fünf Anschlüssen"], {"erfuellt"})
-        self.assertEqual(je["Stützenkopf mit Strebe"], {"erfuellt"})
+        self.assertEqual(je["Stützenkopf mit Strebe"], {"erfuellt", "ohne"})
         self.assertEqual(je["Zu dünne Stütze"], {"erfuellt", "verfehlt"})
         self.assertEqual(je["Zwei am selben Ort"], set())
         self.assertEqual(je["Noch ohne Verbindung"], set())

@@ -447,6 +447,10 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       con testa; «Ausbruch» breakout, arrachement, distacco; «ausgenützt» utilised,
       utilisé, sfruttato; zwei Reihen it due serie
 
+- [ ] Fürs Gegenlesen, aus der Krafteinleitung am Stahlknoten: «Fliesslinien» yield
+      lines, lignes de plastification, linee di snervamento; «Ausweichen» des Stegs
+      buckling, dérobement, sbandamento
+
 - [ ] Fürs Gegenlesen, aus dem geschlitzten Rohr: «Schlitz» slot, fente, intaglio;
       «Schubverzug» shear lag, traînage de cisaillement, ritardo a taglio (it unsicher);
       «Block» block, bloc, blocco; «in der Ebene des Blechs» it parallelo alla lamiera

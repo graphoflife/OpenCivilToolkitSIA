@@ -1,5 +1,5 @@
 ---
-erzeugt: 2a5db2091f72
+erzeugt: fc26d0416dcd
 art: modul
 tags: [modul]
 ---
@@ -51,13 +51,14 @@ class Blechform
 ```
 
 Das Knotenblech in der Form eines Anschlusses. Sie hat die Felder `b_K`, `alpha`,
-`l_K`, `e_N` und `a`, und dazu, was der Stab bestimmt.
+`l_K`, `e_N`, `a` und `t`, und dazu, was der Stab bestimmt.
 
 - `b_K: float`
 - `alpha: float`
 - `l_K: float`
 - `e_N: float`
 - `a: float`
+- `t: float`
 
 #### Blechform.ende
 

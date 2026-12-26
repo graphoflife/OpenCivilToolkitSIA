@@ -2136,8 +2136,18 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
   - **Steg von beiden Seiten:** zwei Kräfte am selben Stück Steg zählen zusammen,
     auch wenn sie verschieden gerichtet sind. Mit Schrauben geht es nur, wo vorn
     und hinten dieselben sitzen; sonst bleibt der Nachweis offen.
-- **Beim Stahlknoten nicht gerechnet** sind das Knicken der Stütze und wie eine
-  Strebe am Knotenblech den Flansch oder den Steg örtlich biegt.
+  - **Ein Blech am Flansch** (Knotenblech, Fahnenblech): der Steg dahinter trägt auf
+    der Länge des Blechs und je 5 · t_f darüber hinaus (4.6.2). Nach Vorgabe verteilt
+    sich das Moment dort elastisch, und der Schub längs zählt ganz im Steg. Gegen das
+    Ausweichen (4.6.3) steht der grösste Druck auf der ganzen Länge.
+  - **Ein Blech am Steg** biegt ihn: Fliesslinien um das Blech, an den Flanschen
+    gelenkig, die Längsspannung der Stütze mindert mit 1 − n². Die Norm hat dafür keine
+    Formel. Die Querkraft eines Fahnenblechs am Steg biegt ihn nicht: er dreht mit, und
+    das Moment tragen die Schrauben.
+  - **Drücken links und rechts zwei Anschlüsse** auf denselben Steg, gilt (16) für den
+    gemeinsamen Teil und (15) für den Rest, linear zusammengezählt.
+- **Beim Stahlknoten nicht gerechnet** sind das Knicken der Stütze und wie ein
+  geschraubter Anschluss ihren Flansch oder ihren Steg örtlich biegt.
 - **Beim Rahmenknoten nicht gerechnet** sind seine Verdrehung, ein Träger auf der
   anderen Seite der Stütze (das rechnet der Stahlknoten) und das Zusammenwirken von Schubfeld und
   Krafteinleitung im selben Steg; sind beide über die Hälfte ausgenützt, sagt es

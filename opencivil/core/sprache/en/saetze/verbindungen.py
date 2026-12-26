@@ -5480,10 +5480,6 @@ SAETZE: Dict[str, str] = {
         (
             "What the attachments bring into the [Stütze:sg]: H horizontal, F vertical upwards, "
             "plus the [Moment:sg] about its [Achse:sg]"),
-    "Wie eine Strebe den Flansch oder den Steg der Stütze am Knotenblech örtlich biegt.":
-        (
-            "How a brace locally bends the [Flansch:sg] or the [Steg:sg] of the [Stütze:sg] at the"
-            " [Knotenblech:sg]."),
     "Zweimal dieselbe": "The same one twice",
     "dasselbe wie in den Verbindungen, die an ihr sitzen, und derselbe Stahl":
         "the same as in the connections that sit on it, and the same steel",
@@ -5546,12 +5542,6 @@ SAETZE: Dict[str, str] = {
             "attachments"),
     "Die Anschlüsse selbst: jeder weist sich bei sich nach.":
         "The attachments themselves: each is checked at its own connection.",
-    (
-        "Verbindungen aus diesem Projekt: Fahnenblech, kurze Stirnplatte, Winkelanschluss, Stab an"
-        " Knotenblech oder Rahmenknoten. Jede weist sich bei sich nach"):
-        (
-            "Connections from this [Projekt:sg]: [Fahnenblech:sg], short [Stirnplatte:sg], angle "
-            "cleats, [Stab:sg] on [Knotenblech:a] or [Rahmenknoten:sg]. Each is checked on its own"),
     (
         "Die Kräfte eines Trägers gelten an der Fläche der Stütze. Ein Balkensystem nennt sie in "
         "ihrer Achse: das Moment in der Stütze weicht dann um die Querkraft mal diesen Abstand vom"
@@ -5677,4 +5667,72 @@ SAETZE: Dict[str, str] = {
         (
             "the slot, 1 to 2 mm wider than the [Blech:sg]. It makes the [Rohr:sg] weaker at the "
             "end of the [Naht:pl]"),
+    "Biegung des Stegs": "[Biegung:Sg] of the [Steg:sg]",
+    "Dasselbe, wenn von beiden Seiten gleich viel drückt":
+        "The same, when both sides press equally",
+    "Der Steg zwischen den Flanschen": "The [Steg:sg] between the [Flansch:pl]",
+    "Der gemeinsame Teil drückt von beiden Seiten, der Rest von einer":
+        "The common part presses from both sides, the rest from one",
+    "Der grösste Druck, als wäre er auf der ganzen Länge so gross; H zieht positiv":
+        (
+            "The largest compression, as if it were that large over the whole length; H is "
+            "positive when it pulls"),
+    "Die kürzere der beiden Längen, auf denen gedrückt wird":
+        "The shorter of the two lengths being pressed on",
+    "Druck gegen das Ausweichen des Stegs": "Compression against buckling of the [Steg:sg]",
+    "Druck von beiden Seiten": "Compression from both sides",
+    "Enden des Blechs, hinter denen der Steg weitergeht, bis die Fliesslinien schliessen":
+        "Ends of the [Blech:sg] beyond which the [Steg:sg] continues until the yield lines close",
+    "Fliesslinien um das Blech, an den Flanschen gelenkig":
+        "Yield lines around the [Blech:sg], hinged at the [Flansch:pl]",
+    "Länge, auf der der Steg trägt": "Length over which the [Steg:sg] carries",
+    "Längs zum Flansch": "Along the [Flansch:sg]",
+    "Quer zum Flansch, am stärker belasteten Ende":
+        "Across the [Flansch:sg], at the more heavily loaded end",
+    (
+        "So weit trägt der Steg über das Blech hinaus mit: 5 · t_f, höchstens bis zum Ende der "
+        "Stütze und bis zur halben Lücke zum nächsten Anschluss"):
+        (
+            "How far the [Steg:sg] helps beyond the [Blech:sg]: 5 · t_f, at most to the end of the"
+            " [Stütze:sg] and to half the gap to the next attachment"),
+    "Steg hinter einem Blech": "[Steg:Sg] behind [Blech:a]",
+    "Vom Blech bis zum Flansch": "From the [Blech:sg] to the [Flansch:sg]",
+    "Was quer am Steg zieht, das Moment als gleich grosse Kraft auf der ganzen Länge":
+        (
+            "What pulls across the [Steg:sg], the [Moment:sg] as a uniform force over the whole "
+            "length"),
+    "Wie ein geschraubter Anschluss den Flansch oder den Steg der Stütze örtlich biegt.":
+        (
+            "How a bolted attachment locally bends the [Flansch:sg] or the [Steg:sg] of the "
+            "[Stütze:sg]."),
+    "Zug am Steg gegen seine Biegung": "Pull on the [Steg:sg] against its [Biegung:sg]",
+    "{name}, Ausweichen": "{name}, buckling",
+    "{name}, Fliessen": "{name}, yielding",
+    "{name}, z = {z:.0f} mm": "{name}, z = {z:.0f} mm",
+    "Blech am Steg": "[Blech:Sg] on the [Steg:sg]",
+    "biegt ihn zwischen den Flanschen: eine Strebe gehört darum an den Flansch, wo es geht":
+        (
+            "bends it between the [Flansch:pl]: a brace therefore belongs on the [Flansch:sg] "
+            "where possible"),
+    (
+        "Der Steg der Stütze ist weich und dreht mit: die Querkraft eines Fahnenblechs biegt ihn "
+        "nicht. Ihr Moment tragen seine Schrauben, dafür liegt sein Gelenk «An der Naht» oder ist "
+        "«Beides»."):
+        (
+            "The [Steg:sg] of the [Stütze:sg] is soft and turns along: the [Querkraft:sg] of "
+            "[Fahnenblech:a] does not bend it. Its [Moment:sg] is carried by the [Schraube:pl], so"
+            " the [Gelenk:sg] there must be “At the [Naht:sg]” or “Both”."),
+    "Druckspannung der Stütze in diesem Flansch, bezogen auf f_yd":
+        "Compressive [Spannung:sg] of the [Stütze:sg] in this [Flansch:sg], relative to f_yd",
+    "Fliessmoment des Stegs je Länge, neben der Längsspannung":
+        "Yield [Moment:sg] of the [Steg:sg] per length, alongside the longitudinal [Spannung:sg]",
+    "Längsspannung der Stütze an dieser Stelle, bezogen auf f_yd":
+        "Longitudinal [Spannung:sg] of the [Stütze:sg] at this point, relative to f_yd",
+    (
+        "Verbindungen aus diesem Projekt: Fahnenblech, kurze Stirnplatte, Winkelanschluss, Stab "
+        "oder Rohr an Knotenblech oder Rahmenknoten. Jede weist sich bei sich nach"):
+        (
+            "Connections from this [Projekt:sg]: [Fahnenblech:sg], short [Stirnplatte:sg], angle "
+            "cleats, [Stab:sg] or [Rohr:sg] on [Knotenblech:a] or [Rahmenknoten:sg]. Each is "
+            "checked on its own"),
 }

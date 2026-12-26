@@ -432,9 +432,9 @@ class Lochriss(Verbindungsnachweis):
 
 
 def vergleichsspannung(p: Protokoll, w: Zwischenwerte, sigma: Wert, tau: Wert,
-                       f_yd: Wert) -> Vergleich:
-    """Normal- und Schubspannung zusammen, gegen die Streckgrenze."""
-    sigma_v = w.spannung("sigma_v", r"\sigma_{v,Ed}",
+                       f_yd: Wert, kurz: str = "") -> Vergleich:
+    """Normal- und Schubspannung zusammen, gegen die Streckgrenze -- ``kurz`` hält mehrere Stellen auseinander."""
+    sigma_v = w.spannung(f"sigma_v{kurz}", r"\sigma_{v,Ed}",
                          math.sqrt(sigma.groesse.si ** 2 + 3.0 * tau.groesse.si ** 2), stellen=1)
     p.formel(sigma_v, r"\sqrt{\left(@s\right)^{2} + 3 \cdot \left(@t\right)^{2}}",
              {"s": sigma, "t": tau}, titel=T("Vergleichsspannung"),

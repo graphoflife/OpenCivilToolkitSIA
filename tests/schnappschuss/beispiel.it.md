@@ -1,6 +1,6 @@
 # Beispiel
 
-986 calcoli eseguiti, 1152 valori determinati.
+988 calcoli eseguiti, 1154 valori determinati.
 
 ## Sviluppo
 
@@ -16962,6 +16962,202 @@ $$
 \alpha_{V,\text{GZT}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+### Anima dietro una lamiera
+
+#### Anima dietro una lamiera – GZT
+
+##### Trave su pilastro
+
+**Fin dove l’anima collabora oltre la lamiera: 5 · t\_f, al massimo fino all’estremità del pilastro e fino a metà del vuoto verso l’attacco successivo** *(SIA 263:2013, 4.6.2.1, figura 10)*
+
+$$
+c_1 = 50\,\mathrm{mm}
+$$
+
+**Lunghezza su cui l’anima porta** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_1 = l_1 + 2 \cdot c_1 = 200\,\mathrm{mm} + 2 \cdot 50\,\mathrm{mm} = 300\,\mathrm{mm}
+$$
+
+**Perpendicolarmente all’ala, all’estremità più caricata** *(per impostazione)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_1 \cdot t_w} \cdot \left(H_{Ed} + \frac{6 \cdot M_{Ed}}{b_1}\right) \\
+  &= \frac{1}{300\,\mathrm{mm} \cdot 6.5\,\mathrm{mm}} \cdot \left(0\,\mathrm{kN} + \frac{6 \cdot 5\,\mathrm{kNm}}{300\,\mathrm{mm}}\right) \\
+  &= 51.3\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Lungo l’ala** *(per impostazione)*
+
+$$
+\tau = \frac{V_{Ed}}{b_1 \cdot t_w} = \frac{100\,\mathrm{kN}}{300\,\mathrm{mm} \cdot 6.5\,\mathrm{mm}} = 51.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} \\
+  &= \sqrt{\left(51.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(51.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 102.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Tensione equivalente contro limite di snervamento**
+
+$$
+\sigma_{v,Ed} = 102.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**La compressione maggiore, come se fosse la stessa su tutta la lunghezza; H è positivo quando tira** *(per impostazione)*
+
+$$
+F_{Ed} = \frac{6 \cdot M_{Ed}}{b_1} - H_{Ed} = \frac{6 \cdot 5\,\mathrm{kNm}}{300\,\mathrm{mm}} - 0\,\mathrm{kN} = 100\,\mathrm{kN}
+$$
+
+**Tensione di compressione del pilastro in questa ala, riferita a f\_yd**
+
+$$
+\begin{aligned}
+  \eta_{x,1} &= \min\left[\max\left[\frac{1}{f_{yd}} \cdot \left(-\frac{N_{Ed}}{A} + \frac{M_{Ed}}{W_{el,y}}\right);\ 0\right];\ 1\right] \\
+  &= \min\left[\max\left[\frac{1}{338\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \left(-\frac{-250\,\mathrm{kN}}{5386\,\mathrm{mm}^{2}} + \frac{0\,\mathrm{kNm}}{389\,\mathrm{cm}^{3}}\right);\ 0\right];\ 1\right] \\
+  &= 0.137
+\end{aligned}
+$$
+
+**Coefficiente per la snellezza dell’ala** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_f}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{200\,\mathrm{mm} / 2}{5 \cdot 10\,\mathrm{mm}}};\ 1.25\right] = 1.189
+$$
+
+**Coefficiente per la snellezza dell’anima** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_w}{h_{St} - t_f}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 6.5\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}}};\ 1\right] = 1.472
+$$
+
+**Coefficiente per la lunghezza su cui agisce la forza** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{l_1}{h_{St} - t_f};\ 1.5\right] = \min\left[1 + \frac{200\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}};\ 1.5\right] = 1.5
+$$
+
+**Coefficiente per la tensione di compressione nel pilastro** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_4 = \min\left[1.5 - \eta_{x,1};\ 1\right] = \min\left[1.5 - 0.137;\ 1\right] = 1
+$$
+
+**L’anima del pilastro, finché non sbanda** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+\begin{aligned}
+  F_{E1,Rd} &= \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{0.5 \cdot \left(6.5\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10\,\mathrm{mm}}{6.5\,\mathrm{mm}}} \cdot 1.189 \cdot 1.472 \cdot 1.5 \cdot 1 \\
+  &= 565.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Compressione contro lo sbandamento dell’anima**
+
+$$
+F_{Ed} = 100\,\mathrm{kN} \quad \le \quad F_{E1,Rd} = 565.7\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{F,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{102.6\,\mathrm{N}/\mathrm{mm}^{2}} = 3.30 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Compressione dai due lati
+
+#### Compressione dai due lati – GZT
+
+##### Trave su pilastro e Trave collegata rigidamente al pilastro, z = -72 mm
+
+**La più corta delle due lunghezze su cui si preme** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+s_s = 10.7\,\mathrm{mm}
+$$
+
+**Tensione di compressione del pilastro in questa ala, riferita a f\_yd**
+
+$$
+\begin{aligned}
+  \eta_{x,1} &= \min\left[\max\left[\frac{1}{f_{yd}} \cdot \left(-\frac{N_{Ed}}{A} - \frac{M_{Ed}}{W_{el,y}}\right);\ 0\right];\ 1\right] \\
+  &= \min\left[\max\left[\frac{1}{338\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \left(-\frac{-430\,\mathrm{kN}}{5386\,\mathrm{mm}^{2}} - \frac{-53.1\,\mathrm{kNm}}{389\,\mathrm{cm}^{3}}\right);\ 0\right];\ 1\right] \\
+  &= 0.64
+\end{aligned}
+$$
+
+**Coefficiente per la snellezza dell’ala** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_f}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{200\,\mathrm{mm} / 2}{5 \cdot 10\,\mathrm{mm}}};\ 1.25\right] = 1.189
+$$
+
+**Coefficiente per la snellezza dell’anima** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_w}{h_{St} - t_f}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 6.5\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}}};\ 1\right] = 1.472
+$$
+
+**Coefficiente per la lunghezza su cui agisce la forza** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{s_s}{h_{St} - t_f};\ 1.5\right] = \min\left[1 + \frac{10.7\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}};\ 1.5\right] = 1.059
+$$
+
+**Coefficiente per la tensione di compressione nel pilastro** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_4 = \min\left[1.5 - \eta_{x,1};\ 1\right] = \min\left[1.5 - 0.64;\ 1\right] = 0.86
+$$
+
+**L’anima del pilastro, finché non sbanda** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+\begin{aligned}
+  F_{E1,Rd} &= \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{0.5 \cdot \left(6.5\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10\,\mathrm{mm}}{6.5\,\mathrm{mm}}} \cdot 1.189 \cdot 1.472 \cdot 1.059 \cdot 0.86 \\
+  &= 343.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Lo stesso, se i due lati premono allo stesso modo** *(SIA 263:2013, 4.6.3.1, (16))*
+
+$$
+\begin{aligned}
+  F_{B1,Rd} &= \frac{3 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a \cdot t_f}{f_y \cdot \left(h_{St} - t_f\right)}} \cdot \beta_1 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{3 \cdot \left(6.5\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 10\,\mathrm{mm}}{355\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(190\,\mathrm{mm} - 10\,\mathrm{mm}\right)}} \cdot 1.189 \cdot 1.059 \cdot 0.86 \\
+  &= 266.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**La parte comune preme dai due lati, il resto da uno solo** *(per impostazione)*
+
+$$
+\eta = \frac{F_{2,Ed}}{F_{B1,Rd}} + \frac{F_{1,Ed} - F_{2,Ed}}{F_{E1,Rd}} = \frac{100\,\mathrm{kN}}{266.2\,\mathrm{kN}} + \frac{207.4\,\mathrm{kN} - 100\,\mathrm{kN}}{343.6\,\mathrm{kN}} = 0.688
+$$
+
+**Compressione contro lo sbandamento dell’anima**
+
+$$
+\eta = 0.688 \quad \le \quad 1 = 1
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{2F,\text{GZT}} = \frac{1}{\eta} = \frac{1}{0.688} = 1.45 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Tubo su un fazzoletto: Diagonale in tubo
 
 **Lunghezza di ognuna delle quattro saldature sul tubo**
@@ -26714,6 +26910,58 @@ $$
 M_{y,N,Rd} = \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right]
 $$
 
+### Anima dietro una lamiera
+
+**Lunghezza su cui l’anima porta** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_1 = l_1 + 2 \cdot c_1
+$$
+
+**Perpendicolarmente all’ala, all’estremità più caricata** *(per impostazione)*
+
+$$
+\sigma = \frac{1}{b_1 \cdot t_w} \cdot \left(H_{Ed} + \frac{6 \cdot M_{Ed}}{b_1}\right)
+$$
+
+**Lungo l’ala** *(per impostazione)*
+
+$$
+\tau = \frac{V_{Ed}}{b_1 \cdot t_w}
+$$
+
+**La compressione maggiore, come se fosse la stessa su tutta la lunghezza; H è positivo quando tira** *(per impostazione)*
+
+$$
+F_{Ed} = \frac{6 \cdot M_{Ed}}{b_1} - H_{Ed}
+$$
+
+**Tensione di compressione del pilastro in questa ala, riferita a f\_yd**
+
+$$
+\eta_{x,1} = \min\left[\max\left[\frac{1}{f_{yd}} \cdot \left(-\frac{N_{Ed}}{A} + \frac{M_{Ed}}{W_{el,y}}\right);\ 0\right];\ 1\right]
+$$
+
+### Compressione dai due lati
+
+**Tensione di compressione del pilastro in questa ala, riferita a f\_yd**
+
+$$
+\eta_{x,1} = \min\left[\max\left[\frac{1}{f_{yd}} \cdot \left(-\frac{N_{Ed}}{A} - \frac{M_{Ed}}{W_{el,y}}\right);\ 0\right];\ 1\right]
+$$
+
+**Lo stesso, se i due lati premono allo stesso modo** *(SIA 263:2013, 4.6.3.1, (16))*
+
+$$
+F_{B1,Rd} = \frac{3 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a \cdot t_f}{f_y \cdot \left(h_{St} - t_f\right)}} \cdot \beta_1 \cdot \beta_3 \cdot \beta_4
+$$
+
+**La parte comune preme dai due lati, il resto da uno solo** *(per impostazione)*
+
+$$
+\eta = \frac{F_{2,Ed}}{F_{B1,Rd}} + \frac{F_{1,Ed} - F_{2,Ed}}{F_{E1,Rd}}
+$$
+
 ### Saldature sul tubo
 
 **Per saldatura, uniforme su tutta la lunghezza** *(SIA 263:2013, 6.3.2.1)*
@@ -28611,6 +28859,8 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Pilastro al nodo | GZT | $M_{y,N,Rd} = 127.4\,\mathrm{kNm}$ | $M_{y,Ed} = 53.1\,\mathrm{kNm}$ | $2.40$ |
 | Taglio nel pilastro | GZT | $V_{S,Rd} = 353.0\,\mathrm{kN}$ | $V_{Ed} = 207.4\,\mathrm{kN}$ | $1.70$ |
+| Anima dietro una lamiera | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 102.6\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.30$ |
+| Compressione dai due lati | GZT | $1 = 1$ | $\eta = 0.688$ | $1.45$ |
 
 ### Diagonale in tubo
 
@@ -29919,6 +30169,8 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità Forza di taglio al piede – GZT | $\alpha_{V,\text{GZT}}$ | $5.50$ |  | calcolato |
 | Spessore della piastra di base | $t$ | $25$ | mm | Valore predefinito |
 | Spessore del giunto di malta | $t_m$ | $30$ | mm | Valore predefinito |
+| Grado di conformità Anima dietro una lamiera – GZT | $\alpha_{F,\text{GZT}}$ | $3.30$ |  | calcolato |
+| Grado di conformità Compressione dai due lati – GZT | $\alpha_{2F,\text{GZT}}$ | $1.45$ |  | calcolato |
 | Grado di conformità Pilastro al nodo – GZT | $\alpha_{M-N,\text{GZT}}$ | $2.40$ |  | calcolato |
 | Grado di conformità Taglio nel pilastro – GZT | $\alpha_{V,\text{GZT}}$ | $1.70$ |  | calcolato |
 | Spessore della saldatura d’angolo, su ogni lato della lamiera | $a$ | $5$ | mm | Valore predefinito |

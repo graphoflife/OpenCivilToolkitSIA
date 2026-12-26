@@ -371,7 +371,7 @@ class Rahmenknoten(Verbindung):
         f, k = b.form, b.bausteine
         halb = f.am_traeger("h") / 2.0
         return Knotenanschluss(False, -halb, halb, z=k.z, V_bleche=k.bleche.V if k.bleche else 0.0,
-                               endet=f.c_o is not None)
+                               dicke=0.0 if f.mit_rippen else f.am_traeger("t_f"), endet=f.c_o is not None)
 
     def nachweise(self) -> List[pruefungen.Verbindungsnachweis]:
         """Ohne die Nähte von Teilen, die es nicht gibt, und die, die keinen Nachweis brauchen."""

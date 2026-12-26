@@ -1,5 +1,5 @@
 ---
-erzeugt: 175f3a1de3dc
+erzeugt: 9051cab8e28b
 art: modul
 tags: [modul]
 ---
@@ -263,10 +263,10 @@ im Nettoquerschnitt – von mehreren gleichen Blechen in allen zusammen.
 ### vergleichsspannung
 
 ```python
-def vergleichsspannung(p: Protokoll, w: Zwischenwerte, sigma: Wert, tau: Wert, f_yd: Wert) -> Vergleich
+def vergleichsspannung(p: Protokoll, w: Zwischenwerte, sigma: Wert, tau: Wert, f_yd: Wert, kurz: str='') -> Vergleich
 ```
 
-Normal- und Schubspannung zusammen, gegen die Streckgrenze.
+Normal- und Schubspannung zusammen, gegen die Streckgrenze – `kurz` hält mehrere Stellen auseinander.
 
 ### Blechspannung
 
@@ -427,6 +427,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[opencivil.verbindungen.nachweise_auflager]]
 - [[opencivil.verbindungen.nachweise_ausklinkung]]
 - [[opencivil.verbindungen.nachweise_druck]]
+- [[opencivil.verbindungen.nachweise_einleitung]]
 - [[opencivil.verbindungen.nachweise_einspannung]]
 - [[opencivil.verbindungen.nachweise_formteil]]
 - [[opencivil.verbindungen.nachweise_fuge]]

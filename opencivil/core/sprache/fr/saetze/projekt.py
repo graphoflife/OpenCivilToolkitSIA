@@ -3010,13 +3010,6 @@ SAETZE: Dict[str, str] = {
         "« {name} » suppose un autre acier pour [Stütze:le] que [Knoten:le] – choisir le même",
     "«{name}» rechnet mit einer Stütze {dort}, der Knoten mit einer {hier} – dieselbe wählen":
         "« {name} » suppose [Stütze:un] {dort}, [Knoten:le] une {hier} – choisir la même",
-    (
-        "«{name}» sitzt an keiner Stütze aus Stahl – an einen Knoten geht ein Fahnenblech, eine "
-        "kurze Stirnplatte, ein Winkelanschluss, ein Stab an Knotenblech oder ein Rahmenknoten"):
-        (
-            "« {name} » ne se trouve pas sur une [Stütze:sg] en acier – [Knoten:un] accepte "
-            "[Fahnenblech:un], une [Stirnplatte:sg] courte, des [Winkelprofil:pl], [Stab:un] sur "
-            "[Knotenblech:sg] ou [Rahmenknoten:un]"),
     "Flaches Rohr am Knotenblech": "[Rohr:Sg] plat sur [Knotenblech:un]",
     "Länge l_S": "Longueur l_S",
     "Rohr an Knotenblech": "[Rohr:Sg] sur [Knotenblech:un]",
@@ -3028,4 +3021,12 @@ SAETZE: Dict[str, str] = {
     "Zu kurze Nähte am Rohr": "[Naht:Pl] trop courtes sur [Rohr:le]",
     "{profil} ist kein Rohr": "{profil} n’est pas [Rohr:un]",
     "Rundrohr mit kürzeren Nähten": "[Rohr:Sg] rond à [Naht:pl] plus courtes",
+    (
+        "«{name}» sitzt an keiner Stütze aus Stahl – an einen Knoten geht ein Fahnenblech, eine "
+        "kurze Stirnplatte, ein Winkelanschluss, ein Stab oder Rohr an Knotenblech oder ein "
+        "Rahmenknoten"):
+        (
+            "« {name} » ne se trouve pas sur une [Stütze:sg] en acier – [Knoten:un] accepte "
+            "[Fahnenblech:un], une [Stirnplatte:sg] courte, des [Winkelprofil:pl], [Stab:un] ou "
+            "[Rohr:un] sur [Knotenblech:sg] ou [Rahmenknoten:un]"),
 }

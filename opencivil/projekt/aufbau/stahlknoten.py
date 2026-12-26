@@ -109,7 +109,8 @@ def _platz(eintrag: VerbindungEintrag, aufbau: Aufbau, p: KnotenplatzEintrag, te
     anschluss = teil.objekt.am_knoten(befund) if isinstance(teil.eintrag, VerbindungEintrag) else None
     if anschluss is None:
         raise ProjektFehler(T("«{name}» sitzt an keiner Stütze aus Stahl – an einen Knoten geht ein Fahnenblech, eine "
-                              "kurze Stirnplatte, ein Winkelanschluss, ein Stab an Knotenblech oder ein Rahmenknoten",
+                              "kurze Stirnplatte, ein Winkelanschluss, ein Stab oder Rohr an Knotenblech oder ein "
+                              "Rahmenknoten",
                               name=teil.name), wo=wo, falsch=True)
     if "tragend" in teil.objekt.WAHLEN and teil.eintrag.tragend != eintrag.tragend:
         raise ProjektFehler(T("«{name}» rechnet mit einer Stütze {dort}, der Knoten mit einer {hier} – dieselbe wählen",

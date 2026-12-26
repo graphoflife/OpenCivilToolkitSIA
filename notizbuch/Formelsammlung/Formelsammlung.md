@@ -1,5 +1,5 @@
 ---
-erzeugt: 93c7db68f626
+erzeugt: e3f07b85092b
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -121,6 +121,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Strebe in den Längswänden]] · 8
 - [[Senkrechte Stäbe des Köchers]] · 7
 - [[Stütze am Knoten]] · 8
+- [[Steg hinter einem Blech]] · 12
+- [[Druck von beiden Seiten]] · 9
 - [[Nähte am Rohr]] · 4
 - [[Rohr am Schlitz]] · 9
 - [[Block im Knotenblech]] · 2
@@ -129,6 +131,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Nähte der Rippen]] · 6
 - [[Naht der Stegbleche]] · 6
 - [[Steg von beiden Seiten]] · 6
+- [[Biegung des Stegs]] · 7
 
 **Weitere**
 
@@ -222,6 +225,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Abstand bis zum Rand]] · $r_{sx}$
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · $c$
 - [[Abstand des Grundwassers unter der Sohle]] · $T$
+- [[Abstand eines Blechs am Steg zum Flansch]] · $a_1$
 - [[Abstand zum Momentennullpunkt]] · $r_{sx}$
 - [[Abstand zum Momentennullpunkt am Plattenrand]] · $r_{sy}$
 - [[Achsen eines Stabs im Raum]]
@@ -252,6 +256,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ausmitte in der Fuge einer Schwergewichtsmauer]] · $e$
 - [[Ausmitte, bezogen auf den Kern des Rechtecks]] · $\eta_K$
 - [[Ausnützung des Betons an einer Ankerplatte]] · $\beta_N$
+- [[Ausnützung unter Druck von beiden Seiten]] · $\eta$
 - [[Ausnützung, linear zusammengezählt]] · $\eta_{net}$
 - [[Ausnutzungsgrad einer Wand aus Mauerwerk im Brand]] · $\eta_{fi}$
 - [[Ausreissen aus Brettschichtholz, auf Abscheren]] · $R_{v,d}$
@@ -353,8 +358,10 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Bewehrungsquerschnitt über die Breite b]]
 - [[Bezogene Ausmitte am Rechteck]] · $\eta_e$
 - [[Bezogene Ausmitte einer Stütze im Köcher]] · $\epsilon$
+- [[Bezogene Druckspannung einer Stütze am Flansch]] · $\eta_{x,1}$
 - [[Bezogene Druckzonenhöhe]] · $\left(x/d\right)^{+}$
 - [[Bezogene Druckzonenhöhe bei reiner Biegung]] · $x/d$
+- [[Bezogene Längsspannung einer Stütze]] · $\eta_{x,1}$
 - [[Bezogene Normalkraft einer Stütze am Knoten]] · $n$
 - [[Bezogene Schlankheit einer Lasche]] · $\bar\lambda_{L}$
 - [[Bezogene Schlankheit einer Verbundstütze]] · $\bar{\lambda}_{z}$
@@ -397,6 +404,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Breite des Blocks an Nägeln]] · $b_n$
 - [[Breite des gedrückten Streifens an einer Ankerplatte]] · $b_c$
 - [[Breite des Randstreifens an der Eckstütze]] · $b_{s,x}$
+- [[Breite des Stegs zwischen den Flanschen]] · $b_1$
 - [[Breite des Streifens unter dem Steg]] · $b_s$
 - [[Breite des Stützstreifens]] · $b_s$
 - [[Breite des Stützstreifens am Plattenrand]] · $b_{sr,y}$
@@ -426,6 +434,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Drehfeder des Pfahlkopfs]] · $K_{MM}$
 - [[Drehung in die Achsen des Stabs]]
 - [[Druck aus der Normalkraft]] · $P_{Ed}$
+- [[Druck eines Blechs auf den Steg]] · $F_{Ed}$
 - [[Druck im geschlitzten Rohr]] · $N_{Rd,net}$
 - [[Druck im Holz, ohne Knicken]]
 - [[Druck in der Fuge]] · $\sigma_d$
@@ -566,6 +575,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Flanschkraft neben einer Normalkraft]] · $H_{Z,o,M}$
 - [[Fliessdehnung]] · $\varepsilon_{yd}$
 - [[Fliessmoment eines Stabdübels]] · $M_{u,k}$
+- [[Fliessmoment eines Stegs]] · $m_{Rd}$
 - [[Form- und Tiefenfaktor des Pfahlfusses]] · $X$
 - [[Formfaktor s_c]] · $s_c$
 - [[Formfaktor s_q]] · $s_q$
@@ -718,6 +728,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Krafteinleitung im Flansch eines Trägers]] · $F_{f,Rd}$
 - [[Krafteinleitung mit Rippen]] · $F_{w,o,Rd}$
 - [[Krafteinleitung ohne Rippen]] · $F_{w,Rd}$
+- [[Krafteinleitung von beiden Seiten]] · $F_{B1,Rd}$
 - [[Krafteinleitung, bis der Steg ausweicht]] · $F_{D,Rd}$
 - [[Kreis im Knoten eines I-Profils]] · $d_{K}$
 - [[Kritische Normalkraft einer Verbundstütze]] · $N_{cr,z}$
@@ -735,6 +746,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Länge der Stäbe unten an einem ausgeklinkten Auflager]] · $l_u$
 - [[Länge des Blocks an Nägeln]] · $l_n$
 - [[Länge des Dreiecks am Höhensprung]] · $l_s$
+- [[Länge des Stegs hinter einem Blech]] · $b_1$
 - [[Länge des Streifens unter dem Steg]] · $l_s$
 - [[Länge des Streifens unter einem Flansch]] · $b_f$
 - [[Länge des Zugbands hinter der Lagerplatte]] · $l_{vorh}$
@@ -986,6 +998,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schub im Nettoquerschnitt]] · $V_{Rd,w,v}$
 - [[Schub im Schubfeld eines Rahmenknotens]] · $V_{Kn,Ed}$
 - [[Schub im Steg am Blech]] · $V_{Rd}$
+- [[Schub im Steg hinter einem Blech]] · $\tau$
 - [[Schub in der Rohrwand neben den Nähten]] · $V_{Rd,R}$
 - [[Schub in einem Stegblech]] · $V_{S,1}$
 - [[Schub je Kopfbolzen]] · $V_{Ed,1}$
@@ -1043,6 +1056,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Spannung aus dem Moment an der Ecke, die zuerst reisst]] · $\sigma_M$
 - [[Spannung aus der Vorspannung an der Ecke]] · $\sigma_p$
 - [[Spannung im Spannglied]] · $\sigma_{p0,1}$
+- [[Spannung im Steg hinter einem Blech]] · $\sigma$
 - [[Spannung im ungerissenen Querschnitt]]
 - [[Spannung in der Durchstanzbewehrung]] · $\sigma_{sd}$
 - [[Spannungen im Boden hinter der Wand]]
@@ -1070,6 +1084,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Statische Höhe oben]] · $d_o$
 - [[Stauchung an der Druckgrenze in Faserrichtung]] · $\varepsilon_{c,0,d}$
 - [[Staudruck des Winds]] · $q_p$
+- [[Steg mit Fliesslinien um ein Blech]] · $F_{Rd}$
 - [[Steg ohne Schubbeulen]]
 - [[Stegbreite des Kreisquerschnitts]] · $b_w$
 - [[Steifigkeitsmatrix eines Stabs]]
@@ -1228,6 +1243,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zug der Stäbe aus Moment und Normalkraft in einer Fuge]] · $Z_{Ed}$
 - [[Zug einer Lage in einer offenen Fuge]] · $Z_{Ed}$
 - [[Zug einer Lage neben der gedrückten Zone]] · $Z_{Rd}$
+- [[Zug eines Blechs am Steg]] · $F_{Ed}$
 - [[Zug im geschlitzten Rohr]] · $N_{Rd,net}$
 - [[Zug im Gurt eines Versatzes]] · $N_{x,Ed}$
 - [[Zug im Holz]]
@@ -1265,10 +1281,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-304 von 1049 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+308 von 1062 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]
+- [[Abstand eines Blechs am Steg zum Flansch]] · [[opencivil.verbindungen.nachweise_einleitung#Stegbiegung._zug|Stegbiegung._zug]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]
 - [[Äquivalenter E-Modul über dem Moment]] · [[opencivil.spannungsanalyse.herleitung#_herleitung_modul|_herleitung_modul]]
@@ -1293,7 +1310,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Bewehrungsmass des gezeichneten Querschnitts]] · [[opencivil.nachweis.qa_kennzahlen#KennzahlenQA|KennzahlenQA._bewehrungsmass]]
 - [[Bewehrungsmass je Kubikmeter Beton]] · [[opencivil.querschnitt.lagenaufbau#Lagenaufbau._kennzahlen|Lagenaufbau._kennzahlen]]
 - [[Bewehrungsquerschnitt der zusammengefassten Lage]] · [[opencivil.nachweis.handrechnung#Handrechnung._schwerpunkt|Handrechnung._schwerpunkt]]
+- [[Bezogene Druckspannung einer Stütze am Flansch]] · [[opencivil.verbindungen.nachweise_einleitung#_laengs_schreiben|_laengs_schreiben]]
 - [[Bezogene Druckzonenhöhe bei reiner Biegung]] · [[opencivil.nachweis.richtungsnachweise#DuktilitaetQA.pruefe|DuktilitaetQA.pruefe]]
+- [[Bezogene Längsspannung einer Stütze]] · [[opencivil.verbindungen.nachweise_einleitung#_laengs_schreiben|_laengs_schreiben]]
 - [[Bezugsgrösse der Normalkraft]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
 - [[Bezugsgrösse des Moments]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
 - [[Biegebewehrung im Stützstreifen je Meter]] · [[opencivil.durchstanzen.rotation#_m_Rd|_m_Rd]]
@@ -1308,6 +1327,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Breite der Sohle einer Schwergewichtsmauer]] · [[opencivil.stuetzmauer.herleitung#breite_schreiben|breite_schreiben]]
 - [[Breite der Sohle einer Winkelstützmauer]] · [[opencivil.stuetzmauer.herleitung#breite_schreiben|breite_schreiben]]
 - [[Breite des Blocks an Nägeln]] · [[opencivil.verbindungen.nachweise_nagel#GenageltesHolz._block|GenageltesHolz._block]]
+- [[Breite des Stegs zwischen den Flanschen]] · [[opencivil.verbindungen.nachweise_einleitung#Stegbiegung._zug|Stegbiegung._zug]]
 - [[Breite einer Stirnplatte]] · [[opencivil.verbindungen.arten.stirnplatte#Stirnplatte.form_schreiben|Stirnplatte.form_schreiben]]
 - [[Bruttofläche einer Scherlinie]] · [[opencivil.verbindungen.nachweise#Lochriss.riss|Lochriss.riss]]
 - [[Bügelquerschnitt je Länge einer Schubwand (n Schnitte)]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse|Querschnittsanalyse._waende_protokollieren]]

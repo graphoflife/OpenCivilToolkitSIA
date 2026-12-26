@@ -5351,10 +5351,6 @@ SAETZE: Dict[str, str] = {
         (
             "Ciò che gli attacchi introducono [Stütze:nel]: H orizzontale, F verticale verso "
             "l’alto, più [Moment:il] attorno al suo [Achse:sg]"),
-    "Wie eine Strebe den Flansch oder den Steg der Stütze am Knotenblech örtlich biegt.":
-        (
-            "Come una diagonale inflette localmente [Flansch:il] o [Steg:il] [Stütze:del] "
-            "[Knotenblech:al]."),
     "dasselbe wie in den Verbindungen, die an ihr sitzen, und derselbe Stahl":
         "lo stesso dei collegamenti che vi si trovano, e lo stesso acciaio",
     (
@@ -5409,13 +5405,6 @@ SAETZE: Dict[str, str] = {
         "sopra [Knoten:il] non c’è allora nulla, e le combinazioni sono quelle degli attacchi",
     "Die Anschlüsse selbst: jeder weist sich bei sich nach.":
         "Gli attacchi stessi: ognuno è verificato nel proprio collegamento.",
-    (
-        "Verbindungen aus diesem Projekt: Fahnenblech, kurze Stirnplatte, Winkelanschluss, Stab an"
-        " Knotenblech oder Rahmenknoten. Jede weist sich bei sich nach"):
-        (
-            "Collegamenti di questo [Projekt:sg]: [Fahnenblech:sg], [Stirnplatte:sg] corta, "
-            "squadrette, [Stab:sg] su [Knotenblech:sg] o [Rahmenknoten:sg]. Ognuno è verificato "
-            "per conto proprio"),
     "Ansicht auf den Steg der Stütze": "[Ansicht:Sg] [Steg:sul] [Stütze:del]",
     "Neben der Querkraft in den Flanschen": "In presenza [Querkraft:del] nelle [Flansch:pl]",
     "Zweimal dieselbe": "Lo stesso ripetuto",
@@ -5545,4 +5534,72 @@ SAETZE: Dict[str, str] = {
         (
             "l’intaglio, da 1 a 2 mm più largo [Blech:del]. Indebolisce [Rohr:il] alla fine "
             "[Naht:dei]"),
+    "Biegung des Stegs": "[Biegung:Sg] [Steg:del]",
+    "Dasselbe, wenn von beiden Seiten gleich viel drückt":
+        "Lo stesso, se i due lati premono allo stesso modo",
+    "Der Steg zwischen den Flanschen": "[Steg:Il] tra [Flansch:i]",
+    "Der gemeinsame Teil drückt von beiden Seiten, der Rest von einer":
+        "La parte comune preme dai due lati, il resto da uno solo",
+    "Der grösste Druck, als wäre er auf der ganzen Länge so gross; H zieht positiv":
+        (
+            "La compressione maggiore, come se fosse la stessa su tutta la lunghezza; H è positivo"
+            " quando tira"),
+    "Die kürzere der beiden Längen, auf denen gedrückt wird":
+        "La più corta delle due lunghezze su cui si preme",
+    "Druck gegen das Ausweichen des Stegs": "Compressione contro lo sbandamento [Steg:del]",
+    "Druck von beiden Seiten": "Compressione dai due lati",
+    "Enden des Blechs, hinter denen der Steg weitergeht, bis die Fliesslinien schliessen":
+        (
+            "Estremità [Blech:del] oltre le quali [Steg:il] prosegue finché le linee di "
+            "snervamento si chiudono"),
+    "Fliesslinien um das Blech, an den Flanschen gelenkig":
+        "Linee di snervamento attorno [Blech:al], incernierate [Flansch:ai]",
+    "Länge, auf der der Steg trägt": "Lunghezza su cui [Steg:il] porta",
+    "Längs zum Flansch": "Lungo [Flansch:il]",
+    "Quer zum Flansch, am stärker belasteten Ende":
+        "Perpendicolarmente [Flansch:al], all’estremità più caricata",
+    (
+        "So weit trägt der Steg über das Blech hinaus mit: 5 · t_f, höchstens bis zum Ende der "
+        "Stütze und bis zur halben Lücke zum nächsten Anschluss"):
+        (
+            "Fin dove [Steg:il] collabora oltre [Blech:il]: 5 · t_f, al massimo fino all’estremità"
+            " [Stütze:del] e fino a metà del vuoto verso l’attacco successivo"),
+    "Steg hinter einem Blech": "[Steg:Sg] dietro [Blech:un]",
+    "Vom Blech bis zum Flansch": "[Blech:Dal] fino [Flansch:al]",
+    "Was quer am Steg zieht, das Moment als gleich grosse Kraft auf der ganzen Länge":
+        (
+            "Ciò che tira perpendicolarmente [Steg:al], [Moment:il] come forza uniforme su tutta "
+            "la lunghezza"),
+    "Wie ein geschraubter Anschluss den Flansch oder den Steg der Stütze örtlich biegt.":
+        "Come un attacco bullonato inflette localmente [Flansch:il] o [Steg:il] [Stütze:del].",
+    "Zug am Steg gegen seine Biegung": "Trazione [Steg:sul] contro la sua [Biegung:sg]",
+    "{name}, Ausweichen": "{name}, sbandamento",
+    "{name}, Fliessen": "{name}, snervamento",
+    "{name}, z = {z:.0f} mm": "{name}, z = {z:.0f} mm",
+    "Blech am Steg": "[Blech:Sg] [Steg:sul]",
+    "biegt ihn zwischen den Flanschen: eine Strebe gehört darum an den Flansch, wo es geht":
+        "la inflette tra [Flansch:i]: una diagonale va quindi [Flansch:sul], dove possibile",
+    (
+        "Der Steg der Stütze ist weich und dreht mit: die Querkraft eines Fahnenblechs biegt ihn "
+        "nicht. Ihr Moment tragen seine Schrauben, dafür liegt sein Gelenk «An der Naht» oder ist "
+        "«Beides»."):
+        (
+            "[Steg:Il] [Stütze:del] è cedevole e ruota insieme: [Querkraft:il] di [Fahnenblech:un]"
+            " non la inflette. Il suo [Moment:sg] è portato [Schraube:dai]; [Gelenk:il] va quindi "
+            "«Presso [Naht:il]» o su «Entrambi»."),
+    "Druckspannung der Stütze in diesem Flansch, bezogen auf f_yd":
+        "[Spannung:Sg] di compressione [Stütze:del] in questa [Flansch:sg], riferita a f_yd",
+    "Fliessmoment des Stegs je Länge, neben der Längsspannung":
+        (
+            "[Moment:Sg] di snervamento [Steg:del] per lunghezza, accanto [Spannung:al] "
+            "longitudinale"),
+    "Längsspannung der Stütze an dieser Stelle, bezogen auf f_yd":
+        "[Spannung:Sg] longitudinale [Stütze:del] in questo punto, riferita a f_yd",
+    (
+        "Verbindungen aus diesem Projekt: Fahnenblech, kurze Stirnplatte, Winkelanschluss, Stab "
+        "oder Rohr an Knotenblech oder Rahmenknoten. Jede weist sich bei sich nach"):
+        (
+            "Collegamenti di questo [Projekt:sg]: [Fahnenblech:sg], [Stirnplatte:sg] corta, "
+            "squadrette, [Stab:sg] o [Rohr:sg] su [Knotenblech:sg] o [Rahmenknoten:sg]. Ognuno è "
+            "verificato per conto proprio"),
 }

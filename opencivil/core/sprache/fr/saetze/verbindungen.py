@@ -5432,10 +5432,6 @@ SAETZE: Dict[str, str] = {
         (
             "Ce que les raccords introduisent dans [Stütze:le] : H horizontal, F vertical vers le "
             "haut, plus [Moment:le] autour de son [Achse:sg]"),
-    "Wie eine Strebe den Flansch oder den Steg der Stütze am Knotenblech örtlich biegt.":
-        (
-            "La manière dont une diagonale fléchit localement [Flansch:le] ou [Steg:le] "
-            "[Stütze:du] [Knotenblech:au]."),
     "Zweimal dieselbe": "Deux fois le même",
     "dasselbe wie in den Verbindungen, die an ihr sitzen, und derselbe Stahl":
         "le même que dans les assemblages qui s’y trouvent, et le même acier",
@@ -5497,13 +5493,6 @@ SAETZE: Dict[str, str] = {
         "il n’y a alors rien au-dessus [Knoten:du], et les combinaisons sont celles des raccords",
     "Die Anschlüsse selbst: jeder weist sich bei sich nach.":
         "Les raccords eux-mêmes : chacun est vérifié dans son propre assemblage.",
-    (
-        "Verbindungen aus diesem Projekt: Fahnenblech, kurze Stirnplatte, Winkelanschluss, Stab an"
-        " Knotenblech oder Rahmenknoten. Jede weist sich bei sich nach"):
-        (
-            "Assemblages de ce [Projekt:sg] : [Fahnenblech:sg], [Stirnplatte:sg] courte, "
-            "[Winkelprofil:pl] à l’[Steg:sg], [Stab:sg] sur [Knotenblech:sg] ou [Rahmenknoten:sg]."
-            " Chacun est vérifié pour lui-même"),
     "Neben der Querkraft, im selben Verhältnis wie plastisch":
         "En présence [Querkraft:du], dans la même proportion que dans le cas plastique",
     (
@@ -5628,4 +5617,74 @@ SAETZE: Dict[str, str] = {
         (
             "la fente, 1 à 2 mm plus large que [Blech:le]. Elle affaiblit [Rohr:le] à la fin "
             "[Naht:des]"),
+    "Biegung des Stegs": "[Biegung:Sg] [Steg:du]",
+    "Dasselbe, wenn von beiden Seiten gleich viel drückt":
+        "De même, quand les deux côtés appuient autant",
+    (
+        "Der Steg der Stütze ist weich und dreht mit: die Querkraft eines Fahnenblechs biegt ihn "
+        "nicht. Ihr Moment tragen seine Schrauben, dafür liegt sein Gelenk «An der Naht» oder ist "
+        "«Beides»."):
+        (
+            "[Steg:Le] [Stütze:du] est souple et tourne avec : [Querkraft:le] d’[Fahnenblech:un] "
+            "ne la fléchit pas. Son [Moment:sg] est repris par [Schraube:les] ; l’articulation "
+            "doit donc y être « À [Naht:le] » ou « Les deux »."),
+    "Der Steg zwischen den Flanschen": "[Steg:Le] entre [Flansch:les]",
+    "Der gemeinsame Teil drückt von beiden Seiten, der Rest von einer":
+        "La part commune appuie des deux côtés, le reste d’un seul",
+    "Der grösste Druck, als wäre er auf der ganzen Länge so gross; H zieht positiv":
+        (
+            "La plus grande compression, comme si elle était la même sur toute la longueur ; H est"
+            " positif quand il tire"),
+    "Die kürzere der beiden Längen, auf denen gedrückt wird":
+        "La plus courte des deux longueurs sur lesquelles on appuie",
+    "Druck von beiden Seiten": "Compression des deux côtés",
+    "Enden des Blechs, hinter denen der Steg weitergeht, bis die Fliesslinien schliessen":
+        (
+            "Extrémités [Blech:du] au-delà desquelles [Steg:le] continue jusqu’à ce que les lignes"
+            " de plastification se ferment"),
+    "Fliesslinien um das Blech, an den Flanschen gelenkig":
+        "Lignes de plastification autour [Blech:du], articulées [Flansch:aux]",
+    "Länge, auf der der Steg trägt": "Longueur sur laquelle [Steg:le] porte",
+    "Längs zum Flansch": "Le long [Flansch:du]",
+    "Quer zum Flansch, am stärker belasteten Ende":
+        "Perpendiculairement [Flansch:au], à l’extrémité la plus chargée",
+    (
+        "So weit trägt der Steg über das Blech hinaus mit: 5 · t_f, höchstens bis zum Ende der "
+        "Stütze und bis zur halben Lücke zum nächsten Anschluss"):
+        (
+            "Jusqu’où [Steg:le] participe au-delà [Blech:du] : 5 · t_f, au plus jusqu’à "
+            "l’extrémité [Stütze:du] et jusqu’à la moitié du vide vers le raccord suivant"),
+    "Steg hinter einem Blech": "[Steg:Sg] derrière [Blech:un]",
+    "Vom Blech bis zum Flansch": "[Blech:Du] jusqu’[Flansch:au]",
+    "Was quer am Steg zieht, das Moment als gleich grosse Kraft auf der ganzen Länge":
+        (
+            "Ce qui tire perpendiculairement [Steg:au], [Moment:le] comme force uniforme sur toute"
+            " la longueur"),
+    "Wie ein geschraubter Anschluss den Flansch oder den Steg der Stütze örtlich biegt.":
+        (
+            "La manière dont un raccord boulonné fléchit localement [Flansch:le] ou [Steg:le] "
+            "[Stütze:du]."),
+    "Zug am Steg gegen seine Biegung": "Traction sur [Steg:le] contre sa [Biegung:sg]",
+    "{name}, Fliessen": "{name}, écoulement",
+    "{name}, z = {z:.0f} mm": "{name}, z = {z:.0f} mm",
+    "Blech am Steg": "[Blech:Sg] sur [Steg:le]",
+    "biegt ihn zwischen den Flanschen: eine Strebe gehört darum an den Flansch, wo es geht":
+        (
+            "la fléchit entre [Flansch:les] : une diagonale va donc sur [Flansch:le] quand c’est "
+            "possible"),
+    "Druck gegen das Ausweichen des Stegs": "Compression contre le dérobement [Steg:du]",
+    "Druckspannung der Stütze in diesem Flansch, bezogen auf f_yd":
+        "[Spannung:Sg] de compression [Stütze:du] dans cette [Flansch:sg], rapportée à f_yd",
+    "Fliessmoment des Stegs je Länge, neben der Längsspannung":
+        "[Moment:Sg] d’écoulement [Steg:du] par longueur, à côté [Spannung:du] longitudinale",
+    "Längsspannung der Stütze an dieser Stelle, bezogen auf f_yd":
+        "[Spannung:Sg] longitudinale [Stütze:du] à cet endroit, rapportée à f_yd",
+    "{name}, Ausweichen": "{name}, dérobement",
+    (
+        "Verbindungen aus diesem Projekt: Fahnenblech, kurze Stirnplatte, Winkelanschluss, Stab "
+        "oder Rohr an Knotenblech oder Rahmenknoten. Jede weist sich bei sich nach"):
+        (
+            "Assemblages de ce [Projekt:sg] : [Fahnenblech:sg], [Stirnplatte:sg] courte, "
+            "[Winkelprofil:pl] à l’[Steg:sg], [Stab:sg] ou [Rohr:sg] sur [Knotenblech:sg] ou "
+            "[Rahmenknoten:sg]. Chacun est vérifié pour lui-même"),
 }

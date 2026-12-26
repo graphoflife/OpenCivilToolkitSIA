@@ -1,5 +1,5 @@
 ---
-erzeugt: f03bee1ee678
+erzeugt: b1e1dbb40181
 art: modul
 tags: [modul]
 ---
@@ -695,6 +695,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.mittel.unterlage]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_einleitung]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_knoten]]

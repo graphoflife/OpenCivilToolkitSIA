@@ -1,5 +1,5 @@
 ---
-erzeugt: f428dea924ed
+erzeugt: 35d727307423
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -602,6 +602,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.nachweise_auflager]] – die Nachweise am Auflager eines Stahlträgers auf Beton.
     - [[opencivil.verbindungen.nachweise_ausklinkung]] – die Nachweise eines ausgeklinkten Trägerendes aus Beton.
     - [[opencivil.verbindungen.nachweise_druck]] – die Nachweise, wo Holz auf Holz drückt (SIA 265:2012).
+    - [[opencivil.verbindungen.nachweise_einleitung]] – wie ein Anschluss die Stütze eines Knotens örtlich beansprucht.
     - [[opencivil.verbindungen.nachweise_einspannung]] – die Nachweise am eingespannten Fuss einer Stahlstütze.
     - [[opencivil.verbindungen.nachweise_formteil]] – die Nachweise an einem Formteil nach Datenblatt.
     - [[opencivil.verbindungen.nachweise_fuge]] – die Nachweise in einer Fuge zwischen zwei Betonen (SIA 262:2025).

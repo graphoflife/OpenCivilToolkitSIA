@@ -1,5 +1,5 @@
 ---
-erzeugt: 0aa58cff8a81
+erzeugt: 62ebf120cfd0
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.6.3.1, (15)"
@@ -61,6 +61,7 @@ $$
 
 ## Gebraucht von
 
+- [[Ausnützung unter Druck von beiden Seiten]]
 - [[Flanschkraft auf Druck]]
 
 ## Im Code
@@ -70,6 +71,8 @@ $$
 ## Themen
 
 - [[Verbindungen]]
+- [[Steg hinter einem Blech]]
+- [[Druck von beiden Seiten]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

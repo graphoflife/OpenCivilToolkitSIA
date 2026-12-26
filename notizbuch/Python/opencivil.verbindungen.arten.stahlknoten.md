@@ -1,5 +1,5 @@
 ---
-erzeugt: dbbc03f0ef6f
+erzeugt: 2a7a2502752f
 art: modul
 tags: [modul]
 ---
@@ -66,6 +66,15 @@ def unten(self) -> float
 def oben(self) -> float
 ```
 
+#### Glied.hat_blech
+
+```python
+@property
+def hat_blech(self) -> bool
+```
+
+Ob ein Blech längs an die Stütze geschweisst ist.
+
 #### Glied.beruehrt
 
 ```python
@@ -130,6 +139,38 @@ def angriffe(self, kombination: str) -> Tuple[Tuple[str, Angriff], ...]
 def felder(self) -> Tuple[Schubfeld, ...]
 ```
 
+#### Form.ende
+
+```python
+@property
+def ende(self) -> float
+```
+
+Wo die Stütze aufhört: über dem obersten Anschluss, oder nirgends.
+
+#### Form.mit_blech
+
+```python
+@property
+def mit_blech(self) -> List[Glied]
+```
+
+#### Form.blechstelle
+
+```python
+def blechstelle(self, g: Glied) -> Blechstelle
+```
+
+Wo das Blech von `g` sitzt, und wie weit der Steg darüber hinaus trägt.
+
+#### Form.druck
+
+```python
+def druck(self, kombination: str, stellen: Sequence[Blechstelle], kraefte: Sequence[Blechkraft]) -> List[Druckstelle]
+```
+
+Was eine Kombination auf die Flansche der Stütze drückt: Flansche von Trägern und Bleche.
+
 #### Form.paare
 
 ```python
@@ -167,7 +208,7 @@ Ein Knoten einer Stütze – `stoffe`: `tragend`, ihr Stahl.
 - `WAS = T('Stahlknoten')`
 - `FORM = Form`
 - `WAHLEN = ('tragend', 'oben', 'glieder')`
-- `NACHWEISE = pruefungen.NACHWEISE`
+- `NACHWEISE = pruefungen.NACHWEISE + oertlich.NACHWEISE`
 - `NIMMT = ('V', 'N', 'M')`
 - `KRAEFTE = (Kraftspalte(T('N oben [kN]'), lambda w: w.oben.N), Kraftspalte(T('N …`
 - `tragend: Profil`
@@ -211,7 +252,7 @@ Was ein Anschluss am Steg überträgt: in seinen Schrauben, sonst an seiner Naht
 def nachweise(self) -> List[pruefungen.Verbindungsnachweis]
 ```
 
-Den Steg von beiden Seiten nur, wo vorn und hinten auf derselben Höhe etwas sitzt.
+Nur, was es hier gibt: den Steg von beiden Seiten etwa, wo vorn und hinten etwas gleich hoch sitzt.
 
 #### Stahlknoten.form_schreiben
 
@@ -238,6 +279,7 @@ Was wo an der Stütze sitzt, und was ihr Steg und ihre Flansche auf Schub tragen
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_einleitung]]
 - [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.stuetzenknoten]]

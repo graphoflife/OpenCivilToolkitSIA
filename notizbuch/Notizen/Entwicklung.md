@@ -7,6 +7,32 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-26 · Verbindungen – was ein Anschluss der Stütze örtlich antut
+
+Der Stahlknoten weist drei Dinge mehr nach. Beispiel: eine HEA 200 mit einem
+biegesteifen Träger links und rechts, beide mit M = −60 kNm. Jeder Rahmenknoten für sich
+rechnet den Druck auf den Steg von einer Seite. Zusammen drücken beide auf dieselbe
+Stelle, und der Steg trägt dort nur noch rund drei Viertel davon. Das sagte bisher
+niemand.
+
+- **Druck von beiden Seiten:** SIA 263, (16) statt (15).
+- **Steg hinter einem Blech:** ein Knotenblech oder Fahnenblech am Flansch.
+- **Biegung des Stegs:** eine Strebe, die am Steg sitzt. Dort trägt eine HEA 200 nur
+  einige Dutzend Kilonewton; die Hilfe rät darum zum Flansch.
+
+Warum so gebaut:
+
+- **Im Knoten und nicht im einzelnen Anschluss:** nur er kennt die Stütze ganz, ihr N und
+  M und was gegenüber sitzt. Der Anschluss sagt bloss, wo sein Blech ist und wie dick.
+- **Drücken die Seiten verschieden,** springt nichts: der gemeinsame Teil zählt beidseitig,
+  der Rest einseitig.
+- **Für den Steg quer gibt die Norm keine Formel.** Fliesslinien sind Mechanik, kein
+  Produktwert; weil sie eine obere Schranke sind, sind die Flansche vorsichtig als Gelenk
+  angesetzt.
+- **Gespeichert wird nichts Neues,** die Datenfassung bleibt 48.
+
+---
+
 ## 2026-12-26 · Verbindungen – das geschlitzte Rohr
 
 Neu unter «Stahl–Stahl»: eine Strebe aus einem Rohr, über ein Knotenblech geschoben

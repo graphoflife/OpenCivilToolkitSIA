@@ -1,5 +1,5 @@
 ---
-erzeugt: 98e039e4f3f0
+erzeugt: 5f6f458137a5
 art: modul
 tags: [modul]
 ---
@@ -432,6 +432,7 @@ def beschreibung(self) -> str
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_ankerplatte]]
 - [[opencivil.verbindungen.nachweise_druck]]
+- [[opencivil.verbindungen.nachweise_einleitung]]
 - [[opencivil.verbindungen.nachweise_einspannung]]
 - [[opencivil.verbindungen.nachweise_formteil]]
 - [[opencivil.verbindungen.nachweise_fuge]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: de1434367585
+erzeugt: 7615d91de1ac
 art: modul
 tags: [modul]
 ---
@@ -11,8 +11,8 @@ tags: [modul]
 
 Was Steg und Anschlussteil ohne Rippe tragen (SIA 263:2013, 4.6.2 und 4.6.3):
 die Breite, auf die sich die Kraft im Flansch verteilt, (14), und wann der
-Steg unter Druck ausweicht, (15), mit der Herleitung davon. Dazu ein Rippenpaar mit dem Stück Steg, das
-mit ihm knickt (4.6.5).
+Steg unter Druck ausweicht, mit der Herleitung davon: von einer Seite (15), von
+beiden (16). Dazu ein Rippenpaar mit dem Stück Steg, das mit ihm knickt (4.6.5).
 
 
 ## AM ENDE DES PROFILS
@@ -66,15 +66,32 @@ def ausweichen(*, s_s: float, t_w: float, t_f: float, h: float, b: float, f_y: f
 Längsdruckspannung am Flansch als Teil von f_y/γ_M1, `vom_ende`, wie weit
 die Kraft vor seinem Ende steht.
 
+### beidseitig
+
+```python
+def beidseitig(frei: Ausweichen, *, t_w: float, t_f: float, h: float, f_y: float, E: float, gamma_M1: float) -> float
+```
+
+(16): wann derselbe Steg ausweicht, wenn von beiden Seiten gleich viel drückt, N.
+
 ### ausweichen_schreiben
 
 ```python
-def ausweichen_schreiben(p: Protokoll, w: Zwischenwerte, frei: Ausweichen, *, F: Wert, ende: Tuple[str, str], s_s: Wert, t_w: Wert, t_f: Wert, h: Wert, b: Wert, f_y: Wert, E: Wert, gamma_M1: Wert, titel: str, titel_ende: str, eta: Optional[Wert]=None, titel_eta: str='') -> None
+def ausweichen_schreiben(p: Protokoll, w: Zwischenwerte, frei: Ausweichen, *, F: Wert, ende: Tuple[str, str], s_s: Wert, t_w: Wert, t_f: Wert, h: Wert, b: Wert, f_y: Wert, E: Wert, gamma_M1: Wert, titel: str, titel_ende: str, eta: Optional[Wert]=None, titel_eta: str='', kurz: str='') -> Dict[str, Wert]
 ```
 
 Die Herleitung von [[opencivil.verbindungen.mittel.krafteinleitung#ausweichen|ausweichen]]: `F` ist ihr Ergebnis, `ende`
 Name und Zeichen des Teils, der am Ende des Profils gilt. Ohne `eta` hat
-das Profil keine Längsspannung, und β₄ entfällt.
+das Profil keine Längsspannung, und β₄ entfällt. `kurz` hält die Beiwerte
+mehrerer Stellen auseinander. Zurück kommt, woraus sie rechnet.
+
+### beidseitig_schreiben
+
+```python
+def beidseitig_schreiben(p: Protokoll, werte: Dict[str, Wert], *, F: Wert, h: Wert, titel: str) -> None
+```
+
+Die Herleitung von [[opencivil.verbindungen.mittel.krafteinleitung#beidseitig|beidseitig]] nach der von (15), deren `werte` sie braucht.
 
 ### Rippenknicken
 
@@ -106,6 +123,7 @@ Zwei Rippen `b_R` × `t_R` beidseits eines Stegs, über `hoehe` = h − t_f.
 - `REFERENZ_BREITE = 'SIA 263:2013, 4.6.2.1, Figur 10'`
 - `REFERENZ_FESTIGKEIT = 'SIA 263:2013, 4.6.2.1, (14)'`
 - `REFERENZ_STABILITAET = 'SIA 263:2013, 4.6.3.1, (15)'`
+- `REFERENZ_BEIDSEITIG = 'SIA 263:2013, 4.6.3.1, (16)'`
 - `REFERENZ_BEIWERTE = 'SIA 263:2013, 4.6.3.1'`
 - `REFERENZ_ENDE = 'SIA 263:2013, 4.6.3.2'`
 - `REFERENZ_RIPPE = 'SIA 263:2013, 4.6.5.2'`
@@ -124,6 +142,7 @@ Zwei Rippen `b_R` × `t_R` beidseits eines Stegs, über `hoehe` = h − t_f.
 - [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.auflager]]
 - [[opencivil.verbindungen.knoten]]
+- [[opencivil.verbindungen.nachweise_einleitung]]
 
 ## Formeln aus diesem Modul
 
@@ -132,4 +151,5 @@ Zwei Rippen `b_R` × `t_R` beidseits eines Stegs, über `hoehe` = h − t_f.
 - [[Beiwert β₃ einer Krafteinleitung]] · `ausweichen_schreiben`
 - [[Beiwert β₄ einer Krafteinleitung]] · `ausweichen_schreiben`
 - [[Krafteinleitung am Ende eines Profils]] · `ausweichen_schreiben`
+- [[Krafteinleitung von beiden Seiten]] · `beidseitig_schreiben`
 - [[Krafteinleitung, bis der Steg ausweicht]] · `ausweichen_schreiben`

@@ -1,6 +1,6 @@
 # Beispiel
 
-986 calculs effectués, 1152 valeurs déterminées.
+988 calculs effectués, 1154 valeurs déterminées.
 
 ## Développement
 
@@ -16962,6 +16962,202 @@ $$
 \alpha_{V,\text{GZT}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Âme derrière une tôle
+
+#### Âme derrière une tôle – GZT
+
+##### Poutre sur colonne
+
+**Jusqu’où l’âme participe au-delà de la tôle : 5 · t\_f, au plus jusqu’à l’extrémité de la colonne et jusqu’à la moitié du vide vers le raccord suivant** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+c_1 = 50\,\mathrm{mm}
+$$
+
+**Longueur sur laquelle l’âme porte** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_1 = l_1 + 2 \cdot c_1 = 200\,\mathrm{mm} + 2 \cdot 50\,\mathrm{mm} = 300\,\mathrm{mm}
+$$
+
+**Perpendiculairement à l’aile, à l’extrémité la plus chargée** *(par défaut)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_1 \cdot t_w} \cdot \left(H_{Ed} + \frac{6 \cdot M_{Ed}}{b_1}\right) \\
+  &= \frac{1}{300\,\mathrm{mm} \cdot 6.5\,\mathrm{mm}} \cdot \left(0\,\mathrm{kN} + \frac{6 \cdot 5\,\mathrm{kNm}}{300\,\mathrm{mm}}\right) \\
+  &= 51.3\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Le long de l’aile** *(par défaut)*
+
+$$
+\tau = \frac{V_{Ed}}{b_1 \cdot t_w} = \frac{100\,\mathrm{kN}}{300\,\mathrm{mm} \cdot 6.5\,\mathrm{mm}} = 51.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} \\
+  &= \sqrt{\left(51.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(51.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 102.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 102.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**La plus grande compression, comme si elle était la même sur toute la longueur ; H est positif quand il tire** *(par défaut)*
+
+$$
+F_{Ed} = \frac{6 \cdot M_{Ed}}{b_1} - H_{Ed} = \frac{6 \cdot 5\,\mathrm{kNm}}{300\,\mathrm{mm}} - 0\,\mathrm{kN} = 100\,\mathrm{kN}
+$$
+
+**Contrainte de compression de la colonne dans cette aile, rapportée à f\_yd**
+
+$$
+\begin{aligned}
+  \eta_{x,1} &= \min\left[\max\left[\frac{1}{f_{yd}} \cdot \left(-\frac{N_{Ed}}{A} + \frac{M_{Ed}}{W_{el,y}}\right);\ 0\right];\ 1\right] \\
+  &= \min\left[\max\left[\frac{1}{338\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \left(-\frac{-250\,\mathrm{kN}}{5386\,\mathrm{mm}^{2}} + \frac{0\,\mathrm{kNm}}{389\,\mathrm{cm}^{3}}\right);\ 0\right];\ 1\right] \\
+  &= 0.137
+\end{aligned}
+$$
+
+**Coefficient pour l’élancement de l’aile** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_f}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{200\,\mathrm{mm} / 2}{5 \cdot 10\,\mathrm{mm}}};\ 1.25\right] = 1.189
+$$
+
+**Coefficient pour l’élancement de l’âme** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_w}{h_{St} - t_f}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 6.5\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}}};\ 1\right] = 1.472
+$$
+
+**Coefficient pour la longueur sur laquelle la force agit** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{l_1}{h_{St} - t_f};\ 1.5\right] = \min\left[1 + \frac{200\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}};\ 1.5\right] = 1.5
+$$
+
+**Coefficient pour la contrainte de compression dans la colonne** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_4 = \min\left[1.5 - \eta_{x,1};\ 1\right] = \min\left[1.5 - 0.137;\ 1\right] = 1
+$$
+
+**L’âme de la colonne, jusqu’à ce qu’elle se dérobe** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+\begin{aligned}
+  F_{E1,Rd} &= \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{0.5 \cdot \left(6.5\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10\,\mathrm{mm}}{6.5\,\mathrm{mm}}} \cdot 1.189 \cdot 1.472 \cdot 1.5 \cdot 1 \\
+  &= 565.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Compression contre le dérobement de l’âme**
+
+$$
+F_{Ed} = 100\,\mathrm{kN} \quad \le \quad F_{E1,Rd} = 565.7\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{F,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{102.6\,\mathrm{N}/\mathrm{mm}^{2}} = 3.30 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Compression des deux côtés
+
+#### Compression des deux côtés – GZT
+
+##### Poutre sur colonne et Poutre rigidement assemblée à la colonne, z = -72 mm
+
+**La plus courte des deux longueurs sur lesquelles on appuie** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+s_s = 10.7\,\mathrm{mm}
+$$
+
+**Contrainte de compression de la colonne dans cette aile, rapportée à f\_yd**
+
+$$
+\begin{aligned}
+  \eta_{x,1} &= \min\left[\max\left[\frac{1}{f_{yd}} \cdot \left(-\frac{N_{Ed}}{A} - \frac{M_{Ed}}{W_{el,y}}\right);\ 0\right];\ 1\right] \\
+  &= \min\left[\max\left[\frac{1}{338\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \left(-\frac{-430\,\mathrm{kN}}{5386\,\mathrm{mm}^{2}} - \frac{-53.1\,\mathrm{kNm}}{389\,\mathrm{cm}^{3}}\right);\ 0\right];\ 1\right] \\
+  &= 0.64
+\end{aligned}
+$$
+
+**Coefficient pour l’élancement de l’aile** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_f}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{200\,\mathrm{mm} / 2}{5 \cdot 10\,\mathrm{mm}}};\ 1.25\right] = 1.189
+$$
+
+**Coefficient pour l’élancement de l’âme** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_w}{h_{St} - t_f}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 6.5\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}}};\ 1\right] = 1.472
+$$
+
+**Coefficient pour la longueur sur laquelle la force agit** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{s_s}{h_{St} - t_f};\ 1.5\right] = \min\left[1 + \frac{10.7\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}};\ 1.5\right] = 1.059
+$$
+
+**Coefficient pour la contrainte de compression dans la colonne** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_4 = \min\left[1.5 - \eta_{x,1};\ 1\right] = \min\left[1.5 - 0.64;\ 1\right] = 0.86
+$$
+
+**L’âme de la colonne, jusqu’à ce qu’elle se dérobe** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+\begin{aligned}
+  F_{E1,Rd} &= \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{0.5 \cdot \left(6.5\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10\,\mathrm{mm}}{6.5\,\mathrm{mm}}} \cdot 1.189 \cdot 1.472 \cdot 1.059 \cdot 0.86 \\
+  &= 343.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**De même, quand les deux côtés appuient autant** *(SIA 263:2013, 4.6.3.1, (16))*
+
+$$
+\begin{aligned}
+  F_{B1,Rd} &= \frac{3 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a \cdot t_f}{f_y \cdot \left(h_{St} - t_f\right)}} \cdot \beta_1 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{3 \cdot \left(6.5\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 10\,\mathrm{mm}}{355\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(190\,\mathrm{mm} - 10\,\mathrm{mm}\right)}} \cdot 1.189 \cdot 1.059 \cdot 0.86 \\
+  &= 266.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**La part commune appuie des deux côtés, le reste d’un seul** *(par défaut)*
+
+$$
+\eta = \frac{F_{2,Ed}}{F_{B1,Rd}} + \frac{F_{1,Ed} - F_{2,Ed}}{F_{E1,Rd}} = \frac{100\,\mathrm{kN}}{266.2\,\mathrm{kN}} + \frac{207.4\,\mathrm{kN} - 100\,\mathrm{kN}}{343.6\,\mathrm{kN}} = 0.688
+$$
+
+**Compression contre le dérobement de l’âme**
+
+$$
+\eta = 0.688 \quad \le \quad 1 = 1
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{2F,\text{GZT}} = \frac{1}{\eta} = \frac{1}{0.688} = 1.45 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Tube sur un gousset : Diagonale en tube
 
 **Longueur de chacune des quatre soudures sur le tube**
@@ -26714,6 +26910,58 @@ $$
 M_{y,N,Rd} = \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right]
 $$
 
+### Âme derrière une tôle
+
+**Longueur sur laquelle l’âme porte** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_1 = l_1 + 2 \cdot c_1
+$$
+
+**Perpendiculairement à l’aile, à l’extrémité la plus chargée** *(par défaut)*
+
+$$
+\sigma = \frac{1}{b_1 \cdot t_w} \cdot \left(H_{Ed} + \frac{6 \cdot M_{Ed}}{b_1}\right)
+$$
+
+**Le long de l’aile** *(par défaut)*
+
+$$
+\tau = \frac{V_{Ed}}{b_1 \cdot t_w}
+$$
+
+**La plus grande compression, comme si elle était la même sur toute la longueur ; H est positif quand il tire** *(par défaut)*
+
+$$
+F_{Ed} = \frac{6 \cdot M_{Ed}}{b_1} - H_{Ed}
+$$
+
+**Contrainte de compression de la colonne dans cette aile, rapportée à f\_yd**
+
+$$
+\eta_{x,1} = \min\left[\max\left[\frac{1}{f_{yd}} \cdot \left(-\frac{N_{Ed}}{A} + \frac{M_{Ed}}{W_{el,y}}\right);\ 0\right];\ 1\right]
+$$
+
+### Compression des deux côtés
+
+**Contrainte de compression de la colonne dans cette aile, rapportée à f\_yd**
+
+$$
+\eta_{x,1} = \min\left[\max\left[\frac{1}{f_{yd}} \cdot \left(-\frac{N_{Ed}}{A} - \frac{M_{Ed}}{W_{el,y}}\right);\ 0\right];\ 1\right]
+$$
+
+**De même, quand les deux côtés appuient autant** *(SIA 263:2013, 4.6.3.1, (16))*
+
+$$
+F_{B1,Rd} = \frac{3 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a \cdot t_f}{f_y \cdot \left(h_{St} - t_f\right)}} \cdot \beta_1 \cdot \beta_3 \cdot \beta_4
+$$
+
+**La part commune appuie des deux côtés, le reste d’un seul** *(par défaut)*
+
+$$
+\eta = \frac{F_{2,Ed}}{F_{B1,Rd}} + \frac{F_{1,Ed} - F_{2,Ed}}{F_{E1,Rd}}
+$$
+
 ### Soudures sur le tube
 
 **Par soudure, uniforme sur toute sa longueur** *(SIA 263:2013, 6.3.2.1)*
@@ -28611,6 +28859,8 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Colonne au nœud | GZT | $M_{y,N,Rd} = 127.4\,\mathrm{kNm}$ | $M_{y,Ed} = 53.1\,\mathrm{kNm}$ | $2.40$ |
 | Cisaillement dans la colonne | GZT | $V_{S,Rd} = 353.0\,\mathrm{kN}$ | $V_{Ed} = 207.4\,\mathrm{kN}$ | $1.70$ |
+| Âme derrière une tôle | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 102.6\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.30$ |
+| Compression des deux côtés | GZT | $1 = 1$ | $\eta = 0.688$ | $1.45$ |
 
 ### Diagonale en tube
 
@@ -29919,6 +30169,8 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité Effort tranchant au pied – GZT | $\alpha_{V,\text{GZT}}$ | $5.50$ |  | calculé |
 | Épaisseur de la plaque d’assise | $t$ | $25$ | mm | Valeur par défaut |
 | Épaisseur du joint de mortier | $t_m$ | $30$ | mm | Valeur par défaut |
+| Degré de conformité Âme derrière une tôle – GZT | $\alpha_{F,\text{GZT}}$ | $3.30$ |  | calculé |
+| Degré de conformité Compression des deux côtés – GZT | $\alpha_{2F,\text{GZT}}$ | $1.45$ |  | calculé |
 | Degré de conformité Colonne au nœud – GZT | $\alpha_{M-N,\text{GZT}}$ | $2.40$ |  | calculé |
 | Degré de conformité Cisaillement dans la colonne – GZT | $\alpha_{V,\text{GZT}}$ | $1.70$ |  | calculé |
 | Épaisseur de la soudure d’angle, de chaque côté de la tôle | $a$ | $5$ | mm | Valeur par défaut |

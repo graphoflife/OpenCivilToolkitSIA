@@ -1,6 +1,6 @@
 # Beispiel
 
-986 calculations carried out, 1152 values determined.
+988 calculations carried out, 1154 values determined.
 
 ## Derivation
 
@@ -16962,6 +16962,202 @@ $$
 \alpha_{V,\text{GZT}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Web behind a plate
+
+#### Web behind a plate – GZT
+
+##### Girder on column
+
+**How far the web helps beyond the plate: 5 · t\_f, at most to the end of the column and to half the gap to the next attachment** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+c_1 = 50\,\mathrm{mm}
+$$
+
+**Length over which the web carries** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_1 = l_1 + 2 \cdot c_1 = 200\,\mathrm{mm} + 2 \cdot 50\,\mathrm{mm} = 300\,\mathrm{mm}
+$$
+
+**Across the flange, at the more heavily loaded end** *(by default)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_1 \cdot t_w} \cdot \left(H_{Ed} + \frac{6 \cdot M_{Ed}}{b_1}\right) \\
+  &= \frac{1}{300\,\mathrm{mm} \cdot 6.5\,\mathrm{mm}} \cdot \left(0\,\mathrm{kN} + \frac{6 \cdot 5\,\mathrm{kNm}}{300\,\mathrm{mm}}\right) \\
+  &= 51.3\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Along the flange** *(by default)*
+
+$$
+\tau = \frac{V_{Ed}}{b_1 \cdot t_w} = \frac{100\,\mathrm{kN}}{300\,\mathrm{mm} \cdot 6.5\,\mathrm{mm}} = 51.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} \\
+  &= \sqrt{\left(51.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(51.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 102.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 102.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**The largest compression, as if it were that large over the whole length; H is positive when it pulls** *(by default)*
+
+$$
+F_{Ed} = \frac{6 \cdot M_{Ed}}{b_1} - H_{Ed} = \frac{6 \cdot 5\,\mathrm{kNm}}{300\,\mathrm{mm}} - 0\,\mathrm{kN} = 100\,\mathrm{kN}
+$$
+
+**Compressive stress of the column in this flange, relative to f\_yd**
+
+$$
+\begin{aligned}
+  \eta_{x,1} &= \min\left[\max\left[\frac{1}{f_{yd}} \cdot \left(-\frac{N_{Ed}}{A} + \frac{M_{Ed}}{W_{el,y}}\right);\ 0\right];\ 1\right] \\
+  &= \min\left[\max\left[\frac{1}{338\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \left(-\frac{-250\,\mathrm{kN}}{5386\,\mathrm{mm}^{2}} + \frac{0\,\mathrm{kNm}}{389\,\mathrm{cm}^{3}}\right);\ 0\right];\ 1\right] \\
+  &= 0.137
+\end{aligned}
+$$
+
+**Factor for the slenderness of the flange** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_f}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{200\,\mathrm{mm} / 2}{5 \cdot 10\,\mathrm{mm}}};\ 1.25\right] = 1.189
+$$
+
+**Factor for the slenderness of the web** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_w}{h_{St} - t_f}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 6.5\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}}};\ 1\right] = 1.472
+$$
+
+**Factor for the length over which the force acts** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{l_1}{h_{St} - t_f};\ 1.5\right] = \min\left[1 + \frac{200\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}};\ 1.5\right] = 1.5
+$$
+
+**Factor for the compressive stress in the column** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_4 = \min\left[1.5 - \eta_{x,1};\ 1\right] = \min\left[1.5 - 0.137;\ 1\right] = 1
+$$
+
+**The web of the column, until it buckles** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+\begin{aligned}
+  F_{E1,Rd} &= \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{0.5 \cdot \left(6.5\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10\,\mathrm{mm}}{6.5\,\mathrm{mm}}} \cdot 1.189 \cdot 1.472 \cdot 1.5 \cdot 1 \\
+  &= 565.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Compression against buckling of the web**
+
+$$
+F_{Ed} = 100\,\mathrm{kN} \quad \le \quad F_{E1,Rd} = 565.7\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{F,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{102.6\,\mathrm{N}/\mathrm{mm}^{2}} = 3.30 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Compression from both sides
+
+#### Compression from both sides – GZT
+
+##### Girder on column and Girder rigidly joined to column, z = -72 mm
+
+**The shorter of the two lengths being pressed on** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+s_s = 10.7\,\mathrm{mm}
+$$
+
+**Compressive stress of the column in this flange, relative to f\_yd**
+
+$$
+\begin{aligned}
+  \eta_{x,1} &= \min\left[\max\left[\frac{1}{f_{yd}} \cdot \left(-\frac{N_{Ed}}{A} - \frac{M_{Ed}}{W_{el,y}}\right);\ 0\right];\ 1\right] \\
+  &= \min\left[\max\left[\frac{1}{338\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \left(-\frac{-430\,\mathrm{kN}}{5386\,\mathrm{mm}^{2}} - \frac{-53.1\,\mathrm{kNm}}{389\,\mathrm{cm}^{3}}\right);\ 0\right];\ 1\right] \\
+  &= 0.64
+\end{aligned}
+$$
+
+**Factor for the slenderness of the flange** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b_{St} / 2}{5 \cdot t_f}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{200\,\mathrm{mm} / 2}{5 \cdot 10\,\mathrm{mm}}};\ 1.25\right] = 1.189
+$$
+
+**Factor for the slenderness of the web** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_w}{h_{St} - t_f}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 6.5\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}}};\ 1\right] = 1.472
+$$
+
+**Factor for the length over which the force acts** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{s_s}{h_{St} - t_f};\ 1.5\right] = \min\left[1 + \frac{10.7\,\mathrm{mm}}{190\,\mathrm{mm} - 10\,\mathrm{mm}};\ 1.5\right] = 1.059
+$$
+
+**Factor for the compressive stress in the column** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_4 = \min\left[1.5 - \eta_{x,1};\ 1\right] = \min\left[1.5 - 0.64;\ 1\right] = 0.86
+$$
+
+**The web of the column, until it buckles** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+\begin{aligned}
+  F_{E1,Rd} &= \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a}{f_y} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{0.5 \cdot \left(6.5\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{10\,\mathrm{mm}}{6.5\,\mathrm{mm}}} \cdot 1.189 \cdot 1.472 \cdot 1.059 \cdot 0.86 \\
+  &= 343.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**The same, when both sides press equally** *(SIA 263:2013, 4.6.3.1, (16))*
+
+$$
+\begin{aligned}
+  F_{B1,Rd} &= \frac{3 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a \cdot t_f}{f_y \cdot \left(h_{St} - t_f\right)}} \cdot \beta_1 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{3 \cdot \left(6.5\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 10\,\mathrm{mm}}{355\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(190\,\mathrm{mm} - 10\,\mathrm{mm}\right)}} \cdot 1.189 \cdot 1.059 \cdot 0.86 \\
+  &= 266.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**The common part presses from both sides, the rest from one** *(by default)*
+
+$$
+\eta = \frac{F_{2,Ed}}{F_{B1,Rd}} + \frac{F_{1,Ed} - F_{2,Ed}}{F_{E1,Rd}} = \frac{100\,\mathrm{kN}}{266.2\,\mathrm{kN}} + \frac{207.4\,\mathrm{kN} - 100\,\mathrm{kN}}{343.6\,\mathrm{kN}} = 0.688
+$$
+
+**Compression against buckling of the web**
+
+$$
+\eta = 0.688 \quad \le \quad 1 = 1
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{2F,\text{GZT}} = \frac{1}{\eta} = \frac{1}{0.688} = 1.45 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Tube on a gusset plate: Brace made of a tube
 
 **Length of each of the four welds at the tube**
@@ -26714,6 +26910,58 @@ $$
 M_{y,N,Rd} = \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right]
 $$
 
+### Web behind a plate
+
+**Length over which the web carries** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_1 = l_1 + 2 \cdot c_1
+$$
+
+**Across the flange, at the more heavily loaded end** *(by default)*
+
+$$
+\sigma = \frac{1}{b_1 \cdot t_w} \cdot \left(H_{Ed} + \frac{6 \cdot M_{Ed}}{b_1}\right)
+$$
+
+**Along the flange** *(by default)*
+
+$$
+\tau = \frac{V_{Ed}}{b_1 \cdot t_w}
+$$
+
+**The largest compression, as if it were that large over the whole length; H is positive when it pulls** *(by default)*
+
+$$
+F_{Ed} = \frac{6 \cdot M_{Ed}}{b_1} - H_{Ed}
+$$
+
+**Compressive stress of the column in this flange, relative to f\_yd**
+
+$$
+\eta_{x,1} = \min\left[\max\left[\frac{1}{f_{yd}} \cdot \left(-\frac{N_{Ed}}{A} + \frac{M_{Ed}}{W_{el,y}}\right);\ 0\right];\ 1\right]
+$$
+
+### Compression from both sides
+
+**Compressive stress of the column in this flange, relative to f\_yd**
+
+$$
+\eta_{x,1} = \min\left[\max\left[\frac{1}{f_{yd}} \cdot \left(-\frac{N_{Ed}}{A} - \frac{M_{Ed}}{W_{el,y}}\right);\ 0\right];\ 1\right]
+$$
+
+**The same, when both sides press equally** *(SIA 263:2013, 4.6.3.1, (16))*
+
+$$
+F_{B1,Rd} = \frac{3 \cdot \left(t_w\right)^{2} \cdot f_y}{\gamma_{M1}} \cdot \sqrt{\frac{E_a \cdot t_f}{f_y \cdot \left(h_{St} - t_f\right)}} \cdot \beta_1 \cdot \beta_3 \cdot \beta_4
+$$
+
+**The common part presses from both sides, the rest from one** *(by default)*
+
+$$
+\eta = \frac{F_{2,Ed}}{F_{B1,Rd}} + \frac{F_{1,Ed} - F_{2,Ed}}{F_{E1,Rd}}
+$$
+
 ### Welds at the tube
 
 **Per weld, uniform along its whole length** *(SIA 263:2013, 6.3.2.1)*
@@ -28611,6 +28859,8 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Column at the joint | GZT | $M_{y,N,Rd} = 127.4\,\mathrm{kNm}$ | $M_{y,Ed} = 53.1\,\mathrm{kNm}$ | $2.40$ |
 | Shear in the column | GZT | $V_{S,Rd} = 353.0\,\mathrm{kN}$ | $V_{Ed} = 207.4\,\mathrm{kN}$ | $1.70$ |
+| Web behind a plate | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 102.6\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.30$ |
+| Compression from both sides | GZT | $1 = 1$ | $\eta = 0.688$ | $1.45$ |
 
 ### Brace made of a tube
 
@@ -29919,6 +30169,8 @@ All verifications performed are satisfied.
 | Degree of compliance Shear force at the base – GZT | $\alpha_{V,\text{GZT}}$ | $5.50$ |  | calculated |
 | Thickness of the base plate | $t$ | $25$ | mm | Default |
 | Thickness of the mortar joint | $t_m$ | $30$ | mm | Default |
+| Degree of compliance Web behind a plate – GZT | $\alpha_{F,\text{GZT}}$ | $3.30$ |  | calculated |
+| Degree of compliance Compression from both sides – GZT | $\alpha_{2F,\text{GZT}}$ | $1.45$ |  | calculated |
 | Degree of compliance Column at the joint – GZT | $\alpha_{M-N,\text{GZT}}$ | $2.40$ |  | calculated |
 | Degree of compliance Shear in the column – GZT | $\alpha_{V,\text{GZT}}$ | $1.70$ |  | calculated |
 | Throat thickness of the fillet weld, on each side of the plate | $a$ | $5$ | mm | Default |

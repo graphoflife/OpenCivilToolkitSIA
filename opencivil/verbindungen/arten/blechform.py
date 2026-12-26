@@ -65,7 +65,7 @@ def blechfelder() -> List[Feld]:
 class Blechform:
     """
     Das Knotenblech in der Form eines Anschlusses. Sie hat die Felder ``b_K``, ``alpha``,
-    ``l_K``, ``e_N`` und ``a``, und dazu, was der Stab bestimmt.
+    ``l_K``, ``e_N``, ``a`` und ``t``, und dazu, was der Stab bestimmt.
     """
 
     b_K: float
@@ -73,6 +73,7 @@ class Blechform:
     l_K: float
     e_N: float
     a: float
+    t: float
 
     @property
     def ende(self) -> float:
@@ -121,4 +122,5 @@ class Blechform:
     def an_der_stuetze(self) -> Knotenanschluss:
         """N wirkt längs des Stabs durch den Punkt, wo seine Systemlinie die Naht trifft."""
         blech = (self.e_N - self.l_K / 2.0, self.e_N + self.l_K / 2.0)
-        return Knotenanschluss(None, *blech, richtung=(math.sin(self.alpha), math.cos(self.alpha)), blech=blech)
+        return Knotenanschluss(None, *blech, richtung=(math.sin(self.alpha), math.cos(self.alpha)), blech=blech,
+                               dicke=self.t)

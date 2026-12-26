@@ -1,5 +1,5 @@
 ---
-erzeugt: 6052468cb8cb
+erzeugt: 16cf8685ec4f
 art: modul
 tags: [modul]
 ---
@@ -92,7 +92,8 @@ Systemlinie eines Stabs die Fläche trifft, m.
 - `z: Optional[float] = None` – Der Hebelarm, wo sein Moment als Kräftepaar durch zwei Flansche geht.
 - `V_bleche: float = 0.0`
 - `schrauben: Optional['Lochreihe'] = None` – Die im Steg der Stütze – sonst keine.
-- `blech: Tuple[float, float] = (0.0, 0.0)` – Von wo bis wo ein Blech an den Steg geschweisst ist.
+- `blech: Tuple[float, float] = (0.0, 0.0)` – Von wo bis wo ein Blech an die Stütze geschweisst ist.
+- `dicke: float = 0.0` – Die des Blechs, oder die der Flansche eines Trägers, die ohne Rippen auf den Steg der Stütze drücken.
 - `endet: bool = False` – Ob er mit einer Stütze rechnet, die über ihm endet.
 
 #### Knotenanschluss.angriffe
@@ -103,6 +104,23 @@ def angriffe(self, seite: 'Seite', flaeche: float, hoehe: float, V: float, N: fl
 
 Was er in die Stütze bringt, deren Fläche `flaeche` neben ihrer Achse
 liegt. V drückt sie nach unten, N zieht an ihr, M zieht unten.
+
+#### Knotenanschluss.blechkraft
+
+```python
+def blechkraft(self, seite: 'Seite', V: float, N: float, M: float) -> 'Blechkraft'
+```
+
+Was sein Blech in die Mitte seiner Naht bringt. Am Steg ohne den Hebel der
+Querkraft: er ist weich und dreht mit, das Gelenk liegt dort an der Naht.
+
+#### Knotenanschluss.druckstellen
+
+```python
+def druckstellen(self, name: str, seite: 'Seite', hoehe: float, N: float, M: float) -> List['Druckstelle']
+```
+
+Wo die Flansche eines biegesteifen Trägers ohne Rippen drücken.
 
 ### Seite
 
@@ -251,6 +269,24 @@ Der Anteil des Stegs an der Fläche (5.1.6.2), höchstens die Hälfte.
 def xi(self) -> float
 ```
 
+#### Stuetze.W_y
+
+```python
+@property
+def W_y(self) -> float
+```
+
+Das elastische Widerstandsmoment um die starke Achse.
+
+#### Stuetze.laengs
+
+```python
+def laengs(self, s: Schnitt, seite: Optional[Seite]=None) -> float
+```
+
+Die Längsspannung aus N und M als Teil von f_yd, höchstens eins: der
+Druck am Flansch `seite`, ohne sie die grösste im Profil.
+
 #### Stuetze.M_flansche
 
 ```python
@@ -322,6 +358,110 @@ Zwei Anschlüsse, die von vorn und hinten am selben Stück des Stegs sitzen.
 - `schrauben: Optional[Tuple[Lochreihe, Lochreihe]] = None` – Wo dieselben Schrauben beide halten.
 - `hoehe: float = 0.0` – Wo beide geschweisst sind, die Höhe des kürzeren Blechs – sonst null.
 
+### Blechstelle
+
+```python
+class Blechstelle(NamedTuple)
+```
+
+Ein Blech, längs an die Stütze geschweisst.
+
+- `name: str`
+- `seite: Seite`
+- `unten: float`
+- `oben: float`
+- `t: float`
+- `ueber: float` – Wie weit der Steg hinter dem Flansch über seine beiden Enden hinaus mitträgt.
+- `vom_ende: float` – Wie weit seine Mitte unter dem Ende der Stütze liegt – geht sie weiter, unendlich.
+
+#### Blechstelle.l
+
+```python
+@property
+def l(self) -> float
+```
+
+#### Blechstelle.b
+
+```python
+@property
+def b(self) -> float
+```
+
+Auf dieser Länge trägt der Steg hinter dem Flansch.
+
+### Blechkraft
+
+```python
+class Blechkraft(NamedTuple)
+```
+
+Was ein Blech an der Stütze zieht: `H` von ihr weg, `V` längs, `M` zieht oben.
+
+- `H: float`
+- `V: float`
+- `M: float`
+
+#### Blechkraft.druck
+
+```python
+def druck(self, b: float) -> float
+```
+
+Der grösste Druck auf die Länge `b`, als wäre er überall so gross.
+
+### Druckstelle
+
+```python
+class Druckstelle(NamedTuple)
+```
+
+Wo ein Anschluss auf einen Flansch der Stütze drückt.
+
+- `name: str`
+- `seite: Seite`
+- `z: float`
+- `s: float` – Auf welcher Länge.
+- `F: float`
+
+#### Druckstelle.trifft
+
+```python
+def trifft(self, andere: 'Druckstelle', t_f: float) -> bool
+```
+
+Ob beide denselben Steg drücken, von links und von rechts: ihre Breiten nach (14) überdecken sich.
+
+### Stegzug
+
+```python
+@dataclass(frozen=True)
+class Stegzug
+```
+
+Bleche am Steg der Stütze, die ihn zusammen nach derselben Seite biegen.
+
+- `stellen: Tuple[Blechstelle, ...]`
+- `kraefte: Tuple[Blechkraft, ...]`
+
+#### Stegzug.l
+
+```python
+@property
+def l(self) -> float
+```
+
+Auf welcher Länge sie zusammen an ihm sitzen.
+
+### stegzuege
+
+```python
+def stegzuege(stellen: Sequence[Tuple[Blechstelle, Blechkraft]], breite: float) -> List[Stegzug]
+```
+
+Was am Steg miteinander biegt: nach derselben Seite, und so nah, dass sich
+ihre Fliesslinien berühren können. `breite` ist die des Stegs.
+
 ### Knotenbausteine
 
 ```python
@@ -334,6 +474,8 @@ Woraus die Nachweise eines Knotens rechnen.
 - `stuetze: Stuetze`
 - `felder: Tuple[Schubfeld, ...]`
 - `paare: Tuple[Stegpaar, ...]`
+- `bleche: Tuple[Blechstelle, ...] = ()`
+- `ende: float = math.inf` – Wo die Stütze aufhört – geht sie weiter, unendlich.
 
 ### Knotenwirkung
 
@@ -347,6 +489,16 @@ Was eine Kombination in der Stütze bewirkt.
 - `angriffe: Tuple[Tuple[str, Angriff], ...]` – Was von welchem Anschluss kommt.
 - `schnitte: Tuple[Schnitt, ...]`
 - `paare: Tuple[Tuple[Schnittkraefte, Schnittkraefte], ...]` – Je Stegpaar, was die zwei Anschlüsse dort übertragen.
+- `bleche: Tuple[Blechkraft, ...] = ()` – Je Blechstelle.
+- `druck: Tuple[Druckstelle, ...] = ()` – Wo auf die Flansche der Stütze gedrückt wird.
+
+#### Knotenwirkung.neben
+
+```python
+def neben(self, unten: float, oben: float) -> Tuple[Schnitt, ...]
+```
+
+Die Schnitte zwischen zwei Höhen, und der nächste darüber und darunter.
 
 #### Knotenwirkung.ausserhalb
 
@@ -423,5 +575,6 @@ Das grösste Moment um die starke Achse, ausserhalb der Schubfelder.
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.nachweise_einleitung]]
 - [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.web.verbindungsdaten]]

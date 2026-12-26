@@ -1,5 +1,5 @@
 ---
-erzeugt: 128d880b9055
+erzeugt: bf06bef70a7f
 art: modul
 tags: [modul]
 ---
@@ -196,6 +196,7 @@ Zwei Bleche, das eine vorn, das andere hinten: der Steg daneben bekommt beide Qu
 
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.stahlknoten]]
+- [[opencivil.verbindungen.nachweise_einleitung]]
 
 ## Formeln aus diesem Modul
 

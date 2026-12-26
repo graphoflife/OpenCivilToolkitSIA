@@ -1,5 +1,5 @@
 ---
-erzeugt: 779be9c48797
+erzeugt: eb7e10e15808
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.3.5.4, (6)"
@@ -35,6 +35,7 @@ $$
 ## Themen
 
 - [[Spannung im Blech]]
+- [[Steg hinter einem Blech]]
 - [[Träger an der Ausklinkung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

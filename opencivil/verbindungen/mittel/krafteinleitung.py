@@ -4,8 +4,8 @@ opencivil/verbindungen/mittel/krafteinleitung.py -- eine Kraft, die durch einen 
 VERANTWORTUNG:
 Was Steg und Anschlussteil ohne Rippe tragen (SIA 263:2013, 4.6.2 und 4.6.3):
 die Breite, auf die sich die Kraft im Flansch verteilt, (14), und wann der
-Steg unter Druck ausweicht, (15), mit der Herleitung davon. Dazu ein Rippenpaar mit dem Stück Steg, das
-mit ihm knickt (4.6.5).
+Steg unter Druck ausweicht, mit der Herleitung davon: von einer Seite (15), von
+beiden (16). Dazu ein Rippenpaar mit dem Stück Steg, das mit ihm knickt (4.6.5).
 
 AM ENDE DES PROFILS:
 Die Breite endet dort, wo das Profil endet, und (15) gilt am Ende halb, ab der
@@ -21,7 +21,7 @@ SI-Basis.
 from __future__ import annotations
 
 import math
-from typing import NamedTuple, Optional, Tuple
+from typing import Dict, NamedTuple, Optional, Tuple
 
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
@@ -31,6 +31,7 @@ from opencivil.stahlbau.stabilitaet import ALPHA_K, LAMBDA_0_KNICKEN, abminderun
 REFERENZ_BREITE = "SIA 263:2013, 4.6.2.1, Figur 10"
 REFERENZ_FESTIGKEIT = "SIA 263:2013, 4.6.2.1, (14)"
 REFERENZ_STABILITAET = "SIA 263:2013, 4.6.3.1, (15)"
+REFERENZ_BEIDSEITIG = "SIA 263:2013, 4.6.3.1, (16)"
 REFERENZ_BEIWERTE = "SIA 263:2013, 4.6.3.1"
 REFERENZ_ENDE = "SIA 263:2013, 4.6.3.2"
 REFERENZ_RIPPE = "SIA 263:2013, 4.6.5.2"
@@ -78,13 +79,22 @@ def ausweichen(*, s_s: float, t_w: float, t_f: float, h: float, b: float, f_y: f
     return Ausweichen(*beta, ende, F)
 
 
+def beidseitig(frei: Ausweichen, *, t_w: float, t_f: float, h: float, f_y: float, E: float,
+               gamma_M1: float) -> float:
+    """(16): wann derselbe Steg ausweicht, wenn von beiden Seiten gleich viel drückt, N."""
+    return (3.0 * t_w ** 2 * f_y * math.sqrt(E * t_f / (f_y * (h - t_f))) * frei.beta_1 * frei.beta_3
+            * frei.beta_4 * frei.ende / gamma_M1)
+
+
 def ausweichen_schreiben(p: Protokoll, w: Zwischenwerte, frei: Ausweichen, *, F: Wert, ende: Tuple[str, str],
                          s_s: Wert, t_w: Wert, t_f: Wert, h: Wert, b: Wert, f_y: Wert, E: Wert, gamma_M1: Wert,
-                         titel: str, titel_ende: str, eta: Optional[Wert] = None, titel_eta: str = "") -> None:
+                         titel: str, titel_ende: str, eta: Optional[Wert] = None, titel_eta: str = "",
+                         kurz: str = "") -> Dict[str, Wert]:
     """
     Die Herleitung von :func:`ausweichen`: ``F`` ist ihr Ergebnis, ``ende``
     Name und Zeichen des Teils, der am Ende des Profils gilt. Ohne ``eta`` hat
-    das Profil keine Längsspannung, und β₄ entfällt.
+    das Profil keine Längsspannung, und β₄ entfällt. ``kurz`` hält die Beiwerte
+    mehrerer Stellen auseinander. Zurück kommt, woraus sie rechnet.
     """
     masse = {"b": b, "t": t_f, "w": t_w, "h": h, "s": s_s}
     zeilen = [(r"\min\left[\sqrt[4]{\frac{@b / 2}{5 \cdot @t}};\ 1.25\right]", "bt",
@@ -100,7 +110,7 @@ def ausweichen_schreiben(p: Protokoll, w: Zwischenwerte, frei: Ausweichen, *, F:
     vorlage = (r"\frac{0.5 \cdot \left(@w\right)^{2} \cdot @f}{@g} \cdot \sqrt{\frac{@E}{@f} \cdot "
                r"\frac{@t}{@w}}")
     for nummer, (formel, zeichen, was, name) in enumerate(zeilen, 1):
-        wert = werte[f"b{nummer}"] = w.zahl(f"beta_{nummer}", rf"\beta_{nummer}", frei[nummer - 1])
+        wert = werte[f"b{nummer}"] = w.zahl(f"beta_{nummer}{kurz}", rf"\beta_{nummer}", frei[nummer - 1])
         p.formel(wert, formel, {z: masse[z] for z in zeichen}, titel=was, referenz=REFERENZ_BEIWERTE, name=name)
         vorlage += rf" \cdot @b{nummer}"
     name = "Krafteinleitung, bis der Steg ausweicht"
@@ -109,6 +119,16 @@ def ausweichen_schreiben(p: Protokoll, w: Zwischenwerte, frei: Ausweichen, *, F:
         p.wert(werte["k"], titel=titel_ende, referenz=REFERENZ_ENDE)
         vorlage, name = vorlage + r" \cdot @k", "Krafteinleitung am Ende eines Profils"
     p.formel(F, vorlage, werte, titel=titel, referenz=REFERENZ_STABILITAET, name=name)
+    return werte
+
+
+def beidseitig_schreiben(p: Protokoll, werte: Dict[str, Wert], *, F: Wert, h: Wert, titel: str) -> None:
+    """Die Herleitung von :func:`beidseitig` nach der von (15), deren ``werte`` sie braucht."""
+    p.formel(F, r"\frac{3 \cdot \left(@w\right)^{2} \cdot @f}{@g} \cdot \sqrt{\frac{@E \cdot @t}{@f \cdot "
+                r"\left(@h - @t\right)}} \cdot " + r" \cdot ".join(f"@{z}" for z in ("b1", "b3", "b4", "k")
+                                                                     if z in werte),
+             {**{z: x for z, x in werte.items() if z != "b2"}, "h": h}, titel=titel, referenz=REFERENZ_BEIDSEITIG,
+             name="Krafteinleitung von beiden Seiten" + (" am Ende eines Profils" if "k" in werte else ""))
 
 
 class Rippenknicken(NamedTuple):

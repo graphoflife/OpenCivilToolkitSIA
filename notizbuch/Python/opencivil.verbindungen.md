@@ -1,5 +1,5 @@
 ---
-erzeugt: 7f804fc25ba6
+erzeugt: d009b98828b7
 art: modul
 tags: [modul]
 ---
@@ -39,6 +39,7 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.nachweise_auflager]] – die Nachweise am Auflager eines Stahlträgers auf Beton.
 - [[opencivil.verbindungen.nachweise_ausklinkung]] – die Nachweise eines ausgeklinkten Trägerendes aus Beton.
 - [[opencivil.verbindungen.nachweise_druck]] – die Nachweise, wo Holz auf Holz drückt (SIA 265:2012).
+- [[opencivil.verbindungen.nachweise_einleitung]] – wie ein Anschluss die Stütze eines Knotens örtlich beansprucht.
 - [[opencivil.verbindungen.nachweise_einspannung]] – die Nachweise am eingespannten Fuss einer Stahlstütze.
 - [[opencivil.verbindungen.nachweise_formteil]] – die Nachweise an einem Formteil nach Datenblatt.
 - [[opencivil.verbindungen.nachweise_fuge]] – die Nachweise in einer Fuge zwischen zwei Betonen (SIA 262:2025).

@@ -136,7 +136,7 @@ class TestProjektBeschreibung(unittest.TestCase):
         im_koecher = [u for u in laut if u.raum.startswith("verbindung.j29.")]
         self.assertEqual(sorted(u.art for u in im_koecher), ["Dk", "Ho", "Mw", "Nk", "Ro", "Ru", "Zv", "t"])
         beide = [u for u in laut if u.raum.startswith("verbindung.j30.")]
-        self.assertEqual(sorted(u.art for u in beide), ["M-N", "V"])
+        self.assertEqual(sorted(u.art for u in beide), ["2F", "F", "M-N", "V"])
         rohr = [u for u in laut if u.raum.startswith("verbindung.j31.")]
         self.assertEqual(sorted(u.art for u in rohr), ["Fw", "FwR", "NR", "bl", "sig"])
         self.assertEqual(len(laut), len(platte) + len(unterzug) + len(fundament) + len(setzung)

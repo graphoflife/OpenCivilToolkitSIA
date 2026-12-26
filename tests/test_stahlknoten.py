@@ -1,7 +1,8 @@
 """
 Mehrere Anschlüsse an einer Stütze gegen Zahlen, die von Hand gerechnet sind:
 das Gleichgewicht am Knoten, die Stütze unter N und M (SIA 263:2013, 5.1.6), ihr
-Steg im Schubfeld und der Steg, an dem von beiden Seiten etwas sitzt.
+Steg im Schubfeld, der Steg, an dem von beiden Seiten etwas sitzt, und wie ein
+Anschluss sie örtlich beansprucht (4.6).
 """
 
 import math
@@ -9,7 +10,9 @@ import unittest
 
 from opencivil.projekt.aufbau import aufbauen
 from opencivil.projekt.projekt import Projekt
-from opencivil.verbindungen.stuetzenknoten import Angriff, Schubfeld, verlauf
+from opencivil.verbindungen.stuetzenknoten import (
+    Angriff, Blechkraft, Blechstelle, Schubfeld, Seite, stegzuege, verlauf,
+)
 from tests.test_verbindung_app import gerechnet, staende, unfertig, urteile, zeichnung
 
 STUETZE, SCHUB, STEG = "Stütze am Knoten", "Schub in der Stütze", "Steg von beiden Seiten"
@@ -177,6 +180,94 @@ class TestStegVonBeidenSeiten(unittest.TestCase):
         k.dazu("vorn", kraefte={"V": 60.0}, traeger="IPE 160", art="stirnplatte", stirnplatte=self.PLATTE)
         v = k.eintrag(N=-100.0)
         self.assertNotIn(STEG, urteile(gerechnet(k.p), v))
+
+
+class TestEinleitung(unittest.TestCase):
+    """Wie ein Blech oder ein Träger ohne Rippen die HEA 200 örtlich beansprucht."""
+
+    FLANSCH, BIEGUNG, BEIDE = "Steg hinter einem Blech", "Biegung des Stegs", "Druck von beiden Seiten"
+    E = 210000.0
+
+    def ausweichen(self, s_s, eta):
+        """(15) und (16), N."""
+        beta = [min(1.25, (B / 2.0 / 5.0 / T_F) ** 0.25), max(1.0, math.sqrt(60.0 * T_W / (H - T_F))),
+                min(1.5, 1.0 + s_s / (H - T_F)), min(1.0, 1.5 - eta)]
+        einer = 0.5 * T_W ** 2 * 235.0 * math.sqrt(self.E / 235.0 * T_F / T_W) * math.prod(beta) / 1.05
+        beide = (3.0 * T_W ** 2 * 235.0 * math.sqrt(self.E * T_F / 235.0 / (H - T_F))
+                 * beta[0] * beta[2] * beta[3] / 1.05)
+        return einer, beide
+
+    def test_strebe_am_flansch(self):
+        """Ein Knotenblech von 340 mm unter 45°, 200 kN: je 141.4 kN quer und längs."""
+        for N in (200.0, -200.0):
+            k = Knoten()
+            k.dazu("rechts", kraefte={"V": 0.0, "N": N}, art="knotenblech", knotenblech={"l_K": 340.0})
+            v = k.eintrag(N=-200.0)
+            H_Ed = 200e3 / math.sqrt(2.0)
+            grad = F_YD / (2.0 * H_Ed / ((340.0 + 10.0 * T_F) * T_W))   # √(σ² + 3τ²) mit σ = τ ist 2σ
+            self.assertAlmostEqual(urteile(gerechnet(k.p), v)[self.FLANSCH], grad, delta=0.011)
+
+    def test_das_ende_der_stuetze_und_ein_nachbar_nehmen_breite(self):
+        k = Knoten(stuetzenende="endet")
+        for z in (0.0, 380.0):
+            k.dazu("rechts", z, kraefte={"V": 0.0, "N": 50.0}, art="knotenblech", knotenblech={"l_K": 340.0})
+        v = k.eintrag()
+        aufbau = aufbauen(k.p)
+        unten, oben = aufbau.befund_im_aufbau(aufbau.teile[v.kennung]).bausteine.bleche
+        self.assertAlmostEqual(unten.ueber, 0.020)
+        self.assertAlmostEqual(oben.ueber, 0.0)
+        self.assertAlmostEqual(oben.vom_ende, 0.170)
+
+    def test_strebe_am_steg_biegt_ihn(self):
+        """Fliesslinien um ein Blech von 12 × 200 mm, der Steg 170 mm breit und an den Flanschen gelenkig."""
+        k = Knoten()
+        k.dazu("vorn", kraefte={"V": 0.0, "N": 30.0}, art="knotenblech", knotenblech={"l_K": 340.0, "t": 12.0})
+        v = k.eintrag(N=-200.0)
+        s = k.schnitte(v)[0]
+        b = H - 2.0 * T_F
+        a = (b - 12.0) / 2.0
+        n = -s.N / A / F_YD
+        m = T_W ** 2 * F_YD / 4.0 * (1.0 - n ** 2)
+        R = 2.0 * m * (340.0 / a + 4.0 * math.sqrt(b / a))
+        self.assertAlmostEqual(urteile(gerechnet(k.p), v)[self.BIEGUNG], R * math.sqrt(2.0) / 30e3, delta=0.011)
+
+    def test_zwei_streben_am_steg_ziehen_zusammen(self):
+        """Nah beieinander und nach derselben Seite: eine Biegung aus beiden, auf der Länge beider."""
+        einzeln = Blechstelle("a", Seite.VORN, 0.0, 0.2, 0.012, 0.0, math.inf)
+        daneben, weit = einzeln._replace(unten=0.3, oben=0.5), einzeln._replace(unten=1.0, oben=1.2)
+        gegenueber = einzeln._replace(seite=Seite.HINTEN)
+        zug, druck = Blechkraft(1e4, 0.0, 0.0), Blechkraft(-1e4, 0.0, 0.0)
+        for andere, kraft, laengen in ((daneben, zug, [0.4]), (weit, zug, [0.2, 0.2]), (daneben, druck, [0.2, 0.2]),
+                                       (gegenueber, druck, [0.2]), (gegenueber, zug, [0.2, 0.2])):
+            zuege = stegzuege([(einzeln, zug), (andere, kraft)], 0.17)
+            self.assertEqual([round(x.l, 6) for x in zuege], laengen)
+
+    def test_zwei_rahmen_druecken_von_beiden_seiten(self):
+        """Links und rechts M = −60 kNm: unten drücken beide mit 207.4 kN, und es gilt (16) statt (15)."""
+        k = Knoten()
+        rahmen = k.rahmen(M=-60.0)
+        k.anschluesse.append({"verbindung": rahmen.kennung, "seite": "links"})
+        v = k.eintrag(N=-300.0)
+        einer, beide = self.ausweichen(10.7, 300e3 / A / F_YD)
+        F = 60e6 / (300.0 - 10.7)
+        self.assertLess(beide, 0.8 * einer)
+        self.assertAlmostEqual(urteile(gerechnet(k.p), v)[self.BEIDE], beide / F, delta=0.011)
+
+    def test_drueckt_eine_seite_weniger_zaehlt_der_rest_einseitig(self):
+        k = Knoten()
+        k.rahmen("rechts", M=-60.0)
+        k.rahmen("links", M=-20.0)
+        v = k.eintrag(N=0.0)
+        W = 388.6e3
+        einer, beide = self.ausweichen(10.7, min(1.0, 40e6 / W / F_YD))
+        F, f = 60e6 / 289.3, 20e6 / 289.3
+        self.assertAlmostEqual(urteile(gerechnet(k.p), v)[self.BEIDE], 1.0 / (f / beide + (F - f) / einer), delta=0.011)
+
+    def test_mit_rippen_drueckt_nichts_auf_den_steg(self):
+        k = Knoten()
+        rahmen = k.rahmen(M=-60.0, rahmenknoten={"rippen": "beide"})
+        k.anschluesse.append({"verbindung": rahmen.kennung, "seite": "links"})
+        self.assertNotIn(self.BEIDE, urteile(gerechnet(k.p), k.eintrag(N=-300.0)))
 
 
 class TestKombinationen(unittest.TestCase):

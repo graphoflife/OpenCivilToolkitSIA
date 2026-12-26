@@ -1,5 +1,5 @@
 ---
-erzeugt: 2481a91b21c1
+erzeugt: e184176c4e62
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.6.3.1"
@@ -30,6 +30,7 @@ $$
 ## Gebraucht von
 
 - [[Krafteinleitung am Ende eines Profils]]
+- [[Krafteinleitung von beiden Seiten]]
 - [[Krafteinleitung, bis der Steg ausweicht]]
 
 ## Im Code
@@ -39,6 +40,8 @@ $$
 ## Themen
 
 - [[Verbindungen]]
+- [[Steg hinter einem Blech]]
+- [[Druck von beiden Seiten]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

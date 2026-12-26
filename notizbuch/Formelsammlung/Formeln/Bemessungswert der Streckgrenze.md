@@ -1,5 +1,5 @@
 ---
-erzeugt: bec979a40903
+erzeugt: 21fe00845b0e
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 4.1.1, (1); 4.1.3", "SIA 264:2014, 4.1.3, (1); 4.1.5"]
@@ -45,8 +45,11 @@ $$
 ## Gebraucht von
 
 - [[Anteil des Stegs am Moment eines Rahmenknotens]]
+- [[Bezogene Druckspannung einer Stütze am Flansch]]
+- [[Bezogene Längsspannung einer Stütze]]
 - [[Biegewiderstand der Flansche eines I-Profils]]
 - [[Biegewiderstand einer Stütze am Knoten]]
+- [[Fliessmoment eines Stegs]]
 - [[Knickspannung einer Lasche]]
 - [[Kontakt in einem Stoss]]
 - [[Krafteinleitung im Flansch eines Trägers]]

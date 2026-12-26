@@ -35,6 +35,7 @@ from opencivil.core.sprache import T
 from opencivil.stahlbau import klasse, schub
 from opencivil.stahlprofile.lage import Profillage
 from opencivil.stahlprofile.tabelle import Profil
+from opencivil.verbindungen import nachweise_einleitung as oertlich
 from opencivil.verbindungen import nachweise_stahlknoten as pruefungen
 from opencivil.verbindungen.arten import stahlknoten_bild
 from opencivil.verbindungen.arten.rahmenknoten import Stuetzenende
@@ -44,7 +45,8 @@ from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.nachweise import REFERENZ_SCHUB
 from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.stuetzenknoten import (
-    Angriff, Knotenanschluss, Knotenbausteine, Knotenwirkung, Schubfeld, Seite, Stegpaar, Stuetze, verlauf,
+    Angriff, Blechkraft, Blechstelle, Druckstelle, Knotenanschluss, Knotenbausteine, Knotenwirkung, Schubfeld, Seite,
+    Stegpaar, Stuetze, verlauf,
 )
 from opencivil.verbindungen.zeichnung import Sicht
 
@@ -70,6 +72,11 @@ class Glied:
     @property
     def oben(self) -> float:
         return self.z + self.anschluss.oben
+
+    @property
+    def hat_blech(self) -> bool:
+        """Ob ein Blech längs an die Stütze geschweisst ist."""
+        return self.anschluss.blech != (0.0, 0.0)
 
     def beruehrt(self, anderes: "Glied") -> bool:
         """Ob beide auf derselben Höhe Platz brauchen."""
@@ -110,11 +117,11 @@ class Form:
 
     def nicht_geprueft(self) -> Sequence[str]:
         """Was diese Verbindung nicht prüft, je ein Satz."""
-        blech = any(g.anschluss.am_steg is None for g in self.glieder)
+        geschraubt = any(not g.hat_blech and g.anschluss.z is None for g in self.glieder)
         return (T("Die Anschlüsse selbst: jeder weist sich bei sich nach."),
                 T("Das Knicken der Stütze: hier zählen nur ihre Querschnitte am Knoten."),
-                *((T("Wie eine Strebe den Flansch oder den Steg der Stütze am Knotenblech örtlich biegt."),)
-                  if blech else ()),
+                *((T("Wie ein geschraubter Anschluss den Flansch oder den Steg der Stütze örtlich biegt."),)
+                  if geschraubt else ()),
                 T("Ermüdung, Erdbeben und Brand."))
 
     # -- Für die Nachweise --------------------------------------------------
@@ -130,6 +137,32 @@ class Form:
     def felder(self) -> Tuple[Schubfeld, ...]:
         return tuple(Schubfeld(g.z - g.anschluss.z / 2.0, g.z + g.anschluss.z / 2.0, g.anschluss.V_bleche)
                      for g in self.glieder if g.anschluss.z is not None)
+
+    @property
+    def ende(self) -> float:
+        """Wo die Stütze aufhört: über dem obersten Anschluss, oder nirgends."""
+        return max((g.oben for g in self.glieder), default=0.0) if self.endet else math.inf
+
+    @property
+    def mit_blech(self) -> List[Glied]:
+        return [g for g in self.glieder if g.hat_blech]
+
+    def blechstelle(self, g: Glied) -> Blechstelle:
+        """Wo das Blech von ``g`` sitzt, und wie weit der Steg darüber hinaus trägt."""
+        unten, oben = (g.z + x for x in g.anschluss.blech)
+        luecken = [max(a.unten - oben, unten - a.oben) for a in self.glieder if a is not g and a.seite is g.seite]
+        ueber = max(0.0, min([5e-3 * self.stuetze.masse["t_f"], self.ende - oben, *(x / 2.0 for x in luecken)]))
+        return Blechstelle(g.name, g.seite, unten, oben, g.anschluss.dicke, ueber, self.ende - (unten + oben) / 2.0)
+
+    def druck(self, kombination: str, stellen: Sequence[Blechstelle],
+              kraefte: Sequence[Blechkraft]) -> List[Druckstelle]:
+        """Was eine Kombination auf die Flansche der Stütze drückt: Flansche von Trägern und Bleche."""
+        heraus = [Druckstelle(s.name, s.seite, (s.unten + s.oben) / 2.0, s.l, k.druck(s.b))
+                  for s, k in zip(stellen, kraefte) if not s.seite.am_steg and k.druck(s.b) > 0.0]
+        for g in self.glieder:
+            _, N, M = g.kraefte[kombination]
+            heraus += g.anschluss.druckstellen(g.name, g.seite, g.z, N, M)
+        return heraus
 
     def paare(self) -> List[Tuple[Glied, Glied]]:
         """Was von vorn und hinten am selben Stück Steg sitzt."""
@@ -159,7 +192,7 @@ class Stahlknoten(Verbindung):
     WAS = T("Stahlknoten")
     FORM = Form
     WAHLEN = ("tragend", "oben", "glieder")
-    NACHWEISE = pruefungen.NACHWEISE
+    NACHWEISE = pruefungen.NACHWEISE + oertlich.NACHWEISE
     NIMMT = ("V", "N", "M")
     KRAEFTE = (
         Kraftspalte(T("N oben [kN]"), lambda w: w.oben.N),
@@ -193,12 +226,15 @@ class Stahlknoten(Verbindung):
                               eps=klasse.epsilon(e.g("f_y_tragend").si / 1e6),
                               V_Rd=widerstaende["z"].V_Rd(gamma), V_y_Rd=widerstaende["y"].V_Rd(gamma))
         paare, felder = f.paare(), f.felder()
-        b.bausteine = Knotenbausteine(stuetze, felder, tuple(f.stegpaar(*paar) for paar in paare))
+        stellen = tuple(map(f.blechstelle, f.mit_blech))
+        b.bausteine = Knotenbausteine(stuetze, felder, tuple(f.stegpaar(*paar) for paar in paare), stellen, f.ende)
         for k in self.kombinationen:
             angriffe = f.angriffe(k.kennung)
+            bleche = tuple(g.anschluss.blechkraft(g.seite, *g.kraefte[k.kennung]) for g in f.mit_blech)
             b.wirkungen[k.kennung] = Knotenwirkung(
                 angriffe, verlauf([a for _, a in angriffe], felder, k.N.si, k.V.si, k.M.si),
-                tuple(tuple(self._am_steg(g, k.kennung) for g in paar) for paar in paare))
+                tuple(tuple(self._am_steg(g, k.kennung) for g in paar) for paar in paare),
+                bleche, tuple(f.druck(k.kennung, stellen, bleche)))
         b.hinweise = self._hinweise(f)
 
     @staticmethod
@@ -221,9 +257,15 @@ class Stahlknoten(Verbindung):
                   "endet» wählen.", name=oben.name)]
 
     def nachweise(self) -> List[pruefungen.Verbindungsnachweis]:
-        """Den Steg von beiden Seiten nur, wo vorn und hinten auf derselben Höhe etwas sitzt."""
-        paare = Form(self.tragend, False, tuple(self.glieder)).paare()
-        return [n for n in super().nachweise() if paare or not isinstance(n, pruefungen.Stegbeidseits)]
+        """Nur, was es hier gibt: den Steg von beiden Seiten etwa, wo vorn und hinten etwas gleich hoch sitzt."""
+        f = Form(self.tragend, False, tuple(self.glieder))
+        seiten = {g.seite for g in f.glieder if g.hat_blech or (g.anschluss.z and g.anschluss.dicke)}
+        weg = tuple(n for n, da in (
+            (pruefungen.Stegbeidseits, f.paare()),
+            (oertlich.Blecheinleitung, any(not g.seite.am_steg for g in f.mit_blech)),
+            (oertlich.Stegbiegung, any(g.seite.am_steg for g in f.mit_blech)),
+            (oertlich.Druckbeidseits, {Seite.LINKS, Seite.RECHTS} <= seiten)) if not da)
+        return [n for n in super().nachweise() if not isinstance(n, weg)]
 
     def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None:
         """Was wo an der Stütze sitzt, und was ihr Steg und ihre Flansche auf Schub tragen."""
@@ -253,6 +295,10 @@ class Stahlknoten(Verbindung):
                     "Abstand bis zu seinem Gelenk biegt er sie."))
         p.annahme(T("Die Kräfte eines Trägers gelten an der Fläche der Stütze. Ein Balkensystem nennt sie in ihrer "
                     "Achse: das Moment in der Stütze weicht dann um die Querkraft mal diesen Abstand vom System ab."))
+        if any(s.seite.am_steg for s in b.bausteine.bleche):
+            p.annahme(T("Der Steg der Stütze ist weich und dreht mit: die Querkraft eines Fahnenblechs biegt ihn "
+                        "nicht. Ihr Moment tragen seine Schrauben, dafür liegt sein Gelenk «An der Naht» oder "
+                        "ist «Beides»."))
         if f.felder():
             p.annahme(T("Ein biegesteifer Träger gibt sein Moment als Kräftepaar in seinen Flanschen ab. Zwischen "
                         "ihnen zählt nur der Schub im Steg; das Moment ist darüber und darunter geführt."))

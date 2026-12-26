@@ -1,5 +1,5 @@
 ---
-erzeugt: 935899fcb850
+erzeugt: ffab50a2dc88
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.6.3.1"
@@ -41,6 +41,8 @@ $$
 ## Themen
 
 - [[Verbindungen]]
+- [[Steg hinter einem Blech]]
+- [[Druck von beiden Seiten]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
