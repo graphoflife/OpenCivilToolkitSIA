@@ -7,6 +7,40 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-26 · Verbindungen – der freie Knoten
+
+Für einen Knoten, den es nicht fertig gibt, blieb bisher nur Papier. Jetzt legt man
+Stäbe und Bleche selbst im Raum hin, verbindet sie mit Nähten und Schrauben und sieht das
+Ganze in 3D. Beispiel: an einer HEB 200 sitzt ein Blech, daran zwei Streben unter 35°, die
+obere zieht mit 140 kN, die untere drückt mit 40 kN. Alles ist grün, am knappsten sind die
+Schrauben der oberen mit 1.33.
+
+- **Ohne finite Elemente, nur mit Gleichgewicht.** Schneidet man eine Fuge durch und der
+  Knoten zerfällt, muss durch sie genau das, was auf der losen Seite angreift. Hält er noch
+  zusammen, gibt es einen zweiten Weg, und die Nachweise dort bleiben offen, mit dem Grund.
+  So steht nie eine geratene Zahl da.
+- **Eine Fuge gibt es nur, wo sich zwei Teile berühren.** Liegt ein Blech 5 mm daneben, ist
+  das rot und nennt die 5 mm. Darum gibt es kein stilles «gleichsam verbunden».
+- **Gegen die fertigen Arten geprüft:** derselbe Flachstahl mit 3 M20 gibt am freien Knoten
+  dieselben Zahlen wie am Knotenblech, auf ein halbes Prozent.
+- **Bleche, die aufeinander liegen,** richten sich unter Zug auf; das Moment aus ihrem
+  Versatz zählt dann nicht. Mit ihm hätte dieselbe Naht nur einen Drittel getragen.
+- **Eine zweite Durchsicht fand acht Fälle, die zu günstig waren,** bevor das hier auf `main`
+  kam; jeder ist jetzt ein Test. Der ärgste: ein eigenes Quermoment von 0.6 kNm an einem
+  gezogenen Flachstahl galt als Versatz und verschwand, grün mit 0.46 statt rot mit 3.2. Jetzt
+  weiss der Knoten zu jedem Schnitt, welche Fugen den Versatz bringen, mit Vorzeichen. Auch
+  neu: Schnitte von Rand zu Rand eines Blechs, die Breite einer kurzen Naht, lose Laschen
+  halten ein Druckblech nicht, und eine Kraft quer auf eine Wand bleibt offen.
+- **«Abstand vom Ende»** setzt V und N an das Gelenk eines Trägers. Der Umweg, sie am
+  Anfang des Stabs anzusetzen, hätte das Vorzeichen von N gedreht.
+- **Eine einzelne Schraube** hat keine Breite, von der aus sich ihre Kraft ausbreitet: der
+  Streifen neben ihr reicht darum mindestens 1.5 · d_0.
+- **«Mit einem Beispiel beginnen»** setzt eine Stütze, ein Blech und einen schrägen Träger
+  ein: ein leerer Raum sagt niemandem, wie man anfängt.
+- **Datenfassung 50;** alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-26 · Verbindungen – der Stützenfuss mit Streben
 
 Sitzt gleich über der Fussplatte ein Verband, war bisher von Hand zu rechnen, was unten

@@ -1,5 +1,5 @@
 ---
-erzeugt: 30021c069221
+erzeugt: b5687421c291
 art: modul
 tags: [modul]
 ---
@@ -750,6 +750,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.verbindungen.nachweise_einleitung]]
 - [[opencivil.verbindungen.nachweise_einspannung]]
 - [[opencivil.verbindungen.nachweise_formteil]]
+- [[opencivil.verbindungen.nachweise_frei]]
 - [[opencivil.verbindungen.nachweise_fuge]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]

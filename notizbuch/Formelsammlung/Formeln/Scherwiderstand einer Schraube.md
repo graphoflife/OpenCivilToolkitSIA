@@ -1,5 +1,5 @@
 ---
-erzeugt: 65426005ea6c
+erzeugt: 39931d4ef813
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, Tabelle 16, (73)", "SIA 263:2013, Tabelle 16, (75)"]
@@ -31,6 +31,7 @@ $$
 
 ## Gebraucht von
 
+- [[Abscheren und Zug einer Schraube]]
 - [[Scherwiderstand, abgemindert]]
 
 ## Im Code
@@ -40,6 +41,7 @@ $$
 ## Themen
 
 - [[Abscheren der Schrauben]]
+- [[Schrauben]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

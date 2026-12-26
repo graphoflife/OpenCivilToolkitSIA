@@ -1,6 +1,6 @@
 # Beispiel
 
-1038 calcoli eseguiti, 1200 valori determinati.
+1047 calcoli eseguiti, 1208 valori determinati.
 
 ## Sviluppo
 
@@ -18508,6 +18508,537 @@ $$
 \alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{375\,\mathrm{N}/\mathrm{mm}} = 3.91 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+### Nodo libero: Due diagonali su una lamiera
+
+**Resistenza alla trazione del metallo d’apporto** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Forma
+
+**I pezzi: x verso destra, y lontano dall’osservatore, z verso l’alto**
+
+| Pezzo | Di che cosa | $x, y, z\ [\mathrm{mm}]$ | $\ell\ [\mathrm{mm}]$ | Diretto verso x, y, z |
+| :--- | :--- | ---: | ---: | ---: |
+| Pilastro | HEB 200 | $0, 0, -500$ | $1000$ | $0.00, 0.00, 1.00$ |
+| Fazzoletto | Lamiera 400 × 12 mm | $100, 0, 0$ | $250$ | $1.00, 0.00, 0.00$ |
+| Diagonale superiore | Lamiera 80 × 12 mm | $170, 12, 60$ | $220$ | $0.82, 0.00, 0.57$ |
+| Diagonale inferiore | Lamiera 80 × 12 mm | $170, 12, -60$ | $220$ | $0.82, 0.00, -0.57$ |
+
+**Ciò che le collega, e se l’equilibrio da solo dice la forza che vi passa**
+
+| Giunto | Con che cosa | Univoco |
+| :--- | :--- | :--- |
+| Fazzoletto su Pilastro | Saldatura d’angolo 5 mm, lunga 800 mm in tutto | sì |
+| Diagonale superiore su Fazzoletto | 2 bulloni M20 8.8 | sì |
+| Diagonale inferiore su Fazzoletto | 2 bulloni M20 8.8 | sì |
+
+**Ciò che agisce alle estremità, negli assi del pezzo, x dal suo inizio**
+
+| Combinazione | Pezzo | $x\ [\mathrm{mm}]$ | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GZT | Diagonale superiore | $220$ | $140.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+| GZT | Diagonale inferiore | $220$ | $-40.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+
+> **Ipotesi:** Ciò che passa per un punto risulta dall’equilibrio del lato libero: ogni giunzione agisce sui suoi pezzi in un punto, il suo centro.
+
+> **Ipotesi:** Se una forza tira due lamiere appoggiate di piatto l’una sull’altra, esse si raddrizzano: il loro scostamento allora non le inflette lateralmente. Se spinge, conta per intero. Un momento proprio conta sempre.
+
+#### Non verificato
+
+Se dei pezzi si compenetrano, e se si possono serrare i bulloni ed eseguire le saldature.
+
+L’instabilità flessionale e lo svergolamento delle aste: qui contano solo le loro sezioni presso il nodo.
+
+Lo svergolamento di lamiere alte e snelle in flessione.
+
+Quanto è disuguale una forza in un pezzo saldato solo ai suoi bordi.
+
+Quanto il nodo si deforma e ruota.
+
+Fatica, terremoto e incendio.
+
+### Saldature d’angolo
+
+#### Saldature d’angolo – GZT
+
+##### Fazzoletto su Pilastro
+
+**Ciò che la giunzione trasmette, nel suo centro x = 100, y = 0, z = 0 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $81.9$ | $0.0$ | $103.2$ | $1.24$ | $1.62$ | $0.39$ |
+
+Senza il momento dovuto allo scostamento delle lamiere: vengono tirate e si raddrizzano.
+
+**Per lunghezza, elastico: r dal centro, tutte le saldature ugualmente rigide** *(per impostazione)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Lunghezza di tutte le saldature di questa giunzione**
+
+$$
+\ell = 800\,\mathrm{mm}
+$$
+
+**Nel punto più sollecitato: x = 100, y = -6, z = 200 mm**
+
+$$
+q_x = 214.7\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Nel punto più sollecitato: x = 100, y = -6, z = 200 mm**
+
+$$
+q_y = -23.2\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Nel punto più sollecitato: x = 100, y = -6, z = 200 mm**
+
+$$
+q_z = 128.4\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Insieme, indipendentemente dalla direzione** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(214.7\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(-23.2\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(128.4\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 251.2\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata nella gola** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistenza di una saldatura d’angolo per lunghezza, misurata lungo il lato** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Forza contro resistenza della saldatura**
+
+$$
+q_{Ed} = 251.2\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{w,\text{GZT}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{251.2\,\mathrm{N}/\mathrm{mm}} = 4.87 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Bulloni
+
+#### Bulloni – GZT
+
+**Quanto è sfruttato ogni punto**
+
+| Posizione | $\eta$ |
+| :--- | ---: |
+| Diagonale superiore su Fazzoletto | $0.75$ |
+| Diagonale inferiore su Fazzoletto | $0.21$ |
+
+##### Diagonale superiore su Fazzoletto
+
+**Ciò che la giunzione trasmette, nel suo centro x = 227, y = 6, z = 100 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $114.7$ | $0.0$ | $80.3$ | $0.48$ | $0.00$ | $-0.69$ |
+
+**Per bullone, elastico: r dal centro, tutti i bulloni ugualmente rigidi** *(per impostazione)*
+
+$$
+\vec{Q}_i = \frac{\vec{F}}{n} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r}_i \qquad J = \sum \left(r_i^{2} \cdot 1 - \vec{r}_i \, \vec{r}_i^{\,T}\right)
+$$
+
+**Perpendicolarmente all’asse del bullone più caricato: x = 203, y = 6, z = 83 mm**
+
+$$
+F_{v,Ed} = 70\,\mathrm{kN}
+$$
+
+**Resistenza alla trazione del bullone, classe di resistenza 8.8** *(SIA 263:2013, 3.4.2, tabella 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Sezione resistente M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Resistenza a taglio di un bullone, per superficie di taglio** *(SIA 263:2013, tabella 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Nel suo asse**
+
+$$
+F_{t,Ed} = 14\,\mathrm{kN}
+$$
+
+**Resistenza a trazione di un bullone** *(SIA 263:2013, tabella 16, (77))*
+
+$$
+F_{t,Rd} = 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.9 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 141.1\,\mathrm{kN}
+$$
+
+**Recisione e trazione insieme** *(SIA 263:2013, 6.2.2.6, (78))*
+
+$$
+\eta = \sqrt{\left(\frac{F_{v,Ed}}{F_{v,Rd}}\right)^{2} + \left(\frac{F_{t,Ed}}{F_{t,Rd}}\right)^{2}} = \sqrt{\left(\frac{70\,\mathrm{kN}}{94.1\,\mathrm{kN}}\right)^{2} + \left(\frac{14\,\mathrm{kN}}{141.1\,\mathrm{kN}}\right)^{2}} = 0.751
+$$
+
+**Recisione e trazione insieme**
+
+$$
+\eta = 0.751 \quad \le \quad 1 = 1
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fvt,\text{GZT}} = \frac{1}{\eta} = \frac{1}{0.751} = 1.33 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Rifollamento
+
+#### Rifollamento – GZT
+
+**Quanto è sfruttato ogni punto**
+
+| Posizione | $\eta$ |
+| :--- | ---: |
+| Diagonale superiore su Fazzoletto: Diagonale superiore | $0.46$ |
+| Diagonale superiore su Fazzoletto: Fazzoletto | $0.38$ |
+| Diagonale inferiore su Fazzoletto: Diagonale inferiore | $0.11$ |
+| Diagonale inferiore su Fazzoletto: Fazzoletto | $0.11$ |
+
+##### Diagonale superiore su Fazzoletto: Diagonale superiore
+
+**Ciò che il bullone in x = 203, y = 6, z = 83 mm preme contro il bordo del foro**
+
+$$
+F_{1,Ed} = 70\,\mathrm{kN}
+$$
+
+**Nella lunghezza del gruppo di bulloni** *(SIA 263:2013, tabella 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,1} &= 0.85 \cdot \frac{e_{1,1}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 151.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Rifollamento contro la sua resistenza**
+
+$$
+F_{1,Ed} = 70\,\mathrm{kN} \quad \le \quad F_{b,Rd,1} = 151.3\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{F_{b,Rd,1}}{F_{1,Ed}} = \frac{151.3\,\mathrm{kN}}{70\,\mathrm{kN}} = 2.16 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Strappo e snervamento accanto alle giunzioni
+
+#### Strappo e snervamento accanto alle giunzioni – GZT
+
+**Quanto è sfruttato ogni punto**
+
+| Posizione | $\eta$ |
+| :--- | ---: |
+| Diagonale superiore su Fazzoletto: Diagonale superiore | $0.67$ |
+| Diagonale superiore su Fazzoletto: Fazzoletto | $0.67$ |
+| Diagonale inferiore su Fazzoletto: Diagonale inferiore | $0.19$ |
+| Diagonale inferiore su Fazzoletto: Fazzoletto | $0.19$ |
+
+##### Diagonale superiore su Fazzoletto: Diagonale superiore
+
+**Ciò che la giunzione porta sulla faccia in questa direzione**
+
+$$
+F_{1,Ed} = 140\,\mathrm{kN}
+$$
+
+**Striscia su cui la forza si diffonde a 30°: larga 0 mm all’inizio, su 60 mm, al massimo larga quanto la faccia** *(per impostazione)*
+
+$$
+b_{eff,1} = 69.3\,\mathrm{mm}
+$$
+
+**La striscia senza i suoi fori** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+\begin{aligned}
+  R_{1,Rd} &= \frac{0.9 \cdot f_u \cdot \left(b_{eff,1} - n_1 \cdot d_0\right) \cdot t}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(69.3\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm}}{1.25} \\
+  &= 208.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Forza contro resistenza della faccia**
+
+$$
+F_{1,Ed} = 140\,\mathrm{kN} \quad \le \quad R_{1,Rd} = 208.3\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{R,\text{GZT}} = \frac{R_{1,Rd}}{F_{1,Ed}} = \frac{208.3\,\mathrm{kN}}{140\,\mathrm{kN}} = 1.49 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Tagli dei pezzi
+
+#### Tagli dei pezzi – GZT
+
+**Quanto è sfruttato ogni punto**
+
+| Posizione | $\eta$ |
+| :--- | ---: |
+| Diagonale superiore, a 100 mm dall’inizio, senza i fori | $0.59$ |
+| Fazzoletto, a 103 mm dall’inizio, senza i fori | $0.59$ |
+| Fazzoletto, a 127 mm dall’inizio | $0.54$ |
+| Fazzoletto, a 0 mm dall’inizio | $0.48$ |
+| Diagonale superiore, a 70 mm dall’inizio | $0.43$ |
+| Diagonale superiore, a 220 mm dall’inizio | $0.43$ |
+| Pilastro, a 0 mm dall’inizio | $0.39$ |
+| Pilastro, a 500 mm dall’inizio | $0.34$ |
+| Diagonale inferiore, a 100 mm dall’inizio, senza i fori | $0.17$ |
+| Diagonale inferiore, a 70 mm dall’inizio | $0.12$ |
+| Diagonale inferiore, a 220 mm dall’inizio | $0.12$ |
+
+##### Diagonale superiore, a 100 mm dall’inizio, senza i fori
+
+**Sforzo normale**
+
+$$
+N_{Ed} = 140\,\mathrm{kN}
+$$
+
+**Area della sezione**
+
+$$
+A = 696\,\mathrm{mm}^{2}
+$$
+
+**Tensione longitudinale, tutto insieme**
+
+$$
+\sigma = \frac{N_{Ed}}{A} = \frac{140\,\mathrm{kN}}{696\,\mathrm{mm}^{2}} = 201.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione tangenziale, tutto insieme**
+
+$$
+\tau = 0 = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(201.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 201.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente contro limite di snervamento**
+
+$$
+\sigma_{v,Ed} = 201.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{201.1\,\mathrm{N}/\mathrm{mm}^{2}} = 1.68 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Instabilità flessionale delle lamiere
+
+#### Instabilità flessionale delle lamiere – GZT
+
+**Quanto è sfruttato ogni punto**
+
+| Posizione | $\eta$ |
+| :--- | ---: |
+| Fazzoletto, tra 0 e 127 mm | $0.35$ |
+| Diagonale inferiore su Fazzoletto: la striscia in «Diagonale inferiore» | $0.35$ |
+| Diagonale inferiore, tra 70 e 220 mm | $0.30$ |
+
+##### Fazzoletto, tra 0 e 127 mm
+
+**La massima compressione al suo bordo, come se tutta la lamiera ne fosse soggetta** *(per impostazione)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t} = \frac{6 \cdot 14.767\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(400\,\mathrm{mm}\right)^{2}} - \frac{81.9\,\mathrm{kN}}{400\,\mathrm{mm} \cdot 12\,\mathrm{mm}} = 29.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Dal punto che la tiene, fin dove arriva la compressione, con le lamiere compresse che seguono nella sua stessa giacitura**
+
+$$
+\ell_{frei} = 277.3\,\mathrm{mm}
+$$
+
+**Lunghezza di libera inflessione: un’estremità può spostarsi lateralmente** *(per impostazione)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei} = 1.2 \cdot 277.3\,\mathrm{mm} = 332.8\,\mathrm{mm}
+$$
+
+**Snellezza relativa della lamiera nella direzione del suo spessore** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{K} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 332.8\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 1.257
+$$
+
+**Riduzione secondo la curva di instabilità flessionale c** *(SIA 263:2013, 4.5.1.4, (8); tabella 8)*
+
+$$
+\chi_{K} = 0.407
+$$
+
+**Tensione di compressione alla quale si instabilizza** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{K,Rd} = \chi_{K} \cdot f_{yd} = 0.407 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 137.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione critica**
+
+$$
+\sigma_{cr} = \frac{\pi^{2} \cdot E_a \cdot \left(t\right)^{2}}{12 \cdot \left(L_K\right)^{2}} = \frac{\pi^{2} \cdot 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(12\,\mathrm{mm}\right)^{2}}{12 \cdot \left(332.8\,\mathrm{mm}\right)^{2}} = 224.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**La forza agisce accanto al lamiera e la inflette lateralmente**
+
+$$
+\sigma_{z} = \frac{6 \cdot M_{z,Ed}}{b_K \cdot \left(t\right)^{2}} = \frac{6 \cdot 0.393\,\mathrm{kNm}}{400\,\mathrm{mm} \cdot \left(12\,\mathrm{mm}\right)^{2}} = 41\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Compressione e flessione insieme, con ω = 1** *(SIA 263:2013, 5.1.10.2, (51); 5.1.10.4)*
+
+$$
+\begin{aligned}
+  \eta &= \frac{\sigma_{K,Ed}}{\sigma_{K,Rd}} + \frac{1}{1 - \frac{\sigma_{K,Ed}}{\sigma_{cr}}} \cdot \frac{\sigma_{z}}{f_{yd}} \\
+  &= \frac{29.1\,\mathrm{N}/\mathrm{mm}^{2}}{137.7\,\mathrm{N}/\mathrm{mm}^{2}} + \frac{1}{1 - \frac{29.1\,\mathrm{N}/\mathrm{mm}^{2}}{224.5\,\mathrm{N}/\mathrm{mm}^{2}}} \cdot \frac{41\,\mathrm{N}/\mathrm{mm}^{2}}{338\,\mathrm{N}/\mathrm{mm}^{2}} \\
+  &= 0.35
+\end{aligned}
+$$
+
+**Compressione e flessione insieme**
+
+$$
+\eta = 0.35 \quad \le \quad 1 = 1
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{Kn,\text{GZT}} = \frac{1}{\eta} = \frac{1}{0.35} = 2.85 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Faccia dietro una lamiera
+
+#### Faccia dietro una lamiera – GZT
+
+##### Fazzoletto su Pilastro, snervamento dell’anima
+
+**Fin qui l’anima collabora oltre la lamiera: 5 · t\_f, al massimo fino all’estremità dell’asta** *(SIA 263:2013, 4.6.2.1, figura 10)*
+
+$$
+c_1 = 75\,\mathrm{mm}
+$$
+
+**Fin qui l’anima collabora oltre la lamiera: 5 · t\_f, al massimo fino all’estremità dell’asta** *(SIA 263:2013, 4.6.2.1, figura 10)*
+
+$$
+c_2 = 75\,\mathrm{mm}
+$$
+
+**Lunghezza su cui l’anima porta** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_w = \ell + c_1 + c_2 = 400\,\mathrm{mm} + 75\,\mathrm{mm} + 75\,\mathrm{mm} = 550\,\mathrm{mm}
+$$
+
+**Trasversale alla parete**
+
+$$
+N_{Ed} = 81.9\,\mathrm{kN}
+$$
+
+**Momento che tira a un’estremità della lamiera e spinge all’altra**
+
+$$
+M_{\ell,Ed} = 1.62\,\mathrm{kNm}
+$$
+
+**Momento attorno allo spigolo della lamiera, senza quello dello scostamento di lamiere tese**
+
+$$
+M_{s,Ed} = 0.393\,\mathrm{kNm}
+$$
+
+**Perpendicolarmente all’ala, all’estremità più caricata; un momento attorno allo spigolo inflette l’anima plasticamente** *(per impostazione)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_w \cdot t_w} \cdot \left(N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{b_w}\right) + \frac{4 \cdot M_{s,Ed}}{b_w \cdot \left(t_w\right)^{2}} \\
+  &= \frac{1}{550\,\mathrm{mm} \cdot 9\,\mathrm{mm}} \cdot \left(81.9\,\mathrm{kN} + \frac{6 \cdot 1.62\,\mathrm{kNm}}{550\,\mathrm{mm}}\right) + \frac{4 \cdot 0.393\,\mathrm{kNm}}{550\,\mathrm{mm} \cdot \left(9\,\mathrm{mm}\right)^{2}} \\
+  &= 55.4\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Complanare alla parete**
+
+$$
+V_{Ed} = 103.2\,\mathrm{kN}
+$$
+
+**Lungo l’ala** *(per impostazione)*
+
+$$
+\tau = \frac{V_{Ed}}{b_w \cdot t_w} = \frac{103.2\,\mathrm{kN}}{550\,\mathrm{mm} \cdot 9\,\mathrm{mm}} = 20.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(55.4\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(20.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 66.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Tensione equivalente contro limite di snervamento**
+
+$$
+\sigma_{v,Ed} = 66.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{F,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{66.2\,\mathrm{N}/\mathrm{mm}^{2}} = 5.11 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -28040,6 +28571,114 @@ $$
 R_{Rd,b} = \frac{t \cdot \left(0.9 \cdot f_u \cdot H + \frac{f_y}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2}}
 $$
 
+### Saldature d’angolo
+
+**Per lunghezza, elastico: r dal centro, tutte le saldature ugualmente rigide** *(per impostazione)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Insieme, indipendentemente dalla direzione** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+q_{Ed} = \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}}
+$$
+
+### Bulloni
+
+**Per bullone, elastico: r dal centro, tutti i bulloni ugualmente rigidi** *(per impostazione)*
+
+$$
+\vec{Q}_i = \frac{\vec{F}}{n} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r}_i \qquad J = \sum \left(r_i^{2} \cdot 1 - \vec{r}_i \, \vec{r}_i^{\,T}\right)
+$$
+
+**Resistenza a trazione di un bullone** *(SIA 263:2013, tabella 16, (77))*
+
+$$
+F_{t,Rd} = 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
+$$
+
+**Recisione e trazione insieme** *(SIA 263:2013, 6.2.2.6, (78))*
+
+$$
+\eta = \sqrt{\left(\frac{F_{v,Ed}}{F_{v,Rd}}\right)^{2} + \left(\frac{F_{t,Ed}}{F_{t,Rd}}\right)^{2}}
+$$
+
+### Strappo e snervamento accanto alle giunzioni
+
+**La striscia senza i suoi fori** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+R_{1,Rd} = \frac{0.9 \cdot f_u \cdot \left(b_{eff,1} - n_1 \cdot d_0\right) \cdot t}{\gamma_{M2}}
+$$
+
+### Tagli dei pezzi
+
+**Tensione longitudinale, tutto insieme**
+
+$$
+\sigma = \frac{N_{Ed}}{A}
+$$
+
+**Tensione tangenziale, tutto insieme**
+
+$$
+\tau = 0
+$$
+
+### Instabilità flessionale delle lamiere
+
+**La massima compressione al suo bordo, come se tutta la lamiera ne fosse soggetta** *(per impostazione)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t}
+$$
+
+**Lunghezza di libera inflessione: un’estremità può spostarsi lateralmente** *(per impostazione)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei}
+$$
+
+**Tensione critica**
+
+$$
+\sigma_{cr} = \frac{\pi^{2} \cdot E_a \cdot \left(t\right)^{2}}{12 \cdot \left(L_K\right)^{2}}
+$$
+
+**La forza agisce accanto al lamiera e la inflette lateralmente**
+
+$$
+\sigma_{z} = \frac{6 \cdot M_{z,Ed}}{b_K \cdot \left(t\right)^{2}}
+$$
+
+**Compressione e flessione insieme, con ω = 1** *(SIA 263:2013, 5.1.10.2, (51); 5.1.10.4)*
+
+$$
+\eta = \frac{\sigma_{K,Ed}}{\sigma_{K,Rd}} + \frac{1}{1 - \frac{\sigma_{K,Ed}}{\sigma_{cr}}} \cdot \frac{\sigma_{z}}{f_{yd}}
+$$
+
+### Faccia dietro una lamiera
+
+**Lunghezza su cui l’anima porta** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_w = \ell + c_1 + c_2
+$$
+
+**Perpendicolarmente all’ala, all’estremità più caricata; un momento attorno allo spigolo inflette l’anima plasticamente** *(per impostazione)*
+
+$$
+\sigma = \frac{1}{b_w \cdot t_w} \cdot \left(N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{b_w}\right) + \frac{4 \cdot M_{s,Ed}}{b_w \cdot \left(t_w\right)^{2}}
+$$
+
+**Lungo l’ala** *(per impostazione)*
+
+$$
+\tau = \frac{V_{Ed}}{b_w \cdot t_w}
+$$
+
 ### Fondazione
 
 **Angolo di attrito interno, valore di dimensionamento** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -29876,12 +30515,6 @@ $$
 
 ### Pilastro con due travi
 
-**Dati del collegamento**
-
-$$
-
-$$
-
 **Che cosa agisce dove**
 
 | Combinazione | N in alto [kN] | N in basso [kN] | V in basso [kN] | M in basso [kNm] | Taglio massimo nell’anima [kN] |
@@ -29947,12 +30580,6 @@ $$
 
 ### Pilastro sopra il piede
 
-**Dati del collegamento**
-
-$$
-
-$$
-
 **Che cosa agisce dove**
 
 | Combinazione | N in alto [kN] | N in basso [kN] | V in basso [kN] | M in basso [kNm] | Taglio massimo nell’anima [kN] |
@@ -29988,6 +30615,24 @@ $$
 | Saldature d’angolo al piede | Con vento | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 375\,\mathrm{N}/\mathrm{mm}$ | $3.91$ |
 
 > **Nota:** Tirafondi a trazione – Con vento, Flessione della piastra di base – Con vento: Entrambe le ali premono: i tirafondi non ricevono trazione.
+
+### Due diagonali su una lamiera
+
+**Che cosa agisce dove**
+
+| Combinazione | $\text{All’appoggio}\ F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GZT | $81.9$ | $0.0$ | $103.2$ | $1.2$ | $32.3$ | $-1.0$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Saldature d’angolo | GZT | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $q_{Ed} = 251.2\,\mathrm{N}/\mathrm{mm}$ | $4.87$ |
+| Bulloni | GZT | $1 = 1$ | $\eta = 0.751$ | $1.33$ |
+| Rifollamento | GZT | $F_{b,Rd,1} = 151.3\,\mathrm{kN}$ | $F_{1,Ed} = 70.00\,\mathrm{kN}$ | $2.16$ |
+| Strappo e snervamento accanto alle giunzioni | GZT | $R_{1,Rd} = 208.3\,\mathrm{kN}$ | $F_{1,Ed} = 140.0\,\mathrm{kN}$ | $1.49$ |
+| Tagli dei pezzi | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 201.1\,\mathrm{N}/\mathrm{mm}^{2}$ | $1.68$ |
+| Instabilità flessionale delle lamiere | GZT | $1 = 1$ | $\eta = 0.350$ | $2.85$ |
+| Faccia dietro una lamiera | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 66.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $5.11$ |
 
 ### Fundament Stütze
 
@@ -31335,6 +31980,14 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Distanza libera dei tirafondi dalle barre nella fondazione | $s_A$ | $0$ | mm | Valore predefinito |
 | Spessore della piastra di base | $t$ | $30$ | mm | Valore predefinito |
 | Spessore del giunto di malta | $t_m$ | $30$ | mm | Valore predefinito |
+| Resistenza alla trazione del metallo d’apporto | $f_{uE}$ | $510$ | N/mm² | Valore predefinito |
+| Grado di conformità Faccia dietro una lamiera – GZT | $\alpha_{F,\text{GZT}}$ | $5.11$ |  | calcolato |
+| Grado di conformità Saldature d’angolo – GZT | $\alpha_{w,\text{GZT}}$ | $4.87$ |  | calcolato |
+| Grado di conformità Rifollamento – GZT | $\alpha_{Fb,\text{GZT}}$ | $2.16$ |  | calcolato |
+| Grado di conformità Strappo e snervamento accanto alle giunzioni – GZT | $\alpha_{R,\text{GZT}}$ | $1.49$ |  | calcolato |
+| Grado di conformità Tagli dei pezzi – GZT | $\alpha_{sig,\text{GZT}}$ | $1.68$ |  | calcolato |
+| Grado di conformità Bulloni – GZT | $\alpha_{Fvt,\text{GZT}}$ | $1.33$ |  | calcolato |
+| Grado di conformità Instabilità flessionale delle lamiere – GZT | $\alpha_{Kn,\text{GZT}}$ | $2.85$ |  | calcolato |
 | Spessore della saldatura d’angolo, su ogni lato della lamiera | $a$ | $6$ | mm | Valore predefinito |
 | Distanza dal bordo nella lamiera in alto e in basso | $e_1$ | $40$ | mm | Valore predefinito |
 | Distanza nella lamiera fino alla sua estremità | $e_2$ | $40$ | mm | Valore predefinito |

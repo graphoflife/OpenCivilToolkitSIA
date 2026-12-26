@@ -55,20 +55,21 @@ class Raumbild:
 
     koerper: List[Dict[str, Any]] = field(default_factory=list)
 
-    def _prisma(self, rolle: Rolle, grund: Sequence[Ort], weg: Ort) -> None:
+    def prisma(self, rolle: Rolle, grund: Sequence[Ort], weg: Ort) -> None:
+        """Eine Fläche, wo immer sie im Raum liegt, und wohin sie sich streckt."""
         self.koerper.append({"rolle": rolle.value, "grund": [list(p) for p in grund], "weg": list(weg)})
 
     def quer(self, rolle: Rolle, xz: Sequence[Punkt], y: Spanne) -> None:
         """Eine Fläche der Ansicht, quer durch das Bild."""
-        self._prisma(rolle, [(x, y[0], z) for x, z in xz], (0.0, y[1] - y[0], 0.0))
+        self.prisma(rolle, [(x, y[0], z) for x, z in xz], (0.0, y[1] - y[0], 0.0))
 
     def laengs(self, rolle: Rolle, yz: Sequence[Punkt], x: Spanne) -> None:
         """Ein Querschnitt, längs x."""
-        self._prisma(rolle, [(x[0], y, z) for y, z in yz], (x[1] - x[0], 0.0, 0.0))
+        self.prisma(rolle, [(x[0], y, z) for y, z in yz], (x[1] - x[0], 0.0, 0.0))
 
     def hoch(self, rolle: Rolle, xy: Sequence[Punkt], z: Spanne) -> None:
         """Ein Grundriss, in die Höhe."""
-        self._prisma(rolle, [(x, y, z[0]) for x, y in xy], (0.0, 0.0, z[1] - z[0]))
+        self.prisma(rolle, [(x, y, z[0]) for x, y in xy], (0.0, 0.0, z[1] - z[0]))
 
     def quader(self, rolle: Rolle, x: Spanne, y: Spanne, z: Spanne) -> None:
         self.hoch(rolle, rechteck(x, y), z)
@@ -99,7 +100,7 @@ class Raumbild:
 
     def naht(self, ecke: Ort, laengs: Ort, erster: Ort, zweiter: Ort) -> None:
         """Eine Kehlnaht: von ``ecke`` aus ihre zwei Schenkel, und wohin sie läuft."""
-        self._prisma(Rolle.NAHT, [ecke, (ecke[0] + erster[0], ecke[1] + erster[1], ecke[2] + erster[2]),
+        self.prisma(Rolle.NAHT, [ecke, (ecke[0] + erster[0], ecke[1] + erster[1], ecke[2] + erster[2]),
                                   (ecke[0] + zweiter[0], ecke[1] + zweiter[1], ecke[2] + zweiter[2])], laengs)
 
     def als_liste(self) -> List[Dict[str, Any]]:

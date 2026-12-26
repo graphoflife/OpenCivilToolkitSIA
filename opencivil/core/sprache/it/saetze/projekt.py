@@ -3057,4 +3057,60 @@ SAETZE: Dict[str, str] = {
             "le forze vengono [Knoten:dal] in acciaio e [Balkensystem:dal] – deselezionarne uno, "
             "altrimenti contano doppio"),
     "«{name}» ist kein Stahlknoten": "«{name}» non è [Knoten:un] in acciaio",
+    "Abstand vom Ende": "Distanza dall’estremità",
+    "Abstand x": "Distanza x",
+    "Blech auf dem Flansch": "[Blech:Sg] [Flansch:sul]",
+    "Drehung im Grundriss": "Orientamento visto dall’alto",
+    "Drehung um die eigene Achse": "Orientamento attorno al proprio [Achse:sg]",
+    "Fahne": "[Fahnenblech:Sg]",
+    "Fahne am Rechteckrohr": "[Fahnenblech:Sg] su [Profil:un] cavo rettangolare",
+    "Fahne am Steg": "[Fahnenblech:Sg] [Steg:sul]",
+    "Freier Knoten": "[Knoten:Sg] libero",
+    "Fuge {n} verbindet ein Teil mit sich selbst":
+        "La giunzione {n} collega un pezzo con sé stesso",
+    "Gehalten": "Tenuto",
+    "Kräfte der Kombinationen": "Forze delle combinazioni",
+    "Lage x": "Posizione x",
+    "Lage y": "Posizione y",
+    "Lage z": "Posizione z",
+    "Lasche": "[Lasche:Sg]",
+    "Lasche längs geschweisst": "[Lasche:Sg] saldato per il lungo",
+    "Neben der Achse": "Accanto [Achse:al]",
+    "Obere Strebe": "Diagonale superiore",
+    "Schrauben nebeneinander": "[Schraube:Pl] affiancati",
+    "Schräger Träger an der Stütze": "[Träger:Sg] inclinata [Stütze:sul]",
+    "Strebe mit zwei Wegen": "Diagonale con due percorsi",
+    "Strebe ohne Fuge": "Diagonale senza giunzione",
+    "Strebe zu nah am Rand": "Diagonale troppo vicina [Rand:al]",
+    "Teil {n}": "Pezzo {n}",
+    "Torsion M_x": "[Torsion:Sg] M_x",
+    "Träger rundum geschweisst": "[Träger:Sg] saldata tutt’intorno",
+    "Untere Strebe": "Diagonale inferiore",
+    "Zwei Streben an einem Blech": "Due diagonali su una [Blech:sg]",
+    "am gehaltenen Ende wirkt eine Kraft – sie ginge nirgends durch den Knoten":
+        "all’estremità tenuta agisce una forza – non attraverserebbe in nessun punto [Knoten:il]",
+    "bei Fuge {n} ist noch nicht gewählt, welche zwei Teile sie verbindet":
+        "per la giunzione {n} non è ancora scelto quali due pezzi collega",
+    "bei Kraft {n} ist noch keine Kombination gewählt, die es gibt":
+        "per la forza {n} non è ancora scelta una combinazione esistente",
+    "bei Kraft {n} ist noch nicht gewählt, an welchem Teil sie wirkt":
+        "per la forza {n} non è ancora scelto su quale pezzo agisce",
+    "die Kraft an «{teil}» gilt {weg:.0f} mm vor seinem Ende, und es ist nur {l:.0f} mm lang":
+        (
+            "la forza su «{teil}» vale {weg:.0f} mm prima della sua estremità, e il pezzo è lungo "
+            "solo {l:.0f} mm"),
+    "noch kein Teil": "ancora nessun pezzo",
+    "noch nicht gewählt, an welchem Ende V, N und M der Kombinationen wirken":
+        "non è ancora scelto a quale estremità agiscono V, N e M delle combinazioni",
+    "zwei Teile haben dieselbe Kennung": "due pezzi hanno lo stesso identificativo",
+    (
+        "{profil} geht an diesem Knoten nicht: es braucht ebene Wände, ein I-Profil oder ein "
+        "Rechteckrohr"):
+        (
+            "{profil} non va per questo [Knoten:sg]: servono facce piane, [Profil:un] a I o cavo "
+            "rettangolare"),
+    "Blech unter Druck auf dem Flansch": "[Blech:Sg] compressa [Flansch:sul]",
+    "Teil|knoten": "Pezzo",
+    "Fahne über dem Träger": "[Fahnenblech:Sg] sopra [Träger:il]",
+    "Pfosten": "Montante",
 }

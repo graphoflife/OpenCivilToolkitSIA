@@ -3089,4 +3089,59 @@ SAETZE: Dict[str, str] = {
             "les forces viennent [Knoten:du] en acier et [Balkensystem:du] – désélectionner l’un "
             "des deux, sinon elles comptent double"),
     "«{name}» ist kein Stahlknoten": "« {name} » n’est pas [Knoten:un] en acier",
+    "Abstand vom Ende": "Distance à l’extrémité",
+    "Abstand x": "Distance x",
+    "Blech auf dem Flansch": "[Blech:Sg] sur [Flansch:le]",
+    "Drehung im Grundriss": "Orientation en plan",
+    "Drehung um die eigene Achse": "Orientation autour de son [Achse:sg]",
+    "Fahne": "[Fahnenblech:Sg]",
+    "Fahne am Rechteckrohr": "[Fahnenblech:Sg] sur [Profil:un] creux rectangulaire",
+    "Fahne am Steg": "[Fahnenblech:Sg] sur [Steg:le]",
+    "Freier Knoten": "[Knoten:Sg] libre",
+    "Fuge {n} verbindet ein Teil mit sich selbst": "La liaison {n} relie une pièce à elle-même",
+    "Gehalten": "Tenu",
+    "Kräfte der Kombinationen": "Forces des combinaisons",
+    "Lage x": "Position x",
+    "Lage y": "Position y",
+    "Lage z": "Position z",
+    "Lasche": "[Lasche:Sg]",
+    "Lasche längs geschweisst": "[Lasche:Sg] soudé en long",
+    "Neben der Achse": "À côté de [Achse:le]",
+    "Obere Strebe": "Diagonale supérieure",
+    "Schrauben nebeneinander": "[Schraube:Pl] côte à côte",
+    "Schräger Träger an der Stütze": "[Träger:Sg] inclinée sur [Stütze:le]",
+    "Strebe mit zwei Wegen": "Diagonale à deux chemins",
+    "Strebe ohne Fuge": "Diagonale sans liaison",
+    "Strebe zu nah am Rand": "Diagonale trop près [Rand:du]",
+    "Teil {n}": "Pièce {n}",
+    "Torsion M_x": "[Torsion:Sg] M_x",
+    "Träger rundum geschweisst": "[Träger:Sg] soudée tout autour",
+    "Untere Strebe": "Diagonale inférieure",
+    "Zwei Streben an einem Blech": "Deux diagonales sur une [Blech:sg]",
+    "am gehaltenen Ende wirkt eine Kraft – sie ginge nirgends durch den Knoten":
+        "une force agit à l’extrémité tenue – elle ne traverserait nulle part [Knoten:le]",
+    "bei Fuge {n} ist noch nicht gewählt, welche zwei Teile sie verbindet":
+        "pour la liaison {n}, les deux pièces qu’elle relie ne sont pas encore choisies",
+    "bei Kraft {n} ist noch keine Kombination gewählt, die es gibt":
+        "pour la force {n}, aucune combinaison existante n’est encore choisie",
+    "bei Kraft {n} ist noch nicht gewählt, an welchem Teil sie wirkt":
+        "pour la force {n}, la pièce sur laquelle elle agit n’est pas encore choisie",
+    "die Kraft an «{teil}» gilt {weg:.0f} mm vor seinem Ende, und es ist nur {l:.0f} mm lang":
+        (
+            "la force sur « {teil} » vaut {weg:.0f} mm avant son extrémité, et la pièce n’a que "
+            "{l:.0f} mm de long"),
+    "noch kein Teil": "pas encore de pièce",
+    "noch nicht gewählt, an welchem Ende V, N und M der Kombinationen wirken":
+        "l’extrémité où agissent V, N et M des combinaisons n’est pas encore choisie",
+    "zwei Teile haben dieselbe Kennung": "deux pièces ont le même identifiant",
+    (
+        "{profil} geht an diesem Knoten nicht: es braucht ebene Wände, ein I-Profil oder ein "
+        "Rechteckrohr"):
+        (
+            "{profil} ne va pas ici : il faut des faces planes, [Profil:un] en I ou creux "
+            "rectangulaire"),
+    "Blech unter Druck auf dem Flansch": "[Blech:Sg] comprimée sur [Flansch:le]",
+    "Teil|knoten": "Pièce",
+    "Fahne über dem Träger": "[Fahnenblech:Sg] au-dessus [Träger:du]",
+    "Pfosten": "Montant",
 }

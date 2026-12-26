@@ -65,6 +65,10 @@ class Artteil(Beschreibung):
         """Was am ganzen Eintrag nur für diese Art gilt -- ohne eigene Regel nichts."""
         return iter(())
 
+    def fehlt(self, eintrag: "VerbindungEintrag") -> str:
+        """Was an ihr noch nicht gewählt ist, ein Satzteil -- leer, wo nichts fehlt."""
+        return ""
+
     vom_knoten = None
     """Der Stahlknoten, dessen Kräfte sie nimmt -- nur an einem Stützenfuss ein Teil."""
 

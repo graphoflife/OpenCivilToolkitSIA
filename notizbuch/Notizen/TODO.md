@@ -259,12 +259,11 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       Ankerplatte und der Köcher. Es bleibt 10, Rohrknoten und Seltenes. Zum Stützenfuss gehören
       später noch Rohre als Stütze und als Knagge.
 
-- [ ] **Komplexere Stahlknoten, ohne finite Elemente** (Benutzer, 2026-12-25: «Mache
-      alles, was ohne FEM möglich ist»). Die erste Stufe steht: mehrere Anschlüsse an
-      einer Stütze, dazu das geschlitzte Rohr am Knotenblech und wie die Bleche
-      die Stütze örtlich beanspruchen. Der Stützenfuss nimmt, was unter dem Knoten bleibt. Es fehlt der freie
-      Baukasten aus Stäben, Blechen, Schnitten, Nähten und Schrauben. Nachgewiesen wird nur, wo der Weg der Kraft
-      eindeutig ist; sonst steht «nicht geprüft».
+- [ ] **Am freien Knoten könnte noch dazu** (die Stahlknoten ohne finite Elemente
+      stehen seit 2026-12-26, vom Benutzer gewünscht am 2026-12-25): Winkel und runde
+      Rohre als Stab, Bleche mit schrägen Ecken oder Ausschnitten, Schrauben durch drei
+      Teile, eine Prüfung, ob sich Teile durchdringen. Zwei Wege der Kraft bräuchten
+      Steifigkeiten, also finite Elemente: erst auf Wunsch.
 
 - [ ] **Normen, die nur der Benutzer beschaffen kann:** SIA 265:2021 (auch
       für die heutigen Holzwerte), SN EN 1993-1-8 (biegesteife

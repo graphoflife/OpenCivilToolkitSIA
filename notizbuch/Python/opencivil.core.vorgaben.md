@@ -1,5 +1,5 @@
 ---
-erzeugt: 0e492231e04e
+erzeugt: 546b55294688
 art: modul
 tags: [modul]
 ---
@@ -228,6 +228,7 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.feuchte]]
+- [[opencivil.verbindungen.arten.freierknoten]]
 - [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.genagelt]]

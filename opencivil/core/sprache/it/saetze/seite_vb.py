@@ -261,4 +261,86 @@ SAETZE: Dict[str, str] = {
     "Aus dem Stahl­knoten": "[Knoten:Dal] in acciaio",
     "Kombinationen aus dem Stahlknoten": "Combinazioni [Knoten:dal] in acciaio",
     "kein Stahlknoten": "[Knoten:nessun] in acciaio",
+    "An welchem Ende": "A quale estremità",
+    "Das Ende, an dem sie wirken": "L’estremità dove agiscono",
+    "Das Ende, das alle Kräfte aufnimmt": "L’estremità che riceve tutte le forze",
+    "Das Teil, an dem es anliegt": "Il pezzo che tocca",
+    "Das Teil, an dessen Kanten geschweisst wird": "Il pezzo saldato lungo i suoi [Kante:pl]",
+    "Das Teil, in dessen Mass die Schrauben sitzen":
+        "Il pezzo su cui si misura la posizione dei [Schraube:pl]",
+    "Der Baustahl aller Bleche dieses Knotens":
+        "L’acciaio di tutte le [Blech:pl] di questo [Knoten:sg]",
+    "Der Baustahl aller Stäbe dieses Knotens":
+        "L’acciaio di tutte le [Stab:pl] di questo [Knoten:sg]",
+    "Die Dicke der Kehlnähte": "Lo spessore dei [Kehlnaht:pl]",
+    "Die Dicke des Blechs": "Lo spessore [Blech:del]",
+    "Fuge löschen": "Elimina la giunzione",
+    "Fuge {n}": "Giunzione {n}",
+    "Fugen": "Giunzioni",
+    "Gebohrt": "Forato",
+    "Halt und Kräfte": "Tenuta e forze",
+    "Ihr Abstand längs": "La loro distanza per il lungo",
+    "Ihr Abstand quer": "La loro distanza di traverso",
+    "In welcher Kombination sie wirkt": "In quale combinazione agisce",
+    "Kraft löschen": "Elimina la forza",
+    "Kraft {n}": "Forza {n}",
+    "Moment dazu, mit Zug unten positiv": "[Moment:Sg] relativo, positivo con trazione in basso",
+    "Moment quer dazu": "[Moment:Sg] perpendicolare",
+    "Moment, das das Teil verdreht": "[Moment:Sg] che torce il pezzo",
+    "Noch kein Teil: zuerst die Stütze oder den Träger, dann, was daran hängt.":
+        "Ancora nessun pezzo: prima [Stütze:il] o [Träger:il], poi ciò che vi si attacca.",
+    "Noch keine Fuge: je zwei Teile, die sich berühren, mit Nähten oder Schrauben verbinden.":
+        (
+            "Ancora nessuna giunzione: collegare a due a due i pezzi che si toccano con [Naht:pl] "
+            "o [Schraube:pl]."),
+    "Nähte und Schrauben": "[Naht:Pl] e [Schraube:pl]",
+    "Quer zu seiner Achse, ungedreht senkrecht":
+        "Perpendicolare al suo [Achse:sg], verticale se non è girato",
+    "Querkraft in der Höhe des Querschnitts, nach unten positiv":
+        "[Querkraft:Sg] nell’altezza [Querschnitt:del], positiva verso il basso",
+    "Querkraft quer dazu": "[Querkraft:Sg] perpendicolare",
+    "Setzt eine Stütze, ein Blech und einen schrägen Träger ein":
+        "Inserisce [Stütze:un], [Blech:un] e [Träger:un] inclinata",
+    "So weit vor dem Ende gelten die Kräfte, etwa bis zum Gelenk":
+        "Le forze valgono a questa distanza prima dell’estremità, per esempio fino [Gelenk:al]",
+    "Stahl der Bleche": "Acciaio delle [Blech:pl]",
+    "Stahl der Stäbe": "Acciaio delle [Stab:pl]",
+    "Stäbe und Bleche": "[Stab:Pl] e [Blech:pl]",
+    "Teil fehlt": "Manca il pezzo",
+    "Teil löschen": "Elimina il pezzo",
+    "Um die eigene Achse gedreht": "Girato attorno al proprio [Achse:sg]",
+    "V, N und M der Kombinationen": "V, N e M delle combinazioni",
+    "Vom Anfang bis zum Ende seiner Achse": "Dall’inizio alla fine del suo [Achse:sg]",
+    "Vom Anfang des ersten Teils bis zur Mitte der Schrauben":
+        "Dall’inizio del primo pezzo al centro dei [Schraube:pl]",
+    "Was an einem anderen Ende wirkt": "Ciò che agisce a un’altra estremità",
+    "Wie dieses Teil heisst": "Come si chiama questo pezzo",
+    "Wie steil es steigt: 0° liegt es, 90° steht es":
+        "Quanto sale: a 0° è coricato, a 90° è in piedi",
+    "Wie viele Schrauben längs hintereinander stehen":
+        "Quanti [Schraube:pl] si susseguono per il lungo",
+    "Wie weit die Mitte der Schrauben neben der Achse liegt":
+        "Di quanto il centro dei [Schraube:pl] è accanto [Achse:al]",
+    "Wo diese Kraft angreift": "Dove agisce questa forza",
+    "Wo er gehalten ist und was an ihm wirkt": "Dove è tenuto e che cosa agisce su di esso",
+    "Wo seine Achse anfängt, nach oben": "Dove comincia il suo [Achse:sg], verso l’alto",
+    "Wo seine Achse anfängt, nach rechts": "Dove comincia il suo [Achse:sg], verso destra",
+    "Wo seine Achse anfängt, vom Betrachter weg":
+        "Dove comincia il suo [Achse:sg], lontano dall’osservatore",
+    "Wodurch die Schrauben im ersten Teil gehen":
+        "Che cosa attraversano [Schraube:i] nel primo pezzo",
+    "Wohin es im Grundriss zeigt: 0° nach rechts, 90° vom Betrachter weg":
+        "Dove punta visto dall’alto: 0° verso destra, 90° lontano dall’osservatore",
+    "Womit die zwei Teile zusammenhalten": "Che cosa tiene insieme i due pezzi",
+    "Woraus dieses Teil ist": "Di che cosa è fatto questo pezzo",
+    "hängt an": "è attaccato a",
+    "nichts gehalten": "niente di tenuto",
+    "noch keine Fuge": "ancora nessuna giunzione",
+    "{n} {n:Fuge|Fugen}": "{n} {n:giunzione|giunzioni}",
+    "{n} {n:Teil|Teile}": "{n} {n:pezzo|pezzi}",
+    "{n} {n:Teil|Teile}, {m} {m:Fuge|Fugen}": "{n} {n:pezzo|pezzi}, {m} {m:giunzione|giunzioni}",
+    "{teil} hält": "{teil} tiene",
+    "– noch kein Teil –": "– ancora nessun pezzo –",
+    "Mit einem Beispiel beginnen": "Comincia con [Beispiel:un]",
+    "Teile|knoten": "Pezzi",
 }

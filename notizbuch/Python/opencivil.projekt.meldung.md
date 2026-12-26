@@ -1,5 +1,5 @@
 ---
-erzeugt: b070096febe5
+erzeugt: f381a27a0990
 art: modul
 tags: [modul]
 ---
@@ -324,6 +324,7 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.projekt.uebergang_boden]]
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_frei]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_stahl]]
 - [[opencivil.web.dienst]]

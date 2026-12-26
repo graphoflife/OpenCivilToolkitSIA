@@ -1,5 +1,5 @@
 ---
-erzeugt: 3b7b062e5ef4
+erzeugt: e25c89169fca
 art: modul
 tags: [modul]
 ---
@@ -222,6 +222,14 @@ def eta(self) -> float
 ```
 
 Die Ausnützung: an ihr misst sich, welcher Schnitt massgebend ist.
+
+### als_querschnitt
+
+```python
+def als_querschnitt(profil: Profil, stoff: object) -> Stahlquerschnitt
+```
+
+Ein Profil allein als Querschnitt, in mm.
 
 ### Stuetze
 
@@ -575,6 +583,7 @@ Das grösste Moment um die starke Achse, ausserhalb der Schubfelder.
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.frei.teile]]
 - [[opencivil.verbindungen.fusskraefte]]
 - [[opencivil.verbindungen.nachweise_einleitung]]
 - [[opencivil.verbindungen.nachweise_stahlknoten]]

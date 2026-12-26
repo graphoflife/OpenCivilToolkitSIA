@@ -1,5 +1,5 @@
 ---
-erzeugt: 359bcf55c100
+erzeugt: ee3d9da3c251
 art: modul
 tags: [modul]
 ---
@@ -46,6 +46,14 @@ class Raumbild
 Die Körper einer Verbindung.
 
 - `koerper: List[Dict[str, Any]] = field(default_factory=list)`
+
+#### Raumbild.prisma
+
+```python
+def prisma(self, rolle: Rolle, grund: Sequence[Ort], weg: Ort) -> None
+```
+
+Eine Fläche, wo immer sie im Raum liegt, und wohin sie sich streckt.
 
 #### Raumbild.quer
 
@@ -150,6 +158,8 @@ Dasselbe, gekippt: was längs x lag, steht.
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.formteil_bild]]
+- [[opencivil.verbindungen.arten.freierknoten]]
+- [[opencivil.verbindungen.arten.freierknoten_bild]]
 - [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.arten.fuge_bild]]
 - [[opencivil.verbindungen.arten.gekreuzt]]

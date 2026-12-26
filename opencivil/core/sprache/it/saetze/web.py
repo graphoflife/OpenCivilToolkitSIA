@@ -707,4 +707,6 @@ SAETZE: Dict[str, str] = {
         (
             "La linea a tratto e punto è [Systemlinie:il]. All’inizio [Rohr:del], [Knotenblech:il]"
             " porta sulla larghezza {b}."),
+    "Am meisten geht in «{name}» durch eine Fuge: {F}.":
+        "In «{name}» la forza più grande in una giunzione è {F}.",
 }

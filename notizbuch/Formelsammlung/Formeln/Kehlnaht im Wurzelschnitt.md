@@ -1,5 +1,5 @@
 ---
-erzeugt: 1a0de91a6c79
+erzeugt: 8d0a830c1c53
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 6.3.2.2, (87)"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $a$ | Dicke der Kehlnaht, auf jeder Seite des Blechs | mm | Vorgabe |
+| $a$ | Dicke der Kehlnaht, auf jeder Seite des Blechs | mm | Vorgabe, Zwischenwert |
 | $f_{uE}$ | Zugfestigkeit des Schweissguts | N/mm² | Vorgabe |
 | $\gamma_{M2}$ | Widerstandsbeiwert für Verbindungsmittel und Nettoquerschnitt | – | Vorgabe |
 
@@ -40,6 +40,7 @@ $$
 - [[Kehlnaht am Flansch]]
 - [[Kehlnaht am Steg]]
 - [[Nähte am Rohr]]
+- [[Kehlnähte]]
 - [[Nähte der Rippen]]
 - [[Naht der Stegbleche]]
 

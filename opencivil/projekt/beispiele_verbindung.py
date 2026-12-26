@@ -10,8 +10,12 @@ Stützmauern (:mod:`opencivil.projekt.beispiele_stuetzmauer`).
 
 from __future__ import annotations
 
+from typing import Any, Dict, List
+
 from opencivil.core.sprache import T
 from opencivil.projekt.projekt import Projekt
+from opencivil.projekt.verbindung import VerbindungEintrag
+from opencivil.projekt.verbindung_frei import startknoten
 
 
 def verbindungen(p: Projekt) -> None:
@@ -37,7 +41,8 @@ def verbindungen(p: Projekt) -> None:
     Träger auf Beton (:func:`_stahlauflager`), die Konsolen (:func:`_konsolen`), die
     ausgeklinkten Auflager (:func:`_betonauflager`), die Ankerplatten (:func:`_ankerplatten`), die
     Köcher (:func:`_koecher`), die Stahlknoten (:func:`_stahlknoten`), die geschlitzten Rohre
-    (:func:`_rohre`) und der Fuss unter einem Stahlknoten (:func:`_fuss_mit_streben`).
+    (:func:`_rohre`), der Fuss unter einem Stahlknoten (:func:`_fuss_mit_streben`) und die
+    freien Knoten (:func:`_freie_knoten`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -100,6 +105,7 @@ def verbindungen(p: Projekt) -> None:
     _stahlknoten(p)
     _rohre(p)
     _fuss_mit_streben(p)
+    _freie_knoten(p)
 
 
 def _stirnplatten(p: Projekt) -> None:
@@ -823,3 +829,87 @@ def _fuss_mit_streben(p: Projekt) -> None:
     offen.kombination(T("Mit Wind"), V=0.0, N=-300.0)
     p.verbindung(T("Fuss unter einem leeren Knoten"), art="einspannung", einspannung={
         "vom_knoten": {**unter, "knoten": offen.kennung}}).kombination(T("Mit Wind"), N=-300.0, V=10.0, M=10.0)
+
+
+def _freie_knoten(p: Projekt) -> None:
+    """
+    Der Knoten, mit dem man anfängt: ein schräger Träger an seinem Blech, unter Druck offen, weil eine einzelne
+    Reihe Schrauben kein Moment um sich trägt. Eine Fahne an einem Rechteckrohr und eine am Steg, mit Kräften
+    in allen Richtungen und mit dem Gelenk an der Naht. Eine Lasche, längs aufgeschweisst, und ein Blech auf dem
+    Flansch, mit acht Schrauben. Ein Blech, das gegen den Steg eines Trägers drückt. Eine Fahne, durch die
+    die Kraft von Rand zu Rand geht, die Schrauben neben der Mitte.
+    Ein rundum geschweisster Träger. Zwei Wege: offen. Einer, dem eine Fuge fehlt, und einer mit Schrauben zu
+    nah am Rand.
+    """
+    def knoten(name: str, teile: List[Dict[str, Any]], fugen: List[Dict[str, Any]], last: Dict[str, Any],
+               **mehr: Any) -> VerbindungEintrag:
+        nummern = [{"kennung": f"T{i}", **x} for i, x in enumerate(teile, 1)]
+        return p.verbindung(name, art="freierknoten", freierknoten={
+            "teile": nummern, "fugen": fugen, "gehalten": {"teil": "T1"}, "last": last, **mehr})
+
+    def stuetze(profil: str = "HEB 200", **mehr: Any) -> Dict[str, Any]:
+        return {"name": T("Stütze"), "profil": profil, "l": 1000.0, "z": -500.0, "neigung": 90.0, **mehr}
+
+    schraeg = p.verbindung(T("Schräger Träger an der Stütze"), art="freierknoten",
+                           freierknoten=startknoten().als_dict())
+    schraeg.kombination(T("Volle Last"), V=60.0, N=20.0)
+    schraeg.kombination(T("Mit Wind"), V=40.0, N=-15.0)
+
+    def fahne(**mehr: Any) -> Dict[str, Any]:
+        return {"name": T("Fahne"), "art": "blech", "b": 200.0, "t": 10.0, "l": 120.0, "x": 100.0, **mehr}
+
+    ende = {"teil": "T2", "ende": "ende"}
+    am_rohr = knoten(T("Fahne am Rechteckrohr"), [stuetze("RRW 200 x 200 x 10"), fahne()], [{"teil": "T2", "an": "T1"}],
+                     ende, kraefte=[{"kombination": T("Mit Wind"), **ende, "V_y": 1.0, "M_z": 0.1, "M_x": 0.1}])
+    am_rohr.kombination(T("Volle Last"), V=15.0, N=8.0)
+    am_rohr.kombination(T("Mit Wind"), V=10.0, N=-8.0)
+    am_steg = knoten(T("Fahne am Steg"), [stuetze(), fahne(x=0.0, y=4.5, drehung=90.0, l=140.0)],
+                     [{"teil": "T2", "an": "T1", "a": 4.0}], {**ende, "weg": 140.0})
+    am_steg.kombination(T("Volle Last"), V=60.0)
+
+    laschen = knoten(T("Lasche längs geschweisst"), [
+        stuetze("IPE 400"), {"name": T("Knotenblech"), "art": "blech", "b": 250.0, "t": 12.0, "l": 250.0, "x": 200.0},
+        {"name": T("Lasche"), "art": "blech", "b": 80.0, "t": 10.0, "l": 350.0, "x": 300.0, "y": 11.0}],
+        [{"teil": "T2", "an": "T1"}, {"teil": "T3", "an": "T2", "a": 4.0, "oben": True, "unten": True}],
+        {"teil": "T3", "ende": "ende"})
+    laschen.kombination(T("Volle Last"), V=0.0, N=110.0)
+    laschen.kombination(T("Mit Wind"), V=0.0, N=-25.0)
+
+    am_flansch = knoten(T("Blech auf dem Flansch"), [
+        stuetze(), {"name": T("Lasche"), "art": "blech", "b": 360.0, "t": 8.0, "l": 500.0, "x": 104.0, "z": 200.0,
+                    "neigung": 90.0, "drehung": 0.0, "rolle": 90.0}],
+        [{"art": "schrauben", "teil": "T2", "an": "T1", "x": 137.5, "groesse": "M12",
+          "reihen": 4, "spalten": 2, "p_1": 75.0, "p_2": 100.0}],
+        ende)
+    am_flansch.kombination(T("Volle Last"), V=0.0, N=150.0)
+
+    drueckt = knoten(T("Blech unter Druck auf dem Flansch"), [stuetze("IPE 400"), fahne(x=200.0)],
+                     [{"teil": "T2", "an": "T1"}], ende)
+    drueckt.kombination(T("Volle Last"), V=0.0, N=-150.0)
+
+    rundum = knoten(T("Träger rundum geschweisst"), [stuetze(), {"name": T("Träger"), "profil": "IPE 240", "x": 100.0}],
+                    [{"teil": "T2", "an": "T1"}], ende)
+    rundum.kombination(T("Volle Last"), V=40.0, M=-10.0)
+
+    auf = knoten(T("Fahne über dem Träger"), [
+        {"name": T("Träger"), "profil": "HEA 200", "l": 600.0},
+        {"name": T("Fahne"), "art": "blech", "b": 240.0, "t": 15.0, "l": 160.0, "x": 220.0, "z": 215.0},
+        {"name": T("Pfosten"), "art": "blech", "b": 180.0, "t": 15.0, "l": 400.0, "x": 300.0, "y": 15.0, "z": 215.0,
+         "neigung": 90.0}],
+        [{"teil": "T2", "an": "T1", "anfang": False, "unten": True},
+         {"art": "schrauben", "teil": "T3", "an": "T2", "x": 60.0, "neben": 15.0, "spalten": 2}],
+        {"teil": "T3", "ende": "ende"})
+    auf.kombination(T("Volle Last"), V=0.0, N=-20.0)
+    auf.kombination(T("Mit Wind"), V=0.0, N=60.0)
+
+    strebe = {"name": T("Strebe"), "art": "blech", "b": 80.0, "t": 10.0, "l": 300.0, "x": 160.0, "y": 11.0}
+    blech = {"name": T("Knotenblech"), "art": "blech", "b": 250.0, "t": 12.0, "l": 250.0, "x": 100.0}
+    geschraubt = {"art": "schrauben", "teil": "T3", "an": "T2", "x": 70.0}
+    am_ende = {"teil": "T3", "ende": "ende"}
+    doppelt = knoten(T("Strebe mit zwei Wegen"), [stuetze(), blech, strebe],
+                     [{"teil": "T2", "an": "T1"}, geschraubt, {"teil": "T3", "an": "T2", "a": 4.0}], am_ende)
+    doppelt.kombination(T("Volle Last"), V=0.0, N=60.0)
+    knoten(T("Strebe ohne Fuge"), [stuetze(), blech, strebe], [{"teil": "T2", "an": "T1"}], am_ende).kombination(
+        T("Volle Last"), V=0.0, N=60.0)
+    knoten(T("Strebe zu nah am Rand"), [stuetze(), blech, strebe],
+           [{"teil": "T2", "an": "T1"}, {**geschraubt, "x": 40.0}], am_ende).kombination(T("Volle Last"), V=0.0, N=60.0)

@@ -1,5 +1,5 @@
 ---
-erzeugt: ca2baf027694
+erzeugt: 9d9d9b7778f2
 art: modul
 tags: [modul]
 ---
@@ -92,6 +92,7 @@ die Hilfe.
 - [[opencivil.projekt]]
 - [[opencivil.projekt.artteil]]
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_frei]]
 - [[opencivil.stahlprofile.formen]]
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.stahlprofile.winkel]]
@@ -105,6 +106,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.freierknoten]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
@@ -132,6 +134,8 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.frei.fugen]]
+- [[opencivil.verbindungen.frei.teile]]
 - [[opencivil.verbindungen.fuge]]
 - [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.hilfe]]

@@ -467,6 +467,8 @@ class Baukasten:
         ``art="rahmenknoten"`` derselbe biegesteif an eine Stütze geschweisst,
         mit ``art="stahlknoten"`` mehrere solche Anschlüsse an einer Stütze
         (``stahlknoten={"anschluesse": [{"verbindung": rahmen.kennung, "seite": "rechts"}]}``),
+        mit ``art="freierknoten"`` Stäbe und Bleche, die man selbst hinlegt und mit
+        Nähten und Schrauben verbindet (``freierknoten={"teile": [...], "fugen": [...]}``),
         mit ``art="rohranschluss"`` ein geschlitztes Rohr an einem Knotenblech,
         mit ``art="traegerstoss"`` zwei Stücke von ``traeger``, mit Laschen gestossen,
         mit ``art="stuetzenstoss"`` zwei einer Stütze, auf Wunsch durch Kontakt,

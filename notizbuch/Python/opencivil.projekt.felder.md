@@ -1,5 +1,5 @@
 ---
-erzeugt: a7d8deed22d5
+erzeugt: b68e3c5746f6
 art: modul
 tags: [modul]
 ---
@@ -329,6 +329,7 @@ Was fuer ein Feld es ist: `optional`, `liste`, `zuordnung`,
 - [[opencivil.projekt.stuetzmauer]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.projekt.verbindung_beton]]
+- [[opencivil.projekt.verbindung_frei]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.projekt.verbindung_holz_beton]]

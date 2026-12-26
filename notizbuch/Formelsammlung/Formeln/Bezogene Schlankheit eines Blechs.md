@@ -1,5 +1,5 @@
 ---
-erzeugt: 646d54322252
+erzeugt: 694fbb83cffc
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.5.1.3, (7)"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $L_K$ | – | mm | Zwischenwert, [[Knicklänge eines Knotenblechs]] |
+| $L_K$ | – | mm | Zwischenwert, [[Knicklänge eines Blechs am freien Knoten]], [[Knicklänge eines Knotenblechs]] |
 | $t_{L}$ | – | mm | Zwischenwert |
 | $f_y$ | Streckgrenze | N/mm² | Vorgabe |
 | $E_a$ | Elastizitätsmodul des Baustahls | N/mm² | Vorgabe |
@@ -37,6 +37,7 @@ $$
 ## Themen
 
 - [[Druck in den Laschen]]
+- [[Knicken der Bleche]]
 - [[Knicken des Knotenblechs]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

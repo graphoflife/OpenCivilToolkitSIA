@@ -1,6 +1,6 @@
 # Voll
 
-3963 Berechnungen ausgeführt, 4938 Werte bestimmt.
+4032 Berechnungen ausgeführt, 5022 Werte bestimmt.
 
 ## Herleitung
 
@@ -83919,6 +83919,4707 @@ $$
 \alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{413\,\mathrm{N}/\mathrm{mm}} = 3.56 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+### Freier Knoten: Schräger Träger an der Stütze
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+**Die Teile: x nach rechts, y vom Betrachter weg, z nach oben**
+
+| Teil | Woraus | $x, y, z\ [\mathrm{mm}]$ | $\ell\ [\mathrm{mm}]$ | Zeigt nach x, y, z |
+| :--- | :--- | ---: | ---: | ---: |
+| Stütze | HEB 200 | $0, 0, -500$ | $1000$ | $0.00, 0.00, 1.00$ |
+| Blech | Blech 220 × 15 mm | $100, 0, 0$ | $150$ | $1.00, 0.00, 0.00$ |
+| Träger | IPE 240 | $135, 11, 0$ | $500$ | $0.98, 0.00, 0.17$ |
+
+**Was sie verbindet, und ob das Gleichgewicht allein die Kraft darin sagt**
+
+| Fuge | Womit | Eindeutig |
+| :--- | :--- | :--- |
+| Blech an Stütze | Kehlnaht 5 mm, zusammen 440 mm lang | ja |
+| Träger an Blech | 3 Schrauben M20 8.8 | ja |
+
+**Was an den Enden wirkt, in den Achsen des Teils, x ab seinem Anfang**
+
+| Kombination | Teil | $x\ [\mathrm{mm}]$ | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | Träger | $60$ | $20.0$ | $0.0$ | $60.0$ | $0.0$ | $0.0$ | $0.0$ |
+| Mit Wind | Träger | $60$ | $-15.0$ | $0.0$ | $40.0$ | $0.0$ | $0.0$ | $0.0$ |
+
+> **Annahme:** Was durch einen Schnitt geht, sagt das Gleichgewicht der losen Seite: jede Fuge greift an ihren Teilen in einem Punkt an, in ihrer Mitte.
+
+> **Annahme:** Zieht eine Kraft an zwei Blechen, die flach aufeinander liegen, richten sie sich auf: ihr Versatz biegt sie dann nicht quer. Drückt sie, zählt er ganz. Ein eigenes Moment zählt immer.
+
+#### Nicht geprüft
+
+Ob sich Teile durchdringen, und ob man die Schrauben anziehen und die Nähte schweissen kann.
+
+Das Knicken und Kippen der Stäbe: hier zählen nur ihre Querschnitte am Knoten.
+
+Das Kippen hoher, schlanker Bleche unter Biegung.
+
+Wie ungleich eine Kraft in einem Teil steht, das nur an seinen Rändern geschweisst ist.
+
+Wie sehr sich der Knoten verformt und dreht.
+
+Ermüdung, Erdbeben und Brand.
+
+### Kehlnähte
+
+#### Kehlnähte – Volle Last
+
+##### Blech an Stütze
+
+**Was die Fuge überträgt, in ihrer Mitte x = 100, y = 0, z = 0 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $30.1$ | $0.0$ | $-55.6$ | $-0.59$ | $5.55$ | $0.00$ |
+
+Ohne das Moment aus dem Versatz der Bleche: sie werden gezogen und richten sich auf.
+
+**Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Länge aller Nähte dieser Fuge**
+
+$$
+\ell = 440\,\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = 8, z = 110 mm**
+
+$$
+q_x = 412.2\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = 8, z = 110 mm**
+
+$$
+q_y = 36\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = 8, z = 110 mm**
+
+$$
+q_z = -128.9\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Zusammen, unabhängig von der Richtung** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(412.2\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(36\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(-128.9\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 433.4\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft gegen Widerstand der Naht**
+
+$$
+q_{Ed} = 433.4\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{w,\text{Volle Last}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{433.4\,\mathrm{N}/\mathrm{mm}} = 2.82 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Kehlnähte – Mit Wind
+
+##### Blech an Stütze
+
+**Was die Fuge überträgt, in ihrer Mitte x = 100, y = 0, z = 0 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $-7.8$ | $0.0$ | $-42.0$ | $-0.45$ | $3.87$ | $0.08$ |
+
+**Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Länge aller Nähte dieser Fuge**
+
+$$
+\ell = 440\,\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = 8, z = -110 mm**
+
+$$
+q_x = -282.8\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = 8, z = -110 mm**
+
+$$
+q_y = -27.2\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = 8, z = -110 mm**
+
+$$
+q_z = -97.3\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Zusammen, unabhängig von der Richtung** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(-282.8\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(-27.2\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(-97.3\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 300.3\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft gegen Widerstand der Naht**
+
+$$
+q_{Ed} = 300.3\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{w,\text{Mit Wind}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{300.3\,\mathrm{N}/\mathrm{mm}} = 4.08 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Schrauben
+
+#### Schrauben – Volle Last
+
+##### Träger an Blech
+
+**Was die Fuge überträgt, in ihrer Mitte x = 194, y = 8, z = 10 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $30.1$ | $0.0$ | $-55.6$ | $-0.18$ | $0.00$ | $-0.03$ |
+
+Ohne das Moment aus dem Versatz der Bleche: sie werden gezogen und richten sich auf.
+
+**Je Schraube, elastisch: r ab der Mitte, alle Schrauben gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{Q}_i = \frac{\vec{F}}{n} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r}_i \qquad J = \sum \left(r_i^{2} \cdot 1 - \vec{r}_i \, \vec{r}_i^{\,T}\right)
+$$
+
+**Quer zur Achse der am stärksten belasteten Schraube: x = 184, y = 8, z = 70 mm**
+
+$$
+F_{v,Ed} = 21.08\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**In ihrer Achse**
+
+$$
+F_{t,Ed} = 1.55\,\mathrm{kN}
+$$
+
+**Zugwiderstand einer Schraube** *(SIA 263:2013, Tabelle 16, (77))*
+
+$$
+F_{t,Rd} = 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.9 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 141.1\,\mathrm{kN}
+$$
+
+**Abscheren und Zug zusammen** *(SIA 263:2013, 6.2.2.6, (78))*
+
+$$
+\eta = \sqrt{\left(\frac{F_{v,Ed}}{F_{v,Rd}}\right)^{2} + \left(\frac{F_{t,Ed}}{F_{t,Rd}}\right)^{2}} = \sqrt{\left(\frac{21.08\,\mathrm{kN}}{94.1\,\mathrm{kN}}\right)^{2} + \left(\frac{1.55\,\mathrm{kN}}{141.1\,\mathrm{kN}}\right)^{2}} = 0.224
+$$
+
+**Abscheren und Zug zusammen**
+
+$$
+\eta = 0.224 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fvt,\text{Volle Last}} = \frac{1}{\eta} = \frac{1}{0.224} = 4.46 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Schrauben – Mit Wind
+
+> **Hinweis:** «Träger an Blech»: die Schrauben stehen in einer einzigen Linie und tragen um sie kein Moment. Eine zweite Reihe setzen.
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Lochleibung
+
+#### Lochleibung – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Träger an Blech: Träger | $0.22$ |
+| Träger an Blech: Blech | $0.09$ |
+
+##### Träger an Blech: Träger
+
+**Was die Schraube bei x = 184, y = 8, z = 70 mm auf den Rand des Lochs drückt**
+
+$$
+F_{1,Ed} = 6.67\,\mathrm{kN}
+$$
+
+**In der Längsrichtung des Schraubenbilds** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,1} &= 0.85 \cdot \frac{e_{1,1}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 6.2\,\mathrm{mm} \\
+  &= 117.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Was die Schraube bei x = 184, y = 8, z = 70 mm auf den Rand des Lochs drückt**
+
+$$
+F_{2,Ed} = 20\,\mathrm{kN}
+$$
+
+**Quer dazu** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,2} &= 0.85 \cdot \frac{p_{1,2} - d_0 / 2}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 6.2\,\mathrm{mm} \\
+  &= 95.8\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Beide Richtungen zusammen, quadratisch** *(nach Vorgabe)*
+
+$$
+\eta = \sqrt{\left(\frac{F_{1,Ed}}{F_{b,Rd,1}}\right)^{2} + \left(\frac{F_{2,Ed}}{F_{b,Rd,2}}\right)^{2}} = \sqrt{\left(\frac{6.67\,\mathrm{kN}}{117.3\,\mathrm{kN}}\right)^{2} + \left(\frac{20\,\mathrm{kN}}{95.8\,\mathrm{kN}}\right)^{2}} = 0.216
+$$
+
+**Lochleibung gegen ihren Widerstand**
+
+$$
+\eta = 0.216 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Volle Last}} = \frac{1}{\eta} = \frac{1}{0.216} = 4.62 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Lochleibung – Mit Wind
+
+> **Hinweis:** «Träger an Blech»: die Schrauben stehen in einer einzigen Linie und tragen um sie kein Moment. Eine zweite Reihe setzen.
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Riss und Fliessen neben den Fugen
+
+#### Riss und Fliessen neben den Fugen – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Träger an Blech: Träger | $0.32$ |
+| Träger an Blech: Blech | $0.13$ |
+
+##### Träger an Blech: Träger
+
+**Was die Fuge in dieser Richtung auf die Wand gibt**
+
+$$
+F_{1,Ed} = 20\,\mathrm{kN}
+$$
+
+**Streifen um die Schrauben: neben den äussersten je 1.5 · d\_0, höchstens bis zum Rand** *(nach Vorgabe)*
+
+$$
+b_{eff,1} = 186\,\mathrm{mm}
+$$
+
+**Der Streifen ohne seine Löcher** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+\begin{aligned}
+  R_{1,Rd} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot \left(b_{eff,1} - n_1 \cdot d_0\right) \cdot t}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(186\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 6.2\,\mathrm{mm}}{1.25} \\
+  &= 273.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Was die Fuge in dieser Richtung auf die Wand gibt**
+
+$$
+F_{2,Ed} = 60\,\mathrm{kN}
+$$
+
+**Streifen, auf den sich die Kraft unter 30° ausbreitet: 0 mm breit am Anfang, über 120 mm, höchstens so breit wie die Wand** *(nach Vorgabe)*
+
+$$
+b_{eff,2} = 129.3\,\mathrm{mm}
+$$
+
+**Der Streifen ohne seine Löcher** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+\begin{aligned}
+  R_{2,Rd} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot \left(b_{eff,2} - n_2 \cdot d_0\right) \cdot t}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(129.3\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 6.2\,\mathrm{mm}}{1.25} \\
+  &= 244.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Beide zusammen, linear** *(nach Vorgabe)*
+
+$$
+\eta = \frac{F_{1,Ed}}{R_{1,Rd}} + \frac{F_{2,Ed}}{R_{2,Rd}} = \frac{20\,\mathrm{kN}}{273.2\,\mathrm{kN}} + \frac{60\,\mathrm{kN}}{244.2\,\mathrm{kN}} = 0.319
+$$
+
+**Kraft gegen Widerstand der Wand**
+
+$$
+\eta = 0.319 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{R,\text{Volle Last}} = \frac{1}{\eta} = \frac{1}{0.319} = 3.14 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Riss und Fliessen neben den Fugen – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Träger an Blech: Träger | $0.22$ |
+| Träger an Blech: Blech | $0.09$ |
+
+##### Träger an Blech: Träger
+
+**Was die Fuge in dieser Richtung auf die Wand gibt**
+
+$$
+F_{1,Ed} = 15\,\mathrm{kN}
+$$
+
+**Streifen um die Schrauben: neben den äussersten je 1.5 · d\_0, höchstens bis zum Rand** *(nach Vorgabe)*
+
+$$
+b_{eff,1} = 186\,\mathrm{mm}
+$$
+
+**Der Streifen ohne seine Löcher** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+\begin{aligned}
+  R_{1,Rd} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot \left(b_{eff,1} - n_1 \cdot d_0\right) \cdot t}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(186\,\mathrm{mm} - 3 \cdot 22\,\mathrm{mm}\right) \cdot 6.2\,\mathrm{mm}}{1.25} \\
+  &= 273.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Was die Fuge in dieser Richtung auf die Wand gibt**
+
+$$
+F_{2,Ed} = 40\,\mathrm{kN}
+$$
+
+**Streifen, auf den sich die Kraft unter 30° ausbreitet: 0 mm breit am Anfang, über 120 mm, höchstens so breit wie die Wand** *(nach Vorgabe)*
+
+$$
+b_{eff,2} = 129.3\,\mathrm{mm}
+$$
+
+**Der Streifen ohne seine Löcher** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+\begin{aligned}
+  R_{2,Rd} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot \left(b_{eff,2} - n_2 \cdot d_0\right) \cdot t}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(129.3\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 6.2\,\mathrm{mm}}{1.25} \\
+  &= 244.2\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Beide zusammen, linear** *(nach Vorgabe)*
+
+$$
+\eta = \frac{F_{1,Ed}}{R_{1,Rd}} + \frac{F_{2,Ed}}{R_{2,Rd}} = \frac{15\,\mathrm{kN}}{273.2\,\mathrm{kN}} + \frac{40\,\mathrm{kN}}{244.2\,\mathrm{kN}} = 0.219
+$$
+
+**Kraft gegen Widerstand der Wand**
+
+$$
+\eta = 0.219 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{R,\text{Mit Wind}} = \frac{1}{\eta} = \frac{1}{0.219} = 4.57 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Schnitte der Teile
+
+#### Schnitte der Teile – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Blech, 0 mm vom Anfang | $0.31$ |
+| Blech, 84 mm vom Anfang, ohne die Löcher | $0.31$ |
+| Träger, 500 mm vom Anfang | $0.30$ |
+| Blech, 94 mm vom Anfang, ohne die Löcher | $0.30$ |
+| Blech, 94 mm vom Anfang | $0.27$ |
+| Stütze, 0 mm vom Anfang | $0.20$ |
+| Träger, 60 mm vom Anfang, ohne die Löcher | $0.18$ |
+| Träger, 60 mm vom Anfang | $0.16$ |
+| Stütze, 500 mm vom Anfang | $0.14$ |
+
+##### Blech, 0 mm vom Anfang
+
+**Normalkraft**
+
+$$
+N_{Ed} = 30.1\,\mathrm{kN}
+$$
+
+**Querkraft längs des Stegs oder Blechs**
+
+$$
+V_{z,Ed} = 55.6\,\mathrm{kN}
+$$
+
+**Moment, das den Teil verdreht**
+
+$$
+T_{Ed} = 0.59\,\mathrm{kNm}
+$$
+
+**Moment, das den Steg oder das Blech in seiner Ebene biegt**
+
+$$
+M_{y,Ed} = 5.547\,\mathrm{kNm}
+$$
+
+**Querschnittsfläche**
+
+$$
+A = 3300\,\mathrm{mm}^{2}
+$$
+
+**Schubfläche des Stegs oder Blechs**
+
+$$
+A_{v,z} = 3300\,\mathrm{mm}^{2}
+$$
+
+**Widerstand gegen Verdrehen: Moment durch Schubspannung**
+
+$$
+W_T = 16.5\,\mathrm{cm}^{3}
+$$
+
+**Elastisches Widerstandsmoment, in der Ebene des Stegs oder Blechs**
+
+$$
+W_{el,y} = 121\,\mathrm{cm}^{3}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{N_{Ed}}{A} + \frac{M_{y,Ed}}{W_{el,y}} = \frac{30.1\,\mathrm{kN}}{3300\,\mathrm{mm}^{2}} + \frac{5.547\,\mathrm{kNm}}{121\,\mathrm{cm}^{3}} = 55\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = \sqrt{\left(\frac{V_{z,Ed}}{A_{v,z}}\right)^{2}} + \frac{T_{Ed}}{W_T} = \sqrt{\left(\frac{55.6\,\mathrm{kN}}{3300\,\mathrm{mm}^{2}}\right)^{2}} + \frac{0.59\,\mathrm{kNm}}{16.5\,\mathrm{cm}^{3}} = 52.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(55\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(52.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 106.4\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 106.4\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{106.4\,\mathrm{N}/\mathrm{mm}^{2}} = 3.18 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Schnitte der Teile – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Blech, 0 mm vom Anfang | $0.24$ |
+| Blech, 84 mm vom Anfang, ohne die Löcher | $0.23$ |
+| Blech, 94 mm vom Anfang, ohne die Löcher | $0.23$ |
+| Blech, 94 mm vom Anfang | $0.21$ |
+| Träger, 500 mm vom Anfang | $0.20$ |
+| Träger, 60 mm vom Anfang, ohne die Löcher | $0.12$ |
+| Träger, 60 mm vom Anfang | $0.11$ |
+| Stütze, 500 mm vom Anfang | $0.07$ |
+| Stütze, 0 mm vom Anfang | $0.05$ |
+
+##### Blech, 0 mm vom Anfang
+
+**Normalkraft**
+
+$$
+N_{Ed} = 7.8\,\mathrm{kN}
+$$
+
+**Querkraft längs des Stegs oder Blechs**
+
+$$
+V_{z,Ed} = 42\,\mathrm{kN}
+$$
+
+**Moment, das den Teil verdreht**
+
+$$
+T_{Ed} = 0.445\,\mathrm{kNm}
+$$
+
+**Moment, das den Steg oder das Blech in seiner Ebene biegt**
+
+$$
+M_{y,Ed} = 3.87\,\mathrm{kNm}
+$$
+
+**Moment, das ihn quer dazu biegt**
+
+$$
+M_{z,Ed} = 0.083\,\mathrm{kNm}
+$$
+
+**Querschnittsfläche**
+
+$$
+A = 3300\,\mathrm{mm}^{2}
+$$
+
+**Schubfläche des Stegs oder Blechs**
+
+$$
+A_{v,z} = 3300\,\mathrm{mm}^{2}
+$$
+
+**Widerstand gegen Verdrehen: Moment durch Schubspannung**
+
+$$
+W_T = 16.5\,\mathrm{cm}^{3}
+$$
+
+**Elastisches Widerstandsmoment, in der Ebene des Stegs oder Blechs**
+
+$$
+W_{el,y} = 121\,\mathrm{cm}^{3}
+$$
+
+**Elastisches Widerstandsmoment, quer dazu**
+
+$$
+W_{el,z} = 8.25\,\mathrm{cm}^{3}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{N_{Ed}}{A} + \frac{M_{y,Ed}}{W_{el,y}} + \frac{M_{z,Ed}}{W_{el,z}} = \frac{7.8\,\mathrm{kN}}{3300\,\mathrm{mm}^{2}} + \frac{3.87\,\mathrm{kNm}}{121\,\mathrm{cm}^{3}} + \frac{0.083\,\mathrm{kNm}}{8.25\,\mathrm{cm}^{3}} = 44.4\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = \sqrt{\left(\frac{V_{z,Ed}}{A_{v,z}}\right)^{2}} + \frac{T_{Ed}}{W_T} = \sqrt{\left(\frac{42\,\mathrm{kN}}{3300\,\mathrm{mm}^{2}}\right)^{2}} + \frac{0.445\,\mathrm{kNm}}{16.5\,\mathrm{cm}^{3}} = 39.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(44.4\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(39.7\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 81.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 81.9\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Mit Wind}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{81.9\,\mathrm{N}/\mathrm{mm}^{2}} = 4.13 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Knicken der Bleche
+
+#### Knicken der Bleche – Volle Last
+
+##### Blech, zwischen 0 und 94 mm
+
+**Der grösste Druck an seinem Rand, als stünde das ganze Blech unter ihm** *(nach Vorgabe)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t} = \frac{6 \cdot 5.547\,\mathrm{kNm}}{15\,\mathrm{mm} \cdot \left(220\,\mathrm{mm}\right)^{2}} - \frac{30.1\,\mathrm{kN}}{220\,\mathrm{mm} \cdot 15\,\mathrm{mm}} = 36.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Von der Stelle, die es hält, so weit der Druck reicht, mit den gedrückten Blechen, die in seiner Ebene anschliessen**
+
+$$
+\ell_{frei} = 94.1\,\mathrm{mm}
+$$
+
+**Knicklänge: das eine Ende kann quer ausweichen** *(nach Vorgabe)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei} = 1.2 \cdot 94.1\,\mathrm{mm} = 112.9\,\mathrm{mm}
+$$
+
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{K} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 112.9\,\mathrm{mm}}{\pi \cdot 15\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.341
+$$
+
+**Abminderung nach der Knickspannungskurve c** *(SIA 263:2013, 4.5.1.4, (8); Tabelle 8)*
+
+$$
+\chi_{K} = 0.928
+$$
+
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{K,Rd} = \chi_{K} \cdot f_{yd,\text{S355}} = 0.928 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 313.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druckspannung gegen Knickspannung**
+
+$$
+\sigma_{K,Ed} = 36.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{K,Rd} = 313.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Kn,\text{Volle Last}} = \frac{\sigma_{K,Rd}}{\sigma_{K,Ed}} = \frac{313.7\,\mathrm{N}/\mathrm{mm}^{2}}{36.7\,\mathrm{N}/\mathrm{mm}^{2}} = 8.55 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Knicken der Bleche – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Blech, zwischen 0 und 94 mm | $0.14$ |
+| Träger an Blech: der Streifen in «Blech» | $0.05$ |
+
+##### Blech, zwischen 0 und 94 mm
+
+**Der grösste Druck an seinem Rand, als stünde das ganze Blech unter ihm** *(nach Vorgabe)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t} = \frac{6 \cdot 3.87\,\mathrm{kNm}}{15\,\mathrm{mm} \cdot \left(220\,\mathrm{mm}\right)^{2}} - \frac{-7.8\,\mathrm{kN}}{220\,\mathrm{mm} \cdot 15\,\mathrm{mm}} = 34.4\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Von der Stelle, die es hält, so weit der Druck reicht, mit den gedrückten Blechen, die in seiner Ebene anschliessen**
+
+$$
+\ell_{frei} = 94.1\,\mathrm{mm}
+$$
+
+**Knicklänge: das eine Ende kann quer ausweichen** *(nach Vorgabe)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei} = 1.2 \cdot 94.1\,\mathrm{mm} = 112.9\,\mathrm{mm}
+$$
+
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{K} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 112.9\,\mathrm{mm}}{\pi \cdot 15\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.341
+$$
+
+**Abminderung nach der Knickspannungskurve c** *(SIA 263:2013, 4.5.1.4, (8); Tabelle 8)*
+
+$$
+\chi_{K} = 0.928
+$$
+
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{K,Rd} = \chi_{K} \cdot f_{yd,\text{S355}} = 0.928 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 313.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Kritische Spannung**
+
+$$
+\sigma_{cr} = \frac{\pi^{2} \cdot E_{a,\text{S355}} \cdot \left(t\right)^{2}}{12 \cdot \left(L_K\right)^{2}} = \frac{\pi^{2} \cdot 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(15\,\mathrm{mm}\right)^{2}}{12 \cdot \left(112.9\,\mathrm{mm}\right)^{2}} = 3048.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Die Kraft greift neben der Ebene des Blechs an und biegt es quer**
+
+$$
+\sigma_{z} = \frac{6 \cdot M_{z,Ed}}{b_K \cdot \left(t\right)^{2}} = \frac{6 \cdot 0.083\,\mathrm{kNm}}{220\,\mathrm{mm} \cdot \left(15\,\mathrm{mm}\right)^{2}} = 10.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druck und Biegung zusammen, mit ω = 1** *(SIA 263:2013, 5.1.10.2, (51); 5.1.10.4)*
+
+$$
+\begin{aligned}
+  \eta &= \frac{\sigma_{K,Ed}}{\sigma_{K,Rd}} + \frac{1}{1 - \frac{\sigma_{K,Ed}}{\sigma_{cr}}} \cdot \frac{\sigma_{z}}{f_{yd,\text{S355}}} \\
+  &= \frac{34.4\,\mathrm{N}/\mathrm{mm}^{2}}{313.7\,\mathrm{N}/\mathrm{mm}^{2}} + \frac{1}{1 - \frac{34.4\,\mathrm{N}/\mathrm{mm}^{2}}{3048.5\,\mathrm{N}/\mathrm{mm}^{2}}} \cdot \frac{10.1\,\mathrm{N}/\mathrm{mm}^{2}}{338\,\mathrm{N}/\mathrm{mm}^{2}} \\
+  &= 0.14
+\end{aligned}
+$$
+
+**Druck und Biegung zusammen**
+
+$$
+\eta = 0.14 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Kn,\text{Mit Wind}} = \frac{1}{\eta} = \frac{1}{0.14} = 7.16 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Wand hinter einem Blech
+
+#### Wand hinter einem Blech – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Blech an Stütze, Fliessen des Stegs | $0.14$ |
+| Blech an Stütze, Ausweichen des Stegs | $0.05$ |
+
+##### Blech an Stütze, Fliessen des Stegs
+
+**So weit trägt der Steg über das Blech hinaus mit: 5 · t\_f, höchstens bis zum Ende des Stabs** *(SIA 263:2013, 4.6.2.1, Figur 10)*
+
+$$
+c_1 = 75\,\mathrm{mm}
+$$
+
+**So weit trägt der Steg über das Blech hinaus mit: 5 · t\_f, höchstens bis zum Ende des Stabs** *(SIA 263:2013, 4.6.2.1, Figur 10)*
+
+$$
+c_2 = 75\,\mathrm{mm}
+$$
+
+**Länge, auf der der Steg trägt** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_w = \ell + c_1 + c_2 = 220\,\mathrm{mm} + 75\,\mathrm{mm} + 75\,\mathrm{mm} = 370\,\mathrm{mm}
+$$
+
+**Quer zur Wand**
+
+$$
+N_{Ed} = 30.1\,\mathrm{kN}
+$$
+
+**Moment, das am einen Ende des Blechs zieht und am andern drückt**
+
+$$
+M_{\ell,Ed} = 5.547\,\mathrm{kNm}
+$$
+
+**Moment um die Kante des Blechs, ohne das aus dem Versatz gezogener Bleche**
+
+$$
+M_{s,Ed} = 0\,\mathrm{kNm}
+$$
+
+**Quer zum Flansch, am stärker belasteten Ende; ein Moment um die Kante biegt den Steg plastisch** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_w \cdot t_w} \cdot \left(N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{b_w}\right) + \frac{4 \cdot M_{s,Ed}}{b_w \cdot \left(t_w\right)^{2}} \\
+  &= \frac{1}{370\,\mathrm{mm} \cdot 9\,\mathrm{mm}} \cdot \left(30.1\,\mathrm{kN} + \frac{6 \cdot 5.547\,\mathrm{kNm}}{370\,\mathrm{mm}}\right) + \frac{4 \cdot 0\,\mathrm{kNm}}{370\,\mathrm{mm} \cdot \left(9\,\mathrm{mm}\right)^{2}} \\
+  &= 36.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**In der Ebene der Wand**
+
+$$
+V_{Ed} = 55.6\,\mathrm{kN}
+$$
+
+**Längs zum Flansch** *(nach Vorgabe)*
+
+$$
+\tau = \frac{V_{Ed}}{b_w \cdot t_w} = \frac{55.6\,\mathrm{kN}}{370\,\mathrm{mm} \cdot 9\,\mathrm{mm}} = 16.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(36.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(16.7\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 46.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 46.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{F,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{46.2\,\mathrm{N}/\mathrm{mm}^{2}} = 7.31 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Wand hinter einem Blech – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Blech an Stütze, Fliessen des Stegs | $0.12$ |
+| Blech an Stütze, Ausweichen des Stegs | $0.06$ |
+
+##### Blech an Stütze, Fliessen des Stegs
+
+**So weit trägt der Steg über das Blech hinaus mit: 5 · t\_f, höchstens bis zum Ende des Stabs** *(SIA 263:2013, 4.6.2.1, Figur 10)*
+
+$$
+c_1 = 75\,\mathrm{mm}
+$$
+
+**So weit trägt der Steg über das Blech hinaus mit: 5 · t\_f, höchstens bis zum Ende des Stabs** *(SIA 263:2013, 4.6.2.1, Figur 10)*
+
+$$
+c_2 = 75\,\mathrm{mm}
+$$
+
+**Länge, auf der der Steg trägt** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_w = \ell + c_1 + c_2 = 220\,\mathrm{mm} + 75\,\mathrm{mm} + 75\,\mathrm{mm} = 370\,\mathrm{mm}
+$$
+
+**Quer zur Wand**
+
+$$
+N_{Ed} = 7.8\,\mathrm{kN}
+$$
+
+**Moment, das am einen Ende des Blechs zieht und am andern drückt**
+
+$$
+M_{\ell,Ed} = 3.87\,\mathrm{kNm}
+$$
+
+**Moment um die Kante des Blechs, ohne das aus dem Versatz gezogener Bleche**
+
+$$
+M_{s,Ed} = 0.083\,\mathrm{kNm}
+$$
+
+**Quer zum Flansch, am stärker belasteten Ende; ein Moment um die Kante biegt den Steg plastisch** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_w \cdot t_w} \cdot \left(N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{b_w}\right) + \frac{4 \cdot M_{s,Ed}}{b_w \cdot \left(t_w\right)^{2}} \\
+  &= \frac{1}{370\,\mathrm{mm} \cdot 9\,\mathrm{mm}} \cdot \left(7.8\,\mathrm{kN} + \frac{6 \cdot 3.87\,\mathrm{kNm}}{370\,\mathrm{mm}}\right) + \frac{4 \cdot 0.083\,\mathrm{kNm}}{370\,\mathrm{mm} \cdot \left(9\,\mathrm{mm}\right)^{2}} \\
+  &= 32.3\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**In der Ebene der Wand**
+
+$$
+V_{Ed} = 42\,\mathrm{kN}
+$$
+
+**Längs zum Flansch** *(nach Vorgabe)*
+
+$$
+\tau = \frac{V_{Ed}}{b_w \cdot t_w} = \frac{42\,\mathrm{kN}}{370\,\mathrm{mm} \cdot 9\,\mathrm{mm}} = 12.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(32.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(12.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 39\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 39\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{F,\text{Mit Wind}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{39\,\mathrm{N}/\mathrm{mm}^{2}} = 8.68 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Freier Knoten: Fahne am Rechteckrohr
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+**Die Teile: x nach rechts, y vom Betrachter weg, z nach oben**
+
+| Teil | Woraus | $x, y, z\ [\mathrm{mm}]$ | $\ell\ [\mathrm{mm}]$ | Zeigt nach x, y, z |
+| :--- | :--- | ---: | ---: | ---: |
+| Stütze | RRW 200 x 200 x 10 | $0, 0, -500$ | $1000$ | $0.00, 0.00, 1.00$ |
+| Fahne | Blech 200 × 10 mm | $100, 0, 0$ | $120$ | $1.00, 0.00, 0.00$ |
+
+**Was sie verbindet, und ob das Gleichgewicht allein die Kraft darin sagt**
+
+| Fuge | Womit | Eindeutig |
+| :--- | :--- | :--- |
+| Fahne an Stütze | Kehlnaht 5 mm, zusammen 400 mm lang | ja |
+
+**Was an den Enden wirkt, in den Achsen des Teils, x ab seinem Anfang**
+
+| Kombination | Teil | $x\ [\mathrm{mm}]$ | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | Fahne | $120$ | $8.0$ | $0.0$ | $15.0$ | $0.0$ | $0.0$ | $0.0$ |
+| Mit Wind | Fahne | $120$ | $-8.0$ | $0.0$ | $10.0$ | $0.0$ | $0.0$ | $0.0$ |
+| Mit Wind | Fahne | $120$ | $0.0$ | $1.0$ | $0.0$ | $0.1$ | $0.0$ | $0.1$ |
+
+> **Annahme:** Was durch einen Schnitt geht, sagt das Gleichgewicht der losen Seite: jede Fuge greift an ihren Teilen in einem Punkt an, in ihrer Mitte.
+
+> **Annahme:** Zieht eine Kraft an zwei Blechen, die flach aufeinander liegen, richten sie sich auf: ihr Versatz biegt sie dann nicht quer. Drückt sie, zählt er ganz. Ein eigenes Moment zählt immer.
+
+#### Nicht geprüft
+
+Ob sich Teile durchdringen, und ob man die Schrauben anziehen und die Nähte schweissen kann.
+
+Das Knicken und Kippen der Stäbe: hier zählen nur ihre Querschnitte am Knoten.
+
+Das Kippen hoher, schlanker Bleche unter Biegung.
+
+Wie ungleich eine Kraft in einem Teil steht, das nur an seinen Rändern geschweisst ist.
+
+Wie sehr sich der Knoten verformt und dreht.
+
+Ermüdung, Erdbeben und Brand.
+
+### Kehlnähte
+
+#### Kehlnähte – Volle Last
+
+##### Fahne an Stütze
+
+**Was die Fuge überträgt, in ihrer Mitte x = 100, y = 0, z = 0 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $8.0$ | $0.0$ | $-15.0$ | $0.00$ | $1.80$ | $0.00$ |
+
+**Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Länge aller Nähte dieser Fuge**
+
+$$
+\ell = 400\,\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = 5, z = 100 mm**
+
+$$
+q_x = 155\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = 5, z = 100 mm**
+
+$$
+q_y = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = 5, z = 100 mm**
+
+$$
+q_z = -37.5\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Zusammen, unabhängig von der Richtung** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(155\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(0\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(-37.5\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 159.5\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft gegen Widerstand der Naht**
+
+$$
+q_{Ed} = 159.5\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{w,\text{Volle Last}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{159.5\,\mathrm{N}/\mathrm{mm}} = 7.68 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Kehlnähte – Mit Wind
+
+##### Fahne an Stütze
+
+**Was die Fuge überträgt, in ihrer Mitte x = 100, y = 0, z = 0 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $-8.0$ | $1.0$ | $-10.0$ | $0.10$ | $1.20$ | $0.22$ |
+
+**Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Länge aller Nähte dieser Fuge**
+
+$$
+\ell = 400\,\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = 5, z = -100 mm**
+
+$$
+q_x = -220\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = 5, z = -100 mm**
+
+$$
+q_y = 9.9\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = 5, z = -100 mm**
+
+$$
+q_z = -24.6\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Zusammen, unabhängig von der Richtung** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(-220\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(9.9\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(-24.6\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 221.6\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft gegen Widerstand der Naht**
+
+$$
+q_{Ed} = 221.6\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{w,\text{Mit Wind}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{221.6\,\mathrm{N}/\mathrm{mm}} = 5.52 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Riss und Fliessen neben den Fugen
+
+#### Riss und Fliessen neben den Fugen – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+#### Riss und Fliessen neben den Fugen – Mit Wind
+
+Keine Einwirkung → kein Nachweis.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Schnitte der Teile
+
+#### Schnitte der Teile – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Fahne, 0 mm vom Anfang | $0.10$ |
+| Stütze, 0 mm vom Anfang | $0.06$ |
+| Fahne, 120 mm vom Anfang | $0.04$ |
+| Stütze, 500 mm vom Anfang | $0.03$ |
+
+##### Fahne, 0 mm vom Anfang
+
+**Normalkraft**
+
+$$
+N_{Ed} = 8\,\mathrm{kN}
+$$
+
+**Querkraft längs des Stegs oder Blechs**
+
+$$
+V_{z,Ed} = 15\,\mathrm{kN}
+$$
+
+**Moment, das den Steg oder das Blech in seiner Ebene biegt**
+
+$$
+M_{y,Ed} = 1.8\,\mathrm{kNm}
+$$
+
+**Querschnittsfläche**
+
+$$
+A = 2000\,\mathrm{mm}^{2}
+$$
+
+**Schubfläche des Stegs oder Blechs**
+
+$$
+A_{v,z} = 2000\,\mathrm{mm}^{2}
+$$
+
+**Elastisches Widerstandsmoment, in der Ebene des Stegs oder Blechs**
+
+$$
+W_{el,y} = 66.67\,\mathrm{cm}^{3}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{N_{Ed}}{A} + \frac{M_{y,Ed}}{W_{el,y}} = \frac{8\,\mathrm{kN}}{2000\,\mathrm{mm}^{2}} + \frac{1.8\,\mathrm{kNm}}{66.67\,\mathrm{cm}^{3}} = 31\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = \sqrt{\left(\frac{V_{z,Ed}}{A_{v,z}}\right)^{2}} = \sqrt{\left(\frac{15\,\mathrm{kN}}{2000\,\mathrm{mm}^{2}}\right)^{2}} = 7.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(31\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(7.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 33.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 33.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{33.6\,\mathrm{N}/\mathrm{mm}^{2}} = 10.06 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Schnitte der Teile – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Fahne, 0 mm vom Anfang | $0.28$ |
+| Fahne, 120 mm vom Anfang | $0.14$ |
+| Stütze, 500 mm vom Anfang | $0.02$ |
+| Stütze, 0 mm vom Anfang | $0.02$ |
+
+##### Fahne, 0 mm vom Anfang
+
+**Normalkraft**
+
+$$
+N_{Ed} = 8\,\mathrm{kN}
+$$
+
+**Querkraft quer zum Steg oder Blech**
+
+$$
+V_{y,Ed} = 1\,\mathrm{kN}
+$$
+
+**Querkraft längs des Stegs oder Blechs**
+
+$$
+V_{z,Ed} = 10\,\mathrm{kN}
+$$
+
+**Moment, das den Teil verdreht**
+
+$$
+T_{Ed} = 0.1\,\mathrm{kNm}
+$$
+
+**Moment, das den Steg oder das Blech in seiner Ebene biegt**
+
+$$
+M_{y,Ed} = 1.2\,\mathrm{kNm}
+$$
+
+**Moment, das ihn quer dazu biegt**
+
+$$
+M_{z,Ed} = 0.22\,\mathrm{kNm}
+$$
+
+**Querschnittsfläche**
+
+$$
+A = 2000\,\mathrm{mm}^{2}
+$$
+
+**Schubfläche quer zum Steg oder Blech**
+
+$$
+A_{v,y} = 2000\,\mathrm{mm}^{2}
+$$
+
+**Schubfläche des Stegs oder Blechs**
+
+$$
+A_{v,z} = 2000\,\mathrm{mm}^{2}
+$$
+
+**Widerstand gegen Verdrehen: Moment durch Schubspannung**
+
+$$
+W_T = 6.67\,\mathrm{cm}^{3}
+$$
+
+**Elastisches Widerstandsmoment, in der Ebene des Stegs oder Blechs**
+
+$$
+W_{el,y} = 66.67\,\mathrm{cm}^{3}
+$$
+
+**Elastisches Widerstandsmoment, quer dazu**
+
+$$
+W_{el,z} = 3.33\,\mathrm{cm}^{3}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{N_{Ed}}{A} + \frac{M_{y,Ed}}{W_{el,y}} + \frac{M_{z,Ed}}{W_{el,z}} = \frac{8\,\mathrm{kN}}{2000\,\mathrm{mm}^{2}} + \frac{1.2\,\mathrm{kNm}}{66.67\,\mathrm{cm}^{3}} + \frac{0.22\,\mathrm{kNm}}{3.33\,\mathrm{cm}^{3}} = 88\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\begin{aligned}
+  \tau &= \sqrt{\left(\frac{V_{y,Ed}}{A_{v,y}}\right)^{2} + \left(\frac{V_{z,Ed}}{A_{v,z}}\right)^{2}} + \frac{T_{Ed}}{W_T} \\
+  &= \sqrt{\left(\frac{1\,\mathrm{kN}}{2000\,\mathrm{mm}^{2}}\right)^{2} + \left(\frac{10\,\mathrm{kN}}{2000\,\mathrm{mm}^{2}}\right)^{2}} + \frac{0.1\,\mathrm{kNm}}{6.67\,\mathrm{cm}^{3}} \\
+  &= 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(88\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(20\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 94.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 94.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Mit Wind}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{94.6\,\mathrm{N}/\mathrm{mm}^{2}} = 3.57 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Knicken der Bleche
+
+#### Knicken der Bleche – Volle Last
+
+##### Fahne, zwischen 0 und 120 mm
+
+**Der grösste Druck an seinem Rand, als stünde das ganze Blech unter ihm** *(nach Vorgabe)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t} = \frac{6 \cdot 1.8\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} - \frac{8\,\mathrm{kN}}{200\,\mathrm{mm} \cdot 10\,\mathrm{mm}} = 23\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Von der Stelle, die es hält, so weit der Druck reicht, mit den gedrückten Blechen, die in seiner Ebene anschliessen**
+
+$$
+\ell_{frei} = 120\,\mathrm{mm}
+$$
+
+**Knicklänge: das eine Ende kann quer ausweichen** *(nach Vorgabe)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei} = 1.2 \cdot 120\,\mathrm{mm} = 144\,\mathrm{mm}
+$$
+
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{K} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 144\,\mathrm{mm}}{\pi \cdot 10\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.653
+$$
+
+**Abminderung nach der Knickspannungskurve c** *(SIA 263:2013, 4.5.1.4, (8); Tabelle 8)*
+
+$$
+\chi_{K} = 0.754
+$$
+
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{K,Rd} = \chi_{K} \cdot f_{yd,\text{S355}} = 0.754 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 254.8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druckspannung gegen Knickspannung**
+
+$$
+\sigma_{K,Ed} = 23\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{K,Rd} = 254.8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Kn,\text{Volle Last}} = \frac{\sigma_{K,Rd}}{\sigma_{K,Ed}} = \frac{254.8\,\mathrm{N}/\mathrm{mm}^{2}}{23\,\mathrm{N}/\mathrm{mm}^{2}} = 11.08 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Knicken der Bleche – Mit Wind
+
+##### Fahne, zwischen 0 und 120 mm
+
+**Der grösste Druck an seinem Rand, als stünde das ganze Blech unter ihm** *(nach Vorgabe)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t} = \frac{6 \cdot 1.2\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} - \frac{-8\,\mathrm{kN}}{200\,\mathrm{mm} \cdot 10\,\mathrm{mm}} = 22\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Von der Stelle, die es hält, so weit der Druck reicht, mit den gedrückten Blechen, die in seiner Ebene anschliessen**
+
+$$
+\ell_{frei} = 120\,\mathrm{mm}
+$$
+
+**Knicklänge: das eine Ende kann quer ausweichen** *(nach Vorgabe)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei} = 1.2 \cdot 120\,\mathrm{mm} = 144\,\mathrm{mm}
+$$
+
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{K} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 144\,\mathrm{mm}}{\pi \cdot 10\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.653
+$$
+
+**Abminderung nach der Knickspannungskurve c** *(SIA 263:2013, 4.5.1.4, (8); Tabelle 8)*
+
+$$
+\chi_{K} = 0.754
+$$
+
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{K,Rd} = \chi_{K} \cdot f_{yd,\text{S355}} = 0.754 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 254.8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Kritische Spannung**
+
+$$
+\sigma_{cr} = \frac{\pi^{2} \cdot E_{a,\text{S355}} \cdot \left(t\right)^{2}}{12 \cdot \left(L_K\right)^{2}} = \frac{\pi^{2} \cdot 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(10\,\mathrm{mm}\right)^{2}}{12 \cdot \left(144\,\mathrm{mm}\right)^{2}} = 832.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Die Kraft greift neben der Ebene des Blechs an und biegt es quer**
+
+$$
+\sigma_{z} = \frac{6 \cdot M_{z,Ed}}{b_K \cdot \left(t\right)^{2}} = \frac{6 \cdot 0.22\,\mathrm{kNm}}{200\,\mathrm{mm} \cdot \left(10\,\mathrm{mm}\right)^{2}} = 66\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druck und Biegung zusammen, mit ω = 1** *(SIA 263:2013, 5.1.10.2, (51); 5.1.10.4)*
+
+$$
+\begin{aligned}
+  \eta &= \frac{\sigma_{K,Ed}}{\sigma_{K,Rd}} + \frac{1}{1 - \frac{\sigma_{K,Ed}}{\sigma_{cr}}} \cdot \frac{\sigma_{z}}{f_{yd,\text{S355}}} \\
+  &= \frac{22\,\mathrm{N}/\mathrm{mm}^{2}}{254.8\,\mathrm{N}/\mathrm{mm}^{2}} + \frac{1}{1 - \frac{22\,\mathrm{N}/\mathrm{mm}^{2}}{832.9\,\mathrm{N}/\mathrm{mm}^{2}}} \cdot \frac{66\,\mathrm{N}/\mathrm{mm}^{2}}{338\,\mathrm{N}/\mathrm{mm}^{2}} \\
+  &= 0.287
+\end{aligned}
+$$
+
+**Druck und Biegung zusammen**
+
+$$
+\eta = 0.287 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Kn,\text{Mit Wind}} = \frac{1}{\eta} = \frac{1}{0.287} = 3.49 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Wand hinter einem Blech
+
+#### Wand hinter einem Blech – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Fahne an Stütze, Biegung der Wand | $0.45$ |
+| Fahne an Stütze, Schub neben der Naht | $0.02$ |
+
+##### Fahne an Stütze, Biegung der Wand
+
+**So breit ist die Wand zwischen dem, was sie hält**
+
+$$
+b_1 = 180\,\mathrm{mm}
+$$
+
+**Vom Blech bis dorthin, als stünde es in der Mitte**
+
+$$
+a_1 = \frac{b_1 - t_B}{2} = \frac{180\,\mathrm{mm} - 10\,\mathrm{mm}}{2} = 85\,\mathrm{mm}
+$$
+
+**Quer zur Wand**
+
+$$
+N_{Ed} = 8\,\mathrm{kN}
+$$
+
+**Moment, das am einen Ende des Blechs zieht und am andern drückt**
+
+$$
+M_{\ell,Ed} = 1.8\,\mathrm{kNm}
+$$
+
+**Moment um die Kante des Blechs, ohne das aus dem Versatz gezogener Bleche**
+
+$$
+M_{s,Ed} = 0\,\mathrm{kNm}
+$$
+
+**Was quer an der Wand zieht oder drückt, die Momente als gleich grosse Kräfte** *(nach Vorgabe)*
+
+$$
+F_{Ed} = N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{\ell} + \frac{2 \cdot M_{s,Ed}}{b_1} = 8\,\mathrm{kN} + \frac{6 \cdot 1.8\,\mathrm{kNm}}{200\,\mathrm{mm}} + \frac{2 \cdot 0\,\mathrm{kNm}}{180\,\mathrm{mm}} = 62\,\mathrm{kN}
+$$
+
+**Längsspannung des Stabs an dieser Stelle, bezogen auf f\_yd**
+
+$$
+\eta_x = 0.028
+$$
+
+**Fliessmoment der Wand je Länge, neben der Längsspannung** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  m_{Rd} &= \frac{\left(t\right)^{2} \cdot f_{yd,\text{S355}}}{4} \cdot \left(1 - \left(\eta_x\right)^{2}\right) \\
+  &= \frac{\left(10\,\mathrm{mm}\right)^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2}}{4} \cdot \left(1 - \left(0.028\right)^{2}\right) \\
+  &= 8.45\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Enden des Blechs, hinter denen die Wand weitergeht, bis die Fliesslinien schliessen**
+
+$$
+n_E = 2
+$$
+
+**Fliesslinien um das Blech, an den Rändern der Wand gelenkig** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  F_{Rd} &= 2 \cdot m_{Rd} \cdot \left(\frac{\ell}{a_1} + 2 \cdot n_E \cdot \sqrt{\frac{b_1}{a_1}}\right) \\
+  &= 2 \cdot 8.45\,\mathrm{kN} \cdot \left(\frac{200\,\mathrm{mm}}{85\,\mathrm{mm}} + 2 \cdot 2 \cdot \sqrt{\frac{180\,\mathrm{mm}}{85\,\mathrm{mm}}}\right) \\
+  &= 138.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft quer zur Wand gegen ihre Biegung**
+
+$$
+F_{Ed} = 62\,\mathrm{kN} \quad \le \quad F_{Rd} = 138.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{F,\text{Volle Last}} = \frac{F_{Rd}}{F_{Ed}} = \frac{138.1\,\mathrm{kN}}{62\,\mathrm{kN}} = 2.23 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Wand hinter einem Blech – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Fahne an Stütze, Biegung der Wand | $0.34$ |
+| Fahne an Stütze, Schub neben der Naht | $0.01$ |
+
+##### Fahne an Stütze, Biegung der Wand
+
+**So breit ist die Wand zwischen dem, was sie hält**
+
+$$
+b_1 = 180\,\mathrm{mm}
+$$
+
+**Vom Blech bis dorthin, als stünde es in der Mitte**
+
+$$
+a_1 = \frac{b_1 - t_B}{2} = \frac{180\,\mathrm{mm} - 10\,\mathrm{mm}}{2} = 85\,\mathrm{mm}
+$$
+
+**Quer zur Wand**
+
+$$
+N_{Ed} = 8\,\mathrm{kN}
+$$
+
+**Moment, das am einen Ende des Blechs zieht und am andern drückt**
+
+$$
+M_{\ell,Ed} = 1.2\,\mathrm{kNm}
+$$
+
+**Moment um die Kante des Blechs, ohne das aus dem Versatz gezogener Bleche**
+
+$$
+M_{s,Ed} = 0.22\,\mathrm{kNm}
+$$
+
+**Was quer an der Wand zieht oder drückt, die Momente als gleich grosse Kräfte** *(nach Vorgabe)*
+
+$$
+F_{Ed} = N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{\ell} + \frac{2 \cdot M_{s,Ed}}{b_1} = 8\,\mathrm{kN} + \frac{6 \cdot 1.2\,\mathrm{kNm}}{200\,\mathrm{mm}} + \frac{2 \cdot 0.22\,\mathrm{kNm}}{180\,\mathrm{mm}} = 46.4\,\mathrm{kN}
+$$
+
+**Längsspannung des Stabs an dieser Stelle, bezogen auf f\_yd**
+
+$$
+\eta_x = 0.019
+$$
+
+**Fliessmoment der Wand je Länge, neben der Längsspannung** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  m_{Rd} &= \frac{\left(t\right)^{2} \cdot f_{yd,\text{S355}}}{4} \cdot \left(1 - \left(\eta_x\right)^{2}\right) \\
+  &= \frac{\left(10\,\mathrm{mm}\right)^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2}}{4} \cdot \left(1 - \left(0.019\right)^{2}\right) \\
+  &= 8.45\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Enden des Blechs, hinter denen die Wand weitergeht, bis die Fliesslinien schliessen**
+
+$$
+n_E = 2
+$$
+
+**Fliesslinien um das Blech, an den Rändern der Wand gelenkig** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  F_{Rd} &= 2 \cdot m_{Rd} \cdot \left(\frac{\ell}{a_1} + 2 \cdot n_E \cdot \sqrt{\frac{b_1}{a_1}}\right) \\
+  &= 2 \cdot 8.45\,\mathrm{kN} \cdot \left(\frac{200\,\mathrm{mm}}{85\,\mathrm{mm}} + 2 \cdot 2 \cdot \sqrt{\frac{180\,\mathrm{mm}}{85\,\mathrm{mm}}}\right) \\
+  &= 138.1\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft quer zur Wand gegen ihre Biegung**
+
+$$
+F_{Ed} = 46.4\,\mathrm{kN} \quad \le \quad F_{Rd} = 138.1\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{F,\text{Mit Wind}} = \frac{F_{Rd}}{F_{Ed}} = \frac{138.1\,\mathrm{kN}}{46.4\,\mathrm{kN}} = 2.97 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Freier Knoten: Fahne am Steg
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+**Die Teile: x nach rechts, y vom Betrachter weg, z nach oben**
+
+| Teil | Woraus | $x, y, z\ [\mathrm{mm}]$ | $\ell\ [\mathrm{mm}]$ | Zeigt nach x, y, z |
+| :--- | :--- | ---: | ---: | ---: |
+| Stütze | HEB 200 | $0, 0, -500$ | $1000$ | $0.00, 0.00, 1.00$ |
+| Fahne | Blech 200 × 10 mm | $0, 5, 0$ | $140$ | $0.00, 1.00, 0.00$ |
+
+**Was sie verbindet, und ob das Gleichgewicht allein die Kraft darin sagt**
+
+| Fuge | Womit | Eindeutig |
+| :--- | :--- | :--- |
+| Fahne an Stütze | Kehlnaht 4 mm, zusammen 400 mm lang | ja |
+
+**Was an den Enden wirkt, in den Achsen des Teils, x ab seinem Anfang**
+
+| Kombination | Teil | $x\ [\mathrm{mm}]$ | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | Fahne | $0$ | $0.0$ | $0.0$ | $60.0$ | $0.0$ | $0.0$ | $0.0$ |
+
+> **Annahme:** Was durch einen Schnitt geht, sagt das Gleichgewicht der losen Seite: jede Fuge greift an ihren Teilen in einem Punkt an, in ihrer Mitte.
+
+> **Annahme:** Zieht eine Kraft an zwei Blechen, die flach aufeinander liegen, richten sie sich auf: ihr Versatz biegt sie dann nicht quer. Drückt sie, zählt er ganz. Ein eigenes Moment zählt immer.
+
+#### Nicht geprüft
+
+Ob sich Teile durchdringen, und ob man die Schrauben anziehen und die Nähte schweissen kann.
+
+Das Knicken und Kippen der Stäbe: hier zählen nur ihre Querschnitte am Knoten.
+
+Das Kippen hoher, schlanker Bleche unter Biegung.
+
+Wie ungleich eine Kraft in einem Teil steht, das nur an seinen Rändern geschweisst ist.
+
+Wie sehr sich der Knoten verformt und dreht.
+
+Ermüdung, Erdbeben und Brand.
+
+### Kehlnähte
+
+#### Kehlnähte – Volle Last
+
+##### Fahne an Stütze
+
+**Was die Fuge überträgt, in ihrer Mitte x = 0, y = 5, z = 0 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.0$ | $0.0$ | $-60.0$ | $0.00$ | $0.00$ | $0.00$ |
+
+**Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Länge aller Nähte dieser Fuge**
+
+$$
+\ell = 400\,\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = -5, y = 5, z = -100 mm**
+
+$$
+q_x = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = -5, y = 5, z = -100 mm**
+
+$$
+q_y = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = -5, y = 5, z = -100 mm**
+
+$$
+q_z = -150\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Zusammen, unabhängig von der Richtung** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(0\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(0\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(-150\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 150\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft gegen Widerstand der Naht**
+
+$$
+q_{Ed} = 150\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{w,\text{Volle Last}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{150\,\mathrm{N}/\mathrm{mm}} = 6.53 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Riss und Fliessen neben den Fugen
+
+#### Riss und Fliessen neben den Fugen – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+### Schnitte der Teile
+
+#### Schnitte der Teile – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Fahne, 140 mm vom Anfang | $0.40$ |
+| Fahne, 0 mm vom Anfang | $0.15$ |
+| Stütze, 0 mm vom Anfang | $0.03$ |
+| Stütze, 500 mm vom Anfang | $0.03$ |
+
+##### Fahne, 140 mm vom Anfang
+
+**Querkraft längs des Stegs oder Blechs**
+
+$$
+V_{z,Ed} = 60\,\mathrm{kN}
+$$
+
+**Moment, das den Steg oder das Blech in seiner Ebene biegt**
+
+$$
+M_{y,Ed} = 8.4\,\mathrm{kNm}
+$$
+
+**Schubfläche des Stegs oder Blechs**
+
+$$
+A_{v,z} = 2000\,\mathrm{mm}^{2}
+$$
+
+**Elastisches Widerstandsmoment, in der Ebene des Stegs oder Blechs**
+
+$$
+W_{el,y} = 66.67\,\mathrm{cm}^{3}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{M_{y,Ed}}{W_{el,y}} = \frac{8.4\,\mathrm{kNm}}{66.67\,\mathrm{cm}^{3}} = 126\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = \sqrt{\left(\frac{V_{z,Ed}}{A_{v,z}}\right)^{2}} = \sqrt{\left(\frac{60\,\mathrm{kN}}{2000\,\mathrm{mm}^{2}}\right)^{2}} = 30\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(126\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(30\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 136.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 136.3\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{136.3\,\mathrm{N}/\mathrm{mm}^{2}} = 2.48 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Knicken der Bleche
+
+#### Knicken der Bleche – Volle Last
+
+##### Fahne, zwischen 0 und 140 mm
+
+**Der grösste Druck an seinem Rand, als stünde das ganze Blech unter ihm** *(nach Vorgabe)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t} = \frac{6 \cdot 8.4\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} - \frac{0\,\mathrm{kN}}{200\,\mathrm{mm} \cdot 10\,\mathrm{mm}} = 126\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Von der Stelle, die es hält, so weit der Druck reicht, mit den gedrückten Blechen, die in seiner Ebene anschliessen**
+
+$$
+\ell_{frei} = 140\,\mathrm{mm}
+$$
+
+**Knicklänge: das eine Ende kann quer ausweichen** *(nach Vorgabe)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei} = 1.2 \cdot 140\,\mathrm{mm} = 168\,\mathrm{mm}
+$$
+
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{K} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 168\,\mathrm{mm}}{\pi \cdot 10\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.762
+$$
+
+**Abminderung nach der Knickspannungskurve c** *(SIA 263:2013, 4.5.1.4, (8); Tabelle 8)*
+
+$$
+\chi_{K} = 0.686
+$$
+
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{K,Rd} = \chi_{K} \cdot f_{yd,\text{S355}} = 0.686 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 232\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druckspannung gegen Knickspannung**
+
+$$
+\sigma_{K,Ed} = 126\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{K,Rd} = 232\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Kn,\text{Volle Last}} = \frac{\sigma_{K,Rd}}{\sigma_{K,Ed}} = \frac{232\,\mathrm{N}/\mathrm{mm}^{2}}{126\,\mathrm{N}/\mathrm{mm}^{2}} = 1.84 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Wand hinter einem Blech
+
+#### Wand hinter einem Blech – Volle Last
+
+##### Fahne an Stütze, Schub neben der Naht
+
+**In der Ebene der Wand**
+
+$$
+V_{Ed} = 60\,\mathrm{kN}
+$$
+
+**Schub in der Wand auf beiden Seiten der Naht** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{Rd} = 2 \cdot \ell \cdot t \cdot \frac{\tau_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = 2 \cdot 200\,\mathrm{mm} \cdot 9\,\mathrm{mm} \cdot \frac{205\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 702.9\,\mathrm{kN}
+$$
+
+**Schub gegen Schubwiderstand**
+
+$$
+V_{Ed} = 60\,\mathrm{kN} \quad \le \quad V_{Rd} = 702.9\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{F,\text{Volle Last}} = \frac{V_{Rd}}{V_{Ed}} = \frac{702.9\,\mathrm{kN}}{60\,\mathrm{kN}} = 11.71 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Freier Knoten: Lasche längs geschweisst
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+**Die Teile: x nach rechts, y vom Betrachter weg, z nach oben**
+
+| Teil | Woraus | $x, y, z\ [\mathrm{mm}]$ | $\ell\ [\mathrm{mm}]$ | Zeigt nach x, y, z |
+| :--- | :--- | ---: | ---: | ---: |
+| Stütze | IPE 400 | $0, 0, -500$ | $1000$ | $0.00, 0.00, 1.00$ |
+| Knotenblech | Blech 250 × 12 mm | $200, 0, 0$ | $250$ | $1.00, 0.00, 0.00$ |
+| Lasche | Blech 80 × 10 mm | $300, 11, 0$ | $350$ | $1.00, 0.00, 0.00$ |
+
+**Was sie verbindet, und ob das Gleichgewicht allein die Kraft darin sagt**
+
+| Fuge | Womit | Eindeutig |
+| :--- | :--- | :--- |
+| Knotenblech an Stütze | Kehlnaht 5 mm, zusammen 500 mm lang | ja |
+| Lasche an Knotenblech | Kehlnaht 4 mm, zusammen 381 mm lang | ja |
+
+**Was an den Enden wirkt, in den Achsen des Teils, x ab seinem Anfang**
+
+| Kombination | Teil | $x\ [\mathrm{mm}]$ | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | Lasche | $350$ | $110.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+| Mit Wind | Lasche | $350$ | $-25.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+
+> **Annahme:** Was durch einen Schnitt geht, sagt das Gleichgewicht der losen Seite: jede Fuge greift an ihren Teilen in einem Punkt an, in ihrer Mitte.
+
+> **Annahme:** Zieht eine Kraft an zwei Blechen, die flach aufeinander liegen, richten sie sich auf: ihr Versatz biegt sie dann nicht quer. Drückt sie, zählt er ganz. Ein eigenes Moment zählt immer.
+
+#### Nicht geprüft
+
+Ob sich Teile durchdringen, und ob man die Schrauben anziehen und die Nähte schweissen kann.
+
+Das Knicken und Kippen der Stäbe: hier zählen nur ihre Querschnitte am Knoten.
+
+Das Kippen hoher, schlanker Bleche unter Biegung.
+
+Wie ungleich eine Kraft in einem Teil steht, das nur an seinen Rändern geschweisst ist.
+
+Wie sehr sich der Knoten verformt und dreht.
+
+Ermüdung, Erdbeben und Brand.
+
+### Kehlnähte
+
+#### Kehlnähte – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Lasche an Knotenblech | $0.30$ |
+| Knotenblech an Stütze | $0.18$ |
+
+##### Lasche an Knotenblech
+
+**Was die Fuge überträgt, in ihrer Mitte x = 359, y = 6, z = 0 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $110.0$ | $0.0$ | $0.0$ | $0.00$ | $0.00$ | $-0.55$ |
+
+**Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Länge aller Nähte dieser Fuge**
+
+$$
+\ell = 381\,\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 450, y = 6, z = 40 mm**
+
+$$
+q_x = 288.7\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 450, y = 6, z = 40 mm**
+
+$$
+q_y = -54.1\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 450, y = 6, z = 40 mm**
+
+$$
+q_z = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Zusammen, unabhängig von der Richtung** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(288.7\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(-54.1\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(0\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 293.7\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 4\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 4\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1285\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft gegen Widerstand der Naht**
+
+$$
+q_{Ed} = 293.7\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{w,\text{Volle Last}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{293.7\,\mathrm{N}/\mathrm{mm}} = 3.33 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Kehlnähte – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Knotenblech an Stütze | $0.12$ |
+| Lasche an Knotenblech | $0.07$ |
+
+##### Knotenblech an Stütze
+
+**Was die Fuge überträgt, in ihrer Mitte x = 200, y = 0, z = 0 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $-25.0$ | $0.0$ | $0.0$ | $0.00$ | $0.00$ | $0.28$ |
+
+**Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Länge aller Nähte dieser Fuge**
+
+$$
+\ell = 500\,\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 200, y = 6, z = -125 mm**
+
+$$
+q_x = -141.7\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 200, y = 6, z = -125 mm**
+
+$$
+q_y = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 200, y = 6, z = -125 mm**
+
+$$
+q_z = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Zusammen, unabhängig von der Richtung** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(-141.7\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(0\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(0\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 141.7\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft gegen Widerstand der Naht**
+
+$$
+q_{Ed} = 141.7\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{w,\text{Mit Wind}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{141.7\,\mathrm{N}/\mathrm{mm}} = 8.64 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Riss und Fliessen neben den Fugen
+
+#### Riss und Fliessen neben den Fugen – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Lasche an Knotenblech: Lasche | $0.41$ |
+| Lasche an Knotenblech: Knotenblech | $0.11$ |
+
+##### Lasche an Knotenblech: Lasche
+
+**Was die Fuge in dieser Richtung auf die Wand gibt**
+
+$$
+F_{1,Ed} = 110\,\mathrm{kN}
+$$
+
+**Streifen, auf den sich die Kraft unter 30° ausbreitet: 80 mm breit am Anfang, über 151 mm, höchstens so breit wie die Wand** *(nach Vorgabe)*
+
+$$
+b_{eff,1} = 80\,\mathrm{mm}
+$$
+
+**Der volle Streifen** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+R_{1,Rd} = b_{eff,1} \cdot t \cdot f_{yd,\text{S355}} = 80\,\mathrm{mm} \cdot 10\,\mathrm{mm} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 270.5\,\mathrm{kN}
+$$
+
+**Kraft gegen Widerstand der Wand**
+
+$$
+F_{1,Ed} = 110\,\mathrm{kN} \quad \le \quad R_{1,Rd} = 270.5\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{R,\text{Volle Last}} = \frac{R_{1,Rd}}{F_{1,Ed}} = \frac{270.5\,\mathrm{kN}}{110\,\mathrm{kN}} = 2.46 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Riss und Fliessen neben den Fugen – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Lasche an Knotenblech: Lasche | $0.09$ |
+| Lasche an Knotenblech: Knotenblech | $0.02$ |
+
+##### Lasche an Knotenblech: Lasche
+
+**Was die Fuge in dieser Richtung auf die Wand gibt**
+
+$$
+F_{1,Ed} = 25\,\mathrm{kN}
+$$
+
+**Streifen, auf den sich die Kraft unter 30° ausbreitet: 80 mm breit am Anfang, über 151 mm, höchstens so breit wie die Wand** *(nach Vorgabe)*
+
+$$
+b_{eff,1} = 80\,\mathrm{mm}
+$$
+
+**Der volle Streifen** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+R_{1,Rd} = b_{eff,1} \cdot t \cdot f_{yd,\text{S355}} = 80\,\mathrm{mm} \cdot 10\,\mathrm{mm} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 270.5\,\mathrm{kN}
+$$
+
+**Kraft gegen Widerstand der Wand**
+
+$$
+F_{1,Ed} = 25\,\mathrm{kN} \quad \le \quad R_{1,Rd} = 270.5\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{R,\text{Mit Wind}} = \frac{R_{1,Rd}}{F_{1,Ed}} = \frac{270.5\,\mathrm{kN}}{25\,\mathrm{kN}} = 10.82 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Schnitte der Teile
+
+#### Schnitte der Teile – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Lasche, 59 mm vom Anfang | $0.41$ |
+| Lasche, 350 mm vom Anfang | $0.41$ |
+| Stütze, 0 mm vom Anfang | $0.38$ |
+| Stütze, 500 mm vom Anfang | $0.36$ |
+| Knotenblech, 0 mm vom Anfang | $0.11$ |
+| Knotenblech, 159 mm vom Anfang | $0.11$ |
+
+##### Lasche, 59 mm vom Anfang
+
+**Normalkraft**
+
+$$
+N_{Ed} = 110\,\mathrm{kN}
+$$
+
+**Querschnittsfläche**
+
+$$
+A = 800\,\mathrm{mm}^{2}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{N_{Ed}}{A} = \frac{110\,\mathrm{kN}}{800\,\mathrm{mm}^{2}} = 137.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = 0 = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(137.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 137.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 137.5\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{137.5\,\mathrm{N}/\mathrm{mm}^{2}} = 2.46 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Schnitte der Teile – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Knotenblech, 0 mm vom Anfang | $0.16$ |
+| Knotenblech, 159 mm vom Anfang | $0.16$ |
+| Lasche, 59 mm vom Anfang | $0.09$ |
+| Lasche, 350 mm vom Anfang | $0.09$ |
+| Stütze, 0 mm vom Anfang | $0.09$ |
+| Stütze, 500 mm vom Anfang | $0.08$ |
+
+##### Knotenblech, 0 mm vom Anfang
+
+**Normalkraft**
+
+$$
+N_{Ed} = 25\,\mathrm{kN}
+$$
+
+**Moment, das ihn quer dazu biegt**
+
+$$
+M_{z,Ed} = 0.275\,\mathrm{kNm}
+$$
+
+**Querschnittsfläche**
+
+$$
+A = 3000\,\mathrm{mm}^{2}
+$$
+
+**Elastisches Widerstandsmoment, quer dazu**
+
+$$
+W_{el,z} = 6\,\mathrm{cm}^{3}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{N_{Ed}}{A} + \frac{M_{z,Ed}}{W_{el,z}} = \frac{25\,\mathrm{kN}}{3000\,\mathrm{mm}^{2}} + \frac{0.275\,\mathrm{kNm}}{6\,\mathrm{cm}^{3}} = 54.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = 0 = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(54.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 54.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 54.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Mit Wind}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{54.2\,\mathrm{N}/\mathrm{mm}^{2}} = 6.24 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Knicken der Bleche
+
+#### Knicken der Bleche – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+#### Knicken der Bleche – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Lasche, zwischen 59 und 350 mm | $0.67$ |
+| Lasche an Knotenblech: der Streifen in «Lasche» | $0.67$ |
+| Knotenblech, zwischen 0 und 159 mm | $0.28$ |
+| Lasche an Knotenblech: der Streifen in «Knotenblech» | $0.28$ |
+
+##### Lasche, zwischen 59 und 350 mm
+
+**Der grösste Druck an seinem Rand, als stünde das ganze Blech unter ihm** *(nach Vorgabe)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t} = \frac{6 \cdot 0\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(80\,\mathrm{mm}\right)^{2}} - \frac{-25\,\mathrm{kN}}{80\,\mathrm{mm} \cdot 10\,\mathrm{mm}} = 31.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Von der Stelle, die es hält, so weit der Druck reicht, mit den gedrückten Blechen, die in seiner Ebene anschliessen**
+
+$$
+\ell_{frei} = 450\,\mathrm{mm}
+$$
+
+**Knicklänge: das eine Ende kann quer ausweichen** *(nach Vorgabe)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei} = 1.2 \cdot 450\,\mathrm{mm} = 540\,\mathrm{mm}
+$$
+
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{K} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 540\,\mathrm{mm}}{\pi \cdot 10\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 2.448
+$$
+
+**Abminderung nach der Knickspannungskurve c** *(SIA 263:2013, 4.5.1.4, (8); Tabelle 8)*
+
+$$
+\chi_{K} = 0.138
+$$
+
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{K,Rd} = \chi_{K} \cdot f_{yd,\text{S355}} = 0.138 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 46.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druckspannung gegen Knickspannung**
+
+$$
+\sigma_{K,Ed} = 31.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{K,Rd} = 46.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Kn,\text{Mit Wind}} = \frac{\sigma_{K,Rd}}{\sigma_{K,Ed}} = \frac{46.5\,\mathrm{N}/\mathrm{mm}^{2}}{31.2\,\mathrm{N}/\mathrm{mm}^{2}} = 1.49 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Wand hinter einem Blech
+
+#### Wand hinter einem Blech – Volle Last
+
+##### Knotenblech an Stütze, Fliessen des Stegs
+
+**So weit trägt der Steg über das Blech hinaus mit: 5 · t\_f, höchstens bis zum Ende des Stabs** *(SIA 263:2013, 4.6.2.1, Figur 10)*
+
+$$
+c_1 = 67.5\,\mathrm{mm}
+$$
+
+**So weit trägt der Steg über das Blech hinaus mit: 5 · t\_f, höchstens bis zum Ende des Stabs** *(SIA 263:2013, 4.6.2.1, Figur 10)*
+
+$$
+c_2 = 67.5\,\mathrm{mm}
+$$
+
+**Länge, auf der der Steg trägt** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_w = \ell + c_1 + c_2 = 250\,\mathrm{mm} + 67.5\,\mathrm{mm} + 67.5\,\mathrm{mm} = 385\,\mathrm{mm}
+$$
+
+**Quer zur Wand**
+
+$$
+N_{Ed} = 110\,\mathrm{kN}
+$$
+
+**Moment, das am einen Ende des Blechs zieht und am andern drückt**
+
+$$
+M_{\ell,Ed} = 0\,\mathrm{kNm}
+$$
+
+**Moment um die Kante des Blechs, ohne das aus dem Versatz gezogener Bleche**
+
+$$
+M_{s,Ed} = 0\,\mathrm{kNm}
+$$
+
+**Quer zum Flansch, am stärker belasteten Ende; ein Moment um die Kante biegt den Steg plastisch** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_w \cdot t_w} \cdot \left(N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{b_w}\right) + \frac{4 \cdot M_{s,Ed}}{b_w \cdot \left(t_w\right)^{2}} \\
+  &= \frac{1}{385\,\mathrm{mm} \cdot 8.6\,\mathrm{mm}} \cdot \left(110\,\mathrm{kN} + \frac{6 \cdot 0\,\mathrm{kNm}}{385\,\mathrm{mm}}\right) + \frac{4 \cdot 0\,\mathrm{kNm}}{385\,\mathrm{mm} \cdot \left(8.6\,\mathrm{mm}\right)^{2}} \\
+  &= 33.2\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**In der Ebene der Wand**
+
+$$
+V_{Ed} = 0\,\mathrm{kN}
+$$
+
+**Längs zum Flansch** *(nach Vorgabe)*
+
+$$
+\tau = \frac{V_{Ed}}{b_w \cdot t_w} = \frac{0\,\mathrm{kN}}{385\,\mathrm{mm} \cdot 8.6\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(33.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 33.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 33.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{F,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{33.2\,\mathrm{N}/\mathrm{mm}^{2}} = 10.18 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Wand hinter einem Blech – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Knotenblech an Stütze, Fliessen des Stegs | $0.14$ |
+| Knotenblech an Stütze, Ausweichen des Stegs | $0.04$ |
+
+##### Knotenblech an Stütze, Fliessen des Stegs
+
+**So weit trägt der Steg über das Blech hinaus mit: 5 · t\_f, höchstens bis zum Ende des Stabs** *(SIA 263:2013, 4.6.2.1, Figur 10)*
+
+$$
+c_1 = 67.5\,\mathrm{mm}
+$$
+
+**So weit trägt der Steg über das Blech hinaus mit: 5 · t\_f, höchstens bis zum Ende des Stabs** *(SIA 263:2013, 4.6.2.1, Figur 10)*
+
+$$
+c_2 = 67.5\,\mathrm{mm}
+$$
+
+**Länge, auf der der Steg trägt** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_w = \ell + c_1 + c_2 = 250\,\mathrm{mm} + 67.5\,\mathrm{mm} + 67.5\,\mathrm{mm} = 385\,\mathrm{mm}
+$$
+
+**Quer zur Wand**
+
+$$
+N_{Ed} = 25\,\mathrm{kN}
+$$
+
+**Moment, das am einen Ende des Blechs zieht und am andern drückt**
+
+$$
+M_{\ell,Ed} = 0\,\mathrm{kNm}
+$$
+
+**Moment um die Kante des Blechs, ohne das aus dem Versatz gezogener Bleche**
+
+$$
+M_{s,Ed} = 0.275\,\mathrm{kNm}
+$$
+
+**Quer zum Flansch, am stärker belasteten Ende; ein Moment um die Kante biegt den Steg plastisch** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_w \cdot t_w} \cdot \left(N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{b_w}\right) + \frac{4 \cdot M_{s,Ed}}{b_w \cdot \left(t_w\right)^{2}} \\
+  &= \frac{1}{385\,\mathrm{mm} \cdot 8.6\,\mathrm{mm}} \cdot \left(25\,\mathrm{kN} + \frac{6 \cdot 0\,\mathrm{kNm}}{385\,\mathrm{mm}}\right) + \frac{4 \cdot 0.275\,\mathrm{kNm}}{385\,\mathrm{mm} \cdot \left(8.6\,\mathrm{mm}\right)^{2}} \\
+  &= 46.2\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**In der Ebene der Wand**
+
+$$
+V_{Ed} = 0\,\mathrm{kN}
+$$
+
+**Längs zum Flansch** *(nach Vorgabe)*
+
+$$
+\tau = \frac{V_{Ed}}{b_w \cdot t_w} = \frac{0\,\mathrm{kN}}{385\,\mathrm{mm} \cdot 8.6\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(46.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 46.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 46.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{F,\text{Mit Wind}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{46.2\,\mathrm{N}/\mathrm{mm}^{2}} = 7.32 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Freier Knoten: Blech auf dem Flansch
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+**Die Teile: x nach rechts, y vom Betrachter weg, z nach oben**
+
+| Teil | Woraus | $x, y, z\ [\mathrm{mm}]$ | $\ell\ [\mathrm{mm}]$ | Zeigt nach x, y, z |
+| :--- | :--- | ---: | ---: | ---: |
+| Stütze | HEB 200 | $0, 0, -500$ | $1000$ | $0.00, 0.00, 1.00$ |
+| Lasche | Blech 360 × 8 mm | $104, 0, 200$ | $500$ | $0.00, 0.00, 1.00$ |
+
+**Was sie verbindet, und ob das Gleichgewicht allein die Kraft darin sagt**
+
+| Fuge | Womit | Eindeutig |
+| :--- | :--- | :--- |
+| Lasche an Stütze | 8 Schrauben M12 8.8 | ja |
+
+**Was an den Enden wirkt, in den Achsen des Teils, x ab seinem Anfang**
+
+| Kombination | Teil | $x\ [\mathrm{mm}]$ | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | Lasche | $500$ | $150.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+
+> **Annahme:** Was durch einen Schnitt geht, sagt das Gleichgewicht der losen Seite: jede Fuge greift an ihren Teilen in einem Punkt an, in ihrer Mitte.
+
+> **Annahme:** Zieht eine Kraft an zwei Blechen, die flach aufeinander liegen, richten sie sich auf: ihr Versatz biegt sie dann nicht quer. Drückt sie, zählt er ganz. Ein eigenes Moment zählt immer.
+
+#### Nicht geprüft
+
+Ob sich Teile durchdringen, und ob man die Schrauben anziehen und die Nähte schweissen kann.
+
+Das Knicken und Kippen der Stäbe: hier zählen nur ihre Querschnitte am Knoten.
+
+Das Kippen hoher, schlanker Bleche unter Biegung.
+
+Wie ungleich eine Kraft in einem Teil steht, das nur an seinen Rändern geschweisst ist.
+
+Wie sehr sich der Knoten verformt und dreht.
+
+Ermüdung, Erdbeben und Brand.
+
+### Schrauben
+
+#### Schrauben – Volle Last
+
+##### Lasche an Stütze
+
+**Was die Fuge überträgt, in ihrer Mitte x = 100, y = 0, z = 338 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.0$ | $0.0$ | $150.0$ | $0.00$ | $-0.60$ | $0.00$ |
+
+**Je Schraube, elastisch: r ab der Mitte, alle Schrauben gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{Q}_i = \frac{\vec{F}}{n} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r}_i \qquad J = \sum \left(r_i^{2} \cdot 1 - \vec{r}_i \, \vec{r}_i^{\,T}\right)
+$$
+
+**Quer zur Achse der am stärksten belasteten Schraube: x = 100, y = 50, z = 225 mm**
+
+$$
+F_{v,Ed} = 18.75\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M12** *(ISO 898-1)*
+
+$$
+A_s = 84.3\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84.3\,\mathrm{mm}^{2}}{1.25} = 32.4\,\mathrm{kN}
+$$
+
+**Der Anschluss ist länger als 15 · d** *(SIA 263:2013, 6.2.2.2, Figur 25)*
+
+$$
+\beta_{Lf} = 1 - \frac{L_j - 15 \cdot d}{200 \cdot d} = 1 - \frac{246\,\mathrm{mm} - 15 \cdot 12\,\mathrm{mm}}{200 \cdot 12\,\mathrm{mm}} = 0.972
+$$
+
+**Scherwiderstand, abgemindert** *(SIA 263:2013, 6.2.2.2, Figur 25)*
+
+$$
+F_{v,Rd,red} = \beta_{Lf} \cdot F_{v,Rd} = 0.972 \cdot 32.4\,\mathrm{kN} = 31.5\,\mathrm{kN}
+$$
+
+**In ihrer Achse**
+
+$$
+F_{t,Ed} = 1.2\,\mathrm{kN}
+$$
+
+**Zugwiderstand einer Schraube** *(SIA 263:2013, Tabelle 16, (77))*
+
+$$
+F_{t,Rd} = 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.9 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 84.3\,\mathrm{mm}^{2}}{1.25} = 48.6\,\mathrm{kN}
+$$
+
+**Abscheren und Zug zusammen** *(SIA 263:2013, 6.2.2.6, (78))*
+
+$$
+\eta = \sqrt{\left(\frac{F_{v,Ed}}{F_{v,Rd,red}}\right)^{2} + \left(\frac{F_{t,Ed}}{F_{t,Rd}}\right)^{2}} = \sqrt{\left(\frac{18.75\,\mathrm{kN}}{31.5\,\mathrm{kN}}\right)^{2} + \left(\frac{1.2\,\mathrm{kN}}{48.6\,\mathrm{kN}}\right)^{2}} = 0.596
+$$
+
+**Abscheren und Zug zusammen**
+
+$$
+\eta = 0.596 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fvt,\text{Volle Last}} = \frac{1}{\eta} = \frac{1}{0.596} = 1.68 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Lochleibung
+
+#### Lochleibung – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Lasche an Stütze: Lasche | $0.32$ |
+| Lasche an Stütze: Stütze | $0.11$ |
+
+##### Lasche an Stütze: Lasche
+
+**Was die Schraube bei x = 100, y = 50, z = 225 mm auf den Rand des Lochs drückt**
+
+$$
+F_{1,Ed} = 18.75\,\mathrm{kN}
+$$
+
+**In der Längsrichtung des Schraubenbilds** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,1} &= 0.85 \cdot \frac{e_{1,1}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t \\
+  &= 0.85 \cdot \frac{25\,\mathrm{mm}}{14\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 12\,\mathrm{mm} \cdot 8\,\mathrm{mm} \\
+  &= 59.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Lochleibung gegen ihren Widerstand**
+
+$$
+F_{1,Ed} = 18.75\,\mathrm{kN} \quad \le \quad F_{b,Rd,1} = 59.5\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Volle Last}} = \frac{F_{b,Rd,1}}{F_{1,Ed}} = \frac{59.5\,\mathrm{kN}}{18.75\,\mathrm{kN}} = 3.17 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Riss und Fliessen neben den Fugen
+
+#### Riss und Fliessen neben den Fugen – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Lasche an Stütze: Lasche | $0.17$ |
+| Lasche an Stütze: Stütze | $0.16$ |
+
+##### Lasche an Stütze: Lasche
+
+**Was die Fuge in dieser Richtung auf die Wand gibt**
+
+$$
+F_{1,Ed} = 150\,\mathrm{kN}
+$$
+
+**Der Block, der gegen den Rand hin ausreisst: gezogen zwischen den 2 Schrauben einer Reihe, geschert auf beiden Seiten** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+\begin{aligned}
+  R_{1,Rd} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot \left(w_1 - \left(n_1 - 1\right) \cdot d_0\right) \cdot t + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot 2 \cdot \left(\ell_1 + e_1\right) \cdot t}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(100\,\mathrm{mm} - \left(2 - 1\right) \cdot 14\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 2 \cdot \left(225\,\mathrm{mm} + 25\,\mathrm{mm}\right) \cdot 8\,\mathrm{mm}}{1.25} \\
+  &= 908.5\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand der Wand**
+
+$$
+F_{1,Ed} = 150\,\mathrm{kN} \quad \le \quad R_{1,Rd} = 908.5\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{R,\text{Volle Last}} = \frac{R_{1,Rd}}{F_{1,Ed}} = \frac{908.5\,\mathrm{kN}}{150\,\mathrm{kN}} = 6.06 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Schnitte der Teile
+
+#### Schnitte der Teile – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Lasche, 175 mm vom Anfang, ohne die Löcher | $0.17$ |
+| Lasche, 250 mm vom Anfang, ohne die Löcher | $0.17$ |
+| Stütze, 725 mm vom Anfang, ohne die Löcher | $0.16$ |
+| Stütze, 800 mm vom Anfang, ohne die Löcher | $0.16$ |
+| Lasche, 138 mm vom Anfang | $0.15$ |
+| Lasche, 500 mm vom Anfang | $0.15$ |
+| Stütze, 0 mm vom Anfang | $0.14$ |
+| Stütze, 838 mm vom Anfang | $0.14$ |
+
+##### Lasche, 175 mm vom Anfang, ohne die Löcher
+
+**Normalkraft**
+
+$$
+N_{Ed} = 150\,\mathrm{kN}
+$$
+
+**Querschnittsfläche**
+
+$$
+A = 2656\,\mathrm{mm}^{2}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{N_{Ed}}{A} = \frac{150\,\mathrm{kN}}{2656\,\mathrm{mm}^{2}} = 56.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = 0 = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(56.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 56.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 56.5\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{56.5\,\mathrm{N}/\mathrm{mm}^{2}} = 5.99 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Knicken der Bleche
+
+#### Knicken der Bleche – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+### Wand hinter einem Blech
+
+#### Wand hinter einem Blech – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+### Freier Knoten: Blech unter Druck auf dem Flansch
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+**Die Teile: x nach rechts, y vom Betrachter weg, z nach oben**
+
+| Teil | Woraus | $x, y, z\ [\mathrm{mm}]$ | $\ell\ [\mathrm{mm}]$ | Zeigt nach x, y, z |
+| :--- | :--- | ---: | ---: | ---: |
+| Stütze | IPE 400 | $0, 0, -500$ | $1000$ | $0.00, 0.00, 1.00$ |
+| Fahne | Blech 200 × 10 mm | $200, 0, 0$ | $120$ | $1.00, 0.00, 0.00$ |
+
+**Was sie verbindet, und ob das Gleichgewicht allein die Kraft darin sagt**
+
+| Fuge | Womit | Eindeutig |
+| :--- | :--- | :--- |
+| Fahne an Stütze | Kehlnaht 5 mm, zusammen 400 mm lang | ja |
+
+**Was an den Enden wirkt, in den Achsen des Teils, x ab seinem Anfang**
+
+| Kombination | Teil | $x\ [\mathrm{mm}]$ | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | Fahne | $120$ | $-150.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+
+> **Annahme:** Was durch einen Schnitt geht, sagt das Gleichgewicht der losen Seite: jede Fuge greift an ihren Teilen in einem Punkt an, in ihrer Mitte.
+
+> **Annahme:** Zieht eine Kraft an zwei Blechen, die flach aufeinander liegen, richten sie sich auf: ihr Versatz biegt sie dann nicht quer. Drückt sie, zählt er ganz. Ein eigenes Moment zählt immer.
+
+#### Nicht geprüft
+
+Ob sich Teile durchdringen, und ob man die Schrauben anziehen und die Nähte schweissen kann.
+
+Das Knicken und Kippen der Stäbe: hier zählen nur ihre Querschnitte am Knoten.
+
+Das Kippen hoher, schlanker Bleche unter Biegung.
+
+Wie ungleich eine Kraft in einem Teil steht, das nur an seinen Rändern geschweisst ist.
+
+Wie sehr sich der Knoten verformt und dreht.
+
+Ermüdung, Erdbeben und Brand.
+
+### Kehlnähte
+
+#### Kehlnähte – Volle Last
+
+##### Fahne an Stütze
+
+**Was die Fuge überträgt, in ihrer Mitte x = 200, y = 0, z = 0 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $-150.0$ | $0.0$ | $0.0$ | $0.00$ | $0.00$ | $0.00$ |
+
+**Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Länge aller Nähte dieser Fuge**
+
+$$
+\ell = 400\,\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 200, y = 5, z = -100 mm**
+
+$$
+q_x = -375\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 200, y = 5, z = -100 mm**
+
+$$
+q_y = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 200, y = 5, z = -100 mm**
+
+$$
+q_z = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Zusammen, unabhängig von der Richtung** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(-375\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(0\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(0\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 375\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft gegen Widerstand der Naht**
+
+$$
+q_{Ed} = 375\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{w,\text{Volle Last}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{375\,\mathrm{N}/\mathrm{mm}} = 3.26 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Riss und Fliessen neben den Fugen
+
+#### Riss und Fliessen neben den Fugen – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+### Schnitte der Teile
+
+#### Schnitte der Teile – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Stütze, 0 mm vom Anfang | $0.26$ |
+| Fahne, 0 mm vom Anfang | $0.22$ |
+| Fahne, 120 mm vom Anfang | $0.22$ |
+| Stütze, 500 mm vom Anfang | $0.18$ |
+
+##### Stütze, 0 mm vom Anfang
+
+**Querkraft längs des Stegs oder Blechs**
+
+$$
+V_{z,Ed} = 150\,\mathrm{kN}
+$$
+
+**Moment, das den Steg oder das Blech in seiner Ebene biegt**
+
+$$
+M_{y,Ed} = 75\,\mathrm{kNm}
+$$
+
+**Schubfläche des Stegs oder Blechs**
+
+$$
+A_{v,z} = 4273\,\mathrm{mm}^{2}
+$$
+
+**Elastisches Widerstandsmoment, in der Ebene des Stegs oder Blechs**
+
+$$
+W_{el,y} = 1157.06\,\mathrm{cm}^{3}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{M_{y,Ed}}{W_{el,y}} = \frac{75\,\mathrm{kNm}}{1157.06\,\mathrm{cm}^{3}} = 64.8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = \sqrt{\left(\frac{V_{z,Ed}}{A_{v,z}}\right)^{2}} = \sqrt{\left(\frac{150\,\mathrm{kN}}{4273\,\mathrm{mm}^{2}}\right)^{2}} = 35.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(64.8\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(35.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 88.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 88.9\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{88.9\,\mathrm{N}/\mathrm{mm}^{2}} = 3.80 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Knicken der Bleche
+
+#### Knicken der Bleche – Volle Last
+
+##### Fahne, zwischen 0 und 120 mm
+
+**Der grösste Druck an seinem Rand, als stünde das ganze Blech unter ihm** *(nach Vorgabe)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t} = \frac{6 \cdot 0\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} - \frac{-150\,\mathrm{kN}}{200\,\mathrm{mm} \cdot 10\,\mathrm{mm}} = 75\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Von der Stelle, die es hält, so weit der Druck reicht, mit den gedrückten Blechen, die in seiner Ebene anschliessen**
+
+$$
+\ell_{frei} = 120\,\mathrm{mm}
+$$
+
+**Knicklänge: das eine Ende kann quer ausweichen** *(nach Vorgabe)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei} = 1.2 \cdot 120\,\mathrm{mm} = 144\,\mathrm{mm}
+$$
+
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{K} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 144\,\mathrm{mm}}{\pi \cdot 10\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.653
+$$
+
+**Abminderung nach der Knickspannungskurve c** *(SIA 263:2013, 4.5.1.4, (8); Tabelle 8)*
+
+$$
+\chi_{K} = 0.754
+$$
+
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{K,Rd} = \chi_{K} \cdot f_{yd,\text{S355}} = 0.754 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 254.8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druckspannung gegen Knickspannung**
+
+$$
+\sigma_{K,Ed} = 75\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{K,Rd} = 254.8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Kn,\text{Volle Last}} = \frac{\sigma_{K,Rd}}{\sigma_{K,Ed}} = \frac{254.8\,\mathrm{N}/\mathrm{mm}^{2}}{75\,\mathrm{N}/\mathrm{mm}^{2}} = 3.40 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Wand hinter einem Blech
+
+#### Wand hinter einem Blech – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Fahne an Stütze, Ausweichen des Stegs | $0.21$ |
+| Fahne an Stütze, Fliessen des Stegs | $0.15$ |
+
+##### Fahne an Stütze, Ausweichen des Stegs
+
+**Quer zur Wand**
+
+$$
+N_{Ed} = 150\,\mathrm{kN}
+$$
+
+**Moment, das am einen Ende des Blechs zieht und am andern drückt**
+
+$$
+M_{\ell,Ed} = 0\,\mathrm{kNm}
+$$
+
+**Moment um die Kante des Blechs, ohne das aus dem Versatz gezogener Bleche**
+
+$$
+M_{s,Ed} = 0\,\mathrm{kNm}
+$$
+
+**Der grösste Druck, als wäre er auf der ganzen Länge so gross** *(nach Vorgabe)*
+
+$$
+F_{Ed} = \frac{6 \cdot M_{\ell,Ed}}{b_w} - N_{Ed} = \frac{6 \cdot 0\,\mathrm{kNm}}{335\,\mathrm{mm}} - \left(-150\,\mathrm{kN}\right) = 150\,\mathrm{kN}
+$$
+
+**Längsspannung des Stabs an dieser Stelle, bezogen auf f\_yd**
+
+$$
+\eta_x = 0
+$$
+
+**Beiwert für die Schlankheit des Flanschs** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_1 = \min\left[\sqrt[4]{\frac{b / 2}{5 \cdot t_f}};\ 1.25\right] = \min\left[\sqrt[4]{\frac{180\,\mathrm{mm} / 2}{5 \cdot 13.5\,\mathrm{mm}}};\ 1.25\right] = 1.075
+$$
+
+**Beiwert für die Schlankheit des Stegs** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_2 = \max\left[\sqrt{\frac{60 \cdot t_w}{h - t_f}};\ 1\right] = \max\left[\sqrt{\frac{60 \cdot 8.6\,\mathrm{mm}}{400\,\mathrm{mm} - 13.5\,\mathrm{mm}}};\ 1\right] = 1.155
+$$
+
+**Beiwert für die Länge, auf der die Kraft angreift** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_3 = \min\left[1 + \frac{s_s}{h - t_f};\ 1.5\right] = \min\left[1 + \frac{200\,\mathrm{mm}}{400\,\mathrm{mm} - 13.5\,\mathrm{mm}};\ 1.5\right] = 1.5
+$$
+
+**Beiwert für die Längsspannung im Stab** *(SIA 263:2013, 4.6.3.1)*
+
+$$
+\beta_4 = \min\left[1.5 - \eta_x;\ 1\right] = \min\left[1.5 - 0;\ 1\right] = 1
+$$
+
+**Der Steg, bis er ausweicht** *(SIA 263:2013, 4.6.3.1, (15))*
+
+$$
+\begin{aligned}
+  F_{E,Rd} &= \frac{0.5 \cdot \left(t_w\right)^{2} \cdot f_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} \cdot \sqrt{\frac{E_{a,\text{S355}}}{f_{y,\text{S355}}} \cdot \frac{t_f}{t_w}} \cdot \beta_1 \cdot \beta_2 \cdot \beta_3 \cdot \beta_4 \\
+  &= \frac{0.5 \cdot \left(8.6\,\mathrm{mm}\right)^{2} \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} \cdot \sqrt{\frac{210000\,\mathrm{N}/\mathrm{mm}^{2}}{355\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \frac{13.5\,\mathrm{mm}}{8.6\,\mathrm{mm}}} \cdot 1.075 \cdot 1.155 \cdot 1.5 \cdot 1 \\
+  &= 709.6\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Druck gegen das Ausweichen des Stegs**
+
+$$
+F_{Ed} = 150\,\mathrm{kN} \quad \le \quad F_{E,Rd} = 709.6\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{F,\text{Volle Last}} = \frac{F_{E,Rd}}{F_{Ed}} = \frac{709.6\,\mathrm{kN}}{150\,\mathrm{kN}} = 4.73 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Freier Knoten: Träger rundum geschweisst
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+**Die Teile: x nach rechts, y vom Betrachter weg, z nach oben**
+
+| Teil | Woraus | $x, y, z\ [\mathrm{mm}]$ | $\ell\ [\mathrm{mm}]$ | Zeigt nach x, y, z |
+| :--- | :--- | ---: | ---: | ---: |
+| Stütze | HEB 200 | $0, 0, -500$ | $1000$ | $0.00, 0.00, 1.00$ |
+| Träger | IPE 240 | $100, 0, 0$ | $500$ | $1.00, 0.00, 0.00$ |
+
+**Was sie verbindet, und ob das Gleichgewicht allein die Kraft darin sagt**
+
+| Fuge | Womit | Eindeutig |
+| :--- | :--- | :--- |
+| Träger an Stütze | Kehlnaht 5 mm, zusammen 788 mm lang | ja |
+
+**Was an den Enden wirkt, in den Achsen des Teils, x ab seinem Anfang**
+
+| Kombination | Teil | $x\ [\mathrm{mm}]$ | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | Träger | $500$ | $0.0$ | $0.0$ | $40.0$ | $0.0$ | $-10.0$ | $0.0$ |
+
+> **Annahme:** Was durch einen Schnitt geht, sagt das Gleichgewicht der losen Seite: jede Fuge greift an ihren Teilen in einem Punkt an, in ihrer Mitte.
+
+> **Annahme:** Zieht eine Kraft an zwei Blechen, die flach aufeinander liegen, richten sie sich auf: ihr Versatz biegt sie dann nicht quer. Drückt sie, zählt er ganz. Ein eigenes Moment zählt immer.
+
+#### Nicht geprüft
+
+Ob sich Teile durchdringen, und ob man die Schrauben anziehen und die Nähte schweissen kann.
+
+Das Knicken und Kippen der Stäbe: hier zählen nur ihre Querschnitte am Knoten.
+
+Das Kippen hoher, schlanker Bleche unter Biegung.
+
+Wie ungleich eine Kraft in einem Teil steht, das nur an seinen Rändern geschweisst ist.
+
+Wie sehr sich der Knoten verformt und dreht.
+
+Ermüdung, Erdbeben und Brand.
+
+> **Hinweis:** Träger an Stütze: Eine Kehlnaht ist in der Regel höchstens 0.7-mal so dick wie das dünnere Teil, hier 4.3 mm (SIA 263:2013, 6.3.6.3).
+
+### Kehlnähte
+
+#### Kehlnähte – Volle Last
+
+##### Träger an Stütze
+
+**Was die Fuge überträgt, in ihrer Mitte x = 100, y = 0, z = 0 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.0$ | $0.0$ | $-40.0$ | $0.00$ | $30.00$ | $0.00$ |
+
+**Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Länge aller Nähte dieser Fuge**
+
+$$
+\ell = 788.4\,\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = -60, z = 120 mm**
+
+$$
+q_x = 542\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = -60, z = 120 mm**
+
+$$
+q_y = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 100, y = -60, z = 120 mm**
+
+$$
+q_z = -50.7\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Zusammen, unabhängig von der Richtung** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(542\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(0\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(-50.7\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 544.4\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft gegen Widerstand der Naht**
+
+$$
+q_{Ed} = 544.4\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{w,\text{Volle Last}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{544.4\,\mathrm{N}/\mathrm{mm}} = 2.25 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Riss und Fliessen neben den Fugen
+
+#### Riss und Fliessen neben den Fugen – Volle Last
+
+Keine Einwirkung → kein Nachweis.
+
+### Schnitte der Teile
+
+#### Schnitte der Teile – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Träger, 0 mm vom Anfang | $0.29$ |
+| Stütze, 0 mm vom Anfang | $0.19$ |
+| Stütze, 500 mm vom Anfang | $0.19$ |
+| Träger, 500 mm vom Anfang | $0.14$ |
+
+##### Träger, 0 mm vom Anfang
+
+**Querkraft längs des Stegs oder Blechs**
+
+$$
+V_{z,Ed} = 40\,\mathrm{kN}
+$$
+
+**Moment, das den Steg oder das Blech in seiner Ebene biegt**
+
+$$
+M_{y,Ed} = 30\,\mathrm{kNm}
+$$
+
+**Schubfläche des Stegs oder Blechs**
+
+$$
+A_{v,z} = 1916\,\mathrm{mm}^{2}
+$$
+
+**Elastisches Widerstandsmoment, in der Ebene des Stegs oder Blechs**
+
+$$
+W_{el,y} = 324.49\,\mathrm{cm}^{3}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{M_{y,Ed}}{W_{el,y}} = \frac{30\,\mathrm{kNm}}{324.49\,\mathrm{cm}^{3}} = 92.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = \sqrt{\left(\frac{V_{z,Ed}}{A_{v,z}}\right)^{2}} = \sqrt{\left(\frac{40\,\mathrm{kN}}{1916\,\mathrm{mm}^{2}}\right)^{2}} = 20.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(92.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(20.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 99.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 99.3\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{99.3\,\mathrm{N}/\mathrm{mm}^{2}} = 3.41 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Wand hinter einem Blech
+
+#### Wand hinter einem Blech – Volle Last
+
+> **Hinweis:** «Träger an Stütze»: eine Kraft trifft quer auf «Stütze». Wie sie sich dort örtlich verteilt, ist nicht geprüft.
+
+### Freier Knoten: Fahne über dem Träger
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+**Die Teile: x nach rechts, y vom Betrachter weg, z nach oben**
+
+| Teil | Woraus | $x, y, z\ [\mathrm{mm}]$ | $\ell\ [\mathrm{mm}]$ | Zeigt nach x, y, z |
+| :--- | :--- | ---: | ---: | ---: |
+| Träger | HEA 200 | $0, 0, 0$ | $600$ | $1.00, 0.00, 0.00$ |
+| Fahne | Blech 240 × 15 mm | $220, 0, 215$ | $160$ | $1.00, 0.00, 0.00$ |
+| Pfosten | Blech 180 × 15 mm | $300, 15, 215$ | $400$ | $0.00, 0.00, 1.00$ |
+
+**Was sie verbindet, und ob das Gleichgewicht allein die Kraft darin sagt**
+
+| Fuge | Womit | Eindeutig |
+| :--- | :--- | :--- |
+| Fahne an Träger | Kehlnaht 5 mm, zusammen 320 mm lang | ja |
+| Pfosten an Fahne | 4 Schrauben M20 8.8 | ja |
+
+**Was an den Enden wirkt, in den Achsen des Teils, x ab seinem Anfang**
+
+| Kombination | Teil | $x\ [\mathrm{mm}]$ | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | Pfosten | $400$ | $-20.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+| Mit Wind | Pfosten | $400$ | $60.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+
+> **Annahme:** Was durch einen Schnitt geht, sagt das Gleichgewicht der losen Seite: jede Fuge greift an ihren Teilen in einem Punkt an, in ihrer Mitte.
+
+> **Annahme:** Zieht eine Kraft an zwei Blechen, die flach aufeinander liegen, richten sie sich auf: ihr Versatz biegt sie dann nicht quer. Drückt sie, zählt er ganz. Ein eigenes Moment zählt immer.
+
+#### Nicht geprüft
+
+Ob sich Teile durchdringen, und ob man die Schrauben anziehen und die Nähte schweissen kann.
+
+Das Knicken und Kippen der Stäbe: hier zählen nur ihre Querschnitte am Knoten.
+
+Das Kippen hoher, schlanker Bleche unter Biegung.
+
+Wie ungleich eine Kraft in einem Teil steht, das nur an seinen Rändern geschweisst ist.
+
+Wie sehr sich der Knoten verformt und dreht.
+
+Ermüdung, Erdbeben und Brand.
+
+### Kehlnähte
+
+#### Kehlnähte – Volle Last
+
+##### Fahne an Träger
+
+**Was die Fuge überträgt, in ihrer Mitte x = 300, y = 0, z = 95 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.0$ | $0.0$ | $-20.0$ | $-0.30$ | $0.00$ | $0.00$ |
+
+**Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Länge aller Nähte dieser Fuge**
+
+$$
+\ell = 320\,\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 220, y = 8, z = 95 mm**
+
+$$
+q_x = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 220, y = 8, z = 95 mm**
+
+$$
+q_y = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 220, y = 8, z = 95 mm**
+
+$$
+q_z = -187.5\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Zusammen, unabhängig von der Richtung** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(0\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(0\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(-187.5\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 187.5\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft gegen Widerstand der Naht**
+
+$$
+q_{Ed} = 187.5\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{w,\text{Volle Last}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{187.5\,\mathrm{N}/\mathrm{mm}} = 6.53 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Kehlnähte – Mit Wind
+
+##### Fahne an Träger
+
+**Was die Fuge überträgt, in ihrer Mitte x = 300, y = 0, z = 95 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.0$ | $0.0$ | $60.0$ | $0.00$ | $0.00$ | $0.00$ |
+
+Ohne das Moment aus dem Versatz der Bleche: sie werden gezogen und richten sich auf.
+
+**Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Länge aller Nähte dieser Fuge**
+
+$$
+\ell = 320\,\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 220, y = 8, z = 95 mm**
+
+$$
+q_x = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 220, y = 8, z = 95 mm**
+
+$$
+q_y = 0\,\mathrm{N}/\mathrm{mm}
+$$
+
+**An der am stärksten beanspruchten Stelle: x = 220, y = 8, z = 95 mm**
+
+$$
+q_z = 187.5\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Zusammen, unabhängig von der Richtung** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(0\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(0\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(187.5\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 187.5\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Wurzelschnitt** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Widerstand einer Kehlnaht je Länge, Schenkelschnitt** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_{y,\text{S355}}}{\gamma_{M2,\text{S355}}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Kraft gegen Widerstand der Naht**
+
+$$
+q_{Ed} = 187.5\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{w,\text{Mit Wind}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{187.5\,\mathrm{N}/\mathrm{mm}} = 6.53 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Schrauben
+
+#### Schrauben – Volle Last
+
+##### Pfosten an Fahne
+
+**Was die Fuge überträgt, in ihrer Mitte x = 285, y = 8, z = 275 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.0$ | $0.0$ | $-20.0$ | $-0.15$ | $0.30$ | $0.00$ |
+
+**Je Schraube, elastisch: r ab der Mitte, alle Schrauben gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{Q}_i = \frac{\vec{F}}{n} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r}_i \qquad J = \sum \left(r_i^{2} \cdot 1 - \vec{r}_i \, \vec{r}_i^{\,T}\right)
+$$
+
+**Quer zur Achse der am stärksten belasteten Schraube: x = 315, y = 8, z = 305 mm**
+
+$$
+F_{v,Ed} = 6.37\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**In ihrer Achse**
+
+$$
+F_{t,Ed} = 1.25\,\mathrm{kN}
+$$
+
+**Zugwiderstand einer Schraube** *(SIA 263:2013, Tabelle 16, (77))*
+
+$$
+F_{t,Rd} = 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.9 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 141.1\,\mathrm{kN}
+$$
+
+**Abscheren und Zug zusammen** *(SIA 263:2013, 6.2.2.6, (78))*
+
+$$
+\eta = \sqrt{\left(\frac{F_{v,Ed}}{F_{v,Rd}}\right)^{2} + \left(\frac{F_{t,Ed}}{F_{t,Rd}}\right)^{2}} = \sqrt{\left(\frac{6.37\,\mathrm{kN}}{94.1\,\mathrm{kN}}\right)^{2} + \left(\frac{1.25\,\mathrm{kN}}{141.1\,\mathrm{kN}}\right)^{2}} = 0.068
+$$
+
+**Abscheren und Zug zusammen**
+
+$$
+\eta = 0.068 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fvt,\text{Volle Last}} = \frac{1}{\eta} = \frac{1}{0.068} = 14.64 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Schrauben – Mit Wind
+
+##### Pfosten an Fahne
+
+**Was die Fuge überträgt, in ihrer Mitte x = 285, y = 8, z = 275 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.0$ | $0.0$ | $60.0$ | $0.45$ | $-0.90$ | $0.00$ |
+
+**Je Schraube, elastisch: r ab der Mitte, alle Schrauben gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{Q}_i = \frac{\vec{F}}{n} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r}_i \qquad J = \sum \left(r_i^{2} \cdot 1 - \vec{r}_i \, \vec{r}_i^{\,T}\right)
+$$
+
+**Quer zur Achse der am stärksten belasteten Schraube: x = 315, y = 8, z = 245 mm**
+
+$$
+F_{v,Ed} = 19.12\,\mathrm{kN}
+$$
+
+**Zugfestigkeit der Schraube, Klasse 8.8** *(SIA 263:2013, 3.4.2, Tabelle 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Spannungsquerschnitt M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Scherwiderstand einer Schraube, je Fuge** *(SIA 263:2013, Tabelle 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**In ihrer Achse**
+
+$$
+F_{t,Ed} = 3.75\,\mathrm{kN}
+$$
+
+**Zugwiderstand einer Schraube** *(SIA 263:2013, Tabelle 16, (77))*
+
+$$
+F_{t,Rd} = 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2,\text{S355}}} = 0.9 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 141.1\,\mathrm{kN}
+$$
+
+**Abscheren und Zug zusammen** *(SIA 263:2013, 6.2.2.6, (78))*
+
+$$
+\eta = \sqrt{\left(\frac{F_{v,Ed}}{F_{v,Rd}}\right)^{2} + \left(\frac{F_{t,Ed}}{F_{t,Rd}}\right)^{2}} = \sqrt{\left(\frac{19.12\,\mathrm{kN}}{94.1\,\mathrm{kN}}\right)^{2} + \left(\frac{3.75\,\mathrm{kN}}{141.1\,\mathrm{kN}}\right)^{2}} = 0.205
+$$
+
+**Abscheren und Zug zusammen**
+
+$$
+\eta = 0.205 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fvt,\text{Mit Wind}} = \frac{1}{\eta} = \frac{1}{0.205} = 4.88 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Lochleibung
+
+#### Lochleibung – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Pfosten an Fahne: Pfosten | $0.03$ |
+| Pfosten an Fahne: Fahne | $0.03$ |
+
+##### Pfosten an Fahne: Pfosten
+
+**Was die Schraube bei x = 315, y = 8, z = 245 mm auf den Rand des Lochs drückt**
+
+$$
+F_{1,Ed} = 6.25\,\mathrm{kN}
+$$
+
+**In der Längsrichtung des Schraubenbilds** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,1} &= 0.85 \cdot \frac{p_{1,1} - d_0 / 2}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 231.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Was die Schraube bei x = 315, y = 8, z = 245 mm auf den Rand des Lochs drückt**
+
+$$
+F_{2,Ed} = 1.25\,\mathrm{kN}
+$$
+
+**Quer dazu** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,2} &= 0.85 \cdot \frac{p_{1,2} - d_0 / 2}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 231.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Beide Richtungen zusammen, quadratisch** *(nach Vorgabe)*
+
+$$
+\eta = \sqrt{\left(\frac{F_{1,Ed}}{F_{b,Rd,1}}\right)^{2} + \left(\frac{F_{2,Ed}}{F_{b,Rd,2}}\right)^{2}} = \sqrt{\left(\frac{6.25\,\mathrm{kN}}{231.7\,\mathrm{kN}}\right)^{2} + \left(\frac{1.25\,\mathrm{kN}}{231.7\,\mathrm{kN}}\right)^{2}} = 0.028
+$$
+
+**Lochleibung gegen ihren Widerstand**
+
+$$
+\eta = 0.028 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Volle Last}} = \frac{1}{\eta} = \frac{1}{0.028} = 36.36 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Lochleibung – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Pfosten an Fahne: Pfosten | $0.13$ |
+| Pfosten an Fahne: Fahne | $0.13$ |
+
+##### Pfosten an Fahne: Pfosten
+
+**Was die Schraube bei x = 315, y = 8, z = 245 mm auf den Rand des Lochs drückt**
+
+$$
+F_{1,Ed} = 18.75\,\mathrm{kN}
+$$
+
+**In der Längsrichtung des Schraubenbilds** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,1} &= 0.85 \cdot \frac{e_{1,1}}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t \\
+  &= 0.85 \cdot \frac{30\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 141.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Was die Schraube bei x = 315, y = 8, z = 245 mm auf den Rand des Lochs drückt**
+
+$$
+F_{2,Ed} = 3.75\,\mathrm{kN}
+$$
+
+**Quer dazu** *(SIA 263:2013, Tabelle 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,2} &= 0.85 \cdot \frac{p_{1,2} - d_0 / 2}{d_0} \cdot \frac{f_{u,\text{S355}}}{\gamma_{M2,\text{S355}}} \cdot d \cdot t \\
+  &= 0.85 \cdot \frac{60\,\mathrm{mm} - 22\,\mathrm{mm} / 2}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 15\,\mathrm{mm} \\
+  &= 231.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Beide Richtungen zusammen, quadratisch** *(nach Vorgabe)*
+
+$$
+\eta = \sqrt{\left(\frac{F_{1,Ed}}{F_{b,Rd,1}}\right)^{2} + \left(\frac{F_{2,Ed}}{F_{b,Rd,2}}\right)^{2}} = \sqrt{\left(\frac{18.75\,\mathrm{kN}}{141.9\,\mathrm{kN}}\right)^{2} + \left(\frac{3.75\,\mathrm{kN}}{231.7\,\mathrm{kN}}\right)^{2}} = 0.133
+$$
+
+**Lochleibung gegen ihren Widerstand**
+
+$$
+\eta = 0.133 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Fb,\text{Mit Wind}} = \frac{1}{\eta} = \frac{1}{0.133} = 7.51 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Riss und Fliessen neben den Fugen
+
+#### Riss und Fliessen neben den Fugen – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Pfosten an Fahne: Pfosten | $0.04$ |
+| Pfosten an Fahne: Fahne | $0.04$ |
+
+##### Pfosten an Fahne: Pfosten
+
+**Was die Fuge in dieser Richtung auf die Wand gibt**
+
+$$
+F_{1,Ed} = 20\,\mathrm{kN}
+$$
+
+**Streifen, auf den sich die Kraft unter 30° ausbreitet: 60 mm breit am Anfang, über 60 mm, höchstens so breit wie die Wand** *(nach Vorgabe)*
+
+$$
+b_{eff,1} = 129.3\,\mathrm{mm}
+$$
+
+**Der Streifen ohne seine Löcher** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+\begin{aligned}
+  R_{1,Rd} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot \left(b_{eff,1} - n_1 \cdot d_0\right) \cdot t}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(129.3\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm}}{1.25} \\
+  &= 469.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand der Wand**
+
+$$
+F_{1,Ed} = 20\,\mathrm{kN} \quad \le \quad R_{1,Rd} = 469.7\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{R,\text{Volle Last}} = \frac{R_{1,Rd}}{F_{1,Ed}} = \frac{469.7\,\mathrm{kN}}{20\,\mathrm{kN}} = 23.49 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Riss und Fliessen neben den Fugen – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Pfosten an Fahne: Pfosten | $0.13$ |
+| Pfosten an Fahne: Fahne | $0.13$ |
+
+##### Pfosten an Fahne: Pfosten
+
+**Was die Fuge in dieser Richtung auf die Wand gibt**
+
+$$
+F_{1,Ed} = 60\,\mathrm{kN}
+$$
+
+**Streifen, auf den sich die Kraft unter 30° ausbreitet: 60 mm breit am Anfang, über 60 mm, höchstens so breit wie die Wand** *(nach Vorgabe)*
+
+$$
+b_{eff,1} = 129.3\,\mathrm{mm}
+$$
+
+**Der Streifen ohne seine Löcher** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+\begin{aligned}
+  R_{1,Rd} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot \left(b_{eff,1} - n_1 \cdot d_0\right) \cdot t}{\gamma_{M2,\text{S355}}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(129.3\,\mathrm{mm} - 2 \cdot 22\,\mathrm{mm}\right) \cdot 15\,\mathrm{mm}}{1.25} \\
+  &= 469.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Kraft gegen Widerstand der Wand**
+
+$$
+F_{1,Ed} = 60\,\mathrm{kN} \quad \le \quad R_{1,Rd} = 469.7\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{R,\text{Mit Wind}} = \frac{R_{1,Rd}}{F_{1,Ed}} = \frac{469.7\,\mathrm{kN}}{60\,\mathrm{kN}} = 7.83 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Schnitte der Teile
+
+#### Schnitte der Teile – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Fahne, 150 mm über dem unteren Rand, ohne die Löcher | $0.24$ |
+| Fahne, so breit wie die Naht an «Träger» | $0.17$ |
+| Fahne, 150 mm über dem unteren Rand | $0.17$ |
+| Träger, 0 mm vom Anfang | $0.17$ |
+| Träger, 300 mm vom Anfang | $0.16$ |
+| Fahne, 65 mm vom Anfang | $0.11$ |
+| Fahne, 80 mm vom Anfang | $0.11$ |
+| Pfosten, 90 mm vom Anfang, ohne die Löcher | $0.03$ |
+| Pfosten, 60 mm vom Anfang | $0.02$ |
+| Pfosten, 400 mm vom Anfang | $0.02$ |
+
+##### Fahne, 150 mm über dem unteren Rand, ohne die Löcher
+
+Die Löcher liegen neben der Mitte: die Schwerachse rückt um 5.7 mm, und die Momente gelten um sie.
+
+**Normalkraft**
+
+$$
+N_{Ed} = 20\,\mathrm{kN}
+$$
+
+**Moment, das den Steg oder das Blech in seiner Ebene biegt**
+
+$$
+M_{y,Ed} = 0.114\,\mathrm{kNm}
+$$
+
+**Moment, das ihn quer dazu biegt**
+
+$$
+M_{z,Ed} = 0.3\,\mathrm{kNm}
+$$
+
+**Querschnittsfläche**
+
+$$
+A = 1740\,\mathrm{mm}^{2}
+$$
+
+**Elastisches Widerstandsmoment, in der Ebene des Stegs oder Blechs**
+
+$$
+W_{el,y} = 50.12\,\mathrm{cm}^{3}
+$$
+
+**Elastisches Widerstandsmoment, quer dazu**
+
+$$
+W_{el,z} = 4.35\,\mathrm{cm}^{3}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{N_{Ed}}{A} + \frac{M_{y,Ed}}{W_{el,y}} + \frac{M_{z,Ed}}{W_{el,z}} = \frac{20\,\mathrm{kN}}{1740\,\mathrm{mm}^{2}} + \frac{0.114\,\mathrm{kNm}}{50.12\,\mathrm{cm}^{3}} + \frac{0.3\,\mathrm{kNm}}{4.35\,\mathrm{cm}^{3}} = 82.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = 0 = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(82.7\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 82.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 82.7\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{82.7\,\mathrm{N}/\mathrm{mm}^{2}} = 4.09 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Schnitte der Teile – Mit Wind
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Träger, 0 mm vom Anfang | $0.50$ |
+| Träger, 300 mm vom Anfang | $0.48$ |
+| Fahne, 65 mm vom Anfang | $0.34$ |
+| Fahne, 80 mm vom Anfang | $0.34$ |
+| Fahne, 150 mm über dem unteren Rand, ohne die Löcher | $0.12$ |
+| Pfosten, 90 mm vom Anfang, ohne die Löcher | $0.10$ |
+| Fahne, so breit wie die Naht an «Träger» | $0.07$ |
+| Fahne, 150 mm über dem unteren Rand | $0.07$ |
+| Pfosten, 60 mm vom Anfang | $0.07$ |
+| Pfosten, 400 mm vom Anfang | $0.07$ |
+
+##### Träger, 0 mm vom Anfang
+
+**Querkraft längs des Stegs oder Blechs**
+
+$$
+V_{z,Ed} = 60\,\mathrm{kN}
+$$
+
+**Moment, das den Teil verdreht**
+
+$$
+T_{Ed} = 0.9\,\mathrm{kNm}
+$$
+
+**Moment, das den Steg oder das Blech in seiner Ebene biegt**
+
+$$
+M_{y,Ed} = 18\,\mathrm{kNm}
+$$
+
+**Schubfläche des Stegs oder Blechs**
+
+$$
+A_{v,z} = 1811\,\mathrm{mm}^{2}
+$$
+
+**Widerstand gegen Verdrehen: Moment durch Schubspannung**
+
+$$
+W_T = 14.89\,\mathrm{cm}^{3}
+$$
+
+**Elastisches Widerstandsmoment, in der Ebene des Stegs oder Blechs**
+
+$$
+W_{el,y} = 388.84\,\mathrm{cm}^{3}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{M_{y,Ed}}{W_{el,y}} = \frac{18\,\mathrm{kNm}}{388.84\,\mathrm{cm}^{3}} = 46.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = \sqrt{\left(\frac{V_{z,Ed}}{A_{v,z}}\right)^{2}} + \frac{T_{Ed}}{W_T} = \sqrt{\left(\frac{60\,\mathrm{kN}}{1811\,\mathrm{mm}^{2}}\right)^{2}} + \frac{0.9\,\mathrm{kNm}}{14.89\,\mathrm{cm}^{3}} = 93.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\begin{aligned}
+  \sigma_{v,Ed} &= \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} \\
+  &= \sqrt{\left(46.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(93.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+  &= 168.6\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 168.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Mit Wind}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{168.6\,\mathrm{N}/\mathrm{mm}^{2}} = 2.01 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+
+### Knicken der Bleche
+
+#### Knicken der Bleche – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Pfosten an Fahne: der Streifen in «Fahne» | $0.34$ |
+| Fahne, zwischen 0 und 150 mm über dem unteren Rand | $0.26$ |
+| Pfosten an Fahne: der Streifen in «Pfosten» | $0.13$ |
+| Pfosten, zwischen 60 und 400 mm | $0.09$ |
+| Fahne, zwischen 65 und 80 mm | $0.02$ |
+
+##### Pfosten an Fahne: der Streifen in «Fahne»
+
+**Streifen, auf den sich die Kraft unter 30° ausbreitet** *(nach Vorgabe)*
+
+$$
+b_{eff} = 129.3\,\mathrm{mm}
+$$
+
+**Druckspannung im Streifen**
+
+$$
+\sigma_{K,Ed} = \frac{F_{Ed}}{b_{eff} \cdot t} = \frac{20\,\mathrm{kN}}{129.3\,\mathrm{mm} \cdot 15\,\mathrm{mm}} = 10.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Von der Stelle, die es hält, so weit der Druck reicht, mit den gedrückten Blechen, die in seiner Ebene anschliessen**
+
+$$
+\ell_{frei} = 520\,\mathrm{mm}
+$$
+
+**Knicklänge: das eine Ende kann quer ausweichen** *(nach Vorgabe)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei} = 1.2 \cdot 520\,\mathrm{mm} = 624\,\mathrm{mm}
+$$
+
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{K} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 624\,\mathrm{mm}}{\pi \cdot 15\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 1.886
+$$
+
+**Abminderung nach der Knickspannungskurve c** *(SIA 263:2013, 4.5.1.4, (8); Tabelle 8)*
+
+$$
+\chi_{K} = 0.217
+$$
+
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{K,Rd} = \chi_{K} \cdot f_{yd,\text{S355}} = 0.217 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 73.3\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Kritische Spannung**
+
+$$
+\sigma_{cr} = \frac{\pi^{2} \cdot E_{a,\text{S355}} \cdot \left(t\right)^{2}}{12 \cdot \left(L_K\right)^{2}} = \frac{\pi^{2} \cdot 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(15\,\mathrm{mm}\right)^{2}}{12 \cdot \left(624\,\mathrm{mm}\right)^{2}} = 99.8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Die Kraft greift neben der Ebene des Blechs an und biegt es quer**
+
+$$
+\sigma_{z} = \frac{6 \cdot M_{z,Ed}}{b_K \cdot \left(t\right)^{2}} = \frac{6 \cdot 0.3\,\mathrm{kNm}}{129.3\,\mathrm{mm} \cdot \left(15\,\mathrm{mm}\right)^{2}} = 61.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druck und Biegung zusammen, mit ω = 1** *(SIA 263:2013, 5.1.10.2, (51); 5.1.10.4)*
+
+$$
+\begin{aligned}
+  \eta &= \frac{\sigma_{K,Ed}}{\sigma_{K,Rd}} + \frac{1}{1 - \frac{\sigma_{K,Ed}}{\sigma_{cr}}} \cdot \frac{\sigma_{z}}{f_{yd,\text{S355}}} \\
+  &= \frac{10.3\,\mathrm{N}/\mathrm{mm}^{2}}{73.3\,\mathrm{N}/\mathrm{mm}^{2}} + \frac{1}{1 - \frac{10.3\,\mathrm{N}/\mathrm{mm}^{2}}{99.8\,\mathrm{N}/\mathrm{mm}^{2}}} \cdot \frac{61.9\,\mathrm{N}/\mathrm{mm}^{2}}{338\,\mathrm{N}/\mathrm{mm}^{2}} \\
+  &= 0.345
+\end{aligned}
+$$
+
+**Druck und Biegung zusammen**
+
+$$
+\eta = 0.345 \quad \le \quad 1 = 1
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Kn,\text{Volle Last}} = \frac{1}{\eta} = \frac{1}{0.345} = 2.90 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Knicken der Bleche – Mit Wind
+
+##### Fahne, zwischen 65 und 80 mm
+
+**Der grösste Druck an seinem Rand, als stünde das ganze Blech unter ihm** *(nach Vorgabe)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t} = \frac{6 \cdot 0.9\,\mathrm{kNm}}{15\,\mathrm{mm} \cdot \left(240\,\mathrm{mm}\right)^{2}} - \frac{0\,\mathrm{kN}}{240\,\mathrm{mm} \cdot 15\,\mathrm{mm}} = 6.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Von der Stelle, die es hält, so weit der Druck reicht, mit den gedrückten Blechen, die in seiner Ebene anschliessen**
+
+$$
+\ell_{frei} = 15\,\mathrm{mm}
+$$
+
+**Knicklänge: das eine Ende kann quer ausweichen** *(nach Vorgabe)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei} = 1.2 \cdot 15\,\mathrm{mm} = 18\,\mathrm{mm}
+$$
+
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{K} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 18\,\mathrm{mm}}{\pi \cdot 15\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.054
+$$
+
+**Abminderung nach der Knickspannungskurve c** *(SIA 263:2013, 4.5.1.4, (8); Tabelle 8)*
+
+$$
+\chi_{K} = 1
+$$
+
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{K,Rd} = \chi_{K} \cdot f_{yd,\text{S355}} = 1 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 338.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druckspannung gegen Knickspannung**
+
+$$
+\sigma_{K,Ed} = 6.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{K,Rd} = 338.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Kn,\text{Mit Wind}} = \frac{\sigma_{K,Rd}}{\sigma_{K,Ed}} = \frac{338.1\,\mathrm{N}/\mathrm{mm}^{2}}{6.2\,\mathrm{N}/\mathrm{mm}^{2}} = 54.10 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Wand hinter einem Blech
+
+#### Wand hinter einem Blech – Volle Last
+
+**Wie sehr jede Stelle ausgenützt ist**
+
+| Ort | $\eta$ |
+| :--- | ---: |
+| Fahne an Träger, Fliessen des Stegs | $0.36$ |
+| Fahne an Träger, Ausweichen des Stegs | $0.04$ |
+
+##### Fahne an Träger, Fliessen des Stegs
+
+**So weit trägt der Steg über das Blech hinaus mit: 5 · t\_f, höchstens bis zum Ende des Stabs** *(SIA 263:2013, 4.6.2.1, Figur 10)*
+
+$$
+c_1 = 50\,\mathrm{mm}
+$$
+
+**So weit trägt der Steg über das Blech hinaus mit: 5 · t\_f, höchstens bis zum Ende des Stabs** *(SIA 263:2013, 4.6.2.1, Figur 10)*
+
+$$
+c_2 = 50\,\mathrm{mm}
+$$
+
+**Länge, auf der der Steg trägt** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_w = \ell + c_1 + c_2 = 160\,\mathrm{mm} + 50\,\mathrm{mm} + 50\,\mathrm{mm} = 260\,\mathrm{mm}
+$$
+
+**Quer zur Wand**
+
+$$
+N_{Ed} = 20\,\mathrm{kN}
+$$
+
+**Moment, das am einen Ende des Blechs zieht und am andern drückt**
+
+$$
+M_{\ell,Ed} = 0\,\mathrm{kNm}
+$$
+
+**Moment um die Kante des Blechs, ohne das aus dem Versatz gezogener Bleche**
+
+$$
+M_{s,Ed} = 0.3\,\mathrm{kNm}
+$$
+
+**Quer zum Flansch, am stärker belasteten Ende; ein Moment um die Kante biegt den Steg plastisch** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_w \cdot t_w} \cdot \left(N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{b_w}\right) + \frac{4 \cdot M_{s,Ed}}{b_w \cdot \left(t_w\right)^{2}} \\
+  &= \frac{1}{260\,\mathrm{mm} \cdot 6.5\,\mathrm{mm}} \cdot \left(20\,\mathrm{kN} + \frac{6 \cdot 0\,\mathrm{kNm}}{260\,\mathrm{mm}}\right) + \frac{4 \cdot 0.3\,\mathrm{kNm}}{260\,\mathrm{mm} \cdot \left(6.5\,\mathrm{mm}\right)^{2}} \\
+  &= 121.1\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**In der Ebene der Wand**
+
+$$
+V_{Ed} = 0\,\mathrm{kN}
+$$
+
+**Längs zum Flansch** *(nach Vorgabe)*
+
+$$
+\tau = \frac{V_{Ed}}{b_w \cdot t_w} = \frac{0\,\mathrm{kN}}{260\,\mathrm{mm} \cdot 6.5\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(121.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 121.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 121.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{F,\text{Volle Last}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{121.1\,\mathrm{N}/\mathrm{mm}^{2}} = 2.79 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Wand hinter einem Blech – Mit Wind
+
+##### Fahne an Träger, Fliessen des Stegs
+
+**So weit trägt der Steg über das Blech hinaus mit: 5 · t\_f, höchstens bis zum Ende des Stabs** *(SIA 263:2013, 4.6.2.1, Figur 10)*
+
+$$
+c_1 = 50\,\mathrm{mm}
+$$
+
+**So weit trägt der Steg über das Blech hinaus mit: 5 · t\_f, höchstens bis zum Ende des Stabs** *(SIA 263:2013, 4.6.2.1, Figur 10)*
+
+$$
+c_2 = 50\,\mathrm{mm}
+$$
+
+**Länge, auf der der Steg trägt** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_w = \ell + c_1 + c_2 = 160\,\mathrm{mm} + 50\,\mathrm{mm} + 50\,\mathrm{mm} = 260\,\mathrm{mm}
+$$
+
+**Quer zur Wand**
+
+$$
+N_{Ed} = 60\,\mathrm{kN}
+$$
+
+**Moment, das am einen Ende des Blechs zieht und am andern drückt**
+
+$$
+M_{\ell,Ed} = 0\,\mathrm{kNm}
+$$
+
+**Moment um die Kante des Blechs, ohne das aus dem Versatz gezogener Bleche**
+
+$$
+M_{s,Ed} = 0\,\mathrm{kNm}
+$$
+
+**Quer zum Flansch, am stärker belasteten Ende; ein Moment um die Kante biegt den Steg plastisch** *(nach Vorgabe)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_w \cdot t_w} \cdot \left(N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{b_w}\right) + \frac{4 \cdot M_{s,Ed}}{b_w \cdot \left(t_w\right)^{2}} \\
+  &= \frac{1}{260\,\mathrm{mm} \cdot 6.5\,\mathrm{mm}} \cdot \left(60\,\mathrm{kN} + \frac{6 \cdot 0\,\mathrm{kNm}}{260\,\mathrm{mm}}\right) + \frac{4 \cdot 0\,\mathrm{kNm}}{260\,\mathrm{mm} \cdot \left(6.5\,\mathrm{mm}\right)^{2}} \\
+  &= 35.5\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**In der Ebene der Wand**
+
+$$
+V_{Ed} = 0\,\mathrm{kN}
+$$
+
+**Längs zum Flansch** *(nach Vorgabe)*
+
+$$
+\tau = \frac{V_{Ed}}{b_w \cdot t_w} = \frac{0\,\mathrm{kN}}{260\,\mathrm{mm} \cdot 6.5\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(35.5\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 35.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Vergleichsspannung gegen Streckgrenze**
+
+$$
+\sigma_{v,Ed} = 35.5\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{F,\text{Mit Wind}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{35.5\,\mathrm{N}/\mathrm{mm}^{2}} = 9.52 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Freier Knoten: Strebe mit zwei Wegen
+
+**Zugfestigkeit des Schweissguts** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Form
+
+**Die Teile: x nach rechts, y vom Betrachter weg, z nach oben**
+
+| Teil | Woraus | $x, y, z\ [\mathrm{mm}]$ | $\ell\ [\mathrm{mm}]$ | Zeigt nach x, y, z |
+| :--- | :--- | ---: | ---: | ---: |
+| Stütze | HEB 200 | $0, 0, -500$ | $1000$ | $0.00, 0.00, 1.00$ |
+| Knotenblech | Blech 250 × 12 mm | $100, 0, 0$ | $250$ | $1.00, 0.00, 0.00$ |
+| Strebe | Blech 80 × 10 mm | $160, 11, 0$ | $300$ | $1.00, 0.00, 0.00$ |
+
+**Was sie verbindet, und ob das Gleichgewicht allein die Kraft darin sagt**
+
+| Fuge | Womit | Eindeutig |
+| :--- | :--- | :--- |
+| Knotenblech an Stütze | Kehlnaht 5 mm, zusammen 500 mm lang | ja |
+| Strebe an Knotenblech | 2 Schrauben M20 8.8 | nein |
+| Strebe an Knotenblech | Kehlnaht 4 mm, zusammen 80 mm lang | nein |
+
+**Was an den Enden wirkt, in den Achsen des Teils, x ab seinem Anfang**
+
+| Kombination | Teil | $x\ [\mathrm{mm}]$ | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | Strebe | $300$ | $60.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+
+> **Annahme:** Was durch einen Schnitt geht, sagt das Gleichgewicht der losen Seite: jede Fuge greift an ihren Teilen in einem Punkt an, in ihrer Mitte.
+
+> **Annahme:** Zieht eine Kraft an zwei Blechen, die flach aufeinander liegen, richten sie sich auf: ihr Versatz biegt sie dann nicht quer. Drückt sie, zählt er ganz. Ein eigenes Moment zählt immer.
+
+#### Nicht geprüft
+
+Ob sich Teile durchdringen, und ob man die Schrauben anziehen und die Nähte schweissen kann.
+
+Das Knicken und Kippen der Stäbe: hier zählen nur ihre Querschnitte am Knoten.
+
+Das Kippen hoher, schlanker Bleche unter Biegung.
+
+Wie ungleich eine Kraft in einem Teil steht, das nur an seinen Rändern geschweisst ist.
+
+Wie sehr sich der Knoten verformt und dreht.
+
+Ermüdung, Erdbeben und Brand.
+
+### Kehlnähte
+
+#### Kehlnähte – Volle Last
+
+> **Hinweis:** «Strebe an Knotenblech»: die Kraft hat hier zwei Wege. Wie sie sich teilt, sagt das Gleichgewicht allein nicht.
+
+### Schrauben
+
+#### Schrauben – Volle Last
+
+> **Hinweis:** «Strebe an Knotenblech»: die Kraft hat hier zwei Wege. Wie sie sich teilt, sagt das Gleichgewicht allein nicht.
+
+### Lochleibung
+
+#### Lochleibung – Volle Last
+
+> **Hinweis:** «Strebe an Knotenblech»: die Kraft hat hier zwei Wege. Wie sie sich teilt, sagt das Gleichgewicht allein nicht.
+
+### Riss und Fliessen neben den Fugen
+
+#### Riss und Fliessen neben den Fugen – Volle Last
+
+> **Hinweis:** «Strebe an Knotenblech»: die Kraft hat hier zwei Wege. Wie sie sich teilt, sagt das Gleichgewicht allein nicht.
+
+### Schnitte der Teile
+
+#### Schnitte der Teile – Volle Last
+
+> **Hinweis:** «Knotenblech»: die Kraft hat hier zwei Wege. Wie sie sich teilt, sagt das Gleichgewicht allein nicht.
+
+### Knicken der Bleche
+
+#### Knicken der Bleche – Volle Last
+
+> **Hinweis:** «Knotenblech»: die Kraft hat hier zwei Wege. Wie sie sich teilt, sagt das Gleichgewicht allein nicht.
+
+### Wand hinter einem Blech
+
+#### Wand hinter einem Blech – Volle Last
+
+> **Hinweis:** «Strebe an Knotenblech»: die Kraft hat hier zwei Wege. Wie sie sich teilt, sagt das Gleichgewicht allein nicht.
+
 ### Mauerwerk: Wand aus Kalksandstein
 
 **Dicke der Wand**
@@ -123855,6 +128556,12 @@ $$
 F_{b,Rd,s,x} = 2.4 \cdot \frac{f_{u}}{\gamma_{M2}} \cdot d \cdot t_s
 $$
 
+**Beide Richtungen zusammen, quadratisch** *(nach Vorgabe)*
+
+$$
+\eta = \sqrt{\left(\frac{F_{1,Ed}}{F_{b,Rd,1}}\right)^{2} + \left(\frac{F_{2,Ed}}{F_{b,Rd,2}}\right)^{2}}
+$$
+
 ### Riss durch die Löcher
 
 **Steg des Trägers: Schub durch die Lochreihe**
@@ -125919,6 +130626,216 @@ $$
 
 $$
 R_{Rd,b} = \frac{t \cdot \left(0.9 \cdot f_{u} \cdot H + \frac{f_{y}}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2}}
+$$
+
+### Kehlnähte
+
+**Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Zusammen, unabhängig von der Richtung** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+q_{Ed} = \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}}
+$$
+
+### Schrauben
+
+**Je Schraube, elastisch: r ab der Mitte, alle Schrauben gleich steif** *(nach Vorgabe)*
+
+$$
+\vec{Q}_i = \frac{\vec{F}}{n} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r}_i \qquad J = \sum \left(r_i^{2} \cdot 1 - \vec{r}_i \, \vec{r}_i^{\,T}\right)
+$$
+
+**Zugwiderstand einer Schraube** *(SIA 263:2013, Tabelle 16, (77))*
+
+$$
+F_{t,Rd} = 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
+$$
+
+**Abscheren und Zug zusammen** *(SIA 263:2013, 6.2.2.6, (78))*
+
+$$
+\eta = \sqrt{\left(\frac{F_{v,Ed}}{F_{v,Rd}}\right)^{2} + \left(\frac{F_{t,Ed}}{F_{t,Rd}}\right)^{2}}
+$$
+
+### Riss und Fliessen neben den Fugen
+
+**Der Streifen ohne seine Löcher** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+R_{1,Rd} = \frac{0.9 \cdot f_{u} \cdot \left(b_{eff,1} - n_1 \cdot d_0\right) \cdot t}{\gamma_{M2}}
+$$
+
+**Beide zusammen, linear** *(nach Vorgabe)*
+
+$$
+\eta = \frac{F_{1,Ed}}{R_{1,Rd}} + \frac{F_{2,Ed}}{R_{2,Rd}}
+$$
+
+**Der volle Streifen** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+R_{1,Rd} = b_{eff,1} \cdot t \cdot f_{yd}
+$$
+
+**Der Block, der gegen den Rand hin ausreisst: gezogen zwischen den 2 Schrauben einer Reihe, geschert auf beiden Seiten** *(SIA 263:2013, 6.2.4.3, (83))*
+
+$$
+R_{1,Rd} = \frac{0.9 \cdot f_{u} \cdot \left(w_1 - \left(n_1 - 1\right) \cdot d_0\right) \cdot t + \frac{f_{y}}{\sqrt{3}} \cdot 2 \cdot \left(\ell_1 + e_1\right) \cdot t}{\gamma_{M2}}
+$$
+
+### Schnitte der Teile
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{N_{Ed}}{A} + \frac{M_{y,Ed}}{W_{el,y}}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = \sqrt{\left(\frac{V_{z,Ed}}{A_{v,z}}\right)^{2}} + \frac{T_{Ed}}{W_T}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{N_{Ed}}{A} + \frac{M_{y,Ed}}{W_{el,y}} + \frac{M_{z,Ed}}{W_{el,z}}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = \sqrt{\left(\frac{V_{z,Ed}}{A_{v,z}}\right)^{2}}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = \sqrt{\left(\frac{V_{y,Ed}}{A_{v,y}}\right)^{2} + \left(\frac{V_{z,Ed}}{A_{v,z}}\right)^{2}} + \frac{T_{Ed}}{W_T}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{M_{y,Ed}}{W_{el,y}}
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{N_{Ed}}{A}
+$$
+
+**Schubspannung, alles zusammen**
+
+$$
+\tau = 0
+$$
+
+**Längsspannung, alles zusammen**
+
+$$
+\sigma = \frac{N_{Ed}}{A} + \frac{M_{z,Ed}}{W_{el,z}}
+$$
+
+### Knicken der Bleche
+
+**Der grösste Druck an seinem Rand, als stünde das ganze Blech unter ihm** *(nach Vorgabe)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t}
+$$
+
+**Knicklänge: das eine Ende kann quer ausweichen** *(nach Vorgabe)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei}
+$$
+
+**Kritische Spannung**
+
+$$
+\sigma_{cr} = \frac{\pi^{2} \cdot E_{a} \cdot \left(t\right)^{2}}{12 \cdot \left(L_K\right)^{2}}
+$$
+
+**Die Kraft greift neben der Ebene des Blechs an und biegt es quer**
+
+$$
+\sigma_{z} = \frac{6 \cdot M_{z,Ed}}{b_K \cdot \left(t\right)^{2}}
+$$
+
+**Druck und Biegung zusammen, mit ω = 1** *(SIA 263:2013, 5.1.10.2, (51); 5.1.10.4)*
+
+$$
+\eta = \frac{\sigma_{K,Ed}}{\sigma_{K,Rd}} + \frac{1}{1 - \frac{\sigma_{K,Ed}}{\sigma_{cr}}} \cdot \frac{\sigma_{z}}{f_{yd}}
+$$
+
+**Druckspannung im Streifen**
+
+$$
+\sigma_{K,Ed} = \frac{F_{Ed}}{b_{eff} \cdot t}
+$$
+
+### Wand hinter einem Blech
+
+**Länge, auf der der Steg trägt** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_w = \ell + c_1 + c_2
+$$
+
+**Quer zum Flansch, am stärker belasteten Ende; ein Moment um die Kante biegt den Steg plastisch** *(nach Vorgabe)*
+
+$$
+\sigma = \frac{1}{b_w \cdot t_w} \cdot \left(N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{b_w}\right) + \frac{4 \cdot M_{s,Ed}}{b_w \cdot \left(t_w\right)^{2}}
+$$
+
+**Längs zum Flansch** *(nach Vorgabe)*
+
+$$
+\tau = \frac{V_{Ed}}{b_w \cdot t_w}
+$$
+
+**Vom Blech bis dorthin, als stünde es in der Mitte**
+
+$$
+a_1 = \frac{b_1 - t_B}{2}
+$$
+
+**Was quer an der Wand zieht oder drückt, die Momente als gleich grosse Kräfte** *(nach Vorgabe)*
+
+$$
+F_{Ed} = N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{\ell} + \frac{2 \cdot M_{s,Ed}}{b_1}
+$$
+
+**Fliessmoment der Wand je Länge, neben der Längsspannung** *(nach Vorgabe)*
+
+$$
+m_{Rd} = \frac{\left(t\right)^{2} \cdot f_{yd}}{4} \cdot \left(1 - \left(\eta_x\right)^{2}\right)
+$$
+
+**Fliesslinien um das Blech, an den Rändern der Wand gelenkig** *(nach Vorgabe)*
+
+$$
+F_{Rd} = 2 \cdot m_{Rd} \cdot \left(\frac{\ell}{a_1} + 2 \cdot n_E \cdot \sqrt{\frac{b_1}{a_1}}\right)
+$$
+
+**Schub in der Wand auf beiden Seiten der Naht** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{Rd} = 2 \cdot \ell \cdot t \cdot \frac{\tau_{y}}{\gamma_{M1}}
+$$
+
+**Der grösste Druck, als wäre er auf der ganzen Länge so gross** *(nach Vorgabe)*
+
+$$
+F_{Ed} = \frac{6 \cdot M_{\ell,Ed}}{b_w} - N_{Ed}
 $$
 
 ### Mauerwerk
@@ -131503,12 +136420,6 @@ $$
 
 ### Kreuzung mit fünf Anschlüssen
 
-**Angaben zur Verbindung**
-
-$$
-
-$$
-
 **Was wo wirkt**
 
 | Kombination | N oben [kN] | N unten [kN] | V unten [kN] | M unten [kNm] | Grösster Schub im Steg [kN] |
@@ -131571,12 +136482,6 @@ $$
 
 ### Stützenkopf mit Strebe
 
-**Angaben zur Verbindung**
-
-$$
-
-$$
-
 **Was wo wirkt**
 
 | Kombination | N oben [kN] | N unten [kN] | V unten [kN] | M unten [kNm] | Grösster Schub im Steg [kN] |
@@ -131593,12 +136498,6 @@ $$
 > **Hinweis:** Druck von beiden Seiten – Volle Last: Keine Einwirkung → kein Nachweis.
 
 ### Zu dünne Stütze
-
-**Angaben zur Verbindung**
-
-$$
-
-$$
 
 **Was wo wirkt**
 
@@ -131801,12 +136700,6 @@ $$
 
 ### Zwei Streben über dem Fuss
 
-**Angaben zur Verbindung**
-
-$$
-
-$$
-
 **Was wo wirkt**
 
 | Kombination | N oben [kN] | N unten [kN] | V unten [kN] | M unten [kNm] | Grösster Schub im Steg [kN] |
@@ -131880,6 +136773,184 @@ $$
 > **Hinweis:** Anker auf Zug – Mit Wind, Biegung der Fussplatte – Mit Wind: Beide Flansche drücken: Die Anker bekommen keinen Zug.
 
 > **Hinweis:** Der Stahlknoten «Knoten ohne Anschluss» rechnet noch nicht – warum, steht bei ihm.
+
+### Schräger Träger an der Stütze
+
+**Was wo wirkt**
+
+| Kombination | $\text{Am Halt}\ F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | $30.1$ | $0.0$ | $-55.6$ | $-0.6$ | $26.2$ | $-0.3$ |
+| Mit Wind | $-7.8$ | $0.0$ | $-42.0$ | $-0.4$ | $4.2$ | $0.1$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Kehlnähte | Volle Last | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $q_{Ed} = 433.4\,\mathrm{N}/\mathrm{mm}$ | $2.82$ |
+| Schrauben | Mit Wind | – | – | – |
+| Lochleibung | Mit Wind | – | – | – |
+| Riss und Fliessen neben den Fugen | Volle Last | $1 = 1$ | $\eta = 0.319$ | $3.14$ |
+| Schnitte der Teile | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 106.4\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.18$ |
+| Knicken der Bleche | Mit Wind | $1 = 1$ | $\eta = 0.140$ | $7.16$ |
+| Wand hinter einem Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 46.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $7.31$ |
+
+> **Hinweis:** Schrauben – Mit Wind, Lochleibung – Mit Wind: «Träger an Blech»: die Schrauben stehen in einer einzigen Linie und tragen um sie kein Moment. Eine zweite Reihe setzen.
+
+### Fahne am Rechteckrohr
+
+**Was wo wirkt**
+
+| Kombination | $\text{Am Halt}\ F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | $8.0$ | $0.0$ | $-15.0$ | $0.0$ | $7.3$ | $0.0$ |
+| Mit Wind | $-8.0$ | $1.0$ | $-10.0$ | $-0.4$ | $-1.8$ | $0.3$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Kehlnähte | Mit Wind | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $q_{Ed} = 221.6\,\mathrm{N}/\mathrm{mm}$ | $5.52$ |
+| Riss und Fliessen neben den Fugen | Volle Last | – | – | – |
+| Schnitte der Teile | Mit Wind | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 94.6\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.57$ |
+| Knicken der Bleche | Mit Wind | $1 = 1$ | $\eta = 0.287$ | $3.49$ |
+| Wand hinter einem Blech | Volle Last | $F_{Rd} = 138.1\,\mathrm{kN}$ | $F_{Ed} = 62.0\,\mathrm{kN}$ | $2.23$ |
+
+> **Hinweis:** Riss und Fliessen neben den Fugen – Volle Last: Keine Einwirkung → kein Nachweis.
+
+### Fahne am Steg
+
+**Was wo wirkt**
+
+| Kombination | $\text{Am Halt}\ F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | $0.0$ | $0.0$ | $-60.0$ | $-0.3$ | $0.0$ | $0.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Kehlnähte | Volle Last | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $q_{Ed} = 150.0\,\mathrm{N}/\mathrm{mm}$ | $6.53$ |
+| Riss und Fliessen neben den Fugen | Volle Last | – | – | – |
+| Schnitte der Teile | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 136.3\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.48$ |
+| Knicken der Bleche | Volle Last | $\sigma_{K,Rd} = 232.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{K,Ed} = 126.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $1.84$ |
+| Wand hinter einem Blech | Volle Last | $V_{Rd} = 702.9\,\mathrm{kN}$ | $V_{Ed} = 60.0\,\mathrm{kN}$ | $11.71$ |
+
+> **Hinweis:** Riss und Fliessen neben den Fugen – Volle Last: Keine Einwirkung → kein Nachweis.
+
+### Lasche längs geschweisst
+
+**Was wo wirkt**
+
+| Kombination | $\text{Am Halt}\ F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | $110.0$ | $0.0$ | $0.0$ | $0.0$ | $55.0$ | $-1.2$ |
+| Mit Wind | $-25.0$ | $0.0$ | $0.0$ | $0.0$ | $-12.5$ | $0.3$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Kehlnähte | Volle Last | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $q_{Ed} = 293.7\,\mathrm{N}/\mathrm{mm}$ | $3.33$ |
+| Riss und Fliessen neben den Fugen | Volle Last | $R_{1,Rd} = 270.5\,\mathrm{kN}$ | $F_{1,Ed} = 110.0\,\mathrm{kN}$ | $2.46$ |
+| Schnitte der Teile | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 137.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.46$ |
+| Knicken der Bleche | Mit Wind | $\sigma_{K,Rd} = 46.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{K,Ed} = 31.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $1.49$ |
+| Wand hinter einem Blech | Mit Wind | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 46.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $7.32$ |
+
+### Blech auf dem Flansch
+
+**Was wo wirkt**
+
+| Kombination | $\text{Am Halt}\ F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | $0.0$ | $0.0$ | $150.0$ | $0.0$ | $-15.6$ | $0.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Schrauben | Volle Last | $1 = 1$ | $\eta = 0.596$ | $1.68$ |
+| Lochleibung | Volle Last | $F_{b,Rd,1} = 59.5\,\mathrm{kN}$ | $F_{1,Ed} = 18.75\,\mathrm{kN}$ | $3.17$ |
+| Riss und Fliessen neben den Fugen | Volle Last | $R_{1,Rd} = 908.5\,\mathrm{kN}$ | $F_{1,Ed} = 150.0\,\mathrm{kN}$ | $6.06$ |
+| Schnitte der Teile | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 56.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $5.99$ |
+| Knicken der Bleche | Volle Last | – | – | – |
+| Wand hinter einem Blech | Volle Last | – | – | – |
+
+> **Hinweis:** Knicken der Bleche – Volle Last, Wand hinter einem Blech – Volle Last: Keine Einwirkung → kein Nachweis.
+
+### Blech unter Druck auf dem Flansch
+
+**Was wo wirkt**
+
+| Kombination | $\text{Am Halt}\ F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | $-150.0$ | $0.0$ | $0.0$ | $0.0$ | $-75.0$ | $0.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Kehlnähte | Volle Last | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $q_{Ed} = 375.0\,\mathrm{N}/\mathrm{mm}$ | $3.26$ |
+| Riss und Fliessen neben den Fugen | Volle Last | – | – | – |
+| Schnitte der Teile | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 88.9\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.80$ |
+| Knicken der Bleche | Volle Last | $\sigma_{K,Rd} = 254.8\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{K,Ed} = 75.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.40$ |
+| Wand hinter einem Blech | Volle Last | $F_{E,Rd} = 709.6\,\mathrm{kN}$ | $F_{Ed} = 150.0\,\mathrm{kN}$ | $4.73$ |
+
+> **Hinweis:** Riss und Fliessen neben den Fugen – Volle Last: Keine Einwirkung → kein Nachweis.
+
+### Träger rundum geschweisst
+
+**Was wo wirkt**
+
+| Kombination | $\text{Am Halt}\ F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | $0.0$ | $0.0$ | $-40.0$ | $0.0$ | $34.0$ | $0.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Kehlnähte | Volle Last | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $q_{Ed} = 544.4\,\mathrm{N}/\mathrm{mm}$ | $2.25$ |
+| Riss und Fliessen neben den Fugen | Volle Last | – | – | – |
+| Schnitte der Teile | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 99.3\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.41$ |
+| Wand hinter einem Blech | Volle Last | – | – | – |
+
+> **Hinweis:** Riss und Fliessen neben den Fugen – Volle Last: Keine Einwirkung → kein Nachweis.
+
+> **Hinweis:** Wand hinter einem Blech – Volle Last: «Träger an Stütze»: eine Kraft trifft quer auf «Stütze». Wie sie sich dort örtlich verteilt, ist nicht geprüft.
+
+> **Hinweis:** Träger an Stütze: Eine Kehlnaht ist in der Regel höchstens 0.7-mal so dick wie das dünnere Teil, hier 4.3 mm (SIA 263:2013, 6.3.6.3).
+
+### Fahne über dem Träger
+
+**Was wo wirkt**
+
+| Kombination | $\text{Am Halt}\ F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | $0.0$ | $0.0$ | $-20.0$ | $-0.3$ | $6.0$ | $0.0$ |
+| Mit Wind | $0.0$ | $0.0$ | $60.0$ | $0.9$ | $-18.0$ | $0.0$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Kehlnähte | Mit Wind | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $q_{Ed} = 187.5\,\mathrm{N}/\mathrm{mm}$ | $6.53$ |
+| Schrauben | Mit Wind | $1 = 1$ | $\eta = 0.205$ | $4.88$ |
+| Lochleibung | Mit Wind | $1 = 1$ | $\eta = 0.133$ | $7.51$ |
+| Riss und Fliessen neben den Fugen | Mit Wind | $R_{1,Rd} = 469.7\,\mathrm{kN}$ | $F_{1,Ed} = 60.0\,\mathrm{kN}$ | $7.83$ |
+| Schnitte der Teile | Mit Wind | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 168.6\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.01$ |
+| Knicken der Bleche | Volle Last | $1 = 1$ | $\eta = 0.345$ | $2.90$ |
+| Wand hinter einem Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 121.1\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.79$ |
+
+### Strebe mit zwei Wegen
+
+**Was wo wirkt**
+
+| Kombination | $\text{Am Halt}\ F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Volle Last | $60.0$ | $0.0$ | $0.0$ | $0.0$ | $30.0$ | $-0.7$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Kehlnähte | Volle Last | – | – | – |
+| Schrauben | Volle Last | – | – | – |
+| Lochleibung | Volle Last | – | – | – |
+| Riss und Fliessen neben den Fugen | Volle Last | – | – | – |
+| Schnitte der Teile | Volle Last | – | – | – |
+| Knicken der Bleche | Volle Last | – | – | – |
+| Wand hinter einem Blech | Volle Last | – | – | – |
+
+> **Hinweis:** Kehlnähte – Volle Last, Schrauben – Volle Last, Lochleibung – Volle Last, Riss und Fliessen neben den Fugen – Volle Last, Wand hinter einem Blech – Volle Last: «Strebe an Knotenblech»: die Kraft hat hier zwei Wege. Wie sie sich teilt, sagt das Gleichgewicht allein nicht.
+
+> **Hinweis:** Schnitte der Teile – Volle Last, Knicken der Bleche – Volle Last: «Knotenblech»: die Kraft hat hier zwei Wege. Wie sie sich teilt, sagt das Gleichgewicht allein nicht.
+
+### Strebe ohne Fuge
+
+Kein Nachweis: «Strebe» hängt noch nicht am gehaltenen Teil – eine Naht oder Schrauben dazwischen setzen.
 
 ### Wand aus Kalksandstein
 
@@ -133558,6 +138629,10 @@ Mindestens ein Nachweis ist nicht erfüllt.
 > **Warnung:** Verbindung 'Blech in der Fussplatte': «Strebe links am Fuss» reicht in die Fussplatte: ihre Unterkante muss bei z = -160 mm oder tiefer liegen → nichts zu rechnen.
 
 > **Warnung:** Verbindung 'Knoten ohne Anschluss': noch kein Anschluss → kein Nachweis.
+
+> **Warnung:** Verbindung 'Strebe ohne Fuge': «Strebe» hängt noch nicht am gehaltenen Teil – eine Naht oder Schrauben dazwischen setzen → kein Nachweis.
+
+> **Warnung:** Verbindung 'Strebe zu nah am Rand': In «Strebe» sind die Schrauben 10 mm vom Rand; M20 braucht mindestens 30 mm → nichts zu rechnen.
 
 > **Warnung:** Setzung 'Ohne Schicht': noch keine Schicht – unter «Schichten» eine anlegen → kein Nachweis.
 
@@ -137017,6 +142092,21 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Lichter Abstand der Anker zu den Stäben im Fundament | $s_A$ | $0$ | mm | Vorgabe |
 | Dicke der Fussplatte | $t$ | $30$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Wand hinter einem Blech – Mit Wind | $\alpha_{F,\text{Mit Wind}}$ | $8.68$ |  | berechnet |
+| Erfüllungsgrad Wand hinter einem Blech – Volle Last | $\alpha_{F,\text{Volle Last}}$ | $7.31$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte – Mit Wind | $\alpha_{w,\text{Mit Wind}}$ | $4.08$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte – Volle Last | $\alpha_{w,\text{Volle Last}}$ | $2.82$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $4.62$ |  | berechnet |
+| Erfüllungsgrad Riss und Fliessen neben den Fugen – Mit Wind | $\alpha_{R,\text{Mit Wind}}$ | $4.57$ |  | berechnet |
+| Erfüllungsgrad Riss und Fliessen neben den Fugen – Volle Last | $\alpha_{R,\text{Volle Last}}$ | $3.14$ |  | berechnet |
+| Erfüllungsgrad Schnitte der Teile – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $4.13$ |  | berechnet |
+| Erfüllungsgrad Schnitte der Teile – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $3.18$ |  | berechnet |
+| Erfüllungsgrad Schrauben – Mit Wind | $\alpha_{Fvt,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Schrauben – Volle Last | $\alpha_{Fvt,\text{Volle Last}}$ | $4.46$ |  | berechnet |
+| Erfüllungsgrad Knicken der Bleche – Mit Wind | $\alpha_{Kn,\text{Mit Wind}}$ | $7.16$ |  | berechnet |
+| Erfüllungsgrad Knicken der Bleche – Volle Last | $\alpha_{Kn,\text{Volle Last}}$ | $8.55$ |  | berechnet |
 | Randabstand im Winkel oben und unten | $e_1$ | $35$ | mm | Vorgabe |
 | Spalt zwischen dem Träger und dem tragenden Bauteil | $g$ | $10$ | mm | Vorgabe |
 | Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $0.34$ |  | berechnet |
@@ -137027,6 +142117,67 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Schrauben übereinander, in jedem Schenkel | $n_1$ | $2$ |  | Vorgabe |
 | Vom Rücken des Winkels zu den Schrauben im Trägersteg | $w_1$ | $50$ | mm | Vorgabe |
 | Vom Rücken des Winkels zu den Schrauben am tragenden Bauteil | $w_2$ | $50$ | mm | Vorgabe |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Wand hinter einem Blech – Mit Wind | $\alpha_{F,\text{Mit Wind}}$ | $2.97$ |  | berechnet |
+| Erfüllungsgrad Wand hinter einem Blech – Volle Last | $\alpha_{F,\text{Volle Last}}$ | $2.23$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte – Mit Wind | $\alpha_{w,\text{Mit Wind}}$ | $5.52$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte – Volle Last | $\alpha_{w,\text{Volle Last}}$ | $7.68$ |  | berechnet |
+| Erfüllungsgrad Schnitte der Teile – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $3.57$ |  | berechnet |
+| Erfüllungsgrad Schnitte der Teile – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $10.06$ |  | berechnet |
+| Erfüllungsgrad Knicken der Bleche – Mit Wind | $\alpha_{Kn,\text{Mit Wind}}$ | $3.49$ |  | berechnet |
+| Erfüllungsgrad Knicken der Bleche – Volle Last | $\alpha_{Kn,\text{Volle Last}}$ | $11.08$ |  | berechnet |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Wand hinter einem Blech – Volle Last | $\alpha_{F,\text{Volle Last}}$ | $11.71$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte – Volle Last | $\alpha_{w,\text{Volle Last}}$ | $6.53$ |  | berechnet |
+| Erfüllungsgrad Schnitte der Teile – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $2.48$ |  | berechnet |
+| Erfüllungsgrad Knicken der Bleche – Volle Last | $\alpha_{Kn,\text{Volle Last}}$ | $1.84$ |  | berechnet |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Wand hinter einem Blech – Mit Wind | $\alpha_{F,\text{Mit Wind}}$ | $7.32$ |  | berechnet |
+| Erfüllungsgrad Wand hinter einem Blech – Volle Last | $\alpha_{F,\text{Volle Last}}$ | $10.18$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte – Mit Wind | $\alpha_{w,\text{Mit Wind}}$ | $8.64$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte – Volle Last | $\alpha_{w,\text{Volle Last}}$ | $3.33$ |  | berechnet |
+| Erfüllungsgrad Riss und Fliessen neben den Fugen – Mit Wind | $\alpha_{R,\text{Mit Wind}}$ | $10.82$ |  | berechnet |
+| Erfüllungsgrad Riss und Fliessen neben den Fugen – Volle Last | $\alpha_{R,\text{Volle Last}}$ | $2.46$ |  | berechnet |
+| Erfüllungsgrad Schnitte der Teile – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $6.24$ |  | berechnet |
+| Erfüllungsgrad Schnitte der Teile – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $2.46$ |  | berechnet |
+| Erfüllungsgrad Knicken der Bleche – Mit Wind | $\alpha_{Kn,\text{Mit Wind}}$ | $1.49$ |  | berechnet |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $3.17$ |  | berechnet |
+| Erfüllungsgrad Riss und Fliessen neben den Fugen – Volle Last | $\alpha_{R,\text{Volle Last}}$ | $6.06$ |  | berechnet |
+| Erfüllungsgrad Schnitte der Teile – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $5.99$ |  | berechnet |
+| Erfüllungsgrad Schrauben – Volle Last | $\alpha_{Fvt,\text{Volle Last}}$ | $1.68$ |  | berechnet |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Wand hinter einem Blech – Volle Last | $\alpha_{F,\text{Volle Last}}$ | $4.73$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte – Volle Last | $\alpha_{w,\text{Volle Last}}$ | $3.26$ |  | berechnet |
+| Erfüllungsgrad Schnitte der Teile – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $3.80$ |  | berechnet |
+| Erfüllungsgrad Knicken der Bleche – Volle Last | $\alpha_{Kn,\text{Volle Last}}$ | $3.40$ |  | berechnet |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Wand hinter einem Blech – Volle Last | $\alpha_{F,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte – Volle Last | $\alpha_{w,\text{Volle Last}}$ | $2.25$ |  | berechnet |
+| Erfüllungsgrad Schnitte der Teile – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $3.41$ |  | berechnet |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Wand hinter einem Blech – Mit Wind | $\alpha_{F,\text{Mit Wind}}$ | $9.52$ |  | berechnet |
+| Erfüllungsgrad Wand hinter einem Blech – Volle Last | $\alpha_{F,\text{Volle Last}}$ | $2.79$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte – Mit Wind | $\alpha_{w,\text{Mit Wind}}$ | $6.53$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte – Volle Last | $\alpha_{w,\text{Volle Last}}$ | $6.53$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $7.51$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $36.36$ |  | berechnet |
+| Erfüllungsgrad Riss und Fliessen neben den Fugen – Mit Wind | $\alpha_{R,\text{Mit Wind}}$ | $7.83$ |  | berechnet |
+| Erfüllungsgrad Riss und Fliessen neben den Fugen – Volle Last | $\alpha_{R,\text{Volle Last}}$ | $23.49$ |  | berechnet |
+| Erfüllungsgrad Schnitte der Teile – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $2.01$ |  | berechnet |
+| Erfüllungsgrad Schnitte der Teile – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $4.09$ |  | berechnet |
+| Erfüllungsgrad Schrauben – Mit Wind | $\alpha_{Fvt,\text{Mit Wind}}$ | $4.88$ |  | berechnet |
+| Erfüllungsgrad Schrauben – Volle Last | $\alpha_{Fvt,\text{Volle Last}}$ | $14.64$ |  | berechnet |
+| Erfüllungsgrad Knicken der Bleche – Mit Wind | $\alpha_{Kn,\text{Mit Wind}}$ | $54.10$ |  | berechnet |
+| Erfüllungsgrad Knicken der Bleche – Volle Last | $\alpha_{Kn,\text{Volle Last}}$ | $2.90$ |  | berechnet |
+| Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
+| Erfüllungsgrad Wand hinter einem Blech – Volle Last | $\alpha_{F,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Kehlnähte – Volle Last | $\alpha_{w,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Lochleibung – Volle Last | $\alpha_{Fb,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Riss und Fliessen neben den Fugen – Volle Last | $\alpha_{R,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Schnitte der Teile – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Schrauben – Volle Last | $\alpha_{Fvt,\text{Volle Last}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Knicken der Bleche – Volle Last | $\alpha_{Kn,\text{Volle Last}}$ | $0.00$ |  | berechnet |
 | Dicke der Kehlnaht, auf jeder Seite des Blechs | $a$ | $6$ | mm | Vorgabe |
 | Winkel zwischen Stab und Naht | $\alpha$ | $60$ | ° | Vorgabe |
 | Schrauben hintereinander | $n$ | $4$ |  | Vorgabe |

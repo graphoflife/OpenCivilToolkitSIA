@@ -1,5 +1,5 @@
 ---
-erzeugt: 1d4df411e1ab
+erzeugt: 53e7466ca256
 art: modul
 tags: [modul]
 ---
@@ -67,6 +67,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.rohr]]
+- [[opencivil.verbindungen.nachweise_frei]]
 
 ## Formeln aus diesem Modul
 

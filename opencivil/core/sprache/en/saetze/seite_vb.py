@@ -264,4 +264,85 @@ SAETZE: Dict[str, str] = {
     "Aus dem Stahl­knoten": "From the steel joint",
     "Kombinationen aus dem Stahlknoten": "Combinations from the steel joint",
     "kein Stahlknoten": "no steel joint",
+    "An welchem Ende": "At which end",
+    "Das Ende, an dem sie wirken": "The end at which they act",
+    "Das Ende, das alle Kräfte aufnimmt": "The end that takes all the forces",
+    "Das Teil, an dem es anliegt": "The part it touches",
+    "Das Teil, an dessen Kanten geschweisst wird": "The part welded along its [Kante:pl]",
+    "Das Teil, in dessen Mass die Schrauben sitzen":
+        "The part on which the [Schraube:pl] are set out",
+    "Der Baustahl aller Bleche dieses Knotens": "The steel of all [Blech:pl] of this joint",
+    "Der Baustahl aller Stäbe dieses Knotens": "The steel of all [Stab:pl] of this joint",
+    "Die Dicke der Kehlnähte": "The thickness of the [Kehlnaht:pl]",
+    "Die Dicke des Blechs": "The thickness of the [Blech:sg]",
+    "Fuge löschen": "Delete fastening",
+    "Fuge {n}": "Fastening {n}",
+    "Fugen": "Fastenings",
+    "Gebohrt": "Drilled",
+    "Halt und Kräfte": "Held end and forces",
+    "Ihr Abstand längs": "Their distance along",
+    "Ihr Abstand quer": "Their distance across",
+    "In welcher Kombination sie wirkt": "In which combination it acts",
+    "Kraft löschen": "Delete force",
+    "Kraft {n}": "Force {n}",
+    "Moment dazu, mit Zug unten positiv":
+        "[Moment:Sg] with it, positive with tension at the bottom",
+    "Moment quer dazu": "[Moment:Sg] perpendicular to it",
+    "Moment, das das Teil verdreht": "[Moment:Sg] that twists the part",
+    "Noch kein Teil: zuerst die Stütze oder den Träger, dann, was daran hängt.":
+        "No part yet: first the [Stütze:sg] or the [Träger:sg], then what is attached to it.",
+    "Noch keine Fuge: je zwei Teile, die sich berühren, mit Nähten oder Schrauben verbinden.":
+        (
+            "No fastening yet: connect two parts that touch each other with [Naht:pl] or "
+            "[Schraube:pl]."),
+    "Nähte und Schrauben": "[Naht:Pl] and [Schraube:pl]",
+    "Quer zu seiner Achse, ungedreht senkrecht":
+        "Perpendicular to its [Achse:sg], vertical when not turned",
+    "Querkraft in der Höhe des Querschnitts, nach unten positiv":
+        "[Querkraft:Sg] in the depth of the [Querschnitt:sg], positive downwards",
+    "Querkraft quer dazu": "[Querkraft:Sg] perpendicular to it",
+    "Setzt eine Stütze, ein Blech und einen schrägen Träger ein":
+        "Inserts a [Stütze:sg], a [Blech:sg] and an inclined [Träger:sg]",
+    "So weit vor dem Ende gelten die Kräfte, etwa bis zum Gelenk":
+        "The forces apply this far before the end, for example up to the [Gelenk:sg]",
+    "Stahl der Bleche": "Steel of the [Blech:pl]",
+    "Stahl der Stäbe": "Steel of the [Stab:pl]",
+    "Stäbe und Bleche": "[Stab:Pl] and [Blech:pl]",
+    "Teil fehlt": "Part missing",
+    "Teil löschen": "Delete part",
+    "Um die eigene Achse gedreht": "Turned about its own [Achse:sg]",
+    "V, N und M der Kombinationen": "V, N and M of the combinations",
+    "Vom Anfang bis zum Ende seiner Achse": "From the start to the end of its [Achse:sg]",
+    "Vom Anfang des ersten Teils bis zur Mitte der Schrauben":
+        "From the start of the first part to the centre of the [Schraube:pl]",
+    "Was an einem anderen Ende wirkt": "What acts at another end",
+    "Wie dieses Teil heisst": "What this part is called",
+    "Wie steil es steigt: 0° liegt es, 90° steht es":
+        "How steeply it rises: at 0° it lies, at 90° it stands",
+    "Wie viele Schrauben längs hintereinander stehen":
+        "How many [Schraube:pl] stand one behind the other lengthwise",
+    "Wie weit die Mitte der Schrauben neben der Achse liegt":
+        "How far the centre of the [Schraube:pl] lies beside the [Achse:sg]",
+    "Wo diese Kraft angreift": "Where this force acts",
+    "Wo er gehalten ist und was an ihm wirkt": "Where it is held and what acts on it",
+    "Wo seine Achse anfängt, nach oben": "Where its [Achse:sg] starts, upwards",
+    "Wo seine Achse anfängt, nach rechts": "Where its [Achse:sg] starts, to the right",
+    "Wo seine Achse anfängt, vom Betrachter weg":
+        "Where its [Achse:sg] starts, away from the viewer",
+    "Wodurch die Schrauben im ersten Teil gehen":
+        "What the [Schraube:pl] go through in the first part",
+    "Wohin es im Grundriss zeigt: 0° nach rechts, 90° vom Betrachter weg":
+        "Where it points in plan: 0° to the right, 90° away from the viewer",
+    "Womit die zwei Teile zusammenhalten": "What holds the two parts together",
+    "Woraus dieses Teil ist": "What this part is made of",
+    "hängt an": "is attached to",
+    "nichts gehalten": "nothing held",
+    "noch keine Fuge": "no fastening yet",
+    "{n} {n:Fuge|Fugen}": "{n} {n:fastening|fastenings}",
+    "{n} {n:Teil|Teile}": "{n} {n:part|parts}",
+    "{n} {n:Teil|Teile}, {m} {m:Fuge|Fugen}": "{n} {n:part|parts}, {m} {m:fastening|fastenings}",
+    "{teil} hält": "{teil} holds",
+    "– noch kein Teil –": "– no part yet –",
+    "Mit einem Beispiel beginnen": "Start with [Beispiel:a]",
+    "Teile|knoten": "Parts",
 }

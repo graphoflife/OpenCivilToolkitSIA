@@ -1,5 +1,5 @@
 ---
-erzeugt: d258da3902db
+erzeugt: c3f03c3807ef
 art: modul
 tags: [modul]
 ---
@@ -21,6 +21,14 @@ SI-Basis.
 
 ## Inhalt
 
+### knickspannung
+
+```python
+def knickspannung(*, L_K: float, t: float, f_y: float, E: float, f_yd: float) -> float
+```
+
+Die Spannung, bei der ein Streifen der Dicke `t` knickt.
+
 ### knickspannung_schreiben
 
 ```python
@@ -39,6 +47,7 @@ def knickspannung_schreiben(p: Protokoll, w: Zwischenwerte, *, L_K: Wert, t: Wer
 
 ## Gebraucht von
 
+- [[opencivil.verbindungen.nachweise_frei]]
 - [[opencivil.verbindungen.nachweise_knotenblech]]
 - [[opencivil.verbindungen.nachweise_stoss]]
 

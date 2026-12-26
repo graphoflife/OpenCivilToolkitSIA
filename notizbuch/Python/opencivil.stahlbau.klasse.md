@@ -1,5 +1,5 @@
 ---
-erzeugt: 6fcaeef51789
+erzeugt: 8a52804d8c23
 art: modul
 tags: [modul]
 ---
@@ -161,4 +161,5 @@ hoechstens 1 – siehe Dateikopf.
 - [[opencivil.stahlbau.querschnitt]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.stahlknoten]]
+- [[opencivil.verbindungen.nachweise_frei]]
 - [[opencivil.verbund.querschnitt]]

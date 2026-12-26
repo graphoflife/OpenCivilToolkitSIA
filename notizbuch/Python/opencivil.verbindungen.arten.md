@@ -1,5 +1,5 @@
 ---
-erzeugt: ca9ef9e957b7
+erzeugt: 0c0df2ef42fc
 art: modul
 tags: [modul]
 ---
@@ -35,6 +35,8 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
 - [[opencivil.verbindungen.arten.feuchte]] – eine Verbindung im Holz, die η_w und f_c,90,d braucht.
 - [[opencivil.verbindungen.arten.formteil_bild]] – Formteile zwischen zwei Hölzern.
+- [[opencivil.verbindungen.arten.freierknoten]] – ein Stahlknoten, den man selbst zusammensetzt.
+- [[opencivil.verbindungen.arten.freierknoten_bild]] – Ansichten eines selbst zusammengesetzten Knotens.
 - [[opencivil.verbindungen.arten.fuge]] – was Verbindungen teilen, in denen Beton an Beton betoniert ist.
 - [[opencivil.verbindungen.arten.fuge_bild]] – Schnitt und Aufsicht einer Fuge zwischen zwei Betonen.
 - [[opencivil.verbindungen.arten.gekreuzt]] – zwei Hölzer kreuzen sich, mit Bolzen verbunden.
@@ -125,6 +127,7 @@ Womit verbunden wird.
 - `TRAEGERSTOSS = ('traegerstoss', beschriftung(T('Trägerstoss')), T('Biegesteif: zwei …`
 - `STUETZENSTOSS = ('stuetzenstoss', beschriftung(T('Stützenstoss')), T('Zwei Stücke der…`
 - `STAHLKNOTEN = ('stahlknoten', beschriftung(T('Stahlknoten')), T('Mehrere Anschlüsse…`
+- `FREIERKNOTEN = ('freierknoten', beschriftung(T('Freier Knoten')), T('Stäbe und Blech…`
 - `SCHLITZBLECH = ('schlitzblech', beschriftung(T('Schlitzblech')), T('Ein bis vier Ble…`
 - `AUSSENBLECHE = ('aussenbleche', beschriftung(T('Bleche aussen')), T('Zwei Bleche aus…`
 - `LOCHBLECH = ('lochblech', beschriftung(T('Lochbleche')), T('Zwei dünne Lochbleche…`
@@ -173,6 +176,7 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.freierknoten]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzstuetze]]

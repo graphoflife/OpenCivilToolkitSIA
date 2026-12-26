@@ -1,5 +1,5 @@
 ---
-erzeugt: d262609281fe
+erzeugt: f02426d3fded
 art: modul
 tags: [modul]
 ---
@@ -186,6 +186,7 @@ def neigung(self, M_y: float) -> Optional[float]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlbau.widerstand]]
+- [[opencivil.verbindungen.frei.teile]]
 - [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.verbund.widerstand]]

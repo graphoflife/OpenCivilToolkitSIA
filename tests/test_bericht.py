@@ -567,6 +567,9 @@ class TestBerichtWieBildschirm(unittest.TestCase):
             karten = self.web.get(bauteil.kennung)
             if karten and arten(karten)[0] == "angaben":
                 self.assertIn(f"{name} {'-' * len(name)} {titel[bauteil.art.name]}", self.text)
+            elif karten and arten(karten)[0] == "uebersicht":
+                # Ein Knoten ohne Angaben beginnt mit seinen Kräften.
+                self.assertIn(f"{name} {'-' * len(name)} {karten[0]['titel']}", self.text)
             elif karten:
                 (satz,) = saetze(karten, "nachweise", "leer")
                 self.assertIn(f"{name} {'-' * len(name)} {satz}", self.text)

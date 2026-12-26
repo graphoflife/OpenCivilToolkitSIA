@@ -1320,4 +1320,53 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "freierknoten": {
+        "teile": {
+            "zeilen": [
+                [T("Teil", zusammenhang="knoten"),
+                 T("ein Stab oder ein Blech, gerade, mit einem Anfang und einem Ende. Ein Stab reicht nur "
+                   "so weit, wie er im Bild zu sehen sein soll")],
+                [T("Lage"), T("wo die Mitte seines Querschnitts anfängt: x nach rechts, y vom Betrachter weg, z nach "
+                              "oben")],
+                [T("Richtung"), T("α ist die Steigung, φ die Drehung im Grundriss. Mit α = 90° steht eine Stütze, ihr "
+                                  "Steg in der Bildebene")],
+                [T("Um die Achse"), T("ρ dreht den Querschnitt: ein Blech, das ungedreht steht, liegt mit "
+                                    "ρ = 90° flach")],
+                [T("Berühren"), T("Teile, die verbunden sind, liegen aneinander. Ein Blech von 12 mm neben einem von "
+                                  "10 mm steht darum 11 mm daneben")],
+            ],
+        },
+        "fugen": {
+            "zeilen": [
+                [T("Naht"), T("läuft an den gewählten Kanten des ersten Teils, beidseitig, und nur, wo dort das zweite "
+                              "anliegt")],
+                [T("Schrauben"), T("gehen durch beide Teile. Ihr Bild misst sich am ersten: x ab seinem Anfang, e "
+                                   "neben seiner Achse")],
+                [T("Zwei Wege"), T("hängt ein Teil doppelt, sagt das Gleichgewicht allein nicht, wie viel wo "
+                                   "durchgeht. Diese Fugen bleiben offen")],
+            ],
+        },
+        "enden": {
+            "zeilen": [
+                [T("Gehalten"), T("ein Ende, meist das untere der Stütze. Es nimmt alles auf, was an den anderen "
+                                  "wirkt")],
+                [T("Kombinationen"), T("ihre V, N und M wirken am gewählten Ende")],
+                [T("Gelenk"), T("wo ein Träger gelenkig sitzt, ist sein Moment null. Dort gelten V und N: der Abstand "
+                                "vom Ende rückt sie bis zum Gelenk")],
+                [T("Weitere Kräfte"), T("an den übrigen Enden, je zu einer Kombination")],
+                [T("Vorzeichen"), T("in den Achsen des Teils: N zieht positiv, V_z drückt nach unten, M_y zieht "
+                                    "unten")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination, was am gewählten Ende wirkt, in den Achsen dieses Teils")],
+                ["V", T("die Querkraft in der Höhe des Querschnitts, nach unten positiv")],
+                ["N", T("Zug positiv")],
+                ["M", T("mit Zug unten positiv")],
+                [T("Gleichgewicht"), T("was in der Stütze weitergeht, etwa die Last von oben, gehört als weitere Kraft "
+                                       "an ihr oberes Ende")],
+            ],
+        },
+    },
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 00d6eaac3747
+erzeugt: a52d7ae581ac
 art: modul
 tags: [modul]
 ---
@@ -424,5 +424,6 @@ gedrueckte freie Flaechen hoechstens 3.
 - [[opencivil.nachweis.qa_stahl_stabilitaet]]
 - [[opencivil.nachweis.qa_stahl_werte]]
 - [[opencivil.stahlbau.stabilitaet]]
+- [[opencivil.verbindungen.frei.teile]]
 - [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.verbund.widerstand]]

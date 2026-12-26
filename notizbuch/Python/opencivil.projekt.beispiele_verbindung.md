@@ -1,5 +1,5 @@
 ---
-erzeugt: ff3c52fdf9cc
+erzeugt: 0ac78a511d27
 art: modul
 tags: [modul]
 ---
@@ -43,7 +43,8 @@ genagelten Lochbleche ([[opencivil.projekt.beispiele_verbindung#_lochbleche|_loc
 Träger auf Beton ([[opencivil.projekt.beispiele_verbindung#_stahlauflager|_stahlauflager]]), die Konsolen ([[opencivil.projekt.beispiele_verbindung#_konsolen|_konsolen]]), die
 ausgeklinkten Auflager ([[opencivil.projekt.beispiele_verbindung#_betonauflager|_betonauflager]]), die Ankerplatten ([[opencivil.projekt.beispiele_verbindung#_ankerplatten|_ankerplatten]]), die
 Köcher ([[opencivil.projekt.beispiele_verbindung#_koecher|_koecher]]), die Stahlknoten ([[opencivil.projekt.beispiele_verbindung#_stahlknoten|_stahlknoten]]), die geschlitzten Rohre
-([[opencivil.projekt.beispiele_verbindung#_rohre|_rohre]]) und der Fuss unter einem Stahlknoten ([[opencivil.projekt.beispiele_verbindung#_fuss_mit_streben|_fuss_mit_streben]]).
+([[opencivil.projekt.beispiele_verbindung#_rohre|_rohre]]), der Fuss unter einem Stahlknoten ([[opencivil.projekt.beispiele_verbindung#_fuss_mit_streben|_fuss_mit_streben]]) und die
+freien Knoten ([[opencivil.projekt.beispiele_verbindung#_freie_knoten|_freie_knoten]]).
 
 ### _stirnplatten
 
@@ -364,11 +365,27 @@ Ein Fuss unter zwei Streben, dazu eine Kombination von Hand. Zieht und drückt d
 der anderen Kombination ab. Ein gelenkiger Fuss, dem ein Moment bleibt. Einer mit einer anderen Stütze als
 der Knoten, einer, in dessen Platte das Blech der Strebe reicht, und einer, dessen Knoten nicht rechnet.
 
+### _freie_knoten
+
+```python
+def _freie_knoten(p: Projekt) -> None
+```
+
+Der Knoten, mit dem man anfängt: ein schräger Träger an seinem Blech, unter Druck offen, weil eine einzelne
+Reihe Schrauben kein Moment um sich trägt. Eine Fahne an einem Rechteckrohr und eine am Steg, mit Kräften
+in allen Richtungen und mit dem Gelenk an der Naht. Eine Lasche, längs aufgeschweisst, und ein Blech auf dem
+Flansch, mit acht Schrauben. Ein Blech, das gegen den Steg eines Trägers drückt. Eine Fahne, durch die
+die Kraft von Rand zu Rand geht, die Schrauben neben der Mitte.
+Ein rundum geschweisster Träger. Zwei Wege: offen. Einer, dem eine Fuge fehlt, und einer mit Schrauben zu
+nah am Rand.
+
 
 ## Braucht
 
 - [[opencivil.core.sprache]]
 - [[opencivil.projekt.projekt]]
+- [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_frei]]
 
 ## Gebraucht von
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7ff6b20b7c16
+erzeugt: 17d7e50c5ac9
 art: modul
 tags: [modul]
 ---
@@ -398,6 +398,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.projekt.uebergang_boden]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.projekt.verbindung_beton]]
+- [[opencivil.projekt.verbindung_frei]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.projekt.verbindung_holz_beton]]
@@ -482,6 +483,8 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.feuchte]]
 - [[opencivil.verbindungen.arten.formteil_bild]]
+- [[opencivil.verbindungen.arten.freierknoten]]
+- [[opencivil.verbindungen.arten.freierknoten_bild]]
 - [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.arten.fuge_bild]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
@@ -532,6 +535,9 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.frei.bausteine]]
+- [[opencivil.verbindungen.frei.fugen]]
+- [[opencivil.verbindungen.frei.teile]]
 - [[opencivil.verbindungen.fuge]]
 - [[opencivil.verbindungen.fusskraefte]]
 - [[opencivil.verbindungen.hilfe]]
@@ -558,6 +564,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.nachweise_einleitung]]
 - [[opencivil.verbindungen.nachweise_einspannung]]
 - [[opencivil.verbindungen.nachweise_formteil]]
+- [[opencivil.verbindungen.nachweise_frei]]
 - [[opencivil.verbindungen.nachweise_fuge]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]

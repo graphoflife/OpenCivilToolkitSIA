@@ -1,6 +1,6 @@
 # Beispiel
 
-1038 calculations carried out, 1200 values determined.
+1047 calculations carried out, 1208 values determined.
 
 ## Derivation
 
@@ -18508,6 +18508,537 @@ $$
 \alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{375\,\mathrm{N}/\mathrm{mm}} = 3.91 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Free-form joint: Two braces on one plate
+
+**Tensile strength of the weld metal** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Shape
+
+**The parts: x to the right, y away from the viewer, z upwards**
+
+| Part | Made of what | $x, y, z\ [\mathrm{mm}]$ | $\ell\ [\mathrm{mm}]$ | Points towards x, y, z |
+| :--- | :--- | ---: | ---: | ---: |
+| Column | HEB 200 | $0, 0, -500$ | $1000$ | $0.00, 0.00, 1.00$ |
+| Gusset plate | Plate 400 × 12 mm | $100, 0, 0$ | $250$ | $1.00, 0.00, 0.00$ |
+| Upper brace | Plate 80 × 12 mm | $170, 12, 60$ | $220$ | $0.82, 0.00, 0.57$ |
+| Lower brace | Plate 80 × 12 mm | $170, 12, -60$ | $220$ | $0.82, 0.00, -0.57$ |
+
+**What connects them, and whether equilibrium alone gives the force in it**
+
+| Joint | With what | Unique |
+| :--- | :--- | :--- |
+| Gusset plate to Column | Fillet weld 5 mm, 800 mm long in all | yes |
+| Upper brace to Gusset plate | 2 bolts M20 8.8 | yes |
+| Lower brace to Gusset plate | 2 bolts M20 8.8 | yes |
+
+**What acts at the ends, in the axes of the part, x from its start**
+
+| Combination | Part | $x\ [\mathrm{mm}]$ | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GZT | Upper brace | $220$ | $140.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+| GZT | Lower brace | $220$ | $-40.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+
+> **Assumption:** What passes through a cut follows from the equilibrium of the free side: every fastening acts on its parts at one point, its centre.
+
+> **Assumption:** If a force pulls on two plates lying flat on each other, they straighten: their offset then does not bend them sideways. If it pushes, the offset counts in full. A moment of its own always counts.
+
+#### Not verified
+
+Whether parts run into each other, and whether the bolts can be tightened and the welds welded.
+
+The flexural buckling and lateral-torsional buckling of the members: here only their cross-sections at the joint count.
+
+The lateral-torsional buckling of deep, slender plates in bending.
+
+How unevenly a force is spread in a part that is welded only along its edges.
+
+How much the joint deforms and rotates.
+
+Fatigue, earthquake and fire.
+
+### Fillet welds
+
+#### Fillet welds – GZT
+
+##### Gusset plate to Column
+
+**What the fastening transfers, at its centre x = 100, y = 0, z = 0 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $81.9$ | $0.0$ | $103.2$ | $1.24$ | $1.62$ | $0.39$ |
+
+Without the moment from the offset of the plates: they are pulled and straighten.
+
+**Per length, elastic: r from the centre, all welds equally stiff** *(by default)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Length of all welds of this fastening**
+
+$$
+\ell = 800\,\mathrm{mm}
+$$
+
+**At the most highly loaded place: x = 100, y = -6, z = 200 mm**
+
+$$
+q_x = 214.7\,\mathrm{N}/\mathrm{mm}
+$$
+
+**At the most highly loaded place: x = 100, y = -6, z = 200 mm**
+
+$$
+q_y = -23.2\,\mathrm{N}/\mathrm{mm}
+$$
+
+**At the most highly loaded place: x = 100, y = -6, z = 200 mm**
+
+$$
+q_z = 128.4\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Together, regardless of direction** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(214.7\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(-23.2\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(128.4\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 251.2\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Resistance of a fillet weld per length, measured through the throat** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Resistance of a fillet weld per length, measured along the leg** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force against resistance of the weld**
+
+$$
+q_{Ed} = 251.2\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{w,\text{GZT}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{251.2\,\mathrm{N}/\mathrm{mm}} = 4.87 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Bolts
+
+#### Bolts – GZT
+
+**How far each place is utilised**
+
+| Location | $\eta$ |
+| :--- | ---: |
+| Upper brace to Gusset plate | $0.75$ |
+| Lower brace to Gusset plate | $0.21$ |
+
+##### Upper brace to Gusset plate
+
+**What the fastening transfers, at its centre x = 227, y = 6, z = 100 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $114.7$ | $0.0$ | $80.3$ | $0.48$ | $0.00$ | $-0.69$ |
+
+**Per bolt, elastic: r from the centre, all bolts equally stiff** *(by default)*
+
+$$
+\vec{Q}_i = \frac{\vec{F}}{n} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r}_i \qquad J = \sum \left(r_i^{2} \cdot 1 - \vec{r}_i \, \vec{r}_i^{\,T}\right)
+$$
+
+**Perpendicular to the axis of the most heavily loaded bolt: x = 203, y = 6, z = 83 mm**
+
+$$
+F_{v,Ed} = 70\,\mathrm{kN}
+$$
+
+**Tensile strength of the bolt, class 8.8** *(SIA 263:2013, 3.4.2, table 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Stress area M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Shear resistance of a bolt, per shear plane** *(SIA 263:2013, table 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Along its axis**
+
+$$
+F_{t,Ed} = 14\,\mathrm{kN}
+$$
+
+**Tensile resistance of a bolt** *(SIA 263:2013, table 16, (77))*
+
+$$
+F_{t,Rd} = 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.9 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 141.1\,\mathrm{kN}
+$$
+
+**Shearing and tension together** *(SIA 263:2013, 6.2.2.6, (78))*
+
+$$
+\eta = \sqrt{\left(\frac{F_{v,Ed}}{F_{v,Rd}}\right)^{2} + \left(\frac{F_{t,Ed}}{F_{t,Rd}}\right)^{2}} = \sqrt{\left(\frac{70\,\mathrm{kN}}{94.1\,\mathrm{kN}}\right)^{2} + \left(\frac{14\,\mathrm{kN}}{141.1\,\mathrm{kN}}\right)^{2}} = 0.751
+$$
+
+**Shearing and tension together**
+
+$$
+\eta = 0.751 \quad \le \quad 1 = 1
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fvt,\text{GZT}} = \frac{1}{\eta} = \frac{1}{0.751} = 1.33 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Bearing at the holes
+
+#### Bearing at the holes – GZT
+
+**How far each place is utilised**
+
+| Location | $\eta$ |
+| :--- | ---: |
+| Upper brace to Gusset plate: Upper brace | $0.46$ |
+| Upper brace to Gusset plate: Gusset plate | $0.38$ |
+| Lower brace to Gusset plate: Lower brace | $0.11$ |
+| Lower brace to Gusset plate: Gusset plate | $0.11$ |
+
+##### Upper brace to Gusset plate: Upper brace
+
+**What the bolt at x = 203, y = 6, z = 83 mm presses onto the edge of the hole**
+
+$$
+F_{1,Ed} = 70\,\mathrm{kN}
+$$
+
+**Along the bolt group** *(SIA 263:2013, table 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,1} &= 0.85 \cdot \frac{e_{1,1}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 151.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Bearing at the holes against its resistance**
+
+$$
+F_{1,Ed} = 70\,\mathrm{kN} \quad \le \quad F_{b,Rd,1} = 151.3\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{F_{b,Rd,1}}{F_{1,Ed}} = \frac{151.3\,\mathrm{kN}}{70\,\mathrm{kN}} = 2.16 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Tearing and yielding next to the fastenings
+
+#### Tearing and yielding next to the fastenings – GZT
+
+**How far each place is utilised**
+
+| Location | $\eta$ |
+| :--- | ---: |
+| Upper brace to Gusset plate: Upper brace | $0.67$ |
+| Upper brace to Gusset plate: Gusset plate | $0.67$ |
+| Lower brace to Gusset plate: Lower brace | $0.19$ |
+| Lower brace to Gusset plate: Gusset plate | $0.19$ |
+
+##### Upper brace to Gusset plate: Upper brace
+
+**What the fastening puts on the side in this direction**
+
+$$
+F_{1,Ed} = 140\,\mathrm{kN}
+$$
+
+**Strip onto which the force spreads at 30°: 0 mm wide at the start, over 60 mm, at most as wide as the side** *(by default)*
+
+$$
+b_{eff,1} = 69.3\,\mathrm{mm}
+$$
+
+**The strip without its holes** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+\begin{aligned}
+  R_{1,Rd} &= \frac{0.9 \cdot f_u \cdot \left(b_{eff,1} - n_1 \cdot d_0\right) \cdot t}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(69.3\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm}}{1.25} \\
+  &= 208.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force against resistance of the side**
+
+$$
+F_{1,Ed} = 140\,\mathrm{kN} \quad \le \quad R_{1,Rd} = 208.3\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{R,\text{GZT}} = \frac{R_{1,Rd}}{F_{1,Ed}} = \frac{208.3\,\mathrm{kN}}{140\,\mathrm{kN}} = 1.49 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Cuts through the parts
+
+#### Cuts through the parts – GZT
+
+**How far each place is utilised**
+
+| Location | $\eta$ |
+| :--- | ---: |
+| Upper brace, 100 mm from the start, without the holes | $0.59$ |
+| Gusset plate, 103 mm from the start, without the holes | $0.59$ |
+| Gusset plate, 127 mm from the start | $0.54$ |
+| Gusset plate, 0 mm from the start | $0.48$ |
+| Upper brace, 70 mm from the start | $0.43$ |
+| Upper brace, 220 mm from the start | $0.43$ |
+| Column, 0 mm from the start | $0.39$ |
+| Column, 500 mm from the start | $0.34$ |
+| Lower brace, 100 mm from the start, without the holes | $0.17$ |
+| Lower brace, 70 mm from the start | $0.12$ |
+| Lower brace, 220 mm from the start | $0.12$ |
+
+##### Upper brace, 100 mm from the start, without the holes
+
+**Axial force**
+
+$$
+N_{Ed} = 140\,\mathrm{kN}
+$$
+
+**Cross-section area**
+
+$$
+A = 696\,\mathrm{mm}^{2}
+$$
+
+**Longitudinal stress, all together**
+
+$$
+\sigma = \frac{N_{Ed}}{A} = \frac{140\,\mathrm{kN}}{696\,\mathrm{mm}^{2}} = 201.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Shear stress, all together**
+
+$$
+\tau = 0 = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(201.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 201.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 201.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{201.1\,\mathrm{N}/\mathrm{mm}^{2}} = 1.68 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Flexural buckling of the plates
+
+#### Flexural buckling of the plates – GZT
+
+**How far each place is utilised**
+
+| Location | $\eta$ |
+| :--- | ---: |
+| Gusset plate, between 0 and 127 mm | $0.35$ |
+| Lower brace to Gusset plate: the strip in “Lower brace” | $0.35$ |
+| Lower brace, between 70 and 220 mm | $0.30$ |
+
+##### Gusset plate, between 0 and 127 mm
+
+**The largest compression at its edge, as if the whole plate were under it** *(by default)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t} = \frac{6 \cdot 14.767\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(400\,\mathrm{mm}\right)^{2}} - \frac{81.9\,\mathrm{kN}}{400\,\mathrm{mm} \cdot 12\,\mathrm{mm}} = 29.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**From the place that holds it, as far as the compression reaches, with the compressed plates that adjoin in its plane**
+
+$$
+\ell_{frei} = 277.3\,\mathrm{mm}
+$$
+
+**Buckling length: one end can move sideways** *(by default)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei} = 1.2 \cdot 277.3\,\mathrm{mm} = 332.8\,\mathrm{mm}
+$$
+
+**Relative slenderness of the plate perpendicular to its plane** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{K} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 332.8\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 1.257
+$$
+
+**Reduction by buckling curve c** *(SIA 263:2013, 4.5.1.4, (8); table 8)*
+
+$$
+\chi_{K} = 0.407
+$$
+
+**Compressive stress at which it buckles** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{K,Rd} = \chi_{K} \cdot f_{yd} = 0.407 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 137.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Critical stress**
+
+$$
+\sigma_{cr} = \frac{\pi^{2} \cdot E_a \cdot \left(t\right)^{2}}{12 \cdot \left(L_K\right)^{2}} = \frac{\pi^{2} \cdot 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(12\,\mathrm{mm}\right)^{2}}{12 \cdot \left(332.8\,\mathrm{mm}\right)^{2}} = 224.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**The force acts beside the plane of the plate and bends it sideways**
+
+$$
+\sigma_{z} = \frac{6 \cdot M_{z,Ed}}{b_K \cdot \left(t\right)^{2}} = \frac{6 \cdot 0.393\,\mathrm{kNm}}{400\,\mathrm{mm} \cdot \left(12\,\mathrm{mm}\right)^{2}} = 41\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Compression and bending together, with ω = 1** *(SIA 263:2013, 5.1.10.2, (51); 5.1.10.4)*
+
+$$
+\begin{aligned}
+  \eta &= \frac{\sigma_{K,Ed}}{\sigma_{K,Rd}} + \frac{1}{1 - \frac{\sigma_{K,Ed}}{\sigma_{cr}}} \cdot \frac{\sigma_{z}}{f_{yd}} \\
+  &= \frac{29.1\,\mathrm{N}/\mathrm{mm}^{2}}{137.7\,\mathrm{N}/\mathrm{mm}^{2}} + \frac{1}{1 - \frac{29.1\,\mathrm{N}/\mathrm{mm}^{2}}{224.5\,\mathrm{N}/\mathrm{mm}^{2}}} \cdot \frac{41\,\mathrm{N}/\mathrm{mm}^{2}}{338\,\mathrm{N}/\mathrm{mm}^{2}} \\
+  &= 0.35
+\end{aligned}
+$$
+
+**Compression and bending together**
+
+$$
+\eta = 0.35 \quad \le \quad 1 = 1
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{Kn,\text{GZT}} = \frac{1}{\eta} = \frac{1}{0.35} = 2.85 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Side behind a plate
+
+#### Side behind a plate – GZT
+
+##### Gusset plate to Column, yielding of the web
+
+**This is how far the web helps beyond the plate: 5 · t\_f, at most to the end of the member** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+c_1 = 75\,\mathrm{mm}
+$$
+
+**This is how far the web helps beyond the plate: 5 · t\_f, at most to the end of the member** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+c_2 = 75\,\mathrm{mm}
+$$
+
+**Length over which the web carries** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_w = \ell + c_1 + c_2 = 400\,\mathrm{mm} + 75\,\mathrm{mm} + 75\,\mathrm{mm} = 550\,\mathrm{mm}
+$$
+
+**Across the wall**
+
+$$
+N_{Ed} = 81.9\,\mathrm{kN}
+$$
+
+**Moment that pulls at one end of the plate and pushes at the other**
+
+$$
+M_{\ell,Ed} = 1.62\,\mathrm{kNm}
+$$
+
+**Moment about the edge of the plate, without the one from the offset of plates in tension**
+
+$$
+M_{s,Ed} = 0.393\,\mathrm{kNm}
+$$
+
+**Perpendicular to the flange, at the more heavily loaded end; a moment about the edge bends the web plastically** *(by default)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_w \cdot t_w} \cdot \left(N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{b_w}\right) + \frac{4 \cdot M_{s,Ed}}{b_w \cdot \left(t_w\right)^{2}} \\
+  &= \frac{1}{550\,\mathrm{mm} \cdot 9\,\mathrm{mm}} \cdot \left(81.9\,\mathrm{kN} + \frac{6 \cdot 1.62\,\mathrm{kNm}}{550\,\mathrm{mm}}\right) + \frac{4 \cdot 0.393\,\mathrm{kNm}}{550\,\mathrm{mm} \cdot \left(9\,\mathrm{mm}\right)^{2}} \\
+  &= 55.4\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**In the plane of the wall**
+
+$$
+V_{Ed} = 103.2\,\mathrm{kN}
+$$
+
+**Along the flange** *(by default)*
+
+$$
+\tau = \frac{V_{Ed}}{b_w \cdot t_w} = \frac{103.2\,\mathrm{kN}}{550\,\mathrm{mm} \cdot 9\,\mathrm{mm}} = 20.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(55.4\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(20.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 66.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Equivalent stress against yield strength**
+
+$$
+\sigma_{v,Ed} = 66.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{F,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{66.2\,\mathrm{N}/\mathrm{mm}^{2}} = 5.11 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -28040,6 +28571,114 @@ $$
 R_{Rd,b} = \frac{t \cdot \left(0.9 \cdot f_u \cdot H + \frac{f_y}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2}}
 $$
 
+### Fillet welds
+
+**Per length, elastic: r from the centre, all welds equally stiff** *(by default)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Together, regardless of direction** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+q_{Ed} = \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}}
+$$
+
+### Bolts
+
+**Per bolt, elastic: r from the centre, all bolts equally stiff** *(by default)*
+
+$$
+\vec{Q}_i = \frac{\vec{F}}{n} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r}_i \qquad J = \sum \left(r_i^{2} \cdot 1 - \vec{r}_i \, \vec{r}_i^{\,T}\right)
+$$
+
+**Tensile resistance of a bolt** *(SIA 263:2013, table 16, (77))*
+
+$$
+F_{t,Rd} = 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
+$$
+
+**Shearing and tension together** *(SIA 263:2013, 6.2.2.6, (78))*
+
+$$
+\eta = \sqrt{\left(\frac{F_{v,Ed}}{F_{v,Rd}}\right)^{2} + \left(\frac{F_{t,Ed}}{F_{t,Rd}}\right)^{2}}
+$$
+
+### Tearing and yielding next to the fastenings
+
+**The strip without its holes** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+R_{1,Rd} = \frac{0.9 \cdot f_u \cdot \left(b_{eff,1} - n_1 \cdot d_0\right) \cdot t}{\gamma_{M2}}
+$$
+
+### Cuts through the parts
+
+**Longitudinal stress, all together**
+
+$$
+\sigma = \frac{N_{Ed}}{A}
+$$
+
+**Shear stress, all together**
+
+$$
+\tau = 0
+$$
+
+### Flexural buckling of the plates
+
+**The largest compression at its edge, as if the whole plate were under it** *(by default)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t}
+$$
+
+**Buckling length: one end can move sideways** *(by default)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei}
+$$
+
+**Critical stress**
+
+$$
+\sigma_{cr} = \frac{\pi^{2} \cdot E_a \cdot \left(t\right)^{2}}{12 \cdot \left(L_K\right)^{2}}
+$$
+
+**The force acts beside the plane of the plate and bends it sideways**
+
+$$
+\sigma_{z} = \frac{6 \cdot M_{z,Ed}}{b_K \cdot \left(t\right)^{2}}
+$$
+
+**Compression and bending together, with ω = 1** *(SIA 263:2013, 5.1.10.2, (51); 5.1.10.4)*
+
+$$
+\eta = \frac{\sigma_{K,Ed}}{\sigma_{K,Rd}} + \frac{1}{1 - \frac{\sigma_{K,Ed}}{\sigma_{cr}}} \cdot \frac{\sigma_{z}}{f_{yd}}
+$$
+
+### Side behind a plate
+
+**Length over which the web carries** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_w = \ell + c_1 + c_2
+$$
+
+**Perpendicular to the flange, at the more heavily loaded end; a moment about the edge bends the web plastically** *(by default)*
+
+$$
+\sigma = \frac{1}{b_w \cdot t_w} \cdot \left(N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{b_w}\right) + \frac{4 \cdot M_{s,Ed}}{b_w \cdot \left(t_w\right)^{2}}
+$$
+
+**Along the flange** *(by default)*
+
+$$
+\tau = \frac{V_{Ed}}{b_w \cdot t_w}
+$$
+
 ### Foundation
 
 **Angle of internal friction, design value** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -29876,12 +30515,6 @@ $$
 
 ### Column with two girders
 
-**Data for the connection**
-
-$$
-
-$$
-
 **What acts where**
 
 | Combination | N at the top [kN] | N at the bottom [kN] | V at the bottom [kN] | M at the bottom [kNm] | Largest shear in the web [kN] |
@@ -29947,12 +30580,6 @@ $$
 
 ### Column above its base
 
-**Data for the connection**
-
-$$
-
-$$
-
 **What acts where**
 
 | Combination | N at the top [kN] | N at the bottom [kN] | V at the bottom [kN] | M at the bottom [kNm] | Largest shear in the web [kN] |
@@ -29988,6 +30615,24 @@ $$
 | Fillet welds at the base | With wind | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 375\,\mathrm{N}/\mathrm{mm}$ | $3.91$ |
 
 > **Note:** Anchor bolts in tension – With wind, Bending of the base plate – With wind: Both flanges press: the anchor bolts get no tension.
+
+### Two braces on one plate
+
+**What acts where**
+
+| Combination | $\text{At the held end}\ F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GZT | $81.9$ | $0.0$ | $103.2$ | $1.2$ | $32.3$ | $-1.0$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Fillet welds | GZT | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $q_{Ed} = 251.2\,\mathrm{N}/\mathrm{mm}$ | $4.87$ |
+| Bolts | GZT | $1 = 1$ | $\eta = 0.751$ | $1.33$ |
+| Bearing at the holes | GZT | $F_{b,Rd,1} = 151.3\,\mathrm{kN}$ | $F_{1,Ed} = 70.00\,\mathrm{kN}$ | $2.16$ |
+| Tearing and yielding next to the fastenings | GZT | $R_{1,Rd} = 208.3\,\mathrm{kN}$ | $F_{1,Ed} = 140.0\,\mathrm{kN}$ | $1.49$ |
+| Cuts through the parts | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 201.1\,\mathrm{N}/\mathrm{mm}^{2}$ | $1.68$ |
+| Flexural buckling of the plates | GZT | $1 = 1$ | $\eta = 0.350$ | $2.85$ |
+| Side behind a plate | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 66.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $5.11$ |
 
 ### Fundament Stütze
 
@@ -31335,6 +31980,14 @@ All verifications performed are satisfied.
 | Clear distance of the anchor bolts to the bars in the foundation | $s_A$ | $0$ | mm | Default |
 | Thickness of the base plate | $t$ | $30$ | mm | Default |
 | Thickness of the mortar joint | $t_m$ | $30$ | mm | Default |
+| Tensile strength of the weld metal | $f_{uE}$ | $510$ | N/mm² | Default |
+| Degree of compliance Side behind a plate – GZT | $\alpha_{F,\text{GZT}}$ | $5.11$ |  | calculated |
+| Degree of compliance Fillet welds – GZT | $\alpha_{w,\text{GZT}}$ | $4.87$ |  | calculated |
+| Degree of compliance Bearing at the holes – GZT | $\alpha_{Fb,\text{GZT}}$ | $2.16$ |  | calculated |
+| Degree of compliance Tearing and yielding next to the fastenings – GZT | $\alpha_{R,\text{GZT}}$ | $1.49$ |  | calculated |
+| Degree of compliance Cuts through the parts – GZT | $\alpha_{sig,\text{GZT}}$ | $1.68$ |  | calculated |
+| Degree of compliance Bolts – GZT | $\alpha_{Fvt,\text{GZT}}$ | $1.33$ |  | calculated |
+| Degree of compliance Flexural buckling of the plates – GZT | $\alpha_{Kn,\text{GZT}}$ | $2.85$ |  | calculated |
 | Throat thickness of the fillet weld, on each side of the plate | $a$ | $6$ | mm | Default |
 | Edge distance in the plate at top and bottom | $e_1$ | $40$ | mm | Default |
 | Edge distance in the plate to its end | $e_2$ | $40$ | mm | Default |

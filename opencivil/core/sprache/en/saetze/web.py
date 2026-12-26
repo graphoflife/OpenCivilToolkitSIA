@@ -723,4 +723,6 @@ SAETZE: Dict[str, str] = {
         (
             "The dash-dotted line is the [Systemlinie:sg]. At the start of the [Rohr:sg] the "
             "[Knotenblech:sg] carries over the width {b}."),
+    "Am meisten geht in «{name}» durch eine Fuge: {F}.":
+        "In “{name}”, the most that goes through one fastening is {F}.",
 }

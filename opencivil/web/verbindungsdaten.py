@@ -20,8 +20,9 @@ from opencivil.core.sprache import T
 from opencivil.core.wahl import stellungen
 from opencivil.projekt import Aufbau
 from opencivil.projekt.verbindung import VerbindungEintrag
+from opencivil.projekt.verbindung_frei import startknoten
 from opencivil.projekt.artteil import ROHRE
-from opencivil.stahlprofile.formen import I_PROFIL
+from opencivil.stahlprofile.formen import I_PROFIL, Bauart
 from opencivil.stahlprofile.tabelle import PROFILREIHEN
 from opencivil.stahlprofile.winkel import WINKEL
 from opencivil.verbindungen.arten import (
@@ -36,6 +37,7 @@ from opencivil.verbindungen.arten.betonauflager import Betonauflager
 from opencivil.verbindungen.arten.betonierfuge import Betonierfuge
 from opencivil.verbindungen.arten.bewehrungsanschluss import Bewehrungsanschluss
 from opencivil.verbindungen.arten.einspannung import Eingespannt
+from opencivil.verbindungen.arten.freierknoten import FreierKnoten
 from opencivil.verbindungen.arten.gekreuzt import Gekreuzt
 from opencivil.verbindungen.arten.holzauflager import Holzauflager, Kerblage, Unterlage
 from opencivil.verbindungen.arten.koecher import Koecherfuss
@@ -65,6 +67,8 @@ from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.arten.traegerende import Ausklinkung
 from opencivil.verbindungen.arten.winkelanschluss import Winkelanschluss
 from opencivil.verbindungen.bauteil import Verbindungsbefund
+from opencivil.verbindungen.frei import fugen as freie_fugen
+from opencivil.verbindungen.frei.teile import Kante, Teilart, Teilende
 from opencivil.verbindungen.fuge import Fugenflaeche, Stabende, Stablage
 from opencivil.verbindungen.holzfuss import Halt
 from opencivil.verbindungen.gruppe import Schnittkraefte
@@ -404,11 +408,20 @@ def _am_ausgeklinkten_ende(verbindung: Any, befund: Verbindungsbefund) -> List[l
                     A=zahlformel("A_{s,h}", s.aufhaengung.A_s, MM2, 0), B=zahlformel("A_s", s.zugband.A_s, MM2, 0)))]
 
 
+def _am_freien_knoten(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    k = max(verbindung.kombinationen, default=None,
+            key=lambda k: befund.wirkungen[k.kennung].groesste) if befund.wirkungen else None
+    if k is None or not befund.wirkungen[k.kennung].groesste:
+        return []
+    return [zeile(T("Am meisten geht in «{name}» durch eine Fuge: {F}.", name=k.name,
+                    F=zahlformel("F_{Ed}", befund.wirkungen[k.kennung].groesste, KN, 0)))]
+
+
 #: Je Art, was unter ihrem Bild steht.
 _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte,
     Winkelanschluss: _an_winkeln, Knotenblech: _am_knoten, Rohranschluss: _am_rohr, Rahmenknoten: _am_rahmen,
-    Stahlknoten: _an_der_stuetze,
+    Stahlknoten: _an_der_stuetze, FreierKnoten: _am_freien_knoten,
     Traegerstoss: _am_laschenstoss,
     Stuetzenstoss: _am_stuetzenstoss,
     Schlitzblech: _am_holz, Aussenbleche: _am_holz, Genagelt: _an_naegeln, Laschenstoss: _am_stoss, Nagelstoss: _am_nagelstoss,
@@ -497,6 +510,13 @@ def katalog() -> Dict[str, Any]:
         "stablagen": stellungen(Stablage, bild="vb-lage"),
         "stabenden": stellungen(Stabende, bild="vb-stabende"),
         "seiten": stellungen(Seite, bild="vb-seite"),
+        "teilarten": stellungen(Teilart),
+        "teilenden": stellungen(Teilende),
+        "teilkanten": stellungen(Kante),
+        "fugenarten": stellungen(freie_fugen.Fugenart),
+        "freie_bohrungen": stellungen(freie_fugen.Bohrung),
+        "freie_reihen": [r.kurz for r in PROFILREIHEN if r.form is I_PROFIL or r.form.bauart is Bauart.KASTEN],
+        "freier_anfang": startknoten().als_dict(),
         "am_knoten": [a.value for a, klasse in ARTEN.items() if klasse.AM_KNOTEN],
         "nimmt": {a.value: list(klasse.NIMMT) for a, klasse in ARTEN.items()},
         "stossartig": [a.value for a, klasse in ARTEN.items() if klasse.STOSSARTIG],

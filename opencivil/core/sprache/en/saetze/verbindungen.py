@@ -5799,4 +5799,400 @@ SAETZE: Dict[str, str] = {
             "where the underside of the [Fussplatte:sg] lies, measured like the heights in the "
             "[Knoten:sg]. Lower than everything that sits there, plus the thickness of the "
             "[Fussplatte:sg]"),
+    "Abscheren und Zug zusammen": "Shearing and tension together",
+    "Am Ende des Stabs gilt ein Teil: halb am Rand, ganz ab seiner halben Höhe":
+        (
+            "At the end of the [Stab:sg] a part applies: half at the [Rand:sg], all of it from "
+            "half its height on"),
+    "Am Loch gilt der kleinere Wert": "At the hole the smaller value applies",
+    "An der am stärksten beanspruchten Stelle: x = {x:.0f}, y = {y:.0f}, z = {z:.0f} mm":
+        "At the most highly loaded place: x = {x:.0f}, y = {y:.0f}, z = {z:.0f} mm",
+    "Beide Richtungen zusammen, quadratisch": "Both directions together, squared",
+    "Berühren": "Touching",
+    "Blech {b:.0f} × {t:.0f} mm": "[Blech:Sg] {b:.0f} × {t:.0f} mm",
+    "Das Kippen hoher, schlanker Bleche unter Biegung.":
+        "The [Kippen:sg] of deep, slender [Blech:pl] in [Biegung:sg].",
+    "Das Knicken und Kippen der Stäbe: hier zählen nur ihre Querschnitte am Knoten.":
+        (
+            "The [Knicken:sg] and [Kippen:sg] of the [Stab:pl]: here only their [Querschnitt:pl] "
+            "at the joint count."),
+    "Das andere Ende": "The other end",
+    "Der Streifen ohne seine Löcher": "The strip without its holes",
+    "Der grösste Druck an seinem Rand, als stünde das ganze Blech unter ihm":
+        "The largest compression at its [Rand:sg], as if the whole [Blech:sg] were under it",
+    "Der grösste Druck, als wäre er auf der ganzen Länge so gross":
+        "The largest compression, as if it were that large over the whole length",
+    "Der volle Streifen": "The full strip",
+    "Die Kraft greift neben der Ebene des Blechs an und biegt es quer":
+        "The force acts beside the plane of the [Blech:sg] and bends it sideways",
+    "Die Schrauben stehen {ist:.0f} mm auseinander; {groesse} braucht mindestens {soll:.0f} mm.":
+        "The [Schraube:pl] are {ist:.0f} mm apart; {groesse} needs at least {soll:.0f} mm.",
+    "Die Teile: x nach rechts, y vom Betrachter weg, z nach oben":
+        "The parts: x to the right, y away from the viewer, z upwards",
+    "Druck und Biegung zusammen, mit ω = 1": "Compression and [Biegung:sg] together, with ω = 1",
+    "Druckspannung im Streifen": "Compression per area in the strip",
+    "Durch Steg oder Blech": "Through [Steg:sg] or [Blech:sg]",
+    "Durch einen Flansch": "Through [Flansch:a]",
+    "Ein I-Profil oder ein Rechteckrohr aus der Tabelle":
+        "An I [Profil:sg] or a rectangular hollow one from the table",
+    "Ein rechteckiges Blech": "A rectangular [Blech:sg]",
+    "Eindeutig": "Unique",
+    "Elastisches Widerstandsmoment, in der Ebene des Stegs oder Blechs":
+        "Elastic [Widerstandsmoment:sg], in the plane of the [Steg:sg] or [Blech:sg]",
+    "Elastisches Widerstandsmoment, quer dazu":
+        "Elastic [Widerstandsmoment:sg], perpendicular to it",
+    "Enden des Blechs, hinter denen die Wand weitergeht, bis die Fliesslinien schliessen":
+        "Ends of the [Blech:sg] beyond which the side continues until the yield lines close",
+    "Flansch": "[Flansch:Sg]",
+    "Fliesslinien um das Blech, an den Rändern der Wand gelenkig":
+        "Yield lines around the [Blech:sg], hinged at the [Rand:pl] of the side",
+    "Fliessmoment der Wand je Länge, neben der Längsspannung":
+        "Yield [Moment:sg] of the side per length, besides the longitudinal force in it",
+    "Gleichgewicht": "[Gleichgewicht:Sg]",
+    "In der Höhe des Profils": "In the depth of the [Profil:sg]",
+    "In der Längsrichtung des Schraubenbilds": "Along the [Schraubenbild:sg]",
+    "In ihrer Achse": "Along its [Achse:sg]",
+    (
+        "In «{teil}» sind die Schrauben {ist:.0f} mm vom Rand; {groesse} braucht mindestens "
+        "{soll:.0f} mm."):
+        (
+            "In “{teil}” the [Schraube:pl] are {ist:.0f} mm from the [Rand:sg]; {groesse} needs at"
+            " least {soll:.0f} mm."),
+    "Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif":
+        "Per length, elastic: r from the centre, all [Naht:pl] equally stiff",
+    "Je Schraube, elastisch: r ab der Mitte, alle Schrauben gleich steif":
+        "Per [Schraube:sg], elastic: r from the centre, all [Schraube:pl] equally stiff",
+    "Kehlnaht {a:.0f} mm, zusammen {l:.0f} mm lang":
+        "[Kehlnaht:Sg] {a:.0f} mm, {l:.0f} mm long in all",
+    "Kehlnähte an den Kanten eines Teils": "[Kehlnaht:Pl] at the [Kante:pl] of a part",
+    "Knicken der Bleche": "[Knicken:Sg] of the [Blech:pl]",
+    "Knicklänge: das eine Ende kann quer ausweichen": "[Knicklänge:Sg]: one end can move sideways",
+    "Kraft gegen Widerstand der Naht": "Force against [Widerstand:sg] of the [Naht:sg]",
+    "Kraft gegen Widerstand der Wand": "Force against [Widerstand:sg] of the side",
+    "Kraft quer zur Wand gegen ihre Biegung":
+        "Force perpendicular to the side against its [Biegung:sg]",
+    "Kritische Spannung": "Critical [Spannung:sg]",
+    "Lochleibung gegen ihren Widerstand": "[Lochleibung:Sg] against its [Widerstand:sg]",
+    "Länge aller Nähte dieser Fuge": "Length of all [Naht:pl] of this fastening",
+    "Längs, an der oberen Kante eines Blechs": "Along, at the upper [Kante:sg] of [Blech:a]",
+    "Längs, an der unteren Kante eines Blechs": "Along, at the lower [Kante:sg] of [Blech:a]",
+    "Längsspannung des Stabs an dieser Stelle, bezogen auf f_yd":
+        "Longitudinal [Spannung:sg] of the [Stab:sg] at this place, relative to f_yd",
+    "Längsspannung, alles zusammen": "Longitudinal [Spannung:sg], all together",
+    "Moment um die Kante des Blechs, ohne das aus dem Versatz gezogener Bleche":
+        (
+            "[Moment:Sg] about the [Kante:sg] of the [Blech:sg], without the one from the offset "
+            "of [Blech:pl] in tension"),
+    "Moment, das am einen Ende des Blechs zieht und am andern drückt":
+        "[Moment:Sg] that pulls at one end of the [Blech:sg] and pushes at the other",
+    "Moment, das den Steg oder das Blech in seiner Ebene biegt":
+        "[Moment:Sg] that bends the [Steg:sg] or the [Blech:sg] in its plane",
+    "Moment, das den Teil verdreht": "[Moment:Sg] that twists the part",
+    "Moment, das ihn quer dazu biegt": "[Moment:Sg] that bends it perpendicular to that",
+    "Naht": "[Naht:Sg]",
+    (
+        "Ob sich Teile durchdringen, und ob man die Schrauben anziehen und die Nähte schweissen "
+        "kann."):
+        (
+            "Whether parts run into each other, and whether the [Schraube:pl] can be tightened and"
+            " the [Naht:pl] welded."),
+    "Ohne das Moment aus dem Versatz der Bleche: sie werden gezogen und richten sich auf.":
+        (
+            "Without the [Moment:sg] from the offset of the [Blech:pl]: they are pulled and "
+            "straighten."),
+    "Quer dazu": "Perpendicular to it",
+    (
+        "Quer zum Flansch, am stärker belasteten Ende; ein Moment um die Kante biegt den Steg "
+        "plastisch"):
+        (
+            "Perpendicular to the [Flansch:sg], at the more heavily loaded end; a [Moment:sg] "
+            "about the [Kante:sg] bends the [Steg:sg] plastically"),
+    "Quer zum Steg eines Profils oder zur Fläche eines Blechs":
+        "Perpendicular to the [Steg:sg] of [Profil:a] or to the face of [Blech:a]",
+    (
+        "Quer zur Achse der am stärksten belasteten Schraube: x = {x:.0f}, y = {y:.0f}, z = "
+        "{z:.0f} mm"):
+        (
+            "Perpendicular to the [Achse:sg] of the most heavily loaded [Schraube:sg]: x = "
+            "{x:.0f}, y = {y:.0f}, z = {z:.0f} mm"),
+    "Querkraft längs des Stegs oder Blechs": "[Querkraft:Sg] along the [Steg:sg] or [Blech:sg]",
+    "Querkraft quer zum Steg oder Blech":
+        "[Querkraft:Sg] perpendicular to the [Steg:sg] or [Blech:sg]",
+    "Rings um das Ende, an dem sein Punkt x, y, z liegt":
+        "Around the end where its point x, y, z lies",
+    "Rings um das andere Ende": "Around the other end",
+    "Riss und Fliessen neben den Fugen": "Tearing and yielding next to the fastenings",
+    "Schnitte der Teile": "Cuts through the parts",
+    "Schrauben an «{teil}»: eine liegt neben seiner Wand.":
+        "[Schraube:Pl] on “{teil}”: one lies beside its side.",
+    "Schrauben an «{teil}»: eine trifft «{an}» nicht, oder schräg.":
+        "[Schraube:Pl] on “{teil}”: one misses “{an}”, or meets it at a slant.",
+    "Schrauben an «{teil}»: nicht alle gehen durch dieselben Wände.":
+        "[Schraube:Pl] on “{teil}”: not all of them go through the same sides.",
+    "Schrauben an «{teil}»: «{an}» liegt dort nicht an, sondern {luft:.1f} mm daneben.":
+        "[Schraube:Pl] on “{teil}”: “{an}” does not touch there but lies {luft:.1f} mm away.",
+    "Schrauben durch beide Teile": "[Schraube:Pl] through both parts",
+    "Abscheren gegen Scherwiderstand": "Shearing against the [Widerstand:sg] to it",
+    "Beiwert für die Längsspannung im Stab":
+        "Factor for the longitudinal [Spannung:sg] in the [Stab:sg]",
+    (
+        "Der Block, der gegen den Rand hin ausreisst: gezogen zwischen den {n} "
+        "{n:Schraube|Schrauben} einer Reihe, geschert auf beiden Seiten"):
+        (
+            "The block that tears out towards the [Rand:sg]: pulled between the {n} "
+            "{n:[Schraube:sg]|[Schraube:pl]} of a row, sheared off on both sides"),
+    "Schub in der Wand auf beiden Seiten der Naht":
+        "[Schub:Sg] in the side on both sides of the [Naht:sg]",
+    "Schubfläche des Stegs oder Blechs": "[Schub:Sg] area of the [Steg:sg] or [Blech:sg]",
+    "Schubfläche quer zum Steg oder Blech":
+        "[Schub:Sg] area perpendicular to the [Steg:sg] or [Blech:sg]",
+    "Schubspannung, alles zusammen": "[Schubspannung:Sg], all together",
+    "So breit ist die Wand zwischen dem, was sie hält":
+        "This is how wide the side is between what holds it",
+    "So weit trägt der Steg über das Blech hinaus mit: 5 · t_f, höchstens bis zum Ende des Stabs":
+        (
+            "This is how far the [Steg:sg] helps beyond the [Blech:sg]: 5 · t_f, at most to the "
+            "end of the [Stab:sg]"),
+    "Streifen, auf den sich die Kraft unter 30° ausbreitet":
+        "Strip onto which the force spreads at 30°",
+    (
+        "Streifen, auf den sich die Kraft unter 30° ausbreitet: {w:.0f} mm breit am Anfang, über "
+        "{l:.0f} mm, höchstens so breit wie die Wand"):
+        (
+            "Strip onto which the force spreads at 30°: {w:.0f} mm wide at the start, over {l:.0f}"
+            " mm, at most as wide as the side"),
+    (
+        "Stäbe und Bleche selbst im Raum hinlegen und mit Nähten und Schrauben verbinden: für "
+        "Knoten, die es hier nicht fertig gibt"):
+        (
+            "Place [Stab:pl] and [Blech:pl] in space yourself and connect them with [Naht:pl] and "
+            "[Schraube:pl]: for joints that are not available ready-made here"),
+    (
+        "Teile, die verbunden sind, liegen aneinander. Ein Blech von 12 mm neben einem von 10 mm "
+        "steht darum 11 mm daneben"):
+        (
+            "Parts that are connected touch each other. A [Blech:sg] of 12 mm next to one of 10 mm"
+            " is therefore 11 mm to the side"),
+    "Um die Achse": "About the [Achse:sg]",
+    "Vom Blech bis dorthin, als stünde es in der Mitte":
+        "From the [Blech:sg] to there, as if it stood in the middle",
+    "Wand hinter einem Blech": "Side behind [Blech:a]",
+    "Wand|stahlbau": "Side",
+    "Was an den Enden wirkt, in den Achsen des Teils, x ab seinem Anfang":
+        "What acts at the ends, in the [Achse:pl] of the part, x from its start",
+    "Was die Fuge in dieser Richtung auf die Wand gibt":
+        "What the fastening puts on the side in this direction",
+    "Was die Fuge überträgt, in ihrer Mitte x = {x:.0f}, y = {y:.0f}, z = {z:.0f} mm":
+        "What the fastening transfers, at its centre x = {x:.0f}, y = {y:.0f}, z = {z:.0f} mm",
+    "Was die Schraube bei x = {x:.0f}, y = {y:.0f}, z = {z:.0f} mm auf den Rand des Lochs drückt":
+        (
+            "What the [Schraube:sg] at x = {x:.0f}, y = {y:.0f}, z = {z:.0f} mm presses onto the "
+            "[Rand:sg] of the hole"),
+    (
+        "Was durch einen Schnitt geht, sagt das Gleichgewicht der losen Seite: jede Fuge greift an"
+        " ihren Teilen in einem Punkt an, in ihrer Mitte."):
+        (
+            "What passes through a cut follows from the [Gleichgewicht:sg] of the free side: every"
+            " fastening acts on its parts at one point, its centre."),
+    "Was quer an der Wand zieht oder drückt, die Momente als gleich grosse Kräfte":
+        "What pulls or pushes sideways on the side, the [Moment:pl] as equivalent forces",
+    "Was sie verbindet, und ob das Gleichgewicht allein die Kraft darin sagt":
+        "What connects them, and whether [Gleichgewicht:sg] alone gives the force in it",
+    "Weitere Kräfte": "Further forces",
+    "Widerstand gegen Verdrehen: Moment durch Schubspannung":
+        "[Widerstand:Sg] to twisting: [Moment:sg] divided by [Schubspannung:sg]",
+    "Wie sehr jede Stelle ausgenützt ist": "How far each place is utilised",
+    "Wie sehr sich der Knoten verformt und dreht.": "How much the joint deforms and rotates.",
+    "Wie ungleich eine Kraft in einem Teil steht, das nur an seinen Rändern geschweisst ist.":
+        "How unevenly a force is spread in a part that is welded only along its [Rand:pl].",
+    "Wo sein Punkt x, y, z liegt": "Where its point x, y, z lies",
+    "Womit": "With what",
+    "Woraus": "Made of what",
+    "Zeigt nach x, y, z": "Points towards x, y, z",
+    "Zugwiderstand einer Schraube": "Tensile [Widerstand:sg] of [Schraube:a]",
+    "Zusammen, unabhängig von der Richtung": "Together, regardless of direction",
+    "Zwei Wege": "Two paths",
+    "an den übrigen Enden, je zu einer Kombination":
+        "at the remaining ends, each belonging to one combination",
+    "die Querkraft in der Höhe des Querschnitts, nach unten positiv":
+        "the [Querkraft:sg] in the depth of the [Querschnitt:sg], positive downwards",
+    "ein Ende, meist das untere der Stütze. Es nimmt alles auf, was an den anderen wirkt":
+        (
+            "one end, usually the lower one of the [Stütze:sg]. It takes everything that acts at "
+            "the others"),
+    (
+        "ein Stab oder ein Blech, gerade, mit einem Anfang und einem Ende. Ein Stab reicht nur so "
+        "weit, wie er im Bild zu sehen sein soll"):
+        (
+            "[Stab:a] or [Blech:a], straight, with a start and an end. [Stab:A] only reaches as "
+            "far as it should be seen in the picture"),
+    (
+        "gehen durch beide Teile. Ihr Bild misst sich am ersten: x ab seinem Anfang, e neben "
+        "seiner Achse"):
+        (
+            "go through both parts. Their pattern is measured on the first: x from its start, e "
+            "beside its [Achse:sg]"),
+    (
+        "hängt ein Teil doppelt, sagt das Gleichgewicht allein nicht, wie viel wo durchgeht. Diese"
+        " Fugen bleiben offen"):
+        (
+            "if a part is held twice, [Gleichgewicht:sg] alone does not say how much goes where. "
+            "These fastenings remain open"),
+    "ihre V, N und M wirken am gewählten Ende": "their V, N and M act at the chosen end",
+    "in den Achsen des Teils: N zieht positiv, V_z drückt nach unten, M_y zieht unten":
+        (
+            "in the [Achse:pl] of the part: N positive in tension, V_z pushes down, M_y puts the "
+            "bottom in tension"),
+    "je Kombination, was am gewählten Ende wirkt, in den Achsen dieses Teils":
+        "per combination, what acts at the chosen end, in the [Achse:pl] of this part",
+    (
+        "läuft an den gewählten Kanten des ersten Teils, beidseitig, und nur, wo dort das zweite "
+        "anliegt"):
+        (
+            "runs along the chosen [Kante:pl] of the first part, on both sides, and only where the"
+            " second one touches there"),
+    "mit Zug unten positiv": "positive with tension at the bottom",
+    "noch nicht gewählt, welches Ende gehalten ist": "it has not been chosen yet which end is held",
+    (
+        "was in der Stütze weitergeht, etwa die Last von oben, gehört als weitere Kraft an ihr "
+        "oberes Ende"):
+        (
+            "what continues in the [Stütze:sg], such as the [Last:sg] from above, belongs as a "
+            "further force at its upper end"),
+    "wo die Mitte seines Querschnitts anfängt: x nach rechts, y vom Betrachter weg, z nach oben":
+        (
+            "where the centre of its [Querschnitt:sg] starts: x to the right, y away from the "
+            "viewer, z upwards"),
+    (
+        "wo ein Träger gelenkig sitzt, ist sein Moment null. Dort gelten V und N: der Abstand vom "
+        "Ende rückt sie bis zum Gelenk"):
+        (
+            "where a [Träger:sg] is hinged, its [Moment:sg] is zero. V and N apply there: the "
+            "distance from the end moves them to the [Gelenk:sg]"),
+    "{fuge}: der Streifen in «{teil}»": "{fuge}: the strip in “{teil}”",
+    (
+        "{namen} {n:hängt|hängen} noch nicht am gehaltenen Teil – eine Naht oder Schrauben "
+        "dazwischen setzen"):
+        (
+            "{namen} {n:is|are} not yet connected to the held part – put a [Naht:sg] or "
+            "[Schraube:pl] in between"),
+    "{name}, Ausweichen des Stegs": "{name}, buckling of the [Steg:sg]",
+    "{name}, Biegung der Wand": "{name}, [Biegung:sg] of the side",
+    "{name}, Fliessen des Stegs": "{name}, yielding of the [Steg:sg]",
+    "{name}, Schub neben der Naht": "{name}, [Schub:sg] next to the [Naht:sg]",
+    "{n} {n:Schraube|Schrauben} {name}": "{n} {n:[Schraube:sg]|[Schraube:pl]} {name}",
+    "{ort}, ohne die Löcher": "{ort}, without the holes",
+    "{teil} an {an}": "{teil} to {an}",
+    "{teil}, zwischen {von:.0f} und {bis:.0f} mm": "{teil}, between {von:.0f} and {bis:.0f} mm",
+    "{teil}, {x:.0f} mm vom Anfang": "{teil}, {x:.0f} mm from the start",
+    (
+        "«{name}»: die Kraft hat hier zwei Wege. Wie sie sich teilt, sagt das Gleichgewicht allein"
+        " nicht."):
+        (
+            "“{name}”: the force has two paths here. How it divides, [Gleichgewicht:sg] alone does"
+            " not say."),
+    (
+        "«{name}»: die Schrauben stehen in einer einzigen Linie und tragen um sie kein Moment. "
+        "Eine zweite Reihe setzen."):
+        (
+            "“{name}”: the [Schraube:pl] stand in a single line and carry no [Moment:sg] about it."
+            " Add a second row."),
+    (
+        "«{name}»: die Schrauben ziehen an den Blechen und biegen sie. Was die Bleche dabei tragen"
+        " und wie viel Kraft das den Schrauben zusätzlich bringt, ist nicht geprüft."):
+        (
+            "“{name}”: the [Schraube:pl] pull on the [Blech:pl] and bend them. What the [Blech:pl]"
+            " carry in doing so and how much extra force this gives the [Schraube:pl] is not "
+            "checked."),
+    (
+        "«{name}»: eine Kraft trifft quer auf «{teil}». Wie sie sich dort örtlich verteilt, ist "
+        "nicht geprüft."):
+        "“{name}”: a force meets “{teil}” sideways. How it spreads locally there is not checked.",
+    "«{name}»: eine einzelne Schraube trägt kein Moment. Mindestens zwei setzen.":
+        "“{name}”: a single [Schraube:sg] carries no [Moment:sg]. Use at least two.",
+    "«{teil}» ist ein Stab: Nähte längs «Oben» und «Unten» gibt es nur an einem Blech.":
+        "“{teil}” is [Stab:a]: [Naht:pl] along “Top” and “Bottom” exist only on [Blech:a].",
+    (
+        "«{teil}» ist hier Klasse 4: sein Blech beult, bevor es fliesst. Das rechnet die App "
+        "«Querschnittsanalyse», dieser Nachweis nicht."):
+        (
+            "“{teil}” falls into category 4 here: its [Blech:sg] buckles before it yields. The app"
+            " “[Querschnittsanalyse:Sg]” calculates that, this check does not."),
+    (
+        "«{teil}» liegt mit seiner Kante «{kante}» nicht an «{an}» an: dort braucht eine Naht "
+        "mindestens {ab:.0f} mm."):
+        (
+            "“{teil}” does not touch “{an}” with its [Kante:sg] “{kante}”: a [Naht:sg] needs at "
+            "least {ab:.0f} mm there."),
+    "«{teil}»: noch keine Kante für die Naht gewählt.":
+        "“{teil}”: no [Kante:sg] chosen for the [Naht:sg] yet.",
+    "ρ dreht den Querschnitt: ein Blech, das ungedreht steht, liegt mit ρ = 90° flach":
+        (
+            "ρ turns the [Querschnitt:sg]: a [Blech:sg] that stands upright unturned lies flat "
+            "with ρ = 90°"),
+    (
+        "«{name}»: die Naht liegt auf einer einzigen Linie und trägt um sie kein Moment. Eine "
+        "zweite Kante schweissen."):
+        (
+            "“{name}”: the [Naht:sg] lies on a single line and carries no [Moment:sg] about it. "
+            "Add one at a second [Kante:sg]."),
+    (
+        "α ist die Steigung, φ die Drehung im Grundriss. Mit α = 90° steht eine Stütze, ihr Steg "
+        "in der Bildebene"):
+        (
+            "α says how steeply it rises, φ how far it is turned in plan. With α = 90° a "
+            "[Stütze:sg] stands upright, its [Steg:sg] in the picture plane"),
+    "Streifen um die Schrauben: neben den äussersten je 1.5 · d_0, höchstens bis zum Rand":
+        (
+            "Strip around the [Schraube:pl]: 1.5 · d_0 beside each outermost one, at most to the "
+            "[Rand:sg]"),
+    (
+        "Der Block, der bis zum Rand neben den Schrauben abreisst und nur auf einer Seite geschert"
+        " ist"):
+        (
+            "The block that tears off to the [Rand:sg] beside the [Schraube:pl] and is sheared off"
+            " on one side only"),
+    (
+        "Die Löcher liegen neben der Mitte: die Schwerachse rückt um {x:.1f} mm, und die Momente "
+        "gelten um sie."):
+        (
+            "The [Aussparung:pl] lie beside the centre: the [Schwerachse:sg] moves by {x:.1f} mm, "
+            "and the [Moment:pl] are taken about it."),
+    (
+        "Zieht eine Kraft an zwei Blechen, die flach aufeinander liegen, richten sie sich auf: ihr"
+        " Versatz biegt sie dann nicht quer. Drückt sie, zählt er ganz. Ein eigenes Moment zählt "
+        "immer."):
+        (
+            "If a force pulls on two [Blech:pl] lying flat on each other, they straighten: their "
+            "offset then does not bend them sideways. If it pushes, the offset counts in full. "
+            "[Moment:A] of its own always counts."),
+    "{teil}, so breit wie die Naht an «{an}»": "{teil}, as wide as the [Naht:sg] at “{an}”",
+    "{teil}, zwischen {von:.0f} und {bis:.0f} mm über dem unteren Rand":
+        "{teil}, between {von:.0f} and {bis:.0f} mm above the lower [Rand:sg]",
+    "{teil}, {x:.0f} mm über dem unteren Rand": "{teil}, {x:.0f} mm above the lower [Rand:sg]",
+    (
+        "«{name}»: das Blech ist fast so breit wie die Wand, auf der es steht. Was dann ihre "
+        "Ränder tragen, ist nicht geprüft."):
+        (
+            "“{name}”: the [Blech:sg] is almost as wide as the side it stands on. What its "
+            "[Rand:pl] then carry is not checked."),
+    (
+        "«{name}»: eine Kraft geht in den Rand von «{teil}». Wie sie sich von dort verteilt, ist "
+        "nicht geprüft."):
+        (
+            "“{name}”: a force enters the [Rand:sg] of “{teil}”. How it spreads from there is not "
+            "checked."),
+    (
+        "«{teil}» liegt an «{an}» nur zum Teil an. Wie viel sein Querschnitt dort noch trägt, ist "
+        "nicht geprüft."):
+        (
+            "“{teil}” touches “{an}” only in part. How much its [Querschnitt:sg] still carries "
+            "there is not checked."),
+    (
+        "Von der Stelle, die es hält, so weit der Druck reicht, mit den gedrückten Blechen, die in"
+        " seiner Ebene anschliessen"):
+        (
+            "From the place that holds it, as far as the compression reaches, with the compressed "
+            "[Blech:pl] that adjoin in its plane"),
+    "Am Halt": "At the held end",
 }

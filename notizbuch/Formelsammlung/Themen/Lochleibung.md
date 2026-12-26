@@ -1,10 +1,10 @@
 ---
-erzeugt: 07ae0aad49ac
+erzeugt: 275b8e7274c8
 art: thema
 tags: [thema]
 ---
 > [!abstract] Verbindungen
-> 7 Formeln, in der Folge, in der gerechnet wird.
+> 8 Formeln, in der Folge, in der gerechnet wird.
 
 ## Formeln
 
@@ -15,6 +15,7 @@ tags: [thema]
 5. [[Erfüllungsgrad]]
 6. [[Lochleibungswiderstand, obere Grenze]]
 7. [[Kraft, auf mehrere gleiche Teile verteilt]]
+8. [[Lochleibung in zwei Richtungen zusammen]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

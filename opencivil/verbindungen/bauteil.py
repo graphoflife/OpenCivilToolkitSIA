@@ -38,6 +38,8 @@ from opencivil.verbindungen.ankerplatte import Plattenkraefte
 from opencivil.verbindungen.auflager import Auflager, Auflagerkraefte
 from opencivil.verbindungen.bausteine import Bausteine, Wirkung
 from opencivil.verbindungen.einspannung import Einspannwirkung
+from opencivil.verbindungen.frei.bausteine import Freibausteine
+from opencivil.verbindungen.frei.kraftweg import Kraefte
 from opencivil.verbindungen.fuge import Fuge, Fugenwirkung
 from opencivil.verbindungen.fuss import Fuss, Fusswirkung
 from opencivil.verbindungen.nachweise import Verbindungsnachweis
@@ -84,15 +86,18 @@ class Verbindungsbefund:
     """Warum sie nicht rechnet."""
 
     hinweise: List[str] = field(default_factory=list)
-    bausteine: Union[Auflager, Bausteine, Fuss, Fuge, Knotenbausteine, Koecher, Stabwerk, Stoss,
+    bausteine: Union[Auflager, Bausteine, Freibausteine, Fuss, Fuge, Knotenbausteine, Koecher, Stabwerk, Stoss,
                      None] = None
     wirkungen: Dict[str, Union[Auflagerkraefte, Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung,
                                Stabkraefte, Stosskraefte, Plattenkraefte, Koecherkraefte,
-                               Knotenwirkung]] = field(default_factory=dict)
+                               Knotenwirkung, Kraefte]] = field(default_factory=dict)
     """Je Kennung einer Kombination, was sie bewirkt."""
 
     je_blech: float = 1.0
     """Welcher Teil der Kräfte im am stärksten belasteten Blech wirkt -- eins, wo es nur eines gibt."""
+
+    fehlt: str = ""
+    """Was noch fehlt, ein Satzteil -- dann sind ``bausteine`` und ``wirkungen`` leer, und nichts ist nachgewiesen."""
 
     biegt_den_steg: bool = False
     """Ob das Gelenk so liegt, dass die Naht ein Moment in den Steg bringen muss."""

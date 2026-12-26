@@ -2160,6 +2160,31 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     unter dem Blech mit nichts.
   - **Zwischen dem untersten Anschluss und der Platte** wirkt nichts. Ob die Stütze dort
     ihr Moment trägt, prüft weder der Knoten noch der Fuss.
+- Der freie Knoten, nach Vorgabe, nicht nachgeschlagen – je prüfen:
+  - **Nur Gleichgewicht:** eine Fuge greift an jedem ihrer Teile in einem Punkt an, in ihrer
+    Mitte. Hängt ein Teil doppelt, bleibt alles auf diesem Weg offen.
+  - **Nähte und Schrauben** teilen sich Kraft und Moment elastisch, die Teile gelten als
+    starr. Um eine einzelne Reihe Schrauben trägt nichts ein Moment.
+  - **Gezogene Bleche richten sich auf:** das Moment, das nur aus dem Versatz zweier flach
+    aufeinander liegender Bleche kommt, fällt unter Zug weg. Unter Druck zählt es ganz, und
+    ein eigenes Moment immer.
+  - **Ein Streifen unter 30°** trägt die Kraft einer Fuge weiter; neben der äussersten
+    Schraube reicht er mindestens 1.5 · d_0. Zwei Richtungen zusammen: linear beim Riss,
+    quadratisch bei der Lochleibung.
+  - **Die Teile** rechnen elastisch, die Löcher sind abgezogen. Klasse 4 bleibt offen.
+  - **Bleche in zwei Richtungen:** geschnitten wird quer zur Achse und, wo die Kraft von einem
+    Rand zum andern geht, auch längs dazu. An einer kurzen Naht trägt nur ihre Breite.
+  - **Knicken der Bleche:** 1.2-mal die Länge vom Halt, so weit der Druck reicht; was lose an
+    einem Blech hängt, hält es nicht, und gedrückte Bleche, die flach oder stumpf
+    anschliessen, zählen mit ihrer Länge dazu. Der grösste Druck auf der ganzen Breite, mit
+    der Biegung quer nach (51) und ω = 1.
+  - **Die Wand hinter einem Blech** wie beim Stahlknoten; dazu ein Moment um die Kante des
+    Blechs: der Steg nimmt es plastisch, die Wand als gleich grosse Kraft.
+- **Beim freien Knoten offen** bleiben Schrauben, die an Blechen ziehen und sie biegen, eine
+  Kraft quer auf eine Wand, wenn das Blech flach aufliegt oder angeschraubt ist, eine Kraft in
+  einen Flanschrand, ein Blech, das breiter ist als 0.85-mal die Wand hinter ihm, und ein
+  Stab, der nur zum Teil anliegt. **Nicht gerechnet** sind das Knicken und Kippen der Stäbe,
+  das Kippen der Bleche und ob Teile sich durchdringen.
 - **Beim Stahlknoten nicht gerechnet** sind das Knicken der Stütze und wie ein
   geschraubter Anschluss ihren Flansch oder ihren Steg örtlich biegt.
 - **Beim Rahmenknoten nicht gerechnet** sind seine Verdrehung, ein Träger auf der

@@ -1,5 +1,5 @@
 ---
-erzeugt: df4be8132ad3
+erzeugt: 769952c352fe
 art: modul
 tags: [modul]
 ---
@@ -159,6 +159,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
 - [[opencivil.projekt.verbindung]] – Verbindungen, wie die Oberflaeche sie beschreibt.
 - [[opencivil.projekt.verbindung_beton]] – Beton an Beton, wie die Oberfläche ihn beschreibt.
+- [[opencivil.projekt.verbindung_frei]] – ein selbst zusammengesetzter Stahlknoten, wie die Oberfläche ihn beschreibt.
 - [[opencivil.projekt.verbindung_fuss]] – der Fuss einer Stahlstütze und ein Stahlträger auf Beton, wie die Oberfläche ihn beschreibt.
 - [[opencivil.projekt.verbindung_holz]] – die Verbindungen im Holz, wie die Oberfläche sie beschreibt.
 - [[opencivil.projekt.verbindung_holz_beton]] – ein Holz auf Beton, wie die Oberfläche es beschreibt.

@@ -5752,4 +5752,411 @@ SAETZE: Dict[str, str] = {
         (
             "des diagonales ou [Träger:des] juste au-dessus [Fussplatte:du] : [Knoten:le] en acier"
             " les additionne, et le pied reçoit ce qui reste dans [Stütze:le]"),
+    "Am Ende des Stabs gilt ein Teil: halb am Rand, ganz ab seiner halben Höhe":
+        (
+            "À l’extrémité [Stab:du], une partie compte : la moitié [Rand:au], le tout dès la "
+            "moitié de sa hauteur"),
+    "Am Loch gilt der kleinere Wert": "Au trou, la plus petite valeur compte",
+    "An der am stärksten beanspruchten Stelle: x = {x:.0f}, y = {y:.0f}, z = {z:.0f} mm":
+        "À l’endroit le plus sollicité : x = {x:.0f}, y = {y:.0f}, z = {z:.0f} mm",
+    "Beide Richtungen zusammen, quadratisch": "Les deux directions ensemble, au carré",
+    "Beiwert für die Längsspannung im Stab":
+        "Coefficient pour l’effort longitudinal dans [Stab:le]",
+    "Berühren": "Se toucher",
+    "Blech {b:.0f} × {t:.0f} mm": "[Blech:Sg] {b:.0f} × {t:.0f} mm",
+    "Das Kippen hoher, schlanker Bleche unter Biegung.":
+        "[Kippen:Le] des [Blech:pl] hautes et élancées en [Biegung:sg].",
+    "Das Knicken und Kippen der Stäbe: hier zählen nur ihre Querschnitte am Knoten.":
+        (
+            "[Knicken:Le] et [Kippen:le] des [Stab:pl] : ici, seules leurs [Querschnitt:pl] près "
+            "[Knoten:du] comptent."),
+    "Das andere Ende": "L’autre extrémité",
+    (
+        "Der Block, der gegen den Rand hin ausreisst: gezogen zwischen den {n} "
+        "{n:Schraube|Schrauben} einer Reihe, geschert auf beiden Seiten"):
+        (
+            "Le bloc qui s’arrache vers [Rand:le] : tendu entre {n:le|les} {n} "
+            "{n:[Schraube:sg]|[Schraube:pl]} d’une rangée, cisaillé des deux côtés"),
+    "Der Streifen ohne seine Löcher": "La bande sans ses trous",
+    "Der grösste Druck an seinem Rand, als stünde das ganze Blech unter ihm":
+        "La plus grande compression à son [Rand:sg], comme si toute [Blech:le] la subissait",
+    "Der grösste Druck, als wäre er auf der ganzen Länge so gross":
+        "La plus grande compression, comme si elle valait autant sur toute la longueur",
+    "Der volle Streifen": "La bande entière",
+    "Die Kraft greift neben der Ebene des Blechs an und biegt es quer":
+        "La force agit à côté du plan [Blech:du] et la fléchit latéralement",
+    "Die Schrauben stehen {ist:.0f} mm auseinander; {groesse} braucht mindestens {soll:.0f} mm.":
+        (
+            "[Schraube:Les] sont à {ist:.0f} mm les uns des autres ; {groesse} exige au moins "
+            "{soll:.0f} mm."),
+    "Die Teile: x nach rechts, y vom Betrachter weg, z nach oben":
+        "Les pièces : x vers la droite, y s’éloignant de l’observateur, z vers le haut",
+    "Druck und Biegung zusammen, mit ω = 1": "Compression et [Biegung:sg] ensemble, avec ω = 1",
+    "Druckspannung im Streifen": "Compression par surface dans la bande",
+    "Durch Steg oder Blech": "À travers [Steg:sg] ou [Blech:sg]",
+    "Durch einen Flansch": "À travers [Flansch:un]",
+    "Ein I-Profil oder ein Rechteckrohr aus der Tabelle":
+        "[Profil:Un] en I ou [Profil:un] creux rectangulaire du tableau",
+    "Ein rechteckiges Blech": "[Blech:Un] rectangulaire",
+    "Eindeutig": "Univoque",
+    "Elastisches Widerstandsmoment, in der Ebene des Stegs oder Blechs":
+        "[Widerstandsmoment:Sg] élastique, dans le plan [Steg:du] ou [Blech:du]",
+    "Elastisches Widerstandsmoment, quer dazu":
+        "[Widerstandsmoment:Sg] élastique, perpendiculairement",
+    "Enden des Blechs, hinter denen die Wand weitergeht, bis die Fliesslinien schliessen":
+        (
+            "Extrémités [Blech:du] au-delà desquelles la face continue jusqu’à ce que les lignes "
+            "de plastification se ferment"),
+    "Flansch": "[Flansch:Sg]",
+    "Fliesslinien um das Blech, an den Rändern der Wand gelenkig":
+        "Lignes de plastification autour [Blech:du], articulées aux [Rand:pl] de la face",
+    "Fliessmoment der Wand je Länge, neben der Längsspannung":
+        "[Moment:Sg] plastique de la face par longueur, à côté de l’effort longitudinal",
+    "Gleichgewicht": "[Gleichgewicht:Sg]",
+    "In der Höhe des Profils": "Dans la hauteur [Profil:du]",
+    "In der Längsrichtung des Schraubenbilds": "Dans la longueur [Schraubenbild:du]",
+    "In ihrer Achse": "Dans son [Achse:sg]",
+    (
+        "In «{teil}» sind die Schrauben {ist:.0f} mm vom Rand; {groesse} braucht mindestens "
+        "{soll:.0f} mm."):
+        (
+            "Dans « {teil} », [Schraube:les] sont à {ist:.0f} mm [Rand:du] ; {groesse} exige au "
+            "moins {soll:.0f} mm."),
+    "Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif":
+        "Par longueur, élastique : r depuis le centre, toutes les [Naht:pl] également rigides",
+    "Je Schraube, elastisch: r ab der Mitte, alle Schrauben gleich steif":
+        (
+            "Par [Schraube:sg], élastique : r depuis le centre, tous les [Schraube:pl] également "
+            "rigides"),
+    "Kehlnaht {a:.0f} mm, zusammen {l:.0f} mm lang":
+        "[Kehlnaht:Sg] {a:.0f} mm, longue de {l:.0f} mm au total",
+    "Kehlnähte an den Kanten eines Teils": "[Kehlnaht:Pl] aux [Kante:pl] d’une pièce",
+    "Knicken der Bleche": "[Knicken:Sg] des [Blech:pl]",
+    "Knicklänge: das eine Ende kann quer ausweichen":
+        "[Knicklänge:Sg] : une extrémité peut se déplacer latéralement",
+    "Kraft gegen Widerstand der Naht": "Force contre [Widerstand:sg] [Naht:du]",
+    "Kraft gegen Widerstand der Wand": "Force contre [Widerstand:sg] de la face",
+    "Kraft quer zur Wand gegen ihre Biegung":
+        "Force perpendiculaire à la face contre sa [Biegung:sg]",
+    "Kritische Spannung": "[Spannung:Sg] critique",
+    "Lochleibung gegen ihren Widerstand": "[Lochleibung:Sg] contre sa [Widerstand:sg]",
+    "Länge aller Nähte dieser Fuge": "Longueur de toutes les [Naht:pl] de cette liaison",
+    "Längs, an der oberen Kante eines Blechs": "En long, à [Kante:le] supérieure d’[Blech:un]",
+    "Längs, an der unteren Kante eines Blechs": "En long, à [Kante:le] inférieure d’[Blech:un]",
+    "Längsspannung des Stabs an dieser Stelle, bezogen auf f_yd":
+        "[Spannung:Sg] longitudinale [Stab:du] à cet endroit, rapportée à f_yd",
+    "Längsspannung, alles zusammen": "[Spannung:Sg] longitudinale, tout ensemble",
+    "Moment um die Kante des Blechs, ohne das aus dem Versatz gezogener Bleche":
+        (
+            "[Moment:Sg] autour de [Kante:le] [Blech:du], sans celui du décalage de [Blech:pl] "
+            "tendues"),
+    "Moment, das am einen Ende des Blechs zieht und am andern drückt":
+        "[Moment:Sg] qui tire à une extrémité [Blech:du] et pousse à l’autre",
+    "Moment, das den Steg oder das Blech in seiner Ebene biegt":
+        "[Moment:Sg] qui fléchit [Steg:le] ou [Blech:le] dans son plan",
+    "Moment, das den Teil verdreht": "[Moment:Sg] qui tord la pièce",
+    "Moment, das ihn quer dazu biegt": "[Moment:Sg] qui la fléchit perpendiculairement",
+    "Naht": "[Naht:Sg]",
+    (
+        "Ob sich Teile durchdringen, und ob man die Schrauben anziehen und die Nähte schweissen "
+        "kann."):
+        (
+            "Si des pièces se pénètrent, et si l’on peut serrer [Schraube:les] et exécuter les "
+            "[Naht:pl]."),
+    "Ohne das Moment aus dem Versatz der Bleche: sie werden gezogen und richten sich auf.":
+        "Sans [Moment:le] dû au décalage des [Blech:pl] : elles sont tirées et se redressent.",
+    "Quer dazu": "Perpendiculairement",
+    (
+        "Quer zum Flansch, am stärker belasteten Ende; ein Moment um die Kante biegt den Steg "
+        "plastisch"):
+        (
+            "Perpendiculairement à [Flansch:le], à l’extrémité la plus chargée ; [Moment:un] "
+            "autour de [Kante:le] fléchit [Steg:le] plastiquement"),
+    "Quer zum Steg eines Profils oder zur Fläche eines Blechs":
+        "Perpendiculairement à [Steg:le] d’[Profil:un] ou à la surface d’[Blech:un]",
+    (
+        "Quer zur Achse der am stärksten belasteten Schraube: x = {x:.0f}, y = {y:.0f}, z = "
+        "{z:.0f} mm"):
+        (
+            "Perpendiculairement à [Achse:le] [Schraube:du] le plus chargé : x = {x:.0f}, y = "
+            "{y:.0f}, z = {z:.0f} mm"),
+    "Querkraft längs des Stegs oder Blechs": "[Querkraft:Sg] le long [Steg:du] ou [Blech:du]",
+    "Querkraft quer zum Steg oder Blech": "[Querkraft:Sg] perpendiculaire [Steg:au] ou [Blech:au]",
+    "Rings um das Ende, an dem sein Punkt x, y, z liegt":
+        "Tout autour de l’extrémité où se trouve son point x, y, z",
+    "Rings um das andere Ende": "Tout autour de l’autre extrémité",
+    "Riss und Fliessen neben den Fugen": "Déchirure et plastification à côté des liaisons",
+    "Schrauben an «{teil}»: eine liegt neben seiner Wand.":
+        "[Schraube:Pl] sur « {teil} » : l’un est à côté de sa face.",
+    "Schrauben an «{teil}»: eine trifft «{an}» nicht, oder schräg.":
+        "[Schraube:Pl] sur « {teil} » : l’un manque « {an} », ou le touche en biais.",
+    "Schrauben an «{teil}»: nicht alle gehen durch dieselben Wände.":
+        "[Schraube:Pl] sur « {teil} » : tous ne traversent pas les mêmes faces.",
+    "Schrauben an «{teil}»: «{an}» liegt dort nicht an, sondern {luft:.1f} mm daneben.":
+        "[Schraube:Pl] sur « {teil} » : « {an} » n’y touche pas, mais se trouve à {luft:.1f} mm.",
+    "Schrauben durch beide Teile": "[Schraube:Pl] à travers les deux pièces",
+    "Abscheren gegen Scherwiderstand": "[Schub:Sg] contre la [Widerstand:sg] correspondante",
+    "Abscheren und Zug zusammen": "[Schub:Sg] et traction ensemble",
+    "Schnitte der Teile": "Les pièces en leurs points critiques",
+    "Schub in der Wand auf beiden Seiten der Naht":
+        "[Schub:Sg] dans la face des deux côtés [Naht:du]",
+    "Schubfläche des Stegs oder Blechs": "Aire de [Schub:sg] [Steg:du] ou [Blech:du]",
+    "Schubfläche quer zum Steg oder Blech":
+        "Aire de [Schub:sg] perpendiculaire [Steg:au] ou [Blech:au]",
+    "Schubspannung, alles zusammen": "[Schubspannung:Sg], tout ensemble",
+    "So breit ist die Wand zwischen dem, was sie hält": "Largeur de la face entre ce qui la tient",
+    "So weit trägt der Steg über das Blech hinaus mit: 5 · t_f, höchstens bis zum Ende des Stabs":
+        (
+            "Jusque-là, [Steg:le] participe au-delà [Blech:du] : 5 · t_f, au plus jusqu’à "
+            "l’extrémité [Stab:du]"),
+    "Streifen, auf den sich die Kraft unter 30° ausbreitet":
+        "Bande sur laquelle la force se diffuse à 30°",
+    (
+        "Streifen, auf den sich die Kraft unter 30° ausbreitet: {w:.0f} mm breit am Anfang, über "
+        "{l:.0f} mm, höchstens so breit wie die Wand"):
+        (
+            "Bande sur laquelle la force se diffuse à 30° : large de {w:.0f} mm au début, sur "
+            "{l:.0f} mm, au plus aussi large que la face"),
+    (
+        "Stäbe und Bleche selbst im Raum hinlegen und mit Nähten und Schrauben verbinden: für "
+        "Knoten, die es hier nicht fertig gibt"):
+        (
+            "Placer soi-même des [Stab:pl] et des [Blech:pl] dans l’espace et les relier par des "
+            "[Naht:pl] et des [Schraube:pl] : pour des [Knoten:pl] qui n’existent pas tout faits "
+            "ici"),
+    (
+        "Teile, die verbunden sind, liegen aneinander. Ein Blech von 12 mm neben einem von 10 mm "
+        "steht darum 11 mm daneben"):
+        (
+            "Des pièces reliées se touchent. [Blech:Un] de 12 mm à côté d’une de 10 mm est donc "
+            "décalée de 11 mm"),
+    "Um die Achse": "Autour de [Achse:le]",
+    "Vom Blech bis dorthin, als stünde es in der Mitte":
+        "[Blech:Du] jusque-là, comme si elle était au milieu",
+    "Wand hinter einem Blech": "Face derrière [Blech:un]",
+    "Wand|stahlbau": "Face",
+    "Was an den Enden wirkt, in den Achsen des Teils, x ab seinem Anfang":
+        "Ce qui agit aux extrémités, dans les [Achse:pl] de la pièce, x depuis son début",
+    "Was die Fuge in dieser Richtung auf die Wand gibt":
+        "Ce que la liaison apporte à la face dans cette direction",
+    "Was die Fuge überträgt, in ihrer Mitte x = {x:.0f}, y = {y:.0f}, z = {z:.0f} mm":
+        "Ce que la liaison transmet, en son centre x = {x:.0f}, y = {y:.0f}, z = {z:.0f} mm",
+    "Was die Schraube bei x = {x:.0f}, y = {y:.0f}, z = {z:.0f} mm auf den Rand des Lochs drückt":
+        (
+            "Ce que [Schraube:le] en x = {x:.0f}, y = {y:.0f}, z = {z:.0f} mm presse contre "
+            "[Rand:le] du trou"),
+    (
+        "Was durch einen Schnitt geht, sagt das Gleichgewicht der losen Seite: jede Fuge greift an"
+        " ihren Teilen in einem Punkt an, in ihrer Mitte."):
+        (
+            "Ce qui passe par une coupure résulte de [Gleichgewicht:le] du côté libre : chaque "
+            "liaison agit sur ses pièces en un point, son centre."),
+    "Was quer an der Wand zieht oder drückt, die Momente als gleich grosse Kräfte":
+        (
+            "Ce qui tire ou pousse perpendiculairement à la face, les [Moment:pl] comme forces "
+            "équivalentes"),
+    "Was sie verbindet, und ob das Gleichgewicht allein die Kraft darin sagt":
+        "Ce qui les relie, et si [Gleichgewicht:le] suffit à donner la force qui y passe",
+    "Weitere Kräfte": "Autres forces",
+    "Wie sehr jede Stelle ausgenützt ist": "À quel point chaque endroit est sollicité",
+    "Wie sehr sich der Knoten verformt und dreht.": "De combien [Knoten:le] se déforme et tourne.",
+    "Wie ungleich eine Kraft in einem Teil steht, das nur an seinen Rändern geschweisst ist.":
+        "L’inégale répartition d’une force dans une pièce soudée seulement à ses [Rand:pl].",
+    "Wo sein Punkt x, y, z liegt": "Où se trouve son point x, y, z",
+    "Womit": "Avec quoi",
+    "Woraus": "En quoi",
+    "Zeigt nach x, y, z": "Dirigé vers x, y, z",
+    "Zugwiderstand einer Schraube": "[Widerstand:Sg] à la traction d’[Schraube:un]",
+    "Zusammen, unabhängig von der Richtung": "Ensemble, quelle que soit la direction",
+    "Zwei Wege": "Deux chemins",
+    "an den übrigen Enden, je zu einer Kombination":
+        "aux autres extrémités, chacune pour une combinaison",
+    "die Querkraft in der Höhe des Querschnitts, nach unten positiv":
+        "[Querkraft:le] dans la hauteur [Querschnitt:du], positif vers le bas",
+    "ein Ende, meist das untere der Stütze. Es nimmt alles auf, was an den anderen wirkt":
+        (
+            "une extrémité, le plus souvent celle du bas [Stütze:du]. Elle reprend tout ce qui "
+            "agit aux autres"),
+    (
+        "ein Stab oder ein Blech, gerade, mit einem Anfang und einem Ende. Ein Stab reicht nur so "
+        "weit, wie er im Bild zu sehen sein soll"):
+        (
+            "[Stab:un] ou [Blech:un], droite, avec un début et une fin. [Stab:Un] ne va que "
+            "jusqu’où elle doit se voir sur l’image"),
+    (
+        "gehen durch beide Teile. Ihr Bild misst sich am ersten: x ab seinem Anfang, e neben "
+        "seiner Achse"):
+        (
+            "traversent les deux pièces. Leur disposition se mesure sur la première : x depuis son"
+            " début, e à côté de son [Achse:sg]"),
+    (
+        "hängt ein Teil doppelt, sagt das Gleichgewicht allein nicht, wie viel wo durchgeht. Diese"
+        " Fugen bleiben offen"):
+        (
+            "si une pièce est tenue deux fois, [Gleichgewicht:le] seul ne dit pas combien passe "
+            "où. Ces liaisons restent ouvertes"),
+    "ihre V, N und M wirken am gewählten Ende": "leurs V, N et M agissent à l’extrémité choisie",
+    "in den Achsen des Teils: N zieht positiv, V_z drückt nach unten, M_y zieht unten":
+        (
+            "dans les [Achse:pl] de la pièce : N positif en traction, V_z pousse vers le bas, M_y "
+            "tend le bas"),
+    "je Kombination, was am gewählten Ende wirkt, in den Achsen dieses Teils":
+        "par combinaison, ce qui agit à l’extrémité choisie, dans les [Achse:pl] de cette pièce",
+    (
+        "läuft an den gewählten Kanten des ersten Teils, beidseitig, und nur, wo dort das zweite "
+        "anliegt"):
+        (
+            "court le long des [Kante:pl] choisies de la première pièce, des deux côtés, et "
+            "seulement là où la seconde la touche"),
+    "mit Zug unten positiv": "positif avec traction en bas",
+    "noch nicht gewählt, welches Ende gehalten ist": "l’extrémité tenue n’est pas encore choisie",
+    (
+        "was in der Stütze weitergeht, etwa die Last von oben, gehört als weitere Kraft an ihr "
+        "oberes Ende"):
+        (
+            "ce qui continue dans [Stütze:le], par exemple [Last:le] venant d’en haut, se met "
+            "comme autre force à son extrémité supérieure"),
+    "wo die Mitte seines Querschnitts anfängt: x nach rechts, y vom Betrachter weg, z nach oben":
+        (
+            "où commence le centre de sa [Querschnitt:sg] : x vers la droite, y s’éloignant de "
+            "l’observateur, z vers le haut"),
+    (
+        "wo ein Träger gelenkig sitzt, ist sein Moment null. Dort gelten V und N: der Abstand vom "
+        "Ende rückt sie bis zum Gelenk"):
+        (
+            "où [Träger:un] est articulée, son [Moment:sg] est nul. V et N y valent : la distance "
+            "à l’extrémité les amène jusqu’à [Gelenk:le]"),
+    "{fuge}: der Streifen in «{teil}»": "{fuge} : la bande dans « {teil} »",
+    (
+        "{namen} {n:hängt|hängen} noch nicht am gehaltenen Teil – eine Naht oder Schrauben "
+        "dazwischen setzen"):
+        (
+            "{namen} {n:n’est|ne sont} pas encore {n:reliée|reliées} à la pièce tenue – mettre "
+            "[Naht:un] ou des [Schraube:pl] entre les deux"),
+    "{name}, Ausweichen des Stegs": "{name}, dérobement [Steg:du]",
+    "{name}, Biegung der Wand": "{name}, [Biegung:sg] de la face",
+    "{name}, Fliessen des Stegs": "{name}, plastification [Steg:du]",
+    "{name}, Schub neben der Naht": "{name}, [Schub:sg] à côté [Naht:du]",
+    "{n} {n:Schraube|Schrauben} {name}": "{n} {n:[Schraube:sg]|[Schraube:pl]} {name}",
+    "{ort}, ohne die Löcher": "{ort}, sans les trous",
+    "{teil} an {an}": "{teil} sur {an}",
+    "{teil}, zwischen {von:.0f} und {bis:.0f} mm": "{teil}, entre {von:.0f} et {bis:.0f} mm",
+    "{teil}, {x:.0f} mm vom Anfang": "{teil}, à {x:.0f} mm du début",
+    (
+        "«{name}»: die Kraft hat hier zwei Wege. Wie sie sich teilt, sagt das Gleichgewicht allein"
+        " nicht."):
+        (
+            "« {name} » : la force a ici deux chemins. [Gleichgewicht:Le] seul ne dit pas comment "
+            "elle se partage."),
+    (
+        "«{name}»: die Naht liegt auf einer einzigen Linie und trägt um sie kein Moment. Eine "
+        "zweite Kante schweissen."):
+        (
+            "« {name} » : [Naht:le] est sur une seule ligne et ne reprend [Moment:aucun] autour "
+            "d’elle. Souder une deuxième [Kante:sg]."),
+    (
+        "«{name}»: die Schrauben stehen in einer einzigen Linie und tragen um sie kein Moment. "
+        "Eine zweite Reihe setzen."):
+        (
+            "« {name} » : [Schraube:les] sont sur une seule ligne et ne reprennent [Moment:aucun] "
+            "autour d’elle. Ajouter une deuxième rangée."),
+    (
+        "«{name}»: die Schrauben ziehen an den Blechen und biegen sie. Was die Bleche dabei tragen"
+        " und wie viel Kraft das den Schrauben zusätzlich bringt, ist nicht geprüft."):
+        (
+            "« {name} » : [Schraube:les] tirent sur les [Blech:pl] et les fléchissent. Ce que les "
+            "[Blech:pl] supportent alors et la force que cela ajoute dans [Schraube:les] ne sont "
+            "pas vérifiés."),
+    (
+        "«{name}»: eine Kraft trifft quer auf «{teil}». Wie sie sich dort örtlich verteilt, ist "
+        "nicht geprüft."):
+        (
+            "« {name} » : une force arrive perpendiculairement sur « {teil} ». Sa répartition "
+            "locale à cet endroit n’est pas vérifiée."),
+    "«{name}»: eine einzelne Schraube trägt kein Moment. Mindestens zwei setzen.":
+        "« {name} » : un seul [Schraube:sg] ne reprend [Moment:aucun]. En mettre au moins deux.",
+    "«{teil}» ist ein Stab: Nähte längs «Oben» und «Unten» gibt es nur an einem Blech.":
+        (
+            "« {teil} » est [Stab:un] : les [Naht:pl] le long de « Haut » et « Bas » n’existent "
+            "que sur [Blech:un]."),
+    (
+        "«{teil}» liegt mit seiner Kante «{kante}» nicht an «{an}» an: dort braucht eine Naht "
+        "mindestens {ab:.0f} mm."):
+        (
+            "« {teil} » ne touche pas « {an} » par son [Kante:sg] « {kante} » : [Naht:un] y exige "
+            "au moins {ab:.0f} mm."),
+    "«{teil}»: noch keine Kante für die Naht gewählt.":
+        "« {teil} » : aucune [Kante:sg] encore choisie pour [Naht:le].",
+    (
+        "α ist die Steigung, φ die Drehung im Grundriss. Mit α = 90° steht eine Stütze, ihr Steg "
+        "in der Bildebene"):
+        (
+            "α dit combien elle monte, φ de combien elle est tournée en plan. Avec α = 90°, "
+            "[Stütze:un] est debout, son [Steg:sg] dans le plan de l’image"),
+    "Widerstand gegen Verdrehen: Moment durch Schubspannung":
+        "[Widerstand:Sg] à la [Torsion:sg] : [Moment:sg] divisé par [Schubspannung:sg]",
+    (
+        "«{teil}» ist hier Klasse 4: sein Blech beult, bevor es fliesst. Das rechnet die App "
+        "«Querschnittsanalyse», dieser Nachweis nicht."):
+        (
+            "« {teil} » est ici de type 4 : sa [Blech:sg] se dérobe avant de plastifier. L’app "
+            "« [Querschnittsanalyse:Sg] » le calcule, pas ce contrôle-ci."),
+    "ρ dreht den Querschnitt: ein Blech, das ungedreht steht, liegt mit ρ = 90° flach":
+        (
+            "ρ tourne [Querschnitt:le] : [Blech:un] qui est debout sans être tournée est à plat "
+            "avec ρ = 90°"),
+    "Streifen um die Schrauben: neben den äussersten je 1.5 · d_0, höchstens bis zum Rand":
+        (
+            "Bande autour des [Schraube:pl] : 1.5 · d_0 de chaque côté des extrêmes, au plus "
+            "jusqu’[Rand:au]"),
+    (
+        "Der Block, der bis zum Rand neben den Schrauben abreisst und nur auf einer Seite geschert"
+        " ist"):
+        (
+            "Le bloc qui s’arrache jusqu’[Rand:au] à côté des [Schraube:pl] et n’est cisaillé que "
+            "d’un côté"),
+    (
+        "Die Löcher liegen neben der Mitte: die Schwerachse rückt um {x:.1f} mm, und die Momente "
+        "gelten um sie."):
+        (
+            "Les [Aussparung:pl] sont à côté du milieu : [Schwerachse:le] se déplace de {x:.1f} "
+            "mm, et les [Moment:pl] se rapportent à lui."),
+    (
+        "Zieht eine Kraft an zwei Blechen, die flach aufeinander liegen, richten sie sich auf: ihr"
+        " Versatz biegt sie dann nicht quer. Drückt sie, zählt er ganz. Ein eigenes Moment zählt "
+        "immer."):
+        (
+            "Si une force tire sur deux [Blech:pl] posées à plat l’une sur l’autre, elles se "
+            "redressent : leur décalage ne les fléchit alors pas latéralement. Si elle pousse, il "
+            "compte entièrement. [Moment:Un] propre compte toujours."),
+    "{teil}, so breit wie die Naht an «{an}»": "{teil}, aussi large que [Naht:le] à « {an} »",
+    "{teil}, zwischen {von:.0f} und {bis:.0f} mm über dem unteren Rand":
+        "{teil}, entre {von:.0f} et {bis:.0f} mm au-dessus [Rand:du] inférieur",
+    "{teil}, {x:.0f} mm über dem unteren Rand":
+        "{teil}, à {x:.0f} mm au-dessus [Rand:du] inférieur",
+    (
+        "«{name}»: das Blech ist fast so breit wie die Wand, auf der es steht. Was dann ihre "
+        "Ränder tragen, ist nicht geprüft."):
+        (
+            "« {name} » : [Blech:le] est presque aussi large que la face sur laquelle elle "
+            "s’appuie. Ce que portent alors les [Rand:pl] de cette face n’est pas vérifié."),
+    (
+        "«{name}»: eine Kraft geht in den Rand von «{teil}». Wie sie sich von dort verteilt, ist "
+        "nicht geprüft."):
+        (
+            "« {name} » : une force entre dans [Rand:le] de « {teil} ». Sa répartition à partir de"
+            " là n’est pas vérifiée."),
+    (
+        "«{teil}» liegt an «{an}» nur zum Teil an. Wie viel sein Querschnitt dort noch trägt, ist "
+        "nicht geprüft."):
+        (
+            "« {teil} » ne touche « {an} » qu’en partie. Ce que sa [Querschnitt:sg] y porte encore"
+            " n’est pas vérifié."),
+    (
+        "Von der Stelle, die es hält, so weit der Druck reicht, mit den gedrückten Blechen, die in"
+        " seiner Ebene anschliessen"):
+        (
+            "Depuis l’endroit qui la tient, aussi loin que va la compression, avec les [Blech:pl] "
+            "comprimées attenantes dans son plan"),
+    "Am Halt": "À l’appui",
 }

@@ -58,7 +58,11 @@ Grund. Ein stahlknoten fasst Verbindungen an derselben Stütze zusammen: seine a
 je die Kennung einer Verbindung, ihre seite und ihre Höhe z; seine Kombinationen gelten in der \
 Stütze über ihm und finden die der Anschlüsse am gleichen Namen. Ein Stützenfuss nimmt mit \
 vom_knoten, unter dem Namen seiner art, was unter einem solchen Knoten in der Stütze bleibt: knoten \
-ist seine Kennung, z die Höhe der Unterkante der Fussplatte im Mass des Knotens.
+ist seine Kennung, z die Höhe der Unterkante der Fussplatte im Mass des Knotens. Ein freierknoten \
+hat teile, je mit eigener kennung, Stäbe oder Bleche: x, y, z sind der Anfang ihrer Achse in mm, x nach \
+rechts, z nach oben, neigung und drehung ihre Richtung. fugen verbinden je teil und an, mit art naht oder \
+schrauben, und nur, wo beide sich berühren. gehalten nennt das Ende, das alles aufnimmt, last das, an dem die \
+Kombinationen wirken, mit weg vor dem Ende, etwa bis zum Gelenk; kraefte sind die an anderen Enden.
 
 In Balkensystem, Decke und Mauerwerk sagt jeder Lastfall mit einwirkung, was er ist; mit \
 automatisch = true bilden sich daraus alle Kombinationen nach SIA 260. Sie stehen nicht unter \

@@ -299,7 +299,8 @@ def karten(aufbau: Optional["Aufbau"], bauteil: Bauteil, loesung: Loesung) -> Tu
     oben: List[Karte] = []
     if not bauteil.leer:
         gleichung, tabelle = angaben(aufbau, bauteil.kennung, loesung)
-        oben.append(Karte("angaben", gleichung.titel, (gleichung,)))
+        if gleichung.latex:
+            oben.append(Karte("angaben", gleichung.titel, (gleichung,)))
         if tabelle is not None:
             oben.append(Karte("uebersicht", tabelle.titel, (tabelle,)))
     teil = aufbau.bauteil(bauteil.kennung)

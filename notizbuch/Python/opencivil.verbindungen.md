@@ -1,5 +1,5 @@
 ---
-erzeugt: 2f2bdd1ceebb
+erzeugt: 90c7461691dc
 art: modul
 tags: [modul]
 ---
@@ -26,6 +26,7 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.bauteil]] – eine Verbindung im Rechenwerk.
 - [[opencivil.verbindungen.druckstoss]] – woraus ein Druckstoss zweier Hölzer für seine Nachweise besteht.
 - [[opencivil.verbindungen.einspannung]] – woraus ein eingespannter Stützenfuss für seine Nachweise besteht.
+- [[opencivil.verbindungen.frei]] – ein Stahlknoten, den man aus Teilen selbst zusammensetzt.
 - [[opencivil.verbindungen.fuge]] – woraus eine Fuge zwischen zwei Betonen für ihre Nachweise besteht.
 - [[opencivil.verbindungen.fuss]] – woraus der Fuss einer Stahlstütze auf Beton für seine Nachweise besteht.
 - [[opencivil.verbindungen.fusskraefte]] – was von einem Stahlknoten in den Stützenfuss darunter geht.
@@ -43,6 +44,7 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.nachweise_einleitung]] – wie ein Anschluss die Stütze eines Knotens örtlich beansprucht.
 - [[opencivil.verbindungen.nachweise_einspannung]] – die Nachweise am eingespannten Fuss einer Stahlstütze.
 - [[opencivil.verbindungen.nachweise_formteil]] – die Nachweise an einem Formteil nach Datenblatt.
+- [[opencivil.verbindungen.nachweise_frei]] – die Nachweise eines freien Stahlknotens (SIA 263:2013).
 - [[opencivil.verbindungen.nachweise_fuge]] – die Nachweise in einer Fuge zwischen zwei Betonen (SIA 262:2025).
 - [[opencivil.verbindungen.nachweise_fuss]] – die Nachweise am Fuss einer Stahlstütze auf Beton.
 - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).

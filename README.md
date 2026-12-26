@@ -1105,7 +1105,7 @@ man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
 **Verbindungen:** zuerst wählt man, was verbunden wird, dann wie. Bis jetzt
 gibt es das Fahnenblech, die kurze Stirnplatte, den Winkelanschluss, den Stab
 an einem Knotenblech, das geschlitzte Rohr daran, den geschweissten Rahmenknoten, den Trägerstoss und den
-Stützenstoss mit Laschen, dazu den Stahlknoten mit mehreren Anschlüssen an einer Stütze (Stahl–Stahl), das
+Stützenstoss mit Laschen, dazu den Stahlknoten mit mehreren Anschlüssen an einer Stütze und den freien Knoten (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln, die Bleche aussen mit Bolzen und die genagelten
 Lochbleche (Stahl–Holz), den
 Laschenstoss, die genagelten Laschen, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
@@ -1300,6 +1300,15 @@ demselben Namen. Nachgewiesen sind die Stütze über und unter jedem Anschluss u
 und M, der Schub in ihrem Steg, auch im Schubfeld zwischen den Flanschen biegesteifer
 Träger auf beiden Seiten, und der Steg, wo vorn und hinten etwas an ihm sitzt. Fehlt
 einem Anschluss die Kombination, bleibt der Knoten offen und sagt, welche.
+
+Der freie Knoten nach SIA 263:2013, für alles, was es nicht fertig gibt: Stäbe und
+Bleche legt man selbst im Raum hin, mit Ort, Neigung und Drehung, und verbindet je zwei,
+die sich berühren, mit Kehlnähten oder Schrauben. Ein Ende ist gehalten, an den anderen
+wirken die Kräfte. Gerechnet wird ohne finite Elemente, allein mit dem Gleichgewicht:
+es sagt, was durch jede Fuge und jeden Schnitt geht, solange es nur einen Weg gibt. Bei
+zwei Wegen bleiben die Nachweise offen. Nachgewiesen sind die Nähte, die Schrauben, die
+Lochleibung, der Riss neben den Fugen, jeder Schnitt durch einen Teil, das Knicken der
+Bleche und die Wand, auf der ein Blech steht.
 
 Das ausgeklinkte Auflager nach SIA 262:2025: ein Träger liegt nur mit einer Nase
 auf, dem Stück über seiner Ausklinkung. In ihr trägt eine schräge Strebe die

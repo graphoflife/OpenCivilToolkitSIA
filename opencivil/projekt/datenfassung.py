@@ -756,6 +756,14 @@ def fuss_unter_dem_knoten(roh: Any) -> Tuple[Any, List[str]]:
     return roh, []
 
 
+def freierknoten(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang zum Stahlknoten, den man selbst zusammensetzt (2026-12-26):
+    eine Verbindung hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
+    """
+    return roh, []
+
+
 #: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
 UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(ohne_nummer),
@@ -807,6 +815,7 @@ UEBERGAENGE: Tuple[Uebergang, ...] = (
     Uebergang(stahlknoten),
     Uebergang(rohranschluss),
     Uebergang(fuss_unter_dem_knoten),
+    Uebergang(freierknoten),
 )
 
 #: Die Datenfassung von heute -- so viele Uebergaenge gibt es.

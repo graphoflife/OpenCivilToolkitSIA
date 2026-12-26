@@ -1,5 +1,5 @@
 ---
-erzeugt: 96eeff27b48a
+erzeugt: 9ecfc2bce12a
 art: modul
 tags: [modul]
 ---
@@ -154,6 +154,8 @@ einmal.
 - [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.arten.winkelverbinder]]
+- [[opencivil.verbindungen.frei.fugen]]
+- [[opencivil.verbindungen.frei.teile]]
 - [[opencivil.verbindungen.fuge]]
 - [[opencivil.verbindungen.holzfuss]]
 - [[opencivil.verbindungen.koecher]]

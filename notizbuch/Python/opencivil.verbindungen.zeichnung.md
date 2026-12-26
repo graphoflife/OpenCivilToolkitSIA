@@ -1,5 +1,5 @@
 ---
-erzeugt: 05b3234f71d8
+erzeugt: 8fa97660cdbd
 art: modul
 tags: [modul]
 ---
@@ -153,6 +153,8 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.fahnenblech_bild]]
 - [[opencivil.verbindungen.arten.formteil_bild]]
+- [[opencivil.verbindungen.arten.freierknoten]]
+- [[opencivil.verbindungen.arten.freierknoten_bild]]
 - [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.arten.fuge_bild]]
 - [[opencivil.verbindungen.arten.gekreuzt]]

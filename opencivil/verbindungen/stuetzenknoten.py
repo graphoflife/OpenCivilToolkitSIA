@@ -268,6 +268,15 @@ def _anteil(M: float, M_Rd: float) -> float:
     return 0.0 if not M else abs(M) / M_Rd if M_Rd > 0.0 else math.inf
 
 
+def als_querschnitt(profil: Profil, stoff: object) -> Stahlquerschnitt:
+    """Ein Profil allein als Querschnitt, in mm."""
+    lage = Profillage(profil.name)
+    umriss, *loch = lage.umrisse
+    return Stahlquerschnitt([Flaechenteil(profil.name, "stab", tuple(umriss), stoff, lage),
+                             *(Flaechenteil(profil.name, "loch", tuple(x), None) for x in loch)],
+                            [None, *(0 for _ in loch)])
+
+
 @dataclass(frozen=True)
 class Stuetze:
     """Das Profil der Stütze mit seinen Widerständen, N und m."""
@@ -287,9 +296,7 @@ class Stuetze:
     @classmethod
     def aus(cls, profil: Profil, stoff: object, *, f_yd: float, eps: float, V_Rd: float,
             V_y_Rd: float) -> "Stuetze":
-        lage = Profillage(profil.name)
-        teil = Flaechenteil(profil.name, "stuetze", tuple(lage.umrisse[0]), stoff, lage)
-        return cls(profil, Stahlquerschnitt([teil], [None]), f_yd, eps, V_Rd, V_y_Rd)
+        return cls(profil, als_querschnitt(profil, stoff), f_yd, eps, V_Rd, V_y_Rd)
 
     def _mass(self, zeichen: str) -> float:
         return self.profil.masse[zeichen] * 1e-3

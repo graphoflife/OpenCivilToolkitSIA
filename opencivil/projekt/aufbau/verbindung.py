@@ -28,7 +28,8 @@ from opencivil.projekt.meldung import ProjektFehler, ort_von
 from opencivil.projekt.verbindung import VerbindungEintrag
 from opencivil.verbindungen import (
     nachweise as am_blech, nachweise_auflager as am_auflager, nachweise_druck as am_druck,
-    nachweise_einspannung as am_anker, nachweise_formteil as am_formteil, nachweise_fuge as am_beton,
+    nachweise_einspannung as am_anker, nachweise_formteil as am_formteil, nachweise_frei as am_freien,
+    nachweise_fuge as am_beton,
     nachweise_fuss as am_fuss, nachweise_holz as am_holz, nachweise_holzfuss as am_holzfuss,
     nachweise_knoten as am_knoten, nachweise_ankerplatte as an_ankerplatte, nachweise_rohr as am_rohr,
     nachweise_ausklinkung as an_ausklinkung, nachweise_koecher as am_koecher, nachweise_stabwerk as am_stabwerk,
@@ -50,7 +51,7 @@ if TYPE_CHECKING:
 #: Die Felder der Nachweise aller Arten, in der Folge der Herleitung: zuerst
 #: die Verbindungsmittel, dann das Holz, das Rohr, dann der Stahl, der Stoss, der Rahmenknoten, der Stützenfuss,
 #: der Träger auf Beton, die Ankerplatte, die Fuge im Beton, die Konsole, das ausgeklinkte Auflager, der Köcher
-#: und die Stütze an einem Knoten mit mehreren Anschlüssen.
+#: die Stütze an einem Knoten mit mehreren Anschlüssen und der freie Knoten.
 FELDER = tuple(f"verbindung_{k.FELD}" for k in (
     am_blech.Abscheren, am_formteil.Formteiltrag, *am_holz.NACHWEISE, *am_druck.NACHWEISE, *am_versatz.NACHWEISE,
     *am_gewinde.NACHWEISE[:3], *am_holzfuss.NACHWEISE, *am_rohr.NACHWEISE,
@@ -58,7 +59,7 @@ FELDER = tuple(f"verbindung_{k.FELD}" for k in (
     am_fuss.Fussdruck, *am_anker.NACHWEISE[:3],
     *am_fuss.NACHWEISE[1:], *am_auflager.NACHWEISE, *an_ankerplatte.EIGENE, *am_beton.NACHWEISE,
     *am_stabwerk.NACHWEISE, *an_ausklinkung.EIGENE, *am_koecher.NACHWEISE, *an_der_stuetze.NACHWEISE,
-    *am_flansch_und_steg.NACHWEISE))
+    *am_flansch_und_steg.NACHWEISE, *am_freien.NACHWEISE))
 
 #: Je Materialfeld des Eintrags die Rolle des Stoffs im Kern und wie ihn die Maske nennt.
 STOFFE = {"stahl_traeger": ("traeger", T("Stahl des Trägers")),
@@ -107,6 +108,10 @@ def bauen(art: "Bauteilart", eintrag: VerbindungEintrag, aufbau: Aufbau) -> Baut
         if knoten.offen:
             aufbau.ohne_nachweis(teil, wo, knoten.offen)
             return teil
+    fehlt = eintrag.artteil.fehlt(eintrag) or befund.fehlt
+    if fehlt:
+        aufbau.ohne_nachweis(teil, wo, fehlt)
+        return teil
     if not kombinationen:
         aufbau.ohne_nachweis(teil, wo, ohne_kombination(eintrag.kombinationen))
         return teil

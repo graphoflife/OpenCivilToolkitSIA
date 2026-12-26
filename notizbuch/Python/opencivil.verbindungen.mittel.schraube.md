@@ -1,5 +1,5 @@
 ---
-erzeugt: b7af7479a5f6
+erzeugt: 4fd91d7c99a0
 art: modul
 tags: [modul]
 ---
@@ -236,6 +236,22 @@ def abscheren_schreiben(p: Protokoll, w: Zwischenwerte, s: Schraube, gamma_M2: W
 
 Der Scherwiderstand je Fuge, mit der Abminderung eines langen Anschlusses.
 
+### zug
+
+```python
+def zug(s: Schraube, gamma_M2: float) -> float
+```
+
+Der Zugwiderstand einer Schraube (77), N – immer im Gewinde.
+
+### zug_schreiben
+
+```python
+def zug_schreiben(p: Protokoll, w: Zwischenwerte, s: Schraube, gamma_M2: Wert) -> Wert
+```
+
+[[opencivil.verbindungen.mittel.schraube#zug|zug]] mit seiner Herleitung.
+
 ### massgebender_rand
 
 ```python
@@ -270,6 +286,8 @@ steht an ihren Zeichen, `titel` nennt Bauteil und Richtung.
 - `TABELLE_17 = 'SIA 263:2013, 6.2.6.2, Tabelle 17'`
 - `REFERENZ_LANG = 'SIA 263:2013, 6.2.2.2, Figur 25'`
 - `REFERENZ_LOCHLEIBUNG = 'SIA 263:2013, Tabelle 16, (76)'`
+- `REFERENZ_ZUG = 'SIA 263:2013, Tabelle 16, (77)'`
+- `REFERENZ_ZUG_UND_SCHUB = 'SIA 263:2013, 6.2.2.6, (78)'`
 - `LANG_AB = 15.0` – Ab dem Wievielfachen des Durchmessers ein Anschluss als lang gilt (6.2.2.2).
 - `REFERENZ_KLEMMDICKE = 'SIA 263:2013, 6.2.6.3'`
 - `KLEMMDICKE_BIS = 5.0` – So viele Durchmesser dick darf sein, was eine nicht vorgespannte Schraube klemmt.
@@ -286,12 +304,14 @@ steht an ihren Zeichen, `titel` nennt Bauteil und Richtung.
 ## Gebraucht von
 
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_frei]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.projekt.verbindung_stahl]]
 - [[opencivil.verbindungen.arten.auflage]]
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.freierknoten]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.arten.profilstoss]]
@@ -299,8 +319,10 @@ steht an ihren Zeichen, `titel` nennt Bauteil und Richtung.
 - [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bausteine]]
+- [[opencivil.verbindungen.frei.fugen]]
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_frei]]
 - [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.web.verbindungsdaten]]
@@ -314,3 +336,4 @@ steht an ihren Zeichen, `titel` nennt Bauteil und Richtung.
 - [[Querschnitt des Schafts]] · `abscheren_schreiben`
 - [[Scherwiderstand einer Schraube]] · `abscheren_schreiben`
 - [[Scherwiderstand, abgemindert]] · `abscheren_schreiben`
+- [[Zugwiderstand einer Schraube]] · `zug_schreiben`

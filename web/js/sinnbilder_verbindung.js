@@ -360,6 +360,20 @@ export const ZEICHEN = {
   'vb-art-stahlknoten': {
     pfade: ['M9.5 1.5v21 M14.5 1.5v21', 'M1.5 7h8 M1.5 12h8', 'M14.5 7h8 M14.5 12h8', 'M14.5 21.5l7-6'],
   },
+  // Bleche und ein Stab, frei zusammengesetzt, dazwischen ihre Schrauben.
+  'vb-art-freierknoten': {
+    pfade: ['M4.5 1.5v21', 'M4.5 6.5h9l4 5.5-4 5.5h-9', 'M11 10.5l9.5-6 M12.5 13l9.5-6', 'M11 13.5l9.5 6 M12.5 11l0 0',
+      'M8 9.5v.01 M8 14.5v.01'],
+  },
+  'vb-teile': {
+    pfade: ['M3 3v18 M7 3v18 M3 3h4 M3 21h4', 'M11 5h10v6H11z', 'M11 15h10v4H11z'],
+  },
+  'vb-fugen': {
+    pfade: ['M2 15h20', 'M10 3v12 M14 3v12', 'M10 11l-4 4 M14 11l4 4', 'M7 19v.01 M12 19v.01 M17 19v.01'],
+  },
+  'vb-enden': {
+    pfade: ['M2 5v14', 'M2 8L.8 10 M2 12l-1.2 2 M2 16l-1.2 2', 'M2 12h13', 'M22 12h-6 M18.2 9.8 16 12l2.2 2.2'],
+  },
   'vb-anschluesse': {
     pfade: ['M9.5 1.5v21 M14.5 1.5v21', 'M1.5 9h8 M1.5 14h8', 'M14.5 9h8 M14.5 14h8'],
   },

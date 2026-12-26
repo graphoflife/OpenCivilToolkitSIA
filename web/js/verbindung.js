@@ -7,6 +7,7 @@
  *     Eingaben   je eine Kachel: was verbunden wird und wie, die Kacheln der
  *                gewählten Art (vb_fahnenblech.js, vb_stirnplatte.js,
  *                vb_knotenblech.js, vb_rohr.js, vb_rahmenknoten.js, vb_profilstoss.js, vb_stahlknoten.js,
+ *                vb_freierknoten.js,
  *                vb_holzbleche.js, vb_druck.js,
  *                vb_stuetzenfuss.js, vb_holz_beton.js, vb_fuge.js), die Kombinationen von Hand und
  *                die aus einem Balkensystem (vb_aus_system.js) und, am Fuss, aus dem Stahlknoten (vb_vom_knoten.js)
@@ -47,6 +48,7 @@ import {
 import {
   betonauflagerKacheln, betonauflagerKurztext, koecherKacheln, koecherKurztext, konsoleKacheln, konsoleKurztext,
 } from './vb_konsole.js';
+import { freierknotenKacheln, freierknotenKurztext } from './vb_freierknoten.js';
 import { knotenblechKacheln, knotenblechKurztext } from './vb_knotenblech.js';
 import { hilfeVon } from './vb_maske.js';
 import {
@@ -78,6 +80,7 @@ const ARTEN = {
   traegerstoss: { kurztext: traegerstossKurztext, kacheln: traegerstossKacheln },
   stuetzenstoss: { kurztext: stuetzenstossKurztext, kacheln: stuetzenstossKacheln },
   stahlknoten: { kurztext: stahlknotenKurztext, kacheln: stahlknotenKacheln },
+  freierknoten: { kurztext: freierknotenKurztext, kacheln: freierknotenKacheln },
   schlitzblech: { kurztext: schlitzblechKurztext, kacheln: schlitzblechKacheln },
   aussenbleche: { kurztext: aussenblecheKurztext, kacheln: aussenblecheKacheln },
   lochblech: { kurztext: lochblechKurztext, kacheln: lochblechKacheln },

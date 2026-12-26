@@ -1,5 +1,5 @@
 {
-  "datenfassung": 49,
+  "datenfassung": 50,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2577,6 +2577,21 @@
             "stuetzenende": "durch",
             "anschluesse": []
           },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -3260,6 +3275,21 @@
             "stuetzenende": "durch",
             "anschluesse": []
           },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -3942,6 +3972,21 @@
           "stahlknoten": {
             "stuetzenende": "durch",
             "anschluesse": []
+          },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
           },
           "schlitzblech": {
             "b": 160.0,
@@ -15876,6 +15921,21 @@
             "stuetzenende": "durch",
             "anschluesse": []
           },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -16567,6 +16627,21 @@
             "stuetzenende": "durch",
             "anschluesse": []
           },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -17249,6 +17324,21 @@
           "stahlknoten": {
             "stuetzenende": "durch",
             "anschluesse": []
+          },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
           },
           "schlitzblech": {
             "b": 160.0,
@@ -17933,6 +18023,21 @@
             "stuetzenende": "durch",
             "anschluesse": []
           },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -18615,6 +18720,21 @@
           "stahlknoten": {
             "stuetzenende": "durch",
             "anschluesse": []
+          },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
           },
           "schlitzblech": {
             "b": 160.0,
@@ -19299,6 +19419,21 @@
             "stuetzenende": "durch",
             "anschluesse": []
           },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
+          },
           "schlitzblech": {
             "b": 140.0,
             "h": 260.0,
@@ -19981,6 +20116,21 @@
           "stahlknoten": {
             "stuetzenende": "durch",
             "anschluesse": []
+          },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
           },
           "schlitzblech": {
             "b": 140.0,
@@ -20665,6 +20815,21 @@
             "stuetzenende": "durch",
             "anschluesse": []
           },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
+          },
           "schlitzblech": {
             "b": 140.0,
             "h": 400.0,
@@ -21347,6 +21512,21 @@
           "stahlknoten": {
             "stuetzenende": "durch",
             "anschluesse": []
+          },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
           },
           "schlitzblech": {
             "b": 240.0,
@@ -22039,6 +22219,21 @@
             "stuetzenende": "durch",
             "anschluesse": []
           },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
+          },
           "schlitzblech": {
             "b": 200.0,
             "h": 240.0,
@@ -22722,6 +22917,21 @@
             "stuetzenende": "durch",
             "anschluesse": []
           },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -23404,6 +23614,21 @@
           "stahlknoten": {
             "stuetzenende": "durch",
             "anschluesse": []
+          },
+          "freierknoten": {
+            "f_uE": 510.0,
+            "teile": [],
+            "fugen": [],
+            "gehalten": {
+              "teil": "",
+              "ende": "anfang"
+            },
+            "last": {
+              "teil": "",
+              "ende": "ende",
+              "weg": 0.0
+            },
+            "kraefte": []
           },
           "schlitzblech": {
             "b": 160.0,

@@ -732,4 +732,6 @@ SAETZE: Dict[str, str] = {
         (
             "La ligne en trait mixte est [Systemlinie:le]. Au début [Rohr:du], [Knotenblech:le] "
             "porte sur la largeur {b}."),
+    "Am meisten geht in «{name}» durch eine Fuge: {F}.":
+        "Dans « {name} », la plus grande force dans une liaison est {F}.",
 }

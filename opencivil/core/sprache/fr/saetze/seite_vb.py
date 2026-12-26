@@ -259,4 +259,84 @@ SAETZE: Dict[str, str] = {
     "Aus dem Stahl­knoten": "Depuis [Knoten:le] en acier",
     "Kombinationen aus dem Stahlknoten": "Combinaisons issues [Knoten:du] en acier",
     "kein Stahlknoten": "[Knoten:aucun] en acier",
+    "An welchem Ende": "À quelle extrémité",
+    "Das Ende, an dem sie wirken": "L’extrémité où elles agissent",
+    "Das Ende, das alle Kräfte aufnimmt": "L’extrémité qui reprend toutes les forces",
+    "Das Teil, an dem es anliegt": "La pièce qu’elle touche",
+    "Das Teil, an dessen Kanten geschweisst wird": "La pièce soudée le long de ses [Kante:pl]",
+    "Das Teil, in dessen Mass die Schrauben sitzen":
+        "La pièce sur laquelle on mesure la place des [Schraube:pl]",
+    "Die Dicke der Kehlnähte": "L’épaisseur des [Kehlnaht:pl]",
+    "Die Dicke des Blechs": "L’épaisseur [Blech:du]",
+    "Fuge löschen": "Supprimer la liaison",
+    "Fuge {n}": "Liaison {n}",
+    "Fugen": "Liaisons",
+    "Gebohrt": "Percé",
+    "Halt und Kräfte": "Maintien et forces",
+    "Ihr Abstand längs": "Leur distance en long",
+    "Ihr Abstand quer": "Leur distance en travers",
+    "In welcher Kombination sie wirkt": "Dans quelle combinaison elle agit",
+    "Kraft löschen": "Supprimer la force",
+    "Kraft {n}": "Force {n}",
+    "Moment dazu, mit Zug unten positiv": "[Moment:Sg] qui va avec, positif avec traction en bas",
+    "Moment quer dazu": "[Moment:Sg] perpendiculaire",
+    "Moment, das das Teil verdreht": "[Moment:Sg] qui tord la pièce",
+    "Noch kein Teil: zuerst die Stütze oder den Träger, dann, was daran hängt.":
+        "Pas encore de pièce : d’abord [Stütze:le] ou [Träger:le], puis ce qui s’y attache.",
+    "Noch keine Fuge: je zwei Teile, die sich berühren, mit Nähten oder Schrauben verbinden.":
+        (
+            "Pas encore de liaison : relier deux à deux les pièces qui se touchent par des "
+            "[Naht:pl] ou des [Schraube:pl]."),
+    "Nähte und Schrauben": "[Naht:Pl] et [Schraube:pl]",
+    "Quer zu seiner Achse, ungedreht senkrecht":
+        "Perpendiculairement à son [Achse:sg], verticale si elle n’est pas tournée",
+    "Querkraft in der Höhe des Querschnitts, nach unten positiv":
+        "[Querkraft:Sg] dans la hauteur [Querschnitt:du], positif vers le bas",
+    "Querkraft quer dazu": "[Querkraft:Sg] perpendiculaire",
+    "Setzt eine Stütze, ein Blech und einen schrägen Träger ein":
+        "Insère [Stütze:un], [Blech:un] et [Träger:un] inclinée",
+    "So weit vor dem Ende gelten die Kräfte, etwa bis zum Gelenk":
+        "Les forces valent à cette distance avant l’extrémité, par exemple jusqu’à [Gelenk:le]",
+    "Stahl der Bleche": "Acier des [Blech:pl]",
+    "Stahl der Stäbe": "Acier des [Stab:pl]",
+    "Stäbe und Bleche": "[Stab:Pl] et [Blech:pl]",
+    "Teil fehlt": "Pièce manquante",
+    "Teil löschen": "Supprimer la pièce",
+    "Um die eigene Achse gedreht": "Tournée autour de son [Achse:sg]",
+    "V, N und M der Kombinationen": "V, N et M des combinaisons",
+    "Vom Anfang bis zum Ende seiner Achse": "Du début à la fin de son [Achse:sg]",
+    "Vom Anfang des ersten Teils bis zur Mitte der Schrauben":
+        "Du début de la première pièce au centre des [Schraube:pl]",
+    "Was an einem anderen Ende wirkt": "Ce qui agit à une autre extrémité",
+    "Wie dieses Teil heisst": "Le nom de cette pièce",
+    "Wie steil es steigt: 0° liegt es, 90° steht es":
+        "Combien elle monte : à 0° elle est couchée, à 90° debout",
+    "Wie viele Schrauben längs hintereinander stehen":
+        "Combien de [Schraube:pl] se suivent en long",
+    "Wie weit die Mitte der Schrauben neben der Achse liegt":
+        "De combien le centre des [Schraube:pl] est à côté de [Achse:le]",
+    "Wo diese Kraft angreift": "Où agit cette force",
+    "Wo er gehalten ist und was an ihm wirkt": "Où il est tenu et ce qui agit sur lui",
+    "Wo seine Achse anfängt, nach oben": "Où commence son [Achse:sg], vers le haut",
+    "Wo seine Achse anfängt, nach rechts": "Où commence son [Achse:sg], vers la droite",
+    "Wo seine Achse anfängt, vom Betrachter weg":
+        "Où commence son [Achse:sg], en s’éloignant de l’observateur",
+    "Wodurch die Schrauben im ersten Teil gehen":
+        "Ce que [Schraube:les] traversent dans la première pièce",
+    "Wohin es im Grundriss zeigt: 0° nach rechts, 90° vom Betrachter weg":
+        "Où elle pointe en plan : 0° vers la droite, 90° en s’éloignant de l’observateur",
+    "Womit die zwei Teile zusammenhalten": "Ce qui tient les deux pièces ensemble",
+    "Woraus dieses Teil ist": "En quoi est cette pièce",
+    "hängt an": "tient à",
+    "nichts gehalten": "rien de tenu",
+    "noch keine Fuge": "pas encore de liaison",
+    "{n} {n:Fuge|Fugen}": "{n} {n:liaison|liaisons}",
+    "{n} {n:Teil|Teile}": "{n} {n:pièce|pièces}",
+    "{n} {n:Teil|Teile}, {m} {m:Fuge|Fugen}": "{n} {n:pièce|pièces}, {m} {m:liaison|liaisons}",
+    "{teil} hält": "{teil} tient",
+    "– noch kein Teil –": "– pas encore de pièce –",
+    "Mit einem Beispiel beginnen": "Commencer par [Beispiel:un]",
+    "Der Baustahl aller Bleche dieses Knotens": "L’acier de toutes les [Blech:pl] [Knoten:du]",
+    "Der Baustahl aller Stäbe dieses Knotens": "L’acier de toutes les [Stab:pl] [Knoten:du]",
+    "Teile|knoten": "Pièces",
 }

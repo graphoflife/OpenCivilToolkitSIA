@@ -539,6 +539,42 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Kehlnähte",
+      "pfad": "Formelsammlung/Themen/Kehlnähte.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Schrauben",
+      "pfad": "Formelsammlung/Themen/Schrauben.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Riss und Fliessen neben den Fugen",
+      "pfad": "Formelsammlung/Themen/Riss und Fliessen neben den Fugen.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Schnitte der Teile",
+      "pfad": "Formelsammlung/Themen/Schnitte der Teile.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Knicken der Bleche",
+      "pfad": "Formelsammlung/Themen/Knicken der Bleche.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Wand hinter einem Blech",
+      "pfad": "Formelsammlung/Themen/Wand hinter einem Blech.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -937,7 +973,8 @@
         "\\beta_{Lf}"
       ],
       "themen": [
-        "Abscheren der Schrauben"
+        "Abscheren der Schrauben",
+        "Schrauben"
       ]
     },
     {
@@ -962,6 +999,17 @@
       "themen": [
         "Knicken und Kippen",
         "Verbundstütze"
+      ]
+    },
+    {
+      "name": "Abscheren und Zug einer Schraube",
+      "pfad": "Formelsammlung/Formeln/Abscheren und Zug einer Schraube.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta"
+      ],
+      "themen": [
+        "Schrauben"
       ]
     },
     {
@@ -1007,6 +1055,17 @@
       ],
       "themen": [
         "Biegung des Stegs"
+      ]
+    },
+    {
+      "name": "Abstand eines Blechs zum Halt einer Wand",
+      "pfad": "Formelsammlung/Formeln/Abstand eines Blechs zum Halt einer Wand.md",
+      "art": "formel",
+      "zeichen": [
+        "a_1"
+      ],
+      "themen": [
+        "Wand hinter einem Blech"
       ]
     },
     {
@@ -1419,6 +1478,17 @@
       ]
     },
     {
+      "name": "Ausreissen eines Blocks am freien Knoten",
+      "pfad": "Formelsammlung/Formeln/Ausreissen eines Blocks am freien Knoten.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{1,Rd}"
+      ],
+      "themen": [
+        "Riss und Fliessen neben den Fugen"
+      ]
+    },
+    {
       "name": "Ausreissen genagelter Blöcke aus Brettschichtholz, auf Abscheren",
       "pfad": "Formelsammlung/Formeln/Ausreissen genagelter Blöcke aus Brettschichtholz, auf Abscheren.md",
       "art": "formel",
@@ -1820,7 +1890,8 @@
       "themen": [
         "Verbindungen",
         "Steg hinter einem Blech",
-        "Druck von beiden Seiten"
+        "Druck von beiden Seiten",
+        "Wand hinter einem Blech"
       ]
     },
     {
@@ -1833,7 +1904,8 @@
       "themen": [
         "Verbindungen",
         "Steg hinter einem Blech",
-        "Druck von beiden Seiten"
+        "Druck von beiden Seiten",
+        "Wand hinter einem Blech"
       ]
     },
     {
@@ -1846,7 +1918,8 @@
       "themen": [
         "Verbindungen",
         "Steg hinter einem Blech",
-        "Druck von beiden Seiten"
+        "Druck von beiden Seiten",
+        "Wand hinter einem Blech"
       ]
     },
     {
@@ -1859,7 +1932,8 @@
       "themen": [
         "Verbindungen",
         "Steg hinter einem Blech",
-        "Druck von beiden Seiten"
+        "Druck von beiden Seiten",
+        "Wand hinter einem Blech"
       ]
     },
     {
@@ -2574,6 +2648,7 @@
       ],
       "themen": [
         "Druck in den Laschen",
+        "Knicken der Bleche",
         "Knicken des Knotenblechs"
       ]
     },
@@ -2672,6 +2747,17 @@
       "themen": [
         "Holzquerschnitt",
         "Knicken und Kippen eines Holzstabs"
+      ]
+    },
+    {
+      "name": "Biegespannung quer zu einem Blech",
+      "pfad": "Formelsammlung/Formeln/Biegespannung quer zu einem Blech.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{z}"
+      ],
+      "themen": [
+        "Knicken der Bleche"
       ]
     },
     {
@@ -3355,6 +3441,17 @@
       ]
     },
     {
+      "name": "Druck eines Blechs auf den Steg am freien Knoten",
+      "pfad": "Formelsammlung/Formeln/Druck eines Blechs auf den Steg am freien Knoten.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{Ed}"
+      ],
+      "themen": [
+        "Wand hinter einem Blech"
+      ]
+    },
+    {
       "name": "Druck im geschlitzten Rohr",
       "pfad": "Formelsammlung/Formeln/Druck im geschlitzten Rohr.md",
       "art": "formel",
@@ -3447,6 +3544,17 @@
       ],
       "themen": [
         "Holz im Anschluss"
+      ]
+    },
+    {
+      "name": "Druck und Biegung quer in einem Blech",
+      "pfad": "Formelsammlung/Formeln/Druck und Biegung quer in einem Blech.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta"
+      ],
+      "themen": [
+        "Knicken der Bleche"
       ]
     },
     {
@@ -3639,6 +3747,17 @@
       ]
     },
     {
+      "name": "Druckspannung im Streifen eines Blechs",
+      "pfad": "Formelsammlung/Formeln/Druckspannung im Streifen eines Blechs.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{K,Ed}"
+      ],
+      "themen": [
+        "Knicken der Bleche"
+      ]
+    },
+    {
       "name": "Druckspannung in den Laschen am Steg",
       "pfad": "Formelsammlung/Formeln/Druckspannung in den Laschen am Steg.md",
       "art": "formel",
@@ -3647,6 +3766,17 @@
       ],
       "themen": [
         "Druck in den Laschen"
+      ]
+    },
+    {
+      "name": "Druckspannung in einem Blech am freien Knoten",
+      "pfad": "Formelsammlung/Formeln/Druckspannung in einem Blech am freien Knoten.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{K,Ed}"
+      ],
+      "themen": [
+        "Knicken der Bleche"
       ]
     },
     {
@@ -4207,6 +4337,12 @@
         "Nähte am Rohr",
         "Rohr am Schlitz",
         "Block im Knotenblech",
+        "Kehlnähte",
+        "Schrauben",
+        "Riss und Fliessen neben den Fugen",
+        "Schnitte der Teile",
+        "Knicken der Bleche",
+        "Wand hinter einem Blech",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -5013,6 +5149,17 @@
         "Profilblechstahl",
         "Stahlspannung aus Rissbreite",
         "Spannung-Dehnung-Analyse"
+      ]
+    },
+    {
+      "name": "Fliessmoment einer Wand",
+      "pfad": "Formelsammlung/Formeln/Fliessmoment einer Wand.md",
+      "art": "formel",
+      "zeichen": [
+        "m_{Rd}"
+      ],
+      "themen": [
+        "Wand hinter einem Blech"
       ]
     },
     {
@@ -6207,6 +6354,7 @@
         "Kehlnaht am Flansch",
         "Kehlnaht am Steg",
         "Nähte am Rohr",
+        "Kehlnähte",
         "Nähte der Rippen",
         "Naht der Stegbleche"
       ]
@@ -6224,6 +6372,7 @@
         "Kehlnaht am Flansch",
         "Kehlnaht am Steg",
         "Nähte am Rohr",
+        "Kehlnähte",
         "Nähte der Rippen",
         "Naht der Stegbleche"
       ]
@@ -6431,6 +6580,17 @@
       ]
     },
     {
+      "name": "Knicklänge eines Blechs am freien Knoten",
+      "pfad": "Formelsammlung/Formeln/Knicklänge eines Blechs am freien Knoten.md",
+      "art": "formel",
+      "zeichen": [
+        "L_K"
+      ],
+      "themen": [
+        "Knicken der Bleche"
+      ]
+    },
+    {
       "name": "Knicklänge eines Knotenblechs",
       "pfad": "Formelsammlung/Formeln/Knicklänge eines Knotenblechs.md",
       "art": "formel",
@@ -6461,6 +6621,7 @@
       ],
       "themen": [
         "Druck in den Laschen",
+        "Knicken der Bleche",
         "Knicken des Knotenblechs"
       ]
     },
@@ -6544,6 +6705,17 @@
       ]
     },
     {
+      "name": "Kraft einer Naht im Raum je Länge",
+      "pfad": "Formelsammlung/Formeln/Kraft einer Naht im Raum je Länge.md",
+      "art": "formel",
+      "zeichen": [
+        "q_{Ed}"
+      ],
+      "themen": [
+        "Kehlnähte"
+      ]
+    },
+    {
       "name": "Kraft einer Schraube",
       "pfad": "Formelsammlung/Formeln/Kraft einer Schraube.md",
       "art": "formel",
@@ -6567,6 +6739,17 @@
       ]
     },
     {
+      "name": "Kraft eines Blechs quer auf eine Wand",
+      "pfad": "Formelsammlung/Formeln/Kraft eines Blechs quer auf eine Wand.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{Ed}"
+      ],
+      "themen": [
+        "Wand hinter einem Blech"
+      ]
+    },
+    {
       "name": "Kraft im Beton bei voller Verdübelung",
       "pfad": "Formelsammlung/Formeln/Kraft im Beton bei voller Verdübelung.md",
       "art": "formel",
@@ -6578,6 +6761,24 @@
       ]
     },
     {
+      "name": "Kraft im Raum auf Nähte verteilt",
+      "pfad": "Formelsammlung/Formeln/Kraft im Raum auf Nähte verteilt.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Kehlnähte"
+      ]
+    },
+    {
+      "name": "Kraft im Raum auf Schrauben verteilt",
+      "pfad": "Formelsammlung/Formeln/Kraft im Raum auf Schrauben verteilt.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Schrauben"
+      ]
+    },
+    {
       "name": "Kraft in einem Rippenpaar",
       "pfad": "Formelsammlung/Formeln/Kraft in einem Rippenpaar.md",
       "art": "formel",
@@ -6586,6 +6787,17 @@
       ],
       "themen": [
         "Nähte der Rippen"
+      ]
+    },
+    {
+      "name": "Kraft in einem Streifen",
+      "pfad": "Formelsammlung/Formeln/Kraft in einem Streifen.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{1,Rd}"
+      ],
+      "themen": [
+        "Riss und Fliessen neben den Fugen"
       ]
     },
     {
@@ -6755,7 +6967,8 @@
       "themen": [
         "Verbindungen",
         "Steg hinter einem Blech",
-        "Druck von beiden Seiten"
+        "Druck von beiden Seiten",
+        "Wand hinter einem Blech"
       ]
     },
     {
@@ -6778,6 +6991,17 @@
       ],
       "themen": [
         "Verbundstütze"
+      ]
+    },
+    {
+      "name": "Kritische Spannung eines Blechs",
+      "pfad": "Formelsammlung/Formeln/Kritische Spannung eines Blechs.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{cr}"
+      ],
+      "themen": [
+        "Knicken der Bleche"
       ]
     },
     {
@@ -6945,6 +7169,17 @@
       ]
     },
     {
+      "name": "Länge des Stegs hinter einem Blech am freien Knoten",
+      "pfad": "Formelsammlung/Formeln/Länge des Stegs hinter einem Blech am freien Knoten.md",
+      "art": "formel",
+      "zeichen": [
+        "b_w"
+      ],
+      "themen": [
+        "Wand hinter einem Blech"
+      ]
+    },
+    {
       "name": "Länge des Streifens unter dem Steg",
       "pfad": "Formelsammlung/Formeln/Länge des Streifens unter dem Steg.md",
       "art": "formel",
@@ -7030,6 +7265,17 @@
       ],
       "themen": [
         "Blechverbunddecke"
+      ]
+    },
+    {
+      "name": "Längsspannung eines Teils am freien Knoten",
+      "pfad": "Formelsammlung/Formeln/Längsspannung eines Teils am freien Knoten.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma"
+      ],
+      "themen": [
+        "Schnitte der Teile"
       ]
     },
     {
@@ -7181,6 +7427,17 @@
       "themen": [
         "Streifenmethode",
         "FEM der Decke"
+      ]
+    },
+    {
+      "name": "Lochleibung in zwei Richtungen zusammen",
+      "pfad": "Formelsammlung/Formeln/Lochleibung in zwei Richtungen zusammen.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta"
+      ],
+      "themen": [
+        "Lochleibung"
       ]
     },
     {
@@ -9250,6 +9507,17 @@
       ]
     },
     {
+      "name": "Riss in zwei Richtungen zusammen",
+      "pfad": "Formelsammlung/Formeln/Riss in zwei Richtungen zusammen.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta"
+      ],
+      "themen": [
+        "Riss und Fliessen neben den Fugen"
+      ]
+    },
+    {
       "name": "Rissaktive Dicke",
       "pfad": "Formelsammlung/Formeln/Rissaktive Dicke.md",
       "art": "formel",
@@ -9486,7 +9754,8 @@
         "F_{v,Rd}"
       ],
       "themen": [
-        "Abscheren der Schrauben"
+        "Abscheren der Schrauben",
+        "Schrauben"
       ]
     },
     {
@@ -9508,7 +9777,8 @@
         "F_{v,Rd,red}"
       ],
       "themen": [
-        "Abscheren der Schrauben"
+        "Abscheren der Schrauben",
+        "Schrauben"
       ]
     },
     {
@@ -9759,6 +10029,17 @@
       ]
     },
     {
+      "name": "Schub im Steg hinter einem Blech am freien Knoten",
+      "pfad": "Formelsammlung/Formeln/Schub im Steg hinter einem Blech am freien Knoten.md",
+      "art": "formel",
+      "zeichen": [
+        "\\tau"
+      ],
+      "themen": [
+        "Wand hinter einem Blech"
+      ]
+    },
+    {
       "name": "Schub in der Rohrwand neben den Nähten",
       "pfad": "Formelsammlung/Formeln/Schub in der Rohrwand neben den Nähten.md",
       "art": "formel",
@@ -9778,6 +10059,17 @@
       ],
       "themen": [
         "Naht der Stegbleche"
+      ]
+    },
+    {
+      "name": "Schub in einer Wand neben einer Naht",
+      "pfad": "Formelsammlung/Formeln/Schub in einer Wand neben einer Naht.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{Rd}"
+      ],
+      "themen": [
+        "Wand hinter einem Blech"
       ]
     },
     {
@@ -9918,6 +10210,17 @@
       ],
       "themen": [
         "Holzquerschnitt"
+      ]
+    },
+    {
+      "name": "Schubspannung eines Teils am freien Knoten",
+      "pfad": "Formelsammlung/Formeln/Schubspannung eines Teils am freien Knoten.md",
+      "art": "formel",
+      "zeichen": [
+        "\\tau"
+      ],
+      "themen": [
+        "Schnitte der Teile"
       ]
     },
     {
@@ -10391,6 +10694,17 @@
       ],
       "themen": [
         "Steg hinter einem Blech"
+      ]
+    },
+    {
+      "name": "Spannung im Steg hinter einem Blech, im Raum",
+      "pfad": "Formelsammlung/Formeln/Spannung im Steg hinter einem Blech, im Raum.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma"
+      ],
+      "themen": [
+        "Wand hinter einem Blech"
       ]
     },
     {
@@ -11331,6 +11645,8 @@
       "themen": [
         "Spannung im Blech",
         "Steg hinter einem Blech",
+        "Schnitte der Teile",
+        "Wand hinter einem Blech",
         "Träger an der Ausklinkung"
       ]
     },
@@ -11547,6 +11863,17 @@
       "themen": [
         "Steifigkeitsmethode",
         "Balkensystem analytisch"
+      ]
+    },
+    {
+      "name": "Wand mit Fliesslinien um ein Blech",
+      "pfad": "Formelsammlung/Formeln/Wand mit Fliesslinien um ein Blech.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{Rd}"
+      ],
+      "themen": [
+        "Wand hinter einem Blech"
       ]
     },
     {
@@ -12557,6 +12884,17 @@
       ]
     },
     {
+      "name": "Zug in einem Streifen mit Löchern",
+      "pfad": "Formelsammlung/Formeln/Zug in einem Streifen mit Löchern.md",
+      "art": "formel",
+      "zeichen": [
+        "R_{1,Rd}"
+      ],
+      "themen": [
+        "Riss und Fliessen neben den Fugen"
+      ]
+    },
+    {
       "name": "Zug je Anker einer Reihe",
       "pfad": "Formelsammlung/Formeln/Zug je Anker einer Reihe.md",
       "art": "formel",
@@ -12726,6 +13064,17 @@
       ],
       "themen": [
         "Normalkraft und Moment in der Fuge"
+      ]
+    },
+    {
+      "name": "Zugwiderstand einer Schraube",
+      "pfad": "Formelsammlung/Formeln/Zugwiderstand einer Schraube.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{t,Rd}"
+      ],
+      "themen": [
+        "Schrauben"
       ]
     },
     {
@@ -19594,6 +19943,7 @@
         "Artteil.traeger_der_vorgaben",
         "Artteil.wahlen",
         "Artteil.regeln_der_art",
+        "Artteil.fehlt",
         "Artteil.bezuege",
         "Artteil.laengs_des_stegs",
         "Artteil.profil_des_stabs"
@@ -20369,7 +20719,8 @@
         "_koecher",
         "_stahlknoten",
         "_rohre",
-        "_fuss_mit_streben"
+        "_fuss_mit_streben",
+        "_freie_knoten"
       ]
     },
     {
@@ -20529,6 +20880,7 @@
         "stahlknoten",
         "rohranschluss",
         "fuss_unter_dem_knoten",
+        "freierknoten",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -21414,6 +21766,29 @@
         "KoecherEintrag",
         "KoecherEintrag.traeger_der_vorgaben",
         "KoecherEintrag.wahlen"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.verbindung_frei",
+      "pfad": "Python/opencivil.projekt.verbindung_frei.md",
+      "art": "modul",
+      "kurz": "ein selbst zusammengesetzter Stahlknoten, wie die Oberfläche ihn beschreibt.",
+      "stichworte": [
+        "FreiesTeilEintrag",
+        "FreiesTeilEintrag.fuer_den_kern",
+        "TeilendeEintrag",
+        "LastendeEintrag",
+        "FreieFugeEintrag",
+        "FreieFugeEintrag.kanten",
+        "FreieFugeEintrag.fuer_den_kern",
+        "EndkraftEintrag",
+        "FreierKnotenEintrag",
+        "FreierKnotenEintrag.traeger_der_vorgaben",
+        "FreierKnotenEintrag.wahlen",
+        "FreierKnotenEintrag.fehlt",
+        "FreierKnotenEintrag.regeln_der_art",
+        "nur_gerade_waende",
+        "startknoten"
       ]
     },
     {
@@ -24023,6 +24398,47 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.freierknoten",
+      "pfad": "Python/opencivil.verbindungen.arten.freierknoten.md",
+      "art": "modul",
+      "kurz": "ein Stahlknoten, den man selbst zusammensetzt.",
+      "stichworte": [
+        "Fugenangabe",
+        "Fugenangabe.gebaut",
+        "Last",
+        "Last.nach_unten",
+        "Last.x",
+        "Form",
+        "Form.aus",
+        "Form.pruefen",
+        "Form.fehlt",
+        "Form.nicht_geprueft",
+        "Form.netz",
+        "Form.zeichnung",
+        "Form.raumbild",
+        "FreierKnoten",
+        "FreierKnoten.wirkende",
+        "FreierKnoten.bezuege",
+        "FreierKnoten.fuellen",
+        "FreierKnoten.nachweise",
+        "FreierKnoten.form_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.freierknoten_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.freierknoten_bild.md",
+      "art": "modul",
+      "kurz": "Ansichten eines selbst zusammengesetzten Knotens.",
+      "stichworte": [
+        "_ecken",
+        "_huelle",
+        "bild",
+        "_naehte",
+        "_schrauben",
+        "raum"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.fuge",
       "pfad": "Python/opencivil.verbindungen.arten.fuge.md",
       "art": "modul",
@@ -25124,6 +25540,160 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.frei",
+      "pfad": "Python/opencivil.verbindungen.frei.md",
+      "art": "modul",
+      "kurz": "ein Stahlknoten, den man aus Teilen selbst zusammensetzt.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.verbindungen.frei.bausteine",
+      "pfad": "Python/opencivil.verbindungen.frei.bausteine.md",
+      "art": "modul",
+      "kurz": "woraus die Nachweise eines freien Knotens rechnen.",
+      "stichworte": [
+        "Abschnitt",
+        "Freibausteine",
+        "Freibausteine.name",
+        "Freibausteine._lose",
+        "Freibausteine._mitte",
+        "Freibausteine._aus_versatz",
+        "Freibausteine._versatz",
+        "Freibausteine.gezogen",
+        "Freibausteine.moment",
+        "Freibausteine.eigenes",
+        "Freibausteine.abschnitte",
+        "Freibausteine._lose_seite",
+        "Freibausteine._halt",
+        "Freibausteine._abschnitte",
+        "Freibausteine._quer",
+        "Freibausteine.lochreihen",
+        "Freibausteine.gedrueckt",
+        "Freibausteine.kette",
+        "druck",
+        "in_einer_ebene",
+        "Streifen",
+        "streifen",
+        "flach",
+        "stumpf",
+        "Aufgesetzt",
+        "aufgesetzt"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.frei.fugen",
+      "pfad": "Python/opencivil.verbindungen.frei.fugen.md",
+      "art": "modul",
+      "kurz": "was die Teile eines freien Knotens zusammenhält.",
+      "stichworte": [
+        "Fugenart",
+        "Bohrung",
+        "bis_rand",
+        "Anlage",
+        "Naht",
+        "Naht.verteilung",
+        "Naht.orte",
+        "Schraubengruppe",
+        "Schraubengruppe.verteilung",
+        "Schraubengruppe.loecher",
+        "Schraubengruppe.rand",
+        "Schraubengruppe.abstand",
+        "_ausschnitt",
+        "naht",
+        "_treffer",
+        "schraubengruppe",
+        "zu_nah",
+        "normal",
+        "aus_der_flaeche"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.frei.kraftweg",
+      "pfad": "Python/opencivil.verbindungen.frei.kraftweg.md",
+      "art": "modul",
+      "kurz": "welchen Weg die Kraft durch einen freien Knoten nimmt.",
+      "stichworte": [
+        "Stueck",
+        "Netz",
+        "Netz._x",
+        "Netz.an",
+        "Netz.am_ende",
+        "Netz.erreichbar",
+        "Netz.lose",
+        "Netz.schnitte",
+        "Schnitte",
+        "Kraefte",
+        "Kraefte.groesste",
+        "kraefte"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.frei.raum",
+      "pfad": "Python/opencivil.verbindungen.frei.raum.md",
+      "art": "modul",
+      "kurz": "Rechnen im Raum: Punkte, Achsen eines Teils, Kräfte.",
+      "stichworte": [
+        "plus",
+        "mal",
+        "minus",
+        "punkt",
+        "kreuz",
+        "betrag",
+        "_kreis",
+        "Achsen",
+        "Achsen.aus",
+        "Achsen.richtung",
+        "Achsen.zerlegt",
+        "Achsen.ort",
+        "Achsen.lokal",
+        "Kraft",
+        "Kraft.am",
+        "Kraft.um",
+        "Strecke",
+        "Strecke.laenge",
+        "Verteilung",
+        "Verteilung.groesse",
+        "Verteilung.mitte",
+        "Verteilung.traegheit",
+        "Verteilung.achse",
+        "Verteilung.drehung",
+        "Verteilung.anteile"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.frei.teile",
+      "pfad": "Python/opencivil.verbindungen.frei.teile.md",
+      "art": "modul",
+      "kurz": "die Stäbe und Bleche eines freien Knotens.",
+      "stichworte": [
+        "Teilart",
+        "Teilende",
+        "Kante",
+        "Wand",
+        "Wand.quer",
+        "Wand.t",
+        "Wand.breite",
+        "Loch",
+        "Querschnitt",
+        "Querschnitt.um_die_achse",
+        "Querschnitt.spannungen",
+        "Schnittgroessen",
+        "Teil",
+        "Teil.stoff",
+        "Teil.offen",
+        "Teil.mass",
+        "Teil.grenzen",
+        "Teil.quer",
+        "Teil.linien",
+        "Teil._umriss",
+        "Teil.querschnitt",
+        "Teil._schubflaeche",
+        "Teil.klasse",
+        "Teil.schnittgroessen",
+        "Teil.aeussere"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.fuge",
       "pfad": "Python/opencivil.verbindungen.fuge.md",
       "art": "modul",
@@ -25298,6 +25868,7 @@
       "art": "modul",
       "kurz": "bei welcher Spannung ein gedrücktes Blech knickt.",
       "stichworte": [
+        "knickspannung",
         "knickspannung_schreiben"
       ]
     },
@@ -25533,6 +26104,8 @@
         "klemmhinweis",
         "beta_lang",
         "abscheren_schreiben",
+        "zug",
+        "zug_schreiben",
         "massgebender_rand",
         "lochleibung",
         "lochleibung_schreiben"
@@ -25848,6 +26421,51 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.nachweise_frei",
+      "pfad": "Python/opencivil.verbindungen.nachweise_frei.md",
+      "art": "modul",
+      "kurz": "die Nachweise eines freien Stahlknotens (SIA 263:2013).",
+      "stichworte": [
+        "Stelle",
+        "Freinachweis",
+        "Freinachweis.fall",
+        "Freinachweis.stellen",
+        "_fugen",
+        "_ohne_hebel",
+        "_verteilung_schreiben",
+        "Freienaht",
+        "Freienaht.stellen",
+        "Freieschraube",
+        "Freieschraube.stellen",
+        "Freieschraube._gezogen",
+        "Freieschraube._laenge",
+        "Freierlochrand",
+        "Freierlochrand.stellen",
+        "_Riss",
+        "_Riss.R",
+        "Freierriss",
+        "Freierriss.stellen",
+        "Freierteil",
+        "Freierteil.stellen",
+        "Freierteil._an_der_naht",
+        "Freierteil.baustoff",
+        "Freierteil._bei",
+        "_buchstaben",
+        "Freiesknicken",
+        "Freiesknicken.stellen",
+        "Freiesknicken._streifen",
+        "Freiesknicken._stelle",
+        "Freieeinleitung",
+        "Freieeinleitung.stellen",
+        "Freieeinleitung._laengsspannung",
+        "Freieeinleitung._am_flansch",
+        "Freieeinleitung._an_der_wand",
+        "_Druck",
+        "_Druck.schreiben",
+        "_Druck.quer"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.nachweise_fuge",
       "pfad": "Python/opencivil.verbindungen.nachweise_fuge.md",
       "art": "modul",
@@ -26145,6 +26763,7 @@
         "rechteck",
         "zwischen",
         "Raumbild",
+        "Raumbild.prisma",
         "Raumbild.quer",
         "Raumbild.laengs",
         "Raumbild.hoch",
@@ -26236,6 +26855,7 @@
         "Ausgenuetzt",
         "Ausgenuetzt.n",
         "Ausgenuetzt.eta",
+        "als_querschnitt",
         "Stuetze",
         "Stuetze.aus",
         "Stuetze.A",

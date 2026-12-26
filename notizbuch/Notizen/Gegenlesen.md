@@ -447,6 +447,11 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       con testa; «Ausbruch» breakout, arrachement, distacco; «ausgenützt» utilised,
       utilisé, sfruttato; zwei Reihen it due serie
 
+- [ ] Fürs Gegenlesen, aus dem freien Knoten: «Freier Knoten» free-form joint, nœud libre, nodo
+      libero; «Fuge» (was zwei Teile verbindet) fastening, liaison, giunzione; «Teil» part, pièce,
+      pezzo; «Wand» eines Stabs side, face, faccia; «gehaltenes Ende» held end, extrémité tenue,
+      estremità tenuta; «Zwei Wege» two paths, deux chemins, due percorsi; «Klasse 4» ist
+      umschrieben, category 4, type 4, tipo 4.
 - [ ] Fürs Gegenlesen, aus der Krafteinleitung am Stahlknoten: «Fliesslinien» yield
       lines, lignes de plastification, linee di snervamento; «Ausweichen» des Stegs
       buckling, dérobement, sbandamento

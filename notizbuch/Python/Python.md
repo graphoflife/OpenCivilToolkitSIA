@@ -1,5 +1,5 @@
 ---
-erzeugt: 29a3ce71b516
+erzeugt: 6662309bb2e9
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -417,6 +417,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.uebergang_boden]] – der Uebergang 3 → 4: der Boden wird ein Material.
     - [[opencivil.projekt.verbindung]] – Verbindungen, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.verbindung_beton]] – Beton an Beton, wie die Oberfläche ihn beschreibt.
+    - [[opencivil.projekt.verbindung_frei]] – ein selbst zusammengesetzter Stahlknoten, wie die Oberfläche ihn beschreibt.
     - [[opencivil.projekt.verbindung_fuss]] – der Fuss einer Stahlstütze und ein Stahlträger auf Beton, wie die Oberfläche ihn beschreibt.
     - [[opencivil.projekt.verbindung_holz]] – die Verbindungen im Holz, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.verbindung_holz_beton]] – ein Holz auf Beton, wie die Oberfläche es beschreibt.
@@ -523,6 +524,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.fahnenblech_bild]] – Ansicht und Schnitt eines Fahnenblechs.
       - [[opencivil.verbindungen.arten.feuchte]] – eine Verbindung im Holz, die η_w und f_c,90,d braucht.
       - [[opencivil.verbindungen.arten.formteil_bild]] – Formteile zwischen zwei Hölzern.
+      - [[opencivil.verbindungen.arten.freierknoten]] – ein Stahlknoten, den man selbst zusammensetzt.
+      - [[opencivil.verbindungen.arten.freierknoten_bild]] – Ansichten eines selbst zusammengesetzten Knotens.
       - [[opencivil.verbindungen.arten.fuge]] – was Verbindungen teilen, in denen Beton an Beton betoniert ist.
       - [[opencivil.verbindungen.arten.fuge_bild]] – Schnitt und Aufsicht einer Fuge zwischen zwei Betonen.
       - [[opencivil.verbindungen.arten.gekreuzt]] – zwei Hölzer kreuzen sich, mit Bolzen verbunden.
@@ -576,6 +579,12 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.bauteil]] – eine Verbindung im Rechenwerk.
     - [[opencivil.verbindungen.druckstoss]] – woraus ein Druckstoss zweier Hölzer für seine Nachweise besteht.
     - [[opencivil.verbindungen.einspannung]] – woraus ein eingespannter Stützenfuss für seine Nachweise besteht.
+  - [[opencivil.verbindungen.frei]] – ein Stahlknoten, den man aus Teilen selbst zusammensetzt.
+      - [[opencivil.verbindungen.frei.bausteine]] – woraus die Nachweise eines freien Knotens rechnen.
+      - [[opencivil.verbindungen.frei.fugen]] – was die Teile eines freien Knotens zusammenhält.
+      - [[opencivil.verbindungen.frei.kraftweg]] – welchen Weg die Kraft durch einen freien Knoten nimmt.
+      - [[opencivil.verbindungen.frei.raum]] – Rechnen im Raum: Punkte, Achsen eines Teils, Kräfte.
+      - [[opencivil.verbindungen.frei.teile]] – die Stäbe und Bleche eines freien Knotens.
     - [[opencivil.verbindungen.fuge]] – woraus eine Fuge zwischen zwei Betonen für ihre Nachweise besteht.
     - [[opencivil.verbindungen.fuss]] – woraus der Fuss einer Stahlstütze auf Beton für seine Nachweise besteht.
     - [[opencivil.verbindungen.fusskraefte]] – was von einem Stahlknoten in den Stützenfuss darunter geht.
@@ -608,6 +617,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.nachweise_einleitung]] – wie ein Anschluss die Stütze eines Knotens örtlich beansprucht.
     - [[opencivil.verbindungen.nachweise_einspannung]] – die Nachweise am eingespannten Fuss einer Stahlstütze.
     - [[opencivil.verbindungen.nachweise_formteil]] – die Nachweise an einem Formteil nach Datenblatt.
+    - [[opencivil.verbindungen.nachweise_frei]] – die Nachweise eines freien Stahlknotens (SIA 263:2013).
     - [[opencivil.verbindungen.nachweise_fuge]] – die Nachweise in einer Fuge zwischen zwei Betonen (SIA 262:2025).
     - [[opencivil.verbindungen.nachweise_fuss]] – die Nachweise am Fuss einer Stahlstütze auf Beton.
     - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).

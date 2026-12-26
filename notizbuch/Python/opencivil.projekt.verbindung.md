@@ -1,5 +1,5 @@
 ---
-erzeugt: ee5b2fdbbb00
+erzeugt: 368f081c99e5
 art: modul
 tags: [modul]
 ---
@@ -49,7 +49,7 @@ von 220 × 12 mm, V in 60 mm Abstand, weit weg von jedem Rand.
 Eine Stütze 400 × 400, 950 mm tief in einem Köcher mit glatten Flächen, Wänden von
 250 mm und 75 mm Verguss mit f_ck = 30 N/mm²; oben und unten je vier Ringe ⌀14, auf jeder
 Seite sechs senkrechte ⌀14.
-Ein Stahlknoten beginnt ohne Anschluss, an einer Stütze, die weitergeht.
+Ein Stahlknoten beginnt ohne Anschluss, an einer Stütze, die weitergeht, ein freier Knoten ohne Teil.
 
 ## Inhalt
 
@@ -408,6 +408,7 @@ Eine Verbindung – siehe Dateikopf.
 - `traegerstoss: TraegerstossEintrag = teil(TraegerstossEintrag, heisst=T('Trägerstoss'))`
 - `stuetzenstoss: StuetzenstossEintrag = teil(StuetzenstossEintrag, heisst=T('Stützenstoss'))`
 - `stahlknoten: StahlknotenEintrag = teil(StahlknotenEintrag, heisst=T('Stahlknoten'))`
+- `freierknoten: FreierKnotenEintrag = teil(FreierKnotenEintrag, heisst=T('Freier Knoten'))`
 - `schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T('Schlitzblech'))`
 - `aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T('Bleche aussen'))`
 - `lochblech: LochblechEintrag = teil(LochblechEintrag, heisst=T('Lochbleche'))`
@@ -532,6 +533,7 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.namen]]
 - [[opencivil.projekt.verbindung_beton]]
+- [[opencivil.projekt.verbindung_frei]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.projekt.verbindung_holz_beton]]
@@ -560,8 +562,10 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.projekt.aufbau.vom_knoten]]
 - [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.baukasten]]
+- [[opencivil.projekt.beispiele_verbindung]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.verbindung_beton]]
+- [[opencivil.projekt.verbindung_frei]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.projekt.verbindung_holz_beton]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 4913c19c6a38
+erzeugt: 943db8802e6c
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -64,7 +64,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 - [[Verbindungen]] · 90
 - [[Abscheren der Schrauben]] · 8
-- [[Lochleibung]] · 7
+- [[Lochleibung]] · 8
 - [[Riss durch die Löcher]] · 10
 - [[Spannung im Blech]] · 5
 - [[Kehlnaht]] · 6
@@ -126,6 +126,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Nähte am Rohr]] · 4
 - [[Rohr am Schlitz]] · 9
 - [[Block im Knotenblech]] · 2
+- [[Kehlnähte]] · 5
+- [[Schrauben]] · 7
+- [[Riss und Fliessen neben den Fugen]] · 5
+- [[Schnitte der Teile]] · 4
+- [[Knicken der Bleche]] · 9
+- [[Wand hinter einem Blech]] · 16
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 - [[Nähte der Rippen]] · 6
@@ -223,10 +229,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Abminderung eines langen Schraubenanschlusses]] · $\beta_{Lf}$
 - [[Abminderungsbeiwert β nach Figur 1]] · $\beta$
 - [[Abminderungsfaktor beim Knicken und Kippen]] · $\chi_{K,y}$
+- [[Abscheren und Zug einer Schraube]] · $\eta$
 - [[Abstand bis zum Rand]] · $r_{sx}$
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · $c$
 - [[Abstand des Grundwassers unter der Sohle]] · $T$
 - [[Abstand eines Blechs am Steg zum Flansch]] · $a_1$
+- [[Abstand eines Blechs zum Halt einer Wand]] · $a_1$
 - [[Abstand zum Momentennullpunkt]] · $r_{sx}$
 - [[Abstand zum Momentennullpunkt am Plattenrand]] · $r_{sy}$
 - [[Achsen eines Stabs im Raum]]
@@ -265,6 +273,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ausreissen aus Vollholz, auf Abscheren]] · $R_{v,d}$
 - [[Ausreissen des Blechs zwischen zwei Nähten]] · $R_{Rd,b}$
 - [[Ausreissen eines Blocks]] · $R_{Rd,w,b}$
+- [[Ausreissen eines Blocks am freien Knoten]] · $R_{1,Rd}$
 - [[Ausreissen genagelter Blöcke aus Brettschichtholz, auf Abscheren]] · $R_{v,d}$
 - [[Ausreissen genagelter Blöcke aus Vollholz, auf Abscheren]] · $R_{v,d}$
 - [[Ausreissen genagelter Blöcke, auf Zug]] · $R_{t,d}$
@@ -375,6 +384,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Biegelinie eines Stabs]]
 - [[Biegelinie eines Stabs im Raum]]
 - [[Biegespannung im Holz]] · $\sigma_{m,y,d}$
+- [[Biegespannung quer zu einem Blech]] · $\sigma_{z}$
 - [[Biegesteifigkeit]] · $EI_{\text{Q1}}$
 - [[Biegesteifigkeit des Kerns]]
 - [[Biegesteifigkeit des Pfahls]] · $EI$
@@ -436,6 +446,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Drehung in die Achsen des Stabs]]
 - [[Druck aus der Normalkraft]] · $P_{Ed}$
 - [[Druck eines Blechs auf den Steg]] · $F_{Ed}$
+- [[Druck eines Blechs auf den Steg am freien Knoten]] · $F_{Ed}$
 - [[Druck im geschlitzten Rohr]] · $N_{Rd,net}$
 - [[Druck im Holz, ohne Knicken]]
 - [[Druck in der Fuge]] · $\sigma_d$
@@ -445,6 +456,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druck in einer Fuge mit Stäben]] · $F_c$
 - [[Druck und Biegung am wirksamen Querschnitt im Stab]]
 - [[Druck und Biegung im Restquerschnitt aus Holz]] · $\eta_{net}$
+- [[Druck und Biegung quer in einem Blech]] · $\eta$
 - [[Druck und zweiachsige Biegung im doppelsymmetrischen I-Stab]]
 - [[Druck und zweiachsige Biegung im Stab]]
 - [[Druck unter einem Flansch neben Ankern]] · $C_{Ed}$
@@ -462,7 +474,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druckfestigkeit unter einer Schwelle]] · $f_{Rd}$
 - [[Druckfestigkeit vor einer Knagge]] · $f_{K,Rd}$
 - [[Druckfläche unter dem Kopf eines Bolzens]] · $A_h$
+- [[Druckspannung im Streifen eines Blechs]] · $\sigma_{K,Ed}$
 - [[Druckspannung in den Laschen am Steg]] · $\sigma_{S,Ed}$
+- [[Druckspannung in einem Blech am freien Knoten]] · $\sigma_{K,Ed}$
 - [[Druckspannung in einem Knotenblech]] · $\sigma_{K,Ed}$
 - [[Druckspannung in einer Lasche]] · $\sigma_{L,Ed}$
 - [[Druckwiderstand an der Lagerplatte eines Stabwerks]] · $F_{Rd}$
@@ -576,6 +590,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Flanschkraft in einem Stoss]] · $F_{f,Ed}$
 - [[Flanschkraft neben einer Normalkraft]] · $H_{Z,o,M}$
 - [[Fliessdehnung]] · $\varepsilon_{yd}$
+- [[Fliessmoment einer Wand]] · $m_{Rd}$
 - [[Fliessmoment eines Stabdübels]] · $M_{u,k}$
 - [[Fliessmoment eines Stegs]] · $m_{Rd}$
 - [[Form- und Tiefenfaktor des Pfahlfusses]] · $X$
@@ -704,6 +719,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Knicken eines Rippenpaars]] · $F_{D,o,Rd}$
 - [[Knicken und Biegung eines Holzstabs]]
 - [[Knicklänge einer Rippe]] · $L_K$
+- [[Knicklänge eines Blechs am freien Knoten]] · $L_K$
 - [[Knicklänge eines Knotenblechs]] · $L_K$
 - [[Knicklast nach Euler]] · $N_{cr,y}$
 - [[Knickspannung eines Blechs]] · $\sigma_{L,Rd}$
@@ -714,10 +730,15 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kontakt in einem Stoss]] · $N_{K,Rd}$
 - [[Kopplung am Pfahlkopf]] · $K_{HM}$
 - [[Kraft der Bewehrung]] · $n_s$
+- [[Kraft einer Naht im Raum je Länge]] · $q_{Ed}$
 - [[Kraft einer Schraube]] · $F_{v,Ed}$
 - [[Kraft einer Wand – ihr Schubfluss über ihre Länge]]
+- [[Kraft eines Blechs quer auf eine Wand]] · $F_{Ed}$
 - [[Kraft im Beton bei voller Verdübelung]] · $N_{c,f}$
+- [[Kraft im Raum auf Nähte verteilt]]
+- [[Kraft im Raum auf Schrauben verteilt]]
 - [[Kraft in einem Rippenpaar]] · $F_{R,Ed}$
+- [[Kraft in einem Streifen]] · $R_{1,Rd}$
 - [[Kraft in einer schrägen Schraube auf Zug]] · $F_{ax,Ed}$
 - [[Kraft in gekreuzten Schrauben]] · $F_{ax,Ed}$
 - [[Kraft je Länge am Flansch einer eingespannten Stütze]] · $F_{f,Ed}$
@@ -735,6 +756,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Krafteinleitung, bis der Steg ausweicht]] · $F_{D,Rd}$
 - [[Kreis im Knoten eines I-Profils]] · $d_{K}$
 - [[Kritische Normalkraft einer Verbundstütze]] · $N_{cr,z}$
+- [[Kritische Spannung eines Blechs]] · $\sigma_{cr}$
 - [[Krümmung einer Wand aus Mauerwerk]]
 - [[Krümmungsbeiwert der Spannungs-Dehnungs-Beziehung]] · $k_{\sigma}$
 - [[Kürzere Seite eines Rechtecks]] · $t_{\text{Q1}}$
@@ -750,6 +772,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Länge des Blocks an Nägeln]] · $l_n$
 - [[Länge des Dreiecks am Höhensprung]] · $l_s$
 - [[Länge des Stegs hinter einem Blech]] · $b_1$
+- [[Länge des Stegs hinter einem Blech am freien Knoten]] · $b_w$
 - [[Länge des Streifens unter dem Steg]] · $l_s$
 - [[Länge des Streifens unter einem Flansch]] · $b_f$
 - [[Länge des Zugbands hinter der Lagerplatte]] · $l_{vorh}$
@@ -758,6 +781,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Längere Seite eines Rechtecks]] · $s_{\text{Q1}}$
 - [[Längsfeder des Pfahlkopfs]] · $k_v$
 - [[Längsschubwiderstand nach der m-k-Methode]] · $V_{L,Rd}$
+- [[Längsspannung eines Teils am freien Knoten]] · $\sigma$
 - [[Längszugkraft aus der Querkraft]] · $F_{tVd}$
 - [[Längszugkraft über die Breite]] · $\Delta N$
 - [[Lastneigungsfaktor i_c]] · $i_c$
@@ -772,6 +796,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Lichter Abstand zweier Stösse]] · $c_s$
 - [[Lineares Zusammenwirken im Stahlquerschnitt]]
 - [[Linearisierte Fliessbedingung]]
+- [[Lochleibung in zwei Richtungen zusammen]] · $\eta$
 - [[Lochleibung unter schräger Kraft]] · $\eta_w$
 - [[Lochleibungsfestigkeit längs der Faser]] · $f_{h,0,k}$
 - [[Lochleibungsfestigkeit ohne Vorbohrung]] · $f_{h,k}$
@@ -956,6 +981,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Resultierende des Erddrucks und ihr Angriffspunkt]]
 - [[Resultierende in einer Kehlnaht]] · $F_{Ed}$
 - [[Rippenbreite einer Blechverbunddecke]] · $b_0$
+- [[Riss in zwei Richtungen zusammen]] · $\eta$
 - [[Rissaktive Dicke]] · $h_{eff}$
 - [[Rissaktive Dicke des gezeichneten Querschnitts]] · $t$
 - [[Rissaktive Dicke unter Biegung]] · $t$
@@ -1002,8 +1028,10 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schub im Schubfeld eines Rahmenknotens]] · $V_{Kn,Ed}$
 - [[Schub im Steg am Blech]] · $V_{Rd}$
 - [[Schub im Steg hinter einem Blech]] · $\tau$
+- [[Schub im Steg hinter einem Blech am freien Knoten]] · $\tau$
 - [[Schub in der Rohrwand neben den Nähten]] · $V_{Rd,R}$
 - [[Schub in einem Stegblech]] · $V_{S,1}$
+- [[Schub in einer Wand neben einer Naht]] · $V_{Rd}$
 - [[Schub je Kopfbolzen]] · $V_{Ed,1}$
 - [[Schubbeulen des Blechs, ohne Quersteifen]]
 - [[Schubfeld mit Stegblechen]] · $V_{Rd}$
@@ -1017,6 +1045,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schubspannung aus Querkraft nach Jourawski]]
 - [[Schubspannung aus Torsion im Holz]] · $\tau_{tor,d}$
 - [[Schubspannung aus zwei Querkräften]] · $\tau_d$
+- [[Schubspannung eines Teils am freien Knoten]] · $\tau$
 - [[Schubspannung im Rechteck]] · $\tau_{Ed}$
 - [[Schubspannung im Schnitt]] · $\tau$
 - [[Schubverzug an einem geschlitzten Rohr]] · $U$
@@ -1060,6 +1089,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Spannung aus der Vorspannung an der Ecke]] · $\sigma_p$
 - [[Spannung im Spannglied]] · $\sigma_{p0,1}$
 - [[Spannung im Steg hinter einem Blech]] · $\sigma$
+- [[Spannung im Steg hinter einem Blech, im Raum]] · $\sigma$
 - [[Spannung im ungerissenen Querschnitt]]
 - [[Spannung in der Durchstanzbewehrung]] · $\sigma_{sd}$
 - [[Spannungen im Boden hinter der Wand]]
@@ -1165,6 +1195,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Volumen der Auflast]] · $V_A$
 - [[Vordehnung eines Spannglieds]] · $\varepsilon_{p,1}$
 - [[Vorgegebene Verschiebungen der Lager]]
+- [[Wand mit Fliesslinien um ein Blech]] · $F_{Rd}$
 - [[Was die Dübel tragen]] · $F_D$
 - [[Was die Zellen tragen]] · $T_{Zellen}$
 - [[Wertigkeit im gerissenen Zustand]] · $n$
@@ -1254,6 +1285,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zug im vollen Querschnitt]] · $N_{Rd,s,pl}$
 - [[Zug im Zugband eines Stabwerks]] · $T_{Ed}$
 - [[Zug in einem Flansch]] · $N_{f,Rd}$
+- [[Zug in einem Streifen mit Löchern]] · $R_{1,Rd}$
 - [[Zug je Anker einer Reihe]] · $F_{t,Ed}$
 - [[Zug je Kopfbolzen einer Reihe]] · $N_{Ed,1}$
 - [[Zug und Schub im Beton an einer Ankerplatte]] · $\eta_{c}$
@@ -1269,6 +1301,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Zugwiderstand der senkrechten Stäbe eines Köchers]] · $Z_{Rd}$
 - [[Zugwiderstand einer Ankerschraube]] · $F_{t,Rd}$
 - [[Zugwiderstand einer Lage in einer Fuge]] · $Z_{Rd}$
+- [[Zugwiderstand einer Schraube]] · $F_{t,Rd}$
 - [[Zugwiderstand eines Ankers aus Betonstahl]] · $F_{t,Rd}$
 - [[Zugwiderstand eines Holzquerschnitts]] · $N_{Rd}^{+}$
 - [[Zugwiderstand eines Kopfbolzens]] · $N_{Rd,s}$
@@ -1284,11 +1317,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-309 von 1064 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+315 von 1091 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]
 - [[Abstand eines Blechs am Steg zum Flansch]] · [[opencivil.verbindungen.nachweise_einleitung#Stegbiegung._zug|Stegbiegung._zug]]
+- [[Abstand eines Blechs zum Halt einer Wand]] · [[opencivil.verbindungen.nachweise_frei#Freieeinleitung|Freieeinleitung._biegung]]
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]
 - [[Äquivalenter E-Modul über dem Moment]] · [[opencivil.spannungsanalyse.herleitung#_herleitung_modul|_herleitung_modul]]
@@ -1322,6 +1356,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Biegelinie eines Stabs]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Biegelinie eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Biegespannung im Holz]] · [[opencivil.nachweis.qa_holz#HolzBiegungQA._biegespannung|HolzBiegungQA._biegespannung]], [[opencivil.nachweis.qa_holz_stabilitaet#_Herleitung._biegespannung|_Herleitung._biegespannung]]
+- [[Biegespannung quer zu einem Blech]] · [[opencivil.verbindungen.nachweise_frei#Freiesknicken._stelle|Freiesknicken._stelle]]
 - [[Biegesteifigkeit]] · [[opencivil.stabwerk.rechnung#_modul_mal_kennwert|_modul_mal_kennwert]]
 - [[Biegesteifigkeit des Pfahls]] · [[opencivil.pfahl.steifigkeit#Pfahlsteifigkeit._querschnitt|Pfahlsteifigkeit._querschnitt]]
 - [[Biegesteifigkeit um y]] · [[opencivil.stabwerk.rechnung#_modul_mal_kennwert|_modul_mal_kennwert]]
@@ -1348,6 +1383,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druck in der Fuge unter schrägen Schrauben]] · [[opencivil.verbindungen.nachweise_vollgewinde#Fugendruck.an_schrauben|Fugendruck.an_schrauben]]
 - [[Druck in der Strebe eines Köchers]] · [[opencivil.verbindungen.nachweise_koecher#Laengswand.im_koecher|Laengswand.im_koecher]]
 - [[Druck in der Strebe eines Stabwerks]] · [[opencivil.verbindungen.nachweise_stabwerk#Strebe.im_stabwerk|Strebe.im_stabwerk]]
+- [[Druckspannung im Streifen eines Blechs]] · [[opencivil.verbindungen.nachweise_frei#Freiesknicken|Freiesknicken._im_streifen]]
 - [[Druckspannung in den Laschen am Steg]] · [[opencivil.verbindungen.nachweise_stoss#Laschendruck._am_steg|Laschendruck._am_steg]]
 - [[Druckspannung in einem Knotenblech]] · [[opencivil.verbindungen.nachweise_knotenblech#Blechknicken.fall|Blechknicken.fall]]
 - [[Druckspannung in einer Lasche]] · [[opencivil.verbindungen.nachweise_stoss#Laschendruck._am_flansch|Laschendruck._am_flansch]]
@@ -1439,6 +1475,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kräfte mal Hebelarm um die halbe Höhe]] · [[opencivil.nachweis.handrechnung#Handrechnung._groesste_zugkraft|Handrechnung._groesste_zugkraft]]
 - [[Kräftegleichgewicht]] · [[opencivil.nachweis.handrechnung#Handrechnung._halbe_hoehe|Handrechnung._halbe_hoehe]]
 - [[Kreis im Knoten eines I-Profils]] · [[opencivil.stahlprofile.formen]]
+- [[Kritische Spannung eines Blechs]] · [[opencivil.verbindungen.nachweise_frei#Freiesknicken._stelle|Freiesknicken._stelle]]
 - [[Kürzere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
 - [[Kürzester Abstand zur Resistenzlinie]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
 - [[Lage eines Queranschlusses in der Höhe]] · [[opencivil.verbindungen.nachweise_holz#queranschluss|queranschluss]]
@@ -1446,6 +1483,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Länge des Blocks an Nägeln]] · [[opencivil.verbindungen.nachweise_nagel#GenageltesHolz._block|GenageltesHolz._block]]
 - [[Länge eines Anschlusswinkels]] · [[opencivil.verbindungen.arten.winkelanschluss#Winkelanschluss.form_schreiben|Winkelanschluss.form_schreiben]]
 - [[Längere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
+- [[Längsspannung eines Teils am freien Knoten]] · [[opencivil.verbindungen.nachweise_frei#Freierteil|Freierteil._schreiben]]
 - [[Lichter Abstand]] · [[opencivil.fundament.ausbildung#_stabende|_stabende]]
 - [[Lichter Abstand der Stäbe einer Lage]] · [[opencivil.verbindungen.nachweise_fuge#Stabverankerung|Stabverankerung._fuer_sich]]
 - [[Lichter Abstand der Stäbe eines Zugbands]] · [[opencivil.verbindungen.nachweise_ausklinkung#Laengslaenge.vergleich|Laengslaenge.vergleich]], [[opencivil.verbindungen.nachweise_stabwerk#Zugbandlaenge.im_stabwerk|Zugbandlaenge.im_stabwerk]]
@@ -1516,6 +1554,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schubspannung aus Querkraft nach Jourawski]] · [[opencivil.nachweis.qa_holz_werte#HolzwerteQA|HolzwerteQA._schub]]
 - [[Schubspannung aus Torsion im Holz]] · [[opencivil.nachweis.qa_holz#HolzSchubQA|HolzSchubQA._torsion]]
 - [[Schubspannung aus zwei Querkräften]] · [[opencivil.nachweis.qa_holz#HolzSchubQA._querkraft|HolzSchubQA._querkraft]]
+- [[Schubspannung eines Teils am freien Knoten]] · [[opencivil.verbindungen.nachweise_frei#Freierteil|Freierteil._schreiben]]
 - [[Schubspannung im Rechteck]] · [[opencivil.verbindungen.nachweise#Ausklinkung.fall|Ausklinkung.fall]], [[opencivil.verbindungen.nachweise#Blechspannung._schnitt|Blechspannung._schnitt]]
 - [[Schubwiderstand neben Torsion im Holz]] · [[opencivil.nachweis.qa_holz#HolzSchubQA|HolzSchubQA._ein_fall]]
 - [[Schwerpunkt an der Ausklinkung]] · [[opencivil.verbindungen.nachweise#Ausklinkung.fall|Ausklinkung.fall]]

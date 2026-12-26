@@ -19,7 +19,7 @@ from __future__ import annotations
 import copy
 import math
 from functools import lru_cache
-from typing import Dict
+from typing import Any, Dict
 
 from opencivil.core.sprache import T
 from opencivil.decke.feld import BILDGROESSEN as STREIFENGROESSEN
@@ -332,6 +332,23 @@ def beispiel() -> Projekt:
     ueber_dem_fuss.kombination(T("Mit Wind"), V=0.0, N=-400.0)
     projekt.verbindung(T("Fuss mit Strebe"), art="einspannung", einspannung={
         "vom_knoten": {"knoten": ueber_dem_fuss.kennung, "z": -200.0}})
+
+    # Zwei Streben, die sich auf einem Blech an der Stütze treffen, frei zusammengesetzt: die obere zieht, die
+    # untere drückt -- grün; am knappsten sind die Schrauben der oberen.
+    def strebe(kennung: str, name: str, auf: float) -> Dict[str, Any]:
+        return {"kennung": kennung, "name": name, "art": "blech", "b": 80.0, "t": 12.0, "l": 220.0, "x": 170.0,
+                "y": 12.0, "z": auf * 60.0, "neigung": auf * 35.0}
+
+    projekt.verbindung(T("Zwei Streben an einem Blech"), art="freierknoten", freierknoten={
+        "teile": [{"kennung": "T1", "name": T("Stütze"), "profil": "HEB 200", "l": 1000.0, "z": -500.0,
+                   "neigung": 90.0},
+                  {"kennung": "T2", "name": T("Knotenblech"), "art": "blech", "b": 400.0, "t": 12.0, "l": 250.0,
+                   "x": 100.0},
+                  strebe("T3", T("Obere Strebe"), 1.0), strebe("T4", T("Untere Strebe"), -1.0)],
+        "fugen": [{"teil": "T2", "an": "T1"}, *({"art": "schrauben", "teil": x, "an": "T2", "x": 70.0}
+                                                for x in ("T3", "T4"))],
+        "gehalten": {"teil": "T1"}, "last": {"teil": "T3"},
+        "kraefte": [{"kombination": "GZT", "teil": "T4", "N": -40.0}]}).kombination("GZT", V=0.0, N=140.0)
 
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei

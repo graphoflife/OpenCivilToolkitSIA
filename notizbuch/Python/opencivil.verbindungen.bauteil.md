@@ -1,5 +1,5 @@
 ---
-erzeugt: 1896f5491dfa
+erzeugt: 2a4face3aa76
 art: modul
 tags: [modul]
 ---
@@ -65,9 +65,10 @@ Was die Prozedur einer Verbindung findet – ohne `bausteine`, wo die Masse nich
 - `form: Any`
 - `meldungen: List[str] = field(default_factory=list)` – Warum sie nicht rechnet.
 - `hinweise: List[str] = field(default_factory=list)`
-- `bausteine: Union[Auflager, Bausteine, Fuss, Fuge, Knotenbausteine, Koecher, Stabwerk, Stoss, None] = None`
-- `wirkungen: Dict[str, Union[Auflagerkraefte, Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung, Stabkraefte, Stosskraefte, Plattenkraefte, Koecherkraefte, Knotenwirkung]] = field(default_factory=dict)` – Je Kennung einer Kombination, was sie bewirkt.
+- `bausteine: Union[Auflager, Bausteine, Freibausteine, Fuss, Fuge, Knotenbausteine, Koecher, Stabwerk, Stoss, None] = None`
+- `wirkungen: Dict[str, Union[Auflagerkraefte, Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung, Stabkraefte, Stosskraefte, Plattenkraefte, Koecherkraefte, Knotenwirkung, Kraefte]] = field(default_factory=dict)` – Je Kennung einer Kombination, was sie bewirkt.
 - `je_blech: float = 1.0` – Welcher Teil der Kräfte im am stärksten belasteten Blech wirkt – eins, wo es nur eines gibt.
+- `fehlt: str = ''` – Was noch fehlt, ein Satzteil – dann sind `bausteine` und `wirkungen` leer, und nichts ist nachgewiesen.
 - `biegt_den_steg: bool = False` – Ob das Gelenk so liegt, dass die Naht ein Moment in den Steg bringen muss.
 
 #### Verbindungsbefund.bereit
@@ -216,6 +217,8 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.verbindungen.auflager]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.einspannung]]
+- [[opencivil.verbindungen.frei.bausteine]]
+- [[opencivil.verbindungen.frei.kraftweg]]
 - [[opencivil.verbindungen.fuge]]
 - [[opencivil.verbindungen.fuss]]
 - [[opencivil.verbindungen.koecher]]
@@ -239,6 +242,7 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.feuchte]]
+- [[opencivil.verbindungen.arten.freierknoten]]
 - [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holz_beton]]

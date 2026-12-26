@@ -1,5 +1,5 @@
 ---
-erzeugt: 169f1fc15639
+erzeugt: 019fa2c77c48
 art: modul
 tags: [modul]
 ---
@@ -66,6 +66,14 @@ def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[Proj
 
 Was am ganzen Eintrag nur für diese Art gilt – ohne eigene Regel nichts.
 
+#### Artteil.fehlt
+
+```python
+def fehlt(self, eintrag: 'VerbindungEintrag') -> str
+```
+
+Was an ihr noch nicht gewählt ist, ein Satzteil – leer, wo nichts fehlt.
+
 #### Artteil.bezuege
 
 ```python
@@ -108,6 +116,7 @@ Das Stahlprofil des angeschlossenen Bauteils – leer, wo es keines ist.
 
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.projekt.verbindung_beton]]
+- [[opencivil.projekt.verbindung_frei]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.projekt.verbindung_holz_beton]]

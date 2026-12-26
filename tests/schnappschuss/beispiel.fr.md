@@ -1,6 +1,6 @@
 # Beispiel
 
-1038 calculs effectués, 1200 valeurs déterminées.
+1047 calculs effectués, 1208 valeurs déterminées.
 
 ## Développement
 
@@ -18508,6 +18508,537 @@ $$
 \alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{f,Ed}} = \frac{1469\,\mathrm{N}/\mathrm{mm}}{375\,\mathrm{N}/\mathrm{mm}} = 3.91 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Nœud libre : Deux diagonales sur une tôle
+
+**Résistance à la traction du métal d’apport** *(SIA 263:2013, 6.3.2.2)*
+
+$$
+f_{uE} = 510\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+#### Forme
+
+**Les pièces : x vers la droite, y s’éloignant de l’observateur, z vers le haut**
+
+| Pièce | En quoi | $x, y, z\ [\mathrm{mm}]$ | $\ell\ [\mathrm{mm}]$ | Dirigé vers x, y, z |
+| :--- | :--- | ---: | ---: | ---: |
+| Colonne | HEB 200 | $0, 0, -500$ | $1000$ | $0.00, 0.00, 1.00$ |
+| Gousset | Tôle 400 × 12 mm | $100, 0, 0$ | $250$ | $1.00, 0.00, 0.00$ |
+| Diagonale supérieure | Tôle 80 × 12 mm | $170, 12, 60$ | $220$ | $0.82, 0.00, 0.57$ |
+| Diagonale inférieure | Tôle 80 × 12 mm | $170, 12, -60$ | $220$ | $0.82, 0.00, -0.57$ |
+
+**Ce qui les relie, et si l’équilibre suffit à donner la force qui y passe**
+
+| Joint | Avec quoi | Univoque |
+| :--- | :--- | :--- |
+| Gousset sur Colonne | Soudure d’angle 5 mm, longue de 800 mm au total | oui |
+| Diagonale supérieure sur Gousset | 2 boulons M20 8.8 | oui |
+| Diagonale inférieure sur Gousset | 2 boulons M20 8.8 | oui |
+
+**Ce qui agit aux extrémités, dans les axes de la pièce, x depuis son début**
+
+| Combinaison | Pièce | $x\ [\mathrm{mm}]$ | $N\ [\mathrm{kN}]$ | $V_y\ [\mathrm{kN}]$ | $V_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GZT | Diagonale supérieure | $220$ | $140.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+| GZT | Diagonale inférieure | $220$ | $-40.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ | $0.0$ |
+
+> **Hypothèse:** Ce qui passe par une coupure résulte de l’équilibre du côté libre : chaque liaison agit sur ses pièces en un point, son centre.
+
+> **Hypothèse:** Si une force tire sur deux tôles posées à plat l’une sur l’autre, elles se redressent : leur décalage ne les fléchit alors pas latéralement. Si elle pousse, il compte entièrement. Un moment propre compte toujours.
+
+#### Non vérifié
+
+Si des pièces se pénètrent, et si l’on peut serrer les boulons et exécuter les soudures.
+
+Le flambage et le déversement des barres : ici, seules leurs sections près du nœud comptent.
+
+Le déversement des tôles hautes et élancées en flexion.
+
+L’inégale répartition d’une force dans une pièce soudée seulement à ses bords.
+
+De combien le nœud se déforme et tourne.
+
+Fatigue, séisme et incendie.
+
+### Soudures d’angle
+
+#### Soudures d’angle – GZT
+
+##### Gousset sur Colonne
+
+**Ce que la liaison transmet, en son centre x = 100, y = 0, z = 0 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $81.9$ | $0.0$ | $103.2$ | $1.24$ | $1.62$ | $0.39$ |
+
+Sans le moment dû au décalage des tôles : elles sont tirées et se redressent.
+
+**Par longueur, élastique : r depuis le centre, toutes les soudures également rigides** *(par défaut)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Longueur de toutes les soudures de cette liaison**
+
+$$
+\ell = 800\,\mathrm{mm}
+$$
+
+**À l’endroit le plus sollicité : x = 100, y = -6, z = 200 mm**
+
+$$
+q_x = 214.7\,\mathrm{N}/\mathrm{mm}
+$$
+
+**À l’endroit le plus sollicité : x = 100, y = -6, z = 200 mm**
+
+$$
+q_y = -23.2\,\mathrm{N}/\mathrm{mm}
+$$
+
+**À l’endroit le plus sollicité : x = 100, y = -6, z = 200 mm**
+
+$$
+q_z = 128.4\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Ensemble, quelle que soit la direction** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+\begin{aligned}
+  q_{Ed} &= \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}} \\
+  &= \sqrt{\left(214.7\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(-23.2\,\mathrm{N}/\mathrm{mm}\right)^{2} + \left(128.4\,\mathrm{N}/\mathrm{mm}\right)^{2}} \\
+  &= 251.2\,\mathrm{N}/\mathrm{mm}
+\end{aligned}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée par la gorge** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+F_{w,Rd} = a \cdot \frac{0.6 \cdot f_{uE}}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \frac{0.6 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Résistance de soudure d’angle par longueur, mesurée le long du côté** *(SIA 263:2013, 6.3.2.2, (88))*
+
+$$
+F_{s,Rd} = a \cdot \sqrt{2} \cdot \frac{0.8 \cdot f_y}{\gamma_{M2}} = 5\,\mathrm{mm} \cdot \sqrt{2} \cdot \frac{0.8 \cdot 355\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} = 1607\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Force contre résistance de la soudure**
+
+$$
+q_{Ed} = 251.2\,\mathrm{N}/\mathrm{mm} \quad \le \quad F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{w,\text{GZT}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{251.2\,\mathrm{N}/\mathrm{mm}} = 4.87 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Boulons
+
+#### Boulons – GZT
+
+**À quel point chaque endroit est sollicité**
+
+| Emplacement | $\eta$ |
+| :--- | ---: |
+| Diagonale supérieure sur Gousset | $0.75$ |
+| Diagonale inférieure sur Gousset | $0.21$ |
+
+##### Diagonale supérieure sur Gousset
+
+**Ce que la liaison transmet, en son centre x = 227, y = 6, z = 100 mm**
+
+| $F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $114.7$ | $0.0$ | $80.3$ | $0.48$ | $0.00$ | $-0.69$ |
+
+**Par boulon, élastique : r depuis le centre, tous les boulons également rigides** *(par défaut)*
+
+$$
+\vec{Q}_i = \frac{\vec{F}}{n} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r}_i \qquad J = \sum \left(r_i^{2} \cdot 1 - \vec{r}_i \, \vec{r}_i^{\,T}\right)
+$$
+
+**Perpendiculairement à l’axe du boulon le plus chargé : x = 203, y = 6, z = 83 mm**
+
+$$
+F_{v,Ed} = 70\,\mathrm{kN}
+$$
+
+**Résistance à la traction du boulon, classe de résistance 8.8** *(SIA 263:2013, 3.4.2, tableau 2)*
+
+$$
+f_{ub} = 800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Section résistante M20** *(ISO 898-1)*
+
+$$
+A_s = 245\,\mathrm{mm}^{2}
+$$
+
+**Résistance au cisaillement par boulon et par plan de cisaillement** *(SIA 263:2013, tableau 16, (73))*
+
+$$
+F_{v,Rd} = 0.6 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.6 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 94.1\,\mathrm{kN}
+$$
+
+**Dans son axe**
+
+$$
+F_{t,Ed} = 14\,\mathrm{kN}
+$$
+
+**Résistance à la traction d’un boulon** *(SIA 263:2013, tableau 16, (77))*
+
+$$
+F_{t,Rd} = 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}} = 0.9 \cdot \frac{800\,\mathrm{N}/\mathrm{mm}^{2} \cdot 245\,\mathrm{mm}^{2}}{1.25} = 141.1\,\mathrm{kN}
+$$
+
+**Cisaillement et traction ensemble** *(SIA 263:2013, 6.2.2.6, (78))*
+
+$$
+\eta = \sqrt{\left(\frac{F_{v,Ed}}{F_{v,Rd}}\right)^{2} + \left(\frac{F_{t,Ed}}{F_{t,Rd}}\right)^{2}} = \sqrt{\left(\frac{70\,\mathrm{kN}}{94.1\,\mathrm{kN}}\right)^{2} + \left(\frac{14\,\mathrm{kN}}{141.1\,\mathrm{kN}}\right)^{2}} = 0.751
+$$
+
+**Cisaillement et traction ensemble**
+
+$$
+\eta = 0.751 \quad \le \quad 1 = 1
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fvt,\text{GZT}} = \frac{1}{\eta} = \frac{1}{0.751} = 1.33 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Pression latérale
+
+#### Pression latérale – GZT
+
+**À quel point chaque endroit est sollicité**
+
+| Emplacement | $\eta$ |
+| :--- | ---: |
+| Diagonale supérieure sur Gousset : Diagonale supérieure | $0.46$ |
+| Diagonale supérieure sur Gousset : Gousset | $0.38$ |
+| Diagonale inférieure sur Gousset : Diagonale inférieure | $0.11$ |
+| Diagonale inférieure sur Gousset : Gousset | $0.11$ |
+
+##### Diagonale supérieure sur Gousset : Diagonale supérieure
+
+**Ce que le boulon en x = 203, y = 6, z = 83 mm presse contre le bord du trou**
+
+$$
+F_{1,Ed} = 70\,\mathrm{kN}
+$$
+
+**Dans la longueur du groupe de boulons** *(SIA 263:2013, tableau 16, (76))*
+
+$$
+\begin{aligned}
+  F_{b,Rd,1} &= 0.85 \cdot \frac{e_{1,1}}{d_0} \cdot \frac{f_u}{\gamma_{M2}} \cdot d \cdot t \\
+  &= 0.85 \cdot \frac{40\,\mathrm{mm}}{22\,\mathrm{mm}} \cdot \frac{510\,\mathrm{N}/\mathrm{mm}^{2}}{1.25} \cdot 20\,\mathrm{mm} \cdot 12\,\mathrm{mm} \\
+  &= 151.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Pression latérale contre sa résistance**
+
+$$
+F_{1,Ed} = 70\,\mathrm{kN} \quad \le \quad F_{b,Rd,1} = 151.3\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Fb,\text{GZT}} = \frac{F_{b,Rd,1}}{F_{1,Ed}} = \frac{151.3\,\mathrm{kN}}{70\,\mathrm{kN}} = 2.16 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Déchirure et plastification à côté des liaisons
+
+#### Déchirure et plastification à côté des liaisons – GZT
+
+**À quel point chaque endroit est sollicité**
+
+| Emplacement | $\eta$ |
+| :--- | ---: |
+| Diagonale supérieure sur Gousset : Diagonale supérieure | $0.67$ |
+| Diagonale supérieure sur Gousset : Gousset | $0.67$ |
+| Diagonale inférieure sur Gousset : Diagonale inférieure | $0.19$ |
+| Diagonale inférieure sur Gousset : Gousset | $0.19$ |
+
+##### Diagonale supérieure sur Gousset : Diagonale supérieure
+
+**Ce que la liaison apporte à la face dans cette direction**
+
+$$
+F_{1,Ed} = 140\,\mathrm{kN}
+$$
+
+**Bande sur laquelle la force se diffuse à 30° : large de 0 mm au début, sur 60 mm, au plus aussi large que la face** *(par défaut)*
+
+$$
+b_{eff,1} = 69.3\,\mathrm{mm}
+$$
+
+**La bande sans ses trous** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+\begin{aligned}
+  R_{1,Rd} &= \frac{0.9 \cdot f_u \cdot \left(b_{eff,1} - n_1 \cdot d_0\right) \cdot t}{\gamma_{M2}} \\
+  &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(69.3\,\mathrm{mm} - 1 \cdot 22\,\mathrm{mm}\right) \cdot 12\,\mathrm{mm}}{1.25} \\
+  &= 208.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Force contre résistance de la face**
+
+$$
+F_{1,Ed} = 140\,\mathrm{kN} \quad \le \quad R_{1,Rd} = 208.3\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{R,\text{GZT}} = \frac{R_{1,Rd}}{F_{1,Ed}} = \frac{208.3\,\mathrm{kN}}{140\,\mathrm{kN}} = 1.49 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Les pièces en leurs points critiques
+
+#### Les pièces en leurs points critiques – GZT
+
+**À quel point chaque endroit est sollicité**
+
+| Emplacement | $\eta$ |
+| :--- | ---: |
+| Diagonale supérieure, à 100 mm du début, sans les trous | $0.59$ |
+| Gousset, à 103 mm du début, sans les trous | $0.59$ |
+| Gousset, à 127 mm du début | $0.54$ |
+| Gousset, à 0 mm du début | $0.48$ |
+| Diagonale supérieure, à 70 mm du début | $0.43$ |
+| Diagonale supérieure, à 220 mm du début | $0.43$ |
+| Colonne, à 0 mm du début | $0.39$ |
+| Colonne, à 500 mm du début | $0.34$ |
+| Diagonale inférieure, à 100 mm du début, sans les trous | $0.17$ |
+| Diagonale inférieure, à 70 mm du début | $0.12$ |
+| Diagonale inférieure, à 220 mm du début | $0.12$ |
+
+##### Diagonale supérieure, à 100 mm du début, sans les trous
+
+**Effort normal**
+
+$$
+N_{Ed} = 140\,\mathrm{kN}
+$$
+
+**Aire de la section**
+
+$$
+A = 696\,\mathrm{mm}^{2}
+$$
+
+**Contrainte longitudinale, tout ensemble**
+
+$$
+\sigma = \frac{N_{Ed}}{A} = \frac{140\,\mathrm{kN}}{696\,\mathrm{mm}^{2}} = 201.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de cisaillement, tout ensemble**
+
+$$
+\tau = 0 = 0\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(201.1\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 201.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 201.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{sig,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{201.1\,\mathrm{N}/\mathrm{mm}^{2}} = 1.68 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Flambage des tôles
+
+#### Flambage des tôles – GZT
+
+**À quel point chaque endroit est sollicité**
+
+| Emplacement | $\eta$ |
+| :--- | ---: |
+| Gousset, entre 0 et 127 mm | $0.35$ |
+| Diagonale inférieure sur Gousset : la bande dans « Diagonale inférieure » | $0.35$ |
+| Diagonale inférieure, entre 70 et 220 mm | $0.30$ |
+
+##### Gousset, entre 0 et 127 mm
+
+**La plus grande compression à son bord, comme si toute la tôle la subissait** *(par défaut)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t} = \frac{6 \cdot 14.767\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(400\,\mathrm{mm}\right)^{2}} - \frac{81.9\,\mathrm{kN}}{400\,\mathrm{mm} \cdot 12\,\mathrm{mm}} = 29.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Depuis l’endroit qui la tient, aussi loin que va la compression, avec les tôles comprimées attenantes dans son plan**
+
+$$
+\ell_{frei} = 277.3\,\mathrm{mm}
+$$
+
+**Longueur de flambage : une extrémité peut se déplacer latéralement** *(par défaut)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei} = 1.2 \cdot 277.3\,\mathrm{mm} = 332.8\,\mathrm{mm}
+$$
+
+**Élancement réduit de la tôle perpendiculairement à son plan** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{K} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 332.8\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 1.257
+$$
+
+**Réduction selon la courbe de flambage c** *(SIA 263:2013, 4.5.1.4, (8); tableau 8)*
+
+$$
+\chi_{K} = 0.407
+$$
+
+**Contrainte de compression à laquelle elle flambe** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{K,Rd} = \chi_{K} \cdot f_{yd} = 0.407 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 137.7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte critique**
+
+$$
+\sigma_{cr} = \frac{\pi^{2} \cdot E_a \cdot \left(t\right)^{2}}{12 \cdot \left(L_K\right)^{2}} = \frac{\pi^{2} \cdot 210000\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(12\,\mathrm{mm}\right)^{2}}{12 \cdot \left(332.8\,\mathrm{mm}\right)^{2}} = 224.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**La force agit à côté du plan de la tôle et la fléchit latéralement**
+
+$$
+\sigma_{z} = \frac{6 \cdot M_{z,Ed}}{b_K \cdot \left(t\right)^{2}} = \frac{6 \cdot 0.393\,\mathrm{kNm}}{400\,\mathrm{mm} \cdot \left(12\,\mathrm{mm}\right)^{2}} = 41\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Compression et flexion ensemble, avec ω = 1** *(SIA 263:2013, 5.1.10.2, (51); 5.1.10.4)*
+
+$$
+\begin{aligned}
+  \eta &= \frac{\sigma_{K,Ed}}{\sigma_{K,Rd}} + \frac{1}{1 - \frac{\sigma_{K,Ed}}{\sigma_{cr}}} \cdot \frac{\sigma_{z}}{f_{yd}} \\
+  &= \frac{29.1\,\mathrm{N}/\mathrm{mm}^{2}}{137.7\,\mathrm{N}/\mathrm{mm}^{2}} + \frac{1}{1 - \frac{29.1\,\mathrm{N}/\mathrm{mm}^{2}}{224.5\,\mathrm{N}/\mathrm{mm}^{2}}} \cdot \frac{41\,\mathrm{N}/\mathrm{mm}^{2}}{338\,\mathrm{N}/\mathrm{mm}^{2}} \\
+  &= 0.35
+\end{aligned}
+$$
+
+**Compression et flexion ensemble**
+
+$$
+\eta = 0.35 \quad \le \quad 1 = 1
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{Kn,\text{GZT}} = \frac{1}{\eta} = \frac{1}{0.35} = 2.85 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Face derrière une tôle
+
+#### Face derrière une tôle – GZT
+
+##### Gousset sur Colonne, plastification de l’âme
+
+**Jusque-là, l’âme participe au-delà de la tôle : 5 · t\_f, au plus jusqu’à l’extrémité de la barre** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+c_1 = 75\,\mathrm{mm}
+$$
+
+**Jusque-là, l’âme participe au-delà de la tôle : 5 · t\_f, au plus jusqu’à l’extrémité de la barre** *(SIA 263:2013, 4.6.2.1, figure 10)*
+
+$$
+c_2 = 75\,\mathrm{mm}
+$$
+
+**Longueur sur laquelle l’âme porte** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_w = \ell + c_1 + c_2 = 400\,\mathrm{mm} + 75\,\mathrm{mm} + 75\,\mathrm{mm} = 550\,\mathrm{mm}
+$$
+
+**Perpendiculairement à la paroi**
+
+$$
+N_{Ed} = 81.9\,\mathrm{kN}
+$$
+
+**Moment qui tire à une extrémité de la tôle et pousse à l’autre**
+
+$$
+M_{\ell,Ed} = 1.62\,\mathrm{kNm}
+$$
+
+**Moment autour de l’arête de la tôle, sans celui du décalage de tôles tendues**
+
+$$
+M_{s,Ed} = 0.393\,\mathrm{kNm}
+$$
+
+**Perpendiculairement à l’aile, à l’extrémité la plus chargée ; un moment autour de l’arête fléchit l’âme plastiquement** *(par défaut)*
+
+$$
+\begin{aligned}
+  \sigma &= \frac{1}{b_w \cdot t_w} \cdot \left(N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{b_w}\right) + \frac{4 \cdot M_{s,Ed}}{b_w \cdot \left(t_w\right)^{2}} \\
+  &= \frac{1}{550\,\mathrm{mm} \cdot 9\,\mathrm{mm}} \cdot \left(81.9\,\mathrm{kN} + \frac{6 \cdot 1.62\,\mathrm{kNm}}{550\,\mathrm{mm}}\right) + \frac{4 \cdot 0.393\,\mathrm{kNm}}{550\,\mathrm{mm} \cdot \left(9\,\mathrm{mm}\right)^{2}} \\
+  &= 55.4\,\mathrm{N}/\mathrm{mm}^{2}
+\end{aligned}
+$$
+
+**Dans le plan de la paroi**
+
+$$
+V_{Ed} = 103.2\,\mathrm{kN}
+$$
+
+**Le long de l’aile** *(par défaut)*
+
+$$
+\tau = \frac{V_{Ed}}{b_w \cdot t_w} = \frac{103.2\,\mathrm{kN}}{550\,\mathrm{mm} \cdot 9\,\mathrm{mm}} = 20.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison** *(SIA 263:2013, 4.3.5.4, (6))*
+
+$$
+\sigma_{v,Ed} = \sqrt{\left(\sigma\right)^{2} + 3 \cdot \left(\tau\right)^{2}} = \sqrt{\left(55.4\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(20.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 66.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Contrainte de comparaison contre limite d’écoulement**
+
+$$
+\sigma_{v,Ed} = 66.2\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{F,\text{GZT}} = \frac{f_{yd}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{66.2\,\mathrm{N}/\mathrm{mm}^{2}} = 5.11 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -28040,6 +28571,114 @@ $$
 R_{Rd,b} = \frac{t \cdot \left(0.9 \cdot f_u \cdot H + \frac{f_y}{\sqrt{3}} \cdot 2 \cdot l_S\right)}{\gamma_{M2}}
 $$
 
+### Soudures d’angle
+
+**Par longueur, élastique : r depuis le centre, toutes les soudures également rigides** *(par défaut)*
+
+$$
+\vec{q} = \frac{\vec{F}}{\ell} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r} \qquad J = \int \left(r^{2} \cdot 1 - \vec{r} \, \vec{r}^{\,T}\right) ds
+$$
+
+**Ensemble, quelle que soit la direction** *(SIA 263:2013, 6.3.2.2, (87))*
+
+$$
+q_{Ed} = \sqrt{\left(q_x\right)^{2} + \left(q_y\right)^{2} + \left(q_z\right)^{2}}
+$$
+
+### Boulons
+
+**Par boulon, élastique : r depuis le centre, tous les boulons également rigides** *(par défaut)*
+
+$$
+\vec{Q}_i = \frac{\vec{F}}{n} + \left(J^{-1} \cdot \vec{M}\right) \times \vec{r}_i \qquad J = \sum \left(r_i^{2} \cdot 1 - \vec{r}_i \, \vec{r}_i^{\,T}\right)
+$$
+
+**Résistance à la traction d’un boulon** *(SIA 263:2013, tableau 16, (77))*
+
+$$
+F_{t,Rd} = 0.9 \cdot \frac{f_{ub} \cdot A_s}{\gamma_{M2}}
+$$
+
+**Cisaillement et traction ensemble** *(SIA 263:2013, 6.2.2.6, (78))*
+
+$$
+\eta = \sqrt{\left(\frac{F_{v,Ed}}{F_{v,Rd}}\right)^{2} + \left(\frac{F_{t,Ed}}{F_{t,Rd}}\right)^{2}}
+$$
+
+### Déchirure et plastification à côté des liaisons
+
+**La bande sans ses trous** *(SIA 263:2013, 5.1.2.1, (39))*
+
+$$
+R_{1,Rd} = \frac{0.9 \cdot f_u \cdot \left(b_{eff,1} - n_1 \cdot d_0\right) \cdot t}{\gamma_{M2}}
+$$
+
+### Les pièces en leurs points critiques
+
+**Contrainte longitudinale, tout ensemble**
+
+$$
+\sigma = \frac{N_{Ed}}{A}
+$$
+
+**Contrainte de cisaillement, tout ensemble**
+
+$$
+\tau = 0
+$$
+
+### Flambage des tôles
+
+**La plus grande compression à son bord, comme si toute la tôle la subissait** *(par défaut)*
+
+$$
+\sigma_{K,Ed} = \frac{6 \cdot M_{y,Ed}}{t \cdot \left(b\right)^{2}} - \frac{N_{Ed}}{b \cdot t}
+$$
+
+**Longueur de flambage : une extrémité peut se déplacer latéralement** *(par défaut)*
+
+$$
+L_K = 1.2 \cdot \ell_{frei}
+$$
+
+**Contrainte critique**
+
+$$
+\sigma_{cr} = \frac{\pi^{2} \cdot E_a \cdot \left(t\right)^{2}}{12 \cdot \left(L_K\right)^{2}}
+$$
+
+**La force agit à côté du plan de la tôle et la fléchit latéralement**
+
+$$
+\sigma_{z} = \frac{6 \cdot M_{z,Ed}}{b_K \cdot \left(t\right)^{2}}
+$$
+
+**Compression et flexion ensemble, avec ω = 1** *(SIA 263:2013, 5.1.10.2, (51); 5.1.10.4)*
+
+$$
+\eta = \frac{\sigma_{K,Ed}}{\sigma_{K,Rd}} + \frac{1}{1 - \frac{\sigma_{K,Ed}}{\sigma_{cr}}} \cdot \frac{\sigma_{z}}{f_{yd}}
+$$
+
+### Face derrière une tôle
+
+**Longueur sur laquelle l’âme porte** *(SIA 263:2013, 4.6.2.1, (14))*
+
+$$
+b_w = \ell + c_1 + c_2
+$$
+
+**Perpendiculairement à l’aile, à l’extrémité la plus chargée ; un moment autour de l’arête fléchit l’âme plastiquement** *(par défaut)*
+
+$$
+\sigma = \frac{1}{b_w \cdot t_w} \cdot \left(N_{Ed} + \frac{6 \cdot M_{\ell,Ed}}{b_w}\right) + \frac{4 \cdot M_{s,Ed}}{b_w \cdot \left(t_w\right)^{2}}
+$$
+
+**Le long de l’aile** *(par défaut)*
+
+$$
+\tau = \frac{V_{Ed}}{b_w \cdot t_w}
+$$
+
 ### Fondation
 
 **Angle de frottement interne, valeur de dimensionnement** *(SIA 267:2013, 5.3.2.1, (5))*
@@ -29876,12 +30515,6 @@ $$
 
 ### Colonne avec deux poutres
 
-**Données de l’assemblage**
-
-$$
-
-$$
-
 **Ce qui agit où**
 
 | Combinaison | N en haut [kN] | N en bas [kN] | V en bas [kN] | M en bas [kNm] | Cisaillement maximal dans l’âme [kN] |
@@ -29947,12 +30580,6 @@ $$
 
 ### Colonne au-dessus du pied
 
-**Données de l’assemblage**
-
-$$
-
-$$
-
 **Ce qui agit où**
 
 | Combinaison | N en haut [kN] | N en bas [kN] | V en bas [kN] | M en bas [kNm] | Cisaillement maximal dans l’âme [kN] |
@@ -29988,6 +30615,24 @@ $$
 | Soudures d’angle au pied | Avec vent | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{f,Ed} = 375\,\mathrm{N}/\mathrm{mm}$ | $3.91$ |
 
 > **Remarque:** Tiges d’ancrage en traction – Avec vent, Flexion de la plaque d’assise – Avec vent : Les deux ailes appuient : les tiges d’ancrage ne reçoivent pas de traction.
+
+### Deux diagonales sur une tôle
+
+**Ce qui agit où**
+
+| Combinaison | $\text{À l’appui}\ F_x\ [\mathrm{kN}]$ | $F_y\ [\mathrm{kN}]$ | $F_z\ [\mathrm{kN}]$ | $M_x\ [\mathrm{kNm}]$ | $M_y\ [\mathrm{kNm}]$ | $M_z\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GZT | $81.9$ | $0.0$ | $103.2$ | $1.2$ | $32.3$ | $-1.0$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Soudures d’angle | GZT | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $q_{Ed} = 251.2\,\mathrm{N}/\mathrm{mm}$ | $4.87$ |
+| Boulons | GZT | $1 = 1$ | $\eta = 0.751$ | $1.33$ |
+| Pression latérale | GZT | $F_{b,Rd,1} = 151.3\,\mathrm{kN}$ | $F_{1,Ed} = 70.00\,\mathrm{kN}$ | $2.16$ |
+| Déchirure et plastification à côté des liaisons | GZT | $R_{1,Rd} = 208.3\,\mathrm{kN}$ | $F_{1,Ed} = 140.0\,\mathrm{kN}$ | $1.49$ |
+| Les pièces en leurs points critiques | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 201.1\,\mathrm{N}/\mathrm{mm}^{2}$ | $1.68$ |
+| Flambage des tôles | GZT | $1 = 1$ | $\eta = 0.350$ | $2.85$ |
+| Face derrière une tôle | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 66.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $5.11$ |
 
 ### Fundament Stütze
 
@@ -31335,6 +31980,14 @@ Toutes les vérifications effectuées sont satisfaites.
 | Distance libre des tiges d’ancrage aux barres dans la fondation | $s_A$ | $0$ | mm | Valeur par défaut |
 | Épaisseur de la plaque d’assise | $t$ | $30$ | mm | Valeur par défaut |
 | Épaisseur du joint de mortier | $t_m$ | $30$ | mm | Valeur par défaut |
+| Résistance à la traction du métal d’apport | $f_{uE}$ | $510$ | N/mm² | Valeur par défaut |
+| Degré de conformité Face derrière une tôle – GZT | $\alpha_{F,\text{GZT}}$ | $5.11$ |  | calculé |
+| Degré de conformité Soudures d’angle – GZT | $\alpha_{w,\text{GZT}}$ | $4.87$ |  | calculé |
+| Degré de conformité Pression latérale – GZT | $\alpha_{Fb,\text{GZT}}$ | $2.16$ |  | calculé |
+| Degré de conformité Déchirure et plastification à côté des liaisons – GZT | $\alpha_{R,\text{GZT}}$ | $1.49$ |  | calculé |
+| Degré de conformité Les pièces en leurs points critiques – GZT | $\alpha_{sig,\text{GZT}}$ | $1.68$ |  | calculé |
+| Degré de conformité Boulons – GZT | $\alpha_{Fvt,\text{GZT}}$ | $1.33$ |  | calculé |
+| Degré de conformité Flambage des tôles – GZT | $\alpha_{Kn,\text{GZT}}$ | $2.85$ |  | calculé |
 | Épaisseur de la soudure d’angle, de chaque côté de la tôle | $a$ | $6$ | mm | Valeur par défaut |
 | Distance au bord dans la tôle, en haut et en bas | $e_1$ | $40$ | mm | Valeur par défaut |
 | Distance dans la tôle jusqu’à son extrémité | $e_2$ | $40$ | mm | Valeur par défaut |

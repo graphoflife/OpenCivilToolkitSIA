@@ -1,5 +1,5 @@
 ---
-erzeugt: fa0a45c81b95
+erzeugt: 379070c8cf8d
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 4.1.1, (1); 4.1.3", "SIA 264:2014, 4.1.3, (1); 4.1.5"]
@@ -49,9 +49,12 @@ $$
 - [[Bezogene Längsspannung einer Stütze]]
 - [[Biegewiderstand der Flansche eines I-Profils]]
 - [[Biegewiderstand einer Stütze am Knoten]]
+- [[Druck und Biegung quer in einem Blech]]
+- [[Fliessmoment einer Wand]]
 - [[Fliessmoment eines Stegs]]
 - [[Knickspannung eines Blechs]]
 - [[Kontakt in einem Stoss]]
+- [[Kraft in einem Streifen]]
 - [[Krafteinleitung im Flansch eines Trägers]]
 - [[Krafteinleitung mit Rippen]]
 - [[Krafteinleitung ohne Rippen]]

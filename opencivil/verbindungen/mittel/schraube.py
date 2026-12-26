@@ -39,6 +39,8 @@ TABELLE_2 = "SIA 263:2013, 3.4.2, Tabelle 2"
 TABELLE_17 = "SIA 263:2013, 6.2.6.2, Tabelle 17"
 REFERENZ_LANG = "SIA 263:2013, 6.2.2.2, Figur 25"
 REFERENZ_LOCHLEIBUNG = "SIA 263:2013, Tabelle 16, (76)"
+REFERENZ_ZUG = "SIA 263:2013, Tabelle 16, (77)"
+REFERENZ_ZUG_UND_SCHUB = "SIA 263:2013, 6.2.2.6, (78)"
 
 #: Ab dem Wievielfachen des Durchmessers ein Anschluss als lang gilt (6.2.2.2).
 LANG_AB = 15.0
@@ -225,6 +227,23 @@ def abscheren_schreiben(p: Protokoll, w: Zwischenwerte, s: Schraube, gamma_M2: W
     p.formel(F_red, r"@b \cdot @F", {"b": b, "F": F_v}, referenz=REFERENZ_LANG,
              titel=T("Scherwiderstand, abgemindert"), name="Scherwiderstand, abgemindert")
     return F_red
+
+
+def zug(s: Schraube, gamma_M2: float) -> float:
+    """Der Zugwiderstand einer Schraube (77), N -- immer im Gewinde."""
+    return 0.9 * s.klasse.f_ub * s.groesse.A_s / gamma_M2
+
+
+def zug_schreiben(p: Protokoll, w: Zwischenwerte, s: Schraube, gamma_M2: Wert) -> Wert:
+    """:func:`zug` mit seiner Herleitung."""
+    A = w.flaeche("A_s", "A_s", s.groesse.A_s * 1e-6, stellen=1)
+    if s.fuge is not Scherfuge.GEWINDE:
+        p.wert(A, titel=T("Spannungsquerschnitt {groesse}", groesse=s.groesse.value), referenz="ISO 898-1")
+    F = w.kraft("F_t_Rd", "F_{t,Rd}", zug(s, gamma_M2.groesse.si))
+    p.formel(F, r"0.9 \cdot \frac{@f \cdot @A}{@g}",
+             {"f": w.spannung("f_ub", "f_{ub}", s.klasse.f_ub * 1e6), "A": A, "g": gamma_M2},
+             titel=T("Zugwiderstand einer Schraube"), referenz=REFERENZ_ZUG, name="Zugwiderstand einer Schraube")
+    return F
 
 
 def massgebender_rand(e: Optional[float], p: Optional[float], d_0: float) -> Optional[float]:

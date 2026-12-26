@@ -1,5 +1,5 @@
 ---
-erzeugt: 7be7abcb7b5d
+erzeugt: ef2c88ea9eb1
 art: formel
 tags: [formel]
 ---
@@ -154,6 +154,12 @@ $$
 - [[Nähte am Rohr]]
 - [[Rohr am Schlitz]]
 - [[Block im Knotenblech]]
+- [[Kehlnähte]]
+- [[Schrauben]]
+- [[Riss und Fliessen neben den Fugen]]
+- [[Schnitte der Teile]]
+- [[Knicken der Bleche]]
+- [[Wand hinter einem Blech]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]

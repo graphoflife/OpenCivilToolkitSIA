@@ -1,5 +1,5 @@
 ---
-erzeugt: 7615d91de1ac
+erzeugt: b5bfba0f89f8
 art: modul
 tags: [modul]
 ---
@@ -143,6 +143,7 @@ Zwei Rippen `b_R` × `t_R` beidseits eines Stegs, über `hoehe` = h − t_f.
 - [[opencivil.verbindungen.auflager]]
 - [[opencivil.verbindungen.knoten]]
 - [[opencivil.verbindungen.nachweise_einleitung]]
+- [[opencivil.verbindungen.nachweise_frei]]
 
 ## Formeln aus diesem Modul
 

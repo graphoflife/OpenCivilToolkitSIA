@@ -1,5 +1,5 @@
 ---
-erzeugt: 086df6421f3a
+erzeugt: 41e307105498
 art: modul
 tags: [modul]
 ---
@@ -182,6 +182,7 @@ Ein Profil aus Vollstahl aus den Zahlen seines Namens, `teile` – siehe [[openc
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.projekt.verbindung]]
+- [[opencivil.projekt.verbindung_frei]]
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.projekt.verbindung_stahl]]
 - [[opencivil.stahlbau.schub]]
@@ -202,6 +203,7 @@ Ein Profil aus Vollstahl aus den Zahlen seines Namens, `teile` – siehe [[openc
 - [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.arten.traegerende]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
+- [[opencivil.verbindungen.frei.teile]]
 - [[opencivil.verbindungen.fuss]]
 - [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.verbund.querschnitt]]

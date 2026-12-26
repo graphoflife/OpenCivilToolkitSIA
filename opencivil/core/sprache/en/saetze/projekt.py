@@ -3058,4 +3058,59 @@ SAETZE: Dict[str, str] = {
         (
             "“{name}” reaches into the [Fussplatte:sg]: its underside must lie at z = {ab:.0f} mm "
             "or lower"),
+    "Abstand vom Ende": "Distance from the end",
+    "Abstand x": "Distance x",
+    "Blech auf dem Flansch": "[Blech:Sg] on the [Flansch:sg]",
+    "Drehung im Grundriss": "Turn in plan",
+    "Drehung um die eigene Achse": "Turn about its own [Achse:sg]",
+    "Fahne": "[Fahnenblech:Sg]",
+    "Fahne am Rechteckrohr": "[Fahnenblech:Sg] on a rectangular hollow [Profil:sg]",
+    "Fahne am Steg": "[Fahnenblech:Sg] on the [Steg:sg]",
+    "Freier Knoten": "Free-form joint",
+    "Fuge {n} verbindet ein Teil mit sich selbst": "Fastening {n} connects a part to itself",
+    "Gehalten": "Held",
+    "Kräfte der Kombinationen": "Forces of the combinations",
+    "Lage x": "Position x",
+    "Lage y": "Position y",
+    "Lage z": "Position z",
+    "Lasche": "[Lasche:Sg]",
+    "Lasche längs geschweisst": "[Lasche:Sg] welded lengthwise",
+    "Neben der Achse": "Beside the [Achse:sg]",
+    "Obere Strebe": "Upper brace",
+    "Schrauben nebeneinander": "[Schraube:Pl] side by side",
+    "Schräger Träger an der Stütze": "Inclined [Träger:sg] on the [Stütze:sg]",
+    "Strebe mit zwei Wegen": "Brace with two paths",
+    "Strebe ohne Fuge": "Brace without a fastening",
+    "Strebe zu nah am Rand": "Brace too close to the [Rand:sg]",
+    "Teil {n}": "Part {n}",
+    "Torsion M_x": "[Torsion:Sg] M_x",
+    "Träger rundum geschweisst": "[Träger:Sg] welded all round",
+    "Untere Strebe": "Lower brace",
+    "Zwei Streben an einem Blech": "Two braces on one [Blech:sg]",
+    "am gehaltenen Ende wirkt eine Kraft – sie ginge nirgends durch den Knoten":
+        "a force acts at the held end – it would not pass through the joint anywhere",
+    "bei Fuge {n} ist noch nicht gewählt, welche zwei Teile sie verbindet":
+        "for fastening {n} it has not been chosen yet which two parts it connects",
+    "bei Kraft {n} ist noch keine Kombination gewählt, die es gibt":
+        "for force {n} no existing combination has been chosen yet",
+    "bei Kraft {n} ist noch nicht gewählt, an welchem Teil sie wirkt":
+        "for force {n} it has not been chosen yet on which part it acts",
+    "die Kraft an «{teil}» gilt {weg:.0f} mm vor seinem Ende, und es ist nur {l:.0f} mm lang":
+        (
+            "the force on “{teil}” applies {weg:.0f} mm before its end, and it is only {l:.0f} mm "
+            "long"),
+    "noch kein Teil": "no part yet",
+    "noch nicht gewählt, an welchem Ende V, N und M der Kombinationen wirken":
+        "it has not been chosen yet at which end V, N and M of the combinations act",
+    "zwei Teile haben dieselbe Kennung": "two parts have the same identifier",
+    (
+        "{profil} geht an diesem Knoten nicht: es braucht ebene Wände, ein I-Profil oder ein "
+        "Rechteckrohr"):
+        (
+            "{profil} does not work at this joint: flat sides are needed, an I [Profil:sg] or a "
+            "rectangular hollow one"),
+    "Blech unter Druck auf dem Flansch": "[Blech:Sg] in compression on the [Flansch:sg]",
+    "Teil|knoten": "Part",
+    "Fahne über dem Träger": "[Fahnenblech:Sg] above the [Träger:sg]",
+    "Pfosten": "Post",
 }

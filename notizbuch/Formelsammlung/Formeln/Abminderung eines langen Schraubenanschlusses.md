@@ -1,5 +1,5 @@
 ---
-erzeugt: eefacc85fa2b
+erzeugt: 18cf64edce05
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 6.2.2.2, Figur 25"
@@ -39,6 +39,7 @@ $$
 ## Themen
 
 - [[Abscheren der Schrauben]]
+- [[Schrauben]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

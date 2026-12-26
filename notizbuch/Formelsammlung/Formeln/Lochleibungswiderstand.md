@@ -1,5 +1,5 @@
 ---
-erzeugt: 746ea902e5fc
+erzeugt: 59262a8c15ef
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, Tabelle 16, (76)"
@@ -38,6 +38,7 @@ $$
 
 ## Gebraucht von
 
+- [[Lochleibung in zwei Richtungen zusammen]]
 - [[Lochleibung unter schräger Kraft]]
 
 ## Im Code

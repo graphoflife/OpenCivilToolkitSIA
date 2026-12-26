@@ -1,5 +1,5 @@
 ---
-erzeugt: 6b68c89e1fd7
+erzeugt: 76b6711e2f7c
 art: modul
 tags: [modul]
 ---
@@ -596,6 +596,15 @@ def fuss_unter_dem_knoten(roh: Any) -> Tuple[Any, List[str]]
 
 Der Uebergang zum Stuetzenfuss, der seine Kraefte von einem Stahlknoten nimmt
 (2026-12-26): er hat einen Teil mehr, der einer alten Datei fehlt.
+
+### freierknoten
+
+```python
+def freierknoten(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang zum Stahlknoten, den man selbst zusammensetzt (2026-12-26):
+eine Verbindung hat einen Teil fuer eine Art mehr, der einer alten Datei fehlt.
 
 ### angegebene_datenfassung
 

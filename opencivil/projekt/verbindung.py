@@ -40,7 +40,7 @@ von 220 × 12 mm, V in 60 mm Abstand, weit weg von jedem Rand.
 Eine Stütze 400 × 400, 950 mm tief in einem Köcher mit glatten Flächen, Wänden von
 250 mm und 75 mm Verguss mit f_ck = 30 N/mm²; oben und unten je vier Ringe ⌀14, auf jeder
 Seite sechs senkrechte ⌀14.
-Ein Stahlknoten beginnt ohne Anschluss, an einer Stütze, die weitergeht.
+Ein Stahlknoten beginnt ohne Anschluss, an einer Stütze, die weitergeht, ein freier Knoten ohne Teil.
 """
 
 from __future__ import annotations
@@ -64,6 +64,7 @@ from opencivil.projekt.verbindung_beton import (
 from opencivil.projekt.verbindung_fuss import (
     AnkerplatteEintrag, EinspannungEintrag, StahlauflagerEintrag, StuetzenfussEintrag,
 )
+from opencivil.projekt.verbindung_frei import FreierKnotenEintrag
 from opencivil.projekt.verbindung_holz_beton import HolzstuetzeEintrag, SchwelleBetonEintrag
 from opencivil.projekt.verbindung_holz import (
     AussenblecheEintrag, BalkenschuhEintrag, GekreuztEintrag, HolzauflagerEintrag, LaschenstossEintrag, LochblechEintrag, NagelstossEintrag, SchlitzblechEintrag,
@@ -385,7 +386,7 @@ class VerbindungEintrag(BauteilEintrag):
         Verbindungsart.WINKELANSCHLUSS, Verbindungsart.RAHMENKNOTEN, Verbindungsart.TRAEGERSTOSS,
         Verbindungsart.STAHLAUFLAGER))
     stahl_stab: str = materialfeld("baustahl", wirkt=wenn(
-        "art", Verbindungsart.KNOTENBLECH, Verbindungsart.ROHRANSCHLUSS))
+        "art", Verbindungsart.KNOTENBLECH, Verbindungsart.ROHRANSCHLUSS, Verbindungsart.FREIERKNOTEN))
     tragend: str = "HEA 200"
     """Das Profil, das ihn trägt: die Stütze oder der Hauptträger."""
 
@@ -432,6 +433,7 @@ class VerbindungEintrag(BauteilEintrag):
     traegerstoss: TraegerstossEintrag = teil(TraegerstossEintrag, heisst=T("Trägerstoss"))
     stuetzenstoss: StuetzenstossEintrag = teil(StuetzenstossEintrag, heisst=T("Stützenstoss"))
     stahlknoten: StahlknotenEintrag = teil(StahlknotenEintrag, heisst=T("Stahlknoten"))
+    freierknoten: FreierKnotenEintrag = teil(FreierKnotenEintrag, heisst=T("Freier Knoten"))
     schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T("Schlitzblech"))
     aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T("Bleche aussen"))
     lochblech: LochblechEintrag = teil(LochblechEintrag, heisst=T("Lochbleche"))

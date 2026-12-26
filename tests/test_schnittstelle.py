@@ -406,8 +406,8 @@ class TestAngabengruppen(unittest.TestCase):
                           "Schicht 1: Kies, sandig", "Schicht 1: Moräne", "Schicht 2: Kies, sandig",
                           "Schicht 2: Moräne", "Schicht 2: Silt, tonig", "Schicht 3: Moräne",
                           "Schlitz und Nähte", "Schlitzbleche", "Schrauben im Stoss", "Schraubenbild",
-                          "Schraubenreihe", "Schräge Schrauben", "Schwelle", "Senkrechte Stäbe", "Sohlreibung",
-                          "Stab", "Stabdübel", "Strebe", "Stäbe durch die Fuge", "Stäbe unten", "Stütze",
+                          "Schraubenreihe", "Schräge Schrauben", "Schweissgut", "Schwelle", "Senkrechte Stäbe",
+                          "Sohlreibung", "Stab", "Stabdübel", "Strebe", "Stäbe durch die Fuge", "Stäbe unten", "Stütze",
                           "Stütze am Knoten", "Stütze im Köcher", "Träger", "Träger und Nase", "Unteres Holz",
                           "Verhaltensbeiwert", "Wand", "Wind", "Winkel", "Winkelverbinder", "Zugband",
                           "Zugband der Nase", "Zweites Holz", "Äusserer Widerstand", "Überdeckungen"])
@@ -719,6 +719,7 @@ class TestAngabengruppen(unittest.TestCase):
                 "h", "b", "t", "d_w", "t_m", "f_ckm", "n_o", "n_u", "D_r", "c", "n_v", "D_v")),
             *(f"verbindung.j31.{n}" for n in (
                 "l_S", "s_R", "a_R", "t", "b_K", "alpha", "g", "l_K", "e_N", "a", "f_uE")),
+            "verbindung.j35.f_uE",
             *(f"verbindung.j13.{n}" for n in (
                 "b", "d", "beta", "b_2", "h", "a_v", "t_v", "eta_w")),
             *(f"verbindung.j10.{n}" for n in (
